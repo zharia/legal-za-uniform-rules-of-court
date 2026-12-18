@@ -607,14 +607,15 @@ def ValidOrdinaryApplicationNotice (n : OrdinaryApplicationNotice) : Prop :=
   n.addressedToRegistrar ∧
   ((n.reliefClaimedAgainstPerson ∨ n.noticeToPersonNecessaryOrProper) →
     n.addressedToAffectedPerson) ∧
+  (¬ (n.reliefClaimedAgainstPerson ∨ n.noticeToPersonNecessaryOrProper) →
+    ¬ n.addressedToAffectedPerson) ∧
   n.trueCopiesAndAnnexuresServed ∧
   n.applicantAddressWithinTwentyFiveKilometres ∧
   (n.applicantEmailAvailable → n.applicantEmailAddressProvided) ∧
   (n.applicantPostalOrFaxAvailable → n.applicantPostalOrFaxAddressProvided) ∧
   rule6CountableDays n.intentionToOpposePeriodDates
     n.rule6UrgentOrRule43Exception ≥ 10 ∧
-  rule6CountableDays n.hearingNoticePeriodDates
-    n.rule6UrgentOrRule43Exception ≥ 10
+  rule6CountableDays n.hearingNoticePeriodDates true ≥ 10
 
 structure StateApplicationNoticePeriod where
   periodDays : Nat
@@ -630,9 +631,10 @@ structure ExParteApplicationParticulars where
   formOfOrderSpecified : Prop
   supportingAffidavitIdentified : Prop
   registrarRequestedToPlaceMatterOnRoll : Prop
+  formNearFirstScheduleForm2 : Prop
   urgent : Prop
   urgencyBasisAndApplicableLawStated : Prop
-  mayBeHeardByJudgeInChambers : Prop
+  heardByJudgeInChambers : Prop
 
 def ValidExParteApplicationParticulars
     (a : ExParteApplicationParticulars) : Prop :=
@@ -640,8 +642,8 @@ def ValidExParteApplicationParticulars
   a.filedAndSetDownBeforeNoonCourtDayButOne ∧
   a.formOfOrderSpecified ∧ a.supportingAffidavitIdentified ∧
   a.registrarRequestedToPlaceMatterOnRoll ∧
-  (a.urgent → (a.urgencyBasisAndApplicableLawStated ∧
-    a.mayBeHeardByJudgeInChambers))
+  a.formNearFirstScheduleForm2 ∧
+  (a.urgent → a.urgencyBasisAndApplicableLawStated)
 
 structure ExParteLeaveToOppose where
   personInterestMayBeAffected : Prop
@@ -666,14 +668,15 @@ structure ApplicationHearingAllocation where
   trigger : ApplicationAllocationTrigger
   daysAfterTrigger : Nat
   applicantApplied : Prop
-  respondentAppliedAfterApplicantDefault : Prop
+  respondentAppliedImmediatelyAfterApplicantDefault : Prop
   daysToNotifyOppositePartyAfterRegistrarAllocation : Nat
 
 def ValidApplicationHearingAllocation
     (a : ApplicationHearingAllocation) : Prop :=
   (a.applicantApplied → a.daysAfterTrigger ≤ 5) ∧
-  (a.respondentAppliedAfterApplicantDefault → a.daysAfterTrigger ≤ 5) ∧
-  (a.applicantApplied ∨ a.respondentAppliedAfterApplicantDefault →
+  (a.respondentAppliedImmediatelyAfterApplicantDefault →
+    ¬ a.applicantApplied) ∧
+  (a.applicantApplied ∨ a.respondentAppliedImmediatelyAfterApplicantDefault →
     a.daysToNotifyOppositePartyAfterRegistrarAllocation ≤ 5)
 
 structure UrgentApplicationAffidavit where
@@ -682,14 +685,13 @@ structure UrgentApplicationAffidavit where
   courtDispensesWithOrdinaryFormsOrService : Prop
   courtChoosesUrgentProcedure : Prop
   orderGrantedInAbsence : Prop
-  reconsiderationSetDownByAffectedPerson : Prop
+  affectedPersonMaySeekReconsideration : Prop
 
 def ValidUrgentApplicationAffidavit (a : UrgentApplicationAffidavit) : Prop :=
   a.circumstancesRenderingMatterUrgentSetOut ∧
   a.reasonsSubstantialRedressCannotBeObtainedInDueCourseSetOut ∧
   (a.courtDispensesWithOrdinaryFormsOrService →
-    a.courtChoosesUrgentProcedure) ∧
-  (a.orderGrantedInAbsence → a.reconsiderationSetDownByAffectedPerson)
+    a.courtChoosesUrgentProcedure)
 
 structure ApplicationReturnDayAnticipation where
   orderGrantedExParte : Prop
