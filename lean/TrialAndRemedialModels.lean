@@ -771,8 +771,6 @@ structure CaseManagementConferenceDecision where
 def ValidCaseManagementConferenceDecision
     (d : CaseManagementConferenceDecision) : Prop :=
   ¬ (d.caseCertifiedTrialReady ∧ d.certificationRefused) ∧
-  (d.furtherTermsToAchieveReadinessImposed →
-    d.furtherConferenceOnFixedDateDirected) ∧
   (d.caseStruckFromManagementRoll →
     d.reEnrolmentOnlyAfterNonCompliancePurged) ∧
   (d.deBonisPropriisCostsAgainstLegalRepresentativeOrOtherPerson →
