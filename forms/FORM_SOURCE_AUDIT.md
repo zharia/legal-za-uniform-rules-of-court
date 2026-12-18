@@ -35,7 +35,7 @@ The Department portal is mixed-currency, not a reliable version selector. All 19
 - **Superseded by GN R.3397/2023:** First Schedule Forms 7, 8, 11, 12, 13, 14, 15 and 19; Second Schedule Forms A, B, C, E, F and H. Their portal copies retain pre-amendment “Supreme Court” wording/layout and must not be used instead of the 2023 Gazette forms. The Gazette's Form 2A (Rule 46A application) is distinct from the portal's Form 2(A) notice of motion; the latter was not substituted by GN R.3397/2023.
 - **Official portal copy; later replacement not yet located:** First Schedule Forms 2, 2(A) and 17. These three active forms retain “Supreme Court” wording. They were not among the forms substituted by GN R.3397/2023, so the wording alone does not prove that the PDFs are legally superseded. Their currency must be checked against later Gazette instruments before they are adopted as current templates.
 - **Repealed portal copy:** Form 6 (Assignment of Bail Bond) is marked repealed in the First Schedule catalogue by GN R.842 of 2019 (GG 42497), effective 1 July 2019. The Department index still links a PDF for it; that PDF is not an operative form and must not be used.
-- **Later portal version:** Form 21 is explicitly dated 22 November 2024 and reflects later execution-sale amendments. It is later than the 2023 Gazette Form 21 and must be reconciled with GN R.5560/2024 and the current Rule 46 text.
+- **Current Gazette/portal version:** Form 21 is expressly substituted by GN R.5560/2024, effective 27 December 2024. The Department's Form 21 PDF dated 22 November 2024 matches the substituted form. A working transcription is in [FORM_21_CURRENT_2024.md](FORM_21_CURRENT_2024.md). No later Form 21 substitution was identified through 18 December 2026. The 2023 Form 21 in the 23-form transcription is historical text only.
 
 Thus the portal is not uniformly stale: 14 PDFs are positively superseded by the 2023 Gazette, Form 6 is expressly repealed, three active PDFs are official but unresolved references, and Form 21 is a later version requiring source reconciliation. No field-level Lean schema is inferred from a PDF merely because it is hosted by the Department.
 
@@ -67,7 +67,7 @@ Do not label a form “current”, “official template” or “complete” mer
 - [x] Added a source note for every form, with Gazette page and paragraph references.
 - [x] Preserved significant legacy bracketed wording and identified source anomalies/incomplete blanks rather than silently repairing them.
 - [ ] Independently proofread each transcription against the Gazette page images. The text extraction was used as a transcription aid; this milestone is not a claim of certified verbatim accuracy.
-- [ ] Reconcile Form 21 against the later 2024 Gazette and Department portal version before treating it as current.
+- [x] Reconcile Form 21 against GN R.5560/2024 and the Department's 22 November 2024 PDF; current working transcription added. - [ ] Independently proofread the current Form 21 transcription against both Gazette pages.
 
 The 23-form transcription closes the previously documented **transcription** gap for the 2023 substitution set. It does not close the separate current-source gap for the remaining 14 active forms, nor does it make the 2023 forms automatically current where later amendments may apply.
 
@@ -83,3 +83,14 @@ The 23-form transcription closes the previously documented **transcription** gap
 - [ ] Source and transcribe Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D.
 
 The eight forms have working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS.md`. The three Department portal forms are text-available but not certified current. The five Gazette-derived forms are source-backed transcriptions, not yet independent proofread facsimiles.
+
+
+## Form 21 currency reconciliation — 18 December 2026
+
+- [x] Confirmed that GN R.5560/2024 (GG 51627), effective 27 December 2024, expressly substitutes First Schedule Form 21.
+- [x] Compared the Gazette substitution with the Department's Form 21 eForm dated 22 November 2024; the portal PDF reflects the substituted form.
+- [x] Added a current working transcription in `FORM_21_CURRENT_2024.md`; retained the 2023 text in the GN R.3397 transcription as historical source text.
+- [x] Updated the Lean portal-currency record to distinguish the current Gazette-backed Form 21 from unresolved portal copies.
+- [ ] Independently proofread the current Form 21 transcription against the Gazette page images.
+
+Form 21 is no longer a source/currency gap. Six active form bodies remain unsourced: Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D.
