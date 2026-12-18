@@ -212,7 +212,7 @@ cannot responsibly be reconstructed from titles alone.
 ### Current amendment ingestion progress (18 December 2026)
 
 - [x] Added source-linked e-Justice foundations for Rules 1A/1B: court-operation applicability, the pre-existing-case conventional-method exception, registered-user service channels subject to sheriff/court-order exceptions, PDF/legibility/password/file-size controls, the non-PDF exhibit exception, hyperlink restrictions, outage fallback, filing receipt, registrar rejection notice and one-day correction path.
-- [x] Added the GN R.6975 Rule 49 leave-to-appeal timing alternatives (15 days from order, later reasons, or good-cause extension).
+- [x] Added GN R.6975 Rule 49 leave-to-appeal timing alternatives (15 days from order, later reasons, or good-cause extension), 60-day appellant / 10-day respondent set-down windows, lapse condition, appeal record delivery and formatting, and 15-/10-day heads-of-argument timing.
 - [x] Added an explicit Rule 30(2) predicate for the knowing-further-step bar and the three distinct notice/cure/application windows.
 - [x] Updated all 50 previously catalogued Rule 68 fixed-entry amounts to the rates in GN R.6753, and added item 9 at R9.00/page. The catalogue now has 51 entries.
 - [x] Removed Rule 68 item 9 from the source-gap list; only item 5(d)(xi) and item 10 remain as actual Gazette ellipses.
