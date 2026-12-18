@@ -543,6 +543,26 @@ theorem rule2_conclusion_moves_to_preceding_court_day :
       some { year := 2024, month := 3, day := 1 } := by
   decide
 
+def exampleRule2PublicHolidayCalendar : List DatedCourtCalendarDay :=
+  [ { date := { year := 2024, month := 3, day := 1 }
+      classification := { weekday := .friday, isPublicHoliday := false } }
+  , { date := { year := 2024, month := 3, day := 2 }
+      classification := { weekday := .saturday, isPublicHoliday := false } }
+  , { date := { year := 2024, month := 3, day := 3 }
+      classification := { weekday := .sunday, isPublicHoliday := false } }
+  , { date := { year := 2024, month := 3, day := 4 }
+      classification := { weekday := .monday, isPublicHoliday := true } }
+  , { date := { year := 2024, month := 3, day := 5 }
+      classification := { weekday := .tuesday, isPublicHoliday := false } }
+  ]
+
+theorem rule2_commencement_skips_public_holiday :
+    termBoundaryCourtDate .commencement
+      { year := 2024, month := 3, day := 2 }
+      exampleRule2PublicHolidayCalendar =
+      some { year := 2024, month := 3, day := 5 } := by
+  decide
+
 /-! ## Version and amendment provenance -/
 
 structure SourceVersion where
