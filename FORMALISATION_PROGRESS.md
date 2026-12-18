@@ -455,3 +455,13 @@ The source formalisation is complete only when:
 - [x] Rule 68: 90-day sheriff account taxation request.
 - [x] Rule 70: 10-day inspection and objection periods, 16 December–15 January exclusion, 10-day taxation notice and seasonal taxation exceptions.
 - [ ] Verify the new examples in CI. Rule 36(8)(a)'s two-month expert report period remains unimplemented pending month-arithmetic support.
+
+
+## 25. Calendar-month deadlines and month-end policy (18 December 2026)
+
+- [x] Added calendar-month and calendar-year date arithmetic with an explicit month-end policy; the current deadline resolver uses end-of-month clamping where the rule states a month-based period and no contrary method is specified.
+- [x] Added leap-year and short-month regression propositions.
+- [x] Added Rule 36(8)(a)'s two-calendar-month medical/property examination report period.
+- [x] Added Rule 37B(1)'s 24-calendar-month summons-to-set-down period and the subsequent 30-court-day registrar notice period.
+- [ ] Verify the month/year resolver correction in CI; the first build exposed missing explicit month-end policy arguments, which have been corrected in commit `36ea3754efc3fbca117e58fe845315b6fef201dc`.
+- [ ] Review whether each month-based provision requires a specific statutory anniversary/rollover rule rather than the general clamp policy; retain explicit per-rule policy when source text or interpretation dictates.
