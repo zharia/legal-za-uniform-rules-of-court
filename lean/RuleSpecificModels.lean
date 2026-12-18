@@ -895,10 +895,10 @@ structure PartialMediationElection where
   remainingIssuesContinueInLitigation : Prop
 
 def ValidPartialMediationElection (m : PartialMediationElection) : Prop :=
-  (m.multipleParties ∧ m.somePartiesAgree ∧ m.somePartiesRefuse →
-    m.agreeingPartiesProceedWithoutRefusers) ∧
-  (m.multipleIssues ∧ m.onlySomeIssuesReferred →
-    m.remainingIssuesContinueInLitigation)
+  (m.agreeingPartiesProceedWithoutRefusers →
+    (m.multipleParties ∧ m.somePartiesAgree ∧ m.somePartiesRefuse)) ∧
+  (m.remainingIssuesContinueInLitigation →
+    (m.multipleIssues ∧ m.onlySomeIssuesReferred))
 
 /- Rule 41A(4)(c), (7)(b), (8)(a): suspension, extension notice and deemed completion. -/
 structure MediationTimeLimitSuspension where
