@@ -927,11 +927,15 @@ def ValidMediationTimeLimitSuspension
     s.suspensionLapses) ∧
   (s.courtOrJudgeExtendsSuspension →
     s.extensionNoticeGivenToAllPartiesWithinFiveDays) ∧
+  (s.mediationConcluded ∧ s.noCompletionNoticeDelivered ∧
+      ¬ s.courtOrJudgeExtendsSuspension →
+    s.suspensionLapses) ∧
   (s.mediationConcluded ∧ s.noticeOfCompletionDeliveredToRegistrarAndAllParties ∧
       ¬ s.courtOrJudgeExtendsSuspension →
     s.suspensionLapses) ∧
-  (s.noCompletionNoticeDelivered ∧ ¬ s.courtOrJudgeExtendsSuspension →
-    s.suspensionLapses)
+  (s.courtOrJudgeExtendsSuspension ∧
+      s.extensionNoticeGivenToAllPartiesWithinFiveDays →
+    ¬ s.suspensionLapses)
 
 /- Rule 41A(6): confidentiality and inadmissibility subject to law, discoverability and party agreement. -/
 structure MediationConfidentiality where
