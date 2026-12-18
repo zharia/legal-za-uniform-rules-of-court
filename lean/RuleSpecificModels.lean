@@ -1821,4 +1821,37 @@ theorem rule49_appeal_heads_have_distinct_minimum_periods
   exact ⟨valid.1, valid.2.1⟩
 
 
+
+/-! ## Rule 1B — registered-user and service-desk duties -/
+
+structure EJusticeRegisteredUserDuties where
+  registeredUser : Prop
+  emailAddressMaintained : Prop
+  contactInformationAccurate : Prop
+  changesUpdatedWithin24Hours : Prop
+  documentLegibilityAndOrientationVerifiedBeforeUpload : Prop
+
+def ValidEJusticeRegisteredUserDuties
+    (u : EJusticeRegisteredUserDuties) : Prop :=
+  u.registeredUser →
+    (u.emailAddressMaintained ∧ u.contactInformationAccurate ∧
+      u.changesUpdatedWithin24Hours ∧
+      u.documentLegibilityAndOrientationVerifiedBeforeUpload)
+
+structure EJusticeServiceDeskAssistance where
+  userNeedsHelpWithSystem : Prop
+  systemOperationExplained : Prop
+  scanningAndPDFConversionAssisted : Prop
+  filingAndLodgingAssisted : Prop
+  registrationAssisted : Prop
+  caseFileAccessAndCopyRequestsAssisted : Prop
+
+def ValidEJusticeServiceDeskAssistance
+    (a : EJusticeServiceDeskAssistance) : Prop :=
+  a.userNeedsHelpWithSystem →
+    (a.systemOperationExplained ∧ a.scanningAndPDFConversionAssisted ∧
+      a.filingAndLodgingAssisted ∧ a.registrationAssisted ∧
+      a.caseFileAccessAndCopyRequestsAssisted)
+
+
 end SouthAfricanUniformRules
