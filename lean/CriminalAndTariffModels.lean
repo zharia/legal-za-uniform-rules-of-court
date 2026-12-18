@@ -299,26 +299,28 @@ def ValidPractitionerReservationFee (f : PractitionerReservationFee) : Prop :=
 
 /-! ## Rule 70 — taxation of attorney costs -/
 
+def rule70CountableDays (period : List Bool) : Nat :=
+  (period.filter (fun excluded => !excluded)).length
+
 structure TaxationNoticeAndObjection where
-  inspectionOpportunityDays : Nat
+  inspectionPeriodDates : List Bool
   inspectionOpportunityGiven : Prop
   objectionDelivered : Prop
-  daysAfterInspectionPeriodForObjection : Nat
-  excludedDecemberJanuaryPeriod : Prop
+  objectionPeriodDates : List Bool
   taxationDateNoticeDays : Nat
   writtenConsentToTaxationInAbsence : Prop
   noNoticeOfIntentionToOppose : Prop
   writOrPostWritBill : Prop
+  taxationSetDownDuringExcludedPeriod : Prop
+  exclusionPeriodExceptionApplies : Prop
 
 def ValidTaxationNoticeAndObjection
     (n : TaxationNoticeAndObjection) : Prop :=
-  n.inspectionOpportunityGiven ∧ n.inspectionOpportunityDays ≥ 10 ∧
-  (n.objectionDelivered →
-    n.daysAfterInspectionPeriodForObjection ≤ 10) ∧
-  (n.excludedDecemberJanuaryPeriod →
-    n.inspectionOpportunityDays ≥ 10) ∧
+  n.inspectionOpportunityGiven ∧ rule70CountableDays n.inspectionPeriodDates ≥ 10 ∧
+  (n.objectionDelivered → rule70CountableDays n.objectionPeriodDates ≤ 10) ∧
   ((n.writtenConsentToTaxationInAbsence ∨ n.noNoticeOfIntentionToOppose ∨
-      n.writOrPostWritBill) ∨ n.taxationDateNoticeDays ≥ 10)
+      n.writOrPostWritBill) ∨ n.taxationDateNoticeDays ≥ 10) ∧
+  (n.taxationSetDownDuringExcludedPeriod → n.exclusionPeriodExceptionApplies)
 
 structure TaxingMasterDecision where
   workNecessaryOrProperForJustice : Prop
