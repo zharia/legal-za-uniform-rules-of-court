@@ -79,7 +79,8 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 - [x] Removed two vacuous reflexivity theorems from the initial core and replaced them with a meaningful action/application constructor-disjointness theorem.
 - [x] CI failure diagnosed: `lean-action` auto-configuration required a Lake manifest that the repository did not contain.
 - [x] CI workflow changed to install the declared toolchain, run `lake update`, then run `lake build`.
-- [x] Successful end-to-end CI build of the expanded model: GitHub Actions run [#9](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50274668200), commit `014823ae295c346722a4cdcce8a34dde252600b0` (Lean toolchain installation, `lake update` and `lake build` all succeeded).
+- [x] Diagnosed that earlier green CI runs were false assurance: Lake reported `Nothing to build` because the package had no default target. The workflow exit code alone did not prove compilation.
+- [x] Declared the Lean library with `@[default_target]` and explicitly listed all three module roots. The first genuinely compiling CI run is pending.
 
 ## 3. Outstanding formalisation work
 
