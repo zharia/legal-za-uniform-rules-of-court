@@ -491,4 +491,47 @@ theorem additional_schedule_transcriptions_have_one_second_schedule_form :
       (fun form => form.schedule == .second)).length = 1 := by decide
 
 
+/-! ## Complete active Schedule transcription set
+
+The three source groups above comprise every currently active Schedule
+identifier in the catalogue: the 23 GN R.3397/2023 substitutions, the 14
+additional forms, and Form 16B inserted by GN R.7531/2026. This is a
+catalogue-coverage theorem only; source currency and field semantics remain
+separately qualified in the Markdown audit.
+-/
+
+def form16BIdentifier : ScheduleFormId :=
+  { schedule := .first, identifier := "16B" }
+
+def transcribedActiveScheduleForms : List ScheduleFormId :=
+  formsSubstitutedByGNR3397 ++ additionalScheduleTranscriptions ++
+    [form16BIdentifier]
+
+def activeScheduleCatalogueForms : List ScheduleFormId :=
+  ((firstScheduleRecords.filter
+    (fun record => record.status == .active)).map
+      (fun record => record.form)) ++
+  ((secondScheduleRecords.filter
+    (fun record => record.status == .active)).map
+      (fun record => record.form)) ++
+  [form16BIdentifier]
+
+theorem transcribed_active_schedule_forms_have_thirty_eight_entries :
+    transcribedActiveScheduleForms.length = 38 := by decide
+
+theorem transcribed_active_schedule_forms_have_no_duplicate_ids :
+    transcribedActiveScheduleForms.Nodup := by decide
+
+theorem transcribed_active_schedule_forms_match_active_catalogue :
+    List.Perm activeScheduleCatalogueForms transcribedActiveScheduleForms := by decide
+
+theorem active_first_schedule_catalogue_has_twenty_eight_entries :
+    (firstScheduleRecords.filter
+      (fun record => record.status == .active)).length = 28 := by decide
+
+theorem active_second_schedule_catalogue_has_nine_entries :
+    (secondScheduleRecords.filter
+      (fun record => record.status == .active)).length = 9 := by decide
+
+
 end SouthAfricanUniformRules
