@@ -45,7 +45,6 @@ def ValidCriminalSubpoenaService (s : CriminalSubpoenaService) : Prop :=
 /-! ## Rule 55 — Circuit Court criminal process -/
 
 structure CircuitCriminalProcess where
-  processMayIssueBeforeSittingDateAppointed : Prop
   issuedByRegistrarOrPermittedClerk : Prop
   arrestAndBailProcessRequired : Prop
   arrestAndBailProcessIssuedByMagistrateOrJudge : Prop
@@ -55,7 +54,6 @@ structure CircuitCriminalProcess where
   directedToSheriff : Prop
 
 def ValidCircuitCriminalProcess (p : CircuitCriminalProcess) : Prop :=
-  p.processMayIssueBeforeSittingDateAppointed ∧
   p.issuedByRegistrarOrPermittedClerk ∧
   (p.arrestAndBailProcessRequired →
     p.arrestAndBailProcessIssuedByMagistrateOrJudge) ∧
@@ -162,6 +160,8 @@ inductive SheriffTariffItem
   | service
   | attemptedService
   | travelPerKilometre
+  | separateDocument
+  | urgentAdditionalFee
   deriving DecidableEq, Repr
 
 /-- Amounts are in South African cents and reflect only the listed entries
@@ -171,6 +171,8 @@ def sheriffTariffCents : SheriffTariffItem → Nat
   | .service => 9900
   | .attemptedService => 7400
   | .travelPerKilometre => 750
+  | .separateDocument => 1600
+  | .urgentAdditionalFee => 33000
 
 structure SheriffAccount where
   inFormaPauperisService : Prop
@@ -181,6 +183,7 @@ structure SheriffAccount where
   leastExpensiveMethodUsed : Prop
   reasonableObjectionToLeastExpensiveMethod : Prop
   alternativeMethodRequestedAtMandatorExpense : Prop
+  taxingOfficerDeterminesFeeDispute : Prop
   requestToTaxAccount : Prop
   daysAfterAccountRendered : Nat
 
@@ -192,6 +195,7 @@ def ValidSheriffAccount (a : SheriffAccount) : Prop :=
     (a.leastExpensiveMethodUsed ∨
       a.reasonableObjectionToLeastExpensiveMethod ∨
       a.alternativeMethodRequestedAtMandatorExpense)) ∧
+  (a.requestToTaxAccount → a.taxingOfficerDeterminesFeeDispute) ∧
   (a.requestToTaxAccount → a.daysAfterAccountRendered ≤ 90)
 
 structure UrgentSheriffInstruction where
