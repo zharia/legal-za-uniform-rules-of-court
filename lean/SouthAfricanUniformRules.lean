@@ -682,35 +682,40 @@ def ValidApplicationHearingAllocation
 structure UrgentApplicationAffidavit where
   circumstancesRenderingMatterUrgentSetOut : Prop
   reasonsSubstantialRedressCannotBeObtainedInDueCourseSetOut : Prop
-  courtDispensesWithOrdinaryFormsOrService : Prop
-  courtChoosesUrgentProcedure : Prop
-  orderGrantedInAbsence : Prop
 
 def ValidUrgentApplicationAffidavit (a : UrgentApplicationAffidavit) : Prop :=
   a.circumstancesRenderingMatterUrgentSetOut ∧
-  a.reasonsSubstantialRedressCannotBeObtainedInDueCourseSetOut ∧
-  (a.courtDispensesWithOrdinaryFormsOrService →
-    a.courtChoosesUrgentProcedure)
+  a.reasonsSubstantialRedressCannotBeObtainedInDueCourseSetOut
+
+def CourtMayDispenseWithOrdinaryFormsAndService
+    (a : UrgentApplicationAffidavit) : Prop :=
+  ValidUrgentApplicationAffidavit a
+
+def CourtMayDisposeOfUrgentMatterAtOtherTimePlaceOrManner
+    (a : UrgentApplicationAffidavit) : Prop :=
+  ValidUrgentApplicationAffidavit a
 
 structure ApplicationReturnDayAnticipation where
   orderGrantedExParte : Prop
+  returnDayAnticipated : Prop
   noticeHoursBeforeAnticipatedReturnDay : Nat
 
 def ValidApplicationReturnDayAnticipation
     (a : ApplicationReturnDayAnticipation) : Prop :=
-  a.orderGrantedExParte →
+  (a.orderGrantedExParte ∧ a.returnDayAnticipated) →
     a.noticeHoursBeforeAnticipatedReturnDay ≥ 24
 
 structure MasterPreFilingReport where
-  applicationConcernsEstateOrPersonUnderDisability : Prop
+  applicationConcernsEstateOrPersonUnderDisabilityOrTrust : Prop
   applicationCopySubmittedToMasterBeforeRegistrarFiling : Prop
-  proposedCuratorSubmittedForMastersReport : Prop
-  masterReportObtained : Prop
+  proposedCuratorOrTrustOfficer : Prop
+  proposedPersonSubmittedToMasterBeforeRegistrarFiling : Prop
 
 def ValidMasterPreFilingReport (a : MasterPreFilingReport) : Prop :=
-  a.applicationConcernsEstateOrPersonUnderDisability →
+  a.applicationConcernsEstateOrPersonUnderDisabilityOrTrust →
     (a.applicationCopySubmittedToMasterBeforeRegistrarFiling ∧
-      (a.proposedCuratorSubmittedForMastersReport → a.masterReportObtained))
+      (a.proposedCuratorOrTrustOfficer →
+        a.proposedPersonSubmittedToMasterBeforeRegistrarFiling))
 
 structure AffidavitStrikeOutApplication where
   matterScandalousVexatiousOrIrrelevant : Prop
@@ -756,12 +761,14 @@ def ValidApplicationAffidavitReferral
 structure ApplicationRenewalPermission where
   courtGrantsLeaveToRenew : Prop
   renewedOnSamePapers : Prop
-  furtherAffidavitsAddedAsCaseRequires : Prop
+  furtherAffidavitsRequired : Prop
+  furtherAffidavitsAdded : Prop
 
 def ValidApplicationRenewalPermission
     (r : ApplicationRenewalPermission) : Prop :=
   r.courtGrantsLeaveToRenew →
-    (r.renewedOnSamePapers ∧ r.furtherAffidavitsAddedAsCaseRequires)
+    (r.renewedOnSamePapers ∧
+      (r.furtherAffidavitsRequired → r.furtherAffidavitsAdded))
 
 structure InterlocutoryApplication where
   incidentalToPendingProceedings : Prop
