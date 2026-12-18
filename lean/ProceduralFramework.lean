@@ -563,6 +563,40 @@ theorem rule2_commencement_skips_public_holiday :
       some { year := 2024, month := 3, day := 5 } := by
   decide
 
+
+/-! ## Express repeal provenance
+
+These records preserve only repeal notices explicitly present in the supplied
+consolidation. A repealed subrule is not treated as operative law.
+-/
+
+structure RepealProvenance where
+  rule : RuleId
+  provision : String
+  instrument : String
+  gazette : String
+  effectiveDate : String
+  deriving DecidableEq, Repr
+
+def expressRepealProvenance : List RepealProvenance :=
+  [ { rule := .r7, provision := "Rule 7(5)(b)", instrument := "GNR 2021", gazette := "G. 3304", effectiveDate := "15 November 1971" }
+  , { rule := .r9, provision := "Rule 9", instrument := "GN 992", gazette := "G. 35932", effectiveDate := "1 January 2013" }
+  , { rule := .r57, provision := "Rule 57(12)", instrument := "GNR 1603", gazette := "G. 45645", effectiveDate := "1 February 2022" }
+  , { rule := .r57, provision := "Rule 57(16)", instrument := "GNR 1603", gazette := "G. 45645", effectiveDate := "1 February 2022" }
+  ]
+
+theorem express_repeal_provenance_has_four_entries :
+    expressRepealProvenance.length = 4 := by decide
+
+theorem rule57_repealed_subrules_are_12_and_16 :
+    (expressRepealProvenance.filter (fun repeal => repeal.rule == .r57)).map
+      (fun repeal => repeal.provision) =
+        ["Rule 57(12)", "Rule 57(16)"] := by decide
+
+theorem rule7_repealed_provision_is_5b :
+    (expressRepealProvenance.filter (fun repeal => repeal.rule == .r7)).map
+      (fun repeal => repeal.provision) = ["Rule 7(5)(b)"] := by decide
+
 /-! ## Version and amendment provenance -/
 
 structure SourceVersion where
