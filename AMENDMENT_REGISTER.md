@@ -139,4 +139,4 @@ The official [Rules Board invitations-to-comment page](https://www.justice.gov.z
 
 ## Calendar provenance update
 
-Local-division calendars and future term calendars remain separate calendar work; Directive 1/2025 now supplies the 2028–2036 national Superior Court terms and Easter recesses. The 2028–2036 schedule is formalised in `ProceduralFramework.lean` and documented in [docs/PUBLIC_HOLIDAY_CALENDAR.md](docs/PUBLIC_HOLIDAY_CALENDAR.md). The 64 combined term/recess windows and 16 Easter recess periods passed Lean CI [#329](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50356772012).
+Local-division calendars and term calendars beyond 2036 remain separate calendar work; Directive 1/2025 now supplies the 2028–2036 national Superior Court terms and Easter recesses. The 2028–2036 schedule is formalised in `ProceduralFramework.lean` and documented in [docs/PUBLIC_HOLIDAY_CALENDAR.md](docs/PUBLIC_HOLIDAY_CALENDAR.md). The 64 combined term/recess windows and 16 Easter recess periods passed Lean CI [#329](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50356772012).
