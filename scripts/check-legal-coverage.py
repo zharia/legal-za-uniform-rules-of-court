@@ -70,3 +70,17 @@ print(
     "11 boundary criteria, nine Division directive indexes, and the primary-sourced "
     "20-field Form 25 catalogue."
 )
+
+rule_inventory = (root / "docs/RULE_SUBRULE_INVENTORY.md").read_text()
+inventory_rows = [
+    line for line in rule_inventory.splitlines()
+    if re.match(r"^\\|\\s*(?:[0-9]+[A-Z]?)\\s*\\|", line)
+]
+inventory_ids = [
+    re.match(r"^\\|\\s*([0-9]+[A-Z]?)\\s*\\|", line).group(1)
+    for line in inventory_rows
+]
+assert len(inventory_ids) == 91, f"expected 91 Rule inventory rows, got {len(inventory_ids)}"
+assert len(set(inventory_ids)) == 91, "duplicate Rule inventory identifier"
+assert set(inventory_ids) == {line.split("|")[1].strip() for line in rule_section.splitlines()
+    if re.match(r"^\\|\\s*[0-9]+[A-Z]?\\s*\\|", line)}, "Rule inventory differs from source coverage"
