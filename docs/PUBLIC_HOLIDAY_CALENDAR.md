@@ -18,7 +18,7 @@ Gregorian Easter is calculated with the Meeus/Jones/Butcher computus. If a liste
 
 ## Verified nationwide one-off proclamations
 
-The following section 2A proclamations are represented as dated records in `southAfricanPublicHolidayProclamations2021To2026` and automatically included in the calendar.
+The following nine section 2A proclamations (ten declared dates) are represented as dated records in `southAfricanPublicHolidayProclamations1999To2026` and automatically included in the calendar.
 
 | Date | Proclamation | Gazette | Published |
 |---|---|---|---|
@@ -35,7 +35,7 @@ The following section 2A proclamations are represented as dated records in `sout
 
 The 4 November 2026 local-government election day is therefore a public holiday even though it is not one of the 12 recurring Schedule 1 dates.
 
-The model includes the verified nationwide proclamations listed above. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Sunday observance is also applied to these proclaimed dates and to caller-supplied one-off dates. Later proclamations and geographically limited declarations must be supplied explicitly until added to the versioned catalogue.
+The model includes ten date entries across nine verified nationwide proclamations from 1999–2026. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Sunday observance is also applied to these proclaimed dates and to caller-supplied one-off dates. Later proclamations and geographically limited declarations must be supplied explicitly until added to the versioned catalogue.
 
 ## Published Superior Court terms and recesses
 
@@ -60,7 +60,7 @@ The schedule is national and statutory/administrative in scope. It does not enco
 - Gregorian date validation, ordinal and weekday calculation;
 - Easter Sunday calculation for Gregorian years from 1583 onward;
 - recurring statutory holidays and Sunday observance;
-- the five verified nationwide one-off proclamations listed above;
+- the ten verified nationwide proclamation dates listed above;
 - explicit caller-supplied additional dates for later or geographically specific proclamations;
 - inclusive date-ordered calendar generation for deadline counting and Rule 2 term-boundary calculations;
 - the 2026–2027 published Superior Court term/recess windows.
