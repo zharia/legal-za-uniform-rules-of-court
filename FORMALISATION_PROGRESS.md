@@ -36,6 +36,8 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Remaining work and acceptance criteria
 
+- [x] Added `docs/FORM_RULE_TRACEABILITY.md`, a 38-form explicit Rule-reference crosswalk with current-version source mapping (29 First Schedule, 9 Second Schedule). Pages CI now checks the complete active-form count and Schedule split. This is a textual crosswalk, not a complete governing-Rule analysis or field-level validation schema.
+
 - [x] Latest Pages CI run [#50410744584](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50410744584) passed JavaScript/site validation, all legal-coverage and provenance assertions, Chromium installation, local server startup and the full browser acceptance smoke suite. The deployed-site Chromium check remains separately recorded in [#50407595954](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50407595954).
 
 - [x] The 1,448-declaration Lean provenance inventory, 91-rule structural inventory, 123-row amendment map, 11 boundary criteria, nine Division indexes, North West directive evidence and Form 25 catalogue all passed the legal consistency check. Pages CI also passed the local Chromium browser suite in [#50410509115](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50410509115).
