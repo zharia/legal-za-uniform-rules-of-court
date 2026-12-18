@@ -126,6 +126,7 @@ def DeemedAdmitted (expresslyDeniedOrAdmitted : Bool) : Prop :=
   expresslyDeniedOrAdmitted = false
 
 theorem unaddressed_allegation_is_deemed_admitted
+    (expresslyDeniedOrAdmitted : Bool)
     (h : expresslyDeniedOrAdmitted = false) :
     DeemedAdmitted expresslyDeniedOrAdmitted := h
 
