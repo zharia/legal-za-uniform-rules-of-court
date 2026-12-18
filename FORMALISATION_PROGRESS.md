@@ -303,7 +303,7 @@ The source formalisation is complete only when:
   discretionary court order are represented. Striking out is not automatic.
 - [x] Added machine-checked consequence theorems for the Rule 30 and 30A
   remedy gateways.
-- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 20 form bodies located in GN R.3397/2023 but not yet transcribed, 24 other active forms still lacking verified primary sources (19 First Schedule and 5 Second Schedule), local-division calendars and independent legal review.
+- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 20 form bodies located in GN R.3397/2023 but not yet transcribed; 24 other active forms remain (19 First Schedule and 5 Second Schedule), of which five have official DoJ portal PDFs with unresolved currency and 19 still lack a located primary text; local-division calendars and independent legal review.
 
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
@@ -316,7 +316,7 @@ The source formalisation is complete only when:
 - [x] Added a form-source audit explaining the primary-source boundary, portal coverage and why the remaining form bodies are not safely reconstructible from titles or legacy PDFs.
 - [x] Added the Rules Board's 10 and 11 December 2026 proposals to the amendment register as proposals only: proposed Rule 1/4 service-of-process amendments (comments due 27 February 2027) and proposed online-portal sheriff interpleader tariff item (comments due 12 February 2027). Neither is treated as enacted law.
 - [ ] Transcribe and model the 20 complete form bodies already located in GN R.3397/2023 and reconcile the First Schedule Form 21 version with the later 22 November 2024 Department PDF/GN R.5560 changes.
-- [ ] Locate primary sources for the remaining 19 First Schedule and 5 Second Schedule form bodies; reconcile all forms against later Gazette amendments before calling them current.
+- [ ] Locate primary sources for 19 active forms not present in GN R.3397/2023; resolve currency of the five official DoJ portal references (Forms 2, 6, 17, F and H); reconcile all forms against later Gazette amendments before calling them current.
 - [ ] Complete field-level schemas and validation predicates for every active form after source transcription and independent comparison.
 
 
