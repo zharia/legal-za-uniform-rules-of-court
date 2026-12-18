@@ -1092,6 +1092,16 @@ inductive DeadlineExpiryAdjustment
 /-- Resolve a day-based rule deadline to a Gregorian date. The caller supplies
     bounded search fuel and explicitly chooses whether the general next-court-
     day extension applies. This avoids silently applying Rule 1 to exceptions. -/
+def directCalendarDeadlineExpiry (spec : DeadlineSpecification) :
+    Option Nat :=
+  if spec.requirement.unit == .calendarDays &&
+      spec.excludedDays == [] &&
+      !spec.excludesPublicHolidays &&
+      spec.firstDayExcluded &&
+      spec.lastDayIncluded then
+    some spec.requirement.amount
+  else none
+
 def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
     (triggerDate : GregorianDate) (searchFuel : Nat)
     (adjustment : DeadlineExpiryAdjustment) (adjustmentFuel : Nat)
@@ -1099,35 +1109,35 @@ def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
     Option GregorianDate :=
   match spec.requirement.unit with
   | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
-      let expiryOffset := (List.range (searchFuel + 1)).find? (fun offset =>
-        match addGregorianDays triggerDate offset with
-        | none => false
-        | some candidate =>
-            match countSouthAfricanDeadlineDays spec triggerDate candidate
-                additionalDeclaredHolidays with
-            | none => false
-            | some counted => spec.requirement.amount ≤ counted)
-      match expiryOffset with
+      let baseExpiry :=
+        match directCalendarDeadlineExpiry spec with
+        | some offset => addGregorianDays triggerDate offset
+        | none =>
+            let expiryOffset := (List.range (searchFuel + 1)).find? (fun offset =>
+              match addGregorianDays triggerDate offset with
+              | none => false
+              | some candidate =>
+                  match countSouthAfricanDeadlineDays spec triggerDate candidate
+                      additionalDeclaredHolidays with
+                  | none => false
+                  | some counted => spec.requirement.amount ≤ counted)
+            expiryOffset.bind (addGregorianDays triggerDate)
+      match baseExpiry with
       | none => none
-      | some offset =>
-          match addGregorianDays triggerDate offset with
-          | none => none
-          | some baseExpiry =>
-              match adjustment with
-              | .none => some baseExpiry
-              | .nextCourtDay =>
-                  let adjustmentOffset := (List.range (adjustmentFuel + 1)).find?
-                    (fun offset =>
-                      match addGregorianDays baseExpiry offset with
+      | some baseDate =>
+          match adjustment with
+          | .none => some baseDate
+          | .nextCourtDay =>
+              let adjustmentOffset := (List.range (adjustmentFuel + 1)).find?
+                (fun offset =>
+                  match addGregorianDays baseDate offset with
+                  | none => false
+                  | some candidate =>
+                      match southAfricanCalendarDay candidate additionalDeclaredHolidays with
                       | none => false
-                      | some candidate =>
-                          match southAfricanCalendarDay candidate
-                              additionalDeclaredHolidays with
-                          | none => false
-                          | some classification => isCourtDayBool classification)
-                  adjustmentOffset.bind (addGregorianDays baseExpiry)
+                      | some classification => isCourtDayBool classification)
+              adjustmentOffset.bind (addGregorianDays baseDate)
   | .hours | .minutes | .months | .years | .courtFixedPeriod => none
-
 def southAfricanDeadlineSatisfiedBetween (spec : DeadlineSpecification)
     (triggerDate expiryDate : GregorianDate)
     (additionalDeclaredHolidays : List GregorianDate := []) : Option Bool :=
