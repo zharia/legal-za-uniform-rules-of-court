@@ -236,6 +236,27 @@ theorem one_second_schedule_form_still_needs_primary_source :
     (activeFormsStillNeedingPrimarySource.filter
       (fun form => form.schedule == .second)).length = 1 := by decide
 
+def expectedActiveFormsStillNeedingPrimarySource : List ScheduleFormId :=
+  [ { schedule := .first, identifier := "2" }
+  , { schedule := .first, identifier := "2(A)" }
+  , { schedule := .first, identifier := "2B" }
+  , { schedule := .first, identifier := "2C" }
+  , { schedule := .first, identifier := "9" }
+  , { schedule := .first, identifier := "10" }
+  , { schedule := .first, identifier := "16A" }
+  , { schedule := .first, identifier := "17" }
+  , { schedule := .first, identifier := "20A" }
+  , { schedule := .first, identifier := "21A" }
+  , { schedule := .first, identifier := "25" }
+  , { schedule := .first, identifier := "26" }
+  , { schedule := .first, identifier := "27" }
+  , { schedule := .second, identifier := "D" }
+  ]
+
+theorem active_form_source_gap_matches_exact_identifiers :
+    activeFormsStillNeedingPrimarySource =
+      expectedActiveFormsStillNeedingPrimarySource := by decide
+
 inductive Form16BField
   | division
   | caseNumber
