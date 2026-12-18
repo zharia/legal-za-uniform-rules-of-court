@@ -544,11 +544,13 @@ structure Rule70TaxationJurisdiction where
   attorneyActingInProfessionalCapacity : Prop
   workIsLitigious : Prop
   anotherOfficerEmpoweredToTax : Prop
+  taxingMasterTaxesBill : Prop
   mandateAcceptedBeforeApplicableSubruleCommencement : Prop
   priorTaxationProvisionsContinueForMandate : Prop
 
 def ValidRule70TaxationJurisdiction (j : Rule70TaxationJurisdiction) : Prop :=
-  (¬ j.anotherOfficerEmpoweredToTax →
+  (j.anotherOfficerEmpoweredToTax → ¬ j.taxingMasterTaxesBill) ∧
+  (j.taxingMasterTaxesBill →
     (j.servicesActuallyRenderedByAttorney ∧
       j.attorneyActingInProfessionalCapacity ∧ j.workIsLitigious)) ∧
   (j.mandateAcceptedBeforeApplicableSubruleCommencement →
