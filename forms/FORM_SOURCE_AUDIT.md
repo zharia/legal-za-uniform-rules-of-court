@@ -48,13 +48,13 @@ GN R.7531 supplies the complete Form 16B text in the Gazette itself. The reposit
 
 ## Outstanding source dependencies
 
-The following cannot responsibly be completed from the currently verified material:
+The remaining source-specific dependency is narrow:
 
-- Full current printable bodies for First Schedule Forms 20A, 21A, 25, 26 and 27 and Second Schedule Form D;
-- Exact current versions of forms where GN R.3397/2023 or later instruments substituted the form;
-- The three active Department portal PDFs (Forms 2, 2(A) and 17) whose currency has not yet been reconciled against later Gazette amendments.
+- Obtain and compare the primary Gazette form page for Form 25 under GN R.518/2009. The current working transcription is based on the 26 June 2009 Juta consolidation, which identifies the substitution instrument.
+- Independently proofread all working transcriptions against primary Gazette page images, including current Forms 2, 2(A) and 17.
+- Complete field-level schemas, validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 
-A future extraction must record, for every form, the controlling Gazette, publication and commencement dates, page references, exact form identifier, current/repealed status, source file hash, transcription status and independent verification. Where no current official source is available, the entry must remain a documented source gap rather than a reconstructed template.
+The Department portal copies of Forms 2, 2(A) and 17 are now positively identified as legacy versions. Form D's operative body is sourced from the Department-hosted original Rules PDF and is not an outstanding source dependency.
 
 ## Operational rule
 
