@@ -722,4 +722,93 @@ def ValidInterpleaderNotice (i : InterpleaderNotice) : Prop :=
   i.applicantAffidavitNoCollusion ∧
   i.applicantUndertakesToAbideByCourtDirection
 
+
+/-! ## Rule 10A — constitutional and other validity challenges -/
+
+structure LawValidityChallenge where
+  validityOfLawChallenged : Prop
+  responsibleProvincialOrNationalExecutiveAuthoritiesJoined : Prop
+
+def ValidLawChallengeJoinder (c : LawValidityChallenge) : Prop :=
+  c.validityOfLawChallenged →
+    c.responsibleProvincialOrNationalExecutiveAuthoritiesJoined
+
+structure RulesBoardChallenge where
+  validityOfRulesBoardRuleChallenged : Prop
+  noticeServedOnRulesBoardAtTimeOfChallenge : Prop
+  basisOfChallengeAndReferencedDocumentsServed : Prop
+
+def ValidRulesBoardChallenge (c : RulesBoardChallenge) : Prop :=
+  c.validityOfRulesBoardRuleChallenged →
+    (c.noticeServedOnRulesBoardAtTimeOfChallenge ∧
+      c.basisOfChallengeAndReferencedDocumentsServed)
+
+/-! ## Rule 45 — execution and attachment of movables -/
+
+structure ExecutionWritIssue where
+  judgmentCreditorRequestsWrit : Prop
+  writSubstantiallyInForm18 : Prop
+  costsTaxedOrFixedSumAgreedInWriting : Prop
+
+def ValidExecutionWritIssue (w : ExecutionWritIssue) : Prop :=
+  w.judgmentCreditorRequestsWrit ∧ w.writSubstantiallyInForm18
+
+def CostsMayBeIncludedInExecutionProcess
+    (w : ExecutionWritIssue) : Prop :=
+  w.costsTaxedOrFixedSumAgreedInWriting
+
+structure MovableAttachment where
+  satisfactionDemanded : Prop
+  debtorFailsToSatisfyWrit : Prop
+  debtorFailsToPointOutSufficientMovables : Prop
+  sheriffSearchesForMovables : Prop
+  propertyInventoried : Prop
+  demandMadePersonally : Prop
+  debtorGivenWrittenAttachmentNoticeAndInventory : Prop
+  debtorWhereaboutsUnknown : Prop
+
+def ValidMovableAttachment (a : MovableAttachment) : Prop :=
+  a.satisfactionDemanded ∧ a.debtorFailsToSatisfyWrit ∧
+  (a.debtorFailsToPointOutSufficientMovables → a.sheriffSearchesForMovables) ∧
+  a.propertyInventoried ∧
+  (¬ a.demandMadePersonally ∧ ¬ a.debtorWhereaboutsUnknown →
+    a.debtorGivenWrittenAttachmentNoticeAndInventory)
+
+structure MovableExecutionSale where
+  publicAuction : Prop
+  advertisedInLocalNewspaper : Prop
+  daysFromSeizureToSale : Nat
+  perishableGoods : Prop
+  debtorConsentsOrCreditorIndemnifiesSheriff : Prop
+
+def ValidMovableExecutionSale (s : MovableExecutionSale) : Prop :=
+  (s.perishableGoods →
+    s.debtorConsentsOrCreditorIndemnifiesSheriff) ∧
+  (¬ s.perishableGoods →
+    (s.publicAuction ∧ s.advertisedInLocalNewspaper ∧
+      s.daysFromSeizureToSale ≥ 15))
+
+/-! ## Rule 49A — criminal appeals to the full court -/
+
+structure CriminalFullCourtAppeal where
+  leaveToAppealGranted : Prop
+  daysAfterLeaveToAddressNotice : Nat
+  addressNoticeDeliveredToRegistrarAndProsecutor : Prop
+  writtenArgumentReferencesRecordAndAuthorities : Prop
+  fourArgumentCopiesFiled : Prop
+  appealSetDownByRegistrar : Prop
+  recordResponsibilityDischarged : Prop
+  appellantUnrepresented : Prop
+  prosecutorAssumesRecordResponsibility : Prop
+
+def ValidCriminalFullCourtAppeal (a : CriminalFullCourtAppeal) : Prop :=
+  (a.leaveToAppealGranted →
+    (a.daysAfterLeaveToAddressNotice ≤ 10 ∧
+      a.addressNoticeDeliveredToRegistrarAndProsecutor)) ∧
+  a.writtenArgumentReferencesRecordAndAuthorities ∧
+  a.fourArgumentCopiesFiled ∧ a.appealSetDownByRegistrar ∧
+  (a.appellantUnrepresented →
+    a.prosecutorAssumesRecordResponsibility) ∧
+  a.recordResponsibilityDischarged
+
 end SouthAfricanUniformRules
