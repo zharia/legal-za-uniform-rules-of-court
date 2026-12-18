@@ -872,8 +872,15 @@ def ValidRule6AffidavitPeriods (p : Rule6AffidavitPeriods) : Prop :=
   rule6CountableDays p.replyingAffidavitPeriodDates
     p.urgentOrRule43Exception ≥ 10
 
-def MaySeekReconsiderationOfUrgentOrder
-    (orderGrantedInAbsence : Prop) : Prop := orderGrantedInAbsence
+structure UrgentOrderReconsideration where
+  orderGrantedInAbsence : Prop
+  affectedPersonChoosesReconsideration : Prop
+  noticeOfReconsiderationDelivered : Prop
+
+def ValidUrgentOrderReconsideration
+    (r : UrgentOrderReconsideration) : Prop :=
+  r.affectedPersonChoosesReconsideration →
+    (r.orderGrantedInAbsence ∧ r.noticeOfReconsiderationDelivered)
 
 structure ApplicationAffidavitReferral where
   cannotProperlyBeDecidedOnAffidavit : Prop
