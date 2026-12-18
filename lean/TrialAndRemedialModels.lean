@@ -766,6 +766,80 @@ def MayApplyForSettlementJudgment
   s.settlementNotCarriedOut ∧ s.proceedingsNotWithdrawn ∧
   s.atLeastFiveDaysNotice
 
+
+structure WithdrawalCosts where
+  costsConsentIncludedInWithdrawalNotice : Prop
+  taxingMasterTaxesCostsOnOtherPartyRequest : Prop
+  noCostsConsentIncluded : Prop
+  otherPartyAppliesOnNoticeForCosts : Prop
+
+def ValidWithdrawalCosts (c : WithdrawalCosts) : Prop :=
+  (c.costsConsentIncludedInWithdrawalNotice →
+    c.taxingMasterTaxesCostsOnOtherPartyRequest) ∧
+  (c.noCostsConsentIncluded →
+    c.otherPartyAppliesOnNoticeForCosts)
+
+structure AbandonmentOfJudgment where
+  partyHasFavourableDecisionOrJudgment : Prop
+  abandonmentInWholeOrPart : Prop
+  noticeOfAbandonmentDelivered : Prop
+  abandonedPartCeasesToHaveEffect : Prop
+  costsConsequencesApplyMutatisMutandis : Prop
+
+def ValidAbandonmentOfJudgment (a : AbandonmentOfJudgment) : Prop :=
+  a.abandonmentInWholeOrPart →
+    (a.partyHasFavourableDecisionOrJudgment ∧
+      a.noticeOfAbandonmentDelivered ∧
+      a.abandonedPartCeasesToHaveEffect ∧
+      a.costsConsequencesApplyMutatisMutandis)
+
+structure SettlementOrPostponementNotice where
+  settlementOrAgreementToPostponeOrWithdrawReached : Prop
+  plaintiffOrApplicantAttorneyInformsRegistrarImmediately : Prop
+
+def ValidSettlementOrPostponementNotice
+    (s : SettlementOrPostponementNotice) : Prop :=
+  s.settlementOrAgreementToPostponeOrWithdrawReached →
+    s.plaintiffOrApplicantAttorneyInformsRegistrarImmediately
+
+structure Rule42VariationScope where
+  ambiguityOrPatentErrorOrOmissionGround : Prop
+  variationLimitedToExtentOfAmbiguityErrorOrOmission : Prop
+  courtActsMeroMotu : Prop
+  affectedPartyApplies : Prop
+  affectedPartiesNotifiedOfProposedOrder : Prop
+
+def ValidRule42VariationScope (v : Rule42VariationScope) : Prop :=
+  (v.ambiguityOrPatentErrorOrOmissionGround →
+    v.variationLimitedToExtentOfAmbiguityErrorOrOmission) ∧
+  ((v.courtActsMeroMotu ∨ v.affectedPartyApplies) →
+    v.affectedPartiesNotifiedOfProposedOrder)
+
+structure Rule47SecurityOrder where
+  liabilityContested : Prop
+  securityNotFurnishedWithinTenDays : Prop
+  applicationOnNotice : Prop
+  courtOrdersSecurity : Prop
+  proceedingsStayedUntilCompliance : Prop
+  securityNotGivenWithinReasonableTime : Prop
+  courtDismissesProceedingsOrStrikesPleadingOrMakesOtherOrder : Prop
+  registrarDirectsFormAmountAndManner : Prop
+  courtOrPartiesDirectOtherwise : Prop
+  originalSecurityInsufficient : Prop
+  beneficiaryAppliesToIncreaseSecurity : Prop
+  interestedPartiesNotified : Prop
+  registrarIncreasesSecurity : Prop
+
+def ValidRule47SecurityOrder (s : Rule47SecurityOrder) : Prop :=
+  ((s.liabilityContested ∨ s.securityNotFurnishedWithinTenDays) →
+    (s.applicationOnNotice →
+      (s.courtOrdersSecurity → s.proceedingsStayedUntilCompliance))) ∧
+  (s.securityNotGivenWithinReasonableTime →
+    s.courtDismissesProceedingsOrStrikesPleadingOrMakesOtherOrder) ∧
+  (¬ s.courtOrPartiesDirectOtherwise → s.registrarDirectsFormAmountAndManner) ∧
+  (s.originalSecurityInsufficient ∧ s.beneficiaryAppliesToIncreaseSecurity →
+    (s.interestedPartiesNotified → s.registrarIncreasesSecurity))
+
 /-! ## Rule 50 — civil appeals from magistrates' courts -/
 
 structure MagistratesCivilAppeal where
