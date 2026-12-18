@@ -1,0 +1,64 @@
+# South African Uniform Rules of Court — formalisation
+
+A source-grounded, machine-checkable model of the South African High Court Uniform Rules of Court, implemented in Lean 4.
+
+This repository brings together the supplied consolidated text, a canonical procedural ontology, a rule-by-rule source index and executable propositions about procedural requirements, deadlines, service, pleadings, evidence, execution, appeals, criminal process, curatorship and tariffs.
+
+> **Source boundary:** the encoded consolidation states that it is updated to **4 July 2025** and was last reviewed for updates on **30 May 2025**. This repository does not silently incorporate later amendments, statutes, case law, directives or local practice.
+
+## Why formalise procedural rules?
+
+Procedural rules are interdependent. A deadline may depend on the event that starts it, whether the period is expressed in court days, a recess exclusion, the mode of service, a court direction or a subsequent procedural state. Ordinary prose makes these dependencies difficult to audit systematically.
+
+Formalisation makes selected requirements explicit as typed data and logical predicates. Lean can then check that stated consequences follow from stated premises, expose inconsistent definitions, and provide a reusable foundation for procedural analysis, calendaring, document validation and legal-technology systems.
+
+A successful proof establishes a property of the encoded model. It does not, by itself, establish that the model is a complete or legally correct interpretation of the Rules.
+
+## Repository contents
+
+| Path | Purpose |
+| --- | --- |
+| `Uniform-Rules-of-Court-GG999-GNR48-19650112-SAFLII.pdf` | Supplied 180-page source PDF |
+| `Uniform-Rules-of-Court.md` | Searchable text conversion of the source |
+| `ONTOLOGY.md` | Canonical procedural vocabulary and relationships |
+| `SOURCE_COVERAGE.md` | Rule and Schedule source-location index |
+| `FORMALISATION_PROGRESS.md` | Authoritative completion ledger and known limitations |
+| `lean/` | Lean definitions, models, catalogues and theorems |
+| `lakefile.lean` | Lake project and explicit compilation roots |
+| `.github/workflows/lean.yml` | CI build and unfinished-proof guard |
+
+The Lean project is divided into seven modules:
+
+1. `SouthAfricanUniformRules` — foundational Rule 1 vocabulary.
+2. `ProceduralFramework` — identifiers, actors, procedural states, source references and temporal infrastructure.
+3. `RuleSpecificModels` — source-specific procedural requirements.
+4. `CivilActionSequenceModels` — pleading and civil-action sequences.
+5. `TrialAndRemedialModels` — trial, evidence, settlement and remedies.
+6. `CriminalAndTariffModels` — criminal procedure, curatorship and tariffs.
+7. `ScheduleFormCatalogue` — Schedule form and instrument identities.
+
+## Build
+
+Install the Lean toolchain declared in `lean-toolchain` and Lake, then run:
+
+```sh
+lake update
+lake build
+```
+
+CI performs the same Lake build and rejects `sorry`, `admit` and unapproved axiom declarations in the Lean source.
+
+## Current formalisation status
+
+The model currently catalogs 89 rule identifiers: 71 base Rules and 18 lettered Rules. Rule 9 is represented as repealed, with its source-stated effective date; the other identifiers have foundational or partial source-derived coverage. The Schedule catalogue contains 35 First Schedule and 10 Second Schedule entries. Tariff models preserve source omissions and malformed source text rather than inventing amounts.
+
+Coverage is **partial**, not exhaustive. The outstanding work and exact limitations are tracked in [FORMALISATION_PROGRESS.md](FORMALISATION_PROGRESS.md). These include unmodelled subrules and exceptions, incomplete historical amendment queries, jurisdiction-specific calendar data, missing Schedule form bodies in the supplied text conversion, unresolved tariff-source gaps and independent legal/source review.
+
+## Source and legal-use limitations
+
+- The supplied PDF and its text conversion are the controlling inputs for this project; consult the PDF where extraction has lost visual layout.
+- A source omission or ellipsis remains an omission. No missing legal text or tariff amount is inferred.
+- The model describes the supplied 4 July 2025 consolidation, not necessarily the Rules currently in force.
+- The repository is a research and formal-methods resource, not legal advice, a court-approved rules engine or a substitute for checking current primary legal sources and obtaining qualified legal advice.
+
+Contributions should identify the precise Rule and subrule, cite the supplied source location, preserve mandatory/optional/discretionary distinctions, and include meaningful Lean propositions. Do not mark a provision complete merely because it has a catalogue entry or compiles.
