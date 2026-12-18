@@ -32,3 +32,19 @@
 
 - Independent South African High Court procedural-law review of the explanatory content.
 - Exhaustive reconciliation of every subrule against the latest Gazette text and relevant division-specific practice directives.
+
+
+## Visual civil-procedure roadmap (18 December 2026)
+
+- [x] Rebuilt `#court-journey` as a dedicated visual, numbered process map covering orientation/route selection, commencement, service and delivery, response and issue definition, interlocutory/case-management steps, discovery and preparation, hearing/trial, judgment/costs, and post-judgment routes.
+- [x] Distinguished action and application routes at the commencement, response and hearing stages rather than presenting one universal linear path.
+- [x] Added direct links at each stage to the relevant Rule index entries and, where available, the detailed plain-language Rule explanations.
+- [x] Added a cross-cutting reference strip for e-Justice, delivery, filing, authentication and tariff provisions.
+- [x] Added responsive visual styling, keyboard-visible link focus inherited from the site design, semantic static HTML and print-friendly behaviour. No runtime dependency or JavaScript was added.
+- [x] Preserved the existing `#court-journey` anchor and navigation entry.
+- [ ] GitHub Actions Pages checks and deployment for this roadmap commit — pending at the time this ledger entry was written.
+- [ ] Published page visual inspection — not claimed until the deployed page can be retrieved and inspected.
+
+### Content boundary
+
+The roadmap is a navigational model, not a mandatory sequence or complete flowchart. Interlocutory steps and post-judgment options are conditional. Rule links identify useful starting points only; actual applicability depends on the proceeding, current Rule text, legislation, court orders and division-specific practice directives.
