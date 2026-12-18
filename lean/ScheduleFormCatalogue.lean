@@ -74,6 +74,49 @@ def secondScheduleRecords : List ScheduleEntryRecord :=
   , { form := { schedule := .second, identifier := "J" }, title := "Certificate of service of foreign process", status := .active, explicitRuleReference := none }
   ]
 
+/-- The 23 forms whose bodies are substituted in GN R.3397/2023. -/
+def formsSubstitutedByGNR3397 : List ScheduleFormId :=
+  [ { schedule := .first, identifier := "1" }
+  , { schedule := .first, identifier := "2A" }
+  , { schedule := .first, identifier := "3" }
+  , { schedule := .first, identifier := "7" }
+  , { schedule := .first, identifier := "8" }
+  , { schedule := .first, identifier := "11" }
+  , { schedule := .first, identifier := "12" }
+  , { schedule := .first, identifier := "13" }
+  , { schedule := .first, identifier := "14" }
+  , { schedule := .first, identifier := "15" }
+  , { schedule := .first, identifier := "16" }
+  , { schedule := .first, identifier := "18" }
+  , { schedule := .first, identifier := "19" }
+  , { schedule := .first, identifier := "20" }
+  , { schedule := .first, identifier := "21" }
+  , { schedule := .second, identifier := "A" }
+  , { schedule := .second, identifier := "B" }
+  , { schedule := .second, identifier := "C" }
+  , { schedule := .second, identifier := "E" }
+  , { schedule := .second, identifier := "F" }
+  , { schedule := .second, identifier := "H" }
+  , { schedule := .second, identifier := "I" }
+  , { schedule := .second, identifier := "J" }
+  ]
+
+theorem gn_r3397_substitutes_twenty_three_schedule_forms :
+    formsSubstitutedByGNR3397.length = 23 := by decide
+
+theorem gn_r3397_substitutes_fifteen_first_schedule_forms :
+    (formsSubstitutedByGNR3397.filter (fun f => f.schedule == .first)).length = 15 := by decide
+
+theorem gn_r3397_substitutes_eight_second_schedule_forms :
+    (formsSubstitutedByGNR3397.filter (fun f => f.schedule == .second)).length = 8 := by decide
+
+theorem gn_r3397_schedule_form_list_has_no_duplicates :
+    formsSubstitutedByGNR3397.Nodup := by decide
+
+theorem gn_r3397_does_not_insert_2026_form_16b :
+    formsSubstitutedByGNR3397.contains
+      { schedule := .first, identifier := "16B" } = false := by decide
+
 
 structure ScheduleRepealRecord where
   form : ScheduleFormId
