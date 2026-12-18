@@ -40,7 +40,7 @@
 | First | 21A | Notice to cancel sale of immovable property in terms of Rule 46(11)(a) | Rule 46(11) | GN R.1272/2017, effective 22 December 2017 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 25 | Notice in terms of section 309C(9) of the Criminal Procedure Act, 1977 | None extracted | GN R.518/2009, GG 32208, pp. 64–65, effective 15 June 2009 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 26 | Notice of intention to tax bill of costs | None extracted | GN R.107/2020, effective 9 March 2020; Rule 41A mediation election | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
-| First | 27 | Notice of agreement or opposition to mediation | None extracted | GN R.107/2020, effective 9 March 2020 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
+| First | 27 | Notice of agreement or opposition to mediation | None extracted from heading/body | GN R.107/2020, effective 9 March 2020; Rule 41A mediation notice | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | Second | D | Certificate of ownership and encumbrances: sale in execution of immovable property | None extracted | Department-hosted original Rules PDF, Second Schedule Form D | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 16B | Subpoena in criminal proceedings | None extracted | GN R.7531/2026, GG 54757, effective 3 July 2026 | forms/FORM_16B_CRIMINAL_SUBPOENA.md |
 | First | 21 | Conditions of sale in execution of immovable property (current substituted text) | Rule 46, Rule 46(14) | GN R.5560/2024, GG 51627, effective 27 December 2024 | forms/FORM_21_CURRENT_2024.md |
@@ -51,6 +51,7 @@
 - The 2023 Form 21 is historical text only; the active form is the GN R.5560/2024 substitution.
 - The additional Forms 2, 2(A) and 17 in the 14-form transcription file are legacy portal texts; the active working versions are selected from forms/FORM_2_2A_17_CURRENT.md.
 - Form 16B is a later addition under GN R.7531/2026, not part of GN R.3397/2023.
+- Form 27 is the prescribed mediation-position notice associated with Rule 41A; a six-declaration field schema is now present in lean/ScheduleFormCatalogue.lean.
 - Form 25's primary Gazette pages were image-checked and two section-reference errors corrected.
 - Form D's body is checked against the Department-hosted original Rules PDF; its current-version status is cross-checked against the 3 July 2026 consolidation.
 
