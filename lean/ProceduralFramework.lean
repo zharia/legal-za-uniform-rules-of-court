@@ -638,7 +638,7 @@ structure SouthAfricanPublicHolidayDeclaration where
   deriving DecidableEq, Repr
 
 def southAfricanPublicHolidayDeclarations1999To2026 :
-    List SouthAfricanPublicHolidayProclamation :=
+    List SouthAfricanPublicHolidayDeclaration :=
   [ { date := { year := 1999, month := 12, day := 31 }
       proclamation := "Proclamation 54 of 1999"
       gazette := "GG 20032"
@@ -712,13 +712,13 @@ def observedMondayAfterPublicHolidays (dates : List GregorianDate) :
     else none)
 
 def southAfricanDeclaredPublicHolidays (year : Nat) : List GregorianDate :=
-  let dates := (southAfricanPublicHolidayProclamations1999To2026.filter
+  let dates := (southAfricanPublicHolidayDeclarations1999To2026.filter
     (fun proclamation => proclamation.date.year == year)).map
-      SouthAfricanPublicHolidayProclamation.date
+      SouthAfricanPublicHolidayDeclaration.date
   dates ++ observedMondayAfterPublicHolidays dates
 
 theorem south_african_public_holiday_declaration_catalogue_has_sixteen_dates :
-    southAfricanPublicHolidayProclamations1999To2026.length = 16 := by decide
+    southAfricanPublicHolidayDeclarations1999To2026.length = 16 := by decide
 
 /-- Additional one-off dates must be supplied from the relevant proclamation;
     they are not guessed from the recurring statutory calendar. -/
