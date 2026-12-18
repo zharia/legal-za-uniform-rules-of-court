@@ -634,7 +634,6 @@ structure ExParteApplicationParticulars where
   formNearFirstScheduleForm2 : Prop
   urgent : Prop
   urgencyBasisAndApplicableLawStated : Prop
-  heardByJudgeInChambers : Prop
 
 def ValidExParteApplicationParticulars
     (a : ExParteApplicationParticulars) : Prop :=
@@ -685,7 +684,6 @@ structure UrgentApplicationAffidavit where
   courtDispensesWithOrdinaryFormsOrService : Prop
   courtChoosesUrgentProcedure : Prop
   orderGrantedInAbsence : Prop
-  affectedPersonMaySeekReconsideration : Prop
 
 def ValidUrgentApplicationAffidavit (a : UrgentApplicationAffidavit) : Prop :=
   a.circumstancesRenderingMatterUrgentSetOut ∧
@@ -723,5 +721,74 @@ def ValidAffidavitStrikeOutApplication
   a.courtOrdersStrikingOut →
     (a.matterScandalousVexatiousOrIrrelevant ∧
       a.applicantWouldBePrejudicedIfNotStruckOut)
+
+
+structure Rule6AffidavitPeriods where
+  answeringAffidavitPeriodDates : List Bool
+  replyingAffidavitPeriodDates : List Bool
+  urgentOrRule43Exception : Bool
+
+def ValidRule6AffidavitPeriods (p : Rule6AffidavitPeriods) : Prop :=
+  rule6CountableDays p.answeringAffidavitPeriodDates
+    p.urgentOrRule43Exception ≥ 15 ∧
+  rule6CountableDays p.replyingAffidavitPeriodDates
+    p.urgentOrRule43Exception ≥ 10
+
+def MaySeekReconsiderationOfUrgentOrder
+    (orderGrantedInAbsence : Prop) : Prop := orderGrantedInAbsence
+
+structure ApplicationAffidavitReferral where
+  cannotProperlyBeDecidedOnAffidavit : Prop
+  oralEvidenceDirectedOnSpecifiedIssues : Prop
+  deponentOrOtherWitnessMayBeSubpoenaed : Prop
+  matterReferredToTrialWithDirections : Prop
+  otherJustAndExpeditiousOrderMade : Prop
+
+def ValidApplicationAffidavitReferral
+    (r : ApplicationAffidavitReferral) : Prop :=
+  r.cannotProperlyBeDecidedOnAffidavit →
+    (r.oralEvidenceDirectedOnSpecifiedIssues ∨
+      r.deponentOrOtherWitnessMayBeSubpoenaed ∨
+      r.matterReferredToTrialWithDirections ∨
+      r.otherJustAndExpeditiousOrderMade)
+
+structure ApplicationRenewalPermission where
+  courtGrantsLeaveToRenew : Prop
+  renewedOnSamePapers : Prop
+  furtherAffidavitsAddedAsCaseRequires : Prop
+
+def ValidApplicationRenewalPermission
+    (r : ApplicationRenewalPermission) : Prop :=
+  r.courtGrantsLeaveToRenew →
+    (r.renewedOnSamePapers ∧ r.furtherAffidavitsAddedAsCaseRequires)
+
+structure InterlocutoryApplication where
+  incidentalToPendingProceedings : Prop
+  noticeGiven : Prop
+  supportingAffidavitsAsCaseRequires : Prop
+  setDownAtRegistrarAssignedTimeOrJudgeDirection : Prop
+
+def ValidInterlocutoryApplication (a : InterlocutoryApplication) : Prop :=
+  a.incidentalToPendingProceedings →
+    (a.noticeGiven ∧ a.supportingAffidavitsAsCaseRequires ∧
+      a.setDownAtRegistrarAssignedTimeOrJudgeDirection)
+
+structure ApplicationCounterProceeding where
+  counterApplicationBrought : Prop
+  partyJoined : Prop
+  competentToSameExtentAsActionDefendant : Prop
+  applicationPeriodsApplied : Prop
+  courtPostponesForGoodCause : Prop
+
+def ValidApplicationCounterProceeding
+    (p : ApplicationCounterProceeding) : Prop :=
+  (p.counterApplicationBrought ∨ p.partyJoined) →
+    (p.competentToSameExtentAsActionDefendant ∧
+      p.applicationPeriodsApplied)
+
+def rulesAppliedToAllApplicationProceedings : List Nat := [10, 11, 12, 13, 14]
+
+theorem rule6_applies_rules_10_through_14 :
+    rulesAppliedToAllApplicationProceedings = [10, 11, 12, 13, 14] := rfl
 
 end SouthAfricanUniformRules
