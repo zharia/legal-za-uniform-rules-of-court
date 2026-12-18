@@ -22,6 +22,8 @@ This project formalises source-derived procedural concepts from
 - [`CriminalAndTariffModels.lean`](CriminalAndTariffModels.lean) — selected
   criminal process, curatorship and tariff provisions in Rules 54–57A and
   68–70.
+- [`ScheduleFormCatalogue.lean`](ScheduleFormCatalogue.lean) — all Schedule
+  form/instrument titles and express repeal states; not invented form fields.
 
 The module coverage is intentionally conservative. A catalogue entry is not a
 formalisation of its operative subrules. See
@@ -38,7 +40,7 @@ lake update
 lake build
 ```
 
-The root Lake configuration explicitly sets the default target and all six
+The root Lake configuration explicitly sets the default target and all seven
 Lean module roots. The CI build therefore compiles the formalisation modules;
 it does not merely resolve the package.
 
