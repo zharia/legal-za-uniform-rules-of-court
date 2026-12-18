@@ -2231,7 +2231,12 @@ def ValidRule54IndictmentProcess2026
       p.noticeSpecifiesCourtSessionAndTime ∧
       p.writIndictmentAndNoticeDeliveredToSheriff ∧
       p.copiesForEachAccused ∧
-      (p.privateProsecution → p.privateProsecutionServiceCostsPaidToSheriff))
+      (p.privateProsecution →
+        ((p.issuer = .privateProsecutor ∨
+          p.issuer = .privateProsecutorLegalRepresentative) ∧
+          p.privateProsecutionServiceCostsPaidToSheriff)) ∧
+      (¬ p.privateProsecution →
+        p.issuer = .directorOfPublicProsecutions))
 
 inductive Rule54SubpoenaIssuer2026
   | directorOfPublicProsecutions
@@ -2273,7 +2278,12 @@ def ValidRule54CriminalSubpoena2026
     (s : Rule54CriminalSubpoena2026) : Prop :=
   s.issuedFromRegistrarOffice ∧ s.directedToSheriff ∧
   s.deliveredToSheriffForService ∧ s.sufficientCopiesForPersonsServed ∧
-  (s.privateProsecution → s.privateProsecutionCostsPaid) ∧
+  (s.privateProsecution →
+    ((s.issuer = .privateProsecutor ∨
+      s.issuer = .privateProsecutorLegalRepresentative) ∧
+      s.privateProsecutionCostsPaid)) ∧
+  (¬ s.privateProsecution →
+    s.issuer = .directorOfPublicProsecutions) ∧
   s.substantiallyCorrespondsWithForm16B ∧
   s.serviceBetweenSevenAndNineteenWherePossible ∧
   s.returnOfServiceSpecifiesMethod ∧
@@ -2304,6 +2314,32 @@ def ValidRule54ChangeOfTrialPlace2026
   a.applicationToChangePlaceOfTrial →
     (a.madeOnNotice ∧ a.madeByDPPOrAccused ∧
       a.courtMakesAppropriateOrder)
+
+
+
+structure Rule54CommittedForSentence2026 where
+  personCommittedForSentenceUnderSection121 : Prop
+  indictedBeforeHighCourt : Prop
+  broughtUpAtAnySittingForCriminalBusiness : Prop
+
+def ValidRule54CommittedForSentence2026
+    (s : Rule54CommittedForSentence2026) : Prop :=
+  (s.personCommittedForSentenceUnderSection121 ∧ s.indictedBeforeHighCourt) →
+    s.broughtUpAtAnySittingForCriminalBusiness
+
+structure Rule54UnpaidContemptFineWarrant2026 where
+  courtImposedContemptFine : Prop
+  fineNotDulyPaid : Prop
+  registrarFurnishesFineParticularsToSheriff : Prop
+  registrarDeliversCompletedWarrant : Prop
+  sheriffExecutesImmediatelyOnDelivery : Prop
+
+def ValidRule54UnpaidContemptFineWarrant2026
+    (w : Rule54UnpaidContemptFineWarrant2026) : Prop :=
+  (w.courtImposedContemptFine ∧ w.fineNotDulyPaid) →
+    (w.registrarFurnishesFineParticularsToSheriff ∧
+      w.registrarDeliversCompletedWarrant ∧
+      w.sheriffExecutesImmediatelyOnDelivery)
 
 
 end SouthAfricanUniformRules
