@@ -3,10 +3,11 @@ import CriminalAndTariffModels
 /-!
 # Schedule form and instrument catalogue
 
-The supplied 4 July 2025 text conversion provides identifiers and titles for
-these Schedule entries, but not the complete operative field layouts of the
-forms. This module formalises identity, title, and express repeal status only.
-It does not invent missing form contents.
+This module records Schedule identities, titles, express repeal status,
+Department portal currency, and source-backed transcription availability.
+Transcription availability is distinct from legal currency and field-level
+formalisation; neither a portal PDF nor a secondary reproduction is treated as
+a certified current operative template.
 -/
 
 namespace SouthAfricanUniformRules
@@ -449,16 +450,17 @@ theorem department_portal_audit_identifies_current_form_twenty_one_version :
         (fun record => record.currency == .currentGazetteVersion) = true := by decide
 
 
-/-! ## Additional First Schedule transcription coverage
+/-! ## Additional Schedule transcription coverage
 
-These identifiers have working text transcriptions in
-forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md. The list records transcription
-availability only. Forms 2, 2(A), and 17 are Department portal copies whose
-current legal currency remains unresolved; the other five have Gazette
-provenance recorded in that document.
+These 14 identifiers have working text transcriptions in
+forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md. Nine are transcribed from Gazette
+amendments; Forms 2, 2(A), and 17 are Department portal copies whose current
+legal currency remains unresolved; Form 25 is transcribed from a dated Juta
+consolidation, and Second Schedule Form D from a SAFLII-hosted reproduction.
+This list records text availability only.
 -/
 
-def additionalFirstScheduleTranscriptions : List ScheduleFormId :=
+def additionalScheduleTranscriptions : List ScheduleFormId :=
   [ { schedule := .first, identifier := "2" }
   , { schedule := .first, identifier := "2(A)" }
   , { schedule := .first, identifier := "2B" }
@@ -466,17 +468,27 @@ def additionalFirstScheduleTranscriptions : List ScheduleFormId :=
   , { schedule := .first, identifier := "9" }
   , { schedule := .first, identifier := "10" }
   , { schedule := .first, identifier := "16A" }
-  , { schedule := .first, identifier := "17" } ]
+  , { schedule := .first, identifier := "17" }
+  , { schedule := .first, identifier := "20A" }
+  , { schedule := .first, identifier := "21A" }
+  , { schedule := .first, identifier := "25" }
+  , { schedule := .first, identifier := "26" }
+  , { schedule := .first, identifier := "27" }
+  , { schedule := .second, identifier := "D" } ]
 
-theorem additional_first_schedule_transcriptions_have_eight_entries :
-    additionalFirstScheduleTranscriptions.length = 8 := by decide
+theorem additional_schedule_transcriptions_have_fourteen_entries :
+    additionalScheduleTranscriptions.length = 14 := by decide
 
-theorem additional_first_schedule_transcriptions_have_no_duplicate_ids :
-    additionalFirstScheduleTranscriptions.Nodup := by decide
+theorem additional_schedule_transcriptions_have_no_duplicate_ids :
+    additionalScheduleTranscriptions.Nodup := by decide
 
-theorem additional_first_schedule_transcriptions_are_first_schedule_forms :
-    additionalFirstScheduleTranscriptions.all
-      (fun form => form.schedule == .first) = true := by decide
+theorem additional_schedule_transcriptions_have_thirteen_first_schedule_forms :
+    (additionalScheduleTranscriptions.filter
+      (fun form => form.schedule == .first)).length = 13 := by decide
+
+theorem additional_schedule_transcriptions_have_one_second_schedule_form :
+    (additionalScheduleTranscriptions.filter
+      (fun form => form.schedule == .second)).length = 1 := by decide
 
 
 end SouthAfricanUniformRules
