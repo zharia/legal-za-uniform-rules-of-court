@@ -148,7 +148,7 @@ The historical source catalogue contains 35 First Schedule entries and 10 Second
 Schedule entries, including express repeal status. The current 2026 overlay
 adds Form 16B after Form 16A, bringing the current First Schedule to 36 entries.
 Form 16B now has a 39-field Lean schema and Markdown working transcription;
-15 First Schedule and 8 Second Schedule form bodies are available in GN R.3397/2023 but still need transcription and modelling; 19 other active forms remain outside that Gazette: 18 First Schedule forms and Second Schedule Form D.
+15 First Schedule and 8 Second Schedule form bodies are available in GN R.3397/2023 but still need transcription and modelling; 15 active forms sit outside that Gazette (14 First Schedule, including Form 16B, and Second Schedule Form D). Form 16B is separately sourced from GN R.7531/2026, leaving 14 active forms still to be sourced (13 First Schedule and Form D).
 
 ### A. Rule-by-rule semantic completion
 
@@ -258,7 +258,7 @@ Form 16B now has a 39-field Lean schema and Markdown working transcription;
   universal rule.
 - [x] Add a computable South African statutory public-holiday calendar: fixed holidays, Gregorian Easter/Good Friday/Family Day, Sunday observance, seventeen verified nationwide one-off declaration dates across 16 Gazette instruments (1999–2026), and caller-supplied future/limited declarations.
 - [x] Generate inclusive, date-ordered South African calendar data for deadline counting and Rule 2 term-boundary calculations.
-- [x] Encode all 28 published national Superior Court term/recess windows and seven Easter recesses for 2021–2027 from the Judiciary's 2019 determination; prove date validity and term/recess boundaries, and flag the 22 January 2024 overlap.
+- [x] Encode all 64 published national Superior Court term/recess windows (28 for 2021–2027 under Directive 2/2019; 36 for 2028–2036 under Directive 1/2025) and all 16 Easter recesses; prove date validity and term/recess boundaries, and flag the 22 January 2024 overlap.
 - [ ] Extend term/recess data beyond 2036 and incorporate division-specific practice directives, local recess-duty schedules and later one-off holiday declarations as separately versioned inputs.
 - [ ] Add source-linked negative tests for omitted service, notice, filing,
   authority, time and supporting-document requirements.
@@ -306,7 +306,7 @@ The source formalisation is complete only when:
   discretionary court order are represented. Striking out is not automatic.
 - [x] Added machine-checked consequence theorems for the Rule 30 and 30A
   remedy gateways.
-- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 23 form bodies located in GN R.3397/2023 but not yet transcribed; 19 other active forms remain (18 First Schedule and Second Schedule Form D), of which three have active DoJ portal PDFs with unresolved currency (Forms 2, 2(A) and 17), Form 6 is expressly repealed despite remaining on the portal, and 16 still lack a located primary text; local-division calendars and independent legal review.
+- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 23 form bodies located in GN R.3397/2023 but not yet transcribed; 14 active forms still need current source bodies (13 First Schedule forms and Second Schedule Form D), of which three have DoJ portal PDFs with unresolved currency (Forms 2, 2(A) and 17), Form 6 is expressly repealed despite remaining on the portal, and 11 still lack a located primary text; Form 16B is separately sourced from GN R.7531/2026; local-division calendars and independent legal review.
 
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
@@ -319,7 +319,7 @@ The source formalisation is complete only when:
 - [x] Added a form-source audit explaining the primary-source boundary, portal coverage and why the remaining form bodies are not safely reconstructible from titles or legacy PDFs.
 - [x] Added the Rules Board's 10 and 11 December 2026 proposals to the amendment register as proposals only: proposed Rule 1/4 service-of-process amendments (comments due 27 February 2027) and proposed online-portal sheriff interpleader tariff item (comments due 12 February 2027). Neither is treated as enacted law.
 - [ ] Transcribe and model the 20 complete form bodies already located in GN R.3397/2023 and reconcile the First Schedule Form 21 version with the later 22 November 2024 Department PDF/GN R.5560 changes.
-- [ ] Locate primary sources for 19 active forms not present in GN R.3397/2023 (18 First Schedule forms and Second Schedule Form D); resolve currency of three active DoJ portal references (Forms 2, 2(A) and 17); exclude repealed Form 6 despite its portal listing; reconcile all forms against later Gazette amendments before calling them current.
+- [ ] Locate current primary text for the 14 active forms still outstanding (13 First Schedule forms and Second Schedule Form D); resolve the currency of three active DoJ portal references (Forms 2, 2(A) and 17); the remaining 11 have no primary form text located. Form 16B is separately sourced from GN R.7531/2026; Form 6 is repealed despite its portal listing.
 - [ ] Complete field-level schemas and validation predicates for every active form after source transcription and independent comparison.
 
 
@@ -339,7 +339,7 @@ The source formalisation is complete only when:
 
 - [x] Added seventeen verified nationwide section 2A declaration dates spanning 1999–2026 to the default calendar; the catalogue remains explicitly non-exhaustive.
 - [x] Added the 4 November 2026 local-government election public holiday (Proclamation Notice 346, GG 55352) and a proof that it reaches the generated court calendar.
-- [x] Added [docs/PUBLIC_HOLIDAY_CALENDAR.md](docs/PUBLIC_HOLIDAY_CALENDAR.md) with the statutory basis, proclamation sources, 2021–2027 term and Easter recess schedule and remaining jurisdictional limitations.
+- [x] Added [docs/PUBLIC_HOLIDAY_CALENDAR.md](docs/PUBLIC_HOLIDAY_CALENDAR.md) with the statutory basis, proclamation sources, 2021–2036 term and Easter recess schedule and remaining jurisdictional limitations.
 - [ ] Extend the proclamation catalogue to all historical one-off public holidays and jurisdiction-specific declarations; add future proclamations when gazetted.
 
 
