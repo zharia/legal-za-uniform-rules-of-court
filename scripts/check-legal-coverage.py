@@ -14,7 +14,7 @@ rule_section = coverage.split("## Rules", 1)[1].split("## First Schedule forms",
 coverage_ids = {
     match.group(1).strip()
     for line in rule_section.splitlines()
-    if (match := re.match(r"^\\|\\s*([^|]+?)\\s*\\|", line))
+    if (match := re.match(r"^\|\s*([^|]+?)\s*\|", line))
     and match.group(1).strip() != "Rule"
 }
 assert coverage_ids == rule_ids, (
@@ -27,7 +27,7 @@ impact = (root / "docs/AMENDMENT_IMPACT_MAP.md").read_text()
 impact_rows = [
     (int(match.group(1)), line)
     for line in impact.splitlines()
-    if (match := re.match(r"^\\|\\s*(\\d+)\\s*\\|", line))
+    if (match := re.match(r"^\|\s*(\d+)\s*\|", line))
 ]
 impact_numbers = [number for number, _ in impact_rows]
 assert len(impact_numbers) == 123, f"expected 123 amendment rows, got {len(impact_numbers)}"
@@ -38,7 +38,7 @@ boundary = (root / "docs/OUTSTANDING_COMPLETION_BOUNDARY.md").read_text()
 boundary_rows = [
     int(match.group(1))
     for line in boundary.splitlines()
-    if (match := re.match(r"^\\|\\s*(\\d+)\\s*\\|", line))
+    if (match := re.match(r"^\|\s*(\d+)\s*\|", line))
 ]
 assert boundary_rows == list(range(1, 12)), "completion boundary must contain criteria 1–11 exactly once"
 
@@ -55,7 +55,7 @@ forms = (root / "forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md").read_text()
 assert 'title := "Notice in terms of section 309C(9) of the Criminal Procedure Act"' in lean
 assert 'explicitRuleReference := some { number := 51, subrule := some 5 }' in lean
 field_block = lean.split("inductive Form25Field", 1)[1].split("deriving DecidableEq, Repr", 1)[0]
-field_count = len(re.findall(r"^  \\| ", field_block, re.M))
+field_count = len(re.findall(r"^  \| ", field_block, re.M))
 assert field_count == 20, f"expected 20 Form 25 fields, got {field_count}"
 assert "309C(6)" not in forms and "309(9)" not in forms
 assert "section 309C(9)" in forms
