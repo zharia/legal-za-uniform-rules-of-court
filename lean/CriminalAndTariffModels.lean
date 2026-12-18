@@ -395,6 +395,7 @@ structure TaxingMasterDecision where
   unnecessaryDuplicationInBrief : Prop
   copyingReasonablyRequired : Prop
   printedFormCouldReduceCopying : Prop
+  excessCopyingFeeDisallowed : Prop
   vatChargeableOnItem : Prop
   vatAdded : Prop
   tariffDepartureMade : Prop
@@ -408,7 +409,7 @@ def ValidTaxingMasterDecision (d : TaxingMasterDecision) : Prop :=
       ¬ d.specialChargesOrExpensesForWitnessesOrOthers ∧
       ¬ d.unusualExpenses)) ∧
   (d.unnecessaryDuplicationInBrief → ¬ d.copyingReasonablyRequired) ∧
-  (d.printedFormCouldReduceCopying → ¬ d.copyingReasonablyRequired) ∧
+  (d.printedFormCouldReduceCopying → d.excessCopyingFeeDisallowed) ∧
   (d.vatAdded → d.vatChargeableOnItem) ∧
   (d.tariffDepartureMade → d.exceptionalCaseMakesStrictTariffInequitable)
 
