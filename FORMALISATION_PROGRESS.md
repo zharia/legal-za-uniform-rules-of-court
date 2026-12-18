@@ -76,7 +76,9 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rules 31–32: added selected models for non-liquidated default judgment/rescission and the enumerated summary-judgment claim classes.
 - [x] Rules 33–34A: added partial models for agreed special cases/separate issues, settlement offers and tenders, acceptance/default enforcement, without-prejudice protection, and interim-payment thresholds/discretion.
 - [x] Rules 37B and 38A: added selected administrative-archiving triggers/extensions and referee-referral consent/particulars.
-- [x] Rules 42–44: added selected rescission/variation grounds, Rule 43 application/reply gates and the personal-service default for divorce/nullity process.
+- [x] Rule 42: rescission/variation grounds, notice to affected parties and notice condition before court order.
+- [x] Rule 43: four interim matrimonial relief categories, Form 17 sworn application, signature/address/email, sheriff/attorney service, ten-day sworn reply and 15-km address, automatic bar, summary hearing and notice, judicial evidence/order and variation for material change or inadequate contribution.
+- [x] Rule 44: personal service of divorce/nullity process unless court authorises an alternative, and continuation before another court after postponement of an undefended matter.
 - [x] Rule 36: added partial medical-examination notice and expert-evidence notice models.
 - [x] Rule 39: added selected trial non-appearance and proof/burden gates.
 - [x] Rule 41: added withdrawal and written-settlement enforcement gates.
