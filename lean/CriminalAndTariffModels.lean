@@ -499,7 +499,7 @@ inductive Rule70TariffUnit
 
 structure Rule70TariffEntry where
   code : String
-  section : Rule70TariffSection
+  tariffSection : Rule70TariffSection
   description : String
   attorneyFeeCents : Option Nat
   candidateAttorneyFeeCents : Option Nat
@@ -508,34 +508,34 @@ structure Rule70TariffEntry where
   deriving DecidableEq, Repr
 
 def rule70TariffCatalogue : List Rule70TariffEntry :=
-  [ { code := "A1", section := .A, description := "Consultation with client/witness to institute or defend, advice on evidence, opinion or pleadings", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A2", section := .A, description := "Consultation to note, prosecute or defend an appeal", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A3", section := .A, description := "Attendance in court at Rule 37 proceedings", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := none, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A4", section := .A, description := "Attendance to assist at contested proceeding", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A5", section := .A, description := "Conference with advocate on pleadings, applications, affidavits or testimony", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A6", section := .A, description := "Other necessary conference", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A7", section := .A, description := "Inspection in loco, in situ or otherwise", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A8", section := .A, description := "Attending to give or take disclosure", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A9", section := .A, description := "Inclusive necessary consultation or discussion not otherwise provided for", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "A10", section := .A, description := "Attorney appearance or advocate function under Legal Practice Act", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .rule69CrossReference, sourceTextOmitted := false }
-  , { code := "A11", section := .A, description := "Necessary travelling/waiting time plus reasonable necessary conveyance", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "B1", section := .B, description := "Formal statements, affidavits, indexes, briefs, witness statements, powers, formal documents and summonses", attorneyFeeCents := some 16800, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
-  , { code := "B2", section := .B, description := "Other necessary documents including pleadings, exceptions, affidavits and particulars", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
-  , { code := "B3", section := .B, description := "Letters, facsimiles and electronic mail, inclusive tariff", attorneyFeeCents := some 16800, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
-  , { code := "C1", section := .C, description := "Perusing, considering and filing material documents, per page", attorneyFeeCents := some 8400, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
-  , { code := "C2", section := .C, description := "Sorting, arranging and paginating papers", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "D1", section := .D, description := "Necessary A4 copies, photocopies and qualifying scanning", attorneyFeeCents := some 700, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
-  , { code := "D2", section := .D, description := "Arranging and procuring translation", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
-  , { code := "D3", section := .D, description := "Necessary telephone calls plus charge for each five minutes or part", attorneyFeeCents := some 14000, candidateAttorneyFeeCents := some 4300, unit := .fiveMinutesOrPart, sourceTextOmitted := false }
-  , { code := "D4", section := .D, description := "Source entry is ellipsised and cannot be reconstructed", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .omittedSourceText, sourceTextOmitted := true }
-  , { code := "D5", section := .D, description := "Reasonable testimony procurement and witness attendance expenses, subject to stated proviso", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .actualOrDiscretionary, sourceTextOmitted := false }
-  , { code := "D6", section := .D, description := "15 percent increase where a Rule 67A(4)(a) costs order applies and is allowed at taxation", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .percentageIncreaseByCostsOrder, sourceTextOmitted := false }
-  , { code := "D7", section := .D, description := "Uploading documents onto an online portal, per page", attorneyFeeCents := some 200, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
-  , { code := "E1", section := .E, description := "Drawing bill of costs, necessary copies and attending settlement", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .percentageOfAttorneyFees, sourceTextOmitted := false }
-  , { code := "E2", section := .E, description := "Arranging/attending taxation and obtaining consent: 11 percent first R10,000; 6 percent next R10,000; 3 percent balance", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .progressivePercentageTiers, sourceTextOmitted := false }
-  , { code := "E3", section := .E, description := "External bill drafting certificate and taxing-officer refusal/remuneration-denial powers", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .actualOrDiscretionary, sourceTextOmitted := false }
-  , { code := "F1", section := .F, description := "Drafting, issue and execution of warrant and attendances, excluding sheriff fees", attorneyFeeCents := some 82800, candidateAttorneyFeeCents := none, unit := .fixedItem, sourceTextOmitted := false }
-  , { code := "F2", section := .F, description := "Reissue", attorneyFeeCents := some 20800, candidateAttorneyFeeCents := none, unit := .fixedItem, sourceTextOmitted := false }
+  [ { code := "A1", tariffSection := .A, description := "Consultation with client/witness to institute or defend, advice on evidence, opinion or pleadings", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A2", tariffSection := .A, description := "Consultation to note, prosecute or defend an appeal", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A3", tariffSection := .A, description := "Attendance in court at Rule 37 proceedings", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := none, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A4", tariffSection := .A, description := "Attendance to assist at contested proceeding", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A5", tariffSection := .A, description := "Conference with advocate on pleadings, applications, affidavits or testimony", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A6", tariffSection := .A, description := "Other necessary conference", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A7", tariffSection := .A, description := "Inspection in loco, in situ or otherwise", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A8", tariffSection := .A, description := "Attending to give or take disclosure", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A9", tariffSection := .A, description := "Inclusive necessary consultation or discussion not otherwise provided for", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "A10", tariffSection := .A, description := "Attorney appearance or advocate function under Legal Practice Act", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .rule69CrossReference, sourceTextOmitted := false }
+  , { code := "A11", tariffSection := .A, description := "Necessary travelling/waiting time plus reasonable necessary conveyance", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "B1", tariffSection := .B, description := "Formal statements, affidavits, indexes, briefs, witness statements, powers, formal documents and summonses", attorneyFeeCents := some 16800, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
+  , { code := "B2", tariffSection := .B, description := "Other necessary documents including pleadings, exceptions, affidavits and particulars", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
+  , { code := "B3", tariffSection := .B, description := "Letters, facsimiles and electronic mail, inclusive tariff", attorneyFeeCents := some 16800, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
+  , { code := "C1", tariffSection := .C, description := "Perusing, considering and filing material documents, per page", attorneyFeeCents := some 8400, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
+  , { code := "C2", tariffSection := .C, description := "Sorting, arranging and paginating papers", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "D1", tariffSection := .D, description := "Necessary A4 copies, photocopies and qualifying scanning", attorneyFeeCents := some 700, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
+  , { code := "D2", tariffSection := .D, description := "Arranging and procuring translation", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, unit := .quarterHourOrPart, sourceTextOmitted := false }
+  , { code := "D3", tariffSection := .D, description := "Necessary telephone calls plus charge for each five minutes or part", attorneyFeeCents := some 14000, candidateAttorneyFeeCents := some 4300, unit := .fiveMinutesOrPart, sourceTextOmitted := false }
+  , { code := "D4", tariffSection := .D, description := "Source entry is ellipsised and cannot be reconstructed", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .omittedSourceText, sourceTextOmitted := true }
+  , { code := "D5", tariffSection := .D, description := "Reasonable testimony procurement and witness attendance expenses, subject to stated proviso", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .actualOrDiscretionary, sourceTextOmitted := false }
+  , { code := "D6", tariffSection := .D, description := "15 percent increase where a Rule 67A(4)(a) costs order applies and is allowed at taxation", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .percentageIncreaseByCostsOrder, sourceTextOmitted := false }
+  , { code := "D7", tariffSection := .D, description := "Uploading documents onto an online portal, per page", attorneyFeeCents := some 200, candidateAttorneyFeeCents := none, unit := .page, sourceTextOmitted := false }
+  , { code := "E1", tariffSection := .E, description := "Drawing bill of costs, necessary copies and attending settlement", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .percentageOfAttorneyFees, sourceTextOmitted := false }
+  , { code := "E2", tariffSection := .E, description := "Arranging/attending taxation and obtaining consent: 11 percent first R10,000; 6 percent next R10,000; 3 percent balance", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .progressivePercentageTiers, sourceTextOmitted := false }
+  , { code := "E3", tariffSection := .E, description := "External bill drafting certificate and taxing-officer refusal/remuneration-denial powers", attorneyFeeCents := none, candidateAttorneyFeeCents := none, unit := .actualOrDiscretionary, sourceTextOmitted := false }
+  , { code := "F1", tariffSection := .F, description := "Drafting, issue and execution of warrant and attendances, excluding sheriff fees", attorneyFeeCents := some 82800, candidateAttorneyFeeCents := none, unit := .fixedItem, sourceTextOmitted := false }
+  , { code := "F2", tariffSection := .F, description := "Reissue", attorneyFeeCents := some 20800, candidateAttorneyFeeCents := none, unit := .fixedItem, sourceTextOmitted := false }
   ]
 
 
