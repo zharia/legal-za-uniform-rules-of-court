@@ -248,14 +248,16 @@ def registrarProcessWindow (minute : Nat) (isWeekendOrHoliday : Bool)
   isWeekendOrHoliday = false ∧
     ((9 * 60 ≤ minute ∧ minute < 13 * 60) ∨
       (14 * 60 ≤ minute ∧
-        minute < (if isNoticeOfIntentionToDefend then 16 * 60 else 15 * 60)))
+        ((isNoticeOfIntentionToDefend = true ∧ minute < 16 * 60) ∨
+          (isNoticeOfIntentionToDefend = false ∧ minute < 15 * 60))))
 
 theorem process_window_excludes_after_15h (minute : Nat)
     (h : registrarProcessWindow minute false false) :
     minute < 15 * 60 := by
   unfold registrarProcessWindow at h
   simp at h
-  rcases h with hmorning | hafternoon
+  rcases h with ⟨_, hwindow⟩
+  rcases hwindow with hmorning | ⟨_, hclosing⟩
   · omega
   · omega
 
