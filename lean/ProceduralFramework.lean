@@ -543,8 +543,10 @@ def previousGregorianDate (date : GregorianDate) : Option GregorianDate :=
 /-- Subtract elapsed calendar days from a valid Gregorian date. -/
 def subtractGregorianDays (date : GregorianDate) (days : Nat) :
     Option GregorianDate :=
-  (List.range days).foldl
-    (fun current _ => current.bind previousGregorianDate) (some date)
+  if validGregorianDate date then
+    (List.range days).foldl
+      (fun current _ => current.bind previousGregorianDate) (some date)
+  else none
 
 /-- Local civil date/time used for exact hour/minute periods. No UTC
     conversion is implied; callers must supply the court's local time. -/
@@ -795,6 +797,16 @@ def southAfricanCalendarDay (date : GregorianDate)
   pure
     { weekday := weekday
       isPublicHoliday := isSouthAfricanPublicHoliday date additionalDeclaredHolidays }
+
+theorem subtract_one_day_crosses_back_into_leap_february :
+    subtractGregorianDays { year := 2028, month := 3, day := 1 } 1 =
+      some { year := 2028, month := 2, day := 29 } := by decide
+
+theorem subtracting_before_gregorian_epoch_returns_none :
+    subtractGregorianDays { year := 1, month := 1, day := 1 } 1 = none := by decide
+
+theorem subtracting_zero_days_rejects_invalid_date :
+    subtractGregorianDays { year := 2026, month := 2, day := 30 } 0 = none := by decide
 
 theorem weekday_of_2026_new_years_day_is_thursday :
     weekdayOfGregorianDate { year := 2026, month := 1, day := 1 } =
