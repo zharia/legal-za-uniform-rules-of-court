@@ -2390,8 +2390,13 @@ inductive Rule54SubpoenaServiceMethod2026
   | personal
   | deliveryToPersonAtLeast16AtResidenceOrWork
   | affixedToOuterOrPrincipalDoor
-  | emailByWitnessAgreement
-  | cellphoneByWitnessAgreement
+  deriving DecidableEq, Repr
+
+/-- Form 16B records an additional scanned-copy transmission when the witness
+    agrees. This is distinct from the service methods stated in Rule 54(6). -/
+inductive Rule54AgreedCopyTransmission2026
+  | email
+  | cellphone
   deriving DecidableEq, Repr
 
 structure Rule54CriminalSubpoena2026 where
@@ -2404,11 +2409,17 @@ structure Rule54CriminalSubpoena2026 where
   privateProsecutionCostsPaid : Prop
   substantiallyCorrespondsWithForm16B : Prop
   serviceMethod : Rule54SubpoenaServiceMethod2026
+  substituteRecipientApparentlyAtLeast16 : Prop
+  substituteRecipientApparentlyResidesOrWorksThere : Prop
+  witnessCouldNotBeFoundForSubstitutedService : Prop
+  premisesKeptClosedToPreventService : Prop
   serviceBetweenSevenAndNineteenWherePossible : Prop
   witnessRequestsOriginal : Prop
   originalExhibitedToWitness : Prop
   returnOfServiceSpecifiesMethod : Prop
-  agreedElectronicServiceProofAttached : Prop
+  agreedCopyTransmission : Option Rule54AgreedCopyTransmission2026
+  witnessAgreedToCopyTransmission : Prop
+  agreedCopyTransmissionProofAttached : Prop
   returnAndOriginalFiledInDocketOrWithRegistrar : Prop
   requiredServiceCircumstancesRecorded : Prop
   uniqueCourtReferenceAndCaseNumber : Prop
@@ -2418,6 +2429,18 @@ structure Rule54CriminalSubpoena2026 where
   nonComplianceConsequencesIncluded : Prop
   audiovisualLinkSentWhenAuthorised : Prop
   proofOfLinkAndAnyResponseSubmitted : Prop
+
+def Rule54ServiceMethodConditions2026
+    (s : Rule54CriminalSubpoena2026) : Prop :=
+  match s.serviceMethod with
+  | .personal => True
+  | .deliveryToPersonAtLeast16AtResidenceOrWork =>
+      s.witnessCouldNotBeFoundForSubstitutedService ∧
+        s.substituteRecipientApparentlyAtLeast16 ∧
+        s.substituteRecipientApparentlyResidesOrWorksThere
+  | .affixedToOuterOrPrincipalDoor =>
+      s.witnessCouldNotBeFoundForSubstitutedService ∧
+        s.premisesKeptClosedToPreventService
 
 def ValidRule54CriminalSubpoena2026
     (s : Rule54CriminalSubpoena2026) : Prop :=
@@ -2431,26 +2454,42 @@ def ValidRule54CriminalSubpoena2026
     s.issuer = .directorOfPublicProsecutions) ∧
   s.substantiallyCorrespondsWithForm16B ∧
   s.serviceBetweenSevenAndNineteenWherePossible ∧
+  Rule54ServiceMethodConditions2026 s ∧
   (s.witnessRequestsOriginal → s.originalExhibitedToWitness) ∧
   s.returnOfServiceSpecifiesMethod ∧
-  ((s.serviceMethod = .emailByWitnessAgreement ∨
-      s.serviceMethod = .cellphoneByWitnessAgreement) →
-    s.agreedElectronicServiceProofAttached) ∧
+  (s.agreedCopyTransmission.isSome →
+    (s.witnessAgreedToCopyTransmission ∧
+      s.agreedCopyTransmissionProofAttached)) ∧
   s.returnAndOriginalFiledInDocketOrWithRegistrar ∧
-  ((s.serviceMethod = .personal ∨
-      s.serviceMethod = .deliveryToPersonAtLeast16AtResidenceOrWork ∨
-      s.serviceMethod = .affixedToOuterOrPrincipalDoor) →
-    s.requiredServiceCircumstancesRecorded) ∧
+  s.requiredServiceCircumstancesRecorded ∧
   s.uniqueCourtReferenceAndCaseNumber ∧
   s.appearanceDateTimeCourtAddressAndCourtroom ∧
   s.section158InformationIncluded ∧
   s.DPPNameAndContactIncluded ∧
   s.nonComplianceConsequencesIncluded ∧
-  (s.serviceMethod = .emailByWitnessAgreement ∨
-    s.serviceMethod = .cellphoneByWitnessAgreement →
-      s.returnOfServiceSpecifiesMethod) ∧
   (s.audiovisualLinkSentWhenAuthorised →
     s.proofOfLinkAndAnyResponseSubmitted)
+
+theorem rule54_substituted_service_requires_qualified_recipient
+    (s : Rule54CriminalSubpoena2026)
+    (h : ValidRule54CriminalSubpoena2026 s)
+    (hm : s.serviceMethod = .deliveryToPersonAtLeast16AtResidenceOrWork) :
+    s.substituteRecipientApparentlyAtLeast16 ∧
+      s.substituteRecipientApparentlyResidesOrWorksThere := by
+  have hs : Rule54ServiceMethodConditions2026 s :=
+    (h.2.2.2.2.2.2.2.2.1)
+  simp [Rule54ServiceMethodConditions2026, hm] at hs
+  exact ⟨hs.2.1, hs.2.2⟩
+
+theorem rule54_affixing_requires_closed_premises
+    (s : Rule54CriminalSubpoena2026)
+    (h : ValidRule54CriminalSubpoena2026 s)
+    (hm : s.serviceMethod = .affixedToOuterOrPrincipalDoor) :
+    s.premisesKeptClosedToPreventService := by
+  have hs : Rule54ServiceMethodConditions2026 s :=
+    (h.2.2.2.2.2.2.2.2.1)
+  simp [Rule54ServiceMethodConditions2026, hm] at hs
+  exact hs.2
 
 structure Rule54ChangeOfTrialPlace2026 where
   applicationToChangePlaceOfTrial : Prop
