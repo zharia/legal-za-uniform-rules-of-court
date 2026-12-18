@@ -15,7 +15,7 @@ Primary source: [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/no
 - [x] Reconciled GN R.6230's Rule 41A(2)(a), Rule 68A(1)(a) and Rule 70 amendments against the supplied 4 July 2025 source. These amendments are already present in that base; the amendment register no longer misstates them as unincorporated. Full Rule 70 semantic coverage remains open.
 - [x] Corrected the public guide's priority-Rule count from eleven to twelve and added CI assertions for all twelve explanations' six-section structure, review boundary, navigation link and process-map cross-link.
 - [x] Added the missing direct Rule 37 explanation link to the pre-trial roadmap stage.
-- [x] Compared Form 25 with the current secondary reproduction, confirmed the stated GN R.518/2009 locator (GG 32208, pp. 59–65; effective 15 June 2009), and removed the spurious 5/6/7 prefixes from the transcription. Primary Gazette page-image verification remains open.
+- [x] Retrieved the official GN R.518/2009 Gazette scan and compared Form 25 against Gazette pp. 64–65. Corrected two material transcription errors: the form heading and acknowledgement both refer to section 309C(9). The primary-source proof criterion for Form 25 is closed.
 - [x] Added executable regression theorems for the 4 November 2026 proclaimed public holiday; the final seven-module Lean build and unfinished-proof/axiom guard passed on [CI #50395318946](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50395318946).
 - [x] Pages site checks [#50394988582](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50394988582) and deployment [#50394988508](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50394988508) passed for the public-guide changes.
 - [ ] Primary-source page-image proofing of all active form transcriptions, exhaustive Rule/subrule semantic modelling, the three Gazette tariff ellipses, complete historical instrument-to-rule mapping, local-division directives, independent legal review and human visual/keyboard/mobile verification remain open. See the acceptance register above for the full boundary.
@@ -36,7 +36,7 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Remaining work and acceptance criteria
 
-1. **Form 25 primary source:** retrieve the GN R.518/2009 Gazette form page (GG 32208, pp. 59–65) and compare it line-by-line with the current Juta-based working transcription. Do not mark the source task closed until the primary Gazette page is available and checked.
+1. **Form 25 primary source:** **closed**. The official GN R.518/2009 Gazette scan was retrieved; Form 25 on pp. 64–65 was image-compared and two section-reference errors were corrected. See `forms/FORM_SOURCE_AUDIT.md` and `forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md`.
 2. **Form proofing:** independently compare all 38 active-form working texts with the controlling Gazette/original source page images, recording proofed version, page range, reviewer and corrections. A successful Lean catalogue proof is not a transcription proof.
 3. **Rule coverage:** complete subrule, exception, proviso, discretion, actor, precondition, deadline and consequence mapping across all 91 Rule identifiers; add negative tests for prohibited or missing conditions. “Partial model” remains the honest status for most Rules.
 4. **Tariffs:** resolve the two Rule 68 ellipses (items 5(d)(xi) and 10) and Rule 70 Section D4 only if a legible controlling Gazette or official correction is found. Until then, preserve the gaps and do not infer amounts.
@@ -50,7 +50,7 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Current completion boundary
 
-All 38 active Schedule identifiers have working-text coverage (29 First Schedule, including Form 16B, and 9 Second Schedule). The Department portal's 19 PDFs have no unresolved currency classification. Form 25 remains the only identified active-form primary-Gazette page gap; all other open form work is proofreading and semantic modelling. The repository as a whole is not complete until the remaining criteria above are satisfied. The item-by-item evidence, dispositions and external dependencies are tracked in [docs/OUTSTANDING_COMPLETION_BOUNDARY.md](docs/OUTSTANDING_COMPLETION_BOUNDARY.md).
+All 38 active Schedule identifiers have working-text coverage (29 First Schedule, including Form 16B, and 9 Second Schedule). The Department portal's 19 PDFs have no unresolved currency classification. Form 25's primary Gazette source and page-image comparison are now closed; the remaining form work is full-set proofreading and semantic modelling. The repository as a whole is not complete until the remaining criteria above are satisfied. The item-by-item evidence, dispositions and external dependencies are tracked in [docs/OUTSTANDING_COMPLETION_BOUNDARY.md](docs/OUTSTANDING_COMPLETION_BOUNDARY.md).
 
 
 **Status:** Active formalisation; initial executable core in place  
