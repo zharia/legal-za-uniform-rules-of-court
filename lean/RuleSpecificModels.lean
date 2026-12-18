@@ -400,14 +400,14 @@ def ValidThirdPartyNotice (n : ThirdPartyNotice) : Prop :=
 
 /-! ## Rule 14 — partnerships, firms and associations -/
 
-inductive UnincorporatedLitigant
+inductive LitigantEntity
   | partnership
   | firm
   | association
   deriving DecidableEq, Repr
 
 structure EntityProceeding where
-  entity : UnincorporatedLitigant
+  entity : LitigantEntity
   suesOrIsSuedInOwnName : Prop
 
 def ValidEntityProceeding (p : EntityProceeding) : Prop :=
