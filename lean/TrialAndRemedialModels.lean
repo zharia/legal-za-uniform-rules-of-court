@@ -899,7 +899,7 @@ structure MovableAttachmentCustody where
   propertyAttachedAndInventoried : Prop
   debtorAndSufficientSuretyGiveWrittenProductionUndertaking : Prop
   sheriffLeavesPropertyOnPremises : Prop
-  creditorDirectsRemovalNotRequired : Prop
+  executionCreditorDirectsOtherwise : Prop
   sheriffRemovesToSecurityOrRetainsPossession : Prop
   custodyExpenseRecoverableFromDebtorAndLevy : Prop
 
@@ -908,7 +908,7 @@ def ValidMovableAttachmentCustody (c : MovableAttachmentCustody) : Prop :=
     c.sheriffLeavesPropertyOnPremises) ∧
   (c.propertyAttachedAndInventoried ∧
       ¬ c.debtorAndSufficientSuretyGiveWrittenProductionUndertaking ∧
-      ¬ c.creditorDirectsRemovalNotRequired →
+      ¬ c.executionCreditorDirectsOtherwise →
     (c.sheriffRemovesToSecurityOrRetainsPossession ∧
       c.custodyExpenseRecoverableFromDebtorAndLevy))
 
