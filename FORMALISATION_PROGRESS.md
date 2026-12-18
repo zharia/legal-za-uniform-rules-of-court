@@ -150,7 +150,7 @@ The historical source catalogue contains 35 First Schedule entries and 10 Second
 Schedule entries, including express repeal status. The current 2026 overlay
 adds Form 16B after Form 16A, bringing the current First Schedule to 36 entries.
 Form 16B now has a 39-field Lean schema and Markdown working transcription;
-15 First Schedule and 8 Second Schedule form bodies are available in GN R.3397/2023 but still need transcription and modelling; 15 active forms sit outside that Gazette (14 First Schedule, including Form 16B, and Second Schedule Form D). Form 16B is separately sourced from GN R.7531/2026, leaving 14 active forms still to be sourced (13 First Schedule and Form D).
+15 First Schedule and 8 Second Schedule form bodies from GN R.3397/2023 have now been transcribed into a source-linked Markdown working document; field-level modelling and independent visual proofreading remain outstanding; 15 active forms sit outside that Gazette (14 First Schedule, including Form 16B, and Second Schedule Form D). Form 16B is separately sourced from GN R.7531/2026, leaving 14 active forms still to be sourced (13 First Schedule and Form D).
 
 ### A. Rule-by-rule semantic completion
 
@@ -474,3 +474,15 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
 - [x] Added Rule 37B(1)'s 24-calendar-month summons-to-set-down period and the subsequent 30-court-day registrar notice period.
 - [x] Corrected the missing explicit month-end policy arguments in the resolver and regression theorems; the full build and unfinished-proof/axiom guard passed in [CI #371](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50370660472).
 - [ ] Review whether each month-based provision requires a specific statutory anniversary/rollover rule rather than the general clamp policy; retain explicit per-rule policy when source text or interpretation dictates.
+
+
+## 7. Schedule-form transcription milestone — 18 December 2026
+
+- [x] Transcribed the 15 First Schedule and 8 Second Schedule form bodies expressly substituted by GN R.3397/2023 into `forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md`.
+- [x] Added Gazette paragraph and page provenance for each form, with a statement of the 19 June 2023 commencement date.
+- [x] Preserved source anomalies and incomplete fields; no missing content was invented.
+- [ ] Compare every transcription against the Gazette page images and correct any OCR/transcription errors.
+- [ ] Model the form fields and Rule-to-form relationships in Lean; the existing catalogue currently establishes identifiers and source provenance, not complete form schemas.
+- [ ] Reconcile the later Form 21 portal/Gazette version and audit subsequent changes before publishing it as a current form.
+
+This is a completed transcription pass, not a completed legal currency audit. The 14 other active form bodies remain outstanding (13 First Schedule forms and Second Schedule Form D), as do the three unresolved Department portal PDFs and independent legal review.
