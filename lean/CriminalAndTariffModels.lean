@@ -547,10 +547,12 @@ def ValidRule68CriminalCourtAttendance
 
 structure Rule68InsuranceCharge where
   insuranceFeeCents : Nat
-  actualPremiumCents : Nat
+  premiumClaimedCents : Nat
+  actualPremiumPaidCents : Nat
 
 def ValidRule68InsuranceCharge (i : Rule68InsuranceCharge) : Prop :=
-  i.insuranceFeeCents ≤ 5300
+  i.insuranceFeeCents = 5300 ∧
+  i.premiumClaimedCents ≤ i.actualPremiumPaidCents
 
 structure Rule68ThirdPartyMovableClaim where
   thirdPartyClaimsAttachedProperty : Prop
@@ -565,11 +567,13 @@ def ValidRule68ThirdPartyMovableClaim
       c.creditorLiableForCommission))
 
 structure Rule68BankCharge where
-  actualBankChargeCents : Nat
+  bankChargeActuallyIncurredCents : Nat
+  bankChargeClaimedCents : Nat
   actualChargeIncurred : Prop
 
 def ValidRule68BankCharge (b : Rule68BankCharge) : Prop :=
-  b.actualChargeIncurred → b.actualBankChargeCents ≥ 0
+  b.actualChargeIncurred →
+    b.bankChargeClaimedCents ≤ b.bankChargeActuallyIncurredCents
 
 
 /-! ## Rule 69 — legal-practitioner appearance tariff -/
