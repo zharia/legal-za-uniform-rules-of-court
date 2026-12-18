@@ -745,56 +745,56 @@ structure Rule68FixedTariffEntry where
   deriving DecidableEq, Repr
 
 def rule68FixedTariffCatalogue : List Rule68FixedTariffEntry :=
-  [ { code := "5(a)(i)", description := "Personal arrest under warrant", amountCents := 12400, chargeUnit := .perPerson }
-  , { code := "5(a)(ii)", description := "Conveying person from custody on following day", amountCents := 14800, chargeUnit := .perHourOrPart }
-  , { code := "5(a)(iii)", description := "Attachment ad fundandam jurisdictionem", amountCents := 12400, chargeUnit := .fixedItem }
-  , { code := "5(a)(iv)", description := "Withdrawal or suspension before attachment", amountCents := 3500, chargeUnit := .fixedItem }
-  , { code := "5(b)(i)", description := "Ejectment: first hour or part", amountCents := 34200, chargeUnit := .fixedItem }
-  , { code := "5(b)(ii)", description := "Ejectment: each additional half hour or part", amountCents := 15800, chargeUnit := .perHalfHourOrPart }
-  , { code := "5(c)(i)", description := "Execution against immovable property", amountCents := 29300, chargeUnit := .fixedItem }
-  , { code := "5(c)(ii)(a)", description := "Notice to first lessee or occupier", amountCents := 2700, chargeUnit := .perNotice }
-  , { code := "5(c)(ii)(b)", description := "Each additional identical notice to lessee or occupier", amountCents := 1050, chargeUnit := .perAdditionalPerson }
-  , { code := "5(c)(iii)", description := "Valuation report", amountCents := 7400, chargeUnit := .perHalfHourOrPart }
-  , { code := "5(c)(iv)", description := "Notice of withdrawal or stay of execution", amountCents := 29300, chargeUnit := .fixedItem }
-  , { code := "5(c)(v)", description := "Certificate of bonds and encumbrances", amountCents := 14800, chargeUnit := .fixedItem }
-  , { code := "5(c)(vi)", description := "Notice to judgment creditor", amountCents := 2700, chargeUnit := .perNotice }
-  , { code := "5(c)(vii)", description := "Proof of preferent creditor claim", amountCents := 1600, chargeUnit := .fixedItem }
-  , { code := "5(c)(viii)", description := "Notice under Rule 46(6)", amountCents := 2700, chargeUnit := .perNotice }
-  , { code := "5(c)(ix)-(x)", description := "Consider conditions of sale and verify publication", amountCents := 14800, chargeUnit := .fixedItem }
-  , { code := "5(c)(xi)", description := "Copies of conditions of sale to creditors and mortgagees", amountCents := 2700, chargeUnit := .perNotice }
-  , { code := "5(c)(xii)", description := "Affixing notice of sale", amountCents := 6200, chargeUnit := .fixedItem }
-  , { code := "5(c)(xiii)(aa)-(cc)", description := "Settling conditions of sale", amountCents := 14800, chargeUnit := .perService }
-  , { code := "5(c)(xiii)(dd)", description := "Necessary attendance at auction", amountCents := 44500, chargeUnit := .fixedItem }
-  , { code := "5(c)(xiii)(ee)", description := "Conducting auction sale where commission is not claimed", amountCents := 29300, chargeUnit := .fixedItem }
-  , { code := "5(c)(xv)(aa)", description := "Notice to purchaser", amountCents := 7400, chargeUnit := .perNotice }
-  , { code := "5(c)(xv)(bb)", description := "Report under Rule 46(11)", amountCents := 7400, chargeUnit := .perReport }
-  , { code := "5(c)(xv)(cc)", description := "Notice of cancellation of sale", amountCents := 2700, chargeUnit := .perNotice }
-  , { code := "5(c)(xv)(dd)", description := "Notice under Rule 46(11)(c)", amountCents := 2700, chargeUnit := .perNotice }
-  , { code := "5(c)(xvi)", description := "Transfer of property", amountCents := 3500, chargeUnit := .fixedItem }
-  , { code := "5(c)(xvii)(aa)", description := "Certificate of receipt", amountCents := 2700, chargeUnit := .perCertificate }
-  , { code := "5(c)(xvii)(bb)", description := "Distribution plan", amountCents := 14800, chargeUnit := .fixedItem }
-  , { code := "5(c)(xviii)", description := "Notice of inspection of distribution plan", amountCents := 2700, chargeUnit := .perNotice }
-  , { code := "5(c)(xix)", description := "Report under Rule 46A(9)(d)", amountCents := 7400, chargeUnit := .perReport }
-  , { code := "5(d)(ii)", description := "Abortive attempt to attach movable property", amountCents := 10000, chargeUnit := .fixedItem }
-  , { code := "5(d)(iii)", description := "Withdrawal or stay before attachment of movables", amountCents := 3200, chargeUnit := .fixedItem }
-  , { code := "5(d)(iv)", description := "Attachment of movable property including search", amountCents := 22300, chargeUnit := .fixedItem }
-  , { code := "5(d)(v)(a)", description := "Notice of attachment to first person", amountCents := 2600, chargeUnit := .perNotice }
-  , { code := "5(d)(v)(b)", description := "Each additional identical attachment notice", amountCents := 1600, chargeUnit := .perAdditionalPerson }
-  , { code := "5(d)(ix)", description := "Advertisements for sale of movables", amountCents := 10000, chargeUnit := .fixedItem }
-  , { code := "5(d)(xiii)", description := "Insurance fee, excluding actual premium", amountCents := 5300, chargeUnit := .fixedItem }
-  , { code := "5(e)(i)", description := "Officer left in possession", amountCents := 18500, chargeUnit := .perDay }
-  , { code := "5(e)(iv)", description := "Supervision where no officer remains and no security is taken", amountCents := 800, chargeUnit := .perDay }
-  , { code := "6(a)", description := "Inventory of movable property", amountCents := 18500, chargeUnit := .perHourOrPart }
-  , { code := "6(b)", description := "Sheriff's assistant", amountCents := 18500, chargeUnit := .perDay }
-  , { code := "7", description := "Return of service or execution", amountCents := 6100, chargeUnit := .perService }
-  , { code := "8", description := "Bond", amountCents := 3600, chargeUnit := .fixedItem }
-  , { code := "11(a)", description := "Attendance at criminal court session, daily maximum", amountCents := 67200, chargeUnit := .perDay }
-  , { code := "11(b)", description := "Attendance at criminal court session, hourly rate subject to daily cap", amountCents := 14800, chargeUnit := .perHourOrPart }
-  , { code := "12", description := "Letter", amountCents := 2700, chargeUnit := .perService }
-  , { code := "13", description := "Telephone call", amountCents := 2400, chargeUnit := .perCall }
-  , { code := "14", description := "Facsimile or electronic mail", amountCents := 1000, chargeUnit := .perPage }
-  , { code := "16", description := "Interpleader", amountCents := 93700, chargeUnit := .fixedItem }
-  , { code := "17", description := "Urgent service/execution additional fee", amountCents := 33000, chargeUnit := .fixedItem }
+  [ { code := "5(a)(i)", description := "Personal arrest under warrant", amountCents := 13200, chargeUnit := .perPerson }
+  , { code := "5(a)(ii)", description := "Conveying person from custody on following day", amountCents := 15700, chargeUnit := .perHourOrPart }
+  , { code := "5(a)(iii)", description := "Attachment ad fundandam jurisdictionem", amountCents := 13200, chargeUnit := .fixedItem }
+  , { code := "5(a)(iv)", description := "Withdrawal or suspension before attachment", amountCents := 3700, chargeUnit := .fixedItem }
+  , { code := "5(b)(i)", description := "Ejectment: first hour or part", amountCents := 36200, chargeUnit := .fixedItem }
+  , { code := "5(b)(ii)", description := "Ejectment: each additional half hour or part", amountCents := 16700, chargeUnit := .perHalfHourOrPart }
+  , { code := "5(c)(i)", description := "Execution against immovable property", amountCents := 31000, chargeUnit := .fixedItem }
+  , { code := "5(c)(ii)(a)", description := "Notice to first lessee or occupier", amountCents := 2900, chargeUnit := .perNotice }
+  , { code := "5(c)(ii)(b)", description := "Each additional identical notice to lessee or occupier", amountCents := 1100, chargeUnit := .perAdditionalPerson }
+  , { code := "5(c)(iii)", description := "Valuation report", amountCents := 7800, chargeUnit := .perHalfHourOrPart }
+  , { code := "5(c)(iv)", description := "Notice of withdrawal or stay of execution", amountCents := 31000, chargeUnit := .fixedItem }
+  , { code := "5(c)(v)", description := "Certificate of bonds and encumbrances", amountCents := 15700, chargeUnit := .fixedItem }
+  , { code := "5(c)(vi)", description := "Notice to judgment creditor", amountCents := 2900, chargeUnit := .perNotice }
+  , { code := "5(c)(vii)", description := "Proof of preferent creditor claim", amountCents := 1700, chargeUnit := .fixedItem }
+  , { code := "5(c)(viii)", description := "Notice under Rule 46(6)", amountCents := 2900, chargeUnit := .perNotice }
+  , { code := "5(c)(ix)-(x)", description := "Consider conditions of sale and verify publication", amountCents := 15700, chargeUnit := .fixedItem }
+  , { code := "5(c)(xi)", description := "Copies of conditions of sale to creditors and mortgagees", amountCents := 2900, chargeUnit := .perNotice }
+  , { code := "5(c)(xii)", description := "Affixing notice of sale", amountCents := 6600, chargeUnit := .fixedItem }
+  , { code := "5(c)(xiii)(aa)-(cc)", description := "Settling conditions of sale", amountCents := 15700, chargeUnit := .perService }
+  , { code := "5(c)(xiii)(dd)", description := "Necessary attendance at auction", amountCents := 47100, chargeUnit := .fixedItem }
+  , { code := "5(c)(xiii)(ee)", description := "Conducting auction sale where commission is not claimed", amountCents := 31000, chargeUnit := .fixedItem }
+  , { code := "5(c)(xv)(aa)", description := "Notice to purchaser", amountCents := 7800, chargeUnit := .perNotice }
+  , { code := "5(c)(xv)(bb)", description := "Report under Rule 46(11)", amountCents := 7800, chargeUnit := .perReport }
+  , { code := "5(c)(xv)(cc)", description := "Notice of cancellation of sale", amountCents := 2900, chargeUnit := .perNotice }
+  , { code := "5(c)(xv)(dd)", description := "Notice under Rule 46(11)(c)", amountCents := 2900, chargeUnit := .perNotice }
+  , { code := "5(c)(xvi)", description := "Transfer of property", amountCents := 3700, chargeUnit := .fixedItem }
+  , { code := "5(c)(xvii)(aa)", description := "Certificate of receipt", amountCents := 2900, chargeUnit := .perCertificate }
+  , { code := "5(c)(xvii)(bb)", description := "Distribution plan", amountCents := 15700, chargeUnit := .fixedItem }
+  , { code := "5(c)(xviii)", description := "Notice of inspection of distribution plan", amountCents := 2900, chargeUnit := .perNotice }
+  , { code := "5(c)(xix)", description := "Report under Rule 46A(9)(d)", amountCents := 7800, chargeUnit := .perReport }
+  , { code := "5(d)(ii)", description := "Abortive attempt to attach movable property", amountCents := 10600, chargeUnit := .fixedItem }
+  , { code := "5(d)(iii)", description := "Withdrawal or stay before attachment of movables", amountCents := 3400, chargeUnit := .fixedItem }
+  , { code := "5(d)(iv)", description := "Attachment of movable property including search", amountCents := 23600, chargeUnit := .fixedItem }
+  , { code := "5(d)(v)(a)", description := "Notice of attachment to first person", amountCents := 2800, chargeUnit := .perNotice }
+  , { code := "5(d)(v)(b)", description := "Each additional identical attachment notice", amountCents := 1700, chargeUnit := .perAdditionalPerson }
+  , { code := "5(d)(ix)", description := "Advertisements for sale of movables", amountCents := 10600, chargeUnit := .fixedItem }
+  , { code := "5(d)(xiii)", description := "Insurance fee, excluding actual premium", amountCents := 5600, chargeUnit := .fixedItem }
+  , { code := "5(e)(i)", description := "Officer left in possession", amountCents := 19600, chargeUnit := .perDay }
+  , { code := "5(e)(iv)", description := "Supervision where no officer remains and no security is taken", amountCents := 900, chargeUnit := .perDay }
+  , { code := "6(a)", description := "Inventory of movable property", amountCents := 19600, chargeUnit := .perHourOrPart }
+  , { code := "6(b)", description := "Sheriff's assistant", amountCents := 19600, chargeUnit := .perDay }
+  , { code := "7", description := "Return of service or execution", amountCents := 6400, chargeUnit := .perService }
+  , { code := "8", description := "Bond", amountCents := 3800, chargeUnit := .fixedItem }
+  , { code := "11(a)", description := "Attendance at criminal court session, daily maximum", amountCents := 71200, chargeUnit := .perDay }
+  , { code := "11(b)", description := "Attendance at criminal court session, hourly rate subject to daily cap", amountCents := 15700, chargeUnit := .perHourOrPart }
+  , { code := "12", description := "Letter", amountCents := 2900, chargeUnit := .perService }
+  , { code := "13", description := "Telephone call", amountCents := 2500, chargeUnit := .perCall }
+  , { code := "14", description := "Facsimile or electronic mail", amountCents := 1100, chargeUnit := .perPage }
+  , { code := "16", description := "Interpleader", amountCents := 99300, chargeUnit := .fixedItem }
+  , { code := "17", description := "Urgent service/execution additional fee", amountCents := 35000, chargeUnit := .fixedItem }
   ]
 
 theorem rule68_fixed_tariff_catalogue_has_fifty_entries :
