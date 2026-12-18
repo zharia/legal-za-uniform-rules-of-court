@@ -215,7 +215,8 @@ structure SheriffAttemptedServiceFee where
   feeCentsCharged : Nat
 
 def ValidSheriffAttemptedServiceFee (f : SheriffAttemptedServiceFee) : Prop :=
-  f.feeCentsCharged ≤ if f.documentsAttemptedOnSamePerson = 0 then 0 else 7400
+  f.feeCentsCharged =
+    if f.documentsAttemptedOnSamePerson = 0 then 0 else 7400
 
 /-- Item 3(a): distance is already rounded up to kilometres or part thereof. -/
 def sheriffTravelAllowanceCents (kilometresOrPart : Nat) : Nat :=
