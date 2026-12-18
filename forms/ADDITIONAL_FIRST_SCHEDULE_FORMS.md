@@ -526,7 +526,7 @@ Purchaser
 
 ## Form 25 — Notice in terms of section 309C(6) of the Criminal Procedure Act, 1977
 
-**Source:** Text transcribed from the Juta consolidation of the Uniform Rules updated to 26 June 2009, which records Form 25 as substituted by GN R.518/2009. The Gazette body of GN R.518/2009 was not independently retrieved in this pass. This is a secondary-source transcription, not a primary-Gazette verified form.
+**Source:** Text transcribed from the Juta consolidation of the Uniform Rules updated to 26 June 2009, which records Form 25 as substituted by GN R.518/2009. The Gazette body of GN R.518/2009 was not independently retrieved in this pass. The text has since been compared with the publicly accessible current form reproduction, which identifies GN R.518/2009, GG 32208, pages 59–65, effective 15 June 2009. The numbered prefixes 5, 6 and 7 in the earlier transcription were extraction artefacts and have been removed. This remains a secondary-source comparison, not a primary-Gazette page-image verification. [Current form reproduction and Gazette locator](https://www.sacourtrules.co.za/blank-16-1-1-1).
 
 **In the High Court of South Africa**
 
@@ -555,11 +555,11 @@ CASE NO ........................... (LOWER COURT) HELD AT ......................
 
 **TAKE NOTICE THAT** the application by the appellant—
 
-*5* for condonation referred to in the proviso to section 309(2) or referred to in section 309B(1)(b)(ii) of the Criminal Procedure Act 51 of 1977; or
+for condonation referred to in the proviso to section 309(2) or referred to in section 309B(1)(b)(ii) of the Criminal Procedure Act 51 of 1977; or
 
-*6* for leave to appeal referred to in section 309B(1)(a) of the Act; or
+for leave to appeal referred to in section 309B(1)(a) of the Act; or
 
-*7* to adduce further evidence referred to in section 309B(5)(a) of the Act,
+to adduce further evidence referred to in section 309B(5)(a) of the Act,
 
 has been set down for hearing on ........................... (date) at ........................... (time) or as soon thereafter as the matter may be heard.
 
