@@ -158,3 +158,17 @@ The 2024 Rule 46 execution-sale amendments now have explicit date models for:
 - the 24-hour notice required for an application to modify conditions of sale.
 
 The 2026 example crosses the observed Women's Day holiday for the backward sale-preparation windows. The Rule 46 execution-sale date examples passed the full build and unfinished-proof/axiom guard in [CI #366](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50367624669).
+
+
+## Rules 36, 41A, 45, 46A, 57, 68 and 70
+
+The current model now includes:
+- Rule 36 medical examination notice/objection, medical records, report notice, plaintiff/defendant expert notice and summary, joint expert minute, and plan/photograph notice/admission periods;
+- Rule 41A mediation completion, post-mediation joint minute and extension notice;
+- Rule 45 movable execution sale minimum period and sheriff sale notices;
+- Rule 46A respondent opposition and earliest hearing date;
+- Rule 57 curator/Master notice;
+- Rule 68 sheriff-account taxation request; and
+- Rule 70 taxation inspection, objection and hearing notice periods, with its 16 December–15 January exclusion and the three seasonal taxation exceptions.
+
+**Known arithmetic gap:** Rule 36(8)(a)'s “within two months” expert report period is not yet date-resolved. The current date engine deliberately returns no result for month/year units until calendar-month arithmetic and month-end treatment are formalised. The new day-based examples are awaiting CI verification.
