@@ -96,7 +96,7 @@ jobs:
               assert phrase.lower() in journey.lower(), f"missing process-map stage: {phrase}"
           for rule in ("17", "6", "4", "4A", "19", "22", "18", "35", "36", "37", "37A", "39", "42", "45", "46", "46A", "49", "53", "62"):
               assert f'data-rule-search="{rule}"' in journey or f'Rule {rule} ·' in journey or f'Rules 1A–1B' in journey, f"missing process-map Rule link: {rule}"
-          for explanation in ("rule-guide-4", "rule-guide-6", "rule-guide-17", "rule-guide-18", "rule-guide-19", "rule-guide-22", "rule-guide-35", "rule-guide-39", "rule-guide-42", "rule-guide-45", "rule-guide-49"):
+          for explanation in ("rule-guide-4", "rule-guide-6", "rule-guide-17", "rule-guide-18", "rule-guide-19", "rule-guide-22", "rule-guide-35", "rule-guide-37", "rule-guide-39", "rule-guide-42", "rule-guide-45", "rule-guide-49"):
               assert f'href="#{explanation}"' in journey, f"missing direct explanation link in process map: {explanation}"
           assert "process-map" in journey and "process-stage" in journey and "process-routes" in journey
           print("Priority Rule explanations, public scenarios, situation finder and stage-by-stage process map: PASS")
