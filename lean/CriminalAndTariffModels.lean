@@ -90,56 +90,183 @@ def ValidCriminalRule39Extension (p : CriminalRule39Extension) : Prop :=
 structure CuratorAdLitemApplication where
   broughtExParte : Prop
   locusStandiAndJurisdictionStated : Prop
-  patientPersonalAndMeansParticularsStated : Prop
+  patientAgeSexMeansAndPhysicalHealthStated : Prop
   relationshipAndAssociationStated : Prop
   factsSupportingIncapacityStated : Prop
   proposedCuratorsIdentifiedAndWilling : Prop
   supportingAffidavitPossible : Prop
   supportingAffidavitFromPersonKnowingPatient : Prop
+  supportingDeponentRelatedToPatient : Prop
+  supportingDeponentHasPersonalInterest : Prop
+  relationshipOrInterestDetailsDisclosed : Prop
   medicalEvidencePossible : Prop
   numberOfMedicalPractitionersExaminingPatient : Nat
+  recentExaminationsConducted : Prop
+  practitionersUnrelatedAndWithoutPersonalInterestWherePossible : Prop
+  independentPractitionersAvailable : Prop
   appropriateExpertPractitionerPracticable : Prop
   psychiatristOrAppropriateExpertPractitionerUsed : Prop
-  medicalOpinionsAndReasonsRecorded : Prop
+  medicalOpinionsNatureExtentAndProbableDurationRecorded : Prop
+  reasonsForMedicalOpinionsRecorded : Prop
+  medicalOpinionOnIncapacityRecorded : Prop
 
 def ValidCuratorAdLitemApplication (a : CuratorAdLitemApplication) : Prop :=
   a.broughtExParte ∧ a.locusStandiAndJurisdictionStated ∧
-  a.patientPersonalAndMeansParticularsStated ∧
+  a.patientAgeSexMeansAndPhysicalHealthStated ∧
   a.relationshipAndAssociationStated ∧ a.factsSupportingIncapacityStated ∧
   a.proposedCuratorsIdentifiedAndWilling ∧
   (a.supportingAffidavitPossible →
-    a.supportingAffidavitFromPersonKnowingPatient) ∧
+    (a.supportingAffidavitFromPersonKnowingPatient ∧
+      ((a.supportingDeponentRelatedToPatient ∨
+        a.supportingDeponentHasPersonalInterest) →
+          a.relationshipOrInterestDetailsDisclosed))) ∧
   (a.medicalEvidencePossible →
-    a.numberOfMedicalPractitionersExaminingPatient ≥ 2) ∧
-  (a.appropriateExpertPractitionerPracticable → a.psychiatristOrAppropriateExpertPractitionerUsed) ∧
-  a.medicalOpinionsAndReasonsRecorded
+    (a.numberOfMedicalPractitionersExaminingPatient ≥ 2 ∧
+      a.recentExaminationsConducted ∧
+      a.medicalOpinionsNatureExtentAndProbableDurationRecorded ∧
+      a.reasonsForMedicalOpinionsRecorded ∧
+      a.medicalOpinionOnIncapacityRecorded)) ∧
+  (a.independentPractitionersAvailable →
+    a.practitionersUnrelatedAndWithoutPersonalInterestWherePossible) ∧
+  (a.appropriateExpertPractitionerPracticable →
+    a.psychiatristOrAppropriateExpertPractitionerUsed)
 
 structure CuratorAdLitemReport where
   appointed : Prop
   patientInterviewedWithoutDelay : Prop
-  purposeExplainedUnlessMedicallyDetrimental : Prop
+  purposeExplainedToPatient : Prop
+  explanationWouldBeDetrimentalToHealth : Prop
+  medicalPractitionerConsultedBeforeWithholdingExplanation : Prop
   curatorAppointmentAsAdvocateOrAttorneyPracticable : Prop
   appointedCuratorIsAdvocateOrAttorney : Prop
   inquiriesMade : Prop
+  mentalConditionMeansAndCircumstancesReported : Prop
+  considerationsInfluencingTermsOfOrderHighlighted : Prop
   reportFiledWithRegistrar : Prop
   reportCopyFurnishedToApplicant : Prop
 
 def ValidCuratorAdLitemReport (r : CuratorAdLitemReport) : Prop :=
   r.appointed →
     (r.patientInterviewedWithoutDelay ∧
-      r.purposeExplainedUnlessMedicallyDetrimental ∧
-      (r.curatorAppointmentAsAdvocateOrAttorneyPracticable → r.appointedCuratorIsAdvocateOrAttorney) ∧
-      r.inquiriesMade ∧ r.reportFiledWithRegistrar ∧
-      r.reportCopyFurnishedToApplicant)
+      (r.purposeExplainedToPatient ∨
+        (r.explanationWouldBeDetrimentalToHealth ∧
+          r.medicalPractitionerConsultedBeforeWithholdingExplanation)) ∧
+      (r.curatorAppointmentAsAdvocateOrAttorneyPracticable →
+        r.appointedCuratorIsAdvocateOrAttorney) ∧
+      r.inquiriesMade ∧ r.mentalConditionMeansAndCircumstancesReported ∧
+      r.considerationsInfluencingTermsOfOrderHighlighted ∧
+      r.reportFiledWithRegistrar ∧ r.reportCopyFurnishedToApplicant)
 
 structure CuratorshipReleaseNotice where
   noticeDeliveredToCuratorAndMaster : Prop
   daysNotice : Nat
-  mastersReportToCourt : Prop
+  mastersReportDeliveredWithoutDelay : Prop
+  masterCommentsOnApplicationAndRelevantMatters : Prop
 
 def ValidCuratorshipReleaseNotice (n : CuratorshipReleaseNotice) : Prop :=
   n.noticeDeliveredToCuratorAndMaster ∧ n.daysNotice ≥ 15 ∧
-  n.mastersReportToCourt
+  n.mastersReportDeliveredWithoutDelay ∧
+  n.masterCommentsOnApplicationAndRelevantMatters
+
+
+structure CuratorAdLitemAppointmentDecision where
+  courtAppointsSuggestedCurator : Prop
+  courtAppointsOtherSuitableCurator : Prop
+  applicationDismissed : Prop
+  otherOrderMade : Prop
+  requirementsDispensedWith : Prop
+  causeShownForDispensation : Prop
+  urgencyOrSpecialCircumstances : Prop
+
+def ValidCuratorAdLitemAppointmentDecision
+    (d : CuratorAdLitemAppointmentDecision) : Prop :=
+  (d.requirementsDispensedWith →
+    (d.causeShownForDispensation ∧ d.urgencyOrSpecialCircumstances)) ∧
+  (d.courtAppointsSuggestedCurator →
+    ¬ d.applicationDismissed)
+
+structure CuratorshipMasterReferral where
+  curatorReportReceived : Prop
+  reportAndApplicationDocumentsSubmittedToMaster : Prop
+  masterCommentsOnMeansAndGeneralCircumstances : Prop
+  masterCommentsOnCuratorSuitability : Prop
+  masterRecommendationsOnSecurityAccountsAndPowers : Prop
+  masterReportFurnishedToCuratorAdLitem : Prop
+
+def ValidCuratorshipMasterReferral (r : CuratorshipMasterReferral) : Prop :=
+  r.curatorReportReceived →
+    (r.reportAndApplicationDocumentsSubmittedToMaster ∧
+      r.masterCommentsOnMeansAndGeneralCircumstances ∧
+      r.masterCommentsOnCuratorSuitability ∧
+      r.masterRecommendationsOnSecurityAccountsAndPowers ∧
+      r.masterReportFurnishedToCuratorAdLitem)
+
+structure CuratorshipHearingSetDown where
+  masterReportReceived : Prop
+  applicantPlacesMatterOnRoll : Prop
+  noticeToCuratorAdLitem : Prop
+  curatorMayInformPatientIfAdvisable : Prop
+  hearingOnSamePapers : Prop
+  courtRequiresAttendance : Prop
+  applicantPatientOrOtherPersonsAttend : Prop
+  oralEvidenceOrInformationFurnished : Prop
+
+def ValidCuratorshipHearingSetDown (h : CuratorshipHearingSetDown) : Prop :=
+  h.applicantPlacesMatterOnRoll →
+    (h.masterReportReceived ∧ h.noticeToCuratorAdLitem ∧
+      h.hearingOnSamePapers ∧
+      (h.courtRequiresAttendance →
+        (h.applicantPatientOrOtherPersonsAttend ∧
+          h.oralEvidenceOrInformationFurnished)))
+
+structure CuratorshipFinalOrder where
+  patientDeclaredUnsoundAndIncapable : Prop
+  suitableCuratorAppointed : Prop
+  termsOfAppointmentSet : Prop
+  applicationDismissed : Prop
+  serviceOnPatientDirected : Prop
+  separateCuratorsForPersonAndProperty : Prop
+  requirementsCompliedForEachCurator : Prop
+  costsOrderedFromPatientAssets : Prop
+
+def ValidCuratorshipFinalOrder (o : CuratorshipFinalOrder) : Prop :=
+  (o.patientDeclaredUnsoundAndIncapable →
+    (o.suitableCuratorAppointed ∧ o.termsOfAppointmentSet)) ∧
+  (o.separateCuratorsForPersonAndProperty →
+    o.requirementsCompliedForEachCurator) ∧
+  ¬ (o.applicationDismissed ∧ o.patientDeclaredUnsoundAndIncapable)
+
+structure CuratorBonisDisabilityApplication where
+  patientHasMentalOrPhysicalDisability : Prop
+  courtDirectsOtherwise : Prop
+  rules57Subrules1To11AppliedWithNecessaryChanges : Prop
+
+def ValidCuratorBonisDisabilityApplication
+    (a : CuratorBonisDisabilityApplication) : Prop :=
+  a.patientHasMentalOrPhysicalDisability ∧
+  (¬ a.courtDirectsOtherwise →
+    a.rules57Subrules1To11AppliedWithNecessaryChanges)
+
+structure CuratorshipReleaseHearingDecision where
+  applicantPreviouslyDeclaredUnsound : Prop
+  courtDeclaresApplicantCapable : Prop
+  releaseFromCuratorshipOrdered : Prop
+  applicationDismissed : Prop
+  curatorAdLitemAppointedForFurtherInquiry : Prop
+  furtherEvidenceRequired : Prop
+  hearingPostponedForFurtherEvidence : Prop
+  matterPostponedIndefinitely : Prop
+  costsOrOtherOrderMade : Prop
+
+def ValidCuratorshipReleaseHearingDecision
+    (d : CuratorshipReleaseHearingDecision) : Prop :=
+  (d.courtDeclaresApplicantCapable ∨ d.releaseFromCuratorshipOrdered →
+    d.applicantPreviouslyDeclaredUnsound) ∧
+  (d.curatorAdLitemAppointedForFurtherInquiry →
+    d.applicantPreviouslyDeclaredUnsound) ∧
+  (d.furtherEvidenceRequired → d.hearingPostponedForFurtherEvidence) ∧
+  (d.applicationDismissed →
+    ¬ d.releaseFromCuratorshipOrdered)
 
 /-! ## Rule 57A — curators under the Prevention of Organised Crime Act -/
 
