@@ -736,6 +736,10 @@ theorem south_african_election_day_2021_is_public_holiday :
     isSouthAfricanPublicHoliday { year := 2021, month := 11, day := 1 } = true := by
   decide
 
+theorem caller_supplied_sunday_proclamation_observes_monday :
+    isSouthAfricanPublicHoliday { year := 2026, month := 6, day := 15 }
+      [{ year := 2026, month := 6, day := 14 }] = true := by decide
+
 theorem additional_proclaimed_holiday_is_respected :
     isSouthAfricanPublicHoliday { year := 2026, month := 6, day := 17 }
       [{ year := 2026, month := 6, day := 17 }] = true := by
