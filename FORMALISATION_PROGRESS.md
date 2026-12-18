@@ -315,7 +315,7 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
   discretionary court order are represented. Striking out is not automatic.
 - [x] Added machine-checked consequence theorems for the Rule 30 and 30A
   remedy gateways.
-- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 23 form bodies located in GN R.3397/2023 but not yet transcribed; 14 active forms still need current source bodies (13 First Schedule forms and Second Schedule Form D), of which three have DoJ portal PDFs with unresolved currency (Forms 2, 2(A) and 17), Form 6 is expressly repealed despite remaining on the portal, and 11 still lack a located primary text; Form 16B is separately sourced from GN R.7531/2026; local-division calendars and independent legal review.
+- [ ] Remaining work in Sections 3A–3C remains open: three Gazette tariff ellipses; independent proofreading of the 37 working form transcriptions; currentness verification for portal Forms 2, 2(A) and 17; primary Gazette verification of Form 25; authoritative source verification of Form D; field-level form schemas and Rule-to-form relationships; local-division calendars and independent legal review. Form 6 remains expressly repealed despite its portal listing; Form 16B is separately sourced from GN R.7531/2026.
 
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
@@ -506,3 +506,14 @@ The source-text gap is now six form bodies, not fourteen. Three further forms ha
 - [x] Compared the Department's 22 November 2024 eForm with the Gazette form and recorded the current working transcription in `forms/FORM_21_CURRENT_2024.md`.
 - [x] Updated the Lean form-currency record and theorem to identify Form 21 as the current Gazette-backed portal version, rather than a version awaiting reconciliation.
 - [ ] Independent page-image proofreading remains outstanding.
+
+
+## 12. Schedule form transcription coverage completed — 18 December 2026
+
+- [x] Completed working transcriptions for the 23 forms substituted by GN R.3397/2023.
+- [x] Completed working transcriptions for all 14 other active Schedule forms: First Schedule Forms 2, 2(A), 2B, 2C, 9, 10, 16A, 17, 20A, 21A, 25, 26 and 27, plus Second Schedule Form D.
+- [x] Updated the Lean catalogue with a 14-entry transcription-availability list and machine-checked the 13 First Schedule / 1 Second Schedule split and uniqueness.
+- [x] Reconciled Form 21 to GN R.5560/2024 and recorded the 2024 working form separately from the historical 2023 Gazette transcription.
+- [ ] Independently proofread all 37 transcriptions against page images.
+- [ ] Resolve legal currency for Department portal Forms 2, 2(A) and 17; obtain the GN R.518/2009 Gazette form page for Form 25; verify Form D against an authoritative source.
+- [ ] Complete field-level schemas, form validation predicates and rule-to-form traceability. Current Lean proofs establish catalogue identity and transcription availability only.
