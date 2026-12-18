@@ -115,9 +115,12 @@ cannot responsibly be reconstructed from titles alone.
 
 ### A. Rule-by-rule semantic completion
 
-- [ ] Rules 2–6: complete court-term/recess administration, registrar exceptions,
-  service alternatives and proof, edictal citation, and the full ordinary,
-  ex parte and urgent application pathways.
+- [ ] Rules 2–6: complete all term/session publication and judicial-direction
+  variants, calendar-version data, registrar exceptional acceptance, remaining
+  domestic/foreign service proof and transmission, and every ordinary,
+  ex parte, urgent and interlocutory application outcome. Executable core
+  models now cover Rule 2 boundary adjustment/recess/directions, Rule 3 windows,
+  Rule 4 method-specific service, Rule 5 leave and Rule 6 principal pathways.
 - [ ] Rules 7–18: complete authority and representation requirements, provisional
   sentence, remaining joinder and party-substitution cases, partnership/entity
   variants, and all summons/pleading content and service alternatives.
