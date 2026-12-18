@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1448 declarations across 124 module/section groups; 119 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1454 declarations across 125 module/section groups; 120 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to the relevant source lines in the supplied consolidation and/or later Gazette overlays. Cross-cutting framework sections, source omissions and historical versions require separate review. The reviewer must check every declaration, not merely each group.
 
@@ -15,9 +15,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 179 |
-| lean/ScheduleFormCatalogue.lean | 72 |
+| lean/ScheduleFormCatalogue.lean | 78 |
 | lean/LocalDivisionDirectiveModels.lean | 29 |
-| **Total** | **1448** |
+| **Total** | **1454** |
 
 ## Declaration-by-declaration inventory
 
@@ -722,7 +722,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B exact-hour and court-day deadlines
 
 **Declarations:** 9  
-**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
+**Rule/source references:** Rule 1B: later Gazette overlay; [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - def eJusticeContactUpdateDeadlineSpecification (L1887)
 - def eJusticeRejectionNoticeDeadlineSpecification (L1897)
@@ -1056,7 +1056,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B — upload, hyperlink, outage and rejection controls
 
 **Declarations:** 11  
-**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
+**Rule/source references:** Rule 1B: later Gazette overlay; [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure EJusticeDocumentUpload2026 (L3347)
 - def ValidEJusticeDocumentUpload2026 (L3367)
@@ -1089,7 +1089,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B — registered-user and service-desk duties
 
 **Declarations:** 4  
-**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
+**Rule/source references:** Rule 1B: later Gazette overlay; [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure EJusticeRegisteredUserDuties (L3546)
 - def ValidEJusticeRegisteredUserDuties (L3553)
@@ -2153,6 +2153,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem transcribed_active_schedule_forms_match_active_catalogue (L592)
 - theorem active_first_schedule_catalogue_has_twenty_eight_entries (L595)
 - theorem active_second_schedule_catalogue_has_nine_entries (L599)
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Form 27 — Rule 41A mediation notice
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695); [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+
+- inductive Form27MediationPosition (L611)
+- structure Form27MediationNotice (L616)
+- def ValidForm27MediationNotice (L624)
+- theorem form27_mediation_notice_records_an_election (L631)
+- theorem form27_mediation_notice_requires_reasons (L636)
+- theorem form27_mediation_notice_requires_identified_party_and_case (L642)
 
 ### lean/LocalDivisionDirectiveModels.lean — PD 14 — urgency classification (PDF pp. 10–11)
 
