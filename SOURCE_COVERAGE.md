@@ -176,3 +176,19 @@ conversion and are linked to their Gazette source in the amendment register.
   distinct from Form 2A (Rule 46A immovable-property execution application).
 - This index proves only that a heading/form identifier was located. It does
   not claim that the operative subrules have been formally encoded.
+
+
+## Working form transcriptions and source status
+
+The supplied 4 July 2025 consolidation indexes Schedule forms but does not contain most operative form bodies. The repository maintains separate source-linked working transcriptions:
+
+| Form set | Working text | Source position |
+|---|---|---|
+| 23 forms substituted by GN R.3397/2023 | [2023 Gazette transcription](forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md) | Gazette-derived; independent page-image proofreading remains open |
+| Current First Schedule Forms 2 and 2(A), and Form 17 | [2016/2018 Gazette transcriptions](forms/FORM_2_2A_17_CURRENT.md) | GN R.3/2016 and GN R.1318/2018; DoJ portal PDFs are legacy copies |
+| Other active Schedule forms | [Additional transcriptions](forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) | Gazette text for twelve of the fourteen identifiers; Form 25 remains secondary-source pending GN R.518/2009 page comparison; Form D is checked against the official original Rules PDF |
+| Current Form 21 | [2024 Form 21 transcription](forms/FORM_21_CURRENT_2024.md) | GN R.5560/2024; Department eForm cross-checked |
+| Form 16B | [2026 Form 16B transcription](forms/FORM_16B_CRIMINAL_SUBPOENA.md) | GN R.7531/2026 |
+| Source and currency review | [Schedule form source audit](forms/FORM_SOURCE_AUDIT.md) | Tracks primary sources, stale portal PDFs, and remaining proofing work |
+
+The 38 active Schedule identifiers have working-text coverage (29 First Schedule, including Form 16B, and 9 Second Schedule). This is a coverage statement only: it does not assert that every transcription has been independently proofread, every field formally modelled, or every form validated for operational use.
