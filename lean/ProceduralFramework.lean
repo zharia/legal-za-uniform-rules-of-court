@@ -1416,11 +1416,11 @@ def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
         adjustSouthAfricanDeadlineExpiry baseDate adjustment adjustmentFuel
           additionalExcludedDates)
   | .months =>
-      (addGregorianMonths triggerDate spec.requirement.amount).bind (fun baseDate =>
+      (addGregorianMonths triggerDate spec.requirement.amount .clampToMonthEnd).bind (fun baseDate =>
         adjustSouthAfricanDeadlineExpiry baseDate adjustment adjustmentFuel
           additionalExcludedDates)
   | .years =>
-      (addGregorianYears triggerDate spec.requirement.amount).bind (fun baseDate =>
+      (addGregorianYears triggerDate spec.requirement.amount .clampToMonthEnd).bind (fun baseDate =>
         adjustSouthAfricanDeadlineExpiry baseDate adjustment adjustmentFuel
           additionalExcludedDates)
   | .hours | .minutes | .courtFixedPeriod => none
