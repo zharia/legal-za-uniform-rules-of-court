@@ -81,3 +81,13 @@ inventory_ids = [line.split("|")[1].strip() for line in inventory_rows]
 assert len(inventory_ids) == 91, f"expected 91 Rule inventory rows, got {len(inventory_ids)}"
 assert len(set(inventory_ids)) == 91, "duplicate Rule inventory identifier"
 assert set(inventory_ids) == coverage_ids, "Rule inventory differs from source coverage"
+
+local_directive = (root / "docs/LOCAL_DIRECTIVE_NORTH_WEST_2026.md").read_text()
+local_lean = (root / "lean/LocalDivisionDirectiveModels.lean").read_text()
+assert "Practice Directives Amendment 1 of 2026" in local_directive
+assert "13 April 2026" in local_directive
+assert "PD 16A — Mandatory Mediation" in local_directive
+assert "PD 18 — Judicial Case Management" in local_directive
+assert "north_west_new_proceeding_requires_form27_notice" in local_lean
+assert "north_west_trial_date_requires_readiness_certificate" in local_lean
+assert "north_west_post_commencement_filing_requires_ejustice" in local_lean
