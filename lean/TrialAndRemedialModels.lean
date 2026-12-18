@@ -351,20 +351,76 @@ def ValidRule42Application (a : Rule42Application) : Prop :=
 
 /-! ## Rule 43 — interim matrimonial relief -/
 
+inductive InterimMatrimonialRelief
+  | maintenancePendenteLite
+  | contributionToMatrimonialActionCosts
+  | interimCareOfChild
+  | interimContactWithChild
+  deriving DecidableEq, Repr
+
 structure Rule43Application where
+  reliefType : InterimMatrimonialRelief
   swornStatementDelivered : Prop
   reliefAndGroundsStated : Prop
-  prescribedNoticeServed : Prop
+  noticeSubstantiallyInForm17 : Prop
+  statementAndNoticeSignedByApplicantOrAttorney : Prop
+  serviceAddressWithinTwentyFiveKilometres : Prop
+  emailAvailableToApplicant : Prop
+  emailAddressProvidedIfAvailable : Prop
+  serviceBySheriff : Prop
+  respondentRepresentedByAttorney : Prop
+  serviceOnRespondentAttorneyOfRecord : Prop
   daysForRespondentReply : Nat
   swornReplyDelivered : Prop
+  replyDeliveredWithinTenDays : Prop
   replySigned : Prop
+  respondentAddressWithinFifteenKilometres : Prop
 
 def Rule43RespondentBarred (a : Rule43Application) : Prop :=
-  a.daysForRespondentReply > 10 ∧ ¬ a.swornReplyDelivered
+  a.daysForRespondentReply > 10 ∧ ¬ a.replyDeliveredWithinTenDays
 
 def ValidRule43Papers (a : Rule43Application) : Prop :=
   a.swornStatementDelivered ∧ a.reliefAndGroundsStated ∧
-  a.prescribedNoticeServed
+  a.noticeSubstantiallyInForm17 ∧
+  a.statementAndNoticeSignedByApplicantOrAttorney ∧
+  a.serviceAddressWithinTwentyFiveKilometres ∧
+  (a.emailAvailableToApplicant → a.emailAddressProvidedIfAvailable) ∧
+  (a.serviceBySheriff ∨
+    (a.respondentRepresentedByAttorney ∧
+      a.serviceOnRespondentAttorneyOfRecord)) ∧
+  (a.swornReplyDelivered →
+    (a.replyDeliveredWithinTenDays ∧ a.replySigned ∧
+      a.respondentAddressWithinFifteenKilometres))
+
+
+structure Rule43SummaryHearing where
+  respondentReplyPeriodExpired : Prop
+  registrarBringsMatterBeforeCourtAsSoonAsPossible : Prop
+  respondentInDefault : Prop
+  hearingNoticeDeliveredToParties : Prop
+  daysNoticeOfHearing : Nat
+  courtHearsEvidenceAsNecessary : Prop
+  courtDismissesApplication : Prop
+  courtMakesJustAndExpeditiousOrder : Prop
+
+def ValidRule43SummaryHearing (h : Rule43SummaryHearing) : Prop :=
+  h.respondentReplyPeriodExpired →
+    (h.registrarBringsMatterBeforeCourtAsSoonAsPossible ∧
+      (h.respondentInDefault ∨
+        (h.hearingNoticeDeliveredToParties ∧ h.daysNoticeOfHearing ≥ 10)) ∧
+      (h.courtDismissesApplication ∨ h.courtMakesJustAndExpeditiousOrder))
+
+structure Rule43VariationApplication where
+  materialChangeInCircumstancesOfEitherPartyOrChild : Prop
+  contributionTowardsCostsProvesInadequate : Prop
+  sameRule43ProcedureFollowed : Prop
+  courtVariesEarlierInterimDecision : Prop
+
+def ValidRule43VariationApplication
+    (v : Rule43VariationApplication) : Prop :=
+  (v.materialChangeInCircumstancesOfEitherPartyOrChild ∨
+    v.contributionTowardsCostsProvesInadequate) →
+      v.sameRule43ProcedureFollowed
 
 /-! ## Rule 44 — divorce and nullity service -/
 
