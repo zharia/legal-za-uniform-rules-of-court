@@ -517,6 +517,76 @@ def addGregorianDays (date : GregorianDate) (days : Nat) :
     some (Nat.rec date (fun _ previous => nextGregorianDate previous) days)
   else none
 
+/-- Local civil date/time used for exact hour/minute periods. No UTC
+    conversion is implied; callers must supply the court's local time. -/
+structure GregorianDateTime where
+  date : GregorianDate
+  hour : Nat
+  minute : Nat
+  deriving DecidableEq, Repr
+
+def validGregorianDateTime (value : GregorianDateTime) : Bool :=
+  validGregorianDate value.date && value.hour < 24 && value.minute < 60
+
+def addGregorianMinutes (value : GregorianDateTime) (minutes : Nat) :
+    Option GregorianDateTime :=
+  if validGregorianDateTime value then
+    let totalMinutes := value.hour * 60 + value.minute + minutes
+    let daysToAdd := totalMinutes / 1440
+    let minuteOfDay := totalMinutes % 1440
+    (addGregorianDays value.date daysToAdd).map (fun date =>
+      { date := date, hour := minuteOfDay / 60, minute := minuteOfDay % 60 })
+  else none
+
+def addGregorianHours (value : GregorianDateTime) (hours : Nat) :
+    Option GregorianDateTime :=
+  addGregorianMinutes value (hours * 60)
+
+inductive MonthEndPolicy
+  | clampToLastDay
+  | rejectIfShorter
+  deriving DecidableEq, Repr
+
+/-- Add calendar months, explicitly choosing how to handle a target month
+    shorter than the source day-of-month. -/
+def addGregorianMonths (date : GregorianDate) (months : Nat)
+    (policy : MonthEndPolicy) : Option GregorianDate :=
+  if validGregorianDate date then
+    let monthIndex := date.year * 12 + (date.month - 1) + months
+    let targetYear := monthIndex / 12
+    let targetMonth := monthIndex % 12 + 1
+    let targetMonthLength := gregorianDaysInMonth targetYear targetMonth
+    if date.day ≤ targetMonthLength then
+      some { year := targetYear, month := targetMonth, day := date.day }
+    else
+      match policy with
+      | .clampToLastDay =>
+          some { year := targetYear, month := targetMonth, day := targetMonthLength }
+      | .rejectIfShorter => none
+  else none
+
+def addGregorianYears (date : GregorianDate) (years : Nat)
+    (policy : MonthEndPolicy) : Option GregorianDate :=
+  addGregorianMonths date (years * 12) policy
+
+/-- Exact-duration resolver for rules expressed in hours or minutes. -/
+def resolveSouthAfricanDateTimeDeadline (spec : DeadlineSpecification)
+    (trigger : GregorianDateTime) : Option GregorianDateTime :=
+  match spec.requirement.unit with
+  | .hours => addGregorianHours trigger spec.requirement.amount
+  | .minutes => addGregorianMinutes trigger spec.requirement.amount
+  | _ => none
+
+/-- Calendar-month/year resolver with an explicit month-end convention.
+    Rule-specific legal interpretation must select the convention. -/
+def resolveSouthAfricanCalendarPeriod (spec : DeadlineSpecification)
+    (triggerDate : GregorianDate) (policy : MonthEndPolicy) :
+    Option GregorianDate :=
+  match spec.requirement.unit with
+  | .months => addGregorianMonths triggerDate spec.requirement.amount policy
+  | .years => addGregorianYears triggerDate spec.requirement.amount policy
+  | _ => none
+
 /-- Meeus/Jones/Butcher Gregorian computus. The function is deliberately
     restricted to Gregorian calendar years from 1583 onward. -/
 def gregorianEasterSunday (year : Nat) : Option GregorianDate :=
@@ -671,6 +741,53 @@ def southAfricanCalendarDay (date : GregorianDate)
 theorem weekday_of_2026_new_years_day_is_thursday :
     weekdayOfGregorianDate { year := 2026, month := 1, day := 1 } =
       some .thursday := by decide
+
+theorem add_90_minutes_crosses_year_boundary :
+    addGregorianMinutes
+      { date := { year := 2026, month := 12, day := 31 }, hour := 23, minute := 30 }
+      90 =
+      some { date := { year := 2027, month := 1, day := 1 }, hour := 1, minute := 0 } := by decide
+
+theorem add_minutes_crosses_into_gregorian_leap_day :
+    addGregorianMinutes
+      { date := { year := 2028, month := 2, day := 28 }, hour := 23, minute := 45 }
+      30 =
+      some { date := { year := 2028, month := 2, day := 29 }, hour := 0, minute := 15 } := by decide
+
+theorem invalid_hour_is_rejected :
+    addGregorianMinutes
+      { date := { year := 2026, month := 1, day := 1 }, hour := 24, minute := 0 }
+      1 = none := by decide
+
+theorem add_month_clamps_january_31_to_february_end :
+    addGregorianMonths { year := 2026, month := 1, day := 31 } 1
+      .clampToLastDay = some { year := 2026, month := 2, day := 28 } := by decide
+
+theorem add_month_can_reject_shorter_target_month :
+    addGregorianMonths { year := 2026, month := 1, day := 31 } 1
+      .rejectIfShorter = none := by decide
+
+theorem add_month_respects_leap_february :
+    addGregorianMonths { year := 2028, month := 1, day := 31 } 1
+      .clampToLastDay = some { year := 2028, month := 2, day := 29 } := by decide
+
+theorem add_year_clamps_leap_day :
+    addGregorianYears { year := 2024, month := 2, day := 29 } 1
+      .clampToLastDay = some { year := 2025, month := 2, day := 28 } := by decide
+
+theorem exact_two_hour_deadline_crosses_midnight :
+    resolveSouthAfricanDateTimeDeadline
+      { exampleRule19Deadline with
+        requirement := { amount := 2, unit := .hours, startsAfterTrigger := true } }
+      { date := { year := 2026, month := 4, day := 2 }, hour := 23, minute := 30 } =
+      some { date := { year := 2026, month := 4, day := 3 }, hour := 1, minute := 30 } := by decide
+
+theorem calendar_month_deadline_uses_explicit_clamp_policy :
+    resolveSouthAfricanCalendarPeriod
+      { exampleRule19Deadline with
+        requirement := { amount := 1, unit := .months, startsAfterTrigger := true } }
+      { year := 2026, month := 1, day := 31 } .clampToLastDay =
+      some { year := 2026, month := 2, day := 28 } := by decide
 
 theorem gregorian_easter_sunday_2026_is_5_april :
     gregorianEasterSunday 2026 =
