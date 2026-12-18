@@ -42,7 +42,8 @@
 - [x] Added a cross-cutting reference strip for e-Justice, delivery, filing, authentication and tariff provisions.
 - [x] Added responsive visual styling, keyboard-visible link focus inherited from the site design, semantic static HTML and print-friendly behaviour. No runtime dependency or JavaScript was added.
 - [x] Preserved the existing `#court-journey` anchor and navigation entry.
-- [ ] GitHub Actions Pages checks and deployment for this roadmap commit — pending at the time this ledger entry was written.
+- [x] GitHub Actions Pages checks — run [#37](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50343776511) succeeded, including the new stage/link coverage assertions.
+- [ ] GitHub Pages deployment — run [#22](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50343705830) uploaded the site artifact but the deploy action could not retrieve its artifact metadata (GitHub API reported zero artifacts); a failed-job retry has been queued. Deployment is not yet confirmed.
 - [ ] Published page visual inspection — not claimed until the deployed page can be retrieved and inspected.
 
 ### Content boundary
