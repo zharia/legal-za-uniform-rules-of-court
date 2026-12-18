@@ -583,6 +583,7 @@ def expressRepealProvenance : List RepealProvenance :=
   , { rule := .r9, provision := "Rule 9", instrument := "GN 992", gazette := "G. 35932", effectiveDate := "1 January 2013" }
   , { rule := .r57, provision := "Rule 57(12)", instrument := "GNR 1603", gazette := "G. 45645", effectiveDate := "1 February 2022" }
   , { rule := .r57, provision := "Rule 57(16)", instrument := "GNR 1603", gazette := "G. 45645", effectiveDate := "1 February 2022" }
+  , { rule := .r45, provision := "Rule 45(12)(h)–(k)", instrument := "GNR 608", gazette := "G. 11792", effectiveDate := "1 July 1989" }
   ]
 
 
@@ -603,7 +604,7 @@ theorem express_omission_provenance_has_two_entries :
     expressOmissionProvenance.length = 2 := by decide
 
 theorem express_repeal_provenance_has_four_entries :
-    expressRepealProvenance.length = 4 := by decide
+    expressRepealProvenance.length = 5 := by decide
 
 theorem rule57_repealed_subrules_are_12_and_16 :
     (expressRepealProvenance.filter (fun repeal => repeal.rule == .r57)).map
