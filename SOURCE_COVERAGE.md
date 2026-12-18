@@ -11,26 +11,26 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 1 | Definitions | 310 | Foundational model |
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
 | 3 | Registrar’s office hours | 391 | Partial model |
-| 3A | Admission of advocates | 401 | Catalogue only |
+| 3A | Admission of advocates | 401 | Partial model |
 | 4 | Service | 461 | Partial model |
 | 4A | Delivery of documents and notices | 739 | Partial model |
 | 5 | Edictal citation | 766 | Partial model |
 | 6 | Applications | 792 | Partial model |
-| 7 | Power of attorney | 1019 | Catalogue only |
-| 8 | Provisional sentence | 1061 | Catalogue only |
+| 7 | Power of attorney | 1019 | Partial model |
+| 8 | Provisional sentence | 1061 | Partial model |
 | 9 | … | 1128 | Source heading incomplete |
-| 10 | Joinder of parties and causes of action | 1135 | Catalogue only |
-| 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Catalogue only |
-| 11 | Consolidation of actions | 1209 | Catalogue only |
-| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Catalogue only |
-| 13 | Third party procedure | 1233 | Catalogue only |
-| 14 | Proceedings by and against partnerships, firms and associations | 1306 | Catalogue only |
-| 15 | Change of parties | 1406 | Catalogue only |
-| 16 | Representation of parties | 1444 | Catalogue only |
-| 16A | Submissions by an amicus curiae | 1500 | Catalogue only |
-| 17 | Summons | 1560 | Catalogue only |
-| 18 | Rules relating to pleading generally | 1634 | Catalogue only |
-| 19 | Notice of intention to defend | 1721 | Catalogue only |
+| 10 | Joinder of parties and causes of action | 1135 | Partial model |
+| 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
+| 11 | Consolidation of actions | 1209 | Partial model |
+| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Partial model |
+| 13 | Third party procedure | 1233 | Partial model |
+| 14 | Proceedings by and against partnerships, firms and associations | 1306 | Partial model |
+| 15 | Change of parties | 1406 | Partial model |
+| 16 | Representation of parties | 1444 | Partial model |
+| 16A | Submissions by an amicus curiae | 1500 | Partial model |
+| 17 | Summons | 1560 | Partial model |
+| 18 | Rules relating to pleading generally | 1634 | Partial model |
+| 19 | Notice of intention to defend | 1721 | Partial model |
 | 20 | Declaration | 1784 | Catalogue only |
 | 21 | Further particulars | 1801 | Catalogue only |
 | 22 | Plea | 1831 | Catalogue only |
@@ -90,6 +90,11 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 66 | Duration of writs of execution | 5944 | Catalogue only |
 | 67 | Tariff of court fees | 5953 | Catalogue only |
 | 67A | Costs | 5979 | Catalogue only |
+| 68 | Tariff for sheriffs | 6039 | Catalogue only |
+| 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Catalogue only |
+| 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Catalogue only |
+| 70 | Taxation and tariff of fees of attorneys | 6524 | Catalogue only |
+| 71 | Repeal of Rules | 6943 | Catalogue only |
 
 ## First Schedule forms
 
