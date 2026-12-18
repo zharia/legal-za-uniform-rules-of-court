@@ -108,3 +108,5 @@ assert "No reviewer has been engaged" in review_pack
 assert "Reviewer declaration" in review_pack
 assert "Screen reader" in site_review
 assert "Closure rule" in site_review
+
+exec((root / "scripts/check-lean-provenance.py").read_text(), {})
