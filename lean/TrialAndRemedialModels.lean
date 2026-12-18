@@ -774,11 +774,14 @@ def MayApplyForSettlementJudgment
 /- Rule 41(1)(b)–(c): taxation of consented costs and application for costs where no consent is included. -/
 structure WithdrawalCosts where
   costsConsentIncludedInWithdrawalNotice : Prop
+  costsConsentHasEffectOfCourtOrder : Prop
   taxingMasterTaxesCostsOnOtherPartyRequest : Prop
   noCostsConsentIncluded : Prop
   otherPartyAppliesOnNoticeForCosts : Prop
 
 def ValidWithdrawalCosts (c : WithdrawalCosts) : Prop :=
+  (c.costsConsentIncludedInWithdrawalNotice →
+    c.costsConsentHasEffectOfCourtOrder) ∧
   (c.costsConsentIncludedInWithdrawalNotice →
     c.taxingMasterTaxesCostsOnOtherPartyRequest) ∧
   (c.noCostsConsentIncluded →
