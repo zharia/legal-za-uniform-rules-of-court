@@ -1633,7 +1633,7 @@ theorem ejustice_legacy_case_requires_agreement_or_judicial_direction
     (hValid : ValidChannelForExistingCase c .eJustice) :
     c.partiesAgreeToEJustice ∨ c.presidingJudgeDirectsEJustice := by
   rcases hValid.1 hOperational with hNew | hOld
-  · exact False.elim (hLegacy hNew.1)
+  · exact False.elim (hNew.1 hLegacy)
   · rcases hOld.2 with hConventional | hElectronic
     · cases hConventional
     · exact hElectronic.2
