@@ -112,6 +112,9 @@ def rulesWithFoundationalOrPartialModels : List RuleId :=
 def catalogueOnlyRules : List RuleId :=
   allRuleIds.filter (fun r => ruleStatus r == .catalogueOnly)
 
+theorem exactly_seventeen_rules_are_catalogue_only :
+    catalogueOnlyRules.length = 17 := by decide
+
 /-! ## Normative modality and procedural semantics -/
 
 /-- Modal force is not collapsed: a power to act is not a duty to act. -/
