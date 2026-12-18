@@ -318,7 +318,7 @@ The source formalisation is complete only when:
 - [x] Verified the full Form 16B text and service-return alternatives directly against GN R.7531, GG 54757, pages 6–10. Its 39-field catalogue is machine-checked for count and uniqueness; its Markdown transcription remains explicitly a working template, not a facsimile.
 - [x] Added a form-source audit explaining the primary-source boundary, portal coverage and why the remaining form bodies are not safely reconstructible from titles or legacy PDFs.
 - [x] Added the Rules Board's 10 and 11 December 2026 proposals to the amendment register as proposals only: proposed Rule 1/4 service-of-process amendments (comments due 27 February 2027) and proposed online-portal sheriff interpleader tariff item (comments due 12 February 2027). Neither is treated as enacted law.
-- [ ] Transcribe and model the 20 complete form bodies already located in GN R.3397/2023 and reconcile the First Schedule Form 21 version with the later 22 November 2024 Department PDF/GN R.5560 changes.
+- [ ] Transcribe and model the 23 complete form bodies already located in GN R.3397/2023 and reconcile the First Schedule Form 21 version with the later 22 November 2024 Department PDF/GN R.5560 changes.
 - [ ] Locate current primary text for the 14 active forms still outstanding (13 First Schedule forms and Second Schedule Form D); resolve the currency of three active DoJ portal references (Forms 2, 2(A) and 17); the remaining 11 have no primary form text located. Form 16B is separately sourced from GN R.7531/2026; Form 6 is repealed despite its portal listing.
 - [ ] Complete field-level schemas and validation predicates for every active form after source transcription and independent comparison.
 
@@ -329,7 +329,7 @@ The source formalisation is complete only when:
 - [x] Implemented the 12 recurring South African statutory public holidays, Good Friday/Family Day and automatic Monday observance when a holiday falls on Sunday.
 - [x] Added seventeen verified nationwide one-off dates across 16 section 2A Gazette instruments (1999–2026), including the 1999 election day and the 2004, 2006, 2008, 2009 and 2011 declarations previously omitted, and 4 November 2026 election day. Future, older-unverified and geographically limited proclamations remain explicit inputs.
 - [x] Generated inclusive, date-ordered South African calendar ranges and used them in a Rule 2 term-boundary example and deadline-calendar regression.
-- [x] Added all 28 national High Court/Labour Court/Land Court term/recess windows for 2021–2027 and seven Easter recesses from the Judiciary's published determination; the 22 January 2024 source overlap is explicitly flagged.
+- [x] Added all 64 national Superior Court term/recess windows for 2021–2036 and sixteen Easter recesses from the Judiciary's published determination; the 22 January 2024 source overlap is explicitly flagged.
 - [x] Added 2027 regression proofs for Easter, Good Friday, Family Day and observed Human Rights Day; added tests for the 2026 election-day public holiday and its generated calendar classification, the 2027 Day of Goodwill Sunday observance and the observed Monday after a caller-supplied declared holiday.
 - [x] Extracted 117 unique amendment/correction entries from the supplied consolidation, retained GN R.841 as the correction to GN R.645, added original GN R.48 and five later instruments, and produced a typed 123-record chronology.
 - [ ] Complete local-division sitting schedules, future annual term schedules and rule-by-rule historical amendment subject mapping.
