@@ -273,6 +273,213 @@ theorem discovery_demand_has_twenty_day_response_period
     (d : DiscoveryDemand) (h : ValidDiscoveryDemand d) :
     d.daysToDiscovery ≤ 20 := h.2.2.2.1
 
+
+structure Rule35DiscoveryAffidavit where
+  deliveredWithinTwentyDaysOrCourtOrderedTime : Prop
+  substantiallyInForm11 : Prop
+  inPossessionOrAgentDocumentsSeparatelyScheduled : Prop
+  documentsObjectedToSeparatelyScheduled : Prop
+  formerPossessionDocumentsSeparatelyScheduled : Prop
+  bundleDocumentsInitialledAndConsecutivelyNumbered : Prop
+  bundleDescriptionSpecifiesNature : Prop
+  witnessStatementsOmitted : Prop
+  attorneyClientAndAttorneyAdvocateCommunicationsOmitted : Prop
+  pleadingsAffidavitsAndNoticesInActionOmitted : Prop
+
+def ValidRule35DiscoveryAffidavit (a : Rule35DiscoveryAffidavit) : Prop :=
+  a.deliveredWithinTwentyDaysOrCourtOrderedTime ∧
+  a.substantiallyInForm11 ∧
+  a.inPossessionOrAgentDocumentsSeparatelyScheduled ∧
+  a.documentsObjectedToSeparatelyScheduled ∧
+  a.formerPossessionDocumentsSeparatelyScheduled ∧
+  (a.bundleDocumentsInitialledAndConsecutivelyNumbered →
+    a.bundleDescriptionSpecifiesNature) ∧
+  a.witnessStatementsOmitted ∧
+  a.attorneyClientAndAttorneyAdvocateCommunicationsOmitted ∧
+  a.pleadingsAffidavitsAndNoticesInActionOmitted
+
+structure Rule35FurtherDiscoveryNotice where
+  believesAdditionalRelevantDocumentsExist : Prop
+  noticeDelivered : Prop
+  documentsAvailableForInspection : Prop
+  statesOnOathNotInPossessionWithinTenDays : Prop
+  whereaboutsStatedIfKnown : Prop
+
+def ValidRule35FurtherDiscoveryNotice
+    (n : Rule35FurtherDiscoveryNotice) : Prop :=
+  n.believesAdditionalRelevantDocumentsExist →
+    (n.noticeDelivered ∧
+      (n.documentsAvailableForInspection ∨
+        (n.statesOnOathNotInPossessionWithinTenDays ∧
+          n.whereaboutsStatedIfKnown)))
+
+structure Rule35UndisclosedDocumentUse where
+  partyFailedToDiscloseDocument : Prop
+  defaultingPartyUsesDocumentAtTrial : Prop
+  courtLeaveGrantedOnAppropriateTerms : Prop
+  anotherPartyUsesDocument : Prop
+
+def ValidRule35UndisclosedDocumentUse
+    (u : Rule35UndisclosedDocumentUse) : Prop :=
+  (u.partyFailedToDiscloseDocument ∧ u.defaultingPartyUsesDocumentAtTrial →
+    u.courtLeaveGrantedOnAppropriateTerms)
+
+structure Rule35RAFDiscovery where
+  roadAccidentFundIsParty : Prop
+  discoverySoughtFromDriverOwnerInsurerOrEmployer : Prop
+  noticeSubstantiallyInForm12 : Prop
+  cessionaryPlaintiffSeeksDiscoveryFromCedent : Prop
+
+def ValidRule35RAFDiscovery (d : Rule35RAFDiscovery) : Prop :=
+  ((d.roadAccidentFundIsParty ∧
+      d.discoverySoughtFromDriverOwnerInsurerOrEmployer) ∨
+    d.cessionaryPlaintiffSeeksDiscoveryFromCedent) →
+      d.noticeSubstantiallyInForm12
+
+structure Rule35InspectionNotice where
+  noticeSubstantiallyInForm13 : Prop
+  recipientDeliversForm14WithinFiveDays : Prop
+  inspectionTimeWithinFiveDaysAfterForm14 : Prop
+  inspectionAtAttorneyOfficeOrConvenientPlace : Prop
+  bankersBooksAtUsualCustody : Prop
+  inspectionAllowedForFiveDaysDuringBusinessHours : Prop
+  copiesOrTranscriptionsPermitted : Prop
+  documentProducedForInspection : Prop
+  courtAllowsNonProductionOnGoodCause : Prop
+  documentUsedAtTrialByDefaultingParty : Prop
+
+def ValidRule35InspectionNotice (n : Rule35InspectionNotice) : Prop :=
+  n.noticeSubstantiallyInForm13 ∧
+  n.recipientDeliversForm14WithinFiveDays ∧
+  n.inspectionTimeWithinFiveDaysAfterForm14 ∧
+  (n.bankersBooksAtUsualCustody ∨
+    n.inspectionAtAttorneyOfficeOrConvenientPlace) ∧
+  n.inspectionAllowedForFiveDaysDuringBusinessHours ∧
+  n.copiesOrTranscriptionsPermitted ∧
+  (n.documentUsedAtTrialByDefaultingParty →
+    (n.documentProducedForInspection ∨ n.courtAllowsNonProductionOnGoodCause))
+
+structure Rule35FailureToDiscover where
+  discoveryOrInspectionDefault : Prop
+  courtOrdersCompliance : Prop
+  defaultContinuesAfterCourtOrder : Prop
+  claimDismissed : Prop
+  defenceStruckOut : Prop
+
+def ValidRule35FailureToDiscover (d : Rule35FailureToDiscover) : Prop :=
+  (d.defaultContinuesAfterCourtOrder →
+    (d.discoveryOrInspectionDefault ∧ d.courtOrdersCompliance)) ∧
+  ((d.claimDismissed ∨ d.defenceStruckOut) →
+    d.defaultContinuesAfterCourtOrder)
+
+structure Rule35TrialDocumentParticulars where
+  noticeDeliveredAfterCloseOfPleadings : Prop
+  recipientRespondsNotLessThanFifteenDaysBeforeTrial : Prop
+  documentsInPossessionDatesPartiesAndNatureSpecified : Prop
+  documentsNotInPossessionIdentificationAndHolderAddressSpecified : Prop
+
+def ValidRule35TrialDocumentParticulars
+    (n : Rule35TrialDocumentParticulars) : Prop :=
+  n.noticeDeliveredAfterCloseOfPleadings →
+    (n.recipientRespondsNotLessThanFifteenDaysBeforeTrial ∧
+      (n.documentsInPossessionDatesPartiesAndNatureSpecified ∨
+        n.documentsNotInPossessionIdentificationAndHolderAddressSpecified))
+
+structure Rule35DocumentAdmissionNotice where
+  noticeDelivered : Prop
+  responseWithinTenDays : Prop
+  documentExecutionAndAuthenticityAdmitted : Prop
+  noticeAndIdentityCanBeProvedAtTrial : Prop
+  documentProvedIfAdmissionRefused : Prop
+  costsOfProofMayBeOrderedAgainstNonAdmitter : Prop
+
+def ValidRule35DocumentAdmissionNotice
+    (n : Rule35DocumentAdmissionNotice) : Prop :=
+  n.noticeDelivered →
+    (n.responseWithinTenDays →
+      (n.documentExecutionAndAuthenticityAdmitted ∨
+        n.noticeAndIdentityCanBeProvedAtTrial)) ∧
+    (¬ n.documentExecutionAndAuthenticityAdmitted →
+      n.documentProvedIfAdmissionRefused)
+
+structure Rule35OriginalDocumentProduction where
+  originalNonPrivilegedDocumentInPossession : Prop
+  noticeGivenAtLeastFiveDaysBeforeHearing : Prop
+  courtAllowsNoticeDuringHearing : Prop
+  originalProducedInCourt : Prop
+  documentHandedInWithoutCallingWitness : Prop
+
+def ValidRule35OriginalDocumentProduction
+    (n : Rule35OriginalDocumentProduction) : Prop :=
+  (n.originalNonPrivilegedDocumentInPossession ∧
+      (n.noticeGivenAtLeastFiveDaysBeforeHearing ∨
+        n.courtAllowsNoticeDuringHearing)) →
+    (n.originalProducedInCourt ∧ n.documentHandedInWithoutCallingWitness)
+
+structure Rule35CourtOrderedProduction where
+  courtOrdersProductionUnderOath : Prop
+  documentsWithinPartyPowerOrControl : Prop
+  documentsRelateToMatterInQuestion : Prop
+
+def ValidRule35CourtOrderedProduction
+    (p : Rule35CourtOrderedProduction) : Prop :=
+  p.courtOrdersProductionUnderOath →
+    (p.documentsWithinPartyPowerOrControl ∧ p.documentsRelateToMatterInQuestion)
+
+structure Rule35PleadingReferenceNotice where
+  deliveredBeforeHearing : Prop
+  substantiallyInForm15 : Prop
+  documentReferencedInPleadingsOrAffidavits : Prop
+  inspectionAndCopyPermitted : Prop
+  objectionWithinTenDaysWithGrounds : Prop
+  affidavitOfNoPossessionWithinTenDays : Prop
+  whereaboutsStatedIfKnown : Prop
+  defaultingPartyUsesDocumentWithoutLeave : Prop
+  courtLeaveGranted : Prop
+  otherPartyUsesDocument : Prop
+
+def ValidRule35PleadingReferenceNotice
+    (n : Rule35PleadingReferenceNotice) : Prop :=
+  n.deliveredBeforeHearing ∧ n.substantiallyInForm15 ∧
+  n.documentReferencedInPleadingsOrAffidavits ∧
+  (n.affidavitOfNoPossessionWithinTenDays → n.whereaboutsStatedIfKnown) ∧
+  (n.defaultingPartyUsesDocumentWithoutLeave →
+    (n.courtLeaveGranted ∨ n.otherPartyUsesDocument))
+
+structure Rule35ApplicationDiscovery where
+  discoveryAppliedToApplication : Prop
+  courtDirectsMutatisMutandisApplication : Prop
+  discoveryProvisionsAppliedAsDirected : Prop
+
+def ValidRule35ApplicationDiscovery
+    (a : Rule35ApplicationDiscovery) : Prop :=
+  a.discoveryAppliedToApplication →
+    (a.courtDirectsMutatisMutandisApplication →
+      a.discoveryProvisionsAppliedAsDirected)
+
+structure Rule35PleadingInspection where
+  appearanceToDefendEntered : Prop
+  documentRelevantToReasonablyAnticipatedIssue : Prop
+  documentClearlySpecifiedAndInPossession : Prop
+  inspectionWithinFiveDays : Prop
+  objectionWithinTenDaysWithGrounds : Prop
+  affidavitOfNoPossessionAndWhereaboutsWithinTenDays : Prop
+
+def ValidRule35PleadingInspection (n : Rule35PleadingInspection) : Prop :=
+  (n.appearanceToDefendEntered ∧ n.documentRelevantToReasonablyAnticipatedIssue) →
+    (n.documentClearlySpecifiedAndInPossession →
+      n.inspectionWithinFiveDays) ∧
+    (n.objectionWithinTenDaysWithGrounds ∨
+      n.affidavitOfNoPossessionAndWhereaboutsWithinTenDays)
+
+inductive Rule35DefinedDocument
+  | writtenPrintedOrElectronicMatter
+  | dataOrDataMessageUnderECTA
+  | soundTrackFilmMagneticTapeOrRecord
+  | otherVisualSoundOrInformationRecording
+  deriving DecidableEq, Repr
+
+
 /-! ## Rule 37 — pre-trial conference -/
 
 structure PreTrialPreparation where
