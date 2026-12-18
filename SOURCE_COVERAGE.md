@@ -90,57 +90,6 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 66 | Duration of writs of execution | 5944 | Catalogue only |
 | 67 | Tariff of court fees | 5953 | Catalogue only |
 | 67A | Costs | 5979 | Catalogue only |
-| 68 | Tariff for sheriffs | 6039 | Catalogue only |
-| 1 | For registration of any document for service or execution, upon receipt thereof.         16.00 | 6063 | Foundational model |
-| 2 | (a)       For service of summonses, notices of motion, other notices, orders or          99.00 | 6066 | Partial model |
-| 3 | Travelling allowance: | 6083 | Partial model |
-| 4 | (a)      Postage in civil matters, as per postal tariff. | 6108 | Partial model |
-| 5 | For the execution of any writ— | 6116 | Partial model |
-| 6 | 185.00 | 6286 | Partial model |
-| 8 | Drawing and completing of bail bond, deed of suretyship or indemnity bond           36.00 | 6298 | Catalogue only |
-| 9 | For the making of all necessary copies of documents per A4 size page                 8,.0 | 6301 | Source heading incomplete |
-| 10 | … | 6304 | Catalogue only |
-| 11 | Attending any criminal session of a superior court or any circuit court, R148,00   672.00 | 6307 | Catalogue only |
-| 12 | For the writing of each necessary letter, facsimile or electronic mail excluding    27.00 | 6311 | Catalogue only |
-| 13 | Each necessary attendance by telephone                                              24.00 | 6315 | Catalogue only |
-| 14 | Sending and receiving of each necessary facsimile or electronic mail per page       10.00 | 6318 | Catalogue only |
-| 15 | Bank charges: Actual costs incurred regarding bank charges. | 6322 | Catalogue only |
-| 16 | For interpleaders referred to in rule 58                                           937.00 | 6325 | Catalogue only |
-| 17 | 330.00 | 6328 | Catalogue only |
-| 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Catalogue only |
-| 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Catalogue only |
-| 2 | Appearances in court: unopposed applications: per quarter of an hour or part thereof subject to | 6480 | Partial model |
-| 3 | A per quarter of an hour or part thereof for— | 6485 | Partial model |
-| 4 | In the event that a trial or opposed application is postponed, settled or withdrawn at the instance | 6501 | Partial model |
-| 70 | Taxation and tariff of fees of attorneys | 6524 | Catalogue only |
-| 1 | Consultation with a client and witnesses to institute or to defend an | 6693 | Foundational model |
-| 2 | Consultation to note, prosecute or defend an appeal, per quarter of an | 6702 | Partial model |
-| 3 | Attendance by an attorney in court at proceedings in terms of rule 37      R417.00 | 6709 | Partial model |
-| 5 | Any conference with an advocate, with or without witnesses, on | 6720 | Partial model |
-| 6 | Any other conference which the taxing officer may consider necessary, | 6730 | Partial model |
-| 7 | Any inspection in loco, in situ, or otherwise, per quarter of an hour or | 6736 | Catalogue only |
-| 8 | Attending to give or take disclosure, per quarter of an hour or part | 6742 | Catalogue only |
-| 9 | Inclusive fee for necessary consultations and discussions with a client, | 6748 | Source heading incomplete |
-| 10 | Appearance by an attorney in court or the performance by an attorney       The tariff under rule | 6755 | Catalogue only |
-| 11 | The rates of remuneration in items 1 to 9 do not include time spent | 6761 | Catalogue only |
-| 1 | The drawing up of a formal statement in a matrimonial matter, verifying         R168.00 | 6774 | Foundational model |
-| 2 | The drawing up of other necessary documents, including— | 6784 | Partial model |
-| 3 | Letters, facsimiles and electronic mail: Inclusive tariff for drawing up,       R168.00 | 6798 | Partial model |
-| 1 | Attending the receipt, entry, perusing, considering and filing of— | 6815 | Foundational model |
-| 2 | Sorting, arranging and paginating papers for pleadings, advice on | 6826 | Partial model |
-| 1 | For necessary copies, including photocopies and scanning, of any          R7.00 | 6841 | Foundational model |
-| 2 | Attending to arrange translation and thereafter to procure same, per | 6847 | Partial model |
-| 3 | Necessary telephone calls: The actual cost thereof, plus for every five | 6853 | Partial model |
-| 4 | … | 6860 | Partial model |
-| 5 | Testimony: Fair and reasonable charges and expenses which in the | 6863 | Partial model |
-| 6 | The fees in sections A, B, C and D shall be increased by 15% in | 6872 | Partial model |
-| 7 | For uploading documents onto an online portal: an inclusive tariff –          R2.00 | 6877 | Catalogue only |
-| 1 | For drawing the bill of costs, making the necessary copies and attending settlement, 11 per | 6886 | Foundational model |
-| 2 | In addition to the fees charged under item 1, if recourse is had to taxation for arranging and | 6890 | Partial model |
-| 3 | (a)     Whenever an attorney employs the services of another person to draft his or her bill | 6896 | Partial model |
-| 1 | Drafting, issue and execution of a warrant of execution and                  R828.00 | 6921 | Foundational model |
-| 2 | Reissue                                                                      R208.00 | 6926 | Partial model |
-| 71 | Repeal of Rules | 6943 | Catalogue only |
 
 ## First Schedule forms
 
