@@ -1989,6 +1989,15 @@ def rule6AnsweringAffidavitDeadlineSpecification : DeadlineSpecification :=
   rule6CourtDayDeadlineSpecification 5 15
     "date respondent gives notice of intention to oppose"
 
+def rule6SetDownApplicationDeadlineSpecification : DeadlineSpecification :=
+  rule6CourtDayDeadlineSpecification 5 5
+    "expiry of the applicable affidavit or notice period under Rule 6(5)(f)"
+
+def rule6SetDownApplicationExpiry (triggerDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule6SetDownApplicationDeadlineSpecification
+    triggerDate 15 .nextCourtDay 5
+
 def rule6ReplyingAffidavitDeadlineSpecification : DeadlineSpecification :=
   rule6CourtDayDeadlineSpecification 5 10
     "date answering affidavit and documents are served on applicant"
@@ -2034,6 +2043,10 @@ theorem rule6_answering_affidavit_excludes_year_end_period :
 theorem rule6_replying_affidavit_excludes_year_end_period_when_applicable :
     rule6ReplyingAffidavitExpiry { year := 2027, month := 1, day := 15 } =
       some { year := 2027, month := 1, day := 29 } := by native_decide
+
+theorem rule6_setdown_allocation_application_has_five_court_days :
+    rule6SetDownApplicationExpiry { year := 2027, month := 1, day := 28 } =
+      some { year := 2027, month := 2, day := 4 } := by native_decide
 
 theorem rule6_minimum_hearing_notice_does_not_apply_seasonal_exclusion :
     rule6MinimumHearingDate { year := 2026, month := 12, day := 15 } =
