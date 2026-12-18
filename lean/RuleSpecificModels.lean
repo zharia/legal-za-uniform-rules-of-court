@@ -801,6 +801,7 @@ inductive MediationPosition
   | opposes
   deriving DecidableEq, Repr
 
+/- Rule 41A(2)(a)–(d): Form 27 notices, timing, urgent dispensation, reasons and without-prejudice/non-filing status. -/
 structure MediationNotice where
   urgentApplication : Prop
   courtDispensesWithNoticeCompliance : Prop
@@ -831,6 +832,7 @@ theorem mediation_notice_is_not_filed_with_registrar
     (m : MediationNotice) (h : ValidMediationNotice m) :
     m.notFiledWithRegistrar := h.2.2
 
+/- Rule 41A(3): consensual referral before judgment, leave after commencement, and judicial direction to consider mediation. -/
 structure MediationReferral where
   partiesAgree : Prop
   beforeJudgment : Prop
@@ -860,6 +862,7 @@ theorem mediation_after_commencement_requires_leave
   · exact hleave
 
 
+/- Rule 41A(4): signed election minute, prior agreement, suspension, uplift and 30-day completion/extension. -/
 structure MediationElectionMinuteAndAgreement where
   partiesElectToMediate : Prop
   jointMinuteSignedByParties : Prop
@@ -881,6 +884,7 @@ def ValidMediationElectionMinuteAndAgreement
   (m.courtLiftsSuspensionForAbuse →
     m.partyAppliesToLiftSuspensionForAbuse)
 
+/- Rule 41A(5): partial party participation and referral of selected issues. -/
 structure PartialMediationElection where
   multipleParties : Prop
   somePartiesAgree : Prop
@@ -896,6 +900,7 @@ def ValidPartialMediationElection (m : PartialMediationElection) : Prop :=
   (m.multipleIssues ∧ m.onlySomeIssuesReferred →
     m.remainingIssuesContinueInLitigation)
 
+/- Rule 41A(4)(c), (7)(b), (8)(a): suspension, extension notice and deemed completion. -/
 structure MediationTimeLimitSuspension where
   jointMinuteSigned : Prop
   mediationCommenced : Prop
@@ -928,6 +933,7 @@ def ValidMediationTimeLimitSuspension
   (s.noCompletionNoticeDelivered ∧ ¬ s.courtOrJudgeExtendsSuspension →
     s.suspensionLapses)
 
+/- Rule 41A(6): confidentiality and inadmissibility subject to law, discoverability and party agreement. -/
 structure MediationConfidentiality where
   communicationOrDisclosureAtMediation : Prop
   disclosureRequiredByLaw : Prop
@@ -943,6 +949,7 @@ def ValidMediationConfidentiality (c : MediationConfidentiality) : Prop :=
     ¬ c.communicationDisclosedOrAdmittedInEvidence) ∧
   ¬ c.withoutPrejudiceOfferDisclosedToCourtBeforeJudgment
 
+/- Rule 41A(7)–(8): completion notice, five-day joint minute, filing, settlement and without-prejudice offers. -/
 structure MediationCompletionJointMinute where
   mediationConcluded : Prop
   partiesAndMediatorIssueMinuteWithinFiveDays : Prop
@@ -965,6 +972,7 @@ def ValidMediationCompletionJointMinute
   ¬ (m.offerOrTenderMadeWithoutPrejudice ∧
     m.offerOrTenderDisclosedToCourtBeforeJudgment)
 
+/- Rule 41A(9): equal mediator fees unless parties agree otherwise; paragraphs (a) and (b) omitted in 2025. -/
 structure MediationFeeAllocation where
   partiesAgreeToDifferentFeeAllocation : Prop
   mediatorFeesBorneEqually : Prop
