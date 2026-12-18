@@ -111,3 +111,8 @@ Rule 6(5)(b)(iii)(aa) excludes 21 December through 7 January, inclusive, from th
 ## Rule 49(6) appeal set-down date windows
 
 The date model now covers both sides of the amended Rule 49(6) set-down sequence: the appellant's 60-court-day period from delivery of the notice of appeal, followed—only if the appellant has not applied—by the respondent's 10-court-day period after expiry of that first period. This is deliberately distinct from Rule 50(4)(b), which permits the respondent to apply at any time before expiry of the 60-court-day period. The 2026 boundary proofs passed the full build and unfinished-proof/axiom guard in [CI #358](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50365740251).
+
+
+## Backward court-day deadlines
+
+The date engine now also resolves the latest permissible date before a hearing. The backward resolver counts eligible dates from the candidate filing date up to, but excluding, the hearing date, and honours the candidate-date inclusion flag, public holidays, weekends and rule-specific excluded dates. Rule 49(7)(b)'s 20-court-day hearing notice and Rule 49(15)'s appellant 15-day/respondent 10-day heads-of-argument lead times use this path. August 2026 examples exercise the observed Women's Day holiday. CI verification is pending.
