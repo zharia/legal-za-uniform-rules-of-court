@@ -1008,16 +1008,12 @@ structure ResidentialExecutionSafeguards where
   likelihoodOfNoSaleConsidered : Prop
   prejudiceIfReserveNotAchievedConsidered : Prop
   otherCreditorAndDebtorProtectionFactorsConsidered : Prop
-  reservePriceFactorsConsidered : Prop
   sheriffReportsUnsuccessfulAuctionWithinFiveDays : Prop
   failedAuctionDateTimePlaceRecorded : Prop
   auctionParticipantsIdentified : Prop
   highestBidRecorded : Prop
   otherRelevantAuctionFactorsRecorded : Prop
   courtReconsidersExecutionAfterUnsuccessfulAuction : Prop
-  courtMayOrderSaleToHighestBidder : Prop
-  courtMayCondoneMissingDocumentsOrLateAffidavit : Prop
-  courtMayPostponeOrDismissOrMakeCostsOrder : Prop
 
 def ValidResidentialExecutionSafeguards
     (r : ResidentialExecutionSafeguards) : Prop :=
@@ -1042,8 +1038,7 @@ def ValidResidentialExecutionSafeguards
       r.debtReductionEffectConsidered ∧ r.occupationAndOccupantsConsidered ∧
       r.likelihoodOfNoSaleConsidered ∧
       r.prejudiceIfReserveNotAchievedConsidered ∧
-      r.otherCreditorAndDebtorProtectionFactorsConsidered ∧
-      r.reservePriceFactorsConsidered)) ∧
+      r.otherCreditorAndDebtorProtectionFactorsConsidered)) ∧
   (r.sheriffReportsUnsuccessfulAuctionWithinFiveDays →
     (r.failedAuctionDateTimePlaceRecorded ∧ r.auctionParticipantsIdentified ∧
       r.highestBidRecorded ∧ r.otherRelevantAuctionFactorsRecorded ∧
