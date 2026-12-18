@@ -84,6 +84,12 @@ jobs:
           for anchor in required:
               assert f'id="{anchor}"' in html, f"missing Rule explanation: {anchor}"
               assert f'href="#{anchor}"' in html, f"missing navigation link: {anchor}"
+              start = html.index(f'id="{anchor}"')
+              end = html.index("</details>", start)
+              detail = html[start:end]
+              for heading in ("In a nutshell", "Why it exists and when it matters", "What it broadly deals with", "What it does not mean", "Related Rules", "Source and version"):
+                  assert heading in detail, f"{anchor} missing section: {heading}"
+              assert "review-stamp" in detail, f"{anchor} missing review date/coverage boundary"
           for phrase in ("Summons received", "Notice of motion or application papers", "Discovery request or notice", "Pre-trial conference notice", "Electronic filing or delivery", "Source and version"):
               assert phrase.lower() in html.lower(), f"missing public guide content: {phrase}"
           for route in ("'summons'", "'application'", "'notice-defend'", "'plea'", "'discovery'", "'pretrial'", "'trial'", "'execution'", "'rescission'"):
