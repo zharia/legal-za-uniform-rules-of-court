@@ -3061,6 +3061,79 @@ theorem rule70_taxation_seasonal_exception_allows_written_consent :
         writtenConsentToAbsence := true
         writOrPostWritBill := false } = true := by decide
 
+/-! Calendar-month and year periods are kept distinct from Rule 1 day
+periods. Month-end dates clamp to the last valid day of the target month.
+-/
+
+def rule36ExaminationReportDeadlineSpecification : DeadlineSpecification :=
+  { authority := { number := 36, subrule := some 8 }
+    requirement := { amount := 2, unit := .months, startsAfterTrigger := true }
+    triggerDescription := "date medical or property examination takes place"
+    excludedDays := []
+    excludesPublicHolidays := false
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := true }
+
+def rule36ExaminationReportExpiry (examinationDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36ExaminationReportDeadlineSpecification
+    examinationDate 0 .nextCourtDay 10
+
+def rule37BSetDownDeadlineSpecification : DeadlineSpecification :=
+  { authority := { number := 37, suffix := "B", subrule := some 1 }
+    requirement := { amount := 24, unit := .months, startsAfterTrigger := true }
+    triggerDescription := "date summons is issued"
+    excludedDays := []
+    excludesPublicHolidays := false
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def rule37BSetDownExpiry (summonsDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule37BSetDownDeadlineSpecification
+    summonsDate 0 .nextCourtDay 10
+
+def rule37BRegistrarNoticeDeadlineSpecification : DeadlineSpecification :=
+  { authority := { number := 37, suffix := "B", subrule := some 1 }
+    requirement := { amount := 30, unit := rule1DefaultDayUnit, startsAfterTrigger := true }
+    triggerDescription := "date registrar gives written notice after the 24-month period expires"
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def rule37BRegistrarNoticeExpiry (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule37BRegistrarNoticeDeadlineSpecification
+    noticeDate 60 .nextCourtDay 10
+
+theorem gregorian_month_addition_clamps_end_of_short_month :
+    addGregorianMonths { year := 2026, month := 1, day := 31 } 1 =
+      some { year := 2026, month := 2, day := 28 } := by decide
+
+theorem gregorian_month_addition_preserves_leap_day_when_target_allows :
+    addGregorianMonths { year := 2027, month := 12, day := 31 } 2 =
+      some { year := 2028, month := 2, day := 29 } := by decide
+
+theorem gregorian_year_addition_clamps_leap_day_in_non_leap_year :
+    addGregorianYears { year := 2024, month := 2, day := 29 } 1 =
+      some { year := 2025, month := 2, day := 28 } := by decide
+
+theorem rule36_examination_report_period_is_two_calendar_months :
+    rule36ExaminationReportExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 5, day := 20 } := by native_decide
+
+theorem rule37b_summons_setdown_period_is_24_calendar_months :
+    rule37BSetDownExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2028, month := 3, day := 20 } := by native_decide
+
+theorem rule37b_registrar_notice_period_is_30_court_days :
+    rule37BRegistrarNoticeExpiry { year := 2028, month := 3, day := 20 } =
+      some { year := 2028, month := 5, day := 8 } := by native_decide
+
 def rule49AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 6 60
     "date notice of appeal is delivered"
