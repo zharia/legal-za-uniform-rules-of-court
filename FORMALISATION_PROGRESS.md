@@ -330,9 +330,17 @@ The source formalisation is complete only when:
 
 - [x] Implemented Gregorian weekday derivation and Meeus/Jones/Butcher Easter computus for Gregorian years from 1583 onward.
 - [x] Implemented the 12 recurring South African statutory public holidays, Good Friday/Family Day and automatic Monday observance when a holiday falls on Sunday.
-- [x] Added an explicit input for one-off public holidays declared by proclamation; no ad hoc holiday is inferred.
+- [x] Added five verified nationwide section 2A proclamations (2021, 2022, 2023, 2024 and 2026) to the default calendar, including 4 November 2026 election day. Future, older-unverified and geographically limited proclamations remain explicit inputs.
 - [x] Generated inclusive, date-ordered South African calendar ranges and used them in a Rule 2 term-boundary example and deadline-calendar regression.
 - [x] Added national High Court/Labour Court/Land Court term and recess windows for 2026–2027 from the Judiciary's published determination.
-- [x] Added 2027 regression proofs for Easter, Good Friday, Family Day and observed Human Rights Day.
+- [x] Added 2027 regression proofs for Easter, Good Friday, Family Day and observed Human Rights Day; added tests for the 2026 election-day public holiday and its generated calendar classification.
 - [x] Extracted 117 unique amendment/correction entries from the supplied consolidation, retained GN R.841 as the correction to GN R.645, added original GN R.48 and five later instruments, and produced a typed 123-record chronology.
 - [ ] Complete local-division sitting schedules, future annual term schedules and rule-by-rule historical amendment subject mapping.
+
+
+## 12. One-off public holiday proclamations (18 December 2026)
+
+- [x] Added the five verified nationwide section 2A proclamations for 2021, 2022, 2023, 2024 and 2026 to the default calendar.
+- [x] Added the 4 November 2026 local-government election public holiday (Proclamation Notice 346, GG 55352) and a proof that it reaches the generated court calendar.
+- [x] Added [docs/PUBLIC_HOLIDAY_CALENDAR.md](docs/PUBLIC_HOLIDAY_CALENDAR.md) with the statutory basis, proclamation sources, 2026–2027 term schedule and remaining jurisdictional limitations.
+- [ ] Extend the proclamation catalogue to all historical one-off public holidays and jurisdiction-specific declarations; add future proclamations when gazetted.
