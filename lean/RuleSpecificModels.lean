@@ -2058,7 +2058,7 @@ theorem rule50_appellant_setdown_application_within_40_days
     (hNoted : s.appealNoted)
     (hApplied : s.appellantApplies) :
     s.daysFromNotingAppealToAppellantApplication ≤ 40 :=
-  (h hNoted).1 hApplied |>.1
+  ((h hNoted).1 hApplied).1
 
 theorem rule50_respondent_setdown_application_before_60_day_expiry
     (s : Rule50AppealSetDown2026)
