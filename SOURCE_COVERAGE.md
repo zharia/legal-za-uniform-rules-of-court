@@ -90,7 +90,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 64A | Transfer of criminal records to archives | 5922 | Partial model |
 | 65 | Commissioners of the Court | 5931 | Partial model |
 | 66 | Duration of writs of execution | 5944 | Partial model |
-| 67 | Tariff of court fees | 5953 | Catalogue only |
+| 67 | Tariff of court fees | 5953 | Partial model |
 | 67A | Costs | 5979 | Partial model |
 | 68 | Tariff for sheriffs | 6039 | Catalogue only |
 | 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Catalogue only |
