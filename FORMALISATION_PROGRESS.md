@@ -495,11 +495,11 @@ This is a completed transcription pass, not a completed legal currency audit. Th
 - [x] Added `forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md` with working transcriptions of Forms 2, 2(A), 2B, 2C, 9, 10, 16A and 17.
 - [x] Used GN R.61/2019 for Forms 2B and 2C, including the complete prescribed supporting affidavit; GN R.1603/2021 for Forms 9 and 10; and GN R.4477/2024 for the substituted Form 16A.
 - [x] Transcribed Department portal Forms 2, 2(A) and 17 without silently modernising legacy text; currentness remains unverified.
-- [x] Added a Lean list and proofs for the eight additional transcription identifiers. This is source/transcription coverage, not a claim of complete form schemas.
-- [ ] Six active form bodies remain unsourced: Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D.
-- [ ] Independently proofread all 31 transcribed forms against page images; reconcile portal Forms 2, 2(A), 17 and the later Form 21 version.
+- [x] Added a Lean list and proofs for all 14 additional active transcription identifiers. This is source/transcription coverage, not a claim of complete form schemas.
+- [x] Completed working-text transcriptions for all active Schedule form bodies; no active form body remains wholly unsourced.
+- [ ] Independently proofread all 37 Schedule transcriptions and the separate Form 16B transcription against page images; reconcile portal Forms 2, 2(A), 17 and Form 25/Form D source status.
 
-The source-text gap is now six form bodies, not fourteen. Three further forms have text transcriptions but unresolved currentness. The separate field-level form modelling, rule-to-form validation and legal review remain open.
+The working-text availability gap is closed. Legal currency remains unresolved for portal Forms 2, 2(A) and 17; Form 25 needs primary Gazette verification and Form D authoritative confirmation. Field-level form modelling, Rule-to-form validation and independent legal review remain open.
 
 
 ## 9. Form 21 currency reconciliation — 18 December 2026
