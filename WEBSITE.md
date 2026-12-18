@@ -7,7 +7,7 @@ The public GitHub Pages site is served from the repository root, preserving the 
 - `index.html` — responsive legal research interface and all primary sections.
 - `assets/css/site.css` — design system, responsive layouts, menu, rule cards and Schedule catalogue.
 - `assets/js/site.js` — accessible popup navigation, keyboard shortcuts, rule search/filtering and Schedule form search/filtering.
-- `assets/data/rules.json` — 89 rule identifiers and 46 Schedule form identities, derived from `SOURCE_COVERAGE.md` plus the Form 16B overlay.
+- `assets/data/rules.json` — 91 Rule identifiers (89 base catalogue entries plus Rules 1A and 1B inserted by GN R.6975) and 46 Schedule form identities, including the Form 16B overlay.
 - `favicon.svg` — matching § site mark.
 - `.nojekyll` — static asset delivery without Jekyll rewriting.
 
@@ -34,7 +34,7 @@ The public site is designed as a guided introduction as well as a research index
 - **Court journey** explains a typical civil-action sequence while making clear that applications, urgent matters and specialised proceedings differ.
 - **People and roles** introduces judges, registrars, parties, legal practitioners, sheriffs, witnesses and experts.
 - **Court words explained** provides a concise glossary using expandable entries.
-- The searchable Rule directory remains available for visitors who already know the provision they need.
+- The searchable Rule directory remains available for visitors who already know the provision they need. It includes Rules 1A and 1B from GN R.6975, updates the Rule 4A and Rule 54 headings to their amended forms, and links amended provisions to their Gazette instruments. The base Markdown consolidation remains a historical source snapshot and must not be presented as the current text where amendments apply.
 
 Maintain a strict distinction between orientation, simplified explanation and authoritative legal text. The situation finder must never tell a visitor what to file, calculate a deadline, or imply that a particular route is suitable without the necessary facts. Keep source links adjacent to each explanation. Review every plain-language statement against the current Rule and relevant amendments before expanding coverage. The learning layer is not legal advice and is not a substitute for current primary sources, court orders or practice directives.
 
