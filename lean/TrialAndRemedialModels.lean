@@ -161,6 +161,22 @@ def ValidRefereeReferral (r : RefereeReferral) : Prop :=
   r.refereeWrittenConsentProvided ∧
   r.refereeAvailabilityAndExpertiseConfirmed
 
+
+structure RefereeInvestigationReport where
+  refereeAppointedByCourt : Prop
+  investigationConductedOnReferredIssues : Prop
+  reportSubmittedToCourt : Prop
+  reportAddressesEachReferredFactualIssue : Prop
+  reportWithinAgreedOrCourtDirectedTimeFrame : Prop
+
+def ValidRefereeInvestigationReport
+    (r : RefereeInvestigationReport) : Prop :=
+  r.refereeAppointedByCourt →
+    (r.investigationConductedOnReferredIssues ∧
+      r.reportSubmittedToCourt ∧
+      r.reportAddressesEachReferredFactualIssue ∧
+      r.reportWithinAgreedOrCourtDirectedTimeFrame)
+
 def CourtMayDetermineRefereeRemuneration
     (r : RefereeReferral) : Prop :=
   ¬ r.remunerationAgreedBeforeAppointment ∧
