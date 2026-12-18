@@ -989,6 +989,7 @@ structure ResidentialExecutionSafeguards where
   courtDeterminesPrimaryResidenceStatus : Prop
   courtConsidersAlternativeMeansOfSatisfaction : Prop
   allRelevantFactorsConsidered : Prop
+  executionAgainstPrimaryResidenceWarranted : Prop
   executionWarrantIssuedOnlyAfterCourtOrder : Prop
   applicationSubstantiallyInForm2A : Prop
   noticeToDebtorAndAffectedParties : Prop
@@ -998,16 +999,34 @@ structure ResidentialExecutionSafeguards where
   hearingAtLeastFiveDaysAfterResponsePeriod : Prop
   propertyValuationAndDebtDocumentsProvidedWhereApplicable : Prop
   courtConsidersWhetherToSetReservePrice : Prop
+  reserveMarketValueConsidered : Prop
+  ratesAndLeviesConsidered : Prop
+  mortgageDebtConsidered : Prop
+  realisableEquityConsidered : Prop
+  debtReductionEffectConsidered : Prop
+  occupationAndOccupantsConsidered : Prop
+  likelihoodOfNoSaleConsidered : Prop
+  prejudiceIfReserveNotAchievedConsidered : Prop
+  otherCreditorAndDebtorProtectionFactorsConsidered : Prop
   reservePriceFactorsConsidered : Prop
   sheriffReportsUnsuccessfulAuctionWithinFiveDays : Prop
+  failedAuctionDateTimePlaceRecorded : Prop
+  auctionParticipantsIdentified : Prop
+  highestBidRecorded : Prop
+  otherRelevantAuctionFactorsRecorded : Prop
   courtReconsidersExecutionAfterUnsuccessfulAuction : Prop
+  courtMayOrderSaleToHighestBidder : Prop
+  courtMayCondoneMissingDocumentsOrLateAffidavit : Prop
+  courtMayPostponeOrDismissOrMakeCostsOrder : Prop
 
 def ValidResidentialExecutionSafeguards
     (r : ResidentialExecutionSafeguards) : Prop :=
   (r.propertyIsJudgmentDebtorsPrimaryResidence →
     (r.courtDeterminesPrimaryResidenceStatus ∧
       r.courtConsidersAlternativeMeansOfSatisfaction ∧
-      r.allRelevantFactorsConsidered)) ∧
+      r.allRelevantFactorsConsidered ∧
+      (r.executionWarrantIssuedOnlyAfterCourtOrder →
+        r.executionAgainstPrimaryResidenceWarranted))) ∧
   (r.propertyIsResidentialImmovableProperty →
     r.executionWarrantIssuedOnlyAfterCourtOrder) ∧
   (r.applicationSubstantiallyInForm2A →
@@ -1018,9 +1037,17 @@ def ValidResidentialExecutionSafeguards
       r.hearingAtLeastFiveDaysAfterResponsePeriod ∧
       r.propertyValuationAndDebtDocumentsProvidedWhereApplicable)) ∧
   (r.courtConsidersWhetherToSetReservePrice →
-    r.reservePriceFactorsConsidered) ∧
+    (r.reserveMarketValueConsidered ∧ r.ratesAndLeviesConsidered ∧
+      r.mortgageDebtConsidered ∧ r.realisableEquityConsidered ∧
+      r.debtReductionEffectConsidered ∧ r.occupationAndOccupantsConsidered ∧
+      r.likelihoodOfNoSaleConsidered ∧
+      r.prejudiceIfReserveNotAchievedConsidered ∧
+      r.otherCreditorAndDebtorProtectionFactorsConsidered ∧
+      r.reservePriceFactorsConsidered)) ∧
   (r.sheriffReportsUnsuccessfulAuctionWithinFiveDays →
-    r.courtReconsidersExecutionAfterUnsuccessfulAuction)
+    (r.failedAuctionDateTimePlaceRecorded ∧ r.auctionParticipantsIdentified ∧
+      r.highestBidRecorded ∧ r.otherRelevantAuctionFactorsRecorded ∧
+      r.courtReconsidersExecutionAfterUnsuccessfulAuction))
 
 /-! ## Rule 50 — civil appeals from magistrates' courts -/
 
