@@ -7,6 +7,7 @@ on:
       - 'index.html'
       - 'assets/**'
       - '.nojekyll'
+      - 'favicon.svg'
       - '.github/workflows/pages-check.yml'
   pull_request:
     paths:
@@ -44,8 +45,10 @@ jobs:
           test -s index.html
           test -s assets/css/site.css
           test -s assets/js/site.js
+          test -s favicon.svg
           grep -F 'href="./assets/css/site.css"' index.html
           grep -F 'src="./assets/js/site.js"' index.html
+          grep -F 'href="./favicon.svg"' index.html
           grep -F 'id="menu-btn"' index.html
           grep -F 'id="menu"' index.html
           grep -F 'id="rule-grid"' index.html
