@@ -226,7 +226,7 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Full Rule 1B upload, system-failure, rejected-document and service-desk exception paths remain to be formalised.
 - [ ] Rule 49A, 50–53 and 62 changes under GN R.6975 remain to be fully modelled.
 - [ ] Rule 54 and Form 16B (GG 54757 RG 7531) and Rule 49(13) security-for-costs amendment (RG 7532) remain pending complete primary-instrument ingestion.
-- [x] GitHub Actions #239 passed for e-Justice registration/service-desk additions; #240 passed for Rules 4A, 6, 37 and 37A. #234 passed the Rule 68/70 tariff overlay. The newest Rule 49A/50–54, Form 16B and 2026 schedule models are in CI run #255; earlier attempts exposed and corrected a conditional-proof and delimiter defect. Do not treat the newest additions as verified until #255 is green.
+- [x] GitHub Actions #239 passed for e-Justice registration/service-desk additions; #240 passed for Rules 4A, 6, 37 and 37A. #234 passed the Rule 68/70 tariff overlay. GitHub Actions #255 is green: Rule 49A/50–54, Rule 49(13), Form 16B field catalogue and 2026 schedule identity all passed the unfinished-proof guard and full seven-module Lake build. Subsequent Rule 54 issuer/warrant refinements are in CI #257 and remain pending.
 
 ### B. Schedules and source traceability
 
