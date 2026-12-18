@@ -27,7 +27,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `docs/AMENDMENT_CHRONOLOGY.md` | 123-instrument chronology from 1965 through July 2026 |
 | `docs/AMENDMENT_IMPACT_MAP.md` | Extracted rule/form impact mapping for the 123-instrument chronology, with unmapped notices identified |
 | `docs/LOCAL_DIVISION_DIRECTIVES.md` | Official Judiciary directive-index inventory for all nine High Court Divisions |
-| `docs/LOCAL_DIRECTIVE_NORTH_WEST_2026.md` | Source-backed North West 2026 directive digest, rule crosswalk and deadline catalogue |
+| `docs/LOCAL_DIRECTIVE_NORTH_WEST_2026.md` | Source-backed North West 2026 directive digest, rule crosswalk and deadline catalogue; selected Lean model passed full build #50409987403 |
 | `docs/INDEPENDENT_LEGAL_REVIEW_PACK.md` | Scope, method and sign-off pack for independent South African procedural-law review |
 | `docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md` | Manual website visual, keyboard, screen-reader and accessibility acceptance matrix |
 | `scripts/browser-audit.cjs` | Chromium smoke tests for desktop/mobile and keyboard interaction, run locally in Pages CI and against the deployed Pages URL; local consistency and browser suite passed [#50407988859](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50407988859), deployed-site browser suite passed [#50407595954](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50407595954) |
