@@ -1041,10 +1041,10 @@ structure ImmovableAttachmentProcedure where
   propertyOccupiedByNonOwner : Prop
   noticeServedOnOccupier : Prop
   noticeDrawsAttentionToConditionsOfSale : Prop
-  deedsRegistrarServiceByRegisteredPrepaidPostPermitted : Prop
   sheriffReasonablyAttemptsAccess : Prop
+  accessRemainsUnavailableAfterReasonableAttempts : Prop
   propertyOrStructureLocked : Prop
-  locksmithUsedAfterReasonableAttempts : Prop
+  sheriffUsesLocksmithToGainEntry : Prop
   firstAttachingSheriffConductsSaleInDistrict : Prop
   goodCauseAuthorisesOtherPlaceOrSheriff : Prop
   encumbrancesAndBeneficiariesAscertained : Prop
@@ -1057,10 +1057,10 @@ def ValidImmovableAttachmentProcedure
   a.noticeServedOnRegistrarOfDeeds ∧
   (a.propertyOccupiedByNonOwner → a.noticeServedOnOccupier) ∧
   a.noticeDrawsAttentionToConditionsOfSale ∧
-  (a.deedsRegistrarServiceByRegisteredPrepaidPostPermitted →
-    a.noticeServedOnRegistrarOfDeeds) ∧
   (a.propertyOrStructureLocked →
-    (a.sheriffReasonablyAttemptsAccess ∧ a.locksmithUsedAfterReasonableAttempts)) ∧
+    (a.sheriffReasonablyAttemptsAccess ∧
+      (a.accessRemainsUnavailableAfterReasonableAttempts →
+        a.sheriffUsesLocksmithToGainEntry))) ∧
   (a.firstAttachingSheriffConductsSaleInDistrict ∨
     a.goodCauseAuthorisesOtherPlaceOrSheriff) ∧
   (a.encumbrancesAndBeneficiariesAscertained →
@@ -1172,6 +1172,7 @@ structure ImmovableSaleCompletion where
   conveyancerCertifiesTransfer : Prop
   sheriffPaysOutAccordingToPlan : Prop
   sheriffOrRepresentativePurchasesProperty : Prop
+  allRule46PeriodsAreCourtDays : Prop
 
 def ValidImmovableSaleCompletion (s : ImmovableSaleCompletion) : Prop :=
   (s.judgeCancelsSaleAndOrdersResale →
@@ -1196,7 +1197,8 @@ def ValidImmovableSaleCompletion (s : ImmovableSaleCompletion) : Prop :=
       s.reviewOnTenDaysNotice ∧ s.judgeConfirmsOrAmendsPlan)) ∧
   (s.noObjectionOrPlanConfirmedOrAmended ∧ s.conveyancerCertifiesTransfer →
     s.sheriffPaysOutAccordingToPlan) ∧
-  ¬ s.sheriffOrRepresentativePurchasesProperty
+  ¬ s.sheriffOrRepresentativePurchasesProperty ∧
+  s.allRule46PeriodsAreCourtDays
 
 /-! ## Rule 48 — review of taxation -/
 
