@@ -658,14 +658,25 @@ structure PreTrialPreparation where
   trialDateNoticeReceived : Prop
   discoveryNotYetMade : Bool
   daysToDiscoveryStatement : Nat
+  judicialCaseManagementApplies : Bool
+  plaintiffConferenceNoticeDelivered : Prop
   daysToPlaintiffConferenceNotice : Nat
+  plaintiffFailedToGiveConferenceNotice : Prop
+  defendantConferenceNoticeDelivered : Prop
+  daysToDefendantConferenceNoticeAfterExpiry : Nat
   conferenceAtLeastThirtyDaysBeforeHearing : Prop
   signedMinutesFiled : Prop
   daysMinutesBeforeTrial : Nat
 
 def ValidPreTrialPreparation (p : PreTrialPreparation) : Prop :=
-  (p.discoveryNotYetMade = false ∨ p.daysToDiscoveryStatement ≤ 15) ∧
-  p.daysToPlaintiffConferenceNotice ≤ 10 ∧
+  (p.trialDateNoticeReceived →
+    (p.discoveryNotYetMade = false ∨ p.daysToDiscoveryStatement ≤ 15)) ∧
+  (p.judicialCaseManagementApplies = false →
+    ((p.plaintiffConferenceNoticeDelivered →
+        p.daysToPlaintiffConferenceNotice ≤ 10) ∧
+      (p.defendantConferenceNoticeDelivered →
+        (p.plaintiffFailedToGiveConferenceNotice ∧
+          p.daysToDefendantConferenceNoticeAfterExpiry ≤ 30)))) ∧
   p.conferenceAtLeastThirtyDaysBeforeHearing ∧
   p.signedMinutesFiled ∧ p.daysMinutesBeforeTrial ≥ 25
 
