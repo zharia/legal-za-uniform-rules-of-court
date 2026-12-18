@@ -2139,10 +2139,10 @@ structure Rule51IncarceratedAppellantNotice2026 where
 def ValidRule51IncarceratedAppellantNotice2026
     (n : Rule51IncarceratedAppellantNotice2026) : Prop :=
   n.noticeUnderRule51Subrule5 →
-    (n.noticeSentByEJusticeOrEmail ∧
-      (n.appellantIncarcerated →
+    ((n.appellantIncarcerated →
         (n.hardCopyServedOnCorrectionalCentreHead ∧
-          n.headDeliversHardCopyToAppellant)))
+          n.headDeliversHardCopyToAppellant)) ∧
+      (¬ n.appellantIncarcerated → n.noticeSentByEJusticeOrEmail))
 
 
 structure Rule52ReservedQuestionRecord2026 where
