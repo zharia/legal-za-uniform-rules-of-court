@@ -73,6 +73,13 @@ structure CalendarDay where
   isPublicHoliday : Bool
   deriving DecidableEq, Repr
 
+/-- Executable Boolean decision procedure for the Rule 1 court-day test. -/
+def isCourtDayBool (d : CalendarDay) : Bool :=
+  if d.isPublicHoliday then false else
+    match d.weekday with
+    | .saturday | .sunday => false
+    | _ => true
+
 /-- Rule 1: a court day is neither a public holiday, Saturday nor Sunday. -/
 def IsCourtDay (d : CalendarDay) : Prop :=
   d.isPublicHoliday = false ∧
@@ -428,7 +435,7 @@ structure RuleBacked (α : Type) where
 
 /-- Court-day counting is represented by filtering to court days. -/
 def countCourtDays (days : List CalendarDay) : Nat :=
-  (days.filter (fun d => decide (IsCourtDay d))).length
+  (days.filter isCourtDayBool).length
 
 theorem court_day_count_le_calendar_day_count (days : List CalendarDay) :
     countCourtDays days ≤ days.length := by
