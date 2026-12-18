@@ -498,3 +498,11 @@ This is a completed transcription pass, not a completed legal currency audit. Th
 - [ ] Independently proofread all 31 transcribed forms against page images; reconcile portal Forms 2, 2(A), 17 and the later Form 21 version.
 
 The source-text gap is now six form bodies, not fourteen. Three further forms have text transcriptions but unresolved currentness. The separate field-level form modelling, rule-to-form validation and legal review remain open.
+
+
+## 9. Form 21 currency reconciliation — 18 December 2026
+
+- [x] Verified the later substitution in GN R.5560/2024, effective 27 December 2024.
+- [x] Compared the Department's 22 November 2024 eForm with the Gazette form and recorded the current working transcription in `forms/FORM_21_CURRENT_2024.md`.
+- [x] Updated the Lean form-currency record and theorem to identify Form 21 as the current Gazette-backed portal version, rather than a version awaiting reconciliation.
+- [ ] Independent page-image proofreading remains outstanding.
