@@ -305,14 +305,14 @@ The source formalisation is complete only when:
   discretionary court order are represented. Striking out is not automatic.
 - [x] Added machine-checked consequence theorems for the Rule 30 and 30A
   remedy gateways.
-- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 20 form bodies located in GN R.3397/2023 but not yet transcribed; 24 other active forms remain (19 First Schedule and 5 Second Schedule), of which four have active DoJ portal PDFs with unresolved currency (Forms 2, 17, F and H), Form 6 is expressly repealed despite remaining on the portal, and 19 still lack a located primary text; local-division calendars and independent legal review.
+- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 23 form bodies located in GN R.3397/2023 but not yet transcribed; 19 other active forms remain (18 First Schedule and Second Schedule Form D), of which three have active DoJ portal PDFs with unresolved currency (Forms 2, 2(A) and 17), Form 6 is expressly repealed despite remaining on the portal, and 16 still lack a located primary text; local-division calendars and independent legal review.
 
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
 
 - [x] Confirmed that the 4 July 2025 SAFLII consolidation's Schedule pages contain form identifiers/titles and expressly direct readers to separate PDFs; they do not supply the complete printable form bodies.
 - [x] Located the Department of Justice High Court Uniform Rules forms index. It publishes 19 PDFs (First Schedule Forms 2, 2(A), 6, 7, 8, 11–15, 17, 19, 21; Second Schedule A, B, C, E, F, H) and lists Forms 22–24 as repealed. It does not supply every current form.
-- [x] Visually audited the English pages of GN R.3397/2023, GG 48571 (Gazette pages 69–88). It contains the complete substituted text of First Schedule Forms 1, 2(A), 3, 7, 8, 11–16, 18–21 and Second Schedule Forms A, B, C, E and J. The Gazette versions, not the older DoJ portal copies, control for these forms.
+- [x] Visually audited the English pages of GN R.3397/2023, GG 48571 (Gazette pages 69–91; internal form pages 21–43). It contains 15 First Schedule forms (1, 2A, 3, 7, 8, 11–16, 18–21) and 8 Second Schedule forms (A, B, C, E, F, H, I and J). The Gazette versions, not older DoJ portal copies, control for these forms.
 - [x] Confirmed that DoJ portal copies of Forms 2(A), 7, 17, A, B, C and E retain legacy Supreme Court wording/layout; Form 21 is a later 22 November 2024 version reflecting the subsequent execution-sale amendments. The remaining portal PDFs require individual reconciliation.
 - [x] Verified the full Form 16B text and service-return alternatives directly against GN R.7531, GG 54757, pages 6–10. Its 39-field catalogue is machine-checked for count and uniqueness; its Markdown transcription remains explicitly a working template, not a facsimile.
 - [x] Added a form-source audit explaining the primary-source boundary, portal coverage and why the remaining form bodies are not safely reconstructible from titles or legacy PDFs.
