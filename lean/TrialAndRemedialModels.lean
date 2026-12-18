@@ -343,11 +343,15 @@ inductive Rule42Ground
 
 structure Rule42Application where
   ground : Rule42Ground
-  noticeToAffectedParties : Prop
-  courtSatisfiedAffectedPartiesNotified : Prop
+  affectedPartyApplies : Prop
+  courtActsMeroMotu : Prop
+  noticeToAllAffectedPartiesOfProposedOrder : Prop
+  courtSatisfiedAllAffectedPartiesHaveNotice : Prop
 
 def ValidRule42Application (a : Rule42Application) : Prop :=
-  a.noticeToAffectedParties ∧ a.courtSatisfiedAffectedPartiesNotified
+  (a.affectedPartyApplies ∨ a.courtActsMeroMotu) ∧
+  a.noticeToAllAffectedPartiesOfProposedOrder ∧
+  a.courtSatisfiedAllAffectedPartiesHaveNotice
 
 /-! ## Rule 43 — interim matrimonial relief -/
 
@@ -859,6 +863,7 @@ structure MovableExecutionDistribution where
   writsLodgedBySaleDay : Prop
   priorHypothecExists : Prop
   proRataDistributionSubjectToPriorHypothec : Prop
+  writsRankProRataInDistribution : Prop
   surplusRemains : Prop
   surplusPaidToJudgmentDebtor : Prop
   writtenAccountOfSheriffCostsDelivered : Prop
@@ -869,8 +874,9 @@ structure MovableExecutionDistribution where
 def ValidMovableExecutionDistribution
     (d : MovableExecutionDistribution) : Prop :=
   (d.writsLodgedBySaleDay →
-    (d.priorHypothecExists →
-      d.proRataDistributionSubjectToPriorHypothec)) ∧
+    (d.writsRankProRataInDistribution ∧
+      (d.priorHypothecExists →
+        d.proRataDistributionSubjectToPriorHypothec))) ∧
   (d.surplusRemains →
     (d.surplusPaidToJudgmentDebtor ∧
       d.writtenAccountOfSheriffCostsDelivered)) ∧
