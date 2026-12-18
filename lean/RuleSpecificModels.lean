@@ -2057,6 +2057,146 @@ theorem rule6_minimum_hearing_notice_does_not_apply_seasonal_exclusion :
 period, unlike Rule 50(4)(b)'s earlier respondent fallback.
 -/
 
+/-! ## Rules 17, 26, 35, 43 and 58 date deadlines
+All unqualified periods expressed in days use Rule 1 court days. Rule 26 has
+its own 16 December–15 January non-counting period for pleadings.
+-/
+
+def rule17CombinedSummonsPleadingDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 17 1 20
+    "date notice of intention to defend is delivered"
+
+def rule17CombinedSummonsPleadingExpiry (noticeOfDefenceDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule17CombinedSummonsPleadingDeadlineSpecification
+    noticeOfDefenceDate 45 .nextCourtDay 10
+
+def isRule26SeasonalExclusionDate (date : GregorianDate) : Bool :=
+  (date.month == 12 && decide (16 ≤ date.day)) ||
+    (date.month == 1 && decide (date.day ≤ 15))
+
+def rule26SeasonalExclusionDatesBetween
+    (startDate finishDate : GregorianDate) : List GregorianDate :=
+  match southAfricanDatedCalendar startDate finishDate with
+  | none => []
+  | some entries =>
+      (entries.filter (fun entry => isRule26SeasonalExclusionDate entry.date)).map
+        DatedCourtCalendarDay.date
+
+def rule26SeasonalExclusionDatesForSearch
+    (triggerDate : GregorianDate) (searchFuel adjustmentFuel : Nat) :
+    List GregorianDate :=
+  match addGregorianDays triggerDate (searchFuel + adjustmentFuel) with
+  | none => []
+  | some finishDate => rule26SeasonalExclusionDatesBetween triggerDate finishDate
+
+def rule26BarNoticeDeadlineSpecification : DeadlineSpecification :=
+  { authority := { number := 26, subrule := none }
+    requirement := { amount := 5, unit := rule1DefaultDayUnit, startsAfterTrigger := true }
+    triggerDescription := "date notice requiring delivery of pleading is delivered"
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def rule26BarNoticeExpiry (noticeDate : GregorianDate) : Option GregorianDate :=
+  let searchFuel := 45
+  let adjustmentFuel := 10
+  resolveSouthAfricanDeadlineExpiry rule26BarNoticeDeadlineSpecification
+    noticeDate searchFuel .nextCourtDay adjustmentFuel
+    (rule26SeasonalExclusionDatesForSearch noticeDate searchFuel adjustmentFuel)
+
+def rule35DiscoveryDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 35 2 20
+    "date written discovery notice is served"
+
+def rule35DiscoveryExpiry (noticeDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule35DiscoveryDeadlineSpecification
+    noticeDate 45 .nextCourtDay 10
+
+def rule35AdditionalDocumentResponseDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 35 3 10
+    "date notice requiring further documents or a sworn statement is served"
+
+def rule35AdditionalDocumentResponseExpiry (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule35AdditionalDocumentResponseDeadlineSpecification
+    noticeDate 30 .nextCourtDay 10
+
+def rule43RespondentReplyDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 43 3 10
+    "date respondent receives the Rule 43 application"
+
+def rule43RespondentReplyExpiry (receiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule43RespondentReplyDeadlineSpecification
+    receiptDate 30 .nextCourtDay 10
+
+def rule43HearingNoticeLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 43 4 10
+    "date of the summary hearing"
+
+def rule43HearingNoticeLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule43HearingNoticeLeadTimeSpecification
+    hearingDate 30
+
+def rule58ClaimParticularsMinimumPeriodSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 58 3 15
+    "date interpleader notice is served"
+
+def rule58ClaimParticularsEarliestDate (serviceDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule58ClaimParticularsMinimumPeriodSpecification
+    serviceDate 40 .nextCourtDay 10
+
+def rule58CourtApplicationMinimumPeriodSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 58 3 15
+    "date specified in interpleader notice for delivery of claims"
+
+def rule58CourtApplicationEarliestDate (claimsDueDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule58CourtApplicationMinimumPeriodSpecification
+    claimsDueDate 40 .nextCourtDay 10
+
+theorem rule17_combined_summons_pleading_period_is_20_court_days :
+    rule17CombinedSummonsPleadingExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 21 } := by native_decide
+
+theorem rule26_seasonal_exclusion_covers_16_december_through_15_january :
+    isRule26SeasonalExclusionDate { year := 2026, month := 12, day := 16 } = true ∧
+      isRule26SeasonalExclusionDate { year := 2027, month := 1, day := 15 } = true ∧
+      isRule26SeasonalExclusionDate { year := 2027, month := 1, day := 16 } = false := by decide
+
+theorem rule26_five_day_bar_notice_excludes_16_december_to_15_january :
+    rule26BarNoticeExpiry { year := 2026, month := 12, day := 15 } =
+      some { year := 2027, month := 1, day := 22 } := by native_decide
+
+theorem rule35_discovery_period_is_20_court_days :
+    rule35DiscoveryExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 21 } := by native_decide
+
+theorem rule35_additional_document_response_is_10_court_days :
+    rule35AdditionalDocumentResponseExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule43_respondent_reply_is_due_within_10_court_days :
+    rule43RespondentReplyExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule43_hearing_requires_10_court_days_notice :
+    rule43HearingNoticeLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 17 } := by native_decide
+
+theorem rule58_claim_particulars_minimum_period_is_15_court_days :
+    rule58ClaimParticularsEarliestDate { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule58_interpleader_application_minimum_period_is_15_court_days :
+    rule58CourtApplicationEarliestDate { year := 2026, month := 4, day := 14 } =
+      some { year := 2026, month := 5, day := 7 } := by native_decide
+
 def rule49AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 6 60
     "date notice of appeal is delivered"
