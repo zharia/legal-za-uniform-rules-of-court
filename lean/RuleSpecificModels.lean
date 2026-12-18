@@ -2057,7 +2057,7 @@ structure Rule50AppealSetDown2026 where
 
 def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
   s.appealNoted →
-    (((s.appellantApplies →
+    ((s.appellantApplies →
         (s.daysFromNotingAppealToAppellantApplication ≤ 40 ∧
           s.noticeToAllOtherPartiesGiven)) ∧
       (s.respondentApplies →
@@ -2072,7 +2072,7 @@ def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
           (¬ s.applicantLegallyRepresented →
             (s.applicantResidentialAndPostalAddressesProvided ∧
               (s.applicantHasEmailAddress →
-                s.applicantEmailAddressProvidedIfAvailable))))) ∧
+                s.applicantEmailAddressProvidedIfAvailable)))) ∧
       ((s.appellantApplies ∨ s.respondentApplies) →
         s.appealDeemedDulyProsecutedUponApplication))
 
@@ -2082,7 +2082,7 @@ theorem rule50_appellant_setdown_application_within_40_days
     (hNoted : s.appealNoted)
     (hApplied : s.appellantApplies) :
     s.daysFromNotingAppealToAppellantApplication ≤ 40 :=
-  (((h hNoted).1).1 hApplied).1
+  ((h hNoted).1 hApplied).1
 
 theorem rule50_respondent_setdown_application_before_60_day_expiry
     (s : Rule50AppealSetDown2026)
@@ -2091,9 +2091,8 @@ theorem rule50_respondent_setdown_application_before_60_day_expiry
     (hApplied : s.respondentApplies) :
     s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
       s.daysFromNotingAppealToRespondentApplication ≤ 60 := by
-  rcases ((h hNoted).1).2 hApplied with ⟨_, hAfter, hBefore, _, _⟩
+  rcases (h hNoted).2.1 hApplied with ⟨_, hAfter, hBefore, _⟩
   exact ⟨hAfter, hBefore⟩
-
 
 theorem rule50_setdown_application_deems_appeal_duly_prosecuted
     (s : Rule50AppealSetDown2026)
@@ -2101,7 +2100,7 @@ theorem rule50_setdown_application_deems_appeal_duly_prosecuted
     (hNoted : s.appealNoted)
     (hApplied : s.appellantApplies ∨ s.respondentApplies) :
     s.appealDeemedDulyProsecutedUponApplication :=
-  (h hNoted).2 hApplied
+  (h hNoted).2.2.2 hApplied
 
 
 inductive Rule51ServiceChannel2026
