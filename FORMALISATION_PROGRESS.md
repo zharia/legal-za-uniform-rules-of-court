@@ -360,4 +360,5 @@ The source formalisation is complete only when:
 - [x] Added explicit regression cases for clear calendar days (excluding both interval boundaries), clear court days, rule-specific weekday exclusions and caller-declared one-off holidays.
 - [x] Added failure-path cases for invalid Gregorian dates, insufficient bounded search fuel and insufficient Rule 1 adjustment fuel.
 - [x] Added leap-day validity and invalid-month checks.
+- [x] Made `startsAfterTrigger` operative in interval trimming and the calendar-day fast path; added regression proofs for both counting and resolved expiry (CI verification pending).
 - [x] Verified the expanded Lean suite, including the unfinished-proof/axiom guard, in [CI #338](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50362775362).
