@@ -2,23 +2,23 @@
 
 **Generated:** 19 December 2026  
 **Active set:** 38 unique Schedule forms (29 First Schedule, 9 Second Schedule), with current versions selected where a later substitution supersedes the GN R.3397/2023 text.
-**Method:** Rule references are extracted case-insensitively from each working form body. The source/version column is independently assigned from the form source audit. A reference in a form body is not an exhaustive legal analysis of every Rule governing use, service, filing, execution or court control of that form.
+**Method:** Rule references are extracted case-insensitively from each form heading and working body. The source/version column is independently assigned from the form source audit. A reference in a form is not an exhaustive legal analysis of every Rule governing use, service, filing, execution or court control of that form.
 
-| Schedule | Form | Subject | Explicit Rule references in form body | Controlling source/version | Working text |
+| Schedule | Form | Subject | Explicit Rule references in heading/body | Controlling source/version | Working text |
 |---|---|---|---|---|---|
 | First | 1 | Edictal citation: short form of process | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
-| First | 2A | Notice of application to declare immovable property executable in terms of Rule 46A | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
+| First | 2A | Notice of application to declare immovable property executable in terms of Rule 46A | Rule 46A | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 3 | Summons: provisional sentence | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 7 | Notice to third party | Rule 6(5) | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 8 | Notice to alleged partner | Rule 6(5) | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 11 | Discovery: form of affidavit | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
-| First | 12 | Notice in terms of Rule 35(5) | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
+| First | 12 | Notice in terms of Rule 35(5) | Rule 35(5) | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 13 | Discovery: notice to produce | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 14 | Discovery: notice to inspect documents | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 15 | Discovery: notice to produce documents in pleadings, etc. | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 16 | Subpoena | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 18 | Writ of execution | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
-| First | 19 | Form of security under Rule 45(5) | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
+| First | 19 | Form of security under Rule 45(5) | Rule 45(5) | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | First | 20 | Writ of attachment: immovable property | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | Second | A | Writ of execution: movable property, provisional sentence | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | Second | B | Writ of attachment: provisional sentence — immovable property declared executable | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
@@ -28,16 +28,16 @@
 | Second | H | Writ of attachment, ad fundandam jurisdictionem | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | Second | I | Authentication of signature | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
 | Second | J | Certificate of service of foreign process | None extracted | GN R.3397/2023, GG 48571, effective 19 June 2023 | forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md |
-| First | 2 |  | None extracted | GN R.3/2016, effective 22 March 2016 | forms/FORM_2_2A_17_CURRENT.md |
-| First | 2(A) |  | Rule 6(5), Rule 46A | GN R.3/2016, effective 22 March 2016 | forms/FORM_2_2A_17_CURRENT.md |
-| First | 2B | Application for rescission of judgment in terms of Rule 31(6)(a) | None extracted | GN R.61/2019, effective 11 March 2019 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
-| First | 2C | Application for rescission of judgment in terms of Rule 31(6)(b) | None extracted | GN R.61/2019, effective 11 March 2019 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
+| First | 2 | Notice of motion (to registrar) | None extracted | GN R.3/2016, effective 22 March 2016 | forms/FORM_2_2A_17_CURRENT.md |
+| First | 2(A) | Notice of motion (to registrar and respondent) | Rule 6(5), Rule 46A | GN R.3/2016, effective 22 March 2016 | forms/FORM_2_2A_17_CURRENT.md |
+| First | 2B | Application for rescission of judgment in terms of Rule 31(6)(a) | Rule 31(6) | GN R.61/2019, effective 11 March 2019 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
+| First | 2C | Application for rescission of judgment in terms of Rule 31(6)(b) | Rule 31(6) | GN R.61/2019, effective 11 March 2019 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 9 | Summons (claim in respect of debt or liquidated demand) | Rule 19(3) | GN R.1603/2021, effective 1 February 2022 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 10 | Combined summons | Rule 19(3) | GN R.1603/2021, effective 1 February 2022 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 16A | Subpoena duces tecum | None extracted | GN R.4477/2024, effective 12 April 2024 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
-| First | 17 |  | Rule 43, Rule 6(5) | GN R.1318/2018, effective 10 January 2019 | forms/FORM_2_2A_17_CURRENT.md |
+| First | 17 | Notice in terms of Rule 43 | Rule 43, Rule 6(5) | GN R.1318/2018, effective 10 January 2019 | forms/FORM_2_2A_17_CURRENT.md |
 | First | 20A | Notice of attachment in execution | Rule 46(8) | GN R.1272/2017, effective 22 December 2017 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
-| First | 21A | Notice to cancel sale of immovable property in terms of Rule 46(11)(a) | None extracted | GN R.1272/2017, effective 22 December 2017 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
+| First | 21A | Notice to cancel sale of immovable property in terms of Rule 46(11)(a) | Rule 46(11) | GN R.1272/2017, effective 22 December 2017 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 25 | Notice in terms of section 309C(9) of the Criminal Procedure Act, 1977 | None extracted | GN R.518/2009, GG 32208, pp. 64–65, effective 15 June 2009 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 26 | Notice of intention to tax bill of costs | None extracted | GN R.107/2020, effective 9 March 2020 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 27 | Notice of agreement or opposition to mediation | None extracted | GN R.107/2020, effective 9 March 2020 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
