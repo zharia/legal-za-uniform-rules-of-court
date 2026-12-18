@@ -474,4 +474,54 @@ def ValidCostsAssessment (c : CostsAssessment) : Prop :=
     c.rule69ScaleAApplicableByDefault) ∧
   c.considersRelevantFactors
 
+
+/-! ## Rule 40 — assistance to indigent litigants -/
+
+structure IndigentLitigantApplication where
+  naturalPerson : Prop
+  doesNotQualifyForLegalAid : Prop
+  financialAffidavitFiled : Prop
+  propertyValueExcludingListedExemptions : Nat
+  unableToProvideThresholdFromEarningsWithinReasonableTime : Prop
+  practitionersActGratuitously : Prop
+  advocateCertificateOfProbabilisCausa : Prop
+
+def ValidIndigentLitigantApplication (a : IndigentLitigantApplication) : Prop :=
+  a.naturalPerson ∧ a.doesNotQualifyForLegalAid ∧
+  a.financialAffidavitFiled ∧
+  a.propertyValueExcludingListedExemptions < 640000 ∧
+  a.unableToProvideThresholdFromEarningsWithinReasonableTime ∧
+  a.practitionersActGratuitously ∧
+  a.advocateCertificateOfProbabilisCausa
+
+/-! ## Rule 47A — legal-aid security exemption -/
+
+structure LegalAidSecurityPosition where
+  legalAidByStatutoryBoard : Prop
+  courtDirectsSecurityDespiteLegalAid : Prop
+
+def ExemptFromOpposingPartySecurity (s : LegalAidSecurityPosition) : Prop :=
+  s.legalAidByStatutoryBoard ∧ ¬ s.courtDirectsSecurityDespiteLegalAid
+
+/-! ## Rule 64A — archival transfer of criminal records -/
+
+structure CriminalRecordArchivalTransfer where
+  criminalProceedingsDisposed : Prop
+  yearsAfterDisposal : Nat
+  transferredToArchivesDepot : Prop
+
+def RequiredCriminalRecordTransfer (r : CriminalRecordArchivalTransfer) : Prop :=
+  r.criminalProceedingsDisposed ∧ r.yearsAfterDisposal ≥ 30 →
+    r.transferredToArchivesDepot
+
+/-! ## Rule 71 — repeal and scheduled preservation -/
+
+structure LegacyRuleDisposition where
+  preservedByAppendedSchedule : Prop
+  repealed : Prop
+
+def ValidRule71Disposition (r : LegacyRuleDisposition) : Prop :=
+  (r.preservedByAppendedSchedule → ¬ r.repealed) ∧
+  (¬ r.preservedByAppendedSchedule → r.repealed)
+
 end SouthAfricanUniformRules
