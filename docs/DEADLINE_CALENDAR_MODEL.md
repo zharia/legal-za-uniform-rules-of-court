@@ -195,9 +195,6 @@ The current model now includes:
 - Rule 68 sheriff-account taxation request; and
 - Rule 70 taxation inspection, objection and hearing notice periods, with its 16 December–15 January exclusion and the three seasonal taxation exceptions.
 
-**Known arithmetic gap:** Rule 36(8)(a)'s “within two months” expert report period is not yet date-resolved. The current date engine deliberately returns no result for month/year units until calendar-month arithmetic and month-end treatment are formalised. The day-based examples and the Rule 36/37B month/year extensions passed the full seven-module build and unfinished-proof/axiom guard in [CI #371](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50370660472).
-
-
 ## Calendar-month and year arithmetic
 
 The date engine now includes Gregorian calendar-month and calendar-year addition with an explicit month-end policy. The Rule 36(8)(a) examination report deadline is modelled as two calendar months after the examination date. Rule 37B(1) is modelled as 24 calendar months from issue of summons, followed by a 30-court-day registrar notice period. Regression propositions cover short-month clamping and leap-year behaviour. The first CI attempts exposed missing explicit policy arguments in the resolver and regression theorems; these were corrected. The full seven-module build and unfinished-proof/axiom guard passed in [CI #371](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50370660472).
