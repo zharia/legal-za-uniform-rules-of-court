@@ -2046,6 +2046,7 @@ structure Rule50AppealSetDown2026 where
   respondentApplies : Prop
   daysFromNotingAppealToRespondentApplication : Nat
   appellantFailedToApply : Prop
+  appealDeemedDulyProsecutedUponApplication : Prop
   noticeToAllOtherPartiesGiven : Prop
   addressesProvidedToRegistrar : Prop
 
@@ -2058,7 +2059,9 @@ def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
         (s.appellantFailedToApply ∧
           s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
           s.daysFromNotingAppealToRespondentApplication ≤ 60 ∧
-          s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar)))
+          s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar))) ∧
+    ((s.appellantApplies ∨ s.respondentApplies) →
+      s.appealDeemedDulyProsecutedUponApplication)
 
 theorem rule50_appellant_setdown_application_within_40_days
     (s : Rule50AppealSetDown2026)
