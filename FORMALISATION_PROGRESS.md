@@ -362,3 +362,13 @@ The source formalisation is complete only when:
 - [x] Added leap-day validity and invalid-month checks.
 - [x] Made `startsAfterTrigger` operative in interval trimming and the calendar-day fast path; added regression proofs for both counting and resolved expiry (verified in CI #339).
 - [x] Verified the expanded Lean suite, including the unfinished-proof/axiom guard, in [CI #338](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50362775362).
+
+
+## 15. Rule 1 court-day computation correction (18 December 2026)
+
+- [x] Rechecked the date-based Rules 30, 49, 50 and 53 periods against Rule 1's express definition: an unqualified period expressed in days is computed in court days (excluding public holidays, Saturdays and Sundays), unless context indicates otherwise.
+- [x] Corrected the date-level specifications for Rules 49, 50 and 53 from calendar-day to court-day units; Rule 30's underlying specification was already court-day based, but its date examples and comments were inconsistent and have now been corrected.
+- [x] Recomputed 2026 regression dates: Rule 30 (10/10/15 court-day sequence), Rule 49 (15 court days from order or later reasons), Rule 50 (40/60 court days), and Rule 53 (15 court days).
+- [x] Renamed theorem labels that had incorrectly described court-day calculations as calendar days or Rule 1 extensions.
+- [ ] Verify the corrected model and all revised date theorems in the full Lean CI build.
+- [ ] Audit every remaining rule-specific number expressed as “days” against Rule 1 and any contextual exception before adding date-based specifications.
