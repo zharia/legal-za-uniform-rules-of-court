@@ -394,6 +394,7 @@ structure TaxingMasterDecision where
   unusualExpenses : Prop
   unnecessaryDuplicationInBrief : Prop
   copyingReasonablyRequired : Prop
+  printedFormCouldReduceCopying : Prop
   vatChargeableOnItem : Prop
   vatAdded : Prop
   tariffDepartureMade : Prop
@@ -407,14 +408,44 @@ def ValidTaxingMasterDecision (d : TaxingMasterDecision) : Prop :=
       ¬ d.specialChargesOrExpensesForWitnessesOrOthers ∧
       ¬ d.unusualExpenses)) ∧
   (d.unnecessaryDuplicationInBrief → ¬ d.copyingReasonablyRequired) ∧
+  (d.printedFormCouldReduceCopying → ¬ d.copyingReasonablyRequired) ∧
   (d.vatAdded → d.vatChargeableOnItem) ∧
   (d.tariffDepartureMade → d.exceptionalCaseMakesStrictTariffInequitable)
 
 def Rule70EffectivePageWordCount (words figures : Nat) : Nat :=
   words + figures / 4
 
-def Rule70PageMeetsMinimumWordCount (words figures : Nat) : Prop :=
-  Rule70EffectivePageWordCount words figures ≥ 250
+def Rule70PageMeetsMinimumWordCount
+    (isFirstScheduleForm : Bool) (words figures : Nat) : Prop :=
+  isFirstScheduleForm = true ∨
+    Rule70EffectivePageWordCount words figures ≥ 250
+
+theorem first_schedule_forms_are_exempt_from_rule70_page_minimum
+    (words figures : Nat) :
+    Rule70PageMeetsMinimumWordCount true words figures := by
+  simp [Rule70PageMeetsMinimumWordCount]
+
+
+structure Rule70MultipleAttorneyTaxation where
+  moreThanOneAttorneyNecessarilyEngaged : Prop
+  eachAttorneyNecessarilyEngaged : Prop
+  remunerationLimitedToWorkNecessarilyDone : Prop
+
+def ValidRule70MultipleAttorneyTaxation
+    (a : Rule70MultipleAttorneyTaxation) : Prop :=
+  a.moreThanOneAttorneyNecessarilyEngaged →
+    (a.eachAttorneyNecessarilyEngaged ∧
+      a.remunerationLimitedToWorkNecessarilyDone)
+
+structure Rule70ContemptCostHearing where
+  contemptProceedingsUnderRule70Subrule5A : Prop
+  heardByJudgeInChambers : Prop
+  judgeDirectsHearing : Prop
+
+def ValidRule70ContemptCostHearing
+    (h : Rule70ContemptCostHearing) : Prop :=
+  h.contemptProceedingsUnderRule70Subrule5A →
+    (h.heardByJudgeInChambers ∧ h.judgeDirectsHearing)
 
 theorem rule69_scale_A_is_R375_per_quarter :
     practitionerFeePerQuarterHourCents .A = 37500 := rfl
