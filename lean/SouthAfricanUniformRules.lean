@@ -366,6 +366,7 @@ structure ServiceEvent where
   contentsExplained : Prop
   explanationRecordedInProof : Prop
   serviceUnderForeignSubrule3Or4 : Prop
+  courtAuthorisedOtherServer : Prop
 
 def ValidServiceEvent (s : ServiceEvent) : Prop :=
   ((7 ≤ s.hour ∧ s.hour < 19) ∨
@@ -447,6 +448,7 @@ structure Rule4ServiceParticulars where
   processDirectedToSheriff : Prop
   servedBySheriff : Prop
   foreignServiceUnderSubrule3Or4 : Prop
+  courtAuthorisedOtherServer : Prop
   localAuthorityOrBodyPermittedOfficerServed : Prop
   eachJointRepresentativeServed : Prop
   initiatingApplicationDocument : Prop
