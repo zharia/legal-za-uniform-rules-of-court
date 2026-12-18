@@ -1,3 +1,9 @@
+## GN R.7532/2026 — Rule 49(13) semantic model — 19 December 2026
+
+The primary Gazette text has now been translated into a separate typed Lean overlay in `lean/TrialAndRemedialModels.lean`. It represents the application by a party desiring security, the good-cause threshold, the two permitted forums (court granting leave or court of appeal), the requirement for a court order before security is operative, and the registrar's obligation to fix the amount after an order. The model deliberately does not retain the superseded automatic appellant-security condition. Three propositions check these dependencies. CI verification remains pending at this commit; see `FORMALISATION_PROGRESS.md`.
+
+Primary source: [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RB-HighCourt.pdf) (English text, Gazette pp. 260–262); commencement 3 July 2026.
+
 # Amendment register — High Court Uniform Rules
 
 **Research cut-off:** 18 December 2026  
