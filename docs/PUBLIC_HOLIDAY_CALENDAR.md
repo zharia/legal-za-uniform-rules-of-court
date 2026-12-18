@@ -74,6 +74,23 @@ Directive 2/2019, GG 42605, publishes the following term/recess windows for Supe
 
 The directive applies to the Superior Courts other than the Constitutional Court, Supreme Court of Appeal and Labour Appeal Court. It therefore supplies the published national schedule relevant to the High Court, Labour Court and Land Court. It does not encode every division's local practice directive, special recess-duty roster, urgent-court arrangements or later annual replacement schedule. The excluded courts require their own calendars.
 
+### Easter recesses
+
+The same directive separately specifies these Easter recess periods. They are modelled as a distinct status and take precedence over the broader term/recess window when dates overlap.
+
+| Year | Easter recess |
+|---:|---|
+| 2021 | 2–5 April |
+| 2022 | 15–18 April |
+| 2023 | 7–10 April |
+| 2024 | 29 March – 1 April |
+| 2025 | 18–21 April |
+| 2026 | 3–6 April |
+| 2027 | 26–29 March |
+
+The source schedule prints 22 January 2024 both as the end of the 2023 fourth-term recess and the start of the 2024 first term. The model deliberately returns a `termRecessBoundary` status for that date instead of silently choosing one side. This is a source-calendar ambiguity requiring confirmation against any later Chief Justice directive or applicable local practice direction.
+
+
 ## Formal model and checks
 
 `lean/ProceduralFramework.lean` provides:
@@ -83,7 +100,7 @@ The directive applies to the Superior Courts other than the Constitutional Court
 - the ten verified nationwide proclamation dates listed above;
 - explicit caller-supplied additional dates for later or geographically specific proclamations;
 - inclusive date-ordered calendar generation for deadline counting and Rule 2 term-boundary calculations;
-- the 2021–2027 published Superior Court term/recess windows.
+- the 2021–2027 published Superior Court term/recess windows and seven Easter recess periods.
 
 The build contains proofs for 2026 and 2027 Easter dates, Good Friday and Family Day, Sunday-observed holidays, the 2026 election-day proclamation, and term/recess boundaries.
 
