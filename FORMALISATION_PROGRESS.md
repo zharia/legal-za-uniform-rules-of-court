@@ -330,7 +330,7 @@ The source formalisation is complete only when:
 
 - [x] Implemented Gregorian weekday derivation and Meeus/Jones/Butcher Easter computus for Gregorian years from 1583 onward.
 - [x] Implemented the 12 recurring South African statutory public holidays, Good Friday/Family Day and automatic Monday observance when a holiday falls on Sunday.
-- [x] Added five verified nationwide section 2A proclamations (2021, 2022, 2023, 2024 and 2026) to the default calendar, including 4 November 2026 election day. Future, older-unverified and geographically limited proclamations remain explicit inputs.
+- [x] Added ten verified nationwide section 2A proclamation dates (1999, 2000, 2014, 2016, 2019, 2021, 2022, 2023, 2024 and 2026) to the default calendar, including 4 November 2026 election day. Future, older-unverified and geographically limited proclamations remain explicit inputs.
 - [x] Generated inclusive, date-ordered South African calendar ranges and used them in a Rule 2 term-boundary example and deadline-calendar regression.
 - [x] Added national High Court/Labour Court/Land Court term and recess windows for 2026–2027 from the Judiciary's published determination.
 - [x] Added 2027 regression proofs for Easter, Good Friday, Family Day and observed Human Rights Day; added tests for the 2026 election-day public holiday and its generated calendar classification.
