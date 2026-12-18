@@ -1613,7 +1613,8 @@ theorem ejustice_operational_court_requires_ejustice_for_new_cases
     (hNewCase : ¬ c.caseCommencedBeforeSystem)
     (hValid : ValidChannelForExistingCase c channel) :
     channel = .eJustice := by
-  exact hValid.1 hOperational |>.elim (fun h => False.elim (hNewCase (by assumption))) id
+  have h := hValid.1 hOperational
+  simpa [hNewCase] using h
 
 theorem ejustice_legacy_case_may_remain_conventional
     (c : EJusticeCourtContext) (hOperational : c.systemOperationalInCourt)
