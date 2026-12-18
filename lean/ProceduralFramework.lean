@@ -673,6 +673,11 @@ theorem south_african_election_day_2026_is_public_holiday :
     isSouthAfricanPublicHoliday { year := 2026, month := 11, day := 4 } = true := by
   decide
 
+theorem south_african_calendar_marks_2026_election_day_as_holiday :
+    (southAfricanCalendarDay { year := 2026, month := 11, day := 4 }).map
+      (fun day => day.isPublicHoliday) = some true := by
+  decide
+
 theorem south_african_election_day_2024_is_public_holiday :
     isSouthAfricanPublicHoliday { year := 2024, month := 5, day := 29 } = true := by
   decide
