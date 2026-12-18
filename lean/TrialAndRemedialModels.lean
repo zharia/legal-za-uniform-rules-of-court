@@ -189,6 +189,9 @@ def ValidMatrimonialProcessService (s : MatrimonialProcessService) : Prop :=
 /-! ## Rule 36 — medical examination and expert evidence -/
 
 structure MedicalExaminationNotice where
+  damagesForBodilyInjuryOrCompensationClaimed : Prop
+  claimantHealthRelevantToAssessment : Prop
+  examinationRequired : Prop
   examinationNatureSpecified : Prop
   examinerIdentified : Prop
   placeSpecified : Prop
@@ -197,12 +200,23 @@ structure MedicalExaminationNotice where
   timeSpecified : Prop
   ownMedicalAdviserPermitted : Prop
   reasonableExpensesTendered : Prop
+  examineeImmobile : Prop
+  travelAndAttendantExpensesIncludedIfImmobile : Prop
+  actualSalaryLossClaimed : Prop
+  salaryLossTenderedWithinMinisterLimit : Prop
 
 def ValidMedicalExaminationNotice (m : MedicalExaminationNotice) : Prop :=
-  m.examinationNatureSpecified ∧ m.examinerIdentified ∧
-  m.placeSpecified ∧ m.dateSpecified ∧
-  m.daysFromNoticeToExamination ≥ 15 ∧ m.timeSpecified ∧
-  m.ownMedicalAdviserPermitted ∧ m.reasonableExpensesTendered
+  (m.damagesForBodilyInjuryOrCompensationClaimed ∧
+      m.claimantHealthRelevantToAssessment → m.examinationRequired) ∧
+  (m.examinationRequired →
+    (m.examinationNatureSpecified ∧ m.examinerIdentified ∧
+      m.placeSpecified ∧ m.dateSpecified ∧
+      m.daysFromNoticeToExamination ≥ 15 ∧ m.timeSpecified ∧
+      m.ownMedicalAdviserPermitted ∧ m.reasonableExpensesTendered)) ∧
+  (m.examineeImmobile →
+    m.travelAndAttendantExpensesIncludedIfImmobile) ∧
+  (m.actualSalaryLossClaimed →
+    m.salaryLossTenderedWithinMinisterLimit)
 
 structure ExpertEvidenceNotice where
   plaintiffExpert : Bool
@@ -213,7 +227,8 @@ structure ExpertEvidenceNotice where
   summaryByExpert : Prop
   summaryOwnWords : Prop
   statementOfTruth : Prop
-  beforeFirstCaseManagementConference : Prop
+  beforeFirstCaseManagementConferenceOrAsDirected : Prop
+  summaryForAssistanceOfCourt : Prop
   courtLeaveOrPartyConsent : Prop
 
 def ValidExpertEvidenceNotice (e : ExpertEvidenceNotice) : Prop :=
@@ -225,7 +240,7 @@ def ValidExpertEvidenceNotice (e : ExpertEvidenceNotice) : Prop :=
         e.summaryDaysAfterCloseOfPleadings ≤ 120) ∧
     e.intentionNoticeDelivered ∧ e.summaryDelivered ∧
     e.summaryByExpert ∧ e.summaryOwnWords ∧ e.statementOfTruth ∧
-    e.beforeFirstCaseManagementConference) ∨
+    e.beforeFirstCaseManagementConferenceOrAsDirected ∧ e.summaryForAssistanceOfCourt) ∨
   e.courtLeaveOrPartyConsent
 
 /-! ## Rule 39 — trial attendance and burden -/
