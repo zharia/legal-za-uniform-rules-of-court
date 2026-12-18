@@ -2066,15 +2066,20 @@ structure Rule62CourtFileAndBundle2026 where
   moreThanOneJudgeHearsMatter : Prop
   additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits : Prop
   documentsClearAndLegible : Prop
+  printedDocumentsFiled : Prop
   printedDocumentsBlackInkSingleSidedA4 : Prop
+  respondentRepresentedAffidavitFiled : Prop
   respondentAffidavitHasRepresentativeNameAndEmail : Prop
   publicRequestsCourtFileAccess : Prop
   accessByRegistrarOffice : Prop
   accessThroughEJustice : Prop
   accessByEmail : Prop
+  electronicTrialBundlePrepared : Prop
   electronicTrialBundleAsPDF : Prop
+  nonPdfDocumentInBundle : Prop
   nonPdfDocumentConvertedByPartyAgreement : Prop
   originalNonPdfFormatRetained : Prop
+  nonEJusticeUserNeedsAssistance : Prop
   nonEJusticeUserAssistedByServiceDesk : Prop
 
 def ValidRule62CourtFileAndBundle2026
@@ -2082,14 +2087,17 @@ def ValidRule62CourtFileAndBundle2026
   (r.moreThanOneJudgeHearsMatter →
     r.additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits) ∧
   r.documentsClearAndLegible ∧
-  r.printedDocumentsBlackInkSingleSidedA4 ∧
-  r.respondentAffidavitHasRepresentativeNameAndEmail ∧
+  (r.printedDocumentsFiled → r.printedDocumentsBlackInkSingleSidedA4) ∧
+  (r.respondentRepresentedAffidavitFiled →
+    r.respondentAffidavitHasRepresentativeNameAndEmail) ∧
   (r.publicRequestsCourtFileAccess →
     (r.accessByRegistrarOffice ∨ r.accessThroughEJustice ∨ r.accessByEmail)) ∧
-  (r.electronicTrialBundleAsPDF ∨
+  (r.electronicTrialBundlePrepared → r.electronicTrialBundleAsPDF) ∧
+  (r.nonPdfDocumentInBundle →
     (r.nonPdfDocumentConvertedByPartyAgreement ∧
       r.originalNonPdfFormatRetained)) ∧
-  r.nonEJusticeUserAssistedByServiceDesk
+  (r.nonEJusticeUserNeedsAssistance →
+    r.nonEJusticeUserAssistedByServiceDesk)
 
 
 end SouthAfricanUniformRules
