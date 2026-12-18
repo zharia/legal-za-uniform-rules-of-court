@@ -82,7 +82,8 @@ structure AppealSetDownPowerOfAttorney where
 def ValidAppealSetDownPowerOfAttorney
     (p : AppealSetDownPowerOfAttorney) : Prop :=
   (p.appealSetDownAtAttorneyInstance →
-    (p.applicationForHearingDateFiled ∧
+    (p.attorneyActsForAppellantOrRespondent ∧
+      p.applicationForHearingDateFiled ∧
       p.powerAuthorisingAppealFiledWithRegistrar)) ∧
   (p.registrarSetsDownAppeal →
     (¬ p.appealSetDownAtAttorneyInstance ∨
