@@ -2151,7 +2151,9 @@ structure Rule52ReservedQuestionRecord2026 where
   oneRecordCopyDeliveredToState : Prop
   partiesAgreeOnlyPartOfRecordNecessary : Prop
   SCAMayCallForWholeRecord : Prop
-  appellantObtainsElectronicCopy : Prop
+  appellantRequestsElectronicCopy : Prop
+  electronicCopyProvided : Prop
+  prescribedFeePaid : Prop
   appellantUnableToPay : Prop
   copyProvidedWithoutFee : Prop
   appellantIncarcerated : Prop
@@ -2164,7 +2166,10 @@ def ValidRule52ReservedQuestionRecord2026
       r.oneRecordCopyDeliveredToState ∧
       (r.partiesAgreeOnlyPartOfRecordNecessary →
         r.SCAMayCallForWholeRecord) ∧
-      (r.appellantUnableToPay → r.copyProvidedWithoutFee) ∧
+      (r.appellantRequestsElectronicCopy →
+        (r.electronicCopyProvided ∧
+          (r.appellantUnableToPay → r.copyProvidedWithoutFee) ∧
+          (¬ r.appellantUnableToPay → r.prescribedFeePaid))) ∧
       (r.appellantIncarcerated →
         r.hardCopyServedOnCorrectionalCentreHead))
 
