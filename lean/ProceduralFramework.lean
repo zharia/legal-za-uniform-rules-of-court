@@ -484,6 +484,57 @@ theorem leap_year_february_day_difference :
       { year := 2024, month := 2, day := 28 }
       { year := 2024, month := 3, day := 1 } = some 2 := by decide
 
+
+/-! Rule 2(2): resolve a prescribed term/session boundary against a supplied,
+    date-ordered calendar. The caller supplies weekday and public-holiday data;
+    this module does not invent a South African holiday calendar. -/
+
+structure DatedCourtCalendarDay where
+  date : GregorianDate
+  classification : CalendarDay
+  deriving DecidableEq, Repr
+
+def termBoundaryCourtDate (boundary : TermBoundary)
+    (prescribedDate : GregorianDate)
+    (calendar : List DatedCourtCalendarDay) : Option GregorianDate :=
+  match gregorianOrdinal prescribedDate with
+  | none => none
+  | some prescribedOrdinal =>
+    let eligible := calendar.filter (fun entry =>
+      isCourtDayBool entry.classification &&
+      match gregorianOrdinal entry.date with
+      | none => false
+      | some ordinal =>
+        match boundary with
+        | .commencement => decide (prescribedOrdinal ≤ ordinal)
+        | .conclusion => decide (ordinal ≤ prescribedOrdinal))
+    match boundary with
+    | .commencement => (eligible.head?).map (fun entry => entry.date)
+    | .conclusion => (eligible.reverse.head?).map (fun entry => entry.date)
+
+def exampleRule2CommencementCalendar : List DatedCourtCalendarDay :=
+  [ { date := { year := 2024, month := 3, day := 2 }
+      classification := { weekday := .saturday, isPublicHoliday := false } }
+  , { date := { year := 2024, month := 3, day := 3 }
+      classification := { weekday := .sunday, isPublicHoliday := false } }
+  , { date := { year := 2024, month := 3, day := 4 }
+      classification := { weekday := .monday, isPublicHoliday := false } }
+  ]
+
+theorem rule2_commencement_moves_to_next_succeeding_court_day :
+    termBoundaryCourtDate .commencement
+      { year := 2024, month := 3, day := 2 }
+      exampleRule2CommencementCalendar =
+      some { year := 2024, month := 3, day := 4 } := by
+  decide
+
+theorem rule2_conclusion_moves_to_preceding_court_day :
+    termBoundaryCourtDate .conclusion
+      { year := 2024, month := 3, day := 3 }
+      exampleRule2CommencementCalendar =
+      some { year := 2024, month := 3, day := 2 } := by
+  decide
+
 /-! ## Version and amendment provenance -/
 
 structure SourceVersion where
