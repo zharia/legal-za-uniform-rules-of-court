@@ -56,9 +56,9 @@ def RuleId.number : RuleId → Nat
   | .r70 => 70 | .r71 => 71
 
 def RuleId.suffix : RuleId → String
-  | .r1a | .r1b | .r3a | .r4a | .r10a | .r16a | .r30a | .r34a | .r37a
+  | .r1a | .r3a | .r4a | .r10a | .r16a | .r30a | .r34a | .r37a
   | .r38a | .r41a | .r45a | .r46a | .r47a | .r49a | .r57a | .r64a | .r67a | .r68a => "A"
-  | .r37b => "B"
+  | .r1b | .r37b => "B"
   | _ => ""
 
 def RuleId.reference (r : RuleId) : RuleReference :=
@@ -70,7 +70,7 @@ theorem rule_catalogue_has_no_duplicate_identifiers :
 theorem lettered_rule_reference_retains_suffix :
     RuleId.reference .r37b ≠ RuleId.reference .r37a := by decide
 
-theorem 2026_ejustice_rules_retain_distinct_lettered_references :
+theorem ejustice_rules_retain_distinct_lettered_references :
     RuleId.reference .r1a ≠ RuleId.reference .r1b := by decide
 
 theorem rule_catalogue_contains_seventy_one_base_rules :
