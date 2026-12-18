@@ -1686,8 +1686,11 @@ structure EJusticeDocumentUpload2026 where
   sufficientQualityAndLegibility : Prop
   documentConsistsOfImagesOtherThanText : Prop
   imageScannedAtSufficientResolution : Prop
+  electronicDocumentConvertedToPDF : Prop
   originalSourceRetainedUntilFinalisation : Prop
+  hardCopyFiledThroughEJustice : Prop
   hardCopyKeptUntilFinalisation : Prop
+  courtOrdersHardCopyProduction : Prop
   hardCopyProducedIfCourtOrders : Prop
   nonPdfFiledConventionallyOrCourtDirectedFormat : Prop
   attachmentListFiledOnEJusticeSystem : Prop
@@ -1706,8 +1709,11 @@ def ValidEJusticeDocumentUpload2026
       u.sufficientQualityAndLegibility ∧
       (u.documentConsistsOfImagesOtherThanText →
         u.imageScannedAtSufficientResolution))) ∧
-  u.originalSourceRetainedUntilFinalisation ∧
-  (u.hardCopyKeptUntilFinalisation → u.hardCopyProducedIfCourtOrders)
+  (u.electronicDocumentConvertedToPDF →
+    u.originalSourceRetainedUntilFinalisation) ∧
+  (u.hardCopyFiledThroughEJustice →
+    (u.hardCopyKeptUntilFinalisation ∧
+      (u.courtOrdersHardCopyProduction → u.hardCopyProducedIfCourtOrders)))
 
 structure EJusticeHyperlinkUse where
   hyperlinkIncluded : Prop
