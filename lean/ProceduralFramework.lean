@@ -14,7 +14,7 @@ namespace SouthAfricanUniformRules
 /-! ## Complete rule identifier catalogue -/
 
 inductive RuleId
-  | r1 | r2 | r3 | r3a | r4 | r4a | r5 | r6 | r7 | r8 | r9
+  | r1 | r1a | r1b | r2 | r3 | r3a | r4 | r4a | r5 | r6 | r7 | r8 | r9
   | r10 | r10a | r11 | r12 | r13 | r14 | r15 | r16 | r16a
   | r17 | r18 | r19 | r20 | r21 | r22 | r23 | r24 | r25 | r26 | r27 | r28 | r29
   | r30 | r30a | r31 | r32 | r33 | r34 | r34a | r35 | r36 | r37 | r37a | r37b
@@ -25,7 +25,7 @@ inductive RuleId
   deriving DecidableEq, Repr
 
 def allRuleIds : List RuleId := [
-  .r1, .r2, .r3, .r3a, .r4, .r4a, .r5, .r6, .r7, .r8, .r9,
+  .r1, .r1a, .r1b, .r2, .r3, .r3a, .r4, .r4a, .r5, .r6, .r7, .r8, .r9,
   .r10, .r10a, .r11, .r12, .r13, .r14, .r15, .r16, .r16a,
   .r17, .r18, .r19, .r20, .r21, .r22, .r23, .r24, .r25, .r26, .r27, .r28, .r29,
   .r30, .r30a, .r31, .r32, .r33, .r34, .r34a, .r35, .r36, .r37, .r37a, .r37b,
@@ -36,7 +36,7 @@ def allRuleIds : List RuleId := [
 ]
 
 def RuleId.number : RuleId → Nat
-  | .r1 => 1 | .r2 => 2 | .r3 => 3 | .r3a => 3 | .r4 => 4 | .r4a => 4
+  | .r1 | .r1a | .r1b => 1 | .r2 => 2 | .r3 => 3 | .r3a => 3 | .r4 => 4 | .r4a => 4
   | .r5 => 5 | .r6 => 6 | .r7 => 7 | .r8 => 8 | .r9 => 9
   | .r10 => 10 | .r10a => 10 | .r11 => 11 | .r12 => 12 | .r13 => 13
   | .r14 => 14 | .r15 => 15 | .r16 => 16 | .r16a => 16
@@ -56,7 +56,7 @@ def RuleId.number : RuleId → Nat
   | .r70 => 70 | .r71 => 71
 
 def RuleId.suffix : RuleId → String
-  | .r3a | .r4a | .r10a | .r16a | .r30a | .r34a | .r37a
+  | .r1a | .r1b | .r3a | .r4a | .r10a | .r16a | .r30a | .r34a | .r37a
   | .r38a | .r41a | .r45a | .r46a | .r47a | .r49a | .r57a | .r64a | .r67a | .r68a => "A"
   | .r37b => "B"
   | _ => ""
@@ -73,11 +73,11 @@ theorem lettered_rule_reference_retains_suffix :
 theorem rule_catalogue_contains_seventy_one_base_rules :
     (allRuleIds.filter (fun r => r.suffix == "")).length = 71 := by decide
 
-theorem rule_catalogue_contains_eighty_nine_identifiers :
-    allRuleIds.length = 89 := by decide
+theorem rule_catalogue_contains_ninety_one_identifiers :
+    allRuleIds.length = 91 := by decide
 
-theorem rule_catalogue_contains_eighteen_lettered_identifiers :
-    (allRuleIds.filter (fun r => r.suffix != "")).length = 18 := by decide
+theorem rule_catalogue_contains_twenty_lettered_identifiers :
+    (allRuleIds.filter (fun r => r.suffix != "")).length = 20 := by decide
 
 /-! ## Rule coverage is explicit and conservative -/
 
@@ -91,11 +91,11 @@ inductive FormalisationStatus
 
 def ruleStatus : RuleId → FormalisationStatus
   | .r1 => .foundational
-  | .r2 | .r3 | .r15 | .r3a | .r4 | .r4a | .r5 | .r6 | .r7 | .r8 | .r10 | .r10a | .r11 | .r12 | .r13 | .r14 | .r16 | .r16a | .r17 | .r18 | .r19 | .r20 | .r21 | .r22 | .r23 | .r24 | .r25 | .r26 | .r27 | .r28 | .r29 | .r30 | .r30a | .r31 | .r32 | .r33 | .r34 | .r34a | .r35 | .r36 | .r37 | .r37a | .r37b | .r38 | .r38a | .r39 | .r40 | .r41 | .r41a | .r42 | .r43 | .r44 | .r45 | .r45a | .r46 | .r46a | .r47 | .r47a | .r48 | .r49 | .r49a | .r50 | .r51 | .r52 | .r53 | .r54 | .r55 | .r56 | .r57 | .r57a | .r58 | .r59 | .r60 | .r61 | .r62 | .r63 | .r64 | .r64a | .r65 | .r66 | .r67 | .r67a | .r68 | .r68a | .r69 | .r70 | .r71 => .partiallyFormalised
+  | .r1a | .r1b | .r2 | .r3 | .r15 | .r3a | .r4 | .r4a | .r5 | .r6 | .r7 | .r8 | .r10 | .r10a | .r11 | .r12 | .r13 | .r14 | .r16 | .r16a | .r17 | .r18 | .r19 | .r20 | .r21 | .r22 | .r23 | .r24 | .r25 | .r26 | .r27 | .r28 | .r29 | .r30 | .r30a | .r31 | .r32 | .r33 | .r34 | .r34a | .r35 | .r36 | .r37 | .r37a | .r37b | .r38 | .r38a | .r39 | .r40 | .r41 | .r41a | .r42 | .r43 | .r44 | .r45 | .r45a | .r46 | .r46a | .r47 | .r47a | .r48 | .r49 | .r49a | .r50 | .r51 | .r52 | .r53 | .r54 | .r55 | .r56 | .r57 | .r57a | .r58 | .r59 | .r60 | .r61 | .r62 | .r63 | .r64 | .r64a | .r65 | .r66 | .r67 | .r67a | .r68 | .r68a | .r69 | .r70 | .r71 => .partiallyFormalised
   | .r9 => .repealed
 
-theorem exactly_eighty_seven_rules_have_partial_models :
-    (allRuleIds.filter (fun r => ruleStatus r == .partiallyFormalised)).length = 87 := by decide
+theorem exactly_eighty_nine_rules_have_partial_models :
+    (allRuleIds.filter (fun r => ruleStatus r == .partiallyFormalised)).length = 89 := by decide
 
 def ruleIsRepealed (r : RuleId) : Prop :=
   ruleStatus r = .repealed
