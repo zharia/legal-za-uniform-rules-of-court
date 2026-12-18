@@ -51,7 +51,7 @@
 - The 2023 Form 21 is historical text only; the active form is the GN R.5560/2024 substitution.
 - The additional Forms 2, 2(A) and 17 in the 14-form transcription file are legacy portal texts; the active working versions are selected from forms/FORM_2_2A_17_CURRENT.md.
 - Form 16B is a later addition under GN R.7531/2026, not part of GN R.3397/2023.
-- Form 27 is the prescribed mediation-position notice associated with Rule 41A; a six-declaration field schema is now present in lean/ScheduleFormCatalogue.lean.
+- Form 27 is the prescribed mediation-position notice associated with Rule 41A; a six-declaration field schema is present in lean/ScheduleFormCatalogue.lean and passed full Lean CI #50411636684.
 - Form 25's primary Gazette pages were image-checked and two section-reference errors corrected.
 - Form D's body is checked against the Department-hosted original Rules PDF; its current-version status is cross-checked against the 3 July 2026 consolidation.
 
