@@ -841,6 +841,43 @@ def ValidRule47SecurityOrder (s : Rule47SecurityOrder) : Prop :=
     (s.interestedPartiesNotified → s.registrarIncreasesSecurity))
 
 
+
+structure ExecutionCostsOnWrit where
+  costsAwarded : Prop
+  costsTaxedOrFixedSumAgreedInWriting : Prop
+  specifiedUntaxedCostsIncludedProvisionally : Prop
+  originalAllocatedBillLodgedWithSheriffBeforeSale : Prop
+  untaxedCostsExcludedFromSheriffAccountAndDistribution : Prop
+
+def ValidExecutionCostsOnWrit (c : ExecutionCostsOnWrit) : Prop :=
+  (c.costsAwarded ∧ ¬ c.costsTaxedOrFixedSumAgreedInWriting →
+    c.specifiedUntaxedCostsIncludedProvisionally →
+      (c.originalAllocatedBillLodgedWithSheriffBeforeSale ∨
+        c.untaxedCostsExcludedFromSheriffAccountAndDistribution))
+
+structure MovableExecutionDistribution where
+  writsLodgedBySaleDay : Prop
+  priorHypothecExists : Prop
+  proRataDistributionSubjectToPriorHypothec : Prop
+  surplusRemains : Prop
+  surplusPaidToJudgmentDebtor : Prop
+  writtenAccountOfSheriffCostsDelivered : Prop
+  debtorAppliesForTaxation : Prop
+  disallowedSheriffCostsRefunded : Prop
+  sheriffOrSheriffRepresentativePurchasesAtSale : Prop
+
+def ValidMovableExecutionDistribution
+    (d : MovableExecutionDistribution) : Prop :=
+  (d.writsLodgedBySaleDay →
+    (d.priorHypothecExists →
+      d.proRataDistributionSubjectToPriorHypothec)) ∧
+  (d.surplusRemains →
+    (d.surplusPaidToJudgmentDebtor ∧
+      d.writtenAccountOfSheriffCostsDelivered)) ∧
+  (d.debtorAppliesForTaxation →
+    d.disallowedSheriffCostsRefunded) ∧
+  ¬ d.sheriffOrSheriffRepresentativePurchasesAtSale
+
 structure MovableAttachmentCustody where
   propertyAttachedAndInventoried : Prop
   debtorAndSufficientSuretyGiveWrittenProductionUndertaking : Prop
@@ -1636,13 +1673,17 @@ structure MovableExecutionSale where
   daysFromSeizureToSale : Nat
   perishableGoods : Prop
   debtorConsentsOrCreditorIndemnifiesSheriff : Prop
+  noticeOfSaleSentToOtherSheriffsAtLeastFifteenDaysBeforeSale : Prop
+  noticeOfSaleSentToOtherSheriffsAtLeastTenDaysBeforeSale : Prop
 
 def ValidMovableExecutionSale (s : MovableExecutionSale) : Prop :=
   (s.perishableGoods →
     s.debtorConsentsOrCreditorIndemnifiesSheriff) ∧
   (¬ s.perishableGoods →
     (s.publicAuction ∧ s.advertisedInLocalNewspaper ∧
-      s.daysFromSeizureToSale ≥ 15))
+      s.daysFromSeizureToSale ≥ 15 ∧
+      s.noticeOfSaleSentToOtherSheriffsAtLeastFifteenDaysBeforeSale ∧
+      s.noticeOfSaleSentToOtherSheriffsAtLeastTenDaysBeforeSale))
 
 /-! ## Rule 49A — criminal appeals to the full court -/
 
