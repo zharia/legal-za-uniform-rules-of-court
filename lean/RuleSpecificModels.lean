@@ -593,7 +593,6 @@ structure PropertyInspectionNotice where
   inspectionOrExaminationRequired : Prop
   propertyOrFairSampleAvailable : Prop
   availabilityPeriodDays : Nat
-  partyMaySpecifyNatureOfExamination : Prop
 
 def ValidPropertyInspectionNotice (n : PropertyInspectionNotice) : Prop :=
   (n.propertyConditionRelevantToIssue ∧ n.noticeDelivered →
@@ -696,11 +695,10 @@ structure Rule36PlanOrPhotographNotice where
   noticeWithinSixtyDaysAfterCloseOfPleadings : Prop
   inspectionOffered : Prop
   admissionRequestedWithinTenDays : Prop
-  noAdmissionWithinTenDays : Prop
+  noResponseWithinTenDays : Prop
   partyExpresslyRefusesAdmission : Prop
   itemReceivedOnMereProduction : Prop
   itemProvedAtHearingIfExpresslyRefused : Prop
-  costsOfProofMayBeOrdered : Prop
   courtLeaveOrAllPartyConsent : Prop
 
 def ValidRule36PlanOrPhotographNotice
@@ -708,7 +706,7 @@ def ValidRule36PlanOrPhotographNotice
   (n.planDiagramModelOrPhotograph →
     (n.noticeWithinSixtyDaysAfterCloseOfPleadings ∧
       n.inspectionOffered ∧ n.admissionRequestedWithinTenDays)) ∧
-  (n.noAdmissionWithinTenDays →
+  (n.noResponseWithinTenDays →
     n.itemReceivedOnMereProduction) ∧
   (n.partyExpresslyRefusesAdmission →
     n.itemProvedAtHearingIfExpresslyRefused) ∧
