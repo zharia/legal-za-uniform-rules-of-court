@@ -1,0 +1,71 @@
+# South African public-holiday and court-term calendar
+
+**Research cut-off:** 18 December 2026
+
+## Legal basis
+
+- [Public Holidays Act 36 of 1994](https://www.gov.za/sites/default/files/gcis_document/201409/act36of1994.pdf), section 2(1) and Schedule 1: the 12 recurring statutory holidays and the rule that when a listed public holiday falls on Sunday, the following Monday is also a public holiday.
+- [Public Holidays Amendment Act 48 of 1995](https://www.gov.za/documents/public-holidays-amendment-act), which inserted section 2A. The President may declare an additional public holiday by proclamation in the Gazette.
+- [South African Government annual public-holiday calendar](https://www.gov.za/about-sa/public-holidays), checked for 2026 and 2027.
+- [Directive 2/2019 — Determination of sittings of the specific courts](https://www.judiciary.org.za/index.php/judiciary/superior-courts/superior-court-terms?download=2976%3Adirective-2-2019-determination-of-sittings-of-the-specific-courts-2021-2027), Notice 401 of 2019, GG 42605. It determines Superior Court terms for 2021–2027, excluding the Constitutional Court, Supreme Court of Appeal and Labour Appeal Court.
+
+## Recurring statutory public holidays
+
+The Lean function `southAfricanStatutoryPublicHolidays` calculates the 12 dates in Schedule 1:
+New Year's Day (1 January); Human Rights Day (21 March); Good Friday; Family Day; Freedom Day (27 April); Workers' Day (1 May); Youth Day (16 June); National Women's Day (9 August); Heritage Day (24 September); Day of Reconciliation (16 December); Christmas Day (25 December); and Day of Goodwill (26 December).
+
+Gregorian Easter is calculated with the Meeus/Jones/Butcher computus. If a listed public holiday falls on Sunday, the next Monday is added. A Saturday holiday does not trigger a Monday observance under section 2(1).
+
+## Verified nationwide one-off proclamations
+
+The following section 2A proclamations are represented as dated records in `southAfricanPublicHolidayProclamations2021To2026` and automatically included in the calendar.
+
+| Date | Proclamation | Gazette | Published |
+|---|---|---|---|
+| 1 November 2021 | [Proclamation 38 of 2021](https://www.gov.za/sites/default/files/gcis_document/202110/45354proc38.pdf) | GG 45354 | 22 October 2021 |
+| 27 December 2022 | [Proclamation 108 of 2022](https://www.gov.za/documents/notices/public-holidays-act-declaration-twenty-seventh-day-december-2022-public-holiday) | GG 47753 | 15 December 2022 |
+| 15 December 2023 | [Proclamation 143 of 2023](https://www.gov.za/sites/default/files/gcis_document/202311/49773pr143.pdf) | GG 49773 | 28 November 2023 |
+| 29 May 2024 | [Proclamation 157 of 2024](https://www.gov.za/sites/default/files/gcis_document/202402/50165pr157.pdf) | GG 50165 | 23 February 2024 |
+| 4 November 2026 | [Proclamation Notice 346 of 2026](https://www.gov.za/af/node/846014) | GG 55352 | 8 September 2026 |
+
+The 4 November 2026 local-government election day is therefore a public holiday even though it is not one of the 12 recurring Schedule 1 dates.
+
+The model includes the verified nationwide proclamations listed above. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Additional one-off dates, later proclamations and any geographically limited proclamation must be supplied explicitly to the calendar functions until added to the versioned proclamation catalogue.
+
+## Published Superior Court terms and recesses
+
+Directive 2/2019 publishes the following term/recess windows. The Lean model stores these separately from public holidays.
+
+| Year | Term | Sitting term | Recess |
+|---:|---:|---|---|
+| 2026 | 1 | 19 January – 29 March | 30 March – 12 April |
+| 2026 | 2 | 13 April – 21 June | 22 June – 19 July |
+| 2026 | 3 | 20 July – 20 September | 21 September – 4 October |
+| 2026 | 4 | 5 October – 6 December | 7 December – 17 January 2027 |
+| 2027 | 1 | 18 January – 28 March | 29 March – 11 April |
+| 2027 | 2 | 12 April – 20 June | 21 June – 18 July |
+| 2027 | 3 | 19 July – 19 September | 20 September – 3 October |
+| 2027 | 4 | 4 October – 5 December | 6 December – 16 January 2028 |
+
+The schedule is national and statutory/administrative in scope. It does not encode every division's local practice directive, special recess-duty roster, urgent-court arrangements or later annual replacement schedule. The Constitutional Court, Supreme Court of Appeal and Labour Appeal Court are expressly outside the directive's schedule and require their own calendars.
+
+## Formal model and checks
+
+`lean/ProceduralFramework.lean` provides:
+- Gregorian date validation, ordinal and weekday calculation;
+- Easter Sunday calculation for Gregorian years from 1583 onward;
+- recurring statutory holidays and Sunday observance;
+- the five verified nationwide one-off proclamations listed above;
+- explicit caller-supplied additional dates for later or geographically specific proclamations;
+- inclusive date-ordered calendar generation for deadline counting and Rule 2 term-boundary calculations;
+- the 2026–2027 published Superior Court term/recess windows.
+
+The build contains proofs for 2026 and 2027 Easter dates, Good Friday and Family Day, Sunday-observed holidays, the 2026 election-day proclamation, and term/recess boundaries.
+
+## Remaining calendar limitations
+
+- The one-off proclamation catalogue is not a complete 1995–2026 historical list.
+- Future proclamations must be added when gazetted; they are not inferred.
+- Provincial/territorially limited declarations require a jurisdiction-aware calendar extension.
+- Annual Superior Court term windows beyond 2027 and division-specific practice directives/recess-duty arrangements remain to be added.
+- A court term/recess status is not itself a substitute for the Rules' definition of a court day. The statutory public-holiday/weekend calendar and the sitting-term calendar are kept distinct.
