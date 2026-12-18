@@ -103,7 +103,7 @@ Form 21 is no longer a source/currency gap. Six active form bodies remain unsour
 - [x] Transcribed First Schedule Form 25 from the 26 June 2009 Juta consolidation, which identifies GN R.518/2009 as the substitution instrument. The Gazette form page remains to be independently obtained.
 - [x] Transcribed Second Schedule Form D from the SAFLII-hosted reproduction. An authoritative current source check remains open.
 - [x] Completed working text availability for all 14 active Schedule forms outside the 23-form GN R.3397/2023 set.
-- [ ] Independently proofread all 37 form texts (23 GN R.3397 forms, 13 additional First Schedule forms, and Second Schedule Form D) against source page images.
+- [ ] Independently proofread all 37 Schedule form texts plus the separate Form 16B transcription (23 GN R.3397 forms, 13 additional First Schedule forms, and Second Schedule Form D) against source page images.
 - [ ] Resolve legal currency of portal Forms 2, 2(A) and 17; retrieve GN R.518/2009 primary text for Form 25; confirm Form D against an authoritative source.
 - [ ] Build field-level form schemas and rule-to-form relationships in Lean; current proofs establish identifiers and transcription availability, not form semantics.
 
