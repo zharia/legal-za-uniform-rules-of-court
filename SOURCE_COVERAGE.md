@@ -155,8 +155,10 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 
 ## Source-integrity observations
 
-- Rule 9's heading is an ellipsis in the supplied consolidation; its content is
-  not silently reconstructed here.
+- Rule 9's heading is an ellipsis, but the immediately following source
+  annotation expressly records repeal by GN 992 in G. 35932 with effect from
+  1 January 2013. It is classified as repealed; its former text is not
+  reconstructed.
 - The extracted source also contains ellipses or visibly damaged tariff text in
   portions of the schedules/tariffs. These remain source defects requiring
   verification against an authoritative, legible source before formalisation.
