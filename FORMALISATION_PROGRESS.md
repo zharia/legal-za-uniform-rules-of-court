@@ -98,6 +98,7 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rule 37A: added selected judicial-case-management designation, trial-readiness certification, conference-preparation and judicial-separation gates.
 - [x] Rules 47A and 64A: added the legal-aid security exemption and 30-year criminal-record archival-transfer requirements.
 - [x] Rule 71: represented repeal subject to the appended Schedule preservation exception.
+- [x] Amendment provenance: recorded 15 express rule/subrule/historical-tariff repeal entries and three omitted provisions, including Rule 3A, 6, 7, 9, 30, 32, 37A historical version, 41A, 45, 49, 57, 67 and 69. Rule 37A's later reinsertion is separately visible in the source history.
 - [x] Rules 54–56: indictment writs/copies, subpoena service and original-on-request, contempt-fine warrants, criminal trial-place applications, Circuit Court process/returns/fine schedules/post-record execution/multi-district clerk duties, police-officer service and the five Rule 39 subrules applied mutatis mutandis.
 - [x] Rule 57: expanded ex parte curator application, medical evidence, curator ad litem report, Master referral, hearing, curator bonis extension, release notice/report and final-order pathways; subrules 12 and 16 are recorded as repealed.
 - [x] Rule 57A: modelled POCA application types, Rule 6/First Schedule form requirements, combined property-order applications, particulars/draft order, interlocutory applications, curator powers and court outcomes.
