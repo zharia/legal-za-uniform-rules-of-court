@@ -3,8 +3,9 @@
 - [x] Read the primary Gazette instrument GN R.7532, GG 54757 (29 May 2026), effective 3 July 2026.
 - [x] Added a typed Rule 49 appeal-security forum and predicates for good cause, an application by a party desiring security, a court order, and the registrar's duty to fix the amount.
 - [x] Added Lean propositions establishing that security is not an automatic precondition, that an application requires good cause, and that the registrar fixes the amount when security is ordered.
-- [x] First CI attempt exposed an invalid projection in the good-cause proof; corrected the proof to apply the implication before projecting its conjunction. The corrected commit is awaiting the next full CI run.
-- [ ] Extend the Rule 49 date/record model to reflect the full post-amendment interaction with record lodging and any local practice directives.
+- [x] First CI attempt exposed an invalid projection in the good-cause proof; corrected the proof to apply the implication before projecting its conjunction. The corrected seven-module build and unfinished-proof/axiom guard passed in [CI #50405565584](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50405565584).
+- [x] Added a negative regression witness showing that lodging the appeal record, by itself, does not recreate the superseded automatic-security prerequisite. The distinct Rule 49(7) record/set-down requirements remain separate from Rule 49(13) security.
+- [ ] Audit Rule 49 record lodging and security against all applicable local practice directives. The model now explicitly separates Rule 49(7) record/set-down requirements from Rule 49(13) application-based security; division-specific directives are not yet exhaustively catalogued.
 
 Primary source: [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf), especially Gazette pp. 260–262. The amendment replaces the former automatic-security wording in Rule 49(13)(a) and the former agreement/default amount mechanism in paragraph (b).
 
@@ -49,7 +50,7 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Current completion boundary
 
-All 38 active Schedule identifiers have working-text coverage (29 First Schedule, including Form 16B, and 9 Second Schedule). The Department portal's 19 PDFs have no unresolved currency classification. Form 25 remains the only identified active-form primary-Gazette page gap; all other open form work is proofreading and semantic modelling. The repository as a whole is not complete until the remaining criteria above are satisfied.
+All 38 active Schedule identifiers have working-text coverage (29 First Schedule, including Form 16B, and 9 Second Schedule). The Department portal's 19 PDFs have no unresolved currency classification. Form 25 remains the only identified active-form primary-Gazette page gap; all other open form work is proofreading and semantic modelling. The repository as a whole is not complete until the remaining criteria above are satisfied. The item-by-item evidence, dispositions and external dependencies are tracked in [docs/OUTSTANDING_COMPLETION_BOUNDARY.md](docs/OUTSTANDING_COMPLETION_BOUNDARY.md).
 
 
 **Status:** Active formalisation; initial executable core in place  
