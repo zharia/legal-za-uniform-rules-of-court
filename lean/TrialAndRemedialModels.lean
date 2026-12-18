@@ -812,4 +812,24 @@ def ValidCriminalFullCourtAppeal (a : CriminalFullCourtAppeal) : Prop :=
   (¬ a.appellantUnrepresented →
     a.appellantOrAttorneyAssumesRecordResponsibility)
 
+
+/-! ## Rule 67 — court fees -/
+
+inductive Rule67FeeItem
+  | registrarCertificateOnCertifiedCopy
+  | photocopyOfA4CourtOrderPage
+  deriving DecidableEq, Repr
+
+/-- Amounts are represented in South African cents, as stated in the
+    supplied consolidation (not inflation-adjusted). -/
+def rule67FeeCents : Rule67FeeItem → Nat
+  | .registrarCertificateOnCertifiedCopy => 200
+  | .photocopyOfA4CourtOrderPage => 220
+
+theorem rule67_certificate_fee_is_two_rand :
+    rule67FeeCents .registrarCertificateOnCertifiedCopy = 200 := rfl
+
+theorem rule67_A4_order_copy_fee_is_two_rand_twenty :
+    rule67FeeCents .photocopyOfA4CourtOrderPage = 220 := rfl
+
 end SouthAfricanUniformRules
