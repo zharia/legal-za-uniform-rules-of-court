@@ -212,7 +212,7 @@ def activeCurrentScheduleForms2026 : List ScheduleFormId :=
 def formIdOccursIn (needle : ScheduleFormId) (haystack : List ScheduleFormId) : Bool :=
   haystack.any (fun candidate => decide (candidate = needle))
 
-def activeFormsStillNeedingPrimarySource : List ScheduleFormId :=
+def activeFormsOutsideGNR3397 : List ScheduleFormId :=
   activeCurrentScheduleForms2026.filter (fun form =>
     !formIdOccursIn form formsSubstitutedByGNR3397 &&
       !(decide (form = form16BRecord.form)))
@@ -226,18 +226,18 @@ theorem current_second_schedule_has_nine_active_forms :
 theorem current_schedule_has_thirty_eight_active_forms :
     activeCurrentScheduleForms2026.length = 38 := by decide
 
-theorem fourteen_active_forms_still_need_primary_source :
-    activeFormsStillNeedingPrimarySource.length = 14 := by decide
+theorem fourteen_active_forms_outside_gnr3397 :
+    activeFormsOutsideGNR3397.length = 14 := by decide
 
-theorem thirteen_first_schedule_forms_still_need_primary_source :
-    (activeFormsStillNeedingPrimarySource.filter
+theorem thirteen_first_schedule_forms_outside_gnr3397 :
+    (activeFormsOutsideGNR3397.filter
       (fun form => form.schedule == .first)).length = 13 := by decide
 
-theorem one_second_schedule_form_still_needs_primary_source :
-    (activeFormsStillNeedingPrimarySource.filter
+theorem one_second_schedule_form_outside_gnr3397 :
+    (activeFormsOutsideGNR3397.filter
       (fun form => form.schedule == .second)).length = 1 := by decide
 
-def expectedActiveFormsStillNeedingPrimarySource : List ScheduleFormId :=
+def expectedActiveFormsOutsideGNR3397 : List ScheduleFormId :=
   [ { schedule := .first, identifier := "2" }
   , { schedule := .first, identifier := "2(A)" }
   , { schedule := .first, identifier := "2B" }
@@ -254,9 +254,9 @@ def expectedActiveFormsStillNeedingPrimarySource : List ScheduleFormId :=
   , { schedule := .second, identifier := "D" }
   ]
 
-theorem active_form_source_gap_matches_exact_identifiers :
-    activeFormsStillNeedingPrimarySource =
-      expectedActiveFormsStillNeedingPrimarySource := by decide
+theorem active_forms_outside_gnr3397_match_exact_identifiers :
+    activeFormsOutsideGNR3397 =
+      expectedActiveFormsOutsideGNR3397 := by decide
 
 inductive Form16BField
   | division
@@ -331,6 +331,7 @@ status of the Schedule form.
 
 inductive DepartmentPortalFormCurrency
   | supersededByGN3397
+  | supersededByEarlierGazette
   | repealed
   | unresolvedOfficialCopy
   | laterVersionNeedsReconciliation
@@ -348,12 +349,12 @@ structure DepartmentPortalFormRecord where
 def departmentPortalFormAudit : List DepartmentPortalFormRecord :=
   [ DepartmentPortalFormRecord.mk
       { schedule := .first, identifier := "2" }
-      "Notice of motion (to registrar)" .unresolvedOfficialCopy none
-      "Official portal PDF; no later replacement located; currentness requires reconciliation."
+      "Notice of motion (to registrar)" .supersededByEarlierGazette none
+      "Legacy portal PDF; operative form substituted by GN R.3/2016, effective 22 March 2016; use FORM_2_2A_17_CURRENT.md."
   , DepartmentPortalFormRecord.mk
       { schedule := .first, identifier := "2(A)" }
-      "Notice of motion (to registrar and respondent)" .unresolvedOfficialCopy none
-      "Official portal PDF; distinct from Form 2A (Rule 46A); no later replacement located."
+      "Notice of motion (to registrar and respondent)" .supersededByEarlierGazette none
+      "Legacy portal PDF; operative form substituted by GN R.3/2016, effective 22 March 2016; distinct from Form 2A (Rule 46A). Use FORM_2_2A_17_CURRENT.md."
   , DepartmentPortalFormRecord.mk
       { schedule := .first, identifier := "6" }
       "Assignment of bail bond" .repealed none
@@ -388,8 +389,8 @@ def departmentPortalFormAudit : List DepartmentPortalFormRecord :=
       "Use the substituted Gazette form in GN R.3397/2023."
   , DepartmentPortalFormRecord.mk
       { schedule := .first, identifier := "17" }
-      "Notice in terms of Rule 43" .unresolvedOfficialCopy none
-      "Official portal PDF; no later replacement located; currentness requires reconciliation."
+      "Notice in terms of Rule 43" .supersededByEarlierGazette none
+      "Legacy portal PDF; operative form substituted by GN R.1318/2018, effective 10 January 2019; use FORM_2_2A_17_CURRENT.md."
   , DepartmentPortalFormRecord.mk
       { schedule := .first, identifier := "19" }
       "Form of security under Rule 45(5)" .supersededByGN3397 none
@@ -440,9 +441,13 @@ theorem department_portal_audit_marks_form_six_repealed :
       (fun record => record.form.identifier == "6")).all
         (fun record => record.currency == .repealed) = true := by decide
 
-theorem department_portal_audit_has_three_unresolved_active_pdfs :
+theorem department_portal_audit_has_three_earlier_gazette_superseded_pdfs :
     (departmentPortalFormAudit.filter
-      (fun record => record.currency == .unresolvedOfficialCopy)).length = 3 := by decide
+      (fun record => record.currency == .supersededByEarlierGazette)).length = 3 := by decide
+
+theorem department_portal_audit_has_no_unresolved_official_copies :
+    (departmentPortalFormAudit.filter
+      (fun record => record.currency == .unresolvedOfficialCopy)).length = 0 := by decide
 
 theorem department_portal_audit_identifies_current_form_twenty_one_version :
     (departmentPortalFormAudit.filter
@@ -453,11 +458,13 @@ theorem department_portal_audit_identifies_current_form_twenty_one_version :
 /-! ## Additional Schedule transcription coverage
 
 These 14 identifiers have working text transcriptions in
-forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md. Nine are transcribed from Gazette
-amendments; Forms 2, 2(A), and 17 are Department portal copies whose current
-legal currency remains unresolved; Form 25 is transcribed from a dated Juta
-consolidation, and Second Schedule Form D from a SAFLII-hosted reproduction.
-This list records text availability only.
+forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md. Twelve have Gazette-derived text:
+Forms 2 and 2(A) from GN R.3/2016, Form 17 from GN R.1318/2018, and nine
+others from their respective Gazette amendments. Form D is checked against
+the Department-hosted original Rules PDF; Form 25 remains based on a dated
+Juta consolidation pending comparison with GN R.518/2009. The portal copies
+of Forms 2, 2(A) and 17 are legacy versions. This list records text
+availability only.
 -/
 
 def additionalScheduleTranscriptions : List ScheduleFormId :=
