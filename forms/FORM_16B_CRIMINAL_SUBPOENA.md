@@ -67,7 +67,7 @@ You are subpoenaed to appear in person before the Court on the date, at the time
 - [ ] The Court has authorised remote audiovisual testimony. Contact the Registrar before the hearing date to arrange the connection and remain available to testify.
 - [ ] No remote audiovisual authorisation is recorded on this subpoena.
 
-Under section 158 of the Criminal Procedure Act 51 of 1977, you may apply to the Court to testify through closed-circuit television or similar electronic media, including an audiovisual facility, where the statutory interests and grounds apply. Contact the State Advocate below to discuss the available process.
+Under section 158 of the Criminal Procedure Act 51 of 1977, you may apply to the Court to testify through closed-circuit television or similar electronic media, including an audiovisual facility, regardless of whether you are inside or outside the country, if that mode may prevent delay, be convenient, save costs, serve the interests of justice or prevent likely prejudice or harm. Contact the State Advocate below to discuss the available process.
 
 **State Advocate name:** __________________________________
 
@@ -96,8 +96,8 @@ Please produce the following:
 
 - A person attending criminal proceedings as a witness is entitled to prescribed witness fees. Further information is available from the Court Manager.
 - If your address or contact details change before the proceedings are finally disposed of, or before you are told that you are no longer required, inform the investigating officer and provide the updated details.
-- Section 183 of the Criminal Procedure Act requires notification of changes to address or contact details. Failure to comply may constitute an offence.
-- You must attend and remain in attendance until excused by the Court. Failure to do so may result in a warrant for arrest and may expose you to a fine or imprisonment as provided by law.
+- Section 183 of the Criminal Procedure Act requires notification of changes to address or contact details. Failure to comply may constitute an offence punishable by a fine or imprisonment for a period not exceeding three months.
+- You must attend and remain in attendance until excused by the Court. Failure to do so may result in a warrant for arrest and may expose you to a fine or imprisonment for a period not exceeding three months.
 
 **Investigating Officer:** __________________________________
 
