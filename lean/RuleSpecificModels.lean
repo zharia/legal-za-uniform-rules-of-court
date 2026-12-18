@@ -1884,11 +1884,11 @@ def rule49LeaveApplicationDeadlineSpecification : DeadlineSpecification :=
 
 def rule49LeaveExpiryFromOrder (orderDate : GregorianDate) : Option GregorianDate :=
   resolveSouthAfricanDeadlineExpiry rule49LeaveApplicationDeadlineSpecification
-    orderDate 25 .nextCourtDay 15
+    orderDate 40 .nextCourtDay 15
 
 def rule49LeaveExpiryFromReasons (reasonsDate : GregorianDate) : Option GregorianDate :=
   resolveSouthAfricanDeadlineExpiry rule49LeaveApplicationDeadlineSpecification
-    reasonsDate 25 .nextCourtDay 15
+    reasonsDate 40 .nextCourtDay 15
 
 structure Rule49LeaveApplicationDates where
   orderDate : GregorianDate
@@ -2398,11 +2398,11 @@ def rule50RespondentSetDownDeadlineSpecification : DeadlineSpecification :=
 
 def rule50AppellantSetDownExpiry (notingDate : GregorianDate) : Option GregorianDate :=
   resolveSouthAfricanDeadlineExpiry rule50AppellantSetDownDeadlineSpecification
-    notingDate 55 .nextCourtDay 15
+    notingDate 100 .nextCourtDay 15
 
 def rule50RespondentSetDownExpiry (notingDate : GregorianDate) : Option GregorianDate :=
   resolveSouthAfricanDeadlineExpiry rule50RespondentSetDownDeadlineSpecification
-    notingDate 75 .nextCourtDay 15
+    notingDate 100 .nextCourtDay 15
 
 structure Rule50SetDownDateTimeline where
   notingDate : GregorianDate
@@ -2607,7 +2607,7 @@ def rule53RecordDispatchDeadlineSpecification : DeadlineSpecification :=
 
 def rule53RecordDispatchExpiry (noticeReceived : GregorianDate) : Option GregorianDate :=
   resolveSouthAfricanDeadlineExpiry rule53RecordDispatchDeadlineSpecification
-    noticeReceived 25 .nextCourtDay 15
+    noticeReceived 30 .nextCourtDay 15
 
 structure Rule53RecordDispatchDates where
   noticeOfMotionReceived : GregorianDate
