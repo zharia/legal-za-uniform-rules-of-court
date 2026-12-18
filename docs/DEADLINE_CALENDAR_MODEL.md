@@ -106,3 +106,8 @@ The timestamp examples cross Christmas/Boxing Day without converting hour period
 ## Rule 6 seasonal non-counting period
 
 Rule 6(5)(b)(iii)(aa) excludes 21 December through 7 January, inclusive, from the time allowed for a notice of intention to oppose and for delivery of affidavits. The executable date model now supplies this as a rule-specific exclusion set to the deadline resolver, rather than incorrectly adding those dates to the national public-holiday catalogue. It applies to the 10-day opposition notice, 15-day answering affidavit and 10-day replying affidavit periods. The 10-court-day minimum hearing notice period is modelled separately and does not receive the seasonal exclusion. Rule 6(5)(f)'s five-court-day period for the applicant to seek allocation of a hearing date after the applicable affidavit/notice trigger is also represented without the seasonal exclusion. The five-day period is verified in [CI #353](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50365043504). The model passed the full seven-module build and unfinished-proof/axiom guard in [CI #352](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50364809289).
+
+
+## Rule 49(6) appeal set-down date windows
+
+The date model now covers both sides of the amended Rule 49(6) set-down sequence: the appellant's 60-court-day period from delivery of the notice of appeal, followed—only if the appellant has not applied—by the respondent's 10-court-day period after expiry of that first period. This is deliberately distinct from Rule 50(4)(b), which permits the respondent to apply at any time before expiry of the 60-court-day period. The 2026 boundary proofs are awaiting CI verification.
