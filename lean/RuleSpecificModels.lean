@@ -1878,6 +1878,69 @@ def ruleCourtDayDeadlineSpecification (ruleNumber subrule amount : Nat)
     lastDayIncluded := true
     courtMayVary := false }
 
+/-! ## Rule 1B exact-hour and court-day deadlines
+GN R.6975, Rule 1B(2)(c) and 1B(14)(b)(i)–(ii), effective 30 January 2026.
+The 24-hour and 48-hour periods are elapsed-hour periods; the one-day
+resubmission period uses Rule 1's default court-day computation.
+-/
+
+def eJusticeContactUpdateDeadlineSpecification : DeadlineSpecification :=
+  { authority := { number := 1, suffix := "B", subrule := some 2 }
+    requirement := { amount := 24, unit := .hours, startsAfterTrigger := true }
+    triggerDescription := "time the registered user's contact information changes"
+    excludedDays := []
+    excludesPublicHolidays := false
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def eJusticeRejectionNoticeDeadlineSpecification : DeadlineSpecification :=
+  { authority := { number := 1, suffix := "B", subrule := some 14 }
+    requirement := { amount := 48, unit := .hours, startsAfterTrigger := true }
+    triggerDescription := "time the registrar rejects the non-compliant filing"
+    excludedDays := []
+    excludesPublicHolidays := false
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def eJusticeCorrectedResubmissionDeadlineSpecification : DeadlineSpecification :=
+  { authority := { number := 1, suffix := "B", subrule := some 14 }
+    requirement := { amount := 1, unit := .courtDays, startsAfterTrigger := true }
+    triggerDescription := "date the party receives notice of rejection"
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def eJusticeContactUpdateExpiry (changedAt : GregorianDateTime) :
+    Option GregorianDateTime :=
+  resolveSouthAfricanDateTimeDeadline eJusticeContactUpdateDeadlineSpecification changedAt
+
+def eJusticeRejectionNoticeExpiry (rejectedAt : GregorianDateTime) :
+    Option GregorianDateTime :=
+  resolveSouthAfricanDateTimeDeadline eJusticeRejectionNoticeDeadlineSpecification rejectedAt
+
+def eJusticeCorrectedResubmissionExpiry (rejectionNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry eJusticeCorrectedResubmissionDeadlineSpecification
+    rejectionNoticeDate 5 .nextCourtDay 5
+
+theorem ejustice_contact_update_deadline_is_exactly_24_elapsed_hours :
+    eJusticeContactUpdateExpiry
+      { date := { year := 2026, month := 12, day := 24 }, hour := 16, minute := 30 } =
+      some { date := { year := 2026, month := 12, day := 25 }, hour := 16, minute := 30 } := by decide
+
+theorem ejustice_registrar_rejection_notice_deadline_is_exactly_48_elapsed_hours :
+    eJusticeRejectionNoticeExpiry
+      { date := { year := 2026, month := 12, day := 24 }, hour := 16, minute := 30 } =
+      some { date := { year := 2026, month := 12, day := 26 }, hour := 16, minute := 30 } := by decide
+
+theorem ejustice_one_day_resubmission_uses_rule1_court_day :
+    eJusticeCorrectedResubmissionExpiry { year := 2026, month := 12, day := 24 } =
+      some { year := 2026, month := 12, day := 28 } := by native_decide
+
 def rule49LeaveApplicationDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 3 15
     "date of order granting leave to appeal"
