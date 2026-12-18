@@ -104,6 +104,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 |---|---:|
 | 1 | 7067 |
 | 2 | 7073 |
+| 2(A) | 7079 |
 | 2A | 7086 |
 | 2B | 7094 |
 | 2C | 7100 |
