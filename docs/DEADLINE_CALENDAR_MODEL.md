@@ -140,3 +140,8 @@ Additional source-specific deadlines now have executable date models:
 - Rule 38: 10-day production of subpoenaed documents or location of subpoenaed things, and five-day notices of availability/inspection.
 
 All unqualified day periods use the Rule 1 court-day default. The new examples are awaiting CI verification.
+
+
+## Rules 47, 48, 49A and 51
+
+New date-level models cover Rule 47's 10-court-day security-furnishing period; Rule 48's 15/20/15/20/10-court-day taxation-review sequence; Rule 49A's 10-court-day criminal appeal notice; and Rule 51's 10-court-day hearing-notice lead time. The examples are awaiting CI verification.
