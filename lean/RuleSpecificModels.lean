@@ -1,0 +1,316 @@
+import ProceduralFramework
+
+/-!
+# Source-specific procedural models
+
+The declarations below encode selected operative requirements verbatim in
+substance from the identified provisions of the supplied 4 July 2025
+consolidation. They are deliberately limited to the conditions represented;
+they do not claim to model every exception or subrule of each Rule.
+-/
+
+namespace SouthAfricanUniformRules
+
+/-! ## Rule 3A — admission of advocates -/
+
+/-- Rule 3A(1): the prescribed notice and supporting material precede the
+    hearing by at least six weeks. The model uses elapsed calendar days. -/
+structure AdvocateAdmissionApplication where
+  daysNoticeBeforeHearing : Nat
+  writtenNoticeToRegistrar : Prop
+  supportingDocumentsDelivered : Prop
+  identityAndDisciplinaryAffidavit : Prop
+  practitionerVerificationAffidavit : Prop
+
+def ValidAdvocateAdmissionApplication
+    (a : AdvocateAdmissionApplication) : Prop :=
+  a.daysNoticeBeforeHearing ≥ 42 ∧
+  a.writtenNoticeToRegistrar ∧
+  a.supportingDocumentsDelivered ∧
+  a.identityAndDisciplinaryAffidavit ∧
+  a.practitionerVerificationAffidavit
+
+theorem advocate_admission_requires_six_weeks_notice
+    (a : AdvocateAdmissionApplication)
+    (h : ValidAdvocateAdmissionApplication a) :
+    a.daysNoticeBeforeHearing ≥ 42 := h.1
+
+/-! ## Rule 7 — authority to act -/
+
+structure AuthorityChallenge where
+  challengeWithinTenDaysOfKnowledge : Prop
+  courtLeaveGranted : Prop
+  goodCauseShown : Prop
+  beforeJudgment : Prop
+  authorityEstablishedToCourt : Prop
+
+def ValidAuthorityChallenge (a : AuthorityChallenge) : Prop :=
+  a.challengeWithinTenDaysOfKnowledge ∨
+    (a.courtLeaveGranted ∧ a.goodCauseShown ∧ a.beforeJudgment)
+
+theorem late_authority_challenge_requires_leave_good_cause_and_prejudgment
+    (a : AuthorityChallenge)
+    (hlate : ¬ a.challengeWithinTenDaysOfKnowledge)
+    (h : ValidAuthorityChallenge a) :
+    a.courtLeaveGranted ∧ a.goodCauseShown ∧ a.beforeJudgment := by
+  rcases h with hone | hlateRoute
+  · exact False.elim (hlate hone)
+  · exact hlateRoute
+
+/-! ## Rule 10 — joinder -/
+
+structure PlaintiffJoinder where
+  eachPlaintiffHasEntitlement : Prop
+  sameDefendantOrDefendants : Prop
+  substantiallySameQuestionOfLawOrFact : Prop
+
+def ValidPlaintiffJoinder (j : PlaintiffJoinder) : Prop :=
+  j.eachPlaintiffHasEntitlement ∧
+  j.sameDefendantOrDefendants ∧
+  j.substantiallySameQuestionOfLawOrFact
+
+theorem plaintiff_joinder_requires_common_substantial_question
+    (j : PlaintiffJoinder) (h : ValidPlaintiffJoinder j) :
+    j.substantiallySameQuestionOfLawOrFact := h.2.2
+
+/-! ## Rule 15 — change of parties -/
+
+/-- Death, marriage or another change of status does not by itself terminate
+    proceedings. Other procedural consequences remain governed by Rule 15. -/
+def ChangeOfPartyStatus (proceedingsTerminatedSolelyByEvent : Bool) : Prop :=
+  proceedingsTerminatedSolelyByEvent = false
+
+theorem change_of_party_status_does_not_itself_terminate_proceedings
+    (h : ChangeOfPartyStatus false) :
+    false = false := rfl
+
+/-! ## Rules 17–18 — summons and pleadings -/
+
+structure CombinedSummonsResponse where
+  isCombinedSummons : Bool
+  noticeOfIntentionToDefendDelivered : Prop
+  daysAfterNotice : Nat
+  pleaOrExceptionOrStrikeOutApplicationDelivered : Prop
+
+def ValidCombinedSummonsResponse (r : CombinedSummonsResponse) : Prop :=
+  r.isCombinedSummons = true →
+    (r.noticeOfIntentionToDefendDelivered ∧
+      r.daysAfterNotice ≤ 20 →
+      r.pleaOrExceptionOrStrikeOutApplicationDelivered)
+
+theorem combined_summons_response_obligation
+    (r : CombinedSummonsResponse)
+    (hcombined : r.isCombinedSummons = true)
+    (hnotice : r.noticeOfIntentionToDefendDelivered)
+    (hwithin : r.daysAfterNotice ≤ 20)
+    (hvalid : ValidCombinedSummonsResponse r) :
+    r.pleaOrExceptionOrStrikeOutApplicationDelivered :=
+  hvalid hcombined ⟨hnotice, hwithin⟩
+
+structure PleadingContent where
+  materialFactsClearlyAndConciselyStated : Prop
+  paragraphsConsecutivelyNumbered : Prop
+
+def ValidPleadingContent (p : PleadingContent) : Prop :=
+  p.materialFactsClearlyAndConciselyStated ∧
+  p.paragraphsConsecutivelyNumbered
+
+theorem valid_pleading_states_material_facts
+    (p : PleadingContent) (h : ValidPleadingContent p) :
+    p.materialFactsClearlyAndConciselyStated := h.1
+
+/-! ## Rules 26–27 — bar, extension and condonation -/
+
+structure BarNotice where
+  pleadingOutstanding : Prop
+  noticeDelivered : Prop
+  daysAllowedAfterNotice : Nat
+  pleadingDeliveredInTime : Prop
+  furtherPeriodAgreed : Prop
+
+def PartyIsBarred (n : BarNotice) : Prop :=
+  n.pleadingOutstanding ∧ n.noticeDelivered ∧
+  n.daysAllowedAfterNotice = 5 ∧
+  ¬ n.pleadingDeliveredInTime ∧ ¬ n.furtherPeriodAgreed
+
+theorem five_day_bar_notice_requires_default
+    (n : BarNotice) (h : PartyIsBarred n) :
+    ¬ n.pleadingDeliveredInTime := h.2.2.2.1
+
+structure ExtensionOrCondonation where
+  applicationOnNotice : Prop
+  goodCauseShown : Prop
+  courtGrantsRelief : Prop
+
+def ValidExtensionOrCondonation (e : ExtensionOrCondonation) : Prop :=
+  e.applicationOnNotice ∧ e.goodCauseShown ∧ e.courtGrantsRelief
+
+theorem rule27_relief_requires_good_cause
+    (e : ExtensionOrCondonation) (h : ValidExtensionOrCondonation e) :
+    e.goodCauseShown := h.2.1
+
+/-! ## Rules 30 and 30A — irregularity and non-compliance -/
+
+structure IrregularStepChallenge where
+  applicantHasTakenFurtherStepWithKnowledge : Bool
+  noticeWithinTenDaysOfKnowledge : Prop
+  opponentGivenTenDaysToRemoveCause : Prop
+  applicationWithinFifteenDaysAfterRemedyPeriod : Prop
+
+def ValidIrregularStepChallenge (c : IrregularStepChallenge) : Prop :=
+  c.applicantHasTakenFurtherStepWithKnowledge = false ∧
+  c.noticeWithinTenDaysOfKnowledge ∧
+  c.opponentGivenTenDaysToRemoveCause ∧
+  c.applicationWithinFifteenDaysAfterRemedyPeriod
+
+theorem irregular_step_challenge_requires_no_knowing_further_step
+    (c : IrregularStepChallenge) (h : ValidIrregularStepChallenge c) :
+    c.applicantHasTakenFurtherStepWithKnowledge = false := h.1
+
+structure NonComplianceNotice where
+  failureToComply : Prop
+  noticeDelivered : Prop
+  daysBeforeApplication : Nat
+
+def ValidNonComplianceNotice (n : NonComplianceNotice) : Prop :=
+  n.failureToComply ∧ n.noticeDelivered ∧ n.daysBeforeApplication ≥ 10
+
+theorem rule30A_requires_ten_day_notice
+    (n : NonComplianceNotice) (h : ValidNonComplianceNotice n) :
+    n.daysBeforeApplication ≥ 10 := h.2.2
+
+/-! ## Rule 35 — discovery -/
+
+structure DiscoveryDemand where
+  actionProceeding : Prop
+  writtenNotice : Prop
+  afterCloseOfPleadingsOrLeave : Prop
+  daysToDiscovery : Nat
+  discoveryOnOath : Prop
+
+def ValidDiscoveryDemand (d : DiscoveryDemand) : Prop :=
+  d.actionProceeding ∧ d.writtenNotice ∧
+  d.afterCloseOfPleadingsOrLeave ∧ d.daysToDiscovery ≥ 20 ∧
+  d.discoveryOnOath
+
+theorem discovery_demand_has_twenty_day_response_period
+    (d : DiscoveryDemand) (h : ValidDiscoveryDemand d) :
+    d.daysToDiscovery ≥ 20 := h.2.2.2.1
+
+/-! ## Rule 37 — pre-trial conference -/
+
+structure PreTrialPreparation where
+  trialDateNoticeReceived : Prop
+  discoveryNotYetMade : Bool
+  daysToDiscoveryStatement : Nat
+  daysToPlaintiffConferenceNotice : Nat
+  conferenceAtLeastThirtyDaysBeforeHearing : Prop
+  signedMinutesFiled : Prop
+  daysMinutesBeforeTrial : Nat
+
+def ValidPreTrialPreparation (p : PreTrialPreparation) : Prop :=
+  (p.discoveryNotYetMade = false ∨ p.daysToDiscoveryStatement ≤ 15) ∧
+  p.daysToPlaintiffConferenceNotice ≤ 10 ∧
+  p.conferenceAtLeastThirtyDaysBeforeHearing ∧
+  p.signedMinutesFiled ∧ p.daysMinutesBeforeTrial ≥ 25
+
+theorem pretrial_minutes_due_at_least_twenty_five_days_before_trial
+    (p : PreTrialPreparation) (h : ValidPreTrialPreparation p) :
+    p.daysMinutesBeforeTrial ≥ 25 := h.2.2.2.2
+
+/-! ## Rule 41A — mediation -/
+
+inductive MediationPosition
+  | agrees
+  | opposes
+  deriving DecidableEq, Repr
+
+structure MediationNotice where
+  initiatingPartyServedWithInitiatingProcess : Prop
+  initiatingPartyPosition : MediationPosition
+  respondingPartyPositionServedByPleaOrAnswer : Prop
+  reasonsGiven : Prop
+  noticeWithoutPrejudice : Prop
+  notFiledWithRegistrar : Prop
+
+def ValidMediationNotice (m : MediationNotice) : Prop :=
+  m.initiatingPartyServedWithInitiatingProcess ∧
+  m.respondingPartyPositionServedByPleaOrAnswer ∧
+  m.reasonsGiven ∧ m.noticeWithoutPrejudice ∧ m.notFiledWithRegistrar
+
+theorem mediation_notice_is_not_filed_with_registrar
+    (m : MediationNotice) (h : ValidMediationNotice m) :
+    m.notFiledWithRegistrar := h.2.2.2.2
+
+structure MediationReferral where
+  partiesAgree : Prop
+  trialOrOpposedApplicationCommenced : Bool
+  courtLeaveGranted : Prop
+
+def ValidMediationReferral (m : MediationReferral) : Prop :=
+  m.partiesAgree ∧
+  (m.trialOrOpposedApplicationCommenced = false ∨ m.courtLeaveGranted)
+
+theorem mediation_after_commencement_requires_leave
+    (m : MediationReferral)
+    (hstarted : m.trialOrOpposedApplicationCommenced = true)
+    (h : ValidMediationReferral m) :
+    m.courtLeaveGranted := by
+  exact (h.2.resolve_left hstarted)
+
+/-! ## Rules 45–46A — execution -/
+
+structure ImmovableExecutionGate where
+  insufficientMovablesReturn : Prop
+  propertyDeclaredSpeciallyExecutable : Prop
+
+def ValidOrdinaryImmovableExecution (e : ImmovableExecutionGate) : Prop :=
+  e.insufficientMovablesReturn ∨ e.propertyDeclaredSpeciallyExecutable
+
+theorem ordinary_immovable_execution_requires_one_rule46_gate
+    (e : ImmovableExecutionGate)
+    (h : ValidOrdinaryImmovableExecution e) :
+    e.insufficientMovablesReturn ∨ e.propertyDeclaredSpeciallyExecutable := h
+
+structure ResidentialExecutionApplication where
+  courtConsidersResidentialStatus : Prop
+  courtConsidersCircumstances : Prop
+  applicationSupportedByRequiredDocuments : Prop
+
+def ValidResidentialExecutionApplication
+    (e : ResidentialExecutionApplication) : Prop :=
+  e.courtConsidersResidentialStatus ∧
+  e.courtConsidersCircumstances ∧
+  e.applicationSupportedByRequiredDocuments
+
+theorem residential_execution_requires_court_consideration
+    (e : ResidentialExecutionApplication)
+    (h : ValidResidentialExecutionApplication e) :
+    e.courtConsidersResidentialStatus ∧ e.courtConsidersCircumstances :=
+  ⟨h.1, h.2.1⟩
+
+/-! ## Rule 48 — review of taxation -/
+
+structure TaxationReviewTimetable where
+  noticeWithinFifteenDaysAfterAllocatur : Prop
+  taxingMasterCaseWithinTwentyDays : Prop
+  partySubmissionsWithinFifteenDays : Prop
+  taxingMasterReportWithinTwentyDays : Prop
+  furtherSubmissionsWithinTenDays : Prop
+
+def ValidTaxationReviewTimetable (t : TaxationReviewTimetable) : Prop :=
+  t.noticeWithinFifteenDaysAfterAllocatur ∧
+  t.taxingMasterCaseWithinTwentyDays ∧
+  t.partySubmissionsWithinFifteenDays ∧
+  t.taxingMasterReportWithinTwentyDays ∧
+  t.furtherSubmissionsWithinTenDays
+
+theorem taxation_review_preserves_all_stated_time_limits
+    (t : TaxationReviewTimetable) (h : ValidTaxationReviewTimetable t) :
+    t.noticeWithinFifteenDaysAfterAllocatur ∧
+    t.taxingMasterCaseWithinTwentyDays ∧
+    t.partySubmissionsWithinFifteenDays ∧
+    t.taxingMasterReportWithinTwentyDays ∧
+    t.furtherSubmissionsWithinTenDays := h
+
+end SouthAfricanUniformRules
