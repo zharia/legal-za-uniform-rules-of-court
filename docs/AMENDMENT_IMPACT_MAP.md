@@ -126,24 +126,24 @@ This is an **annotation-derived impact index**, not a complete independent audit
 | 110 | GNR 1157 | G. 43856 | 2020-12-01 — GNR 1157, G. 43856 (with effect from 1 December 2020), | Rules: 35, 45A, 65, 67, 67(a), 68, 69, 70 | Extracted from supplied source annotations |
 | 111 | GNR 1603 | G. 45645 | 2022-02-01 — GNR 1603, G. 45645 (with effect from 1 February 2022), | Rules: 17(2), 17(3), 37(6), 38(9), 57, 57(12), 57(16); Forms: 9, 10 | Extracted from supplied source annotations |
 | 112 | GNR 2133 | G. 46475 | 2022-07-08 — GNR 2133, G. 46475 (with effect from 8 July 2022), | Rules: 6(1), 6(3), 6(4), 6(5), 6(12), 37B, 38A, 40, 40(1), 40(2), 40(3), 40(4), 40(6), 40(7), 41A(2), 62(3), 62(5), 62(7), 68, 70 | Extracted from supplied source annotations |
-| 113 | GNR 2413 | G. 46789 | 2022-10-01 — GNR 2413, G. 46789 (with effect from 1 October 2022), | No provision-level annotation located in the supplied consolidated text; inspect the primary Gazette before assigning affected provisions. | Unmapped — Gazette review required |
+| 113 | GNR 2413 | G. 46789 | 2022-10-01 — GNR 2413, G. 46789 (with effect from 1 October 2022), | Rules: 68A | Extracted from supplied source annotations |
 | 114 | GNR 3397 | G. 48571 | 2023-06-19 — GNR 3397, G. 48571 of 12 May 2023 (with effect from 19 June 2023), | Rules: 6(5), 8(1), 8(5), 8(6), 8(7), 8(10), 8(11), 16(2), 17(3), 18(1), 18(4), 18(5), 18(6), 18(9), 18(10), 19(3), 21, 21(2), 21(3), 34(8), 36(4), 36(9), 43(2), 46(1), 46(11), 46A(4), 46A(6), 53(1), 53(3), 53(4), 53(5), 58(5A), 59(1), 59(3), 59(4), 67(c), 68, 69, 70, 71; Forms: 2A, 3, 7, 8, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, A, B, C, E, F, H, I, J | Extracted from supplied source annotations |
 | 115 | GNR 4477 | G. 50272 | 2024-04-12 — GNR 4477, G. 50272 of 8 March 2024 (with effect from 12 April 2024), | Rules: 4(1), 67A, 69, 70; Forms: 16A | Extracted from supplied source annotations |
 | 116 | GNR 5124 | G. 51056 | 2024-09-20 — GNR 5124, G. 51056 of 16 August 2024 (with effect from 20 September 2024), | Rules: 6(1), 6(2), 6(4), 6(9), 6(12), 6(13), 57A, 68, 70 | Extracted from supplied source annotations |
 | 117 | GNR 5560 | G. 51627 | 2024-12-27 — GNR 5560, G. 51627 of 22 November 2024 (with effect from 27 December 2024), | Rules: 4(1), 45(2), 45(3), 45(4), 45(7), 45(8), 45(10), 45(11), 45(12), 45(13), 46(5), 46(7), 46(8); Forms: 21 | Extracted from supplied source annotations |
 | 118 | GNR 6230 | G. 52750 | 2025-07-04 — GNR 6230, G. 52750 of 30 May 2025 (with effect from 4 July 2025). | Rules: 41A(2), 41A(9), 68A(1), 68A(2), 68A(3), 70 | Extracted from supplied source annotations |
-| 119 | GN R.6504 | GG 53149 | 2025-09-19 — Rule 1 class-action definition and Rule 70 taxation procedure. | No provision-level annotation located in the supplied consolidated text; inspect the primary Gazette before assigning affected provisions. | Unmapped — Gazette review required |
-| 120 | GN R.6753 | GG 53572 | 2025-11-28 — Rule 68 sheriff tariff and Rule 70 attorney tariff. | No provision-level annotation located in the supplied consolidated text; inspect the primary Gazette before assigning affected provisions. | Unmapped — Gazette review required |
-| 121 | GN R.6975 | GG 53897 | 2026-01-30 — Rule 1 definitions; Rules 1A/1B and amendments to Rules 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62. | No provision-level annotation located in the supplied consolidated text; inspect the primary Gazette before assigning affected provisions. | Unmapped — Gazette review required |
-| 122 | GN R.7531 | GG 54757 | 2026-07-03 — Substitution of Rule 54 and insertion of First Schedule Form 16B. | No provision-level annotation located in the supplied consolidated text; inspect the primary Gazette before assigning affected provisions. | Unmapped — Gazette review required |
-| 123 | GN R.7532 | GG 54757 | 2026-07-03 — Amendment of Rule 49, including subrule (13). | No provision-level annotation located in the supplied consolidated text; inspect the primary Gazette before assigning affected provisions. | Unmapped — Gazette review required |
+| 119 | GN R.6504 | GG 53149 | 2025-09-19 — Rule 1 class-action definition and Rule 70 taxation procedure. | Rule 1 (class-action definition); Rule 70(1)–(6) taxation procedure | Mapped from later Gazette register |
+| 120 | GN R.6753 | GG 53572 | 2025-11-28 — Rule 68 sheriff tariff and Rule 70 attorney tariff. | Rule 68 sheriff tariff; Rule 70 attorney tariff | Mapped from later Gazette register |
+| 121 | GN R.6975 | GG 53897 | 2026-01-30 — Rule 1 definitions; Rules 1A/1B and amendments to Rules 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62. | Rule 1; Rules 1A, 1B, 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62 | Mapped from later Gazette register |
+| 122 | GN R.7531 | GG 54757 | 2026-07-03 — Substitution of Rule 54 and insertion of First Schedule Form 16B. | Rule 54; First Schedule Form 16B | Mapped from later Gazette register |
+| 123 | GN R.7532 | GG 54757 | 2026-07-03 — Amendment of Rule 49, including subrule (13). | Rule 49(13) | Mapped from later Gazette register |
 
 ## Completion status
 
 - **123** instruments retained in the chronology.
-- **106** base-source instruments have provision references extracted from the supplied text's amendment annotations.
+- **107** base-source instruments have provision references extracted from the supplied text's amendment annotations.
 - **5** post-base instruments are mapped from the later Gazette register.
-- **12** instruments remain without provision-level mapping in the supplied text and require primary-Gazette review.
+- **10** instruments remain without provision-level mapping in the supplied text and require primary-Gazette review.
 - This map is a traceability aid. It does not close the acceptance criterion requiring verified rule-by-rule and form-version impact mapping for all 123 instruments or proof of date-based historical version selection.
 
 ## Primary-source control
