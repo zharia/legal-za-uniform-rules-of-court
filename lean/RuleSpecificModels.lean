@@ -75,6 +75,21 @@ theorem plaintiff_joinder_requires_common_substantial_question
 
 /-! ## Rule 15 — change of parties -/
 
+inductive PartyStatusEvent
+  | death
+  | marriage
+  | otherChangeOfStatus
+  deriving DecidableEq, Repr
+
+/-- Rule 15(1): none of these status events, standing alone, terminates the case. -/
+def StatusEventAloneTerminates (_event : PartyStatusEvent) : Prop := False
+
+theorem rule15_status_event_alone_does_not_terminate
+    (event : PartyStatusEvent) :
+    ¬ StatusEventAloneTerminates event := by
+  simp [StatusEventAloneTerminates]
+
+
 /-! ## Rules 17–18 — summons and pleadings -/
 
 structure CombinedSummonsResponse where
