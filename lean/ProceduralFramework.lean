@@ -667,6 +667,24 @@ def exampleSouthAfricanEasterCalendar2026 :
     { year := 2026, month := 4, day := 3 }
     { year := 2026, month := 4, day := 7 }).getD []
 
+def termBoundaryCourtDate (boundary : TermBoundary)
+    (prescribedDate : GregorianDate)
+    (calendar : List DatedCourtCalendarDay) : Option GregorianDate :=
+  match gregorianOrdinal prescribedDate with
+  | none => none
+  | some prescribedOrdinal =>
+    let eligible := calendar.filter (fun entry =>
+      isCourtDayBool entry.classification &&
+      match gregorianOrdinal entry.date with
+      | none => false
+      | some ordinal =>
+        match boundary with
+        | .commencement => decide (prescribedOrdinal ≤ ordinal)
+        | .conclusion => decide (ordinal ≤ prescribedOrdinal))
+    match boundary with
+    | .commencement => (eligible.head?).map (fun entry => entry.date)
+    | .conclusion => (eligible.reverse.head?).map (fun entry => entry.date)
+
 theorem south_african_calendar_moves_good_friday_term_commencement_to_tuesday :
     termBoundaryCourtDate .commencement
       { year := 2026, month := 4, day := 3 }
@@ -686,24 +704,6 @@ theorem south_african_calendar_counts_good_friday_and_family_day_as_holidays :
         , { weekday := .monday, isPublicHoliday := true }
         , { weekday := .tuesday, isPublicHoliday := false } ] := by
   decide
-
-def termBoundaryCourtDate (boundary : TermBoundary)
-    (prescribedDate : GregorianDate)
-    (calendar : List DatedCourtCalendarDay) : Option GregorianDate :=
-  match gregorianOrdinal prescribedDate with
-  | none => none
-  | some prescribedOrdinal =>
-    let eligible := calendar.filter (fun entry =>
-      isCourtDayBool entry.classification &&
-      match gregorianOrdinal entry.date with
-      | none => false
-      | some ordinal =>
-        match boundary with
-        | .commencement => decide (prescribedOrdinal ≤ ordinal)
-        | .conclusion => decide (ordinal ≤ prescribedOrdinal))
-    match boundary with
-    | .commencement => (eligible.head?).map (fun entry => entry.date)
-    | .conclusion => (eligible.reverse.head?).map (fun entry => entry.date)
 
 def exampleRule2CommencementCalendar : List DatedCourtCalendarDay :=
   [ { date := { year := 2024, month := 3, day := 1 }
