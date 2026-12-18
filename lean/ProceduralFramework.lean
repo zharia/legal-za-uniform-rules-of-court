@@ -115,6 +115,12 @@ def catalogueOnlyRules : List RuleId :=
 theorem no_rules_are_catalogue_only :
     catalogueOnlyRules.length = 0 := by decide
 
+def repealedRules : List RuleId :=
+  allRuleIds.filter (fun r => ruleStatus r == .repealed)
+
+theorem exactly_one_rule_is_repealed :
+    repealedRules = [.r9] := by decide
+
 /-! ## Normative modality and procedural semantics -/
 
 /-- Modal force is not collapsed: a power to act is not a duty to act. -/
