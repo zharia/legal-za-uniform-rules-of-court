@@ -237,8 +237,7 @@ Form 16B now has a 39-field Lean schema and Markdown working transcription;
 
 ### B. Schedules and source traceability
 
-- [x] Transcribe the 15 First Schedule and 8 Second Schedule forms in GN R.3397/2023 (working text in forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md); independent proofreading and field-level modelling remain open. - [x] Transcribe eight additional First Schedule forms (working text in forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md). Six active form bodies remain unsourced: Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D. Forms 2, 2(A) and 17 are portal transcriptions whose legal currency remains unresolved. Form 16B is separately modelled from GN R.7531/2026.
-- [ ] Transcribe and model the eight Second Schedule forms in GN R.3397/2023; locate the active Form D body and retain Form G's express repealed status.
+- [x] Transcribe the 15 First Schedule and 8 Second Schedule forms in GN R.3397/2023 (working text in forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md); independent proofreading and field-level modelling remain open. - [x] Transcribe all 14 active forms outside GN R.3397/2023 (working text in forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md), including the five remaining First Schedule forms and Second Schedule Form D. Forms 2, 2(A) and 17 are portal transcriptions with unresolved legal currency; Form 25 uses a secondary consolidation source pending Gazette verification; Form D uses a SAFLII reproduction pending authoritative confirmation. The eight Second Schedule forms substituted by GN R.3397/2023 are transcribed in the 23-form source document. Form 16B is separately modelled from GN R.7531/2026. Form G remains expressly repealed.
 - [x] Catalogue all Schedule form/instrument identifiers, titles and express
   repeal status; distinguish First Schedule Form 2(A) from Form 2A.
 - [ ] Extend source-location metadata from rule headings to every Lean
