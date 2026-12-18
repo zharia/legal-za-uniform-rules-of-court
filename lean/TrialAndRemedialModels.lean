@@ -127,19 +127,141 @@ structure RefereeReferral where
   civilProceedings : Prop
   partiesConsent : Prop
   consentWrittenAndSigned : Prop
+  refereeFullNameWorkAddressAndExpertiseRecorded : Prop
   refereeIdentityAndExpertiseRecorded : Prop
+  hourlyOrDailyRatesAndOtherRemunerationTermsRecorded : Prop
   remunerationRecorded : Prop
+  remunerationAgreedBeforeAppointment : Prop
+  courtAskedToDetermineRemunerationIfNoAgreement : Prop
+  issuesSuccinctlyIdentified : Prop
   issuesIdentified : Prop
+  documentsAndOtherMaterialIdentified : Prop
   materialIdentified : Prop
   powersSpecified : Prop
   courtConfirmsPowers : Prop
+  reportTimeFrameAppropriate : Prop
+  reportTimeFrameSpecified : Prop
+  originalWrittenConsentProvidedToCourt : Prop
+  writtenReasonsForReferralProvided : Prop
+  submissionsOnRefereeSuitabilityProvided : Prop
+  refereeWrittenConsentProvided : Prop
   refereeAvailabilityAndExpertiseConfirmed : Prop
 
 def ValidRefereeReferral (r : RefereeReferral) : Prop :=
   r.civilProceedings ∧ r.partiesConsent ∧ r.consentWrittenAndSigned ∧
-  r.refereeIdentityAndExpertiseRecorded ∧ r.remunerationRecorded ∧
-  r.issuesIdentified ∧ r.materialIdentified ∧ r.powersSpecified ∧
-  r.courtConfirmsPowers ∧ r.refereeAvailabilityAndExpertiseConfirmed
+  r.refereeFullNameWorkAddressAndExpertiseRecorded ∧
+  r.refereeIdentityAndExpertiseRecorded ∧
+  r.hourlyOrDailyRatesAndOtherRemunerationTermsRecorded ∧
+  r.remunerationRecorded ∧
+  (r.remunerationAgreedBeforeAppointment →
+    r.hourlyOrDailyRatesAndOtherRemunerationTermsRecorded) ∧
+  r.issuesSuccinctlyIdentified ∧ r.issuesIdentified ∧
+  r.documentsAndOtherMaterialIdentified ∧ r.materialIdentified ∧
+  r.powersSpecified ∧ r.courtConfirmsPowers ∧
+  (r.reportTimeFrameAppropriate → r.reportTimeFrameSpecified) ∧
+  r.originalWrittenConsentProvidedToCourt ∧
+  r.writtenReasonsForReferralProvided ∧
+  r.submissionsOnRefereeSuitabilityProvided ∧
+  r.refereeWrittenConsentProvided ∧
+  r.refereeAvailabilityAndExpertiseConfirmed
+
+def CourtMayDetermineRefereeRemuneration
+    (r : RefereeReferral) : Prop :=
+  ¬ r.remunerationAgreedBeforeAppointment ∧
+    r.courtAskedToDetermineRemunerationIfNoAgreement
+
+
+structure ThingProductionSubpoena where
+  thingSpecifiedInSubpoena : Prop
+  privilegeClaimed : Prop
+  daysToNotifyRegistrarOfWhereabouts : Nat
+  whereaboutsNotifiedToRegistrar : Prop
+  thingMadeAvailableForInspection : Prop
+  registrarSetsProtectiveInspectionConditions : Prop
+  daysAfterRegistrarNotificationToInformParties : Nat
+  allPartiesInformedWhereAndWhen : Prop
+  inspectionCopyingOrPhotographyPermittedUnderConditions : Prop
+  thingReturnedAfterInspection : Prop
+
+def ValidThingProductionSubpoena (p : ThingProductionSubpoena) : Prop :=
+  p.thingSpecifiedInSubpoena ∧
+  (¬ p.privilegeClaimed →
+    (p.daysToNotifyRegistrarOfWhereabouts ≤ 10 ∧
+      p.whereaboutsNotifiedToRegistrar ∧
+      p.thingMadeAvailableForInspection ∧
+      p.registrarSetsProtectiveInspectionConditions ∧
+      p.daysAfterRegistrarNotificationToInformParties ≤ 5 ∧
+      p.allPartiesInformedWhereAndWhen ∧
+      p.inspectionCopyingOrPhotographyPermittedUnderConditions ∧
+      p.thingReturnedAfterInspection))
+
+structure CommissionEvidenceOrder where
+  applicationOnNotice : Prop
+  courtConsidersConvenientOrNecessaryForJustice : Prop
+  orderForEvidenceBeforeOrDuringTrial : Prop
+  depositionMayBeUsedOnCourtTerms : Prop
+  courtLimitsEvidenceUntilCloseOfPleadingsDiscoveryOrParticulars : Prop
+
+def ValidCommissionEvidenceOrder (o : CommissionEvidenceOrder) : Prop :=
+  o.applicationOnNotice ∧ o.courtConsidersConvenientOrNecessaryForJustice ∧
+  (o.orderForEvidenceBeforeOrDuringTrial →
+    o.depositionMayBeUsedOnCourtTerms)
+
+structure CommissionWitnessSubpoena where
+  commissionerAppointedByCourt : Prop
+  witnessSubpoenaedToAppearBeforeCommissioner : Prop
+  subpoenaAsIfAtTrial : Prop
+
+def ValidCommissionWitnessSubpoena (s : CommissionWitnessSubpoena) : Prop :=
+  s.witnessSubpoenaedToAppearBeforeCommissioner →
+    (s.commissionerAppointedByCourt ∧ s.subpoenaAsIfAtTrial)
+
+structure CommissionerOralEvidenceProcedure where
+  courtOrdersInterrogatoriesAndCrossInterrogatories : Prop
+  evidenceByInterrogatories : Prop
+  otherwiseOralEvidence : Prop
+  partiesOrRepresentativesPresent : Prop
+  crossExaminationPermitted : Prop
+  reExaminationPermitted : Prop
+
+def ValidCommissionerOralEvidenceProcedure
+    (p : CommissionerOralEvidenceProcedure) : Prop :=
+  (p.courtOrdersInterrogatoriesAndCrossInterrogatories →
+    p.evidenceByInterrogatories) ∧
+  (¬ p.courtOrdersInterrogatoriesAndCrossInterrogatories →
+    (p.otherwiseOralEvidence ∧ p.partiesOrRepresentativesPresent ∧
+      p.crossExaminationPermitted ∧ p.reExaminationPermitted))
+
+structure CommissionerAdmissibilityObjection where
+  objectionToAdmissibilityRaised : Prop
+  commissionerNotesObjection : Prop
+  trialCourtDeterminesObjection : Prop
+
+def ValidCommissionerAdmissibilityObjection
+    (o : CommissionerAdmissibilityObjection) : Prop :=
+  o.objectionToAdmissibilityRaised →
+    (o.commissionerNotesObjection ∧ o.trialCourtDeterminesObjection)
+
+structure CommissionEvidenceRecord where
+  evidenceRecordedAsIfBeforeCourt : Prop
+  transcriptCertifiedByTranscriberAndCommissioner : Prop
+  narrativeRecordPermitted : Prop
+  recordReturnedToRegistrar : Prop
+  commissionerCertificateAuthenticatesRecord : Prop
+  recordFormsPartOfCaseRecord : Prop
+
+def ValidCommissionEvidenceRecord (r : CommissionEvidenceRecord) : Prop :=
+  r.evidenceRecordedAsIfBeforeCourt ∧
+  (r.recordReturnedToRegistrar →
+    (r.commissionerCertificateAuthenticatesRecord ∧
+      r.recordFormsPartOfCaseRecord))
+
+structure AudiovisualLinkDefinition where
+  audioAndVisualCommunicationEnabled : Prop
+  communicationOccursInRealTime : Prop
+
+def ValidAudiovisualLinkDefinition (d : AudiovisualLinkDefinition) : Prop :=
+  d.audioAndVisualCommunicationEnabled ∧ d.communicationOccursInRealTime
 
 /-! ## Rule 42 — variation and rescission -/
 
