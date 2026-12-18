@@ -125,6 +125,8 @@ jobs:
           grep -F 'id="menu-search-empty"' index.html
           grep -F 'id="situation-select"' index.html
 
+      - name: Verify legal source and coverage consistency
+        run: python scripts/check-legal-coverage.py
       - name: Install Playwright browser test dependency
         run: |
           npm install --no-save --package-lock=false playwright
