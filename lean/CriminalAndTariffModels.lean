@@ -330,12 +330,15 @@ structure TaxingMasterDecision where
   copyingReasonablyRequired : Prop
   vatChargeableOnItem : Prop
   vatAdded : Prop
+  tariffDepartureMade : Prop
+  exceptionalCaseMakesStrictTariffInequitable : Prop
 
 def ValidTaxingMasterDecision (d : TaxingMasterDecision) : Prop :=
   (d.workNecessaryOrProperForJustice →
     ¬ d.costsIncreasedByOverCautionNegligenceOrMistake) ∧
   (d.unnecessaryDuplicationInBrief → ¬ d.copyingReasonablyRequired) ∧
-  (d.vatChargeableOnItem → d.vatAdded)
+  (d.vatChargeableOnItem → d.vatAdded) ∧
+  (d.tariffDepartureMade → d.exceptionalCaseMakesStrictTariffInequitable)
 
 def Rule70EffectivePageWordCount (words figures : Nat) : Nat :=
   words + figures / 4
