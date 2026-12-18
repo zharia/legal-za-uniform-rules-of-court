@@ -158,3 +158,14 @@ The calendar engine was extended with calendar-month/year arithmetic and explici
 
 The full seven-module Lean build and unfinished-proof/axiom guard passed after adding executable checks for the 4 November 2026 proclaimed local-government-election public holiday: [GitHub Actions #50395318946](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50395318946). The test proves that the date is in the versioned declaration catalogue and is not classified as a court day. This closes a regression-test gap; it does not make the catalogue an exhaustive history of every special or geographically limited holiday declaration.
 
+
+
+## Historical tariff amendments — primary-source checks added 19 December 2026
+
+The 123-instrument impact map has been upgraded with three full Gazette-reproduction checks:
+
+- **GN R.1577, GG 6594 (20 July 1979), p. 3:** Rule 68 item 3(a) replaced “0.15” with “0,25”. [Gazette reproduction](https://media.lawlibrary.org.za/media/legislation/274070/source_file/ff3f874a8426cd1a/rules-regulating-the-conduct-of-the-proceedings-of-the-several-provincial-and-local-divisions-of-the-high-court-of-south-africa-amendment.pdf).
+- **GN R.1996, GG 9413 (7 September 1984), p. 15:** inserted Rule 70(10), increasing costs taxed and allowed under the tariff (excluding Section I) by 10%. [Gazette reproduction](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf).
+- **GN R.210, GG 11694 (10 February 1989), effective 10 March 1989:** replaced Rule 70(10) with a 70% increase for acts performed after commencement, excluding tariff Section I. Its preamble also lists the earlier Rules amendments. [Gazette reproduction](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf).
+
+The other seven older tariff impacts (GN R.639/1975, R.1546/1978, R.2527/1980, R.500/1982, R.1077/1983, R.2094/1985 and R.810/1986) remain attributed to AfricanLII's consolidated amendment annotations pending direct Gazette text checks. The 1989 GN R.210 preamble independently confirms these notices in the historical amendment chain, but does not by itself establish their exact provision-level effect. The map does not claim a complete subrule/form-version mapping.
