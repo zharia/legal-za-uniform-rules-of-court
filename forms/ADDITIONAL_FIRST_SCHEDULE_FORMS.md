@@ -3,6 +3,8 @@
 **Research cut-off:** 18 December 2026  
 **Purpose:** Source-linked working transcriptions of First Schedule forms not contained in the 23-form GN R.3397/2023 set. These are transcriptions, not facsimiles or certification of current legal status.
 
+**Version note (18 December 2026):** The Forms 2, 2(A) and 17 transcribed below reproduce legacy Department-portal PDFs and are retained for comparison only. The operative Gazette-derived working texts are in [FORM_2_2A_17_CURRENT.md](FORM_2_2A_17_CURRENT.md): Forms 2 and 2(A) from GN R.3/2016 (effective 22 March 2016), and Form 17 from GN R.1318/2018 (effective 10 January 2019). Do not use the portal copies as current templates. Form D is cross-checked against the Department-hosted original Rules PDF; its source history is recorded in [FORM_SOURCE_AUDIT.md](FORM_SOURCE_AUDIT.md).
+
 ## Form 2 — Notice of motion (to registrar)
 
 **Source:** Department of Justice, High Court Uniform Rules forms portal, HCUR_Form 02.pdf. The portal currently links this PDF from its High Court Uniform Rules forms index. The source PDF carries the legacy “Supreme Court” heading and the Department's portal does not provide a Gazette commencement statement for this PDF. Its currentness is therefore not certified here.
