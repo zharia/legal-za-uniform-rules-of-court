@@ -627,17 +627,17 @@ def southAfricanStatutoryPublicHolidays (year : Nat) : List GregorianDate :=
         let familyDay := (addGregorianDays easter 1).getD easter
         fixed ++ observed ++ [goodFriday, familyDay]
 
-/-- Nationwide one-off public holidays verified from presidential
-    proclamations under section 2A of the Public Holidays Act. This list is
-    deliberately explicit and versioned; future proclamations must be added. -/
-structure SouthAfricanPublicHolidayProclamation where
+/-- Nationwide one-off public holidays verified from official Gazette instruments
+    made under section 2A of the Public Holidays Act. This list is explicit and
+    versioned; later declarations must be added. -/
+structure SouthAfricanPublicHolidayDeclaration where
   date : GregorianDate
   proclamation : String
   gazette : String
   publicationDate : GregorianDate
   deriving DecidableEq, Repr
 
-def southAfricanPublicHolidayProclamations1999To2026 :
+def southAfricanPublicHolidayDeclarations1999To2026 :
     List SouthAfricanPublicHolidayProclamation :=
   [ { date := { year := 1999, month := 12, day := 31 }
       proclamation := "Proclamation 54 of 1999"
@@ -717,7 +717,7 @@ def southAfricanDeclaredPublicHolidays (year : Nat) : List GregorianDate :=
       SouthAfricanPublicHolidayProclamation.date
   dates ++ observedMondayAfterPublicHolidays dates
 
-theorem south_african_public_holiday_proclamation_catalogue_has_sixteen_dates :
+theorem south_african_public_holiday_declaration_catalogue_has_sixteen_dates :
     southAfricanPublicHolidayProclamations1999To2026.length = 16 := by decide
 
 /-- Additional one-off dates must be supplied from the relevant proclamation;
