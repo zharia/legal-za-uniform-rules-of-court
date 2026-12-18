@@ -542,33 +542,6 @@ def addGregorianHours (value : GregorianDateTime) (hours : Nat) :
     Option GregorianDateTime :=
   addGregorianMinutes value (hours * 60)
 
-inductive MonthEndPolicy
-  | clampToLastDay
-  | rejectIfShorter
-  deriving DecidableEq, Repr
-
-/-- Add calendar months, explicitly choosing how to handle a target month
-    shorter than the source day-of-month. -/
-def addGregorianMonths (date : GregorianDate) (months : Nat)
-    (policy : MonthEndPolicy) : Option GregorianDate :=
-  if validGregorianDate date then
-    let monthIndex := date.year * 12 + (date.month - 1) + months
-    let targetYear := monthIndex / 12
-    let targetMonth := monthIndex % 12 + 1
-    let targetMonthLength := gregorianDaysInMonth targetYear targetMonth
-    if date.day ≤ targetMonthLength then
-      some { year := targetYear, month := targetMonth, day := date.day }
-    else
-      match policy with
-      | .clampToLastDay =>
-          some { year := targetYear, month := targetMonth, day := targetMonthLength }
-      | .rejectIfShorter => none
-  else none
-
-def addGregorianYears (date : GregorianDate) (years : Nat)
-    (policy : MonthEndPolicy) : Option GregorianDate :=
-  addGregorianMonths date (years * 12) policy
-
 /-- Exact-duration resolver for rules expressed in hours or minutes. -/
 def resolveSouthAfricanDateTimeDeadline (spec : DeadlineSpecification)
     (trigger : GregorianDateTime) : Option GregorianDateTime :=
@@ -761,19 +734,19 @@ theorem invalid_hour_is_rejected :
 
 theorem add_month_clamps_january_31_to_february_end :
     addGregorianMonths { year := 2026, month := 1, day := 31 } 1
-      .clampToLastDay = some { year := 2026, month := 2, day := 28 } := by decide
+      .clampToMonthEnd = some { year := 2026, month := 2, day := 28 } := by decide
 
 theorem add_month_can_reject_shorter_target_month :
     addGregorianMonths { year := 2026, month := 1, day := 31 } 1
-      .rejectIfShorter = none := by decide
+      .requireSameDayNumber = none := by decide
 
 theorem add_month_respects_leap_february :
     addGregorianMonths { year := 2028, month := 1, day := 31 } 1
-      .clampToLastDay = some { year := 2028, month := 2, day := 29 } := by decide
+      .clampToMonthEnd = some { year := 2028, month := 2, day := 29 } := by decide
 
 theorem add_year_clamps_leap_day :
     addGregorianYears { year := 2024, month := 2, day := 29 } 1
-      .clampToLastDay = some { year := 2025, month := 2, day := 28 } := by decide
+      .clampToMonthEnd = some { year := 2025, month := 2, day := 28 } := by decide
 
 theorem exact_two_hour_deadline_crosses_midnight :
     resolveSouthAfricanDateTimeDeadline
@@ -786,7 +759,7 @@ theorem calendar_month_deadline_uses_explicit_clamp_policy :
     resolveSouthAfricanCalendarPeriod
       { exampleRule19Deadline with
         requirement := { amount := 1, unit := .months, startsAfterTrigger := true } }
-      { year := 2026, month := 1, day := 31 } .clampToLastDay =
+      { year := 2026, month := 1, day := 31 } .clampToMonthEnd =
       some { year := 2026, month := 2, day := 28 } := by decide
 
 theorem gregorian_easter_sunday_2026_is_5_april :
