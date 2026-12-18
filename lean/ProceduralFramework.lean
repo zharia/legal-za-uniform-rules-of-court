@@ -597,16 +597,20 @@ def southAfricanCalendarDay (date : GregorianDate)
     { weekday := weekday
       isPublicHoliday := isSouthAfricanPublicHoliday date additionalDeclaredHolidays }
 
+theorem weekday_of_2026_new_years_day_is_thursday :
+    weekdayOfGregorianDate { year := 2026, month := 1, day := 1 } =
+      some .thursday := by decide
+
 theorem gregorian_easter_sunday_2026_is_5_april :
     gregorianEasterSunday 2026 =
       some { year := 2026, month := 4, day := 5 } := by decide
 
 theorem south_african_good_friday_2026_is_public_holiday :
-    isSouthAfricanPublicHoliday { year := 2026, month := 4, day := 3 } := by
+    isSouthAfricanPublicHoliday { year := 2026, month := 4, day := 3 } = true := by
   decide
 
 theorem south_african_family_day_2026_is_public_holiday :
-    isSouthAfricanPublicHoliday { year := 2026, month := 4, day := 6 } := by
+    isSouthAfricanPublicHoliday { year := 2026, month := 4, day := 6 } = true := by
   decide
 
 theorem south_african_womens_day_2026_observed_on_monday :
