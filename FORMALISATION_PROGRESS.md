@@ -36,6 +36,9 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Remaining work and acceptance criteria
 
+- [x] Prepared `docs/INDEPENDENT_LEGAL_REVIEW_PACK.md` for a suitably qualified independent South African High Court procedural-law reviewer. It defines scope, source cut-off, review method, findings schema and sign-off requirements. No reviewer has been engaged; this acceptance criterion remains externally blocked.
+- [x] Prepared `docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md` with the manual visual, keyboard, screen-reader, contrast, zoom, cross-browser and link-review matrix. The actual human inspection and sign-off remain outstanding.
+
 - [x] Corrected a historical Rule 70 tariff-model defect discovered during primary Gazette verification: GN R.1996/1984 inserted a 10% uplift from 7 September 1984, and GN R.210/1989 replaced it with 70% from 10 March 1989. The former model incorrectly treated the entire pre-February-1989 period as 0%. `lean/CriminalAndTariffModels.lean` now separates pre-September-1984 (0%), September-1984–March-1989 (10%), March-1989–October-1991 (70%), November-1991–June-1993 (100%) and post-July-1993 (0%) regimes.
 
 - [x] Image-reviewed the complete English GN R.3397/2023 Gazette viewer-page sequence (PDF pages 21–44) for the 23 substituted forms; checked titles, sequence and major structure against the transcription. This was not line-by-line field proofing; body-level transcription audit remains open.
