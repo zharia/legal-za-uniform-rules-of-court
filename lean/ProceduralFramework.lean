@@ -535,8 +535,7 @@ def previousGregorianDate (date : GregorianDate) : Option GregorianDate :=
   else if date.day > 1 then some { date with day := date.day - 1 }
   else if date.month > 1 then
     let previousMonth := date.month - 1
-    some { year := date.year, month := previousMonth,
-      day := gregorianDaysInMonth date.year previousMonth }
+    some { year := date.year, month := previousMonth, day := gregorianDaysInMonth date.year previousMonth }
   else if date.year > 1 then
     some { year := date.year - 1, month := 12, day := 31 }
   else none
@@ -546,48 +545,6 @@ def subtractGregorianDays (date : GregorianDate) (days : Nat) :
     Option GregorianDate :=
   (List.range days).foldl
     (fun current _ => current.bind previousGregorianDate) (some date)
-
-/-- Count eligible court/calendar days backwards from a hearing date. The
-    hearing date is excluded when the specification starts after its trigger;
-    the candidate start date is included only when lastDayIncluded is true. -/
-def countSouthAfricanDeadlineDaysBackward (spec : DeadlineSpecification)
-    (candidateDate hearingDate : GregorianDate)
-    (additionalExcludedDates : List GregorianDate := []) : Option Nat := do
-  if ![TimeUnit.calendarDays, .courtDays, .clearCalendarDays, .clearCourtDays].contains
-      spec.requirement.unit then
-    none
-  else
-    let entries ← southAfricanDatedCalendar candidateDate hearingDate additionalExcludedDates
-    let beforeTrigger :=
-      if spec.requirement.startsAfterTrigger || spec.firstDayExcluded then
-        entries.take (entries.length - 1)
-      else entries
-    let bounded :=
-      if spec.lastDayIncluded then beforeTrigger
-      else beforeTrigger.drop 1
-    let eligible := bounded.filter (fun entry =>
-      !additionalExcludedDates.contains entry.date &&
-        isEligibleDeadlineDay spec entry.classification)
-    some eligible.length
-
-/-- Resolve the latest permissible start/delivery date that leaves the
-    specified number of eligible days before the hearing/trigger date. -/
-def resolveSouthAfricanDeadlineStart (spec : DeadlineSpecification)
-    (hearingDate : GregorianDate) (searchFuel : Nat)
-    (additionalExcludedDates : List GregorianDate := []) :
-    Option GregorianDate :=
-  match spec.requirement.unit with
-  | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
-      let startOffset := (List.range (searchFuel + 1)).find? (fun offset =>
-        match subtractGregorianDays hearingDate offset with
-        | none => false
-        | some candidate =>
-            match countSouthAfricanDeadlineDaysBackward spec candidate hearingDate
-                additionalExcludedDates with
-            | none => false
-            | some counted => spec.requirement.amount ≤ counted)
-      startOffset.bind (subtractGregorianDays hearingDate)
-  | .hours | .minutes | .months | .years | .courtFixedPeriod => none
 
 /-- Local civil date/time used for exact hour/minute periods. No UTC
     conversion is implied; callers must supply the court's local time. -/
@@ -1337,6 +1294,48 @@ def countSouthAfricanDeadlineDays (spec : DeadlineSpecification)
       !additionalExcludedDates.contains entry.date &&
         isEligibleDeadlineDay spec entry.classification)
     some eligible.length
+
+/-- Count eligible court/calendar days backwards from a hearing date. The
+    hearing date is excluded when the specification starts after its trigger;
+    the candidate start date is included only when lastDayIncluded is true. -/
+def countSouthAfricanDeadlineDaysBackward (spec : DeadlineSpecification)
+    (candidateDate hearingDate : GregorianDate)
+    (additionalExcludedDates : List GregorianDate := []) : Option Nat := do
+  if ![TimeUnit.calendarDays, .courtDays, .clearCalendarDays, .clearCourtDays].contains
+      spec.requirement.unit then
+    none
+  else
+    let entries ← southAfricanDatedCalendar candidateDate hearingDate additionalExcludedDates
+    let beforeTrigger :=
+      if spec.requirement.startsAfterTrigger || spec.firstDayExcluded then
+        entries.take (entries.length - 1)
+      else entries
+    let bounded :=
+      if spec.lastDayIncluded then beforeTrigger
+      else beforeTrigger.drop 1
+    let eligible := bounded.filter (fun entry =>
+      !additionalExcludedDates.contains entry.date &&
+        isEligibleDeadlineDay spec entry.classification)
+    some eligible.length
+
+/-- Resolve the latest permissible start/delivery date that leaves the
+    specified number of eligible days before the hearing/trigger date. -/
+def resolveSouthAfricanDeadlineStart (spec : DeadlineSpecification)
+    (hearingDate : GregorianDate) (searchFuel : Nat)
+    (additionalExcludedDates : List GregorianDate := []) :
+    Option GregorianDate :=
+  match spec.requirement.unit with
+  | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
+      let startOffset := (List.range (searchFuel + 1)).find? (fun offset =>
+        match subtractGregorianDays hearingDate offset with
+        | none => false
+        | some candidate =>
+            match countSouthAfricanDeadlineDaysBackward spec candidate hearingDate
+                additionalExcludedDates with
+            | none => false
+            | some counted => spec.requirement.amount ≤ counted)
+      startOffset.bind (subtractGregorianDays hearingDate)
+  | .hours | .minutes | .months | .years | .courtFixedPeriod => none
 
 inductive DeadlineExpiryAdjustment
   | none
