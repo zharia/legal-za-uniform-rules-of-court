@@ -143,3 +143,8 @@ Local-division calendars and term calendars beyond 2036 remain separate calendar
 
 
 The calendar engine was extended with calendar-month/year arithmetic and explicit month-end handling. Rule 36(8)(a)'s two-month examination report period and Rule 37B's 24-month set-down period plus subsequent 30-court-day registrar notice are now date-resolved. The first build found missing explicit month-end policy arguments; the correction is committed and awaits CI verification.
+
+## Latest executable verification — 18 December 2026
+
+The full seven-module Lean build and unfinished-proof/axiom guard passed after adding executable checks for the 4 November 2026 proclaimed local-government-election public holiday: [GitHub Actions #50395318946](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50395318946). The test proves that the date is in the versioned declaration catalogue and is not classified as a court day. This closes a regression-test gap; it does not make the catalogue an exhaustive history of every special or geographically limited holiday declaration.
+
