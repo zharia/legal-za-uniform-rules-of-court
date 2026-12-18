@@ -1,3 +1,5 @@
+**[Open the professional project website](https://zharia.github.io/legal-za-uniform-rules-of-court/)** — searchable rule directory, Schedules, amendment overview, formalisation and source references.
+
 # South African Uniform Rules of Court — formalisation
 
 A source-grounded, machine-checkable model of the South African High Court Uniform Rules of Court, implemented in Lean 4.
