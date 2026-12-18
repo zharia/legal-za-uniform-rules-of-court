@@ -35,12 +35,14 @@ The adjustment is not silently applied to every rule. The caller must select it 
 - A two-court-day Rule 19-style period triggered on 2 April 2026 reaches 8 April 2026: Good Friday, the weekend and Family Day are excluded.
 - A one-calendar-day period triggered on 25 December 2026 has a base expiry on Saturday 26 December; explicit next-court-day adjustment moves it to Monday 28 December. The Saturday Day of Goodwill is not automatically observed on Monday.
 - A one-calendar-day period triggered on 25 December 2027 reaches Sunday 26 December; the statutory Sunday rule observes Day of Goodwill on Monday 27 December, so the next court day is Tuesday 28 December.
-- Non-day units (hours, minutes, months, years and court-fixed periods) deliberately return `none`; they are not approximated as day counts.
+- Exact hour/minute periods use `GregorianDateTime` and cross midnight, month and year boundaries; no UTC conversion is implied.
+- Month/year periods use `addGregorianMonths`/`addGregorianYears` with an explicit `MonthEndPolicy` (`clampToLastDay` or `rejectIfShorter`); no month-end convention is silently selected.
+- Court-fixed periods deliberately return `none` until a rule-specific court calendar/policy is supplied.
 
 ## Remaining work
 
 - Associate each operative rule/subrule with an independently verified `DeadlineSpecification`, including trigger event, unit, clear-day treatment, exclusions and Rule 1 adjustment.
-- Implement precise hour/minute arithmetic and court-fixed periods where required.
+- Implement court-fixed periods where required and verify the local civil-time anchor for each time-based rule.
 - Model court-ordered variations and special statutory exceptions without assuming the default Rule 1 adjustment.
 - Add local-division or geographically limited holiday inputs where legally applicable.
 
@@ -48,3 +50,12 @@ This engine is a formal calculation mechanism, not a substitute for confirming t
 
 
 The date-based day-deadline engine and Rule 1 adjustment examples passed the full Lean build and unfinished-proof guard in [GitHub Actions #308](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50340371052).
+
+
+## Non-day arithmetic
+
+- `resolveSouthAfricanDateTimeDeadline` handles exact hour/minute periods using a local `GregorianDateTime`. It validates hour/minute fields and handles day, month, year and leap-day rollover. The caller supplies the court's local civil time; this is not a UTC/time-zone conversion facility.
+- `resolveSouthAfricanCalendarPeriod` handles month/year units. The caller must choose whether a target month that lacks the source day is clamped to its last day or rejected. The code does not declare either convention universally correct for every rule.
+- `courtFixedPeriod` remains deliberately unresolved pending source-specific definition.
+
+The date arithmetic regression proofs and bounded day-deadline resolver passed the full Lean build in [GitHub Actions #309](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50340721186).
