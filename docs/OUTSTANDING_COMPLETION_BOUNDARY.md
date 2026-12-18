@@ -16,7 +16,7 @@
 | 7 | Local directives, division calendars and deadline conventions | **Partially addressed; open** | Added `docs/LOCAL_DIVISION_DIRECTIVES.md`, locating the official Judiciary directive index for all nine Divisions and recording current directive candidates and scoping cautions. The complete operative texts, subsidiary seat-specific directives, local sitting/recess calendars and rule-specific deadline effects have not yet been ingested and modelled. National public-holiday declarations and selected national term/recess windows remain separate from local court calendars. |
 | 8 | Predicate-level provenance, ontology consistency and semantic/negative tests | **Partially addressed; open** | Source and amendment registers, rule catalogue, selected provenance records, CI guards and selected negative regressions exist. A complete predicate-to-source citation map and automated ontology/source/code consistency audit covering every model predicate have not been demonstrated. |
 | 9 | Independent South African High Court procedural-law review | **External dependency — open** | No independent practitioner/judicial reviewer has been engaged or supplied a signed review. Automated proof and this implementation work cannot be represented as independent legal review. Closure requires an identified, suitably qualified independent reviewer and a recorded disposition of every finding. |
-| 10 | Human inspection of the deployed website | **External/manual dependency — open** | CI verifies markup, required anchors and deployment, but does not establish human visual quality, keyboard-only operability, screen-reader behaviour or mobile usability. A dated manual inspection record across desktop/mobile breakpoints and all interactive Rule/form links is still required. |
+| 10 | Human inspection of the deployed website | **Partially addressed; human sign-off open** | Added a Chromium Playwright browser audit to Pages CI (`scripts/browser-audit.cjs`) covering desktop/mobile viewport, pointer and keyboard menu operation, focus restoration, Rule/Form search, situation finder and mobile horizontal overflow. This does not substitute for a dated human visual inspection, screen-reader/accessibility review or complete interactive-link audit on the deployed Pages site. |
 | 11 | Dated, fully reconciled current-law release | **Open** | The supplied 4 July 2025 consolidation and later source-linked overlays are not yet a complete consolidated statement. The three Gazette tariff omissions, unresolved Form 25 source, incomplete amendment mapping and incomplete subrule/form semantics prevent a claim of full reconciliation. A release must state the as-at date, every commencement/supersession rule, and every unresolved source gap. |
 
 ## Source determinations added in this audit
@@ -32,6 +32,10 @@ GN R.6753, GG 53572, 24 October 2025, substituted the Rule 68 sheriff tariff and
 These are omissions in the Gazette instrument itself, not merely extraction damage in the repository's 4 July 2025 base PDF. GN R.6753 does not restore the missing content. The repository must preserve these gaps unless an authoritative correction or later instrument supplies the text.
 
 Primary source: [GN R.6753/2025, official Gazette PDF](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf).
+
+### Deployed-site browser checks
+
+A Chromium Playwright smoke suite now runs in Pages CI and checks the main interaction paths and mobile overflow. The suite is not a human accessibility audit and does not certify the deployed site visually; the manual review and dated sign-off remain outstanding.
 
 ### Local Division directive inventory
 
