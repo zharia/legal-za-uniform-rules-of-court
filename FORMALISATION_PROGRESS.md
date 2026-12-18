@@ -96,7 +96,7 @@ The executable model is split across seven Lean modules: foundational rules, pro
 
 The catalogue contains 89 rule identifiers: 71 base rules and 18 lettered rules.
 Rule 1 has foundational coverage; 87 identifiers have at least one partial
-source-derived Lean model; Rule 9 remains explicitly incomplete because its
+source-derived Lean model; Rule 9 is explicitly repealed because its
 heading/content is ellipsised in the supplied consolidation. No identifier is
 now left catalogue-only. This is a coverage milestone, not a claim that all
 subrules of those 87 Rules have been formalised.
@@ -143,8 +143,7 @@ cannot responsibly be reconstructed from titles alone.
   exception, taxation power and amendment-effective date.
 - [ ] Rule 71: complete the retained legacy-rule schedule and legal effect of
   the repeal provision.
-- [ ] Rule 9: obtain a legible authoritative source for the omitted text before
-  attempting formalisation. Do not infer its content from neighbouring rules.
+- [x] Rule 9: verified the source's express repeal by GN 992 in G. 35932 with effect from 1 January 2013; encoded repeal status and provenance rather than inventing the former rule text.
 
 ### B. Schedules and source traceability
 
@@ -205,4 +204,4 @@ The source formalisation is complete only when:
 - the complete project builds in CI; and
 - an independent legal/source review has checked the encoding against the supplied text.
 
-**Current coverage assessment:** the catalogue contains 89 identifiers (71 base rules and 18 lettered rules). Of these, 87 have partial Lean models, Rule 1 has foundational coverage, Rule 9 has an incomplete source heading, and no rule identifiers remain catalogue-only. The source-coverage table and Lean status function are reconciled and checked by a count theorem. The seven-module build passed GitHub Actions run [#50308829346](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50308829346) on code commit `27b63d2665a608ba7c31ba54af26189e2600dd02`. CI's unfinished-proof/axiom guard and the full Lake build both passed; all seven modules compiled. Full formalisation is not complete: most operative subrules and exceptions remain unmodelled; the source conversion provides Schedule titles but not the complete form fields; Gregorian month/year arithmetic, jurisdiction-specific holiday/recess calendars and amendment-effective-date semantics remain incomplete; and independent legal review has not occurred. The outstanding work above is substantive, not merely polish.
+**Current coverage assessment:** the catalogue contains 89 identifiers (71 base rules and 18 lettered rules). Of these, 87 have partial Lean models, Rule 1 has foundational coverage, Rule 9 is marked repealed effective 1 January 2013, and no rule identifiers remain catalogue-only. The source-coverage table and Lean status function are reconciled and checked by a count theorem. The seven-module build passed GitHub Actions run [#50308829346](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50308829346) on code commit `27b63d2665a608ba7c31ba54af26189e2600dd02`. CI's unfinished-proof/axiom guard and the full Lake build both passed; all seven modules compiled. Full formalisation is not complete: most operative subrules and exceptions remain unmodelled; the source conversion provides Schedule titles but not the complete form fields; Gregorian month/year arithmetic, jurisdiction-specific holiday/recess calendars and amendment-effective-date semantics remain incomplete; and independent legal review has not occurred. The outstanding work above is substantive, not merely polish.
