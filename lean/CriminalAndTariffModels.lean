@@ -317,12 +317,13 @@ structure OrganisedCrimeCuratorPowersConfirmation where
   powersAppliedForStated : Prop
   courtConfirmsPowersAsAppliedFor : Prop
   courtVariesAndConfirmsPowers : Prop
+  variedPowersStated : Prop
 
 def ValidOrganisedCrimeCuratorPowersConfirmation
     (p : OrganisedCrimeCuratorPowersConfirmation) : Prop :=
-  p.courtConfirmsPowersAsAppliedFor →
-    p.powersAppliedForStated ∧
-  (p.courtVariesAndConfirmsPowers → p.powersAppliedForStated)
+  (p.courtConfirmsPowersAsAppliedFor → p.powersAppliedForStated) ∧
+  (p.courtVariesAndConfirmsPowers →
+    (p.powersAppliedForStated ∧ p.variedPowersStated))
 
 structure OrganisedCrimeCuratorCourtDecision where
   applicationByPartyForFurtherEvidence : Prop
