@@ -829,7 +829,7 @@ def ValidMediationNotice (m : MediationNotice) : Prop :=
 
 theorem mediation_notice_is_not_filed_with_registrar
     (m : MediationNotice) (h : ValidMediationNotice m) :
-    m.notFiledWithRegistrar := h.2.2.2.2
+    m.notFiledWithRegistrar := h.2.2
 
 structure MediationReferral where
   partiesAgree : Prop
@@ -847,10 +847,12 @@ def ValidMediationReferral (m : MediationReferral) : Prop :=
 
 theorem mediation_after_commencement_requires_leave
     (m : MediationReferral)
+    (hagree : m.partiesAgree)
     (hstarted : m.trialOrOpposedApplicationCommenced = true)
     (h : ValidMediationReferral m) :
     m.courtLeaveGranted := by
-  rcases h.2 with hnotstarted | hleave
+  have hparties := h.1 hagree
+  rcases hparties.2 with hnotstarted | hleave
   · exact False.elim (by
       have : m.trialOrOpposedApplicationCommenced = false := hnotstarted
       rw [hstarted] at this
