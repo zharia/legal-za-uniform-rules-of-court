@@ -302,6 +302,7 @@ def ValidServiceEvent (s : ServiceEvent) : Prop :=
   (s.agent = .initiatingPartyThroughAttorneyOfRecord →
     (s.initiatingApplicationDocument ∧
       s.personAlreadyRepresentedByAttorneyOfRecord)) ∧
+  (s.agent = .otherPermittedServer → s.serviceUnderForeignSubrule3Or4) ∧
   s.contentsExplained ∧ s.explanationRecordedInProof
 
 theorem valid_service_explains_contents (s : ServiceEvent)
