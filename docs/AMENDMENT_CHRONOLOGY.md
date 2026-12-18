@@ -1,6 +1,6 @@
 # Uniform Rules of Court — amendment instrument chronology
 
-**Research cut-off:** 18 December 2026  
+**Research cut-off:** 19 December 2026  
 **Base source:** supplied SAFLII consolidation updated to 4 July 2025, front-matter amendment chronology.  
 **Later overlays:** official Gazette notices through GN R.7532, effective 3 July 2026.
 
