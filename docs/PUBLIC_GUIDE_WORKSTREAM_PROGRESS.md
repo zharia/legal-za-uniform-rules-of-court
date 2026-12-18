@@ -24,8 +24,8 @@
 
 ## Verification
 
-- [x] JavaScript syntax and Pages checks — [run #34](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50342409783) succeeded for the final commit.
-- [x] GitHub Pages deployment — [run #20](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50342376345) succeeded for the site-content commit.
+- [x] JavaScript syntax and Pages checks — [run #38](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50344857436) succeeded after the workflow action upgrades.
+- [x] GitHub Pages deployment — [run #24](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50344850531) succeeded after the run-scoped artifact-name remediation.
 - [ ] Published page retrieval/visual inspection — the deployment action succeeded, but the published URL could not be retrieved through the available inspection channel; visual verification is not claimed.
 
 ## Follow-up outside this workstream
@@ -43,8 +43,8 @@
 - [x] Added responsive visual styling, keyboard-visible link focus inherited from the site design, semantic static HTML and print-friendly behaviour. No runtime dependency or JavaScript was added.
 - [x] Preserved the existing `#court-journey` anchor and navigation entry.
 - [x] GitHub Actions Pages checks — run [#37](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50343776511) succeeded, including the new stage/link coverage assertions.
-- [ ] GitHub Pages deployment — run [#22](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50343705830) uploaded the site artifact but the deploy action could not retrieve its artifact metadata (GitHub API reported zero artifacts); a failed-job retry has been queued. Deployment is not yet confirmed.
-- [ ] Published page visual inspection — not claimed until the deployed page can be retrieved and inspected.
+- [x] GitHub Pages deployment — the earlier run #22 artifact-collision failure was resolved by run-scoped artifact names; run [#24](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50344850531) deployed successfully.
+- [ ] Published page retrieval/visual inspection — deployment success is confirmed, but a human visual inspection of the live page is not recorded.
 
 ### Content boundary
 
