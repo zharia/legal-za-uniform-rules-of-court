@@ -2142,4 +2142,41 @@ def ValidEJusticeTrialExhibit2026 (e : EJusticeTrialExhibit2026) : Prop :=
     e.exhibitMaintainedInElectronicFormatForCourtRecord)
 
 
+
+structure EJusticeSystemScope2026 where
+  courtSystemOperational : Prop
+  summonsesAndApplicationsIssued : Prop
+  documentsServed : Prop
+  documentsFiledAndRecordsLodged : Prop
+  hearingsConducted : Prop
+  electronicCourtFilesAccessible : Prop
+  appealsAndReviewsIncluded : Prop
+
+def ValidEJusticeSystemScope2026 (s : EJusticeSystemScope2026) : Prop :=
+  s.courtSystemOperational →
+    (s.summonsesAndApplicationsIssued ∧ s.documentsServed ∧
+      s.documentsFiledAndRecordsLodged ∧ s.hearingsConducted ∧
+      s.electronicCourtFilesAccessible ∧ s.appealsAndReviewsIncluded)
+
+structure EJusticeRegisteredUserReceipt2026 where
+  recipientIsRegisteredUser : Prop
+  recipientIsPartyOrOnRecordInMatter : Prop
+  documentReceivedThroughSystem : Prop
+
+def ValidEJusticeRegisteredUserReceipt2026
+    (r : EJusticeRegisteredUserReceipt2026) : Prop :=
+  r.documentReceivedThroughSystem →
+    (r.recipientIsRegisteredUser ∧ r.recipientIsPartyOrOnRecordInMatter)
+
+structure EJusticeAdjudication2026 where
+  matterIssuedByEJusticeSystem : Prop
+  adjudicatedThroughEJusticeSystem : Prop
+  courtDirectsOtherwise : Prop
+
+def ValidEJusticeAdjudication2026
+    (a : EJusticeAdjudication2026) : Prop :=
+  a.matterIssuedByEJusticeSystem →
+    (a.adjudicatedThroughEJusticeSystem ∨ a.courtDirectsOtherwise)
+
+
 end SouthAfricanUniformRules
