@@ -327,9 +327,12 @@ def ValidTaxationNoticeAndObjection
   (n.taxationSetDownDuringExcludedPeriod → n.exclusionPeriodExceptionApplies)
 
 structure TaxingMasterDecision where
+  costItemAllowed : Prop
   workNecessaryOrProperForJustice : Prop
   costsIncreasedByOverCautionNegligenceOrMistake : Prop
-  exceptionalCaseJustifiesTariffDeparture : Prop
+  specialFeePaidToAdvocate : Prop
+  specialChargesOrExpensesForWitnessesOrOthers : Prop
+  unusualExpenses : Prop
   unnecessaryDuplicationInBrief : Prop
   copyingReasonablyRequired : Prop
   vatChargeableOnItem : Prop
@@ -338,10 +341,14 @@ structure TaxingMasterDecision where
   exceptionalCaseMakesStrictTariffInequitable : Prop
 
 def ValidTaxingMasterDecision (d : TaxingMasterDecision) : Prop :=
-  (d.workNecessaryOrProperForJustice →
-    ¬ d.costsIncreasedByOverCautionNegligenceOrMistake) ∧
+  (d.costItemAllowed →
+    (d.workNecessaryOrProperForJustice ∧
+      ¬ d.costsIncreasedByOverCautionNegligenceOrMistake ∧
+      ¬ d.specialFeePaidToAdvocate ∧
+      ¬ d.specialChargesOrExpensesForWitnessesOrOthers ∧
+      ¬ d.unusualExpenses)) ∧
   (d.unnecessaryDuplicationInBrief → ¬ d.copyingReasonablyRequired) ∧
-  (d.vatChargeableOnItem → d.vatAdded) ∧
+  (d.vatAdded → d.vatChargeableOnItem) ∧
   (d.tariffDepartureMade → d.exceptionalCaseMakesStrictTariffInequitable)
 
 def Rule70EffectivePageWordCount (words figures : Nat) : Nat :=
