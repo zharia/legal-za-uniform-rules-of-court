@@ -2710,6 +2710,357 @@ theorem rule46_modification_application_notice_is_exactly_24_hours :
       { date := { year := 2026, month := 12, day := 24 }, hour := 16, minute := 30 } =
       some { date := { year := 2026, month := 12, day := 25 }, hour := 16, minute := 30 } := by decide
 
+/-! ## Rules 36, 41A, 45, 46A, 57, 68 and 70 date deadlines -/
+
+def rule36MedicalExaminationLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 2 15
+    "date notice requiring medical examination is delivered"
+
+def rule36MedicalExaminationEarliestDate (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36MedicalExaminationLeadTimeSpecification
+    noticeDate 40 .nextCourtDay 10
+
+def rule36ExaminationObjectionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 3 5
+    "date medical examination notice is served"
+
+def rule36ExaminationObjectionExpiry (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36ExaminationObjectionDeadlineSpecification
+    noticeDate 20 .nextCourtDay 5
+
+def rule36MedicalRecordsDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 4 10
+    "date notice requiring medical records is delivered"
+
+def rule36MedicalRecordsExpiry (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36MedicalRecordsDeadlineSpecification
+    noticeDate 30 .nextCourtDay 10
+
+def rule36ReportExistenceNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 8 5
+    "date examination report is received"
+
+def rule36ReportExistenceNoticeExpiry (reportReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36ReportExistenceNoticeDeadlineSpecification
+    reportReceiptDate 20 .nextCourtDay 5
+
+def rule36PlaintiffExpertNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 9 30
+    "date pleadings close"
+
+def rule36PlaintiffExpertNoticeExpiry (pleadingsCloseDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36PlaintiffExpertNoticeDeadlineSpecification
+    pleadingsCloseDate 60 .nextCourtDay 10
+
+def rule36DefendantExpertNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 9 60
+    "date pleadings close"
+
+def rule36DefendantExpertNoticeExpiry (pleadingsCloseDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36DefendantExpertNoticeDeadlineSpecification
+    pleadingsCloseDate 100 .nextCourtDay 10
+
+def rule36PlaintiffExpertSummaryDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 9 90
+    "date pleadings close"
+
+def rule36PlaintiffExpertSummaryExpiry (pleadingsCloseDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36PlaintiffExpertSummaryDeadlineSpecification
+    pleadingsCloseDate 140 .nextCourtDay 10
+
+def rule36DefendantExpertSummaryDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 9 120
+    "date pleadings close"
+
+def rule36DefendantExpertSummaryExpiry (pleadingsCloseDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36DefendantExpertSummaryDeadlineSpecification
+    pleadingsCloseDate 180 .nextCourtDay 10
+
+def rule36JointExpertMinuteDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 9 20
+    "date last expert report is filed"
+
+def rule36JointExpertMinuteExpiry (lastExpertReportDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36JointExpertMinuteDeadlineSpecification
+    lastExpertReportDate 45 .nextCourtDay 10
+
+def rule36PlanNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 10 60
+    "date pleadings close"
+
+def rule36PlanNoticeExpiry (pleadingsCloseDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36PlanNoticeDeadlineSpecification
+    pleadingsCloseDate 100 .nextCourtDay 10
+
+def rule36PlanAdmissionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 10 10
+    "date plan, diagram, model or photograph notice is received"
+
+def rule36PlanAdmissionExpiry (noticeReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36PlanAdmissionDeadlineSpecification
+    noticeReceiptDate 30 .nextCourtDay 10
+
+def rule41AMediationCompletionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 41 4 30
+    "date joint minute electing mediation is signed"
+
+def rule41AMediationCompletionExpiry (jointMinuteDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule41AMediationCompletionDeadlineSpecification
+    jointMinuteDate 60 .nextCourtDay 10
+
+def rule41AMediationJointMinuteDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 41 8 5
+    "date mediation is concluded"
+
+def rule41AMediationJointMinuteExpiry (mediationConclusionDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule41AMediationJointMinuteDeadlineSpecification
+    mediationConclusionDate 20 .nextCourtDay 5
+
+def rule41AExtensionNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 41 7 5
+    "date court orders extension of mediation time"
+
+def rule41AExtensionNoticeExpiry (extensionOrderDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule41AExtensionNoticeDeadlineSpecification
+    extensionOrderDate 20 .nextCourtDay 5
+
+def rule45MovableSaleMinimumPeriodSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 45 7 15
+    "date movable property is seized"
+
+def rule45MovableSaleEarliestDate (seizureDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule45MovableSaleMinimumPeriodSpecification
+    seizureDate 40 .nextCourtDay 10
+
+def rule45SheriffSaleNoticeLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 45 7 15
+    "date of movable execution sale"
+
+def rule45SheriffSaleNoticeLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule45SheriffSaleNoticeLeadTimeSpecification
+    saleDate 40
+
+def rule45SheriffSecondSaleNoticeLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 45 11 10
+    "date of movable execution sale"
+
+def rule45SheriffSecondSaleNoticeLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule45SheriffSecondSaleNoticeLeadTimeSpecification
+    saleDate 30
+
+def rule46ARespondentOppositionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 4 10
+    "date Rule 46A application is served"
+
+def rule46ARespondentOppositionExpiry (serviceDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule46ARespondentOppositionDeadlineSpecification
+    serviceDate 30 .nextCourtDay 10
+
+def rule46AEarliestHearingAfterOppositionPeriodSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 4 5
+    "expiry of respondent's 10-court-day opposition period"
+
+def rule46AEarliestHearingDate (serviceDate : GregorianDate) :
+    Option GregorianDate := do
+  let oppositionExpiry ← rule46ARespondentOppositionExpiry serviceDate
+  resolveSouthAfricanDeadlineExpiry rule46AEarliestHearingAfterOppositionPeriodSpecification
+    oppositionExpiry 20 .nextCourtDay 5
+
+def rule57CuratorAndMasterNoticeLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 57 14 15
+    "date curator/Master application is to be heard"
+
+def rule57CuratorAndMasterNoticeLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule57CuratorAndMasterNoticeLeadTimeSpecification
+    hearingDate 40
+
+def rule68SheriffAccountTaxationRequestDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 68 3 90
+    "date sheriff's account is rendered"
+
+def rule68SheriffAccountTaxationRequestExpiry (accountDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule68SheriffAccountTaxationRequestDeadlineSpecification
+    accountDate 140 .nextCourtDay 15
+
+def rule70TaxationInspectionPeriodSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 70 3 10
+    "date/time stated in notice for inspection of bill-of-costs documents"
+
+def rule70TaxationInspectionPeriodExpiry (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  let searchFuel := 45
+  let adjustmentFuel := 10
+  resolveSouthAfricanDeadlineExpiry rule70TaxationInspectionPeriodSpecification
+    noticeDate searchFuel .nextCourtDay adjustmentFuel
+    (rule26SeasonalExclusionDatesForSearch noticeDate searchFuel adjustmentFuel)
+
+def rule70TaxationObjectionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 70 3 10
+    "expiry of the 10-court-day inspection period"
+
+def rule70TaxationObjectionExpiry (inspectionExpiryDate : GregorianDate) :
+    Option GregorianDate :=
+  let searchFuel := 45
+  let adjustmentFuel := 10
+  resolveSouthAfricanDeadlineExpiry rule70TaxationObjectionDeadlineSpecification
+    inspectionExpiryDate searchFuel .nextCourtDay adjustmentFuel
+    (rule26SeasonalExclusionDatesForSearch inspectionExpiryDate searchFuel adjustmentFuel)
+
+def rule70TaxationHearingNoticeLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 70 4 10
+    "date taxation is to proceed"
+
+def rule70TaxationHearingNoticeLatestDate (taxationDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule70TaxationHearingNoticeLeadTimeSpecification
+    taxationDate 30
+
+structure Rule70TaxationDateContext where
+  taxationDate : GregorianDate
+  objectionPeriodExpiredBeforeSeason : Bool
+  noNoticeOfIntentionToOppose : Bool
+  writtenConsentToAbsence : Bool
+  writOrPostWritBill : Bool
+  deriving DecidableEq, Repr
+
+def rule70TaxationDatePermitted (context : Rule70TaxationDateContext) : Bool :=
+  if isRule26SeasonalExclusionDate context.taxationDate then
+    (context.objectionPeriodExpiredBeforeSeason && context.noNoticeOfIntentionToOppose) ||
+      context.writtenConsentToAbsence || context.writOrPostWritBill
+  else true
+
+theorem rule36_medical_examination_notice_requires_15_court_days :
+    rule36MedicalExaminationEarliestDate { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule36_exam_objection_period_is_5_court_days :
+    rule36ExaminationObjectionExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 3, day := 27 } := by native_decide
+
+theorem rule36_medical_records_period_is_10_court_days :
+    rule36MedicalRecordsExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule36_report_notice_period_is_5_court_days :
+    rule36ReportExistenceNoticeExpiry { year := 2026, month := 4, day := 14 } =
+      some { year := 2026, month := 4, day := 21 } := by native_decide
+
+theorem rule36_plaintiff_expert_notice_period_is_30_court_days :
+    rule36PlaintiffExpertNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 5, day := 7 } := by native_decide
+
+theorem rule36_defendant_expert_notice_period_is_60_court_days :
+    rule36DefendantExpertNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 6, day := 19 } := by native_decide
+
+theorem rule36_plaintiff_expert_summary_period_is_90_court_days :
+    rule36PlaintiffExpertSummaryExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 7, day := 31 } := by native_decide
+
+theorem rule36_defendant_expert_summary_period_is_120_court_days :
+    rule36DefendantExpertSummaryExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 9, day := 14 } := by native_decide
+
+theorem rule36_joint_expert_minute_period_is_20_court_days :
+    rule36JointExpertMinuteExpiry { year := 2026, month := 4, day := 14 } =
+      some { year := 2026, month := 5, day := 14 } := by native_decide
+
+theorem rule36_plan_notice_period_is_60_court_days :
+    rule36PlanNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 6, day := 19 } := by native_decide
+
+theorem rule36_plan_admission_period_is_10_court_days :
+    rule36PlanAdmissionExpiry { year := 2026, month := 4, day := 14 } =
+      some { year := 2026, month := 4, day := 29 } := by native_decide
+
+theorem rule41a_mediation_period_is_30_court_days :
+    rule41AMediationCompletionExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 5, day := 7 } := by native_decide
+
+theorem rule41a_mediation_joint_minute_period_is_5_court_days :
+    rule41AMediationJointMinuteExpiry { year := 2026, month := 5, day := 7 } =
+      some { year := 2026, month := 5, day := 14 } := by native_decide
+
+theorem rule41a_extension_notice_period_is_5_court_days :
+    rule41AExtensionNoticeExpiry { year := 2026, month := 5, day := 7 } =
+      some { year := 2026, month := 5, day := 14 } := by native_decide
+
+theorem rule45_movable_sale_minimum_period_is_15_court_days :
+    rule45MovableSaleEarliestDate { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule45_sheriff_sale_notice_is_15_court_days_before_sale :
+    rule45SheriffSaleNoticeLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 7 } := by native_decide
+
+theorem rule45_sheriff_second_sale_notice_is_10_court_days_before_sale :
+    rule45SheriffSecondSaleNoticeLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 17 } := by native_decide
+
+theorem rule46a_respondent_opposition_period_is_10_court_days :
+    rule46ARespondentOppositionExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule46a_hearing_not_less_than_5_court_days_after_opposition_period :
+    rule46AEarliestHearingDate { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule57_curator_and_master_notice_is_15_court_days :
+    rule57CuratorAndMasterNoticeLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 7 } := by native_decide
+
+theorem rule68_sheriff_account_taxation_request_period_is_90_court_days :
+    rule68SheriffAccountTaxationRequestExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 7, day := 31 } := by native_decide
+
+theorem rule70_taxation_inspection_period_observes_seasonal_exclusion :
+    rule70TaxationInspectionPeriodExpiry { year := 2026, month := 12, day := 15 } =
+      some { year := 2027, month := 1, day := 29 } := by native_decide
+
+theorem rule70_taxation_objection_period_observes_seasonal_exclusion :
+    rule70TaxationObjectionExpiry { year := 2027, month := 1, day := 29 } =
+      some { year := 2027, month := 2, day := 12 } := by native_decide
+
+theorem rule70_taxation_hearing_notice_is_10_court_days :
+    rule70TaxationHearingNoticeLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 17 } := by native_decide
+
+theorem rule70_taxation_is_restricted_during_seasonal_period :
+    rule70TaxationDatePermitted
+      { taxationDate := { year := 2026, month := 12, day := 21 }
+        objectionPeriodExpiredBeforeSeason := false
+        noNoticeOfIntentionToOppose := false
+        writtenConsentToAbsence := false
+        writOrPostWritBill := false } = false := by decide
+
+theorem rule70_taxation_seasonal_exception_allows_written_consent :
+    rule70TaxationDatePermitted
+      { taxationDate := { year := 2026, month := 12, day := 21 }
+        objectionPeriodExpiredBeforeSeason := false
+        noNoticeOfIntentionToOppose := false
+        writtenConsentToAbsence := true
+        writOrPostWritBill := false } = true := by decide
+
 def rule49AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 6 60
     "date notice of appeal is delivered"
