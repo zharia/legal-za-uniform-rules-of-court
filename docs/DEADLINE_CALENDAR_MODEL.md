@@ -139,7 +139,7 @@ Additional source-specific deadlines now have executable date models:
 - Rule 37: 15-day discovery after trial notice, plaintiff's 10-day pre-trial notice, defendant's 30-day fallback, the 30-day pre-hearing conference limit, and 10-day pre-conference document delivery.
 - Rule 38: 10-day production of subpoenaed documents or location of subpoenaed things, and five-day notices of availability/inspection.
 
-All unqualified day periods use the Rule 1 court-day default. The new examples are awaiting CI verification.
+All unqualified day periods use the Rule 1 court-day default. The new examples passed the full build and unfinished-proof/axiom guard in [CI #365](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50367274353).
 
 
 ## Rules 47, 48, 49A and 51
