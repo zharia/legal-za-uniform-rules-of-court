@@ -1628,16 +1628,26 @@ theorem registered_user_service_uses_ejustice_unless_exception
     s.eJusticeService := h.1 ⟨hboth.1, hboth.2, hsheriff, hnoOrder⟩
 
 structure Rule49LeaveApplication2026 where
-  applicationWithin15DaysOfOrder : Prop
+  applicationMade : Prop
+  daysFromOrderToApplication : Nat
   reasonsDeliveredLater : Prop
-  applicationWithin15DaysOfLaterReasons : Prop
+  daysFromReasonsToApplication : Nat
   goodCauseExtensionGranted : Prop
 
 def ValidRule49LeaveApplication2026
     (a : Rule49LeaveApplication2026) : Prop :=
-  a.applicationWithin15DaysOfOrder ∨
-    (a.reasonsDeliveredLater ∧ a.applicationWithin15DaysOfLaterReasons) ∨
-    a.goodCauseExtensionGranted
+  a.applicationMade →
+    (a.daysFromOrderToApplication ≤ 15 ∨
+      (a.reasonsDeliveredLater ∧ a.daysFromReasonsToApplication ≤ 15) ∨
+      a.goodCauseExtensionGranted)
+
+theorem rule49_leave_application_has_fifteen_day_route_or_extension
+    (a : Rule49LeaveApplication2026)
+    (h : ValidRule49LeaveApplication2026 a)
+    (hMade : a.applicationMade) :
+    a.daysFromOrderToApplication ≤ 15 ∨
+      (a.reasonsDeliveredLater ∧ a.daysFromReasonsToApplication ≤ 15) ∨
+      a.goodCauseExtensionGranted := h hMade
 
 
 
