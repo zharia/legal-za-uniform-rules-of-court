@@ -1246,9 +1246,6 @@ def southAfricanDeadlineCalendar (startDate finishDate : GregorianDate)
   (southAfricanDatedCalendar startDate finishDate additionalDeclaredHolidays).map
     (fun entries => entries.map (fun entry => entry.classification))
 
-/-- Apply a rule-configured day-count specification to actual
-    South African dates. Month/year/hour units deliberately return none until
-    their rule-specific arithmetic is selected. -/
 /-- Count a rule-specific deadline. The optional date list is a set of
     additional dates excluded from this calculation; it may contain declared
     public holidays or rule-specific exclusions such as Rule 6's year-end
