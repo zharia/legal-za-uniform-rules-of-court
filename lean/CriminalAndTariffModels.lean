@@ -421,4 +421,16 @@ theorem rule69_scale_B_is_R750_per_quarter :
 theorem rule69_scale_C_is_R1125_per_quarter :
     practitionerFeePerQuarterHourCents .C = 112500 := rfl
 
+theorem rule70_excluded_taxation_period_dates_are_not_counted :
+    rule70CountableDays [false, true, false] = 2 := by
+  decide
+
+theorem sheriff_travel_distance_rounds_up_to_next_kilometre :
+    sheriffTravelAllowanceCentsForMetres 1001 = 1500 := by
+  decide
+
+theorem sheriff_travel_exact_kilometres_are_not_rounded_twice :
+    sheriffTravelAllowanceCentsForMetres 2000 = 1500 := by
+  decide
+
 end SouthAfricanUniformRules
