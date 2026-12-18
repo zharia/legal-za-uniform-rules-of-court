@@ -2197,6 +2197,244 @@ theorem rule58_interpleader_application_minimum_period_is_15_court_days :
     rule58CourtApplicationEarliestDate { year := 2026, month := 4, day := 14 } =
       some { year := 2026, month := 5, day := 7 } := by native_decide
 
+/-! ## Rules 28, 29, 34, 37 and 38 date deadlines
+The unqualified periods below are computed as Rule 1 court days. Hearing and
+conference lead times use the backward resolver.
+-/
+
+def rule28ObjectionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 28 2 10
+    "date notice of proposed amendment is delivered"
+
+def rule28ObjectionExpiry (noticeDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule28ObjectionDeadlineSpecification
+    noticeDate 30 .nextCourtDay 10
+
+def rule28LeaveApplicationDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 28 4 10
+    "date compliant objection to amendment is delivered"
+
+def rule28LeaveApplicationExpiry (objectionDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule28LeaveApplicationDeadlineSpecification
+    objectionDate 30 .nextCourtDay 10
+
+def rule28UnopposedAmendmentDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 28 5 10
+    "expiry of the period for objection to the proposed amendment"
+
+def rule28UnopposedAmendmentExpiry (objectionPeriodExpiry : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule28UnopposedAmendmentDeadlineSpecification
+    objectionPeriodExpiry 30 .nextCourtDay 10
+
+def rule28CourtAuthorisedAmendmentDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 28 6 10
+    "date amendment is authorised by court order"
+
+def rule28CourtAuthorisedAmendmentExpiry (authorisationDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule28CourtAuthorisedAmendmentDeadlineSpecification
+    authorisationDate 30 .nextCourtDay 10
+
+def rule28ConsequentialAdjustmentDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 28 8 15
+    "date amendment is effected"
+
+def rule28ConsequentialAdjustmentExpiry (amendmentDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule28ConsequentialAdjustmentDeadlineSpecification
+    amendmentDate 40 .nextCourtDay 10
+
+def rule29TrialSetDownNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 29 2 10
+    "date registrar notifies parties of allocated trial date"
+
+def rule29TrialSetDownNoticeExpiry (registrarNotificationDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule29TrialSetDownNoticeDeadlineSpecification
+    registrarNotificationDate 30 .nextCourtDay 10
+
+def rule34OfferAcceptanceDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 6 15
+    "date notice of offer or tender is received"
+
+def rule34OfferAcceptanceExpiry (noticeReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34OfferAcceptanceDeadlineSpecification
+    noticeReceiptDate 40 .nextCourtDay 10
+
+def rule34PerformanceDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 7 10
+    "date notice of acceptance of offer or tender is delivered"
+
+def rule34PerformanceExpiry (acceptanceNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34PerformanceDeadlineSpecification
+    acceptanceNoticeDate 30 .nextCourtDay 10
+
+def rule34JudgmentApplicationNoticeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 7 5
+    "date written notice of intended judgment application is delivered"
+
+def rule34JudgmentApplicationEarliestDate (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34JudgmentApplicationNoticeSpecification
+    noticeDate 20 .nextCourtDay 10
+
+def rule37DiscoveryAfterTrialNoticeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 37 1 15
+    "date notice of trial date is received"
+
+def rule37DiscoveryAfterTrialNoticeExpiry (trialNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule37DiscoveryAfterTrialNoticeSpecification
+    trialNoticeDate 40 .nextCourtDay 10
+
+def rule37PlaintiffPretrialNoticeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 37 2 10
+    "date notice of trial date is received"
+
+def rule37PlaintiffPretrialNoticeExpiry (trialNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule37PlaintiffPretrialNoticeSpecification
+    trialNoticeDate 30 .nextCourtDay 10
+
+def rule37DefendantFallbackPretrialNoticeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 37 2 30
+    "expiry of plaintiff's 10-court-day period to appoint pre-trial conference"
+
+def rule37DefendantFallbackPretrialNoticeExpiry (plaintiffPeriodExpiry : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule37DefendantFallbackPretrialNoticeSpecification
+    plaintiffPeriodExpiry 60 .nextCourtDay 10
+
+def rule37ConferenceLatestDateSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 37 3 30
+    "date of trial hearing"
+
+def rule37ConferenceLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule37ConferenceLatestDateSpecification
+    hearingDate 60
+
+def rule37PretrialDocumentsLatestDateSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 37 4 10
+    "date of pre-trial conference"
+
+def rule37PretrialDocumentsLatestDate (conferenceDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule37PretrialDocumentsLatestDateSpecification
+    conferenceDate 30
+
+def rule38WitnessDocumentLodgementDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 38 1 10
+    "date subpoena requiring document production is received"
+
+def rule38WitnessDocumentLodgementExpiry (subpoenaReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule38WitnessDocumentLodgementDeadlineSpecification
+    subpoenaReceiptDate 30 .nextCourtDay 10
+
+def rule38NoticeOfDocumentAvailabilityDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 38 1 5
+    "date document is lodged with registrar"
+
+def rule38NoticeOfDocumentAvailabilityExpiry (lodgementDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule38NoticeOfDocumentAvailabilityDeadlineSpecification
+    lodgementDate 20 .nextCourtDay 10
+
+def rule38ThingLocationResponseDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 38 1 10
+    "date subpoena requiring production of a thing is received"
+
+def rule38ThingLocationResponseExpiry (subpoenaReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule38ThingLocationResponseDeadlineSpecification
+    subpoenaReceiptDate 30 .nextCourtDay 10
+
+def rule38ThingInspectionNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 38 1 5
+    "date registrar notifies party of whereabouts of thing"
+
+def rule38ThingInspectionNoticeExpiry (registrarNotificationDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule38ThingInspectionNoticeDeadlineSpecification
+    registrarNotificationDate 20 .nextCourtDay 10
+
+theorem rule28_objection_period_is_10_court_days :
+    rule28ObjectionExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule28_leave_application_period_is_10_court_days :
+    rule28LeaveApplicationExpiry { year := 2026, month := 4, day := 7 } =
+      some { year := 2026, month := 4, day := 21 } := by native_decide
+
+theorem rule28_unopposed_amendment_period_is_10_court_days :
+    rule28UnopposedAmendmentExpiry { year := 2026, month := 4, day := 7 } =
+      some { year := 2026, month := 4, day := 21 } := by native_decide
+
+theorem rule28_court_authorised_amendment_period_is_10_court_days :
+    rule28CourtAuthorisedAmendmentExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule28_consequential_adjustment_period_is_15_court_days :
+    rule28ConsequentialAdjustmentExpiry { year := 2026, month := 4, day := 14 } =
+      some { year := 2026, month := 5, day := 7 } := by native_decide
+
+theorem rule29_trial_setdown_notice_is_due_within_10_court_days :
+    rule29TrialSetDownNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule34_offer_acceptance_period_is_15_court_days :
+    rule34OfferAcceptanceExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule34_performance_period_is_10_court_days :
+    rule34PerformanceExpiry { year := 2026, month := 4, day := 14 } =
+      some { year := 2026, month := 4, day := 29 } := by native_decide
+
+theorem rule34_judgment_application_requires_5_court_days_notice :
+    rule34JudgmentApplicationEarliestDate { year := 2026, month := 4, day := 29 } =
+      some { year := 2026, month := 5, day := 7 } := by native_decide
+
+theorem rule37_discovery_after_trial_notice_is_15_court_days :
+    rule37DiscoveryAfterTrialNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule37_plaintiff_pretrial_notice_is_10_court_days :
+    rule37PlaintiffPretrialNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule37_defendant_fallback_pretrial_notice_is_30_court_days :
+    rule37DefendantFallbackPretrialNoticeExpiry { year := 2026, month := 4, day := 7 } =
+      some { year := 2026, month := 5, day := 21 } := by native_decide
+
+theorem rule37_pretrial_conference_is_30_court_days_before_hearing :
+    rule37ConferenceLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 7, day := 17 } := by native_decide
+
+theorem rule37_pretrial_documents_are_due_10_court_days_before_conference :
+    rule37PretrialDocumentsLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 17 } := by native_decide
+
+theorem rule38_document_lodgement_period_is_10_court_days :
+    rule38WitnessDocumentLodgementExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule38_document_availability_notice_is_5_court_days :
+    rule38NoticeOfDocumentAvailabilityExpiry { year := 2026, month := 4, day := 7 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule38_thing_location_response_is_10_court_days :
+    rule38ThingLocationResponseExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule38_thing_inspection_notice_is_5_court_days :
+    rule38ThingInspectionNoticeExpiry { year := 2026, month := 4, day := 7 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
 def rule49AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 6 60
     "date notice of appeal is delivered"
