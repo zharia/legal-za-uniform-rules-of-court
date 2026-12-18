@@ -1640,4 +1640,32 @@ def ValidRule49LeaveApplication2026
     a.goodCauseExtensionGranted
 
 
+
+/-! ## Rule 30 — explicit challenge timetable
+Source: Rule 30(2) of the supplied 4 July 2025 consolidation. These are
+separate elapsed-day limits; this predicate does not decide whether a
+calendar-day, court-day or holiday adjustment applies.
+-/
+structure Rule30ChallengeTimeline where
+  applicantTookKnowingFurtherStep : Prop
+  writtenNoticeDeliveredWithin10DaysOfKnowledge : Prop
+  opponentAllowedAtLeast10DaysToRemoveCause : Prop
+  applicationDeliveredWithin15DaysAfterCurePeriod : Prop
+
+def ValidRule30ChallengeTimeline (t : Rule30ChallengeTimeline) : Prop :=
+  ¬ t.applicantTookKnowingFurtherStep ∧
+  t.writtenNoticeDeliveredWithin10DaysOfKnowledge ∧
+  t.opponentAllowedAtLeast10DaysToRemoveCause ∧
+  t.applicationDeliveredWithin15DaysAfterCurePeriod
+
+theorem rule30_challenge_requires_all_three_time_windows
+    (t : Rule30ChallengeTimeline)
+    (h : ValidRule30ChallengeTimeline t) :
+    t.writtenNoticeDeliveredWithin10DaysOfKnowledge ∧
+    t.opponentAllowedAtLeast10DaysToRemoveCause ∧
+    t.applicationDeliveredWithin15DaysAfterCurePeriod := by
+  rcases h with ⟨_, hNotice, hCure, hApplication⟩
+  exact ⟨hNotice, hCure, hApplication⟩
+
+
 end SouthAfricanUniformRules
