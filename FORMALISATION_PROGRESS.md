@@ -314,7 +314,7 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
   discretionary court order are represented. Striking out is not automatic.
 - [x] Added machine-checked consequence theorems for the Rule 30 and 30A
   remedy gateways.
-- [ ] Remaining work in Sections 3A–3C remains open: three Gazette tariff ellipses; independent proofreading of the 37 working form transcriptions; currentness verification for portal Forms 2, 2(A) and 17; primary Gazette verification of Form 25; authoritative source verification of Form D; field-level form schemas and Rule-to-form relationships; local-division calendars and independent legal review. Form 6 remains expressly repealed despite its portal listing; Form 16B is separately sourced from GN R.7531/2026.
+- [ ] Remaining work in Sections 3A–3C remains open: three Gazette tariff ellipses; independent proofreading of the 37 working form transcriptions plus Form 16B; primary Gazette comparison for Form 25; field-level form schemas and Rule-to-form relationships; local-division calendars and independent legal review. Forms 2, 2(A) and 17 now have current Gazette-derived transcriptions; Form D's official body source is verified. Form 6 remains expressly repealed.
 
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
@@ -330,7 +330,7 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
 - [x] Reconcile current First Schedule Form 21 to GN R.5560/2024; retain the 2023 text as historical.
 - [x] Prove by Lean that all 38 active Schedule identifiers (including separately inserted Form 16B) are represented exactly once in the transcription catalogue.
 - [ ] Independently proofread all 37 Schedule form transcriptions and the separate Form 16B transcription against source page images.
-- [ ] Resolve legal currency of portal Forms 2, 2(A) and 17; retrieve the GN R.518/2009 Gazette form page for Form 25; verify Second Schedule Form D against an authoritative source.
+- [ ] Retrieve the GN R.518/2009 Gazette form page for Form 25 and compare it with the existing working transcription.
 - [ ] Complete field-level schemas, validation predicates and rule-to-form traceability. The current Lean proofs establish identity and transcription availability, not form semantics.
 
 
@@ -487,7 +487,7 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
 - [ ] Model the form fields and Rule-to-form relationships in Lean; the existing catalogue currently establishes identifiers and source provenance, not complete form schemas.
 - [ ] Reconcile the later Form 21 portal/Gazette version and audit subsequent changes before publishing it as a current form.
 
-This is a completed transcription pass, not a completed legal currency audit. The 14 other active form bodies remain outstanding (13 First Schedule forms and Second Schedule Form D), as do the three unresolved Department portal PDFs and independent legal review.
+This is a completed transcription pass, not a completed visual-proofreading or field-modelling pass. The 14 additional active forms and Form 16B now have working text. Form 25 still needs primary Gazette comparison; independent proofreading and legal review remain open.
 
 
 ## 8. Additional First Schedule source-transcription milestone — 18 December 2026
@@ -499,7 +499,7 @@ This is a completed transcription pass, not a completed legal currency audit. Th
 - [x] Completed working-text transcriptions for all active Schedule form bodies; no active form body remains wholly unsourced.
 - [ ] Independently proofread all 37 Schedule transcriptions and the separate Form 16B transcription against page images; reconcile portal Forms 2, 2(A), 17 and Form 25/Form D source status.
 
-The working-text availability gap is closed. Legal currency remains unresolved for portal Forms 2, 2(A) and 17; Form 25 needs primary Gazette verification and Form D authoritative confirmation. Field-level form modelling, Rule-to-form validation and independent legal review remain open.
+The working-text availability gap is closed. The operative versions of Forms 2, 2(A) and 17 are now sourced to GN R.3/2016 and GN R.1318/2018; Form D's body source is verified. Form 25 still needs primary Gazette comparison. Field-level form modelling, Rule-to-form validation and independent legal review remain open.
 
 
 ## 9. Form 21 currency reconciliation — 18 December 2026
@@ -517,7 +517,7 @@ The working-text availability gap is closed. Legal currency remains unresolved f
 - [x] Updated the Lean catalogue with a 14-entry transcription-availability list and machine-checked the 13 First Schedule / 1 Second Schedule split and uniqueness.
 - [x] Reconciled Form 21 to GN R.5560/2024 and recorded the 2024 working form separately from the historical 2023 Gazette transcription.
 - [ ] Independently proofread all 37 transcriptions against page images.
-- [ ] Resolve legal currency for Department portal Forms 2, 2(A) and 17; obtain the GN R.518/2009 Gazette form page for Form 25; verify Form D against an authoritative source.
+- [ ] Obtain and compare the GN R.518/2009 Gazette form page for Form 25.
 - [ ] Complete field-level schemas, form validation predicates and rule-to-form traceability. Current Lean proofs establish catalogue identity and transcription availability only.
 
 
