@@ -128,15 +128,12 @@ structure RefereeReferral where
   partiesConsent : Prop
   consentWrittenAndSigned : Prop
   refereeFullNameWorkAddressAndExpertiseRecorded : Prop
-  refereeIdentityAndExpertiseRecorded : Prop
   hourlyOrDailyRatesAndOtherRemunerationTermsRecorded : Prop
   remunerationRecorded : Prop
   remunerationAgreedBeforeAppointment : Prop
   courtAskedToDetermineRemunerationIfNoAgreement : Prop
   issuesSuccinctlyIdentified : Prop
-  issuesIdentified : Prop
   documentsAndOtherMaterialIdentified : Prop
-  materialIdentified : Prop
   powersSpecified : Prop
   courtConfirmsPowers : Prop
   reportTimeFrameAppropriate : Prop
@@ -150,13 +147,12 @@ structure RefereeReferral where
 def ValidRefereeReferral (r : RefereeReferral) : Prop :=
   r.civilProceedings ∧ r.partiesConsent ∧ r.consentWrittenAndSigned ∧
   r.refereeFullNameWorkAddressAndExpertiseRecorded ∧
-  r.refereeIdentityAndExpertiseRecorded ∧
   r.hourlyOrDailyRatesAndOtherRemunerationTermsRecorded ∧
   r.remunerationRecorded ∧
   (r.remunerationAgreedBeforeAppointment →
     r.hourlyOrDailyRatesAndOtherRemunerationTermsRecorded) ∧
-  r.issuesSuccinctlyIdentified ∧ r.issuesIdentified ∧
-  r.documentsAndOtherMaterialIdentified ∧ r.materialIdentified ∧
+  r.issuesSuccinctlyIdentified ∧
+  r.documentsAndOtherMaterialIdentified ∧
   r.powersSpecified ∧ r.courtConfirmsPowers ∧
   (r.reportTimeFrameAppropriate → r.reportTimeFrameSpecified) ∧
   r.originalWrittenConsentProvidedToCourt ∧
@@ -253,7 +249,9 @@ structure CommissionEvidenceRecord where
 def ValidCommissionEvidenceRecord (r : CommissionEvidenceRecord) : Prop :=
   r.evidenceRecordedAsIfBeforeCourt ∧
   (r.recordReturnedToRegistrar →
-    (r.commissionerCertificateAuthenticatesRecord ∧
+    ((r.narrativeRecordPermitted ∨
+        r.transcriptCertifiedByTranscriberAndCommissioner) ∧
+      r.commissionerCertificateAuthenticatesRecord ∧
       r.recordFormsPartOfCaseRecord))
 
 structure AudiovisualLinkDefinition where
@@ -678,12 +676,17 @@ structure DocumentProductionSubpoena where
   documentLodged : Prop
   daysToNotifyOtherPartiesAfterLodgement : Nat
   otherPartiesNotified : Prop
+  registrarSetsProtectiveInspectionConditions : Prop
+  conditionsCommunicatedToOtherParties : Prop
+  documentReturnedAfterInspectionAndCopying : Prop
 
 def ValidDocumentProduction (p : DocumentProductionSubpoena) : Prop :=
   (¬ p.privilegeClaimed →
     (p.daysToLodgeWithRegistrar ≤ 10 ∧ p.documentLodged ∧
+      p.registrarSetsProtectiveInspectionConditions ∧
       p.daysToNotifyOtherPartiesAfterLodgement ≤ 5 ∧
-      p.otherPartiesNotified))
+      p.otherPartiesNotified ∧ p.conditionsCommunicatedToOtherParties ∧
+      p.documentReturnedAfterInspectionAndCopying))
 
 structure AffidavitEvidenceException where
   courtOrdersEvidenceOnAffidavit : Prop
