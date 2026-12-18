@@ -19,7 +19,7 @@ This file is the authoritative work ledger for the formalisation. A topic is not
 
 ## 2. Formalisation completed to date
 
-The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean/ProceduralFramework.lean`, `lean/RuleSpecificModels.lean` and `lean/CivilActionSequenceModels.lean` and `lean/TrialAndRemedialModels.lean`.
+The executable model is split across seven Lean modules: foundational rules, procedural infrastructure, selected rule-specific models, civil-action sequences, trial/remedial models, criminal/tariff models and the Schedule catalogue.
 
 ### Rule 1 — foundational vocabulary
 
@@ -43,18 +43,23 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 
 ### Rules 4–5 — service and citation
 
-- [x] Rule 4(1) service-method vocabulary.
-- [x] Rule 4 service agent categories.
-- [x] Service validity captures the ordinary service-hour window, Sunday restriction/authorisation and explanation of process contents.
-- [x] Domestic service proof categories: sheriff return, server affidavit and signed receipt.
-- [x] Rule 4A subsequent-document service channels and the restriction on filing originals by fax/email.
-- [x] Rule 5 edictal-citation gate: leave required for initiating process served outside the Republic; application must state claim/jurisdiction and requested service method.
+- [x] Rule 4 method-specific alternatives for personal, residence/business, employment, domicilium, corporate, agent, partnership, local-authority and joint-representative service.
+- [x] Rule 4 Sunday prohibition is limited to civil process/acts other than issue or execution of a warrant of arrest; court/judge direction is retained as an exception.
+- [x] Rule 4 preferred 07:00–19:00 service window is represented as a preference with a circumstance-based exception, not an absolute validity condition.
+- [x] Rule 4 explanation of process contents and recording that explanation in the return, affidavit or signed receipt.
+- [x] Rule 4 domestic proof categories and foreign-service server/certificate channels.
+- [x] Rule 4A subsequent-document address, change-of-address notice, ECT Act compliance and prohibition on electronic filing of originals.
+- [x] Rule 5 initiating-process foreign-service leave, claim/jurisdiction/method particulars, non-personal-service whereabouts and inquiry particulars, court-ordered next-step period and publication-form requirements.
+- [x] Rule 5(3) alternative hearing-based leave request for foreign service of documents that do not institute proceedings.
 
 ### Rule 6 — applications
 
-- [x] Notice of motion and supporting affidavit requirements.
-- [x] Ex parte application requirements, including filing before noon on the court day but one preceding hearing.
-- [x] Opposed-application timetable minima represented as distinct source intervals (10, 15 and 10 days).
+- [x] Ordinary and ex parte notice-of-motion requirements, including First Schedule Forms 2(A) and 2 respectively.
+- [x] Ordinary application notice recipient logic, address within 25 km, available electronic/postal/facsimile addresses, and minimum notice periods.
+- [x] Seasonal exclusion from 21 December to 7 January for the specified opposition/affidavit periods, with the Rule 6(12) and Rule 43 exceptions.
+- [x] Respondent notice of opposition, address particulars, answering affidavit and question-of-law-only notice; applicant replying affidavit and further-affidavit discretion.
+- [x] Five-day hearing-allocation and registrar-notification sequence; no-opposition set-down before noon on the court day but one.
+- [x] Ex parte leave-to-oppose, urgent affidavit contents, State-defendant 15-day minimum, 24-hour return-day anticipation, Master pre-filing submission, interlocutory applications, renewal, counter-applications, oral-evidence/referral and affidavit strike-out gates.
 
 ### Additional source-specific formal models
 
@@ -63,6 +68,9 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 - [x] Rule 10: plaintiff joinder predicates, including common substantial questions of law or fact.
 - [x] Rule 15: proceedings do not terminate solely because of death, marriage or another change of party status.
 - [x] Rule 8: added selected provisional-sentence summons, defence and principal-case entry conditions.\n- [x] Rules 11–14: added selected consolidation, intervention, third-party notice and partnership/firm/association procedure models.\n- [x] Rules 16 and 16A: added selected attorney representation/withdrawal and amicus curiae notice/admission gates.\n- [x] Rules 17–18: selected combined-summons response timing and material-facts/numbered-paragraph pleading constraints.\n- [x] Rules 19–29: added source-specific partial models for notice to defend (including the stated recess exclusion and State-defendant extension), declarations, further particulars, pleas/deemed admissions, exceptions, reconvention, replication, barring, Rule 27 relief, amendments, closure of pleadings and trial set-down. These models do not yet cover every subrule or exception.\n- [x] Rules 31–32: added selected models for non-liquidated default judgment/rescission and the enumerated summary-judgment claim classes.\n- [x] Rules 33–34A: added partial models for agreed special cases/separate issues, settlement offers and tenders, acceptance/default enforcement, without-prejudice protection, and interim-payment thresholds/discretion.\n- [x] Rules 37B and 38A: added selected administrative-archiving triggers/extensions and referee-referral consent/particulars.\n- [x] Rules 42–44: added selected rescission/variation grounds, Rule 43 application/reply gates and the personal-service default for divorce/nullity process.\n- [x] Rule 36: added partial medical-examination notice and expert-evidence notice models.\n- [x] Rule 39: added selected trial non-appearance and proof/burden gates.\n- [x] Rule 41: added withdrawal and written-settlement enforcement gates.\n- [x] Rule 50: added selected civil-appeal prosecution and hearing-date timing constraints.\n- [x] Rule 10A: added the mandatory joinder and notice requirements for law and Rules Board validity challenges.\n- [x] Rule 45: added selected writ, movable attachment, inventory and sale requirements.\n- [x] Rules 49, 49A, 51 and 52: added selected High Court civil appeal deadlines, criminal full-court and magistrates’ appeal requirements, and Supreme Court of Appeal record requirements.\n- [x] Rule 58: added selected interpleader notice, minimum claim periods and applicant affidavit requirements.\n- [x] Rule 53: added selected review notice, supporting-affidavit and record-dispatch/availability constraints.\n- [x] Rules 45A and 47: added selected order-suspension and security-for-costs demand/application gates.\n- [x] Rules 59–66: added selected sworn-translator admission, certified/alternative translation, interpretation, hearing-bundle, foreign-document authentication, document-destruction, commissioner-enrolment and writ-duration models.\n- [x] Rule 67: encoded the two extant court-fee entries in cents, exactly as stated in the supplied consolidation.\n- [x] Rule 67A: added selected costs-scale default and taxation predicates.\n- [x] Rule 38: added selected subpoena, document-production, affidavit-evidence and audiovisual-link predicates.\n- [x] Rule 40: added the source-stated indigent-litigant eligibility and supporting-document gates.\n- [x] Rule 37A: added selected judicial-case-management designation, trial-readiness certification, conference-preparation and judicial-separation gates.\n- [x] Rules 47A and 64A: added the legal-aid security exemption and 30-year criminal-record archival-transfer requirements.\n- [x] Rule 71: represented repeal subject to the appended Schedule preservation exception.
+- [x] Rules 54–57A: selected criminal indictment/subpoena service, Circuit Court process, mutatis-mutandis scope, curator applications/reports/release notice and POCA curator applications.
+- [x] Rules 68–70: selected sheriff tariff values and service charges, 90-day account taxation, urgent/after-hours charges, intermediary fees/allowances, practitioner scales/reservation fees and attorney taxation.
+- [x] Schedule catalogue: all 35 First Schedule and 10 Second Schedule titles, express repeals and explicit title-level rule references; Form 2(A) is distinguished from Form 2A.
 - [x] Rules 26–27: five-day bar notice, default condition, extension and good-cause condonation model.
 - [x] Rules 30/30A: irregular-step challenge windows and ten-day non-compliance notice.
 - [x] Rule 35: discovery demand and twenty-day discovery-on-oath period.
@@ -80,7 +88,7 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 - [x] CI failure diagnosed: `lean-action` auto-configuration required a Lake manifest that the repository did not contain.
 - [x] CI workflow changed to install the declared toolchain, run `lake update`, then run `lake build`.
 - [x] Diagnosed that earlier green CI runs were false assurance: Lake reported `Nothing to build` because the package had no default target. The workflow exit code alone did not prove compilation.
-- [x] Declared the Lean library with `@[default_target]` and explicitly listed all module roots, including the civil-action sequence and trial/remedial models.\n- [ ] Verify the expanded four-module build in GitHub Actions; earlier successful CI applies only to the three-module state.
+- [x] Declared the Lean library with `@[default_target]` and explicitly listed all module roots, including the civil-action sequence and trial/remedial models.\n- [x] Expanded seven-module Lake target compiles the formalisation roots in CI; each new module is part of the default target. Latest verification is recorded in the coverage assessment below.
 
 ## 3. Outstanding formalisation work
 
