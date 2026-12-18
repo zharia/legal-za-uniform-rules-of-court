@@ -73,6 +73,24 @@ jobs:
           assert parser.labels.get("menu-close", {}).get("aria-label"), "menu close control needs an accessible name"
           print("Unique IDs, internal links and accessible search labels: PASS")
           PY
+      - name: Validate public procedural guide coverage
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          html = Path("index.html").read_text()
+          js = Path("assets/js/site.js").read_text()
+          required = ["rule-guide-4", "rule-guide-6", "rule-guide-17", "rule-guide-18", "rule-guide-19", "rule-guide-22", "rule-guide-35", "rule-guide-37", "rule-guide-39", "rule-guide-42", "rule-guide-45", "rule-guide-49"]
+          for anchor in required:
+              assert f'id="{anchor}"' in html, f"missing Rule explanation: {anchor}"
+              assert f'href="#{anchor}"' in html, f"missing navigation link: {anchor}"
+          for phrase in ("Summons received", "Notice of motion or application papers", "Discovery request or notice", "Pre-trial conference notice", "Electronic filing or delivery", "Source and version"):
+              assert phrase.lower() in html.lower(), f"missing public guide content: {phrase}"
+          for route in ("'summons'", "'application'", "'notice-defend'", "'plea'", "'discovery'", "'pretrial'", "'trial'", "'execution'", "'rescission'"):
+              assert route in js, f"missing situation finder route: {route}"
+          assert "finder-kind" in js, "situation results should identify procedural category"
+          print("Priority Rule explanations, public scenarios and finder routes: PASS")
+          PY
       - name: Verify static assets and interactive controls
         run: |
           test -s index.html
