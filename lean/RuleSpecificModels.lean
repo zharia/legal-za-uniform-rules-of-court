@@ -1924,4 +1924,172 @@ def ValidRule37ACaseManagementConference2026
     c.settlementOffersExcluded
 
 
+
+/-! ## GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
+Selected electronic-service, appeal-record and court-file gateways effective
+30 January 2026. These structures formalise the amendment text, not every
+existing requirement in the underlying rules.
+-/
+
+structure Rule49ACriminalAppealNotice2026 where
+  leaveToAppealGranted : Prop
+  daysAfterLeave : Nat
+  appellantLegallyRepresented : Prop
+  representativeElectronicallyNotifiesRegistrarAndDPP : Prop
+  representativePhysicalAndEmailAddressesProvided : Prop
+  unrepresentedAppellantElectronicallyOrConventionallyNotifies : Prop
+  fullResidentialAndPostalAddressesProvided : Prop
+  emailAddressProvidedIfAvailable : Prop
+
+def ValidRule49ACriminalAppealNotice2026
+    (n : Rule49ACriminalAppealNotice2026) : Prop :=
+  n.leaveToAppealGranted →
+    (n.daysAfterLeave ≤ 10 ∧
+      (if n.appellantLegallyRepresented then
+        (n.representativeElectronicallyNotifiesRegistrarAndDPP ∧
+          n.representativePhysicalAndEmailAddressesProvided)
+      else
+        (n.unrepresentedAppellantElectronicallyOrConventionallyNotifies ∧
+          n.fullResidentialAndPostalAddressesProvided ∧
+          n.emailAddressProvidedIfAvailable))
+
+structure Rule49ACriminalRecord2026 where
+  appealToFullCourtUnderSection315Subsection3 : Prop
+  registrarPreparesElectronicRecord : Prop
+  stateReceivesElectronicRecord : Prop
+  appellantOrRepresentativeReceivesRecord : Prop
+  prescribedFeePaid : Prop
+  appellantUnableToPay : Prop
+  recordProvidedWithoutFee : Prop
+  writtenArgumentFiledSimultaneously : Prop
+  eJusticeOperational : Prop
+  fourHardCopiesFiledIfNoEJustice : Prop
+  representedAppellantLegalRepresentativeResponsibleForRecord : Prop
+  unrepresentedAppellantDPPResponsibleForRecord : Prop
+
+def ValidRule49ACriminalRecord2026
+    (r : Rule49ACriminalRecord2026) : Prop :=
+  (r.appealToFullCourtUnderSection315Subsection3 →
+    (r.registrarPreparesElectronicRecord ∧ r.stateReceivesElectronicRecord ∧
+      r.appellantOrRepresentativeReceivesRecord)) ∧
+  (r.appellantUnableToPay → r.recordProvidedWithoutFee) ∧
+  (r.writtenArgumentFiledSimultaneously ∧
+    (r.eJusticeOperational ∨ r.fourHardCopiesFiledIfNoEJustice)) ∧
+  (r.representedAppellantLegalRepresentativeResponsibleForRecord ∨
+    r.unrepresentedAppellantDPPResponsibleForRecord)
+
+structure Rule50AppealSetDown2026 where
+  appealNoted : Prop
+  appellantAppliesWithin40Days : Prop
+  respondentAppliesBeforeExpiryOf60Days : Prop
+  appellantFailedToApply : Prop
+  noticeToAllOtherPartiesGiven : Prop
+  addressesProvidedToRegistrar : Prop
+
+def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
+  s.appealNoted →
+    ((s.appellantAppliesWithin40Days →
+        (s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar)) ∧
+      (s.respondentAppliesBeforeExpiryOf60Days →
+        s.appellantFailedToApply))
+
+inductive Rule51ServiceChannel2026
+  | eJustice
+  | email
+  | sheriffOrAuthorisedStateServer
+  | registeredPostAsLastResort
+  deriving DecidableEq, Repr
+
+structure Rule51NoticeService2026 where
+  channel : Rule51ServiceChannel2026
+  eJusticeOperationalAndAccessible : Prop
+  emailAddressProvided : Prop
+  otherMeansAvailable : Prop
+  noticeServed : Prop
+
+def ValidRule51NoticeService2026 (s : Rule51NoticeService2026) : Prop :=
+  s.noticeServed ∧
+    (match s.channel with
+    | .eJustice => s.eJusticeOperationalAndAccessible
+    | .email => s.emailAddressProvided
+    | .sheriffOrAuthorisedStateServer => True
+    | .registeredPostAsLastResort => ¬ s.otherMeansAvailable)
+
+structure Rule52ReservedQuestionRecord2026 where
+  questionOfLawReserved : Prop
+  oneCertifiedRecordCopyLodgedWithSCA : Prop
+  oneRecordCopyDeliveredToState : Prop
+  partiesAgreeOnlyPartOfRecordNecessary : Prop
+  SCAMayCallForWholeRecord : Prop
+  appellantObtainsElectronicCopy : Prop
+  appellantUnableToPay : Prop
+  copyProvidedWithoutFee : Prop
+  appellantIncarcerated : Prop
+  hardCopyServedOnCorrectionalCentreHead : Prop
+
+def ValidRule52ReservedQuestionRecord2026
+    (r : Rule52ReservedQuestionRecord2026) : Prop :=
+  r.questionOfLawReserved →
+    (r.oneCertifiedRecordCopyLodgedWithSCA ∧
+      r.oneRecordCopyDeliveredToState ∧
+      (r.partiesAgreeOnlyPartOfRecordNecessary →
+        r.SCAMayCallForWholeRecord) ∧
+      (r.appellantUnableToPay → r.copyProvidedWithoutFee) ∧
+      (r.appellantIncarcerated →
+        r.hardCopyServedOnCorrectionalCentreHead))
+
+structure Rule53ReviewRecordAccess2026 where
+  noticeOfMotionReceived : Prop
+  recordSentToRegistrarWithin15Days : Prop
+  eJusticeOperationalAndApplicantHasAccess : Prop
+  applicantHasEmailButNoEJusticeAccess : Prop
+  hardCopyRequested : Prop
+  prescribedCopyChargePaid : Prop
+  recordMadeAvailableThroughEJustice : Prop
+  recordEmailedToApplicant : Prop
+  hardCopyMadeAvailable : Prop
+  necessaryPortionsFurnishedToRegistrar : Prop
+
+def ValidRule53ReviewRecordAccess2026
+    (r : Rule53ReviewRecordAccess2026) : Prop :=
+  r.noticeOfMotionReceived →
+    (r.recordSentToRegistrarWithin15Days ∧
+      ((r.eJusticeOperationalAndApplicantHasAccess →
+          r.recordMadeAvailableThroughEJustice) ∧
+        (r.applicantHasEmailButNoEJusticeAccess →
+          r.recordEmailedToApplicant) ∧
+        (r.hardCopyRequested →
+          (r.prescribedCopyChargePaid ∧ r.hardCopyMadeAvailable)) ∧
+        r.necessaryPortionsFurnishedToRegistrar))
+
+structure Rule62CourtFileAndBundle2026 where
+  moreThanOneJudgeHearsMatter : Prop
+  additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits : Prop
+  documentsClearAndLegible : Prop
+  printedDocumentsBlackInkSingleSidedA4 : Prop
+  respondentAffidavitHasRepresentativeNameAndEmail : Prop
+  publicRequestsCourtFileAccess : Prop
+  accessByRegistrarOffice : Prop
+  accessThroughEJustice : Prop
+  accessByEmail : Prop
+  electronicTrialBundleAsPDF : Prop
+  nonPdfDocumentConvertedByPartyAgreement : Prop
+  originalNonPdfFormatRetained : Prop
+  nonEJusticeUserAssistedByServiceDesk : Prop
+
+def ValidRule62CourtFileAndBundle2026
+    (r : Rule62CourtFileAndBundle2026) : Prop :=
+  (r.moreThanOneJudgeHearsMatter →
+    r.additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits) ∧
+  r.documentsClearAndLegible ∧
+  r.printedDocumentsBlackInkSingleSidedA4 ∧
+  r.respondentAffidavitHasRepresentativeNameAndEmail ∧
+  (r.publicRequestsCourtFileAccess →
+    (r.accessByRegistrarOffice ∨ r.accessThroughEJustice ∨ r.accessByEmail)) ∧
+  (r.electronicTrialBundleAsPDF ∨
+    (r.nonPdfDocumentConvertedByPartyAgreement ∧
+      r.originalNonPdfFormatRetained)) ∧
+  r.nonEJusticeUserAssistedByServiceDesk
+
+
 end SouthAfricanUniformRules
