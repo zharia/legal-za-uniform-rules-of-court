@@ -131,8 +131,8 @@ theorem second_schedule_contains_one_expressly_repealed_form :
 
 /-! ## 2026 First Schedule addition — Form 16B
 GN R.7531, GG 54757, effective 3 July 2026. The form's operative fields
-are transcribed below as a field catalogue; optional and conditional entries
-remain distinguished in the model.
+are transcribed below as a field catalogue; conditional service and remote-
+testimony requirements are represented in the Rule 54 predicates.
 -/
 
 def form16BRecord : ScheduleEntryRecord :=
