@@ -7,4 +7,4 @@ package «uniform-rules» where
 @[default_target]
 lean_lib SouthAfricanUniformRules where
   srcDir := "lean"
-  roots := #[`SouthAfricanUniformRules, `ProceduralFramework, `RuleSpecificModels, `CivilActionSequenceModels]
+  roots := #[`SouthAfricanUniformRules, `ProceduralFramework, `RuleSpecificModels, `CivilActionSequenceModels, `TrialAndRemedialModels]
