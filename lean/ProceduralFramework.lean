@@ -647,6 +647,30 @@ def southAfricanPublicHolidayProclamations1999To2026 :
       proclamation := "Proclamation 54 of 1999"
       gazette := "GG 20032"
       publicationDate := { year := 1999, month := 5, day := 7 } }
+  , { date := { year := 2004, month := 4, day := 14 }
+      proclamation := "Proclamation 17 of 2004"
+      gazette := "GG 26075"
+      publicationDate := { year := 2004, month := 2, day := 19 } }
+  , { date := { year := 2006, month := 3, day := 1 }
+      proclamation := "Proclamation 1 of 2006"
+      gazette := "GG 28442"
+      publicationDate := { year := 2006, month := 1, day := 30 } }
+  , { date := { year := 2008, month := 5, day := 2 }
+      proclamation := "Government Notice R7 of 2008"
+      gazette := "GG 30900"
+      publicationDate := { year := 2008, month := 3, day := 20 } }
+  , { date := { year := 2009, month := 4, day := 22 }
+      proclamation := "Proclamation 17 of 2009"
+      gazette := "GG 32039"
+      publicationDate := { year := 2009, month := 3, day := 19 } }
+  , { date := { year := 2011, month := 5, day := 18 }
+      proclamation := "Proclamation 27 of 2011"
+      gazette := "GG 34127"
+      publicationDate := { year := 2011, month := 3, day := 16 } }
+  , { date := { year := 2011, month := 12, day := 27 }
+      proclamation := "Proclamation 72 of 2011"
+      gazette := "GG 34881"
+      publicationDate := { year := 2011, month := 12, day := 20 } }
   , { date := { year := 2014, month := 5, day := 7 }
       proclamation := "Proclamation 13 of 2014"
       gazette := "GG 37376"
@@ -693,8 +717,8 @@ def southAfricanDeclaredPublicHolidays (year : Nat) : List GregorianDate :=
       SouthAfricanPublicHolidayProclamation.date
   dates ++ observedMondayAfterPublicHolidays dates
 
-theorem south_african_public_holiday_proclamation_catalogue_has_ten_entries :
-    southAfricanPublicHolidayProclamations1999To2026.length = 10 := by decide
+theorem south_african_public_holiday_proclamation_catalogue_has_sixteen_dates :
+    southAfricanPublicHolidayProclamations1999To2026.length = 16 := by decide
 
 /-- Additional one-off dates must be supplied from the relevant proclamation;
     they are not guessed from the recurring statutory calendar. -/
