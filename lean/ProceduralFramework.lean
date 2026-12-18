@@ -597,6 +597,20 @@ def expressRepealProvenance : List RepealProvenance :=
   ]
 
 
+
+structure ReinstatementProvenance where
+  rule : RuleId
+  instrument : String
+  gazette : String
+  effectiveDate : String
+  deriving DecidableEq, Repr
+
+def expressReinstatementProvenance : List ReinstatementProvenance :=
+  [ { rule := .r37a, instrument := "GNR 842", gazette := "G. 42497", effectiveDate := "1 July 2019" } ]
+
+theorem express_reinstatement_provenance_has_one_entry :
+    expressReinstatementProvenance.length = 1 := by decide
+
 structure OmissionProvenance where
   rule : RuleId
   provision : String
