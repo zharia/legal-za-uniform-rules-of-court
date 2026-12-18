@@ -827,6 +827,10 @@ theorem south_african_good_friday_2027_is_public_holiday :
 theorem south_african_family_day_2027_is_public_holiday :
     isSouthAfricanPublicHoliday { year := 2027, month := 3, day := 29 } = true := by decide
 
+theorem south_african_goodwill_day_2027_observed_on_monday :
+    (southAfricanStatutoryPublicHolidays 2027).contains
+      { year := 2027, month := 12, day := 27 } := by decide
+
 theorem south_african_human_rights_day_2027_observed_on_monday :
     (southAfricanStatutoryPublicHolidays 2027).contains
       { year := 2027, month := 3, day := 22 } := by decide
