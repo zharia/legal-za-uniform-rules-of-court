@@ -128,4 +128,88 @@ theorem second_schedule_contains_one_expressly_repealed_form :
       (fun f => f.status == .repealed)).length = 1 := by
   decide
 
+
+/-! ## 2026 First Schedule addition — Form 16B
+GN R.7531, GG 54757, effective 3 July 2026. The form's operative fields
+are transcribed below as a field catalogue; optional and conditional entries
+remain distinguished in the model.
+-/
+
+def form16BRecord : ScheduleEntryRecord :=
+  { form := { schedule := .first, identifier := "16B" }
+    title := "Subpoena in criminal proceedings"
+    status := .active
+    explicitRuleReference := some { number := 54 } }
+
+def firstScheduleRecordsEffective2026 : List ScheduleEntryRecord :=
+  firstScheduleRecords ++ [form16BRecord]
+
+theorem first_schedule_effective_2026_contains_thirty_six_entries :
+    firstScheduleRecordsEffective2026.length = 36 := by
+  simp [firstScheduleRecordsEffective2026, first_schedule_contains_thirty_five_entries]
+
+inductive Form16BField
+  | division
+  | caseNumber
+  | courtLocation
+  | courtroomNumber
+  | trialDate
+  | trialTime
+  | physicalCourtAddress
+  | uniqueReferenceNumber
+  | policeStation
+  | CASNumber
+  | accusedName
+  | offenceCharged
+  | witnessName
+  | witnessAge
+  | guardianOrAppropriateAdult
+  | witnessResidentialOrBusinessAddress
+  | witnessCellphone
+  | witnessEmail
+  | sheriffServiceInstructions
+  | serviceMethods
+  | appearanceAndAttendanceDirections
+  | remoteAudiovisualTestimonyOption
+  | section158Information
+  | stateAdvocateNameAndContact
+  | courtManagerNameAndContact
+  | booksPapersDocumentsOrObjectsToProduce
+  | witnessFeeInformation
+  | addressChangeDuty
+  | investigatingOfficerContact
+  | section183Consequences
+  | nonAttendanceConsequences
+  | subpoenaExplanationConfirmation
+  | authorisedOfficerSignatureAndCapacity
+  | recipientSignatureAndCapacity
+  | officialReturnOfService
+  | personalOrSubstitutedServiceDetails
+  | affixingAndPriorAttemptDetails
+  | agreedEmailOrCellphoneDeliveryProof
+  | audiovisualLinkTransmissionProof
+  deriving DecidableEq, Repr
+
+def form16BFields : List Form16BField :=
+  [ .division, .caseNumber, .courtLocation, .courtroomNumber, .trialDate,
+    .trialTime, .physicalCourtAddress, .uniqueReferenceNumber, .policeStation,
+    .CASNumber, .accusedName, .offenceCharged, .witnessName, .witnessAge,
+    .guardianOrAppropriateAdult, .witnessResidentialOrBusinessAddress,
+    .witnessCellphone, .witnessEmail, .sheriffServiceInstructions, .serviceMethods,
+    .appearanceAndAttendanceDirections, .remoteAudiovisualTestimonyOption,
+    .section158Information, .stateAdvocateNameAndContact, .courtManagerNameAndContact,
+    .booksPapersDocumentsOrObjectsToProduce, .witnessFeeInformation, .addressChangeDuty,
+    .investigatingOfficerContact, .section183Consequences, .nonAttendanceConsequences,
+    .subpoenaExplanationConfirmation, .authorisedOfficerSignatureAndCapacity,
+    .recipientSignatureAndCapacity, .officialReturnOfService,
+    .personalOrSubstitutedServiceDetails, .affixingAndPriorAttemptDetails,
+    .agreedEmailOrCellphoneDeliveryProof, .audiovisualLinkTransmissionProof ]
+
+theorem form16B_field_catalogue_has_forty_entries :
+    form16BFields.length = 40 := by decide
+
+theorem form16B_field_catalogue_has_no_duplicate_fields :
+    form16BFields.Nodup := by decide
+
+
 end SouthAfricanUniformRules
