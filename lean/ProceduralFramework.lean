@@ -219,6 +219,13 @@ inductive TimeUnit
   | courtFixedPeriod
   deriving DecidableEq, Repr
 
+/-- Rule 1's default counting unit for an unqualified period expressed in days.
+    A rule-specific context may expressly select another unit. -/
+def rule1DefaultDayUnit : TimeUnit := .courtDays
+
+theorem rule1_unqualified_day_period_defaults_to_court_days :
+    rule1DefaultDayUnit = .courtDays := rfl
+
 structure TimeRequirement where
   amount : Nat
   unit : TimeUnit
