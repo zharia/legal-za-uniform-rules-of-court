@@ -61,7 +61,7 @@ These are navigation and source-index improvements; they do not expand the scope
 
 ## Public procedural guide and Rule explanations (18 December 2026)
 
-- `index.html#common-situations` contains the common-document orientation guide and eleven priority Rule explanations (Rules 4, 6, 17, 18, 19, 22, 35, 37, 39, 42, 45 and 49). Content is static semantic HTML, so the core explanations remain available without JavaScript.
+- `index.html#common-situations` contains the common-document orientation guide and twelve priority Rule explanations (Rules 4, 6, 17, 18, 19, 22, 35, 37, 39, 42, 45 and 49). Content is static semantic HTML, so the core explanations remain available without JavaScript.
 - Each Rule explanation follows the public workstream structure: plain-language function, purpose/context, broad coverage, boundaries/misconceptions, related Rules, source/version notes and review date. It links directly to the supplied base-text location and the relevant Gazette instrument where applicable.
 - The guide separates action proceedings, application proceedings, trial preparation, post-judgment enforcement/challenges and electronic process. It expressly identifies the 2026 proposed Rule 1/4 changes as proposals only, not operative law.
 - The existing situation finder has been expanded with direct routes for summonses, applications, notices of intention to defend, pleas, discovery, pre-trial conferences, trials, execution and rescission/variation. Results now identify the procedural category and reinforce source/document verification. Existing search query support and the shared Rule/Schedule index loading path are retained.
