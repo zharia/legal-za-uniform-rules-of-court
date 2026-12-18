@@ -36,6 +36,8 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Remaining work and acceptance criteria
 
+- [x] Added `docs/LEAN_MODEL_PROVENANCE.md`, inventorying all 1,448 declarations across the seven Lean build modules and linking rule-specific groups to source-line/Gazette references where identified. `scripts/check-lean-provenance.py` compares the inventory against the actual module declarations and line numbers; the checker is part of the legal-coverage CI. The inventory is a first-pass crosswalk, not proof that every declaration has an exact paragraph-level primary-source citation.
+
 - [x] Prepared `docs/INDEPENDENT_LEGAL_REVIEW_PACK.md` for a suitably qualified independent South African High Court procedural-law reviewer. It defines scope, source cut-off, review method, findings schema and sign-off requirements. No reviewer has been engaged; this acceptance criterion remains externally blocked.
 - [x] Prepared `docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md` with the manual visual, keyboard, screen-reader, contrast, zoom, cross-browser and link-review matrix. The actual human inspection and sign-off remain outstanding.
 
