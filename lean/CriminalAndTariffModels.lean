@@ -314,6 +314,128 @@ def ValidIntermediarySubsistenceClaim (s : IntermediarySubsistenceClaim) : Prop 
   ((s.absentForTwentyFourHoursOrMore ∨ s.absentForLessThanTwentyFourHours) →
     s.fullAbsencePeriodClaimed)
 
+
+/-! ## Rule 68: percentage commissions, travel and possession -/
+
+def rule68PercentOfCents (amountCents basisPoints : Nat) : Nat :=
+  amountCents * basisPoints / 10000
+
+def rule68ImmovableSaleCommissionCents (proceedsCents : Nat) : Nat :=
+  if proceedsCents = 0 then 0 else
+    let firstBand := min proceedsCents 10000000
+    let afterFirst := proceedsCents - firstBand
+    let secondBand := min afterFirst 30000000
+    let balance := afterFirst - secondBand
+    let raw := rule68PercentOfCents firstBand 600 +
+      rule68PercentOfCents secondBand 350 +
+      rule68PercentOfCents balance 150
+    min 4000000 (max 300000 raw)
+
+def rule68MovableSaleCommissionCents (proceedsCents : Nat) : Nat :=
+  let firstBand := min proceedsCents 1500000
+  let balance := proceedsCents - firstBand
+  min 63400
+    (rule68PercentOfCents firstBand 900 +
+      rule68PercentOfCents balance 600)
+
+def rule68MovablePaymentOnPresentationCommissionCents
+    (amountPaidCents : Nat) : Nat :=
+  if amountPaidCents = 0 then 0
+  else min 97400 (max 10000 (rule68PercentOfCents amountPaidCents 900))
+
+def rule68MovableWithdrawalAfterAttachmentCommissionCents
+    (propertyValueCents writAmountCents : Nat) : Nat :=
+  min 67200
+    (rule68PercentOfCents (min propertyValueCents writAmountCents) 300)
+
+def rule68MovablePaymentAfterAttachmentCommissionCents
+    (amountPaidCents : Nat) : Nat :=
+  if amountPaidCents = 0 then 0
+  else min 97400 (max 10000 (rule68PercentOfCents amountPaidCents 900))
+
+def rule68MoneyExecutionCommissionCents (amountTakenCents : Nat) : Nat :=
+  min 97400 (rule68PercentOfCents amountTakenCents 900)
+
+theorem rule68_immovable_sale_commission_has_R3000_minimum :
+    rule68ImmovableSaleCommissionCents 10000 = 300000 := by decide
+
+theorem rule68_immovable_sale_commission_has_R40000_cap :
+    rule68ImmovableSaleCommissionCents 1000000000 = 4000000 := by decide
+
+theorem rule68_movable_sale_commission_has_R634_cap :
+    rule68MovableSaleCommissionCents 100000000 = 63400 := by decide
+
+theorem rule68_movable_payment_commission_has_R100_minimum :
+    rule68MovablePaymentOnPresentationCommissionCents 1000 = 10000 := by decide
+
+theorem rule68_movable_payment_commission_has_R974_cap :
+    rule68MovablePaymentAfterAttachmentCommissionCents 100000000 = 97400 := by decide
+
+structure SheriffTravelOrigin where
+  sheriffOfficeWithinAllocatedJurisdiction : Prop
+  officeDistanceMetres : Nat
+  nearestCourtHouseDistanceMetres : Nat
+  distanceMeasuredFromSheriffOffice : Prop
+  distanceMeasuredFromNearestCourtHouse : Prop
+
+def ValidSheriffTravelOrigin (t : SheriffTravelOrigin) : Prop :=
+  (t.sheriffOfficeWithinAllocatedJurisdiction ∧
+      t.officeDistanceMetres < t.nearestCourtHouseDistanceMetres →
+    t.distanceMeasuredFromSheriffOffice) ∧
+  (¬ (t.sheriffOfficeWithinAllocatedJurisdiction ∧
+      t.officeDistanceMetres < t.nearestCourtHouseDistanceMetres) →
+    t.distanceMeasuredFromNearestCourtHouse)
+
+structure SheriffSharedJourneyAllocation where
+  multipleProcessesCapableOfSameJourney : Prop
+  travelAllowanceApportionedFairlyAndEquitably : Prop
+  serviceFeeChargedForEachServiceOrAttempt : Prop
+
+def ValidSheriffSharedJourneyAllocation
+    (a : SheriffSharedJourneyAllocation) : Prop :=
+  a.multipleProcessesCapableOfSameJourney →
+    (a.travelAllowanceApportionedFairlyAndEquitably ∧
+      a.serviceFeeChargedForEachServiceOrAttempt)
+
+structure SheriffPostageCharge where
+  criminalProcess : Prop
+  postageChargedCents : Nat
+  civilPostageAtPostalTariff : Prop
+
+def ValidSheriffPostageCharge (p : SheriffPostageCharge) : Prop :=
+  (p.criminalProcess → p.postageChargedCents = 0) ∧
+  (¬ p.criminalProcess → p.civilPostageAtPostalTariff)
+
+structure SheriffPossessionCharge where
+  officerLeftInPossession : Prop
+  daysInPossession : Nat
+  officerFeeCentsPerDay : Nat
+  noOfficerLeftInPossession : Prop
+  noSecurityBondTaken : Prop
+  propertyRemainsUnderSheriffSupervision : Prop
+  supervisionFeeCentsPerDay : Nat
+  reasonableRemovalAndStorageExpensesCents : Nat
+  reasonableLivestockTendingExpensesCents : Nat
+
+def ValidSheriffPossessionCharge (p : SheriffPossessionCharge) : Prop :=
+  (p.officerLeftInPossession →
+    p.officerFeeCentsPerDay ≤ 18500) ∧
+  ((p.noOfficerLeftInPossession ∧ p.noSecurityBondTaken ∧
+      p.propertyRemainsUnderSheriffSupervision) →
+    p.supervisionFeeCentsPerDay = 8000)
+
+structure SheriffInventoryCharge where
+  hoursOrPartsForInventory : Nat
+  inventoryFeeCents : Nat
+  assistanceNecessary : Prop
+  daysOfAssistance : Nat
+  assistanceFeeCentsPerDay : Nat
+
+def ValidSheriffInventoryCharge (i : SheriffInventoryCharge) : Prop :=
+  i.inventoryFeeCents ≤ i.hoursOrPartsForInventory * 18500 ∧
+  (i.assistanceNecessary →
+    i.assistanceFeeCentsPerDay ≤ 18500)
+
 /-! ## Rule 69 — legal-practitioner appearance tariff -/
 
 inductive PractitionerFeeScale
