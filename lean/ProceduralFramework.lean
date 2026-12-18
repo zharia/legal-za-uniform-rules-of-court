@@ -756,10 +756,6 @@ theorem public_holiday_catalogue_contains_2026_local_government_election_day :
     (southAfricanDeclaredPublicHolidays 2026).contains
       { year := 2026, month := 11, day := 4 } = true := by decide
 
-theorem 2026_local_government_election_day_is_not_a_court_day :
-    isSouthAfricanCourtDayDate
-      { year := 2026, month := 11, day := 4 } = false := by decide
-
 
 theorem public_holiday_catalogue_contains_1999_election_day :
     (southAfricanDeclaredPublicHolidays 1999).contains
@@ -1385,6 +1381,10 @@ def isSouthAfricanCourtDayDate (date : GregorianDate)
   | none => false
   | some .saturday | some .sunday => false
   | some _ => !isSouthAfricanPublicHoliday date additionalDeclaredHolidays
+
+theorem 2026_local_government_election_day_is_not_a_court_day :
+    isSouthAfricanCourtDayDate
+      { year := 2026, month := 11, day := 4 } = false := by decide
 
 def adjustSouthAfricanDeadlineExpiry (baseDate : GregorianDate)
     (adjustment : DeadlineExpiryAdjustment) (adjustmentFuel : Nat)
