@@ -319,6 +319,8 @@ structure ProvisionalSentenceSummons where
   daysFromServiceToAppearance : Nat
   supportingDocumentsAnnexedAndServed : Prop
   setDownBeforeNoonOnCourtDayButOne : Prop
+  issuedByRegistrar : Prop
+  Rule17Subrules3And4AppliedMutatisMutandis : Prop
 
 def ValidProvisionalSentenceSummons
     (s : ProvisionalSentenceSummons) : Prop :=
@@ -326,7 +328,8 @@ def ValidProvisionalSentenceSummons
   s.summonsSubstantiallyInForm3 ∧
   s.daysFromServiceToAppearance ≥ 10 ∧
   s.supportingDocumentsAnnexedAndServed ∧
-  s.setDownBeforeNoonOnCourtDayButOne
+  s.setDownBeforeNoonOnCourtDayButOne ∧ s.issuedByRegistrar ∧
+  s.Rule17Subrules3And4AppliedMutatisMutandis
 
 structure ProvisionalSentenceDefence where
   defendantDisputesLiability : Prop
@@ -347,13 +350,71 @@ structure PrincipalCaseEntry where
   defendantWishesToEnterPrincipalCase : Prop
   noticeWithinTwoMonths : Prop
   pleaWithinTenDaysAfterNotice : Prop
+  provisionalSentenceBecameFinalJudgment : Prop
+  plaintiffSecurityLapsed : Prop
+
+def MayEnterPrincipalCase (p : PrincipalCaseEntry) : Prop :=
+  p.provisionalSentenceGranted ∧
+    p.amountAndTaxedCostsPaidOrSecurityNotFurnished ∧
+    p.defendantWishesToEnterPrincipalCase
 
 def ValidPrincipalCaseEntry (p : PrincipalCaseEntry) : Prop :=
-  (p.provisionalSentenceGranted ∧
-    p.amountAndTaxedCostsPaidOrSecurityNotFurnished ∧
-    p.defendantWishesToEnterPrincipalCase) →
-      (p.noticeWithinTwoMonths ∧ p.pleaWithinTenDaysAfterNotice)
+  (MayEnterPrincipalCase p ∧ p.noticeWithinTwoMonths →
+    p.pleaWithinTenDaysAfterNotice) ∧
+  (MayEnterPrincipalCase p ∧
+      (¬ p.noticeWithinTwoMonths ∨ ¬ p.pleaWithinTenDaysAfterNotice) →
+    (p.provisionalSentenceBecameFinalJudgment ∧ p.plaintiffSecurityLapsed))
 
+
+
+structure ProvisionalSentenceAdmission where
+  defendantAdmitsLiabilityAtHearing : Prop
+  signedAdmissionFiledWithRegistrar : Prop
+  admissionWitnessedByDefendantAttorneyNotActingForOppositeParty : Prop
+  unwitnessedAdmissionVerifiedByAffidavit : Prop
+  courtGivesFinalJudgment : Prop
+
+def ValidProvisionalSentenceAdmission
+    (a : ProvisionalSentenceAdmission) : Prop :=
+  (a.signedAdmissionFiledWithRegistrar →
+    (a.admissionWitnessedByDefendantAttorneyNotActingForOppositeParty ∨
+      a.unwitnessedAdmissionVerifiedByAffidavit)) ∧
+  ((a.defendantAdmitsLiabilityAtHearing ∨
+      a.signedAdmissionFiledWithRegistrar) →
+    a.courtGivesFinalJudgment)
+
+structure ProvisionalSentenceSignatureEvidence where
+  courtHearsOralEvidence : Prop
+  authenticityOfDefendantOrAgentSignatureAtIssue : Prop
+  authorityOfDefendantAgentAtIssue : Prop
+
+def ValidProvisionalSentenceSignatureEvidence
+    (e : ProvisionalSentenceSignatureEvidence) : Prop :=
+  e.courtHearsOralEvidence →
+    (e.authenticityOfDefendantOrAgentSignatureAtIssue ∨
+      e.authorityOfDefendantAgentAtIssue)
+
+structure ProvisionalSentenceRefusal where
+  courtRefusesProvisionalSentence : Prop
+  pleaOrderedWithinStatedTime : Prop
+  costsOrderMadeAsJust : Prop
+  ordinaryPleadingAndTrialRulesApplyThereafter : Prop
+
+def ValidProvisionalSentenceRefusal
+    (r : ProvisionalSentenceRefusal) : Prop :=
+  r.courtRefusesProvisionalSentence →
+    r.ordinaryPleadingAndTrialRulesApplyThereafter
+
+structure ProvisionalSentenceRestitutionSecurity where
+  defendantDemandsSecurity : Prop
+  plaintiffFurnishesSecurity : Prop
+  securitySatisfiesRegistrar : Prop
+  judgmentAmountPaid : Prop
+
+def ValidProvisionalSentenceRestitutionSecurity
+    (s : ProvisionalSentenceRestitutionSecurity) : Prop :=
+  s.defendantDemandsSecurity →
+    (s.plaintiffFurnishesSecurity ∧ s.securitySatisfiesRegistrar)
 
 /-! ## Rule 11 — consolidation of actions -/
 
