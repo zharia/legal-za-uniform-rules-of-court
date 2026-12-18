@@ -1178,11 +1178,14 @@ structure ImmovableSaleCompletion where
   executionCostsDeductedFirst : Prop
   preferentCreditorsPaidInLegalPriority : Prop
   otherWritCreditorsPaidInStatutoryPriority : Prop
+  interestedPersonObjectsToPlan : Prop
   objectionNotifiedBeforeInspectionPeriodExpires : Prop
+  objectionParticularsServedOnSheriffAndInterestedParties : Prop
   reviewBroughtWithinTenDaysAfterInspectionPeriod : Prop
   reviewOnTenDaysNotice : Prop
   judgeConfirmsOrAmendsPlan : Prop
-  noObjectionOrPlanConfirmedOrAmended : Prop
+  noObjectionToPlan : Prop
+  partiesSignifyConcurrenceInPlan : Prop
   conveyancerCertifiesTransfer : Prop
   sheriffPaysOutAccordingToPlan : Prop
   sheriffOrRepresentativePurchasesProperty : Prop
@@ -1210,10 +1213,13 @@ def ValidImmovableSaleCompletion (s : ImmovableSaleCompletion) : Prop :=
       s.executionCostsDeductedFirst ∧
       s.preferentCreditorsPaidInLegalPriority ∧
       s.otherWritCreditorsPaidInStatutoryPriority))) ∧
-  (s.objectionNotifiedBeforeInspectionPeriodExpires →
-    (s.reviewBroughtWithinTenDaysAfterInspectionPeriod ∧
+  (s.interestedPersonObjectsToPlan →
+    (s.objectionNotifiedBeforeInspectionPeriodExpires ∧
+      s.objectionParticularsServedOnSheriffAndInterestedParties ∧
+      s.reviewBroughtWithinTenDaysAfterInspectionPeriod ∧
       s.reviewOnTenDaysNotice ∧ s.judgeConfirmsOrAmendsPlan)) ∧
-  (s.noObjectionOrPlanConfirmedOrAmended ∧ s.conveyancerCertifiesTransfer →
+  ((s.noObjectionToPlan ∨ s.partiesSignifyConcurrenceInPlan ∨
+      s.judgeConfirmsOrAmendsPlan) ∧ s.conveyancerCertifiesTransfer →
     s.sheriffPaysOutAccordingToPlan) ∧
   ¬ s.sheriffOrRepresentativePurchasesProperty ∧
   s.allRule46PeriodsAreCourtDays
