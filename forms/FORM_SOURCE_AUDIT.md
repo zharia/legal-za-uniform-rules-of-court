@@ -1,6 +1,6 @@
 # Schedule form source audit
 
-**Research cut-off:** 18 December 2026  
+**Research cut-off:** 19 December 2026  
 **Scope:** First and Second Schedules to the High Court Uniform Rules.
 
 ## Finding
@@ -50,7 +50,7 @@ GN R.7531 supplies the complete Form 16B text in the Gazette itself. The reposit
 
 The remaining source-specific dependency is narrow:
 
-- Obtain and compare the primary Gazette form page for Form 25 under GN R.518/2009. The current working transcription is based on the 26 June 2009 Juta consolidation, which identifies the substitution instrument.
+- Obtain and compare the primary Gazette form page for Form 25 under GN R.518/2009. The official South African Government notices index independently confirms that GN R.518 is in GG 32208 dated 8 May 2009; a search located the official Gazette's related GN R.516 PDF, but that is a different instrument and cannot be substituted for R.518. The actual R.518 page set (especially Gazette pp. 59–65) has not yet been retrieved and image-compared. The current working transcription remains secondary-source-derived and is not certified.
 - Independently proofread all working transcriptions against primary Gazette page images, including current Forms 2, 2(A) and 17.
 - Complete field-level schemas, validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 
