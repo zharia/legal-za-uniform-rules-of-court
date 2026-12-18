@@ -19,7 +19,7 @@ This file is the authoritative work ledger for the formalisation. A topic is not
 
 ## 2. Formalisation completed to date
 
-The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean/ProceduralFramework.lean` and `lean/RuleSpecificModels.lean`.
+The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean/ProceduralFramework.lean`, `lean/RuleSpecificModels.lean` and `lean/CivilActionSequenceModels.lean`.
 
 ### Rule 1 — foundational vocabulary
 
@@ -62,7 +62,7 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 - [x] Rule 7: authority-to-act challenge routes and the late-challenge leave/good-cause/pre-judgment conditions.
 - [x] Rule 10: plaintiff joinder predicates, including common substantial questions of law or fact.
 - [x] Rule 15: proceedings do not terminate solely because of death, marriage or another change of party status.
-- [x] Rules 17–18: combined-summons response timing and material-facts/numbered-paragraph pleading constraints.
+- [x] Rules 17–18: selected combined-summons response timing and material-facts/numbered-paragraph pleading constraints.\n- [x] Rules 19–29: added source-specific partial models for notice to defend (including the stated recess exclusion and State-defendant extension), declarations, further particulars, pleas/deemed admissions, exceptions, reconvention, replication, barring, Rule 27 relief, amendments, closure of pleadings and trial set-down. These models do not yet cover every subrule or exception.\n- [x] Rules 31–32: added selected models for non-liquidated default judgment/rescission and the enumerated summary-judgment claim classes.
 - [x] Rules 26–27: five-day bar notice, default condition, extension and good-cause condonation model.
 - [x] Rules 30/30A: irregular-step challenge windows and ten-day non-compliance notice.
 - [x] Rule 35: discovery demand and twenty-day discovery-on-oath period.
@@ -80,7 +80,7 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 - [x] CI failure diagnosed: `lean-action` auto-configuration required a Lake manifest that the repository did not contain.
 - [x] CI workflow changed to install the declared toolchain, run `lake update`, then run `lake build`.
 - [x] Diagnosed that earlier green CI runs were false assurance: Lake reported `Nothing to build` because the package had no default target. The workflow exit code alone did not prove compilation.
-- [x] Declared the Lean library with `@[default_target]` and explicitly listed all three module roots. The first genuine CI compilation exposed Lean errors in the newly compiled modules; those errors are being corrected. A successful full build is still pending.
+- [x] Declared the Lean library with `@[default_target]` and explicitly listed all module roots, including the civil-action sequence models.\n- [ ] Verify the expanded four-module build in GitHub Actions; earlier successful CI applies only to the three-module state.
 
 ## 3. Outstanding formalisation work
 
@@ -159,4 +159,4 @@ The source formalisation is complete only when:
 - the complete project builds in CI; and
 - an independent legal/source review has checked the encoding against the supplied text.
 
-**Current completion assessment:** groundwork and a foundational subset are complete, and the current Lean project builds successfully in CI. Full formalisation is not complete. The outstanding work above is substantive, not merely polish.
+**Current completion assessment:** repository groundwork, the foundational subset and a first partial model of Rules 19–29 and 31–32 are complete as code. The expanded four-module build is pending CI verification. Full formalisation is not complete: most operative subrules across Rules 1–71 remain unmodelled, the Schedule contents are not formally represented, temporal arithmetic and amendment-effective-date semantics are incomplete, and independent legal review has not occurred. The outstanding work above is substantive, not merely polish.
