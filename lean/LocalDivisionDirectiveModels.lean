@@ -58,6 +58,7 @@ structure NorthWestTrialDateRequest where
   allocationWithinSevenDays : Prop
   enquiryMadeAfterDelay : Prop
   reportToJudgePresidentAfterNoResponse : Prop
+  noResponseWithinSevenDaysAfterEnquiry : Prop
   noticeOfSetDownWithinFifteenDays : Prop
   courtFileIndexedAndPaginated : Prop
   fileReadyAtLeastFiveDaysBeforeHearing : Prop
@@ -65,7 +66,8 @@ structure NorthWestTrialDateRequest where
 def ValidNorthWestTrialDateRequest (r : NorthWestTrialDateRequest) : Prop :=
   (r.trialDateAllocated →
     (r.writtenRequestFiled ∧ r.allocationWithinSevenDays)) ∧
-  (r.reportToJudgePresidentAfterNoResponse → r.enquiryMadeAfterDelay) ∧
+  (r.reportToJudgePresidentAfterNoResponse →
+    (r.enquiryMadeAfterDelay ∧ r.noResponseWithinSevenDaysAfterEnquiry)) ∧
   (r.noticeOfSetDownWithinFifteenDays → r.trialDateAllocated) ∧
   (r.fileReadyAtLeastFiveDaysBeforeHearing → r.courtFileIndexedAndPaginated)
 
@@ -111,6 +113,13 @@ theorem north_west_new_proceeding_requires_form27_notice
     m.initiatingProcessAccompaniedByForm27 :=
   h.1 newProceeding
 
+theorem north_west_new_proceeding_requires_response_before_plea_or_opposition
+    (m : NorthWestMediationRecord)
+    (h : ValidNorthWestMediationRecord m)
+    (newProceeding : m.newActionOrApplication) :
+    m.responseFiledBeforePleaOrOpposingPapers :=
+  h.2.1 newProceeding
+
 theorem north_west_mediation_requires_signed_joint_minute_within_five_days
     (m : NorthWestMediationRecord)
     (h : ValidNorthWestMediationRecord m)
@@ -146,6 +155,7 @@ def NorthWestAutomaticCaseManagementReferral
   r.certifiedComplex ∨ r.partyRequestedInWriting ∨ r.judgeDirectedReferral
 
 structure NorthWestCaseManagementReadiness where
+  firstCaseManagementConferenceHeld : Prop
   questionnaireFiledAtLeastTenDaysBeforeConference : Prop
   questionnaireDeliveredToAllParties : Prop
   timetableUsesActualCalendarDates : Prop
@@ -163,6 +173,10 @@ structure NorthWestCaseManagementReadiness where
 
 def ValidNorthWestCaseManagementReadiness
     (r : NorthWestCaseManagementReadiness) : Prop :=
+  (r.firstCaseManagementConferenceHeld →
+    (r.questionnaireFiledAtLeastTenDaysBeforeConference ∧
+      r.questionnaireDeliveredToAllParties ∧
+      r.timetableUsesActualCalendarDates)) ∧
   (r.trialReadinessCertificateIssued →
     (r.pleadingsClosed ∧
       r.discoveryAndInspectionComplete ∧
@@ -203,9 +217,12 @@ theorem north_west_interlocutory_application_does_not_automatically_suspend_time
 structure NorthWestFilingRecord where
   filingDateOnOrAfter13April2026 : Prop
   filedThroughEJustice : Prop
+  serviceOnOrAfter13April2026 : Prop
+  servedThroughEJustice : Prop
 
 def ValidNorthWestFilingRecord (f : NorthWestFilingRecord) : Prop :=
-  f.filingDateOnOrAfter13April2026 → f.filedThroughEJustice
+  (f.filingDateOnOrAfter13April2026 → f.filedThroughEJustice) ∧
+  (f.serviceOnOrAfter13April2026 → f.servedThroughEJustice)
 
 theorem north_west_post_commencement_filing_requires_ejustice
     (f : NorthWestFilingRecord)
@@ -213,6 +230,13 @@ theorem north_west_post_commencement_filing_requires_ejustice
     (afterCommencement : f.filingDateOnOrAfter13April2026) :
     f.filedThroughEJustice :=
   h afterCommencement
+
+theorem north_west_post_commencement_service_requires_ejustice
+    (f : NorthWestFilingRecord)
+    (h : ValidNorthWestFilingRecord f)
+    (afterCommencement : f.serviceOnOrAfter13April2026) :
+    f.servedThroughEJustice :=
+  h.2 afterCommencement
 
 theorem north_west_non_ejustice_filing_after_commencement_is_noncompliant
     (f : NorthWestFilingRecord)
