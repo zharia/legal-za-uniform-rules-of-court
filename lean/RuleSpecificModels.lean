@@ -2077,6 +2077,7 @@ structure Rule62CourtFileAndBundle2026 where
   electronicTrialBundlePrepared : Prop
   electronicTrialBundleAsPDF : Prop
   nonPdfDocumentInBundle : Prop
+  documentCannotBeConvertedToPDF : Prop
   nonPdfDocumentConvertedByPartyAgreement : Prop
   originalNonPdfFormatRetained : Prop
   nonEJusticeUserNeedsAssistance : Prop
@@ -2092,9 +2093,14 @@ def ValidRule62CourtFileAndBundle2026
     r.respondentAffidavitHasRepresentativeNameAndEmail) ∧
   (r.publicRequestsCourtFileAccess →
     (r.accessByRegistrarOffice ∨ r.accessThroughEJustice ∨ r.accessByEmail)) ∧
-  (r.electronicTrialBundlePrepared → r.electronicTrialBundleAsPDF) ∧
+  (r.electronicTrialBundlePrepared →
+    (r.electronicTrialBundleAsPDF ∨
+      (r.documentCannotBeConvertedToPDF ∧
+        r.nonPdfDocumentConvertedByPartyAgreement ∧
+        r.originalNonPdfFormatRetained))) ∧
   (r.nonPdfDocumentInBundle →
-    (r.nonPdfDocumentConvertedByPartyAgreement ∧
+    (r.documentCannotBeConvertedToPDF ∧
+      r.nonPdfDocumentConvertedByPartyAgreement ∧
       r.originalNonPdfFormatRetained)) ∧
   (r.nonEJusticeUserNeedsAssistance →
     r.nonEJusticeUserAssistedByServiceDesk)
