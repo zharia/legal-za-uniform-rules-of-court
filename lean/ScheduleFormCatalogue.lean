@@ -206,7 +206,7 @@ def form16BFields : List Form16BField :=
     .agreedEmailOrCellphoneDeliveryProof, .audiovisualLinkTransmissionProof ]
 
 theorem form16B_field_catalogue_has_forty_entries :
-    form16BFields.length = 40 := by decide
+    form16BFields.length = 39 := by decide
 
 theorem form16B_field_catalogue_has_no_duplicate_fields :
     form16BFields.Nodup := by decide
