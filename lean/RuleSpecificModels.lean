@@ -2047,19 +2047,32 @@ structure Rule50AppealSetDown2026 where
   daysFromNotingAppealToRespondentApplication : Nat
   appellantFailedToApply : Prop
   appealDeemedDulyProsecutedUponApplication : Prop
+  applicationMadeInWriting : Prop
   noticeToAllOtherPartiesGiven : Prop
-  addressesProvidedToRegistrar : Prop
+  applicantLegallyRepresented : Prop
+  applicantRepresentativePhysicalAndEmailAddressesProvided : Prop
+  applicantResidentialAndPostalAddressesProvided : Prop
+  applicantHasEmailAddress : Prop
+  applicantEmailAddressProvidedIfAvailable : Prop
 
 def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
   s.appealNoted →
     (((s.appellantApplies →
         (s.daysFromNotingAppealToAppellantApplication ≤ 40 ∧
-          s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar)) ∧
+          s.noticeToAllOtherPartiesGiven)) ∧
       (s.respondentApplies →
         (s.appellantFailedToApply ∧
           s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
           s.daysFromNotingAppealToRespondentApplication ≤ 60 ∧
-          s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar))) ∧
+          s.noticeToAllOtherPartiesGiven)) ∧
+      ((s.appellantApplies ∨ s.respondentApplies) →
+        (s.applicationMadeInWriting ∧
+          (s.applicantLegallyRepresented →
+            s.applicantRepresentativePhysicalAndEmailAddressesProvided) ∧
+          (¬ s.applicantLegallyRepresented →
+            (s.applicantResidentialAndPostalAddressesProvided ∧
+              (s.applicantHasEmailAddress →
+                s.applicantEmailAddressProvidedIfAvailable))))) ∧
       ((s.appellantApplies ∨ s.respondentApplies) →
         s.appealDeemedDulyProsecutedUponApplication))
 
