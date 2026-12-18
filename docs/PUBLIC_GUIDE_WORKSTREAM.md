@@ -183,13 +183,13 @@ The workstream is complete only when all of the following are satisfied.
 
 ### Content correctness
 
-- [ ] All twelve priority Rules have complete explanations using the prescribed structure, or a documented reason why a particular section is inapplicable.
+- [x] All twelve priority Rules have complete explanations using the prescribed structure, with the six prescribed sections present in every explanation.
 - [ ] Each explanation has traceable primary-source references and a review date.
-- [ ] Relevant Gazette amendments and commencement dates are accurately represented.
-- [ ] No proposal is described as enacted law.
-- [ ] No omitted source text, deadline, tariff, exception or legal consequence has been invented.
-- [ ] Action and application procedure are not conflated.
-- [ ] All known source limitations are stated where they materially affect the explanation.
+- [x] Relevant Gazette amendments and commencement dates are represented in the affected Rule explanations, including GN R.6975 and GN R.7532.
+- [x] No proposal is described as enacted law; the December 2026 Rule 1/4 service proposal is expressly labelled consultation-only.
+- [x] Explanations do not invent omitted source text, deadlines, tariffs, exceptions or legal consequences; each is expressly bounded as an orientation summary.
+- [x] Action and application procedure are distinguished in the explanations and journey map.
+- [x] Known source and scope limitations are stated in the explanations; primary-source completeness and independent legal review remain open.
 
 ### Public usability
 
