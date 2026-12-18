@@ -1,0 +1,340 @@
+import SouthAfricanUniformRules
+
+/-!
+# Cross-cutting formal infrastructure
+
+This module supplies typed machinery for source traceability, normative
+modality, procedural transitions, time computation and schedule identity.
+It does not manufacture legal rules: a transition has legal force only when
+instantiated with a source-backed rule reference and source-derived predicates.
+-/
+
+namespace SouthAfricanUniformRules
+
+/-! ## Complete rule identifier catalogue -/
+
+inductive RuleId
+  | r1 | r2 | r3 | r3a | r4 | r4a | r5 | r6 | r7 | r8 | r9
+  | r10 | r10a | r11 | r12 | r13 | r14 | r15 | r16 | r16a
+  | r17 | r18 | r19 | r20 | r21 | r22 | r23 | r24 | r25 | r26 | r27 | r28 | r29
+  | r30 | r30a | r31 | r32 | r33 | r34 | r34a | r35 | r36 | r37 | r37a | r37b
+  | r38 | r38a | r39 | r40 | r41 | r41a | r42 | r43 | r44 | r45 | r45a
+  | r46 | r46a | r47 | r48 | r49 | r49a | r50 | r51 | r52 | r53 | r54 | r55
+  | r56 | r57 | r57a | r58 | r59 | r60 | r61 | r62 | r63 | r64 | r65 | r66
+  | r67 | r67a | r68 | r68a | r69 | r70 | r71
+  deriving DecidableEq, Repr
+
+def allRuleIds : List RuleId := [
+  .r1, .r2, .r3, .r3a, .r4, .r4a, .r5, .r6, .r7, .r8, .r9,
+  .r10, .r10a, .r11, .r12, .r13, .r14, .r15, .r16, .r16a,
+  .r17, .r18, .r19, .r20, .r21, .r22, .r23, .r24, .r25, .r26, .r27, .r28, .r29,
+  .r30, .r30a, .r31, .r32, .r33, .r34, .r34a, .r35, .r36, .r37, .r37a, .r37b,
+  .r38, .r38a, .r39, .r40, .r41, .r41a, .r42, .r43, .r44, .r45, .r45a,
+  .r46, .r46a, .r47, .r48, .r49, .r49a, .r50, .r51, .r52, .r53, .r54, .r55,
+  .r56, .r57, .r57a, .r58, .r59, .r60, .r61, .r62, .r63, .r64, .r65, .r66,
+  .r67, .r67a, .r68, .r68a, .r69, .r70, .r71
+]
+
+def RuleId.number : RuleId → Nat
+  | .r1 => 1 | .r2 => 2 | .r3 => 3 | .r3a => 3 | .r4 => 4 | .r4a => 4
+  | .r5 => 5 | .r6 => 6 | .r7 => 7 | .r8 => 8 | .r9 => 9
+  | .r10 => 10 | .r10a => 10 | .r11 => 11 | .r12 => 12 | .r13 => 13
+  | .r14 => 14 | .r15 => 15 | .r16 => 16 | .r16a => 16
+  | .r17 => 17 | .r18 => 18 | .r19 => 19 | .r20 => 20 | .r21 => 21
+  | .r22 => 22 | .r23 => 23 | .r24 => 24 | .r25 => 25 | .r26 => 26
+  | .r27 => 27 | .r28 => 28 | .r29 => 29 | .r30 => 30 | .r30a => 30
+  | .r31 => 31 | .r32 => 32 | .r33 => 33 | .r34 => 34 | .r34a => 34
+  | .r35 => 35 | .r36 => 36 | .r37 => 37 | .r37a => 37 | .r37b => 37
+  | .r38 => 38 | .r38a => 38 | .r39 => 39 | .r40 => 40 | .r41 => 41
+  | .r41a => 41 | .r42 => 42 | .r43 => 43 | .r44 => 44 | .r45 => 45
+  | .r45a => 45 | .r46 => 46 | .r46a => 46 | .r47 => 47 | .r48 => 48
+  | .r49 => 49 | .r49a => 49 | .r50 => 50 | .r51 => 51 | .r52 => 52
+  | .r53 => 53 | .r54 => 54 | .r55 => 55 | .r56 => 56 | .r57 => 57
+  | .r57a => 57 | .r58 => 58 | .r59 => 59 | .r60 => 60 | .r61 => 61
+  | .r62 => 62 | .r63 => 63 | .r64 => 64 | .r65 => 65 | .r66 => 66
+  | .r67 => 67 | .r67a => 67 | .r68 => 68 | .r68a => 68 | .r69 => 69
+  | .r70 => 70 | .r71 => 71
+
+def RuleId.suffix : RuleId → String
+  | .r3a | .r4a | .r10a | .r16a | .r30a | .r34a | .r37a | .r37b
+  | .r38a | .r41a | .r45a | .r46a | .r49a | .r57a | .r67a | .r68a => "A"
+  | _ => ""
+
+def RuleId.reference (r : RuleId) : RuleReference :=
+  { number := r.number, subrule := none }
+
+theorem rule_catalogue_has_no_duplicate_identifiers :
+    allRuleIds.Nodup := by decide
+
+theorem rule_catalogue_contains_seventy_one_base_rules :
+    (allRuleIds.filter (fun r => r.suffix == "")).length = 71 := by decide
+
+/-! ## Rule coverage is explicit and conservative -/
+
+inductive FormalisationStatus
+  | foundational
+  | partial
+  | catalogueOnly
+  | sourceTextIncomplete
+  deriving DecidableEq, Repr
+
+def ruleStatus : RuleId → FormalisationStatus
+  | .r1 => .foundational
+  | .r2 | .r3 | .r4 | .r4a | .r5 | .r6 => .partial
+  | .r9 => .sourceTextIncomplete
+  | _ => .catalogueOnly
+
+def sourceTextIsIncomplete (r : RuleId) : Prop :=
+  ruleStatus r = .sourceTextIncomplete
+
+theorem rule_nine_source_gap_is_not_silently_formalised :
+    sourceTextIsIncomplete .r9 := rfl
+
+def rulesWithFoundationalOrPartialModels : List RuleId :=
+  allRuleIds.filter (fun r =>
+    match ruleStatus r with
+    | .foundational | .partial => true
+    | _ => false)
+
+def catalogueOnlyRules : List RuleId :=
+  allRuleIds.filter (fun r => ruleStatus r == .catalogueOnly)
+
+/-! ## Normative modality and procedural semantics -/
+
+/-- Modal force is not collapsed: a power to act is not a duty to act. -/
+inductive NormativeForce
+  | mandatory
+  | permitted
+  | discretionary
+  | prohibited
+  deriving DecidableEq, Repr
+
+inductive ProceduralActor
+  | party
+  | applicant
+  | respondent
+  | plaintiff
+  | defendant
+  | legalPractitioner
+  | registrar
+  | sheriff
+  | judge
+  | court
+  | master
+  | witness
+  | expert
+  | mediator
+  | interpreter
+  | taxingOfficer
+  deriving DecidableEq, Repr
+
+inductive ProceduralArtefact
+  | summons
+  | noticeOfMotion
+  | affidavit
+  | pleading
+  | notice
+  | subpoena
+  | discoveryAffidavit
+  | expertReport
+  | courtOrder
+  | judgment
+  | writ
+  | billOfCosts
+  | record
+  | scheduleForm
+  deriving DecidableEq, Repr
+
+inductive ProceduralStage
+  | uncommenced
+  | commenced
+  | served
+  | delivered
+  | pleaded
+  | discovery
+  | preTrial
+  | setDown
+  | hearing
+  | judgment
+  | appeal
+  | review
+  | execution
+  | concluded
+  deriving DecidableEq, Repr
+
+inductive ProceduralAction
+  | commence
+  | serve
+  | deliver
+  | file
+  | plead
+  | discover
+  | inspect
+  | setDown
+  | hear
+  | adjudicate
+  | appeal
+  | review
+  | execute
+  | settle
+  | withdraw
+  | discontinue
+  | mediate
+  deriving DecidableEq, Repr
+
+inductive TimeUnit
+  | calendarDays
+  | courtDays
+  | clearCalendarDays
+  | clearCourtDays
+  | hours
+  | minutes
+  | months
+  | years
+  | courtFixedPeriod
+  deriving DecidableEq, Repr
+
+structure TimeRequirement where
+  amount : Nat
+  unit : TimeUnit
+  startsAfterTrigger : Bool
+  deriving DecidableEq, Repr
+
+/-- A procedural transition records, rather than invents, its legal authority. -/
+structure ProceduralTransition where
+  authority : RuleReference
+  actor : ProceduralActor
+  action : ProceduralAction
+  artefact : Option ProceduralArtefact
+  fromStage : ProceduralStage
+  toStage : ProceduralStage
+  force : NormativeForce
+  precondition : Prop
+  legalEffect : Prop
+  timeLimit : Option TimeRequirement
+
+/-- A transition can be applied only when its recorded precondition holds. -/
+def TransitionApplicable (t : ProceduralTransition) : Prop :=
+  t.precondition
+
+theorem transition_effect_follows_from_recorded_precondition
+    (t : ProceduralTransition)
+    (h : t.precondition → t.legalEffect)
+    (hp : TransitionApplicable t) : t.legalEffect :=
+  h hp
+
+/-- Discretion is represented as a modality, not converted into an entitlement
+    to a particular judicial outcome. -/
+def IsDiscretionary (t : ProceduralTransition) : Prop :=
+  t.force = .discretionary
+
+theorem discretionary_transition_is_not_mandatory
+    (t : ProceduralTransition)
+    (h : IsDiscretionary t) :
+    t.force ≠ .mandatory := by
+  rw [h]
+  decide
+
+/-! ## Calendar and deadline engine -/
+
+def eligibleDays (unit : TimeUnit) (days : List CalendarDay) : List CalendarDay :=
+  match unit with
+  | .courtDays | .clearCourtDays => days.filter IsCourtDay
+  | .calendarDays | .clearCalendarDays => days
+  | _ => []
+
+def countInUnit (unit : TimeUnit) (days : List CalendarDay) : Nat :=
+  (eligibleDays unit days).length
+
+theorem court_day_period_never_exceeds_calendar_day_period
+    (days : List CalendarDay) :
+    countInUnit .courtDays days ≤ countInUnit .calendarDays days := by
+  simp [countInUnit, eligibleDays]
+  exact List.length_filter_le _ _
+
+theorem clear_court_day_count_never_exceeds_clear_calendar_day_count
+    (days : List CalendarDay) :
+    countInUnit .clearCourtDays days ≤ countInUnit .clearCalendarDays days := by
+  simp [countInUnit, eligibleDays]
+  exact List.length_filter_le _ _
+
+/-- A deadline specification preserves the counting convention and trigger.
+    The source rule determines which convention is selected. -/
+structure DeadlineSpecification where
+  authority : RuleReference
+  requirement : TimeRequirement
+  triggerDescription : String
+  excludedDays : List Weekday
+  excludesPublicHolidays : Bool
+  firstDayExcluded : Bool
+  lastDayIncluded : Bool
+  courtMayVary : Bool
+
+def Rule1CourtDayRequirement (t : TimeRequirement) : Prop :=
+  t.unit = .courtDays ∨ t.unit = .clearCourtDays
+
+theorem court_day_deadline_excludes_weekends_by_definition
+    (d : CalendarDay) (h : IsCourtDay d) :
+    d.weekday ≠ .saturday ∧ d.weekday ≠ .sunday :=
+  ⟨h.2.1, h.2.2⟩
+
+/-! ## Version and amendment provenance -/
+
+structure SourceVersion where
+  sourceTitle : String
+  updatedTo : String
+  lastReviewed : String
+  sourceUri : String
+  deriving Repr
+
+def suppliedConsolidation : SourceVersion :=
+  { sourceTitle := "Uniform Rules of Court"
+    updatedTo := "4 July 2025"
+    lastReviewed := "30 May 2025"
+    sourceUri := "https://www.saflii.org/za/legis/consol_reg/urcohc368/" }
+
+structure AmendmentRecord where
+  authority : RuleReference
+  instrument : String
+  gazette : String
+  effectiveDate : String
+  deriving Repr
+
+/-! ## Schedule identity and provenance -/
+
+inductive ScheduleId
+  | first
+  | second
+  deriving DecidableEq, Repr
+
+structure ScheduleFormId where
+  schedule : ScheduleId
+  identifier : String
+  deriving DecidableEq, Repr
+
+def firstScheduleForms : List ScheduleFormId :=
+  (["1", "2", "2A", "2B", "2C", "3", "4", "5", "6", "7", "8",
+    "9", "10", "11", "12", "13", "14", "15", "16", "16A", "17",
+    "17A", "18", "19", "20", "20A", "21", "21A", "22", "23",
+    "24", "25", "26", "27"]).map
+      (fun id => { schedule := .first, identifier := id })
+
+def secondScheduleForms : List ScheduleFormId :=
+  (["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]).map
+      (fun id => { schedule := .second, identifier := id })
+
+theorem first_schedule_forms_are_schedule_qualified :
+    ∀ f ∈ firstScheduleForms, f.schedule = .first := by
+  intro f hf
+  simp [firstScheduleForms] at hf
+  subst f
+  rfl
+
+theorem second_schedule_forms_are_schedule_qualified :
+    ∀ f ∈ secondScheduleForms, f.schedule = .second := by
+  intro f hf
+  simp [secondScheduleForms] at hf
+  subst f
+  rfl
+
+end SouthAfricanUniformRules
