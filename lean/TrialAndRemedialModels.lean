@@ -626,4 +626,100 @@ def ValidCaseManagementJudicialSeparation
     (s : CaseManagementJudicialSeparation) : Prop :=
   s.sameJudgeAsTrialJudge → s.partiesAgreeInWriting
 
+
+/-! ## Rule 49 — civil appeals from the High Court -/
+
+structure HighCourtAppealLeave where
+  leaveRequestedAtJudgment : Prop
+  daysAfterOrderOrLaterReasons : Nat
+  applicationForLeaveDelivered : Prop
+  goodCauseForExtension : Prop
+
+def ValidHighCourtAppealLeave (a : HighCourtAppealLeave) : Prop :=
+  a.leaveRequestedAtJudgment ∨
+  (a.applicationForLeaveDelivered ∧
+    (a.daysAfterOrderOrLaterReasons ≤ 15 ∨ a.goodCauseForExtension))
+
+structure HighCourtAppealNotice where
+  leaveGranted : Prop
+  daysAfterLeaveGranted : Nat
+  noticeDeliveredToAllParties : Prop
+  daysToCrossAppeal : Nat
+  crossAppealDelivered : Prop
+
+def ValidHighCourtAppealNotice (a : HighCourtAppealNotice) : Prop :=
+  (a.leaveGranted →
+    (a.daysAfterLeaveGranted ≤ 20 ∧ a.noticeDeliveredToAllParties)) ∧
+  (a.noticeDeliveredToAllParties →
+    (a.crossAppealDelivered → a.daysToCrossAppeal ≤ 10))
+
+structure HighCourtAppealSetDown where
+  daysAfterNoticeOfAppeal : Nat
+  appellantAppliedForHearingDate : Prop
+  respondentAppliedAfterAppellantDefault : Prop
+  daysAfterExpiryOfAppellantSixtyDayPeriod : Nat
+  hearingDateApplicationMade : Prop
+  recordFiledAndServed : Prop
+  daysWrittenNoticeOfHearing : Nat
+
+def ValidHighCourtAppealSetDown (a : HighCourtAppealSetDown) : Prop :=
+  (a.appellantAppliedForHearingDate →
+    a.daysAfterNoticeOfAppeal ≤ 60) ∧
+  (a.respondentAppliedAfterAppellantDefault →
+    a.daysAfterExpiryOfAppellantSixtyDayPeriod ≤ 10) ∧
+  (a.hearingDateApplicationMade →
+    (a.appellantAppliedForHearingDate ∨
+      a.respondentAppliedAfterAppellantDefault) ∧
+    a.recordFiledAndServed ∧ a.daysWrittenNoticeOfHearing ≥ 20)
+
+/-! ## Rule 51 — criminal appeals from magistrates' courts -/
+
+structure MagistratesCriminalAppealNotice where
+  daysBeforeHearing : Nat
+  shorterPeriodAgreed : Prop
+  noticeServedByHandOrRegisteredPost : Prop
+
+def ValidMagistratesCriminalAppealNotice
+    (n : MagistratesCriminalAppealNotice) : Prop :=
+  (n.daysBeforeHearing ≥ 10 ∨ n.shorterPeriodAgreed) ∧
+  n.noticeServedByHandOrRegisteredPost
+
+/-! ## Rule 52 — criminal appeals to the Supreme Court of Appeal -/
+
+structure SupremeCourtCriminalAppealRecord where
+  qualifyingAppealOrReservedQuestion : Prop
+  copiesLodgedWithSupremeCourtRegistrar : Nat
+  firstRegistrarCertifiesOneCopy : Prop
+  partialRecordAgreedByAppellantAndState : Prop
+  onlyAgreedNecessaryPartsTransmitted : Prop
+
+def ValidSupremeCourtCriminalAppealRecord
+    (r : SupremeCourtCriminalAppealRecord) : Prop :=
+  r.qualifyingAppealOrReservedQuestion ∧
+  (r.partialRecordAgreedByAppellantAndState →
+    r.onlyAgreedNecessaryPartsTransmitted) ∧
+  (r.copiesLodgedWithSupremeCourtRegistrar = 6 ∧
+    r.firstRegistrarCertifiesOneCopy)
+
+/-! ## Rule 58 — interpleader -/
+
+structure InterpleaderNotice where
+  twoOrMoreAdverseClaimants : Prop
+  applicantLiableOrExpectsToBeSued : Prop
+  subjectMatterAndLiabilityStated : Prop
+  claimParticularsPeriodDays : Nat
+  furtherHearingPeriodDaysAfterClaims : Nat
+  applicantAffidavitNoInterestExceptCosts : Prop
+  applicantAffidavitNoCollusion : Prop
+  applicantUndertakesToAbideByCourtDirection : Prop
+
+def ValidInterpleaderNotice (i : InterpleaderNotice) : Prop :=
+  i.twoOrMoreAdverseClaimants ∧ i.applicantLiableOrExpectsToBeSued ∧
+  i.subjectMatterAndLiabilityStated ∧
+  i.claimParticularsPeriodDays ≥ 15 ∧
+  i.furtherHearingPeriodDaysAfterClaims ≥ 15 ∧
+  i.applicantAffidavitNoInterestExceptCosts ∧
+  i.applicantAffidavitNoCollusion ∧
+  i.applicantUndertakesToAbideByCourtDirection
+
 end SouthAfricanUniformRules
