@@ -229,11 +229,13 @@ theorem conclusion_moves_backward :
 /-- Rule 2(3): recess suspends ordinary business, subject to directed duties. -/
 structure RecessArrangement where
   ordinaryBusinessSuspended : Prop
-  judgeAvailable : Prop
-  directedDuties : Prop
+  atLeastOneJudgeAvailable : Prop
+  directedDutiesAssigned : Prop
+  judgeAvailableToPerformDirectedDuties : Prop
 
 def ValidRecessArrangement (r : RecessArrangement) : Prop :=
-  r.ordinaryBusinessSuspended ∧ r.judgeAvailable ∧ r.directedDuties
+  r.ordinaryBusinessSuspended ∧ r.atLeastOneJudgeAvailable ∧
+  (r.directedDutiesAssigned → r.judgeAvailableToPerformDirectedDuties)
 
 /-- Rule 3 office and process windows, represented in minutes after midnight. -/
 def registrarOfficeOpen (minute : Nat) (isWeekendOrHoliday : Bool) : Prop :=
@@ -244,9 +246,9 @@ def registrarOfficeOpen (minute : Nat) (isWeekendOrHoliday : Bool) : Prop :=
 def registrarProcessWindow (minute : Nat) (isWeekendOrHoliday : Bool)
     (isNoticeOfIntentionToDefend : Bool) : Prop :=
   isWeekendOrHoliday = false ∧
-    (isNoticeOfIntentionToDefend = true ∨
-      ((9 * 60 ≤ minute ∧ minute < 13 * 60) ∨
-       (14 * 60 ≤ minute ∧ minute < 15 * 60)))
+    ((9 * 60 ≤ minute ∧ minute < 13 * 60) ∨
+      (14 * 60 ≤ minute ∧
+        minute < (if isNoticeOfIntentionToDefend then 16 * 60 else 15 * 60)))
 
 theorem process_window_excludes_after_15h (minute : Nat)
     (h : registrarProcessWindow minute false false) :
@@ -257,6 +259,44 @@ theorem process_window_excludes_after_15h (minute : Nat)
   · rcases hhours with hmorning | hafternoon
     · omega
     · omega
+
+
+theorem notice_of_intention_to_defend_may_be_delivered_at_1530 :
+    registrarProcessWindow (15 * 60 + 30) false true := by
+  decide
+
+theorem notice_of_intention_to_defend_window_closes_at_1600 :
+    ¬ registrarProcessWindow (16 * 60) false true := by
+  decide
+
+structure RegistrarExceptionalAcceptance where
+  acceptedOutsideOrdinaryHours : Prop
+  exceptionalCircumstances : Prop
+  judgeDirectedAcceptance : Prop
+
+def ValidRegistrarExceptionalAcceptance
+    (a : RegistrarExceptionalAcceptance) : Prop :=
+  (a.acceptedOutsideOrdinaryHours →
+    (a.exceptionalCircumstances ∨ a.judgeDirectedAcceptance)) ∧
+  (a.judgeDirectedAcceptance → a.acceptedOutsideOrdinaryHours)
+
+structure Rule2GazetteNotice where
+  termsAndSessionsDeterminedByChiefJustice : Prop
+  noticePublishedInGazette : Prop
+  copyAffixedToRegistrarPublicNoticeBoard : Prop
+
+def ValidRule2GazetteNotice (n : Rule2GazetteNotice) : Prop :=
+  n.termsAndSessionsDeterminedByChiefJustice ∧
+  n.noticePublishedInGazette ∧ n.copyAffixedToRegistrarPublicNoticeBoard
+
+structure Rule2OutOfTermSitting where
+  sittingDuringRecessOrOtherPrescribedTime : Prop
+  judgePresidentDirectsSitting : Prop
+  expedientOrInterestsOfJustice : Prop
+
+def ValidRule2OutOfTermSitting (s : Rule2OutOfTermSitting) : Prop :=
+  s.sittingDuringRecessOrOtherPrescribedTime →
+    (s.judgePresidentDirectsSitting ∧ s.expedientOrInterestsOfJustice)
 
 /-- Modes of service expressly enumerated in Rule 4(1)(a). -/
 inductive ServiceMethod
