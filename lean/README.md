@@ -3,33 +3,32 @@
 This project formalises source-derived procedural concepts from
 [Uniform-Rules-of-Court.md](../Uniform-Rules-of-Court.md).
 
-## Scope
+## Progress and coverage
 
-The initial formal core encodes Rule 1's central definitions and machine-checkable
-invariants:
+See [FORMALISATION_PROGRESS.md](../FORMALISATION_PROGRESS.md) for the completed
+work, current coverage, known limitations and the detailed outstanding-work
+ledger. The current executable core is
+[`SouthAfricanUniformRules.lean`](SouthAfricanUniformRules.lean).
 
-- action versus application and their initiating processes;
-- combined summons and annexed particulars;
-- court-day exclusions;
-- registrar and sheriff role inclusions;
-- the conjunctive definition of delivery (service on every party **and** filing
-  the original with the registrar);
-- rule and Schedule identifiers for traceability.
-
-The formalisation is deliberately conservative. It does not claim to encode all
-71 Rules, every subrule, external legislation, amendment history, or case law.
-A theorem is only as authoritative as the source proposition it formalises.
+The current formalisation covers Rule 1's foundational vocabulary and selected
+propositions from Rules 2–6. It is not a complete formalisation of Rules 1–71
+or either Schedule.
 
 ## Build
 
-Requires Lean 4 and Lake.
+Requires the Lean 4 toolchain specified in the repository's `lean-toolchain`.
 
 ```sh
+lake update
 lake build
 ```
 
 ## Source authority
 
-The repository's supplied consolidation states that it is updated to
-4 July 2025 and was last reviewed for updates on 30 May 2025. See the source
-document for provenance and limitations.
+The supplied consolidation states that it is updated to 4 July 2025 and was
+last reviewed for updates on 30 May 2025. The Lean model represents that
+supplied source version; it does not silently incorporate later amendments,
+external statutes or case law.
+
+A successful build verifies Lean elaboration only. It does not, by itself,
+establish legal correctness or completeness.
