@@ -2208,6 +2208,16 @@ theorem rule49_security_requires_good_cause_application
     s.goodCauseShown ∧
       s.applicationToCourtGrantingLeaveOrCourtOfAppeal := h.1 hdesires
 
+
+theorem rule49_security_order_requires_prior_application_and_registrar_assessment
+    (s : Rule49AppealSecurityApplication2026)
+    (h : ValidRule49AppealSecurityApplication2026 s)
+    (horder : s.courtOrdersSecurity) :
+    s.partyDesiresSecurityForCosts ∧ s.goodCauseShown ∧
+      s.applicationToCourtGrantingLeaveOrCourtOfAppeal ∧
+      s.registrarFixesAmountWhenOrdered := h.2 horder
+
+
 inductive Rule54IndictmentIssuer2026
   | directorOfPublicProsecutions
   | privateProsecutor
