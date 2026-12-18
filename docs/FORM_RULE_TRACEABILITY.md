@@ -39,7 +39,7 @@
 | First | 20A | Notice of attachment in execution | Rule 46(8) | GN R.1272/2017, effective 22 December 2017 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 21A | Notice to cancel sale of immovable property in terms of Rule 46(11)(a) | Rule 46(11) | GN R.1272/2017, effective 22 December 2017 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 25 | Notice in terms of section 309C(9) of the Criminal Procedure Act, 1977 | None extracted | GN R.518/2009, GG 32208, pp. 64–65, effective 15 June 2009 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
-| First | 26 | Notice of intention to tax bill of costs | None extracted | GN R.107/2020, effective 9 March 2020 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
+| First | 26 | Notice of intention to tax bill of costs | None extracted | GN R.107/2020, effective 9 March 2020; Rule 41A mediation election | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 27 | Notice of agreement or opposition to mediation | None extracted | GN R.107/2020, effective 9 March 2020 | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | Second | D | Certificate of ownership and encumbrances: sale in execution of immovable property | None extracted | Department-hosted original Rules PDF, Second Schedule Form D | forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md |
 | First | 16B | Subpoena in criminal proceedings | None extracted | GN R.7531/2026, GG 54757, effective 3 July 2026 | forms/FORM_16B_CRIMINAL_SUBPOENA.md |
