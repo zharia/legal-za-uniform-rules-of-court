@@ -638,9 +638,12 @@ def ValidTrialPlaintiffAbsentOutcome
     (o : TrialPlaintiffAbsentOutcome) : Prop :=
   (o.plaintiffAbsent ∧ o.defendantAppears →
     (o.absolutionFromInstanceWithCostsGranted ∨
-      (o.defendantElectsToLeadEvidenceForFinalJudgment →
-        (o.evidenceSatisfiesCourtForFinalJudgment →
-          o.finalJudgmentGrantedForDefendant))))
+      o.defendantElectsToLeadEvidenceForFinalJudgment))
+
+def CourtMayGrantFinalJudgmentForDefendant
+    (o : TrialPlaintiffAbsentOutcome) : Prop :=
+  o.defendantElectsToLeadEvidenceForFinalJudgment ∧
+    o.evidenceSatisfiesCourtForFinalJudgment
 
 structure TrialClaimRoleEquivalence where
   claimByCounterclaimOrThirdPartyOrOtherMeans : Prop
