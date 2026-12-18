@@ -58,6 +58,8 @@ GN R.6504 also inserts the Rule 1 definition of "class action" and amends the Ru
 
 ## GN R.6753 tariff facts extracted
 
+**Primary-source gap determination:** The English Gazette text expressly prints `......` for Rule 68 item 5(d)(xi) and item 10, and `…` for Rule 70 Section D item 4. These are not extraction artefacts in the repository's source PDF: the official Gazette amendment itself preserves the omissions. GN R.6753 replaces the complete tariffs but does not supply the missing content. The search for a later official correction/clarification through the 19 December 2026 research cut-off did not locate one. Accordingly, the source investigation is closed as **unresolved law-text**, not as a tariff amount; all three entries remain `sourceTextIncomplete`/unmodelled. Source: [official GN R.6753, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf), English Gazette pp. 137 and 142 (PDF lines 176, 191 and 363–364 in the indexed text).
+
 Rule 68's replacement tariff includes, among other changes, these amounts (all in rand):
 
 - Item 1 registration: R17.00.
