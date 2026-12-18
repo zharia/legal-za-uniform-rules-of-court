@@ -517,3 +517,11 @@ The source-text gap is now six form bodies, not fourteen. Three further forms ha
 - [ ] Independently proofread all 37 transcriptions against page images.
 - [ ] Resolve legal currency for Department portal Forms 2, 2(A) and 17; obtain the GN R.518/2009 Gazette form page for Form 25; verify Form D against an authoritative source.
 - [ ] Complete field-level schemas, form validation predicates and rule-to-form traceability. Current Lean proofs establish catalogue identity and transcription availability only.
+
+
+## 13. Active Schedule catalogue coverage proof — 18 December 2026
+
+- [x] Added a combined typed identifier set for the 23 GN R.3397/2023 substitutions, 14 additional active forms and Form 16B.
+- [x] Proved by Lean that the combined set contains 38 unique identifiers and is a permutation of the active Schedule catalogue.
+- [x] Proved the active catalogue split: 28 active First Schedule entries before separately inserted Form 16B, plus 9 active Second Schedule entries; with Form 16B the current total is 29 + 9 = 38.
+- [ ] This is an identity/availability proof only. It does not establish source currency, exact field transcription, rule compliance, or legal correctness. The source qualifications in forms/FORM_SOURCE_AUDIT.md remain operative.
