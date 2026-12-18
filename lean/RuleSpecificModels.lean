@@ -2365,4 +2365,35 @@ def ValidClassActionDefinition2025
     a.classMembersBoundByOutcomeOfCommonIssues
 
 
+
+/-! ## Rule 41A — mediation election notices
+GN R.6230, GG 52750, effective 4 July 2025.
+-/
+
+structure Rule41AMediationElectionNotice2025 where
+  newActionOrApplication : Prop
+  plaintiffOrApplicantNoticeServedWithInitiatingProcess : Prop
+  plaintiffOrApplicantStatesAgreementOrOpposition : Prop
+  defendantOrRespondentNoticeServedByPleaOrAnsweringAffidavit : Prop
+  defendantOrRespondentStatesAgreementOrOpposition : Prop
+  urgentApplication : Prop
+  courtDispensesWithNoticeRequirements : Prop
+  noticesAreWithoutPrejudice : Prop
+  noticesNotFiledWithRegistrar : Prop
+
+def ValidRule41AMediationElectionNotice2025
+    (n : Rule41AMediationElectionNotice2025) : Prop :=
+  (n.newActionOrApplication →
+    (n.plaintiffOrApplicantNoticeServedWithInitiatingProcess ∧
+      n.plaintiffOrApplicantStatesAgreementOrOpposition)) ∧
+  (¬ n.urgentApplication →
+    (n.defendantOrRespondentNoticeServedByPleaOrAnsweringAffidavit ∧
+      n.defendantOrRespondentStatesAgreementOrOpposition)) ∧
+  (n.urgentApplication →
+    (n.courtDispensesWithNoticeRequirements ∨
+      (n.plaintiffOrApplicantNoticeServedWithInitiatingProcess ∧
+        n.defendantOrRespondentNoticeServedByPleaOrAnsweringAffidavit))) ∧
+  n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar
+
+
 end SouthAfricanUniformRules
