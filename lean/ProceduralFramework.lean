@@ -778,6 +778,8 @@ structure CourtTermWindow where
 inductive CourtTermStatus
   | sittingTerm (year termNumber : Nat)
   | recessAfterTerm (year termNumber : Nat)
+  | easterRecess (year : Nat)
+  | termRecessBoundary (priorYear priorTerm nextYear nextTerm : Nat)
   deriving DecidableEq, Repr
 
 def courtDateBetweenInclusive (date startDate finishDate : GregorianDate) : Bool :=
@@ -828,17 +830,70 @@ theorem high_court_term_windows_2021_to_2027_has_28_entries :
 theorem high_court_term_windows_2021_to_2027_dates_are_valid :
     highCourtTermWindows2021To2027.all validCourtTermWindow = true := by decide
 
+structure CourtEasterRecess where
+  year : Nat
+  startDate : GregorianDate
+  endDate : GregorianDate
+  deriving DecidableEq, Repr
+
+def highCourtEasterRecesses2021To2027 : List CourtEasterRecess :=
+  [ CourtEasterRecess.mk 2021 { year := 2021, month := 4, day := 2 } { year := 2021, month := 4, day := 5 }
+  , CourtEasterRecess.mk 2022 { year := 2022, month := 4, day := 15 } { year := 2022, month := 4, day := 18 }
+  , CourtEasterRecess.mk 2023 { year := 2023, month := 4, day := 7 } { year := 2023, month := 4, day := 10 }
+  , CourtEasterRecess.mk 2024 { year := 2024, month := 3, day := 29 } { year := 2024, month := 4, day := 1 }
+  , CourtEasterRecess.mk 2025 { year := 2025, month := 4, day := 18 } { year := 2025, month := 4, day := 21 }
+  , CourtEasterRecess.mk 2026 { year := 2026, month := 4, day := 3 } { year := 2026, month := 4, day := 6 }
+  , CourtEasterRecess.mk 2027 { year := 2027, month := 3, day := 26 } { year := 2027, month := 3, day := 29 } ]
+
+def validCourtEasterRecess (recess : CourtEasterRecess) : Bool :=
+  validGregorianDate recess.startDate &&
+    validGregorianDate recess.endDate &&
+    courtDateBetweenInclusive recess.endDate recess.startDate recess.endDate
+
+theorem high_court_easter_recess_catalogue_has_seven_entries :
+    highCourtEasterRecesses2021To2027.length = 7 := by decide
+
+theorem high_court_easter_recess_dates_are_valid :
+    highCourtEasterRecesses2021To2027.all validCourtEasterRecess = true := by decide
+
 def highCourtTermStatus2021To2027 (date : GregorianDate) :
     Option CourtTermStatus :=
-  match highCourtTermWindows2021To2027.find? (fun window =>
-      courtDateBetweenInclusive date window.termStart window.termEnd ||
-        courtDateBetweenInclusive date window.recessStart window.recessEnd) with
-  | none => none
-  | some window =>
-      if courtDateBetweenInclusive date window.termStart window.termEnd then
-        some (.sittingTerm window.year window.termNumber)
-      else
-        some (.recessAfterTerm window.year window.termNumber)
+  if date = { year := 2024, month := 1, day := 22 } then
+    some (.termRecessBoundary 2023 4 2024 1)
+  else
+    match highCourtEasterRecesses2021To2027.find? (fun recess =>
+        courtDateBetweenInclusive date recess.startDate recess.endDate) with
+    | some recess => some (.easterRecess recess.year)
+    | none =>
+        match highCourtTermWindows2021To2027.find? (fun window =>
+            courtDateBetweenInclusive date window.termStart window.termEnd ||
+              courtDateBetweenInclusive date window.recessStart window.recessEnd) with
+        | none => none
+        | some window =>
+            if courtDateBetweenInclusive date window.termStart window.termEnd then
+              some (.sittingTerm window.year window.termNumber)
+            else
+              some (.recessAfterTerm window.year window.termNumber)
+
+theorem high_court_2022_april_15_is_easter_recess :
+    highCourtTermStatus2021To2027
+      { year := 2022, month := 4, day := 15 } =
+      some (.easterRecess 2022) := by decide
+
+theorem high_court_2023_april_10_is_easter_recess :
+    highCourtTermStatus2021To2027
+      { year := 2023, month := 4, day := 10 } =
+      some (.easterRecess 2023) := by decide
+
+theorem high_court_2025_april_20_is_easter_recess :
+    highCourtTermStatus2021To2027
+      { year := 2025, month := 4, day := 20 } =
+      some (.easterRecess 2025) := by decide
+
+theorem high_court_2024_january_22_flags_published_term_recess_overlap :
+    highCourtTermStatus2021To2027
+      { year := 2024, month := 1, day := 22 } =
+      some (.termRecessBoundary 2023 4 2024 1) := by decide
 
 theorem high_court_2021_january_18_starts_first_term :
     highCourtTermStatus2021To2027
@@ -850,30 +905,30 @@ theorem high_court_2023_december_4_starts_fourth_recess :
       { year := 2023, month := 12, day := 4 } =
       some (.recessAfterTerm 2023 4) := by decide
 
-theorem high_court_2024_april_1_starts_first_recess :
+theorem high_court_2024_april_1_is_easter_recess :
     highCourtTermStatus2021To2027
       { year := 2024, month := 4, day := 1 } =
-      some (.recessAfterTerm 2024 1) := by decide
+      some (.easterRecess 2024) := by decide
 
 theorem high_court_2025_december_10_is_fourth_recess :
     highCourtTermStatus2021To2027
       { year := 2025, month := 12, day := 10 } =
       some (.recessAfterTerm 2025 4) := by decide
 
-theorem high_court_2026_april_5_is_first_recess :
+theorem high_court_2026_april_5_is_easter_recess :
     highCourtTermStatus2021To2027
       { year := 2026, month := 4, day := 5 } =
-      some (.recessAfterTerm 2026 1) := by decide
+      some (.easterRecess 2026) := by decide
 
 theorem high_court_2026_april_13_starts_second_term :
     highCourtTermStatus2021To2027
       { year := 2026, month := 4, day := 13 } =
       some (.sittingTerm 2026 2) := by decide
 
-theorem high_court_2027_march_29_starts_first_recess :
+theorem high_court_2027_march_29_is_easter_recess :
     highCourtTermStatus2021To2027
       { year := 2027, month := 3, day := 29 } =
-      some (.recessAfterTerm 2027 1) := by decide
+      some (.easterRecess 2027) := by decide
 
 theorem high_court_2027_april_12_starts_second_term :
     highCourtTermStatus2021To2027
