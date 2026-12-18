@@ -19,14 +19,14 @@ The supplied 4 July 2025 SAFLII consolidation includes the Schedule's form ident
 
 ## GN R.3397/2023 — primary form text now located
 
-A page-level index of all 23 substitutions is maintained in [GN_R3397_2023_FORM_SOURCE_INDEX.md](GN_R3397_2023_FORM_SOURCE_INDEX.md).
+A page-level index of all 23 substitutions is maintained in [GN_R3397_2023_FORM_SOURCE_INDEX.md](GN_R3397_2023_FORM_SOURCE_INDEX.md). Complete working transcriptions of all 23 English form bodies are now in [GN_R3397_2023_FORMS_TRANSCRIPTION.md](GN_R3397_2023_FORMS_TRANSCRIPTION.md).
 
 The English portion of GN R.3397, GG 48571, contains complete form text on Gazette pages 69–92 (internal form pages 21–44). The forms substituted there are:
 
 - **First Schedule (15):** Forms 1, 2A, 3, 7, 8, 11, 12, 13, 14, 15, 16, 18, 19, 20 and 21.
 - **Second Schedule (8):** Forms A, B, C, E, F, H, I and J.
 
-The Gazette itself is the controlling source for these 23 substituted forms. The 4 July 2025 consolidation omits their bodies, but the official 2023 Gazette PDF contains them. Outside GN R.3397, 15 active forms remain: 14 First Schedule forms and Second Schedule Form D. Form 16B is separately supplied by GN R.7531/2026, leaving 14 active forms still to be sourced (13 First Schedule forms and Form D). Three of those have Department portal PDFs (Forms 2, 2(A) and 17) whose currency is unresolved; the other 11 still lack primary form text. The Lean catalogue proves the 14-form gap and the Department portal's 14/3/1/1 currency partition. It also proves the exact remaining identifiers: First Schedule Forms 2, 2(A), 2B, 2C, 9, 10, 16A, 17, 20A, 21A, 25, 26 and 27, plus Second Schedule Form D. The portal's Form 6 PDF is excluded because that form is repealed.
+The Gazette itself is the controlling source for these 23 substituted forms. The 4 July 2025 consolidation omits their bodies, but the 2023 Gazette PDF contains them; the repository now includes a searchable English working transcription of all 23 bodies. Outside GN R.3397, 15 active forms remain: 14 First Schedule forms and Second Schedule Form D. Form 16B is separately supplied by GN R.7531/2026, leaving 14 active forms still to be sourced (13 First Schedule forms and Form D). Three of those have Department portal PDFs (Forms 2, 2(A) and 17) whose currency is unresolved; the other 11 still lack primary form text. The Lean catalogue proves the 14-form gap and the Department portal's 14/3/1/1 currency partition. It also proves the exact remaining identifiers: First Schedule Forms 2, 2(A), 2B, 2C, 9, 10, 16A, 17, 20A, 21A, 25, 26 and 27, plus Second Schedule Form D. The portal's Form 6 PDF is excluded because that form is repealed.
 
 ## Currency check of all Department-hosted PDFs
 
@@ -59,3 +59,14 @@ A future extraction must record, for every form, the controlling Gazette, public
 ## Operational rule
 
 Do not label a form “current”, “official template” or “complete” merely because a Department or third-party website hosts a PDF with the matching title. Confirm the operative version against the Gazette amendment history first.
+
+
+## Transcription milestone — 18 December 2026
+
+- [x] Transcribed all 15 First Schedule forms and 8 Second Schedule forms substituted by GN R.3397/2023 into `forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md`.
+- [x] Added a source note for every form, with Gazette page and paragraph references.
+- [x] Preserved significant legacy bracketed wording and identified source anomalies/incomplete blanks rather than silently repairing them.
+- [ ] Independently proofread each transcription against the Gazette page images. The text extraction was used as a transcription aid; this milestone is not a claim of certified verbatim accuracy.
+- [ ] Reconcile Form 21 against the later 2024 Gazette and Department portal version before treating it as current.
+
+The 23-form transcription closes the previously documented **transcription** gap for the 2023 substitution set. It does not close the separate current-source gap for the remaining 14 active forms, nor does it make the 2023 forms automatically current where later amendments may apply.
