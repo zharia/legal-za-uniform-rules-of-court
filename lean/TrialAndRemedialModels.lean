@@ -1659,8 +1659,8 @@ theorem rule49_security_requires_good_cause
     (s : Rule49AppealSecurity) :
     ValidRule49AppealSecurity s →
       (s.applicationMade → s.goodCauseShown) := by
-  intro h
-  exact h.1.2
+  intro h application
+  exact (h.1 application).2
 
 theorem rule49_registrar_fixes_ordered_security_amount
     (s : Rule49AppealSecurity) :
