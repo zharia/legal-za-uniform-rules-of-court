@@ -639,7 +639,11 @@ structure SouthAfricanPublicHolidayDeclaration where
 
 def southAfricanPublicHolidayDeclarations1999To2026 :
     List SouthAfricanPublicHolidayDeclaration :=
-  [ { date := { year := 1999, month := 12, day := 31 }
+  [ { date := { year := 1999, month := 6, day := 2 }
+      proclamation := "Proclamation R58 of 1999"
+      gazette := "GG 20079"
+      publicationDate := { year := 1999, month := 5, day := 14 } }
+  , { date := { year := 1999, month := 12, day := 31 }
       proclamation := "Proclamation 54 of 1999"
       gazette := "GG 20032"
       publicationDate := { year := 1999, month := 5, day := 7 } }
@@ -717,8 +721,12 @@ def southAfricanDeclaredPublicHolidays (year : Nat) : List GregorianDate :=
       SouthAfricanPublicHolidayDeclaration.date
   dates ++ observedMondayAfterPublicHolidays dates
 
-theorem south_african_public_holiday_declaration_catalogue_has_sixteen_dates :
-    southAfricanPublicHolidayDeclarations1999To2026.length = 16 := by decide
+theorem south_african_public_holiday_declaration_catalogue_has_seventeen_dates :
+    southAfricanPublicHolidayDeclarations1999To2026.length = 17 := by decide
+
+theorem public_holiday_catalogue_contains_1999_election_day :
+    (southAfricanDeclaredPublicHolidays 1999).contains
+      { year := 1999, month := 6, day := 2 } = true := by decide
 
 theorem public_holiday_catalogue_contains_2004_election_day :
     (southAfricanDeclaredPublicHolidays 2004).contains
