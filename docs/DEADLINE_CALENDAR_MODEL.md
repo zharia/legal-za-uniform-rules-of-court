@@ -145,3 +145,16 @@ All unqualified day periods use the Rule 1 court-day default. The new examples p
 ## Rules 47, 48, 49A and 51
 
 New date-level models cover Rule 47's 10-court-day security-furnishing period; Rule 48's 15/20/15/20/10-court-day taxation-review sequence; Rule 49A's 10-court-day criminal appeal notice; and Rule 51's 10-court-day hearing-notice lead time. The examples are awaiting CI verification.
+
+
+## Rule 46 immovable-execution sale calendar
+
+The 2024 Rule 46 execution-sale amendments now have explicit date models for:
+- the 45-court-day minimum between service of attachment notice and sale;
+- the 10-court-day period for preferent creditors and other entities to stipulate a reserve price;
+- the publication window from 15 to 5 court days before sale;
+- the execution creditor's 35-court-day conditions-of-sale preparation deadline;
+- the 25-day interested-party amendment, 20-day sheriff settlement, 15-day inspection/service, and 10-day notice/application milestones; and
+- the 24-hour notice required for an application to modify conditions of sale.
+
+The 2026 example crosses the observed Women's Day holiday for the backward sale-preparation windows. CI verification is pending.
