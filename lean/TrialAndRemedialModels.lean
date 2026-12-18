@@ -185,4 +185,123 @@ def ValidMatrimonialProcessService (s : MatrimonialProcessService) : Prop :=
   s.divorceOrNullityProcess →
     (s.personalService ∨ s.courtAuthorisedAlternativeService)
 
+
+/-! ## Rule 36 — medical examination and expert evidence -/
+
+structure MedicalExaminationNotice where
+  examinationNatureSpecified : Prop
+  examinerIdentified : Prop
+  placeSpecified : Prop
+  dateSpecified : Prop
+  daysFromNoticeToExamination : Nat
+  timeSpecified : Prop
+  ownMedicalAdviserPermitted : Prop
+  reasonableExpensesTendered : Prop
+
+def ValidMedicalExaminationNotice (m : MedicalExaminationNotice) : Prop :=
+  m.examinationNatureSpecified ∧ m.examinerIdentified ∧
+  m.placeSpecified ∧ m.dateSpecified ∧
+  m.daysFromNoticeToExamination ≥ 15 ∧ m.timeSpecified ∧
+  m.ownMedicalAdviserPermitted ∧ m.reasonableExpensesTendered
+
+structure ExpertEvidenceNotice where
+  plaintiffExpert : Bool
+  daysAfterCloseOfPleadings : Nat
+  intentionNoticeDelivered : Prop
+  summaryDelivered : Prop
+  summaryByExpert : Prop
+  summaryOwnWords : Prop
+  statementOfTruth : Prop
+  courtLeaveOrPartyConsent : Prop
+
+def ValidExpertEvidenceNotice (e : ExpertEvidenceNotice) : Prop :=
+  (if e.plaintiffExpert then
+    e.daysAfterCloseOfPleadings ≤ 30
+   else
+    e.daysAfterCloseOfPleadings ≤ 60) ∧
+  e.intentionNoticeDelivered ∧ e.summaryDelivered ∧
+  e.summaryByExpert ∧ e.summaryOwnWords ∧ e.statementOfTruth ∨
+  e.courtLeaveOrPartyConsent
+
+/-! ## Rule 39 — trial attendance and burden -/
+
+structure TrialNonAppearance where
+  plaintiffAppears : Bool
+  defendantAppears : Bool
+  plaintiffDischargesBurden : Prop
+  courtOrdersOtherwiseInInterestsOfJustice : Prop
+
+def Rule39PlaintiffAbsentRemedy (t : TrialNonAppearance) : Prop :=
+  t.plaintiffAppears = false ∧ t.defendantAppears = true
+
+def Rule39DefendantAbsentClaimProof (t : TrialNonAppearance) : Prop :=
+  t.plaintiffAppears = true ∧ t.defendantAppears = false →
+    t.plaintiffDischargesBurden
+
+/-! ## Rule 41 — withdrawal and settlement -/
+
+structure WithdrawalOfProceedings where
+  matterSetDown : Prop
+  partiesConsent : Prop
+  courtLeaveGranted : Prop
+  noticeOfWithdrawalDelivered : Prop
+  consentToCostsIncluded : Prop
+
+def ValidWithdrawal (w : WithdrawalOfProceedings) : Prop :=
+  (¬ w.matterSetDown ∨ w.partiesConsent ∨ w.courtLeaveGranted) ∧
+  w.noticeOfWithdrawalDelivered
+
+structure WrittenSettlementEnforcement where
+  settlementReducedToWriting : Prop
+  signedByPartiesOrRepresentatives : Prop
+  settlementNotCarriedOut : Prop
+  proceedingsNotWithdrawn : Prop
+  atLeastFiveDaysNotice : Prop
+
+def MayApplyForSettlementJudgment
+    (s : WrittenSettlementEnforcement) : Prop :=
+  s.settlementReducedToWriting ∧ s.signedByPartiesOrRepresentatives ∧
+  s.settlementNotCarriedOut ∧ s.proceedingsNotWithdrawn ∧
+  s.atLeastFiveDaysNotice
+
+/-! ## Rule 50 — civil appeals from magistrates' courts -/
+
+structure MagistratesCivilAppeal where
+  daysAfterNotingToProsecute : Nat
+  appealProsecuted : Prop
+  daysAfterNotingToApplyForHearingDate : Nat
+  hearingDateApplicationMade : Prop
+  daysBetweenHearingDateApplicationAndHearing : Nat
+
+def ValidMagistratesCivilAppeal (a : MagistratesCivilAppeal) : Prop :=
+  (a.appealProsecuted → a.daysAfterNotingToProsecute ≤ 60) ∧
+  (a.daysAfterNotingToApplyForHearingDate ≤ 40 →
+    a.hearingDateApplicationMade) ∧
+  (a.hearingDateApplicationMade →
+    a.daysBetweenHearingDateApplicationAndHearing ≥ 40)
+
+theorem unprosecuted_appeal_lapses_after_sixty_days
+    (a : MagistratesCivilAppeal)
+    (h : a.daysAfterNotingToProsecute > 60) :
+    ¬ a.appealProsecuted := by
+  intro hp
+  have hvalid := (ValidMagistratesCivilAppeal a).mp
+  exact (Nat.not_le_of_gt h) (hvalid hp).1
+
+/-! ## Rule 53 — review record and notice -/
+
+structure ReviewApplication where
+  noticeOfMotionDeliveredToDecisionMakerAndAffectedParties : Prop
+  supportingAffidavitStatesGroundsAndFacts : Prop
+  recordDispatchedWithinFifteenDays : Prop
+  recordMadeAvailableToApplicant : Prop
+  amendmentWithinTenDaysOfRecordAvailability : Prop
+
+def ValidReviewApplication (r : ReviewApplication) : Prop :=
+  r.noticeOfMotionDeliveredToDecisionMakerAndAffectedParties ∧
+  r.supportingAffidavitStatesGroundsAndFacts ∧
+  r.recordDispatchedWithinFifteenDays ∧
+  r.recordMadeAvailableToApplicant ∧
+  r.amendmentWithinTenDaysOfRecordAvailability
+
 end SouthAfricanUniformRules
