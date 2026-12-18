@@ -1,0 +1,72 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+root = Path(".")
+rules_data = json.loads((root / "assets/data/rules.json").read_text())
+rule_ids = {item["number"] for item in rules_data["rules"]}
+form_ids = rules_data["forms"]
+
+coverage = (root / "SOURCE_COVERAGE.md").read_text()
+rule_section = coverage.split("## Rules", 1)[1].split("## First Schedule forms", 1)[0]
+coverage_ids = {
+    match.group(1).strip()
+    for line in rule_section.splitlines()
+    if (match := re.match(r"^\\|\\s*([^|]+?)\\s*\\|", line))
+    and match.group(1).strip() != "Rule"
+}
+assert coverage_ids == rule_ids, (
+    f"source/website Rule index mismatch: missing={sorted(rule_ids-coverage_ids)}, "
+    f"extra={sorted(coverage_ids-rule_ids)}"
+)
+assert len(rule_ids) == 91
+
+impact = (root / "docs/AMENDMENT_IMPACT_MAP.md").read_text()
+impact_rows = [
+    (int(match.group(1)), line)
+    for line in impact.splitlines()
+    if (match := re.match(r"^\\|\\s*(\\d+)\\s*\\|", line))
+]
+impact_numbers = [number for number, _ in impact_rows]
+assert len(impact_numbers) == 123, f"expected 123 amendment rows, got {len(impact_numbers)}"
+assert sorted(impact_numbers) == list(range(1, 124)), "amendment impact rows are missing or duplicated"
+assert not any("Unmapped — Gazette review required" in line for _, line in impact_rows)
+
+boundary = (root / "docs/OUTSTANDING_COMPLETION_BOUNDARY.md").read_text()
+boundary_rows = [
+    int(match.group(1))
+    for line in boundary.splitlines()
+    if (match := re.match(r"^\\|\\s*(\\d+)\\s*\\|", line))
+]
+assert boundary_rows == list(range(1, 12)), "completion boundary must contain criteria 1–11 exactly once"
+
+directives = (root / "docs/LOCAL_DIVISION_DIRECTIVES.md").read_text()
+divisions = [
+    "Eastern Cape", "Free State", "Gauteng", "KwaZulu-Natal", "Limpopo",
+    "Mpumalanga", "Northern Cape", "North West", "Western Cape"
+]
+for division in divisions:
+    assert f"| {division} |" in directives, f"missing directive index for {division}"
+
+lean = (root / "lean/ScheduleFormCatalogue.lean").read_text()
+forms = (root / "forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md").read_text()
+assert 'title := "Notice in terms of section 309C(9) of the Criminal Procedure Act"' in lean
+assert 'explicitRuleReference := some { number := 51, subrule := some 5 }' in lean
+field_block = lean.split("inductive Form25Field", 1)[1].split("deriving DecidableEq, Repr", 1)[0]
+field_count = len(re.findall(r"^  \\| ", field_block, re.M))
+assert field_count == 20, f"expected 20 Form 25 fields, got {field_count}"
+assert "309C(6)" not in forms and "309(9)" not in forms
+assert "section 309C(9)" in forms
+
+source_audit = (root / "forms/FORM_SOURCE_AUDIT.md").read_text()
+assert "32208518rg9081.pdf" in source_audit
+assert "Form 25 is now image-checked" in source_audit
+assert len(form_ids) == 46
+
+print(
+    "Legal consistency audit passed: 91 Rule identities, 123 mapped amendment rows, "
+    "11 boundary criteria, nine Division directive indexes, and the primary-sourced "
+    "20-field Form 25 catalogue."
+)
