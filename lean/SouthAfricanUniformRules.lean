@@ -247,7 +247,7 @@ theorem process_window_excludes_after_15h (minute : Nat)
   rcases h with ⟨_, hwindow⟩
   rcases hwindow with hdefend | hhours
   · cases hdefend
-  · rcases hhours with hmorning | ha fternoon
+  · rcases hhours with hmorning | hafternoon
     · omega
     · omega
 
