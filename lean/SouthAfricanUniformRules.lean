@@ -848,4 +848,12 @@ def rulesAppliedToAllApplicationProceedings : List Nat := [10, 11, 12, 13, 14]
 theorem rule6_applies_rules_10_through_14 :
     rulesAppliedToAllApplicationProceedings = [10, 11, 12, 13, 14] := rfl
 
+theorem rule6_excluded_recess_dates_are_not_counted :
+    rule6CountableDays [false, true, false] false = 2 := by
+  decide
+
+theorem rule6_urgent_and_rule43_exception_counts_all_dates :
+    rule6CountableDays [false, true, false] true = 3 := by
+  decide
+
 end SouthAfricanUniformRules
