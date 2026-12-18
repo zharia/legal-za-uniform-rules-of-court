@@ -2179,4 +2179,128 @@ def ValidEJusticeAdjudication2026
     (a.adjudicatedThroughEJusticeSystem ∨ a.courtDirectsOtherwise)
 
 
+
+/-! ## 2026 amendments — Rule 49(13), Rule 54 and Form 16B
+GN R.7532 and GN R.7531, GG 54757, both effective 3 July 2026.
+-/
+
+structure Rule49AppealSecurityApplication2026 where
+  partyDesiresSecurityForCosts : Prop
+  goodCauseShown : Prop
+  applicationToCourtGrantingLeaveOrCourtOfAppeal : Prop
+  courtOrdersSecurity : Prop
+  registrarFixesAmountWhenOrdered : Prop
+
+def ValidRule49AppealSecurityApplication2026
+    (s : Rule49AppealSecurityApplication2026) : Prop :=
+  (s.partyDesiresSecurityForCosts →
+    (s.goodCauseShown ∧
+      s.applicationToCourtGrantingLeaveOrCourtOfAppeal)) ∧
+  (s.courtOrdersSecurity → s.registrarFixesAmountWhenOrdered)
+
+theorem rule49_security_requires_good_cause_application
+    (s : Rule49AppealSecurityApplication2026)
+    (h : ValidRule49AppealSecurityApplication2026 s)
+    (hdesires : s.partyDesiresSecurityForCosts) :
+    s.goodCauseShown ∧
+      s.applicationToCourtGrantingLeaveOrCourtOfAppeal := h.1 hdesires
+
+inductive Rule54IndictmentIssuer2026
+  | directorOfPublicProsecutions
+  | privateProsecutor
+  | privateProsecutorLegalRepresentative
+  deriving DecidableEq, Repr
+
+structure Rule54IndictmentProcess2026 where
+  indictmentPresented : Prop
+  issuer : Rule54IndictmentIssuer2026
+  writIssued : Prop
+  writDirectedToSheriff : Prop
+  noticeOfTrialEndorsedOrAnnexed : Prop
+  noticeSpecifiesCourtSessionAndTime : Prop
+  writIndictmentAndNoticeDeliveredToSheriff : Prop
+  copiesForEachAccused : Prop
+  privateProsecution : Prop
+  privateProsecutionServiceCostsPaidToSheriff : Prop
+
+def ValidRule54IndictmentProcess2026
+    (p : Rule54IndictmentProcess2026) : Prop :=
+  p.indictmentPresented →
+    (p.writIssued ∧ p.writDirectedToSheriff ∧
+      p.noticeOfTrialEndorsedOrAnnexed ∧
+      p.noticeSpecifiesCourtSessionAndTime ∧
+      p.writIndictmentAndNoticeDeliveredToSheriff ∧
+      p.copiesForEachAccused ∧
+      (p.privateProsecution → p.privateProsecutionServiceCostsPaidToSheriff))
+
+inductive Rule54SubpoenaIssuer2026
+  | directorOfPublicProsecutions
+  | privateProsecutor
+  | privateProsecutorLegalRepresentative
+  deriving DecidableEq, Repr
+
+inductive Rule54SubpoenaServiceMethod2026
+  | personal
+  | deliveryToPersonAtLeast16AtResidenceOrWork
+  | affixedToOuterOrPrincipalDoor
+  | emailByWitnessAgreement
+  | cellphoneByWitnessAgreement
+  deriving DecidableEq, Repr
+
+structure Rule54CriminalSubpoena2026 where
+  issuer : Rule54SubpoenaIssuer2026
+  issuedFromRegistrarOffice : Prop
+  directedToSheriff : Prop
+  deliveredToSheriffForService : Prop
+  sufficientCopiesForPersonsServed : Prop
+  privateProsecution : Prop
+  privateProsecutionCostsPaid : Prop
+  substantiallyCorrespondsWithForm16B : Prop
+  serviceMethod : Rule54SubpoenaServiceMethod2026
+  serviceBetweenSevenAndNineteenWherePossible : Prop
+  returnOfServiceSpecifiesMethod : Prop
+  returnAndOriginalFiledInDocketOrWithRegistrar : Prop
+  requiredServiceCircumstancesRecorded : Prop
+  uniqueCourtReferenceAndCaseNumber : Prop
+  appearanceDateTimeCourtAddressAndCourtroom : Prop
+  section158InformationIncluded : Prop
+  DPPNameAndContactIncluded : Prop
+  nonComplianceConsequencesIncluded : Prop
+  audiovisualLinkSentWhenAuthorised : Prop
+  proofOfLinkAndAnyResponseSubmitted : Prop
+
+def ValidRule54CriminalSubpoena2026
+    (s : Rule54CriminalSubpoena2026) : Prop :=
+  s.issuedFromRegistrarOffice ∧ s.directedToSheriff ∧
+  s.deliveredToSheriffForService ∧ s.sufficientCopiesForPersonsServed ∧
+  (s.privateProsecution → s.privateProsecutionCostsPaid) ∧
+  s.substantiallyCorrespondsWithForm16B ∧
+  s.serviceBetweenSevenAndNineteenWherePossible ∧
+  s.returnOfServiceSpecifiesMethod ∧
+  s.returnAndOriginalFiledInDocketOrWithRegistrar ∧
+  s.requiredServiceCircumstancesRecorded ∧
+  s.uniqueCourtReferenceAndCaseNumber ∧
+  s.appearanceDateTimeCourtAddressAndCourtroom ∧
+  s.section158InformationIncluded ∧
+  s.DPPNameAndContactIncluded ∧
+  s.nonComplianceConsequencesIncluded ∧
+  (s.serviceMethod = .emailByWitnessAgreement ∨
+    s.serviceMethod = .cellphoneByWitnessAgreement →
+      s.returnOfServiceSpecifiesMethod) ∧
+  (s.audiovisualLinkSentWhenAuthorised →
+    s.proofOfLinkAndAnyResponseSubmitted)
+
+structure Rule54ChangeOfTrialPlace2026 where
+  applicationToChangePlaceOfTrial : Prop
+  madeOnNotice : Prop
+  madeByDPPOrAccused : Prop
+  courtMakesAppropriateOrder : Prop
+
+def ValidRule54ChangeOfTrialPlace2026
+    (a : Rule54ChangeOfTrialPlace2026) : Prop :=
+  a.applicationToChangePlaceOfTrial →
+    (a.madeOnNotice ∧ a.madeByDPPOrAccused ∧
+      a.courtMakesAppropriateOrder)
+
+
 end SouthAfricanUniformRules
