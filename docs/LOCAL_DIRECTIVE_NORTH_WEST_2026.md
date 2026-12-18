@@ -21,7 +21,7 @@ The following is an implementation-oriented digest. Internal page references are
 | Directive | Uniform Rule link | Operative requirement / time convention | PDF pages |
 |---|---|---|---:|
 | PD 10 — Service | Rules 4–5 | Return of service is prima facie proof; prescribed publication/service evidence and personal service requirements are specified. Rule nisi/provisional-order service is to occur no later than 10 days before return date. Prior notice of provisional sequestration/liquidation applications is required subject to stated exceptions and court discretion. | 7–9 |
-| PD 12 — Motion court | Rules 6, 42, 49 | Unopposed set-down notice by 16:00 Thursday preceding hearing. Opposed applications only Thursday or Friday absent leave; allocated hearing date within 10 days of application; notice of set down served/filed within 15 days of allocation or date lapses; properly paginated/indexed file required. | 9–10 |
+| PD 12 — Motion court | Rules 6, 42 | Unopposed set-down notice by 16:00 Thursday preceding hearing. Opposed applications only Thursday or Friday absent leave; allocated hearing date within 10 days of application; notice of set down served/filed within 15 days of allocation or date lapses; properly paginated/indexed file required. | 9–10 |
 | PD 13 — Chamber book | Rules 3, 6, 31, 34, 35, 39, 40 | Enumerated applications/directives may use chamber book; disposition within 7 days of receipt; written enquiry may be made after 10 days from filing. | 10 |
 | PD 14 — Urgent applications | Rule 6(12) | Categories: ex parte where service defeats relief; extremely urgent with less than 48 hours' notice; urgent ordinarily less than 5 days' notice; semi-urgent more than 5 days' notice. Ex parte and extremely urgent may be brought any weekday; other urgent/semi-urgent matters enrolled Friday at 10:00. | 10–11 |
 | PD 15 — Trial dates and set down | Rules 17, 29, 35–37, 37A | Registrar allocates trial date within 7 days after written request; failure prompts enquiry, then report to Judge President if no response within 7 days after enquiry. Set-down notice within 15 days of allocation or date lapses. File must be indexed/paginated at least 5 days before hearing. | 11–12 |
@@ -34,7 +34,7 @@ The following is an implementation-oriented digest. Internal page references are
 | PD 20 — Early allocation | Rule 62(4) | Notice at least 30 days before hearing where volume/complexity warrants early allocation; non-compliance may result in matter not being heard and punitive costs. | 17 |
 | PD 23 — Filing and preparation | Rules 4A, 62 | Exclusive e-justice filing/service from 13 April 2026; formatting, indexing and pagination requirements. | 18 |
 | PD 24 — Settlement, withdrawal, postponement | Rule 41 | Prescribed notice/management note and e-justice filing. | 19 |
-| PD 25–25H — Appeals | Rules 48–53 | Separate leave, general, civil, criminal, reinstatement, lapsed appeal, petition and automatic/special review procedures. Rule 49(13) application-based security amendment is not replaced by this directive. | 19–22 |
+| PD 25–25H — Appeals | Rules 48–53, including Rule 49 | Separate leave, general, civil, criminal, reinstatement, lapsed appeal, petition and automatic/special review procedures. Rule 49(13) application-based security amendment is not replaced by this directive. | 19–22 |
 | PD 29 — Taxation | Rules 68–70 | Taxation process and prescribed notice/checklist annexure. | 24 |
 
 ## Machine-usable deadline and trigger catalogue
