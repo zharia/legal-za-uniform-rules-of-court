@@ -788,6 +788,7 @@ def rule68FixedTariffCatalogue : List Rule68FixedTariffEntry :=
   , { code := "6(b)", description := "Sheriff's assistant", amountCents := 19600, chargeUnit := .perDay }
   , { code := "7", description := "Return of service or execution", amountCents := 6400, chargeUnit := .perService }
   , { code := "8", description := "Bond", amountCents := 3800, chargeUnit := .fixedItem }
+  , { code := "9", description := "Necessary copies of documents per A4 page", amountCents := 900, chargeUnit := .perPage }
   , { code := "11(a)", description := "Attendance at criminal court session, daily maximum", amountCents := 71200, chargeUnit := .perDay }
   , { code := "11(b)", description := "Attendance at criminal court session, hourly rate subject to daily cap", amountCents := 15700, chargeUnit := .perHourOrPart }
   , { code := "12", description := "Letter", amountCents := 2900, chargeUnit := .perService }
@@ -797,8 +798,8 @@ def rule68FixedTariffCatalogue : List Rule68FixedTariffEntry :=
   , { code := "17", description := "Urgent service/execution additional fee", amountCents := 35000, chargeUnit := .fixedItem }
   ]
 
-theorem rule68_fixed_tariff_catalogue_has_fifty_entries :
-    rule68FixedTariffCatalogue.length = 50 := by decide
+theorem rule68_fixed_tariff_catalogue_has_fifty_one_entries :
+    rule68FixedTariffCatalogue.length = 51 := by decide
 
 inductive Rule68TariffSourceGapKind
   | omittedByEllipsis
@@ -812,13 +813,12 @@ structure Rule68TariffSourceGap where
 
 def rule68TariffSourceGaps : List Rule68TariffSourceGap :=
   [ { code := "5(d)(xi)", kind := .omittedByEllipsis }
-  , { code := "9", kind := .malformedAmount }
   , { code := "10", kind := .omittedByEllipsis }
   ]
 
 theorem rule68_tariff_source_gaps_are_explicit :
     (rule68TariffSourceGaps.map (fun gap => gap.code)) =
-      ["5(d)(xi)", "9", "10"] := rfl
+      ["5(d)(xi)", "10"] := rfl
 
 
 structure Rule68CriminalCourtAttendance where
