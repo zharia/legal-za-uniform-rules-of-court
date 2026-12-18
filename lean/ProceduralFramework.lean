@@ -239,7 +239,7 @@ theorem discretionary_transition_is_not_mandatory
 
 def eligibleDays (unit : TimeUnit) (days : List CalendarDay) : List CalendarDay :=
   match unit with
-  | .courtDays | .clearCourtDays => days.filter (fun d => decide (IsCourtDay d))
+  | .courtDays | .clearCourtDays => days.filter isCourtDayBool
   | .calendarDays | .clearCalendarDays => days
   | _ => []
 
