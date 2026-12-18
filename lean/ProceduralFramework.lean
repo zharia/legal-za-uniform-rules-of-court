@@ -368,6 +368,122 @@ theorem court_day_deadline_excludes_weekends_by_definition
     d.weekday ≠ .saturday ∧ d.weekday ≠ .sunday :=
   ⟨h.2.1, h.2.2⟩
 
+
+/-! ## Gregorian calendar arithmetic
+
+The arithmetic below supplies date mechanics, not a universal legal rule for
+how a particular procedural period is counted. Each rule must still select its
+trigger, exclusions, and month-end convention explicitly.
+-/
+
+structure GregorianDate where
+  year : Nat
+  month : Nat
+  day : Nat
+  deriving DecidableEq, Repr
+
+def gregorianLeapYear (year : Nat) : Bool :=
+  year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)
+
+def gregorianDaysInMonth (year month : Nat) : Nat :=
+  match month with
+  | 1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
+  | 4 | 6 | 9 | 11 => 30
+  | 2 => if gregorianLeapYear year then 29 else 28
+  | _ => 0
+
+def validGregorianDate (date : GregorianDate) : Bool :=
+  date.year > 0 && date.month > 0 && date.month ≤ 12 &&
+    date.day > 0 && date.day ≤ gregorianDaysInMonth date.year date.month
+
+inductive MonthEndPolicy
+  | clampToMonthEnd
+  | requireSameDayNumber
+  deriving DecidableEq, Repr
+
+/-- Add a non-negative number of calendar months. The caller must choose
+    whether an unavailable day number clamps to month-end or is rejected. -/
+def addGregorianMonths (date : GregorianDate) (months : Nat)
+    (policy : MonthEndPolicy) : Option GregorianDate :=
+  if !validGregorianDate date then none
+  else
+    let monthIndex := (date.year - 1) * 12 + (date.month - 1) + months
+    let targetYear := monthIndex / 12 + 1
+    let targetMonth := monthIndex % 12 + 1
+    let targetLastDay := gregorianDaysInMonth targetYear targetMonth
+    if date.day ≤ targetLastDay then
+      some { year := targetYear, month := targetMonth, day := date.day }
+    else
+      match policy with
+      | .clampToMonthEnd =>
+          some { year := targetYear, month := targetMonth, day := targetLastDay }
+      | .requireSameDayNumber => none
+
+def addGregorianYears (date : GregorianDate) (years : Nat)
+    (policy : MonthEndPolicy) : Option GregorianDate :=
+  addGregorianMonths date (years * 12) policy
+
+def gregorianDaysBeforeYear (year : Nat) : Nat :=
+  let completedYears := year - 1
+  365 * completedYears + completedYears / 4 -
+    completedYears / 100 + completedYears / 400
+
+def gregorianDaysBeforeMonth (year month : Nat) : Nat :=
+  let leap := gregorianLeapYear year
+  match month with
+  | 1 => 0
+  | 2 => 31
+  | 3 => if leap then 60 else 59
+  | 4 => if leap then 91 else 90
+  | 5 => if leap then 121 else 120
+  | 6 => if leap then 152 else 151
+  | 7 => if leap then 182 else 181
+  | 8 => if leap then 213 else 212
+  | 9 => if leap then 244 else 243
+  | 10 => if leap then 274 else 273
+  | 11 => if leap then 305 else 304
+  | 12 => if leap then 335 else 334
+  | _ => 0
+
+def gregorianOrdinal (date : GregorianDate) : Option Nat :=
+  if validGregorianDate date then
+    some (gregorianDaysBeforeYear date.year +
+      gregorianDaysBeforeMonth date.year date.month + date.day - 1)
+  else none
+
+/-- Difference in elapsed calendar days, when both dates are valid and
+    the finish date is not earlier than the start date. -/
+def elapsedGregorianDays (startDate finishDate : GregorianDate) : Option Nat := do
+  let startOrdinal ← gregorianOrdinal startDate
+  let finishOrdinal ← gregorianOrdinal finishDate
+  if startOrdinal ≤ finishOrdinal then some (finishOrdinal - startOrdinal)
+  else none
+
+theorem gregorian_year_1900_is_not_leap :
+    gregorianLeapYear 1900 = false := by decide
+
+theorem gregorian_year_2000_is_leap :
+    gregorianLeapYear 2000 = true := by decide
+
+theorem january_2025_plus_one_month_clamps_to_february_end :
+    addGregorianMonths { year := 2025, month := 1, day := 31 } 1
+      .clampToMonthEnd =
+      some { year := 2025, month := 2, day := 28 } := by decide
+
+theorem january_2025_plus_one_month_rejects_missing_day_when_strict :
+    addGregorianMonths { year := 2025, month := 1, day := 31 } 1
+      .requireSameDayNumber = none := by decide
+
+theorem leap_day_plus_one_year_clamps_to_february_end :
+    addGregorianYears { year := 2024, month := 2, day := 29 } 1
+      .clampToMonthEnd =
+      some { year := 2025, month := 2, day := 28 } := by decide
+
+theorem leap_year_february_day_difference :
+    elapsedGregorianDays
+      { year := 2024, month := 2, day := 28 }
+      { year := 2024, month := 3, day := 1 } = some 2 := by decide
+
 /-! ## Version and amendment provenance -/
 
 structure SourceVersion where
