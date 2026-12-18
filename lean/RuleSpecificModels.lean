@@ -2541,6 +2541,175 @@ theorem rule51_criminal_appeal_hearing_requires_10_court_days_notice :
     rule51CriminalAppealHearingNoticeLatestDate { year := 2026, month := 8, day := 31 } =
       some { year := 2026, month := 8, day := 17 } := by native_decide
 
+/-! ## Rule 46 execution-sale calendar
+GN R.5560/2024 amended the immovable-execution sale process. The periods
+below are computed as Rule 1 court days; the Rule 46(8)(d) notice is elapsed
+hours.
+-/
+
+def rule46ReservePriceStipulationDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 5 10
+    "date stated in notice to preferent creditors and other entities"
+
+def rule46ReservePriceStipulationExpiry (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule46ReservePriceStipulationDeadlineSpecification
+    noticeDate 30 .nextCourtDay 10
+
+def rule46SaleAfterAttachmentMinimumSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 7 45
+    "date notice of attachment is served"
+
+def rule46SaleEarliestDate (attachmentNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule46SaleAfterAttachmentMinimumSpecification
+    attachmentNoticeDate 80 .nextCourtDay 15
+
+def rule46SalePublicationEarliestLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 7 15
+    "date of execution sale"
+
+def rule46SalePublicationLatestLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 7 5
+    "date of execution sale"
+
+def rule46SalePublicationEarliestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46SalePublicationEarliestLeadTimeSpecification
+    saleDate 40
+
+def rule46SalePublicationLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46SalePublicationLatestLeadTimeSpecification
+    saleDate 20
+
+def rule46SheriffNoticeToCreditorsLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 7 10
+    "date of execution sale"
+
+def rule46SheriffNoticeToCreditorsLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46SheriffNoticeToCreditorsLeadTimeSpecification
+    saleDate 30
+
+def rule46ConditionsPreparationLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 8 35
+    "date of execution sale"
+
+def rule46ConditionsPreparationLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46ConditionsPreparationLeadTimeSpecification
+    saleDate 60
+
+def rule46FurtherConditionsLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 8 25
+    "date of execution sale"
+
+def rule46FurtherConditionsLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46FurtherConditionsLeadTimeSpecification
+    saleDate 45
+
+def rule46ConditionsSettlementLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 8 20
+    "date of execution sale"
+
+def rule46ConditionsSettlementLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46ConditionsSettlementLeadTimeSpecification
+    saleDate 40
+
+def rule46ConditionsInspectionLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 8 15
+    "date of execution sale"
+
+def rule46ConditionsInspectionStartDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46ConditionsInspectionLeadTimeSpecification
+    saleDate 35
+
+def rule46ConditionsServiceLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 8 15
+    "date of execution sale"
+
+def rule46ConditionsServiceLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46ConditionsServiceLeadTimeSpecification
+    saleDate 35
+
+def rule46ConditionsModificationLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 46 8 10
+    "date of execution sale"
+
+def rule46ConditionsModificationLatestDate (saleDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule46ConditionsModificationLeadTimeSpecification
+    saleDate 30
+
+def rule46ModificationApplicationNoticeDeadlineSpecification : DeadlineSpecification :=
+  { authority := { number := 46, subrule := some 8 }
+    requirement := { amount := 24, unit := .hours, startsAfterTrigger := true }
+    triggerDescription := "time application to modify conditions of sale is to be heard"
+    excludedDays := []
+    excludesPublicHolidays := false
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def rule46ModificationApplicationNoticeExpiry (noticeAt : GregorianDateTime) :
+    Option GregorianDateTime :=
+  resolveSouthAfricanDateTimeDeadline rule46ModificationApplicationNoticeDeadlineSpecification
+    noticeAt
+
+theorem rule46_reserve_price_stipulation_period_is_10_court_days :
+    rule46ReservePriceStipulationExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule46_sale_must_be_at_least_45_court_days_after_attachment_notice :
+    rule46SaleEarliestDate { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 5, day := 28 } := by native_decide
+
+theorem rule46_publication_window_starts_15_court_days_before_sale :
+    rule46SalePublicationEarliestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 7 } := by native_decide
+
+theorem rule46_publication_window_ends_5_court_days_before_sale :
+    rule46SalePublicationLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 24 } := by native_decide
+
+theorem rule46_sheriff_notice_to_creditors_is_due_10_court_days_before_sale :
+    rule46SheriffNoticeToCreditorsLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 17 } := by native_decide
+
+theorem rule46_conditions_of_sale_prepared_35_court_days_before_sale :
+    rule46ConditionsPreparationLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 7, day := 10 } := by native_decide
+
+theorem rule46_further_conditions_submitted_25_court_days_before_sale :
+    rule46FurtherConditionsLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 7, day := 24 } := by native_decide
+
+theorem rule46_conditions_settled_20_court_days_before_sale :
+    rule46ConditionsSettlementLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 7, day := 31 } := by native_decide
+
+theorem rule46_conditions_open_for_inspection_15_court_days_before_sale :
+    rule46ConditionsInspectionStartDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 7 } := by native_decide
+
+theorem rule46_conditions_served_on_debtor_15_court_days_before_sale :
+    rule46ConditionsServiceLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 7 } := by native_decide
+
+theorem rule46_conditions_modification_application_10_court_days_before_sale :
+    rule46ConditionsModificationLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 17 } := by native_decide
+
+theorem rule46_modification_application_notice_is_exactly_24_hours :
+    rule46ModificationApplicationNoticeExpiry
+      { date := { year := 2026, month := 12, day := 24 }, hour := 16, minute := 30 } =
+      some { date := { year := 2026, month := 12, day := 25 }, hour := 16, minute := 30 } := by decide
+
 def rule49AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 6 60
     "date notice of appeal is delivered"
