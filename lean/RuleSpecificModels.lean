@@ -1049,6 +1049,8 @@ structure ImmovableAttachmentProcedure where
   goodCauseAuthorisesOtherPlaceOrSheriff : Prop
   encumbrancesAndBeneficiariesAscertained : Prop
   executionCreditorNotifiedOfEncumbrances : Prop
+  sheriffRequiresTitleDocumentsFromPossessor : Prop
+  possessorDeliversDocumentsForthwith : Prop
 
 def ValidImmovableAttachmentProcedure
     (a : ImmovableAttachmentProcedure) : Prop :=
@@ -1064,7 +1066,9 @@ def ValidImmovableAttachmentProcedure
   (a.firstAttachingSheriffConductsSaleInDistrict ∨
     a.goodCauseAuthorisesOtherPlaceOrSheriff) ∧
   (a.encumbrancesAndBeneficiariesAscertained →
-    a.executionCreditorNotifiedOfEncumbrances)
+    a.executionCreditorNotifiedOfEncumbrances) ∧
+  (a.sheriffRequiresTitleDocumentsFromPossessor →
+    a.possessorDeliversDocumentsForthwith)
 
 /- Rule 46(5): preferent-creditor and municipal/body-corporate reserve-price notice. -/
 structure PreferentCreditorSaleNotice where
@@ -1101,6 +1105,7 @@ structure ImmovableSaleTimetable where
   daysBeforeSaleNoticePublished : Nat
   publicationProofDeliveredToSheriff : Prop
   noticeSentToOtherExecutionCreditorsAndKnownMortgageesAtLeastTenDaysBefore : Prop
+  noticeSentToOtherSheriffsAtLeastTenDaysBefore : Prop
   noticeAffixedAtCourtAndSalePlaceAtLeastTenDaysBefore : Prop
   conditionsPreparedAndSubmittedAtLeastThirtyFiveDaysBefore : Prop
   courtOrderedConditionsIncluded : Prop
@@ -1126,6 +1131,7 @@ def ValidImmovableSaleTimetable (s : ImmovableSaleTimetable) : Prop :=
     s.daysBeforeSaleNoticePublished ≤ 15 ∧
     s.publicationProofDeliveredToSheriff) ∧
   s.noticeSentToOtherExecutionCreditorsAndKnownMortgageesAtLeastTenDaysBefore ∧
+  s.noticeSentToOtherSheriffsAtLeastTenDaysBefore ∧
   s.noticeAffixedAtCourtAndSalePlaceAtLeastTenDaysBefore ∧
   (s.conditionsPreparedAndSubmittedAtLeastThirtyFiveDaysBefore →
     s.courtOrderedConditionsIncluded) ∧
@@ -1149,6 +1155,10 @@ structure ImmovableSaleCompletion where
   judgeCancelsSaleAndOrdersResale : Prop
   form21ANoticeAccompaniesReport : Prop
   debtorNotifiedOfCancellation : Prop
+  creditorAppliesToRecoverPurchaserDefaultLoss : Prop
+  sheriffWrittenReportOfPurchaserLoss : Prop
+  purchaserGivenWrittenNoticeOfLossReport : Prop
+  judgeAwardsPurchaserDefaultLoss : Prop
   purchaserInPossession : Prop
   sheriffAppliesForEviction : Prop
   affectedPersonsNotifiedOfEvictionApplication : Prop
@@ -1179,6 +1189,10 @@ def ValidImmovableSaleCompletion (s : ImmovableSaleCompletion) : Prop :=
     (s.purchaserDefaultsUnderConditions ∧ s.sheriffReportsDefaultToJudge ∧
       s.purchaserGivenNotice ∧ s.form21ANoticeAccompaniesReport ∧
       s.debtorNotifiedOfCancellation)) ∧
+  (s.judgeAwardsPurchaserDefaultLoss →
+    (s.creditorAppliesToRecoverPurchaserDefaultLoss ∧
+      s.sheriffWrittenReportOfPurchaserLoss ∧
+      s.purchaserGivenWrittenNoticeOfLossReport)) ∧
   (s.purchaserInPossession ∧ s.sheriffAppliesForEviction →
     s.affectedPersonsNotifiedOfEvictionApplication) ∧
   s.saleByPublicAuction ∧ s.propertySoldToHighestBidder ∧
