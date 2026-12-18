@@ -372,7 +372,6 @@ structure ProvisionalSentenceAdmission where
   signedAdmissionFiledWithRegistrar : Prop
   admissionWitnessedByDefendantAttorneyNotActingForOppositeParty : Prop
   unwitnessedAdmissionVerifiedByAffidavit : Prop
-  courtGivesFinalJudgment : Prop
 
 def ValidProvisionalSentenceAdmission
     (a : ProvisionalSentenceAdmission) : Prop :=
