@@ -82,6 +82,14 @@ theorem second_schedule_record_ids_match_catalogue :
     secondScheduleRecords.map ScheduleEntryRecord.form = secondScheduleForms := by
   decide
 
+theorem first_schedule_contains_thirty_five_entries :
+    firstScheduleRecords.length = 35 := by
+  decide
+
+theorem second_schedule_contains_ten_entries :
+    secondScheduleRecords.length = 10 := by
+  decide
+
 theorem first_schedule_contains_seven_expressly_repealed_forms :
     (firstScheduleRecords.filter
       (fun f => f.status == .repealed)).length = 7 := by
