@@ -625,6 +625,62 @@ def ValidTrialCostsPenalty (c : TrialCostsPenalty) : Prop :=
         c.overElaborationInArgument))
 
 
+
+structure TrialPlaintiffAbsentOutcome where
+  plaintiffAbsent : Prop
+  defendantAppears : Prop
+  absolutionFromInstanceWithCostsGranted : Prop
+  defendantElectsToLeadEvidenceForFinalJudgment : Prop
+  evidenceSatisfiesCourtForFinalJudgment : Prop
+  finalJudgmentGrantedForDefendant : Prop
+
+def ValidTrialPlaintiffAbsentOutcome
+    (o : TrialPlaintiffAbsentOutcome) : Prop :=
+  (o.plaintiffAbsent ∧ o.defendantAppears →
+    (o.absolutionFromInstanceWithCostsGranted ∨
+      (o.defendantElectsToLeadEvidenceForFinalJudgment →
+        (o.evidenceSatisfiesCourtForFinalJudgment →
+          o.finalJudgmentGrantedForDefendant))))
+
+structure TrialClaimRoleEquivalence where
+  claimByCounterclaimOrThirdPartyOrOtherMeans : Prop
+  claimantTreatedAsPlaintiffForDefaultAndProof : Prop
+  personClaimedAgainstTreatedAsDefendantForPlaintiffAbsence : Prop
+
+def ValidTrialClaimRoleEquivalence
+    (r : TrialClaimRoleEquivalence) : Prop :=
+  r.claimByCounterclaimOrThirdPartyOrOtherMeans →
+    (r.claimantTreatedAsPlaintiffForDefaultAndProof ∧
+      r.personClaimedAgainstTreatedAsDefendantForPlaintiffAbsence)
+
+structure TrialOpeningStatement where
+  burdenOnParty : Prop
+  partyOrOneAdvocateBrieflyOutlinesFacts : Prop
+  partyProceedsToProof : Prop
+
+def ValidTrialOpeningStatement (s : TrialOpeningStatement) : Prop :=
+  s.burdenOnParty →
+    (s.partyOrOneAdvocateBrieflyOutlinesFacts ∧ s.partyProceedsToProof)
+
+structure TrialProcedureVariation where
+  courtConsidersVariationConvenient : Prop
+  courtVariesProcedureLaidDownByRule39 : Prop
+
+def ValidTrialProcedureVariation (v : TrialProcedureVariation) : Prop :=
+  v.courtVariesProcedureLaidDownByRule39 →
+    v.courtConsidersVariationConvenient
+
+structure TrialJudgeAdvocateConference where
+  evidenceInTrialActionConcluded : Prop
+  judgeConfersWithAdvocatesInChambers : Prop
+  formAndDurationOfAddressesDiscussed : Prop
+
+def ValidTrialJudgeAdvocateConference
+    (c : TrialJudgeAdvocateConference) : Prop :=
+  c.judgeConfersWithAdvocatesInChambers →
+    (c.evidenceInTrialActionConcluded ∧
+      c.formAndDurationOfAddressesDiscussed)
+
 /-! ## Rule 41 — withdrawal and settlement -/
 
 structure WithdrawalOfProceedings where
