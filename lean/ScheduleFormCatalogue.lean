@@ -96,8 +96,11 @@ def expressScheduleRepeals : List ScheduleRepealRecord :=
 theorem schedule_repeal_provenance_has_eight_entries :
     expressScheduleRepeals.length = 8 := by decide
 
-theorem schedule_repeal_entries_match_repealed_catalogue_status :
-    (expressScheduleRepeals.map ScheduleRepealRecord.form).toList.length = 8 := by decide
+theorem schedule_repeal_provenance_matches_catalogue_status :
+    expressScheduleRepeals.map ScheduleRepealRecord.form =
+      ((firstScheduleRecords ++ secondScheduleRecords).filter
+        (fun f => f.status == .repealed)).map ScheduleEntryRecord.form := by
+  decide
 
 theorem first_schedule_record_ids_match_catalogue :
     firstScheduleRecords.map ScheduleEntryRecord.form = firstScheduleForms := by
