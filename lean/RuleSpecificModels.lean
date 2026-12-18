@@ -2260,7 +2260,6 @@ structure Rule54CriminalSubpoena2026 where
   serviceBetweenSevenAndNineteenWherePossible : Prop
   returnOfServiceSpecifiesMethod : Prop
   returnAndOriginalFiledInDocketOrWithRegistrar : Prop
-  serviceCircumstancesRequired : Prop
   requiredServiceCircumstancesRecorded : Prop
   uniqueCourtReferenceAndCaseNumber : Prop
   appearanceDateTimeCourtAddressAndCourtroom : Prop
@@ -2279,7 +2278,9 @@ def ValidRule54CriminalSubpoena2026
   s.serviceBetweenSevenAndNineteenWherePossible ∧
   s.returnOfServiceSpecifiesMethod ∧
   s.returnAndOriginalFiledInDocketOrWithRegistrar ∧
-  (s.serviceCircumstancesRequired →
+  ((s.serviceMethod = .personal ∨
+      s.serviceMethod = .deliveryToPersonAtLeast16AtResidenceOrWork ∨
+      s.serviceMethod = .affixedToOuterOrPrincipalDoor) →
     s.requiredServiceCircumstancesRecorded) ∧
   s.uniqueCourtReferenceAndCaseNumber ∧
   s.appearanceDateTimeCourtAddressAndCourtroom ∧
