@@ -57,7 +57,7 @@ def RuleId.number : RuleId → Nat
 
 def RuleId.suffix : RuleId → String
   | .r3a | .r4a | .r10a | .r16a | .r30a | .r34a | .r37a
-  | .r38a | .r41a | .r45 | .r45a | .r46a | .r47a | .r49a | .r57a | .r64a | .r67a | .r68a => "A"
+  | .r38a | .r41a | .r45a | .r46a | .r47a | .r49a | .r57a | .r64a | .r67a | .r68a => "A"
   | .r37b => "B"
   | _ => ""
 
