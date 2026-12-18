@@ -309,3 +309,15 @@ The source formalisation is complete only when:
 - [ ] Remaining work in Sections 3A–3C remains open, including missing
   authoritative tariff text, absent Schedule form bodies, jurisdiction-specific
   calendar data and independent legal review.
+
+
+## 10. Further source audit — Forms and proposed amendments (18 December 2026)
+
+- [x] Confirmed that the 4 July 2025 SAFLII consolidation's Schedule pages contain form identifiers/titles and expressly direct readers to separate PDFs; they do not supply the complete printable form bodies.
+- [x] Located the Department of Justice High Court Uniform Rules forms index. It publishes a subset of PDF eForms (including Forms 2, 2(A), 7, 8, 11–15, 17, 19, 21 and Second Schedule A–C/E/F/H), plus several repealed forms. The page does not supply every current form.
+- [x] Audited the Department's linked Form 2(A), Form 7, Form 11 and Form A PDFs against the current amendment history. The linked Form 2(A) still uses legacy Supreme Court wording and an older address/service layout, so the portal PDFs cannot be presumed to be current merely because they are hosted by the Department. They are retained as legacy reference material, not silently substituted for the Gazette forms.
+- [x] Verified the full Form 16B text and service-return alternatives directly against GN R.7531, GG 54757, pages 6–10. Its 39-field catalogue is machine-checked for count and uniqueness; its Markdown transcription remains explicitly a working template, not a facsimile.
+- [x] Added a form-source audit explaining the primary-source boundary, portal coverage and why the remaining form bodies are not safely reconstructible from titles or legacy PDFs.
+- [x] Added the Rules Board's 10 and 11 December 2026 proposals to the amendment register as proposals only: proposed Rule 1/4 service-of-process amendments (comments due 27 February 2027) and proposed online-portal sheriff interpleader tariff item (comments due 12 February 2027). Neither is treated as enacted law.
+- [ ] Obtain and verify the current official printable versions of all active First and Second Schedule forms, including versions introduced/substituted by GN R.3397/2023 and GN R.7531/2026. Do not use the legacy portal PDFs as substitutes without amendment-by-amendment reconciliation.
+- [ ] Complete exhaustive field-level models only after the current official form bodies are available and independently reconciled.
