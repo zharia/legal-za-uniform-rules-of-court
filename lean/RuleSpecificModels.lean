@@ -2266,7 +2266,10 @@ structure Rule54CriminalSubpoena2026 where
   substantiallyCorrespondsWithForm16B : Prop
   serviceMethod : Rule54SubpoenaServiceMethod2026
   serviceBetweenSevenAndNineteenWherePossible : Prop
+  witnessRequestsOriginal : Prop
+  originalExhibitedToWitness : Prop
   returnOfServiceSpecifiesMethod : Prop
+  agreedElectronicServiceProofAttached : Prop
   returnAndOriginalFiledInDocketOrWithRegistrar : Prop
   requiredServiceCircumstancesRecorded : Prop
   uniqueCourtReferenceAndCaseNumber : Prop
@@ -2289,7 +2292,11 @@ def ValidRule54CriminalSubpoena2026
     s.issuer = .directorOfPublicProsecutions) ∧
   s.substantiallyCorrespondsWithForm16B ∧
   s.serviceBetweenSevenAndNineteenWherePossible ∧
+  (s.witnessRequestsOriginal → s.originalExhibitedToWitness) ∧
   s.returnOfServiceSpecifiesMethod ∧
+  ((s.serviceMethod = .emailByWitnessAgreement ∨
+      s.serviceMethod = .cellphoneByWitnessAgreement) →
+    s.agreedElectronicServiceProofAttached) ∧
   s.returnAndOriginalFiledInDocketOrWithRegistrar ∧
   ((s.serviceMethod = .personal ∨
       s.serviceMethod = .deliveryToPersonAtLeast16AtResidenceOrWork ∨
