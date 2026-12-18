@@ -169,6 +169,7 @@ def CourtMayDetermineRefereeRemuneration
 
 structure ThingProductionSubpoena where
   thingSpecifiedInSubpoena : Prop
+  form16ASubstantiallyFollowed : Prop
   privilegeClaimed : Prop
   daysToNotifyRegistrarOfWhereabouts : Nat
   whereaboutsNotifiedToRegistrar : Prop
@@ -180,7 +181,7 @@ structure ThingProductionSubpoena where
   thingReturnedAfterInspection : Prop
 
 def ValidThingProductionSubpoena (p : ThingProductionSubpoena) : Prop :=
-  p.thingSpecifiedInSubpoena ∧
+  p.thingSpecifiedInSubpoena ∧ p.form16ASubstantiallyFollowed ∧
   (¬ p.privilegeClaimed →
     (p.daysToNotifyRegistrarOfWhereabouts ≤ 10 ∧
       p.whereaboutsNotifiedToRegistrar ∧
@@ -671,6 +672,7 @@ def ValidTrialSubpoena (s : TrialSubpoena) : Prop :=
 
 structure DocumentProductionSubpoena where
   documentSpecified : Prop
+  form16ASubstantiallyFollowed : Prop
   privilegeClaimed : Prop
   daysToLodgeWithRegistrar : Nat
   documentLodged : Prop
@@ -681,6 +683,7 @@ structure DocumentProductionSubpoena where
   documentReturnedAfterInspectionAndCopying : Prop
 
 def ValidDocumentProduction (p : DocumentProductionSubpoena) : Prop :=
+  p.documentSpecified ∧ p.form16ASubstantiallyFollowed ∧
   (¬ p.privilegeClaimed →
     (p.daysToLodgeWithRegistrar ≤ 10 ∧ p.documentLodged ∧
       p.registrarSetsProtectiveInspectionConditions ∧
