@@ -105,7 +105,7 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rule 68: 50 source-visible fixed sheriff tariff entries, separate percentage commissions, travel origin/apportionment, postage, insurance, bank charges, possession, inventory, urgent and criminal-attendance constraints. The source gaps and malformed item 9 amount are explicit; no values are invented.
 - [x] Rule 69: practitioner appearance scales and reservation-fee percentages.
 - [x] Rule 70: 28 source-visible attorney tariff entries, percentage tiers, historical tariff periods, taxation jurisdiction, bills/certificates, wasted costs, misbehaviour, page-count and taxation-period rules. Section D4 remains omitted in the supplied text.
-- [x] Schedule catalogue: all 35 First Schedule and 10 Second Schedule titles, express repeals and explicit title-level rule references; Form 2(A) is distinguished from Form 2A.
+- [x] Schedule catalogue: all 35 First Schedule and 10 Second Schedule titles, express repeal status and eight dated repeal records; Form 2(A) is distinguished from Form 2A. A Lean theorem proves the repeal records match the eight forms marked repealed in the catalogue.
 - [x] Rules 26–27: five-day bar notice, default condition, extension and good-cause condonation model.
 - [x] Rules 30/30A: irregular-step challenge windows and ten-day non-compliance notice.
 - [x] Rule 35: discovery demand and twenty-day discovery-on-oath period.
@@ -194,9 +194,7 @@ cannot responsibly be reconstructed from titles alone.
   repeal status; distinguish First Schedule Form 2(A) from Form 2A.
 - [ ] Extend source-location metadata from rule headings to every Lean
   predicate, structure field, theorem and source paragraph.
-- [ ] Parse and type amendment annotations as dated, source-linked records;
-  prevent a historical rule text from being confused with the consolidated
-  text effective on a chosen date.
+- [ ] Parse and type the full amendment history as dated, source-linked records; current repeal/omission provenance covers the expressly annotated repeal/omission entries but does not yet reconstruct every amendment event or permit arbitrary historical-version queries.
 
 ### C. Temporal semantics and verification
 
