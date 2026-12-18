@@ -63,10 +63,10 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 43 | Interim relief in matrimonial matters | 3856 | Partial model |
 | 44 | Divorce actions and annulment of marriages | 3915 | Partial model |
 | 45 | Execution – General and movables | 3928 | Catalogue only |
-| 45A | Suspension of orders by the court | 4178 | Catalogue only |
+| 45A | Suspension of orders by the court | 4178 | Partial model |
 | 46 | Execution – Immovable property | 4187 | Catalogue only |
 | 46A | Execution against residential immovable property | 4491 | Catalogue only |
-| 47 | Security for costs | 4690 | Catalogue only |
+| 47 | Security for costs | 4690 | Partial model |\n| 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Catalogue only |
 | 48 | Review of taxation | 4723 | Catalogue only |
 | 49 | Civil appeals from the High Court | 4796 | Catalogue only |
 | 49A | Criminal appeals to the full court | 4986 | Catalogue only |
@@ -80,16 +80,16 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Catalogue only |
 | 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Catalogue only |
 | 58 | Interpleader | 5648 | Catalogue only |
-| 59 | Sworn translators | 5735 | Catalogue only |
-| 60 | Translation of documents | 5776 | Catalogue only |
-| 61 | Interpretation of evidence | 5793 | Catalogue only |
-| 62 | Filing, preparation and inspection of documents | 5811 | Catalogue only |
-| 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Catalogue only |
-| 64 | Destruction of documents | 5916 | Catalogue only |
-| 65 | Commissioners of the Court | 5931 | Catalogue only |
-| 66 | Duration of writs of execution | 5944 | Catalogue only |
+| 59 | Sworn translators | 5735 | Partial model |
+| 60 | Translation of documents | 5776 | Partial model |
+| 61 | Interpretation of evidence | 5793 | Partial model |
+| 62 | Filing, preparation and inspection of documents | 5811 | Partial model |
+| 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Partial model |
+| 64 | Destruction of documents | 5916 | Partial model |\n| 64A | Transfer of criminal records to archives | 5922 | Catalogue only |
+| 65 | Commissioners of the Court | 5931 | Partial model |
+| 66 | Duration of writs of execution | 5944 | Partial model |
 | 67 | Tariff of court fees | 5953 | Catalogue only |
-| 67A | Costs | 5979 | Catalogue only |
+| 67A | Costs | 5979 | Partial model |
 | 68 | Tariff for sheriffs | 6039 | Catalogue only |
 | 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Catalogue only |
 | 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Catalogue only |
