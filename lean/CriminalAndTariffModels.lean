@@ -266,6 +266,7 @@ def ValidIntermediaryCourtFee (f : IntermediaryCourtFee) : Prop :=
   f.feeCentsClaimed ≤ min (f.hoursOrPartsAttended * 21000) 168000
 
 structure IntermediaryTravelClaim where
+  journeyActuallyAndNecessarilyTaken : Prop
   publicTransportUsed : Prop
   leastExpensiveFareShortestRoute : Prop
   privateTransportUsed : Prop
@@ -278,6 +279,7 @@ structure IntermediaryTravelClaim where
   reasonableActualParkingOrTollCost : Prop
 
 def ValidIntermediaryTravelClaim (t : IntermediaryTravelClaim) : Prop :=
+  t.journeyActuallyAndNecessarilyTaken ∧
   (t.publicTransportUsed → t.leastExpensiveFareShortestRoute) ∧
   (t.privateTransportUsed →
     (t.publicServiceRateApplied ∧ t.engineCapacityWithin1551To1750ccMaximum)) ∧
@@ -288,6 +290,7 @@ def ValidIntermediaryTravelClaim (t : IntermediaryTravelClaim) : Prop :=
 
 structure IntermediarySubsistenceClaim where
   notInFullTimeEmploymentOfState : Prop
+  journeyActuallyAndNecessarilyTaken : Prop
   absentForTwentyFourHoursOrMore : Prop
   publicServiceAllowanceApplied : Prop
   absentForLessThanTwentyFourHours : Prop
@@ -301,6 +304,7 @@ structure IntermediarySubsistenceClaim where
 
 def ValidIntermediarySubsistenceClaim (s : IntermediarySubsistenceClaim) : Prop :=
   s.notInFullTimeEmploymentOfState ∧
+  s.journeyActuallyAndNecessarilyTaken ∧
   (s.absentForTwentyFourHoursOrMore → s.publicServiceAllowanceApplied) ∧
   (s.absentForLessThanTwentyFourHours →
     (s.reasonableActualExpensesClaimed ∧ s.corroboratingDocumentsProduced)) ∧
