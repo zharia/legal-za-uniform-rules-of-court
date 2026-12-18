@@ -415,3 +415,13 @@ The source formalisation is complete only when:
 - [x] Rule 43(3) and (4): 10-court-day respondent reply and 10-court-day hearing-notice lead time.
 - [x] Rule 58(3)(b) and (c): 15-court-day minimum claim particulars period and second 15-court-day minimum before the interpleader application.
 - [x] Verified all new examples and the Rule 26 seasonal interval in [CI #363](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50366746237).
+
+
+## 21. Additional date-level deadlines across Rules 28, 29, 34, 37 and 38 (18 December 2026)
+
+- [x] Rule 28: objection, leave application, unopposed amendment, court-authorised amendment and consequential-adjustment periods.
+- [x] Rule 29: 10-court-day trial set-down notice after registrar notification.
+- [x] Rule 34: 15-day offer acceptance, 10-day performance, and five-day notice before judgment application.
+- [x] Rule 37: post-trial-notice discovery, plaintiff and defendant pre-trial notice windows, conference lead time and pre-trial document lead time.
+- [x] Rule 38: 10-day witness document/thing response and five-day notice of availability/inspection periods.
+- [ ] Verify the new Rule 28/29/34/37/38 examples in CI.
