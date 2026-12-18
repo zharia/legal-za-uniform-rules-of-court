@@ -393,8 +393,8 @@ def gregorianDaysInMonth (year month : Nat) : Nat :=
   | _ => 0
 
 def validGregorianDate (date : GregorianDate) : Bool :=
-  date.year > 0 && date.month > 0 && date.month ≤ 12 &&
-    date.day > 0 && date.day ≤ gregorianDaysInMonth date.year date.month
+  decide (date.year > 0 ∧ date.month > 0 ∧ date.month ≤ 12 ∧
+    date.day > 0 ∧ date.day ≤ gregorianDaysInMonth date.year date.month)
 
 inductive MonthEndPolicy
   | clampToMonthEnd
