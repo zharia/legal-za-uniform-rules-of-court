@@ -2128,6 +2128,23 @@ def ValidRule51NoticeService2026 (s : Rule51NoticeService2026) : Prop :=
     | .sheriffOrAuthorisedStateServer => True
     | .registeredPostAsLastResort => ¬ s.otherMeansAvailable)
 
+
+structure Rule51IncarceratedAppellantNotice2026 where
+  noticeUnderRule51Subrule5 : Prop
+  noticeSentByEJusticeOrEmail : Prop
+  appellantIncarcerated : Prop
+  hardCopyServedOnCorrectionalCentreHead : Prop
+  headDeliversHardCopyToAppellant : Prop
+
+def ValidRule51IncarceratedAppellantNotice2026
+    (n : Rule51IncarceratedAppellantNotice2026) : Prop :=
+  n.noticeUnderRule51Subrule5 →
+    (n.noticeSentByEJusticeOrEmail ∧
+      (n.appellantIncarcerated →
+        (n.hardCopyServedOnCorrectionalCentreHead ∧
+          n.headDeliversHardCopyToAppellant)))
+
+
 structure Rule52ReservedQuestionRecord2026 where
   questionOfLawReserved : Prop
   oneCertifiedRecordCopyLodgedWithSCA : Prop
