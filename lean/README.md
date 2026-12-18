@@ -1,18 +1,25 @@
 # Lean formalisation — South African Uniform Rules of Court
 
 This project formalises source-derived procedural concepts from
-[Uniform-Rules-of-Court.md](../Uniform-Rules-of-Court.md).
+[`Uniform-Rules-of-Court.md`](../Uniform-Rules-of-Court.md).
 
-## Progress and coverage
+## Modules
 
-See [FORMALISATION_PROGRESS.md](../FORMALISATION_PROGRESS.md) for the completed
-work, current coverage, known limitations and the detailed outstanding-work
-ledger. The current executable core is
-[`SouthAfricanUniformRules.lean`](SouthAfricanUniformRules.lean).
+- [`SouthAfricanUniformRules.lean`](SouthAfricanUniformRules.lean) — Rule 1
+  vocabulary and foundational definitions/propositions; selected Rules 2–6.
+- [`ProceduralFramework.lean`](ProceduralFramework.lean) — complete numbered
+  rule identifier catalogue, coverage states, normative modalities, actors,
+  procedural artefacts/stages, source-backed transition representation,
+  temporal vocabulary, source-version provenance and Schedule form identities.
+- [`RuleSpecificModels.lean`](RuleSpecificModels.lean) — selected operative
+  predicates and propositions from Rules 3A, 7, 10, 15, 17–18, 26–27, 30/30A,
+  35, 37, 41A, 46/46A and 48.
 
-The current formalisation covers Rule 1's foundational vocabulary and selected
-propositions from Rules 2–6. It is not a complete formalisation of Rules 1–71
-or either Schedule.
+The module coverage is intentionally conservative. A catalogue entry is not a
+formalisation of its operative subrules. See
+[`FORMALISATION_PROGRESS.md`](../FORMALISATION_PROGRESS.md) for the completed
+work, limitations and outstanding rule-by-rule tasks, and
+[`SOURCE_COVERAGE.md`](../SOURCE_COVERAGE.md) for source-line traceability.
 
 ## Build
 
@@ -22,6 +29,10 @@ Requires the Lean 4 toolchain specified in the repository's `lean-toolchain`.
 lake update
 lake build
 ```
+
+The root Lake configuration explicitly sets the default target and all three
+Lean module roots. The CI build therefore compiles the formalisation modules;
+it does not merely resolve the package.
 
 ## Source authority
 
