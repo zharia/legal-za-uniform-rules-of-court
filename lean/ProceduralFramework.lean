@@ -402,7 +402,7 @@ structure ScheduleFormId where
   deriving DecidableEq, Repr
 
 def firstScheduleForms : List ScheduleFormId :=
-  (["1", "2", "2A", "2B", "2C", "3", "4", "5", "6", "7", "8",
+  (["1", "2", "2(A)", "2A", "2B", "2C", "3", "4", "5", "6", "7", "8",
     "9", "10", "11", "12", "13", "14", "15", "16", "16A", "17",
     "17A", "18", "19", "20", "20A", "21", "21A", "22", "23",
     "24", "25", "26", "27"]).map
