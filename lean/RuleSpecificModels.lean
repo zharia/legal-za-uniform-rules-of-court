@@ -107,8 +107,6 @@ def ValidCombinedSummonsResponse (r : CombinedSummonsResponse) : Prop :=
 theorem combined_summons_response_obligation
     (r : CombinedSummonsResponse)
     (hcombined : r.isCombinedSummons = true)
-    (hnotice : r.noticeOfIntentionToDefendDelivered)
-    (hwithin : r.daysAfterNotice ≤ 20)
     (hvalid : ValidCombinedSummonsResponse r) :
     r.pleaOrExceptionOrStrikeOutApplicationDelivered :=
   (hvalid hcombined).2.2
@@ -311,5 +309,49 @@ def ValidTaxationReviewTimetable (t : TaxationReviewTimetable) : Prop :=
   t.taxingMasterReportWithinTwentyDays ∧
   t.furtherSubmissionsWithinTenDays
 
+
+
+/-! ## Rule 8 — provisional sentence -/
+
+structure ProvisionalSentenceSummons where
+  claimEligibleForProvisionalSentence : Prop
+  summonsSubstantiallyInForm3 : Prop
+  daysFromServiceToAppearance : Nat
+  supportingDocumentsAnnexedAndServed : Prop
+  setDownBeforeNoonOnCourtDayButOne : Prop
+
+def ValidProvisionalSentenceSummons
+    (s : ProvisionalSentenceSummons) : Prop :=
+  s.claimEligibleForProvisionalSentence ∧
+  s.summonsSubstantiallyInForm3 ∧
+  s.daysFromServiceToAppearance ≥ 10 ∧
+  s.supportingDocumentsAnnexedAndServed ∧
+  s.setDownBeforeNoonOnCourtDayButOne
+
+structure ProvisionalSentenceDefence where
+  defendantDisputesLiability : Prop
+  affidavitDelivered : Prop
+  affidavitDeliveredBeforeNoonOnCourtDayButOne : Prop
+  plaintiffGivenReasonableOpportunityToReply : Prop
+
+def ValidProvisionalSentenceDefence
+    (d : ProvisionalSentenceDefence) : Prop :=
+  d.defendantDisputesLiability →
+    (d.affidavitDelivered →
+      (d.affidavitDeliveredBeforeNoonOnCourtDayButOne ∧
+        d.plaintiffGivenReasonableOpportunityToReply))
+
+structure PrincipalCaseEntry where
+  provisionalSentenceGranted : Prop
+  amountAndTaxedCostsPaidOrSecurityNotFurnished : Prop
+  defendantWishesToEnterPrincipalCase : Prop
+  noticeWithinTwoMonths : Prop
+  pleaWithinTenDaysAfterNotice : Prop
+
+def ValidPrincipalCaseEntry (p : PrincipalCaseEntry) : Prop :=
+  (p.provisionalSentenceGranted ∧
+    p.amountAndTaxedCostsPaidOrSecurityNotFurnished ∧
+    p.defendantWishesToEnterPrincipalCase) →
+      (p.noticeWithinTwoMonths ∧ p.pleaWithinTenDaysAfterNotice)
 
 end SouthAfricanUniformRules
