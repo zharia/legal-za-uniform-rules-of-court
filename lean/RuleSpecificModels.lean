@@ -2326,7 +2326,7 @@ structure Rule50AppealSetDown2026 where
   daysFromNotingAppealToAppellantApplication : Nat
   respondentApplies : Prop
   daysFromNotingAppealToRespondentApplication : Nat
-  appellantFailedToApply : Prop
+  appellantHasNotApplied : Prop
   appealDeemedDulyProsecutedUponApplication : Prop
   applicationMadeInWriting : Prop
   noticeToAllOtherPartiesGiven : Prop
@@ -2343,7 +2343,7 @@ def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
         (s.daysFromNotingAppealToAppellantApplication ≤ 40 ∧
           s.noticeToAllOtherPartiesGiven)) ∧
       (s.respondentApplies →
-        (s.appellantFailedToApply ∧ ¬ s.appellantApplies ∧
+        (s.appellantHasNotApplied ∧ ¬ s.appellantApplies ∧
           s.daysFromNotingAppealToRespondentApplication ≥ 1 ∧
           s.daysFromNotingAppealToRespondentApplication ≤ 60 ∧
           s.noticeToAllOtherPartiesGiven)) ∧
@@ -2408,7 +2408,7 @@ structure Rule50SetDownDateTimeline where
   notingDate : GregorianDate
   appellantApplicationDate : Option GregorianDate
   respondentApplicationDate : Option GregorianDate
-  appellantFailedToApply : Bool
+  appellantHasNotApplied : Bool
   applicationMadeInWriting : Bool
   noticeToAllOtherPartiesGiven : Bool
   noticeGivenSimultaneouslyWithApplication : Bool
@@ -2423,11 +2423,11 @@ def ValidRule50SetDownDateTimeline (s : Rule50SetDownDateTimeline) : Bool :=
     | some appellantDeadline, some respondentDeadline =>
         match s.appellantApplicationDate, s.respondentApplicationDate with
         | some appellantDate, none =>
-            !s.appellantFailedToApply &&
+            !s.appellantHasNotApplied &&
               gregorianDateOnOrBefore s.notingDate appellantDate &&
               gregorianDateOnOrBefore appellantDate appellantDeadline
         | none, some respondentDate =>
-            s.appellantFailedToApply &&
+            s.appellantHasNotApplied &&
               gregorianDateStrictlyAfter respondentDate s.notingDate &&
               gregorianDateOnOrBefore respondentDate respondentDeadline
         | _, _ => false
@@ -2446,7 +2446,7 @@ theorem rule50_appellant_may_apply_on_day_forty :
       { notingDate := { year := 2026, month := 3, day := 20 }
         appellantApplicationDate := some { year := 2026, month := 5, day := 21 }
         respondentApplicationDate := none
-        appellantFailedToApply := false
+        appellantHasNotApplied := false
         applicationMadeInWriting := true
         noticeToAllOtherPartiesGiven := true
         noticeGivenSimultaneouslyWithApplication := true } = true := by native_decide
@@ -2456,7 +2456,7 @@ theorem rule50_appellant_cannot_apply_after_day_forty :
       { notingDate := { year := 2026, month := 3, day := 20 }
         appellantApplicationDate := some { year := 2026, month := 5, day := 22 }
         respondentApplicationDate := none
-        appellantFailedToApply := false
+        appellantHasNotApplied := false
         applicationMadeInWriting := true
         noticeToAllOtherPartiesGiven := true
         noticeGivenSimultaneouslyWithApplication := true } = false := by native_decide
@@ -2466,7 +2466,7 @@ theorem rule50_respondent_may_apply_before_appellant_deadline :
       { notingDate := { year := 2026, month := 3, day := 20 }
         appellantApplicationDate := none
         respondentApplicationDate := some { year := 2026, month := 3, day := 24 }
-        appellantFailedToApply := true
+        appellantHasNotApplied := true
         applicationMadeInWriting := true
         noticeToAllOtherPartiesGiven := true
         noticeGivenSimultaneouslyWithApplication := true } = true := by native_decide
@@ -2476,7 +2476,7 @@ theorem rule50_respondent_may_apply_on_day_forty_one :
       { notingDate := { year := 2026, month := 3, day := 20 }
         appellantApplicationDate := none
         respondentApplicationDate := some { year := 2026, month := 5, day := 22 }
-        appellantFailedToApply := true
+        appellantHasNotApplied := true
         applicationMadeInWriting := true
         noticeToAllOtherPartiesGiven := true
         noticeGivenSimultaneouslyWithApplication := true } = true := by native_decide
@@ -2486,7 +2486,7 @@ theorem rule50_respondent_may_apply_on_day_sixty :
       { notingDate := { year := 2026, month := 3, day := 20 }
         appellantApplicationDate := none
         respondentApplicationDate := some { year := 2026, month := 6, day := 19 }
-        appellantFailedToApply := true
+        appellantHasNotApplied := true
         applicationMadeInWriting := true
         noticeToAllOtherPartiesGiven := true
         noticeGivenSimultaneouslyWithApplication := true } = true := by native_decide
@@ -2496,7 +2496,7 @@ theorem rule50_respondent_cannot_apply_after_day_sixty :
       { notingDate := { year := 2026, month := 3, day := 20 }
         appellantApplicationDate := none
         respondentApplicationDate := some { year := 2026, month := 6, day := 22 }
-        appellantFailedToApply := true
+        appellantHasNotApplied := true
         applicationMadeInWriting := true
         noticeToAllOtherPartiesGiven := true
         noticeGivenSimultaneouslyWithApplication := true } = false := by native_decide
