@@ -662,6 +662,42 @@ structure AmendmentRecord where
   effectiveDate : String
   deriving Repr
 
+
+/-! ## Dated amendment provenance — 2025 to 2026
+The base consolidation remains separately identified above. These records
+are source overlays, not an implicit rewrite of the base text.
+-/
+
+def recentAmendments2025To2026 : List AmendmentRecord :=
+  [ { authority := { number := 41, suffix := "A" }, instrument := "GN R.6230", gazette := "GG 52750", effectiveDate := "4 July 2025" }
+  , { authority := { number := 68, suffix := "A" }, instrument := "GN R.6230", gazette := "GG 52750", effectiveDate := "4 July 2025" }
+  , { authority := { number := 70 }, instrument := "GN R.6230", gazette := "GG 52750", effectiveDate := "4 July 2025" }
+  , { authority := { number := 1 }, instrument := "GN R.6504", gazette := "GG 53149", effectiveDate := "19 September 2025" }
+  , { authority := { number := 70 }, instrument := "GN R.6504", gazette := "GG 53149", effectiveDate := "19 September 2025" }
+  , { authority := { number := 68 }, instrument := "GN R.6753", gazette := "GG 53572", effectiveDate := "28 November 2025" }
+  , { authority := { number := 70 }, instrument := "GN R.6753", gazette := "GG 53572", effectiveDate := "28 November 2025" }
+  , { authority := { number := 1 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 1, suffix := "A" }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 1, suffix := "B" }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 4, suffix := "A" }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 6 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 37 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 37, suffix := "A" }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 49 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 49, suffix := "A" }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 50 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 51 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 52 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 53 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 62 }, instrument := "GN R.6975", gazette := "GG 53897", effectiveDate := "30 January 2026" }
+  , { authority := { number := 54 }, instrument := "GN R.7531", gazette := "GG 54757", effectiveDate := "3 July 2026" }
+  , { authority := { number := 49, subrule := some 13 }, instrument := "GN R.7532", gazette := "GG 54757", effectiveDate := "3 July 2026" }
+  ]
+
+theorem recent_amendment_provenance_has_twenty_three_entries :
+    recentAmendments2025To2026.length = 23 := by decide
+
+
 /-! ## Schedule identity and provenance -/
 
 inductive ScheduleId
