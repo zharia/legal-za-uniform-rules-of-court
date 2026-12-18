@@ -264,11 +264,25 @@ theorem process_window_excludes_after_15h (minute : Nat)
 
 theorem notice_of_intention_to_defend_may_be_delivered_at_1530 :
     registrarProcessWindow (15 * 60 + 30) false true := by
-  decide
+  constructor
+  · rfl
+  · right
+    constructor
+    · decide
+    · left
+      constructor
+      · rfl
+      · decide
 
 theorem notice_of_intention_to_defend_window_closes_at_1600 :
     ¬ registrarProcessWindow (16 * 60) false true := by
-  decide
+  intro h
+  rcases h with ⟨_, hwindow⟩
+  rcases hwindow with ⟨_, hmorning⟩ | ⟨_, hafternoon⟩
+  · omega
+  · rcases hafternoon with ⟨_, hbeforeSixteen⟩ | ⟨hfalse, _⟩
+    · omega
+    · cases hfalse
 
 structure RegistrarExceptionalAcceptance where
   acceptedOutsideOrdinaryHours : Prop
