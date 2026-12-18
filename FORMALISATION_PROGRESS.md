@@ -48,7 +48,7 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rule 4 preferred 07:00–19:00 service window is represented as a preference with a circumstance-based exception, not an absolute validity condition.
 - [x] Rule 4 explanation of process contents and recording that explanation in the return, affidavit or signed receipt.
 - [x] Rule 4 domestic proof categories and foreign-service server/certificate channels.
-- [x] Rule 4A subsequent-document service addresses and channels; the historical Rule 4A(5) electronic-original restriction is retained only in the 4 July 2025 base layer and is marked repealed by GN R.6975. Current e-Justice service/fallback requirements are modelled separately.
+- [x] Rule 4A subsequent-document service addresses and channels are modelled; GN R.6975's repeal of subrule (5) is recorded in the amendment register. No current prohibition on electronic filing of originals is asserted. Current e-Justice service/fallback requirements are modelled separately.
 - [x] Rule 5 initiating-process foreign-service leave, claim/jurisdiction/method particulars, non-personal-service whereabouts and inquiry particulars, court-ordered next-step period and publication-form requirements.
 - [x] Rule 5(3) alternative hearing-based leave request for foreign service of documents that do not institute proceedings.
 
