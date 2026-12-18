@@ -320,7 +320,7 @@ structure ProvisionalSentenceSummons where
   supportingDocumentsAnnexedAndServed : Prop
   setDownBeforeNoonOnCourtDayButOne : Prop
   issuedByRegistrar : Prop
-  Rule17Subrules3And4AppliedMutatisMutandis : Prop
+  rule17Subrules3And4AppliedMutatisMutandis : Prop
 
 def ValidProvisionalSentenceSummons
     (s : ProvisionalSentenceSummons) : Prop :=
@@ -329,7 +329,7 @@ def ValidProvisionalSentenceSummons
   s.daysFromServiceToAppearance ≥ 10 ∧
   s.supportingDocumentsAnnexedAndServed ∧
   s.setDownBeforeNoonOnCourtDayButOne ∧ s.issuedByRegistrar ∧
-  s.Rule17Subrules3And4AppliedMutatisMutandis
+  s.rule17Subrules3And4AppliedMutatisMutandis
 
 structure ProvisionalSentenceDefence where
   defendantDisputesLiability : Prop
@@ -376,12 +376,13 @@ structure ProvisionalSentenceAdmission where
 
 def ValidProvisionalSentenceAdmission
     (a : ProvisionalSentenceAdmission) : Prop :=
-  (a.signedAdmissionFiledWithRegistrar →
+  a.signedAdmissionFiledWithRegistrar →
     (a.admissionWitnessedByDefendantAttorneyNotActingForOppositeParty ∨
-      a.unwitnessedAdmissionVerifiedByAffidavit)) ∧
-  ((a.defendantAdmitsLiabilityAtHearing ∨
-      a.signedAdmissionFiledWithRegistrar) →
-    a.courtGivesFinalJudgment)
+      a.unwitnessedAdmissionVerifiedByAffidavit)
+
+def CourtMayGiveFinalJudgmentOnProvisionalSentenceAdmission
+    (a : ProvisionalSentenceAdmission) : Prop :=
+  a.defendantAdmitsLiabilityAtHearing ∨ a.signedAdmissionFiledWithRegistrar
 
 structure ProvisionalSentenceSignatureEvidence where
   courtHearsOralEvidence : Prop
@@ -396,14 +397,18 @@ def ValidProvisionalSentenceSignatureEvidence
 
 structure ProvisionalSentenceRefusal where
   courtRefusesProvisionalSentence : Prop
-  pleaOrderedWithinStatedTime : Prop
-  costsOrderMadeAsJust : Prop
+  courtOrdersPlea : Prop
+  pleaOrderSpecifiesTime : Prop
+  courtMakesCostsOrder : Prop
+  costsOrderIsJust : Prop
   ordinaryPleadingAndTrialRulesApplyThereafter : Prop
 
 def ValidProvisionalSentenceRefusal
     (r : ProvisionalSentenceRefusal) : Prop :=
-  r.courtRefusesProvisionalSentence →
-    r.ordinaryPleadingAndTrialRulesApplyThereafter
+  (r.courtRefusesProvisionalSentence →
+    r.ordinaryPleadingAndTrialRulesApplyThereafter) ∧
+  (r.courtOrdersPlea → r.pleaOrderSpecifiesTime) ∧
+  (r.courtMakesCostsOrder → r.costsOrderIsJust)
 
 structure ProvisionalSentenceRestitutionSecurity where
   defendantDemandsSecurity : Prop
