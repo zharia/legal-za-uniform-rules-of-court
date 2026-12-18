@@ -303,6 +303,7 @@ structure Rule35FurtherDiscoveryNotice where
   noticeDelivered : Prop
   documentsAvailableForInspection : Prop
   statesOnOathNotInPossessionWithinTenDays : Prop
+  whereaboutsKnown : Prop
   whereaboutsStatedIfKnown : Prop
 
 def ValidRule35FurtherDiscoveryNotice
@@ -311,7 +312,7 @@ def ValidRule35FurtherDiscoveryNotice
     (n.noticeDelivered ∧
       (n.documentsAvailableForInspection ∨
         (n.statesOnOathNotInPossessionWithinTenDays ∧
-          n.whereaboutsStatedIfKnown)))
+          (n.whereaboutsKnown → n.whereaboutsStatedIfKnown))))
 
 structure Rule35UndisclosedDocumentUse where
   partyFailedToDiscloseDocument : Prop
@@ -389,6 +390,7 @@ structure Rule35DocumentAdmissionNotice where
   noticeDelivered : Prop
   responseWithinTenDays : Prop
   documentExecutionAndAuthenticityAdmitted : Prop
+  partyExpresslyRefusesAdmission : Prop
   noticeAndIdentityCanBeProvedAtTrial : Prop
   documentProvedIfAdmissionRefused : Prop
   costsOfProofMayBeOrderedAgainstNonAdmitter : Prop
@@ -398,9 +400,12 @@ def ValidRule35DocumentAdmissionNotice
   n.noticeDelivered →
     (n.responseWithinTenDays →
       (n.documentExecutionAndAuthenticityAdmitted ∨
-        n.noticeAndIdentityCanBeProvedAtTrial)) ∧
-    (¬ n.documentExecutionAndAuthenticityAdmitted →
-      n.documentProvedIfAdmissionRefused)
+        n.partyExpresslyRefusesAdmission)) ∧
+    (¬ n.responseWithinTenDays →
+      n.noticeAndIdentityCanBeProvedAtTrial) ∧
+    (n.partyExpresslyRefusesAdmission →
+      (n.documentProvedIfAdmissionRefused ∧
+        n.costsOfProofMayBeOrderedAgainstNonAdmitter))
 
 structure Rule35OriginalDocumentProduction where
   originalNonPrivilegedDocumentInPossession : Prop
@@ -430,11 +435,13 @@ structure Rule35PleadingReferenceNotice where
   deliveredBeforeHearing : Prop
   substantiallyInForm15 : Prop
   documentReferencedInPleadingsOrAffidavits : Prop
+  inspectionRequested : Prop
   inspectionAndCopyPermitted : Prop
   objectionWithinTenDaysWithGrounds : Prop
   affidavitOfNoPossessionWithinTenDays : Prop
+  whereaboutsKnown : Prop
   whereaboutsStatedIfKnown : Prop
-  defaultingPartyUsesDocumentWithoutLeave : Prop
+  defaultingPartyUsesDocument : Prop
   courtLeaveGranted : Prop
   otherPartyUsesDocument : Prop
 
@@ -442,9 +449,10 @@ def ValidRule35PleadingReferenceNotice
     (n : Rule35PleadingReferenceNotice) : Prop :=
   n.deliveredBeforeHearing ∧ n.substantiallyInForm15 ∧
   n.documentReferencedInPleadingsOrAffidavits ∧
-  (n.affidavitOfNoPossessionWithinTenDays → n.whereaboutsStatedIfKnown) ∧
-  (n.defaultingPartyUsesDocumentWithoutLeave →
-    (n.courtLeaveGranted ∨ n.otherPartyUsesDocument))
+  (n.inspectionRequested → n.inspectionAndCopyPermitted) ∧
+  (n.affidavitOfNoPossessionWithinTenDays →
+    (n.whereaboutsKnown → n.whereaboutsStatedIfKnown)) ∧
+  (n.defaultingPartyUsesDocument → n.courtLeaveGranted)
 
 structure Rule35ApplicationDiscovery where
   discoveryAppliedToApplication : Prop
@@ -460,17 +468,23 @@ def ValidRule35ApplicationDiscovery
 structure Rule35PleadingInspection where
   appearanceToDefendEntered : Prop
   documentRelevantToReasonablyAnticipatedIssue : Prop
-  documentClearlySpecifiedAndInPossession : Prop
+  documentClearlySpecified : Prop
+  documentInPossession : Prop
   inspectionWithinFiveDays : Prop
   objectionWithinTenDaysWithGrounds : Prop
-  affidavitOfNoPossessionAndWhereaboutsWithinTenDays : Prop
+  documentNotInPossession : Prop
+  affidavitOfNoPossessionWithinTenDays : Prop
+  whereaboutsKnown : Prop
+  whereaboutsStatedIfKnown : Prop
 
 def ValidRule35PleadingInspection (n : Rule35PleadingInspection) : Prop :=
   (n.appearanceToDefendEntered ∧ n.documentRelevantToReasonablyAnticipatedIssue) →
-    (n.documentClearlySpecifiedAndInPossession →
-      n.inspectionWithinFiveDays) ∧
-    (n.objectionWithinTenDaysWithGrounds ∨
-      n.affidavitOfNoPossessionAndWhereaboutsWithinTenDays)
+    (n.documentClearlySpecified ∧
+      ((n.documentInPossession →
+          (n.inspectionWithinFiveDays ∨ n.objectionWithinTenDaysWithGrounds)) ∧
+        (n.documentNotInPossession →
+          (n.affidavitOfNoPossessionWithinTenDays ∧
+            (n.whereaboutsKnown → n.whereaboutsStatedIfKnown)))))
 
 inductive Rule35DefinedDocument
   | writtenPrintedOrElectronicMatter
