@@ -159,6 +159,7 @@ structure NorthWestCaseManagementReadiness where
   trialDateAllocated : Prop
   interlocutoryApplicationPending : Prop
   timetableExpresslySuspendedByJudge : Prop
+  caseManagementDirectiveRemainsInForce : Prop
 
 def ValidNorthWestCaseManagementReadiness
     (r : NorthWestCaseManagementReadiness) : Prop :=
@@ -172,7 +173,7 @@ def ValidNorthWestCaseManagementReadiness
   (r.trialDateAllocated → r.trialReadinessCertificateIssued) ∧
   (r.interlocutoryApplicationPending →
     (¬ r.timetableExpresslySuspendedByJudge →
-      r.timetableUsesActualCalendarDates))
+      r.caseManagementDirectiveRemainsInForce))
 
 theorem north_west_trial_date_requires_readiness_certificate
     (r : NorthWestCaseManagementReadiness)
@@ -186,14 +187,15 @@ theorem north_west_readiness_certificate_requires_rule37_and_discovery
     (h : ValidNorthWestCaseManagementReadiness r)
     (certificate : r.trialReadinessCertificateIssued) :
     r.discoveryAndInspectionComplete ∧ r.properRule37MinuteFiled := by
-  exact ⟨(h.1 certificate).2.1, (h.1 certificate).2.2.2.2.1⟩
+  rcases h.1 certificate with ⟨_, discovery, _, _, rule37, _⟩
+  exact ⟨discovery, rule37⟩
 
 theorem north_west_interlocutory_application_does_not_automatically_suspend_timetable
     (r : NorthWestCaseManagementReadiness)
     (h : ValidNorthWestCaseManagementReadiness r)
     (pending : r.interlocutoryApplicationPending)
     (notSuspended : ¬ r.timetableExpresslySuspendedByJudge) :
-    r.timetableUsesActualCalendarDates :=
+    r.caseManagementDirectiveRemainsInForce :=
   h.2.2 pending notSuspended
 
 /-! ## PD 23 — exclusive e-justice filing from 13 April 2026 -/
