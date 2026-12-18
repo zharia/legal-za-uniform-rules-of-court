@@ -840,6 +840,120 @@ def ValidRule47SecurityOrder (s : Rule47SecurityOrder) : Prop :=
   (s.originalSecurityInsufficient ∧ s.beneficiaryAppliesToIncreaseSecurity →
     (s.interestedPartiesNotified → s.registrarIncreasesSecurity))
 
+
+structure MovableAttachmentCustody where
+  propertyAttachedAndInventoried : Prop
+  debtorAndSufficientSuretyGiveWrittenProductionUndertaking : Prop
+  sheriffLeavesPropertyOnPremises : Prop
+  creditorDirectsRemovalNotRequired : Prop
+  sheriffRemovesToSecurityOrRetainsPossession : Prop
+  custodyExpenseRecoverableFromDebtorAndLevy : Prop
+
+def ValidMovableAttachmentCustody (c : MovableAttachmentCustody) : Prop :=
+  (c.debtorAndSufficientSuretyGiveWrittenProductionUndertaking →
+    c.sheriffLeavesPropertyOnPremises) ∧
+  (c.propertyAttachedAndInventoried ∧
+      ¬ c.debtorAndSufficientSuretyGiveWrittenProductionUndertaking ∧
+      ¬ c.creditorDirectsRemovalNotRequired →
+    (c.sheriffRemovesToSecurityOrRetainsPossession ∧
+      c.custodyExpenseRecoverableFromDebtorAndLevy))
+
+structure SheriffReturnAndInventory where
+  processFiledWithRegistrarAndReturn : Prop
+  returnAndInventoryCopyFurnishedToIssuingParty : Prop
+
+def ValidSheriffReturnAndInventory (r : SheriffReturnAndInventory) : Prop :=
+  r.processFiledWithRegistrarAndReturn ∧
+  r.returnAndInventoryCopyFurnishedToIssuingParty
+
+structure IncorporealAttachment where
+  propertyIsLeaseOrMoneySecurity : Prop
+  noticeToRelevantObligors : Prop
+  sheriffTakesInstrument : Prop
+  registeredRight : Prop
+  noticeToRegistrarOfDeeds : Prop
+  debtorInterestInThirdPartyProperty : Prop
+  noticeToDebtorAndThirdPartyWithWrit : Prop
+  otherIncorporealRight : Prop
+  writtenNoticeToAllInterestedParties : Prop
+  titleDocumentTakenOrDiligentSearchCertificate : Prop
+
+def ValidIncorporealAttachment (a : IncorporealAttachment) : Prop :=
+  (a.propertyIsLeaseOrMoneySecurity →
+    (a.noticeToRelevantObligors ∧ a.sheriffTakesInstrument ∧
+      (a.registeredRight → a.noticeToRegistrarOfDeeds))) ∧
+  (a.debtorInterestInThirdPartyProperty →
+    a.noticeToDebtorAndThirdPartyWithWrit) ∧
+  (a.otherIncorporealRight →
+    (a.writtenNoticeToAllInterestedParties ∧
+      a.titleDocumentTakenOrDiligentSearchCertificate))
+
+structure GarnisheeDebtAttachment where
+  creditorRequestsAttachment : Prop
+  debtOwedOrAccruingToJudgmentDebtor : Prop
+  sheriffServesGarnisheeNotice : Prop
+  garnisheePaysSheriff : Prop
+  garnisheeRefusesOrNeglects : Prop
+  sheriffNotifiesJudgmentCreditor : Prop
+  creditorCallsGarnisheeBeforeCourt : Prop
+  garnisheeDisputesEntireDebt : Prop
+  garnisheeAdmitsPartOfDebt : Prop
+  courtOrdersExecutionForAdmittedPart : Prop
+  courtDeterminesDisputedLiability : Prop
+  courtMakesOtherJustOrder : Prop
+  thirdPartyCessionPreferenceOrRetentionPreserved : Prop
+  courtDeterminesApplicationCosts : Prop
+
+def ValidGarnisheeDebtAttachment (g : GarnisheeDebtAttachment) : Prop :=
+  (g.creditorRequestsAttachment ∧ g.debtOwedOrAccruingToJudgmentDebtor →
+    g.sheriffServesGarnisheeNotice) ∧
+  (g.garnisheeRefusesOrNeglects →
+    (g.sheriffNotifiesJudgmentCreditor ∧
+      g.creditorCallsGarnisheeBeforeCourt)) ∧
+  (g.garnisheeAdmitsPartOfDebt →
+    g.courtOrdersExecutionForAdmittedPart) ∧
+  (g.garnisheeDisputesEntireDebt →
+    (g.courtDeterminesDisputedLiability ∨ g.courtMakesOtherJustOrder)) ∧
+  g.thirdPartyCessionPreferenceOrRetentionPreserved ∧
+  g.courtDeterminesApplicationCosts
+
+structure ResidentialExecutionSafeguards where
+  propertyIsJudgmentDebtorsPrimaryResidence : Prop
+  courtDeterminesPrimaryResidenceStatus : Prop
+  courtConsidersAlternativeMeansOfSatisfaction : Prop
+  allRelevantFactorsConsidered : Prop
+  executionWarrantIssuedOnlyAfterCourtOrder : Prop
+  applicationSubstantiallyInForm2A : Prop
+  noticeToDebtorAndAffectedParties : Prop
+  foundingAffidavitStatesReasonsAndGrounds : Prop
+  personalServiceBySheriffOrCourtAlternative : Prop
+  respondentHasTenDaysToFileAffidavit : Prop
+  hearingAtLeastFiveDaysAfterResponsePeriod : Prop
+  propertyValuationAndDebtDocumentsProvidedWhereApplicable : Prop
+  courtConsidersWhetherToSetReservePrice : Prop
+  reservePriceFactorsConsidered : Prop
+  sheriffReportsUnsuccessfulAuctionWithinFiveDays : Prop
+  courtReconsidersExecutionAfterUnsuccessfulAuction : Prop
+
+def ValidResidentialExecutionSafeguards
+    (r : ResidentialExecutionSafeguards) : Prop :=
+  (r.propertyIsJudgmentDebtorsPrimaryResidence →
+    (r.courtDeterminesPrimaryResidenceStatus ∧
+      r.courtConsidersAlternativeMeansOfSatisfaction ∧
+      r.allRelevantFactorsConsidered ∧
+      r.executionWarrantIssuedOnlyAfterCourtOrder)) ∧
+  (r.applicationSubstantiallyInForm2A →
+    (r.noticeToDebtorAndAffectedParties ∧
+      r.foundingAffidavitStatesReasonsAndGrounds ∧
+      r.personalServiceBySheriffOrCourtAlternative ∧
+      r.respondentHasTenDaysToFileAffidavit ∧
+      r.hearingAtLeastFiveDaysAfterResponsePeriod ∧
+      r.propertyValuationAndDebtDocumentsProvidedWhereApplicable)) ∧
+  (r.courtConsidersWhetherToSetReservePrice →
+    r.reservePriceFactorsConsidered) ∧
+  (r.sheriffReportsUnsuccessfulAuctionWithinFiveDays →
+    r.courtReconsidersExecutionAfterUnsuccessfulAuction)
+
 /-! ## Rule 50 — civil appeals from magistrates' courts -/
 
 structure MagistratesCivilAppeal where
