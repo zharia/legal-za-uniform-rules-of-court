@@ -128,3 +128,15 @@ The model now includes:
 - Rule 58(3)(b) and (c): 15-court-day minimum periods for particulars of claim and the subsequent interpleader application.
 
 These examples passed the full build and unfinished-proof/axiom guard in [CI #363](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50366746237).
+
+
+## Further procedural date coverage
+
+Additional source-specific deadlines now have executable date models:
+- Rule 28: 10-day objection, 10-day leave application, 10-day unopposed amendment and court-authorised amendment periods, and 15-day consequential adjustment period.
+- Rule 29: 10-day notice of trial set-down after registrar notification.
+- Rule 34: 15-day offer acceptance, 10-day performance after acceptance, and five-day written notice before a judgment application.
+- Rule 37: 15-day discovery after trial notice, plaintiff's 10-day pre-trial notice, defendant's 30-day fallback, the 30-day pre-hearing conference limit, and 10-day pre-conference document delivery.
+- Rule 38: 10-day production of subpoenaed documents or location of subpoenaed things, and five-day notices of availability/inspection.
+
+All unqualified day periods use the Rule 1 court-day default. The new examples are awaiting CI verification.
