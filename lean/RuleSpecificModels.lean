@@ -1753,4 +1753,70 @@ theorem ejustice_rejection_does_not_extend_underlying_rule_deadline
   exact htime
 
 
+
+/-! ## Rule 49 — appeal set-down and record controls
+Source: GN R.6975, GG 53897, Rule 49(6)–(9), effective 30 January 2026.
+-/
+
+structure Rule49SetDown2026 where
+  appellantAppliedWithin60DaysOfNotice : Prop
+  respondentAppliedWithin10DaysAfter60DayPeriod : Prop
+  appealDeemedLapsed : Prop
+  respondentMayApplyForWastedCosts : Prop
+
+def ValidRule49SetDown2026 (s : Rule49SetDown2026) : Prop :=
+  (s.respondentAppliedWithin10DaysAfter60DayPeriod →
+    ¬ s.appellantAppliedWithin60DaysOfNotice) ∧
+  (s.appealDeemedLapsed ↔
+    (¬ s.appellantAppliedWithin60DaysOfNotice ∧
+      ¬ s.respondentAppliedWithin10DaysAfter60DayPeriod)) ∧
+  (s.respondentMayApplyForWastedCosts → s.appealDeemedLapsed)
+
+theorem rule49_appeal_lapses_only_if_neither_party_sets_down
+    (s : Rule49SetDown2026)
+    (h : ValidRule49SetDown2026 s)
+    (hlapse : s.appealDeemedLapsed) :
+    ¬ s.appellantAppliedWithin60DaysOfNotice ∧
+      ¬ s.respondentAppliedWithin10DaysAfter60DayPeriod := h.2.1.mp hlapse
+
+structure Rule49AppealRecord2026 where
+  eJusticeOperational : Prop
+  recordDeliveredWithSetDownApplication : Prop
+  registrarReceivesThreeCopiesIfNoEJustice : Prop
+  respondentReceivesTwoCopiesIfNoEJustice : Prop
+  completeIndexAndNecessaryDocumentsDelivered : Prop
+  recordDoubleSpaced : Prop
+  pagesConsecutivelyNumbered : Prop
+  everyTenthLineNumbered : Prop
+  omittedFormalDocumentsListed : Prop
+
+def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
+  r.recordDeliveredWithSetDownApplication ∧
+  (¬ r.eJusticeOperational →
+    (r.registrarReceivesThreeCopiesIfNoEJustice ∧
+      r.respondentReceivesTwoCopiesIfNoEJustice)) ∧
+  r.completeIndexAndNecessaryDocumentsDelivered ∧
+  r.recordDoubleSpaced ∧ r.pagesConsecutivelyNumbered ∧
+  r.everyTenthLineNumbered ∧ r.omittedFormalDocumentsListed
+
+structure Rule49AppealHeads2026 where
+  appellantDaysBeforeHearing : Nat
+  respondentDaysBeforeHearing : Nat
+  appellantStatementAndAuthoritiesDelivered : Prop
+  respondentStatementAndAuthoritiesDelivered : Prop
+
+def ValidRule49AppealHeads2026 (h : Rule49AppealHeads2026) : Prop :=
+  h.appellantDaysBeforeHearing ≥ 15 ∧
+  h.respondentDaysBeforeHearing ≥ 10 ∧
+  h.appellantStatementAndAuthoritiesDelivered ∧
+  h.respondentStatementAndAuthoritiesDelivered
+
+theorem rule49_appeal_heads_have_distinct_minimum_periods
+    (h : Rule49AppealHeads2026)
+    (valid : ValidRule49AppealHeads2026 h) :
+    h.appellantDaysBeforeHearing ≥ 15 ∧
+      h.respondentDaysBeforeHearing ≥ 10 := by
+  exact ⟨valid.1, valid.2.1⟩
+
+
 end SouthAfricanUniformRules
