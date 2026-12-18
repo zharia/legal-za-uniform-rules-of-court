@@ -311,6 +311,7 @@ structure ReviewApplication where
   supportingAffidavitStatesGroundsAndFacts : Prop
   recordDispatchedWithinFifteenDays : Prop
   recordMadeAvailableToApplicant : Prop
+  amendmentMade : Prop
   amendmentWithinTenDaysOfRecordAvailability : Prop
 
 def ValidReviewApplication (r : ReviewApplication) : Prop :=
@@ -318,7 +319,7 @@ def ValidReviewApplication (r : ReviewApplication) : Prop :=
   r.supportingAffidavitStatesGroundsAndFacts ∧
   r.recordDispatchedWithinFifteenDays ∧
   r.recordMadeAvailableToApplicant ∧
-  r.amendmentWithinTenDaysOfRecordAvailability
+  (r.amendmentMade → r.amendmentWithinTenDaysOfRecordAvailability)
 
 
 /-! ## Rule 45A — suspension of orders -/
@@ -395,9 +396,10 @@ structure HearingBundlePreparation where
 
 def ValidHearingBundle (b : HearingBundlePreparation) : Prop :=
   b.A4PermanentInkOneSided ∧
-  (b.applicantOrPlaintiff ∧ b.daysBeforeHearing ≥ 5 →
-    b.pagesCollatedAndConsecutivelyNumbered ∧
-    b.pagesSuitablySecured ∧ b.completeIndexDelivered)
+  (b.applicantOrPlaintiff →
+    (b.daysBeforeHearing ≥ 5 ∧
+      b.pagesCollatedAndConsecutivelyNumbered ∧
+      b.pagesSuitablySecured ∧ b.completeIndexDelivered))
 
 /-! ## Rule 63 — authentication of foreign documents -/
 
@@ -430,7 +432,6 @@ structure DocumentDestruction where
   matterWithdrawn : Prop
   yearsSinceLastDocumentFiled : Nat
   ArchivesActRequirementsObserved : Prop
-  registrarAuthorisesDestruction : Prop
 
 def RegistrarMayDestroyDocuments (d : DocumentDestruction) : Prop :=
   ¬ d.matterAdjudicated ∧ ¬ d.matterWithdrawn ∧
@@ -442,7 +443,6 @@ def RegistrarMayDestroyDocuments (d : DocumentDestruction) : Prop :=
 structure ForeignCommissioner where
   appointedByDivision : Prop
   appointedForAffidavitsOutsideRepublic : Prop
-  enrolmentInOtherDivisions : Prop
 
 def CommissionerEligibleForOtherDivisionEnrolment
     (c : ForeignCommissioner) : Prop :=
@@ -466,13 +466,11 @@ structure CostsAssessment where
   scaleSpecifiedInOrder : Prop
   rule69ScaleAApplicableByDefault : Prop
   taxationByTaxingMaster : Prop
-  considersRelevantFactors : Prop
 
 def ValidCostsAssessment (c : CostsAssessment) : Prop :=
   c.taxationByTaxingMaster ∧
   (c.courtAwardsCosts ∧ ¬ c.scaleSpecifiedInOrder →
-    c.rule69ScaleAApplicableByDefault) ∧
-  c.considersRelevantFactors
+    c.rule69ScaleAApplicableByDefault)
 
 
 /-! ## Rule 40 — assistance to indigent litigants -/
@@ -615,8 +613,9 @@ structure CaseManagementConferencePreparation where
 def ValidCaseManagementConferencePreparation
     (c : CaseManagementConferencePreparation) : Prop :=
   c.conferenceScheduled ∧
-  (c.daysBeforeConference ≥ 2 →
-    (c.courtFileOrderedSecuredPaginatedIndexed ∧
+  (c.conferenceScheduled →
+    (c.daysBeforeConference ≥ 2 ∧
+      c.courtFileOrderedSecuredPaginatedIndexed ∧
       c.minuteDelivered ∧ c.issuesStatementDelivered))
 
 structure CaseManagementJudicialSeparation where
