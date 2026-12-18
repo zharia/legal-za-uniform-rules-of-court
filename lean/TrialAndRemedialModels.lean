@@ -320,4 +320,159 @@ def ValidReviewApplication (r : ReviewApplication) : Prop :=
   r.recordMadeAvailableToApplicant ∧
   r.amendmentWithinTenDaysOfRecordAvailability
 
+
+/-! ## Rule 45A — suspension of orders -/
+
+structure OrderSuspension where
+  applicationMade : Prop
+  courtSuspendsOperationOrExecution : Prop
+  appealPending : Prop
+  section18Compliance : Prop
+
+def ValidOrderSuspension (s : OrderSuspension) : Prop :=
+  s.applicationMade ∧
+  (s.courtSuspendsOperationOrExecution →
+    (s.appealPending → s.section18Compliance))
+
+/-! ## Rule 47 — security for costs -/
+
+structure SecurityForCostsDemand where
+  noticeDeliveredAsSoonAsPracticable : Prop
+  groundsAndAmountStated : Prop
+  liabilityContested : Prop
+  securityFurnished : Prop
+  daysAfterDemandOrRegistrarDecision : Nat
+
+def MayApplyForSecurityOrder (s : SecurityForCostsDemand) : Prop :=
+  (s.liabilityContested ∨
+    (¬ s.securityFurnished ∧ s.daysAfterDemandOrRegistrarDecision ≥ 10))
+
+/-! ## Rules 59–61 — sworn translators and interpretation -/
+
+structure SwornTranslatorAdmission where
+  competencyEstablishedToCourt : Prop
+  writtenCompetencyCertification : Prop
+  certificationWithinSixMonths : Prop
+  oathOrAffirmationTaken : Prop
+
+def ValidSwornTranslatorAdmission (t : SwornTranslatorAdmission) : Prop :=
+  t.competencyEstablishedToCourt ∧
+  (t.writtenCompetencyCertification → t.certificationWithinSixMonths) ∧
+  t.oathOrAffirmationTaken
+
+structure ForeignLanguageDocument where
+  nonOfficialLanguage : Prop
+  swornTranslationCertified : Prop
+  noSwornTranslatorAvailable : Prop
+  interestsOfJusticeException : Prop
+  alternativeTranslatorCompetentAndCertified : Prop
+
+def ValidForeignDocumentTranslation (d : ForeignLanguageDocument) : Prop :=
+  d.nonOfficialLanguage →
+    (d.swornTranslationCertified ∨
+      ((d.noSwornTranslatorAvailable ∨ d.interestsOfJusticeException) ∧
+        d.alternativeTranslatorCompetentAndCertified))
+
+structure CourtInterpreter where
+  evidenceLanguageNotSufficientlyUnderstood : Prop
+  interpreterCompetent : Prop
+  interpreterSworn : Prop
+
+def ValidCourtInterpretation (i : CourtInterpreter) : Prop :=
+  i.evidenceLanguageNotSufficientlyUnderstood →
+    (i.interpreterCompetent ∧ i.interpreterSworn)
+
+/-! ## Rule 62 — filing and preparation of documents -/
+
+structure HearingBundlePreparation where
+  applicantOrPlaintiff : Prop
+  daysBeforeHearing : Nat
+  pagesCollatedAndConsecutivelyNumbered : Prop
+  pagesSuitablySecured : Prop
+  completeIndexDelivered : Prop
+  A4PermanentInkOneSided : Prop
+
+def ValidHearingBundle (b : HearingBundlePreparation) : Prop :=
+  b.A4PermanentInkOneSided ∧
+  (b.applicantOrPlaintiff ∧ b.daysBeforeHearing ≥ 5 →
+    b.pagesCollatedAndConsecutivelyNumbered ∧
+    b.pagesSuitablySecured ∧ b.completeIndexDelivered)
+
+/-! ## Rule 63 — authentication of foreign documents -/
+
+inductive ForeignAuthenticationRoute
+  | southAfricanDiplomaticOrConsularOfficer
+  | recognisedForeignConsularOfficer
+  | foreignGovernmentAuthority
+  | dulyAuthorisedForeignPerson
+  | listedCommonwealthNotary
+  | defenceForceCommissionedOfficerOnActiveService
+  | hagueApostille
+  | courtOrPublicOfficeAcceptsActualSignature
+  deriving DecidableEq, Repr
+
+def SufficientForeignAuthentication
+    (route : ForeignAuthenticationRoute) : Prop :=
+  route = .southAfricanDiplomaticOrConsularOfficer ∨
+  route = .recognisedForeignConsularOfficer ∨
+  route = .foreignGovernmentAuthority ∨
+  route = .dulyAuthorisedForeignPerson ∨
+  route = .listedCommonwealthNotary ∨
+  route = .defenceForceCommissionedOfficerOnActiveService ∨
+  route = .hagueApostille ∨
+  route = .courtOrPublicOfficeAcceptsActualSignature
+
+/-! ## Rule 64 — destruction of documents -/
+
+structure DocumentDestruction where
+  matterAdjudicated : Prop
+  matterWithdrawn : Prop
+  yearsSinceLastDocumentFiled : Nat
+  ArchivesActRequirementsObserved : Prop
+  registrarAuthorisesDestruction : Prop
+
+def RegistrarMayDestroyDocuments (d : DocumentDestruction) : Prop :=
+  ¬ d.matterAdjudicated ∧ ¬ d.matterWithdrawn ∧
+  d.yearsSinceLastDocumentFiled ≥ 3 ∧
+  d.ArchivesActRequirementsObserved →
+  d.registrarAuthorisesDestruction
+
+/-! ## Rule 65 — commissioners -/
+
+structure ForeignCommissioner where
+  appointedByDivision : Prop
+  appointedForAffidavitsOutsideRepublic : Prop
+  enrolmentInOtherDivisions : Prop
+
+def CommissionerEligibleForOtherDivisionEnrolment
+    (c : ForeignCommissioner) : Prop :=
+  c.appointedByDivision ∧ c.appointedForAffidavitsOutsideRepublic →
+    c.enrolmentInOtherDivisions
+
+/-! ## Rule 66 — duration of writs -/
+
+structure ExecutionWrit where
+  issuedForJudgment : Prop
+  judgmentSatisfiedInFull : Prop
+  prescriptionActLimitationSatisfied : Prop
+
+def WritRemainsExecutable (w : ExecutionWrit) : Prop :=
+  w.issuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
+  w.prescriptionActLimitationSatisfied
+
+/-! ## Rule 67A — costs -/
+
+structure CostsAssessment where
+  courtAwardsCosts : Prop
+  scaleSpecifiedInOrder : Prop
+  rule69ScaleAApplicableByDefault : Prop
+  taxationByTaxingMaster : Prop
+  considersRelevantFactors : Prop
+
+def ValidCostsAssessment (c : CostsAssessment) : Prop :=
+  c.taxationByTaxingMaster ∧
+  (c.courtAwardsCosts →
+    (c.scaleSpecifiedInOrder ∨ c.rule69ScaleAApplicableByDefault)) ∧
+  c.considersRelevantFactors
+
 end SouthAfricanUniformRules
