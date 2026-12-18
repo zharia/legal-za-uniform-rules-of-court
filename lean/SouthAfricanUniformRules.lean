@@ -284,16 +284,29 @@ structure ServiceEvent where
   agent : ServiceAgent
   hour : Nat
   isSunday : Bool
+  isCivilProcessOrAct : Bool
+  isWarrantOfArrest : Bool
   courtAuthorisedSundayService : Bool
+  serviceAsNearAsPossibleBetweenSevenAndNineteen : Prop
+  circumstancesPreventedPreferredServiceHours : Prop
+  initiatingApplicationDocument : Prop
+  personAlreadyRepresentedByAttorneyOfRecord : Prop
   contentsExplained : Prop
+  explanationRecordedInProof : Prop
 
 def ValidServiceEvent (s : ServiceEvent) : Prop :=
-  7 ≤ s.hour ∧ s.hour < 19 ∧
-  (s.isSunday = false ∨ s.courtAuthorisedSundayService = true) ∧
-  s.contentsExplained
+  (s.serviceAsNearAsPossibleBetweenSevenAndNineteen ∨
+    s.circumstancesPreventedPreferredServiceHours) ∧
+  (s.isSunday = false ∨ s.isCivilProcessOrAct = false ∨
+    s.isWarrantOfArrest = true ∨ s.courtAuthorisedSundayService = true) ∧
+  (s.agent = .initiatingPartyThroughAttorneyOfRecord →
+    (s.initiatingApplicationDocument ∧
+      s.personAlreadyRepresentedByAttorneyOfRecord)) ∧
+  s.contentsExplained ∧ s.explanationRecordedInProof
 
 theorem valid_service_explains_contents (s : ServiceEvent)
-    (h : ValidServiceEvent s) : s.contentsExplained := h.2.2.2
+    (h : ValidServiceEvent s) : s.contentsExplained :=
+  h.2.2.2.1
 
 /-- Rule 4(6): domestic proof of service takes one of the source-recognised forms. -/
 inductive DomesticServiceProof
@@ -329,6 +342,90 @@ theorem electronic_service_is_not_original_filing
   · cases hfax.symm.trans hpost
   · cases hmail.symm.trans hhand
   · cases hmail.symm.trans hpost
+
+/-- Method-specific service facts under Rule 4(1)(a). The fields keep the
+    statutory alternatives distinct instead of treating every recipient as
+    interchangeable. -/
+structure Rule4ServiceParticulars where
+  method : ServiceMethod
+  personUnderLegalDisability : Prop
+  personallyDeliveredToPerson : Prop
+  deliveredToGuardianOrCurator : Prop
+  deliveredAtResidenceOrBusiness : Prop
+  residenceRecipientApparentlyInCharge : Prop
+  residenceRecipientAtLeastSixteen : Prop
+  deliveredAtEmployment : Prop
+  employmentRecipientAtLeastSixteen : Prop
+  employmentRecipientApparentlyInAuthority : Prop
+  domiciliumChosen : Prop
+  domiciliumRecipientAtLeastSixteen : Prop
+  nobodyPresentAtDomicilium : Prop
+  copyLeftAtDomicilium : Prop
+  companyRegisteredOfficeOrPrincipalPlaceWithinJurisdiction : Prop
+  responsibleEmployeeAcceptedService : Prop
+  noEmployeeWillingToAccept : Prop
+  copyAffixedToMainDoor : Prop
+  serviceInAnotherMannerProvidedByLaw : Prop
+  writtenAuthorityOfAgent : Prop
+  partnershipHasPlaceOfBusiness : Prop
+  serviceOnPartnerProprietorChairOrSecretary : Prop
+  localAuthorityOrBodyPermittedOfficerServed : Prop
+  eachJointRepresentativeServed : Prop
+  initiatingApplicationDocument : Prop
+  partyAlreadyRepresentedByAttorneyOfRecord : Prop
+  servedOnAttorneyByInitiatingParty : Prop
+
+def ValidRule4ServiceParticulars (s : Rule4ServiceParticulars) : Prop :=
+  (s.method = .personal →
+    (if s.personUnderLegalDisability then s.deliveredToGuardianOrCurator
+     else s.personallyDeliveredToPerson)) ∧
+  (s.method = .residenceOrBusiness →
+    (s.deliveredAtResidenceOrBusiness ∧
+      s.residenceRecipientApparentlyInCharge ∧
+      s.residenceRecipientAtLeastSixteen)) ∧
+  (s.method = .employment →
+    (s.deliveredAtEmployment ∧ s.employmentRecipientAtLeastSixteen ∧
+      s.employmentRecipientApparentlyInAuthority)) ∧
+  (s.method = .domicilium →
+    (s.domiciliumChosen ∧
+      (s.domiciliumRecipientAtLeastSixteen ∨
+        (s.nobodyPresentAtDomicilium ∧ s.copyLeftAtDomicilium)))) ∧
+  (s.method = .companyRegisteredOffice →
+    (s.companyRegisteredOfficeOrPrincipalPlaceWithinJurisdiction ∧
+      (s.responsibleEmployeeAcceptedService ∨
+        (s.noEmployeeWillingToAccept ∧ s.copyAffixedToMainDoor) ∨
+        s.serviceInAnotherMannerProvidedByLaw))) ∧
+  (s.method = .authorisedAgent → s.writtenAuthorityOfAgent) ∧
+  (s.method = .partnershipOrAssociation →
+    (if s.partnershipHasPlaceOfBusiness then
+      (s.deliveredAtResidenceOrBusiness ∧
+        s.residenceRecipientApparentlyInCharge ∧
+        s.residenceRecipientAtLeastSixteen)
+     else s.serviceOnPartnerProprietorChairOrSecretary)) ∧
+  (s.method = .localAuthorityOrStatutoryBody →
+    s.localAuthorityOrBodyPermittedOfficerServed) ∧
+  (s.method = .jointRepresentativeParties → s.eachJointRepresentativeServed) ∧
+  (s.servedOnAttorneyByInitiatingParty →
+    (s.initiatingApplicationDocument ∧
+      s.partyAlreadyRepresentedByAttorneyOfRecord))
+
+/-! ## Rule 4A: subsequent document delivery -/
+
+structure Rule4ASubsequentDelivery where
+  addressProvidedUnderRules6Or17Or19Or34 : Prop
+  channel : SubsequentServiceChannel
+  changedAddressUsed : Prop
+  noticeOfNewAddressDelivered : Prop
+  electronicChannelUsed : Prop
+  electronicCommunicationsAndTransactionsActComplied : Prop
+  originalFiledByElectronicChannel : Prop
+
+def ValidRule4ASubsequentDelivery (d : Rule4ASubsequentDelivery) : Prop :=
+  d.addressProvidedUnderRules6Or17Or19Or34 ∧
+  (d.changedAddressUsed → d.noticeOfNewAddressDelivered) ∧
+  (d.electronicChannelUsed →
+    d.electronicCommunicationsAndTransactionsActComplied) ∧
+  ¬ (electronicChannel d.channel ∧ d.originalFiledByElectronicChannel)
 
 /-- Rule 5 leave is required before instituting process/documents are served
     outside the Republic. -/
