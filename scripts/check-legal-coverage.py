@@ -110,3 +110,14 @@ assert "Screen reader" in site_review
 assert "Closure rule" in site_review
 
 exec((root / "scripts/check-lean-provenance.py").read_text(), {})
+
+form_traceability = (root / "docs/FORM_RULE_TRACEABILITY.md").read_text()
+form_rows = [
+    line for line in form_traceability.splitlines()
+    if line.startswith("| First |") or line.startswith("| Second |")
+]
+assert len(form_rows) == 38, f"expected 38 active form crosswalk rows, got {len(form_rows)}"
+assert sum(line.startswith("| First |") for line in form_rows) == 29
+assert sum(line.startswith("| Second |") for line in form_rows) == 9
+assert any("| 16B |" in line for line in form_rows)
+assert any("| 21 |" in line and "GN R.5560/2024" in line for line in form_rows)
