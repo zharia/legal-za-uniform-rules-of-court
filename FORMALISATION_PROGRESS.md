@@ -107,7 +107,7 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rule 70: 28 source-visible attorney tariff entries, percentage tiers, historical tariff periods, taxation jurisdiction, bills/certificates, wasted costs, misbehaviour, page-count and taxation-period rules. Section D4 remains omitted in the supplied text.
 - [x] Schedule catalogue: all 35 First Schedule and 10 Second Schedule titles, express repeal status and eight dated repeal records; Form 2(A) is distinguished from Form 2A. A Lean theorem proves the repeal records match the eight forms marked repealed in the catalogue.
 - [x] Rules 26–27: five-day bar notice, default condition, extension and good-cause condonation model.
-- [x] Rules 30/30A: irregular-step challenge windows and ten-day non-compliance notice.
+- [x] Rules 30/30A: irregular-step challenge windows and ten-day non-compliance notice; numeric Rule 30(2) limits (10-day notice, minimum 10-day cure period, 15-day application window), set-aside scope/remedy predicates, enumerated Rule 30A default sources (including Rule 37A judicial case management), and continuing-default enforcement gateway.
 - [x] Rule 35: discovery demand and twenty-day discovery-on-oath period.
 - [x] Rule 37: selected discovery, pre-trial conference and minutes timing requirements.
 - [x] Rule 41A: mediation notice, urgent dispensation, pre-judgment referral and leave after commencement, signed minute/agreement, suspension/uplift and 30-day deemed completion, extension notice, partial-party/issue mediation, confidentiality, completion minute, without-prejudice offer protection and equal fee allocation. Subrules 9(a) and 9(b) are expressly omitted from the 4 July 2025 text.
@@ -182,6 +182,20 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Rule 71: complete the retained legacy-rule schedule and legal effect of
   the repeal provision.
 - [x] Rule 9: verified the source's express repeal by GN 992 in G. 35932 with effect from 1 January 2013; encoded repeal status and provenance rather than inventing the former rule text.
+
+### Rule 30/30A refinement (18 December 2026)
+
+- [x] Replaced the Rule 30 timetable's purely descriptive timing flags with a
+  numeric refinement preserving all three independent limits in Rule 30(2).
+- [x] Modelled the scope alternatives for setting aside an irregular step and
+  conditioned remedial orders on the court's irregularity/impropriety finding.
+- [x] Enumerated Rule 30A default sources separately: Rules, requests, notices,
+  court orders, court directions and Rule 37A judicial case-management
+  directions.
+- [x] Required a continuing default after the notice period and an application
+  on notice before the Rule 30A enforcement gateway is valid.
+- [ ] Re-run the full Lean CI build for this refinement; do not treat the commit
+  as verified until the workflow is green.
 
 ### B. Schedules and source traceability
 
