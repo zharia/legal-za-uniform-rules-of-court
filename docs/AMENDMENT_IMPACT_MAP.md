@@ -21,30 +21,30 @@ This is an **annotation-derived impact index**, not a complete independent audit
 | 5 | GNR 2021 | G. 3304 | 1971-11-15 — GNR 2021, G. 3304 (with effect from 15 November 1971), | Rules: 4(5), 6, 7(5), 13(3), 16, 17(3), 19(1), 19(2), 19(3), 20(1), 22(1), 25(1), 31, 33(2), 37, 41(1), 43, 46, 50(7), 52, 62(2), 67; Forms: 2, 7, 8, 9, 10, 17 | Extracted from supplied source annotations |
 | 6 | GNR 1985 | G. 3695 | 1972-12-01 — GNR 1985, G. 3695 (with effect from 1 December 1972), | Rules: 68 | Extracted from supplied source annotations |
 | 7 | GNR 480 | G. 3826 | 1973-04-01 — GNR 480, G. 3826 (with effect from 1 April 1973), | Rules: 1, 54(1), 54(5) | Extracted from supplied source annotations |
-| 8 | GNR 639 | G. 4646 | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
+| 8 | GNR 639 | G. 4646 | 1975-04-04 — GNR 639, G. 4646 (with effect from 4 April 1975), | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation |
 | 9 | GNR 1816 | G. 5309 | 1976-10-08 — GNR 1816, G. 5309 (with effect from 8 October 1976), | Rules: 49 | Extracted from supplied source annotations |
 | 10 | GNR 1975 | G. 5324 | 1976-10-29 — GNR 1975, G. 5324 (with effect from 29 October 1976), | Rules: 4(4) | Extracted from supplied source annotations |
 | 11 | GNR 2477 | G. 5361 | 1976-12-17 — GNR 2477, G. 5361 (with effect from 17 December 1976), | Rules: 47A | Extracted from supplied source annotations |
 | 12 | GNR 2365 | G. 5804 | 1977-11-18 — GNR 2365, G. 5804 (with effect from 18 November 1977), | Rules: 70 | Extracted from supplied source annotations |
-| 13 | GNR 1546 | G. 6120 | Rules: 70 — attorney tariff | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
-| 14 | GNR 1577 | G. 6594 | Rules: 70 — attorney tariff | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
+| 13 | GNR 1546 | G. 6120 | 1978-07-28 — GNR 1546, G. 6120 (with effect from 28 July 1978), | Rules: 70 — attorney tariff | Mapped from AfricanLII consolidated amendment annotation |
+| 14 | GNR 1577 | G. 6594 | 1979-07-20 — GNR 1577, G. 6594 (with effect from 20 July 1979), | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation |
 | 15 | GNR 1535 | G. 7140 | 1980-07-25 — GNR 1535, G. 7140 (with effect from 25 July 1980), | Rules: 4(4) | Extracted from supplied source annotations |
-| 16 | GNR 2527 | G. 7318 | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
-| 17 | GNR 500 | G. 8088 | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
+| 16 | GNR 2527 | G. 7318 | 1980-12-05 — GNR 2527, G. 7318 (with effect from 5 December 1980), | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation |
+| 17 | GNR 500 | G. 8088 | 1982-03-12 — GNR 500, G. 8088 (with effect from 12 March 1982), | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation |
 | 18 | GNR 773 | G. 8169 | 1982-04-23 — GNR 773, G. 8169 (with effect from 23 April 1982), | Rules: 64A | Extracted from supplied source annotations |
 | 19 | GNR 775 | G. 8169 | 1982-04-23 — GNR 775, G. 8169 (with effect from 23 April 1982), | Rules: 63(2) | Extracted from supplied source annotations |
 | 20 | GNR 1873 | G. 8367 | 1982-09-03 — GNR 1873, G. 8367 (with effect from 3 September 1982), | Rules: 4(9) | Extracted from supplied source annotations |
 | 21 | GNR 2170 | G. 8405 | 1982-10-06 — GNR 2170, G. 8405 (with effect from 6 October 1982), | Rules: 43, 70 | Extracted from supplied source annotations |
 | 22 | GNR 645 | G. 8617 | 1983-03-25 — GNR 645, G. 8617 (with effect from 25 March 1983), | Rules: 49, 49A | Extracted from supplied source annotations |
 | 23 | GNR 841 (correction to GNR 645) | G. 8667 | 1983-04-22 — GNR 645, G. 8617 (corrected by GNR 841, G. 8667 (with effect from 22 April 1983)), | Rules: 49 | Extracted from supplied source annotations |
-| 24 | GNR 1077 | G. 8719 | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
-| 25 | GNR 1996 | G. 9413 | Rules: 70(10) — historical attorney tariff provision | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
-| 26 | GNR 2094 | G. 9928 | Rules: 70(10) — historical attorney tariff provision | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
-| 27 | GNR 810 | G. 10212 | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
+| 24 | GNR 1077 | G. 8719 | 1983-05-20 — GNR 1077, G. 8719 (with effect from 20 May 1983), | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation |
+| 25 | GNR 1996 | G. 9413 | 1984-09-07 — GNR 1996, G. 9413 (with effect from 7 September 1984), | Rules: 70(10) — historical attorney tariff provision | Mapped from AfricanLII consolidated amendment annotation |
+| 26 | GNR 2094 | G. 9928 | 1985-09-13 — GNR 2094, G. 9928 (with effect from 13 September 1985), | Rules: 70(10) — historical attorney tariff provision | Mapped from AfricanLII consolidated amendment annotation |
+| 27 | GNR 810 | G. 10212 | 1986-05-02 — GNR 810, G. 10212 (with effect from 2 May 1986), | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation |
 | 28 | GNR 2164 | G. 10958 | 1987-10-02 — GNR 2164, G. 10958 (with effect from 2 October 1987), | Rules: 3A(1), 3A(2), 3A(3), 3A(4), 7(1), 7(2), 7(3), 9, 14(5), 14(9), 16, 17(1), 18(6), 18(8), 18(9), 18(10), 18(11), 19(1), 19(2), 19(3), 19(5), 20(1), 21, 22(1), 22(5), 23(1), 24(1), 24(5), 25(1), 25(4), 25(5), 26, 27(4), 28, 30(1), 30(4), 30(5), 31, 33(4), 34, 34A, 35, 36, 38, 40(2), 41(4), 43, 44, 48, 49, 49(1), 49(2), 49(4), 49(6), 49(7), 49(15), 49A, 50(1), 50(3), 50(4), 50(5), 50(7), 50(9), 50(10), 51, 53(1), 53(4), 53(5), 68 | Extracted from supplied source annotations |
 | 29 | GNR 2642 | G. 11045 | 1987-12-31 — GNR 2642, G. 11045 (with effect from 31 December 1987), | Rules: 3A(1), 3A(2), 3A(3), 6, 7(1), 7(2), 7(3), 9, 14(5), 14(9), 16, 17(1), 18(6), 18(8), 18(9), 18(10), 18(12), 19(1), 19(2), 19(3), 19(5), 20(1), 21, 22(1), 22(5), 23(1), 24(1), 24(5), 25(1), 25(4), 25(5), 26, 27(4), 28, 30(1), 30(4), 30(5), 31, 33(4), 34, 34A, 35, 36, 38, 40(2), 41(4), 43, 44, 48, 49, 49(1), 49(2), 49(4), 49(6), 49(7), 49(15), 49A, 50(1), 50(3), 50(4), 50(5), 50(7), 50(9), 50(10), 51, 53(1), 53(4), 68 | Extracted from supplied source annotations |
 | 30 | GNR 1421 | G. 11422 | 1988-08-15 — GNR 1421, G. 11422 (with effect from 15 August 1988), | Rules: 68 | Extracted from supplied source annotations |
-| 31 | GNR 210 | G. 11694 | Rules: 70(10) — historical attorney tariff provision | Mapped from AfricanLII consolidated amendment annotation | Unmapped — Gazette review required |
+| 31 | GNR 210 | G. 11694 | 1989-03-10 — GNR 210, G. 11694 (with effect from 10 March 1989), | Rules: 70(10) — historical attorney tariff provision | Mapped from AfricanLII consolidated amendment annotation |
 | 32 | GNR 608 | G. 11792 | 1989-07-01 — GNR 608, G. 11792 (with effect from 1 July 1989), | Rules: 3A(1), 4(9), 19(2), 45(7), 45(12), 50(8) | Extracted from supplied source annotations |
 | 33 | GNR 2628 | G. 12205 | 1990-01-02 — GNR 2628, G. 12205 (with effect from 2 January 1990), | Rules: 52, 68; Forms: 16 | Extracted from supplied source annotations |
 | 34 | GNR 185 | G. 12276 | 1990-03-02 — GNR 185, G. 12276 (with effect from 2 March 1990), | Rules: 4(5), 50(1), 50(4), 50(5), 50(7), 51, 69 | Extracted from supplied source annotations |
@@ -141,10 +141,11 @@ This is an **annotation-derived impact index**, not a complete independent audit
 ## Completion status
 
 - **123** instruments retained in the chronology.
-- **107** base-source instruments have provision references extracted from the supplied text's amendment annotations.
+- **107** base-source instruments have provision references extracted from the supplied consolidation's amendment annotations.
+- **10** older instruments are mapped at Rule level from AfricanLII's consolidated amendment annotations; primary Gazette verification remains outstanding for these mappings.
 - **5** post-base instruments are mapped from the later Gazette register.
-- **10** instruments remain without provision-level mapping in the supplied text and require primary-Gazette review.
-- This map is a traceability aid. It does not close the acceptance criterion requiring verified rule-by-rule and form-version impact mapping for all 123 instruments or proof of date-based historical version selection.
+- **0** instruments remain without a Rule-level mapping.
+- This map does not yet prove every affected subrule or Schedule form against every primary Gazette. It also does not implement or prove arbitrary historical-version selection.
 
 ## Primary-source control
 
