@@ -10,7 +10,7 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 | Gazette | Notice | Publication | Effective date | Subject | Ingestion state |
 |---|---|---:|---:|---|---|
 | GG 52750, RG 11838 | GN R.6230 | 30 May 2025 | 4 July 2025 | Rules 41A, 68A and 70 | Source located; incorporate and reconcile against base text |
-| GG 53149, RG 11865 | GN R.6504 | 15 August 2025 | 19 September 2025 | Rule 68 tariff and related provisions | Source located; superseded tariff must be retained as a historical layer |
+| GG 53149, RG 11865 | GN R.6504 | 15 August 2025 | 19 September 2025 | Rule 1 class-action definition and Rule 70 taxation procedure (subrules 1–6) | Source history identified; class-action predicate added; taxation procedure models cover core notice, discretion, document request and wasted-cost gateways |
 | GG 53572, RG 11899 | GN R.6753 | 24 October 2025 | 28 November 2025 | Rule 68 sheriff tariff; substitution of Rule 70 attorney tariff | Gazette inspected; tariff update partially extracted; full item-by-item reconciliation outstanding |
 | GG 53897, RG 11922 | GN R.6975 | 24 December 2025 | 30 January 2026 | Definitions in Rule 1; insertion of Rules 1A and 1B; Rules 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62 | Gazette inspected; e-Justice and selected appeal gateways partly modelled; remaining subrules need ingestion |
 | GG 54757, RG 7531 | GN R.7531 | 29 May 2026 | 3 July 2026 | Substitution of Rule 54 and insertion of First Schedule Form 16B (criminal subpoena) | Primary Gazette inspected; Rule 54 and Form 16B field catalogue modelled |
@@ -42,6 +42,9 @@ The Rules Board index confirms the 2025 and 2026 notices and their subject matte
 - Rules 49A, 50, 51 and 52 revise criminal appeal/review addresses, record delivery and service channels.
 - Rule 53 updates review-record delivery and access through e-Justice, email or hard copy.
 - Rule 62 updates multi-judge copies, document standards, representative contact details, file access and electronic trial bundles.
+
+
+GN R.6504 also inserts the Rule 1 definition of "class action" and amends the Rule 70 taxation procedure (including the taxing master's jurisdiction, document requests, indemnity/necessity standard, written consent to taxation in absence, notice exceptions, wasted costs and copying-fee discretion). The current Lean model contains a class-action definition predicate; the Rule 70 module separately models the taxation jurisdiction, document request, notice/objection, discretionary cost allowance, copying and wasted-cost gateways. Full exception-by-exception review remains outstanding.
 
 ## GN R.6753 tariff facts extracted
 
