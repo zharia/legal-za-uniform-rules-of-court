@@ -155,6 +155,9 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 
 ## Source-integrity observations
 
+- The Lean repeal-provenance ledger records Rule 7(5)(b), Rule 9, Rule 57(12)
+  and Rule 57(16), with the Gazette instruments and effective dates stated in
+  the supplied consolidation.
 - Rule 9's heading is an ellipsis, but the immediately following source
   annotation expressly records repeal by GN 992 in G. 35932 with effect from
   1 January 2013. It is classified as repealed; its former text is not
