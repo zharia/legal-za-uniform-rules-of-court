@@ -142,11 +142,11 @@ def form16BRecord : ScheduleEntryRecord :=
     explicitRuleReference := some { number := 54 } }
 
 def firstScheduleRecordsEffective2026 : List ScheduleEntryRecord :=
-  firstScheduleRecords ++ [form16BRecord]
+  firstScheduleRecords.take 21 ++ [form16BRecord] ++ firstScheduleRecords.drop 21
 
 theorem first_schedule_effective_2026_contains_thirty_six_entries :
     firstScheduleRecordsEffective2026.length = 36 := by
-  simp [firstScheduleRecordsEffective2026, first_schedule_contains_thirty_five_entries]
+  decide
 
 
 theorem current_first_schedule_records_match_effective_form_ids :
