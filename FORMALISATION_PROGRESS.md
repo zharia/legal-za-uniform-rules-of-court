@@ -379,4 +379,12 @@ The source formalisation is complete only when:
 
 - [x] Added exact elapsed-hour specifications for the registered-user 24-hour contact update (Rule 1B(2)(c)) and registrar's 48-hour rejection notice (Rule 1B(14)(b)(i)).
 - [x] Added a Rule 1B(14)(b)(ii) one-court-day resubmission deadline, preserving Rule 1's default meaning of unqualified “day”.
-- [x] Added timestamp and holiday-boundary regression proofs; full CI verification pending.
+- [x] Added timestamp and holiday-boundary regression proofs; verified in [CI #349](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50364404677).
+
+
+## 17. Rule 6 seasonal deadline integration (18 December 2026)
+
+- [x] Added rule-scoped excluded-date support to the deadline resolver, distinct from the global public-holiday calendar.
+- [x] Modelled Rule 6(5)(b)(iii)(aa)'s 21 December–7 January exclusion for notice of intention to oppose, answering affidavits and replying affidavits.
+- [x] Kept the separate 10-court-day minimum hearing notice period free of that seasonal exclusion, as the proviso does not extend it.
+- [x] Added year-boundary regression dates for notice to oppose, answering affidavit, replying affidavit and hearing minimum; CI verification pending.
