@@ -1,0 +1,2215 @@
+# Lean model declaration provenance inventory
+
+**Generated:** 19 December 2026  
+**Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
+**Inventory size:** 1448 declarations across 124 module/section groups.
+
+This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Where a section covers multiple Rules, the heading is retained and the linked Rule source anchors are listed. Cross-cutting framework sections, tariff source omissions and later Gazette overlays require explicit review as stated. The reviewer must check every declaration, not merely each group.
+
+## Coverage totals
+
+| Module | Declaration count |
+|---|---:|
+| lean/ProceduralFramework.lean | 251 |
+| lean/RuleSpecificModels.lean | 634 |
+| lean/CivilActionSequenceModels.lean | 48 |
+| lean/TrialAndRemedialModels.lean | 235 |
+| lean/CriminalAndTariffModels.lean | 179 |
+| lean/ScheduleFormCatalogue.lean | 72 |
+| lean/LocalDivisionDirectiveModels.lean | 29 |
+| **Total** | **1448** |
+
+## Declaration-by-declaration inventory
+
+### lean/ProceduralFramework.lean — Complete rule identifier catalogue
+
+**Declarations:** 11  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive RuleId (L16)
+- def allRuleIds (L27)
+- def RuleId (L38)
+- def RuleId (L58)
+- def RuleId (L64)
+- theorem rule_catalogue_has_no_duplicate_identifiers (L67)
+- theorem lettered_rule_reference_retains_suffix (L70)
+- theorem ejustice_rules_retain_distinct_lettered_references (L73)
+- theorem rule_catalogue_contains_seventy_one_base_rules (L76)
+- theorem rule_catalogue_contains_ninety_one_identifiers (L79)
+- theorem rule_catalogue_contains_twenty_lettered_identifiers (L82)
+
+### lean/ProceduralFramework.lean — Rule coverage is explicit and conservative
+
+**Declarations:** 10  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive FormalisationStatus (L87)
+- def ruleStatus (L95)
+- theorem exactly_eighty_nine_rules_have_partial_models (L100)
+- def ruleIsRepealed (L103)
+- theorem rule_nine_was_repealed_effective_1_january_2013 (L106)
+- def rulesWithFoundationalOrPartialModels (L109)
+- def catalogueOnlyRules (L115)
+- theorem no_rules_are_catalogue_only (L118)
+- def repealedRules (L121)
+- theorem exactly_one_rule_is_repealed (L124)
+
+### lean/ProceduralFramework.lean — Normative modality and procedural semantics
+
+**Declarations:** 14  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive NormativeForce (L130)
+- inductive ProceduralActor (L137)
+- inductive ProceduralArtefact (L156)
+- inductive ProceduralStage (L173)
+- inductive ProceduralAction (L190)
+- inductive TimeUnit (L210)
+- def rule1DefaultDayUnit (L224)
+- theorem rule1_unqualified_day_period_defaults_to_court_days (L226)
+- structure TimeRequirement (L229)
+- structure ProceduralTransition (L236)
+- def TransitionApplicable (L249)
+- theorem transition_effect_follows_from_recorded_precondition (L252)
+- def IsDiscretionary (L260)
+- theorem discretionary_transition_is_not_mandatory (L263)
+
+### lean/ProceduralFramework.lean — Calendar and deadline engine
+
+**Declarations:** 16  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def eligibleDays (L272)
+- def countInUnit (L278)
+- theorem court_day_period_never_exceeds_calendar_day_period (L281)
+- theorem clear_court_day_count_never_exceeds_clear_calendar_day_count (L287)
+- structure DeadlineSpecification (L295)
+- def trimDeadlineBoundaries (L307)
+- def isEligibleDeadlineDay (L317)
+- def countDeadlineDays (L331)
+- def deadlineSatisfied (L341)
+- def exampleRule19Deadline (L349)
+- def exampleMondayTuesdayWednesday (L359)
+- theorem deadline_excludes_trigger_day_and_counts_following_court_days (L364)
+- def exampleWeekendDeadline (L368)
+- theorem court_day_deadline_excludes_weekend_days (L374)
+- def Rule1CourtDayRequirement (L381)
+- theorem court_day_deadline_excludes_weekends_by_definition (L384)
+
+### lean/ProceduralFramework.lean — Gregorian calendar arithmetic
+
+**Declarations:** 17  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure GregorianDate (L397)
+- def gregorianLeapYear (L403)
+- def gregorianDaysInMonth (L406)
+- def validGregorianDate (L413)
+- inductive MonthEndPolicy (L417)
+- def addGregorianMonths (L424)
+- def addGregorianYears (L440)
+- def gregorianDaysBeforeYear (L444)
+- def gregorianDaysBeforeMonth (L449)
+- def gregorianOrdinal (L466)
+- def elapsedGregorianDays (L474)
+- theorem gregorian_year_1900_is_not_leap (L480)
+- theorem gregorian_year_2000_is_leap (L483)
+- theorem january_2025_plus_one_month_clamps_to_february_end (L486)
+- theorem january_2025_plus_one_month_rejects_missing_day_when_strict (L491)
+- theorem leap_day_plus_one_year_clamps_to_february_end (L495)
+- theorem leap_year_february_day_difference (L500)
+
+### lean/ProceduralFramework.lean — South African statutory public-holiday calendar
+
+**Declarations:** 74  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def nextGregorianDate (L517)
+- def addGregorianDays (L526)
+- def previousGregorianDate (L533)
+- def subtractGregorianDays (L544)
+- structure GregorianDateTime (L553)
+- def validGregorianDateTime (L559)
+- def addGregorianMinutes (L562)
+- def addGregorianHours (L572)
+- def resolveSouthAfricanDateTimeDeadline (L577)
+- def resolveSouthAfricanCalendarPeriod (L586)
+- def gregorianEasterSunday (L596)
+- def weekdayFromGregorianOrdinal (L618)
+- def weekdayOfGregorianDate (L628)
+- def southAfricanStatutoryPublicHolidays (L633)
+- structure SouthAfricanPublicHolidayDeclaration (L661)
+- def southAfricanPublicHolidayDeclarations1999To2026 (L668)
+- def observedMondayAfterPublicHolidays (L739)
+- def southAfricanDeclaredPublicHolidays (L746)
+- theorem south_african_public_holiday_declaration_catalogue_has_seventeen_dates (L752)
+- theorem public_holiday_catalogue_contains_2026_local_government_election_day (L755)
+- theorem public_holiday_catalogue_contains_1999_election_day (L760)
+- theorem public_holiday_catalogue_contains_2004_election_day (L764)
+- theorem public_holiday_catalogue_contains_2006_election_day (L768)
+- theorem public_holiday_catalogue_contains_2008_additional_day (L772)
+- theorem public_holiday_catalogue_contains_2009_election_day (L776)
+- theorem public_holiday_catalogue_contains_2011_election_day (L780)
+- theorem public_holiday_catalogue_contains_2011_year_end_day (L784)
+- def isSouthAfricanPublicHoliday (L790)
+- def southAfricanCalendarDay (L798)
+- theorem subtract_one_day_crosses_back_into_leap_february (L806)
+- theorem subtracting_before_gregorian_epoch_returns_none (L810)
+- theorem subtracting_zero_days_rejects_invalid_date (L813)
+- theorem weekday_of_2026_new_years_day_is_thursday (L816)
+- theorem add_90_minutes_crosses_year_boundary (L820)
+- theorem add_minutes_crosses_into_gregorian_leap_day (L826)
+- theorem invalid_hour_is_rejected (L832)
+- theorem add_month_clamps_january_31_to_february_end (L837)
+- theorem add_month_can_reject_shorter_target_month (L841)
+- theorem add_month_respects_leap_february (L845)
+- theorem add_year_clamps_leap_day (L849)
+- theorem exact_two_hour_deadline_crosses_midnight (L853)
+- theorem calendar_month_deadline_uses_explicit_clamp_policy (L860)
+- theorem gregorian_easter_sunday_2026_is_5_april (L867)
+- theorem south_african_good_friday_2026_is_public_holiday (L871)
+- theorem south_african_family_day_2026_is_public_holiday (L875)
+- theorem south_african_womens_day_2026_observed_on_monday (L879)
+- theorem boxing_day_2026_saturday_has_no_automatic_monday_observance (L884)
+- theorem south_african_election_day_2026_is_public_holiday (L888)
+- theorem south_african_calendar_marks_2026_election_day_as_holiday (L892)
+- theorem south_african_election_day_2024_is_public_holiday (L897)
+- theorem south_african_extra_holiday_2023_is_public_holiday (L901)
+- theorem south_african_extra_holiday_2022_is_public_holiday (L905)
+- theorem south_african_1999_new_years_eve_is_public_holiday (L909)
+- theorem south_african_2000_january_2_is_public_holiday (L912)
+- theorem south_african_2000_january_3_observed_holiday_is_public_holiday (L915)
+- theorem south_african_election_day_2014_is_public_holiday (L918)
+- theorem south_african_election_day_2016_is_public_holiday (L921)
+- theorem south_african_election_day_2019_is_public_holiday (L924)
+- theorem south_african_election_day_2021_is_public_holiday (L927)
+- theorem caller_supplied_sunday_proclamation_observes_monday (L931)
+- theorem additional_proclaimed_holiday_is_respected (L935)
+- structure DatedCourtCalendarDay (L946)
+- structure CourtTermWindow (L961)
+- inductive CourtTermStatus (L970)
+- def courtDateBetweenInclusive (L977)
+- def highCourtTermWindows2021To2027 (L982)
+- def validCourtTermWindow (L1011)
+- theorem high_court_term_windows_2021_to_2027_has_28_entries (L1019)
+- theorem high_court_term_windows_2021_to_2027_dates_are_valid (L1022)
+- structure CourtEasterRecess (L1025)
+- def highCourtEasterRecesses2021To2027 (L1031)
+- def validCourtEasterRecess (L1040)
+- theorem high_court_easter_recess_catalogue_has_seven_entries (L1045)
+- theorem high_court_easter_recess_dates_are_valid (L1048)
+
+### lean/ProceduralFramework.lean — Chief Justice Directive 1/2025 — 2028 to 2036
+
+**Declarations:** 79  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def highCourtTermWindows2028To2036 (L1057)
+- theorem high_court_term_windows_2028_to_2036_has_36_entries (L1095)
+- theorem high_court_term_windows_2028_to_2036_dates_are_valid (L1098)
+- def highCourtEasterRecesses2028To2036 (L1101)
+- theorem high_court_easter_recess_catalogue_2028_to_2036_has_nine_entries (L1112)
+- theorem high_court_easter_recess_dates_2028_to_2036_are_valid (L1115)
+- def highCourtTermWindows2021To2036 (L1118)
+- def highCourtEasterRecesses2021To2036 (L1121)
+- theorem high_court_term_windows_2021_to_2036_has_64_entries (L1124)
+- theorem high_court_easter_recess_catalogue_2021_to_2036_has_sixteen_entries (L1127)
+- def highCourtTermStatus2021To2036 (L1130)
+- theorem high_court_2028_january_17_starts_first_term (L1149)
+- theorem high_court_2029_april_1_is_easter_recess (L1153)
+- theorem high_court_2036_april_11_is_easter_recess (L1157)
+- theorem high_court_2036_december_7_ends_fourth_term (L1161)
+- def highCourtTermStatus2021To2027 (L1165)
+- theorem high_court_2022_april_15_is_easter_recess (L1184)
+- theorem high_court_2023_april_10_is_easter_recess (L1189)
+- theorem high_court_2025_april_20_is_easter_recess (L1194)
+- theorem high_court_2024_january_22_flags_published_term_recess_overlap (L1199)
+- theorem high_court_2021_january_18_starts_first_term (L1204)
+- theorem high_court_2023_december_4_starts_fourth_recess (L1209)
+- theorem high_court_2024_april_1_is_easter_recess (L1214)
+- theorem high_court_2025_december_10_is_fourth_recess (L1219)
+- theorem high_court_2026_april_5_is_easter_recess (L1224)
+- theorem high_court_2026_april_13_starts_second_term (L1229)
+- theorem high_court_2027_march_29_is_easter_recess (L1234)
+- theorem high_court_2027_april_12_starts_second_term (L1239)
+- theorem high_court_2028_january_18_is_outside_published_window (L1244)
+- theorem gregorian_easter_sunday_2027_is_28_march (L1248)
+- theorem south_african_good_friday_2027_is_public_holiday (L1252)
+- theorem south_african_family_day_2027_is_public_holiday (L1255)
+- theorem south_african_goodwill_day_2027_observed_on_monday (L1258)
+- theorem south_african_human_rights_day_2027_observed_on_monday (L1262)
+- def southAfricanDatedCalendar (L1269)
+- def southAfricanDeadlineCalendar (L1284)
+- def countSouthAfricanDeadlineDays (L1294)
+- def countSouthAfricanDeadlineDaysBackward (L1318)
+- def resolveSouthAfricanDeadlineStart (L1340)
+- inductive DeadlineExpiryAdjustment (L1357)
+- def directCalendarDeadlineExpiry (L1365)
+- def isSouthAfricanCourtDayDate (L1378)
+- theorem local_government_election_day_2026_is_not_a_court_day (L1385)
+- def adjustSouthAfricanDeadlineExpiry (L1389)
+- def resolveSouthAfricanDeadlineExpiry (L1404)
+- def southAfricanDeadlineSatisfiedBetween (L1436)
+- theorem rule19_two_court_days_after_easter_trigger_are_counted (L1443)
+- theorem rule19_easter_period_satisfies_two_court_day_requirement (L1448)
+- theorem calendar_day_period_counts_weekend_and_holiday_dates (L1453)
+- def exampleChristmasCalendarDayDeadline (L1461)
+- theorem rule1_adjusts_saturday_expiry_to_next_court_day (L1466)
+- theorem rule1_adjusts_sunday_expiry_past_observed_public_holiday (L1471)
+- theorem deadline_without_rule1_adjustment_retains_calendar_expiry (L1476)
+- theorem court_day_deadline_resolves_to_actual_date (L1481)
+- theorem non_day_deadline_units_are_not_approximated_as_days (L1486)
+- def exampleClearCalendarDeadline (L1497)
+- def exampleClearCourtDeadline (L1504)
+- theorem clear_calendar_days_exclude_both_interval_boundaries (L1511)
+- theorem clear_calendar_days_include_weekends_unless_rule_excludes_them (L1516)
+- theorem clear_court_days_exclude_weekends_and_public_holidays (L1521)
+- theorem explicitly_excluded_weekday_is_not_counted (L1526)
+- theorem declared_one_off_holiday_is_excluded_from_court_day_count (L1535)
+- theorem invalid_trigger_date_has_no_deadline_expiry (L1541)
+- theorem bounded_search_returns_none_when_period_cannot_fit (L1545)
+- theorem bounded_rule1_adjustment_returns_none_when_no_court_day_found (L1549)
+- theorem starts_after_trigger_flag_excludes_trigger_even_without_legacy_boundary_flag (L1553)
+- theorem starts_after_trigger_flag_drives_calendar_expiry (L1562)
+- theorem caller_excluded_date_disables_calendar_day_fast_path (L1571)
+- theorem invalid_gregorian_month_is_rejected (L1580)
+- theorem february_29_is_valid_only_in_leap_year (L1583)
+- def exampleSouthAfricanEasterCalendar2026 (L1587)
+- def termBoundaryCourtDate (L1593)
+- theorem south_african_calendar_moves_good_friday_term_commencement_to_tuesday (L1611)
+- theorem south_african_calendar_counts_good_friday_and_family_day_as_holidays (L1618)
+- def exampleRule2CommencementCalendar (L1631)
+- theorem rule2_commencement_moves_to_next_succeeding_court_day (L1642)
+- theorem rule2_conclusion_moves_to_preceding_court_day (L1649)
+- def exampleRule2PublicHolidayCalendar (L1656)
+- theorem rule2_commencement_skips_public_holiday (L1669)
+
+### lean/ProceduralFramework.lean — Express repeal provenance
+
+**Declarations:** 11  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure RepealProvenance (L1683)
+- def expressRepealProvenance (L1691)
+- structure ReinstatementProvenance (L1711)
+- def expressReinstatementProvenance (L1718)
+- theorem express_reinstatement_provenance_has_one_entry (L1721)
+- structure OmissionProvenance (L1724)
+- def expressOmissionProvenance (L1732)
+- theorem express_omission_provenance_has_two_entries (L1738)
+- theorem express_repeal_provenance_has_four_entries (L1741)
+- theorem rule57_repealed_subrules_are_12_and_16 (L1744)
+- theorem rule7_repealed_provision_is_5b (L1749)
+
+### lean/ProceduralFramework.lean — Version and amendment provenance
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure SourceVersion (L1755)
+- def suppliedConsolidation (L1762)
+- structure AmendmentRecord (L1768)
+
+### lean/ProceduralFramework.lean — Dated amendment provenance — 2025 to 2026
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def recentAmendments2025To2026 (L1781)
+- theorem recent_amendment_provenance_has_twenty_three_entries (L1807)
+
+### lean/ProceduralFramework.lean — Schedule identity and provenance
+
+**Declarations:** 6  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive ScheduleId (L1813)
+- structure ScheduleFormId (L1818)
+- def firstScheduleForms (L1823)
+- def secondScheduleForms (L1830)
+- theorem first_schedule_forms_are_schedule_qualified (L1834)
+- theorem second_schedule_forms_are_schedule_qualified (L1840)
+
+### lean/ProceduralFramework.lean — Current First Schedule overlay effective 3 July 2026
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def firstScheduleFormsEffective2026 (L1849)
+- theorem first_schedule_effective_2026_has_thirty_six_forms (L1854)
+
+### lean/ProceduralFramework.lean — Instrument-level amendment chronology
+
+**Declarations:** 6  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure HistoricalAmendmentInstrument (L1868)
+- def amendmentInstrumentChronology1965To2026 (L1876)
+- def validHistoricalAmendmentInstrument (L2001)
+- theorem amendment_instrument_chronology_has_123_records (L2007)
+- theorem amendment_instrument_chronology_dates_are_valid (L2011)
+- theorem amendment_instrument_chronology_includes_july_2026_rule54 (L2015)
+
+### lean/RuleSpecificModels.lean — Rule 3A — admission of advocates
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure AdvocateAdmissionApplication (L18)
+- def ValidAdvocateAdmissionApplication (L25)
+- theorem advocate_admission_requires_six_weeks_notice (L33)
+
+### lean/RuleSpecificModels.lean — Rule 7 — authority to act
+
+**Declarations:** 14  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure AuthorityChallenge (L40)
+- def ValidAuthorityChallenge (L47)
+- theorem late_authority_challenge_requires_leave_good_cause_and_prejudgment (L51)
+- structure AuthorityChallengeEffect (L61)
+- def ValidAuthorityChallengeEffect (L66)
+- def CourtMayPostponeForAuthorityProof (L71)
+- structure AppealSetDownPowerOfAttorney (L75)
+- def ValidAppealSetDownPowerOfAttorney (L82)
+- structure AppealAdvocateInstructionPower (L92)
+- def ValidAppealAdvocateInstructionPower (L97)
+- structure PowerOfAttorneyExecution (L103)
+- def ValidPowerOfAttorneyExecution (L111)
+- structure StateAttorneyPowerException (L120)
+- def ValidStateAttorneyPowerException (L125)
+
+### lean/RuleSpecificModels.lean — Rule 10 — joinder
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure PlaintiffJoinder (L134)
+- def ValidPlaintiffJoinder (L139)
+- theorem plaintiff_joinder_requires_common_substantial_question (L144)
+
+### lean/RuleSpecificModels.lean — Rule 15 — change of parties
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive PartyStatusEvent (L150)
+- def StatusEventAloneTerminates (L157)
+- theorem rule15_status_event_alone_does_not_terminate (L159)
+
+### lean/RuleSpecificModels.lean — Rules 17–18 — summons and pleadings
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560)
+
+- structure CombinedSummonsResponse (L167)
+- def ValidCombinedSummonsResponse (L173)
+- theorem combined_summons_response_obligation (L179)
+- structure PleadingContent (L186)
+- def ValidPleadingContent (L190)
+- theorem valid_pleading_states_material_facts (L194)
+
+### lean/RuleSpecificModels.lean — Rules 26–27 — bar, extension and condonation
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970)
+
+- structure BarNotice (L200)
+- def PartyIsBarred (L207)
+- theorem five_day_bar_notice_requires_default (L212)
+- structure ExtensionOrCondonation (L216)
+- def ValidExtensionOrCondonation (L221)
+- theorem rule27_relief_requires_good_cause (L224)
+
+### lean/RuleSpecificModels.lean — Rules 30 and 30A — irregularity and non-compliance
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
+
+- structure IrregularStepChallenge (L230)
+- def ValidIrregularStepChallenge (L236)
+- theorem irregular_step_challenge_requires_no_knowing_further_step (L242)
+- structure NonComplianceNotice (L246)
+- def ValidNonComplianceNotice (L251)
+- theorem rule30A_requires_ten_day_notice (L254)
+
+### lean/RuleSpecificModels.lean — Rule 35 — discovery
+
+**Declarations:** 30  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure DiscoveryDemand (L260)
+- def ValidDiscoveryDemand (L267)
+- theorem discovery_demand_has_twenty_day_response_period (L272)
+- structure Rule35DiscoveryAffidavit (L277)
+- def ValidRule35DiscoveryAffidavit (L289)
+- structure Rule35FurtherDiscoveryNotice (L301)
+- def ValidRule35FurtherDiscoveryNotice (L309)
+- structure Rule35UndisclosedDocumentUse (L317)
+- def ValidRule35UndisclosedDocumentUse (L323)
+- structure Rule35RAFDiscovery (L328)
+- def ValidRule35RAFDiscovery (L334)
+- structure Rule35InspectionNotice (L340)
+- def ValidRule35InspectionNotice (L352)
+- structure Rule35FailureToDiscover (L363)
+- def ValidRule35FailureToDiscover (L370)
+- structure Rule35TrialDocumentParticulars (L376)
+- def ValidRule35TrialDocumentParticulars (L382)
+- structure Rule35DocumentAdmissionNotice (L389)
+- def ValidRule35DocumentAdmissionNotice (L398)
+- structure Rule35OriginalDocumentProduction (L410)
+- def ValidRule35OriginalDocumentProduction (L417)
+- structure Rule35CourtOrderedProduction (L424)
+- def ValidRule35CourtOrderedProduction (L429)
+- structure Rule35PleadingReferenceNotice (L434)
+- def ValidRule35PleadingReferenceNotice (L448)
+- structure Rule35ApplicationDiscovery (L457)
+- def ValidRule35ApplicationDiscovery (L462)
+- structure Rule35PleadingInspection (L468)
+- def ValidRule35PleadingInspection (L480)
+- inductive Rule35DefinedDocument (L489)
+
+### lean/RuleSpecificModels.lean — Rule 36 — inspections, examinations and expert testimony
+
+**Declarations:** 20  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure MedicalExaminationObjection (L500)
+- def ValidMedicalExaminationObjection (L513)
+- structure MedicalRecordsDisclosure (L526)
+- def ValidMedicalRecordsDisclosure (L533)
+- structure FurtherMedicalExamination (L538)
+- def ValidFurtherMedicalExamination (L544)
+- structure DeathClaimMedicalExamination (L549)
+- def ValidDeathClaimMedicalExamination (L555)
+- structure PropertyInspectionNotice (L561)
+- def ValidPropertyInspectionNotice (L568)
+- structure PropertyInspectionResponse (L574)
+- def ValidPropertyInspectionResponse (L580)
+- structure PropertyInspectionObjection (L588)
+- def ValidPropertyInspectionObjection (L593)
+- structure Rule36ExaminationReport (L598)
+- def ValidRule36ExaminationReport (L608)
+- structure JointExpertAppointmentAndMinute (L617)
+- def ValidJointExpertAppointmentAndMinute (L624)
+- structure Rule36PlanOrPhotographNotice (L632)
+- def ValidRule36PlanOrPhotographNotice (L643)
+
+### lean/RuleSpecificModels.lean — Rule 37 — pre-trial conference
+
+**Declarations:** 13  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure PreTrialPreparation (L657)
+- def ValidPreTrialPreparation (L671)
+- theorem pretrial_minutes_due_at_least_twenty_five_days_before_trial (L683)
+- structure PreTrialConferenceNoticeSequence (L688)
+- def ValidPreTrialConferenceNoticeSequence (L696)
+- structure PreTrialPartyPreparationList (L705)
+- def ValidPreTrialPartyPreparationList (L711)
+- structure PreTrialConferenceMinutesContent (L717)
+- def ValidPreTrialConferenceMinutesContent (L733)
+- structure JudicialPreTrialConference (L749)
+- def ValidJudicialPreTrialConference (L761)
+- structure PreTrialCostsAndDirections (L774)
+- def ValidPreTrialCostsAndDirections (L786)
+
+### lean/RuleSpecificModels.lean — Rule 41A — mediation
+
+**Declarations:** 19  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive MediationPosition (L799)
+- structure MediationNotice (L805)
+- def ValidMediationNotice (L820)
+- theorem mediation_notice_is_not_filed_with_registrar (L831)
+- structure MediationReferral (L836)
+- def ValidMediationReferral (L843)
+- theorem mediation_after_commencement_requires_leave (L850)
+- structure MediationElectionMinuteAndAgreement (L866)
+- def ValidMediationElectionMinuteAndAgreement (L876)
+- structure PartialMediationElection (L888)
+- def ValidPartialMediationElection (L897)
+- structure MediationTimeLimitSuspension (L904)
+- def ValidMediationTimeLimitSuspension (L917)
+- structure MediationConfidentiality (L941)
+- def ValidMediationConfidentiality (L949)
+- structure MediationCompletionJointMinute (L957)
+- def ValidMediationCompletionJointMinute (L968)
+- structure MediationFeeAllocation (L980)
+- def ValidMediationFeeAllocation (L985)
+
+### lean/RuleSpecificModels.lean — Rules 45–46A — execution
+
+**Declarations:** 15  
+**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928)
+
+- structure ImmovableExecutionGate (L993)
+- def ValidOrdinaryImmovableExecution (L997)
+- structure ResidentialExecutionApplication (L1000)
+- def ValidResidentialExecutionApplication (L1005)
+- theorem residential_execution_requires_court_consideration (L1011)
+- structure ImmovableExecutionWrit (L1019)
+- def ValidImmovableExecutionWrit (L1029)
+- structure ImmovableAttachmentProcedure (L1040)
+- def ValidImmovableAttachmentProcedure (L1059)
+- structure PreferentCreditorSaleNotice (L1078)
+- def ValidPreferentCreditorSaleNotice (L1090)
+- structure ImmovableSaleTimetable (L1102)
+- def ValidImmovableSaleTimetable (L1128)
+- structure ImmovableSaleCompletion (L1155)
+- def ValidImmovableSaleCompletion (L1194)
+
+### lean/RuleSpecificModels.lean — Rule 48 — review of taxation
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure TaxationReviewTimetable (L1229)
+- def ValidTaxationReviewTimetable (L1236)
+
+### lean/RuleSpecificModels.lean — Rule 8 — provisional sentence
+
+**Declarations:** 16  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ProvisionalSentenceSummons (L1247)
+- def ValidProvisionalSentenceSummons (L1256)
+- structure ProvisionalSentenceDefence (L1265)
+- def ValidProvisionalSentenceDefence (L1271)
+- structure PrincipalCaseEntry (L1278)
+- def MayEnterPrincipalCase (L1288)
+- def ValidPrincipalCaseEntry (L1293)
+- structure ProvisionalSentenceAdmission (L1304)
+- def ValidProvisionalSentenceAdmission (L1310)
+- def CourtMayGiveFinalJudgmentOnProvisionalSentenceAdmission (L1316)
+- structure ProvisionalSentenceSignatureEvidence (L1320)
+- def ValidProvisionalSentenceSignatureEvidence (L1325)
+- structure ProvisionalSentenceRefusal (L1331)
+- def ValidProvisionalSentenceRefusal (L1339)
+- structure ProvisionalSentenceRestitutionSecurity (L1346)
+- def ValidProvisionalSentenceRestitutionSecurity (L1352)
+
+### lean/RuleSpecificModels.lean — Rule 11 — consolidation of actions
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ActionConsolidation (L1360)
+- def MayConsolidateActions (L1366)
+
+### lean/RuleSpecificModels.lean — Rule 12 — intervention
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure InterventionApplication (L1372)
+- def MayApplyToIntervene (L1377)
+
+### lean/RuleSpecificModels.lean — Rule 13 — third-party procedure
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ThirdPartyNotice (L1383)
+- def ValidThirdPartyNotice (L1394)
+
+### lean/RuleSpecificModels.lean — Rule 14 — partnerships, firms and associations
+
+**Declarations:** 5  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive LitigantEntity (L1403)
+- structure EntityProceeding (L1409)
+- def ValidEntityProceeding (L1413)
+- structure PartnerParticularsRequest (L1416)
+- def ValidPartnerParticularsResponse (L1421)
+
+### lean/RuleSpecificModels.lean — Rule 16 — representation and change of attorney
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure AttorneyRepresentationNotice (L1427)
+- def ValidAttorneyRepresentationNotice (L1432)
+- structure AttorneyWithdrawal (L1437)
+- def ValidAttorneyWithdrawal (L1444)
+
+### lean/RuleSpecificModels.lean — Rule 16A — amicus curiae
+
+**Declarations:** 6  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ConstitutionalIssueNotice (L1451)
+- def ValidConstitutionalIssueNotice (L1458)
+- structure AmicusConsentAdmission (L1465)
+- def ValidAmicusConsentAdmission (L1472)
+- structure AmicusApplicationWithoutConsent (L1477)
+- def ValidAmicusApplicationWithoutConsent (L1484)
+
+### lean/RuleSpecificModels.lean — Rules 30 and 30A — judicial remedies and procedural consequences
+
+**Declarations:** 15  
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
+
+- structure Rule30ApplicationNotice (L1498)
+- def ValidRule30ApplicationNotice (L1502)
+- structure Rule30HearingOutcome (L1505)
+- def ValidRule30HearingOutcome (L1511)
+- theorem rule30_set_aside_requires_finding_of_irregularity (L1516)
+- structure Rule30OrderCompliance (L1522)
+- def ValidRule30OrderCompliance (L1528)
+- theorem rule30_further_step_before_compliance_requires_extension_application (L1532)
+- structure Rule30ADefaultNotice (L1540)
+- def ValidRule30ADefaultNotice (L1546)
+- theorem rule30A_application_gateway_requires_ten_elapsed_days (L1552)
+- inductive Rule30ARelief (L1557)
+- structure Rule30AApplicationOutcome (L1563)
+- def ValidRule30AApplicationOutcome (L1570)
+- theorem rule30A_court_order_requires_valid_notice_and_continuing_default (L1575)
+
+### lean/RuleSpecificModels.lean — 2025 e-Justice amendments — Rules 1, 1A and 1B
+
+**Declarations:** 17  
+**Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); Rule 1A: later Gazette overlay; Rule 1B: later Gazette overlay
+
+- inductive CourtFilingChannel (L1586)
+- inductive EJusticeActivity (L1592)
+- def eJusticeActivities (L1601)
+- theorem rule1b_application_scope_has_six_enumerated_activities (L1610)
+- theorem rule1b_application_scope_has_no_duplicate_activities (L1613)
+- structure EJusticeCourtContext (L1616)
+- def EJusticeAppliesByDefault (L1622)
+- def ValidChannelForExistingCase (L1625)
+- theorem ejustice_operational_court_requires_ejustice_for_new_cases (L1635)
+- theorem ejustice_legacy_case_may_remain_conventional (L1645)
+- theorem ejustice_legacy_case_requires_agreement_or_judicial_direction (L1655)
+- structure EJusticeServiceContext (L1666)
+- def ValidEJusticeService (L1674)
+- theorem registered_user_service_uses_ejustice_unless_exception (L1681)
+- structure Rule49LeaveApplication2026 (L1689)
+- def ValidRule49LeaveApplication2026 (L1696)
+- theorem rule49_leave_application_has_fifteen_day_route_or_extension (L1703)
+
+### lean/RuleSpecificModels.lean — Rule 30 — explicit challenge timetable
+
+**Declarations:** 22  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure Rule30ChallengeTimeline (L1718)
+- def ValidRule30ChallengeTimeline (L1726)
+- theorem rule30_challenge_requires_three_numeric_time_limits (L1735)
+- def rule30CourtDayDeadlineSpecification (L1750)
+- def rule30NoticeDeadlineSpecification (L1761)
+- def rule30CurePeriodSpecification (L1765)
+- def rule30ApplicationWindowSpecification (L1769)
+- def rule30NoticeExpiry (L1773)
+- def rule30CureExpiry (L1777)
+- def rule30ApplicationExpiry (L1781)
+- def gregorianDateOnOrBefore (L1786)
+- def gregorianDateStrictlyAfter (L1791)
+- structure Rule30ChallengeDates (L1796)
+- def ValidRule30ChallengeDates (L1805)
+- theorem rule30_notice_expiry_uses_ten_court_days (L1823)
+- theorem rule30_cure_expiry_counts_ten_court_days (L1827)
+- theorem rule30_application_expiry_counts_fifteen_court_days_after_cure (L1831)
+- theorem rule30_date_timeline_accepts_last_day_of_application_window (L1835)
+- theorem rule30_date_timeline_rejects_late_notice (L1844)
+- theorem rule30_date_timeline_rejects_application_after_window (L1853)
+- theorem rule30_christmas_trigger_counts_ten_court_days (L1862)
+- def ruleCourtDayDeadlineSpecification (L1870)
+
+### lean/RuleSpecificModels.lean — Rule 1B exact-hour and court-day deadlines
+
+**Declarations:** 9  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def eJusticeContactUpdateDeadlineSpecification (L1887)
+- def eJusticeRejectionNoticeDeadlineSpecification (L1897)
+- def eJusticeCorrectedResubmissionDeadlineSpecification (L1907)
+- def eJusticeContactUpdateExpiry (L1917)
+- def eJusticeRejectionNoticeExpiry (L1921)
+- def eJusticeCorrectedResubmissionExpiry (L1925)
+- theorem ejustice_contact_update_deadline_is_exactly_24_elapsed_hours (L1930)
+- theorem ejustice_registrar_rejection_notice_deadline_is_exactly_48_elapsed_hours (L1935)
+- theorem ejustice_one_day_resubmission_uses_rule1_court_day (L1940)
+
+### lean/RuleSpecificModels.lean — Rule 6 seasonal exclusions and application dates
+
+**Declarations:** 21  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def isRule6SeasonalExclusionDate (L1950)
+- def rule6SeasonalExclusionDatesBetween (L1954)
+- def rule6SeasonalExclusionDatesForSearch (L1962)
+- def rule6CourtDayDeadlineSpecification (L1969)
+- def rule6NoticeToOpposeDeadlineSpecification (L1980)
+- def rule6MinimumHearingNoticeSpecification (L1984)
+- def rule6AnsweringAffidavitDeadlineSpecification (L1988)
+- def rule6SetDownApplicationDeadlineSpecification (L1992)
+- def rule6SetDownApplicationExpiry (L1996)
+- def rule6ReplyingAffidavitDeadlineSpecification (L2001)
+- def rule6SeasonalDeadlineExpiry (L2005)
+- def rule6MinimumHearingDate (L2013)
+- def rule6NoticeToOpposeExpiry (L2017)
+- def rule6AnsweringAffidavitExpiry (L2020)
+- def rule6ReplyingAffidavitExpiry (L2025)
+- theorem rule6_seasonal_exclusion_covers_21_december_through_7_january (L2030)
+- theorem rule6_notice_to_oppose_excludes_year_end_period (L2035)
+- theorem rule6_answering_affidavit_excludes_year_end_period (L2039)
+- theorem rule6_replying_affidavit_excludes_year_end_period_when_applicable (L2043)
+- theorem rule6_setdown_allocation_application_has_five_court_days (L2047)
+- theorem rule6_minimum_hearing_notice_does_not_apply_seasonal_exclusion (L2051)
+
+### lean/RuleSpecificModels.lean — Rules 17, 26, 35, 43 and 58 date deadlines
+
+**Declarations:** 28  
+**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 35, source line 2556](../Uniform-Rules-of-Court.md#L2556); [Rule 43, source line 3856](../Uniform-Rules-of-Court.md#L3856)
+
+- def rule17CombinedSummonsPleadingDeadlineSpecification (L2065)
+- def rule17CombinedSummonsPleadingExpiry (L2069)
+- def isRule26SeasonalExclusionDate (L2074)
+- def rule26SeasonalExclusionDatesBetween (L2078)
+- def rule26SeasonalExclusionDatesForSearch (L2086)
+- def rule26BarNoticeDeadlineSpecification (L2093)
+- def rule26BarNoticeExpiry (L2103)
+- def rule35DiscoveryDeadlineSpecification (L2110)
+- def rule35DiscoveryExpiry (L2114)
+- def rule35AdditionalDocumentResponseDeadlineSpecification (L2118)
+- def rule35AdditionalDocumentResponseExpiry (L2122)
+- def rule43RespondentReplyDeadlineSpecification (L2127)
+- def rule43RespondentReplyExpiry (L2131)
+- def rule43HearingNoticeLeadTimeSpecification (L2136)
+- def rule43HearingNoticeLatestDate (L2140)
+- def rule58ClaimParticularsMinimumPeriodSpecification (L2145)
+- def rule58ClaimParticularsEarliestDate (L2149)
+- def rule58CourtApplicationMinimumPeriodSpecification (L2154)
+- def rule58CourtApplicationEarliestDate (L2158)
+- theorem rule17_combined_summons_pleading_period_is_20_court_days (L2163)
+- theorem rule26_seasonal_exclusion_covers_16_december_through_15_january (L2167)
+- theorem rule26_five_day_bar_notice_excludes_16_december_to_15_january (L2172)
+- theorem rule35_discovery_period_is_20_court_days (L2176)
+- theorem rule35_additional_document_response_is_10_court_days (L2180)
+- theorem rule43_respondent_reply_is_due_within_10_court_days (L2184)
+- theorem rule43_hearing_requires_10_court_days_notice (L2188)
+- theorem rule58_claim_particulars_minimum_period_is_15_court_days (L2192)
+- theorem rule58_interpleader_application_minimum_period_is_15_court_days (L2196)
+
+### lean/RuleSpecificModels.lean — Rules 28, 29, 34, 37 and 38 date deadlines
+
+**Declarations:** 54  
+**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006); [Rule 29, source line 2050](../Uniform-Rules-of-Court.md#L2050); [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398); [Rule 37, source line 2907](../Uniform-Rules-of-Court.md#L2907)
+
+- def rule28ObjectionDeadlineSpecification (L2205)
+- def rule28ObjectionExpiry (L2209)
+- def rule28LeaveApplicationDeadlineSpecification (L2213)
+- def rule28LeaveApplicationExpiry (L2217)
+- def rule28UnopposedAmendmentDeadlineSpecification (L2222)
+- def rule28UnopposedAmendmentExpiry (L2226)
+- def rule28CourtAuthorisedAmendmentDeadlineSpecification (L2231)
+- def rule28CourtAuthorisedAmendmentExpiry (L2235)
+- def rule28ConsequentialAdjustmentDeadlineSpecification (L2240)
+- def rule28ConsequentialAdjustmentExpiry (L2244)
+- def rule29TrialSetDownNoticeDeadlineSpecification (L2249)
+- def rule29TrialSetDownNoticeExpiry (L2253)
+- def rule34OfferAcceptanceDeadlineSpecification (L2258)
+- def rule34OfferAcceptanceExpiry (L2262)
+- def rule34PerformanceDeadlineSpecification (L2267)
+- def rule34PerformanceExpiry (L2271)
+- def rule34JudgmentApplicationNoticeSpecification (L2276)
+- def rule34JudgmentApplicationEarliestDate (L2280)
+- def rule37DiscoveryAfterTrialNoticeSpecification (L2285)
+- def rule37DiscoveryAfterTrialNoticeExpiry (L2289)
+- def rule37PlaintiffPretrialNoticeSpecification (L2294)
+- def rule37PlaintiffPretrialNoticeExpiry (L2298)
+- def rule37DefendantFallbackPretrialNoticeSpecification (L2303)
+- def rule37DefendantFallbackPretrialNoticeExpiry (L2307)
+- def rule37ConferenceLatestDateSpecification (L2312)
+- def rule37ConferenceLatestDate (L2316)
+- def rule37PretrialDocumentsLatestDateSpecification (L2321)
+- def rule37PretrialDocumentsLatestDate (L2325)
+- def rule38WitnessDocumentLodgementDeadlineSpecification (L2330)
+- def rule38WitnessDocumentLodgementExpiry (L2334)
+- def rule38NoticeOfDocumentAvailabilityDeadlineSpecification (L2339)
+- def rule38NoticeOfDocumentAvailabilityExpiry (L2343)
+- def rule38ThingLocationResponseDeadlineSpecification (L2348)
+- def rule38ThingLocationResponseExpiry (L2352)
+- def rule38ThingInspectionNoticeDeadlineSpecification (L2357)
+- def rule38ThingInspectionNoticeExpiry (L2361)
+- theorem rule28_objection_period_is_10_court_days (L2366)
+- theorem rule28_leave_application_period_is_10_court_days (L2370)
+- theorem rule28_unopposed_amendment_period_is_10_court_days (L2374)
+- theorem rule28_court_authorised_amendment_period_is_10_court_days (L2378)
+- theorem rule28_consequential_adjustment_period_is_15_court_days (L2382)
+- theorem rule29_trial_setdown_notice_is_due_within_10_court_days (L2386)
+- theorem rule34_offer_acceptance_period_is_15_court_days (L2390)
+- theorem rule34_performance_period_is_10_court_days (L2394)
+- theorem rule34_judgment_application_requires_5_court_days_notice (L2398)
+- theorem rule37_discovery_after_trial_notice_is_15_court_days (L2402)
+- theorem rule37_plaintiff_pretrial_notice_is_10_court_days (L2406)
+- theorem rule37_defendant_fallback_pretrial_notice_is_30_court_days (L2410)
+- theorem rule37_pretrial_conference_is_30_court_days_before_hearing (L2414)
+- theorem rule37_pretrial_documents_are_due_10_court_days_before_conference (L2418)
+- theorem rule38_document_lodgement_period_is_10_court_days (L2422)
+- theorem rule38_document_availability_notice_is_5_court_days (L2426)
+- theorem rule38_thing_location_response_is_10_court_days (L2430)
+- theorem rule38_thing_inspection_notice_is_5_court_days (L2434)
+
+### lean/RuleSpecificModels.lean — Rules 47, 48, 49A and 51 date deadlines
+
+**Declarations:** 24  
+**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690); [Rule 48, source line 4723](../Uniform-Rules-of-Court.md#L4723); [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
+
+- def rule47SecurityFurnishingDeadlineSpecification (L2440)
+- def rule47SecurityFurnishingExpiry (L2444)
+- def rule48TaxationReviewNoticeDeadlineSpecification (L2449)
+- def rule48TaxationReviewNoticeExpiry (L2453)
+- def rule48StatedCaseSupplyDeadlineSpecification (L2458)
+- def rule48StatedCaseSupplyExpiry (L2462)
+- def rule48PartySubmissionsDeadlineSpecification (L2467)
+- def rule48PartySubmissionsExpiry (L2471)
+- def rule48TaxingMasterReportDeadlineSpecification (L2476)
+- def rule48TaxingMasterReportExpiry (L2480)
+- def rule48FurtherSubmissionsDeadlineSpecification (L2485)
+- def rule48FurtherSubmissionsExpiry (L2489)
+- def rule49ACriminalAppealNoticeDeadlineSpecification (L2494)
+- def rule49ACriminalAppealNoticeExpiry (L2498)
+- def rule51CriminalAppealHearingNoticeLeadTimeSpecification (L2503)
+- def rule51CriminalAppealHearingNoticeLatestDate (L2507)
+- theorem rule47_security_must_be_furnished_within_10_court_days (L2512)
+- theorem rule48_taxation_review_notice_period_is_15_court_days (L2516)
+- theorem rule48_stated_case_supply_period_is_20_court_days (L2520)
+- theorem rule48_party_submissions_period_is_15_court_days (L2524)
+- theorem rule48_taxing_master_report_period_is_20_court_days (L2528)
+- theorem rule48_further_submissions_period_is_10_court_days (L2532)
+- theorem rule49a_criminal_appeal_notice_is_due_within_10_court_days (L2536)
+- theorem rule51_criminal_appeal_hearing_requires_10_court_days_notice (L2540)
+
+### lean/RuleSpecificModels.lean — Rule 46 execution-sale calendar
+
+**Declarations:** 36  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def rule46ReservePriceStipulationDeadlineSpecification (L2550)
+- def rule46ReservePriceStipulationExpiry (L2554)
+- def rule46SaleAfterAttachmentMinimumSpecification (L2559)
+- def rule46SaleEarliestDate (L2563)
+- def rule46SalePublicationEarliestLeadTimeSpecification (L2568)
+- def rule46SalePublicationLatestLeadTimeSpecification (L2572)
+- def rule46SalePublicationEarliestDate (L2576)
+- def rule46SalePublicationLatestDate (L2581)
+- def rule46SheriffNoticeToCreditorsLeadTimeSpecification (L2586)
+- def rule46SheriffNoticeToCreditorsLatestDate (L2590)
+- def rule46ConditionsPreparationLeadTimeSpecification (L2595)
+- def rule46ConditionsPreparationLatestDate (L2599)
+- def rule46FurtherConditionsLeadTimeSpecification (L2604)
+- def rule46FurtherConditionsLatestDate (L2608)
+- def rule46ConditionsSettlementLeadTimeSpecification (L2613)
+- def rule46ConditionsSettlementLatestDate (L2617)
+- def rule46ConditionsInspectionLeadTimeSpecification (L2622)
+- def rule46ConditionsInspectionStartDate (L2626)
+- def rule46ConditionsServiceLeadTimeSpecification (L2631)
+- def rule46ConditionsServiceLatestDate (L2635)
+- def rule46ConditionsModificationLeadTimeSpecification (L2640)
+- def rule46ConditionsModificationLatestDate (L2644)
+- def rule46ModificationApplicationNoticeDeadlineSpecification (L2649)
+- def rule46ModificationApplicationNoticeExpiry (L2659)
+- theorem rule46_reserve_price_stipulation_period_is_10_court_days (L2664)
+- theorem rule46_sale_must_be_at_least_45_court_days_after_attachment_notice (L2668)
+- theorem rule46_publication_window_starts_15_court_days_before_sale (L2672)
+- theorem rule46_publication_window_ends_5_court_days_before_sale (L2676)
+- theorem rule46_sheriff_notice_to_creditors_is_due_10_court_days_before_sale (L2680)
+- theorem rule46_conditions_of_sale_prepared_35_court_days_before_sale (L2684)
+- theorem rule46_further_conditions_submitted_25_court_days_before_sale (L2688)
+- theorem rule46_conditions_settled_20_court_days_before_sale (L2692)
+- theorem rule46_conditions_open_for_inspection_15_court_days_before_sale (L2696)
+- theorem rule46_conditions_served_on_debtor_15_court_days_before_sale (L2700)
+- theorem rule46_conditions_modification_application_10_court_days_before_sale (L2704)
+- theorem rule46_modification_application_notice_is_exactly_24_hours (L2708)
+
+### lean/RuleSpecificModels.lean — Rules 36, 41A, 45, 46A, 57, 68 and 70 date deadlines
+
+**Declarations:** 120  
+**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725); [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695); [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491); [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447); [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039)
+
+- def rule36MedicalExaminationLeadTimeSpecification (L2715)
+- def rule36MedicalExaminationEarliestDate (L2719)
+- def rule36ExaminationObjectionDeadlineSpecification (L2724)
+- def rule36ExaminationObjectionExpiry (L2728)
+- def rule36MedicalRecordsDeadlineSpecification (L2733)
+- def rule36MedicalRecordsExpiry (L2737)
+- def rule36ReportExistenceNoticeDeadlineSpecification (L2742)
+- def rule36ReportExistenceNoticeExpiry (L2746)
+- def rule36PlaintiffExpertNoticeDeadlineSpecification (L2751)
+- def rule36PlaintiffExpertNoticeExpiry (L2755)
+- def rule36DefendantExpertNoticeDeadlineSpecification (L2760)
+- def rule36DefendantExpertNoticeExpiry (L2764)
+- def rule36PlaintiffExpertSummaryDeadlineSpecification (L2769)
+- def rule36PlaintiffExpertSummaryExpiry (L2773)
+- def rule36DefendantExpertSummaryDeadlineSpecification (L2778)
+- def rule36DefendantExpertSummaryExpiry (L2782)
+- def rule36JointExpertMinuteDeadlineSpecification (L2787)
+- def rule36JointExpertMinuteExpiry (L2791)
+- def rule36PlanNoticeDeadlineSpecification (L2796)
+- def rule36PlanNoticeExpiry (L2800)
+- def rule36PlanAdmissionDeadlineSpecification (L2805)
+- def rule36PlanAdmissionExpiry (L2809)
+- def rule41AMediationCompletionDeadlineSpecification (L2814)
+- def rule41AMediationCompletionExpiry (L2818)
+- def rule41AMediationJointMinuteDeadlineSpecification (L2823)
+- def rule41AMediationJointMinuteExpiry (L2827)
+- def rule41AExtensionNoticeDeadlineSpecification (L2832)
+- def rule41AExtensionNoticeExpiry (L2836)
+- def rule45MovableSaleMinimumPeriodSpecification (L2841)
+- def rule45MovableSaleEarliestDate (L2845)
+- def rule45SheriffSaleNoticeLeadTimeSpecification (L2850)
+- def rule45SheriffSaleNoticeLatestDate (L2854)
+- def rule45SheriffSecondSaleNoticeLeadTimeSpecification (L2859)
+- def rule45SheriffSecondSaleNoticeLatestDate (L2863)
+- def rule46ARespondentOppositionDeadlineSpecification (L2868)
+- def rule46ARespondentOppositionExpiry (L2872)
+- def rule46AEarliestHearingAfterOppositionPeriodSpecification (L2877)
+- def rule46AEarliestHearingDate (L2881)
+- def rule57CuratorAndMasterNoticeLeadTimeSpecification (L2887)
+- def rule57CuratorAndMasterNoticeLatestDate (L2891)
+- def rule68SheriffAccountTaxationRequestDeadlineSpecification (L2896)
+- def rule68SheriffAccountTaxationRequestExpiry (L2900)
+- def rule70TaxationInspectionPeriodSpecification (L2905)
+- def rule70TaxationInspectionPeriodExpiry (L2909)
+- def rule70TaxationObjectionDeadlineSpecification (L2917)
+- def rule70TaxationObjectionExpiry (L2921)
+- def rule70TaxationHearingNoticeLeadTimeSpecification (L2929)
+- def rule70TaxationHearingNoticeLatestDate (L2933)
+- structure Rule70TaxationDateContext (L2938)
+- def rule70TaxationDatePermitted (L2946)
+- theorem rule36_medical_examination_notice_requires_15_court_days (L2952)
+- theorem rule36_exam_objection_period_is_5_court_days (L2956)
+- theorem rule36_medical_records_period_is_10_court_days (L2960)
+- theorem rule36_report_notice_period_is_5_court_days (L2964)
+- theorem rule36_plaintiff_expert_notice_period_is_30_court_days (L2968)
+- theorem rule36_defendant_expert_notice_period_is_60_court_days (L2972)
+- theorem rule36_plaintiff_expert_summary_period_is_90_court_days (L2976)
+- theorem rule36_defendant_expert_summary_period_is_120_court_days (L2980)
+- theorem rule36_joint_expert_minute_period_is_20_court_days (L2984)
+- theorem rule36_plan_notice_period_is_60_court_days (L2988)
+- theorem rule36_plan_admission_period_is_10_court_days (L2992)
+- theorem rule41a_mediation_period_is_30_court_days (L2996)
+- theorem rule41a_mediation_joint_minute_period_is_5_court_days (L3000)
+- theorem rule41a_extension_notice_period_is_5_court_days (L3004)
+- theorem rule45_movable_sale_minimum_period_is_15_court_days (L3008)
+- theorem rule45_sheriff_sale_notice_is_15_court_days_before_sale (L3012)
+- theorem rule45_sheriff_second_sale_notice_is_10_court_days_before_sale (L3016)
+- theorem rule46a_respondent_opposition_period_is_10_court_days (L3020)
+- theorem rule46a_hearing_not_less_than_5_court_days_after_opposition_period (L3024)
+- theorem rule57_curator_and_master_notice_is_15_court_days (L3028)
+- theorem rule68_sheriff_account_taxation_request_period_is_90_court_days (L3032)
+- theorem rule70_taxation_inspection_period_observes_seasonal_exclusion (L3036)
+- theorem rule70_taxation_objection_period_observes_seasonal_exclusion (L3040)
+- theorem rule70_taxation_hearing_notice_is_10_court_days (L3044)
+- theorem rule70_taxation_is_restricted_during_seasonal_period (L3048)
+- theorem rule70_taxation_seasonal_exception_allows_written_consent (L3056)
+- def rule36ExaminationReportDeadlineSpecification (L3068)
+- def rule36ExaminationReportExpiry (L3078)
+- def rule37BSetDownDeadlineSpecification (L3083)
+- def rule37BSetDownExpiry (L3093)
+- def rule37BRegistrarNoticeDeadlineSpecification (L3098)
+- def rule37BRegistrarNoticeExpiry (L3108)
+- theorem gregorian_month_addition_clamps_end_of_short_month (L3113)
+- theorem gregorian_month_addition_preserves_leap_day_when_target_allows (L3117)
+- theorem gregorian_year_addition_clamps_leap_day_in_non_leap_year (L3121)
+- theorem rule36_examination_report_period_is_two_calendar_months (L3125)
+- theorem rule37b_summons_setdown_period_is_24_calendar_months (L3129)
+- theorem rule37b_registrar_notice_period_is_30_court_days (L3133)
+- def rule49AppellantSetDownDeadlineSpecification (L3137)
+- def rule49RespondentSetDownDeadlineSpecification (L3141)
+- def rule49AppellantSetDownExpiry (L3145)
+- def rule49RespondentSetDownExpiry (L3150)
+- structure Rule49SetDownDateTimeline (L3156)
+- def ValidRule49SetDownDateTimeline (L3163)
+- theorem rule49_appellant_setdown_expiry_is_60_court_days (L3179)
+- theorem rule49_respondent_setdown_expiry_is_ten_court_days_after_appellant_period (L3183)
+- theorem rule49_appellant_may_set_down_on_day_sixty (L3187)
+- theorem rule49_respondent_may_set_down_on_first_court_day_after_expiry (L3194)
+- theorem rule49_respondent_may_set_down_on_tenth_court_day_after_expiry (L3201)
+- theorem rule49_respondent_cannot_set_down_on_eleventh_court_day_after_expiry (L3208)
+- def rule49HearingNoticeLeadTimeSpecification (L3219)
+- def rule49AppellantHeadsLeadTimeSpecification (L3223)
+- def rule49RespondentHeadsLeadTimeSpecification (L3227)
+- def rule49HearingNoticeLatestDate (L3231)
+- def rule49AppellantHeadsLatestDate (L3236)
+- def rule49RespondentHeadsLatestDate (L3241)
+- theorem rule49_registrar_must_give_at_least_20_court_days_notice (L3246)
+- theorem rule49_appellant_heads_due_15_court_days_before_hearing (L3250)
+- theorem rule49_respondent_heads_due_10_court_days_before_hearing (L3254)
+- def rule49LeaveApplicationDeadlineSpecification (L3258)
+- def rule49LeaveExpiryFromOrder (L3262)
+- def rule49LeaveExpiryFromReasons (L3266)
+- structure Rule49LeaveApplicationDates (L3270)
+- def ValidRule49LeaveApplicationDates (L3278)
+- theorem rule49_leave_date_deadline_from_order_is_fifteen_court_days (L3300)
+- theorem rule49_leave_date_deadline_from_later_reasons_counts_fifteen_court_days (L3304)
+- theorem rule49_leave_application_valid_on_order_deadline (L3308)
+- theorem rule49_leave_application_valid_on_later_reasons_deadline (L3316)
+- theorem rule49_leave_application_rejects_late_application_after_reasons (L3324)
+- theorem rule49_leave_application_requires_granted_extension_deadline (L3332)
+
+### lean/RuleSpecificModels.lean — Rule 1B — upload, hyperlink, outage and rejection controls
+
+**Declarations:** 11  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure EJusticeDocumentUpload2026 (L3347)
+- def ValidEJusticeDocumentUpload2026 (L3367)
+- structure EJusticeHyperlinkUse (L3387)
+- def ValidEJusticeHyperlinkUse (L3394)
+- structure EJusticeTechnicalFailure (L3400)
+- def ValidEJusticeTechnicalFailure (L3407)
+- structure EJusticeFilingReceipt (L3412)
+- def ValidEJusticeFilingReceipt (L3419)
+- structure EJusticeRejectedDocument (L3424)
+- def ValidEJusticeRejectedDocument (L3431)
+- theorem ejustice_rejection_does_not_extend_underlying_rule_deadline (L3437)
+
+### lean/RuleSpecificModels.lean — Rule 49 — appeal set-down and record controls
+
+**Declarations:** 10  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure Rule49SetDown2026 (L3451)
+- def ValidRule49SetDown2026 (L3459)
+- theorem rule49_appeal_lapses_only_if_neither_party_sets_down (L3470)
+- theorem rule49_appellant_setdown_application_within_60_days (L3476)
+- theorem rule49_respondent_setdown_application_within_10_days_after_expiry (L3482)
+- structure Rule49AppealRecord2026 (L3490)
+- def ValidRule49AppealRecord2026 (L3507)
+- structure Rule49AppealHeads2026 (L3523)
+- def ValidRule49AppealHeads2026 (L3529)
+- theorem rule49_appeal_heads_have_distinct_minimum_periods (L3535)
+
+### lean/RuleSpecificModels.lean — Rule 1B — registered-user and service-desk duties
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure EJusticeRegisteredUserDuties (L3546)
+- def ValidEJusticeRegisteredUserDuties (L3553)
+- structure EJusticeServiceDeskAssistance (L3560)
+- def ValidEJusticeServiceDeskAssistance (L3568)
+
+### lean/RuleSpecificModels.lean — GN R.6975 — Rules 4A, 6(12)(c), 37(6)(j) and 37A
+
+**Declarations:** 10  
+**Rule/source references:** [Rule 4A, source line 739](../Uniform-Rules-of-Court.md#L739); [Rule 6, source line 792](../Uniform-Rules-of-Court.md#L792); [Rule 37, source line 2907](../Uniform-Rules-of-Court.md#L2907); [Rule 37A, source line 3021](../Uniform-Rules-of-Court.md#L3021); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+
+- inductive Rule4AServiceMethod2026 (L3581)
+- structure Rule4ASubsequentService2026 (L3588)
+- def ValidRule4ASubsequentService2026 (L3594)
+- structure Rule6UrgentOrderReconsideration2026 (L3599)
+- def ValidRule6UrgentOrderReconsideration2026 (L3605)
+- structure Rule37DocumentPreparationAllocation2026 (L3610)
+- def ValidRule37DocumentPreparationAllocation2026 (L3616)
+- inductive Rule37AConferenceMethod2026 (L3623)
+- structure Rule37ACaseManagementConference2026 (L3628)
+- def ValidRule37ACaseManagementConference2026 (L3638)
+
+### lean/RuleSpecificModels.lean — GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
+
+**Declarations:** 51  
+**Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986); [Rule 50, source line 5042](../Uniform-Rules-of-Court.md#L5042); [Rule 51, source line 5166](../Uniform-Rules-of-Court.md#L5166); [Rule 52, source line 5215](../Uniform-Rules-of-Court.md#L5215); [Rule 53, source line 5255](../Uniform-Rules-of-Court.md#L5255); [Rule 62, source line 5811](../Uniform-Rules-of-Court.md#L5811); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+
+- structure Rule49ACriminalAppealNotice2026 (L3653)
+- def ValidRule49ACriminalAppealNotice2026 (L3663)
+- structure Rule49ACriminalRecord2026 (L3675)
+- def ValidRule49ACriminalRecord2026 (L3689)
+- structure Rule50AppealSetDown2026 (L3700)
+- def ValidRule50AppealSetDown2026 (L3717)
+- theorem rule50_appellant_setdown_application_within_40_days (L3740)
+- theorem rule50_respondent_setdown_application_before_60_day_expiry (L3748)
+- theorem rule50_setdown_application_deems_appeal_duly_prosecuted (L3758)
+- def rule50AppellantSetDownDeadlineSpecification (L3768)
+- def rule50RespondentSetDownDeadlineSpecification (L3772)
+- def rule50AppellantSetDownExpiry (L3776)
+- def rule50RespondentSetDownExpiry (L3780)
+- structure Rule50SetDownDateTimeline (L3784)
+- def ValidRule50SetDownDateTimeline (L3794)
+- theorem rule50_appellant_setdown_deadline_is_forty_court_days (L3813)
+- theorem rule50_respondent_setdown_deadline_is_sixty_court_days (L3817)
+- theorem rule50_appellant_may_apply_on_day_forty (L3821)
+- theorem rule50_appellant_cannot_apply_after_day_forty (L3831)
+- theorem rule50_respondent_may_apply_before_appellant_deadline (L3841)
+- theorem rule50_respondent_may_apply_on_day_forty_one (L3851)
+- theorem rule50_respondent_may_apply_on_day_sixty (L3861)
+- theorem rule50_respondent_cannot_apply_after_day_sixty (L3871)
+- theorem rule50_court_day_count_excludes_holidays_for_appellant_deadline (L3881)
+- theorem rule50_court_day_count_excludes_holidays_for_respondent_deadline (L3885)
+- inductive Rule51ServiceChannel2026 (L3889)
+- structure Rule51NoticeService2026 (L3896)
+- def ValidRule51NoticeService2026 (L3903)
+- structure Rule51IncarceratedAppellantNotice2026 (L3912)
+- def ValidRule51IncarceratedAppellantNotice2026 (L3919)
+- structure Rule52ReservedQuestionRecord2026 (L3928)
+- def ValidRule52ReservedQuestionRecord2026 (L3942)
+- structure Rule53ReviewRecordAccess2026 (L3956)
+- def ValidRule53ReviewRecordAccess2026 (L3973)
+- def rule53RecordDispatchDeadlineSpecification (L3991)
+- def rule53RecordDispatchExpiry (L3995)
+- structure Rule53RecordDispatchDates (L3999)
+- def ValidRule53RecordDispatchDates (L4006)
+- theorem rule53_record_dispatch_counts_fifteen_court_days_across_easter (L4014)
+- theorem rule53_record_dispatch_valid_on_court_day_deadline (L4018)
+- theorem rule53_record_dispatch_rejects_day_after_court_day_deadline (L4025)
+- structure Rule62CourtFileAndBundle2026 (L4032)
+- def ValidRule62CourtFileAndBundle2026 (L4053)
+- structure EJusticeTrialExhibit2026 (L4077)
+- def ValidEJusticeTrialExhibit2026 (L4084)
+- structure EJusticeSystemScope2026 (L4092)
+- def ValidEJusticeSystemScope2026 (L4101)
+- structure EJusticeRegisteredUserReceipt2026 (L4107)
+- def ValidEJusticeRegisteredUserReceipt2026 (L4112)
+- structure EJusticeAdjudication2026 (L4117)
+- def ValidEJusticeAdjudication2026 (L4122)
+
+### lean/RuleSpecificModels.lean — 2026 amendments — Rule 49(13), Rule 54 and Form 16B
+
+**Declarations:** 21  
+**Rule/source references:** [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
+
+- structure Rule49AppealSecurityApplication2026 (L4133)
+- def ValidRule49AppealSecurityApplication2026 (L4140)
+- theorem rule49_security_requires_good_cause_application (L4150)
+- theorem rule49_security_order_requires_prior_application_and_registrar_assessment (L4158)
+- inductive Rule54IndictmentIssuer2026 (L4167)
+- structure Rule54IndictmentProcess2026 (L4173)
+- def ValidRule54IndictmentProcess2026 (L4185)
+- inductive Rule54SubpoenaIssuer2026 (L4200)
+- inductive Rule54SubpoenaServiceMethod2026 (L4206)
+- inductive Rule54AgreedCopyTransmission2026 (L4214)
+- structure Rule54CriminalSubpoena2026 (L4219)
+- def Rule54ServiceMethodConditions2026 (L4250)
+- def ValidRule54CriminalSubpoena2026 (L4262)
+- theorem rule54_substituted_service_requires_qualified_recipient (L4290)
+- theorem rule54_affixing_requires_closed_premises (L4301)
+- structure Rule54ChangeOfTrialPlace2026 (L4311)
+- def ValidRule54ChangeOfTrialPlace2026 (L4317)
+- structure Rule54CommittedForSentence2026 (L4325)
+- def ValidRule54CommittedForSentence2026 (L4330)
+- structure Rule54UnpaidContemptFineWarrant2026 (L4335)
+- def ValidRule54UnpaidContemptFineWarrant2026 (L4342)
+
+### lean/RuleSpecificModels.lean — Rule 1 — class action definition inserted by GN R.6504
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ClassActionDefinition2025 (L4355)
+- def ValidClassActionDefinition2025 (L4362)
+
+### lean/RuleSpecificModels.lean — Rule 41A — mediation election notices
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure Rule41AMediationElectionNotice2025 (L4375)
+- def ValidRule41AMediationElectionNotice2025 (L4386)
+
+### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
+
+**Declarations:** 6  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure NoticeToDefend (L15)
+- def ValidNoticeToDefend (L26)
+- theorem ordinary_notice_to_defend_minimum (L33)
+- theorem state_notice_to_defend_has_extended_period_or_authorisation (L41)
+- def NoticeWaivesObjection (L50)
+- theorem notice_to_defend_does_not_itself_waive_objection (L52)
+
+### lean/CivilActionSequenceModels.lean — Rule 20 — declaration
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure DeclarationRequirement (L58)
+- def ValidDeclaration (L69)
+- theorem declaration_contents_follow_when_delivered (L77)
+
+### lean/CivilActionSequenceModels.lean — Rule 21 — further particulars
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure FurtherParticularsRequest (L86)
+- def ValidFurtherParticularsRequest (L94)
+- theorem further_particulars_are_confined_to_necessity (L99)
+
+### lean/CivilActionSequenceModels.lean — Rule 22 — plea
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure PleaContent (L109)
+- def ValidPleaContent (L115)
+- def DeemedAdmitted (L123)
+- theorem unaddressed_allegation_is_deemed_admitted (L126)
+
+### lean/CivilActionSequenceModels.lean — Rule 23 — exceptions and striking out
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure VaguePleadingException (L133)
+- def ValidVaguePleadingException (L140)
+- structure ExceptionGround (L147)
+- def IsRule23ExceptionGround (L151)
+
+### lean/CivilActionSequenceModels.lean — Rule 24 — claim in reconvention
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure Reconvention (L156)
+- def ValidReconvention (L163)
+- structure ThirdPartyReconvention (L168)
+- def ValidThirdPartyReconvention (L172)
+
+### lean/CivilActionSequenceModels.lean — Rule 25 — replication and subsequent pleadings
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ReplicationTiming (L177)
+- def ValidReplicationTiming (L184)
+- theorem replication_deadline_is_fifteen_days (L190)
+
+### lean/CivilActionSequenceModels.lean — Rule 26 — barring
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure PleadingDefault (L198)
+- def IsBarredUnderRule26 (L207)
+- theorem rule26_notice_default_requires_five_days (L213)
+
+### lean/CivilActionSequenceModels.lean — Rule 27 — extension, abridgement and condonation
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure Rule27Relief (L224)
+- def CourtMayGrantRule27Relief (L230)
+- def Rule27ReliefGranted (L234)
+
+### lean/CivilActionSequenceModels.lean — Rule 28 — amendment
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ProposedAmendment (L239)
+- def UnopposedAmendmentMayBeEffected (L248)
+- def OpposedAmendmentMaySeekLeave (L252)
+- def CourtAuthorisedAmendmentTimely (L256)
+
+### lean/CivilActionSequenceModels.lean — Rule 29 — close of pleadings and trial set-down
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive PleadingsClosureGround (L262)
+- structure TrialSetDownNotice (L269)
+- def ValidTrialSetDownNotice (L275)
+- theorem trial_date_notice_due_within_ten_days (L280)
+
+### lean/CivilActionSequenceModels.lean — Rule 31 — confession and default judgment
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure NonLiquidatedDefaultJudgment (L288)
+- def MaySeekNonLiquidatedDefaultJudgment (L294)
+- structure RescissionForGoodCause (L300)
+- def MayApplyForRule31Rescission (L306)
+
+### lean/CivilActionSequenceModels.lean — Rule 32 — summary judgment
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive SummaryJudgmentClaim (L311)
+- structure SummaryJudgmentApplication (L318)
+- def MayApplyForSummaryJudgment (L324)
+
+### lean/TrialAndRemedialModels.lean — Rule 33 — special cases and separation of issues
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure SpecialCaseStatement (L15)
+- def ValidSpecialCase (L23)
+- structure SeparateIssueOrder (L28)
+- def Rule33SeparateIssuePower (L35)
+
+### lean/TrialAndRemedialModels.lean — Rule 34 — offers and tenders
+
+**Declarations:** 6  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure SettlementOffer (L41)
+- def ValidSettlementOffer (L50)
+- def ValidOfferAcceptance (L55)
+- structure AcceptedOfferDefault (L58)
+- def MayApplyForJudgmentOnAcceptedOffer (L62)
+- def WithoutPrejudiceOfferProtectedBeforeJudgment (L66)
+
+### lean/TrialAndRemedialModels.lean — Rule 34A — interim payments
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure InterimPaymentApplication (L72)
+- def InterimPaymentThreshold (L83)
+- def InterimPaymentMayBeOrdered (L93)
+
+### lean/TrialAndRemedialModels.lean — Rule 37B — administrative archiving
+
+**Declarations:** 11  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure AdministrativeArchiving (L99)
+- def Rule37BArchivingTrigger (L106)
+- def RegistrarMayArchive (L111)
+- structure ArchivingExtension (L114)
+- def ValidArchivingExtension (L120)
+- structure Rule37BArchiveTrigger (L127)
+- def ValidRule37BArchiveTrigger (L137)
+- structure Rule37BExtensionApplication (L149)
+- def ValidRule37BExtensionApplication (L155)
+- structure Rule37BExtensionOrder (L162)
+- def ValidRule37BExtensionOrder (L171)
+
+### lean/TrialAndRemedialModels.lean — Rule 38A — referral to referee
+
+**Declarations:** 19  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure RefereeReferral (L181)
+- def ValidRefereeReferral (L202)
+- structure RefereeInvestigationReport (L220)
+- def ValidRefereeInvestigationReport (L227)
+- def CourtMayDetermineRefereeRemuneration (L235)
+- structure ThingProductionSubpoena (L241)
+- def ValidThingProductionSubpoena (L254)
+- structure CommissionEvidenceOrder (L266)
+- def ValidCommissionEvidenceOrder (L273)
+- structure CommissionWitnessSubpoena (L278)
+- def ValidCommissionWitnessSubpoena (L283)
+- structure CommissionerOralEvidenceProcedure (L287)
+- def ValidCommissionerOralEvidenceProcedure (L295)
+- structure CommissionerAdmissibilityObjection (L303)
+- def ValidCommissionerAdmissibilityObjection (L308)
+- structure CommissionEvidenceRecord (L313)
+- def ValidCommissionEvidenceRecord (L321)
+- structure AudiovisualLinkDefinition (L329)
+- def ValidAudiovisualLinkDefinition (L333)
+
+### lean/TrialAndRemedialModels.lean — Rule 42 — variation and rescission
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive Rule42Ground (L338)
+- structure Rule42Application (L344)
+- def ValidRule42Application (L351)
+
+### lean/TrialAndRemedialModels.lean — Rule 43 — interim matrimonial relief
+
+**Declarations:** 8  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive InterimMatrimonialRelief (L358)
+- structure Rule43Application (L365)
+- def Rule43RespondentBarred (L383)
+- def ValidRule43Papers (L386)
+- structure Rule43SummaryHearing (L400)
+- def ValidRule43SummaryHearing (L410)
+- structure Rule43VariationApplication (L417)
+- def ValidRule43VariationApplication (L423)
+
+### lean/TrialAndRemedialModels.lean — Rule 44 — divorce and nullity service
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure MatrimonialProcessService (L431)
+- def ValidMatrimonialProcessService (L436)
+
+### lean/TrialAndRemedialModels.lean — Rule 36 — medical examination and expert evidence
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure MedicalExaminationNotice (L443)
+- def ValidMedicalExaminationNotice (L460)
+- structure ExpertEvidenceNotice (L473)
+- def ValidExpertEvidenceNotice (L486)
+
+### lean/TrialAndRemedialModels.lean — Rule 39 — trial attendance and burden
+
+**Declarations:** 36  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure TrialNonAppearance (L500)
+- def Rule39PlaintiffAbsentRemedy (L514)
+- def DefendantEntitledToAbsolutionFromInstanceWithCosts (L517)
+- def Rule39DefendantAbsentClaimProof (L521)
+- def Rule39DefaultingDefendantMayAppear (L528)
+- structure TrialAbsolutionApplication (L535)
+- def ValidTrialAbsolutionApplication (L546)
+- structure TrialOnusRuling (L557)
+- def ValidTrialOnusRuling (L564)
+- structure TrialSplitOnusSequence (L570)
+- def ValidTrialSplitOnusSequence (L582)
+- structure TrialThirdPartySequence (L593)
+- def ValidTrialThirdPartySequence (L600)
+- structure TrialClosingAddresses (L607)
+- def ValidTrialClosingAddresses (L613)
+- structure TrialWitnessAdvocateLimit (L618)
+- def ValidTrialWitnessAdvocateLimit (L623)
+- structure TrialProceedingsRecord (L627)
+- def ValidTrialProceedingsRecord (L640)
+- structure TrialStenographerOath (L650)
+- def ValidTrialStenographerOath (L655)
+- structure TrialTransferToMagistratesCourt (L659)
+- def ValidTrialTransferToMagistratesCourt (L666)
+- structure TrialCostsPenalty (L673)
+- def ValidTrialCostsPenalty (L680)
+- structure TrialPlaintiffAbsentOutcome (L689)
+- def ValidTrialPlaintiffAbsentOutcome (L697)
+- def CourtMayGrantFinalJudgmentForDefendant (L703)
+- structure TrialClaimRoleEquivalence (L708)
+- def ValidTrialClaimRoleEquivalence (L713)
+- structure TrialOpeningStatement (L719)
+- def ValidTrialOpeningStatement (L724)
+- structure TrialProcedureVariation (L728)
+- def ValidTrialProcedureVariation (L732)
+- structure TrialJudgeAdvocateConference (L736)
+- def ValidTrialJudgeAdvocateConference (L741)
+
+### lean/TrialAndRemedialModels.lean — Rule 41 — withdrawal and settlement
+
+**Declarations:** 28  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure WithdrawalOfProceedings (L749)
+- def ValidWithdrawal (L756)
+- structure WrittenSettlementEnforcement (L760)
+- def MayApplyForSettlementJudgment (L767)
+- structure WithdrawalCosts (L775)
+- def ValidWithdrawalCosts (L782)
+- structure AbandonmentOfJudgment (L791)
+- def ValidAbandonmentOfJudgment (L798)
+- structure SettlementOrPostponementNotice (L806)
+- def ValidSettlementOrPostponementNotice (L810)
+- structure Rule42VariationScope (L816)
+- def ValidRule42VariationScope (L823)
+- structure Rule47SecurityOrder (L830)
+- def ValidRule47SecurityOrder (L847)
+- structure ExecutionCostsOnWrit (L861)
+- def ValidExecutionCostsOnWrit (L868)
+- structure MovableExecutionDistribution (L875)
+- def ValidMovableExecutionDistribution (L887)
+- structure MovableAttachmentCustody (L901)
+- def ValidMovableAttachmentCustody (L909)
+- structure SheriffReturnAndInventory (L918)
+- def ValidSheriffReturnAndInventory (L922)
+- structure IncorporealAttachment (L927)
+- def ValidIncorporealAttachment (L939)
+- structure GarnisheeDebtAttachment (L950)
+- def ValidGarnisheeDebtAttachment (L971)
+- structure ResidentialExecutionSafeguards (L989)
+- def ValidResidentialExecutionSafeguards (L1021)
+
+### lean/TrialAndRemedialModels.lean — Rule 50 — civil appeals from magistrates' courts
+
+**Declarations:** 3  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure MagistratesCivilAppeal (L1052)
+- def ValidMagistratesCivilAppeal (L1064)
+- theorem unprosecuted_appeal_lapses_after_sixty_days (L1077)
+
+### lean/TrialAndRemedialModels.lean — Rule 53 — review record and notice
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ReviewApplication (L1087)
+- def ValidReviewApplication (L1095)
+
+### lean/TrialAndRemedialModels.lean — Rule 45A — suspension of orders
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure OrderSuspension (L1105)
+- def ValidOrderSuspension (L1111)
+
+### lean/TrialAndRemedialModels.lean — Rule 47 — security for costs
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure SecurityForCostsDemand (L1118)
+- def MayApplyForSecurityOrder (L1125)
+
+### lean/TrialAndRemedialModels.lean — Rules 59–61 — sworn translators and interpretation
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735)
+
+- structure SwornTranslatorAdmission (L1132)
+- def ValidSwornTranslatorAdmission (L1138)
+- structure ForeignLanguageDocument (L1143)
+- def ValidForeignDocumentTranslation (L1150)
+- structure CourtInterpreter (L1156)
+- def ValidCourtInterpretation (L1161)
+
+### lean/TrialAndRemedialModels.lean — Rule 62 — filing and preparation of documents
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure HearingBundlePreparation (L1167)
+- def ValidHearingBundle (L1175)
+
+### lean/TrialAndRemedialModels.lean — Rule 63 — authentication of foreign documents
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive ForeignAuthenticationRoute (L1184)
+- def SufficientForeignAuthentication (L1195)
+
+### lean/TrialAndRemedialModels.lean — Rule 64 — destruction of documents
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure DocumentDestruction (L1208)
+- def RegistrarMayDestroyDocuments (L1214)
+
+### lean/TrialAndRemedialModels.lean — Rule 65 — commissioners
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ForeignCommissioner (L1221)
+- def CommissionerEligibleForOtherDivisionEnrolment (L1225)
+
+### lean/TrialAndRemedialModels.lean — Rule 66 — duration of writs
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ExecutionWrit (L1231)
+- def WritRemainsExecutable (L1236)
+
+### lean/TrialAndRemedialModels.lean — Rule 67A — costs
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure CostsAssessment (L1242)
+- def ValidCostsAssessment (L1248)
+
+### lean/TrialAndRemedialModels.lean — Rule 40 — assistance to indigent litigants
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure IndigentLitigantApplication (L1256)
+- def ValidIndigentLitigantApplication (L1265)
+
+### lean/TrialAndRemedialModels.lean — Rule 47A — legal-aid security exemption
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure LegalAidSecurityPosition (L1275)
+- def ExemptFromOpposingPartySecurity (L1279)
+
+### lean/TrialAndRemedialModels.lean — Rule 64A — archival transfer of criminal records
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure CriminalRecordArchivalTransfer (L1284)
+- def RequiredCriminalRecordTransfer (L1289)
+
+### lean/TrialAndRemedialModels.lean — Rule 71 — repeal and scheduled preservation
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure LegacyRuleDisposition (L1295)
+- def ValidRule71Disposition (L1299)
+
+### lean/TrialAndRemedialModels.lean — Rule 38 — procuring evidence for trial
+
+**Declarations:** 8  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure TrialSubpoena (L1306)
+- def ValidTrialSubpoena (L1311)
+- structure DocumentProductionSubpoena (L1315)
+- def ValidDocumentProduction (L1327)
+- structure AffidavitEvidenceException (L1336)
+- def AffidavitEvidencePermitted (L1341)
+- structure AudiovisualEvidenceApplication (L1345)
+- def ValidAudiovisualEvidenceApplication (L1353)
+
+### lean/TrialAndRemedialModels.lean — Rule 37A — judicial case management
+
+**Declarations:** 30  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure JudicialCaseManagementDesignation (L1363)
+- def SubjectToJudicialCaseManagement (L1368)
+- structure TrialReadinessCertification (L1374)
+- def ValidTrialReadinessCertification (L1382)
+- structure CaseManagementConferencePreparation (L1391)
+- def ValidCaseManagementConferencePreparation (L1398)
+- structure CaseManagementJudicialSeparation (L1406)
+- def ValidCaseManagementJudicialSeparation (L1410)
+- structure CaseManagementComplianceLetter (L1416)
+- def ValidCaseManagementComplianceLetter (L1423)
+- def TrialMayProceedInJudiciallyManagedCase (L1431)
+- structure CaseManagementDiscoveryDirection (L1435)
+- def ValidCaseManagementDiscoveryDirection (L1439)
+- structure CaseManagementConferenceNotice (L1444)
+- def ValidCaseManagementConferenceNotice (L1451)
+- structure CaseManagementConferenceMinute (L1459)
+- def ValidCaseManagementConferenceMinute (L1467)
+- structure CaseManagementDetailedIssuesStatement (L1476)
+- def ValidCaseManagementDetailedIssuesStatement (L1481)
+- structure CaseManagementPreTrialMeetingAgenda (L1486)
+- def ValidCaseManagementPreTrialMeetingAgenda (L1498)
+- structure CaseManagementConferenceJudgeEngagement (L1511)
+- def ValidCaseManagementConferenceJudgeEngagement (L1518)
+- structure CaseManagementConferenceDecision (L1526)
+- def ValidCaseManagementConferenceDecision (L1541)
+- structure CaseManagementRecordForTrial (L1551)
+- def ValidCaseManagementRecordForTrial (L1559)
+- structure CaseManagementFailureCosts (L1567)
+- def ValidCaseManagementFailureCosts (L1571)
+- def Rule37ARequiresDifferentCaseManagementAndTrialJudges (L1575)
+
+### lean/TrialAndRemedialModels.lean — Rule 49 — civil appeals from the High Court
+
+**Declarations:** 6  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure HighCourtAppealLeave (L1581)
+- def ValidHighCourtAppealLeave (L1587)
+- structure HighCourtAppealNotice (L1592)
+- def ValidHighCourtAppealNotice (L1599)
+- structure HighCourtAppealSetDown (L1605)
+- def ValidHighCourtAppealSetDown (L1614)
+
+### lean/TrialAndRemedialModels.lean — Rule 49(13) — appeal security, GN R.7532/2026
+
+**Declarations:** 9  
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
+
+- inductive Rule49SecurityForum (L1632)
+- structure Rule49AppealSecurity (L1637)
+- def ValidRule49AppealSecurity (L1645)
+- theorem rule49_security_is_not_automatic (L1651)
+- theorem rule49_security_requires_good_cause (L1658)
+- theorem rule49_registrar_fixes_ordered_security_amount (L1665)
+- structure Rule49RecordSecurityInteraction (L1675)
+- def ValidRule49RecordSecurityInteraction (L1681)
+- theorem rule49_record_lodging_does_not_trigger_automatic_security (L1688)
+
+### lean/TrialAndRemedialModels.lean — Rule 51 — criminal appeals from magistrates' courts
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure MagistratesCriminalAppealNotice (L1707)
+- def ValidMagistratesCriminalAppealNotice (L1712)
+
+### lean/TrialAndRemedialModels.lean — Rule 52 — criminal appeals to the Supreme Court of Appeal
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure SupremeCourtCriminalAppealRecord (L1719)
+- def ValidSupremeCourtCriminalAppealRecord (L1726)
+
+### lean/TrialAndRemedialModels.lean — Rule 58 — interpleader
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure InterpleaderNotice (L1736)
+- def ValidInterpleaderNotice (L1746)
+
+### lean/TrialAndRemedialModels.lean — Rule 10A — constitutional and other validity challenges
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure LawValidityChallenge (L1758)
+- def ValidLawChallengeJoinder (L1762)
+- structure RulesBoardChallenge (L1766)
+- def ValidRulesBoardChallenge (L1771)
+
+### lean/TrialAndRemedialModels.lean — Rule 45 — execution and attachment of movables
+
+**Declarations:** 7  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure ExecutionWritIssue (L1778)
+- def ValidExecutionWritIssue (L1783)
+- def CostsMayBeIncludedInExecutionProcess (L1786)
+- structure MovableAttachment (L1790)
+- def ValidMovableAttachment (L1800)
+- structure MovableExecutionSale (L1807)
+- def ValidMovableExecutionSale (L1816)
+
+### lean/TrialAndRemedialModels.lean — Rule 49A — criminal appeals to the full court
+
+**Declarations:** 2  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure CriminalFullCourtAppeal (L1827)
+- def ValidCriminalFullCourtAppeal (L1838)
+
+### lean/TrialAndRemedialModels.lean — Rule 67 — court fees
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive Rule67FeeItem (L1852)
+- def rule67FeeCents (L1859)
+- theorem rule67_certificate_fee_is_two_rand (L1863)
+- theorem rule67_A4_order_copy_fee_is_two_rand_twenty (L1866)
+
+### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
+
+**Declarations:** 4  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure IndictmentProcess (L16)
+- def ValidIndictmentProcess (L24)
+- structure CriminalSubpoenaService (L30)
+- def ValidCriminalSubpoenaService (L40)
+
+### lean/CriminalAndTariffModels.lean — Rule 55 — Circuit Court criminal process
+
+**Declarations:** 19  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure CircuitCriminalProcess (L51)
+- def ValidCircuitCriminalProcess (L61)
+- structure CriminalContemptFineExecution (L70)
+- def ValidCriminalContemptFineExecution (L77)
+- structure CriminalChangeOfTrialPlaceApplication (L84)
+- def ValidCriminalChangeOfTrialPlaceApplication (L88)
+- def CourtMayOrderChangeOfTrialPlace (L92)
+- structure CircuitCourtClosingWarrantReturn (L96)
+- def ValidCircuitCourtClosingWarrantReturn (L101)
+- structure CircuitExecutionAfterRecordDeposit (L107)
+- def ValidCircuitExecutionAfterRecordDeposit (L112)
+- structure CircuitContemptFineReturn (L118)
+- def ValidCircuitContemptFineReturn (L123)
+- structure CircuitTownFineReturn (L128)
+- def ValidCircuitTownFineReturn (L138)
+- structure CircuitMultiMagisterialDistrictClerk (L145)
+- def ValidCircuitMultiMagisterialDistrictClerk (L149)
+- structure PoliceOfficerCriminalService (L154)
+- def ValidPoliceOfficerCriminalService (L159)
+
+### lean/CriminalAndTariffModels.lean — Rule 56 — general criminal proceedings
+
+**Declarations:** 5  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive Rule39CriminallyExtendedSubrule (L166)
+- def criminallyExtendedRule39Subrules (L174)
+- theorem rule56_extends_exactly_five_rule39_subrules (L177)
+- structure CriminalRule39Extension (L181)
+- def ValidCriminalRule39Extension (L185)
+
+### lean/CriminalAndTariffModels.lean — Rule 57 — curatorship and release from curatorship
+
+**Declarations:** 18  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure CuratorAdLitemApplication (L191)
+- def ValidCuratorAdLitemApplication (L214)
+- structure CuratorAdLitemReport (L235)
+- def ValidCuratorAdLitemReport (L249)
+- structure CuratorshipReleaseNotice (L261)
+- def ValidCuratorshipReleaseNotice (L267)
+- structure CuratorAdLitemAppointmentDecision (L273)
+- def ValidCuratorAdLitemAppointmentDecision (L282)
+- structure CuratorshipMasterReferral (L289)
+- def ValidCuratorshipMasterReferral (L300)
+- structure CuratorshipHearingSetDown (L311)
+- def ValidCuratorshipHearingSetDown (L320)
+- structure CuratorshipFinalOrder (L328)
+- def ValidCuratorshipFinalOrder (L338)
+- structure CuratorBonisDisabilityApplication (L345)
+- def ValidCuratorBonisDisabilityApplication (L350)
+- structure CuratorshipReleaseHearingDecision (L356)
+- def ValidCuratorshipReleaseHearingDecision (L367)
+
+### lean/CriminalAndTariffModels.lean — Rule 57A — curators under the Prevention of Organised Crime Act
+
+**Declarations:** 9  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive CuratorOrderApplication (L379)
+- structure OrganisedCrimeCuratorApplication (L386)
+- def ValidOrganisedCrimeCuratorApplication (L398)
+- structure OrganisedCrimeCuratorInterlocutoryApplication (L409)
+- def ValidOrganisedCrimeCuratorInterlocutoryApplication (L413)
+- structure OrganisedCrimeCuratorPowersConfirmation (L417)
+- def ValidOrganisedCrimeCuratorPowersConfirmation (L423)
+- structure OrganisedCrimeCuratorCourtDecision (L429)
+- def ValidOrganisedCrimeCuratorCourtDecision (L440)
+
+### lean/CriminalAndTariffModels.lean — Rule 68 — sheriff tariff and account taxation
+
+**Declarations:** 12  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive SheriffTariffItem (L448)
+- def sheriffTariffCents (L458)
+- structure SheriffAccount (L466)
+- def ValidSheriffAccount (L479)
+- structure SheriffSeparateDocumentFee (L490)
+- def ValidSheriffSeparateDocumentFee (L496)
+- structure SheriffAttemptedServiceFee (L502)
+- def ValidSheriffAttemptedServiceFee (L506)
+- def sheriffTravelAllowanceCents (L511)
+- def sheriffTravelAllowanceCentsForMetres (L514)
+- structure UrgentSheriffInstruction (L517)
+- def ValidUrgentSheriffInstruction (L524)
+
+### lean/CriminalAndTariffModels.lean — Rule 68A — intermediary fees in non-criminal proceedings
+
+**Declarations:** 6  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- structure IntermediaryCourtFee (L531)
+- def ValidIntermediaryCourtFee (L537)
+- structure IntermediaryTravelClaim (L542)
+- def ValidIntermediaryTravelClaim (L555)
+- structure IntermediarySubsistenceClaim (L565)
+- def ValidIntermediarySubsistenceClaim (L579)
+
+### lean/CriminalAndTariffModels.lean — Rule 68: percentage commissions, travel and possession
+
+**Declarations:** 38  
+**Rule/source references:** [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+
+- def rule68PercentOfCents (L594)
+- def rule68ImmovableSaleCommissionCents (L597)
+- def rule68MovableSaleCommissionCents (L608)
+- def rule68MovablePaymentOnPresentationCommissionCents (L615)
+- def rule68MovableWithdrawalAfterAttachmentCommissionCents (L620)
+- def rule68MovablePaymentAfterAttachmentCommissionCents (L625)
+- def rule68MoneyExecutionCommissionCents (L630)
+- theorem rule68_immovable_sale_commission_has_R3000_minimum (L633)
+- theorem rule68_immovable_sale_commission_has_R40000_cap (L636)
+- theorem rule68_movable_sale_commission_has_R14444_cap (L639)
+- theorem rule68_movable_payment_commission_has_R106_minimum (L642)
+- theorem rule68_movable_payment_commission_has_R1032_cap (L645)
+- structure SheriffTravelOrigin (L648)
+- def ValidSheriffTravelOrigin (L655)
+- structure SheriffSharedJourneyAllocation (L663)
+- def ValidSheriffSharedJourneyAllocation (L668)
+- structure SheriffPostageCharge (L674)
+- def ValidSheriffPostageCharge (L679)
+- structure SheriffPossessionCharge (L683)
+- def ValidSheriffPossessionCharge (L694)
+- structure SheriffInventoryCharge (L701)
+- def ValidSheriffInventoryCharge (L708)
+- inductive Rule68ChargeUnit (L717)
+- structure Rule68FixedTariffEntry (L733)
+- def rule68FixedTariffCatalogue (L740)
+- theorem rule68_fixed_tariff_catalogue_has_fifty_one_entries (L794)
+- inductive Rule68TariffSourceGapKind (L797)
+- structure Rule68TariffSourceGap (L802)
+- def rule68TariffSourceGaps (L807)
+- theorem rule68_tariff_source_gaps_are_explicit (L812)
+- structure Rule68CriminalCourtAttendance (L817)
+- def ValidRule68CriminalCourtAttendance (L821)
+- structure Rule68InsuranceCharge (L825)
+- def ValidRule68InsuranceCharge (L830)
+- structure Rule68ThirdPartyMovableClaim (L834)
+- def ValidRule68ThirdPartyMovableClaim (L840)
+- structure Rule68BankCharge (L846)
+- def ValidRule68BankCharge (L851)
+
+### lean/CriminalAndTariffModels.lean — Rule 69 — legal-practitioner appearance tariff
+
+**Declarations:** 6  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- inductive PractitionerFeeScale (L858)
+- def practitionerFeePerQuarterHourCents (L864)
+- structure MultiplePractitionerFees (L869)
+- def ValidMultiplePractitionerFees (L874)
+- structure PractitionerReservationFee (L879)
+- def ValidPractitionerReservationFee (L886)
+
+### lean/CriminalAndTariffModels.lean — Rule 70 — taxation of attorney costs
+
+**Declarations:** 18  
+**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+
+- def rule70CountableDays (L901)
+- structure TaxationNoticeAndObjection (L904)
+- def ValidTaxationNoticeAndObjection (L917)
+- structure TaxingMasterDecision (L928)
+- def ValidTaxingMasterDecision (L945)
+- def Rule70EffectivePageWordCount (L958)
+- def Rule70PageMeetsMinimumWordCount (L961)
+- theorem first_schedule_forms_are_exempt_from_rule70_page_minimum (L966)
+- structure Rule70MultipleAttorneyTaxation (L972)
+- def ValidRule70MultipleAttorneyTaxation (L977)
+- structure Rule70ContemptCostHearing (L983)
+- def ValidRule70ContemptCostHearing (L988)
+- theorem rule69_scale_A_is_R375_per_quarter (L993)
+- theorem rule69_scale_B_is_R750_per_quarter (L996)
+- theorem rule69_scale_C_is_R1125_per_quarter (L999)
+- theorem rule70_excluded_taxation_period_dates_are_not_counted (L1002)
+- theorem sheriff_travel_distance_rounds_up_to_next_kilometre (L1006)
+- theorem sheriff_travel_exact_kilometres_are_not_rounded_twice (L1010)
+
+### lean/CriminalAndTariffModels.lean — Rule 70 tariff entries reproduced in the supplied consolidation
+
+**Declarations:** 41  
+**Rule/source references:** [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+
+- inductive Rule70TariffSection (L1022)
+- inductive Rule70TariffUnit (L1026)
+- structure Rule70TariffEntry (L1039)
+- def rule70TariffCatalogue (L1049)
+- structure Rule70TaxationJurisdiction (L1081)
+- def ValidRule70TaxationJurisdiction (L1090)
+- structure Rule70TaxationDocumentRequest (L1098)
+- def ValidRule70TaxationDocumentRequest (L1102)
+- structure Rule70WitnessPreparationFee (L1107)
+- def ValidRule70WitnessPreparationFee (L1112)
+- structure Rule70BillDraftingCertificate (L1116)
+- def ValidRule70BillDraftingCertificate (L1122)
+- structure Rule70BillDraftingTaxingDecision (L1129)
+- def ValidRule70BillDraftingTaxingDecision (L1139)
+- structure Rule70WastedCosts (L1149)
+- def ValidRule70WastedCosts (L1156)
+- structure Rule70TaxationMisbehaviour (L1163)
+- def ValidRule70TaxationMisbehaviour (L1170)
+- inductive Rule70HistoricalTariffRegime (L1183)
+- def rule70HistoricalIncreasePercent (L1191)
+- def rule70Uses1993Tariff (L1198)
+- theorem rule70_1993_tariff_replaces_legacy_percentage_regimes (L1201)
+- theorem rule70_legacy_increase_from_september_1984_to_march_1989_is_ten_percent (L1204)
+- theorem rule70_no_legacy_increase_before_september_1984 (L1207)
+- theorem rule70_legacy_increase_after_1989_is_seventy_percent (L1210)
+- theorem rule70_legacy_increase_after_1991_is_one_hundred_percent (L1213)
+- def rule70BillDrawingPercentage (L1217)
+- def rule70TaxationFirstTierPercentage (L1219)
+- def rule70TaxationSecondTierPercentage (L1220)
+- def rule70TaxationBalancePercentage (L1221)
+- def rule70TaxationFirstThresholdCents (L1222)
+- def rule70TaxationSecondThresholdCents (L1223)
+- def rule70Rule67ACostOrderIncreasePercentage (L1225)
+- theorem rule70_bill_drawing_percentage_is_eleven (L1227)
+- theorem rule70_taxation_tiers_are_eleven_six_three (L1230)
+- theorem rule70_taxation_tiers_each_cover_ten_thousand_rand (L1235)
+- theorem rule70_tariff_catalogue_has_twenty_eight_entries (L1239)
+- theorem rule70_tariff_catalogue_marks_only_D4_as_source_omitted (L1242)
+- def rule70SectionAComplexitySensitiveItems (L1246)
+- structure Rule70DiscretionaryFeeAssessment (L1249)
+- def ValidRule70DiscretionaryFeeAssessment (L1257)
+
+### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
+
+**Declarations:** 3  
+**Rule/source references:** [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+
+- def updateRule70TariffEntry2025 (L1274)
+- def rule70TariffCatalogueEffective2025 (L1305)
+- theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1308)
+
+### lean/ScheduleFormCatalogue.lean — Module-level
+
+**Declarations:** 20  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+
+- inductive ScheduleEntryStatus (L15)
+- structure ScheduleEntryRecord (L20)
+- def firstScheduleRecords (L27)
+- def secondScheduleRecords (L65)
+- def formsSubstitutedByGNR3397 (L79)
+- theorem gn_r3397_substitutes_twenty_three_schedule_forms (L105)
+- theorem gn_r3397_substitutes_fifteen_first_schedule_forms (L108)
+- theorem gn_r3397_substitutes_eight_second_schedule_forms (L111)
+- theorem gn_r3397_schedule_form_list_has_no_duplicates (L114)
+- theorem gn_r3397_does_not_insert_2026_form_16b (L117)
+- structure ScheduleRepealRecord (L122)
+- def expressScheduleRepeals (L129)
+- theorem schedule_repeal_provenance_has_eight_entries (L140)
+- theorem schedule_repeal_provenance_matches_catalogue_status (L143)
+- theorem first_schedule_record_ids_match_catalogue (L149)
+- theorem second_schedule_record_ids_match_catalogue (L153)
+- theorem first_schedule_contains_thirty_five_entries (L157)
+- theorem second_schedule_contains_ten_entries (L161)
+- theorem first_schedule_contains_seven_expressly_repealed_forms (L165)
+- theorem second_schedule_contains_one_expressly_repealed_form (L170)
+
+### lean/ScheduleFormCatalogue.lean — 2026 First Schedule addition — Form 16B
+
+**Declarations:** 21  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+
+- def form16BRecord (L182)
+- def firstScheduleRecordsEffective2026 (L188)
+- theorem first_schedule_effective_2026_contains_thirty_six_entries (L191)
+- theorem current_first_schedule_records_match_effective_form_ids (L196)
+- def activeFirstScheduleForms2026 (L201)
+- def activeSecondScheduleForms2026 (L205)
+- def activeCurrentScheduleForms2026 (L209)
+- def formIdOccursIn (L212)
+- def activeFormsOutsideGNR3397 (L215)
+- theorem current_first_schedule_has_twenty_nine_active_forms (L220)
+- theorem current_second_schedule_has_nine_active_forms (L223)
+- theorem current_schedule_has_thirty_eight_active_forms (L226)
+- theorem fourteen_active_forms_outside_gnr3397 (L229)
+- theorem thirteen_first_schedule_forms_outside_gnr3397 (L232)
+- theorem one_second_schedule_form_outside_gnr3397 (L236)
+- def expectedActiveFormsOutsideGNR3397 (L240)
+- theorem active_forms_outside_gnr3397_match_exact_identifiers (L257)
+- inductive Form16BField (L261)
+- def form16BFields (L303)
+- theorem form16B_field_catalogue_has_thirty_nine_entries (L318)
+- theorem form16B_field_catalogue_has_no_duplicate_fields (L321)
+
+### lean/ScheduleFormCatalogue.lean — Department-hosted form currency audit
+
+**Declarations:** 10  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+
+- inductive DepartmentPortalFormCurrency (L332)
+- structure DepartmentPortalFormRecord (L341)
+- def departmentPortalFormAudit (L349)
+- theorem department_portal_form_audit_has_nineteen_records (L429)
+- theorem department_portal_form_audit_has_no_duplicate_form_ids (L432)
+- theorem department_portal_audit_has_fourteen_gazette_superseded_pdfs (L435)
+- theorem department_portal_audit_marks_form_six_repealed (L439)
+- theorem department_portal_audit_has_three_earlier_gazette_superseded_pdfs (L444)
+- theorem department_portal_audit_has_no_unresolved_official_copies (L448)
+- theorem department_portal_audit_identifies_current_form_twenty_one_version (L452)
+
+### lean/ScheduleFormCatalogue.lean — Additional Schedule transcription coverage
+
+**Declarations:** 5  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+
+- def additionalScheduleTranscriptions (L468)
+- theorem additional_schedule_transcriptions_have_fourteen_entries (L484)
+- theorem additional_schedule_transcriptions_have_no_duplicate_ids (L487)
+- theorem additional_schedule_transcriptions_have_thirteen_first_schedule_forms (L490)
+- theorem additional_schedule_transcriptions_have_one_second_schedule_form (L494)
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Form 25 — primary-source field catalogue
+
+**Declarations:** 8  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+
+- inductive Form25ApplicationType (L507)
+- inductive Form25Field (L513)
+- def form25Fields (L536)
+- theorem form25_field_catalogue_has_twenty_entries (L546)
+- theorem form25_field_catalogue_has_no_duplicate_fields (L549)
+- def form25ApplicationTypes (L552)
+- theorem form25_has_three_alternative_application_types (L555)
+- theorem form25_application_types_have_no_duplicates (L558)
+
+### lean/ScheduleFormCatalogue.lean — Complete active Schedule transcription set
+
+**Declarations:** 8  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+
+- def form16BIdentifier (L570)
+- def transcribedActiveScheduleForms (L573)
+- def activeScheduleCatalogueForms (L577)
+- theorem transcribed_active_schedule_forms_have_thirty_eight_entries (L586)
+- theorem transcribed_active_schedule_forms_have_no_duplicate_ids (L589)
+- theorem transcribed_active_schedule_forms_match_active_catalogue (L592)
+- theorem active_first_schedule_catalogue_has_twenty_eight_entries (L595)
+- theorem active_second_schedule_catalogue_has_nine_entries (L599)
+
+### lean/LocalDivisionDirectiveModels.lean — PD 14 — urgency classification (PDF pp. 10–11)
+
+**Declarations:** 7  
+**Rule/source references:** [Rule 10, source line 1135](../Uniform-Rules-of-Court.md#L1135); [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+
+- structure NorthWestUrgencyFacts (L21)
+- def NorthWestExParteUrgency (L26)
+- def NorthWestExtremelyUrgent (L30)
+- def NorthWestUrgent (L36)
+- def NorthWestSemiUrgent (L41)
+- theorem north_west_extremely_urgent_is_under_48_hours (L44)
+- theorem north_west_semi_urgent_excludes_exactly_five_days (L48)
+
+### lean/LocalDivisionDirectiveModels.lean — PD 15 — trial-date allocation (PDF pp. 11–12)
+
+**Declarations:** 4  
+**Rule/source references:** [Rule 11, source line 1209](../Uniform-Rules-of-Court.md#L1209); [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+
+- structure NorthWestTrialDateRequest (L56)
+- def ValidNorthWestTrialDateRequest (L67)
+- theorem north_west_trial_date_allocation_requires_written_request_and_seven_day_rule (L75)
+- theorem north_west_report_requires_prior_enquiry (L82)
+
+### lean/LocalDivisionDirectiveModels.lean — PD 16A — mandatory mediation (PDF p. 13)
+
+**Declarations:** 6  
+**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+
+- structure NorthWestMediationRecord (L91)
+- def ValidNorthWestMediationRecord (L101)
+- theorem north_west_new_proceeding_requires_form27_notice (L110)
+- theorem north_west_new_proceeding_requires_response_before_plea_or_opposition (L117)
+- theorem north_west_mediation_requires_signed_joint_minute_within_five_days (L124)
+- theorem north_west_no_mediation_no_joint_minute_trigger (L134)
+
+### lean/LocalDivisionDirectiveModels.lean — PD 18 — judicial case management (PDF pp. 13–16)
+
+**Declarations:** 7  
+**Rule/source references:** [Rule 13, source line 1233](../Uniform-Rules-of-Court.md#L1233); [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+
+- structure NorthWestCaseManagementReferral (L142)
+- def NorthWestAutomaticCaseManagementReferral (L151)
+- structure NorthWestCaseManagementReadiness (L157)
+- def ValidNorthWestCaseManagementReadiness (L174)
+- theorem north_west_trial_date_requires_readiness_certificate (L192)
+- theorem north_west_readiness_certificate_requires_rule37_and_discovery (L199)
+- theorem north_west_interlocutory_application_does_not_automatically_suspend_timetable (L207)
+
+### lean/LocalDivisionDirectiveModels.lean — PD 23 — exclusive e-justice filing from 13 April 2026
+
+**Declarations:** 5  
+**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+
+- structure NorthWestFilingRecord (L217)
+- def ValidNorthWestFilingRecord (L223)
+- theorem north_west_post_commencement_filing_requires_ejustice (L227)
+- theorem north_west_post_commencement_service_requires_ejustice (L234)
+- theorem north_west_non_ejustice_filing_after_commencement_is_noncompliant (L241)
+
