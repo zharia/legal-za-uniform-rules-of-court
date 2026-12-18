@@ -84,59 +84,97 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 
 ## 3. Outstanding formalisation work
 
-The source contains Rules 1–71 and two Schedules. The Lean project now has a source-linked rule catalogue, procedural formalisation infrastructure and selected rule-specific models. The operative subrules of most rules remain unformalised; the catalogue does not count as semantic coverage. The following work remains; an ontology entry or a heading catalogue does not count as a formal proof.
+### Current coverage boundary
 
-### A. Finish the rules already touched
+The catalogue contains 89 rule identifiers: 71 base rules and 18 lettered rules.
+Rule 1 has foundational coverage; 87 identifiers have at least one partial
+source-derived Lean model; Rule 9 remains explicitly incomplete because its
+heading/content is ellipsised in the supplied consolidation. No identifier is
+now left catalogue-only. This is a coverage milestone, not a claim that all
+subrules of those 87 Rules have been formalised.
 
-- [ ] Rule 2: model court-term calendars, recess boundaries and Judge President directions without reducing discretionary powers to deterministic legal outcomes.
-- [ ] Rule 3: complete boundary behaviour and exceptional registrar acceptance under registrar/judicial direction.
-- [ ] Rule 3A: service on the relevant professional body, supplementary filings, admission oath/affirmation and remaining subrules.
-- [ ] Rule 4: remaining domestic service alternatives, foreign service channels, translations, registrar transmission, proof/certificates, state service and the remaining subrules.
-- [ ] Rule 4A: address changes, statutory electronic-service conditions and separation of service from filing.
-- [ ] Rule 5: non-instituting documents, requests made at hearings, court-selected service directions and time-to-defend directions.
-- [ ] Rule 6: complete ex parte opposition mechanics; ordinary notice of motion; respondent notice; answering/replying affidavits; allocation/set-down sequence; urgent applications; oral evidence/referral; further affidavits; current amendments and exceptions.
+Selected models now exist across Rules 2–8, 10–71, including the additional
+criminal-process, curatorship, sheriff, intermediary, practitioner-fee and
+taxation models in `CriminalAndTariffModels.lean`. The models remain partial
+where the source contains unrepresented subrules, exceptions, procedural
+alternatives or discretionary outcomes.
 
-### B. Rules 7–29 — authority, parties, actions and pleadings
+The Schedule catalogue now contains 35 First Schedule entries and 10 Second
+Schedule entries, including express repeal status. The source conversion
+provides form/instrument titles and amendment notes, but does not include the
+complete field layouts or operative bodies of these forms. Their contents
+cannot responsibly be reconstructed from titles alone.
 
-- [ ] Rule 7: remaining power-of-attorney filing/signature/exemption requirements and appeal-specific authority.
-- [ ] Rules 8–9 provisional sentence and related procedure.
-- [ ] Rules 10–16A: complete remaining joinder exceptions, third-party pleading stages, partnership/association variants, party substitution, representation and amicus-curiae procedure. Selected models now exist for Rule 10A, Rules 11–14, 15, 16 and 16A; Rules 10 and 15 models are partial.
-- [ ] Rules 17–24: complete summons fields, notice-to-defend address and service variants, pleading signature/content variants, declarations, further particulars, pleas, exceptions and reconvention. Selected models now exist across Rules 17–24.
-- [ ] Rules 25–29: complete subsequent pleading alternatives, full bar/condonation pathways, amendment objections/leave, closure grounds and trial set-down variants. Each of these Rules now has at least a partial predicate.
-- [ ] Preserve each rule's exact preconditions, actor, procedural artefact, time unit, exception, court discretion and legal effect.
+### A. Rule-by-rule semantic completion
 
-### C. Rules 30–47A — compliance, judgment, evidence, trial and execution
+- [ ] Rules 2–6: complete court-term/recess administration, registrar exceptions,
+  service alternatives and proof, edictal citation, and the full ordinary,
+  ex parte and urgent application pathways.
+- [ ] Rules 7–18: complete authority and representation requirements, provisional
+  sentence, remaining joinder and party-substitution cases, partnership/entity
+  variants, and all summons/pleading content and service alternatives.
+- [ ] Rules 19–29: complete every notice-to-defend calculation and exception,
+  pleading variant, further-particulars pathway, exception/strike-out outcome,
+  bar/condonation route, amendment objection/leave, close-of-pleadings trigger
+  and trial set-down condition.
+- [ ] Rules 30–47A: complete all non-compliance remedies, judgment variants,
+  discovery and expert evidence, case management, trial sequence, settlement
+  and mediation, rescission/variation, matrimonial relief, movable/immovable
+  execution, sale/distribution, residential safeguards and security procedures.
+- [ ] Rules 48–53: complete taxation review, civil appeal and criminal appeal/
+  review procedures, including all record, prosecution, set-down and
+  reinstatement alternatives.
+- [ ] Rules 54–57A: complete all criminal process, service, circuit-court
+  administrative returns, mutatis-mutandis provisions, curator reports,
+  judicial discretion and POCA curator application outcomes.
+- [ ] Rules 58–67A: complete interpleader claimant responses and hearing
+  outcomes, translation/interpretation, records, authentication, destruction,
+  commissioner enrolment, writ duration, court fees and costs-scale rules.
+- [ ] Rules 68–70: encode the complete sheriff, intermediary, legal-practitioner
+  and attorney tariffs, including every item, percentage, cap, disbursement,
+  exception, taxation power and amendment-effective date.
+- [ ] Rule 71: complete the retained legacy-rule schedule and legal effect of
+  the repeal provision.
+- [ ] Rule 9: obtain a legible authoritative source for the omitted text before
+  attempting formalisation. Do not infer its content from neighbouring rules.
 
-- [ ] Rules 30–30A: full remedial powers, further steps, application outcomes and all non-compliance variants (selected notice and time gates only).
-- [ ] Rules 31–34A confession/default/summary judgment, special cases, settlement offers and interim payments.
-- [ ] Rules 35–38A: complete discovery/inspection exceptions, expert evidence, judicial case management, subpoena/evidence procurement and referee procedures. Selected predicates now exist across Rules 35, 36, 37, 37A, 37B, 38 and 38A.
-- [ ] Rules 39–41A: complete trial sequence, indigent assistance remedies, withdrawal/settlement/discontinuance/postponement/abandonment and mediation suspension, completion and confidentiality. Selected models exist for Rules 39–41 and 41A.
-- [ ] Rules 42–44 variation/rescission, interim matrimonial relief, divorce and annulment.
-- [ ] Rules 45–47A: complete execution writ, attachment, sale, distribution, immovable-property and residential safeguards, suspension and security procedures. Selected models exist for Rules 45, 45A, 46, 46A, 47 and 47A.
+### B. Schedules and source traceability
 
-### D. Rules 48–71 — appeals, criminal procedure, administration and costs
+- [ ] Formalise the field-level contents, required annexures, signatures,
+  service/certification blocks and rule references of all 35 First Schedule
+  forms, once the complete forms are available.
+- [ ] Formalise the operative contents and use conditions of all 10 Second
+  Schedule instruments, once their complete text is available.
+- [x] Catalogue all Schedule form/instrument identifiers, titles and express
+  repeal status; distinguish First Schedule Form 2(A) from Form 2A.
+- [ ] Extend source-location metadata from rule headings to every Lean
+  predicate, structure field, theorem and source paragraph.
+- [ ] Parse and type amendment annotations as dated, source-linked records;
+  prevent a historical rule text from being confused with the consolidated
+  text effective on a chosen date.
 
-- [ ] Rules 48–53: formalise taxation-review triggers and complete civil/criminal appeal and review procedures. Selected models exist for Rules 49, 49A, 50, 51, 52 and 53; Rule 48 remains catalogue-only.
-- [ ] Rules 54–56 criminal proceedings in the divisions and circuit court.
-- [ ] Rules 57–57A curatorship and persons under disability. Rule 58 has a partial interpleader model.
-- [ ] Rules 59–61 translation and interpretation.
-- [ ] Rules 62–66 filing, court records, authentication, destruction, commissioners and duration of writs.
-- [ ] Rules 68–70 sheriff/intermediary fees and legal-practitioner tariffs (Rule 67 contains only a partial model).
-- [ ] Rule 71: complete repeal exceptions and legal effect/version relationship (the basic scheduled-preservation distinction is modelled).
+### C. Temporal semantics and verification
 
-### E. Schedules and cross-cutting formal infrastructure
-
-- [ ] Formalise the contents, field constraints and rule references of every First Schedule form (identities are catalogued).
-- [ ] Formalise the contents, field constraints and rule references of every Second Schedule instrument (identities are catalogued).
-- [ ] Extend source-location metadata from rule headings/forms to every definition, proposition and theorem (rule, subrule, paragraph, amendment annotation).
-- [ ] Represent the source version and amendment effective dates so historical propositions cannot be confused with current consolidated text.
-- [x] Add a typed calendar/deadline vocabulary distinguishing calendar days, court days, clear-day variants, hours, months, years and court-fixed periods.
-- [ ] Complete date arithmetic, seasonal exclusions and trigger/expiry semantics.
-- [ ] Model court discretion explicitly; do not encode “may” as “must” or infer a guaranteed outcome from a power.
-- [ ] Add a proposition/test layer for consistency between the ontology, source text and Lean definitions.
-- [ ] Add negative tests for omitted requirements and invalid procedural transitions.
-- [ ] Review all proofs for vacuity, unintended classical assumptions, hidden axioms and over-strong interpretations.
-- [ ] Add a rule coverage index mapping every numbered rule/subrule to its Lean declaration(s), or an explicit “not formalised” marker.
+- [x] Provide an executable deadline-window counter with rule-configured
+  trigger-day, expiry-day, weekday, public-holiday and special weekday
+  exclusions, plus court-day regression examples.
+- [x] Represent the Rule 70 16 December–15 January excluded days in its
+  inspection/objection period model and the taxation-set-down exceptions.
+- [ ] Complete Gregorian date arithmetic for hours, calendar days, court days,
+  clear days, calendar months and years, including leap years and end-of-month
+  rules. Keep the source's counting convention explicit rather than assuming
+  one universal rule.
+- [ ] Model South African public-holiday calendars, court recess dates,
+  jurisdiction-specific court days and court-ordered variations as versioned
+  data rather than generic Boolean assumptions.
+- [ ] Add source-linked negative tests for omitted service, notice, filing,
+  authority, time and supporting-document requirements.
+- [ ] Audit all models for over-strong implications, omitted alternatives,
+  vacuous predicates and theorem statements that merely restate assumptions.
+- [ ] Add an explicit consistency layer comparing ontology terms, source
+  paragraphs, coverage entries and Lean declarations.
+- [ ] Obtain independent South African procedural-law review. CI compilation
+  cannot establish legal correctness, completeness or current legal effect.
 
 ## 4. Formalisation discipline
 
