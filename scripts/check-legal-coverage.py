@@ -101,3 +101,10 @@ assert "rsagg11694.pdf" in impact_text
 tariff_lean = (root / "lean/CriminalAndTariffModels.lean").read_text()
 assert "rule70_legacy_increase_from_september_1984_to_march_1989_is_ten_percent" in tariff_lean
 assert "rule70_legacy_increase_after_1989_is_seventy_percent" in tariff_lean
+
+review_pack = (root / "docs/INDEPENDENT_LEGAL_REVIEW_PACK.md").read_text()
+site_review = (root / "docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md").read_text()
+assert "No reviewer has been engaged" in review_pack
+assert "Reviewer declaration" in review_pack
+assert "Screen reader" in site_review
+assert "Closure rule" in site_review
