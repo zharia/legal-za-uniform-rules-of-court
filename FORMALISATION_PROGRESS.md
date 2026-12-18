@@ -404,4 +404,4 @@ The source formalisation is complete only when:
 - [x] Added Gregorian date subtraction and a bounded backward resolver for the latest permissible date before a hearing.
 - [x] Added leap-day, pre-Gregorian-epoch and invalid-date boundary proofs for date subtraction.
 - [x] Added Rule 49(7)(b)'s 20-court-day minimum hearing notice and Rule 49(15)'s 15-/10-court-day appellant/respondent heads-of-argument lead times.
-- [x] Added an August 2026 example crossing the observed Women's Day holiday; CI verification pending.
+- [x] Added an August 2026 example crossing the observed Women's Day holiday; verified with the backward arithmetic boundary tests in [CI #362](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50366384392).
