@@ -443,12 +443,26 @@ structure EdictalCitationApplication where
   courtLeaveGranted : Bool
   claimAndJurisdictionSetOut : Prop
   serviceMethodRequested : Prop
+  serviceByMethodOtherThanPersonal : Prop
+  lastKnownWhereaboutsSetOut : Prop
+  inquiriesToAscertainPresentWhereaboutsSetOut : Prop
+  courtOrderSetsTimeForDefenceOrOtherStep : Prop
+  serviceByPublication : Prop
+  publicationFormNearFirstScheduleForm1 : Prop
+  publicationFormApprovedAndSignedByRegistrar : Prop
 
 def ValidEdictalCitation (a : EdictalCitationApplication) : Prop :=
   (a.institutedProceedings = false ∨ a.serviceOutsideRepublic = false ∨
     a.courtLeaveGranted = true) ∧
   (a.courtLeaveGranted = false ∨
-    (a.claimAndJurisdictionSetOut ∧ a.serviceMethodRequested))
+    (a.claimAndJurisdictionSetOut ∧ a.serviceMethodRequested ∧
+      (a.serviceByMethodOtherThanPersonal = false ∨
+        (a.lastKnownWhereaboutsSetOut ∧
+          a.inquiriesToAscertainPresentWhereaboutsSetOut)) ∧
+      a.courtOrderSetsTimeForDefenceOrOtherStep ∧
+      (a.serviceByPublication = false ∨
+        (a.publicationFormNearFirstScheduleForm1 ∧
+          a.publicationFormApprovedAndSignedByRegistrar))))
 
 theorem instituted_process_outside_republic_requires_leave
     (a : EdictalCitationApplication)
@@ -461,6 +475,24 @@ theorem instituted_process_outside_republic_requires_leave
   · cases houtside.symm.trans hnotinstituted
   · cases hforeign.symm.trans hnotforeign
   · exact hleave
+
+/-- Rule 5(3): leave for a document that does not institute proceedings may
+    be sought on notice/papers or requested at a hearing without filed papers. -/
+structure OtherDocumentForeignServiceLeave where
+  documentDoesNotInstituteProceedings : Prop
+  leaveRequestedAtHearing : Prop
+  applicationUnderRule5Subrule2 : Prop
+  papersFiled : Prop
+  courtMayActOnInformationFromBarOrOtherManner : Prop
+  courtOrderMade : Prop
+
+def ValidOtherDocumentForeignServiceLeave
+    (a : OtherDocumentForeignServiceLeave) : Prop :=
+  a.documentDoesNotInstituteProceedings ∧
+  (a.applicationUnderRule5Subrule2 ∨
+    (a.leaveRequestedAtHearing ∧ ¬ a.papersFiled ∧
+      a.courtMayActOnInformationFromBarOrOtherManner)) ∧
+  a.courtOrderMade
 
 /-- Rule 6 application paper requirements. -/
 structure ApplicationPapers where
