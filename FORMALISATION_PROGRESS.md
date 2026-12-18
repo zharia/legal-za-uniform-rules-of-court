@@ -149,8 +149,7 @@ alternatives or discretionary outcomes.
 The historical source catalogue contains 35 First Schedule entries and 10 Second
 Schedule entries, including express repeal status. The current 2026 overlay
 adds Form 16B after Form 16A, bringing the current First Schedule to 36 entries.
-Form 16B now has a 39-field Lean schema and Markdown working transcription;
-15 First Schedule and 8 Second Schedule form bodies from GN R.3397/2023 have now been transcribed into a source-linked Markdown working document; field-level modelling and independent visual proofreading remain outstanding; 15 active forms sit outside that Gazette (14 First Schedule, including Form 16B, and Second Schedule Form D). Form 16B is separately sourced from GN R.7531/2026. Eight further First Schedule forms now have working transcriptions (Forms 2, 2(A), 2B, 2C, 9, 10, 16A and 17); six active bodies remain unsourced (20A, 21A, 25, 26, 27 and Second Schedule Form D), while the currency of portal Forms 2, 2(A) and 17 remains unresolved.
+Form 16B has a 39-field Lean schema and Markdown working transcription. Working text is available for all 38 active Schedule identifiers: the 23 forms substituted by GN R.3397/2023, 14 additional active forms, and Form 16B under GN R.7531/2026. Current Forms 2 and 2(A) are sourced to GN R.3/2016 and current Form 17 to GN R.1318/2018; the Department portal copies are legacy versions. Form D's body is verified against the Department-hosted original Rules PDF. Independent page-image proofreading, Form 25 primary Gazette retrieval, and field-level form modelling remain outstanding.
 
 ### A. Rule-by-rule semantic completion
 
@@ -497,7 +496,7 @@ This is a completed transcription pass, not a completed visual-proofreading or f
 - [x] Transcribed Department portal Forms 2, 2(A) and 17 without silently modernising legacy text; currentness remains unverified.
 - [x] Added a Lean list and proofs for all 14 additional active transcription identifiers. This is source/transcription coverage, not a claim of complete form schemas.
 - [x] Completed working-text transcriptions for all active Schedule form bodies; no active form body remains wholly unsourced.
-- [ ] Independently proofread all 37 Schedule transcriptions and the separate Form 16B transcription against page images; reconcile portal Forms 2, 2(A), 17 and Form 25/Form D source status.
+- [ ] Independently proofread all 37 Schedule transcriptions and the separate Form 16B transcription against page images; obtain the primary Gazette page for Form 25.
 
 The working-text availability gap is closed. The operative versions of Forms 2, 2(A) and 17 are now sourced to GN R.3/2016 and GN R.1318/2018; Form D's body source is verified. Form 25 still needs primary Gazette comparison. Field-level form modelling, Rule-to-form validation and independent legal review remain open.
 
