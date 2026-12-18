@@ -524,9 +524,9 @@ Purchaser
 ............................................
 (Address)
 
-## Form 25 — Notice in terms of section 309C(6) of the Criminal Procedure Act, 1977
+## Form 25 — Notice in terms of section 309C(9) of the Criminal Procedure Act, 1977
 
-**Source:** Text transcribed from the Juta consolidation of the Uniform Rules updated to 26 June 2009, which records Form 25 as substituted by GN R.518/2009. The Gazette body of GN R.518/2009 was not independently retrieved in this pass. The text has since been compared with the publicly accessible current form reproduction, which identifies GN R.518/2009, GG 32208, pages 59–65, effective 15 June 2009. The numbered prefixes 5, 6 and 7 in the earlier transcription were extraction artefacts and have been removed. This remains a secondary-source comparison, not a primary-Gazette page-image verification. [Current form reproduction and Gazette locator](https://www.sacourtrules.co.za/blank-16-1-1-1).
+**Primary source:** GN R.518, GG 32208 (8 May 2009), Gazette pp. 64–65; effective 15 June 2009. Official Gazette scan: [GN R.518/2009, GG 32208](https://www.gov.za/sites/default/files/gcis_document/201409/32208518rg9081.pdf). The working transcription was compared against both primary Gazette page images. Two material transcription errors were corrected: the form heading is a notice in terms of section 309C(9), not section 309C(6), and the acknowledgement heading likewise refers to section 309C(9), not section 309(9). The form body and all material labels/fields on Gazette pp. 64–65 were checked against the page images. This is a verified text transcription, not a facsimile.
 
 **In the High Court of South Africa**
 
@@ -593,7 +593,7 @@ has been set down for hearing on ........................... (date) at .........
 
 ### Acknowledgement of receipt
 
-**ACKNOWLEDGEMENT OF RECEIPT OF NOTICE IN TERMS OF SECTION 309(9) OF THE CRIMINAL PROCEDURE ACT, 1977**
+**ACKNOWLEDGEMENT OF RECEIPT OF NOTICE IN TERMS OF SECTION 309C(9) OF THE CRIMINAL PROCEDURE ACT, 1977**
 
 Receipt of the above-mentioned notice is hereby acknowledged.
 
@@ -725,7 +725,7 @@ Registrar of Deeds
 ## Remaining source qualifications
 
 1. Forms 20A and 21A are transcribed from GN R.1272/2017, the Gazette which inserted them.
-2. Form 25 is text-available from a 26 June 2009 Juta consolidation, which identifies GN R.518/2009 as its substitution instrument. Until the GN R.518/2009 Gazette form page is obtained and checked, it remains a secondary-source transcription.
+2. Form 25 is now transcribed and image-checked against GN R.518/2009, GG 32208, Gazette pp. 64–65. The primary Gazette scan corrected the form heading to section 309C(9) and the acknowledgement heading to section 309C(9).
 3. Forms 26 and 27 are transcribed from GN R.107/2020, which expressly substituted Form 26 and inserted Form 27; commencement is 9 March 2020.
 4. Form D is transcribed from the SAFLII-hosted form reproduction. Its current status should be confirmed against an authoritative current source before operational use.
-5. These six transcriptions complete text availability for the 14 active forms outside the GN R.3397/2023 substitution set. They do not certify the legal currency of the three Department-portal forms (2, 2(A), 17) or of Form 25/Form D, and they are not independently proofread facsimiles.
+5. These six transcriptions complete text availability for the 14 active forms outside the GN R.3397/2023 substitution set. They do not certify the legal currency of the three Department-portal forms (2, 2(A), 17) or of Form D, and they are not facsimiles.
