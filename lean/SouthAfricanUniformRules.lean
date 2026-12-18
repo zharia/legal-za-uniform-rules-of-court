@@ -315,15 +315,21 @@ def ValidRule2OutOfTermSitting (s : Rule2OutOfTermSitting) : Prop :=
     s.judgePresidentDirectsSitting
 
 structure Rule2AlternativeTimeOrPlaceSitting where
-  sittingAtOtherTimeOrPlace : Prop
+  sittingAtOtherTime : Prop
+  sittingAtOtherPlace : Prop
   expedientOrInterestsOfJustice : Prop
   judgePresidentDirectsAlternativeSitting : Prop
+  section6Subsection7RequirementsMet : Prop
 
 def ValidRule2AlternativeTimeOrPlaceSitting
     (s : Rule2AlternativeTimeOrPlaceSitting) : Prop :=
-  s.sittingAtOtherTimeOrPlace →
+  (s.sittingAtOtherTime →
     (s.expedientOrInterestsOfJustice ∧
-      s.judgePresidentDirectsAlternativeSitting)
+      s.judgePresidentDirectsAlternativeSitting)) ∧
+  (s.sittingAtOtherPlace →
+    (s.expedientOrInterestsOfJustice ∧
+      s.judgePresidentDirectsAlternativeSitting ∧
+      s.section6Subsection7RequirementsMet))
 
 /-- Modes of service expressly enumerated in Rule 4(1)(a). -/
 inductive ServiceMethod
