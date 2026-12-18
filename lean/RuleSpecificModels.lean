@@ -2435,6 +2435,112 @@ theorem rule38_thing_inspection_notice_is_5_court_days :
     rule38ThingInspectionNoticeExpiry { year := 2026, month := 4, day := 7 } =
       some { year := 2026, month := 4, day := 14 } := by native_decide
 
+/-! ## Rules 47, 48, 49A and 51 date deadlines -/
+
+def rule47SecurityFurnishingDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 47 3 10
+    "date security is demanded or registrar fixes the amount"
+
+def rule47SecurityFurnishingExpiry (demandOrDecisionDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule47SecurityFurnishingDeadlineSpecification
+    demandOrDecisionDate 30 .nextCourtDay 10
+
+def rule48TaxationReviewNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 48 1 15
+    "date allocatur is issued"
+
+def rule48TaxationReviewNoticeExpiry (allocaturDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule48TaxationReviewNoticeDeadlineSpecification
+    allocaturDate 40 .nextCourtDay 10
+
+def rule48StatedCaseSupplyDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 48 3 20
+    "date taxing master receives notice requiring a stated case"
+
+def rule48StatedCaseSupplyExpiry (noticeReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule48StatedCaseSupplyDeadlineSpecification
+    noticeReceiptDate 45 .nextCourtDay 10
+
+def rule48PartySubmissionsDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 48 5 15
+    "date party receives the stated case"
+
+def rule48PartySubmissionsExpiry (statedCaseReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule48PartySubmissionsDeadlineSpecification
+    statedCaseReceiptDate 40 .nextCourtDay 10
+
+def rule48TaxingMasterReportDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 48 5 20
+    "date taxing master receives parties' written submissions"
+
+def rule48TaxingMasterReportExpiry (submissionsReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule48TaxingMasterReportDeadlineSpecification
+    submissionsReceiptDate 45 .nextCourtDay 10
+
+def rule48FurtherSubmissionsDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 48 5 10
+    "date parties receive taxing master's report"
+
+def rule48FurtherSubmissionsExpiry (reportReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule48FurtherSubmissionsDeadlineSpecification
+    reportReceiptDate 30 .nextCourtDay 10
+
+def rule49ACriminalAppealNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 1 10
+    "date leave to appeal is granted under the Criminal Procedure Act"
+
+def rule49ACriminalAppealNoticeExpiry (leaveDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule49ACriminalAppealNoticeDeadlineSpecification
+    leaveDate 30 .nextCourtDay 10
+
+def rule51CriminalAppealHearingNoticeLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 51 5 10
+    "date section 309C application is to be heard"
+
+def rule51CriminalAppealHearingNoticeLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule51CriminalAppealHearingNoticeLeadTimeSpecification
+    hearingDate 30
+
+theorem rule47_security_must_be_furnished_within_10_court_days :
+    rule47SecurityFurnishingExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule48_taxation_review_notice_period_is_15_court_days :
+    rule48TaxationReviewNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule48_stated_case_supply_period_is_20_court_days :
+    rule48StatedCaseSupplyExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 21 } := by native_decide
+
+theorem rule48_party_submissions_period_is_15_court_days :
+    rule48PartySubmissionsExpiry { year := 2026, month := 4, day := 14 } =
+      some { year := 2026, month := 5, day := 7 } := by native_decide
+
+theorem rule48_taxing_master_report_period_is_20_court_days :
+    rule48TaxingMasterReportExpiry { year := 2026, month := 5, day := 7 } =
+      some { year := 2026, month := 6, day := 4 } := by native_decide
+
+theorem rule48_further_submissions_period_is_10_court_days :
+    rule48FurtherSubmissionsExpiry { year := 2026, month := 6, day := 4 } =
+      some { year := 2026, month := 6, day := 19 } := by native_decide
+
+theorem rule49a_criminal_appeal_notice_is_due_within_10_court_days :
+    rule49ACriminalAppealNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule51_criminal_appeal_hearing_requires_10_court_days_notice :
+    rule51CriminalAppealHearingNoticeLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 17 } := by native_decide
+
 def rule49AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 6 60
     "date notice of appeal is delivered"
