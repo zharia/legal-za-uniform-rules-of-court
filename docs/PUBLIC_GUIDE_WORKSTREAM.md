@@ -1,6 +1,6 @@
 # Workstream: Public procedural guidance and rule explanations
 
-**Status:** Ready for agent allocation  
+**Status:** Implemented on main — see [PUBLIC_GUIDE_WORKSTREAM_PROGRESS.md](PUBLIC_GUIDE_WORKSTREAM_PROGRESS.md)  
 **Priority:** High  
 **Target:** Public GitHub Pages site  
 **Repository:** `zharia/legal-za-uniform-rules-of-court`  
