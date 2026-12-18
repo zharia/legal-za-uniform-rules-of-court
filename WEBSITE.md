@@ -57,3 +57,14 @@ The page includes an introductory explanation of Rule numbering, subrules, parag
 - Extended CI to check catalogues, amendment overlay presence, unique IDs, internal anchors and accessible labels.
 
 These are navigation and source-index improvements; they do not expand the scope of the Lean formalisation or establish that every current subrule has been independently validated.
+
+
+## Public procedural guide and Rule explanations (18 December 2026)
+
+- `index.html#common-situations` contains the common-document orientation guide and eleven priority Rule explanations (Rules 4, 6, 17, 18, 19, 22, 35, 37, 39, 42, 45 and 49). Content is static semantic HTML, so the core explanations remain available without JavaScript.
+- Each Rule explanation follows the public workstream structure: plain-language function, purpose/context, broad coverage, boundaries/misconceptions, related Rules, source/version notes and review date. It links directly to the supplied base-text location and the relevant Gazette instrument where applicable.
+- The guide separates action proceedings, application proceedings, trial preparation, post-judgment enforcement/challenges and electronic process. It expressly identifies the 2026 proposed Rule 1/4 changes as proposals only, not operative law.
+- The existing situation finder has been expanded with direct routes for summonses, applications, notices of intention to defend, pleas, discovery, pre-trial conferences, trials, execution and rescission/variation. Results now identify the procedural category and reinforce source/document verification. Existing search query support and the shared Rule/Schedule index loading path are retained.
+- Priority Rule cards link to their explanatory sections. New navigation links expose the guide from both the main navigation and popup menu.
+- The guide is an explanatory layer, not an exhaustive consolidation. Rule 6, Rule 37 and Rule 49 amendments under GN R.6975 are described at the scope supported by the amendment register; users are directed to the complete Gazette text. Rule 49(13) reflects GN R.7532 effective 3 July 2026. The base consolidation remains dated 4 July 2025.
+- Maintenance: update the relevant static Rule explanation and its adjacent source/version note whenever a Gazette amendment changes the provision; distinguish publication from commencement; update the progress ledger and run the Pages checks. Keep proposals separate from operative Rules. Do not infer omitted subrules or calculate deadlines.
