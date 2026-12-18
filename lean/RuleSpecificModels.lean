@@ -2383,16 +2383,13 @@ structure Rule41AMediationElectionNotice2025 where
 
 def ValidRule41AMediationElectionNotice2025
     (n : Rule41AMediationElectionNotice2025) : Prop :=
-  (n.newActionOrApplication →
+  (n.newActionOrApplication ∧ ¬ n.courtDispensesWithNoticeRequirements →
     (n.plaintiffOrApplicantNoticeServedWithInitiatingProcess ∧
       n.plaintiffOrApplicantStatesAgreementOrOpposition)) ∧
-  (¬ n.urgentApplication →
+  (¬ n.courtDispensesWithNoticeRequirements →
     (n.defendantOrRespondentNoticeServedByPleaOrAnsweringAffidavit ∧
       n.defendantOrRespondentStatesAgreementOrOpposition)) ∧
-  (n.urgentApplication →
-    (n.courtDispensesWithNoticeRequirements ∨
-      (n.plaintiffOrApplicantNoticeServedWithInitiatingProcess ∧
-        n.defendantOrRespondentNoticeServedByPleaOrAnsweringAffidavit))) ∧
+  (n.courtDispensesWithNoticeRequirements → n.urgentApplication) ∧
   n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar
 
 
