@@ -15,8 +15,7 @@ In `lean/ProceduralFramework.lean`:
 - `southAfricanDeadlineSatisfiedBetween` checks whether the required number of days has elapsed by a proposed expiry date.
 - `resolveSouthAfricanDeadlineExpiry` searches for the earliest expiry date satisfying the specification, with explicit bounded search fuel and an explicit expiry adjustment.
 
-The day-count specification controls:
-- calendar days, court days, clear calendar days or clear court days;
+The day-count specification supports calendar days, court days, clear calendar days or clear court days. **Rule 1's default for periods expressed in days is court days**: days that are not public holidays, Saturdays or Sundays. Only an express contextual departure or a separately stated period such as hours should select another unit.
 - whether the trigger day is excluded;
 - whether the expiry day is included;
 - excluded weekdays; and
@@ -43,22 +42,28 @@ The adjustment is not silently applied to every rule. The caller must select it 
 
 The deadline specification carries both a trigger-relative flag (`startsAfterTrigger`) and explicit first/last boundary flags. The executable counter now treats either `startsAfterTrigger` or `firstDayExcluded` as requiring exclusion of the trigger date; the calendar-day fast path uses the same rule. This prevents a contradictory legacy boundary flag from accidentally counting the trigger date when the source specification says the period starts after the triggering event. Regression cases cover both direct counting and resolved expiry; the change passed the full seven-module build and unfinished-proof/axiom guard in [CI #339](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50363028284).
 
+## Rule 1 default: court days, not calendar days
+
+Rule 1 defines a court day as a day that is not a public holiday, Saturday or Sunday, and directs that only court days be included when computing any time expressed in days under the Rules or a court order. The definition remains in force in the 2026 e-Justice amendment; that amendment did not replace the court-day computation rule. The base text is indexed at [Rule 1 in the supplied consolidation](../Uniform-Rules-of-Court.md#L332).
+
+**Correction to an earlier draft:** the first date-level examples for Rules 30, 49, 50 and 53 incorrectly treated their unqualified references to “days” as calendar days. The model now uses court days for all four rule groups. This changes the example expiry dates; the prior calendar-day dates must not be relied upon. The revised model uses `TimeUnit.courtDays`, excludes weekends and national public holidays, and retains the trigger-day exclusion. The correction is being verified in CI.
+
 ## Rule-specific date models added
 
 The current rule models now exercise the date engine for the following explicit periods:
 
 | Rule | Trigger | Period | Modelled result |
 |---|---|---:|---|
-| 30(2) | Awareness of irregularity | 10 calendar days | Written-notice last date, with Rule 1 adjustment |
-| 30(2) | Delivery of written notice | 10 calendar days | Cure-period expiry, with Rule 1 adjustment |
-| 30(2) | Expiry of cure period | 15 calendar days | On-notice application window, with Rule 1 adjustment |
-| 49(3) | Order granting leave | 15 calendar days | Application deadline |
-| 49(3) | Later delivery of reasons | 15 calendar days | Alternative application deadline; extension requires a supplied court-ordered expiry |
-| 50(1) | Appeal noted | 40 calendar days | Appellant set-down deadline |
-| 50(1A) | Appeal noted | 60 calendar days | Respondent fallback deadline, with application permitted only after the appellant's adjusted 40-day deadline |
-| 53(1) | Receipt of notice of motion | 15 calendar days | Record/reasons dispatch deadline and applicant notification |
+| 30(2) | Awareness of irregularity | 10 court days | Written-notice last date, using Rule 1 court-day computation |
+| 30(2) | Delivery of written notice | 10 court days | Cure-period expiry, using Rule 1 court-day computation |
+| 30(2) | Expiry of cure period | 15 court days | On-notice application window, with Rule 1 adjustment |
+| 49(3) | Order granting leave | 15 court days | Application deadline |
+| 49(3) | Later delivery of reasons | 15 court days | Alternative application deadline; extension requires a supplied court-ordered expiry |
+| 50(1) | Appeal noted | 40 court days | Appellant set-down deadline |
+| 50(1A) | Appeal noted | 60 court days | Respondent fallback deadline, with application permitted only after the appellant's 40-court-day deadline |
+| 53(1) | Receipt of notice of motion | 15 court days | Record/reasons dispatch deadline and applicant notification |
 
-These date models supplement the numeric predicates; they do not replace them. The Rule 50 respondent window is represented as the period after the adjusted appellant deadline and up to the adjusted 60-day deadline. The existing Rule 50 model separately checks written application, simultaneous notice and representation-sensitive address particulars.
+These date models supplement the numeric predicates; they do not replace them. The Rule 50 respondent window is represented as the period after the appellant's 40-court-day deadline and up to the 60-court-day deadline. The existing Rule 50 model separately checks written application, simultaneous notice and representation-sensitive address particulars.
 
 ## Remaining work
 
