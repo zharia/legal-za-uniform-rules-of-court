@@ -173,6 +173,7 @@ structure SheriffAccount where
   serviceFeeCharged : Prop
   disbursementsCharged : Prop
   necessaryDisbursementsIncurred : Prop
+  multipleMethodsAvailable : Prop
   leastExpensiveMethodUsed : Prop
   reasonableObjectionToLeastExpensiveMethod : Prop
   alternativeMethodRequestedAtMandatorExpense : Prop
@@ -183,8 +184,10 @@ def ValidSheriffAccount (a : SheriffAccount) : Prop :=
   (a.inFormaPauperisService →
     (¬ a.serviceFeeCharged ∧
       (a.disbursementsCharged → a.necessaryDisbursementsIncurred))) ∧
-  (a.leastExpensiveMethodUsed ∨ a.reasonableObjectionToLeastExpensiveMethod ∨
-    a.alternativeMethodRequestedAtMandatorExpense) ∧
+  (a.multipleMethodsAvailable →
+    (a.leastExpensiveMethodUsed ∨
+      a.reasonableObjectionToLeastExpensiveMethod ∨
+      a.alternativeMethodRequestedAtMandatorExpense)) ∧
   (a.requestToTaxAccount → a.daysAfterAccountRendered ≤ 90)
 
 structure UrgentSheriffInstruction where
@@ -239,6 +242,8 @@ structure IntermediarySubsistenceClaim where
   subsistenceAllowanceClaimed : Prop
   travelDistanceKilometres : Nat
   travelTimeAllowanceHours : Nat
+  absenceHoursClaimed : Nat
+  fullAbsencePeriodClaimed : Prop
 
 def ValidIntermediarySubsistenceClaim (s : IntermediarySubsistenceClaim) : Prop :=
   (s.absentForTwentyFourHoursOrMore → s.publicServiceAllowanceApplied) ∧
@@ -246,7 +251,9 @@ def ValidIntermediarySubsistenceClaim (s : IntermediarySubsistenceClaim) : Prop 
     (s.reasonableActualExpensesClaimed ∧ s.corroboratingDocumentsProduced)) ∧
   (s.subsistenceAllowanceClaimed → ¬ s.fareIncludesMealsAndAccommodation) ∧
   s.travelTimeAllowanceHours ≥
-    24 * ((s.travelDistanceKilometres + 599) / 600)
+    24 * ((s.travelDistanceKilometres + 599) / 600) ∧
+  (s.subsistenceAllowanceClaimed →
+    (s.fullAbsencePeriodClaimed ∧ s.absenceHoursClaimed ≥ 24))
 
 /-! ## Rule 69 — legal-practitioner appearance tariff -/
 
