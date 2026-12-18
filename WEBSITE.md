@@ -11,6 +11,13 @@ The public GitHub Pages site is served from the repository root, preserving the 
 - `favicon.svg` — matching § site mark.
 - `.nojekyll` — static asset delivery without Jekyll rewriting.
 
+## Deployment
+
+- `.github/workflows/deploy-pages.yml` deploys the repository root to GitHub Pages on relevant changes to `main`, and supports manual dispatch.
+- The workflow uses the official Pages configure, artifact-upload and deployment actions with `pages: write` and `id-token: write` permissions.
+- First successful deployment: [run 1](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50337086366), commit `04b0d7bad9c127d241f17755a81fe26700585d38`.
+- Published URL reported by GitHub's deployment job: https://zharia.github.io/legal-za-uniform-rules-of-court/
+
 ## Content boundaries
 
 The site distinguishes the supplied 4 July 2025 base consolidation, later Gazette amendments and proposals under consultation. Proposals are explicitly labelled as not enacted law. The site directs users to underlying source material and records source-version and formalisation limitations. Do not turn catalogue presence or Lean compilation into a claim of legal completeness.
