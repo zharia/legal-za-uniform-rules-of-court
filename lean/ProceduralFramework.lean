@@ -56,15 +56,19 @@ def RuleId.number : RuleId → Nat
   | .r70 => 70 | .r71 => 71
 
 def RuleId.suffix : RuleId → String
-  | .r3a | .r4a | .r10a | .r16a | .r30a | .r34a | .r37a | .r37b
+  | .r3a | .r4a | .r10a | .r16a | .r30a | .r34a | .r37a
   | .r38a | .r41a | .r45a | .r46a | .r49a | .r57a | .r67a | .r68a => "A"
+  | .r37b => "B"
   | _ => ""
 
 def RuleId.reference (r : RuleId) : RuleReference :=
-  { number := r.number, subrule := none }
+  { number := r.number, subrule := none, suffix := r.suffix }
 
 theorem rule_catalogue_has_no_duplicate_identifiers :
     allRuleIds.Nodup := by decide
+
+theorem lettered_rule_reference_retains_suffix :
+    RuleId.reference .r37b ≠ RuleId.reference .r37a := by decide
 
 theorem rule_catalogue_contains_seventy_one_base_rules :
     (allRuleIds.filter (fun r => r.suffix == "")).length = 71 := by decide
