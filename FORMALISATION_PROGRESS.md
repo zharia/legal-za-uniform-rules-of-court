@@ -68,7 +68,7 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rule 10: plaintiff joinder predicates, including common substantial questions of law or fact.
 - [x] Rule 15: proceedings do not terminate solely because of death, marriage or another change of party status.
 - [x] Rule 8: modelled Form 3 summons/registrar issue, ten-day appearance minimum, annexures, set-down, Rule 17 cross-application, affidavit defence and reply, admissions, signature evidence, refusal/plea, security de restituendo, principal-case entry, ipso facto final judgment and security lapse.
-- [x] Rule 57: recorded the express repeal of subrules 12 and 16 by GNR 1603, effective 1 February 2022.
+- [x] Rule 57: modelled ex parte curator applications and medical evidence, curator ad litem appointment/report, Master referral, hearing, curator bonis extension, release notice/report and final-order pathways; recorded subrules 12 and 16 as repealed by GNR 1603 effective 1 February 2022.
 - [x] Rules 11–14: added selected consolidation, intervention, third-party notice and partnership/firm/association procedure models.
 - [x] Rules 16 and 16A: added selected attorney representation/withdrawal and amicus curiae notice/admission gates.
 - [x] Rules 17–18: selected combined-summons response timing and material-facts/numbered-paragraph pleading constraints.
