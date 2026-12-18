@@ -12,8 +12,16 @@ This project formalises source-derived procedural concepts from
   procedural artefacts/stages, source-backed transition representation,
   temporal vocabulary, source-version provenance and Schedule form identities.
 - [`RuleSpecificModels.lean`](RuleSpecificModels.lean) — selected operative
-  predicates and propositions from Rules 3A, 7, 10, 15, 17–18, 26–27, 30/30A,
-  35, 37, 41A, 46/46A and 48.
+  predicates and propositions from Rules 3A, 7–18, 26–27, 30/30A, 35, 37,
+  41A, 46/46A and 48.
+- [`CivilActionSequenceModels.lean`](CivilActionSequenceModels.lean) — selected
+  pleadings, default, amendment, closure and summary-judgment procedures in
+  Rules 19–29 and 31–32.
+- [`TrialAndRemedialModels.lean`](TrialAndRemedialModels.lean) — selected
+  trial, evidence, settlement, review, execution, appeal, interpleader and
+  costs provisions across Rules 33–53 and 58–67A.
+- [`CriminalAndTariffModels.lean`](CriminalAndTariffModels.lean) — selected
+  criminal process, curatorship and tariff provisions in Rules 54–57A and 68–70.
 
 The module coverage is intentionally conservative. A catalogue entry is not a
 formalisation of its operative subrules. See
@@ -30,7 +38,7 @@ lake update
 lake build
 ```
 
-The root Lake configuration explicitly sets the default target and all four
+The root Lake configuration explicitly sets the default target and all six
 Lean module roots. The CI build therefore compiles the formalisation modules;
 it does not merely resolve the package.
 
