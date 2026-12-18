@@ -233,7 +233,7 @@ Form 16B has a 39-field Lean schema and Markdown working transcription. Working 
 ### Current-law source audit (18 December 2026)
 
 - [x] Checked the Department of Justice / Rules Board Gazette index rather than assuming the supplied 2025 consolidation remained current.
-- [x] Formalised GN R.6230 Rule 41A mediation-election notices and urgent-court dispensation; verified Rule 68A intermediary rate, travel and subsistence controls against the Gazette.
+- [x] Reconciled GN R.6230 against the supplied 4 July 2025 base: its Rule 41A(2)(a), Rule 68A(1)(a) and Rule 70 amendments are present in the source text. Rule 41A notice and Rule 68A fee models exist; exhaustive Rule 70 subrule/tariff semantics remain open. The amendment register now records ingestion as closed rather than implying the instrument is absent.
 - [x] Identified GN R.6753 (GG 53572, 24 October 2025; effective 28 November 2025), replacing the Rule 68 sheriff tariff and Rule 70 attorney tariff.
 - [x] Identified GN R.6504 (GG 53149; effective 19 September 2025) Rule 1 class-action definition and Rule 70 taxation procedure amendments; added the class-action definition predicate and confirmed Rule 70 notice, jurisdiction, discretion, document-request and wasted-cost models.
 - [x] Identified GN R.6975 (GG 53897, 24 December 2025; effective 30 January 2026), amending Rules 1, 1A, 1B, 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62.
