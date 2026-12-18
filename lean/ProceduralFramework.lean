@@ -1375,6 +1375,73 @@ theorem non_day_deadline_units_are_not_approximated_as_days :
       { year := 2026, month := 4, day := 2 }
       { year := 2026, month := 4, day := 8 } = none := by decide
 
+
+
+/-! Additional boundary and failure-path regressions for the date resolver. -/
+
+def exampleClearCalendarDeadline : DeadlineSpecification :=
+  { exampleRule19Deadline with
+    requirement := { amount := 2, unit := .clearCalendarDays, startsAfterTrigger := true }
+    excludesPublicHolidays := false
+    firstDayExcluded := true
+    lastDayIncluded := false }
+
+def exampleClearCourtDeadline : DeadlineSpecification :=
+  { exampleRule19Deadline with
+    requirement := { amount := 2, unit := .clearCourtDays, startsAfterTrigger := true }
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := false }
+
+theorem clear_calendar_days_exclude_both_interval_boundaries :
+    countSouthAfricanDeadlineDays exampleClearCalendarDeadline
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 5 } = some 2 := by native_decide
+
+theorem clear_calendar_days_include_weekends_unless_rule_excludes_them :
+    countSouthAfricanDeadlineDays exampleClearCalendarDeadline
+      { year := 2026, month := 4, day := 3 }
+      { year := 2026, month := 4, day := 6 } = some 2 := by native_decide
+
+theorem clear_court_days_exclude_weekends_and_public_holidays :
+    countSouthAfricanDeadlineDays exampleClearCourtDeadline
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 8 } = some 1 := by native_decide
+
+theorem explicitly_excluded_weekday_is_not_counted :
+    countSouthAfricanDeadlineDays
+      { exampleRule19Deadline with
+        requirement := { amount := 1, unit := .calendarDays, startsAfterTrigger := true }
+        excludesPublicHolidays := false
+        excludedDays := [.friday] }
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 4 } = some 1 := by native_decide
+
+theorem declared_one_off_holiday_is_excluded_from_court_day_count :
+    countSouthAfricanDeadlineDays exampleRule19Deadline
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 8 }
+      [{ year := 2026, month := 4, day := 7 }] = some 1 := by native_decide
+
+theorem invalid_trigger_date_has_no_deadline_expiry :
+    resolveSouthAfricanDeadlineExpiry exampleRule19Deadline
+      { year := 2026, month := 2, day := 30 } 10 .none 5 = none := by native_decide
+
+theorem bounded_search_returns_none_when_period_cannot_fit :
+    resolveSouthAfricanDeadlineExpiry exampleRule19Deadline
+      { year := 2026, month := 4, day := 2 } 1 .none 5 = none := by native_decide
+
+theorem bounded_rule1_adjustment_returns_none_when_no_court_day_found :
+    resolveSouthAfricanDeadlineExpiry exampleChristmasCalendarDayDeadline
+      { year := 2026, month := 12, day := 25 } 3 .nextCourtDay 0 = none := by native_decide
+
+theorem invalid_gregorian_month_is_rejected :
+    gregorianOrdinal { year := 2026, month := 13, day := 1 } = none := by decide
+
+theorem february_29_is_valid_only_in_leap_year :
+    validGregorianDate { year := 2028, month := 2, day := 29 } = true ∧
+      validGregorianDate { year := 2027, month := 2, day := 29 } = false := by decide
+
 def exampleSouthAfricanEasterCalendar2026 :
     List DatedCourtCalendarDay :=
   (southAfricanDatedCalendar
