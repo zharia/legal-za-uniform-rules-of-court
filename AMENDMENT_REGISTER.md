@@ -109,7 +109,7 @@ GN R.7532, GG 54757, effective 3 July 2026, replaces Rule 49(13): security is no
 3. [ ] Complete exhaustive subrule/exception review of the Rule 70 taxation body; the tariff has a 28 November 2025 overlay, while D4 remains an express Gazette ellipsis.
 4. [ ] Complete exhaustive subrule-level detail and negative/exception coverage for the selected GN R.6975 Rule 1B and Rules 49A/50–53/62 models.
 5. [ ] Reconcile the remaining 34 First Schedule forms and all 10 Second Schedule instruments against their source PDFs; Form 16B has a 39-field schema and Markdown working transcription, not a visual facsimile.
-6. [x] GitHub Actions #261 passed the full seven-module Lake build and unfinished-proof/axiom guard for the latest Lean code (Rule 41A amendment model). Later changes are documentation-only.
+6. [x] GitHub Actions #262 passed the corrected Rule 41A urgent-dispensation predicate. Rule 49/Form 16B and Rule 54 models passed #255, #257 and #259–#260; the final Form 16B schedule-order and Rule 54 service-proof refinements are being checked in #265–#266.
 7. [ ] Obtain independent South African High Court procedural-law review.
 
 ## Source hierarchy and legal caution
