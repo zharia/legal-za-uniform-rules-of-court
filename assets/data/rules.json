@@ -495,12 +495,8 @@
       "title": "Criminal proceedings – High Court",
       "line": 5324,
       "coverage": "Partial model",
-      "amendments": [
-        {
-          "label": "GN R.7531 (effective 3 July 2026)",
-          "url": "https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf"
-        }
-      ]
+      "sourceUrl": "https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf",
+      "sourceLabel": "GN R.7531 — substituted Rule 54"
     },
     {
       "number": "55",
