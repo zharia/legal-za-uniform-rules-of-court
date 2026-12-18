@@ -100,29 +100,29 @@ The source contains Rules 1–71 and two Schedules. The Lean project now has a s
 
 - [ ] Rule 7: remaining power-of-attorney filing/signature/exemption requirements and appeal-specific authority.
 - [ ] Rules 8–9 provisional sentence and related procedure.
-- [ ] Rules 10–16A: complete joinder exceptions, consolidation, intervention, third-party pleading stages, partnership/association variants, party substitution, representation and amicus-curiae procedure (only selected Rule 10 predicates are formalised).
-- [ ] Rules 17–24: full summons fields, notice-to-defend rules, pleading signature and content variants, declarations, further particulars, pleas, exceptions and reconvention (only selected Rule 17/18 constraints are formalised).
-- [ ] Rules 25–29: subsequent pleadings, full bar/condonation pathways, amendments, close of pleadings and trial set-down (selected Rules 26–27 predicates only).
+- [ ] Rules 10–16A: complete remaining joinder exceptions, third-party pleading stages, partnership/association variants, party substitution, representation and amicus-curiae procedure. Selected models now exist for Rule 10A, Rules 11–14, 15, 16 and 16A; Rules 10 and 15 models are partial.
+- [ ] Rules 17–24: complete summons fields, notice-to-defend address and service variants, pleading signature/content variants, declarations, further particulars, pleas, exceptions and reconvention. Selected models now exist across Rules 17–24.
+- [ ] Rules 25–29: complete subsequent pleading alternatives, full bar/condonation pathways, amendment objections/leave, closure grounds and trial set-down variants. Each of these Rules now has at least a partial predicate.
 - [ ] Preserve each rule's exact preconditions, actor, procedural artefact, time unit, exception, court discretion and legal effect.
 
 ### C. Rules 30–47A — compliance, judgment, evidence, trial and execution
 
 - [ ] Rules 30–30A: full remedial powers, further steps, application outcomes and all non-compliance variants (selected notice and time gates only).
 - [ ] Rules 31–34A confession/default/summary judgment, special cases, settlement offers and interim payments.
-- [ ] Rules 35–38A: complete discovery/inspection exceptions, expert evidence, case management, evidence procurement and referee procedures (selected Rule 35/37 timing only).
-- [ ] Rules 39–41A: trial, indigent legal assistance, withdrawal/settlement/discontinuance/postponement/abandonment and full mediation procedure (selected Rule 41A notice/leave predicates only).
+- [ ] Rules 35–38A: complete discovery/inspection exceptions, expert evidence, judicial case management, subpoena/evidence procurement and referee procedures. Selected predicates now exist across Rules 35, 36, 37, 37A, 37B, 38 and 38A.
+- [ ] Rules 39–41A: complete trial sequence, indigent assistance remedies, withdrawal/settlement/discontinuance/postponement/abandonment and mediation suspension, completion and confidentiality. Selected models exist for Rules 39–41 and 41A.
 - [ ] Rules 42–44 variation/rescission, interim matrimonial relief, divorce and annulment.
-- [ ] Rules 45–47A: full movable/immovable execution, sale, distribution, residential safeguards, suspension and security for costs (selected Rule 46/46A gate only).
+- [ ] Rules 45–47A: complete execution writ, attachment, sale, distribution, immovable-property and residential safeguards, suspension and security procedures. Selected models exist for Rules 45, 45A, 46, 46A, 47 and 47A.
 
 ### D. Rules 48–71 — appeals, criminal procedure, administration and costs
 
-- [ ] Rules 48–53: taxation-review triggers, contents, thresholds and judicial powers; full civil/criminal appeal and review procedure (Rule 48 timetable only).
+- [ ] Rules 48–53: formalise taxation-review triggers and complete civil/criminal appeal and review procedures. Selected models exist for Rules 49, 49A, 50, 51, 52 and 53; Rule 48 remains catalogue-only.
 - [ ] Rules 54–56 criminal proceedings in the divisions and circuit court.
-- [ ] Rules 57–58 curatorship, persons under disability and interpleader.
+- [ ] Rules 57–57A curatorship and persons under disability. Rule 58 has a partial interpleader model.
 - [ ] Rules 59–61 translation and interpretation.
 - [ ] Rules 62–66 filing, court records, authentication, destruction, commissioners and duration of writs.
 - [ ] Rules 67–70 fees, costs, sheriff/intermediary fees and taxation.
-- [ ] Rule 71 repeal and its legal effect/version relationship.
+- [ ] Rule 71: complete repeal exceptions and legal effect/version relationship (the basic scheduled-preservation distinction is modelled).
 
 ### E. Schedules and cross-cutting formal infrastructure
 
