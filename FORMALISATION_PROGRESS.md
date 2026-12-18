@@ -233,16 +233,13 @@ lack complete field layouts/operative bodies in the supplied source conversion.
 
 ### B. Schedules and source traceability
 
-- [ ] Formalise the field-level contents, required annexures, signatures,
-  service/certification blocks and rule references of all 35 First Schedule
-  forms, once the complete forms are available.
-- [ ] Formalise the operative contents and use conditions of all 10 Second
-  Schedule instruments, once their complete text is available.
+- [ ] Transcribe and model the 15 First Schedule forms whose full text is in GN R.3397/2023; locate and transcribe the remaining 19 active First Schedule forms. Form 16B is separately modelled from GN R.7531/2026.
+- [ ] Transcribe and model the five Second Schedule forms in GN R.3397/2023 and locate primary sources for the remaining five instruments.
 - [x] Catalogue all Schedule form/instrument identifiers, titles and express
   repeal status; distinguish First Schedule Form 2(A) from Form 2A.
 - [ ] Extend source-location metadata from rule headings to every Lean
   predicate, structure field, theorem and source paragraph.
-- [ ] Parse and type the full amendment history as dated, source-linked records; current repeal/omission provenance covers the expressly annotated repeal/omission entries but does not yet reconstruct every amendment event or permit arbitrary historical-version queries.
+- [x] Parse and type the 123-instrument effective-date chronology from the supplied consolidation and post-consolidation Gazette overlays. [ ] Complete rule-by-rule subject mapping for every historical instrument and arbitrary historical-version queries.
 
 ### C. Temporal semantics and verification
 
@@ -257,9 +254,9 @@ lack complete field layouts/operative bodies in the supplied source conversion.
   complete hour/minute arithmetic and clear-day/court-day date generation. Keep
   each source rule's counting convention explicit rather than assuming one
   universal rule.
-- [x] Add a computable South African statutory public-holiday calendar: fixed holidays, Gregorian Easter/Good Friday/Family Day, the Monday-after-Sunday rule and explicit caller-supplied one-off proclaimed holidays. Verified 2026 and 2027 dates against the Public Holidays Act and the South African Government's annual calendar.
+- [x] Add a computable South African statutory public-holiday calendar: fixed holidays, Gregorian Easter/Good Friday/Family Day, Sunday observance, ten verified nationwide one-off proclamation dates (1999–2026), and caller-supplied future/limited declarations.
 - [x] Generate inclusive, date-ordered South African calendar data for deadline counting and Rule 2 term-boundary calculations.
-- [x] Encode the published national High Court/Labour Court/Land Court term and recess windows for 2026–2027 from the Judiciary's 2019 determination, with proofs at term/recess boundaries.
+- [x] Encode all 28 published national Superior Court term/recess windows and seven Easter recesses for 2021–2027 from the Judiciary's 2019 determination; prove date validity and term/recess boundaries, and flag the 22 January 2024 overlap.
 - [ ] Extend term/recess data beyond 2027 and incorporate division-specific practice directives, local recess-duty schedules and later one-off holiday proclamations as separately versioned inputs.
 - [ ] Add source-linked negative tests for omitted service, notice, filing,
   authority, time and supporting-document requirements.
@@ -307,9 +304,7 @@ The source formalisation is complete only when:
   discretionary court order are represented. Striking out is not automatic.
 - [x] Added machine-checked consequence theorems for the Rule 30 and 30A
   remedy gateways.
-- [ ] Remaining work in Sections 3A–3C remains open, including missing
-  authoritative tariff text, absent Schedule form bodies, jurisdiction-specific
-  calendar data and independent legal review.
+- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 24 Schedule form bodies not yet transcribed/sourced, local-division calendars and independent legal review.
 
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
