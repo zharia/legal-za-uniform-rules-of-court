@@ -282,11 +282,11 @@ def ValidMagistratesCivilAppeal (a : MagistratesCivilAppeal) : Prop :=
 
 theorem unprosecuted_appeal_lapses_after_sixty_days
     (a : MagistratesCivilAppeal)
-    (h : a.daysAfterNotingToProsecute > 60) :
+    (h : a.daysAfterNotingToProsecute > 60)
+    (hv : ValidMagistratesCivilAppeal a) :
     ¬ a.appealProsecuted := by
   intro hp
-  have hvalid := (ValidMagistratesCivilAppeal a).mp
-  exact (Nat.not_le_of_gt h) (hvalid hp).1
+  exact (Nat.not_le_of_gt h) (hv.1 hp)
 
 /-! ## Rule 53 — review record and notice -/
 
