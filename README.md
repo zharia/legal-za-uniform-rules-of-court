@@ -26,6 +26,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `AMENDMENT_REGISTER.md` | Gazette amendment register, commencement dates, tariff overlays and unresolved source gaps |
 | `docs/AMENDMENT_CHRONOLOGY.md` | 123-instrument chronology from 1965 through July 2026 |
 | `docs/PUBLIC_HOLIDAY_CALENDAR.md` | Public holiday proclamations and 2021–2027 court terms |
+| `docs/DEADLINE_CALENDAR_MODEL.md` | Gregorian date-based deadline counting and Rule 1 adjustment |
 | `forms/FORM_16B_CRIMINAL_SUBPOENA.md` | Accessible working transcription of 2026 Form 16B (not a facsimile) |
 | `SOURCE_COVERAGE.md` | Rule and Schedule source-location index |
 | `FORMALISATION_PROGRESS.md` | Authoritative completion ledger and known limitations |
