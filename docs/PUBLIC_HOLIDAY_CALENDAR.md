@@ -43,7 +43,7 @@ The model records 16 nationwide instruments made under section 2A of the Public 
 
 The 4 November 2026 local-government election day is therefore a public holiday even though it is not one of the 12 recurring Schedule 1 dates. The catalogue also includes the 2004, 2006, 2008, 2009 and 2011 election/special-holiday declarations that were absent from the earlier ten-date model.
 
-The model includes 17 date entries across 16 verified nationwide instruments from 1999–2026. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Sunday observance is also applied to these declared dates and to caller-supplied one-off dates. Later declarations and geographically limited declarations must be supplied explicitly until added to the versioned catalogue.
+The model includes 17 date entries across 16 verified nationwide instruments from 1999–2026. Lean now has explicit regression theorems proving that 4 November 2026 is present in the declared-holiday catalogue and is not a court day. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Sunday observance is also applied to these declared dates and to caller-supplied one-off dates. Later declarations and geographically limited declarations must be supplied explicitly until added to the versioned catalogue.
 ## Published Superior Court terms and recesses
 
 Directive 2/2019, GG 42605, publishes the following term/recess windows for Superior Courts from 2021 through 2027. The Lean model stores all 28 windows separately from public holidays.
