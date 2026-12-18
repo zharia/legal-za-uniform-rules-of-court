@@ -211,7 +211,7 @@ def form16BFields : List Form16BField :=
     .personalOrSubstitutedServiceDetails, .affixingAndPriorAttemptDetails,
     .agreedEmailOrCellphoneDeliveryProof, .audiovisualLinkTransmissionProof ]
 
-theorem form16B_field_catalogue_has_forty_entries :
+theorem form16B_field_catalogue_has_thirty_nine_entries :
     form16BFields.length = 39 := by decide
 
 theorem form16B_field_catalogue_has_no_duplicate_fields :
