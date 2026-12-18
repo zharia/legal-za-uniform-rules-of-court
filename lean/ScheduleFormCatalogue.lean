@@ -197,6 +197,45 @@ theorem current_first_schedule_records_match_effective_form_ids :
       firstScheduleFormsEffective2026 := by
   decide
 
+def activeFirstScheduleForms2026 : List ScheduleFormId :=
+  (firstScheduleRecordsEffective2026.filter
+    (fun record => record.status == .active)).map ScheduleEntryRecord.form
+
+def activeSecondScheduleForms2026 : List ScheduleFormId :=
+  (secondScheduleRecords.filter
+    (fun record => record.status == .active)).map ScheduleEntryRecord.form
+
+def activeCurrentScheduleForms2026 : List ScheduleFormId :=
+  activeFirstScheduleForms2026 ++ activeSecondScheduleForms2026
+
+def formIdOccursIn (needle : ScheduleFormId) (haystack : List ScheduleFormId) : Bool :=
+  haystack.any (fun candidate => decide (candidate = needle))
+
+def activeFormsStillNeedingPrimarySource : List ScheduleFormId :=
+  activeCurrentScheduleForms2026.filter (fun form =>
+    !formIdOccursIn form formsSubstitutedByGNR3397 &&
+      !(decide (form = form16BRecord.form)))
+
+theorem current_first_schedule_has_twenty_nine_active_forms :
+    activeFirstScheduleForms2026.length = 29 := by decide
+
+theorem current_second_schedule_has_nine_active_forms :
+    activeSecondScheduleForms2026.length = 9 := by decide
+
+theorem current_schedule_has_thirty_eight_active_forms :
+    activeCurrentScheduleForms2026.length = 38 := by decide
+
+theorem fourteen_active_forms_still_need_primary_source :
+    activeFormsStillNeedingPrimarySource.length = 14 := by decide
+
+theorem thirteen_first_schedule_forms_still_need_primary_source :
+    (activeFormsStillNeedingPrimarySource.filter
+      (fun form => form.schedule == .first)).length = 13 := by decide
+
+theorem one_second_schedule_form_still_needs_primary_source :
+    (activeFormsStillNeedingPrimarySource.filter
+      (fun form => form.schedule == .second)).length = 1 := by decide
+
 inductive Form16BField
   | division
   | caseNumber
@@ -295,7 +334,7 @@ def departmentPortalFormAudit : List DepartmentPortalFormRecord :=
   , DepartmentPortalFormRecord.mk
       { schedule := .first, identifier := "6" }
       "Assignment of bail bond" .repealed none
-      "Portal still links a PDF, but the Schedule catalogue records repeal by GN R.373 of 2001."
+      "Portal still links a PDF, but the Schedule catalogue records repeal by GN R.842 of 2019."
   , DepartmentPortalFormRecord.mk
       { schedule := .first, identifier := "7" }
       "Notice to third party" .supersededByGN3397 none
@@ -356,12 +395,12 @@ def departmentPortalFormAudit : List DepartmentPortalFormRecord :=
       "Use the substituted Second Schedule form in GN R.3397/2023."
   , DepartmentPortalFormRecord.mk
       { schedule := .second, identifier := "F" }
-      "Writ of commitment for contempt of court" .unresolvedOfficialCopy none
-      "Official portal PDF; last amendment printed on form is GN R.2410 of 1991; currentness requires reconciliation."
+      "Writ of commitment for contempt of court" .supersededByGN3397 none
+      "Use the substituted Second Schedule form in GN R.3397/2023."
   , DepartmentPortalFormRecord.mk
       { schedule := .second, identifier := "H" }
-      "Writ of attachment ad fundandam jurisdictionem" .unresolvedOfficialCopy none
-      "Official portal PDF; last amendment printed on form is GN R.2410 of 1991; currentness requires reconciliation." ]
+      "Writ of attachment ad fundandam jurisdictionem" .supersededByGN3397 none
+      "Use the substituted Second Schedule form in GN R.3397/2023." ]
 
 theorem department_portal_form_audit_has_nineteen_records :
     departmentPortalFormAudit.length = 19 := by decide
@@ -369,18 +408,18 @@ theorem department_portal_form_audit_has_nineteen_records :
 theorem department_portal_form_audit_has_no_duplicate_form_ids :
     (departmentPortalFormAudit.map DepartmentPortalFormRecord.form).Nodup := by decide
 
-theorem department_portal_audit_has_twelve_gazette_superseded_pdfs :
+theorem department_portal_audit_has_fourteen_gazette_superseded_pdfs :
     (departmentPortalFormAudit.filter
-      (fun record => record.currency == .supersededByGN3397)).length = 12 := by decide
+      (fun record => record.currency == .supersededByGN3397)).length = 14 := by decide
 
 theorem department_portal_audit_marks_form_six_repealed :
     (departmentPortalFormAudit.filter
       (fun record => record.form.identifier == "6")).all
         (fun record => record.currency == .repealed) = true := by decide
 
-theorem department_portal_audit_has_five_unresolved_active_pdfs :
+theorem department_portal_audit_has_three_unresolved_active_pdfs :
     (departmentPortalFormAudit.filter
-      (fun record => record.currency == .unresolvedOfficialCopy)).length = 5 := by decide
+      (fun record => record.currency == .unresolvedOfficialCopy)).length = 3 := by decide
 
 theorem department_portal_audit_identifies_later_form_twenty_one_version :
     (departmentPortalFormAudit.filter
