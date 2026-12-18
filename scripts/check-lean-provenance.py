@@ -13,11 +13,11 @@ modules = [
     "lean/LocalDivisionDirectiveModels.lean",
 ]
 declaration_pattern = re.compile(
-    r"^\\s*(?:(?:private|protected|noncomputable)\\s+)*(def|theorem|structure|inductive|abbrev)\\s+([A-Za-z0-9_]+)",
+    r"^\s*(?:(?:private|protected|noncomputable)\s+)*(def|theorem|structure|inductive|abbrev)\s+([A-Za-z0-9_]+)",
     re.MULTILINE,
 )
 inventory_pattern = re.compile(
-    r"^- (def|theorem|structure|inductive|abbrev) ([A-Za-z0-9_]+) \\(L([0-9]+)\\)$",
+    r"^- (def|theorem|structure|inductive|abbrev) ([A-Za-z0-9_]+) \(L([0-9]+)\)$",
     re.MULTILINE,
 )
 
@@ -25,14 +25,14 @@ expected = set()
 for module in modules:
     text = Path(module).read_text()
     for match in declaration_pattern.finditer(text):
-        line = text.count("\\n", 0, match.start()) + 1
+        line = text.count("\n", 0, match.start()) + 1
         expected.add(f"{module}|{match.group(1)}|{match.group(2)}|{line}")
 
 inventory = Path("docs/LEAN_MODEL_PROVENANCE.md").read_text()
 actual = set()
 for module in modules:
     section = re.search(
-        rf"### {re.escape(module)} — ([^\\n]+)(.*?)(?=\\n### |\\Z)",
+        rf"### {re.escape(module)} — ([^\n]+)(.*?)(?=\n### |\Z)",
         inventory,
         re.DOTALL,
     )
