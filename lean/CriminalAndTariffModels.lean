@@ -1151,7 +1151,7 @@ def ValidRule70BillDraftingTaxingDecision
     (d.partyAndPartyBill ∧
       d.disallowedWorkOrAttorneyClientWorkOrExcessiveFees ∧
       d.moreThanTwentyPercentOfItemsOrTotalAmountTaxedOff)) ∧
-  (d.itemsE1OrE2Claimed → d.minimumFeeCentsPerItem ≥ 32200)
+  (d.itemsE1OrE2Claimed → d.minimumFeeCentsPerItem ≥ 35000)
 
 structure Rule70WastedCosts where
   failureToAppearAtTaxation : Prop
@@ -1256,5 +1256,59 @@ def ValidRule70DiscretionaryFeeAssessment
       (a.timeNecessarilyTakenConsidered ∧ a.complexityConsidered ∧
         a.natureOfDisputeConsidered ∧ a.amountInDisputeConsidered ∧
         a.otherRelevantFactorsConsidered)
+
+
+/-! ## Rule 70 tariff overlay effective 28 November 2025
+
+GN R.6753, GG 53572 substitutes the Rule 70 attorney tariff. The original
+rule70TariffCatalogue above is retained as the supplied 4 July 2025 source
+snapshot; this overlay carries the later rates without rewriting history.
+Section D4 remains an express ellipsis in the Gazette.
+-/
+
+def updateRule70TariffEntry2025 (entry : Rule70TariffEntry) : Rule70TariffEntry :=
+  if entry.code == "A1" || entry.code == "A2" ||
+      entry.code == "A4" || entry.code == "A5" ||
+      entry.code == "A6" || entry.code == "A7" ||
+      entry.code == "A8" || entry.code == "A9" ||
+      entry.code == "A11" then
+    { entry with attorneyFeeCents := some 44000,
+      candidateAttorneyFeeCents := some 13700 }
+  else if entry.code == "A3" then
+    { entry with attorneyFeeCents := some 44000 }
+  else if entry.code == "B1" then
+    { entry with attorneyFeeCents := some 17700 }
+  else if entry.code == "B2" then
+    { entry with attorneyFeeCents := some 44000 }
+  else if entry.code == "B3" then
+    { entry with attorneyFeeCents := some 17700 }
+  else if entry.code == "C1" then
+    { entry with attorneyFeeCents := some 8900 }
+  else if entry.code == "C2" then
+    { entry with attorneyFeeCents := some 44000,
+      candidateAttorneyFeeCents := some 13700 }
+  else if entry.code == "D1" then
+    { entry with attorneyFeeCents := some 800 }
+  else if entry.code == "D2" then
+    { entry with attorneyFeeCents := some 44000,
+      candidateAttorneyFeeCents := some 13700 }
+  else if entry.code == "D3" then
+    { entry with attorneyFeeCents := some 14800,
+      candidateAttorneyFeeCents := some 4500 }
+  else if entry.code == "F1" then
+    { entry with attorneyFeeCents := some 87400 }
+  else if entry.code == "F2" then
+    { entry with attorneyFeeCents := some 21900 }
+  else
+    entry
+
+def rule70TariffCatalogueEffective2025 : List Rule70TariffEntry :=
+  rule70TariffCatalogue.map updateRule70TariffEntry2025
+
+theorem rule70_effective_2025_tariff_preserves_catalogue_size :
+    rule70TariffCatalogueEffective2025.length = 28 := by
+  simp [rule70TariffCatalogueEffective2025,
+    rule70_tariff_catalogue_has_twenty_eight_entries]
+
 
 end SouthAfricanUniformRules
