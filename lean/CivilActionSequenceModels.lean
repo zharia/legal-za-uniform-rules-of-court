@@ -34,7 +34,7 @@ theorem ordinary_notice_to_defend_minimum
     (n : NoticeToDefend)
     (hstate : n.stateOrOfficialCapacityDefendant = false)
     (h : ValidNoticeToDefend n) :
-    n.daysAfterService ≥ 10 := by
+    n.elapsedDaysAfterService ≥ n.excludedRecessDays + 10 := by
   simp [ValidNoticeToDefend, hstate] at h
   exact h.2.2
 
