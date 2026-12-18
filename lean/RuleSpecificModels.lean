@@ -2342,4 +2342,24 @@ def ValidRule54UnpaidContemptFineWarrant2026
       w.sheriffExecutesImmediatelyOnDelivery)
 
 
+
+/-! ## Rule 1 — class action definition inserted by GN R.6504
+GG 53149, 15 August 2025, effective 19 September 2025.
+-/
+
+structure ClassActionDefinition2025 where
+  actionInstitutedByRepresentative : Prop
+  classMembersIdentified : Prop
+  representativeMayBeClassMember : Prop
+  commonIssuesOfFactOrLawSubstantiallySimilar : Prop
+  classMembersBoundByOutcomeOfCommonIssues : Prop
+
+def ValidClassActionDefinition2025
+    (a : ClassActionDefinition2025) : Prop :=
+  a.actionInstitutedByRepresentative ∧
+    a.classMembersIdentified ∧
+    a.commonIssuesOfFactOrLawSubstantiallySimilar ∧
+    a.classMembersBoundByOutcomeOfCommonIssues
+
+
 end SouthAfricanUniformRules
