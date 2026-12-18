@@ -2049,6 +2049,7 @@ structure Rule50AppealSetDown2026 where
   appealDeemedDulyProsecutedUponApplication : Prop
   applicationMadeInWriting : Prop
   noticeToAllOtherPartiesGiven : Prop
+  noticeGivenSimultaneouslyWithApplication : Prop
   applicantLegallyRepresented : Prop
   applicantRepresentativePhysicalAndEmailAddressesProvided : Prop
   applicantResidentialAndPostalAddressesProvided : Prop
@@ -2061,12 +2062,14 @@ def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
         (s.daysFromNotingAppealToAppellantApplication ≤ 40 ∧
           s.noticeToAllOtherPartiesGiven)) ∧
       (s.respondentApplies →
-        (s.appellantFailedToApply ∧
+        (s.appellantFailedToApply ∧ ¬ s.appellantApplies ∧
           s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
           s.daysFromNotingAppealToRespondentApplication ≤ 60 ∧
           s.noticeToAllOtherPartiesGiven)) ∧
       ((s.appellantApplies ∨ s.respondentApplies) →
         (s.applicationMadeInWriting ∧
+          s.noticeToAllOtherPartiesGiven ∧
+          s.noticeGivenSimultaneouslyWithApplication ∧
           (s.applicantLegallyRepresented →
             s.applicantRepresentativePhysicalAndEmailAddressesProvided) ∧
           (¬ s.applicantLegallyRepresented →
