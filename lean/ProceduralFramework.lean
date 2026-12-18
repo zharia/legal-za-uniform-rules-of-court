@@ -785,8 +785,108 @@ def courtDateBetweenInclusive (date startDate finishDate : GregorianDate) : Bool
   | some d, some s, some f => decide (s ≤ d ∧ d ≤ f)
   | _, _, _ => false
 
-def highCourtTermWindows2026To2027 : List CourtTermWindow :=
-  [ { year := 2026, termNumber := 1
+def highCourtTermWindows2021To2027 : List CourtTermWindow :=
+  [   { year := 2021, termNumber := 1
+      termStart := { year := 2021, month := 1, day := 18 }
+      termEnd := { year := 2021, month := 3, day := 28 }
+      recessStart := { year := 2021, month := 3, day := 29 }
+      recessEnd := { year := 2021, month := 4, day := 11 } }
+  ,   { year := 2021, termNumber := 2
+      termStart := { year := 2021, month := 4, day := 12 }
+      termEnd := { year := 2021, month := 6, day := 20 }
+      recessStart := { year := 2021, month := 6, day := 21 }
+      recessEnd := { year := 2021, month := 7, day := 18 } }
+  ,   { year := 2021, termNumber := 3
+      termStart := { year := 2021, month := 7, day := 19 }
+      termEnd := { year := 2021, month := 9, day := 19 }
+      recessStart := { year := 2021, month := 9, day := 20 }
+      recessEnd := { year := 2021, month := 10, day := 3 } }
+  ,   { year := 2021, termNumber := 4
+      termStart := { year := 2021, month := 10, day := 4 }
+      termEnd := { year := 2021, month := 12, day := 5 }
+      recessStart := { year := 2021, month := 12, day := 6 }
+      recessEnd := { year := 2022, month := 1, day := 16 } }
+  ,   { year := 2022, termNumber := 1
+      termStart := { year := 2022, month := 1, day := 17 }
+      termEnd := { year := 2022, month := 3, day := 27 }
+      recessStart := { year := 2022, month := 3, day := 28 }
+      recessEnd := { year := 2022, month := 4, day := 10 } }
+  ,   { year := 2022, termNumber := 2
+      termStart := { year := 2022, month := 4, day := 11 }
+      termEnd := { year := 2022, month := 6, day := 19 }
+      recessStart := { year := 2022, month := 6, day := 20 }
+      recessEnd := { year := 2022, month := 7, day := 17 } }
+  ,   { year := 2022, termNumber := 3
+      termStart := { year := 2022, month := 7, day := 18 }
+      termEnd := { year := 2022, month := 9, day := 18 }
+      recessStart := { year := 2022, month := 9, day := 19 }
+      recessEnd := { year := 2022, month := 10, day := 2 } }
+  ,   { year := 2022, termNumber := 4
+      termStart := { year := 2022, month := 10, day := 3 }
+      termEnd := { year := 2022, month := 12, day := 4 }
+      recessStart := { year := 2022, month := 12, day := 5 }
+      recessEnd := { year := 2023, month := 1, day := 15 } }
+  ,   { year := 2023, termNumber := 1
+      termStart := { year := 2023, month := 1, day := 16 }
+      termEnd := { year := 2023, month := 3, day := 26 }
+      recessStart := { year := 2023, month := 3, day := 27 }
+      recessEnd := { year := 2023, month := 4, day := 9 } }
+  ,   { year := 2023, termNumber := 2
+      termStart := { year := 2023, month := 4, day := 10 }
+      termEnd := { year := 2023, month := 6, day := 18 }
+      recessStart := { year := 2023, month := 6, day := 19 }
+      recessEnd := { year := 2023, month := 7, day := 16 } }
+  ,   { year := 2023, termNumber := 3
+      termStart := { year := 2023, month := 7, day := 17 }
+      termEnd := { year := 2023, month := 9, day := 17 }
+      recessStart := { year := 2023, month := 9, day := 18 }
+      recessEnd := { year := 2023, month := 10, day := 1 } }
+  ,   { year := 2023, termNumber := 4
+      termStart := { year := 2023, month := 10, day := 2 }
+      termEnd := { year := 2023, month := 12, day := 3 }
+      recessStart := { year := 2023, month := 12, day := 4 }
+      recessEnd := { year := 2024, month := 1, day := 21 } }
+  ,   { year := 2024, termNumber := 1
+      termStart := { year := 2024, month := 1, day := 22 }
+      termEnd := { year := 2024, month := 3, day := 31 }
+      recessStart := { year := 2024, month := 4, day := 1 }
+      recessEnd := { year := 2024, month := 4, day := 14 } }
+  ,   { year := 2024, termNumber := 2
+      termStart := { year := 2024, month := 4, day := 15 }
+      termEnd := { year := 2024, month := 6, day := 23 }
+      recessStart := { year := 2024, month := 6, day := 24 }
+      recessEnd := { year := 2024, month := 7, day := 21 } }
+  ,   { year := 2024, termNumber := 3
+      termStart := { year := 2024, month := 7, day := 22 }
+      termEnd := { year := 2024, month := 9, day := 22 }
+      recessStart := { year := 2024, month := 9, day := 23 }
+      recessEnd := { year := 2024, month := 10, day := 6 } }
+  ,   { year := 2024, termNumber := 4
+      termStart := { year := 2024, month := 10, day := 7 }
+      termEnd := { year := 2024, month := 12, day := 8 }
+      recessStart := { year := 2024, month := 12, day := 9 }
+      recessEnd := { year := 2025, month := 1, day := 19 } }
+  ,   { year := 2025, termNumber := 1
+      termStart := { year := 2025, month := 1, day := 20 }
+      termEnd := { year := 2025, month := 3, day := 30 }
+      recessStart := { year := 2025, month := 3, day := 31 }
+      recessEnd := { year := 2025, month := 4, day := 13 } }
+  ,   { year := 2025, termNumber := 2
+      termStart := { year := 2025, month := 4, day := 14 }
+      termEnd := { year := 2025, month := 6, day := 22 }
+      recessStart := { year := 2025, month := 6, day := 23 }
+      recessEnd := { year := 2025, month := 7, day := 20 } }
+  ,   { year := 2025, termNumber := 3
+      termStart := { year := 2025, month := 7, day := 21 }
+      termEnd := { year := 2025, month := 9, day := 21 }
+      recessStart := { year := 2025, month := 9, day := 22 }
+      recessEnd := { year := 2025, month := 10, day := 5 } }
+  ,   { year := 2025, termNumber := 4
+      termStart := { year := 2025, month := 10, day := 6 }
+      termEnd := { year := 2025, month := 12, day := 7 }
+      recessStart := { year := 2025, month := 12, day := 8 }
+      recessEnd := { year := 2026, month := 1, day := 18 } }
+  , { year := 2026, termNumber := 1
       termStart := { year := 2026, month := 1, day := 19 }
       termEnd := { year := 2026, month := 3, day := 29 }
       recessStart := { year := 2026, month := 3, day := 30 }
@@ -827,9 +927,23 @@ def highCourtTermWindows2026To2027 : List CourtTermWindow :=
       recessStart := { year := 2027, month := 12, day := 6 }
       recessEnd := { year := 2028, month := 1, day := 16 } } ]
 
-def highCourtTermStatus2026To2027 (date : GregorianDate) :
+def validCourtTermWindow (window : CourtTermWindow) : Bool :=
+  validGregorianDate window.termStart &&
+    validGregorianDate window.termEnd &&
+    validGregorianDate window.recessStart &&
+    validGregorianDate window.recessEnd &&
+    courtDateBetweenInclusive window.termEnd window.termStart window.termEnd &&
+    courtDateBetweenInclusive window.recessEnd window.recessStart window.recessEnd
+
+theorem high_court_term_windows_2021_to_2027_has_28_entries :
+    highCourtTermWindows2021To2027.length = 28 := by decide
+
+theorem high_court_term_windows_2021_to_2027_dates_are_valid :
+    highCourtTermWindows2021To2027.all validCourtTermWindow = true := by decide
+
+def highCourtTermStatus2021To2027 (date : GregorianDate) :
     Option CourtTermStatus :=
-  match highCourtTermWindows2026To2027.find? (fun window =>
+  match highCourtTermWindows2021To2027.find? (fun window =>
       courtDateBetweenInclusive date window.termStart window.termEnd ||
         courtDateBetweenInclusive date window.recessStart window.recessEnd) with
   | none => none
@@ -839,28 +953,48 @@ def highCourtTermStatus2026To2027 (date : GregorianDate) :
       else
         some (.recessAfterTerm window.year window.termNumber)
 
+theorem high_court_2021_january_18_starts_first_term :
+    highCourtTermStatus2021To2027
+      { year := 2021, month := 1, day := 18 } =
+      some (.sittingTerm 2021 1) := by decide
+
+theorem high_court_2023_december_4_starts_fourth_recess :
+    highCourtTermStatus2021To2027
+      { year := 2023, month := 12, day := 4 } =
+      some (.recessAfterTerm 2023 4) := by decide
+
+theorem high_court_2024_april_1_starts_first_recess :
+    highCourtTermStatus2021To2027
+      { year := 2024, month := 4, day := 1 } =
+      some (.recessAfterTerm 2024 1) := by decide
+
+theorem high_court_2025_december_10_is_fourth_recess :
+    highCourtTermStatus2021To2027
+      { year := 2025, month := 12, day := 10 } =
+      some (.recessAfterTerm 2025 4) := by decide
+
 theorem high_court_2026_april_5_is_first_recess :
-    highCourtTermStatus2026To2027
+    highCourtTermStatus2021To2027
       { year := 2026, month := 4, day := 5 } =
       some (.recessAfterTerm 2026 1) := by decide
 
 theorem high_court_2026_april_13_starts_second_term :
-    highCourtTermStatus2026To2027
+    highCourtTermStatus2021To2027
       { year := 2026, month := 4, day := 13 } =
       some (.sittingTerm 2026 2) := by decide
 
 theorem high_court_2027_march_29_starts_first_recess :
-    highCourtTermStatus2026To2027
+    highCourtTermStatus2021To2027
       { year := 2027, month := 3, day := 29 } =
       some (.recessAfterTerm 2027 1) := by decide
 
 theorem high_court_2027_april_12_starts_second_term :
-    highCourtTermStatus2026To2027
+    highCourtTermStatus2021To2027
       { year := 2027, month := 4, day := 12 } =
       some (.sittingTerm 2027 2) := by decide
 
 theorem high_court_2028_january_18_is_outside_published_window :
-    highCourtTermStatus2026To2027
+    highCourtTermStatus2021To2027
       { year := 2028, month := 1, day := 18 } = none := by decide
 
 theorem gregorian_easter_sunday_2027_is_28_march :
