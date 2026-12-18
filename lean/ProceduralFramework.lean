@@ -80,7 +80,7 @@ inductive FormalisationStatus
 
 def ruleStatus : RuleId → FormalisationStatus
   | .r1 => .foundational
-  | .r2 | .r3 | .r4 | .r4a | .r5 | .r6 => .partial
+  | .r2 | .r3 | .r3a | .r4 | .r4a | .r5 | .r6 | .r7 | .r10 | .r17 | .r18 | .r26 | .r27 | .r30 | .r30a | .r35 | .r37 | .r41a | .r46 | .r46a | .r48 => .partial
   | .r9 => .sourceTextIncomplete
   | _ => .catalogueOnly
 
