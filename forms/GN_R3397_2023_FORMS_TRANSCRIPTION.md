@@ -857,4 +857,4 @@ Division
 3. Form 21 contains blanks and wording that appear incomplete in the Gazette itself (including the guarantee delivery period and sheriff commission calculation). Those blanks are not completed by inference.
 4. Form 16 in this Gazette is the civil subpoena form. It is distinct from Form 16B, inserted by GN R.7531/2026.
 5. The Gazette's Form I says “whose signature appear”; this transcription preserves that source wording rather than silently correcting it.
-6. These forms are the 2023 substituted text only. Later Gazette amendments and current form status must be checked against the amendment register and source audit before operational use.
+6. These forms are the 2023 substituted text only. Form 21 was subsequently substituted by GN R.5560/2024, effective 27 December 2024; its current working text is in FORM_21_CURRENT_2024.md. The 2023 Form 21 transcription is retained solely as historical source text. Later Gazette amendments and current form status must be checked against the amendment register and source audit before operational use.
