@@ -36,6 +36,8 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Remaining work and acceptance criteria
 
+- [x] Ingested the North West Division's Judiciary-hosted Practice Directives Amendment 1 of 2026, effective 13 April 2026, into `docs/LOCAL_DIRECTIVE_NORTH_WEST_2026.md`, with rule crosswalk, operative deadline catalogue, source-page references and a documented source-file provenance discrepancy. Added selected Lean models for PD 14 urgency, PD 15 trial-date allocation, PD 16A mandatory mediation, PD 18 judicial case management and PD 23 e-justice filing. This does not complete the other eight Divisions or all North West sub-directives.
+
 - [x] Added `docs/RULE_SUBRULE_INVENTORY.md`, a structural inventory for all 91 Rule identifiers with source ranges and extracted numbered-paragraph markers. `scripts/check-legal-coverage.py` checks that its identifier set matches `SOURCE_COVERAGE.md`. This does not close the substantive Rule semantic-coverage criterion.
 
 1. **Form 25 primary source:** **closed**. The official GN R.518/2009 Gazette scan was retrieved; Form 25 on pp. 64–65 was image-compared and two section-reference errors were corrected. See `forms/FORM_SOURCE_AUDIT.md` and `forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md`.
