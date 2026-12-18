@@ -1669,6 +1669,39 @@ theorem rule49_registrar_fixes_ordered_security_amount
   intro h
   exact h.2.2
 
+/-- Rule 49(13) does not retain the former automatic-security condition
+    tied to lodging the appeal record. The separate Rule 49(7) record/set-down
+    requirements remain modelled in `HighCourtAppealSetDown`. -/
+structure Rule49RecordSecurityInteraction where
+  recordLodged : Prop
+  securityApplicationMade : Prop
+  securityOrdered : Prop
+  registrarFixesAmount : Prop
+
+def ValidRule49RecordSecurityInteraction
+    (r : Rule49RecordSecurityInteraction) : Prop :=
+  r.securityOrdered →
+    (r.securityApplicationMade ∧ r.registrarFixesAmount)
+
+/-- Negative regression: a record-lodging state without a security application
+    or order remains admissible under the amended Rule 49(13). -/
+theorem rule49_record_lodging_does_not_trigger_automatic_security :
+    ∃ r : Rule49RecordSecurityInteraction,
+      ValidRule49RecordSecurityInteraction r ∧
+      r.recordLodged ∧
+      ¬ r.securityApplicationMade ∧
+      ¬ r.securityOrdered := by
+  refine ⟨
+    { recordLodged := True
+      securityApplicationMade := False
+      securityOrdered := False
+      registrarFixesAmount := False },
+    ?_, trivial, ?_, ?_⟩
+  · intro ordered
+    exact False.elim ordered
+  · exact fun h => h
+  · exact fun h => h
+
 /-! ## Rule 51 — criminal appeals from magistrates' courts -/
 
 structure MagistratesCriminalAppealNotice where
