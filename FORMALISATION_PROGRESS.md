@@ -102,7 +102,7 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rules 54–56: indictment writs/copies, subpoena service and original-on-request, contempt-fine warrants, criminal trial-place applications, Circuit Court process/returns/fine schedules/post-record execution/multi-district clerk duties, police-officer service and the five Rule 39 subrules applied mutatis mutandis.
 - [x] Rule 57: expanded ex parte curator application, medical evidence, curator ad litem report, Master referral, hearing, curator bonis extension, release notice/report and final-order pathways; subrules 12 and 16 are recorded as repealed.
 - [x] Rule 57A: modelled POCA application types, Rule 6/First Schedule form requirements, combined property-order applications, particulars/draft order, interlocutory applications, curator powers and court outcomes.
-- [x] Rule 68: 50 source-visible fixed sheriff tariff entries, separate percentage commissions, travel origin/apportionment, postage, insurance, bank charges, possession, inventory, urgent and criminal-attendance constraints. The source gaps and malformed item 9 amount are explicit; no values are invented.
+- [x] Rule 68: 51 source-visible fixed sheriff tariff entries, including the updated November 2025 rates and Rule 68 item 9 at R9.00 per A4 page, separate percentage commissions, travel origin/apportionment, postage, insurance, bank charges, possession, inventory, urgent and criminal-attendance constraints. The remaining source gaps are item 5(d)(xi) and item 10, both printed as ellipses in GN R.6753; no values are invented.
 - [x] Rule 69: practitioner appearance scales and reservation-fee percentages.
 - [x] Rule 70: 28 source-visible attorney tariff entries, percentage tiers, historical tariff periods, taxation jurisdiction, bills/certificates, wasted costs, misbehaviour, page-count and taxation-period rules. Section D4 remains omitted in the supplied text.
 - [x] Schedule catalogue: all 35 First Schedule and 10 Second Schedule titles, express repeal status and eight dated repeal records; Form 2(A) is distinguished from Form 2A. A Lean theorem proves the repeal records match the eight forms marked repealed in the catalogue.
@@ -174,8 +174,7 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Rules 58–67A: complete interpleader claimant responses and hearing
   outcomes, translation/interpretation, records, authentication, destruction,
   commissioner enrolment, writ duration, court fees and costs-scale rules.
-- [ ] Rules 68–70: resolve Rule 68(5)(d)(xi) and item 10 ellipses, item 9's
-  malformed amount, and Rule 70 Section D4 from an authoritative legible tariff;
+- [ ] Rules 68–70: resolve Rule 68(5)(d)(xi) and item 10 ellipses, and Rule 70 Section D4 from an authoritative legible tariff;
   independently verify all encoded amounts, disbursements, caps and historical
   amendment dates against the Gazette. Complete any omitted item-level
   exceptions and practitioner tariff updates.
@@ -209,6 +208,19 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Rebuild a current consolidated source layer and amendment chronology; the 4 July 2025 source snapshot remains unchanged and is not a current-law consolidation.
 - [ ] Implement all remaining GN R.6975 changes, including the detailed Rule 1B exceptions, Rules 4A, 6, 37, 37A, 49A, 50–53 and 62.
 - [ ] Run Lean CI on the exact latest code commit. No green CI result has yet been confirmed for the new post-18-December changes.
+
+### Current amendment ingestion progress (18 December 2026)
+
+- [x] Added source-linked e-Justice foundations for Rules 1A/1B: court-operation applicability, the pre-existing-case conventional-method exception, and registered-user service channels subject to sheriff/court-order exceptions.
+- [x] Added the GN R.6975 Rule 49 leave-to-appeal timing alternatives (15 days from order, later reasons, or good-cause extension).
+- [x] Added an explicit Rule 30(2) predicate for the knowing-further-step bar and the three distinct notice/cure/application windows.
+- [x] Updated all 50 previously catalogued Rule 68 fixed-entry amounts to the rates in GN R.6753, and added item 9 at R9.00/page. The catalogue now has 51 entries.
+- [x] Removed Rule 68 item 9 from the source-gap list; only item 5(d)(xi) and item 10 remain as actual Gazette ellipses.
+- [ ] GN R.6753 replaced the entire Rule 70 tariff; reconcile all existing attorney-fee amounts and add any new/missing items from the full instrument.
+- [ ] Full Rule 1B upload, system-failure, rejected-document and service-desk exception paths remain to be formalised.
+- [ ] Rule 49A, 50–53 and 62 changes under GN R.6975 remain to be fully modelled.
+- [ ] Rule 54 and Form 16B (GG 54757 RG 7531) and Rule 49(13) security-for-costs amendment (RG 7532) remain pending complete primary-instrument ingestion.
+- [ ] The newest code changes have not been confirmed by a successful CI run. Container-side cloning was unavailable because outbound DNS/network access failed; GitHub Actions has not returned a run for these exact commits.
 
 ### B. Schedules and source traceability
 
@@ -269,7 +281,7 @@ The source formalisation is complete only when:
 - the complete project builds in CI; and
 - an independent legal/source review has checked the encoding against the supplied text.
 
-**Current coverage assessment:** the catalogue contains 89 identifiers (71 base rules and 18 lettered rules). Of these, 87 have partial Lean models, Rule 1 has foundational coverage, Rule 9 is marked repealed effective 1 January 2013, and no rule identifiers remain catalogue-only. The source-coverage table and Lean status function are reconciled and checked by a count theorem. The seven-module build passed GitHub Actions run [#50325760133](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50325760133) on code commit `e79a052018895debdc12e4a940f1f18a95a2de89`. CI's unfinished-proof/axiom guard and the full Lake build both passed; all seven modules compiled, including the expanded Rule 30 and Rule 30A remedy models. The latest run includes expanded Rules 41–47/41A models, 15 repeal records, three omission records, Rule 37A reinstatement provenance and eight dated Schedule-form repeal records. The 89-rule catalogue has 87 partial models, Rule 1 foundational coverage and Rule 9 expressly repealed; none remain catalogue-only. The Schedule catalogue covers 35 First Schedule and 10 Second Schedule titles. The Rule 68 model contains 50 fixed tariff entries and percentage formulas; Rule 70 contains 28 source-visible tariff entries. Full formalisation is not complete: many subrules and exceptions remain unmodelled; four tariff source gaps remain explicit; Schedule form fields are absent from the supplied text conversion; jurisdiction-specific holiday/recess calendars and amendment-effective-date integration remain incomplete; and independent legal review has not occurred. The outstanding work above is substantive, not merely polish.
+**Current coverage assessment:** the catalogue contains 89 identifiers (71 base rules and 18 lettered rules). Of these, 87 have partial Lean models, Rule 1 has foundational coverage, Rule 9 is marked repealed effective 1 January 2013, and no rule identifiers remain catalogue-only. The source-coverage table and Lean status function are reconciled and checked by a count theorem. The seven-module build passed GitHub Actions run [#50325760133](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50325760133) on code commit `e79a052018895debdc12e4a940f1f18a95a2de89`. CI's unfinished-proof/axiom guard and the full Lake build both passed; all seven modules compiled, including the expanded Rule 30 and Rule 30A remedy models. The latest run includes expanded Rules 41–47/41A models, 15 repeal records, three omission records, Rule 37A reinstatement provenance and eight dated Schedule-form repeal records. The 89-rule catalogue has 87 partial models, Rule 1 foundational coverage and Rule 9 expressly repealed; none remain catalogue-only. The Schedule catalogue covers 35 First Schedule and 10 Second Schedule titles. The Rule 68 model now contains 51 fixed entries, with item 9 updated to R9.00/page and the two genuine ellipsis gaps retained; its percentage formulas remain. Rule 70 contains 28 source-visible tariff entries and requires full 2025 tariff reconciliation. Full formalisation is not complete: many subrules and exceptions remain unmodelled; three tariff source gaps remain explicit (two Rule 68 ellipses and the missing Rule 70 Section D4); Schedule form fields are absent from the supplied text conversion; jurisdiction-specific holiday/recess calendars and amendment-effective-date integration remain incomplete; and independent legal review has not occurred. The outstanding work above is substantive, not merely polish.
 
 
 ## 6. Latest completion work — Rules 30 and 30A
