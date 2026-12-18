@@ -414,4 +414,4 @@ The source formalisation is complete only when:
 - [x] Rule 35(2) and (3): 20-court-day discovery and 10-court-day further-document response periods.
 - [x] Rule 43(3) and (4): 10-court-day respondent reply and 10-court-day hearing-notice lead time.
 - [x] Rule 58(3)(b) and (c): 15-court-day minimum claim particulars period and second 15-court-day minimum before the interpleader application.
-- [ ] Verify the new examples and the Rule 26 seasonal interval in CI.
+- [x] Verified all new examples and the Rule 26 seasonal interval in [CI #363](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50366746237).
