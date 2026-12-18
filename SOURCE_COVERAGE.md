@@ -20,7 +20,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 8 | Provisional sentence | 1061 | Partial model |
 | 9 | … | 1128 | Source heading incomplete |
 | 10 | Joinder of parties and causes of action | 1135 | Partial model |
-| 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Catalogue only |
+| 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
 | 11 | Consolidation of actions | 1209 | Partial model |
 | 12 | Intervention of persons as plaintiffs or defendants | 1225 | Partial model |
 | 13 | Third party procedure | 1233 | Partial model |
@@ -62,7 +62,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 42 | Variation and rescission of orders | 3835 | Partial model |
 | 43 | Interim relief in matrimonial matters | 3856 | Partial model |
 | 44 | Divorce actions and annulment of marriages | 3915 | Partial model |
-| 45 | Execution – General and movables | 3928 | Catalogue only |
+| 45 | Execution – General and movables | 3928 | Partial model |
 | 45A | Suspension of orders by the court | 4178 | Partial model |
 | 46 | Execution – Immovable property | 4187 | Partial model |
 | 46A | Execution against residential immovable property | 4491 | Partial model |
@@ -70,7 +70,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
 | 48 | Review of taxation | 4723 | Partial model |
 | 49 | Civil appeals from the High Court | 4796 | Partial model |
-| 49A | Criminal appeals to the full court | 4986 | Catalogue only |
+| 49A | Criminal appeals to the full court | 4986 | Partial model |
 | 50 | Civil appeals from magistrates’ courts | 5042 | Partial model |
 | 51 | Criminal appeals from magistrates’ courts | 5166 | Partial model |
 | 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Partial model |
