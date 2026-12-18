@@ -1668,4 +1668,82 @@ theorem rule30_challenge_requires_all_three_time_windows
   exact ⟨hNotice, hCure, hApplication⟩
 
 
+
+/-! ## Rule 1B — upload, hyperlink, outage and rejection controls
+Source: GN R.6975, GG 53897, Rule 1B(4), (5), (12)–(14), effective
+30 January 2026. The propositions preserve the stated fallback and timing
+conditions; they do not infer local operational readiness.
+-/
+
+structure EJusticeDocumentUpload2026 where
+  uploadedAsPDF : Prop
+  compliantWithDocumentFormattingRules : Prop
+  notLockedOrPasswordProtected : Prop
+  withinMaximumPermittedFileSize : Prop
+  sufficientQualityAndLegibility : Prop
+  originalSourceRetainedUntilFinalisation : Prop
+
+def ValidEJusticeDocumentUpload2026
+    (u : EJusticeDocumentUpload2026) : Prop :=
+  u.uploadedAsPDF ∧ u.compliantWithDocumentFormattingRules ∧
+    u.notLockedOrPasswordProtected ∧ u.withinMaximumPermittedFileSize ∧
+    u.sufficientQualityAndLegibility ∧
+    u.originalSourceRetainedUntilFinalisation
+
+structure EJusticeHyperlinkUse where
+  hyperlinkIncluded : Prop
+  sourceTextReferenceIncluded : Prop
+  linkTargetsSameDocumentOrCourtFile : Prop
+  linkToAuthorityReplacesStandardCitation : Prop
+  hyperlinkInPleadingTargetsFiledDocument : Prop
+
+def ValidEJusticeHyperlinkUse (h : EJusticeHyperlinkUse) : Prop :=
+  h.hyperlinkIncluded →
+    (h.sourceTextReferenceIncluded ∧ h.linkTargetsSameDocumentOrCourtFile ∧
+      ¬ h.linkToAuthorityReplacesStandardCitation ∧
+      h.hyperlinkInPleadingTargetsFiledDocument)
+
+structure EJusticeTechnicalFailure where
+  technicalProblemPreventsUploadOrDelivery : Prop
+  conventionalDeliveryUsed : Prop
+  registrarUploadsAfterFiling : Prop
+  prescribedTimeLimitMissed : Prop
+  rule27ReliefPathApplies : Prop
+
+def ValidEJusticeTechnicalFailure (f : EJusticeTechnicalFailure) : Prop :=
+  f.technicalProblemPreventsUploadOrDelivery →
+    (f.conventionalDeliveryUsed ∧ f.registrarUploadsAfterFiling ∧
+      (f.prescribedTimeLimitMissed → f.rule27ReliefPathApplies))
+
+structure EJusticeFilingReceipt where
+  deliveryOrFilingOccurred : Prop
+  systemGeneratedNotification : Prop
+  deemedDeliveryOrFiling : Prop
+
+def ValidEJusticeFilingReceipt (r : EJusticeFilingReceipt) : Prop :=
+  r.deemedDeliveryOrFiling →
+    (r.deliveryOrFilingOccurred ∧ r.systemGeneratedNotification)
+
+structure EJusticeRejectedDocument where
+  registrarRejectsNonCompliantDocument : Prop
+  rejectionNoticeWithin48Hours : Prop
+  noticeRecordsReasonForRejection : Prop
+  correctedDocumentResubmittedWithinOneDay : Prop
+  prescribedTimeLimitsUnaffected : Prop
+
+def ValidEJusticeRejectedDocument (r : EJusticeRejectedDocument) : Prop :=
+  r.registrarRejectsNonCompliantDocument →
+    (r.rejectionNoticeWithin48Hours ∧ r.noticeRecordsReasonForRejection ∧
+      r.correctedDocumentResubmittedWithinOneDay ∧
+      r.prescribedTimeLimitsUnaffected)
+
+theorem ejustice_rejection_does_not_extend_underlying_rule_deadline
+    (r : EJusticeRejectedDocument)
+    (h : ValidEJusticeRejectedDocument r)
+    (hrejected : r.registrarRejectsNonCompliantDocument) :
+    r.prescribedTimeLimitsUnaffected := by
+  rcases h hrejected with ⟨_, _, _, htime⟩
+  exact htime
+
+
 end SouthAfricanUniformRules
