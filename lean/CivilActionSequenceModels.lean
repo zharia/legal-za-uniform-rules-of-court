@@ -13,8 +13,8 @@ namespace SouthAfricanUniformRules
 /-! ## Rule 19 — notice of intention to defend -/
 
 structure NoticeToDefend where
-  daysAfterService : Nat
-  daysBetween16DecemberAnd15January : Nat
+  elapsedDaysAfterService : Nat
+  excludedRecessDays : Nat
   stateOrOfficialCapacityDefendant : Bool
   courtAuthorisedShorterPeriod : Bool
   delivered : Prop
@@ -26,10 +26,9 @@ structure NoticeToDefend where
 def ValidNoticeToDefend (n : NoticeToDefend) : Prop :=
   n.delivered ∧ n.beforeDefaultJudgment ∧
     (if n.stateOrOfficialCapacityDefendant then
-      n.daysAfterService + n.daysBetween16DecemberAnd15January ≥ 20 ∨
-        n.courtAuthorisedShorterPeriod
+      n.elapsedDaysAfterService ≥ 20 ∨ n.courtAuthorisedShorterPeriod
      else
-      n.daysAfterService ≥ 10)
+      n.elapsedDaysAfterService ≥ n.excludedRecessDays + 10)
 
 theorem ordinary_notice_to_defend_minimum
     (n : NoticeToDefend)
@@ -43,8 +42,7 @@ theorem state_notice_to_defend_has_extended_period_or_authorisation
     (n : NoticeToDefend)
     (hstate : n.stateOrOfficialCapacityDefendant = true)
     (h : ValidNoticeToDefend n) :
-    n.daysAfterService + n.daysBetween16DecemberAnd15January ≥ 20 ∨
-      n.courtAuthorisedShorterPeriod := by
+    n.elapsedDaysAfterService ≥ 20 ∨ n.courtAuthorisedShorterPeriod := by
   simpa [ValidNoticeToDefend, hstate] using h.2.2
 
 /-- Rule 19(4): giving notice does not itself waive jurisdictional or
