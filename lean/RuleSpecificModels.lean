@@ -2048,7 +2048,7 @@ def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
           s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar)) ∧
       (s.respondentApplies →
         (s.appellantFailedToApply ∧
-          s.daysFromNotingAppealToRespondentApplication ≥ 1 ∧
+          s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
           s.daysFromNotingAppealToRespondentApplication ≤ 60 ∧
           s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar)))
 
@@ -2065,7 +2065,7 @@ theorem rule50_respondent_setdown_application_before_60_day_expiry
     (h : ValidRule50AppealSetDown2026 s)
     (hNoted : s.appealNoted)
     (hApplied : s.respondentApplies) :
-    s.daysFromNotingAppealToRespondentApplication ≥ 1 ∧
+    s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
       s.daysFromNotingAppealToRespondentApplication ≤ 60 := by
   rcases (h hNoted).2 hApplied with ⟨_, hAfter, hBefore, _, _⟩
   exact ⟨hAfter, hBefore⟩
