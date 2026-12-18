@@ -2,11 +2,19 @@
 
 The public GitHub Pages site is served from the repository root, preserving the Lean project and source documents in place.
 
-- `index.html` — responsive legal research interface.
-- `assets/css/site.css` — visual system and responsive presentation.
-- `assets/js/site.js` — accessible popup navigation, keyboard shortcuts, search and filtering.
-- `assets/data/rules.json` — rule and Schedule form index generated from `SOURCE_COVERAGE.md`.
+## Site structure
 
-The site directs users to the underlying legal source and records source-version and formalisation limitations. Do not turn catalogue presence or Lean compilation into a claim of legal completeness.
+- `index.html` — responsive legal research interface and all primary sections.
+- `assets/css/site.css` — design system, responsive layouts, menu, rule cards and Schedule catalogue.
+- `assets/js/site.js` — accessible popup navigation, keyboard shortcuts, rule search/filtering and Schedule form search/filtering.
+- `assets/data/rules.json` — 89 rule identifiers and 46 Schedule form identities, derived from `SOURCE_COVERAGE.md` plus the Form 16B overlay.
+- `favicon.svg` — matching § site mark.
+- `.nojekyll` — static asset delivery without Jekyll rewriting.
 
-When source coverage changes, regenerate `assets/data/rules.json` from its rule and Schedule tables. Verify index counts, JavaScript syntax, stylesheet/script paths, mobile layout, menu keyboard behaviour and Pages publication.
+## Content boundaries
+
+The site distinguishes the supplied 4 July 2025 base consolidation, later Gazette amendments and proposals under consultation. Proposals are explicitly labelled as not enacted law. The site directs users to underlying source material and records source-version and formalisation limitations. Do not turn catalogue presence or Lean compilation into a claim of legal completeness.
+
+## Maintenance and verification
+
+When source coverage changes, regenerate `assets/data/rules.json` from the rule and Schedule tables, then reconcile the Form 16B overlay. The `GitHub Pages site checks` workflow validates JavaScript syntax, catalogue counts, required asset paths and key navigation/search controls. Before release, also inspect desktop/mobile rendering, menu keyboard behaviour, Schedule filtering and the published Pages URL.
