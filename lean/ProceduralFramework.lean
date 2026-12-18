@@ -1377,6 +1377,21 @@ def isSouthAfricanCourtDayDate (date : GregorianDate)
   | some .saturday | some .sunday => false
   | some _ => !isSouthAfricanPublicHoliday date additionalDeclaredHolidays
 
+def adjustSouthAfricanDeadlineExpiry (baseDate : GregorianDate)
+    (adjustment : DeadlineExpiryAdjustment) (adjustmentFuel : Nat)
+    (additionalExcludedDates : List GregorianDate := []) :
+    Option GregorianDate :=
+  match adjustment with
+  | .none => some baseDate
+  | .nextCourtDay =>
+      let adjustmentOffset := (List.range (adjustmentFuel + 1)).find?
+        (fun offset =>
+          match addGregorianDays baseDate offset with
+          | none => false
+          | some candidate =>
+              isSouthAfricanCourtDayDate candidate additionalExcludedDates)
+      adjustmentOffset.bind (addGregorianDays baseDate)
+
 def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
     (triggerDate : GregorianDate) (searchFuel : Nat)
     (adjustment : DeadlineExpiryAdjustment) (adjustmentFuel : Nat)
@@ -1397,20 +1412,18 @@ def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
                   | none => false
                   | some counted => spec.requirement.amount ≤ counted)
             expiryOffset.bind (addGregorianDays triggerDate)
-      match baseExpiry with
-      | none => none
-      | some baseDate =>
-          match adjustment with
-          | .none => some baseDate
-          | .nextCourtDay =>
-              let adjustmentOffset := (List.range (adjustmentFuel + 1)).find?
-                (fun offset =>
-                  match addGregorianDays baseDate offset with
-                  | none => false
-                  | some candidate =>
-                      isSouthAfricanCourtDayDate candidate additionalExcludedDates)
-              adjustmentOffset.bind (addGregorianDays baseDate)
-  | .hours | .minutes | .months | .years | .courtFixedPeriod => none
+      baseExpiry.bind (fun baseDate =>
+        adjustSouthAfricanDeadlineExpiry baseDate adjustment adjustmentFuel
+          additionalExcludedDates)
+  | .months =>
+      (addGregorianMonths triggerDate spec.requirement.amount).bind (fun baseDate =>
+        adjustSouthAfricanDeadlineExpiry baseDate adjustment adjustmentFuel
+          additionalExcludedDates)
+  | .years =>
+      (addGregorianYears triggerDate spec.requirement.amount).bind (fun baseDate =>
+        adjustSouthAfricanDeadlineExpiry baseDate adjustment adjustmentFuel
+          additionalExcludedDates)
+  | .hours | .minutes | .courtFixedPeriod => none
 def southAfricanDeadlineSatisfiedBetween (spec : DeadlineSpecification)
     (triggerDate expiryDate : GregorianDate)
     (additionalDeclaredHolidays : List GregorianDate := []) : Option Bool :=
