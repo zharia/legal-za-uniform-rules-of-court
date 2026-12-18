@@ -1588,6 +1588,31 @@ inductive CourtFilingChannel
   | eJustice
   deriving DecidableEq, Repr
 
+/-- The six application areas enumerated by Rule 1B(1). -/
+inductive EJusticeActivity
+  | issueSummonsesAndApplications
+  | serviceDocumentsSubjectToSubrule17
+  | filingDocumentsAndLodgingRecords
+  | hearingCasesAsProvidedByRules
+  | electronicCourtFileAccess
+  | appealsAndReviews
+  deriving DecidableEq, Repr
+
+def eJusticeActivities : List EJusticeActivity :=
+  [ .issueSummonsesAndApplications
+  , .serviceDocumentsSubjectToSubrule17
+  , .filingDocumentsAndLodgingRecords
+  , .hearingCasesAsProvidedByRules
+  , .electronicCourtFileAccess
+  , .appealsAndReviews
+  ]
+
+theorem rule1b_application_scope_has_six_enumerated_activities :
+    eJusticeActivities.length = 6 := by decide
+
+theorem rule1b_application_scope_has_no_duplicate_activities :
+    eJusticeActivities.Nodup := by decide
+
 structure EJusticeCourtContext where
   systemOperationalInCourt : Prop
   caseCommencedBeforeSystem : Prop
