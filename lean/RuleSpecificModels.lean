@@ -673,6 +673,116 @@ theorem pretrial_minutes_due_at_least_twenty_five_days_before_trial
     (p : PreTrialPreparation) (h : ValidPreTrialPreparation p) :
     p.daysMinutesBeforeTrial ≥ 25 := h.2.2.2.2
 
+
+structure PreTrialConferenceNoticeSequence where
+  judicialCaseManagementApplies : Bool
+  plaintiffConferenceNoticeDelivered : Prop
+  daysAfterTrialDateNoticeToPlaintiffConferenceNotice : Nat
+  plaintiffFailedToGiveConferenceNotice : Prop
+  defendantConferenceNoticeDelivered : Prop
+  daysAfterExpiryOfPlaintiffPeriodToDefendantNotice : Nat
+
+def ValidPreTrialConferenceNoticeSequence
+    (n : PreTrialConferenceNoticeSequence) : Prop :=
+  (n.judicialCaseManagementApplies = false →
+    ((n.plaintiffConferenceNoticeDelivered →
+        n.daysAfterTrialDateNoticeToPlaintiffConferenceNotice ≤ 10) ∧
+      (n.defendantConferenceNoticeDelivered →
+        (n.plaintiffFailedToGiveConferenceNotice ∧
+          n.daysAfterExpiryOfPlaintiffPeriodToDefendantNotice ≤ 30))))
+
+structure PreTrialPartyPreparationList where
+  listDeliveredAtLeastTenDaysBeforeConference : Prop
+  admissionsRequiredListed : Prop
+  enquiriesNotInTrialParticularsListed : Prop
+  otherTrialPreparationMattersListed : Prop
+
+def ValidPreTrialPartyPreparationList
+    (l : PreTrialPartyPreparationList) : Prop :=
+  l.listDeliveredAtLeastTenDaysBeforeConference ∧
+  l.admissionsRequiredListed ∧ l.enquiriesNotInTrialParticularsListed ∧
+  l.otherTrialPreparationMattersListed
+
+structure PreTrialConferenceMinutesContent where
+  conferenceDatePlaceDurationAndAttendeesRecorded : Prop
+  nonComplianceAndPrejudiceRecordedIfAlleged : Prop
+  settlementProposalAndReactionRecorded : Prop
+  mediationArbitrationOrThirdPartyReferralAndBasisRecorded : Prop
+  transferToAnotherCourtConsidered : Prop
+  separateRule33Subrule4IssuesIdentified : Prop
+  admissionsRecorded : Prop
+  dutyToBeginOrOnusDisputeRecorded : Prop
+  Rule38Subrule2AffidavitEvidenceAgreementRecorded : Prop
+  documentCopyingAndPreparationResponsibilityRecorded : Prop
+  documentsAdmissibleWithoutFurtherProofAndExtractsRecorded : Prop
+  Rule38ARefereeReferralOrDisputedIssuesRecorded : Prop
+  minutesSignedByOrForEveryParty : Prop
+  minutesFiledAtLeastTwentyFiveDaysBeforeTrial : Prop
+
+def ValidPreTrialConferenceMinutesContent
+    (m : PreTrialConferenceMinutesContent) : Prop :=
+  m.conferenceDatePlaceDurationAndAttendeesRecorded ∧
+  m.nonComplianceAndPrejudiceRecordedIfAlleged ∧
+  m.settlementProposalAndReactionRecorded ∧
+  m.mediationArbitrationOrThirdPartyReferralAndBasisRecorded ∧
+  m.transferToAnotherCourtConsidered ∧
+  m.separateRule33Subrule4IssuesIdentified ∧
+  m.admissionsRecorded ∧ m.dutyToBeginOrOnusDisputeRecorded ∧
+  m.Rule38Subrule2AffidavitEvidenceAgreementRecorded ∧
+  m.documentCopyingAndPreparationResponsibilityRecorded ∧
+  m.documentsAdmissibleWithoutFurtherProofAndExtractsRecorded ∧
+  m.Rule38ARefereeReferralOrDisputedIssuesRecorded ∧
+  m.minutesSignedByOrForEveryParty ∧
+  m.minutesFiledAtLeastTwentyFiveDaysBeforeTrial
+
+structure JudicialPreTrialConference where
+  judgeCallsConferenceAtRequestOrOwnAccord : Prop
+  conferenceHeldBeforeJudgeInChambers : Prop
+  judgeRequiresPersonalAvailability : Prop
+  partiesPersonallyAvailableIfRequired : Prop
+  settlementReactionDisclosedToJudge : Prop
+  judgeAndAllPartiesConsentToDisclosure : Prop
+  directionGivenToPromoteEffectiveConclusion : Prop
+  partiesConsentToDirection : Prop
+  plaintiffPreparesMinutesUnlessJudgeDeterminesOtherwise : Prop
+  minutesSignedAndFiledWithinFiveDaysOrLongerDirectedPeriod : Prop
+
+def ValidJudicialPreTrialConference
+    (j : JudicialPreTrialConference) : Prop :=
+  (j.judgeCallsConferenceAtRequestOrOwnAccord →
+    (j.conferenceHeldBeforeJudgeInChambers ∧
+      (j.judgeRequiresPersonalAvailability →
+        j.partiesPersonallyAvailableIfRequired))) ∧
+  (j.settlementReactionDisclosedToJudge →
+    j.judgeAndAllPartiesConsentToDisclosure) ∧
+  (j.directionGivenToPromoteEffectiveConclusion →
+    j.partiesConsentToDirection) ∧
+  (j.plaintiffPreparesMinutesUnlessJudgeDeterminesOtherwise →
+    j.minutesSignedAndFiledWithinFiveDaysOrLongerDirectedPeriod)
+
+structure PreTrialCostsAndDirections where
+  partyFailedToAttendConference : Prop
+  partyFailedMateriallyToPromoteEffectiveDisposal : Prop
+  specialCostsOrderMadeAgainstPartyOrAttorney : Prop
+  conferenceHeldMoreThanTenDaysBeforeHearing : Prop
+  advocatePartyAndPartyFeeClaimed : Prop
+  conferenceUnderRule37Subrule8 : Prop
+  advocateFeeAllowed : Prop
+  judgeInChambersDeviatesFromTimeLimits : Prop
+  judgeDeviatesWithoutHearingParties : Prop
+  preTrialDirectionAmendedBeforeTrial : Prop
+
+def ValidPreTrialCostsAndDirections
+    (c : PreTrialCostsAndDirections) : Prop :=
+  (c.specialCostsOrderMadeAgainstPartyOrAttorney →
+    (c.partyFailedToAttendConference ∨
+      c.partyFailedMateriallyToPromoteEffectiveDisposal)) ∧
+  (c.advocatePartyAndPartyFeeClaimed ∧
+      c.conferenceHeldMoreThanTenDaysBeforeHearing →
+    (c.conferenceUnderRule37Subrule8 ∨ ¬ c.advocateFeeAllowed)) ∧
+  (c.judgeInChambersDeviatesFromTimeLimits →
+    c.judgeDeviatesWithoutHearingParties)
+
 /-! ## Rule 41A — mediation -/
 
 inductive MediationPosition
