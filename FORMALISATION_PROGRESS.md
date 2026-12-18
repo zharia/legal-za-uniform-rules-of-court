@@ -55,7 +55,7 @@ All 38 active Schedule identifiers have working-text coverage (29 First Schedule
 
 **Status:** Active formalisation; initial executable core in place  
 **Primary source:** `Uniform-Rules-of-Court.md`  
-**Base source version represented:** supplied text updated to 4 July 2025; last reviewed there for updates 30 May 2025. Later Gazette amendments are tracked separately in AMENDMENT_REGISTER.md (research cut-off 18 December 2026).  
+**Base source version represented:** supplied text updated to 4 July 2025; last reviewed there for updates 30 May 2025. Later Gazette amendments are tracked separately in AMENDMENT_REGISTER.md (research cut-off 19 December 2026).  
 **Implementation:** Lean 4 / Lake, built from the repository root  
 **Working branch:** `main` (no auxiliary branches)
 
