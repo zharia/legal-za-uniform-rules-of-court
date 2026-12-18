@@ -1457,6 +1457,15 @@ theorem starts_after_trigger_flag_drives_calendar_expiry :
       { year := 2026, month := 4, day := 2 } 5 .none 5 =
       some { year := 2026, month := 4, day := 4 } := by native_decide
 
+theorem caller_excluded_date_disables_calendar_day_fast_path :
+    resolveSouthAfricanDeadlineExpiry
+      { exampleRule19Deadline with
+        requirement := { amount := 2, unit := .calendarDays, startsAfterTrigger := true }
+        excludesPublicHolidays := false }
+      { year := 2026, month := 4, day := 2 } 5 .none 5
+      [{ year := 2026, month := 4, day := 3 }] =
+      some { year := 2026, month := 4, day := 5 } := by native_decide
+
 theorem invalid_gregorian_month_is_rejected :
     gregorianOrdinal { year := 2026, month := 13, day := 1 } = none := by decide
 
