@@ -491,6 +491,140 @@ theorem leap_year_february_day_difference :
       { year := 2024, month := 3, day := 1 } = some 2 := by decide
 
 
+
+/-! ## South African statutory public-holiday calendar
+
+The Public Holidays Act 36 of 1994 supplies the recurring national dates.
+Good Friday and Family Day are calculated from Gregorian Easter. Where a
+statutory public holiday falls on Sunday, the following Monday is included.
+Additional one-off public holidays proclaimed for a particular year remain
+explicit caller-supplied data; provincial/division-specific recess dates are
+not inferred here.
+-/
+
+def nextGregorianDate (date : GregorianDate) : GregorianDate :=
+  if date.day < gregorianDaysInMonth date.year date.month then
+    { date with day := date.day + 1 }
+  else if date.month < 12 then
+    { year := date.year, month := date.month + 1, day := 1 }
+  else
+    { year := date.year + 1, month := 1, day := 1 }
+
+/-- Add elapsed calendar days to a valid Gregorian date. -/
+def addGregorianDays (date : GregorianDate) (days : Nat) :
+    Option GregorianDate :=
+  if validGregorianDate date then
+    some (Nat.rec date (fun _ previous => nextGregorianDate previous) days)
+  else none
+
+/-- Meeus/Jones/Butcher Gregorian computus. The function is deliberately
+    restricted to Gregorian calendar years from 1583 onward. -/
+def gregorianEasterSunday (year : Nat) : Option GregorianDate :=
+  if year < 1583 then none
+  else
+    let a := year % 19
+    let b := year / 100
+    let c := year % 100
+    let d := b / 4
+    let e := b % 4
+    let f := (b + 8) / 25
+    let g := (b - f + 1) / 3
+    let h := (19 * a + b - d - g + 15) % 30
+    let i := c / 4
+    let k := c % 4
+    let l := (32 + 2 * e + 2 * i - h - k) % 7
+    let m := (a + 11 * h + 22 * l) / 451
+    let monthIndex := (h + l - 7 * m + 114)
+    let month := monthIndex / 31
+    let day := monthIndex % 31 + 1
+    some { year := year, month := month, day := day }
+
+/-- Weekday for the proleptic Gregorian calendar, where ordinal zero
+    (1 January 0001) is Monday. -/
+def weekdayFromGregorianOrdinal (ordinal : Nat) : Weekday :=
+  match ordinal % 7 with
+  | 0 => .monday
+  | 1 => .tuesday
+  | 2 => .wednesday
+  | 3 => .thursday
+  | 4 => .friday
+  | 5 => .saturday
+  | _ => .sunday
+
+def weekdayOfGregorianDate (date : GregorianDate) : Option Weekday :=
+  (gregorianOrdinal date).map weekdayFromGregorianOrdinal
+
+/-- Recurring statutory South African public holidays, including the
+    Monday-observance rule where a listed holiday falls on Sunday. -/
+def southAfricanStatutoryPublicHolidays (year : Nat) : List GregorianDate :=
+  if year < 1583 then []
+  else
+    let fixed : List GregorianDate :=
+      [ { year := year, month := 1, day := 1 }
+      , { year := year, month := 3, day := 21 }
+      , { year := year, month := 4, day := 27 }
+      , { year := year, month := 5, day := 1 }
+      , { year := year, month := 6, day := 16 }
+      , { year := year, month := 8, day := 9 }
+      , { year := year, month := 9, day := 24 }
+      , { year := year, month := 12, day := 16 }
+      , { year := year, month := 12, day := 25 }
+      , { year := year, month := 12, day := 26 } ]
+    let observed := fixed.filterMap (fun date =>
+      if weekdayOfGregorianDate date == some .sunday then
+        addGregorianDays date 1
+      else none)
+    match gregorianEasterSunday year with
+    | none => fixed ++ observed
+    | some easter =>
+        let goodFriday := { easter with day := easter.day - 2 }
+        let familyDay := (addGregorianDays easter 1).getD easter
+        fixed ++ observed ++ [goodFriday, familyDay]
+
+/-- Additional one-off dates must be supplied from the relevant proclamation;
+    they are not guessed from the recurring statutory calendar. -/
+def isSouthAfricanPublicHoliday (date : GregorianDate)
+    (additionalDeclaredHolidays : List GregorianDate := []) : Bool :=
+  validGregorianDate date &&
+    (southAfricanStatutoryPublicHolidays date.year).contains date ||
+      validGregorianDate date && additionalDeclaredHolidays.contains date
+
+def southAfricanCalendarDay (date : GregorianDate)
+    (additionalDeclaredHolidays : List GregorianDate := []) :
+    Option CalendarDay := do
+  let weekday ← weekdayOfGregorianDate date
+  pure
+    { weekday := weekday
+      isPublicHoliday := isSouthAfricanPublicHoliday date additionalDeclaredHolidays }
+
+theorem gregorian_easter_sunday_2026_is_5_april :
+    gregorianEasterSunday 2026 =
+      some { year := 2026, month := 4, day := 5 } := by decide
+
+theorem south_african_good_friday_2026_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2026, month := 4, day := 3 } := by
+  decide
+
+theorem south_african_family_day_2026_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2026, month := 4, day := 6 } := by
+  decide
+
+theorem south_african_womens_day_2026_observed_on_monday :
+    (southAfricanStatutoryPublicHolidays 2026).contains
+      { year := 2026, month := 8, day := 10 } := by
+  decide
+
+theorem boxing_day_2026_saturday_has_no_automatic_monday_observance :
+    ¬ isSouthAfricanPublicHoliday { year := 2026, month := 12, day := 28 } := by
+  decide
+
+theorem additional_proclaimed_holiday_is_respected :
+    isSouthAfricanPublicHoliday { year := 2026, month := 6, day := 17 }
+      [{ year := 2026, month := 6, day := 17 }] = true := by
+  decide
+
+
+
 /-! Rule 2(2): resolve a prescribed term/session boundary against a supplied,
     date-ordered calendar. The caller supplies weekday and public-holiday data;
     this module does not invent a South African holiday calendar. -/
