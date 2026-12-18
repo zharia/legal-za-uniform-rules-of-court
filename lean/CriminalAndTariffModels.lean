@@ -429,12 +429,12 @@ structure SheriffInventoryCharge where
   inventoryFeeCents : Nat
   assistanceNecessary : Prop
   daysOfAssistance : Nat
-  assistanceFeeCentsPerDay : Nat
+  totalAssistanceFeeCents : Nat
 
 def ValidSheriffInventoryCharge (i : SheriffInventoryCharge) : Prop :=
   i.inventoryFeeCents ≤ i.hoursOrPartsForInventory * 18500 ∧
   (i.assistanceNecessary →
-    i.assistanceFeeCentsPerDay ≤ 18500)
+    i.totalAssistanceFeeCents ≤ i.daysOfAssistance * 18500)
 
 /-! ## Rule 69 — legal-practitioner appearance tariff -/
 
