@@ -130,7 +130,7 @@ function renderRules() {
       +'<span class="coverage" title="'+esc(coverageTitle)+'">'+esc(rule.coverage)+'</span></div>'
       +'<h3>'+esc(rule.title)+'</h3>'
       +(rule.sourceNote ? '<p class="rule-note">'+esc(rule.sourceNote)+'</p>' : '')
-      +'<div class="rule-bottom"><span>'+(rule.line ? 'Base source · line '+rule.line : 'Amendment source')+'</span>'
+      +'<div class="rule-bottom"><span>'+(rule.sourceUrl ? 'Official Gazette source' : rule.line ? 'Base source · line '+rule.line : 'Source reference')+'</span>'
       +'<div class="rule-links">'+sourceLinks(rule)+'</div></div></article>';
   }).join('') : '<div class="loading-card">No matching Rules found. Try a number (such as 17), a subject (such as summons), or a phrase (such as being sued). You can also remove a category filter.</div>';
 }
@@ -146,8 +146,13 @@ const initialQuery = initialParams.get('q') || initialParams.get('rule') || '';
 $('#rule-search').value = initialQuery;
 fetch('./assets/data/rules.json')
   .then(response => { if (!response.ok) throw new Error('HTTP '+response.status); return response.json(); })
-  .then(data => { rules = data.rules; renderRules(); })
-  .catch(() => { $('#rule-count').textContent='Rule index unavailable'; $('#rule-grid').textContent='The Rule index could not be loaded. Consult SOURCE_COVERAGE.md and the amendment register in the repository.'; });
+  .then(data => { rules = data.rules; forms = data.forms; renderRules(); renderForms(); })
+  .catch(() => {
+    $('#rule-count').textContent='Rule index unavailable';
+    $('#rule-grid').textContent='The Rule index could not be loaded. Consult SOURCE_COVERAGE.md and the amendment register in the repository.';
+    $('#form-count').textContent='Schedule index unavailable';
+    $('#form-grid').textContent='Consult SOURCE_COVERAGE.md for the Schedule source index.';
+  });
 $('#rule-search').addEventListener('input', () => { renderRules(); updateQuery($('#rule-search').value.trim()); });
 $('#clear').addEventListener('click', () => { setRuleQuery(''); $('#rule-search').focus(); });
 $('#filters').addEventListener('click', event => {
@@ -178,10 +183,7 @@ function renderForms() {
       +'<small>'+(form.number==='16B'?'2026 amendment overlay':(form.line?'Base source · line '+form.line:'Source reference'))+' ↗</small></a>';
   }).join('') : '<p class="form-empty">No forms match this search. Try a form number such as 16A or 16B.</p>';
 }
-fetch('./assets/data/rules.json')
-  .then(response => { if (!response.ok) throw new Error('HTTP '+response.status); return response.json(); })
-  .then(data => { forms = data.forms; renderForms(); })
-  .catch(() => { $('#form-count').textContent='Schedule index unavailable'; $('#form-grid').textContent='Consult SOURCE_COVERAGE.md for the Schedule source index.'; });
+
 $('#form-search').addEventListener('input',renderForms);
 $('#form-filters').addEventListener('click',event => {
   const button = event.target.closest('[data-schedule]');
