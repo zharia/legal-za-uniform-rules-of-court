@@ -75,15 +75,6 @@ theorem plaintiff_joinder_requires_common_substantial_question
 
 /-! ## Rule 15 — change of parties -/
 
-/-- Death, marriage or another change of status does not by itself terminate
-    proceedings. Other procedural consequences remain governed by Rule 15. -/
-def ChangeOfPartyStatus (proceedingsTerminatedSolelyByEvent : Bool) : Prop :=
-  proceedingsTerminatedSolelyByEvent = false
-
-theorem change_of_party_status_does_not_itself_terminate_proceedings
-    (h : ChangeOfPartyStatus false) :
-    false = false := rfl
-
 /-! ## Rules 17–18 — summons and pleadings -/
 
 structure CombinedSummonsResponse where
@@ -267,11 +258,6 @@ structure ImmovableExecutionGate where
 def ValidOrdinaryImmovableExecution (e : ImmovableExecutionGate) : Prop :=
   e.insufficientMovablesReturn ∨ e.propertyDeclaredSpeciallyExecutable
 
-theorem ordinary_immovable_execution_requires_one_rule46_gate
-    (e : ImmovableExecutionGate)
-    (h : ValidOrdinaryImmovableExecution e) :
-    e.insufficientMovablesReturn ∨ e.propertyDeclaredSpeciallyExecutable := h
-
 structure ResidentialExecutionApplication where
   courtConsidersResidentialStatus : Prop
   courtConsidersCircumstances : Prop
@@ -305,12 +291,5 @@ def ValidTaxationReviewTimetable (t : TaxationReviewTimetable) : Prop :=
   t.taxingMasterReportWithinTwentyDays ∧
   t.furtherSubmissionsWithinTenDays
 
-theorem taxation_review_preserves_all_stated_time_limits
-    (t : TaxationReviewTimetable) (h : ValidTaxationReviewTimetable t) :
-    t.noticeWithinFifteenDaysAfterAllocatur ∧
-    t.taxingMasterCaseWithinTwentyDays ∧
-    t.partySubmissionsWithinFifteenDays ∧
-    t.taxingMasterReportWithinTwentyDays ∧
-    t.furtherSubmissionsWithinTenDays := h
 
 end SouthAfricanUniformRules
