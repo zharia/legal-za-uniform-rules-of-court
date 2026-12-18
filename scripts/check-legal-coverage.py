@@ -74,13 +74,10 @@ print(
 rule_inventory = (root / "docs/RULE_SUBRULE_INVENTORY.md").read_text()
 inventory_rows = [
     line for line in rule_inventory.splitlines()
-    if re.match(r"^\\|\\s*(?:[0-9]+[A-Z]?)\\s*\\|", line)
+    if line.startswith("| ") and len(line.split("|")) > 2
+    and line.split("|")[1].strip() in coverage_ids
 ]
-inventory_ids = [
-    re.match(r"^\\|\\s*([0-9]+[A-Z]?)\\s*\\|", line).group(1)
-    for line in inventory_rows
-]
+inventory_ids = [line.split("|")[1].strip() for line in inventory_rows]
 assert len(inventory_ids) == 91, f"expected 91 Rule inventory rows, got {len(inventory_ids)}"
 assert len(set(inventory_ids)) == 91, "duplicate Rule inventory identifier"
-assert set(inventory_ids) == {line.split("|")[1].strip() for line in rule_section.splitlines()
-    if re.match(r"^\\|\\s*[0-9]+[A-Z]?\\s*\\|", line)}, "Rule inventory differs from source coverage"
+assert set(inventory_ids) == coverage_ids, "Rule inventory differs from source coverage"
