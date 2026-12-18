@@ -18,7 +18,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 6 | Applications | 792 | Partial model |
 | 7 | Power of attorney | 1019 | Partial model |
 | 8 | Provisional sentence | 1061 | Partial model |
-| 9 | … | 1128 | Source heading incomplete |
+| 9 | Repealed | 1128 | Repealed by GN 992, G. 35932, effective 1 January 2013 |
 | 10 | Joinder of parties and causes of action | 1135 | Partial model |
 | 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
 | 11 | Consolidation of actions | 1209 | Partial model |
