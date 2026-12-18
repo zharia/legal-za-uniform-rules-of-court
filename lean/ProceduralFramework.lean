@@ -584,6 +584,16 @@ def expressRepealProvenance : List RepealProvenance :=
   , { rule := .r57, provision := "Rule 57(12)", instrument := "GNR 1603", gazette := "G. 45645", effectiveDate := "1 February 2022" }
   , { rule := .r57, provision := "Rule 57(16)", instrument := "GNR 1603", gazette := "G. 45645", effectiveDate := "1 February 2022" }
   , { rule := .r45, provision := "Rule 45(12)(h)–(k)", instrument := "GNR 608", gazette := "G. 11792", effectiveDate := "1 July 1989" }
+  , { rule := .r3a, provision := "Rule 3A(2)", instrument := "GNR 2642", gazette := "G. 11045", effectiveDate := "31 December 1987" }
+  , { rule := .r3a, provision := "Rule 3A(4)", instrument := "GNR 2164", gazette := "G. 10958", effectiveDate := "2 October 1987" }
+  , { rule := .r6, provision := "Rule 6(3)", instrument := "GNR 2133", gazette := "G. 46475", effectiveDate := "8 July 2022" }
+  , { rule := .r6, provision := "Rule 6(5)(h)", instrument := "GNR 2133", gazette := "G. 46475", effectiveDate := "8 July 2022" }
+  , { rule := .r30, provision := "Rule 30(5)", instrument := "GNR 2047", gazette := "G. 17663", effectiveDate := "13 January 1997" }
+  , { rule := .r32, provision := "Rule 32(8A)", instrument := "GNR 842", gazette := "G. 42497", effectiveDate := "1 July 2019" }
+  , { rule := .r37a, provision := "Rule 37A (historical version)", instrument := "GNR 373", gazette := "G. 22265", effectiveDate := "1 June 2001" }
+  , { rule := .r49, provision := "Rule 49(11)", instrument := "GNR 317", gazette := "G. 38694", effectiveDate := "22 May 2015" }
+  , { rule := .r67, provision := "Rule 67(a)", instrument := "GNR 1157", gazette := "G. 43856", effectiveDate := "1 December 2020" }
+  , { rule := .r69, provision := "Historical advocate tariff", instrument := "GNR 185", gazette := "G. 12276", effectiveDate := "2 March 1990" }
   ]
 
 
@@ -598,13 +608,14 @@ structure OmissionProvenance where
 def expressOmissionProvenance : List OmissionProvenance :=
   [ { rule := .r41a, provision := "Rule 41A(9)(a)", instrument := "GNR 6230", gazette := "G. 52750", effectiveDate := "4 July 2025" }
   , { rule := .r41a, provision := "Rule 41A(9)(b)", instrument := "GNR 6230", gazette := "G. 52750", effectiveDate := "4 July 2025" }
+  , { rule := .r67, provision := "Rule 67(c)(ii)", instrument := "GNR 3397", gazette := "G. 48571", effectiveDate := "19 June 2023" }
   ]
 
 theorem express_omission_provenance_has_two_entries :
-    expressOmissionProvenance.length = 2 := by decide
+    expressOmissionProvenance.length = 3 := by decide
 
 theorem express_repeal_provenance_has_four_entries :
-    expressRepealProvenance.length = 5 := by decide
+    expressRepealProvenance.length = 15 := by decide
 
 theorem rule57_repealed_subrules_are_12_and_16 :
     (expressRepealProvenance.filter (fun repeal => repeal.rule == .r57)).map
