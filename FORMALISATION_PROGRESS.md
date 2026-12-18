@@ -254,10 +254,12 @@ Form 16B now has a 39-field Lean schema and Markdown working transcription;
   inspection/objection period model and the taxation-set-down exceptions.
 - [x] Add Gregorian elapsed-day arithmetic, leap-year handling, month/year
   shifts and explicit clamp-to-month-end versus same-day-number policies.
-- [ ] Integrate Gregorian dates with each rule's trigger/expiry specification;
-  complete hour/minute arithmetic and clear-day/court-day date generation. Keep
-  each source rule's counting convention explicit rather than assuming one
-  universal rule.
+- [x] Integrate Gregorian date arithmetic with the selected source-linked
+  trigger/expiry specifications; implement hour/minute arithmetic and
+  clear-day/court-day date generation with explicit per-specification units.
+- [ ] Extend this integration to every remaining deadline-bearing rule/subrule;
+  verify triggers, exceptions, court-fixed periods and local civil-time anchors.
+  The selected date specifications are not an exhaustive deadline catalogue.
 - [x] Add a computable South African statutory public-holiday calendar: fixed holidays, Gregorian Easter/Good Friday/Family Day, Sunday observance, seventeen verified nationwide one-off declaration dates across 16 Gazette instruments (1999–2026), and caller-supplied future/limited declarations.
 - [x] Generate inclusive, date-ordered South African calendar data for deadline counting and Rule 2 term-boundary calculations.
 - [x] Encode all 64 published national Superior Court term/recess windows (28 for 2021–2027 under Directive 2/2019; 36 for 2028–2036 under Directive 1/2025) and all 16 Easter recesses; prove date validity and term/recess boundaries, and flag the 22 January 2024 overlap.
