@@ -601,4 +601,3 @@ theorem active_second_schedule_catalogue_has_nine_entries :
       (fun record => record.status == .active)).length = 9 := by decide
 
 
-end SouthAfricanUniformRules
