@@ -6,7 +6,7 @@
 - [ ] Run the full seven-module Lean build and unfinished-proof/axiom guard; the code change is committed but not yet verified by CI.
 - [ ] Extend the Rule 49 date/record model to reflect the full post-amendment interaction with record lodging and any local practice directives.
 
-Primary source: [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RB-HighCourt.pdf), especially Gazette pp. 260–262. The amendment replaces the former automatic-security wording in Rule 49(13)(a) and the former agreement/default amount mechanism in paragraph (b)).
+Primary source: [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf), especially Gazette pp. 260–262. The amendment replaces the former automatic-security wording in Rule 49(13)(a) and the former agreement/default amount mechanism in paragraph (b).
 
 # Lean formalisation progress
 ## Continuation audit — 18 December 2026
