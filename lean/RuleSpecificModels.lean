@@ -2344,7 +2344,7 @@ def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
           s.noticeToAllOtherPartiesGiven)) ∧
       (s.respondentApplies →
         (s.appellantFailedToApply ∧ ¬ s.appellantApplies ∧
-          s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
+          s.daysFromNotingAppealToRespondentApplication ≥ 1 ∧
           s.daysFromNotingAppealToRespondentApplication ≤ 60 ∧
           s.noticeToAllOtherPartiesGiven)) ∧
       ((s.appellantApplies ∨ s.respondentApplies) →
@@ -2373,7 +2373,7 @@ theorem rule50_respondent_setdown_application_before_60_day_expiry
     (h : ValidRule50AppealSetDown2026 s)
     (hNoted : s.appealNoted)
     (hApplied : s.respondentApplies) :
-    s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
+    s.daysFromNotingAppealToRespondentApplication ≥ 1 ∧
       s.daysFromNotingAppealToRespondentApplication ≤ 60 := by
   have hRespondent := (h hNoted).2.1 hApplied
   exact ⟨hRespondent.2.2.1, hRespondent.2.2.2.1⟩
@@ -2389,7 +2389,7 @@ theorem rule50_setdown_application_deems_appeal_duly_prosecuted
 
 
 def rule50AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 50 1 40
+  ruleCourtDayDeadlineSpecification 50 4 40
     "date appeal is noted"
 
 def rule50RespondentSetDownDeadlineSpecification : DeadlineSpecification :=
@@ -2428,7 +2428,7 @@ def ValidRule50SetDownDateTimeline (s : Rule50SetDownDateTimeline) : Bool :=
               gregorianDateOnOrBefore appellantDate appellantDeadline
         | none, some respondentDate =>
             s.appellantFailedToApply &&
-              gregorianDateStrictlyAfter respondentDate appellantDeadline &&
+              gregorianDateStrictlyAfter respondentDate s.notingDate &&
               gregorianDateOnOrBefore respondentDate respondentDeadline
         | _, _ => false
     | _, _ => false
@@ -2460,6 +2460,16 @@ theorem rule50_appellant_cannot_apply_after_day_forty :
         applicationMadeInWriting := true
         noticeToAllOtherPartiesGiven := true
         noticeGivenSimultaneouslyWithApplication := true } = false := by native_decide
+
+theorem rule50_respondent_may_apply_before_appellant_deadline :
+    ValidRule50SetDownDateTimeline
+      { notingDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := none
+        respondentApplicationDate := some { year := 2026, month := 3, day := 24 }
+        appellantFailedToApply := true
+        applicationMadeInWriting := true
+        noticeToAllOtherPartiesGiven := true
+        noticeGivenSimultaneouslyWithApplication := true } = true := by native_decide
 
 theorem rule50_respondent_may_apply_on_day_forty_one :
     ValidRule50SetDownDateTimeline
