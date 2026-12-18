@@ -27,8 +27,8 @@ for module in modules:
 
 inventory = Path("docs/LEAN_MODEL_PROVENANCE.md").read_text().splitlines()
 for index, line in enumerate(inventory):
-    if line.startswith("### ") and re.search(r"\\bRules?\\s+\\d", line):
-        source_block = "\\n".join(inventory[index + 1:index + 5])
+    if line.startswith("### ") and re.search(r"\bRules?\s+\d", line):
+        source_block = "\n".join(inventory[index + 1:index + 5])
         if "**Rule/source references:**" not in source_block or "http" not in source_block:
             raise SystemExit(f"Rule-specific provenance group lacks source link: {line}")
 actual = defaultdict(list)
