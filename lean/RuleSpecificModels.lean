@@ -817,15 +817,15 @@ structure MediationNotice where
   notFiledWithRegistrar : Prop
 
 def ValidMediationNotice (m : MediationNotice) : Prop :=
-  (m.urgentApplication ∧ m.courtDispensesWithNoticeCompliance) ∨
-  (m.initiatingPartyServedWithInitiatingProcess ∧
-    m.initiatingNoticeSubstantiallyInForm27 ∧
-    m.initiatingPartyReasonsGiven ∧
-    m.respondingPartyNoticeDeliveredByNoticeToDefendOrOpposeOrBeforePleaOrAnswer ∧
-    m.respondingNoticeServedOnEachInitiatingPartyOrAttorney ∧
-    m.respondingNoticeSubstantiallyInForm27 ∧
-    m.respondingPartyReasonsGiven ∧
-    m.noticeWithoutPrejudice ∧ m.notFiledWithRegistrar)
+  ((m.urgentApplication ∧ m.courtDispensesWithNoticeCompliance) ∨
+    (m.initiatingPartyServedWithInitiatingProcess ∧
+      m.initiatingNoticeSubstantiallyInForm27 ∧
+      m.initiatingPartyReasonsGiven ∧
+      m.respondingPartyNoticeDeliveredByNoticeToDefendOrOpposeOrBeforePleaOrAnswer ∧
+      m.respondingNoticeServedOnEachInitiatingPartyOrAttorney ∧
+      m.respondingNoticeSubstantiallyInForm27 ∧
+      m.respondingPartyReasonsGiven)) ∧
+  m.noticeWithoutPrejudice ∧ m.notFiledWithRegistrar
 
 theorem mediation_notice_is_not_filed_with_registrar
     (m : MediationNotice) (h : ValidMediationNotice m) :
@@ -911,9 +911,12 @@ def ValidMediationTimeLimitSuspension
     s.timeLimitsSuspendedForAllPartiesToDispute) ∧
   (s.mediationConcluded →
     (s.noticeOfCompletionDeliveredToRegistrarAndAllParties ∨
-      (s.noCompletionNoticeDelivered ∧ s.suspensionLapses))) ∧
+      s.noCompletionNoticeDelivered)) ∧
   (s.courtOrJudgeExtendsSuspension →
     s.extensionNoticeGivenToAllPartiesWithinFiveDays) ∧
+  (s.mediationConcluded ∧ s.noticeOfCompletionDeliveredToRegistrarAndAllParties ∧
+      ¬ s.courtOrJudgeExtendsSuspension →
+    s.suspensionLapses) ∧
   (s.noCompletionNoticeDelivered ∧ ¬ s.courtOrJudgeExtendsSuspension →
     s.suspensionLapses)
 
