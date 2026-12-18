@@ -207,16 +207,17 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Obtain the complete primary text and commencement clauses for GG 54757 RG 7531 and RG 7532; do not rely on catalogue descriptions as a substitute for the instruments.
 - [ ] Rebuild a current consolidated source layer and amendment chronology; the 4 July 2025 source snapshot remains unchanged and is not a current-law consolidation.
 - [ ] Implement all remaining GN R.6975 changes, including the detailed Rule 1B exceptions, Rules 4A, 6, 37, 37A, 49A, 50–53 and 62.
-- [ ] Run Lean CI on the exact latest code commit. No green CI result has yet been confirmed for the new post-18-December changes.
+- [x] Lean CI #234 passed the full seven-module Lake build and unfinished-proof/axiom guard for the Rule 70 overlay and corrected Rule 68 caps (code commit c517005). The additional Rule 1B exception/failure-path refinement is on a newer commit and its own CI result remains pending.
 
 ### Current amendment ingestion progress (18 December 2026)
 
-- [x] Added source-linked e-Justice foundations for Rules 1A/1B: court-operation applicability, the pre-existing-case conventional-method exception, and registered-user service channels subject to sheriff/court-order exceptions.
+- [x] Added source-linked e-Justice foundations for Rules 1A/1B: court-operation applicability, the pre-existing-case conventional-method exception, registered-user service channels subject to sheriff/court-order exceptions, PDF/legibility/password/file-size controls, the non-PDF exhibit exception, hyperlink restrictions, outage fallback, filing receipt, registrar rejection notice and one-day correction path.
 - [x] Added the GN R.6975 Rule 49 leave-to-appeal timing alternatives (15 days from order, later reasons, or good-cause extension).
 - [x] Added an explicit Rule 30(2) predicate for the knowing-further-step bar and the three distinct notice/cure/application windows.
 - [x] Updated all 50 previously catalogued Rule 68 fixed-entry amounts to the rates in GN R.6753, and added item 9 at R9.00/page. The catalogue now has 51 entries.
 - [x] Removed Rule 68 item 9 from the source-gap list; only item 5(d)(xi) and item 10 remain as actual Gazette ellipses.
 - [x] GN R.6753 Rule 70 tariff fully extracted through Sections A–F; added a separately versioned effective-2025 overlay for all changed fees, the R350 minimum E1/E2 item, and R2 portal upload fee. Section D4 is explicitly ellipsised in the Gazette and remains a source gap, not an assumed missing extraction.
+- [x] Corrected Rule 68 movable-sale commission cap to R14,444, payment caps/minima to R1,032/R106, withdrawal cap to R712, criminal attendance cap/rate to R712/R157 per hour, insurance to R56, sheriff possession/inventory amounts, and travel to R8/km.
 - [ ] Full Rule 1B upload, system-failure, rejected-document and service-desk exception paths remain to be formalised.
 - [ ] Rule 49A, 50–53 and 62 changes under GN R.6975 remain to be fully modelled.
 - [ ] Rule 54 and Form 16B (GG 54757 RG 7531) and Rule 49(13) security-for-costs amendment (RG 7532) remain pending complete primary-instrument ingestion.
