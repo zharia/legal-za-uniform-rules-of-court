@@ -51,7 +51,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 35 | Discovery, inspection and production of documents | 2556 | Partial model |
 | 36 | Inspections, examinations and expert testimony | 2725 | Partial model |
 | 37 | Pre-trial conference | 2907 | Partial model |
-| 37A | Judicial case management | 3021 | Catalogue only |
+| 37A | Judicial case management | 3021 | Partial model |
 | 37B | Administrative archiving | 3220 | Partial model |
 | 38 | Procuring evidence for trial | 3257 | Partial model |
 | 38A | Referral of particular matters for investigation by referee | 3384 | Partial model |
