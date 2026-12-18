@@ -327,9 +327,12 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
 - [x] Verified the full Form 16B text and service-return alternatives directly against GN R.7531, GG 54757, pages 6–10. Its 39-field catalogue is machine-checked for count and uniqueness; its Markdown transcription remains explicitly a working template, not a facsimile.
 - [x] Added a form-source audit explaining the primary-source boundary, portal coverage and why the remaining form bodies are not safely reconstructible from titles or legacy PDFs.
 - [x] Added the Rules Board's 10 and 11 December 2026 proposals to the amendment register as proposals only: proposed Rule 1/4 service-of-process amendments (comments due 27 February 2027) and proposed online-portal sheriff interpleader tariff item (comments due 12 February 2027). Neither is treated as enacted law.
-- [ ] Transcribe and model the 23 complete form bodies already located in GN R.3397/2023 and reconcile the First Schedule Form 21 version with the later 22 November 2024 Department PDF/GN R.5560 changes.
-- [ ] Locate current primary text for the 14 active forms still outstanding (13 First Schedule forms and Second Schedule Form D); resolve the currency of three active DoJ portal references (Forms 2, 2(A) and 17); the remaining 11 have no primary form text located. Form 16B is separately sourced from GN R.7531/2026; Form 6 is repealed despite its portal listing.
-- [ ] Complete field-level schemas and validation predicates for every active form after source transcription and independent comparison.
+- [x] Transcribe the 23 GN R.3397/2023 form bodies and all 14 additional active Schedule form bodies; working texts are linked in the form-source audit.
+- [x] Reconcile current First Schedule Form 21 to GN R.5560/2024; retain the 2023 text as historical.
+- [x] Prove by Lean that all 38 active Schedule identifiers (including separately inserted Form 16B) are represented exactly once in the transcription catalogue.
+- [ ] Independently proofread all 37 Schedule form transcriptions and the separate Form 16B transcription against source page images.
+- [ ] Resolve legal currency of portal Forms 2, 2(A) and 17; retrieve the GN R.518/2009 Gazette form page for Form 25; verify Second Schedule Form D against an authoritative source.
+- [ ] Complete field-level schemas, validation predicates and rule-to-form traceability. The current Lean proofs establish identity and transcription availability, not form semantics.
 
 
 ## 11. Calendar and historical chronology extension (18 December 2026)
