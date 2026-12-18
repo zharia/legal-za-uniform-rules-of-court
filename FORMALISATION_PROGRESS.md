@@ -150,7 +150,7 @@ The historical source catalogue contains 35 First Schedule entries and 10 Second
 Schedule entries, including express repeal status. The current 2026 overlay
 adds Form 16B after Form 16A, bringing the current First Schedule to 36 entries.
 Form 16B now has a 39-field Lean schema and Markdown working transcription;
-15 First Schedule and 8 Second Schedule form bodies from GN R.3397/2023 have now been transcribed into a source-linked Markdown working document; field-level modelling and independent visual proofreading remain outstanding; 15 active forms sit outside that Gazette (14 First Schedule, including Form 16B, and Second Schedule Form D). Form 16B is separately sourced from GN R.7531/2026, leaving 14 active forms still to be sourced (13 First Schedule and Form D).
+15 First Schedule and 8 Second Schedule form bodies from GN R.3397/2023 have now been transcribed into a source-linked Markdown working document; field-level modelling and independent visual proofreading remain outstanding; 15 active forms sit outside that Gazette (14 First Schedule, including Form 16B, and Second Schedule Form D). Form 16B is separately sourced from GN R.7531/2026. Eight further First Schedule forms now have working transcriptions (Forms 2, 2(A), 2B, 2C, 9, 10, 16A and 17); six active bodies remain unsourced (20A, 21A, 25, 26, 27 and Second Schedule Form D), while the currency of portal Forms 2, 2(A) and 17 remains unresolved.
 
 ### A. Rule-by-rule semantic completion
 
@@ -237,7 +237,7 @@ Form 16B now has a 39-field Lean schema and Markdown working transcription;
 
 ### B. Schedules and source traceability
 
-- [ ] Transcribe and model the 15 First Schedule and 8 Second Schedule forms whose full text is in GN R.3397/2023; source and reconcile the 14 active forms outside that instrument (13 First Schedule forms and Second Schedule Form D). Form 16B is separately modelled from GN R.7531/2026.
+- [x] Transcribe the 15 First Schedule and 8 Second Schedule forms in GN R.3397/2023 (working text in forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md); independent proofreading and field-level modelling remain open. - [x] Transcribe eight additional First Schedule forms (working text in forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md). Six active form bodies remain unsourced: Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D. Forms 2, 2(A) and 17 are portal transcriptions whose legal currency remains unresolved. Form 16B is separately modelled from GN R.7531/2026.
 - [ ] Transcribe and model the eight Second Schedule forms in GN R.3397/2023; locate the active Form D body and retain Form G's express repealed status.
 - [x] Catalogue all Schedule form/instrument identifiers, titles and express
   repeal status; distinguish First Schedule Form 2(A) from Form 2A.
@@ -486,3 +486,15 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
 - [ ] Reconcile the later Form 21 portal/Gazette version and audit subsequent changes before publishing it as a current form.
 
 This is a completed transcription pass, not a completed legal currency audit. The 14 other active form bodies remain outstanding (13 First Schedule forms and Second Schedule Form D), as do the three unresolved Department portal PDFs and independent legal review.
+
+
+## 8. Additional First Schedule source-transcription milestone — 18 December 2026
+
+- [x] Added `forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md` with working transcriptions of Forms 2, 2(A), 2B, 2C, 9, 10, 16A and 17.
+- [x] Used GN R.61/2019 for Forms 2B and 2C, including the complete prescribed supporting affidavit; GN R.1603/2021 for Forms 9 and 10; and GN R.4477/2024 for the substituted Form 16A.
+- [x] Transcribed Department portal Forms 2, 2(A) and 17 without silently modernising legacy text; currentness remains unverified.
+- [x] Added a Lean list and proofs for the eight additional transcription identifiers. This is source/transcription coverage, not a claim of complete form schemas.
+- [ ] Six active form bodies remain unsourced: Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D.
+- [ ] Independently proofread all 31 transcribed forms against page images; reconcile portal Forms 2, 2(A), 17 and the later Form 21 version.
+
+The source-text gap is now six form bodies, not fourteen. Three further forms have text transcriptions but unresolved currentness. The separate field-level form modelling, rule-to-form validation and legal review remain open.
