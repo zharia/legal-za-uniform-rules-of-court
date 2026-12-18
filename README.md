@@ -31,6 +31,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `docs/PUBLIC_HOLIDAY_CALENDAR.md` | Public holiday declarations and 2021–2036 court terms |
 | `docs/DEADLINE_CALENDAR_MODEL.md` | Gregorian date-based deadline counting and Rule 1 adjustment |
 | `forms/FORM_16B_CRIMINAL_SUBPOENA.md` | Accessible working transcription of 2026 Form 16B (not a facsimile) |
+| `docs/OUTSTANDING_COMPLETION_BOUNDARY.md` | Evidence and disposition for each outstanding acceptance criterion |
 | `forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md` | Working transcriptions of 23 First/Second Schedule forms substituted in GN R.3397/2023 |
 | `forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md` | Working transcriptions of all 14 active forms outside the GN R.3397/2023 set, with source/currency qualifications |
 | `forms/FORM_21_CURRENT_2024.md` | Current First Schedule Form 21 as substituted by GN R.5560/2024 |
