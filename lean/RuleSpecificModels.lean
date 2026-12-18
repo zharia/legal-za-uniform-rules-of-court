@@ -1941,6 +1941,104 @@ theorem ejustice_one_day_resubmission_uses_rule1_court_day :
     eJusticeCorrectedResubmissionExpiry { year := 2026, month := 12, day := 24 } =
       some { year := 2026, month := 12, day := 28 } := by native_decide
 
+/-! ## Rule 6 seasonal exclusions and application dates
+Rule 6(5)(b)(iii)(aa) excludes 21 December through 7 January from the
+period allowed for notice of intention to oppose and delivery of affidavits.
+The same exclusion does not apply to the minimum hearing notice period.
+-/
+
+def isRule6SeasonalExclusionDate (date : GregorianDate) : Bool :=
+  (date.month == 12 && decide (21 ≤ date.day)) ||
+    (date.month == 1 && decide (date.day ≤ 7))
+
+def rule6SeasonalExclusionDatesBetween
+    (startDate finishDate : GregorianDate) : List GregorianDate :=
+  match southAfricanDatedCalendar startDate finishDate with
+  | none => []
+  | some entries =>
+      (entries.filter (fun entry => isRule6SeasonalExclusionDate entry.date)).map
+        DatedCourtCalendarDay.date
+
+def rule6SeasonalExclusionDatesForSearch
+    (triggerDate : GregorianDate) (searchFuel adjustmentFuel : Nat) :
+    List GregorianDate :=
+  match addGregorianDays triggerDate (searchFuel + adjustmentFuel) with
+  | none => []
+  | some finishDate => rule6SeasonalExclusionDatesBetween triggerDate finishDate
+
+def rule6CourtDayDeadlineSpecification
+    (subrule amount : Nat) (triggerDescription : String) : DeadlineSpecification :=
+  { authority := { number := 6, subrule := some subrule }
+    requirement := { amount := amount, unit := .courtDays, startsAfterTrigger := true }
+    triggerDescription := triggerDescription
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def rule6NoticeToOpposeDeadlineSpecification : DeadlineSpecification :=
+  rule6CourtDayDeadlineSpecification 5 10
+    "date notice of motion is served on respondent"
+
+def rule6MinimumHearingNoticeSpecification : DeadlineSpecification :=
+  rule6CourtDayDeadlineSpecification 5 10
+    "date notice of motion is served on respondent"
+
+def rule6AnsweringAffidavitDeadlineSpecification : DeadlineSpecification :=
+  rule6CourtDayDeadlineSpecification 5 15
+    "date respondent gives notice of intention to oppose"
+
+def rule6ReplyingAffidavitDeadlineSpecification : DeadlineSpecification :=
+  rule6CourtDayDeadlineSpecification 5 10
+    "date answering affidavit and documents are served on applicant"
+
+def rule6SeasonalDeadlineExpiry (spec : DeadlineSpecification)
+    (triggerDate : GregorianDate) : Option GregorianDate :=
+  let searchFuel := 60
+  let adjustmentFuel := 10
+  resolveSouthAfricanDeadlineExpiry spec triggerDate searchFuel .nextCourtDay
+    adjustmentFuel
+    (rule6SeasonalExclusionDatesForSearch triggerDate searchFuel adjustmentFuel)
+
+def rule6MinimumHearingDate (serviceDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule6MinimumHearingNoticeSpecification
+    serviceDate 30 .nextCourtDay 10
+
+def rule6NoticeToOpposeExpiry (serviceDate : GregorianDate) : Option GregorianDate :=
+  rule6SeasonalDeadlineExpiry rule6NoticeToOpposeDeadlineSpecification serviceDate
+
+def rule6AnsweringAffidavitExpiry (oppositionNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  rule6SeasonalDeadlineExpiry rule6AnsweringAffidavitDeadlineSpecification
+    oppositionNoticeDate
+
+def rule6ReplyingAffidavitExpiry (answeringAffidavitServiceDate : GregorianDate) :
+    Option GregorianDate :=
+  rule6SeasonalDeadlineExpiry rule6ReplyingAffidavitDeadlineSpecification
+    answeringAffidavitServiceDate
+
+theorem rule6_seasonal_exclusion_covers_21_december_through_7_january :
+    isRule6SeasonalExclusionDate { year := 2026, month := 12, day := 21 } = true ∧
+      isRule6SeasonalExclusionDate { year := 2027, month := 1, day := 7 } = true ∧
+      isRule6SeasonalExclusionDate { year := 2027, month := 1, day := 8 } = false := by decide
+
+theorem rule6_notice_to_oppose_excludes_year_end_period :
+    rule6NoticeToOpposeExpiry { year := 2026, month := 12, day := 15 } =
+      some { year := 2027, month := 1, day := 19 } := by native_decide
+
+theorem rule6_answering_affidavit_excludes_year_end_period :
+    rule6AnsweringAffidavitExpiry { year := 2026, month := 12, day := 18 } =
+      some { year := 2027, month := 1, day := 28 } := by native_decide
+
+theorem rule6_replying_affidavit_excludes_year_end_period_when_applicable :
+    rule6ReplyingAffidavitExpiry { year := 2027, month := 1, day := 15 } =
+      some { year := 2027, month := 1, day := 29 } := by native_decide
+
+theorem rule6_minimum_hearing_notice_does_not_apply_seasonal_exclusion :
+    rule6MinimumHearingDate { year := 2026, month := 12, day := 15 } =
+      some { year := 2026, month := 12, day := 31 } := by native_decide
+
 def rule49LeaveApplicationDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 3 15
     "date of order granting leave to appeal"
