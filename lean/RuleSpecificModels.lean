@@ -1859,7 +1859,7 @@ theorem rule30_date_timeline_rejects_application_after_window :
         noticeDate := { year := 2026, month := 4, day := 7 }
         applicationDate := { year := 2026, month := 5, day := 15 } } = false := by native_decide
 
-theorem rule30_date_timeline_applies_rule1_extension_to_christmas_deadline :
+theorem rule30_christmas_trigger_counts_ten_court_days :
     rule30NoticeExpiry { year := 2026, month := 12, day := 15 } =
       some { year := 2026, month := 12, day := 30 } := by native_decide
 
@@ -1924,7 +1924,7 @@ theorem rule49_leave_date_deadline_from_order_is_fifteen_court_days :
     rule49LeaveExpiryFromOrder { year := 2026, month := 4, day := 2 } =
       some { year := 2026, month := 4, day := 28 } := by native_decide
 
-theorem rule49_leave_date_deadline_from_later_reasons_observes_holiday_extension :
+theorem rule49_leave_date_deadline_from_later_reasons_counts_fifteen_court_days :
     rule49LeaveExpiryFromReasons { year := 2026, month := 4, day := 10 } =
       some { year := 2026, month := 5, day := 5 } := by native_decide
 
@@ -2628,14 +2628,14 @@ theorem rule53_record_dispatch_counts_fifteen_court_days_across_easter :
     rule53RecordDispatchExpiry { year := 2026, month := 3, day := 20 } =
       some { year := 2026, month := 4, day := 14 } := by native_decide
 
-theorem rule53_record_dispatch_valid_on_extended_deadline :
+theorem rule53_record_dispatch_valid_on_court_day_deadline :
     ValidRule53RecordDispatchDates
       { noticeOfMotionReceived := { year := 2026, month := 3, day := 20 }
         recordDispatched := { year := 2026, month := 4, day := 14 }
         recordAndReasonsSentToRegistrar := true
         applicantNotifiedOfDispatch := true } = true := by native_decide
 
-theorem rule53_record_dispatch_rejects_day_after_extended_deadline :
+theorem rule53_record_dispatch_rejects_day_after_court_day_deadline :
     ValidRule53RecordDispatchDates
       { noticeOfMotionReceived := { year := 2026, month := 3, day := 20 }
         recordDispatched := { year := 2026, month := 4, day := 15 }
