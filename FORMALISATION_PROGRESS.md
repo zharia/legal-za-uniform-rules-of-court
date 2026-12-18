@@ -235,7 +235,7 @@ Form 16B now has a 39-field Lean schema and Markdown working transcription;
 
 ### B. Schedules and source traceability
 
-- [ ] Transcribe and model the 15 First Schedule and 8 Second Schedule forms whose full text is in GN R.3397/2023; locate and transcribe the remaining 18 active First Schedule forms and Second Schedule Form D. Form 16B is separately modelled from GN R.7531/2026.
+- [ ] Transcribe and model the 15 First Schedule and 8 Second Schedule forms whose full text is in GN R.3397/2023; source and reconcile the 14 active forms outside that instrument (13 First Schedule forms and Second Schedule Form D). Form 16B is separately modelled from GN R.7531/2026.
 - [ ] Transcribe and model the eight Second Schedule forms in GN R.3397/2023; locate the active Form D body and retain Form G's express repealed status.
 - [x] Catalogue all Schedule form/instrument identifiers, titles and express
   repeal status; distinguish First Schedule Form 2(A) from Form 2A.
@@ -353,3 +353,11 @@ The source formalisation is complete only when:
 - [x] Added [docs/DEADLINE_CALENDAR_MODEL.md](docs/DEADLINE_CALENDAR_MODEL.md).
 - [x] Added exact local civil hour/minute arithmetic and month/year arithmetic with explicit month-end policy (`clampToMonthEnd` or `requireSameDayNumber`).
 - [ ] Add source-verified trigger and expiry specifications for every rule/subrule and implement court-fixed periods.
+
+
+## 14. Deadline resolver boundary and failure-path regression (18 December 2026)
+
+- [x] Added explicit regression cases for clear calendar days (excluding both interval boundaries), clear court days, rule-specific weekday exclusions and caller-declared one-off holidays.
+- [x] Added failure-path cases for invalid Gregorian dates, insufficient bounded search fuel and insufficient Rule 1 adjustment fuel.
+- [x] Added leap-day validity and invalid-month checks.
+- [ ] Verify the expanded Lean suite in CI before marking this refinement validated.
