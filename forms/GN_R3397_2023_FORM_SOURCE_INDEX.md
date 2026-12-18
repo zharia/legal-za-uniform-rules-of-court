@@ -2,42 +2,42 @@
 
 **Controlling instrument:** GN R.3397, Government Gazette 48571, 12 May 2023; effective 19 June 2023.  
 **Source:** [Official Gazette PDF](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf)  
-**Scope:** 23 substituted forms in the English portion of the instrument, Gazette pages 69–92 (internal form pages 21–44).
+**Scope:** 23 substituted forms in the English portion of the instrument, Gazette pages 69–92 (PDF viewer pages 21–44).
 
-This is a navigation index, not a transcription or fillable form. The Gazette text controls. The page links target the printed Gazette page where each form begins; forms that continue over a page break may span the following page.
+This is a navigation index, not a transcription or fillable form. The Gazette text controls. The page links target the corresponding PDF viewer page (printed Gazette page minus 48) where each form begins; forms that continue over a page break may span the following page.
 
 ## First Schedule — 15 forms
 
 | Form | Subject | Gazette page |
 |---|---|---:|
-| 1 | Edictal citation | [69](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=69) |
-| 2A | Rule 46A immovable-property execution application | [70](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=70) |
-| 3 | Provisional-sentence summons | [71](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=71) |
-| 7 | Third-party notice | [72](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=72) |
-| 8 | Notice to alleged partner | [73](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=73) |
-| 11 | Discovery affidavit | [74](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=74) |
-| 12 | Rule 35(5) notice | [75](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=75) |
-| 13 | Discovery notice to produce | [76](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=76) |
-| 14 | Discovery notice to inspect | [77](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=77) |
-| 15 | Notice to produce documents referred to in pleadings | [78](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=78) |
-| 16 | Subpoena | [78](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=78) |
-| 18 | Writ of execution | [79](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=79) |
-| 19 | Security under Rule 45(5) | [80](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=80) |
-| 20 | Writ of attachment — immovable property | [81](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=81) |
-| 21 | Conditions of sale in execution — immovable property | [82](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=82) |
+| 1 | Edictal citation | [69](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=21) |
+| 2A | Rule 46A immovable-property execution application | [70](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=22) |
+| 3 | Provisional-sentence summons | [71](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=23) |
+| 7 | Third-party notice | [72](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=24) |
+| 8 | Notice to alleged partner | [73](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=25) |
+| 11 | Discovery affidavit | [74](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=26) |
+| 12 | Rule 35(5) notice | [75](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=27) |
+| 13 | Discovery notice to produce | [76](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=28) |
+| 14 | Discovery notice to inspect | [77](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=29) |
+| 15 | Notice to produce documents referred to in pleadings | [78](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=30) |
+| 16 | Subpoena | [78](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=30) |
+| 18 | Writ of execution | [79](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=31) |
+| 19 | Security under Rule 45(5) | [80](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=32) |
+| 20 | Writ of attachment — immovable property | [81](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=33) |
+| 21 | Conditions of sale in execution — immovable property | [82](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=34) |
 
 ## Second Schedule — 8 forms
 
 | Form | Subject | Gazette page |
 |---|---|---:|
-| A | Writ of execution — movable property, provisional sentence | [86](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=86) |
-| B | Writ of attachment — provisional sentence, immovable property | [87](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=87) |
-| C | *De restituendo* bond | [88](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=88) |
-| E | Writ of ejectment | [89](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=89) |
-| F | Writ of commitment for contempt | [89](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=89) |
-| H | Writ of attachment *ad fundandam jurisdictionem* | [90](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=90) |
-| I | Authentication of signature | [91](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=91) |
-| J | Certificate of service of foreign process | [92](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=92) |
+| A | Writ of execution — movable property, provisional sentence | [86](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=38) |
+| B | Writ of attachment — provisional sentence, immovable property | [87](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=39) |
+| C | *De restituendo* bond | [88](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=40) |
+| E | Writ of ejectment | [89](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=41) |
+| F | Writ of commitment for contempt | [89](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=41) |
+| H | Writ of attachment *ad fundandam jurisdictionem* | [90](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=42) |
+| I | Authentication of signature | [91](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=43) |
+| J | Certificate of service of foreign process | [92](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf#page=44) |
 
 ## Distinctions and later changes
 
