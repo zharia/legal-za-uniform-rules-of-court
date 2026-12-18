@@ -75,11 +75,11 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 51 | Criminal appeals from magistrates’ courts | 5166 | Partial model |
 | 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Partial model |
 | 53 | Reviews | 5255 | Partial model |
-| 54 | Criminal proceedings – Provincial and local divisions | 5324 | Catalogue only |
-| 55 | Criminal proceedings – Circuit Court | 5387 | Catalogue only |
-| 56 | Criminal proceedings – General | 5437 | Catalogue only |
-| 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Catalogue only |
-| 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Catalogue only |
+| 54 | Criminal proceedings – Provincial and local divisions | 5324 | Partial model |
+| 55 | Criminal proceedings – Circuit Court | 5387 | Partial model |
+| 56 | Criminal proceedings – General | 5437 | Partial model |
+| 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Partial model |
+| 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Partial model |
 | 58 | Interpleader | 5648 | Partial model |
 | 59 | Sworn translators | 5735 | Partial model |
 | 60 | Translation of documents | 5776 | Partial model |
@@ -92,10 +92,10 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 66 | Duration of writs of execution | 5944 | Partial model |
 | 67 | Tariff of court fees | 5953 | Partial model |
 | 67A | Costs | 5979 | Partial model |
-| 68 | Tariff for sheriffs | 6039 | Catalogue only |
-| 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Catalogue only |
-| 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Catalogue only |
-| 70 | Taxation and tariff of fees of attorneys | 6524 | Catalogue only |
+| 68 | Tariff for sheriffs | 6039 | Partial model |
+| 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial model |
+| 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Partial model |
+| 70 | Taxation and tariff of fees of attorneys | 6524 | Partial model |
 | 71 | Repeal of Rules | 6943 | Partial model |
 
 ## First Schedule forms
