@@ -5,6 +5,8 @@
 
 This register deliberately keeps the supplied consolidation immutable. Later amendments are separate, source-linked overlays until the complete consolidated text and all operative commencement provisions have been reconciled. The Lean models must not silently mix historical and current law.
 
+**Index freshness limitation:** the Department of Justice public Gazette index labels its 2026 listing "As on 07 Dec 2026". This register was researched through 18 December 2026, including a search for later High Court Uniform Rules notices, but the index itself does not certify Gazette coverage after 7 December. Recheck the Gazette/Rules Board index before relying on this register for a later date.
+
 ## Verified later amendments
 
 | Gazette | Notice | Publication | Effective date | Subject | Ingestion state |
