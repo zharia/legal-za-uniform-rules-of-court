@@ -61,7 +61,7 @@ The executable model is `lean/SouthAfricanUniformRules.lean`.
 - [x] Removed two vacuous reflexivity theorems from the initial core and replaced them with a meaningful action/application constructor-disjointness theorem.
 - [x] CI failure diagnosed: `lean-action` auto-configuration required a Lake manifest that the repository did not contain.
 - [x] CI workflow changed to install the declared toolchain, run `lake update`, then run `lake build`.
-- [ ] Successful end-to-end CI build of the expanded model (the corrected workflow run is pending at the time this ledger was written).
+- [x] Successful end-to-end CI build of the expanded model: GitHub Actions run [#9](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50274668200), commit `014823ae295c346722a4cdcce8a34dde252600b0` (Lean toolchain installation, `lake update` and `lake build` all succeeded).
 
 ## 3. Outstanding formalisation work
 
@@ -139,4 +139,4 @@ The source formalisation is complete only when:
 - the complete project builds in CI; and
 - an independent legal/source review has checked the encoding against the supplied text.
 
-**Current completion assessment:** groundwork and a foundational subset are complete; full formalisation is not complete. The outstanding work above is substantive, not merely polish.
+**Current completion assessment:** groundwork and a foundational subset are complete, and the current Lean project builds successfully in CI. Full formalisation is not complete. The outstanding work above is substantive, not merely polish.
