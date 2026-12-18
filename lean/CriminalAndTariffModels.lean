@@ -1260,9 +1260,9 @@ Section D4 remains an express ellipsis in the Gazette.
 -/
 
 def updateRule70TariffEntry2025 (entry : Rule70TariffEntry) : Rule70TariffEntry :=
-  { code := entry.code
-    tariffSection := entry.tariffSection
-    description := entry.description
+  { code := entry.code,
+    tariffSection := entry.tariffSection,
+    description := entry.description,
     attorneyFeeCents :=
       if entry.code == "A1" || entry.code == "A2" ||
           entry.code == "A3" || entry.code == "A4" ||
@@ -1277,7 +1277,7 @@ def updateRule70TariffEntry2025 (entry : Rule70TariffEntry) : Rule70TariffEntry 
       else if entry.code == "D3" then some 14800
       else if entry.code == "F1" then some 87400
       else if entry.code == "F2" then some 21900
-      else entry.attorneyFeeCents
+      else entry.attorneyFeeCents,
     candidateAttorneyFeeCents :=
       if entry.code == "A1" || entry.code == "A2" ||
           entry.code == "A4" || entry.code == "A5" ||
@@ -1286,8 +1286,8 @@ def updateRule70TariffEntry2025 (entry : Rule70TariffEntry) : Rule70TariffEntry 
           entry.code == "A11" || entry.code == "C2" ||
           entry.code == "D2" then some 13700
       else if entry.code == "D3" then some 4500
-      else entry.candidateAttorneyFeeCents
-    feeUnit := entry.feeUnit
+      else entry.candidateAttorneyFeeCents,
+    feeUnit := entry.feeUnit,
     sourceTextOmitted := entry.sourceTextOmitted }
 
 def rule70TariffCatalogueEffective2025 : List Rule70TariffEntry :=
