@@ -2,7 +2,7 @@
 
 **Status:** Active formalisation; initial executable core in place  
 **Primary source:** `Uniform-Rules-of-Court.md`  
-**Source version represented:** text states updated to 4 July 2025; last reviewed for updates 30 May 2025  
+**Base source version represented:** supplied text updated to 4 July 2025; last reviewed there for updates 30 May 2025. Later Gazette amendments are tracked separately in AMENDMENT_REGISTER.md (research cut-off 18 December 2026).  
 **Implementation:** Lean 4 / Lake, built from the repository root  
 **Working branch:** `main` (no auxiliary branches)
 
@@ -196,6 +196,19 @@ cannot responsibly be reconstructed from titles alone.
   on notice before the Rule 30A enforcement gateway is valid.
 - [ ] Re-run the full Lean CI build for this refinement; do not treat the commit
   as verified until the workflow is green.
+
+### Current-law source audit (18 December 2026)
+
+- [x] Checked the Department of Justice / Rules Board Gazette index rather than assuming the supplied 2025 consolidation remained current.
+- [x] Identified GN R.6753 (GG 53572, 24 October 2025; effective 28 November 2025), replacing the Rule 68 sheriff tariff and Rule 70 attorney tariff.
+- [x] Identified GN R.6975 (GG 53897, 24 December 2025; effective 30 January 2026), amending Rules 1, 1A, 1B, 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62.
+- [x] Identified 2026 notices for Rule 54/Form 16B and Rule 49(13) security for appeal costs in GG 54757.
+- [x] Added AMENDMENT_REGISTER.md with primary source links, commencement metadata, extracted tariff values, scope exclusions and remaining ingestion tasks.
+- [ ] Fully reconcile the replacement Rule 68 and Rule 70 tariffs. GN R.6753 resolves Rule 68 item 9 to R9.00/page but leaves item 5(d)(xi) and item 10 as ellipses.
+- [ ] Obtain the complete primary text and commencement clauses for GG 54757 RG 7531 and RG 7532; do not rely on catalogue descriptions as a substitute for the instruments.
+- [ ] Rebuild a current consolidated source layer and amendment chronology; the 4 July 2025 source snapshot remains unchanged and is not a current-law consolidation.
+- [ ] Implement all remaining GN R.6975 changes, including the detailed Rule 1B exceptions, Rules 4A, 6, 37, 37A, 49A, 50–53 and 62.
+- [ ] Run Lean CI on the exact latest code commit. No green CI result has yet been confirmed for the new post-18-December changes.
 
 ### B. Schedules and source traceability
 
