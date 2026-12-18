@@ -17,7 +17,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 5 | Edictal citation | 766 | Partial model |
 | 6 | Applications | 792 | Partial model |
 | 7 | Power of attorney | 1019 | Partial model |
-| 8 | Provisional sentence | 1061 | Catalogue only |
+| 8 | Provisional sentence | 1061 | Partial model |
 | 9 | … | 1128 | Source heading incomplete |
 | 10 | Joinder of parties and causes of action | 1135 | Partial model |
 | 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Catalogue only |
