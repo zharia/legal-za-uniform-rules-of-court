@@ -13,7 +13,7 @@ modules = [
     "lean/LocalDivisionDirectiveModels.lean",
 ]
 declaration_pattern = re.compile(
-    r"^\s*(?:(?:private|protected|noncomputable)\s+)*(def|theorem|structure|inductive|abbrev)\s+([A-Za-z0-9_]+)",
+    r"^[ \t]*(?:(?:private|protected|noncomputable)[ \t]+)*(def|theorem|structure|inductive|abbrev)\s+([A-Za-z0-9_]+)",
     re.MULTILINE,
 )
 inventory_pattern = re.compile(
