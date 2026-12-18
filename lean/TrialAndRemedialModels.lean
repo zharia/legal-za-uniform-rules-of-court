@@ -121,6 +121,54 @@ def ValidArchivingExtension (e : ArchivingExtension) : Prop :=
   e.applicationToJudgeInChambers ∧ e.extensionGranted →
     e.timetableIncluded ∧ e.trialSetDownApplicationDateIncluded
 
+
+/-! ## Rule 37B — administrative archiving -/
+
+structure Rule37BArchiveTrigger where
+  monthsSinceSummonsIssued : Nat
+  writtenApplicationForTrialSetDownMade : Prop
+  matterReadyForReferralToRule37ACaseManagement : Prop
+  registrarGivesWrittenNotice : Prop
+  daysOfNotice : Nat
+  registrarRemovesFileFromPendingRecordAndArchives : Prop
+
+def ValidRule37BArchiveTrigger (a : Rule37BArchiveTrigger) : Prop :=
+  (a.monthsSinceSummonsIssued ≥ 24 ∧
+      (¬ a.writtenApplicationForTrialSetDownMade ∨
+        ¬ a.matterReadyForReferralToRule37ACaseManagement)) →
+    (a.registrarGivesWrittenNotice ∧ a.daysOfNotice ≥ 30 ∧
+      a.registrarRemovesFileFromPendingRecordAndArchives)
+
+structure Rule37BExtensionApplication where
+  registrarArchiveNoticeReceived : Prop
+  applicantHasNotTakenStepsInRule37BSubrule1 : Prop
+  applicationToJudgeInChambers : Prop
+  extensionTimeRequestedToRenderMatterReady : Prop
+
+def ValidRule37BExtensionApplication
+    (a : Rule37BExtensionApplication) : Prop :=
+  a.applicationToJudgeInChambers →
+    (a.registrarArchiveNoticeReceived ∧
+      a.applicantHasNotTakenStepsInRule37BSubrule1 ∧
+      a.extensionTimeRequestedToRenderMatterReady)
+
+structure Rule37BExtensionOrder where
+  judgeGrantsExtension : Prop
+  termsAndConditionsForFurtherConductSet : Prop
+  costsOrderMadeIfAppropriate : Prop
+  timetableIncorporated : Prop
+  writtenTrialSetDownApplicationDateSpecified : Prop
+  registrarRefersMatterToCaseManagementJudge : Prop
+  Rule37AAppliesMutatisMutandis : Prop
+
+def ValidRule37BExtensionOrder (o : Rule37BExtensionOrder) : Prop :=
+  o.judgeGrantsExtension →
+    (o.termsAndConditionsForFurtherConductSet ∧
+      o.timetableIncorporated ∧
+      o.writtenTrialSetDownApplicationDateSpecified ∧
+      o.registrarRefersMatterToCaseManagementJudge ∧
+      o.Rule37AAppliesMutatisMutandis)
+
 /-! ## Rule 38A — referral to referee -/
 
 structure RefereeReferral where
