@@ -1176,15 +1176,21 @@ def ValidRule70TaxationMisbehaviour
       (m.taxationAdjournedAndReportSubmittedForContemptConsideration →
         m.contemptProceedingsHeldByJudgeInChambersAtDirection)
 
+/- GN R.1996/1984 inserted the 10% uplift effective 7 September 1984;
+   GN R.210/1989 replaced it with 70%, effective 10 March 1989.
+   The latter's source is Gazette 11694, reproduced at
+   https://www.lac.org.na/laws/GGsa/rsagg11694.pdf. -/
 inductive Rule70HistoricalTariffRegime
-  | beforeFebruary1989
+  | beforeSeptember1984
+  | september1984ToMarch1989
   | march1989ToOctober1991
   | november1991ToJune1993
   | fromJuly1993
   deriving DecidableEq, Repr
 
 def rule70HistoricalIncreasePercent : Rule70HistoricalTariffRegime → Nat
-  | .beforeFebruary1989 => 0
+  | .beforeSeptember1984 => 0
+  | .september1984ToMarch1989 => 10
   | .march1989ToOctober1991 => 70
   | .november1991ToJune1993 => 100
   | .fromJuly1993 => 0
@@ -1194,6 +1200,12 @@ def rule70Uses1993Tariff (regime : Rule70HistoricalTariffRegime) : Prop :=
 
 theorem rule70_1993_tariff_replaces_legacy_percentage_regimes :
     rule70Uses1993Tariff .fromJuly1993 := rfl
+
+theorem rule70_legacy_increase_from_september_1984_to_march_1989_is_ten_percent :
+    rule70HistoricalIncreasePercent .september1984ToMarch1989 = 10 := rfl
+
+theorem rule70_no_legacy_increase_before_september_1984 :
+    rule70HistoricalIncreasePercent .beforeSeptember1984 = 0 := rfl
 
 theorem rule70_legacy_increase_after_1989_is_seventy_percent :
     rule70HistoricalIncreasePercent .march1989ToOctober1991 = 70 := rfl
