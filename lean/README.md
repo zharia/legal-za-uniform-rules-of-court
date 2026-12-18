@@ -22,8 +22,10 @@ This project formalises source-derived procedural concepts from
 - [`CriminalAndTariffModels.lean`](CriminalAndTariffModels.lean) — selected
   criminal process, curatorship and tariff provisions in Rules 54–57A and
   68–70.
-- [`ScheduleFormCatalogue.lean`](ScheduleFormCatalogue.lean) — all Schedule
-  form/instrument titles and express repeal states; not invented form fields.
+- [`ScheduleFormCatalogue.lean`](ScheduleFormCatalogue.lean) — Schedule
+  form/instrument titles, express repeal states, Department portal currency audit,
+  Form 16B field catalogue and source-backed transcription-availability records.
+  Transcription availability is not the same as legal currency or a complete schema.
 
 The module coverage is intentionally conservative. A catalogue entry is not a
 formalisation of its operative subrules. See
