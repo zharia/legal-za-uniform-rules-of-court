@@ -574,4 +574,57 @@ def ValidAudiovisualEvidenceApplication
   a.draftOrderSupplied ∧ a.witnessIdentified ∧
   a.witnessPremisesAddressed ∧ a.receivingPremisesAddressed
 
+
+/-! ## Rule 37A — judicial case management -/
+
+structure JudicialCaseManagementDesignation where
+  noticeOfIntentionToDefendFiled : Prop
+  categoryDesignatedByJudgePresident : Prop
+  proceedingsOtherwiseDeterminedAppropriate : Prop
+
+def SubjectToJudicialCaseManagement
+    (d : JudicialCaseManagementDesignation) : Prop :=
+  d.noticeOfIntentionToDefendFiled ∧
+  (d.categoryDesignatedByJudgePresident ∨
+    d.proceedingsOtherwiseDeterminedAppropriate)
+
+structure TrialReadinessCertification where
+  caseManagementConferenceHeld : Prop
+  issuesResolvableWithoutTrialAddressed : Prop
+  remainingTrialIssuesDefined : Prop
+  rules35And36ApplicableRequirementsMet : Prop
+  potentialTrialDelaysPreemptedAsFarAsPracticable : Prop
+  judgeCertifiesTrialReady : Prop
+
+def ValidTrialReadinessCertification
+    (c : TrialReadinessCertification) : Prop :=
+  c.judgeCertifiesTrialReady →
+    (c.caseManagementConferenceHeld ∧
+      c.issuesResolvableWithoutTrialAddressed ∧
+      c.remainingTrialIssuesDefined ∧
+      c.rules35And36ApplicableRequirementsMet ∧
+      c.potentialTrialDelaysPreemptedAsFarAsPracticable)
+
+structure CaseManagementConferencePreparation where
+  conferenceScheduled : Prop
+  daysBeforeConference : Nat
+  courtFileOrderedSecuredPaginatedIndexed : Prop
+  minuteDelivered : Prop
+  issuesStatementDelivered : Prop
+
+def ValidCaseManagementConferencePreparation
+    (c : CaseManagementConferencePreparation) : Prop :=
+  c.conferenceScheduled ∧
+  (c.daysBeforeConference ≥ 2 →
+    (c.courtFileOrderedSecuredPaginatedIndexed ∧
+      c.minuteDelivered ∧ c.issuesStatementDelivered))
+
+structure CaseManagementJudicialSeparation where
+  sameJudgeAsTrialJudge : Prop
+  partiesAgreeInWriting : Prop
+
+def ValidCaseManagementJudicialSeparation
+    (s : CaseManagementJudicialSeparation) : Prop :=
+  s.sameJudgeAsTrialJudge → s.partiesAgreeInWriting
+
 end SouthAfricanUniformRules
