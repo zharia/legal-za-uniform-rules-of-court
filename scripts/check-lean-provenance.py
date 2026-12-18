@@ -13,11 +13,11 @@ modules = [
     "lean/LocalDivisionDirectiveModels.lean",
 ]
 declaration_pattern = re.compile(
-    r"^[ \\t]*(?:(?:private|protected|noncomputable)[ \\t]+)*(def|theorem|structure|inductive|abbrev)[ \\t]+([A-Za-z0-9_]+)",
+    r"^[ \t]*(?:(?:private|protected|noncomputable)[ \t]+)*(def|theorem|structure|inductive|abbrev)[ \t]+([A-Za-z0-9_]+)",
     re.MULTILINE,
 )
 inventory_pattern = re.compile(
-    r"^- (def|theorem|structure|inductive|abbrev) ([A-Za-z0-9_]+) \\(L([0-9]+)\\)$",
+    r"^- (def|theorem|structure|inductive|abbrev) ([A-Za-z0-9_]+) \(L([0-9]+)\)$",
     re.MULTILINE,
 )
 
@@ -25,7 +25,7 @@ expected = {}
 for module in modules:
     source = Path(module).read_text()
     for match in declaration_pattern.finditer(source):
-        line = source.count("\\n", 0, match.start()) + 1
+        line = source.count("\n", 0, match.start()) + 1
         key = (module, match.group(1), match.group(2))
         if key in expected:
             raise SystemExit(f"duplicate declaration key in source: {key}")
