@@ -13,8 +13,8 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 | GG 53149, RG 11865 | GN R.6504 | 15 August 2025 | 19 September 2025 | Rule 68 tariff and related provisions | Source located; superseded tariff must be retained as a historical layer |
 | GG 53572, RG 11899 | GN R.6753 | 24 October 2025 | 28 November 2025 | Rule 68 sheriff tariff; substitution of Rule 70 attorney tariff | Gazette inspected; tariff update partially extracted; full item-by-item reconciliation outstanding |
 | GG 53897, RG 11922 | GN R.6975 | 24 December 2025 | 30 January 2026 | Definitions in Rule 1; insertion of Rules 1A and 1B; Rules 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62 | Gazette inspected; e-Justice and selected appeal gateways partly modelled; remaining subrules need ingestion |
-| GG 54757, RG 7531 | GN R.7531 | 29 May 2026 | Not independently confirmed in the accessible text | Substitution of Rule 54 and insertion of First Schedule Form 16B (criminal subpoena) | Official notice identified; obtain and transcribe complete official instrument before implementation |
-| GG 54757, RG 7532 | GN R.7532 | 29 May 2026 | Not independently confirmed in the accessible text | Rule 49(13): security for appeal costs becomes an application on good cause; registrar fixes security where ordered | Gazette change identified; commencement date not yet verified from primary text |
+| GG 54757, RG 7531 | GN R.7531 | 29 May 2026 | 3 July 2026 | Substitution of Rule 54 and insertion of First Schedule Form 16B (criminal subpoena) | Primary Gazette inspected; Rule 54 and Form 16B field catalogue modelled |
+| GG 54757, RG 7532 | GN R.7532 | 29 May 2026 | 3 July 2026 | Rule 49(13): security for appeal costs becomes an application on good cause; registrar fixes security where ordered | Primary Gazette inspected; application and registrar-fixing gateway modelled |
 | GG 54757, RG 7530 | GN R.7530 | 29 May 2026 | 3 July 2026 | Magistrates' Court Rules; not an amendment to the High Court Uniform Rules | Excluded from this project's legal scope |
 
 ## Source documents
@@ -22,10 +22,12 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 - Department of Justice, Rules Board notices index: https://justice.gov.za/rules_board/RB_Notices.html
 - GN R.6975, GG 53897 (24 December 2025), High Court amendments: https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf
 - GN R.6753, GG 53572 (24 October 2025), Rules 68 and 70 tariffs: https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf
+- GN R.7532, GG 54757 (29 May 2026), Rule 49(13): https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf
+- GN R.7531, GG 54757 (29 May 2026), Rule 54 and Form 16B: https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf
 - GN R.6230, GG 52750 (30 May 2025), Rules 41A, 68A and 70: https://justice.gov.za/legislation/notices/2025/20250530-gg52750rg11838gon6230-RB-HC.pdf
 - Department of Justice notices archive (2026): https://justice.gov.za/legislation/notices/notice_list.html
 
-The Rules Board index confirms the 2025 and 2026 notices and their subject matter. GN R.6975 states commencement on 30 January 2026. GN R.6753 states commencement on 28 November 2025. The 2026 rule 49(13) amendment is reported as commencing 3 July 2026 in the available official notice index/search record; the primary Gazette instrument must be transcribed to complete the source record.
+The Rules Board index confirms the 2025 and 2026 notices and their subject matter. GN R.6975 states commencement on 30 January 2026. GN R.6753 states commencement on 28 November 2025. Both GN R.7531 and GN R.7532 expressly commence on 3 July 2026. The Rule 49(13) amendment replaces the former automatic appellant security requirement with a good-cause application by a party desiring security to either the court granting leave or the appeal court; where security is ordered, the registrar fixes its amount. GN R.7531 substitutes Rule 54 and inserts Form 16B; the instrument is transcribed and modelled in the Rule 54 and Schedule modules.
 
 ## Material changes identified in GN R.6975
 
@@ -78,14 +80,33 @@ GN R.6753's replacement Rule 70 tariff was inspected through Section F. It confi
 
 The Lean model retains the original 4 July 2025 Rule 70 catalogue and adds a separately named overlay effective 28 November 2025. This preserves historical source values while making the later rates available. The D4 ellipsis remains a typed source gap, not an inferred tariff item.
 
+
+## 2026 Rule 54 and Form 16B — verified primary text
+
+GN R.7531, GG 54757, effective 3 July 2026, substitutes Rule 54. The new text:
+
+- identifies the Director of Public Prosecutions or private prosecutor/legal representative as the issuer of indictment writs, directed to the sheriff;
+- requires a notice of trial endorsed on or annexed to the indictment and copies, specifying court, session and time;
+- allocates criminal subpoenas to the registrar's office for issue by the DPP or private prosecutor and service by the sheriff;
+- requires the subpoena to correspond substantially with Form 16B;
+- specifies personal service, substituted delivery to a person apparently at least 16 at the witness's residence/business/employment, and affixing to the outer/principal door where the premises are kept closed to prevent service;
+- requires service as near as possible between 07:00 and 19:00, a return describing the manner of service, and filing of the return and original subpoena in the docket or with the registrar;
+- requires court reference/case number, appearance particulars, section 158 information, audiovisual contact where applicable, DPP contact and non-compliance consequences;
+- requires remote-testimony links and proof of the link and any response where audiovisual testimony is authorised;
+- updates contempt-fine warrant execution and applications to change the place of trial.
+
+Form 16B's field catalogue is now in ScheduleFormCatalogue.lean, including court/accused/witness identifiers, guardian/appropriate-adult details, contact data, evidence-production list, audiovisual testimony, section 158 notices, witness duties and consequences, signature/receipt blocks, service return alternatives and proof of remote-link transmission. It is a field catalogue and Lean schema, not a claim that a pixel-perfect printable form has been generated.
+
+GN R.7532, GG 54757, effective 3 July 2026, replaces Rule 49(13): security is no longer an automatic precondition imposed on every appellant. A party seeking security must apply on good cause to the court granting leave or the appeal court; if ordered, the registrar fixes the amount.
+
 ## Work required before claiming current-law coverage
 
-1. Obtain and transcribe the full official GG 54757 RG 7531 and RG 7532 instruments, including commencement clauses and all Form 16B fields.
-2. Rebuild the canonical consolidated text as a dated release or overlay, not by silently editing the historical 4 July 2025 base.
-3. Reconcile all Rule 68 entries against the 2025 tariff, preserving historical values and effective dates.
-4. Extract and compare the complete replacement Rule 70 tariff, including the previously missing Section D4, from GN R.6753 and later instruments.
-5. Model all changed provisions and negative/exception cases; update the ontology and source coverage matrix.
-6. Run the full Lean CI workflow on the exact commit and record the run.
+1. Rebuild the canonical consolidated text as a dated release or overlay, not by silently editing the historical 4 July 2025 base.
+2. Reconcile all Rule 68 entries against the 2025 tariff, preserving historical values and effective dates; the two Gazette ellipses remain unresolved.
+3. Reconcile the full Rule 70 taxation body and tariff, preserving historical regimes; D4 remains an express Gazette ellipsis.
+4. Complete the remaining GN R.6975 changes, especially Rule 49A/50–53 and Rule 62 exception paths, and all Rule 1B timing/service edge cases.
+5. Reconcile all Schedule forms and instruments against source PDFs; Form 16B has a field catalogue, but no printable form artefact has been generated.
+6. Run the full Lean CI workflow on the exact latest commit and record the run.
 7. Obtain independent South African High Court procedural-law review.
 
 ## Source hierarchy and legal caution
