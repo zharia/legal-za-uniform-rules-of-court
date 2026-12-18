@@ -933,4 +933,167 @@ theorem first_schedule_effective_2026_has_thirty_six_forms :
   decide
 
 
+
+/-! ## Instrument-level amendment chronology
+
+This chronology preserves the instrument/effective-date sequence stated in the
+supplied consolidation and appends the five verified post-consolidation
+instruments through 3 July 2026. It does not replace the rule-to-instrument
+subject mapping in `recentAmendments2025To2026`.
+-/
+
+structure HistoricalAmendmentInstrument where
+  instrument : String
+  gazette : String
+  publicationDate : Option GregorianDate
+  effectiveDates : List GregorianDate
+  sourceNote : String
+  deriving DecidableEq, Repr
+
+def amendmentInstrumentChronology1965To2026 : List HistoricalAmendmentInstrument :=
+  [ { instrument := "GNR 48 (original Rules)", gazette := "G. 999", publicationDate := some { year := 1965, month := 1, day := 12 }, effectiveDates := [{ year := 1965, month := 1, day := 15 }], sourceNote := "Published 12 January 1965; effective 15 January 1965." }
+  , { instrument := "GNR 235", gazette := "G. 1375", publicationDate := none, effectiveDates := [{ year := 1966, month := 2, day := 18 }], sourceNote := "GNR 235, G. 1375 (with effect from 18 February 1966)," }
+  , { instrument := "GNR 2004", gazette := "G. 1915", publicationDate := none, effectiveDates := [{ year := 1967, month := 12, day := 15 }], sourceNote := "GNR 2004, G. 1915 (with effect from 15 December 1967)," }
+  , { instrument := "GNR 3553", gazette := "G. 2543", publicationDate := none, effectiveDates := [{ year := 1969, month := 11, day := 1 }], sourceNote := "GNR 3553, G. 2543 (with effect from 1 November 1969)," }
+  , { instrument := "GNR 2021", gazette := "G. 3304", publicationDate := none, effectiveDates := [{ year := 1971, month := 11, day := 15 }], sourceNote := "GNR 2021, G. 3304 (with effect from 15 November 1971)," }
+  , { instrument := "GNR 1985", gazette := "G. 3695", publicationDate := none, effectiveDates := [{ year := 1972, month := 12, day := 1 }], sourceNote := "GNR 1985, G. 3695 (with effect from 1 December 1972)," }
+  , { instrument := "GNR 480", gazette := "G. 3826", publicationDate := none, effectiveDates := [{ year := 1973, month := 4, day := 1 }], sourceNote := "GNR 480, G. 3826 (with effect from 1 April 1973)," }
+  , { instrument := "GNR 639", gazette := "G. 4646", publicationDate := none, effectiveDates := [{ year := 1975, month := 4, day := 4 }], sourceNote := "GNR 639, G. 4646 (with effect from 4 April 1975)," }
+  , { instrument := "GNR 1816", gazette := "G. 5309", publicationDate := none, effectiveDates := [{ year := 1976, month := 10, day := 8 }], sourceNote := "GNR 1816, G. 5309 (with effect from 8 October 1976)," }
+  , { instrument := "GNR 1975", gazette := "G. 5324", publicationDate := none, effectiveDates := [{ year := 1976, month := 10, day := 29 }], sourceNote := "GNR 1975, G. 5324 (with effect from 29 October 1976)," }
+  , { instrument := "GNR 2477", gazette := "G. 5361", publicationDate := none, effectiveDates := [{ year := 1976, month := 12, day := 17 }], sourceNote := "GNR 2477, G. 5361 (with effect from 17 December 1976)," }
+  , { instrument := "GNR 2365", gazette := "G. 5804", publicationDate := none, effectiveDates := [{ year := 1977, month := 11, day := 18 }], sourceNote := "GNR 2365, G. 5804 (with effect from 18 November 1977)," }
+  , { instrument := "GNR 1546", gazette := "G. 6120", publicationDate := none, effectiveDates := [{ year := 1978, month := 7, day := 28 }], sourceNote := "GNR 1546, G. 6120 (with effect from 28 July 1978)," }
+  , { instrument := "GNR 1577", gazette := "G. 6594", publicationDate := none, effectiveDates := [{ year := 1979, month := 7, day := 20 }], sourceNote := "GNR 1577, G. 6594 (with effect from 20 July 1979)," }
+  , { instrument := "GNR 1535", gazette := "G. 7140", publicationDate := none, effectiveDates := [{ year := 1980, month := 7, day := 25 }], sourceNote := "GNR 1535, G. 7140 (with effect from 25 July 1980)," }
+  , { instrument := "GNR 2527", gazette := "G. 7318", publicationDate := none, effectiveDates := [{ year := 1980, month := 12, day := 5 }], sourceNote := "GNR 2527, G. 7318 (with effect from 5 December 1980)," }
+  , { instrument := "GNR 500", gazette := "G. 8088", publicationDate := none, effectiveDates := [{ year := 1982, month := 3, day := 12 }], sourceNote := "GNR 500, G. 8088 (with effect from 12 March 1982)," }
+  , { instrument := "GNR 773", gazette := "G. 8169", publicationDate := none, effectiveDates := [{ year := 1982, month := 4, day := 23 }], sourceNote := "GNR 773, G. 8169 (with effect from 23 April 1982)," }
+  , { instrument := "GNR 775", gazette := "G. 8169", publicationDate := none, effectiveDates := [{ year := 1982, month := 4, day := 23 }], sourceNote := "GNR 775, G. 8169 (with effect from 23 April 1982)," }
+  , { instrument := "GNR 1873", gazette := "G. 8367", publicationDate := none, effectiveDates := [{ year := 1982, month := 9, day := 3 }], sourceNote := "GNR 1873, G. 8367 (with effect from 3 September 1982)," }
+  , { instrument := "GNR 2170", gazette := "G. 8405", publicationDate := none, effectiveDates := [{ year := 1982, month := 10, day := 6 }], sourceNote := "GNR 2170, G. 8405 (with effect from 6 October 1982)," }
+  , { instrument := "GNR 645", gazette := "G. 8617", publicationDate := none, effectiveDates := [{ year := 1983, month := 3, day := 25 }], sourceNote := "GNR 645, G. 8617 (with effect from 25 March 1983)," }
+  , { instrument := "GNR 841 (correction to GNR 645)", gazette := "G. 8667", publicationDate := none, effectiveDates := [{ year := 1983, month := 4, day := 22 }], sourceNote := "GNR 645, G. 8617 (corrected by GNR 841, G. 8667 (with effect from 22 April 1983))," }
+  , { instrument := "GNR 1077", gazette := "G. 8719", publicationDate := none, effectiveDates := [{ year := 1983, month := 5, day := 20 }], sourceNote := "GNR 1077, G. 8719 (with effect from 20 May 1983)," }
+  , { instrument := "GNR 1996", gazette := "G. 9413", publicationDate := none, effectiveDates := [{ year := 1984, month := 9, day := 7 }], sourceNote := "GNR 1996, G. 9413 (with effect from 7 September 1984)," }
+  , { instrument := "GNR 2094", gazette := "G. 9928", publicationDate := none, effectiveDates := [{ year := 1985, month := 9, day := 13 }], sourceNote := "GNR 2094, G. 9928 (with effect from 13 September 1985)," }
+  , { instrument := "GNR 810", gazette := "G. 10212", publicationDate := none, effectiveDates := [{ year := 1986, month := 5, day := 2 }], sourceNote := "GNR 810, G. 10212 (with effect from 2 May 1986)," }
+  , { instrument := "GNR 2164", gazette := "G. 10958", publicationDate := none, effectiveDates := [{ year := 1987, month := 10, day := 2 }], sourceNote := "GNR 2164, G. 10958 (with effect from 2 October 1987)," }
+  , { instrument := "GNR 2642", gazette := "G. 11045", publicationDate := none, effectiveDates := [{ year := 1987, month := 12, day := 31 }], sourceNote := "GNR 2642, G. 11045 (with effect from 31 December 1987)," }
+  , { instrument := "GNR 1421", gazette := "G. 11422", publicationDate := none, effectiveDates := [{ year := 1988, month := 8, day := 15 }], sourceNote := "GNR 1421, G. 11422 (with effect from 15 August 1988)," }
+  , { instrument := "GNR 210", gazette := "G. 11694", publicationDate := none, effectiveDates := [{ year := 1989, month := 3, day := 10 }], sourceNote := "GNR 210, G. 11694 (with effect from 10 March 1989)," }
+  , { instrument := "GNR 608", gazette := "G. 11792", publicationDate := none, effectiveDates := [{ year := 1989, month := 7, day := 1 }], sourceNote := "GNR 608, G. 11792 (with effect from 1 July 1989)," }
+  , { instrument := "GNR 2628", gazette := "G. 12205", publicationDate := none, effectiveDates := [{ year := 1990, month := 1, day := 2 }], sourceNote := "GNR 2628, G. 12205 (with effect from 2 January 1990)," }
+  , { instrument := "GNR 185", gazette := "G. 12276", publicationDate := none, effectiveDates := [{ year := 1990, month := 3, day := 2 }], sourceNote := "GNR 185, G. 12276 (with effect from 2 March 1990)," }
+  , { instrument := "GNR 1929", gazette := "G. 12614", publicationDate := none, effectiveDates := [{ year := 1990, month := 9, day := 10 }], sourceNote := "GNR 1929, G. 12614 (with effect from 10 September 1990)," }
+  , { instrument := "GNR 1262", gazette := "G. 13283", publicationDate := none, effectiveDates := [{ year := 1991, month := 7, day := 1 }], sourceNote := "GNR 1262, G. 13283 (with effect from 1 July 1991)," }
+  , { instrument := "GNR 2410", gazette := "G. 13558", publicationDate := none, effectiveDates := [{ year := 1991, month := 11, day := 1 }], sourceNote := "GNR 2410, G. 13558 (with effect from 1 November 1991)," }
+  , { instrument := "GNR 2845", gazette := "G. 13653", publicationDate := none, effectiveDates := [{ year := 1992, month := 1, day := 1 }], sourceNote := "GNR 2845, G. 13653 (with effect from 1 January 1992)," }
+  , { instrument := "GNR 406", gazette := "G. 13759", publicationDate := none, effectiveDates := [{ year := 1992, month := 3, day := 9 }], sourceNote := "GNR 406, G. 13759 (with effect from 9 March 1992)," }
+  , { instrument := "GNR 1883", gazette := "G. 14110", publicationDate := none, effectiveDates := [{ year := 1992, month := 8, day := 3 }], sourceNote := "GNR 1883, G. 14110 (with effect from 3 August 1992)," }
+  , { instrument := "GNR 109", gazette := "G. 14541", publicationDate := none, effectiveDates := [{ year := 1993, month := 2, day := 22 }], sourceNote := "GNR 109, G. 14541 (with effect from 22 February 1993)," }
+  , { instrument := "GNR 960", gazette := "G. 14844", publicationDate := none, effectiveDates := [{ year := 1994, month := 6, day := 28 }, { year := 1994, month := 7, day := 1 }], sourceNote := "GNR 960, G. 14844 (with effect from 28 June 1994 and 1 July 1994)," }
+  , { instrument := "GNR 974", gazette := "G. 14851", publicationDate := none, effectiveDates := [{ year := 1993, month := 7, day := 1 }], sourceNote := "GNR 974, G. 14851 (with effect from 1 July 1993)," }
+  , { instrument := "GNR 1356", gazette := "G. 15021", publicationDate := none, effectiveDates := [{ year := 1993, month := 9, day := 1 }], sourceNote := "GNR 1356, G. 15021 (with effect from 1 September 1993)," }
+  , { instrument := "GNR 1843", gazette := "G. 15147", publicationDate := none, effectiveDates := [{ year := 1993, month := 11, day := 1 }, { year := 1993, month := 12, day := 1 }, { year := 1995, month := 11, day := 30 }], sourceNote := "GNR 1843, G. 15147 (with effect from 1 November 1993: Provided that the provisions of rule 4 shall apply only to the Cape of Good Hope Provincial Division of the Supreme Court of South Africa from 1 December 1993 until 30 November 1995)," }
+  , { instrument := "GNR 2365", gazette := "G. 15322", publicationDate := none, effectiveDates := [{ year := 1994, month := 1, day := 10 }], sourceNote := "GNR 2365, G. 15322 (with effect from 10 January 1994)," }
+  , { instrument := "GNR 2529", gazette := "G. 15393", publicationDate := none, effectiveDates := [{ year := 1994, month := 1, day := 31 }], sourceNote := "GNR 2529, G. 15393 (with effect from 31 January 1994)," }
+  , { instrument := "GNR 181", gazette := "G. 15464", publicationDate := none, effectiveDates := [{ year := 1994, month := 3, day := 1 }], sourceNote := "GNR 181, G. 15464 (with effect from 1 March 1994)," }
+  , { instrument := "GNR 411", gazette := "G. 15538", publicationDate := none, effectiveDates := [{ year := 1994, month := 4, day := 11 }], sourceNote := "GNR 411, G. 15538 (with effect from 11 April 1994)," }
+  , { instrument := "GNR 873", gazette := "G. 17209", publicationDate := none, effectiveDates := [{ year := 1996, month := 7, day := 1 }], sourceNote := "GNR 873, G. 17209 (with effect from 1 July 1996)," }
+  , { instrument := "GNR 1063", gazette := "G. 17279", publicationDate := none, effectiveDates := [{ year := 1996, month := 7, day := 29 }], sourceNote := "GNR 1063, G. 17279 (with effect from 29 July 1996)," }
+  , { instrument := "GNR 1557", gazette := "G. 17444", publicationDate := none, effectiveDates := [{ year := 1996, month := 10, day := 21 }], sourceNote := "GNR 1557, G. 17444 (with effect from 21 October 1996)," }
+  , { instrument := "GNR 1746", gazette := "G. 17527", publicationDate := none, effectiveDates := [{ year := 1996, month := 11, day := 25 }], sourceNote := "GNR 1746, G. 17527 (with effect from 25 November 1996)," }
+  , { instrument := "GNR 2047", gazette := "G. 17663", publicationDate := none, effectiveDates := [{ year := 1997, month := 1, day := 13 }], sourceNote := "GNR 2047, G. 17663 (with effect from 13 January 1997)," }
+  , { instrument := "GNR 417", gazette := "G. 17853", publicationDate := none, effectiveDates := [{ year := 1997, month := 4, day := 14 }], sourceNote := "GNR 417, G. 17853 (with effect from 14 April 1997)," }
+  , { instrument := "GNR 491", gazette := "G. 17882", publicationDate := none, effectiveDates := [{ year := 1997, month := 4, day := 29 }], sourceNote := "GNR 491, G. 17882 (with effect from 29 April 1997)," }
+  , { instrument := "GNR 700", gazette := "G. 18001", publicationDate := none, effectiveDates := [{ year := 1997, month := 6, day := 17 }], sourceNote := "GNR 700, G. 18001 (with effect from 17 June 1997)," }
+  , { instrument := "GNR 798", gazette := "G. 18055", publicationDate := none, effectiveDates := [{ year := 1997, month := 7, day := 14 }], sourceNote := "GNR 798, G. 18055 (with effect from 14 July 1997)," }
+  , { instrument := "GNR 1352", gazette := "G. 18365", publicationDate := none, effectiveDates := [{ year := 1997, month := 12, day := 1 }], sourceNote := "GNR 1352, G. 18365 (with effect from 1 December 1997)," }
+  , { instrument := "GNR 785", gazette := "G. 18956", publicationDate := none, effectiveDates := [{ year := 1998, month := 7, day := 6 }], sourceNote := "GNR 785, G. 18956 (with effect from 6 July 1998)," }
+  , { instrument := "GNR 881", gazette := "G. 19009", publicationDate := none, effectiveDates := [{ year := 1998, month := 7, day := 27 }], sourceNote := "GNR 881, G. 19009 (with effect from 27 July 1998)," }
+  , { instrument := "GNR 1024", gazette := "G. 19136", publicationDate := none, effectiveDates := [{ year := 1998, month := 9, day := 7 }], sourceNote := "GNR 1024, G. 19136 (with effect from 7 September 1998)," }
+  , { instrument := "GNR 1723", gazette := "G. 19662", publicationDate := none, effectiveDates := [{ year := 1999, month := 2, day := 1 }], sourceNote := "GNR 1723, G. 19662 (with effect from 1 February 1999)," }
+  , { instrument := "GNR 568", gazette := "G. 20036", publicationDate := none, effectiveDates := [{ year := 1999, month := 5, day := 31 }], sourceNote := "GNR 568, G. 20036 (with effect from 31 May 1999)," }
+  , { instrument := "GNR 1084", gazette := "G. 20443", publicationDate := none, effectiveDates := [{ year := 1999, month := 10, day := 11 }], sourceNote := "GNR 1084, G. 20443 (with effect from 11 October 1999)," }
+  , { instrument := "GNR 1299", gazette := "G. 20594", publicationDate := none, effectiveDates := [{ year := 1999, month := 11, day := 30 }], sourceNote := "GNR 1299, G. 20594 (with effect from 30 November 1999)," }
+  , { instrument := "GNR 502", gazette := "G. 21204", publicationDate := none, effectiveDates := [{ year := 2000, month := 6, day := 19 }], sourceNote := "GNR 502, G. 21204 (with effect from 19 June 2000)," }
+  , { instrument := "GNR 849", gazette := "G. 21499", publicationDate := none, effectiveDates := [{ year := 2000, month := 9, day := 25 }], sourceNote := "GNR 849, G. 21499 (with effect from 25 September 2000)," }
+  , { instrument := "GNR 373", gazette := "G. 22265", publicationDate := none, effectiveDates := [{ year := 2001, month := 6, day := 1 }], sourceNote := "GNR 373, G. 22265 (with effect from 1 June 2001)," }
+  , { instrument := "GNR 1088", gazette := "G. 22796", publicationDate := none, effectiveDates := [{ year := 2001, month := 11, day := 26 }], sourceNote := "GNR 1088, G. 22796 (with effect from 26 November 2001)," }
+  , { instrument := "GNR 1755", gazette := "G. 25795", publicationDate := none, effectiveDates := [{ year := 2004, month := 1, day := 5 }], sourceNote := "GNR 1755, G. 25795 (with effect from 5 January 2004)," }
+  , { instrument := "GNR 229", gazette := "G. 26070", publicationDate := none, effectiveDates := [{ year := 2004, month := 3, day := 22 }], sourceNote := "GNR 229, G. 26070 (with effect from 22 March 2004)," }
+  , { instrument := "GNR 1343", gazette := "G. 31690", publicationDate := none, effectiveDates := [{ year := 2009, month := 1, day := 12 }], sourceNote := "GNR 1343, G. 31690 (with effect from 12 January 2009)," }
+  , { instrument := "GNR 1345", gazette := "G. 31690", publicationDate := none, effectiveDates := [{ year := 2009, month := 1, day := 12 }], sourceNote := "GNR 1345, G. 31690 (with effect from 12 January 2009)," }
+  , { instrument := "GNR 516", gazette := "G. 32208", publicationDate := none, effectiveDates := [{ year := 2009, month := 6, day := 15 }], sourceNote := "GNR 516, G. 32208 (with effect from 15 June 2009)," }
+  , { instrument := "GNR 518", gazette := "G. 32208", publicationDate := none, effectiveDates := [{ year := 2009, month := 6, day := 15 }], sourceNote := "GNR 518, G. 32208 (with effect from 15 June 2009)," }
+  , { instrument := "GNR 86", gazette := "G. 32941", publicationDate := none, effectiveDates := [{ year := 2010, month := 3, day := 12 }], sourceNote := "GNR 86, G. 32941 (with effect from 12 March 2010)," }
+  , { instrument := "GNR 87", gazette := "G. 32941", publicationDate := none, effectiveDates := [{ year := 2010, month := 3, day := 12 }], sourceNote := "GNR 87, G. 32941 (with effect from 12 March 2010)," }
+  , { instrument := "GNR 88", gazette := "G. 32941", publicationDate := none, effectiveDates := [{ year := 2010, month := 3, day := 12 }], sourceNote := "GNR 88, G. 32941 (with effect from 12 March 2010)," }
+  , { instrument := "GNR 89", gazette := "G. 32941", publicationDate := none, effectiveDates := [{ year := 2010, month := 3, day := 12 }], sourceNote := "GNR 89, G. 32941 (with effect from 12 March 2010)," }
+  , { instrument := "GNR 90", gazette := "G. 32941", publicationDate := none, effectiveDates := [{ year := 2010, month := 3, day := 12 }], sourceNote := "GNR 90, G. 32941 (with effect from 12 March 2010)," }
+  , { instrument := "GNR 500", gazette := "G. 33273", publicationDate := none, effectiveDates := [{ year := 2010, month := 7, day := 16 }], sourceNote := "GNR 500, G. 33273 (with effect from 16 July 2010)," }
+  , { instrument := "GNR 591", gazette := "G. 33355", publicationDate := none, effectiveDates := [{ year := 2010, month := 8, day := 13 }], sourceNote := "GNR 591, G. 33355 (with effect from 13 August 2010)," }
+  , { instrument := "GNR 980", gazette := "G. 33689", publicationDate := none, effectiveDates := [{ year := 2010, month := 12, day := 24 }], sourceNote := "GNR 980, G. 33689 (with effect from 24 December 2010)," }
+  , { instrument := "GNR 981", gazette := "G. 33689", publicationDate := none, effectiveDates := [{ year := 2010, month := 12, day := 24 }], sourceNote := "GNR 981, G. 33689 (with effect from 24 December 2010)," }
+  , { instrument := "GNR 464", gazette := "G. 35450", publicationDate := none, effectiveDates := [{ year := 2012, month := 7, day := 27 }], sourceNote := "GNR 464, G. 35450 (with effect from 27 July 2012)," }
+  , { instrument := "GN 992", gazette := "G. 35932", publicationDate := none, effectiveDates := [{ year := 2013, month := 1, day := 11 }], sourceNote := "GN 992, G. 35932 (with effect from 11 January 2013)," }
+  , { instrument := "GNR 114", gazette := "G. 36157", publicationDate := none, effectiveDates := [{ year := 2013, month := 3, day := 22 }], sourceNote := "GNR 114, G. 36157 (with effect from 22 March 2013)," }
+  , { instrument := "GNR 262", gazette := "G. 36338", publicationDate := none, effectiveDates := [{ year := 2013, month := 5, day := 17 }], sourceNote := "GNR 262, G. 36338 (with effect from 17 May 2013)," }
+  , { instrument := "GNR 471", gazette := "G. 36638", publicationDate := none, effectiveDates := [{ year := 2013, month := 8, day := 16 }], sourceNote := "GNR 471, G. 36638 (with effect from 16 August 2013)," }
+  , { instrument := "GNR 472", gazette := "G. 36638", publicationDate := none, effectiveDates := [{ year := 2013, month := 8, day := 16 }], sourceNote := "GNR 472, G. 36638 (with effect from 16 August 2013)," }
+  , { instrument := "GNR 759", gazette := "G. 36913", publicationDate := none, effectiveDates := [{ year := 2013, month := 11, day := 15 }], sourceNote := "GNR 759, G. 36913 (with effect from 15 November 2013)," }
+  , { instrument := "GNR 212", gazette := "G. 37475", publicationDate := none, effectiveDates := [{ year := 2014, month := 5, day := 2 }], sourceNote := "GNR 212, G. 37475 (with effect from 2 May 2014)," }
+  , { instrument := "GNR 213", gazette := "G. 37475", publicationDate := none, effectiveDates := [{ year := 2014, month := 5, day := 2 }], sourceNote := "GNR 213, G. 37475 (with effect from 2 May 2014)," }
+  , { instrument := "GNR 214", gazette := "G. 37475", publicationDate := none, effectiveDates := [{ year := 2014, month := 5, day := 2 }], sourceNote := "GNR 214, G. 37475 (with effect from 2 May 2014)," }
+  , { instrument := "GNR 30", gazette := "G. 38399", publicationDate := none, effectiveDates := [{ year := 2015, month := 2, day := 24 }], sourceNote := "GNR 30, G. 38399 (with effect from 24 February 2015)," }
+  , { instrument := "GNR 31", gazette := "G. 38399", publicationDate := none, effectiveDates := [{ year := 2015, month := 2, day := 24 }], sourceNote := "GNR 31, G. 38399 (with effect from 24 February 2015)," }
+  , { instrument := "GNR 317", gazette := "G. 38694", publicationDate := none, effectiveDates := [{ year := 2015, month := 5, day := 22 }], sourceNote := "GNR 317, G. 38694 (with effect from 22 May 2015)," }
+  , { instrument := "GNR 781", gazette := "G. 39148", publicationDate := none, effectiveDates := [{ year := 2015, month := 10, day := 2 }], sourceNote := "GNR 781, G. 39148 (with effect from 2 October 2015)," }
+  , { instrument := "GNR 3", gazette := "G. 39715", publicationDate := none, effectiveDates := [{ year := 2016, month := 3, day := 22 }], sourceNote := "GNR 3, G. 39715 (with effect from 22 March 2016)," }
+  , { instrument := "GNR 678", gazette := "G. 40045", publicationDate := none, effectiveDates := [{ year := 2016, month := 7, day := 4 }], sourceNote := "GNR 678, G. 40045 (with effect from 4 July 2016)," }
+  , { instrument := "GNR 1055", gazette := "G. 41142", publicationDate := none, effectiveDates := [{ year := 2017, month := 11, day := 1 }], sourceNote := "GNR 1055, G. 41142 (with effect from 1 November 2017)," }
+  , { instrument := "GNR 1272", gazette := "G. 41257", publicationDate := none, effectiveDates := [{ year := 2017, month := 12, day := 22 }], sourceNote := "GNR 1272, G. 41257 (with effect from 22 December 2017)," }
+  , { instrument := "GNR 1318", gazette := "G. 42064", publicationDate := none, effectiveDates := [{ year := 2019, month := 1, day := 10 }], sourceNote := "GNR 1318, G. 42064 (with effect from 10 January 2019)," }
+  , { instrument := "GNR 61", gazette := "G. 42186", publicationDate := none, effectiveDates := [{ year := 2019, month := 3, day := 11 }], sourceNote := "GNR 61, G. 42186 (with effect from 11 March 2019)," }
+  , { instrument := "GNR 842", gazette := "G. 42497", publicationDate := none, effectiveDates := [{ year := 2019, month := 7, day := 1 }], sourceNote := "GNR 842, G. 42497 (with effect from 1 July 2019)," }
+  , { instrument := "GNR 1343", gazette := "G. 42773", publicationDate := none, effectiveDates := [{ year := 2019, month := 11, day := 22 }], sourceNote := "GNR 1343, G. 42773 (with effect from 22 November 2019)," }
+  , { instrument := "GNR 107", gazette := "G. 43000", publicationDate := none, effectiveDates := [{ year := 2020, month := 3, day := 9 }], sourceNote := "GNR 107, G. 43000 (with effect from 9 March 2020)," }
+  , { instrument := "GNR 858", gazette := "G. 43592", publicationDate := none, effectiveDates := [{ year := 2020, month := 9, day := 11 }], sourceNote := "GNR 858, G. 43592 (with effect from 11 September 2020)," }
+  , { instrument := "GNR 1157", gazette := "G. 43856", publicationDate := none, effectiveDates := [{ year := 2020, month := 12, day := 1 }], sourceNote := "GNR 1157, G. 43856 (with effect from 1 December 2020)," }
+  , { instrument := "GNR 1603", gazette := "G. 45645", publicationDate := none, effectiveDates := [{ year := 2022, month := 2, day := 1 }], sourceNote := "GNR 1603, G. 45645 (with effect from 1 February 2022)," }
+  , { instrument := "GNR 2133", gazette := "G. 46475", publicationDate := none, effectiveDates := [{ year := 2022, month := 7, day := 8 }], sourceNote := "GNR 2133, G. 46475 (with effect from 8 July 2022)," }
+  , { instrument := "GNR 2413", gazette := "G. 46789", publicationDate := none, effectiveDates := [{ year := 2022, month := 10, day := 1 }], sourceNote := "GNR 2413, G. 46789 (with effect from 1 October 2022)," }
+  , { instrument := "GNR 3397", gazette := "G. 48571", publicationDate := some { year := 2023, month := 5, day := 12 }, effectiveDates := [{ year := 2023, month := 6, day := 19 }], sourceNote := "GNR 3397, G. 48571 of 12 May 2023 (with effect from 19 June 2023)," }
+  , { instrument := "GNR 4477", gazette := "G. 50272", publicationDate := some { year := 2024, month := 3, day := 8 }, effectiveDates := [{ year := 2024, month := 4, day := 12 }], sourceNote := "GNR 4477, G. 50272 of 8 March 2024 (with effect from 12 April 2024)," }
+  , { instrument := "GNR 5124", gazette := "G. 51056", publicationDate := some { year := 2024, month := 8, day := 16 }, effectiveDates := [{ year := 2024, month := 9, day := 20 }], sourceNote := "GNR 5124, G. 51056 of 16 August 2024 (with effect from 20 September 2024)," }
+  , { instrument := "GNR 5560", gazette := "G. 51627", publicationDate := some { year := 2024, month := 11, day := 22 }, effectiveDates := [{ year := 2024, month := 12, day := 27 }], sourceNote := "GNR 5560, G. 51627 of 22 November 2024 (with effect from 27 December 2024)," }
+  , { instrument := "GNR 6230", gazette := "G. 52750", publicationDate := some { year := 2025, month := 5, day := 30 }, effectiveDates := [{ year := 2025, month := 7, day := 4 }], sourceNote := "GNR 6230, G. 52750 of 30 May 2025 (with effect from 4 July 2025)." }
+  , { instrument := "GN R.6504", gazette := "GG 53149", publicationDate := some { year := 2025, month := 8, day := 15 }, effectiveDates := [{ year := 2025, month := 9, day := 19 }], sourceNote := "Rule 1 class-action definition and Rule 70 taxation procedure." }
+  , { instrument := "GN R.6753", gazette := "GG 53572", publicationDate := some { year := 2025, month := 10, day := 24 }, effectiveDates := [{ year := 2025, month := 11, day := 28 }], sourceNote := "Rule 68 sheriff tariff and Rule 70 attorney tariff." }
+  , { instrument := "GN R.6975", gazette := "GG 53897", publicationDate := some { year := 2025, month := 12, day := 24 }, effectiveDates := [{ year := 2026, month := 1, day := 30 }], sourceNote := "Rule 1 definitions; Rules 1A/1B and amendments to Rules 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62." }
+  , { instrument := "GN R.7531", gazette := "GG 54757", publicationDate := some { year := 2026, month := 5, day := 29 }, effectiveDates := [{ year := 2026, month := 7, day := 3 }], sourceNote := "Substitution of Rule 54 and insertion of First Schedule Form 16B." }
+  , { instrument := "GN R.7532", gazette := "GG 54757", publicationDate := some { year := 2026, month := 5, day := 29 }, effectiveDates := [{ year := 2026, month := 7, day := 3 }], sourceNote := "Amendment of Rule 49, including subrule (13)." } ]
+
+def validHistoricalAmendmentInstrument (r : HistoricalAmendmentInstrument) : Bool :=
+  r.effectiveDates.all validGregorianDate &&
+    match r.publicationDate with
+    | none => true
+    | some date => validGregorianDate date
+
+theorem amendment_instrument_chronology_has_123_records :
+    amendmentInstrumentChronology1965To2026.length = 123 := by
+  decide
+
+theorem amendment_instrument_chronology_dates_are_valid :
+    amendmentInstrumentChronology1965To2026.all validHistoricalAmendmentInstrument = true := by
+  decide
+
+theorem amendment_instrument_chronology_includes_july_2026_rule54 :
+    amendmentInstrumentChronology1965To2026.any (fun r =>
+      r.instrument == "GN R.7531" &&
+        r.effectiveDates.contains { year := 2026, month := 7, day := 3 }) = true := by
+  decide
+
+
 end SouthAfricanUniformRules
