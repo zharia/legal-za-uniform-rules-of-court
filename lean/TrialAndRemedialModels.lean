@@ -206,21 +206,26 @@ def ValidMedicalExaminationNotice (m : MedicalExaminationNotice) : Prop :=
 
 structure ExpertEvidenceNotice where
   plaintiffExpert : Bool
-  daysAfterCloseOfPleadings : Nat
+  noticeDaysAfterCloseOfPleadings : Nat
+  summaryDaysAfterCloseOfPleadings : Nat
   intentionNoticeDelivered : Prop
   summaryDelivered : Prop
   summaryByExpert : Prop
   summaryOwnWords : Prop
   statementOfTruth : Prop
+  beforeFirstCaseManagementConference : Prop
   courtLeaveOrPartyConsent : Prop
 
 def ValidExpertEvidenceNotice (e : ExpertEvidenceNotice) : Prop :=
-  (if e.plaintiffExpert then
-    e.daysAfterCloseOfPleadings ≤ 30
-   else
-    e.daysAfterCloseOfPleadings ≤ 60) ∧
-  e.intentionNoticeDelivered ∧ e.summaryDelivered ∧
-  e.summaryByExpert ∧ e.summaryOwnWords ∧ e.statementOfTruth ∨
+  ((if e.plaintiffExpert then
+      e.noticeDaysAfterCloseOfPleadings ≤ 30 ∧
+        e.summaryDaysAfterCloseOfPleadings ≤ 90
+    else
+      e.noticeDaysAfterCloseOfPleadings ≤ 60 ∧
+        e.summaryDaysAfterCloseOfPleadings ≤ 120) ∧
+    e.intentionNoticeDelivered ∧ e.summaryDelivered ∧
+    e.summaryByExpert ∧ e.summaryOwnWords ∧ e.statementOfTruth ∧
+    e.beforeFirstCaseManagementConference) ∨
   e.courtLeaveOrPartyConsent
 
 /-! ## Rule 39 — trial attendance and burden -/
@@ -269,16 +274,27 @@ def MayApplyForSettlementJudgment
 structure MagistratesCivilAppeal where
   daysAfterNotingToProsecute : Nat
   appealProsecuted : Prop
-  daysAfterNotingToApplyForHearingDate : Nat
+  appellantAppliedForHearingDate : Prop
+  daysAfterNotingAppellantApplied : Nat
+  respondentAppliedForHearingDate : Prop
+  daysAfterNotingRespondentApplied : Nat
   hearingDateApplicationMade : Prop
   daysBetweenHearingDateApplicationAndHearing : Nat
+  earlierHearingDateConsentedToInWriting : Prop
+  daysWrittenNoticeOfSetDown : Nat
 
 def ValidMagistratesCivilAppeal (a : MagistratesCivilAppeal) : Prop :=
   (a.appealProsecuted → a.daysAfterNotingToProsecute ≤ 60) ∧
-  (a.daysAfterNotingToApplyForHearingDate ≤ 40 →
-    a.hearingDateApplicationMade) ∧
+  (a.appellantAppliedForHearingDate →
+    a.daysAfterNotingAppellantApplied ≤ 40) ∧
+  (a.respondentAppliedForHearingDate →
+    a.daysAfterNotingRespondentApplied < 60) ∧
   (a.hearingDateApplicationMade →
-    a.daysBetweenHearingDateApplicationAndHearing ≥ 40)
+    (a.appellantAppliedForHearingDate ∨ a.respondentAppliedForHearingDate)) ∧
+  (a.hearingDateApplicationMade →
+    (a.daysBetweenHearingDateApplicationAndHearing ≥ 40 ∨
+      a.earlierHearingDateConsentedToInWriting)) ∧
+  (a.hearingDateApplicationMade → a.daysWrittenNoticeOfSetDown ≥ 20)
 
 theorem unprosecuted_appeal_lapses_after_sixty_days
     (a : MagistratesCivilAppeal)
