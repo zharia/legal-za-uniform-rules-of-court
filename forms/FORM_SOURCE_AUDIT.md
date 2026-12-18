@@ -26,7 +26,7 @@ The English portion of GN R.3397, GG 48571, contains complete form text on Gazet
 - **First Schedule (15):** Forms 1, 2A, 3, 7, 8, 11, 12, 13, 14, 15, 16, 18, 19, 20 and 21.
 - **Second Schedule (8):** Forms A, B, C, E, F, H, I and J.
 
-The Gazette itself is the controlling source for these 23 substituted forms. The 4 July 2025 consolidation omits their bodies, but the 2023 Gazette PDF contains them; the repository now includes a searchable English working transcription of all 23 bodies. Outside GN R.3397, 15 active forms remain: 14 First Schedule forms and Second Schedule Form D. Form 16B is separately supplied by GN R.7531/2026. Eight of the remaining 14 now have working transcriptions in [ADDITIONAL_FIRST_SCHEDULE_FORMS.md](ADDITIONAL_FIRST_SCHEDULE_FORMS.md): Forms 2, 2(A), 2B, 2C, 9, 10, 16A and 17. Forms 2, 2(A) and 17 are transcribed from the Department portal but remain of unresolved legal currency; the other five have Gazette provenance. Six active form bodies remain unsourced: Forms 20A, 21A, 25, 26 and 27, and Second Schedule Form D. The Lean catalogue proves the 14-form gap and the Department portal's 14/3/1/1 currency partition. It also proves the exact remaining identifiers: First Schedule Forms 2, 2(A), 2B, 2C, 9, 10, 16A, 17, 20A, 21A, 25, 26 and 27, plus Second Schedule Form D. The portal's Form 6 PDF is excluded because that form is repealed.
+The Gazette itself is the controlling source for these 23 substituted forms. The 4 July 2025 consolidation omits their bodies, but the 2023 Gazette PDF contains them; the repository now includes a searchable English working transcription of all 23 bodies. Outside GN R.3397, all 14 other active Schedule forms now have working text transcriptions in [ADDITIONAL_FIRST_SCHEDULE_FORMS.md](ADDITIONAL_FIRST_SCHEDULE_FORMS.md): First Schedule Forms 2, 2(A), 2B, 2C, 9, 10, 16A, 17, 20A, 21A, 25, 26 and 27, plus Second Schedule Form D. Form 16B is separately supplied by GN R.7531/2026. The 14-form list is transcription coverage, not a claim that all 14 are current, primary-source verified or fully modelled. Forms 2, 2(A) and 17 are Department portal transcriptions whose legal currency remains unresolved; Form 25 is transcribed from the 26 June 2009 Juta consolidation pending retrieval of GN R.518/2009's form page; Form D is transcribed from a SAFLII-hosted reproduction and requires authoritative confirmation. The other nine have Gazette provenance. Form 21 has been reconciled to GN R.5560/2024 and is separately transcribed in [FORM_21_CURRENT_2024.md](FORM_21_CURRENT_2024.md). The Lean catalogue proves the 14 additional identifiers, their 13/1 First/Second Schedule split, and the portal's currency categories. The portal's Form 6 PDF is excluded because that form is repealed.
 
 ## Currency check of all Department-hosted PDFs
 
@@ -80,7 +80,7 @@ The 23-form transcription closes the previously documented **transcription** gap
 - [x] Transcribed the substituted Form 16A from GN R.4477/2024 (effective 12 April 2024).
 - [x] Transcribed Form 17 from the Department portal PDF; retained legacy wording and flagged currentness as unresolved.
 - [ ] Proofread each transcription against the primary PDF page images and compare the three portal copies with any later Gazette substitution.
-- [ ] Source and transcribe Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D.
+- [x] Locate and transcribe Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D. - [ ] Retrieve and verify primary Gazette source text for Form 25 and an authoritative current source for Form D.
 
 The eight forms have working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS.md`. The three Department portal forms are text-available but not certified current. The five Gazette-derived forms are source-backed transcriptions, not yet independent proofread facsimiles.
 
@@ -94,3 +94,17 @@ The eight forms have working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS.md`. The t
 - [ ] Independently proofread the current Form 21 transcription against the Gazette page images.
 
 Form 21 is no longer a source/currency gap. Six active form bodies remain unsourced: Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D.
+
+
+## Remaining Schedule form bodies — transcription milestone — 18 December 2026
+
+- [x] Transcribed First Schedule Forms 20A and 21A from GN R.1272/2017 (effective 22 December 2017).
+- [x] Transcribed First Schedule Forms 26 and 27 from GN R.107/2020 (effective 9 March 2020).
+- [x] Transcribed First Schedule Form 25 from the 26 June 2009 Juta consolidation, which identifies GN R.518/2009 as the substitution instrument. The Gazette form page remains to be independently obtained.
+- [x] Transcribed Second Schedule Form D from the SAFLII-hosted reproduction. An authoritative current source check remains open.
+- [x] Completed working text availability for all 14 active Schedule forms outside the 23-form GN R.3397/2023 set.
+- [ ] Independently proofread all 37 form texts (23 GN R.3397 forms, 13 additional First Schedule forms, and Second Schedule Form D) against source page images.
+- [ ] Resolve legal currency of portal Forms 2, 2(A) and 17; retrieve GN R.518/2009 primary text for Form 25; confirm Form D against an authoritative source.
+- [ ] Build field-level form schemas and rule-to-form relationships in Lean; current proofs establish identifiers and transcription availability, not form semantics.
+
+The body-location/transcription gap is closed at working-text level. Source authority, currency, visual fidelity, field-level modelling and legal validation remain distinct open workstreams.
