@@ -11,6 +11,7 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 
 | Gazette | Notice | Publication | Effective date | Subject | Ingestion state |
 |---|---|---:|---:|---|---|
+| GG 48571, RG 11581 | GN R.3397 | 12 May 2023 | 19 June 2023 | Amendments to Rules 6, 8, 16–19, 21, 34, 36, 43, 46, 46A, 53, 58, 59, 67–71 and First/Second Schedule forms | Primary Gazette linked; broad rule and form changes recorded in the 2025 consolidation; form-level extraction remains a source task |
 | GG 52750, RG 11838 | GN R.6230 | 30 May 2025 | 4 July 2025 | Rules 41A, 68A and 70 | Source located; incorporate and reconcile against base text |
 | GG 53149, RG 11865 | GN R.6504 | 15 August 2025 | 19 September 2025 | Rule 1 class-action definition and Rule 70 taxation procedure (subrules 1–6) | Source history identified; class-action predicate added; taxation procedure models cover core notice, discretion, document request and wasted-cost gateways |
 | GG 53572, RG 11899 | GN R.6753 | 24 October 2025 | 28 November 2025 | Rule 68 sheriff tariff; substitution of Rule 70 attorney tariff | Gazette inspected; tariff update partially extracted; full item-by-item reconciliation outstanding |
@@ -22,6 +23,7 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 ## Source documents
 
 - Department of Justice, Rules Board notices index: https://justice.gov.za/rules_board/RB_Notices.html
+- GN R.3397, GG 48571 (12 May 2023), High Court amendments and Schedule forms: https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf
 - GN R.6975, GG 53897 (24 December 2025), High Court amendments: https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf
 - GN R.6753, GG 53572 (24 October 2025), Rules 68 and 70 tariffs: https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf
 - GN R.7532, GG 54757 (29 May 2026), Rule 49(13): https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf
