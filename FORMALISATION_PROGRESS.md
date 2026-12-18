@@ -36,9 +36,9 @@ The executable model is split across seven Lean modules: foundational rules, pro
 
 ### Rules 2–3A — court administration
 
-- [x] Rule 2 term/session boundary direction: commencement moves forward to a court day; conclusion moves backward.
-- [x] Rule 2 recess arrangement captures suspension of ordinary business, judicial availability and directed duties.
-- [x] Rule 3 registrar office hours and the narrower process/filing window are represented.
+- [x] Rule 2 term/session boundary direction and executable adjustment against a supplied date-ordered calendar, excluding weekends and public holidays.
+- [x] Rule 2 Gazette notice, recess suspension, minimum judge availability, directed duties and Judge President alternative-time/place powers.
+- [x] Rule 3 registrar office hours, distinct process windows (including notice of intention to defend until 16:00), and exceptional/judge-directed out-of-hours acceptance are represented.
 - [x] Rule 3A has a partial six-week notice and supporting-material model; remaining subrules are outstanding.
 
 ### Rules 4–5 — service and citation
