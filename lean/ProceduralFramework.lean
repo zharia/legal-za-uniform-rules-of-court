@@ -1104,6 +1104,13 @@ def directCalendarDeadlineExpiry (spec : DeadlineSpecification) :
       else none
   | _ => none
 
+def isSouthAfricanCourtDayDate (date : GregorianDate)
+    (additionalDeclaredHolidays : List GregorianDate := []) : Bool :=
+  match weekdayOfGregorianDate date with
+  | none => false
+  | some .saturday | some .sunday => false
+  | some _ => !isSouthAfricanPublicHoliday date additionalDeclaredHolidays
+
 def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
     (triggerDate : GregorianDate) (searchFuel : Nat)
     (adjustment : DeadlineExpiryAdjustment) (adjustmentFuel : Nat)
@@ -1135,9 +1142,7 @@ def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
                   match addGregorianDays baseDate offset with
                   | none => false
                   | some candidate =>
-                      match southAfricanCalendarDay candidate additionalDeclaredHolidays with
-                      | none => false
-                      | some classification => isCourtDayBool classification)
+                      isSouthAfricanCourtDayDate candidate additionalDeclaredHolidays)
               adjustmentOffset.bind (addGregorianDays baseDate)
   | .hours | .minutes | .months | .years | .courtFixedPeriod => none
 def southAfricanDeadlineSatisfiedBetween (spec : DeadlineSpecification)
