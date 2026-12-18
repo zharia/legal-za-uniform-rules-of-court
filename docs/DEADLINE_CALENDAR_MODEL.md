@@ -157,4 +157,4 @@ The 2024 Rule 46 execution-sale amendments now have explicit date models for:
 - the 25-day interested-party amendment, 20-day sheriff settlement, 15-day inspection/service, and 10-day notice/application milestones; and
 - the 24-hour notice required for an application to modify conditions of sale.
 
-The 2026 example crosses the observed Women's Day holiday for the backward sale-preparation windows. CI verification is pending.
+The 2026 example crosses the observed Women's Day holiday for the backward sale-preparation windows. The Rule 46 execution-sale date examples passed the full build and unfinished-proof/axiom guard in [CI #366](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50367624669).
