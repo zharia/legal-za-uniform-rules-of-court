@@ -638,6 +638,128 @@ structure DatedCourtCalendarDay where
   classification : CalendarDay
   deriving DecidableEq, Repr
 
+
+
+/-! ### Published High Court term/recess calendar
+
+The Judiciary's 2019 determination of sittings for specific courts publishes
+national High Court/Labour Court/Land Court term and recess windows through
+2027. These windows are not public holidays and are not substituted for
+division-specific practice directives or recess-duty rosters.
+-/
+
+structure CourtTermWindow where
+  year : Nat
+  termNumber : Nat
+  termStart : GregorianDate
+  termEnd : GregorianDate
+  recessStart : GregorianDate
+  recessEnd : GregorianDate
+  deriving DecidableEq, Repr
+
+inductive CourtTermStatus
+  | sittingTerm (year termNumber : Nat)
+  | recessAfterTerm (year termNumber : Nat)
+  deriving DecidableEq, Repr
+
+def courtDateBetweenInclusive (date startDate finishDate : GregorianDate) : Bool :=
+  match gregorianOrdinal date, gregorianOrdinal startDate, gregorianOrdinal finishDate with
+  | some d, some s, some f => decide (s ≤ d ∧ d ≤ f)
+  | _, _, _ => false
+
+def highCourtTermWindows2026To2027 : List CourtTermWindow :=
+  [ { year := 2026, termNumber := 1
+      termStart := { year := 2026, month := 1, day := 19 }
+      termEnd := { year := 2026, month := 3, day := 29 }
+      recessStart := { year := 2026, month := 3, day := 30 }
+      recessEnd := { year := 2026, month := 4, day := 12 } }
+  , { year := 2026, termNumber := 2
+      termStart := { year := 2026, month := 4, day := 13 }
+      termEnd := { year := 2026, month := 6, day := 21 }
+      recessStart := { year := 2026, month := 6, day := 22 }
+      recessEnd := { year := 2026, month := 7, day := 19 } }
+  , { year := 2026, termNumber := 3
+      termStart := { year := 2026, month := 7, day := 20 }
+      termEnd := { year := 2026, month := 9, day := 20 }
+      recessStart := { year := 2026, month := 9, day := 21 }
+      recessEnd := { year := 2026, month := 10, day := 4 } }
+  , { year := 2026, termNumber := 4
+      termStart := { year := 2026, month := 10, day := 5 }
+      termEnd := { year := 2026, month := 12, day := 6 }
+      recessStart := { year := 2026, month := 12, day := 7 }
+      recessEnd := { year := 2027, month := 1, day := 17 } }
+  , { year := 2027, termNumber := 1
+      termStart := { year := 2027, month := 1, day := 18 }
+      termEnd := { year := 2027, month := 3, day := 28 }
+      recessStart := { year := 2027, month := 3, day := 29 }
+      recessEnd := { year := 2027, month := 4, day := 11 } }
+  , { year := 2027, termNumber := 2
+      termStart := { year := 2027, month := 4, day := 12 }
+      termEnd := { year := 2027, month := 6, day := 20 }
+      recessStart := { year := 2027, month := 6, day := 21 }
+      recessEnd := { year := 2027, month := 7, day := 18 } }
+  , { year := 2027, termNumber := 3
+      termStart := { year := 2027, month := 7, day := 19 }
+      termEnd := { year := 2027, month := 9, day := 19 }
+      recessStart := { year := 2027, month := 9, day := 20 }
+      recessEnd := { year := 2027, month := 10, day := 3 } }
+  , { year := 2027, termNumber := 4
+      termStart := { year := 2027, month := 10, day := 4 }
+      termEnd := { year := 2027, month := 12, day := 5 }
+      recessStart := { year := 2027, month := 12, day := 6 }
+      recessEnd := { year := 2028, month := 1, day := 16 } } ]
+
+def highCourtTermStatus2026To2027 (date : GregorianDate) :
+    Option CourtTermStatus :=
+  match highCourtTermWindows2026To2027.find? (fun window =>
+      courtDateBetweenInclusive date window.termStart window.termEnd ||
+        courtDateBetweenInclusive date window.recessStart window.recessEnd) with
+  | none => none
+  | some window =>
+      if courtDateBetweenInclusive date window.termStart window.termEnd then
+        some (.sittingTerm window.year window.termNumber)
+      else
+        some (.recessAfterTerm window.year window.termNumber)
+
+theorem high_court_2026_april_5_is_first_recess :
+    highCourtTermStatus2026To2027
+      { year := 2026, month := 4, day := 5 } =
+      some (.recessAfterTerm 2026 1) := by decide
+
+theorem high_court_2026_april_13_starts_second_term :
+    highCourtTermStatus2026To2027
+      { year := 2026, month := 4, day := 13 } =
+      some (.sittingTerm 2026 2) := by decide
+
+theorem high_court_2027_march_29_starts_first_recess :
+    highCourtTermStatus2026To2027
+      { year := 2027, month := 3, day := 29 } =
+      some (.recessAfterTerm 2027 1) := by decide
+
+theorem high_court_2027_april_12_starts_second_term :
+    highCourtTermStatus2026To2027
+      { year := 2027, month := 4, day := 12 } =
+      some (.sittingTerm 2027 2) := by decide
+
+theorem high_court_2028_january_18_is_outside_published_window :
+    highCourtTermStatus2026To2027
+      { year := 2028, month := 1, day := 18 } = none := by decide
+
+theorem gregorian_easter_sunday_2027_is_28_march :
+    gregorianEasterSunday 2027 =
+      some { year := 2027, month := 3, day := 28 } := by decide
+
+theorem south_african_good_friday_2027_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2027, month := 3, day := 26 } = true := by decide
+
+theorem south_african_family_day_2027_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2027, month := 3, day := 29 } = true := by decide
+
+theorem south_african_human_rights_day_2027_observed_on_monday :
+    (southAfricanStatutoryPublicHolidays 2027).contains
+      { year := 2027, month := 3, day := 22 } := by decide
+
+
 /-- Build an inclusive, date-ordered South African national court-day
     calendar. One-off proclaimed holidays are explicit input. -/
 def southAfricanDatedCalendar (startDate finishDate : GregorianDate)
