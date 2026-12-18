@@ -103,7 +103,7 @@ Form 21 is no longer a source/currency gap. No active Schedule form body remains
 - [x] Transcribed First Schedule Form 25 and independently checked it against the primary GN R.518/2009 Gazette scan, pp. 64–65. Corrected the section 309C(9) heading and acknowledgement.
 - [x] Verified the Second Schedule Form D body against the Department of Justice-hosted original Rules PDF (Second Schedule, Form D). The latest AfricanLII consolidation dated 3 July 2026 continues to list Form D without a substitution annotation; retain the official source PDF as the body authority and the consolidation only as a current-version cross-check.
 - [x] Completed working text availability for all 14 active Schedule forms outside the 23-form GN R.3397/2023 set.
-- [ ] Independently proofread the remaining 37 active Schedule form texts against source page images (the other 22 GN R.3397 forms, 13 additional First Schedule forms, Form D and Form 16B). Form 25 is already image-checked against GN R.518/2009 pp. 64–65.
+- [ ] Independently proofread the remaining 37 active Schedule form texts against source page images (the 23 GN R.3397 forms, 12 additional First Schedule forms other than Form 25, Form D and Form 16B). Form 25 is already image-checked against GN R.518/2009 pp. 64–65.
 - [ ] Build field-level form schemas and rule-to-form relationships in Lean; current proofs establish identifiers and transcription availability, not form semantics.
 
 The body-location/transcription gap is closed at working-text level. Source authority, currency, visual fidelity, field-level modelling and legal validation remain distinct open workstreams.
