@@ -333,6 +333,7 @@ inductive DepartmentPortalFormCurrency
   | repealed
   | unresolvedOfficialCopy
   | laterVersionNeedsReconciliation
+  | currentGazetteVersion
   deriving DecidableEq, Repr
 
 structure DepartmentPortalFormRecord where
@@ -395,9 +396,9 @@ def departmentPortalFormAudit : List DepartmentPortalFormRecord :=
   , DepartmentPortalFormRecord.mk
       { schedule := .first, identifier := "21" }
       "Conditions of sale in execution of immovable property"
-      .laterVersionNeedsReconciliation
+      .currentGazetteVersion
       (some { year := 2024, month := 11, day := 22 })
-      "Department PDF dated 22 November 2024; reconcile with GN R.5560/2024 and current Rule 46."
+      "Department PDF dated 22 November 2024 matches Form 21 substituted by GN R.5560/2024, effective 27 December 2024; no later Form 21 substitution identified through 18 December 2026."
   , DepartmentPortalFormRecord.mk
       { schedule := .second, identifier := "A" }
       "Writ of execution - movable property, provisional sentence" .supersededByGN3397 none
@@ -442,10 +443,10 @@ theorem department_portal_audit_has_three_unresolved_active_pdfs :
     (departmentPortalFormAudit.filter
       (fun record => record.currency == .unresolvedOfficialCopy)).length = 3 := by decide
 
-theorem department_portal_audit_identifies_later_form_twenty_one_version :
+theorem department_portal_audit_identifies_current_form_twenty_one_version :
     (departmentPortalFormAudit.filter
       (fun record => record.form.identifier == "21")).all
-        (fun record => record.currency == .laterVersionNeedsReconciliation) = true := by decide
+        (fun record => record.currency == .currentGazetteVersion) = true := by decide
 
 
 /-! ## Additional First Schedule transcription coverage
