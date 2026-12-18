@@ -802,17 +802,30 @@ inductive MediationPosition
   deriving DecidableEq, Repr
 
 structure MediationNotice where
+  urgentApplication : Prop
+  courtDispensesWithNoticeCompliance : Prop
   initiatingPartyServedWithInitiatingProcess : Prop
   initiatingPartyPosition : MediationPosition
-  respondingPartyPositionServedByPleaOrAnswer : Prop
-  reasonsGiven : Prop
+  initiatingNoticeSubstantiallyInForm27 : Prop
+  initiatingPartyReasonsGiven : Prop
+  respondingPartyNoticeDeliveredByNoticeToDefendOrOpposeOrBeforePleaOrAnswer : Prop
+  respondingPartyPosition : MediationPosition
+  respondingNoticeServedOnEachInitiatingPartyOrAttorney : Prop
+  respondingNoticeSubstantiallyInForm27 : Prop
+  respondingPartyReasonsGiven : Prop
   noticeWithoutPrejudice : Prop
   notFiledWithRegistrar : Prop
 
 def ValidMediationNotice (m : MediationNotice) : Prop :=
-  m.initiatingPartyServedWithInitiatingProcess ∧
-  m.respondingPartyPositionServedByPleaOrAnswer ∧
-  m.reasonsGiven ∧ m.noticeWithoutPrejudice ∧ m.notFiledWithRegistrar
+  (m.urgentApplication ∧ m.courtDispensesWithNoticeCompliance) ∨
+  (m.initiatingPartyServedWithInitiatingProcess ∧
+    m.initiatingNoticeSubstantiallyInForm27 ∧
+    m.initiatingPartyReasonsGiven ∧
+    m.respondingPartyNoticeDeliveredByNoticeToDefendOrOpposeOrBeforePleaOrAnswer ∧
+    m.respondingNoticeServedOnEachInitiatingPartyOrAttorney ∧
+    m.respondingNoticeSubstantiallyInForm27 ∧
+    m.respondingPartyReasonsGiven ∧
+    m.noticeWithoutPrejudice ∧ m.notFiledWithRegistrar)
 
 theorem mediation_notice_is_not_filed_with_registrar
     (m : MediationNotice) (h : ValidMediationNotice m) :
@@ -820,12 +833,17 @@ theorem mediation_notice_is_not_filed_with_registrar
 
 structure MediationReferral where
   partiesAgree : Prop
+  beforeJudgment : Prop
   trialOrOpposedApplicationCommenced : Bool
   courtLeaveGranted : Prop
+  judgeOrCaseManagementJudgeOrCourtDirectsConsideration : Prop
 
 def ValidMediationReferral (m : MediationReferral) : Prop :=
-  m.partiesAgree ∧
-  (m.trialOrOpposedApplicationCommenced = false ∨ m.courtLeaveGranted)
+  (m.partiesAgree →
+    (m.beforeJudgment ∧
+      (m.trialOrOpposedApplicationCommenced = false ∨ m.courtLeaveGranted))) ∧
+  (m.judgeOrCaseManagementJudgeOrCourtDirectsConsideration →
+    m.beforeJudgment)
 
 theorem mediation_after_commencement_requires_leave
     (m : MediationReferral)
@@ -838,6 +856,110 @@ theorem mediation_after_commencement_requires_leave
       rw [hstarted] at this
       contradiction)
   · exact hleave
+
+
+structure MediationElectionMinuteAndAgreement where
+  partiesElectToMediate : Prop
+  jointMinuteSignedByParties : Prop
+  agreementToMediateEnteredBeforeCommencement : Prop
+  mediationConcludedWithinThirtyDays : Prop
+  courtExtendsPeriodForGoodCause : Prop
+  partiesShowGoodCauseForExtension : Prop
+  partyAppliesToLiftSuspensionForAbuse : Prop
+  courtLiftsSuspensionForAbuse : Prop
+
+def ValidMediationElectionMinuteAndAgreement
+    (m : MediationElectionMinuteAndAgreement) : Prop :=
+  m.partiesElectToMediate →
+    (m.jointMinuteSignedByParties ∧
+      m.agreementToMediateEnteredBeforeCommencement ∧
+      (m.mediationConcludedWithinThirtyDays ∨
+        (m.courtExtendsPeriodForGoodCause ∧
+          m.partiesShowGoodCauseForExtension))) ∧
+  (m.courtLiftsSuspensionForAbuse →
+    m.partyAppliesToLiftSuspensionForAbuse)
+
+structure PartialMediationElection where
+  multipleParties : Prop
+  somePartiesAgree : Prop
+  somePartiesRefuse : Prop
+  agreeingPartiesProceedWithoutRefusers : Prop
+  multipleIssues : Prop
+  onlySomeIssuesReferred : Prop
+  remainingIssuesContinueInLitigation : Prop
+
+def ValidPartialMediationElection (m : PartialMediationElection) : Prop :=
+  (m.multipleParties ∧ m.somePartiesAgree ∧ m.somePartiesRefuse →
+    m.agreeingPartiesProceedWithoutRefusers) ∧
+  (m.multipleIssues ∧ m.onlySomeIssuesReferred →
+    m.remainingIssuesContinueInLitigation)
+
+structure MediationTimeLimitSuspension where
+  jointMinuteSigned : Prop
+  mediationCommenced : Prop
+  timeLimitsSuspendedForAllPartiesToDispute : Prop
+  mediationConcluded : Prop
+  noticeOfCompletionDeliveredToRegistrarAndAllParties : Prop
+  noCompletionNoticeDelivered : Prop
+  courtOrJudgeExtendsSuspension : Prop
+  extensionNoticeGivenToAllPartiesWithinFiveDays : Prop
+  suspensionLapses : Prop
+
+def ValidMediationTimeLimitSuspension
+    (s : MediationTimeLimitSuspension) : Prop :=
+  (s.jointMinuteSigned ∧ s.mediationCommenced →
+    s.timeLimitsSuspendedForAllPartiesToDispute) ∧
+  (s.mediationConcluded →
+    (s.noticeOfCompletionDeliveredToRegistrarAndAllParties ∨
+      (s.noCompletionNoticeDelivered ∧ s.suspensionLapses))) ∧
+  (s.courtOrJudgeExtendsSuspension →
+    s.extensionNoticeGivenToAllPartiesWithinFiveDays) ∧
+  (s.noCompletionNoticeDelivered ∧ ¬ s.courtOrJudgeExtendsSuspension →
+    s.suspensionLapses)
+
+structure MediationConfidentiality where
+  communicationOrDisclosureAtMediation : Prop
+  disclosureRequiredByLaw : Prop
+  discoverableUnderRules : Prop
+  partiesAgreeToDisclosure : Prop
+  communicationDisclosedOrAdmittedInEvidence : Prop
+  withoutPrejudiceOfferDisclosedToCourtBeforeJudgment : Prop
+
+def ValidMediationConfidentiality (c : MediationConfidentiality) : Prop :=
+  (c.communicationOrDisclosureAtMediation ∧
+      ¬ c.disclosureRequiredByLaw ∧
+      ¬ c.discoverableUnderRules ∧ ¬ c.partiesAgreeToDisclosure →
+    ¬ c.communicationDisclosedOrAdmittedInEvidence) ∧
+  ¬ c.withoutPrejudiceOfferDisclosedToCourtBeforeJudgment
+
+structure MediationCompletionJointMinute where
+  mediationConcluded : Prop
+  partiesAndMediatorIssueMinuteWithinFiveDays : Prop
+  fullOrPartialSettlementOrUnsuccessfulRecorded : Prop
+  agreedIssuesNotRequiringCourtHearingIdentified : Prop
+  jointMinuteFiledWithRegistrar : Prop
+  settlementReached : Prop
+  Rule41AppliesMutatisMutandis : Prop
+
+def ValidMediationCompletionJointMinute
+    (m : MediationCompletionJointMinute) : Prop :=
+  m.mediationConcluded →
+    (m.partiesAndMediatorIssueMinuteWithinFiveDays ∧
+      m.fullOrPartialSettlementOrUnsuccessfulRecorded ∧
+      m.agreedIssuesNotRequiringCourtHearingIdentified ∧
+      m.jointMinuteFiledWithRegistrar ∧
+      (m.settlementReached → m.Rule41AppliesMutatisMutandis))
+
+structure MediationFeeAllocation where
+  partiesAgreeToDifferentFeeAllocation : Prop
+  mediatorFeesBorneEqually : Prop
+  feesAllocatedAsAgreedByParties : Prop
+
+def ValidMediationFeeAllocation (f : MediationFeeAllocation) : Prop :=
+  (f.partiesAgreeToDifferentFeeAllocation →
+    f.feesAllocatedAsAgreedByParties) ∧
+  (¬ f.partiesAgreeToDifferentFeeAllocation →
+    f.mediatorFeesBorneEqually)
 
 /-! ## Rules 45–46A — execution -/
 
