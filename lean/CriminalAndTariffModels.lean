@@ -207,13 +207,11 @@ def ValidUrgentSheriffInstruction (i : UrgentSheriffInstruction) : Prop :=
 structure IntermediaryCourtFee where
   appointedForWitnessInNonCriminalProceeding : Prop
   hoursOrPartsAttended : Nat
-  dailyMaximumApplies : Prop
   feeCentsClaimed : Nat
 
 def ValidIntermediaryCourtFee (f : IntermediaryCourtFee) : Prop :=
   f.appointedForWitnessInNonCriminalProceeding ∧
-  f.feeCentsClaimed ≤ f.hoursOrPartsAttended * 21000 ∧
-  (f.dailyMaximumApplies → f.feeCentsClaimed ≤ 168000)
+  f.feeCentsClaimed ≤ min (f.hoursOrPartsAttended * 21000) 168000
 
 structure IntermediaryTravelClaim where
   publicTransportUsed : Prop
