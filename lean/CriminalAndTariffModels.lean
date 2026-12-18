@@ -242,7 +242,6 @@ structure IntermediarySubsistenceClaim where
   subsistenceAllowanceClaimed : Prop
   travelDistanceKilometres : Nat
   travelTimeAllowanceHours : Nat
-  absenceHoursClaimed : Nat
   fullAbsencePeriodClaimed : Prop
 
 def ValidIntermediarySubsistenceClaim (s : IntermediarySubsistenceClaim) : Prop :=
@@ -252,8 +251,8 @@ def ValidIntermediarySubsistenceClaim (s : IntermediarySubsistenceClaim) : Prop 
   (s.subsistenceAllowanceClaimed → ¬ s.fareIncludesMealsAndAccommodation) ∧
   s.travelTimeAllowanceHours ≥
     24 * ((s.travelDistanceKilometres + 599) / 600) ∧
-  (s.subsistenceAllowanceClaimed →
-    (s.fullAbsencePeriodClaimed ∧ s.absenceHoursClaimed ≥ 24))
+  ((s.absentForTwentyFourHoursOrMore ∨ s.absentForLessThanTwentyFourHours) →
+    s.fullAbsencePeriodClaimed)
 
 /-! ## Rule 69 — legal-practitioner appearance tariff -/
 
