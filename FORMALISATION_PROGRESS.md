@@ -167,10 +167,12 @@ cannot responsibly be reconstructed from titles alone.
   exclusions, plus court-day regression examples.
 - [x] Represent the Rule 70 16 December–15 January excluded days in its
   inspection/objection period model and the taxation-set-down exceptions.
-- [ ] Complete Gregorian date arithmetic for hours, calendar days, court days,
-  clear days, calendar months and years, including leap years and end-of-month
-  rules. Keep the source's counting convention explicit rather than assuming
-  one universal rule.
+- [x] Add Gregorian elapsed-day arithmetic, leap-year handling, month/year
+  shifts and explicit clamp-to-month-end versus same-day-number policies.
+- [ ] Integrate Gregorian dates with each rule's trigger/expiry specification;
+  complete hour/minute arithmetic and clear-day/court-day date generation. Keep
+  each source rule's counting convention explicit rather than assuming one
+  universal rule.
 - [ ] Model South African public-holiday calendars, court recess dates,
   jurisdiction-specific court days and court-ordered variations as versioned
   data rather than generic Boolean assumptions.
