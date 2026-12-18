@@ -206,7 +206,8 @@ cannot responsibly be reconstructed from titles alone.
 - [x] Reconciled the visible Rule 68 fixed rates and percentage caps against GN R.6753; item 9 is R9.00/page and the two genuine ellipses (5(d)(xi), item 10) remain explicit. Rule 70 now has an effective-2025 overlay; D4 remains an express ellipsis.
 - [ ] Obtain the complete primary text and commencement clauses for GG 54757 RG 7531 and RG 7532; do not rely on catalogue descriptions as a substitute for the instruments.
 - [ ] Rebuild a current consolidated source layer and amendment chronology; the 4 July 2025 source snapshot remains unchanged and is not a current-law consolidation.
-- [ ] Implement all remaining GN R.6975 changes, including the detailed Rule 1B exceptions, Rules 4A, 6, 37, 37A, 49A, 50–53 and 62.
+- [x] Added Rule 1B registered-user contact maintenance, service-desk assistance and upload/outage/rejection paths; added GN R.6975 changes for Rules 4A, 6(12)(c), 37(6)(j) and 37A conference mode/record inclusion.
+- [ ] Implement remaining GN R.6975 changes: Rule 49A, 50–53 and 62, plus any remaining Rule 1B subrule exceptions.
 - [x] Lean CI #234 passed the full seven-module Lake build and unfinished-proof/axiom guard for the Rule 70 overlay and corrected Rule 68 caps (code commit c517005). The additional Rule 1B exception/failure-path refinement is on a newer commit and its own CI result remains pending.
 
 ### Current amendment ingestion progress (18 December 2026)
@@ -221,7 +222,7 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Full Rule 1B upload, system-failure, rejected-document and service-desk exception paths remain to be formalised.
 - [ ] Rule 49A, 50–53 and 62 changes under GN R.6975 remain to be fully modelled.
 - [ ] Rule 54 and Form 16B (GG 54757 RG 7531) and Rule 49(13) security-for-costs amendment (RG 7532) remain pending complete primary-instrument ingestion.
-- [ ] The newest code changes have not been confirmed by a successful CI run. Container-side cloning was unavailable because outbound DNS/network access failed; GitHub Actions has not returned a run for these exact commits.
+- [x] GitHub Actions #239 passed for the e-Justice registration/service-desk additions (Lean unfinished-proof guard and all seven-module Lake build). The Rule 4A/6/37/37A amendment models are newer and their CI run is pending.
 
 ### B. Schedules and source traceability
 
