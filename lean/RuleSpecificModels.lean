@@ -2033,18 +2033,42 @@ def ValidRule49ACriminalRecord2026
 
 structure Rule50AppealSetDown2026 where
   appealNoted : Prop
-  appellantAppliesWithin40Days : Prop
-  respondentAppliesBeforeExpiryOf60Days : Prop
+  appellantApplies : Prop
+  daysFromNotingAppealToAppellantApplication : Nat
+  respondentApplies : Prop
+  daysFromNotingAppealToRespondentApplication : Nat
   appellantFailedToApply : Prop
   noticeToAllOtherPartiesGiven : Prop
   addressesProvidedToRegistrar : Prop
 
 def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
   s.appealNoted →
-    ((s.appellantAppliesWithin40Days →
-        (s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar)) ∧
-      (s.respondentAppliesBeforeExpiryOf60Days →
-        s.appellantFailedToApply))
+    ((s.appellantApplies →
+        (s.daysFromNotingAppealToAppellantApplication ≤ 40 ∧
+          s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar)) ∧
+      (s.respondentApplies →
+        (s.appellantFailedToApply ∧
+          s.daysFromNotingAppealToRespondentApplication ≥ 1 ∧
+          s.daysFromNotingAppealToRespondentApplication ≤ 60 ∧
+          s.noticeToAllOtherPartiesGiven ∧ s.addressesProvidedToRegistrar)))
+
+theorem rule50_appellant_setdown_application_within_40_days
+    (s : Rule50AppealSetDown2026)
+    (h : ValidRule50AppealSetDown2026 s)
+    (hNoted : s.appealNoted)
+    (hApplied : s.appellantApplies) :
+    s.daysFromNotingAppealToAppellantApplication ≤ 40 :=
+  (h hNoted).1 hApplied |>.1
+
+theorem rule50_respondent_setdown_application_before_60_day_expiry
+    (s : Rule50AppealSetDown2026)
+    (h : ValidRule50AppealSetDown2026 s)
+    (hNoted : s.appealNoted)
+    (hApplied : s.respondentApplies) :
+    s.daysFromNotingAppealToRespondentApplication ≥ 1 ∧
+      s.daysFromNotingAppealToRespondentApplication ≤ 60 := by
+  rcases (h hNoted).2 hApplied with ⟨_, hAfter, hBefore, _, _⟩
+  exact ⟨hAfter, hBefore⟩
 
 inductive Rule51ServiceChannel2026
   | eJustice
