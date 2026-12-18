@@ -1260,12 +1260,23 @@ def southAfricanDeadlineCalendar (startDate finishDate : GregorianDate)
 def countSouthAfricanDeadlineDays (spec : DeadlineSpecification)
     (triggerDate expiryDate : GregorianDate)
     (additionalExcludedDates : List GregorianDate := []) :
-    Option Nat :=
-  match spec.requirement.unit with
-  | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
-      (southAfricanDeadlineCalendar triggerDate expiryDate
-        additionalExcludedDates).map (countDeadlineDays spec)
-  | .hours | .minutes | .months | .years | .courtFixedPeriod => none
+    Option Nat := do
+  if ![TimeUnit.calendarDays, .courtDays, .clearCalendarDays, .clearCourtDays].contains
+      spec.requirement.unit then
+    none
+  else
+    let entries ← southAfricanDatedCalendar triggerDate expiryDate additionalExcludedDates
+    let afterTrigger :=
+      if spec.requirement.startsAfterTrigger || spec.firstDayExcluded then
+        entries.drop 1
+      else entries
+    let bounded :=
+      if spec.lastDayIncluded then afterTrigger
+      else afterTrigger.take (afterTrigger.length - 1)
+    let eligible := bounded.filter (fun entry =>
+      !additionalExcludedDates.contains entry.date &&
+        isEligibleDeadlineDay spec entry.classification)
+    some eligible.length
 
 inductive DeadlineExpiryAdjustment
   | none
