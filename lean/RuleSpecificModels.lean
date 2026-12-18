@@ -196,12 +196,12 @@ structure DiscoveryDemand where
 
 def ValidDiscoveryDemand (d : DiscoveryDemand) : Prop :=
   d.actionProceeding ∧ d.writtenNotice ∧
-  d.afterCloseOfPleadingsOrLeave ∧ d.daysToDiscovery ≥ 20 ∧
+  d.afterCloseOfPleadingsOrLeave ∧ d.daysToDiscovery ≤ 20 ∧
   d.discoveryOnOath
 
 theorem discovery_demand_has_twenty_day_response_period
     (d : DiscoveryDemand) (h : ValidDiscoveryDemand d) :
-    d.daysToDiscovery ≥ 20 := h.2.2.2.1
+    d.daysToDiscovery ≤ 20 := h.2.2.2.1
 
 /-! ## Rule 37 — pre-trial conference -/
 
