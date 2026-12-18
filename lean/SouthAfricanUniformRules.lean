@@ -184,7 +184,7 @@ theorem delivered_implies_original_filed (d : Delivery)
 
 theorem service_without_filing_is_not_delivery
     (d : Delivery)
-    (hservice : ∀ partyId, partyId ∈ d.parties → d.copiesServedOn partyId)
+    (_hservice : ∀ partyId, partyId ∈ d.parties → d.copiesServedOn partyId)
     (hnotfiled : ¬ d.originalFiledWithRegistrar) :
     ¬ IsDelivered d := by
   intro h
@@ -428,7 +428,7 @@ structure RuleBacked (α : Type) where
 
 /-- Court-day counting is represented by filtering to court days. -/
 def countCourtDays (days : List CalendarDay) : Nat :=
-  (days.filter IsCourtDay).length
+  (days.filter (fun d => decide (IsCourtDay d))).length
 
 theorem court_day_count_le_calendar_day_count (days : List CalendarDay) :
     countCourtDays days ≤ days.length := by
