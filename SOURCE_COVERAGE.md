@@ -48,9 +48,9 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 33 | Special cases and adjudication upon points of law | 2354 | Partial model |
 | 34 | Offer to settle | 2398 | Partial model |
 | 34A | Interim payments | 2491 | Partial model |
-| 35 | Discovery, inspection and production of documents | 2556 | Catalogue only |
+| 35 | Discovery, inspection and production of documents | 2556 | Partial model |
 | 36 | Inspections, examinations and expert testimony | 2725 | Catalogue only |
-| 37 | Pre-trial conference | 2907 | Catalogue only |
+| 37 | Pre-trial conference | 2907 | Partial model |
 | 37A | Judicial case management | 3021 | Catalogue only |
 | 37B | Administrative archiving | 3220 | Partial model |
 | 38 | Procuring evidence for trial | 3257 | Catalogue only |
@@ -58,7 +58,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 39 | Trial | 3430 | Catalogue only |
 | 40 | Legal assistance to indigent persons | 3569 | Catalogue only |
 | 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Catalogue only |
-| 41A | Mediation as a dispute resolution mechanism | 3695 | Catalogue only |
+| 41A | Mediation as a dispute resolution mechanism | 3695 | Partial model |
 | 42 | Variation and rescission of orders | 3835 | Partial model |
 | 43 | Interim relief in matrimonial matters | 3856 | Partial model |
 | 44 | Divorce actions and annulment of marriages | 3915 | Partial model |
