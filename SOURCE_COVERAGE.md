@@ -49,15 +49,15 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 34 | Offer to settle | 2398 | Partial model |
 | 34A | Interim payments | 2491 | Partial model |
 | 35 | Discovery, inspection and production of documents | 2556 | Partial model |
-| 36 | Inspections, examinations and expert testimony | 2725 | Catalogue only |
+| 36 | Inspections, examinations and expert testimony | 2725 | Partial model |
 | 37 | Pre-trial conference | 2907 | Partial model |
 | 37A | Judicial case management | 3021 | Catalogue only |
 | 37B | Administrative archiving | 3220 | Partial model |
 | 38 | Procuring evidence for trial | 3257 | Catalogue only |
 | 38A | Referral of particular matters for investigation by referee | 3384 | Partial model |
-| 39 | Trial | 3430 | Catalogue only |
+| 39 | Trial | 3430 | Partial model |
 | 40 | Legal assistance to indigent persons | 3569 | Catalogue only |
-| 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Catalogue only |
+| 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Partial model |
 | 41A | Mediation as a dispute resolution mechanism | 3695 | Partial model |
 | 42 | Variation and rescission of orders | 3835 | Partial model |
 | 43 | Interim relief in matrimonial matters | 3856 | Partial model |
@@ -70,10 +70,10 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 48 | Review of taxation | 4723 | Catalogue only |
 | 49 | Civil appeals from the High Court | 4796 | Catalogue only |
 | 49A | Criminal appeals to the full court | 4986 | Catalogue only |
-| 50 | Civil appeals from magistrates’ courts | 5042 | Catalogue only |
+| 50 | Civil appeals from magistrates’ courts | 5042 | Partial model |
 | 51 | Criminal appeals from magistrates’ courts | 5166 | Catalogue only |
 | 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Catalogue only |
-| 53 | Reviews | 5255 | Catalogue only |
+| 53 | Reviews | 5255 | Partial model |
 | 54 | Criminal proceedings – Provincial and local divisions | 5324 | Catalogue only |
 | 55 | Criminal proceedings – Circuit Court | 5387 | Catalogue only |
 | 56 | Criminal proceedings – General | 5437 | Catalogue only |
