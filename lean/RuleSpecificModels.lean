@@ -1599,10 +1599,40 @@ def EJusticeAppliesByDefault (c : EJusticeCourtContext) : Prop :=
 
 def ValidChannelForExistingCase
     (c : EJusticeCourtContext) (channel : CourtFilingChannel) : Prop :=
-  channel = .conventional ∨
-    (channel = .eJustice ∧
-      (¬ c.caseCommencedBeforeSystem ∨ c.partiesAgreeToEJustice ∨
-        c.presidingJudgeDirectsEJustice))
+  (c.systemOperationalInCourt →
+    (if c.caseCommencedBeforeSystem then
+      channel = .conventional ∨
+        (channel = .eJustice ∧
+          (c.partiesAgreeToEJustice ∨ c.presidingJudgeDirectsEJustice))
+    else channel = .eJustice)) ∧
+  (¬ c.systemOperationalInCourt → channel = .conventional)
+
+theorem ejustice_operational_court_requires_ejustice_for_new_cases
+    (c : EJusticeCourtContext) (channel : CourtFilingChannel)
+    (hOperational : c.systemOperationalInCourt)
+    (hNewCase : ¬ c.caseCommencedBeforeSystem)
+    (hValid : ValidChannelForExistingCase c channel) :
+    channel = .eJustice := by
+  exact hValid.1 hOperational |>.elim (fun h => False.elim (hNewCase (by assumption))) id
+
+theorem ejustice_legacy_case_may_remain_conventional
+    (c : EJusticeCourtContext) (hOperational : c.systemOperationalInCourt)
+    (hLegacy : c.caseCommencedBeforeSystem) :
+    ValidChannelForExistingCase c .conventional := by
+  constructor
+  · intro _
+    simp [hLegacy]
+  · intro h
+    exact False.elim (h hOperational)
+
+theorem ejustice_legacy_case_requires_agreement_or_judicial_direction
+    (c : EJusticeCourtContext) (hOperational : c.systemOperationalInCourt)
+    (hLegacy : c.caseCommencedBeforeSystem)
+    (hValid : ValidChannelForExistingCase c .eJustice) :
+    c.partiesAgreeToEJustice ∨ c.presidingJudgeDirectsEJustice := by
+  have h := hValid.1 hOperational
+  simp [hLegacy] at h
+  exact h.2
 
 structure EJusticeServiceContext where
   servingPartyRegistered : Prop
