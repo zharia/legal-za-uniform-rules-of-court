@@ -37,7 +37,7 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 ### Remaining work and acceptance criteria
 
 - [x] Added a six-declaration Form 27 schema to `lean/ScheduleFormCatalogue.lean`, capturing party/capacity, case number, division, mediation election, reasons and signature/date. The Form 27 schema passed the full Lean build and unfinished-proof/axiom guard in [CI #50411636684](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50411636684).
-- [x] The refreshed 1,454-declaration Lean provenance inventory and 38-form crosswalk passed all legal consistency checks and Chromium browser acceptance tests in [Pages CI #50411874764](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50411874764).
+- [x] The refreshed 1,454-declaration Lean provenance inventory and 38-form crosswalk passed all legal consistency checks and Chromium browser acceptance tests in [Pages CI #50412030749](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50412030749).
 
 - [x] Added `docs/FORM_RULE_TRACEABILITY.md`, a 38-form explicit Rule-reference crosswalk with current-version source mapping (29 First Schedule, 9 Second Schedule). Pages CI now checks the complete active-form count and Schedule split. This is a textual crosswalk, not a complete governing-Rule analysis or field-level validation schema.
 
