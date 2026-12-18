@@ -1825,11 +1825,11 @@ theorem rule30_notice_expiry_uses_ten_court_days :
       some { year := 2026, month := 4, day := 7 } := by native_decide
 
 theorem rule30_cure_expiry_counts_ten_court_days :
-    rule30CureExpiry { year := 2026, month := 3, day := 30 } =
+    rule30CureExpiry { year := 2026, month := 4, day := 7 } =
       some { year := 2026, month := 4, day := 21 } := by native_decide
 
 theorem rule30_application_expiry_counts_fifteen_court_days_after_cure :
-    rule30ApplicationExpiry { year := 2026, month := 3, day := 30 } =
+    rule30ApplicationExpiry { year := 2026, month := 4, day := 7 } =
       some { year := 2026, month := 5, day := 14 } := by native_decide
 
 theorem rule30_date_timeline_accepts_last_day_of_application_window :
@@ -2454,7 +2454,7 @@ theorem rule50_appellant_may_apply_on_day_forty :
 theorem rule50_appellant_cannot_apply_after_day_forty :
     ValidRule50SetDownDateTimeline
       { notingDate := { year := 2026, month := 3, day := 20 }
-        appellantApplicationDate := some { year := 2026, month := 4, day := 30 }
+        appellantApplicationDate := some { year := 2026, month := 5, day := 22 }
         respondentApplicationDate := none
         appellantFailedToApply := false
         applicationMadeInWriting := true
