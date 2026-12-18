@@ -994,6 +994,50 @@ def countSouthAfricanDeadlineDays (spec : DeadlineSpecification)
         additionalDeclaredHolidays).map (countDeadlineDays spec)
   | .hours | .minutes | .months | .years | .courtFixedPeriod => none
 
+inductive DeadlineExpiryAdjustment
+  | none
+  | nextCourtDay
+  deriving DecidableEq, Repr
+
+/-- Resolve a day-based rule deadline to a Gregorian date. The caller supplies
+    bounded search fuel and explicitly chooses whether the general next-court-
+    day extension applies. This avoids silently applying Rule 1 to exceptions. -/
+def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
+    (triggerDate : GregorianDate) (searchFuel : Nat)
+    (adjustment : DeadlineExpiryAdjustment) (adjustmentFuel : Nat)
+    (additionalDeclaredHolidays : List GregorianDate := []) :
+    Option GregorianDate :=
+  match spec.requirement.unit with
+  | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
+      let expiryOffset := (List.range (searchFuel + 1)).find? (fun offset =>
+        match addGregorianDays triggerDate offset with
+        | none => false
+        | some candidate =>
+            match countSouthAfricanDeadlineDays spec triggerDate candidate
+                additionalDeclaredHolidays with
+            | none => false
+            | some counted => spec.requirement.amount ≤ counted)
+      match expiryOffset with
+      | none => none
+      | some offset =>
+          match addGregorianDays triggerDate offset with
+          | none => none
+          | some baseExpiry =>
+              match adjustment with
+              | .none => some baseExpiry
+              | .nextCourtDay =>
+                  let adjustmentOffset := (List.range (adjustmentFuel + 1)).find?
+                    (fun offset =>
+                      match addGregorianDays baseExpiry offset with
+                      | none => false
+                      | some candidate =>
+                          match southAfricanCalendarDay candidate
+                              additionalDeclaredHolidays with
+                          | none => false
+                          | some classification => isCourtDayBool classification)
+                  adjustmentOffset.bind (addGregorianDays baseExpiry)
+  | .hours | .minutes | .months | .years | .courtFixedPeriod => none
+
 def southAfricanDeadlineSatisfiedBetween (spec : DeadlineSpecification)
     (triggerDate expiryDate : GregorianDate)
     (additionalDeclaredHolidays : List GregorianDate := []) : Option Bool :=
@@ -1018,6 +1062,31 @@ theorem calendar_day_period_counts_weekend_and_holiday_dates :
         excludesPublicHolidays := false }
       { year := 2026, month := 4, day := 2 }
       { year := 2026, month := 4, day := 8 } = some 6 := by decide
+
+def exampleChristmasCalendarDayDeadline : DeadlineSpecification :=
+  { exampleRule19Deadline with
+    requirement := { amount := 1, unit := .calendarDays, startsAfterTrigger := true }
+    excludesPublicHolidays := false }
+
+theorem rule1_adjusts_saturday_expiry_to_next_court_day :
+    resolveSouthAfricanDeadlineExpiry exampleChristmasCalendarDayDeadline
+      { year := 2026, month := 12, day := 25 } 3 .nextCourtDay 5 =
+      some { year := 2026, month := 12, day := 28 } := by decide
+
+theorem rule1_adjusts_sunday_expiry_past_observed_public_holiday :
+    resolveSouthAfricanDeadlineExpiry exampleChristmasCalendarDayDeadline
+      { year := 2027, month := 12, day := 25 } 3 .nextCourtDay 5 =
+      some { year := 2027, month := 12, day := 28 } := by decide
+
+theorem deadline_without_rule1_adjustment_retains_calendar_expiry :
+    resolveSouthAfricanDeadlineExpiry exampleChristmasCalendarDayDeadline
+      { year := 2026, month := 12, day := 25 } 3 .none 5 =
+      some { year := 2026, month := 12, day := 26 } := by decide
+
+theorem court_day_deadline_resolves_to_actual_date :
+    resolveSouthAfricanDeadlineExpiry exampleRule19Deadline
+      { year := 2026, month := 4, day := 2 } 8 .none 5 =
+      some { year := 2026, month := 4, day := 8 } := by decide
 
 theorem non_day_deadline_units_are_not_approximated_as_days :
     countSouthAfricanDeadlineDays
