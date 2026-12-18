@@ -1579,4 +1579,65 @@ theorem rule30A_court_order_requires_valid_notice_and_continuing_default
     o.validDefaultNotice ∧ o.defaultRemainsAfterTenDayPeriod ∧
       o.applicationOnNotice := h horder
 
+
+/-! ## 2025 e-Justice amendments — Rules 1, 1A and 1B
+Source: GN R.6975, GG 53897, effective 30 January 2026.
+-/
+inductive CourtFilingChannel
+  | conventional
+  | eJustice
+  deriving DecidableEq, Repr
+
+structure EJusticeCourtContext where
+  systemOperationalInCourt : Prop
+  caseCommencedBeforeSystem : Prop
+  partiesAgreeToEJustice : Prop
+  presidingJudgeDirectsEJustice : Prop
+
+def EJusticeAppliesByDefault (c : EJusticeCourtContext) : Prop :=
+  c.systemOperationalInCourt
+
+def ValidChannelForExistingCase
+    (c : EJusticeCourtContext) (channel : CourtFilingChannel) : Prop :=
+  channel = .conventional ∨
+    (channel = .eJustice ∧
+      (¬ c.caseCommencedBeforeSystem ∨ c.partiesAgreeToEJustice ∨
+        c.presidingJudgeDirectsEJustice))
+
+structure EJusticeServiceContext where
+  servingPartyRegistered : Prop
+  recipientRegistered : Prop
+  sheriffService : Prop
+  courtOrdersOtherMethod : Prop
+  eJusticeService : Prop
+  conventionalService : Prop
+
+def ValidEJusticeService (s : EJusticeServiceContext) : Prop :=
+  (s.servingPartyRegistered ∧ s.recipientRegistered ∧
+      ¬ s.sheriffService ∧ ¬ s.courtOrdersOtherMethod →
+        s.eJusticeService) ∧
+    (¬ (s.servingPartyRegistered ∧ s.recipientRegistered) →
+        s.conventionalService)
+
+theorem registered_user_service_uses_ejustice_unless_exception
+    (s : EJusticeServiceContext)
+    (h : ValidEJusticeService s)
+    (hboth : s.servingPartyRegistered ∧ s.recipientRegistered)
+    (hsheriff : ¬ s.sheriffService)
+    (hnoOrder : ¬ s.courtOrdersOtherMethod) :
+    s.eJusticeService := h.1 ⟨hboth.1, hboth.2, hsheriff, hnoOrder⟩
+
+structure Rule49LeaveApplication2026 where
+  applicationWithin15DaysOfOrder : Prop
+  reasonsDeliveredLater : Prop
+  applicationWithin15DaysOfLaterReasons : Prop
+  goodCauseExtensionGranted : Prop
+
+def ValidRule49LeaveApplication2026
+    (a : Rule49LeaveApplication2026) : Prop :=
+  a.applicationWithin15DaysOfOrder ∨
+    (a.reasonsDeliveredLater ∧ a.applicationWithin15DaysOfLaterReasons) ∨
+    a.goodCauseExtensionGranted
+
+
 end SouthAfricanUniformRules
