@@ -389,4 +389,11 @@ The source formalisation is complete only when:
 - [x] Modelled Rule 6(5)(b)(iii)(aa)'s 21 December–7 January exclusion for notice of intention to oppose, answering affidavits and replying affidavits.
 - [x] Added Rule 6(5)(f)'s five-court-day application-to-set-down period after the applicable affidavit/notice trigger.
 - [x] Kept the separate 10-court-day minimum hearing notice period free of that seasonal exclusion, as the proviso does not extend it.
-- [x] Added year-boundary regression dates for notice to oppose, answering affidavit, replying affidavit, hearing minimum and five-day set-down application; the new five-day theorem passed the full build and unfinished-proof/axiom guard in [CI #353](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50365043504); the additional excluded-date fast-path regression is pending.
+- [x] Added year-boundary regression dates for notice to oppose, answering affidavit, replying affidavit, hearing minimum and five-day set-down application; the new five-day theorem passed the full build and unfinished-proof/axiom guard in [CI #353](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50365043504); the additional excluded-date fast-path regression passed [CI #357](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50365586632).
+
+
+## 18. Rule 49(6) appeal set-down date windows (18 December 2026)
+
+- [x] Added a 60-court-day appellant set-down deadline from delivery of the notice of appeal.
+- [x] Added the respondent's distinct 10-court-day window beginning after expiry of the appellant's 60-court-day period; this differs from Rule 50(4)(b), where the respondent may apply earlier.
+- [x] Added 2026 proofs for appellant day 60, respondent day 1 and day 10 after expiry, and rejection on day 11; CI verification pending.
