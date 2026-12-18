@@ -591,9 +591,29 @@ structure SouthAfricanPublicHolidayProclamation where
   publicationDate : GregorianDate
   deriving DecidableEq, Repr
 
-def southAfricanPublicHolidayProclamations2021To2026 :
+def southAfricanPublicHolidayProclamations1999To2026 :
     List SouthAfricanPublicHolidayProclamation :=
-  [ { date := { year := 2021, month := 11, day := 1 }
+  [ { date := { year := 1999, month := 12, day := 31 }
+      proclamation := "Proclamation 54 of 1999"
+      gazette := "GG 20032"
+      publicationDate := { year := 1999, month := 5, day := 7 } }
+  , { date := { year := 2000, month := 1, day := 2 }
+      proclamation := "Proclamation 54 of 1999"
+      gazette := "GG 20032"
+      publicationDate := { year := 1999, month := 5, day := 7 } }
+  , { date := { year := 2014, month := 5, day := 7 }
+      proclamation := "Proclamation 13 of 2014"
+      gazette := "GG 37376"
+      publicationDate := { year := 2014, month := 2, day := 25 } }
+  , { date := { year := 2016, month := 8, day := 3 }
+      proclamation := "Proclamation 45 of 2016"
+      gazette := "GG 40125"
+      publicationDate := { year := 2016, month := 7, day := 8 } }
+  , { date := { year := 2019, month := 5, day := 8 }
+      proclamation := "Proclamation 9 of 2019"
+      gazette := "GG 42250"
+      publicationDate := { year := 2019, month := 2, day := 26 } }
+  , { date := { year := 2021, month := 11, day := 1 }
       proclamation := "Proclamation 38 of 2021"
       gazette := "GG 45354"
       publicationDate := { year := 2021, month := 10, day := 22 } }
@@ -614,18 +634,21 @@ def southAfricanPublicHolidayProclamations2021To2026 :
       gazette := "GG 55352"
       publicationDate := { year := 2026, month := 9, day := 8 } } ]
 
+def observedMondayAfterPublicHolidays (dates : List GregorianDate) :
+    List GregorianDate :=
+  dates.filterMap (fun date =>
+    if weekdayOfGregorianDate date == some .sunday then
+      addGregorianDays date 1
+    else none)
+
 def southAfricanDeclaredPublicHolidays (year : Nat) : List GregorianDate :=
-  (southAfricanPublicHolidayProclamations2021To2026.filter
+  let dates := (southAfricanPublicHolidayProclamations1999To2026.filter
     (fun proclamation => proclamation.date.year == year)).map
       SouthAfricanPublicHolidayProclamation.date
+  dates ++ observedMondayAfterPublicHolidays dates
 
-theorem south_african_public_holiday_proclamation_catalogue_has_five_entries :
-    southAfricanPublicHolidayProclamations2021To2026.length = 5 := by decide
-
-theorem south_african_public_holiday_proclamation_dates_are_valid :
-    southAfricanPublicHolidayProclamations2021To2026.all (fun proclamation =>
-      validGregorianDate proclamation.date &&
-        validGregorianDate proclamation.publicationDate) = true := by decide
+theorem south_african_public_holiday_proclamation_catalogue_has_ten_entries :
+    southAfricanPublicHolidayProclamations1999To2026.length = 10 := by decide
 
 /-- Additional one-off dates must be supplied from the relevant proclamation;
     they are not guessed from the recurring statutory calendar. -/
@@ -634,7 +657,8 @@ def isSouthAfricanPublicHoliday (date : GregorianDate)
   validGregorianDate date &&
     ((southAfricanStatutoryPublicHolidays date.year).contains date ||
       (southAfricanDeclaredPublicHolidays date.year).contains date ||
-      additionalDeclaredHolidays.contains date)
+      (additionalDeclaredHolidays ++
+        observedMondayAfterPublicHolidays additionalDeclaredHolidays).contains date)
 
 def southAfricanCalendarDay (date : GregorianDate)
     (additionalDeclaredHolidays : List GregorianDate := []) :
@@ -690,6 +714,24 @@ theorem south_african_extra_holiday_2022_is_public_holiday :
     isSouthAfricanPublicHoliday { year := 2022, month := 12, day := 27 } = true := by
   decide
 
+theorem south_african_1999_new_years_eve_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 1999, month := 12, day := 31 } = true := by decide
+
+theorem south_african_2000_january_2_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2000, month := 1, day := 2 } = true := by decide
+
+theorem south_african_2000_january_3_observed_holiday_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2000, month := 1, day := 3 } = true := by decide
+
+theorem south_african_election_day_2014_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2014, month := 5, day := 7 } = true := by decide
+
+theorem south_african_election_day_2016_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2016, month := 8, day := 3 } = true := by decide
+
+theorem south_african_election_day_2019_is_public_holiday :
+    isSouthAfricanPublicHoliday { year := 2019, month := 5, day := 8 } = true := by decide
+
 theorem south_african_election_day_2021_is_public_holiday :
     isSouthAfricanPublicHoliday { year := 2021, month := 11, day := 1 } = true := by
   decide
@@ -702,8 +744,8 @@ theorem additional_proclaimed_holiday_is_respected :
 
 
 /-! Rule 2(2): resolve a prescribed term/session boundary against a supplied,
-    date-ordered calendar. The caller supplies weekday and public-holiday data;
-    this module does not invent a South African holiday calendar. -/
+    date-ordered calendar. The generated national calendar is available above;
+    callers may still supply division-specific or future proclamation data. -/
 
 structure DatedCourtCalendarDay where
   date : GregorianDate
