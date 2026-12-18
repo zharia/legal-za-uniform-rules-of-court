@@ -517,7 +517,7 @@ def ValidMedicalExaminationObjection
       (o.objectionToPlaceDateOrTime →
         o.alternativeDateTimeOrPlaceFurnishedIfRelevant) ∧
       (o.objectionToExpenses →
-        o.increasedExpenseParticularsFurnishedIfRelevant)) ∧
+        o.increasedExpenseParticularsFurnishedIfRelevant))) ∧
   (o.noObjectionDeliveredWithinFiveDays →
     o.deemedAgreementToNoticeTerms) ∧
   (o.applicantRegardsObjectionAsUnfounded →
