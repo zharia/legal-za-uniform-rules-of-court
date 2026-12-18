@@ -7,7 +7,7 @@
 
 | # | Acceptance criterion | Disposition | Evidence / remaining closure condition |
 |---:|---|---|---|
-| 1 | Form 25 primary Gazette source | **Open** | The official South African Government notices index confirms GN R.518 in GG 32208 (8 May 2009). The official R.516 PDF is a different instrument. The controlling R.518 pages 59–65 have not yet been retrieved and image-compared. The current transcription remains secondary-source-derived. |
+| 1 | Form 25 primary Gazette source | **Closed** | Retrieved the official GN R.518/2009 scan and compared Form 25 on Gazette pp. 64–65 against the working transcription. Corrected the form heading from section 309C(6) to 309C(9), and the acknowledgement heading from section 309(9) to 309C(9). The source note and audit now cite the primary Gazette. |
 | 2 | Page-image proofing of all 38 active forms | **Open** | Working text exists for all 38 active identifiers. The 23 GN R.3397 forms, 14 additional forms and Form 16B have not all been independently checked line-by-line against the controlling Gazette/original page images. Catalogue presence is not proof of transcription fidelity. |
 | 3 | Exhaustive Rule/subrule semantics across 91 identifiers | **Open** | The typed catalogue has 91 identifiers: Rule 1 foundational, Rule 9 repealed, and 89 marked partial. The word “partial” is intentional. No assertion is made that every subrule, proviso, exception, actor, precondition, deadline, discretion and consequence has been encoded. |
 | 4 | Rule 68/70 tariff omissions | **Resolved as a source-integrity determination; legal text remains absent** | The controlling GN R.6753/2025 Gazette itself prints ellipses at Rule 68 item 5(d)(xi), Rule 68 item 10 and Rule 70 Section D item 4. The source search did not locate a later official correction through this audit date. The entries remain unmodelled; no amount or description is inferred. This is the prescribed outcome where no authoritative wording can be found. |
@@ -33,11 +33,9 @@ These are omissions in the Gazette instrument itself, not merely extraction dama
 
 Primary source: [GN R.6753/2025, official Gazette PDF](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf).
 
-### Form 25: locator confirmed, page proof still absent
+### Form 25: primary source verified
 
-The official [South African Government notices index](https://www.gov.za/documents/notices) lists GN R.518 dated 8 May 2009 in GG 32208. The secondary form reproduction identifies Form 25 at Gazette pages 59–65 and commencement on 15 June 2009. The official GN R.516 PDF located during the search is a distinct notice and is not evidence of the GN R.518 Form 25 page. Do not use it as a substitute.
-
-Secondary locator: [Form 25 source/version note](https://www.sacourtrules.co.za/blank-16-1-1-1). This is a locator only, not primary page-image verification.
+The official [GN R.518/2009 scan, GG 32208](https://www.gov.za/sites/default/files/gcis_document/201409/32208518rg9081.pdf) was retrieved and its Form 25 pages (Gazette pp. 64–65) were visually checked against the working transcription. The comparison exposed two errors, both corrected: the form title is under section 309C(9), not section 309C(6), and the acknowledgement is also under section 309C(9), not section 309(9). The source note now records the primary instrument and page range. This closes the Form 25 source-proof criterion; it does not close the separate full-set proofreading criterion.
 
 ### Rule 49(13): record lodging is not the former security trigger
 
