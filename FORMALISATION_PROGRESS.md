@@ -303,7 +303,7 @@ The source formalisation is complete only when:
   discretionary court order are represented. Striking out is not automatic.
 - [x] Added machine-checked consequence theorems for the Rule 30 and 30A
   remedy gateways.
-- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 24 Schedule form bodies not yet transcribed/sourced, local-division calendars and independent legal review.
+- [ ] Remaining work in Sections 3A–3C remains open, including three Gazette tariff ellipses, 20 form bodies located in GN R.3397/2023 but not yet transcribed, 24 other active forms still lacking verified primary sources (19 First Schedule and 5 Second Schedule), local-division calendars and independent legal review.
 
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
@@ -326,7 +326,7 @@ The source formalisation is complete only when:
 - [x] Implemented the 12 recurring South African statutory public holidays, Good Friday/Family Day and automatic Monday observance when a holiday falls on Sunday.
 - [x] Added ten verified nationwide section 2A proclamation dates (1999, 2000, 2014, 2016, 2019, 2021, 2022, 2023, 2024 and 2026) to the default calendar, including 4 November 2026 election day. Future, older-unverified and geographically limited proclamations remain explicit inputs.
 - [x] Generated inclusive, date-ordered South African calendar ranges and used them in a Rule 2 term-boundary example and deadline-calendar regression.
-- [x] Added national High Court/Labour Court/Land Court term and recess windows for 2026–2027 from the Judiciary's published determination.
+- [x] Added all 28 national High Court/Labour Court/Land Court term/recess windows for 2021–2027 and seven Easter recesses from the Judiciary's published determination; the 22 January 2024 source overlap is explicitly flagged.
 - [x] Added 2027 regression proofs for Easter, Good Friday, Family Day and observed Human Rights Day; added tests for the 2026 election-day public holiday and its generated calendar classification, the 2027 Day of Goodwill Sunday observance and the observed Monday after a caller-supplied declared holiday.
 - [x] Extracted 117 unique amendment/correction entries from the supplied consolidation, retained GN R.841 as the correction to GN R.645, added original GN R.48 and five later instruments, and produced a typed 123-record chronology.
 - [ ] Complete local-division sitting schedules, future annual term schedules and rule-by-rule historical amendment subject mapping.
@@ -347,5 +347,5 @@ The source formalisation is complete only when:
 - [x] Made the Rule 1 next-court-day adjustment an explicit policy choice rather than silently applying it to every rule.
 - [x] Proved Easter-period court-day counting and 2026/2027 weekend/public-holiday expiry adjustment examples.
 - [x] Added [docs/DEADLINE_CALENDAR_MODEL.md](docs/DEADLINE_CALENDAR_MODEL.md).
-- [x] Add exact local civil hour/minute arithmetic and month/year arithmetic with explicit month-end policy (`clampToMonthEnd` or `requireSameDayNumber`).
+- [x] Added exact local civil hour/minute arithmetic and month/year arithmetic with explicit month-end policy (`clampToMonthEnd` or `requireSameDayNumber`).
 - [ ] Add source-verified trigger and expiry specifications for every rule/subrule and implement court-fixed periods.
