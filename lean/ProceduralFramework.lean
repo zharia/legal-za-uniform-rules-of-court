@@ -73,6 +73,12 @@ theorem lettered_rule_reference_retains_suffix :
 theorem rule_catalogue_contains_seventy_one_base_rules :
     (allRuleIds.filter (fun r => r.suffix == "")).length = 71 := by decide
 
+theorem rule_catalogue_contains_eighty_nine_identifiers :
+    allRuleIds.length = 89 := by decide
+
+theorem rule_catalogue_contains_eighteen_lettered_identifiers :
+    (allRuleIds.filter (fun r => r.suffix != "")).length = 18 := by decide
+
 /-! ## Rule coverage is explicit and conservative -/
 
 inductive FormalisationStatus
@@ -87,6 +93,9 @@ def ruleStatus : RuleId → FormalisationStatus
   | .r2 | .r3 | .r15 | .r3a | .r4 | .r4a | .r5 | .r6 | .r7 | .r10 | .r17 | .r18 | .r19 | .r20 | .r21 | .r22 | .r23 | .r24 | .r25 | .r26 | .r27 | .r28 | .r29 | .r30 | .r30a | .r31 | .r32 | .r33 | .r34 | .r34a | .r35 | .r36 | .r37 | .r37a | .r37b | .r38 | .r38a | .r39 | .r40 | .r41 | .r41a | .r42 | .r43 | .r44 | .r45a | .r46 | .r46a | .r47 | .r47a | .r48 | .r50 | .r53 | .r59 | .r60 | .r61 | .r62 | .r63 | .r64 | .r64a | .r65 | .r66 | .r67a | .r71 => .partiallyFormalised
   | .r9 => .sourceTextIncomplete
   | _ => .catalogueOnly
+
+theorem exactly_sixty_three_rules_have_partial_models :
+    (allRuleIds.filter (fun r => ruleStatus r == .partiallyFormalised)).length = 63 := by decide
 
 def sourceTextIsIncomplete (r : RuleId) : Prop :=
   ruleStatus r = .sourceTextIncomplete
