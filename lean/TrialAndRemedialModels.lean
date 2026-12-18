@@ -809,6 +809,7 @@ def ValidCriminalFullCourtAppeal (a : CriminalFullCourtAppeal) : Prop :=
   a.fourArgumentCopiesFiled ∧ a.appealSetDownByRegistrar ∧
   (a.appellantUnrepresented →
     a.prosecutorAssumesRecordResponsibility) ∧
-  a.recordResponsibilityDischarged
+  (¬ a.appellantUnrepresented →
+    a.appellantOrAttorneyAssumesRecordResponsibility)
 
 end SouthAfricanUniformRules
