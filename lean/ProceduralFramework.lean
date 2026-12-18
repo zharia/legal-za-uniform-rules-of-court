@@ -513,7 +513,9 @@ def termBoundaryCourtDate (boundary : TermBoundary)
     | .conclusion => (eligible.reverse.head?).map (fun entry => entry.date)
 
 def exampleRule2CommencementCalendar : List DatedCourtCalendarDay :=
-  [ { date := { year := 2024, month := 3, day := 2 }
+  [ { date := { year := 2024, month := 3, day := 1 }
+      classification := { weekday := .friday, isPublicHoliday := false } }
+  , { date := { year := 2024, month := 3, day := 2 }
       classification := { weekday := .saturday, isPublicHoliday := false } }
   , { date := { year := 2024, month := 3, day := 3 }
       classification := { weekday := .sunday, isPublicHoliday := false } }
@@ -532,7 +534,7 @@ theorem rule2_conclusion_moves_to_preceding_court_day :
     termBoundaryCourtDate .conclusion
       { year := 2024, month := 3, day := 3 }
       exampleRule2CommencementCalendar =
-      some { year := 2024, month := 3, day := 2 } := by
+      some { year := 2024, month := 3, day := 1 } := by
   decide
 
 /-! ## Version and amendment provenance -/
