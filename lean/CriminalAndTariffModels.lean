@@ -388,6 +388,7 @@ def ValidTaxationNoticeAndObjection
 
 structure TaxingMasterDecision where
   costItemAllowed : Prop
+  partyAndPartyBasis : Prop
   workNecessaryOrProperForJustice : Prop
   costsIncreasedByOverCautionNegligenceOrMistake : Prop
   specialFeePaidToAdvocate : Prop
@@ -405,10 +406,11 @@ structure TaxingMasterDecision where
 def ValidTaxingMasterDecision (d : TaxingMasterDecision) : Prop :=
   (d.costItemAllowed →
     (d.workNecessaryOrProperForJustice ∧
-      ¬ d.costsIncreasedByOverCautionNegligenceOrMistake ∧
-      ¬ d.specialFeePaidToAdvocate ∧
-      ¬ d.specialChargesOrExpensesForWitnessesOrOthers ∧
-      ¬ d.unusualExpenses)) ∧
+      (¬ d.partyAndPartyBasis ∨
+        (¬ d.costsIncreasedByOverCautionNegligenceOrMistake ∧
+          ¬ d.specialFeePaidToAdvocate ∧
+          ¬ d.specialChargesOrExpensesForWitnessesOrOthers ∧
+          ¬ d.unusualExpenses)))) ∧
   (d.unnecessaryDuplicationInBrief → ¬ d.copyingReasonablyRequired) ∧
   (d.printedFormCouldReduceCopying → d.excessCopyingFeeDisallowed) ∧
   (d.vatAdded → d.vatChargeableOnItem) ∧
