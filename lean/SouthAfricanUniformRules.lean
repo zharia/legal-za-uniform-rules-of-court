@@ -42,13 +42,11 @@ inductive Proceeding
   | application (process : ApplicationInitiator)
   deriving DecidableEq, Repr
 
-/-- The Rule 1 action definition is represented by the action constructor. -/
-theorem action_is_commenced_by_summons (s : Summons) :
-    Proceeding.action s = Proceeding.action s := rfl
-
-/-- The Rule 1 application definition is represented by a Rule 6 initiator. -/
-theorem application_is_commenced_by_rule6_process (a : ApplicationInitiator) :
-    Proceeding.application a = Proceeding.application a := rfl
+/-- Actions and applications are distinct proceeding constructors. -/
+theorem action_ne_application (s : Summons) (a : ApplicationInitiator) :
+    Proceeding.action s ≠ Proceeding.application a := by
+  intro h
+  cases h
 
 /-- A combined summons is only valid in this model when particulars are annexed. -/
 def IsCombinedSummons : Summons → Prop
@@ -199,6 +197,211 @@ theorem filing_without_service_is_not_delivery
   intro h
   obtain ⟨partyId, hmember, hnotserved⟩ := hnotservice
   exact hnotserved (h.1 partyId hmember)
+
+
+/-! ## Rules 2–6: court administration, service, citation and applications -/
+
+/-- Rule 2: a term/session boundary is adjusted to a court day. -/
+inductive TermBoundary
+  | commencement
+  | conclusion
+  deriving DecidableEq, Repr
+
+/-- A prescribed non-court commencement moves forward; a non-court conclusion
+    moves backward. The date arithmetic itself is supplied by a calendar. -/
+def boundaryDirection : TermBoundary → Ordering
+  | .commencement => .gt
+  | .conclusion => .lt
+
+theorem commencement_moves_forward :
+    boundaryDirection .commencement = .gt := rfl
+
+theorem conclusion_moves_backward :
+    boundaryDirection .conclusion = .lt := rfl
+
+/-- Rule 2(3): recess suspends ordinary business, subject to directed duties. -/
+structure RecessArrangement where
+  ordinaryBusinessSuspended : Prop
+  judgeAvailable : Prop
+  directedDuties : Prop
+
+def ValidRecessArrangement (r : RecessArrangement) : Prop :=
+  r.ordinaryBusinessSuspended ∧ r.judgeAvailable ∧ r.directedDuties
+
+/-- Rule 3 office and process windows, represented in minutes after midnight. -/
+def registrarOfficeOpen (minute : Nat) (isWeekendOrHoliday : Bool) : Prop :=
+  isWeekendOrHoliday = false ∧
+    ((9 * 60 ≤ minute ∧ minute < 13 * 60) ∨
+     (14 * 60 ≤ minute ∧ minute < 16 * 60))
+
+def registrarProcessWindow (minute : Nat) (isWeekendOrHoliday : Bool)
+    (isNoticeOfIntentionToDefend : Bool) : Prop :=
+  isWeekendOrHoliday = false ∧
+    (isNoticeOfIntentionToDefend = true ∨
+      ((9 * 60 ≤ minute ∧ minute < 13 * 60) ∨
+       (14 * 60 ≤ minute ∧ minute < 15 * 60)))
+
+theorem process_window_excludes_after_15h (minute : Nat)
+    (h : registrarProcessWindow minute false false) :
+    minute < 15 * 60 := by
+  rcases h with ⟨_, hwindow⟩
+  rcases hwindow with hdefend | hhours
+  · cases hdefend
+  · rcases hhours with hmorning | ha fternoon
+    · omega
+    · omega
+
+/-- Modes of service expressly enumerated in Rule 4(1)(a). -/
+inductive ServiceMethod
+  | personal
+  | residenceOrBusiness
+  | employment
+  | domicilium
+  | companyRegisteredOffice
+  | authorisedAgent
+  | partnershipOrAssociation
+  | localAuthorityOrStatutoryBody
+  | jointRepresentativeParties
+  deriving DecidableEq, Repr
+
+/-- Rule 4 distinguishes sheriff service from service permitted on an attorney
+    of record for an initiating application document. -/
+inductive ServiceAgent
+  | sheriff
+  | initiatingPartyThroughAttorneyOfRecord
+  | otherPermittedServer
+  deriving DecidableEq, Repr
+
+structure ServiceEvent where
+  method : ServiceMethod
+  agent : ServiceAgent
+  hour : Nat
+  isSunday : Bool
+  courtAuthorisedSundayService : Bool
+  contentsExplained : Prop
+
+def ValidServiceEvent (s : ServiceEvent) : Prop :=
+  7 ≤ s.hour ∧ s.hour < 19 ∧
+  (s.isSunday = false ∨ s.courtAuthorisedSundayService = true) ∧
+  s.contentsExplained
+
+theorem valid_service_explains_contents (s : ServiceEvent)
+    (h : ValidServiceEvent s) : s.contentsExplained := h.2.2.2
+
+/-- Rule 4(6): domestic proof of service takes one of the source-recognised forms. -/
+inductive DomesticServiceProof
+  | sheriffReturn
+  | serverAffidavit
+  | signedReceipt
+  deriving DecidableEq, Repr
+
+/-- Rule 4A subsequent-document service channels. -/
+inductive SubsequentServiceChannel
+  | hand
+  | registeredPost
+  | facsimile
+  | electronicMail
+  deriving DecidableEq, Repr
+
+def mayUseSubsequentServiceChannel (channel : SubsequentServiceChannel) : Prop :=
+  channel = .hand ∨ channel = .registeredPost ∨
+  channel = .facsimile ∨ channel = .electronicMail
+
+/-- Rule 4A(5): originals of documents governed by Rule 4A are not filed by
+    facsimile or electronic mail. -/
+def electronicChannel (channel : SubsequentServiceChannel) : Prop :=
+  channel = .facsimile ∨ channel = .electronicMail
+
+theorem electronic_service_is_not_original_filing
+    (channel : SubsequentServiceChannel)
+    (h : electronicChannel channel) :
+    ¬ (channel = .hand ∨ channel = .registeredPost) := by
+  intro hf
+  rcases h with hfax | hmail <;> rcases hf with hhand | hpost
+  · cases hfax.symm.trans hhand
+  · cases hfax.symm.trans hpost
+  · cases hmail.symm.trans hhand
+  · cases hmail.symm.trans hpost
+
+/-- Rule 5 leave is required before instituting process/documents are served
+    outside the Republic. -/
+structure EdictalCitationApplication where
+  institutedProceedings : Bool
+  serviceOutsideRepublic : Bool
+  courtLeaveGranted : Bool
+  claimAndJurisdictionSetOut : Prop
+  serviceMethodRequested : Prop
+
+def ValidEdictalCitation (a : EdictalCitationApplication) : Prop :=
+  (a.institutedProceedings = false ∨ a.serviceOutsideRepublic = false ∨
+    a.courtLeaveGranted = true) ∧
+  (a.courtLeaveGranted = false ∨
+    (a.claimAndJurisdictionSetOut ∧ a.serviceMethodRequested))
+
+theorem instituted_process_outside_republic_requires_leave
+    (a : EdictalCitationApplication)
+    (houtside : a.institutedProceedings = true)
+    (hforeign : a.serviceOutsideRepublic = true)
+    (hvalid : ValidEdictalCitation a) :
+    a.courtLeaveGranted = true := by
+  rcases hvalid with ⟨hgate, _⟩
+  rcases hgate with hnotinstituted | hnotforeign | hleave
+  · cases houtside.symm.trans hnotinstituted
+  · cases hforeign.symm.trans hnotforeign
+  · exact hleave
+
+/-- Rule 6 application paper requirements. -/
+structure ApplicationPapers where
+  noticeOfMotion : Prop
+  supportingAffidavit : Prop
+  filedWithRegistrar : Prop
+  servedOnRequiredPersons : Prop
+
+def ValidApplicationPapers (p : ApplicationPapers) : Prop :=
+  p.noticeOfMotion ∧ p.supportingAffidavit ∧
+  p.filedWithRegistrar ∧ p.servedOnRequiredPersons
+
+theorem every_application_requires_notice_and_affidavit
+    (p : ApplicationPapers) (h : ValidApplicationPapers p) :
+    p.noticeOfMotion ∧ p.supportingAffidavit := ⟨h.1, h.2.1⟩
+
+/-- Rule 6(4): an ex parte application is filed before noon on the court day
+    but one preceding the hearing day. Calendar distance is intentionally
+    external; this predicate captures the source's ordering requirement. -/
+structure ExParteApplication where
+  filedBeforeNoon : Prop
+  filedOnCourtDayButOneBeforeHearing : Prop
+  registrarNotified : Prop
+  affidavitFiled : Prop
+
+def ValidExParteApplication (a : ExParteApplication) : Prop :=
+  a.filedBeforeNoon ∧ a.filedOnCourtDayButOneBeforeHearing ∧
+  a.registrarNotified ∧ a.affidavitFiled
+
+theorem ex_parte_requires_prior_court_day_filing
+    (a : ExParteApplication) (h : ValidExParteApplication a) :
+    a.filedBeforeNoon ∧ a.filedOnCourtDayButOneBeforeHearing :=
+  ⟨h.1, h.2.1⟩
+
+/-- Rule 6(5) notice periods: the rule's stated 10-day and 15-day intervals
+    are kept as source units here; a separate calendar policy computes them. -/
+structure ApplicationTimetable where
+  respondentNoticeDays : Nat
+  hearingNoticeDays : Nat
+  answeringAffidavitDays : Nat
+  replyingAffidavitDays : Nat
+
+def Rule6TimetableMinimums (t : ApplicationTimetable) : Prop :=
+  t.respondentNoticeDays ≥ 10 ∧
+  t.hearingNoticeDays ≥ 10 ∧
+  t.answeringAffidavitDays = 15 ∧
+  t.replyingAffidavitDays = 10
+
+theorem rule6_timetable_minima (t : ApplicationTimetable)
+    (h : Rule6TimetableMinimums t) :
+    t.respondentNoticeDays ≥ 10 ∧ t.hearingNoticeDays ≥ 10 :=
+  ⟨h.1, h.2.1⟩
+
 
 /-! ## Procedural artefacts and source traceability -/
 
