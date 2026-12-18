@@ -59,3 +59,13 @@ The roadmap is a navigational model, not a mandatory sequence or complete flowch
 - [x] Upgraded workflow actions to Node 24-compatible releases: checkout v7.0.1, configure-pages v6, upload-pages-artifact v5.0.1 and deploy-pages v5.0.1. This removes the Node 20 deprecation warnings from the former action versions.
 
 - [x] Revalidated the upgraded workflows on the current mainline: Pages deployment run [#24](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50344850531), site checks run [#38](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50344857436), and Lean formalisation run [#319](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50344863147) all completed successfully.
+
+## Twelve-Rule content and regression audit — 18 December 2026
+
+- [x] Counted the actual Rule explanation sections in `index.html`: twelve, not eleven (Rules 4, 6, 17, 18, 19, 22, 35, 37, 39, 42, 45 and 49). Corrected the page eyebrow, workstream scope, acceptance criteria and `WEBSITE.md`.
+- [x] Audited each of the twelve explanations for all six required headings, a source/version section and a dated review/coverage boundary; all twelve passed the static audit.
+- [x] Strengthened Pages CI to assert the twelve required explanation anchors, their navigation links, all six headings and the review/coverage boundary. Added Rule 37 to the process-map direct-explanation link check.
+- [ ] Primary-source traceability remains incomplete for some explanatory statements; source links to the supplied consolidation are not a substitute for independently checking every relevant Gazette and current text.
+- [ ] Human visual inspection of the published site, keyboard-only interaction and mobile layout remain unverified. CI checks structural HTML and link presence, not rendered appearance or real assistive-technology behaviour.
+- [ ] Independent South African procedural-law review remains outstanding.
+
