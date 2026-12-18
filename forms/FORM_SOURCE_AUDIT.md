@@ -48,10 +48,10 @@ GN R.7531 supplies the complete Form 16B text in the Gazette itself. The reposit
 
 ## Outstanding source dependencies
 
-The remaining source-specific dependency is narrow:
+The Form 25 primary-source dependency is closed. Remaining form work is:
 
-- Form 25 primary source dependency closed: obtained the official GN R.518/2009 scan and compared Gazette pp. 64–65 against the working transcription. The form heading and acknowledgement errors were corrected. Source: https://www.gov.za/sites/default/files/gcis_document/201409/32208518rg9081.pdf.
-- Independently proofread all working transcriptions against primary Gazette page images, including current Forms 2, 2(A) and 17.
+- Independently proofread the other 37 active form transcriptions against their controlling primary Gazette/original page images. Form 25's Gazette pp. 64–65 have been checked and corrected.
+- Complete field-level schemas, validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 - Complete field-level schemas, validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 
 The Department portal copies of Forms 2, 2(A) and 17 are now positively identified as legacy versions. Form D's operative body is sourced from the Department-hosted original Rules PDF and is not an outstanding source dependency.
@@ -66,7 +66,7 @@ Do not label a form “current”, “official template” or “complete” mer
 - [x] Transcribed all 15 First Schedule forms and 8 Second Schedule forms substituted by GN R.3397/2023 into `forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md`.
 - [x] Added a source note for every form, with Gazette page and paragraph references.
 - [x] Preserved significant legacy bracketed wording and identified source anomalies/incomplete blanks rather than silently repairing them.
-- [ ] Independently proofread each transcription against the Gazette page images. The text extraction was used as a transcription aid; this milestone is not a claim of certified verbatim accuracy.
+- [ ] Independently proofread the other 37 active form transcriptions against the Gazette page images. Form 25 has since been checked against GN R.518/2009 pp. 64–65.
 - [x] Reconcile Form 21 against GN R.5560/2024 and the Department's 22 November 2024 PDF; current working transcription added. - [ ] Independently proofread the current Form 21 transcription against both Gazette pages.
 
 The 23-form transcription closes the previously documented **transcription** gap for the 2023 substitution set. It does not close the separate current-source gap for the remaining 14 active forms, nor does it make the 2023 forms automatically current where later amendments may apply.
@@ -79,8 +79,8 @@ The 23-form transcription closes the previously documented **transcription** gap
 - [x] Transcribed Forms 9 and 10 from GN R.1603/2021 (effective 1 February 2022).
 - [x] Transcribed the substituted Form 16A from GN R.4477/2024 (effective 12 April 2024).
 - [x] Retained the Department portal Form 17 as a legacy source copy; added the operative Gazette-derived transcription from GN R.1318/2018 in FORM_2_2A_17_CURRENT.md.
-- [ ] Proofread each transcription against the primary PDF page images and compare the three portal copies with any later Gazette substitution.
-- [x] Locate and transcribe Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D. - [ ] Retrieve and verify primary Gazette source text for Form 25 and an authoritative current source for Form D.
+- [ ] Proofread the remaining transcriptions against the primary PDF page images and compare the three portal copies with any later Gazette substitution. Form 25 is now checked against its primary Gazette pages.
+- [x] Locate and transcribe Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D. - [x] Retrieve and verify the primary Gazette source text for Form 25; Form D's body is verified against the official original Rules PDF.
 
 The eight additional forms have working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS.md`; current Forms 2, 2(A) and 17 are separately transcribed from their controlling Gazette amendments. The Gazette-derived texts are not yet independent proofread facsimiles.
 
@@ -93,18 +93,17 @@ The eight additional forms have working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS
 - [x] Updated the Lean portal-currency record to distinguish the current Gazette-backed Form 21 from unresolved portal copies.
 - [ ] Independently proofread the current Form 21 transcription against the Gazette page images.
 
-Form 21 is no longer a source/currency gap. No active Schedule form body remains without a working transcription; primary-source qualifications remain for Form 25; the three portal copies are now identified as legacy, and Form D's authoritative body source is verified.
+Form 21 is no longer a source/currency gap. No active Schedule form body remains without a working transcription; Form 25's primary-source qualification is closed; the three portal copies are now identified as legacy, and Form D's authoritative body source is verified.
 
 
 ## Remaining Schedule form bodies — transcription milestone — 18 December 2026
 
 - [x] Transcribed First Schedule Forms 20A and 21A from GN R.1272/2017 (effective 22 December 2017).
 - [x] Transcribed First Schedule Forms 26 and 27 from GN R.107/2020 (effective 9 March 2020).
-- [x] Transcribed First Schedule Form 25 from the 26 June 2009 Juta consolidation, which identifies GN R.518/2009 as the substitution instrument. The Gazette form page remains to be independently obtained.
+- [x] Transcribed First Schedule Form 25 and independently checked it against the primary GN R.518/2009 Gazette scan, pp. 64–65. Corrected the section 309C(9) heading and acknowledgement.
 - [x] Verified the Second Schedule Form D body against the Department of Justice-hosted original Rules PDF (Second Schedule, Form D). The latest AfricanLII consolidation dated 3 July 2026 continues to list Form D without a substitution annotation; retain the official source PDF as the body authority and the consolidation only as a current-version cross-check.
 - [x] Completed working text availability for all 14 active Schedule forms outside the 23-form GN R.3397/2023 set.
-- [ ] Independently proofread all 37 Schedule form texts plus the separate Form 16B transcription (23 GN R.3397 forms, 13 additional First Schedule forms, and Second Schedule Form D) against source page images.
-- [ ] Retrieve and independently compare GN R.518/2009's primary form page for Form 25.
+- [ ] Independently proofread the remaining 37 active Schedule form texts against source page images (the other 22 GN R.3397 forms, 13 additional First Schedule forms, Form D and Form 16B). Form 25 is already image-checked against GN R.518/2009 pp. 64–65.
 - [ ] Build field-level form schemas and rule-to-form relationships in Lean; current proofs establish identifiers and transcription availability, not form semantics.
 
 The body-location/transcription gap is closed at working-text level. Source authority, currency, visual fidelity, field-level modelling and legal validation remain distinct open workstreams.
