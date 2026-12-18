@@ -981,6 +981,51 @@ def southAfricanDeadlineCalendar (startDate finishDate : GregorianDate)
   (southAfricanDatedCalendar startDate finishDate additionalDeclaredHolidays).map
     (fun entries => entries.map (fun entry => entry.classification))
 
+/-- Apply a rule-configured day-count specification to actual
+    South African dates. Month/year/hour units deliberately return none until
+    their rule-specific arithmetic is selected. -/
+def countSouthAfricanDeadlineDays (spec : DeadlineSpecification)
+    (triggerDate expiryDate : GregorianDate)
+    (additionalDeclaredHolidays : List GregorianDate := []) :
+    Option Nat :=
+  match spec.requirement.unit with
+  | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
+      (southAfricanDeadlineCalendar triggerDate expiryDate
+        additionalDeclaredHolidays).map (countDeadlineDays spec)
+  | .hours | .minutes | .months | .years | .courtFixedPeriod => none
+
+def southAfricanDeadlineSatisfiedBetween (spec : DeadlineSpecification)
+    (triggerDate expiryDate : GregorianDate)
+    (additionalDeclaredHolidays : List GregorianDate := []) : Option Bool :=
+  (countSouthAfricanDeadlineDays spec triggerDate expiryDate
+    additionalDeclaredHolidays).map
+      (fun counted => spec.requirement.amount ≤ counted)
+
+theorem rule19_two_court_days_after_easter_trigger_are_counted :
+    countSouthAfricanDeadlineDays exampleRule19Deadline
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 8 } = some 2 := by decide
+
+theorem rule19_easter_period_satisfies_two_court_day_requirement :
+    southAfricanDeadlineSatisfiedBetween exampleRule19Deadline
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 8 } = some true := by decide
+
+theorem calendar_day_period_counts_weekend_and_holiday_dates :
+    countSouthAfricanDeadlineDays
+      { exampleRule19Deadline with
+        requirement := { amount := 6, unit := .calendarDays, startsAfterTrigger := true }
+        excludesPublicHolidays := false }
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 8 } = some 6 := by decide
+
+theorem non_day_deadline_units_are_not_approximated_as_days :
+    countSouthAfricanDeadlineDays
+      { exampleRule19Deadline with
+        requirement := { amount := 24, unit := .hours, startsAfterTrigger := true } }
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 8 } = none := by decide
+
 def exampleSouthAfricanEasterCalendar2026 :
     List DatedCourtCalendarDay :=
   (southAfricanDatedCalendar
