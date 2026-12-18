@@ -1972,7 +1972,7 @@ def ValidRule49ACriminalAppealNotice2026
       (¬ n.appellantLegallyRepresented →
         (n.unrepresentedAppellantElectronicallyOrConventionallyNotifies ∧
           n.fullResidentialAndPostalAddressesProvided ∧
-          n.emailAddressProvidedIfAvailable))
+          n.emailAddressProvidedIfAvailable)))
 
 structure Rule49ACriminalRecord2026 where
   appealToFullCourtUnderSection315Subsection3 : Prop
