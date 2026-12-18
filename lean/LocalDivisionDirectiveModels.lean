@@ -82,7 +82,7 @@ theorem north_west_report_requires_prior_enquiry
     (r : NorthWestTrialDateRequest)
     (h : ValidNorthWestTrialDateRequest r)
     (report : r.reportToJudgePresidentAfterNoResponse) :
-    r.enquiryMadeAfterDelay :=
+    r.enquiryMadeAfterDelay ∧ r.noResponseWithinSevenDaysAfterEnquiry :=
   h.2.1 report
 
 /-! ## PD 16A — mandatory mediation (PDF p. 13) -/
@@ -194,14 +194,14 @@ theorem north_west_trial_date_requires_readiness_certificate
     (h : ValidNorthWestCaseManagementReadiness r)
     (allocated : r.trialDateAllocated) :
     r.trialReadinessCertificateIssued :=
-  h.2.1 allocated
+  h.2.2.1 allocated
 
 theorem north_west_readiness_certificate_requires_rule37_and_discovery
     (r : NorthWestCaseManagementReadiness)
     (h : ValidNorthWestCaseManagementReadiness r)
     (certificate : r.trialReadinessCertificateIssued) :
     r.discoveryAndInspectionComplete ∧ r.properRule37MinuteFiled := by
-  rcases h.1 certificate with ⟨_, discovery, _, _, rule37, _⟩
+  rcases h.2.1 certificate with ⟨_, discovery, _, _, rule37, _⟩
   exact ⟨discovery, rule37⟩
 
 theorem north_west_interlocutory_application_does_not_automatically_suspend_timetable
@@ -210,7 +210,7 @@ theorem north_west_interlocutory_application_does_not_automatically_suspend_time
     (pending : r.interlocutoryApplicationPending)
     (notSuspended : ¬ r.timetableExpresslySuspendedByJudge) :
     r.caseManagementDirectiveRemainsInForce :=
-  h.2.2 pending notSuspended
+  h.2.2.2 pending notSuspended
 
 /-! ## PD 23 — exclusive e-justice filing from 13 April 2026 -/
 
