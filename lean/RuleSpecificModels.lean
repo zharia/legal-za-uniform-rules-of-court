@@ -1670,6 +1670,7 @@ def ValidRule30ChallengeTimeline (t : Rule30ChallengeTimeline) : Prop :=
   t.daysFromKnowledgeToWrittenNotice ≤ 10 ∧
   t.daysOpponentAllowedToRemoveCause ≥ 10 ∧
   t.applicationDelivered ∧
+  t.daysFromExpiryOfCurePeriodToApplication ≥ 1 ∧
   t.daysFromExpiryOfCurePeriodToApplication ≤ 15
 
 theorem rule30_challenge_requires_three_numeric_time_limits
@@ -1677,9 +1678,10 @@ theorem rule30_challenge_requires_three_numeric_time_limits
     (h : ValidRule30ChallengeTimeline t) :
     t.daysFromKnowledgeToWrittenNotice ≤ 10 ∧
     t.daysOpponentAllowedToRemoveCause ≥ 10 ∧
+    t.daysFromExpiryOfCurePeriodToApplication ≥ 1 ∧
     t.daysFromExpiryOfCurePeriodToApplication ≤ 15 := by
-  rcases h with ⟨_, _, hNotice, hCure, _, hApplication⟩
-  exact ⟨hNotice, hCure, hApplication⟩
+  rcases h with ⟨_, _, hNotice, hCure, _, hAfter, hWithin⟩
+  exact ⟨hNotice, hCure, hAfter, hWithin⟩
 
 
 
