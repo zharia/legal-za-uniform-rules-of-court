@@ -402,5 +402,6 @@ The source formalisation is complete only when:
 ## 19. Backward deadline resolver and Rule 49 lead times (18 December 2026)
 
 - [x] Added Gregorian date subtraction and a bounded backward resolver for the latest permissible date before a hearing.
+- [x] Added leap-day, pre-Gregorian-epoch and invalid-date boundary proofs for date subtraction.
 - [x] Added Rule 49(7)(b)'s 20-court-day minimum hearing notice and Rule 49(15)'s 15-/10-court-day appellant/respondent heads-of-argument lead times.
 - [x] Added an August 2026 example crossing the observed Women's Day holiday; CI verification pending.
