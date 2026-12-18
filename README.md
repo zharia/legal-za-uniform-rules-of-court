@@ -24,6 +24,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `Uniform-Rules-of-Court.md` | Searchable text conversion of the source |
 | `ONTOLOGY.md` | Canonical procedural vocabulary and relationships |
 | `AMENDMENT_REGISTER.md` | Gazette amendment register, commencement dates, tariff overlays and unresolved source gaps |
+| `docs/AMENDMENT_CHRONOLOGY.md` | 123-instrument chronology from 1965 through July 2026 |
 | `forms/FORM_16B_CRIMINAL_SUBPOENA.md` | Accessible working transcription of 2026 Form 16B (not a facsimile) |
 | `SOURCE_COVERAGE.md` | Rule and Schedule source-location index |
 | `FORMALISATION_PROGRESS.md` | Authoritative completion ledger and known limitations |
@@ -57,7 +58,7 @@ CI performs the same Lake build and rejects `sorry`, `admit` and unapproved axio
 
 The model currently catalogs 89 rule identifiers: 71 base Rules and 18 lettered Rules. Rule 9 is represented as repealed, with its source-stated effective date; the other identifiers have foundational or partial source-derived coverage. The historical Schedule catalogue contains 35 First Schedule and 10 Second Schedule entries; the current 2026 overlay inserts Form 16B after Form 16A, bringing the First Schedule to 36 entries. Rule 68 and Rule 70 include separately versioned tariff overlays effective 28 November 2025. Three tariff entries remain explicit Gazette ellipses: Rule 68 items 5(d)(xi) and 10, and Rule 70 Section D4.
 
-The latest seven-module Lean build and unfinished-proof/axiom guard passed GitHub Actions run [#291](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50334680820). Compilation verifies the encoded model, not legal completeness.\n\nCoverage is **partial**, not exhaustive. The outstanding work and exact limitations are tracked in [FORMALISATION_PROGRESS.md](FORMALISATION_PROGRESS.md). These include unmodelled subrules and exceptions, incomplete historical amendment queries, jurisdiction-specific calendar data, 34 First Schedule form bodies and all 10 Second Schedule instrument bodies not present in the supplied text conversion, the three express tariff ellipses, and independent legal/source review. The separate [form-source audit](forms/FORM_SOURCE_AUDIT.md) explains why legacy Department-hosted PDFs cannot be assumed current without Gazette reconciliation.
+The latest seven-module Lean build and unfinished-proof/axiom guard passed GitHub Actions run [#291](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50334680820). Compilation verifies the encoded model, not legal completeness.\n\nCoverage is **partial**, not exhaustive. The outstanding work and exact limitations are tracked in [FORMALISATION_PROGRESS.md](FORMALISATION_PROGRESS.md). These include unmodelled subrules and exceptions, incomplete historical amendment queries, division-specific recess and practice-direction calendars beyond the published 2026–2027 national schedule, 34 First Schedule form bodies and all 10 Second Schedule instrument bodies not present in the supplied text conversion, the three express tariff ellipses, and independent legal/source review. The separate [form-source audit](forms/FORM_SOURCE_AUDIT.md) explains why legacy Department-hosted PDFs cannot be assumed current without Gazette reconciliation.
 
 ## Source and legal-use limitations
 
