@@ -22,6 +22,11 @@ The following section 2A proclamations are represented as dated records in `sout
 
 | Date | Proclamation | Gazette | Published |
 |---|---|---|---|
+| 31 December 1999 | [Proclamation 54 of 1999](https://www.gov.za/ve/documents/notices/public-holidays-act-declaration-31-december-1999-and-2-january-2000-public) | GG 20032 | 7 May 1999 |
+| 2 January 2000 | [Proclamation 54 of 1999](https://www.gov.za/ve/documents/notices/public-holidays-act-declaration-31-december-1999-and-2-january-2000-public) | GG 20032 | 7 May 1999 |
+| 7 May 2014 | [Proclamation 13 of 2014](https://www.gov.za/sites/default/files/gcis_document/201409/37376proc13.pdf) | GG 37376 | 25 February 2014 |
+| 3 August 2016 | [Proclamation 45 of 2016](https://www.gov.za/sites/default/files/gcis_document/201607/40125proc-45.pdf) | GG 40125 | 8 July 2016 |
+| 8 May 2019 | [Proclamation 9 of 2019](https://www.gov.za/sites/default/files/gcis_document/201902/42250proc9.pdf) | GG 42250 | 26 February 2019 |
 | 1 November 2021 | [Proclamation 38 of 2021](https://www.gov.za/sites/default/files/gcis_document/202110/45354proc38.pdf) | GG 45354 | 22 October 2021 |
 | 27 December 2022 | [Proclamation 108 of 2022](https://www.gov.za/documents/notices/public-holidays-act-declaration-twenty-seventh-day-december-2022-public-holiday) | GG 47753 | 15 December 2022 |
 | 15 December 2023 | [Proclamation 143 of 2023](https://www.gov.za/sites/default/files/gcis_document/202311/49773pr143.pdf) | GG 49773 | 28 November 2023 |
@@ -30,7 +35,7 @@ The following section 2A proclamations are represented as dated records in `sout
 
 The 4 November 2026 local-government election day is therefore a public holiday even though it is not one of the 12 recurring Schedule 1 dates.
 
-The model includes the verified nationwide proclamations listed above. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Additional one-off dates, later proclamations and any geographically limited proclamation must be supplied explicitly to the calendar functions until added to the versioned proclamation catalogue.
+The model includes the verified nationwide proclamations listed above. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Sunday observance is also applied to these proclaimed dates and to caller-supplied one-off dates. Later proclamations and geographically limited declarations must be supplied explicitly until added to the versioned catalogue.
 
 ## Published Superior Court terms and recesses
 
