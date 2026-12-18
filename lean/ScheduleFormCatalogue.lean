@@ -601,3 +601,48 @@ theorem active_second_schedule_catalogue_has_nine_entries :
       (fun record => record.status == .active)).length = 9 := by decide
 
 
+/-! ## First Schedule Form 27 — Rule 41A mediation notice
+
+Primary source: GN R.107, GG 43000, 7 February 2020, Gazette p. 36,
+effective 9 March 2020. Form 27 records whether the party agrees to or
+opposes referral to mediation and the reasons for that position.
+-/
+
+inductive Form27MediationPosition
+  | agrees
+  | opposes
+  deriving DecidableEq, Repr
+
+structure Form27MediationNotice where
+  partyAndCapacityIdentified : Prop
+  caseNumberProvided : Prop
+  divisionIdentified : Prop
+  position : Form27MediationPosition
+  reasonsProvided : Prop
+  datedAndSigned : Prop
+
+def ValidForm27MediationNotice (n : Form27MediationNotice) : Prop :=
+  n.partyAndCapacityIdentified ∧
+  n.caseNumberProvided ∧
+  n.divisionIdentified ∧
+  n.reasonsProvided ∧
+  n.datedAndSigned
+
+theorem form27_mediation_notice_records_an_election
+    (n : Form27MediationNotice) :
+    n.position = .agrees ∨ n.position = .opposes := by
+  cases n.position <;> simp
+
+theorem form27_mediation_notice_requires_reasons
+    (n : Form27MediationNotice)
+    (h : ValidForm27MediationNotice n) :
+    n.reasonsProvided :=
+  h.2.2.2.1
+
+theorem form27_mediation_notice_requires_identified_party_and_case
+    (n : Form27MediationNotice)
+    (h : ValidForm27MediationNotice n) :
+    n.partyAndCapacityIdentified ∧ n.caseNumberProvided :=
+  ⟨h.1, h.2.1⟩
+
+end SouthAfricanUniformRules
