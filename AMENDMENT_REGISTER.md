@@ -98,19 +98,19 @@ GN R.7531, GG 54757, effective 3 July 2026, substitutes Rule 54. The new text:
 - requires remote-testimony links and proof of the link and any response where audiovisual testimony is authorised;
 - updates contempt-fine warrant execution and applications to change the place of trial.
 
-Form 16B's field catalogue is now in ScheduleFormCatalogue.lean, including court/accused/witness identifiers, guardian/appropriate-adult details, contact data, evidence-production list, audiovisual testimony, section 158 notices, witness duties and consequences, signature/receipt blocks, service return alternatives and proof of remote-link transmission. It is a field catalogue and Lean schema, not a claim that a pixel-perfect printable form has been generated.
+Form 16B's field catalogue is now in ScheduleFormCatalogue.lean, including court/accused/witness identifiers, guardian/appropriate-adult details, contact data, evidence-production list, audiovisual testimony, section 158 notices, witness duties and consequences, signature/receipt blocks, service return alternatives and proof of remote-link transmission. An accessible Markdown working transcription is available at forms/FORM_16B_CRIMINAL_SUBPOENA.md; it is not a visual facsimile and the official Gazette form remains authoritative.
 
 GN R.7532, GG 54757, effective 3 July 2026, replaces Rule 49(13): security is no longer an automatic precondition imposed on every appellant. A party seeking security must apply on good cause to the court granting leave or the appeal court; if ordered, the registrar fixes the amount.
 
 ## Work required before claiming current-law coverage
 
 1. Rebuild the canonical consolidated text as a dated release or overlay, not by silently editing the historical 4 July 2025 base.
-2. Reconcile all Rule 68 entries against the 2025 tariff, preserving historical values and effective dates; the two Gazette ellipses remain unresolved.
-3. Reconcile the full Rule 70 taxation body and tariff, preserving historical regimes; D4 remains an express Gazette ellipsis.
-4. Complete the remaining GN R.6975 changes, especially Rule 49A/50–53 and Rule 62 exception paths, and all Rule 1B timing/service edge cases.
-5. Reconcile all Schedule forms and instruments against source PDFs; Form 16B has a field catalogue, but no printable form artefact has been generated.
-6. Run the full Lean CI workflow on the exact latest commit and record the run.
-7. Obtain independent South African High Court procedural-law review.
+2. [x] Reconcile source-visible Rule 68 amounts and percentage caps against GN R.6753 while preserving the two Gazette ellipses (5(d)(xi), item 10) as unresolved source gaps.
+3. [ ] Complete exhaustive subrule/exception review of the Rule 70 taxation body; the tariff has a 28 November 2025 overlay, while D4 remains an express Gazette ellipsis.
+4. [ ] Complete exhaustive subrule-level detail and negative/exception coverage for the selected GN R.6975 Rule 1B and Rules 49A/50–53/62 models.
+5. [ ] Reconcile the remaining 34 First Schedule forms and all 10 Second Schedule instruments against their source PDFs; Form 16B has a 39-field schema and Markdown working transcription, not a visual facsimile.
+6. [x] GitHub Actions #261 passed the full seven-module Lake build and unfinished-proof/axiom guard for the latest Lean code (Rule 41A amendment model). Later changes are documentation-only.
+7. [ ] Obtain independent South African High Court procedural-law review.
 
 ## Source hierarchy and legal caution
 
