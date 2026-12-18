@@ -19,10 +19,11 @@ Gregorian Easter is calculated with the Meeus/Jones/Butcher computus. If a liste
 
 ## Verified nationwide one-off public-holiday declarations
 
-The model records 15 nationwide instruments made under section 2A of the Public Holidays Act, covering 16 declared dates. The 2008 instrument is a Government Notice rather than a numbered proclamation. The 2006 election-day declaration is supported by the official government announcement; the Gazette scan is not currently linked in the official index entry.
+The model records 16 nationwide instruments made under section 2A of the Public Holidays Act, covering 17 declared dates. The 2008 instrument is a Government Notice rather than a numbered proclamation. The 1999 election-day Gazette citation is currently linked through the EISA election chronology rather than a primary Gazette scan; the 2006 election-day declaration is supported by the official government announcement, but its Gazette scan is not currently linked in the official index entry.
 
 | Date | Instrument | Gazette | Published / official record |
 |---|---|---|---|
+| 2 June 1999 | [Proclamation R58 of 1999 — Gazette citation in the EISA election chronology](https://www.eisa.org/storage/2023/05/book-1999-south-africas-second-democratic-election-1999-south-africa-eisa-publication.pdf#page=182) | GG 20079 | 14 May 1999 |
 | 31 December 1999 | [Proclamation 54 of 1999](https://www.gov.za/ve/documents/notices/public-holidays-act-declaration-31-december-1999-and-2-january-2000-public) | GG 20032 | 7 May 1999 |
 | 2 January 2000 | [Proclamation 54 of 1999](https://www.gov.za/ve/documents/notices/public-holidays-act-declaration-31-december-1999-and-2-january-2000-public) | GG 20032 | 7 May 1999 |
 | 14 April 2004 | [Proclamation 17 of 2004](https://www.gov.za/zu/documents/notices/public-holidays-act-declaration-14-april-2004-public-holiday-19-feb-2004) | GG 26075 | 19 February 2004 |
@@ -42,7 +43,7 @@ The model records 15 nationwide instruments made under section 2A of the Public 
 
 The 4 November 2026 local-government election day is therefore a public holiday even though it is not one of the 12 recurring Schedule 1 dates. The catalogue also includes the 2004, 2006, 2008, 2009 and 2011 election/special-holiday declarations that were absent from the earlier ten-date model.
 
-The model includes 16 date entries across 15 verified nationwide instruments from 1999–2026. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Sunday observance is also applied to these declared dates and to caller-supplied one-off dates. Later declarations and geographically limited declarations must be supplied explicitly until added to the versioned catalogue.
+The model includes 17 date entries across 16 verified nationwide instruments from 1999–2026. It does not claim that this is an exhaustive historical register of every proclamation since 1995. Sunday observance is also applied to these declared dates and to caller-supplied one-off dates. Later declarations and geographically limited declarations must be supplied explicitly until added to the versioned catalogue.
 ## Published Superior Court terms and recesses
 
 Directive 2/2019, GG 42605, publishes the following term/recess windows for Superior Courts from 2021 through 2027. The Lean model stores all 28 windows separately from public holidays.
@@ -160,7 +161,7 @@ The source schedule prints 22 January 2024 both as the end of the 2023 fourth-te
 - Gregorian date validation, ordinal and weekday calculation;
 - Easter Sunday calculation for Gregorian years from 1583 onward;
 - recurring statutory holidays and Sunday observance;
-- the sixteen verified nationwide one-off dates listed above;
+- the seventeen verified nationwide one-off dates listed above;
 - explicit caller-supplied additional dates for later or geographically specific proclamations;
 - inclusive date-ordered calendar generation for deadline counting and Rule 2 term-boundary calculations;
 - the 2021–2036 published Superior Court term/recess windows (64 entries) and sixteen Easter recess periods from Directives 2/2019 and 1/2025.
