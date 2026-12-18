@@ -34,13 +34,17 @@ structure CriminalSubpoenaService where
   recipientApparentlyResidesOrWorksThere : Prop
   premisesKeptClosedToPreventService : Prop
   copyAffixedToOuterOrPrincipalDoor : Prop
+  originalRequestedByWitness : Prop
+  originalExhibitedToWitness : Prop
 
 def ValidCriminalSubpoenaService (s : CriminalSubpoenaService) : Prop :=
-  s.personallyServed ∨
-  (s.deliveredAtResidenceOrBusinessOrEmployment ∧
-    s.recipientApparentlyAtLeastSixteen ∧
-    s.recipientApparentlyResidesOrWorksThere) ∨
-  (s.premisesKeptClosedToPreventService ∧ s.copyAffixedToOuterOrPrincipalDoor)
+  (s.personallyServed ∨
+    (s.deliveredAtResidenceOrBusinessOrEmployment ∧
+      s.recipientApparentlyAtLeastSixteen ∧
+      s.recipientApparentlyResidesOrWorksThere) ∨
+    (s.premisesKeptClosedToPreventService ∧
+      s.copyAffixedToOuterOrPrincipalDoor)) ∧
+  (s.originalRequestedByWitness → s.originalExhibitedToWitness)
 
 /-! ## Rule 55 — Circuit Court criminal process -/
 
@@ -51,6 +55,7 @@ structure CircuitCriminalProcess where
   datedOnIssueDate : Prop
   signedByIssuingOfficer : Prop
   endorsedByPersonSuingItOut : Prop
+  subpoenaForWitnessRequiredByAttorneyGeneralOrDeputy : Prop
   directedToSheriff : Prop
 
 def ValidCircuitCriminalProcess (p : CircuitCriminalProcess) : Prop :=
@@ -58,7 +63,98 @@ def ValidCircuitCriminalProcess (p : CircuitCriminalProcess) : Prop :=
   (p.arrestAndBailProcessRequired →
     p.arrestAndBailProcessIssuedByMagistrateOrJudge) ∧
   p.datedOnIssueDate ∧ p.signedByIssuingOfficer ∧
-  p.endorsedByPersonSuingItOut ∧ p.directedToSheriff
+  (¬ p.subpoenaForWitnessRequiredByAttorneyGeneralOrDeputy →
+    p.endorsedByPersonSuingItOut) ∧ p.directedToSheriff
+
+
+structure CriminalContemptFineExecution where
+  fineImposedByCourt : Prop
+  fineNotDulyPaid : Prop
+  registrarFurnishesFineParticulars : Prop
+  registrarDeliversCompletedWarrantToSheriff : Prop
+  sheriffExecutesImmediatelyOnReceipt : Prop
+
+def ValidCriminalContemptFineExecution
+    (e : CriminalContemptFineExecution) : Prop :=
+  (e.fineImposedByCourt ∧ e.fineNotDulyPaid) →
+    (e.registrarFurnishesFineParticulars ∧
+      e.registrarDeliversCompletedWarrantToSheriff ∧
+      e.sheriffExecutesImmediatelyOnReceipt)
+
+structure CriminalChangeOfTrialPlaceApplication where
+  applicationOnNotice : Prop
+  madeByAttorneyGeneralOrAccused : Prop
+  courtMakesOrderAsItDeemsFit : Prop
+
+def ValidCriminalChangeOfTrialPlaceApplication
+    (a : CriminalChangeOfTrialPlaceApplication) : Prop :=
+  a.applicationOnNotice ∧ a.madeByAttorneyGeneralOrAccused
+
+structure CircuitCourtClosingWarrantReturn where
+  circuitCourtClosed : Prop
+  registrarTransmitsListOfExecutionWarrantsToSheriff : Prop
+
+def ValidCircuitCourtClosingWarrantReturn
+    (r : CircuitCourtClosingWarrantReturn) : Prop :=
+  r.circuitCourtClosed →
+    r.registrarTransmitsListOfExecutionWarrantsToSheriff
+
+structure CircuitExecutionAfterRecordDeposit where
+  recordDepositedWithProvincialDivisionRegistrar : Prop
+  executionOfCircuitSentenceJudgmentOrOrderRequired : Prop
+  provincialDivisionProcessIssuedToExecutionParty : Prop
+
+def ValidCircuitExecutionAfterRecordDeposit
+    (e : CircuitExecutionAfterRecordDeposit) : Prop :=
+  (e.recordDepositedWithProvincialDivisionRegistrar ∧
+      e.executionOfCircuitSentenceJudgmentOrOrderRequired) →
+    e.provincialDivisionProcessIssuedToExecutionParty
+
+structure CircuitContemptFineReturn where
+  circuitFineNotDulyPaid : Prop
+  registrarFurnishesParticularsToSheriff : Prop
+  registrarDeliversWarrantToSheriff : Prop
+
+def ValidCircuitContemptFineReturn (r : CircuitContemptFineReturn) : Prop :=
+  r.circuitFineNotDulyPaid →
+    (r.registrarFurnishesParticularsToSheriff ∧
+      r.registrarDeliversWarrantToSheriff)
+
+structure CircuitTownFineReturn where
+  courtClosedInCircuitTown : Prop
+  returnSentImmediatelyToProvincialRegistrar : Prop
+  partyNamesRecorded : Prop
+  fineAmountsRecorded : Prop
+  datesImposedRecorded : Prop
+  datesWarrantsDeliveredRecorded : Prop
+  remissionsRecorded : Prop
+  paymentWithoutWarrantRecorded : Prop
+
+def ValidCircuitTownFineReturn (r : CircuitTownFineReturn) : Prop :=
+  r.courtClosedInCircuitTown →
+    (r.returnSentImmediatelyToProvincialRegistrar ∧
+      r.partyNamesRecorded ∧ r.fineAmountsRecorded ∧
+      r.datesImposedRecorded ∧ r.datesWarrantsDeliveredRecorded ∧
+      r.remissionsRecorded ∧ r.paymentWithoutWarrantRecorded)
+
+structure CircuitMultiMagisterialDistrictClerk where
+  circuitDistrictContainsMultipleMagisterialDistricts : Prop
+  clerkPerformsMagistratesClerkDutiesWithinOwnDistrict : Prop
+
+def ValidCircuitMultiMagisterialDistrictClerk
+    (c : CircuitMultiMagisterialDistrictClerk) : Prop :=
+  c.circuitDistrictContainsMultipleMagisterialDistricts →
+    c.clerkPerformsMagistratesClerkDutiesWithinOwnDistrict
+
+structure PoliceOfficerCriminalService where
+  processOrDocumentUnderRule54Or55 : Prop
+  servingOfficerQualifiedUnderCriminalProcedureActSection329 : Prop
+  serviceEffectedByPoliceOfficer : Prop
+
+def ValidPoliceOfficerCriminalService (s : PoliceOfficerCriminalService) : Prop :=
+  s.serviceEffectedByPoliceOfficer →
+    (s.processOrDocumentUnderRule54Or55 ∧
+      s.servingOfficerQualifiedUnderCriminalProcedureActSection329)
 
 /-! ## Rule 56 — general criminal proceedings -/
 
