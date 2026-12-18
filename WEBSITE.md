@@ -68,3 +68,12 @@ These are navigation and source-index improvements; they do not expand the scope
 - Priority Rule cards link to their explanatory sections. New navigation links expose the guide from both the main navigation and popup menu.
 - The guide is an explanatory layer, not an exhaustive consolidation. Rule 6, Rule 37 and Rule 49 amendments under GN R.6975 are described at the scope supported by the amendment register; users are directed to the complete Gazette text. Rule 49(13) reflects GN R.7532 effective 3 July 2026. The base consolidation remains dated 4 July 2025.
 - Maintenance: update the relevant static Rule explanation and its adjacent source/version note whenever a Gazette amendment changes the provision; distinguish publication from commencement; update the progress ledger and run the Pages checks. Keep proposals separate from operative Rules. Do not infer omitted subrules or calculate deadlines.
+
+
+## Visual civil-procedure roadmap (18 December 2026)
+
+- The `#court-journey` section is a dedicated stage-by-stage visual map of a typical civil High Court matter, from identifying the procedural route through commencement, service, response, interlocutory steps, preparation, hearing, judgment and post-judgment routes.
+- The commencement and response stages explicitly distinguish action proceedings from application proceedings. Later stages identify conditional steps rather than implying that every matter follows one linear checklist.
+- Each stage links to relevant Rule-index entries; where a plain-language Rule explanation exists, the link goes directly to that explanation. The map also identifies cross-cutting provisions such as e-Justice, delivery, filing, authentication and tariffs.
+- The map is semantic, static HTML with responsive CSS and no JavaScript dependency. It preserves the existing `#court-journey` anchor and is reachable from the main navigation and popup menu.
+- Maintenance: review the Rule links whenever the index or amendments change. Keep procedural branches distinct, avoid implying universal applicability, and ensure links resolve to existing Rule identifiers. The roadmap is an orientation index, not a complete procedural flowchart or deadline engine.
