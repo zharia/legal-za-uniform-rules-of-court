@@ -442,4 +442,4 @@ The source formalisation is complete only when:
 - [x] Modelled the 10-court-day reserve-price stipulation period for preferent creditors and other entities.
 - [x] Modelled the 5–15-court-day publication window and the 10/15/20/25/35-court-day sheriff/execution-creditor sale-preparation milestones.
 - [x] Added the 24-hour notice period for applications to modify conditions of sale.
-- [ ] Verify Rule 46 date examples against the full Lean build.
+- [x] Verified all Rule 46 date examples and the unfinished-proof/axiom guard in [CI #366](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50367624669).
