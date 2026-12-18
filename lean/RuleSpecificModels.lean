@@ -497,35 +497,6 @@ inductive Rule35DefinedDocument
 
 /-! ## Rule 36 — inspections, examinations and expert testimony -/
 
-structure MedicalExaminationNotice where
-  damagesForBodilyInjuryOrCompensationClaimed : Prop
-  claimantHealthRelevantToAssessment : Prop
-  examinationRequired : Prop
-  natureOfExaminationSpecified : Prop
-  examinerSpecified : Prop
-  placeDateAndTimeSpecified : Prop
-  daysNoticeBeforeExamination : Nat
-  ownMedicalAdviserMayAttend : Prop
-  reasonableAttendanceExpensesTendered : Prop
-  examineeImmobile : Prop
-  travelAndAttendantExpensesIncludedIfImmobile : Prop
-  actualSalaryLossClaimed : Prop
-  salaryLossTenderedWithinMinisterLimit : Prop
-
-def ValidMedicalExaminationNotice (n : MedicalExaminationNotice) : Prop :=
-  (n.damagesForBodilyInjuryOrCompensationClaimed ∧
-      n.claimantHealthRelevantToAssessment →
-    n.examinationRequired) ∧
-  (n.examinationRequired →
-    (n.natureOfExaminationSpecified ∧ n.examinerSpecified ∧
-      n.placeDateAndTimeSpecified ∧ n.daysNoticeBeforeExamination ≥ 15 ∧
-      n.ownMedicalAdviserMayAttend ∧
-      n.reasonableAttendanceExpensesTendered)) ∧
-  (n.examineeImmobile →
-    n.travelAndAttendantExpensesIncludedIfImmobile) ∧
-  (n.actualSalaryLossClaimed →
-    n.salaryLossTenderedWithinMinisterLimit)
-
 structure MedicalExaminationObjection where
   objectionDeliveredWithinFiveDays : Prop
   natureOrGroundsStated : Prop
@@ -642,38 +613,6 @@ def ValidRule36ExaminationReport (r : Rule36ExaminationReport) : Prop :=
       r.partiesNotifiedWithinFiveDaysOfReceipt ∧
       (r.copyRequested → r.completeCopyFurnishedOnRequest) ∧
       r.examinationExpenseFormsPartOfCosts)
-
-inductive ExpertParty
-  | plaintiff
-  | defendant
-  deriving DecidableEq, Repr
-
-structure ExpertWitnessDisclosure where
-  party : ExpertParty
-  closeOfPleadingsDaysToNotice : Nat
-  closeOfPleadingsDaysToOpinionSummary : Nat
-  noticeOfIntentionDelivered : Prop
-  summaryOfOpinionAndReasonsDelivered : Prop
-  summaryBeforeFirstCaseManagementConferenceOrAsDirected : Prop
-  expertCompiledSummary : Prop
-  summaryInExpertsOwnWords : Prop
-  summaryForAssistanceOfCourt : Prop
-  statementOfTruthIncluded : Prop
-  courtLeaveOrAllPartyConsent : Prop
-
-def ValidExpertWitnessDisclosure (e : ExpertWitnessDisclosure) : Prop :=
-  ((e.noticeOfIntentionDelivered ∧ e.summaryOfOpinionAndReasonsDelivered) →
-    ((match e.party with
-      | .plaintiff => e.closeOfPleadingsDaysToNotice ≤ 30 ∧
-          e.closeOfPleadingsDaysToOpinionSummary ≤ 90
-      | .defendant => e.closeOfPleadingsDaysToNotice ≤ 60 ∧
-          e.closeOfPleadingsDaysToOpinionSummary ≤ 120) ∧
-      e.summaryBeforeFirstCaseManagementConferenceOrAsDirected ∧
-      e.expertCompiledSummary ∧ e.summaryInExpertsOwnWords ∧
-      e.summaryForAssistanceOfCourt ∧ e.statementOfTruthIncluded)) ∧
-  ((¬ e.noticeOfIntentionDelivered ∨
-      ¬ e.summaryOfOpinionAndReasonsDelivered) →
-    e.courtLeaveOrAllPartyConsent)
 
 structure JointExpertAppointmentAndMinute where
   partiesEndeavourSingleJointExpert : Prop
