@@ -68,8 +68,8 @@ structure DeclarationRequirement where
 
 def ValidDeclaration (d : DeclarationRequirement) : Prop :=
   (d.debtOrLiquidatedDemand = true ∧ d.combinedSummons = false ∧
-    d.noticeToDefendReceived ∧ d.daysAfterReceipt ≤ 15 →
-      d.declarationDelivered) ∧
+    d.noticeToDefendReceived →
+      d.declarationDelivered ∧ d.daysAfterReceipt ≤ 15) ∧
   (d.declarationDelivered →
     d.claimNatureStated ∧ d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
       d.distinctClaimsSeparatelyStated)
@@ -92,9 +92,9 @@ structure FurtherParticularsRequest where
   replyDelivered : Prop
 
 def ValidFurtherParticularsRequest (p : FurtherParticularsRequest) : Prop :=
-  p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
-    p.strictlyNecessaryForTrial ∧ p.requestDelivered ∧
-    p.daysToReply ≤ 10 → p.replyDelivered
+  (p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
+    p.strictlyNecessaryForTrial ∧ p.requestDelivered) →
+      (p.daysToReply ≤ 10 ∧ p.replyDelivered)
 
 theorem further_particulars_are_confined_to_necessity
     (p : FurtherParticularsRequest)
@@ -182,8 +182,8 @@ structure ReplicationTiming where
   replicationInReconventionDelivered : Prop
 
 def ValidReplicationTiming (r : ReplicationTiming) : Prop :=
-  (r.replicationNecessary ∧ r.daysAfterServiceOfPlea ≤ 15 →
-    r.replicationDelivered) ∧
+  (r.replicationNecessary →
+    (r.daysAfterServiceOfPlea ≤ 15 ∧ r.replicationDelivered)) ∧
   (r.daysAfterPleaInReconvention ≤ 10 →
     r.replicationInReconventionDelivered)
 
@@ -232,7 +232,7 @@ def CourtMayGrantRule27Relief (r : Rule27Relief) : Prop :=
 
 /-- This is a power to grant relief, not an assertion that relief must be granted. -/
 def Rule27ReliefGranted (r : Rule27Relief) : Prop :=
-  CourtMayGrantRule27Relief r → r.courtGrantsRelief
+  r.courtGrantsRelief
 
 /-! ## Rule 28 — amendment -/
 
@@ -274,8 +274,8 @@ structure TrialSetDownNotice where
 
 def ValidTrialSetDownNotice (n : TrialSetDownNotice) : Prop :=
   n.registrarNotifiedParties ∧
-  (n.applicantReceivedAllocationNotice ∧ n.daysAfterAllocationNotice ≤ 10 →
-    n.noticeDeliveredToAllOtherParties)
+  (n.applicantReceivedAllocationNotice →
+    (n.daysAfterAllocationNotice ≤ 10 ∧ n.noticeDeliveredToAllOtherParties))
 
 theorem trial_date_notice_due_within_ten_days
     (n : TrialSetDownNotice)
@@ -322,7 +322,7 @@ structure SummaryJudgmentApplication where
   applicationDelivered : Prop
 
 def MayApplyForSummaryJudgment (a : SummaryJudgmentApplication) : Prop :=
-  a.defendantHasDeliveredPlea ∧ a.daysAfterPlea ≤ 15 →
+  a.defendantHasDeliveredPlea ∧ a.daysAfterPlea ≤ 15 ∧
     a.applicationDelivered
 
 end SouthAfricanUniformRules
