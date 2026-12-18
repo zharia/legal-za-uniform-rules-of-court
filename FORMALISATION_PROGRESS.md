@@ -143,11 +143,12 @@ taxation models in `CriminalAndTariffModels.lean`. The models remain partial
 where the source contains unrepresented subrules, exceptions, procedural
 alternatives or discretionary outcomes.
 
-The Schedule catalogue now contains 35 First Schedule entries and 10 Second
-Schedule entries, including express repeal status. The source conversion
-provides form/instrument titles and amendment notes, but does not include the
-complete field layouts or operative bodies of these forms. Their contents
-cannot responsibly be reconstructed from titles alone.
+The historical source catalogue contains 35 First Schedule entries and 10 Second
+Schedule entries, including express repeal status. The current 2026 overlay
+adds Form 16B after Form 16A, bringing the current First Schedule to 36 entries.
+Form 16B now has a 39-field Lean schema and Markdown working transcription;
+the other 34 First Schedule forms and all 10 Second Schedule instruments still
+lack complete field layouts/operative bodies in the supplied source conversion.
 
 ### A. Rule-by-rule semantic completion
 
@@ -206,13 +207,13 @@ cannot responsibly be reconstructed from titles alone.
 - [x] Identified 2026 notices for Rule 54/Form 16B and Rule 49(13) security for appeal costs in GG 54757.
 - [x] Added AMENDMENT_REGISTER.md with primary source links, commencement metadata, extracted tariff values, scope exclusions and remaining ingestion tasks.
 - [x] Reconciled the visible Rule 68 fixed rates and percentage caps against GN R.6753; item 9 is R9.00/page and the two genuine ellipses (5(d)(xi), item 10) remain explicit. Rule 70 now has an effective-2025 overlay; D4 remains an express ellipsis.
-- [x] Obtained and transcribed the primary texts of GG 54757 RG 7531 and RG 7532; both expressly commence 3 July 2026. Rule 54/Form 16B and Rule 49(13) are modelled; CI validation remains pending.
+- [x] Obtained and transcribed the primary texts of GG 54757 RG 7531 and RG 7532; both expressly commence 3 July 2026. Rule 54/Form 16B and Rule 49(13) are modelled; CI #255, #257 and #259–#260 passed, with the newest schedule-order and Rule 54 service-proof refinements pending #265–#266.
 - [ ] Rebuild a current consolidated source layer and amendment chronology; the 4 July 2025 source snapshot remains unchanged and is not a current-law consolidation.
 - [x] Added Rule 1B registered-user contact maintenance, service-desk assistance and upload/outage/rejection paths; added GN R.6975 changes for Rules 4A, 6(12)(c), 37(6)(j) and 37A conference mode/record inclusion.
 - [x] Added selected source-backed GN R.6975 gateways for Rules 49A, 50, 51, 52, 53 and 62: criminal appeal address notice/record responsibility, appeal set-down, service hierarchy, reserved-law record copies, review record access, and court-file/electronic-bundle requirements.
 - [x] Expanded Rule 1B for PDF segmentation, image-resolution controls, original-format and hard-copy retention, electronic exhibits, late-after-closing filing, service scope, registered-user receipt limits and electronic adjudication.
 - [ ] Complete remaining subrule-level details and exceptions in Rules 49A, 50–53 and 62; these models are not exhaustive.
-- [x] Lean CI #234 passed the full seven-module Lake build and unfinished-proof/axiom guard for the Rule 70 overlay and corrected Rule 68 caps (code commit c517005). The additional Rule 1B exception/failure-path refinement is on a newer commit and its own CI result remains pending.
+- [x] Lean CI #234 passed the Rule 68/70 tariff overlay; #239–#240 passed e-Justice registration and Rules 4A/6/37/37A; #255–#262 passed Rule 49A/50–54, Rule 49(13), Form 16B, Rule 54 refinements and Rule 41A urgent-dispensation logic. The newest schedule-order and Rule 54 proof refinements await #265–#266.
 
 ### Current amendment ingestion progress (18 December 2026)
 
