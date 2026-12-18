@@ -91,3 +91,13 @@ The Rule 30(2), Rule 49(3), Rule 50 and Rule 53 date-based deadline models passe
 
 
 Boundary and failure-path regression cases for clear-day counting, declared holidays, invalid dates and bounded-search exhaustion passed the full Lean build in [CI #338](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50362775362).
+
+
+## Rule 1B exact-hour and one-court-day periods
+
+The 2026 e-Justice overlay now has date/time specifications for:
+- 24 elapsed hours to update registered-user contact details after a change (Rule 1B(2)(c));
+- 48 elapsed hours for the registrar's rejection notice and reason (Rule 1B(14)(b)(i)); and
+- one court day to resubmit a corrected document after receiving the rejection notice (Rule 1B(14)(b)(ii)), applying Rule 1's default definition of “day”.
+
+The timestamp examples cross Christmas/Boxing Day without converting hour periods into court days. The one-day resubmission example excludes the public holiday and weekend and reaches the next court day. CI verification for these additions is pending.
