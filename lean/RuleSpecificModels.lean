@@ -2117,7 +2117,9 @@ def ValidRule52ReservedQuestionRecord2026
 
 structure Rule53ReviewRecordAccess2026 where
   noticeOfMotionReceived : Prop
-  recordSentToRegistrarWithin15Days : Prop
+  daysFromNoticeReceiptToRecordDispatch : Nat
+  recordAndReasonsSentToRegistrar : Prop
+  applicantNotifiedOfDispatch : Prop
   eJusticeOperationalAndApplicantHasAccess : Prop
   applicantHasEmailButNoEJusticeAccess : Prop
   hardCopyRequested : Prop
@@ -2126,18 +2128,26 @@ structure Rule53ReviewRecordAccess2026 where
   recordEmailedToApplicant : Prop
   hardCopyMadeAvailable : Prop
   necessaryPortionsFurnishedToRegistrar : Prop
+  transcriptionCostsIncurred : Prop
+  applicantBearsTranscriptionCosts : Prop
+  transcriptionCostsAreCostsInTheCause : Prop
 
 def ValidRule53ReviewRecordAccess2026
     (r : Rule53ReviewRecordAccess2026) : Prop :=
   r.noticeOfMotionReceived →
-    (r.recordSentToRegistrarWithin15Days ∧
+    (r.daysFromNoticeReceiptToRecordDispatch ≤ 15 ∧
+      r.recordAndReasonsSentToRegistrar ∧
+      r.applicantNotifiedOfDispatch ∧
       ((r.eJusticeOperationalAndApplicantHasAccess →
           r.recordMadeAvailableThroughEJustice) ∧
         (r.applicantHasEmailButNoEJusticeAccess →
           r.recordEmailedToApplicant) ∧
         (r.hardCopyRequested →
           (r.prescribedCopyChargePaid ∧ r.hardCopyMadeAvailable)) ∧
-        r.necessaryPortionsFurnishedToRegistrar))
+        r.necessaryPortionsFurnishedToRegistrar ∧
+        (r.transcriptionCostsIncurred →
+          (r.applicantBearsTranscriptionCosts ∧
+            r.transcriptionCostsAreCostsInTheCause))))
 
 structure Rule62CourtFileAndBundle2026 where
   moreThanOneJudgeHearsMatter : Prop
