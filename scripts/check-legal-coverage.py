@@ -61,7 +61,7 @@ assert "309C(6)" not in forms and "309(9)" not in forms
 assert "section 309C(9)" in forms
 
 source_audit = (root / "forms/FORM_SOURCE_AUDIT.md").read_text()
-assert "32208518rg9081.pdf" in source_audit
+assert "32208518rg9081.pdf" in forms
 assert "Form 25 is now image-checked" in source_audit
 assert len(form_ids) == 46
 
