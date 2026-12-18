@@ -940,8 +940,13 @@ structure GarnisheeDebtAttachment where
   sheriffNotifiesJudgmentCreditor : Prop
   creditorCallsGarnisheeBeforeCourt : Prop
   garnisheeDisputesEntireDebt : Prop
+  garnisheeDoesNotDisputeDebt : Prop
+  garnisheeFailsToAppear : Prop
+  executionOrderedWithoutFurtherWritForUndisputedDebt : Prop
   garnisheeAdmitsPartOfDebt : Prop
   courtOrdersExecutionForAdmittedPart : Prop
+  courtApplicationLikelyCostsExceedRecovery : Prop
+  sheriffSellsDebtByAuctionOrCedesAtNominalValueWithCreditorConsent : Prop
   courtDeterminesDisputedLiability : Prop
   courtMakesOtherJustOrder : Prop
   thirdPartyCessionPreferenceOrRetentionPreserved : Prop
@@ -953,14 +958,19 @@ def ValidGarnisheeDebtAttachment (g : GarnisheeDebtAttachment) : Prop :=
   (g.garnisheeRefusesOrNeglects →
     (g.sheriffNotifiesJudgmentCreditor ∧
       g.creditorCallsGarnisheeBeforeCourt)) ∧
+  ((g.garnisheeDoesNotDisputeDebt ∨ g.garnisheeFailsToAppear) →
+    g.executionOrderedWithoutFurtherWritForUndisputedDebt) ∧
   (g.garnisheeAdmitsPartOfDebt →
     g.courtOrdersExecutionForAdmittedPart) ∧
+  (g.courtApplicationLikelyCostsExceedRecovery →
+    g.sheriffSellsDebtByAuctionOrCedesAtNominalValueWithCreditorConsent) ∧
   (g.garnisheeDisputesEntireDebt →
     (g.courtDeterminesDisputedLiability ∨ g.courtMakesOtherJustOrder)) ∧
   g.thirdPartyCessionPreferenceOrRetentionPreserved ∧
   g.courtDeterminesApplicationCosts
 
 structure ResidentialExecutionSafeguards where
+  propertyIsResidentialImmovableProperty : Prop
   propertyIsJudgmentDebtorsPrimaryResidence : Prop
   courtDeterminesPrimaryResidenceStatus : Prop
   courtConsidersAlternativeMeansOfSatisfaction : Prop
@@ -983,8 +993,9 @@ def ValidResidentialExecutionSafeguards
   (r.propertyIsJudgmentDebtorsPrimaryResidence →
     (r.courtDeterminesPrimaryResidenceStatus ∧
       r.courtConsidersAlternativeMeansOfSatisfaction ∧
-      r.allRelevantFactorsConsidered ∧
-      r.executionWarrantIssuedOnlyAfterCourtOrder)) ∧
+      r.allRelevantFactorsConsidered)) ∧
+  (r.propertyIsResidentialImmovableProperty →
+    r.executionWarrantIssuedOnlyAfterCourtOrder) ∧
   (r.applicationSubstantiallyInForm2A →
     (r.noticeToDebtorAndAffectedParties ∧
       r.foundingAffidavitStatesReasonsAndGrounds ∧
