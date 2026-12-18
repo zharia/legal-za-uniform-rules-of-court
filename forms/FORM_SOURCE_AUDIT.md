@@ -30,12 +30,12 @@ The Gazette itself is the controlling source for these substituted forms. The 4 
 
 The Department portal is mixed-currency, not a reliable version selector. All 19 linked PDFs were opened and checked against the Gazette form substitutions:
 
-- **Superseded by GN R.3397/2023:** First Schedule Forms 7, 8, 11, 12, 13, 14, 15 and 19; Second Schedule Forms A, B, C and E. Their portal copies retain pre-amendment “Supreme Court” wording/layout and must not be used instead of the 2023 Gazette forms. The Gazette's Form 2A (Rule 46A application) is distinct from the portal's Form 2(A) notice of motion.
-- **Official portal copy; later replacement not yet located:** Forms 2, 2(A) and 17; Second Schedule Forms F and H. These five active forms retain “Supreme Court” wording. They were not among the forms substituted by GN R.3397/2023, so the wording alone does not prove that the PDFs are legally superseded. Their currency must be checked against later Gazette instruments before they are adopted as current templates.
+- **Superseded by GN R.3397/2023:** First Schedule Forms 2(A), 7, 8, 11, 12, 13, 14, 15 and 19; Second Schedule Forms A, B, C and E. Their portal copies retain pre-amendment “Supreme Court” wording/layout and must not be used instead of the 2023 Gazette forms. The Gazette's Form 2A (Rule 46A application) is distinct from the portal's Form 2(A) notice of motion.
+- **Official portal copy; later replacement not yet located:** First Schedule Forms 2 and 17; Second Schedule Forms F and H. These four active forms retain “Supreme Court” wording. They were not among the forms substituted by GN R.3397/2023, so the wording alone does not prove that the PDFs are legally superseded. Their currency must be checked against later Gazette instruments before they are adopted as current templates.
 - **Repealed portal copy:** Form 6 (Assignment of Bail Bond) is marked repealed in the First Schedule catalogue by GN R.373 of 2001. The Department index still links a PDF for it; that PDF is not an operative form and must not be used.
 - **Later portal version:** Form 21 is explicitly dated 22 November 2024 and reflects later execution-sale amendments. It is later than the 2023 Gazette Form 21 and must be reconciled with GN R.5560/2024 and the current Rule 46 text.
 
-Thus the portal is not uniformly stale: 12 PDFs are positively superseded by the 2023 Gazette, Form 6 is expressly repealed, five active PDFs are official but unresolved references, and Form 21 is a later version requiring source reconciliation. No field-level Lean schema is inferred from a PDF merely because it is hosted by the Department.
+Thus the portal is not uniformly stale: 13 PDFs are positively superseded by the 2023 Gazette, Form 6 is expressly repealed, four active PDFs are official but unresolved references, and Form 21 is a later version requiring source reconciliation. No field-level Lean schema is inferred from a PDF merely because it is hosted by the Department.
 
 ## Form 16B — verified exception
 
