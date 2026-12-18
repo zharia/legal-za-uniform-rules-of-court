@@ -416,6 +416,7 @@ theorem rule6_timetable_minima (t : ApplicationTimetable)
 structure RuleReference where
   number : Nat
   subrule : Option Nat := none
+  suffix : String := ""
   deriving DecidableEq, Repr
 
 inductive Schedule
