@@ -236,7 +236,11 @@ Form 16B has a 39-field Lean schema and Markdown working transcription. Working 
 
 ### B. Schedules and source traceability
 
-- [x] Transcribe the 15 First Schedule and 8 Second Schedule forms in GN R.3397/2023; independent proofreading and field-level modelling remain open.\n- [x] Transcribe all 14 active forms outside GN R.3397/2023, including the five additional First Schedule forms and Second Schedule Form D. Forms 2, 2(A) and 17 are portal transcriptions with unresolved legal currency; Form 25 uses a secondary consolidation source pending Gazette verification; Form D uses a SAFLII reproduction pending authoritative confirmation.\n- [x] Transcribe and model Form 16B from GN R.7531/2026. Form G remains expressly repealed.
+- [x] Transcribe the 15 First Schedule and 8 Second Schedule forms in GN R.3397/2023; independent proofreading and field-level modelling remain open.
+- [x] Transcribe all 14 active forms outside GN R.3397/2023, including the five additional First Schedule forms and Second Schedule Form D. Form 25 remains based on a secondary consolidation pending primary Gazette comparison.
+- [x] Transcribe and model Form 16B from GN R.7531/2026. Form G remains expressly repealed.
+- [x] Add current Gazette-derived working transcriptions for Forms 2 and 2(A) (GN R.3/2016) and Form 17 (GN R.1318/2018); identify the DoJ portal PDFs as legacy copies.
+- [x] Verify Second Schedule Form D against the Department-hosted original Rules PDF.
 - [x] Catalogue all Schedule form/instrument identifiers, titles and express
   repeal status; distinguish First Schedule Form 2(A) from Form 2A.
 - [ ] Extend source-location metadata from rule headings to every Lean
@@ -493,7 +497,7 @@ This is a completed transcription pass, not a completed visual-proofreading or f
 
 - [x] Added `forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md` with working transcriptions of Forms 2, 2(A), 2B, 2C, 9, 10, 16A and 17.
 - [x] Used GN R.61/2019 for Forms 2B and 2C, including the complete prescribed supporting affidavit; GN R.1603/2021 for Forms 9 and 10; and GN R.4477/2024 for the substituted Form 16A.
-- [x] Transcribed Department portal Forms 2, 2(A) and 17 without silently modernising legacy text; currentness remains unverified.
+- [x] Retain Department portal Forms 2, 2(A) and 17 as legacy source copies; current Gazette-derived versions are separately transcribed in FORM_2_2A_17_CURRENT.md.
 - [x] Added a Lean list and proofs for all 14 additional active transcription identifiers. This is source/transcription coverage, not a claim of complete form schemas.
 - [x] Completed working-text transcriptions for all active Schedule form bodies; no active form body remains wholly unsourced.
 - [ ] Independently proofread all 37 Schedule transcriptions and the separate Form 16B transcription against page images; obtain the primary Gazette page for Form 25.
