@@ -64,6 +64,20 @@ Rule 68's replacement tariff includes, among other changes, these amounts (all i
 
 The Gazette still prints item 5(d)(xi) as an ellipsis and item 10 as an ellipsis. The 2025 instrument supplies item 9 as R9.00/page, resolving the earlier malformed amount in the 2025 source text. It does not restore the omitted item 5(d)(xi) or item 10. Do not invent those entries.
 
+
+## Rule 70 replacement tariff — further extraction
+
+GN R.6753's replacement Rule 70 tariff was inspected through Section F. It confirms that Section D4 is printed as an ellipsis ("4. …") in the Gazette itself; this is not merely a failed text extraction. Section D7 adds an R2.00-per-page online-court-portal upload tariff. Other verified 28 November 2025 values include:
+
+- Section A: attorney R440.00 and candidate attorney R137.00 per quarter-hour or part (items A1–A9 and A11, subject to item-specific scope); A10 cross-refers to Rule 69.
+- Section B: formal documents R177.00/page; other specified documents R440.00/page; letters/email R177.00/page.
+- Section C: perusal R89.00/page; sorting/pagination R440.00 attorney and R137.00 candidate attorney per quarter-hour.
+- Section D: copies R8.00/page; translation arrangement R440.00/R137.00 per quarter-hour; calls R148.00/R45.00 per five minutes; D4 ellipsis; testimony remains reasonable/discretionary; D6 15% uplift where ordered under Rule 67A(4)(a); D7 portal upload R2.00/page.
+- Section E: bill-drawing/settlement 11%; taxation arrangement 11% first R10,000, 6% next R10,000, 3% balance; minimum fee R350.00 per item for E1/E2; E3 certificate and taxing-officer consequences.
+- Section F: warrant drafting/issue/execution R874.00; reissue R219.00.
+
+The Lean model retains the original 4 July 2025 Rule 70 catalogue and adds a separately named overlay effective 28 November 2025. This preserves historical source values while making the later rates available. The D4 ellipsis remains a typed source gap, not an inferred tariff item.
+
 ## Work required before claiming current-law coverage
 
 1. Obtain and transcribe the full official GG 54757 RG 7531 and RG 7532 instruments, including commencement clauses and all Form 16B fields.
