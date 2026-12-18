@@ -1010,6 +1010,184 @@ theorem residential_execution_requires_court_consideration
     e.courtConsidersResidentialStatus ∧ e.courtConsidersCircumstances :=
   ⟨h.1, h.2.1⟩
 
+
+/- Rule 46(1): writ prerequisites and identifying particulars. -/
+structure ImmovableExecutionWrit where
+  returnShowsInsufficientMovables : Prop
+  propertyDeclaredSpeciallyExecutable : Prop
+  registrarGrantedRule31Subrule5Judgment : Prop
+  writSubstantiallyInForm20 : Prop
+  propertyNatureAndDistrictSpecified : Prop
+  physicalAddressSpecified : Prop
+  titleDeedErfOrSectionalUnitSpecified : Prop
+  exclusiveUseAreaSpecifiedWhereApplicable : Prop
+
+def ValidImmovableExecutionWrit (w : ImmovableExecutionWrit) : Prop :=
+  (w.returnShowsInsufficientMovables ∨
+    w.propertyDeclaredSpeciallyExecutable ∨
+    w.registrarGrantedRule31Subrule5Judgment) ∧
+  w.writSubstantiallyInForm20 ∧
+  w.propertyNatureAndDistrictSpecified ∧
+  w.physicalAddressSpecified ∧
+  w.titleDeedErfOrSectionalUnitSpecified ∧
+  w.exclusiveUseAreaSpecifiedWhereApplicable
+
+/- Rule 46(2)–(4): district attachment, service, access and encumbrance investigation. -/
+structure ImmovableAttachmentProcedure where
+  sheriffOfPropertyDistrictAttaches : Prop
+  attachmentNoticeForm20A : Prop
+  noticeServedOnOwner : Prop
+  noticeServedOnRegistrarOfDeeds : Prop
+  propertyOccupiedByNonOwner : Prop
+  noticeServedOnOccupier : Prop
+  noticeDrawsAttentionToConditionsOfSale : Prop
+  deedsRegistrarServiceByRegisteredPrepaidPostPermitted : Prop
+  sheriffReasonablyAttemptsAccess : Prop
+  propertyOrStructureLocked : Prop
+  locksmithUsedAfterReasonableAttempts : Prop
+  firstAttachingSheriffConductsSaleInDistrict : Prop
+  goodCauseAuthorisesOtherPlaceOrSheriff : Prop
+  encumbrancesAndBeneficiariesAscertained : Prop
+  executionCreditorNotifiedOfEncumbrances : Prop
+
+def ValidImmovableAttachmentProcedure
+    (a : ImmovableAttachmentProcedure) : Prop :=
+  a.sheriffOfPropertyDistrictAttaches ∧
+  a.attachmentNoticeForm20A ∧ a.noticeServedOnOwner ∧
+  a.noticeServedOnRegistrarOfDeeds ∧
+  (a.propertyOccupiedByNonOwner → a.noticeServedOnOccupier) ∧
+  a.noticeDrawsAttentionToConditionsOfSale ∧
+  (a.deedsRegistrarServiceByRegisteredPrepaidPostPermitted →
+    a.noticeServedOnRegistrarOfDeeds) ∧
+  (a.propertyOrStructureLocked →
+    (a.sheriffReasonablyAttemptsAccess ∧ a.locksmithUsedAfterReasonableAttempts)) ∧
+  (a.firstAttachingSheriffConductsSaleInDistrict ∨
+    a.goodCauseAuthorisesOtherPlaceOrSheriff) ∧
+  (a.encumbrancesAndBeneficiariesAscertained →
+    a.executionCreditorNotifiedOfEncumbrances)
+
+/- Rule 46(5): preferent-creditor and municipal/body-corporate reserve-price notice. -/
+structure PreferentCreditorSaleNotice where
+  propertySubjectToPreferentClaim : Prop
+  noticeServedOnPreferentCreditors : Prop
+  propertyRated : Prop
+  noticeServedOnLocalAuthority : Prop
+  sectionalTitleUnit : Prop
+  noticeServedOnBodyCorporate : Prop
+  recipientsGivenTenDaysToStipulateReserveOrAgreeNoReserve : Prop
+  proofOfStipulationOrWrittenNoReserveAgreementGivenToSheriff : Prop
+  impossibleToNotifyPreferentCreditor : Prop
+  notifiedCreditorFailsToStipulateOrAgree : Prop
+
+def ValidPreferentCreditorSaleNotice
+    (n : PreferentCreditorSaleNotice) : Prop :=
+  n.propertySubjectToPreferentClaim →
+    ((n.noticeServedOnPreferentCreditors ∧
+      (¬ n.propertyRated ∨ n.noticeServedOnLocalAuthority) ∧
+      (¬ n.sectionalTitleUnit ∨ n.noticeServedOnBodyCorporate) ∧
+      n.recipientsGivenTenDaysToStipulateReserveOrAgreeNoReserve ∧
+      n.proofOfStipulationOrWrittenNoReserveAgreementGivenToSheriff) ∨
+      n.impossibleToNotifyPreferentCreditor ∨
+      n.notifiedCreditorFailsToStipulateOrAgree)
+
+/- Rule 46(7)–(8): auction, publication and conditions-of-sale timetable. -/
+structure ImmovableSaleTimetable where
+  daysFromAttachmentNoticeToSale : Nat
+  magistrateGrantsSpecialLeaveForShorterPeriod : Prop
+  saleInDistrictByAttachingSheriff : Prop
+  noticePublishedInLocalNewspaper : Prop
+  noticePublishedInGazette : Prop
+  daysBeforeSaleNoticePublished : Nat
+  publicationProofDeliveredToSheriff : Prop
+  noticeSentToOtherExecutionCreditorsAndKnownMortgageesAtLeastTenDaysBefore : Prop
+  noticeAffixedAtCourtAndSalePlaceAtLeastTenDaysBefore : Prop
+  conditionsPreparedAndSubmittedAtLeastThirtyFiveDaysBefore : Prop
+  courtOrderedConditionsIncluded : Prop
+  interestedPartiesMaySubmitAmendmentsAtLeastTwentyFiveDaysBefore : Prop
+  sheriffSettlesConditionsAtLeastTwentyDaysBefore : Prop
+  threeCopiesProvidedToSheriff : Prop
+  conditionsAvailableForInspectionAtLeastFifteenDaysBefore : Prop
+  conditionsServedOnDebtorAtLeastFifteenDaysBefore : Prop
+  saleConditionsComplyWithConsumerProtectionAct : Prop
+  modificationApplicationAtLeastTenDaysBefore : Prop
+  twentyFourHoursNoticeToAffectedParties : Prop
+  conveyancerAppointedByExecutionCreditor : Prop
+  sheriffMayReplaceNonPerformingConveyancer : Prop
+
+def ValidImmovableSaleTimetable (s : ImmovableSaleTimetable) : Prop :=
+  (s.daysFromAttachmentNoticeToSale ≥ 45 ∨
+    s.magistrateGrantsSpecialLeaveForShorterPeriod) ∧
+  s.saleInDistrictByAttachingSheriff ∧
+  (s.noticePublishedInLocalNewspaper ∧ s.noticePublishedInGazette →
+    (s.daysBeforeSaleNoticePublished ≥ 5 ∧
+      s.daysBeforeSaleNoticePublished ≤ 15 ∧
+      s.publicationProofDeliveredToSheriff)) ∧
+  s.noticeSentToOtherExecutionCreditorsAndKnownMortgageesAtLeastTenDaysBefore ∧
+  s.noticeAffixedAtCourtAndSalePlaceAtLeastTenDaysBefore ∧
+  (s.conditionsPreparedAndSubmittedAtLeastThirtyFiveDaysBefore →
+    s.courtOrderedConditionsIncluded) ∧
+  s.interestedPartiesMaySubmitAmendmentsAtLeastTwentyFiveDaysBefore ∧
+  s.sheriffSettlesConditionsAtLeastTwentyDaysBefore ∧
+  s.threeCopiesProvidedToSheriff ∧
+  s.conditionsAvailableForInspectionAtLeastFifteenDaysBefore ∧
+  s.conditionsServedOnDebtorAtLeastFifteenDaysBefore ∧
+  s.saleConditionsComplyWithConsumerProtectionAct ∧
+  (s.modificationApplicationAtLeastTenDaysBefore →
+    s.twentyFourHoursNoticeToAffectedParties) ∧
+  (s.conveyancerAppointedByExecutionCreditor →
+    s.sheriffMayReplaceNonPerformingConveyancer)
+
+/- Rule 46(11)–(16): purchaser default, transfer, distribution, review and payout. -/
+structure ImmovableSaleCompletion where
+  purchaserDefaultsUnderConditions : Prop
+  sheriffReportsDefaultToJudge : Prop
+  purchaserGivenNotice : Prop
+  judgeCancelsSaleAndOrdersResale : Prop
+  form21ANoticeAccompaniesReport : Prop
+  debtorNotifiedOfCancellation : Prop
+  purchaserInPossession : Prop
+  affectedPersonsNotifiedOfEvictionApplication : Prop
+  sheriffHoldsPurchaseMoneyInTrustUntilTransfer : Prop
+  transferAgainstPaymentAndPerformance : Prop
+  creditorCertifiesPostWritPaymentsBeforeDistributionPlan : Prop
+  planPreparedWithinTenDaysAfterTransferRegistration : Prop
+  planSentToRegistrarAndOtherSheriffs : Prop
+  partiesAndDebtorGivenFifteenDaysForInspection : Prop
+  executionCostsDeductedFirst : Prop
+  preferentCreditorsPaidInLegalPriority : Prop
+  otherWritCreditorsPaidInStatutoryPriority : Prop
+  objectionNotifiedBeforeInspectionPeriodExpires : Prop
+  reviewBroughtWithinTenDaysAfterInspectionPeriod : Prop
+  reviewOnTenDaysNotice : Prop
+  judgeConfirmsOrAmendsPlan : Prop
+  noObjectionOrPlanConfirmedOrAmended : Prop
+  conveyancerCertifiesTransfer : Prop
+  sheriffPaysOutAccordingToPlan : Prop
+  sheriffOrRepresentativePurchasesProperty : Prop
+
+def ValidImmovableSaleCompletion (s : ImmovableSaleCompletion) : Prop :=
+  (s.purchaserDefaultsUnderConditions →
+    (s.sheriffReportsDefaultToJudge ∧ s.purchaserGivenNotice ∧
+      s.judgeCancelsSaleAndOrdersResale ∧
+      s.form21ANoticeAccompaniesReport ∧
+      s.debtorNotifiedOfCancellation)) ∧
+  (s.purchaserInPossession → s.affectedPersonsNotifiedOfEvictionApplication) ∧
+  s.sheriffHoldsPurchaseMoneyInTrustUntilTransfer ∧
+  s.transferAgainstPaymentAndPerformance ∧
+  (s.planPreparedWithinTenDaysAfterTransferRegistration →
+    (s.creditorCertifiesPostWritPaymentsBeforeDistributionPlan ∧
+      s.planSentToRegistrarAndOtherSheriffs ∧
+      s.partiesAndDebtorGivenFifteenDaysForInspection ∧
+      s.executionCostsDeductedFirst ∧
+      s.preferentCreditorsPaidInLegalPriority ∧
+      s.otherWritCreditorsPaidInStatutoryPriority)) ∧
+  (s.objectionNotifiedBeforeInspectionPeriodExpires →
+    (s.reviewBroughtWithinTenDaysAfterInspectionPeriod ∧
+      s.reviewOnTenDaysNotice ∧ s.judgeConfirmsOrAmendsPlan)) ∧
+  (s.noObjectionOrPlanConfirmedOrAmended ∧ s.conveyancerCertifiesTransfer →
+    s.sheriffPaysOutAccordingToPlan) ∧
+  ¬ s.sheriffOrRepresentativePurchasesProperty
+
 /-! ## Rule 48 — review of taxation -/
 
 structure TaxationReviewTimetable where
