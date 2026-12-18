@@ -116,3 +116,15 @@ The date model now covers both sides of the amended Rule 49(6) set-down sequence
 ## Backward court-day deadlines
 
 The date engine now also resolves the latest permissible date before a hearing. The backward resolver counts eligible dates from the candidate filing date up to, but excluding, the hearing date, and honours the candidate-date inclusion flag, public holidays, weekends and rule-specific excluded dates. Rule 49(7)(b)'s 20-court-day hearing notice and Rule 49(15)'s appellant 15-day/respondent 10-day heads-of-argument lead times use this path. August 2026 examples exercise the observed Women's Day holiday. The backward resolver and Rule 49 lead-time examples passed the full build and unfinished-proof/axiom guard in [CI #362](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50366384392).
+
+
+## Additional rule-specific date models
+
+The model now includes:
+- Rule 17(1)(b): 20 court days after notice of intention to defend for a combined-summons plea/exception/strike-out response.
+- Rule 26: five court days after a bar notice, with the separate 16 December–15 January pleading non-counting period. These dates are supplied as rule-specific exclusions and are not added to the national holiday register.
+- Rule 35(2) and (3): 20 court days for discovery and 10 court days for a response to a further-document notice.
+- Rule 43(3) and (4): 10 court days for the respondent's reply and 10 court days' notice before summary hearing.
+- Rule 58(3)(b) and (c): 15-court-day minimum periods for particulars of claim and the subsequent interpleader application.
+
+These examples are awaiting CI verification.
