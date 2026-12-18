@@ -80,7 +80,7 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 - [x] CI failure diagnosed: `lean-action` auto-configuration required a Lake manifest that the repository did not contain.
 - [x] CI workflow changed to install the declared toolchain, run `lake update`, then run `lake build`.
 - [x] Diagnosed that earlier green CI runs were false assurance: Lake reported `Nothing to build` because the package had no default target. The workflow exit code alone did not prove compilation.
-- [x] Declared the Lean library with `@[default_target]` and explicitly listed all three module roots. The first genuinely compiling CI run is pending.
+- [x] Declared the Lean library with `@[default_target]` and explicitly listed all three module roots. The first genuine CI compilation exposed Lean errors in the newly compiled modules; those errors are being corrected. A successful full build is still pending.
 
 ## 3. Outstanding formalisation work
 
