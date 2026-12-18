@@ -1382,7 +1382,7 @@ def isSouthAfricanCourtDayDate (date : GregorianDate)
   | some .saturday | some .sunday => false
   | some _ => !isSouthAfricanPublicHoliday date additionalDeclaredHolidays
 
-theorem 2026_local_government_election_day_is_not_a_court_day :
+theorem local_government_election_day_2026_is_not_a_court_day :
     isSouthAfricanCourtDayDate
       { year := 2026, month := 11, day := 4 } = false := by decide
 
