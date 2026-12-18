@@ -397,3 +397,10 @@ The source formalisation is complete only when:
 - [x] Added a 60-court-day appellant set-down deadline from delivery of the notice of appeal.
 - [x] Added the respondent's distinct 10-court-day window beginning after expiry of the appellant's 60-court-day period; this differs from Rule 50(4)(b), where the respondent may apply earlier.
 - [x] Added 2026 proofs for appellant day 60, respondent day 1 and day 10 after expiry, and rejection on day 11; verified in [CI #358](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50365740251).
+
+
+## 19. Backward deadline resolver and Rule 49 lead times (18 December 2026)
+
+- [x] Added Gregorian date subtraction and a bounded backward resolver for the latest permissible date before a hearing.
+- [x] Added Rule 49(7)(b)'s 20-court-day minimum hearing notice and Rule 49(15)'s 15-/10-court-day appellant/respondent heads-of-argument lead times.
+- [x] Added an August 2026 example crossing the observed Women's Day holiday; CI verification pending.
