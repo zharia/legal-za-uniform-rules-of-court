@@ -31,20 +31,20 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 17 | Summons | 1560 | Partial model |
 | 18 | Rules relating to pleading generally | 1634 | Partial model |
 | 19 | Notice of intention to defend | 1721 | Partial model |
-| 20 | Declaration | 1784 | Catalogue only |
-| 21 | Further particulars | 1801 | Catalogue only |
-| 22 | Plea | 1831 | Catalogue only |
-| 23 | Exceptions and applications to strike out | 1868 | Catalogue only |
-| 24 | Claim in reconvention | 1911 | Catalogue only |
-| 25 | Replication and plea in reconvention | 1941 | Catalogue only |
-| 26 | Failure to deliver pleadings – Barring | 1970 | Catalogue only |
-| 27 | Extension of time and removal of bar and condonation | 1984 | Catalogue only |
-| 28 | Amendment of pleadings and documents | 2006 | Catalogue only |
-| 29 | Close of pleadings and notice of set down of trials | 2050 | Catalogue only |
-| 30 | Irregular proceedings | 2076 | Catalogue only |
-| 30A | Non-compliance with Rules and Court Orders | 2114 | Catalogue only |
-| 31 | Judgment on confession and by default and rescission of judgments | 2135 | Catalogue only |
-| 32 | Summary judgment | 2252 | Catalogue only |
+| 20 | Declaration | 1784 | Partial model |
+| 21 | Further particulars | 1801 | Partial model |
+| 22 | Plea | 1831 | Partial model |
+| 23 | Exceptions and applications to strike out | 1868 | Partial model |
+| 24 | Claim in reconvention | 1911 | Partial model |
+| 25 | Replication and plea in reconvention | 1941 | Partial model |
+| 26 | Failure to deliver pleadings – Barring | 1970 | Partial model |
+| 27 | Extension of time and removal of bar and condonation | 1984 | Partial model |
+| 28 | Amendment of pleadings and documents | 2006 | Partial model |
+| 29 | Close of pleadings and notice of set down of trials | 2050 | Partial model |
+| 30 | Irregular proceedings | 2076 | Partial model |
+| 30A | Non-compliance with Rules and Court Orders | 2114 | Partial model |
+| 31 | Judgment on confession and by default and rescission of judgments | 2135 | Partial model |
+| 32 | Summary judgment | 2252 | Partial model |
 | 33 | Special cases and adjudication upon points of law | 2354 | Catalogue only |
 | 34 | Offer to settle | 2398 | Catalogue only |
 | 34A | Interim payments | 2491 | Catalogue only |
