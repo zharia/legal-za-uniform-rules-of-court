@@ -1,3 +1,13 @@
+## Rule 49(13) 2026 appeal-security amendment — 19 December 2026
+
+- [x] Read the primary Gazette instrument GN R.7532, GG 54757 (29 May 2026), effective 3 July 2026.
+- [x] Added a typed Rule 49 appeal-security forum and predicates for good cause, an application by a party desiring security, a court order, and the registrar's duty to fix the amount.
+- [x] Added Lean propositions establishing that security is not an automatic precondition, that an application requires good cause, and that the registrar fixes the amount when security is ordered.
+- [ ] Run the full seven-module Lean build and unfinished-proof/axiom guard; the code change is committed but not yet verified by CI.
+- [ ] Extend the Rule 49 date/record model to reflect the full post-amendment interaction with record lodging and any local practice directives.
+
+Primary source: [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RB-HighCourt.pdf), especially Gazette pp. 260–262. The amendment replaces the former automatic-security wording in Rule 49(13)(a) and the former agreement/default amount mechanism in paragraph (b)).
+
 # Lean formalisation progress
 ## Continuation audit — 18 December 2026
 
