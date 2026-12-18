@@ -164,10 +164,7 @@ cannot responsibly be reconstructed from titles alone.
   pleading variant, further-particulars pathway, exception/strike-out outcome,
   bar/condonation route, amendment objection/leave, close-of-pleadings trigger
   and trial set-down condition.
-- [ ] Rules 30–47A: complete all non-compliance remedies, judgment variants,
-  discovery and expert evidence, case management, trial sequence, settlement
-  and mediation, rescission/variation, matrimonial relief, movable/immovable
-  execution, sale/distribution, residential safeguards and security procedures.
+- [ ] Rules 30–47A: remaining gaps are subrule-specific: Rule 30/30A sanctions and exceptions; Rules 31–34A full judgment/settlement alternatives; Rules 35–36 third-party discovery and expert/cost variants; Rules 37/37A complete conference and judicial directions; Rule 38 commissions and evidence admissibility; Rule 39 evidentiary order and judicial discretion; Rule 41 residual costs/postponement consequences; Rules 45–46 residual incorporeal attachment and sale/distribution exceptions; Rule 46A discretionary court powers; Rule 47 security form and default consequences; and the remaining execution-sale and taxation exceptions.
 - [ ] Rules 48–53: complete taxation review, civil appeal and criminal appeal/
   review procedures, including all record, prosecution, set-down and
   reinstatement alternatives.
