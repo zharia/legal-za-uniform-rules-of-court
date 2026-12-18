@@ -176,36 +176,41 @@ structure CuratorAdLitemAppointmentDecision where
   otherOrderMade : Prop
   requirementsDispensedWith : Prop
   causeShownForDispensation : Prop
-  urgencyOrSpecialCircumstances : Prop
+  urgencySpecialCircumstancesOrOtherReason : Prop
 
 def ValidCuratorAdLitemAppointmentDecision
     (d : CuratorAdLitemAppointmentDecision) : Prop :=
   (d.requirementsDispensedWith →
-    (d.causeShownForDispensation ∧ d.urgencyOrSpecialCircumstances)) ∧
-  (d.courtAppointsSuggestedCurator →
+    (d.causeShownForDispensation ∧ d.urgencySpecialCircumstancesOrOtherReason)) ∧
+  ((d.courtAppointsSuggestedCurator ∨ d.courtAppointsOtherSuitableCurator) →
     ¬ d.applicationDismissed)
 
 structure CuratorshipMasterReferral where
   curatorReportReceived : Prop
   reportAndApplicationDocumentsSubmittedToMaster : Prop
+  meansAndCircumstancesInformationAvailable : Prop
   masterCommentsOnMeansAndGeneralCircumstances : Prop
+  curatorSuitabilityInformationAvailable : Prop
   masterCommentsOnCuratorSuitability : Prop
+  securityAccountAndPowersInformationAvailable : Prop
   masterRecommendationsOnSecurityAccountsAndPowers : Prop
   masterReportFurnishedToCuratorAdLitem : Prop
 
 def ValidCuratorshipMasterReferral (r : CuratorshipMasterReferral) : Prop :=
   r.curatorReportReceived →
     (r.reportAndApplicationDocumentsSubmittedToMaster ∧
-      r.masterCommentsOnMeansAndGeneralCircumstances ∧
-      r.masterCommentsOnCuratorSuitability ∧
-      r.masterRecommendationsOnSecurityAccountsAndPowers ∧
+      (r.meansAndCircumstancesInformationAvailable →
+        r.masterCommentsOnMeansAndGeneralCircumstances) ∧
+      (r.curatorSuitabilityInformationAvailable →
+        r.masterCommentsOnCuratorSuitability) ∧
+      (r.securityAccountAndPowersInformationAvailable →
+        r.masterRecommendationsOnSecurityAccountsAndPowers) ∧
       r.masterReportFurnishedToCuratorAdLitem)
 
 structure CuratorshipHearingSetDown where
   masterReportReceived : Prop
   applicantPlacesMatterOnRoll : Prop
   noticeToCuratorAdLitem : Prop
-  curatorMayInformPatientIfAdvisable : Prop
   hearingOnSamePapers : Prop
   courtRequiresAttendance : Prop
   applicantPatientOrOtherPersonsAttend : Prop
