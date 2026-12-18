@@ -95,7 +95,9 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rule 37A: added selected judicial-case-management designation, trial-readiness certification, conference-preparation and judicial-separation gates.
 - [x] Rules 47A and 64A: added the legal-aid security exemption and 30-year criminal-record archival-transfer requirements.
 - [x] Rule 71: represented repeal subject to the appended Schedule preservation exception.
-- [x] Rules 54–57A: selected criminal indictment/subpoena service, Circuit Court process, mutatis-mutandis scope, curator applications/reports/release notice and POCA curator applications.
+- [x] Rules 54–56: selected indictment/subpoena service, Circuit Court process and Rule 39 mutatis-mutandis scope.
+- [x] Rule 57: expanded ex parte curator application, medical evidence, curator ad litem report, Master referral, hearing, curator bonis extension, release notice/report and final-order pathways; subrules 12 and 16 are recorded as repealed.
+- [x] Rule 57A: modelled POCA application types, Rule 6/First Schedule form requirements, combined property-order applications, particulars/draft order, interlocutory applications, curator powers and court outcomes.
 - [x] Rule 68: 50 source-visible fixed sheriff tariff entries, separate percentage commissions, travel origin/apportionment, postage, insurance, bank charges, possession, inventory, urgent and criminal-attendance constraints. The source gaps and malformed item 9 amount are explicit; no values are invented.
 - [x] Rule 69: practitioner appearance scales and reservation-fee percentages.
 - [x] Rule 70: 28 source-visible attorney tariff entries, percentage tiers, historical tariff periods, taxation jurisdiction, bills/certificates, wasted costs, misbehaviour, page-count and taxation-period rules. Section D4 remains omitted in the supplied text.
