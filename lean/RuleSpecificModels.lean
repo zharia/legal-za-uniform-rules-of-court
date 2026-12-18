@@ -529,7 +529,9 @@ def ValidMedicalExaminationNotice (n : MedicalExaminationNotice) : Prop :=
 structure MedicalExaminationObjection where
   objectionDeliveredWithinFiveDays : Prop
   natureOrGroundsStated : Prop
-  objectionToNatureExaminerPlaceDateTimeOrExpenses : Prop
+  objectionToNatureOrExaminer : Prop
+  objectionToPlaceDateOrTime : Prop
+  objectionToExpenses : Prop
   alternativeDateTimeOrPlaceFurnishedIfRelevant : Prop
   increasedExpenseParticularsFurnishedIfRelevant : Prop
   noObjectionDeliveredWithinFiveDays : Prop
@@ -541,9 +543,10 @@ def ValidMedicalExaminationObjection
     (o : MedicalExaminationObjection) : Prop :=
   (o.objectionDeliveredWithinFiveDays →
     (o.natureOrGroundsStated ∧
-      (o.objectionToNatureExaminerPlaceDateTimeOrExpenses →
-        (o.alternativeDateTimeOrPlaceFurnishedIfRelevant ∧
-          o.increasedExpenseParticularsFurnishedIfRelevant)))) ∧
+      (o.objectionToPlaceDateOrTime →
+        o.alternativeDateTimeOrPlaceFurnishedIfRelevant) ∧
+      (o.objectionToExpenses →
+        o.increasedExpenseParticularsFurnishedIfRelevant)) ∧
   (o.noObjectionDeliveredWithinFiveDays →
     o.deemedAgreementToNoticeTerms) ∧
   (o.applicantRegardsObjectionAsUnfounded →
@@ -597,6 +600,21 @@ def ValidPropertyInspectionNotice (n : PropertyInspectionNotice) : Prop :=
     (n.inspectionOrExaminationRequired ∧
       n.propertyOrFairSampleAvailable ∧ n.availabilityPeriodDays ≤ 10))
 
+
+structure PropertyInspectionResponse where
+  partyAskedForNatureOfExamination : Prop
+  requestingPartySpecifiesNature : Prop
+  partyRefusesBecauseOfMaterialPrejudice : Prop
+  disputeReferredToJudgeOnNotice : Prop
+
+def ValidPropertyInspectionResponse
+    (r : PropertyInspectionResponse) : Prop :=
+  (r.partyAskedForNatureOfExamination →
+    r.requestingPartySpecifiesNature) ∧
+  (r.partyRefusesBecauseOfMaterialPrejudice →
+    r.disputeReferredToJudgeOnNotice)
+
+
 structure PropertyInspectionObjection where
   examinationWouldMateriallyPrejudiceObjectingParty : Prop
   disputeReferredToJudgeOnNotice : Prop
@@ -613,6 +631,7 @@ structure Rule36ExaminationReport where
   reportWithinTwoMonthsOrJudgeDirectedPeriod : Prop
   relevantOpinionsAndResultsIncluded : Prop
   partiesNotifiedWithinFiveDaysOfReceipt : Prop
+  copyRequested : Prop
   completeCopyFurnishedOnRequest : Prop
   examinationExpenseFormsPartOfCosts : Prop
 
@@ -622,7 +641,7 @@ def ValidRule36ExaminationReport (r : Rule36ExaminationReport) : Prop :=
       r.reportWithinTwoMonthsOrJudgeDirectedPeriod ∧
       r.relevantOpinionsAndResultsIncluded ∧
       r.partiesNotifiedWithinFiveDaysOfReceipt ∧
-      r.completeCopyFurnishedOnRequest ∧
+      (r.copyRequested → r.completeCopyFurnishedOnRequest) ∧
       r.examinationExpenseFormsPartOfCosts)
 
 inductive ExpertParty
@@ -644,30 +663,30 @@ structure ExpertWitnessDisclosure where
   courtLeaveOrAllPartyConsent : Prop
 
 def ValidExpertWitnessDisclosure (e : ExpertWitnessDisclosure) : Prop :=
-  (e.noticeOfIntentionDelivered →
-    (match e.party with
-      | .plaintiff => e.closeOfPleadingsDaysToNotice ≤ 30
-      | .defendant => e.closeOfPleadingsDaysToNotice ≤ 60)) ∧
-  (e.summaryOfOpinionAndReasonsDelivered →
+  ((e.noticeOfIntentionDelivered ∧ e.summaryOfOpinionAndReasonsDelivered) →
     ((match e.party with
-      | .plaintiff => e.closeOfPleadingsDaysToOpinionSummary ≤ 90
-      | .defendant => e.closeOfPleadingsDaysToOpinionSummary ≤ 120) ∧
+      | .plaintiff => e.closeOfPleadingsDaysToNotice ≤ 30 ∧
+          e.closeOfPleadingsDaysToOpinionSummary ≤ 90
+      | .defendant => e.closeOfPleadingsDaysToNotice ≤ 60 ∧
+          e.closeOfPleadingsDaysToOpinionSummary ≤ 120) ∧
       e.summaryBeforeFirstCaseManagementConferenceOrAsDirected ∧
       e.expertCompiledSummary ∧ e.summaryInExpertsOwnWords ∧
       e.summaryForAssistanceOfCourt ∧ e.statementOfTruthIncluded)) ∧
-  (¬ e.noticeOfIntentionDelivered →
+  ((¬ e.noticeOfIntentionDelivered ∨
+      ¬ e.summaryOfOpinionAndReasonsDelivered) →
     e.courtLeaveOrAllPartyConsent)
 
 structure JointExpertAppointmentAndMinute where
   partiesEndeavourSingleJointExpert : Prop
-  singleJointExpertAppointed : Prop
+  reasonableEffortsMadeToAppointSingleJointExpert : Prop
   expertsInSameAreaOfExpertise : Prop
   jointMinuteFiled : Prop
   daysFromLastExpertReportToJointMinute : Nat
 
 def ValidJointExpertAppointmentAndMinute
     (j : JointExpertAppointmentAndMinute) : Prop :=
-  (j.partiesEndeavourSingleJointExpert → j.singleJointExpertAppointed) ∧
+  (j.partiesEndeavourSingleJointExpert →
+    j.reasonableEffortsMadeToAppointSingleJointExpert) ∧
   (j.jointMinuteFiled →
     (j.expertsInSameAreaOfExpertise ∧
       j.daysFromLastExpertReportToJointMinute ≤ 20))
@@ -677,10 +696,10 @@ structure Rule36PlanOrPhotographNotice where
   noticeWithinSixtyDaysAfterCloseOfPleadings : Prop
   inspectionOffered : Prop
   admissionRequestedWithinTenDays : Prop
-  partyAdmitsItem : Prop
-  partyDoesNotAdmitItem : Prop
+  noAdmissionWithinTenDays : Prop
+  partyExpresslyRefusesAdmission : Prop
   itemReceivedOnMereProduction : Prop
-  itemProvedAtHearingIfNotAdmitted : Prop
+  itemProvedAtHearingIfExpresslyRefused : Prop
   costsOfProofMayBeOrdered : Prop
   courtLeaveOrAllPartyConsent : Prop
 
@@ -689,9 +708,10 @@ def ValidRule36PlanOrPhotographNotice
   (n.planDiagramModelOrPhotograph →
     (n.noticeWithinSixtyDaysAfterCloseOfPleadings ∧
       n.inspectionOffered ∧ n.admissionRequestedWithinTenDays)) ∧
-  (n.partyDoesNotAdmitItem →
-    n.itemProvedAtHearingIfNotAdmitted) ∧
-  (n.partyAdmitsItem → n.itemReceivedOnMereProduction) ∧
+  (n.noAdmissionWithinTenDays →
+    n.itemReceivedOnMereProduction) ∧
+  (n.partyExpresslyRefusesAdmission →
+    n.itemProvedAtHearingIfExpresslyRefused) ∧
   (¬ n.noticeWithinSixtyDaysAfterCloseOfPleadings →
     n.courtLeaveOrAllPartyConsent)
 
