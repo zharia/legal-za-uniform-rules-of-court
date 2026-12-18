@@ -4,7 +4,7 @@ A source-grounded, machine-checkable model of the South African High Court Unifo
 
 This repository brings together the supplied consolidated text, a canonical procedural ontology, a rule-by-rule source index and executable propositions about procedural requirements, deadlines, service, pleadings, evidence, execution, appeals, criminal process, curatorship and tariffs.
 
-> **Source boundary:** the encoded consolidation states that it is updated to **4 July 2025** and was last reviewed for updates on **30 May 2025**. This repository does not silently incorporate later amendments, statutes, case law, directives or local practice.
+> **Source boundary:** the canonical base text is the supplied consolidation updated to **4 July 2025** (last reviewed there for updates on **30 May 2025**). Later High Court amendments through the 2026 Gazette notices are tracked separately in [AMENDMENT_REGISTER.md](AMENDMENT_REGISTER.md). The base snapshot is not represented as a current consolidated version; amendment overlays are not yet fully ingested or legally validated.
 
 ## Why formalise procedural rules?
 
