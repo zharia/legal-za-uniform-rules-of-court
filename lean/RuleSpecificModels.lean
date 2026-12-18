@@ -2052,6 +2052,89 @@ theorem rule6_minimum_hearing_notice_does_not_apply_seasonal_exclusion :
     rule6MinimumHearingDate { year := 2026, month := 12, day := 15 } =
       some { year := 2026, month := 12, day := 31 } := by native_decide
 
+/-! Rule 49(6) date-level appeal set-down windows. The respondent's
+10-court-day period begins only after expiry of the appellant's 60-court-day
+period, unlike Rule 50(4)(b)'s earlier respondent fallback.
+-/
+
+def rule49AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 6 60
+    "date notice of appeal is delivered"
+
+def rule49RespondentSetDownDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 6 10
+    "expiry of appellant's 60-court-day set-down period"
+
+def rule49AppellantSetDownExpiry (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule49AppellantSetDownDeadlineSpecification
+    noticeDate 100 .nextCourtDay 15
+
+def rule49RespondentSetDownExpiry (noticeDate : GregorianDate) :
+    Option GregorianDate := do
+  let appellantDeadline ← rule49AppellantSetDownExpiry noticeDate
+  resolveSouthAfricanDeadlineExpiry rule49RespondentSetDownDeadlineSpecification
+    appellantDeadline 30 .nextCourtDay 10
+
+structure Rule49SetDownDateTimeline where
+  noticeOfAppealDate : GregorianDate
+  appellantApplicationDate : Option GregorianDate
+  respondentApplicationDate : Option GregorianDate
+  appellantHasNotApplied : Bool
+  deriving DecidableEq, Repr
+
+def ValidRule49SetDownDateTimeline (s : Rule49SetDownDateTimeline) : Bool :=
+  match rule49AppellantSetDownExpiry s.noticeOfAppealDate,
+      rule49RespondentSetDownExpiry s.noticeOfAppealDate with
+  | some appellantDeadline, some respondentDeadline =>
+      match s.appellantApplicationDate, s.respondentApplicationDate with
+      | some appellantDate, none =>
+          !s.appellantHasNotApplied &&
+            gregorianDateOnOrBefore s.noticeOfAppealDate appellantDate &&
+            gregorianDateOnOrBefore appellantDate appellantDeadline
+      | none, some respondentDate =>
+          s.appellantHasNotApplied &&
+            gregorianDateStrictlyAfter respondentDate appellantDeadline &&
+            gregorianDateOnOrBefore respondentDate respondentDeadline
+      | _, _ => false
+  | _, _ => false
+
+theorem rule49_appellant_setdown_expiry_is_60_court_days :
+    rule49AppellantSetDownExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 6, day := 19 } := by native_decide
+
+theorem rule49_respondent_setdown_expiry_is_ten_court_days_after_appellant_period :
+    rule49RespondentSetDownExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 7, day := 3 } := by native_decide
+
+theorem rule49_appellant_may_set_down_on_day_sixty :
+    ValidRule49SetDownDateTimeline
+      { noticeOfAppealDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := some { year := 2026, month := 6, day := 19 }
+        respondentApplicationDate := none
+        appellantHasNotApplied := false } = true := by native_decide
+
+theorem rule49_respondent_may_set_down_on_first_court_day_after_expiry :
+    ValidRule49SetDownDateTimeline
+      { noticeOfAppealDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := none
+        respondentApplicationDate := some { year := 2026, month := 6, day := 22 }
+        appellantHasNotApplied := true } = true := by native_decide
+
+theorem rule49_respondent_may_set_down_on_tenth_court_day_after_expiry :
+    ValidRule49SetDownDateTimeline
+      { noticeOfAppealDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := none
+        respondentApplicationDate := some { year := 2026, month := 7, day := 3 }
+        appellantHasNotApplied := true } = true := by native_decide
+
+theorem rule49_respondent_cannot_set_down_on_eleventh_court_day_after_expiry :
+    ValidRule49SetDownDateTimeline
+      { noticeOfAppealDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := none
+        respondentApplicationDate := some { year := 2026, month := 7, day := 6 }
+        appellantHasNotApplied := true } = false := by native_decide
+
 def rule49LeaveApplicationDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 3 15
     "date of order granting leave to appeal"
