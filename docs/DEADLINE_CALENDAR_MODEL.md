@@ -45,3 +45,6 @@ The adjustment is not silently applied to every rule. The caller must select it 
 - Add local-division or geographically limited holiday inputs where legally applicable.
 
 This engine is a formal calculation mechanism, not a substitute for confirming the applicable rule's trigger and counting convention from the current Gazette text.
+
+
+The date-based day-deadline engine and Rule 1 adjustment examples passed the full Lean build and unfinished-proof guard in [GitHub Actions #308](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50340371052).
