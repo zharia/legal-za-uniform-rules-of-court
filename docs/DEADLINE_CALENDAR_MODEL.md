@@ -60,10 +60,10 @@ The current rule models now exercise the date engine for the following explicit 
 | 49(3) | Order granting leave | 15 court days | Application deadline |
 | 49(3) | Later delivery of reasons | 15 court days | Alternative application deadline; extension requires a supplied court-ordered expiry |
 | 50(1) | Appeal noted | 40 court days | Appellant set-down deadline |
-| 50(1A) | Appeal noted | 60 court days | Respondent fallback deadline, with application permitted only after the appellant's 40-court-day deadline |
+| 50(1A) | Appeal noted | 60 court days | Respondent may apply at any time after the appeal is noted and before expiry of the 60-court-day period, provided the appellant has not applied |
 | 53(1) | Receipt of notice of motion | 15 court days | Record/reasons dispatch deadline and applicant notification |
 
-These date models supplement the numeric predicates; they do not replace them. The Rule 50 respondent window is represented as the period after the appellant's 40-court-day deadline and up to the 60-court-day deadline. The existing Rule 50 model separately checks written application, simultaneous notice and representation-sensitive address particulars.
+These date models supplement the numeric predicates; they do not replace them. The Rule 50 respondent window is represented as any date after noting the appeal and on or before the 60-court-day expiry, provided the appellant has not applied. This follows the amended Rule 50(4)(b), which says the respondent may apply “at any time before the expiry” of the 60-day period; it is not a day-41-to-60-only window. The existing Rule 50 model separately checks written application, simultaneous notice and representation-sensitive address particulars.
 
 ## Remaining work
 
