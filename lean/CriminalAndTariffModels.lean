@@ -516,6 +516,9 @@ def rule68FixedTariffCatalogue : List Rule68FixedTariffEntry :=
   , { code := "17", description := "Urgent service/execution additional fee", amountCents := 33000, chargeUnit := .fixedItem }
   ]
 
+theorem rule68_fixed_tariff_catalogue_has_fifty_entries :
+    rule68FixedTariffCatalogue.length = 50 := by decide
+
 inductive Rule68TariffSourceGapKind
   | omittedByEllipsis
   | malformedAmount
