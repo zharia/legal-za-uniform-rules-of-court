@@ -41,7 +41,7 @@ The adjustment is not silently applied to every rule. The caller must select it 
 
 ## Trigger and boundary semantics
 
-The deadline specification carries both a trigger-relative flag (`startsAfterTrigger`) and explicit first/last boundary flags. The executable counter now treats either `startsAfterTrigger` or `firstDayExcluded` as requiring exclusion of the trigger date; the calendar-day fast path uses the same rule. This prevents a contradictory legacy boundary flag from accidentally counting the trigger date when the source specification says the period starts after the triggering event. Regression cases cover both direct counting and resolved expiry; see the current progress ledger for the CI run that validates this change.
+The deadline specification carries both a trigger-relative flag (`startsAfterTrigger`) and explicit first/last boundary flags. The executable counter now treats either `startsAfterTrigger` or `firstDayExcluded` as requiring exclusion of the trigger date; the calendar-day fast path uses the same rule. This prevents a contradictory legacy boundary flag from accidentally counting the trigger date when the source specification says the period starts after the triggering event. Regression cases cover both direct counting and resolved expiry; the change passed the full seven-module build and unfinished-proof/axiom guard in [CI #339](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50363028284).
 
 ## Rule-specific date models added
 
