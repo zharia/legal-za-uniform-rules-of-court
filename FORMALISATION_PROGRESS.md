@@ -405,3 +405,13 @@ The source formalisation is complete only when:
 - [x] Added leap-day, pre-Gregorian-epoch and invalid-date boundary proofs for date subtraction.
 - [x] Added Rule 49(7)(b)'s 20-court-day minimum hearing notice and Rule 49(15)'s 15-/10-court-day appellant/respondent heads-of-argument lead times.
 - [x] Added an August 2026 example crossing the observed Women's Day holiday; verified with the backward arithmetic boundary tests in [CI #362](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50366384392).
+
+
+## 20. Additional date-level deadlines across Rules 17, 26, 35, 43 and 58 (18 December 2026)
+
+- [x] Rule 17(1)(b): 20-court-day combined-summons pleading period after notice of intention to defend.
+- [x] Rule 26: five-court-day bar notice with the distinct 16 December–15 January non-counting interval for pleading delivery.
+- [x] Rule 35(2) and (3): 20-court-day discovery and 10-court-day further-document response periods.
+- [x] Rule 43(3) and (4): 10-court-day respondent reply and 10-court-day hearing-notice lead time.
+- [x] Rule 58(3)(b) and (c): 15-court-day minimum claim particulars period and second 15-court-day minimum before the interpleader application.
+- [ ] Verify the new examples and the Rule 26 seasonal interval in CI.
