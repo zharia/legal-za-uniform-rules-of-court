@@ -25,6 +25,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `forms/FORM_16B_CRIMINAL_SUBPOENA.md` | Accessible working transcription of 2026 Form 16B (not a facsimile) |
 | `SOURCE_COVERAGE.md` | Rule and Schedule source-location index |
 | `FORMALISATION_PROGRESS.md` | Authoritative completion ledger and known limitations |
+| `forms/FORM_SOURCE_AUDIT.md` | Audit of Schedule form source availability, currency and gaps |
 | `lean/` | Lean definitions, models, catalogues and theorems |
 | `lakefile.lean` | Lake project and explicit compilation roots |
 | `.github/workflows/lean.yml` | CI build and unfinished-proof guard |
