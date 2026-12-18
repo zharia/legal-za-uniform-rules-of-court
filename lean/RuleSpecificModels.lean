@@ -57,6 +57,77 @@ theorem late_authority_challenge_requires_leave_good_cause_and_prejudgment
   · exact False.elim (hlate hone)
   · exact hlateRoute
 
+
+structure AuthorityChallengeEffect where
+  authorityDisputed : Prop
+  authorityEstablishedToCourt : Prop
+  representativeContinuesActing : Prop
+
+def ValidAuthorityChallengeEffect
+    (e : AuthorityChallengeEffect) : Prop :=
+  (e.authorityDisputed ∧ ¬ e.authorityEstablishedToCourt →
+    ¬ e.representativeContinuesActing)
+
+def CourtMayPostponeForAuthorityProof
+    (e : AuthorityChallengeEffect) : Prop :=
+  e.authorityDisputed ∧ ¬ e.authorityEstablishedToCourt
+
+structure AppealSetDownPowerOfAttorney where
+  attorneyActsForAppellantOrRespondent : Prop
+  appealSetDownAtAttorneyInstance : Prop
+  applicationForHearingDateFiled : Prop
+  powerAuthorisingAppealFiledWithRegistrar : Prop
+  registrarSetsDownAppeal : Prop
+
+def ValidAppealSetDownPowerOfAttorney
+    (p : AppealSetDownPowerOfAttorney) : Prop :=
+  (p.appealSetDownAtAttorneyInstance →
+    (p.applicationForHearingDateFiled ∧
+      p.powerAuthorisingAppealFiledWithRegistrar)) ∧
+  (p.registrarSetsDownAppeal →
+    (¬ p.appealSetDownAtAttorneyInstance ∨
+      p.powerAuthorisingAppealFiledWithRegistrar))
+
+structure AppealAdvocateInstructionPower where
+  attorneyInstructsAdvocateForAppeal : Prop
+  clientCausedAppealToBeSetDown : Prop
+  powerFiledBeforeHearing : Prop
+
+def ValidAppealAdvocateInstructionPower
+    (p : AppealAdvocateInstructionPower) : Prop :=
+  (p.attorneyInstructsAdvocateForAppeal ∧
+      ¬ p.clientCausedAppealToBeSetDown) →
+    p.powerFiledBeforeHearing
+
+structure PowerOfAttorneyExecution where
+  filedByAttorney : Prop
+  signedByPartyGivingPower : Prop
+  signedOnPartyBehalf : Prop
+  dulyExecutedAccordingToLaw : Prop
+  proofOfAuthorityToSignProducedToRegistrar : Prop
+  registrarNotesProofOnPower : Prop
+
+def ValidPowerOfAttorneyExecution
+    (p : PowerOfAttorneyExecution) : Prop :=
+  (p.filedByAttorney →
+    ((p.signedByPartyGivingPower ∨ p.signedOnPartyBehalf) ∧
+      p.dulyExecutedAccordingToLaw)) ∧
+  (p.signedOnPartyBehalf →
+    (p.proofOfAuthorityToSignProducedToRegistrar ∧
+      p.registrarNotesProofOnPower))
+
+structure StateAttorneyPowerException where
+  personIsStateAttorneyDeputyOrProfessionalAssistant : Prop
+  instructedAttorneyInWritingOrByTelegram : Prop
+  actingUnderStateAttorneyActCapacity : Prop
+
+def ValidStateAttorneyPowerException
+    (e : StateAttorneyPowerException) : Prop :=
+  e.actingUnderStateAttorneyActCapacity →
+    (e.personIsStateAttorneyDeputyOrProfessionalAssistant ∨
+      e.instructedAttorneyInWritingOrByTelegram)
+
+
 /-! ## Rule 10 — joinder -/
 
 structure PlaintiffJoinder where
