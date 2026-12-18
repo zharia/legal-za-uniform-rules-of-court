@@ -2075,7 +2075,7 @@ def ValidRule50AppealSetDown2026 (s : Rule50AppealSetDown2026) : Prop :=
           (¬ s.applicantLegallyRepresented →
             (s.applicantResidentialAndPostalAddressesProvided ∧
               (s.applicantHasEmailAddress →
-                s.applicantEmailAddressProvidedIfAvailable)))) ∧
+                s.applicantEmailAddressProvidedIfAvailable))))) ∧
       ((s.appellantApplies ∨ s.respondentApplies) →
         s.appealDeemedDulyProsecutedUponApplication))
 
