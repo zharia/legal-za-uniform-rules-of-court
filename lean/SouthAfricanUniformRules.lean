@@ -811,6 +811,22 @@ def CourtMayDisposeOfUrgentMatterAtOtherTimePlaceOrManner
     (a : UrgentApplicationAffidavit) : Prop :=
   ValidUrgentApplicationAffidavit a
 
+
+structure ExParteHearingDecision where
+  initialApplicationGranted : Prop
+  initialApplicationDismissed : Prop
+  leaveToOpposeGranted : Prop
+  leaveToOpposeDismissed : Prop
+  matterAdjourned : Prop
+  furtherAffidavitTermsSet : Prop
+
+def ValidExParteHearingDecision (d : ExParteHearingDecision) : Prop :=
+  ¬ (d.initialApplicationGranted ∧ d.initialApplicationDismissed) ∧
+  ¬ (d.leaveToOpposeGranted ∧ d.leaveToOpposeDismissed) ∧
+  (d.matterAdjourned → d.furtherAffidavitTermsSet)
+
+def ExParteApplicationMayBeHeardInChambers : Prop := True
+
 structure ApplicationReturnDayAnticipation where
   orderGrantedExParte : Prop
   returnDayAnticipated : Prop
@@ -861,6 +877,7 @@ def MaySeekReconsiderationOfUrgentOrder
 
 structure ApplicationAffidavitReferral where
   cannotProperlyBeDecidedOnAffidavit : Prop
+  applicationDismissed : Prop
   oralEvidenceDirectedOnSpecifiedIssues : Prop
   deponentOrOtherWitnessMayBeSubpoenaed : Prop
   matterReferredToTrialWithDirections : Prop
@@ -869,7 +886,7 @@ structure ApplicationAffidavitReferral where
 def ValidApplicationAffidavitReferral
     (r : ApplicationAffidavitReferral) : Prop :=
   r.cannotProperlyBeDecidedOnAffidavit →
-    (r.oralEvidenceDirectedOnSpecifiedIssues ∨
+    (r.applicationDismissed ∨ r.oralEvidenceDirectedOnSpecifiedIssues ∨
       r.deponentOrOtherWitnessMayBeSubpoenaed ∨
       r.matterReferredToTrialWithDirections ∨
       r.otherJustAndExpeditiousOrderMade)
