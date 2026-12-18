@@ -69,18 +69,18 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 47 | Security for costs | 4690 | Partial model |
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
 | 48 | Review of taxation | 4723 | Partial model |
-| 49 | Civil appeals from the High Court | 4796 | Catalogue only |
+| 49 | Civil appeals from the High Court | 4796 | Partial model |
 | 49A | Criminal appeals to the full court | 4986 | Catalogue only |
 | 50 | Civil appeals from magistrates’ courts | 5042 | Partial model |
-| 51 | Criminal appeals from magistrates’ courts | 5166 | Catalogue only |
-| 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Catalogue only |
+| 51 | Criminal appeals from magistrates’ courts | 5166 | Partial model |
+| 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Partial model |
 | 53 | Reviews | 5255 | Partial model |
 | 54 | Criminal proceedings – Provincial and local divisions | 5324 | Catalogue only |
 | 55 | Criminal proceedings – Circuit Court | 5387 | Catalogue only |
 | 56 | Criminal proceedings – General | 5437 | Catalogue only |
 | 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Catalogue only |
 | 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Catalogue only |
-| 58 | Interpleader | 5648 | Catalogue only |
+| 58 | Interpleader | 5648 | Partial model |
 | 59 | Sworn translators | 5735 | Partial model |
 | 60 | Translation of documents | 5776 | Partial model |
 | 61 | Interpretation of evidence | 5793 | Partial model |
