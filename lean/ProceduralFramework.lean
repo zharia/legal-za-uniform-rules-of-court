@@ -323,6 +323,42 @@ def deadlineSatisfied (spec : DeadlineSpecification)
     (days : List CalendarDay) : Prop :=
   spec.requirement.amount ≤ countDeadlineDays spec days
 
+/-! Executable regression examples for trigger-day, weekend and public-holiday
+    handling. The dates are abstract ordered calendar entries; rule-specific
+    flags remain explicit in each specification. -/
+
+def exampleRule19Deadline : DeadlineSpecification :=
+  { authority := { number := 19, subrule := some 1 }
+    requirement := { amount := 2, unit := .courtDays, startsAfterTrigger := true }
+    triggerDescription := "service of summons"
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def exampleMondayTuesdayWednesday : List CalendarDay :=
+  [ { weekday := .monday, isPublicHoliday := false }
+  , { weekday := .tuesday, isPublicHoliday := false }
+  , { weekday := .wednesday, isPublicHoliday := false } ]
+
+theorem deadline_excludes_trigger_day_and_counts_following_court_days :
+    countDeadlineDays exampleRule19Deadline exampleMondayTuesdayWednesday = 2 := by
+  decide
+
+def exampleWeekendDeadline : List CalendarDay :=
+  [ { weekday := .friday, isPublicHoliday := false }
+  , { weekday := .saturday, isPublicHoliday := false }
+  , { weekday := .sunday, isPublicHoliday := false }
+  , { weekday := .monday, isPublicHoliday := false } ]
+
+theorem court_day_deadline_excludes_weekend_days :
+    countDeadlineDays
+      { exampleRule19Deadline with
+        requirement := { amount := 1, unit := .courtDays, startsAfterTrigger := true } }
+      exampleWeekendDeadline = 1 := by
+  decide
+
 def Rule1CourtDayRequirement (t : TimeRequirement) : Prop :=
   t.unit = .courtDays ∨ t.unit = .clearCourtDays
 
