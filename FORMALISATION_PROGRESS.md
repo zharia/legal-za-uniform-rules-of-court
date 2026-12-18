@@ -338,3 +338,13 @@ The source formalisation is complete only when:
 - [x] Added the 4 November 2026 local-government election public holiday (Proclamation Notice 346, GG 55352) and a proof that it reaches the generated court calendar.
 - [x] Added [docs/PUBLIC_HOLIDAY_CALENDAR.md](docs/PUBLIC_HOLIDAY_CALENDAR.md) with the statutory basis, proclamation sources, 2021–2027 term and Easter recess schedule and remaining jurisdictional limitations.
 - [ ] Extend the proclamation catalogue to all historical one-off public holidays and jurisdiction-specific declarations; add future proclamations when gazetted.
+
+
+## 13. Date-based deadline engine (18 December 2026)
+
+- [x] Connected rule-configured calendar/court/clear-day specifications to actual Gregorian dates and the generated South African calendar.
+- [x] Added a bounded resolver that returns the earliest expiry date satisfying the configured day count.
+- [x] Made the Rule 1 next-court-day adjustment an explicit policy choice rather than silently applying it to every rule.
+- [x] Proved Easter-period court-day counting and 2026/2027 weekend/public-holiday expiry adjustment examples.
+- [x] Added [docs/DEADLINE_CALENDAR_MODEL.md](docs/DEADLINE_CALENDAR_MODEL.md).
+- [ ] Add source-verified trigger and expiry specifications for every rule/subrule; implement hours, minutes, months, years and court-fixed periods.
