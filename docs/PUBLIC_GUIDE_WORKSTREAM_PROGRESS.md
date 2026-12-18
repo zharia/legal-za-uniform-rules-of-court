@@ -24,9 +24,9 @@
 
 ## Verification
 
-- [ ] JavaScript syntax and Pages checks.
-- [ ] GitHub Pages deployment workflow for the completed main commit.
-- [ ] Published page retrieval/inspection (do not claim visual verification unless actually performed).
+- [x] JavaScript syntax and Pages checks — [run #34](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50342409783) succeeded for the final commit.
+- [x] GitHub Pages deployment — [run #20](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50342376345) succeeded for the site-content commit.
+- [ ] Published page retrieval/visual inspection — the deployment action succeeded, but the published URL could not be retrieved through the available inspection channel; visual verification is not claimed.
 
 ## Follow-up outside this workstream
 
