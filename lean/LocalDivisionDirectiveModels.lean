@@ -48,6 +48,7 @@ theorem north_west_extremely_urgent_is_under_48_hours
 theorem north_west_semi_urgent_excludes_exactly_five_days
     (f : NorthWestUrgencyFacts)
     (h : NorthWestSemiUrgent f) : f.noticeHours ≠ 120 := by
+  change 120 < f.noticeHours at h
   omega
 
 /-! ## PD 15 — trial-date allocation (PDF pp. 11–12) -/
