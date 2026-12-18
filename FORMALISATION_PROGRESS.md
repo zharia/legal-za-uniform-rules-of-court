@@ -433,4 +433,4 @@ The source formalisation is complete only when:
 - [x] Rule 48: 15-day taxation review notice, 20-day stated case, 15-day submissions, 20-day taxing master report and 10-day further submissions.
 - [x] Rule 49A(1)(a): 10-court-day criminal appeal notice after leave to appeal.
 - [x] Rule 51(5)(a): 10-court-day hearing-notice lead time for section 309C applications.
-- [ ] Verify the new date examples in CI.
+- [x] Verified the new date examples in [CI #365](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50367274353).
