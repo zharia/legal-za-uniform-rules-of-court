@@ -204,7 +204,7 @@ cannot responsibly be reconstructed from titles alone.
 - [x] Identified 2026 notices for Rule 54/Form 16B and Rule 49(13) security for appeal costs in GG 54757.
 - [x] Added AMENDMENT_REGISTER.md with primary source links, commencement metadata, extracted tariff values, scope exclusions and remaining ingestion tasks.
 - [x] Reconciled the visible Rule 68 fixed rates and percentage caps against GN R.6753; item 9 is R9.00/page and the two genuine ellipses (5(d)(xi), item 10) remain explicit. Rule 70 now has an effective-2025 overlay; D4 remains an express ellipsis.
-- [ ] Obtain the complete primary text and commencement clauses for GG 54757 RG 7531 and RG 7532; do not rely on catalogue descriptions as a substitute for the instruments.
+- [x] Obtained and transcribed the primary texts of GG 54757 RG 7531 and RG 7532; both expressly commence 3 July 2026. Rule 54/Form 16B and Rule 49(13) are modelled; CI validation remains pending.
 - [ ] Rebuild a current consolidated source layer and amendment chronology; the 4 July 2025 source snapshot remains unchanged and is not a current-law consolidation.
 - [x] Added Rule 1B registered-user contact maintenance, service-desk assistance and upload/outage/rejection paths; added GN R.6975 changes for Rules 4A, 6(12)(c), 37(6)(j) and 37A conference mode/record inclusion.
 - [x] Added selected source-backed GN R.6975 gateways for Rules 49A, 50, 51, 52, 53 and 62: criminal appeal address notice/record responsibility, appeal set-down, service hierarchy, reserved-law record copies, review record access, and court-file/electronic-bundle requirements.
@@ -217,6 +217,8 @@ cannot responsibly be reconstructed from titles alone.
 - [x] Added source-linked e-Justice foundations for Rules 1A/1B: court-operation applicability, the pre-existing-case conventional-method exception, registered-user service channels subject to sheriff/court-order exceptions, PDF/legibility/password/file-size controls, the non-PDF exhibit exception, hyperlink restrictions, outage fallback, filing receipt, registrar rejection notice and one-day correction path.
 - [x] Added GN R.6975 Rule 49 leave-to-appeal timing alternatives (15 days from order, later reasons, or good-cause extension), 60-day appellant / 10-day respondent set-down windows, lapse condition, appeal record delivery and formatting, and 15-/10-day heads-of-argument timing.
 - [x] Added an explicit Rule 30(2) predicate for the knowing-further-step bar and the three distinct notice/cure/application windows.
+- [x] Added GN R.7532 Rule 49(13) security-for-costs application gateway: good cause, application to the court granting leave or appeal court, and registrar fixes amount only if ordered.
+- [x] Added GN R.7531 Rule 54 criminal indictment/subpoena process, Form 16B field catalogue, 3 July 2026 commencement, and current First Schedule overlay (36 entries including Form 16B).
 - [x] Updated all 50 previously catalogued Rule 68 fixed-entry amounts to the rates in GN R.6753, and added item 9 at R9.00/page. The catalogue now has 51 entries.
 - [x] Removed Rule 68 item 9 from the source-gap list; only item 5(d)(xi) and item 10 remain as actual Gazette ellipses.
 - [x] GN R.6753 Rule 70 tariff fully extracted through Sections A–F; added a separately versioned effective-2025 overlay for all changed fees, the R350 minimum E1/E2 item, and R2 portal upload fee. Section D4 is explicitly ellipsised in the Gazette and remains a source gap, not an assumed missing extraction.
@@ -224,7 +226,7 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Full Rule 1B upload, system-failure, rejected-document and service-desk exception paths remain to be formalised.
 - [ ] Rule 49A, 50–53 and 62 changes under GN R.6975 remain to be fully modelled.
 - [ ] Rule 54 and Form 16B (GG 54757 RG 7531) and Rule 49(13) security-for-costs amendment (RG 7532) remain pending complete primary-instrument ingestion.
-- [x] GitHub Actions #239 passed for e-Justice registration/service-desk additions; #240 passed for Rules 4A, 6, 37 and 37A. The Rule 49A/50–53/62 model and subsequent Rule 1B refinements are in CI runs #241–#245; await the newest run before calling these verified.
+- [x] GitHub Actions #239 passed for e-Justice registration/service-desk additions; #240 passed for Rules 4A, 6, 37 and 37A. #234 passed the Rule 68/70 tariff overlay. The newest Rule 49A/50–54, Form 16B and 2026 schedule models are in CI run #255; earlier attempts exposed and corrected a conditional-proof and delimiter defect. Do not treat the newest additions as verified until #255 is green.
 
 ### B. Schedules and source traceability
 
