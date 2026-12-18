@@ -1,0 +1,331 @@
+import TrialAndRemedialModels
+
+/-!
+# Criminal procedure, curatorship and tariffs
+
+Selected operative constraints from Rules 54–57A and 68–70 of the supplied
+consolidation (updated to 4 July 2025). These models are intentionally explicit
+about their scope. They do not reproduce omitted tariff entries, external
+Criminal Procedure Act provisions, or source text that is itself omitted.
+-/
+
+namespace SouthAfricanUniformRules
+
+/-! ## Rule 54 — criminal proceedings in Provincial and Local Divisions -/
+
+structure IndictmentProcess where
+  writIssuedByAuthorisedOfficer : Prop
+  writDirectedToSheriff : Prop
+  noticeOfTrialEndorsedOrAnnexed : Prop
+  noticeSpecifiesCourtSessionAndTime : Prop
+  writAndIndictmentCopyDeliveredForService : Prop
+  numberOfWritsAndCopiesMatchesAccused : Prop
+
+def ValidIndictmentProcess (p : IndictmentProcess) : Prop :=
+  p.writIssuedByAuthorisedOfficer ∧ p.writDirectedToSheriff ∧
+  p.noticeOfTrialEndorsedOrAnnexed ∧ p.noticeSpecifiesCourtSessionAndTime ∧
+  p.writAndIndictmentCopyDeliveredForService ∧
+  p.numberOfWritsAndCopiesMatchesAccused
+
+structure CriminalSubpoenaService where
+  personallyServed : Prop
+  deliveredAtResidenceOrBusinessOrEmployment : Prop
+  recipientApparentlyAtLeastSixteen : Prop
+  recipientApparentlyResidesOrWorksThere : Prop
+  premisesKeptClosedToPreventService : Prop
+  copyAffixedToOuterOrPrincipalDoor : Prop
+
+def ValidCriminalSubpoenaService (s : CriminalSubpoenaService) : Prop :=
+  s.personallyServed ∨
+  (s.deliveredAtResidenceOrBusinessOrEmployment ∧
+    s.recipientApparentlyAtLeastSixteen ∧
+    s.recipientApparentlyResidesOrWorksThere) ∨
+  (s.premisesKeptClosedToPreventService ∧ s.copyAffixedToOuterOrPrincipalDoor)
+
+/-! ## Rule 55 — Circuit Court criminal process -/
+
+structure CircuitCriminalProcess where
+  processMayIssueBeforeSittingDateAppointed : Prop
+  issuedByRegistrarOrPermittedClerk : Prop
+  arrestAndBailProcessIssuedByMagistrateOrJudge : Prop
+  datedOnIssueDate : Prop
+  signedByIssuingOfficer : Prop
+  endorsedByPersonSuingItOut : Prop
+  directedToSheriff : Prop
+
+def ValidCircuitCriminalProcess (p : CircuitCriminalProcess) : Prop :=
+  p.issuedByRegistrarOrPermittedClerk ∧
+  p.arrestAndBailProcessIssuedByMagistrateOrJudge ∧
+  p.datedOnIssueDate ∧ p.signedByIssuingOfficer ∧
+  p.endorsedByPersonSuingItOut ∧ p.directedToSheriff
+
+/-! ## Rule 56 — general criminal proceedings -/
+
+structure CriminalRule39Extension where
+  criminalProceeding : Prop
+  applicableRule39RequirementAppliedMutatisMutandis : Prop
+
+def ValidCriminalRule39Extension (p : CriminalRule39Extension) : Prop :=
+  p.criminalProceeding →
+    p.applicableRule39RequirementAppliedMutatisMutandis
+
+/-! ## Rule 57 — curatorship and release from curatorship -/
+
+structure CuratorAdLitemApplication where
+  broughtExParte : Prop
+  locusStandiAndJurisdictionStated : Prop
+  patientPersonalAndMeansParticularsStated : Prop
+  relationshipAndAssociationStated : Prop
+  factsSupportingIncapacityStated : Prop
+  proposedCuratorsIdentifiedAndWilling : Prop
+  supportingAffidavitFromPersonKnowingPatient : Prop
+  firstMedicalPractitionerExaminedPatient : Prop
+  secondMedicalPractitionerExaminedPatient : Prop
+  medicalOpinionsAndReasonsRecorded : Prop
+
+def ValidCuratorAdLitemApplication (a : CuratorAdLitemApplication) : Prop :=
+  a.broughtExParte ∧ a.locusStandiAndJurisdictionStated ∧
+  a.patientPersonalAndMeansParticularsStated ∧
+  a.relationshipAndAssociationStated ∧ a.factsSupportingIncapacityStated ∧
+  a.proposedCuratorsIdentifiedAndWilling ∧
+  a.supportingAffidavitFromPersonKnowingPatient ∧
+  a.firstMedicalPractitionerExaminedPatient ∧
+  a.secondMedicalPractitionerExaminedPatient ∧
+  a.medicalOpinionsAndReasonsRecorded
+
+structure CuratorAdLitemReport where
+  appointed : Prop
+  patientInterviewedWithoutDelay : Prop
+  purposeExplainedUnlessMedicallyDetrimental : Prop
+  inquiriesMade : Prop
+  reportFiledWithRegistrar : Prop
+  reportCopyFurnishedToApplicant : Prop
+
+def ValidCuratorAdLitemReport (r : CuratorAdLitemReport) : Prop :=
+  r.appointed →
+    (r.patientInterviewedWithoutDelay ∧
+      r.purposeExplainedUnlessMedicallyDetrimental ∧
+      r.inquiriesMade ∧ r.reportFiledWithRegistrar ∧
+      r.reportCopyFurnishedToApplicant)
+
+structure CuratorshipReleaseNotice where
+  noticeDeliveredToCuratorAndMaster : Prop
+  daysNotice : Nat
+  mastersReportToCourt : Prop
+
+def ValidCuratorshipReleaseNotice (n : CuratorshipReleaseNotice) : Prop :=
+  n.noticeDeliveredToCuratorAndMaster ∧ n.daysNotice ≥ 15 ∧
+  n.mastersReportToCourt
+
+/-! ## Rule 57A — curators under the Prevention of Organised Crime Act -/
+
+inductive CuratorOrderApplication
+  | appointment
+  | variationOrRescission
+  | variationOfTerms
+  | discharge
+  deriving DecidableEq, Repr
+
+structure OrganisedCrimeCuratorApplication where
+  applicationKind : CuratorOrderApplication
+  madeUnderRule6 : Prop
+  usesFirstScheduleForms : Prop
+  statutoryProvisionIdentified : Prop
+  affectedPersonOrEntityAndPropertyIdentified : Prop
+  curatorParticularsPowersAndDutiesStated : Prop
+  reasonsOrDischargeGroundsStated : Prop
+  draftOrderAttached : Prop
+
+def ValidOrganisedCrimeCuratorApplication
+    (a : OrganisedCrimeCuratorApplication) : Prop :=
+  a.madeUnderRule6 ∧ a.usesFirstScheduleForms ∧
+  a.statutoryProvisionIdentified ∧
+  a.affectedPersonOrEntityAndPropertyIdentified ∧
+  a.curatorParticularsPowersAndDutiesStated ∧
+  a.reasonsOrDischargeGroundsStated ∧ a.draftOrderAttached
+
+/-! ## Rule 68 — sheriff tariff and account taxation -/
+
+inductive SheriffTariffItem
+  | registration
+  | service
+  | attemptedService
+  | travelPerKilometre
+  deriving DecidableEq, Repr
+
+/-- Amounts are in South African cents and reflect only the listed entries
+    visible in the supplied 4 July 2025 consolidation. -/
+def sheriffTariffCents : SheriffTariffItem → Nat
+  | .registration => 1600
+  | .service => 9900
+  | .attemptedService => 7400
+  | .travelPerKilometre => 750
+
+structure SheriffAccount where
+  inFormaPauperisService : Prop
+  necessaryDisbursementsIncurred : Prop
+  leastExpensiveMethodUsed : Prop
+  reasonableObjectionToLeastExpensiveMethod : Prop
+  alternativeMethodRequestedAtMandatorExpense : Prop
+  requestToTaxAccount : Prop
+  daysAfterAccountRendered : Nat
+
+def ValidSheriffAccount (a : SheriffAccount) : Prop :=
+  (a.inFormaPauperisService →
+    (¬ a.leastExpensiveMethodUsed ∨ a.necessaryDisbursementsIncurred)) ∧
+  (a.leastExpensiveMethodUsed ∨ a.reasonableObjectionToLeastExpensiveMethod ∨
+    a.alternativeMethodRequestedAtMandatorExpense) ∧
+  (a.requestToTaxAccount → a.daysAfterAccountRendered ≤ 90)
+
+structure UrgentSheriffInstruction where
+  writtenInstructionForItem2Or5 : Prop
+  urgentWithinSameDayOrTwentyFourHours : Prop
+  afterHoursBeforeSevenOrAfterNineteenWeekday : Prop
+  weekendOrPublicHoliday : Prop
+  additionalUrgentFeePayable : Prop
+
+def ValidUrgentSheriffInstruction (i : UrgentSheriffInstruction) : Prop :=
+  (i.urgentWithinSameDayOrTwentyFourHours ∨
+    i.afterHoursBeforeSevenOrAfterNineteenWeekday ∨ i.weekendOrPublicHoliday) →
+      (i.writtenInstructionForItem2Or5 ∧ i.additionalUrgentFeePayable)
+
+/-! ## Rule 68A — intermediary fees in non-criminal proceedings -/
+
+structure IntermediaryCourtFee where
+  appointedForWitnessInNonCriminalProceeding : Prop
+  hoursOrPartsAttended : Nat
+  dailyMaximumApplies : Prop
+  feeCentsClaimed : Nat
+
+def ValidIntermediaryCourtFee (f : IntermediaryCourtFee) : Prop :=
+  f.appointedForWitnessInNonCriminalProceeding ∧
+  f.feeCentsClaimed ≤ f.hoursOrPartsAttended * 21000 ∧
+  (f.dailyMaximumApplies → f.feeCentsClaimed ≤ 168000)
+
+structure IntermediaryTravelClaim where
+  publicTransportUsed : Prop
+  leastExpensiveFareShortestRoute : Prop
+  privateTransportUsed : Prop
+  publicServiceRateApplied : Prop
+  engineCapacityWithin1551To1750ccMaximum : Prop
+  parkingOrTollClaimed : Prop
+  satisfactoryProofProduced : Prop
+  reasonableActualParkingOrTollCost : Prop
+
+def ValidIntermediaryTravelClaim (t : IntermediaryTravelClaim) : Prop :=
+  (t.publicTransportUsed → t.leastExpensiveFareShortestRoute) ∧
+  (t.privateTransportUsed →
+    (t.publicServiceRateApplied ∧ t.engineCapacityWithin1551To1750ccMaximum)) ∧
+  (t.parkingOrTollClaimed →
+    (t.satisfactoryProofProduced ∧ t.reasonableActualParkingOrTollCost))
+
+structure IntermediarySubsistenceClaim where
+  absentForTwentyFourHoursOrMore : Prop
+  publicServiceAllowanceApplied : Prop
+  absentForLessThanTwentyFourHours : Prop
+  reasonableActualExpensesClaimed : Prop
+  corroboratingDocumentsProduced : Prop
+  fareIncludesMealsAndAccommodation : Prop
+  subsistenceAllowanceClaimed : Prop
+  travelDistanceKilometres : Nat
+  travelTimeAllowanceHours : Nat
+
+def ValidIntermediarySubsistenceClaim (s : IntermediarySubsistenceClaim) : Prop :=
+  (s.absentForTwentyFourHoursOrMore → s.publicServiceAllowanceApplied) ∧
+  (s.absentForLessThanTwentyFourHours →
+    (s.reasonableActualExpensesClaimed ∧ s.corroboratingDocumentsProduced)) ∧
+  (s.subsistenceAllowanceClaimed → ¬ s.fareIncludesMealsAndAccommodation) ∧
+  s.travelTimeAllowanceHours ≥
+    24 * ((s.travelDistanceKilometres + 599) / 600)
+
+/-! ## Rule 69 — legal-practitioner appearance tariff -/
+
+inductive PractitionerFeeScale
+  | A
+  | B
+  | C
+  deriving DecidableEq, Repr
+
+def practitionerFeePerQuarterHourCents : PractitionerFeeScale → Nat
+  | .A => 37500
+  | .B => 75000
+  | .C => 112500
+
+structure MultiplePractitionerFees where
+  moreThanOnePractitionerClaimed : Prop
+  courtAuthorisedAdditionalPractitioners : Prop
+  additionalPractitionerScaleDirectedByCourt : Prop
+
+def ValidMultiplePractitionerFees (f : MultiplePractitionerFees) : Prop :=
+  f.moreThanOnePractitionerClaimed →
+    (f.courtAuthorisedAdditionalPractitioners ∧
+      f.additionalPractitionerScaleDirectedByCourt)
+
+structure PractitionerReservationFee where
+  cancelledAtInstanceOfParty : Prop
+  cancellationChargeLevied : Prop
+  daysBeforeSetDown : Nat
+  feeClaimedAsFractionOfDayFeeNumerator : Nat
+  feeClaimedAsFractionOfDayFeeDenominator : Nat
+
+def ValidPractitionerReservationFee (f : PractitionerReservationFee) : Prop :=
+  (f.cancelledAtInstanceOfParty ∧ f.cancellationChargeLevied) →
+    ((f.daysBeforeSetDown ≤ 2 ∧
+        f.feeClaimedAsFractionOfDayFeeNumerator = 1 ∧
+        f.feeClaimedAsFractionOfDayFeeDenominator = 1) ∨
+      (f.daysBeforeSetDown ≥ 3 ∧ f.daysBeforeSetDown ≤ 7 ∧
+        f.feeClaimedAsFractionOfDayFeeNumerator = 2 ∧
+        f.feeClaimedAsFractionOfDayFeeDenominator = 3) ∨
+      (f.daysBeforeSetDown > 7 ∧
+        f.feeClaimedAsFractionOfDayFeeNumerator = 0))
+
+/-! ## Rule 70 — taxation of attorney costs -/
+
+structure TaxationNoticeAndObjection where
+  inspectionOpportunityDays : Nat
+  inspectionOpportunityGiven : Prop
+  objectionDelivered : Prop
+  daysAfterInspectionPeriodForObjection : Nat
+  excludedDecemberJanuaryPeriod : Prop
+  taxationDateNoticeDays : Nat
+  writtenConsentToTaxationInAbsence : Prop
+  noNoticeOfIntentionToOppose : Prop
+  writOrPostWritBill : Prop
+
+def ValidTaxationNoticeAndObjection
+    (n : TaxationNoticeAndObjection) : Prop :=
+  n.inspectionOpportunityGiven ∧ n.inspectionOpportunityDays ≥ 10 ∧
+  (n.objectionDelivered →
+    n.daysAfterInspectionPeriodForObjection ≤ 10) ∧
+  (n.excludedDecemberJanuaryPeriod →
+    n.inspectionOpportunityDays ≥ 10) ∧
+  ((n.writtenConsentToTaxationInAbsence ∨ n.noNoticeOfIntentionToOppose ∨
+      n.writOrPostWritBill) ∨ n.taxationDateNoticeDays ≥ 10)
+
+structure TaxingMasterDecision where
+  workNecessaryOrProperForJustice : Prop
+  costsIncreasedByOverCautionNegligenceOrMistake : Prop
+  exceptionalCaseJustifiesTariffDeparture : Prop
+  unnecessaryDuplicationInBrief : Prop
+  copyingReasonablyRequired : Prop
+  vatChargeableOnItem : Prop
+  vatAdded : Prop
+
+def ValidTaxingMasterDecision (d : TaxingMasterDecision) : Prop :=
+  (d.costsIncreasedByOverCautionNegligenceOrMistake →
+    ¬ d.workNecessaryOrProperForJustice) ∧
+  (d.unnecessaryDuplicationInBrief → ¬ d.copyingReasonablyRequired) ∧
+  (d.vatChargeableOnItem → d.vatAdded)
+
+def Rule70PageMeetsMinimumWordCount (words : Nat) : Prop := words ≥ 250
+
+theorem rule69_scale_A_is_R375_per_quarter :
+    practitionerFeePerQuarterHourCents .A = 37500 := rfl
+
+theorem rule69_scale_B_is_R750_per_quarter :
+    practitionerFeePerQuarterHourCents .B = 75000 := rfl
+
+theorem rule69_scale_C_is_R1125_per_quarter :
+    practitionerFeePerQuarterHourCents .C = 112500 := rfl
+
+end SouthAfricanUniformRules
