@@ -50,3 +50,7 @@ jobs:
           grep -F 'id="menu"' index.html
           grep -F 'id="rule-grid"' index.html
           grep -F 'id="rule-search"' index.html
+          grep -F 'id="form-grid"' index.html
+          grep -F 'id="form-search"' index.html
+          grep -F 'id="amendments"' index.html
+          grep -F 'aria-hidden="true" inert' index.html
