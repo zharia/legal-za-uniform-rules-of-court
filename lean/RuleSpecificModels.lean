@@ -3111,15 +3111,15 @@ def rule37BRegistrarNoticeExpiry (noticeDate : GregorianDate) :
     noticeDate 60 .nextCourtDay 10
 
 theorem gregorian_month_addition_clamps_end_of_short_month :
-    addGregorianMonths { year := 2026, month := 1, day := 31 } 1 =
+    addGregorianMonths { year := 2026, month := 1, day := 31 } 1 .clampToMonthEnd =
       some { year := 2026, month := 2, day := 28 } := by decide
 
 theorem gregorian_month_addition_preserves_leap_day_when_target_allows :
-    addGregorianMonths { year := 2027, month := 12, day := 31 } 2 =
+    addGregorianMonths { year := 2027, month := 12, day := 31 } 2 .clampToMonthEnd =
       some { year := 2028, month := 2, day := 29 } := by decide
 
 theorem gregorian_year_addition_clamps_leap_day_in_non_leap_year :
-    addGregorianYears { year := 2024, month := 2, day := 29 } 1 =
+    addGregorianYears { year := 2024, month := 2, day := 29 } 1 .clampToMonthEnd =
       some { year := 2025, month := 2, day := 28 } := by decide
 
 theorem rule36_examination_report_period_is_two_calendar_months :
