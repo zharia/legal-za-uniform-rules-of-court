@@ -1676,19 +1676,26 @@ conditions; they do not infer local operational readiness.
 -/
 
 structure EJusticeDocumentUpload2026 where
+  nonPdfAttachmentOrExhibit : Prop
   uploadedAsPDF : Prop
   compliantWithDocumentFormattingRules : Prop
   notLockedOrPasswordProtected : Prop
   withinMaximumPermittedFileSize : Prop
   sufficientQualityAndLegibility : Prop
   originalSourceRetainedUntilFinalisation : Prop
+  nonPdfFiledConventionallyOrCourtDirectedFormat : Prop
+  attachmentListFiledOnEJusticeSystem : Prop
 
 def ValidEJusticeDocumentUpload2026
     (u : EJusticeDocumentUpload2026) : Prop :=
-  u.uploadedAsPDF ∧ u.compliantWithDocumentFormattingRules ∧
-    u.notLockedOrPasswordProtected ∧ u.withinMaximumPermittedFileSize ∧
-    u.sufficientQualityAndLegibility ∧
-    u.originalSourceRetainedUntilFinalisation
+  (u.nonPdfAttachmentOrExhibit →
+    (u.nonPdfFiledConventionallyOrCourtDirectedFormat ∧
+      u.attachmentListFiledOnEJusticeSystem)) ∧
+  (¬ u.nonPdfAttachmentOrExhibit →
+    (u.uploadedAsPDF ∧ u.compliantWithDocumentFormattingRules ∧
+      u.notLockedOrPasswordProtected ∧ u.withinMaximumPermittedFileSize ∧
+      u.sufficientQualityAndLegibility)) ∧
+  u.originalSourceRetainedUntilFinalisation
 
 structure EJusticeHyperlinkUse where
   hyperlinkIncluded : Prop
