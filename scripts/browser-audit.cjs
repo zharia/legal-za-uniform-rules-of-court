@@ -6,11 +6,12 @@ const { chromium } = require('playwright');
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const siteUrl = process.env.SITE_URL || 'http://127.0.0.1:8000/';
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
 
   try {
-    await page.goto('http://127.0.0.1:8000/', { waitUntil: 'networkidle' });
+    await page.goto(siteUrl, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => {
       const rules = document.querySelector('#rule-grid');
       const forms = document.querySelector('#form-grid');
