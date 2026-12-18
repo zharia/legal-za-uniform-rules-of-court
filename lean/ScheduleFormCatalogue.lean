@@ -335,7 +335,7 @@ theorem department_portal_audit_marks_form_six_repealed :
       (fun record => record.form.identifier == "6")).all
         (fun record => record.currency == .repealed) = true := by decide
 
-theorem department_portal_audit_has_four_unresolved_active_pdfs :
+theorem department_portal_audit_has_five_unresolved_active_pdfs :
     (departmentPortalFormAudit.filter
       (fun record => record.currency == .unresolvedOfficialCopy)).length = 5 := by decide
 
