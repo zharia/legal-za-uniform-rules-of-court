@@ -93,7 +93,7 @@ The eight forms have working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS.md`. The t
 - [x] Updated the Lean portal-currency record to distinguish the current Gazette-backed Form 21 from unresolved portal copies.
 - [ ] Independently proofread the current Form 21 transcription against the Gazette page images.
 
-Form 21 is no longer a source/currency gap. Six active form bodies remain unsourced: Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D.
+Form 21 is no longer a source/currency gap. No active Schedule form body remains without a working transcription; primary-source/currency qualifications remain for portal Forms 2, 2(A), 17, Form 25 and Second Schedule Form D.
 
 
 ## Remaining Schedule form bodies — transcription milestone — 18 December 2026
