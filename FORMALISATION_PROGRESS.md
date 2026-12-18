@@ -243,3 +243,21 @@ The source formalisation is complete only when:
 - an independent legal/source review has checked the encoding against the supplied text.
 
 **Current coverage assessment:** the catalogue contains 89 identifiers (71 base rules and 18 lettered rules). Of these, 87 have partial Lean models, Rule 1 has foundational coverage, Rule 9 is marked repealed effective 1 January 2013, and no rule identifiers remain catalogue-only. The source-coverage table and Lean status function are reconciled and checked by a count theorem. The seven-module build passed GitHub Actions run [#50322103181](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50322103181) on code commit `17fff7bbf433eddfbf769ce02b80122016a9b61e`. CI's unfinished-proof/axiom guard and the full Lake build both passed; all seven modules compiled. The latest run includes expanded Rules 41–47/41A models, 15 repeal records, three omission records, Rule 37A reinstatement provenance and eight dated Schedule-form repeal records. The 89-rule catalogue has 87 partial models, Rule 1 foundational coverage and Rule 9 expressly repealed; none remain catalogue-only. The Schedule catalogue covers 35 First Schedule and 10 Second Schedule titles. The Rule 68 model contains 50 fixed tariff entries and percentage formulas; Rule 70 contains 28 source-visible tariff entries. Full formalisation is not complete: many subrules and exceptions remain unmodelled; four tariff source gaps remain explicit; Schedule form fields are absent from the supplied text conversion; jurisdiction-specific holiday/recess calendars and amendment-effective-date integration remain incomplete; and independent legal review has not occurred. The outstanding work above is substantive, not merely polish.
+
+
+## 6. Latest completion work — Rules 30 and 30A
+
+- [x] Expanded Rule 30: notice to all parties and particulars of the
+  irregularity are explicit; the Rule 30(3) hearing outcome distinguishes a
+  judicial finding of irregularity from the discretionary remedies of setting
+  aside, leave to amend and another appropriate order; Rule 30(4)'s restriction
+  on further steps pending compliance, including the extension-application
+  exception, is modelled.
+- [x] Expanded Rule 30A: qualifying default categories, delivered notice,
+  ten-day minimum period, continuing default, on-notice application and
+  discretionary court order are represented. Striking out is not automatic.
+- [x] Added machine-checked consequence theorems for the Rule 30 and 30A
+  remedy gateways.
+- [ ] Remaining work in Sections 3A–3C remains open, including missing
+  authoritative tariff text, absent Schedule form bodies, jurisdiction-specific
+  calendar data and independent legal review.
