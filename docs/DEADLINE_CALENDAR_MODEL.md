@@ -39,6 +39,23 @@ The adjustment is not silently applied to every rule. The caller must select it 
 - Month/year periods use `addGregorianMonths`/`addGregorianYears` with an explicit `MonthEndPolicy` (`clampToMonthEnd` or `requireSameDayNumber`); no month-end convention is silently selected.
 - Court-fixed periods deliberately return `none` until a rule-specific court calendar/policy is supplied.
 
+## Rule-specific date models added
+
+The current rule models now exercise the date engine for the following explicit periods:
+
+| Rule | Trigger | Period | Modelled result |
+|---|---|---:|---|
+| 30(2) | Awareness of irregularity | 10 calendar days | Written-notice last date, with Rule 1 adjustment |
+| 30(2) | Delivery of written notice | 10 calendar days | Cure-period expiry, with Rule 1 adjustment |
+| 30(2) | Expiry of cure period | 15 calendar days | On-notice application window, with Rule 1 adjustment |
+| 49(3) | Order granting leave | 15 calendar days | Application deadline |
+| 49(3) | Later delivery of reasons | 15 calendar days | Alternative application deadline; extension requires a supplied court-ordered expiry |
+| 50(1) | Appeal noted | 40 calendar days | Appellant set-down deadline |
+| 50(1A) | Appeal noted | 60 calendar days | Respondent fallback deadline, with application permitted only after the appellant's adjusted 40-day deadline |
+| 53(1) | Receipt of notice of motion | 15 calendar days | Record/reasons dispatch deadline and applicant notification |
+
+These date models supplement the numeric predicates; they do not replace them. The Rule 50 respondent window is represented as the period after the adjusted appellant deadline and up to the adjusted 60-day deadline. The existing Rule 50 model separately checks written application, simultaneous notice and representation-sensitive address particulars.
+
 ## Remaining work
 
 - Associate each operative rule/subrule with an independently verified `DeadlineSpecification`, including trigger event, unit, clear-day treatment, exclusions and Rule 1 adjustment.
