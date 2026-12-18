@@ -39,10 +39,30 @@ The model includes ten date entries across nine verified nationwide proclamation
 
 ## Published Superior Court terms and recesses
 
-Directive 2/2019 publishes the following term/recess windows. The Lean model stores these separately from public holidays.
+Directive 2/2019, GG 42605, publishes the following term/recess windows for Superior Courts from 2021 through 2027. The Lean model stores all 28 windows separately from public holidays.
 
 | Year | Term | Sitting term | Recess |
 |---:|---:|---|---|
+| 2021 | 1 | 18 January – 28 March | 29 March – 11 April |
+| 2021 | 2 | 12 April – 20 June | 21 June – 18 July |
+| 2021 | 3 | 19 July – 19 September | 20 September – 3 October |
+| 2021 | 4 | 4 October – 5 December | 6 December – 16 January 2022 |
+| 2022 | 1 | 17 January – 27 March | 28 March – 10 April |
+| 2022 | 2 | 11 April – 19 June | 20 June – 17 July |
+| 2022 | 3 | 18 July – 18 September | 19 September – 2 October |
+| 2022 | 4 | 3 October – 4 December | 5 December – 15 January 2023 |
+| 2023 | 1 | 16 January – 26 March | 27 March – 9 April |
+| 2023 | 2 | 10 April – 18 June | 19 June – 16 July |
+| 2023 | 3 | 17 July – 17 September | 18 September – 1 October |
+| 2023 | 4 | 2 October – 3 December | 4 December – 22 January 2024 |
+| 2024 | 1 | 22 January – 31 March | 1 April – 14 April |
+| 2024 | 2 | 15 April – 23 June | 24 June – 21 July |
+| 2024 | 3 | 22 July – 22 September | 23 September – 6 October |
+| 2024 | 4 | 7 October – 8 December | 9 December – 19 January 2025 |
+| 2025 | 1 | 20 January – 30 March | 31 March – 13 April |
+| 2025 | 2 | 14 April – 22 June | 23 June – 20 July |
+| 2025 | 3 | 21 July – 21 September | 22 September – 5 October |
+| 2025 | 4 | 6 October – 7 December | 8 December – 18 January 2026 |
 | 2026 | 1 | 19 January – 29 March | 30 March – 12 April |
 | 2026 | 2 | 13 April – 21 June | 22 June – 19 July |
 | 2026 | 3 | 20 July – 20 September | 21 September – 4 October |
@@ -52,7 +72,7 @@ Directive 2/2019 publishes the following term/recess windows. The Lean model sto
 | 2027 | 3 | 19 July – 19 September | 20 September – 3 October |
 | 2027 | 4 | 4 October – 5 December | 6 December – 16 January 2028 |
 
-The schedule is national and statutory/administrative in scope. It does not encode every division's local practice directive, special recess-duty roster, urgent-court arrangements or later annual replacement schedule. The Constitutional Court, Supreme Court of Appeal and Labour Appeal Court are expressly outside the directive's schedule and require their own calendars.
+The directive applies to the Superior Courts other than the Constitutional Court, Supreme Court of Appeal and Labour Appeal Court. It therefore supplies the published national schedule relevant to the High Court, Labour Court and Land Court. It does not encode every division's local practice directive, special recess-duty roster, urgent-court arrangements or later annual replacement schedule. The excluded courts require their own calendars.
 
 ## Formal model and checks
 
@@ -63,7 +83,7 @@ The schedule is national and statutory/administrative in scope. It does not enco
 - the ten verified nationwide proclamation dates listed above;
 - explicit caller-supplied additional dates for later or geographically specific proclamations;
 - inclusive date-ordered calendar generation for deadline counting and Rule 2 term-boundary calculations;
-- the 2026–2027 published Superior Court term/recess windows.
+- the 2021–2027 published Superior Court term/recess windows.
 
 The build contains proofs for 2026 and 2027 Easter dates, Good Friday and Family Day, Sunday-observed holidays, the 2026 election-day proclamation, and term/recess boundaries.
 
