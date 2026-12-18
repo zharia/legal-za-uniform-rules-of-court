@@ -57,7 +57,7 @@ def firstScheduleRecords : List ScheduleEntryRecord :=
   , { form := { schedule := .first, identifier := "22" }, title := "Minute of progress conference", status := .repealed, explicitRuleReference := none }
   , { form := { schedule := .first, identifier := "23" }, title := "Notice of default", status := .repealed, explicitRuleReference := none }
   , { form := { schedule := .first, identifier := "24" }, title := "Compliance certificate", status := .repealed, explicitRuleReference := none }
-  , { form := { schedule := .first, identifier := "25" }, title := "Notice in terms of section 309C(6) of the Criminal Procedure Act", status := .active, explicitRuleReference := none }
+  , { form := { schedule := .first, identifier := "25" }, title := "Notice in terms of section 309C(9) of the Criminal Procedure Act", status := .active, explicitRuleReference := some { number := 51, subrule := some 5 } }
   , { form := { schedule := .first, identifier := "26" }, title := "Notice of intention to tax bill of costs", status := .active, explicitRuleReference := none }
   , { form := { schedule := .first, identifier := "27" }, title := "Notice of agreement or opposition to mediation", status := .active, explicitRuleReference := none }
   ]
@@ -458,13 +458,11 @@ theorem department_portal_audit_identifies_current_form_twenty_one_version :
 /-! ## Additional Schedule transcription coverage
 
 These 14 identifiers have working text transcriptions in
-forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md. Twelve have Gazette-derived text:
-Forms 2 and 2(A) from GN R.3/2016, Form 17 from GN R.1318/2018, and nine
-others from their respective Gazette amendments. Form D is checked against
-the Department-hosted original Rules PDF; Form 25 remains based on a dated
-Juta consolidation pending comparison with GN R.518/2009. The portal copies
-of Forms 2, 2(A) and 17 are legacy versions. This list records text
-availability only.
+forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md. Form 25 is now checked against the
+primary GN R.518/2009 Gazette scan (GG 32208, pp. 64–65); the form and
+acknowledgement headings were corrected to section 309C(9). Form D is checked
+against the Department-hosted original Rules PDF. The portal copies of Forms
+2, 2(A) and 17 are legacy versions. This list records text availability only.
 -/
 
 def additionalScheduleTranscriptions : List ScheduleFormId :=
@@ -497,6 +495,68 @@ theorem additional_schedule_transcriptions_have_one_second_schedule_form :
     (additionalScheduleTranscriptions.filter
       (fun form => form.schedule == .second)).length = 1 := by decide
 
+
+/-! ## First Schedule Form 25 — primary-source field catalogue
+
+Form 25 is substituted by GN R.518/2009, GG 32208, Gazette pp. 64–65,
+effective 15 June 2009. Its operative heading and acknowledgement both refer
+to section 309C(9) of the Criminal Procedure Act 51 of 1977. Rule 51(5)(a)
+requires the notice to correspond substantially with Form 25.
+-/
+
+inductive Form25ApplicationType
+  | condonation
+  | leaveToAppeal
+  | furtherEvidence
+  deriving DecidableEq, Repr
+
+inductive Form25Field
+  | division
+  | highCourtCaseNumber
+  | lowerCourtCaseNumber
+  | lowerCourtLocation
+  | stateAndAppellant
+  | charge
+  | directorOfPublicProsecutionsOrDesignatedPerson
+  | applicationType
+  | hearingDate
+  | hearingTime
+  | hearingPlace
+  | directorOrDesignatedPersonAddress
+  | appellantAddress
+  | appellantLegalRepresentativeAddress
+  | registrarOfHighCourt
+  | acknowledgementOfReceipt
+  | directorOrDesignatedPersonSignature
+  | directorOrDesignatedPersonName
+  | appellantSignature
+  | appellantName
+  deriving DecidableEq, Repr
+
+def form25Fields : List Form25Field :=
+  [ .division, .highCourtCaseNumber, .lowerCourtCaseNumber,
+    .lowerCourtLocation, .stateAndAppellant, .charge,
+    .directorOfPublicProsecutionsOrDesignatedPerson, .applicationType,
+    .hearingDate, .hearingTime, .hearingPlace,
+    .directorOrDesignatedPersonAddress, .appellantAddress,
+    .appellantLegalRepresentativeAddress, .registrarOfHighCourt,
+    .acknowledgementOfReceipt, .directorOrDesignatedPersonSignature,
+    .directorOrDesignatedPersonName, .appellantSignature, .appellantName ]
+
+theorem form25_field_catalogue_has_twenty_entries :
+    form25Fields.length = 20 := by decide
+
+theorem form25_field_catalogue_has_no_duplicate_fields :
+    form25Fields.Nodup := by decide
+
+def form25ApplicationTypes : List Form25ApplicationType :=
+  [ .condonation, .leaveToAppeal, .furtherEvidence ]
+
+theorem form25_has_three_alternative_application_types :
+    form25ApplicationTypes.length = 3 := by decide
+
+theorem form25_application_types_have_no_duplicates :
+    form25ApplicationTypes.Nodup := by decide
 
 /-! ## Complete active Schedule transcription set
 
