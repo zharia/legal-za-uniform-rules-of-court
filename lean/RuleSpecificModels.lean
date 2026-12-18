@@ -1854,4 +1854,74 @@ def ValidEJusticeServiceDeskAssistance
       a.caseFileAccessAndCopyRequestsAssisted)
 
 
+
+/-! ## GN R.6975 — Rules 4A, 6(12)(c), 37(6)(j) and 37A
+Effective 30 January 2026.
+-/
+
+inductive Rule4AServiceMethod2026
+  | handAtPhysicalServiceAddress
+  | registeredPostToPostalAddress
+  | facsimileToProvidedAddress
+  | emailToProvidedAddress
+  deriving DecidableEq, Repr
+
+structure Rule4ASubsequentService2026 where
+  notInitiatingProcessUnderRule4OneA : Prop
+  correctAddressFromSpecifiedRule : Prop
+  method : Rule4AServiceMethod2026
+  serviceEffected : Prop
+
+def ValidRule4ASubsequentService2026
+    (s : Rule4ASubsequentService2026) : Prop :=
+  s.notInitiatingProcessUnderRule4OneA ∧
+    s.correctAddressFromSpecifiedRule ∧ s.serviceEffected
+
+structure Rule6UrgentOrderReconsideration2026 where
+  orderGrantedInPersonAbsence : Prop
+  orderGrantedInUrgentApplication : Prop
+  reconsiderationNoticeDelivered : Prop
+  matterSetDownForReconsideration : Prop
+
+def ValidRule6UrgentOrderReconsideration2026
+    (r : Rule6UrgentOrderReconsideration2026) : Prop :=
+  (r.orderGrantedInPersonAbsence ∧ r.orderGrantedInUrgentApplication) →
+    (r.reconsiderationNoticeDelivered ∧ r.matterSetDownForReconsideration)
+
+structure Rule37DocumentPreparationAllocation2026 where
+  conventionalMethodUsed : Prop
+  eJusticeSystemUsed : Prop
+  conventionalBundleResponsiblePartyIdentified : Prop
+  electronicBundleResponsiblePartyIdentified : Prop
+
+def ValidRule37DocumentPreparationAllocation2026
+    (a : Rule37DocumentPreparationAllocation2026) : Prop :=
+  (a.conventionalMethodUsed →
+    a.conventionalBundleResponsiblePartyIdentified) ∧
+  (a.eJusticeSystemUsed →
+    a.electronicBundleResponsiblePartyIdentified)
+
+inductive Rule37AConferenceMethod2026
+  | conventional
+  | eJustice
+  deriving DecidableEq, Repr
+
+structure Rule37ACaseManagementConference2026 where
+  conferenceMethod : Rule37AConferenceMethod2026
+  judgeDeterminesMethod : Prop
+  conferenceRecordIncludedInCourtFile : Prop
+  minutesIncluded : Prop
+  judicialDirectionsIncluded : Prop
+  issuesForTrialRecordIncluded : Prop
+  settlementDiscussionsExcluded : Prop
+  settlementOffersExcluded : Prop
+
+def ValidRule37ACaseManagementConference2026
+    (c : Rule37ACaseManagementConference2026) : Prop :=
+  c.judgeDeterminesMethod ∧ c.conferenceRecordIncludedInCourtFile ∧
+    c.minutesIncluded ∧ c.judicialDirectionsIncluded ∧
+    c.issuesForTrialRecordIncluded ∧ c.settlementDiscussionsExcluded ∧
+    c.settlementOffersExcluded
+
+
 end SouthAfricanUniformRules
