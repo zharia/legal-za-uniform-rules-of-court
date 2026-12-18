@@ -218,8 +218,8 @@ lack complete field layouts/operative bodies in the supplied source conversion.
 ### Current amendment ingestion progress (18 December 2026)
 
 - [x] Added source-linked e-Justice foundations for Rules 1A/1B: court-operation applicability, the pre-existing-case conventional-method exception, registered-user service channels subject to sheriff/court-order exceptions, PDF/legibility/password/file-size controls, the non-PDF exhibit exception, hyperlink restrictions, outage fallback, filing receipt, registrar rejection notice and one-day correction path.
-- [x] Added GN R.6975 Rule 49 leave-to-appeal timing alternatives (15 days from order, later reasons, or good-cause extension), 60-day appellant / 10-day respondent set-down windows, lapse condition, appeal record delivery and formatting, and 15-/10-day heads-of-argument timing.
-- [x] Added an explicit Rule 30(2) predicate for the knowing-further-step bar and the three distinct notice/cure/application windows.
+- [x] Added GN R.6975 Rule 49 leave-to-appeal timing alternatives (15 days from order, later reasons, or good-cause extension), numeric 15-day leave-to-appeal alternatives, 60-day appellant / 10-day respondent set-down windows, lapse condition, appeal record delivery and formatting, and 15-/10-day heads-of-argument timing.
+- [x] Added an explicit Rule 30(2) predicate with numeric 10-day notice, minimum 10-day cure period and 15-day application limits, plus the knowing-further-step bar.
 - [x] Added GN R.7532 Rule 49(13) security-for-costs application gateway: good cause, application to the court granting leave or appeal court, and registrar fixes amount only if ordered.
 - [x] Added GN R.7531 Rule 54 criminal indictment/subpoena process, Form 16B field catalogue, 3 July 2026 commencement, and current First Schedule overlay (36 entries including Form 16B).
 - [x] Updated all 50 previously catalogued Rule 68 fixed-entry amounts to the rates in GN R.6753, and added item 9 at R9.00/page. The catalogue now has 51 entries.
