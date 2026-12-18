@@ -21,13 +21,13 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 9 | … | 1128 | Source heading incomplete |
 | 10 | Joinder of parties and causes of action | 1135 | Partial model |
 | 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Catalogue only |
-| 11 | Consolidation of actions | 1209 | Catalogue only |
-| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Catalogue only |
-| 13 | Third party procedure | 1233 | Catalogue only |
-| 14 | Proceedings by and against partnerships, firms and associations | 1306 | Catalogue only |
+| 11 | Consolidation of actions | 1209 | Partial model |
+| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Partial model |
+| 13 | Third party procedure | 1233 | Partial model |
+| 14 | Proceedings by and against partnerships, firms and associations | 1306 | Partial model |
 | 15 | Change of parties | 1406 | Partial model |
-| 16 | Representation of parties | 1444 | Catalogue only |
-| 16A | Submissions by an amicus curiae | 1500 | Catalogue only |
+| 16 | Representation of parties | 1444 | Partial model |
+| 16A | Submissions by an amicus curiae | 1500 | Partial model |
 | 17 | Summons | 1560 | Partial model |
 | 18 | Rules relating to pleading generally | 1634 | Partial model |
 | 19 | Notice of intention to defend | 1721 | Partial model |
