@@ -15,7 +15,7 @@ coverage_ids = {
     match.group(1).strip()
     for line in rule_section.splitlines()
     if (match := re.match(r"^\|\s*([^|]+?)\s*\|", line))
-    and match.group(1).strip() != "Rule"
+    and match.group(1).strip() not in {"Rule", "---"}
 }
 assert coverage_ids == rule_ids, (
     f"source/website Rule index mismatch: missing={sorted(rule_ids-coverage_ids)}, "
