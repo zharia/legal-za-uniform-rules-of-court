@@ -85,7 +85,8 @@ structure CuratorAdLitemApplication where
   supportingAffidavitFromPersonKnowingPatient : Prop
   medicalEvidencePossible : Prop
   numberOfMedicalPractitionersExaminingPatient : Nat
-  psychiatristOrAppropriatelyExpertPractitionerUsedWhenPracticable : Prop
+  appropriateExpertPractitionerPracticable : Prop
+  psychiatristOrAppropriateExpertPractitionerUsed : Prop
   medicalOpinionsAndReasonsRecorded : Prop
 
 def ValidCuratorAdLitemApplication (a : CuratorAdLitemApplication) : Prop :=
@@ -97,13 +98,15 @@ def ValidCuratorAdLitemApplication (a : CuratorAdLitemApplication) : Prop :=
     a.supportingAffidavitFromPersonKnowingPatient) ∧
   (a.medicalEvidencePossible →
     a.numberOfMedicalPractitionersExaminingPatient ≥ 2) ∧
-  a.psychiatristOrAppropriatelyExpertPractitionerUsedWhenPracticable ∧
+  (a.appropriateExpertPractitionerPracticable → a.psychiatristOrAppropriateExpertPractitionerUsed) ∧
   a.medicalOpinionsAndReasonsRecorded
 
 structure CuratorAdLitemReport where
   appointed : Prop
   patientInterviewedWithoutDelay : Prop
   purposeExplainedUnlessMedicallyDetrimental : Prop
+  curatorAppointmentAsAdvocateOrAttorneyPracticable : Prop
+  appointedCuratorIsAdvocateOrAttorney : Prop
   inquiriesMade : Prop
   reportFiledWithRegistrar : Prop
   reportCopyFurnishedToApplicant : Prop
@@ -112,6 +115,7 @@ def ValidCuratorAdLitemReport (r : CuratorAdLitemReport) : Prop :=
   r.appointed →
     (r.patientInterviewedWithoutDelay ∧
       r.purposeExplainedUnlessMedicallyDetrimental ∧
+      (r.curatorAppointmentAsAdvocateOrAttorneyPracticable → r.appointedCuratorIsAdvocateOrAttorney) ∧
       r.inquiriesMade ∧ r.reportFiledWithRegistrar ∧
       r.reportCopyFurnishedToApplicant)
 
