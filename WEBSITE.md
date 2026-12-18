@@ -37,3 +37,8 @@ The public site is designed as a guided introduction as well as a research index
 - The searchable Rule directory remains available for visitors who already know the provision they need.
 
 Maintain a strict distinction between orientation, simplified explanation and authoritative legal text. The situation finder must never tell a visitor what to file, calculate a deadline, or imply that a particular route is suitable without the necessary facts. Keep source links adjacent to each explanation. Review every plain-language statement against the current Rule and relevant amendments before expanding coverage. The learning layer is not legal advice and is not a substitute for current primary sources, court orders or practice directives.
+
+
+### Rule structure guide
+
+The page includes an introductory explanation of Rule numbering, subrules, paragraphs, subparagraphs, lettered Rule identifiers, headings, cross-references and Schedules. The example is explicitly illustrative. Keep the distinction between a separately numbered Rule (for example, 37A) and an internal paragraph (for example, (a)) clear in future explanations.
