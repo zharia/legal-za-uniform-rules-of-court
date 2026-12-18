@@ -24,7 +24,7 @@ jobs:
   validate-site:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Validate JavaScript syntax
         run: node --check assets/js/site.js
       - name: Validate Rule and Schedule indexes
