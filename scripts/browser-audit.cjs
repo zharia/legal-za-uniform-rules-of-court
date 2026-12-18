@@ -22,8 +22,8 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('main').count(), 1, 'one main landmark is required');
     assert.equal(await page.locator('#rule-search').getAttribute('aria-label') !== null, true);
     assert.equal(await page.locator('#form-search').getAttribute('aria-label') !== null, true);
-    assert.equal(await page.locator('#situation-select').getAttribute('aria-label') !== null, true,
-      'situation selector must have an accessible name');
+    assert.ok(await page.locator('label[for="situation-select"]').count(),
+      'situation selector must have an associated label');
 
     // Pointer and keyboard operation of the navigation dialog.
     const menuButton = page.locator('#menu-btn');
