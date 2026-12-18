@@ -580,4 +580,146 @@ theorem court_day_count_le_calendar_day_count (days : List CalendarDay) :
   simp [countCourtDays]
   exact List.length_filter_le _ _
 
+
+/-! Additional source-specific Rule 6 application pathways -/
+
+/-- true marks a date between 21 December and 7 January inclusive. -/
+def rule6CountableDays (period : List Bool) (exceptionApplies : Bool) : Nat :=
+  if exceptionApplies then period.length
+  else (period.filter (fun excluded => !excluded)).length
+
+structure OrdinaryApplicationNotice where
+  reliefClaimedAgainstPerson : Prop
+  noticeToPersonNecessaryOrProper : Prop
+  addressedToRegistrar : Prop
+  addressedToAffectedPerson : Prop
+  trueCopiesAndAnnexuresServed : Prop
+  applicantAddressWithinTwentyFiveKilometres : Prop
+  applicantEmailAvailable : Prop
+  applicantEmailAddressProvided : Prop
+  applicantPostalOrFaxAvailable : Prop
+  applicantPostalOrFaxAddressProvided : Prop
+  intentionToOpposePeriodDates : List Bool
+  hearingNoticePeriodDates : List Bool
+  rule6UrgentOrRule43Exception : Bool
+
+def ValidOrdinaryApplicationNotice (n : OrdinaryApplicationNotice) : Prop :=
+  n.addressedToRegistrar ∧
+  ((n.reliefClaimedAgainstPerson ∨ n.noticeToPersonNecessaryOrProper) →
+    n.addressedToAffectedPerson) ∧
+  n.trueCopiesAndAnnexuresServed ∧
+  n.applicantAddressWithinTwentyFiveKilometres ∧
+  (n.applicantEmailAvailable → n.applicantEmailAddressProvided) ∧
+  (n.applicantPostalOrFaxAvailable → n.applicantPostalOrFaxAddressProvided) ∧
+  rule6CountableDays n.intentionToOpposePeriodDates
+    n.rule6UrgentOrRule43Exception ≥ 10 ∧
+  rule6CountableDays n.hearingNoticePeriodDates
+    n.rule6UrgentOrRule43Exception ≥ 10
+
+structure StateApplicationNoticePeriod where
+  periodDays : Nat
+  courtAuthorisedShorterPeriod : Prop
+
+def ValidStateApplicationNoticePeriod (p : StateApplicationNoticePeriod) : Prop :=
+  p.periodDays ≥ 15 ∨ p.courtAuthorisedShorterPeriod
+
+structure ExParteApplicationParticulars where
+  noticeToRegistrar : Prop
+  supportingAffidavit : Prop
+  filedAndSetDownBeforeNoonCourtDayButOne : Prop
+  formOfOrderSpecified : Prop
+  supportingAffidavitIdentified : Prop
+  registrarRequestedToPlaceMatterOnRoll : Prop
+  urgent : Prop
+  urgencyBasisAndApplicableLawStated : Prop
+  mayBeHeardByJudgeInChambers : Prop
+
+def ValidExParteApplicationParticulars
+    (a : ExParteApplicationParticulars) : Prop :=
+  a.noticeToRegistrar ∧ a.supportingAffidavit ∧
+  a.filedAndSetDownBeforeNoonCourtDayButOne ∧
+  a.formOfOrderSpecified ∧ a.supportingAffidavitIdentified ∧
+  a.registrarRequestedToPlaceMatterOnRoll ∧
+  (a.urgent → (a.urgencyBasisAndApplicableLawStated ∧
+    a.mayBeHeardByJudgeInChambers))
+
+structure ExParteLeaveToOppose where
+  personInterestMayBeAffected : Prop
+  noticeForLeaveToOpposeDelivered : Prop
+  affidavitStatesNatureOfInterestAndGrounds : Prop
+  registrarSetsDownWithInitialApplication : Prop
+
+def ValidExParteLeaveToOppose (a : ExParteLeaveToOppose) : Prop :=
+  a.personInterestMayBeAffected →
+    (a.noticeForLeaveToOpposeDelivered ∧
+      a.affidavitStatesNatureOfInterestAndGrounds ∧
+      a.registrarSetsDownWithInitialApplication)
+
+inductive ApplicationAllocationTrigger
+  | noAnsweringAffidavitOrQuestionOfLawNotice
+  | replyingAffidavitDelivered
+  | replyingPeriodExpiredWithoutReply
+  | noticeOfQuestionOfLawDelivered
+  deriving DecidableEq, Repr
+
+structure ApplicationHearingAllocation where
+  trigger : ApplicationAllocationTrigger
+  daysAfterTrigger : Nat
+  applicantApplied : Prop
+  respondentAppliedAfterApplicantDefault : Prop
+  daysToNotifyOppositePartyAfterRegistrarAllocation : Nat
+
+def ValidApplicationHearingAllocation
+    (a : ApplicationHearingAllocation) : Prop :=
+  (a.applicantApplied → a.daysAfterTrigger ≤ 5) ∧
+  (a.respondentAppliedAfterApplicantDefault → a.daysAfterTrigger ≤ 5) ∧
+  (a.applicantApplied ∨ a.respondentAppliedAfterApplicantDefault →
+    a.daysToNotifyOppositePartyAfterRegistrarAllocation ≤ 5)
+
+structure UrgentApplicationAffidavit where
+  circumstancesRenderingMatterUrgentSetOut : Prop
+  reasonsSubstantialRedressCannotBeObtainedInDueCourseSetOut : Prop
+  courtDispensesWithOrdinaryFormsOrService : Prop
+  courtChoosesUrgentProcedure : Prop
+  orderGrantedInAbsence : Prop
+  reconsiderationSetDownByAffectedPerson : Prop
+
+def ValidUrgentApplicationAffidavit (a : UrgentApplicationAffidavit) : Prop :=
+  a.circumstancesRenderingMatterUrgentSetOut ∧
+  a.reasonsSubstantialRedressCannotBeObtainedInDueCourseSetOut ∧
+  (a.courtDispensesWithOrdinaryFormsOrService →
+    a.courtChoosesUrgentProcedure) ∧
+  (a.orderGrantedInAbsence → a.reconsiderationSetDownByAffectedPerson)
+
+structure ApplicationReturnDayAnticipation where
+  orderGrantedExParte : Prop
+  noticeHoursBeforeAnticipatedReturnDay : Nat
+
+def ValidApplicationReturnDayAnticipation
+    (a : ApplicationReturnDayAnticipation) : Prop :=
+  a.orderGrantedExParte →
+    a.noticeHoursBeforeAnticipatedReturnDay ≥ 24
+
+structure MasterPreFilingReport where
+  applicationConcernsEstateOrPersonUnderDisability : Prop
+  applicationCopySubmittedToMasterBeforeRegistrarFiling : Prop
+  proposedCuratorSubmittedForMastersReport : Prop
+  masterReportObtained : Prop
+
+def ValidMasterPreFilingReport (a : MasterPreFilingReport) : Prop :=
+  a.applicationConcernsEstateOrPersonUnderDisability →
+    (a.applicationCopySubmittedToMasterBeforeRegistrarFiling ∧
+      (a.proposedCuratorSubmittedForMastersReport → a.masterReportObtained))
+
+structure AffidavitStrikeOutApplication where
+  matterScandalousVexatiousOrIrrelevant : Prop
+  applicantWouldBePrejudicedIfNotStruckOut : Prop
+  courtOrdersStrikingOut : Prop
+
+def ValidAffidavitStrikeOutApplication
+    (a : AffidavitStrikeOutApplication) : Prop :=
+  a.courtOrdersStrikingOut →
+    (a.matterScandalousVexatiousOrIrrelevant ∧
+      a.applicantWouldBePrejudicedIfNotStruckOut)
+
 end SouthAfricanUniformRules
