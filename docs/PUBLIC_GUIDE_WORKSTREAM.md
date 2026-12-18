@@ -183,7 +183,7 @@ The workstream is complete only when all of the following are satisfied.
 
 ### Content correctness
 
-- [ ] All eleven priority Rules have complete explanations using the prescribed structure, or a documented reason why a particular section is inapplicable.
+- [ ] All twelve priority Rules have complete explanations using the prescribed structure, or a documented reason why a particular section is inapplicable.
 - [ ] Each explanation has traceable primary-source references and a review date.
 - [ ] Relevant Gazette amendments and commencement dates are accurately represented.
 - [ ] No proposal is described as enacted law.
@@ -223,7 +223,7 @@ The workstream is complete only when all of the following are satisfied.
 
 Work in coherent batches; do not stop for user approval after each small change.
 
-1. **Source audit and content model:** inspect the source files and amendment register for the eleven priority Rules; define the explanation schema and provenance fields.
+1. **Source audit and content model:** inspect the source files and amendment register for the twelve priority Rules; define the explanation schema and provenance fields.
 2. **Write and verify explanations:** complete the content before building elaborate UI. Resolve or explicitly record source uncertainties.
 3. **Render and cross-link:** implement the explanation presentation, Rule-card links, glossary links and navigation.
 4. **Document/event orientation:** add the common document/event guide and connect it to the situation finder.
