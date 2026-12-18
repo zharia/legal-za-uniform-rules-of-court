@@ -19,7 +19,7 @@ The supplied 4 July 2025 SAFLII consolidation includes the Schedule's form ident
 
 ## GN R.3397/2023 — primary form text now located
 
-The English portion of GN R.3397, GG 48571, contains complete form text on Gazette pages 69–91 (internal form pages 21–43). The forms substituted there are:
+The English portion of GN R.3397, GG 48571, contains complete form text on Gazette pages 69–92 (internal form pages 21–44). The forms substituted there are:
 
 - **First Schedule (15):** Forms 1, 2A, 3, 7, 8, 11, 12, 13, 14, 15, 16, 18, 19, 20 and 21.
 - **Second Schedule (8):** Forms A, B, C, E, F, H, I and J.
