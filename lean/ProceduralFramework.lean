@@ -84,7 +84,7 @@ inductive FormalisationStatus
 
 def ruleStatus : RuleId → FormalisationStatus
   | .r1 => .foundational
-  | .r2 | .r3 | .r3a | .r4 | .r4a | .r5 | .r6 | .r7 | .r10 | .r17 | .r18 | .r19 | .r20 | .r21 | .r22 | .r23 | .r24 | .r25 | .r26 | .r27 | .r28 | .r29 | .r30 | .r30a | .r31 | .r32 | .r33 | .r34 | .r34a | .r35 | .r37 | .r37b | .r38a | .r41a | .r42 | .r43 | .r44 | .r46 | .r46a | .r48 => .partiallyFormalised
+  | .r2 | .r3 | .r3a | .r4 | .r4a | .r5 | .r6 | .r7 | .r10 | .r17 | .r18 | .r19 | .r20 | .r21 | .r22 | .r23 | .r24 | .r25 | .r26 | .r27 | .r28 | .r29 | .r30 | .r30a | .r31 | .r32 | .r33 | .r34 | .r34a | .r35 | .r36 | .r37 | .r37b | .r38a | .r41a | .r42 | .r43 | .r44 | .r46 | .r46a | .r48 => .partiallyFormalised
   | .r9 => .sourceTextIncomplete
   | _ => .catalogueOnly
 
