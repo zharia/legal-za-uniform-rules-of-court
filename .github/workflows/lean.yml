@@ -28,5 +28,11 @@ jobs:
         run: elan toolchain install "$(cat lean-toolchain)"
       - name: Resolve Lake package
         run: lake update
+      - name: Reject unfinished proof placeholders
+        run: |
+          if grep -nE '\\b(sorry|admit)\\b|^[[:space:]]*axiom[[:space:]]' lean/*.lean; then
+            echo 'Unfinished proof placeholder or unapproved axiom found.'
+            exit 1
+          fi
       - name: Build formalisation
         run: lake build
