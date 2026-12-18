@@ -45,3 +45,10 @@
 - [Northern Cape Division](https://www.judiciary.org.za/index.php/judiciary/directives/high-court-of-south-africa/northern-cape-division-of-the-high-court)
 - [North West Division](https://www.judiciary.org.za/index.php/courts/high-courts/north-west-division-of-the-high-court/directives)
 - [Western Cape Division](https://www.judiciary.org.za/index.php/courts/high-courts/western-cape-division-of-the-high-court/directives)
+
+
+## North West Division — 2026 operative directive ingested
+
+The official Judiciary-hosted [Practice Directives Amendment 1 of 2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md) states an effective date of 13 April 2026 and replaces previous North West directives. The PDF requires exclusive e-justice filing/service from that date and contains substantive requirements linked to Rules 4–6, 31, 37, 37A, 38, 41A, 46A, 48–53, 62 and 70. The 54-page source is digested with page references, a rule crosswalk and a deadline catalogue.
+
+The PDF's Judiciary URL contains “Draft” and an internal QR-publication artefact despite its operative face text; this provenance discrepancy is recorded and requires confirmation of the certified archival version. Selected requirements are formally represented in `lean/LocalDivisionDirectiveModels.lean`. This is a material expansion of the directive workstream, not closure of the all-Divisions requirement.
