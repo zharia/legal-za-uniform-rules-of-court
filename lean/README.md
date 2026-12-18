@@ -7,7 +7,7 @@ This project formalises source-derived procedural concepts from
 
 - [`SouthAfricanUniformRules.lean`](SouthAfricanUniformRules.lean) — Rule 1
   vocabulary and foundational definitions/propositions; selected Rules 2–6.
-- [`ProceduralFramework.lean`](ProceduralFramework.lean) — complete numbered
+- [`CriminalAndTariffModels.lean`](CriminalAndTariffModels.lean) — selected Rules 54–57A and 68–70, including criminal process, curatorship and tariffs.\n- [`ProceduralFramework.lean`](ProceduralFramework.lean) — complete numbered
   rule identifier catalogue, coverage states, normative modalities, actors,
   procedural artefacts/stages, source-backed transition representation,
   temporal vocabulary, source-version provenance and Schedule form identities.
