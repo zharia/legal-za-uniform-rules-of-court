@@ -820,6 +820,8 @@ def ValidRule42VariationScope (v : Rule42VariationScope) : Prop :=
     v.affectedPartiesNotifiedOfProposedOrder)
 
 structure Rule47SecurityOrder where
+  amountOnlyContested : Prop
+  registrarDeterminesAmountFinally : Prop
   liabilityContested : Prop
   securityNotFurnishedWithinTenDays : Prop
   applicationOnNotice : Prop
@@ -835,6 +837,7 @@ structure Rule47SecurityOrder where
   registrarIncreasesSecurity : Prop
 
 def ValidRule47SecurityOrder (s : Rule47SecurityOrder) : Prop :=
+  (s.amountOnlyContested → s.registrarDeterminesAmountFinally) ∧
   ((s.liabilityContested ∨ s.securityNotFurnishedWithinTenDays) →
     (s.applicationOnNotice →
       (s.courtOrdersSecurity → s.proceedingsStayedUntilCompliance))) ∧
