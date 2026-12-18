@@ -638,6 +638,55 @@ structure DatedCourtCalendarDay where
   classification : CalendarDay
   deriving DecidableEq, Repr
 
+/-- Build an inclusive, date-ordered South African national court-day
+    calendar. One-off proclaimed holidays are explicit input. -/
+def southAfricanDatedCalendar (startDate finishDate : GregorianDate)
+    (additionalDeclaredHolidays : List GregorianDate := []) :
+    Option (List DatedCourtCalendarDay) := do
+  let startOrdinal ← gregorianOrdinal startDate
+  let finishOrdinal ← gregorianOrdinal finishDate
+  if finishOrdinal < startOrdinal then none
+  else
+    let offsets := List.range (finishOrdinal - startOrdinal + 1)
+    let entries := offsets.filterMap (fun offset => do
+      let date ← addGregorianDays startDate offset
+      let classification ← southAfricanCalendarDay date additionalDeclaredHolidays
+      pure { date := date, classification := classification })
+    pure entries
+
+/-- Calendar classifications in the order expected by deadline counting. -/
+def southAfricanDeadlineCalendar (startDate finishDate : GregorianDate)
+    (additionalDeclaredHolidays : List GregorianDate := []) :
+    Option (List CalendarDay) :=
+  (southAfricanDatedCalendar startDate finishDate additionalDeclaredHolidays).map
+    (fun entries => entries.map (fun entry => entry.classification))
+
+def exampleSouthAfricanEasterCalendar2026 :
+    List DatedCourtCalendarDay :=
+  (southAfricanDatedCalendar
+    { year := 2026, month := 4, day := 3 }
+    { year := 2026, month := 4, day := 7 }).getD []
+
+theorem south_african_calendar_moves_good_friday_term_commencement_to_tuesday :
+    termBoundaryCourtDate .commencement
+      { year := 2026, month := 4, day := 3 }
+      exampleSouthAfricanEasterCalendar2026 =
+      some { year := 2026, month := 4, day := 7 } := by
+  decide
+
+theorem south_african_calendar_counts_good_friday_and_family_day_as_holidays :
+    southAfricanDeadlineCalendar
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 7 } =
+      some
+        [ { weekday := .thursday, isPublicHoliday := false }
+        , { weekday := .friday, isPublicHoliday := true }
+        , { weekday := .saturday, isPublicHoliday := false }
+        , { weekday := .sunday, isPublicHoliday := false }
+        , { weekday := .monday, isPublicHoliday := true }
+        , { weekday := .tuesday, isPublicHoliday := false } ] := by
+  decide
+
 def termBoundaryCourtDate (boundary : TermBoundary)
     (prescribedDate : GregorianDate)
     (calendar : List DatedCourtCalendarDay) : Option GregorianDate :=
