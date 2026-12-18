@@ -73,14 +73,14 @@ theorem rule_catalogue_contains_seventy_one_base_rules :
 
 inductive FormalisationStatus
   | foundational
-  | partial
+  | partiallyFormalised
   | catalogueOnly
   | sourceTextIncomplete
   deriving DecidableEq, Repr
 
 def ruleStatus : RuleId → FormalisationStatus
   | .r1 => .foundational
-  | .r2 | .r3 | .r3a | .r4 | .r4a | .r5 | .r6 | .r7 | .r10 | .r17 | .r18 | .r26 | .r27 | .r30 | .r30a | .r35 | .r37 | .r41a | .r46 | .r46a | .r48 => .partial
+  | .r2 | .r3 | .r3a | .r4 | .r4a | .r5 | .r6 | .r7 | .r10 | .r17 | .r18 | .r26 | .r27 | .r30 | .r30a | .r35 | .r37 | .r41a | .r46 | .r46a | .r48 => .partiallyFormalised
   | .r9 => .sourceTextIncomplete
   | _ => .catalogueOnly
 
@@ -93,7 +93,7 @@ theorem rule_nine_source_gap_is_not_silently_formalised :
 def rulesWithFoundationalOrPartialModels : List RuleId :=
   allRuleIds.filter (fun r =>
     match ruleStatus r with
-    | .foundational | .partial => true
+    | .foundational | .partiallyFormalised => true
     | _ => false)
 
 def catalogueOnlyRules : List RuleId :=
@@ -326,15 +326,13 @@ def secondScheduleForms : List ScheduleFormId :=
 theorem first_schedule_forms_are_schedule_qualified :
     ∀ f ∈ firstScheduleForms, f.schedule = .first := by
   intro f hf
-  simp [firstScheduleForms] at hf
-  subst f
+  rcases List.mem_map.mp hf with ⟨identifier, _, rfl⟩
   rfl
 
 theorem second_schedule_forms_are_schedule_qualified :
     ∀ f ∈ secondScheduleForms, f.schedule = .second := by
   intro f hf
-  simp [secondScheduleForms] at hf
-  subst f
+  rcases List.mem_map.mp hf with ⟨identifier, _, rfl⟩
   rfl
 
 end SouthAfricanUniformRules
