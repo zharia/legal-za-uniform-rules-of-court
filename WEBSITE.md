@@ -25,3 +25,15 @@ The site distinguishes the supplied 4 July 2025 base consolidation, later Gazett
 ## Maintenance and verification
 
 When source coverage changes, regenerate `assets/data/rules.json` from the rule and Schedule tables, then reconcile the Form 16B overlay. The `GitHub Pages site checks` workflow validates JavaScript syntax, catalogue counts, required asset paths and key navigation/search controls. Before release, also inspect desktop/mobile rendering, menu keyboard behaviour, Schedule filtering and the published Pages URL.
+
+## Public-facing learning experience
+
+The public site is designed as a guided introduction as well as a research index. The first route should serve visitors unfamiliar with court procedure:
+
+- **Start here** situation finder translates common questions into plain-language orientation and relevant Rule starting points.
+- **Court journey** explains a typical civil-action sequence while making clear that applications, urgent matters and specialised proceedings differ.
+- **People and roles** introduces judges, registrars, parties, legal practitioners, sheriffs, witnesses and experts.
+- **Court words explained** provides a concise glossary using expandable entries.
+- The searchable Rule directory remains available for visitors who already know the provision they need.
+
+Maintain a strict distinction between orientation, simplified explanation and authoritative legal text. The situation finder must never tell a visitor what to file, calculate a deadline, or imply that a particular route is suitable without the necessary facts. Keep source links adjacent to each explanation. Review every plain-language statement against the current Rule and relevant amendments before expanding coverage. The learning layer is not legal advice and is not a substitute for current primary sources, court orders or practice directives.
