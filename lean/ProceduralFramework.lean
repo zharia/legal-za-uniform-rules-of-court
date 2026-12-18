@@ -70,6 +70,9 @@ theorem rule_catalogue_has_no_duplicate_identifiers :
 theorem lettered_rule_reference_retains_suffix :
     RuleId.reference .r37b ≠ RuleId.reference .r37a := by decide
 
+theorem 2026_ejustice_rules_retain_distinct_lettered_references :
+    RuleId.reference .r1a ≠ RuleId.reference .r1b := by decide
+
 theorem rule_catalogue_contains_seventy_one_base_rules :
     (allRuleIds.filter (fun r => r.suffix == "")).length = 71 := by decide
 
