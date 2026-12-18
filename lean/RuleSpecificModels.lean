@@ -1835,9 +1835,13 @@ theorem rule49_respondent_setdown_application_within_10_days_after_expiry
 structure Rule49AppealRecord2026 where
   eJusticeOperational : Prop
   recordDeliveredWithSetDownApplication : Prop
-  registrarReceivesThreeCopiesIfNoEJustice : Prop
-  respondentReceivesTwoCopiesIfNoEJustice : Prop
+  recordServedOnAllOtherParties : Prop
+  registrarReceivesTwoCopiesIfNoEJustice : Prop
+  appealHeardByMoreThanTwoJudges : Prop
+  registrarRequestsAdditionalCopies : Prop
+  additionalCopiesFiledWhenRequested : Prop
   completeIndexAndNecessaryDocumentsDelivered : Prop
+  recordCertifiedAsCorrect : Prop
   recordDoubleSpaced : Prop
   pagesConsecutivelyNumbered : Prop
   everyTenthLineNumbered : Prop
@@ -1846,10 +1850,14 @@ structure Rule49AppealRecord2026 where
 
 def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
   r.recordDeliveredWithSetDownApplication ∧
+  r.recordServedOnAllOtherParties ∧
   (¬ r.eJusticeOperational →
-    (r.registrarReceivesThreeCopiesIfNoEJustice ∧
-      r.respondentReceivesTwoCopiesIfNoEJustice)) ∧
+    (r.registrarReceivesTwoCopiesIfNoEJustice ∧
+      (r.registrarRequestsAdditionalCopies →
+        (r.appealHeardByMoreThanTwoJudges ∧
+          r.additionalCopiesFiledWhenRequested)))) ∧
   r.completeIndexAndNecessaryDocumentsDelivered ∧
+  r.recordCertifiedAsCorrect ∧
   r.recordDoubleSpaced ∧ r.pagesConsecutivelyNumbered ∧
   r.everyTenthLineNumbered ∧
   (r.formalDocumentsOmitted → r.omittedFormalDocumentsListed)
