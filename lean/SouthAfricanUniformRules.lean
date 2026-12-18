@@ -825,8 +825,6 @@ def ValidExParteHearingDecision (d : ExParteHearingDecision) : Prop :=
   ¬ (d.leaveToOpposeGranted ∧ d.leaveToOpposeDismissed) ∧
   (d.matterAdjourned → d.furtherAffidavitTermsSet)
 
-def ExParteApplicationMayBeHeardInChambers : Prop := True
-
 structure ApplicationReturnDayAnticipation where
   orderGrantedExParte : Prop
   returnDayAnticipated : Prop
