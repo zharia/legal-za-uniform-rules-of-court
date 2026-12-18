@@ -424,14 +424,13 @@ structure Rule4ASubsequentDelivery where
   channel : SubsequentServiceChannel
   changedAddressUsed : Prop
   noticeOfNewAddressDelivered : Prop
-  electronicChannelUsed : Prop
   electronicCommunicationsAndTransactionsActComplied : Prop
   originalFiledByElectronicChannel : Prop
 
 def ValidRule4ASubsequentDelivery (d : Rule4ASubsequentDelivery) : Prop :=
   d.addressProvidedUnderRules6Or17Or19Or34 ∧
   (d.changedAddressUsed → d.noticeOfNewAddressDelivered) ∧
-  (d.electronicChannelUsed →
+  (electronicChannel d.channel →
     d.electronicCommunicationsAndTransactionsActComplied) ∧
   ¬ (electronicChannel d.channel ∧ d.originalFiledByElectronicChannel)
 
