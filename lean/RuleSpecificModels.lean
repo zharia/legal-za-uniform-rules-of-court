@@ -1095,6 +1095,7 @@ structure ImmovableSaleTimetable where
   daysFromAttachmentNoticeToSale : Nat
   magistrateGrantsSpecialLeaveForShorterPeriod : Prop
   saleInDistrictByAttachingSheriff : Prop
+  goodCauseForDifferentSalePlaceOrSheriff : Prop
   noticePublishedInLocalNewspaper : Prop
   noticePublishedInGazette : Prop
   daysBeforeSaleNoticePublished : Nat
@@ -1112,16 +1113,18 @@ structure ImmovableSaleTimetable where
   modificationApplicationAtLeastTenDaysBefore : Prop
   twentyFourHoursNoticeToAffectedParties : Prop
   conveyancerAppointedByExecutionCreditor : Prop
-  sheriffMayReplaceNonPerformingConveyancer : Prop
+  conveyancerFailsToProceedTimeouslyOrSatisfactorily : Prop
+  sheriffAppointsReplacementConveyancer : Prop
 
 def ValidImmovableSaleTimetable (s : ImmovableSaleTimetable) : Prop :=
   (s.daysFromAttachmentNoticeToSale ≥ 45 ∨
     s.magistrateGrantsSpecialLeaveForShorterPeriod) ∧
-  s.saleInDistrictByAttachingSheriff ∧
-  (s.noticePublishedInLocalNewspaper ∧ s.noticePublishedInGazette →
-    (s.daysBeforeSaleNoticePublished ≥ 5 ∧
-      s.daysBeforeSaleNoticePublished ≤ 15 ∧
-      s.publicationProofDeliveredToSheriff)) ∧
+  (s.saleInDistrictByAttachingSheriff ∨
+    s.goodCauseForDifferentSalePlaceOrSheriff) ∧
+  s.noticePublishedInLocalNewspaper ∧ s.noticePublishedInGazette ∧
+  (s.daysBeforeSaleNoticePublished ≥ 5 ∧
+    s.daysBeforeSaleNoticePublished ≤ 15 ∧
+    s.publicationProofDeliveredToSheriff) ∧
   s.noticeSentToOtherExecutionCreditorsAndKnownMortgageesAtLeastTenDaysBefore ∧
   s.noticeAffixedAtCourtAndSalePlaceAtLeastTenDaysBefore ∧
   (s.conditionsPreparedAndSubmittedAtLeastThirtyFiveDaysBefore →
@@ -1134,8 +1137,9 @@ def ValidImmovableSaleTimetable (s : ImmovableSaleTimetable) : Prop :=
   s.saleConditionsComplyWithConsumerProtectionAct ∧
   (s.modificationApplicationAtLeastTenDaysBefore →
     s.twentyFourHoursNoticeToAffectedParties) ∧
-  (s.conveyancerAppointedByExecutionCreditor →
-    s.sheriffMayReplaceNonPerformingConveyancer)
+  (s.conveyancerAppointedByExecutionCreditor ∧
+    s.conveyancerFailsToProceedTimeouslyOrSatisfactorily →
+      s.sheriffAppointsReplacementConveyancer)
 
 /- Rule 46(11)–(16): purchaser default, transfer, distribution, review and payout. -/
 structure ImmovableSaleCompletion where
@@ -1146,9 +1150,13 @@ structure ImmovableSaleCompletion where
   form21ANoticeAccompaniesReport : Prop
   debtorNotifiedOfCancellation : Prop
   purchaserInPossession : Prop
+  sheriffAppliesForEviction : Prop
   affectedPersonsNotifiedOfEvictionApplication : Prop
-  sheriffHoldsPurchaseMoneyInTrustUntilTransfer : Prop
+  saleByPublicAuction : Prop
+  propertySoldToHighestBidder : Prop
+  purchaseMoneyHeldInTrustUntilTransfer : Prop
   transferAgainstPaymentAndPerformance : Prop
+  transferRegistered : Prop
   creditorCertifiesPostWritPaymentsBeforeDistributionPlan : Prop
   planPreparedWithinTenDaysAfterTransferRegistration : Prop
   planSentToRegistrarAndOtherSheriffs : Prop
@@ -1166,21 +1174,23 @@ structure ImmovableSaleCompletion where
   sheriffOrRepresentativePurchasesProperty : Prop
 
 def ValidImmovableSaleCompletion (s : ImmovableSaleCompletion) : Prop :=
-  (s.purchaserDefaultsUnderConditions →
-    (s.sheriffReportsDefaultToJudge ∧ s.purchaserGivenNotice ∧
-      s.judgeCancelsSaleAndOrdersResale ∧
-      s.form21ANoticeAccompaniesReport ∧
+  (s.judgeCancelsSaleAndOrdersResale →
+    (s.purchaserDefaultsUnderConditions ∧ s.sheriffReportsDefaultToJudge ∧
+      s.purchaserGivenNotice ∧ s.form21ANoticeAccompaniesReport ∧
       s.debtorNotifiedOfCancellation)) ∧
-  (s.purchaserInPossession → s.affectedPersonsNotifiedOfEvictionApplication) ∧
-  s.sheriffHoldsPurchaseMoneyInTrustUntilTransfer ∧
+  (s.purchaserInPossession ∧ s.sheriffAppliesForEviction →
+    s.affectedPersonsNotifiedOfEvictionApplication) ∧
+  s.saleByPublicAuction ∧ s.propertySoldToHighestBidder ∧
+  s.purchaseMoneyHeldInTrustUntilTransfer ∧
   s.transferAgainstPaymentAndPerformance ∧
-  (s.planPreparedWithinTenDaysAfterTransferRegistration →
+  (s.transferRegistered →
+    (s.planPreparedWithinTenDaysAfterTransferRegistration ∧
     (s.creditorCertifiesPostWritPaymentsBeforeDistributionPlan ∧
       s.planSentToRegistrarAndOtherSheriffs ∧
       s.partiesAndDebtorGivenFifteenDaysForInspection ∧
       s.executionCostsDeductedFirst ∧
       s.preferentCreditorsPaidInLegalPriority ∧
-      s.otherWritCreditorsPaidInStatutoryPriority)) ∧
+      s.otherWritCreditorsPaidInStatutoryPriority))) ∧
   (s.objectionNotifiedBeforeInspectionPeriodExpires →
     (s.reviewBroughtWithinTenDaysAfterInspectionPeriod ∧
       s.reviewOnTenDaysNotice ∧ s.judgeConfirmsOrAmendsPlan)) ∧
