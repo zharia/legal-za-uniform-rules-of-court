@@ -327,6 +327,8 @@ def ValidPractitionerReservationFee (f : PractitionerReservationFee) : Prop :=
 
 /-! ## Rule 70 — taxation of attorney costs -/
 
+/-- The list represents consecutive dates; true marks 16 December through
+    15 January inclusive, which Rule 70 excludes from these periods. -/
 def rule70CountableDays (period : List Bool) : Nat :=
   (period.filter (fun excluded => !excluded)).length
 
@@ -340,7 +342,7 @@ structure TaxationNoticeAndObjection where
   noNoticeOfIntentionToOppose : Prop
   writOrPostWritBill : Prop
   taxationSetDownDuringExcludedPeriod : Prop
-  exclusionPeriodExceptionApplies : Prop
+  oppositionPeriodExpiredBeforeExcludedPeriod : Prop
 
 def ValidTaxationNoticeAndObjection
     (n : TaxationNoticeAndObjection) : Prop :=
@@ -348,7 +350,10 @@ def ValidTaxationNoticeAndObjection
   (n.objectionDelivered → rule70CountableDays n.objectionPeriodDates ≤ 10) ∧
   ((n.writtenConsentToTaxationInAbsence ∨ n.noNoticeOfIntentionToOppose ∨
       n.writOrPostWritBill) ∨ n.taxationDateNoticeDays ≥ 10) ∧
-  (n.taxationSetDownDuringExcludedPeriod → n.exclusionPeriodExceptionApplies)
+  (n.taxationSetDownDuringExcludedPeriod →
+    ((n.oppositionPeriodExpiredBeforeExcludedPeriod ∧
+        n.noNoticeOfIntentionToOppose) ∨
+      n.writtenConsentToTaxationInAbsence ∨ n.writOrPostWritBill))
 
 structure TaxingMasterDecision where
   costItemAllowed : Prop
