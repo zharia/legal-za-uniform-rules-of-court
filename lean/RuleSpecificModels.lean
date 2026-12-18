@@ -1966,13 +1966,13 @@ def ValidRule49ACriminalAppealNotice2026
     (n : Rule49ACriminalAppealNotice2026) : Prop :=
   n.leaveToAppealGranted →
     (n.daysAfterLeave ≤ 10 ∧
-      (if n.appellantLegallyRepresented then
+      (n.appellantLegallyRepresented →
         (n.representativeElectronicallyNotifiesRegistrarAndDPP ∧
-          n.representativePhysicalAndEmailAddressesProvided)
-      else
+          n.representativePhysicalAndEmailAddressesProvided)) ∧
+      (¬ n.appellantLegallyRepresented →
         (n.unrepresentedAppellantElectronicallyOrConventionallyNotifies ∧
           n.fullResidentialAndPostalAddressesProvided ∧
-          n.emailAddressProvidedIfAvailable)))
+          n.emailAddressProvidedIfAvailable))
 
 structure Rule49ACriminalRecord2026 where
   appealToFullCourtUnderSection315Subsection3 : Prop
