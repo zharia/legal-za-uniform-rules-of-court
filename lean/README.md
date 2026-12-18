@@ -22,6 +22,7 @@ This project formalises source-derived procedural concepts from
 - [`CriminalAndTariffModels.lean`](CriminalAndTariffModels.lean) — selected
   criminal process, curatorship and tariff provisions in Rules 54–57A and
   68–70.
+- [`LocalDivisionDirectiveModels.lean`](LocalDivisionDirectiveModels.lean) — selected North West Division Practice Directives Amendment 1 of 2026 requirements for urgency, trial-date allocation, mandatory mediation, judicial case management and e-justice filing.
 - [`ScheduleFormCatalogue.lean`](ScheduleFormCatalogue.lean) — Schedule
   form/instrument titles, express repeal states, Department portal currency audit,
   Form 16B field catalogue and source-backed transcription-availability records.
