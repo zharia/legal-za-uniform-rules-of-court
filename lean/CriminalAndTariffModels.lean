@@ -1260,40 +1260,35 @@ Section D4 remains an express ellipsis in the Gazette.
 -/
 
 def updateRule70TariffEntry2025 (entry : Rule70TariffEntry) : Rule70TariffEntry :=
-  if entry.code == "A1" || entry.code == "A2" ||
-      entry.code == "A4" || entry.code == "A5" ||
-      entry.code == "A6" || entry.code == "A7" ||
-      entry.code == "A8" || entry.code == "A9" ||
-      entry.code == "A11" then
-    { entry with attorneyFeeCents := some 44000,
-      candidateAttorneyFeeCents := some 13700 }
-  else if entry.code == "A3" then
-    { entry with attorneyFeeCents := some 44000 }
-  else if entry.code == "B1" then
-    { entry with attorneyFeeCents := some 17700 }
-  else if entry.code == "B2" then
-    { entry with attorneyFeeCents := some 44000 }
-  else if entry.code == "B3" then
-    { entry with attorneyFeeCents := some 17700 }
-  else if entry.code == "C1" then
-    { entry with attorneyFeeCents := some 8900 }
-  else if entry.code == "C2" then
-    { entry with attorneyFeeCents := some 44000,
-      candidateAttorneyFeeCents := some 13700 }
-  else if entry.code == "D1" then
-    { entry with attorneyFeeCents := some 800 }
-  else if entry.code == "D2" then
-    { entry with attorneyFeeCents := some 44000,
-      candidateAttorneyFeeCents := some 13700 }
-  else if entry.code == "D3" then
-    { entry with attorneyFeeCents := some 14800,
-      candidateAttorneyFeeCents := some 4500 }
-  else if entry.code == "F1" then
-    { entry with attorneyFeeCents := some 87400 }
-  else if entry.code == "F2" then
-    { entry with attorneyFeeCents := some 21900 }
-  else
-    entry
+  { code := entry.code
+    tariffSection := entry.tariffSection
+    description := entry.description
+    attorneyFeeCents :=
+      if entry.code == "A1" || entry.code == "A2" ||
+          entry.code == "A3" || entry.code == "A4" ||
+          entry.code == "A5" || entry.code == "A6" ||
+          entry.code == "A7" || entry.code == "A8" ||
+          entry.code == "A9" || entry.code == "A11" ||
+          entry.code == "B2" || entry.code == "C2" ||
+          entry.code == "D2" then some 44000
+      else if entry.code == "B1" || entry.code == "B3" then some 17700
+      else if entry.code == "C1" then some 8900
+      else if entry.code == "D1" then some 800
+      else if entry.code == "D3" then some 14800
+      else if entry.code == "F1" then some 87400
+      else if entry.code == "F2" then some 21900
+      else entry.attorneyFeeCents
+    candidateAttorneyFeeCents :=
+      if entry.code == "A1" || entry.code == "A2" ||
+          entry.code == "A4" || entry.code == "A5" ||
+          entry.code == "A6" || entry.code == "A7" ||
+          entry.code == "A8" || entry.code == "A9" ||
+          entry.code == "A11" || entry.code == "C2" ||
+          entry.code == "D2" then some 13700
+      else if entry.code == "D3" then some 4500
+      else entry.candidateAttorneyFeeCents
+    feeUnit := entry.feeUnit
+    sourceTextOmitted := entry.sourceTextOmitted }
 
 def rule70TariffCatalogueEffective2025 : List Rule70TariffEntry :=
   rule70TariffCatalogue.map updateRule70TariffEntry2025
