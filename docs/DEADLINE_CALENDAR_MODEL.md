@@ -127,4 +127,4 @@ The model now includes:
 - Rule 43(3) and (4): 10 court days for the respondent's reply and 10 court days' notice before summary hearing.
 - Rule 58(3)(b) and (c): 15-court-day minimum periods for particulars of claim and the subsequent interpleader application.
 
-These examples are awaiting CI verification.
+These examples passed the full build and unfinished-proof/axiom guard in [CI #363](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50366746237).
