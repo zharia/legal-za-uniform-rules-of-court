@@ -1,4 +1,4 @@
-**[Open the professional project website](https://zharia.github.io/legal-za-uniform-rules-of-court/)** — searchable rule directory, Schedules, amendment overview, formalisation and source references.
+**[Explore the public guide and Rules](https://zharia.github.io/legal-za-uniform-rules-of-court/)** — plain-language introductions to High Court procedure, a guided case journey, searchable Rules and forms, amendment references and technical research.
 
 # South African Uniform Rules of Court — formalisation
 
