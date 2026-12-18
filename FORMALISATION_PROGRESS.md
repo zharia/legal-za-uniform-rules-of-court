@@ -207,13 +207,13 @@ lack complete field layouts/operative bodies in the supplied source conversion.
 - [x] Identified 2026 notices for Rule 54/Form 16B and Rule 49(13) security for appeal costs in GG 54757.
 - [x] Added AMENDMENT_REGISTER.md with primary source links, commencement metadata, extracted tariff values, scope exclusions and remaining ingestion tasks.
 - [x] Reconciled the visible Rule 68 fixed rates and percentage caps against GN R.6753; item 9 is R9.00/page and the two genuine ellipses (5(d)(xi), item 10) remain explicit. Rule 70 now has an effective-2025 overlay; D4 remains an express ellipsis.
-- [x] Obtained and transcribed the primary texts of GG 54757 RG 7531 and RG 7532; both expressly commence 3 July 2026. Rule 54/Form 16B and Rule 49(13) are modelled; CI #255, #257 and #259–#260 passed, with the newest schedule-order and Rule 54 service-proof refinements pending #265–#266.
+- [x] Obtained and transcribed the primary texts of GG 54757 RG 7531 and RG 7532; both expressly commence 3 July 2026. Rule 54/Form 16B and Rule 49(13) are modelled; CI #255, #257 and #259–#260 passed, The subsequent Rule 54 service-condition refinement passed CI #290; the corrected Form 16B 39-field theorem passed CI #291.
 - [ ] Rebuild a current consolidated source layer and amendment chronology; the 4 July 2025 source snapshot remains unchanged and is not a current-law consolidation.
 - [x] Added Rule 1B registered-user contact maintenance, service-desk assistance and upload/outage/rejection paths; added GN R.6975 changes for Rules 4A, 6(12)(c), 37(6)(j) and 37A conference mode/record inclusion.
 - [x] Added selected source-backed GN R.6975 gateways for Rules 49A, 50, 51, 52, 53 and 62: criminal appeal address notice/record responsibility, appeal set-down, service hierarchy, reserved-law record copies, review record access, and court-file/electronic-bundle requirements.
 - [x] Expanded Rule 1B for PDF segmentation, image-resolution controls, original-format and hard-copy retention, electronic exhibits, late-after-closing filing, service scope, registered-user receipt limits and electronic adjudication.
 - [ ] Complete remaining subrule-level details and exceptions in Rules 49A, 50–53 and 62; these models are not exhaustive.
-- [x] Lean CI #234 passed the Rule 68/70 tariff overlay; #239–#240 passed e-Justice registration and Rules 4A/6/37/37A; #255–#262 passed Rule 49A/50–54, Rule 49(13), Form 16B, Rule 54 refinements and Rule 41A urgent-dispensation logic. The newest schedule-order and Rule 54 proof refinements await #265–#266.
+- [x] Lean CI #234 passed the Rule 68/70 tariff overlay; #239–#240 passed e-Justice registration and Rules 4A/6/37/37A; #255–#262 passed Rule 49A/50–54, Rule 49(13), Form 16B, Rule 54 refinements and Rule 41A urgent-dispensation logic. The later Rule 54 service proof and Form 16B field-count corrections passed CI #290–#291.
 
 ### Current amendment ingestion progress (18 December 2026)
 
