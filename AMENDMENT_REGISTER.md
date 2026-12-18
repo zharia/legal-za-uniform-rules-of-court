@@ -121,6 +121,10 @@ GN R.7532, GG 54757, effective 3 July 2026, replaces Rule 49(13): security is no
 Primary Government Gazette instruments and Department of Justice / Rules Board records take precedence over third-party consolidations. This register is research and engineering provenance, not legal advice. Compilation proves only that the Lean source type-checks; it does not certify legal correctness or completeness.
 
 
+## Historical instrument chronology
+
+The source consolidation's front matter lists 1965–2025 amendments and effective dates. That list has been normalised into a 123-record chronology, including the original GN R.48, the GN R.841 correction to GN R.645 and five post-consolidation instruments through GN R.7532. See [docs/AMENDMENT_CHRONOLOGY.md](docs/AMENDMENT_CHRONOLOGY.md). The typed Lean record checks chronology count and date validity. This does not yet map every historical instrument to every affected rule/subrule.
+
 ## Current proposals — not enacted law (research cut-off 18 December 2026)
 
 The following invitations to comment are published by the Rules Board. They are recorded for horizon scanning only and must **not** be applied as operative Uniform Rules unless and until a final Gazette amendment is published and its commencement date is verified.
