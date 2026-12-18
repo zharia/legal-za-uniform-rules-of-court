@@ -135,3 +135,8 @@ The following invitations to comment are published by the Rules Board. They are 
 | [Proposed online-portal interpleader tariff item for sheriffs](https://www.justice.gov.za/rules_board/RB_Comment.html) | 11 December 2026 | Proposed amendment to Uniform Rule 68 item 16 and Magistrates' Courts tariff Table C item 26 for sheriff registration of interpleaders on an online court portal | 12 February 2027 | Open invitation to comment; proposal only |
 
 The official [Rules Board invitations-to-comment page](https://www.justice.gov.za/rules_board/RB_Comment.html) is the current source for proposal status. These proposals do not alter the effective-law model as at 18 December 2026.
+
+
+## Calendar provenance update
+
+Local-division calendars and future term calendars remain separate calendar work; Directive 1/2025 now supplies the 2028–2036 national Superior Court terms and Easter recesses. The 2028–2036 schedule is formalised in `ProceduralFramework.lean` and documented in [docs/PUBLIC_HOLIDAY_CALENDAR.md](docs/PUBLIC_HOLIDAY_CALENDAR.md). The 64 combined term/recess windows and 16 Easter recess periods passed Lean CI [#329](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50356772012).
