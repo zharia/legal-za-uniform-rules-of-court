@@ -365,6 +365,12 @@ theorem rule68_immovable_sale_commission_has_R40000_cap :
 theorem rule68_movable_sale_commission_has_R634_cap :
     rule68MovableSaleCommissionCents 100000000 = 63400 := by decide
 
+/-- The supplied text's 9% first R15,000 band equals R1,350, already above
+    its stated R634 cap. The implementation applies the express cap and keeps
+    this internal tariff inconsistency visible rather than silently amending it. -/
+theorem rule68_movable_sale_first_band_exceeds_stated_cap :
+    rule68PercentOfCents 1500000 900 > 63400 := by decide
+
 theorem rule68_movable_payment_commission_has_R100_minimum :
     rule68MovablePaymentOnPresentationCommissionCents 1000 = 10000 := by decide
 
