@@ -706,8 +706,7 @@ def firstScheduleFormsEffective2026 : List ScheduleFormId :=
 
 theorem first_schedule_effective_2026_has_thirty_six_forms :
     firstScheduleFormsEffective2026.length = 36 := by
-  simp [firstScheduleFormsEffective2026, first_schedule_forms_are_schedule_qualified,
-    firstScheduleForms]
+  simp [firstScheduleFormsEffective2026, firstScheduleForms]
 
 
 end SouthAfricanUniformRules
