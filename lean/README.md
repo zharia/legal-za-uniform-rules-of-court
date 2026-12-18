@@ -7,13 +7,12 @@ This project formalises source-derived procedural concepts from
 
 - [`SouthAfricanUniformRules.lean`](SouthAfricanUniformRules.lean) — Rule 1
   vocabulary and foundational definitions/propositions; selected Rules 2–6.
-- [`CriminalAndTariffModels.lean`](CriminalAndTariffModels.lean) — selected Rules 54–57A and 68–70, including criminal process, curatorship and tariffs.\n- [`ProceduralFramework.lean`](ProceduralFramework.lean) — complete numbered
+- [`ProceduralFramework.lean`](ProceduralFramework.lean) — complete numbered
   rule identifier catalogue, coverage states, normative modalities, actors,
-  procedural artefacts/stages, source-backed transition representation,
-  temporal vocabulary, source-version provenance and Schedule form identities.
+  procedural artefacts/stages, source-backed transitions, deadline vocabulary,
+  source-version provenance and Schedule-qualified form identities.
 - [`RuleSpecificModels.lean`](RuleSpecificModels.lean) — selected operative
-  predicates and propositions from Rules 3A, 7–18, 26–27, 30/30A, 35, 37,
-  41A, 46/46A and 48.
+  predicates from Rules 3A, 7–18, 26–27, 30/30A, 35, 37, 41A, 46/46A and 48.
 - [`CivilActionSequenceModels.lean`](CivilActionSequenceModels.lean) — selected
   pleadings, default, amendment, closure and summary-judgment procedures in
   Rules 19–29 and 31–32.
@@ -21,7 +20,8 @@ This project formalises source-derived procedural concepts from
   trial, evidence, settlement, review, execution, appeal, interpleader and
   costs provisions across Rules 33–53 and 58–67A.
 - [`CriminalAndTariffModels.lean`](CriminalAndTariffModels.lean) — selected
-  criminal process, curatorship and tariff provisions in Rules 54–57A and 68–70.
+  criminal process, curatorship and tariff provisions in Rules 54–57A and
+  68–70.
 
 The module coverage is intentionally conservative. A catalogue entry is not a
 formalisation of its operative subrules. See
