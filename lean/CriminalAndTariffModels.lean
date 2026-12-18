@@ -198,6 +198,29 @@ def ValidSheriffAccount (a : SheriffAccount) : Prop :=
   (a.requestToTaxAccount → a.taxingOfficerDeterminesFeeDispute) ∧
   (a.requestToTaxAccount → a.daysAfterAccountRendered ≤ 90)
 
+structure SheriffSeparateDocumentFee where
+  documentMentionedInProcessOrAnnexed : Prop
+  criminalProcess : Prop
+  separateDocumentsServed : Nat
+  separateDocumentFeesCentsCharged : Nat
+
+def ValidSheriffSeparateDocumentFee (f : SheriffSeparateDocumentFee) : Prop :=
+  (f.documentMentionedInProcessOrAnnexed ∨ f.criminalProcess →
+    f.separateDocumentFeesCentsCharged = 0) ∧
+  (¬ f.documentMentionedInProcessOrAnnexed ∧ ¬ f.criminalProcess →
+    f.separateDocumentFeesCentsCharged ≤ f.separateDocumentsServed * 1600)
+
+structure SheriffAttemptedServiceFee where
+  documentsAttemptedOnSamePerson : Nat
+  feeCentsCharged : Nat
+
+def ValidSheriffAttemptedServiceFee (f : SheriffAttemptedServiceFee) : Prop :=
+  f.feeCentsCharged ≤ if f.documentsAttemptedOnSamePerson = 0 then 0 else 7400
+
+/-- Item 3(a): distance is already rounded up to kilometres or part thereof. -/
+def sheriffTravelAllowanceCents (kilometresOrPart : Nat) : Nat :=
+  kilometresOrPart * 750
+
 structure UrgentSheriffInstruction where
   writtenInstructionForItem2Or5 : Prop
   urgentWithinSameDayOrTwentyFourHours : Prop
