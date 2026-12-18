@@ -1648,23 +1648,27 @@ calendar-day, court-day or holiday adjustment applies.
 -/
 structure Rule30ChallengeTimeline where
   applicantTookKnowingFurtherStep : Prop
-  writtenNoticeDeliveredWithin10DaysOfKnowledge : Prop
-  opponentAllowedAtLeast10DaysToRemoveCause : Prop
-  applicationDeliveredWithin15DaysAfterCurePeriod : Prop
+  writtenNoticeDelivered : Prop
+  daysFromKnowledgeToWrittenNotice : Nat
+  daysOpponentAllowedToRemoveCause : Nat
+  applicationDelivered : Prop
+  daysFromExpiryOfCurePeriodToApplication : Nat
 
 def ValidRule30ChallengeTimeline (t : Rule30ChallengeTimeline) : Prop :=
   ¬ t.applicantTookKnowingFurtherStep ∧
-  t.writtenNoticeDeliveredWithin10DaysOfKnowledge ∧
-  t.opponentAllowedAtLeast10DaysToRemoveCause ∧
-  t.applicationDeliveredWithin15DaysAfterCurePeriod
+  t.writtenNoticeDelivered ∧
+  t.daysFromKnowledgeToWrittenNotice ≤ 10 ∧
+  t.daysOpponentAllowedToRemoveCause ≥ 10 ∧
+  t.applicationDelivered ∧
+  t.daysFromExpiryOfCurePeriodToApplication ≤ 15
 
-theorem rule30_challenge_requires_all_three_time_windows
+theorem rule30_challenge_requires_three_numeric_time_limits
     (t : Rule30ChallengeTimeline)
     (h : ValidRule30ChallengeTimeline t) :
-    t.writtenNoticeDeliveredWithin10DaysOfKnowledge ∧
-    t.opponentAllowedAtLeast10DaysToRemoveCause ∧
-    t.applicationDeliveredWithin15DaysAfterCurePeriod := by
-  rcases h with ⟨_, hNotice, hCure, hApplication⟩
+    t.daysFromKnowledgeToWrittenNotice ≤ 10 ∧
+    t.daysOpponentAllowedToRemoveCause ≥ 10 ∧
+    t.daysFromExpiryOfCurePeriodToApplication ≤ 15 := by
+  rcases h with ⟨_, _, hNotice, hCure, _, hApplication⟩
   exact ⟨hNotice, hCure, hApplication⟩
 
 
@@ -1780,25 +1784,43 @@ Source: GN R.6975, GG 53897, Rule 49(6)–(9), effective 30 January 2026.
 -/
 
 structure Rule49SetDown2026 where
-  appellantAppliedWithin60DaysOfNotice : Prop
-  respondentAppliedWithin10DaysAfter60DayPeriod : Prop
+  appellantApplied : Prop
+  daysFromNoticeOfAppealToAppellantApplication : Nat
+  respondentApplied : Prop
+  daysAfterExpiryOf60DayPeriodToRespondentApplication : Nat
   appealDeemedLapsed : Prop
   respondentMayApplyForWastedCosts : Prop
 
 def ValidRule49SetDown2026 (s : Rule49SetDown2026) : Prop :=
-  (s.respondentAppliedWithin10DaysAfter60DayPeriod →
-    ¬ s.appellantAppliedWithin60DaysOfNotice) ∧
+  (s.appellantApplied →
+    s.daysFromNoticeOfAppealToAppellantApplication ≤ 60) ∧
+  (s.respondentApplied →
+    (¬ s.appellantApplied ∧
+      s.daysAfterExpiryOf60DayPeriodToRespondentApplication ≥ 1 ∧
+      s.daysAfterExpiryOf60DayPeriodToRespondentApplication ≤ 10)) ∧
   (s.appealDeemedLapsed ↔
-    (¬ s.appellantAppliedWithin60DaysOfNotice ∧
-      ¬ s.respondentAppliedWithin10DaysAfter60DayPeriod)) ∧
+    (¬ s.appellantApplied ∧ ¬ s.respondentApplied)) ∧
   (s.respondentMayApplyForWastedCosts → s.appealDeemedLapsed)
 
 theorem rule49_appeal_lapses_only_if_neither_party_sets_down
     (s : Rule49SetDown2026)
     (h : ValidRule49SetDown2026 s)
     (hlapse : s.appealDeemedLapsed) :
-    ¬ s.appellantAppliedWithin60DaysOfNotice ∧
-      ¬ s.respondentAppliedWithin10DaysAfter60DayPeriod := h.2.1.mp hlapse
+    ¬ s.appellantApplied ∧ ¬ s.respondentApplied := h.2.2.1.mp hlapse
+
+theorem rule49_appellant_setdown_application_within_60_days
+    (s : Rule49SetDown2026)
+    (h : ValidRule49SetDown2026 s)
+    (hApplied : s.appellantApplied) :
+    s.daysFromNoticeOfAppealToAppellantApplication ≤ 60 := h.1 hApplied
+
+theorem rule49_respondent_setdown_application_within_10_days_after_expiry
+    (s : Rule49SetDown2026)
+    (h : ValidRule49SetDown2026 s)
+    (hApplied : s.respondentApplied) :
+    s.daysAfterExpiryOf60DayPeriodToRespondentApplication ≥ 1 ∧
+      s.daysAfterExpiryOf60DayPeriodToRespondentApplication ≤ 10 := by
+  exact (h.2.1 hApplied).2
 
 structure Rule49AppealRecord2026 where
   eJusticeOperational : Prop
