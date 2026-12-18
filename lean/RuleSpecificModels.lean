@@ -2094,8 +2094,8 @@ theorem rule50_respondent_setdown_application_before_60_day_expiry
     (hApplied : s.respondentApplies) :
     s.daysFromNotingAppealToRespondentApplication ≥ 41 ∧
       s.daysFromNotingAppealToRespondentApplication ≤ 60 := by
-  rcases (h hNoted).2.1 hApplied with ⟨_, hAfter, hBefore, _⟩
-  exact ⟨hAfter, hBefore⟩
+  have hRespondent := (h hNoted).2.1 hApplied
+  exact ⟨hRespondent.2.2.1, hRespondent.2.2.2.1⟩
 
 theorem rule50_setdown_application_deems_appeal_duly_prosecuted
     (s : Rule50AppealSetDown2026)
