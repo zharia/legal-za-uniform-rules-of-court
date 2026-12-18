@@ -285,6 +285,52 @@ structure DeadlineSpecification where
   lastDayIncluded : Bool
   courtMayVary : Bool
 
+/-- Remove the trigger day and/or expiry day according to the source rule.
+    The input list is ordered and includes both boundary days when present. -/
+def trimDeadlineBoundaries
+    (days : List CalendarDay) (excludeFirstDay includeLastDay : Bool) :
+    List CalendarDay :=
+  let afterFirst := if excludeFirstDay then days.drop 1 else days
+  if includeLastDay then afterFirst
+  else afterFirst.take (afterFirst.length - 1)
+
+/-- A date is countable only if it survives the exclusions recorded for the
+    particular rule. Court-day units additionally exclude weekends and public
+    holidays by the Rule 1 definition. -/
+def isEligibleDeadlineDay (spec : DeadlineSpecification)
+    (day : CalendarDay) : Bool :=
+  let courtDayRequired :=
+    spec.requirement.unit == .courtDays ||
+    spec.requirement.unit == .clearCourtDays
+  let weekendOrHoliday := courtDayRequired && !isCourtDayBool day
+  let specificallyExcludedWeekday := spec.excludedDays.contains day.weekday
+  let excludedPublicHoliday :=
+    spec.excludesPublicHolidays && day.isPublicHoliday
+  !(weekendOrHoliday || specificallyExcludedWeekday || excludedPublicHoliday)
+
+/-- Count the eligible days in an ordered interval from trigger through expiry.
+    Boundary settings are source-derived, not universal assumptions. Month,
+    year and hour units require separate arithmetic and are not approximated. -/
+def countDeadlineDays (spec : DeadlineSpecification)
+    (days : List CalendarDay) : Nat :=
+  let bounded := trimDeadlineBoundaries days spec.firstDayExcluded spec.lastDayIncluded
+  match spec.requirement.unit with
+  | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
+      (bounded.filter (isEligibleDeadlineDay spec)).length
+  | _ => 0
+
+def deadlineSatisfied (spec : DeadlineSpecification)
+    (days : List CalendarDay) : Prop :=
+  spec.requirement.amount ≤ countDeadlineDays spec days
+
+theorem deadline_day_count_does_not_exceed_bounded_window
+    (spec : DeadlineSpecification) (days : List CalendarDay) :
+    countDeadlineDays spec days ≤
+      (trimDeadlineBoundaries days spec.firstDayExcluded spec.lastDayIncluded).length := by
+  cases spec.requirement.unit <;>
+    simp [countDeadlineDays, isEligibleDeadlineDay, trimDeadlineBoundaries] <;>
+    exact List.length_filter_le _ _
+
 def Rule1CourtDayRequirement (t : TimeRequirement) : Prop :=
   t.unit = .courtDays ∨ t.unit = .clearCourtDays
 
