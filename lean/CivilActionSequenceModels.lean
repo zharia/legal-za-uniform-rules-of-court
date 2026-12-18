@@ -1,0 +1,329 @@
+import RuleSpecificModels
+
+/-!
+# Civil-action sequence models
+
+Source: Rules 19–29 and selected Rules 31–32 of the supplied consolidation
+(updated to 4 July 2025). Each predicate captures only the stated subrules;
+it does not imply that unmodelled exceptions or remedies are absent.
+-/
+
+namespace SouthAfricanUniformRules
+
+/-! ## Rule 19 — notice of intention to defend -/
+
+structure NoticeToDefend where
+  daysAfterService : Nat
+  daysBetween16DecemberAnd15January : Nat
+  stateOrOfficialCapacityDefendant : Bool
+  courtAuthorisedShorterPeriod : Bool
+  delivered : Prop
+  beforeDefaultJudgment : Prop
+
+/-- Rule 19(1) gives ten counted days; the specified recess interval is
+    excluded from that count. Rule 19(2) raises the minimum to twenty days
+    for the specified State defendants unless the court authorises less. -/
+def ValidNoticeToDefend (n : NoticeToDefend) : Prop :=
+  n.delivered ∧ n.beforeDefaultJudgment ∧
+    (if n.stateOrOfficialCapacityDefendant then
+      n.daysAfterService + n.daysBetween16DecemberAnd15January ≥ 20 ∨
+        n.courtAuthorisedShorterPeriod
+     else
+      n.daysAfterService ≥ 10)
+
+theorem ordinary_notice_to_defend_minimum
+    (n : NoticeToDefend)
+    (hstate : n.stateOrOfficialCapacityDefendant = false)
+    (h : ValidNoticeToDefend n) :
+    n.daysAfterService ≥ 10 := by
+  simp [ValidNoticeToDefend, hstate] at h
+  exact h.2.2
+
+theorem state_notice_to_defend_has_extended_period_or_authorisation
+    (n : NoticeToDefend)
+    (hstate : n.stateOrOfficialCapacityDefendant = true)
+    (h : ValidNoticeToDefend n) :
+    n.daysAfterService + n.daysBetween16DecemberAnd15January ≥ 20 ∨
+      n.courtAuthorisedShorterPeriod := by
+  simpa [ValidNoticeToDefend, hstate] using h.2.2
+
+/-- Rule 19(4): giving notice does not itself waive jurisdictional or
+    procedural objections. -/
+def NoticeWaivesObjection : Prop := False
+
+theorem notice_to_defend_does_not_itself_waive_objection :
+    ¬ NoticeWaivesObjection := by
+  simp [NoticeWaivesObjection]
+
+/-! ## Rule 20 — declaration -/
+
+structure DeclarationRequirement where
+  debtOrLiquidatedDemand : Bool
+  combinedSummons : Bool
+  noticeToDefendReceived : Prop
+  daysAfterReceipt : Nat
+  declarationDelivered : Prop
+  claimNatureStated : Prop
+  legalConclusionsStated : Prop
+  reliefPrayedFor : Prop
+  distinctClaimsSeparatelyStated : Prop
+
+def ValidDeclaration (d : DeclarationRequirement) : Prop :=
+  (d.debtOrLiquidatedDemand = true ∧ d.combinedSummons = false ∧
+    d.noticeToDefendReceived ∧ d.daysAfterReceipt ≤ 15 →
+      d.declarationDelivered) ∧
+  (d.declarationDelivered →
+    d.claimNatureStated ∧ d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
+      d.distinctClaimsSeparatelyStated)
+
+theorem declaration_contents_follow_when_delivered
+    (d : DeclarationRequirement) (h : ValidDeclaration d)
+    (hd : d.declarationDelivered) :
+    d.claimNatureStated ∧ d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
+      d.distinctClaimsSeparatelyStated :=
+  h.2 hd
+
+/-! ## Rule 21 — further particulars -/
+
+structure FurtherParticularsRequest where
+  pleadingsClosed : Prop
+  daysBeforeTrial : Nat
+  strictlyNecessaryForTrial : Prop
+  requestDelivered : Prop
+  daysToReply : Nat
+  replyDelivered : Prop
+
+def ValidFurtherParticularsRequest (p : FurtherParticularsRequest) : Prop :=
+  p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
+    p.strictlyNecessaryForTrial ∧ p.requestDelivered ∧
+    p.daysToReply ≤ 10 → p.replyDelivered
+
+theorem further_particulars_are_confined_to_necessity
+    (p : FurtherParticularsRequest)
+    (h : p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
+      p.strictlyNecessaryForTrial ∧ p.requestDelivered ∧ p.daysToReply ≤ 10)
+    (hv : ValidFurtherParticularsRequest p) :
+    p.replyDelivered :=
+  hv h
+
+/-! ## Rule 22 — plea -/
+
+structure PleaContent where
+  everyMaterialFactAnswered : Prop
+  answerClassifiedAsAdmissionDenialOrNotAdmitted : Prop
+  materialDefenceFactsStated : Prop
+  explanationsForQualifiedDenialsStated : Prop
+
+def ValidPleaContent (p : PleaContent) : Prop :=
+  p.everyMaterialFactAnswered ∧
+  p.answerClassifiedAsAdmissionDenialOrNotAdmitted ∧
+  p.materialDefenceFactsStated ∧
+  p.explanationsForQualifiedDenialsStated
+
+/-- Rule 22(3): an allegation not denied or admitted in the plea is deemed
+    admitted. This records the rule's consequence for an individual allegation. -/
+def DeemedAdmitted (expresslyDeniedOrAdmitted : Bool) : Prop :=
+  expresslyDeniedOrAdmitted = false
+
+theorem unaddressed_allegation_is_deemed_admitted
+    (h : expresslyDeniedOrAdmitted = false) :
+    DeemedAdmitted expresslyDeniedOrAdmitted := h
+
+/-! ## Rule 23 — exceptions and striking out -/
+
+structure VaguePleadingException where
+  pleadingIsVagueAndEmbarrassing : Prop
+  noticeWithinTenDaysOfReceipt : Prop
+  opportunityToRemoveWithinFifteenDays : Prop
+  causeNotRemoved : Prop
+  exceptionDeliveredWithinSubsequentPleadingPeriod : Prop
+
+def ValidVaguePleadingException (e : VaguePleadingException) : Prop :=
+  e.pleadingIsVagueAndEmbarrassing ∧
+  e.noticeWithinTenDaysOfReceipt ∧
+  e.opportunityToRemoveWithinFifteenDays ∧
+  e.causeNotRemoved ∧
+  e.exceptionDeliveredWithinSubsequentPleadingPeriod
+
+structure ExceptionGround where
+  vagueAndEmbarrassing : Bool
+  lacksNecessaryAverments : Bool
+
+def IsRule23ExceptionGround (g : ExceptionGround) : Prop :=
+  g.vagueAndEmbarrassing = true ∨ g.lacksNecessaryAverments = true
+
+/-! ## Rule 24 — claim in reconvention -/
+
+structure Reconvention where
+  deliveredWithPlea : Prop
+  plaintiffAgreesToLaterDelivery : Prop
+  courtAllowsLaterDelivery : Prop
+  materialFactsStated : Prop
+  compliesWithPleadingRules : Prop
+
+def ValidReconvention (r : Reconvention) : Prop :=
+  (r.deliveredWithPlea ∨ r.plaintiffAgreesToLaterDelivery ∨
+    r.courtAllowsLaterDelivery) ∧
+  r.materialFactsStated ∧ r.compliesWithPleadingRules
+
+structure ThirdPartyReconvention where
+  seeksReliefAgainstOtherPerson : Prop
+  courtLeaveGranted : Prop
+
+def ValidThirdPartyReconvention (r : ThirdPartyReconvention) : Prop :=
+  r.seeksReliefAgainstOtherPerson → r.courtLeaveGranted
+
+/-! ## Rule 25 — replication and subsequent pleadings -/
+
+structure ReplicationTiming where
+  daysAfterServiceOfPlea : Nat
+  replicationNecessary : Prop
+  replicationDelivered : Prop
+  daysAfterPleaInReconvention : Nat
+  replicationInReconventionDelivered : Prop
+
+def ValidReplicationTiming (r : ReplicationTiming) : Prop :=
+  (r.replicationNecessary ∧ r.daysAfterServiceOfPlea ≤ 15 →
+    r.replicationDelivered) ∧
+  (r.daysAfterPleaInReconvention ≤ 10 →
+    r.replicationInReconventionDelivered)
+
+theorem replication_deadline_is_fifteen_days
+    (r : ReplicationTiming)
+    (h : r.replicationNecessary ∧ r.daysAfterServiceOfPlea ≤ 15)
+    (hv : ValidReplicationTiming r) :
+    r.replicationDelivered := hv.1 h
+
+/-! ## Rule 26 — barring -/
+
+structure PleadingDefault where
+  replicationOrSubsequentPleading : Bool
+  timeExpired : Prop
+  noticeDelivered : Prop
+  daysAfterNotice : Nat
+  pleadingDelivered : Prop
+  furtherPeriodAgreed : Prop
+  recessDaysExcluded : Nat
+
+def IsBarredUnderRule26 (p : PleadingDefault) : Prop :=
+  (p.replicationOrSubsequentPleading = true ∧ p.timeExpired) ∨
+  (p.replicationOrSubsequentPleading = false ∧ p.timeExpired ∧
+    p.noticeDelivered ∧ p.daysAfterNotice + p.recessDaysExcluded ≥ 5 ∧
+    ¬ p.pleadingDelivered ∧ ¬ p.furtherPeriodAgreed)
+
+theorem rule26_notice_default_requires_five_days
+    (p : PleadingDefault)
+    (h : IsBarredUnderRule26 p)
+    (hrep : p.replicationOrSubsequentPleading = false) :
+    p.daysAfterNotice + p.recessDaysExcluded ≥ 5 := by
+  rcases h with hrepRoute | noticeRoute
+  · simp [hrep] at hrepRoute
+  · exact noticeRoute.2.2.2.1
+
+/-! ## Rule 27 — extension, abridgement and condonation -/
+
+structure Rule27Relief where
+  applicationOnNotice : Prop
+  noPartyAgreement : Prop
+  goodCauseShown : Prop
+  courtGrantsRelief : Prop
+
+def CourtMayGrantRule27Relief (r : Rule27Relief) : Prop :=
+  r.applicationOnNotice ∧ r.noPartyAgreement ∧ r.goodCauseShown
+
+/-- This is a power to grant relief, not an assertion that relief must be granted. -/
+def Rule27ReliefGranted (r : Rule27Relief) : Prop :=
+  CourtMayGrantRule27Relief r → r.courtGrantsRelief
+
+/-! ## Rule 28 — amendment -/
+
+structure ProposedAmendment where
+  noticeDeliveredToAllParties : Prop
+  particularsFurnished : Prop
+  writtenObjectionWithinTenDays : Prop
+  objectionGroundsStated : Prop
+  applicationForLeaveWithinTenDays : Prop
+  courtAuthorisesAmendment : Prop
+  amendmentEffectedWithinTenDaysOfAuthorisation : Prop
+
+def UnopposedAmendmentMayBeEffected (a : ProposedAmendment) : Prop :=
+  a.noticeDeliveredToAllParties ∧ a.particularsFurnished ∧
+  ¬ a.writtenObjectionWithinTenDays
+
+def OpposedAmendmentMaySeekLeave (a : ProposedAmendment) : Prop :=
+  a.writtenObjectionWithinTenDays ∧ a.objectionGroundsStated ∧
+  a.applicationForLeaveWithinTenDays
+
+def CourtAuthorisedAmendmentTimely (a : ProposedAmendment) : Prop :=
+  a.courtAuthorisesAmendment →
+    a.amendmentEffectedWithinTenDaysOfAuthorisation
+
+/-! ## Rule 29 — close of pleadings and trial set-down -/
+
+inductive PleadingsClosureGround
+  | joinedIssueWithoutNewMatter
+  | timeForNextPleadingExpired
+  | writtenAgreementFiled
+  | courtDeclaresClosed
+  deriving DecidableEq, Repr
+
+structure TrialSetDownNotice where
+  registrarNotifiedParties : Prop
+  applicantReceivedAllocationNotice : Prop
+  daysAfterAllocationNotice : Nat
+  noticeDeliveredToAllOtherParties : Prop
+
+def ValidTrialSetDownNotice (n : TrialSetDownNotice) : Prop :=
+  n.registrarNotifiedParties ∧
+  (n.applicantReceivedAllocationNotice ∧ n.daysAfterAllocationNotice ≤ 10 →
+    n.noticeDeliveredToAllOtherParties)
+
+theorem trial_date_notice_due_within_ten_days
+    (n : TrialSetDownNotice)
+    (h : n.applicantReceivedAllocationNotice ∧ n.daysAfterAllocationNotice ≤ 10)
+    (hv : ValidTrialSetDownNotice n) :
+    n.noticeDeliveredToAllOtherParties := hv.2 h
+
+/-! ## Rule 31 — confession and default judgment -/
+
+structure NonLiquidatedDefaultJudgment where
+  claimNotDebtOrLiquidatedDemand : Prop
+  defendantInDefaultOfNoticeOrPlea : Prop
+  plaintiffSetsDownForDefaultJudgment : Prop
+  hearingEvidence : Prop
+
+def MaySeekNonLiquidatedDefaultJudgment
+    (d : NonLiquidatedDefaultJudgment) : Prop :=
+  d.claimNotDebtOrLiquidatedDemand ∧
+  d.defendantInDefaultOfNoticeOrPlea ∧
+  d.plaintiffSetsDownForDefaultJudgment
+
+structure RescissionForGoodCause where
+  defendantAcquiredKnowledge : Prop
+  daysSinceKnowledge : Nat
+  goodCauseShown : Prop
+  applicationOnNotice : Prop
+
+def MayApplyForRule31Rescission (r : RescissionForGoodCause) : Prop :=
+  r.daysSinceKnowledge ≤ 20 ∧ r.goodCauseShown ∧ r.applicationOnNotice
+
+/-! ## Rule 32 — summary judgment -/
+
+inductive SummaryJudgmentClaim
+  | liquidDocument
+  | liquidatedMoney
+  | specifiedMovableDelivery
+  | ejectment
+  deriving DecidableEq, Repr
+
+structure SummaryJudgmentApplication where
+  defendantHasDeliveredPlea : Prop
+  claimType : SummaryJudgmentClaim
+  daysAfterPlea : Nat
+  applicationDelivered : Prop
+
+def MayApplyForSummaryJudgment (a : SummaryJudgmentApplication) : Prop :=
+  a.defendantHasDeliveredPlea ∧ a.daysAfterPlea ≤ 15 →
+    a.applicationDelivered
+
+end SouthAfricanUniformRules
