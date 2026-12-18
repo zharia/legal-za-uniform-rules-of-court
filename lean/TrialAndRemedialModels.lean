@@ -642,6 +642,172 @@ def ValidCaseManagementJudicialSeparation
   s.sameJudgeAsTrialJudge → s.partiesAgreeInWriting
 
 
+
+structure CaseManagementComplianceLetter where
+  beforeCloseOfPleadings : Prop
+  partyFailedToMeetRuleTimeLimit : Prop
+  registrarIssuesComplianceLetter : Prop
+  partyFailsToAdhereToLetterDirection : Prop
+  matterReferredToDesignatedCaseManagementJudge : Prop
+
+def ValidCaseManagementComplianceLetter
+    (l : CaseManagementComplianceLetter) : Prop :=
+  (l.partyFailedToMeetRuleTimeLimit ∧ l.beforeCloseOfPleadings →
+    l.registrarIssuesComplianceLetter) ∧
+  (l.registrarIssuesComplianceLetter ∧
+      l.partyFailsToAdhereToLetterDirection →
+    l.matterReferredToDesignatedCaseManagementJudge)
+
+def TrialMayProceedInJudiciallyManagedCase
+    (trialDateAllocated caseCertifiedTrialReady : Prop) : Prop :=
+  trialDateAllocated → caseCertifiedTrialReady
+
+structure CaseManagementDiscoveryDirection where
+  judgeConsidersDiscoveryDirectionMayExpediteReadiness : Prop
+  judgeDirectsDiscoverySteps : Prop
+
+def ValidCaseManagementDiscoveryDirection
+    (d : CaseManagementDiscoveryDirection) : Prop :=
+  d.judgeDirectsDiscoverySteps →
+    d.judgeConsidersDiscoveryDirectionMayExpediteReadiness
+
+structure CaseManagementConferenceNotice where
+  registrarIssuesNoticeAfterTrialDateApplication : Prop
+  noticeSentElectronicallyToRule17Or19Addresses : Prop
+  dateTimeAndPlaceSpecified : Prop
+  caseManagementJudgeNamedIfAvailable : Prop
+  preTrialMeetingRequiredBeforeConference : Prop
+
+def ValidCaseManagementConferenceNotice
+    (n : CaseManagementConferenceNotice) : Prop :=
+  n.registrarIssuesNoticeAfterTrialDateApplication →
+    (n.noticeSentElectronicallyToRule17Or19Addresses ∧
+      n.dateTimeAndPlaceSpecified ∧
+      n.caseManagementJudgeNamedIfAvailable ∧
+      n.preTrialMeetingRequiredBeforeConference)
+
+structure CaseManagementConferenceMinute where
+  partiesPositionsOnEveryRule37ASubrule10IssueRecorded : Prop
+  outstandingReadinessStepsExplicitlyIdentified : Prop
+  mutuallyBindingTimetableForOutstandingStepsRecorded : Prop
+  agreedByParties : Prop
+  signedByFilingPartyIfNoAgreement : Prop
+  explanationForDisagreementIncluded : Prop
+
+def ValidCaseManagementConferenceMinute
+    (m : CaseManagementConferenceMinute) : Prop :=
+  m.partiesPositionsOnEveryRule37ASubrule10IssueRecorded ∧
+  (m.outstandingReadinessStepsExplicitlyIdentified →
+    m.mutuallyBindingTimetableForOutstandingStepsRecorded) ∧
+  (¬ m.agreedByParties →
+    (m.signedByFilingPartyIfNoAgreement ∧
+      m.explanationForDisagreementIncluded))
+
+structure CaseManagementDetailedIssuesStatement where
+  undisputedIssuesIdentified : Prop
+  disputedIssuesDescribed : Prop
+  respectiveContentionsForEachDisputedIssueSetOut : Prop
+
+def ValidCaseManagementDetailedIssuesStatement
+    (s : CaseManagementDetailedIssuesStatement) : Prop :=
+  s.undisputedIssuesIdentified ∧ s.disputedIssuesDescribed ∧
+  s.respectiveContentionsForEachDisputedIssueSetOut
+
+structure CaseManagementPreTrialMeetingAgenda where
+  rules35_36And37Subrule6MattersAddressed : Prop
+  admissionsAndEnquiriesToNarrowIssuesAddressed : Prop
+  timetableForOutstandingReadinessStepsAddressed : Prop
+  expertWitnessesAndSingleJointExpertFeasibilityAddressed : Prop
+  witnessesAndBroadNatureOfEvidenceIdentified : Prop
+  refereeReferralPossibilityAddressed : Prop
+  electronicDocumentDiscoveryAddressed : Prop
+  videoConferenceEvidenceAddressed : Prop
+  trialDatesAndEstimatedDurationAddressed : Prop
+  otherReadinessMattersAddressed : Prop
+
+def ValidCaseManagementPreTrialMeetingAgenda
+    (a : CaseManagementPreTrialMeetingAgenda) : Prop :=
+  a.rules35_36And37Subrule6MattersAddressed ∧
+  a.admissionsAndEnquiriesToNarrowIssuesAddressed ∧
+  a.timetableForOutstandingReadinessStepsAddressed ∧
+  a.expertWitnessesAndSingleJointExpertFeasibilityAddressed ∧
+  a.witnessesAndBroadNatureOfEvidenceIdentified ∧
+  a.refereeReferralPossibilityAddressed ∧
+  a.electronicDocumentDiscoveryAddressed ∧
+  a.videoConferenceEvidenceAddressed ∧
+  a.trialDatesAndEstimatedDurationAddressed ∧
+  a.otherReadinessMattersAddressed
+
+structure CaseManagementConferenceJudgeEngagement where
+  settlementOnAllOrSomeIssuesExplored : Prop
+  voluntaryMediationConsideredIfAppropriate : Prop
+  witnessNumbersLimitedWherePossible : Prop
+  pointlessRepetitionAndAdmittedFactsAvoided : Prop
+  issuesToBeTriedIdentifiedAndRecorded : Prop
+
+def ValidCaseManagementConferenceJudgeEngagement
+    (e : CaseManagementConferenceJudgeEngagement) : Prop :=
+  e.settlementOnAllOrSomeIssuesExplored ∧
+  e.voluntaryMediationConsideredIfAppropriate ∧
+  e.witnessNumbersLimitedWherePossible ∧
+  e.pointlessRepetitionAndAdmittedFactsAvoided ∧
+  e.issuesToBeTriedIdentifiedAndRecorded
+
+structure CaseManagementConferenceDecision where
+  caseCertifiedTrialReady : Prop
+  certificationRefused : Prop
+  furtherTermsToAchieveReadinessImposed : Prop
+  furtherConferenceOnFixedDateDirected : Prop
+  caseStruckFromManagementRoll : Prop
+  reEnrolmentOnlyAfterNonCompliancePurged : Prop
+  expeditedOpposedInterlocutoryHearingDirected : Prop
+  issuesSeparatedWithoutPartyAgreement : Prop
+  conferenceDecisionsRecorded : Prop
+  plaintiffDirectedToFileMinute : Prop
+  costsOrderMade : Prop
+  deBonisPropriisCostsAgainstLegalRepresentativeOrOtherPerson : Prop
+  unreasonableFrustrationOfCaseManagementObjectives : Prop
+
+def ValidCaseManagementConferenceDecision
+    (d : CaseManagementConferenceDecision) : Prop :=
+  ¬ (d.caseCertifiedTrialReady ∧ d.certificationRefused) ∧
+  (d.furtherTermsToAchieveReadinessImposed →
+    d.furtherConferenceOnFixedDateDirected) ∧
+  (d.caseStruckFromManagementRoll →
+    d.reEnrolmentOnlyAfterNonCompliancePurged) ∧
+  (d.deBonisPropriisCostsAgainstLegalRepresentativeOrOtherPerson →
+    (d.costsOrderMade ∧
+      d.unreasonableFrustrationOfCaseManagementObjectives)) ∧
+  (d.plaintiffDirectedToFileMinute → d.conferenceDecisionsRecorded)
+
+structure CaseManagementRecordForTrial where
+  minutesIncludedInCourtFile : Prop
+  judicialDirectionsIncludedInCourtFile : Prop
+  issuesToBeTriedRecordIncluded : Prop
+  settlementDiscussionsExcluded : Prop
+  settlementOffersExcluded : Prop
+  trialJudgeMayHaveRegardToRecord : Prop
+
+def ValidCaseManagementRecordForTrial
+    (r : CaseManagementRecordForTrial) : Prop :=
+  r.minutesIncludedInCourtFile ∧
+  r.judicialDirectionsIncludedInCourtFile ∧
+  r.issuesToBeTriedRecordIncluded ∧
+  r.settlementDiscussionsExcluded ∧ r.settlementOffersExcluded ∧
+  r.trialJudgeMayHaveRegardToRecord
+
+structure CaseManagementFailureCosts where
+  partyFailedToAdhereToRule37A : Prop
+  adverseCostsOrderMade : Prop
+
+def ValidCaseManagementFailureCosts
+    (c : CaseManagementFailureCosts) : Prop :=
+  c.adverseCostsOrderMade → c.partyFailedToAdhereToRule37A
+
+def Rule37ARequiresDifferentCaseManagementAndTrialJudges
+    (s : CaseManagementJudicialSeparation) : Prop :=
+  ¬ s.partiesAgreeInWriting → ¬ s.sameJudgeAsTrialJudge
+
 /-! ## Rule 49 — civil appeals from the High Court -/
 
 structure HighCourtAppealLeave where
