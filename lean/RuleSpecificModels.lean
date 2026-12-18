@@ -101,7 +101,7 @@ structure CombinedSummonsResponse where
 def ValidCombinedSummonsResponse (r : CombinedSummonsResponse) : Prop :=
   r.isCombinedSummons = true →
     (r.noticeOfIntentionToDefendDelivered ∧
-      r.daysAfterNotice ≤ 20 →
+      r.daysAfterNotice ≤ 20 ∧
       r.pleaOrExceptionOrStrikeOutApplicationDelivered)
 
 theorem combined_summons_response_obligation
@@ -111,7 +111,7 @@ theorem combined_summons_response_obligation
     (hwithin : r.daysAfterNotice ≤ 20)
     (hvalid : ValidCombinedSummonsResponse r) :
     r.pleaOrExceptionOrStrikeOutApplicationDelivered :=
-  hvalid hcombined ⟨hnotice, hwithin⟩
+  (hvalid hcombined).2.2
 
 structure PleadingContent where
   materialFactsClearlyAndConciselyStated : Prop
