@@ -4,7 +4,31 @@
       "number": "1",
       "title": "Definitions",
       "line": 310,
-      "coverage": "Foundational model"
+      "coverage": "Foundational model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
+    },
+    {
+      "number": "1A",
+      "title": "Application of the e-Justice system",
+      "line": null,
+      "coverage": "Amendment overlay",
+      "sourceUrl": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf",
+      "sourceLabel": "GN R.6975, Rule 1A",
+      "sourceNote": "Inserted by GN R.6975; effective 30 January 2026. The system applies in courts where it is in operation."
+    },
+    {
+      "number": "1B",
+      "title": "E-Justice system",
+      "line": null,
+      "coverage": "Amendment overlay",
+      "sourceUrl": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf",
+      "sourceLabel": "GN R.6975, Rule 1B",
+      "sourceNote": "Inserted by GN R.6975; effective 30 January 2026. Read the Gazette for the full requirements and subrules."
     },
     {
       "number": "2",
@@ -32,9 +56,15 @@
     },
     {
       "number": "4A",
-      "title": "Delivery of documents and notices",
+      "title": "Delivery of documents",
       "line": 739,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "5",
@@ -46,7 +76,13 @@
       "number": "6",
       "title": "Applications",
       "line": 792,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "7",
@@ -256,13 +292,25 @@
       "number": "37",
       "title": "Pre-trial conference",
       "line": 2907,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "37A",
       "title": "Judicial case management",
       "line": 3021,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "37B",
@@ -370,43 +418,89 @@
       "number": "49",
       "title": "Civil appeals from the High Court",
       "line": 4796,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        },
+        {
+          "label": "GN R.7532 (effective 3 July 2026)",
+          "url": "https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf"
+        }
+      ]
     },
     {
       "number": "49A",
       "title": "Criminal appeals to the full court",
       "line": 4986,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "50",
       "title": "Civil appeals from magistrates’ courts",
       "line": 5042,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "51",
       "title": "Criminal appeals from magistrates’ courts",
       "line": 5166,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "52",
       "title": "Criminal appeals to the Supreme Court of Appeal",
       "line": 5215,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "53",
       "title": "Reviews",
       "line": 5255,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "54",
-      "title": "Criminal proceedings – Provincial and local divisions",
+      "title": "Criminal proceedings – High Court",
       "line": 5324,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.7531 (effective 3 July 2026)",
+          "url": "https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf"
+        }
+      ]
     },
     {
       "number": "55",
@@ -460,7 +554,13 @@
       "number": "62",
       "title": "Filing, preparation and inspection of documents",
       "line": 5811,
-      "coverage": "Partial model"
+      "coverage": "Partial model",
+      "amendments": [
+        {
+          "label": "GN R.6975 (effective 30 January 2026)",
+          "url": "https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf"
+        }
+      ]
     },
     {
       "number": "63",
