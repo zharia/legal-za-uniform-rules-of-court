@@ -424,4 +424,13 @@ The source formalisation is complete only when:
 - [x] Rule 34: 15-day offer acceptance, 10-day performance, and five-day notice before judgment application.
 - [x] Rule 37: post-trial-notice discovery, plaintiff and defendant pre-trial notice windows, conference lead time and pre-trial document lead time.
 - [x] Rule 38: 10-day witness document/thing response and five-day notice of availability/inspection periods.
-- [ ] Verify the new Rule 28/29/34/37/38 examples in CI.
+- [x] Verified the new Rule 28/29/34/37/38 examples in [CI #364](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50367128984).
+
+
+## 22. Rules 47, 48, 49A and 51 date deadlines (18 December 2026)
+
+- [x] Rule 47(3): 10-court-day period to furnish security after demand or registrar's decision.
+- [x] Rule 48: 15-day taxation review notice, 20-day stated case, 15-day submissions, 20-day taxing master report and 10-day further submissions.
+- [x] Rule 49A(1)(a): 10-court-day criminal appeal notice after leave to appeal.
+- [x] Rule 51(5)(a): 10-court-day hearing-notice lead time for section 309C applications.
+- [ ] Verify the new date examples in CI.
