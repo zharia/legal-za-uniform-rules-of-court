@@ -94,7 +94,7 @@ def ruleStatus : RuleId → FormalisationStatus
   | .r9 => .sourceTextIncomplete
   | _ => .catalogueOnly
 
-theorem exactly_sixty_three_rules_have_partial_models :
+theorem exactly_sixty_four_rules_have_partial_models :
     (allRuleIds.filter (fun r => ruleStatus r == .partiallyFormalised)).length = 64 := by decide
 
 def sourceTextIsIncomplete (r : RuleId) : Prop :=
