@@ -27,7 +27,8 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `docs/AMENDMENT_CHRONOLOGY.md` | 123-instrument chronology from 1965 through July 2026 |
 | `docs/AMENDMENT_IMPACT_MAP.md` | Extracted rule/form impact mapping for the 123-instrument chronology, with unmapped notices identified |
 | `docs/LOCAL_DIVISION_DIRECTIVES.md` | Official Judiciary directive-index inventory for all nine High Court Divisions |
-| `scripts/browser-audit.cjs` | Chromium smoke tests for desktop/mobile and keyboard interaction, run by Pages CI |
+| `scripts/browser-audit.cjs` | Chromium smoke tests for desktop/mobile and keyboard interaction, run locally in Pages CI and against the deployed Pages URL |
+| `scripts/check-legal-coverage.py` | Cross-checks the 91-rule source index, 123-instrument impact map, 11-item boundary, nine Division indexes and Form 25 catalogue |
 | `docs/OUTSTANDING_COMPLETION_BOUNDARY.md` | Evidence and disposition for each outstanding acceptance criterion |
 | `docs/PUBLIC_HOLIDAY_CALENDAR.md` | Public holiday declarations and 2021–2036 court terms |
 | `docs/DEADLINE_CALENDAR_MODEL.md` | Gregorian date-based deadline counting and Rule 1 adjustment |
