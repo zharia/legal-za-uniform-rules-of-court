@@ -199,6 +199,7 @@ cannot responsibly be reconstructed from titles alone.
 ### Current-law source audit (18 December 2026)
 
 - [x] Checked the Department of Justice / Rules Board Gazette index rather than assuming the supplied 2025 consolidation remained current.
+- [x] Formalised GN R.6230 Rule 41A mediation-election notices and urgent-court dispensation; verified Rule 68A intermediary rate, travel and subsistence controls against the Gazette.
 - [x] Identified GN R.6753 (GG 53572, 24 October 2025; effective 28 November 2025), replacing the Rule 68 sheriff tariff and Rule 70 attorney tariff.
 - [x] Identified GN R.6504 (GG 53149; effective 19 September 2025) Rule 1 class-action definition and Rule 70 taxation procedure amendments; added the class-action definition predicate and confirmed Rule 70 notice, jurisdiction, discretion, document-request and wasted-cost models.
 - [x] Identified GN R.6975 (GG 53897, 24 December 2025; effective 30 January 2026), amending Rules 1, 1A, 1B, 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62.
