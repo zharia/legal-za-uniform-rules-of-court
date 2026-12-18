@@ -291,6 +291,8 @@ structure OrganisedCrimeCuratorApplication where
   curatorParticularsPowersAndDutiesStated : Prop
   reasonsOrDischargeGroundsStated : Prop
   draftOrderAttached : Prop
+  appointmentCombinedWithPropertyOrder : Prop
+  combinedApplicationIncludesRestraintPreservationOrRealisationOrder : Prop
 
 def ValidOrganisedCrimeCuratorApplication
     (a : OrganisedCrimeCuratorApplication) : Prop :=
@@ -298,7 +300,46 @@ def ValidOrganisedCrimeCuratorApplication
   a.statutoryProvisionIdentified ∧
   a.affectedPersonOrEntityAndPropertyIdentified ∧
   a.curatorParticularsPowersAndDutiesStated ∧
-  a.reasonsOrDischargeGroundsStated ∧ a.draftOrderAttached
+  a.reasonsOrDischargeGroundsStated ∧ a.draftOrderAttached ∧
+  (a.applicationKind = .appointment ∧ a.appointmentCombinedWithPropertyOrder →
+    a.combinedApplicationIncludesRestraintPreservationOrRealisationOrder)
+
+
+structure OrganisedCrimeCuratorInterlocutoryApplication where
+  interlocutoryOrderNecessary : Prop
+  madeOnNoticeUnderRule6Subrule11 : Prop
+
+def ValidOrganisedCrimeCuratorInterlocutoryApplication
+    (a : OrganisedCrimeCuratorInterlocutoryApplication) : Prop :=
+  a.interlocutoryOrderNecessary → a.madeOnNoticeUnderRule6Subrule11
+
+structure OrganisedCrimeCuratorPowersConfirmation where
+  powersAppliedForStated : Prop
+  courtConfirmsPowersAsAppliedFor : Prop
+  courtVariesAndConfirmsPowers : Prop
+
+def ValidOrganisedCrimeCuratorPowersConfirmation
+    (p : OrganisedCrimeCuratorPowersConfirmation) : Prop :=
+  p.courtConfirmsPowersAsAppliedFor →
+    p.powersAppliedForStated ∧
+  (p.courtVariesAndConfirmsPowers → p.powersAppliedForStated)
+
+structure OrganisedCrimeCuratorCourtDecision where
+  applicationByPartyForFurtherEvidence : Prop
+  orderGranted : Prop
+  directionsForServiceMade : Prop
+  directionsForJoinderMade : Prop
+  applicationDismissed : Prop
+  applicationPostponed : Prop
+  otherOrderIncludingCostsMade : Prop
+  furtherAffidavitsPermitted : Prop
+  oralEvidencePermitted : Prop
+
+def ValidOrganisedCrimeCuratorCourtDecision
+    (d : OrganisedCrimeCuratorCourtDecision) : Prop :=
+  ¬ (d.orderGranted ∧ d.applicationDismissed) ∧
+  ((d.furtherAffidavitsPermitted ∨ d.oralEvidencePermitted) →
+    d.applicationByPartyForFurtherEvidence)
 
 /-! ## Rule 68 — sheriff tariff and account taxation -/
 
