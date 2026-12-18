@@ -369,6 +369,7 @@ structure TaxationNoticeAndObjection where
   objectionPeriodDates : List Bool
   taxationDateNoticeDays : Nat
   writtenConsentToTaxationInAbsence : Prop
+  partiesConsentToTaxationDuringExcludedPeriod : Prop
   noNoticeOfIntentionToOppose : Prop
   writOrPostWritBill : Prop
   taxationSetDownDuringExcludedPeriod : Prop
@@ -383,7 +384,7 @@ def ValidTaxationNoticeAndObjection
   (n.taxationSetDownDuringExcludedPeriod →
     ((n.oppositionPeriodExpiredBeforeExcludedPeriod ∧
         n.noNoticeOfIntentionToOppose) ∨
-      n.writtenConsentToTaxationInAbsence ∨ n.writOrPostWritBill))
+      n.partiesConsentToTaxationDuringExcludedPeriod ∨ n.writOrPostWritBill))
 
 structure TaxingMasterDecision where
   costItemAllowed : Prop
