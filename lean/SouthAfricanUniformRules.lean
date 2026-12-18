@@ -664,18 +664,64 @@ inductive ApplicationAllocationTrigger
   | noticeOfQuestionOfLawDelivered
   deriving DecidableEq, Repr
 
+
+structure Rule6RespondentOpposition where
+  intentionToOpposeDeliveredWithinStatedPeriod : Prop
+  addressWithinTwentyFiveKilometres : Prop
+  emailAddressProvidedIfAvailable : Prop
+  postalOrFaxAddressProvidedIfAvailable : Prop
+  answeringAffidavitDelivered : Prop
+  answeringAffidavitWithinFifteenCountedDays : Prop
+  relevantDocumentsDelivered : Prop
+  raisesQuestionOfLawOnly : Prop
+  questionOfLawNoticeWithinAnsweringPeriod : Prop
+  questionOfLawSetOut : Prop
+
+def ValidRule6RespondentOpposition (r : Rule6RespondentOpposition) : Prop :=
+  r.intentionToOpposeDeliveredWithinStatedPeriod ∧
+  r.addressWithinTwentyFiveKilometres ∧
+  r.emailAddressProvidedIfAvailable ∧
+  r.postalOrFaxAddressProvidedIfAvailable ∧
+  (r.answeringAffidavitDelivered →
+    (r.answeringAffidavitWithinFifteenCountedDays ∧
+      r.relevantDocumentsDelivered)) ∧
+  (r.raisesQuestionOfLawOnly →
+    (r.questionOfLawNoticeWithinAnsweringPeriod ∧ r.questionOfLawSetOut))
+
+structure Rule6ApplicantReply where
+  answeringAffidavitAndDocumentsServed : Prop
+  replyingAffidavitDelivered : Prop
+  replyingAffidavitWithinTenCountedDays : Prop
+  furtherAffidavitsPermittedByCourt : Prop
+
+def ValidRule6ApplicantReply (r : Rule6ApplicantReply) : Prop :=
+  r.replyingAffidavitDelivered →
+    (r.answeringAffidavitAndDocumentsServed ∧
+      r.replyingAffidavitWithinTenCountedDays)
+
+structure Rule6NoOppositionSetDown where
+  noIntentionToOpposeDeliveredByStatedDate : Prop
+  applicantSetsDownMatter : Prop
+  registrarNotifiedBeforeNoonCourtDayButOne : Prop
+
+def ValidRule6NoOppositionSetDown (s : Rule6NoOppositionSetDown) : Prop :=
+  s.applicantSetsDownMatter →
+    (s.noIntentionToOpposeDeliveredByStatedDate ∧
+      s.registrarNotifiedBeforeNoonCourtDayButOne)
+
 structure ApplicationHearingAllocation where
   trigger : ApplicationAllocationTrigger
   daysAfterTrigger : Nat
   applicantApplied : Prop
   respondentAppliedImmediatelyAfterApplicantDefault : Prop
+  applicantDefaultPeriodExpired : Prop
   daysToNotifyOppositePartyAfterRegistrarAllocation : Nat
 
 def ValidApplicationHearingAllocation
     (a : ApplicationHearingAllocation) : Prop :=
   (a.applicantApplied → a.daysAfterTrigger ≤ 5) ∧
   (a.respondentAppliedImmediatelyAfterApplicantDefault →
-    ¬ a.applicantApplied) ∧
+    (¬ a.applicantApplied ∧ a.applicantDefaultPeriodExpired)) ∧
   (a.applicantApplied ∨ a.respondentAppliedImmediatelyAfterApplicantDefault →
     a.daysToNotifyOppositePartyAfterRegistrarAllocation ≤ 5)
 
