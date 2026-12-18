@@ -1,6 +1,6 @@
 ## GN R.7532/2026 — Rule 49(13) semantic model — 19 December 2026
 
-The primary Gazette text has now been translated into a separate typed Lean overlay in `lean/TrialAndRemedialModels.lean`. It represents the application by a party desiring security, the good-cause threshold, the two permitted forums (court granting leave or court of appeal), the requirement for a court order before security is operative, and the registrar's obligation to fix the amount after an order. The model deliberately does not retain the superseded automatic appellant-security condition. Three propositions check these dependencies. CI verification remains pending at this commit; see `FORMALISATION_PROGRESS.md`.
+The primary Gazette text has now been translated into a separate typed Lean overlay in `lean/TrialAndRemedialModels.lean`. It represents the application by a party desiring security, the good-cause threshold, the two permitted forums (court granting leave or court of appeal), the requirement for a court order before security is operative, and the registrar's obligation to fix the amount after an order. The model deliberately does not retain the superseded automatic appellant-security condition. Three propositions check these dependencies. The Rule 49(13) overlay and related Rule 70 history are included in a successful full Lean build and unfinished-proof/axiom guard at [CI #50409987403](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50409987403).
 
 Primary source: [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf) (English text, Gazette pp. 260–262); commencement 3 July 2026.
 
@@ -11,11 +11,11 @@ Primary source: [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/no
 
 This register deliberately keeps the supplied consolidation immutable. Later amendments are separate, source-linked overlays until the complete consolidated text and all operative commencement provisions have been reconciled. The Lean models must not silently mix historical and current law.
 
-**Index freshness limitation:** the Department of Justice public Gazette index labels its 2026 listing "As on 07 Dec 2026". This register was researched through 18 December 2026, including a search for later High Court Uniform Rules notices, but the index itself does not certify Gazette coverage after 7 December. Recheck the Gazette/Rules Board index before relying on this register for a later date.
+**Index freshness limitation:** the Department of Justice public Gazette index labels its 2026 listing "As on 07 Dec 2026". This register was researched through 19 December 2026, including a search for later High Court Uniform Rules notices, but the index itself does not certify Gazette coverage after 7 December. Recheck the Gazette/Rules Board index before relying on this register for a later date.
 
 ## Verified later amendments
 
-The complete chronology and its current annotation-derived impact map are indexed in [docs/AMENDMENT_CHRONOLOGY.md](docs/AMENDMENT_CHRONOLOGY.md) and [docs/AMENDMENT_IMPACT_MAP.md](docs/AMENDMENT_IMPACT_MAP.md). The latter currently maps 107 base-source instruments and five later Gazette overlays; ten older instruments remain unmapped pending primary-Gazette review.
+The complete chronology and its current annotation-derived impact map are indexed in [docs/AMENDMENT_CHRONOLOGY.md](docs/AMENDMENT_CHRONOLOGY.md) and [docs/AMENDMENT_IMPACT_MAP.md](docs/AMENDMENT_IMPACT_MAP.md). The latter maps all 123 chronology entries at Rule level: 107 base-source instruments, ten older tariff notices, five later Gazette overlays and the original promulgation. Three older tariff notices have Gazette-reproduction checks; seven Rule-impact attributions remain secondary-source only.
 
 | Gazette | Notice | Publication | Effective date | Subject | Ingestion state |
 |---|---|---:|---:|---|---|
@@ -135,7 +135,7 @@ Primary Government Gazette instruments and Department of Justice / Rules Board r
 
 The source consolidation's front matter lists 1965–2025 amendments and effective dates. That list has been normalised into a 123-record chronology, including the original GN R.48, the GN R.841 correction to GN R.645 and five post-consolidation instruments through GN R.7532. See [docs/AMENDMENT_CHRONOLOGY.md](docs/AMENDMENT_CHRONOLOGY.md). The typed Lean record checks chronology count and date validity. This does not yet map every historical instrument to every affected rule/subrule.
 
-## Current proposals — not enacted law (research cut-off 18 December 2026)
+## Current proposals — not enacted law (research cut-off 19 December 2026)
 
 The following invitations to comment are published by the Rules Board. They are recorded for horizon scanning only and must **not** be applied as operative Uniform Rules unless and until a final Gazette amendment is published and its commencement date is verified.
 
@@ -144,7 +144,7 @@ The following invitations to comment are published by the Rules Board. They are 
 | [Proposed amendments to Uniform Rules 1 and 4 and Magistrates' Courts Rules 2 and 9 (service of process)](https://www.justice.gov.za/rules_board/invite/20261210-RB-InviteToComment-URC1_URC4_MCR2_MCR9.pdf) | 10 December 2026 | New/changed service definitions; new Rule 4(1A), proposed Rule 4(1B) provisions and Rule 4(1C); access-controlled premises, returns of service, supplementary notification and service at sheriff's office; ancillary changes | 27 February 2027 | Open invitation to comment; proposal only |
 | [Proposed online-portal interpleader tariff item for sheriffs](https://www.justice.gov.za/rules_board/RB_Comment.html) | 11 December 2026 | Proposed amendment to Uniform Rule 68 item 16 and Magistrates' Courts tariff Table C item 26 for sheriff registration of interpleaders on an online court portal | 12 February 2027 | Open invitation to comment; proposal only |
 
-The official [Rules Board invitations-to-comment page](https://www.justice.gov.za/rules_board/RB_Comment.html) is the current source for proposal status. These proposals do not alter the effective-law model as at 18 December 2026.
+The official [Rules Board invitations-to-comment page](https://www.justice.gov.za/rules_board/RB_Comment.html) is the current source for proposal status. These proposals do not alter the effective-law model as at 19 December 2026.
 
 
 ## Calendar provenance update
@@ -152,11 +152,11 @@ The official [Rules Board invitations-to-comment page](https://www.justice.gov.z
 Local-division calendars and term calendars beyond 2036 remain separate calendar work; Directive 1/2025 now supplies the 2028–2036 national Superior Court terms and Easter recesses. The 2028–2036 schedule is formalised in `ProceduralFramework.lean` and documented in [docs/PUBLIC_HOLIDAY_CALENDAR.md](docs/PUBLIC_HOLIDAY_CALENDAR.md). The 64 combined term/recess windows and 16 Easter recess periods passed Lean CI [#329](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50356772012).
 
 
-The calendar engine was extended with calendar-month/year arithmetic and explicit month-end handling. Rule 36(8)(a)'s two-month examination report period and Rule 37B's 24-month set-down period plus subsequent 30-court-day registrar notice are now date-resolved. The first build found missing explicit month-end policy arguments; the correction is committed and awaits CI verification.
+The calendar engine was extended with calendar-month/year arithmetic and explicit month-end handling. Rule 36(8)(a)'s two-month examination report period and Rule 37B's 24-month set-down period plus subsequent 30-court-day registrar notice are date-resolved; the full Lean build passed in [CI #50409987403](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50409987403).
 
-## Latest executable verification — 18 December 2026
+## Latest executable verification — 19 December 2026
 
-The full seven-module Lean build and unfinished-proof/axiom guard passed after adding executable checks for the 4 November 2026 proclaimed local-government-election public holiday: [GitHub Actions #50395318946](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50395318946). The test proves that the date is in the versioned declaration catalogue and is not classified as a court day. This closes a regression-test gap; it does not make the catalogue an exhaustive history of every special or geographically limited holiday declaration.
+The full seven-module Lean build and unfinished-proof/axiom guard most recently passed with the Rule 70 historical 10% regime correction and North West 2026 directive models in [GitHub Actions #50409987403](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50409987403). Earlier, the public-holiday regression passed in [#50395318946](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50395318946). The test proves that the date is in the versioned declaration catalogue and is not classified as a court day. This closes a regression-test gap; it does not make the catalogue an exhaustive history of every special or geographically limited holiday declaration.
 
 
 
