@@ -1,0 +1,214 @@
+# Form 16B — Subpoena in criminal proceedings
+
+**Authority:** First Schedule to the High Court Uniform Rules, inserted by GN R.7531, Government Gazette 54757, 29 May 2026; effective 3 July 2026.
+
+**Source:** [Official Government Gazette PDF](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf), Form 16B.
+
+This is an accessible, field-structured working transcription of the Gazette form. It is not a facsimile of the official printed form. The official Gazette controls if any field, instruction or wording differs.
+
+---
+
+## In the High Court of South Africa
+
+**Division:** ______________________________________________
+
+**Case number:** __________________________________________
+
+**Held at:** _______________________________________________
+
+**Courtroom number:** _____________________________________
+
+**Date of trial:** __________________ **Time:** _______________
+
+**Physical address of court:** _______________________________
+
+**Unique reference number (URN):** _________________________
+
+**Police station:** __________________ **CAS number:** ________
+
+## 1. To the Sheriff or Deputy
+
+You are commanded in the name of the State to serve a true copy of this subpoena on the person identified below, by an authorised method:
+
+- [ ] Personally.
+- [ ] At the person's residence, business or employment, by delivery to a person apparently at least 16 years old and apparently residing or employed there.
+- [ ] By affixing the subpoena to the principal or outer door of the person's residence or place of business where the premises are kept closed so as to prevent service.
+
+You must subpoena the witness to appear before the Court at the stated date, time and place, testify concerning the charge(s), and report to the Court what you have done.
+
+## 2. To the person subpoenaed as witness
+
+**Name of accused:** ______________________________________
+
+**Offence charged:** _______________________________________
+
+**Name of witness:** ______________________________________
+
+**Age of witness:** ________________________________________
+
+**Guardian / appropriate adult (where witness is a child):**
+
+__________________________________________________________
+
+**Witness's residential / work / business address:**
+
+__________________________________________________________
+
+__________________________________________________________
+
+**Cell-phone number:** ____________________________________
+
+**E-mail address:** ________________________________________
+
+You are subpoenaed to appear in person before the Court on the date, at the time and place stated above, and to remain in attendance to testify until excused by the Court.
+
+### Remote audiovisual testimony
+
+- [ ] The Court has authorised remote audiovisual testimony. Contact the Registrar before the hearing date to arrange the connection and remain available to testify.
+- [ ] No remote audiovisual authorisation is recorded on this subpoena.
+
+Under section 158 of the Criminal Procedure Act 51 of 1977, you may apply to the Court to testify through closed-circuit television or similar electronic media, including an audiovisual facility, where the statutory interests and grounds apply. Contact the State Advocate below to discuss the available process.
+
+**State Advocate name:** __________________________________
+
+**Telephone / cell-phone:** _________________________________
+
+**E-mail:** _______________________________________________
+
+**Court Manager name:** ___________________________________
+
+**Telephone / cell-phone:** _________________________________
+
+**E-mail:** _______________________________________________
+
+## 3. Books, papers, documents or objects to be produced
+
+Please produce the following:
+
+1. ______________________________________________________
+2. ______________________________________________________
+3. ______________________________________________________
+4. ______________________________________________________
+
+- [ ] No production is required; this section is not applicable.
+
+## 4. Important information for the witness
+
+- A person attending criminal proceedings as a witness is entitled to prescribed witness fees. Further information is available from the Court Manager.
+- If your address or contact details change before the proceedings are finally disposed of, or before you are told that you are no longer required, inform the investigating officer and provide the updated details.
+- Section 183 of the Criminal Procedure Act requires notification of changes to address or contact details. Failure to comply may constitute an offence.
+- You must attend and remain in attendance until excused by the Court. Failure to do so may result in a warrant for arrest and may expose you to a fine or imprisonment as provided by law.
+
+**Investigating Officer:** __________________________________
+
+**Telephone:** ____________________________________________
+
+**E-mail:** _______________________________________________
+
+## 5. Explanation and receipt
+
+The nature and exigency of this subpoena was explained to the recipient:
+
+- [ ] Yes
+- [ ] No
+
+**Time:** __________________ **Day:** ______________________
+
+**Month:** _________________ **Year:** _____________________
+
+**Place:** ________________________________________________
+
+**Authorised officer — signature:** __________________________
+
+**Full names:** ___________________________________________
+
+**Capacity:** _____________________________________________
+
+**Cell-phone:** ___________________________________________
+
+**E-mail:** _______________________________________________
+
+**Recipient — signature:** __________________________________
+
+**Full names:** ___________________________________________
+
+**Capacity:** _____________________________________________
+
+**Cell-phone:** ___________________________________________
+
+**E-mail:** _______________________________________________
+
+---
+
+## For official purposes only — return of service
+
+I, the undersigned, certify that I served this subpoena by the method selected below.
+
+### A. Personal service
+
+**Date and time:** _________________________________________
+
+**Place / address:** ________________________________________
+
+### B. Substituted service because the witness could not be found
+
+**Name of person receiving copy:** ___________________________
+
+**Address:** ______________________________________________
+
+**Date and time:** _________________________________________
+
+**Age / apparent qualification:** _____________________________
+
+**Residence / employment / business (select):** _______________
+
+**Relationship / position:** __________________________________
+
+### C. Affixing to principal or outer door
+
+**Address:** ______________________________________________
+
+**Date and time:** _________________________________________
+
+**Reason premises were closed / service prevented:**
+
+__________________________________________________________
+
+**Prior attempts — dates and addresses:**
+
+__________________________________________________________
+
+**Reasons prior attempts were unsuccessful:**
+
+__________________________________________________________
+
+### D. Electronic transmission by agreement with the witness
+
+- [ ] Scanned true copy sent by e-mail.
+- [ ] Scanned true copy sent through cellphone.
+
+**E-mail address / cellphone number:** ________________________
+
+**Date and time:** _________________________________________
+
+Attach the e-mail delivery notice receipt or screenshot of the cellphone communication.
+
+### E. Audiovisual testimony link
+
+Describe how the link was sent:
+
+__________________________________________________________
+
+__________________________________________________________
+
+Attach proof that the link was sent and any response received.
+
+**Sheriff / authorised server — signature:** ___________________
+
+**Full names:** ___________________________________________
+
+**Date:** __________________ **Time:** ______________________
+
+---
+
+**Statutory material:** The Gazette form directs that the provisions of section 158 of the Criminal Procedure Act 51 of 1977 be printed on the reverse. This Markdown transcription does not reproduce that statutory text; consult the current Act and the official Gazette form.
