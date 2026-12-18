@@ -354,4 +354,137 @@ def ValidPrincipalCaseEntry (p : PrincipalCaseEntry) : Prop :=
     p.defendantWishesToEnterPrincipalCase) →
       (p.noticeWithinTwoMonths ∧ p.pleaWithinTenDaysAfterNotice)
 
+
+/-! ## Rule 11 — consolidation of actions -/
+
+structure ActionConsolidation where
+  separateActionsInstituted : Prop
+  applicationByParty : Prop
+  noticeToInterestedParties : Prop
+  courtConsidersConsolidationConvenient : Prop
+
+def MayConsolidateActions (c : ActionConsolidation) : Prop :=
+  c.separateActionsInstituted ∧ c.applicationByParty ∧
+  c.noticeToInterestedParties ∧ c.courtConsidersConsolidationConvenient
+
+/-! ## Rule 12 — intervention -/
+
+structure InterventionApplication where
+  applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant : Prop
+  noticeToAllParties : Prop
+  applicationAtAnyStage : Prop
+
+def MayApplyToIntervene (i : InterventionApplication) : Prop :=
+  i.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant ∧
+  i.noticeToAllParties ∧ i.applicationAtAnyStage
+
+/-! ## Rule 13 — third-party procedure -/
+
+structure ThirdPartyNotice where
+  contributionOrIndemnityClaim : Prop
+  substantiallySameQuestionOrIssue : Prop
+  noticeSubstantiallyInForm7 : Prop
+  sheriffService : Prop
+  claimAndReliefStated : Prop
+  pleadingsCopyServedOnThirdParty : Prop
+  copyFiledAndServedOnExistingParties : Prop
+  beforeCloseOfPleadings : Prop
+  courtLeaveAfterClose : Prop
+
+def ValidThirdPartyNotice (n : ThirdPartyNotice) : Prop :=
+  (n.contributionOrIndemnityClaim ∨ n.substantiallySameQuestionOrIssue) ∧
+  n.noticeSubstantiallyInForm7 ∧ n.sheriffService ∧
+  n.claimAndReliefStated ∧ n.pleadingsCopyServedOnThirdParty ∧
+  n.copyFiledAndServedOnExistingParties ∧
+  (n.beforeCloseOfPleadings ∨ n.courtLeaveAfterClose)
+
+/-! ## Rule 14 — partnerships, firms and associations -/
+
+inductive UnincorporatedLitigant
+  | partnership
+  | firm
+  | association
+  deriving DecidableEq, Repr
+
+structure EntityProceeding where
+  entity : UnincorporatedLitigant
+  suesOrIsSuedInOwnName : Prop
+
+def ValidEntityProceeding (p : EntityProceeding) : Prop :=
+  p.suesOrIsSuedInOwnName
+
+structure PartnerParticularsRequest where
+  requestDelivered : Prop
+  daysToResponse : Nat
+  proprietorOrPartnerDetailsDelivered : Prop
+
+def ValidPartnerParticularsResponse (p : PartnerParticularsRequest) : Prop :=
+  p.requestDelivered →
+    (p.daysToResponse ≤ 10 ∧ p.proprietorOrPartnerDetailsDelivered)
+
+/-! ## Rule 16 — representation and change of attorney -/
+
+structure AttorneyRepresentationNotice where
+  attorneyActsForParty : Prop
+  otherPartiesNotified : Prop
+  serviceAddressSupplied : Prop
+
+def ValidAttorneyRepresentationNotice
+    (n : AttorneyRepresentationNotice) : Prop :=
+  n.attorneyActsForParty →
+    (n.otherPartiesNotified ∧ n.serviceAddressSupplied)
+
+structure AttorneyWithdrawal where
+  attorneyCeasesToAct : Prop
+  partyNotified : Prop
+  registrarAndOtherPartiesNotified : Prop
+  daysForFormerClientToAppointAddress : Nat
+  newAddressNotified : Prop
+
+def ValidAttorneyWithdrawal (w : AttorneyWithdrawal) : Prop :=
+  w.attorneyCeasesToAct →
+    (w.partyNotified ∧ w.registrarAndOtherPartiesNotified ∧
+      w.daysForFormerClientToAppointAddress ≤ 10 ∧ w.newAddressNotified)
+
+/-! ## Rule 16A — amicus curiae -/
+
+structure ConstitutionalIssueNotice where
+  constitutionalIssueRaised : Prop
+  registrarNotifiedWhenPleadingOrAffidavitFiled : Prop
+  issueClearlyAndSuccinctlyDescribed : Prop
+  placedOnNoticeBoard : Prop
+  daysOnNoticeBoard : Nat
+
+def ValidConstitutionalIssueNotice
+    (n : ConstitutionalIssueNotice) : Prop :=
+  n.constitutionalIssueRaised →
+    (n.registrarNotifiedWhenPleadingOrAffidavitFiled ∧
+      n.issueClearlyAndSuccinctlyDescribed ∧ n.placedOnNoticeBoard ∧
+      n.daysOnNoticeBoard = 20)
+
+structure AmicusConsentAdmission where
+  interestedParty : Prop
+  writtenConsentOfAllParties : Prop
+  daysFromFirstConstitutionalPleading : Nat
+  consentObtainedWithinTwentyDays : Prop
+  consentLodgedWithinFiveDays : Prop
+
+def ValidAmicusConsentAdmission (a : AmicusConsentAdmission) : Prop :=
+  a.interestedParty ∧ a.writtenConsentOfAllParties ∧
+  a.daysFromFirstConstitutionalPleading ≤ 20 ∧
+  a.consentObtainedWithinTwentyDays ∧ a.consentLodgedWithinFiveDays
+
+structure AmicusApplicationWithoutConsent where
+  interestedParty : Prop
+  consentNotObtained : Prop
+  daysAfterExpiryOfConsentPeriod : Nat
+  interestAndSubmissionsStated : Prop
+  servedOnAllParties : Prop
+
+def ValidAmicusApplicationWithoutConsent
+    (a : AmicusApplicationWithoutConsent) : Prop :=
+  a.interestedParty ∧ a.consentNotObtained ∧
+  a.daysAfterExpiryOfConsentPeriod ≤ 5 ∧
+  a.interestAndSubmissionsStated ∧ a.servedOnAllParties
+
 end SouthAfricanUniformRules
