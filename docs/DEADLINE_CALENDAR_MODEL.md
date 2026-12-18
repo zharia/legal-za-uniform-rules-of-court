@@ -76,3 +76,6 @@ The date-based day-deadline engine and Rule 1 adjustment examples passed the ful
 - `courtFixedPeriod` remains deliberately unresolved pending source-specific definition.
 
 The exact hour/minute and month/year arithmetic proofs, together with the bounded day-deadline resolver, passed the full Lean build in [GitHub Actions #310](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50340981803).
+
+
+The Rule 30(2), Rule 49(3), Rule 50 and Rule 53 date-based deadline models passed the full Lean build and unfinished-proof/axiom guard in [GitHub Actions #316](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50342865992).
