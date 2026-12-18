@@ -585,6 +585,23 @@ def expressRepealProvenance : List RepealProvenance :=
   , { rule := .r57, provision := "Rule 57(16)", instrument := "GNR 1603", gazette := "G. 45645", effectiveDate := "1 February 2022" }
   ]
 
+
+structure OmissionProvenance where
+  rule : RuleId
+  provision : String
+  instrument : String
+  gazette : String
+  effectiveDate : String
+  deriving DecidableEq, Repr
+
+def expressOmissionProvenance : List OmissionProvenance :=
+  [ { rule := .r41a, provision := "Rule 41A(9)(a)", instrument := "GNR 6230", gazette := "G. 52750", effectiveDate := "4 July 2025" }
+  , { rule := .r41a, provision := "Rule 41A(9)(b)", instrument := "GNR 6230", gazette := "G. 52750", effectiveDate := "4 July 2025" }
+  ]
+
+theorem express_omission_provenance_has_two_entries :
+    expressOmissionProvenance.length = 2 := by decide
+
 theorem express_repeal_provenance_has_four_entries :
     expressRepealProvenance.length = 4 := by decide
 
