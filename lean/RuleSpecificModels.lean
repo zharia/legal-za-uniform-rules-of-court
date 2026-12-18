@@ -2196,7 +2196,10 @@ def ValidRule49AppealSecurityApplication2026
   (s.partyDesiresSecurityForCosts →
     (s.goodCauseShown ∧
       s.applicationToCourtGrantingLeaveOrCourtOfAppeal)) ∧
-  (s.courtOrdersSecurity → s.registrarFixesAmountWhenOrdered)
+  (s.courtOrdersSecurity →
+    (s.partyDesiresSecurityForCosts ∧ s.goodCauseShown ∧
+      s.applicationToCourtGrantingLeaveOrCourtOfAppeal ∧
+      s.registrarFixesAmountWhenOrdered))
 
 theorem rule49_security_requires_good_cause_application
     (s : Rule49AppealSecurityApplication2026)
