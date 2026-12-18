@@ -99,9 +99,9 @@ def ValidFurtherParticularsRequest (p : FurtherParticularsRequest) : Prop :=
 theorem further_particulars_are_confined_to_necessity
     (p : FurtherParticularsRequest)
     (h : p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
-      p.strictlyNecessaryForTrial ∧ p.requestDelivered ∧ p.daysToReply ≤ 10)
+      p.strictlyNecessaryForTrial ∧ p.requestDelivered)
     (hv : ValidFurtherParticularsRequest p) :
-    p.replyDelivered :=
+    p.daysToReply ≤ 10 ∧ p.replyDelivered :=
   hv h
 
 /-! ## Rule 22 — plea -/
@@ -191,7 +191,7 @@ theorem replication_deadline_is_fifteen_days
     (r : ReplicationTiming)
     (h : r.replicationNecessary ∧ r.daysAfterServiceOfPlea ≤ 15)
     (hv : ValidReplicationTiming r) :
-    r.replicationDelivered := hv.1 h
+    r.replicationDelivered := (hv.1 h.1).2
 
 /-! ## Rule 26 — barring -/
 
@@ -281,7 +281,7 @@ theorem trial_date_notice_due_within_ten_days
     (n : TrialSetDownNotice)
     (h : n.applicantReceivedAllocationNotice ∧ n.daysAfterAllocationNotice ≤ 10)
     (hv : ValidTrialSetDownNotice n) :
-    n.noticeDeliveredToAllOtherParties := hv.2 h
+    n.noticeDeliveredToAllOtherParties := (hv.2 h.1).2
 
 /-! ## Rule 31 — confession and default judgment -/
 
