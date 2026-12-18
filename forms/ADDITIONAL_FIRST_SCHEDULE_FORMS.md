@@ -526,7 +526,7 @@ Purchaser
 
 ## Form 25 — Notice in terms of section 309C(9) of the Criminal Procedure Act, 1977
 
-**Primary source:** GN R.518, GG 32208 (8 May 2009), Gazette pp. 64–65; effective 15 June 2009. Official Gazette scan: [GN R.518/2009, GG 32208](https://www.gov.za/sites/default/files/gcis_document/201409/32208518rg9081.pdf). The working transcription was compared against both primary Gazette page images. Two material transcription errors were corrected: the form heading is a notice in terms of section 309C(9), not section 309C(6), and the acknowledgement heading likewise refers to section 309C(9), not section 309(9). The form body and all material labels/fields on Gazette pp. 64–65 were checked against the page images. This is a verified text transcription, not a facsimile.
+**Primary source:** GN R.518, GG 32208 (8 May 2009), Gazette pp. 64–65; effective 15 June 2009. Official Gazette scan: [GN R.518/2009, GG 32208](https://www.gov.za/sites/default/files/gcis_document/201409/32208518rg9081.pdf). The working transcription was compared against both primary Gazette page images. The comparison corrected the form and acknowledgement headings so that both reproduce the Gazette's section 309C(9) reference. The form body and all material labels/fields on Gazette pp. 64–65 were checked against the page images. This is a verified text transcription, not a facsimile.
 
 **In the High Court of South Africa**
 
