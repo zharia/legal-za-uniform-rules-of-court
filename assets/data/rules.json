@@ -1,0 +1,765 @@
+{
+  "rules": [
+    {
+      "number": "1",
+      "title": "Definitions",
+      "line": 310,
+      "coverage": "Foundational model"
+    },
+    {
+      "number": "2",
+      "title": "Sittings of the Court and recess periods",
+      "line": 358,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "3",
+      "title": "Registrar’s office hours",
+      "line": 391,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "3A",
+      "title": "Admission of advocates",
+      "line": 401,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "4",
+      "title": "Service",
+      "line": 461,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "4A",
+      "title": "Delivery of documents and notices",
+      "line": 739,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "5",
+      "title": "Edictal citation",
+      "line": 766,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "6",
+      "title": "Applications",
+      "line": 792,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "7",
+      "title": "Power of attorney",
+      "line": 1019,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "8",
+      "title": "Provisional sentence",
+      "line": 1061,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "9",
+      "title": "Repealed",
+      "line": 1128,
+      "coverage": "Repealed by GN 992, G. 35932, effective 1 January 2013"
+    },
+    {
+      "number": "10",
+      "title": "Joinder of parties and causes of action",
+      "line": 1135,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "10A",
+      "title": "Joinder of provincial or national executive authorities and service on Rules Board for",
+      "line": 1192,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "11",
+      "title": "Consolidation of actions",
+      "line": 1209,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "12",
+      "title": "Intervention of persons as plaintiffs or defendants",
+      "line": 1225,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "13",
+      "title": "Third party procedure",
+      "line": 1233,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "14",
+      "title": "Proceedings by and against partnerships, firms and associations",
+      "line": 1306,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "15",
+      "title": "Change of parties",
+      "line": 1406,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "16",
+      "title": "Representation of parties",
+      "line": 1444,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "16A",
+      "title": "Submissions by an amicus curiae",
+      "line": 1500,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "17",
+      "title": "Summons",
+      "line": 1560,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "18",
+      "title": "Rules relating to pleading generally",
+      "line": 1634,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "19",
+      "title": "Notice of intention to defend",
+      "line": 1721,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "20",
+      "title": "Declaration",
+      "line": 1784,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "21",
+      "title": "Further particulars",
+      "line": 1801,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "22",
+      "title": "Plea",
+      "line": 1831,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "23",
+      "title": "Exceptions and applications to strike out",
+      "line": 1868,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "24",
+      "title": "Claim in reconvention",
+      "line": 1911,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "25",
+      "title": "Replication and plea in reconvention",
+      "line": 1941,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "26",
+      "title": "Failure to deliver pleadings – Barring",
+      "line": 1970,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "27",
+      "title": "Extension of time and removal of bar and condonation",
+      "line": 1984,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "28",
+      "title": "Amendment of pleadings and documents",
+      "line": 2006,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "29",
+      "title": "Close of pleadings and notice of set down of trials",
+      "line": 2050,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "30",
+      "title": "Irregular proceedings",
+      "line": 2076,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "30A",
+      "title": "Non-compliance with Rules and Court Orders",
+      "line": 2114,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "31",
+      "title": "Judgment on confession and by default and rescission of judgments",
+      "line": 2135,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "32",
+      "title": "Summary judgment",
+      "line": 2252,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "33",
+      "title": "Special cases and adjudication upon points of law",
+      "line": 2354,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "34",
+      "title": "Offer to settle",
+      "line": 2398,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "34A",
+      "title": "Interim payments",
+      "line": 2491,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "35",
+      "title": "Discovery, inspection and production of documents",
+      "line": 2556,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "36",
+      "title": "Inspections, examinations and expert testimony",
+      "line": 2725,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "37",
+      "title": "Pre-trial conference",
+      "line": 2907,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "37A",
+      "title": "Judicial case management",
+      "line": 3021,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "37B",
+      "title": "Administrative archiving",
+      "line": 3220,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "38",
+      "title": "Procuring evidence for trial",
+      "line": 3257,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "38A",
+      "title": "Referral of particular matters for investigation by referee",
+      "line": 3384,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "39",
+      "title": "Trial",
+      "line": 3430,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "40",
+      "title": "Legal assistance to indigent persons",
+      "line": 3569,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "41",
+      "title": "Withdrawal, settlement, discontinuance, postponement and abandonment",
+      "line": 3660,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "41A",
+      "title": "Mediation as a dispute resolution mechanism",
+      "line": 3695,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "42",
+      "title": "Variation and rescission of orders",
+      "line": 3835,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "43",
+      "title": "Interim relief in matrimonial matters",
+      "line": 3856,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "44",
+      "title": "Divorce actions and annulment of marriages",
+      "line": 3915,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "45",
+      "title": "Execution – General and movables",
+      "line": 3928,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "45A",
+      "title": "Suspension of orders by the court",
+      "line": 4178,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "46",
+      "title": "Execution – Immovable property",
+      "line": 4187,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "46A",
+      "title": "Execution against residential immovable property",
+      "line": 4491,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "47",
+      "title": "Security for costs",
+      "line": 4690,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "47A",
+      "title": "Exemption from security for costs for specified legal-aid recipients",
+      "line": 4710,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "48",
+      "title": "Review of taxation",
+      "line": 4723,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "49",
+      "title": "Civil appeals from the High Court",
+      "line": 4796,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "49A",
+      "title": "Criminal appeals to the full court",
+      "line": 4986,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "50",
+      "title": "Civil appeals from magistrates’ courts",
+      "line": 5042,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "51",
+      "title": "Criminal appeals from magistrates’ courts",
+      "line": 5166,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "52",
+      "title": "Criminal appeals to the Supreme Court of Appeal",
+      "line": 5215,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "53",
+      "title": "Reviews",
+      "line": 5255,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "54",
+      "title": "Criminal proceedings – Provincial and local divisions",
+      "line": 5324,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "55",
+      "title": "Criminal proceedings – Circuit Court",
+      "line": 5387,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "56",
+      "title": "Criminal proceedings – General",
+      "line": 5437,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "57",
+      "title": "Appointment of Curators in Respect of Persons under Disability and Release from",
+      "line": 5447,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "57A",
+      "title": "Appointment and discharge of curators in terms of the Prevention of Organised Crime",
+      "line": 5586,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "58",
+      "title": "Interpleader",
+      "line": 5648,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "59",
+      "title": "Sworn translators",
+      "line": 5735,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "60",
+      "title": "Translation of documents",
+      "line": 5776,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "61",
+      "title": "Interpretation of evidence",
+      "line": 5793,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "62",
+      "title": "Filing, preparation and inspection of documents",
+      "line": 5811,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "63",
+      "title": "Authentication of documents executed outside the Republic for use within the",
+      "line": 5846,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "64",
+      "title": "Destruction of documents",
+      "line": 5916,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "64A",
+      "title": "Transfer of criminal records to archives",
+      "line": 5922,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "65",
+      "title": "Commissioners of the Court",
+      "line": 5931,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "66",
+      "title": "Duration of writs of execution",
+      "line": 5944,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "67",
+      "title": "Tariff of court fees",
+      "line": 5953,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "67A",
+      "title": "Costs",
+      "line": 5979,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "68",
+      "title": "Tariff for sheriffs",
+      "line": 6039,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "68A",
+      "title": "Tariff of fees and allowances for intermediaries in proceedings other than criminal",
+      "line": 6361,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "69",
+      "title": "Tariff of fees for legal practitioners who appear in the Superior Courts",
+      "line": 6436,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "70",
+      "title": "Taxation and tariff of fees of attorneys",
+      "line": 6524,
+      "coverage": "Partial model"
+    },
+    {
+      "number": "71",
+      "title": "Repeal of Rules",
+      "line": 6943,
+      "coverage": "Partial model"
+    }
+  ],
+  "forms": [
+    {
+      "schedule": "first",
+      "number": "1",
+      "line": 7067
+    },
+    {
+      "schedule": "first",
+      "number": "2",
+      "line": 7073
+    },
+    {
+      "schedule": "first",
+      "number": "2(A)",
+      "line": 7079
+    },
+    {
+      "schedule": "first",
+      "number": "2A",
+      "line": 7086
+    },
+    {
+      "schedule": "first",
+      "number": "2B",
+      "line": 7094
+    },
+    {
+      "schedule": "first",
+      "number": "2C",
+      "line": 7100
+    },
+    {
+      "schedule": "first",
+      "number": "3",
+      "line": 7106
+    },
+    {
+      "schedule": "first",
+      "number": "4",
+      "line": 7114
+    },
+    {
+      "schedule": "first",
+      "number": "5",
+      "line": 7121
+    },
+    {
+      "schedule": "first",
+      "number": "6",
+      "line": 7128
+    },
+    {
+      "schedule": "first",
+      "number": "7",
+      "line": 7134
+    },
+    {
+      "schedule": "first",
+      "number": "8",
+      "line": 7142
+    },
+    {
+      "schedule": "first",
+      "number": "9",
+      "line": 7150
+    },
+    {
+      "schedule": "first",
+      "number": "10",
+      "line": 7158
+    },
+    {
+      "schedule": "first",
+      "number": "11",
+      "line": 7167
+    },
+    {
+      "schedule": "first",
+      "number": "12",
+      "line": 7173
+    },
+    {
+      "schedule": "first",
+      "number": "13",
+      "line": 7180
+    },
+    {
+      "schedule": "first",
+      "number": "14",
+      "line": 7187
+    },
+    {
+      "schedule": "first",
+      "number": "15",
+      "line": 7193
+    },
+    {
+      "schedule": "first",
+      "number": "16",
+      "line": 7199
+    },
+    {
+      "schedule": "first",
+      "number": "16A",
+      "line": 7207
+    },
+    {
+      "schedule": "first",
+      "number": "17",
+      "line": 7214
+    },
+    {
+      "schedule": "first",
+      "number": "17A",
+      "line": 7222
+    },
+    {
+      "schedule": "first",
+      "number": "18",
+      "line": 7229
+    },
+    {
+      "schedule": "first",
+      "number": "19",
+      "line": 7235
+    },
+    {
+      "schedule": "first",
+      "number": "20",
+      "line": 7241
+    },
+    {
+      "schedule": "first",
+      "number": "20A",
+      "line": 7249
+    },
+    {
+      "schedule": "first",
+      "number": "21",
+      "line": 7255
+    },
+    {
+      "schedule": "first",
+      "number": "21A",
+      "line": 7262
+    },
+    {
+      "schedule": "first",
+      "number": "22",
+      "line": 7268
+    },
+    {
+      "schedule": "first",
+      "number": "23",
+      "line": 7275
+    },
+    {
+      "schedule": "first",
+      "number": "24",
+      "line": 7282
+    },
+    {
+      "schedule": "first",
+      "number": "25",
+      "line": 7289
+    },
+    {
+      "schedule": "first",
+      "number": "26",
+      "line": 7296
+    },
+    {
+      "schedule": "first",
+      "number": "27",
+      "line": 7303
+    },
+    {
+      "schedule": "second",
+      "number": "A",
+      "line": 7315
+    },
+    {
+      "schedule": "second",
+      "number": "B",
+      "line": 7321
+    },
+    {
+      "schedule": "second",
+      "number": "C",
+      "line": 7328
+    },
+    {
+      "schedule": "second",
+      "number": "D",
+      "line": 7335
+    },
+    {
+      "schedule": "second",
+      "number": "E",
+      "line": 7341
+    },
+    {
+      "schedule": "second",
+      "number": "F",
+      "line": 7347
+    },
+    {
+      "schedule": "second",
+      "number": "G",
+      "line": 7353
+    },
+    {
+      "schedule": "second",
+      "number": "H",
+      "line": 7359
+    },
+    {
+      "schedule": "second",
+      "number": "I",
+      "line": 7365
+    },
+    {
+      "schedule": "second",
+      "number": "J",
+      "line": 7371
+    }
+  ]
+}
