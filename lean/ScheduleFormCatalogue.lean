@@ -448,4 +448,34 @@ theorem department_portal_audit_identifies_later_form_twenty_one_version :
         (fun record => record.currency == .laterVersionNeedsReconciliation) = true := by decide
 
 
+/-! ## Additional First Schedule transcription coverage
+
+These identifiers have working text transcriptions in
+forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md. The list records transcription
+availability only. Forms 2, 2(A), and 17 are Department portal copies whose
+current legal currency remains unresolved; the other five have Gazette
+provenance recorded in that document.
+-/
+
+def additionalFirstScheduleTranscriptions : List ScheduleFormId :=
+  [ { schedule := .first, identifier := "2" }
+  , { schedule := .first, identifier := "2(A)" }
+  , { schedule := .first, identifier := "2B" }
+  , { schedule := .first, identifier := "2C" }
+  , { schedule := .first, identifier := "9" }
+  , { schedule := .first, identifier := "10" }
+  , { schedule := .first, identifier := "16A" }
+  , { schedule := .first, identifier := "17" } ]
+
+theorem additional_first_schedule_transcriptions_have_eight_entries :
+    additionalFirstScheduleTranscriptions.length = 8 := by decide
+
+theorem additional_first_schedule_transcriptions_have_no_duplicate_ids :
+    additionalFirstScheduleTranscriptions.Nodup := by decide
+
+theorem additional_first_schedule_transcriptions_are_first_schedule_forms :
+    additionalFirstScheduleTranscriptions.all
+      (fun form => form.schedule == .first) = true := by decide
+
+
 end SouthAfricanUniformRules
