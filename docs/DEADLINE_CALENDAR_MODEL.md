@@ -65,12 +65,36 @@ The current rule models now exercise the date engine for the following explicit 
 
 These date models supplement the numeric predicates; they do not replace them. The Rule 50 respondent window is represented as any date after noting the appeal and on or before the 60-court-day expiry, provided the appellant has not applied. This follows the amended Rule 50(4)(b), which says the respondent may apply “at any time before the expiry” of the 60-day period; it is not a day-41-to-60-only window. The existing Rule 50 model separately checks written application, simultaneous notice and representation-sensitive address particulars.
 
-## Remaining work
+## Coverage boundary and remaining work
 
-- Associate each operative rule/subrule with an independently verified `DeadlineSpecification`, including trigger event, unit, clear-day treatment, exclusions and Rule 1 adjustment.
-- Implement court-fixed periods where required and verify the local civil-time anchor for each time-based rule.
-- Model court-ordered variations and special statutory exceptions without assuming the default Rule 1 adjustment.
-- Add local-division or geographically limited holiday inputs where legally applicable.
+The current Lean implementation contains date-level specifications for selected
+periods in Rules 1B, 6, 17, 26, 28–30, 34–38, 43, 45–48, 49A, 50, 51, 53, 57,
+58, 68 and 70. It also provides reusable Gregorian date/time arithmetic,
+forward/backward resolution, court-day and clear-day counting, rule-specific
+excluded dates, month/year arithmetic with explicit month-end policy, and
+bounded-search failure handling. The examples and unfinished-proof/axiom guard
+passed the seven-module build in [CI #371](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50370660472).
+
+This is a selected deadline set, not an exhaustive calendar for the Rules.
+The following remain open:
+
+- Add a source-verified specification for every operative deadline-bearing
+  rule/subrule, including the exact trigger event, counting unit, boundary
+  treatment, special exclusions and whether Rule 1 adjustment applies.
+- Add specifications for court-fixed periods only when the order/direction is
+  available as an input; do not invent a default duration.
+- Verify each elapsed-hour/minute rule's local civil-time anchor and any
+  weekend, holiday or court-closure consequences.
+- Encode rule-specific court-ordered variations, statutory exceptions and
+  alternative procedural routes without silently applying the default.
+- Add separately versioned local-division, geographically limited holiday and
+  recess inputs where supported by primary sources.
+- Audit month-based provisions individually; the clamp-to-month-end policy is
+  a selectable arithmetic convention, not a universal rule of interpretation.
+
+A calculated date is only as reliable as its source-linked trigger and counting
+specification. The engine must return no result where a required trigger,
+calendar input or court-fixed period is unknown.
 
 This engine is a formal calculation mechanism, not a substitute for confirming the applicable rule's trigger and counting convention from the current Gazette text.
 
