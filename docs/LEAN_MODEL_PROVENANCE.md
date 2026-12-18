@@ -2,9 +2,9 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1448 declarations across 124 module/section groups.
+**Inventory size:** 1448 declarations across 124 module/section groups; 119 groups have explicit Rule/Gazette/document source links.
 
-This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Where a section covers multiple Rules, the heading is retained and the linked Rule source anchors are listed. Cross-cutting framework sections, tariff source omissions and later Gazette overlays require explicit review as stated. The reviewer must check every declaration, not merely each group.
+This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to the relevant source lines in the supplied consolidation and/or later Gazette overlays. Cross-cutting framework sections, source omissions and historical versions require separate review. The reviewer must check every declaration, not merely each group.
 
 ## Coverage totals
 
@@ -24,7 +24,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 
 **Declarations:** 11  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - inductive RuleId (L16)
 - def allRuleIds (L27)
@@ -41,7 +41,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Rule coverage is explicit and conservative
 
 **Declarations:** 10  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - inductive FormalisationStatus (L87)
 - def ruleStatus (L95)
@@ -57,7 +57,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Normative modality and procedural semantics
 
 **Declarations:** 14  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - inductive NormativeForce (L130)
 - inductive ProceduralActor (L137)
@@ -77,7 +77,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Calendar and deadline engine
 
 **Declarations:** 16  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - def eligibleDays (L272)
 - def countInUnit (L278)
@@ -99,7 +99,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Gregorian calendar arithmetic
 
 **Declarations:** 17  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure GregorianDate (L397)
 - def gregorianLeapYear (L403)
@@ -122,7 +122,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — South African statutory public-holiday calendar
 
 **Declarations:** 74  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - def nextGregorianDate (L517)
 - def addGregorianDays (L526)
@@ -202,7 +202,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Chief Justice Directive 1/2025 — 2028 to 2036
 
 **Declarations:** 79  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Chief Justice Directive 1/2025 calendar record](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - def highCourtTermWindows2028To2036 (L1057)
 - theorem high_court_term_windows_2028_to_2036_has_36_entries (L1095)
@@ -287,7 +287,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Express repeal provenance
 
 **Declarations:** 11  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure RepealProvenance (L1683)
 - def expressRepealProvenance (L1691)
@@ -304,7 +304,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Version and amendment provenance
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [123-instrument amendment impact map](AMENDMENT_IMPACT_MAP.md)
 
 - structure SourceVersion (L1755)
 - def suppliedConsolidation (L1762)
@@ -313,7 +313,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Dated amendment provenance — 2025 to 2026
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [123-instrument amendment impact map](AMENDMENT_IMPACT_MAP.md)
 
 - def recentAmendments2025To2026 (L1781)
 - theorem recent_amendment_provenance_has_twenty_three_entries (L1807)
@@ -321,7 +321,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Schedule identity and provenance
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - inductive ScheduleId (L1813)
 - structure ScheduleFormId (L1818)
@@ -333,7 +333,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Current First Schedule overlay effective 3 July 2026
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - def firstScheduleFormsEffective2026 (L1849)
 - theorem first_schedule_effective_2026_has_thirty_six_forms (L1854)
@@ -341,7 +341,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ProceduralFramework.lean — Instrument-level amendment chronology
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [123-instrument amendment impact map](AMENDMENT_IMPACT_MAP.md)
 
 - structure HistoricalAmendmentInstrument (L1868)
 - def amendmentInstrumentChronology1965To2026 (L1876)
@@ -353,7 +353,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 3A — admission of advocates
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 3A, source line 401](../Uniform-Rules-of-Court.md#L401)
 
 - structure AdvocateAdmissionApplication (L18)
 - def ValidAdvocateAdmissionApplication (L25)
@@ -362,7 +362,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 7 — authority to act
 
 **Declarations:** 14  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 7, source line 1019](../Uniform-Rules-of-Court.md#L1019)
 
 - structure AuthorityChallenge (L40)
 - def ValidAuthorityChallenge (L47)
@@ -382,7 +382,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 10 — joinder
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 10, source line 1135](../Uniform-Rules-of-Court.md#L1135); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure PlaintiffJoinder (L134)
 - def ValidPlaintiffJoinder (L139)
@@ -391,7 +391,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 15 — change of parties
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 15, source line 1406](../Uniform-Rules-of-Court.md#L1406); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - inductive PartyStatusEvent (L150)
 - def StatusEventAloneTerminates (L157)
@@ -400,7 +400,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 17–18 — summons and pleadings
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560)
+**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 18, source line 1634](../Uniform-Rules-of-Court.md#L1634)
 
 - structure CombinedSummonsResponse (L167)
 - def ValidCombinedSummonsResponse (L173)
@@ -412,7 +412,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 26–27 — bar, extension and condonation
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970)
+**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 27, source line 1984](../Uniform-Rules-of-Court.md#L1984)
 
 - structure BarNotice (L200)
 - def PartyIsBarred (L207)
@@ -424,7 +424,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 30 and 30A — irregularity and non-compliance
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076); [Rule 30A, source line 2114](../Uniform-Rules-of-Court.md#L2114)
 
 - structure IrregularStepChallenge (L230)
 - def ValidIrregularStepChallenge (L236)
@@ -436,7 +436,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 35 — discovery
 
 **Declarations:** 30  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 35, source line 2556](../Uniform-Rules-of-Court.md#L2556)
 
 - structure DiscoveryDemand (L260)
 - def ValidDiscoveryDemand (L267)
@@ -472,7 +472,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 36 — inspections, examinations and expert testimony
 
 **Declarations:** 20  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725)
 
 - structure MedicalExaminationObjection (L500)
 - def ValidMedicalExaminationObjection (L513)
@@ -498,7 +498,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 37 — pre-trial conference
 
 **Declarations:** 13  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 37, source line 2907](../Uniform-Rules-of-Court.md#L2907)
 
 - structure PreTrialPreparation (L657)
 - def ValidPreTrialPreparation (L671)
@@ -517,7 +517,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation
 
 **Declarations:** 19  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 
 - inductive MediationPosition (L799)
 - structure MediationNotice (L805)
@@ -542,7 +542,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 45–46A — execution
 
 **Declarations:** 15  
-**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928)
+**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491)
 
 - structure ImmovableExecutionGate (L993)
 - def ValidOrdinaryImmovableExecution (L997)
@@ -563,7 +563,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 48 — review of taxation
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 48, source line 4723](../Uniform-Rules-of-Court.md#L4723)
 
 - structure TaxationReviewTimetable (L1229)
 - def ValidTaxationReviewTimetable (L1236)
@@ -571,7 +571,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 8 — provisional sentence
 
 **Declarations:** 16  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 8, source line 1061](../Uniform-Rules-of-Court.md#L1061)
 
 - structure ProvisionalSentenceSummons (L1247)
 - def ValidProvisionalSentenceSummons (L1256)
@@ -593,7 +593,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 11 — consolidation of actions
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 11, source line 1209](../Uniform-Rules-of-Court.md#L1209); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure ActionConsolidation (L1360)
 - def MayConsolidateActions (L1366)
@@ -601,7 +601,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 12 — intervention
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 12, source line 1225](../Uniform-Rules-of-Court.md#L1225); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure InterventionApplication (L1372)
 - def MayApplyToIntervene (L1377)
@@ -609,7 +609,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 13 — third-party procedure
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 13, source line 1233](../Uniform-Rules-of-Court.md#L1233); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure ThirdPartyNotice (L1383)
 - def ValidThirdPartyNotice (L1394)
@@ -617,7 +617,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 14 — partnerships, firms and associations
 
 **Declarations:** 5  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 14, source line 1306](../Uniform-Rules-of-Court.md#L1306); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - inductive LitigantEntity (L1403)
 - structure EntityProceeding (L1409)
@@ -628,7 +628,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 16 — representation and change of attorney
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 16, source line 1444](../Uniform-Rules-of-Court.md#L1444); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure AttorneyRepresentationNotice (L1427)
 - def ValidAttorneyRepresentationNotice (L1432)
@@ -638,7 +638,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 16A — amicus curiae
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 16A, source line 1500](../Uniform-Rules-of-Court.md#L1500); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure ConstitutionalIssueNotice (L1451)
 - def ValidConstitutionalIssueNotice (L1458)
@@ -650,7 +650,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 30 and 30A — judicial remedies and procedural consequences
 
 **Declarations:** 15  
-**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076); [Rule 30A, source line 2114](../Uniform-Rules-of-Court.md#L2114)
 
 - structure Rule30ApplicationNotice (L1498)
 - def ValidRule30ApplicationNotice (L1502)
@@ -671,7 +671,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — 2025 e-Justice amendments — Rules 1, 1A and 1B
 
 **Declarations:** 17  
-**Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); Rule 1A: later Gazette overlay; Rule 1B: later Gazette overlay
+**Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); Rule 1A: later Gazette overlay; Rule 1B: later Gazette overlay; [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
 
 - inductive CourtFilingChannel (L1586)
 - inductive EJusticeActivity (L1592)
@@ -694,7 +694,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 30 — explicit challenge timetable
 
 **Declarations:** 22  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 
 - structure Rule30ChallengeTimeline (L1718)
 - def ValidRule30ChallengeTimeline (L1726)
@@ -722,7 +722,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B exact-hour and court-day deadlines
 
 **Declarations:** 9  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - def eJusticeContactUpdateDeadlineSpecification (L1887)
 - def eJusticeRejectionNoticeDeadlineSpecification (L1897)
@@ -737,7 +737,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 6 seasonal exclusions and application dates
 
 **Declarations:** 21  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 6, source line 792](../Uniform-Rules-of-Court.md#L792)
 
 - def isRule6SeasonalExclusionDate (L1950)
 - def rule6SeasonalExclusionDatesBetween (L1954)
@@ -764,7 +764,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 17, 26, 35, 43 and 58 date deadlines
 
 **Declarations:** 28  
-**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 35, source line 2556](../Uniform-Rules-of-Court.md#L2556); [Rule 43, source line 3856](../Uniform-Rules-of-Court.md#L3856)
+**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 35, source line 2556](../Uniform-Rules-of-Court.md#L2556); [Rule 43, source line 3856](../Uniform-Rules-of-Court.md#L3856); [Rule 58, source line 5648](../Uniform-Rules-of-Court.md#L5648)
 
 - def rule17CombinedSummonsPleadingDeadlineSpecification (L2065)
 - def rule17CombinedSummonsPleadingExpiry (L2069)
@@ -798,7 +798,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 28, 29, 34, 37 and 38 date deadlines
 
 **Declarations:** 54  
-**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006); [Rule 29, source line 2050](../Uniform-Rules-of-Court.md#L2050); [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398); [Rule 37, source line 2907](../Uniform-Rules-of-Court.md#L2907)
+**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006); [Rule 29, source line 2050](../Uniform-Rules-of-Court.md#L2050); [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398); [Rule 37, source line 2907](../Uniform-Rules-of-Court.md#L2907); [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257)
 
 - def rule28ObjectionDeadlineSpecification (L2205)
 - def rule28ObjectionExpiry (L2209)
@@ -858,7 +858,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 47, 48, 49A and 51 date deadlines
 
 **Declarations:** 24  
-**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690); [Rule 48, source line 4723](../Uniform-Rules-of-Court.md#L4723); [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
+**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690); [Rule 48, source line 4723](../Uniform-Rules-of-Court.md#L4723); [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986); [Rule 51, source line 5166](../Uniform-Rules-of-Court.md#L5166)
 
 - def rule47SecurityFurnishingDeadlineSpecification (L2440)
 - def rule47SecurityFurnishingExpiry (L2444)
@@ -888,7 +888,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 46 execution-sale calendar
 
 **Declarations:** 36  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 46, source line 4187](../Uniform-Rules-of-Court.md#L4187)
 
 - def rule46ReservePriceStipulationDeadlineSpecification (L2550)
 - def rule46ReservePriceStipulationExpiry (L2554)
@@ -930,7 +930,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 36, 41A, 45, 46A, 57, 68 and 70 date deadlines
 
 **Declarations:** 120  
-**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725); [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695); [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491); [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447); [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039)
+**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725); [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695); [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491); [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447); [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524)
 
 - def rule36MedicalExaminationLeadTimeSpecification (L2715)
 - def rule36MedicalExaminationEarliestDate (L2719)
@@ -1056,7 +1056,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B — upload, hyperlink, outage and rejection controls
 
 **Declarations:** 11  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure EJusticeDocumentUpload2026 (L3347)
 - def ValidEJusticeDocumentUpload2026 (L3367)
@@ -1073,7 +1073,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 49 — appeal set-down and record controls
 
 **Declarations:** 10  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796)
 
 - structure Rule49SetDown2026 (L3451)
 - def ValidRule49SetDown2026 (L3459)
@@ -1089,7 +1089,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B — registered-user and service-desk duties
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure EJusticeRegisteredUserDuties (L3546)
 - def ValidEJusticeRegisteredUserDuties (L3553)
@@ -1172,7 +1172,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — 2026 amendments — Rule 49(13), Rule 54 and Form 16B
 
 **Declarations:** 21  
-**Rule/source references:** [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
+**Rule/source references:** [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
 
 - structure Rule49AppealSecurityApplication2026 (L4133)
 - def ValidRule49AppealSecurityApplication2026 (L4140)
@@ -1199,7 +1199,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1 — class action definition inserted by GN R.6504
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure ClassActionDefinition2025 (L4355)
 - def ValidClassActionDefinition2025 (L4362)
@@ -1207,7 +1207,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation election notices
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 
 - structure Rule41AMediationElectionNotice2025 (L4375)
 - def ValidRule41AMediationElectionNotice2025 (L4386)
@@ -1215,7 +1215,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 19, source line 1721](../Uniform-Rules-of-Court.md#L1721); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure NoticeToDefend (L15)
 - def ValidNoticeToDefend (L26)
@@ -1227,7 +1227,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 20 — declaration
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 20, source line 1784](../Uniform-Rules-of-Court.md#L1784)
 
 - structure DeclarationRequirement (L58)
 - def ValidDeclaration (L69)
@@ -1236,7 +1236,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 21 — further particulars
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 21, source line 1801](../Uniform-Rules-of-Court.md#L1801)
 
 - structure FurtherParticularsRequest (L86)
 - def ValidFurtherParticularsRequest (L94)
@@ -1245,7 +1245,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 22 — plea
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 22, source line 1831](../Uniform-Rules-of-Court.md#L1831)
 
 - structure PleaContent (L109)
 - def ValidPleaContent (L115)
@@ -1255,7 +1255,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 23 — exceptions and striking out
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 23, source line 1868](../Uniform-Rules-of-Court.md#L1868)
 
 - structure VaguePleadingException (L133)
 - def ValidVaguePleadingException (L140)
@@ -1265,7 +1265,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 24 — claim in reconvention
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 24, source line 1911](../Uniform-Rules-of-Court.md#L1911)
 
 - structure Reconvention (L156)
 - def ValidReconvention (L163)
@@ -1275,7 +1275,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 25 — replication and subsequent pleadings
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 25, source line 1941](../Uniform-Rules-of-Court.md#L1941)
 
 - structure ReplicationTiming (L177)
 - def ValidReplicationTiming (L184)
@@ -1284,7 +1284,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 26 — barring
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970)
 
 - structure PleadingDefault (L198)
 - def IsBarredUnderRule26 (L207)
@@ -1293,7 +1293,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 27 — extension, abridgement and condonation
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 27, source line 1984](../Uniform-Rules-of-Court.md#L1984)
 
 - structure Rule27Relief (L224)
 - def CourtMayGrantRule27Relief (L230)
@@ -1302,7 +1302,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 28 — amendment
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006)
 
 - structure ProposedAmendment (L239)
 - def UnopposedAmendmentMayBeEffected (L248)
@@ -1312,7 +1312,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 29 — close of pleadings and trial set-down
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 29, source line 2050](../Uniform-Rules-of-Court.md#L2050)
 
 - inductive PleadingsClosureGround (L262)
 - structure TrialSetDownNotice (L269)
@@ -1322,7 +1322,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 31 — confession and default judgment
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 31, source line 2135](../Uniform-Rules-of-Court.md#L2135)
 
 - structure NonLiquidatedDefaultJudgment (L288)
 - def MaySeekNonLiquidatedDefaultJudgment (L294)
@@ -1332,7 +1332,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CivilActionSequenceModels.lean — Rule 32 — summary judgment
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 32, source line 2252](../Uniform-Rules-of-Court.md#L2252)
 
 - inductive SummaryJudgmentClaim (L311)
 - structure SummaryJudgmentApplication (L318)
@@ -1341,7 +1341,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 33 — special cases and separation of issues
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 33, source line 2354](../Uniform-Rules-of-Court.md#L2354)
 
 - structure SpecialCaseStatement (L15)
 - def ValidSpecialCase (L23)
@@ -1351,7 +1351,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 34 — offers and tenders
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398)
 
 - structure SettlementOffer (L41)
 - def ValidSettlementOffer (L50)
@@ -1363,7 +1363,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 34A — interim payments
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 34A, source line 2491](../Uniform-Rules-of-Court.md#L2491)
 
 - structure InterimPaymentApplication (L72)
 - def InterimPaymentThreshold (L83)
@@ -1372,7 +1372,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 37B — administrative archiving
 
 **Declarations:** 11  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 37B, source line 3220](../Uniform-Rules-of-Court.md#L3220)
 
 - structure AdministrativeArchiving (L99)
 - def Rule37BArchivingTrigger (L106)
@@ -1389,7 +1389,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 38A — referral to referee
 
 **Declarations:** 19  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 38A, source line 3384](../Uniform-Rules-of-Court.md#L3384)
 
 - structure RefereeReferral (L181)
 - def ValidRefereeReferral (L202)
@@ -1414,7 +1414,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 42 — variation and rescission
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 42, source line 3835](../Uniform-Rules-of-Court.md#L3835)
 
 - inductive Rule42Ground (L338)
 - structure Rule42Application (L344)
@@ -1423,7 +1423,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 43 — interim matrimonial relief
 
 **Declarations:** 8  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 43, source line 3856](../Uniform-Rules-of-Court.md#L3856)
 
 - inductive InterimMatrimonialRelief (L358)
 - structure Rule43Application (L365)
@@ -1437,7 +1437,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 44 — divorce and nullity service
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 44, source line 3915](../Uniform-Rules-of-Court.md#L3915)
 
 - structure MatrimonialProcessService (L431)
 - def ValidMatrimonialProcessService (L436)
@@ -1445,7 +1445,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 36 — medical examination and expert evidence
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725)
 
 - structure MedicalExaminationNotice (L443)
 - def ValidMedicalExaminationNotice (L460)
@@ -1455,7 +1455,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 39 — trial attendance and burden
 
 **Declarations:** 36  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 39, source line 3430](../Uniform-Rules-of-Court.md#L3430)
 
 - structure TrialNonAppearance (L500)
 - def Rule39PlaintiffAbsentRemedy (L514)
@@ -1497,7 +1497,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 41 — withdrawal and settlement
 
 **Declarations:** 28  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 41, source line 3660](../Uniform-Rules-of-Court.md#L3660)
 
 - structure WithdrawalOfProceedings (L749)
 - def ValidWithdrawal (L756)
@@ -1531,7 +1531,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 50 — civil appeals from magistrates' courts
 
 **Declarations:** 3  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 50, source line 5042](../Uniform-Rules-of-Court.md#L5042)
 
 - structure MagistratesCivilAppeal (L1052)
 - def ValidMagistratesCivilAppeal (L1064)
@@ -1540,7 +1540,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 53 — review record and notice
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 53, source line 5255](../Uniform-Rules-of-Court.md#L5255)
 
 - structure ReviewApplication (L1087)
 - def ValidReviewApplication (L1095)
@@ -1548,7 +1548,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 45A — suspension of orders
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 45A, source line 4178](../Uniform-Rules-of-Court.md#L4178)
 
 - structure OrderSuspension (L1105)
 - def ValidOrderSuspension (L1111)
@@ -1556,7 +1556,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 47 — security for costs
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690)
 
 - structure SecurityForCostsDemand (L1118)
 - def MayApplyForSecurityOrder (L1125)
@@ -1564,7 +1564,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rules 59–61 — sworn translators and interpretation
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735)
+**Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735); [Rule 61, source line 5793](../Uniform-Rules-of-Court.md#L5793)
 
 - structure SwornTranslatorAdmission (L1132)
 - def ValidSwornTranslatorAdmission (L1138)
@@ -1576,7 +1576,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 62 — filing and preparation of documents
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 62, source line 5811](../Uniform-Rules-of-Court.md#L5811)
 
 - structure HearingBundlePreparation (L1167)
 - def ValidHearingBundle (L1175)
@@ -1584,7 +1584,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 63 — authentication of foreign documents
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 63, source line 5846](../Uniform-Rules-of-Court.md#L5846)
 
 - inductive ForeignAuthenticationRoute (L1184)
 - def SufficientForeignAuthentication (L1195)
@@ -1592,7 +1592,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 64 — destruction of documents
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 64, source line 5916](../Uniform-Rules-of-Court.md#L5916)
 
 - structure DocumentDestruction (L1208)
 - def RegistrarMayDestroyDocuments (L1214)
@@ -1600,7 +1600,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 65 — commissioners
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 65, source line 5931](../Uniform-Rules-of-Court.md#L5931)
 
 - structure ForeignCommissioner (L1221)
 - def CommissionerEligibleForOtherDivisionEnrolment (L1225)
@@ -1608,7 +1608,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 66 — duration of writs
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 66, source line 5944](../Uniform-Rules-of-Court.md#L5944)
 
 - structure ExecutionWrit (L1231)
 - def WritRemainsExecutable (L1236)
@@ -1616,7 +1616,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 67A — costs
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 67A, source line 5979](../Uniform-Rules-of-Court.md#L5979)
 
 - structure CostsAssessment (L1242)
 - def ValidCostsAssessment (L1248)
@@ -1624,7 +1624,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 40 — assistance to indigent litigants
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 40, source line 3569](../Uniform-Rules-of-Court.md#L3569)
 
 - structure IndigentLitigantApplication (L1256)
 - def ValidIndigentLitigantApplication (L1265)
@@ -1632,7 +1632,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 47A — legal-aid security exemption
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 47A, source line 4710](../Uniform-Rules-of-Court.md#L4710)
 
 - structure LegalAidSecurityPosition (L1275)
 - def ExemptFromOpposingPartySecurity (L1279)
@@ -1640,7 +1640,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 64A — archival transfer of criminal records
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 64A, source line 5922](../Uniform-Rules-of-Court.md#L5922)
 
 - structure CriminalRecordArchivalTransfer (L1284)
 - def RequiredCriminalRecordTransfer (L1289)
@@ -1648,7 +1648,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 71 — repeal and scheduled preservation
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 71, source line 6943](../Uniform-Rules-of-Court.md#L6943)
 
 - structure LegacyRuleDisposition (L1295)
 - def ValidRule71Disposition (L1299)
@@ -1656,7 +1656,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 38 — procuring evidence for trial
 
 **Declarations:** 8  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257)
 
 - structure TrialSubpoena (L1306)
 - def ValidTrialSubpoena (L1311)
@@ -1670,7 +1670,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 37A — judicial case management
 
 **Declarations:** 30  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 37A, source line 3021](../Uniform-Rules-of-Court.md#L3021)
 
 - structure JudicialCaseManagementDesignation (L1363)
 - def SubjectToJudicialCaseManagement (L1368)
@@ -1706,7 +1706,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 49 — civil appeals from the High Court
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 
 - structure HighCourtAppealLeave (L1581)
 - def ValidHighCourtAppealLeave (L1587)
@@ -1733,7 +1733,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 51 — criminal appeals from magistrates' courts
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 51, source line 5166](../Uniform-Rules-of-Court.md#L5166)
 
 - structure MagistratesCriminalAppealNotice (L1707)
 - def ValidMagistratesCriminalAppealNotice (L1712)
@@ -1741,7 +1741,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 52 — criminal appeals to the Supreme Court of Appeal
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 52, source line 5215](../Uniform-Rules-of-Court.md#L5215)
 
 - structure SupremeCourtCriminalAppealRecord (L1719)
 - def ValidSupremeCourtCriminalAppealRecord (L1726)
@@ -1749,7 +1749,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 58 — interpleader
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 58, source line 5648](../Uniform-Rules-of-Court.md#L5648)
 
 - structure InterpleaderNotice (L1736)
 - def ValidInterpleaderNotice (L1746)
@@ -1757,7 +1757,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 10A — constitutional and other validity challenges
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 10A, source line 1192](../Uniform-Rules-of-Court.md#L1192); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure LawValidityChallenge (L1758)
 - def ValidLawChallengeJoinder (L1762)
@@ -1767,7 +1767,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 45 — execution and attachment of movables
 
 **Declarations:** 7  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928)
 
 - structure ExecutionWritIssue (L1778)
 - def ValidExecutionWritIssue (L1783)
@@ -1780,7 +1780,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 49A — criminal appeals to the full court
 
 **Declarations:** 2  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
 
 - structure CriminalFullCourtAppeal (L1827)
 - def ValidCriminalFullCourtAppeal (L1838)
@@ -1788,7 +1788,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 67 — court fees
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 67, source line 5953](../Uniform-Rules-of-Court.md#L5953)
 
 - inductive Rule67FeeItem (L1852)
 - def rule67FeeCents (L1859)
@@ -1798,7 +1798,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
 
 **Declarations:** 4  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
 
 - structure IndictmentProcess (L16)
 - def ValidIndictmentProcess (L24)
@@ -1808,7 +1808,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 55 — Circuit Court criminal process
 
 **Declarations:** 19  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 55, source line 5387](../Uniform-Rules-of-Court.md#L5387)
 
 - structure CircuitCriminalProcess (L51)
 - def ValidCircuitCriminalProcess (L61)
@@ -1833,7 +1833,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 56 — general criminal proceedings
 
 **Declarations:** 5  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 56, source line 5437](../Uniform-Rules-of-Court.md#L5437)
 
 - inductive Rule39CriminallyExtendedSubrule (L166)
 - def criminallyExtendedRule39Subrules (L174)
@@ -1844,7 +1844,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 57 — curatorship and release from curatorship
 
 **Declarations:** 18  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447)
 
 - structure CuratorAdLitemApplication (L191)
 - def ValidCuratorAdLitemApplication (L214)
@@ -1868,7 +1868,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 57A — curators under the Prevention of Organised Crime Act
 
 **Declarations:** 9  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 57A, source line 5586](../Uniform-Rules-of-Court.md#L5586)
 
 - inductive CuratorOrderApplication (L379)
 - structure OrganisedCrimeCuratorApplication (L386)
@@ -1883,7 +1883,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 68 — sheriff tariff and account taxation
 
 **Declarations:** 12  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 
 - inductive SheriffTariffItem (L448)
 - def sheriffTariffCents (L458)
@@ -1901,7 +1901,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 68A — intermediary fees in non-criminal proceedings
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 68A, source line 6361](../Uniform-Rules-of-Court.md#L6361); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 
 - structure IntermediaryCourtFee (L531)
 - def ValidIntermediaryCourtFee (L537)
@@ -1957,7 +1957,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 69 — legal-practitioner appearance tariff
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 69, source line 6436](../Uniform-Rules-of-Court.md#L6436)
 
 - inductive PractitionerFeeScale (L858)
 - def practitionerFeePerQuarterHourCents (L864)
@@ -1969,7 +1969,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 70 — taxation of attorney costs
 
 **Declarations:** 18  
-**Rule/source references:** Cross-cutting framework or catalogue section; source-level linkage must be resolved in the detailed semantic review.
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 
 - def rule70CountableDays (L901)
 - structure TaxationNoticeAndObjection (L904)
@@ -1993,7 +1993,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff entries reproduced in the supplied consolidation
 
 **Declarations:** 41  
-**Rule/source references:** [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 
 - inductive Rule70TariffSection (L1022)
 - inductive Rule70TariffUnit (L1026)
@@ -2040,7 +2040,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
 
 **Declarations:** 3  
-**Rule/source references:** [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 
 - def updateRule70TariffEntry2025 (L1274)
 - def rule70TariffCatalogueEffective2025 (L1305)
@@ -2075,7 +2075,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ScheduleFormCatalogue.lean — 2026 First Schedule addition — Form 16B
 
 **Declarations:** 21  
-**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+**Rule/source references:** [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf); [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
 
 - def form16BRecord (L182)
 - def firstScheduleRecordsEffective2026 (L188)
@@ -2157,7 +2157,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/LocalDivisionDirectiveModels.lean — PD 14 — urgency classification (PDF pp. 10–11)
 
 **Declarations:** 7  
-**Rule/source references:** [Rule 10, source line 1135](../Uniform-Rules-of-Court.md#L1135); [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
 
 - structure NorthWestUrgencyFacts (L21)
 - def NorthWestExParteUrgency (L26)
@@ -2170,7 +2170,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/LocalDivisionDirectiveModels.lean — PD 15 — trial-date allocation (PDF pp. 11–12)
 
 **Declarations:** 4  
-**Rule/source references:** [Rule 11, source line 1209](../Uniform-Rules-of-Court.md#L1209); [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
 
 - structure NorthWestTrialDateRequest (L56)
 - def ValidNorthWestTrialDateRequest (L67)
@@ -2192,7 +2192,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/LocalDivisionDirectiveModels.lean — PD 18 — judicial case management (PDF pp. 13–16)
 
 **Declarations:** 7  
-**Rule/source references:** [Rule 13, source line 1233](../Uniform-Rules-of-Court.md#L1233); [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
 
 - structure NorthWestCaseManagementReferral (L142)
 - def NorthWestAutomaticCaseManagementReferral (L151)
