@@ -15,6 +15,8 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 
 ## Verified later amendments
 
+The complete chronology and its current annotation-derived impact map are indexed in [docs/AMENDMENT_CHRONOLOGY.md](docs/AMENDMENT_CHRONOLOGY.md) and [docs/AMENDMENT_IMPACT_MAP.md](docs/AMENDMENT_IMPACT_MAP.md). The latter currently maps 107 base-source instruments and five later Gazette overlays; ten older instruments remain unmapped pending primary-Gazette review.
+
 | Gazette | Notice | Publication | Effective date | Subject | Ingestion state |
 |---|---|---:|---:|---|---|
 | GG 48571, RG 11581 | GN R.3397 | 12 May 2023 | 19 June 2023 | Amendments to Rules 6, 8, 16–19, 21, 34, 36, 43, 46, 46A, 53, 58, 59, 67–71 and First/Second Schedule forms | Primary Gazette inspected; 23 substituted form bodies transcribed in forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md; visual proofreading and field-level modelling remain open |
