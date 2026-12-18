@@ -53,7 +53,7 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 37 | Pre-trial conference | 2907 | Partial model |
 | 37A | Judicial case management | 3021 | Catalogue only |
 | 37B | Administrative archiving | 3220 | Partial model |
-| 38 | Procuring evidence for trial | 3257 | Catalogue only |
+| 38 | Procuring evidence for trial | 3257 | Partial model |
 | 38A | Referral of particular matters for investigation by referee | 3384 | Partial model |
 | 39 | Trial | 3430 | Partial model |
 | 40 | Legal assistance to indigent persons | 3569 | Partial model |
