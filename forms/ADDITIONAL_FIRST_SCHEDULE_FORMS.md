@@ -438,3 +438,292 @@ Address for service:
 4. Form 9 and Form 10 are the 2021 substituted forms. Form 10 is the prescribed combined summons form; the Gazette's annexure layout is represented textually rather than as a facsimile.
 5. Form 16A is the 2024 substituted version, not the earlier 2018 version.
 6. This document does not transcribe Forms 20A, 21A, 25, 26, 27 or Second Schedule Form D. Their bodies remain separate source tasks.
+
+
+## Form 20A — Notice of attachment in execution
+
+**Primary source:** GN R.1272, GG 41257, 17 November 2017, Gazette pp. 39–40; effective 22 December 2017. Official Gazette scan: https://archive.opengazettes.org.za/archive/ZA/2017/government-gazette-ZA-vol-629-no-41257-regulation-gazette-dated-2017-11-17.pdf
+
+**In the High Court of South Africa**
+
+Case No. ..................
+
+In the matter between
+
+............................................................................... Execution Creditor
+
+and
+
+............................................................................... Judgment Debtor
+
+To: ....................................................................................
+
+Take notice that I have this day laid under judicial attachment the property in the attached inventory in pursuance of a warrant directed to me by the registrar of the above Honourable Court, whereby I am required to cause to be raised of your property in this district the sum of R............................ and R .................... costs recovered against you by judgment of this court in this action together with my charges in respect of the said warrant.
+
+Your attention is drawn to the provisions of rule 46(8)(a)(iii) of the Uniform Rules of the above Honourable Court which reads:
+
+“(iii) Not less than 25 days prior to the date of the sale, any interested party may submit to the sheriff, in writing, further or amended conditions of sale.”
+
+The conditions of sale upon which the attached property is to be sold by public auction will be prepared by the execution creditor.
+
+Dated at........................................ this .............................. day of .........................., 20..........
+
+..........................................................
+Sheriff
+
+## Form 21A — Notice to cancel sale of immovable property in terms of Rule 46(11)(a)
+
+**Primary source:** GN R.1272, GG 41257, 17 November 2017, Gazette pp. 40–42; effective 22 December 2017. Official Gazette scan: https://archive.opengazettes.org.za/archive/ZA/2017/government-gazette-ZA-vol-629-no-41257-regulation-gazette-dated-2017-11-17.pdf
+
+**IN THE HIGH COURT OF SOUTH AFRICA**
+
+(.................................................... Division)
+
+Case No. ....................
+
+In the matter between:
+
+**The Sheriff of** ....................................................................................
+Applicant
+
+and
+
+........................................................................................................
+Purchaser
+
+**In re:**
+
+........................................................................................................ Execution Creditor
+
+and
+
+........................................................................................................ Judgment Debtor
+
+**PLEASE TAKE NOTICE** that the Sheriff of ........................ intends to request a Judge in chambers, on a date to be allocated by the registrar, to cancel the sale of the immovable property described as ........................................, sold by public auction on .................... 20.......... and to authorise the said property being put up for sale again.
+
+**TAKE NOTICE FURTHER** that the report of the said sheriff, upon which the request to the Judge will be made to cancel the sale, is attached hereto.
+
+**DATED** at.................................... this ............................ day of .................... 20............
+
+Sheriff of the High Court
+
+........................................ (Area)
+
+............................................
+(Address)
+
+To: The Registrar of the above Honourable Court
+
+And to:
+
+Purchaser
+
+............................................
+............................................
+(Address)
+
+## Form 25 — Notice in terms of section 309C(6) of the Criminal Procedure Act, 1977
+
+**Source:** Text transcribed from the Juta consolidation of the Uniform Rules updated to 26 June 2009, which records Form 25 as substituted by GN R.518/2009. The Gazette body of GN R.518/2009 was not independently retrieved in this pass. This is a secondary-source transcription, not a primary-Gazette verified form.
+
+**In the High Court of South Africa**
+
+(........................................) Division
+
+CASE NO ...................................................................................................................
+(HIGH COURT)
+
+CASE NO ........................... (LOWER COURT) HELD AT .................................. (LOWER COURT)
+
+**THE STATE vs**
+
+........................................................................................................................................
+
+**CHARGE:**
+
+........................................................................................................................................
+
+**TO THE DIRECTOR OF PUBLIC PROSECUTIONS, OR PERSON DESIGNATED BY HIM OR HER,**
+
+........................................................................................................................................
+
+**AND TO THE APPELLANT,**
+
+................................................................................................................
+
+**TAKE NOTICE THAT** the application by the appellant—
+
+*5* for condonation referred to in the proviso to section 309(2) or referred to in section 309B(1)(b)(ii) of the Criminal Procedure Act 51 of 1977; or
+
+*6* for leave to appeal referred to in section 309B(1)(a) of the Act; or
+
+*7* to adduce further evidence referred to in section 309B(5)(a) of the Act,
+
+has been set down for hearing on ........................... (date) at ........................... (time) or as soon thereafter as the matter may be heard.
+
+**THE matter will be heard at**
+
+.................................................................................................... (place).
+
+**TO THE DIRECTOR OF PUBLIC PROSECUTIONS OR DESIGNATED PERSON**
+
+........................................................................................................................................
+........................................................................................................................................
+(Address)
+
+**AND TO THE APPELLANT,**
+
+................................................................................................................
+........................................................................................................................................
+........................................................................................................................................
+(Address)
+
+**OR TO:**
+
+........................................................................................................................................
+........................................................................................................................................
+........................................................................................................................................
+(Address of appellant's legal representative, if any)
+
+**REGISTRAR OF THE HIGH COURT,**
+
+..............................................................................................
+
+### Acknowledgement of receipt
+
+**ACKNOWLEDGEMENT OF RECEIPT OF NOTICE IN TERMS OF SECTION 309(9) OF THE CRIMINAL PROCEDURE ACT, 1977**
+
+Receipt of the above-mentioned notice is hereby acknowledged.
+
+**FOR DIRECTOR OF PUBLIC PROSECUTIONS OR PERSON DESIGNATED BY HIM OR HER**
+
+........................................................................................................................................
+(Signature)
+
+........................................................................................................................................
+(Name in print)
+
+**FOR APPELLANT**
+
+........................................................................................................................................
+(Signature)
+
+........................................................................................................................................
+(Name in print)
+
+## Form 26 — Notice of intention to tax bill of costs
+
+**Primary source:** GN R.107, GG 43000, 7 February 2020, Gazette pp. 35–36; effective 9 March 2020. Official Gazette: https://www.gov.za/sites/default/files/gcis_document/202002/43000rg11038gon107.pdf
+
+**IN THE HIGH COURT OF SOUTH AFRICA**
+
+(........................................................ DIVISION)
+
+CASE NO ....................................
+
+In the matter between:
+
+........................................................................ Plaintiff/Applicant
+
+and
+
+........................................................................ Defendant/Respondent
+
+**TAKE NOTICE THAT** ........................................ (party) intends submitting the attached bill of costs to the taxing master at ........................................ (place) for taxation.
+
+You may inspect the documents or notes pertaining to any item on the bill of costs at ........................................ (address) between the hours of ........................................ (business hours) for a period of ten (10) days after receipt of this notice.
+
+You may furthermore file a notice of intention to oppose the taxation within [twenty (20)] 10 (ten) days after [receipt of this notice] the expiry of the period permitted for the inspection.
+
+In your notice of intention to oppose you shall list all the items on the bill of costs to which you object, and a brief summary of the reason for your objection.
+
+Should you fail to file your notice of intention to oppose within the time specified, the bill of costs will be submitted to the taxing master for taxation without further notice to you.
+
+If you do give notice of intention to oppose within the specified time, you may at the taxation object to the items specified in your notice of opposition.
+
+DATED at ........................................ on this ............ day of ........................................ 20..........
+
+........................................................
+Attorney for ................................................
+(Address)
+
+To:
+
+........................................................
+Attorney for ................................................
+(Address)
+
+## Form 27 — Notice of agreement or opposition to mediation
+
+**Primary source:** GN R.107, GG 43000, 7 February 2020, Gazette p. 36; effective 9 March 2020. Official Gazette: https://www.gov.za/sites/default/files/gcis_document/202002/43000rg11038gon107.pdf
+
+**IN THE HIGH COURT OF SOUTH AFRICA**
+
+(................................ DIVISION)
+
+Case No. ...................
+
+In the matter between:
+
+........................................................................ Plaintiff/Applicant
+
+and
+
+........................................................................ Defendant/Respondent
+
+Please take notice that the Plaintiff/Applicant/Defendant/Respondent agrees to/opposes the referral of this matter to mediation.
+
+The Plaintiff/Applicant/Defendant/Respondent does so for the following reasons:
+
+....................................................................................................................
+....................................................................................................................
+....................................................................................................................
+....................................................................................................................
+....................................................................................................................
+....................................................................................................................
+....................................................................................................................
+....................................................................................................................
+....................................................................................................................
+
+Dated at ........................................ on this ............ day of ........................................
+
+Plaintiff/Applicant/Attorney
+Defendant/Respondent/Attorney
+Address
+
+To: The Registrar of the Court
+
+## Second Schedule Form D — Certificate of ownership and encumbrances: sale in execution of immovable property
+
+**Source:** SAFLII-hosted reproduction of the original Second Schedule Form D. The form appears in the 1965 Rules and no substitution is recorded in the Schedule amendment history reviewed in this pass. The source is not a Gazette reprint of a later amendment; the form's age and terminology are retained.
+
+**SALE IN EXECUTION** ..............................................................................
+
+versus ..........................................…………………………………………..
+
+Case No ..............................
+
+I, .............................................…………………………. Registrar of Deeds of the Province of ……………………. hereby certify that …………………………………………………. is the registered owner of the farm ……… ……………………………………… situate in the district of …………………. in extent ……………… morgen ......... square roods, by virtue of Deed of Transfer No ……………….. registered on the ............................. day of ………………. 19……. and that there are no encumbrances on the said property save and except the following:
+
+**Bonds**
+
+**Servitudes**
+
+Etc, etc, etc
+
+The property/ies is/are situated in a/an ............................……………………………… area proclaimed under the Group Areas Act.
+
+The search fee payable is ......................................
+
+DATED at ........................................ this ………….. day of ………………. 19………..
+
+……………………………….………………..
+Registrar of Deeds
+
+## Remaining source qualifications
+
+1. Forms 20A and 21A are transcribed from GN R.1272/2017, the Gazette which inserted them.
+2. Form 25 is text-available from a 26 June 2009 Juta consolidation, which identifies GN R.518/2009 as its substitution instrument. Until the GN R.518/2009 Gazette form page is obtained and checked, it remains a secondary-source transcription.
+3. Forms 26 and 27 are transcribed from GN R.107/2020, which expressly substituted Form 26 and inserted Form 27; commencement is 9 March 2020.
+4. Form D is transcribed from the SAFLII-hosted form reproduction. Its current status should be confirmed against an authoritative current source before operational use.
+5. These six transcriptions complete text availability for the 14 active forms outside the GN R.3397/2023 substitution set. They do not certify the legal currency of the three Department-portal forms (2, 2(A), 17) or of Form 25/Form D, and they are not independently proofread facsimiles.
