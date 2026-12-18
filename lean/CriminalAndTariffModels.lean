@@ -536,6 +536,127 @@ def rule70TariffCatalogue : List Rule70TariffEntry :=
   , { code := "F2", section := .F, description := "Reissue", attorneyFeeCents := some 20800, candidateAttorneyFeeCents := none, unit := .fixedItem, sourceTextOmitted := false }
   ]
 
+
+structure Rule70TaxationJurisdiction where
+  servicesActuallyRenderedByAttorney : Prop
+  attorneyActingInProfessionalCapacity : Prop
+  workIsLitigious : Prop
+  anotherOfficerEmpoweredToTax : Prop
+  mandateAcceptedBeforeApplicableSubruleCommencement : Prop
+  priorTaxationProvisionsContinueForMandate : Prop
+
+def ValidRule70TaxationJurisdiction (j : Rule70TaxationJurisdiction) : Prop :=
+  (¬ j.anotherOfficerEmpoweredToTax →
+    (j.servicesActuallyRenderedByAttorney ∧
+      j.attorneyActingInProfessionalCapacity ∧ j.workIsLitigious)) ∧
+  (j.mandateAcceptedBeforeApplicableSubruleCommencement →
+    j.priorTaxationProvisionsContinueForMandate)
+
+structure Rule70TaxationDocumentRequest where
+  taxingMasterRequestsBooksDocumentsPapersOrAccounts : Prop
+  requestedMaterialNecessaryForTaxationDetermination : Prop
+
+def ValidRule70TaxationDocumentRequest
+    (r : Rule70TaxationDocumentRequest) : Prop :=
+  r.taxingMasterRequestsBooksDocumentsPapersOrAccounts →
+    r.requestedMaterialNecessaryForTaxationDetermination
+
+structure Rule70WitnessPreparationFee where
+  witnessPreparationFeeClaimed : Prop
+  courtOrderedPreparationFee : Prop
+  allInterestedPartiesConsented : Prop
+
+def ValidRule70WitnessPreparationFee (f : Rule70WitnessPreparationFee) : Prop :=
+  f.witnessPreparationFeeClaimed →
+    (f.courtOrderedPreparationFee ∨ f.allInterestedPartiesConsented)
+
+structure Rule70BillDraftingCertificate where
+  anotherPersonDraftedBill : Prop
+  certificateAccompaniesBill : Prop
+  billProperlyPerusedAndFoundCorrect : Prop
+  workTimeAndFiguresConsistentWithNecessaryWork : Prop
+
+def ValidRule70BillDraftingCertificate
+    (c : Rule70BillDraftingCertificate) : Prop :=
+  c.anotherPersonDraftedBill →
+    (c.certificateAccompaniesBill ∧
+      c.billProperlyPerusedAndFoundCorrect ∧
+      c.workTimeAndFiguresConsistentWithNecessaryWork)
+
+structure Rule70BillDraftingTaxingDecision where
+  certificateRequirementsNotMet : Prop
+  taxingOfficerRefusesToTaxBill : Prop
+  partyAndPartyBill : Prop
+  disallowedWorkOrAttorneyClientWorkOrExcessiveFees : Prop
+  moreThanTwentyPercentOfItemsOrTotalAmountTaxedOff : Prop
+  remunerationUnderItemsE1AndE2Denied : Prop
+  minimumFeeCentsPerItem : Nat
+
+def ValidRule70BillDraftingTaxingDecision
+    (d : Rule70BillDraftingTaxingDecision) : Prop :=
+  (d.taxingOfficerRefusesToTaxBill →
+    d.certificateRequirementsNotMet) ∧
+  (d.remunerationUnderItemsE1AndE2Denied →
+    (d.partyAndPartyBill ∧
+      d.disallowedWorkOrAttorneyClientWorkOrExcessiveFees ∧
+      d.moreThanTwentyPercentOfItemsOrTotalAmountTaxedOff)) ∧
+  d.minimumFeeCentsPerItem ≥ 32200
+
+structure Rule70WastedCosts where
+  failureToAppearAtTaxation : Prop
+  billWithdrawnByTaxingParty : Prop
+  wastedCostsGranted : Prop
+  attorneyOrderedToPayDeBonisPropriis : Prop
+  appropriateFactsAndCircumstancesConsidered : Prop
+
+def ValidRule70WastedCosts (w : Rule70WastedCosts) : Prop :=
+  (w.wastedCostsGranted →
+    ((w.failureToAppearAtTaxation ∨ w.billWithdrawnByTaxingParty) ∧
+      w.appropriateFactsAndCircumstancesConsidered)) ∧
+  (w.attorneyOrderedToPayDeBonisPropriis →
+    (w.wastedCostsGranted ∧ w.appropriateFactsAndCircumstancesConsidered))
+
+structure Rule70TaxationMisbehaviour where
+  misbehaviourAtTaxation : Prop
+  partyOrAttorneyExpelledAndTaxationCompletedInAbsence : Prop
+  taxationAdjournedAndReferredToJudgeForDirections : Prop
+  taxationAdjournedAndReportSubmittedForContemptConsideration : Prop
+  contemptProceedingsHeldByJudgeInChambersAtDirection : Prop
+
+def ValidRule70TaxationMisbehaviour
+    (m : Rule70TaxationMisbehaviour) : Prop :=
+  (m.partyOrAttorneyExpelledAndTaxationCompletedInAbsence ∨
+    m.taxationAdjournedAndReferredToJudgeForDirections ∨
+    m.taxationAdjournedAndReportSubmittedForContemptConsideration) →
+      m.misbehaviourAtTaxation ∧
+      (m.taxationAdjournedAndReportSubmittedForContemptConsideration →
+        m.contemptProceedingsHeldByJudgeInChambersAtDirection)
+
+inductive Rule70HistoricalTariffRegime
+  | beforeFebruary1989
+  | february1989ToSeptember1991
+  | october1991ToJune1993
+  | fromJuly1993
+  deriving DecidableEq, Repr
+
+def rule70HistoricalIncreasePercent : Rule70HistoricalTariffRegime → Nat
+  | .beforeFebruary1989 => 0
+  | .february1989ToSeptember1991 => 70
+  | .october1991ToJune1993 => 100
+  | .fromJuly1993 => 0
+
+def rule70Uses1993Tariff (regime : Rule70HistoricalTariffRegime) : Prop :=
+  regime = .fromJuly1993
+
+theorem rule70_1993_tariff_replaces_legacy_percentage_regimes :
+    rule70Uses1993Tariff .fromJuly1993 := rfl
+
+theorem rule70_legacy_increase_after_1989_is_seventy_percent :
+    rule70HistoricalIncreasePercent .february1989ToSeptember1991 = 70 := rfl
+
+theorem rule70_legacy_increase_after_1991_is_one_hundred_percent :
+    rule70HistoricalIncreasePercent .october1991ToJune1993 = 100 := rfl
+
 theorem rule70_tariff_catalogue_has_twenty_eight_entries :
     rule70TariffCatalogue.length = 28 := by decide
 
