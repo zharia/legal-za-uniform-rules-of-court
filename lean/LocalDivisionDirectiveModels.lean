@@ -133,7 +133,6 @@ theorem north_west_mediation_requires_signed_joint_minute_within_five_days
 
 theorem north_west_no_mediation_no_joint_minute_trigger
     (m : NorthWestMediationRecord)
-    (h : ValidNorthWestMediationRecord m)
     (notHeld : ¬ m.mediationOccurred) :
     ¬ (m.mediationOccurred ∧ m.jointMinuteFiled) := by
   exact fun impossible => notHeld impossible.1
@@ -230,7 +229,7 @@ theorem north_west_post_commencement_filing_requires_ejustice
     (h : ValidNorthWestFilingRecord f)
     (afterCommencement : f.filingDateOnOrAfter13April2026) :
     f.filedThroughEJustice :=
-  h afterCommencement
+  h.1 afterCommencement
 
 theorem north_west_post_commencement_service_requires_ejustice
     (f : NorthWestFilingRecord)
@@ -244,6 +243,6 @@ theorem north_west_non_ejustice_filing_after_commencement_is_noncompliant
     (h : ValidNorthWestFilingRecord f)
     (afterCommencement : f.filingDateOnOrAfter13April2026)
     (notEJustice : ¬ f.filedThroughEJustice) : False := by
-  exact notEJustice (h afterCommencement)
+  exact notEJustice (h.1 afterCommencement)
 
 end SouthAfricanUniformRules
