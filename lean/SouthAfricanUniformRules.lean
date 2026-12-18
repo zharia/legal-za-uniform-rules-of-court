@@ -595,6 +595,7 @@ structure OrdinaryApplicationNotice where
   addressedToRegistrar : Prop
   addressedToAffectedPerson : Prop
   trueCopiesAndAnnexuresServed : Prop
+  noticeNearFirstScheduleForm2A : Prop
   applicantAddressWithinTwentyFiveKilometres : Prop
   applicantEmailAvailable : Prop
   applicantEmailAddressProvided : Prop
@@ -610,7 +611,7 @@ def ValidOrdinaryApplicationNotice (n : OrdinaryApplicationNotice) : Prop :=
     n.addressedToAffectedPerson) ∧
   (¬ (n.reliefClaimedAgainstPerson ∨ n.noticeToPersonNecessaryOrProper) →
     ¬ n.addressedToAffectedPerson) ∧
-  n.trueCopiesAndAnnexuresServed ∧
+  n.trueCopiesAndAnnexuresServed ∧ n.noticeNearFirstScheduleForm2A ∧
   n.applicantAddressWithinTwentyFiveKilometres ∧
   (n.applicantEmailAvailable → n.applicantEmailAddressProvided) ∧
   (n.applicantPostalOrFaxAvailable → n.applicantPostalOrFaxAddressProvided) ∧
@@ -692,12 +693,14 @@ structure Rule6ApplicantReply where
   answeringAffidavitAndDocumentsServed : Prop
   replyingAffidavitDelivered : Prop
   replyingAffidavitWithinTenCountedDays : Prop
+  furtherAffidavitsDelivered : Prop
   furtherAffidavitsPermittedByCourt : Prop
 
 def ValidRule6ApplicantReply (r : Rule6ApplicantReply) : Prop :=
-  r.replyingAffidavitDelivered →
+  (r.replyingAffidavitDelivered →
     (r.answeringAffidavitAndDocumentsServed ∧
-      r.replyingAffidavitWithinTenCountedDays)
+      r.replyingAffidavitWithinTenCountedDays)) ∧
+  (r.furtherAffidavitsDelivered → r.furtherAffidavitsPermittedByCourt)
 
 structure Rule6NoOppositionSetDown where
   noIntentionToOpposeDeliveredByStatedDate : Prop
