@@ -454,8 +454,7 @@ inductive SheriffTariffItem
   | urgentAdditionalFee
   deriving DecidableEq, Repr
 
-/-- Amounts are in South African cents and reflect only the listed entries
-    visible in the supplied 4 July 2025 consolidation. -/
+/-- Amounts are in South African cents and reflect the rates effective 28 November 2025 under GN R.6753. -/
 def sheriffTariffCents : SheriffTariffItem → Nat
   | .registration => 1700
   | .service => 10500
@@ -510,10 +509,10 @@ def ValidSheriffAttemptedServiceFee (f : SheriffAttemptedServiceFee) : Prop :=
 
 /-- Item 3(a): distance is rounded up to kilometres or part thereof. -/
 def sheriffTravelAllowanceCents (kilometresOrPart : Nat) : Nat :=
-  kilometresOrPart * 750
+  kilometresOrPart * 800
 
 def sheriffTravelAllowanceCentsForMetres (distanceMetres : Nat) : Nat :=
-  ((distanceMetres + 999) / 1000) * 750
+  ((distanceMetres + 999) / 1000) * 800
 
 structure UrgentSheriffInstruction where
   writtenInstructionForItem2Or5 : Prop
@@ -640,7 +639,7 @@ theorem rule68_immovable_sale_commission_has_R40000_cap :
 theorem rule68_movable_sale_commission_has_R14444_cap :
     rule68MovableSaleCommissionCents 100000000 = 1444400 := by decide
 
-theorem rule68_movable_payment_commission_has_R100_minimum :
+theorem rule68_movable_payment_commission_has_R106_minimum :
     rule68MovablePaymentOnPresentationCommissionCents 1000 = 10600 := by decide
 
 theorem rule68_movable_payment_commission_has_R1032_cap :
@@ -1005,11 +1004,11 @@ theorem rule70_excluded_taxation_period_dates_are_not_counted :
   decide
 
 theorem sheriff_travel_distance_rounds_up_to_next_kilometre :
-    sheriffTravelAllowanceCentsForMetres 1001 = 1500 := by
+    sheriffTravelAllowanceCentsForMetres 1001 = 1600 := by
   decide
 
 theorem sheriff_travel_exact_kilometres_are_not_rounded_twice :
-    sheriffTravelAllowanceCentsForMetres 2000 = 1500 := by
+    sheriffTravelAllowanceCentsForMetres 2000 = 1600 := by
   decide
 
 
