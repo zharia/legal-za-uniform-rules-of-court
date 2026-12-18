@@ -39,6 +39,10 @@ The adjustment is not silently applied to every rule. The caller must select it 
 - Month/year periods use `addGregorianMonths`/`addGregorianYears` with an explicit `MonthEndPolicy` (`clampToMonthEnd` or `requireSameDayNumber`); no month-end convention is silently selected.
 - Court-fixed periods deliberately return `none` until a rule-specific court calendar/policy is supplied.
 
+## Trigger and boundary semantics
+
+The deadline specification carries both a trigger-relative flag (`startsAfterTrigger`) and explicit first/last boundary flags. The executable counter now treats either `startsAfterTrigger` or `firstDayExcluded` as requiring exclusion of the trigger date; the calendar-day fast path uses the same rule. This prevents a contradictory legacy boundary flag from accidentally counting the trigger date when the source specification says the period starts after the triggering event. Regression cases cover both direct counting and resolved expiry; see the current progress ledger for the CI run that validates this change.
+
 ## Rule-specific date models added
 
 The current rule models now exercise the date engine for the following explicit periods:
