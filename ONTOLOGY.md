@@ -1,0 +1,408 @@
+# Canonical Ontology — South African Uniform Rules of Court
+
+> **Status:** Source-derived domain ontology  
+> **Primary authority:** `Uniform-Rules-of-Court.md`, converted from the supplied 180-page SAFLII PDF  
+> **Source version:** Rules stated to be updated to 4 July 2025; last reviewed for updates on 30 May 2025  
+> **Jurisdictional scope:** Rules regulating the conduct of proceedings of the Provincial and Local Divisions of the High Court of South Africa, as described by the source.
+
+## 1. Purpose and modelling principles
+
+This document defines the canonical vocabulary and conceptual structure for this repository. It is an ontology of the procedural domain represented by the supplied Uniform Rules of Court, not a general ontology of South African law.
+
+The ontology distinguishes:
+
+1. **Expressly defined concepts** — terms defined in Rule 1. Their meanings are controlled by the source wording and its qualification, “unless the context otherwise indicates”.
+2. **Rule-established concepts** — procedural actors, artefacts, events, states and mechanisms expressly used or regulated by the Rules, but not separately defined in Rule 1.
+3. **Derived relationships** — structural relationships inferred from how the Rules organise and connect those concepts. These are useful for modelling, but must not be misrepresented as verbatim statutory definitions.
+
+The Rules and attached forms are the authority for this ontology. Where a concept is not defined or its relationship is not made clear by the source, the model must preserve that uncertainty rather than silently import a definition from another legal system or general legal knowledge.
+
+## 2. Foundational concepts expressly defined by Rule 1
+
+The following terms are the ontology's root vocabulary. The definitions below preserve the substance and boundaries of Rule 1.
+
+| Canonical term | Source definition / meaning | Ontological kind |
+|---|---|---|
+| Act | The Superior Courts Act, 2013 (Act 10 of 2013). | Legal instrument |
+| action | A proceeding commenced by summons. | Proceeding |
+| advocate | A legal practitioner as defined, admitted and enrolled as such, under the Legal Practice Act, 2014 (Act 28 of 2014). | Legal practitioner |
+| application | A proceeding commenced by notice of motion or other forms of applications provided for by Rule 6. | Proceeding |
+| attorney | A legal practitioner as defined, admitted and enrolled as such, under the Legal Practice Act, 2014 (Act 28 of 2014). | Legal practitioner |
+| combined summons | A summons with particulars of plaintiff's claim annexed thereto in terms of Rule 17(2). | Procedural document |
+| court | In relation to civil matters, the High Court as referred to in section 6 of the Act. | Institution / adjudicative body |
+| court day | A day that is not a public holiday, Saturday or Sunday. Only court days are included when computing any period expressed in days under the Rules or fixed by court order. | Temporal unit / rule |
+| deliver | To serve copies on all parties and file the original with the registrar. | Procedural act |
+| judge | A judge sitting otherwise than in open court. | Judicial actor / capacity |
+| Master | The Master of the High Court as defined in the Administration of Estates Act, 1965 (Act 66 of 1965). | Office-holder / institution |
+| mutatis mutandis | “Subject to the necessary changes”. | Interpretive instruction |
+| party | A reference to a party, plaintiff or other litigant includes that party's attorney, with or without an advocate, as the context may require. | Procedural participant / contextual inclusion |
+| registrar | Includes an assistant registrar. | Court officer |
+| sheriff | A person appointed under section 2 of the Sheriffs' Act, 1986 (Act 90 of 1986); includes an acting sheriff, deputy sheriff, and a person designated to serve process under section 6A of that Act. | Court officer / process server |
+
+**Important modelling constraints**
+
+- `action` and `application` are distinct proceeding types, distinguished by their mode of commencement. They must not be collapsed into a generic “case” without retaining the subtype.
+- `combined summons` is a specific kind of summons, not a synonym for every summons.
+- `deliver` is a compound procedural operation: service of copies on all parties **and** filing of the original with the registrar. A generic file upload or dispatch is not equivalent.
+- `court day` is a defined counting unit, not simply a calendar day.
+- `party` has a context-sensitive inclusion of the party's attorney (with or without an advocate). This does not make the attorney and client the same legal person.
+- `registrar` includes an assistant registrar; `sheriff` includes the additional statutory categories stated in Rule 1.
+- Rule 1's opening qualification applies to all its definitions: context may indicate otherwise.
+
+## 3. Core ontology: entities and classes
+
+The following class hierarchy is a normalised model of the concepts the Rules regulate. Subclasses not expressly defined in Rule 1 are identified as rule-established or derived from the arrangement and operative provisions.
+
+### 3.1 Legal and institutional actors
+
+- **Actor**
+  - **Court**
+    - High Court (the relevant court for civil matters, as defined in Rule 1)
+    - Division of the High Court
+    - Full court (where the Rules refer to full-court proceedings)
+  - **Judicial actor**
+    - Judge
+    - Judge President
+    - Case Management Judge
+    - Referee
+    - Commissioner of the Court
+  - **Court officer**
+    - Registrar
+      - Assistant registrar
+    - Sheriff
+      - Acting sheriff
+      - Deputy sheriff
+      - Person designated to serve process
+  - **Legal practitioner**
+    - Advocate
+    - Attorney
+  - **Procedural participant**
+    - Party
+      - Plaintiff
+      - Defendant
+      - Applicant
+      - Respondent
+      - Third party
+      - Intervening person
+      - Amicus curiae
+      - Appellant
+      - Respondent in appeal
+    - Person under legal disability
+    - Guardian, tutor or curator
+    - Indigent person
+  - **Other participating person**
+    - Master
+    - Witness
+    - Expert witness
+    - Interpreter
+    - Sworn translator
+    - Mediator
+    - Person holding or controlling discoverable material
+
+The labels above describe roles used by the Rules. A single natural or juristic person may occupy more than one role in different proceedings or procedural contexts. The ontology therefore models roles separately from the underlying person or entity.
+
+### 3.2 Proceedings and procedural tracks
+
+- **Proceeding**
+  - **Action** — commenced by summons.
+    - Summons-based pleadings and subsequent action steps.
+  - **Application** — commenced by notice of motion or another Rule 6 application form.
+    - Motion papers, affidavits and application-specific steps.
+    - May include interlocutory, incidental, urgent, ex parte, opposed or unopposed applications, as regulated by the Rules.
+  - **Appeal proceeding**
+    - Civil appeal from the High Court
+    - Civil appeal from a magistrates' court
+    - Criminal appeal routes identified in the Rules
+  - **Review proceeding**
+  - **Criminal proceeding** — only to the extent and in the procedural contexts covered by the Rules.
+  - **Interpleader proceeding**
+  - **Matrimonial proceeding**
+    - Divorce action
+    - Annulment of marriage
+    - Interim matrimonial relief
+
+Do not infer that every proceeding listed here is a subtype of the Rule 1-defined terms “action” or “application”. Those terms retain their express Rule 1 meanings.
+
+### 3.3 Procedural documents and records
+
+- **Document**
+  - **Initiating process**
+    - Summons
+    - Combined summons
+    - Notice of motion
+    - Other Rule 6 application forms
+    - Edictal citation / short form of process
+  - **Pleading**
+    - Particulars of claim / declaration
+    - Plea
+    - Claim in reconvention
+    - Replication
+    - Plea in reconvention
+    - Further particulars
+    - Exception
+    - Amendment
+  - **Notice**
+    - Notice of intention to defend
+    - Notice of set down
+    - Notice to third party
+    - Notice to produce or inspect documents
+    - Notice relating to mediation
+    - Notice of appeal or review, where applicable
+  - **Evidence document**
+    - Affidavit
+    - Discovery affidavit
+    - Expert report / testimony record
+    - Subpoena
+    - Subpoena duces tecum
+  - **Court instrument / order**
+    - Judgment
+    - Order
+    - Writ of execution
+    - Writ of attachment
+    - Writ of ejectment
+    - Writ of commitment
+  - **Administrative and costs record**
+    - Registrar filing record
+    - Sheriff return / proof of service
+    - Bill of costs
+    - Taxation record
+  - **Schedule form**
+    - First Schedule form
+    - Second Schedule form
+
+A document is not itself a proceeding. It may initiate, advance, evidence, record, enforce or conclude a procedural step.
+
+### 3.4 Procedural events and acts
+
+- **Commencement**
+  - Commence action by summons
+  - Commence application by notice of motion or other Rule 6 form
+- **Service**
+  - Service by sheriff
+  - Service by another method permitted by the Rules or law
+  - Edictal citation
+- **Delivery**
+  - Serve copies on all parties
+  - File original with registrar
+- **Filing / lodging**
+  - File document with registrar
+  - Lodge document or record as required
+- **Pleading**
+  - Deliver pleading
+  - Amend pleading
+  - Close pleadings
+- **Case progression**
+  - Set down
+  - Pre-trial conference
+  - Judicial case management
+  - Trial
+  - Hearing
+- **Evidence**
+  - Discover
+  - Inspect
+  - Produce
+  - Subpoena
+  - Examine
+  - Interpret
+  - Translate
+  - Procure evidence
+- **Dispute resolution**
+  - Offer to settle
+  - Settle
+  - Refer to mediation
+  - Mediate
+  - Withdraw
+  - Discontinue
+  - Abandon
+  - Postpone
+- **Adjudication and enforcement**
+  - Give judgment
+  - Grant order
+  - Vary order
+  - Rescind order or judgment
+  - Tax costs
+  - Execute judgment or order
+  - Suspend execution / operation where authorised
+
+These are event or activity classes. The exact preconditions, responsible actor, form, time limit and legal effect are determined by the relevant rule, not by this summary list.
+
+### 3.5 Temporal and procedural control concepts
+
+- **Time unit**
+  - Court day
+  - Day / period
+  - Recess period
+  - Court term / session
+- **Deadline / time limit**
+  - Rule-prescribed period
+  - Court-ordered period
+  - Period affected by extension, removal of bar, condonation or suspension
+- **Procedural state**
+  - Pending
+  - Served
+  - Delivered
+  - Filed
+  - Pleading stage
+  - Closed pleadings
+  - Set down
+  - Stayed / suspended where the Rules provide
+  - Settled
+  - Withdrawn
+  - Discontinued
+  - Abandoned
+  - Judgment granted
+  - Under appeal or review
+  - In execution
+  - Archived
+
+These are useful system states, not a claim that the Rules define one exhaustive state machine. State transitions must be tied to the specific operative rule and its conditions.
+
+## 4. Canonical relationships
+
+The following relations express the central structure of the domain.
+
+| Relation | Domain → Range | Meaning |
+|---|---|---|
+| `commencesBy` | Proceeding → Procedural document | The initiating process by which the proceeding is commenced. |
+| `hasType` | Proceeding → Proceeding type | Classifies a proceeding as action, application, appeal, review, etc. |
+| `involvesParty` | Proceeding → Party role | Associates a participant with a proceeding in a specified role. |
+| `representedBy` | Party → Attorney / advocate | Records legal representation without collapsing representative and represented person. |
+| `presidedOverBy` | Proceeding / hearing → Judge / court | Identifies the adjudicative authority. |
+| `administeredBy` | Procedural act / record → Registrar | Records registrar administration where the Rules require it. |
+| `servedBy` | Process / document → Sheriff / permitted server | Records the person or mechanism effecting service. |
+| `servedOn` | Document → Person / party | Identifies the recipient of service. |
+| `filedWith` | Document → Registrar | Records filing with the registrar. |
+| `deliveredTo` | Document copies → Parties | Records the service component of “deliver”. |
+| `annexes` | Summons → Particulars of claim | Expressly relevant to a combined summons. |
+| `pleads` | Party → Pleading | Associates a pleading with the party delivering it. |
+| `respondsTo` | Pleading / application → Earlier pleading / application | Captures procedural response relationships. |
+| `supportedBy` | Application / motion → Affidavit / evidence | Records evidentiary support where required. |
+| `setsDown` | Notice / registrar action → Hearing / trial | Records allocation for hearing. |
+| `producesEvidence` | Person / process → Evidence / document | Records procurement or production of evidence. |
+| `referredToMediation` | Dispute / issue → Mediation | Records consensual or court-directed consideration and referral as allowed by Rule 41A. |
+| `determinedBy` | Issue / proceeding → Judgment / order | Records adjudication. |
+| `enforcedBy` | Judgment / order → Execution process | Records enforcement through the applicable execution procedure. |
+| `governedBy` | Procedural act / object → Rule | Connects each operation to its controlling rule. |
+| `usesForm` | Procedural act / document → Schedule form | Connects a prescribed or referenced form to its use. |
+| `subjectToDeadline` | Procedural act → Time limit | Associates a procedural step with its applicable time computation. |
+| `computedIn` | Time limit → Court day | Records the Rule 1 computation convention where applicable. |
+
+The relations are a modelling vocabulary. A relation should only be instantiated where the source rule supports it.
+
+## 5. Procedural architecture reflected by the Rules
+
+The Arrangement of Rules supplies the principal subject-matter modules. This grouping is a navigational and ontological classification, not a replacement for the source's rule numbering.
+
+| Domain module | Principal rule coverage | Core concepts |
+|---|---|---|
+| Court administration | Rules 2–3A | Sittings, recess, registrar office hours, admission of advocates |
+| Service and citation | Rules 4–5 | Process, service, delivery, edictal citation |
+| Applications | Rule 6 | Applicant, respondent, notice of motion, affidavit, urgency, ex parte process, interlocutory applications |
+| Authority and provisional relief | Rules 7–9 | Power of attorney, provisional sentence, related process |
+| Parties and joinder | Rules 10–16A | Joinder, consolidation, intervention, third parties, partnerships, change of parties, representation, amicus curiae |
+| Action commencement and pleadings | Rules 17–29 | Summons, pleadings, defence, declaration, further particulars, plea, exceptions, reconvention, replication, bar, condonation, amendment, close of pleadings, set down |
+| Procedural compliance and judgment | Rules 30–34A | Irregular proceedings, non-compliance, default and summary judgment, special cases, settlement offers, interim payments |
+| Discovery and evidence | Rules 35–38A | Discovery, inspection, production, examinations, experts, pre-trial conference, case management, procuring evidence, referee |
+| Trial and disposition | Rules 39–41A | Trial, legal assistance, withdrawal, settlement, discontinuance, postponement, abandonment, mediation |
+| Orders and matrimonial relief | Rules 42–44 | Variation, rescission, interim matrimonial relief, divorce and annulment |
+| Execution and security | Rules 45–47A | Execution against movable and immovable property, residential immovable property, suspension of orders, security for costs |
+| Appeals and review | Rules 48–53 | Taxation review, civil and criminal appeals, reviews |
+| Criminal procedure | Rules 54–56 | Criminal proceedings in the divisions, circuit court and general provisions |
+| Curatorship and interpleader | Rules 57–58 | Curators, persons under disability, interpleader |
+| Language and interpretation | Rules 59–61 | Sworn translators, translation, interpretation of evidence |
+| Court records and process administration | Rules 62–66 | Filing, preparation, inspection, authentication, destruction, commissioners, duration of writs |
+| Fees and costs | Rules 67–70 | Court fees, costs, sheriff tariffs, intermediary fees, advocates' and attorneys' fees, taxation |
+| Repeal | Rule 71 | Repeal of Rules |
+
+## 6. Schedules as controlled procedural artefacts
+
+The Schedules are part of the source's procedural architecture and must be represented as first-class ontology objects.
+
+### First Schedule
+
+The First Schedule contains forms for procedural notices, summonses, discovery, subpoenas, execution, taxation and mediation. The arrangement identifies, among others:
+
+- Edictal citation: short form of process
+- Notices of motion
+- Rule 46A application
+- Applications for rescission under Rule 31(6)
+- Provisional sentence summons
+- Notice to third party
+- Notice to alleged partner
+- Summons and combined summons
+- Discovery affidavit and discovery notices
+- Subpoena and subpoena duces tecum
+- Rule 43 notice
+- Writ of execution and attachment-related forms
+- Conditions of sale in execution
+- Notice relating to taxation of a bill of costs
+- Notice of agreement or opposition to mediation
+
+### Second Schedule
+
+The Second Schedule contains execution and related instruments, including:
+
+- Writ of execution — movable property, provisional sentence
+- Writ of attachment — provisional sentence, immovable property declared executable
+- De restituendo bond
+- Certificate of ownership and encumbrances
+- Writ of ejectment
+- Writ of commitment for contempt of court
+- Writ of attachment ad fundandam jurisdictionem
+- Authentication of signature
+- Certificate of service of foreign process
+
+A form is identified by its Schedule and form identifier. The same form number or letter must not be treated as globally unique without its Schedule context.
+
+## 7. Source traceability and provenance
+
+Every ontology term or assertion should be traceable to the source:
+
+- **Rule 1** is the authoritative source for the expressly defined vocabulary.
+- The **Arrangement of Rules** supplies the source's declared procedural subject structure.
+- The **operative text of each Rule** supplies actor roles, conditions, procedural acts, time limits, document requirements and legal effects.
+- The **First and Second Schedules** supply form and instrument identities.
+- Amendment annotations and the source's stated update date establish the version context.
+
+Recommended identifiers:
+
+- Rule: `urn:za:high-court:uniform-rules:rule:{rule-number}`
+- Subrule: `urn:za:high-court:uniform-rules:rule:{rule-number}:{subrule}`
+- First Schedule form: `urn:za:high-court:uniform-rules:first-schedule:form:{form-id}`
+- Second Schedule form: `urn:za:high-court:uniform-rules:second-schedule:form:{form-id}`
+- Rule 1 term: `urn:za:high-court:uniform-rules:term:{canonical-slug}`
+
+Identifiers are repository-level stable identifiers, not identifiers assigned by the source legislation.
+
+## 8. Modelling invariants
+
+Implementations, indexes and derived datasets must preserve these invariants:
+
+1. **Source primacy:** no external legal definition may overwrite a Rule 1 definition.
+2. **Context qualification:** Rule 1 definitions retain the qualification “unless the context otherwise indicates”.
+3. **Action/application distinction:** commencement by summons and commencement by Rule 6 application process remain distinct.
+4. **Compound delivery:** “deliver” requires both service of copies on all parties and filing of the original with the registrar.
+5. **Court-day arithmetic:** time calculations governed by the Rules must exclude Saturdays, Sundays and public holidays as Rule 1 directs.
+6. **Role separation:** party, attorney, advocate, judge, registrar, sheriff and Master are distinct concepts even where one person may occupy multiple roles.
+7. **Document/proceeding separation:** initiating process and other documents are not themselves the proceedings they commence or advance.
+8. **Rule traceability:** every procedural requirement, transition or relation must cite its governing rule or Schedule form.
+9. **Version awareness:** source-derived statements must retain the source version and amendment context from which they were extracted.
+10. **No invented completion:** ellipses, omitted provisions, blank rule entries and incomplete forms in the source conversion must remain marked as omissions; they must not be reconstructed by inference.
+
+## 9. Explicit exclusions and unresolved boundaries
+
+This ontology does not, by itself:
+
+- define substantive causes of action, defences, rights or remedies beyond what the Rules state;
+- provide a complete ontology of the Superior Courts Act, Legal Practice Act, Sheriffs' Act, Administration of Estates Act or other referenced legislation;
+- resolve conflicts between the Rules and legislation or case law;
+- infer procedural consequences not stated in the operative provisions;
+- treat the Rules' arrangement headings as exhaustive definitions;
+- fill the source's ellipses or missing/blank entries;
+- assert that the source is the latest law after its stated update date.
+
+Where these matters are required, they must be added as separately sourced extensions with explicit provenance and must not be conflated with the canonical ontology extracted from this repository's supplied source.
+
+## 10. Primary source
+
+- [Uniform Rules of Court](Uniform-Rules-of-Court.md) — supplied SAFLII consolidation, 180 pages, stated as updated to 4 July 2025.
