@@ -76,7 +76,8 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rules 31–32: added selected models for non-liquidated default judgment/rescission and the enumerated summary-judgment claim classes.
 - [x] Rules 33–34A: added partial models for agreed special cases/separate issues, settlement offers and tenders, acceptance/default enforcement, without-prejudice protection, and interim-payment thresholds/discretion.
 - [x] Rules 37B and 38A: added selected administrative-archiving triggers/extensions and referee-referral consent/particulars.
-- [x] Rule 42: rescission/variation grounds, notice to affected parties and notice condition before court order.
+- [x] Rule 41: withdrawal before/after set-down gates, abandonment of favourable judgments in whole or part, withdrawal/abandonment costs, immediate registrar notification of settlement/postponement/withdrawal, and written-settlement judgment application.
+- [x] Rule 42: rescission/variation grounds, mero motu or affected-party initiation, notice to affected parties, and limited correction of ambiguity/patent error/omission.
 - [x] Rule 43: four interim matrimonial relief categories, Form 17 sworn application, signature/address/email, sheriff/attorney service, ten-day sworn reply and 15-km address, automatic bar, summary hearing and notice, judicial evidence/order and variation for material change or inadequate contribution.
 - [x] Rule 44: personal service of divorce/nullity process unless court authorises an alternative, and continuation before another court after postponement of an undefended matter.
 - [x] Rule 36: added partial medical-examination notice and expert-evidence notice models.
@@ -108,7 +109,7 @@ The executable model is split across seven Lean modules: foundational rules, pro
 - [x] Rules 30/30A: irregular-step challenge windows and ten-day non-compliance notice.
 - [x] Rule 35: discovery demand and twenty-day discovery-on-oath period.
 - [x] Rule 37: selected discovery, pre-trial conference and minutes timing requirements.
-- [x] Rule 41A: mediation notice, without-prejudice/non-filing properties and leave after trial/opposed hearing has commenced.
+- [x] Rule 41A: mediation notice, urgent dispensation, pre-judgment referral and leave after commencement, signed minute/agreement, suspension/uplift and 30-day deemed completion, extension notice, partial-party/issue mediation, confidentiality, completion minute, without-prejudice offer protection and equal fee allocation. Subrules 9(a) and 9(b) are expressly omitted from the 4 July 2025 text.
 - [x] Rules 46/46A: ordinary immovable execution gate and residential-property court-consideration predicates.
 - [x] Rule 48: taxation-review time sequence represented as a typed timetable.
 - [x] Added a complete identifier catalogue for the 71 base rules and lettered rules, with conservative coverage statuses.
