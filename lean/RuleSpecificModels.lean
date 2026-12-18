@@ -1744,11 +1744,10 @@ theorem rule30_challenge_requires_three_numeric_time_limits
 
 
 /-! Rule 30(2) date-level deadline model.
-The three periods are represented as calendar-day counts, with the Rule 1
-next-court-day adjustment selected explicitly for the expiry of each period.
+The three periods are represented as court-day counts under Rule 1. The next-court-day adjustment remains an explicit resolver policy; it does not convert a court-day count into calendar days.
 -/
 
-def rule30CalendarDeadlineSpecification (amount : Nat)
+def rule30CourtDayDeadlineSpecification (amount : Nat)
     (triggerDescription : String) : DeadlineSpecification :=
   { authority := { number := 30, subrule := some 2 }
     requirement := { amount := amount, unit := .courtDays, startsAfterTrigger := true }
@@ -1760,15 +1759,15 @@ def rule30CalendarDeadlineSpecification (amount : Nat)
     courtMayVary := false }
 
 def rule30NoticeDeadlineSpecification : DeadlineSpecification :=
-  rule30CalendarDeadlineSpecification 10
+  rule30CourtDayDeadlineSpecification 10
     "date applicant became aware of the irregularity"
 
 def rule30CurePeriodSpecification : DeadlineSpecification :=
-  rule30CalendarDeadlineSpecification 10
+  rule30CourtDayDeadlineSpecification 10
     "date written notice of irregularity was delivered"
 
 def rule30ApplicationWindowSpecification : DeadlineSpecification :=
-  rule30CalendarDeadlineSpecification 15
+  rule30CourtDayDeadlineSpecification 15
     "expiry of the ten-day cure period"
 
 def rule30NoticeExpiry (knowledgeDate : GregorianDate) : Option GregorianDate :=
@@ -1823,13 +1822,13 @@ def ValidRule30ChallengeDates (t : Rule30ChallengeDates) : Bool :=
 
 theorem rule30_notice_expiry_uses_ten_court_days :
     rule30NoticeExpiry { year := 2026, month := 3, day := 20 } =
-      some { year := 2026, month := 4, day := 14 } := by native_decide
+      some { year := 2026, month := 4, day := 7 } := by native_decide
 
 theorem rule30_cure_expiry_counts_ten_court_days :
     rule30CureExpiry { year := 2026, month := 3, day := 30 } =
       some { year := 2026, month := 4, day := 21 } := by native_decide
 
-theorem rule30_application_expiry_counts_fifteen_days_after_cure :
+theorem rule30_application_expiry_counts_fifteen_court_days_after_cure :
     rule30ApplicationExpiry { year := 2026, month := 3, day := 30 } =
       some { year := 2026, month := 5, day := 14 } := by native_decide
 
@@ -1848,7 +1847,7 @@ theorem rule30_date_timeline_rejects_late_notice :
         writtenNoticeDelivered := true
         applicationDelivered := true
         knowledgeDate := { year := 2026, month := 3, day := 20 }
-        noticeDate := { year := 2026, month := 3, day := 31 }
+        noticeDate := { year := 2026, month := 4, day := 8 }
         applicationDate := { year := 2026, month := 5, day := 14 } } = false := by native_decide
 
 theorem rule30_date_timeline_rejects_application_after_window :
@@ -1862,7 +1861,7 @@ theorem rule30_date_timeline_rejects_application_after_window :
 
 theorem rule30_date_timeline_applies_rule1_extension_to_christmas_deadline :
     rule30NoticeExpiry { year := 2026, month := 12, day := 15 } =
-      some { year := 2026, month := 12, day := 31 } := by native_decide
+      some { year := 2026, month := 12, day := 30 } := by native_decide
 
 
 
@@ -1923,7 +1922,7 @@ def ValidRule49LeaveApplicationDates (a : Rule49LeaveApplicationDates) : Bool :=
 
 theorem rule49_leave_date_deadline_from_order_is_fifteen_court_days :
     rule49LeaveExpiryFromOrder { year := 2026, month := 4, day := 2 } =
-      some { year := 2026, month := 5, day := 5 } := by native_decide
+      some { year := 2026, month := 4, day := 28 } := by native_decide
 
 theorem rule49_leave_date_deadline_from_later_reasons_observes_holiday_extension :
     rule49LeaveExpiryFromReasons { year := 2026, month := 4, day := 10 } =
@@ -1932,7 +1931,7 @@ theorem rule49_leave_date_deadline_from_later_reasons_observes_holiday_extension
 theorem rule49_leave_application_valid_on_order_deadline :
     ValidRule49LeaveApplicationDates
       { orderDate := { year := 2026, month := 4, day := 2 }
-        applicationDate := { year := 2026, month := 5, day := 5 }
+        applicationDate := { year := 2026, month := 4, day := 28 }
         reasonsDeliveredDate := none
         goodCauseExtensionGranted := false
         extensionDeadline := none } = true := by native_decide
@@ -2625,7 +2624,7 @@ def ValidRule53RecordDispatchDates (r : Rule53RecordDispatchDates) : Bool :=
     | none => false
     | some deadline => gregorianDateOnOrBefore r.recordDispatched deadline
 
-theorem rule53_record_dispatch_deadline_applies_rule1_easter_extension :
+theorem rule53_record_dispatch_counts_fifteen_court_days_across_easter :
     rule53RecordDispatchExpiry { year := 2026, month := 3, day := 20 } =
       some { year := 2026, month := 4, day := 14 } := by native_decide
 
