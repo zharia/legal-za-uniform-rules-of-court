@@ -49,3 +49,10 @@
 ### Content boundary
 
 The roadmap is a navigational model, not a mandatory sequence or complete flowchart. Interlocutory steps and post-judgment options are conditional. Rule links identify useful starting points only; actual applicability depends on the proceeding, current Rule text, legislation, court orders and division-specific practice directives.
+
+## CI remediation — 18 December 2026
+
+- [x] Diagnosed Pages deployment run [#22](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50343705830) from its job log and artifact inventory. The upload succeeded; deployment failed because two artifacts named `github-pages` were attached to the same run (artifact IDs 17248220643 and 17248490278). The earlier note attributing this to zero artifacts was inaccurate and is superseded by this diagnosis.
+- [x] Updated `.github/workflows/deploy-pages.yml` to use a run- and attempt-scoped artifact name consistently for upload and deployment. This prevents stale artifacts from a prior attempt from colliding with the current deployment.
+- [x] Audited the Lean CI failures. Run [#315](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50342850550) failed on Lean elaboration heartbeat/recursion limits in `RuleSpecificModels.lean`; subsequent Lean changes were validated by runs [#317](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50343836163) and [#318](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50343876347), both successful. No current Lean failure is indicated by the latest completed runs.
+- [ ] Confirm the next Pages deployment completes with the unique artifact name and inspect the resulting deployment status.
