@@ -899,6 +899,7 @@ structure MediationTimeLimitSuspension where
   mediationCommenced : Prop
   timeLimitsSuspendedForAllPartiesToDispute : Prop
   mediationConcluded : Prop
+  mediationCompletedBeforeThirtyDays : Prop
   noticeOfCompletionDeliveredToRegistrarAndAllParties : Prop
   noCompletionNoticeDelivered : Prop
   courtOrJudgeExtendsSuspension : Prop
@@ -912,6 +913,8 @@ def ValidMediationTimeLimitSuspension
   (s.mediationConcluded →
     (s.noticeOfCompletionDeliveredToRegistrarAndAllParties ∨
       s.noCompletionNoticeDelivered)) ∧
+  (s.mediationCompletedBeforeThirtyDays →
+    s.noticeOfCompletionDeliveredToRegistrarAndAllParties) ∧
   (s.courtOrJudgeExtendsSuspension →
     s.extensionNoticeGivenToAllPartiesWithinFiveDays) ∧
   (s.mediationConcluded ∧ s.noticeOfCompletionDeliveredToRegistrarAndAllParties ∧
