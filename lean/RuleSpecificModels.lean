@@ -1808,6 +1808,101 @@ theorem rule30_date_timeline_applies_rule1_extension_to_christmas_deadline :
 
 
 
+
+def ruleCalendarDayDeadlineSpecification (ruleNumber subrule amount : Nat)
+    (triggerDescription : String) : DeadlineSpecification :=
+  { authority := { number := ruleNumber, subrule := some subrule }
+    requirement := { amount := amount, unit := .calendarDays, startsAfterTrigger := true }
+    triggerDescription := triggerDescription
+    excludedDays := []
+    excludesPublicHolidays := false
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def rule49LeaveApplicationDeadlineSpecification : DeadlineSpecification :=
+  ruleCalendarDayDeadlineSpecification 49 3 15
+    "date of order granting leave to appeal"
+
+def rule49LeaveExpiryFromOrder (orderDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule49LeaveApplicationDeadlineSpecification
+    orderDate 25 .nextCourtDay 15
+
+def rule49LeaveExpiryFromReasons (reasonsDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule49LeaveApplicationDeadlineSpecification
+    reasonsDate 25 .nextCourtDay 15
+
+structure Rule49LeaveApplicationDates where
+  orderDate : GregorianDate
+  applicationDate : GregorianDate
+  reasonsDeliveredDate : Option GregorianDate
+  goodCauseExtensionGranted : Bool
+  extensionDeadline : Option GregorianDate
+  deriving DecidableEq, Repr
+
+def ValidRule49LeaveApplicationDates (a : Rule49LeaveApplicationDates) : Bool :=
+  if !gregorianDateOnOrBefore a.orderDate a.applicationDate then false
+  else if a.goodCauseExtensionGranted then
+    match a.extensionDeadline with
+    | none => false
+    | some deadline => gregorianDateOnOrBefore a.applicationDate deadline
+  else
+    match rule49LeaveExpiryFromOrder a.orderDate with
+    | none => false
+    | some orderDeadline =>
+        if gregorianDateOnOrBefore a.applicationDate orderDeadline then true
+        else
+          match a.reasonsDeliveredDate with
+          | none => false
+          | some reasonsDate =>
+              gregorianDateStrictlyAfter reasonsDate a.orderDate &&
+                gregorianDateOnOrBefore reasonsDate a.applicationDate &&
+                match rule49LeaveExpiryFromReasons reasonsDate with
+                | none => false
+                | some reasonsDeadline =>
+                    gregorianDateOnOrBefore a.applicationDate reasonsDeadline
+
+theorem rule49_leave_date_deadline_from_order_is_fifteen_days :
+    rule49LeaveExpiryFromOrder { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 17 } := by decide
+
+theorem rule49_leave_date_deadline_from_later_reasons_observes_holiday_extension :
+    rule49LeaveExpiryFromReasons { year := 2026, month := 4, day := 10 } =
+      some { year := 2026, month := 4, day := 28 } := by decide
+
+theorem rule49_leave_application_valid_on_order_deadline :
+    ValidRule49LeaveApplicationDates
+      { orderDate := { year := 2026, month := 4, day := 2 }
+        applicationDate := { year := 2026, month := 4, day := 17 }
+        reasonsDeliveredDate := none
+        goodCauseExtensionGranted := false
+        extensionDeadline := none } = true := by decide
+
+theorem rule49_leave_application_valid_on_later_reasons_deadline :
+    ValidRule49LeaveApplicationDates
+      { orderDate := { year := 2026, month := 4, day := 2 }
+        applicationDate := { year := 2026, month := 4, day := 28 }
+        reasonsDeliveredDate := some { year := 2026, month := 4, day := 10 }
+        goodCauseExtensionGranted := false
+        extensionDeadline := none } = true := by decide
+
+theorem rule49_leave_application_rejects_late_application_after_reasons :
+    ValidRule49LeaveApplicationDates
+      { orderDate := { year := 2026, month := 4, day := 2 }
+        applicationDate := { year := 2026, month := 4, day := 29 }
+        reasonsDeliveredDate := some { year := 2026, month := 4, day := 10 }
+        goodCauseExtensionGranted := false
+        extensionDeadline := none } = false := by decide
+
+theorem rule49_leave_application_requires_granted_extension_deadline :
+    ValidRule49LeaveApplicationDates
+      { orderDate := { year := 2026, month := 4, day := 2 }
+        applicationDate := { year := 2026, month := 5, day := 10 }
+        reasonsDeliveredDate := none
+        goodCauseExtensionGranted := true
+        extensionDeadline := some { year := 2026, month := 5, day := 10 } } = true := by decide
+
+
 /-! ## Rule 1B — upload, hyperlink, outage and rejection controls
 Source: GN R.6975, GG 53897, Rule 1B(4), (5), (12)–(14), effective
 30 January 2026. The propositions preserve the stated fallback and timing
@@ -2234,6 +2329,118 @@ theorem rule50_setdown_application_deems_appeal_duly_prosecuted
   (h hNoted).2.2.2 hApplied
 
 
+
+def rule50AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
+  ruleCalendarDayDeadlineSpecification 50 1 40
+    "date appeal is noted"
+
+def rule50RespondentSetDownDeadlineSpecification : DeadlineSpecification :=
+  ruleCalendarDayDeadlineSpecification 50 1 60
+    "date appeal is noted"
+
+def rule50AppellantSetDownExpiry (notingDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule50AppellantSetDownDeadlineSpecification
+    notingDate 55 .nextCourtDay 15
+
+def rule50RespondentSetDownExpiry (notingDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule50RespondentSetDownDeadlineSpecification
+    notingDate 75 .nextCourtDay 15
+
+structure Rule50SetDownDateTimeline where
+  notingDate : GregorianDate
+  appellantApplicationDate : Option GregorianDate
+  respondentApplicationDate : Option GregorianDate
+  appellantFailedToApply : Bool
+  applicationMadeInWriting : Bool
+  noticeToAllOtherPartiesGiven : Bool
+  noticeGivenSimultaneouslyWithApplication : Bool
+  deriving DecidableEq, Repr
+
+def ValidRule50SetDownDateTimeline (s : Rule50SetDownDateTimeline) : Bool :=
+  s.applicationMadeInWriting &&
+    s.noticeToAllOtherPartiesGiven &&
+    s.noticeGivenSimultaneouslyWithApplication &&
+    match rule50AppellantSetDownExpiry s.notingDate,
+        rule50RespondentSetDownExpiry s.notingDate with
+    | some appellantDeadline, some respondentDeadline =>
+        match s.appellantApplicationDate, s.respondentApplicationDate with
+        | some appellantDate, none =>
+            !s.appellantFailedToApply &&
+              gregorianDateOnOrBefore s.notingDate appellantDate &&
+              gregorianDateOnOrBefore appellantDate appellantDeadline
+        | none, some respondentDate =>
+            s.appellantFailedToApply &&
+              gregorianDateStrictlyAfter respondentDate appellantDeadline &&
+              gregorianDateOnOrBefore respondentDate respondentDeadline
+        | _, _ => false
+    | _, _ => false
+
+theorem rule50_appellant_setdown_deadline_is_forty_calendar_days :
+    rule50AppellantSetDownExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 29 } := by decide
+
+theorem rule50_respondent_setdown_deadline_is_sixty_calendar_days :
+    rule50RespondentSetDownExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 5, day := 19 } := by decide
+
+theorem rule50_appellant_may_apply_on_day_forty :
+    ValidRule50SetDownDateTimeline
+      { notingDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := some { year := 2026, month := 4, day := 29 }
+        respondentApplicationDate := none
+        appellantFailedToApply := false
+        applicationMadeInWriting := true
+        noticeToAllOtherPartiesGiven := true
+        noticeGivenSimultaneouslyWithApplication := true } = true := by decide
+
+theorem rule50_appellant_cannot_apply_after_day_forty :
+    ValidRule50SetDownDateTimeline
+      { notingDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := some { year := 2026, month := 4, day := 30 }
+        respondentApplicationDate := none
+        appellantFailedToApply := false
+        applicationMadeInWriting := true
+        noticeToAllOtherPartiesGiven := true
+        noticeGivenSimultaneouslyWithApplication := true } = false := by decide
+
+theorem rule50_respondent_may_apply_on_day_forty_one :
+    ValidRule50SetDownDateTimeline
+      { notingDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := none
+        respondentApplicationDate := some { year := 2026, month := 4, day := 30 }
+        appellantFailedToApply := true
+        applicationMadeInWriting := true
+        noticeToAllOtherPartiesGiven := true
+        noticeGivenSimultaneouslyWithApplication := true } = true := by decide
+
+theorem rule50_respondent_may_apply_on_day_sixty :
+    ValidRule50SetDownDateTimeline
+      { notingDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := none
+        respondentApplicationDate := some { year := 2026, month := 5, day := 19 }
+        appellantFailedToApply := true
+        applicationMadeInWriting := true
+        noticeToAllOtherPartiesGiven := true
+        noticeGivenSimultaneouslyWithApplication := true } = true := by decide
+
+theorem rule50_respondent_cannot_apply_after_day_sixty :
+    ValidRule50SetDownDateTimeline
+      { notingDate := { year := 2026, month := 3, day := 20 }
+        appellantApplicationDate := none
+        respondentApplicationDate := some { year := 2026, month := 5, day := 20 }
+        appellantFailedToApply := true
+        applicationMadeInWriting := true
+        noticeToAllOtherPartiesGiven := true
+        noticeGivenSimultaneouslyWithApplication := true } = false := by decide
+
+theorem rule50_rule1_extension_adjusts_appellant_deadline :
+    rule50AppellantSetDownExpiry { year := 2026, month := 12, day := 15 } =
+      some { year := 2027, month := 1, day := 25 } := by decide
+
+theorem rule50_rule1_extension_adjusts_respondent_deadline :
+    rule50RespondentSetDownExpiry { year := 2026, month := 12, day := 15 } =
+      some { year := 2027, month := 2, day := 15 } := by decide
+
 inductive Rule51ServiceChannel2026
   | eJustice
   | email
@@ -2334,6 +2541,48 @@ def ValidRule53ReviewRecordAccess2026
         (r.transcriptionCostsIncurred →
           (r.applicantBearsTranscriptionCosts ∧
             r.transcriptionCostsAreCostsInTheCause))))
+
+
+def rule53RecordDispatchDeadlineSpecification : DeadlineSpecification :=
+  ruleCalendarDayDeadlineSpecification 53 1 15
+    "date notice of motion is received"
+
+def rule53RecordDispatchExpiry (noticeReceived : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule53RecordDispatchDeadlineSpecification
+    noticeReceived 25 .nextCourtDay 15
+
+structure Rule53RecordDispatchDates where
+  noticeOfMotionReceived : GregorianDate
+  recordDispatched : GregorianDate
+  recordAndReasonsSentToRegistrar : Bool
+  applicantNotifiedOfDispatch : Bool
+  deriving DecidableEq, Repr
+
+def ValidRule53RecordDispatchDates (r : Rule53RecordDispatchDates) : Bool :=
+  r.recordAndReasonsSentToRegistrar &&
+    r.applicantNotifiedOfDispatch &&
+    gregorianDateOnOrBefore r.noticeOfMotionReceived r.recordDispatched &&
+    match rule53RecordDispatchExpiry r.noticeOfMotionReceived with
+    | none => false
+    | some deadline => gregorianDateOnOrBefore r.recordDispatched deadline
+
+theorem rule53_record_dispatch_deadline_applies_rule1_easter_extension :
+    rule53RecordDispatchExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by decide
+
+theorem rule53_record_dispatch_valid_on_extended_deadline :
+    ValidRule53RecordDispatchDates
+      { noticeOfMotionReceived := { year := 2026, month := 3, day := 20 }
+        recordDispatched := { year := 2026, month := 4, day := 7 }
+        recordAndReasonsSentToRegistrar := true
+        applicantNotifiedOfDispatch := true } = true := by decide
+
+theorem rule53_record_dispatch_rejects_day_after_extended_deadline :
+    ValidRule53RecordDispatchDates
+      { noticeOfMotionReceived := { year := 2026, month := 3, day := 20 }
+        recordDispatched := { year := 2026, month := 4, day := 8 }
+        recordAndReasonsSentToRegistrar := true
+        applicantNotifiedOfDispatch := true } = false := by decide
 
 structure Rule62CourtFileAndBundle2026 where
   moreThanOneJudgeHearsMatter : Prop
