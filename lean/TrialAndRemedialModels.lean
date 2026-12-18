@@ -1621,6 +1621,54 @@ def ValidHighCourtAppealSetDown (a : HighCourtAppealSetDown) : Prop :=
       a.respondentAppliedAfterAppellantDefault) ∧
     a.recordFiledAndServed ∧ a.daysWrittenNoticeOfHearing ≥ 20)
 
+/-! ## Rule 49(13) — appeal security, GN R.7532/2026
+
+The 3 July 2026 amendment replaces automatic appellant security with an
+application-based power. A party desiring security must establish good cause
+and apply to either the court granting leave or the court of appeal. If the
+court orders security, the registrar fixes its amount.
+-/
+
+inductive Rule49SecurityForum
+  | courtGrantingLeave
+  | courtOfAppeal
+  deriving DecidableEq, Repr
+
+structure Rule49AppealSecurity where
+  securityDesiredByParty : Prop
+  goodCauseShown : Prop
+  applicationMade : Prop
+  forum : Rule49SecurityForum
+  courtOrdersSecurity : Prop
+  registrarFixesAmount : Prop
+
+def ValidRule49AppealSecurity (s : Rule49AppealSecurity) : Prop :=
+  (s.applicationMade →
+    (s.securityDesiredByParty ∧ s.goodCauseShown)) ∧
+  (s.courtOrdersSecurity → s.applicationMade) ∧
+  (s.courtOrdersSecurity → s.registrarFixesAmount)
+
+theorem rule49_security_is_not_automatic
+    (s : Rule49AppealSecurity) :
+    ValidRule49AppealSecurity s →
+      (s.courtOrdersSecurity → s.applicationMade) := by
+  intro h
+  exact h.2.1
+
+theorem rule49_security_requires_good_cause
+    (s : Rule49AppealSecurity) :
+    ValidRule49AppealSecurity s →
+      (s.applicationMade → s.goodCauseShown) := by
+  intro h
+  exact h.1.2
+
+theorem rule49_registrar_fixes_ordered_security_amount
+    (s : Rule49AppealSecurity) :
+    ValidRule49AppealSecurity s →
+      (s.courtOrdersSecurity → s.registrarFixesAmount) := by
+  intro h
+  exact h.2.2
+
 /-! ## Rule 51 — criminal appeals from magistrates' courts -/
 
 structure MagistratesCriminalAppealNotice where
