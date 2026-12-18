@@ -1,5 +1,37 @@
 # Lean formalisation progress
 
+## Current consolidated status — 18 December 2026
+
+This section supersedes earlier milestone snapshots below where their point-in-time statements differ. Historical entries are retained as an audit trail.
+
+### Closed in this continuation
+
+- [x] Added current Gazette-derived transcriptions for First Schedule Forms 2 and 2(A) from GN R.3/2016 and Form 17 from GN R.1318/2018. The linked Department portal PDFs are classified as legacy copies, not current templates.
+- [x] Verified Second Schedule Form D against the Department-hosted original Rules PDF; the latest 3 July 2026 consolidated expression records no later Form D substitution.
+- [x] Corrected the Lean portal-currency model: the 19 Department PDFs are classified as 14 superseded by GN R.3397/2023, three superseded by earlier Gazette instruments, one repealed, and one current Gazette-backed Form 21. The three earlier supersessions are now machine-checked separately.
+- [x] Renamed the 14-form Lean set from “forms still needing primary source” to “forms outside GN R.3397/2023”; these 14 have working text, and their source quality is separately qualified.
+- [x] Added a source-coverage table, linked the operative transcriptions from the public form directory and README, corrected a literal newline in the glossary HTML, and removed the obsolete date-engine “known arithmetic gap” note.
+- [x] Lean CI [#50383045143](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50383045143) passed the full seven-module build and unfinished-proof/axiom guard. GitHub Pages checks [#50383158680](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50383158680) and deployment [#50383158535](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50383158535) passed.
+
+### Remaining work and acceptance criteria
+
+1. **Form 25 primary source:** retrieve the GN R.518/2009 Gazette form page (GG 32208, pp. 59–65) and compare it line-by-line with the current Juta-based working transcription. Do not mark the source task closed until the primary Gazette page is available and checked.
+2. **Form proofing:** independently compare all 38 active-form working texts with the controlling Gazette/original source page images, recording proofed version, page range, reviewer and corrections. A successful Lean catalogue proof is not a transcription proof.
+3. **Rule coverage:** complete subrule, exception, proviso, discretion, actor, precondition, deadline and consequence mapping across all 91 Rule identifiers; add negative tests for prohibited or missing conditions. “Partial model” remains the honest status for most Rules.
+4. **Tariffs:** resolve the two Rule 68 ellipses (items 5(d)(xi) and 10) and Rule 70 Section D4 only if a legible controlling Gazette or official correction is found. Until then, preserve the gaps and do not infer amounts.
+5. **Form semantics:** add field-level schemas, conditional requirements, validation predicates and Rule-to-form traceability for all active forms; keep text transcription, visual proofing and semantic modelling as separate statuses.
+6. **Amendment chronology:** map the 123-instrument chronology to the exact Rules, Schedule entries and form versions affected; prove arbitrary historical-version selection against the effective-date sequence.
+7. **Calendars and deadlines:** add verified local-division term/recess calendars and local court-day definitions; verify public-holiday declarations and all rule-specific deadline specifications against current official sources.
+8. **Source integrity and tests:** complete predicate-level source citations, ontology/source/code consistency checks, semantic boundary tests and negative tests; audit all model assumptions against source wording.
+9. **Legal review:** obtain independent South African High Court procedural-law review of the consolidated model and the public guide. Automated compilation is not legal validation.
+10. **Published site:** perform a human visual inspection across desktop/mobile widths and verify all interactive rule/form links in the deployed site. CI checks and successful deployment do not establish visual or substantive correctness.
+11. **Current-law release:** produce a dated, fully reconciled consolidated text or a rigorously complete overlay set, with commencement dates and supersession rules proved. The supplied 4 July 2025 consolidation plus selected overlays is not yet a complete consolidated statement of current law.
+
+### Current completion boundary
+
+All 38 active Schedule identifiers have working-text coverage (29 First Schedule, including Form 16B, and 9 Second Schedule). The Department portal's 19 PDFs have no unresolved currency classification. Form 25 remains the only identified active-form primary-Gazette page gap; all other open form work is proofreading and semantic modelling. The repository as a whole is not complete until the remaining criteria above are satisfied.
+
+
 **Status:** Active formalisation; initial executable core in place  
 **Primary source:** `Uniform-Rules-of-Court.md`  
 **Base source version represented:** supplied text updated to 4 July 2025; last reviewed there for updates 30 May 2025. Later Gazette amendments are tracked separately in AMENDMENT_REGISTER.md (research cut-off 18 December 2026).  
