@@ -454,7 +454,7 @@ The source formalisation is complete only when:
 - [x] Rule 57: 15-day curator/Master notice.
 - [x] Rule 68: 90-day sheriff account taxation request.
 - [x] Rule 70: 10-day inspection and objection periods, 16 December–15 January exclusion, 10-day taxation notice and seasonal taxation exceptions.
-- [ ] Verify the new examples in CI. Rule 36(8)(a)'s two-month expert report period remains unimplemented pending month-arithmetic support.
+- [x] Verified all day-based examples, the month/year arithmetic, Rule 36(8)(a)'s two-month expert report deadline and Rule 37B's 24-month set-down / 30-court-day registrar notice sequence in [CI #371](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50370660472).
 
 
 ## 25. Calendar-month deadlines and month-end policy (18 December 2026)
@@ -463,5 +463,5 @@ The source formalisation is complete only when:
 - [x] Added leap-year and short-month regression propositions.
 - [x] Added Rule 36(8)(a)'s two-calendar-month medical/property examination report period.
 - [x] Added Rule 37B(1)'s 24-calendar-month summons-to-set-down period and the subsequent 30-court-day registrar notice period.
-- [ ] Verify the month/year resolver correction in CI; the first build exposed missing explicit month-end policy arguments, which have been corrected in commit `36ea3754efc3fbca117e58fe845315b6fef201dc`.
+- [x] Corrected the missing explicit month-end policy arguments in the resolver and regression theorems; the full build and unfinished-proof/axiom guard passed in [CI #371](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50370660472).
 - [ ] Review whether each month-based provision requires a specific statutory anniversary/rollover rule rather than the general clamp policy; retain explicit per-rule policy when source text or interpretation dictates.
