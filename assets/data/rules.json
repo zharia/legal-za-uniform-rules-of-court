@@ -760,6 +760,12 @@
       "schedule": "second",
       "number": "J",
       "line": 7371
+    },
+    {
+      "schedule": "first",
+      "number": "16B",
+      "line": null,
+      "source": "GN R.7531, effective 3 July 2026"
     }
   ]
 }
