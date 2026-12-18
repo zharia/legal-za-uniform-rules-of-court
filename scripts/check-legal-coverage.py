@@ -97,3 +97,7 @@ assert "Rule 68 item 3(a): 0.15 replaced by 0.25" in impact_text
 assert "Rule 70(10): 10% uplift" in impact_text
 assert "70% uplift" in impact_text
 assert "rsagg11694.pdf" in impact_text
+
+tariff_lean = (root / "lean/CriminalAndTariffModels.lean").read_text()
+assert "rule70_legacy_increase_from_september_1984_to_march_1989_is_ten_percent" in tariff_lean
+assert "rule70_legacy_increase_after_1989_is_seventy_percent" in tariff_lean
