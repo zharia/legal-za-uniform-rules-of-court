@@ -1249,14 +1249,18 @@ def southAfricanDeadlineCalendar (startDate finishDate : GregorianDate)
 /-- Apply a rule-configured day-count specification to actual
     South African dates. Month/year/hour units deliberately return none until
     their rule-specific arithmetic is selected. -/
+/-- Count a rule-specific deadline. The optional date list is a set of
+    additional dates excluded from this calculation; it may contain declared
+    public holidays or rule-specific exclusions such as Rule 6's year-end
+    non-counting period. It does not reclassify those dates globally. -/
 def countSouthAfricanDeadlineDays (spec : DeadlineSpecification)
     (triggerDate expiryDate : GregorianDate)
-    (additionalDeclaredHolidays : List GregorianDate := []) :
+    (additionalExcludedDates : List GregorianDate := []) :
     Option Nat :=
   match spec.requirement.unit with
   | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
       (southAfricanDeadlineCalendar triggerDate expiryDate
-        additionalDeclaredHolidays).map (countDeadlineDays spec)
+        additionalExcludedDates).map (countDeadlineDays spec)
   | .hours | .minutes | .months | .years | .courtFixedPeriod => none
 
 inductive DeadlineExpiryAdjustment
@@ -1267,11 +1271,12 @@ inductive DeadlineExpiryAdjustment
 /-- Resolve a day-based rule deadline to a Gregorian date. The caller supplies
     bounded search fuel and explicitly chooses whether the general next-court-
     day extension applies. This avoids silently applying Rule 1 to exceptions. -/
-def directCalendarDeadlineExpiry (spec : DeadlineSpecification) :
-    Option Nat :=
+def directCalendarDeadlineExpiry (spec : DeadlineSpecification)
+    (additionalExcludedDates : List GregorianDate := []) : Option Nat :=
   match spec.requirement.unit with
   | .calendarDays =>
-      if spec.excludedDays.isEmpty &&
+      if additionalExcludedDates.isEmpty &&
+          spec.excludedDays.isEmpty &&
           !spec.excludesPublicHolidays &&
           (spec.requirement.startsAfterTrigger || spec.firstDayExcluded) &&
           spec.lastDayIncluded then
@@ -1289,12 +1294,12 @@ def isSouthAfricanCourtDayDate (date : GregorianDate)
 def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
     (triggerDate : GregorianDate) (searchFuel : Nat)
     (adjustment : DeadlineExpiryAdjustment) (adjustmentFuel : Nat)
-    (additionalDeclaredHolidays : List GregorianDate := []) :
+    (additionalExcludedDates : List GregorianDate := []) :
     Option GregorianDate :=
   match spec.requirement.unit with
   | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
       let baseExpiry :=
-        match directCalendarDeadlineExpiry spec with
+        match directCalendarDeadlineExpiry spec additionalExcludedDates with
         | some offset => addGregorianDays triggerDate offset
         | none =>
             let expiryOffset := (List.range (searchFuel + 1)).find? (fun offset =>
@@ -1302,7 +1307,7 @@ def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
               | none => false
               | some candidate =>
                   match countSouthAfricanDeadlineDays spec triggerDate candidate
-                      additionalDeclaredHolidays with
+                      additionalExcludedDates with
                   | none => false
                   | some counted => spec.requirement.amount ≤ counted)
             expiryOffset.bind (addGregorianDays triggerDate)
@@ -1317,7 +1322,7 @@ def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
                   match addGregorianDays baseDate offset with
                   | none => false
                   | some candidate =>
-                      isSouthAfricanCourtDayDate candidate additionalDeclaredHolidays)
+                      isSouthAfricanCourtDayDate candidate additionalExcludedDates)
               adjustmentOffset.bind (addGregorianDays baseDate)
   | .hours | .minutes | .months | .years | .courtFixedPeriod => none
 def southAfricanDeadlineSatisfiedBetween (spec : DeadlineSpecification)
