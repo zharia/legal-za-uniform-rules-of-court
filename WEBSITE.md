@@ -6,7 +6,7 @@ The public GitHub Pages site is served from the repository root, preserving the 
 
 - `index.html` — responsive legal research interface and all primary sections.
 - `assets/css/site.css` — design system, responsive layouts, menu, rule cards and Schedule catalogue.
-- `assets/js/site.js` — accessible popup navigation, keyboard shortcuts, rule search/filtering and Schedule form search/filtering.
+- `assets/js/site.js` — accessible popup navigation, keyboard shortcuts, everyday-language Rule search, amendment-aware source links, Schedule form search/filtering and a single shared index fetch.
 - `assets/data/rules.json` — 91 Rule identifiers (89 base catalogue entries plus Rules 1A and 1B inserted by GN R.6975) and 46 Schedule form identities, including the Form 16B overlay.
 - `favicon.svg` — matching § site mark.
 - `.nojekyll` — static asset delivery without Jekyll rewriting.
@@ -24,7 +24,7 @@ The site distinguishes the supplied 4 July 2025 base consolidation, later Gazett
 
 ## Maintenance and verification
 
-When source coverage changes, regenerate `assets/data/rules.json` from the rule and Schedule tables, then reconcile the Form 16B overlay. The `GitHub Pages site checks` workflow validates JavaScript syntax, catalogue counts, required asset paths and key navigation/search controls. Before release, also inspect desktop/mobile rendering, menu keyboard behaviour, Schedule filtering and the published Pages URL.
+When source coverage changes, regenerate `assets/data/rules.json` from the rule and Schedule tables, then reconcile the Form 16B overlay. The `GitHub Pages site checks` workflow validates JavaScript syntax, the 91-Rule/46-form catalogues, required amendment overlays, unique HTML IDs, internal anchors, accessible input labels and required interactive controls. Before release, also inspect desktop/mobile rendering, menu keyboard behaviour, print output, Schedule filtering and the published Pages URL.
 
 ## Public-facing learning experience
 
@@ -42,3 +42,18 @@ Maintain a strict distinction between orientation, simplified explanation and au
 ### Rule structure guide
 
 The page includes an introductory explanation of Rule numbering, subrules, paragraphs, subparagraphs, lettered Rule identifiers, headings, cross-references and Schedules. The example is explicitly illustrative. Keep the distinction between a separately numbered Rule (for example, 37A) and an internal paragraph (for example, (a)) clear in future explanations.
+
+
+## Low-cost audit improvements (18 December 2026)
+
+- Added the two e-Justice Rules (1A and 1B), effective 30 January 2026, to the public Rule index. The catalogue now has 91 entries: 89 entries from the base index plus the two later insertions.
+- Corrected the amended heading of Rule 4A to **Delivery of documents** and the substituted Rule 54 heading to **Criminal proceedings – High Court**.
+- Linked amended Rules to the relevant official Gazette instruments. Rule 54 links directly to the 2026 substituted text rather than presenting the historical base transcription as current.
+- Added plain-language search aliases for common questions and terms, including being sued, summons, service, discovery, electronic filing, e-Justice, judgment, appeal, costs and criminal proceedings.
+- Added an e-Justice situation-finder route and glossary entry.
+- Added accessible names and live result announcements, menu search empty-state feedback, visible keyboard focus, larger touch targets, responsive filter scrolling and print styles.
+- Moved the technical project overview out of the middle of the public learning path.
+- Consolidated Rule and Schedule index loading into one JSON request.
+- Extended CI to check catalogues, amendment overlay presence, unique IDs, internal anchors and accessible labels.
+
+These are navigation and source-index improvements; they do not expand the scope of the Lean formalisation or establish that every current subrule has been independently validated.
