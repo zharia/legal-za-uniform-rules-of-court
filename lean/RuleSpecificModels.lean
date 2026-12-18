@@ -1487,4 +1487,96 @@ def ValidAmicusApplicationWithoutConsent
   a.daysAfterExpiryOfConsentPeriod ≤ 5 ∧
   a.interestAndSubmissionsStated ∧ a.servedOnAllParties
 
+
+/-! ## Rules 30 and 30A — judicial remedies and procedural consequences
+
+These models distinguish the procedural gateway from the court's discretionary
+choice of remedy. They do not turn a judicial power into an automatic sanction.
+Source: Rule 30(2)–(4) and Rule 30A(1)–(2) of the supplied consolidation.
+-/
+
+structure Rule30ApplicationNotice where
+  noticeToAllParties : Prop
+  particularsOfIrregularitySpecified : Prop
+
+def ValidRule30ApplicationNotice (n : Rule30ApplicationNotice) : Prop :=
+  n.noticeToAllParties ∧ n.particularsOfIrregularitySpecified
+
+structure Rule30HearingOutcome where
+  courtConsidersStepIrregularOrImproper : Prop
+  stepSetAsideInWholeOrPart : Prop
+  leaveToAmendGranted : Prop
+  otherAppropriateOrderMade : Prop
+
+def ValidRule30HearingOutcome (o : Rule30HearingOutcome) : Prop :=
+  (o.stepSetAsideInWholeOrPart → o.courtConsidersStepIrregularOrImproper) ∧
+  (o.leaveToAmendGranted → o.courtConsidersStepIrregularOrImproper) ∧
+  (o.otherAppropriateOrderMade → o.courtConsidersStepIrregularOrImproper)
+
+theorem rule30_set_aside_requires_finding_of_irregularity
+    (o : Rule30HearingOutcome)
+    (h : ValidRule30HearingOutcome o)
+    (hset : o.stepSetAsideInWholeOrPart) :
+    o.courtConsidersStepIrregularOrImproper := h.1 hset
+
+structure Rule30OrderCompliance where
+  courtOrderMade : Prop
+  orderCompliedWith : Prop
+  furtherStepTaken : Prop
+  applicationForExtensionToComply : Prop
+
+def ValidRule30OrderCompliance (c : Rule30OrderCompliance) : Prop :=
+  (c.courtOrderMade ∧ c.furtherStepTaken ∧ ¬ c.orderCompliedWith) →
+    c.applicationForExtensionToComply
+
+theorem rule30_further_step_before_compliance_requires_extension_application
+    (c : Rule30OrderCompliance)
+    (h : ValidRule30OrderCompliance c)
+    (horder : c.courtOrderMade)
+    (hstep : c.furtherStepTaken)
+    (hunpaid : ¬ c.orderCompliedWith) :
+    c.applicationForExtensionToComply := h ⟨horder, hstep, hunpaid⟩
+
+structure Rule30ADefaultNotice where
+  failureToComplyWithRuleRequestOrNotice : Prop
+  failureToComplyWithCourtOrderOrDirection : Prop
+  noticeOfIntentionToApplyDelivered : Prop
+  daysElapsedAfterDelivery : Nat
+
+def ValidRule30ADefaultNotice (n : Rule30ADefaultNotice) : Prop :=
+  (n.failureToComplyWithRuleRequestOrNotice ∨
+    n.failureToComplyWithCourtOrderOrDirection) ∧
+  n.noticeOfIntentionToApplyDelivered ∧
+  n.daysElapsedAfterDelivery ≥ 10
+
+theorem rule30A_application_gateway_requires_ten_elapsed_days
+    (n : Rule30ADefaultNotice)
+    (h : ValidRule30ADefaultNotice n) :
+    n.daysElapsedAfterDelivery ≥ 10 := h.2.2
+
+inductive Rule30ARelief
+  | compliance
+  | strikeOutClaimOrDefence
+  | otherAppropriateOrder
+  deriving DecidableEq, Repr
+
+structure Rule30AApplicationOutcome where
+  validDefaultNotice : Prop
+  defaultRemainsAfterTenDayPeriod : Prop
+  applicationOnNotice : Prop
+  courtMakesOrder : Prop
+  relief : Rule30ARelief
+
+def ValidRule30AApplicationOutcome (o : Rule30AApplicationOutcome) : Prop :=
+  o.courtMakesOrder →
+    (o.validDefaultNotice ∧ o.defaultRemainsAfterTenDayPeriod ∧
+      o.applicationOnNotice)
+
+theorem rule30A_court_order_requires_valid_notice_and_continuing_default
+    (o : Rule30AApplicationOutcome)
+    (h : ValidRule30AApplicationOutcome o)
+    (horder : o.courtMakesOrder) :
+    o.validDefaultNotice ∧ o.defaultRemainsAfterTenDayPeriod ∧
+      o.applicationOnNotice := h horder
+
 end SouthAfricanUniformRules
