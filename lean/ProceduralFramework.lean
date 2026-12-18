@@ -1094,13 +1094,15 @@ inductive DeadlineExpiryAdjustment
     day extension applies. This avoids silently applying Rule 1 to exceptions. -/
 def directCalendarDeadlineExpiry (spec : DeadlineSpecification) :
     Option Nat :=
-  if spec.requirement.unit == .calendarDays &&
-      spec.excludedDays == [] &&
-      !spec.excludesPublicHolidays &&
-      spec.firstDayExcluded &&
-      spec.lastDayIncluded then
-    some spec.requirement.amount
-  else none
+  match spec.requirement.unit with
+  | .calendarDays =>
+      if spec.excludedDays.isEmpty &&
+          !spec.excludesPublicHolidays &&
+          spec.firstDayExcluded &&
+          spec.lastDayIncluded then
+        some spec.requirement.amount
+      else none
+  | _ => none
 
 def resolveSouthAfricanDeadlineExpiry (spec : DeadlineSpecification)
     (triggerDate : GregorianDate) (searchFuel : Nat)
