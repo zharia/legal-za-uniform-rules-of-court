@@ -2135,6 +2135,49 @@ theorem rule49_respondent_cannot_set_down_on_eleventh_court_day_after_expiry :
         respondentApplicationDate := some { year := 2026, month := 7, day := 6 }
         appellantHasNotApplied := true } = false := by native_decide
 
+/-! Rule 49(7)(b) and (15) backward notice periods. These are
+court-day lead times counted back from the appeal hearing date.
+-/
+
+def rule49HearingNoticeLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 7 20
+    "date appeal is to be heard"
+
+def rule49AppellantHeadsLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 15 15
+    "date appeal is to be heard"
+
+def rule49RespondentHeadsLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 15 10
+    "date appeal is to be heard"
+
+def rule49HearingNoticeLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule49HearingNoticeLeadTimeSpecification
+    hearingDate 45
+
+def rule49AppellantHeadsLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule49AppellantHeadsLeadTimeSpecification
+    hearingDate 40
+
+def rule49RespondentHeadsLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule49RespondentHeadsLeadTimeSpecification
+    hearingDate 30
+
+theorem rule49_registrar_must_give_at_least_20_court_days_notice :
+    rule49HearingNoticeLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 7, day := 31 } := by native_decide
+
+theorem rule49_appellant_heads_due_15_court_days_before_hearing :
+    rule49AppellantHeadsLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 7 } := by native_decide
+
+theorem rule49_respondent_heads_due_10_court_days_before_hearing :
+    rule49RespondentHeadsLatestDate { year := 2026, month := 8, day := 31 } =
+      some { year := 2026, month := 8, day := 17 } := by native_decide
+
 def rule49LeaveApplicationDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 3 15
     "date of order granting leave to appeal"
