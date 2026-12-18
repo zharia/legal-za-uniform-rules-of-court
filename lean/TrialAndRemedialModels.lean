@@ -797,9 +797,9 @@ structure CriminalFullCourtAppeal where
   writtenArgumentReferencesRecordAndAuthorities : Prop
   fourArgumentCopiesFiled : Prop
   appealSetDownByRegistrar : Prop
-  recordResponsibilityDischarged : Prop
   appellantUnrepresented : Prop
   prosecutorAssumesRecordResponsibility : Prop
+  appellantOrAttorneyAssumesRecordResponsibility : Prop
 
 def ValidCriminalFullCourtAppeal (a : CriminalFullCourtAppeal) : Prop :=
   (a.leaveToAppealGranted →
