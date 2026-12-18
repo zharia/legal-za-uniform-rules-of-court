@@ -536,6 +536,42 @@ theorem rule68_tariff_source_gaps_are_explicit :
     (rule68TariffSourceGaps.map (fun gap => gap.code)) =
       ["5(d)(xi)", "9", "10"] := rfl
 
+
+structure Rule68CriminalCourtAttendance where
+  hoursOrPartsAttended : Nat
+  feeCentsClaimed : Nat
+
+def ValidRule68CriminalCourtAttendance
+    (a : Rule68CriminalCourtAttendance) : Prop :=
+  a.feeCentsClaimed ≤ min (a.hoursOrPartsAttended * 14800) 67200
+
+structure Rule68InsuranceCharge where
+  insuranceFeeCents : Nat
+  actualPremiumCents : Nat
+
+def ValidRule68InsuranceCharge (i : Rule68InsuranceCharge) : Prop :=
+  i.insuranceFeeCents ≤ 5300
+
+structure Rule68ThirdPartyMovableClaim where
+  thirdPartyClaimsAttachedProperty : Prop
+  creditorGaveWrittenCommissionInstruction : Prop
+  commissionClaimed : Prop
+  creditorLiableForCommission : Prop
+
+def ValidRule68ThirdPartyMovableClaim
+    (c : Rule68ThirdPartyMovableClaim) : Prop :=
+  (c.thirdPartyClaimsAttachedProperty ∧ c.commissionClaimed →
+    (c.creditorGaveWrittenCommissionInstruction ∧
+      c.creditorLiableForCommission))
+
+structure Rule68BankCharge where
+  actualBankChargeCents : Nat
+  actualChargeIncurred : Prop
+
+def ValidRule68BankCharge (b : Rule68BankCharge) : Prop :=
+  b.actualChargeIncurred → b.actualBankChargeCents ≥ 0
+
+
 /-! ## Rule 69 — legal-practitioner appearance tariff -/
 
 inductive PractitionerFeeScale
