@@ -3,12 +3,17 @@
 This index records the locations of numbered rules and Schedule forms in
 `Uniform-Rules-of-Court.md`, the supplied consolidation (7,374 extracted
 Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
+Rules 1A and 1B are later overlays introduced by GN R.6975/2025, effective
+30 January 2026; they therefore have no line location in the 4 July 2025 base
+conversion and are linked to their Gazette source in the amendment register.
 
 ## Rules
 
 | Rule | Heading | Source line | Lean coverage |
 |---|---|---:|---|
 | 1 | Definitions | 310 | Foundational model |
+| 1A | Electronic filing and service definitions (2026 overlay) | GN R.6975/2025 | Partial model |
+| 1B | Electronic filing and service procedures (2026 overlay) | GN R.6975/2025 | Partial model |
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
 | 3 | Registrar’s office hours | 391 | Partial model |
 | 3A | Admission of advocates | 401 | Partial model |
