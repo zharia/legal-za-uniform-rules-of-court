@@ -26,6 +26,7 @@ structure ScheduleEntryRecord where
 def firstScheduleRecords : List ScheduleEntryRecord :=
   [ { form := { schedule := .first, identifier := "1" }, title := "Edictal citation: short form of process", status := .active, explicitRuleReference := none }
   , { form := { schedule := .first, identifier := "2" }, title := "Notice of motion (to registrar)", status := .active, explicitRuleReference := none }
+  , { form := { schedule := .first, identifier := "2(A)" }, title := "Notice of motion (to registrar and respondent)", status := .active, explicitRuleReference := none }
   , { form := { schedule := .first, identifier := "2A" }, title := "Notice of application to declare immovable property executable in terms of Rule 46A", status := .active, explicitRuleReference := some { number := 46, suffix := "A" } }
   , { form := { schedule := .first, identifier := "2B" }, title := "Application for rescission of judgment in terms of Rule 31(6)(a)", status := .active, explicitRuleReference := some { number := 31, subrule := some 6 } }
   , { form := { schedule := .first, identifier := "2C" }, title := "Application for rescission of judgment in terms of Rule 31(6)(b)", status := .active, explicitRuleReference := some { number := 31, subrule := some 6 } }
