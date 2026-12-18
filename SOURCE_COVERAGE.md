@@ -17,17 +17,17 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 5 | Edictal citation | 766 | Partial model |
 | 6 | Applications | 792 | Partial model |
 | 7 | Power of attorney | 1019 | Partial model |
-| 8 | Provisional sentence | 1061 | Partial model |
+| 8 | Provisional sentence | 1061 | Catalogue only |
 | 9 | … | 1128 | Source heading incomplete |
 | 10 | Joinder of parties and causes of action | 1135 | Partial model |
-| 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
-| 11 | Consolidation of actions | 1209 | Partial model |
-| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Partial model |
-| 13 | Third party procedure | 1233 | Partial model |
-| 14 | Proceedings by and against partnerships, firms and associations | 1306 | Partial model |
+| 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Catalogue only |
+| 11 | Consolidation of actions | 1209 | Catalogue only |
+| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Catalogue only |
+| 13 | Third party procedure | 1233 | Catalogue only |
+| 14 | Proceedings by and against partnerships, firms and associations | 1306 | Catalogue only |
 | 15 | Change of parties | 1406 | Partial model |
-| 16 | Representation of parties | 1444 | Partial model |
-| 16A | Submissions by an amicus curiae | 1500 | Partial model |
+| 16 | Representation of parties | 1444 | Catalogue only |
+| 16A | Submissions by an amicus curiae | 1500 | Catalogue only |
 | 17 | Summons | 1560 | Partial model |
 | 18 | Rules relating to pleading generally | 1634 | Partial model |
 | 19 | Notice of intention to defend | 1721 | Partial model |
@@ -64,10 +64,10 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 44 | Divorce actions and annulment of marriages | 3915 | Partial model |
 | 45 | Execution – General and movables | 3928 | Catalogue only |
 | 45A | Suspension of orders by the court | 4178 | Partial model |
-| 46 | Execution – Immovable property | 4187 | Catalogue only |
-| 46A | Execution against residential immovable property | 4491 | Catalogue only |
+| 46 | Execution – Immovable property | 4187 | Partial model |
+| 46A | Execution against residential immovable property | 4491 | Partial model |
 | 47 | Security for costs | 4690 | Partial model |\n| 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Catalogue only |
-| 48 | Review of taxation | 4723 | Catalogue only |
+| 48 | Review of taxation | 4723 | Partial model |
 | 49 | Civil appeals from the High Court | 4796 | Catalogue only |
 | 49A | Criminal appeals to the full court | 4986 | Catalogue only |
 | 50 | Civil appeals from magistrates’ courts | 5042 | Partial model |
