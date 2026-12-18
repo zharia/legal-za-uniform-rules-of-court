@@ -30,7 +30,7 @@ lake update
 lake build
 ```
 
-The root Lake configuration explicitly sets the default target and all three
+The root Lake configuration explicitly sets the default target and all four
 Lean module roots. The CI build therefore compiles the formalisation modules;
 it does not merely resolve the package.
 
