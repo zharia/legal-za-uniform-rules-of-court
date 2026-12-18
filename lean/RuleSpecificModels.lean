@@ -1600,11 +1600,11 @@ def EJusticeAppliesByDefault (c : EJusticeCourtContext) : Prop :=
 def ValidChannelForExistingCase
     (c : EJusticeCourtContext) (channel : CourtFilingChannel) : Prop :=
   (c.systemOperationalInCourt →
-    (if c.caseCommencedBeforeSystem then
-      channel = .conventional ∨
-        (channel = .eJustice ∧
-          (c.partiesAgreeToEJustice ∨ c.presidingJudgeDirectsEJustice))
-    else channel = .eJustice)) ∧
+    ((¬ c.caseCommencedBeforeSystem ∧ channel = .eJustice) ∨
+      (c.caseCommencedBeforeSystem ∧
+        (channel = .conventional ∨
+          (channel = .eJustice ∧
+            (c.partiesAgreeToEJustice ∨ c.presidingJudgeDirectsEJustice)))))) ∧
   (¬ c.systemOperationalInCourt → channel = .conventional)
 
 theorem ejustice_operational_court_requires_ejustice_for_new_cases
@@ -1613,8 +1613,9 @@ theorem ejustice_operational_court_requires_ejustice_for_new_cases
     (hNewCase : ¬ c.caseCommencedBeforeSystem)
     (hValid : ValidChannelForExistingCase c channel) :
     channel = .eJustice := by
-  have h := hValid.1 hOperational
-  simpa [hNewCase] using h
+  rcases hValid.1 hOperational with hNew | hLegacy
+  · exact hNew.2
+  · exact False.elim (hNewCase hLegacy.1)
 
 theorem ejustice_legacy_case_may_remain_conventional
     (c : EJusticeCourtContext) (hOperational : c.systemOperationalInCourt)
@@ -1622,7 +1623,7 @@ theorem ejustice_legacy_case_may_remain_conventional
     ValidChannelForExistingCase c .conventional := by
   constructor
   · intro _
-    simp [hLegacy]
+    exact Or.inr ⟨hLegacy, Or.inl rfl⟩
   · intro h
     exact False.elim (h hOperational)
 
@@ -1631,9 +1632,11 @@ theorem ejustice_legacy_case_requires_agreement_or_judicial_direction
     (hLegacy : c.caseCommencedBeforeSystem)
     (hValid : ValidChannelForExistingCase c .eJustice) :
     c.partiesAgreeToEJustice ∨ c.presidingJudgeDirectsEJustice := by
-  have h := hValid.1 hOperational
-  simp [hLegacy] at h
-  exact h.2
+  rcases hValid.1 hOperational with hNew | hOld
+  · exact False.elim (hLegacy hNew.1)
+  · rcases hOld.2 with hConventional | hElectronic
+    · cases hConventional
+    · exact hElectronic.2
 
 structure EJusticeServiceContext where
   servingPartyRegistered : Prop
