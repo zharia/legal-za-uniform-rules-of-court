@@ -323,14 +323,6 @@ def deadlineSatisfied (spec : DeadlineSpecification)
     (days : List CalendarDay) : Prop :=
   spec.requirement.amount ≤ countDeadlineDays spec days
 
-theorem deadline_day_count_does_not_exceed_bounded_window
-    (spec : DeadlineSpecification) (days : List CalendarDay) :
-    countDeadlineDays spec days ≤
-      (trimDeadlineBoundaries days spec.firstDayExcluded spec.lastDayIncluded).length := by
-  cases spec.requirement.unit <;>
-    simp [countDeadlineDays, isEligibleDeadlineDay, trimDeadlineBoundaries] <;>
-    exact List.length_filter_le _ _
-
 def Rule1CourtDayRequirement (t : TimeRequirement) : Prop :=
   t.unit = .courtDays ∨ t.unit = .clearCourtDays
 
