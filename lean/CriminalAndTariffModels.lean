@@ -590,6 +590,7 @@ structure Rule70BillDraftingTaxingDecision where
   disallowedWorkOrAttorneyClientWorkOrExcessiveFees : Prop
   moreThanTwentyPercentOfItemsOrTotalAmountTaxedOff : Prop
   remunerationUnderItemsE1AndE2Denied : Prop
+  itemsE1OrE2Claimed : Prop
   minimumFeeCentsPerItem : Nat
 
 def ValidRule70BillDraftingTaxingDecision
@@ -600,7 +601,7 @@ def ValidRule70BillDraftingTaxingDecision
     (d.partyAndPartyBill ∧
       d.disallowedWorkOrAttorneyClientWorkOrExcessiveFees ∧
       d.moreThanTwentyPercentOfItemsOrTotalAmountTaxedOff)) ∧
-  d.minimumFeeCentsPerItem ≥ 32200
+  (d.itemsE1OrE2Claimed → d.minimumFeeCentsPerItem ≥ 32200)
 
 structure Rule70WastedCosts where
   failureToAppearAtTaxation : Prop
@@ -634,15 +635,15 @@ def ValidRule70TaxationMisbehaviour
 
 inductive Rule70HistoricalTariffRegime
   | beforeFebruary1989
-  | february1989ToSeptember1991
-  | october1991ToJune1993
+  | march1989ToOctober1991
+  | november1991ToJune1993
   | fromJuly1993
   deriving DecidableEq, Repr
 
 def rule70HistoricalIncreasePercent : Rule70HistoricalTariffRegime → Nat
   | .beforeFebruary1989 => 0
-  | .february1989ToSeptember1991 => 70
-  | .october1991ToJune1993 => 100
+  | .march1989ToOctober1991 => 70
+  | .november1991ToJune1993 => 100
   | .fromJuly1993 => 0
 
 def rule70Uses1993Tariff (regime : Rule70HistoricalTariffRegime) : Prop :=
@@ -652,10 +653,33 @@ theorem rule70_1993_tariff_replaces_legacy_percentage_regimes :
     rule70Uses1993Tariff .fromJuly1993 := rfl
 
 theorem rule70_legacy_increase_after_1989_is_seventy_percent :
-    rule70HistoricalIncreasePercent .february1989ToSeptember1991 = 70 := rfl
+    rule70HistoricalIncreasePercent .march1989ToOctober1991 = 70 := rfl
 
 theorem rule70_legacy_increase_after_1991_is_one_hundred_percent :
-    rule70HistoricalIncreasePercent .october1991ToJune1993 = 100 := rfl
+    rule70HistoricalIncreasePercent .november1991ToJune1993 = 100 := rfl
+
+
+def rule70BillDrawingPercentage : Nat := 11
+
+def rule70TaxationFirstTierPercentage : Nat := 11
+def rule70TaxationSecondTierPercentage : Nat := 6
+def rule70TaxationBalancePercentage : Nat := 3
+def rule70TaxationFirstThresholdCents : Nat := 1000000
+def rule70TaxationSecondThresholdCents : Nat := 1000000
+
+def rule70Rule67ACostOrderIncreasePercentage : Nat := 15
+
+theorem rule70_bill_drawing_percentage_is_eleven :
+    rule70BillDrawingPercentage = 11 := rfl
+
+theorem rule70_taxation_tiers_are_eleven_six_three :
+    (rule70TaxationFirstTierPercentage,
+      rule70TaxationSecondTierPercentage,
+      rule70TaxationBalancePercentage) = (11, 6, 3) := rfl
+
+theorem rule70_taxation_tiers_each_cover_ten_thousand_rand :
+    (rule70TaxationFirstThresholdCents,
+      rule70TaxationSecondThresholdCents) = (1000000, 1000000) := rfl
 
 theorem rule70_tariff_catalogue_has_twenty_eight_entries :
     rule70TariffCatalogue.length = 28 := by decide
