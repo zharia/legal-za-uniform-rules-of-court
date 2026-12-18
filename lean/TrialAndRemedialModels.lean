@@ -344,6 +344,7 @@ structure SecurityForCostsDemand where
   daysAfterDemandOrRegistrarDecision : Nat
 
 def MayApplyForSecurityOrder (s : SecurityForCostsDemand) : Prop :=
+  s.noticeDeliveredAsSoonAsPracticable ∧ s.groundsAndAmountStated ∧
   (s.liabilityContested ∨
     (¬ s.securityFurnished ∧ s.daysAfterDemandOrRegistrarDecision ≥ 10))
 
@@ -434,8 +435,7 @@ structure DocumentDestruction where
 def RegistrarMayDestroyDocuments (d : DocumentDestruction) : Prop :=
   ¬ d.matterAdjudicated ∧ ¬ d.matterWithdrawn ∧
   d.yearsSinceLastDocumentFiled ≥ 3 ∧
-  d.ArchivesActRequirementsObserved →
-  d.registrarAuthorisesDestruction
+  d.ArchivesActRequirementsObserved
 
 /-! ## Rule 65 — commissioners -/
 
@@ -446,8 +446,7 @@ structure ForeignCommissioner where
 
 def CommissionerEligibleForOtherDivisionEnrolment
     (c : ForeignCommissioner) : Prop :=
-  c.appointedByDivision ∧ c.appointedForAffidavitsOutsideRepublic →
-    c.enrolmentInOtherDivisions
+  c.appointedByDivision ∧ c.appointedForAffidavitsOutsideRepublic
 
 /-! ## Rule 66 — duration of writs -/
 
@@ -471,8 +470,8 @@ structure CostsAssessment where
 
 def ValidCostsAssessment (c : CostsAssessment) : Prop :=
   c.taxationByTaxingMaster ∧
-  (c.courtAwardsCosts →
-    (c.scaleSpecifiedInOrder ∨ c.rule69ScaleAApplicableByDefault)) ∧
+  (c.courtAwardsCosts ∧ ¬ c.scaleSpecifiedInOrder →
+    c.rule69ScaleAApplicableByDefault) ∧
   c.considersRelevantFactors
 
 end SouthAfricanUniformRules
