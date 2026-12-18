@@ -441,14 +441,189 @@ structure TrialNonAppearance where
   plaintiffAppears : Bool
   defendantAppears : Bool
   plaintiffDischargesBurden : Prop
+  plaintiffClaimIsLiquidatedDebtOrDemand : Prop
+  courtOrdersEvidenceDespiteLiquidatedClaim : Prop
+  evidenceLedToProveClaim : Prop
+  defendantBarredFromPleading : Prop
+  caseSetDownForHearing : Prop
+  defaultProved : Prop
+  defendantAttemptsToAppear : Prop
+  courtPermitsAppearanceInInterestsOfJustice : Prop
   courtOrdersOtherwiseInInterestsOfJustice : Prop
 
 def Rule39PlaintiffAbsentRemedy (t : TrialNonAppearance) : Prop :=
   t.plaintiffAppears = false ∧ t.defendantAppears = true
 
+def DefendantEntitledToAbsolutionFromInstanceWithCosts
+    (t : TrialNonAppearance) : Prop :=
+  Rule39PlaintiffAbsentRemedy t
+
 def Rule39DefendantAbsentClaimProof (t : TrialNonAppearance) : Prop :=
-  t.plaintiffAppears = true ∧ t.defendantAppears = false →
-    t.plaintiffDischargesBurden
+  (t.plaintiffAppears = true ∧ t.defendantAppears = false) →
+    (t.plaintiffDischargesBurden ∧
+      (t.plaintiffClaimIsLiquidatedDebtOrDemand →
+        (t.evidenceLedToProveClaim ∨
+          ¬ t.courtOrdersEvidenceDespiteLiquidatedClaim)))
+
+def Rule39DefaultingDefendantMayAppear (t : TrialNonAppearance) : Prop :=
+  t.defendantAttemptsToAppear →
+    (¬ (t.defendantBarredFromPleading ∧ t.caseSetDownForHearing ∧
+        t.defaultProved) ∨
+      t.courtPermitsAppearanceInInterestsOfJustice)
+
+
+structure TrialAbsolutionApplication where
+  plaintiffCaseClosed : Prop
+  defendantAppliesForAbsolution : Prop
+  defendantOrOneAdvocateAddresses : Prop
+  plaintiffOrOneAdvocateReplies : Prop
+  defendantRepliesOnMatterArising : Prop
+  absolutionGranted : Prop
+  defendantCaseNotClosed : Prop
+  defendantBrieflyOutlinesIntendedFacts : Prop
+  defendantProceedsToEvidence : Prop
+
+def ValidTrialAbsolutionApplication
+    (a : TrialAbsolutionApplication) : Prop :=
+  (a.defendantAppliesForAbsolution →
+    (a.plaintiffCaseClosed ∧ a.defendantOrOneAdvocateAddresses ∧
+      a.plaintiffOrOneAdvocateReplies ∧
+      a.defendantRepliesOnMatterArising)) ∧
+  (a.plaintiffCaseClosed ∧ ¬ a.absolutionGranted ∧
+      a.defendantCaseNotClosed →
+    (a.defendantBrieflyOutlinesIntendedFacts ∧
+      a.defendantProceedsToEvidence))
+
+structure TrialOnusRuling where
+  eitherPartyAppliesAtOpening : Prop
+  courtHearsArgument : Prop
+  courtRulesOnBurdenOfAdducingEvidence : Prop
+  laterAlterationNecessaryToPreventInjustice : Prop
+  courtAltersEarlierRuling : Prop
+
+def ValidTrialOnusRuling (r : TrialOnusRuling) : Prop :=
+  (r.eitherPartyAppliesAtOpening →
+    (r.courtHearsArgument ∧ r.courtRulesOnBurdenOfAdducingEvidence)) ∧
+  (r.courtAltersEarlierRuling →
+    r.laterAlterationNecessaryToPreventInjustice)
+
+structure TrialSplitOnusSequence where
+  plaintiffHasOnusOnSomeIssues : Prop
+  defendantHasOnusOnOtherIssues : Prop
+  plaintiffLeadsEvidenceOnOwnOnusIssuesFirst : Prop
+  plaintiffMayCloseAfterOwnOnusEvidence : Prop
+  defendantLeadsEvidenceOnOwnOnusIssuesNext : Prop
+  plaintiffRebuttalEvidenceOnDefendantOnusIssues : Prop
+  plaintiffAlreadyLedEvidenceOnIssueBeforeClosing : Prop
+  furtherPlaintiffEvidenceBarredOnThatIssue : Prop
+  defendantMayCrossExaminePlaintiffWitnessAtAnyStage : Prop
+  plaintiffMayReExamineAfterCross : Prop
+
+def ValidTrialSplitOnusSequence (s : TrialSplitOnusSequence) : Prop :=
+  (s.plaintiffHasOnusOnSomeIssues ∧ s.defendantHasOnusOnOtherIssues →
+    (s.plaintiffLeadsEvidenceOnOwnOnusIssuesFirst ∧
+      s.plaintiffMayCloseAfterOwnOnusEvidence ∧
+      s.defendantLeadsEvidenceOnOwnOnusIssuesNext)) ∧
+  (s.plaintiffRebuttalEvidenceOnDefendantOnusIssues →
+    ¬ s.plaintiffAlreadyLedEvidenceOnIssueBeforeClosing ∨
+      s.furtherPlaintiffEvidenceBarredOnThatIssue) ∧
+  (s.defendantMayCrossExaminePlaintiffWitnessAtAnyStage →
+    s.plaintiffMayReExamineAfterCross)
+
+structure TrialThirdPartySequence where
+  thirdPartyOrNonPlaintiffCounterclaimDefendant : Prop
+  partyMayAddressBeforeOwnEvidence : Prop
+  defendantsToCounterclaimLeadBeforeThirdParties : Prop
+  thirdPartiesLeadInOrderJoined : Prop
+  courtOrdersDifferentConvenientOrder : Prop
+
+def ValidTrialThirdPartySequence (s : TrialThirdPartySequence) : Prop :=
+  s.thirdPartyOrNonPlaintiffCounterclaimDefendant →
+    (s.partyMayAddressBeforeOwnEvidence ∧
+      (s.courtOrdersDifferentConvenientOrder ∨
+        (s.defendantsToCounterclaimLeadBeforeThirdParties ∧
+          s.thirdPartiesLeadInOrderJoined)))
+
+structure TrialClosingAddresses where
+  bothSidesCasesClosed : Prop
+  plaintiffAddresses : Prop
+  defendantAddresses : Prop
+  plaintiffRepliesOnMatterArising : Prop
+
+def ValidTrialClosingAddresses (a : TrialClosingAddresses) : Prop :=
+  a.bothSidesCasesClosed →
+    (a.plaintiffAddresses ∧ a.defendantAddresses ∧
+      a.plaintiffRepliesOnMatterArising)
+
+structure TrialWitnessAdvocateLimit where
+  partyRepresented : Prop
+  witnessExaminedOrCrossExaminedOrReExamined : Prop
+  numberOfAdvocatesForPartyOnThatWitness : Nat
+
+def ValidTrialWitnessAdvocateLimit (l : TrialWitnessAdvocateLimit) : Prop :=
+  (l.partyRepresented ∧ l.witnessExaminedOrCrossExaminedOrReExamined) →
+    l.numberOfAdvocatesForPartyOnThatWitness ≤ 1
+
+structure TrialProceedingsRecord where
+  judgmentsAndRulingsRecorded : Prop
+  evidenceRecorded : Prop
+  objectionsRecorded : Prop
+  generalProceedingsAndInspectionsRecorded : Prop
+  specificallyOrderedMattersRecorded : Prop
+  shorthandOrMechanicalRecordingUsed : Prop
+  recordCertifiedAndFiledWithRegistrar : Prop
+  transcriptRequiredByCourtOrAppeal : Prop
+  transcriptPreparedIfRequired : Prop
+  partyAppliesForTranscriptThroughRegistrar : Prop
+  transcriptCopySuppliedOnPaymentOfFees : Prop
+
+def ValidTrialProceedingsRecord (r : TrialProceedingsRecord) : Prop :=
+  r.judgmentsAndRulingsRecorded ∧ r.evidenceRecorded ∧
+  r.objectionsRecorded ∧ r.generalProceedingsAndInspectionsRecorded ∧
+  r.specificallyOrderedMattersRecorded ∧
+  (r.shorthandOrMechanicalRecordingUsed →
+    r.recordCertifiedAndFiledWithRegistrar) ∧
+  (r.transcriptRequiredByCourtOrAppeal → r.transcriptPreparedIfRequired) ∧
+  (r.partyAppliesForTranscriptThroughRegistrar →
+    r.transcriptCopySuppliedOnPaymentOfFees)
+
+structure TrialStenographerOath where
+  personTakesCourtRecord : Prop
+  oathTakenBeforeDutiesCommence : Prop
+  faithfullyRecordsAndTranscribes : Prop
+
+def ValidTrialStenographerOath (o : TrialStenographerOath) : Prop :=
+  o.personTakesCourtRecord →
+    (o.oathTakenBeforeDutiesCommence ∧ o.faithfullyRecordsAndTranscribes)
+
+structure TrialTransferToMagistratesCourt where
+  partiesConsent : Prop
+  writtenApplicationBeforeTrial : Prop
+  applicationMadeToJudgeThroughRegistrar : Prop
+  magistratesCourtHasJurisdiction : Prop
+  causeTransferred : Prop
+
+def ValidTrialTransferToMagistratesCourt
+    (t : TrialTransferToMagistratesCourt) : Prop :=
+  (t.causeTransferred →
+    (t.partiesConsent ∧ t.writtenApplicationBeforeTrial ∧
+      t.applicationMadeToJudgeThroughRegistrar ∧
+      t.magistratesCourtHasJurisdiction))
+
+structure TrialCostsPenalty where
+  successfulParty : Prop
+  unnecessaryWitnessesCalled : Prop
+  excessiveExaminationOrCrossExamination : Prop
+  overElaborationInArgument : Prop
+  costsPenaltyImposed : Prop
+
+def ValidTrialCostsPenalty (c : TrialCostsPenalty) : Prop :=
+  c.costsPenaltyImposed →
+    (c.successfulParty ∧
+      (c.unnecessaryWitnessesCalled ∨
+        c.excessiveExaminationOrCrossExamination ∨
+        c.overElaborationInArgument))
+
 
 /-! ## Rule 41 — withdrawal and settlement -/
 
