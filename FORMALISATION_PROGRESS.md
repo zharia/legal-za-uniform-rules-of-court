@@ -443,3 +443,15 @@ The source formalisation is complete only when:
 - [x] Modelled the 5–15-court-day publication window and the 10/15/20/25/35-court-day sheriff/execution-creditor sale-preparation milestones.
 - [x] Added the 24-hour notice period for applications to modify conditions of sale.
 - [x] Verified all Rule 46 date examples and the unfinished-proof/axiom guard in [CI #366](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50367624669).
+
+
+## 24. Rules 36, 41A, 45, 46A, 57, 68 and 70 date deadlines (18 December 2026)
+
+- [x] Rule 36: 5/10/15-day medical-examination, objection, records and report-notice periods; 30/60/90/120-day expert deadlines; 20-day joint minute; 60/10-day plan/photo notice and admission periods.
+- [x] Rule 41A: 30-day mediation completion and 5-day post-mediation/extension notices.
+- [x] Rule 45: 15-day minimum after movable seizure and 15/10-day sheriff sale notices.
+- [x] Rule 46A: 10-day respondent opposition and five-day minimum after expiry before hearing.
+- [x] Rule 57: 15-day curator/Master notice.
+- [x] Rule 68: 90-day sheriff account taxation request.
+- [x] Rule 70: 10-day inspection and objection periods, 16 December–15 January exclusion, 10-day taxation notice and seasonal taxation exceptions.
+- [ ] Verify the new examples in CI. Rule 36(8)(a)'s two-month expert report period remains unimplemented pending month-arithmetic support.
