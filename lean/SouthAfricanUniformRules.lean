@@ -287,15 +287,15 @@ structure ServiceEvent where
   isCivilProcessOrAct : Bool
   isWarrantOfArrest : Bool
   courtAuthorisedSundayService : Bool
-  serviceAsNearAsPossibleBetweenSevenAndNineteen : Prop
   circumstancesPreventedPreferredServiceHours : Prop
   initiatingApplicationDocument : Prop
   personAlreadyRepresentedByAttorneyOfRecord : Prop
   contentsExplained : Prop
   explanationRecordedInProof : Prop
+  serviceUnderForeignSubrule3Or4 : Prop
 
 def ValidServiceEvent (s : ServiceEvent) : Prop :=
-  (s.serviceAsNearAsPossibleBetweenSevenAndNineteen ∨
+  ((7 ≤ s.hour ∧ s.hour < 19) ∨
     s.circumstancesPreventedPreferredServiceHours) ∧
   (s.isSunday = false ∨ s.isCivilProcessOrAct = false ∨
     s.isWarrantOfArrest = true ∨ s.courtAuthorisedSundayService = true) ∧
@@ -368,7 +368,10 @@ structure Rule4ServiceParticulars where
   serviceInAnotherMannerProvidedByLaw : Prop
   writtenAuthorityOfAgent : Prop
   partnershipHasPlaceOfBusiness : Prop
-  serviceOnPartnerProprietorChairOrSecretary : Prop
+  serviceOnPartnerProprietorChairOrSecretaryInPermittedManner : Prop
+  processDirectedToSheriff : Prop
+  servedBySheriff : Prop
+  foreignServiceUnderSubrule3Or4 : Prop
   localAuthorityOrBodyPermittedOfficerServed : Prop
   eachJointRepresentativeServed : Prop
   initiatingApplicationDocument : Prop
@@ -401,13 +404,18 @@ def ValidRule4ServiceParticulars (s : Rule4ServiceParticulars) : Prop :=
       (s.deliveredAtResidenceOrBusiness ∧
         s.residenceRecipientApparentlyInCharge ∧
         s.residenceRecipientAtLeastSixteen)
-     else s.serviceOnPartnerProprietorChairOrSecretary)) ∧
+     else s.serviceOnPartnerProprietorChairOrSecretaryInPermittedManner)) ∧
   (s.method = .localAuthorityOrStatutoryBody →
     s.localAuthorityOrBodyPermittedOfficerServed) ∧
   (s.method = .jointRepresentativeParties → s.eachJointRepresentativeServed) ∧
   (s.servedOnAttorneyByInitiatingParty →
     (s.initiatingApplicationDocument ∧
-      s.partyAlreadyRepresentedByAttorneyOfRecord))
+      s.partyAlreadyRepresentedByAttorneyOfRecord)) ∧
+  (s.processDirectedToSheriff →
+    (s.servedBySheriff ∨ s.foreignServiceUnderSubrule3Or4 ∨
+      (s.servedOnAttorneyByInitiatingParty ∧
+        s.initiatingApplicationDocument ∧
+        s.partyAlreadyRepresentedByAttorneyOfRecord)))
 
 /-! ## Rule 4A: subsequent document delivery -/
 
