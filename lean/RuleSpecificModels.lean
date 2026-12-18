@@ -494,6 +494,207 @@ inductive Rule35DefinedDocument
   deriving DecidableEq, Repr
 
 
+
+/-! ## Rule 36 — inspections, examinations and expert testimony -/
+
+structure MedicalExaminationNotice where
+  damagesForBodilyInjuryOrCompensationClaimed : Prop
+  claimantHealthRelevantToAssessment : Prop
+  examinationRequired : Prop
+  natureOfExaminationSpecified : Prop
+  examinerSpecified : Prop
+  placeDateAndTimeSpecified : Prop
+  daysNoticeBeforeExamination : Nat
+  ownMedicalAdviserMayAttend : Prop
+  reasonableAttendanceExpensesTendered : Prop
+  examineeImmobile : Prop
+  travelAndAttendantExpensesIncludedIfImmobile : Prop
+  actualSalaryLossClaimed : Prop
+  salaryLossTenderedWithinMinisterLimit : Prop
+
+def ValidMedicalExaminationNotice (n : MedicalExaminationNotice) : Prop :=
+  (n.damagesForBodilyInjuryOrCompensationClaimed ∧
+      n.claimantHealthRelevantToAssessment →
+    n.examinationRequired) ∧
+  (n.examinationRequired →
+    (n.natureOfExaminationSpecified ∧ n.examinerSpecified ∧
+      n.placeDateAndTimeSpecified ∧ n.daysNoticeBeforeExamination ≥ 15 ∧
+      n.ownMedicalAdviserMayAttend ∧
+      n.reasonableAttendanceExpensesTendered)) ∧
+  (n.examineeImmobile →
+    n.travelAndAttendantExpensesIncludedIfImmobile) ∧
+  (n.actualSalaryLossClaimed →
+    n.salaryLossTenderedWithinMinisterLimit)
+
+structure MedicalExaminationObjection where
+  objectionDeliveredWithinFiveDays : Prop
+  natureOrGroundsStated : Prop
+  objectionToNatureExaminerPlaceDateTimeOrExpenses : Prop
+  alternativeDateTimeOrPlaceFurnishedIfRelevant : Prop
+  increasedExpenseParticularsFurnishedIfRelevant : Prop
+  noObjectionDeliveredWithinFiveDays : Prop
+  deemedAgreementToNoticeTerms : Prop
+  applicantRegardsObjectionAsUnfounded : Prop
+  applicationToJudgeOnNotice : Prop
+
+def ValidMedicalExaminationObjection
+    (o : MedicalExaminationObjection) : Prop :=
+  (o.objectionDeliveredWithinFiveDays →
+    (o.natureOrGroundsStated ∧
+      (o.objectionToNatureExaminerPlaceDateTimeOrExpenses →
+        (o.alternativeDateTimeOrPlaceFurnishedIfRelevant ∧
+          o.increasedExpenseParticularsFurnishedIfRelevant)))) ∧
+  (o.noObjectionDeliveredWithinFiveDays →
+    o.deemedAgreementToNoticeTerms) ∧
+  (o.applicantRegardsObjectionAsUnfounded →
+    o.applicationToJudgeOnNotice)
+
+structure MedicalRecordsDisclosure where
+  writtenNoticeDelivered : Prop
+  recordsRelevantToDamagesAssessment : Prop
+  reportsHospitalRecordsImagingOrSimilarAvailable : Prop
+  deliveredWithinTenDays : Prop
+  copiesProvidedOnRequest : Prop
+
+def ValidMedicalRecordsDisclosure (d : MedicalRecordsDisclosure) : Prop :=
+  d.writtenNoticeDelivered ∧ d.recordsRelevantToDamagesAssessment ∧
+  (d.reportsHospitalRecordsImagingOrSimilarAvailable →
+    (d.deliveredWithinTenDays ∧ d.copiesProvidedOnRequest))
+
+structure FurtherMedicalExamination where
+  priorExaminationConducted : Prop
+  furtherExaminationNecessaryOrDesirableForFullInformation : Prop
+  secondAndFinalExamination : Prop
+  conductedUnderRule36Procedure : Prop
+
+def ValidFurtherMedicalExamination (e : FurtherMedicalExamination) : Prop :=
+  (e.priorExaminationConducted ∧
+      e.furtherExaminationNecessaryOrDesirableForFullInformation) →
+    (e.secondAndFinalExamination ∧ e.conductedUnderRule36Procedure)
+
+structure DeathClaimMedicalExamination where
+  damagesForDeathClaimed : Prop
+  claimantHealthRelevantToDamages : Prop
+  examinationRequested : Prop
+  claimantSubmitsToMedicalExamination : Prop
+
+def ValidDeathClaimMedicalExamination
+    (e : DeathClaimMedicalExamination) : Prop :=
+  (e.damagesForDeathClaimed ∧ e.claimantHealthRelevantToDamages ∧
+      e.examinationRequested) →
+    e.claimantSubmitsToMedicalExamination
+
+structure PropertyInspectionNotice where
+  propertyConditionRelevantToIssue : Prop
+  noticeDelivered : Prop
+  inspectionOrExaminationRequired : Prop
+  propertyOrFairSampleAvailable : Prop
+  availabilityPeriodDays : Nat
+  partyMaySpecifyNatureOfExamination : Prop
+
+def ValidPropertyInspectionNotice (n : PropertyInspectionNotice) : Prop :=
+  (n.propertyConditionRelevantToIssue ∧ n.noticeDelivered →
+    (n.inspectionOrExaminationRequired ∧
+      n.propertyOrFairSampleAvailable ∧ n.availabilityPeriodDays ≤ 10))
+
+structure PropertyInspectionObjection where
+  examinationWouldMateriallyPrejudiceObjectingParty : Prop
+  disputeReferredToJudgeOnNotice : Prop
+  judgeMakesOrderAsDeemedFit : Prop
+
+def ValidPropertyInspectionObjection
+    (o : PropertyInspectionObjection) : Prop :=
+  o.examinationWouldMateriallyPrejudiceObjectingParty →
+    (o.disputeReferredToJudgeOnNotice ∧ o.judgeMakesOrderAsDeemedFit)
+
+structure Rule36ExaminationReport where
+  examinationConducted : Prop
+  reportFullAndInWriting : Prop
+  reportWithinTwoMonthsOrJudgeDirectedPeriod : Prop
+  relevantOpinionsAndResultsIncluded : Prop
+  partiesNotifiedWithinFiveDaysOfReceipt : Prop
+  completeCopyFurnishedOnRequest : Prop
+  examinationExpenseFormsPartOfCosts : Prop
+
+def ValidRule36ExaminationReport (r : Rule36ExaminationReport) : Prop :=
+  r.examinationConducted →
+    (r.reportFullAndInWriting ∧
+      r.reportWithinTwoMonthsOrJudgeDirectedPeriod ∧
+      r.relevantOpinionsAndResultsIncluded ∧
+      r.partiesNotifiedWithinFiveDaysOfReceipt ∧
+      r.completeCopyFurnishedOnRequest ∧
+      r.examinationExpenseFormsPartOfCosts)
+
+inductive ExpertParty
+  | plaintiff
+  | defendant
+  deriving DecidableEq, Repr
+
+structure ExpertWitnessDisclosure where
+  party : ExpertParty
+  closeOfPleadingsDaysToNotice : Nat
+  closeOfPleadingsDaysToOpinionSummary : Nat
+  noticeOfIntentionDelivered : Prop
+  summaryOfOpinionAndReasonsDelivered : Prop
+  summaryBeforeFirstCaseManagementConferenceOrAsDirected : Prop
+  expertCompiledSummary : Prop
+  summaryInExpertsOwnWords : Prop
+  summaryForAssistanceOfCourt : Prop
+  statementOfTruthIncluded : Prop
+  courtLeaveOrAllPartyConsent : Prop
+
+def ValidExpertWitnessDisclosure (e : ExpertWitnessDisclosure) : Prop :=
+  (e.noticeOfIntentionDelivered →
+    (match e.party with
+      | .plaintiff => e.closeOfPleadingsDaysToNotice ≤ 30
+      | .defendant => e.closeOfPleadingsDaysToNotice ≤ 60)) ∧
+  (e.summaryOfOpinionAndReasonsDelivered →
+    ((match e.party with
+      | .plaintiff => e.closeOfPleadingsDaysToOpinionSummary ≤ 90
+      | .defendant => e.closeOfPleadingsDaysToOpinionSummary ≤ 120) ∧
+      e.summaryBeforeFirstCaseManagementConferenceOrAsDirected ∧
+      e.expertCompiledSummary ∧ e.summaryInExpertsOwnWords ∧
+      e.summaryForAssistanceOfCourt ∧ e.statementOfTruthIncluded)) ∧
+  (¬ e.noticeOfIntentionDelivered →
+    e.courtLeaveOrAllPartyConsent)
+
+structure JointExpertAppointmentAndMinute where
+  partiesEndeavourSingleJointExpert : Prop
+  singleJointExpertAppointed : Prop
+  expertsInSameAreaOfExpertise : Prop
+  jointMinuteFiled : Prop
+  daysFromLastExpertReportToJointMinute : Nat
+
+def ValidJointExpertAppointmentAndMinute
+    (j : JointExpertAppointmentAndMinute) : Prop :=
+  (j.partiesEndeavourSingleJointExpert → j.singleJointExpertAppointed) ∧
+  (j.jointMinuteFiled →
+    (j.expertsInSameAreaOfExpertise ∧
+      j.daysFromLastExpertReportToJointMinute ≤ 20))
+
+structure Rule36PlanOrPhotographNotice where
+  planDiagramModelOrPhotograph : Prop
+  noticeWithinSixtyDaysAfterCloseOfPleadings : Prop
+  inspectionOffered : Prop
+  admissionRequestedWithinTenDays : Prop
+  partyAdmitsItem : Prop
+  partyDoesNotAdmitItem : Prop
+  itemReceivedOnMereProduction : Prop
+  itemProvedAtHearingIfNotAdmitted : Prop
+  costsOfProofMayBeOrdered : Prop
+  courtLeaveOrAllPartyConsent : Prop
+
+def ValidRule36PlanOrPhotographNotice
+    (n : Rule36PlanOrPhotographNotice) : Prop :=
+  (n.planDiagramModelOrPhotograph →
+    (n.noticeWithinSixtyDaysAfterCloseOfPleadings ∧
+      n.inspectionOffered ∧ n.admissionRequestedWithinTenDays)) ∧
+  (n.partyDoesNotAdmitItem →
+    n.itemProvedAtHearingIfNotAdmitted) ∧
+  (n.partyAdmitsItem → n.itemReceivedOnMereProduction) ∧
+  (¬ n.noticeWithinSixtyDaysAfterCloseOfPleadings →
+    n.courtLeaveOrAllPartyConsent)
+
 /-! ## Rule 37 — pre-trial conference -/
 
 structure PreTrialPreparation where
