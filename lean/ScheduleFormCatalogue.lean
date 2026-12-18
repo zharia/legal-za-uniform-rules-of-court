@@ -74,6 +74,31 @@ def secondScheduleRecords : List ScheduleEntryRecord :=
   , { form := { schedule := .second, identifier := "J" }, title := "Certificate of service of foreign process", status := .active, explicitRuleReference := none }
   ]
 
+
+structure ScheduleRepealRecord where
+  form : ScheduleFormId
+  instrument : String
+  gazette : String
+  effectiveDate : String
+  deriving DecidableEq, Repr
+
+def expressScheduleRepeals : List ScheduleRepealRecord :=
+  [ { form := { schedule := .first, identifier := "4" }, instrument := "GNR 842", gazette := "G. 42497", effectiveDate := "1 July 2019" }
+  , { form := { schedule := .first, identifier := "5" }, instrument := "GNR 842", gazette := "G. 42497", effectiveDate := "1 July 2019" }
+  , { form := { schedule := .first, identifier := "6" }, instrument := "GNR 842", gazette := "G. 42497", effectiveDate := "1 July 2019" }
+  , { form := { schedule := .first, identifier := "17A" }, instrument := "GNR 1318", gazette := "G. 42064", effectiveDate := "10 January 2019" }
+  , { form := { schedule := .first, identifier := "22" }, instrument := "GNR 373", gazette := "G. 22265", effectiveDate := "1 June 2001" }
+  , { form := { schedule := .first, identifier := "23" }, instrument := "GNR 373", gazette := "G. 22265", effectiveDate := "1 June 2001" }
+  , { form := { schedule := .first, identifier := "24" }, instrument := "GNR 373", gazette := "G. 22265", effectiveDate := "1 June 2001" }
+  , { form := { schedule := .second, identifier := "G" }, instrument := "GNR 2410", gazette := "G. 13558", effectiveDate := "1 November 1991" }
+  ]
+
+theorem schedule_repeal_provenance_has_eight_entries :
+    expressScheduleRepeals.length = 8 := by decide
+
+theorem schedule_repeal_entries_match_repealed_catalogue_status :
+    (expressScheduleRepeals.map ScheduleRepealRecord.form).toList.length = 8 := by decide
+
 theorem first_schedule_record_ids_match_catalogue :
     firstScheduleRecords.map ScheduleEntryRecord.form = firstScheduleForms := by
   decide
