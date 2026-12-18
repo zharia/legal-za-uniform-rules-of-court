@@ -323,7 +323,9 @@ def isEligibleDeadlineDay (spec : DeadlineSpecification)
     year and hour units require separate arithmetic and are not approximated. -/
 def countDeadlineDays (spec : DeadlineSpecification)
     (days : List CalendarDay) : Nat :=
-  let bounded := trimDeadlineBoundaries days spec.firstDayExcluded spec.lastDayIncluded
+  let bounded := trimDeadlineBoundaries days
+    (spec.requirement.startsAfterTrigger || spec.firstDayExcluded)
+    spec.lastDayIncluded
   match spec.requirement.unit with
   | .calendarDays | .courtDays | .clearCalendarDays | .clearCourtDays =>
       (bounded.filter (isEligibleDeadlineDay spec)).length
@@ -1271,7 +1273,7 @@ def directCalendarDeadlineExpiry (spec : DeadlineSpecification) :
   | .calendarDays =>
       if spec.excludedDays.isEmpty &&
           !spec.excludesPublicHolidays &&
-          spec.firstDayExcluded &&
+          (spec.requirement.startsAfterTrigger || spec.firstDayExcluded) &&
           spec.lastDayIncluded then
         some spec.requirement.amount
       else none
@@ -1434,6 +1436,24 @@ theorem bounded_search_returns_none_when_period_cannot_fit :
 theorem bounded_rule1_adjustment_returns_none_when_no_court_day_found :
     resolveSouthAfricanDeadlineExpiry exampleChristmasCalendarDayDeadline
       { year := 2026, month := 12, day := 25 } 3 .nextCourtDay 0 = none := by native_decide
+
+theorem starts_after_trigger_flag_excludes_trigger_even_without_legacy_boundary_flag :
+    countSouthAfricanDeadlineDays
+      { exampleRule19Deadline with
+        requirement := { amount := 2, unit := .calendarDays, startsAfterTrigger := true }
+        firstDayExcluded := false
+        excludesPublicHolidays := false }
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 4 } = some 2 := by native_decide
+
+theorem starts_after_trigger_flag_drives_calendar_expiry :
+    resolveSouthAfricanDeadlineExpiry
+      { exampleRule19Deadline with
+        requirement := { amount := 2, unit := .calendarDays, startsAfterTrigger := true }
+        firstDayExcluded := false
+        excludesPublicHolidays := false }
+      { year := 2026, month := 4, day := 2 } 5 .none 5 =
+      some { year := 2026, month := 4, day := 4 } := by native_decide
 
 theorem invalid_gregorian_month_is_rejected :
     gregorianOrdinal { year := 2026, month := 13, day := 1 } = none := by decide
