@@ -218,4 +218,131 @@ theorem form16B_field_catalogue_has_no_duplicate_fields :
     form16BFields.Nodup := by decide
 
 
+/-! ## Department-hosted form currency audit
+
+The Department portal's 19 linked PDFs are not a uniform current-form set.
+This record keeps the portal's publication status distinct from the legal
+status of the Schedule form.
+-/
+
+inductive DepartmentPortalFormCurrency
+  | supersededByGN3397
+  | repealed
+  | unresolvedOfficialCopy
+  | laterVersionNeedsReconciliation
+  deriving DecidableEq, Repr
+
+structure DepartmentPortalFormRecord where
+  form : ScheduleFormId
+  sourceTitle : String
+  currency : DepartmentPortalFormCurrency
+  sourceDate : Option GregorianDate
+  note : String
+  deriving DecidableEq, Repr
+
+def departmentPortalFormAudit : List DepartmentPortalFormRecord :=
+  [ DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "2" }
+      "Notice of motion (to registrar)" .unresolvedOfficialCopy none
+      "Official portal PDF; no later replacement located; currentness requires reconciliation."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "2(A)" }
+      "Notice of motion (to registrar and respondent)" .unresolvedOfficialCopy none
+      "Official portal PDF; distinct from Form 2A (Rule 46A); no later replacement located."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "6" }
+      "Assignment of bail bond" .repealed none
+      "Portal still links a PDF, but the Schedule catalogue records repeal by GN R.373 of 2001."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "7" }
+      "Notice to third party" .supersededByGN3397 none
+      "Use the substituted Gazette form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "8" }
+      "Notice to alleged partner" .supersededByGN3397 none
+      "Use the substituted Gazette form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "11" }
+      "Discovery - form of affidavit" .supersededByGN3397 none
+      "Use the substituted Gazette form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "12" }
+      "Notice in terms of Rule 35(5)" .supersededByGN3397 none
+      "Use the substituted Gazette form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "13" }
+      "Discovery - notice to produce" .supersededByGN3397 none
+      "Use the substituted Gazette form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "14" }
+      "Discovery - notice to inspect documents" .supersededByGN3397 none
+      "Use the substituted Gazette form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "15" }
+      "Discovery - notice to produce documents in pleadings" .supersededByGN3397 none
+      "Use the substituted Gazette form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "17" }
+      "Notice in terms of Rule 43" .unresolvedOfficialCopy none
+      "Official portal PDF; no later replacement located; currentness requires reconciliation."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "19" }
+      "Form of security under Rule 45(5)" .supersededByGN3397 none
+      "Use the substituted Gazette form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .first, identifier := "21" }
+      "Conditions of sale in execution of immovable property"
+      .laterVersionNeedsReconciliation
+      (some { year := 2024, month := 11, day := 22 })
+      "Department PDF dated 22 November 2024; reconcile with GN R.5560/2024 and current Rule 46."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .second, identifier := "A" }
+      "Writ of execution - movable property, provisional sentence" .supersededByGN3397 none
+      "Use the substituted Second Schedule form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .second, identifier := "B" }
+      "Writ of attachment - provisional sentence - immovable property" .supersededByGN3397 none
+      "Use the substituted Second Schedule form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .second, identifier := "C" }
+      "De restituendo bond" .supersededByGN3397 none
+      "Use the substituted Second Schedule form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .second, identifier := "E" }
+      "Writ of ejectment" .supersededByGN3397 none
+      "Use the substituted Second Schedule form in GN R.3397/2023."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .second, identifier := "F" }
+      "Writ of commitment for contempt of court" .unresolvedOfficialCopy none
+      "Official portal PDF; last amendment printed on form is GN R.2410 of 1991; currentness requires reconciliation."
+  , DepartmentPortalFormRecord.mk
+      { schedule := .second, identifier := "H" }
+      "Writ of attachment ad fundandam jurisdictionem" .unresolvedOfficialCopy none
+      "Official portal PDF; last amendment printed on form is GN R.2410 of 1991; currentness requires reconciliation." ]
+
+theorem department_portal_form_audit_has_nineteen_records :
+    departmentPortalFormAudit.length = 19 := by decide
+
+theorem department_portal_form_audit_has_no_duplicate_form_ids :
+    (departmentPortalFormAudit.map DepartmentPortalFormRecord.form).Nodup := by decide
+
+theorem department_portal_audit_has_twelve_gazette_superseded_pdfs :
+    (departmentPortalFormAudit.filter
+      (fun record => record.currency == .supersededByGN3397)).length = 12 := by decide
+
+theorem department_portal_audit_marks_form_six_repealed :
+    (departmentPortalFormAudit.filter
+      (fun record => record.form.identifier == "6")).all
+        (fun record => record.currency == .repealed) = true := by decide
+
+theorem department_portal_audit_has_four_unresolved_active_pdfs :
+    (departmentPortalFormAudit.filter
+      (fun record => record.currency == .unresolvedOfficialCopy)).length = 5 := by decide
+
+theorem department_portal_audit_identifies_later_form_twenty_one_version :
+    (departmentPortalFormAudit.filter
+      (fun record => record.form.identifier == "21")).all
+        (fun record => record.currency == .laterVersionNeedsReconciliation) = true := by decide
+
+
 end SouthAfricanUniformRules
