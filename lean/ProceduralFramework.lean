@@ -720,6 +720,30 @@ def southAfricanDeclaredPublicHolidays (year : Nat) : List GregorianDate :=
 theorem south_african_public_holiday_declaration_catalogue_has_sixteen_dates :
     southAfricanPublicHolidayDeclarations1999To2026.length = 16 := by decide
 
+theorem public_holiday_catalogue_contains_2004_election_day :
+    (southAfricanDeclaredPublicHolidays 2004).contains
+      { year := 2004, month := 4, day := 14 } = true := by decide
+
+theorem public_holiday_catalogue_contains_2006_election_day :
+    (southAfricanDeclaredPublicHolidays 2006).contains
+      { year := 2006, month := 3, day := 1 } = true := by decide
+
+theorem public_holiday_catalogue_contains_2008_additional_day :
+    (southAfricanDeclaredPublicHolidays 2008).contains
+      { year := 2008, month := 5, day := 2 } = true := by decide
+
+theorem public_holiday_catalogue_contains_2009_election_day :
+    (southAfricanDeclaredPublicHolidays 2009).contains
+      { year := 2009, month := 4, day := 22 } = true := by decide
+
+theorem public_holiday_catalogue_contains_2011_election_day :
+    (southAfricanDeclaredPublicHolidays 2011).contains
+      { year := 2011, month := 5, day := 18 } = true := by decide
+
+theorem public_holiday_catalogue_contains_2011_year_end_day :
+    (southAfricanDeclaredPublicHolidays 2011).contains
+      { year := 2011, month := 12, day := 27 } = true := by decide
+
 /-- Additional one-off dates must be supplied from the relevant proclamation;
     they are not guessed from the recurring statutory calendar. -/
 def isSouthAfricanPublicHoliday (date : GregorianDate)
