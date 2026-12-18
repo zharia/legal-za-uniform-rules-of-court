@@ -47,6 +47,7 @@ def ValidCriminalSubpoenaService (s : CriminalSubpoenaService) : Prop :=
 structure CircuitCriminalProcess where
   processMayIssueBeforeSittingDateAppointed : Prop
   issuedByRegistrarOrPermittedClerk : Prop
+  arrestAndBailProcessRequired : Prop
   arrestAndBailProcessIssuedByMagistrateOrJudge : Prop
   datedOnIssueDate : Prop
   signedByIssuingOfficer : Prop
@@ -54,8 +55,10 @@ structure CircuitCriminalProcess where
   directedToSheriff : Prop
 
 def ValidCircuitCriminalProcess (p : CircuitCriminalProcess) : Prop :=
+  p.processMayIssueBeforeSittingDateAppointed ∧
   p.issuedByRegistrarOrPermittedClerk ∧
-  p.arrestAndBailProcessIssuedByMagistrateOrJudge ∧
+  (p.arrestAndBailProcessRequired →
+    p.arrestAndBailProcessIssuedByMagistrateOrJudge) ∧
   p.datedOnIssueDate ∧ p.signedByIssuingOfficer ∧
   p.endorsedByPersonSuingItOut ∧ p.directedToSheriff
 
@@ -78,9 +81,11 @@ structure CuratorAdLitemApplication where
   relationshipAndAssociationStated : Prop
   factsSupportingIncapacityStated : Prop
   proposedCuratorsIdentifiedAndWilling : Prop
+  supportingAffidavitPossible : Prop
   supportingAffidavitFromPersonKnowingPatient : Prop
-  firstMedicalPractitionerExaminedPatient : Prop
-  secondMedicalPractitionerExaminedPatient : Prop
+  medicalEvidencePossible : Prop
+  numberOfMedicalPractitionersExaminingPatient : Nat
+  psychiatristOrAppropriatelyExpertPractitionerUsedWhenPracticable : Prop
   medicalOpinionsAndReasonsRecorded : Prop
 
 def ValidCuratorAdLitemApplication (a : CuratorAdLitemApplication) : Prop :=
@@ -88,9 +93,11 @@ def ValidCuratorAdLitemApplication (a : CuratorAdLitemApplication) : Prop :=
   a.patientPersonalAndMeansParticularsStated ∧
   a.relationshipAndAssociationStated ∧ a.factsSupportingIncapacityStated ∧
   a.proposedCuratorsIdentifiedAndWilling ∧
-  a.supportingAffidavitFromPersonKnowingPatient ∧
-  a.firstMedicalPractitionerExaminedPatient ∧
-  a.secondMedicalPractitionerExaminedPatient ∧
+  (a.supportingAffidavitPossible →
+    a.supportingAffidavitFromPersonKnowingPatient) ∧
+  (a.medicalEvidencePossible →
+    a.numberOfMedicalPractitionersExaminingPatient ≥ 2) ∧
+  a.psychiatristOrAppropriatelyExpertPractitionerUsedWhenPracticable ∧
   a.medicalOpinionsAndReasonsRecorded
 
 structure CuratorAdLitemReport where
@@ -163,6 +170,8 @@ def sheriffTariffCents : SheriffTariffItem → Nat
 
 structure SheriffAccount where
   inFormaPauperisService : Prop
+  serviceFeeCharged : Prop
+  disbursementsCharged : Prop
   necessaryDisbursementsIncurred : Prop
   leastExpensiveMethodUsed : Prop
   reasonableObjectionToLeastExpensiveMethod : Prop
@@ -172,7 +181,8 @@ structure SheriffAccount where
 
 def ValidSheriffAccount (a : SheriffAccount) : Prop :=
   (a.inFormaPauperisService →
-    (¬ a.leastExpensiveMethodUsed ∨ a.necessaryDisbursementsIncurred)) ∧
+    (¬ a.serviceFeeCharged ∧
+      (a.disbursementsCharged → a.necessaryDisbursementsIncurred))) ∧
   (a.leastExpensiveMethodUsed ∨ a.reasonableObjectionToLeastExpensiveMethod ∨
     a.alternativeMethodRequestedAtMandatorExpense) ∧
   (a.requestToTaxAccount → a.daysAfterAccountRendered ≤ 90)
@@ -312,12 +322,16 @@ structure TaxingMasterDecision where
   vatAdded : Prop
 
 def ValidTaxingMasterDecision (d : TaxingMasterDecision) : Prop :=
-  (d.costsIncreasedByOverCautionNegligenceOrMistake →
-    ¬ d.workNecessaryOrProperForJustice) ∧
+  (d.workNecessaryOrProperForJustice →
+    ¬ d.costsIncreasedByOverCautionNegligenceOrMistake) ∧
   (d.unnecessaryDuplicationInBrief → ¬ d.copyingReasonablyRequired) ∧
   (d.vatChargeableOnItem → d.vatAdded)
 
-def Rule70PageMeetsMinimumWordCount (words : Nat) : Prop := words ≥ 250
+def Rule70EffectivePageWordCount (words figures : Nat) : Nat :=
+  words + figures / 4
+
+def Rule70PageMeetsMinimumWordCount (words figures : Nat) : Prop :=
+  Rule70EffectivePageWordCount words figures ≥ 250
 
 theorem rule69_scale_A_is_R375_per_quarter :
     practitionerFeePerQuarterHourCents .A = 37500 := rfl
