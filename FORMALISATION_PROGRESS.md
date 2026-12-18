@@ -5,6 +5,7 @@
 - [x] Corrected the public guide's priority-Rule count from eleven to twelve and added CI assertions for all twelve explanations' six-section structure, review boundary, navigation link and process-map cross-link.
 - [x] Added the missing direct Rule 37 explanation link to the pre-trial roadmap stage.
 - [x] Compared Form 25 with the current secondary reproduction, confirmed the stated GN R.518/2009 locator (GG 32208, pp. 59–65; effective 15 June 2009), and removed the spurious 5/6/7 prefixes from the transcription. Primary Gazette page-image verification remains open.
+- [x] Added executable regression theorems for the 4 November 2026 proclaimed public holiday; the final seven-module Lean build and unfinished-proof/axiom guard passed on [CI #50395318946](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50395318946).
 - [x] Pages site checks [#50394988582](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50394988582) and deployment [#50394988508](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50394988508) passed for the public-guide changes.
 - [ ] Primary-source page-image proofing of all active form transcriptions, exhaustive Rule/subrule semantic modelling, the three Gazette tariff ellipses, complete historical instrument-to-rule mapping, local-division directives, independent legal review and human visual/keyboard/mobile verification remain open. See the acceptance register above for the full boundary.
 
