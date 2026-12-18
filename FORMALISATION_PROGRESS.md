@@ -39,7 +39,7 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 - [x] Rule 2 term/session boundary direction: commencement moves forward to a court day; conclusion moves backward.
 - [x] Rule 2 recess arrangement captures suspension of ordinary business, judicial availability and directed duties.
 - [x] Rule 3 registrar office hours and the narrower process/filing window are represented.
-- [x] Rule 3A is identified as not yet operationally formalised (see outstanding work).
+- [x] Rule 3A has a partial six-week notice and supporting-material model; remaining subrules are outstanding.
 
 ### Rules 4–5 — service and citation
 
@@ -130,7 +130,8 @@ The source contains Rules 1–71 and two Schedules. The Lean project now has a s
 - [ ] Formalise the contents, field constraints and rule references of every Second Schedule instrument (identities are catalogued).
 - [ ] Extend source-location metadata from rule headings/forms to every definition, proposition and theorem (rule, subrule, paragraph, amendment annotation).
 - [ ] Represent the source version and amendment effective dates so historical propositions cannot be confused with current consolidated text.
-- [x] Add a typed calendar/deadline vocabulary distinguishing calendar days, court days, clear-day variants, hours, months, years and court-fixed periods; [ ] complete date arithmetic, seasonal exclusions and trigger/expiry semantics.
+- [x] Add a typed calendar/deadline vocabulary distinguishing calendar days, court days, clear-day variants, hours, months, years and court-fixed periods.
+- [ ] Complete date arithmetic, seasonal exclusions and trigger/expiry semantics.
 - [ ] Model court discretion explicitly; do not encode “may” as “must” or infer a guaranteed outcome from a power.
 - [ ] Add a proposition/test layer for consistency between the ontology, source text and Lean definitions.
 - [ ] Add negative tests for omitted requirements and invalid procedural transitions.
