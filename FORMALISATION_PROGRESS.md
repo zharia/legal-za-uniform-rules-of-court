@@ -208,6 +208,7 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Rebuild a current consolidated source layer and amendment chronology; the 4 July 2025 source snapshot remains unchanged and is not a current-law consolidation.
 - [x] Added Rule 1B registered-user contact maintenance, service-desk assistance and upload/outage/rejection paths; added GN R.6975 changes for Rules 4A, 6(12)(c), 37(6)(j) and 37A conference mode/record inclusion.
 - [x] Added selected source-backed GN R.6975 gateways for Rules 49A, 50, 51, 52, 53 and 62: criminal appeal address notice/record responsibility, appeal set-down, service hierarchy, reserved-law record copies, review record access, and court-file/electronic-bundle requirements.
+- [x] Expanded Rule 1B for PDF segmentation, image-resolution controls, original-format and hard-copy retention, electronic exhibits, late-after-closing filing, service scope, registered-user receipt limits and electronic adjudication.
 - [ ] Complete remaining subrule-level details and exceptions in Rules 49A, 50–53 and 62; these models are not exhaustive.
 - [x] Lean CI #234 passed the full seven-module Lake build and unfinished-proof/axiom guard for the Rule 70 overlay and corrected Rule 68 caps (code commit c517005). The additional Rule 1B exception/failure-path refinement is on a newer commit and its own CI result remains pending.
 
@@ -223,7 +224,7 @@ cannot responsibly be reconstructed from titles alone.
 - [ ] Full Rule 1B upload, system-failure, rejected-document and service-desk exception paths remain to be formalised.
 - [ ] Rule 49A, 50–53 and 62 changes under GN R.6975 remain to be fully modelled.
 - [ ] Rule 54 and Form 16B (GG 54757 RG 7531) and Rule 49(13) security-for-costs amendment (RG 7532) remain pending complete primary-instrument ingestion.
-- [x] GitHub Actions #239 passed for e-Justice registration/service-desk additions. The Rule 4A/6/37/37A amendment models are in CI run #240; the subsequent Rules 49A/50–53/62 models are newer and await their own CI result.
+- [x] GitHub Actions #239 passed for e-Justice registration/service-desk additions; #240 passed for Rules 4A, 6, 37 and 37A. The Rule 49A/50–53/62 model and subsequent Rule 1B refinements are in CI runs #241–#245; await the newest run before calling these verified.
 
 ### B. Schedules and source traceability
 
