@@ -1,0 +1,52 @@
+name: GitHub Pages site checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - '.nojekyll'
+      - '.github/workflows/pages-check.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - '.nojekyll'
+      - '.github/workflows/pages-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: node --check assets/js/site.js
+      - name: Validate JSON index and expected catalogue counts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("assets/data/rules.json").read_text())
+          assert len(data["rules"]) == 89, f"expected 89 rules, got {len(data['rules'])}"
+          assert len(data["forms"]) == 46, f"expected 46 form identities, got {len(data['forms'])}"
+          assert sum(x["schedule"] == "first" for x in data["forms"]) == 36
+          assert sum(x["schedule"] == "second" for x in data["forms"]) == 10
+          assert any(x["number"] == "16B" and x["schedule"] == "first" for x in data["forms"])
+          print("Rule and Schedule catalogues: PASS")
+          PY
+      - name: Verify static asset references and required menu controls
+        run: |
+          test -s index.html
+          test -s assets/css/site.css
+          test -s assets/js/site.js
+          grep -F 'href="./assets/css/site.css"' index.html
+          grep -F 'src="./assets/js/site.js"' index.html
+          grep -F 'id="menu-btn"' index.html
+          grep -F 'id="menu"' index.html
+          grep -F 'id="rule-grid"' index.html
+          grep -F 'id="rule-search"' index.html
