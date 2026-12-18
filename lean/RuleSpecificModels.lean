@@ -1681,8 +1681,14 @@ structure EJusticeDocumentUpload2026 where
   compliantWithDocumentFormattingRules : Prop
   notLockedOrPasswordProtected : Prop
   withinMaximumPermittedFileSize : Prop
+  oversizedDocumentSegmented : Prop
+  everySegmentWithinMaximumPermittedFileSize : Prop
   sufficientQualityAndLegibility : Prop
+  documentConsistsOfImagesOtherThanText : Prop
+  imageScannedAtSufficientResolution : Prop
   originalSourceRetainedUntilFinalisation : Prop
+  hardCopyKeptUntilFinalisation : Prop
+  hardCopyProducedIfCourtOrders : Prop
   nonPdfFiledConventionallyOrCourtDirectedFormat : Prop
   attachmentListFiledOnEJusticeSystem : Prop
 
@@ -1693,9 +1699,15 @@ def ValidEJusticeDocumentUpload2026
       u.attachmentListFiledOnEJusticeSystem)) ∧
   (¬ u.nonPdfAttachmentOrExhibit →
     (u.uploadedAsPDF ∧ u.compliantWithDocumentFormattingRules ∧
-      u.notLockedOrPasswordProtected ∧ u.withinMaximumPermittedFileSize ∧
-      u.sufficientQualityAndLegibility)) ∧
-  u.originalSourceRetainedUntilFinalisation
+      u.notLockedOrPasswordProtected ∧
+      (u.withinMaximumPermittedFileSize ∨
+        (u.oversizedDocumentSegmented ∧
+          u.everySegmentWithinMaximumPermittedFileSize)) ∧
+      u.sufficientQualityAndLegibility ∧
+      (u.documentConsistsOfImagesOtherThanText →
+        u.imageScannedAtSufficientResolution))) ∧
+  u.originalSourceRetainedUntilFinalisation ∧
+  (u.hardCopyKeptUntilFinalisation → u.hardCopyProducedIfCourtOrders)
 
 structure EJusticeHyperlinkUse where
   hyperlinkIncluded : Prop
@@ -1726,10 +1738,13 @@ structure EJusticeFilingReceipt where
   deliveryOrFilingOccurred : Prop
   systemGeneratedNotification : Prop
   deemedDeliveryOrFiling : Prop
+  filedAfterRule3ClosingTime : Prop
+  deemedFiledOnNextCourtDay : Prop
 
 def ValidEJusticeFilingReceipt (r : EJusticeFilingReceipt) : Prop :=
-  r.deemedDeliveryOrFiling →
-    (r.deliveryOrFilingOccurred ∧ r.systemGeneratedNotification)
+  (r.deemedDeliveryOrFiling →
+    (r.deliveryOrFilingOccurred ∧ r.systemGeneratedNotification)) ∧
+  (r.filedAfterRule3ClosingTime → r.deemedFiledOnNextCourtDay)
 
 structure EJusticeRejectedDocument where
   registrarRejectsNonCompliantDocument : Prop
@@ -2104,6 +2119,21 @@ def ValidRule62CourtFileAndBundle2026
       r.originalNonPdfFormatRetained)) ∧
   (r.nonEJusticeUserNeedsAssistance →
     r.nonEJusticeUserAssistedByServiceDesk)
+
+
+
+structure EJusticeTrialExhibit2026 where
+  partiesAgreeOnExhibit : Prop
+  conventionalMethodRequired : Prop
+  exhibitMarkedAndFiledOnEJustice : Prop
+  exhibitCanBeMaintainedElectronically : Prop
+  exhibitMaintainedInElectronicFormatForCourtRecord : Prop
+
+def ValidEJusticeTrialExhibit2026 (e : EJusticeTrialExhibit2026) : Prop :=
+  (e.partiesAgreeOnExhibit ∧ ¬ e.conventionalMethodRequired →
+    e.exhibitMarkedAndFiledOnEJustice) ∧
+  (e.exhibitCanBeMaintainedElectronically →
+    e.exhibitMaintainedInElectronicFormatForCourtRecord)
 
 
 end SouthAfricanUniformRules
