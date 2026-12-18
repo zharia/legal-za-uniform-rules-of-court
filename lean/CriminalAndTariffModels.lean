@@ -62,6 +62,21 @@ def ValidCircuitCriminalProcess (p : CircuitCriminalProcess) : Prop :=
 
 /-! ## Rule 56 — general criminal proceedings -/
 
+inductive Rule39CriminallyExtendedSubrule
+  | subrule16
+  | subrule17
+  | subrule18
+  | subrule19
+  | subrule21
+  deriving DecidableEq, Repr
+
+def criminallyExtendedRule39Subrules : List Rule39CriminallyExtendedSubrule :=
+  [.subrule16, .subrule17, .subrule18, .subrule19, .subrule21]
+
+theorem rule56_extends_exactly_five_rule39_subrules :
+    criminallyExtendedRule39Subrules.length = 5 := by
+  decide
+
 structure CriminalRule39Extension where
   criminalProceeding : Prop
   applicableRule39RequirementAppliedMutatisMutandis : Prop
@@ -218,9 +233,12 @@ def ValidSheriffAttemptedServiceFee (f : SheriffAttemptedServiceFee) : Prop :=
   f.feeCentsCharged =
     if f.documentsAttemptedOnSamePerson = 0 then 0 else 7400
 
-/-- Item 3(a): distance is already rounded up to kilometres or part thereof. -/
+/-- Item 3(a): distance is rounded up to kilometres or part thereof. -/
 def sheriffTravelAllowanceCents (kilometresOrPart : Nat) : Nat :=
   kilometresOrPart * 750
+
+def sheriffTravelAllowanceCentsForMetres (distanceMetres : Nat) : Nat :=
+  ((distanceMetres + 999) / 1000) * 750
 
 structure UrgentSheriffInstruction where
   writtenInstructionForItem2Or5 : Prop
@@ -238,11 +256,13 @@ def ValidUrgentSheriffInstruction (i : UrgentSheriffInstruction) : Prop :=
 
 structure IntermediaryCourtFee where
   appointedForWitnessInNonCriminalProceeding : Prop
+  notInFullTimeEmploymentOfState : Prop
   hoursOrPartsAttended : Nat
   feeCentsClaimed : Nat
 
 def ValidIntermediaryCourtFee (f : IntermediaryCourtFee) : Prop :=
   f.appointedForWitnessInNonCriminalProceeding ∧
+  f.notInFullTimeEmploymentOfState ∧
   f.feeCentsClaimed ≤ min (f.hoursOrPartsAttended * 21000) 168000
 
 structure IntermediaryTravelClaim where
@@ -252,6 +272,8 @@ structure IntermediaryTravelClaim where
   publicServiceRateApplied : Prop
   engineCapacityWithin1551To1750ccMaximum : Prop
   parkingOrTollClaimed : Prop
+  residenceAndBusinessAtDifferentLocations : Prop
+  closerResidenceOrBusinessOrCourtDirectedPlaceUsed : Prop
   satisfactoryProofProduced : Prop
   reasonableActualParkingOrTollCost : Prop
 
@@ -260,9 +282,12 @@ def ValidIntermediaryTravelClaim (t : IntermediaryTravelClaim) : Prop :=
   (t.privateTransportUsed →
     (t.publicServiceRateApplied ∧ t.engineCapacityWithin1551To1750ccMaximum)) ∧
   (t.parkingOrTollClaimed →
-    (t.satisfactoryProofProduced ∧ t.reasonableActualParkingOrTollCost))
+    (t.satisfactoryProofProduced ∧ t.reasonableActualParkingOrTollCost)) ∧
+  (t.residenceAndBusinessAtDifferentLocations →
+    t.closerResidenceOrBusinessOrCourtDirectedPlaceUsed)
 
 structure IntermediarySubsistenceClaim where
+  notInFullTimeEmploymentOfState : Prop
   absentForTwentyFourHoursOrMore : Prop
   publicServiceAllowanceApplied : Prop
   absentForLessThanTwentyFourHours : Prop
@@ -275,6 +300,7 @@ structure IntermediarySubsistenceClaim where
   fullAbsencePeriodClaimed : Prop
 
 def ValidIntermediarySubsistenceClaim (s : IntermediarySubsistenceClaim) : Prop :=
+  s.notInFullTimeEmploymentOfState ∧
   (s.absentForTwentyFourHoursOrMore → s.publicServiceAllowanceApplied) ∧
   (s.absentForLessThanTwentyFourHours →
     (s.reasonableActualExpensesClaimed ∧ s.corroboratingDocumentsProduced)) ∧
