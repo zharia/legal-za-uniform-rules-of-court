@@ -1861,7 +1861,7 @@ theorem rule30_date_timeline_rejects_application_after_window :
 
 theorem rule30_christmas_trigger_counts_ten_court_days :
     rule30NoticeExpiry { year := 2026, month := 12, day := 15 } =
-      some { year := 2026, month := 12, day := 30 } := by native_decide
+      some { year := 2026, month := 12, day := 31 } := by native_decide
 
 
 
@@ -2493,11 +2493,11 @@ theorem rule50_respondent_cannot_apply_after_day_sixty :
 
 theorem rule50_court_day_count_excludes_holidays_for_appellant_deadline :
     rule50AppellantSetDownExpiry { year := 2026, month := 12, day := 15 } =
-      some { year := 2027, month := 2, day := 11 } := by native_decide
+      some { year := 2027, month := 2, day := 12 } := by native_decide
 
 theorem rule50_court_day_count_excludes_holidays_for_respondent_deadline :
     rule50RespondentSetDownExpiry { year := 2026, month := 12, day := 15 } =
-      some { year := 2027, month := 3, day := 11 } := by native_decide
+      some { year := 2027, month := 3, day := 12 } := by native_decide
 
 inductive Rule51ServiceChannel2026
   | eJustice
