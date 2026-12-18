@@ -215,7 +215,7 @@ alternatives or discretionary outcomes.
 The historical source catalogue contains 35 First Schedule entries and 10 Second
 Schedule entries, including express repeal status. The current 2026 overlay
 adds Form 16B after Form 16A, bringing the current First Schedule to 36 entries.
-Form 16B has a 39-field Lean schema and Markdown working transcription. Working text is available for all 38 active Schedule identifiers: the 23 forms substituted by GN R.3397/2023, 14 additional active forms, and Form 16B under GN R.7531/2026. Current Forms 2 and 2(A) are sourced to GN R.3/2016 and current Form 17 to GN R.1318/2018; the Department portal copies are legacy versions. Form D's body is verified against the Department-hosted original Rules PDF. Independent page-image proofreading, Form 25 primary Gazette retrieval, and field-level form modelling remain outstanding.
+Form 16B has a 39-field Lean schema and Markdown working transcription. Working text is available for all 38 active Schedule identifiers: the 23 forms substituted by GN R.3397/2023, 14 additional active forms, and Form 16B under GN R.7531/2026. Current Forms 2 and 2(A) are sourced to GN R.3/2016 and current Form 17 to GN R.1318/2018; the Department portal copies are legacy versions. Form D's body is verified against the Department-hosted original Rules PDF. Line-by-line proofreading of the active forms, complete field-level schemas and Rule-to-form validation remain outstanding. Form 25's primary Gazette retrieval and page-image comparison were closed on 19 December 2026.
 
 ### A. Rule-by-rule semantic completion
 
@@ -303,7 +303,7 @@ Form 16B has a 39-field Lean schema and Markdown working transcription. Working 
 ### B. Schedules and source traceability
 
 - [x] Transcribe the 15 First Schedule and 8 Second Schedule forms in GN R.3397/2023; independent proofreading and field-level modelling remain open.
-- [x] Transcribe all 14 active forms outside GN R.3397/2023, including the five additional First Schedule forms and Second Schedule Form D. Form 25 remains based on a secondary consolidation pending primary Gazette comparison.
+- [x] Transcribe all 14 active forms outside GN R.3397/2023, including the five additional First Schedule forms and Second Schedule Form D. Form 25's primary Gazette comparison was completed on 19 December 2026; the remaining 37 active form transcriptions still require complete line-by-line body/field proofreading.
 - [x] Transcribe and model Form 16B from GN R.7531/2026. Form G remains expressly repealed.
 - [x] Add current Gazette-derived working transcriptions for Forms 2 and 2(A) (GN R.3/2016) and Form 17 (GN R.1318/2018); identify the DoJ portal PDFs as legacy copies.
 - [x] Verify Second Schedule Form D against the Department-hosted original Rules PDF.
@@ -366,7 +366,7 @@ The source formalisation is complete only when:
 
 The deadline engine now includes Gregorian date/time arithmetic, court-day and clear-day counting, rule-specific excluded dates, month/year arithmetic with explicit month-end policy, forward and backward resolution, and source-linked date specifications for selected periods in Rules 1B, 6, 17, 26, 28–30, 34–38, 43, 45–48, 49A, 50, 51, 53, 57, 58, 68 and 70. It is not yet a complete deadline catalogue: many operative subrules and court-fixed periods remain unconfigured, and the trigger/expiry convention for every existing model still requires source audit.
 
-The Schedule catalogue contains 35 historical First Schedule identities and 10 Second Schedule identities; the current First Schedule overlay contains 36 identities after insertion of Form 16B. Working text is now available for all 38 active Schedule identifiers: 15 First Schedule and 8 Second Schedule forms from GN R.3397/2023, 13 additional active forms outside that instrument, and Form 16B under GN R.7531/2026. The 38-entry Lean catalogue proves identifier coverage and uniqueness, not the correctness, currency or field semantics of each transcription. Remaining form work is independent page-image proofreading of 37 working transcriptions plus Form 16B; legal-currency verification of portal Forms 2, 2(A) and 17; primary Gazette verification of Form 25; field-level schemas and Rule-to-form traceability. Three tariff source gaps remain explicit: Rule 68 items 5(d)(xi) and 10, and Rule 70 Section D4; each is printed as an ellipsis in GN R.6753 and no amount is inferred.
+The Schedule catalogue contains 35 historical First Schedule identities and 10 Second Schedule identities; the current First Schedule overlay contains 36 identities after insertion of Form 16B. Working text is now available for all 38 active Schedule identifiers: 15 First Schedule and 8 Second Schedule forms from GN R.3397/2023, 13 additional active forms outside that instrument, and Form 16B under GN R.7531/2026. The 38-entry Lean catalogue proves identifier coverage and uniqueness, not the correctness, currency or field semantics of each transcription. Remaining form work is line-by-line body/field proofreading of all 38 active transcriptions (a heading/sequence image pass was completed for the 23 GN R.3397 forms), legal-currency verification of portal Forms 2, 2(A) and 17, field-level schemas and Rule-to-form traceability. Form 25's primary Gazette comparison is closed. Three tariff source gaps remain explicit: Rule 68 items 5(d)(xi) and 10, and Rule 70 Section D4; each is printed as an ellipsis in GN R.6753 and no amount is inferred.
 
 The source snapshot remains the 4 July 2025 consolidation with selected later overlays, not a complete current-law consolidation. Material outstanding work includes exhaustive subrule/exception coverage; transcription and validation of Schedule forms; full rule-by-rule mapping of the 123-instrument amendment chronology; local-division calendars and future term schedules; additional one-off public-holiday proclamations; source-location metadata at predicate level; semantic/negative-test audits; ontology/source/code consistency checks; and independent South African procedural-law review. These are substantive source and legal-review dependencies, not tasks that can be closed by a green compiler run.
 
@@ -383,7 +383,7 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
   discretionary court order are represented. Striking out is not automatic.
 - [x] Added machine-checked consequence theorems for the Rule 30 and 30A
   remedy gateways.
-- [ ] Remaining work in Sections 3A–3C remains open: three Gazette tariff ellipses; independent proofreading of the 37 working form transcriptions plus Form 16B; primary Gazette comparison for Form 25; field-level form schemas and Rule-to-form relationships; local-division calendars and independent legal review. Forms 2, 2(A) and 17 now have current Gazette-derived transcriptions; Form D's official body source is verified. Form 6 remains expressly repealed.
+- [ ] Remaining work in Sections 3A–3C remains open: three Gazette tariff ellipses; independent proofreading of the 37 working form transcriptions plus Form 16B; Form 25 primary Gazette comparison (closed 19 December 2026); field-level form schemas and Rule-to-form relationships; local-division calendars and independent legal review. Forms 2, 2(A) and 17 now have current Gazette-derived transcriptions; Form D's official body source is verified. Form 6 remains expressly repealed.
 
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
@@ -556,7 +556,7 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
 - [ ] Model the form fields and Rule-to-form relationships in Lean; the existing catalogue currently establishes identifiers and source provenance, not complete form schemas.
 - [ ] Reconcile the later Form 21 portal/Gazette version and audit subsequent changes before publishing it as a current form.
 
-This is a completed transcription pass, not a completed visual-proofreading or field-modelling pass. The 14 additional active forms and Form 16B now have working text. Form 25 still needs primary Gazette comparison; independent proofreading and legal review remain open.
+This is a completed transcription pass, not a completed visual-proofreading or field-modelling pass. The 14 additional active forms and Form 16B now have working text. Form 25's primary Gazette comparison was closed on 19 December 2026; independent line-by-line proofreading of the other forms and legal review remain open.
 
 
 ## 8. Additional First Schedule source-transcription milestone — 18 December 2026
@@ -568,7 +568,7 @@ This is a completed transcription pass, not a completed visual-proofreading or f
 - [x] Completed working-text transcriptions for all active Schedule form bodies; no active form body remains wholly unsourced.
 - [ ] Independently proofread all 37 Schedule transcriptions and the separate Form 16B transcription against page images; obtain the primary Gazette page for Form 25.
 
-The working-text availability gap is closed. The operative versions of Forms 2, 2(A) and 17 are now sourced to GN R.3/2016 and GN R.1318/2018; Form D's body source is verified. Form 25 still needs primary Gazette comparison. Field-level form modelling, Rule-to-form validation and independent legal review remain open.
+The working-text availability gap is closed. The operative versions of Forms 2, 2(A) and 17 are now sourced to GN R.3/2016 and GN R.1318/2018; Form D's body source is verified. Form 25's primary Gazette comparison was closed on 19 December 2026. Field-level form modelling, Rule-to-form validation and independent legal review remain open.
 
 
 ## 9. Form 21 currency reconciliation — 18 December 2026
