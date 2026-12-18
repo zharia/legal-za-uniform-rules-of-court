@@ -307,7 +307,7 @@ def ValidServiceEvent (s : ServiceEvent) : Prop :=
 
 theorem valid_service_explains_contents (s : ServiceEvent)
     (h : ValidServiceEvent s) : s.contentsExplained :=
-  h.2.2.2.1
+  h.2.2.2.2.1
 
 /-- Rule 4(6): domestic proof of service takes one of the source-recognised forms. -/
 inductive DomesticServiceProof
@@ -381,8 +381,8 @@ structure Rule4ServiceParticulars where
 
 def ValidRule4ServiceParticulars (s : Rule4ServiceParticulars) : Prop :=
   (s.method = .personal →
-    (if s.personUnderLegalDisability then s.deliveredToGuardianOrCurator
-     else s.personallyDeliveredToPerson)) ∧
+    ((s.personUnderLegalDisability → s.deliveredToGuardianOrCurator) ∧
+      (¬ s.personUnderLegalDisability → s.personallyDeliveredToPerson))) ∧
   (s.method = .residenceOrBusiness →
     (s.deliveredAtResidenceOrBusiness ∧
       s.residenceRecipientApparentlyInCharge ∧
@@ -401,11 +401,12 @@ def ValidRule4ServiceParticulars (s : Rule4ServiceParticulars) : Prop :=
         s.serviceInAnotherMannerProvidedByLaw))) ∧
   (s.method = .authorisedAgent → s.writtenAuthorityOfAgent) ∧
   (s.method = .partnershipOrAssociation →
-    (if s.partnershipHasPlaceOfBusiness then
-      (s.deliveredAtResidenceOrBusiness ∧
-        s.residenceRecipientApparentlyInCharge ∧
-        s.residenceRecipientAtLeastSixteen)
-     else s.serviceOnPartnerProprietorChairOrSecretaryInPermittedManner)) ∧
+    ((s.partnershipHasPlaceOfBusiness →
+        (s.deliveredAtResidenceOrBusiness ∧
+          s.residenceRecipientApparentlyInCharge ∧
+          s.residenceRecipientAtLeastSixteen)) ∧
+      (¬ s.partnershipHasPlaceOfBusiness →
+        s.serviceOnPartnerProprietorChairOrSecretaryInPermittedManner))) ∧
   (s.method = .localAuthorityOrStatutoryBody →
     s.localAuthorityOrBodyPermittedOfficerServed) ∧
   (s.method = .jointRepresentativeParties → s.eachJointRepresentativeServed) ∧
