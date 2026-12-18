@@ -61,7 +61,7 @@ The executable model is split across `lean/SouthAfricanUniformRules.lean`, `lean
 - [x] Rule 3A: six-week advance notice and supporting affidavit/document predicates.
 - [x] Rule 7: authority-to-act challenge routes and the late-challenge leave/good-cause/pre-judgment conditions.
 - [x] Rule 10: plaintiff joinder predicates, including common substantial questions of law or fact.
-- [x] Rule 15: source-indexed and identified as a rule requiring party-status continuity treatment (operative model remains outstanding).
+- [x] Rule 15: proceedings do not terminate solely because of death, marriage or another change of party status.
 - [x] Rules 17–18: combined-summons response timing and material-facts/numbered-paragraph pleading constraints.
 - [x] Rules 26–27: five-day bar notice, default condition, extension and good-cause condonation model.
 - [x] Rules 30/30A: irregular-step challenge windows and ten-day non-compliance notice.
