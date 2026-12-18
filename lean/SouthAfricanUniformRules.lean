@@ -253,19 +253,22 @@ def registrarProcessWindow (minute : Nat) (isWeekendOrHoliday : Bool)
 theorem process_window_excludes_after_15h (minute : Nat)
     (h : registrarProcessWindow minute false false) :
     minute < 15 * 60 := by
-  rcases h with ⟨_, hwindow⟩
-  rcases hwindow with hmorning | hafternoon
+  unfold registrarProcessWindow at h
+  simp at h
+  rcases h with hmorning | hafternoon
   · omega
   · omega
 
 
 theorem notice_of_intention_to_defend_may_be_delivered_at_1530 :
     registrarProcessWindow (15 * 60 + 30) false true := by
-  decide
+  unfold registrarProcessWindow
+  norm_num
 
 theorem notice_of_intention_to_defend_window_closes_at_1600 :
     ¬ registrarProcessWindow (16 * 60) false true := by
-  decide
+  unfold registrarProcessWindow
+  norm_num
 
 structure RegistrarExceptionalAcceptance where
   acceptedOutsideOrdinaryHours : Prop
