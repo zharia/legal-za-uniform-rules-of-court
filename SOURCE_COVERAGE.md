@@ -66,7 +66,8 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 45A | Suspension of orders by the court | 4178 | Partial model |
 | 46 | Execution – Immovable property | 4187 | Partial model |
 | 46A | Execution against residential immovable property | 4491 | Partial model |
-| 47 | Security for costs | 4690 | Partial model |\n| 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
+| 47 | Security for costs | 4690 | Partial model |
+| 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
 | 48 | Review of taxation | 4723 | Partial model |
 | 49 | Civil appeals from the High Court | 4796 | Catalogue only |
 | 49A | Criminal appeals to the full court | 4986 | Catalogue only |
@@ -85,7 +86,8 @@ Markdown lines). Line numbers refer to that Markdown file, not the source PDF.
 | 61 | Interpretation of evidence | 5793 | Partial model |
 | 62 | Filing, preparation and inspection of documents | 5811 | Partial model |
 | 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Partial model |
-| 64 | Destruction of documents | 5916 | Partial model |\n| 64A | Transfer of criminal records to archives | 5922 | Partial model |
+| 64 | Destruction of documents | 5916 | Partial model |
+| 64A | Transfer of criminal records to archives | 5922 | Partial model |
 | 65 | Commissioners of the Court | 5931 | Partial model |
 | 66 | Duration of writs of execution | 5944 | Partial model |
 | 67 | Tariff of court fees | 5953 | Catalogue only |
