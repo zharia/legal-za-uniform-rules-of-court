@@ -434,3 +434,12 @@ The source formalisation is complete only when:
 - [x] Rule 49A(1)(a): 10-court-day criminal appeal notice after leave to appeal.
 - [x] Rule 51(5)(a): 10-court-day hearing-notice lead time for section 309C applications.
 - [x] Verified the new date examples in [CI #365](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50367274353).
+
+
+## 23. Rule 46 immovable-execution sale calendar (18 December 2026)
+
+- [x] Modelled the 45-court-day minimum between service of attachment notice and sale.
+- [x] Modelled the 10-court-day reserve-price stipulation period for preferent creditors and other entities.
+- [x] Modelled the 5–15-court-day publication window and the 10/15/20/25/35-court-day sheriff/execution-creditor sale-preparation milestones.
+- [x] Added the 24-hour notice period for applications to modify conditions of sale.
+- [ ] Verify Rule 46 date examples against the full Lean build.
