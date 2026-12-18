@@ -246,7 +246,7 @@ def ValidMediationNotice (m : MediationNotice) : Prop :=
 
 theorem mediation_notice_is_not_filed_with_registrar
     (m : MediationNotice) (h : ValidMediationNotice m) :
-    m.notFiledWithRegistrar := h.2.2.2.2.2
+    m.notFiledWithRegistrar := h.2.2.2.2
 
 structure MediationReferral where
   partiesAgree : Prop
