@@ -254,11 +254,9 @@ theorem process_window_excludes_after_15h (minute : Nat)
     (h : registrarProcessWindow minute false false) :
     minute < 15 * 60 := by
   rcases h with ⟨_, hwindow⟩
-  rcases hwindow with hdefend | hhours
-  · cases hdefend
-  · rcases hhours with hmorning | hafternoon
-    · omega
-    · omega
+  rcases hwindow with hmorning | hafternoon
+  · omega
+  · omega
 
 
 theorem notice_of_intention_to_defend_may_be_delivered_at_1530 :
@@ -273,12 +271,13 @@ structure RegistrarExceptionalAcceptance where
   acceptedOutsideOrdinaryHours : Prop
   exceptionalCircumstances : Prop
   judgeDirectedAcceptance : Prop
+  acceptedAtTimeDirectedByJudge : Prop
 
 def ValidRegistrarExceptionalAcceptance
     (a : RegistrarExceptionalAcceptance) : Prop :=
   (a.acceptedOutsideOrdinaryHours →
     (a.exceptionalCircumstances ∨ a.judgeDirectedAcceptance)) ∧
-  (a.judgeDirectedAcceptance → a.acceptedOutsideOrdinaryHours)
+  (a.judgeDirectedAcceptance → a.acceptedAtTimeDirectedByJudge)
 
 structure Rule2GazetteNotice where
   termsAndSessionsDeterminedByChiefJustice : Prop
@@ -296,7 +295,18 @@ structure Rule2OutOfTermSitting where
 
 def ValidRule2OutOfTermSitting (s : Rule2OutOfTermSitting) : Prop :=
   s.sittingDuringRecessOrOtherPrescribedTime →
-    (s.judgePresidentDirectsSitting ∧ s.expedientOrInterestsOfJustice)
+    s.judgePresidentDirectsSitting
+
+structure Rule2AlternativeTimeOrPlaceSitting where
+  sittingAtOtherTimeOrPlace : Prop
+  expedientOrInterestsOfJustice : Prop
+  judgePresidentDirectsAlternativeSitting : Prop
+
+def ValidRule2AlternativeTimeOrPlaceSitting
+    (s : Rule2AlternativeTimeOrPlaceSitting) : Prop :=
+  s.sittingAtOtherTimeOrPlace →
+    (s.expedientOrInterestsOfJustice ∧
+      s.judgePresidentDirectsAlternativeSitting)
 
 /-- Modes of service expressly enumerated in Rule 4(1)(a). -/
 inductive ServiceMethod
