@@ -337,6 +337,7 @@ The First Schedule contains forms for procedural notices, summonses, discovery, 
 - Conditions of sale in execution
 - Notice relating to taxation of a bill of costs
 - Notice of agreement or opposition to mediation
+- **Form 16B — Subpoena in criminal proceedings** (inserted by GN R.7531, effective 3 July 2026; follows Form 16A)
 
 ### Second Schedule
 
@@ -406,3 +407,59 @@ Where these matters are required, they must be added as separately sourced exten
 ## 10. Primary source
 
 - [Uniform Rules of Court](Uniform-Rules-of-Court.md) — supplied SAFLII consolidation, 180 pages, stated as updated to 4 July 2025.
+
+
+## 11. Versioned amendment ontology (2025–2026)
+
+The 4 July 2025 consolidation remains the immutable base text. The current-law extension is a sequence of dated overlays recorded in [AMENDMENT_REGISTER.md](AMENDMENT_REGISTER.md), not a silently rewritten consolidation.
+
+| Instrument | Effective date | Ontology impact |
+|---|---:|---|
+| GN R.6230, GG 52750 | 4 July 2025 | Rule 41A mediation election notices and urgent dispensation; Rule 68A intermediary remuneration/travel/subsistence; Rule 70 tariff additions for scanning and portal upload |
+| GN R.6504, GG 53149 | 19 September 2025 | Rule 1 class-action definition; Rule 70 taxation procedure |
+| GN R.6753, GG 53572 | 28 November 2025 | Rule 68 sheriff tariff and Rule 70 attorney tariff replacement |
+| GN R.6975, GG 53897 | 30 January 2026 | E-Justice vocabulary and Rules 1A/1B, 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62 |
+| GN R.7531, GG 54757 | 3 July 2026 | Rule 54 substitution and First Schedule Form 16B insertion |
+| GN R.7532, GG 54757 | 3 July 2026 | Rule 49(13) security-for-appeal-costs application on good cause |
+
+### E-Justice concepts
+
+The amendment vocabulary introduces or operationalises:
+
+- **E-Justice system:** court-specific electronic process environment; applicability depends on operational status in the relevant court.
+- **Registered user:** a person registered for the system, with maintained email/contact details and update duties.
+- **Electronic communication / electronic mail address:** defined channels for filing, service and notifications.
+- **PDF document:** the standard electronic filing format, subject to express exceptions for exhibits/attachments and oversized documents capable of compliant segmentation.
+- **Filing receipt / system notification:** evidence used to determine deemed delivery or filing.
+- **Rejected document:** a filing rejected by the registrar with reasons and a prescribed correction path; rejection does not itself extend underlying rule deadlines.
+- **Service desk:** assistance for registration, scanning/PDF conversion, filing/lodging, access and copying.
+- **Conventional fallback:** the required path where the system is unavailable or a rule/exemption directs a non-electronic method.
+
+These are not universal assumptions that every division has an operational system. Local implementation status remains external, versioned data.
+
+### Class-action concept
+
+The Rule 1 class-action definition inserted by GN R.6504 requires a representative action for a class with substantially similar common issues of fact or law, with class members bound by the outcome of those common issues. The representative may also be a class member; that possibility is not a mandatory condition.
+
+### Criminal subpoena and Form 16B concepts
+
+GN R.7531 substitutes Rule 54 and inserts Form 16B after Form 16A. The resulting ontology includes:
+
+- indictment issuer (DPP or private prosecutor/legal representative);
+- criminal subpoena issuer, registrar issue, sheriff service and return of service;
+- personal, substituted, affixed-door and witness-agreed electronic service;
+- unique court reference/case number, appearance particulars and witness identifiers;
+- witness/guardian contact information and production-of-evidence list;
+- section 158 audiovisual testimony option, link transmission and proof;
+- address-change and attendance duties, witness fees and non-compliance consequences.
+
+The repository's [Form 16B working transcription](forms/FORM_16B_CRIMINAL_SUBPOENA.md) is an accessible Markdown template, not an official facsimile. The Gazette form remains authoritative.
+
+### Appeal-security concept
+
+GN R.7532 replaces the automatic Rule 49(13) appellant-security requirement with an application by a party desiring security, on good cause, to the court granting leave or the appeal court. If security is ordered, the registrar fixes its amount. The ontology must not encode security as an automatic condition precedent to every appeal.
+
+### Version and legal-effect invariant
+
+A current-law query must select the base text plus all overlays effective on the relevant date and jurisdiction. Historical rules, repeals, replacement tariffs and operational e-Justice status must remain separately addressable. The amendment register is a research index, not a substitute for a consolidated official rule text or independent legal review.
+
