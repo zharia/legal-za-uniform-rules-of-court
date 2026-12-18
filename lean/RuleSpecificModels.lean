@@ -1750,7 +1750,7 @@ The three periods are represented as court-day counts under Rule 1. The next-cou
 def rule30CourtDayDeadlineSpecification (amount : Nat)
     (triggerDescription : String) : DeadlineSpecification :=
   { authority := { number := 30, subrule := some 2 }
-    requirement := { amount := amount, unit := .courtDays, startsAfterTrigger := true }
+    requirement := { amount := amount, unit := rule1DefaultDayUnit, startsAfterTrigger := true }
     triggerDescription := triggerDescription
     excludedDays := []
     excludesPublicHolidays := true
@@ -1870,7 +1870,7 @@ theorem rule30_christmas_trigger_counts_ten_court_days :
 def ruleCourtDayDeadlineSpecification (ruleNumber subrule amount : Nat)
     (triggerDescription : String) : DeadlineSpecification :=
   { authority := { number := ruleNumber, subrule := some subrule }
-    requirement := { amount := amount, unit := .courtDays, startsAfterTrigger := true }
+    requirement := { amount := amount, unit := rule1DefaultDayUnit, startsAfterTrigger := true }
     triggerDescription := triggerDescription
     excludedDays := []
     excludesPublicHolidays := true
@@ -1906,7 +1906,7 @@ def eJusticeRejectionNoticeDeadlineSpecification : DeadlineSpecification :=
 
 def eJusticeCorrectedResubmissionDeadlineSpecification : DeadlineSpecification :=
   { authority := { number := 1, suffix := "B", subrule := some 14 }
-    requirement := { amount := 1, unit := .courtDays, startsAfterTrigger := true }
+    requirement := { amount := 1, unit := rule1DefaultDayUnit, startsAfterTrigger := true }
     triggerDescription := "date the party receives notice of rejection"
     excludedDays := []
     excludesPublicHolidays := true
@@ -1969,7 +1969,7 @@ def rule6SeasonalExclusionDatesForSearch
 def rule6CourtDayDeadlineSpecification
     (subrule amount : Nat) (triggerDescription : String) : DeadlineSpecification :=
   { authority := { number := 6, subrule := some subrule }
-    requirement := { amount := amount, unit := .courtDays, startsAfterTrigger := true }
+    requirement := { amount := amount, unit := rule1DefaultDayUnit, startsAfterTrigger := true }
     triggerDescription := triggerDescription
     excludedDays := []
     excludesPublicHolidays := true
