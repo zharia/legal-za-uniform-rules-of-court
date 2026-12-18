@@ -84,19 +84,24 @@ def ValidCriminalContemptFineExecution
 structure CriminalChangeOfTrialPlaceApplication where
   applicationOnNotice : Prop
   madeByAttorneyGeneralOrAccused : Prop
-  courtMakesOrderAsItDeemsFit : Prop
 
 def ValidCriminalChangeOfTrialPlaceApplication
     (a : CriminalChangeOfTrialPlaceApplication) : Prop :=
   a.applicationOnNotice ∧ a.madeByAttorneyGeneralOrAccused
 
+def CourtMayOrderChangeOfTrialPlace
+    (a : CriminalChangeOfTrialPlaceApplication) : Prop :=
+  ValidCriminalChangeOfTrialPlaceApplication a
+
 structure CircuitCourtClosingWarrantReturn where
   circuitCourtClosed : Prop
+  allExecutionWarrantsIncludedInList : Prop
   registrarTransmitsListOfExecutionWarrantsToSheriff : Prop
 
 def ValidCircuitCourtClosingWarrantReturn
     (r : CircuitCourtClosingWarrantReturn) : Prop :=
   r.circuitCourtClosed →
+    r.allExecutionWarrantsIncludedInList ∧
     r.registrarTransmitsListOfExecutionWarrantsToSheriff
 
 structure CircuitExecutionAfterRecordDeposit where
