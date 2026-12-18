@@ -1684,6 +1684,129 @@ theorem rule30_challenge_requires_three_numeric_time_limits
   exact ⟨hNotice, hCure, hAfter, hWithin⟩
 
 
+/-! Rule 30(2) date-level deadline model.
+The three periods are represented as calendar-day counts, with the Rule 1
+next-court-day adjustment selected explicitly for the expiry of each period.
+-/
+
+def rule30CalendarDeadlineSpecification (amount : Nat)
+    (triggerDescription : String) : DeadlineSpecification :=
+  { authority := { number := 30, subrule := some 2 }
+    requirement := { amount := amount, unit := .calendarDays, startsAfterTrigger := true }
+    triggerDescription := triggerDescription
+    excludedDays := []
+    excludesPublicHolidays := false
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def rule30NoticeDeadlineSpecification : DeadlineSpecification :=
+  rule30CalendarDeadlineSpecification 10
+    "date applicant became aware of the irregularity"
+
+def rule30CurePeriodSpecification : DeadlineSpecification :=
+  rule30CalendarDeadlineSpecification 10
+    "date written notice of irregularity was delivered"
+
+def rule30ApplicationWindowSpecification : DeadlineSpecification :=
+  rule30CalendarDeadlineSpecification 15
+    "expiry of the ten-day cure period"
+
+def rule30NoticeExpiry (knowledgeDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule30NoticeDeadlineSpecification
+    knowledgeDate 20 .nextCourtDay 15
+
+def rule30CureExpiry (noticeDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule30CurePeriodSpecification
+    noticeDate 20 .nextCourtDay 15
+
+def rule30ApplicationExpiry (noticeDate : GregorianDate) : Option GregorianDate := do
+  let cureExpiry ← rule30CureExpiry noticeDate
+  resolveSouthAfricanDeadlineExpiry rule30ApplicationWindowSpecification
+    cureExpiry 25 .nextCourtDay 15
+
+def gregorianDateOnOrBefore (left right : GregorianDate) : Bool :=
+  match gregorianOrdinal left, gregorianOrdinal right with
+  | some l, some r => l ≤ r
+  | _, _ => false
+
+def gregorianDateStrictlyAfter (left right : GregorianDate) : Bool :=
+  match gregorianOrdinal left, gregorianOrdinal right with
+  | some l, some r => r < l
+  | _, _ => false
+
+structure Rule30ChallengeDates where
+  applicantTookKnowingFurtherStep : Bool
+  writtenNoticeDelivered : Bool
+  applicationDelivered : Bool
+  knowledgeDate : GregorianDate
+  noticeDate : GregorianDate
+  applicationDate : GregorianDate
+  deriving DecidableEq, Repr
+
+def ValidRule30ChallengeDates (t : Rule30ChallengeDates) : Bool :=
+  !t.applicantTookKnowingFurtherStep &&
+    t.writtenNoticeDelivered &&
+    t.applicationDelivered &&
+    gregorianDateOnOrBefore t.knowledgeDate t.noticeDate &&
+    match rule30NoticeExpiry t.knowledgeDate with
+    | none => false
+    | some noticeDeadline =>
+        gregorianDateOnOrBefore t.noticeDate noticeDeadline &&
+          match rule30CureExpiry t.noticeDate with
+          | none => false
+          | some cureExpiry =>
+              gregorianDateStrictlyAfter t.applicationDate cureExpiry &&
+                match rule30ApplicationExpiry t.noticeDate with
+                | none => false
+                | some applicationDeadline =>
+                    gregorianDateOnOrBefore t.applicationDate applicationDeadline
+
+theorem rule30_notice_expiry_uses_ten_calendar_days :
+    rule30NoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 3, day := 30 } := by decide
+
+theorem rule30_cure_expiry_counts_ten_calendar_days :
+    rule30CureExpiry { year := 2026, month := 3, day := 30 } =
+      some { year := 2026, month := 4, day := 9 } := by decide
+
+theorem rule30_application_expiry_counts_fifteen_days_after_cure :
+    rule30ApplicationExpiry { year := 2026, month := 3, day := 30 } =
+      some { year := 2026, month := 4, day := 24 } := by decide
+
+theorem rule30_date_timeline_accepts_last_day_of_application_window :
+    ValidRule30ChallengeDates
+      { applicantTookKnowingFurtherStep := false
+        writtenNoticeDelivered := true
+        applicationDelivered := true
+        knowledgeDate := { year := 2026, month := 3, day := 20 }
+        noticeDate := { year := 2026, month := 3, day := 30 }
+        applicationDate := { year := 2026, month := 4, day := 24 } } = true := by decide
+
+theorem rule30_date_timeline_rejects_late_notice :
+    ValidRule30ChallengeDates
+      { applicantTookKnowingFurtherStep := false
+        writtenNoticeDelivered := true
+        applicationDelivered := true
+        knowledgeDate := { year := 2026, month := 3, day := 20 }
+        noticeDate := { year := 2026, month := 3, day := 31 }
+        applicationDate := { year := 2026, month := 4, day := 24 } } = false := by decide
+
+theorem rule30_date_timeline_rejects_application_after_window :
+    ValidRule30ChallengeDates
+      { applicantTookKnowingFurtherStep := false
+        writtenNoticeDelivered := true
+        applicationDelivered := true
+        knowledgeDate := { year := 2026, month := 3, day := 20 }
+        noticeDate := { year := 2026, month := 3, day := 30 }
+        applicationDate := { year := 2026, month := 4, day := 25 } } = false := by decide
+
+theorem rule30_date_timeline_applies_rule1_extension_to_christmas_deadline :
+    rule30NoticeExpiry { year := 2026, month := 12, day := 15 } =
+      some { year := 2026, month := 12, day := 28 } := by decide
+
+
+
 
 /-! ## Rule 1B — upload, hyperlink, outage and rejection controls
 Source: GN R.6975, GG 53897, Rule 1B(4), (5), (12)–(14), effective
