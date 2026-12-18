@@ -26,6 +26,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `AMENDMENT_REGISTER.md` | Gazette amendment register, commencement dates, tariff overlays and unresolved source gaps |
 | `docs/AMENDMENT_CHRONOLOGY.md` | 123-instrument chronology from 1965 through July 2026 |
 | `docs/AMENDMENT_IMPACT_MAP.md` | Extracted rule/form impact mapping for the 123-instrument chronology, with unmapped notices identified |
+| `docs/LOCAL_DIVISION_DIRECTIVES.md` | Official Judiciary directive-index inventory for all nine High Court Divisions |
 | `docs/OUTSTANDING_COMPLETION_BOUNDARY.md` | Evidence and disposition for each outstanding acceptance criterion |
 | `docs/PUBLIC_HOLIDAY_CALENDAR.md` | Public holiday declarations and 2021–2036 court terms |
 | `docs/DEADLINE_CALENDAR_MODEL.md` | Gregorian date-based deadline counting and Rule 1 adjustment |
