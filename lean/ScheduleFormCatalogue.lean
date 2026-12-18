@@ -148,6 +148,12 @@ theorem first_schedule_effective_2026_contains_thirty_six_entries :
     firstScheduleRecordsEffective2026.length = 36 := by
   simp [firstScheduleRecordsEffective2026, first_schedule_contains_thirty_five_entries]
 
+
+theorem current_first_schedule_records_match_effective_form_ids :
+    firstScheduleRecordsEffective2026.map ScheduleEntryRecord.form =
+      firstScheduleFormsEffective2026 := by
+  decide
+
 inductive Form16BField
   | division
   | caseNumber
