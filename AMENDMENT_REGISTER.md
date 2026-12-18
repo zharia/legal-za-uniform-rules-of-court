@@ -117,3 +117,15 @@ GN R.7532, GG 54757, effective 3 July 2026, replaces Rule 49(13): security is no
 ## Source hierarchy and legal caution
 
 Primary Government Gazette instruments and Department of Justice / Rules Board records take precedence over third-party consolidations. This register is research and engineering provenance, not legal advice. Compilation proves only that the Lean source type-checks; it does not certify legal correctness or completeness.
+
+
+## Current proposals — not enacted law (research cut-off 18 December 2026)
+
+The following invitations to comment are published by the Rules Board. They are recorded for horizon scanning only and must **not** be applied as operative Uniform Rules unless and until a final Gazette amendment is published and its commencement date is verified.
+
+| Proposal | Publication | Proposed subject | Comment deadline | Status at cut-off |
+|---|---:|---|---:|---|
+| [Proposed amendments to Uniform Rules 1 and 4 and Magistrates' Courts Rules 2 and 9 (service of process)](https://www.justice.gov.za/rules_board/invite/20261210-RB-InviteToComment-URC1_URC4_MCR2_MCR9.pdf) | 10 December 2026 | New/changed service definitions; new Rule 4(1A), proposed Rule 4(1B) provisions and Rule 4(1C); access-controlled premises, returns of service, supplementary notification and service at sheriff's office; ancillary changes | 27 February 2027 | Open invitation to comment; proposal only |
+| [Proposed online-portal interpleader tariff item for sheriffs](https://www.justice.gov.za/rules_board/RB_Comment.html) | 11 December 2026 | Proposed amendment to Uniform Rule 68 item 16 and Magistrates' Courts tariff Table C item 26 for sheriff registration of interpleaders on an online court portal | 12 February 2027 | Open invitation to comment; proposal only |
+
+The official [Rules Board invitations-to-comment page](https://www.justice.gov.za/rules_board/RB_Comment.html) is the current source for proposal status. These proposals do not alter the effective-law model as at 18 December 2026.
