@@ -32,7 +32,7 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 - GN R.3397, GG 48571 (12 May 2023), High Court amendments and Schedule forms: https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf
 - GN R.6975, GG 53897 (24 December 2025), High Court amendments: https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf
 - GN R.6753, GG 53572 (24 October 2025), Rules 68 and 70 tariffs: https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf
-- GN R.7532, GG 54757 (29 May 2026), Rule 49(13): https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf
+- GN R.7532, GG 54757 (29 May 2026), Rule 49(13): https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf
 - GN R.7531, GG 54757 (29 May 2026), Rule 54 and Form 16B: https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf
 - GN R.6230, GG 52750 (30 May 2025), Rules 41A, 68A and 70: https://justice.gov.za/legislation/notices/2025/20250530-gg52750rg11838gon6230-RB-HC.pdf
 - Department of Justice notices archive (2026): https://justice.gov.za/legislation/notices/notice_list.html
