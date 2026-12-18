@@ -8,6 +8,7 @@
 - [Public Holidays Amendment Act 48 of 1995](https://www.gov.za/documents/public-holidays-amendment-act), which inserted section 2A. The President may declare an additional public holiday by proclamation in the Gazette.
 - [South African Government annual public-holiday calendar](https://www.gov.za/about-sa/public-holidays), checked for 2026 and 2027.
 - [Directive 2/2019 — Determination of sittings of the specific courts](https://www.judiciary.org.za/index.php/judiciary/superior-courts/superior-court-terms?download=2976%3Adirective-2-2019-determination-of-sittings-of-the-specific-courts-2021-2027), Notice 401 of 2019, GG 42605. It determines Superior Court terms for 2021–2027, excluding the Constitutional Court, Supreme Court of Appeal and Labour Appeal Court.
+- [Directive 1/2025 — Determination of sittings of the specific courts](https://www.judiciary.org.za/images/Directives/Directives_2025/Chief_Justice/52851_12-6_OfficeChiefJustice_Separate.pdf), Notice 6309 of 2025, GG 52851, 12 June 2025. It determines terms for 2028–2036 for the Superior Courts specified in the directive, with the Constitutional Court, Supreme Court of Appeal and Labour Appeal Court retaining their own rules' terms.
 
 ## Recurring statutory public holidays
 
@@ -74,6 +75,49 @@ Directive 2/2019, GG 42605, publishes the following term/recess windows for Supe
 
 The directive applies to the Superior Courts other than the Constitutional Court, Supreme Court of Appeal and Labour Appeal Court. It therefore supplies the published national schedule relevant to the High Court, Labour Court and Land Court. It does not encode every division's local practice directive, special recess-duty roster, urgent-court arrangements or later annual replacement schedule. The excluded courts require their own calendars.
 
+### Published Superior Court terms, 2028–2036
+
+Directive 1/2025, GG 52851, publishes a further 36 term/recess windows. The dates below are the gazetted schedule; the four term windows for each year are stored separately in Lean.
+
+| Year | Term | Sitting term | Recess |
+|---:|---:|---|---|
+| 2028 | 1 | 17 January – 26 March | 27 March – 9 April |
+| 2028 | 2 | 10 April – 18 June | 19 June – 16 July |
+| 2028 | 3 | 17 July – 17 September | 18 September – 1 October |
+| 2028 | 4 | 2 October – 3 December | 4 December – 15 January 2029 |
+| 2029 | 1 | 16 January – 27 March | 28 March – 11 April |
+| 2029 | 2 | 12 April – 21 June | 22 June – 20 July |
+| 2029 | 3 | 21 July – 22 September | 23 September – 7 October |
+| 2029 | 4 | 8 October – 9 December | 10 December – 20 January 2030 |
+| 2030 | 1 | 21 January – 31 March | 1 April – 14 April |
+| 2030 | 2 | 15 April – 23 June | 24 June – 21 July |
+| 2030 | 3 | 22 July – 22 September | 23 September – 6 October |
+| 2030 | 4 | 7 October – 8 December | 9 December – 19 January 2031 |
+| 2031 | 1 | 20 January – 30 March | 31 March – 13 April |
+| 2031 | 2 | 14 April – 22 June | 23 June – 20 July |
+| 2031 | 3 | 21 July – 21 September | 22 September – 5 October |
+| 2031 | 4 | 6 October – 7 December | 8 December – 18 January 2032 |
+| 2032 | 1 | 19 January – 28 March | 29 March – 11 April |
+| 2032 | 2 | 12 April – 20 June | 21 June – 18 July |
+| 2032 | 3 | 19 July – 19 September | 20 September – 3 October |
+| 2032 | 4 | 4 October – 5 December | 6 December – 16 January 2033 |
+| 2033 | 1 | 17 January – 27 March | 28 March – 10 April |
+| 2033 | 2 | 11 April – 19 June | 20 June – 17 July |
+| 2033 | 3 | 18 July – 18 September | 19 September – 2 October |
+| 2033 | 4 | 3 October – 4 December | 5 December – 15 January 2034 |
+| 2034 | 1 | 16 January – 26 March | 27 March – 9 April |
+| 2034 | 2 | 10 April – 18 June | 19 June – 16 July |
+| 2034 | 3 | 17 July – 17 September | 18 September – 1 October |
+| 2034 | 4 | 2 October – 3 December | 4 December – 15 January 2035 |
+| 2035 | 1 | 16 January – 27 March | 28 March – 11 April |
+| 2035 | 2 | 12 April – 21 June | 22 June – 20 July |
+| 2035 | 3 | 21 July – 22 September | 23 September – 7 October |
+| 2035 | 4 | 8 October – 9 December | 10 December – 20 January 2036 |
+| 2036 | 1 | 21 January – 30 March | 31 March – 13 April |
+| 2036 | 2 | 14 April – 22 June | 23 June – 20 July |
+| 2036 | 3 | 21 July – 21 September | 22 September – 5 October |
+| 2036 | 4 | 6 October – 7 December | 8 December – 18 January 2037 |
+
 ### Easter recesses
 
 The same directive separately specifies these Easter recess periods. They are modelled as a distinct status and take precedence over the broader term/recess window when dates overlap.
@@ -88,6 +132,20 @@ The same directive separately specifies these Easter recess periods. They are mo
 | 2026 | 3–6 April |
 | 2027 | 26–29 March |
 
+The Directive 1/2025 schedule separately specifies the following Easter recess periods for 2028–2036:
+
+| Year | Easter recess |
+|---:|---|
+| 2028 | 14–17 April |
+| 2029 | 30 March – 2 April |
+| 2030 | 19–22 April |
+| 2031 | 11–14 April |
+| 2032 | 26–29 March |
+| 2033 | 15–18 April |
+| 2034 | 7–10 April |
+| 2035 | 23–26 March |
+| 2036 | 11–14 April |
+
 The source schedule prints 22 January 2024 both as the end of the 2023 fourth-term recess and the start of the 2024 first term. The model deliberately returns a `termRecessBoundary` status for that date instead of silently choosing one side. This is a source-calendar ambiguity requiring confirmation against any later Chief Justice directive or applicable local practice direction.
 
 
@@ -100,7 +158,7 @@ The source schedule prints 22 January 2024 both as the end of the 2023 fourth-te
 - the ten verified nationwide proclamation dates listed above;
 - explicit caller-supplied additional dates for later or geographically specific proclamations;
 - inclusive date-ordered calendar generation for deadline counting and Rule 2 term-boundary calculations;
-- the 2021–2027 published Superior Court term/recess windows and seven Easter recess periods.
+- the 2021–2036 published Superior Court term/recess windows (64 entries) and sixteen Easter recess periods from Directives 2/2019 and 1/2025.
 
 The build contains proofs for 2026 and 2027 Easter dates, Good Friday and Family Day, Sunday-observed holidays, the 2026 election-day proclamation, and term/recess boundaries.
 
@@ -109,5 +167,5 @@ The build contains proofs for 2026 and 2027 Easter dates, Good Friday and Family
 - The one-off proclamation catalogue is not a complete 1995–2026 historical list.
 - Future proclamations must be added when gazetted; they are not inferred.
 - Provincial/territorially limited declarations require a jurisdiction-aware calendar extension.
-- Annual Superior Court term windows beyond 2027 and division-specific practice directives/recess-duty arrangements remain to be added.
+- Superior Court term windows beyond 2036 and division-specific practice directives/recess-duty arrangements remain to be added.
 - A court term/recess status is not itself a substitute for the Rules' definition of a court day. The statutory public-holiday/weekend calendar and the sitting-term calendar are kept distinct.
