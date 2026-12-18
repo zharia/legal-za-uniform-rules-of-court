@@ -457,12 +457,12 @@ inductive SheriffTariffItem
 /-- Amounts are in South African cents and reflect only the listed entries
     visible in the supplied 4 July 2025 consolidation. -/
 def sheriffTariffCents : SheriffTariffItem → Nat
-  | .registration => 1600
-  | .service => 9900
-  | .attemptedService => 7400
-  | .travelPerKilometre => 750
-  | .separateDocument => 1600
-  | .urgentAdditionalFee => 33000
+  | .registration => 1700
+  | .service => 10500
+  | .attemptedService => 7800
+  | .travelPerKilometre => 800
+  | .separateDocument => 1700
+  | .urgentAdditionalFee => 35000
 
 structure SheriffAccount where
   inFormaPauperisService : Prop
@@ -609,27 +609,27 @@ def rule68ImmovableSaleCommissionCents (proceedsCents : Nat) : Nat :=
 def rule68MovableSaleCommissionCents (proceedsCents : Nat) : Nat :=
   let firstBand := min proceedsCents 1500000
   let balance := proceedsCents - firstBand
-  min 63400
+  min 1444400
     (rule68PercentOfCents firstBand 900 +
       rule68PercentOfCents balance 600)
 
 def rule68MovablePaymentOnPresentationCommissionCents
     (amountPaidCents : Nat) : Nat :=
   if amountPaidCents = 0 then 0
-  else min 97400 (max 10000 (rule68PercentOfCents amountPaidCents 900))
+  else min 103200 (max 10600 (rule68PercentOfCents amountPaidCents 900))
 
 def rule68MovableWithdrawalAfterAttachmentCommissionCents
     (propertyValueCents writAmountCents : Nat) : Nat :=
-  min 67200
+  min 71200
     (rule68PercentOfCents (min propertyValueCents writAmountCents) 300)
 
 def rule68MovablePaymentAfterAttachmentCommissionCents
     (amountPaidCents : Nat) : Nat :=
   if amountPaidCents = 0 then 0
-  else min 97400 (max 10000 (rule68PercentOfCents amountPaidCents 900))
+  else min 103200 (max 10600 (rule68PercentOfCents amountPaidCents 900))
 
 def rule68MoneyExecutionCommissionCents (amountTakenCents : Nat) : Nat :=
-  min 97400 (rule68PercentOfCents amountTakenCents 900)
+  min 103200 (rule68PercentOfCents amountTakenCents 900)
 
 theorem rule68_immovable_sale_commission_has_R3000_minimum :
     rule68ImmovableSaleCommissionCents 10000 = 300000 := by decide
@@ -637,20 +637,14 @@ theorem rule68_immovable_sale_commission_has_R3000_minimum :
 theorem rule68_immovable_sale_commission_has_R40000_cap :
     rule68ImmovableSaleCommissionCents 1000000000 = 4000000 := by decide
 
-theorem rule68_movable_sale_commission_has_R634_cap :
-    rule68MovableSaleCommissionCents 100000000 = 63400 := by decide
-
-/-- The supplied text's 9% first R15,000 band equals R1,350, already above
-    its stated R634 cap. The implementation applies the express cap and keeps
-    this internal tariff inconsistency visible rather than silently amending it. -/
-theorem rule68_movable_sale_first_band_exceeds_stated_cap :
-    rule68PercentOfCents 1500000 900 > 63400 := by decide
+theorem rule68_movable_sale_commission_has_R14444_cap :
+    rule68MovableSaleCommissionCents 100000000 = 1444400 := by decide
 
 theorem rule68_movable_payment_commission_has_R100_minimum :
-    rule68MovablePaymentOnPresentationCommissionCents 1000 = 10000 := by decide
+    rule68MovablePaymentOnPresentationCommissionCents 1000 = 10600 := by decide
 
-theorem rule68_movable_payment_commission_has_R974_cap :
-    rule68MovablePaymentAfterAttachmentCommissionCents 100000000 = 97400 := by decide
+theorem rule68_movable_payment_commission_has_R1032_cap :
+    rule68MovablePaymentAfterAttachmentCommissionCents 100000000 = 103200 := by decide
 
 structure SheriffTravelOrigin where
   sheriffOfficeWithinAllocatedJurisdiction : Prop
@@ -700,10 +694,10 @@ structure SheriffPossessionCharge where
 
 def ValidSheriffPossessionCharge (p : SheriffPossessionCharge) : Prop :=
   (p.officerLeftInPossession →
-    p.officerFeeCentsPerDay ≤ 18500) ∧
+    p.officerFeeCentsPerDay ≤ 19600) ∧
   ((p.noOfficerLeftInPossession ∧ p.noSecurityBondTaken ∧
       p.propertyRemainsUnderSheriffSupervision) →
-    p.supervisionFeeCentsPerDay = 8000)
+    p.supervisionFeeCentsPerDay = 900)
 
 structure SheriffInventoryCharge where
   hoursOrPartsForInventory : Nat
@@ -713,9 +707,9 @@ structure SheriffInventoryCharge where
   totalAssistanceFeeCents : Nat
 
 def ValidSheriffInventoryCharge (i : SheriffInventoryCharge) : Prop :=
-  i.inventoryFeeCents ≤ i.hoursOrPartsForInventory * 18500 ∧
+  i.inventoryFeeCents ≤ i.hoursOrPartsForInventory * 19600 ∧
   (i.assistanceNecessary →
-    i.totalAssistanceFeeCents ≤ i.daysOfAssistance * 18500)
+    i.totalAssistanceFeeCents ≤ i.daysOfAssistance * 19600)
 
 
 /-! Source-visible fixed Rule 68 tariff items. Percentage commissions and
@@ -827,7 +821,7 @@ structure Rule68CriminalCourtAttendance where
 
 def ValidRule68CriminalCourtAttendance
     (a : Rule68CriminalCourtAttendance) : Prop :=
-  a.feeCentsClaimed ≤ min (a.hoursOrPartsAttended * 14800) 67200
+  a.feeCentsClaimed ≤ min (a.hoursOrPartsAttended * 15700) 71200
 
 structure Rule68InsuranceCharge where
   insuranceFeeCents : Nat
@@ -835,7 +829,7 @@ structure Rule68InsuranceCharge where
   actualPremiumPaidCents : Nat
 
 def ValidRule68InsuranceCharge (i : Rule68InsuranceCharge) : Prop :=
-  i.insuranceFeeCents = 5300 ∧
+  i.insuranceFeeCents = 5600 ∧
   i.premiumClaimedCents ≤ i.actualPremiumPaidCents
 
 structure Rule68ThirdPartyMovableClaim where
