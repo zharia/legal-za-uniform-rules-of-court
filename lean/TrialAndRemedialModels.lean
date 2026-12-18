@@ -771,6 +771,7 @@ def MayApplyForSettlementJudgment
   s.atLeastFiveDaysNotice
 
 
+/- Rule 41(1)(b)–(c): taxation of consented costs and application for costs where no consent is included. -/
 structure WithdrawalCosts where
   costsConsentIncludedInWithdrawalNotice : Prop
   taxingMasterTaxesCostsOnOtherPartyRequest : Prop
@@ -783,6 +784,7 @@ def ValidWithdrawalCosts (c : WithdrawalCosts) : Prop :=
   (c.noCostsConsentIncluded →
     c.otherPartyAppliesOnNoticeForCosts)
 
+/- Rule 41(2): abandonment of a favourable decision or judgment, in whole or part, by notice. -/
 structure AbandonmentOfJudgment where
   partyHasFavourableDecisionOrJudgment : Prop
   abandonmentInWholeOrPart : Prop
@@ -797,6 +799,7 @@ def ValidAbandonmentOfJudgment (a : AbandonmentOfJudgment) : Prop :=
       a.abandonedPartCeasesToHaveEffect ∧
       a.costsConsequencesApplyMutatisMutandis)
 
+/- Rule 41(3): immediate registrar notification of settlement, postponement or withdrawal agreement. -/
 structure SettlementOrPostponementNotice where
   settlementOrAgreementToPostponeOrWithdrawReached : Prop
   plaintiffOrApplicantAttorneyInformsRegistrarImmediately : Prop
@@ -806,6 +809,7 @@ def ValidSettlementOrPostponementNotice
   s.settlementOrAgreementToPostponeOrWithdrawReached →
     s.plaintiffOrApplicantAttorneyInformsRegistrarImmediately
 
+/- Rule 42(1): mero motu/party initiation and restriction of correction to the ambiguity, error or omission. -/
 structure Rule42VariationScope where
   ambiguityOrPatentErrorOrOmissionGround : Prop
   variationLimitedToExtentOfAmbiguityErrorOrOmission : Prop
@@ -819,6 +823,7 @@ def ValidRule42VariationScope (v : Rule42VariationScope) : Prop :=
   ((v.courtActsMeroMotu ∨ v.affectedPartyApplies) →
     v.affectedPartiesNotifiedOfProposedOrder)
 
+/- Rule 47(2)–(6): amount-only registrar determination, court security/stay, default relief and later increase. -/
 structure Rule47SecurityOrder where
   amountOnlyContested : Prop
   registrarDeterminesAmountFinally : Prop
@@ -849,6 +854,7 @@ def ValidRule47SecurityOrder (s : Rule47SecurityOrder) : Prop :=
 
 
 
+/- Rule 45(2): taxation, written fixed-sum agreement and provisional specified costs. -/
 structure ExecutionCostsOnWrit where
   costsAwarded : Prop
   costsTaxedOrFixedSumAgreedInWriting : Prop
@@ -862,6 +868,7 @@ def ValidExecutionCostsOnWrit (c : ExecutionCostsOnWrit) : Prop :=
       (c.originalAllocatedBillLodgedWithSheriffBeforeSale ∨
         c.untaxedCostsExcludedFromSheriffAccountAndDistribution))
 
+/- Rule 45(11) and (13): competing writs, surplus/account, taxation and prohibition on sheriff purchase. -/
 structure MovableExecutionDistribution where
   writsLodgedBySaleDay : Prop
   priorHypothecExists : Prop
@@ -887,6 +894,7 @@ def ValidMovableExecutionDistribution
     d.disallowedSheriffCostsRefunded) ∧
   ¬ d.sheriffOrSheriffRepresentativePurchasesAtSale
 
+/- Rule 45(5)–(6): production undertaking with surety or sheriff custody. -/
 structure MovableAttachmentCustody where
   propertyAttachedAndInventoried : Prop
   debtorAndSufficientSuretyGiveWrittenProductionUndertaking : Prop
@@ -912,6 +920,7 @@ def ValidSheriffReturnAndInventory (r : SheriffReturnAndInventory) : Prop :=
   r.processFiledWithRegistrarAndReturn ∧
   r.returnAndInventoryCopyFurnishedToIssuingParty
 
+/- Rule 45(8)–(10): completion requirements for incorporeal attachment and third-party real rights. -/
 structure IncorporealAttachment where
   propertyIsLeaseOrMoneySecurity : Prop
   noticeToRelevantObligors : Prop
@@ -934,6 +943,7 @@ def ValidIncorporealAttachment (a : IncorporealAttachment) : Prop :=
     (a.writtenNoticeToAllInterestedParties ∧
       a.titleDocumentTakenOrDiligentSearchCertificate))
 
+/- Rule 45(12)(a)–(g): attachment and enforcement of debts in a garnishee's hands. -/
 structure GarnisheeDebtAttachment where
   creditorRequestsAttachment : Prop
   debtOwedOrAccruingToJudgmentDebtor : Prop
@@ -972,6 +982,7 @@ def ValidGarnisheeDebtAttachment (g : GarnisheeDebtAttachment) : Prop :=
   g.thirdPartyCessionPreferenceOrRetentionPreserved ∧
   g.courtDeterminesApplicationCosts
 
+/- Rule 46A(1)–(9): residential execution application, primary-residence inquiry and reserve-price process. -/
 structure ResidentialExecutionSafeguards where
   propertyIsResidentialImmovableProperty : Prop
   propertyIsJudgmentDebtorsPrimaryResidence : Prop
