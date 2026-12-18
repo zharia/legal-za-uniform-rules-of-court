@@ -25,7 +25,7 @@ This project formalises source-derived procedural concepts from
 - [`ScheduleFormCatalogue.lean`](ScheduleFormCatalogue.lean) — Schedule
   form/instrument titles, express repeal states, Department portal currency audit,
   Form 16B field catalogue and source-backed transcription-availability records.
-  Transcription availability is not the same as legal currency or a complete schema.
+  Transcription availability is not the same as legal currency or a complete schema. The combined catalogue proves that all 38 active Schedule identifiers appear exactly once. The 14 identifiers outside GN R.3397/2023 are not labelled as “unsourced”; they have separate Gazette/official/secondary source qualifications. The 19 Department portal PDFs are classified as 14 superseded by GN R.3397/2023, three superseded by earlier Gazette instruments, one repealed, and one current Gazette-backed Form 21.
 
 The module coverage is intentionally conservative. A catalogue entry is not a
 formalisation of its operative subrules. See
