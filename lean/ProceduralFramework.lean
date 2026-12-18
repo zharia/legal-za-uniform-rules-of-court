@@ -949,6 +949,120 @@ theorem high_court_easter_recess_catalogue_has_seven_entries :
 theorem high_court_easter_recess_dates_are_valid :
     highCourtEasterRecesses2021To2027.all validCourtEasterRecess = true := by decide
 
+/-! ## Chief Justice Directive 1/2025 — 2028 to 2036
+Published in GG 52851 on 12 June 2025. These terms apply to the Superior
+Courts specified by the directive; the Constitutional Court, Supreme Court
+of Appeal and Labour Appeal Court retain the terms set by their own rules.
+-/
+
+def highCourtTermWindows2028To2036 : List CourtTermWindow :=
+  [ CourtTermWindow.mk 2028 1 { year := 2028, month := 1, day := 17 } { year := 2028, month := 3, day := 26 } { year := 2028, month := 3, day := 27 } { year := 2028, month := 4, day := 9 }
+  , CourtTermWindow.mk 2028 2 { year := 2028, month := 4, day := 10 } { year := 2028, month := 6, day := 18 } { year := 2028, month := 6, day := 19 } { year := 2028, month := 7, day := 16 }
+  , CourtTermWindow.mk 2028 3 { year := 2028, month := 7, day := 17 } { year := 2028, month := 9, day := 17 } { year := 2028, month := 9, day := 18 } { year := 2028, month := 10, day := 1 }
+  , CourtTermWindow.mk 2028 4 { year := 2028, month := 10, day := 2 } { year := 2028, month := 12, day := 3 } { year := 2028, month := 12, day := 4 } { year := 2029, month := 1, day := 15 }
+  , CourtTermWindow.mk 2029 1 { year := 2029, month := 1, day := 16 } { year := 2029, month := 3, day := 27 } { year := 2029, month := 3, day := 28 } { year := 2029, month := 4, day := 11 }
+  , CourtTermWindow.mk 2029 2 { year := 2029, month := 4, day := 12 } { year := 2029, month := 6, day := 21 } { year := 2029, month := 6, day := 22 } { year := 2029, month := 7, day := 20 }
+  , CourtTermWindow.mk 2029 3 { year := 2029, month := 7, day := 21 } { year := 2029, month := 9, day := 22 } { year := 2029, month := 9, day := 23 } { year := 2029, month := 10, day := 7 }
+  , CourtTermWindow.mk 2029 4 { year := 2029, month := 10, day := 8 } { year := 2029, month := 12, day := 9 } { year := 2029, month := 12, day := 10 } { year := 2030, month := 1, day := 20 }
+  , CourtTermWindow.mk 2030 1 { year := 2030, month := 1, day := 21 } { year := 2030, month := 3, day := 31 } { year := 2030, month := 4, day := 1 } { year := 2030, month := 4, day := 14 }
+  , CourtTermWindow.mk 2030 2 { year := 2030, month := 4, day := 15 } { year := 2030, month := 6, day := 23 } { year := 2030, month := 6, day := 24 } { year := 2030, month := 7, day := 21 }
+  , CourtTermWindow.mk 2030 3 { year := 2030, month := 7, day := 22 } { year := 2030, month := 9, day := 22 } { year := 2030, month := 9, day := 23 } { year := 2030, month := 10, day := 6 }
+  , CourtTermWindow.mk 2030 4 { year := 2030, month := 10, day := 7 } { year := 2030, month := 12, day := 8 } { year := 2030, month := 12, day := 9 } { year := 2031, month := 1, day := 19 }
+  , CourtTermWindow.mk 2031 1 { year := 2031, month := 1, day := 20 } { year := 2031, month := 3, day := 30 } { year := 2031, month := 3, day := 31 } { year := 2031, month := 4, day := 13 }
+  , CourtTermWindow.mk 2031 2 { year := 2031, month := 4, day := 14 } { year := 2031, month := 6, day := 22 } { year := 2031, month := 6, day := 23 } { year := 2031, month := 7, day := 20 }
+  , CourtTermWindow.mk 2031 3 { year := 2031, month := 7, day := 21 } { year := 2031, month := 9, day := 21 } { year := 2031, month := 9, day := 22 } { year := 2031, month := 10, day := 5 }
+  , CourtTermWindow.mk 2031 4 { year := 2031, month := 10, day := 6 } { year := 2031, month := 12, day := 7 } { year := 2031, month := 12, day := 8 } { year := 2032, month := 1, day := 18 }
+  , CourtTermWindow.mk 2032 1 { year := 2032, month := 1, day := 19 } { year := 2032, month := 3, day := 28 } { year := 2032, month := 3, day := 29 } { year := 2032, month := 4, day := 11 }
+  , CourtTermWindow.mk 2032 2 { year := 2032, month := 4, day := 12 } { year := 2032, month := 6, day := 20 } { year := 2032, month := 6, day := 21 } { year := 2032, month := 7, day := 18 }
+  , CourtTermWindow.mk 2032 3 { year := 2032, month := 7, day := 19 } { year := 2032, month := 9, day := 19 } { year := 2032, month := 9, day := 20 } { year := 2032, month := 10, day := 3 }
+  , CourtTermWindow.mk 2032 4 { year := 2032, month := 10, day := 4 } { year := 2032, month := 12, day := 5 } { year := 2032, month := 12, day := 6 } { year := 2033, month := 1, day := 16 }
+  , CourtTermWindow.mk 2033 1 { year := 2033, month := 1, day := 17 } { year := 2033, month := 3, day := 27 } { year := 2033, month := 3, day := 28 } { year := 2033, month := 4, day := 10 }
+  , CourtTermWindow.mk 2033 2 { year := 2033, month := 4, day := 11 } { year := 2033, month := 6, day := 19 } { year := 2033, month := 6, day := 20 } { year := 2033, month := 7, day := 17 }
+  , CourtTermWindow.mk 2033 3 { year := 2033, month := 7, day := 18 } { year := 2033, month := 9, day := 18 } { year := 2033, month := 9, day := 19 } { year := 2033, month := 10, day := 2 }
+  , CourtTermWindow.mk 2033 4 { year := 2033, month := 10, day := 3 } { year := 2033, month := 12, day := 4 } { year := 2033, month := 12, day := 5 } { year := 2034, month := 1, day := 15 }
+  , CourtTermWindow.mk 2034 1 { year := 2034, month := 1, day := 16 } { year := 2034, month := 3, day := 26 } { year := 2034, month := 3, day := 27 } { year := 2034, month := 4, day := 9 }
+  , CourtTermWindow.mk 2034 2 { year := 2034, month := 4, day := 10 } { year := 2034, month := 6, day := 18 } { year := 2034, month := 6, day := 19 } { year := 2034, month := 7, day := 16 }
+  , CourtTermWindow.mk 2034 3 { year := 2034, month := 7, day := 17 } { year := 2034, month := 9, day := 17 } { year := 2034, month := 9, day := 18 } { year := 2034, month := 10, day := 1 }
+  , CourtTermWindow.mk 2034 4 { year := 2034, month := 10, day := 2 } { year := 2034, month := 12, day := 3 } { year := 2034, month := 12, day := 4 } { year := 2035, month := 1, day := 15 }
+  , CourtTermWindow.mk 2035 1 { year := 2035, month := 1, day := 16 } { year := 2035, month := 3, day := 27 } { year := 2035, month := 3, day := 28 } { year := 2035, month := 4, day := 11 }
+  , CourtTermWindow.mk 2035 2 { year := 2035, month := 4, day := 12 } { year := 2035, month := 6, day := 21 } { year := 2035, month := 6, day := 22 } { year := 2035, month := 7, day := 20 }
+  , CourtTermWindow.mk 2035 3 { year := 2035, month := 7, day := 21 } { year := 2035, month := 9, day := 22 } { year := 2035, month := 9, day := 23 } { year := 2035, month := 10, day := 7 }
+  , CourtTermWindow.mk 2035 4 { year := 2035, month := 10, day := 8 } { year := 2035, month := 12, day := 9 } { year := 2035, month := 12, day := 10 } { year := 2036, month := 1, day := 20 }
+  , CourtTermWindow.mk 2036 1 { year := 2036, month := 1, day := 21 } { year := 2036, month := 3, day := 30 } { year := 2036, month := 3, day := 31 } { year := 2036, month := 4, day := 13 }
+  , CourtTermWindow.mk 2036 2 { year := 2036, month := 4, day := 14 } { year := 2036, month := 6, day := 22 } { year := 2036, month := 6, day := 23 } { year := 2036, month := 7, day := 20 }
+  , CourtTermWindow.mk 2036 3 { year := 2036, month := 7, day := 21 } { year := 2036, month := 9, day := 21 } { year := 2036, month := 9, day := 22 } { year := 2036, month := 10, day := 5 }
+  , CourtTermWindow.mk 2036 4 { year := 2036, month := 10, day := 6 } { year := 2036, month := 12, day := 7 } { year := 2036, month := 12, day := 8 } { year := 2037, month := 1, day := 18 } ]
+
+theorem high_court_term_windows_2028_to_2036_has_36_entries :
+    highCourtTermWindows2028To2036.length = 36 := by decide
+
+theorem high_court_term_windows_2028_to_2036_dates_are_valid :
+    highCourtTermWindows2028To2036.all validCourtTermWindow = true := by decide
+
+def highCourtEasterRecesses2028To2036 : List CourtEasterRecess :=
+  [ CourtEasterRecess.mk 2028 { year := 2028, month := 4, day := 14 } { year := 2028, month := 4, day := 17 }
+  , CourtEasterRecess.mk 2029 { year := 2029, month := 3, day := 30 } { year := 2029, month := 4, day := 2 }
+  , CourtEasterRecess.mk 2030 { year := 2030, month := 4, day := 19 } { year := 2030, month := 4, day := 22 }
+  , CourtEasterRecess.mk 2031 { year := 2031, month := 4, day := 11 } { year := 2031, month := 4, day := 14 }
+  , CourtEasterRecess.mk 2032 { year := 2032, month := 3, day := 26 } { year := 2032, month := 3, day := 29 }
+  , CourtEasterRecess.mk 2033 { year := 2033, month := 4, day := 15 } { year := 2033, month := 4, day := 18 }
+  , CourtEasterRecess.mk 2034 { year := 2034, month := 4, day := 7 } { year := 2034, month := 4, day := 10 }
+  , CourtEasterRecess.mk 2035 { year := 2035, month := 3, day := 23 } { year := 2035, month := 3, day := 26 }
+  , CourtEasterRecess.mk 2036 { year := 2036, month := 4, day := 11 } { year := 2036, month := 4, day := 14 } ]
+
+theorem high_court_easter_recess_catalogue_2028_to_2036_has_nine_entries :
+    highCourtEasterRecesses2028To2036.length = 9 := by decide
+
+theorem high_court_easter_recess_dates_2028_to_2036_are_valid :
+    highCourtEasterRecesses2028To2036.all validCourtEasterRecess = true := by decide
+
+def highCourtTermWindows2021To2036 : List CourtTermWindow :=
+  highCourtTermWindows2021To2027 ++ highCourtTermWindows2028To2036
+
+def highCourtEasterRecesses2021To2036 : List CourtEasterRecess :=
+  highCourtEasterRecesses2021To2027 ++ highCourtEasterRecesses2028To2036
+
+theorem high_court_term_windows_2021_to_2036_has_64_entries :
+    highCourtTermWindows2021To2036.length = 64 := by decide
+
+theorem high_court_easter_recess_catalogue_2021_to_2036_has_sixteen_entries :
+    highCourtEasterRecesses2021To2036.length = 16 := by decide
+
+def highCourtTermStatus2021To2036 (date : GregorianDate) :
+    Option CourtTermStatus :=
+  if date = { year := 2024, month := 1, day := 22 } then
+    some (.termRecessBoundary 2023 4 2024 1)
+  else
+    match highCourtEasterRecesses2021To2036.find? (fun recess =>
+        courtDateBetweenInclusive date recess.startDate recess.endDate) with
+    | some recess => some (.easterRecess recess.year)
+    | none =>
+        match highCourtTermWindows2021To2036.find? (fun window =>
+            courtDateBetweenInclusive date window.termStart window.termEnd ||
+              courtDateBetweenInclusive date window.recessStart window.recessEnd) with
+        | none => none
+        | some window =>
+            if courtDateBetweenInclusive date window.termStart window.termEnd then
+              some (.sittingTerm window.year window.termNumber)
+            else
+              some (.recessAfterTerm window.year window.termNumber)
+
+theorem high_court_2028_january_17_starts_first_term :
+    highCourtTermStatus2021To2036 { year := 2028, month := 1, day := 17 } =
+      some (.sittingTerm 2028 1) := by decide
+
+theorem high_court_2029_april_1_is_easter_recess :
+    highCourtTermStatus2021To2036 { year := 2029, month := 4, day := 1 } =
+      some (.easterRecess 2029) := by decide
+
+theorem high_court_2036_april_11_is_easter_recess :
+    highCourtTermStatus2021To2036 { year := 2036, month := 4, day := 11 } =
+      some (.easterRecess 2036) := by decide
+
+theorem high_court_2036_december_7_ends_fourth_term :
+    highCourtTermStatus2021To2036 { year := 2036, month := 12, day := 7 } =
+      some (.sittingTerm 2036 4) := by decide
+
 def highCourtTermStatus2021To2027 (date : GregorianDate) :
     Option CourtTermStatus :=
   if date = { year := 2024, month := 1, day := 22 } then
