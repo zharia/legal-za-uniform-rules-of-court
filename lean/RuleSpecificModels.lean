@@ -350,6 +350,7 @@ structure PrincipalCaseEntry where
   defendantWishesToEnterPrincipalCase : Prop
   noticeWithinTwoMonths : Prop
   pleaWithinTenDaysAfterNotice : Prop
+  plaintiffSecurityFurnished : Prop
   provisionalSentenceBecameFinalJudgment : Prop
   plaintiffSecurityLapsed : Prop
 
@@ -359,11 +360,13 @@ def MayEnterPrincipalCase (p : PrincipalCaseEntry) : Prop :=
     p.defendantWishesToEnterPrincipalCase
 
 def ValidPrincipalCaseEntry (p : PrincipalCaseEntry) : Prop :=
-  (MayEnterPrincipalCase p ∧ p.noticeWithinTwoMonths →
-    p.pleaWithinTenDaysAfterNotice) ∧
-  (MayEnterPrincipalCase p ∧
+  (MayEnterPrincipalCase p →
+    ((p.noticeWithinTwoMonths ∧ p.pleaWithinTenDaysAfterNotice) ∨
+      p.provisionalSentenceBecameFinalJudgment)) ∧
+  (p.provisionalSentenceGranted ∧
       (¬ p.noticeWithinTwoMonths ∨ ¬ p.pleaWithinTenDaysAfterNotice) →
-    (p.provisionalSentenceBecameFinalJudgment ∧ p.plaintiffSecurityLapsed))
+    (p.provisionalSentenceBecameFinalJudgment ∧
+      (p.plaintiffSecurityFurnished → p.plaintiffSecurityLapsed)))
 
 
 
