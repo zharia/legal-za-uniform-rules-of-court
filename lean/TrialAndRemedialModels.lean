@@ -524,4 +524,54 @@ def ValidRule71Disposition (r : LegacyRuleDisposition) : Prop :=
   (r.preservedByAppendedSchedule → ¬ r.repealed) ∧
   (¬ r.preservedByAppendedSchedule → r.repealed)
 
+
+/-! ## Rule 38 — procuring evidence for trial -/
+
+structure TrialSubpoena where
+  witnessCount : Nat
+  sheriffService : Prop
+  form16SubstantiallyFollowed : Prop
+
+def ValidTrialSubpoena (s : TrialSubpoena) : Prop :=
+  1 ≤ s.witnessCount ∧ s.witnessCount ≤ 4 ∧
+  s.sheriffService ∧ s.form16SubstantiallyFollowed
+
+structure DocumentProductionSubpoena where
+  documentSpecified : Prop
+  privilegeClaimed : Prop
+  daysToLodgeWithRegistrar : Nat
+  documentLodged : Prop
+  daysToNotifyOtherPartiesAfterLodgement : Nat
+  otherPartiesNotified : Prop
+
+def ValidDocumentProduction (p : DocumentProductionSubpoena) : Prop :=
+  (¬ p.privilegeClaimed →
+    (p.daysToLodgeWithRegistrar ≤ 10 ∧ p.documentLodged ∧
+      p.daysToNotifyOtherPartiesAfterLodgement ≤ 5 ∧
+      p.otherPartiesNotified))
+
+structure AffidavitEvidenceException where
+  courtOrdersEvidenceOnAffidavit : Prop
+  otherPartyReasonablyRequiresCrossExamination : Prop
+  witnessCanBeProduced : Prop
+
+def AffidavitEvidencePermitted (e : AffidavitEvidenceException) : Prop :=
+  e.courtOrdersEvidenceOnAffidavit ∧
+  ¬ (e.otherPartyReasonablyRequiresCrossExamination ∧ e.witnessCanBeProduced)
+
+structure AudiovisualEvidenceApplication where
+  applicationOnNotice : Prop
+  courtConsidersConvenientOrInInterestsOfJustice : Prop
+  draftOrderSupplied : Prop
+  witnessIdentified : Prop
+  witnessPremisesAddressed : Prop
+  receivingPremisesAddressed : Prop
+
+def ValidAudiovisualEvidenceApplication
+    (a : AudiovisualEvidenceApplication) : Prop :=
+  a.applicationOnNotice ∧
+  a.courtConsidersConvenientOrInInterestsOfJustice ∧
+  a.draftOrderSupplied ∧ a.witnessIdentified ∧
+  a.witnessPremisesAddressed ∧ a.receivingPremisesAddressed
+
 end SouthAfricanUniformRules
