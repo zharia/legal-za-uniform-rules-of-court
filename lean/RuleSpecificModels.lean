@@ -421,7 +421,8 @@ structure ProvisionalSentenceRestitutionSecurity where
 def ValidProvisionalSentenceRestitutionSecurity
     (s : ProvisionalSentenceRestitutionSecurity) : Prop :=
   s.defendantDemandsSecurity →
-    (s.plaintiffFurnishesSecurity ∧ s.securitySatisfiesRegistrar)
+    (s.judgmentAmountPaid ∧ s.plaintiffFurnishesSecurity ∧
+      s.securitySatisfiesRegistrar)
 
 /-! ## Rule 11 — consolidation of actions -/
 
