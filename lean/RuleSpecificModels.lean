@@ -1846,6 +1846,7 @@ structure Rule49AppealRecord2026 where
   pagesConsecutivelyNumbered : Prop
   everyTenthLineNumbered : Prop
   formalDocumentsOmitted : Prop
+  omittedFormalDocumentsAffectMerits : Prop
   omittedFormalDocumentsListed : Prop
 
 def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
@@ -1860,7 +1861,9 @@ def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
   r.recordCertifiedAsCorrect ∧
   r.recordDoubleSpaced ∧ r.pagesConsecutivelyNumbered ∧
   r.everyTenthLineNumbered ∧
-  (r.formalDocumentsOmitted → r.omittedFormalDocumentsListed)
+  (r.formalDocumentsOmitted →
+    (¬ r.omittedFormalDocumentsAffectMerits ∧
+      r.omittedFormalDocumentsListed))
 
 structure Rule49AppealHeads2026 where
   appellantDaysBeforeHearing : Nat
