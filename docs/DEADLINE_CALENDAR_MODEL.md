@@ -79,3 +79,6 @@ The exact hour/minute and month/year arithmetic proofs, together with the bounde
 
 
 The Rule 30(2), Rule 49(3), Rule 50 and Rule 53 date-based deadline models passed the full Lean build and unfinished-proof/axiom guard in [GitHub Actions #316](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50342865992).
+
+
+Boundary and failure-path regression cases for clear-day counting, declared holidays, invalid dates and bounded-search exhaustion passed the full Lean build in [CI #338](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50362775362).
