@@ -900,6 +900,7 @@ structure MediationTimeLimitSuspension where
   jointMinuteSigned : Prop
   mediationCommenced : Prop
   timeLimitsSuspendedForAllPartiesToDispute : Prop
+  daysSinceJointMinute : Nat
   mediationConcluded : Prop
   mediationCompletedBeforeThirtyDays : Prop
   noticeOfCompletionDeliveredToRegistrarAndAllParties : Prop
@@ -917,6 +918,8 @@ def ValidMediationTimeLimitSuspension
       s.noCompletionNoticeDelivered)) ∧
   (s.mediationCompletedBeforeThirtyDays →
     s.noticeOfCompletionDeliveredToRegistrarAndAllParties) ∧
+  (s.daysSinceJointMinute ≥ 30 ∧ ¬ s.courtOrJudgeExtendsSuspension →
+    s.suspensionLapses) ∧
   (s.courtOrJudgeExtendsSuspension →
     s.extensionNoticeGivenToAllPartiesWithinFiveDays) ∧
   (s.mediationConcluded ∧ s.noticeOfCompletionDeliveredToRegistrarAndAllParties ∧
@@ -948,6 +951,8 @@ structure MediationCompletionJointMinute where
   jointMinuteFiledWithRegistrar : Prop
   settlementReached : Prop
   Rule41AppliesMutatisMutandis : Prop
+  offerOrTenderMadeWithoutPrejudice : Prop
+  offerOrTenderDisclosedToCourtBeforeJudgment : Prop
 
 def ValidMediationCompletionJointMinute
     (m : MediationCompletionJointMinute) : Prop :=
@@ -956,7 +961,9 @@ def ValidMediationCompletionJointMinute
       m.fullOrPartialSettlementOrUnsuccessfulRecorded ∧
       m.agreedIssuesNotRequiringCourtHearingIdentified ∧
       m.jointMinuteFiledWithRegistrar ∧
-      (m.settlementReached → m.Rule41AppliesMutatisMutandis))
+      (m.settlementReached → m.Rule41AppliesMutatisMutandis)) ∧
+  ¬ (m.offerOrTenderMadeWithoutPrejudice ∧
+    m.offerOrTenderDisclosedToCourtBeforeJudgment)
 
 structure MediationFeeAllocation where
   partiesAgreeToDifferentFeeAllocation : Prop
