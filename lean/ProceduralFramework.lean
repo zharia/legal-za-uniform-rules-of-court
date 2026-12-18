@@ -701,12 +701,13 @@ theorem second_schedule_forms_are_schedule_qualified :
 /-! ## Current First Schedule overlay effective 3 July 2026 -/
 
 def firstScheduleFormsEffective2026 : List ScheduleFormId :=
-  firstScheduleForms ++
-    [{ schedule := .first, identifier := "16B" }]
+  firstScheduleForms.take 21 ++
+    [{ schedule := .first, identifier := "16B" }] ++
+    firstScheduleForms.drop 21
 
 theorem first_schedule_effective_2026_has_thirty_six_forms :
     firstScheduleFormsEffective2026.length = 36 := by
-  simp [firstScheduleFormsEffective2026, firstScheduleForms]
+  decide
 
 
 end SouthAfricanUniformRules
