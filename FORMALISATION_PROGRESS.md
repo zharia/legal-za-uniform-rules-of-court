@@ -1,4 +1,13 @@
 # Lean formalisation progress
+## Continuation audit — 18 December 2026
+
+- [x] Reconciled GN R.6230's Rule 41A(2)(a), Rule 68A(1)(a) and Rule 70 amendments against the supplied 4 July 2025 source. These amendments are already present in that base; the amendment register no longer misstates them as unincorporated. Full Rule 70 semantic coverage remains open.
+- [x] Corrected the public guide's priority-Rule count from eleven to twelve and added CI assertions for all twelve explanations' six-section structure, review boundary, navigation link and process-map cross-link.
+- [x] Added the missing direct Rule 37 explanation link to the pre-trial roadmap stage.
+- [x] Compared Form 25 with the current secondary reproduction, confirmed the stated GN R.518/2009 locator (GG 32208, pp. 59–65; effective 15 June 2009), and removed the spurious 5/6/7 prefixes from the transcription. Primary Gazette page-image verification remains open.
+- [x] Pages site checks [#50394988582](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50394988582) and deployment [#50394988508](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50394988508) passed for the public-guide changes.
+- [ ] Primary-source page-image proofing of all active form transcriptions, exhaustive Rule/subrule semantic modelling, the three Gazette tariff ellipses, complete historical instrument-to-rule mapping, local-division directives, independent legal review and human visual/keyboard/mobile verification remain open. See the acceptance register above for the full boundary.
+
 
 ## Current consolidated status — 18 December 2026
 
