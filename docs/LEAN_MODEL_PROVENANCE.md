@@ -3618,9 +3618,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 
 - structure Rule42RescissionVariation (L8671)
-- def Rule42GroundForRelief (L8682)
-- def Rule42ApplicationAndNoticeCompliant (L8690)
-- theorem rule42_ambiguous_order_variation_limited_to_error (L8696)
+- def Rule42GroundForRelief (L8681)
+- def Rule42ApplicationAndNoticeCompliant (L8689)
+- theorem rule42_ambiguous_order_variation_limited_to_error (L8695)
 - theorem rule42_party_application_requires_notice_to_affected_interests (L8701)
 - theorem rule42_mero_motu_order_still_requires_notice_of_proposed_order (L8707)
 - theorem rule42_mero_motu_route_does_not_require_party_application_notice (L8712)
@@ -3634,11 +3634,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule43_respondent_reply_due_within_ten_days (L8773)
 - theorem rule43_material_change_allows_variation (L8778)
 - structure Rule44DivorceServiceAndContinuation (L8784)
-- def Rule44ServiceCompliant (L8771)
-- def Rule44PostponedUndefendedProceedingMayContinue (L8775)
-- theorem rule44_divorce_process_requires_personal_service_or_leave (L8779)
+- def Rule44ServiceCompliant (L8793)
+- def Rule44PostponedUndefendedProceedingMayContinue (L8797)
+- theorem rule44_divorce_process_requires_personal_service_or_leave (L8801)
 
-**Proof boundary:** models Rule 42 rescission/variation grounds and affected-party notice; Rule 43 relief categories, Form 17 sworn application, service/address, 10-day reply, default bar, hearing and variation on material change; and Rule 44 personal service and continuation of postponed undefended divorce/nullity matters. Detailed Rule 42 procedural remedies, Rule 43 evidence/costs and all exceptions remain open.
+**Proof boundary:** models Rule 42's three grounds, conditional Rule 42(2) application notice and universal Rule 42(3) proposed-order notice; Rule 43 relief categories, Form 17 sworn application, service/address, 10-day reply, default bar, hearing and variation on material change; and Rule 44 personal service and continuation of postponed undefended divorce/nullity matters. Detailed Rule 42 procedural remedies, Rule 43 evidence/costs and all exceptions remain open.
 
 ### lean/RuleSpecificModels.lean — Rules 46 and 46A — immovable and residential execution
 
