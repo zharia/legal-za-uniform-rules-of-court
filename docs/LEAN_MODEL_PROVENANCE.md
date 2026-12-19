@@ -645,7 +645,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 37 — pre-trial conference
 
-**Declarations:** 24  
+**Declarations:** 21  
 **Rule/source references:** [Rule 37, Uniform Rules of Court, source transcription lines 2907–3010](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2907-L3010).
 
 - structure Rule37PreTrialSequence (L8379)
@@ -670,10 +670,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure PreTrialCostsAndDirections (L775)
 - def ValidPreTrialCostsAndDirections (L787)
 
-**Proof boundary:** captures discovery after trial-date notice, conference notice, timing, pre-trial lists/minutes, judicial conference record, costs, fee exceptions, deviation powers and the power to amend a pre-trial direction before commencement of trial. The complete minutes catalogue and integration with Rule 37A remain open.
-- structure Rule37PreTrialDirectionAmendment (L2573)
-- def Rule37CourtMayAmendPreTrialDirection (L2578)
-- def ValidRule37PreTrialDirectionAmendment (L2581)
+**Proof boundary:** captures discovery after trial-date notice, conference notice, timing, pre-trial lists/minutes, judicial conference record, costs, fee exceptions, deviation powers. The complete minutes catalogue and integration with Rule 37A remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 37A — judicial case management
 
@@ -1867,6 +1864,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure InterimPaymentApplication (L358)
 - def InterimPaymentThreshold (L369)
 - def InterimPaymentMayBeOrdered (L379)
+
+### lean/TrialAndRemedialModels.lean — Rule 37 — pre-trial direction amendment
+
+**Declarations:** 3  
+**Rule/source references:** [Rule 37(11), source transcription line 3010](../Uniform-Rules-of-Court.md#L3010).
+
+- structure Rule37PreTrialDirectionAmendment (L2573)
+- def Rule37CourtMayAmendPreTrialDirection (L2578)
+- def ValidRule37PreTrialDirectionAmendment (L2581)
+
+**Proof boundary:** represents the court's power to amend a direction made under Rule 37 before commencement of trial. It does not invent a separate deadline for the amendment itself.
 
 ### lean/TrialAndRemedialModels.lean — Rule 37B — administrative archiving
 
