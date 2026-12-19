@@ -22,6 +22,14 @@
 - [ ] Resolve or retain evidenced blockers for the two historical Gazette identity/date discrepancies and five secondary-only tariff attributions.
 - [ ] Freeze the M0 baseline SHA only after all M0 exit conditions are met.
 
+### High Court seat jurisdiction baseline — GN 7648/2026 — 19 December 2026
+
+- [x] Inspected the primary GN 7648/2026, Government Gazette 54935, 2 July 2026, effective 1 July 2026. Paragraph 1 withdraws the prior Limpopo, Gauteng/North West and Mpumalanga jurisdiction notices identified there; paragraph 2 preserves the old treatment for proceedings already on the trial roll and not concluded at commencement.
+- [x] Added `docs/HIGH_COURT_SEAT_REGISTER.md` with all 9 main seats and 7 local seats from the Gazette Schedule: Eastern Cape (Makhanda, Bhisho, Gqeberha, Mthatha); Free State (Bloemfontein); Gauteng (Pretoria, Johannesburg); KwaZulu-Natal (Pietermaritzburg, Durban); Limpopo (Polokwane, Thohoyandou); Mpumalanga (Mbombela, Middelburg); Northern Cape (Kimberley); North West (Mahikeng); Western Cape (Cape Town).
+- [x] Correctly treated Lephalale as no longer a Limpopo local seat from 1 July 2026: GN 7648 expressly withdraws GN 1266/2015 and its Schedule names Thohoyandou. The DOJ general court-directory page still displays Lephalale and is stale against the later Gazette.
+- [x] Separated the five announced Phase 2 local-seat proposals (Palm Ridge, Welkom, Rustenburg, Upington and Thembalethu), the proposed Eastern Cape main-seat relocation and the separate Kempton Park initiative from seats established by the operative Gazette.
+- [ ] Transcribe and page-proof every Column D territorial boundary; enumerate circuit courts separately; reconcile each seat to its local directives, registry arrangements, Court Online status and calendars.
+
 ## Completion milestone plan — adopted 19 December 2026
 
 - [x] Added `docs/COMPLETION_MILESTONE_PLAN.md`, dividing the remaining work into M0–M9 (initial completion) and A1–A8 (independent post-completion audit).
