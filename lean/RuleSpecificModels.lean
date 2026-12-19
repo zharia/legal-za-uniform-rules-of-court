@@ -14367,10 +14367,3 @@ inductive Rule49DeletedSubrule2026
   | subrule14
   deriving DecidableEq, Repr
 
-def Rule49DeletedFrom2026 (s : Rule49DeletedSubrule2026) : Prop :=
-  True
-
-theorem rule49_deleted_subrules_are_not_current_obligations
-    (s : Rule49DeletedSubrule2026) :
-    Rule49DeletedFrom2026 s := by
-  cases s <;> trivial
