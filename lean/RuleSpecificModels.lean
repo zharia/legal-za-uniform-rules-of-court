@@ -7845,6 +7845,127 @@ theorem rule41_settlement_or_postponement_must_be_reported_to_registrar
     s.plaintiffOrApplicantAttorneyInformsRegistrarImmediately := h hreached
 
 
+
+/-! ## Rules 42–44 — rescission/variation, matrimonial interim relief and divorce service -/
+
+structure Rule42RescissionVariation where
+  affectedPartyAppliesOrCourtActsMeroMotu : Prop
+  orderErroneouslySoughtOrGrantedInAbsence : Prop
+  orderAmbiguousOrPatentErrorOrOmission : Prop
+  variationLimitedToAmbiguityErrorOrOmission : Prop
+  orderResultOfCommonMistake : Prop
+  noticeToAllPartiesWhoseInterestsMayBeAffected : Prop
+  courtSatisfiedAllAffectedPartiesHadNotice : Prop
+
+def Rule42GroundForRelief (r : Rule42RescissionVariation) : Prop :=
+  r.orderErroneouslySoughtOrGrantedInAbsence ∨
+    (r.orderAmbiguousOrPatentErrorOrOmission ∧
+      r.variationLimitedToAmbiguityErrorOrOmission) ∨
+    r.orderResultOfCommonMistake
+
+def Rule42ApplicationAndNoticeCompliant (r : Rule42RescissionVariation) : Prop :=
+  r.affectedPartyAppliesOrCourtActsMeroMotu ∧
+    Rule42GroundForRelief r ∧
+    r.noticeToAllPartiesWhoseInterestsMayBeAffected ∧
+    r.courtSatisfiedAllAffectedPartiesHadNotice
+
+theorem rule42_ambiguous_order_variation_limited_to_error
+    (r : Rule42RescissionVariation)
+    (h : Rule42ApplicationAndNoticeCompliant r)
+    (hambiguous : r.orderAmbiguousOrPatentErrorOrOmission) :
+    r.variationLimitedToAmbiguityErrorOrOmission := by
+  rcases h.2.1 with herroneous | hamb | hmistake
+  · exact False.elim (hambiguous herroneous)
+  · exact hamb.2
+  · exact False.elim (hambiguous hmistake)
+
+structure Rule43MatrimonialInterimRelief where
+  spouseApplicant : Prop
+  maintenancePendenteLiteClaimed : Prop
+  contributionToMatrimonialCostsClaimed : Prop
+  interimCareOfChildClaimed : Prop
+  interimContactWithChildClaimed : Prop
+  swornDeclarationStatesReliefAndGrounds : Prop
+  Form17NoticeDelivered : Prop
+  applicationAndNoticeSigned : Prop
+  applicantAddressWithin25Km : Prop
+  applicantEmailAddressWhereAvailable : Prop
+  sheriffServesOrAttorneyOfRecordServed : Prop
+  respondentReplyWithinTenDays : Prop
+  respondentReplySigned : Prop
+  respondentAddressWithin15Km : Prop
+  respondentAutomaticallyBarredOnDefault : Prop
+  registrarBringsMatterForSummaryHearing : Prop
+  hearingNoticeTenDaysUnlessRespondentInDefault : Prop
+  courtHearsNecessaryEvidenceAndMakesJustOrder : Prop
+  materialChangeOrCostsContributionInadequate : Prop
+  courtVariesDecisionOnSameProcedure : Prop
+
+def Rule43ReliefWithinScope (a : Rule43MatrimonialInterimRelief) : Prop :=
+  a.spouseApplicant ∧
+    (a.maintenancePendenteLiteClaimed ∨
+      a.contributionToMatrimonialCostsClaimed ∨
+      a.interimCareOfChildClaimed ∨ a.interimContactWithChildClaimed)
+
+def Rule43ApplicationCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
+  Rule43ReliefWithinScope a ∧
+    a.swornDeclarationStatesReliefAndGrounds ∧ a.Form17NoticeDelivered ∧
+    a.applicationAndNoticeSigned ∧ a.applicantAddressWithin25Km ∧
+    a.applicantEmailAddressWhereAvailable ∧
+    a.sheriffServesOrAttorneyOfRecordServed
+
+def Rule43RespondentReplyCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
+  a.respondentReplyWithinTenDays ∧ a.respondentReplySigned ∧
+    a.respondentAddressWithin15Km
+
+def Rule43DefaultBar (a : Rule43MatrimonialInterimRelief) : Prop :=
+  ¬ a.respondentReplyWithinTenDays → a.respondentAutomaticallyBarredOnDefault
+
+def Rule43HearingCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
+  a.registrarBringsMatterForSummaryHearing ∧
+    a.hearingNoticeTenDaysUnlessRespondentInDefault ∧
+    a.courtHearsNecessaryEvidenceAndMakesJustOrder
+
+def Rule43VariationPermitted (a : Rule43MatrimonialInterimRelief) : Prop :=
+  a.materialChangeOrCostsContributionInadequate →
+    a.courtVariesDecisionOnSameProcedure
+
+theorem rule43_respondent_reply_due_within_ten_days
+    (a : Rule43MatrimonialInterimRelief)
+    (h : Rule43RespondentReplyCompliant a) :
+    a.respondentReplyWithinTenDays := h.1
+
+theorem rule43_material_change_allows_variation
+    (a : Rule43MatrimonialInterimRelief)
+    (h : Rule43VariationPermitted a)
+    (hchange : a.materialChangeOrCostsContributionInadequate) :
+    a.courtVariesDecisionOnSameProcedure := h hchange
+
+structure Rule44DivorceServiceAndContinuation where
+  divorceOrNullityProcess : Prop
+  personalServiceEffected : Prop
+  courtAuthorisesOtherThanPersonalService : Prop
+  undefendedDivorceOrNullityClaim : Prop
+  proceedingsPostponed : Prop
+  evidenceAlreadyGiven : Prop
+  anotherCourtContinuesProceedings : Prop
+
+def Rule44ServiceCompliant (d : Rule44DivorceServiceAndContinuation) : Prop :=
+  d.divorceOrNullityProcess →
+    (d.personalServiceEffected ∨ d.courtAuthorisesOtherThanPersonalService)
+
+def Rule44PostponedUndefendedProceedingMayContinue (d : Rule44DivorceServiceAndContinuation) : Prop :=
+  d.undefendedDivorceOrNullityClaim ∧ d.proceedingsPostponed →
+    d.anotherCourtContinuesProceedings
+
+theorem rule44_divorce_process_requires_personal_service_or_leave
+    (d : Rule44DivorceServiceAndContinuation)
+    (h : Rule44ServiceCompliant d)
+    (hprocess : d.divorceOrNullityProcess) :
+    d.personalServiceEffected ∨ d.courtAuthorisesOtherThanPersonalService :=
+  h hprocess
+
+
 end SouthAfricanUniformRules
 
 
