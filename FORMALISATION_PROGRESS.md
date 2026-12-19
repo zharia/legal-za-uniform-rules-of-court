@@ -1,7 +1,7 @@
 # Formalisation progress
 
 **Audit date:** 19 December 2026  
-**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation added targeted Rules 1–4, bringing the enforced Lean declaration inventory to 2,556.  
+**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted models through Rule 31; the exact Lean provenance inventory now contains 2,796 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
 **Lean inventory:** 2,556 declarations across seven modules; the current provenance checker and Pages CI enforce the inventory. The latest recorded full Lean build is run [#50488950267](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50488950267) (success); latest Pages/provenance/browser suite is [#50489049878](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50489049878) (success).  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
