@@ -156,3 +156,8 @@ Added executable Lean examples for the two central Rule 49(13) boundaries: (i) a
 ### GN R.2642/1987 source status
 
 The amendment chronology is independently corroborated by the current annotated consolidation, which identifies GN R.2642/1987 as substituting Rule 49(1)(b)–(c), (2), (4), and (6)(a), among other provisions, and records commencement on 1 January 1988. That is useful secondary amendment metadata only. The original Government Gazette 11045 pages containing the actual amendment text have not yet been obtained and visually inspected; the primary-source gate remains open.
+
+
+### Rule 49(7) delivery semantics made explicit
+
+Rule 1's definition of “deliver” requires both service of copies on all parties and filing the original with the registrar. The detailed `Rule49AppealRecord2026` model already required service on all other parties, but its companion field name did not make the original-filing element explicit. Renamed that field to `recordDeliveredWithSetDownApplicationAndOriginalFiledWithRegistrar`; its validity predicate now expressly requires simultaneous delivery with the set-down application and filing of the original with the registrar, alongside service on all other parties. This is a field refinement, not a new declaration; the 3,017 declaration inventory and existing provenance line offsets are unchanged.
