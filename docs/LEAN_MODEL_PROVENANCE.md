@@ -3272,22 +3272,22 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 17  
 **Rule/source references:** [Rule 45, Uniform Rules of Court, current transcription lines 3928–4177](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3928-L4177); [Rule 45A, lines 4178–4182](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4178-L4182).
 
-- structure Rule45ExecutionWrit
-- def Rule45WritIssueCompliant
-- def Rule45MovableAttachmentCompliant
-- def Rule45SheriffReturnCompliant
-- structure Rule45MovableSale
-- def Rule45MovableSaleCompliant
-- structure Rule45IncorporealAttachment
-- def Rule45IncorporealAttachmentComplete
-- structure Rule45GarnisheeAttachment
-- def Rule45GarnisheeAttachmentPermitted
-- def Rule45GarnisheeDefaultRemedy
-- def Rule45GarnisheeSafeguards
-- theorem rule45_garnishee_attachment_requires_creditor_request_and_notice
-- theorem rule45_garnishee_default_requires_show_cause_route
-- structure Rule45ASuspension
-- def Rule45ASuspensionPermitted
-- theorem rule45a_appeal_suspension_requires_section18_compliance
+- structure Rule45ExecutionWrit (L8288)
+- def Rule45WritIssueCompliant (L8306)
+- def Rule45MovableAttachmentCompliant (L8310)
+- def Rule45SheriffReturnCompliant (L8318)
+- structure Rule45MovableSale (L8321)
+- def Rule45MovableSaleCompliant (L8333)
+- structure Rule45IncorporealAttachment (L8343)
+- def Rule45IncorporealAttachmentComplete (L8356)
+- structure Rule45GarnisheeAttachment (L8365)
+- def Rule45GarnisheeAttachmentPermitted (L8382)
+- def Rule45GarnisheeDefaultRemedy (L8386)
+- def Rule45GarnisheeSafeguards (L8392)
+- theorem rule45_garnishee_attachment_requires_creditor_request_and_notice (L8398)
+- theorem rule45_garnishee_default_requires_show_cause_route (L8404)
+- structure Rule45ASuspension (L8411)
+- def Rule45ASuspensionPermitted (L8418)
+- theorem rule45a_appeal_suspension_requires_section18_compliance (L8422)
 
 **Proof boundary:** partial coverage only. Omitted/partial areas include security undertakings, storage expenses, distribution priorities and certificates, third-party real rights, lien detail, several sale-notice and consumer-protection edge cases, garnishee costs and dispute adjudication, sheriff non-purchase, and complete Rule 46/46A interaction. Existing Rule 45 deadline models must be reconciled against current amended wording before being treated as authoritative.
