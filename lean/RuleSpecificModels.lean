@@ -3614,6 +3614,29 @@ theorem rule49_appeal_heads_have_distinct_minimum_periods
       h.respondentDaysBeforeHearing ≥ 10 := by
   exact ⟨valid.1, valid.2.1⟩
 
+/-! Rule 49(7)(b), GN R.6975/2025: registrar set-down after record delivery,
+including at least 20 days' written notice. -/
+structure Rule49RegistrarSetDown2026 where
+  appealRecordDelivered : Prop
+  registrarAssignsHearingDate : Prop
+  appealOrCondonationSetDown : Prop
+  partiesGivenAtLeast20DaysWrittenNotice : Prop
+
+def ValidRule49RegistrarSetDown2026
+    (s : Rule49RegistrarSetDown2026) : Prop :=
+  s.appealRecordDelivered →
+    (s.registrarAssignsHearingDate ∧ s.appealOrCondonationSetDown ∧
+      s.partiesGivenAtLeast20DaysWrittenNotice)
+
+theorem rule49_registrar_setdown_requires_twenty_days_notice
+    (s : Rule49RegistrarSetDown2026)
+    (h : ValidRule49RegistrarSetDown2026 s)
+    (hRecord : s.appealRecordDelivered) :
+    s.registrarAssignsHearingDate ∧ s.appealOrCondonationSetDown ∧
+      s.partiesGivenAtLeast20DaysWrittenNotice :=
+  h hRecord
+
+
 /-! Rule 49(10), GN R.6975/2025: special-case appeal by agreement on an
     exclusively legal point, with the court retaining power to require the
     whole record. -/
