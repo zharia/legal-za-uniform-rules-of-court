@@ -1163,6 +1163,104 @@ def ValidCourtInterpretation (i : CourtInterpreter) : Prop :=
   i.evidenceLanguageNotSufficientlyUnderstood →
     (i.interpreterCompetent ∧ i.interpreterSworn)
 
+
+/-! ## Rules 59–61 — oath and registration, translation effect, interpreter safeguards and costs -/
+
+structure Rule59TranslatorAdmissionAndRegistration where
+  translatorAdmittedAndEnrolled : Prop
+  specifiedLanguagePairsWithinRule : Prop
+  writtenCompetencyCertificateAfterExamination : Prop
+  writtenCertificateNoOlderThanSixMonths : Prop
+  competencyOtherwiseProvedToCourt : Prop
+  oathOrAffirmationBeforeAdmittingJudge : Prop
+  oathSubscribesFaithfulAndCorrectTranslation : Prop
+  judgeEndorsesFactAndDateAndSignsOath : Prop
+  translatorDeemedForAllHighCourtDivisions : Prop
+  admittingRegistrarNotifiesOtherRegistrars : Prop
+  translatorAddressFurnishedToOtherRegistrars : Prop
+
+def Rule59AdmissionAndRegistrationCompliant
+    (t : Rule59TranslatorAdmissionAndRegistration) : Prop :=
+  t.translatorAdmittedAndEnrolled ∧ t.specifiedLanguagePairsWithinRule ∧
+    ((t.writtenCompetencyCertificateAfterExamination ∧
+        t.writtenCertificateNoOlderThanSixMonths) ∨
+      t.competencyOtherwiseProvedToCourt) ∧
+    t.oathOrAffirmationBeforeAdmittingJudge ∧
+    t.oathSubscribesFaithfulAndCorrectTranslation ∧
+    t.judgeEndorsesFactAndDateAndSignsOath ∧
+    t.translatorDeemedForAllHighCourtDivisions ∧
+    t.admittingRegistrarNotifiesOtherRegistrars ∧
+    t.translatorAddressFurnishedToOtherRegistrars
+
+structure Rule60CertifiedTranslationEffect where
+  swornTranslatorCertifiesTranslationCorrect : Prop
+  swornTranslationProducedInProceedings : Prop
+  translationPrimaFacieCorrect : Prop
+  translationAdmissibleOnProduction : Prop
+  noSwornTranslatorAvailable : Prop
+  interestsOfJusticeException : Prop
+  alternativeTranslatorCompetentToCourtsSatisfaction : Prop
+  alternativeTranslationCertifiedCorrect : Prop
+
+def Rule60TranslationCompliant (t : Rule60CertifiedTranslationEffect) : Prop :=
+  (t.swornTranslationProducedInProceedings →
+    (t.swornTranslatorCertifiesTranslationCorrect ∧
+      t.translationPrimaFacieCorrect ∧ t.translationAdmissibleOnProduction)) ∧
+  ((t.noSwornTranslatorAvailable ∨ t.interestsOfJusticeException) →
+    (t.alternativeTranslatorCompetentToCourtsSatisfaction ∧
+      t.alternativeTranslationCertifiedCorrect))
+
+structure Rule61InterpreterSafeguardsAndCosts where
+  evidenceNotSufficientlyUnderstood : Prop
+  interpreterCompetent : Prop
+  interpreterSwornToInterpretFaithfully : Prop
+  courtElectsToTestInterpreter : Prop
+  partyRequestsCompetenceInquiryOnReasonableGrounds : Prop
+  courtSatisfiedAsToCompetenceAndIntegrity : Prop
+  interpretationServiceEmployed : Prop
+  officialLanguageEvidence : Prop
+  partyRepresentativeRequiresInterpretation : Prop
+  courtOrdersDifferentCostsAllocation : Prop
+  interpretationCostsAreCostsInCause : Prop
+  interpretationCostsBorneByRequestingParty : Prop
+
+def Rule61InterpreterAndCostsCompliant
+    (i : Rule61InterpreterSafeguardsAndCosts) : Prop :=
+  (i.evidenceNotSufficientlyUnderstood →
+    (i.interpreterCompetent ∧ i.interpreterSwornToInterpretFaithfully)) ∧
+  ((i.courtElectsToTestInterpreter ∨
+      i.partyRequestsCompetenceInquiryOnReasonableGrounds) →
+    i.courtSatisfiedAsToCompetenceAndIntegrity) ∧
+  (i.interpretationServiceEmployed →
+    (i.officialLanguageEvidence ∧ i.partyRepresentativeRequiresInterpretation →
+      (i.courtOrdersDifferentCostsAllocation ∨
+        i.interpretationCostsBorneByRequestingParty)) ∧
+    (¬ (i.officialLanguageEvidence ∧ i.partyRepresentativeRequiresInterpretation) ∧
+      ¬ i.courtOrdersDifferentCostsAllocation →
+        i.interpretationCostsAreCostsInCause))
+
+theorem rule59_translator_must_have_recent_certificate_or_other_proof
+    (t : Rule59TranslatorAdmissionAndRegistration)
+    (h : Rule59AdmissionAndRegistrationCompliant t) :
+    (t.writtenCompetencyCertificateAfterExamination ∧
+      t.writtenCertificateNoOlderThanSixMonths) ∨
+      t.competencyOtherwiseProvedToCourt := h.2.2.1
+
+theorem rule60_sworn_translation_is_prima_facie_correct_and_admissible
+    (t : Rule60CertifiedTranslationEffect)
+    (h : Rule60TranslationCompliant t)
+    (hsworn : t.swornTranslationProducedInProceedings) :
+    t.swornTranslatorCertifiesTranslationCorrect ∧
+      t.translationPrimaFacieCorrect ∧ t.translationAdmissibleOnProduction :=
+  h.1 hsworn
+
+theorem rule61_uncomprehended_evidence_requires_competent_sworn_interpreter
+    (i : Rule61InterpreterSafeguardsAndCosts)
+    (h : Rule61InterpreterAndCostsCompliant i)
+    (hneed : i.evidenceNotSufficientlyUnderstood) :
+    i.interpreterCompetent ∧ i.interpreterSwornToInterpretFaithfully :=
+  h.1 hneed
+
 /-! ## Rule 62 — filing and preparation of documents -/
 
 structure HearingBundlePreparation where
