@@ -4126,9 +4126,9 @@ def ValidEJusticeAdjudication2026
 
 
 
-/-! ## Rule 54 — criminal proceedings
-    Complete replacement by GN R.7531/2026, GG 54757, 29 May 2026,
-    effective 3 July 2026. Primary Gazette pp. 238–241. -/
+/-! ## Rule 49(13) — appeal security, GN R.7532/2026
+    GG 54757, 29 May 2026, effective 3 July 2026.
+    Primary Gazette p. 262. -/
 
 structure Rule49AppealSecurityApplication2026 where
   partyDesiresSecurityForCosts : Prop
@@ -4215,6 +4215,10 @@ inductive Rule54AgreedCopyTransmission2026
   | email
   | cellphone
   deriving DecidableEq, Repr
+
+/-! ## Rule 54 — complete substituted text, GN R.7531/2026
+    GG 54757, 29 May 2026, effective 3 July 2026.
+    Primary Gazette pp. 238–241; First Schedule Form 16B, pp. 242–246. -/
 
 structure Rule54CriminalSubpoena2026 where
   issuer : Rule54SubpoenaIssuer2026
