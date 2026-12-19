@@ -350,6 +350,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem amendment_instrument_chronology_dates_are_valid (L2011)
 - theorem amendment_instrument_chronology_includes_july_2026_rule54 (L2015)
 
+### lean/RuleSpecificModels.lean — Rule 53 — 2026 decision-maker and record access
+
+**Declarations:** 3  
+**Rule/source references:** [Rule 53, GN R.6975/2025, GG 53897, pp. 38–39](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025)
+
+- inductive Rule53ReviewDecisionMaker2026 (L4422)
+- theorem rule53_review_notice_must_be_served_on_decisionmaker_and_affected_parties (L4482)
+- theorem rule53_record_access_follows_current_2026_channel_conditions (L4493)
+
 ### lean/RuleSpecificModels.lean — Rule 3A — admission of advocates
 
 **Declarations:** 3  
