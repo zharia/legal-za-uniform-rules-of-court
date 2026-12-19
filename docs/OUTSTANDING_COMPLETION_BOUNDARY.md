@@ -471,3 +471,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] The first Pages/provenance run [#50511336722](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511336722) identified six omitted Rule 34 provenance rows. All six have been added in [commit 6ecb792](https://github.com/zharia/legal-za-uniform-rules-of-court/commit/6ecb79287192c5a4d454bead59f6671544bd8869); a fresh Pages validation is pending.
 - [x] Rule 33 Lean build passed in [run #50511038256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511038256); Pages/browser validation remains outstanding.
 - [ ] Rule 34 remains Partial pending exhaustive offeror/offeree combinations, discretion/cost analysis, source/version proof and adversarial tests.
+
+
+### Rule 35 formalisation extension — 19 December 2026
+
+- [x] Added 10 declarations for discovery scope, other-party use of undisclosed documents, RAF Act section 21 discovery, former-possession whereabouts and judicial production disposition.
+- [x] Reconciled the Rule 33 provenance omission exposed by Pages validation and included the Rule 34 declarations. The Rule 35 provenance group now has 40 declarations; total inventory: 2,883.
+- [ ] Rule 35 Lean and Pages/browser validation are pending.
+- [ ] Rule 35 remains Partial pending privilege boundaries, discretionary exceptions, costs, cross-rule/third-party cases, Gazette source verification and adversarial tests.
