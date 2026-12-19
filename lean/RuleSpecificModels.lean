@@ -8166,6 +8166,109 @@ theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
   (h.2.2 hnotachieved)
 
 
+
+/-! ## Rules 47 and 48 — security for costs and taxation review -/
+
+structure Rule47SecurityForCosts where
+  proceedingsCommenced : Prop
+  noticeDeliveredAsSoonAsPracticable : Prop
+  groundsForSecurityStated : Prop
+  amountDemandedStated : Prop
+  onlyAmountContested : Prop
+  registrarDeterminesAmount : Prop
+  liabilityToGiveSecurityContested : Prop
+  securityNotFurnishedWithinTenDaysOfDemandOrDecision : Prop
+  courtApplicationOnNotice : Prop
+  proceedingsStayedUntilOrderCompliedWith : Prop
+  securityNotGivenWithinReasonableTime : Prop
+  courtDismissesProceedingsOrStrikesPleadingOrOtherOrder : Prop
+  registrarDirectsFormAmountAndManner : Prop
+  courtOrPartiesAgreeOtherwise : Prop
+  registrarIncreasesInsufficientSecurityOnApplicationAndNotice : Prop
+  personReceivesStatutoryLegalAid : Prop
+  courtDirectsLegalAidRecipientToGiveSecurity : Prop
+
+def Rule47DemandCompliant (s : Rule47SecurityForCosts) : Prop :=
+  s.proceedingsCommenced ∧ s.noticeDeliveredAsSoonAsPracticable ∧
+    s.groundsForSecurityStated ∧ s.amountDemandedStated
+
+def Rule47CourtApplicationAvailable (s : Rule47SecurityForCosts) : Prop :=
+  (s.liabilityToGiveSecurityContested ∨
+    s.securityNotFurnishedWithinTenDaysOfDemandOrDecision) →
+    (s.courtApplicationOnNotice ∧ s.proceedingsStayedUntilOrderCompliedWith)
+
+def Rule47SecurityFormCompliant (s : Rule47SecurityForCosts) : Prop :=
+  s.courtOrPartiesAgreeOtherwise ∨ s.registrarDirectsFormAmountAndManner
+
+def Rule47LegalAidExemption (s : Rule47SecurityForCosts) : Prop :=
+  s.personReceivesStatutoryLegalAid → ¬ s.courtDirectsLegalAidRecipientToGiveSecurity
+
+theorem rule47_security_demand_requires_grounds_and_amount
+    (s : Rule47SecurityForCosts)
+    (h : Rule47DemandCompliant s) :
+    s.groundsForSecurityStated ∧ s.amountDemandedStated := ⟨h.2.2.1, h.2.2.2⟩
+
+theorem rule47_legal_aid_recipient_exempt_unless_court_directs
+    (s : Rule47SecurityForCosts)
+    (h : Rule47LegalAidExemption s)
+    (haid : s.personReceivesStatutoryLegalAid) :
+    ¬ s.courtDirectsLegalAidRecipientToGiveSecurity := h haid
+
+structure Rule48TaxationReview where
+  dissatisfiedWithTaxingMasterRuling : Prop
+  itemObjectedToOrDisallowedMeroMotu : Prop
+  noticeWithinFifteenDaysAfterAllocatur : Prop
+  noticeIdentifiesEachItemOrPart : Prop
+  noticeAllegesObjectionOrMeroMotuDisallowance : Prop
+  noticeStatesGroundsButNotArgument : Prop
+  disputedFindingOfFactAndChallengeGroundStated : Prop
+  taxingMasterSuppliesCaseWithinTwentyDays : Prop
+  amountAtIssueAtLeastR100 : Prop
+  taxingMasterConsentsToSmallerAmount : Prop
+  partiesSubmissionsWithinFifteenDaysOfCase : Prop
+  taxingMasterReportWithinTwentyDaysOfSubmissions : Prop
+  furtherSubmissionsWithinTenDaysOfReport : Prop
+  judgeReceivesCaseAndSubmissions : Prop
+  judgeRequestsFurtherInformation : Prop
+  furtherInformationSuppliedToParties : Prop
+  partiesSubmissionsOnFurtherInformationWithinTenDays : Prop
+  judgeOrCourtDeterminesReviewAndCosts : Prop
+
+def Rule48ReviewNoticeCompliant (r : Rule48TaxationReview) : Prop :=
+  r.dissatisfiedWithTaxingMasterRuling ∧
+    r.itemObjectedToOrDisallowedMeroMotu ∧
+    r.noticeWithinFifteenDaysAfterAllocatur ∧
+    r.noticeIdentifiesEachItemOrPart ∧
+    r.noticeAllegesObjectionOrMeroMotuDisallowance ∧
+    r.noticeStatesGroundsButNotArgument ∧
+    r.disputedFindingOfFactAndChallengeGroundStated
+
+def Rule48TaxingMasterCaseCompliant (r : Rule48TaxationReview) : Prop :=
+  r.taxingMasterSuppliesCaseWithinTwentyDays ∧
+    (r.amountAtIssueAtLeastR100 ∨ r.taxingMasterConsentsToSmallerAmount)
+
+def Rule48SubmissionsSequenceCompliant (r : Rule48TaxationReview) : Prop :=
+  r.partiesSubmissionsWithinFifteenDaysOfCase ∧
+    r.taxingMasterReportWithinTwentyDaysOfSubmissions ∧
+    r.furtherSubmissionsWithinTenDaysOfReport ∧
+    r.judgeReceivesCaseAndSubmissions
+
+def Rule48FurtherInformationCompliant (r : Rule48TaxationReview) : Prop :=
+  r.judgeRequestsFurtherInformation →
+    (r.furtherInformationSuppliedToParties ∧
+      r.partiesSubmissionsOnFurtherInformationWithinTenDays)
+
+theorem rule48_review_notice_due_within_fifteen_days
+    (r : Rule48TaxationReview)
+    (h : Rule48ReviewNoticeCompliant r) :
+    r.noticeWithinFifteenDaysAfterAllocatur := h.2.2.1
+
+theorem rule48_case_requires_r100_or_taxing_master_consent
+    (r : Rule48TaxationReview)
+    (h : Rule48TaxingMasterCaseCompliant r) :
+    r.amountAtIssueAtLeastR100 ∨ r.taxingMasterConsentsToSmallerAmount := h.2
+
+
 end SouthAfricanUniformRules
 
 
