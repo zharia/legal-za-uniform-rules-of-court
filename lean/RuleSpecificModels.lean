@@ -8707,7 +8707,7 @@ theorem rule42_party_application_requires_notice_to_affected_interests
 theorem rule42_mero_motu_order_still_requires_notice_of_proposed_order
     (r : Rule42RescissionVariation)
     (h : Rule42ApplicationAndNoticeCompliant r) :
-    r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := h.2.2.2.2
+    r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := h.2.2.2
 
 theorem rule42_mero_motu_route_does_not_require_party_application_notice
     (r : Rule42RescissionVariation)
