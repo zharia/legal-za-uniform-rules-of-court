@@ -425,11 +425,11 @@ def ValidRule37BArchiveTrigger (a : Rule37BArchiveTrigger) : Prop :=
       (¬ a.writtenApplicationForTrialSetDownMade ∨
         ¬ a.matterReadyForReferralToRule37ACaseManagement)) →
     (a.registrarGivesWrittenNotice ∧ a.daysOfNotice ≥ 30 ∧
-      (a.extensionApplicationPending ∨ a.extensionGranted ∨
-        a.registrarRemovesFileFromPendingRecordAndArchives) ∧
-      ¬ (a.extensionApplicationPending ∧
-        a.registrarRemovesFileFromPendingRecordAndArchives) ∧
-      ¬ (a.extensionGranted ∧
+      (a.extensionApplicationPending →
+        ¬ a.registrarRemovesFileFromPendingRecordAndArchives) ∧
+      (a.extensionGranted →
+        ¬ a.registrarRemovesFileFromPendingRecordAndArchives) ∧
+      (¬ a.extensionApplicationPending ∧ ¬ a.extensionGranted →
         a.registrarRemovesFileFromPendingRecordAndArchives))
 
 structure Rule37BExtensionApplication where
