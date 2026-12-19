@@ -1781,3 +1781,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Corrected a substantive Rule 49 semantic defect in `Rule49CurrentOmissionAndSpecialCaseCompliant`: the court's discretionary power to require the whole record was incorrectly encoded as a mandatory compliance condition. The predicate now preserves the power without forcing its exercise. Source commit `4f380d0e9f7ce0364131d28f3f05c3cd77c18b9a`; no declaration-count change.
 
 - [x] Corrected Rule 49(6)(a)(ii): the respondent's 10-day post-default set-down application is an option, not a mandatory step. The integrated predicate now constrains the option only if exercised; lapse remains tied to neither party applying. Source commit `8e9c02a921b53d711efb7545e09066e594fd3c87`.
+
+- [x] Strengthened Rule 49(7)(a)–(8) record predicates: the integrated current model now requires simultaneous record delivery with set-down, service on all other parties, clearly typed record, double spacing, consecutive pagination and every-tenth-line numbering. No new declarations; provenance remains 3,017. Source commit `1b0dcd4c8308b4c399f87349e3d589a195159962`.
