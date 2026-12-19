@@ -7616,6 +7616,168 @@ theorem rule37_minutes_must_be_filed_twenty_five_days_before_trial
     p.minutesFiledAtLeastTwentyFiveDaysBeforeTrial := h.2.2.2.2
 
 
+
+/-! ## Rule 38 — subpoenas, affidavits, commissions and audiovisual evidence -/
+
+structure Rule38WitnessSubpoena where
+  witnessRequiredAtTrial : Prop
+  subpoenaContainsNoMoreThanFourNames : Prop
+  substantiallyInForm16 : Prop
+  sheriffServesUnderRule4 : Prop
+  documentOrThingSpecifiedForProduction : Prop
+  documentSubpoenaSubstantiallyInForm16A : Prop
+  documentLodgedWithRegistrarWithinTenDays : Prop
+  privilegeClaimed : Prop
+  registrarSetsInspectionAndCopyConditions : Prop
+  otherPartiesNotifiedWithinFiveDaysOfLodgement : Prop
+  thingWhereaboutsProvidedWithinTenDays : Prop
+  thingMadeAvailableForInspection : Prop
+  thingInspectionConditionsSetByRegistrar : Prop
+  partiesNotifiedWithinFiveDaysOfWhereaboutsNotice : Prop
+  producedDocumentOrThingReturnedAfterInspection : Prop
+
+def Rule38WitnessSubpoenaCompliant (s : Rule38WitnessSubpoena) : Prop :=
+  s.witnessRequiredAtTrial ∧ s.subpoenaContainsNoMoreThanFourNames ∧
+    s.substantiallyInForm16 ∧ s.sheriffServesUnderRule4
+
+def Rule38DocumentProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
+  s.documentOrThingSpecifiedForProduction ∧
+    s.documentSubpoenaSubstantiallyInForm16A ∧
+    (s.privilegeClaimed ∨
+      (s.documentLodgedWithRegistrarWithinTenDays ∧
+        s.registrarSetsInspectionAndCopyConditions ∧
+        s.otherPartiesNotifiedWithinFiveDaysOfLodgement))
+
+def Rule38ThingProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
+  s.documentOrThingSpecifiedForProduction ∧
+    (s.privilegeClaimed ∨
+      (s.thingWhereaboutsProvidedWithinTenDays ∧
+        s.thingMadeAvailableForInspection ∧
+        s.thingInspectionConditionsSetByRegistrar ∧
+        s.partiesNotifiedWithinFiveDaysOfWhereaboutsNotice))
+
+structure Rule38AffidavitEvidence where
+  evidenceOrdinarilyOral : Prop
+  sufficientReasonForAffidavit : Prop
+  courtOrdersAffidavitEvidence : Prop
+  anotherPartyReasonablyRequiresCrossExamination : Prop
+  witnessCanBeProduced : Prop
+
+def Rule38AffidavitEvidencePermitted (e : Rule38AffidavitEvidence) : Prop :=
+  e.sufficientReasonForAffidavit ∧ e.courtOrdersAffidavitEvidence ∧
+    ¬ (e.anotherPartyReasonablyRequiresCrossExamination ∧ e.witnessCanBeProduced)
+
+structure Rule38CommissionEvidence where
+  applicationOnNotice : Prop
+  courtFindsConvenientOrNecessaryForJustice : Prop
+  courtOrdersCommission : Prop
+  commissionerExaminesWitnessOrally : Prop
+  partiesMayCrossExamineAndReExamine : Prop
+  commissionerRecordsObjectionsButDoesNotRuleAdmissibility : Prop
+  recordCertifiedByCommissionerAndTranscriber : Prop
+  recordReturnedToRegistrarWithCertificate : Prop
+
+def Rule38CommissionOrderPermitted (c : Rule38CommissionEvidence) : Prop :=
+  c.applicationOnNotice ∧ c.courtFindsConvenientOrNecessaryForJustice ∧
+    c.courtOrdersCommission
+
+def Rule38CommissionRecordCompliant (c : Rule38CommissionEvidence) : Prop :=
+  c.commissionerRecordsObjectionsButDoesNotRuleAdmissibility ∧
+    c.recordCertifiedByCommissionerAndTranscriber ∧
+    c.recordReturnedToRegistrarWithCertificate
+
+structure Rule38AudiovisualEvidence where
+  applicationOnNotice : Prop
+  convenientOrInInterestsOfJustice : Prop
+  draftOrderAttached : Prop
+  witnessIdentitySpecified : Prop
+  witnessPremisesAddressSpecified : Prop
+  receivingCourtPremisesAddressSpecified : Prop
+  realTimeAudioAndVisualCommunication : Prop
+  courtGivesRecordingAndTakingDirections : Prop
+
+def Rule38AudiovisualOrderCompliant (a : Rule38AudiovisualEvidence) : Prop :=
+  a.applicationOnNotice ∧ a.convenientOrInInterestsOfJustice ∧
+    a.draftOrderAttached ∧ a.witnessIdentitySpecified ∧
+    a.witnessPremisesAddressSpecified ∧ a.receivingCourtPremisesAddressSpecified ∧
+    a.realTimeAudioAndVisualCommunication ∧ a.courtGivesRecordingAndTakingDirections
+
+theorem rule38_subpoena_may_name_no_more_than_four_witnesses
+    (s : Rule38WitnessSubpoena)
+    (h : Rule38WitnessSubpoenaCompliant s) :
+    s.subpoenaContainsNoMoreThanFourNames := h.2.1
+
+theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination
+    (e : Rule38AffidavitEvidence)
+    (h : Rule38AffidavitEvidencePermitted e)
+    (hcross : e.anotherPartyReasonablyRequiresCrossExamination)
+    (hproduce : e.witnessCanBeProduced) :
+    ¬ e.courtOrdersAffidavitEvidence := by
+  exact False.elim (h.2.2 (And.intro hcross hproduce))
+
+/-! ## Rule 40 — legal assistance to indigent litigants -/
+
+structure Rule40IndigentApplication where
+  naturalPerson : Prop
+  doesNotQualifyForLegalAid : Prop
+  seeksToBringOrDefendOrContinueProceedings : Prop
+  continuationApplication : Prop
+  changedCircumstancesExplained : Prop
+  noticeToOppositeParty : Prop
+  oppositePartyObjects : Prop
+  formalCourtApplicationOnNotice : Prop
+  fullMeansAffidavitFiled : Prop
+  propertyExcludingHouseholdClothesToolsBelowR640000 : Prop
+  cannotProvideR640000FromEarningsWithinReasonableTime : Prop
+  attorneyInquiresIntoMeansAndMerits : Prop
+  attorneySatisfiedMayProperlyAssist : Prop
+  registrarNominatesWillingAdvocate : Prop
+  advocateAndAttorneyActGratuitously : Prop
+  certificateOfProbabilisCausaFiled : Prop
+  processAndDocumentsAcceptedWithoutOfficeFees : Prop
+  pleadingsAndProcessHeadedIndigent : Prop
+  registrarMaintainsPractitionerRosterAndRotation : Prop
+  judgeLeaveForPractitionerToWithdrawSettleOrCompromise : Prop
+  opponentMayApplyToDismissOrDebar : Prop
+
+def Rule40ApplicationEligible (a : Rule40IndigentApplication) : Prop :=
+  a.naturalPerson ∧ a.doesNotQualifyForLegalAid ∧
+    a.seeksToBringOrDefendOrContinueProceedings
+
+def Rule40ContinuationApplicationCompliant (a : Rule40IndigentApplication) : Prop :=
+  a.continuationApplication →
+    (a.changedCircumstancesExplained ∧ a.noticeToOppositeParty ∧
+      (a.oppositePartyObjects → a.formalCourtApplicationOnNotice))
+
+def Rule40FinancialQualificationCompliant (a : Rule40IndigentApplication) : Prop :=
+  a.fullMeansAffidavitFiled ∧
+    a.propertyExcludingHouseholdClothesToolsBelowR640000 ∧
+    a.cannotProvideR640000FromEarningsWithinReasonableTime
+
+def Rule40PractitionerAppointmentCompliant (a : Rule40IndigentApplication) : Prop :=
+  a.attorneyInquiresIntoMeansAndMerits ∧ a.attorneySatisfiedMayProperlyAssist ∧
+    a.registrarNominatesWillingAdvocate ∧ a.advocateAndAttorneyActGratuitously ∧
+    a.certificateOfProbabilisCausaFiled
+
+def Rule40FreeProcessAndControl (a : Rule40IndigentApplication) : Prop :=
+  a.processAndDocumentsAcceptedWithoutOfficeFees ∧
+    a.pleadingsAndProcessHeadedIndigent ∧
+    a.registrarMaintainsPractitionerRosterAndRotation ∧
+    a.judgeLeaveForPractitionerToWithdrawSettleOrCompromise
+
+theorem rule40_indigent_status_requires_natural_person_and_no_legal_aid
+    (a : Rule40IndigentApplication)
+    (h : Rule40ApplicationEligible a) :
+    a.naturalPerson ∧ a.doesNotQualifyForLegalAid := ⟨h.1, h.2.1⟩
+
+theorem rule40_continuation_requires_changed_circumstances_and_notice
+    (a : Rule40IndigentApplication)
+    (h : Rule40ContinuationApplicationCompliant a)
+    (hc : a.continuationApplication) :
+    a.changedCircumstancesExplained ∧ a.noticeToOppositeParty := by
+  exact ⟨(h hc).1, (h hc).2.1⟩
+
+
 end SouthAfricanUniformRules
 
 
