@@ -336,3 +336,10 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Kept the mandatory trial disposition distinct from discretionary cost orders; encoded joint/several liability, contribution and shortfall routes as conditional powers.
 - [ ] Validate the Rule 10 Lean build and declaration/provenance guard. The 23 new declarations bring the inventory to 2,618.
 - [ ] Rule 10 remains partial pending complete exception/remedy review and adversarial tests. This work proceeds on the formalisation golden path; historical amendment reconstruction remains a separate supporting audit.
+
+
+### Rule 11 discretion correction — 19 December 2026
+
+- [x] Further-procedure directions and a single judgment are represented as discretionary powers available after consolidation, not mandatory consequences of a consolidation order.
+- [x] Actual directions and a single judgment each have a separate consistency predicate requiring consolidation.
+- [ ] Validate the eight-declaration increment in Lean CI and refresh the provenance/site checks. Declaration inventory: 2,626.
