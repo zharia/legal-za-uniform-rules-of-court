@@ -2599,3 +2599,32 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure GautengRule315DefaultJudgmentChecklist (L617)
 - def ValidGautengRule315DefaultJudgmentChecklist (L624)
 - theorem gauteng_rule315_requires_complete_checklist_and_registrar_invitation (L632)
+
+
+### lean/RuleSpecificModels.lean — Rule 6(5)(f) — five-court-day set-down and notice deadlines
+
+**Declarations:** 22  
+**Rule/source references:** [Rule 6(5)(f)(i)–(iii), current consolidated text](https://www.uwc.ac.za/files/files/Uniform-Rules-of-Court-F.pdf#page=31); [Rule 1 default court-day computation](../Uniform-Rules-of-Court.md#L310); [GN R.3397/2023, GG 48571, Rule 6(5)(f)(iii) amendment](https://www.gov.za/sites/default/files/gcis_document/202305/48571gon3397.pdf)
+
+- def rule6FiveCourtDayDeadlineSpecification (L5270)
+- def rule6NoAnswerSetDownApplicationExpiry (L5274)
+- def rule6AfterReplySetDownApplicationExpiry (L5279)
+- def rule6NoReplySetDownApplicationExpiry (L5284)
+- def rule6QuestionOfLawSetDownApplicationExpiry (L5289)
+- def rule6AllocatedDateNoticeExpiry (L5294)
+- def rule6FiveDayDeadlineSatisfied (L5299)
+- theorem rule6_no_answer_setdown_window_is_five_court_days (L5306)
+- theorem rule6_after_reply_setdown_window_counts_easter_correctly (L5311)
+- theorem rule6_no_reply_setdown_window_is_five_court_days (L5316)
+- theorem rule6_question_of_law_setdown_window_is_five_court_days (L5321)
+- theorem rule6_allocated_date_notice_window_is_five_court_days (L5326)
+- theorem rule6_no_answer_setdown_accepts_fifth_court_day (L5331)
+- theorem rule6_no_answer_setdown_rejects_sixth_court_day (L5336)
+- theorem rule6_after_reply_accepts_fifth_court_day (L5341)
+- theorem rule6_after_reply_rejects_sixth_court_day (L5346)
+- theorem rule6_no_reply_accepts_fifth_court_day (L5351)
+- theorem rule6_no_reply_rejects_sixth_court_day (L5356)
+- theorem rule6_question_of_law_accepts_fifth_court_day (L5361)
+- theorem rule6_question_of_law_rejects_sixth_court_day (L5366)
+- theorem rule6_allocated_date_notice_accepts_fifth_court_day (L5371)
+- theorem rule6_allocated_date_notice_rejects_sixth_court_day (L5376)
