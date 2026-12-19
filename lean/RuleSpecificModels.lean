@@ -8564,7 +8564,9 @@ def Rule61CompetenceInquiryPermitted (i : Rule61InterpreterUse) : Prop :=
       i.courtSatisfiesItselfAsToCompetenceAndIntegrity
 
 def Rule61InterpretationCostsCompliant (i : Rule61InterpreterUse) : Prop :=
-  (¬ i.courtOrdersDifferentCostsTreatment → i.interpretationCostsInCause) ∧
+  (¬ i.courtOrdersDifferentCostsTreatment ∧
+    ¬ i.partyRepresentativeRequiresOfficialLanguageInterpretation →
+      i.interpretationCostsInCause) ∧
     (i.partyRepresentativeRequiresOfficialLanguageInterpretation →
       i.requestingPartyPaysInterpretationCosts)
 
