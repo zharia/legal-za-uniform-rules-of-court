@@ -576,6 +576,7 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - **Corrected:** the model now distinguishes an affected-party application under Rule 42(1)–(2) from court-initiated *mero motu* action. The Rule 42(2) application-notice condition is conditional on the affected-party application route.
 - **Universal safeguard:** Rule 42(3) remains separately mandatory for either route: before making an order, the court must be satisfied that every party whose interests may be affected has notice of the proposed order.
 - **Tests/model:** added route-specific positive witnesses and a negative boundary demonstrating that mero motu action does not acquire the party-application notice predicate. This does not dispense with Rule 42(3).
+- **Consistency:** aligned the earlier shared Rule 42 model in `TrialAndRemedialModels.lean`; it now preserves the same conditional application notice, universal proposed-order notice and limited-variation condition.
 - **Source:** supplied consolidation, Rule 42(1)–(3), Uniform-Rules-of-Court.md lines 3835–3855. The Rule 42(1)(a) amendment annotation identifies GN R.235/1966; its original Gazette page-image and full historical amendment-chain proof remain open.
 - **Validation:** pending exact-commit Lean and Pages/provenance/browser runs.
 - **Disposition:** Partial.
