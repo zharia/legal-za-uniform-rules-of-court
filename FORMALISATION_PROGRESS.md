@@ -1041,3 +1041,15 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added explicit Rule 1B theorem projections for appeals/reviews scope, 24-hour contact update, outage fallback and one-day corrected resubmission.
 - [x] Source checked against official GN R.6975/2025, GG 53897, 24 December 2025, pp. 22–29; commencement clause at p. 41 states 30 January 2026.
 - [ ] Remaining: live division-by-division operational deployment map, system-configured maximum upload sizes and availability evidence, court-specific directions, outage evidence, service exceptions and comprehensive countermodel tests.
+
+
+### Current 2026 appellate and review record models — Rules 49–53 — 19 December 2026
+
+- [x] Added current-version Rule49 civil appeal leave/notice/cross-appeal/lapse/record routes, including e-Justice single electronic record and conventional filed/served copy paths.
+- [x] Added current Rule49A criminal appeal address/notice/record/fee/written-argument requirements.
+- [x] Added current Rule50 magistrates' civil appeal prosecution, set-down and record paths.
+- [x] Added current Rule51 criminal appeal notice, section 309C, record responsibility and incarcerated-appellant hard-copy route.
+- [x] Added current Rule52 SCA certified record transmission and abbreviated-record agreement route.
+- [x] Added current Rule53 review notice/service, 15-day record dispatch, registrar access, applicant record portions and transcription-cost route.
+- [x] Retained prior models with explicit Pre2026 names; added 37 declarations in the current-version overlay. Inventory now 2,356 declarations, including 1,334 in RuleSpecificModels.lean.
+- [ ] Remaining: transitional cases, extension/condonation, record omission, judicial directions, all appeal-specific variants and external practitioner review.
