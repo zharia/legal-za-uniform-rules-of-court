@@ -487,8 +487,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule3_sunday_is_not_ordinary_office_day (L5495)
 - theorem rule3_public_holiday_is_not_ordinary_office_day (L5500)
 - theorem rule3_process_filing_closes_at_15h (L5505)
-- theorem rule3_judicial_direction_requires_acceptance (L5517)
-- theorem rule3_exceptional_circumstances_allow_out_of_hours_access (L5522)
+- theorem rule3_judicial_direction_requires_acceptance (L5516)
+- theorem rule3_exceptional_circumstances_allow_out_of_hours_access (L5521)
 
 **Proof boundary:** represents ordinary weekday opening intervals and the two statutory exceptions. The source text does not settle whether a tender exactly at closing is included; the model uses exclusive closing boundaries. No primary Gazette image audit of the 1991 amendment is claimed.
 
@@ -497,18 +497,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 12  
 **Rule/source references:** [Rule 5, Uniform Rules of Court, source transcription lines 766–791](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L766-L791).
 
-- structure Rule5InstitutingProcessLeave (L5529)
-- def Rule5InstitutingServicePermitted (L5534)
-- structure Rule5LeaveApplication (L5538)
-- def Rule5ValidLeaveApplication (L5547)
-- structure Rule5LeaveOrder (L5554)
-- def Rule5ValidPublicationOrder (L5562)
-- structure Rule5NonInstitutingDocumentRequest (L5568)
-- def Rule5ValidNonInstitutingLeaveRoute (L5576)
-- theorem rule5_instituting_process_outside_republic_requires_leave (L5583)
-- theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries (L5592)
-- theorem rule5_publication_requires_form1_approval_and_signature (L5599)
-- theorem rule5_hearing_route_does_not_require_supporting_papers (L5607)
+- structure Rule5InstitutingProcessLeave (L5528)
+- def Rule5InstitutingServicePermitted (L5533)
+- structure Rule5LeaveApplication (L5537)
+- def Rule5ValidLeaveApplication (L5546)
+- structure Rule5LeaveOrder (L5553)
+- def Rule5ValidPublicationOrder (L5561)
+- structure Rule5NonInstitutingDocumentRequest (L5567)
+- def Rule5ValidNonInstitutingLeaveRoute (L5575)
+- theorem rule5_instituting_process_outside_republic_requires_leave (L5582)
+- theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries (L5591)
+- theorem rule5_publication_requires_form1_approval_and_signature (L5598)
+- theorem rule5_hearing_route_does_not_require_supporting_papers (L5606)
 
 **Proof boundary:** models the leave requirement for instituting process served outside the Republic; material particulars for leave, including the additional whereabouts/inquiry requirements for non-personal service; publication-form requirements; and the alternative hearing route for other documents. The court's open-ended discretion over service method and directions is not reduced to a deterministic outcome.
 
@@ -517,10 +517,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 4  
 **Rule/source references:** [Rule 10A, Uniform Rules of Court, source transcription lines 1192–1208](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1192-L1208).
 
-- structure Rule10AValidityChallenge (L5619)
-- def Rule10ACompliantChallenge (L5627)
-- theorem rule10a_law_validity_challenge_requires_responsible_executive (L5635)
-- theorem rule10a_rules_board_challenge_requires_contemporaneous_notice_and_documents (L5641)
+- structure Rule10AValidityChallenge (L5618)
+- def Rule10ACompliantChallenge (L5626)
+- theorem rule10a_law_validity_challenge_requires_responsible_executive (L5634)
+- theorem rule10a_rules_board_challenge_requires_contemporaneous_notice_and_documents (L5640)
 
 **Proof boundary:** captures the mandatory joinder of responsible provincial/national executive authorities for a validity challenge and the contemporaneous notice/document service duty where a Rules Board rule is challenged. It does not model constitutional standing, jurisdiction or substantive validity.
 
@@ -529,16 +529,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 10  
 **Rule/source references:** [Rule 15, Uniform Rules of Court, source transcription lines 1406–1443](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1406-L1443).
 
-- structure Rule15PartyChange (L5651)
-- def Rule15ProceedingsContinue (L5665)
-- def Rule15ValidAdditionOrSubstitution (L5668)
-- structure Rule15RepresentativeSuccession (L5677)
-- def Rule15ValidRepresentativeSuccession (L5683)
-- structure Rule15ReviewOfSubstitution (L5689)
-- def Rule15TimelyReviewApplication (L5695)
-- theorem rule15_status_change_does_not_terminate_unless_cause_extinguished (L5698)
-- theorem rule15_addition_after_opposed_hearing_requires_leave (L5703)
-- theorem rule15_substitution_review_is_limited_to_twenty_days (L5709)
+- structure Rule15PartyChange (L5650)
+- def Rule15ProceedingsContinue (L5664)
+- def Rule15ValidAdditionOrSubstitution (L5667)
+- structure Rule15RepresentativeSuccession (L5676)
+- def Rule15ValidRepresentativeSuccession (L5682)
+- structure Rule15ReviewOfSubstitution (L5688)
+- def Rule15TimelyReviewApplication (L5694)
+- theorem rule15_status_change_does_not_terminate_unless_cause_extinguished (L5697)
+- theorem rule15_addition_after_opposed_hearing_requires_leave (L5702)
+- theorem rule15_substitution_review_is_limited_to_twenty_days (L5708)
 
 **Proof boundary:** supplements the existing Rule 15(1) status-event theorem with the substitution route, notice recipients, restriction after commencement of an opposed hearing, sheriff service and document-copy requirements, representative succession, and the 20-day application period under subrule (4). The model does not resolve disputed questions about cause extinguishment or the court's remedial discretion.
 
@@ -547,33 +547,33 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 27  
 **Rule/source references:** [Rule 4, Uniform Rules of Court, source transcription lines 461–738](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L461-L738)
 
-- inductive Rule4ServiceMethod (L5726)
-- structure Rule4ServiceFacts (L5744)
-- def Rule4ValidServiceMethod (L5765)
-- theorem rule4_residence_service_requires_adult_in_charge (L5798)
-- theorem rule4_employment_service_requires_adult_in_authority (L5805)
-- theorem rule4_domicilium_left_only_when_no_person_present (L5812)
-- theorem rule4_company_affixing_requires_no_willing_employee (L5819)
-- theorem rule4_written_agent_requires_written_authority (L5826)
-- theorem rule4_joint_representatives_each_must_be_served (L5833)
-- inductive Rule4ServiceDocumentKind (L5840)
-- inductive Rule4Day (L5847)
-- structure Rule4ServiceTiming (L5852)
-- def Rule4SundayServicePermitted (L5858)
-- def Rule4TimingCompliant (L5863)
-- theorem rule4_sunday_civil_process_requires_direction (L5867)
-- theorem rule4_warrant_of_arrest_is_sunday_exception (L5878)
-- structure Rule4ExplanationAndReturn (L5885)
-- def Rule4ExplanationDutySatisfied (L5889)
-- theorem rule4_service_requires_explanation_and_record (L5893)
-- structure Rule4AlternativeDirections (L5899)
-- def Rule4AlternativeDirectionValid (L5906)
-- theorem rule4_unavailable_ordinary_service_requires_court_directions (L5913)
-- inductive Rule4ServiceProof (L5919)
-- structure Rule4ProofFacts (L5925)
-- def Rule4ProofOfServiceValid (L5933)
-- theorem rule4_sheriff_service_proved_by_return (L5941)
-- theorem rule4_non_sheriff_service_requires_affidavit (L5948)
+- inductive Rule4ServiceMethod (L5725)
+- structure Rule4ServiceFacts (L5743)
+- def Rule4ValidServiceMethod (L5764)
+- theorem rule4_residence_service_requires_adult_in_charge (L5797)
+- theorem rule4_employment_service_requires_adult_in_authority (L5804)
+- theorem rule4_domicilium_left_only_when_no_person_present (L5811)
+- theorem rule4_company_affixing_requires_no_willing_employee (L5818)
+- theorem rule4_written_agent_requires_written_authority (L5825)
+- theorem rule4_joint_representatives_each_must_be_served (L5832)
+- inductive Rule4ServiceDocumentKind (L5839)
+- inductive Rule4Day (L5846)
+- structure Rule4ServiceTiming (L5851)
+- def Rule4SundayServicePermitted (L5857)
+- def Rule4TimingCompliant (L5862)
+- theorem rule4_sunday_civil_process_requires_direction (L5866)
+- theorem rule4_warrant_of_arrest_is_sunday_exception (L5877)
+- structure Rule4ExplanationAndReturn (L5883)
+- def Rule4ExplanationDutySatisfied (L5887)
+- theorem rule4_service_requires_explanation_and_record (L5891)
+- structure Rule4AlternativeDirections (L5897)
+- def Rule4AlternativeDirectionValid (L5904)
+- theorem rule4_unavailable_ordinary_service_requires_court_directions (L5911)
+- inductive Rule4ServiceProof (L5917)
+- structure Rule4ProofFacts (L5923)
+- def Rule4ProofOfServiceValid (L5931)
+- theorem rule4_sheriff_service_proved_by_return (L5939)
+- theorem rule4_non_sheriff_service_requires_affidavit (L5946)
 
 **Proof boundary:** models selected domestic service modes, adult-recipient and authority conditions, domicilium absence, corporate and partnership routes, Sunday restrictions, near-as-possible service hours, explanation/return duties, court directions where ordinary modes fail, and two proof-of-service routes. Foreign service, State service, incoming foreign requests, translation/transmission, and all exceptions remain incomplete.
 
@@ -582,21 +582,21 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 15  
 **Rule/source references:** [Rule 8, Uniform Rules of Court, source transcription lines 1061–1127](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1061-L1127)
 
-- structure Rule8ProvisionalSentenceSummons (L5959)
-- def Rule8ValidSummons (L5967)
-- theorem rule8_summons_requires_at_least_ten_days (L5975)
-- structure Rule8SetDownAndDefence (L5980)
-- def Rule8ValidDisputeAffidavit (L5989)
-- theorem rule8_dispute_affidavit_requires_grounded_timely_delivery (L5994)
-- structure Rule8AdmissionForFinalJudgment (L6000)
-- def Rule8AdmissionSupportsFinalJudgment (L6007)
-- structure Rule8RefusalAndSecurity (L6015)
-- def Rule8MayEnterPrincipalCase (L6023)
-- theorem rule8_principal_case_entry_requires_payment_or_security_default (L6027)
-- structure Rule8PrincipalCaseNotice (L6033)
-- def Rule8PrincipalCaseCompliance (L6042)
-- def Rule8DefaultConsequence (L6047)
-- theorem rule8_failure_to_give_notice_or_plea_makes_sentence_final (L6051)
+- structure Rule8ProvisionalSentenceSummons (L5957)
+- def Rule8ValidSummons (L5965)
+- theorem rule8_summons_requires_at_least_ten_days (L5973)
+- structure Rule8SetDownAndDefence (L5978)
+- def Rule8ValidDisputeAffidavit (L5995)
+- theorem rule8_dispute_affidavit_requires_grounded_timely_delivery (L6000)
+- structure Rule8AdmissionForFinalJudgment (L6006)
+- def Rule8AdmissionSupportsFinalJudgment (L6013)
+- structure Rule8RefusalAndSecurity (L6021)
+- def Rule8MayEnterPrincipalCase (L6037)
+- theorem rule8_principal_case_entry_requires_payment_or_security_default (L6041)
+- structure Rule8PrincipalCaseNotice (L6047)
+- def Rule8PrincipalCaseCompliance (L6056)
+- def Rule8DefaultConsequence (L6061)
+- theorem rule8_failure_to_give_notice_or_plea_makes_sentence_final (L6065)
 
 **Proof boundary:** captures summons eligibility/form, minimum appearance period, registrar issue, Rule 17 particulars, founding documents, dispute-affidavit timing/grounds and reply opportunity, admission route, principal-case entry gate and default consequences. It does not yet encode every court discretion, set-down detail, oral-evidence power or the complete security de restituendo sequence.
 
@@ -619,18 +619,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 12  
 **Rule/source references:** [Rule 17, Uniform Rules of Court, source transcription lines 1560–1633](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1560-L1633)
 
-- inductive Rule17ClaimType (L6095)
-- inductive Rule17SummonsForm (L6100)
-- def Rule17RequiredSummonsForm (L6105)
-- structure Rule17SummonsParticulars (L6110)
-- def Rule17SummonsFormCompliant (L6116)
-- theorem rule17_liquidated_demand_uses_form9 (L6122)
-- theorem rule17_other_claim_uses_form10_with_particulars (L6130)
-- structure Rule17SummonsAddressFacts (L6144)
-- def Rule17SummonsAddressCompliant (L6159)
-- structure Rule17ElectronicServiceElection (L6171)
-- def Rule17ElectronicExchangePermitted (L6180)
-- theorem rule17_alternative_service_election_requires_specified_method (L6187)
+- inductive Rule17ClaimType (L6112)
+- inductive Rule17SummonsForm (L6117)
+- def Rule17RequiredSummonsForm (L6122)
+- structure Rule17SummonsParticulars (L6127)
+- def Rule17SummonsFormCompliant (L6133)
+- theorem rule17_liquidated_demand_uses_form9 (L6139)
+- theorem rule17_other_claim_uses_form10_with_particulars (L6147)
+- structure Rule17SummonsAddressFacts (L6161)
+- def Rule17SummonsAddressCompliant (L6176)
+- structure Rule17ElectronicServiceElection (L6188)
+- def Rule17ElectronicExchangePermitted (L6197)
+- theorem rule17_alternative_service_election_requires_specified_method (L6204)
 
 **Proof boundary:** captures Form 9/Form 10 selection, annexed material facts for non-liquidated claims, 25 km physical address, conditionally available postal/facsimile/email addresses, registrar issue/return route and alternative service election/consent. Rule 17(4) party identity particulars and all other summons content remain incomplete.
 
@@ -639,20 +639,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 14  
 **Rule/source references:** [Rule 18, Uniform Rules of Court, source transcription lines 1634–1720](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1634-L1720)
 
-- structure Rule18PleadingFacts (L6195)
-- def Rule18SignatureCompliant (L6239)
-- def Rule18GeneralPleadingCompliant (L6245)
-- def Rule18ContractParticularsCompliant (L6256)
-- def Rule18DivorceParticularsCompliant (L6261)
-- def Rule18DamagesParticularsCompliant (L6267)
-- def Rule18ImpliedTermCircumstancesRequired (L6280)
-- theorem rule18_implied_term_inference_circumstances_need_not_be_pleaded (L6282)
-- def Rule18NonComplianceIsIrregularStep (L6286)
-- theorem rule18_contract_reliance_requires_conclusion_particulars (L6292)
-- theorem rule18_written_contract_requires_copy (L6298)
-- theorem rule18_injury_claim_requires_injury_and_disability_particulars (L6305)
-- theorem rule18_death_claim_requires_birth_dates (L6317)
-- theorem rule18_noncompliance_entitles_opponent_to_rule30_route (L6323)
+- structure Rule18PleadingFacts (L6212)
+- def Rule18SignatureCompliant (L6256)
+- def Rule18GeneralPleadingCompliant (L6262)
+- def Rule18ContractParticularsCompliant (L6273)
+- def Rule18DivorceParticularsCompliant (L6278)
+- def Rule18DamagesParticularsCompliant (L6284)
+- def Rule18ImpliedTermCircumstancesRequired (L6297)
+- theorem rule18_implied_term_inference_circumstances_need_not_be_pleaded (L6299)
+- def Rule18NonComplianceIsIrregularStep (L6303)
+- theorem rule18_contract_reliance_requires_conclusion_particulars (L6309)
+- theorem rule18_written_contract_requires_copy (L6315)
+- theorem rule18_injury_claim_requires_injury_and_disability_particulars (L6322)
+- theorem rule18_death_claim_requires_birth_dates (L6334)
+- theorem rule18_noncompliance_entitles_opponent_to_rule30_route (L6340)
 
 **Proof boundary:** captures signature routes, action title, numbering/distinct averments, material-fact particularity, substantive denials, contract particulars/copies, divorce particulars, damages/personal-injury practicability and birth-date particulars, implied-term exception, and Rule 30 irregular-step consequence. Full clause-by-clause validation and source-image/amendment proof remain open.
 
