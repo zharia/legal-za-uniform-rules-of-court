@@ -2,7 +2,7 @@
 
 The primary Gazette text has now been translated into a separate typed Lean overlay in `lean/TrialAndRemedialModels.lean`. It represents the application by a party desiring security, the good-cause threshold, the two permitted forums (court granting leave or court of appeal), the requirement for a court order before security is operative, and the registrar's obligation to fix the amount after an order. The model deliberately does not retain the superseded automatic appellant-security condition. Three propositions check these dependencies. The Rule 49(13) overlay and related Rule 70 history are included in a successful full Lean build and unfinished-proof/axiom guard at [CI #50409987403](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50409987403).
 
-Primary source: [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf) (English text, Gazette pp. 260–262); commencement 3 July 2026.
+Primary source: [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf) (English text, Gazette pp. 260–262); commencement 3 July 2026.
 
 # Amendment register — High Court Uniform Rules
 
@@ -34,7 +34,7 @@ The complete chronology and its current annotation-derived impact map are indexe
 - GN R.3397, GG 48571 (12 May 2023), High Court amendments and Schedule forms: https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf
 - GN R.6975, GG 53897 (24 December 2025), High Court amendments: https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf
 - GN R.6753, GG 53572 (24 October 2025), Rules 68 and 70 tariffs: https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf
-- GN R.7532, GG 54757 (29 May 2026), Rule 49(13): https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf
+- GN R.7532, GG 54757 (29 May 2026), Rule 49(13): https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf
 - GN R.7531, GG 54757 (29 May 2026), Rule 54 and Form 16B: https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf
 - GN R.6230, GG 52750 (30 May 2025), Rules 41A, 68A and 70: https://justice.gov.za/legislation/notices/2025/20250530-gg52750rg11838gon6230-RB-HC.pdf
 - Department of Justice notices archive (2026): https://justice.gov.za/legislation/notices/notice_list.html
