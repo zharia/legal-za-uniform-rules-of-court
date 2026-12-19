@@ -467,6 +467,7 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Added 28 declarations for monetary offers, act tenders and powers of attorney, contribution/indemnity offers, notice contents, acceptance, registrar handover, enforcement, address rules, costs, confidentiality, reconsideration and improper disclosure.
 - [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,873 declarations.
-- [ ] Lean compilation and Pages/browser validation for Rule 34 are pending.
+- [x] Initial Rule 34 Lean build passed in [run #50511295666](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511295666); final refinement build [#50511387160](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511387160) is in progress.
+- [x] The first Pages/provenance run [#50511336722](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511336722) identified six omitted Rule 34 provenance rows. All six have been added in [commit 6ecb792](https://github.com/zharia/legal-za-uniform-rules-of-court/commit/6ecb79287192c5a4d454bead59f6671544bd8869); a fresh Pages validation is pending.
 - [x] Rule 33 Lean build passed in [run #50511038256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511038256); Pages/browser validation remains outstanding.
 - [ ] Rule 34 remains Partial pending exhaustive offeror/offeree combinations, discretion/cost analysis, source/version proof and adversarial tests.
