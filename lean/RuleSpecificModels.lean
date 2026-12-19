@@ -5590,8 +5590,10 @@ structure Rule2CourtSittings where
   directedSittingsDischargeBusinessDirectedByJudgePresident : Prop
   otherTimeAppearsExpedientOrInInterestsOfJustice : Prop
   judgePresidentDirectsSittingAtOtherTime : Prop
+  otherTimePowerExtendsToRecessPeriods : Prop
   otherPlaceAppearsExpedientOrInInterestsOfJustice : Prop
   judgePresidentDirectsSittingAtOtherPlace : Prop
+  otherPlaceSittingIsForHearingMatter : Prop
   otherPlaceIsElsewhereThanSeatOrLocalSeat : Prop
   otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 : Prop
 
@@ -5617,6 +5619,7 @@ def ValidRule2CourtSittings (s : Rule2CourtSittings) : Prop :=
     s.otherTimeAppearsExpedientOrInInterestsOfJustice) ∧
   (s.judgePresidentDirectsSittingAtOtherPlace →
     (s.otherPlaceAppearsExpedientOrInInterestsOfJustice ∧
+      s.otherPlaceSittingIsForHearingMatter ∧
       s.otherPlaceIsElsewhereThanSeatOrLocalSeat ∧
       s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7))
 
@@ -5669,6 +5672,7 @@ theorem rule2_other_place_direction_requires_threshold_and_statutory_route
     (h : ValidRule2CourtSittings s)
     (hd : s.judgePresidentDirectsSittingAtOtherPlace) :
     s.otherPlaceAppearsExpedientOrInInterestsOfJustice ∧
+      s.otherPlaceSittingIsForHearingMatter ∧
       s.otherPlaceIsElsewhereThanSeatOrLocalSeat ∧
       s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 := by
   rcases h with ⟨_, _, _, _, _, _, _, _, hplace⟩
@@ -5682,6 +5686,10 @@ def Rule2MayDirectAtOtherTime (s : Rule2CourtSittings) : Prop :=
 
 /-- Rule 2(5)(b) confers a discretionary power to sit away from the seat or
     local seat when its threshold is met, subject to Superior Courts Act s 6(7). -/
+def Rule2MayDirectAtOtherTimeDuringRecess (s : Rule2CourtSittings) : Prop :=
+  s.otherTimeAppearsExpedientOrInInterestsOfJustice ∧
+    s.otherTimePowerExtendsToRecessPeriods
+
 def Rule2MayDirectAtOtherPlace (s : Rule2CourtSittings) : Prop :=
   s.otherPlaceAppearsExpedientOrInInterestsOfJustice
 
