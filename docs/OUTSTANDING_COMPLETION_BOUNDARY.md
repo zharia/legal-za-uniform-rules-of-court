@@ -135,3 +135,8 @@ For Rule 70(10), GN R.2094/1985 remains the identified historical amendment inst
 This improves the affected-Rule attribution, but **does not close primary-source verification**: the amendment schedule, exact tariff item wording, commencement clauses, and any interaction with intervening tariff substitutions still require the Gazette itself or a verified Gazette reproduction and page-image comparison. The AfricanLII history is used here as a discovery/indexing source only, not as the source of law. In particular, no historical tariff amount, percentage, or operative text has been inferred from the amendment-history list.
 
 Source index: [AfricanLII current-law history for GN R.48/1965](https://africanlii.org/en/akn/za/act/gn/1965/r48/eng@2026-07-03). Its history records Rule 68 amendments by R.639/1975, R.2527/1980, R.500/1982 and R.1077/1983, and Rule 70(10)'s historical amendment chain; Gazette proof remains outstanding.
+
+
+### 19 December 2026 — additional Rule models through Rule 67A
+
+Rules 1A, 30A, 49–52, 55–58, 59–61 and 63–67A now have additional Lean semantic models and provenance entries. These are targeted partial models, not declarations of complete Rule coverage. In particular, appeal procedure edge cases, curatorship safeguards, full authentication proof routes, complete costs/tariff treatment and historical amendment chains remain outstanding. The current Lean declaration inventory is 2,277 declarations; this count is an inventory metric, not a measure of legal completeness.
