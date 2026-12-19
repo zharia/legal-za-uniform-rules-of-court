@@ -5402,37 +5402,39 @@ def ValidEJusticeAdjudication2026
     Primary Gazette p. 262. -/
 
 structure Rule49AppealSecurityApplication2026 where
-  partyDesiresSecurityForCosts : Prop
+  partyAppliedForSecurityForCosts : Prop
   goodCauseShown : Prop
   applicationToCourtGrantingLeaveOrCourtOfAppeal : Prop
   courtOrdersSecurity : Prop
   registrarFixesAmountWhenOrdered : Prop
 
+/-! The rule creates an application-based, discretionary route. A party's
+    desire to seek security is not itself a procedural duty, and an application
+    does not compel the court to order security. The implications below run
+    only from an order to its statutory preconditions and consequence. -/
 def ValidRule49AppealSecurityApplication2026
     (s : Rule49AppealSecurityApplication2026) : Prop :=
-  (s.partyDesiresSecurityForCosts →
-    (s.goodCauseShown ∧
-      s.applicationToCourtGrantingLeaveOrCourtOfAppeal)) ∧
-  (s.courtOrdersSecurity →
-    (s.partyDesiresSecurityForCosts ∧ s.goodCauseShown ∧
+  s.courtOrdersSecurity →
+    (s.partyAppliedForSecurityForCosts ∧ s.goodCauseShown ∧
       s.applicationToCourtGrantingLeaveOrCourtOfAppeal ∧
-      s.registrarFixesAmountWhenOrdered))
+      s.registrarFixesAmountWhenOrdered)
 
 theorem rule49_security_requires_good_cause_application
     (s : Rule49AppealSecurityApplication2026)
     (h : ValidRule49AppealSecurityApplication2026 s)
-    (hdesires : s.partyDesiresSecurityForCosts) :
-    s.goodCauseShown ∧
-      s.applicationToCourtGrantingLeaveOrCourtOfAppeal := h.1 hdesires
-
+    (horder : s.courtOrdersSecurity) :
+    s.partyAppliedForSecurityForCosts ∧ s.goodCauseShown ∧
+      s.applicationToCourtGrantingLeaveOrCourtOfAppeal := by
+  have hconditions := h horder
+  exact ⟨hconditions.1, hconditions.2.1, hconditions.2.2.1⟩
 
 theorem rule49_security_order_requires_prior_application_and_registrar_assessment
     (s : Rule49AppealSecurityApplication2026)
     (h : ValidRule49AppealSecurityApplication2026 s)
     (horder : s.courtOrdersSecurity) :
-    s.partyDesiresSecurityForCosts ∧ s.goodCauseShown ∧
+    s.partyAppliedForSecurityForCosts ∧ s.goodCauseShown ∧
       s.applicationToCourtGrantingLeaveOrCourtOfAppeal ∧
-      s.registrarFixesAmountWhenOrdered := h.2 horder
+      s.registrarFixesAmountWhenOrdered := h horder
 
 
 inductive Rule54IndictmentIssuer2026
