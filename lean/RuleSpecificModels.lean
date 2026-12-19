@@ -7234,7 +7234,8 @@ structure Rule20DeclarationDuty where
 
 def Rule20DeclarationRequired (d : Rule20DeclarationDuty) : Prop :=
   d.claimIsDebtOrLiquidatedDemand ∧
-    d.defendantDeliveredNoticeToDefend ∧ ¬ d.summonsIsCombined
+    d.defendantDeliveredNoticeToDefend ∧
+    d.plaintiffReceivedNotice ∧ ¬ d.summonsIsCombined
 
 def Rule20DeclarationCompliant (d : Rule20DeclarationDuty) : Prop :=
   Rule20DeclarationRequired d →
@@ -7467,6 +7468,130 @@ theorem rule25_replication_or_plea_in_reconvention_due_within_fifteen_days
     (h : Rule25InitialResponseCompliant r)
     (hp : r.pleaServed) :
     r.daysAfterPlea ≤ 15 := (h hp).1
+
+
+/-! ## Rules 20–25 — supplementary clause-level consequences -/
+
+theorem rule20_declaration_clock_requires_receipt_of_notice
+    (d : Rule20DeclarationDuty)
+    (h : Rule20DeclarationRequired d) :
+    d.plaintiffReceivedNotice := h.2.2.1
+
+structure Rule21TrialCostReview where
+  trialConcluded : Prop
+  furtherParticularsRequested : Prop
+  requestStrictlyNecessary : Prop
+  replyStrictlyNecessary : Prop
+  unnecessaryRequestOrReplyCostsDisallowed : Prop
+  eitherPartyOrderedToPayWastedCosts : Prop
+
+def Rule21TrialCostReviewCompliant (c : Rule21TrialCostReview) : Prop :=
+  c.trialConcluded →
+    ((c.furtherParticularsRequested ∧
+      (¬ c.requestStrictlyNecessary ∨ ¬ c.replyStrictlyNecessary)) →
+        c.unnecessaryRequestOrReplyCostsDisallowed)
+
+def Rule21WastedCostsOrderNormativeForce : NormativeForce := .discretionary
+
+theorem rule21_trial_court_must_disallow_unnecessary_particulars_costs
+    (c : Rule21TrialCostReview)
+    (h : Rule21TrialCostReviewCompliant c)
+    (hconcluded : c.trialConcluded)
+    (hrequested : c.furtherParticularsRequested)
+    (hunnecessary : ¬ c.requestStrictlyNecessary ∨ ¬ c.replyStrictlyNecessary) :
+    c.unnecessaryRequestOrReplyCostsDisallowed :=
+  h hconcluded ⟨hrequested, hunnecessary⟩
+
+theorem rule21_wasted_costs_order_is_discretionary :
+    Rule21WastedCostsOrderNormativeForce = .discretionary := rfl
+
+structure Rule22ReconventionJudgmentDiscretion where
+  reconventionWouldExtinguishPlaintiffClaimInWholeOrPart : Prop
+  defendantRequestsPostponement : Prop
+  interestedPersonAppliesForDifferentOrder : Prop
+  courtOrdersOtherwise : Prop
+  otherDefenceRaised : Prop
+  nonExtinguishedPartOfClaim : Prop
+  courtGivesJudgmentOnNonExtinguishedPart : Prop
+
+def Rule22PostponementApplies (j : Rule22ReconventionJudgmentDiscretion) : Prop :=
+  j.reconventionWouldExtinguishPlaintiffClaimInWholeOrPart ∧
+    j.defendantRequestsPostponement ∧ ¬ j.courtOrdersOtherwise
+
+def Rule22NonExtinguishedJudgmentPermitted
+    (j : Rule22ReconventionJudgmentDiscretion) : Prop :=
+  j.nonExtinguishedPartOfClaim ∧ ¬ j.otherDefenceRaised →
+    j.courtGivesJudgmentOnNonExtinguishedPart
+
+def Rule22NonExtinguishedJudgmentNormativeForce : NormativeForce := .discretionary
+
+theorem rule22_requested_postponement_operates_unless_court_orders_otherwise
+    (j : Rule22ReconventionJudgmentDiscretion)
+    (h : Rule22PostponementApplies j) :
+    j.reconventionWouldExtinguishPlaintiffClaimInWholeOrPart ∧
+      j.defendantRequestsPostponement ∧ ¬ j.courtOrdersOtherwise := h
+
+theorem rule22_non_extinguished_part_judgment_is_discretionary :
+    Rule22NonExtinguishedJudgmentNormativeForce = .discretionary := rfl
+
+structure Rule23PleadingOverEffect where
+  exceptionTaken : Prop
+  applicationToStrikeOutMade : Prop
+  pleaOverNecessary : Prop
+  replicationOverNecessary : Prop
+  otherPleadingOverNecessary : Prop
+
+def Rule23NoPleadingOverRequired (e : Rule23PleadingOverEffect) : Prop :=
+  (e.exceptionTaken ∨ e.applicationToStrikeOutMade) →
+    (¬ e.pleaOverNecessary ∧ ¬ e.replicationOverNecessary ∧
+      ¬ e.otherPleadingOverNecessary)
+
+theorem rule23_exception_or_strike_out_needs_no_pleading_over
+    (e : Rule23PleadingOverEffect)
+    (h : Rule23NoPleadingOverRequired e)
+    (hexceptionOrStrikeOut : e.exceptionTaken ∨ e.applicationToStrikeOutMade) :
+    ¬ e.pleaOverNecessary ∧ ¬ e.replicationOverNecessary ∧
+      ¬ e.otherPleadingOverNecessary := h hexceptionOrStrikeOut
+
+structure Rule24AdditionalTitle where
+  leaveGrantedToJoinOtherPersons : Prop
+  furtherTitleAddedToPlea : Prop
+  titleCorrespondsToHypotheticalAction : Prop
+  allFurtherPleadingsCarryFurtherTitle : Prop
+
+def Rule24AdditionalTitleCompliant (t : Rule24AdditionalTitle) : Prop :=
+  t.leaveGrantedToJoinOtherPersons →
+    (t.furtherTitleAddedToPlea ∧
+      t.titleCorrespondsToHypotheticalAction ∧
+      t.allFurtherPleadingsCarryFurtherTitle)
+
+theorem rule24_joined_persons_require_corresponding_title_through_later_pleadings
+    (t : Rule24AdditionalTitle)
+    (h : Rule24AdditionalTitleCompliant t)
+    (hleave : t.leaveGrantedToJoinOtherPersons) :
+    t.furtherTitleAddedToPlea ∧
+      t.titleCorrespondsToHypotheticalAction ∧
+      t.allFurtherPleadingsCarryFurtherTitle := h hleave
+
+structure Rule25JoinderOfIssueEffect where
+  subsequentPleadingNecessary : Prop
+  partyJoinsIssueOnPreviousPleading : Prop
+  materialAllegationsNotSpecificallyDealtWith : Prop
+  thoseMaterialAllegationsDeniedByJoinder : Prop
+
+def Rule25JoinderOfIssueCompliant (j : Rule25JoinderOfIssueEffect) : Prop :=
+  (j.subsequentPleadingNecessary ∧ j.partyJoinsIssueOnPreviousPleading ∧
+    j.materialAllegationsNotSpecificallyDealtWith) →
+      j.thoseMaterialAllegationsDeniedByJoinder
+
+theorem rule25_general_joinder_of_issue_operates_as_denial
+    (j : Rule25JoinderOfIssueEffect)
+    (h : Rule25JoinderOfIssueCompliant j)
+    (hnecessary : j.subsequentPleadingNecessary)
+    (hjoin : j.partyJoinsIssueOnPreviousPleading)
+    (hnotdealt : j.materialAllegationsNotSpecificallyDealtWith) :
+    j.thoseMaterialAllegationsDeniedByJoinder :=
+  h ⟨hnecessary, hjoin, hnotdealt⟩
 
 
 
