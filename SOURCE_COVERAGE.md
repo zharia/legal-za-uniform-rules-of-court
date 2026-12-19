@@ -54,8 +54,8 @@ conversion and are linked to their Gazette source in the amendment register.
 | 34 | Offer to settle | 2398 | Partial Rule34 model: settlement offers/tenders, acceptance, payment default, enforcement and without-prejudice confidentiality |
 | 34A | Interim payments | 2491 | Partial Rule34A interim-payment model |
 | 35 | Discovery, inspection and production of documents | 2556 | Partial model |
-| 36 | Inspections, examinations and expert testimony | 2725 | Partial model |
-| 37 | Pre-trial conference | 2907 | Partial model |
+| 36 | Inspections, examinations and expert testimony | 2725 | Partial Rule36 examination and expert evidence model |
+| 37 | Pre-trial conference | 2907 | Partial Rule37 pre-trial conference model |
 | 37A | Judicial case management | 3021 | Partial model |
 | 37B | Administrative archiving | 3220 | Partial model |
 | 38 | Procuring evidence for trial | 3257 | Partial model |
