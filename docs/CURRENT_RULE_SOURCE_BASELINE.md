@@ -24,6 +24,15 @@
 
 GN R.7530/2026 in GG 54757 is an amendment to the Magistrates' Courts Rules and is outside this repository's High Court Uniform Rules scope. It must not be conflated with High Court GN R.7531 or R.7532.
 
+## Rule 1B(17) service-channel fidelity note — GN R.6975/2025
+
+The primary Gazette text at GG 53897, pp. 26–27, draws two separate service rules:
+
+- Where both the serving party and recipient are registered users, service other than service by the sheriff or as ordered by the court must be through the e-Justice system (Rule 1B(17)(a)).
+- Where service is by or on a party who is not a registered user, service other than service by the sheriff must use the conventional method, with proof of service filed with the registrar or service desk simultaneously with the original (Rule 1B(17)(b)).
+
+The Lean model had incorrectly required conventional service whenever one party was unregistered, including sheriff service. That over-constrained the express sheriff exception. The predicate has been corrected so that the conventional fallback applies only when at least one party is unregistered **and** service is not by the sheriff. Regression theorems now prove both the non-registered conventional route and the sheriff exception. The court-order exception remains specific to the registered-user e-Justice default in paragraph (a), not imported into paragraph (b).
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
