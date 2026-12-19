@@ -54,6 +54,12 @@ Rule 4A(1), as substituted by GN R.6975, permits one or more service methods for
 
 Rule 1B(3) is now modelled separately from the general service-channel rule: documents received from other registered users or the registrar are limited to matters in which the registered user is a party or on record; court transmission requires a registered recipient; and service required on a registered user through the user's registered e-Justice email address is deemed service at that address. The model does not conflate the court's permissive transmission power with the registered-user receipt limitation.
 
+## Rule 6(12)(c) and Rule 37A discretion — GN R.6975/2025
+
+The Rule 6(12)(c) amendment says a person against whom an order was granted in that person's absence in an urgent application **may** by notice set down the matter for reconsideration. The model now has an express invocation predicate; it does not compel reconsideration merely because an ex parte urgent order exists. A negative regression establishes that no notice/set-down is required where the person does not invoke the route.
+
+The Rule 37A model now records the case-management judge's ability under subrule (9)(b)(i) to dispense with appearance by one or all parties, separately from the judge's choice of conventional or e-Justice conference method. The dispensation remains discretionary rather than a universal requirement.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
