@@ -1478,3 +1478,15 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Lean validation passed for Rule16 Rule40 integration and Rule17/18 core models at [#50508719444](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508719444); Rule17 court-consent extension passed at [#50508756677](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508756677); Rule19 electronic-consent integration passed at [#50508970974](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508970974); Rule17(4) party-detail additions passed at [#50508996830](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508996830).
 - [ ] Refresh and validate provenance/site checks for the 2,740-declaration inventory.
 - [ ] Rules 16–19 remain partial pending integrated sequence, Rule17/4A interactions, Rule18 adversarial special-damages cases and remaining exceptions/remedies.
+
+
+## Rules 20–25 — supplementary pleading consequences — 19 December 2026
+
+- [x] Corrected the Rule 20 declaration trigger so the 15-day period is measured only after the plaintiff has received the defendant's notice of intention to defend; the non-combined-summons and debt/liquidated-demand conditions remain explicit.
+- [x] Rule 21: modelled the mandatory post-trial disallowance of costs attributable to unnecessary requests/replies and separated the court's discretionary wasted-costs order.
+- [x] Rule 22: modelled the requested postponement of any claim portion that would be extinguished by reconvention, subject to a contrary court order, and the discretionary judgment route for a non-extinguished portion where no other defence is raised.
+- [x] Rule 23: formalised that an exception or strike-out application removes the need for a plea, replication or other pleading over.
+- [x] Rule 24: formalised the additional title required after leave to join other persons and its continuation on subsequent pleadings.
+- [x] Rule 25: formalised the effect of a general joinder of issue as a denial of material allegations not specifically dealt with.
+- [ ] Add integrated cross-rule pleading-sequence model and adversarial boundary tests; Rules 20–25 remain partial.
+- [ ] Lean CI and refreshed provenance/site validation pending. Declaration inventory: 2,761.
