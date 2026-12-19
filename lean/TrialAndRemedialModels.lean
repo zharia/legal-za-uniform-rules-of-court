@@ -2793,4 +2793,118 @@ def ValidRule39RecordCertificationAndTranscript
         r.transcriptFiledWithRegistrar ∧
         r.transcriptCopySuppliedOnPaymentOfPrescribedFees)))
 
+
+/-! ## Rule 40 — supplementary indigent-litigant procedure and cost allocation -/
+
+structure Rule40ContinuationApplication where
+  proceedingAlreadyInstituted : Prop
+  changedCircumstancesExplained : Prop
+  noticeGivenToOppositeParty : Prop
+  oppositePartyObjects : Prop
+  formalCourtApplicationAfterProperNotice : Prop
+
+def ValidRule40ContinuationApplication
+    (a : Rule40ContinuationApplication) : Prop :=
+  a.proceedingAlreadyInstituted ∧ a.changedCircumstancesExplained ∧
+  a.noticeGivenToOppositeParty ∧
+  (a.oppositePartyObjects → a.formalCourtApplicationAfterProperNotice)
+
+structure Rule40RegistrarReferral where
+  applicantIsNaturalPerson : Prop
+  applicantSeeksToBringOrDefendProceedings : Prop
+  applicantDoesNotQualifyForLegalAid : Prop
+  registrarSatisfiedIndigenceCriteriaMet : Prop
+  registrarRefersToAttorneyAndAdvocate : Prop
+
+def Rule40RegistrarMayRefer (r : Rule40RegistrarReferral) : Prop :=
+  r.applicantIsNaturalPerson ∧ r.applicantSeeksToBringOrDefendProceedings ∧
+  r.applicantDoesNotQualifyForLegalAid ∧ r.registrarSatisfiedIndigenceCriteriaMet
+
+structure Rule40AttorneyMeritsInquiry where
+  attorneyInquiresIntoMeans : Prop
+  attorneyInquiresIntoMerits : Prop
+  attorneySatisfiedProperlyMayAssist : Prop
+  attorneyRequestsRegistrarToNominateAdvocate : Prop
+
+def ValidRule40AttorneyMeritsInquiry (a : Rule40AttorneyMeritsInquiry) : Prop :=
+  a.attorneyInquiresIntoMeans ∧ a.attorneyInquiresIntoMerits ∧
+  (a.attorneySatisfiedProperlyMayAssist →
+    a.attorneyRequestsRegistrarToNominateAdvocate)
+
+structure Rule40ReplacementPractitioner where
+  appointedAttorneyOrAdvocateUnableToAct : Prop
+  practitionerRequestsReplacement : Prop
+  registrarMayNominateAnotherPractitioner : Prop
+
+def Rule40ReplacementNominationAvailable
+    (r : Rule40ReplacementPractitioner) : Prop :=
+  r.appointedAttorneyOrAdvocateUnableToAct ∧ r.practitionerRequestsReplacement
+
+structure Rule40RosterRotation where
+  registrarMaintainsAttorneyAndAdvocateRoster : Prop
+  referralsMadeAsFarAsPossibleInRotation : Prop
+
+def ValidRule40RosterRotation (r : Rule40RosterRotation) : Prop :=
+  r.registrarMaintainsAttorneyAndAdvocateRoster ∧
+  r.referralsMadeAsFarAsPossibleInRotation
+
+structure Rule40PractitionerWithdrawal where
+  attorneyOrAdvocateActsGratuitously : Prop
+  seeksToWithdrawSettleCompromiseOrDiscontinueAssistance : Prop
+  judgeGrantsLeave : Prop
+  judgeDirectsSubstitutePractitioner : Prop
+
+def ValidRule40PractitionerWithdrawal
+    (w : Rule40PractitionerWithdrawal) : Prop :=
+  w.seeksToWithdrawSettleCompromiseOrDiscontinueAssistance →
+    w.judgeGrantsLeave
+
+structure Rule40OpponentChallenge where
+  opponentOfIndigentLitigant : Prop
+  applicationOnNotice : Prop
+  applicationAtAnyStage : Prop
+  seeksDismissalOrDebarringFromIndigentStatus : Prop
+  courtMakesFitOrderIncludingCosts : Prop
+
+def Rule40OpponentMayChallenge (c : Rule40OpponentChallenge) : Prop :=
+  c.opponentOfIndigentLitigant ∧ c.applicationOnNotice ∧
+  c.applicationAtAnyStage ∧ c.seeksDismissalOrDebarringFromIndigentStatus
+
+structure Rule40GratuitousRepresentationStatement where
+  attorneyAndAdvocateSignStatement : Prop
+  practitionersSatisfiedApplicantCannotPayFees : Prop
+  attorneyActsGratuitouslyInProfessionalCapacity : Prop
+  advocateActsGratuitouslyInProfessionalCapacity : Prop
+
+def ValidRule40GratuitousRepresentationStatement
+    (s : Rule40GratuitousRepresentationStatement) : Prop :=
+  s.attorneyAndAdvocateSignStatement ∧
+  s.practitionersSatisfiedApplicantCannotPayFees ∧
+  s.attorneyActsGratuitouslyInProfessionalCapacity ∧
+  s.advocateActsGratuitouslyInProfessionalCapacity
+
+structure Rule40IndigentRecordHeading where
+  pleadingsHeadedAsIndigent : Prop
+  processHeadedAsIndigent : Prop
+  documentsHeadedAsIndigent : Prop
+
+def ValidRule40IndigentRecordHeading (h : Rule40IndigentRecordHeading) : Prop :=
+  h.pleadingsHeadedAsIndigent ∧ h.processHeadedAsIndigent ∧
+  h.documentsHeadedAsIndigent
+
+structure Rule40CostsDistribution where
+  indigentLitigantAwardedCosts : Prop
+  attorneyIncludesOrdinaryFeesAndDisbursementsInBill : Prop
+  costsReceivedInWholeOrPart : Prop
+  sheriffServiceAndExecutionChargesPaidFirst : Prop
+  attorneyAndAdvocateTaxedFeesPaidNext : Prop
+  proRataIfInsufficientFunds : Prop
+
+def ValidRule40CostsDistribution (c : Rule40CostsDistribution) : Prop :=
+  c.indigentLitigantAwardedCosts →
+    (c.attorneyIncludesOrdinaryFeesAndDisbursementsInBill ∧
+      (c.costsReceivedInWholeOrPart →
+        (c.sheriffServiceAndExecutionChargesPaidFirst ∧
+          c.attorneyAndAdvocateTaxedFeesPaidNext ∧ c.proRataIfInsufficientFunds)))
+
 end SouthAfricanUniformRules
