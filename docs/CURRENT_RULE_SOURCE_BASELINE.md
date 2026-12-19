@@ -123,7 +123,7 @@ The Rule 53 procedure model now represents the statutory saving clause and show-
 - **Subrule (5)(a):** an opposing decision-maker or affected party must give notice of intention to oppose within 15 days after receipt of the notice of motion or any amendment; the notice must appoint a physical address within 25 km of the registrar, an email address where available, and postal or facsimile details where available.
 - **Subrule (5)(b):** any answering affidavits desired by the opponent are due within 30 days after expiry of the Rule 53(4) period.
 - **Subrule (6):** the applicant's replying-affidavit rights and obligations are imported from Rule 6. The model uses Rule 6(5)(e)'s 10-day period after service of the answering affidavit and preserves the court's discretion to permit further affidavits.
-- **Subrule (7):** Rule 6 set-down provisions apply mutatis mutandis to review proceedings.
+- **Subrule (7):** Rule 6 set-down provisions apply mutatis mutandis to review proceedings. The imported Rule 6(5)(c), (f) routes now distinguish unopposed set-down, allocation after a replying affidavit, allocation after expiry of the reply period without a reply, and allocation after a question-of-law notice; they preserve the respondent's fallback application and five-day notice of the allocated date.
 
 The new Lean structure and extraction theorems are in lean/RuleSpecificModels.lean; declaration provenance is recorded in docs/LEAN_MODEL_PROVENANCE.md.
 
