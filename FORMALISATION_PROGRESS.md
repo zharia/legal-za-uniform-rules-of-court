@@ -10,9 +10,10 @@
 - [x] Added paired positive/negative date-boundary witnesses for the 10-day amendment, 15-day opposition notice, 30-day answering-affidavit and 10-day replying-affidavit windows.
 - [ ] Add exact date-calculation witnesses and negative tests for the Rule 6 five-day allocation/notice windows.
 - [x] Added date-calculation functions and Easter-period regression witnesses for the 10-day amendment, 15-day opposition notice, 30-day answering-affidavit and 10-day replying-affidavit periods, using the Rule 1 default day unit and next-court-day adjustment.
-- [ ] Add negative deadline witnesses and boundary cases for each period; model all Rule 6 set-down routes rather than the current explicit cross-reference predicate; verify all Rule 53 amendment instruments and Gazette page images.
+- [x] Added paired positive/negative deadline boundary witnesses for the four Rule 53 periods; detailed Rule 6 set-down routes are represented separately. The latest Rule 53(4) precondition correction is included in the successful Lean run below.
+- [ ] Add exact date arithmetic and negative boundary witnesses for the Rule 6 five-day allocation/notice windows; complete primary Gazette page-image proofing and historical amendment-chain reconciliation.
 - [x] Expanded Rule 53 model, set-down branches and positive/negative deadline witnesses passed the integrated Lean build in [run #50430816509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430816509). The provenance inventory and complete Pages/browser acceptance checks passed in [run #50430912693](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430912693).
-- [ ] Re-run the Lean build after the final Rule 53(4) negative-condition correction; run #50431008366 is pending.
+- [x] Re-ran the Lean build after the final Rule 53(4) negative-condition correction; [run #50431008366](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50431008366) passed.
 
 ## Rule 53 current-law correction — GN R.6975/2025 — 19 December 2026
 
@@ -23,8 +24,10 @@
 - [x] Modelled the applicant's return of necessary record portions to the registrar through e-Justice where operational, email or hard-copy lodgement. The return-channel model does not import the separate paragraph (3)(a) access/selected-email conditions into paragraph (3)(b). Transcription costs remain applicant-borne and costs in the cause.
 - [x] Added a theorem extracting the 2026 record-access channel conditions.
 - [ ] Add explicit positive and negative executable witnesses for each access channel and its boundary conditions; audit whether any transitional/operational exceptions require further state. Initial CI exposed an extraction-theorem shape mismatch; the theorem was aligned with the full validity conjunction and the return-channel constraints were narrowed to the text of paragraph (3)(b). The corrected build is pending in run #461 / latest commit.
-- [ ] Complete paragraph-level Rule 53(1)(a)–(b), subrules (2)–(7), and the 1967/1987/2015/2023/2026 amendment chain. The present work does not close Rule 53.
-- [ ] Reconcile the updated Rule 53 model with the ontology, provenance index and public guide.
+- [x] Added typed models for Rule 53(1)'s saving clause, decision-maker, service recipients and show-cause relief; subrules (2), (4)–(7); detailed Rule 6 set-down routes; and positive/negative deadline witnesses. Latest Lean build passed in run #50431008366.
+- [ ] Complete paragraph-by-paragraph primary Gazette image proofing, exact Rule 6 five-day date arithmetic, and the full 1967/1987/2015/2023/2026 amendment-chain reconciliation. Rule 53 remains partial pending those source and legal-fidelity checks.
+- [x] Updated the Lean provenance inventory and source baseline for the new Rule 53 and Rule 6 declarations.
+- [ ] Reconcile every Rule 53 clause against the ontology and public guide after source-image proofing.
 
 **Primary source:** [GN R.6975/2025, GG 53897](https://www.ocj.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf), Rule 53 amendment, Gazette pp. 38–39. Rule 53(1) wording and paragraph (b) were substituted; subrule (3) was replaced. Effective date: 30 January 2026. The model is limited to the specified requirements and is not an independent legal opinion.
 
