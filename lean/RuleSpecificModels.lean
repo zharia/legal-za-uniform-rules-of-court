@@ -6403,9 +6403,14 @@ structure Rule13ThirdPartyProcedure where
   thirdPartyIntendsToDefend : Prop
   thirdPartyNoticeOfIntentionToDefend : Prop
   issuerInformsAllOtherParties : Prop
+  thirdPartyBecomesPartyUponService : Prop
+  thirdPartyReceivesSubsequentDocumentsWhenDefending : Prop
   thirdPartyPleadingOrExceptionDelivered : Prop
   thirdPartyMayContestIssuerLiabilityOnAnyGround : Prop
   reconventionOnlyAgainstIssuerUnlessRule24Allows : Prop
+  furtherPleadingRolesAllocatedUnderRule13Subrule7 : Prop
+  noticeServedOnExistingPartyAlreadyInAction : Prop
+  noFurtherNoticeToDefendRequiredForExistingParty : Prop
   separationApplicationByJoinedParty : Prop
   courtOrdersSeparation : Prop
 
@@ -6423,7 +6428,15 @@ def Rule13ServiceAndTimingCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
 
 def Rule13DefendedThirdPartyCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
   p.thirdPartyIntendsToDefend →
-    (p.thirdPartyNoticeOfIntentionToDefend ∧ p.issuerInformsAllOtherParties)
+    (p.thirdPartyNoticeOfIntentionToDefend ∧ p.issuerInformsAllOtherParties ∧
+      p.thirdPartyReceivesSubsequentDocumentsWhenDefending)
+
+def Rule13PartyStatusCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
+  p.thirdPartyBecomesPartyUponService
+
+def Rule13ExistingPartyNoticeCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
+  p.noticeServedOnExistingPartyAlreadyInAction →
+    p.noFurtherNoticeToDefendRequiredForExistingParty
 
 theorem rule13_third_party_notice_requires_ground_and_form7_service
     (p : Rule13ThirdPartyProcedure)
@@ -6445,7 +6458,8 @@ theorem rule13_defended_third_party_notice_requires_issuer_notification
     (p : Rule13ThirdPartyProcedure)
     (h : Rule13DefendedThirdPartyCompliant p)
     (hintends : p.thirdPartyIntendsToDefend) :
-    p.thirdPartyNoticeOfIntentionToDefend ∧ p.issuerInformsAllOtherParties :=
+    p.thirdPartyNoticeOfIntentionToDefend ∧ p.issuerInformsAllOtherParties ∧
+      p.thirdPartyReceivesSubsequentDocumentsWhenDefending :=
   h hintends
 
 /-! ## Rule 14 — proceedings by and against non-corporate entities -/
@@ -6461,7 +6475,13 @@ structure Rule14EntityProceedingFacts where
   suesOrIsSuedInOwnName : Prop
   partnerNamesAlleged : Prop
   partnerNameErrorOrOmission : Prop
+  partnerNameErrorIsNotDefence : Prop
   partnershipOrFirm : Prop
+  personServedWithForm8 : Prop
+  personDeemedPartyWithDefendantRights : Prop
+  statusDisputed : Prop
+  courtDeterminesStatusInLimine : Prop
+  judgmentAgainstPartnership : Prop
   particularsRequested : Prop
   particularsDeliveredWithinTenDays : Prop
   proprietorOrEachPartnerFullNameAndResidentialAddressAtRelevantDate : Prop
@@ -6477,25 +6497,38 @@ structure Rule14EntityProceedingFacts where
   firmDiscontinuedAfterRelevantDate : Prop
   proceedingsContinueAgainstAllegedPartnersOrProprietorIndividually : Prop
   associationConstitutionAndOfficeBearerListRequested : Prop
+  associationCurrentConstitutionTrueCopyDelivered : Prop
+  associationOfficeBearerNamesAddressesAndOfficesAtRelevantDateDelivered : Prop
   constitutionAndOfficeBearerListDeliveredWithinTenDays : Prop
 
 def Rule14EntityMaySueOrBeSued (p : Rule14EntityProceedingFacts) : Prop :=
   p.suesOrIsSuedInOwnName
 
 def Rule14PartnerParticularsCompliant (p : Rule14EntityProceedingFacts) : Prop :=
-  p.partnershipOrFirm ∧ p.particularsRequested →
+  (p.partnershipOrFirm ∧ p.particularsRequested) →
     (p.particularsDeliveredWithinTenDays ∧
       p.proprietorOrEachPartnerFullNameAndResidentialAddressAtRelevantDate ∧
       p.Form8NoticeServedOnRelevantPersons ∧
       p.affidavitProofOfServiceDelivered)
 
+def Rule14PartnerNamingCompliant (p : Rule14EntityProceedingFacts) : Prop :=
+  p.entity = .partnership →
+    (¬ p.partnerNamesAlleged ∨
+      (p.partnerNameErrorOrOmission → p.partnerNameErrorIsNotDefence))
+
+def Rule14DeemedPartyCompliant (p : Rule14EntityProceedingFacts) : Prop :=
+  p.personServedWithForm8 → p.personDeemedPartyWithDefendantRights
+
 def Rule14AssociationParticularsCompliant (p : Rule14EntityProceedingFacts) : Prop :=
-  p.entity = .association ∧ p.associationConstitutionAndOfficeBearerListRequested →
-    (p.constitutionAndOfficeBearerListDeliveredWithinTenDays)
+  (p.entity = .association ∧ p.associationConstitutionAndOfficeBearerListRequested) →
+    (p.constitutionAndOfficeBearerListDeliveredWithinTenDays ∧
+      p.associationCurrentConstitutionTrueCopyDelivered ∧
+      p.associationOfficeBearerNamesAddressesAndOfficesAtRelevantDateDelivered)
 
 def Rule14PartnerExecutionSequence (p : Rule14EntityProceedingFacts) : Prop :=
-  p.executionFirstAgainstEntityAssets →
-    p.executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets
+  p.judgmentAgainstPartnership →
+    (p.executionFirstAgainstEntityAssets ∧
+      p.executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets)
 
 def Rule14DissolutionContinuation (p : Rule14EntityProceedingFacts) : Prop :=
   (p.partnershipDissolvedAfterRelevantDate ∨ p.firmDiscontinuedAfterRelevantDate) →
@@ -6512,9 +6545,10 @@ theorem rule14_partner_particulars_due_within_ten_days
 theorem rule14_execution_reaches_private_partner_assets_only_after_entity_assets
     (p : Rule14EntityProceedingFacts)
     (h : Rule14PartnerExecutionSequence p)
-    (hfirst : p.executionFirstAgainstEntityAssets) :
-    p.executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets :=
-  h hfirst
+    (hjudgment : p.judgmentAgainstPartnership) :
+    p.executionFirstAgainstEntityAssets ∧
+      p.executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets :=
+  h hjudgment
 
 theorem rule14_dissolution_does_not_terminate_proceedings
     (p : Rule14EntityProceedingFacts)
