@@ -8804,15 +8804,34 @@ structure Rule44DivorceServiceAndContinuation where
   undefendedDivorceOrNullityClaim : Prop
   proceedingsPostponed : Prop
   evidenceAlreadyGiven : Prop
-  anotherCourtContinuesProceedings : Prop
+  anotherCourtMayContinueProceedings : Prop
 
 def Rule44ServiceCompliant (d : Rule44DivorceServiceAndContinuation) : Prop :=
   d.divorceOrNullityProcess →
     (d.personalServiceEffected ∨ d.courtAuthorisesOtherThanPersonalService)
 
-def Rule44PostponedUndefendedProceedingMayContinue (d : Rule44DivorceServiceAndContinuation) : Prop :=
-  d.undefendedDivorceOrNullityClaim ∧ d.proceedingsPostponed →
-    d.anotherCourtContinuesProceedings
+/-- Rule 44(2) eligibility is confined to an undefended divorce or nullity
+    claim that has been postponed. Evidence already having been given is not
+    a disqualification: the text expressly permits continuation notwithstanding it. -/
+def Rule44ContinuationEligible (d : Rule44DivorceServiceAndContinuation) : Prop :=
+  d.undefendedDivorceOrNullityClaim ∧ d.proceedingsPostponed
+
+/-- The Rule 44(2) consequence is permission for continuation before another
+    court, not a command that continuation must in fact occur. -/
+def Rule44PostponedUndefendedProceedingMayContinue
+    (d : Rule44DivorceServiceAndContinuation) : Prop :=
+  Rule44ContinuationEligible d → d.anotherCourtMayContinueProceedings
+
+theorem rule44_continuation_requires_undefended_postponed_claim
+    (d : Rule44DivorceServiceAndContinuation)
+    (h : Rule44ContinuationEligible d) :
+    d.undefendedDivorceOrNullityClaim ∧ d.proceedingsPostponed := h
+
+theorem rule44_evidence_already_given_does_not_bar_continuation
+    (d : Rule44DivorceServiceAndContinuation)
+    (h : Rule44ContinuationEligible d)
+    (hmay : Rule44PostponedUndefendedProceedingMayContinue d) :
+    d.anotherCourtMayContinueProceedings := hmay h
 
 theorem rule44_divorce_process_requires_personal_service_or_leave
     (d : Rule44DivorceServiceAndContinuation)
