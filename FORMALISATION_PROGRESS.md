@@ -1466,3 +1466,15 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added three theorems and three negative boundary examples for prior-service preservation, Rule 4A communication and timely address notification.
 - [ ] Validate the Rule 16 expansion and Rule 14 integrated projection correction in Lean CI. The three new theorems bring the global declaration inventory to 2717.
 - [ ] Rule 16 remains partial pending complete Rule 40 interaction and further clause-level service/remedy cases.
+
+
+## Rules 16–19 — representation, summons, pleadings and notice — 19 December 2026
+
+- [x] Rule 16: linked termination of attorney authority to the Rule 40 gateway; the integrated record now requires Rule 40 termination conditions whenever the party terminates authority.
+- [x] Rule 17: added the Rule 17(4) party-identity particulars, including known defendant occupation/employment address and plaintiff gender when a natural person, plus representative-capacity particulars.
+- [x] Rule 17: added the court-consent normative modality and required an application after refusal/failure, with just and appropriate terms.
+- [x] Rule 18: retained the existing detailed model for signatures, headings, numbered averments, particularity, denials, contracts, implied terms, divorce, damages, injury/death and Rule 30 consequences.
+- [x] Rule 19: added reciprocal defendant electronic-service consent, application after plaintiff refusal/failure, just terms, discretionary court power and an integrated notice/consent record.
+- [x] Lean validation passed for Rule16 Rule40 integration and Rule17/18 core models at [#50508719444](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508719444); Rule17 court-consent extension passed at [#50508756677](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508756677); Rule19 electronic-consent integration passed at [#50508970974](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508970974); Rule17(4) party-detail additions passed at [#50508996830](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508996830).
+- [ ] Refresh and validate provenance/site checks for the 2,740-declaration inventory.
+- [ ] Rules 16–19 remain partial pending integrated sequence, Rule17/4A interactions, Rule18 adversarial special-damages cases and remaining exceptions/remedies.
