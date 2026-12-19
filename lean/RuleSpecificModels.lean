@@ -4772,6 +4772,53 @@ def rule53ReplyAffidavitExpiry (answeringAffidavitServed : GregorianDate) :
   resolveSouthAfricanDeadlineExpiry rule53ReplyAffidavitDeadlineSpecification
     answeringAffidavitServed 30 .nextCourtDay 15
 
+def rule53DeadlineSatisfied (spec : DeadlineSpecification)
+    (triggerDate deliveryDate : GregorianDate) (searchFuel adjustmentFuel : Nat) : Bool :=
+  match resolveSouthAfricanDeadlineExpiry spec triggerDate searchFuel
+      .nextCourtDay adjustmentFuel with
+  | none => false
+  | some deadline => gregorianDateOnOrBefore deliveryDate deadline
+
+theorem rule53_amendment_deadline_accepts_tenth_court_day :
+    rule53DeadlineSatisfied rule53ApplicantAmendmentDeadlineSpecification
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 4, day := 7 } 30 15 = true := by native_decide
+
+theorem rule53_amendment_deadline_rejects_eleventh_court_day :
+    rule53DeadlineSatisfied rule53ApplicantAmendmentDeadlineSpecification
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 4, day := 8 } 30 15 = false := by native_decide
+
+theorem rule53_opposition_notice_accepts_fifteenth_court_day :
+    rule53DeadlineSatisfied rule53OppositionNoticeDeadlineSpecification
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 4, day := 14 } 30 15 = true := by native_decide
+
+theorem rule53_opposition_notice_rejects_sixteenth_court_day :
+    rule53DeadlineSatisfied rule53OppositionNoticeDeadlineSpecification
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 4, day := 15 } 30 15 = false := by native_decide
+
+theorem rule53_opposition_affidavit_accepts_thirtieth_court_day :
+    rule53DeadlineSatisfied rule53OppositionAffidavitDeadlineSpecification
+      { year := 2026, month := 4, day := 7 }
+      { year := 2026, month := 5, day := 21 } 45 15 = true := by native_decide
+
+theorem rule53_opposition_affidavit_rejects_thirty_first_court_day :
+    rule53DeadlineSatisfied rule53OppositionAffidavitDeadlineSpecification
+      { year := 2026, month := 4, day := 7 }
+      { year := 2026, month := 5, day := 22 } 45 15 = false := by native_decide
+
+theorem rule53_reply_affidavit_accepts_tenth_court_day :
+    rule53DeadlineSatisfied rule53ReplyAffidavitDeadlineSpecification
+      { year := 2026, month := 4, day := 7 }
+      { year := 2026, month := 4, day := 21 } 30 15 = true := by native_decide
+
+theorem rule53_reply_affidavit_rejects_eleventh_court_day :
+    rule53DeadlineSatisfied rule53ReplyAffidavitDeadlineSpecification
+      { year := 2026, month := 4, day := 7 }
+      { year := 2026, month := 4, day := 22 } 30 15 = false := by native_decide
+
 theorem rule53_amendment_window_counts_ten_court_days_across_easter :
     rule53ApplicantAmendmentExpiry { year := 2026, month := 3, day := 20 } =
       some { year := 2026, month := 4, day := 7 } := by native_decide
