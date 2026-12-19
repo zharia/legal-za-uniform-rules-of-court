@@ -194,3 +194,8 @@ Rule 9 is explicitly represented as repealed, not as current operative procedure
 ### 19 December 2026 — Rule 45 execution safeguards and distribution
 
 Extended the Rule 45 model to cover the Form 19 security undertaking and sheriff-approved surety, custody/storage costs where no undertaking is furnished, prior hypothec and Rule 46 preference preservation, inter-sheriff notices and attachment certificates, surplus payment and account/taxation, lien procedure, third-party real rights, and the prohibition on sheriff purchases at execution sales. Eleven declarations were added; inventory: 2,463. Remaining sale/consumer-protection and garnishee dispute/cost details remain open.
+
+
+### 19 December 2026 — Rule 46 immovable execution lifecycle
+
+Expanded the Rule 46 model beyond the writ/notice/deadline skeleton. It now records sheriff access and locksmith constraints, first-attaching sheriff and good-cause venue/sheriff changes, encumbrance investigation and creditor notification, title-document demands, conveyancer replacement authority, purchaser-default cancellation and eviction routes, and post-transfer distribution-plan objections, review and payout conditions. Eight declarations were added; inventory: 2,471. Rule 46A remains partial and independent review is outstanding.
