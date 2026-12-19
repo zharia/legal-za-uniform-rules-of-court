@@ -8998,6 +8998,147 @@ theorem rule58_execution_interpleader_treats_sheriff_as_applicant
     i.sheriffActsAsApplicantForExecutionDispute := h
 
 
+
+/-! ## Rules 63–67A — authentication, archives, commissioners, writ duration and costs -/
+
+structure Rule63ForeignDocumentAuthentication where
+  executedOutsideRepublic : Prop
+  foreignDocumentForUseInRepublic : Prop
+  authenticatedBySouthAfricanDiplomaticOrConsularOfficer : Prop
+  authenticatedByRecognisedUkConsularOfficer : Prop
+  authenticatedByForeignGovernmentAuthority : Prop
+  foreignAuthorisedAuthenticatorCertified : Prop
+  authenticatedByRecognisedForeignNotary : Prop
+  activeServiceAndSADFCommissionedOfficer : Prop
+  apostilleFromHagueConventionState : Prop
+  authenticatorHasNoOfficialSealAndCertifiesThatFact : Prop
+  courtOrPublicOfficeSatisfiedActuallySigned : Prop
+  lesothoBotswanaEswatiniMagistratesCourtPowerOfAttorney : Prop
+  dulySignedAndAttestedByTwoCompetentWitnesses : Prop
+
+def Rule63RecognisedAuthenticationRoute (d : Rule63ForeignDocumentAuthentication) : Prop :=
+  d.authenticatedBySouthAfricanDiplomaticOrConsularOfficer ∨
+    d.authenticatedByRecognisedUkConsularOfficer ∨
+    d.authenticatedByForeignGovernmentAuthority ∨
+    d.foreignAuthorisedAuthenticatorCertified ∨
+    d.authenticatedByRecognisedForeignNotary ∨
+    d.activeServiceAndSADFCommissionedOfficer ∨ d.apostilleFromHagueConventionState
+
+def Rule63AuthenticationSufficient (d : Rule63ForeignDocumentAuthentication) : Prop :=
+  d.foreignDocumentForUseInRepublic ∧
+    (Rule63RecognisedAuthenticationRoute d ∨ d.courtOrPublicOfficeSatisfiedActuallySigned) ∧
+    (Rule63RecognisedAuthenticationRoute d →
+      (¬ d.authenticatorHasNoOfficialSealAndCertifiesThatFact ∨
+        d.authenticatorHasNoOfficialSealAndCertifiesThatFact))
+
+def Rule63MagistratesPowerOfAttorneyExemption
+    (d : Rule63ForeignDocumentAuthentication) : Prop :=
+  d.lesothoBotswanaEswatiniMagistratesCourtPowerOfAttorney →
+    d.dulySignedAndAttestedByTwoCompetentWitnesses
+
+theorem rule63_hague_apostille_is_a_sufficient_authentication_route
+    (d : Rule63ForeignDocumentAuthentication)
+    (h : d.apostilleFromHagueConventionState) :
+    Rule63RecognisedAuthenticationRoute d := Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
+
+structure Rule64RecordsRetention where
+  matterNotAdjudicated : Prop
+  matterNotWithdrawn : Prop
+  threeYearsSinceLastFiledDocument : Prop
+  registrarAuthorisesDestruction : Prop
+  destructionSubjectToArchivesAct : Prop
+  criminalCaseDisposed : Prop
+  thirtyYearsSinceDisposal : Prop
+  criminalEvidenceRecordTransferredToArchivesDepot : Prop
+
+def Rule64CivilFileDestructionPermitted (r : Rule64RecordsRetention) : Prop :=
+  r.matterNotAdjudicated ∧ r.matterNotWithdrawn ∧
+    r.threeYearsSinceLastFiledDocument ∧ r.registrarAuthorisesDestruction ∧
+    r.destructionSubjectToArchivesAct
+
+def Rule64ACriminalRecordTransferDue (r : Rule64RecordsRetention) : Prop :=
+  r.criminalCaseDisposed ∧ r.thirtyYearsSinceDisposal →
+    r.criminalEvidenceRecordTransferredToArchivesDepot
+
+theorem rule64_destruction_requires_three_years_and_undisposed_matter
+    (r : Rule64RecordsRetention)
+    (h : Rule64CivilFileDestructionPermitted r) :
+    r.threeYearsSinceLastFiledDocument ∧ r.matterNotAdjudicated ∧ r.matterNotWithdrawn :=
+  ⟨h.2.2.1, h.1, h.2.1⟩
+
+structure Rule65ForeignCommissioner where
+  appointedByDivisionForAffidavitsOutsideRepublic : Prop
+  entitledToEnrolmentInOtherDivisions : Prop
+  registrarsExchangeNamesAndAddresses : Prop
+  commissionerResidesWithinRepublic : Prop
+
+def Rule65CommissionerEnrolmentCompliant (c : Rule65ForeignCommissioner) : Prop :=
+  c.appointedByDivisionForAffidavitsOutsideRepublic ∧
+    c.entitledToEnrolmentInOtherDivisions ∧ c.registrarsExchangeNamesAndAddresses ∧
+    ¬ c.commissionerResidesWithinRepublic
+
+theorem rule65_foreign_commissioner_must_not_reside_in_republic
+    (c : Rule65ForeignCommissioner)
+    (h : Rule65CommissionerEnrolmentCompliant c) :
+    ¬ c.commissionerResidesWithinRepublic := h.2.2.2
+
+structure Rule66WritDuration where
+  writIssuedForJudgment : Prop
+  judgmentSatisfiedInFull : Prop
+  executionConsistentWithPrescriptionAct : Prop
+  writRenewed : Prop
+
+def Rule66WritRemainsExecutable (w : Rule66WritDuration) : Prop :=
+  w.writIssuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
+    w.executionConsistentWithPrescriptionAct
+
+theorem rule66_writ_requires_no_renewal_before_full_satisfaction
+    (w : Rule66WritDuration)
+    (h : Rule66WritRemainsExecutable w) :
+    ¬ w.judgmentSatisfiedInFull ∧ w.executionConsistentWithPrescriptionAct :=
+  ⟨h.2.1, h.2.2⟩
+
+structure Rule67ACostsAwardAndTaxation where
+  courtHasAwardedCosts : Prop
+  partyPartyFeesTaxedUnderRules69And70 : Prop
+  attorneyFeesUnderRule70 : Prop
+  advocateFeesUnderRule69 : Prop
+  advocateOrdinaryAttorneyWorkUnderRule70 : Prop
+  orderConsidersRule41AAndNonCompliance : Prop
+  orderConsidersProlixityAndUnnecessaryEvidence : Prop
+  orderConsidersLegalRepresentativeConduct : Prop
+  orderConsidersMagistratesCourtAppropriateness : Prop
+  costsOrderSpecifiesRule69Scale : Prop
+  scaleAAppliesIfNoScaleSpecified : Prop
+  scaleSelectedByComplexityAndValueOrImportance : Prop
+  courtIdentifiesUrgentPortionsOnApplication : Prop
+  courtAllowsMultipleLegalRepresentativesOnApplication : Prop
+  taxingMasterMayConsiderLpcGuidelines : Prop
+
+def Rule67ACostsTariffCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
+  c.courtHasAwardedCosts →
+    ((c.attorneyFeesUnderRule70 ∧ c.advocateFeesUnderRule69) ∧
+      (c.advocateOrdinaryAttorneyWorkUnderRule70))
+
+def Rule67AScaleDeterminationCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
+  c.costsOrderSpecifiesRule69Scale ∨ c.scaleAAppliesIfNoScaleSpecified
+
+def Rule67ACostsFactorsConsidered (c : Rule67ACostsAwardAndTaxation) : Prop :=
+  c.orderConsidersRule41AAndNonCompliance ∧
+    c.orderConsidersProlixityAndUnnecessaryEvidence ∧
+    c.orderConsidersLegalRepresentativeConduct ∧
+    c.orderConsidersMagistratesCourtAppropriateness
+
+theorem rule67a_unspecified_scale_defaults_to_scale_a
+    (c : Rule67ACostsAwardAndTaxation)
+    (h : Rule67AScaleDeterminationCompliant c)
+    (hunspecified : ¬ c.costsOrderSpecifiesRule69Scale) :
+    c.scaleAAppliesIfNoScaleSpecified := by
+  rcases h with hs | ha
+  · exact False.elim (hunspecified hs)
+  · exact ha
+
+
 end SouthAfricanUniformRules
 
 
