@@ -2,7 +2,7 @@
 
 **Audit date:** 19 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted models through Rule 31; the exact Lean provenance inventory now contains 2,796 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,891 declarations across seven modules after the Rule 36 expense/expert exception extension. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
+**Lean inventory:** 2,925 declarations across seven modules after the Rule 37A case-management extension. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1568,3 +1568,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Lean compilation and unfinished-proof checks passed in [run #50511968509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511968509).
 - [ ] Pages/provenance/browser validation is running in [run #50512040140](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512040140).
 - [ ] Rule 36 remains Partial: full discretion, property prejudice/cost edge cases, expert exceptions, case-management interactions, Gazette chain and adversarial tests remain open.
+
+
+## Rule 37A — judicial case management — 19 December 2026
+
+- [x] Added 34 declarations for management designation, continuing party responsibility, registrar compliance-letter/referral powers, trial-readiness certification, discovery directions, conference notice and file preparation, minutes/timetables, issue statements, agenda, judicial engagement, decision options, record confidentiality, trial-judge use, judge separation and adverse-cost exposure.
+- [x] Preserved discretionary powers: registrar compliance letters/referral, discovery directions, dispensing with appearance and conference outcomes are represented as available powers, not automatic commands.
+- [x] Updated ontology, Rule 37A semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,925 declarations across seven modules.
+- [ ] Lean compilation and Pages/provenance/browser validation for Rule 37A are pending.
+- [ ] Rule 37A remains Partial: Division directive integration, complete procedural state transitions, all judicial directions/costs factors, source-history proof and adversarial tests remain open.
