@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2087 declarations across 159 module/section groups; 149 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2108 declarations across 161 module/section groups; 151 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1065 |
+| lean/RuleSpecificModels.lean | 1086 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2087** |
+| **Total** | **2108** |
 
 ## Declaration-by-declaration inventory
 
@@ -3136,3 +3136,40 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule37_minutes_must_be_filed_twenty_five_days_before_trial (L7613)
 
 **Proof boundary:** captures discovery after trial-date notice, conference notice, timing, pre-trial lists/minutes, judicial conference record, costs and deviation powers. The complete minutes catalogue, every direction, fee exceptions and integration with Rule 37A remain open.
+
+### lean/RuleSpecificModels.lean — Rule 38 — procuring evidence for trial
+
+**Declarations:** 13  
+**Rule/source references:** [Rule 38, Uniform Rules of Court, source transcription lines 3257–3439](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3257-L3439).
+
+- structure Rule38WitnessSubpoena (L7622)
+- def Rule38WitnessSubpoenaCompliant (L7639)
+- def Rule38DocumentProductionCompliant (L7643)
+- def Rule38ThingProductionCompliant (L7651)
+- structure Rule38AffidavitEvidence (L7659)
+- def Rule38AffidavitEvidencePermitted (L7666)
+- structure Rule38CommissionEvidence (L7670)
+- def Rule38CommissionOrderPermitted (L7680)
+- def Rule38CommissionRecordCompliant (L7684)
+- structure Rule38AudiovisualEvidence (L7689)
+- def Rule38AudiovisualOrderCompliant (L7699)
+- theorem rule38_subpoena_may_name_no_more_than_four_witnesses (L7705)
+- theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination (L7710)
+
+**Proof boundary:** captures Form 16 witness subpoenas, four-person limit, sheriff service, Form 16A production, ten-day production/whereabouts, five-day party notification, privilege routes, oral/affidavit evidence cross-examination restriction, commissions and audiovisual-link requirements. All procedural conditions for commission records and evidence handling remain partial.
+
+### lean/RuleSpecificModels.lean — Rule 40 — legal assistance to indigent litigants
+
+**Declarations:** 8  
+**Rule/source references:** [Rule 40, Uniform Rules of Court, source transcription lines 3569–3659](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3569-L3659).
+
+- structure Rule40IndigentApplication (L7721)
+- def Rule40ApplicationEligible (L7744)
+- def Rule40ContinuationApplicationCompliant (L7748)
+- def Rule40FinancialQualificationCompliant (L7753)
+- def Rule40PractitionerAppointmentCompliant (L7758)
+- def Rule40FreeProcessAndControl (L7763)
+- theorem rule40_indigent_status_requires_natural_person_and_no_legal_aid (L7769)
+- theorem rule40_continuation_requires_changed_circumstances_and_notice (L7774)
+
+**Proof boundary:** captures natural-person/no-legal-aid eligibility, continuing-application changed-circumstance and notice route, financial affidavit/property threshold, practitioner means/merits inquiry, gratuitous representation, certificate of probabilis causa, free process, indigent-document heading, roster/rotation and judge-leave control. Court review, opponent remedies, costs distribution and all edge cases remain incomplete.
