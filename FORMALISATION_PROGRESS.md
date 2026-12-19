@@ -7,6 +7,21 @@
 
 ---
 
+## M0 — canonical inventory baseline — 19 December 2026
+
+- [x] Created `docs/MASTER_COMPLETION_MATRIX.md` as the object-level M0 index, reconciled directly against the existing specialist registers.
+- [x] Matrix contains 91 canonical Rule identifiers, 38 active Schedule forms, 123 amendment chronology/impact rows and all nine High Court Division indexes.
+- [x] Each Rule row carries its structural source location, marker count, existing semantic-model summary and source/version qualification. All 90 operative identifiers remain Partial; Rule 9 is recorded as repealed. No Rule is certified semantically complete.
+- [x] Each active form row records Schedule, identifier, explicit Rule references, controlling source/version and working transcription location. Form 25's narrow primary-page proof and the Form 16B field discrepancy are distinguished; all other full page-image/schema work remains open.
+- [x] Each amendment row joins chronology identity/publication/effective-date data to its impact-map status. Five older tariff instruments remain identified as secondary-source-only impact mappings.
+- [x] Each Division row records the official index, material identified and current coverage qualification. The matrix explicitly records that seat-level enumeration is not yet complete.
+- [x] Recorded the GN R.2170/R.2171 and GN R.3553 date/identity discrepancies without silently resolving them.
+- [x] Corrected the stale Western Cape retrieval statement in `docs/LOCAL_DIVISION_DIRECTIVES.md`: the official 16-page PDF is retrieved and digested; page proof and prior-text comparison remain open.
+- [ ] Enumerate every applicable seat/registry and reconcile the official source scope for each Division.
+- [ ] Independently verify the full inventory against the live repository tree and reconcile primary-source availability, version dates and exact impacts.
+- [ ] Resolve or retain evidenced blockers for the two historical Gazette identity/date discrepancies and five secondary-only tariff attributions.
+- [ ] Freeze the M0 baseline SHA only after all M0 exit conditions are met.
+
 ## Completion milestone plan — adopted 19 December 2026
 
 - [x] Added `docs/COMPLETION_MILESTONE_PLAN.md`, dividing the remaining work into M0–M9 (initial completion) and A1–A8 (independent post-completion audit).
