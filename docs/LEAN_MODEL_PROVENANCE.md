@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2954 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2974 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -13,11 +13,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/ProceduralFramework.lean | 273 |
 | lean/RuleSpecificModels.lean | 1743 |
 | lean/CivilActionSequenceModels.lean | 94 |
-| lean/TrialAndRemedialModels.lean | 356 |
+| lean/TrialAndRemedialModels.lean | 376 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2954** |
+| **Total** | **2974** |
 
 ## Declaration-by-declaration inventory
 
@@ -2158,11 +2158,31 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/TrialAndRemedialModels.lean — Rule 40 — assistance to indigent litigants
 
-**Declarations:** 2  
+**Declarations:** 22  
 **Rule/source references:** [Rule 40, source line 3569](../Uniform-Rules-of-Court.md#L3569)
 
 - structure IndigentLitigantApplication (L1959)
 - def ValidIndigentLitigantApplication (L1968)
+- structure Rule40ContinuationApplication (L2799)
+- def ValidRule40ContinuationApplication (L2806)
+- structure Rule40RegistrarReferral (L2812)
+- def Rule40RegistrarMayRefer (L2819)
+- structure Rule40AttorneyMeritsInquiry (L2823)
+- def ValidRule40AttorneyMeritsInquiry (L2830)
+- structure Rule40ReplacementPractitioner (L2836)
+- def Rule40ReplacementNominationAvailable (L2841)
+- structure Rule40RosterRotation (L2845)
+- def ValidRule40RosterRotation (L2849)
+- structure Rule40PractitionerWithdrawal (L2853)
+- def ValidRule40PractitionerWithdrawal (L2859)
+- structure Rule40OpponentChallenge (L2864)
+- def Rule40OpponentMayChallenge (L2871)
+- structure Rule40GratuitousRepresentationStatement (L2875)
+- def ValidRule40GratuitousRepresentationStatement (L2881)
+- structure Rule40IndigentRecordHeading (L2888)
+- def ValidRule40IndigentRecordHeading (L2893)
+- structure Rule40CostsDistribution (L2897)
+- def ValidRule40CostsDistribution (L2905)
 
 ### lean/TrialAndRemedialModels.lean — Rule 47A — legal-aid security exemption
 
