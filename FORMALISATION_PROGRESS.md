@@ -1281,6 +1281,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [ ] Inspect Gazette 41090 page images to verify the tabular schedule transcription; search for every later section 7 amendment/withdrawal and reconcile the current sitting calendar. Do not infer that the 2017 districts were withdrawn merely because Mbombela and Middelburg later became statutory main/local seats.
 - [ ] Continue the nine-Division circuit-district search; Gauteng and KwaZulu-Natal still lack a verified section 7 district inventory, and the Eastern Cape/Western Cape correctional circuit chains remain incomplete.
 
+## Gauteng and KwaZulu-Natal circuit classification — 19 December 2026
+
+- [x] Refined Gauteng/Palm Ridge evidence: the Minister's 2012 opening statement expressly described Palm Ridge as a Circuit Court for the then South Gauteng High Court; the 2022 official rationalisation report describes Palm Ridge as a court served on circuit by the Gauteng Division; the current Gauteng Judiciary page confirms High Court criminal sittings there. The evidence supports historical and operational circuit use, not a proven current section 7 district boundary. The original pre-2013 establishment instrument and post-2013 section 7 continuation/replacement remain to be retrieved.
+- [x] Identified and excluded a KwaZulu-Natal false positive: GN 2020/2020, GG 43861, lists Dundee, Empangeni, Eshowe, Ingwavuma, Ixopo, Kokstad, Ladysmith, Madadeni, Mtubatuba and Newcastle for regional-division civil courts. These are not section 7 High Court circuit districts and are not entered as such. The current KZN roll index surfaces Durban motion rolls but is not an exhaustive Gazette inventory.
+- [ ] Continue the KZN section 7 Gazette search and retrieve Palm Ridge's original/continuing legal instrument; preserve the distinction between High Court circuits, regional-division courts, local seats and ordinary sittings.
+
 ## 1982 Gazette sequence correction — 19 December 2026
 
 - [x] Reconciled the dated 23 April 1982 consolidation against the amendment-history index: GN R.773/1982 inserted Rule 64A; GN R.775/1982 substituted Rule 63(2)(a), Rule 68(1) and tariff paragraph 5(b)(viii). This is distinct from GN R.500/1982, which had earlier substituted Rule 63(2)(a), Rule 68(1) and tariff paragraph 5(d)(viii). Corrected the amendment impact map, older-tariff reconciliation and master matrix. The prior description of R.775 as merely “further amending the same provisions” was imprecise and is superseded.
