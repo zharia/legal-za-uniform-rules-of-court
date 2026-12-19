@@ -7,6 +7,13 @@
 
 ---
 
+## Completion milestone plan — adopted 19 December 2026
+
+- [x] Added `docs/COMPLETION_MILESTONE_PLAN.md`, dividing the remaining work into M0–M9 (initial completion) and A1–A8 (independent post-completion audit).
+- [x] The implementation phase explicitly covers all 91 Rule identifiers, every Schedule and active form, the complete amendment chronology, all nine Divisions and seats, the ontology, tests and public product.
+- [x] The separate audit phase is gated on a frozen initial completion candidate and re-audits all pre-existing and newly completed work, not merely recent changes. It includes independent source/version, all-Rule semantic, Lean proof/provenance/adversarial, forms/workflow, local-practice/calendar, public accessibility, practitioner and final-release audits.
+- [x] Added explicit deliverables and exit gates for every milestone. All milestones begin as Not started; the existing partial work is evidence to be reconciled within each milestone, not an automatic completion credit.
+
 ## Rule 53 subrules (2), (4)–(7) — targeted procedural formalisation
 
 - [x] Formalised Rule 53(1)'s saving clause (unless another law provides otherwise), decision-maker class, service on both recipient classes, show-cause requirement and review/correction/set-aside relief.
