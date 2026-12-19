@@ -9564,6 +9564,30 @@ def Rule45MovableDistributionCompliant (d : Rule45MovableDistribution) : Prop :=
     d.surplusPaidToJudgmentDebtor ∧ d.writtenAccountOfCostsAndChargesDelivered ∧
     (d.debtorAppliesForTaxation → d.disallowedCostsRefunded)
 
+/-- Rule 45(8)(c)(ii): once the original warrant is exhibited, the
+    sheriff has the power to enter and inventory/value incorporeal rights. -/
+def Rule45IncorporealInspectionPower (a : Rule45IncorporealAttachment) : Prop :=
+  a.warrantExhibitedBeforeEntryAndInventory
+
+structure Rule45LienAttachment where
+  propertySubjectToLien : Prop
+  noticeWithWarrantServedOnExecutionDebtor : Prop
+  noticeWithWarrantServedOnLienHolder : Prop
+
+/-- Rule 45(9) applies the Rule 45(8)(b) notice-and-warrant procedure
+    mutatis mutandis to property subject to a lien. -/
+def Rule45LienAttachmentComplete (a : Rule45LienAttachment) : Prop :=
+  a.propertySubjectToLien ∧
+    a.noticeWithWarrantServedOnExecutionDebtor ∧
+    a.noticeWithWarrantServedOnLienHolder
+
+theorem rule45_lien_attachment_requires_notice_to_debtor_and_lienholder
+    (a : Rule45LienAttachment)
+    (h : Rule45LienAttachmentComplete a) :
+    a.noticeWithWarrantServedOnExecutionDebtor ∧
+      a.noticeWithWarrantServedOnLienHolder :=
+  ⟨h.2.1, h.2.2⟩
+
 structure Rule45ThirdPartyRightsAndSheriffConduct where
   lienAttachmentCompliantWithRule45_8b : Prop
   thirdPartyRealRightAffectsProperty : Prop
@@ -9581,7 +9605,7 @@ theorem rule45_surety_undertaking_requires_form19_and_sheriff_satisfaction
     (u : Rule45SecurityUndertaking)
     (h : Rule45SecurityUndertakingCompliant u) :
     u.undertakingSubstantiallyForm19 ∧ u.sheriffSatisfiedWithSurety :=
-  ⟨h.2.2.2.2.2, h.2.2.2.2.1⟩
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.1⟩
 
 theorem rule45_writ_distribution_preserves_prior_hypothec
     (d : Rule45MovableDistribution)
