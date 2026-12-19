@@ -6723,6 +6723,8 @@ structure Rule25ReplicationSequence where
   replicationDelivered : Prop
   pleaInReconventionExists : Prop
   pleaToReconventionDelivered : Prop
+  replicationInReconventionNecessary : Prop
+  replicationInReconventionDelivered : Prop
   daysAfterPleaInReconvention : Nat
   furtherPleadingDelivered : Prop
   daysAfterOpposingPleading : Nat
