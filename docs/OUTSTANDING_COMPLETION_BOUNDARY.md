@@ -417,3 +417,9 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Rule 22 reconvention postponement and discretionary non-extinguished-claim judgment formalised.
 - [x] Rule 23 no-pleading-over consequence, Rule 24 additional title, and Rule 25 joinder-of-issue denial consequence formalised.
 - [ ] Integrated pleading-sequence model, adversarial boundary tests and independent review remain outstanding. Rules 20–25 remain partial; declaration inventory 2,761.
+
+
+### Rules 26–30 time and remedial consequences — 19 December 2026
+
+- [x] Rule 26 recess-day arithmetic; Rule 27 extension/condonation/revival discretion; Rule 28 amendment-cost default and discretionary leave; Rule 30 discretionary court remedies.
+- [ ] Integrate the recess clock into bar calculation and connect extension relief to bar state; add adversarial boundary tests. Rules 26–30 remain partial; declaration inventory 2,778.
