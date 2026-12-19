@@ -177,3 +177,11 @@ Added Lean `example` witnesses (no new declarations) for:
 - Rule 49(15): when e-Justice is operational, the extra three-copy filing is not required; when it is unavailable, both parties' additional copies are required, and omission makes the heads model invalid.
 
 These witnesses exercise the conditional branches already represented by the existing declarations. They do not increase the declaration/provenance count of 3,017.
+
+
+### Validation closure for the current batch
+
+- The expanded Lean formalisation, including the Rule 49(4), (6), (7)(a), (13) and (15) positive/negative witnesses, passed the seven-module build and unfinished-proof guard in [run #742](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50537341289).
+- The Pages source/provenance and Chromium browser acceptance suite passed in [run #1049](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50537365797).
+- The corrected court-day appeal guidance was deployed successfully in [Pages deployment #36](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50536511517).
+- The declaration inventory remains 3,017; added witnesses are Lean `example` commands and do not expand the provenance declaration set.
