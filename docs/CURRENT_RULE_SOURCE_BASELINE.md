@@ -79,9 +79,9 @@ Rule 49(15) is also modelled: appellant heads and authorities are due no later t
 
 The model now encodes the 20-day notice-of-appeal period after leave to appeal to the full court, with a longer period only upon good cause; the 10-day cross-appeal period after delivery of the notice of appeal, likewise extendable for good cause; and the mandatory contents of every notice of appeal and cross-appeal (the part of the judgment/order appealed and the particular variation sought).
 
-Source status is differentiated:
-- **Rule 49(3)–(4):** primary Gazette proofed against GN R.472/2013, GG 36638, 12 July 2013, pp. 11–12. Official source: https://www.justice.gov.za/legislation/notices/2013/20130712-gg36638-no472-rules-mc.pdf.
-- **Rule 49(2):** the text and amendment chain identify GN R.2164/1987, GG 10958, as amended by GN R.2642/1987, GG 11045. The operative 20-day/good-cause text is modelled, but the original 1987 Gazette page images have not yet been retrieved and compared. Primary-source proof for this subrule remains open; the 2013 Gazette does not amend it.
+Primary Gazette proof is now complete for these provisions:
+- **Rule 49(2):** GN R.2642/1987, GG 11045, 27 November 1987, p. 28, expressly substitutes the 20-day notice-of-appeal rule with a good-cause extension. The Gazette also states that it repeals the relevant Rule amendments in GN R.2164/1987 with effect from 31 December 1987. Page-image source: https://www.lac.org.na/laws/GGsa/rsagg11045.pdf (Government Gazette scan reproduced by Sabinet under Government Printer authority).
+- **Rule 49(3)–(4):** GN R.472/2013, GG 36638, 12 July 2013, pp. 11–12, substitutes the 10-day cross-appeal rule and notice-content requirements. Official Judiciary-hosted source: https://www.justice.gov.za/legislation/notices/2013/20130712-gg36638-no472-rules-mc.pdf.
 
 Rule 49(6)(a)(iii)–(b) is now modelled separately from the automatic lapsing predicate: either party may apply for an order confirming lapsing; and an appeal or cross-appeal that has lapsed may be reinstated by the court on application by the appellant or cross-appellant and upon good cause shown. The model does not turn either application into an automatic step.
 
