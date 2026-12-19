@@ -317,6 +317,8 @@ The Arrangement of Rules supplies the principal subject-matter modules. This gro
 | Discovery and evidence | Rules 35–38A | Discovery, inspection, production, examinations, experts, pre-trial conference, case management, procuring evidence, referee |
 | Trial and disposition | Rules 39–41A | Trial, legal assistance, withdrawal, settlement, discontinuance, postponement, abandonment, mediation |
 | Orders and matrimonial relief | Rules 42–44 | Variation, rescission, interim matrimonial relief, divorce and annulment |
+
+- **Rule 42 order variation/rescission:** relief grounds comprise an order/judgment erroneously sought or granted in the absence of an affected party, ambiguity/patent error/omission (with variation confined to that defect), or common mistake. Distinguish an affected-party application and its Rule 42(2) notice to interested parties from court-initiated *mero motu* action. Rule 42(3) separately requires the court to be satisfied that all parties whose interests may be affected have notice of the proposed order, regardless of initiation route.
 | Execution and security | Rules 45–47A | Execution against movable and immovable property, residential immovable property, suspension of orders, security for costs |
 | Appeals and review | Rules 48–53 | Taxation review, civil and criminal appeals, reviews |
 | Criminal procedure | Rules 54–56 | Criminal proceedings in the divisions, circuit court and general provisions |
