@@ -204,3 +204,8 @@ Expanded the Rule 46 model beyond the writ/notice/deadline skeleton. It now reco
 ### 19 December 2026 — Rules 59–63 and 65 procedural detail
 
 Expanded sworn-translator admission and registration, certified-translation evidentiary effect, interpreter competence/integrity and cost allocation, Rule 62 filing/inspection standards, Rule 63 no-seal and specified foreign power-of-attorney exceptions, and Rule 65 foreign-commissioner appointment/registrar notification. Eighteen declarations were added; inventory: 2,489. Rule 64/64A and Rule 66 remain at their narrower archival/writ-duration models; amendment-source and independent review remain open.
+
+
+### 19 December 2026 — Rule 58 interpleader lifecycle
+
+Expanded the model to cover disputed money, deliverable things and immovable property; payment/tender/security with the registrar; title deeds and transfer undertaking; sheriff/execution-creditor role reversal; claimant particulars and contact details; default/non-appearance bar; discretionary court directions; and stay of an existing action unless the court orders otherwise. Eleven declarations were added; inventory: 2,500. Detailed costs discretion and source-chain review remain open.
