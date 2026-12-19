@@ -1281,6 +1281,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [ ] Inspect Gazette 41090 page images to verify the tabular schedule transcription; search for every later section 7 amendment/withdrawal and reconcile the current sitting calendar. Do not infer that the 2017 districts were withdrawn merely because Mbombela and Middelburg later became statutory main/local seats.
 - [ ] Continue the nine-Division circuit-district search; Gauteng and KwaZulu-Natal still lack a verified section 7 district inventory, and the Eastern Cape/Western Cape correctional circuit chains remain incomplete.
 
+## 1982 Gazette sequence correction — 19 December 2026
+
+- [x] Reconciled the dated 23 April 1982 consolidation against the amendment-history index: GN R.773/1982 inserted Rule 64A; GN R.775/1982 substituted Rule 63(2)(a), Rule 68(1) and tariff paragraph 5(b)(viii). This is distinct from GN R.500/1982, which had earlier substituted Rule 63(2)(a), Rule 68(1) and tariff paragraph 5(d)(viii). Corrected the amendment impact map, older-tariff reconciliation and master matrix. The prior description of R.775 as merely “further amending the same provisions” was imprecise and is superseded.
+- [x] Located the original Gazette 8169 scan and its index: both R.773 and R.775 are listed under Justice on page 6; the Gazette index appears on page 22. Located the original Gazette 8088 scan as the R.500/1982 source.
+- [ ] Inspect the operative Gazette page images for GG 8088 and GG 8169, transcribe each notice and commencement clause, and reconcile every tariff character/paragraph against the intermediate consolidations before primary-source certification.
+
 ## GN R.3553/1969 impact refinement — 19 December 2026
 
 - [x] Refined amendment-impact row #4 using the LawLibrary/AfricanLII annotated 1965 consolidation: Rule 34(10) added (insurance-company guarantee in lieu of payment into court); Rule 70(11) added (tariff uplift, subsequently amended by GN R.1546/1978); attorney tariff B(1)(a), D(7) and F(8) amended; subpart F amended; section H deleted; notarial tariff I(a) substituted.
