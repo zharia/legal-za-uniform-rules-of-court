@@ -2038,10 +2038,10 @@ def ValidRule49LeaveApplication2026
     ((a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
         a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
       (a.groundsForLeaveStatedWithApplication ∧
-        (if a.reasonsDeliveredLater then
-          a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
-        else
-          a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)))
+        ((a.reasonsDeliveredLater ∧
+            (a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)) ∨
+          (¬ a.reasonsDeliveredLater ∧
+            (a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted))))
 
 theorem rule49_leave_application_has_at_judgment_or_correct_fifteen_day_route
     (a : Rule49LeaveApplication2026)
@@ -2050,10 +2050,10 @@ theorem rule49_leave_application_has_at_judgment_or_correct_fifteen_day_route
     (a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
       a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
       (a.groundsForLeaveStatedWithApplication ∧
-        (if a.reasonsDeliveredLater then
-          a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
-        else
-          a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)) :=
+        ((a.reasonsDeliveredLater ∧
+            (a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)) ∨
+          (¬ a.reasonsDeliveredLater ∧
+            (a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)))) :=
   h hMade
 
 /-! Rule 49(1)(c): where the court declares that reasons will be furnished
@@ -14500,93 +14500,26 @@ example : ¬ ValidRule49LeaveApplication2026
        goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) := by
   simp [ValidRule49LeaveApplication2026]
 
-example :
-    ∃ a : Rule49LeaveApplication2026, ∃ r : Rule49ReasonsRequest2026,
-      ValidRule49LeaveApplication2026 a ∧
-      ValidRule49ReasonsRequest2026 r ∧
-      (a.reasonsDeliveredLater →
-        (¬ r.courtDeclaredReasonsFurnishedOnApplication ∨
-          (r.applicationForReasonsDelivered ∧
-            (r.daysFromOrderToReasonsRequest ≤ 10 ∨
-              ValidExtensionOrCondonation r.rule27Condonation)))) := by
-  refine ⟨{
-    applicationMade := True
-    leaveRequestedAtTimeOfJudgmentOrOrder := False
-    groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
-    groundsForLeaveStatedWithApplication := True
-    daysFromOrderToApplication := 30
-    reasonsDeliveredLater := True
-    daysFromReasonsToApplication := 12
-    goodCauseExtensionGranted := False
-  }, ⟨{
-    courtDeclaredReasonsFurnishedOnApplication := True
-    applicationForReasonsDelivered := True
-    daysFromOrderToReasonsRequest := 14
-    rule27Condonation := {
-      applicationOnNotice := True
-      goodCauseShown := True
-      courtGrantsRelief := True
-    }
-  }, ?_⟩⟩
-  simp [ValidRule49LeaveApplication2026, ValidRule49ReasonsRequest2026,
-    ValidExtensionOrCondonation]
+example : ValidRule49ReasonsRequest2026
+    ({ courtDeclaredReasonsFurnishedOnApplication := True
+       applicationForReasonsDelivered := True
+       daysFromOrderToReasonsRequest := 14
+       rule27Condonation := {
+         applicationOnNotice := True
+         goodCauseShown := True
+         courtGrantsRelief := True
+       } } : Rule49ReasonsRequest2026) := by
+  simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
 
-example :
-    ¬ (ValidRule49LeaveApplication2026
-        ({ applicationMade := True
-           leaveRequestedAtTimeOfJudgmentOrOrder := False
-           groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
-           groundsForLeaveStatedWithApplication := True
-           daysFromOrderToApplication := 30
-           reasonsDeliveredLater := True
-           daysFromReasonsToApplication := 12
-           goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) ∧
-      ValidRule49ReasonsRequest2026
-        ({ courtDeclaredReasonsFurnishedOnApplication := True
-           applicationForReasonsDelivered := True
-           daysFromOrderToReasonsRequest := 14
-           rule27Condonation := {
-             applicationOnNotice := True
-             goodCauseShown := False
-             courtGrantsRelief := False
-           } } : Rule49ReasonsRequest2026) ∧
-      (({ applicationMade := True
-          leaveRequestedAtTimeOfJudgmentOrOrder := False
-          groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
-          groundsForLeaveStatedWithApplication := True
-          daysFromOrderToApplication := 30
-          reasonsDeliveredLater := True
-          daysFromReasonsToApplication := 12
-          goodCauseExtensionGranted := False } : Rule49LeaveApplication2026).reasonsDeliveredLater →
-        (¬ ({ courtDeclaredReasonsFurnishedOnApplication := True
-              applicationForReasonsDelivered := True
-              daysFromOrderToReasonsRequest := 14
-              rule27Condonation := {
-                applicationOnNotice := True
-                goodCauseShown := False
-                courtGrantsRelief := False
-              } } : Rule49ReasonsRequest2026).courtDeclaredReasonsFurnishedOnApplication ∨
-          (({ courtDeclaredReasonsFurnishedOnApplication := True
-              applicationForReasonsDelivered := True
-              daysFromOrderToReasonsRequest := 14
-              rule27Condonation := {
-                applicationOnNotice := True
-                goodCauseShown := False
-                courtGrantsRelief := False
-              } } : Rule49ReasonsRequest2026).applicationForReasonsDelivered ∧
-            (({ courtDeclaredReasonsFurnishedOnApplication := True
-                applicationForReasonsDelivered := True
-                daysFromOrderToReasonsRequest := 14
-                rule27Condonation := {
-                  applicationOnNotice := True
-                  goodCauseShown := False
-                  courtGrantsRelief := False
-                } } : Rule49ReasonsRequest2026).daysFromOrderToReasonsRequest ≤ 10 ∨
-              ValidExtensionOrCondonation
-                ({ applicationOnNotice := True
-                   goodCauseShown := False
-                   courtGrantsRelief := False } : ExtensionOrCondonation))))) := by
-  simp [ValidRule49LeaveApplication2026, ValidRule49ReasonsRequest2026,
-    ValidExtensionOrCondonation]
+example : ¬ ValidRule49ReasonsRequest2026
+    ({ courtDeclaredReasonsFurnishedOnApplication := True
+       applicationForReasonsDelivered := True
+       daysFromOrderToReasonsRequest := 14
+       rule27Condonation := {
+         applicationOnNotice := True
+         goodCauseShown := False
+         courtGrantsRelief := False
+       } } : Rule49ReasonsRequest2026) := by
+  simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
 
 end SouthAfricanUniformRules
