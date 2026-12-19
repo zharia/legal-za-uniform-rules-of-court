@@ -1451,5 +1451,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Modelled representative succession by notice to parties and Registrar, with deemed substitution unless the court orders otherwise.
 - [x] Modelled a party's review application within 20 days after service and preserved the court's discretionary remedial power.
 - [x] Added `Rule15IntegratedPartyChange` with coherence conditions and negative examples for post-hearing notice without leave and late review.
-- [ ] Validate the Rule 15 additions and refreshed provenance/site checks. The 19 new declarations bring the global inventory to 2711.
+- [x] Rule 15 and the preceding Rule 14 integrated model passed the Lean build at [#50507199637](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507199637). The updated 2,711-declaration provenance inventory and Pages checks passed at [#50507452863](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507452863). A subsequent Rule 14 completeness addition (partnership/firm dissolution continuation) is undergoing its own Lean validation.
 - [ ] Rule 15 remains partial pending complete Rule 40 interaction, costs/adjournment/remedial alternatives and adversarial timing tests.
