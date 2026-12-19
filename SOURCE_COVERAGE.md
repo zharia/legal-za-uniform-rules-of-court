@@ -52,7 +52,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 32 | Summary judgment | 2252 | Partial Rule32 model: eligible claim types, plaintiff affidavit, defendant security/bona fide defence and partial leave routes |
 | 33 | Special cases and adjudication upon points of law | 2354 | Partial Rule33 model: agreed special case, document/fact particulars and separate question of law/fact |
 | 34 | Offer to settle | 2398 | Partial Rule34 model: settlement offers/tenders, acceptance, payment default, enforcement and without-prejudice confidentiality |
-| 34A | Interim payments | 2491 | Partial model |
+| 34A | Interim payments | 2491 | Partial Rule34A interim-payment model |
 | 35 | Discovery, inspection and production of documents | 2556 | Partial model |
 | 36 | Inspections, examinations and expert testimony | 2725 | Partial model |
 | 37 | Pre-trial conference | 2907 | Partial model |
