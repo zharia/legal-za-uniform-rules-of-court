@@ -1,3 +1,14 @@
+## Rule 53 subrules (2), (4)–(7) — targeted procedural formalisation
+
+- [x] Added typed predicates for review-decision identification and supporting affidavit content (subrule 2).
+- [x] Modelled the applicant's 10-day amendment window after record availability and the required notice plus accompanying affidavit (subrule 4).
+- [x] Modelled opposition notice within 15 days after the original or amended notice, including the 25 km physical address and conditional email/postal/facsimile particulars (subrule 5(a)).
+- [x] Modelled optional answering affidavits within 30 days after expiry of the Rule 53(4) period (subrule 5(b)).
+- [x] Modelled the Rule 6 replying-affidavit cross-reference, including the 10-day response window and court discretion for further affidavits (subrule 6).
+- [x] Modelled the Rule 6 set-down cross-reference (mutatis mutandis) (subrule 7).
+- [ ] Add exact calendar/court-day date witnesses and negative cases for each deadline; model all Rule 6 set-down routes rather than the current explicit cross-reference predicate; verify all Rule 53 amendment instruments and Gazette page images.
+- [ ] Run and pass the integrated Lean and Pages checks on the final source/provenance commits before marking this milestone build-verified.
+
 ## Rule 53 current-law correction — GN R.6975/2025 — 19 December 2026
 
 - [x] Verified the primary Gazette, GN R.6975/2025, GG 53897, 24 December 2025, Rule 53 amendment at Gazette pp. 38–39; effective 30 January 2026.
