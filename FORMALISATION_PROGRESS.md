@@ -770,3 +770,9 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Modelled the statutory-appeal scope rule: Rule 49 fills matters not regulated by the statute, while statutory procedure governs matters it does regulate.
 - [x] Modelled the Judge President's discretionary urgent-appeal direction, requiring consultation with the parties and specification of disposal time and manner.
 - [x] Compared these provisions with the primary Gazette scan GN R.2642/1987, GG 11045, pp. 28–29; updated the source baseline and declaration guard to 1,697 declarations.
+
+
+## Rule 49(16) statute-to-agent matching refinement
+
+- [x] Tightened the special-service model so a Patents Act appeal can use only the patent agent category, and a Trade Marks Act appeal only the Trade Marks Act agent category; service on a mismatched agent type is invalid in the model.
+- [x] Updated the declaration provenance inventory and CI guard to 1,698 declarations.
