@@ -2022,50 +2022,75 @@ structure Rule49LeaveApplication2026 where
   applicationMade : Prop
   leaveRequestedAtTimeOfJudgmentOrOrder : Prop
   groundsForLeaveStatedAtTimeOfJudgmentOrOrder : Prop
+  groundsForLeaveStatedWithApplication : Prop
   daysFromOrderToApplication : Nat
   reasonsDeliveredLater : Prop
   daysFromReasonsToApplication : Nat
   goodCauseExtensionGranted : Prop
 
+/-- Rule 49(1)(b), as substituted by GN R.6975/2025: an application not made
+    at the time of judgment/order must state its grounds and be made within
+    15 days of the order, or within 15 days after later-delivered reasons;
+    the court may extend either 15-day period on good cause. -/
 def ValidRule49LeaveApplication2026
     (a : Rule49LeaveApplication2026) : Prop :=
   a.applicationMade →
     ((a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
         a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
-      a.daysFromOrderToApplication ≤ 15 ∨
-      (a.reasonsDeliveredLater ∧ a.daysFromReasonsToApplication ≤ 15) ∨
-      a.goodCauseExtensionGranted)
+      (a.groundsForLeaveStatedWithApplication ∧
+        (if a.reasonsDeliveredLater then
+          a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
+        else
+          a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)))
 
-theorem rule49_leave_application_has_at_judgment_or_fifteen_day_route
+theorem rule49_leave_application_has_at_judgment_or_correct_fifteen_day_route
     (a : Rule49LeaveApplication2026)
     (h : ValidRule49LeaveApplication2026 a)
     (hMade : a.applicationMade) :
     (a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
       a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
-      a.daysFromOrderToApplication ≤ 15 ∨
-      (a.reasonsDeliveredLater ∧ a.daysFromReasonsToApplication ≤ 15) ∨
-      a.goodCauseExtensionGranted := h hMade
+      (a.groundsForLeaveStatedWithApplication ∧
+        (if a.reasonsDeliveredLater then
+          a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
+        else
+          a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)) :=
+  h hMade
 
 /-! Rule 49(1)(c): where the court declares that reasons will be furnished
-    on application, the request for reasons must be delivered within 10 days. -/
+    on application, the request for reasons is due within 10 days. Rule 27(3)
+    may separately condone non-compliance; that relief must not be mistaken
+    for automatic enlargement of the Rule 49 period. -/
 structure Rule49ReasonsRequest2026 where
   courtDeclaredReasonsFurnishedOnApplication : Prop
   applicationForReasonsDelivered : Prop
   daysFromOrderToReasonsRequest : Nat
+  rule27CondonationGranted : Prop
 
 def ValidRule49ReasonsRequest2026
     (r : Rule49ReasonsRequest2026) : Prop :=
   r.courtDeclaredReasonsFurnishedOnApplication →
     (r.applicationForReasonsDelivered ∧
-      r.daysFromOrderToReasonsRequest ≤ 10)
+      (r.daysFromOrderToReasonsRequest ≤ 10 ∨ r.rule27CondonationGranted))
 
-theorem rule49_reasons_request_due_within_ten_days
+theorem rule49_reasons_request_requires_ten_day_compliance_or_rule27_condonation
     (r : Rule49ReasonsRequest2026)
     (h : ValidRule49ReasonsRequest2026 r)
     (hDeclared : r.courtDeclaredReasonsFurnishedOnApplication) :
     r.applicationForReasonsDelivered ∧
-      r.daysFromOrderToReasonsRequest ≤ 10 :=
+      (r.daysFromOrderToReasonsRequest ≤ 10 ∨ r.rule27CondonationGranted) :=
   h hDeclared
+
+/-- Combined cross-rule gate: later reasons may support the later Rule 49(1)(b)
+    15-day period, but a declared Rule 49(1)(c) reasons request must itself
+    have been delivered within 10 days or condoned under Rule 27(3). -/
+def Rule49LeaveAndReasonsCrossRuleCompliant
+    (a : Rule49LeaveApplication2026) (r : Rule49ReasonsRequest2026) : Prop :=
+  ValidRule49LeaveApplication2026 a ∧
+    ValidRule49ReasonsRequest2026 r ∧
+    (a.reasonsDeliveredLater →
+      (¬ r.courtDeclaredReasonsFurnishedOnApplication ∨
+        (r.applicationForReasonsDelivered ∧
+          (r.daysFromOrderToReasonsRequest ≤ 10 ∨ r.rule27CondonationGranted))))
 
 
 
@@ -14444,5 +14469,75 @@ example : ¬ ValidRule49SpecialCaseAppeal2026
        courtOrdersWholeRecordMadeAvailable := False
        wholeRecordMadeAvailable := False } : Rule49SpecialCaseAppeal2026) := by
   simp [ValidRule49SpecialCaseAppeal2026]
+
+end SouthAfricanUniformRules
+
+/-! Rule 49(1)(b)–(c) / Rule 27(3) interaction witnesses. -/
+namespace SouthAfricanUniformRules
+
+example : ValidRule49LeaveApplication2026
+    ({ applicationMade := True
+       leaveRequestedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedWithApplication := True
+       daysFromOrderToApplication := 40
+       reasonsDeliveredLater := True
+       daysFromReasonsToApplication := 15
+       goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) := by
+  simp [ValidRule49LeaveApplication2026]
+
+example : ¬ ValidRule49LeaveApplication2026
+    ({ applicationMade := True
+       leaveRequestedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedWithApplication := False
+       daysFromOrderToApplication := 5
+       reasonsDeliveredLater := False
+       daysFromReasonsToApplication := 0
+       goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) := by
+  simp [ValidRule49LeaveApplication2026]
+
+example : ¬ ValidRule49LeaveApplication2026
+    ({ applicationMade := True
+       leaveRequestedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedWithApplication := True
+       daysFromOrderToApplication := 15
+       reasonsDeliveredLater := True
+       daysFromReasonsToApplication := 16
+       goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) := by
+  simp [ValidRule49LeaveApplication2026]
+
+example : Rule49LeaveAndReasonsCrossRuleCompliant
+    ({ applicationMade := True
+       leaveRequestedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedWithApplication := True
+       daysFromOrderToApplication := 30
+       reasonsDeliveredLater := True
+       daysFromReasonsToApplication := 12
+       goodCauseExtensionGranted := False } : Rule49LeaveApplication2026)
+    ({ courtDeclaredReasonsFurnishedOnApplication := True
+       applicationForReasonsDelivered := True
+       daysFromOrderToReasonsRequest := 14
+       rule27CondonationGranted := True } : Rule49ReasonsRequest2026) := by
+  simp [Rule49LeaveAndReasonsCrossRuleCompliant,
+    ValidRule49LeaveApplication2026, ValidRule49ReasonsRequest2026]
+
+example : ¬ Rule49LeaveAndReasonsCrossRuleCompliant
+    ({ applicationMade := True
+       leaveRequestedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedWithApplication := True
+       daysFromOrderToApplication := 30
+       reasonsDeliveredLater := True
+       daysFromReasonsToApplication := 12
+       goodCauseExtensionGranted := False } : Rule49LeaveApplication2026)
+    ({ courtDeclaredReasonsFurnishedOnApplication := True
+       applicationForReasonsDelivered := True
+       daysFromOrderToReasonsRequest := 14
+       rule27CondonationGranted := False } : Rule49ReasonsRequest2026) := by
+  simp [Rule49LeaveAndReasonsCrossRuleCompliant,
+    ValidRule49LeaveApplication2026, ValidRule49ReasonsRequest2026]
 
 end SouthAfricanUniformRules
