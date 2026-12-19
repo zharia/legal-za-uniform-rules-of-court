@@ -8,6 +8,10 @@ This repository brings together the supplied consolidated text, a canonical proc
 
 > **Source boundary:** the canonical base text is the supplied consolidation updated to **4 July 2025** (last reviewed there for updates on **30 May 2025**). Later High Court amendments through the 2026 Gazette notices are tracked separately in [AMENDMENT_REGISTER.md](AMENDMENT_REGISTER.md). The base snapshot is not represented as a current consolidated version. Selected amendment overlays through **3 July 2026** are separately modelled and indexed, but the overlays are not yet exhaustive or independently legally validated.
 
+## Completion roadmap
+
+The remaining work is sequenced in [docs/COMPLETION_MILESTONE_PLAN.md](docs/COMPLETION_MILESTONE_PLAN.md). It divides initial completion into ten bounded milestones covering all 91 Rule identifiers, all Schedules and forms, the amendment history, all nine Divisions, integrated ontology and a frozen completion candidate. A separate eight-stage audit then re-examines **all existing and newly completed work**, including independent source, semantic, proof, form, local-practice, website/accessibility and practitioner review. The audit phase does not begin until the initial candidate is frozen. See [the evidence-based completion boundary](docs/OUTSTANDING_COMPLETION_BOUNDARY.md) for current dispositions; the plan's milestones are not marked complete merely because existing partial models or inventories exist.
+
 ## Why formalise procedural rules?
 
 Procedural rules are interdependent. A deadline may depend on the event that starts it, whether the period is expressed in court days, a recess exclusion, the mode of service, a court direction or a subsequent procedural state. Ordinary prose makes these dependencies difficult to audit systematically.
