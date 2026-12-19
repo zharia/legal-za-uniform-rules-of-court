@@ -4729,7 +4729,7 @@ theorem rule53_subrule7_imports_rule6_setdown_procedure
     (h : ValidRule53ReviewProcedure2026 r)
     (hSetDown : r.reviewProceedingsSetDown) :
     r.rule6SetDownProcedureAppliedMutatisMutandis := by
-  exact h.2.2.2.2.2.2 hSetDown
+  exact (h.2.2.2.2.2.2 hSetDown).1
 
 theorem rule53_subrule7_requires_valid_rule6_setdown_route
     (r : Rule53ReviewProcedure2026)
