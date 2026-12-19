@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1988 declarations across 154 module/section groups; 144 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2019 declarations across 155 module/section groups; 145 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 966 |
+| lean/RuleSpecificModels.lean | 997 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1988** |
+| **Total** | **2019** |
 
 ## Declaration-by-declaration inventory
 
@@ -2997,3 +2997,41 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule25_replication_or_plea_in_reconvention_due_within_fifteen_days (L6836)
 
 **Proof boundary:** captures declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Complete Rule 21 costs, Rule 22 deemed admissions/postponement, Rule 23 set-down, Rule 24 alternatives and Rule 25 pleading closure require further refinement.
+
+### lean/RuleSpecificModels.lean — Rules 26–30 — barring, condonation, amendment, closure and irregularity
+
+**Declarations:** 30  
+**Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130)
+
+- structure Rule26BarFacts (L6846)
+- def Rule26AutomaticBar (L6857)
+- theorem rule26_replication_or_subsequent_pleading_is_ipso_facto_barred (L6868)
+- theorem rule26_other_pleading_requires_notice_before_bar (L6876)
+- structure Rule27ExtensionApplication (L6885)
+- def Rule27TimeReliefPermitted (L6898)
+- def Rule27LateExtensionPermitted (L6901)
+- def Rule27CondonationPermitted (L6904)
+- def Rule27RuleNisiRevivalPermitted (L6907)
+- theorem rule27_extension_or_abridgement_requires_notice_and_good_cause (L6911)
+- theorem rule27_extension_may_be_granted_after_expiry_on_good_cause (L6916)
+- structure Rule28AmendmentProcedure (L6921)
+- def Rule28NoticeCompliant (L6939)
+- def Rule28ObjectionCompliant (L6943)
+- def Rule28UnopposedAmendmentPermitted (L6949)
+- def Rule28CourtAuthorisedAmendmentCompliant (L6953)
+- def Rule28ConsequentialAdjustmentCompliant (L6958)
+- theorem rule28_notice_requires_particulars_and_ten_day_objection_period (L6962)
+- theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days (L6968)
+- structure Rule29PleadingsClosureFacts (L6974)
+- def Rule29PleadingsClosed (L6988)
+- def Rule29TrialNoticeCompliant (L6995)
+- def Rule29WrittenAgreementClosureCompliant (L7002)
+- theorem rule29_written_closure_agreement_must_be_filed (L7007)
+- theorem rule29_trial_setdown_notice_due_within_ten_days (L7013)
+- structure Rule30IrregularProceedingRemedy (L7021)
+- def Rule30ApplicationAdmissible (L7036)
+- def Rule30CourtRemedy (L7045)
+- def Rule30FurtherStepProhibited (L7049)
+- theorem rule30_irregular_step_application_requires_no_knowing_step_and_notice_sequence (L7054)
+
+**Proof boundary:** models automatic bar for replication/subsequent pleadings and notice-based bar for other pleadings; good-cause time relief/condonation and rule nisi revival; amendment notice, objection and unopposed/court-authorised routes; pleadings-closure triggers and trial-date notice; and Rule 30 irregular-step gateways and remedies. The model still needs complete seasonal-calendar integration for every affected deadline, costs, all remedial alternatives and full exception/countermodel tests.
