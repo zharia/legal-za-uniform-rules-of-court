@@ -7060,6 +7060,304 @@ theorem rule30_irregular_step_application_requires_no_knowing_step_and_notice_se
       r.applicationWithinFifteenDaysAfterCurePeriod := ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 
+
+/-! ## Rules 31–34 — confession/default, summary judgment, special cases and offers -/
+
+structure Rule31ConfessionFacts where
+  claimIsDivorceOrNullityRelief : Prop
+  defendantConfessesWholeOrPart : Prop
+  defendantPersonallySignsConfession : Prop
+  witnessedByDefendantAttorneyNotPlaintiffAttorney : Prop
+  alternativelyVerifiedByAffidavit : Prop
+  confessionFurnishedToPlaintiff : Prop
+  writtenApplicationThroughRegistrarToJudge : Prop
+
+def Rule31ConfessionPermitted (c : Rule31ConfessionFacts) : Prop :=
+  ¬ c.claimIsDivorceOrNullityRelief ∧
+    c.defendantPersonallySignsConfession ∧
+    (c.witnessedByDefendantAttorneyNotPlaintiffAttorney ∨
+      c.alternativelyVerifiedByAffidavit)
+
+def Rule31ConfessionJudgmentApplication (c : Rule31ConfessionFacts) : Prop :=
+  c.defendantConfessesWholeOrPart →
+    (c.confessionFurnishedToPlaintiff ∧
+      c.writtenApplicationThroughRegistrarToJudge)
+
+theorem rule31_confession_requires_personal_signature_and_independent_verification
+    (c : Rule31ConfessionFacts)
+    (h : Rule31ConfessionPermitted c) :
+    c.defendantPersonallySignsConfession ∧
+      (c.witnessedByDefendantAttorneyNotPlaintiffAttorney ∨
+        c.alternativelyVerifiedByAffidavit) := ⟨h.2.1, h.2.2⟩
+
+structure Rule31DefaultJudgmentFacts where
+  claimIsNotDebtOrLiquidatedDemand : Prop
+  defendantInDefaultOfNoticeOrPlea : Prop
+  plaintiffSetsDownForDefaultJudgment : Prop
+  evidenceHeard : Prop
+  courtGrantsJudgmentOrOtherOrder : Prop
+  noticeOfHearingAtLeastFiveDays : Prop
+  defendantDefaultedInNoticeOfIntentionToDefend : Prop
+  daysAfterKnowledgeOfJudgment : Nat
+  rescissionApplicationOnNoticeToPlaintiff : Prop
+  goodCauseShown : Prop
+  courtRescindsJudgment : Prop
+
+def Rule31NonLiquidatedDefaultRoute (d : Rule31DefaultJudgmentFacts) : Prop :=
+  d.claimIsNotDebtOrLiquidatedDemand ∧
+    d.defendantInDefaultOfNoticeOrPlea ∧
+    d.plaintiffSetsDownForDefaultJudgment ∧
+    d.evidenceHeard
+
+def Rule31DefaultHearingNoticeCompliant (d : Rule31DefaultJudgmentFacts) : Prop :=
+  d.defendantDefaultedInNoticeOfIntentionToDefend ∨
+    d.noticeOfHearingAtLeastFiveDays
+
+def Rule31RescissionWithinTwentyDays (d : Rule31DefaultJudgmentFacts) : Prop :=
+  d.daysAfterKnowledgeOfJudgment ≤ 20 ∧
+    d.rescissionApplicationOnNoticeToPlaintiff ∧ d.goodCauseShown
+
+theorem rule31_nonliquidated_default_requires_default_and_setdown
+    (d : Rule31DefaultJudgmentFacts)
+    (h : Rule31NonLiquidatedDefaultRoute d) :
+    d.defendantInDefaultOfNoticeOrPlea ∧ d.plaintiffSetsDownForDefaultJudgment :=
+  ⟨h.2.1, h.2.2.1⟩
+
+theorem rule31_default_rescission_window_is_twenty_days
+    (d : Rule31DefaultJudgmentFacts)
+    (h : Rule31RescissionWithinTwentyDays d) :
+    d.daysAfterKnowledgeOfJudgment ≤ 20 := h.1
+
+structure Rule31RegistrarDefaultJudgment where
+  everyClaimIsDebtOrLiquidatedDemand : Prop
+  defendantInDefaultOfNoticeOrPlea : Prop
+  writtenApplicationFiledWithRegistrar : Prop
+  pleaDefaultNoticeAtLeastFiveDays : Prop
+  residentialPropertySpeciallyExecutable : Prop
+  registrarRefersResidentialExecutionToCourt : Prop
+  registrarRecordsJudgmentOrDirection : Prop
+  registrarGrantsOrRefusesOrPostponesOrRequestsSubmissions : Prop
+  daysAfterKnowledgeOfRegistrarDecision : Nat
+  partyAppliesForReconsideration : Prop
+  reconsiderationSetDownWithinTwentyDays : Prop
+
+def Rule31RegistrarRouteCompliant (r : Rule31RegistrarDefaultJudgment) : Prop :=
+  r.everyClaimIsDebtOrLiquidatedDemand ∧
+    r.defendantInDefaultOfNoticeOrPlea ∧
+    r.writtenApplicationFiledWithRegistrar ∧
+    (r.residentialPropertySpeciallyExecutable →
+      r.registrarRefersResidentialExecutionToCourt) ∧
+    r.registrarRecordsJudgmentOrDirection
+
+def Rule31RegistrarReconsiderationCompliant
+    (r : Rule31RegistrarDefaultJudgment) : Prop :=
+  r.partyAppliesForReconsideration →
+    (r.daysAfterKnowledgeOfRegistrarDecision ≤ 20 ∧
+      r.reconsiderationSetDownWithinTwentyDays)
+
+structure Rule31PaidJudgmentRescission where
+  judgmentDebtPaid : Prop
+  judgmentInterestPaid : Prop
+  judgmentCostsPaid : Prop
+  Form2CUsed : Prop
+  reasonableProofOfPaymentAttached : Prop
+  servedOnJudgmentCreditor : Prop
+  daysNoticeExcludingWeekendsAndPublicHolidays : Nat
+  proofOfServiceAccompaniesApplication : Prop
+
+def Rule31PaidRescissionCompliant (r : Rule31PaidJudgmentRescission) : Prop :=
+  r.judgmentDebtPaid ∧ r.judgmentInterestPaid ∧ r.judgmentCostsPaid ∧
+    r.Form2CUsed ∧ r.reasonableProofOfPaymentAttached ∧
+    r.servedOnJudgmentCreditor ∧
+    r.daysNoticeExcludingWeekendsAndPublicHolidays ≥ 10 ∧
+    r.proofOfServiceAccompaniesApplication
+
+theorem rule31_paid_rescission_requires_debt_interest_and_costs
+    (r : Rule31PaidJudgmentRescission)
+    (h : Rule31PaidRescissionCompliant r) :
+    r.judgmentDebtPaid ∧ r.judgmentInterestPaid ∧ r.judgmentCostsPaid :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-! ## Rule 32 — summary judgment -/
+
+inductive Rule32EligibleClaim
+  | liquidDocument
+  | liquidatedMoneyAmount
+  | deliveryOfSpecifiedMovableProperty
+  | ejectment
+  deriving DecidableEq, Repr
+
+structure Rule32SummaryJudgmentApplication where
+  defendantHasDeliveredPlea : Prop
+  eligibleClaim : Rule32EligibleClaim
+  noticeAndAffidavitWithinFifteenDaysOfPlea : Prop
+  deponentCanSwearPositivelyToFacts : Prop
+  causeOfActionAndAmountVerified : Prop
+  pointOfLawAndSupportingFactsIdentified : Prop
+  explainsWhyDefenceRaisesNoIssueForTrial : Prop
+  liquidDocumentClaim : Prop
+  liquidDocumentCopyAnnexed : Prop
+  hearingAtLeastFifteenDaysAfterNotice : Prop
+
+def Rule32ApplicationCompliant (a : Rule32SummaryJudgmentApplication) : Prop :=
+  a.defendantHasDeliveredPlea ∧
+    a.noticeAndAffidavitWithinFifteenDaysOfPlea ∧
+    a.deponentCanSwearPositivelyToFacts ∧
+    a.causeOfActionAndAmountVerified ∧
+    a.pointOfLawAndSupportingFactsIdentified ∧
+    a.explainsWhyDefenceRaisesNoIssueForTrial ∧
+    (a.liquidDocumentClaim →
+      (a.liquidDocumentCopyAnnexed ∧
+        a.hearingAtLeastFifteenDaysAfterNotice))
+
+structure Rule32DefenceToSummaryJudgment where
+  defendantGivesSecurityToCourtSatisfaction : Prop
+  bonaFideDefence : Prop
+  defenceAffidavitDeliveredFiveDaysBeforeHearing : Prop
+  affidavitDisclosesNatureAndGrounds : Prop
+  affidavitDisclosesMaterialFacts : Prop
+  courtGrantsLeaveToGiveOralEvidence : Prop
+  defendantOrWitnessCanSwearPositively : Prop
+
+def Rule32DefenceEstablished (d : Rule32DefenceToSummaryJudgment) : Prop :=
+  d.defendantGivesSecurityToCourtSatisfaction ∨
+    (d.bonaFideDefence ∧
+      (d.defenceAffidavitDeliveredFiveDaysBeforeHearing ∨
+        d.courtGrantsLeaveToGiveOralEvidence) ∧
+      d.defendantOrWitnessCanSwearPositively ∧
+      d.affidavitDisclosesNatureAndGrounds ∧
+      d.affidavitDisclosesMaterialFacts)
+
+theorem rule32_summary_judgment_requires_prior_plea_and_timely_affidavit
+    (a : Rule32SummaryJudgmentApplication)
+    (h : Rule32ApplicationCompliant a) :
+    a.defendantHasDeliveredPlea ∧
+      a.noticeAndAffidavitWithinFifteenDaysOfPlea := ⟨h.1, h.2.1⟩
+
+theorem rule32_bona_fide_defence_requires_full_particulars
+    (d : Rule32DefenceToSummaryJudgment)
+    (h : Rule32DefenceEstablished d)
+    (hnotsecurity : ¬ d.defendantGivesSecurityToCourtSatisfaction) :
+    d.bonaFideDefence ∧ d.affidavitDisclosesNatureAndGrounds ∧
+      d.affidavitDisclosesMaterialFacts := by
+  rcases h with hsecurity | hdefence
+  · exact False.elim (hnotsecurity hsecurity)
+  · exact ⟨hdefence.1, hdefence.2.2.2.1, hdefence.2.2.2.2⟩
+
+/-! ## Rule 33 — special cases and separate questions -/
+
+structure Rule33SpecialCase where
+  proceedingsInstituted : Prop
+  partiesAgreeInWritingToSpecialCase : Prop
+  factsAgreedAndSetOut : Prop
+  questionsOfLawAndContentionsSetOut : Prop
+  necessaryDocumentsAnnexed : Prop
+  consecutiveParagraphs : Prop
+  signedByAdvocateAndAttorneyForEachParty : Prop
+  personallyRepresentedPartySigns : Prop
+  setDownForTrialOrOpposedApplication : Prop
+  minorOrPersonUnderDisabilityParty : Prop
+  courtRequiresProofOfTruthForThatParty : Prop
+  proofOfTruthSupplied : Prop
+
+def Rule33SpecialCaseCompliant (s : Rule33SpecialCase) : Prop :=
+  s.proceedingsInstituted ∧ s.partiesAgreeInWritingToSpecialCase ∧
+    s.factsAgreedAndSetOut ∧ s.questionsOfLawAndContentionsSetOut ∧
+    s.necessaryDocumentsAnnexed ∧ s.consecutiveParagraphs ∧
+    (s.signedByAdvocateAndAttorneyForEachParty ∨ s.personallyRepresentedPartySigns) ∧
+    s.setDownForTrialOrOpposedApplication ∧
+    (s.minorOrPersonUnderDisabilityParty →
+      (s.courtRequiresProofOfTruthForThatParty → s.proofOfTruthSupplied))
+
+structure Rule33SeparateQuestion where
+  questionOfLawOrFact : Prop
+  convenientlyDecidedBeforeEvidenceOrSeparately : Prop
+  courtActsMeroMotuOrPartyApplies : Prop
+  separateDisposalDirected : Prop
+  furtherProceedingsStayedUntilDecision : Prop
+  partiesAgreeOnFactsForQuestionOfLaw : Prop
+  courtGivesJudgmentWithoutEvidence : Prop
+
+def Rule33SeparateQuestionPermitted (q : Rule33SeparateQuestion) : Prop :=
+  q.questionOfLawOrFact ∧ q.convenientlyDecidedBeforeEvidenceOrSeparately ∧
+    q.separateDisposalDirected
+
+theorem rule33_special_case_requires_agreed_facts_and_questions_of_law
+    (s : Rule33SpecialCase)
+    (h : Rule33SpecialCaseCompliant s) :
+    s.factsAgreedAndSetOut ∧ s.questionsOfLawAndContentionsSetOut :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+/-! ## Rule 34 — offers and tenders to settle -/
+
+structure Rule34OfferOrTender where
+  sumOfMoneyClaimed : Prop
+  defendantMakesWrittenOffer : Prop
+  defendantOrWrittenAuthorisedAttorneySigns : Prop
+  actToBePerformedByDefendant : Prop
+  tenderIncludesIrrevocablePowerOfAttorneyIfNotPersonalAct : Prop
+  contributionOrIndemnityOffered : Prop
+  writtenContributionOrIndemnityTermsSetOut : Prop
+  noticeToAllParties : Prop
+  offerTermsStateCostsAndClaimScope : Prop
+  daysAfterNoticeOfOffer : Nat
+  offerAccepted : Prop
+  writtenConsentOrCourtOrderForLateAcceptance : Prop
+  failureToPayOrPerformWithinTenDays : Prop
+  fiveDaysWrittenNoticeBeforeJudgmentApplication : Prop
+  applicationThroughRegistrarToJudge : Prop
+  withoutPrejudice : Prop
+  judgmentNotYetGiven : Prop
+  offerDisclosedToCourt : Prop
+  daysAfterCostsJudgmentToNotifyRegistrar : Nat
+  costsQuestionReconsidered : Prop
+
+def Rule34OfferValid (o : Rule34OfferOrTender) : Prop :=
+  (o.sumOfMoneyClaimed → o.defendantMakesWrittenOffer) ∧
+    (o.defendantMakesWrittenOffer →
+      o.defendantOrWrittenAuthorisedAttorneySigns) ∧
+    (o.actToBePerformedByDefendant →
+      o.tenderIncludesIrrevocablePowerOfAttorneyIfNotPersonalAct) ∧
+    (o.contributionOrIndemnityOffered →
+      o.writtenContributionOrIndemnityTermsSetOut) ∧
+    o.noticeToAllParties ∧ o.offerTermsStateCostsAndClaimScope
+
+def Rule34AcceptanceTimelyOrAuthorised (o : Rule34OfferOrTender) : Prop :=
+  o.offerAccepted →
+    (o.daysAfterNoticeOfOffer ≤ 15 ∨
+      o.writtenConsentOrCourtOrderForLateAcceptance)
+
+def Rule34DefaultEnforcementAvailable (o : Rule34OfferOrTender) : Prop :=
+  o.failureToPayOrPerformWithinTenDays →
+    (o.fiveDaysWrittenNoticeBeforeJudgmentApplication ∧
+      o.applicationThroughRegistrarToJudge)
+
+def Rule34WithoutPrejudiceConfidentiality (o : Rule34OfferOrTender) : Prop :=
+  o.withoutPrejudice ∧ o.judgmentNotYetGiven →
+    ¬ o.offerDisclosedToCourt
+
+def Rule34CostsReconsiderationWindow (o : Rule34OfferOrTender) : Prop :=
+  o.daysAfterCostsJudgmentToNotifyRegistrar ≤ 5 →
+    o.costsQuestionReconsidered
+
+theorem rule34_offer_acceptance_period_is_fifteen_days
+    (o : Rule34OfferOrTender)
+    (h : Rule34AcceptanceTimelyOrAuthorised o)
+    (ha : o.offerAccepted)
+    (hlate : ¬ o.writtenConsentOrCourtOrderForLateAcceptance) :
+    o.daysAfterNoticeOfOffer ≤ 15 := by
+  rcases h ha with htimely | hconsent
+  · exact htimely
+  · exact False.elim (hlate hconsent)
+
+theorem rule34_default_enforcement_requires_five_day_notice
+    (o : Rule34OfferOrTender)
+    (h : Rule34DefaultEnforcementAvailable o)
+    (hfail : o.failureToPayOrPerformWithinTenDays) :
+    o.fiveDaysWrittenNoticeBeforeJudgmentApplication :=
+  (h hfail).1
+
+
 end SouthAfricanUniformRules
 
 
