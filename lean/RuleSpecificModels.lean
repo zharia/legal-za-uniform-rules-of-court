@@ -4708,11 +4708,11 @@ theorem rule53_subrule2_requires_identification_and_supporting_affidavit
 theorem rule53_subrule4_amendment_is_limited_to_ten_days
     (r : Rule53ReviewProcedure2026)
     (h : ValidRule53ReviewProcedure2026 r)
-    (hRecord : r.registrarMadeRecordAvailable)
     (hAmend : r.applicantAmendsNoticeOrSupportingAffidavit) :
-    r.daysFromRecordAvailabilityToAmendment ≤ 10 ∧
+    r.registrarMadeRecordAvailable ∧
+      r.daysFromRecordAvailabilityToAmendment ≤ 10 ∧
       r.amendmentNoticeAndAccompanyingAffidavitDelivered := by
-  exact (h.2.2.1 hRecord) hAmend
+  exact h.2.2.1 hAmend
 
 theorem rule53_subrule5_opposition_notice_is_limited_to_fifteen_days
     (r : Rule53ReviewProcedure2026)
