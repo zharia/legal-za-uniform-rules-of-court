@@ -6516,9 +6516,6 @@ structure Rule14EntityProceedingFacts where
   Form8NoticeServedOnRelevantPersons : Prop
   affidavitProofOfServiceDelivered : Prop
   personAllegedAsPartnerOrProprietorNotified : Prop
-  personDeemedPartyWithDefendantRights : Prop
-  statusDisputed : Prop
-  courtDeterminesStatusInLimine : Prop
   executionFirstAgainstEntityAssets : Prop
   executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets : Prop
   partnershipDissolvedAfterRelevantDate : Prop
@@ -6546,6 +6543,9 @@ def Rule14PartnerNamingCompliant (p : Rule14EntityProceedingFacts) : Prop :=
 
 def Rule14DeemedPartyCompliant (p : Rule14EntityProceedingFacts) : Prop :=
   p.personServedWithForm8 → p.personDeemedPartyWithDefendantRights
+
+def Rule14StatusDisputeRoute (p : Rule14EntityProceedingFacts) : Prop :=
+  p.statusDisputed → p.courtDeterminesStatusInLimine
 
 def Rule14AssociationParticularsCompliant (p : Rule14EntityProceedingFacts) : Prop :=
   (p.entity = .association ∧ p.associationConstitutionAndOfficeBearerListRequested) →
