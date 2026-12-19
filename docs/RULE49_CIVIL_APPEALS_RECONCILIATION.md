@@ -166,3 +166,14 @@ Rule 1's definition of “deliver” requires both service of copies on all part
 ### GN R.2642/1987 Gazette source recovered
 
 Recovered the full 27 November 1987 Government Gazette No. 11045 scan, reproduced by Sabinet under Government Printer copyright authority, at `https://www.lac.org.na/laws/GGsa/rsagg11045.pdf`. The Department of Justice notice appears at Gazette pp. 27–28 (PDF pages 27–28 by the scan's page sequence). Its extracted English text confirms Rule 49 amendment item 34: (a) heading; (b) Rule 49(1)(b) leave-application timing, later reasons and good-cause extension; (c) Rule 49(1)(c) 10-day reasons request; (d) Rule 49(2) full-court appeal notice within 20 days with good-cause extension; (e) Rule 49(4) cross-appeal within 10 days with good-cause extension; (f) Rule 49(6)(a) 60-day appellant set-down, 10-day respondent fallback, deemed lapse and wasted-cost application; (g) Rule 49(7)(c) registrar assignment and at least 20 days' written notice; (h) Rule 49(15) 15/10-day heads and three additional copies; and (i) Rule 49(18) urgent-appeal direction by the Judge President in consultation with parties. The English Gazette text is extracted at source lines 3649–3819. The PDF screenshot endpoint refused access to this host, so visual page-image inspection remains open; this is not a reason to discard the recovered Gazette text. The official Justice Gazette notice index and current consolidated annotation independently confirm GN R.2642/1987, GG 11045, 27 November 1987, effective 1 January 1988.
+
+
+### Additional Rule 49 boundary witnesses
+
+Added Lean `example` witnesses (no new declarations) for:
+
+- Rule 49(4): valid appeal and cross-appeal notices that identify both the part challenged and the variation sought, plus a negative case where the cross-appeal omits the variation sought.
+- Rule 49(7)(a): the e-Justice route does not impose the conventional three-registrar/two-respondent paper-copy requirement; when e-Justice is unavailable, both copy counts are required, and a missing registrar copy count makes the record invalid.
+- Rule 49(15): when e-Justice is operational, the extra three-copy filing is not required; when it is unavailable, both parties' additional copies are required, and omission makes the heads model invalid.
+
+These witnesses exercise the conditional branches already represented by the existing declarations. They do not increase the declaration/provenance count of 3,017.
