@@ -13,7 +13,7 @@
 - [x] Inspected the current 3 July 2026 consolidated Rule 49 against the supplied historical text and identified the GN R.6975/2025 and GN R.7532/2026 version transitions.
 - [x] Created `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md` with a clause-by-clause work programme for subrules (1)–(18), historical deletions, current legal effect, cross-rule dependencies and acceptance gates.
 - [x] Identified material stale-version risks requiring audit: Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14) are deleted from 30 January 2026; Rule 49(8)–(10) were substituted; Rule 49(15)'s three additional copies are conditional on e-Justice non-operation.
-- [ ] Inspect Gazette page images for GN R.6975 Rule 49 amendment and GN R.7532 Rule 49(13), recording exact page spans and effective intervals.
+- [x] Inspected GN R.6975 Gazette page images pp. 30–33 and reconciled the visible amendment markup/deletions. GN R.7532 official notice text and commencement were cross-checked; its page-image inspection remains open.
 - [ ] Reconcile every existing Rule 49 Lean declaration to the current text; remove or version historical-only obligations, especially the former Rule 49(7)(c)–(d), (12) and (14) paths.
 - [ ] Add missing current-clause predicates and adversarial positive/negative/boundary tests, including the 49(1)(c) reasons-request route, 49(4) notice content, 49(7) e-Justice copy branch and 49(15) conditional copies.
 - [ ] Update the declaration-level provenance inventory, semantic register, source crosswalk and website guide; run all acceptance checks and document external practitioner-review boundary.
