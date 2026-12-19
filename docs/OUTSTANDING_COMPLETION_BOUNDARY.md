@@ -169,3 +169,8 @@ The pre-2026 models remain explicitly version-labelled rather than being silentl
 ### 19 December 2026 — current appellate amendments (GN R.6975/2025 and GN R.7532/2026)
 
 Rules 49–52 now have explicitly versioned pre-2026 baseline models and a separate operative 2026 layer reflecting the 30 January 2026 e-Justice/appeal amendments. Rule 49(13) reflects the 3 July 2026 security-for-costs change. Rule 53 now has a current record-service/access model. These models cover important current routes but do not complete every appeal/review exception, discretion, condonation pathway or cross-rule interaction. The declaration inventory is now 2,356.
+
+
+### 19 December 2026 — additional core procedural and tariff Rules
+
+Added targeted models for Rules 3A, 7, 16, 16A, 19, 47A, 68A and 69; Rule 68A incorporates the GN R.6230/2025 fee and allowance structure. The semantic register now describes the concrete model scope for previously generic entries including Rules 1, 4A, 6, 35, 37A, 37B, 38A, 39, 41A, 54, 67 and 70. These remain partial and require full paragraph-level, exception and primary-source review. Seven-module Lean inventory: 2,412 declarations.
