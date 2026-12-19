@@ -328,3 +328,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Added projection and consistency theorems; declaration inventory and provenance guard now target 2,595 declarations.
 - [ ] Integrated Lean build and refreshed Pages/provenance validation are pending. The prior boundary-test build passed at [#50504199879](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504199879); current integrated builds: [#50504526962](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504526962), [#50504556856](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504556856), [#50504574762](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504574762).
 - [ ] Rule 8 remains partial. Continue clause-level exception/remedy semantics and adversarial boundary cases; do not reopen historical Gazette reconstruction as a prerequisite to unrelated Rule implementation.
+
+
+### Rule 10 semantic expansion — 19 December 2026
+
+- [x] Added separate models for plaintiff joinder, conditional joinder, multiple causes of action, defendant joinder, trial disposition, just costs, discretionary costs consequences and separate-trial applications.
+- [x] Kept the mandatory trial disposition distinct from discretionary cost orders; encoded joint/several liability, contribution and shortfall routes as conditional powers.
+- [ ] Validate the Rule 10 Lean build and declaration/provenance guard. The 23 new declarations bring the inventory to 2,618.
+- [ ] Rule 10 remains partial pending complete exception/remedy review and adversarial tests. This work proceeds on the formalisation golden path; historical amendment reconstruction remains a separate supporting audit.
