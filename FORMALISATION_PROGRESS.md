@@ -644,3 +644,11 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Corrected the model: paragraph (a) requires e-Justice only where both parties are registered and the sheriff/court-order exceptions do not apply; paragraph (b) requires conventional service for non-registered-party service only where service is not by the sheriff.
 - [x] Added positive and negative Lean regression theorems for the non-registered conventional route and sheriff-service exception. Updated the current Rule source baseline and the provenance inventory to 1,654 declarations.
 - [ ] The Rule 1B audit remains partial: every subrule (2)–(16), all interaction with Rule 3 and 27, service desk duties, legacy cases and all technical failure pathways still require full paragraph-level modelling and source/legal validation.
+
+
+## Rule 1B(17)(b) proof-of-service requirement — 19 December 2026
+
+- [x] Extended the corrected Rule 1B service model to require proof of conventional service to be filed with the registrar or service desk simultaneously with the original document, exactly as paragraph (17)(b) provides.
+- [x] Added a theorem extracting the simultaneous proof requirement from a valid non-registered, non-sheriff service route. The sheriff exception regression remains explicit.
+- [x] Updated the declaration provenance inventory and CI count to 1,655 Lean declarations across seven modules.
+- [ ] Full Rule 1B subrules (2)–(16), all related timing/technical fallback/retention/filing effects and Rule 3 interactions remain outstanding.
