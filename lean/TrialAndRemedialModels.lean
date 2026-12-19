@@ -1567,13 +1567,11 @@ structure Rule66WritPrescriptionStatus where
   writIssuedForJudgment : Prop
   judgmentSatisfiedInFull : Prop
   prescriptionActSection11aIIAllowsExecution : Prop
-  executionWithoutRenewalSought : Prop
 
 def Rule66ExecutionWithoutRenewalPermitted
     (w : Rule66WritPrescriptionStatus) : Prop :=
   w.writIssuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
-    w.prescriptionActSection11aIIAllowsExecution ∧
-    w.executionWithoutRenewalSought
+    w.prescriptionActSection11aIIAllowsExecution
 
 theorem rule66_unsatisfied_judgment_writ_remains_executable_without_renewal
     (w : Rule66WritPrescriptionStatus)
