@@ -10224,4 +10224,281 @@ theorem rule53_current_operative_ejustice_record_is_accessed_through_system
   (h.1 ⟨hejustice, haccess⟩)
 
 
+
+/-! ## Rule 3A — admission and enrolment as an advocate -/
+
+structure Rule3AAdvocateAdmission where
+  applicationHearingDate : GregorianDate
+  writtenNoticeToRegistrar : Prop
+  noticeGivenAtLeastSixWeeksBeforeHearing : Prop
+  supportingDocumentsOriginalAndCopyDelivered : Prop
+  applicantIdentityAndDisciplineAffidavitDelivered : Prop
+  identityDocumentExamined : Prop
+  attorneyOrCommissionerIdentityVerificationAffidavit : Prop
+  previouslyAdmittedOrPractisedAsAttorney : Prop
+  lawSocietyFitAndProperCertificateDelivered : Prop
+  supportingPapersServedOnBarOrSocietySecretary : Prop
+  supplementalDocumentsDeliveredBeforeHearing : Prop
+  supplementalCopiesServedForthwith : Prop
+  admittedAndAuthorisedToEnrol : Prop
+  oathOrAffirmationTakenBeforeRegistrar : Prop
+  oathSubscribedByApplicant : Prop
+
+def Rule3AInitialApplicationCompliant (a : Rule3AAdvocateAdmission) : Prop :=
+  a.writtenNoticeToRegistrar ∧ a.noticeGivenAtLeastSixWeeksBeforeHearing ∧
+    a.supportingDocumentsOriginalAndCopyDelivered ∧
+    a.applicantIdentityAndDisciplineAffidavitDelivered ∧
+    a.identityDocumentExamined ∧ a.attorneyOrCommissionerIdentityVerificationAffidavit ∧
+    (a.previouslyAdmittedOrPractisedAsAttorney →
+      a.lawSocietyFitAndProperCertificateDelivered) ∧
+    a.supportingPapersServedOnBarOrSocietySecretary
+
+def Rule3ASupplementalDocumentsCompliant (a : Rule3AAdvocateAdmission) : Prop :=
+  a.supplementalDocumentsDeliveredBeforeHearing →
+    a.supplementalCopiesServedForthwith
+
+def Rule3AOathCompliant (a : Rule3AAdvocateAdmission) : Prop :=
+  a.admittedAndAuthorisedToEnrol →
+    (a.oathOrAffirmationTakenBeforeRegistrar ∧ a.oathSubscribedByApplicant)
+
+theorem rule3a_prior_attorney_must_supply_fit_and_proper_certificate
+    (a : Rule3AAdvocateAdmission)
+    (h : Rule3AInitialApplicationCompliant a)
+    (hprior : a.previouslyAdmittedOrPractisedAsAttorney) :
+    a.lawSocietyFitAndProperCertificateDelivered :=
+  (h.2.2.2.2.2.2.1 hprior)
+
+theorem rule3a_admission_requires_oath_or_affirmation
+    (a : Rule3AAdvocateAdmission)
+    (h : Rule3AOathCompliant a)
+    (hadmitted : a.admittedAndAuthorisedToEnrol) :
+    a.oathOrAffirmationTakenBeforeRegistrar :=
+  (h hadmitted).1
+
+/-! ## Rule 16A — amicus curiae participation -/
+
+structure Rule16AAmicusApplication where
+  constitutionalIssueRaised : Prop
+  noticeGivenToRegistrarWhenPleadingOrAffidavitFiled : Prop
+  noticeClearlyAndSuccinctlyDescribesIssue : Prop
+  registrarPlacesNoticeOnDesignatedBoard : Prop
+  noticeStampedWithPostingDate : Prop
+  noticeRemainsPostedForTwentyDays : Prop
+  interestedPartySeeksAdmission : Prop
+  writtenConsentOfAllPartiesObtainedWithinTwentyDays : Prop
+  writtenTermsAndConditionsAgreed : Prop
+  consentLodgedWithRegistrarWithinFiveDays : Prop
+  amicusCompliesWithAgreedWrittenArgumentTimes : Prop
+  noWrittenConsentObtained : Prop
+  applicationMadeWithinFiveDaysAfterTwentyDayPeriod : Prop
+  applicationBrieflyDescribesAmicusInterest : Prop
+  submissionsClearlyAndSuccinctlySetOut : Prop
+  submissionsRelevantAndLikelyToAssistCourt : Prop
+  submissionsDifferentFromOtherParties : Prop
+  applicationServedOnAllParties : Prop
+  opponentAnsweringAffidavitWithinFiveDays : Prop
+  answeringAffidavitStatesGroundsOfOpposition : Prop
+  courtDeterminesAdmissionAndTerms : Prop
+  courtDispensesWithRequirementsInInterestsOfJustice : Prop
+
+def Rule16AConstitutionalNoticeCompliant (a : Rule16AAmicusApplication) : Prop :=
+  a.constitutionalIssueRaised →
+    (a.noticeGivenToRegistrarWhenPleadingOrAffidavitFiled ∧
+      a.noticeClearlyAndSuccinctlyDescribesIssue ∧
+      a.registrarPlacesNoticeOnDesignatedBoard ∧ a.noticeStampedWithPostingDate ∧
+      a.noticeRemainsPostedForTwentyDays)
+
+def Rule16AConsentAdmissionCompliant (a : Rule16AAmicusApplication) : Prop :=
+  a.interestedPartySeeksAdmission →
+    (a.writtenConsentOfAllPartiesObtainedWithinTwentyDays ∧
+      a.writtenTermsAndConditionsAgreed ∧
+      a.consentLodgedWithRegistrarWithinFiveDays ∧
+      a.amicusCompliesWithAgreedWrittenArgumentTimes)
+
+def Rule16AContestedAdmissionCompliant (a : Rule16AAmicusApplication) : Prop :=
+  (a.noWrittenConsentObtained ∧
+    a.applicationMadeWithinFiveDaysAfterTwentyDayPeriod) →
+      (a.applicationBrieflyDescribesAmicusInterest ∧
+        a.submissionsClearlyAndSuccinctlySetOut ∧
+        a.submissionsRelevantAndLikelyToAssistCourt ∧
+        a.submissionsDifferentFromOtherParties ∧ a.applicationServedOnAllParties)
+
+def Rule16AOppositionCompliant (a : Rule16AAmicusApplication) : Prop :=
+  a.opponentAnsweringAffidavitWithinFiveDays →
+    a.answeringAffidavitStatesGroundsOfOpposition
+
+def Rule16ACourtControl (a : Rule16AAmicusApplication) : Prop :=
+  a.interestedPartySeeksAdmission →
+    (a.courtDeterminesAdmissionAndTerms ∨
+      a.courtDispensesWithRequirementsInInterestsOfJustice)
+
+theorem rule16a_consent_route_requires_lodgement_within_five_days
+    (a : Rule16AAmicusApplication)
+    (h : Rule16AConsentAdmissionCompliant a)
+    (hseeks : a.interestedPartySeeksAdmission) :
+    a.consentLodgedWithRegistrarWithinFiveDays :=
+  (h hseeks).2.2.1
+
+theorem rule16a_contested_route_requires_service_on_all_parties
+    (a : Rule16AAmicusApplication)
+    (h : Rule16AContestedAdmissionCompliant a)
+    (htrigger : a.noWrittenConsentObtained ∧
+      a.applicationMadeWithinFiveDaysAfterTwentyDayPeriod) :
+    a.applicationServedOnAllParties :=
+  (h htrigger).2.2.2.2.1
+
+/-! ## Rule 47A — legal-aid security exemption -/
+
+structure Rule47ALegalAidSecurity where
+  legalAidRenderedByStatutorilyEstablishedBoard : Prop
+  securityForOpposingPartyCostsDemanded : Prop
+  courtDirectsSecurityDespiteExemption : Prop
+
+def Rule47ASecurityExemptionApplies (a : Rule47ALegalAidSecurity) : Prop :=
+  a.legalAidRenderedByStatutorilyEstablishedBoard →
+    (¬ a.securityForOpposingPartyCostsDemanded ∨
+      a.courtDirectsSecurityDespiteExemption)
+
+theorem rule47a_legal_aid_recipient_not_compelled_to_give_security
+    (a : Rule47ALegalAidSecurity)
+    (h : Rule47ASecurityExemptionApplies a)
+    (haided : a.legalAidRenderedByStatutorilyEstablishedBoard)
+    (hnocourtorder : ¬ a.courtDirectsSecurityDespiteExemption) :
+    ¬ a.securityForOpposingPartyCostsDemanded := by
+  rcases h haided with hexempt | hcourt
+  · exact hexempt
+  · exact False.elim (hnocourtorder hcourt)
+
+/-! ## Rule 68A — non-criminal intermediary fees and allowances -/
+
+structure Rule68AIntermediaryAllowance where
+  intermediaryNotFullTimeStateEmployee : Prop
+  intermediaryAppointedUnderSection37A1 : Prop
+  hoursOrPartAppearedInCourt : Nat
+  dailyAppearanceFeeCents : Nat
+  publicTransportUsed : Prop
+  leastExpensivePublicFareShortestRoute : Prop
+  privateTransportUsed : Prop
+  publicServiceMileageAllowanceApplied : Prop
+  engineCapacityWithin1551To1750Maximum : Prop
+  parkingOrTollClaimed : Prop
+  satisfactoryProofOfParkingOrToll : Prop
+  reasonableActualParkingOrTollExpense : Prop
+  residenceAndBusinessAtDifferentLocations : Prop
+  closerLocationUsedOrCourtDirectedAlternative : Prop
+  absenceHours : Nat
+  publicServiceSubsistenceRateApplied : Prop
+  reasonableActualSubsistenceExpenses : Prop
+  corroborativeSubsistenceDocumentsProvided : Prop
+  fullAbsencePeriodClaimed : Prop
+  travelDistanceKilometres : Nat
+  twentyFourHoursAllowedPerSixHundredKmOrPart : Prop
+  fareIncludesMealsAndAccommodation : Prop
+  subsistenceAllowanceClaimed : Prop
+
+def Rule68AAppearanceFeeCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
+  a.intermediaryNotFullTimeStateEmployee ∧ a.intermediaryAppointedUnderSection37A1 ∧
+    a.dailyAppearanceFeeCents =
+      min (a.hoursOrPartAppearedInCourt * 21000) 168000
+
+def Rule68ATransportAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
+  (a.publicTransportUsed → a.leastExpensivePublicFareShortestRoute) ∧
+    (a.privateTransportUsed →
+      (a.publicServiceMileageAllowanceApplied ∧
+        a.engineCapacityWithin1551To1750Maximum)) ∧
+    (a.parkingOrTollClaimed →
+      (a.satisfactoryProofOfParkingOrToll ∧
+        a.reasonableActualParkingOrTollExpense)) ∧
+    (a.residenceAndBusinessAtDifferentLocations →
+      a.closerLocationUsedOrCourtDirectedAlternative)
+
+def Rule68ASubsistenceAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
+  (a.absenceHours ≥ 24 → a.publicServiceSubsistenceRateApplied) ∧
+    (a.absenceHours < 24 →
+      (a.reasonableActualSubsistenceExpenses ∧
+        a.corroborativeSubsistenceDocumentsProvided)) ∧
+    (a.subsistenceAllowanceClaimed →
+      (a.fullAbsencePeriodClaimed ∧
+        a.twentyFourHoursAllowedPerSixHundredKmOrPart ∧
+        ¬ a.fareIncludesMealsAndAccommodation))
+
+theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_hour_capped_daily
+    (a : Rule68AIntermediaryAllowance)
+    (h : Rule68AAppearanceFeeCompliant a) :
+    a.dailyAppearanceFeeCents =
+      min (a.hoursOrPartAppearedInCourt * 21000) 168000 := h.2.2
+
+theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents
+    (a : Rule68AIntermediaryAllowance)
+    (h : Rule68ASubsistenceAllowanceCompliant a)
+    (hshort : a.absenceHours < 24) :
+    a.reasonableActualSubsistenceExpenses ∧
+      a.corroborativeSubsistenceDocumentsProvided :=
+  (h.2.1 hshort)
+
+/-! ## Rule 69 — Superior Courts legal-practitioner fee tariff -/
+
+structure Rule69AdvocateTariffApplication where
+  moreThanOneAppearingPractitionerIncludedInPartyPartyBill : Prop
+  courtAuthorisesMultiplePractitioners : Prop
+  additionalPractitionerFeesOnCourtDirectedScale : Prop
+  scaleASelected : Prop
+  scaleBSelected : Prop
+  scaleCSelected : Prop
+  scaleQuarterHourFeeCents : Nat
+  unopposedApplicationAppearance : Prop
+  minimumOneHourCharged : Prop
+  opposedApplicationFirstDayFee : Prop
+  subsequentOpposedDaysChargedByQuarterHour : Prop
+  trialAppearanceDayFeeIncludesPreparationConsultation : Prop
+  workChargedByQuarterHour : Prop
+  reservationCancellationChargeApplied : Prop
+  settledWithdrawnOrPostponedOnSetDownOrWithinTwoDays : Prop
+  settledWithdrawnOrPostponedThreeToSevenDaysBefore : Prop
+  settledWithdrawnOrPostponedMoreThanSevenDaysBefore : Prop
+  fullFirstDayReservationFee : Prop
+  twoThirdsDayReservationFee : Prop
+  noReservationFee : Prop
+
+def Rule69MultiplePractitionerFeesCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
+  a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill →
+    (a.courtAuthorisesMultiplePractitioners ∧
+      a.additionalPractitionerFeesOnCourtDirectedScale)
+
+def Rule69ScaleFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
+  (a.scaleASelected → a.scaleQuarterHourFeeCents = 37500) ∧
+    (a.scaleBSelected → a.scaleQuarterHourFeeCents = 75000) ∧
+    (a.scaleCSelected → a.scaleQuarterHourFeeCents = 112500)
+
+def Rule69AppearanceFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
+  (a.unopposedApplicationAppearance → a.minimumOneHourCharged) ∧
+    (a.opposedApplicationFirstDayFee →
+      a.trialAppearanceDayFeeIncludesPreparationConsultation) ∧
+    (a.subsequentOpposedDaysChargedByQuarterHour → a.workChargedByQuarterHour)
+
+def Rule69ReservationFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
+  a.reservationCancellationChargeApplied →
+    ((a.settledWithdrawnOrPostponedOnSetDownOrWithinTwoDays →
+      a.fullFirstDayReservationFee) ∧
+      (a.settledWithdrawnOrPostponedThreeToSevenDaysBefore →
+        a.twoThirdsDayReservationFee) ∧
+      (a.settledWithdrawnOrPostponedMoreThanSevenDaysBefore →
+        a.noReservationFee))
+
+theorem rule69_multiple_appearing_practitioners_require_court_authorisation
+    (a : Rule69AdvocateTariffApplication)
+    (h : Rule69MultiplePractitionerFeesCompliant a)
+    (hmultiple : a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill) :
+    a.courtAuthorisesMultiplePractitioners :=
+  (h hmultiple).1
+
+theorem rule69_reservation_fee_is_not_allowed_more_than_seven_days_before
+    (a : Rule69AdvocateTariffApplication)
+    (h : Rule69ReservationFeeCompliant a)
+    (hcharged : a.reservationCancellationChargeApplied)
+    (hmore : a.settledWithdrawnOrPostponedMoreThanSevenDaysBefore) :
+    a.noReservationFee :=
+  (h hcharged).2.2 hmore
+
+
 end SouthAfricanUniformRules
