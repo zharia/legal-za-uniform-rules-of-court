@@ -794,24 +794,40 @@ def rule68FixedTariffCatalogue : List Rule68FixedTariffEntry :=
 theorem rule68_fixed_tariff_catalogue_has_fifty_one_entries :
     rule68FixedTariffCatalogue.length = 51 := by decide
 
-inductive Rule68TariffSourceGapKind
-  | omittedByEllipsis
-  | malformedAmount
-  deriving DecidableEq, Repr
-
-structure Rule68TariffSourceGap where
+/-- These numbered tariff positions are blank in both the 7 August 2020
+    substituted tariff (GN R.858/2020, GG 43592, pp. 23–25) and the 24 October
+    2025 substituted tariff (GN R.6753/2025, GG 53572, pp. 135–138). They are
+    not unresolved text transcriptions: the controlling published text contains
+    no operative fee wording at either position. -/
+structure Rule68TariffBlankEntry where
   code : String
-  kind : Rule68TariffSourceGapKind
+  blankIn2020Gazette : Bool
+  blankIn2025Gazette : Bool
   deriving DecidableEq, Repr
 
-def rule68TariffSourceGaps : List Rule68TariffSourceGap :=
-  [ { code := "5(d)(xi)", kind := .omittedByEllipsis }
-  , { code := "10", kind := .omittedByEllipsis }
+def rule68TariffBlankEntries : List Rule68TariffBlankEntry :=
+  [ { code := "5(d)(xi)", blankIn2020Gazette := true, blankIn2025Gazette := true }
+  , { code := "10", blankIn2020Gazette := true, blankIn2025Gazette := true }
   ]
 
-theorem rule68_tariff_source_gaps_are_explicit :
-    (rule68TariffSourceGaps.map (fun gap => gap.code)) =
+theorem rule68_tariff_blank_entries_are_source_confirmed :
+    (rule68TariffBlankEntries.map (fun entry => entry.code)) =
       ["5(d)(xi)", "10"] := rfl
+
+theorem rule68_tariff_item_5d_xi_is_blank_in_both_substituted_tariffs :
+    (rule68TariffBlankEntries.find? (fun entry => entry.code == "5(d)(xi)")).map
+      (fun entry => entry.blankIn2020Gazette && entry.blankIn2025Gazette) =
+        some true := by decide
+
+theorem rule68_tariff_item_10_is_blank_in_both_substituted_tariffs :
+    (rule68TariffBlankEntries.find? (fun entry => entry.code == "10")).map
+      (fun entry => entry.blankIn2020Gazette && entry.blankIn2025Gazette) =
+        some true := by decide
+
+def rule68TariffSourceGaps : List Rule68TariffBlankEntry := []
+
+theorem rule68_tariff_source_gaps_are_empty :
+    rule68TariffSourceGaps = [] := rfl
 
 
 structure Rule68CriminalCourtAttendance where
