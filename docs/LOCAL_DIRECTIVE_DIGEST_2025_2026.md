@@ -1,0 +1,101 @@
+# Local Division directive digest — 2025–2026 instruments
+
+**Research cut-off:** 19 December 2026. This is a source-backed extraction of selected operative local procedure and deadline triggers. It is not a substitute for complete practice manuals or a certification that every subsidiary direction and local calendar has been captured.
+
+## Eastern Cape — Directive 1 of 2025: Court Online
+
+**Official Judiciary PDF:** [Directive 1 of 2025 (41 pages)](https://www.judiciary.org.za/images/Directives/Directives_2026/Eastern%20Cape%20Division%20Directive%201%20of%202025%20%E2%80%93%20Court%20Online.pdf). **Official index:** [Eastern Cape directives](https://www.judiciary.org.za/index.php/courts/high-courts/eastern-cape-division-of-the-high-court/directives), index entry 28 July 2026.
+
+Go-live dates: Mthatha 4 June 2025; Bhisho and East London 25 June 2025; Gqeberha 9 July 2025; Makhanda 23 July 2025. Phase 2 commenced 6 October 2025.
+
+| Subject | Operative requirement | Source |
+|---|---|---|
+| Phase 1 | From each seat's go-live date through 5 October 2025, new non-motion cases use Court Online; opposed, unopposed and urgent motions remained manual. | pp. 2–3 |
+| Phase 2 | From 6 October 2025, all new cases, including motions and lower-court reviews, use Court Online. Pre-implementation matters remain manual unless directed otherwise by the Judge President. | p. 3 |
+| Issuing | Register before initiating; initially upload only summons or notice of motion. The submission reference is not the case number; use the Registrar-issued number. | pp. 3–6 |
+| Restricted access | Minor-child and Anton Piller matters are marked restricted access. | p. 5 |
+| Divorce summons | Statistics South Africa form required; omission results in rejection of issuing. | p. 6 |
+| Bundles | PDF documents; generate a separate bundle for each hearing event; choose the correct document type and add documents to the bundle explicitly. | pp. 7–8, 16–18 |
+| Removal/withdrawal | Upload notice at least five clear court days before hearing and notify the Judge's secretary by email. | p. 8 |
+| Filing hours | Monday–Friday 09:00–13:00 and 14:00–15:00. Uploads outside those hours are deemed filed on the next court day. | pp. 8–9 |
+| Urgent matters | Mark case urgent; the duty judge's certificate authorises urgent enrolment; give respondents the Court Online information/documents needed to oppose. | pp. 8–10 |
+| Unopposed motions | Date-allocation forms are required for date allocation and enrolment; incomplete applications are returned. | pp. 10–12 |
+| Rule 31(5) | Upload supporting papers before the application. No Rule 31(5) applications during dies non, 16 December–15 January. | pp. 12–13 |
+| Appeals/warrants/taxation | Leave-to-appeal papers are uploaded online and copied to the Judge's Registrar; warrants require the order or taxed bill; taxation uses the electronic taxation workflow. | pp. 14–16 |
+
+**Rule crosswalk:** Rules 3, 6, 31(5), 41, 45, 46, 48–49, 62 and 70. These are local workflow requirements, not amendments to national Rules.
+
+## Mpumalanga — Amended Practice Directives (28 March 2025) and Court Online Directive (18 July 2025)
+
+**Official sources:** [Amended Practice Directives (55 pages)](https://www.judiciary.org.za/images/Directives/Directives_2025/AMENDED_PRACTICE_DIRECTIVES_2025.pdf), effective 14 April 2025 and replacing previous directives; [Court Online Directive (20 pages)](https://www.judiciary.org.za/images/Directives/Directives_2025/Court%20online%20directive%2018-07-2025.pdf), effective 21 July 2025. [Official index](https://www.judiciary.org.za/index.php/courts/high-courts/mpumalanga-division-of-the-high-court/directives).
+
+| Subject | Operative requirement | Source |
+|---|---|---|
+| Indexing | Every matter on a roll, including urgent matters, must be indexed/paginated; bundles may not exceed 250 pages. | PD 1.1, p. 2 |
+| Daily roll | Registrar publishes daily roll by 16:00 on the preceding day. | PD 1.2, pp. 2–3 |
+| Practice note | Required in all matters before roll closure. | PD 1.4, pp. 4–5 |
+| Stale service | Unopposed application brought six months or more after service, with no notice to defend/oppose, requires notice of set down stating relief sought. | PD 1.6, p. 5 |
+| Case management | Plaintiff indexes/paginates at least two court days before JCM; Judge may certify readiness, set further directions, strike non-compliant matter from roll, and make costs orders. | PD 3, pp. 6–9 |
+| Civil trial roll | Mondays in term weeks 2, 3, 5, 6, 8 and 9. Roll closes noon Wednesday two weekends before hearing; if public holiday, preceding court day. Allocation is Friday after closure at 09:00. | PD 4, pp. 9–11 |
+| Opposed motion | Tuesdays and Thursdays in term weeks 1, 4 and 7 at 10:00; roll closes noon Wednesday two weekends before hearing. | PD 5, pp. 11–14 |
+| Unopposed motion | Mondays and Fridays in term weeks 1, 4 and 7 at 10:00; roll closes noon on the immediately preceding Monday/Friday. | PD 6, pp. 14–15 |
+| Rule nisi | No more than two extensions without good and compelling reasons. | PD 9, p. 18 |
+| Urgent motion | Tuesdays at 10:00; roll closes noon on preceding Thursday; other days/times only exceptionally. | PD 10, pp. 18–19 |
+| Default judgment | Registrar to attend to Rule 31(5) requests within 14 days; queries within five days; party checks status after 14 days. | PD 21, p. 27 |
+| Taxation | Bill enrolled within 21 days of filing; Rule 70(3B) notice and prescribed Form E. | PD 22, p. 27 |
+
+Court Online rules: all new cases initiated online; no more than 15 summonses/applications per firm per day, excluding Rule 6(12) urgent applications; upload only initiating summons/notice of motion at first; divorce summons requires Stats SA form; removal notice at least five clear court days before hearing; out-of-hours filing deemed next court day; Rule 31(5) supporting documents uploaded before application; separate urgent, Rule 6(5)(b), admissions, close-of-pleadings and downtime procedures (24-hour and five-court-day outages). Sources: Court Online Directive PD 3.1, 6, 10–27, pp. 3–20.
+
+**Rule crosswalk:** Rules 3, 6(5)(b), 6(12), 17, 29, 31(2), 31(5), 35–37, 37A, 41, 45–49, 48–53, 62 and 70.
+
+## KwaZulu-Natal — Directive 1 of 2026: Court Online and CaseLines
+
+**Official source:** [KZN Directive 1 of 2026 (60 pages)](https://www.judiciary.org.za/images/Directives/Directives_2026/KZN%20Court%20Online%20Directives%20%28Final%20June%202026%29.pdf). **Official index:** [KZN directives](https://www.judiciary.org.za/index.php/courts/high-courts/kwazulu-natal-division-of-the-high-court/directives). Applicable from 1 June 2026, equally to Pietermaritzburg and Durban. Must be read with the KZN Practice Manual dated 15 January 2024 until a consolidated directive is published; existing Rules and directives remain applicable.
+
+| Subject | Operative requirement | Source |
+|---|---|---|
+| Filing hours | Monday–Friday 09:00–13:00 and 14:00–15:00; appearance to defend until 16:00. Outside-hours filings deemed next court day. | PD 2.1–2.4, pp. 5–6 |
+| Initiation | All new cases from 1 April 2025 uploaded to Court Online. | PD 3, p. 6 |
+| Urgent motion | Mark urgent; upload certificate of urgency with notice of motion; file hearing-specific practice note no less than one day before roll closure; bundle certificate and practice note first. | PD 5.4.1.8 and 5.4.3, pp. 9–12 |
+| Opposed motion | Date-application and provisional date; compliance with KZN Manual Directive 9 required before Registrar allocates final date. | PD 5.4.2, pp. 10–11 |
+| Rule 37/37A | Upload bilateral readiness certificate, signed Rule 37 minute, Rule 37A(9)(a) statement, trial-readiness questionnaire, pleadings, notices, discovery affidavits, expert notices and joint minutes where applicable. No trial date unless Judge certifies trial readiness. | PD 6, pp. 14–16 |
+| Existing paper files | From 20 July 2026 Registrar creates CaseLines files for old matters; parties approach Registrar three weeks before hearings from that date onward. Only Registrar creates the CaseLines file; parties upload documents after invitation. | PD 28, pp. 32–33 |
+| Other workflows | Default judgment, confession, civil/criminal appeals, leave to appeal, warrants, taxation, taxation reviews, automatic/special/small-claims reviews, petitions and in-chamber applications have dedicated workflows. | PD 10–27, pp. 18–31 |
+
+**Rule crosswalk:** Rules 3, 6, 29, 31(5), 37, 37A, 45–49, 48–53, 62 and 70.
+
+## Northern Cape — Court Online Practice Directives 1 of 2025
+
+**Official source:** [Northern Cape Directive 1 of 2025 (25 pages)](https://www.judiciary.org.za/images/Directives/Directives_2025/DIRECTIVE%201%20OF%202025%20%28COURT%20ONLINE%29.pdf). **Official index:** [Northern Cape directives](https://www.judiciary.org.za/index.php/courts/high-courts/northern-cape-division-of-the-high-court/directives). Effective 6 August 2025.
+
+The directive implements Court Online but retains a hybrid manual/digital system while adjudication is phased. All new cases are initiated through Court Online. First-phase adjudication prioritises motion proceedings: opposed/unopposed motions, summary judgments, Rule 43 applications, urgent applications and uncontested divorces. Existing matters not older than three years receive a six-month grace period to upload files. Existing laws, Rules and practices remain applicable.
+
+The PDF contents identify procedures for registration, urgent applications, ordinary enrolment, existing CaseLines matters, trial procedure, return dates, set-downs, orders/judgments, taxation, leave to appeal and Court Online downtime. The Judiciary-hosted PDF is image-only in available text extraction; this summary is limited to the official index and searchable page 2. Full image transcription of all 25 pages and annexures remains required before modelling every deadline or declaring the directive fully ingested.
+
+## Remaining Division-level source boundary
+
+| Division | Latest source found | Status |
+|---|---|---|
+| Gauteng | Consolidated Practice Directive 1/2024, amended 12 June 2024, plus numerous 2025–2026 subsidiary directions and roll notices. | Consolidated instrument identified; subsidiary directions, including mediation, commercial court, seat and term-specific directions, need full impact mapping. |
+| Free State | Judge President's Practice Directive 1/2021 on official index. | Currentness and later unindexed/circular directions must be verified; complete current manual not established. |
+| Limpopo | Practice Directive No. 6 of 2022 and other subject-specific directions. | Complete current consolidated manual and seat-specific Thohoyandou directions not established. |
+| Western Cape | Judiciary index lists 21 August 2026 replacement/addition directions, effective 5 October 2026. | Official PDF not retrieved from Judiciary index in this pass. A secondary reproduction exists but is not treated as authoritative. Do not implement from the secondary copy. |
+| North West | Amendment 1 of 2026 and 1 October 2024 base directive. | See LOCAL_DIRECTIVE_NORTH_WEST_2026.md; certified archive/source discrepancy and remaining annexures still require closure. |
+
+## Modelling and precedence controls
+
+1. Local directives supplement, but do not amend, national Uniform Rules.
+2. Court day, clear court day, calendar day, court office hours, roll closure, term weeks and recess are distinct concepts.
+3. Court Online upload timestamp is not necessarily official filing date; each directive's deemed-filing rule must be represented independently.
+4. A division may run hybrid manual/electronic processes by case vintage, seat, case type and phase.
+5. Roll schedules and term-week allocation must not be inferred from national public holidays or another Division's calendar.
+6. Models are limited to objective conditions transcribed above; discretion, exceptions, transitions and supersession remain explicit.
+
+## Outstanding closure criteria
+
+- Complete Northern Cape PDF image transcription and verify all 25 pages and annexures.
+- Retrieve and archive the Western Cape 21 August 2026 official PDF; compare any secondary reproduction against it.
+- Obtain complete current Free State and Limpopo practice manuals/directive sets and all subsidiary seat-specific notices.
+- Complete Gauteng subsidiary directive impact mapping, including 2025–2026 mediation and commercial-court directions.
+- Complete all nine Division local sitting/term/recess calendars and rule-specific deadline calculations.
+- Add further source-backed models and negative tests for each instrument's scope, phase, seat, filing channel, commencement and supersession.
