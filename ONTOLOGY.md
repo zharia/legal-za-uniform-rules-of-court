@@ -565,6 +565,21 @@ Rule 37B is an administrative inactivity mechanism, not a merits determination o
 
 The model distinguishes a pending extension application and a granted extension from the archive state. Once the 24-month trigger and 30-day notice conditions are met, archiving is represented as the required consequence if neither extension protection applies. The model remains partial pending full live-state integration, extension-condition coverage, cost discretion and adversarial transition tests.
 
+### Trial procedure — Rule 39
+
+Rule 39 formalises the conduct of the trial from non-appearance through evidence, addresses, record-keeping, transfer and costs.
+
+- **Non-appearance:** where the plaintiff appears and defendant does not, the plaintiff proves the claim to the extent of its burden; a debt/liquidated demand ordinarily requires no evidence unless ordered. A defendant barred from pleading and duly proved in default may not appear unless the court permits it in the interests of justice. Where the plaintiff is absent and defendant appears, the defendant is entitled to absolution with costs, but may lead evidence for final judgment.
+- **Claim-role equivalence:** the plaintiff/defendant rules apply correspondingly to claimants and respondents in reconvention, third-party claims and other claims.
+- **Opening, absolution and closing addresses:** the party bearing the onus may briefly outline its case; the defendant may apply for absolution after the plaintiff closes, with the prescribed address/reply sequence. If absolution is not granted and defendant's case remains open, the defendant may outline and lead evidence. Closing addresses follow the prescribed plaintiff/defendant/reply order, with only one plaintiff advocate for reply on matters arising.
+- **Witness examination:** for a represented party, each witness is examined, cross-examined or re-examined by only one advocate for that party.
+- **Onus and third parties:** either party may seek an opening-of-trial ruling on the burden of adducing evidence, alterable later to prevent injustice. Third parties and non-plaintiff counterclaim defendants have opening and evidence-order rights; court may set a convenient order where onus falls on a claimant against a third party/counterclaim defendant.
+- **Split onus:** plaintiff leads first on issues where plaintiff bears onus; defendant then leads on defendant-onus issues; rebuttal and later cross/re-examination rights are preserved with the bar on repeating plaintiff evidence already led before closing.
+- **Record:** judgments/rulings, evidence, objections, general proceedings/inspections and specially ordered matters are recorded. Shorthand/mechanical records are certified and filed; transcripts are prepared when ordered or required on appeal, certified by the transcriber, filed with the original record and deemed correct unless the court orders otherwise. A party may apply through the registrar for transcription and obtain a copy on payment.
+- **Other powers:** court may vary trial procedure where convenient, judge may confer with advocates on address form/duration after evidence, parties may transfer a matter to the magistrates' court by written consent/application before trial if within jurisdiction, and a successful party may be penalised in costs for unnecessary witnesses, excessive examination or over-elaborate argument.
+
+The Rule 39 model remains partial pending full third-party evidence-order cases, every transcript remedy, statutory and local transfer conditions, and adversarial tests.
+
 ### Referral to referee — Rule 38A
 
 Rule 38A creates a consensual route for referral of a factual matter in civil proceedings to an independent referee for investigation and report to the court.
