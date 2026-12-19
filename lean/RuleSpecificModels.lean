@@ -3648,6 +3648,55 @@ theorem rule49_court_may_require_whole_record_in_special_case
     (hCourtOrders : s.courtOrdersWholeRecordMadeAvailable) :
     s.wholeRecordMadeAvailable := h.2 hCourtOrders
 
+/-! Rule 49(9), GN R.6975/2025: consensual omission of immaterial appeal-record
+    material, with a signed agreement and continuing court power to require
+    the whole record. -/
+structure Rule49RecordOmissionAgreement2026 where
+  exhibitsOrAnnexuresOmitted : Prop
+  omittedExhibitsOrAnnexuresHaveNoBearingOnAppealPoint : Prop
+  immaterialPortionsOfLengthyDocumentsOmitted : Prop
+  omissionAgreementSetsOutAllOmissions : Prop
+  omissionAgreementSignedByParties : Prop
+  omissionAgreementIncludedInAppealRecord : Prop
+  courtOrdersWholeRecordMadeAvailable : Prop
+  wholeRecordMadeAvailable : Prop
+
+def ValidRule49RecordOmissionAgreement2026
+    (a : Rule49RecordOmissionAgreement2026) : Prop :=
+  (a.exhibitsOrAnnexuresOmitted →
+    a.omittedExhibitsOrAnnexuresHaveNoBearingOnAppealPoint) ∧
+  ((a.exhibitsOrAnnexuresOmitted ∨
+      a.immaterialPortionsOfLengthyDocumentsOmitted) →
+    (a.omissionAgreementSetsOutAllOmissions ∧
+      a.omissionAgreementSignedByParties ∧
+      a.omissionAgreementIncludedInAppealRecord)) ∧
+  (a.courtOrdersWholeRecordMadeAvailable →
+    a.wholeRecordMadeAvailable)
+
+theorem rule49_omissions_require_no_bearing_or_immateriality_and_signed_recorded_agreement
+    (a : Rule49RecordOmissionAgreement2026)
+    (h : ValidRule49RecordOmissionAgreement2026 a)
+    (hOmitted : a.exhibitsOrAnnexuresOmitted ∨
+      a.immaterialPortionsOfLengthyDocumentsOmitted) :
+    a.omissionAgreementSetsOutAllOmissions ∧
+      a.omissionAgreementSignedByParties ∧
+      a.omissionAgreementIncludedInAppealRecord :=
+  h.2.1 hOmitted
+
+theorem rule49_omitted_exhibits_must_have_no_bearing_on_appeal_point
+    (a : Rule49RecordOmissionAgreement2026)
+    (h : ValidRule49RecordOmissionAgreement2026 a)
+    (hOmitted : a.exhibitsOrAnnexuresOmitted) :
+    a.omittedExhibitsOrAnnexuresHaveNoBearingOnAppealPoint :=
+  h.1 hOmitted
+
+theorem rule49_court_may_require_whole_record_after_omissions
+    (a : Rule49RecordOmissionAgreement2026)
+    (h : ValidRule49RecordOmissionAgreement2026 a)
+    (hCourtOrders : a.courtOrdersWholeRecordMadeAvailable) :
+    a.wholeRecordMadeAvailable := h.2.2 hCourtOrders
+
+
 
 
 
