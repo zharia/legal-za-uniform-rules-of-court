@@ -704,3 +704,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Expanded the receipt model to distinguish documents received from other registered users, registrar transmission and court transmission. Registered-user/registrar receipts are limited to matters in which the recipient is a party or on record; court transmission is separately constrained to a registered recipient.
 - [x] Added the Rule 1B(3)(b) deemed-service predicate for service through the registered user's e-Justice email address, with the relevant extraction theorems.
 - [x] Updated primary-source baseline and declaration provenance; the inventory now contains 1,663 declarations.
+
+
+## GN R.6975 discretion corrections — Rules 6(12)(c) and 37A(9)(b)
+
+- [x] Corrected the Rule 6(12)(c) model so reconsideration is conditional on the affected person invoking the statutory option. Added a negative theorem proving an urgent ex parte order alone does not force notice or set-down.
+- [x] Added an explicit Rule 37A field for the case-management judge's discretionary power to dispense with appearance by one or all parties, separate from the conference-method decision.
+- [x] Updated the source baseline and provenance inventory; total 1,664 Lean declarations.
