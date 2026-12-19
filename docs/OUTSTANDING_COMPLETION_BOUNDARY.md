@@ -357,3 +357,10 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Added Rule 13(2) statement and incorporated Rule 17/18 requirements.
 - [x] Added subrule (6) pleading/reconvention rights and Rule 24 boundary; subrule (7) role allocation; subrule (8) existing-party route; and subrule (9) discretionary separation and binding-condition rule.
 - [ ] Validate the 20 new declarations and negative examples in Lean CI and refreshed provenance/site checks. Declaration inventory: 2,654.
+
+
+### Rule 13 integrated proceeding — 19 December 2026
+
+- [x] Unified the core third-party procedure and supplemental pleading/role/separation models in `Rule13IntegratedProceeding`.
+- [x] Added coherence conditions and cross-component theorems/examples.
+- [ ] Validate the integrated build and provenance/site checks. Declaration inventory: 1573; Rule 13 remains partial pending exhaustive exceptions/remedies and adversarial boundary coverage.
