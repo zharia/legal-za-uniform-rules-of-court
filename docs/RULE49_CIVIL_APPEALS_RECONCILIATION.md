@@ -185,3 +185,13 @@ These witnesses exercise the conditional branches already represented by the exi
 - The Pages source/provenance and Chromium browser acceptance suite passed in [run #1049](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50537365797).
 - The corrected court-day appeal guidance was deployed successfully in [Pages deployment #36](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50536511517).
 - The declaration inventory remains 3,017; added witnesses are Lean `example` commands and do not expand the provenance declaration set.
+
+
+### Rule 49(9)–(10) — omission and special-case boundaries
+
+The detailed omission model requires omitted exhibits/annexures to have no bearing on the appeal point; omissions of either those materials or immaterial portions of lengthy documents require an agreement that identifies every omission, is signed by the parties and is included in the appeal record. The appeal court's power to require the whole record remains independent of the parties' agreement.
+
+The special-case model has been corrected to avoid an over-strong implication. The former predicate treated an exclusively legal point plus party agreement as compelling submission as a special case. Rule 49(10) says the parties may agree to that procedure. The revised model therefore treats special-case submission as the event that activates the prerequisites: the appeal must turn exclusively on a point of law, the parties must agree, and only record portions necessary for proper decision are delivered. A separate court-order implication preserves the court's power to require the whole record.
+
+New Lean example witnesses cover a valid omission agreement, an omission without the required signed agreement, a valid special-case submission, and invalid special-case submissions lacking either the exclusively-legal character or party agreement. These examples do not add declarations to the provenance inventory. Lean validation is pending; do not treat these new witnesses as compiled until the corresponding workflow succeeds.
+
