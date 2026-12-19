@@ -59,9 +59,9 @@ conversion and are linked to their Gazette source in the amendment register.
 | 37A | Judicial case management | 3021 | Partial model |
 | 37B | Administrative archiving | 3220 | Partial model |
 | 38 | Procuring evidence for trial | 3257 | Partial Rule38 evidence procurement model |
-| 38A | Referral of particular matters for investigation by referee | 3384 | Partial model |
-| 39 | Trial | 3430 | Partial model |
-| 40 | Legal assistance to indigent persons | 3569 | Partial Rule40 indigent litigant legal assistance model |
+| 38A | Referral of particular matters for investigation by referee | 3384 | Extended partial referee referral and remuneration model |
+| 39 | Trial | 3430 | Extended partial trial sequence, record and transcript model |
+| 40 | Legal assistance to indigent persons | 3569 | Extended partial opponent remedy and costs distribution model |
 | 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Partial Rule41 withdrawal and settlement model |
 | 41A | Mediation as a dispute resolution mechanism | 3695 | Partial model |
 | 42 | Variation and rescission of orders | 3835 | Partial Rule42 variation/rescission model |
