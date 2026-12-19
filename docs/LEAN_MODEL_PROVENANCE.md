@@ -780,7 +780,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 13 — third-party procedure
 
-**Declarations:** 11  
+**Declarations:** 31  
 **Rule/source references:** [Rule 13, Uniform Rules of Court, source transcription lines 1233–1305](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1233-L1305).
 
 - structure Rule13ThirdPartyProcedure (L6979)
@@ -792,10 +792,30 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule13_third_party_notice_requires_ground_and_form7_service (L7029)
 - theorem rule13_after_close_requires_court_leave (L7036)
 - theorem rule13_defended_third_party_notice_requires_issuer_notification (L7045)
+- structure Rule13StatementRequirements (L10543)
+- def Rule13StatementRequirementsCompliant (L10549)
+- theorem rule13_notice_statement_requires_claim_issue_relief_and_pleading_standards (L10556)
+- structure Rule13ThirdPartyPleadingRights (L10564)
+- def Rule13ThirdPartyPleadingRightsValid (L10571)
+- theorem rule13_third_party_may_contest_issuer_liability_on_any_ground (L10579)
+- theorem rule13_reconvention_against_other_person_requires_rule24 (L10585)
+- structure Rule13FurtherPleadingRoleAllocation (L10591)
+- def Rule13FurtherPleadingRolesValid (L10599)
+- theorem rule13_issuer_is_plaintiff_on_third_party_claim (L10608)
+- theorem rule13_original_plaintiff_pleads_when_third_party_plea_relates_to_original_claim (L10615)
+- structure Rule13ExistingPartyThirdPartyNotice (L10622)
+- def Rule13ExistingPartyNoticeValid (L10630)
+- theorem rule13_existing_party_route_waives_second_notice_to_defend (L10637)
+- structure Rule13SeparationApplication (L10645)
+- def Rule13SeparationApplicationValid (L10654)
+- def Rule13SeparationNormativeForce (L10664)
+- theorem rule13_separation_power_is_discretionary (L10666)
+- theorem rule13_separation_order_requires_application_by_joined_party (L10669)
+- theorem rule13_separate_hearing_order_requires_binding_condition (L10677)
 - structure ThirdPartyNotice (L1648)
 - def ValidThirdPartyNotice (L1659)
 
-**Proof boundary:** captures grounds, Form 7, sheriff service, copies, registrar/party notice, leave after close, defended notices and party status. Full pleading rights, cross-claims, role allocation and separation of issues remain incomplete.
+**Proof boundary:** captures the substantive gateway, Form 7/sheriff service, copies and filing/service deadline, post-close leave, defended-third-party notice and party status. The added models cover Rule 17/18 statement requirements, third-party plea/exception and liability-contest rights, Rule 24 reconvention restriction, Rule 13(7) role allocation, the existing-party no-second-notice route, and the joined party's separation application with the binding-condition constraint. Separation remains discretionary. Rule 13 is still partial: the models are not yet joined into one stateful third-party proceeding and need adversarial timing, pleading-role and separation tests.
 
 ### lean/RuleSpecificModels.lean — Rule 14 — partnerships, firms and associations
 
