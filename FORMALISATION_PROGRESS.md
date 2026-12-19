@@ -1,8 +1,8 @@
 # Formalisation progress
 
 **Audit date:** 19 December 2026  
-**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted formalisation through Rule 44; the exact Lean provenance inventory now contains 2,983 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,983 declarations across seven modules after the Rule 44 continuation-permission refinement. Rule 44's full seven-module Lean build and unfinished-proof/axiom guard passed in [#50519223687](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50519223687). The Pages source/provenance checks and Chromium browser acceptance suite passed in [#50519246607](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50519246607).  
+**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted formalisation through Rule 45; the exact Lean provenance inventory now contains 3,005 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
+**Lean inventory:** 3,005 declarations across seven modules after the Rule 45/GN R.5560 refinement. Rule 45 validation is pending; the latest fully verified checkpoint remains Rule 44: Lean [#50519223687](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50519223687), Pages/browser [#50519246607](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50519246607). Do not treat those runs as validation of the current Rule 45 head.  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1075,7 +1075,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added partial semantic models for execution writs and taxed/fixed costs, movable attachment, third-party claims and notice, sheriff returns/inventories, movable/perishable sales, incorporeal attachment, garnishee attachment/default/dispute safeguards, and court suspension of orders.
 - [x] Added two garnishee route theorems and a Rule 45A section 18 appeal-constraint theorem.
 - [x] Added 17 declarations; inventory now 2,186 declarations, including 1,164 in `RuleSpecificModels.lean`.
-- [ ] Remaining: Rule 45 sale, distribution, security, lien, garnishee and sheriff restrictions; reconcile legacy deadlines with GN R.5560/2024; full Rule 46/46A integration; primary Gazette amendment chain proof.
+- [x] Reconciled GN R.5560/2024 against the Department of Justice Gazette PDF and visually checked English Gazette pp.19–22. The amendment is effective 27 December 2024; the official Rules Board notice index was checked through 19 December 2026 for later Rule 45 amendments.
+- [x] Corrected Rule 45(2) costs/distribution alternatives, Rule 45(3) personal-demand notice trigger and creditor-directed asset location; added indemnified third-party claim retention.
+- [x] Split ordinary auction and perishable sale routes; preserved the 15-day notice applying to either route; kept the separate 10-day notice under Rule 45(11)(a)(ii) independent of competing writs being lodged.
+- [x] Added the Rule 45(8)(b) pledged/leased/conditional-sale interest route and Rule 45(9) lien notices with warrant; separated inspection powers from attachment completion.
+- [x] Expanded garnishee models for notice/payment, receipt discharge, sheriff's mandatory notification, non-dispute/non-appearance execution power, admitted-part/no-admission remedies, costs discretion and discretionary uneconomic-debt disposal.
+- [x] Added a detailed clause-by-clause source reconciliation at `docs/GN_R5560_2024_RULE45_RECONCILIATION.md`; updated ontology, semantic register, matrix, source coverage, impact map and provenance.
+- [ ] Remaining: verify unchanged subrules and pre-2024 amendment chain; resolve operational tension between immediate perishable sale and Rule 45(7)(c)'s 15-day other-sheriff notice; full Rule 46/58/case-law interaction; complete negative tests and independent practitioner review.
 
 ### Rules 49–67A — appellate, criminal, curatorship and evidentiary procedure — 19 December 2026
 
@@ -1699,3 +1705,17 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [ ] Complete Rule 44 service exception and full divorce-action cross-rule procedure review; add broader negative/boundary cases and independent practitioner review.
 
 **Model boundary:** lean/RuleSpecificModels.lean contains the integrated service/continuation model. The older MatrimonialProcessService in lean/TrialAndRemedialModels.lean is retained as a service-only legacy subset and is separately provenance-indexed. Neither model purports to encode all divorce procedure, substantive matrimonial law or every service exception.
+
+### Rule 45 — GN R.5560/2024 reconciliation and semantic correction — 19 December 2026
+
+**Source basis:** GN R.5560, GG 51627, published 22 November 2024; commencement 27 December 2024. Department of Justice official PDF: https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf. English Gazette pages 19–22 visually checked against the OCR/text layer. The official Rules Board notices index was checked through 19 December 2026; the later High Court notices found do not list Rule 45. This is a bounded index search, not an absolute proof that no other instrument exists.
+
+- [x] Corrected the writ costs gate: costs may be omitted, taxed, agreed in writing in a fixed sum, or included as specified untaxed costs under the proviso; distribution of the latter is separately conditional on taxation or lodging the original allocated bill before sale.
+- [x] Corrected Rule 45(3)(ii): notice depends on whether satisfaction was demanded personally, not whether the debtor was personally served. Added default/alternative sheriff location and the creditor's different-location instruction.
+- [x] Added third-party claim/indemnity retention; Rule 45(5) premises retention under a valid Form 19 undertaking; Rule 45(6) custody/storage consequences.
+- [x] Kept the 15-day Rule 45(7)(c) notice and 10-day Rule 45(11)(a)(ii) notice distinct. The 10-day notice and certificate duties are no longer wrongly conditioned on other writs being lodged.
+- [x] Added the debtor-interest attachment route under Rule 45(8)(b), a distinct lien procedure under (9), and inspection powers as separate from attachment completion.
+- [x] Corrected garnishee routes so sheriff notification is mandatory after refusal/neglect, court execution is a discretionary power where the debt is not disputed or the garnishee does not appear, and admitted-part/no-admission dispute remedies are separately represented.
+- [x] Added a perishable-route boundary theorem showing that the ordinary public-auction and CPA conditions are not imposed by the model on the distinct Rule 45(7)(b) route. The 15-day (7)(c) notice still remains in the predicate for both routes; the operational interaction with an immediate sale is expressly left for legal review.
+- [ ] Lean and Pages/provenance/browser CI against the final Rule 45 commits remains pending. No validation claim is made until the final workflow logs have been inspected.
+- [ ] Rule 45 remains Partial: unchanged text, earlier amendment chain, Rule 46/58 integration, case-law boundaries, complete exception coverage and independent practitioner review remain open.
