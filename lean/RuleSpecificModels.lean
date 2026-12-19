@@ -4480,7 +4480,7 @@ def ValidRule53ReviewRecordAccess2026
         (r.copyOfRecordMadeAvailable ∧
           (r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess ∨
             r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess ∨
-            r.hardCopyRequested)))
+            r.hardCopyRequested))))
 
 
 theorem rule53_review_notice_must_be_served_on_decisionmaker_and_affected_parties
