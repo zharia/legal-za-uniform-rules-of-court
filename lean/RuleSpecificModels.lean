@@ -4126,9 +4126,9 @@ def ValidEJusticeAdjudication2026
 
 
 
-/-! ## 2026 amendments — Rule 49(13), Rule 54 and Form 16B
-GN R.7532 and GN R.7531, GG 54757, both effective 3 July 2026.
--/
+/-! ## Rule 54 — criminal proceedings
+    Complete replacement by GN R.7531/2026, GG 54757, 29 May 2026,
+    effective 3 July 2026. Primary Gazette pp. 238–241. -/
 
 structure Rule49AppealSecurityApplication2026 where
   partyDesiresSecurityForCosts : Prop
@@ -4228,7 +4228,6 @@ structure Rule54CriminalSubpoena2026 where
   serviceMethod : Rule54SubpoenaServiceMethod2026
   substituteRecipientApparentlyAtLeast16 : Prop
   substituteRecipientApparentlyResidesOrWorksThere : Prop
-  witnessCouldNotBeFoundForSubstitutedService : Prop
   premisesKeptClosedToPreventService : Prop
   serviceBetweenSevenAndNineteenWherePossible : Prop
   witnessRequestsOriginal : Prop
@@ -4245,6 +4244,7 @@ structure Rule54CriminalSubpoena2026 where
   DPPNameAndContactIncluded : Prop
   nonComplianceConsequencesIncluded : Prop
   audiovisualLinkSentWhenAuthorised : Prop
+  audiovisualCoordinatorContactIncluded : Prop
   proofOfLinkAndAnyResponseSubmitted : Prop
 
 def Rule54ServiceMethodConditions2026
@@ -4252,12 +4252,10 @@ def Rule54ServiceMethodConditions2026
   match s.serviceMethod with
   | .personal => True
   | .deliveryToPersonAtLeast16AtResidenceOrWork =>
-      s.witnessCouldNotBeFoundForSubstitutedService ∧
-        s.substituteRecipientApparentlyAtLeast16 ∧
+      s.substituteRecipientApparentlyAtLeast16 ∧
         s.substituteRecipientApparentlyResidesOrWorksThere
   | .affixedToOuterOrPrincipalDoor =>
-      s.witnessCouldNotBeFoundForSubstitutedService ∧
-        s.premisesKeptClosedToPreventService
+      s.premisesKeptClosedToPreventService
 
 def ValidRule54CriminalSubpoena2026
     (s : Rule54CriminalSubpoena2026) : Prop :=
@@ -4285,7 +4283,8 @@ def ValidRule54CriminalSubpoena2026
   s.DPPNameAndContactIncluded ∧
   s.nonComplianceConsequencesIncluded ∧
   (s.audiovisualLinkSentWhenAuthorised →
-    s.proofOfLinkAndAnyResponseSubmitted)
+    (s.audiovisualCoordinatorContactIncluded ∧
+      s.proofOfLinkAndAnyResponseSubmitted))
 
 theorem rule54_substituted_service_requires_qualified_recipient
     (s : Rule54CriminalSubpoena2026)
@@ -4306,7 +4305,7 @@ theorem rule54_affixing_requires_closed_premises
   have hs : Rule54ServiceMethodConditions2026 s :=
     (h.2.2.2.2.2.2.2.2.1)
   simp [Rule54ServiceMethodConditions2026, hm] at hs
-  exact hs.2
+  exact hs
 
 structure Rule54ChangeOfTrialPlace2026 where
   applicationToChangePlaceOfTrial : Prop
