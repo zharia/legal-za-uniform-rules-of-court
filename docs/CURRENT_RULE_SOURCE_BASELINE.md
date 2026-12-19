@@ -93,6 +93,12 @@ Rule 49(16)–(18) are now modelled against GN R.2642/1987, GG 11045, pp. 28–2
 
 Rule 49(1)(c) is now separately modelled: where the court declares that reasons will be furnished on application, the application for reasons must be delivered within 10 days after the order. This is distinct from the 15-day period for an application for leave to appeal under Rule 49(1)(b), including the later-reasons and good-cause extension routes. Primary source: GN R.2642/1987, GG 11045, p. 28.
 
+## Rule 49 current-rule coverage assessment
+
+The Rule 49 implementation now has typed predicates for all currently operative subrules (1)–(10), (13), and (15)–(18). The repeal/deletion state is separately recorded for subrule (5), subrule (7)(c)–(d), subrule (11), subrule (12) and subrule (14); none is carried forward as a current obligation. The source chain for the relevant amendments is cross-checked against primary Gazette instruments GN R.2642/1987 (GG 11045), GN R.472/2013 (GG 36638), GN R.317/2015 (GG 38694), GN R.6975/2025 (GG 53897) and GN R.7532/2026 (GG 54757).
+
+This closes the Rule 49 implementation/source-overlay workstream at the current-rule level, subject to two limitations: (1) the original 1965 Rule 49 text has not been independently page-image proofed paragraph by paragraph; and (2) the implementation has not yet undergone independent practitioner validation. Those limitations are not hidden by the model-coverage claim.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
