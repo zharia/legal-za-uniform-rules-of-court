@@ -501,6 +501,22 @@ The repository's [Form 16B working transcription](forms/FORM_16B_CRIMINAL_SUBPOE
 
 GN R.7532 replaces the automatic Rule 49(13) appellant-security requirement with an application by a party desiring security, on good cause, to the court granting leave or the appeal court. If security is ordered, the registrar fixes its amount. The ontology must not encode security as an automatic condition precedent to every appeal.
 
+### Special-case adjudication and separation of issues — Rule 33
+
+Rule 33 supplies two related but distinct mechanisms: a party-agreed special case, and judicial separation of a question arising in pending proceedings.
+
+- **Special case:** after proceedings have been instituted, the parties may agree to a written statement of facts for adjudication. It identifies agreed facts, disputed questions of law and each party's contentions; uses consecutively numbered paragraphs; annexes documents necessary to decide the questions; and carries the prescribed signatures (advocate and attorney for represented parties, or the party personally when self-represented).
+- **Special-case set-down:** the matter is set down using the trial or opposed-application procedure, whichever is more convenient.
+- **Protected-party verification:** where a minor or person of unsound mind is a party, the court may require proof of the truth of the statements concerning that person. This is a judicial discretion, not an automatic evidential prerequisite in every case.
+- **Documents and inferences:** at the special-case hearing, the court and parties may refer to the whole contents of annexed documents; the court may draw factual or legal inferences as if the facts and documents had been proved at trial.
+- **Separate determination:** in a pending action, a question of law or fact may be decided before evidence or separately from other questions where convenient. The court may act mero motu; on a party's application it must make the order unless separate determination is not convenient. A stay of further proceedings is a separate discretionary direction.
+- **Consequences:** after deciding the separated question, the court may give the appropriate judgment and directions for hearing remaining issues.
+- **Agreed facts and point of law:** where the dispute is a question of law and the facts are agreed, the facts may be admitted and recorded at trial and judgment may be given without hearing evidence.
+
+**Canonical relationships:** `agreesSpecialCaseWith`, `recordsAgreedFactsIn`, `statesDisputedQuestionOfLaw`, `supportsByNecessaryDocuments`, `signedOnBehalfOfPartyBy`, `setDownAsTrialOrOpposedApplication`, `requiresProtectedPartyTruthProof`, `refersToAnnexedDocumentContents`, `separatesQuestionForDetermination`, `staysFurtherProceedingsByOrder`, and `directsRemainingIssuesAfterDecision`.
+
+The formal model distinguishes judicial powers from mandatory consequences. The separate-issue application route is modelled independently from the court's mero motu power; convenience remains the limiting criterion. The Rule 33 model remains partial pending full discretion, cost, cross-rule, amendment and adversarial coverage.
+
 ### Summary-judgment concepts — Rule 32
 
 Rule 32 creates a post-plea, claim-specific summary-judgment procedure. Its ontology must preserve the distinct application, evidentiary and disposition stages:
