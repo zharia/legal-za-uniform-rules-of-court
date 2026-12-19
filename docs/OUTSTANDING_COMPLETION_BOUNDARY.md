@@ -456,6 +456,7 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Added 18 declarations for special-case signatures and set-down, protected-party verification, document/inference powers, separate issue determination, stay discretion, post-decision directions and agreed facts/question of law.
 - [x] Corrected the separate-issue model so convenience is the threshold for the court's power, while a party application triggers the mandatory order unless separate determination is inconvenient. Mero motu power remains distinct.
 - [x] Preserved discretionary character for court powers expressed as "may"; the model does not convert them into mandatory results.
-- [x] Updated ontology, semantic register, master matrix and provenance. Inventory: 2,842 declarations.
+- [x] Added a negative-boundary theorem demonstrating that convenience of separate determination does not itself compel the court to make the order.
+- [x] Updated ontology, semantic register, master matrix and provenance. Inventory: 2,843 declarations.
 - [ ] Lean compilation and Pages/browser validation are pending.
 - [ ] Rule 33 remains Partial pending complete discretion, costs, cross-rule, Gazette and adversarial coverage.
