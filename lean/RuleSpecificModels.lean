@@ -10299,14 +10299,14 @@ def Rule10PlaintiffJoinderPermitted (p : Rule10PlaintiffJoinder) : Prop :=
 theorem rule10_plaintiff_joinder_requires_substantially_same_question
     (p : Rule10PlaintiffJoinder)
     (h : Rule10PlaintiffJoinderPermitted p) :
-    p.substantiallySameQuestionOfLawOrFact := h.2.2.2.2.1
+    p.substantiallySameQuestionOfLawOrFact := h.2.2.2.1
 
 theorem rule10_conditional_plaintiff_joinder_is_tied_to_other_claim_failure
     (p : Rule10PlaintiffJoinder)
     (h : Rule10PlaintiffJoinderPermitted p)
     (hconditional : p.joinderIsConditional) :
     p.conditionalOnAnotherPlaintiffsClaimFailing :=
-  h.2.2.2.2.2 hconditional
+  h.2.2.2.2 hconditional
 
 structure Rule10CauseOfActionJoinder where
   plaintiffHasSeveralCausesOfAction : Prop
