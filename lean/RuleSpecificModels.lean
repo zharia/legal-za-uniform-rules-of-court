@@ -5564,7 +5564,7 @@ namespace SouthAfricanUniformRules
 /-! ## Rule 2 — sittings, term boundaries and recess
 
 Source: Rule 2 as substituted by GN R.1343/2019, GG 42773,
-18 October 2019, effective 22 November 2019. The predicate separates
+18 October 2019; the 22 November 2019 commencement date is recorded in the consolidated amendment annotation. The predicate separates
 mandatory administrative/availability requirements from the Judge
 President's conditional discretionary powers in subrule (5).
 -/
