@@ -14284,9 +14284,6 @@ structure Rule37AAdverseCosts where
 def Rule37AMayPenaliseNonCompliance (c : Rule37AAdverseCosts) : Prop :=
   c.partyFailsToAdhereToPrinciplesOrRequirements
 
-end SouthAfricanUniformRules
-
-
 /-! ## Rule 49(1) — leave application and reasons request (current text)
 
 GN R.6975/2025, effective 30 January 2026. This model keeps the
@@ -14367,3 +14364,4 @@ inductive Rule49DeletedSubrule2026
   | subrule14
   deriving DecidableEq, Repr
 
+end SouthAfricanUniformRules
