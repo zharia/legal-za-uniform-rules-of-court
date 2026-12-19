@@ -9366,12 +9366,15 @@ structure Rule48TaxationReview where
   anyFindingOfFactSetOutInStatedCase : Prop
   aggregateAmountSoughtToBeReversedAtLeastR100 : Prop
   taxingMasterConsentsToSmallerAmount : Prop
-  partiesSubmissionsWithinFifteenDaysOfCase : Prop
+  partiesElectToMakeWrittenSubmissionsOnStatedCase : Prop
+  partiesSubmissionsWithinFifteenDaysOfCaseReceipt : Prop
   submissionsIncludeNewGroundsNotRaisedAtTaxation : Prop
   newGroundsRelateToObjectedOrMeroMotuItems : Prop
-  taxingMasterReportWithinTwentyDaysOfSubmissions : Prop
-  furtherSubmissionsWithinTenDaysOfReport : Prop
-  judgeReceivesCaseAndSubmissions : Prop
+  taxingMasterReceivesWrittenSubmissions : Prop
+  taxingMasterReportWithinTwentyDaysOfReceipt : Prop
+  partiesElectToMakeFurtherWrittenSubmissionsOnReport : Prop
+  furtherSubmissionsWithinTenDaysOfReportReceipt : Prop
+  taxingMasterLaysCaseAndSubmissionsBeforeJudgeForthwith : Prop
   judgeMayDecideOnMeritsOfCaseAndSubmissions : Prop
   judgeMayRequireFurtherInformationFromTaxingMaster : Prop
   judgeMayHearPartiesOrLegalRepresentativesInChambers : Prop
@@ -9379,8 +9382,9 @@ structure Rule48TaxationReview where
   judgeRequestsFurtherInformation : Prop
   furtherInformationSuppliedToJudge : Prop
   furtherInformationSuppliedToParties : Prop
+  partiesElectToMakeSubmissionsOnFurtherInformation : Prop
   partiesSubmissionsOnFurtherInformationWithinTenDaysOfReceipt : Prop
-  taxingMasterLaysFurtherInformationAndSubmissionsBeforeJudgeForthwith : Prop
+  taxingMasterLaysFurtherInformationAndAnySubmissionsBeforeJudgeForthwith : Prop
   judgeOrCourtMayMakeCostsOrderAsDeemsFit : Prop
   judgeOrCourtMayFixReviewCostsAsSum : Prop
 
@@ -9402,20 +9406,24 @@ def Rule48TaxingMasterCaseCompliant (r : Rule48TaxationReview) : Prop :=
       r.taxingMasterConsentsToSmallerAmount)
 
 def Rule48SubmissionsSequenceCompliant (r : Rule48TaxationReview) : Prop :=
-  r.partiesSubmissionsWithinFifteenDaysOfCase ∧
-    (r.submissionsIncludeNewGroundsNotRaisedAtTaxation →
-      r.newGroundsRelateToObjectedOrMeroMotuItems) ∧
-    r.taxingMasterReportWithinTwentyDaysOfSubmissions ∧
-    r.furtherSubmissionsWithinTenDaysOfReport ∧
-    r.judgeReceivesCaseAndSubmissions
+  (r.partiesElectToMakeWrittenSubmissionsOnStatedCase →
+    (r.partiesSubmissionsWithinFifteenDaysOfCaseReceipt ∧
+      (r.submissionsIncludeNewGroundsNotRaisedAtTaxation →
+        r.newGroundsRelateToObjectedOrMeroMotuItems))) ∧
+    (r.taxingMasterReceivesWrittenSubmissions →
+      r.taxingMasterReportWithinTwentyDaysOfReceipt) ∧
+    (r.partiesElectToMakeFurtherWrittenSubmissionsOnReport →
+      (r.furtherSubmissionsWithinTenDaysOfReportReceipt ∧
+        r.taxingMasterLaysCaseAndSubmissionsBeforeJudgeForthwith))
 
 def Rule48FurtherInformationCompliant (r : Rule48TaxationReview) : Prop :=
   r.judgeRequestsFurtherInformation →
     (r.judgeMayRequireFurtherInformationFromTaxingMaster ∧
       r.furtherInformationSuppliedToJudge ∧
       r.furtherInformationSuppliedToParties ∧
-      r.partiesSubmissionsOnFurtherInformationWithinTenDaysOfReceipt ∧
-      r.taxingMasterLaysFurtherInformationAndSubmissionsBeforeJudgeForthwith)
+      (r.partiesElectToMakeSubmissionsOnFurtherInformation →
+        r.partiesSubmissionsOnFurtherInformationWithinTenDaysOfReceipt) ∧
+      r.taxingMasterLaysFurtherInformationAndAnySubmissionsBeforeJudgeForthwith)
 
 def Rule48JudicialPowersAvailable (r : Rule48TaxationReview) : Prop :=
   r.judgeMayDecideOnMeritsOfCaseAndSubmissions ∧
@@ -9447,8 +9455,10 @@ theorem rule48_stated_case_records_any_finding_of_fact
 theorem rule48_new_submission_grounds_are_limited_to_reviewed_items
     (r : Rule48TaxationReview)
     (h : Rule48SubmissionsSequenceCompliant r)
+    (helect : r.partiesElectToMakeWrittenSubmissionsOnStatedCase)
     (hnew : r.submissionsIncludeNewGroundsNotRaisedAtTaxation) :
-    r.newGroundsRelateToObjectedOrMeroMotuItems := h.2.1 hnew
+    r.newGroundsRelateToObjectedOrMeroMotuItems :=
+  (h.1 helect).2.2 hnew
 
 theorem rule48_further_information_is_circulated_and_referred_forthwith
     (r : Rule48TaxationReview)
@@ -9456,9 +9466,10 @@ theorem rule48_further_information_is_circulated_and_referred_forthwith
     (hrequest : r.judgeRequestsFurtherInformation) :
     r.furtherInformationSuppliedToJudge ∧
       r.furtherInformationSuppliedToParties ∧
-      r.partiesSubmissionsOnFurtherInformationWithinTenDaysOfReceipt ∧
-      r.taxingMasterLaysFurtherInformationAndSubmissionsBeforeJudgeForthwith :=
-  h hrequest
+      r.taxingMasterLaysFurtherInformationAndAnySubmissionsBeforeJudgeForthwith :=
+  by
+    rcases h hrequest with ⟨hpower, hjudge, hparties, _hoptional, hforthwith⟩
+    exact ⟨hjudge, hparties, hforthwith⟩
 
 
 
