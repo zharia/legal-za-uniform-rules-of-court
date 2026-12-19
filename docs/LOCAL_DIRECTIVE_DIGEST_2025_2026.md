@@ -1,4 +1,4 @@
-# Local Division directive digest — 2025–2026 instruments
+# Local Division directive digest — 2021–2026 instruments
 
 **Research cut-off:** 19 December 2026. This is a source-backed extraction of selected operative local procedure and deadline triggers. It is not a substitute for complete practice manuals or a certification that every subsidiary direction and local calendar has been captured.
 
