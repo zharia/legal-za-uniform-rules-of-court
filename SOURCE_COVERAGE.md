@@ -89,10 +89,10 @@ conversion and are linked to their Gazette source in the amendment register.
 | 59 | Sworn translators | 5735 | Partial sworn translator model |
 | 60 | Translation of documents | 5776 | Partial document translation model |
 | 61 | Interpretation of evidence | 5793 | Partial interpretation and cost model |
-| 62 | Filing, preparation and inspection of documents | 5811 | Partial model |
+| 62 | Filing, preparation and inspection of documents | 5811 | Partial filing/bundle and inspection model |
 | 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Partial foreign document authentication model |
 | 64 | Destruction of documents | 5916 | Partial records retention model |
-| 64A | Transfer of criminal records to archives | 5922 | Partial model |
+| 64A | Transfer of criminal records to archives | 5922 | Partial 30-year criminal records archive-transfer model |
 | 65 | Commissioners of the Court | 5931 | Partial foreign commissioner model |
 | 66 | Duration of writs of execution | 5944 | Partial writ duration model |
 | 67 | Tariff of court fees | 5953 | Partial model |
@@ -101,7 +101,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial model |
 | 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Partial model |
 | 70 | Taxation and tariff of fees of attorneys | 6524 | Partial model |
-| 71 | Repeal of Rules | 6943 | Partial model |
+| 71 | Repeal of Rules | 6943 | Partial repeal scope and appended Schedule saving model |
 
 ## First Schedule forms
 
