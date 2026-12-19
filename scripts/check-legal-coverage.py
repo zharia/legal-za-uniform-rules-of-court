@@ -99,8 +99,14 @@ assert "70% uplift" in impact_text
 assert "rsagg11694.pdf" in impact_text
 
 tariff_lean = (root / "lean/CriminalAndTariffModels.lean").read_text()
-assert "rule70_legacy_increase_from_september_1984_to_march_1989_is_ten_percent" in tariff_lean
+assert "rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent" in tariff_lean
+assert "rule70_legacy_increase_from_september_1985_to_march_1989_is_ten_percent" in tariff_lean
+assert "rule70_section_i_exclusion_applies_after_1985_amendment" in tariff_lean
+assert "rule70_section_i_not_excluded_in_initial_1984_uplift_period" in tariff_lean
 assert "rule70_legacy_increase_after_1989_is_seventy_percent" in tariff_lean
+assert "rule70_section_d_item4_is_a_deleted_historical_entry" in tariff_lean
+assert "rule70_tariff_catalogue_has_no_unresolved_source_omissions" in tariff_lean
+assert "GN R.1157/2020" in tariff_lean
 
 review_pack = (root / "docs/INDEPENDENT_LEGAL_REVIEW_PACK.md").read_text()
 site_review = (root / "docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md").read_text()
