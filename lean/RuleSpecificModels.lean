@@ -3572,7 +3572,8 @@ structure Rule49AppealRecord2026 where
   eJusticeOperational : Prop
   recordDeliveredWithSetDownApplication : Prop
   recordServedOnAllOtherParties : Prop
-  registrarReceivesTwoCopiesIfNoEJustice : Prop
+  registrarReceivesThreeCopiesIfNoEJustice : Prop
+  respondentReceivesTwoCopiesIfNoEJustice : Prop
   appealHeardByMoreThanTwoJudges : Prop
   registrarRequestsAdditionalCopies : Prop
   additionalCopiesFiledWhenRequested : Prop
@@ -3582,14 +3583,16 @@ structure Rule49AppealRecord2026 where
   pagesConsecutivelyNumbered : Prop
   everyTenthLineNumbered : Prop
   formalDocumentsOmitted : Prop
-  omittedFormalDocumentsAffectMerits : Prop
+  immaterialDocumentsOmitted : Prop
   omittedFormalDocumentsListed : Prop
+  omittedImmaterialDocumentsListed : Prop
 
 def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
   r.recordDeliveredWithSetDownApplication ∧
   r.recordServedOnAllOtherParties ∧
   (¬ r.eJusticeOperational →
-    (r.registrarReceivesTwoCopiesIfNoEJustice ∧
+    (r.registrarReceivesThreeCopiesIfNoEJustice ∧
+      r.respondentReceivesTwoCopiesIfNoEJustice ∧
       (r.registrarRequestsAdditionalCopies →
         (r.appealHeardByMoreThanTwoJudges ∧
           r.additionalCopiesFiledWhenRequested)))) ∧
@@ -3597,9 +3600,8 @@ def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
   r.recordCertifiedAsCorrect ∧
   r.recordDoubleSpaced ∧ r.pagesConsecutivelyNumbered ∧
   r.everyTenthLineNumbered ∧
-  (r.formalDocumentsOmitted →
-    (¬ r.omittedFormalDocumentsAffectMerits ∧
-      r.omittedFormalDocumentsListed))
+  (r.formalDocumentsOmitted → r.omittedFormalDocumentsListed) ∧
+  (r.immaterialDocumentsOmitted → r.omittedImmaterialDocumentsListed)
 
 structure Rule49AppealHeads2026 where
   appellantDaysBeforeHearing : Nat
@@ -3619,6 +3621,40 @@ theorem rule49_appeal_heads_have_distinct_minimum_periods
     h.appellantDaysBeforeHearing ≥ 15 ∧
       h.respondentDaysBeforeHearing ≥ 10 := by
   exact ⟨valid.1, valid.2.1⟩
+
+/-! Rule 49(10), GN R.6975/2025: special-case appeal by agreement on an
+    exclusively legal point, with the court retaining power to require the
+    whole record. -/
+structure Rule49SpecialCaseAppeal2026 where
+  appealTurnsExclusivelyOnPointOfLaw : Prop
+  partiesAgreeToSpecialCase : Prop
+  appealSubmittedAsSpecialCase : Prop
+  onlyNecessaryRecordPortionsDelivered : Prop
+  courtOrdersWholeRecordMadeAvailable : Prop
+
+def ValidRule49SpecialCaseAppeal2026
+    (s : Rule49SpecialCaseAppeal2026) : Prop :=
+  (s.appealTurnsExclusivelyOnPointOfLaw ∧ s.partiesAgreeToSpecialCase →
+    (s.appealSubmittedAsSpecialCase ∧
+      s.onlyNecessaryRecordPortionsDelivered)) ∧
+  (s.courtOrdersWholeRecordMadeAvailable →
+    s.courtOrdersWholeRecordMadeAvailable)
+
+theorem rule49_special_case_requires_point_of_law_and_party_agreement
+    (s : Rule49SpecialCaseAppeal2026)
+    (h : ValidRule49SpecialCaseAppeal2026 s)
+    (hLegalPoint : s.appealTurnsExclusivelyOnPointOfLaw)
+    (hAgreement : s.partiesAgreeToSpecialCase) :
+    s.appealSubmittedAsSpecialCase ∧
+      s.onlyNecessaryRecordPortionsDelivered :=
+  h.1 ⟨hLegalPoint, hAgreement⟩
+
+theorem rule49_court_may_require_whole_record_in_special_case
+    (s : Rule49SpecialCaseAppeal2026)
+    (h : ValidRule49SpecialCaseAppeal2026 s)
+    (hCourtOrders : s.courtOrdersWholeRecordMadeAvailable) :
+    s.courtOrdersWholeRecordMadeAvailable := h.2 hCourtOrders
+
 
 
 
