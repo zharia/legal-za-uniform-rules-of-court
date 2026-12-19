@@ -57,7 +57,7 @@ structure Rule33SpecialCaseSignatures where
 def ValidRule33SpecialCaseSignatures (s : Rule33SpecialCaseSignatures) : Prop :=
   s.allPartiesRepresentedOrSelfRepresented ∧
   (s.eachRepresentedPartyHasAdvocateSignature ∧
-    s.eachRepresentedPartyHasAttorneySignature ∨
+    s.eachRepresentedPartyHasAttorneySignature ∧
     s.eachSelfRepresentedPartySignedPersonally)
 
 structure Rule33SpecialCaseSetDown where
@@ -296,7 +296,7 @@ def ValidRule34AlternativeNoticeAddress
   a.noticeAddressDiffersFromRule19Address →
     (a.physicalAddressIsNotPostOfficeBoxOrPosteRestante ∧
       a.physicalAddressWithinTwentyFiveKilometresOfRegistrar ∧
-      (a.emailAddressAvailable → a.deliveryMadeToPermittedAddress))
+      a.deliveryMadeToPermittedAddress)
 
 structure Rule34CostsApplication where
   acceptedOfferNotInSatisfactionOfClaimAndCosts : Prop
