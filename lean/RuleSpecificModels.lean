@@ -217,13 +217,14 @@ theorem rule17_liquidated_demand_uses_form9
     (s : Rule17SummonsFormAndParticulars)
     (h : ValidRule17SummonsFormAndParticulars s)
     (hliquidated : s.claimIsDebtOrLiquidatedDemand) :
-    s.summonsInForm9 := h.1 hliquidated
+    s.summonsInForm9 := (h.1 hliquidated).1
 
 theorem rule17_other_claim_uses_form10_with_rule18_particulars
     (s : Rule17SummonsFormAndParticulars)
     (h : ValidRule17SummonsFormAndParticulars s)
     (hother : ¬ s.claimIsDebtOrLiquidatedDemand) :
-    s.summonsInForm10 ∧ s.materialFactsParticularsAnnexed ∧
+    s.summonsInForm10 ∧ ¬ s.summonsInForm9 ∧
+      s.materialFactsParticularsAnnexed ∧
       s.particularsComplyWithRule18 := h.2 hother
 
 structure Rule17SummonsIssuance where
@@ -256,14 +257,14 @@ theorem rule17_attorney_route_requires_signature_and_local_service_address
     (h : ValidRule17SummonsIssuance s)
     (hattorney : s.attorneyActsForPlaintiff) :
     s.attorneySignsSummons ∧ s.attorneyAddressWithinTwentyFiveKm ∧
-      s.attorneyPostalFaxEmailAddressesIncludedIfAvailable := h.1 hattorney
+      s.attorneyPostalFaxEmailAddressesIncludedIfAvailable := h.2.2.1 hattorney
 
 theorem rule17_registrar_issues_after_plaintiff_or_attorney_signature
     (s : Rule17SummonsIssuance)
     (h : ValidRule17SummonsIssuance s)
     (hsigned : s.attorneySignsSummons ∨ s.plaintiffSignsSummons) :
     s.registrarSignsAndIssuesSummons ∧
-      s.sheriffReturnsSummonsToCourtThroughRegistrar := h.2.2 hsigned
+      s.sheriffReturnsSummonsToCourtThroughRegistrar := h.2.2.2.2.2 hsigned
 
 structure Rule17ElectronicServiceConsent where
   plaintiffIndicatesAlternativeServiceManner : Prop
@@ -346,7 +347,7 @@ theorem rule18_denial_must_answer_point_of_substance
     (p : Rule18PleadingGeneralRequirements)
     (h : ValidRule18PleadingGeneralRequirements p)
     (hdenies : p.deniesPreviousFactualAllegation) :
-    p.denialAnswersPointOfSubstance := h.2.2.2.2.2.2.2.2.2 hdenies
+    p.denialAnswersPointOfSubstance := h.2.2.2.2.2.2.2.2.1 hdenies
 
 structure Rule18ContractAndSpecialParticulars where
   reliesOnContract : Prop
