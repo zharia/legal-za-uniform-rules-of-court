@@ -87,6 +87,8 @@ Rule 49(6)(a)(iii)–(b) is now modelled separately from the automatic lapsing p
 
 Rule 49(16)–(18) are now modelled against GN R.2642/1987, GG 11045, pp. 28–29: (16) permits notice of appeal under the Patents Act 1978 or Trade Marks Act 1963 to be served on the relevant agent who represented the respondent; (17) applies Rule 49 to statutory appeals from the Supreme Court only to the extent that the statute does not regulate the matter; and (18) preserves the Judge President's discretionary urgent-appeal direction power, conditional on consultation with the parties and specification of the disposal time and manner.
 
+Rule 49(1)(c) is now separately modelled: where the court declares that reasons will be furnished on application, the application for reasons must be delivered within 10 days after the order. This is distinct from the 15-day period for an application for leave to appeal under Rule 49(1)(b), including the later-reasons and good-cause extension routes. Primary source: GN R.2642/1987, GG 11045, p. 28.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
