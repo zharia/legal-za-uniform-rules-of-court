@@ -684,3 +684,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Added a theorem that the selected service method entails its corresponding address being provided. The model excludes initiating process and does not treat repealed Rule 4A(5) as operative.
 - [x] Updated source-baseline and declaration-provenance documentation; the inventory now contains 1,661 declarations.
 - [ ] Cross-reference proofing remains open for each address under Rules 6(5), 17(3), 19(3) and 34(8), including how changed/invalid addresses affect the Rule 4A service route.
+
+
+## Rule 54 audiovisual authorisation dependency correction — GN R.7531/2026
+
+- [x] Corrected the Rule 54 audiovisual model to distinguish court authorisation from the later act of sending the link. Where the court authorises audiovisual testimony, the subpoena must include coordinator contact details and the link must be sent with proof of the link and any response submitted. The earlier model incorrectly made the contact/proof obligations depend on the link already having been sent.
+- [x] Updated the source-linked theorem and declaration line provenance. This is a dependency correction within the existing model and does not change the declaration count.
+- [ ] Form 16B's missing express DPP/audiovisual coordinator fields remain an unresolved Gazette Rule-to-form discrepancy requiring legal interpretation/Rules Board action.
