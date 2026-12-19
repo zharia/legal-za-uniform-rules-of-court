@@ -4604,6 +4604,46 @@ inductive Rule53OppositionNoticeTrigger
   | amendedNotice
   deriving DecidableEq, Repr
 
+/-! Rule 6 set-down routes imported into Rule 53(7), modelled by their
+    distinct procedural triggers rather than a generic compliance flag. -/
+
+inductive Rule6SetDownRoute2026
+  | unopposedApplication
+  | answeringAffidavitAndReply
+  | answeringAffidavitWithoutReply
+  | questionOfLawNotice
+  deriving DecidableEq, Repr
+
+structure Rule6SetDownProcedure2026 where
+  route : Rule6SetDownRoute2026
+  unopposedSetDownNoticeBeforeNoonOnCourtDayButOneBeforeHearing : Prop
+  applicantAppliedForAllocationWithinFiveDays : Prop
+  applicantFailedToApplyWithinApplicableWindow : Prop
+  respondentAppliedImmediatelyAfterExpiry : Prop
+  registrarAllocatedHearingDate : Prop
+  writtenNoticeOfAllocatedDateGivenToOppositePartyWithinFiveDays : Prop
+
+def ValidRule6SetDownProcedure2026 (r : Rule6SetDownProcedure2026) : Prop :=
+  (match r.route with
+    | .unopposedApplication =>
+        r.unopposedSetDownNoticeBeforeNoonOnCourtDayButOneBeforeHearing
+    | .answeringAffidavitAndReply =>
+        (r.applicantAppliedForAllocationWithinFiveDays ∨
+          (r.applicantFailedToApplyWithinApplicableWindow ∧
+            r.respondentAppliedImmediatelyAfterExpiry))
+    | .answeringAffidavitWithoutReply =>
+        (r.applicantAppliedForAllocationWithinFiveDays ∨
+          (r.applicantFailedToApplyWithinApplicableWindow ∧
+            r.respondentAppliedImmediatelyAfterExpiry))
+    | .questionOfLawNotice =>
+        (r.applicantAppliedForAllocationWithinFiveDays ∨
+          (r.applicantFailedToApplyWithinApplicableWindow ∧
+            r.respondentAppliedImmediatelyAfterExpiry))) ∧
+  (r.respondentAppliedImmediatelyAfterExpiry →
+    r.applicantFailedToApplyWithinApplicableWindow) ∧
+  (r.registrarAllocatedHearingDate →
+    r.writtenNoticeOfAllocatedDateGivenToOppositePartyWithinFiveDays)
+
 structure Rule53ReviewProcedure2026 where
   decisionOrProceedingsIdentified : Prop
   supportingAffidavitSetsOutGroundsFactsAndCircumstances : Prop
@@ -4630,6 +4670,7 @@ structure Rule53ReviewProcedure2026 where
   furtherAffidavitDelivered : Prop
   reviewProceedingsSetDown : Prop
   rule6SetDownProcedureAppliedMutatisMutandis : Prop
+  rule6SetDownProcedure : Rule6SetDownProcedure2026
 
 def ValidRule53ReviewProcedure2026 (r : Rule53ReviewProcedure2026) : Prop :=
   r.decisionOrProceedingsIdentified ∧
@@ -4654,7 +4695,8 @@ def ValidRule53ReviewProcedure2026 (r : Rule53ReviewProcedure2026) : Prop :=
       r.daysFromAnsweringAffidavitServiceToReply ≤ 10)) ∧
   (r.furtherAffidavitDelivered → r.courtPermitsFurtherAffidavits) ∧
   (r.reviewProceedingsSetDown →
-    r.rule6SetDownProcedureAppliedMutatisMutandis)
+    (r.rule6SetDownProcedureAppliedMutatisMutandis ∧
+      ValidRule6SetDownProcedure2026 r.rule6SetDownProcedure))
 
 theorem rule53_subrule2_requires_identification_and_supporting_affidavit
     (r : Rule53ReviewProcedure2026)
@@ -4688,6 +4730,13 @@ theorem rule53_subrule7_imports_rule6_setdown_procedure
     (hSetDown : r.reviewProceedingsSetDown) :
     r.rule6SetDownProcedureAppliedMutatisMutandis := by
   exact h.2.2.2.2.2.2 hSetDown
+
+theorem rule53_subrule7_requires_valid_rule6_setdown_route
+    (r : Rule53ReviewProcedure2026)
+    (h : ValidRule53ReviewProcedure2026 r)
+    (hSetDown : r.reviewProceedingsSetDown) :
+    ValidRule6SetDownProcedure2026 r.rule6SetDownProcedure := by
+  exact (h.2.2.2.2.2.2 hSetDown).2
 
 def rule53ApplicantAmendmentDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 53 4 10
