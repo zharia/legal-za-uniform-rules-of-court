@@ -9843,4 +9843,306 @@ theorem rule2_rejects_inter_term_interval_not_treated_as_recess :
   simp [ValidRule2CourtSittings, rule2NonRecessIntervalWitness,
     rule2AllConditionsWitness]
 
+
+/-! ## Current appellate procedure after GN R.6975/2025 and GN R.7532/2026 -/
+
+structure Rule49CivilAppealCurrent2026 where
+  leaveRequired : Prop
+  leaveAppliedForAtJudgment : Prop
+  leaveApplicationWithinFifteenDaysOfOrder : Prop
+  reasonsDeliveredLater : Prop
+  leaveApplicationWithinFifteenDaysAfterReasons : Prop
+  goodCauseExtensionGranted : Prop
+  fullCourtLeaveGranted : Prop
+  noticeOfAppealWithinTwentyDays : Prop
+  crossAppealNoticeWithinTenDays : Prop
+  appellantSetDownApplicationWithinSixtyDays : Prop
+  appellantLegalRepresentativePhysicalAndEmailAddressProvided : Prop
+  unrepresentedAppellantResidentialAddressProvided : Prop
+  unrepresentedAppellantEmailProvidedIfAvailable : Prop
+  everyOtherPartyNameAndAddressProvided : Prop
+  respondentSetDownApplicationWithinTenDaysAfterSixty : Prop
+  noPartyAppliesForSetDown : Prop
+  appealDeemedLapsed : Prop
+  applicationToConfirmLapseAvailable : Prop
+  respondentWastedCostsApplicationAvailable : Prop
+  eJusticeOperationalAtAppealDivision : Prop
+  recordDeliveredThroughEJustice : Prop
+  threeRecordCopiesFiledWhenEJusticeNotOperational : Prop
+  twoRecordCopiesServedWhenEJusticeNotOperational : Prop
+  completeIndexAndNecessaryPapersDelivered : Prop
+  formalOrImmaterialOmissionsListedInIndex : Prop
+  recordDoubleSpacedAndSequentiallyPaginated : Prop
+  everyTenthLineNumbered : Prop
+  omissionsAgreedInWritingByParties : Prop
+  signedAgreementIncludedInRecord : Prop
+  courtMayRequireWholeRecord : Prop
+  specialCaseOnPointOfLaw : Prop
+  onlyNecessaryRecordPortionsDelivered : Prop
+  hearingNoticeAtLeastTwentyDays : Prop
+  appellantHeadsAtLeastFifteenDaysBeforeHearing : Prop
+  respondentHeadsAtLeastTenDaysBeforeHearing : Prop
+  extraThreeHeadsCopiesFiledWhenEJusticeNotOperational : Prop
+
+def Rule49CurrentLeaveApplicationCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
+  a.leaveRequired →
+    (a.leaveAppliedForAtJudgment ∨ a.leaveApplicationWithinFifteenDaysOfOrder ∨
+      (a.reasonsDeliveredLater ∧ a.leaveApplicationWithinFifteenDaysAfterReasons) ∨
+      a.goodCauseExtensionGranted)
+
+def Rule49CurrentSetDownCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
+  (a.appellantSetDownApplicationWithinSixtyDays ∧
+    (a.appellantLegalRepresentativePhysicalAndEmailAddressProvided ∨
+      (a.unrepresentedAppellantResidentialAddressProvided ∧
+        a.unrepresentedAppellantEmailProvidedIfAvailable)) ∧
+    a.everyOtherPartyNameAndAddressProvided) ∨
+  (a.respondentSetDownApplicationWithinTenDaysAfterSixty)
+
+def Rule49CurrentLapseCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
+  a.noPartyAppliesForSetDown →
+    (a.appealDeemedLapsed ∧ a.applicationToConfirmLapseAvailable ∧
+      a.respondentWastedCostsApplicationAvailable)
+
+def Rule49CurrentRecordDeliveryCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
+  (a.eJusticeOperationalAtAppealDivision → a.recordDeliveredThroughEJustice) ∧
+    (¬ a.eJusticeOperationalAtAppealDivision →
+      (a.threeRecordCopiesFiledWhenEJusticeNotOperational ∧
+        a.twoRecordCopiesServedWhenEJusticeNotOperational)) ∧
+    a.completeIndexAndNecessaryPapersDelivered ∧
+    a.formalOrImmaterialOmissionsListedInIndex ∧
+    a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.everyTenthLineNumbered
+
+def Rule49CurrentOmissionAndSpecialCaseCompliant
+    (a : Rule49CivilAppealCurrent2026) : Prop :=
+  (a.omissionsAgreedInWritingByParties → a.signedAgreementIncludedInRecord) ∧
+    (a.specialCaseOnPointOfLaw → a.onlyNecessaryRecordPortionsDelivered) ∧
+    a.courtMayRequireWholeRecord
+
+def Rule49CurrentHeadsAndNoticeCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
+  a.hearingNoticeAtLeastTwentyDays ∧
+    a.appellantHeadsAtLeastFifteenDaysBeforeHearing ∧
+    a.respondentHeadsAtLeastTenDaysBeforeHearing ∧
+    (¬ a.eJusticeOperationalAtAppealDivision →
+      a.extraThreeHeadsCopiesFiledWhenEJusticeNotOperational)
+
+theorem rule49_current_ejustice_record_requires_one_electronic_record_route
+    (a : Rule49CivilAppealCurrent2026)
+    (h : Rule49CurrentRecordDeliveryCompliant a)
+    (hejustice : a.eJusticeOperationalAtAppealDivision) :
+    a.recordDeliveredThroughEJustice :=
+  (h.1 hejustice)
+
+theorem rule49_current_conventional_record_requires_three_filed_and_two_served
+    (a : Rule49CivilAppealCurrent2026)
+    (h : Rule49CurrentRecordDeliveryCompliant a)
+    (hnotoperational : ¬ a.eJusticeOperationalAtAppealDivision) :
+    a.threeRecordCopiesFiledWhenEJusticeNotOperational ∧
+      a.twoRecordCopiesServedWhenEJusticeNotOperational :=
+  (h.2.1 hnotoperational)
+
+theorem rule49_current_no_setdown_means_appeal_lapses
+    (a : Rule49CivilAppealCurrent2026)
+    (h : Rule49CurrentLapseCompliant a)
+    (hnoapplication : a.noPartyAppliesForSetDown) :
+    a.appealDeemedLapsed :=
+  (h hnoapplication).1
+
+structure Rule49ACriminalAppealCurrent2026 where
+  leaveGrantedUnderSections316To319 : Prop
+  legalRepresentativeExists : Prop
+  representativeElectronicallyNotifiesRegistrar : Prop
+  representativeElectronicallyNotifiesDpp : Prop
+  representativePhysicalAndEmailAddressProvided : Prop
+  unrepresentedAppellantNotifiesRegistrar : Prop
+  unrepresentedAppellantNotifiesDpp : Prop
+  unrepresentedResidentialAndPostalAddressProvided : Prop
+  unrepresentedEmailProvidedIfAvailable : Prop
+  registrarPreparesElectronicRecordCopy : Prop
+  stateReceivesElectronicRecordCopy : Prop
+  appellantPaysFeeOrRegistrarFindsUnableToPay : Prop
+  appellantReceivesElectronicRecordCopy : Prop
+  writtenArgumentWithinRegistrarTime : Prop
+  argumentReferencesRecordAndAuthorities : Prop
+  argumentFiledThroughEJustice : Prop
+  fourCopiesFiledIfEJusticeNotOperational : Prop
+  appellantLegalRepresentativeEnsuresRecordAndExhibits : Prop
+  dppEnsuresRecordAndExhibitsIfAppellantUnrepresented : Prop
+
+def Rule49ACurrentAddressNoticeCompliant
+    (a : Rule49ACriminalAppealCurrent2026) : Prop :=
+  a.leaveGrantedUnderSections316To319 →
+    (a.legalRepresentativeExists →
+      (a.representativeElectronicallyNotifiesRegistrar ∧
+        a.representativeElectronicallyNotifiesDpp ∧
+        a.representativePhysicalAndEmailAddressProvided)) ∧
+    (¬ a.legalRepresentativeExists →
+      (a.unrepresentedAppellantNotifiesRegistrar ∧
+        a.unrepresentedAppellantNotifiesDpp ∧
+        a.unrepresentedResidentialAndPostalAddressProvided ∧
+        a.unrepresentedEmailProvidedIfAvailable))
+
+def Rule49ACurrentRecordAndFeeCompliant
+    (a : Rule49ACriminalAppealCurrent2026) : Prop :=
+  a.registrarPreparesElectronicRecordCopy ∧ a.stateReceivesElectronicRecordCopy ∧
+    a.appellantPaysFeeOrRegistrarFindsUnableToPay ∧
+    a.appellantReceivesElectronicRecordCopy
+
+def Rule49ACurrentWrittenArgumentCompliant
+    (a : Rule49ACriminalAppealCurrent2026) : Prop :=
+  a.writtenArgumentWithinRegistrarTime ∧ a.argumentReferencesRecordAndAuthorities ∧
+    (a.argumentFiledThroughEJustice ∨ a.fourCopiesFiledIfEJusticeNotOperational)
+
+def Rule49ACurrentRecordResponsibility (a : Rule49ACriminalAppealCurrent2026) : Prop :=
+  (a.legalRepresentativeExists →
+    a.appellantLegalRepresentativeEnsuresRecordAndExhibits) ∧
+  (¬ a.legalRepresentativeExists →
+    a.dppEnsuresRecordAndExhibitsIfAppellantUnrepresented)
+
+theorem rule49a_current_unrepresented_notice_requires_dpp_and_registrar
+    (a : Rule49ACriminalAppealCurrent2026)
+    (h : Rule49ACurrentAddressNoticeCompliant a)
+    (hleave : a.leaveGrantedUnderSections316To319)
+    (hunrepresented : ¬ a.legalRepresentativeExists) :
+    a.unrepresentedAppellantNotifiesRegistrar ∧
+      a.unrepresentedAppellantNotifiesDpp := by
+  have hu := h hleave
+  exact ⟨hu.2 hunrepresented |>.1, hu.2 hunrepresented |>.2.1⟩
+
+structure Rule50MagistratesAppealCurrent2026 where
+  appealNoted : Prop
+  appealProsecutedWithinSixtyDays : Prop
+  appellantAppliesWithinFortyDays : Prop
+  noticeToAllOtherParties : Prop
+  representativePhysicalAndEmailAddressProvided : Prop
+  unrepresentedResidentialAndPostalAddressProvided : Prop
+  unrepresentedEmailProvidedIfAvailable : Prop
+  respondentAppliesBeforeSixtyDayExpiry : Prop
+  applicationByOrForAppellantOrRespondentReceived : Prop
+  appealDeemedDulyProsecuted : Prop
+  eJusticeOperational : Prop
+  oneRecordCopyFiledAndServed : Prop
+  twoRecordCopiesFiledWhenEJusticeUnavailable : Prop
+  extraCopiesForMoreThanTwoJudgesOnRegistrarRequest : Prop
+  recordCompleteAndIndexed : Prop
+  recordCertifiedByFilerOrPreparer : Prop
+  recordDoubleSpacedAndSequentiallyPaginated : Prop
+  everyTenthLineNumbered : Prop
+  formalDocumentsOmittedAndListed : Prop
+  appellantHeadsAtLeastFifteenDaysBeforeHearing : Prop
+  respondentHeadsAtLeastTenDaysBeforeHearing : Prop
+
+def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
+  a.appealNoted →
+    ((a.appellantAppliesWithinFortyDays ∧ a.noticeToAllOtherParties ∧
+      (a.representativePhysicalAndEmailAddressProvided ∨
+        (a.unrepresentedResidentialAndPostalAddressProvided ∧
+          a.unrepresentedEmailProvidedIfAvailable))) ∨
+      a.respondentAppliesBeforeSixtyDayExpiry) ∧
+    (a.applicationByOrForAppellantOrRespondentReceived →
+      a.appealDeemedDulyProsecuted)
+
+def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
+  (a.eJusticeOperational → a.oneRecordCopyFiledAndServed) ∧
+    (¬ a.eJusticeOperational →
+      (a.twoRecordCopiesFiledWhenEJusticeUnavailable ∧
+        a.extraCopiesForMoreThanTwoJudgesOnRegistrarRequest)) ∧
+    a.recordCompleteAndIndexed ∧ a.recordCertifiedByFilerOrPreparer ∧
+    a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.everyTenthLineNumbered ∧
+    a.formalDocumentsOmittedAndListed
+
+def Rule50CurrentHeadsCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
+  a.appellantHeadsAtLeastFifteenDaysBeforeHearing ∧
+    a.respondentHeadsAtLeastTenDaysBeforeHearing
+
+theorem rule50_current_application_deems_appeal_prosecuted
+    (a : Rule50MagistratesAppealCurrent2026)
+    (h : Rule50CurrentSetDownCompliant a)
+    (hnoted : a.appealNoted)
+    (happlication : a.applicationByOrForAppellantOrRespondentReceived) :
+    a.appealDeemedDulyProsecuted :=
+  (h hnoted).2 happlication
+
+theorem rule50_current_ejustice_record_is_filed_and_served_once
+    (a : Rule50MagistratesAppealCurrent2026)
+    (h : Rule50CurrentRecordCompliant a)
+    (hejustice : a.eJusticeOperational) :
+    a.oneRecordCopyFiledAndServed :=
+  h.1 hejustice
+
+structure Rule51CriminalAppealCurrent2026 where
+  eJusticeOperationalAndAppellantHasAccess : Prop
+  noticeServedThroughEJustice : Prop
+  appellantOrRepresentativeProvidedEmail : Prop
+  noticeServedByEmail : Prop
+  noticeServedBySheriffOrStateAuthorisedPerson : Prop
+  registeredPostUsedOnlyWhenNoOtherMeans : Prop
+  section309CNoticeRequired : Prop
+  eJusticeOperationalForNotice : Prop
+  noticeSentThroughEJusticeOrEmail : Prop
+  appellantIncarcerated : Prop
+  noticeDeliveredToCorrectionalCentreHead : Prop
+  correctionalCentreHeadHandsHardCopyToAppellant : Prop
+
+def Rule51CurrentNoticeServiceCompliant (a : Rule51CriminalAppealCurrent2026) : Prop :=
+  (a.eJusticeOperationalAndAppellantHasAccess → a.noticeServedThroughEJustice) ∧
+    (a.appellantOrRepresentativeProvidedEmail → a.noticeServedByEmail) ∧
+    (¬ a.eJusticeOperationalAndAppellantHasAccess ∧
+      ¬ a.appellantOrRepresentativeProvidedEmail →
+      (a.noticeServedBySheriffOrStateAuthorisedPerson ∨
+        a.registeredPostUsedOnlyWhenNoOtherMeans))
+
+def Rule51CurrentSection309CNoticeCompliant
+    (a : Rule51CriminalAppealCurrent2026) : Prop :=
+  a.section309CNoticeRequired →
+    ((a.eJusticeOperationalForNotice → a.noticeSentThroughEJusticeOrEmail) ∧
+      (a.appellantIncarcerated →
+        (a.noticeDeliveredToCorrectionalCentreHead ∧
+          a.correctionalCentreHeadHandsHardCopyToAppellant)))
+
+theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentSection309CNoticeCompliant a)
+    (hrequired : a.section309CNoticeRequired)
+    (hincarcerated : a.appellantIncarcerated) :
+    a.noticeDeliveredToCorrectionalCentreHead ∧
+      a.correctionalCentreHeadHandsHardCopyToAppellant :=
+  (h hrequired).2 hincarcerated
+
+structure Rule52SupremeCourtAppealCurrent2026 where
+  appealOrReservedQuestionUnderSections316To319 : Prop
+  registrarSendsOneCertifiedRecordCopyToSupremeCourtOfAppeal : Prop
+  registrarSendsOneRecordCopyToState : Prop
+  appellantAndStateAgreeToAbbreviatedRecord : Prop
+  abbreviatedRecordCopyCertified : Prop
+  supremeCourtMayRequireWholeRecord : Prop
+  appellantPaysPrescribedCopyFeeOrUnableToPay : Prop
+  registrarFindsAppellantUnableToPay : Prop
+  appellantReceivesElectronicRecordCopy : Prop
+  appellantIncarcerated : Prop
+  hardCopyServedOnCorrectionalCentreHead : Prop
+  correctionalCentreHeadHandsRecordToAppellant : Prop
+
+def Rule52CurrentRecordTransmissionCompliant
+    (r : Rule52SupremeCourtAppealCurrent2026) : Prop :=
+  r.appealOrReservedQuestionUnderSections316To319 ∧
+    r.registrarSendsOneCertifiedRecordCopyToSupremeCourtOfAppeal ∧
+    r.registrarSendsOneRecordCopyToState ∧
+    (r.appellantAndStateAgreeToAbbreviatedRecord →
+      r.abbreviatedRecordCopyCertified) ∧
+    r.supremeCourtMayRequireWholeRecord ∧
+    r.appellantPaysPrescribedCopyFeeOrUnableToPay ∧
+    (r.appellantPaysPrescribedCopyFeeOrUnableToPay →
+      (r.registrarFindsAppellantUnableToPay →
+        r.appellantReceivesElectronicRecordCopy)) ∧
+    (r.appellantIncarcerated →
+      (r.hardCopyServedOnCorrectionalCentreHead ∧
+        r.correctionalCentreHeadHandsRecordToAppellant))
+
+theorem rule52_current_record_to_sca_is_single_certified_copy
+    (r : Rule52SupremeCourtAppealCurrent2026)
+    (h : Rule52CurrentRecordTransmissionCompliant r) :
+    r.registrarSendsOneCertifiedRecordCopyToSupremeCourtOfAppeal :=
+  h.2.1
+
+
 end SouthAfricanUniformRules
