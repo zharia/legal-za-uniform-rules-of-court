@@ -5504,7 +5504,6 @@ theorem rule3_public_holiday_is_not_ordinary_office_day
 
 theorem rule3_process_filing_closes_at_15h
     (a : Rule3RegistryAccess)
-    (hday : a.day = .ordinaryWeekday)
     (htx : Rule3IsRestrictedTransaction a.transaction)
     (hafter : a.minuteOfDay ≥ 15 * 60) :
     ¬ Rule3OrdinarilyOpen a := by
@@ -5871,13 +5870,12 @@ theorem rule4_sunday_civil_process_requires_direction
     (h : Rule4SundayServicePermitted t) :
     t.judgeOrCourtDirectedSundayService := by
   rcases h with hnot | hdir | hwarrant
-  · exact False.elim (hnot (by simpa [hday]))
+  · exact False.elim (hnot (by simp [hday]))
   · exact hdir
   · simp [hkind] at hwarrant
 
 theorem rule4_warrant_of_arrest_is_sunday_exception
     (t : Rule4ServiceTiming)
-    (hday : t.day = .sunday)
     (hkind : t.documentKind = .warrantOfArrestIssueOrExecution) :
     Rule4SundayServicePermitted t := by
   exact Or.inr (Or.inr hkind)
