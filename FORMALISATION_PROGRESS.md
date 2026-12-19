@@ -1623,7 +1623,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added explicit limits on the plaintiff's closing reply, the sequencing of non-plaintiff counterclaim defendants and third parties, and the full certification/filing/deemed-correctness path for shorthand/mechanical records and transcripts.
 - [x] Updated the ontology, Rule 39 semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,954 declarations across seven modules.
 - [x] Lean compilation and unfinished-proof checks passed in [run #50513533908](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513533908), including the final transcript-order refinement.
-- [ ] Pages/provenance/browser validation must be rerun for the final transcript-order refinement; the earlier batch passed in [run #50513492811](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513492811).
+- [ ] Final Pages/provenance/browser validation is queued in [run #50513982539](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513982539); it covers the final transcript-order refinement and the subsequent Rule 40 additions.
 - [ ] Rule 39 remains Partial pending complete third-party order edge cases, all transcript remedies, statutory/local transfer conditions and adversarial tests.
 
 
@@ -1638,5 +1638,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Expanded the existing threshold/affidavit model to cover continuation after changed circumstances and opponent notice, registrar referral, attorney means/merits inquiry, willing/able advocate nomination, replacement and roster rotation, signed gratuitous representation, indigent file headings, leave-controlled withdrawal/settlement, opponent challenge and sheriff-first costs distribution.
 - [x] Updated the canonical ontology, Rule 40 semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,974 declarations across seven modules.
 - [x] Lean compilation and unfinished-proof checks passed in [run #50513747388](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513747388).
-- [ ] Pages/provenance/browser validation is pending for Rule 40.
+- [ ] Pages/provenance/browser validation is queued in [run #50513982539](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513982539).
 - [ ] Rule 40 remains Partial pending full registrar workflow, judicial discretion, detailed costs and adversarial tests.
