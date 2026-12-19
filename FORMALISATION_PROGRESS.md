@@ -1338,3 +1338,14 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Cross-checked GN 7648/2026: Ekurhuleni Magisterial District, with its seat at Palm Ridge, falls within the area assigned to the Johannesburg local seat. This does not make Palm Ridge a separate High Court local seat and does not prove a section 7 circuit district.
 - [x] Updated the circuit register to distinguish High Court operational circuit-seat evidence, section 6 local-seat jurisdiction, and section 7 circuit-district establishment/boundaries.
 - [ ] The Palm Ridge section 7 establishing/continuation instrument and territorial boundary remain unverified; no completion credit is claimed.
+
+
+## Formalisation-first execution and Rule 8(9)–(10) — 19 December 2026
+
+- [x] Reasserted the project golden path: complete executable formalisation is the primary deliverable. M0 is a minimum viable inventory/baseline, not a demand to complete every historical Gazette fact-check before Lean work can proceed.
+- [x] Updated the milestone plan and repository SOP: M1–M4 modelling proceeds wherever the operative working text is available; a source gap blocks only the affected predicate/version. Uncertain premises must remain explicit assumptions or variants. Bounded source reconstruction continues in parallel and the independent audit remains after M9.
+- [x] Extended lean/RuleSpecificModels.lean with explicit Rule 8(9) restitution-security demand semantics and the Rule 8(10) principal-case gateway. The model distinguishes payment of judgment and taxed costs from the alternative where demanded security is not furnished; it does not collapse the two routes into one Boolean.
+- [x] Added theorems for the security-on-demand conditions, the alternative principal-case gateway, and the negative case where security default cannot be inferred absent a demand.
+- [x] Updated the Rule 8 semantic register and canonical matrix.
+- [ ] Await and inspect the Lean/Pages CI triggered by these commits; refresh the declaration-provenance inventory after the Lean build confirms the exact declaration delta.
+- [ ] Continue Rule 8 clause closure, then proceed through the remaining M1 Rules in order. Do not divert the main workstream into exhaustive Gazette or circuit-district research while formalisation work remains.
