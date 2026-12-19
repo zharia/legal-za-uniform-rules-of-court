@@ -13,7 +13,7 @@ conversion and are linked to their Gazette source in the amendment register.
 |---|---|---:|---|
 | 1 | Definitions | 310 | Foundational model |
 | 1A | Electronic filing and service definitions (2026 overlay) | GN R.6975/2025 | Partial conditional e-Justice scope model; operational activation remains a factual dependency |
-| 1B | Electronic filing and service procedures (2026 overlay) | GN R.6975/2025 | Partial model |
+| 1B | Electronic filing and service procedures (2026 overlay) | GN R.6975/2025 | Partial e-Justice filing, service, outage and user-duty model; operational scope still conditional |
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
 | 3 | Registrar’s office hours | 391 | Partial Rule3RegistryAccess model |
 | 3A | Admission of advocates | 401 | Partial model |
@@ -97,7 +97,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 66 | Duration of writs of execution | 5944 | Partial writ duration model |
 | 67 | Tariff of court fees | 5953 | Partial model |
 | 67A | Costs | 5979 | Partial costs and scale model |
-| 68 | Tariff for sheriffs | 6039 | Partial model |
+| 68 | Tariff for sheriffs | 6039 | Partial sheriff tariff application and dispute model; full tariff item schedule remains open |
 | 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial model |
 | 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Partial model |
 | 70 | Taxation and tariff of fees of attorneys | 6524 | Partial model |
