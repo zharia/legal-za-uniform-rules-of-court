@@ -4216,12 +4216,38 @@ def ValidEJusticeSystemScope2026 (s : EJusticeSystemScope2026) : Prop :=
 structure EJusticeRegisteredUserReceipt2026 where
   recipientIsRegisteredUser : Prop
   recipientIsPartyOrOnRecordInMatter : Prop
-  documentReceivedThroughSystem : Prop
+  documentReceivedFromRegisteredUserThroughSystem : Prop
+  registrarSendsThroughSystem : Prop
+  courtSendsThroughSystem : Prop
+  serviceRequiredOnRegisteredUser : Prop
+  serviceThroughSystemAtRegisteredEmailAddress : Prop
+  deemedServiceAtRegisteredEmailAddress : Prop
 
 def ValidEJusticeRegisteredUserReceipt2026
     (r : EJusticeRegisteredUserReceipt2026) : Prop :=
-  r.documentReceivedThroughSystem →
-    (r.recipientIsRegisteredUser ∧ r.recipientIsPartyOrOnRecordInMatter)
+  (r.documentReceivedFromRegisteredUserThroughSystem →
+    (r.recipientIsRegisteredUser ∧ r.recipientIsPartyOrOnRecordInMatter)) ∧
+  (r.registrarSendsThroughSystem →
+    (r.recipientIsRegisteredUser ∧ r.recipientIsPartyOrOnRecordInMatter)) ∧
+  (r.courtSendsThroughSystem → r.recipientIsRegisteredUser) ∧
+  (r.serviceRequiredOnRegisteredUser ∧
+    r.serviceThroughSystemAtRegisteredEmailAddress →
+      r.deemedServiceAtRegisteredEmailAddress)
+
+theorem ejustice_registered_user_receipt_is_limited_to_matter_party_or_on_record
+    (r : EJusticeRegisteredUserReceipt2026)
+    (h : ValidEJusticeRegisteredUserReceipt2026 r)
+    (hReceived : r.documentReceivedFromRegisteredUserThroughSystem) :
+    r.recipientIsRegisteredUser ∧ r.recipientIsPartyOrOnRecordInMatter :=
+  h.1 hReceived
+
+theorem ejustice_registered_email_service_is_deemed_service
+    (r : EJusticeRegisteredUserReceipt2026)
+    (h : ValidEJusticeRegisteredUserReceipt2026 r)
+    (hRequired : r.serviceRequiredOnRegisteredUser)
+    (hSystem : r.serviceThroughSystemAtRegisteredEmailAddress) :
+    r.deemedServiceAtRegisteredEmailAddress :=
+  h.2.2.2 ⟨hRequired, hSystem⟩
 
 structure EJusticeAdjudication2026 where
   matterIssuedByEJusticeSystem : Prop
