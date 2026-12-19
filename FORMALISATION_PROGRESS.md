@@ -1449,7 +1449,9 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Modelled copies of prior application documents/trial pleadings, with the represented-party/attorney-possession exception.
 - [x] Modelled relation-back to commencement and preservation of prior valid steps following addition/substitution.
 - [x] Modelled representative succession by notice to parties and Registrar, with deemed substitution unless the court orders otherwise.
-- [x] Modelled a party's review application within 20 days after service and preserved the court's discretionary remedial power.
+- [x] Modelled a party's review application within 20 days after service, made court review orders conditional on an application, and constrained ancillary terms to a review disposition while preserving discretionary remedial power.
 - [x] Added `Rule15IntegratedPartyChange` with coherence conditions and negative examples for post-hearing notice without leave and late review.
-- [x] Rule 15 and the preceding Rule 14 integrated model passed the Lean build at [#50507199637](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507199637). The updated 2,711-declaration provenance inventory and Pages checks passed at [#50507452863](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507452863). A subsequent Rule 14 completeness addition (partnership/firm dissolution continuation) is undergoing its own Lean validation.
+- [x] Rule 15's initial integrated model and the preceding Rule 14 integrated model passed the Lean build at [#50507199637](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507199637). The updated 2,711-declaration provenance inventory and Pages checks passed at [#50507452863](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507452863). A subsequent Rule 14 completeness addition (partnership/firm dissolution continuation) is undergoing its own Lean validation.
 - [ ] Rule 15 remains partial pending complete Rule 40 interaction, costs/adjournment/remedial alternatives and adversarial timing tests.
+
+- [x] Added application-gated review orders and linked ancillary terms to an actual review disposition; current integrated build is being revalidated.
