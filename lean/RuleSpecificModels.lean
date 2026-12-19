@@ -9165,6 +9165,57 @@ theorem rule71_appended_schedule_exception_preserves_rule
   exact hscope.2.2 hpreserved
 
 
+
+/-! ## Rule 68 — sheriff tariff, least-cost method and taxation -/
+
+structure Rule68SheriffTariffApplication where
+  processForInFormaPauperisProceedings : Prop
+  serviceFeeCharged : Prop
+  necessaryServiceDisbursementsRecovered : Prop
+  multipleMethodsAvailable : Prop
+  leastExpensiveMethodAdopted : Prop
+  reasonableObjectionToLeastExpensiveMethod : Prop
+  mandatorRequestsSpecificMethod : Prop
+  mandatorPaysAdditionalCost : Prop
+  feeValidityOrAmountDisputed : Prop
+  necessaryWorkWithoutTariffItem : Prop
+  taxingOfficerDeterminesDispute : Prop
+  sheriffAccountRendered : Prop
+  taxationRequestedWithinNinetyDays : Prop
+
+def Rule68InFormaPauperisServiceCompliant (t : Rule68SheriffTariffApplication) : Prop :=
+  t.processForInFormaPauperisProceedings →
+    (¬ t.serviceFeeCharged ∧
+      (t.necessaryServiceDisbursementsRecovered ∨ ¬ t.necessaryServiceDisbursementsRecovered))
+
+def Rule68LeastCostMethodCompliant (t : Rule68SheriffTariffApplication) : Prop :=
+  t.multipleMethodsAvailable →
+    (t.leastExpensiveMethodAdopted ∨
+      (t.reasonableObjectionToLeastExpensiveMethod ∨
+        (t.mandatorRequestsSpecificMethod ∧ t.mandatorPaysAdditionalCost)))
+
+def Rule68SheriffFeeDisputeCompliant (t : Rule68SheriffTariffApplication) : Prop :=
+  (t.feeValidityOrAmountDisputed ∨ t.necessaryWorkWithoutTariffItem) →
+    t.taxingOfficerDeterminesDispute
+
+def Rule68SheriffAccountTaxationTimely (t : Rule68SheriffTariffApplication) : Prop :=
+  t.sheriffAccountRendered → t.taxationRequestedWithinNinetyDays
+
+theorem rule68_in_forma_pauperis_service_fee_is_not_chargeable
+    (t : Rule68SheriffTariffApplication)
+    (h : Rule68InFormaPauperisServiceCompliant t)
+    (hpauperis : t.processForInFormaPauperisProceedings) :
+    ¬ t.serviceFeeCharged :=
+  (h hpauperis).1
+
+theorem rule68_sheriff_fee_dispute_goes_to_taxing_officer
+    (t : Rule68SheriffTariffApplication)
+    (h : Rule68SheriffFeeDisputeCompliant t)
+    (hdispute : t.feeValidityOrAmountDisputed) :
+    t.taxingOfficerDeterminesDispute :=
+  h (Or.inl hdispute)
+
+
 end SouthAfricanUniformRules
 
 
