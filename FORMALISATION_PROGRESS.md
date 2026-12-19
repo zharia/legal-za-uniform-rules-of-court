@@ -1,23 +1,17 @@
-## Rule 53 review-notice service proof — 19 December 2026
+## Rule 53 current-law correction — GN R.6975/2025 — 19 December 2026
 
-- [x] Re-read the supplied Rule 53(1) source text and preserved its distinct recipients: the decision-maker (magistrate, presiding officer, chairperson or officer) and every other affected party.
-- [x] Added the notice-service theorem requiring both recipient classes when the Rule 53 review notice is received.
-- [x] Kept this as a focused Rule 53(1) predicate proof; it does not purport to formalise all seven subrules or to close Rule 53.
-- [x] Integrated Lean formalisation workflow passed on commit `b8b739eae56e8abf9a4bf52e5db42f10bd9fd412` (run [#50427743263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50427743263)).
-- [ ] Continue paragraph-level proofing of Rule 53(1)(a)–(b), subrules (2)–(7), their exceptions, deadlines, recipients and consequences; reconcile the 1967/1987/2015/2023 amendment chain against primary Gazette pages.
+- [x] Verified the primary Gazette, GN R.6975/2025, GG 53897, 24 December 2025, Rule 53 amendment at Gazette pp. 38–39; effective 30 January 2026.
+- [x] Updated the Rule 53(1) decision-maker scope to distinguish lower courts, tribunals, boards and officers performing judicial, quasi-judicial or administrative functions.
+- [x] Preserved the express requirement that the notice of motion be directed to and served on the decision-maker and all affected parties; the focused service theorem remains in place.
+- [x] Replaced the obsolete Rule 53(3) access abstraction with the 2026 three-channel copy-of-record model: e-Justice where operational and accessible; email where there is no e-Justice access and an email address has been chosen for service; or hard copy on payment of the prescribed copy charge.
+- [x] Modelled the applicant's return of necessary record portions to the registrar through e-Justice, email or hard-copy lodgement, and retained the transcription-costs-in-the-cause rule.
+- [x] Added a theorem extracting the 2026 record-access channel conditions.
+- [ ] Add explicit positive and negative executable witnesses for each access channel and its boundary conditions; audit whether any transitional/operational exceptions require further state.
+- [ ] Complete paragraph-level Rule 53(1)(a)–(b), subrules (2)–(7), and the 1967/1987/2015/2023/2026 amendment chain. The present work does not close Rule 53.
+- [ ] Reconcile the updated Rule 53 model with the ontology, provenance index and public guide.
 
-**Source boundary:** The supplied consolidation's Rule 53(1) expressly directs notice to the decision-maker and all affected parties. Rule 53(1)(b) separately requires dispatch of the record and reasons to the registrar within 15 days after receipt, with notification to the applicant. The present theorem proves only the recipient requirement. The consolidation records the 2023 substitution of paragraph (1)(b) by GN R.3397/2023, effective 19 June 2023. This entry is not a primary-Gazette page-image proof or independent legal review.
+**Primary source:** [GN R.6975/2025, GG 53897](https://www.ocj.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf), Rule 53 amendment, Gazette pp. 38–39. Rule 53(1) wording and paragraph (b) were substituted; subrule (3) was replaced. Effective date: 30 January 2026. The model is limited to the specified requirements and is not an independent legal opinion.
 
-## Rule 49(13) 2026 appeal-security amendment — 19 December 2026
-
-- [x] Read the primary Gazette instrument GN R.7532, GG 54757 (29 May 2026), effective 3 July 2026.
-- [x] Added a typed Rule 49 appeal-security forum and predicates for good cause, an application by a party desiring security, a court order, and the registrar's duty to fix the amount.
-- [x] Added Lean propositions establishing that security is not an automatic precondition, that an application requires good cause, and that the registrar fixes the amount when security is ordered.
-- [x] First CI attempt exposed an invalid projection in the good-cause proof; corrected the proof to apply the implication before projecting its conjunction. The corrected seven-module build and unfinished-proof/axiom guard passed in [CI #50405565584](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50405565584).
-- [x] Added a negative regression witness showing that lodging the appeal record, by itself, does not recreate the superseded automatic-security prerequisite. The distinct Rule 49(7) record/set-down requirements remain separate from Rule 49(13) security.
-- [ ] Audit Rule 49 record lodging and security against all applicable local practice directives. The model now explicitly separates Rule 49(7) record/set-down requirements from Rule 49(13) application-based security; division-specific directives are not yet exhaustively catalogued.
-
-Primary source: [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf), especially Gazette pp. 260–262. The amendment replaces the former automatic-security wording in Rule 49(13)(a) and the former agreement/default amount mechanism in paragraph (b).
 
 # Lean formalisation progress
 ## Continuation audit — 18 December 2026
