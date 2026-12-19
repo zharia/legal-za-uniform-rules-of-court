@@ -537,8 +537,8 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Added six declarations for closing-reply advocate limits, third-party/counterclaim evidence order, and record/transcript certification and deemed-correctness safeguards.
 - [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,954 declarations.
-- [ ] Rule 39 Lean build is running in [#50513533908](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513533908).
-- [x] Pages/provenance/browser validation passed in [#50513492811](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513492811) before the final transcript-order refinement.
+- [x] Rule 39 Lean build passed in [#50513533908](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513533908), including the final transcript-order refinement.
+- [ ] Pages/provenance/browser validation must be rerun for the final transcript-order refinement; the earlier batch passed in [#50513492811](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513492811).
 - [ ] Rule 39 remains Partial pending full third-party order, transcript remedies, transfer conditions and adversarial tests.
 
 
