@@ -1201,6 +1201,7 @@ structure Rule60CertifiedTranslationEffect where
   interestsOfJusticeException : Prop
   alternativeTranslatorCompetentToCourtsSatisfaction : Prop
   alternativeTranslationCertifiedCorrect : Prop
+  courtAdmitsAlternativeTranslation : Prop
 
 def Rule60TranslationCompliant (t : Rule60CertifiedTranslationEffect) : Prop :=
   (t.swornTranslationProducedInProceedings →
@@ -1208,7 +1209,8 @@ def Rule60TranslationCompliant (t : Rule60CertifiedTranslationEffect) : Prop :=
       t.translationPrimaFacieCorrect ∧ t.translationAdmissibleOnProduction)) ∧
   ((t.noSwornTranslatorAvailable ∨ t.interestsOfJusticeException) →
     (t.alternativeTranslatorCompetentToCourtsSatisfaction ∧
-      t.alternativeTranslationCertifiedCorrect))
+      t.alternativeTranslationCertifiedCorrect ∧
+      t.courtAdmitsAlternativeTranslation))
 
 structure Rule61InterpreterSafeguardsAndCosts where
   evidenceNotSufficientlyUnderstood : Prop
@@ -1216,7 +1218,9 @@ structure Rule61InterpreterSafeguardsAndCosts where
   interpreterSwornToInterpretFaithfully : Prop
   courtElectsToTestInterpreter : Prop
   partyRequestsCompetenceInquiryOnReasonableGrounds : Prop
+  courtConsidersInquiryExpedient : Prop
   courtSatisfiedAsToCompetenceAndIntegrity : Prop
+  competenceAndIntegrityTestedByEvidenceOrOtherwise : Prop
   interpretationServiceEmployed : Prop
   officialLanguageEvidence : Prop
   partyRepresentativeRequiresInterpretation : Prop
@@ -1228,9 +1232,11 @@ def Rule61InterpreterAndCostsCompliant
     (i : Rule61InterpreterSafeguardsAndCosts) : Prop :=
   (i.evidenceNotSufficientlyUnderstood →
     (i.interpreterCompetent ∧ i.interpreterSwornToInterpretFaithfully)) ∧
-  ((i.courtElectsToTestInterpreter ∨
-      i.partyRequestsCompetenceInquiryOnReasonableGrounds) →
-    i.courtSatisfiedAsToCompetenceAndIntegrity) ∧
+  (i.courtElectsToTestInterpreter →
+    ((i.courtConsidersInquiryExpedient ∨
+        i.partyRequestsCompetenceInquiryOnReasonableGrounds) ∧
+      i.courtSatisfiedAsToCompetenceAndIntegrity ∧
+      i.competenceAndIntegrityTestedByEvidenceOrOtherwise)) ∧
   (i.interpretationServiceEmployed →
     (i.officialLanguageEvidence ∧ i.partyRepresentativeRequiresInterpretation →
       (i.courtOrdersDifferentCostsAllocation ∨
