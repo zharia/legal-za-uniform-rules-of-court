@@ -4035,3 +4035,39 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule13_integrated_separation_order_requires_joined_applicant (L10785)
 
 **Proof boundary:** unifies the core Form 7/sheriff-service/timing/defended-third-party/party-status/notice predicates with the incorporated Rule 17/18 statement, third-party pleading and Rule 24 reconvention limits, further-pleading role allocation, existing-party notice and separation models. Coherence equations tie the shared notice, party-status, pleading, reconvention, role, and separation facts together. This is an integrated structural model, not a claim of exhaustive Rule 13 semantics.
+
+
+### lean/RuleSpecificModels.lean — Rule 14 — interpretation, particulars, status, execution and reciprocal routes
+
+**Declarations:** 27  
+**Rule/source references:** [Rule 14, source transcription lines 1306–1405](../Uniform-Rules-of-Court.md#L1306-L1405).
+
+- structure Rule14Interpretation (L10831)
+- def Rule14InterpretationValid (L10840)
+- theorem rule14_interpretation_preserves_relevant_date_and_application_scope (L10848)
+- structure Rule14PartnerParticularsTimingAndNotice (L10856)
+- def Rule14PartnerParticularsTimingValid (L10867)
+- theorem rule14_partner_particulars_notice_requires_concurrent_form8_and_affidavit (L10879)
+- structure Rule14PartnerStatusAndEstoppel (L10891)
+- def Rule14PartnerStatusAndEstoppelValid (L10899)
+- def Rule14CourtMayDeterminePartnerStatusInLimine (L10904)
+- def Rule14StatusDeterminationNormativeForce (L10908)
+- theorem rule14_status_determination_power_is_discretionary (L10910)
+- theorem rule14_form8_service_deems_person_a_party (L10913)
+- structure Rule14ExecutionAfterEntityAssets (L10919)
+- def Rule14ExecutionAfterEntityAssetsValid (L10926)
+- theorem rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status (L10934)
+- structure Rule14ReciprocalApplications (L10944)
+- def Rule14ReciprocalApplicationsValid (L10954)
+- theorem rule14_reciprocal_routes_apply_to_defendants_and_association_members (L10966)
+- structure Rule14AssociationParticularsTiming (L10975)
+- def Rule14AssociationParticularsTimingValid (L10983)
+- theorem rule14_association_particulars_due_within_ten_days (L10991)
+- structure Rule14Rule21CrossReference (L10997)
+- def Rule14Rule21CrossReferenceValid (L11002)
+- theorem rule14_particulars_routes_apply_rule21_subrule_four (L11007)
+- structure Rule14DissolutionContinuationFacts (L11014)
+- def Rule14DissolutionContinuationForAssociationMemberValid (L11021)
+- theorem rule14_association_member_continuation_follows_subrule_ten_a (L11029)
+
+**Proof boundary:** formalises the defined terms and relevant date; partnership/firm particulars notice before or after judgment, ten-day response, concurrent Form 8 service and affidavit; deemed-party status, disputed status and discretionary in-limine determination; execution first against partnership assets and then against private assets where partner/estoppel status is established; reciprocal firm/partnership and association routes; association particulars and ten-day compliance; Rule 21(4) cross-application; and continuation against association members/servants/agents after dissolution/discontinuance. Rule 14 remains partial pending integrated state, full status/estoppel interaction, and adversarial execution/reciprocity tests.
