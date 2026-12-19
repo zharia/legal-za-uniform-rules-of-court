@@ -4071,3 +4071,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_association_member_continuation_follows_subrule_ten_a (L11027)
 
 **Proof boundary:** formalises the defined terms and relevant date; partnership/firm particulars notice before or after judgment, ten-day response, concurrent Form 8 service and affidavit; deemed-party status, disputed status and discretionary in-limine determination; execution first against partnership assets and then against private assets where partner/estoppel status is established; reciprocal firm/partnership and association routes; association particulars and ten-day compliance; Rule 21(4) cross-application; and continuation against association members/servants/agents after dissolution/discontinuance. Rule 14 remains partial pending integrated state, full status/estoppel interaction, and adversarial execution/reciprocity tests.
+
+
+### lean/RuleSpecificModels.lean — Rule 14 — integrated entity proceeding
+
+**Declarations:** 5  
+**Rule/source references:** [Rule 14, source transcription lines 1306–1405](../Uniform-Rules-of-Court.md#L1306-L1405).
+
+- structure Rule14IntegratedProceeding (L11065)
+- def Rule14IntegratedProceedingCoherent (L11076)
+- def ValidRule14IntegratedProceeding (L11110)
+- theorem rule14_integrated_proceeding_preserves_component_obligations (L11130)
+- theorem rule14_integrated_private_execution_requires_prior_entity_execution (L11151)
+
+**Proof boundary:** joins the core entity facts to interpretation, particulars/Form 8, deemed-party and status-dispute, execution, reciprocal application, association particulars, Rule 21(4), and association-member continuation models. Coherence equations prevent the base proceeding facts and supplementary models from describing divergent particulars, notice, status, execution and association-information states. Rule 14 remains partial pending full status/estoppel evidence and edge-case coverage.
