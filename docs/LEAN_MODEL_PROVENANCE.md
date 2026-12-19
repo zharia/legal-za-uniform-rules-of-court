@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 3025 declarations across 193 module/section groups; 183 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 3023 declarations across 193 module/section groups; 183 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1788 |
+| lean/RuleSpecificModels.lean | 1786 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 376 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **3025** |
+| **Total** | **3023** |
 
 ## Declaration-by-declaration inventory
 
@@ -1402,7 +1402,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 49(1) — leave application and reasons request
 
-**Declarations:** 8  
+**Declarations:** 6  
 **Rule/source references:** [Rule 49, source lines 4796–4985](../Uniform-Rules-of-Court.md#L4796); GN R.6975/2025, GG 53897, effective 30 January 2026.
 
 - structure Rule49LeaveApplication2026 (L14299)
@@ -1411,10 +1411,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule49_reasons_request_has_separate_ten_day_limit (L14345)
 - theorem rule49_leave_hearing_uses_same_division_judge_if_presiding_judge_unavailable (L14351)
 - inductive Rule49DeletedSubrule2026 (L14362)
-- def Rule49DeletedFrom2026 (L14370)
-- theorem rule49_deleted_subrules_are_not_current_obligations (L14373)
 
-**Proof boundary:** captures the current 15-day leave application clock (including later reasons and good-cause extension), the separate ten-day reasons request where the order stipulates an application, registrar-arranged hearing with written notice, the presiding judge and same-division fallback. The deletion ledger marks former subrules (5), (7)(c), (7)(d), (12) and (14) as historical-only after GN R.6975. The deletion marker theorem is a provenance/status witness, not a substantive legal consequence.
+**Proof boundary:** captures the current 15-day leave application clock (including later reasons and good-cause extension), the separate ten-day reasons request where the order stipulates an application, registrar-arranged hearing with written notice, the presiding judge and same-division fallback. The deletion ledger marks former subrules (5), (7)(c), (7)(d), (12) and (14) as historical-only after GN R.6975. The deletion ledger is a historical-version index only; it does not purport to prove legal effect.
 
 ### lean/RuleSpecificModels.lean — Rule 1B — registered-user and service-desk duties
 
