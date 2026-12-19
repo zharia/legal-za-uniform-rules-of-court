@@ -15,12 +15,15 @@
 - [x] Each active form row records Schedule, identifier, explicit Rule references, controlling source/version and working transcription location. Form 25's narrow primary-page proof and the Form 16B field discrepancy are distinguished; all other full page-image/schema work remains open.
 - [x] Each amendment row joins chronology identity/publication/effective-date data to its impact-map status. Five older tariff instruments remain identified as secondary-source-only impact mappings.
 - [x] Each Division row records the official index, material identified and current coverage qualification. The matrix explicitly records that seat-level enumeration is not yet complete.
-- [x] Recorded the GN R.2170/R.2171 and GN R.3553 date/identity discrepancies without silently resolving them.
+- [x] Initially recorded the GN R.2170/R.2171 and GN R.3553 date issues without silently resolving them.
+- [x] Subsequently inspected the Gazette 8405 scan reproduction: GN R.2170 is the separate Appellate Division rules notice; GN R.2171 is the Uniform Rules amendment inserting Rule 43(8) and substituting Rule 70. Corrected the chronology and impact map from R.2170 to R.2171.
+- [x] Reconciled GN R.3553's 17 October 1969 notice/publication date with its 1 November 1969 commencement date; these are distinct dates, not a contradiction. Original Gazette 2543 page-image proof remains open.
 - [x] Corrected the stale Western Cape retrieval statement in `docs/LOCAL_DIVISION_DIRECTIVES.md`: the official 16-page PDF is retrieved and digested; page proof and prior-text comparison remain open.
 - [x] Enumerated all 16 main/local seats across the nine Divisions from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
 - [ ] Reconcile each seat to its registry, local directive set, Court Online/Caselines status, circuit sittings and local calendars.
 - [ ] Independently verify the full inventory against the live repository tree and reconcile primary-source availability, version dates and exact impacts.
-- [ ] Resolve or retain evidenced blockers for the two historical Gazette identity/date discrepancies and five secondary-only tariff attributions.
+- [ ] Retrieve and page-proof original Gazette 2543 for GN R.3553's operative text; retain its publication and commencement dates as separate fields.
+- [ ] Retrieve and page-proof the five older tariff instruments still attributed through secondary sources.
 - [ ] Freeze the M0 baseline SHA only after all M0 exit conditions are met.
 
 ### High Court seat jurisdiction baseline — GN 7648/2026 — 19 December 2026
