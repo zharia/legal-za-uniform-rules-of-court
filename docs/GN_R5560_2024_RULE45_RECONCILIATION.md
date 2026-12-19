@@ -57,7 +57,13 @@ They have different subrule locations and scopes. The Lean model now has separat
 - Rule 45(12): distinguished sheriff's mandatory notification from creditor's optional show-cause step, court power from actual court order, admitted-part execution from adjudication of the disputed balance, and discretionary alternative debt disposal from a mandatory sale.
 - Added boundary theorems for the personal-demand notice trigger, two distinct sheriff-notice periods, third-party interest notices, lien notices, and the non-application of ordinary public-auction/CPA requirements to the separate perishable-goods route.
 
-## 5. Remaining work
+## 5. Validation evidence
+
+- Full seven-module Lean build and unfinished-proof/axiom guard passed: [workflow #50525666281](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50525666281), including all 19 Lake build jobs.
+- Pages JavaScript/index/navigation/guide/static-asset/legal-source checks, exact 3,005-declaration provenance validation and Chromium desktop/mobile browser acceptance passed: [workflow #50525703604](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50525703604).
+- The only Lean warning is an unrelated pre-existing unused binder at `lean/RuleSpecificModels.lean:6772`.
+
+## 6. Remaining work
 
 - Verify all unchanged Rule 45 text and the pre-2024 amendment chain, not only the clauses amended by GN R.5560.
 - Check Rule 45(8)(a) party mapping for each type of lease/security and the registration trigger.
@@ -66,7 +72,7 @@ They have different subrule locations and scopes. The Lean model now has separat
 - Review garnishee disputes, third-party interests, costs, cession and withdrawal remedies against case law and practice.
 - Complete independent practitioner review and retain Rule 45 as **Partial** until then.
 
-## 6. Source references
+## 7. Source references
 
 - [GN R.5560/2024, official Department of Justice PDF (English Gazette pp. 17–26)](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf).
 - [Department of Justice Rules Board notices index](https://justice.gov.za/rules_board/RB_Notices.html).
