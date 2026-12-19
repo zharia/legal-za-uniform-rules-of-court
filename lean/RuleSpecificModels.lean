@@ -3,9 +3,9 @@ import ProceduralFramework
 /-!
 # Source-specific procedural models
 
-The declarations below encode selected operative requirements verbatim in
-substance from the identified provisions of the supplied 4 July 2025
-consolidation. They are deliberately limited to the conditions represented;
+The declarations below encode selected operative requirements in substance
+from the 4 July 2025 consolidation baseline and separately identified later
+Gazette overlays. They are deliberately limited to the conditions represented;
 they do not claim to model every exception or subrule of each Rule.
 -/
 
