@@ -1663,6 +1663,33 @@ theorem ejustice_legacy_case_requires_agreement_or_judicial_direction
     · cases hConventional
     · exact hElectronic.2
 
+/-! Rule 1B(10)(b): where a pre-existing case is moved to e-Justice by party
+agreement or judicial direction, each party scans hard-copy documents to PDF
+and uploads them to the system. -/
+structure EJusticeLegacyCaseTransition2026 where
+  context : EJusticeCourtContext
+  hardCopiesScannedAndConvertedToPDF : Prop
+  hardCopiesUploadedToEJustice : Prop
+
+def ValidEJusticeLegacyCaseTransition2026
+    (t : EJusticeLegacyCaseTransition2026) : Prop :=
+  (t.context.caseCommencedBeforeSystem ∧
+    (t.context.partiesAgreeToEJustice ∨
+      t.context.presidingJudgeDirectsEJustice)) →
+    (t.hardCopiesScannedAndConvertedToPDF ∧
+      t.hardCopiesUploadedToEJustice)
+
+theorem ejustice_legacy_case_migration_requires_scan_and_upload
+    (t : EJusticeLegacyCaseTransition2026)
+    (h : ValidEJusticeLegacyCaseTransition2026 t)
+    (hLegacy : t.context.caseCommencedBeforeSystem)
+    (hTransition : t.context.partiesAgreeToEJustice ∨
+      t.context.presidingJudgeDirectsEJustice) :
+    t.hardCopiesScannedAndConvertedToPDF ∧
+      t.hardCopiesUploadedToEJustice :=
+  h ⟨hLegacy, hTransition⟩
+
+
 structure EJusticeServiceContext where
   servingPartyRegistered : Prop
   recipientRegistered : Prop
