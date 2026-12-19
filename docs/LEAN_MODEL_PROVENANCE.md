@@ -2662,7 +2662,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 2 — sittings, term boundaries and recess
 
 **Declarations:** 31  
-**Rule/source references:** [GN R.1343/2019, GG 42773, 18 October 2019, effective 22 November 2019, Rule 2(1)–(5), pp. 30–31](https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf)
+**Rule/source references:** [GN R.1343/2019, GG 42773, 18 October 2019, Rule 2(1)–(5), pp. 30–31; commencement date 22 November 2019 per consolidated amendment annotation](https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf)
 
 - structure Rule2CourtSittings (L5576)
 - def ValidRule2CourtSittings (L5603)
