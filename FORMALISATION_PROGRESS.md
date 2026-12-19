@@ -794,3 +794,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 
 - [x] Retrieved the official Judiciary-hosted GN R.317/2015 Gazette, GG 38694, 17 April 2015, and verified the express repeal of Rule 49(11), effective 22 May 2015.
 - [x] Recorded the repeal as a primary-source fact and linked it to the later GN R.6975/2025 deletion of former subrule (12), which depended on the repealed subrule.
+
+
+## Rule 49 current-rule coverage boundary closed
+
+- [x] All currently operative Rule 49 subrules (1)–(10), (13), and (15)–(18) now have typed procedural predicates; deleted/repealed (5), (7)(c)–(d), (11), (12) and (14) are recorded as non-operative.
+- [x] The relevant amendment chain is source-cross-checked against primary Gazettes R.2642/1987, R.472/2013, R.317/2015, R.6975/2025 and R.7532/2026.
+- [ ] Original 1965 Rule 49 text still requires independent page-image proofing paragraph by paragraph; independent South African practitioner validation also remains outstanding. The current-rule model/overlay work is closed subject to these explicit limitations.
