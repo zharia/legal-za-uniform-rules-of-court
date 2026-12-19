@@ -1640,3 +1640,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Lean compilation and unfinished-proof checks passed in [run #50513747388](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513747388).
 - [ ] Pages/provenance/browser validation is queued in [run #50513982539](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513982539).
 - [ ] Rule 40 remains Partial pending full registrar workflow, judicial discretion, detailed costs and adversarial tests.
+
+
+## Rule 41 — withdrawal, abandonment and settlement refinement — 19 December 2026
+
+- [x] Re-audited the model against Rule 41(1)–(4) in the supplied consolidation (source lines 3660–3694).
+- [x] Corrected the abandonment compliance predicate to require the stated legal effect: the abandoned part of the decision or judgment has no further effect.
+- [x] Reconciled the two costs routes: costs consent in the withdrawal notice leads to taxation on the other party's request; absent consent, the other party has a permissive on-notice court application. The latter is not modelled as an automatic or mandatory order.
+- [x] Kept settlement enforcement conditional on a written, signed and unperformed settlement and at least five days' notice to all interested parties.
+- [x] Added Rule 41 concepts and relationships to the canonical ontology; updated the Rule semantic register and completion matrix.
+- [ ] The precise court-order effect of costs consent, the interaction of settlement enforcement with prior withdrawal, and discontinuance/postponement edge cases still require additional predicates and tests. Rule 41 remains Partial.
