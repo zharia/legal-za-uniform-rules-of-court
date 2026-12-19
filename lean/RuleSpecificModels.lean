@@ -6046,13 +6046,16 @@ structure Rule4DomesticServiceReturnDetails where
 
 def Rule4DomesticServiceReturnDetailsCompliant
     (r : Rule4DomesticServiceReturnDetails) : Prop :=
-  match r.method with
-  | .residenceOrBusiness | .employment | .domiciliumRecipient |
-    .domiciliumLeftWhenAbsent | .companyResponsibleEmployee |
-    .companyAffixedWhenNoEmployee | .companyOtherLawfulMethod |
-    .partnershipBusiness | .partnershipResponsiblePerson =>
-      r.sheriffReturnStatesMannerAndCircumstances
-  | _ => True
+  (r.method = .residenceOrBusiness ∨
+    r.method = .employment ∨
+    r.method = .domiciliumRecipient ∨
+    r.method = .domiciliumLeftWhenAbsent ∨
+    r.method = .companyResponsibleEmployee ∨
+    r.method = .companyAffixedWhenNoEmployee ∨
+    r.method = .companyOtherLawfulMethod ∨
+    r.method = .partnershipBusiness ∨
+    r.method = .partnershipResponsiblePerson) →
+    r.sheriffReturnStatesMannerAndCircumstances
 
 theorem rule4_specified_substituted_domestic_service_requires_detailed_return
     (r : Rule4DomesticServiceReturnDetails)
@@ -6066,8 +6069,8 @@ theorem rule4_specified_substituted_domestic_service_requires_detailed_return
       r.method = .companyOtherLawfulMethod ∨
       r.method = .partnershipBusiness ∨
       r.method = .partnershipResponsiblePerson) :
-    r.sheriffReturnStatesMannerAndCircumstances := by
-  cases r.method <;> simp_all [Rule4DomesticServiceReturnDetailsCompliant]
+    r.sheriffReturnStatesMannerAndCircumstances :=
+  h hm
 
 inductive Rule4ServiceDocumentKind
   | civilSummonsOrderOrNotice
