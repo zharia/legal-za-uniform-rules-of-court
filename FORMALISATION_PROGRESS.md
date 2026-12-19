@@ -923,3 +923,14 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 18: modelled pleading signatures, titles, numbering, distinct averments, material-fact particularity, substantive denials, written/oral contract particulars, divorce particulars, damages and injury/death details, implied-term pleading exception, and Rule 30 irregular-step consequence. Corrected the model so damage component particulars are conditional on practicability and optional contact details are conditional on availability.
 - [x] Added 74 Lean declarations; updated the provenance inventory and source-line references. Total inventory now 1,915 declarations, including 893 in `RuleSpecificModels.lean`.
 - [ ] The new Rules 4, 8, 10, 17 and 18 models remain partial. Rule 4 foreign/State routes, Rule 8 set-down and security details, Rule 10 conditional joinder and cost orders, Rule 17(4) party particulars, and exhaustive Rule 18 validation remain outstanding, alongside full primary-Gazette amendment/image verification.
+
+
+### Further procedural Rules formalisation — 19 December 2026
+
+- [x] Rule 11: modelled separate actions, party application, notice to interested parties, convenience threshold and consolidated-action consequences.
+- [x] Rule 12: added an explicit any-stage intervention application and leave predicate alongside the earlier entitlement/notice model.
+- [x] Rule 13: modelled third-party claim grounds, Form 7, sheriff service, copies of pleadings, registrar and existing-party notice, before/after close-of-pleadings routes, leave after close, and defended-third-party notification.
+- [x] Rule 14: modelled own-name entity proceedings, partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution sequence and continuation after dissolution/discontinuance.
+- [x] Rules 20–25: modelled declaration trigger/content, trial particulars, plea timing/content, exception and strike-out gates, reconvention, and replication/further-pleading deadlines.
+- [x] Added 58 declarations; declaration inventory now 1,973 total and 951 in `RuleSpecificModels.lean`. Provenance and the CI total guard have been updated.
+- [ ] These Rules remain partial. Rule 13 party-status/pleading rights, Rule 14 all entity definitions and status/estoppel routes, Rule 21 costs, Rule 22 deemed admissions and reconvention postponement, Rule 23 set-down clocks, Rule 24 conditional counterclaims, and Rule 25 full closure mechanics require further modelling and negative tests.
