@@ -17,14 +17,14 @@ conversion and are linked to their Gazette source in the amendment register.
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
 | 3 | Registrar’s office hours | 391 | Partial Rule3RegistryAccess model |
 | 3A | Admission of advocates | 401 | Partial model |
-| 4 | Service | 461 | Partial model |
+| 4 | Service | 461 | Partial Rule4 domestic service model |
 | 4A | Delivery of documents and notices | 739 | Partial model |
 | 5 | Edictal citation | 766 | Partial Rule5 leave-route model |
 | 6 | Applications | 792 | Partial model |
 | 7 | Power of attorney | 1019 | Partial model |
-| 8 | Provisional sentence | 1061 | Partial model |
+| 8 | Provisional sentence | 1061 | Partial Rule8 provisional sentence model |
 | 9 | Repealed | 1128 | Repealed by GN 992, G. 35932, effective 1 January 2013 |
-| 10 | Joinder of parties and causes of action | 1135 | Partial model |
+| 10 | Joinder of parties and causes of action | 1135 | Expanded partial Rule10 joinder model |
 | 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
 | 11 | Consolidation of actions | 1209 | Partial model |
 | 12 | Intervention of persons as plaintiffs or defendants | 1225 | Partial model |
@@ -33,8 +33,8 @@ conversion and are linked to their Gazette source in the amendment register.
 | 15 | Change of parties | 1406 | Partial model |
 | 16 | Representation of parties | 1444 | Partial model |
 | 16A | Submissions by an amicus curiae | 1500 | Partial model |
-| 17 | Summons | 1560 | Partial model |
-| 18 | Rules relating to pleading generally | 1634 | Partial model |
+| 17 | Summons | 1560 | Partial Rule17 summons model |
+| 18 | Rules relating to pleading generally | 1634 | Partial Rule18 pleading model |
 | 19 | Notice of intention to defend | 1721 | Partial model |
 | 20 | Declaration | 1784 | Partial model |
 | 21 | Further particulars | 1801 | Partial model |
