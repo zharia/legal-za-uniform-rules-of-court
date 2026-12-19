@@ -11035,7 +11035,7 @@ theorem rule41a_joint_minute_must_be_filed_with_registrar
     (m : Rule41AMediationProcess2025)
     (h : Rule41AMediationCompletionAndMinuteCompliant m) :
     m.jointMinuteFiledWithRegistrar :=
-  h.2.2.2.2.2
+  h.2.2.2.2.2.2
 
 
 end SouthAfricanUniformRules
