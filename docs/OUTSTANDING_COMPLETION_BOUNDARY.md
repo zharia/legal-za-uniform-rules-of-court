@@ -423,3 +423,4 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Rule 26 recess-day arithmetic; Rule 27 extension/condonation/revival discretion; Rule 28 amendment-cost default and discretionary leave; Rule 30 discretionary court remedies.
 - [ ] Integrate the recess clock into bar calculation and connect extension relief to bar state; add adversarial boundary tests. Rules 26–30 remain partial; declaration inventory 2,778.
+- [x] Lean build passed at [#50509712834](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509712834). [Pages/provenance check](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509825006) remains in progress.
