@@ -1358,6 +1358,60 @@ def ValidPrincipalCaseEntry (p : PrincipalCaseEntry) : Prop :=
     (p.provisionalSentenceBecameFinalJudgment ∧
       (p.plaintiffSecurityFurnished → p.plaintiffSecurityLapsed)))
 
+/-! Rule 8(11): timely notice converts the summons to a combined summons;
+failure of either prescribed step makes the provisional sentence final and
+causes the plaintiff's security to lapse. -/
+
+structure Rule8PrincipalCasePleadingSequence where
+  provisionalSentenceGranted : Prop
+  defendantEntitledAndWishesToEnter : Prop
+  noticeDeliveredWithinTwoMonths : Prop
+  summonsDeemedCombinedSummons : Prop
+  pleaDeliveredWithinTenDaysAfterNotice : Prop
+  provisionalSentenceIpsoFactoFinal : Prop
+  plaintiffSecurityWasGiven : Prop
+  plaintiffSecurityLapses : Prop
+
+def ValidRule8PrincipalCasePleadingSequence
+    (s : Rule8PrincipalCasePleadingSequence) : Prop :=
+  (s.provisionalSentenceGranted ∧ s.defendantEntitledAndWishesToEnter →
+    (s.noticeDeliveredWithinTwoMonths →
+      (s.summonsDeemedCombinedSummons ∧
+        (s.provisionalSentenceIpsoFactoFinal →
+          s.plaintiffSecurityLapses) ∧
+        (s.plaintiffSecurityWasGiven ∧
+          s.provisionalSentenceIpsoFactoFinal →
+            s.plaintiffSecurityLapses)) ∧
+      (s.summonsDeemedCombinedSummons →
+        (s.pleaDeliveredWithinTenDaysAfterNotice ∨
+          s.provisionalSentenceIpsoFactoFinal))) ∧
+  (s.provisionalSentenceGranted ∧
+      (¬ s.noticeDeliveredWithinTwoMonths ∨
+        (s.noticeDeliveredWithinTwoMonths ∧
+          ¬ s.pleaDeliveredWithinTenDaysAfterNotice)) →
+    (s.provisionalSentenceIpsoFactoFinal ∧
+      (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses)))
+
+theorem rule8_11_timely_notice_deems_combined_summons
+    (s : Rule8PrincipalCasePleadingSequence)
+    (h : ValidRule8PrincipalCasePleadingSequence s)
+    (hentry : s.provisionalSentenceGranted ∧
+      s.defendantEntitledAndWishesToEnter)
+    (hnotice : s.noticeDeliveredWithinTwoMonths) :
+    s.summonsDeemedCombinedSummons :=
+  (h.1 hentry hnotice).1
+
+theorem rule8_11_failure_of_notice_or_plea_makes_sentence_final
+    (s : Rule8PrincipalCasePleadingSequence)
+    (h : ValidRule8PrincipalCasePleadingSequence s)
+    (hfailure : s.provisionalSentenceGranted ∧
+      (¬ s.noticeDeliveredWithinTwoMonths ∨
+        (s.noticeDeliveredWithinTwoMonths ∧
+          ¬ s.pleaDeliveredWithinTenDaysAfterNotice))) :
+    s.provisionalSentenceIpsoFactoFinal ∧
+      (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses) :=
+  h.2 hfailure
+
 
 
 structure ProvisionalSentenceAdmission where
