@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2412 declarations across 189 module/section groups; 156 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2434 declarations across 192 module/section groups; 159 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1390 |
+| lean/RuleSpecificModels.lean | 1412 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2412** |
+| **Total** | **2434** |
 
 ## Declaration-by-declaration inventory
 
@@ -3655,16 +3655,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 10  
 **Rule/source references:** [Rule 19, source transcription lines 1721–1785](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1721-L1785).
 
-- structure Rule19NoticeToDefend (L10644)
-- def Rule19OrdinaryNoticeCompliant (L10667)
-- def Rule19StateNoticeCompliant (L10671)
-- def Rule19ServiceAddressCompliant (L10675)
-- def Rule19AlternativeServiceCompliant (L10681)
-- def Rule19LateNoticeAndCosts (L10685)
-- theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens (L10690)
-- def Rule19NoWaiverOfJurisdictionOrIrregularity (L10701)
-- theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection (L10705)
-- theorem rule19_late_notice_after_default_application_carries_costs (L10712)
+- structure Rule19NoticeToDefend (L10646)
+- def Rule19OrdinaryNoticeCompliant (L10669)
+- def Rule19StateNoticeCompliant (L10673)
+- def Rule19ServiceAddressCompliant (L10677)
+- def Rule19AlternativeServiceCompliant (L10683)
+- def Rule19LateNoticeAndCosts (L10687)
+- theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens (L10692)
+- def Rule19NoWaiverOfJurisdictionOrIrregularity (L10703)
+- theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection (L10707)
+- theorem rule19_late_notice_after_default_application_carries_costs (L10714)
 
 **Proof boundary:** Models ordinary ten-day period with seasonal exclusion, State/official twenty-day minimum and court-shortening route, service-address and electronic-address particulars, alternative service consent/court route, late notice before default judgment and costs, and non-waiver of jurisdiction/irregularity objections. Cross-rule default judgment and service interactions remain open.
 
@@ -3679,8 +3679,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule7AppealPowerCompliant (L10614)
 - def Rule7PowerExecutionCompliant (L10619)
 - def Rule7StateAttorneyExemption (L10624)
-- theorem rule7_attorney_appeal_setdown_requires_filed_power (L10628)
-- theorem rule7_power_signed_for_party_requires_proof_of_signing_authority (L10635)
+- theorem rule7_attorney_appeal_setdown_requires_filed_power (L10630)
+- theorem rule7_power_signed_for_party_requires_proof_of_signing_authority (L10637)
 
 **Proof boundary:** models default non-filing of a power of attorney, ten-day authority dispute and good-cause leave route, cessation/verification after dispute, appeal set-down and advocate-instruction filing, proper execution and proof of representative signature authority, and State Attorney exemption. Further exceptions and interactions remain open.
 
