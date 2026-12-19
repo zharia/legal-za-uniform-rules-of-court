@@ -1375,16 +1375,12 @@ structure Rule8PrincipalCasePleadingSequence where
 def ValidRule8PrincipalCasePleadingSequence
     (s : Rule8PrincipalCasePleadingSequence) : Prop :=
   (s.provisionalSentenceGranted ∧ s.defendantEntitledAndWishesToEnter →
-    (s.noticeDeliveredWithinTwoMonths →
-      (s.summonsDeemedCombinedSummons ∧
-        (s.provisionalSentenceIpsoFactoFinal →
-          s.plaintiffSecurityLapses) ∧
-        (s.plaintiffSecurityWasGiven ∧
-          s.provisionalSentenceIpsoFactoFinal →
-            s.plaintiffSecurityLapses)) ∧
-      (s.summonsDeemedCombinedSummons →
-        (s.pleaDeliveredWithinTenDaysAfterNotice ∨
-          s.provisionalSentenceIpsoFactoFinal))) ∧
+    s.noticeDeliveredWithinTwoMonths →
+      s.summonsDeemedCombinedSummons) ∧
+  (s.provisionalSentenceGranted ∧ s.defendantEntitledAndWishesToEnter →
+    s.noticeDeliveredWithinTwoMonths →
+      (s.pleaDeliveredWithinTenDaysAfterNotice ∨
+        s.provisionalSentenceIpsoFactoFinal)) ∧
   (s.provisionalSentenceGranted ∧
       (¬ s.noticeDeliveredWithinTwoMonths ∨
         (s.noticeDeliveredWithinTwoMonths ∧
@@ -1399,7 +1395,7 @@ theorem rule8_11_timely_notice_deems_combined_summons
       s.defendantEntitledAndWishesToEnter)
     (hnotice : s.noticeDeliveredWithinTwoMonths) :
     s.summonsDeemedCombinedSummons :=
-  (h.1 hentry hnotice).1
+  h.1 hentry hnotice
 
 theorem rule8_11_failure_of_notice_or_plea_makes_sentence_final
     (s : Rule8PrincipalCasePleadingSequence)
@@ -1410,7 +1406,7 @@ theorem rule8_11_failure_of_notice_or_plea_makes_sentence_final
           ¬ s.pleaDeliveredWithinTenDaysAfterNotice))) :
     s.provisionalSentenceIpsoFactoFinal ∧
       (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses) :=
-  h.2 hfailure
+  h.2.2 hfailure
 
 
 
