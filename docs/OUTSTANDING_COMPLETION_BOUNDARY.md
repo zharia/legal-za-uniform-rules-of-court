@@ -408,3 +408,12 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Rule 19 reciprocal electronic-service consent is application-gated and discretionary.
 - [x] Lean CI passed through [Rule17(4) additions #50508996830](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508996830) and [Rule19 consent integration #50508970974](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508970974).
 - [ ] Validate refreshed provenance/site checks. Global declaration inventory: 2740.
+
+
+### Rules 20–25 supplementary consequences — 19 December 2026
+
+- [x] Rule 20 declaration clock now requires plaintiff receipt of the notice of intention to defend.
+- [x] Rule 21 unnecessary-particulars costs and discretionary wasted-cost orders formalised.
+- [x] Rule 22 reconvention postponement and discretionary non-extinguished-claim judgment formalised.
+- [x] Rule 23 no-pleading-over consequence, Rule 24 additional title, and Rule 25 joinder-of-issue denial consequence formalised.
+- [ ] Integrated pleading-sequence model, adversarial boundary tests and independent review remain outstanding. Rules 20–25 remain partial; declaration inventory 2,761.
