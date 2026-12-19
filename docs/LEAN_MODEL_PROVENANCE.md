@@ -1993,7 +1993,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule39ThirdPartyEvidenceOrder (L2740)
 - def ValidRule39ThirdPartyEvidenceOrder (L2753)
 - structure Rule39RecordCertificationAndTranscript (L2766)
-- def ValidRule39RecordCertificationAndTranscript (L2780)
+- def ValidRule39RecordCertificationAndTranscript (L2781)
 
 ### lean/TrialAndRemedialModels.lean — Rule 41 — withdrawal and settlement
 
