@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2063 declarations across 157 module/section groups; 147 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2087 declarations across 159 module/section groups; 149 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1041 |
+| lean/RuleSpecificModels.lean | 1065 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2063** |
+| **Total** | **2087** |
 
 ## Declaration-by-declaration inventory
 
@@ -3096,3 +3096,43 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule34a_withdrawal_requires_court_consent (L7422)
 
 **Proof boundary:** captures eligible personal-injury/death claims, expiry of the notice-to-defend period, affidavit/documentary proof, liability-admission or judgment threshold, means/insurance requirement, payment confidentiality, withdrawal consent and adjustment powers. The model does not yet encode every remedial order, interim-payment calculation or interaction with Rule 6 motion procedure.
+
+### lean/RuleSpecificModels.lean — Rule 36 — inspections, examinations and expert testimony
+
+**Declarations:** 16  
+**Rule/source references:** [Rule 36, Uniform Rules of Court, source transcription lines 2725–2906](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2725-L2906).
+
+- structure Rule36MedicalExaminationNotice (L7432)
+- def Rule36MedicalNoticeCompliant (L7444)
+- structure Rule36MedicalExaminationObjection (L7452)
+- def Rule36ObjectionCompliant (L7463)
+- def Rule36SilenceMeansAgreement (L7470)
+- def Rule36DisputeMayGoToJudge (L7473)
+- structure Rule36MedicalReportDuty (L7476)
+- def Rule36ReportCompliant (L7486)
+- def Rule36MedicalRecordsCompliant (L7493)
+- structure Rule36ExpertNoticeAndSummary (L7496)
+- def Rule36ExpertDisclosureCompliant (L7511)
+- def Rule36JointExpertMinuteCompliant (L7522)
+- structure Rule36PlanOrPhotographAdmissionSequence (L7526)
+- def Rule36PlanOrPhotographAdmissionEffect (L7534)
+- theorem rule36_medical_exam_requires_fifteen_day_notice_and_adviser_right (L7539)
+- theorem rule36_expert_notice_deadlines_differ_by_party (L7545)
+
+**Proof boundary:** captures medical examination eligibility/notice/expense/objection, deemed agreement, medical records, examination reports, expert notice and summary deadlines, joint-expert minute, and plan/photo admission. Property examination and every cost/privilege exception remain incomplete.
+
+### lean/RuleSpecificModels.lean — Rule 37 — pre-trial conference
+
+**Declarations:** 8  
+**Rule/source references:** [Rule 37, Uniform Rules of Court, source transcription lines 2907–3010](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2907-L3010).
+
+- structure Rule37PreTrialSequence (L7558)
+- def Rule37DiscoveryAfterTrialNoticeCompliant (L7579)
+- def Rule37ConferenceNoticeCompliant (L7583)
+- def Rule37ConferencePreparationCompliant (L7588)
+- def Rule37JudicialConferenceCompliant (L7595)
+- def Rule37CostsAndDeviationPowers (L7599)
+- theorem rule37_discovery_due_within_fifteen_days_after_trial_notice (L7605)
+- theorem rule37_minutes_must_be_filed_twenty_five_days_before_trial (L7613)
+
+**Proof boundary:** captures discovery after trial-date notice, conference notice, timing, pre-trial lists/minutes, judicial conference record, costs and deviation powers. The complete minutes catalogue, every direction, fee exceptions and integration with Rule 37A remain open.
