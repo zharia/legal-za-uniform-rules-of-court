@@ -11,6 +11,7 @@
 
 - [x] Created `docs/MASTER_COMPLETION_MATRIX.md` as the object-level M0 index, reconciled directly against the existing specialist registers.
 - [x] Matrix contains 91 canonical Rule identifiers, 38 active Schedule forms, 123 amendment chronology/impact rows and all nine High Court Division indexes.
+- [x] Expanded every object-class table with explicit test-evidence and open-work fields (and a seat-register/source field for Divisions). Where test coverage is not yet reconciled at object level, the matrix says so explicitly rather than implying coverage.
 - [x] Each Rule row carries its structural source location, marker count, existing semantic-model summary and source/version qualification. All 90 operative identifiers remain Partial; Rule 9 is recorded as repealed. No Rule is certified semantically complete.
 - [x] Each active form row records Schedule, identifier, explicit Rule references, controlling source/version and working transcription location. Form 25's narrow primary-page proof and the Form 16B field discrepancy are distinguished; all other full page-image/schema work remains open.
 - [x] Each amendment row joins chronology identity/publication/effective-date data to its impact-map status. Five older tariff instruments remain identified as secondary-source-only impact mappings.
