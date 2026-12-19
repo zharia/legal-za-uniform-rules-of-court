@@ -1607,3 +1607,10 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Lean compilation and unfinished-proof checks passed in [run #50512964623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512964623).
 - [ ] Pages/provenance/browser validation is running in [run #50513085948](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513085948).
 - [ ] Rule 38 remains Partial: commission terms, remedies/costs, privilege disputes, cross-rule dependencies and adversarial tests remain open.
+
+
+## Rule 38 / Rule 38A provenance reconciliation — 19 December 2026
+
+- [x] Separated the Rule 38 thing-production, commission and audiovisual declarations from the Rule 38A referee group. Fourteen existing declarations were reassigned to Rule 38; Rule 38A now correctly contains the five referee-specific declarations.
+- [x] Added a dedicated Rule 38A ontology section distinguishing referee referral from Rule 38 commission evidence. No Lean declarations were added or removed; inventory remains 2,948.
+- [ ] Pages/provenance/browser validation is still running for the Rule 38 and Rule 38A boundary correction.
