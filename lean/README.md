@@ -12,7 +12,9 @@ This project formalises source-derived procedural concepts from
   procedural artefacts/stages, source-backed transitions, deadline vocabulary,
   source-version provenance and Schedule-qualified form identities.
 - [`RuleSpecificModels.lean`](RuleSpecificModels.lean) — selected operative
-  predicates from Rules 3A, 7–18, 26–27, 30/30A, 35, 37, 41A, 46/46A and 48.
+  predicates from Rules 2, 3A, 7–18, 26–27, 30/30A, 35, 37, 41A, 46/46A and 48.
+  Rule 2 models the 2019 substituted text (all five subrules) while leaving
+  Rule 1 court-day calculation and the pre-2019 amendment chain explicit.
 - [`CivilActionSequenceModels.lean`](CivilActionSequenceModels.lean) — selected
   pleadings, default, amendment, closure and summary-judgment procedures in
   Rules 19–29 and 31–32.
