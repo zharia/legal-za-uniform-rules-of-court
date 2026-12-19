@@ -1,11 +1,23 @@
 # Formalisation progress
 
 **Audit date:** 19 December 2026  
-**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted formalisation through Rule 48; the exact Lean provenance inventory now contains 3,017 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
+**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation completed the Rule 48 implementation milestone and opened the Rule 49 civil-appeals milestone; the exact Lean provenance inventory now contains 3,017 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
 **Lean inventory:** 3,017 declarations across seven modules after the Rule 48 taxation-review refinement and optional-submission boundary theorem. The final seven-module Lean build and unfinished-proof/axiom guard passed in [#50531817075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50531817075) (19 Lake jobs). Pages legal-consistency, exact 3,017-declaration provenance and Chromium desktop/mobile browser acceptance passed in [#50532041138](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50532041138). Pages source/legal-consistency/provenance and Chromium browser acceptance for the updated 3,008-declaration inventory passed in [#50527699400](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527699400); public Rule 46 guide deployment and deployed Chromium verification passed in [#50527699363](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527699363).  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
+
+## Rule 49 — civil appeals from the High Court — milestone opened (19 December 2026)
+
+- [x] Reconciled the live Rule 49 implementation baseline: existing models cover leave/set-down, lapse/reinstatement, record and heads controls, statutory appeals, urgent directions, special cases, omissions and the post-3 July 2026 security application.
+- [x] Inspected the current 3 July 2026 consolidated Rule 49 against the supplied historical text and identified the GN R.6975/2025 and GN R.7532/2026 version transitions.
+- [x] Created `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md` with a clause-by-clause work programme for subrules (1)–(18), historical deletions, current legal effect, cross-rule dependencies and acceptance gates.
+- [x] Identified material stale-version risks requiring audit: Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14) are deleted from 30 January 2026; Rule 49(8)–(10) were substituted; Rule 49(15)'s three additional copies are conditional on e-Justice non-operation.
+- [ ] Inspect Gazette page images for GN R.6975 Rule 49 amendment and GN R.7532 Rule 49(13), recording exact page spans and effective intervals.
+- [ ] Reconcile every existing Rule 49 Lean declaration to the current text; remove or version historical-only obligations, especially the former Rule 49(7)(c)–(d), (12) and (14) paths.
+- [ ] Add missing current-clause predicates and adversarial positive/negative/boundary tests, including the 49(1)(c) reasons-request route, 49(4) notice content, 49(7) e-Justice copy branch and 49(15) conditional copies.
+- [ ] Update the declaration-level provenance inventory, semantic register, source crosswalk and website guide; run all acceptance checks and document external practitioner-review boundary.
+- **Status remains Partial.** Opening the milestone and recording existing declarations does not establish legal completeness.
 
 ## Repository SOP and milestone tracking — 19 December 2026
 
