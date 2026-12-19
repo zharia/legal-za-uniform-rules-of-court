@@ -1374,4 +1374,33 @@ theorem rule70_section_d_item4_is_not_source_omission :
   decide
 
 
+/-! ## Historical Rule 68 tariff amendment — GN R.810/1986
+
+Primary Gazette: GG 10212, 2 May 1986, p. 4. The instrument expressly
+substituted 0.35 for 0.30 in Rule 68 tariff item 3(a). This is a historical
+rate event, not the current 2025 sheriff tariff rate.
+-/
+
+structure HistoricalRule68TariffAmendment where
+  notice : String
+  gazette : String
+  effectiveDate : String
+  tariffItem : String
+  replacedRateCents : Nat
+  replacementRateCents : Nat
+  deriving DecidableEq, Repr
+
+def gnR8101986Rule68Item3a : HistoricalRule68TariffAmendment :=
+  { notice := "GN R.810/1986",
+    gazette := "GG 10212",
+    effectiveDate := "1986-05-02",
+    tariffItem := "Rule 68 item 3(a)",
+    replacedRateCents := 30,
+    replacementRateCents := 35 }
+
+theorem gn_r810_1986_rule68_item3a_rate_substitution :
+    (gnR8101986Rule68Item3a.replacedRateCents,
+      gnR8101986Rule68Item3a.replacementRateCents) = (30, 35) := rfl
+
+
 end SouthAfricanUniformRules
