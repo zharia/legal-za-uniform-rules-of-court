@@ -1567,6 +1567,59 @@ theorem rule8_security_default_is_not_inferred_without_demand
   · exact hnotPaid hpaid
   · exact hnoDemand hdemand
 
+
+/-! ## Rule 8 boundary checks
+
+These examples are executable regression checks. They target the edges most
+likely to be accidentally weakened when the clause predicates are refactored.
+-/
+
+example (p : Rule8PrincipalCaseGateway)
+    (hnotPaid : ¬ p.judgmentAmountAndTaxedCostsPaid)
+    (hnoDemand : ¬ p.securityDemanded) :
+    ¬ MayEnterRule8PrincipalCase p := by
+  intro h
+  rcases h.2.2 with hpaid | ⟨hdemand, _⟩
+  · exact hnotPaid hpaid
+  · exact hnoDemand hdemand
+
+example (s : Rule8PrincipalCasePleadingSequence)
+    (h : ValidRule8PrincipalCasePleadingSequence s)
+    (hgranted : s.provisionalSentenceGranted)
+    (hnotice : s.noticeDeliveredWithinTwoMonths)
+    (hnoPlea : ¬ s.pleaDeliveredWithinTenDaysAfterNotice) :
+    s.provisionalSentenceIpsoFactoFinal ∧
+      (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses) :=
+  h.2.2 ⟨hgranted, Or.inr ⟨hnotice, hnoPlea⟩⟩
+
+example (s : Rule8PrincipalCasePleadingSequence)
+    (h : ValidRule8PrincipalCasePleadingSequence s)
+    (hgranted : s.provisionalSentenceGranted)
+    (hnoNotice : ¬ s.noticeDeliveredWithinTwoMonths) :
+    s.provisionalSentenceIpsoFactoFinal ∧
+      (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses) :=
+  h.2.2 ⟨hgranted, Or.inl hnoNotice⟩
+
+example (a : ProvisionalSentenceAdmission)
+    (hsigned : a.signedAdmissionFiledWithRegistrar)
+    (hnotWitnessed :
+      ¬ a.admissionWitnessedByDefendantAttorneyNotActingForOppositeParty)
+    (hnotVerified : ¬ a.unwitnessedAdmissionVerifiedByAffidavit) :
+    ¬ ValidProvisionalSentenceAdmission a := by
+  intro h
+  rcases h hsigned with hwitnessed | hverified
+  · exact hnotWitnessed hwitnessed
+  · exact hnotVerified hverified
+
+example (r : Rule8DefendantResponse)
+    (h : ValidRule8DefendantResponse r)
+    (happears : r.defendantAppearsPersonallyOrThroughQualifiedLegalRepresentative)
+    (haffidavit : r.defendantDeliversDisputeAffidavit)
+    (hlate : ¬ r.affidavitDeliveredByNoonOnCourtDayButOneBeforeAppearance) :
+    False := by
+  have htimely := (h happears).2 haffidavit
+  exact llate htimely
+
 /-! ## Rule 11 — consolidation of actions -/
 
 structure ActionConsolidation where
