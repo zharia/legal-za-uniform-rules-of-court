@@ -4502,7 +4502,7 @@ theorem rule53_record_access_follows_current_2026_channel_conditions
     (r.hardCopyRequested →
       (r.copyOfRecordMadeAvailable ∧ r.prescribedCopyChargePaid ∧
         r.hardCopyMadeAvailable)) ∧
-    (r.necessaryPortionsFurnishedToRegistrar →
+    (r.necessaryPortionsFurnishedToRegistrar ∧
       ((r.necessaryPortionsFurnishedThroughEJustice →
           r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess) ∧
         (r.necessaryPortionsFurnishedByEmail →
