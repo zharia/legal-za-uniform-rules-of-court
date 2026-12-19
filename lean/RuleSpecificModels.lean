@@ -5557,3 +5557,127 @@ theorem rule6_allocated_date_notice_rejects_sixth_court_day :
 
 
 end SouthAfricanUniformRules
+
+
+namespace SouthAfricanUniformRules
+
+/-! ## Rule 2 — sittings, term boundaries and recess
+
+Source: Rule 2 as substituted by GN R.1343/2019, GG 42773,
+18 October 2019, effective 22 November 2019. The predicate separates
+mandatory administrative/availability requirements from the Judge
+President's conditional discretionary powers in subrule (5).
+-/
+
+/-- A source-shaped record of the operative facts required by Rule 2.
+    Court-day calculation is represented as a supplied fact: the rule
+    delegates the definition of "court day" to Rule 1 and the relevant
+    public-holiday calendar. -/
+structure Rule2CourtSittings where
+  termsAndSessionsDeterminedByChiefJustice : Prop
+  termsAndSessionsNoticePublishedInGazette : Prop
+  noticeCopyAffixedAtRegistrarNoticeBoard : Prop
+  civilTermOrCriminalSessionStartsOnCourtDay : Prop
+  nonCourtDayStartMovedToNextCourtDay : Prop
+  civilTermOrCriminalSessionEndsOnCourtDay : Prop
+  nonCourtDayEndMovedToPrecedingCourtDay : Prop
+  intervalBetweenTermsIsRecess : Prop
+  ordinaryBusinessSuspendedDuringRecess : Prop
+  atLeastOneJudgeAvailableDuringRecess : Prop
+  availableJudgePerformsDutiesDirectedByJudgePresident : Prop
+  judgesSitDuringAndOutsideTermOnDirectedDays : Prop
+  directedSittingsDischargeBusinessDirectedByJudgePresident : Prop
+  otherTimeAppearsExpedientOrInInterestsOfJustice : Prop
+  judgePresidentDirectsSittingAtOtherTime : Prop
+  otherTimeDirectionIncludesRecessWhenSoDirected : Prop
+  otherPlaceAppearsExpedientOrInInterestsOfJustice : Prop
+  judgePresidentDirectsSittingAtOtherPlace : Prop
+  otherPlaceIsElsewhereThanSeatOrLocalSeat : Prop
+  otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 : Prop
+
+/-- Rule 2(1)–(4) mandatory requirements, with the conditional calendar
+    adjustment and Judge President direction requirements kept distinct. -/
+def ValidRule2CourtSittings (s : Rule2CourtSittings) : Prop :=
+  s.termsAndSessionsDeterminedByChiefJustice →
+    (s.termsAndSessionsNoticePublishedInGazette ∧
+      s.noticeCopyAffixedAtRegistrarNoticeBoard) ∧
+  (¬ s.civilTermOrCriminalSessionStartsOnCourtDay →
+    s.nonCourtDayStartMovedToNextCourtDay) ∧
+  (¬ s.civilTermOrCriminalSessionEndsOnCourtDay →
+    s.nonCourtDayEndMovedToPrecedingCourtDay) ∧
+  (s.intervalBetweenTermsIsRecess →
+    (s.ordinaryBusinessSuspendedDuringRecess ∧
+      s.atLeastOneJudgeAvailableDuringRecess ∧
+      s.availableJudgePerformsDutiesDirectedByJudgePresident)) ∧
+  s.judgesSitDuringAndOutsideTermOnDirectedDays →
+    s.directedSittingsDischargeBusinessDirectedByJudgePresident ∧
+  (s.judgePresidentDirectsSittingAtOtherTime →
+    (s.otherTimeAppearsExpedientOrInInterestsOfJustice ∧
+      (s.otherTimeDirectionIncludesRecessWhenSoDirected ∨
+        ¬ s.otherTimeDirectionIncludesRecessWhenSoDirected))) ∧
+  (s.judgePresidentDirectsSittingAtOtherPlace →
+    (s.otherPlaceAppearsExpedientOrInInterestsOfJustice ∧
+      s.otherPlaceIsElsewhereThanSeatOrLocalSeat ∧
+      s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7))
+
+/-- Gazette publication and registrar-board posting are cumulative, not
+    alternative, requirements once the Chief Justice has determined terms. -/
+theorem rule2_terms_notice_requires_publication_and_posting
+    (s : Rule2CourtSittings)
+    (h : ValidRule2CourtSittings s)
+    (hd : s.termsAndSessionsDeterminedByChiefJustice) :
+    s.termsAndSessionsNoticePublishedInGazette ∧
+      s.noticeCopyAffixedAtRegistrarNoticeBoard := by
+  exact (h hd).1
+
+/-- A prescribed start falling on a non-court day is shifted forward,
+    not backward or simply omitted. -/
+theorem rule2_non_court_start_moves_to_next_court_day
+    (s : Rule2CourtSittings)
+    (h : ValidRule2CourtSittings s)
+    (hn : ¬ s.civilTermOrCriminalSessionStartsOnCourtDay) :
+    s.nonCourtDayStartMovedToNextCourtDay := by
+  exact h.2.1 hn
+
+/-- A prescribed end falling on a non-court day is shifted to the preceding
+    court day; the direction differs from the commencement rule. -/
+theorem rule2_non_court_end_moves_to_preceding_court_day
+    (s : Rule2CourtSittings)
+    (h : ValidRule2CourtSittings s)
+    (hn : ¬ s.civilTermOrCriminalSessionEndsOnCourtDay) :
+    s.nonCourtDayEndMovedToPrecedingCourtDay := by
+  exact h.2.2.1 hn
+
+/-- Recess suspends ordinary business but preserves the minimum judicial
+    availability and Judge President-directed duties. -/
+theorem rule2_recess_preserves_minimum_judicial_availability
+    (s : Rule2CourtSittings)
+    (h : ValidRule2CourtSittings s)
+    (hr : s.intervalBetweenTermsIsRecess) :
+    s.ordinaryBusinessSuspendedDuringRecess ∧
+      s.atLeastOneJudgeAvailableDuringRecess ∧
+      s.availableJudgePerformsDutiesDirectedByJudgePresident := by
+  exact h.2.2.2.1 hr
+
+/-- The subrule (5)(a) power is conditional: a direction at another time
+    requires the stated expediency/interest-of-justice threshold. The rule
+    confers a discretion and does not compel the Judge President to exercise it. -/
+theorem rule2_other_time_direction_requires_threshold
+    (s : Rule2CourtSittings)
+    (h : ValidRule2CourtSittings s)
+    (hd : s.judgePresidentDirectsSittingAtOtherTime) :
+    s.otherTimeAppearsExpedientOrInInterestsOfJustice := by
+  exact (h.2.2.2.2.2.2 hd).1
+
+/-- The subrule (5)(b) power to sit away from the seat/local seat requires
+    both the stated threshold and compliance with Superior Courts Act s 6(7). -/
+theorem rule2_other_place_direction_requires_threshold_and_statutory_route
+    (s : Rule2CourtSittings)
+    (h : ValidRule2CourtSittings s)
+    (hd : s.judgePresidentDirectsSittingAtOtherPlace) :
+    s.otherPlaceAppearsExpedientOrInInterestsOfJustice ∧
+      s.otherPlaceIsElsewhereThanSeatOrLocalSeat ∧
+      s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 := by
+  exact (h.2.2.2.2.2.2.2 hd)
+
+end SouthAfricanUniformRules
