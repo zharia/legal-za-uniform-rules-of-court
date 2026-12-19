@@ -16,7 +16,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 188 |
 | lean/ScheduleFormCatalogue.lean | 188 |
-| lean/LocalDivisionDirectiveModels.lean | 68 |
+| lean/LocalDivisionDirectiveModels.lean | 106 |
 | **Total** | **1652** |
 
 ## Declaration-by-declaration inventory
@@ -1189,6 +1189,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule54CriminalSubpoena2026 (L4264)
 - theorem rule54_substituted_service_requires_qualified_recipient (L4293)
 - theorem rule54_affixing_requires_closed_premises (L4304)
+- theorem rule54_qualified_recipient_route_has_only_recipient_conditions (L4316)
+- theorem rule54_audiovisual_link_requires_contact_and_proof (L4327)
 - structure Rule54ChangeOfTrialPlace2026 (L4337)
 - def ValidRule54ChangeOfTrialPlace2026 (L4343)
 - structure Rule54CommittedForSentence2026 (L4351)
