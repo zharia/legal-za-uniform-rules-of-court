@@ -27,6 +27,7 @@
 ## Rule 53 current-law correction — GN R.6975/2025 — 19 December 2026
 
 - [x] Verified the primary Gazette, GN R.6975/2025, GG 53897, 24 December 2025, Rule 53 amendment at Gazette pp. 38–39; effective 30 January 2026.
+- [x] Image-compared Gazette pp. 38–39 against the extracted text for the complete substituted Rule 53(1) opening and paragraph (b), and the complete replacement Rule 53(3)(a)–(c). The visible amendment markings, recipients, 15-day dispatch requirement, three access channels, applicant return route and transcription-cost clause match the transcription.
 - [x] Updated the Rule 53(1) decision-maker scope to distinguish lower courts, tribunals, boards and officers performing judicial, quasi-judicial or administrative functions.
 - [x] Preserved the express requirement that the notice of motion be directed to and served on the decision-maker and all affected parties; the focused service theorem remains in place.
 - [x] Replaced the obsolete Rule 53(3) access abstraction with the 2026 three-channel copy-of-record model: e-Justice where operational and accessible; email where there is no e-Justice access and an email address has been chosen for service; or hard copy on payment of the prescribed copy charge.
