@@ -248,7 +248,7 @@ def ValidRule17SummonsIssuance (s : Rule17SummonsIssuance) : Prop :=
   (s.noAttorneyActs →
     (s.plaintiffSignsSummons ∧ s.plaintiffAddressWithinTwentyFiveKm ∧
       s.plaintiffPostalFaxEmailAddressesIncludedIfAvailable)) ∧
-  ((s.attorneyActsForPlaintiff ∨ s.noAttorneyActs) →
+  ((s.attorneySignsSummons ∨ s.plaintiffSignsSummons) →
     (s.registrarSignsAndIssuesSummons ∧
       s.sheriffReturnsSummonsToCourtThroughRegistrar))
 
@@ -264,7 +264,7 @@ theorem rule17_registrar_issues_after_plaintiff_or_attorney_signature
     (h : ValidRule17SummonsIssuance s)
     (hsigned : s.attorneySignsSummons ∨ s.plaintiffSignsSummons) :
     s.registrarSignsAndIssuesSummons ∧
-      s.sheriffReturnsSummonsToCourtThroughRegistrar := h.2.2.2.2.2 hsigned
+      s.sheriffReturnsSummonsToCourtThroughRegistrar := h.2.2.2.2 hsigned
 
 structure Rule17ElectronicServiceConsent where
   plaintiffIndicatesAlternativeServiceManner : Prop
@@ -347,7 +347,7 @@ theorem rule18_denial_must_answer_point_of_substance
     (p : Rule18PleadingGeneralRequirements)
     (h : ValidRule18PleadingGeneralRequirements p)
     (hdenies : p.deniesPreviousFactualAllegation) :
-    p.denialAnswersPointOfSubstance := h.2.2.2.2.2.2.2.2.1 hdenies
+    p.denialAnswersPointOfSubstance := h.2.2.2.2.2.2.2.2 hdenies
 
 structure Rule18ContractAndSpecialParticulars where
   reliesOnContract : Prop
