@@ -6039,6 +6039,36 @@ theorem rule4_service_proof_filing_trigger_requires_registrar_filing
     s.proofFiledWithRegistrarWhenTriggerOccurs :=
   (h.1 hproof) htrigger
 
+
+structure Rule4DomesticServiceReturnDetails where
+  method : Rule4ServiceMethod
+  sheriffReturnStatesMannerAndCircumstances : Prop
+
+def Rule4DomesticServiceReturnDetailsCompliant
+    (r : Rule4DomesticServiceReturnDetails) : Prop :=
+  match r.method with
+  | .residenceOrBusiness | .employment | .domiciliumRecipient |
+    .domiciliumLeftWhenAbsent | .companyResponsibleEmployee |
+    .companyAffixedWhenNoEmployee | .companyOtherLawfulMethod |
+    .partnershipBusiness | .partnershipResponsiblePerson =>
+      r.sheriffReturnStatesMannerAndCircumstances
+  | _ => True
+
+theorem rule4_specified_substituted_domestic_service_requires_detailed_return
+    (r : Rule4DomesticServiceReturnDetails)
+    (h : Rule4DomesticServiceReturnDetailsCompliant r)
+    (hm : r.method = .residenceOrBusiness ∨
+      r.method = .employment ∨
+      r.method = .domiciliumRecipient ∨
+      r.method = .domiciliumLeftWhenAbsent ∨
+      r.method = .companyResponsibleEmployee ∨
+      r.method = .companyAffixedWhenNoEmployee ∨
+      r.method = .companyOtherLawfulMethod ∨
+      r.method = .partnershipBusiness ∨
+      r.method = .partnershipResponsiblePerson) :
+    r.sheriffReturnStatesMannerAndCircumstances := by
+  cases r.method <;> simp_all [Rule4DomesticServiceReturnDetailsCompliant]
+
 inductive Rule4ServiceDocumentKind
   | civilSummonsOrderOrNotice
   | otherCivilAct
