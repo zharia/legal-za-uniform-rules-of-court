@@ -10478,6 +10478,24 @@ example (s : Rule10SeparateTrialApplication)
     s.applicationByParty :=
   (rule10_separate_trial_order_requires_party_application_and_scope s h horder).1
 
+
+/-! Rule 11 boundary checks: consolidation requires convenience, while the
+further-procedure power remains optional after a consolidation order. -/
+
+example (a : Rule11ConsolidationApplication)
+    (h : Rule11ValidConsolidation a)
+    (horder : a.courtOrdersConsolidation)
+    (hnotConvenient : ¬ a.consolidationAppearsConvenientToCourt) :
+    False :=
+  hnotConvenient ((h.2.2.2 horder).1)
+
+example (a : Rule11ConsolidationApplication)
+    (horder : a.courtOrdersConsolidation)
+    (hnoFurtherDirection : ¬ a.courtDirectsFurtherProcedure) :
+    Rule11CourtMayDirectFurtherProcedure a ∧
+      ¬ a.courtDirectsFurtherProcedure :=
+  ⟨horder, hnoFurtherDirection⟩
+
 end SouthAfricanUniformRules
 
 
