@@ -7889,7 +7889,8 @@ structure Rule43MatrimonialInterimRelief where
   Form17NoticeDelivered : Prop
   applicationAndNoticeSigned : Prop
   applicantAddressWithin25Km : Prop
-  applicantEmailAddressWhereAvailable : Prop
+  applicantEmailAddressAvailable : Prop
+  applicantEmailAddressProvided : Prop
   sheriffServesOrAttorneyOfRecordServed : Prop
   respondentReplyWithinTenDays : Prop
   respondentReplySigned : Prop
@@ -7911,7 +7912,7 @@ def Rule43ApplicationCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
   Rule43ReliefWithinScope a ∧
     a.swornDeclarationStatesReliefAndGrounds ∧ a.Form17NoticeDelivered ∧
     a.applicationAndNoticeSigned ∧ a.applicantAddressWithin25Km ∧
-    a.applicantEmailAddressWhereAvailable ∧
+    (a.applicantEmailAddressAvailable → a.applicantEmailAddressProvided) ∧
     a.sheriffServesOrAttorneyOfRecordServed
 
 def Rule43RespondentReplyCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
