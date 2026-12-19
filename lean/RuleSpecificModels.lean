@@ -3864,7 +3864,7 @@ theorem rule49_respondent_setdown_application_within_10_days_after_expiry
 
 structure Rule49AppealRecord2026 where
   eJusticeOperational : Prop
-  recordDeliveredWithSetDownApplication : Prop
+  recordDeliveredWithSetDownApplicationAndOriginalFiledWithRegistrar : Prop
   recordServedOnAllOtherParties : Prop
   registrarReceivesThreeCopiesIfNoEJustice : Prop
   respondentReceivesTwoCopiesIfNoEJustice : Prop
@@ -3878,7 +3878,7 @@ structure Rule49AppealRecord2026 where
   omittedImmaterialDocumentsListed : Prop
 
 def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
-  r.recordDeliveredWithSetDownApplication ∧
+  r.recordDeliveredWithSetDownApplicationAndOriginalFiledWithRegistrar ∧
   r.recordServedOnAllOtherParties ∧
   (¬ r.eJusticeOperational →
     (r.registrarReceivesThreeCopiesIfNoEJustice ∧
