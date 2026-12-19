@@ -9589,25 +9589,33 @@ def Rule45CustodyAndStorageCompliant (c : Rule45CustodyAndStorage) : Prop :=
 
 structure Rule45MovableDistribution where
   writsLodgedWithSheriffBySaleDay : Prop
+  priorHypothecExists : Prop
   priorHypothecPreserved : Prop
   writsRankProRataSubjectToRule46Preference : Prop
   otherSheriffsSentSaleNoticeAtLeastTenDaysBefore : Prop
+  anotherSheriffPresentsAttachmentRankingCertificate : Prop
   certificatesOfOtherAttachmentsAndCreditorRankingAccepted : Prop
   surplusRemains : Prop
   surplusPaidToJudgmentDebtor : Prop
   writtenAccountOfCostsAndChargesDelivered : Prop
+  sheriffAccountCostsLiableToTaxationOnDebtorApplication : Prop
   debtorAppliesForTaxation : Prop
+  costsDisallowedOnTaxation : Prop
   disallowedCostsRefunded : Prop
 
 def Rule45MovableDistributionCompliant (d : Rule45MovableDistribution) : Prop :=
-  d.priorHypothecPreserved ∧
+  (d.priorHypothecExists → d.priorHypothecPreserved) ∧
     (d.writsLodgedWithSheriffBySaleDay →
       d.writsRankProRataSubjectToRule46Preference) ∧
     d.otherSheriffsSentSaleNoticeAtLeastTenDaysBefore ∧
-    d.certificatesOfOtherAttachmentsAndCreditorRankingAccepted ∧
+    (d.anotherSheriffPresentsAttachmentRankingCertificate →
+      d.certificatesOfOtherAttachmentsAndCreditorRankingAccepted) ∧
     (d.surplusRemains → d.surplusPaidToJudgmentDebtor) ∧
     d.writtenAccountOfCostsAndChargesDelivered ∧
-    (d.debtorAppliesForTaxation → d.disallowedCostsRefunded)
+    (d.debtorAppliesForTaxation →
+      d.sheriffAccountCostsLiableToTaxationOnDebtorApplication) ∧
+    (d.debtorAppliesForTaxation ∧ d.costsDisallowedOnTaxation →
+      d.disallowedCostsRefunded)
 
 /-- Rule 45(8)(c)(ii): once the original warrant is exhibited, the
     sheriff has the power to enter and inventory/value incorporeal rights. -/
@@ -9661,8 +9669,10 @@ theorem rule45_surety_undertaking_requires_form19_and_sheriff_satisfaction
 
 theorem rule45_writ_distribution_preserves_prior_hypothec
     (d : Rule45MovableDistribution)
-    (h : Rule45MovableDistributionCompliant d) :
-    d.priorHypothecPreserved := h.1
+    (h : Rule45MovableDistributionCompliant d)
+    (hprior : d.priorHypothecExists) :
+    d.priorHypothecPreserved :=
+  h.1 hprior
 
 theorem rule45_sheriff_may_not_purchase_at_execution_sale
     (r : Rule45ThirdPartyRightsAndSheriffConduct)
