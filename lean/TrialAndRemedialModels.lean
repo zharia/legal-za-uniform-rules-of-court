@@ -524,6 +524,8 @@ def CourtMayDetermineRefereeRemuneration
     r.courtAskedToDetermineRemunerationIfNoAgreement
 
 
+/-! ## Rule 38 — further production, commission and audiovisual models -/
+
 structure ThingProductionSubpoena where
   thingSpecifiedInSubpoena : Prop
   form16ASubstantiallyFollowed : Prop
