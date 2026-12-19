@@ -3600,12 +3600,21 @@ structure Rule49AppealHeads2026 where
   respondentDaysBeforeHearing : Nat
   appellantStatementAndAuthoritiesDelivered : Prop
   respondentStatementAndAuthoritiesDelivered : Prop
+  eJusticeOperational : Prop
+  appellantThreeAdditionalCopiesFiledIfNoEJustice : Prop
+  respondentThreeAdditionalCopiesFiledIfNoEJustice : Prop
 
+/-- Rule 49(15), GN R.6975/2025: the written heads and authorities have
+    15/10-day lead times; when e-Justice is not operational, each party files
+    three additional copies with the registrar. -/
 def ValidRule49AppealHeads2026 (h : Rule49AppealHeads2026) : Prop :=
   h.appellantDaysBeforeHearing ≥ 15 ∧
   h.respondentDaysBeforeHearing ≥ 10 ∧
   h.appellantStatementAndAuthoritiesDelivered ∧
-  h.respondentStatementAndAuthoritiesDelivered
+  h.respondentStatementAndAuthoritiesDelivered ∧
+  (¬ h.eJusticeOperational →
+    (h.appellantThreeAdditionalCopiesFiledIfNoEJustice ∧
+      h.respondentThreeAdditionalCopiesFiledIfNoEJustice))
 
 theorem rule49_appeal_heads_have_distinct_minimum_periods
     (h : Rule49AppealHeads2026)
@@ -3613,6 +3622,15 @@ theorem rule49_appeal_heads_have_distinct_minimum_periods
     h.appellantDaysBeforeHearing ≥ 15 ∧
       h.respondentDaysBeforeHearing ≥ 10 := by
   exact ⟨valid.1, valid.2.1⟩
+
+theorem rule49_appeal_heads_require_three_additional_copies_without_ejustice
+    (h : Rule49AppealHeads2026)
+    (valid : ValidRule49AppealHeads2026 h)
+    (hOffline : ¬ h.eJusticeOperational) :
+    h.appellantThreeAdditionalCopiesFiledIfNoEJustice ∧
+      h.respondentThreeAdditionalCopiesFiledIfNoEJustice :=
+  valid.2.2.2.2 hOffline
+
 
 /-! Rule 49(7)(b), GN R.6975/2025: registrar set-down after record delivery,
 including at least 20 days' written notice. -/
