@@ -8669,13 +8669,14 @@ theorem rule41_settlement_or_postponement_must_be_reported_to_registrar
 /-! ## Rules 42–44 — rescission/variation, matrimonial interim relief and divorce service -/
 
 structure Rule42RescissionVariation where
-  affectedPartyAppliesOrCourtActsMeroMotu : Prop
+  partyAffectedApplies : Prop
+  courtActsMeroMotu : Prop
+  applicationNoticeToAllAffectedInterests : Prop
   orderErroneouslySoughtOrGrantedInAbsence : Prop
   orderAmbiguousOrPatentErrorOrOmission : Prop
   variationLimitedToAmbiguityErrorOrOmission : Prop
   orderResultOfCommonMistake : Prop
-  noticeToAllPartiesWhoseInterestsMayBeAffected : Prop
-  courtSatisfiedAllAffectedPartiesHadNotice : Prop
+  courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder : Prop
 
 def Rule42GroundForRelief (r : Rule42RescissionVariation) : Prop :=
   r.orderErroneouslySoughtOrGrantedInAbsence ∨
@@ -8683,17 +8684,39 @@ def Rule42GroundForRelief (r : Rule42RescissionVariation) : Prop :=
       r.variationLimitedToAmbiguityErrorOrOmission) ∨
     r.orderResultOfCommonMistake
 
+/-- Rule 42(2) governs an application by an affected party; Rule 42(3)
+applies to every order, including one initiated mero motu. -/
 def Rule42ApplicationAndNoticeCompliant (r : Rule42RescissionVariation) : Prop :=
-  r.affectedPartyAppliesOrCourtActsMeroMotu ∧
+  (r.partyAffectedApplies ∨ r.courtActsMeroMotu) ∧
+    (r.partyAffectedApplies → r.applicationNoticeToAllAffectedInterests) ∧
     Rule42GroundForRelief r ∧
-    r.noticeToAllPartiesWhoseInterestsMayBeAffected ∧
-    r.courtSatisfiedAllAffectedPartiesHadNotice
+    r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder
 
 theorem rule42_ambiguous_order_variation_limited_to_error
     (r : Rule42RescissionVariation)
     (h : r.orderAmbiguousOrPatentErrorOrOmission ∧
       r.variationLimitedToAmbiguityErrorOrOmission) :
     r.variationLimitedToAmbiguityErrorOrOmission := h.2
+
+theorem rule42_party_application_requires_notice_to_affected_interests
+    (r : Rule42RescissionVariation)
+    (h : Rule42ApplicationAndNoticeCompliant r)
+    (happ : r.partyAffectedApplies) :
+    r.applicationNoticeToAllAffectedInterests := h.2.1 happ
+
+theorem rule42_mero_motu_order_still_requires_notice_of_proposed_order
+    (r : Rule42RescissionVariation)
+    (h : Rule42ApplicationAndNoticeCompliant r) :
+    r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := h.2.2.2.2
+
+theorem rule42_mero_motu_route_does_not_require_party_application_notice
+    (r : Rule42RescissionVariation)
+    (hnot : ¬ r.partyAffectedApplies)
+    (hmero : r.courtActsMeroMotu)
+    (hground : Rule42GroundForRelief r)
+    (hcourt : r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder) :
+    Rule42ApplicationAndNoticeCompliant r := by
+  exact ⟨Or.inr hmero, (fun happ => False.elim (hnot happ)), hground, hcourt⟩
 
 structure Rule43MatrimonialInterimRelief where
   spouseApplicant : Prop
