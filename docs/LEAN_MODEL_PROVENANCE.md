@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1915 declarations across 149 module/section groups; 139 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1973 declarations across 154 module/section groups; 144 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 893 |
+| lean/RuleSpecificModels.lean | 951 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1915** |
+| **Total** | **1973** |
 
 ## Declaration-by-declaration inventory
 
@@ -2884,3 +2884,101 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule18_noncompliance_entitles_opponent_to_rule30_route (L6323)
 
 **Proof boundary:** captures signature routes, action title, numbering/distinct averments, material-fact particularity, substantive denials, contract particulars/copies, divorce particulars, damages/personal-injury practicability and birth-date particulars, implied-term exception, and Rule 30 irregular-step consequence. Full clause-by-clause validation and source-image/amendment proof remain open.
+
+### lean/RuleSpecificModels.lean — Rule 11 — consolidation
+
+**Declarations:** 4  
+**Rule/source references:** [Rule 11, Uniform Rules of Court, source transcription lines 1209–1224](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1209-L1224)
+
+- structure Rule11ConsolidationApplication (L6335)
+- def Rule11ValidConsolidation (L6346)
+- theorem rule11_consolidation_requires_notice_and_party_application (L6354)
+- theorem rule11_consolidated_actions_proceed_as_one (L6359)
+
+**Proof boundary:** models party application, notice, convenience threshold and the consolidated action/Rule 10 consequence. Court discretion over further procedure, costs and a single judgment is not exhaustively encoded.
+
+### lean/RuleSpecificModels.lean — Rule 12 — intervention
+
+**Declarations:** 4  
+**Rule/source references:** [Rule 12, Uniform Rules of Court, source transcription lines 1225–1232](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1225-L1232)
+
+- structure Rule12InterventionApplication (L6370)
+- def Rule12InterventionEligible (L6378)
+- def Rule12CourtMayGrantIntervention (L6382)
+- theorem rule12_intervention_requires_eligibility_notice_and_stage (L6385)
+
+**Proof boundary:** supplements the prior eligibility/notice model with the any-stage application and court leave power. The full range of remedial, procedural and costs discretion remains open.
+
+### lean/RuleSpecificModels.lean — Rule 13 — third-party procedure
+
+**Declarations:** 7  
+**Rule/source references:** [Rule 13, Uniform Rules of Court, source transcription lines 1233–1305](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1233-L1305)
+
+- structure Rule13ThirdPartyProcedure (L6393)
+- def Rule13SubstantiveGround (L6414)
+- def Rule13ServiceAndTimingCompliant (L6418)
+- def Rule13DefendedThirdPartyCompliant (L6426)
+- theorem rule13_third_party_notice_requires_ground_and_form7_service (L6430)
+- theorem rule13_after_close_requires_court_leave (L6437)
+- theorem rule13_defended_third_party_notice_requires_issuer_notification (L6446)
+
+**Proof boundary:** captures grounds, Form 7, sheriff service, notice/copy/timing duties, leave after close of pleadings and defended third-party notification. Third-party party-status, pleadings rights, cross-claims, role allocation and separation of issues remain incomplete.
+
+### lean/RuleSpecificModels.lean — Rule 14 — proceedings by and against partnerships, firms and associations
+
+**Declarations:** 10  
+**Rule/source references:** [Rule 14, Uniform Rules of Court, source transcription lines 1306–1405](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1306-L1405)
+
+- inductive Rule14EntityKind (L6455)
+- structure Rule14EntityProceedingFacts (L6461)
+- def Rule14EntityMaySueOrBeSued (L6484)
+- def Rule14PartnerParticularsCompliant (L6487)
+- def Rule14AssociationParticularsCompliant (L6494)
+- def Rule14PartnerExecutionSequence (L6498)
+- def Rule14DissolutionContinuation (L6502)
+- theorem rule14_partner_particulars_due_within_ten_days (L6506)
+- theorem rule14_execution_reaches_private_partner_assets_only_after_entity_assets (L6514)
+- theorem rule14_dissolution_does_not_terminate_proceedings (L6521)
+
+**Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8/service proof, association information, execution ordering and dissolution/discontinuance continuation. Definitions, deemed-party effects, status disputes, estoppel, member/agent liability and reciprocal defendant routes remain open.
+
+### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
+
+**Declarations:** 33  
+**Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969)
+
+- structure Rule20DeclarationDuty (L6533)
+- def Rule20DeclarationRequired (L6545)
+- def Rule20DeclarationCompliant (L6549)
+- theorem rule20_declaration_due_within_fifteen_days (L6555)
+- structure Rule21FurtherParticulars (L6561)
+- def Rule21RequestPermitted (L6573)
+- def Rule21ReplyCompliant (L6577)
+- def Rule21CourtApplicationAvailable (L6580)
+- theorem rule21_further_particulars_are_limited_to_strict_trial_necessity (L6584)
+- theorem rule21_reply_due_within_ten_days (L6590)
+- structure Rule22PleaFacts (L6596)
+- def Rule22PleaDue (L6612)
+- def Rule22PleaContentCompliant (L6618)
+- def Rule22ReconventionPostponement (L6626)
+- theorem rule22_plea_requires_material_facts_and_responses (L6630)
+- structure Rule23ExceptionOrStrikeOut (L6637)
+- def Rule23ExceptionGround (L6653)
+- def Rule23VaguenessNoticeCompliant (L6656)
+- def Rule23ExceptionTimingCompliant (L6661)
+- def Rule23StrikeOutCompliant (L6667)
+- theorem rule23_vague_exception_requires_prior_opportunity (L6673)
+- theorem rule23_strike_out_requires_prejudice (L6680)
+- structure Rule24ReconventionClaim (L6685)
+- def Rule24DeliveryPermitted (L6697)
+- def Rule24ReconventionCompliant (L6701)
+- theorem rule24_reconvention_requires_rules18_and20_particulars (L6708)
+- theorem rule24_joining_other_persons_requires_leave (L6713)
+- structure Rule25ReplicationSequence (L6719)
+- def Rule25InitialResponseCompliant (L6731)
+- def Rule25FurtherPleadingCompliant (L6737)
+- def Rule25BareJoinderNeedsNoReplication (L6744)
+- theorem rule25_bare_joinder_does_not_require_replication (L6747)
+- theorem rule25_replication_or_plea_in_reconvention_due_within_fifteen_days (L6753)
+
+**Proof boundary:** captures principal declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Rule 23 set-down timing, all Rule 22 deemed-admission/postponement effects, Rule 21 cost controls, Rule 24 all alternatives and Rule 25 complete pleading-close mechanics still require refinement.
