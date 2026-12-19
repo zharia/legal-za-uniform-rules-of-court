@@ -9349,6 +9349,7 @@ def Rule45SheriffReturnCompliant (w : Rule45ExecutionWrit) : Prop :=
 
 structure Rule45MovableSale where
   propertyAttached : Prop
+  saleSubjectToRule58 : Prop
   saleByPublicAuctionWherePracticable : Prop
   highestBidder : Prop
   dueAdvertisementByExecutionCreditor : Prop
@@ -9367,7 +9368,7 @@ def Rule45MovableSaleCompliant (s : Rule45MovableSale) : Prop :=
       ((s.debtorConsentsToImmediateSale ∨ s.creditorIndemnifiesSheriff) ∧
         s.perishableSaleConductedInExpedientManner)) ∧
     (¬ s.perishables →
-      (s.saleByPublicAuctionWherePracticable ∧ s.highestBidder ∧
+      (s.saleSubjectToRule58 ∧ s.saleByPublicAuctionWherePracticable ∧ s.highestBidder ∧
         s.dueAdvertisementByExecutionCreditor ∧ s.atLeastFifteenDaysFromSeizure ∧
         s.auctionCompliesWithConsumerProtectionAct)) ∧
     s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale
@@ -9553,9 +9554,9 @@ structure Rule45MovableDistribution where
 def Rule45MovableDistributionCompliant (d : Rule45MovableDistribution) : Prop :=
   d.priorHypothecPreserved ∧
     (d.writsLodgedWithSheriffBySaleDay →
-      (d.writsRankProRataSubjectToRule46Preference ∧
-        d.otherSheriffsSentSaleNoticeAtLeastTenDaysBefore ∧
-        d.certificatesOfOtherAttachmentsAndCreditorRankingAccepted)) ∧
+      d.writsRankProRataSubjectToRule46Preference) ∧
+    d.otherSheriffsSentSaleNoticeAtLeastTenDaysBefore ∧
+    d.certificatesOfOtherAttachmentsAndCreditorRankingAccepted ∧
     d.surplusPaidToJudgmentDebtor ∧ d.writtenAccountOfCostsAndChargesDelivered ∧
     (d.debtorAppliesForTaxation → d.disallowedCostsRefunded)
 
