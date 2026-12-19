@@ -3,10 +3,11 @@ import TrialAndRemedialModels
 /-!
 # Criminal procedure, curatorship and tariffs
 
-Selected operative constraints from Rules 54–57A and 68–70 of the supplied
-consolidation (updated to 4 July 2025). These models are intentionally explicit
-about their scope. They do not reproduce omitted tariff entries, external
-Criminal Procedure Act provisions, or source text that is itself omitted.
+Selected operative constraints from Rules 54–57A and 68–70 of the 4 July 2025
+consolidation baseline and later Gazette overlays, including the complete
+Rule 54 substitution effective 3 July 2026. These models are intentionally
+explicit about their scope. They do not reproduce omitted tariff entries,
+external Criminal Procedure Act provisions, or source text that is itself omitted.
 -/
 
 namespace SouthAfricanUniformRules
