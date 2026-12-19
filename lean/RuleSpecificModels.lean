@@ -8895,9 +8895,9 @@ structure Rule46ImmovableExecution where
   executionCreditorSuppliesCopiesOfSaleNoticeAsSheriffRequires : Prop
   saleNoticePublishedInGazetteAndLocalNewspaperFiveToFifteenDaysBeforeSale : Prop
   executionCreditorProvidesPhotocopiesOfPublishedNoticesToSheriff : Prop
-  saleNoticeSentToMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale : Prop
+  saleNoticeSentToKnownMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale : Prop
   saleNoticeSentToAllOtherSheriffsTenDaysBeforeSale : Prop
-  saleNoticeAffixedAtCourtAndSalePlaceTenDaysBeforeSale : Prop
+  saleNoticeAffixedAtMagistrateOrIssuingCourtAndSalePlaceTenDaysBeforeSale : Prop
   conditionsOfSalePreparedThirtyFiveDaysBeforeSale : Prop
   conditionsOfSaleSubstantiallyForm21AndSubmittedToSheriff : Prop
   courtOrderedAdditionalConditionsExist : Prop
@@ -8910,8 +8910,12 @@ structure Rule46ImmovableExecution where
   sheriffFurnishesConditionsCopyToOtherSheriffsForthwith : Prop
   conditionsServedOnDebtorFifteenDaysBeforeSale : Prop
   interestedPartyAppliesForConditionsModification : Prop
+  modificationApplicationMadeNotLessThanTenDaysBeforeSale : Prop
+  modificationRouteSubjectToRule46AAndAnyCourtOrder : Prop
   modificationApplicationOnTwentyFourHoursNoticeToKnownAffectedParties : Prop
   magistrateHasPowerToModifyConditionsAndOrderCosts : Prop
+  sheriffTransfersToPurchaserAgainstPaymentAndPerformance : Prop
+  sheriffMayDoActsNecessaryToRegisterTransfer : Prop
   publicAuctionConducted : Prop
   propertySoldToHighestBidder : Prop
   purchaseMoneyHeldInSheriffTrustUntilTransfer : Prop
@@ -8964,9 +8968,9 @@ def Rule46SaleNoticeAndTimingCompliant (e : Rule46ImmovableExecution) : Prop :=
     e.executionCreditorSuppliesCopiesOfSaleNoticeAsSheriffRequires ∧
     e.saleNoticePublishedInGazetteAndLocalNewspaperFiveToFifteenDaysBeforeSale ∧
     e.executionCreditorProvidesPhotocopiesOfPublishedNoticesToSheriff ∧
-    e.saleNoticeSentToMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale ∧
+    e.saleNoticeSentToKnownMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale ∧
     e.saleNoticeSentToAllOtherSheriffsTenDaysBeforeSale ∧
-    e.saleNoticeAffixedAtCourtAndSalePlaceTenDaysBeforeSale ∧
+    e.saleNoticeAffixedAtMagistrateOrIssuingCourtAndSalePlaceTenDaysBeforeSale ∧
     e.publicAuctionConducted ∧ e.propertySoldToHighestBidder ∧
     Rule46PreferentSaleGate e
 
@@ -8986,11 +8990,15 @@ def Rule46ConditionsOfSaleCompliant (e : Rule46ImmovableExecution) : Prop :=
 def Rule46ConditionsModificationRouteCompliant
     (e : Rule46ImmovableExecution) : Prop :=
   e.interestedPartyAppliesForConditionsModification →
-    (e.modificationApplicationOnTwentyFourHoursNoticeToKnownAffectedParties ∧
+    (e.modificationApplicationMadeNotLessThanTenDaysBeforeSale ∧
+      e.modificationRouteSubjectToRule46AAndAnyCourtOrder ∧
+      e.modificationApplicationOnTwentyFourHoursNoticeToKnownAffectedParties ∧
       e.magistrateHasPowerToModifyConditionsAndOrderCosts)
 
 def Rule46DistributionCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.purchaseMoneyHeldInSheriffTrustUntilTransfer ∧
+    e.sheriffTransfersToPurchaserAgainstPaymentAndPerformance ∧
+    e.sheriffMayDoActsNecessaryToRegisterTransfer ∧
     e.distributionPlanWithinTenDaysAfterTransfer ∧
     e.planOpenForInspectionFifteenDays ∧
     (e.objectionNotifiedBeforeInspectionPeriodExpires →
