@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2277 declarations across 168 module/section groups; 158 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2280 declarations across 169 module/section groups; 159 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1255 |
+| lean/RuleSpecificModels.lean | 1258 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2277** |
+| **Total** | **2280** |
 
 ## Declaration-by-declaration inventory
 
@@ -3430,3 +3430,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule67a_unspecified_scale_defaults_to_scale_a (L9132)
 
 **Proof boundary:** Partial rules models for foreign document authentication/Apostille, civil file destruction and criminal archives transfer, foreign commissioners, writ duration, and costs scales/tariffs and relevant judicial factors. Detailed route evidence and tariff content remain open.
+
+### lean/RuleSpecificModels.lean — Rule 71 — repeal of former rules
+
+**Declarations:** 3  
+**Rule/source references:** [Rule 71, Uniform Rules of Court, source transcription lines 6945–6953](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6945-L6953); substituted by GN R.3397/2023.
+
+- structure Rule71RepealScope (L9145)
+- def Rule71RepealApplies (L9151)
+- theorem rule71_appended_schedule_exception_preserves_rule (L9157)
+
+**Proof boundary:** models the repealing scope and appended-Schedule saving. It does not independently inventory every saved legacy rule or prove the historical statutory repeal chain.
