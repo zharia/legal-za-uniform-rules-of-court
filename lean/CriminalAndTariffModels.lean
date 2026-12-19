@@ -1194,7 +1194,7 @@ def ValidRule70TaxationMisbehaviour
         m.contemptProceedingsHeldByJudgeInChambersAtDirection)
 
 /- GN R.1996/1984 inserted a 10% uplift expressly excluding tariff Section I,
-   effective 7 September 1984. GN R.2094/1985 subsequently
+   effective 7 September 1984. GN R.2094/1985 and GN R.2164/1987 subsequently
    amended/substituted Rule 70(10); their exact primary Gazette texts have not
    been obtained in this audit, so the rate/exclusion status from 13 September
    1985 through 9 March 1989 is deliberately unknown rather than assumed to
@@ -1223,7 +1223,7 @@ def rule70HistoricalIncreasePercent :
 
 /-- The Section I exclusion is certain for the 1984 insertion and the
     1989–1993 texts, but the intermediate 1985–1989 amendment text is not
-    treated as known without the original R.2094 Gazette. -/
+    treated as known without the original R.2094 and R.2164 Gazettes. -/
 def rule70SectionIExcludedFromHistoricalIncrease :
     Rule70HistoricalTariffRegime → Option Bool
   | .beforeSeptember1984 => some false
