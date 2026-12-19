@@ -9519,26 +9519,30 @@ structure Rule45SecurityUndertaking where
   suretyHasSufficientMeans : Prop
   sheriffSatisfiedWithSurety : Prop
   undertakingSubstantiallyForm19 : Prop
-  attachmentNotLegallyRemovedBeforeSale : Prop
+  sheriffLeavesPropertyAttachedAndInventoriedOnPremises : Prop
 
 def Rule45SecurityUndertakingCompliant (u : Rule45SecurityUndertaking) : Prop :=
   u.movablePropertyAttached ∧
     u.debtorUndertakesInWritingToProduceOnSaleDay ∧
     u.suretyJoinsUndertaking ∧ u.suretyHasSufficientMeans ∧
-    u.sheriffSatisfiedWithSurety ∧ u.undertakingSubstantiallyForm19
+    u.sheriffSatisfiedWithSurety ∧ u.undertakingSubstantiallyForm19 ∧
+    u.sheriffLeavesPropertyAttachedAndInventoriedOnPremises
 
 structure Rule45CustodyAndStorage where
   compliantUndertakingGiven : Prop
+  sheriffLeavesPropertyAttachedAndInventoriedOnPremises : Prop
   executionCreditorDirectsOtherwise : Prop
   sheriffRemovesGoodsToSecurityOrKeepsPossession : Prop
   storageAndCustodyExpensesRecoverableFromDebtor : Prop
   expensesDefrayedOutOfLevy : Prop
 
 def Rule45CustodyAndStorageCompliant (c : Rule45CustodyAndStorage) : Prop :=
-  (¬ c.compliantUndertakingGiven ∧ ¬ c.executionCreditorDirectsOtherwise) →
+  (c.compliantUndertakingGiven →
+    c.sheriffLeavesPropertyAttachedAndInventoriedOnPremises) ∧
+  ((¬ c.compliantUndertakingGiven ∧ ¬ c.executionCreditorDirectsOtherwise) →
     (c.sheriffRemovesGoodsToSecurityOrKeepsPossession ∧
       c.storageAndCustodyExpensesRecoverableFromDebtor ∧
-      c.expensesDefrayedOutOfLevy)
+      c.expensesDefrayedOutOfLevy))
 
 structure Rule45MovableDistribution where
   writsLodgedWithSheriffBySaleDay : Prop
