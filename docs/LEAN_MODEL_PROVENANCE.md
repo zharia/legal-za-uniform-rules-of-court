@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1765 declarations across 139 module/section groups; 129 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1768 declarations across 139 module/section groups; 129 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -14,10 +14,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/RuleSpecificModels.lean | 746 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
-| lean/CriminalAndTariffModels.lean | 191 |
+| lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1765** |
+| **Total** | **1768** |
 
 ## Declaration-by-declaration inventory
 
@@ -2647,3 +2647,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - **Primary source:** Government Gazette 10958, 2 October 1987, p. 34, clauses 42 and 43(2). [Gazette reproduction](https://www.lac.org.na/laws/GGsa/rsagg10958.pdf).
 - **Verified text/effect:** clause 42 substitutes Rule 70(10) with a 35% increase excluding tariff Section I; clause 43(2) expressly commences clause 42 on 2 November 1987.
 - **Proof boundary:** this establishes the historical text and commencement of this amendment only. It does not complete the full Rule 70 amendment chain or current tariff proof.
+
+
+### lean/CriminalAndTariffModels.lean — Rule 70(10) — GN R.2164/1987 historical percentage amendment
+
+**Declarations:** 3  
+**Rule/source references:** [GN R.2164/1987, GG 10958, p. 34, clauses 42 and 43(2)](https://www.lac.org.na/laws/GGsa/rsagg10958.pdf)
+
+- structure HistoricalRule70PercentageAmendment (L1416)
+- def gnR21641987Rule70Subrule10 (L1424)
+- theorem gn_r2164_1987_rule70_10_is_35_percent_excluding_section_i (L1431)
