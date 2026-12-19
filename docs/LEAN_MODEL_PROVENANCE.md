@@ -2040,12 +2040,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
 
 **Declarations:** 3  
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1157/2020, GG 43856, pp. 74–75](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
 
 - def updateRule70TariffEntry2025 (L1274)
 - def rule70TariffCatalogueEffective2025 (L1305)
 - theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1308)
 
+- theorem rule70_section_d_item4_is_a_deleted_historical_entry (L1319)
+- theorem rule70_section_d_item4_is_not_source_omission (L1324)
 ### lean/ScheduleFormCatalogue.lean — Module-level
 
 **Declarations:** 20  
