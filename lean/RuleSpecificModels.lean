@@ -5608,6 +5608,8 @@ def ValidRule2CourtSittings (s : Rule2CourtSittings) : Prop :=
     s.nonCourtDayStartMovedToNextCourtDay) ∧
   (¬ s.civilTermOrCriminalSessionEndsOnCourtDay →
     s.nonCourtDayEndMovedToPrecedingCourtDay) ∧
+  s.intervalBetweenTermsIsRecess ∧
+  s.otherTimePowerExtendsToRecessPeriods ∧
   (s.intervalBetweenTermsIsRecess →
     (s.ordinaryBusinessSuspendedDuringRecess ∧
       s.atLeastOneJudgeAvailableDuringRecess ∧
@@ -5628,7 +5630,7 @@ theorem rule2_terms_notice_requires_publication_and_posting
     (h : ValidRule2CourtSittings s) :
     s.termsAndSessionsNoticePublishedInGazette ∧
       s.noticeCopyAffixedAtRegistrarNoticeBoard := by
-  rcases h with ⟨_, hpub, hpost, _, _, _, _, _, _⟩
+  rcases h with ⟨_, hpub, hpost, _, _, _, _, _, _, _⟩
   exact ⟨hpub, hpost⟩
 
 theorem rule2_non_court_start_moves_to_next_court_day
@@ -5636,7 +5638,7 @@ theorem rule2_non_court_start_moves_to_next_court_day
     (h : ValidRule2CourtSittings s)
     (hn : ¬ s.civilTermOrCriminalSessionStartsOnCourtDay) :
     s.nonCourtDayStartMovedToNextCourtDay := by
-  rcases h with ⟨_, _, _, hstart, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, hstart, _, _, _, _, _, _⟩
   exact hstart hn
 
 theorem rule2_non_court_end_moves_to_preceding_court_day
@@ -5644,7 +5646,7 @@ theorem rule2_non_court_end_moves_to_preceding_court_day
     (h : ValidRule2CourtSittings s)
     (hn : ¬ s.civilTermOrCriminalSessionEndsOnCourtDay) :
     s.nonCourtDayEndMovedToPrecedingCourtDay := by
-  rcases h with ⟨_, _, _, _, hend, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, hend, _, _, _, _, _⟩
   exact hend hn
 
 theorem rule2_recess_preserves_minimum_judicial_availability
@@ -5654,7 +5656,7 @@ theorem rule2_recess_preserves_minimum_judicial_availability
     s.ordinaryBusinessSuspendedDuringRecess ∧
       s.atLeastOneJudgeAvailableDuringRecess ∧
       s.availableJudgePerformsDutiesDirectedByJudgePresident := by
-  rcases h with ⟨_, _, _, _, _, hrecess, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hrecess, _, _, _⟩
   exact hrecess hr
 
 /-- A direction at another time requires the statutory threshold, but the
@@ -5664,7 +5666,7 @@ theorem rule2_other_time_direction_requires_threshold
     (h : ValidRule2CourtSittings s)
     (hd : s.judgePresidentDirectsSittingAtOtherTime) :
     s.otherTimeAppearsExpedientOrInInterestsOfJustice := by
-  rcases h with ⟨_, _, _, _, _, _, _, htime, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, htime, _⟩
   exact htime hd
 
 theorem rule2_other_place_direction_requires_threshold_and_statutory_route
@@ -5675,7 +5677,7 @@ theorem rule2_other_place_direction_requires_threshold_and_statutory_route
       s.otherPlaceSittingIsForHearingMatter ∧
       s.otherPlaceIsElsewhereThanSeatOrLocalSeat ∧
       s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hplace⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hplace⟩
   exact hplace hd
 
 /-- Rule 2(5)(a) confers a discretionary power to direct a sitting at
@@ -5704,7 +5706,7 @@ theorem rule2_directed_business_requires_sitting_and_discharge
     (hd : s.judgePresidentHasDirectedBusinessForSitting) :
     s.judgesSitDuringAndOutsideTermOnDirectedDays ∧
       s.directedSittingsDischargeBusinessDirectedByJudgePresident := by
-  rcases h with ⟨_, _, _, _, _, _, hdirected, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hdirected, _, _⟩
   exact hdirected hd
 
 theorem rule2_recess_is_within_alternative_time_discretion
