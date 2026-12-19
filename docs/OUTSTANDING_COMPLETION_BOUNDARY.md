@@ -58,3 +58,15 @@ Primary sources: [GN R.7532/2026](https://justice.gov.za/legislation/notices/202
 ## Completion rule
 
 A row may be changed to **closed** only when its stated evidence exists in the repository and the relevant tests pass. Rows 9 and 10 require independent human action; the repository author cannot self-certify either. The project must not publish a “complete” or “fully current” claim while any of the above rows remains open.
+
+## Verification checkpoint — 19 December 2026
+
+This checkpoint records the latest independently retrievable CI evidence; it does not change the disposition of any criterion whose closure requires substantive source work or human action.
+
+- **Pages/source consistency and automated browser smoke suite:** run [#50465398028](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465398028), job `validate-site`, completed successfully. The run passed JavaScript syntax, Rule/Schedule index, navigation/anchor/accessibility-hook, public-guide coverage, static-asset/control, legal-source/coverage consistency and Chromium browser-smoke steps.
+- **Lean formalisation:** the latest identified full build and unfinished-proof/axiom guard, run [#50433485885](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50433485885), completed successfully. Its job passed toolchain installation, Lake dependency resolution, the unfinished-proof guard and `lake build`.
+- The later commit `f10607dbf6e64b5bb0cc8e4f3a538a27371fc647` changes the Western Cape directive inventory evidence only; no Lean source changed in that commit. The Lean result is therefore the latest available code-build evidence, not a claim that a new Lean build ran on that documentation-only commit.
+- These automated results do not close criterion 9 (independent practitioner review), criterion 10 (dated human visual/accessibility inspection), criterion 2 (proofing of all 38 forms), criterion 3 (exhaustive 91-Rule semantics), or criterion 11 (fully reconciled current-law release).
+- The Western Cape 21 August 2026 replacement/additions instrument is listed by the official Judiciary index and its 5 October 2026 commencement is corroborated by the cited 1 December 2026 judgment. The official linked PDF has not been retrieved and page-proofed. A secondary reproduction was located but is not treated as controlling text; no legal predicates or current consolidated wording are derived from it.
+
+The evidence above is a verification checkpoint only. The project remains **active and incomplete**; no release or legal-completeness claim is authorised by these checks.
