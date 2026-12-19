@@ -2599,6 +2599,7 @@ structure Rule38ThingProductionSubpoena where
   copyingOrPhotographingPermittedOnConditions : Prop
   daysToNotifyPartiesAfterRegistrarNotification : Nat
   allOtherPartiesNotifiedOfWhereAndWhen : Prop
+  inspectionAndCopyingOrPhotographingCompleted : Prop
   thingReturnedAfterInspectionAndCopying : Prop
 
 def ValidRule38ThingProduction (t : Rule38ThingProductionSubpoena) : Prop :=
@@ -2610,7 +2611,8 @@ def ValidRule38ThingProduction (t : Rule38ThingProductionSubpoena) : Prop :=
       t.copyingOrPhotographingPermittedOnConditions ∧
       t.daysToNotifyPartiesAfterRegistrarNotification ≤ 5 ∧
       t.allOtherPartiesNotifiedOfWhereAndWhen ∧
-      t.thingReturnedAfterInspectionAndCopying))
+      (t.inspectionAndCopyingOrPhotographingCompleted →
+        t.thingReturnedAfterInspectionAndCopying)))
 
 structure Rule38DocumentReturnEntitlement where
   documentProducedByWitness : Prop
