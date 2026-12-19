@@ -955,3 +955,10 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 34: modelled written offers/tenders, signing authority, performance powers, contribution/indemnity, notice to parties, acceptance period, default enforcement, without-prejudice confidentiality and costs reconsideration.
 - [x] Added 36 declarations; inventory now 2,054 declarations, including 1,032 in `RuleSpecificModels.lean`.
 - [ ] These Rules remain partial: Rule 31 registrar discretion/costs and consent rescission, Rule 32 cross-examination/partial judgments/costs, Rule 33 all directions/evidence powers, and Rule 34 costs/address requirements and full confidentiality sanctions require completion and negative tests.
+
+
+### Rule 34A interim payments — 19 December 2026
+
+- [x] Modelled eligible personal-injury/death claims, expiry of the notice-to-defend period, affidavit amount/grounds and documentary proof, liability admission or judgment threshold, reasonable-proportion/mitigation factors, insurance or means requirement, payment/confidentiality safeguards, court consent to withdrawal, and adjustment powers.
+- [x] Added nine declarations; inventory now 2,063 declarations, including 1,041 in `RuleSpecificModels.lean`.
+- [ ] Complete the exact interim-amount cap, further applications on good cause, all subrule (10) repayment/variation/contribution alternatives, and Rule 6 procedure interactions.
