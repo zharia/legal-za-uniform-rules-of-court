@@ -5257,6 +5257,8 @@ def ValidRule41AMediationElectionNotice2025
 end SouthAfricanUniformRules
 
 
+namespace SouthAfricanUniformRules
+
 /-! ## Rule 6(5)(f) — five-court-day allocation and notice deadlines
 
 The five-day periods are distinct from the underlying affidavit periods.
@@ -5377,3 +5379,6 @@ theorem rule6_allocated_date_notice_rejects_sixth_court_day :
     rule6FiveDayDeadlineSatisfied
       { year := 2026, month := 3, day := 20 }
       { year := 2026, month := 3, day := 30 } 30 15 = false := by native_decide
+
+
+end SouthAfricanUniformRules
