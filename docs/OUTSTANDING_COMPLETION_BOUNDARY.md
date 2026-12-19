@@ -555,3 +555,10 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Rule 40 Lean build passed in [#50513747388](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513747388).
 - [ ] Pages/provenance/browser validation is queued in [#50513982539](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513982539).
 - [ ] Rule 40 remains Partial pending registrar workflow, judicial discretion, costs and adversarial coverage.
+
+
+### Rule 41 — remaining formalisation boundary (19 December 2026)
+
+- **Completed in current batch:** withdrawal timing/consent-or-leave gate, notice, separate costs routes, abandonment effect, immediate registrar notification, and written-settlement enforcement notice.
+- **Still open:** explicit predicate for the statutory effect of costs consent as a court order; settlement enforcement where proceedings have been withdrawn; postponement/discontinuance consequences; complete amendment-chain verification; negative and boundary tests.
+- **Disposition:** Partial. The source text is the 4 July 2025 consolidation at lines 3660–3694. No claim is made that this working consolidation proves the full historical amendment chain.
