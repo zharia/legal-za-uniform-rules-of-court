@@ -4,8 +4,9 @@ import CivilActionSequenceModels
 # Trial, settlement, evidence and remedial models
 
 Source: selected operative provisions of Rules 33, 34, 34A, 37B, 38A and
-42–44 in the supplied consolidation updated to 4 July 2025. These are partial
-models, not exhaustive implementations of the named Rules.
+42–44 in the 4 July 2025 consolidation baseline, together with the separately
+versioned 2026 Rule 49(13) overlay. These are partial models, not exhaustive
+implementations of the named Rules.
 -/
 
 namespace SouthAfricanUniformRules
