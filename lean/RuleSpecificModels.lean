@@ -8827,6 +8827,15 @@ theorem rule44_continuation_requires_undefended_postponed_claim
     (h : Rule44ContinuationEligible d) :
     d.undefendedDivorceOrNullityClaim ∧ d.proceedingsPostponed := h
 
+theorem rule44_continuation_ineligible_if_defended_or_not_postponed
+    (d : Rule44DivorceServiceAndContinuation)
+    (h : ¬ d.undefendedDivorceOrNullityClaim ∨ ¬ d.proceedingsPostponed) :
+    ¬ Rule44ContinuationEligible d := by
+  intro eligible
+  rcases h with hdefended | hnotPostponed
+  · exact hdefended eligible.1
+  · exact hnotPostponed eligible.2
+
 theorem rule44_evidence_already_given_does_not_bar_continuation
     (d : Rule44DivorceServiceAndContinuation)
     (h : Rule44ContinuationEligible d)
