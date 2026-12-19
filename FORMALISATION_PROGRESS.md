@@ -988,3 +988,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 44: modelled personal service for divorce/nullity process unless court authorises another method, and continuation of postponed undefended proceedings before another court.
 - [x] Added 27 declarations; inventory now 2,135 declarations, including 1,113 in `RuleSpecificModels.lean`.
 - [ ] Remaining: Rule 41 discontinuance/postponement nuances and costs; Rule 42 complete remedy/notice mechanics; Rule 43 evidence/costs and detailed procedural edge cases; Rule 44 service exceptions and full divorce-action procedure.
+
+
+### Rules 46 and 46A — immovable and residential execution — 19 December 2026
+
+- [x] Rule 46: modelled writ gateway (movables exhausted or special executability/registrar judgment), property/title identifiers, sheriff attachment and notices, occupier service, preferential-creditor notice/reserve gate, 45-day minimum sale period, 5–15 day publication window, 10/15/20/25/35-day sale-condition milestones, trust retention, distribution plan and objection/review timing.
+- [x] Rule 46A: modelled residential-property application, primary-residence determination, alternative means, judicial order before writ, Form 2A notice, personal service, respondent 10-day affidavit, 25 km and conditional email addresses, five-day hearing buffer, valuation/encumbrance evidence, reserve-price factors and five-day sheriff report if reserve is not achieved.
+- [x] Added 19 declarations; inventory now 2,154 declarations, including 1,132 in `RuleSpecificModels.lean`.
+- [ ] Remaining: Rule 46 sale cancellation, eviction, conveyancing, distribution priority and review mechanics; Rule 46A complete affected-party evidence, judicial discretion and post-auction remedies; full historical source verification.
