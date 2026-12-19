@@ -11171,7 +11171,7 @@ example (p : Rule14IntegratedProceeding)
   rcases h with
     ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, hcoherent⟩
   rcases hcoherent with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, hfirstEq, _, _, _, _, _⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, _, hfirstEq, _, _, _, _, _⟩
   have hfirst :=
     (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       p.execution hexecution hprivate).1
