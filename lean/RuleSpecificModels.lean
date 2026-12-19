@@ -5807,16 +5807,14 @@ theorem rule4_employment_service_requires_adult_in_authority
     (h : Rule4ValidServiceMethod s)
     (hm : s.method = .employment) :
     s.recipientApparentlyAtLeast16 ∧ s.recipientApparentlyInAuthorityOverPerson := by
-  subst hm
-  exact h
+  cases s.method <;> simp_all [Rule4ValidServiceMethod]
 
 theorem rule4_domicilium_left_only_when_no_person_present
     (s : Rule4ServiceFacts)
     (h : Rule4ValidServiceMethod s)
     (hm : s.method = .domiciliumLeftWhenAbsent) :
     s.domiciliumWasChosen ∧ s.noPersonPresentAtDomicilium := by
-  subst hm
-  exact h
+  cases s.method <;> simp_all [Rule4ValidServiceMethod]
 
 theorem rule4_company_affixing_requires_no_willing_employee
     (s : Rule4ServiceFacts)
@@ -5830,16 +5828,14 @@ theorem rule4_written_agent_requires_written_authority
     (h : Rule4ValidServiceMethod s)
     (hm : s.method = .writtenAuthorisedAgent) :
     s.agentAuthorisedInWriting := by
-  subst hm
-  exact h
+  cases s.method <;> simp_all [Rule4ValidServiceMethod]
 
 theorem rule4_joint_representatives_each_must_be_served
     (s : Rule4ServiceFacts)
     (h : Rule4ValidServiceMethod s)
     (hm : s.method = .eachJointRepresentative) :
     s.everyJointRepresentativeServed := by
-  subst hm
-  exact h
+  cases s.method <;> simp_all [Rule4ValidServiceMethod]
 
 inductive Rule4ServiceDocumentKind
   | civilSummonsOrderOrNotice
