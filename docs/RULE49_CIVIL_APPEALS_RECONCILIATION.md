@@ -86,3 +86,32 @@ The current integrated predicate `Rule49CurrentSetDownCompliant` also encoded th
 ### Record-delivery and presentation requirements made explicit
 
 The detailed `Rule49AppealRecord2026` model already captured delivery with the set-down application, service on all other parties, conditional conventional copy counts, spacing, pagination and line numbering, but omitted the express requirement that the record be clearly typed. The integrated `Rule49CivilAppealCurrent2026` predicate also did not require simultaneous delivery with the set-down application or service on all other parties. Added `recordClearlyTyped` to the detailed model and made the integrated current predicate require simultaneous delivery, service on all other parties, clear typing, double-spacing, sequential pagination and every-tenth-line numbering. This is a refinement of existing declarations, so the provenance count remains 3,017. Source commit: `1b0dcd4c8308b4c399f87349e3d589a195159962`.
+
+
+## Existing declaration crosswalk (audited)
+
+The following is the present declaration-level mapping. It is an audit index, not a claim that the relevant clause has passed all acceptance tests.
+
+| Current clause / version event | Existing Lean model(s) | Audit disposition |
+|---|---|---|
+| 49(1)(a)–(e) | `Rule49LeaveApplication2026`, `ValidRule49LeaveApplication2026`; integrated `Rule49CivilAppealCurrent2026` | Existing timing, grounds, separate reasons-request, registrar notice and judge-allocation fields require source and edge-case verification. |
+| 49(2)–(4) | `Rule49NoticeOfAppealAndCrossAppeal2026`, `ValidRule49NoticeOfAppealAndCrossAppeal2026` | 20-day full-court notice, 10-day cross-appeal, good-cause routes, delivery and notice particulars represented. Primary Gazette page-image proof for the 1987 amendment remains open. |
+| 49(5) | `Rule49CivilAppealLifecyclePre2026` (historical lifecycle) | Deleted in the current version; ensure no current workflow treats the old routing provision as operative. |
+| 49(6)(a)–(b) | `Rule49SetDown2026`, `Rule49CurrentSetDownCompliant`, `Rule49CurrentLapseCompliant`, `Rule49LapseConfirmation2026`, `Rule49Reinstatement2026` | 60-day appellant route, optional 10-day respondent route, lapse, confirmation and good-cause reinstatement are separately represented. Respondent option corrected to remain optional. |
+| 49(7)(a)–(b) | `Rule49AppealRecord2026`, `Rule49CurrentRecordDeliveryCompliant`, `Rule49RegistrarSetDown2026` | Delivery with set-down, service on all parties, e-Justice/conventional copy branches, index/material, and registrar notice represented. Integrated predicate now explicitly requires simultaneous delivery and service. |
+| 49(7)(c)–(d) | `Rule49CivilAppealLifecyclePre2026` (historical lifecycle) | Deleted in current version; any inherited record-default/lapse logic must remain version-scoped. |
+| 49(8) | `Rule49AppealRecord2026`, `Rule49CurrentRecordDeliveryCompliant` | Clearly typed, double-spaced, consecutive pagination and every-tenth-line numbering now represented. |
+| 49(9)–(10) | `Rule49RecordOmissionAgreement2026`, `Rule49SpecialCaseAppeal2026` | Relevance/immateriality, signed recorded agreement, exclusive point of law, party agreement and court-ordered whole record represented. Court power is discretionary, not a mandatory compliance condition. |
+| 49(11) | Historical repeal marker in source/version register | Repealed in 2015; not a current operative subrule. |
+| 49(12), 49(14) | Historical pre-2026 lifecycle / amendment register | Deleted in 2026; no current Rule 49 obligation should be inferred. |
+| 49(13)(a)–(b) | `Rule49AppealSecurity`, `Rule49RecordSecurityInteraction`, `Rule49AppealSecurityApplication2026` | 3 July 2026 good-cause application route and registrar amount-setting represented. The parallel models need consolidation/coherence review. |
+| 49(15) | `Rule49AppealHeads2026`, `Rule49CurrentHeadsAndNoticeCompliant` | 15/10-day heads deadlines and three additional copies for each party when e-Justice is unavailable represented. |
+| 49(16)–(18) | `Rule49IntellectualPropertyAgentService`, `Rule49StatutoryAppealScope2026`, `Rule49UrgentAppealDirection2026` | Eligible IP-agent service, statutory-procedure priority and Judge President urgency direction represented. Verify historical statutory references and discretionary boundaries. |
+
+### Remaining substantive gaps after this crosswalk
+
+1. Complete source-page inspection of GN R.7532/2026 and the relevant GN R.2642/1987 pages; the latter is particularly important for Rule 49(2) and (16)–(18).
+2. Reconcile the parallel 2026 Rule 49(13) security models into one canonical state or explicitly document their different abstraction boundaries.
+3. Add executable positive/negative witnesses for optional respondent set-down, no-application lapse, record copy branches, omitted-record limits, special-case court override, and non-exercise of discretionary powers.
+4. Audit deadline counting and extension interaction against Rules 1, 2 and 27; Rule 49's bare day counts must not be silently converted to court days.
+5. Complete practitioner-oriented case-law review, public-guide coverage and deployed browser validation.
