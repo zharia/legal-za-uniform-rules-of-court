@@ -7963,6 +7963,185 @@ theorem rule44_divorce_process_requires_personal_service_or_leave
   h hprocess
 
 
+
+/-! ## Rule 46 — execution against immovable property -/
+
+structure Rule46ImmovableExecution where
+  returnOfMovableProcessShowsInsufficientMovables : Prop
+  propertyDeclaredSpeciallyExecutableByCourt : Prop
+  registrarGrantedJudgmentUnderRule31Subrule5 : Prop
+  writIssued : Prop
+  writHasFullPropertyDescriptionDistrictAndPhysicalAddress : Prop
+  writHasTitleDeedErfOrSectionalTitleIdentifiers : Prop
+  sheriffOfPropertyDistrictAttaches : Prop
+  writSubstantiallyInForm20 : Prop
+  noticeSubstantiallyInForm20A : Prop
+  noticeServedOnOwnerAndRegistrar : Prop
+  occupierOtherThanOwnerServed : Prop
+  registrarServedByRegisteredPrepaidLetter : Prop
+  noticeDrawsAttentionToRule46Subrule8a3 : Prop
+  preferentCreditorsAndMunicipalityAndBodyCorporateNotified : Prop
+  reservePriceOrNoReserveAgreementWithinTenDays : Prop
+  impossibleToNotifyOrNoResponse : Prop
+  saleAtLeastFortyFiveDaysAfterAttachmentNotice : Prop
+  saleNoticePublishedInGazetteAndLocalNewspaperFiveToFifteenDaysBeforeSale : Prop
+  saleNoticeSentToMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale : Prop
+  saleNoticeAffixedAtCourtAndSalePlaceTenDaysBeforeSale : Prop
+  conditionsOfSalePreparedThirtyFiveDaysBeforeSale : Prop
+  interestedPartyMayAmendConditionsTwentyFiveDaysBeforeSale : Prop
+  sheriffSettlesConditionsTwentyDaysBeforeSale : Prop
+  conditionsAvailableForInspectionFifteenDaysBeforeSale : Prop
+  conditionsServedOnDebtorFifteenDaysBeforeSale : Prop
+  publicAuctionConducted : Prop
+  purchaseMoneyHeldInSheriffTrustUntilTransfer : Prop
+  distributionPlanWithinTenDaysAfterTransfer : Prop
+  planOpenForInspectionFifteenDays : Prop
+  objectionNotifiedBeforeInspectionPeriodExpires : Prop
+  objectionReviewWithinTenDaysAfterInspectionPeriod : Prop
+  sheriffPaysOutOnlyAfterPlanFinalAndTransferCertificate : Prop
+
+def Rule46WritMayIssue (e : Rule46ImmovableExecution) : Prop :=
+  e.returnOfMovableProcessShowsInsufficientMovables ∨
+    e.propertyDeclaredSpeciallyExecutableByCourt ∨
+    e.registrarGrantedJudgmentUnderRule31Subrule5
+
+def Rule46WritContentCompliant (e : Rule46ImmovableExecution) : Prop :=
+  e.writHasFullPropertyDescriptionDistrictAndPhysicalAddress ∧
+    e.writHasTitleDeedErfOrSectionalTitleIdentifiers
+
+def Rule46AttachmentCompliant (e : Rule46ImmovableExecution) : Prop :=
+  e.sheriffOfPropertyDistrictAttaches ∧ e.writSubstantiallyInForm20 ∧
+    e.noticeSubstantiallyInForm20A ∧
+    e.noticeServedOnOwnerAndRegistrar ∧
+    (e.occupierOtherThanOwnerServed) ∧
+    (e.noticeDrawsAttentionToRule46Subrule8a3)
+
+def Rule46PreferentSaleGate (e : Rule46ImmovableExecution) : Prop :=
+  e.preferentCreditorsAndMunicipalityAndBodyCorporateNotified →
+    (e.reservePriceOrNoReserveAgreementWithinTenDays ∨
+      e.impossibleToNotifyOrNoResponse)
+
+def Rule46SaleNoticeAndTimingCompliant (e : Rule46ImmovableExecution) : Prop :=
+  e.saleAtLeastFortyFiveDaysAfterAttachmentNotice ∧
+    e.saleNoticePublishedInGazetteAndLocalNewspaperFiveToFifteenDaysBeforeSale ∧
+    e.saleNoticeSentToMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale ∧
+    e.saleNoticeAffixedAtCourtAndSalePlaceTenDaysBeforeSale
+
+def Rule46ConditionsOfSaleCompliant (e : Rule46ImmovableExecution) : Prop :=
+  e.conditionsOfSalePreparedThirtyFiveDaysBeforeSale ∧
+    e.interestedPartyMayAmendConditionsTwentyFiveDaysBeforeSale ∧
+    e.sheriffSettlesConditionsTwentyDaysBeforeSale ∧
+    e.conditionsAvailableForInspectionFifteenDaysBeforeSale ∧
+    e.conditionsServedOnDebtorFifteenDaysBeforeSale
+
+def Rule46DistributionCompliant (e : Rule46ImmovableExecution) : Prop :=
+  e.purchaseMoneyHeldInSheriffTrustUntilTransfer ∧
+    e.distributionPlanWithinTenDaysAfterTransfer ∧
+    e.planOpenForInspectionFifteenDays ∧
+    (e.objectionNotifiedBeforeInspectionPeriodExpires →
+      e.objectionReviewWithinTenDaysAfterInspectionPeriod) ∧
+    e.sheriffPaysOutOnlyAfterPlanFinalAndTransferCertificate
+
+theorem rule46_writ_requires_movable_return_or_special_executability
+    (e : Rule46ImmovableExecution)
+    (h : Rule46WritMayIssue e) :
+    e.returnOfMovableProcessShowsInsufficientMovables ∨
+      e.propertyDeclaredSpeciallyExecutableByCourt ∨
+      e.registrarGrantedJudgmentUnderRule31Subrule5 := h
+
+theorem rule46_conditions_of_sale_have_staged_deadlines
+    (e : Rule46ImmovableExecution)
+    (h : Rule46ConditionsOfSaleCompliant e) :
+    e.conditionsOfSalePreparedThirtyFiveDaysBeforeSale ∧
+      e.sheriffSettlesConditionsTwentyDaysBeforeSale ∧
+      e.conditionsServedOnDebtorFifteenDaysBeforeSale :=
+  ⟨h.1, h.2.2.1, h.2.2.2.2⟩
+
+/-! ## Rule 46A — judicial oversight of residential execution -/
+
+structure Rule46AResidentialExecution where
+  residentialImmovableProperty : Prop
+  courtDeterminesWhetherPrimaryResidence : Prop
+  courtConsidersAlternativeMeansOfSatisfyingDebt : Prop
+  allRelevantFactorsConsidered : Prop
+  executionAgainstPrimaryResidenceWarranted : Prop
+  courtOrdersExecutionAgainstProperty : Prop
+  registrarWritIssuedOnlyAfterCourtOrder : Prop
+  applicationSubstantiallyInForm2A : Prop
+  noticeToJudgmentDebtorAndAllAffectedParties : Prop
+  affidavitSetsOutReasonsAndGrounds : Prop
+  sheriffPersonallyServesJudgmentDebtor : Prop
+  courtAuthorisesAlternativeService : Prop
+  hearingDateStated : Prop
+  respondentsGivenTenDaysToFileAffidavit : Prop
+  applicantAddressWithin25Km : Prop
+  applicantEmailProvidedIfAvailable : Prop
+  hearingAtLeastFiveDaysAfterReplyPeriodExpires : Prop
+  supportingMarketAndMunicipalValuationsFiled : Prop
+  mortgageRatesAndLeviesAmountsFiled : Prop
+  courtConsidersReservePrice : Prop
+  reservePriceFactorsConsidered : Prop
+  reservePriceNotAchieved : Prop
+  sheriffReportsToCourtWithinFiveDaysOfAuction : Prop
+  reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid : Prop
+  courtReconsidersHowExecutionProceeds : Prop
+  courtMayOrderHighestBidSale : Prop
+  courtMayPostponeRefuseOrMakeCostsOrder : Prop
+
+def Rule46AApplicationCompliant (e : Rule46AResidentialExecution) : Prop :=
+  e.residentialImmovableProperty ∧
+    e.applicationSubstantiallyInForm2A ∧
+    e.noticeToJudgmentDebtorAndAllAffectedParties ∧
+    e.affidavitSetsOutReasonsAndGrounds ∧
+    (e.sheriffPersonallyServesJudgmentDebtor ∨
+      e.courtAuthorisesAlternativeService)
+
+def Rule46APrimaryResidenceOrderPermitted (e : Rule46AResidentialExecution) : Prop :=
+  e.courtDeterminesWhetherPrimaryResidence ∧
+    e.courtConsidersAlternativeMeansOfSatisfyingDebt ∧
+    (¬ e.residentialImmovableProperty ∨
+      (e.allRelevantFactorsConsidered ∧ e.executionAgainstPrimaryResidenceWarranted)) ∧
+    e.courtOrdersExecutionAgainstProperty ∧
+    e.registrarWritIssuedOnlyAfterCourtOrder
+
+def Rule46ARespondentAndHearingCompliant (e : Rule46AResidentialExecution) : Prop :=
+  e.hearingDateStated ∧ e.respondentsGivenTenDaysToFileAffidavit ∧
+    e.applicantAddressWithin25Km ∧ e.applicantEmailProvidedIfAvailable ∧
+    e.hearingAtLeastFiveDaysAfterReplyPeriodExpires
+
+def Rule46AEvidenceCompliant (e : Rule46AResidentialExecution) : Prop :=
+  e.supportingMarketAndMunicipalValuationsFiled ∧
+    e.mortgageRatesAndLeviesAmountsFiled
+
+def Rule46AReservePriceAndAuctionReview (e : Rule46AResidentialExecution) : Prop :=
+  e.courtConsidersReservePrice ∧ e.reservePriceFactorsConsidered ∧
+    (e.reservePriceNotAchieved →
+      (e.sheriffReportsToCourtWithinFiveDaysOfAuction ∧
+        e.reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid ∧
+        e.courtReconsidersHowExecutionProceeds))
+
+def Rule46ACourtPowers (e : Rule46AResidentialExecution) : Prop :=
+  e.courtMayOrderHighestBidSale ∨ e.courtMayPostponeRefuseOrMakeCostsOrder
+
+theorem rule46a_primary_residence_execution_requires_court_order_and_alternatives
+    (e : Rule46AResidentialExecution)
+    (h : Rule46APrimaryResidenceOrderPermitted e) :
+    e.courtDeterminesWhetherPrimaryResidence ∧
+      e.courtConsidersAlternativeMeansOfSatisfyingDebt ∧
+      e.courtOrdersExecutionAgainstProperty ∧
+      e.registrarWritIssuedOnlyAfterCourtOrder :=
+  ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
+    (e : Rule46AResidentialExecution)
+    (h : Rule46AReservePriceAndAuctionReview e)
+    (hnotachieved : e.reservePriceNotAchieved) :
+    e.sheriffReportsToCourtWithinFiveDaysOfAuction ∧
+      e.reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid ∧
+      e.courtReconsidersHowExecutionProceeds :=
+  (h.2 hnotachieved)
+
+
 end SouthAfricanUniformRules
 
 
