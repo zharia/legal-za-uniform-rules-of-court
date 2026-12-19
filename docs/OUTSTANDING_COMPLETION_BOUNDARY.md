@@ -214,3 +214,8 @@ Expanded the model to cover disputed money, deliverable things and immovable pro
 ### 19 December 2026 — Rules 64A and 66 statutory scope
 
 Clarified that Rule 64A's 30-year transfer obligation concerns minutes of evidence and proceedings in criminal cases and transfer to an Archives Act section 5 depot. Clarified Rule 66's continuing writ validity as non-renewal execution until judgment satisfaction, expressly qualified by Prescription Act 1969 section 11(a)(ii). Six declarations were added; inventory: 2,506. Prescription application and archive custody detail remain open.
+
+
+### 19 December 2026 — Rule 54 current 2026 criminal subpoena overlay
+
+The current Rule 54 model now captures the GN R.7531/2026 replacement effective 3 July 2026: DPP/private-prosecution issuer routes, Form 16B subpoena issue, service methods and 07:00–19:00 service window, return-of-service and filing details, mandatory subpoena particulars, audiovisual contact/link/proof, unpaid contempt-fine warrant execution and section 149 venue-change applications. The legal requirement is modelled, but the Form 16B transcription still needs field-level reconciliation for the audiovisual coordinator and DPP contact details required by Rule 54(8)(d)(iv)–(v). Fifteen declarations added; inventory: 2,521.
