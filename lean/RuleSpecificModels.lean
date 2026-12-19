@@ -1262,6 +1262,65 @@ def ValidProvisionalSentenceSummons
   s.setDownBeforeNoonOnCourtDayButOne ∧ s.issuedByRegistrar ∧
   s.rule17Subrules3And4AppliedMutatisMutandis
 
+/-! Rule 8(2)–(5): issuance, annexures, set-down and defendant's response.
+These are kept as separate obligations so the party bearing each procedural
+step and its deadline remain explicit. -/
+
+structure Rule8IssuanceAndDocuments where
+  summonsIssuedByRegistrar : Prop
+  rule17Subrules3And4AppliedMutatisMutandis : Prop
+  everyFoundingDocumentCopied : Prop
+  everyFoundingDocumentAnnexed : Prop
+  documentsServedWithSummons : Prop
+
+def ValidRule8IssuanceAndDocuments (p : Rule8IssuanceAndDocuments) : Prop :=
+  p.summonsIssuedByRegistrar ∧
+    p.rule17Subrules3And4AppliedMutatisMutandis ∧
+    p.everyFoundingDocumentCopied ∧ p.everyFoundingDocumentAnnexed ∧
+    p.documentsServedWithSummons
+
+theorem rule8_3_requires_all_foundation_documents_served
+    (p : Rule8IssuanceAndDocuments)
+    (h : ValidRule8IssuanceAndDocuments p) :
+    p.everyFoundingDocumentCopied ∧ p.everyFoundingDocumentAnnexed ∧
+      p.documentsServedWithSummons := ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+structure Rule8PlaintiffSetDown where
+  plaintiffSetsDownCase : Prop
+  setDownBeforeNoonOnCourtDayButOne : Prop
+
+def ValidRule8PlaintiffSetDown (s : Rule8PlaintiffSetDown) : Prop :=
+  s.plaintiffSetsDownCase → s.setDownBeforeNoonOnCourtDayButOne
+
+theorem rule8_4_setdown_deadline_binds_plaintiff
+    (s : Rule8PlaintiffSetDown)
+    (h : ValidRule8PlaintiffSetDown s)
+    (hsetsDown : s.plaintiffSetsDownCase) :
+    s.setDownBeforeNoonOnCourtDayButOne := h hsetsDown
+
+structure Rule8DefendantResponse where
+  defendantAppearsPersonallyOrThroughQualifiedLegalRepresentative : Prop
+  defendantAdmitsOrDeniesLiability : Prop
+  defendantDeliversDisputeAffidavit : Prop
+  affidavitDeliveredByNoonOnCourtDayButOneBeforeAppearance : Prop
+  plaintiffReceivesReasonableOpportunityToReply : Prop
+
+def ValidRule8DefendantResponse (r : Rule8DefendantResponse) : Prop :=
+  r.defendantAppearsPersonallyOrThroughQualifiedLegalRepresentative →
+    (r.defendantAdmitsOrDeniesLiability ∧
+      (r.defendantDeliversDisputeAffidavit →
+        (r.affidavitDeliveredByNoonOnCourtDayButOneBeforeAppearance ∧
+          r.plaintiffReceivesReasonableOpportunityToReply)))
+
+theorem rule8_5_affidavit_requires_deadline_and_reply_opportunity
+    (r : Rule8DefendantResponse)
+    (h : ValidRule8DefendantResponse r)
+    (happears : r.defendantAppearsPersonallyOrThroughQualifiedLegalRepresentative)
+    (haffidavit : r.defendantDeliversDisputeAffidavit) :
+    r.affidavitDeliveredByNoonOnCourtDayButOneBeforeAppearance ∧
+      r.plaintiffReceivesReasonableOpportunityToReply :=
+  (h happears).2 haffidavit
+
 structure ProvisionalSentenceDefence where
   defendantDisputesLiability : Prop
   affidavitDelivered : Prop
