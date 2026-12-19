@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1762 declarations across 139 module/section groups; 129 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1765 declarations across 139 module/section groups; 129 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -17,7 +17,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CriminalAndTariffModels.lean | 191 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1762** |
+| **Total** | **1765** |
 
 ## Declaration-by-declaration inventory
 
@@ -768,7 +768,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem ejustice_sheriff_service_is_exempt_from_channel_fallback (L1734)
 - theorem rule1b_conventional_fallback_requires_simultaneous_proof (L1745)
 - structure Rule49LeaveApplication2026 (L1755)
-- def ValidRule49LeaveApplication2026 (L1764)
+- def ValidRule49LeaveApplication2026 (L1765)
 - theorem rule49_leave_application_has_at_judgment_or_fifteen_day_route (L1773)
 - structure Rule49ReasonsRequest2026 (L1785)
 - def ValidRule49ReasonsRequest2026 (L1790)
