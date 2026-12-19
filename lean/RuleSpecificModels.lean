@@ -5713,6 +5713,254 @@ theorem rule15_substitution_review_is_limited_to_twenty_days
     r.daysAfterService ≤ 20 := h ha
 
 
+
+/-! ## Rule 4 — service within and outside the Republic
+
+Source: Uniform Rules of Court, Rule 4, 4 July 2025 consolidation.
+The operative text includes the 2019 substitution (GN R.1343/2019),
+2024 recipient/domicilium amendments (GN R.4477/2024 and R.5560/2024),
+and later source annotations. This is a typed route model, not a full
+reproduction of every cross-border and State-service subrule.
+-/
+
+inductive Rule4ServiceMethod
+  | personal
+  | guardianForMinorOrDisabled
+  | residenceOrBusiness
+  | employment
+  | domiciliumRecipient
+  | domiciliumLeftWhenAbsent
+  | companyResponsibleEmployee
+  | companyAffixedWhenNoEmployee
+  | companyOtherLawfulMethod
+  | writtenAuthorisedAgent
+  | partnershipBusiness
+  | partnershipResponsiblePerson
+  | localAuthorityOrBodyOfficer
+  | localAuthorityOrBodyOtherLawfulMethod
+  | eachJointRepresentative
+  deriving DecidableEq, Repr
+
+structure Rule4ServiceFacts where
+  method : Rule4ServiceMethod
+  personIsMinorOrUnderLegalDisability : Prop
+  guardianTutorOrCuratorServed : Prop
+  recipientApparentlyAtLeast16 : Prop
+  recipientApparentlyInChargeOfPremises : Prop
+  recipientApparentlyInAuthorityOverPerson : Prop
+  domiciliumWasChosen : Prop
+  noPersonPresentAtDomicilium : Prop
+  companyRegisteredOrPrincipalOfficeWithinJurisdiction : Prop
+  responsibleEmployeeAtCompanyOffice : Prop
+  noEmployeeWillingToAccept : Prop
+  copyAffixedToMainDoor : Prop
+  otherMethodAuthorisedByLaw : Prop
+  agentAuthorisedInWriting : Prop
+  partnershipHasPlaceOfBusiness : Prop
+  partnerProprietorOrChairpersonOrSecretaryServed : Prop
+  municipalManagerOrOfficeAttendantServed : Prop
+  statutoryBodySecretaryOfficerOrBoardMemberServed : Prop
+  everyJointRepresentativeServed : Prop
+
+def Rule4ValidServiceMethod (s : Rule4ServiceFacts) : Prop :=
+  match s.method with
+  | .personal => ¬ s.personIsMinorOrUnderLegalDisability
+  | .guardianForMinorOrDisabled =>
+      s.personIsMinorOrUnderLegalDisability ∧ s.guardianTutorOrCuratorServed
+  | .residenceOrBusiness =>
+      s.recipientApparentlyAtLeast16 ∧ s.recipientApparentlyInChargeOfPremises
+  | .employment =>
+      s.recipientApparentlyAtLeast16 ∧ s.recipientApparentlyInAuthorityOverPerson
+  | .domiciliumRecipient =>
+      s.domiciliumWasChosen ∧ s.recipientApparentlyAtLeast16
+  | .domiciliumLeftWhenAbsent =>
+      s.domiciliumWasChosen ∧ s.noPersonPresentAtDomicilium
+  | .companyResponsibleEmployee =>
+      s.companyRegisteredOrPrincipalOfficeWithinJurisdiction ∧
+        s.responsibleEmployeeAtCompanyOffice
+  | .companyAffixedWhenNoEmployee =>
+      s.companyRegisteredOrPrincipalOfficeWithinJurisdiction ∧
+        s.noEmployeeWillingToAccept ∧ s.copyAffixedToMainDoor
+  | .companyOtherLawfulMethod => s.otherMethodAuthorisedByLaw
+  | .writtenAuthorisedAgent => s.agentAuthorisedInWriting
+  | .partnershipBusiness =>
+      s.partnershipHasPlaceOfBusiness ∧
+        s.recipientApparentlyAtLeast16 ∧ s.recipientApparentlyInChargeOfPremises
+  | .partnershipResponsiblePerson =>
+      ¬ s.partnershipHasPlaceOfBusiness ∧
+        s.partnerProprietorOrChairpersonOrSecretaryServed
+  | .localAuthorityOrBodyOfficer =>
+      s.municipalManagerOrOfficeAttendantServed ∨
+        s.statutoryBodySecretaryOfficerOrBoardMemberServed
+  | .localAuthorityOrBodyOtherLawfulMethod => s.otherMethodAuthorisedByLaw
+  | .eachJointRepresentative => s.everyJointRepresentativeServed
+
+theorem rule4_residence_service_requires_adult_in_charge
+    (s : Rule4ServiceFacts)
+    (h : Rule4ValidServiceMethod s)
+    (hm : s.method = .residenceOrBusiness) :
+    s.recipientApparentlyAtLeast16 ∧ s.recipientApparentlyInChargeOfPremises := by
+  subst hm
+  exact h
+
+theorem rule4_employment_service_requires_adult_in_authority
+    (s : Rule4ServiceFacts)
+    (h : Rule4ValidServiceMethod s)
+    (hm : s.method = .employment) :
+    s.recipientApparentlyAtLeast16 ∧ s.recipientApparentlyInAuthorityOverPerson := by
+  subst hm
+  exact h
+
+theorem rule4_domicilium_left_only_when_no_person_present
+    (s : Rule4ServiceFacts)
+    (h : Rule4ValidServiceMethod s)
+    (hm : s.method = .domiciliumLeftWhenAbsent) :
+    s.domiciliumWasChosen ∧ s.noPersonPresentAtDomicilium := by
+  subst hm
+  exact h
+
+theorem rule4_company_affixing_requires_no_willing_employee
+    (s : Rule4ServiceFacts)
+    (h : Rule4ValidServiceMethod s)
+    (hm : s.method = .companyAffixedWhenNoEmployee) :
+    s.noEmployeeWillingToAccept ∧ s.copyAffixedToMainDoor := by
+  subst hm
+  exact h.2.2
+
+theorem rule4_written_agent_requires_written_authority
+    (s : Rule4ServiceFacts)
+    (h : Rule4ValidServiceMethod s)
+    (hm : s.method = .writtenAuthorisedAgent) :
+    s.agentAuthorisedInWriting := by
+  subst hm
+  exact h
+
+theorem rule4_joint_representatives_each_must_be_served
+    (s : Rule4ServiceFacts)
+    (h : Rule4ValidServiceMethod s)
+    (hm : s.method = .eachJointRepresentative) :
+    s.everyJointRepresentativeServed := by
+  subst hm
+  exact h
+
+inductive Rule4ServiceDocumentKind
+  | civilSummonsOrderOrNotice
+  | otherCivilAct
+  | warrantOfArrestIssueOrExecution
+  | otherProcess
+  deriving DecidableEq, Repr
+
+inductive Rule4Day
+  | ordinaryDay
+  | sunday
+  deriving DecidableEq, Repr
+
+structure Rule4ServiceTiming where
+  day : Rule4Day
+  documentKind : Rule4ServiceDocumentKind
+  judgeOrCourtDirectedSundayService : Prop
+  serviceAsNearAsPossibleBetweenSevenAndNineteen : Prop
+
+def Rule4SundayServicePermitted (t : Rule4ServiceTiming) : Prop :=
+  t.day ≠ .sunday ∨
+    t.judgeOrCourtDirectedSundayService ∨
+    t.documentKind = .warrantOfArrestIssueOrExecution
+
+def Rule4TimingCompliant (t : Rule4ServiceTiming) : Prop :=
+  t.serviceAsNearAsPossibleBetweenSevenAndNineteen ∧
+    Rule4SundayServicePermitted t
+
+theorem rule4_sunday_civil_process_requires_direction
+    (t : Rule4ServiceTiming)
+    (hday : t.day = .sunday)
+    (hkind : t.documentKind = .civilSummonsOrderOrNotice)
+    (h : Rule4SundayServicePermitted t) :
+    t.judgeOrCourtDirectedSundayService := by
+  rcases h with hnot | hdir | hwarrant
+  · exact False.elim (hnot (by simpa [hday]))
+  · exact hdir
+  · simp [hkind] at hwarrant
+
+theorem rule4_warrant_of_arrest_is_sunday_exception
+    (t : Rule4ServiceTiming)
+    (hday : t.day = .sunday)
+    (hkind : t.documentKind = .warrantOfArrestIssueOrExecution) :
+    Rule4SundayServicePermitted t := by
+  exact Or.inr (Or.inr hkind)
+
+structure Rule4ExplanationAndReturn where
+  natureAndContentsExplainedToRecipient : Prop
+  explanationRecordedInReturnAffidavitOrSignedReceipt : Prop
+
+def Rule4ExplanationDutySatisfied (e : Rule4ExplanationAndReturn) : Prop :=
+  e.natureAndContentsExplainedToRecipient ∧
+    e.explanationRecordedInReturnAffidavitOrSignedReceipt
+
+theorem rule4_service_requires_explanation_and_record
+    (e : Rule4ExplanationAndReturn)
+    (h : Rule4ExplanationDutySatisfied e) :
+    e.natureAndContentsExplainedToRecipient ∧
+      e.explanationRecordedInReturnAffidavitOrSignedReceipt := h
+
+structure Rule4AlternativeDirections where
+  ordinaryMethodsNotPossible : Prop
+  courtGivesAlternativeDirections : Prop
+  whereaboutsKnownOrBelievedWithinRepublic : Prop
+  whereaboutsCannotBeAscertained : Prop
+  rule5Subrule2ParticularsAppliedMutatisMutandis : Prop
+
+def Rule4AlternativeDirectionValid (d : Rule4AlternativeDirections) : Prop :=
+  d.ordinaryMethodsNotPossible →
+    (d.courtGivesAlternativeDirections ∧
+      (d.whereaboutsKnownOrBelievedWithinRepublic ∧
+        d.whereaboutsCannotBeAscertained →
+          d.rule5Subrule2ParticularsAppliedMutatisMutandis))
+
+theorem rule4_unavailable_ordinary_service_requires_court_directions
+    (d : Rule4AlternativeDirections)
+    (h : Rule4AlternativeDirectionValid d)
+    (hunavailable : d.ordinaryMethodsNotPossible) :
+    d.courtGivesAlternativeDirections := (h hunavailable).1
+
+inductive Rule4ServiceProof
+  | sheriffReturn
+  | nonSheriffAffidavit
+  | signedReceiptForSpecifiedRecipient
+  deriving DecidableEq, Repr
+
+structure Rule4ProofFacts where
+  proofMethod : Rule4ServiceProof
+  serviceBySheriff : Prop
+  serviceBySheriffReturnProduced : Prop
+  serviceByNonSheriffAffidavitProduced : Prop
+  serviceOnAttorneyOrStateOrOfficialRecipient : Prop
+  signedReceiptProduced : Prop
+
+def Rule4ProofOfServiceValid (p : Rule4ProofFacts) : Prop :=
+  match p.proofMethod with
+  | .sheriffReturn => p.serviceBySheriff ∧ p.serviceBySheriffReturnProduced
+  | .nonSheriffAffidavit =>
+      ¬ p.serviceBySheriff ∧ p.serviceByNonSheriffAffidavitProduced
+  | .signedReceiptForSpecifiedRecipient =>
+      p.serviceOnAttorneyOrStateOrOfficialRecipient ∧ p.signedReceiptProduced
+
+theorem rule4_sheriff_service_proved_by_return
+    (p : Rule4ProofFacts)
+    (h : Rule4ProofOfServiceValid p)
+    (hm : p.proofMethod = .sheriffReturn) :
+    p.serviceBySheriffReturnProduced := by
+  subst hm
+  exact h.2
+
+theorem rule4_non_sheriff_service_requires_affidavit
+    (p : Rule4ProofFacts)
+    (h : Rule4ProofOfServiceValid p)
+    (hm : p.proofMethod = .nonSheriffAffidavit) :
+    p.serviceByNonSheriffAffidavitProduced := by
+  subst hm
+  exact h.2
+
+
 end SouthAfricanUniformRules
 
 
