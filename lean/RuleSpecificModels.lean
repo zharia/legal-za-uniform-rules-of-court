@@ -1328,6 +1328,24 @@ def ValidProvisionalSentenceSignatureEvidence
     (e.authenticityOfDefendantOrAgentSignatureAtIssue ∨
       e.authorityOfDefendantAgentAtIssue)
 
+/-- Rule 8(7) confers a judicial power, not a duty to hear oral evidence. -/
+structure Rule8OralEvidenceDiscretion where
+  authenticityOrAuthorityInIssue : Prop
+  courtElectsToHearOralEvidence : Prop
+
+def MayHearRule8OralEvidence (e : Rule8OralEvidenceDiscretion) : Prop :=
+  e.authenticityOrAuthorityInIssue ∧ e.courtElectsToHearOralEvidence
+
+def Rule8OralEvidenceNormativeForce : NormativeForce := .discretionary
+
+theorem rule8_oral_evidence_power_is_discretionary :
+    Rule8OralEvidenceNormativeForce = .discretionary := rfl
+
+theorem rule8_oral_evidence_requires_relevant_issue
+    (e : Rule8OralEvidenceDiscretion)
+    (h : MayHearRule8OralEvidence e) :
+    e.authenticityOrAuthorityInIssue := h.1
+
 structure ProvisionalSentenceRefusal where
   courtRefusesProvisionalSentence : Prop
   courtOrdersPlea : Prop
