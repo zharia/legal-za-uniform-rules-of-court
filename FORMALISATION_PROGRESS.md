@@ -1605,7 +1605,8 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Corrected two conditions: affidavit evidence now requires sufficient reason as well as the cross-examination safeguard; document/thing return is tied to completion of inspection and copying rather than imposed prematurely.
 - [x] Updated the ontology, Rule 38 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,948 declarations across seven modules.
 - [x] Lean compilation and unfinished-proof checks passed in [run #50512964623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512964623).
-- [ ] Pages/provenance/browser validation is running in [run #50513085948](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513085948).
+- [x] Pages/provenance/browser validation passed in [run #50513085948](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513085948), including source consistency and browser acceptance before the later Rule 38/38A provenance regrouping.
+- [ ] Re-run Pages validation for the subsequent Rule 38/38A grouping correction.
 - [ ] Rule 38 remains Partial: commission terms, remedies/costs, privilege disputes, cross-rule dependencies and adversarial tests remain open.
 
 
