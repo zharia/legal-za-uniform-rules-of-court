@@ -3653,14 +3653,16 @@ def ValidRule49NoticeOfAppealAndCrossAppeal2026
   (n.leaveToAppealToFullCourtGranted →
     ((n.daysFromLeaveToNoticeOfAppeal ≤ 20 ∨
         n.goodCauseExtensionForNoticeOfAppeal) ∧
-      n.noticeOfAppealDeliveredToAllParties ∧
-      n.noticeOfAppealIdentifiesPartJudgmentOrOrder ∧
-      n.noticeOfAppealIdentifiesVariationSought)) ∧
+      n.noticeOfAppealDeliveredToAllParties)) ∧
   (n.crossAppealNoticeDelivered →
     (n.noticeOfAppealDeliveredToAllParties ∧
       (n.daysFromNoticeOfAppealToCrossAppeal ≤ 10 ∨
-        n.goodCauseExtensionForCrossAppeal) ∧
-      n.crossAppealIdentifiesPartJudgmentOrOrder ∧
+        n.goodCauseExtensionForCrossAppeal))) ∧
+  (n.noticeOfAppealDeliveredToAllParties →
+    (n.noticeOfAppealIdentifiesPartJudgmentOrOrder ∧
+      n.noticeOfAppealIdentifiesVariationSought)) ∧
+  (n.crossAppealNoticeDelivered →
+    (n.crossAppealIdentifiesPartJudgmentOrOrder ∧
       n.crossAppealIdentifiesVariationSought))
 
 theorem rule49_notice_of_appeal_requires_twenty_day_route_or_good_cause_extension
