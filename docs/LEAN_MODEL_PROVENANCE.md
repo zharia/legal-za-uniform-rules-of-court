@@ -14,7 +14,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/RuleSpecificModels.lean | 746 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
-| lean/CriminalAndTariffModels.lean | 188 |
+| lean/CriminalAndTariffModels.lean | 191 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
 | **Total** | **1762** |
@@ -2629,3 +2629,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule6_question_of_law_rejects_sixth_court_day (L5543)
 - theorem rule6_allocated_date_notice_accepts_fifth_court_day (L5548)
 - theorem rule6_allocated_date_notice_rejects_sixth_court_day (L5553)
+
+
+### lean/CriminalAndTariffModels.lean — Rule 68 — GN R.810/1986 historical rate amendment
+
+**Declarations:** 3  
+**Rule/source references:** [GN R.810/1986, GG 10212, p. 4](https://media.lawlibrary.org.za/media/legislation/280622/source_file/5e8008b6c618c4ae/rules-regulating-the-conduct-of-the-proceedings-of-the-several-provincial-and-local-divisions-of-the-high-court-of-south-africa-amendment.pdf)
+
+- structure HistoricalRule68TariffAmendment (L1384)
+- def gnR8101986Rule68Item3a (L1393)
+- theorem gn_r810_1986_rule68_item3a_rate_substitution (L1401)
