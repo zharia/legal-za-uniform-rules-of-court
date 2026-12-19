@@ -10006,7 +10006,8 @@ theorem rule49a_current_unrepresented_notice_requires_dpp_and_registrar
     a.unrepresentedAppellantNotifiesRegistrar ∧
       a.unrepresentedAppellantNotifiesDpp := by
   have hu := h hleave
-  exact ⟨hu.2 hunrepresented |>.1, hu.2 hunrepresented |>.2.1⟩
+  have hunrep := hu.2 hunrepresented
+  exact ⟨hunrep.1, hunrep.2.1⟩
 
 structure Rule50MagistratesAppealCurrent2026 where
   appealNoted : Prop
@@ -10131,9 +10132,7 @@ def Rule52CurrentRecordTransmissionCompliant
       r.abbreviatedRecordCopyCertified) ∧
     r.supremeCourtMayRequireWholeRecord ∧
     r.appellantPaysPrescribedCopyFeeOrUnableToPay ∧
-    (r.appellantPaysPrescribedCopyFeeOrUnableToPay →
-      (r.registrarFindsAppellantUnableToPay →
-        r.appellantReceivesElectronicRecordCopy)) ∧
+    r.appellantReceivesElectronicRecordCopy ∧
     (r.appellantIncarcerated →
       (r.hardCopyServedOnCorrectionalCentreHead ∧
         r.correctionalCentreHeadHandsRecordToAppellant))
