@@ -553,6 +553,25 @@ Rule 36 regulates medical and property examinations, medical information, expert
 
 The Rule 36 model remains partial. Full discretionary conditions, detailed property prejudice and cost disputes, all expert exceptions, cross-rule case-management effects, and amendment-source verification remain open.
 
+### Judicial case management — Rule 37A
+
+Rule 37A creates a judicial case-management track after a notice of intention to defend has been filed. It supplements rather than displaces the parties' primary responsibility for preparation and compliance.
+
+- **Designation:** applies to defended-action categories designated by the Judge President in a practice note/directive, and to other proceedings the Judge President determines appropriate, on the Judge President's own accord or a party's request.
+- **Registrar compliance:** before close of pleadings in designated matters, the registrar may issue compliance letters for missed rule time limits and may refer continued non-adherence to a designated case-management judge.
+- **Trial-readiness gate:** a managed case cannot proceed to trial merely because a date has been allocated. A case-management judge must certify trial readiness after a conference, having addressed readiness, issues capable of resolution without trial, definition of remaining issues, applicable Rule 35/36(9) compliance and practical pre-emption of delay.
+- **Conference notice:** after close of pleadings and an application for a trial date in a designated defended action, the registrar issues electronic notice to the Rule 17/19 addresses. It identifies the conference date/time/place and judge if available, requires a pre-trial meeting, and requires the plaintiff at least two days beforehand to organise, secure, paginate and index the court file and deliver an agreed minute or signed minute with an explanation for disagreement.
+- **Minute and issues statement:** the minute records agreement or each party's position on all agenda items, remaining steps and a mutually binding timetable. The parties also state undisputed and disputed issues and their respective contentions; the judge may dispense with appearances.
+- **Pre-trial agenda:** includes Rules 35, 36 and 37(6), admissions/enquiries, outstanding steps and time periods, expert evidence and single-joint-expert feasibility, witnesses, referee referral, electronic discovery, video evidence, trial dates/duration and other trial-readiness matters.
+- **Judicial engagement:** the judge explores settlement/mediation, endeavours to limit witnesses and repetition, and identifies the issues to be tried.
+- **Conference outcomes:** the judge may certify or refuse readiness, impose terms and a further conference, strike the matter from the case-management roll pending cure, expedite interlocutory applications, separate issues without party agreement, record decisions/direct a minute, and make costs orders including de bonis propriis where justified.
+- **Record and judicial independence:** the court file contains minutes, directions and trial issues but excludes settlement discussions/offers. The trial judge may consider the record for trial conduct, postponement and costs. The case-management judge and trial judge must differ unless the parties agree in writing.
+- **Non-compliance:** failure to adhere to Rule 37A may attract adverse costs.
+
+**Canonical relationships:** `designatesForJudicialManagement`, `retainsPartyPreparationResponsibility`, `issuesComplianceLetterTo`, `refersNonComplianceToJudge`, `certifiesTrialReady`, `setsCaseManagementConference`, `recordsPositionsAndTimetable`, `narrowsIssuesForTrial`, `ordersDiscoveryDirections`, `excludesSettlementMaterialFromTrialFile`, `separatesCaseManagementAndTrialJudges`, and `penalisesNonComplianceByCosts`.
+
+The formal model preserves the registrar's "may" powers and the Judge's certification/discretionary options separately from mandatory trial-readiness gates. It remains partial pending Division-specific directive integration, complete case-management state transitions and adversarial tests.
+
 ### Discovery, inspection and production — Rule 35
 
 Rule 35 establishes staged documentary discovery and production duties. The ontology distinguishes initial discovery from later inspection, trial-document particulars, authenticity notices, original production and targeted production requests.
