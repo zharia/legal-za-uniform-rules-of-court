@@ -17,7 +17,7 @@ The effective date, not publication date, governs the version transition. Model 
 ## Source inspection record
 
 - GN R.6975: extracted text and page images inspected for Gazette pp. 30–33. The visual proof confirms the tracked amendment markup and the deletion of Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14), plus the substituted Rule 49(1), (6), (7), (8)–(10) and (15) text.
-- GN R.7532: the official notice text was retrieved and its Rule 49(13)(a)–(b) substitution and 3 July 2026 commencement were cross-checked. Page-image inspection is still outstanding.
+- GN R.7532: the official notice text and Gazette page image p. 262 were inspected; its Rule 49(13)(a)–(b) substitution and 3 July 2026 commencement were confirmed.
 
 ## Clause-level work programme
 
@@ -47,7 +47,7 @@ The effective date, not publication date, governs the version transition. Model 
 
 ## Cross-rule dependencies
 
-- Rule 1 court-day definition and Rule 2 calendar/recess framework must govern only periods expressed in court days. Rule 49's stated 10-, 15-, 20- and 60-day periods are not to be silently converted into court days.
+- Rule 1 defines a court day and provides that only court days are included in computing any period expressed in days prescribed by the Rules, unless context indicates otherwise. Rule 49's stated 10-, 15-, 20- and 60-day periods therefore denote court days absent a contrary contextual indication; Rule 2 separately governs court sittings and recess.
 - Rule 4A and Rules 1A/1B govern applicable service/e-Justice context; Rule 49(7) and (15) contain their own express e-Justice availability branches.
 - Rule 27 condonation/extension doctrine may be relevant, but do not collapse Rule 49's express good-cause powers into a generic automatic extension.
 - Rule 49A, 50–53 are adjacent appeal/review tracks, not interchangeable with a civil High Court appeal.
@@ -111,10 +111,10 @@ The following is the present declaration-level mapping. It is an audit index, no
 ### Remaining substantive gaps after this crosswalk
 
 1. Complete visual page-image inspection of the relevant GN R.2642/1987 pages; the Gazette scan's extracted text has now been retrieved and reconciled for the Rule 49 amendments.
-2. Reconcile the parallel 2026 Rule 49(13) security models into one canonical state or explicitly document their different abstraction boundaries.
-3. Add executable positive/negative witnesses for optional respondent set-down, no-application lapse, record copy branches, omitted-record limits, special-case court override, and non-exercise of discretionary powers.
+2. Complete edge-case review of the single canonical Rule 49(13) application/discretion model, including applications made without sufficient good cause and the court's decision not to order security.
+3. Extend executable witnesses to omitted-record limits, special-case court override and other discretionary powers. Existing positive/negative witnesses now cover optional respondent set-down, no-application lapse, notice content, e-Justice/conventional record-copy branches, conditional heads copies and application-based security.
 4. Rule 1 expressly defines court days and requires periods expressed in days under the Rules to be computed in court days, unless context indicates otherwise. The Rule 49 model now documents this interpretation. Further work remains to test the interaction of Rule 27's general extension/abridgment/condonation powers with Rule 49's specific good-cause routes and automatic lapse.
-5. Complete practitioner-oriented case-law review, public-guide coverage and deployed browser validation.
+5. Complete practitioner-oriented case-law review and obtain independent external practitioner review. Public-guide coverage and deployed/browser validation have passed.
 
 
 ### CI and source-version evidence update
