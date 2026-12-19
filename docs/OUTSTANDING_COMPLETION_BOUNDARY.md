@@ -70,3 +70,15 @@ This checkpoint records the latest independently retrievable CI evidence; it doe
 - The Western Cape 21 August 2026 replacement/additions instrument is listed by the official Judiciary index and its 5 October 2026 commencement is corroborated by the cited 1 December 2026 judgment. The official linked PDF has not been retrieved and page-proofed. A secondary reproduction was located but is not treated as controlling text; no legal predicates or current consolidated wording are derived from it.
 
 The evidence above is a verification checkpoint only. The project remains **active and incomplete**; no release or legal-completeness claim is authorised by these checks.
+
+## Primary-source link identity defect — GN R.7531/R.7532 (19 December 2026)
+
+A targeted audit found that several High Court source references had been cross-wired to the separate Magistrates' Courts GN R.7530 PDF. This was a substantive provenance defect, not merely a broken hyperlink: it could direct a reader to the wrong amending instrument.
+
+- GN R.7531/2026 (Rule 54 and Form 16B) is now linked to the official High Court Gazette PDF: [GG 54757, GN R.7531](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf). The PDF identifies R.7531 at Gazette p. 236 and contains the substituted Rule 54 and Form 16B at pp. 238–246.
+- GN R.7532/2026 (Rule 49(13)) is now linked to its distinct official High Court Gazette PDF: [GG 54757, GN R.7532](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf). The PDF identifies R.7532 at p. 260, contains the Rule 49(13) amendment at p. 262 and states commencement on 3 July 2026.
+- Corrected references in `AMENDMENT_REGISTER.md`, `docs/CURRENT_RULE_SOURCE_BASELINE.md`, `forms/FORM_16B_CRIMINAL_SUBPOENA.md` and `docs/LEAN_MODEL_PROVENANCE.md`.
+- Added a source-identity assertion to `scripts/check-legal-coverage.py` so the four source-bearing records must use the distinct High Court PDFs and cannot point to the Magistrates' Courts R.7530 PDF.
+- The first run of the new guard failed because the provenance correction had not yet reached the commit being tested. The correction was then committed; rerun [#50465622167](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465622167) is queued and its final result remains to be recorded.
+
+This source-link defect is corrected in the current files. The regression guard's successful CI result is pending; no broader legal-coverage criterion is closed by this correction.
