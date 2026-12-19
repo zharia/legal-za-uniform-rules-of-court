@@ -6901,10 +6901,10 @@ theorem rule11_single_judgment_requires_consolidation
 def Rule11ValidConsolidation (a : Rule11ConsolidationApplication) : Prop :=
   a.separateActionsInstituted ∧ a.applicantIsPartyToActions ∧
     a.noticeToAllInterestedParties ∧
-    (a.consolidationAppearsConvenientToCourt →
-      (a.courtOrdersConsolidation →
-        (a.consolidatedActionsProceedAsOne ∧
-          a.Rule10JoinderPrinciplesAppliedMutatisMutandis)))
+    (a.courtOrdersConsolidation →
+      (a.consolidationAppearsConvenientToCourt ∧
+        a.consolidatedActionsProceedAsOne ∧
+        a.Rule10JoinderPrinciplesAppliedMutatisMutandis))
 
 theorem rule11_consolidation_requires_notice_and_party_application
     (a : Rule11ConsolidationApplication)
@@ -6914,11 +6914,11 @@ theorem rule11_consolidation_requires_notice_and_party_application
 theorem rule11_consolidated_actions_proceed_as_one
     (a : Rule11ConsolidationApplication)
     (h : Rule11ValidConsolidation a)
-    (hconvenient : a.consolidationAppearsConvenientToCourt)
     (horder : a.courtOrdersConsolidation) :
-    a.consolidatedActionsProceedAsOne ∧
+    a.consolidationAppearsConvenientToCourt ∧
+      a.consolidatedActionsProceedAsOne ∧
       a.Rule10JoinderPrinciplesAppliedMutatisMutandis :=
-  (h.2.2.2 hconvenient) horder
+  h.2.2.2 horder
 
 /-! ## Rule 12 — intervention at any stage on notice -/
 
