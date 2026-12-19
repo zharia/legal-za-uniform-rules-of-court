@@ -129,3 +129,24 @@ Each district must have a separate record with these fields before it can be rep
 - [ ] Boundaries, current status, sitting venues and calendar are separately represented.
 - [ ] Local directives, filing routes and registry details are mapped to each district and effective period.
 - [ ] Automated positive/negative tests cover district boundaries, supersession and date-dependent sitting rules.
+
+
+## Supreme Court of Appeal control on circuit jurisdiction — Mhlongo v Mokoena
+
+The circuit-district inventory must be read with the Supreme Court of Appeal's binding explanation in [Frank Mhlongo and Others v Tryphinah Mokoena NO and Others [2022] ZASCA 78, especially paragraphs 9–16](https://www3.saflii.org/za/cases/ZASCA/2022/78.html). The Court distinguishes three powers which must not be collapsed:
+
+1. Under section 6(3), the Minister determines the territorial area of a Division by Gazette notice.
+2. Under section 7(1), the Judge President may establish circuit districts within that Division's area and alter their boundaries by Gazette notice.
+3. Under section 6(7) and section 8(6), a Judge President may arrange a sitting at another place and manage judicial functions/sittings. A sitting-place or administrative direction does not itself redraw a Division's territorial jurisdiction or establish a section 7 district.
+
+The SCA held that the Gauteng Division's Practice Directive No. 1 of 2015 could not oust the Gauteng Division's jurisdiction over Mpumalanga before the statutory establishment of the Mpumalanga Division. Clause 1 of that directive was declared null and void ab initio. The judgment describes the relevant Mbombela and Middelburg circuit arrangements as operating within the Gauteng Division's then jurisdiction; it does not validate the directive as a substitute for a section 7 Gazette notice. The later GN 956/2017 section 7 notice is a distinct instrument and remains separately recorded above.
+
+**Inventory consequence:** a practice directive, court roll, ministerial speech or operational report may be evidence of a sitting or historical practice, but cannot alone prove a section 7 district boundary or amend the Division's jurisdiction. For every candidate circuit, record the section 6 Division-area instrument, section 7 district instrument, section 50 continuation (where applicable), and section 6(7)/section 8(6) sitting arrangements as separate legal facts.
+
+### Search disposition after the SCA control review — 19 December 2026
+
+- **Gauteng / Palm Ridge:** further targeted searches for a Palm Ridge-specific High Court section 7 Gazette notice did not locate the establishing or boundary instrument. The 2012 opening statement and later operational material continue to support historical/operational circuit use only. GN 617/2012 and GN 615/2012 remain excluded because they concern magistrates' court/regional-division arrangements. No current section 7 district boundary is asserted.
+- **KwaZulu-Natal:** targeted searches for Judge President section 7 circuit-district notices did not locate a primary instrument. The regional-division civil-court Gazette and ordinary sitting/roll references remain excluded from the section 7 inventory. This is a source gap, not a finding that KZN has no circuit districts.
+- **Northern Cape:** no new primary section 7 instrument was located in this search batch; the inventory remains unenumerated rather than a no-district finding.
+
+Searches used official Justice/Judiciary material, Gazette-indexed web results and reported judgments. The search result set is a discovery aid, not proof that no other notice exists. Continue with the Gazette archive and Division registrar/Judge President records; record the exact notice and page image before upgrading any entry.
