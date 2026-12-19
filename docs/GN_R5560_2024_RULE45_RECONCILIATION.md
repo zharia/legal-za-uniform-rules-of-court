@@ -43,7 +43,7 @@ The current Rule 45 contains two different notices to other sheriffs:
 1. **Rule 45(7)(c):** no later than 15 days before the sale, for sales under either paragraph (a) or (b), to other sheriffs appointed in the area.
 2. **Rule 45(11)(a)(ii):** not less than 10 days before the sale, a copy of the sale notice to all other sheriffs appointed in the district.
 
-They have different subrule locations and scopes. The Lean model now has separate predicates and positive theorems for both periods. They must not be merged into one generic “sheriff notice” deadline.
+They have different subrule locations and scopes. The Lean model now has separate predicates and positive theorems for both periods. They must not be merged into one generic “sheriff notice” deadline. Rule 45(7)(b) also says perishables may be sold immediately, while (7)(c) still expressly applies its 15-day advance notice to sales under either (a) or (b). The model preserves both textual requirements rather than inventing an exception; how an “immediate” perishable sale is to operate alongside that advance notice requires authoritative interpretation/practitioner review.
 
 ## 4. Corrections made in the Lean model
 
