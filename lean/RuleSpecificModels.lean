@@ -5429,6 +5429,284 @@ def ValidRule41AMediationElectionNotice2025
   n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar
 
 
+
+/-! ## Rule 3 — registrar office hours, restricted filing windows and exceptions
+
+Source: Uniform Rules of Court, Rule 3 (4 July 2025 consolidation),
+as amended by GN R.2410/1991, G. 13558, effective 1 November 1991.
+The daily clock intervals are represented as inclusive opening boundaries
+and exclusive closing boundaries; the Rule's text does not specify a
+separate computation convention for a document tendered exactly at closing.
+-/
+
+inductive Rule3DayKind
+  | ordinaryWeekday
+  | saturday
+  | sunday
+  | publicHoliday
+  deriving DecidableEq, Repr
+
+inductive Rule3Transaction
+  | ordinaryRegistryBusiness
+  | issueProcess
+  | fileDocument
+  | noticeOfIntentionToDefend
+  deriving DecidableEq, Repr
+
+structure Rule3RegistryAccess where
+  day : Rule3DayKind
+  transaction : Rule3Transaction
+  minuteOfDay : Nat
+  exceptionalCircumstances : Prop
+  judgeHasDirectedAcceptance : Prop
+
+def Rule3OrdinaryOfficeHours (minuteOfDay : Nat) : Prop :=
+  (9 * 60 ≤ minuteOfDay ∧ minuteOfDay < 13 * 60) ∨
+    (14 * 60 ≤ minuteOfDay ∧ minuteOfDay < 16 * 60)
+
+def Rule3RestrictedFilingHours (minuteOfDay : Nat) : Prop :=
+  (9 * 60 ≤ minuteOfDay ∧ minuteOfDay < 13 * 60) ∨
+    (14 * 60 ≤ minuteOfDay ∧ minuteOfDay < 15 * 60)
+
+def Rule3IsRestrictedTransaction (transaction : Rule3Transaction) : Prop :=
+  transaction = .issueProcess ∨ transaction = .fileDocument
+
+def Rule3OrdinarilyOpen (access : Rule3RegistryAccess) : Prop :=
+  access.day = .ordinaryWeekday ∧
+    if Rule3IsRestrictedTransaction access.transaction then
+      Rule3RestrictedFilingHours access.minuteOfDay
+    else Rule3OrdinaryOfficeHours access.minuteOfDay
+
+def Rule3MayAcceptAtAnyTime (access : Rule3RegistryAccess) : Prop :=
+  access.exceptionalCircumstances ∨ access.judgeHasDirectedAcceptance
+
+def Rule3MustAcceptByJudicialDirection (access : Rule3RegistryAccess) : Prop :=
+  access.judgeHasDirectedAcceptance
+
+def Rule3PermittedAccess (access : Rule3RegistryAccess) : Prop :=
+  Rule3OrdinarilyOpen access ∨ Rule3MayAcceptAtAnyTime access
+
+theorem rule3_saturday_is_not_ordinary_office_day
+    (a : Rule3RegistryAccess) (h : a.day = .saturday) :
+    ¬ Rule3OrdinarilyOpen a := by
+  simp [Rule3OrdinarilyOpen, h]
+
+theorem rule3_sunday_is_not_ordinary_office_day
+    (a : Rule3RegistryAccess) (h : a.day = .sunday) :
+    ¬ Rule3OrdinarilyOpen a := by
+  simp [Rule3OrdinarilyOpen, h]
+
+theorem rule3_public_holiday_is_not_ordinary_office_day
+    (a : Rule3RegistryAccess) (h : a.day = .publicHoliday) :
+    ¬ Rule3OrdinarilyOpen a := by
+  simp [Rule3OrdinarilyOpen, h]
+
+theorem rule3_process_filing_closes_at_15h
+    (a : Rule3RegistryAccess)
+    (hday : a.day = .ordinaryWeekday)
+    (htx : Rule3IsRestrictedTransaction a.transaction)
+    (hafter : a.minuteOfDay ≥ 15 * 60) :
+    ¬ Rule3OrdinarilyOpen a := by
+  simp [Rule3OrdinarilyOpen, hday, htx, Rule3RestrictedFilingHours]
+  omega
+
+theorem rule3_judicial_direction_requires_acceptance
+    (a : Rule3RegistryAccess)
+    (h : a.judgeHasDirectedAcceptance) :
+    Rule3MustAcceptByJudicialDirection a := h
+
+theorem rule3_exceptional_circumstances_allow_out_of_hours_access
+    (a : Rule3RegistryAccess)
+    (h : a.exceptionalCircumstances) :
+    Rule3PermittedAccess a := Or.inr (Or.inl h)
+
+/-! ## Rule 5 — edictal citation and service outside the Republic -/
+
+structure Rule5InstitutingProcessLeave where
+  proceedingsInstitutedByProcess : Prop
+  serviceOutsideRepublic : Prop
+  courtLeaveGranted : Prop
+
+def Rule5InstitutingServicePermitted (s : Rule5InstitutingProcessLeave) : Prop :=
+  ¬ (s.proceedingsInstitutedByProcess ∧ s.serviceOutsideRepublic) ∨
+    s.courtLeaveGranted
+
+structure Rule5LeaveApplication where
+  conciseNatureAndExtentOfClaim : Prop
+  groundsOfClaim : Prop
+  groundsOfJurisdiction : Prop
+  requestedMannerOfService : Prop
+  nonPersonalServiceRequested : Prop
+  lastKnownWhereabouts : Prop
+  inquiriesToAscertainCurrentWhereabouts : Prop
+
+def Rule5ValidLeaveApplication (a : Rule5LeaveApplication) : Prop :=
+  a.conciseNatureAndExtentOfClaim ∧
+    a.groundsOfClaim ∧ a.groundsOfJurisdiction ∧
+    a.requestedMannerOfService ∧
+    (a.nonPersonalServiceRequested →
+      (a.lastKnownWhereabouts ∧ a.inquiriesToAscertainCurrentWhereabouts))
+
+structure Rule5LeaveOrder where
+  serviceMethodOrdered : Prop
+  timeForNoticeOrNextStepOrdered : Prop
+  publicationOrdered : Prop
+  publicationFormNearForm1 : Prop
+  publicationFormApprovedByRegistrar : Prop
+  publicationFormSignedByRegistrar : Prop
+
+def Rule5ValidPublicationOrder (o : Rule5LeaveOrder) : Prop :=
+  o.publicationOrdered →
+    (o.publicationFormNearForm1 ∧
+      o.publicationFormApprovedByRegistrar ∧
+      o.publicationFormSignedByRegistrar)
+
+structure Rule5NonInstitutingDocumentRequest where
+  documentDoesNotInstituteProceedings : Prop
+  serviceOutsideRepublic : Prop
+  leaveRequestedUnderSubrule2 : Prop
+  requestMadeAtHearing : Prop
+  courtInformationProvidedAsRequired : Prop
+  supportingPapersFiled : Prop
+
+def Rule5ValidNonInstitutingLeaveRoute
+    (r : Rule5NonInstitutingDocumentRequest) : Prop :=
+  r.documentDoesNotInstituteProceedings ∧
+    r.serviceOutsideRepublic ∧
+    (r.leaveRequestedUnderSubrule2 ∨
+      (r.requestMadeAtHearing ∧ r.courtInformationProvidedAsRequired))
+
+theorem rule5_instituting_process_outside_republic_requires_leave
+    (s : Rule5InstitutingProcessLeave)
+    (hout : s.proceedingsInstitutedByProcess ∧ s.serviceOutsideRepublic)
+    (h : Rule5InstitutingServicePermitted s) :
+    s.courtLeaveGranted := by
+  rcases h with h | h
+  · exact False.elim (h hout)
+  · exact h
+
+theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries
+    (a : Rule5LeaveApplication)
+    (h : Rule5ValidLeaveApplication a)
+    (hnonpersonal : a.nonPersonalServiceRequested) :
+    a.lastKnownWhereabouts ∧ a.inquiriesToAscertainCurrentWhereabouts := by
+  exact h.2.2.2.2 hnonpersonal
+
+theorem rule5_publication_requires_form1_approval_and_signature
+    (o : Rule5LeaveOrder)
+    (h : Rule5ValidPublicationOrder o)
+    (hp : o.publicationOrdered) :
+    o.publicationFormNearForm1 ∧
+      o.publicationFormApprovedByRegistrar ∧
+      o.publicationFormSignedByRegistrar := h hp
+
+theorem rule5_hearing_route_does_not_require_supporting_papers
+    (r : Rule5NonInstitutingDocumentRequest)
+    (h : Rule5ValidNonInstitutingLeaveRoute r)
+    (hhearing : r.requestMadeAtHearing)
+    (hinfo : r.courtInformationProvidedAsRequired) :
+    r.documentDoesNotInstituteProceedings ∧ r.serviceOutsideRepublic := by
+  exact ⟨h.1, h.2.1⟩
+
+/-! ## Rule 10A — constitutional validity challenges -/
+
+structure Rule10AValidityChallenge where
+  validityOfLawChallenged : Prop
+  responsibleProvincialOrNationalExecutiveJoined : Prop
+  challengeIsToRulesBoardRule : Prop
+  noticeServedOnRulesBoardAtTimeOfChallenge : Prop
+  noticeSetsOutBasisOfChallenge : Prop
+  copiesOfAllChallengeDocumentsServed : Prop
+
+def Rule10ACompliantChallenge (c : Rule10AValidityChallenge) : Prop :=
+  (c.validityOfLawChallenged →
+    c.responsibleProvincialOrNationalExecutiveJoined) ∧
+    (c.challengeIsToRulesBoardRule →
+      (c.noticeServedOnRulesBoardAtTimeOfChallenge ∧
+        c.noticeSetsOutBasisOfChallenge ∧
+        c.copiesOfAllChallengeDocumentsServed))
+
+theorem rule10a_law_validity_challenge_requires_responsible_executive
+    (c : Rule10AValidityChallenge)
+    (h : Rule10ACompliantChallenge c)
+    (hc : c.validityOfLawChallenged) :
+    c.responsibleProvincialOrNationalExecutiveJoined := h.1 hc
+
+theorem rule10a_rules_board_challenge_requires_contemporaneous_notice_and_documents
+    (c : Rule10AValidityChallenge)
+    (h : Rule10ACompliantChallenge c)
+    (hc : c.challengeIsToRulesBoardRule) :
+    c.noticeServedOnRulesBoardAtTimeOfChallenge ∧
+      c.noticeSetsOutBasisOfChallenge ∧
+      c.copiesOfAllChallengeDocumentsServed := h.2 hc
+
+/-! ## Rule 15 — party substitution, representative succession and review -/
+
+structure Rule15PartyChange where
+  causeExtinguished : Prop
+  deathMarriageOrStatusChange : Prop
+  furtherPersonNecessaryOrProper : Prop
+  noticeToFurtherPerson : Prop
+  noticeToEveryOtherParty : Prop
+  noticeToRegistrar : Prop
+  opposedHearingHasCommenced : Prop
+  courtLeaveAfterCommencement : Prop
+  sheriffServedJoinedParty : Prop
+  applicationProceedingsCopiesSupplied : Prop
+  trialPleadingsCopiesSupplied : Prop
+  joinedPartyAlreadyRepresentedAndAttorneyHasCopies : Prop
+
+def Rule15ProceedingsContinue (p : Rule15PartyChange) : Prop :=
+  ¬ p.causeExtinguished
+
+def Rule15ValidAdditionOrSubstitution (p : Rule15PartyChange) : Prop :=
+  p.furtherPersonNecessaryOrProper ∧
+    p.noticeToFurtherPerson ∧ p.noticeToEveryOtherParty ∧
+    p.noticeToRegistrar ∧
+    (p.opposedHearingHasCommenced → p.courtLeaveAfterCommencement) ∧
+    p.sheriffServedJoinedParty ∧
+    (p.joinedPartyAlreadyRepresentedAndAttorneyHasCopies ∨
+      (p.applicationProceedingsCopiesSupplied ∧ p.trialPleadingsCopiesSupplied))
+
+structure Rule15RepresentativeSuccession where
+  partyDiedOrCeasedToBeCapable : Prop
+  representativeHasLegalCapacity : Prop
+  noticeToAllOtherParties : Prop
+  noticeToRegistrar : Prop
+
+def Rule15ValidRepresentativeSuccession
+    (s : Rule15RepresentativeSuccession) : Prop :=
+  s.partyDiedOrCeasedToBeCapable →
+    (s.representativeHasLegalCapacity ∧
+      s.noticeToAllOtherParties ∧ s.noticeToRegistrar)
+
+structure Rule15ReviewOfSubstitution where
+  noticeOfSubstitutionServed : Prop
+  daysAfterService : Nat
+  applicationToSetAsideOrVary : Prop
+  courtConsidersTermsAndDirections : Prop
+
+def Rule15TimelyReviewApplication (r : Rule15ReviewOfSubstitution) : Prop :=
+  r.applicationToSetAsideOrVary → r.daysAfterService ≤ 20
+
+theorem rule15_status_change_does_not_terminate_unless_cause_extinguished
+    (p : Rule15PartyChange)
+    (hnot : ¬ p.causeExtinguished) :
+    Rule15ProceedingsContinue p := hnot
+
+theorem rule15_addition_after_opposed_hearing_requires_leave
+    (p : Rule15PartyChange)
+    (h : Rule15ValidAdditionOrSubstitution p)
+    (hhearing : p.opposedHearingHasCommenced) :
+    p.courtLeaveAfterCommencement := h.2.2.2.2.1 hhearing
+
+theorem rule15_substitution_review_is_limited_to_twenty_days
+    (r : Rule15ReviewOfSubstitution)
+    (h : Rule15TimelyReviewApplication r)
+    (ha : r.applicationToSetAsideOrVary) :
+    r.daysAfterService ≤ 20 := h ha
+
+
 end SouthAfricanUniformRules
 
 
