@@ -1379,3 +1379,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added theorems exposing all component obligations, equating the two principal-case entry gateways, and aligning finality/security-lapse outcomes.
 - [x] Updated the semantic register, master matrix, provenance inventory, declaration guard, README and completion-boundary ledger to 2,595 declarations.
 - [ ] Validate the integrated Lean model and refreshed provenance/Pages checks. The preceding Rule 8 boundary suite passed at [Lean CI #50504199879](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504199879); integrated-model runs are [#50504526962](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504526962), [#50504556856](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504556856) and [#50504574762](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504574762).
+
+
+## Rule 10 detailed joinder and costs model — 19 December 2026
+
+- [x] Expanded the earlier coarse Rule10JoinderFacts summary into distinct models for plaintiff joinder, conditional joinder, multiple causes of action, defendant joinder, trial disposition, costs and separate trials.
+- [x] Preserved the mandatory trial-disposition/just-costs requirement separately from discretionary costs powers; modelled joint-and-several costs, contribution between unsuccessful defendants and the plaintiff shortfall route without converting discretion into duty.
+- [x] Added executable boundary examples for a missing common-question gateway and a separate-trial order without a valid party application.
+- [x] Updated semantic register, master matrix, provenance inventory and declaration guard to 2,618 declarations.
+- [ ] Validate Rule 10 additions in Lean CI and the updated provenance checker; Rule 10 remains partial pending complete paragraph-level costs/remedy edge cases and adversarial tests.
