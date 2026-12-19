@@ -87,6 +87,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `docs/INDEPENDENT_LEGAL_REVIEW_PACK.md` | Scope, method and sign-off pack for independent South African procedural-law review |
 | `docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md` | Manual website visual, keyboard, screen-reader and accessibility acceptance matrix |
 | `docs/LEAN_MODEL_PROVENANCE.md` | Declaration-by-declaration inventory and first-pass source crosswalk for all 3,017 Lean declarations |
+| `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md` | Rule 49 clause-by-clause current-version reconciliation, amendment/deletion boundary and formalisation acceptance gates |
 | `docs/RULE48_TAXATION_REVIEW_RECONCILIATION.md` | Rule 48 clause-by-clause semantic crosswalk and remaining review boundary |
 | `docs/FORM_RULE_TRACEABILITY.md` | Explicit Rule-reference and controlling-version crosswalk for all 38 active Schedule forms; CI verified 38 entries in #50412030749 |
 | `scripts/check-lean-provenance.py` | CI checker ensuring all 3,008 Lean declarations are represented in the provenance inventory; passed [Pages CI #50527699400](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527699400) |
