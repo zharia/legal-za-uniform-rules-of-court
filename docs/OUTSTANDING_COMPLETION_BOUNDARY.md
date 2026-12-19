@@ -497,7 +497,7 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Preserved discretion in registrar, judge and conference powers; trial certification remains a necessary gate for managed cases.
 - [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,925 declarations.
 - [x] Rule 37A Lean build passed in [#50512267263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512267263).
-- [ ] Pages/provenance/browser validation is queued in [#50512356395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512356395).
+- [x] Pages/provenance/browser validation passed in [#50512356395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512356395), including browser acceptance.
 - [ ] Rule 37A remains Partial pending Division directive integration, complete state-transition coverage and adversarial review.
 
 
