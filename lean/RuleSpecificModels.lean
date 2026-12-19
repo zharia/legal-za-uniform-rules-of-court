@@ -3574,11 +3574,7 @@ structure Rule49AppealRecord2026 where
   recordServedOnAllOtherParties : Prop
   registrarReceivesThreeCopiesIfNoEJustice : Prop
   respondentReceivesTwoCopiesIfNoEJustice : Prop
-  appealHeardByMoreThanTwoJudges : Prop
-  registrarRequestsAdditionalCopies : Prop
-  additionalCopiesFiledWhenRequested : Prop
-  completeIndexAndNecessaryDocumentsDelivered : Prop
-  recordCertifiedAsCorrect : Prop
+  indexAndAllNonFormalOrImmaterialDocumentsDelivered : Prop
   recordDoubleSpaced : Prop
   pagesConsecutivelyNumbered : Prop
   everyTenthLineNumbered : Prop
@@ -3592,12 +3588,8 @@ def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
   r.recordServedOnAllOtherParties ∧
   (¬ r.eJusticeOperational →
     (r.registrarReceivesThreeCopiesIfNoEJustice ∧
-      r.respondentReceivesTwoCopiesIfNoEJustice ∧
-      (r.registrarRequestsAdditionalCopies →
-        (r.appealHeardByMoreThanTwoJudges ∧
-          r.additionalCopiesFiledWhenRequested)))) ∧
-  r.completeIndexAndNecessaryDocumentsDelivered ∧
-  r.recordCertifiedAsCorrect ∧
+      r.respondentReceivesTwoCopiesIfNoEJustice)) ∧
+  r.indexAndAllNonFormalOrImmaterialDocumentsDelivered ∧
   r.recordDoubleSpaced ∧ r.pagesConsecutivelyNumbered ∧
   r.everyTenthLineNumbered ∧
   (r.formalDocumentsOmitted → r.omittedFormalDocumentsListed) ∧
