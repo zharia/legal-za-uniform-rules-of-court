@@ -7712,8 +7712,9 @@ theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination
     (h : Rule38AffidavitEvidencePermitted e)
     (hcross : e.anotherPartyReasonablyRequiresCrossExamination)
     (hproduce : e.witnessCanBeProduced) :
-    ¬ e.courtOrdersAffidavitEvidence := by
-  exact False.elim (h.2.2 (And.intro hcross hproduce))
+    ¬ Rule38AffidavitEvidencePermitted e := by
+  intro hpermitted
+  exact hpermitted.2.2 (And.intro hcross hproduce)
 
 /-! ## Rule 40 — legal assistance to indigent litigants -/
 
