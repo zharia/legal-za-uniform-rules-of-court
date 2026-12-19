@@ -3338,7 +3338,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 **Proof boundary:** Models competency/enrolment and oath of sworn translators, sworn translation and the court's alternative route, and interpreter competence, oath and cost allocation.
 
-### lean/RuleSpecificModels.lean — Rules 49–52 — civil and criminal appeals
+### lean/RuleSpecificModels.lean — Rules 49–52 — pre-2026 civil and criminal appeal baseline
 
 **Declarations:** 25  
 **Rule/source references:** [Rules 49–52, Uniform Rules of Court, source transcription lines 4796–5254](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4796-L5254).
@@ -3369,7 +3369,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule52Pre2026RecordTransmissionCompliant (L8795)
 - theorem rule52_pre2026_abbreviated_record_requires_appellant_and_state_agreement (L8805)
 
-**Proof boundary:** Partial appeal lifecycle, leave/notice/cross-appeal timing, set-down/lapse, record and heads requirements; criminal full-court and magistrates appeal routes; and Supreme Court of Appeal record transmission. Rule 49(13) current amendment is modelled elsewhere and full appeal record exceptions remain open.
+**Proof boundary:** This is explicitly a pre-2026 baseline and must not be used as the current procedure. It captures earlier appeal lifecycle, deadlines, record and heads requirements. The separate current-2026 group below supersedes its operative deadlines, record-copy counts, electronic filing and appeal routes where GN R.6975/2025 changed them.
 
 ### lean/RuleSpecificModels.lean — Rules 55–58 — circuit process, curatorship and interpleader
 
