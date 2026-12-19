@@ -711,3 +711,11 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Corrected the Rule 6(12)(c) model so reconsideration is conditional on the affected person invoking the statutory option. Added a negative theorem proving an urgent ex parte order alone does not force notice or set-down.
 - [x] Added an explicit Rule 37A field for the case-management judge's discretionary power to dispense with appearance by one or all parties, separate from the conference-method decision.
 - [x] Updated the source baseline and provenance inventory; total 1,664 Lean declarations.
+
+
+## Rule 49 appeal-record and special-case source correction — GN R.6975/2025
+
+- [x] Corrected the non-e-Justice record copy count to three copies for the registrar and two for the respondent. The prior model had an incorrect two-copy registrar requirement and no respondent-copy field.
+- [x] Removed unsupported certification and additional-copy preconditions not found in the substituted Gazette text. Split formal and immaterial omissions, each of which must be identified in the index.
+- [x] Added a Rule 49(10) special-case model for appeals turning exclusively on a point of law, requiring party agreement, submission as a special case and only necessary record portions, while preserving the court's power to require the whole record.
+- [x] Updated primary-source baseline and provenance guard to 1,668 declarations.
