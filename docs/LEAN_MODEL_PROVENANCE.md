@@ -3563,3 +3563,89 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule53_current_operative_ejustice_record_is_accessed_through_system (L10216)
 
 **Proof boundary:** models service of the review notice, 15-day dispatch of the record and reasons, applicant notification, registrar's e-Justice/email/hard-copy access routes, applicant's delivery of relevant record portions, and transcription-cost allocation. Full interactions with access permissions, service and all exceptions remain open.
+
+### lean/RuleSpecificModels.lean — Rule 3A — semantic procedure model
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 3A, source transcription lines 401–450](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L401-L450).
+
+- structure Rule3AAdvocateAdmission (L10230)
+- def Rule3AInitialApplicationCompliant (L10247)
+- def Rule3ASupplementalDocumentsCompliant (L10256)
+- def Rule3AOathCompliant (L10260)
+- theorem rule3a_prior_attorney_must_supply_fit_and_proper_certificate (L10264)
+- theorem rule3a_admission_requires_oath_or_affirmation (L10271)
+
+**Proof boundary:** Models the six-week notice, application bundle and identity/disciplinary affidavits, identity verification, prior-attorney fit-and-proper certificate, service on the Bar/Society secretary, supplemental-document service and admission oath. The entire historical amendment chain and any later Legal Practice Act interaction require review.
+
+### lean/RuleSpecificModels.lean — Rule 16A — semantic procedure model
+
+**Declarations:** 8  
+**Rule/source references:** [Rule 16A, source transcription lines 1500–1543](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1500-L1543).
+
+- structure Rule16AAmicusApplication (L10280)
+- def Rule16AConstitutionalNoticeCompliant (L10304)
+- def Rule16AConsentAdmissionCompliant (L10311)
+- def Rule16AContestedAdmissionCompliant (L10318)
+- def Rule16AOppositionCompliant (L10326)
+- def Rule16ACourtControl (L10330)
+- theorem rule16a_consent_route_requires_lodgement_within_five_days (L10335)
+- theorem rule16a_contested_route_requires_service_on_all_parties (L10342)
+
+**Proof boundary:** Models constitutional-issue notice/board publication, 20-day notice period, consensual admission and five-day filing, contested application within five days after the 20-day period, required content/service, opposition and court discretion. All interaction with national legislation and judicial practice remains open.
+
+### lean/RuleSpecificModels.lean — Rule 47A — semantic procedure model
+
+**Declarations:** 3  
+**Rule/source references:** [Rule 47A, source transcription lines 4710–4735](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4710-L4735).
+
+- structure Rule47ALegalAidSecurity (L10352)
+- def Rule47ASecurityExemptionApplies (L10357)
+- theorem rule47a_legal_aid_recipient_not_compelled_to_give_security (L10362)
+
+**Proof boundary:** Models the statutory legal-aid recipient's exemption from security for the opposing party's costs, subject to contrary court direction. The exact qualifying-board scope and interactions with other security rules require source review.
+
+### lean/RuleSpecificModels.lean — Rule 68A — semantic procedure model
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 68A, source transcription lines 6361–6435](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6361-L6435); GN R.6230/2025, effective 4 July 2025.
+
+- structure Rule68AIntermediaryAllowance (L10374)
+- def Rule68AAppearanceFeeCompliant (L10399)
+- def Rule68ATransportAllowanceCompliant (L10404)
+- def Rule68ASubsistenceAllowanceCompliant (L10415)
+- theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_hour_capped_daily (L10425)
+- theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents (L10431)
+
+**Proof boundary:** Models R210/hour with R1,680/day cap, least-cost public transport, private transport ceiling, proven parking/tolls, closest residence/business point, subsistence at/over and under 24 hours, full absence period, 600km increments and meal/accommodation exclusion. Annual Public Service rate changes remain an external data dependency.
+
+### lean/RuleSpecificModels.lean — Rule 69 — semantic procedure model
+
+**Declarations:** 7  
+**Rule/source references:** [Rule 69, source transcription lines 6436–6523](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6436-L6523); GN R.4477/2024, effective 12 April 2024.
+
+- structure Rule69AdvocateTariffApplication (L10441)
+- def Rule69MultiplePractitionerFeesCompliant (L10463)
+- def Rule69ScaleFeeCompliant (L10468)
+- def Rule69AppearanceFeeCompliant (L10473)
+- def Rule69ReservationFeeCompliant (L10479)
+- theorem rule69_multiple_appearing_practitioners_require_court_authorisation (L10488)
+- theorem rule69_reservation_fee_is_not_allowed_more_than_seven_days_before (L10495)
+
+**Proof boundary:** Models one-practitioner default, court-authorised additional practitioners and court-directed scales, A/B/C quarter-hour rates, appearance and minimum-hour treatment, and reservation-fee windows. The full tariff line-item catalogue and every fee exception remain open.
+
+### lean/RuleSpecificModels.lean — Rule 16 — semantic procedure model
+
+**Declarations:** 8  
+**Rule/source references:** [Rule 16, source transcription lines 1444–1499](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1444-L1499); GN R.3397/2023, effective 19 June 2023.
+
+- structure Rule16RepresentationStatus (L10507)
+- def Rule16InitialRepresentationNoticeCompliant (L10532)
+- def Rule16TerminationNoticeCompliant (L10536)
+- def Rule16ServiceAddressEffect (L10545)
+- def Rule16AttorneyWithdrawalNoticeCompliant (L10548)
+- def Rule16FormerClientAddressAndCosts (L10554)
+- theorem rule16_withdrawing_attorney_must_notify_client_registrar_and_parties (L10560)
+- theorem rule16_failed_address_update_makes_subsequent_service_costs_recoverable (L10567)
+
+**Proof boundary:** Models attorney appearance and service address, party termination, replacement attorney/self-representation address requirements, effective service address, attorney withdrawal notices, ten-day replacement address duty and subsequent service-cost liability. Interactions with Rule 4A/40 and all exceptional court directions remain open.
