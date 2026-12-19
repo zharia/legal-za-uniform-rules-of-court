@@ -535,6 +535,24 @@ Rule 32 creates a post-plea, claim-specific summary-judgment procedure. Its onto
 
 The Lean model distinguishes these routes, but remains partial. In particular, every exception, discretionary factor, cross-rule interaction, and amendment-source detail has not yet been exhaustively formalised or independently verified.
 
+### Inspections, examinations and expert testimony — Rule 36
+
+Rule 36 regulates medical and property examinations, medical information, expert evidence and demonstrative exhibits.
+
+- **Medical examination:** in a bodily-injury or compensation claim, a party may require examination where the claimant's health is relevant. Notice specifies the examination, examiner, place/date/time at least 15 days later, and the right to have the claimant's own medical adviser present.
+- **Attendance expenses:** reasonable expenses are tendered. Where the claimant is immobile, travel and necessary attendant costs are included. Actual lost remuneration is addressed subject to the Ministerial witness-amount ceiling; amounts paid are costs in the cause unless the court directs otherwise.
+- **Objections:** the recipient has five days to state the nature and grounds of objection, and must provide alternatives for time/place objections or particulars for increased expenses. Silence is deemed agreement. An unfounded objection may be referred to a judge on notice.
+- **Medical records:** relevant medical reports, hospital records, imaging and similar information are made available within 10 days where the claimant is able, with copies/records on request.
+- **Further examinations:** a further examination may be required where necessary or desirable for full information; the rule describes it as the second and final examination. A claimant seeking damages for another's death may also be examined where their own health is alleged relevant and examination requested.
+- **Property examination:** relevant movable or immovable property, or a fair sample, may be made available for inspection/examination for no more than 10 days. The recipient may request particulars and may object where examination would materially prejudice the property; disputes go to a judge on notice.
+- **Reports:** the examiner supplies a full written report within two months (or a judge-directed period), parties are notified within five days after receipt, copies are furnished on request, and the party causing the examination bears the expense as part of costs.
+- **Expert witnesses:** absent court leave or consent of all parties, plaintiff notice is due within 30 days and defendant notice within 60 days after close of pleadings; summaries are due within 90 and 120 days respectively, before the first case-management conference or as directed. The expert compiles the summary in their own words, for the court's assistance, with a statement of truth. Parties endeavour to appoint a single joint expert and file a joint minute within 20 days after the last report.
+- **Plans, diagrams, models and photographs:** notice is due within 60 days after close of pleadings, offers inspection and requires admission within 10 days. Non-response permits receipt on mere production; express non-admission requires proof and may carry proof costs. Court leave or all-party consent remains an exception.
+
+**Canonical relationships:** `requiresMedicalExaminationOf`, `notifiesExaminationTermsTo`, `tendersAttendanceExpensesTo`, `objectsToExaminationOn`, `disclosesMedicalRecordsTo`, `requiresFurtherExaminationOf`, `makesPropertyAvailableForInspection`, `reportsExaminationResultsTo`, `disclosesExpertOpinionBy`, `appointsJointExpertWith`, and `tendersDemonstrativeExhibitWith`.
+
+The Rule 36 model remains partial. Full discretionary conditions, detailed property prejudice and cost disputes, all expert exceptions, cross-rule case-management effects, and amendment-source verification remain open.
+
 ### Discovery, inspection and production — Rule 35
 
 Rule 35 establishes staged documentary discovery and production duties. The ontology distinguishes initial discovery from later inspection, trial-document particulars, authenticity notices, original production and targeted production requests.
