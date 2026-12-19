@@ -28,7 +28,7 @@
 ## Validation evidence
 
 - Full seven-module Lean build and unfinished-proof/axiom guard passed in [workflow #50528151712](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50528151712), including all 19 Lake jobs.
-- Pages exact-count/provenance/browser validation for the regenerated 3,011-declaration inventory is pending.
+- Pages legal-consistency checks, exact 3,011-declaration provenance validation and Chromium desktop/mobile browser acceptance passed in [workflow #50528588044](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50528588044).
 
 ## Remaining work
 
