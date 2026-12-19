@@ -42,5 +42,5 @@ The Lean model proves selected implications from these predicates. It does not d
 
 ## Validation evidence
 
-- Seven-module Lean build and unfinished-proof/axiom guard passed (19 Lake jobs): [workflow #50531817075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50530831892). The only warning is the pre-existing unused `hrefused` binder at `RuleSpecificModels.lean:6772`.
-- Pages JavaScript, Rule/Form index, navigation, public-guide, legal-source consistency, exact 3,017-declaration provenance and Chromium desktop/mobile acceptance passed: [workflow #50532041138](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50531253659).
+- Seven-module Lean build and unfinished-proof/axiom guard passed (19 Lake jobs): [workflow #50531817075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50531817075). The only warning is the pre-existing unused `hrefused` binder at `RuleSpecificModels.lean:6772`.
+- Pages JavaScript, Rule/Form index, navigation, public-guide, legal-source consistency, exact 3,017-declaration provenance and Chromium desktop/mobile acceptance passed: [workflow #50532041138](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50532041138).
