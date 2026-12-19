@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1491 declarations across 129 module/section groups; 109 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1491 declarations across 129 module/section groups; 119 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -400,7 +400,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 17–18 — summons and pleadings
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 18, source line 1634](../Uniform-Rules-of-Court.md#L1634)
 
 - structure CombinedSummonsResponse (L167)
 - def ValidCombinedSummonsResponse (L173)
@@ -412,7 +412,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 26–27 — bar, extension and condonation
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 27, source line 1984](../Uniform-Rules-of-Court.md#L1984)
 
 - structure BarNotice (L200)
 - def PartyIsBarred (L207)
@@ -424,7 +424,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 30 and 30A — irregularity and non-compliance
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 
 - structure IrregularStepChallenge (L230)
 - def ValidIrregularStepChallenge (L236)
@@ -542,7 +542,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 45–46A — execution
 
 **Declarations:** 15  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491)
 
 - structure ImmovableExecutionGate (L993)
 - def ValidOrdinaryImmovableExecution (L997)
@@ -650,7 +650,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 30 and 30A — judicial remedies and procedural consequences
 
 **Declarations:** 15  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 
 - structure Rule30ApplicationNotice (L1498)
 - def ValidRule30ApplicationNotice (L1502)
@@ -671,7 +671,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — 2025 e-Justice amendments — Rules 1, 1A and 1B
 
 **Declarations:** 17  
-**Rule/source references:** [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
 
 - inductive CourtFilingChannel (L1586)
 - inductive EJusticeActivity (L1592)
@@ -764,7 +764,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 17, 26, 35, 43 and 58 date deadlines
 
 **Declarations:** 28  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560)
 
 - def rule17CombinedSummonsPleadingDeadlineSpecification (L2065)
 - def rule17CombinedSummonsPleadingExpiry (L2069)
@@ -798,7 +798,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 28, 29, 34, 37 and 38 date deadlines
 
 **Declarations:** 54  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006)
 
 - def rule28ObjectionDeadlineSpecification (L2205)
 - def rule28ObjectionExpiry (L2209)
@@ -858,7 +858,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 47, 48, 49A and 51 date deadlines
 
 **Declarations:** 24  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690)
 
 - def rule47SecurityFurnishingDeadlineSpecification (L2440)
 - def rule47SecurityFurnishingExpiry (L2444)
@@ -930,7 +930,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 36, 41A, 45, 46A, 57, 68 and 70 date deadlines
 
 **Declarations:** 120  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725)
 
 - def rule36MedicalExaminationLeadTimeSpecification (L2715)
 - def rule36MedicalExaminationEarliestDate (L2719)
@@ -1099,7 +1099,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 4A, 6(12)(c), 37(6)(j) and 37A
 
 **Declarations:** 10  
-**Rule/source references:** [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [Rule 4A, source line 739](../Uniform-Rules-of-Court.md#L739); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
 
 - inductive Rule4AServiceMethod2026 (L3581)
 - structure Rule4ASubsequentService2026 (L3588)
@@ -1115,7 +1115,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
 
 **Declarations:** 51  
-**Rule/source references:** [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
 
 - structure Rule49ACriminalAppealNotice2026 (L3653)
 - def ValidRule49ACriminalAppealNotice2026 (L3663)
@@ -1564,7 +1564,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rules 59–61 — sworn translators and interpretation
 
 **Declarations:** 6  
-**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
+**Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735); [Rule 60, source line 5776](../Uniform-Rules-of-Court.md#L5776); [Rule 61, source line 5793](../Uniform-Rules-of-Court.md#L5793)
 
 - structure SwornTranslatorAdmission (L1132)
 - def ValidSwornTranslatorAdmission (L1138)
