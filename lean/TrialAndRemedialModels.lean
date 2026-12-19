@@ -37,6 +37,109 @@ def Rule33SeparateIssuePower (s : SeparateIssueOrder) : Prop :=
   s.issueCanConvenientlyBeDecidedSeparately →
     s.courtOrdersSeparateDetermination
 
+
+structure Rule33SpecialCaseSignatures where
+  eachRepresentedPartyHasAdvocateSignature : Prop
+  eachRepresentedPartyHasAttorneySignature : Prop
+  eachSelfRepresentedPartySignedPersonally : Prop
+  allPartiesRepresentedOrSelfRepresented : Prop
+
+def ValidRule33SpecialCaseSignatures (s : Rule33SpecialCaseSignatures) : Prop :=
+  s.allPartiesRepresentedOrSelfRepresented ∧
+  (s.eachRepresentedPartyHasAdvocateSignature ∧
+    s.eachRepresentedPartyHasAttorneySignature ∨
+    s.eachSelfRepresentedPartySignedPersonally)
+
+structure Rule33SpecialCaseSetDown where
+  setDownForHearing : Prop
+  trialProcedureConvenient : Bool
+  opposedApplicationProcedureConvenient : Bool
+  oneConvenientProcedureSelected : Prop
+
+def ValidRule33SpecialCaseSetDown (s : Rule33SpecialCaseSetDown) : Prop :=
+  s.setDownForHearing ∧
+  (s.trialProcedureConvenient ∨ s.opposedApplicationProcedureConvenient) ∧
+  s.oneConvenientProcedureSelected
+
+structure Rule33ProtectedPartyVerification where
+  minorOrPersonOfUnsoundMindIsParty : Prop
+  courtRequiresProofOfTruth : Prop
+  proofOfTruthProvided : Prop
+
+def Rule33CourtMayRequireProtectedPartyProof
+    (v : Rule33ProtectedPartyVerification) : Prop :=
+  v.minorOrPersonOfUnsoundMindIsParty → v.courtRequiresProofOfTruth
+
+def ValidRule33ProtectedPartyProof
+    (v : Rule33ProtectedPartyVerification) : Prop :=
+  v.courtRequiresProofOfTruth → v.proofOfTruthProvided
+
+structure Rule33SpecialCaseHearing where
+  partiesAndCourtMayReferToWholeDocuments : Prop
+  necessaryDocumentsAnnexed : Prop
+  courtMayDrawFactOrLawInferences : Prop
+  factsAndDocumentsTreatedAsIfProvedAtTrial : Prop
+
+def ValidRule33SpecialCaseHearing (h : Rule33SpecialCaseHearing) : Prop :=
+  h.necessaryDocumentsAnnexed →
+    (h.partiesAndCourtMayReferToWholeDocuments ∧
+      h.courtMayDrawFactOrLawInferences ∧
+      h.factsAndDocumentsTreatedAsIfProvedAtTrial)
+
+structure Rule33SeparateIssueOrder where
+  pendingAction : Prop
+  questionOfLawOrFactIdentified : Prop
+  courtActsMeroMotu : Prop
+  partyAppliesForSeparateDecision : Prop
+  issueConvenientlySeparable : Prop
+  courtOrdersSeparateDetermination : Prop
+  furtherProceedingsStayed : Prop
+
+def Rule33CourtMayOrderSeparateIssue (s : Rule33SeparateIssueOrder) : Prop :=
+  s.pendingAction ∧ s.questionOfLawOrFactIdentified ∧
+  s.issueConvenientlySeparable → s.courtActsMeroMotu ∨
+    s.partyAppliesForSeparateDecision → s.courtOrdersSeparateDetermination
+
+def Rule33CourtMustOrderSeparateIssueOnApplication
+    (s : Rule33SeparateIssueOrder) : Prop :=
+  s.partyAppliesForSeparateDecision ∧ s.pendingAction ∧
+  s.questionOfLawOrFactIdentified ∧ s.issueConvenientlySeparable →
+    s.courtOrdersSeparateDetermination
+
+def Rule33StayRequiresSeparateCourtDirection (s : Rule33SeparateIssueOrder) : Prop :=
+  s.furtherProceedingsStayed → s.courtOrdersSeparateDetermination
+
+structure Rule33PostDecisionDirections where
+  courtHasDecidedSeparatedQuestion : Prop
+  appropriateJudgmentGiven : Prop
+  directionsForRemainingIssuesGiven : Prop
+
+def ValidRule33PostDecisionDirections
+    (d : Rule33PostDecisionDirections) : Prop :=
+  d.courtHasDecidedSeparatedQuestion →
+    (d.appropriateJudgmentGiven ∧ d.directionsForRemainingIssuesGiven)
+
+structure Rule33AgreedFactsPointOfLaw where
+  disputeIsQuestionOfLaw : Prop
+  partiesAgreeOnFacts : Prop
+  factsAdmittedAndRecordedAtTrial : Prop
+  courtGivesJudgmentWithoutEvidence : Prop
+
+def MayDetermineRule33AgreedFactsPointOfLaw
+    (p : Rule33AgreedFactsPointOfLaw) : Prop :=
+  p.disputeIsQuestionOfLaw ∧ p.partiesAgreeOnFacts ∧
+  p.factsAdmittedAndRecordedAtTrial →
+    p.courtGivesJudgmentWithoutEvidence
+
+theorem rule33_agreed_facts_allow_decision_without_evidence
+    (p : Rule33AgreedFactsPointOfLaw)
+    (h : MayDetermineRule33AgreedFactsPointOfLaw p)
+    (hlaw : p.disputeIsQuestionOfLaw)
+    (hfacts : p.partiesAgreeOnFacts)
+    (hrecorded : p.factsAdmittedAndRecordedAtTrial) :
+    p.courtGivesJudgmentWithoutEvidence :=
+  h ⟨hlaw, hfacts, hrecorded⟩
+
 /-! ## Rule 34 — offers and tenders -/
 
 structure SettlementOffer where
