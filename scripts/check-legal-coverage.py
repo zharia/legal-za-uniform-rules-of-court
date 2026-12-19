@@ -5,6 +5,27 @@ import re
 from pathlib import Path
 
 root = Path(".")
+
+# Primary-source URL identity guard: High Court GN R.7531/R.7532 must never
+# point to the separate Magistrates' Courts GN R.7530 instrument.
+source_urls = {
+    "AMENDMENT_REGISTER.md": (root / "AMENDMENT_REGISTER.md").read_text(),
+    "docs/CURRENT_RULE_SOURCE_BASELINE.md": (root / "docs/CURRENT_RULE_SOURCE_BASELINE.md").read_text(),
+    "forms/FORM_16B_CRIMINAL_SUBPOENA.md": (root / "forms/FORM_16B_CRIMINAL_SUBPOENA.md").read_text(),
+    "docs/LEAN_MODEL_PROVENANCE.md": (root / "docs/LEAN_MODEL_PROVENANCE.md").read_text(),
+}
+high_court_r7531 = "https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf"
+high_court_r7532 = "https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf"
+magistrates_r7530 = "20260529-gg54757-RG7530-RB-MagistrateCourt.pdf"
+assert high_court_r7531 in source_urls["forms/FORM_16B_CRIMINAL_SUBPOENA.md"]
+assert high_court_r7531 in source_urls["docs/CURRENT_RULE_SOURCE_BASELINE.md"]
+assert high_court_r7532 in source_urls["AMENDMENT_REGISTER.md"]
+assert high_court_r7532 in source_urls["docs/CURRENT_RULE_SOURCE_BASELINE.md"]
+assert high_court_r7531 in source_urls["docs/LEAN_MODEL_PROVENANCE.md"]
+assert high_court_r7532 in source_urls["docs/LEAN_MODEL_PROVENANCE.md"]
+assert all(magistrates_r7530 not in content for content in source_urls.values()), (
+    "High Court R.7531/R.7532 source material must not link to Magistrates' Courts R.7530"
+)
 rules_data = json.loads((root / "assets/data/rules.json").read_text())
 rule_ids = {item["number"] for item in rules_data["rules"]}
 form_ids = rules_data["forms"]
