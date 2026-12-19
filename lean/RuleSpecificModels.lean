@@ -3456,9 +3456,24 @@ structure EJusticeFilingReceipt where
   deemedFiledOnNextCourtDay : Prop
 
 def ValidEJusticeFilingReceipt (r : EJusticeFilingReceipt) : Prop :=
-  (r.deemedDeliveryOrFiling →
-    (r.deliveryOrFilingOccurred ∧ r.systemGeneratedNotification)) ∧
-  (r.filedAfterRule3ClosingTime → r.deemedFiledOnNextCourtDay)
+  (r.deliveryOrFilingOccurred →
+    (r.systemGeneratedNotification ∧ r.deemedDeliveryOrFiling)) ∧
+  (r.deliveryOrFilingOccurred ∧ r.filedAfterRule3ClosingTime →
+    r.deemedFiledOnNextCourtDay)
+
+theorem ejustice_system_notification_is_the_filing_or_delivery_event
+    (r : EJusticeFilingReceipt)
+    (h : ValidEJusticeFilingReceipt r)
+    (hOccurred : r.deliveryOrFilingOccurred) :
+    r.systemGeneratedNotification ∧ r.deemedDeliveryOrFiling :=
+  h.1 hOccurred
+
+theorem ejustice_after_closing_submission_is_deemed_next_court_day
+    (r : EJusticeFilingReceipt)
+    (h : ValidEJusticeFilingReceipt r)
+    (hOccurred : r.deliveryOrFilingOccurred)
+    (hAfterClose : r.filedAfterRule3ClosingTime) :
+    r.deemedFiledOnNextCourtDay := h.2 ⟨hOccurred, hAfterClose⟩
 
 structure EJusticeRejectedDocument where
   registrarRejectsNonCompliantDocument : Prop
@@ -4162,142 +4177,6 @@ def ValidEJusticeAdjudication2026
     (a : EJusticeAdjudication2026) : Prop :=
   a.matterIssuedByEJusticeSystem →
     (a.adjudicatedThroughEJusticeSystem ∨ a.courtDirectsOtherwise)
-
-/-! ## Rule 1B(4), (12)–(14) — upload, outage and filing-state rules
-GN R.6975/2025, GG 53897, effective 30 January 2026. -/
-
-structure EJusticeUploadRequirements2026 where
-  uploadedOnEJustice : Prop
-  pdfFormat : Prop
-  compliesWithHardCopyFormatting : Prop
-  notLockedOrPasswordProtected : Prop
-  withinMaximumPermittedFileSize : Prop
-  sufficientQualityForLegibility : Prop
-  convertedToPDF : Prop
-  originalFormatRetainedUntilFinalisation : Prop
-  nonPdfAttachmentOrExhibit : Prop
-  filedConventionallyOrInCourtDirectedFormat : Prop
-  attachmentOrExhibitListFiledOnEJustice : Prop
-
-def ValidEJusticeUploadRequirements2026
-    (u : EJusticeUploadRequirements2026) : Prop :=
-  (u.uploadedOnEJustice →
-    (u.pdfFormat ∧ u.compliesWithHardCopyFormatting ∧
-      u.notLockedOrPasswordProtected ∧
-      u.withinMaximumPermittedFileSize ∧
-      u.sufficientQualityForLegibility ∧
-      (u.convertedToPDF → u.originalFormatRetainedUntilFinalisation))) ∧
-  (u.nonPdfAttachmentOrExhibit →
-    (u.filedConventionallyOrInCourtDirectedFormat ∧
-      u.attachmentOrExhibitListFiledOnEJustice))
-
-theorem ejustice_upload_requires_unlocked_legible_pdf_with_format_controls
-    (u : EJusticeUploadRequirements2026)
-    (h : ValidEJusticeUploadRequirements2026 u)
-    (hupload : u.uploadedOnEJustice) :
-    u.pdfFormat ∧ u.compliesWithHardCopyFormatting ∧
-      u.notLockedOrPasswordProtected ∧
-      u.withinMaximumPermittedFileSize ∧
-      u.sufficientQualityForLegibility :=
-  by
-    rcases h.1 hupload with ⟨hPdf, hFormat, hUnlocked, hSize, hLegible, _⟩
-    exact ⟨hPdf, hFormat, hUnlocked, hSize, hLegible⟩
-
-theorem ejustice_non_pdf_exhibit_requires_fallback_and_listing
-    (u : EJusticeUploadRequirements2026)
-    (h : ValidEJusticeUploadRequirements2026 u)
-    (hNonPdf : u.nonPdfAttachmentOrExhibit) :
-    u.filedConventionallyOrInCourtDirectedFormat ∧
-      u.attachmentOrExhibitListFiledOnEJustice := h.2 hNonPdf
-
-structure EJusticeTechnicalFailure2026 where
-  technicalProblemPreventsUploadOrDelivery : Prop
-  documentDeliveredConventionally : Prop
-  registrarUploadsAfterConventionalFiling : Prop
-  documentNotDeliveredWithinRulesTimeLimits : Prop
-  Rule27Applies : Prop
-
-def ValidEJusticeTechnicalFailure2026
-    (f : EJusticeTechnicalFailure2026) : Prop :=
-  f.technicalProblemPreventsUploadOrDelivery →
-    (f.documentDeliveredConventionally ∧
-      f.registrarUploadsAfterConventionalFiling ∧
-      (f.documentNotDeliveredWithinRulesTimeLimits → f.Rule27Applies))
-
-theorem ejustice_technical_failure_requires_conventional_fallback_and_registrar_upload
-    (f : EJusticeTechnicalFailure2026)
-    (h : ValidEJusticeTechnicalFailure2026 f)
-    (hFailure : f.technicalProblemPreventsUploadOrDelivery) :
-    f.documentDeliveredConventionally ∧
-      f.registrarUploadsAfterConventionalFiling :=
-  by
-    rcases h hFailure with ⟨hConventional, hRegistrarUpload, _⟩
-    exact ⟨hConventional, hRegistrarUpload⟩
-
-theorem ejustice_late_technical_failure_fallback_invokes_rule27
-    (f : EJusticeTechnicalFailure2026)
-    (h : ValidEJusticeTechnicalFailure2026 f)
-    (hFailure : f.technicalProblemPreventsUploadOrDelivery)
-    (hLate : f.documentNotDeliveredWithinRulesTimeLimits) :
-    f.Rule27Applies := (h hFailure).2.2 hLate
-
-structure EJusticeFilingReceipt2026 where
-  systemOperationalAndUsed : Prop
-  technicalFailureFallbackUsed : Prop
-  systemGeneratedNotification : Prop
-  deliveryOrFilingDeemedAtNotification : Prop
-  submittedAfterRule3ClosingTime : Prop
-  deemedFiledNextCourtDay : Prop
-
-def ValidEJusticeFilingReceipt2026
-    (r : EJusticeFilingReceipt2026) : Prop :=
-  (r.systemOperationalAndUsed ∧ ¬ r.technicalFailureFallbackUsed →
-    (r.systemGeneratedNotification ∧
-      r.deliveryOrFilingDeemedAtNotification)) ∧
-  (r.systemGeneratedNotification ∧ r.submittedAfterRule3ClosingTime →
-    r.deemedFiledNextCourtDay)
-
-theorem ejustice_filing_effect_requires_system_notification
-    (r : EJusticeFilingReceipt2026)
-    (h : ValidEJusticeFilingReceipt2026 r)
-    (hSystem : r.systemOperationalAndUsed)
-    (hNoFallback : ¬ r.technicalFailureFallbackUsed) :
-    r.systemGeneratedNotification ∧ r.deliveryOrFilingDeemedAtNotification :=
-  h.1 ⟨hSystem, hNoFallback⟩
-
-theorem ejustice_after_closing_submission_is_deemed_next_court_day
-    (r : EJusticeFilingReceipt2026)
-    (h : ValidEJusticeFilingReceipt2026 r)
-    (hNotification : r.systemGeneratedNotification)
-    (hAfterClose : r.submittedAfterRule3ClosingTime) :
-    r.deemedFiledNextCourtDay := h.2 ⟨hNotification, hAfterClose⟩
-
-structure EJusticeRejectedDocument2026 where
-  registrarRejectsForRule1B4NonCompliance : Prop
-  rejectionNoticeSentWithin48Hours : Prop
-  rejectionReasonRecorded : Prop
-  partyResubmitsCorrectedDocumentWithinOneDay : Prop
-  resubmissionDoesNotVaryRulesTimeLimits : Prop
-
-def ValidEJusticeRejectedDocument2026
-    (r : EJusticeRejectedDocument2026) : Prop :=
-  r.registrarRejectsForRule1B4NonCompliance →
-    (r.rejectionNoticeSentWithin48Hours ∧
-      r.rejectionReasonRecorded ∧
-      r.partyResubmitsCorrectedDocumentWithinOneDay ∧
-      r.resubmissionDoesNotVaryRulesTimeLimits)
-
-theorem ejustice_rejection_requires_reasoned_notice_and_timely_resubmission
-    (r : EJusticeRejectedDocument2026)
-    (h : ValidEJusticeRejectedDocument2026 r)
-    (hRejected : r.registrarRejectsForRule1B4NonCompliance) :
-    r.rejectionNoticeSentWithin48Hours ∧
-      r.rejectionReasonRecorded ∧
-      r.partyResubmitsCorrectedDocumentWithinOneDay ∧
-      r.resubmissionDoesNotVaryRulesTimeLimits := h hRejected
-
-
-
 
 /-! ## Rule 49(13) — appeal security, GN R.7532/2026
     GG 54757, 29 May 2026, effective 3 July 2026.
