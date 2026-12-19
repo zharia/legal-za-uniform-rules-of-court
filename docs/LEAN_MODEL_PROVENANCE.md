@@ -3266,3 +3266,28 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule48_case_requires_r100_or_taxing_master_consent (L8279)
 
 **Proof boundary:** captures security-demand notice/grounds/amount, registrar amount determination/finality, 10-day non-compliance court application/stay, default remedies, registrar form/manner, increase of insufficient security and Rule 47A statutory legal-aid exemption; and taxation review within 15 days, required notice contents, 20-day stated case, R100 threshold/consent, 15/20/10-day submissions sequence, further-information route and costs discretion. Full costs/appeal details and source amendment reconciliation remain open.
+
+### lean/RuleSpecificModels.lean — Rule 45 and Rule 45A — execution and suspension
+
+**Declarations:** 17  
+**Rule/source references:** [Rule 45, Uniform Rules of Court, current transcription lines 3928–4177](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3928-L4177); [Rule 45A, lines 4178–4182](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4178-L4182).
+
+- structure Rule45ExecutionWrit
+- def Rule45WritIssueCompliant
+- def Rule45MovableAttachmentCompliant
+- def Rule45SheriffReturnCompliant
+- structure Rule45MovableSale
+- def Rule45MovableSaleCompliant
+- structure Rule45IncorporealAttachment
+- def Rule45IncorporealAttachmentComplete
+- structure Rule45GarnisheeAttachment
+- def Rule45GarnisheeAttachmentPermitted
+- def Rule45GarnisheeDefaultRemedy
+- def Rule45GarnisheeSafeguards
+- theorem rule45_garnishee_attachment_requires_creditor_request_and_notice
+- theorem rule45_garnishee_default_requires_show_cause_route
+- structure Rule45ASuspension
+- def Rule45ASuspensionPermitted
+- theorem rule45a_appeal_suspension_requires_section18_compliance
+
+**Proof boundary:** partial coverage only. Omitted/partial areas include security undertakings, storage expenses, distribution priorities and certificates, third-party real rights, lien detail, several sale-notice and consumer-protection edge cases, garnishee costs and dispute adjudication, sheriff non-purchase, and complete Rule 46/46A interaction. Existing Rule 45 deadline models must be reconciled against current amended wording before being treated as authoritative.
