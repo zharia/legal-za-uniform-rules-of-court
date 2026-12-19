@@ -565,6 +565,19 @@ Rule 37B is an administrative inactivity mechanism, not a merits determination o
 
 The model distinguishes a pending extension application and a granted extension from the archive state. Once the 24-month trigger and 30-day notice conditions are met, archiving is represented as the required consequence if neither extension protection applies. The model remains partial pending full live-state integration, extension-condition coverage, cost discretion and adversarial transition tests.
 
+### Pre-trial conference — Rule 37
+
+Rule 37 coordinates the parties' preparation for trial, the formal pre-trial conference and judicial intervention where needed.
+
+- A party receiving notice of the trial date must complete outstanding Rule 35 discovery within 15 days.
+- In matters not subject to Rule 37A judicial case management, the plaintiff appoints the conference date/time/place within 10 days; if the plaintiff defaults, the defendant may do so within 30 days after that period expires. The conference must occur at least 30 days before hearing.
+- Each party supplies admissions sought, trial enquiries and other preparation matters at least 10 days before the conference. Minutes record the prescribed issues, are signed and filed at least 25 days before trial.
+- A judge may convene or continue a chambers conference, require personal availability, and—with party consent—give directions to promote effective disposal, including condonation. Settlement reactions are not disclosed without consent of the judge and all parties.
+- The court considers special costs orders for non-attendance or material failure to promote effective disposal. Advocate party-and-party fees are restricted for conferences more than 10 days before hearing, except Rule 37(8)(a) attendance. A judge in chambers may deviate from time limits without hearing the parties.
+- A pre-trial direction made before commencement of trial may be amended.
+
+The model remains partial pending full minute content and interactions with Rule 37A and local directives.
+
 ### Judicial case management — Rule 37A
 
 Rule 37A creates a judicial case-management track after a notice of intention to defend has been filed. It supplements rather than displaces the parties' primary responsibility for preparation and compliance.
