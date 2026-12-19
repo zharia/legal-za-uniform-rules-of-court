@@ -669,3 +669,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Expanded Rule 1B(16) service-desk predicates to include assistance with service through e-Justice of non-initiating hard copies on registered users and other required system assistance.
 - [x] Consolidated duplicate provisional models into the existing source-linked Rule 1B models; the provenance guard now targets 1,657 declarations across seven Lean modules.
 - [ ] Remaining Rule 1B legal audit: exact scope and conditionality of service desk assistance, all legacy-case conversion responsibilities in subrule (10), Rule 3 closing-time interactions, technical outage evidence and Rule 27 remedial interaction require complete negative/exception testing and independent source review.
+
+
+## Rule 1B(10)(b) legacy-case migration duty — GN R.6975/2025
+
+- [x] Added a distinct transition predicate for pre-existing cases moved to e-Justice by party agreement or judicial direction. It requires parties to scan/convert hard-copy documents to PDF and upload them, as Rule 1B(10)(b) provides.
+- [x] Added a theorem extracting both migration duties from a valid transition. Updated the provenance inventory and guard to 1,660 Lean declarations.
+- [ ] The entire Rule 1B subrule suite still requires exhaustive boundary/exception testing, particularly service desk operational scope and interplay with Rules 3 and 27.
