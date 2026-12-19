@@ -1019,3 +1019,9 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added/recorded partial Rules 59–61 sworn translators, translation and interpretation; Rules 63–67A authentication, archives, foreign commissioners, writ duration and costs models.
 - [x] Added 69 declarations for these groups; total inventory now 2,277 declarations across seven Lean modules.
 - [ ] Remaining: full paragraph-level and exception coverage, historical Gazette verification, full costs/tariff reconciliation, all negative/boundary tests, and independent legal review.
+
+### Rule 71 — repeal scope — 19 December 2026
+
+- [x] Modelled the repeal trigger for former provincial/local division rules and the express saving for rules listed in the appended Schedule.
+- [x] Added three declarations; the seven-module Lean inventory now contains 2,280 declarations.
+- [ ] Remaining: exhaustive inventory of saved legacy rules and proof of the historical statutory repeal chain.
