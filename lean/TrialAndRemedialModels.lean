@@ -1168,13 +1168,15 @@ structure Rule58ClaimantResponse where
   particularsDeliveredWithinNoticePeriod : Prop
   claimantAppearsToSupportClaim : Prop
   claimantAddressWithin25KmSpecified : Prop
+  claimantEmailAvailable : Prop
   claimantEmailSpecifiedIfAvailable : Prop
   claimantFailsToDeliverParticulars : Prop
   courtDeclaresClaimantAndDerivativeClaimantsBarred : Prop
 
 def Rule58ClaimantResponseCompliant (c : Rule58ClaimantResponse) : Prop :=
-  (c.claimantAddressWithin25KmSpecified ∧ c.claimantEmailSpecifiedIfAvailable →
-    c.particularsDeliveredWithinNoticePeriod) ∧
+  (c.particularsDeliveredWithinNoticePeriod →
+    (c.claimantAddressWithin25KmSpecified ∧
+      (c.claimantEmailAvailable → c.claimantEmailSpecifiedIfAvailable))) ∧
   (c.courtDeclaresClaimantAndDerivativeClaimantsBarred →
     (c.claimantServedWithNoticeAndAffidavit ∧
       (c.claimantFailsToDeliverParticulars ∨
@@ -1190,14 +1192,10 @@ structure Rule58CourtDirections where
   courtMakesCostsAndStakeExpensesOrder : Prop
 
 def Rule58CourtDirectionsCompliant (d : Rule58CourtDirections) : Prop :=
-  (d.courtAdjudicatesClaimAfterEvidence ∨
-    d.claimantJoinedAsDefendantInExistingAction ∨
-    (d.claimantsIssueStatedAsSpecialCaseOrOtherwise ∧
-      d.courtDesignatesPlaintiffAndDefendant) ∨
-    d.interpleaderNotProperReliefAndApplicationDismissed) ∧
+  (d.claimantsIssueStatedAsSpecialCaseOrOtherwise →
+    d.courtDesignatesPlaintiffAndDefendant) ∧
   (d.courtMakesCostsAndStakeExpensesOrder →
-    (d.claimantParticularsDeliveredAndClaimantAppears ∨
-      d.interpleaderNotProperReliefAndApplicationDismissed))
+    d.claimantParticularsDeliveredAndClaimantAppears)
 
 structure Rule58ActionStay where
   defendantIssuesInterpleaderNoticeInExistingAction : Prop
