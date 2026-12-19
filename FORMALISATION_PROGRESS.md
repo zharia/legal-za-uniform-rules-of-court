@@ -1733,5 +1733,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added purchaser-loss written report and Rule 46(13)(b) transfer/registration powers.
 - [x] Added boundary theorems: a sale earlier than 45 days requires magistrate special leave; auction route requires CPA compliance.
 - [x] Updated Rule46/Rule46A provenance sections, ontology, semantic register, M0 matrix, source coverage and amendment impact map; inventory is now 3,008 declarations across seven modules.
-- [x] Pages legal-consistency, exact 3,008-declaration provenance and Chromium desktop/mobile browser acceptance passed in [#50527307022](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527307022).
+- [x] Pages legal-consistency, exact 3,008-declaration provenance and Chromium desktop/mobile browser acceptance passed in [#50527699400](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527699400); public Rule 46 guide deployment and deployed Chromium verification passed in [#50527699363](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527699363).
 - [ ] Verify GN R.3397/2023 Rule 46(1)(b) page images; complete Rule46A integration, unchanged subrules, preference arithmetic, purchaser remedies and independent practitioner review. Rule 46 remains Partial.
