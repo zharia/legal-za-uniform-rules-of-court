@@ -10696,6 +10696,118 @@ example (s : Rule13SeparationApplication)
   hnotBinding
     (rule13_separate_hearing_order_requires_binding_condition s h hhearing).2
 
+
+/-! ## Rule 13 — integrated third-party proceeding
+
+The integrated record joins the base third-party notice/service sequence to the
+statement, pleading, role-allocation, existing-party and separation models.
+Coherence equations ensure that the same procedural facts are used throughout.
+-/
+
+structure Rule13IntegratedProceeding where
+  core : Rule13ThirdPartyProcedure
+  statement : Rule13StatementRequirements
+  pleading : Rule13ThirdPartyPleadingRights
+  roles : Rule13FurtherPleadingRoleAllocation
+  existingParty : Rule13ExistingPartyThirdPartyNotice
+  separation : Rule13SeparationApplication
+
+def Rule13IntegratedProceedingCoherent
+    (p : Rule13IntegratedProceeding) : Prop :=
+  p.core.claimGroundsQuestionAndReliefStated =
+    (p.statement.natureAndGroundsOfThirdPartyClaimStated ∧
+      p.statement.questionOrIssueToBeDeterminedStated ∧
+      p.statement.reliefOrRemedyClaimedStated) ∧
+  p.statement.Rule17AndRule18RequirementsAppliedMutatisMutandis ∧
+  p.core.thirdPartyBecomesPartyUponService =
+    p.pleading.thirdPartyHasBeenServed ∧
+  p.core.thirdPartyPleadingOrExceptionDelivered =
+    p.pleading.thirdPartyMayPleadOrExcept ∧
+  p.core.thirdPartyMayContestIssuerLiabilityOnAnyGround =
+    p.pleading.thirdPartyMayContestIssuerLiabilityOnAnyGround ∧
+  p.core.reconventionOnlyAgainstIssuerUnlessRule24Allows =
+    (¬ p.pleading.reconventionClaimedAgainstPersonOtherThanIssuer ∨
+      p.pleading.otherPersonReconventionPermittedByRule24) ∧
+  p.core.furtherPleadingRolesAllocatedUnderRule13Subrule7 =
+    (p.roles.thirdPartyPleaRelatesToIssuerClaim →
+      (p.roles.issuerTreatedAsPlaintiffForThatClaim ∧
+        p.roles.thirdPartyTreatedAsDefendantForThatClaim)) ∧
+  p.core.noticeServedOnExistingPartyAlreadyInAction =
+    (p.existingParty.issuerIsPartyToAction ∧
+      p.existingParty.recipientIsAlreadyParty ∧
+      p.existingParty.issuerHasSubruleOneClaimAgainstRecipient) ∧
+  p.core.noFurtherNoticeToDefendRequiredForExistingParty =
+    p.existingParty.noFurtherNoticeToDefendRequired ∧
+  p.core.separationApplicationByJoinedParty =
+    p.separation.applicationByJoinedParty ∧
+  p.core.courtOrdersSeparation =
+    p.separation.courtOrdersSeparation ∧
+  p.separation.applicantJoinedByThirdPartyNotice =
+    p.core.thirdPartyBecomesPartyUponService
+
+def ValidRule13IntegratedProceeding
+    (p : Rule13IntegratedProceeding) : Prop :=
+  Rule13ServiceAndTimingCompliant p.core ∧
+  Rule13DefendedThirdPartyCompliant p.core ∧
+  Rule13PartyStatusCompliant p.core ∧
+  Rule13ExistingPartyNoticeCompliant p.core ∧
+  Rule13StatementRequirementsCompliant p.statement ∧
+  Rule13ThirdPartyPleadingRightsValid p.pleading ∧
+  Rule13FurtherPleadingRolesValid p.roles ∧
+  Rule13ExistingPartyNoticeValid p.existingParty ∧
+  Rule13SeparationApplicationValid p.separation ∧
+  Rule13IntegratedProceedingCoherent p
+
+theorem rule13_integrated_proceeding_preserves_component_obligations
+    (p : Rule13IntegratedProceeding)
+    (h : ValidRule13IntegratedProceeding p) :
+    Rule13ServiceAndTimingCompliant p.core ∧
+    Rule13DefendedThirdPartyCompliant p.core ∧
+    Rule13PartyStatusCompliant p.core ∧
+    Rule13ExistingPartyNoticeCompliant p.core ∧
+    Rule13StatementRequirementsCompliant p.statement ∧
+    Rule13ThirdPartyPleadingRightsValid p.pleading ∧
+    Rule13FurtherPleadingRolesValid p.roles ∧
+    Rule13ExistingPartyNoticeValid p.existingParty ∧
+    Rule13SeparationApplicationValid p.separation ∧
+    Rule13IntegratedProceedingCoherent p := h
+
+theorem rule13_integrated_reconvention_route_requires_rule24
+    (p : Rule13IntegratedProceeding)
+    (h : ValidRule13IntegratedProceeding p)
+    (hother : p.pleading.reconventionClaimedAgainstPersonOtherThanIssuer) :
+    p.pleading.otherPersonReconventionPermittedByRule24 := by
+  exact rule13_reconvention_against_other_person_requires_rule24
+    p.pleading h.2.2.2.2.2.2 hother
+
+theorem rule13_integrated_separation_order_requires_joined_applicant
+    (p : Rule13IntegratedProceeding)
+    (h : ValidRule13IntegratedProceeding p)
+    (horder : p.core.courtOrdersSeparation) :
+    p.separation.applicantJoinedByThirdPartyNotice ∧
+      p.separation.applicationByJoinedParty ∧
+      p.separation.applicationMayBeMadeAtAnyTime := by
+  have hsep := rule13_separation_order_requires_application_by_joined_party
+    p.separation h.2.2.2.2.2.2.2.2.2 horder
+  rcases hsep with ⟨hjoined, happ, hany, hissues⟩
+  exact ⟨hjoined, happ, hany⟩
+
+example (p : Rule13IntegratedProceeding)
+    (h : ValidRule13IntegratedProceeding p)
+    (hother : p.pleading.reconventionClaimedAgainstPersonOtherThanIssuer)
+    (hnotRule24 : ¬ p.pleading.otherPersonReconventionPermittedByRule24) :
+    False :=
+  hnotRule24
+    (rule13_integrated_reconvention_route_requires_rule24 p h hother)
+
+example (p : Rule13IntegratedProceeding)
+    (h : ValidRule13IntegratedProceeding p)
+    (horder : p.core.courtOrdersSeparation)
+    (hnotJoined : ¬ p.separation.applicantJoinedByThirdPartyNotice) :
+    False :=
+  hnotJoined
+    (rule13_integrated_separation_order_requires_joined_applicant p h horder).1
+
 end SouthAfricanUniformRules
 
 
