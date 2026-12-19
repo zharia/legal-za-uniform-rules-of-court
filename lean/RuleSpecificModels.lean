@@ -10272,6 +10272,181 @@ theorem rule8_integrated_case_aligns_finality_and_security_lapse
     ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hfinal, _, hlapse⟩
   exact ⟨hfinal, hlapse⟩
 
+
+/-! ## Rule 10 — joinder, trial disposition, costs and separate trials
+
+The model separates the gateways for plaintiff joinder, multiple causes and
+defendant joinder. It also distinguishes the mandatory trial disposition from
+the court's discretionary costs and separate-trial powers.
+-/
+
+structure Rule10PlaintiffJoinder where
+  eachPlaintiffHasAClaim : Prop
+  sameDefendantOrDefendants : Prop
+  eachPlaintiffWouldBeEntitledToSueSeparately : Prop
+  substantiallySameQuestionOfLawOrFact : Prop
+  joinderIsConditional : Prop
+  conditionalOnAnotherPlaintiffsClaimFailing : Prop
+
+def Rule10PlaintiffJoinderPermitted (p : Rule10PlaintiffJoinder) : Prop :=
+  p.eachPlaintiffHasAClaim ∧
+    p.sameDefendantOrDefendants ∧
+    p.eachPlaintiffWouldBeEntitledToSueSeparately ∧
+    p.substantiallySameQuestionOfLawOrFact ∧
+    (p.joinderIsConditional →
+      p.conditionalOnAnotherPlaintiffsClaimFailing)
+
+theorem rule10_plaintiff_joinder_requires_substantially_same_question
+    (p : Rule10PlaintiffJoinder)
+    (h : Rule10PlaintiffJoinderPermitted p) :
+    p.substantiallySameQuestionOfLawOrFact := h.2.2.2.2.1
+
+theorem rule10_conditional_plaintiff_joinder_is_tied_to_other_claim_failure
+    (p : Rule10PlaintiffJoinder)
+    (h : Rule10PlaintiffJoinderPermitted p)
+    (hconditional : p.joinderIsConditional) :
+    p.conditionalOnAnotherPlaintiffsClaimFailing :=
+  h.2.2.2.2.2 hconditional
+
+structure Rule10CauseOfActionJoinder where
+  plaintiffHasSeveralCausesOfAction : Prop
+
+def Rule10CauseOfActionJoinderPermitted
+    (c : Rule10CauseOfActionJoinder) : Prop :=
+  c.plaintiffHasSeveralCausesOfAction
+
+theorem rule10_plaintiff_may_join_several_causes_of_action
+    (c : Rule10CauseOfActionJoinder)
+    (h : Rule10CauseOfActionJoinderPermitted c) :
+    c.plaintiffHasSeveralCausesOfAction := h
+
+structure Rule10DefendantJoinder where
+  severalDefendantsSued : Prop
+  questionArisesBetweenDefendantsOrWithPlaintiff : Prop
+  substantiallySameQuestionOfLawOrFact : Prop
+
+def Rule10DefendantJoinderPermitted (d : Rule10DefendantJoinder) : Prop :=
+  d.severalDefendantsSued ∧
+    d.questionArisesBetweenDefendantsOrWithPlaintiff ∧
+    d.substantiallySameQuestionOfLawOrFact
+
+theorem rule10_defendant_joinder_requires_substantially_same_question
+    (d : Rule10DefendantJoinder)
+    (h : Rule10DefendantJoinderPermitted d) :
+    d.substantiallySameQuestionOfLawOrFact := h.2.2
+
+structure Rule10TrialDisposition where
+  causesOrPartiesJoinedUnderRule10 : Prop
+  trialHasConcluded : Prop
+  judgmentInFavourOfPartiesEntitledToRelief : Prop
+  absolutionFromInstanceGranted : Prop
+  costsOrderMade : Prop
+  costsOrderIsJust : Prop
+
+def Rule10ValidTrialDisposition (d : Rule10TrialDisposition) : Prop :=
+  (d.causesOrPartiesJoinedUnderRule10 ∧ d.trialHasConcluded) →
+    ((d.judgmentInFavourOfPartiesEntitledToRelief ∨
+      d.absolutionFromInstanceGranted) ∧
+      d.costsOrderMade ∧ d.costsOrderIsJust)
+
+theorem rule10_conclusion_of_joined_trial_requires_disposition_and_just_costs
+    (d : Rule10TrialDisposition)
+    (h : Rule10ValidTrialDisposition d)
+    (hjoined : d.causesOrPartiesJoinedUnderRule10)
+    (hconcluded : d.trialHasConcluded) :
+    (d.judgmentInFavourOfPartiesEntitledToRelief ∨
+      d.absolutionFromInstanceGranted) ∧
+      d.costsOrderMade ∧ d.costsOrderIsJust :=
+  h ⟨hjoined, hconcluded⟩
+
+structure Rule10CostsPowers where
+  unsuccessfulJoinedPlaintiff : Prop
+  costsOccasionedByJoining : Prop
+  courtOrdersJoinedPlaintiffToPayJoinderCosts : Prop
+  defendantSuccessfulOrAbsolved : Prop
+  courtOrdersPlaintiffToPayDefendantCosts : Prop
+  multipleUnsuccessfulDefendants : Prop
+  courtOrdersUnsuccessfulDefendantsJointlyAndSeverally : Prop
+  defendantPaysMoreThanProRataShare : Prop
+  defendantMayRecoverExcessFromOtherUnsuccessfulDefendants : Prop
+  successfulDefendantCannotRecoverWholeCostsFromUnsuccessfulDefendants : Prop
+  courtOrdersPlaintiffToPayUnrecoveredShortfall : Prop
+  plaintiffSucceedsAgainstMultipleDefendants : Prop
+  courtOrdersDefendantsJointlyAndSeverallyToPayPlaintiffCosts : Prop
+  defendantPaysMoreThanProRataPlaintiffCosts : Prop
+  defendantMayRecoverProRataExcessFromOtherUnsuccessfulDefendants : Prop
+
+def Rule10CostsOrdersAuthorised (c : Rule10CostsPowers) : Prop :=
+  (c.courtOrdersJoinedPlaintiffToPayJoinderCosts →
+    (c.unsuccessfulJoinedPlaintiff ∧ c.costsOccasionedByJoining)) ∧
+  (c.courtOrdersPlaintiffToPayDefendantCosts →
+    c.defendantSuccessfulOrAbsolved) ∧
+  (c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally →
+    (c.defendantSuccessfulOrAbsolved ∧ c.multipleUnsuccessfulDefendants)) ∧
+  (c.defendantMayRecoverExcessFromOtherUnsuccessfulDefendants →
+    (c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally ∧
+      c.defendantPaysMoreThanProRataShare)) ∧
+  (c.courtOrdersPlaintiffToPayUnrecoveredShortfall →
+    (c.defendantSuccessfulOrAbsolved ∧
+      c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally ∧
+      c.successfulDefendantCannotRecoverWholeCostsFromUnsuccessfulDefendants)) ∧
+  (c.courtOrdersDefendantsJointlyAndSeverallyToPayPlaintiffCosts →
+    c.plaintiffSucceedsAgainstMultipleDefendants) ∧
+  (c.defendantMayRecoverProRataExcessFromOtherUnsuccessfulDefendants →
+    (c.courtOrdersDefendantsJointlyAndSeverallyToPayPlaintiffCosts ∧
+      c.defendantPaysMoreThanProRataPlaintiffCosts))
+
+def Rule10CostsNormativeForce : NormativeForce := .discretionary
+
+theorem rule10_costs_orders_are_discretionary_powers :
+    Rule10CostsNormativeForce = .discretionary := rfl
+
+theorem rule10_joined_plaintiff_costs_order_requires_failure_and_joinder_costs
+    (c : Rule10CostsPowers)
+    (h : Rule10CostsOrdersAuthorised c)
+    (horder : c.courtOrdersJoinedPlaintiffToPayJoinderCosts) :
+    c.unsuccessfulJoinedPlaintiff ∧ c.costsOccasionedByJoining := h.1 horder
+
+structure Rule10SeparateTrialApplication where
+  applicationByParty : Prop
+  applicationMadeAtAnyStage : Prop
+  courtOrdersSeparateTrials : Prop
+  separateTrialsCoverSomeOrAllCausesOfAction : Prop
+  separateTrialsCoverSomeOrAllParties : Prop
+  courtMakesFurtherOrderAsSeemsMeet : Prop
+
+def Rule10SeparateTrialOrderValid (s : Rule10SeparateTrialApplication) : Prop :=
+  (s.courtOrdersSeparateTrials →
+    (s.applicationByParty ∧ s.applicationMadeAtAnyStage ∧
+      (s.separateTrialsCoverSomeOrAllCausesOfAction ∨
+        s.separateTrialsCoverSomeOrAllParties))) ∧
+  (s.courtMakesFurtherOrderAsSeemsMeet → s.courtOrdersSeparateTrials)
+
+def Rule10SeparateTrialNormativeForce : NormativeForce := .discretionary
+
+theorem rule10_separate_trial_power_is_discretionary :
+    Rule10SeparateTrialNormativeForce = .discretionary := rfl
+
+theorem rule10_separate_trial_order_requires_party_application_and_scope
+    (s : Rule10SeparateTrialApplication)
+    (h : Rule10SeparateTrialOrderValid s)
+    (horder : s.courtOrdersSeparateTrials) :
+    s.applicationByParty ∧ s.applicationMadeAtAnyStage ∧
+      (s.separateTrialsCoverSomeOrAllCausesOfAction ∨
+        s.separateTrialsCoverSomeOrAllParties) := h.1 horder
+
+example (p : Rule10PlaintiffJoinder)
+    (hnot : ¬ p.substantiallySameQuestionOfLawOrFact) :
+    ¬ Rule10PlaintiffJoinderPermitted p := by
+  intro h
+  exact hnot (rule10_plaintiff_joinder_requires_substantially_same_question p h)
+
+example (s : Rule10SeparateTrialApplication)
+    (h : Rule10SeparateTrialOrderValid s)
+    (horder : s.courtOrdersSeparateTrials) :
+    s.applicationByParty :=
+  (rule10_separate_trial_order_requires_party_application_and_scope s h horder).1
+
 end SouthAfricanUniformRules
 
 
