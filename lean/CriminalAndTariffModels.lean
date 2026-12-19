@@ -1403,4 +1403,36 @@ theorem gn_r810_1986_rule68_item3a_rate_substitution :
       gnR8101986Rule68Item3a.replacementRateCents) = (30, 35) := rfl
 
 
+
+/-! ## Historical Rule 70(10) amendment — GN R.2164/1987
+
+Primary Gazette: GG 10958, 2 October 1987, p. 34. Clause 42 substituted
+Rule 70(10): costs taxed under the tariff, excluding Section I, were increased
+by 35 per cent. Clause 43(2) expressly brought clause 42 into operation on
+2 November 1987; the general 1 January 1988 commencement does not displace
+that specific date.
+-/
+
+structure HistoricalRule70PercentageAmendment where
+  notice : String
+  gazette : String
+  effectiveDate : String
+  tariffSectionExcluded : String
+  increasePercent : Nat
+  deriving DecidableEq, Repr
+
+def gnR21641987Rule70Subrule10 : HistoricalRule70PercentageAmendment :=
+  { notice := "GN R.2164/1987",
+    gazette := "GG 10958",
+    effectiveDate := "1987-11-02",
+    tariffSectionExcluded := "Section I",
+    increasePercent := 35 }
+
+theorem gn_r2164_1987_rule70_10_is_35_percent_excluding_section_i :
+    (gnR21641987Rule70Subrule10.increasePercent,
+      gnR21641987Rule70Subrule10.tariffSectionExcluded,
+      gnR21641987Rule70Subrule10.effectiveDate) =
+      (35, "Section I", "1987-11-02") := rfl
+
+
 end SouthAfricanUniformRules
