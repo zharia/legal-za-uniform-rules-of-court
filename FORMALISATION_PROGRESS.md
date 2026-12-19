@@ -1,3 +1,12 @@
+# Formalisation progress
+
+**Audit date:** 19 December 2026  
+**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised.  
+**Lean inventory:** 2,448 declarations across seven modules and 193 module/section groups; 160 groups have explicit Rule/Gazette/document source links.  
+**Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
+
+---
+
 ## Rule 53 subrules (2), (4)–(7) — targeted procedural formalisation
 
 - [x] Formalised Rule 53(1)'s saving clause (unless another law provides otherwise), decision-maker class, service on both recipient classes, show-cause requirement and review/correction/set-aside relief.
