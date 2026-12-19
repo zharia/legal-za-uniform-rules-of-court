@@ -349,4 +349,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Eligibility, notice and stage define an eligible intervention application; they do not compel leave.
 - [x] Leave, further-procedure directions and costs are discretionary; actual orders require an eligible application.
-- [ ] Validate the eight new declarations and boundary example in Lean CI and the refreshed provenance/site checks. Declaration inventory: 2,634.
+- [x] Rule 12 Lean build passed at [#50505809408](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50505809408); Pages/provenance passed at [#50505945229](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50505945229). Declaration inventory at that checkpoint: 2,634.
+
+
+### Rule 13 semantic expansion — 19 December 2026
+
+- [x] Added Rule 13(2) statement and incorporated Rule 17/18 requirements.
+- [x] Added subrule (6) pleading/reconvention rights and Rule 24 boundary; subrule (7) role allocation; subrule (8) existing-party route; and subrule (9) discretionary separation and binding-condition rule.
+- [ ] Validate the 20 new declarations and negative examples in Lean CI and refreshed provenance/site checks. Declaration inventory: 2,654.
