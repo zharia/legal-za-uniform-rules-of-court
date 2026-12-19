@@ -7814,6 +7814,73 @@ theorem rule30_irregular_step_application_requires_no_knowing_step_and_notice_se
       r.applicationWithinFifteenDaysAfterCurePeriod := ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 
+/-! ## Rules 26–30 — recess counting, discretion and amendment costs -/
+
+structure Rule26PleadingRecessClock where
+  calendarDaysElapsed : Nat
+  excludedDaysBetween16DecemberAnd15January : Nat
+  countedPleadingDays : Nat
+
+def Rule26PleadingClockCompliant (c : Rule26PleadingRecessClock) : Prop :=
+  c.countedPleadingDays + c.excludedDaysBetween16DecemberAnd15January =
+    c.calendarDaysElapsed
+
+theorem rule26_recess_days_are_excluded_from_pleading_periods
+    (c : Rule26PleadingRecessClock)
+    (h : Rule26PleadingClockCompliant c) :
+    c.countedPleadingDays + c.excludedDaysBetween16DecemberAnd15January =
+      c.calendarDaysElapsed := h
+
+theorem rule26_counted_days_do_not_exceed_calendar_days
+    (c : Rule26PleadingRecessClock)
+    (h : Rule26PleadingClockCompliant c) :
+    c.countedPleadingDays ≤ c.calendarDaysElapsed := by
+  rw [← h]
+  exact Nat.le_add_right _ _
+
+def Rule27ExtensionNormativeForce : NormativeForce := .discretionary
+def Rule27CondonationNormativeForce : NormativeForce := .discretionary
+def Rule27RuleNisiRevivalNormativeForce : NormativeForce := .discretionary
+
+theorem rule27_extension_power_is_discretionary :
+    Rule27ExtensionNormativeForce = .discretionary := rfl
+
+theorem rule27_condonation_power_is_discretionary :
+    Rule27CondonationNormativeForce = .discretionary := rfl
+
+theorem rule27_rule_nisi_revival_power_is_discretionary :
+    Rule27RuleNisiRevivalNormativeForce = .discretionary := rfl
+
+structure Rule28AmendmentCostConsequence where
+  noticeOfAmendmentGiven : Prop
+  costsOccasionedToOtherParties : Prop
+  courtOtherwiseDirects : Prop
+  notifyingPartyPaysCosts : Prop
+
+def Rule28AmendmentCostsCompliant (c : Rule28AmendmentCostConsequence) : Prop :=
+  c.noticeOfAmendmentGiven ∧ c.costsOccasionedToOtherParties ∧
+    ¬ c.courtOtherwiseDirects → c.notifyingPartyPaysCosts
+
+def Rule28CourtLeaveNormativeForce : NormativeForce := .discretionary
+
+theorem rule28_notifying_party_bears_amendment_costs_unless_court_directs_otherwise
+    (c : Rule28AmendmentCostConsequence)
+    (h : Rule28AmendmentCostsCompliant c)
+    (hnotice : c.noticeOfAmendmentGiven)
+    (hcosts : c.costsOccasionedToOtherParties)
+    (hnoorder : ¬ c.courtOtherwiseDirects) :
+    c.notifyingPartyPaysCosts :=
+  h ⟨hnotice, hcosts, hnoorder⟩
+
+theorem rule28_court_leave_to_amend_is_discretionary :
+    Rule28CourtLeaveNormativeForce = .discretionary := rfl
+
+def Rule30CourtRemedyNormativeForce : NormativeForce := .discretionary
+
+theorem rule30_set_aside_or_other_remedy_is_discretionary :
+    Rule30CourtRemedyNormativeForce = .discretionary := rfl
+
+
 
 /-! ## Rules 31–34 — confession/default, summary judgment, special cases and offers -/
 
