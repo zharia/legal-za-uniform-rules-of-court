@@ -179,3 +179,8 @@ Added targeted models for Rules 3A, 7, 16, 16A, 19, 47A, 68A and 69; Rule 68A in
 ### 19 December 2026 — Rules 38A, 39 and 40 procedural depth
 
 Rule 38A now models the written party-consent/referee particulars and referral application. Rule 39 now models trial default, liquidated-demand evidence exception, plaintiff absence, split onus, record/transcript access and transfer. Rule 40 now includes opponent on-notice dismissal/debarment remedies and priority distribution of awarded costs. These remain partial models; the full Rule 39 trial sequence and every exception/discretion require further proof. Inventory: 2,434 Lean declarations.
+
+
+### 19 December 2026 — Rule 41A mediation lifecycle
+
+Rule 41A now has a current 2025 process model for referral by party agreement, judicial direction to consider mediation, leave after trial commencement, election minute and mediation agreement, time-limit suspension/upliftment, 30-day completion/extension, partial-party and partial-issue mediation, confidentiality, completion notice, five-day joint minute, without-prejudice protection, settlement cross-reference and equal mediator fees. The model is not yet exhaustive for mediator appointment/qualification or every interaction with Rule 37A and Rule 41. Inventory: 2,446 Lean declarations.
