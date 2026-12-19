@@ -3701,8 +3701,16 @@ theorem rule4a_each_service_method_requires_its_corresponding_address
     | .handAtPhysicalServiceAddress => s.physicalServiceAddressProvided
     | .registeredPostToPostalAddress => s.postalServiceAddressProvided
     | .facsimileToProvidedAddress => s.facsimileAddressProvided
-    | .emailToProvidedAddress => s.electronicMailAddressProvided :=
-  h.2.2.2 method hIncluded
+    | .emailToProvidedAddress => s.electronicMailAddressProvided := by
+  cases method with
+  | handAtPhysicalServiceAddress =>
+      exact h.2.2.2 .handAtPhysicalServiceAddress hIncluded
+  | registeredPostToPostalAddress =>
+      exact h.2.2.2 .registeredPostToPostalAddress hIncluded
+  | facsimileToProvidedAddress =>
+      exact h.2.2.2 .facsimileToProvidedAddress hIncluded
+  | emailToProvidedAddress =>
+      exact h.2.2.2 .emailToProvidedAddress hIncluded
 
 
 structure Rule6UrgentOrderReconsideration2026 where
