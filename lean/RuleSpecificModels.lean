@@ -5693,7 +5693,10 @@ def Rule2MayDirectAtOtherTimeDuringRecess (s : Rule2CourtSittings) : Prop :=
     s.otherTimePowerExtendsToRecessPeriods
 
 def Rule2MayDirectAtOtherPlace (s : Rule2CourtSittings) : Prop :=
-  s.otherPlaceAppearsExpedientOrInInterestsOfJustice
+  s.otherPlaceAppearsExpedientOrInInterestsOfJustice ∧
+    s.otherPlaceSittingIsForHearingMatter ∧
+    s.otherPlaceIsElsewhereThanSeatOrLocalSeat ∧
+    s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7
 
 theorem rule2_other_time_threshold_confers_discretionary_power
     (s : Rule2CourtSittings)
@@ -5716,10 +5719,13 @@ theorem rule2_recess_is_within_alternative_time_discretion
     Rule2MayDirectAtOtherTimeDuringRecess s := by
   exact ⟨h, hr⟩
 
-theorem rule2_other_place_threshold_confers_discretionary_power
+theorem rule2_other_place_threshold_and_statutory_route_confers_discretionary_power
     (s : Rule2CourtSittings)
-    (h : s.otherPlaceAppearsExpedientOrInInterestsOfJustice) :
-    Rule2MayDirectAtOtherPlace s := h
+    (h : s.otherPlaceAppearsExpedientOrInInterestsOfJustice)
+    (hmatter : s.otherPlaceSittingIsForHearingMatter)
+    (houtside : s.otherPlaceIsElsewhereThanSeatOrLocalSeat)
+    (hstatute : s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7) :
+    Rule2MayDirectAtOtherPlace s := ⟨h, hmatter, houtside, hstatute⟩
 
 /-- Fully populated positive witness for the encoded Rule 2 duties and
     discretionary routes. -/
