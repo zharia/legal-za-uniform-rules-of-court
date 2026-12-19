@@ -9156,7 +9156,6 @@ def Rule71RepealApplies (r : Rule71RepealScope) : Prop :=
 
 theorem rule71_appended_schedule_exception_preserves_rule
     (r : Rule71RepealScope)
-    (h : Rule71RepealApplies r)
     (hpreserved : r.ruleExpresslyPreservedInAppendedSchedule) :
     ¬ (r.ruleMadeUnderRepealedLawOrSpecifiedSuperiorCourtsActProvision ∧
       r.regulatedProvincialOrLocalDivisionProceedings ∧
