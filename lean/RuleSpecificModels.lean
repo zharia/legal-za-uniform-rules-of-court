@@ -13634,11 +13634,14 @@ structure Rule37ARegistrarCompliance where
   partyFailsToAdhereToLetter : Prop
   registrarRefersToDesignatedCaseManagementJudge : Prop
 
-def ValidRule37ARegistrarCompliance (r : Rule37ARegistrarCompliance) : Prop :=
-  (r.designatedCategoryMatter ∧ r.beforeCloseOfPleadings ∧
-    r.partyFailsRuleTimeLimit → r.registrarIssuesComplianceLetter) ∧
-  (r.registrarIssuesComplianceLetter ∧ r.partyFailsToAdhereToLetter →
-    r.registrarRefersToDesignatedCaseManagementJudge)
+def Rule37ARegistrarMayIssueComplianceLetter
+    (r : Rule37ARegistrarCompliance) : Prop :=
+  r.designatedCategoryMatter ∧ r.beforeCloseOfPleadings ∧
+    r.partyFailsRuleTimeLimit
+
+def Rule37ARegistrarMayReferToCaseManagementJudge
+    (r : Rule37ARegistrarCompliance) : Prop :=
+  r.registrarIssuesComplianceLetter ∧ r.partyFailsToAdhereToLetter
 
 structure Rule37ATrialReadinessCertification where
   caseSubjectToJudicialManagement : Prop
@@ -13714,7 +13717,9 @@ def ValidRule37AStatementOfIssues (s : Rule37AStatementOfIssues) : Prop :=
   s.respectiveContentionsForEachDisputedIssueSetOut
 
 def Rule37AJudgeMayDispenseWithAppearance (s : Rule37AStatementOfIssues) : Prop :=
-  s.disputedIssuesAndNatureOfDisputeIdentified
+  s.undisputedIssuesIdentified ∧
+  s.disputedIssuesAndNatureOfDisputeIdentified ∧
+  s.respectiveContentionsForEachDisputedIssueSetOut
 
 structure Rule37APreTrialAgenda where
   Rules35_36_And37Subrule6Addressed : Prop
