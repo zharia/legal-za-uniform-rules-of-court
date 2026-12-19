@@ -8587,7 +8587,7 @@ theorem rule61_party_requested_official_language_interpretation_is_party_cost
 
 /-! ## Rules 49–52 — civil and criminal appellate procedure -/
 
-structure Rule49CivilAppealLifecycle where
+structure Rule49CivilAppealLifecyclePre2026 where
   leaveRequired : Prop
   leaveRequestedAtJudgment : Prop
   leaveApplicationWithinFifteenDays : Prop
@@ -8615,28 +8615,28 @@ structure Rule49CivilAppealLifecycle where
   appellantHeadsDeliveredAtLeastFifteenDaysBeforeHearing : Prop
   respondentHeadsDeliveredAtLeastTenDaysBeforeHearing : Prop
 
-def Rule49LeaveApplicationCompliant (a : Rule49CivilAppealLifecycle) : Prop :=
+def Rule49Pre2026LeaveApplicationCompliant (a : Rule49CivilAppealLifecyclePre2026) : Prop :=
   a.leaveRequired →
     (a.leaveRequestedAtJudgment ∨ a.leaveApplicationWithinFifteenDays ∨
       (a.reasonsDeliveredLater ∧ a.leaveApplicationWithinFifteenDaysAfterReasons) ∨
       a.goodCauseExtensionGranted)
 
-def Rule49AppealNoticeCompliant (a : Rule49CivilAppealLifecycle) : Prop :=
+def Rule49Pre2026AppealNoticeCompliant (a : Rule49CivilAppealLifecyclePre2026) : Prop :=
   a.fullCourtLeaveGranted →
     (a.noticeOfAppealWithinTwentyDays ∨ a.longerPeriodAllowedForGoodCause)
 
-def Rule49CrossAppealCompliant (a : Rule49CivilAppealLifecycle) : Prop :=
+def Rule49Pre2026CrossAppealCompliant (a : Rule49CivilAppealLifecyclePre2026) : Prop :=
   a.crossAppealNoticeWithinTenDays ∨ a.crossAppealExtensionForGoodCause
 
-def Rule49NoticeParticularsCompliant (a : Rule49CivilAppealLifecycle) : Prop :=
+def Rule49Pre2026NoticeParticularsCompliant (a : Rule49CivilAppealLifecyclePre2026) : Prop :=
   a.noticeIdentifiesAppealedPart ∧ a.noticeIdentifiesVariationSought
 
-def Rule49SetDownAndLapseCompliant (a : Rule49CivilAppealLifecycle) : Prop :=
+def Rule49Pre2026SetDownAndLapseCompliant (a : Rule49CivilAppealLifecyclePre2026) : Prop :=
   a.appealSetDownApplicationWithinSixtyDays ∨
     (a.respondentSetDownApplicationWithinTenDaysAfterSixty ∧ a.eitherPartyAppliesForSetDown) ∨
     a.appealOrCrossAppealReinstatedForGoodCause
 
-def Rule49RecordAndHearingCompliant (a : Rule49CivilAppealLifecycle) : Prop :=
+def Rule49Pre2026RecordAndHearingCompliant (a : Rule49CivilAppealLifecyclePre2026) : Prop :=
   (a.threeRecordCopiesFiled ∧ a.twoRecordCopiesServedOnRespondent ∧
     a.recordCopiesFiledWithSetDownApplication ∧
     (a.writtenAgreementOrCondonationAffidavitForLateRecord ∨
@@ -8645,23 +8645,23 @@ def Rule49RecordAndHearingCompliant (a : Rule49CivilAppealLifecycle) : Prop :=
     a.appellantHeadsDeliveredAtLeastFifteenDaysBeforeHearing ∧
     a.respondentHeadsDeliveredAtLeastTenDaysBeforeHearing
 
-theorem rule49_cross_appeal_has_ten_day_default_window
-    (a : Rule49CivilAppealLifecycle)
-    (h : Rule49CrossAppealCompliant a)
+theorem rule49_pre2026_cross_appeal_has_ten_day_default_window
+    (a : Rule49CivilAppealLifecyclePre2026)
+    (h : Rule49Pre2026CrossAppealCompliant a)
     (hext : ¬ a.crossAppealExtensionForGoodCause) :
     a.crossAppealNoticeWithinTenDays := by
   rcases h with hwithin | hextension
   · exact hwithin
   · exact False.elim (hext hextension)
 
-theorem rule49_record_deadline_requires_late_record_safeguard_or_timely_filing
-    (a : Rule49CivilAppealLifecycle)
+theorem rule49_pre2026_record_deadline_requires_late_record_safeguard_or_timely_filing
+    (a : Rule49CivilAppealLifecyclePre2026)
     (h : a.writtenAgreementOrCondonationAffidavitForLateRecord ∨
       a.recordDeliveredWithinFortyDaysAfterRegistrarAcceptance) :
     a.writtenAgreementOrCondonationAffidavitForLateRecord ∨
       a.recordDeliveredWithinFortyDaysAfterRegistrarAcceptance := h
 
-structure Rule49ACriminalFullCourtAppeal where
+structure Rule49ACriminalFullCourtAppealPre2026 where
   leaveGrantedUnderCriminalProcedureAct : Prop
   appellantAddressNoticeWithinTenDays : Prop
   noticeDeliveredToRegistrar : Prop
@@ -8676,7 +8676,7 @@ structure Rule49ACriminalFullCourtAppeal where
   appellantOrAttorneyEnsuresRecordAndExhibits : Prop
   unrepresentedAppellantDppEnsuresRecordAndExhibits : Prop
 
-def Rule49ACriminalAppealCompliant (a : Rule49ACriminalFullCourtAppeal) : Prop :=
+def Rule49APre2026CriminalAppealCompliant (a : Rule49ACriminalFullCourtAppealPre2026) : Prop :=
   a.leaveGrantedUnderCriminalProcedureAct →
     (a.appellantAddressNoticeWithinTenDays ∧ a.noticeDeliveredToRegistrar ∧
       a.noticeDeliveredToDirectorOfPublicProsecutions ∧
@@ -8687,14 +8687,14 @@ def Rule49ACriminalAppealCompliant (a : Rule49ACriminalFullCourtAppeal) : Prop :
       (a.appellantOrAttorneyEnsuresRecordAndExhibits ∨
         a.unrepresentedAppellantDppEnsuresRecordAndExhibits))
 
-theorem rule49a_criminal_appeal_requires_dpp_and_registrar_address_notice
-    (a : Rule49ACriminalFullCourtAppeal)
-    (h : Rule49ACriminalAppealCompliant a)
+theorem rule49a_pre2026_criminal_appeal_requires_dpp_and_registrar_address_notice
+    (a : Rule49ACriminalFullCourtAppealPre2026)
+    (h : Rule49APre2026CriminalAppealCompliant a)
     (hleave : a.leaveGrantedUnderCriminalProcedureAct) :
     a.noticeDeliveredToRegistrar ∧ a.noticeDeliveredToDirectorOfPublicProsecutions :=
   ⟨(h hleave).2.1, (h hleave).2.2.1⟩
 
-structure Rule50MagistratesCivilAppeal where
+structure Rule50MagistratesCivilAppealPre2026 where
   appealNoted : Prop
   appealProsecutedWithinSixtyDays : Prop
   crossAppealNoted : Prop
@@ -8713,27 +8713,27 @@ structure Rule50MagistratesCivilAppeal where
   appellantHeadsAtLeastFifteenDays : Prop
   respondentHeadsAtLeastTenDays : Prop
 
-def Rule50AppealProsecutionCompliant (a : Rule50MagistratesCivilAppeal) : Prop :=
+def Rule50Pre2026AppealProsecutionCompliant (a : Rule50MagistratesCivilAppealPre2026) : Prop :=
   a.appealNoted →
     ((a.appealProsecutedWithinSixtyDays ∧ ¬ a.appealLapsed) ∨
       (¬ a.appealProsecutedWithinSixtyDays ∧ a.appealLapsed)) ∧
       (a.crossAppealNoted → a.appealProsecuted) ∧
       (a.appealLapsed → a.crossAppealSetDownWithinTwentyDaysAfterLapse)
 
-def Rule50SetDownCompliant (a : Rule50MagistratesCivilAppeal) : Prop :=
+def Rule50Pre2026SetDownCompliant (a : Rule50MagistratesCivilAppealPre2026) : Prop :=
   (a.appellantAppliesForHearingWithinFortyDays ∨
     a.respondentAppliesBeforeSixtyDayExpiry) ∧ a.noticeToAllParties ∧
     (a.registrarAssignsDateAtLeastFortyDaysAfterApplication ∨
       a.allPartiesConsentToEarlierHearing) ∧
     a.partiesAndMagistratesClerkNotifiedAtLeastTwentyDays
 
-def Rule50RecordCompliant (a : Rule50MagistratesCivilAppeal) : Prop :=
+def Rule50Pre2026RecordCompliant (a : Rule50MagistratesCivilAppealPre2026) : Prop :=
   a.twoRecordCopiesLodged ∧ a.recordCompleteAndCertified ∧
     a.recordServedOnOtherPartiesAtLeastFifteenDays
 
-theorem rule50_appeal_lapses_if_not_prosecuted_within_sixty_days
-    (a : Rule50MagistratesCivilAppeal)
-    (h : Rule50AppealProsecutionCompliant a)
+theorem rule50_pre2026_appeal_lapses_if_not_prosecuted_within_sixty_days
+    (a : Rule50MagistratesCivilAppealPre2026)
+    (h : Rule50Pre2026AppealProsecutionCompliant a)
     (hnotprosecuted : ¬ a.appealProsecutedWithinSixtyDays)
     (hnoted : a.appealNoted) :
     a.appealLapsed := by
@@ -8741,7 +8741,7 @@ theorem rule50_appeal_lapses_if_not_prosecuted_within_sixty_days
   · exact False.elim (hnotprosecuted hprosecuted.1)
   · exact hlapsed.2
 
-structure Rule51MagistratesCriminalAppeal where
+structure Rule51MagistratesCriminalAppealPre2026 where
   convictedPersonAppealsConvictionSentenceOrOrder : Prop
   prosecutorAppealsDismissalOrOtherDecision : Prop
   dppOrRegistrarSetsDown : Prop
@@ -8757,30 +8757,30 @@ structure Rule51MagistratesCriminalAppeal where
   noticeSubstantiallyForm25 : Prop
   receiptRecordedOrRegisteredPostUsed : Prop
 
-def Rule51CriminalAppealSetDownCompliant (a : Rule51MagistratesCriminalAppeal) : Prop :=
+def Rule51Pre2026CriminalAppealSetDownCompliant (a : Rule51MagistratesCriminalAppealPre2026) : Prop :=
   (a.convictedPersonAppealsConvictionSentenceOrOrder ∨
     a.prosecutorAppealsDismissalOrOtherDecision) ∧
     a.dppOrRegistrarSetsDown ∧ a.noticeGivenToAppellantOrLegalRepresentative
 
-def Rule51RecordResponsibilityCompliant (a : Rule51MagistratesCriminalAppeal) : Prop :=
+def Rule51Pre2026RecordResponsibilityCompliant (a : Rule51MagistratesCriminalAppealPre2026) : Prop :=
   a.appellantOrRepresentativeEnsuresRecordBeforeCourt ∨
     a.unrepresentedAppellantDppEnsuresRecordBeforeCourt
 
-def Rule51Section309CNoticeCompliant (a : Rule51MagistratesCriminalAppeal) : Prop :=
+def Rule51Pre2026Section309CNoticeCompliant (a : Rule51MagistratesCriminalAppealPre2026) : Prop :=
   a.noticeSubstantiallyForm25 ∧ a.receiptRecordedOrRegisteredPostUsed ∧
     (a.section309CNoticeAtLeastTenDaysBeforeHearing ∨
       a.shorterNoticeAgreedByAllRequiredParticipants)
 
-theorem rule51_section309c_notice_requires_ten_days_or_agreement
-    (a : Rule51MagistratesCriminalAppeal)
-    (h : Rule51Section309CNoticeCompliant a)
+theorem rule51_pre2026_section309c_notice_requires_ten_days_or_agreement
+    (a : Rule51MagistratesCriminalAppealPre2026)
+    (h : Rule51Pre2026Section309CNoticeCompliant a)
     (hnoAgreement : ¬ a.shorterNoticeAgreedByAllRequiredParticipants) :
     a.section309CNoticeAtLeastTenDaysBeforeHearing := by
   rcases h.2.2 with htime | hagreed
   · exact htime
   · exact False.elim (hnoAgreement hagreed)
 
-structure Rule52SupremeCourtAppealRecord where
+structure Rule52SupremeCourtAppealRecordPre2026 where
   appealOrReservedQuestionUnderSections316To319 : Prop
   registrarLodgesSixCopiesWithSupremeCourtOfAppeal : Prop
   oneCopyCertifiedByTrialCourtRegistrar : Prop
@@ -8792,7 +8792,7 @@ structure Rule52SupremeCourtAppealRecord where
   povertyDeterminedByTrialCourtRegistrar : Prop
   registrarDecisionOnPovertyFinal : Prop
 
-def Rule52RecordTransmissionCompliant (r : Rule52SupremeCourtAppealRecord) : Prop :=
+def Rule52Pre2026RecordTransmissionCompliant (r : Rule52SupremeCourtAppealRecordPre2026) : Prop :=
   r.appealOrReservedQuestionUnderSections316To319 ∧
     r.registrarLodgesSixCopiesWithSupremeCourtOfAppeal ∧
     r.oneCopyCertifiedByTrialCourtRegistrar ∧ r.stateReceivesNecessaryCopies ∧
@@ -8802,9 +8802,9 @@ def Rule52RecordTransmissionCompliant (r : Rule52SupremeCourtAppealRecord) : Pro
     (r.appellantPaysCopyFeesOrIsUnableThroughPoverty →
       (r.povertyDeterminedByTrialCourtRegistrar ∧ r.registrarDecisionOnPovertyFinal))
 
-theorem rule52_abbreviated_record_requires_appellant_and_state_agreement
-    (r : Rule52SupremeCourtAppealRecord)
-    (h : Rule52RecordTransmissionCompliant r)
+theorem rule52_pre2026_abbreviated_record_requires_appellant_and_state_agreement
+    (r : Rule52SupremeCourtAppealRecordPre2026)
+    (h : Rule52Pre2026RecordTransmissionCompliant r)
     (habbreviated : r.appellantAndStateAgreeToAbbreviatedRecord) :
     r.abbreviatedRecordCopiesCertified :=
   (h.2.2.2.2.1 habbreviated)
