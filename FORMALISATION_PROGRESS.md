@@ -2,7 +2,7 @@
 
 **Audit date:** 19 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted models through Rule 31; the exact Lean provenance inventory now contains 2,796 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,883 declarations across seven modules after the Rule 35 discovery-scope extension. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
+**Lean inventory:** 2,891 declarations across seven modules after the Rule 36 expense/expert exception extension. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1557,3 +1557,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Lean compilation and unfinished-proof checks passed in [run #50511615449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511615449).
 - [ ] Pages/provenance/browser validation is running in [run #50511867158](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511867158).
 - [ ] Rule 35 remains Partial: full privilege boundaries, every discretionary exception, costs, all third-party/cross-rule interactions, Gazette history and adversarial tests remain open.
+
+
+## Rule 36 — inspections, examinations and expert testimony — 19 December 2026
+
+- [x] Audited the existing Rule 36 models across the civil-sequence and rule-specific modules against subrules (1)–(10), including the 2023 amendments to medical-record disclosure and expert summaries.
+- [x] Added explicit medical-expense treatment (immobility travel/attendant costs, actual lost remuneration subject to the ministerial witness scale, costs-in-cause rule), expert-calling exceptions (court leave or unanimous party consent), plan/photo non-admission consequences, and medical-record copy duties.
+- [x] Preserved the existing 15-day medical examination notice, five-day objection/deemed agreement, 10-day medical-record and property-availability periods, two-month report period, five-day report notice, party-specific 30/60-day expert notices, 90/120-day expert summaries, 20-day joint minute and 60/10-day plan/photo route.
+- [x] Updated ontology, Rule 36 semantic register, matrix, provenance and exact-count guard. Inventory: 2,891 declarations.
+- [ ] Lean compilation and Pages/provenance/browser validation for Rule 36 are pending.
+- [ ] Rule 36 remains Partial: full discretion, property prejudice/cost edge cases, expert exceptions, case-management interactions, Gazette chain and adversarial tests remain open.
