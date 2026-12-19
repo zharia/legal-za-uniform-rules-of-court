@@ -174,6 +174,172 @@ def WithoutPrejudiceOfferProtectedBeforeJudgment
     (offerWithoutPrejudice disclosedBeforeJudgment : Bool) : Prop :=
   offerWithoutPrejudice = true → disclosedBeforeJudgment = false
 
+
+inductive Rule34OfferCharacter
+  | unconditional
+  | withoutPrejudice
+  deriving DecidableEq, Repr
+
+structure Rule34MoneyOffer where
+  actionClaimsMoney : Prop
+  writtenOffer : Prop
+  offerCharacter : Rule34OfferCharacter
+  signedByDefendant : Prop
+  signedByAttorneyAuthorisedInWriting : Prop
+
+def ValidRule34MoneyOffer (o : Rule34MoneyOffer) : Prop :=
+  o.actionClaimsMoney ∧ o.writtenOffer ∧
+  (o.signedByDefendant ∨ o.signedByAttorneyAuthorisedInWriting)
+
+structure Rule34ActTender where
+  plaintiffClaimsPerformanceOfAct : Prop
+  tenderMade : Prop
+  tenderCharacter : Rule34OfferCharacter
+  actMustBePerformedPersonally : Prop
+  irrevocablePowerOfAttorneyExecuted : Prop
+  powerOfAttorneyDeliveredToRegistrar : Prop
+
+def ValidRule34ActTender (t : Rule34ActTender) : Prop :=
+  t.plaintiffClaimsPerformanceOfAct ∧ t.tenderMade ∧
+  (t.actMustBePerformedPersonally ∨
+    (t.irrevocablePowerOfAttorneyExecuted ∧
+      t.powerOfAttorneyDeliveredToRegistrar))
+
+structure Rule34ContributionOffer where
+  offerorMayBeOrderedToContribute : Prop
+  thirdPartyReliefClaimedUnderRule13 : Prop
+  specificSumOrProportionOffered : Prop
+  writtenIndemnityGiven : Prop
+  indemnityConditionsFullySetOut : Prop
+
+def ValidRule34ContributionOffer (o : Rule34ContributionOffer) : Prop :=
+  (o.offerorMayBeOrderedToContribute ∨ o.thirdPartyReliefClaimedUnderRule13) ∧
+  (o.specificSumOrProportionOffered ∨
+    (o.writtenIndemnityGiven ∧ o.indemnityConditionsFullySetOut))
+
+structure Rule34OfferNotice where
+  noticeGivenToAllParties : Prop
+  unconditionalOrWithoutPrejudiceSpecified : Prop
+  costContributionAndConditionsSpecified : Prop
+  claimOnlyOrClaimAndCostsSpecified : Prop
+  defendantDisclaimsCostsLiability : Prop
+  disclaimerReasonsGiven : Prop
+
+def ValidRule34OfferNotice (n : Rule34OfferNotice) : Prop :=
+  n.noticeGivenToAllParties ∧
+  n.unconditionalOrWithoutPrejudiceSpecified ∧
+  n.costContributionAndConditionsSpecified ∧
+  n.claimOnlyOrClaimAndCostsSpecified ∧
+  (n.defendantDisclaimsCostsLiability → n.disclaimerReasonsGiven)
+
+def Rule34CostsOnlySetDownAvailable (n : Rule34OfferNotice) : Prop :=
+  n.defendantDisclaimsCostsLiability ∧ n.disclaimerReasonsGiven
+
+structure Rule34Acceptance where
+  acceptedWithinFifteenDays : Prop
+  acceptedAfterFifteenDays : Prop
+  writtenConsentForLateAcceptance : Prop
+  courtOrderForLateAcceptance : Prop
+  fairConditionsImposed : Prop
+
+def ValidRule34Acceptance (a : Rule34Acceptance) : Prop :=
+  a.acceptedWithinFifteenDays ∨
+    (a.acceptedAfterFifteenDays ∧
+      (a.writtenConsentForLateAcceptance ∨ a.courtOrderForLateAcceptance))
+
+structure Rule34RegistrarHandover where
+  acceptedTenderIncludesPowerOfAttorney : Prop
+  registrarSatisfiedSubrule6Requirements : Prop
+  registrarHandsPowerOfAttorneyToPlaintiffOrAttorney : Prop
+
+def ValidRule34RegistrarHandover (h : Rule34RegistrarHandover) : Prop :=
+  h.acceptedTenderIncludesPowerOfAttorney ∧
+  h.registrarSatisfiedSubrule6Requirements ∧
+  h.registrarHandsPowerOfAttorneyToPlaintiffOrAttorney
+
+structure Rule34AcceptedOfferDefault where
+  tenDaysAfterAcceptanceNoticeElapsed : Prop
+  paymentOrPerformanceFailed : Prop
+  fiveDaysWrittenNoticeGiven : Prop
+  applicationMadeThroughRegistrarToJudge : Prop
+  judgmentUnderOfferOrTenderSought : Prop
+  applicationCostsSought : Prop
+
+def MaySeekRule34JudgmentOnDefault (d : Rule34AcceptedOfferDefault) : Prop :=
+  d.tenDaysAfterAcceptanceNoticeElapsed ∧ d.paymentOrPerformanceFailed ∧
+  d.fiveDaysWrittenNoticeGiven ∧
+  d.applicationMadeThroughRegistrarToJudge ∧
+  d.judgmentUnderOfferOrTenderSought ∧ d.applicationCostsSought
+
+structure Rule34AlternativeNoticeAddress where
+  noticeAddressDiffersFromRule19Address : Prop
+  physicalAddressIsNotPostOfficeBoxOrPosteRestante : Prop
+  physicalAddressWithinTwentyFiveKilometresOfRegistrar : Prop
+  emailAddressAvailable : Prop
+  deliveryMadeToPermittedAddress : Prop
+
+def ValidRule34AlternativeNoticeAddress
+    (a : Rule34AlternativeNoticeAddress) : Prop :=
+  a.noticeAddressDiffersFromRule19Address →
+    (a.physicalAddressIsNotPostOfficeBoxOrPosteRestante ∧
+      a.physicalAddressWithinTwentyFiveKilometresOfRegistrar ∧
+      (a.emailAddressAvailable → a.deliveryMadeToPermittedAddress))
+
+structure Rule34CostsApplication where
+  acceptedOfferNotInSatisfactionOfClaimAndCosts : Prop
+  noticeOfCostsApplicationGiven : Prop
+  daysNotice : Nat
+  costsOrderSought : Prop
+
+def MayApplyForRule34Costs (c : Rule34CostsApplication) : Prop :=
+  c.acceptedOfferNotInSatisfactionOfClaimAndCosts ∧
+  c.noticeOfCostsApplicationGiven ∧ c.daysNotice ≥ 5 ∧ c.costsOrderSought
+
+structure Rule34WithoutPrejudiceProtection where
+  offerIsWithoutPrejudice : Prop
+  disclosedToCourtBeforeJudgment : Prop
+  appearsOnRegistrarCaseFileBeforeJudgment : Prop
+  disclosedAfterJudgmentForCosts : Prop
+
+def ValidRule34WithoutPrejudiceProtection
+    (p : Rule34WithoutPrejudiceProtection) : Prop :=
+  p.offerIsWithoutPrejudice →
+    (p.disclosedToCourtBeforeJudgment = False ∧
+      p.appearsOnRegistrarCaseFileBeforeJudgment = False)
+
+def Rule34PostJudgmentDisclosureForCosts
+    (p : Rule34WithoutPrejudiceProtection) : Prop :=
+  p.disclosedAfterJudgmentForCosts
+
+structure Rule34CostsReconsideration where
+  costsJudgmentGivenInIgnoranceOfOffer : Prop
+  writtenNoticeToRegistrar : Prop
+  daysAfterJudgment : Nat
+  costsReconsideredAfresh : Prop
+  courtCostsDiscretionPreserved : Prop
+
+def ValidRule34CostsReconsideration
+    (r : Rule34CostsReconsideration) : Prop :=
+  r.costsJudgmentGivenInIgnoranceOfOffer ∧ r.writtenNoticeToRegistrar ∧
+  r.daysAfterJudgment ≤ 5 ∧ r.costsReconsideredAfresh ∧
+  r.courtCostsDiscretionPreserved
+
+structure Rule34ImproperDisclosure where
+  disclosedToJudgeOrCourtBeforeJudgment : Prop
+  disclosureContraryToRule : Prop
+  partyLiableForCostsDespiteSuccess : Prop
+
+def Rule34ImproperDisclosureCostConsequence
+    (d : Rule34ImproperDisclosure) : Prop :=
+  d.disclosedToJudgeOrCourtBeforeJudgment ∧ d.disclosureContraryToRule →
+    d.partyLiableForCostsDespiteSuccess
+
+inductive Rule34ExtendedApplication
+  | motionProceedings
+  | claimInReconvention
+  | rule13ThirdPartyRelief
+  deriving DecidableEq, Repr
+
 /-! ## Rule 34A — interim payments -/
 
 structure InterimPaymentApplication where
