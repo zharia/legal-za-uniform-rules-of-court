@@ -206,3 +206,14 @@ The Rule 6 set-down model now has five distinct date triggers and corresponding 
 Each resolver uses the Rule 1 default court-day unit, excludes the trigger day, counts public holidays/weekends as non-court days, and applies the next-court-day adjustment. The Lean model includes exact date regressions and paired fifth-/sixth-court-day witnesses for each route. An Easter-period regression is included. The respondent's fallback right remains represented as an immediate application after the applicant's applicable window expires; the five-day date arithmetic does not convert "immediately" into a further five-day grace period.
 
 Source cross-check: the current consolidated Rule 6(5)(f)(i)–(iii) text and the 2023 substitution note for paragraph (iii) were checked against the consolidated text and GN R.3397/2023. This is a targeted date-computation formalisation, not exhaustive Rule 6 legal/source proofing.
+
+
+## Rule 53(3)(a) — record-access channel completeness
+
+The validity predicate now requires the registrar actually to make a copy of the record available through at least one of the three channels in GN R.6975/2025, Rule 53(3)(a). Conditional requirements are separately tested:
+
+- e-Justice: where operational and the applicant or legal representative has access, the copy must be made available through e-Justice;
+- email: where there is no e-Justice access but an email address has been chosen for service, the copy must be emailed;
+- hard copy: where requested, the prescribed copy charge must be paid and the hard copy made available.
+
+Positive executable examples cover all three channels. Negative examples reject no channel selected, an unpaid hard-copy charge, and a failure to provide the selected e-Justice route. Rule 53(3)(b)'s return of necessary portions remains a separate obligation and permits e-Justice where operational, email or hard-copy lodgement. Source: GN R.6975/2025, GG 53897, p. 39.
