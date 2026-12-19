@@ -9343,7 +9343,7 @@ theorem rule45_nonpersonal_satisfaction_demand_requires_notice_or_unknown_wherea
     (h : Rule45MovableAttachmentCompliant w)
     (hnotPersonal : ¬ w.satisfactionDemandedFromDebtorPersonally) :
     w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered :=
-  h.2.2.2.2.2 hnotPersonal
+  h.2.2.2.2.2.2 hnotPersonal
 
 def Rule45ThirdPartyClaimRetentionRequired (w : Rule45ExecutionWrit) : Prop :=
   (w.thirdPartyClaimMade ∧ w.plaintiffGivesIndemnity ∧ w.sheriffSatisfiedWithIndemnity) →
