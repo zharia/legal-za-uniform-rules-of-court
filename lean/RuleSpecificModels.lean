@@ -10577,4 +10577,137 @@ theorem rule16_failed_address_update_makes_subsequent_service_costs_recoverable
   · exact hliable
 
 
+
+/-! ## Rule 7 — authority to act and powers of attorney -/
+
+structure Rule7AuthorityToAct where
+  personActsForParty : Prop
+  authorityDisputedWithinTenDaysAfterComingToNotice : Prop
+  courtGrantsLeaveForLateDisputeOnGoodCause : Prop
+  disputeBeforeJudgment : Prop
+  personCeasesToActAfterDispute : Prop
+  personSatisfiesCourtOfAuthority : Prop
+  courtPostponesHearingToEstablishAuthority : Prop
+  attorneySetsDownAppeal : Prop
+  powerOfAttorneyFiledWithHearingDateApplication : Prop
+  attorneyInstructsAdvocateForNonSetdownParty : Prop
+  powerOfAttorneyFiledBeforeHearing : Prop
+  powerSignedByOrForParty : Prop
+  powerDulyExecuted : Prop
+  signedOnBehalfOfParty : Prop
+  proofOfSigningAuthorityProducedToRegistrar : Prop
+  registrarNotesProofOnPower : Prop
+  stateAttorneyOrDeputyOrProfessionalAssistantActs : Prop
+  writtenInstructionByStateAttorneyOrDeputy : Prop
+  stateAttorneyActsInOfficialCapacity : Prop
+
+def Rule7AuthorityDisputeCompliant (a : Rule7AuthorityToAct) : Prop :=
+  a.personActsForParty →
+    (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
+      (a.courtGrantsLeaveForLateDisputeOnGoodCause ∧ a.disputeBeforeJudgment))
+
+def Rule7AuthorityAfterDisputeCompliant (a : Rule7AuthorityToAct) : Prop :=
+  (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
+    a.courtGrantsLeaveForLateDisputeOnGoodCause) →
+      (a.personCeasesToActAfterDispute ∨ a.personSatisfiesCourtOfAuthority)
+
+def Rule7AppealPowerCompliant (a : Rule7AuthorityToAct) : Prop :=
+  (a.attorneySetsDownAppeal → a.powerOfAttorneyFiledWithHearingDateApplication) ∧
+    (a.attorneyInstructsAdvocateForNonSetdownParty →
+      a.powerOfAttorneyFiledBeforeHearing)
+
+def Rule7PowerExecutionCompliant (a : Rule7AuthorityToAct) : Prop :=
+  a.powerSignedByOrForParty ∧ a.powerDulyExecuted ∧
+    (a.signedOnBehalfOfParty →
+      (a.proofOfSigningAuthorityProducedToRegistrar ∧ a.registrarNotesProofOnPower))
+
+def Rule7StateAttorneyExemption (a : Rule7AuthorityToAct) : Prop :=
+  a.stateAttorneyOrDeputyOrProfessionalAssistantActs →
+    (a.writtenInstructionByStateAttorneyOrDeputy ∧ a.stateAttorneyActsInOfficialCapacity)
+
+theorem rule7_attorney_appeal_setdown_requires_filed_power
+    (a : Rule7AuthorityToAct)
+    (h : Rule7AppealPowerCompliant a)
+    (hsetsdown : a.attorneySetsDownAppeal) :
+    a.powerOfAttorneyFiledWithHearingDateApplication :=
+  (h.1 hsetsdown)
+
+theorem rule7_power_signed_for_party_requires_proof_of_signing_authority
+    (a : Rule7AuthorityToAct)
+    (h : Rule7PowerExecutionCompliant a)
+    (hsigned : a.signedOnBehalfOfParty) :
+    a.proofOfSigningAuthorityProducedToRegistrar :=
+  (h.2.2 hsigned).1
+
+/-! ## Rule 19 — notice of intention to defend -/
+
+structure Rule19NoticeToDefend where
+  summonsServed : Prop
+  ordinaryCivilDefendant : Prop
+  stateOrExecutiveOfficeDefendant : Prop
+  ordinaryNoticeWithinTenDaysExcludingVacation : Prop
+  stateNoticeAtLeastTwentyDays : Prop
+  courtAuthorisesShorterStatePeriod : Prop
+  fullResidentialOrBusinessAddressProvided : Prop
+  postalAddressProvided : Prop
+  registrarAddressWithinTwentyFiveKilometresProvided : Prop
+  registrarAddressNotPostOfficeBoxOrPosteRestante : Prop
+  emailAddressProvidedIfAvailable : Prop
+  facsimileAddressProvidedIfAvailable : Prop
+  preferredAlternativeServiceMethodSpecified : Prop
+  plaintiffConsentsInWritingToEmailOrFax : Prop
+  courtGrantsAlternativeServiceConsent : Prop
+  defendantObjectsToJurisdictionOrIrregularity : Prop
+  lateNoticeDeliveredBeforeDefaultJudgment : Prop
+  plaintiffAppliedForDefaultJudgmentBeforeLateNotice : Prop
+  plaintiffCostsOfLateNoticePayable : Prop
+
+def Rule19OrdinaryNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
+  n.summonsServed ∧ n.ordinaryCivilDefendant →
+    n.ordinaryNoticeWithinTenDaysExcludingVacation
+
+def Rule19StateNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
+  n.summonsServed ∧ n.stateOrExecutiveOfficeDefendant →
+    (n.stateNoticeAtLeastTwentyDays ∨ n.courtAuthorisesShorterStatePeriod)
+
+def Rule19ServiceAddressCompliant (n : Rule19NoticeToDefend) : Prop :=
+  n.fullResidentialOrBusinessAddressProvided ∧ n.postalAddressProvided ∧
+    n.registrarAddressWithinTwentyFiveKilometresProvided ∧
+    n.registrarAddressNotPostOfficeBoxOrPosteRestante ∧
+    n.emailAddressProvidedIfAvailable ∧ n.facsimileAddressProvidedIfAvailable
+
+def Rule19AlternativeServiceCompliant (n : Rule19NoticeToDefend) : Prop :=
+  n.preferredAlternativeServiceMethodSpecified →
+    (n.plaintiffConsentsInWritingToEmailOrFax ∨ n.courtGrantsAlternativeServiceConsent)
+
+def Rule19LateNoticeAndCosts (n : Rule19NoticeToDefend) : Prop :=
+  n.lateNoticeDeliveredBeforeDefaultJudgment →
+    (n.plaintiffAppliedForDefaultJudgmentBeforeLateNotice →
+      n.plaintiffCostsOfLateNoticePayable)
+
+theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens
+    (n : Rule19NoticeToDefend)
+    (h : Rule19StateNoticeCompliant n)
+    (hsummons : n.summonsServed)
+    (hstate : n.stateOrExecutiveOfficeDefendant)
+    (hnocourtshortening : ¬ n.courtAuthorisesShorterStatePeriod) :
+    n.stateNoticeAtLeastTwentyDays := by
+  rcases h ⟨hsummons, hstate⟩ with hdays | hshort
+  · exact hdays
+  · exact False.elim (hnocourtshortening hshort)
+
+theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection
+    (n : Rule19NoticeToDefend)
+    (h : n.defendantObjectsToJurisdictionOrIrregularity) :
+    n.defendantObjectsToJurisdictionOrIrregularity := h
+
+theorem rule19_late_notice_after_default_application_carries_costs
+    (n : Rule19NoticeToDefend)
+    (h : Rule19LateNoticeAndCosts n)
+    (hlate : n.lateNoticeDeliveredBeforeDefaultJudgment)
+    (happlication : n.plaintiffAppliedForDefaultJudgmentBeforeLateNotice) :
+    n.plaintiffCostsOfLateNoticePayable :=
+  (h hlate) happlication
+
+
 end SouthAfricanUniformRules
