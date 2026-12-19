@@ -1585,7 +1585,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Refined the archive-state predicate to reflect the rule's mandatory consequence: after the 24-month trigger and 30-day written notice, archiving is blocked while an extension application is pending or an extension has been granted; absent either protection, the file must be archived.
 - [x] Preserved the separate judge-in-chambers extension route, required timetable and written trial-setdown application date, and referral to a Rule 37A case-management judge after extension.
 - [x] Updated the ontology, Rule 37B semantic register and M0 matrix. No new declarations were added; inventory remains 2,925.
-- [ ] Lean compilation for the Rule 37 direction-amendment refinement is pending. The model deliberately does not impose an amendment deadline absent express wording.
+- [ ] Lean compilation for the Rule 37 direction-amendment refinement is pending in [run #50512655786](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512655786). The model deliberately does not impose an amendment deadline absent express wording.
 - [ ] Rule 37B remains Partial pending integration with actual file state, all extension conditions/costs and adversarial state-transition tests.
 
 
@@ -1593,5 +1593,6 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 - [x] Added an explicit model of the Rule 37(11) power to amend a pre-trial direction made before commencement of trial, including the timing boundary.
 - [x] Updated the Rule 37 semantic register, M0 matrix, ontology, provenance and exact-count guard. Inventory: 2,928 declarations.
-- [ ] Lean compilation and Pages/provenance/browser validation for this refinement are pending.
+- [x] Initial Rule 37B Lean compilation passed in [run #50512447753](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512447753).
+- [ ] Pages/provenance/browser validation is being rerun after [run #50512613613](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512613613) found that the three Rule 37(11) declarations had been assigned to the wrong Lean module in the provenance file. They are now correctly recorded under `TrialAndRemedialModels.lean`.
 - [ ] Rule 37 remains Partial pending full minute-content and Rule 37A/local-directive integration and adversarial tests.
