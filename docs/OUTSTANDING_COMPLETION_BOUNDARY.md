@@ -307,3 +307,10 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [ ] KwaZulu-Natal: retrieve and page-proof the Judge President's section 7 notice(s), if any; do not use regional-division civil-court notices or ordinary sittings as substitutes.
 - [ ] Northern Cape: enumerate any section 7 districts and their Gazette chain; absence from the current directory is not proof of absence.
 - [ ] Complete the page-image and subsequent-instrument audit for Eastern Cape, Free State, Mpumalanga and Western Cape; reconcile current sitting calendars separately from district boundaries.
+
+
+### Palm Ridge — official operational confirmation versus legal classification — 19 December 2026
+
+- [x] Added the Department of Justice's July 2019 “Justice Today” description of Palm Ridge as a Circuit seat of the High Court.
+- [x] Reconciled GN 7648/2026: Palm Ridge is the seat of the Ekurhuleni Magisterial District within the Johannesburg local-seat jurisdiction schedule; it is not thereby a separately designated High Court local seat and the Gazette is not a section 7 circuit-district notice.
+- [ ] Retrieve the separate Palm Ridge High Court circuit establishment/continuation instrument and establish its territorial boundary and current status.
