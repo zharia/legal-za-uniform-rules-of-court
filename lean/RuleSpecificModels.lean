@@ -4437,6 +4437,7 @@ structure Rule53ReviewRecordAccess2026 where
   recordAndReasonsSentToRegistrar : Prop
   applicantNotifiedOfDispatch : Prop
   eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess : Prop
+  eJusticeSystemOperational : Prop
   applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess : Prop
   hardCopyRequested : Prop
   prescribedCopyChargePaid : Prop
@@ -4469,9 +4470,7 @@ def ValidRule53ReviewRecordAccess2026
             r.hardCopyMadeAvailable)) ∧
         (r.necessaryPortionsFurnishedToRegistrar ∧
           ((r.necessaryPortionsFurnishedThroughEJustice →
-              r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess) ∧
-            (r.necessaryPortionsFurnishedByEmail →
-              r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess) ∧
+              r.eJusticeSystemOperational) ∧
             (r.necessaryPortionsFurnishedThroughEJustice ∨
               r.necessaryPortionsFurnishedByEmail ∨
               r.necessaryPortionsLodgedAsHardCopy))) ∧
@@ -4504,9 +4503,7 @@ theorem rule53_record_access_follows_current_2026_channel_conditions
         r.hardCopyMadeAvailable)) ∧
     (r.necessaryPortionsFurnishedToRegistrar ∧
       ((r.necessaryPortionsFurnishedThroughEJustice →
-          r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess) ∧
-        (r.necessaryPortionsFurnishedByEmail →
-          r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess) ∧
+          r.eJusticeSystemOperational) ∧
         (r.necessaryPortionsFurnishedThroughEJustice ∨
           r.necessaryPortionsFurnishedByEmail ∨
           r.necessaryPortionsLodgedAsHardCopy))) := by
