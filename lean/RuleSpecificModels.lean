@@ -4311,6 +4311,29 @@ theorem rule54_affixing_requires_closed_premises
   simp [Rule54ServiceMethodConditions2026, hm] at hs
   exact hs
 
+/-- GN R.7531 Rule 54(6)(b) does not add an inability-to-find-the-witness
+    precondition to delivery to a qualified person at the specified premises. -/
+theorem rule54_qualified_recipient_route_has_only_recipient_conditions
+    (s : Rule54CriminalSubpoena2026)
+    (hm : s.serviceMethod = .deliveryToPersonAtLeast16AtResidenceOrWork) :
+    Rule54ServiceMethodConditions2026 s =
+      (s.substituteRecipientApparentlyAtLeast16 ∧
+        s.substituteRecipientApparentlyResidesOrWorksThere) := by
+  simp [Rule54ServiceMethodConditions2026, hm]
+
+/-- When the subpoena records authorised audiovisual testimony and the link
+    is sent, the Rule 54(8)(d)(iv) coordinator contact and 8(e) proof are both
+    required by the validity predicate. -/
+theorem rule54_audiovisual_link_requires_contact_and_proof
+    (s : Rule54CriminalSubpoena2026)
+    (h : ValidRule54CriminalSubpoena2026 s)
+    (ha : s.audiovisualLinkSentWhenAuthorised) :
+    s.audiovisualCoordinatorContactIncluded ∧
+      s.proofOfLinkAndAnyResponseSubmitted := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hav⟩
+  exact hav ha
+
+
 structure Rule54ChangeOfTrialPlace2026 where
   applicationToChangePlaceOfTrial : Prop
   madeOnNotice : Prop
