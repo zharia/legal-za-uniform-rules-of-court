@@ -1355,6 +1355,61 @@ def ValidProvisionalSentenceRestitutionSecurity
     (s.judgmentAmountPaid ∧ s.plaintiffFurnishesSecurity ∧
       s.securitySatisfiesRegistrar)
 
+/-! ## Rule 8(9)–(10): restitution security and principal-case gateway
+
+The two subrules create distinct conditions: security is furnished on demand
+against payment of the judgment amount; entry into the principal case is
+available only on payment of the judgment and taxed costs, or the plaintiff's
+failure to furnish the demanded security. These predicates keep the alternative
+routes explicit rather than compressing them into a single Boolean flag.
+-/
+
+structure Rule8RestitutionSecurityDemand where
+  defendantDemandsSecurity : Prop
+  judgmentAmountPaid : Prop
+  plaintiffFurnishesSecurity : Prop
+  securitySatisfiesRegistrar : Prop
+
+def ValidRule8RestitutionSecurityDemand
+    (s : Rule8RestitutionSecurityDemand) : Prop :=
+  s.defendantDemandsSecurity →
+    (s.judgmentAmountPaid ∧ s.plaintiffFurnishesSecurity ∧
+      s.securitySatisfiesRegistrar)
+
+theorem rule8_security_demand_requires_payment_and_registrar_satisfaction
+    (s : Rule8RestitutionSecurityDemand)
+    (h : ValidRule8RestitutionSecurityDemand s)
+    (hdemand : s.defendantDemandsSecurity) :
+    s.judgmentAmountPaid ∧ s.plaintiffFurnishesSecurity ∧
+      s.securitySatisfiesRegistrar := h hdemand
+
+structure Rule8PrincipalCaseGateway where
+  provisionalSentenceGranted : Prop
+  defendantWishesToEnterPrincipalCase : Prop
+  judgmentAmountAndTaxedCostsPaid : Prop
+  securityDemanded : Prop
+  plaintiffFailedToFurnishSecurity : Prop
+
+def MayEnterRule8PrincipalCase (p : Rule8PrincipalCaseGateway) : Prop :=
+  p.provisionalSentenceGranted ∧ p.defendantWishesToEnterPrincipalCase ∧
+    (p.judgmentAmountAndTaxedCostsPaid ∨
+      (p.securityDemanded ∧ p.plaintiffFailedToFurnishSecurity))
+
+theorem rule8_principal_case_requires_payment_or_security_default
+    (p : Rule8PrincipalCaseGateway)
+    (h : MayEnterRule8PrincipalCase p) :
+    p.judgmentAmountAndTaxedCostsPaid ∨
+      (p.securityDemanded ∧ p.plaintiffFailedToFurnishSecurity) :=
+  h.2.2
+
+theorem rule8_security_default_is_not_inferred_without_demand
+    (p : Rule8PrincipalCaseGateway)
+    (hnoDemand : ¬ p.securityDemanded) :
+    ¬ (MayEnterRule8PrincipalCase p ∧
+      ¬ p.judgmentAmountAndTaxedCostsPaid) := by
+  intro h
+  exact h.1.2.2.2.1 hnoDemand
+
 /-! ## Rule 11 — consolidation of actions -/
 
 structure ActionConsolidation where
