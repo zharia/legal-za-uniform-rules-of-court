@@ -1622,8 +1622,8 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Audited the existing 36-declaration trial model against Rule 39(1)–(24).
 - [x] Added explicit limits on the plaintiff's closing reply, the sequencing of non-plaintiff counterclaim defendants and third parties, and the full certification/filing/deemed-correctness path for shorthand/mechanical records and transcripts.
 - [x] Updated the ontology, Rule 39 semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,954 declarations across seven modules.
-- [ ] Lean compilation is running in [run #50513533908](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513533908).
-- [x] Pages/provenance/browser validation passed in [run #50513492811](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513492811) for the Rule 39 declaration/provenance batch before the final transcript-order refinement.
+- [x] Lean compilation and unfinished-proof checks passed in [run #50513533908](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513533908), including the final transcript-order refinement.
+- [ ] Pages/provenance/browser validation must be rerun for the final transcript-order refinement; the earlier batch passed in [run #50513492811](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513492811).
 - [ ] Rule 39 remains Partial pending complete third-party order edge cases, all transcript remedies, statutory/local transfer conditions and adversarial tests.
 
 
