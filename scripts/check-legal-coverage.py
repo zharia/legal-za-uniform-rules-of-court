@@ -51,6 +51,19 @@ for division in divisions:
     assert f"| {division} |" in directives, f"missing directive index for {division}"
 
 lean = (root / "lean/ScheduleFormCatalogue.lean").read_text()
+for theorem in (
+    "form1_edictal_citation_has_seventeen_field_slots",
+    "form1_edictal_citation_field_slots_are_unique",
+    "form2a_execution_application_has_twenty_four_field_slots",
+    "form2a_execution_application_field_slots_are_unique",
+    "form2a_service_address_must_be_within_25_kilometres",
+    "form2a_email_is_required_when_available",
+    "form2a_postal_or_facsimile_address_is_required_when_available",
+    "form2a_optional_contact_channels_need_not_be_invented",
+    "form3_provisional_sentence_has_twenty_seven_field_slots",
+    "form3_provisional_sentence_field_slots_are_unique",
+):
+    assert f"theorem {theorem}" in lean, f"missing form schema theorem: {theorem}"
 forms = (root / "forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md").read_text()
 assert 'title := "Notice in terms of section 309C(9) of the Criminal Procedure Act"' in lean
 assert 'explicitRuleReference := some { number := 51, subrule := some 5 }' in lean
