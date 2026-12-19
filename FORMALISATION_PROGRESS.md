@@ -852,3 +852,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Added a regression assertion in `scripts/check-legal-coverage.py` for the four source-bearing records.
 - [x] Verified passing Pages run [#50465622167](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465622167): source/coverage consistency and all Chromium browser smoke steps passed.
 - [ ] No broader criterion is implied: the remaining 91-Rule semantics, 38-form visual proofing, 123-instrument subrule/form mapping, complete Division directive ingestion, independent practitioner review, and human visual/accessibility acceptance remain open as set out in `docs/OUTSTANDING_COMPLETION_BOUNDARY.md`.
+
+## Rule 1B(3)(a)/(c) scope correction — 19 December 2026
+
+- [x] Read GN R.6975/2025, GG 53897, p. 25, against the Rule 1B registered-user receipt model.
+- [x] Separate the matter-scoped receipt rule in subrule (3)(a) from registrar/court transmission authority in subrule (3)(c); retain the deemed-service rule as its own predicate.
+- [x] Lean build and unfinished-proof guard passed in [#50467509225](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50467509225).
+- [x] Updated the exact declaration inventory and count guard to 1,762; Pages provenance line-location retest is pending on the corrected inventory commit.
