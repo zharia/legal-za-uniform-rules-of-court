@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2280 declarations across 177 module/section groups; 144 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2319 declarations across 179 module/section groups; 146 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1258 |
+| lean/RuleSpecificModels.lean | 1297 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2280** |
+| **Total** | **2319** |
 
 ## Declaration-by-declaration inventory
 
@@ -2607,28 +2607,28 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 22  
 **Rule/source references:** [Rule 6(5)(f)(i)–(iii), current consolidated text](https://www.uwc.ac.za/files/files/Uniform-Rules-of-Court-F.pdf#page=31); [Rule 1 default court-day computation](../Uniform-Rules-of-Court.md#L310); [GN R.3397/2023, GG 48571, Rule 6(5)(f)(iii) amendment](https://www.gov.za/sites/default/files/gcis_document/202305/48571gon3397.pdf)
 
-- def rule6FiveCourtDayDeadlineSpecification (L9183)
-- def rule6NoAnswerSetDownApplicationExpiry (L9187)
-- def rule6AfterReplySetDownApplicationExpiry (L9192)
-- def rule6NoReplySetDownApplicationExpiry (L9197)
-- def rule6QuestionOfLawSetDownApplicationExpiry (L9202)
-- def rule6AllocatedDateNoticeExpiry (L9207)
-- def rule6FiveDayDeadlineSatisfied (L9212)
-- theorem rule6_no_answer_setdown_window_is_five_court_days (L9219)
-- theorem rule6_after_reply_setdown_window_counts_easter_correctly (L9224)
-- theorem rule6_no_reply_setdown_window_is_five_court_days (L9229)
-- theorem rule6_question_of_law_setdown_window_is_five_court_days (L9234)
-- theorem rule6_allocated_date_notice_window_is_five_court_days (L9239)
-- theorem rule6_no_answer_setdown_accepts_fifth_court_day (L9244)
-- theorem rule6_no_answer_setdown_rejects_sixth_court_day (L9249)
-- theorem rule6_after_reply_accepts_fifth_court_day (L9254)
-- theorem rule6_after_reply_rejects_sixth_court_day (L9259)
-- theorem rule6_no_reply_accepts_fifth_court_day (L9264)
-- theorem rule6_no_reply_rejects_sixth_court_day (L9269)
-- theorem rule6_question_of_law_accepts_fifth_court_day (L9274)
-- theorem rule6_question_of_law_rejects_sixth_court_day (L9279)
-- theorem rule6_allocated_date_notice_accepts_fifth_court_day (L9284)
-- theorem rule6_allocated_date_notice_rejects_sixth_court_day (L9289)
+- def rule6FiveCourtDayDeadlineSpecification (L9467)
+- def rule6NoAnswerSetDownApplicationExpiry (L9471)
+- def rule6AfterReplySetDownApplicationExpiry (L9476)
+- def rule6NoReplySetDownApplicationExpiry (L9481)
+- def rule6QuestionOfLawSetDownApplicationExpiry (L9486)
+- def rule6AllocatedDateNoticeExpiry (L9491)
+- def rule6FiveDayDeadlineSatisfied (L9496)
+- theorem rule6_no_answer_setdown_window_is_five_court_days (L9503)
+- theorem rule6_after_reply_setdown_window_counts_easter_correctly (L9508)
+- theorem rule6_no_reply_setdown_window_is_five_court_days (L9513)
+- theorem rule6_question_of_law_setdown_window_is_five_court_days (L9518)
+- theorem rule6_allocated_date_notice_window_is_five_court_days (L9523)
+- theorem rule6_no_answer_setdown_accepts_fifth_court_day (L9528)
+- theorem rule6_no_answer_setdown_rejects_sixth_court_day (L9533)
+- theorem rule6_after_reply_accepts_fifth_court_day (L9538)
+- theorem rule6_after_reply_rejects_sixth_court_day (L9543)
+- theorem rule6_no_reply_accepts_fifth_court_day (L9548)
+- theorem rule6_no_reply_rejects_sixth_court_day (L9553)
+- theorem rule6_question_of_law_accepts_fifth_court_day (L9558)
+- theorem rule6_question_of_law_rejects_sixth_court_day (L9563)
+- theorem rule6_allocated_date_notice_accepts_fifth_court_day (L9568)
+- theorem rule6_allocated_date_notice_rejects_sixth_court_day (L9573)
 
 
 ### lean/CriminalAndTariffModels.lean — Rule 68 — GN R.810/1986 historical rate amendment
@@ -2664,37 +2664,37 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 31  
 **Rule/source references:** [GN R.1343/2019, GG 42773, 18 October 2019, Rule 2(1)–(5), pp. 30–31; commencement date 22 November 2019 per consolidated amendment annotation](https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf)
 
-- structure Rule2CourtSittings (L9312)
-- def ValidRule2CourtSittings (L9339)
-- theorem rule2_terms_notice_requires_publication_and_posting (L9364)
-- theorem rule2_non_court_start_moves_to_next_court_day (L9372)
-- theorem rule2_non_court_end_moves_to_preceding_court_day (L9380)
-- theorem rule2_recess_preserves_minimum_judicial_availability (L9388)
-- theorem rule2_other_time_direction_requires_threshold (L9400)
-- theorem rule2_other_place_direction_requires_threshold_and_statutory_route (L9408)
-- def Rule2MayDirectAtOtherTime (L9422)
-- def Rule2MayDirectAtOtherTimeDuringRecess (L9427)
-- def Rule2MayDirectAtOtherPlace (L9431)
-- theorem rule2_other_time_threshold_confers_discretionary_power (L9437)
-- theorem rule2_directed_business_requires_sitting_and_discharge (L9442)
-- theorem rule2_recess_is_within_alternative_time_discretion (L9451)
-- theorem rule2_other_place_threshold_and_statutory_route_confers_discretionary_power (L9458)
-- def rule2AllConditionsWitness (L9468)
-- theorem rule2_all_conditions_positive_witness_is_valid (L9492)
-- def rule2AdjustedTermBoundaryWitness (L9498)
-- theorem rule2_adjusted_non_court_term_boundaries_are_valid (L9505)
-- def rule2StartWithoutForwardAdjustmentWitness (L9509)
-- theorem rule2_rejects_non_court_start_without_forward_adjustment (L9513)
-- def rule2EndWithoutBackwardAdjustmentWitness (L9518)
-- theorem rule2_rejects_non_court_end_without_backward_adjustment (L9522)
-- def rule2RecessWithoutJudgeAvailabilityWitness (L9527)
-- theorem rule2_rejects_recess_without_available_judge (L9531)
-- def rule2OtherTimeWithoutThresholdWitness (L9536)
-- theorem rule2_rejects_other_time_direction_without_threshold (L9540)
-- def rule2OtherPlaceWithoutSection6_7Witness (L9545)
-- theorem rule2_rejects_other_place_direction_without_section6_7_route (L9549)
-- def rule2NonRecessIntervalWitness (L9554)
-- theorem rule2_rejects_inter_term_interval_not_treated_as_recess (L9558)
+- structure Rule2CourtSittings (L9596)
+- def ValidRule2CourtSittings (L9623)
+- theorem rule2_terms_notice_requires_publication_and_posting (L9648)
+- theorem rule2_non_court_start_moves_to_next_court_day (L9656)
+- theorem rule2_non_court_end_moves_to_preceding_court_day (L9664)
+- theorem rule2_recess_preserves_minimum_judicial_availability (L9672)
+- theorem rule2_other_time_direction_requires_threshold (L9684)
+- theorem rule2_other_place_direction_requires_threshold_and_statutory_route (L9692)
+- def Rule2MayDirectAtOtherTime (L9706)
+- def Rule2MayDirectAtOtherTimeDuringRecess (L9711)
+- def Rule2MayDirectAtOtherPlace (L9715)
+- theorem rule2_other_time_threshold_confers_discretionary_power (L9721)
+- theorem rule2_directed_business_requires_sitting_and_discharge (L9726)
+- theorem rule2_recess_is_within_alternative_time_discretion (L9735)
+- theorem rule2_other_place_threshold_and_statutory_route_confers_discretionary_power (L9742)
+- def rule2AllConditionsWitness (L9752)
+- theorem rule2_all_conditions_positive_witness_is_valid (L9776)
+- def rule2AdjustedTermBoundaryWitness (L9782)
+- theorem rule2_adjusted_non_court_term_boundaries_are_valid (L9789)
+- def rule2StartWithoutForwardAdjustmentWitness (L9793)
+- theorem rule2_rejects_non_court_start_without_forward_adjustment (L9797)
+- def rule2EndWithoutBackwardAdjustmentWitness (L9802)
+- theorem rule2_rejects_non_court_end_without_backward_adjustment (L9806)
+- def rule2RecessWithoutJudgeAvailabilityWitness (L9811)
+- theorem rule2_rejects_recess_without_available_judge (L9815)
+- def rule2OtherTimeWithoutThresholdWitness (L9820)
+- theorem rule2_rejects_other_time_direction_without_threshold (L9824)
+- def rule2OtherPlaceWithoutSection6_7Witness (L9829)
+- theorem rule2_rejects_other_place_direction_without_section6_7_route (L9833)
+- def rule2NonRecessIntervalWitness (L9838)
+- theorem rule2_rejects_inter_term_interval_not_treated_as_recess (L9842)
 **Proof boundary:** the model captures the 2019 substituted Rule 2 text, not the full pre-2019 amendment chain. Court-day computation is delegated to Rule 1 and the public-holiday calendar. The declarations prove only the encoded implications and permissions.
 
 ### lean/RuleSpecificModels.lean — Rule 3 — registrar office hours
