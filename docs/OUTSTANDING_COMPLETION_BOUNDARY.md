@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 19 December 2026, 18:17 SAST (current Lean provenance guard specifies 2,778 declarations across seven source modules; all 91 Rule identifiers represented, full semantic completion still open)  
+**Audit date:** 19 December 2026, 18:17 SAST (current Lean provenance guard specifies 2,796 declarations across seven source modules; all 91 Rule identifiers represented, full semantic completion still open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Formalisation-first execution boundary
