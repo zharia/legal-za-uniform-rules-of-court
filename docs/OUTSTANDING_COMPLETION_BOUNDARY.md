@@ -516,3 +516,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Rule 37 Lean build passed in [#50512655786](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512655786). The model does not invent a deadline for the amendment itself.
 - [ ] Pages/provenance/browser validation is queued in [#50512771928](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512771928).
 - [ ] Remaining Rule 37 minute content and Rule 37A/local-directive integration remain open.
+
+
+### Rule 38 formalisation extension — 19 December 2026
+
+- [x] Added 20 declarations for thing production, return entitlements, commission application/subpoena/examination/objection/record, and audiovisual orders/definitions; tightened existing affidavit and document-return conditions.
+- [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,948 declarations.
+- [ ] Lean and Pages/browser validation are pending.
+- [ ] Rule 38 remains Partial pending complete commission terms, remedies/costs, privilege disputes and adversarial testing.
