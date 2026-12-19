@@ -116,6 +116,16 @@ assert "northern_cape_new_cases_must_be_initiated_online" in local_lean
 assert "northern_cape_first_phase_is_motion_limited" in local_lean
 assert "northern_cape_legacy_matters_under_three_years_require_upload" in local_lean
 assert "limpopo_nca_residential_property_is_reserved_to_rule46_process" in local_lean
+assert "gauteng_rule315_requires_complete_checklist_and_registrar_invitation" in local_lean
+assert "gauteng_rule31_2_default_routes_to_unopposed_motion" in local_lean
+assert "gauteng_rule31_5_default_routes_to_registrar" in local_lean
+assert "gauteng_party_feedback_due_within_ten_court_days" in local_lean
+assert "gauteng_mediation_fees_paid_ten_days_before" in local_lean
+assert "gauteng_agreement_to_mediate_signed_seven_days_before" in local_lean
+assert "gauteng_mediator_report_due_within_five_days" in local_lean
+assert "gauteng_trial_dates_from_1_january_2027_require_fresh_enrolment" in local_lean
+assert "gauteng_non_trial_date_is_not_subject_to_mandatory_trial_mediation" in local_lean
+assert "gauteng_civil_trial_date_requires_mediation_report" in local_lean
 assert "limpopo_nca_rule31_5_default_uses_registrar_without_rule46_property" in local_lean
 assert "free_state_nca_rule31_5_defaults_are_set_down_on_motion_roll" in local_lean
 directive_digest = (root / "docs/LOCAL_DIRECTIVE_DIGEST_2025_2026.md").read_text()
