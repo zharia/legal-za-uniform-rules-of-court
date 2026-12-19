@@ -945,3 +945,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 30: expanded the irregular-step application gateway, no-knowing-further-step condition, notice/cure/application periods, court remedial power and restriction on further steps pending compliance.
 - [x] Added 30 declarations. Inventory now 2,019 declarations, including 997 in `RuleSpecificModels.lean`.
 - [ ] Remaining Rule 26–30 work: fully connect each deadline to the shared Rule 1 calendar and seasonal exclusions; encode every cost consequence, remedial alternative and exception; verify amendment histories and add boundary/countermodel suites.
+
+
+### Further procedural Rules formalisation — Rules 31–34 — 19 December 2026
+
+- [x] Rule 31: modelled confession exclusion/signature/verification, non-liquidated default, hearing notice, rescission period, registrar default judgment/reconsideration and paid-judgment rescission requirements.
+- [x] Rule 32: modelled eligible claim categories, application after plea, plaintiff affidavit contents, liquid-document attachment/hearing period, security or bona fide defence, and full defence particulars.
+- [x] Rule 33: modelled agreed special-case statement, facts/law/contentions/documents/signatures, hearing route and separate determination of a question of law or fact.
+- [x] Rule 34: modelled written offers/tenders, signing authority, performance powers, contribution/indemnity, notice to parties, acceptance period, default enforcement, without-prejudice confidentiality and costs reconsideration.
+- [x] Added 36 declarations; inventory now 2,054 declarations, including 1,032 in `RuleSpecificModels.lean`.
+- [ ] These Rules remain partial: Rule 31 registrar discretion/costs and consent rescission, Rule 32 cross-examination/partial judgments/costs, Rule 33 all directions/evidence powers, and Rule 34 costs/address requirements and full confidentiality sanctions require completion and negative tests.
