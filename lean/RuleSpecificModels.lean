@@ -12370,10 +12370,8 @@ def Rule49CurrentRecordDeliveryCompliant (a : Rule49CivilAppealCurrent2026) : Pr
     (¬ a.eJusticeOperationalAtAppealDivision →
       (a.threeRecordCopiesFiledWhenEJusticeNotOperational ∧
         a.twoRecordCopiesServedWhenEJusticeNotOperational)) ∧
-    a.completeIndexAndNecessaryPapersDelivered ∧
-    a.formalOrImmaterialOmissionsListedInIndex ∧
-    a.recordDeliveredSimultaneouslyWithSetDownApplication ∧
-    a.recordServedOnAllOtherParties ∧ a.recordClearlyTyped ∧
+    a.completeIndexAndNecessaryPapersDelivered ∧ a.formalOrImmaterialOmissionsListedInIndex ∧
+    a.recordDeliveredSimultaneouslyWithSetDownApplication ∧ a.recordServedOnAllOtherParties ∧ a.recordClearlyTyped ∧
     a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.everyTenthLineNumbered
 
 def Rule49CurrentOmissionAndSpecialCaseCompliant
