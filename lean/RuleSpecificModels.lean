@@ -5666,7 +5666,7 @@ theorem rule2_other_time_direction_requires_threshold
     (h : ValidRule2CourtSittings s)
     (hd : s.judgePresidentDirectsSittingAtOtherTime) :
     s.otherTimeAppearsExpedientOrInInterestsOfJustice := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, htime, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, htime, _⟩
   exact htime hd
 
 theorem rule2_other_place_direction_requires_threshold_and_statutory_route
@@ -5677,7 +5677,7 @@ theorem rule2_other_place_direction_requires_threshold_and_statutory_route
       s.otherPlaceSittingIsForHearingMatter ∧
       s.otherPlaceIsElsewhereThanSeatOrLocalSeat ∧
       s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hplace⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hplace⟩
   exact hplace hd
 
 /-- Rule 2(5)(a) confers a discretionary power to direct a sitting at
