@@ -645,4 +645,184 @@ theorem form27_mediation_notice_requires_identified_party_and_case
     n.partyAndCapacityIdentified ∧ n.caseNumberProvided :=
   ⟨h.1, h.2.1⟩
 
+
+/-! ## GN R.3397/2023 First Schedule Forms 1, 2A and 3 — field schemas
+
+Primary source: GN R.3397/2023, GG 48571, Gazette pp. 68–72, effective
+19 June 2023. The following field catalogues are distinct from the active
+Form 2(A) notice-of-motion form (GN R.3/2016).
+-/
+
+inductive Form1EdictalCitationField
+  | division
+  | plaintiff
+  | defendant
+  | recipientName
+  | recipientSex
+  | recipientOccupation
+  | formerResidence
+  | noticePeriodDays
+  | plaintiffInAction
+  | defendantInAction
+  | claimA
+  | claimB
+  | claimC
+  | dateOfIssue
+  | registrarSignature
+  | plaintiffAttorney
+  | addressForService
+  deriving DecidableEq, Repr
+
+def form1EdictalCitationFields : List Form1EdictalCitationField :=
+  [ .division, .plaintiff, .defendant, .recipientName, .recipientSex,
+    .recipientOccupation, .formerResidence, .noticePeriodDays,
+    .plaintiffInAction, .defendantInAction, .claimA, .claimB, .claimC,
+    .dateOfIssue, .registrarSignature, .plaintiffAttorney, .addressForService ]
+
+theorem form1_edictal_citation_has_seventeen_field_slots :
+    form1EdictalCitationFields.length = 17 := by decide
+
+theorem form1_edictal_citation_field_slots_are_unique :
+    form1EdictalCitationFields.Nodup := by decide
+
+inductive Form2AExecutionApplicationField
+  | division
+  | caseNumber
+  | applicant
+  | respondent
+  | hearingDate
+  | hearingTime
+  | proposedOrderA
+  | proposedOrderB
+  | proposedOrderC
+  | supportingAffidavitDeponent
+  | serviceAddress
+  | oppositionAffidavit
+  | respondentServiceAddressWithin25Km
+  | respondentEmailWhereAvailable
+  | respondentPostalAddressWhereAvailable
+  | respondentFacsimileWhereAvailable
+  | hearingAppearanceDate
+  | admissionOrDenialOfAllegations
+  | groundsOfOpposition
+  | dateOfNotice
+  | applicantOrAttorneySignature
+  | applicantOrAttorneyAddress
+  | registrar
+  | respondentServiceCopy
+  deriving DecidableEq, Repr
+
+def form2AExecutionApplicationFields : List Form2AExecutionApplicationField :=
+  [ .division, .caseNumber, .applicant, .respondent, .hearingDate,
+    .hearingTime, .proposedOrderA, .proposedOrderB, .proposedOrderC,
+    .supportingAffidavitDeponent, .serviceAddress, .oppositionAffidavit,
+    .respondentServiceAddressWithin25Km, .respondentEmailWhereAvailable,
+    .respondentPostalAddressWhereAvailable,
+    .respondentFacsimileWhereAvailable, .hearingAppearanceDate,
+    .admissionOrDenialOfAllegations, .groundsOfOpposition, .dateOfNotice,
+    .applicantOrAttorneySignature, .applicantOrAttorneyAddress, .registrar,
+    .respondentServiceCopy ]
+
+theorem form2a_execution_application_has_twenty_four_field_slots :
+    form2AExecutionApplicationFields.length = 24 := by decide
+
+theorem form2a_execution_application_field_slots_are_unique :
+    form2AExecutionApplicationFields.Nodup := by decide
+
+/-- Rule 46A Form 2A requires a respondent opposing the application to serve
+    and file an affidavit within 10 days of service of the notice. -/
+def form2ARespondentAffidavitDeadlineDays : Nat := 10
+
+/-- The respondent must appoint a service address within 25 kilometres of
+    the Registrar; email, postal and facsimile details are supplied where
+    available. -/
+structure Form2ARespondentServiceDetails where
+  serviceAddressWithin25Km : Prop
+  emailAvailable : Prop
+  emailProvided : Prop
+  postalAddressAvailable : Prop
+  postalAddressProvided : Prop
+  facsimileAvailable : Prop
+  facsimileProvided : Prop
+
+def ValidForm2ARespondentServiceDetails
+    (s : Form2ARespondentServiceDetails) : Prop :=
+  s.serviceAddressWithin25Km ∧
+  (s.emailAvailable → s.emailProvided) ∧
+  (s.postalAddressAvailable → s.postalAddressProvided) ∧
+  (s.facsimileAvailable → s.facsimileProvided)
+
+theorem form2a_service_address_must_be_within_25_kilometres
+    (s : Form2ARespondentServiceDetails)
+    (h : ValidForm2ARespondentServiceDetails s) :
+    s.serviceAddressWithin25Km :=
+  h.1
+
+theorem form2a_email_is_required_when_available
+    (s : Form2ARespondentServiceDetails)
+    (h : ValidForm2ARespondentServiceDetails s)
+    (available : s.emailAvailable) :
+    s.emailProvided :=
+  h.2.1 available
+
+theorem form2a_postal_address_is_required_when_available
+    (s : Form2ARespondentServiceDetails)
+    (h : ValidForm2ARespondentServiceDetails s)
+    (available : s.postalAddressAvailable) :
+    s.postalAddressProvided :=
+  h.2.2.1 available
+
+theorem form2a_facsimile_is_required_when_available
+    (s : Form2ARespondentServiceDetails)
+    (h : ValidForm2ARespondentServiceDetails s)
+    (available : s.facsimileAvailable) :
+    s.facsimileProvided :=
+  h.2.2.2 available
+
+inductive Form3ProvisionalSentenceField
+  | division
+  | plaintiff
+  | defendant
+  | defendantSex
+  | defendantOccupation
+  | defendantResidenceOrBusiness
+  | plaintiffName
+  | plaintiffSex
+  | plaintiffOccupation
+  | plaintiffResidenceOrBusiness
+  | principalAmount
+  | interestRate
+  | interestStartDate
+  | causeOfAction
+  | annexedCauseDocument
+  | appearanceDate
+  | appearanceTime
+  | defenceAffidavitDeadline
+  | defenceAffidavitService
+  | signatureOrAuthorityAdmission
+  | provisionalSentenceWarning
+  | restitutionSecurity
+  | sheriffReturn
+  | dateOfIssue
+  | registrarSignature
+  | plaintiffAttorney
+  | addressForService
+  deriving DecidableEq, Repr
+
+def form3ProvisionalSentenceFields : List Form3ProvisionalSentenceField :=
+  [ .division, .plaintiff, .defendant, .defendantSex, .defendantOccupation,
+    .defendantResidenceOrBusiness, .plaintiffName, .plaintiffSex,
+    .plaintiffOccupation, .plaintiffResidenceOrBusiness, .principalAmount,
+    .interestRate, .interestStartDate, .causeOfAction, .annexedCauseDocument,
+    .appearanceDate, .appearanceTime, .defenceAffidavitDeadline,
+    .defenceAffidavitService, .signatureOrAuthorityAdmission,
+    .provisionalSentenceWarning, .restitutionSecurity, .sheriffReturn,
+    .dateOfIssue, .registrarSignature, .plaintiffAttorney, .addressForService ]
+
+theorem form3_provisional_sentence_has_twenty_seven_field_slots :
+    form3ProvisionalSentenceFields.length = 27 := by decide
+
+theorem form3_provisional_sentence_field_slots_are_unique :
+    form3ProvisionalSentenceFields.Nodup := by decide
+
 end SouthAfricanUniformRules
