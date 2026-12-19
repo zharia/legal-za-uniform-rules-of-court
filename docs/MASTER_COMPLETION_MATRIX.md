@@ -3,7 +3,7 @@
 **Baseline date:** 19 December 2026  
 **Baseline branch:** `main`  
 **Milestone:** M0 — baseline and exhaustive inventory  
-**Status:** In progress — inventory rows reconciled from existing registers; seat-level decomposition, source identity proofs and full status/evidence reconciliation remain open.
+**Status:** In progress — 91 Rules, 38 active forms, 123 amendment instruments, nine Divisions and 16 main/local seats are indexed. Remaining M0 work is circuit and per-seat registry/directive mapping, original Gazette 2543 proof, five secondary-only tariff source checks, full live-tree/evidence reconciliation and baseline freeze.
 
 ## Purpose and authority
 
@@ -325,8 +325,8 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 - [x] Reconciled the active form crosswalk to 38 unique form identifiers.
 - [x] Reconciled the chronology and impact map to 123 instrument rows.
 - [x] Reconciled the Division source register to nine Divisions.
-- [x] Recorded known historical source identity/date conflicts and five secondary-only tariff impact attributions.
-- [x] Enumerate 9 main seats and 7 local seats from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
+- [x] Corrected the GN R.2171 notice identity from Gazette 8405 and separated GN R.3553's notice/publication and commencement dates; five secondary-only tariff impact attributions remain open.
+- [x] Enumerated 9 main seats and 7 local seats from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
 - [ ] Enumerate circuit courts separately and map each seat to its current directives, registries, calendars and filing channels.
 - [ ] Reconcile every instrument's primary-source availability, publication/commencement, affected subrules/forms and transition/supersession evidence.
 - [ ] Reconcile every Rule and form row to clause-level source/model/test evidence, not just register presence.
