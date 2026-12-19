@@ -13328,4 +13328,51 @@ example (r : Rule15ReviewApplicationAndOrders)
   Nat.not_lt_of_ge (rule15_review_application_requires_party_and_twenty_day_window
     r h happlication).2.2 hlate
 
+
+/-! ## Rule 16(2)(a) — termination remains subject to Rule 40 -/
+
+structure Rule16Rule40TerminationGateway where
+  partyTerminatesAttorneyAuthority : Prop
+  Rule40TerminationRequirementsSatisfied : Prop
+
+def Rule16Rule40TerminationGatewayValid
+    (g : Rule16Rule40TerminationGateway) : Prop :=
+  g.partyTerminatesAttorneyAuthority →
+    g.Rule40TerminationRequirementsSatisfied
+
+theorem rule16_party_termination_is_subject_to_rule40
+    (g : Rule16Rule40TerminationGateway)
+    (h : Rule16Rule40TerminationGatewayValid g)
+    (htermination : g.partyTerminatesAttorneyAuthority) :
+    g.Rule40TerminationRequirementsSatisfied := h htermination
+
+structure Rule16IntegratedTermination where
+  representation : Rule16RepresentationStatus
+  rule40 : Rule16Rule40TerminationGateway
+
+def Rule16IntegratedTerminationCoherent
+    (t : Rule16IntegratedTermination) : Prop :=
+  t.representation.partyTerminatesAttorneyAuthority =
+    t.rule40.partyTerminatesAttorneyAuthority
+
+def ValidRule16IntegratedTermination
+    (t : Rule16IntegratedTermination) : Prop :=
+  Rule16TerminationNoticeCompliant t.representation ∧
+    Rule16Rule40TerminationGatewayValid t.rule40 ∧
+    Rule16IntegratedTerminationCoherent t
+
+theorem rule16_integrated_termination_preserves_notice_and_rule40
+    (t : Rule16IntegratedTermination)
+    (h : ValidRule16IntegratedTermination t) :
+    Rule16TerminationNoticeCompliant t.representation ∧
+      Rule16Rule40TerminationGatewayValid t.rule40 ∧
+      Rule16IntegratedTerminationCoherent t := h
+
+example (g : Rule16Rule40TerminationGateway)
+    (h : Rule16Rule40TerminationGatewayValid g)
+    (htermination : g.partyTerminatesAttorneyAuthority)
+    (hnotRule40 : ¬ g.Rule40TerminationRequirementsSatisfied) :
+    False :=
+  hnotRule40 (rule16_party_termination_is_subject_to_rule40 g h htermination)
+
 end SouthAfricanUniformRules
