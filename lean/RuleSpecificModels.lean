@@ -5397,7 +5397,7 @@ def ValidEJusticeAdjudication2026
   a.matterIssuedByEJusticeSystem →
     (a.adjudicatedThroughEJusticeSystem ∨ a.courtDirectsOtherwise)
 
-/-! ## Rule 49(13) — appeal security, GN R.7532/2026
+/-! ## Rule 49(13) — discretionary appeal security application, GN R.7532/2026
     GG 54757, 29 May 2026, effective 3 July 2026.
     Primary Gazette p. 262. -/
 
@@ -5408,7 +5408,6 @@ structure Rule49AppealSecurityApplication2026 where
   courtOrdersSecurity : Prop
   registrarFixesAmountWhenOrdered : Prop
 
-/-! Discretionary application route: a desire is not a duty and an application does not compel an order. -/
 def ValidRule49AppealSecurityApplication2026
     (s : Rule49AppealSecurityApplication2026) : Prop :=
   s.courtOrdersSecurity →
