@@ -67,4 +67,4 @@ The Department of Justice Rules Board notice index was checked through 19 Decemb
 - [GN R.3397/2023, GG 48571, official Department of Justice PDF](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf).
 - [Department of Justice Rules Board notices index](https://justice.gov.za/rules_board/RB_Notices.html).
 - [Rule 46 and Rule 46A current transcription](../Uniform-Rules-of-Court.md#L4187-L4689).
-- [Current Form 21 transcription](../First-Schedule.md#L1120).
+- [Current Form 21 transcription](../forms/FORM_21_CURRENT_2024.md).
