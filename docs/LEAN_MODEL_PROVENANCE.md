@@ -1189,28 +1189,28 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule54CriminalSubpoena2026 (L4264)
 - theorem rule54_substituted_service_requires_qualified_recipient (L4293)
 - theorem rule54_affixing_requires_closed_premises (L4304)
-- structure Rule54ChangeOfTrialPlace2026 (L4314)
-- def ValidRule54ChangeOfTrialPlace2026 (L4320)
-- structure Rule54CommittedForSentence2026 (L4328)
-- def ValidRule54CommittedForSentence2026 (L4333)
-- structure Rule54UnpaidContemptFineWarrant2026 (L4338)
-- def ValidRule54UnpaidContemptFineWarrant2026 (L4345)
+- structure Rule54ChangeOfTrialPlace2026 (L4337)
+- def ValidRule54ChangeOfTrialPlace2026 (L4343)
+- structure Rule54CommittedForSentence2026 (L4351)
+- def ValidRule54CommittedForSentence2026 (L4356)
+- structure Rule54UnpaidContemptFineWarrant2026 (L4361)
+- def ValidRule54UnpaidContemptFineWarrant2026 (L4368)
 
 ### lean/RuleSpecificModels.lean — Rule 1 — class action definition inserted by GN R.6504
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
-- structure ClassActionDefinition2025 (L4358)
-- def ValidClassActionDefinition2025 (L4365)
+- structure ClassActionDefinition2025 (L4381)
+- def ValidClassActionDefinition2025 (L4388)
 
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation election notices
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 
-- structure Rule41AMediationElectionNotice2025 (L4378)
-- def ValidRule41AMediationElectionNotice2025 (L4389)
+- structure Rule41AMediationElectionNotice2025 (L4401)
+- def ValidRule41AMediationElectionNotice2025 (L4412)
 
 ### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
 
