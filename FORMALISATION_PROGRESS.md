@@ -1455,3 +1455,14 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [ ] Rule 15 remains partial pending complete Rule 40 interaction, costs/adjournment/remedial alternatives and adversarial timing tests.
 
 - [x] Added application-gated review orders and linked ancillary terms to an actual review disposition; current integrated build is being revalidated.
+
+
+## Rule 16 representation, service address and withdrawal — 19 December 2026
+
+- [x] Expanded the service-address model: notice changes the address for service, but service duly effected elsewhere before receipt remains valid unless the court orders otherwise.
+- [x] Added the Rule 4A condition when withdrawal notice to the former client is sent by fax or e-mail.
+- [x] Added the former client's obligation to notify the Registrar and all other parties of a new address within ten days after withdrawal notice.
+- [x] Retained the subsequent-service cost consequence where the former client fails to provide an address, subject to a contrary court order.
+- [x] Added three theorems and three negative boundary examples for prior-service preservation, Rule 4A communication and timely address notification.
+- [ ] Validate the Rule 16 expansion and Rule 14 integrated projection correction in Lean CI. The three new theorems bring the global declaration inventory to 2717.
+- [ ] Rule 16 remains partial pending complete Rule 40 interaction and further clause-level service/remedy cases.
