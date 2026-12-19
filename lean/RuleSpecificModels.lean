@@ -10791,8 +10791,15 @@ theorem rule13_integrated_separation_order_requires_joined_applicant
       p.separation.applicationMayBeMadeAtAnyTime := by
   rcases h with
     ⟨_, _, _, _, _, _, _, _, hseparation, _⟩
+  rcases h with
+    ⟨_, _, _, _, _, _, _, _, hseparation, hcoherent⟩
+  rcases hcoherent with
+    ⟨_, _, _, _, _, _, _, _, _, _, horderEq, _⟩
+  have hsepOrder : p.separation.courtOrdersSeparation := by
+    rw [← horderEq]
+    exact horder
   have hsep := rule13_separation_order_requires_application_by_joined_party
-    p.separation hseparation horder
+    p.separation hseparation hsepOrder
   rcases hsep with ⟨hjoined, happ, hany, hissues⟩
   exact ⟨hjoined, happ, hany⟩
 
@@ -10842,7 +10849,9 @@ theorem rule14_interpretation_preserves_relevant_date_and_application_scope
     (i : Rule14Interpretation)
     (h : Rule14InterpretationValid i) :
     i.relevantDateIsCauseOfActionAccrual ∧
-      i.sueAndSuedIncludeActionsAndApplications := ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+      i.sueAndSuedIncludeActionsAndApplications := by
+  rcases h with ⟨_, _, _, _, _, hdate, hsue⟩
+  exact ⟨hdate, hsue⟩
 
 structure Rule14PartnerParticularsTimingAndNotice where
   plaintiffSuesPartnershipOrFirm : Prop
@@ -11033,7 +11042,10 @@ example (p : Rule14EntityProceedingFacts)
     (hnames : p.partnerNamesAlleged)
     (herror : p.partnerNameErrorOrOmission) :
     p.partnerNameErrorIsNotDefence :=
-  h (Or.inr hfirm) (Or.inr ⟨hnames, herror⟩)
+  have hname := h (Or.inr hfirm)
+  have hnotOmitted : p.partnerNameErrorOrOmission → p.partnerNameErrorIsNotDefence :=
+    hname.elim (fun hnone => False.elim (hnone hnames)) id
+  exact hnotOmitted herror
 
 example (e : Rule14ExecutionAfterEntityAssets)
     (h : Rule14ExecutionAfterEntityAssetsValid e)
