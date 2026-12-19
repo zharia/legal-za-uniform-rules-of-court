@@ -3865,11 +3865,11 @@ theorem rule49_respondent_setdown_application_within_10_days_after_expiry
 structure Rule49AppealRecord2026 where
   eJusticeOperational : Prop
   recordDeliveredWithSetDownApplication : Prop
-  recordServedOnAllOtherParties recordClearlyTyped : Prop
+  recordServedOnAllOtherParties : Prop
   registrarReceivesThreeCopiesIfNoEJustice : Prop
   respondentReceivesTwoCopiesIfNoEJustice : Prop
   indexAndAllNonFormalOrImmaterialDocumentsDelivered : Prop
-  recordDoubleSpaced : Prop
+  recordClearlyTypedAndDoubleSpaced : Prop
   pagesConsecutivelyNumbered : Prop
   everyTenthLineNumbered : Prop
   formalDocumentsOmitted : Prop
@@ -3884,7 +3884,7 @@ def ValidRule49AppealRecord2026 (r : Rule49AppealRecord2026) : Prop :=
     (r.registrarReceivesThreeCopiesIfNoEJustice ∧
       r.respondentReceivesTwoCopiesIfNoEJustice)) ∧
   r.indexAndAllNonFormalOrImmaterialDocumentsDelivered ∧
-  r.recordClearlyTyped ∧ r.recordDoubleSpaced ∧ r.pagesConsecutivelyNumbered ∧
+  r.recordClearlyTypedAndDoubleSpaced ∧ r.pagesConsecutivelyNumbered ∧
   r.everyTenthLineNumbered ∧
   (r.formalDocumentsOmitted → r.omittedFormalDocumentsListed) ∧
   (r.immaterialDocumentsOmitted → r.omittedImmaterialDocumentsListed)
@@ -12333,8 +12333,7 @@ structure Rule49CivilAppealCurrent2026 where
   twoRecordCopiesServedWhenEJusticeNotOperational : Prop
   completeIndexAndNecessaryPapersDelivered : Prop
   formalOrImmaterialOmissionsListedInIndex : Prop
-  recordDeliveredSimultaneouslyWithSetDownApplication recordServedOnAllOtherParties recordClearlyTyped : Prop
-  recordDoubleSpacedAndSequentiallyPaginated : Prop
+  recordClearlyTypedDoubleSpacedAndSequentiallyPaginated : Prop
   everyTenthLineNumbered : Prop
   omissionsAgreedInWritingByParties : Prop
   signedAgreementIncludedInRecord : Prop
@@ -12371,9 +12370,9 @@ def Rule49CurrentRecordDeliveryCompliant (a : Rule49CivilAppealCurrent2026) : Pr
     (¬ a.eJusticeOperationalAtAppealDivision →
       (a.threeRecordCopiesFiledWhenEJusticeNotOperational ∧
         a.twoRecordCopiesServedWhenEJusticeNotOperational)) ∧
-    a.completeIndexAndNecessaryPapersDelivered ∧ a.formalOrImmaterialOmissionsListedInIndex ∧
-    a.recordDeliveredSimultaneouslyWithSetDownApplication ∧ a.recordServedOnAllOtherParties ∧ a.recordClearlyTyped ∧
-    a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.everyTenthLineNumbered
+    a.completeIndexAndNecessaryPapersDelivered ∧
+    a.formalOrImmaterialOmissionsListedInIndex ∧
+    a.recordClearlyTypedDoubleSpacedAndSequentiallyPaginated ∧ a.everyTenthLineNumbered
 
 def Rule49CurrentOmissionAndSpecialCaseCompliant
     (a : Rule49CivilAppealCurrent2026) : Prop :=
