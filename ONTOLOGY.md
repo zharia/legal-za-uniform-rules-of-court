@@ -565,6 +565,23 @@ Rule 37B is an administrative inactivity mechanism, not a merits determination o
 
 The model distinguishes a pending extension application and a granted extension from the archive state. Once the 24-month trigger and 30-day notice conditions are met, archiving is represented as the required consequence if neither extension protection applies. The model remains partial pending full live-state integration, extension-condition coverage, cost discretion and adversarial transition tests.
 
+### Procuring evidence for trial — Rule 38
+
+Rule 38 distinguishes compulsory attendance, production of documents or things, evidence on affidavit, commissions and audiovisual testimony.
+
+- **Witness subpoena:** a party may obtain a registrar-issued subpoena without prior proceedings; each subpoena names no more than four persons, uses Form 16 substantially, and is served by the sheriff under Rule 4.
+- **Document subpoena (Form 16A):** the subpoena identifies the document. Unless privilege is claimed, it is lodged with the registrar within 10 days. The registrar sets protective inspection/copying conditions; other parties are notified within five days after lodgement, and the producer is entitled to return after inspection/copying.
+- **Thing subpoena (Form 16A):** unless privilege is claimed, the person gives the registrar the thing's whereabouts and makes it available within 10 days. The registrar sets protective conditions for inspection/copying/photography; other parties are notified within five days after registrar notification; the producer is entitled to return after inspection.
+- **Evidence mode:** oral examination is the default. A court may order affidavit evidence for sufficient reason, but not where another party reasonably requires cross-examination and the witness can be produced.
+- **Commission:** on notice and where convenient or necessary for justice, the court may order evidence before a commissioner before or during trial, on terms and conditions, including sequencing after pleadings, discovery or particulars. A witness before a commissioner within the Republic may be subpoenaed as if for trial.
+- **Commission examination:** unless the court directs interrogatories/cross-interrogatories, evidence is taken orally in the presence of parties or representatives, with cross-examination and re-examination. The commissioner records admissibility objections but does not decide them; the trial court decides.
+- **Commission record:** evidence is recorded as in court; transcripts/mechanical records are certified by the transcriber and commissioner, narrative form is permitted, and the commissioner returns the record with a certificate to the registrar, where it becomes part of the case record.
+- **Audiovisual evidence:** on notice and where convenient or in the interests of justice, the court may order real-time two-way audio and visual evidence. The application includes a draft order identifying the witness and the sending/receiving premises; the court gives directions for taking and recording the evidence.
+
+**Canonical relationships:** `subpoenasWitnessToAttend`, `requiresWitnessToProduce`, `lodgesDocumentWithRegistrar`, `setsProtectiveInspectionConditions`, `notifiesPartiesOfAvailableEvidence`, `ordersEvidenceOnAffidavit`, `commissionsWitnessEvidence`, `subpoenasWitnessBeforeCommissioner`, `recordsCommissionObjectionsForTrialCourt`, `returnsCertifiedCommissionRecord`, and `ordersAudiovisualEvidence`.
+
+The model remains partial pending all commission terms, remedies/costs, detailed privilege disputes, and adversarial procedural tests.
+
 ### Pre-trial conference — Rule 37
 
 Rule 37 coordinates the parties' preparation for trial, the formal pre-trial conference and judicial intervention where needed.
