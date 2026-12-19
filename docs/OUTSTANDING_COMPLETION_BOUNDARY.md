@@ -296,3 +296,14 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Updated docs/LOCAL_DIVISION_DIRECTIVES.md and docs/LOCAL_DIRECTIVE_DIGEST_2025_2026.md; the prior claim that the PDF had not been retrieved is superseded.
 - [ ] Compare every amended paragraph against the prior consolidated Western Cape directions and page-proof the extracted PDF; retrieve subsequent amendments and model objective scope/deadline/routing predicates with negative tests.
 - [ ] Full Division and seat-specific directive/calendar coverage remains open.
+
+
+### Circuit-jurisdiction source control — SCA authority and targeted search — 19 December 2026
+
+- [x] Added the SCA's Mhlongo v Mokoena [2022] ZASCA 78, paras 9–16, to the circuit register as a controlling interpretation of the distinction between section 6(3) Division jurisdiction, section 7(1) circuit districts and administrative/sitting powers.
+- [x] Recorded the SCA's setting aside of clause 1 of Gauteng Division Practice Directive No. 1 of 2015 as null and void ab initio. Do not treat a practice directive, sitting calendar, operational report or court-directory entry as the Gazette instrument establishing or altering a section 7 district.
+- [x] Conducted a further targeted search for Palm Ridge, KwaZulu-Natal and Northern Cape section 7 Gazette notices. No new primary instrument was located; missing evidence remains a gap, not a negative legal conclusion.
+- [ ] Palm Ridge: retrieve the distinct High Court circuit establishing instrument and determine any section 50(3) continuation/post-2013 section 7 chain; keep GN 617/2012 and GN 615/2012 classified as magistrates/regional-court instruments.
+- [ ] KwaZulu-Natal: retrieve and page-proof the Judge President's section 7 notice(s), if any; do not use regional-division civil-court notices or ordinary sittings as substitutes.
+- [ ] Northern Cape: enumerate any section 7 districts and their Gazette chain; absence from the current directory is not proof of absence.
+- [ ] Complete the page-image and subsequent-instrument audit for Eastern Cape, Free State, Mpumalanga and Western Cape; reconcile current sitting calendars separately from district boundaries.
