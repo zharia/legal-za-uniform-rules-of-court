@@ -112,3 +112,18 @@ A further source-level review of GN R.6975/2025, GG 53897, p. 25, identified tha
 - A new Pages run on the corrected provenance state is required before this source/provenance refinement can be marked fully green.
 
 The first corrected provenance rerun exposed that the appended Rule 6(5)(f) deadline group occurs after the other RuleSpecificModels groups in the declaration inventory. Its 22 line references have now also been refreshed against the source module (commit 92fe3a6caff56b427fd5566d173446420ebec62b). This was an inventory-location defect only; the Lean source itself compiled successfully.
+
+### 19 December 2026 — refined historical tariff amendment chain (secondary consolidation, not Gazette proof)
+
+A fresh check of the AfricanLII current-law history for GN R.48/1965 refines the affected-provision attribution for the five older tariff notices. It records the following chain for Rule 68:
+
+- GN R.639/1975 amended Rule 68 (alongside the later notices in the chain).
+- GN R.2527/1980 substituted Rule 68.
+- GN R.500/1982 amended Rule 68 through sections 2(a) and 2(b).
+- GN R.1077/1983 substituted Rule 68.
+
+For Rule 70(10), GN R.2094/1985 remains the identified historical amendment instrument requiring primary-source inspection. The same consolidated history records GN R.810/1986 and GN R.2164/1987 in the subsequent Rule 68 / Rule 70(10) chain. The 2010 official Gazette recital independently confirms the notice identities and Gazette numbers, but a recital is not proof of the operative amendment text.
+
+This improves the affected-Rule attribution, but **does not close primary-source verification**: the amendment schedule, exact tariff item wording, commencement clauses, and any interaction with intervening tariff substitutions still require the Gazette itself or a verified Gazette reproduction and page-image comparison. The AfricanLII history is used here as a discovery/indexing source only, not as the source of law. In particular, no historical tariff amount, percentage, or operative text has been inferred from the amendment-history list.
+
+Source index: [AfricanLII current-law history for GN R.48/1965](https://africanlii.org/en/akn/za/act/gn/1965/r48/eng@2026-07-03). Its history records Rule 68 amendments by R.639/1975, R.2527/1980, R.500/1982 and R.1077/1983, and Rule 70(10)'s historical amendment chain; Gazette proof remains outstanding.
