@@ -8737,9 +8737,10 @@ structure Rule43MatrimonialInterimRelief where
   respondentAutomaticallyBarredOnDefault : Prop
   registrarBringsMatterForSummaryHearing : Prop
   hearingNoticeTenDaysUnlessRespondentInDefault : Prop
-  courtHearsNecessaryEvidenceAndMakesJustOrder : Prop
+  courtMayHearEvidenceAsConsidersNecessary : Prop
+  courtMayDismissApplicationOrMakeOrderAsDeemsFit : Prop
   materialChangeOrCostsContributionInadequate : Prop
-  courtVariesDecisionOnSameProcedure : Prop
+  courtMayVaryDecisionOnSameProcedure : Prop
 
 def Rule43ReliefWithinScope (a : Rule43MatrimonialInterimRelief) : Prop :=
   a.spouseApplicant ∧
@@ -8763,12 +8764,19 @@ def Rule43DefaultBar (a : Rule43MatrimonialInterimRelief) : Prop :=
 
 def Rule43HearingCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
   a.registrarBringsMatterForSummaryHearing ∧
-    a.hearingNoticeTenDaysUnlessRespondentInDefault ∧
-    a.courtHearsNecessaryEvidenceAndMakesJustOrder
+    a.hearingNoticeTenDaysUnlessRespondentInDefault
+
+/-- Rule 43(5) and (6) confer judicial powers; they do not compel the court
+to hear evidence, grant relief, or vary an earlier decision in every case. -/
+def Rule43CourtDiscretionAvailable (a : Rule43MatrimonialInterimRelief) : Prop :=
+  a.courtMayHearEvidenceAsConsidersNecessary ∧
+    a.courtMayDismissApplicationOrMakeOrderAsDeemsFit ∧
+    (a.materialChangeOrCostsContributionInadequate →
+      a.courtMayVaryDecisionOnSameProcedure)
 
 def Rule43VariationPermitted (a : Rule43MatrimonialInterimRelief) : Prop :=
-  a.materialChangeOrCostsContributionInadequate →
-    a.courtVariesDecisionOnSameProcedure
+  a.materialChangeOrCostsContributionInadequate ∧
+    a.courtMayVaryDecisionOnSameProcedure
 
 theorem rule43_respondent_reply_due_within_ten_days
     (a : Rule43MatrimonialInterimRelief)
@@ -8777,9 +8785,17 @@ theorem rule43_respondent_reply_due_within_ten_days
 
 theorem rule43_material_change_allows_variation
     (a : Rule43MatrimonialInterimRelief)
-    (h : Rule43VariationPermitted a)
+    (h : Rule43CourtDiscretionAvailable a)
     (hchange : a.materialChangeOrCostsContributionInadequate) :
-    a.courtVariesDecisionOnSameProcedure := h hchange
+    Rule43VariationPermitted a := by
+  exact ⟨hchange, h.2.2 hchange⟩
+
+theorem rule43_6_variation_requires_material_change_or_inadequate_contribution
+    (a : Rule43MatrimonialInterimRelief)
+    (hno : ¬ a.materialChangeOrCostsContributionInadequate) :
+    ¬ Rule43VariationPermitted a := by
+  intro h
+  exact hno h.1
 
 structure Rule44DivorceServiceAndContinuation where
   divorceOrNullityProcess : Prop
