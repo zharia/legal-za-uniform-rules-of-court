@@ -549,7 +549,7 @@ theorem rule2_non_court_commencement_rolls_forward
     (h : Rule2TermBoundaryCompliant t)
     (hnotcourt : ¬ t.prescribedCommencementIsCourtDay) :
     t.termCommencesNextSucceedingCourtDay :=
-  h.1.2 hnotcourt
+  h.2.1 hnotcourt
 
 theorem rule2_non_court_end_rolls_back
     (t : Rule2TermBoundaryAdjustment)
