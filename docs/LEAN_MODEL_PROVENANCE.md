@@ -3649,3 +3649,21 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule16_failed_address_update_makes_subsequent_service_costs_recoverable (L10567)
 
 **Proof boundary:** Models attorney appearance and service address, party termination, replacement attorney/self-representation address requirements, effective service address, attorney withdrawal notices, ten-day replacement address duty and subsequent service-cost liability. Interactions with Rule 4A/40 and all exceptional court directions remain open.
+
+### lean/RuleSpecificModels.lean — Rule 19 — semantic procedure model
+
+**Declarations:** 10  
+**Rule/source references:** [Rule 19, source transcription lines 1721–1785](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1721-L1785).
+
+- structure Rule19NoticeToDefend (L10644)
+- def Rule19OrdinaryNoticeCompliant (L10667)
+- def Rule19StateNoticeCompliant (L10671)
+- def Rule19ServiceAddressCompliant (L10675)
+- def Rule19AlternativeServiceCompliant (L10681)
+- def Rule19LateNoticeAndCosts (L10685)
+- theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens (L10690)
+- def Rule19NoWaiverOfJurisdictionOrIrregularity (L10701)
+- theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection (L10705)
+- theorem rule19_late_notice_after_default_application_carries_costs (L10712)
+
+**Proof boundary:** Models ordinary ten-day period with seasonal exclusion, State/official twenty-day minimum and court-shortening route, service-address and electronic-address particulars, alternative service consent/court route, late notice before default judgment and costs, and non-waiver of jurisdiction/irregularity objections. Cross-rule default judgment and service interactions remain open.
