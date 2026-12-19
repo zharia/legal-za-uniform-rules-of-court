@@ -110,3 +110,5 @@ A further source-level review of GN R.6975/2025, GG 53897, p. 25, identified tha
 - Lean build and unfinished-proof guard passed after the code change: [#50467509225](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50467509225).
 - The first Pages provenance check after this change detected stale declaration line locations caused by the added theorem. The inventory and declaration-count guard have since been regenerated to 1,762 declarations; the line-number correction is committed in 699f5a3aaf26fbb16db3088b39c610613f4e6e5a.
 - A new Pages run on the corrected provenance state is required before this source/provenance refinement can be marked fully green.
+
+The first corrected provenance rerun exposed that the appended Rule 6(5)(f) deadline group occurs after the other RuleSpecificModels groups in the declaration inventory. Its 22 line references have now also been refreshed against the source module (commit 92fe3a6caff56b427fd5566d173446420ebec62b). This was an inventory-location defect only; the Lean source itself compiled successfully.
