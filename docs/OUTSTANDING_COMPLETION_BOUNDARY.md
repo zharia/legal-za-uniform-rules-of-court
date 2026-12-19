@@ -513,5 +513,6 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Added explicit representation of the Rule 37(11) amendment power and its pre-trial boundary.
 - [x] Updated semantic register, matrix, ontology and provenance. Inventory: 2,928 declarations.
-- [ ] Lean build for the Rule 37 direction-amendment refinement is pending in [#50512655786](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512655786). The model does not invent a deadline for the amendment itself.
+- [x] Rule 37 Lean build passed in [#50512655786](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512655786). The model does not invent a deadline for the amendment itself.
+- [ ] Pages/provenance/browser validation is queued in [#50512771928](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512771928).
 - [ ] Remaining Rule 37 minute content and Rule 37A/local-directive integration remain open.
