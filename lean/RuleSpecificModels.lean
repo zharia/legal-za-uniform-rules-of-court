@@ -8839,7 +8839,7 @@ theorem rule44_continuation_ineligible_if_defended_or_not_postponed
 theorem rule44_evidence_already_given_does_not_bar_continuation
     (d : Rule44DivorceServiceAndContinuation)
     (h : Rule44ContinuationEligible d)
-    (hgiven : d.evidenceAlreadyGiven)
+    (_hgiven : d.evidenceAlreadyGiven)
     (hmay : Rule44PostponedUndefendedProceedingMayContinue d) :
     d.anotherCourtMayContinueProceedings := hmay h
 
