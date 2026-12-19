@@ -131,7 +131,7 @@ The directive reverses the prior Limpopo position under which NCA-related Rule 3
 | Division | Latest source found | Status |
 |---|---|---|
 | Gauteng | Consolidated Practice Directive 1/2024, amended 12 June 2024, plus numerous 2025–2026 subsidiary directions and roll notices. | Consolidated instrument identified; subsidiary directions, including mediation, commercial court, seat and term-specific directions, need full impact mapping. |
-| Western Cape | The official Judiciary directives index currently exposes entries through 2022; a secondary reproduction claims replacement/additions dated 21 August 2026, effective 5 October 2026. | The 2026 instrument has not been retrieved from an official Judiciary source. The secondary reproduction is not treated as authoritative. Do not implement from it. |
+| Western Cape | The official Judiciary High Court directives index lists the Judge President's replacement/addition Practice Directions dated 21 August 2026. A reported Western Cape High Court judgment, *Purple Rain Properties 403 (Pty) Ltd v Whale Rock Coastal Reserve Homeowners Association and Another* [2026] ZAWCHC 798 (1 December 2026), records that the revisions took effect on 5 October 2026. | The official index establishes the instrument's existence and date, but the linked primary PDF has not yet been retrieved, archived or page-proofed in this workstream. The judgment corroborates commencement, not the full text. A secondary reproduction is not used as the operative source; no Rule-level implementation is made from it. |
 | North West | Amendment 1 of 2026 and 1 October 2024 base directive. | See LOCAL_DIRECTIVE_NORTH_WEST_2026.md; certified archive/source discrepancy and remaining annexures still require closure. |
 | Free State | Practice Directive 1/2021. | The NCA Rule 31(5) route is now transcribed and modelled; the official index does not establish a complete current practice manual or all later seat-specific directions. |
 | Limpopo | Practice Directive 6/2022. | The NCA Rule 31(5)/Rule 46 exception is now transcribed and modelled; the official index does not establish a complete current practice manual or all later seat-specific directions. |
@@ -148,7 +148,7 @@ The directive reverses the prior Limpopo position under which NCA-related Rule 3
 ## Outstanding closure criteria
 
 - Complete Northern Cape PDF image transcription and verify all 25 pages and annexures.
-- Retrieve and archive the Western Cape 21 August 2026 official PDF; compare any secondary reproduction against it.
+- Retrieve and archive the Western Cape 21 August 2026 official PDF from the Judiciary index; compare any secondary reproduction against it and record every replacement/addition, commencement provision, affected paragraph and page reference.
 - Obtain complete current Free State and Limpopo practice manuals/directive sets and all subsidiary seat-specific notices.
 - Complete Gauteng subsidiary directive impact mapping, including 2025–2026 mediation and commercial-court directions.
 - Complete all nine Division local sitting/term/recess calendars and rule-specific deadline calculations.
