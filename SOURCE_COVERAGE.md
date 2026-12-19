@@ -12,7 +12,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | Rule | Heading | Source line | Lean coverage |
 |---|---|---:|---|
 | 1 | Definitions | 310 | Foundational model |
-| 1A | Electronic filing and service definitions (2026 overlay) | GN R.6975/2025 | Partial model |
+| 1A | Electronic filing and service definitions (2026 overlay) | GN R.6975/2025 | Partial conditional e-Justice scope model; operational activation remains a factual dependency |
 | 1B | Electronic filing and service procedures (2026 overlay) | GN R.6975/2025 | Partial model |
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
 | 3 | Registrar’s office hours | 391 | Partial Rule3RegistryAccess model |
@@ -47,7 +47,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 28 | Amendment of pleadings and documents | 2006 | Partial Rule28 model: amendment notice, objection/consent, leave, implementation and consequential adjustment |
 | 29 | Close of pleadings and notice of set down of trials | 2050 | Partial Rule29 model: pleadings closure alternatives and registrar/trial set-down notice |
 | 30 | Irregular proceedings | 2076 | Expanded partial Rule30 model: irregular-step application gateway, notice/cure/application periods, court remedies and stay on further steps |
-| 30A | Non-compliance with Rules and Court Orders | 2114 | Partial model |
+| 30A | Non-compliance with Rules and Court Orders | 2114 | Partial Rule 30A notice and cure period model |
 | 31 | Judgment on confession and by default and rescission of judgments | 2135 | Partial Rule31 model: confession, default judgment, registrar judgment, reconsideration and paid rescission |
 | 32 | Summary judgment | 2252 | Partial Rule32 model: eligible claim types, plaintiff affidavit, defendant security/bona fide defence and partial leave routes |
 | 33 | Special cases and adjudication upon points of law | 2354 | Partial Rule33 model: agreed special case, document/fact particulars and separate question of law/fact |
@@ -74,29 +74,29 @@ conversion and are linked to their Gazette source in the amendment register.
 | 47 | Security for costs | 4690 | Expanded partial Rule47 security for costs model |
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
 | 48 | Review of taxation | 4723 | Expanded partial Rule48 taxation review model |
-| 49 | Civil appeals from the High Court | 4796 | Partial model |
-| 49A | Criminal appeals to the full court | 4986 | Partial model |
-| 50 | Civil appeals from magistrates’ courts | 5042 | Partial model |
-| 51 | Criminal appeals from magistrates’ courts | 5166 | Partial model |
-| 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Partial model |
+| 49 | Civil appeals from the High Court | 4796 | Partial civil appeal lifecycle model; GN R.7532/2026 amendment reconciliation open |
+| 49A | Criminal appeals to the full court | 4986 | Partial criminal full-court appeal model |
+| 50 | Civil appeals from magistrates’ courts | 5042 | Partial civil magistrates appeal model |
+| 51 | Criminal appeals from magistrates’ courts | 5166 | Partial criminal magistrates appeal model |
+| 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Partial Supreme Court of Appeal record model |
 | 53 | Reviews | 5255 | Partial model |
 | 54 | Criminal proceedings – Provincial and local divisions | 5324 | Partial model |
-| 55 | Criminal proceedings – Circuit Court | 5387 | Partial model |
-| 56 | Criminal proceedings – General | 5437 | Partial model |
-| 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Partial model |
-| 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Partial model |
-| 58 | Interpleader | 5648 | Partial model |
-| 59 | Sworn translators | 5735 | Partial model |
-| 60 | Translation of documents | 5776 | Partial model |
-| 61 | Interpretation of evidence | 5793 | Partial model |
+| 55 | Criminal proceedings – Circuit Court | 5387 | Partial Circuit Court process model |
+| 56 | Criminal proceedings – General | 5437 | Partial criminal police service and Rule 39 cross-application model |
+| 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Partial curator/Master and medical evidence model |
+| 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Partial POCA curatorship application model |
+| 58 | Interpleader | 5648 | Partial interpleader model |
+| 59 | Sworn translators | 5735 | Partial sworn translator model |
+| 60 | Translation of documents | 5776 | Partial document translation model |
+| 61 | Interpretation of evidence | 5793 | Partial interpretation and cost model |
 | 62 | Filing, preparation and inspection of documents | 5811 | Partial model |
-| 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Partial model |
-| 64 | Destruction of documents | 5916 | Partial model |
+| 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Partial foreign document authentication model |
+| 64 | Destruction of documents | 5916 | Partial records retention model |
 | 64A | Transfer of criminal records to archives | 5922 | Partial model |
-| 65 | Commissioners of the Court | 5931 | Partial model |
-| 66 | Duration of writs of execution | 5944 | Partial model |
+| 65 | Commissioners of the Court | 5931 | Partial foreign commissioner model |
+| 66 | Duration of writs of execution | 5944 | Partial writ duration model |
 | 67 | Tariff of court fees | 5953 | Partial model |
-| 67A | Costs | 5979 | Partial model |
+| 67A | Costs | 5979 | Partial costs and scale model |
 | 68 | Tariff for sheriffs | 6039 | Partial model |
 | 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial model |
 | 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Partial model |
