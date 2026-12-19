@@ -141,7 +141,7 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 | 0 | M0 | Inventory and source ledger | In progress |
 | 1 | M1 | Rules 1–18 | In progress |
 | 2 | M2 | Rules 19–37 | In progress |
-| 3 | M3 | Rules 38–54 | Not started |
+| 3 | M3 | Rules 38–54 | In progress |
 | 4 | M4 | Rules 55–71 | Not started |
 | 5 | M5 | Schedules and all forms | Not started |
 | 6 | M6 | Amendments and historical versions | Not started |
