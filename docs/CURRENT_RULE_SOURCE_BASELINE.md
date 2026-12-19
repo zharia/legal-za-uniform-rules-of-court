@@ -113,6 +113,21 @@ The Lean model now represents the 2026 decision-maker categories, the two servic
 
 Primary source: [GN R.6975/2025, official English Gazette](https://www.ocj.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf), Rule 53 amendment, Gazette pp. 38–39.
 
+## Rule 53 remaining procedural clauses — targeted model extension
+
+The Rule 53 procedure model now also represents the unchanged procedural provisions in subrules (2), (4), (5), (6) and (7), read with the current Rule 6 provisions:
+
+- **Subrule (2):** the notice must identify the decision/proceedings under review and be supported by an affidavit stating the grounds, facts and circumstances relied upon.
+- **Subrule (4):** the applicant may amend, add to or vary the notice and supplement the affidavit within 10 days after the registrar makes the record available, by delivery of a notice and accompanying affidavit.
+- **Subrule (5)(a):** an opposing decision-maker or affected party must give notice of intention to oppose within 15 days after receipt of the notice of motion or any amendment; the notice must appoint a physical address within 25 km of the registrar, an email address where available, and postal or facsimile details where available.
+- **Subrule (5)(b):** any answering affidavits desired by the opponent are due within 30 days after expiry of the Rule 53(4) period.
+- **Subrule (6):** the applicant's replying-affidavit rights and obligations are imported from Rule 6. The model uses Rule 6(5)(e)'s 10-day period after service of the answering affidavit and preserves the court's discretion to permit further affidavits.
+- **Subrule (7):** Rule 6 set-down provisions apply mutatis mutandis to review proceedings.
+
+The new Lean structure and extraction theorems are in lean/RuleSpecificModels.lean; declaration provenance is recorded in docs/LEAN_MODEL_PROVENANCE.md.
+
+**Scope qualification:** this is a focused predicate model, not a declaration that Rule 53 is complete. It does not yet formalise the exact date arithmetic and all Rule 6 set-down branches, nor all earlier Rule 53 amendment-history effects and source page images. The 2026 Gazette substitution of Rule 53(1) and (3) remains the current-law overlay for those clauses.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
