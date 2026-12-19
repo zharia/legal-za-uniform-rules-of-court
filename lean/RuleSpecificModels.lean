@@ -4145,8 +4145,9 @@ structure Rule49SpecialCaseAppeal2026 where
 
 def ValidRule49SpecialCaseAppeal2026
     (s : Rule49SpecialCaseAppeal2026) : Prop :=
-  (s.appealTurnsExclusivelyOnPointOfLaw ∧ s.partiesAgreeToSpecialCase →
-    (s.appealSubmittedAsSpecialCase ∧
+  (s.appealSubmittedAsSpecialCase →
+    (s.appealTurnsExclusivelyOnPointOfLaw ∧
+      s.partiesAgreeToSpecialCase ∧
       s.onlyNecessaryRecordPortionsDelivered)) ∧
   (s.courtOrdersWholeRecordMadeAvailable →
     s.wholeRecordMadeAvailable)
@@ -4154,11 +4155,11 @@ def ValidRule49SpecialCaseAppeal2026
 theorem rule49_special_case_requires_point_of_law_and_party_agreement
     (s : Rule49SpecialCaseAppeal2026)
     (h : ValidRule49SpecialCaseAppeal2026 s)
-    (hLegalPoint : s.appealTurnsExclusivelyOnPointOfLaw)
-    (hAgreement : s.partiesAgreeToSpecialCase) :
-    s.appealSubmittedAsSpecialCase ∧
+    (hSubmitted : s.appealSubmittedAsSpecialCase) :
+    s.appealTurnsExclusivelyOnPointOfLaw ∧
+      s.partiesAgreeToSpecialCase ∧
       s.onlyNecessaryRecordPortionsDelivered :=
-  h.1 ⟨hLegalPoint, hAgreement⟩
+  h.1 hSubmitted
 
 theorem rule49_court_may_require_whole_record_in_special_case
     (s : Rule49SpecialCaseAppeal2026)
@@ -14379,5 +14380,69 @@ example : ∃ n : Rule49NoticeOfAppealAndCrossAppeal2026,
     True, True, True, False⟩, ?_, trivial, by simp⟩
   simp [ValidRule49NoticeOfAppealAndCrossAppeal2026]
 
+
+end SouthAfricanUniformRules
+
+/-! ## Rule 49(9)–(10) boundary witnesses — GN R.6975/2025
+
+These witnesses check both the parties' limited record-reduction powers and
+the appeal court's overriding power to require the complete record.
+-/
+namespace SouthAfricanUniformRules
+
+example : ∃ a : Rule49RecordOmissionAgreement2026,
+    ValidRule49RecordOmissionAgreement2026 a := by
+  refine ⟨{
+    exhibitsOrAnnexuresOmitted := True
+    omittedExhibitsOrAnnexuresHaveNoBearingOnAppealPoint := True
+    immaterialPortionsOfLengthyDocumentsOmitted := True
+    omissionAgreementSetsOutAllOmissions := True
+    omissionAgreementSignedByParties := True
+    omissionAgreementIncludedInAppealRecord := True
+    courtOrdersWholeRecordMadeAvailable := True
+    wholeRecordMadeAvailable := True
+  }, ?_⟩
+  simp [ValidRule49RecordOmissionAgreement2026]
+
+example : ¬ ValidRule49RecordOmissionAgreement2026
+    ({ exhibitsOrAnnexuresOmitted := True
+       omittedExhibitsOrAnnexuresHaveNoBearingOnAppealPoint := True
+       immaterialPortionsOfLengthyDocumentsOmitted := False
+       omissionAgreementSetsOutAllOmissions := True
+       omissionAgreementSignedByParties := False
+       omissionAgreementIncludedInAppealRecord := True
+       courtOrdersWholeRecordMadeAvailable := False
+       wholeRecordMadeAvailable := False } : Rule49RecordOmissionAgreement2026) := by
+  simp [ValidRule49RecordOmissionAgreement2026]
+
+example : ∃ s : Rule49SpecialCaseAppeal2026,
+    ValidRule49SpecialCaseAppeal2026 s := by
+  refine ⟨{
+    appealTurnsExclusivelyOnPointOfLaw := True
+    partiesAgreeToSpecialCase := True
+    appealSubmittedAsSpecialCase := True
+    onlyNecessaryRecordPortionsDelivered := True
+    courtOrdersWholeRecordMadeAvailable := True
+    wholeRecordMadeAvailable := True
+  }, ?_⟩
+  simp [ValidRule49SpecialCaseAppeal2026]
+
+example : ¬ ValidRule49SpecialCaseAppeal2026
+    ({ appealTurnsExclusivelyOnPointOfLaw := False
+       partiesAgreeToSpecialCase := True
+       appealSubmittedAsSpecialCase := True
+       onlyNecessaryRecordPortionsDelivered := True
+       courtOrdersWholeRecordMadeAvailable := False
+       wholeRecordMadeAvailable := False } : Rule49SpecialCaseAppeal2026) := by
+  simp [ValidRule49SpecialCaseAppeal2026]
+
+example : ¬ ValidRule49SpecialCaseAppeal2026
+    ({ appealTurnsExclusivelyOnPointOfLaw := True
+       partiesAgreeToSpecialCase := False
+       appealSubmittedAsSpecialCase := True
+       onlyNecessaryRecordPortionsDelivered := True
+       courtOrdersWholeRecordMadeAvailable := False
+       wholeRecordMadeAvailable := False } : Rule49SpecialCaseAppeal2026) := by
+  simp [ValidRule49SpecialCaseAppeal2026]
 
 end SouthAfricanUniformRules
