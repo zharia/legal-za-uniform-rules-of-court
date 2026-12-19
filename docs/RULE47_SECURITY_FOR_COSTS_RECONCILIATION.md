@@ -25,6 +25,11 @@
 - Refined Rule 47(6) into its beneficiary-application, interested-party-notice and insufficiency preconditions, with the registrar's decision final.
 - Removed the duplicate Rule 47A legal-aid exemption from Rule 47; Rule 47A remains separately modelled.
 
+## Validation evidence
+
+- Full seven-module Lean build and unfinished-proof/axiom guard passed in [workflow #50528151712](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50528151712), including all 19 Lake jobs.
+- Pages exact-count/provenance/browser validation for the regenerated 3,011-declaration inventory is pending.
+
 ## Remaining work
 
 - Verify the historical amendment chain and exact Gazette clauses for Rule 47 and Rule 47A.
