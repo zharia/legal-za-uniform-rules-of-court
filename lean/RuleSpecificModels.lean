@@ -6861,11 +6861,42 @@ structure Rule11ConsolidationApplication where
   courtDirectsFurtherProcedure : Prop
   courtGivesOneJudgmentDisposingAllDisputes : Prop
 
+/-- Consolidation makes these further judicial powers available; it does
+not compel the court to exercise either power. -/
 def Rule11CourtMayDirectFurtherProcedure (a : Rule11ConsolidationApplication) : Prop :=
-  a.courtOrdersConsolidation → a.courtDirectsFurtherProcedure
+  a.courtOrdersConsolidation
 
 def Rule11CourtMayGiveSingleJudgment (a : Rule11ConsolidationApplication) : Prop :=
-  a.courtOrdersConsolidation → a.courtGivesOneJudgmentDisposingAllDisputes
+  a.courtOrdersConsolidation
+
+def Rule11FurtherProcedureDirectionValid
+    (a : Rule11ConsolidationApplication) : Prop :=
+  a.courtDirectsFurtherProcedure → a.courtOrdersConsolidation
+
+def Rule11SingleJudgmentValid
+    (a : Rule11ConsolidationApplication) : Prop :=
+  a.courtGivesOneJudgmentDisposingAllDisputes → a.courtOrdersConsolidation
+
+def Rule11FurtherProcedureNormativeForce : NormativeForce := .discretionary
+def Rule11SingleJudgmentNormativeForce : NormativeForce := .discretionary
+
+theorem rule11_further_procedure_power_is_discretionary :
+    Rule11FurtherProcedureNormativeForce = .discretionary := rfl
+
+theorem rule11_single_judgment_power_is_discretionary :
+    Rule11SingleJudgmentNormativeForce = .discretionary := rfl
+
+theorem rule11_further_procedure_direction_requires_consolidation
+    (a : Rule11ConsolidationApplication)
+    (h : Rule11FurtherProcedureDirectionValid a)
+    (hdirects : a.courtDirectsFurtherProcedure) :
+    a.courtOrdersConsolidation := h hdirects
+
+theorem rule11_single_judgment_requires_consolidation
+    (a : Rule11ConsolidationApplication)
+    (h : Rule11SingleJudgmentValid a)
+    (hjudgment : a.courtGivesOneJudgmentDisposingAllDisputes) :
+    a.courtOrdersConsolidation := h hjudgment
 
 def Rule11ValidConsolidation (a : Rule11ConsolidationApplication) : Prop :=
   a.separateActionsInstituted ∧ a.applicantIsPartyToActions ∧
