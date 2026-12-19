@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2186 declarations across 162 module/section groups; 152 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2277 declarations across 168 module/section groups; 158 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1164 |
+| lean/RuleSpecificModels.lean | 1255 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2186** |
+| **Total** | **2277** |
 
 ## Declaration-by-declaration inventory
 
@@ -3291,3 +3291,142 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule45a_appeal_suspension_requires_section18_compliance (L8422)
 
 **Proof boundary:** partial coverage only. Omitted/partial areas include security undertakings, storage expenses, distribution priorities and certificates, third-party real rights, lien detail, several sale-notice and consumer-protection edge cases, garnishee costs and dispute adjudication, sheriff non-purchase, and complete Rule 46/46A interaction. Existing Rule 45 deadline models must be reconciled against current amended wording before being treated as authoritative.
+
+### lean/RuleSpecificModels.lean — Rule 1A — e-Justice operational scope
+
+**Declarations:** 3  
+**Rule/source references:** [Rule 1A, GN R.6975/2025, effective 30 January 2026](https://www.gov.za/documents/notices/rules-regulating-conduct-proceedings-high-court-2025-30-jan-2026).
+
+- structure Rule1AEJusticeOperationalScope (L8433)
+- def Rule1AEJusticeApplies (L8437)
+- theorem rule1a_ejustice_applies_only_where_operational (L8440)
+
+**Proof boundary:** Models that Rule 1A applies only where the e-Justice system has been operationally designated; it does not assert universal activation.
+
+### lean/RuleSpecificModels.lean — Rule 30A — non-compliance with Rules and orders
+
+**Declarations:** 5  
+**Rule/source references:** [Rule 30A, Uniform Rules of Court, source transcription lines 2114–2145](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2114-L2145).
+
+- structure Rule30AComplianceNotice (L8447)
+- def Rule30AQualifyingDefault (L8459)
+- def Rule30ANoticeAndApplicationPermitted (L8464)
+- def Rule30ACourtRemedies (L8470)
+- theorem rule30a_application_requires_ten_day_notice_and_uncured_default (L8474)
+
+**Proof boundary:** Models qualifying non-compliance, notice and the ten-day opportunity to cure before an application, with the court's remedial discretion.
+
+### lean/RuleSpecificModels.lean — Rules 59–61 — translators, translations and interpretation
+
+**Declarations:** 14  
+**Rule/source references:** [Rules 59–61, Uniform Rules of Court, source transcription lines 5735–5845](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5735-L5845).
+
+- structure Rule59SwornTranslatorAdmission (L8483)
+- def Rule59AdmissionCompliant (L8495)
+- theorem rule59_competency_requires_recent_certificate_or_other_proof (L8505)
+- structure Rule60DocumentTranslation (L8512)
+- def Rule60SwornTranslationRequired (L8523)
+- def Rule60TranslationCompliant (L8526)
+- def Rule60AlternativeTranslationPermitted (L8530)
+- theorem rule60_nonofficial_document_requires_sworn_translation_unless_exception (L8537)
+- structure Rule61InterpreterUse (L8544)
+- def Rule61InterpreterRequired (L8556)
+- def Rule61CompetenceInquiryPermitted (L8561)
+- def Rule61InterpretationCostsCompliant (L8566)
+- theorem rule61_interpreter_must_be_competent_and_sworn (L8573)
+- theorem rule61_party_requested_official_language_interpretation_is_party_cost (L8580)
+
+**Proof boundary:** Models competency/enrolment and oath of sworn translators, sworn translation and the court's alternative route, and interpreter competence, oath and cost allocation.
+
+### lean/RuleSpecificModels.lean — Rules 49–52 — civil and criminal appeals
+
+**Declarations:** 25  
+**Rule/source references:** [Rules 49–52, Uniform Rules of Court, source transcription lines 4796–5254](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4796-L5254).
+
+- structure Rule49CivilAppealLifecycle (L8590)
+- def Rule49LeaveApplicationCompliant (L8618)
+- def Rule49AppealNoticeCompliant (L8624)
+- def Rule49CrossAppealCompliant (L8628)
+- def Rule49NoticeParticularsCompliant (L8631)
+- def Rule49SetDownAndLapseCompliant (L8634)
+- def Rule49RecordAndHearingCompliant (L8639)
+- theorem rule49_cross_appeal_has_ten_day_default_window (L8648)
+- theorem rule49_record_deadline_requires_late_record_safeguard_or_timely_filing (L8657)
+- structure Rule49ACriminalFullCourtAppeal (L8664)
+- def Rule49ACriminalAppealCompliant (L8679)
+- theorem rule49a_criminal_appeal_requires_dpp_and_registrar_address_notice (L8690)
+- structure Rule50MagistratesCivilAppeal (L8697)
+- def Rule50AppealProsecutionCompliant (L8716)
+- def Rule50SetDownCompliant (L8723)
+- def Rule50RecordCompliant (L8730)
+- theorem rule50_appeal_lapses_if_not_prosecuted_within_sixty_days (L8734)
+- structure Rule51MagistratesCriminalAppeal (L8744)
+- def Rule51CriminalAppealSetDownCompliant (L8760)
+- def Rule51RecordResponsibilityCompliant (L8765)
+- def Rule51Section309CNoticeCompliant (L8769)
+- theorem rule51_section309c_notice_requires_ten_days_or_agreement (L8774)
+- structure Rule52SupremeCourtAppealRecord (L8783)
+- def Rule52RecordTransmissionCompliant (L8795)
+- theorem rule52_abbreviated_record_requires_appellant_and_state_agreement (L8805)
+
+**Proof boundary:** Partial appeal lifecycle, leave/notice/cross-appeal timing, set-down/lapse, record and heads requirements; criminal full-court and magistrates appeal routes; and Supreme Court of Appeal record transmission. Rule 49(13) current amendment is modelled elsewhere and full appeal record exceptions remain open.
+
+### lean/RuleSpecificModels.lean — Rules 55–58 — circuit process, curatorship and interpleader
+
+**Declarations:** 24  
+**Rule/source references:** [Rules 55–58, Uniform Rules of Court, source transcription lines 5387–5734](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5387-L5734).
+
+- structure Rule55CircuitCourtProcess (L8816)
+- def Rule55SummonsProcessCompliant (L8833)
+- def Rule55ArrestProcessCompliant (L8838)
+- def Rule55UnpaidFineExecutionCompliant (L8841)
+- structure Rule56CriminalServiceAndEvidence (L8844)
+- def Rule56PoliceServicePermitted (L8850)
+- def Rule56Rule39EvidenceProvisionsApply (L8853)
+- structure Rule57CuratorshipApplication (L8856)
+- def Rule57InitialApplicationCompliant (L8884)
+- def Rule57SupportingEvidenceCompliant (L8891)
+- def Rule57CuratorAndMasterReportsCompliant (L8895)
+- def Rule57ReleaseApplicationCompliant (L8902)
+- theorem rule57_initial_curator_application_requires_two_medical_reports (L8906)
+- theorem rule57_release_requires_notice_to_curator_and_master (L8911)
+- structure Rule57APOCAApplication (L8916)
+- def Rule57APOCAApplicationCompliant (L8932)
+- def Rule57AInterlocutoryApplicationCompliant (L8941)
+- structure Rule58Interpleader (L8944)
+- def Rule58SubjectMatterSecured (L8968)
+- def Rule58NoticeAndAffidavitCompliant (L8972)
+- def Rule58ClaimantDefaultRemedy (L8980)
+- def Rule58CourtPowersAndStay (L8984)
+- theorem rule58_claimant_particulars_minimum_period_is_fifteen_days (L8990)
+- theorem rule58_execution_interpleader_treats_sheriff_as_applicant (L8995)
+
+**Proof boundary:** Partial models for circuit criminal process, police service and Rule 39 evidence cross-application; Rule 57 curatorship and Master/court reports; Rule 57A POCA curator applications; and interpleader subject matter, notices, claimant default, court powers and stay. Detailed safeguards and all discretionary pathways remain open.
+
+### lean/RuleSpecificModels.lean — Rules 63–67A — authentication, archives, commissioners and costs
+
+**Declarations:** 20  
+**Rule/source references:** [Rules 63–67A, Uniform Rules of Court, source transcription lines 5846–6054](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5846-L6054).
+
+- structure Rule63ForeignDocumentAuthentication (L9004)
+- def Rule63RecognisedAuthenticationRoute (L9020)
+- def Rule63AuthenticationSufficient (L9028)
+- def Rule63MagistratesPowerOfAttorneyExemption (L9034)
+- theorem rule63_hague_apostille_is_a_sufficient_authentication_route (L9039)
+- structure Rule64RecordsRetention (L9044)
+- def Rule64CivilFileDestructionPermitted (L9054)
+- def Rule64ACriminalRecordTransferDue (L9059)
+- theorem rule64_destruction_requires_three_years_and_undisposed_matter (L9063)
+- structure Rule65ForeignCommissioner (L9069)
+- def Rule65CommissionerEnrolmentCompliant (L9075)
+- theorem rule65_foreign_commissioner_must_not_reside_in_republic (L9080)
+- structure Rule66WritDuration (L9085)
+- def Rule66WritRemainsExecutable (L9091)
+- theorem rule66_writ_requires_no_renewal_before_full_satisfaction (L9095)
+- structure Rule67ACostsAwardAndTaxation (L9101)
+- def Rule67ACostsTariffCompliant (L9118)
+- def Rule67AScaleDeterminationCompliant (L9123)
+- def Rule67ACostsFactorsConsidered (L9126)
+- theorem rule67a_unspecified_scale_defaults_to_scale_a (L9132)
+
+**Proof boundary:** Partial rules models for foreign document authentication/Apostille, civil file destruction and criminal archives transfer, foreign commissioners, writ duration, and costs scales/tariffs and relevant judicial factors. Detailed route evidence and tariff content remain open.
