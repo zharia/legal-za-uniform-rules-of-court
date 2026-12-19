@@ -1128,6 +1128,102 @@ def MayApplyForSecurityOrder (s : SecurityForCostsDemand) : Prop :=
   (s.liabilityContested ∨
     (¬ s.securityFurnished ∧ s.daysAfterDemandOrRegistrarDecision ≥ 10))
 
+
+/-! ## Rule 58 — interpleader stake, claimant participation, court powers and stay -/
+
+inductive Rule58SubjectMatter
+  | money
+  | deliverableThing
+  | immovableProperty
+  deriving DecidableEq, Repr
+
+structure Rule58StakeSecurity where
+  subjectMatter : Rule58SubjectMatter
+  moneyPaidToRegistrarUntilClaimsDecided : Prop
+  thingTenderedToRegistrar : Prop
+  registrarDirectsOtherStepsToSecureThing : Prop
+  thingSecuredAsRegistrarDirects : Prop
+  immovableTitleDeedsAvailableToApplicant : Prop
+  availableTitleDeedsDeliveredToRegistrar : Prop
+  undertakingToSignTransferDocumentsGiven : Prop
+  sheriffActsAsApplicantForExecutionAttachment : Prop
+  executionCreditorActsAsClaimant : Prop
+
+def Rule58StakeSecurityCompliant (s : Rule58StakeSecurity) : Prop :=
+  (s.subjectMatter = .money →
+    s.moneyPaidToRegistrarUntilClaimsDecided) ∧
+  (s.subjectMatter = .deliverableThing →
+    (s.thingTenderedToRegistrar ∨
+      (s.registrarDirectsOtherStepsToSecureThing ∧
+        s.thingSecuredAsRegistrarDirects))) ∧
+  (s.subjectMatter = .immovableProperty →
+    ((s.immovableTitleDeedsAvailableToApplicant →
+        s.availableTitleDeedsDeliveredToRegistrar) ∧
+      s.undertakingToSignTransferDocumentsGiven)) ∧
+  (s.sheriffActsAsApplicantForExecutionAttachment →
+    s.executionCreditorActsAsClaimant)
+
+structure Rule58ClaimantResponse where
+  claimantServedWithNoticeAndAffidavit : Prop
+  particularsDeliveredWithinNoticePeriod : Prop
+  claimantAppearsToSupportClaim : Prop
+  claimantAddressWithin25KmSpecified : Prop
+  claimantEmailSpecifiedIfAvailable : Prop
+  claimantFailsToDeliverParticulars : Prop
+  courtDeclaresClaimantAndDerivativeClaimantsBarred : Prop
+
+def Rule58ClaimantResponseCompliant (c : Rule58ClaimantResponse) : Prop :=
+  (c.claimantAddressWithin25KmSpecified ∧ c.claimantEmailSpecifiedIfAvailable →
+    c.particularsDeliveredWithinNoticePeriod) ∧
+  (c.courtDeclaresClaimantAndDerivativeClaimantsBarred →
+    (c.claimantServedWithNoticeAndAffidavit ∧
+      (c.claimantFailsToDeliverParticulars ∨
+        ¬ c.claimantAppearsToSupportClaim)))
+
+structure Rule58CourtDirections where
+  claimantParticularsDeliveredAndClaimantAppears : Prop
+  courtAdjudicatesClaimAfterEvidence : Prop
+  claimantJoinedAsDefendantInExistingAction : Prop
+  claimantsIssueStatedAsSpecialCaseOrOtherwise : Prop
+  courtDesignatesPlaintiffAndDefendant : Prop
+  interpleaderNotProperReliefAndApplicationDismissed : Prop
+  courtMakesCostsAndStakeExpensesOrder : Prop
+
+def Rule58CourtDirectionsCompliant (d : Rule58CourtDirections) : Prop :=
+  (d.courtAdjudicatesClaimAfterEvidence ∨
+    d.claimantJoinedAsDefendantInExistingAction ∨
+    (d.claimantsIssueStatedAsSpecialCaseOrOtherwise ∧
+      d.courtDesignatesPlaintiffAndDefendant) ∨
+    d.interpleaderNotProperReliefAndApplicationDismissed) ∧
+  (d.courtMakesCostsAndStakeExpensesOrder →
+    (d.claimantParticularsDeliveredAndClaimantAppears ∨
+      d.interpleaderNotProperReliefAndApplicationDismissed))
+
+structure Rule58ActionStay where
+  defendantIssuesInterpleaderNoticeInExistingAction : Prop
+  proceedingsStayedPendingInterpleaderDecision : Prop
+  courtOrdersOtherwiseOnAnotherPartysApplication : Prop
+
+def Rule58ActionStayCompliant (s : Rule58ActionStay) : Prop :=
+  s.defendantIssuesInterpleaderNoticeInExistingAction →
+    (s.proceedingsStayedPendingInterpleaderDecision ∨
+      s.courtOrdersOtherwiseOnAnotherPartysApplication)
+
+theorem rule58_money_stake_must_be_paid_to_registrar
+    (s : Rule58StakeSecurity)
+    (h : Rule58StakeSecurityCompliant s)
+    (hmoney : s.subjectMatter = .money) :
+    s.moneyPaidToRegistrarUntilClaimsDecided :=
+  h.1 hmoney
+
+theorem rule58_interpleader_stays_existing_action_unless_court_orders_otherwise
+    (s : Rule58ActionStay)
+    (h : Rule58ActionStayCompliant s)
+    (hnotice : s.defendantIssuesInterpleaderNoticeInExistingAction) :
+    s.proceedingsStayedPendingInterpleaderDecision ∨
+      s.courtOrdersOtherwiseOnAnotherPartysApplication :=
+  h hnotice
+
 /-! ## Rules 59–61 — sworn translators and interpretation -/
 
 structure SwornTranslatorAdmission where
