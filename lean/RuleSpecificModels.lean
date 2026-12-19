@@ -1426,6 +1426,24 @@ def CourtMayGiveFinalJudgmentOnProvisionalSentenceAdmission
     (a : ProvisionalSentenceAdmission) : Prop :=
   a.defendantAdmitsLiabilityAtHearing ∨ a.signedAdmissionFiledWithRegistrar
 
+theorem rule8_6_signed_admission_requires_witness_or_affidavit
+    (a : ProvisionalSentenceAdmission)
+    (h : ValidProvisionalSentenceAdmission a)
+    (hsigned : a.signedAdmissionFiledWithRegistrar) :
+    a.admissionWitnessedByDefendantAttorneyNotActingForOppositeParty ∨
+      a.unwitnessedAdmissionVerifiedByAffidavit := h hsigned
+
+theorem rule8_6_judgment_gateway_has_two_admission_routes
+    (a : ProvisionalSentenceAdmission)
+    (h : CourtMayGiveFinalJudgmentOnProvisionalSentenceAdmission a) :
+    a.defendantAdmitsLiabilityAtHearing ∨
+      a.signedAdmissionFiledWithRegistrar := h
+
+def Rule8AdmissionJudgmentNormativeForce : NormativeForce := .discretionary
+
+theorem rule8_6_judgment_power_is_discretionary :
+    Rule8AdmissionJudgmentNormativeForce = .discretionary := rfl
+
 structure ProvisionalSentenceSignatureEvidence where
   courtHearsOralEvidence : Prop
   authenticityOfDefendantOrAgentSignatureAtIssue : Prop
@@ -1469,6 +1487,15 @@ def ValidProvisionalSentenceRefusal
     r.ordinaryPleadingAndTrialRulesApplyThereafter) ∧
   (r.courtOrdersPlea → r.pleaOrderSpecifiesTime) ∧
   (r.courtMakesCostsOrder → r.costsOrderIsJust)
+
+def Rule8RefusalPleaOrderNormativeForce : NormativeForce := .discretionary
+def Rule8RefusalCostsOrderNormativeForce : NormativeForce := .discretionary
+
+theorem rule8_8_plea_order_power_is_discretionary :
+    Rule8RefusalPleaOrderNormativeForce = .discretionary := rfl
+
+theorem rule8_8_costs_order_power_is_discretionary :
+    Rule8RefusalCostsOrderNormativeForce = .discretionary := rfl
 
 structure ProvisionalSentenceRestitutionSecurity where
   defendantDemandsSecurity : Prop
