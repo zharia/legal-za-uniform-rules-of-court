@@ -6158,9 +6158,10 @@ structure Rule17SummonsAddressFacts where
 
 def Rule17SummonsAddressCompliant (s : Rule17SummonsAddressFacts) : Prop :=
   s.signedByAttorneyOrSelfRepresentedPlaintiff ∧
-    (if s.attorneyActsForPlaintiff then
-        s.actingAttorneyPhysicalAddressWithin25Km
-      else s.plaintiffPhysicalAddressWithin25Km) ∧
+    (s.attorneyActsForPlaintiff →
+      s.actingAttorneyPhysicalAddressWithin25Km) ∧
+    (¬ s.attorneyActsForPlaintiff →
+      s.plaintiffPhysicalAddressWithin25Km) ∧
     (s.postalAddressAvailable → s.postalAddressProvided) ∧
     (s.facsimileAddressAvailable → s.facsimileAddressProvided) ∧
     (s.emailAddressAvailable → s.emailAddressProvided) ∧
