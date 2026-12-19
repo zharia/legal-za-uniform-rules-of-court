@@ -1394,4 +1394,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 - [x] Corrected the semantics of the Rule 11(1)(c) powers. Consolidation makes further-procedure directions and a single judgment available; it does not compel either outcome.
 - [x] Added explicit discretionary normative-force declarations and consistency predicates requiring any actual further direction or single judgment to follow a consolidation order.
-- [ ] Validate the Rule 11 correction in Lean CI and refresh the Pages/provenance checks. Rule 11 remains partial.
+- [x] The corrected Rule 11 model and convenience/discretion boundary examples passed Lean CI: [#50505679978](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50505679978). Pages/provenance passed at [#50505593013](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50505593013). Rule 11 remains partial.
+
+
+## Rule 12 leave and ancillary-order discretion — 19 December 2026
+
+- [x] Corrected the leave model: eligibility and notice make an intervention application eligible; they do not force the court to grant leave.
+- [x] Classified leave, further-procedure directions and costs orders as discretionary powers. Added validity predicates requiring actual leave/ancillary orders to arise from an eligible application.
+- [x] Added a boundary example demonstrating that an eligible application can remain without leave being granted.
+- [ ] Validate Rule 12 in Lean CI and refresh the declaration/provenance/site checks. The eight new declarations bring the inventory to 2,634.
