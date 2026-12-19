@@ -42,6 +42,18 @@ Keep these registers aligned:
 
 Use only these statuses: `Not started`, `In progress`, `Partial`, `Blocked` (state the reason), and `Complete`. Mark an item Complete only when its milestone exit gate is evidenced by committed artefacts and passing checks or recorded human/external review. Counts and file presence are not completion evidence.
 
+## Task sequencing protocol
+
+For every work item:
+1. Identify its milestone in `docs/COMPLETION_MILESTONE_PLAN.md` before editing.
+2. Read the relevant row(s) in `docs/MASTER_COMPLETION_MATRIX.md` and the specialist evidence register; treat the matrix as the object-level index, not as a substitute for source evidence.
+3. Work only on the earliest unblocked milestone. Do not begin M(n+1) while M(n)'s exit gate is unmet, and do not begin A1–A8 until M9's candidate SHA is frozen.
+4. Keep one canonical status per item in the milestone plan/matrix; put chronology in `FORMALISATION_PROGRESS.md` and acceptance dispositions in `docs/OUTSTANDING_COMPLETION_BOUNDARY.md`.
+5. A blocked item must name the missing source, reviewer, decision or test. Record a concrete next action; do not hide blockers in prose or silently downgrade scope.
+6. When evidence changes, update the object row, specialist register and both tracking ledgers in the same batch. Preserve the prior state where an audit trail matters.
+
+The current M0 specialist registers include `docs/HIGH_COURT_SEAT_REGISTER.md`, `docs/CIRCUIT_COURT_REGISTER.md` and `docs/OLDER_TARIFF_SOURCE_RECONCILIATION.md`. They distinguish seat identity from circuit-district status and historical instrument identity/date from proof of the instrument's operative impact.
+
 ## Definition of done
 
 Before closing a task:
