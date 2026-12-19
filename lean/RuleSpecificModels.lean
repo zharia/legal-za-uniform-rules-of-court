@@ -5898,7 +5898,7 @@ def Rule4ForeignServiceAuthorityCompliant
         s.certificateFromHostCountryDiplomaticOrConsularOfficer ∨
         s.certificateFromHostJusticeDepartmentOfficial))) ∧
   (s.serviceUnderSubrule3b →
-    (s.serverIsSAmissionPersonOrForeignDiplomaticOfficer ∧
+    (s.serverIsSAMissionPersonOrForeignDiplomaticOfficer ∧
       s.hostLawPermitsServiceOrDoesNotProhibitIt ∧
       s.hostAuthoritiesHaveNotObjected)) ∧
   (s.serviceUnderSubrule4 →
@@ -5931,6 +5931,7 @@ structure Rule4ForeignServiceProof where
   certificateStatesMannerAndDateOfService : Prop
   certificateAuthenticatedWhenSubrule4Used : Prop
   serviceUnderSubrule3b : Prop
+  serviceUnderSubrule4 : Prop
   certificateStatesMannerAndDate : Prop
   certificateStatesForeignLawPermissionOrNoProhibition : Prop
   certificateStatesNoHostAuthorityObjection : Prop
