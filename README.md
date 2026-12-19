@@ -65,6 +65,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 
 ## Repository contents
 
+| `docs/HIGH_COURT_SEAT_REGISTER.md` | Gazette-backed register of all 9 main and 7 local High Court seats, GN 7648/2026 jurisdiction transition, stale Lephalale directory entry and proposed future seats |
 | `docs/MASTER_COMPLETION_MATRIX.md` | Canonical M0 inventory: 91 Rules, 38 active forms, 123 amendment instruments and nine Division indexes, with baseline dispositions and open source/seat gaps |
 
 | Path | Purpose |
