@@ -996,3 +996,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 46A: modelled residential-property application, primary-residence determination, alternative means, judicial order before writ, Form 2A notice, personal service, respondent 10-day affidavit, 25 km and conditional email addresses, five-day hearing buffer, valuation/encumbrance evidence, reserve-price factors and five-day sheriff report if reserve is not achieved.
 - [x] Added 19 declarations; inventory now 2,154 declarations, including 1,132 in `RuleSpecificModels.lean`.
 - [ ] Remaining: Rule 46 sale cancellation, eviction, conveyancing, distribution priority and review mechanics; Rule 46A complete affected-party evidence, judicial discretion and post-auction remedies; full historical source verification.
+
+
+### Rules 47 and 48 — security for costs and review of taxation — 19 December 2026
+
+- [x] Rule 47: modelled prompt security-demand notice, grounds/amount, registrar determination/finality where amount alone disputed, 10-day non-compliance route and stay, dismissal/strike-out remedy, registrar form/amount/manner, increase of insufficient security, and Rule 47A legal-aid exception unless court directs otherwise.
+- [x] Rule 48: modelled 15-day review notice after allocatur, item/grounds/factual challenge contents, taxing-master stated case within 20 days, R100 threshold or consent, 15-day party submissions, 20-day report, 10-day further submissions, further-information route and costs discretion.
+- [x] Added 15 declarations; inventory now 2,169 declarations, including 1,147 in `RuleSpecificModels.lean`.
+- [ ] Remaining: security-for-costs application/cost outcomes and all review procedure variants; full historical amendment chain and negative boundary tests.
