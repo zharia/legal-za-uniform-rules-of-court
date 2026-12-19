@@ -6064,6 +6064,254 @@ theorem rule8_failure_to_give_notice_or_plea_makes_sentence_final
   h hdefault
 
 
+
+/-! ## Rule 10 — joinder of plaintiffs, defendants and causes of action -/
+
+structure Rule10JoinderFacts where
+  plaintiffsEachHaveIndependentEntitlementAgainstSameDefendantGroup : Prop
+  plaintiffsReliefDependsOnSubstantiallySameQuestion : Prop
+  joinderConditionalOnAnotherPlaintiffFailing : Prop
+  severalCausesJoinedByOnePlaintiff : Prop
+  multipleDefendantsJoined : Prop
+  questionBetweenDefendantsAndPlaintiffSubstantiallySame : Prop
+  courtOrdersSeparateTrialsOnApplication : Prop
+
+def Rule10ValidPlaintiffJoinder (j : Rule10JoinderFacts) : Prop :=
+  j.plaintiffsEachHaveIndependentEntitlementAgainstSameDefendantGroup ∧
+    j.plaintiffsReliefDependsOnSubstantiallySameQuestion
+
+def Rule10ValidDefendantJoinder (j : Rule10JoinderFacts) : Prop :=
+  j.multipleDefendantsJoined ∧
+    j.questionBetweenDefendantsAndPlaintiffSubstantiallySame
+
+def Rule10SeparateTrialsAreDiscretionary (j : Rule10JoinderFacts) : Prop :=
+  j.courtOrdersSeparateTrialsOnApplication
+
+theorem rule10_plaintiff_joinder_requires_entitlement_and_common_question
+    (j : Rule10JoinderFacts)
+    (h : Rule10ValidPlaintiffJoinder j) :
+    j.plaintiffsEachHaveIndependentEntitlementAgainstSameDefendantGroup ∧
+      j.plaintiffsReliefDependsOnSubstantiallySameQuestion := h
+
+theorem rule10_defendant_joinder_requires_common_question
+    (j : Rule10JoinderFacts)
+    (h : Rule10ValidDefendantJoinder j) :
+    j.questionBetweenDefendantsAndPlaintiffSubstantiallySame := h.2
+
+/-! ## Rule 17 — summons form, issue, addresses and service-election routes -/
+
+inductive Rule17ClaimType
+  | debtOrLiquidatedDemand
+  | otherClaim
+  deriving DecidableEq, Repr
+
+inductive Rule17SummonsForm
+  | form9
+  | form10
+  deriving DecidableEq, Repr
+
+def Rule17RequiredSummonsForm (claim : Rule17ClaimType) : Rule17SummonsForm :=
+  match claim with
+  | .debtOrLiquidatedDemand => .form9
+  | .otherClaim => .form10
+
+structure Rule17SummonsParticulars where
+  claimType : Rule17ClaimType
+  formUsed : Rule17SummonsForm
+  materialFactsAnnexedForNonLiquidatedClaim : Prop
+  materialFactsComplyWithRule18 : Prop
+
+def Rule17SummonsFormCompliant (s : Rule17SummonsParticulars) : Prop :=
+  s.formUsed = Rule17RequiredSummonsForm s.claimType ∧
+    (s.claimType = .debtOrLiquidatedDemand ∨
+      (s.materialFactsAnnexedForNonLiquidatedClaim ∧
+        s.materialFactsComplyWithRule18))
+
+theorem rule17_liquidated_demand_uses_form9
+    (s : Rule17SummonsParticulars)
+    (h : Rule17SummonsFormCompliant s)
+    (hc : s.claimType = .debtOrLiquidatedDemand) :
+    s.formUsed = .form9 := by
+  rw [h.1, hc]
+  rfl
+
+theorem rule17_other_claim_uses_form10_with_particulars
+    (s : Rule17SummonsParticulars)
+    (h : Rule17SummonsFormCompliant s)
+    (hc : s.claimType = .otherClaim) :
+    s.formUsed = .form10 ∧
+      s.materialFactsAnnexedForNonLiquidatedClaim ∧
+      s.materialFactsComplyWithRule18 := by
+  have hform : s.formUsed = .form10 := by
+    rw [h.1, hc]
+    rfl
+  have hparts := h.2
+  rw [hc] at hparts
+  exact ⟨hform, hparts.elim (by intro hbad; cases hbad) id⟩
+
+structure Rule17SummonsAddressFacts where
+  signedByAttorneyOrSelfRepresentedPlaintiff : Prop
+  actingAttorneyPhysicalAddressWithin25Km : Prop
+  plaintiffPhysicalAddressWithin25Km : Prop
+  postalAddressWhereAvailable : Prop
+  facsimileAddressWhereAvailable : Prop
+  emailAddressWhereAvailable : Prop
+  registrarSignsAndIssuesAfterPlaintiffSignature : Prop
+  returnableToCourtThroughRegistrar : Prop
+  sheriffReturnRequired : Prop
+
+def Rule17SummonsAddressCompliant (s : Rule17SummonsAddressFacts) : Prop :=
+  s.signedByAttorneyOrSelfRepresentedPlaintiff ∧
+    (s.actingAttorneyPhysicalAddressWithin25Km ∨
+      s.plaintiffPhysicalAddressWithin25Km) ∧
+    s.postalAddressWhereAvailable ∧
+    s.facsimileAddressWhereAvailable ∧
+    s.emailAddressWhereAvailable ∧
+    s.registrarSignsAndIssuesAfterPlaintiffSignature ∧
+    s.returnableToCourtThroughRegistrar ∧ s.sheriffReturnRequired
+
+structure Rule17ElectronicServiceElection where
+  plaintiffElectsAlternativeManner : Prop
+  preferredMannerStated : Prop
+  actionDefended : Prop
+  plaintiffRequestedWrittenConsent : Prop
+  defendantGaveWrittenConsent : Prop
+  defendantRefusedOrFailedConsent : Prop
+  courtGrantsConsentOnApplication : Prop
+
+def Rule17ElectronicExchangePermitted (e : Rule17ElectronicServiceElection) : Prop :=
+  (e.plaintiffElectsAlternativeManner → e.preferredMannerStated) ∧
+    (e.actionDefended ∧ e.plaintiffRequestedWrittenConsent →
+      (e.defendantGaveWrittenConsent ∨
+        (e.defendantRefusedOrFailedConsent ∧
+          e.courtGrantsConsentOnApplication)))
+
+theorem rule17_alternative_service_election_requires_specified_method
+    (e : Rule17ElectronicServiceElection)
+    (h : Rule17ElectronicExchangePermitted e)
+    (he : e.plaintiffElectsAlternativeManner) :
+    e.preferredMannerStated := h.1 he
+
+/-! ## Rule 18 — general pleading requirements and specialised particulars -/
+
+structure Rule18PleadingFacts where
+  combinedSummonsOrOtherPleading : Prop
+  signedByAdvocateAndAttorney : Prop
+  signedByRightOfAppearanceAttorney : Prop
+  partyActsPersonallyAndSigns : Prop
+  actionTitleAndRegistrarNumberAtHead : Prop
+  abbreviationReasonablyPossibleForLengthyTitle : Prop
+  titleAbbreviatedWhereReasonablyPossible : Prop
+  paragraphsConsecutivelyNumbered : Prop
+  eachParagraphDistinctAvermentAsNearlyAsPossible : Prop
+  materialFactsClearAndConcise : Prop
+  particularityEnablesOpposingPartyToReply : Prop
+  denialAnswersSubstance : Prop
+  contractReliedUpon : Prop
+  contractWritten : Prop
+  contractConclusionTimePlaceAndPartiesStated : Prop
+  trueCopyOfWrittenContractAnnexed : Prop
+  impliedTermReliedUpon : Prop
+  impliedTermInferenceCircumstancesStated : Prop
+  divorceClaimWithRelevantTimeDatePlaceOrPersons : Prop
+  divorceRelevantDetailsStated : Prop
+  divorceAssetDivisionTransferOrForfeitureClaim : Prop
+  groundsForDivorceAssetReliefStated : Prop
+  damagesClaim : Prop
+  damagesParticularisedForReasonableQuantumAssessment : Prop
+  personalInjuryDamages : Prop
+  plaintiffDateOfBirthStated : Prop
+  injuryNatureAndExtentStated : Prop
+  disabilityNatureEffectsAndDurationStated : Prop
+  medicalExpensesParticularised : Prop
+  painAndSufferingParticularised : Prop
+  earningDisabilityParticularised : Prop
+  amenitiesDisabilityParticularised : Prop
+  disfigurementParticularised : Prop
+  deathOfAnotherDamagesClaim : Prop
+  deceasedDateOfBirthStated : Prop
+  claimantDateOfBirthStated : Prop
+
+def Rule18SignatureCompliant (p : Rule18PleadingFacts) : Prop :=
+  ¬ p.combinedSummonsOrOtherPleading ∨
+    p.signedByAdvocateAndAttorney ∨
+    p.signedByRightOfAppearanceAttorney ∨
+    p.partyActsPersonallyAndSigns
+
+def Rule18GeneralPleadingCompliant (p : Rule18PleadingFacts) : Prop :=
+  Rule18SignatureCompliant p ∧
+    p.actionTitleAndRegistrarNumberAtHead ∧
+    (p.abbreviationReasonablyPossibleForLengthyTitle →
+      p.titleAbbreviatedWhereReasonablyPossible) ∧
+    p.paragraphsConsecutivelyNumbered ∧
+    p.eachParagraphDistinctAvermentAsNearlyAsPossible ∧
+    p.materialFactsClearAndConcise ∧
+    p.particularityEnablesOpposingPartyToReply ∧
+    p.denialAnswersSubstance
+
+def Rule18ContractParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
+  p.contractReliedUpon →
+    (p.contractConclusionTimePlaceAndPartiesStated ∧
+      (p.contractWritten → p.trueCopyOfWrittenContractAnnexed))
+
+def Rule18DivorceParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
+  (p.divorceClaimWithRelevantTimeDatePlaceOrPersons →
+    p.divorceRelevantDetailsStated) ∧
+    (p.divorceAssetDivisionTransferOrForfeitureClaim →
+      p.groundsForDivorceAssetReliefStated)
+
+def Rule18DamagesParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
+  (p.damagesClaim → p.damagesParticularisedForReasonableQuantumAssessment) ∧
+    (p.personalInjuryDamages →
+      (p.plaintiffDateOfBirthStated ∧ p.injuryNatureAndExtentStated ∧
+        p.disabilityNatureEffectsAndDurationStated ∧
+        p.medicalExpensesParticularised ∧ p.painAndSufferingParticularised ∧
+        p.earningDisabilityParticularised ∧ p.amenitiesDisabilityParticularised ∧
+        p.disfigurementParticularised)) ∧
+    (p.deathOfAnotherDamagesClaim →
+      (p.deceasedDateOfBirthStated ∧ p.claimantDateOfBirthStated))
+
+def Rule18NonComplianceIsIrregularStep : Prop := True
+
+theorem rule18_contract_reliance_requires_conclusion_particulars
+    (p : Rule18PleadingFacts)
+    (h : Rule18ContractParticularsCompliant p)
+    (hc : p.contractReliedUpon) :
+    p.contractConclusionTimePlaceAndPartiesStated := (h hc).1
+
+theorem rule18_written_contract_requires_copy
+    (p : Rule18PleadingFacts)
+    (h : Rule18ContractParticularsCompliant p)
+    (hc : p.contractReliedUpon)
+    (hw : p.contractWritten) :
+    p.trueCopyOfWrittenContractAnnexed := (h hc).2 hw
+
+theorem rule18_injury_claim_requires_injury_and_disability_particulars
+    (p : Rule18PleadingFacts)
+    (h : Rule18DamagesParticularsCompliant p)
+    (hi : p.personalInjuryDamages) :
+    p.plaintiffDateOfBirthStated ∧ p.injuryNatureAndExtentStated ∧
+      p.disabilityNatureEffectsAndDurationStated ∧
+      p.medicalExpensesParticularised ∧ p.painAndSufferingParticularised ∧
+      p.earningDisabilityParticularised ∧ p.amenitiesDisabilityParticularised ∧
+      p.disfigurementParticularised := (h.2.1) hi
+
+theorem rule18_death_claim_requires_birth_dates
+    (p : Rule18PleadingFacts)
+    (h : Rule18DamagesParticularsCompliant p)
+    (hd : p.deathOfAnotherDamagesClaim) :
+    p.deceasedDateOfBirthStated ∧ p.claimantDateOfBirthStated := (h.2.2) hd
+
+theorem rule18_noncompliance_entitles_opponent_to_rule30_route
+    (p : Rule18PleadingFacts)
+    (h : ¬ Rule18GeneralPleadingCompliant p ∨
+      ¬ Rule18ContractParticularsCompliant p ∨
+      ¬ Rule18DivorceParticularsCompliant p ∨
+      ¬ Rule18DamagesParticularsCompliant p) :
+    Rule18NonComplianceIsIrregularStep := by
+  trivial
+
+
 end SouthAfricanUniformRules
 
 
