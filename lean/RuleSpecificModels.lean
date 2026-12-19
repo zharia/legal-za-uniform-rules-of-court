@@ -9220,6 +9220,24 @@ theorem rule68_sheriff_fee_dispute_goes_to_taxing_officer
 
 /-! ## Rule 1B — e-Justice system requirements and exception routes -/
 
+structure Rule1BSystemScope where
+  issueSummonsAndApplications : Prop
+  serviceDocumentsSubjectToSubrule17 : Prop
+  filingDocumentsAndLodgingRecords : Prop
+  hearingCasesUnderRules : Prop
+  accessElectronicCourtCaseFiles : Prop
+  appealsAndReviews : Prop
+
+def Rule1BSystemScopeCompliant (s : Rule1BSystemScope) : Prop :=
+  s.issueSummonsAndApplications ∧ s.serviceDocumentsSubjectToSubrule17 ∧
+    s.filingDocumentsAndLodgingRecords ∧ s.hearingCasesUnderRules ∧
+    s.accessElectronicCourtCaseFiles ∧ s.appealsAndReviews
+
+theorem rule1b_scope_includes_appeals_and_reviews
+    (s : Rule1BSystemScope)
+    (h : Rule1BSystemScopeCompliant s) :
+    s.appealsAndReviews := h.2.2.2.2.2
+
 structure Rule1BRegisteredUser where
   registeredUser : Prop
   maintainsEmailForDurationOfRegistration : Prop
@@ -9227,6 +9245,8 @@ structure Rule1BRegisteredUser where
   updatesChangedInformationWithinTwentyFourHours : Prop
   verifiesLegibilityAndOrientationBeforeSubmission : Prop
   receivesDocumentsOnlyInMattersPartyOrOnRecord : Prop
+  receivesOnlyFromOtherRegisteredUsersOrRegistrar : Prop
+  registrarOrCourtMaySendDocumentsThroughSystem : Prop
 
 def Rule1BRegisteredUserCompliant (u : Rule1BRegisteredUser) : Prop :=
   u.registeredUser →
@@ -9234,7 +9254,8 @@ def Rule1BRegisteredUserCompliant (u : Rule1BRegisteredUser) : Prop :=
       u.maintainsAccurateContactInformation ∧
       u.updatesChangedInformationWithinTwentyFourHours ∧
       u.verifiesLegibilityAndOrientationBeforeSubmission ∧
-      u.receivesDocumentsOnlyInMattersPartyOrOnRecord)
+      u.receivesDocumentsOnlyInMattersPartyOrOnRecord ∧
+      u.receivesOnlyFromOtherRegisteredUsersOrRegistrar)
 
 structure Rule1BPDFUpload where
   documentUploaded : Prop
@@ -9253,6 +9274,10 @@ def Rule1BPDFDocumentCompliant (u : Rule1BPDFUpload) : Prop :=
     (u.uploadedAsPDF ∧ u.compliesWithHardCopyFormattingRules ∧
       u.notLockedOrPasswordProtected ∧ u.withinMaximumSystemFileSize ∧
       u.sufficientlyLegible ∧ u.convertedOriginalFormatRetainedUntilFinalisation)
+
+def Rule1BRegistrarOrCourtMaySendDocuments
+    (u : Rule1BRegisteredUser) : Prop :=
+  u.registeredUser → u.registrarOrCourtMaySendDocumentsThroughSystem
 
 def Rule1BNonPDFExhibitCompliant (u : Rule1BPDFUpload) : Prop :=
   u.nonPDFExhibitOrAttachment →
@@ -9351,6 +9376,7 @@ def Rule1BOutageFallbackCompliant (f : Rule1BFilingTimeAndOutage) : Prop :=
 
 structure Rule1BRejectionAndService where
   registrarRejectsNonCompliantDocument : Prop
+  documentFailsRule1B4 : Prop
   rejectionReasonAndNoticeWithinFortyEightHours : Prop
   correctedDocumentResubmittedWithinOneDay : Prop
   timeLimitsRemainUnvaried : Prop
@@ -9364,7 +9390,8 @@ structure Rule1BRejectionAndService where
 
 def Rule1BRejectionCompliant (r : Rule1BRejectionAndService) : Prop :=
   r.registrarRejectsNonCompliantDocument →
-    (r.rejectionReasonAndNoticeWithinFortyEightHours ∧
+    (r.documentFailsRule1B4 ∧
+      r.rejectionReasonAndNoticeWithinFortyEightHours ∧
       r.correctedDocumentResubmittedWithinOneDay ∧ r.timeLimitsRemainUnvaried)
 
 def Rule1BServiceMethodCompliant (s : Rule1BRejectionAndService) : Prop :=
@@ -9375,15 +9402,25 @@ def Rule1BServiceMethodCompliant (s : Rule1BRejectionAndService) : Prop :=
     (s.conventionalServiceUsed ∧ s.proofOfServiceFiledWithOriginalSimultaneously))
 
 structure Rule1BServiceDeskAndAdjudication where
-  serviceDeskAssistsWithRegistrationAndSystemUse : Prop
-  serviceDeskAssistsWithScanningFilingAndAccess : Prop
+  serviceDeskExplainsHowSystemOperates : Prop
+  serviceDeskScansAndConvertsHardCopyForRegistrarIssue : Prop
+  serviceDeskScansFilesAndUploadsUnderCaseNumber : Prop
+  serviceDeskServesNonInitiatingHardCopyOnRegisteredUser : Prop
+  serviceDeskRegistersLitigants : Prop
+  serviceDeskProvidesCaseFileAccessCopiesAndTransmission : Prop
+  serviceDeskProvidesOtherSystemAssistance : Prop
   systemIssuedMatter : Prop
   matterAdjudicatedThroughSystemUnlessCourtDirectsOtherwise : Prop
   courtDirectsConventionalAdjudication : Prop
 
 def Rule1BServiceDeskCompliant (s : Rule1BServiceDeskAndAdjudication) : Prop :=
-  s.serviceDeskAssistsWithRegistrationAndSystemUse ∧
-    s.serviceDeskAssistsWithScanningFilingAndAccess
+  s.serviceDeskExplainsHowSystemOperates ∧
+    s.serviceDeskScansAndConvertsHardCopyForRegistrarIssue ∧
+    s.serviceDeskScansFilesAndUploadsUnderCaseNumber ∧
+    s.serviceDeskServesNonInitiatingHardCopyOnRegisteredUser ∧
+    s.serviceDeskRegistersLitigants ∧
+    s.serviceDeskProvidesCaseFileAccessCopiesAndTransmission ∧
+    s.serviceDeskProvidesOtherSystemAssistance
 
 def Rule1BAdjudicationRoute (s : Rule1BServiceDeskAndAdjudication) : Prop :=
   s.systemIssuedMatter →
