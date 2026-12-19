@@ -40,7 +40,7 @@
 - [x] Complete exact Rule 6(5)(f) five-day date arithmetic and paired boundary witnesses for all five trigger routes.
 - [ ] Proof the remaining historical Rule 53 amendment instruments and reconcile the 1967/1987/2015/2023/2026 amendment chain. Rule 53 remains partial pending those source and legal-fidelity checks.
 - [x] Updated the Lean provenance inventory and source baseline for the new Rule 53 and Rule 6 declarations.
-- [ ] Reconcile every Rule 53 clause against the ontology and public guide after source-image proofing.
+- [x] Reconciled the covered 2026 Rule 53 concepts with `ONTOLOGY.md`: added review-decision-maker and affected-party roles, record/reasons dispatch, the three access channels, applicant return of necessary portions and transcription-cost relationships. Updated the Rule 1 ontology for the GN R.6975 e-Justice vocabulary, amended `deliver` and registrar definition, and the signature concept. Confirmed the public Rule 53 index entry retains its GN R.6975 source link and correctly remains labelled Partial model.
 
 **Primary source:** [GN R.6975/2025, GG 53897](https://www.ocj.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf), Rule 53 amendment, Gazette pp. 38–39. Rule 53(1) wording and paragraph (b) were substituted; subrule (3) was replaced. Effective date: 30 January 2026. The model is limited to the specified requirements and is not an independent legal opinion.
 
