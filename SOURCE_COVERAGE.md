@@ -71,9 +71,9 @@ conversion and are linked to their Gazette source in the amendment register.
 | 45A | Suspension of orders by the court | 4178 | Partial model |
 | 46 | Execution – Immovable property | 4187 | Partial Rule46 immovable execution model |
 | 46A | Execution against residential immovable property | 4491 | Partial Rule46A residential execution safeguards model |
-| 47 | Security for costs | 4690 | Partial model |
+| 47 | Security for costs | 4690 | Expanded partial Rule47 security for costs model |
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
-| 48 | Review of taxation | 4723 | Partial model |
+| 48 | Review of taxation | 4723 | Expanded partial Rule48 taxation review model |
 | 49 | Civil appeals from the High Court | 4796 | Partial model |
 | 49A | Criminal appeals to the full court | 4986 | Partial model |
 | 50 | Civil appeals from magistrates’ courts | 5042 | Partial model |
