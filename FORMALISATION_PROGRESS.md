@@ -1074,3 +1074,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 68A intermediary fee/allowance tariff and Rule 69 practitioner fees/reservation fees.
 - [x] Added 38 declarations; total Lean inventory now 2,412.
 - [ ] Remaining: full exception/negative tests, source-chain verification, annual rate updates and independent legal review.
+
+### Rules 38A, 39 and 40 — referee, trial and indigent litigant procedure — 19 December 2026
+
+- [x] Rule 38A: party consent, referee identity/expertise/rates/powers, written reasons, referee suitability/availability and remuneration.
+- [x] Rule 39: plaintiff/defendant non-appearance, default, liquidated-demand evidence exception, absolution, split onus, trial record, transcript access and transfer.
+- [x] Rule 40: opponent on-notice dismissal/debarment application, court remedies and priority distribution of awarded costs.
+- [x] Added 22 declarations; total Lean inventory now 2,434.
+- [ ] Remaining: complete Rule 39 witness sequence, all Rule 38A report/implementation details, every Rule 40 exception, negative tests and independent legal review.
