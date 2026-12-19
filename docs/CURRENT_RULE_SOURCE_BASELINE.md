@@ -127,7 +127,7 @@ The Rule 53 procedure model now represents the statutory saving clause and show-
 
 The new Lean structure and extraction theorems are in lean/RuleSpecificModels.lean; declaration provenance is recorded in docs/LEAN_MODEL_PROVENANCE.md.
 
-**Scope qualification:** this is a focused predicate model, not a declaration that Rule 53 is complete. It does not yet formalise the exact date arithmetic and all Rule 6 set-down branches, nor all earlier Rule 53 amendment-history effects and source page images. The 2026 Gazette substitution of Rule 53(1) and (3) remains the current-law overlay for those clauses.
+**Scope qualification:** this is a focused predicate model, not a declaration that Rule 53 is complete. It still lacks exact Rule 6 five-day date arithmetic and negative witnesses, complete primary Gazette page-image proofing, and full earlier Rule 53 amendment-history reconciliation. The 2026 Gazette substitution of Rule 53(1) and (3) remains the current-law overlay for those clauses.
 
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
