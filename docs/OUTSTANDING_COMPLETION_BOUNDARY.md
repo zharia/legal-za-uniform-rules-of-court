@@ -234,3 +234,8 @@ Added an explicit 16-term Rule 1 definition fact model with proofs for the deliv
 ### 19 December 2026 — Rule 4 cross-border and State service
 
 Extended Rule 4 beyond domestic service methods to cover service on an attorney of record in initiating application proceedings; the subrule 3(a)/3(b) foreign-service authority routes; the named-country legal-practitioner route; sworn translations, certified copies and DIRCO transmission; foreign service proof/authentication; incoming foreign requests and Form J return; State-service statutory routing; proof filing triggers; and cross-jurisdiction sheriff return authentication. Court further-step powers are modelled as discretionary. Seventeen declarations added; inventory: 2,537. Country-specific foreign law and individual State-service statutes remain open.
+
+
+### 19 December 2026 — Rule 4 domestic return detail
+
+Added the Rule 4(1) proviso requiring the sheriff's return to state the manner and circumstances of service for residence/business, employment, domicilium, corporate and partnership routes. Three declarations added; inventory: 2,540.
