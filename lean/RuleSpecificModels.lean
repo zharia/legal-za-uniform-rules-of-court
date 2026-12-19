@@ -5719,4 +5719,87 @@ theorem rule2_other_place_threshold_confers_discretionary_power
     (h : s.otherPlaceAppearsExpedientOrInInterestsOfJustice) :
     Rule2MayDirectAtOtherPlace s := h
 
+/-- Fully populated positive witness for the encoded Rule 2 duties and
+    discretionary routes. -/
+def rule2AllConditionsWitness : Rule2CourtSittings where
+  termsAndSessionsDeterminedByChiefJustice := True
+  termsAndSessionsNoticePublishedInGazette := True
+  noticeCopyAffixedAtRegistrarNoticeBoard := True
+  civilTermOrCriminalSessionStartsOnCourtDay := True
+  nonCourtDayStartMovedToNextCourtDay := True
+  civilTermOrCriminalSessionEndsOnCourtDay := True
+  nonCourtDayEndMovedToPrecedingCourtDay := True
+  intervalBetweenTermsIsRecess := True
+  ordinaryBusinessSuspendedDuringRecess := True
+  atLeastOneJudgeAvailableDuringRecess := True
+  availableJudgePerformsDutiesDirectedByJudgePresident := True
+  judgePresidentHasDirectedBusinessForSitting := True
+  judgesSitDuringAndOutsideTermOnDirectedDays := True
+  directedSittingsDischargeBusinessDirectedByJudgePresident := True
+  otherTimeAppearsExpedientOrInInterestsOfJustice := True
+  judgePresidentDirectsSittingAtOtherTime := True
+  otherTimePowerExtendsToRecessPeriods := True
+  otherPlaceAppearsExpedientOrInInterestsOfJustice := True
+  judgePresidentDirectsSittingAtOtherPlace := True
+  otherPlaceSittingIsForHearingMatter := True
+  otherPlaceIsElsewhereThanSeatOrLocalSeat := True
+  otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 := True
+
+theorem rule2_all_conditions_positive_witness_is_valid :
+    ValidRule2CourtSittings rule2AllConditionsWitness := by
+  decide
+
+/-- Both term boundaries are deliberately non-court days; the witness
+    validates only when commencement moves forward and expiry moves back. -/
+def rule2AdjustedTermBoundaryWitness : Rule2CourtSittings :=
+  { rule2AllConditionsWitness with
+    civilTermOrCriminalSessionStartsOnCourtDay := False
+    nonCourtDayStartMovedToNextCourtDay := True
+    civilTermOrCriminalSessionEndsOnCourtDay := False
+    nonCourtDayEndMovedToPrecedingCourtDay := True }
+
+theorem rule2_adjusted_non_court_term_boundaries_are_valid :
+    ValidRule2CourtSittings rule2AdjustedTermBoundaryWitness := by
+  decide
+
+def rule2StartWithoutForwardAdjustmentWitness : Rule2CourtSittings :=
+  { rule2AdjustedTermBoundaryWitness with
+    nonCourtDayStartMovedToNextCourtDay := False }
+
+theorem rule2_rejects_non_court_start_without_forward_adjustment :
+    ¬ ValidRule2CourtSittings rule2StartWithoutForwardAdjustmentWitness := by
+  decide
+
+def rule2EndWithoutBackwardAdjustmentWitness : Rule2CourtSittings :=
+  { rule2AdjustedTermBoundaryWitness with
+    nonCourtDayEndMovedToPrecedingCourtDay := False }
+
+theorem rule2_rejects_non_court_end_without_backward_adjustment :
+    ¬ ValidRule2CourtSittings rule2EndWithoutBackwardAdjustmentWitness := by
+  decide
+
+def rule2RecessWithoutJudgeAvailabilityWitness : Rule2CourtSittings :=
+  { rule2AllConditionsWitness with
+    atLeastOneJudgeAvailableDuringRecess := False }
+
+theorem rule2_rejects_recess_without_available_judge :
+    ¬ ValidRule2CourtSittings rule2RecessWithoutJudgeAvailabilityWitness := by
+  decide
+
+def rule2OtherTimeWithoutThresholdWitness : Rule2CourtSittings :=
+  { rule2AllConditionsWitness with
+    otherTimeAppearsExpedientOrInInterestsOfJustice := False }
+
+theorem rule2_rejects_other_time_direction_without_threshold :
+    ¬ ValidRule2CourtSittings rule2OtherTimeWithoutThresholdWitness := by
+  decide
+
+def rule2OtherPlaceWithoutSection6_7Witness : Rule2CourtSittings :=
+  { rule2AllConditionsWitness with
+    otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 := False }
+
+theorem rule2_rejects_other_place_direction_without_section6_7_route :
+    ¬ ValidRule2CourtSittings rule2OtherPlaceWithoutSection6_7Witness := by
+  decide
+
 end SouthAfricanUniformRules
