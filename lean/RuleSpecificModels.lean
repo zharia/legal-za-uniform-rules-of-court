@@ -7523,7 +7523,7 @@ def Rule36JointExpertMinuteCompliant (e : Rule36ExpertNoticeAndSummary) : Prop :
   e.singleJointExpertConsidered →
     e.jointMinuteWithinTwentyDaysAfterLastExpertReport
 
-structure Rule36PlanOrPhotographNotice where
+structure Rule36PlanOrPhotographAdmissionSequence where
   intentionToTenderPlanDiagramModelOrPhotograph : Prop
   noticeWithinSixtyDaysAfterCloseOfPleadings : Prop
   inspectionOffered : Prop
@@ -7532,7 +7532,7 @@ structure Rule36PlanOrPhotographNotice where
   documentReceivableOnProductionWithoutFurtherProof : Prop
 
 def Rule36PlanOrPhotographAdmissionEffect
-    (p : Rule36PlanOrPhotographNotice) : Prop :=
+    (p : Rule36PlanOrPhotographAdmissionSequence) : Prop :=
   p.recipientFailedToAdmitWithinTenDays →
     p.documentReceivableOnProductionWithoutFurtherProof
 
