@@ -1330,3 +1330,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Updated docs/CIRCUIT_COURT_REGISTER.md with the SCA control, its effect on the evidence hierarchy and the search disposition.
 - [ ] Retrieve the missing Palm Ridge and KZN Gazette instruments (or obtain a documented archive/registrar search response); enumerate Northern Cape; page-proof all previously identified Gazette notices and reconcile subsequent amendments/current sitting calendars.
 - [ ] M0 remains In progress. The circuit register is not exhaustive and no circuit inventory exit criterion is closed by this search batch.
+
+
+## Palm Ridge — additional official confirmation and 2026 seat distinction — 19 December 2026
+
+- [x] Located the Department of Justice's July 2019 Justice Today publication, which independently describes Palm Ridge as a “Circuit seat of the High Court”. This strengthens the operational/historical evidence beyond the 2012 Ministerial opening speech.
+- [x] Cross-checked GN 7648/2026: Ekurhuleni Magisterial District, with its seat at Palm Ridge, falls within the area assigned to the Johannesburg local seat. This does not make Palm Ridge a separate High Court local seat and does not prove a section 7 circuit district.
+- [x] Updated the circuit register to distinguish High Court operational circuit-seat evidence, section 6 local-seat jurisdiction, and section 7 circuit-district establishment/boundaries.
+- [ ] The Palm Ridge section 7 establishing/continuation instrument and territorial boundary remain unverified; no completion credit is claimed.
