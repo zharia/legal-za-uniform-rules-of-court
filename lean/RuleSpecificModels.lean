@@ -11072,12 +11072,12 @@ theorem rule41a_defendant_notice_requires_form27_and_concise_reasons
 
 structure Rule9RepealStatusEvidence where
   currentConsolidatedTextMarksRule9Repealed : Prop
-  repealNoticeIdentifiedAsGNR2094_1985 : Prop
+  repealNoticeIdentifiedAsGN992_2012 : Prop
   originalGazetteNoticeImageVerified : Prop
 
 def Rule9RepealStatusRecorded (e : Rule9RepealStatusEvidence) : Prop :=
   e.currentConsolidatedTextMarksRule9Repealed ∧
-    e.repealNoticeIdentifiedAsGNR2094_1985
+    e.repealNoticeIdentifiedAsGN992_2012
 
 def Rule9PrimaryRepealSourceVerified (e : Rule9RepealStatusEvidence) : Prop :=
   Rule9RepealStatusRecorded e ∧ e.originalGazetteNoticeImageVerified
