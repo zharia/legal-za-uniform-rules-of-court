@@ -3847,7 +3847,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 16 — semantic procedure model
 
-**Declarations:** 8  
+**Declarations:** 11  
 **Rule/source references:** [Rule 16, source transcription lines 1444–1499](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1444-L1499); GN R.3397/2023, effective 19 June 2023.
 
 - structure Rule16RepresentationStatus (L12237)
@@ -3858,8 +3858,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule16FormerClientAddressAndCosts (L12295)
 - theorem rule16_withdrawing_attorney_must_notify_client_registrar_and_parties (L12303)
 - theorem rule16_failed_address_update_makes_subsequent_service_costs_recoverable (L12310)
+- theorem rule16_service_address_change_preserves_prior_valid_service (L12322)
+- theorem rule16_fax_or_email_withdrawal_notice_requires_rule4a (L12332)
+- theorem rule16_timely_new_address_must_be_notified_to_registrar_and_parties (L12340)
 
-**Proof boundary:** Models attorney appearance and service address, party termination, replacement attorney/self-representation address requirements, effective service address, attorney withdrawal notices, ten-day replacement address duty and subsequent service-cost liability. Interactions with Rule 4A/40 and all exceptional court directions remain open.
+**Proof boundary:** Models attorney appearance and service address, party termination, replacement attorney/self-representation address requirements, effective service address and preservation of prior valid service unless the court orders otherwise, attorney withdrawal notices, Rule 4A compliance when fax/e-mail is used, the former client's ten-day notification of a new address to the Registrar and all parties, and subsequent service-cost liability. Three additional theorems and negative boundary examples cover prior-service preservation, Rule 4A withdrawal communications and the ten-day address notification. Interactions with Rule 40 and all exceptional court directions remain open.
+
 
 ### lean/RuleSpecificModels.lean — Rule 19 — semantic procedure model
 
@@ -4118,21 +4122,3 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** models notice to the further person, all parties and Registrar; sheriff service; leave after commencement of an opposed hearing; copies of prior application documents or trial pleadings subject to the represented-party exception; continuation as if joined from commencement and preservation of prior valid steps; representative succession by notice unless the court orders otherwise; and a party's review application within 20 days, with the court's remedial power classified as discretionary. An integrated party-change record ties the notice, substitution, succession and review models together. Rule 15 remains partial pending complete interaction with Rule 40 and adversarial timing/remedy cases.
 
 
-### lean/RuleSpecificModels.lean — Rule 16 — representation, service addresses and withdrawal
-
-**Declarations:** 11  
-**Rule/source references:** [Rule 16, source transcription lines 1444–1499](../Uniform-Rules-of-Court.md#L1444-L1499).
-
-- structure Rule16RepresentationStatus (L12237)
-- def Rule16InitialRepresentationNoticeCompliant (L12267)
-- def Rule16TerminationNoticeCompliant (L12271)
-- def Rule16ServiceAddressEffect (L12280)
-- def Rule16AttorneyWithdrawalNoticeCompliant (L12287)
-- def Rule16FormerClientAddressAndCosts (L12295)
-- theorem rule16_withdrawing_attorney_must_notify_client_registrar_and_parties (L12303)
-- theorem rule16_failed_address_update_makes_subsequent_service_costs_recoverable (L12310)
-- theorem rule16_service_address_change_preserves_prior_valid_service (L12322)
-- theorem rule16_fax_or_email_withdrawal_notice_requires_rule4a (L12332)
-- theorem rule16_timely_new_address_must_be_notified_to_registrar_and_parties (L12340)
-
-**Proof boundary:** supplements the earlier abstract representation model with attorney notice/address, termination of authority, the 25-kilometre in-person service address and available electronic/postal/fax addresses, address-change effect, validity of prior service unless the court orders otherwise, withdrawal notice to former client/Registrar/parties, Rule 4A compliance when fax/e-mail is used, the former client's ten-day duty to notify a new service address, and subsequent-service costs subject to the court's contrary order. Three new theorems and negative boundary examples cover prior-service preservation, Rule 4A withdrawal communications and the ten-day address notification. Rule 16 remains partial pending complete interaction with Rule 40 and further edge-case coverage.
