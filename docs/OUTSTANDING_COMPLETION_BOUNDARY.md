@@ -486,5 +486,6 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Added eight declarations for medical-expense treatment, expert-calling exceptions, plan/photo non-admission consequences and medical-record copy duties.
 - [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,891 declarations.
-- [ ] Rule 36 Lean and Pages/browser validation are pending.
+- [x] Rule 36 Lean build and unfinished-proof checks passed in [run #50511968509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511968509).
+- [ ] Pages/provenance/browser validation is running in [run #50512040140](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512040140).
 - [ ] Rule 36 remains Partial pending exhaustive discretion, property prejudice/cost, expert exceptions, case-management and amendment-source coverage.
