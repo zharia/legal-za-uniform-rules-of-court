@@ -13,6 +13,7 @@
 - [x] Updated `.github/AGENTS.md`, `docs/AGENTS.md`, `forms/AGENTS.md`, `lean/AGENTS.md` and `scripts/AGENTS.md` with subtree-specific milestone gates and evidence requirements.
 - [x] Consolidated the README repository inventory so the canonical matrix, seat register, circuit register and older-tariff source register are listed in the main repository contents table.
 - [x] Confirmed the six AGENTS files are the complete set in the repository tree; no additional nested instruction files were left unaligned.
+- [x] Added all six AGENTS instruction files to the README repository index so contributors can find the applicable SOP by work area.
 - [x] Preserved the two-phase delivery sequence: M0–M9 initial completion, then A1–A8 independent audit only after M9's candidate SHA is frozen.
 
 ## M0 — canonical inventory baseline — 19 December 2026
