@@ -3729,3 +3729,23 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule40_sheriff_charges_have_first_priority_in_indigent_costs (L10931)
 
 **Proof boundary:** adds the opponent's on-notice dismissal/debarment application, court remedial discretion, and costs distribution priority (sheriff first, then taxed attorney/advocate fees pro rata where needed).
+
+### lean/RuleSpecificModels.lean — Rule 41A — complete mediation lifecycle
+
+**Declarations:** 12  
+**Rule/source references:** [Rule 41A, current source transcription lines 3695–3850](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3695-L3850); GN R.6230/2025, GG 52750, effective 4 July 2025.
+
+- structure Rule41AMediationProcess2025 (L10942)
+- def Rule41AMediationReferralPermitted (L10972)
+- def Rule41AMediationConsiderationMayBeDirected (L10975)
+- def Rule41AMediationCommencementCompliant (L10979)
+- def Rule41AMediationSuspensionAndDurationCompliant (L10984)
+- def Rule41AMediationMultiplePartyAndIssueCompliant (L10991)
+- def Rule41AMediationConfidentialityCompliant (L10998)
+- def Rule41AMediationCompletionAndMinuteCompliant (L11003)
+- def Rule41AMediationSettlementAndFeesCompliant (L11014)
+- theorem rule41a_mediation_after_trial_start_requires_leave (L11020)
+- theorem rule41a_willing_parties_may_mediate_despite_other_party_refusal (L11027)
+- theorem rule41a_joint_minute_must_be_filed_with_registrar (L11034)
+
+**Proof boundary:** models agreement and judicial direction to consider mediation, leave after trial/opposed application starts, signed election minute and mediation agreement, suspension/upliftment, 30-day completion and extension, multi-party/partial-issue mediation, confidentiality exceptions, early completion notice, 5-day extension notice, joint minute/outcome/issues/filing, without-prejudice settlement and Rule 41, and equal mediator fees. Full mediator appointment/qualification and every exceptional route remain open.
