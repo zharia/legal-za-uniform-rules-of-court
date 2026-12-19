@@ -207,10 +207,11 @@ structure Rule17SummonsFormAndParticulars where
 
 def ValidRule17SummonsFormAndParticulars
     (s : Rule17SummonsFormAndParticulars) : Prop :=
-  (s.claimIsDebtOrLiquidatedDemand → s.summonsInForm9) ∧
+  (s.claimIsDebtOrLiquidatedDemand →
+    (s.summonsInForm9 ∧ ¬ s.summonsInForm10)) ∧
   (¬ s.claimIsDebtOrLiquidatedDemand →
-    (s.summonsInForm10 ∧ s.materialFactsParticularsAnnexed ∧
-      s.particularsComplyWithRule18))
+    (s.summonsInForm10 ∧ ¬ s.summonsInForm9 ∧
+      s.materialFactsParticularsAnnexed ∧ s.particularsComplyWithRule18))
 
 theorem rule17_liquidated_demand_uses_form9
     (s : Rule17SummonsFormAndParticulars)
@@ -238,13 +239,15 @@ structure Rule17SummonsIssuance where
   sheriffReturnsSummonsToCourtThroughRegistrar : Prop
 
 def ValidRule17SummonsIssuance (s : Rule17SummonsIssuance) : Prop :=
+  (s.attorneyActsForPlaintiff ∨ s.noAttorneyActs) ∧
+  ¬ (s.attorneyActsForPlaintiff ∧ s.noAttorneyActs) ∧
   (s.attorneyActsForPlaintiff →
     (s.attorneySignsSummons ∧ s.attorneyAddressWithinTwentyFiveKm ∧
       s.attorneyPostalFaxEmailAddressesIncludedIfAvailable)) ∧
   (s.noAttorneyActs →
     (s.plaintiffSignsSummons ∧ s.plaintiffAddressWithinTwentyFiveKm ∧
       s.plaintiffPostalFaxEmailAddressesIncludedIfAvailable)) ∧
-  ((s.attorneySignsSummons ∨ s.plaintiffSignsSummons) →
+  ((s.attorneyActsForPlaintiff ∨ s.noAttorneyActs) →
     (s.registrarSignsAndIssuesSummons ∧
       s.sheriffReturnsSummonsToCourtThroughRegistrar))
 
@@ -268,9 +271,11 @@ structure Rule17ElectronicServiceConsent where
   actionDefended : Prop
   plaintiffMakesWrittenRequestForConsent : Prop
   defendantGivesWrittenConsent : Prop
+  writtenConsentAllowsFaxEmailExchange : Prop
   defendantRefusesOrFailsConsent : Prop
   plaintiffAppliesForCourtConsent : Prop
   courtGrantsConsent : Prop
+  courtOrderedConsentAllowsFaxEmailExchange : Prop
   courtSetsJustTerms : Prop
 
 def ValidRule17ElectronicServiceConsent
@@ -278,10 +283,12 @@ def ValidRule17ElectronicServiceConsent
   (s.plaintiffIndicatesAlternativeServiceManner →
     s.preferredMannerSpecified) ∧
   ((s.actionDefended ∧ s.plaintiffMakesWrittenRequestForConsent ∧
-      s.defendantGivesWrittenConsent) → s.defendantGivesWrittenConsent) ∧
+      s.defendantGivesWrittenConsent) →
+    s.writtenConsentAllowsFaxEmailExchange) ∧
   ((s.actionDefended ∧ s.plaintiffMakesWrittenRequestForConsent ∧
       s.defendantRefusesOrFailsConsent ∧ s.plaintiffAppliesForCourtConsent ∧
-      s.courtGrantsConsent) → s.courtSetsJustTerms)
+      s.courtGrantsConsent) →
+    (s.courtOrderedConsentAllowsFaxEmailExchange ∧ s.courtSetsJustTerms))
 
 def Rule17CourtConsentNormativeForce : NormativeForce := .discretionary
 
@@ -359,6 +366,14 @@ structure Rule18ContractAndSpecialParticulars where
   damagesSetOutToAssessQuantum : Prop
   personalInjuryClaim : Prop
   dateOfBirthAndInjuryParticularsStated : Prop
+  personalInjuryDateOfBirthStated : Prop
+  injuriesNatureAndExtentStated : Prop
+  disabilityNatureEffectsAndDurationStated : Prop
+  medicalCostsAndExpensesParticularised : Prop
+  painAndSufferingAndInjuriesParticularised : Prop
+  incomeDisabilityPastAndFutureLossParticularised : Prop
+  amenitiesDisabilityParticularised : Prop
+  disfigurementAndDurationParticularised : Prop
   deathDamagesClaim : Prop
   deceasedAndClaimantDatesOfBirthStated : Prop
 
@@ -375,7 +390,16 @@ def ValidRule18ContractAndSpecialParticulars
       (p.divorceAssetDivisionOrForfeitureClaim →
         p.groundsForAssetReliefStated))) ∧
   (p.damagesClaim → p.damagesSetOutToAssessQuantum) ∧
-  (p.personalInjuryClaim → p.dateOfBirthAndInjuryParticularsStated) ∧
+  (p.personalInjuryClaim →
+    (p.dateOfBirthAndInjuryParticularsStated ∧
+      p.personalInjuryDateOfBirthStated ∧
+      p.injuriesNatureAndExtentStated ∧
+      p.disabilityNatureEffectsAndDurationStated ∧
+      p.medicalCostsAndExpensesParticularised ∧
+      p.painAndSufferingAndInjuriesParticularised ∧
+      p.incomeDisabilityPastAndFutureLossParticularised ∧
+      p.amenitiesDisabilityParticularised ∧
+      p.disfigurementAndDurationParticularised)) ∧
   (p.deathDamagesClaim → p.deceasedAndClaimantDatesOfBirthStated)
 
 theorem rule18_written_contract_requires_copy_annexed
