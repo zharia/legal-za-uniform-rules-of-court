@@ -562,3 +562,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - **Completed in current batch:** withdrawal timing/consent-or-leave gate, notice, separate costs routes, abandonment effect, immediate registrar notification, and written-settlement enforcement notice.
 - **Still open:** explicit predicate for the statutory effect of costs consent as a court order; settlement enforcement where proceedings have been withdrawn; postponement/discontinuance consequences; complete amendment-chain verification; negative and boundary tests.
 - **Disposition:** Partial. The source text is the 4 July 2025 consolidation at lines 3660–3694. No claim is made that this working consolidation proves the full historical amendment chain.
+
+
+### Rule 41A — mediation completion timing correction (19 December 2026)
+
+- **Corrected:** early conclusion before 30 days now has its own notice-and-expiry path; absent earlier conclusion, suspension expires at the 30-day deemed-completion point. Extension notice remains due to all parties within five days of the order.
+- **Source:** supplied consolidation, Rule 41A(7)(b), (8)(a)–(c), lines 3787–3815; current overlay GN R.6230/2025, effective 4 July 2025.
+- **Still open:** mediator/party-role semantics, full primary Gazette page proof, Rule 37A interaction and adversarial tests.
+- **Disposition:** Partial.
