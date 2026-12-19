@@ -1097,3 +1097,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added current GN R.6230/2025 mediation process: agreement/referral, leave after trial start, joint minute and mediation agreement, suspension/upliftment, 30-day completion/extension, multi-party/issue mediation, confidentiality, completion notice, five-day joint minute, settlement and fee allocation.
 - [x] Added 14 declarations including two proved Form 27 notice theorems; total Lean inventory now 2,448.
 - [ ] Remaining: mediator appointment/qualification, all exceptions and complete Rule 37A/Rule 41 interactions.
+
+
+### Rule 9 — repealed status and primary-source boundary — 19 December 2026
+
+- [x] Added a four-declaration status model so Rule 9 cannot be mistaken for current operative procedure.
+- [x] Corrected the final repeal instrument in the semantic register: GN 992/2012, effective 1 January 2013.
+- [x] Added the declarations to the provenance inventory and raised the build guard to 2,452.
+- [ ] Remaining: inspect the original Gazette notice image and reconstruct the earlier Rule 9 amendment/repeal chain. The primary-source predicate is intentionally not asserted as proved.
