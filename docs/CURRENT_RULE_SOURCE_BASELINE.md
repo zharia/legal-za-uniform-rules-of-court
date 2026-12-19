@@ -48,6 +48,10 @@ A source-fidelity correction reversed an implication in the earlier filing-recei
 
 Rule 1B(10)(b) is now separately modelled: where a case commenced before e-Justice operation is moved to the system by party agreement or judicial direction, each party must scan/convert hard-copy documents to PDF and upload them. This is distinct from the default channel rule for new cases and the legacy-case right to remain conventional absent agreement or direction.
 
+## Rule 4A subsequent-document service — GN R.6975/2025
+
+Rule 4A(1), as substituted by GN R.6975, permits one or more service methods for subsequent documents (excluding initiating process under Rule 4(1)(a)): hand at the physical service address; registered post to the postal address; facsimile or electronic mail to the respective addresses provided under the cross-referenced Rules 6(5)(b), 6(5)(d)(i), 17(3), 19(3) or 34(8). The Lean model now binds each method to its matching address-presence predicate instead of a generic “correct address” flag. Rule 4A(5) was repealed and is not treated as an operative provision.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
