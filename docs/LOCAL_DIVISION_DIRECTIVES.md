@@ -67,3 +67,13 @@ A fresh search of the Judiciary's directive listings exposed current instruments
 - **North West:** the official index lists the 1 October 2024 base Practice Directive and Amendment 1 of 2026. The 2026 amendment's face text states that it replaces previous directives, but the Judiciary-hosted filename includes “Draft”; the repository retains this provenance discrepancy as an open archival-verification issue. Official index: https://www.judiciary.org.za/index.php/courts/high-courts/north-west-division-of-the-high-court/directives.
 
 These are discovery and currency updates, not assertions that the full instruments have been transcribed or semantically formalised.
+
+
+### Additional index records retrieved on 19 December 2026
+
+The official Judiciary all-pages indexes additionally show:
+- Gauteng: 12 October 2026 SIC roll direction; 28 October 2026 unopposed-motion direction; and 16 November 2026 recirculation of the 6 October 2025 Commercial Court arbitration-dispute directive. These require individual duration/scope/supersession classification before inclusion in any consolidated local procedure.
+- Mpumalanga: 13 November 2026 Civil Trial Allocation Roll for 23 November 2026. This is a dated roll notice, not a generally applicable amendment to the Division's practice directions. Preserve only as historical calendar/roll evidence where relevant.
+- Western Cape: 21 August 2026 replacement/additions entry remains visible in the official Division index, but the primary attachment still requires retrieval and page proof.
+
+Official discovery indexes: [Gauteng all pages](https://www.judiciary.org.za/index.php/judiciary/directives/high-court-of-south-africa/gauteng-division-of-the-high-court?showall=1), [Western Cape](https://www.judiciary.org.za/index.php/judiciary/directives/high-court-of-south-africa/western-cape-division-of-the-high-court), [cross-Division directives](https://www.judiciary.org.za/index.php/news-category/73-directives).
