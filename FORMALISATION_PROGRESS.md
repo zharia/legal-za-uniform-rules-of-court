@@ -652,3 +652,11 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Added a theorem extracting the simultaneous proof requirement from a valid non-registered, non-sheriff service route. The sheriff exception regression remains explicit.
 - [x] Updated the declaration provenance inventory and CI count to 1,655 Lean declarations across seven modules.
 - [ ] Full Rule 1B subrules (2)–(16), all related timing/technical fallback/retention/filing effects and Rule 3 interactions remain outstanding.
+
+
+## Rule 54 / Form 16B primary-source cross-check — 19 December 2026
+
+- [x] Compared the complete Rule 54 replacement and Form 16B pages in GN R.7531/2026, GG 54757, pp. 238–246. Corrected the official Gazette link in the Form 16B transcription.
+- [x] Identified a substantive Rule-to-form mismatch: Rule 54(8)(d)(iv)–(v) requires audiovisual-coordinator contact details and DPP name/contact details, while Form 16B expressly labels State Advocate and Court Manager contact fields but no DPP or audiovisual coordinator field.
+- [x] Preserved the promulgated form transcription without silently inserting unpromulgated fields. Recorded the discrepancy in the form source audit and current Rule source baseline. The Rule model separately encodes the Rule's contact requirements.
+- [ ] The mismatch requires independent practitioner interpretation and may require a Rules Board correction. The 39-field transcription is not a substitute for resolving this legal inconsistency.
