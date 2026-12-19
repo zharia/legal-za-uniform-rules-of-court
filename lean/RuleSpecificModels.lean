@@ -9139,6 +9139,32 @@ theorem rule67a_unspecified_scale_defaults_to_scale_a
   · exact ha
 
 
+
+/-! ## Rule 71 — repeal of former provincial and local division rules -/
+
+structure Rule71RepealScope where
+  ruleMadeUnderRepealedLawOrSpecifiedSuperiorCourtsActProvision : Prop
+  regulatedProvincialOrLocalDivisionProceedings : Prop
+  ruleExpresslyPreservedInAppendedSchedule : Prop
+  repealedByCurrentRule71 : Prop
+
+def Rule71RepealApplies (r : Rule71RepealScope) : Prop :=
+  r.ruleMadeUnderRepealedLawOrSpecifiedSuperiorCourtsActProvision ∧
+    r.regulatedProvincialOrLocalDivisionProceedings ∧
+    ¬ r.ruleExpresslyPreservedInAppendedSchedule →
+      r.repealedByCurrentRule71
+
+theorem rule71_appended_schedule_exception_preserves_rule
+    (r : Rule71RepealScope)
+    (h : Rule71RepealApplies r)
+    (hpreserved : r.ruleExpresslyPreservedInAppendedSchedule) :
+    ¬ (r.ruleMadeUnderRepealedLawOrSpecifiedSuperiorCourtsActProvision ∧
+      r.regulatedProvincialOrLocalDivisionProceedings ∧
+      ¬ r.ruleExpresslyPreservedInAppendedSchedule) := by
+  intro hscope
+  exact hscope.2.2 hpreserved
+
+
 end SouthAfricanUniformRules
 
 
