@@ -3749,6 +3749,77 @@ theorem rule49_reinstatement_requires_application_and_good_cause
       r.applicationByAppellantOrCrossAppellant ∧
       r.goodCauseShown := h hReinstated
 
+/-! Rule 49(16)–(18), GN R.2642/1987, GG 11045, pp. 28–29:
+special service in intellectual-property statutory appeals, statutory
+procedure priority, and urgent-appeal direction by the Judge President. -/
+
+inductive Rule49IntellectualPropertyAppealAct
+  | patentsAct1978
+  | tradeMarksAct1963
+  deriving DecidableEq, Repr
+
+structure Rule49IntellectualPropertyAgentService where
+  appealUnderAct : Rule49IntellectualPropertyAppealAct
+  respondentRepresentedByRelevantAgentInProceedings : Prop
+  noticeServedOnRelevantAgent : Prop
+
+def ValidRule49IntellectualPropertyAgentService
+    (s : Rule49IntellectualPropertyAgentService) : Prop :=
+  s.noticeServedOnRelevantAgent →
+    s.respondentRepresentedByRelevantAgentInProceedings
+
+theorem rule49_ip_notice_may_use_relevant_representative_agent
+    (s : Rule49IntellectualPropertyAgentService)
+    (h : ValidRule49IntellectualPropertyAgentService s)
+    (hServed : s.noticeServedOnRelevantAgent) :
+    s.respondentRepresentedByRelevantAgentInProceedings := h hServed
+
+structure Rule49StatutoryAppealScope2026 where
+  appealFromSupremeCourtUnderStatute : Prop
+  statutePrescribesProcedureForMatter : Prop
+  matterNotRegulatedByStatute : Prop
+  Rule49ProcedureAppliedToUnregulatedMatter : Prop
+  statutoryProcedureAppliedToRegulatedMatter : Prop
+
+def ValidRule49StatutoryAppealScope2026
+    (s : Rule49StatutoryAppealScope2026) : Prop :=
+  (s.appealFromSupremeCourtUnderStatute ∧
+    s.matterNotRegulatedByStatute →
+      s.Rule49ProcedureAppliedToUnregulatedMatter) ∧
+  (s.appealFromSupremeCourtUnderStatute ∧
+    s.statutePrescribesProcedureForMatter →
+      s.statutoryProcedureAppliedToRegulatedMatter)
+
+theorem rule49_applies_to_statutory_appeal_only_for_unregulated_matter
+    (s : Rule49StatutoryAppealScope2026)
+    (h : ValidRule49StatutoryAppealScope2026 s)
+    (hStatutoryAppeal : s.appealFromSupremeCourtUnderStatute)
+    (hGap : s.matterNotRegulatedByStatute) :
+    s.Rule49ProcedureAppliedToUnregulatedMatter :=
+  h.1 ⟨hStatutoryAppeal, hGap⟩
+
+structure Rule49UrgentAppealDirection2026 where
+  contemplatedAppeal : Prop
+  judgePresidentConsultsConcernedParties : Prop
+  judgePresidentDirectsUrgentDisposal : Prop
+  urgentDisposalTimeAndMannerSpecified : Prop
+
+def ValidRule49UrgentAppealDirection2026
+    (u : Rule49UrgentAppealDirection2026) : Prop :=
+  u.judgePresidentDirectsUrgentDisposal →
+    (u.contemplatedAppeal ∧
+      u.judgePresidentConsultsConcernedParties ∧
+      u.urgentDisposalTimeAndMannerSpecified)
+
+theorem rule49_urgent_direction_requires_consultation_and_time_manner
+    (u : Rule49UrgentAppealDirection2026)
+    (h : ValidRule49UrgentAppealDirection2026 u)
+    (hUrgent : u.judgePresidentDirectsUrgentDisposal) :
+    u.contemplatedAppeal ∧
+      u.judgePresidentConsultsConcernedParties ∧
+      u.urgentDisposalTimeAndMannerSpecified := h hUrgent
+
+
 
 
 /-! Rule 49(10), GN R.6975/2025: special-case appeal by agreement on an
