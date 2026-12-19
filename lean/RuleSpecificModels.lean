@@ -8859,29 +8859,61 @@ structure Rule46ImmovableExecution where
   registrarGrantedJudgmentUnderRule31Subrule5 : Prop
   writIssued : Prop
   writHasFullPropertyDescriptionDistrictAndPhysicalAddress : Prop
-  writHasTitleDeedErfOrSectionalTitleIdentifiers : Prop
+  writHasTitleDeedNumber : Prop
+  writHasErfOrSectionalTitleUnitNumber : Prop
+  propertyHasExclusiveUseArea : Prop
+  writHasExclusiveUseAreaIdentifier : Prop
   sheriffOfPropertyDistrictAttaches : Prop
   writSubstantiallyInForm20 : Prop
   noticeSubstantiallyInForm20A : Prop
   noticeServedOnOwnerAndRegistrar : Prop
+  ownerNoticeServedAccordingToRule4 : Prop
+  registrarNoticeServedAccordingToRule4 : Prop
+  registrarNoticeByRegisteredPrepaidLetterAndPosted : Prop
   propertyOccupiedByPersonOtherThanOwner : Prop
   occupierOtherThanOwnerServed : Prop
-  registrarServedByRegisteredPrepaidLetter : Prop
+  occupierNoticeServedAccordingToRule4 : Prop
   noticeDrawsAttentionToRule46Subrule8a3 : Prop
+  saleSubjectToRule46AAndAnyCourtOrder : Prop
   propertySubjectToPreferentClaim : Prop
-  preferentCreditorsAndMunicipalityAndBodyCorporateNotified : Prop
+  preferentCreditorsNotified : Prop
+  propertyRated : Prop
+  localAuthorityNotifiedIfRated : Prop
+  propertySectionalTitle : Prop
+  bodyCorporateNotifiedIfSectionalTitle : Prop
+  noticeCallsForReservePriceOrWrittenNoReserveAgreement : Prop
   reservePriceOrNoReserveAgreementWithinTenDays : Prop
-  impossibleToNotifyOrNoResponse : Prop
+  proofOfStipulationOrAgreementProvidedToSheriff : Prop
+  sheriffSatisfiedNotificationImpossible : Prop
+  sheriffSatisfiedNotifiedPreferentCreditorFailedToStipulateOrAgree : Prop
   saleAtLeastFortyFiveDaysAfterAttachmentNotice : Prop
+  specialLeaveOfMagistrateForEarlierSale : Prop
+  allOtherSheriffsInformedForthwithOfSaleDayAndPlace : Prop
+  electronicAuctionMayRunSimultaneouslyWithPhysicalAuction : Prop
+  auctionCompliesWithConsumerProtectionAct : Prop
+  saleNoticeContainsDescriptionImprovementsDistrictAddressTimePlaceAndInspection : Prop
+  executionCreditorSuppliesCopiesOfSaleNoticeAsSheriffRequires : Prop
   saleNoticePublishedInGazetteAndLocalNewspaperFiveToFifteenDaysBeforeSale : Prop
+  executionCreditorProvidesPhotocopiesOfPublishedNoticesToSheriff : Prop
   saleNoticeSentToMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale : Prop
+  saleNoticeSentToAllOtherSheriffsTenDaysBeforeSale : Prop
   saleNoticeAffixedAtCourtAndSalePlaceTenDaysBeforeSale : Prop
   conditionsOfSalePreparedThirtyFiveDaysBeforeSale : Prop
+  conditionsOfSaleSubstantiallyForm21AndSubmittedToSheriff : Prop
+  courtOrderedAdditionalConditionsExist : Prop
+  courtOrderedConditionsIncludedInSaleConditions : Prop
   interestedPartyMayAmendConditionsTwentyFiveDaysBeforeSale : Prop
   sheriffSettlesConditionsTwentyDaysBeforeSale : Prop
+  saleAndConditionsComplyWithConsumerProtectionAct : Prop
+  executionCreditorSuppliesThreeCopiesOfConditionsToSheriff : Prop
   conditionsAvailableForInspectionFifteenDaysBeforeSale : Prop
+  sheriffFurnishesConditionsCopyToOtherSheriffsForthwith : Prop
   conditionsServedOnDebtorFifteenDaysBeforeSale : Prop
+  interestedPartyAppliesForConditionsModification : Prop
+  modificationApplicationOnTwentyFourHoursNoticeToKnownAffectedParties : Prop
+  magistrateHasPowerToModifyConditionsAndOrderCosts : Prop
   publicAuctionConducted : Prop
+  propertySoldToHighestBidder : Prop
   purchaseMoneyHeldInSheriffTrustUntilTransfer : Prop
   distributionPlanWithinTenDaysAfterTransfer : Prop
   planOpenForInspectionFifteenDays : Prop
@@ -8896,34 +8928,66 @@ def Rule46WritMayIssue (e : Rule46ImmovableExecution) : Prop :=
 
 def Rule46WritContentCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.writHasFullPropertyDescriptionDistrictAndPhysicalAddress ∧
-    e.writHasTitleDeedErfOrSectionalTitleIdentifiers
+    e.writHasTitleDeedNumber ∧ e.writHasErfOrSectionalTitleUnitNumber ∧
+    (¬ e.propertyHasExclusiveUseArea ∨ e.writHasExclusiveUseAreaIdentifier)
 
 def Rule46AttachmentCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.sheriffOfPropertyDistrictAttaches ∧ e.writSubstantiallyInForm20 ∧
     e.noticeSubstantiallyInForm20A ∧
     e.noticeServedOnOwnerAndRegistrar ∧
+    e.ownerNoticeServedAccordingToRule4 ∧
+    (e.registrarNoticeServedAccordingToRule4 ∨
+      e.registrarNoticeByRegisteredPrepaidLetterAndPosted) ∧
     (e.propertyOccupiedByPersonOtherThanOwner →
-      e.occupierOtherThanOwnerServed) ∧
+      (e.occupierOtherThanOwnerServed ∧ e.occupierNoticeServedAccordingToRule4)) ∧
     e.noticeDrawsAttentionToRule46Subrule8a3
 
 def Rule46PreferentSaleGate (e : Rule46ImmovableExecution) : Prop :=
-  e.propertySubjectToPreferentClaim →
-    (e.impossibleToNotifyOrNoResponse ∨
-      (e.preferentCreditorsAndMunicipalityAndBodyCorporateNotified ∧
-        e.reservePriceOrNoReserveAgreementWithinTenDays))
+  e.saleSubjectToRule46AAndAnyCourtOrder ∧
+    (e.propertySubjectToPreferentClaim →
+      ((e.preferentCreditorsNotified ∧
+        (¬ e.propertyRated ∨ e.localAuthorityNotifiedIfRated) ∧
+        (¬ e.propertySectionalTitle ∨ e.bodyCorporateNotifiedIfSectionalTitle) ∧
+        e.noticeCallsForReservePriceOrWrittenNoReserveAgreement ∧
+        e.reservePriceOrNoReserveAgreementWithinTenDays ∧
+        e.proofOfStipulationOrAgreementProvidedToSheriff) ∨
+        e.sheriffSatisfiedNotificationImpossible ∨
+        (e.preferentCreditorsNotified ∧
+          e.sheriffSatisfiedNotifiedPreferentCreditorFailedToStipulateOrAgree)))
 
 def Rule46SaleNoticeAndTimingCompliant (e : Rule46ImmovableExecution) : Prop :=
-  e.saleAtLeastFortyFiveDaysAfterAttachmentNotice ∧
+  (e.saleAtLeastFortyFiveDaysAfterAttachmentNotice ∨
+    e.specialLeaveOfMagistrateForEarlierSale) ∧
+    e.allOtherSheriffsInformedForthwithOfSaleDayAndPlace ∧
+    e.auctionCompliesWithConsumerProtectionAct ∧
+    e.saleNoticeContainsDescriptionImprovementsDistrictAddressTimePlaceAndInspection ∧
+    e.executionCreditorSuppliesCopiesOfSaleNoticeAsSheriffRequires ∧
     e.saleNoticePublishedInGazetteAndLocalNewspaperFiveToFifteenDaysBeforeSale ∧
+    e.executionCreditorProvidesPhotocopiesOfPublishedNoticesToSheriff ∧
     e.saleNoticeSentToMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale ∧
-    e.saleNoticeAffixedAtCourtAndSalePlaceTenDaysBeforeSale
+    e.saleNoticeSentToAllOtherSheriffsTenDaysBeforeSale ∧
+    e.saleNoticeAffixedAtCourtAndSalePlaceTenDaysBeforeSale ∧
+    e.publicAuctionConducted ∧ e.propertySoldToHighestBidder ∧
+    Rule46PreferentSaleGate e
 
 def Rule46ConditionsOfSaleCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.conditionsOfSalePreparedThirtyFiveDaysBeforeSale ∧
+    e.conditionsOfSaleSubstantiallyForm21AndSubmittedToSheriff ∧
+    (e.courtOrderedAdditionalConditionsExist →
+      e.courtOrderedConditionsIncludedInSaleConditions) ∧
     e.interestedPartyMayAmendConditionsTwentyFiveDaysBeforeSale ∧
     e.sheriffSettlesConditionsTwentyDaysBeforeSale ∧
+    e.saleAndConditionsComplyWithConsumerProtectionAct ∧
+    e.executionCreditorSuppliesThreeCopiesOfConditionsToSheriff ∧
     e.conditionsAvailableForInspectionFifteenDaysBeforeSale ∧
+    e.sheriffFurnishesConditionsCopyToOtherSheriffsForthwith ∧
     e.conditionsServedOnDebtorFifteenDaysBeforeSale
+
+def Rule46ConditionsModificationRouteCompliant
+    (e : Rule46ImmovableExecution) : Prop :=
+  e.interestedPartyAppliesForConditionsModification →
+    (e.modificationApplicationOnTwentyFourHoursNoticeToKnownAffectedParties ∧
+      e.magistrateHasPowerToModifyConditionsAndOrderCosts)
 
 def Rule46DistributionCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.purchaseMoneyHeldInSheriffTrustUntilTransfer ∧
@@ -8945,8 +9009,10 @@ theorem rule46_conditions_of_sale_have_staged_deadlines
     (h : Rule46ConditionsOfSaleCompliant e) :
     e.conditionsOfSalePreparedThirtyFiveDaysBeforeSale ∧
       e.sheriffSettlesConditionsTwentyDaysBeforeSale ∧
-      e.conditionsServedOnDebtorFifteenDaysBeforeSale :=
-  ⟨h.1, h.2.2.1, h.2.2.2.2⟩
+      e.conditionsServedOnDebtorFifteenDaysBeforeSale := by
+  rcases h with ⟨h35, _hForm21, _hCourt, _hFurther, h20, _hCPA, _hCopies,
+    _hInspection, _hSheriffs, h15⟩
+  exact ⟨h35, h20, h15⟩
 
 
 /-! ## Rule 46 — sheriff's execution powers, purchaser default and distribution review -/
