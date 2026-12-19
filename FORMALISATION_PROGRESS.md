@@ -884,3 +884,10 @@ Created `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md` as a complete inventory o
 ### GN R.2164/1987 primary-source closure
 
 Inspected the English text of Government Gazette 10958, 2 October 1987, p. 34. Clause 42 substitutes Rule 70(10) with a 35% increase excluding tariff Section I; clause 43(2) expressly commences that clause on 2 November 1987. Added a typed historical model and theorem to `lean/CriminalAndTariffModels.lean`, with provenance in `docs/LEAN_MODEL_PROVENANCE.md` and corrected the amendment impact/completion records. This is a historical source closure, not a claim that Rule 70's entire historical or current tariff has been audited.
+
+
+### 91-Rule scope and GN R.2164/1987 source verification update
+
+The 91-identifier semantic register is now committed at `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. It is an inventory and acceptance contract, not a claim that the 91 Rules are complete. It records each Rule's baseline source location/overlay, structural marker inventory, existing Lean coverage (partial only), and version qualification. The register makes explicit that no Rule may be marked complete without clause-level source traceability, exception/deadline/consequence modelling, negative and boundary tests, and independent practitioner review.
+
+GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 34, clause 42 substitutes Rule 70(10) with a 35% increase excluding tariff Section I; clause 43(2) makes that substitution effective 2 November 1987. The remaining historical tariff-source gaps are five: R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985. This does not close full amendment-chain verification across all 91 Rules.
