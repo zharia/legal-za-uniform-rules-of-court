@@ -23,6 +23,18 @@ The original five notices must still be retrieved for impact proof.
 
 **Independent later recital:** [GN R.6753/2025, Government Gazette 53572, 24 October 2025](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf#page=1) and [GN R.5560/2024, Government Gazette 51627, 22 November 2024](https://justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf#page=1). These recitals corroborate the amendment-chain identities/dates but do not replace the five original instruments.
 
+## GN R.3553/1969 — more detailed impact evidence, original Gazette still outstanding
+
+The original Gazette 2543 scan has not been located, but the LawLibrary/AfricanLII annotated 1965 consolidation now supplies a more granular, versioned impact trail:
+- Rule 34(10) was added by section 1: an insurance company could lodge an acceptable guarantee instead of paying the relevant sum into court, with payment to the plaintiff following acceptance and a judgment route on non-payment.
+- Rule 70(11) was added by section 2: a tariff-wide uplift for costs taxed and allowed (excluding Section I). A separate annotated consolidation snapshot records the initial uplift as 50%; the later consolidated text records 100% and says the subrule was amended by GN R.1546/1978. The exact transition must be checked against the two original Gazettes.
+- Attorney tariff item 8 was amended by section 5.
+- The notary-public tariff paragraph (a) was substituted by section 10.
+
+Discovery references: [LawLibrary/AfricanLII consolidated Rule 34 text](https://media.lawlibrary.org.za/media/legislation/301860/source_file/f9889ef43d2768f3/1965-r48.pdf#page=57); [Rule 70(11) historical snapshot showing 50%](https://media.lawlibrary.org.za/media/legislation/301714/source_file/3938550af9c7ff1f/1965-r48.pdf#page=100); [later Rule 70(11) consolidation showing the amended 100% text](https://media.lawlibrary.org.za/media/legislation/301860/source_file/f9889ef43d2768f3/1965-r48.pdf#page=98); [attorney tariff item 8 annotation](https://media.lawlibrary.org.za/media/legislation/301974/source_file/40beefe6fa41b37c/1965-r48.pdf#page=104); [notary tariff paragraph (a) annotation](https://media.lawlibrary.org.za/media/legislation/300601/source_file/0570e137cf409e5d/1965-r48.pdf#page=118).
+
+These are annotated consolidations, not the 1969 Gazette itself. They permit a provisional provision-level impact map but do not certify the precise amending language, the initial tariff percentage, commencement mechanics, or all collateral changes. Preserve the original Gazette scan/page-proof blocker.
+
 ## Independent secondary-consolidation cross-check
 
 [Sabinet Discover's High Court Rules consolidation](https://discover.sabinet.co.za/pages/rules-of-court-high-court) independently records the following rule-level history:
