@@ -865,3 +865,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 
 - [x] Retrieved the Gazette 10212 reproduction and inspected the English operative amendment on printed p. 4. GN R.810/1986, dated 2 May 1986, expressly substitutes “0,35” for “0,30” in paragraph (a) of item 3 of the Rule 68 tariff. The amendment impact map now records the exact tariff item and primary Gazette reproduction rather than attributing this impact solely to a later consolidated annotation.
 - [ ] Five other older tariff impact attributions still require primary Gazette proof: GN R.639/1975, R.2527/1980, R.500/1982 and R.1077/1983 (Rule 68), and R.2094/1985 (Rule 70(10)).
+
+
+## GN R.810/1986 historical tariff model — 19 December 2026
+
+- [x] Added a source-specific Lean record for GN R.810/1986, GG 10212, p. 4, preserving the exact Rule 68 item 3(a) substitution from 0.30 to 0.35 (35 cents). The historical event is explicitly separated from the current 2025 sheriff tariff rates.
+- [x] Added a theorem fixing the old/new rate pair and updated the provenance guard and inventory to 1,764 declarations. Lean and Pages workflows were queued on the source/provenance commits; their final outcomes are to be recorded after completion.
+- [ ] Five earlier historical tariff amendment instruments remain to be verified against primary Gazette texts.
