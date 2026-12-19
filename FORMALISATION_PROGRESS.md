@@ -1319,3 +1319,14 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Reconciled `AMENDMENT_REGISTER.md`'s stale historical-source verification tally with the detailed impact map: six older notices have Gazette-reproduction checks and five remain secondary-source-only. No primary-source status was promoted without evidence.
 - [x] Added two explicit historical identity discrepancies to `docs/AMENDMENT_CHRONOLOGY.md`: GN R.2170/R.2171 (Gazette 8405) and the distinction between GN R.3553's recorded effective date and the later Gazette preamble's notice date. The underlying 1982 and 1969 Gazettes still require inspection; no silent normalisation was made.
 - [ ] The remaining completion boundary is unchanged in substance: full primary-source reconciliation, all-form image proofing, exhaustive Rule/subrule semantics, complete local directives, practitioner review and manual deployed-site acceptance are not self-certifiable from this documentation-only batch.
+
+
+## Circuit-court jurisdiction research — SCA control and targeted search — 19 December 2026
+
+- [x] Read and incorporated the Supreme Court of Appeal's Mhlongo v Mokoena [2022] ZASCA 78, paras 9–16, as a controlling distinction between section 6(3) Division jurisdiction, section 7(1) circuit-district establishment/boundaries, and administrative/sitting powers under sections 6(7) and 8(6).
+- [x] Recorded that the SCA declared clause 1 of Gauteng Division Practice Directive No. 1 of 2015 null and void ab initio; a practice directive cannot displace the Minister's statutory determination of a Division's territorial area. Kept the directive, the earlier Gauteng circuit arrangements, and the later GN 956/2017 section 7 notice as distinct instruments.
+- [x] Reaffirmed the evidential rule for all nine Divisions: speeches, court directories, court rolls, practice directives and operational reports can identify leads or sitting venues, but do not prove a section 7 district boundary without the establishing/amending Gazette notice.
+- [x] Ran another targeted search for Palm Ridge's High Court circuit Gazette authority, KZN Judge President section 7 notices and Northern Cape circuit notices. No new primary Gazette instrument was located; no absence/no-district conclusion is drawn.
+- [x] Updated docs/CIRCUIT_COURT_REGISTER.md with the SCA control, its effect on the evidence hierarchy and the search disposition.
+- [ ] Retrieve the missing Palm Ridge and KZN Gazette instruments (or obtain a documented archive/registrar search response); enumerate Northern Cape; page-proof all previously identified Gazette notices and reconcile subsequent amendments/current sitting calendars.
+- [ ] M0 remains In progress. The circuit register is not exhaustive and no circuit inventory exit criterion is closed by this search batch.
