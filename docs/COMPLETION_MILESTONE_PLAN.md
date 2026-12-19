@@ -18,11 +18,11 @@ This plan separates the **initial completion work** from a later, comprehensive 
 
 ## M0 — Baseline and exhaustive inventory
 
-**Work:** reconcile the 91 Rule identifiers; every Schedule and the 38 active forms; historical forms and tariffs; all amendment chronology entries; all nine Division indexes and seats. Give every Rule, form, instrument and directive a stable inventory row with source, date, status, model, tests and open issues. Resolve known source-identity discrepancies (including GN R.2170/R.2171 and GN R.3553) or record why primary evidence is unavailable.
+**Work:** reconcile the 91 Rule identifiers; every Schedule and the 38 active forms; historical forms and tariffs; all amendment chronology entries; all nine Division indexes and seats. Give every Rule, form, instrument and directive a stable inventory row with source, date, status, model, tests and open issues. Resolve known source-identity/date discrepancies, distinguish instrument identity from operative-impact proof, and record any source limitations. GN R.2171 identity and GN R.3553's separate publication/commencement dates have been reconciled; original Gazette 2543 proof and five older tariff impact proofs remain open.
 
-**Deliverables:** [canonical completion matrix](MASTER_COMPLETION_MATRIX.md); source-gap register; reconciled Rule/form/instrument/Division inventory; seat-level scope register; frozen baseline SHA. The matrix is the object-level index; specialist registers remain the evidence records.
+**Deliverables:** [canonical completion matrix](MASTER_COMPLETION_MATRIX.md); [High Court seat register](HIGH_COURT_SEAT_REGISTER.md); [section 7 circuit-court register](CIRCUIT_COURT_REGISTER.md); [older tariff source reconciliation](OLDER_TARIFF_SOURCE_RECONCILIATION.md); source-gap register; reconciled Rule/form/instrument/Division inventory; seat-level scope register; frozen baseline SHA. The first four are linked specialist records; they do not by themselves satisfy the M0 exit criteria. The matrix is the object-level index; specialist registers remain the evidence records.
 
-**Exit:** every in-scope object is accounted for; no item is marked complete merely because a source or model file exists.
+**Exit:** every in-scope object is accounted for; each Division's main/local seats and section 7 circuit districts are separately classified; every instrument has distinct identity, publication, commencement and impact-evidence dispositions; no item is marked complete merely because a source or model file exists; the live tree and evidence links are reconciled and a baseline SHA is frozen.
 
 ## M1 — Foundational Rules (Rules 1–18)
 
