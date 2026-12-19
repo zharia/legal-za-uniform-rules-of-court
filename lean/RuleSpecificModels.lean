@@ -3618,13 +3618,17 @@ structure EJusticeServiceDeskAssistance where
   filingAndLodgingAssisted : Prop
   registrationAssisted : Prop
   caseFileAccessAndCopyRequestsAssisted : Prop
+  serviceOfNonInitiatingHardCopyOnRegisteredUserAssisted : Prop
+  otherRequiredSystemAssistanceProvided : Prop
 
 def ValidEJusticeServiceDeskAssistance
     (a : EJusticeServiceDeskAssistance) : Prop :=
   a.userNeedsHelpWithSystem →
     (a.systemOperationExplained ∧ a.scanningAndPDFConversionAssisted ∧
       a.filingAndLodgingAssisted ∧ a.registrationAssisted ∧
-      a.caseFileAccessAndCopyRequestsAssisted)
+      a.caseFileAccessAndCopyRequestsAssisted ∧
+      a.serviceOfNonInitiatingHardCopyOnRegisteredUserAssisted ∧
+      a.otherRequiredSystemAssistanceProvided)
 
 
 
