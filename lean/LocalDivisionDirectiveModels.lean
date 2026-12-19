@@ -550,8 +550,8 @@ structure GautengCivilTrialDateRequest where
 def ValidGautengCivilTrialDateRequest
     (r : GautengCivilTrialDateRequest) : Prop :=
   if r.civilTrial then
-    r.accreditedMediatorReportProvided ∨
-      (r.commercialCourtCertified ∧ r.judicialCaseManagerReportProvided)
+    r.accreditedMediatorReportProvided = true ∨
+      (r.commercialCourtCertified = true ∧ r.judicialCaseManagerReportProvided = true)
   else True
 
 theorem gauteng_civil_trial_date_requires_mediation_report
