@@ -1105,3 +1105,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Corrected the final repeal instrument in the semantic register: GN 992/2012, effective 1 January 2013.
 - [x] Added the declarations to the provenance inventory and raised the build guard to 2,452.
 - [ ] Remaining: inspect the original Gazette notice image and reconstruct the earlier Rule 9 amendment/repeal chain. The primary-source predicate is intentionally not asserted as proved.
+
+
+### Rule 45 — execution safeguards and distribution — 19 December 2026
+
+- [x] Added Form 19 undertaking and sufficient-means/sheriff-approval requirements for surety.
+- [x] Added custody and storage expense consequences where no undertaking is furnished and the creditor gives no contrary direction.
+- [x] Added prior hypothec and Rule 46 preference preservation, 10-day inter-sheriff sale notice, attachment/creditor-ranking certificates, surplus payment, sheriff account and debtor taxation route.
+- [x] Added lien procedure, third-party real-right preservation and the sheriff/non-agent purchase prohibition.
+- [x] Added 11 declarations; total Lean inventory now 2,463.
+- [ ] Remaining: full sale-notice/Consumer Protection Act edge cases, garnishee cost/dispute adjudication, and full Rule 46/46A cross-rule proof.
