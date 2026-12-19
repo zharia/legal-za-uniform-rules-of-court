@@ -762,12 +762,24 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 48 — review of taxation
 
-**Declarations:** 2  
-**Rule/source references:** [Rule 48, source line 4723](../Uniform-Rules-of-Court.md#L4723)
+**Declarations:** 13
+**Rule/source references:** [Rule 48, current transcription lines 4723–4795](../Uniform-Rules-of-Court.md#L4723-L4795); [GN R.849/2000 substitution](RULE48_TAXATION_REVIEW_RECONCILIATION.md).
 
-- structure TaxationReviewTimetable (L1230)
-- def ValidTaxationReviewTimetable (L1237)
+- structure Rule48TaxationReview (L9355)
+- def Rule48ReviewNoticeCompliant (L9396)
+- def Rule48TaxingMasterCaseCompliant (L9408)
+- def Rule48SubmissionsSequenceCompliant (L9416)
+- theorem rule48_optional_submission_route_does_not_force_a_report (L9430)
+- def Rule48FurtherInformationCompliant (L9438)
+- def Rule48JudicialPowersAvailable (L9447)
+- def Rule48CostsDiscretionAvailable (L9453)
+- theorem rule48_review_notice_due_within_fifteen_days (L9457)
+- theorem rule48_case_requires_r100_or_taxing_master_consent (L9462)
+- theorem rule48_stated_case_records_any_finding_of_fact (L9468)
+- theorem rule48_new_submission_grounds_are_limited_to_reviewed_items (L9474)
+- theorem rule48_further_information_is_circulated_and_referred_forthwith (L9484)
 
+**Proof boundary:** models the 15-day notice after allocatur and delivery to the taxing master, item-level notice contents and factual-challenge grounds, 20-day stated case supplied to each party and fact-finding record, R100 aggregate threshold/consent, optional 15/20/10-day submission/report sequence, new-ground scope, four judicial powers, further-information circulation and optional party submissions, and discretionary review costs. Historical amendment verification, Rule 70 interaction, case-law and practitioner review remain open.
 ### lean/RuleSpecificModels.lean — Rule 8 — provisional sentence
 
 **Declarations:** 34  
