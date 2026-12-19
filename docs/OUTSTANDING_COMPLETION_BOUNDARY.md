@@ -389,3 +389,12 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Added integrated party-change coherence and negative timing examples.
 - [x] Rule 15 and the then-current Rule 14 integrated model passed Lean CI at [#50507199637](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507199637); the 2,711-declaration provenance/site checks passed at [#50507452863](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507452863). A later addition of the Rule 14 dissolution-continuation obligation is still being revalidated.
 - [ ] Complete Rule 40 interaction, costs/adjournment alternatives and adversarial boundary coverage.
+
+
+### Rule 16 service-address and withdrawal extension — 19 December 2026
+
+- [x] Modelled prior-service preservation after address change, subject to court order.
+- [x] Modelled Rule 4A compliance for fax/e-mail withdrawal notices.
+- [x] Modelled the ten-day duty to notify the Registrar and all other parties of the former client's new address.
+- [x] Added negative boundary examples; global declaration inventory: 2717.
+- [ ] Validate the Rule 16 additions and complete Rule 40 interaction.
