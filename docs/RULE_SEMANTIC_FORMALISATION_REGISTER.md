@@ -18,12 +18,12 @@
 | 1 | Definitions | Uniform-Rules-of-Court.md:310 | 0 top-level; 0 nested letter markers | Partial model (not exhaustive) | GN R.6504/2025 and R.6975/2025 overlays also apply |
 | 1A | Application of the e-Justice system | GN R.6975, Rule 1A | — top-level; 0 nested letter markers | No rule-specific semantic model evidenced | GN R.6975/2025; effective 30 Jan 2026; operational scope conditional |
 | 1B | E-Justice system | GN R.6975, Rule 1B | — top-level; 0 nested letter markers | Partial model (not exhaustive) | GN R.6975/2025; effective 30 Jan 2026; operational scope conditional |
-| 2 | Sittings of the Court and recess periods | Uniform-Rules-of-Court.md:358 | 5 top-level; 2 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
+| 2 | Sittings of the Court and recess periods | Uniform-Rules-of-Court.md:358 | 5 top-level; 2 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
 | 3 | Registrar’s office hours | Uniform-Rules-of-Court.md:391 | 0 top-level; 0 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
 | 3A | Admission of advocates | Uniform-Rules-of-Court.md:401 | 5 top-level; 5 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
-| 4 | Service | Uniform-Rules-of-Court.md:461 | 17 top-level; 34 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
+| 4 | Service | Uniform-Rules-of-Court.md:461 | 17 top-level; 34 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
 | 4A | Delivery of documents | Uniform-Rules-of-Court.md:739 | 5 top-level; 3 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
-| 5 | Edictal citation | Uniform-Rules-of-Court.md:766 | 3 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
+| 5 | Edictal citation | Uniform-Rules-of-Court.md:766 | 3 top-level; 0 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
 | 6 | Applications | Uniform-Rules-of-Court.md:792 | 16 top-level; 30 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
 | 7 | Power of attorney | Uniform-Rules-of-Court.md:1019 | 5 top-level; 2 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
 | 8 | Provisional sentence | Uniform-Rules-of-Court.md:1061 | 11 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
@@ -73,7 +73,7 @@
 | 44 | Divorce actions and annulment of marriages | Uniform-Rules-of-Court.md:3915 | 2 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
 | 45 | Execution – General and movables | Uniform-Rules-of-Court.md:3928 | 13 top-level; 31 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
 | 45A | Suspension of orders by the court | Uniform-Rules-of-Court.md:4178 | 0 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
-| 46 | Execution – Immovable property | Uniform-Rules-of-Court.md:4187 | 16 top-level; 64 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
+| 46 | Execution – Immovable property | Uniform-Rules-of-Court.md:4187 | 16 top-level; 64 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
 | 46A | Execution against residential immovable property | Uniform-Rules-of-Court.md:4491 | 10 top-level; 57 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
 | 47 | Security for costs | Uniform-Rules-of-Court.md:4690 | 5 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
 | 47A | Exemption from security for costs for specified legal-aid recipients | Uniform-Rules-of-Court.md:4710 | 1 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
