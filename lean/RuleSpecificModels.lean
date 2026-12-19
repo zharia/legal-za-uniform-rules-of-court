@@ -3690,6 +3690,17 @@ def ValidRule4ASubsequentService2026
     | .facsimileToProvidedAddress => s.facsimileAddressProvided
     | .emailToProvidedAddress => s.electronicMailAddressProvided)
 
+theorem rule4a_service_method_requires_its_corresponding_address
+    (s : Rule4ASubsequentService2026)
+    (h : ValidRule4ASubsequentService2026 s) :
+    match s.method with
+    | .handAtPhysicalServiceAddress => s.physicalServiceAddressProvided
+    | .registeredPostToPostalAddress => s.postalServiceAddressProvided
+    | .facsimileToProvidedAddress => s.facsimileAddressProvided
+    | .emailToProvidedAddress => s.electronicMailAddressProvided :=
+  h.2.2
+
+
 structure Rule6UrgentOrderReconsideration2026 where
   orderGrantedInPersonAbsence : Prop
   orderGrantedInUrgentApplication : Prop
