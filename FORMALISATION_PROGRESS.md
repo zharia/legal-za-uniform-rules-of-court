@@ -36,6 +36,8 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Remaining work and acceptance criteria
 
+- [x] Transcribed and modelled Free State Practice Directive 1/2021 and Limpopo Practice Directive 6/2022 for NCA-related Rule 31(5) default judgments. The Divisions adopt opposite routing: Free State requires motion-court set-down; Limpopo returns ordinary NCA defaults to the Registrar except residential-property cases under Rule 46. The local model and source links are in docs/LOCAL_DIRECTIVE_DIGEST_2025_2026.md and lean/LocalDivisionDirectiveModels.lean.
+
 - [x] Added field-slot inventories for the remaining GN R.3397/2023 forms (7, 8, 11–16, 18–21, A–C, E, F, H–J) and for the remaining additional Schedule forms (2, 2(A), 2B, 2C notice/affidavit, 9, 10, 16A, 17, 20A, 21A, 26 and D). Together with Forms 1, 2A, 3, 16B, 25 and 27, all 38 identifiers now have field inventories. CI asserts the field counts and uniqueness. Field inventory counts and uniqueness plus the selected deadline predicates passed the integrated Pages/Playwright suite in [#50418705428](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50418705428); full Lean build passed [#50418535723](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50418535723). Full data types, conditional requiredness and cross-field validation still require legal review.
 
 - [x] Added typed field inventories for GN R.3397/2023 Forms 1, 2A and 3. Form 2A now has a conditional service-channel predicate: a service address within 25 km is required; email is required when available; at least one postal/facsimile channel is required where either is available. The 2023 Gazette source is pp. 68–72. Full field schemas and conditional validation for the remaining forms are still open.
@@ -45,7 +47,7 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 - [x] Added the historical Rule 70 Section I exclusion as a separate predicate from the percentage uplift. GN R.210/1989 expressly includes the exclusion; GN R.1557/1996 deletes it. The exact GN R.2094/1985 text still needs primary Gazette verification.
 
 - [x] Added a six-declaration Form 27 schema to `lean/ScheduleFormCatalogue.lean`, capturing party/capacity, case number, division, mediation election, reasons and signature/date. The Form 27 schema passed the full Lean build and unfinished-proof/axiom guard in [CI #50411636684](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50411636684).
-- [x] The refreshed 1,604-declaration Lean provenance inventory and 38-form crosswalk passed all legal consistency checks and Chromium browser acceptance tests in [Pages CI #50412030749](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50412030749).
+- [x] The refreshed 1,612-declaration Lean provenance inventory and 38-form crosswalk passed all legal consistency checks and Chromium browser acceptance tests in [Pages CI #50412030749](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50412030749).
 
 - [x] Added `docs/FORM_RULE_TRACEABILITY.md`, a 38-form explicit Rule-reference crosswalk with current-version source mapping (29 First Schedule, 9 Second Schedule). Pages CI now checks the complete active-form count and Schedule split. This is a textual crosswalk, not a complete governing-Rule analysis or field-level validation schema.
 
