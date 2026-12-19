@@ -63,7 +63,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 39 | Trial | 3430 | Extended partial trial sequence, record and transcript model |
 | 40 | Legal assistance to indigent persons | 3569 | Extended partial opponent remedy and costs distribution model |
 | 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Partial Rule41 withdrawal and settlement model |
-| 41A | Mediation as a dispute resolution mechanism | 3695 | Partial model |
+| 41A | Mediation as a dispute resolution mechanism | 3695 | Partial current 2025 mediation lifecycle model; GN R.6230/2025 |
 | 42 | Variation and rescission of orders | 3835 | Partial Rule42 variation/rescission model |
 | 43 | Interim relief in matrimonial matters | 3856 | Partial Rule43 matrimonial interim relief model |
 | 44 | Divorce actions and annulment of marriages | 3915 | Partial Rule44 divorce service model |
