@@ -1034,6 +1034,7 @@ inductive Rule70TariffUnit
   | actualOrDiscretionary
   | rule69CrossReference
   | omittedSourceText
+  | deletedByAmendment
   deriving DecidableEq, Repr
 
 structure Rule70TariffEntry where
@@ -1066,7 +1067,7 @@ def rule70TariffCatalogue : List Rule70TariffEntry :=
   , { code := "D1", tariffSection := .D, description := "Necessary A4 copies, photocopies and qualifying scanning", attorneyFeeCents := some 700, candidateAttorneyFeeCents := none, feeUnit := .page, sourceTextOmitted := false }
   , { code := "D2", tariffSection := .D, description := "Arranging and procuring translation", attorneyFeeCents := some 41700, candidateAttorneyFeeCents := some 13000, feeUnit := .quarterHourOrPart, sourceTextOmitted := false }
   , { code := "D3", tariffSection := .D, description := "Necessary telephone calls plus charge for each five minutes or part", attorneyFeeCents := some 14000, candidateAttorneyFeeCents := some 4300, feeUnit := .fiveMinutesOrPart, sourceTextOmitted := false }
-  , { code := "D4", tariffSection := .D, description := "Source entry is ellipsised and cannot be reconstructed", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .omittedSourceText, sourceTextOmitted := true }
+  , { code := "D4", tariffSection := .D, description := "Historical Section D item 4; deleted by GN R.1157/2020 with effect from 1 December 2020 (not a current tariff entry)", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .deletedByAmendment, sourceTextOmitted := false }
   , { code := "D5", tariffSection := .D, description := "Reasonable testimony procurement and witness attendance expenses, subject to stated proviso", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .actualOrDiscretionary, sourceTextOmitted := false }
   , { code := "D6", tariffSection := .D, description := "15 percent increase where a Rule 67A(4)(a) costs order applies and is allowed at taxation", attorneyFeeCents := none, candidateAttorneyFeeCents := none, feeUnit := .percentageIncreaseByCostsOrder, sourceTextOmitted := false }
   , { code := "D7", tariffSection := .D, description := "Uploading documents onto an online portal, per page", attorneyFeeCents := some 200, candidateAttorneyFeeCents := none, feeUnit := .page, sourceTextOmitted := false }
@@ -1268,7 +1269,7 @@ def ValidRule70DiscretionaryFeeAssessment
 GN R.6753, GG 53572 substitutes the Rule 70 attorney tariff. The original
 rule70TariffCatalogue above is retained as the supplied 4 July 2025 source
 snapshot; this overlay carries the later rates without rewriting history.
-Section D4 remains an express ellipsis in the Gazette.
+Section D4 is shown as an ellipsis in later consolidated reproductions because it was expressly deleted by GN R.1157/2020, GG 43856, item 8, effective 1 December 2020. It is retained above only as a historical tombstone, not as an unresolved current tariff amount.
 -/
 
 def updateRule70TariffEntry2025 (entry : Rule70TariffEntry) : Rule70TariffEntry :=
@@ -1309,6 +1310,21 @@ theorem rule70_effective_2025_tariff_preserves_catalogue_size :
     rule70TariffCatalogueEffective2025.length = 28 := by
   simp [rule70TariffCatalogueEffective2025,
     rule70_tariff_catalogue_has_twenty_eight_entries]
+
+
+
+/-! Rule 70 Section D item 4 is not an unresolved tariff gap. GN R.1157/2020
+expressly deleted it with effect from 1 December 2020 (GG 43856, pp. 74–75). -/
+
+theorem rule70_section_d_item4_is_a_deleted_historical_entry :
+    (rule70TariffCatalogue.find? (fun e => e.code == "D4")).map
+      (fun e => e.feeUnit) = some .deletedByAmendment := by
+  decide
+
+theorem rule70_section_d_item4_is_not_source_omission :
+    (rule70TariffCatalogue.find? (fun e => e.code == "D4")).map
+      (fun e => e.sourceTextOmitted) = some false := by
+  decide
 
 
 end SouthAfricanUniformRules
