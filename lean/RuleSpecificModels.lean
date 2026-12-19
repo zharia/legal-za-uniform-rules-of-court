@@ -8804,7 +8804,6 @@ structure Rule44DivorceServiceAndContinuation where
   undefendedDivorceOrNullityClaim : Prop
   proceedingsPostponed : Prop
   evidenceAlreadyGiven : Prop
-  anotherCourtMayContinueProceedings : Prop
 
 def Rule44ServiceCompliant (d : Rule44DivorceServiceAndContinuation) : Prop :=
   d.divorceOrNullityProcess →
@@ -8817,10 +8816,11 @@ def Rule44ContinuationEligible (d : Rule44DivorceServiceAndContinuation) : Prop 
   d.undefendedDivorceOrNullityClaim ∧ d.proceedingsPostponed
 
 /-- The Rule 44(2) consequence is permission for continuation before another
-    court, not a command that continuation must in fact occur. -/
+    court, not a command that continuation must in fact occur. The permission
+    predicate is exactly the undefended-and-postponed eligibility gateway. -/
 def Rule44PostponedUndefendedProceedingMayContinue
     (d : Rule44DivorceServiceAndContinuation) : Prop :=
-  Rule44ContinuationEligible d → d.anotherCourtMayContinueProceedings
+  Rule44ContinuationEligible d
 
 theorem rule44_continuation_requires_undefended_postponed_claim
     (d : Rule44DivorceServiceAndContinuation)
@@ -8839,9 +8839,8 @@ theorem rule44_continuation_ineligible_if_defended_or_not_postponed
 theorem rule44_evidence_already_given_does_not_bar_continuation
     (d : Rule44DivorceServiceAndContinuation)
     (h : Rule44ContinuationEligible d)
-    (_hgiven : d.evidenceAlreadyGiven)
-    (hmay : Rule44PostponedUndefendedProceedingMayContinue d) :
-    d.anotherCourtMayContinueProceedings := hmay h
+    (_hgiven : d.evidenceAlreadyGiven) :
+    Rule44PostponedUndefendedProceedingMayContinue d := h
 
 theorem rule44_divorce_process_requires_personal_service_or_leave
     (d : Rule44DivorceServiceAndContinuation)
