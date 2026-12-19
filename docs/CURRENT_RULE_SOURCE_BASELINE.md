@@ -191,3 +191,18 @@ A structural marker count, a theorem that merely repeats a field definition, a s
 ## Rule 54 / Form 16B consistency exception
 
 The primary-source comparison reveals that Rule 54(8)(d)(iv)–(v) expressly requires audiovisual-coordinator contact details and DPP name/contact details, while the printed Form 16B provides State Advocate and Court Manager contact fields without expressly labelling either required category. The Rule model encodes the Rule's express requirements; the form transcription preserves the Gazette form. This is an unresolved Rule-to-form inconsistency, not a licence to amend the promulgated form by editorial fiat. Independent practitioner interpretation and possible Rules Board correction are required.
+
+
+## Rule 6(5)(f) — five-court-day date computation
+
+The Rule 6 set-down model now has five distinct date triggers and corresponding five-court-day resolvers:
+
+1. expiry of the answering-affidavit period where no answering affidavit or question-of-law notice is delivered;
+2. delivery of a replying affidavit;
+3. expiry of the replying-affidavit period where no reply is delivered;
+4. delivery of a question-of-law notice; and
+5. registrar notification of the allocated hearing date, for the written notice to the opposite party.
+
+Each resolver uses the Rule 1 default court-day unit, excludes the trigger day, counts public holidays/weekends as non-court days, and applies the next-court-day adjustment. The Lean model includes exact date regressions and paired fifth-/sixth-court-day witnesses for each route. An Easter-period regression is included. The respondent's fallback right remains represented as an immediate application after the applicant's applicable window expires; the five-day date arithmetic does not convert "immediately" into a further five-day grace period.
+
+Source cross-check: the current consolidated Rule 6(5)(f)(i)–(iii) text and the 2023 substitution note for paragraph (iii) were checked against the consolidated text and GN R.3397/2023. This is a targeted date-computation formalisation, not exhaustive Rule 6 legal/source proofing.
