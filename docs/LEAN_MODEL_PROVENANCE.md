@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1491 declarations across 129 module/section groups; 119 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1494 declarations across 129 module/section groups; 119 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -17,7 +17,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CriminalAndTariffModels.lean | 185 |
 | lean/ScheduleFormCatalogue.lean | 78 |
 | lean/LocalDivisionDirectiveModels.lean | 60 |
-| **Total** | **1491** |
+| **Total** | **1494** |
 
 ## Declaration-by-declaration inventory
 
@@ -1883,7 +1883,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 68 — sheriff tariff and account taxation
 
 **Declarations:** 12  
-**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 
 - inductive SheriffTariffItem (L448)
 - def sheriffTariffCents (L458)
@@ -1898,6 +1898,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure UrgentSheriffInstruction (L517)
 - def ValidUrgentSheriffInstruction (L524)
 
+- theorem rule68_tariff_blank_entries_are_source_confirmed (L813)
+- theorem rule68_tariff_item_5d_xi_is_blank_in_both_substituted_tariffs (L817)
+- theorem rule68_tariff_item_10_is_blank_in_both_substituted_tariffs (L822)
+- theorem rule68_tariff_source_gaps_are_empty (L829)
 ### lean/CriminalAndTariffModels.lean — Rule 68A — intermediary fees in non-criminal proceedings
 
 **Declarations:** 6  
