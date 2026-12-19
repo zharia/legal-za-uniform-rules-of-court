@@ -245,4 +245,227 @@ theorem north_west_non_ejustice_filing_after_commencement_is_noncompliant
     (notEJustice : ¬ f.filedThroughEJustice) : False := by
   exact notEJustice (h.1 afterCommencement)
 
+
+/-! ## Eastern Cape Directive 1 of 2025 — Court Online
+
+Official Judiciary PDF, published under the Division's 28 July 2026 index entry:
+https://www.judiciary.org.za/images/Directives/Directives_2026/Eastern%20Cape%20Division%20Directive%201%20of%202025%20%E2%80%93%20Court%20Online.pdf
+Phased go-live: Mthatha 4 June 2025; Bhisho/East London 25 June 2025;
+Gqeberha 9 July 2025; Makhanda 23 July 2025. Phase 2 began 6 October 2025.
+-/
+
+inductive EasternCapeCourtOnlinePhase
+  | phaseOne
+  | phaseTwo
+  deriving DecidableEq, Repr
+
+structure EasternCapeCourtOnlineMatter where
+  phase : EasternCapeCourtOnlinePhase
+  newCase : Prop
+  motionProceeding : Prop
+  lowerCourtReview : Prop
+  uploadedToCourtOnline : Prop
+
+def ValidEasternCapeCourtOnlineMatter (m : EasternCapeCourtOnlineMatter) : Prop :=
+  (m.phase = .phaseOne →
+    (m.newCase ∧ ¬ m.motionProceeding → m.uploadedToCourtOnline)) ∧
+  (m.phase = .phaseTwo →
+    (m.newCase → m.uploadedToCourtOnline) ∧
+    (m.lowerCourtReview → m.uploadedToCourtOnline))
+
+theorem eastern_cape_phase_two_new_cases_require_court_online
+    (m : EasternCapeCourtOnlineMatter)
+    (h : ValidEasternCapeCourtOnlineMatter m)
+    (phaseTwo : m.phase = .phaseTwo)
+    (newCase : m.newCase) :
+    m.uploadedToCourtOnline :=
+  (h.2.1 phaseTwo) newCase
+
+structure EasternCapeRollRemoval where
+  courtOnlineMatter : Prop
+  noticeAtLeastFiveClearCourtDaysBeforeHearing : Prop
+  judgeSecretaryNotified : Prop
+
+def ValidEasternCapeRollRemoval (r : EasternCapeRollRemoval) : Prop :=
+  r.courtOnlineMatter →
+    (r.noticeAtLeastFiveClearCourtDaysBeforeHearing ∧ r.judgeSecretaryNotified)
+
+theorem eastern_cape_court_online_removal_requires_five_clear_days
+    (r : EasternCapeRollRemoval)
+    (h : ValidEasternCapeRollRemoval r)
+    (online : r.courtOnlineMatter) :
+    r.noticeAtLeastFiveClearCourtDaysBeforeHearing :=
+  (h online).1
+
+/-! ## Mpumalanga amended Practice Directives and Court Online Directive
+
+Official amended Practice Directives effective 14 April 2025:
+https://www.judiciary.org.za/images/Directives/Directives_2025/AMENDED_PRACTICE_DIRECTIVES_2025.pdf
+Official Court Online Directive effective 21 July 2025:
+https://www.judiciary.org.za/images/Directives/Directives_2025/Court%20online%20directive%2018-07-2025.pdf
+-/
+
+structure MpumalangaCourtOnlineIssuance where
+  applicationsIssuedByFirmToday : Nat
+  rule6_12UrgentApplication : Prop
+  initiatedOnCourtOnline : Prop
+
+def ValidMpumalangaCourtOnlineIssuance
+    (i : MpumalangaCourtOnlineIssuance) : Prop :=
+  i.initiatedOnCourtOnline ∧
+    (i.applicationsIssuedByFirmToday ≤ 15 ∨ i.rule6_12UrgentApplication)
+
+theorem mpumalanga_new_case_issuance_uses_court_online
+    (i : MpumalangaCourtOnlineIssuance)
+    (h : ValidMpumalangaCourtOnlineIssuance i) :
+    i.initiatedOnCourtOnline :=
+  h.1
+
+theorem mpumalanga_daily_issue_cap_is_fifteen_except_rule6_12
+    (i : MpumalangaCourtOnlineIssuance)
+    (h : ValidMpumalangaCourtOnlineIssuance i)
+    (notUrgent : ¬ i.rule6_12UrgentApplication) :
+    i.applicationsIssuedByFirmToday ≤ 15 := by
+  exact h.2.resolve_right notUrgent
+
+structure MpumalangaStaleService where
+  unopposed : Prop
+  monthsSinceService : Nat
+  noticeOfSetDownServed : Prop
+
+def ValidMpumalangaStaleService (s : MpumalangaStaleService) : Prop :=
+  (s.unopposed ∧ 6 ≤ s.monthsSinceService) → s.noticeOfSetDownServed
+
+theorem mpumalanga_stale_unopposed_application_requires_notice
+    (s : MpumalangaStaleService)
+    (h : ValidMpumalangaStaleService s)
+    (unopposed : s.unopposed)
+    (stale : 6 ≤ s.monthsSinceService) :
+    s.noticeOfSetDownServed :=
+  h ⟨unopposed, stale⟩
+
+structure MpumalangaRollRemoval where
+  noticeAtLeastFiveClearCourtDaysBeforeHearing : Prop
+  judgeSecretaryNotified : Prop
+
+def ValidMpumalangaRollRemoval (r : MpumalangaRollRemoval) : Prop :=
+  r.noticeAtLeastFiveClearCourtDaysBeforeHearing ∧ r.judgeSecretaryNotified
+
+theorem mpumalanga_roll_removal_requires_five_clear_days
+    (r : MpumalangaRollRemoval)
+    (h : ValidMpumalangaRollRemoval r) :
+    r.noticeAtLeastFiveClearCourtDaysBeforeHearing :=
+  h.1
+
+/-! ## KwaZulu-Natal Directive 1 of 2026 — Court Online and CaseLines
+
+Official Judiciary PDF, applicable from 1 June 2026:
+https://www.judiciary.org.za/images/Directives/Directives_2026/KZN%20Court%20Online%20Directives%20%28Final%20June%202026%29.pdf
+-/
+
+structure KwaZuluNatalUrgentOnlineApplication where
+  markedUrgentOnCourtOnline : Prop
+  certificateOfUrgencyUploadedWithNoticeOfMotion : Prop
+  hearingSpecificPracticeNoteFiledBeforeRollClose : Prop
+
+def ValidKwaZuluNatalUrgentOnlineApplication
+    (a : KwaZuluNatalUrgentOnlineApplication) : Prop :=
+  a.markedUrgentOnCourtOnline ∧
+    a.certificateOfUrgencyUploadedWithNoticeOfMotion ∧
+    a.hearingSpecificPracticeNoteFiledBeforeRollClose
+
+theorem kzn_urgent_application_requires_urgency_mark_and_certificate
+    (a : KwaZuluNatalUrgentOnlineApplication)
+    (h : ValidKwaZuluNatalUrgentOnlineApplication a) :
+    a.markedUrgentOnCourtOnline ∧
+      a.certificateOfUrgencyUploadedWithNoticeOfMotion :=
+  ⟨h.1, h.2.1⟩
+
+structure KwaZuluNatalTrialCertification where
+  rule37MinuteSignedByBothParties : Prop
+  readinessCertificateSignedByBothParties : Prop
+  trialReadinessQuestionnaireUploaded : Prop
+  judgeCertifiesTrialReadiness : Prop
+  trialDateAllocated : Prop
+
+def ValidKwaZuluNatalTrialCertification
+    (t : KwaZuluNatalTrialCertification) : Prop :=
+  (t.judgeCertifiesTrialReadiness →
+    (t.rule37MinuteSignedByBothParties ∧
+      t.readinessCertificateSignedByBothParties ∧
+      t.trialReadinessQuestionnaireUploaded)) ∧
+  (t.trialDateAllocated → t.judgeCertifiesTrialReadiness)
+
+theorem kzn_trial_date_requires_judicial_readiness_certification
+    (t : KwaZuluNatalTrialCertification)
+    (h : ValidKwaZuluNatalTrialCertification t)
+    (allocated : t.trialDateAllocated) :
+    t.judgeCertifiesTrialReadiness :=
+  h.2 allocated
+
+structure KwaZuluNatalLegacyCaseLinesFile where
+  hearingOnOrAfter20July2026 : Prop
+  existingPaperFile : Prop
+  registrarCreatesCaseLinesFile : Prop
+  partiesApproachRegistrarAtLeastThreeWeeksBeforeHearing : Prop
+  partiesUploadDocumentsAfterInvitation : Prop
+
+def ValidKwaZuluNatalLegacyCaseLinesFile
+    (f : KwaZuluNatalLegacyCaseLinesFile) : Prop :=
+  (f.hearingOnOrAfter20July2026 ∧ f.existingPaperFile →
+    (f.registrarCreatesCaseLinesFile ∧
+      f.partiesApproachRegistrarAtLeastThreeWeeksBeforeHearing ∧
+      f.partiesUploadDocumentsAfterInvitation))
+
+theorem kzn_legacy_case_lines_file_is_created_by_registrar
+    (f : KwaZuluNatalLegacyCaseLinesFile)
+    (h : ValidKwaZuluNatalLegacyCaseLinesFile f)
+    (hearing : f.hearingOnOrAfter20July2026)
+    (existing : f.existingPaperFile) :
+    f.registrarCreatesCaseLinesFile :=
+  (h ⟨hearing, existing⟩).1
+
+/-! ## Northern Cape Directive 1 of 2025 — Court Online
+
+Official Judiciary PDF, effective 6 August 2025:
+https://www.judiciary.org.za/images/Directives/Directives_2025/DIRECTIVE%201%20OF%202025%20%28COURT%20ONLINE%29.pdf
+The directive expressly retains a hybrid system during phased adjudication.
+-/
+
+structure NorthernCapeCourtOnlineMatter where
+  newCase : Prop
+  initiatedOnCourtOnline : Prop
+  firstPhaseMotionProceeding : Prop
+  adjudicatedInFirstPhase : Prop
+  existingMatterNotOlderThanThreeYears : Prop
+  legacyFileUploadedWithinSixMonths : Prop
+
+def ValidNorthernCapeCourtOnlineMatter
+    (m : NorthernCapeCourtOnlineMatter) : Prop :=
+  (m.newCase → m.initiatedOnCourtOnline) ∧
+  (m.adjudicatedInFirstPhase → m.firstPhaseMotionProceeding) ∧
+  (m.existingMatterNotOlderThanThreeYears →
+    m.legacyFileUploadedWithinSixMonths)
+
+theorem northern_cape_new_cases_must_be_initiated_online
+    (m : NorthernCapeCourtOnlineMatter)
+    (h : ValidNorthernCapeCourtOnlineMatter m)
+    (newCase : m.newCase) :
+    m.initiatedOnCourtOnline :=
+  h.1 newCase
+
+theorem northern_cape_first_phase_is_motion_limited
+    (m : NorthernCapeCourtOnlineMatter)
+    (h : ValidNorthernCapeCourtOnlineMatter m)
+    (firstPhase : m.adjudicatedInFirstPhase) :
+    m.firstPhaseMotionProceeding :=
+  h.2.1 firstPhase
+
+theorem northern_cape_legacy_matters_under_three_years_require_upload
+    (m : NorthernCapeCourtOnlineMatter)
+    (h : ValidNorthernCapeCourtOnlineMatter m)
+    (eligible : m.existingMatterNotOlderThanThreeYears) :
+    m.legacyFileUploadedWithinSixMonths :=
+  h.2.2 eligible
+
 end SouthAfricanUniformRules
