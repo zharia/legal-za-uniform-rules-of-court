@@ -1004,3 +1004,10 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 48: modelled 15-day review notice after allocatur, item/grounds/factual challenge contents, taxing-master stated case within 20 days, R100 threshold or consent, 15-day party submissions, 20-day report, 10-day further submissions, further-information route and costs discretion.
 - [x] Added 15 declarations; inventory now 2,169 declarations, including 1,147 in `RuleSpecificModels.lean`.
 - [ ] Remaining: security-for-costs application/cost outcomes and all review procedure variants; full historical amendment chain and negative boundary tests.
+
+### Rules 45 and 45A — execution and suspension — 19 December 2026
+
+- [x] Added partial semantic models for execution writs and taxed/fixed costs, movable attachment, third-party claims and notice, sheriff returns/inventories, movable/perishable sales, incorporeal attachment, garnishee attachment/default/dispute safeguards, and court suspension of orders.
+- [x] Added two garnishee route theorems and a Rule 45A section 18 appeal-constraint theorem.
+- [x] Added 17 declarations; inventory now 2,186 declarations, including 1,164 in `RuleSpecificModels.lean`.
+- [ ] Remaining: Rule 45 sale, distribution, security, lien, garnishee and sheriff restrictions; reconcile legacy deadlines with GN R.5560/2024; full Rule 46/46A integration; primary Gazette amendment chain proof.
