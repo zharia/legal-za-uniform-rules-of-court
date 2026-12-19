@@ -4199,7 +4199,9 @@ theorem ejustice_upload_requires_unlocked_legible_pdf_with_format_controls
       u.notLockedOrPasswordProtected ∧
       u.withinMaximumPermittedFileSize ∧
       u.sufficientQualityForLegibility :=
-  (h.1 hupload).imp_right (by intro _; exact True.intro)
+  by
+    rcases h.1 hupload with ⟨hPdf, hFormat, hUnlocked, hSize, hLegible, _⟩
+    exact ⟨hPdf, hFormat, hUnlocked, hSize, hLegible⟩
 
 theorem ejustice_non_pdf_exhibit_requires_fallback_and_listing
     (u : EJusticeUploadRequirements2026)
@@ -4228,7 +4230,9 @@ theorem ejustice_technical_failure_requires_conventional_fallback_and_registrar_
     (hFailure : f.technicalProblemPreventsUploadOrDelivery) :
     f.documentDeliveredConventionally ∧
       f.registrarUploadsAfterConventionalFiling :=
-  (h hFailure).imp_right (by intro _; exact True.intro)
+  by
+    rcases h hFailure with ⟨hConventional, hRegistrarUpload, _⟩
+    exact ⟨hConventional, hRegistrarUpload⟩
 
 theorem ejustice_late_technical_failure_fallback_invokes_rule27
     (f : EJusticeTechnicalFailure2026)
