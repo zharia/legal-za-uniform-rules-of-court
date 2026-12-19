@@ -1280,6 +1280,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [ ] Inspect Gazette 41090 page images to verify the tabular schedule transcription; search for every later section 7 amendment/withdrawal and reconcile the current sitting calendar. Do not infer that the 2017 districts were withdrawn merely because Mbombela and Middelburg later became statutory main/local seats.
 - [ ] Continue the nine-Division circuit-district search; Gauteng and KwaZulu-Natal still lack a verified section 7 district inventory, and the Eastern Cape/Western Cape correctional circuit chains remain incomplete.
 
+## GN R.3553/1969 impact refinement — 19 December 2026
+
+- [x] Refined amendment-impact row #4 using the LawLibrary/AfricanLII annotated 1965 consolidation: Rule 34(10) added (insurance-company guarantee in lieu of payment into court); Rule 70(11) added (tariff uplift, subsequently amended by GN R.1546/1978); attorney tariff item 8 amended; notary-public tariff paragraph (a) substituted.
+- [x] Cross-checked the historical Rule 70(11) amount against two annotated consolidation snapshots: an earlier version records 50%, while a later version records 100% and identifies GN R.1546/1978 as an intervening amendment. This is a useful transition lead, not primary proof of the original or amending clauses.
+- [ ] Retrieve original Gazette 2543 and GN R.3553 to verify exact wording, commencement, the initial uplift, all affected tariff text and the section-by-section amendments. Keep impact status provisional until that primary source is inspected.
+
 ## Historical tariff and Gazette source retrieval — 19 December 2026
 
 - [x] Added a lower-authority granular amendment-history transcription as a discovery lead for R.639/1975, R.2527/1980 and R.500/1982; it suggests Rule 68(1), Rule 68, and Rule 63(2)(a)/Rule 68(1)/Tariff paragraph 5(d)(viii), respectively. The source is explicitly labelled low-authority secondary material and has not been used to certify the impact map.
