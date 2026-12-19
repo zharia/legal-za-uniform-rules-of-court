@@ -8,11 +8,16 @@
 ## Governing source set and version control
 
 1. Supplied consolidation: `Uniform-Rules-of-Court.md`, Rule 49, source lines 4796–4985. It is a historical base transcription, not the current text.
-2. GN R.6975, GG 53897, 24 December 2025, effective 30 January 2026. Official Rules Board notice: https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf . It substitutes Rule 49(1)(b) and (e), Rule 49(6)(a), Rule 49(7)(a) and (b), Rule 49(8)–(10), deletes Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14), and amends Rule 49(15).
+2. GN R.6975, GG 53897, 24 December 2025, effective 30 January 2026. The Gazette page images for pp. 30–33 (PDF pages 30–33) were inspected: Rule 49 amendments appear on pp. 30–33, including the substitutions, deletions and conditional copy language. Official Rules Board notice: https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf . It substitutes Rule 49(1)(b) and (e), Rule 49(6)(a), Rule 49(7)(a) and (b), Rule 49(8)–(10), deletes Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14), and amends Rule 49(15).
 3. GN R.7532, GG 54757, 29 May 2026, effective 3 July 2026. Official Gazette: https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf . It substitutes Rule 49(13)(a)–(b), replacing automatic appellant security with an application on good cause and requiring the registrar to fix the amount only where the court orders security.
 4. Current consolidated text and amendment annotations cross-checked against AfricanLII's 3 July 2026 consolidation: https://africanlii.org/en/akn/za/act/gn/1965/r48/eng%402026-07-03 . AfricanLII is a secondary consolidation, used as a navigation/cross-check aid, not as a substitute for the Gazettes.
 
 The effective date, not publication date, governs the version transition. Model the 30 January 2026 and 3 July 2026 states distinctly. Do not silently apply the current wording to proceedings governed by an earlier version.
+
+## Source inspection record
+
+- GN R.6975: extracted text and page images inspected for Gazette pp. 30–33. The visual proof confirms the tracked amendment markup and the deletion of Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14), plus the substituted Rule 49(1), (6), (7), (8)–(10) and (15) text.
+- GN R.7532: the official notice text was retrieved and its Rule 49(13)(a)–(b) substitution and 3 July 2026 commencement were cross-checked. Page-image inspection is still outstanding.
 
 ## Clause-level work programme
 
