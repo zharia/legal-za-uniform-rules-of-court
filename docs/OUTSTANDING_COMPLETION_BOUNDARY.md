@@ -524,3 +524,10 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,948 declarations.
 - [ ] Lean and Pages/browser validation are pending.
 - [ ] Rule 38 remains Partial pending complete commission terms, remedies/costs, privilege disputes and adversarial testing.
+
+
+### Rule 38 / Rule 38A provenance separation — 19 December 2026
+
+- [x] Corrected a semantic/provenance grouping issue: 14 thing-production and commission-evidence declarations previously listed under Rule 38A are Rule 38 material. Rule 38 now has 42 declarations in the TrialAndRemedial provenance group; Rule 38A has five referee-specific declarations.
+- [x] Added the Rule 38A ontology entry. Declaration inventory unchanged at 2,948.
+- [ ] Re-run Pages/provenance/browser validation after the grouping correction.
