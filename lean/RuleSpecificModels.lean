@@ -13481,4 +13481,66 @@ example (s : Rule19ElectronicConsentApplication)
   hnoApplication
     (rule19_court_consent_requires_defendant_application_after_refusal s h hgrant).1
 
+
+/-! ## Rule 35 — supplementary scope, third-party use and production powers -/
+
+structure Rule35DiscoveryScope where
+  actionProceeding : Prop
+  writtenNotice : Prop
+  pleadingsClosedOrJudgeGrantedLeave : Prop
+  documentsOrTapeRecordings : Prop
+  relatesToAnyMatterInQuestion : Prop
+  mayRelateToIssueNotBetweenDemandingAndDisclosingParties : Prop
+  inPossessionOrControlNowOrPreviously : Prop
+  responseWithinTwentyDaysOrCourtOrderedTime : Prop
+
+def ValidRule35DiscoveryScope (d : Rule35DiscoveryScope) : Prop :=
+  d.actionProceeding ∧ d.writtenNotice ∧
+  d.pleadingsClosedOrJudgeGrantedLeave ∧
+  d.documentsOrTapeRecordings ∧ d.relatesToAnyMatterInQuestion ∧
+  d.mayRelateToIssueNotBetweenDemandingAndDisclosingParties ∧
+  d.inPossessionOrControlNowOrPreviously ∧
+  d.responseWithinTwentyDaysOrCourtOrderedTime
+
+structure Rule35OtherPartyUseOfUndisclosedDocument where
+  userIsPartyOtherThanDefaultingDiscloser : Prop
+  documentWasNotDisclosed : Prop
+  documentUsedAtTrial : Prop
+  courtLeaveGranted : Prop
+
+def MayUseRule35UndisclosedDocumentAsOtherParty
+    (u : Rule35OtherPartyUseOfUndisclosedDocument) : Prop :=
+  u.userIsPartyOtherThanDefaultingDiscloser ∧
+  u.documentWasNotDisclosed ∧ u.documentUsedAtTrial
+
+structure Rule35RAFSection21Discovery where
+  actionConcernsVehicleUnderRoadAccidentFundActSection21 : Prop
+  discoverySoughtFromDriverOwnerInsurerOrEmployer : Prop
+  noticeInForm12 : Prop
+
+def ValidRule35RAFSection21Discovery
+    (d : Rule35RAFSection21Discovery) : Prop :=
+  d.actionConcernsVehicleUnderRoadAccidentFundActSection21 ∧
+  d.discoverySoughtFromDriverOwnerInsurerOrEmployer ∧ d.noticeInForm12
+
+structure Rule35FormerPossessionLocation where
+  documentNoLongerInPossession : Prop
+  whereaboutsKnown : Prop
+  whereaboutsStatedOnOath : Prop
+
+def ValidRule35FormerPossessionLocation
+    (d : Rule35FormerPossessionLocation) : Prop :=
+  d.documentNoLongerInPossession ∧
+  (d.whereaboutsKnown → d.whereaboutsStatedOnOath)
+
+structure Rule35CourtProductionDisposition where
+  courtOrderedProductionUnderOath : Prop
+  documentProduced : Prop
+  courtDealsWithProducedDocumentAsAppropriate : Prop
+
+def ValidRule35CourtProductionDisposition
+    (d : Rule35CourtProductionDisposition) : Prop :=
+  d.courtOrderedProductionUnderOath →
+    (d.documentProduced ∧ d.courtDealsWithProducedDocumentAsAppropriate)
+
 end SouthAfricanUniformRules
