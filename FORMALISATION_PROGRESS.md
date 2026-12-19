@@ -35,6 +35,13 @@
 - [x] Separated the five announced Phase 2 local-seat proposals (Palm Ridge, Welkom, Rustenburg, Upington and Thembalethu), the proposed Eastern Cape main-seat relocation and the separate Kempton Park initiative from seats established by the operative Gazette.
 - [ ] Transcribe and page-proof every Column D territorial boundary; enumerate circuit courts separately; reconcile each seat to its local directives, registry arrangements, Court Online status and calendars.
 
+### M0 source-scope extensions — circuit courts and older tariffs — 19 December 2026
+
+- [x] Added `docs/CIRCUIT_COURT_REGISTER.md` to distinguish section 7 circuit districts from the section 6(3) main/local seat register. It defines the Gazette-chain evidence required for each of the nine Divisions and separates district boundaries from sitting venues/calendars.
+- [x] Added `docs/OLDER_TARIFF_SOURCE_RECONCILIATION.md` for the five older tariff notices still lacking primary impact proof. Later official Gazette recitals corroborate their identities and publication dates: R.639/1975 (4 April 1975), R.2527/1980 (5 December 1980), R.500/1982 (12 March 1982), R.1077/1983 (20 May 1983) and R.2094/1985 (13 September 1985). This does not prove their Rule 68/70 impact; original instruments and operative clauses remain outstanding. The R.500/1982 instrument is explicitly distinguished from the separate R.500/2010 notice.
+- [ ] Retrieve and page-proof the five original tariff instruments and update their impact rows only from the operative text.
+- [ ] Complete the circuit-district Gazette inventory for all nine Divisions; no complete current circuit list is yet claimed.
+
 ## Completion milestone plan — adopted 19 December 2026
 
 - [x] Added `docs/COMPLETION_MILESTONE_PLAN.md`, dividing the remaining work into M0–M9 (initial completion) and A1–A8 (independent post-completion audit).
