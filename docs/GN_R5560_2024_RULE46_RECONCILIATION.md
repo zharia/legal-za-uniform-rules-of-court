@@ -58,7 +58,7 @@ The Department of Justice Rules Board notice index was checked through 19 Decemb
 
 
 - Full seven-module Lean build and unfinished-proof/axiom guard passed: [workflow #50527002802](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527002802).
-- Pages legal-consistency checks, exact 3,008-declaration provenance validation and Chromium desktop/mobile browser acceptance passed: [workflow #50527307022](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527307022).
+- Pages legal-consistency checks, exact 3,008-declaration provenance validation and Chromium desktop/mobile browser acceptance passed: [workflow #50527699400](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527699400).
 - Rule 46 remains Partial; CI proves the encoded model compiles and provenance is internally consistent, not that all execution-law exceptions or remedies are complete.
 
 ## 5. Remaining work
