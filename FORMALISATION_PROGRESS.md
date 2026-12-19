@@ -1659,3 +1659,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Preserved the separate five-day notice requirement for a judicial extension and the joint completion-minute requirements.
 - [x] Updated the Lean model, ontology, Rule semantic register, completion matrix and outstanding boundary.
 - [ ] Rule 41A remains Partial pending mediator/party-role scope, full clause/source-image review, interaction with Rule 37A and adversarial deadline tests.
+
+## Rule 42 — application and mero motu notice routes — 19 December 2026
+
+- [x] Re-audited the three grounds in Rule 42(1): erroneous order/judgment in the absence of an affected party; ambiguity, patent error or omission with variation confined to that defect; and common mistake.
+- [x] Corrected a semantic conflation in the prior model. Rule 42(2)'s notice duty attaches to an application by an affected party; it is no longer imposed as though a court-initiated *mero motu* step were a party application.
+- [x] Modelled Rule 42(3) as a distinct mandatory court-satisfaction gate: all parties whose interests may be affected must have notice of the proposed order regardless of whether relief is initiated by a party or by the court.
+- [x] Added a positive application-route witness, a separate universal proposed-order-notice theorem, and a mero motu route witness that demonstrates the Rule 42(2) application-notice condition is not imported into that route.
+- [x] Updated the canonical ontology, Rule 42 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,977 declarations across seven modules.
+- [ ] Lean compilation, unfinished-proof/axiom guard and Pages/provenance/browser validation are pending for the exact commits in this batch. Do not treat the new model as validated until those runs complete.
+- [ ] Rule 42 remains Partial: source-image proof, complete amendment-chain verification, all remedial/exception interactions, and adversarial legal review remain open.
