@@ -3674,7 +3674,7 @@ theorem rule49_notice_of_appeal_requires_twenty_day_route_or_good_cause_extensio
     (n.daysFromLeaveToNoticeOfAppeal ≤ 20 ∨
       n.goodCauseExtensionForNoticeOfAppeal) ∧
       n.noticeOfAppealDeliveredToAllParties :=
-  ⟨(h.1 hLeave).1, (h.1 hLeave).2.1⟩
+  ⟨(h.1 hLeave).1, (h.1 hLeave).2⟩
 
 theorem rule49_cross_appeal_requires_ten_day_route_or_good_cause_extension
     (n : Rule49NoticeOfAppealAndCrossAppeal2026)
@@ -3682,7 +3682,7 @@ theorem rule49_cross_appeal_requires_ten_day_route_or_good_cause_extension
     (hCross : n.crossAppealNoticeDelivered) :
     n.daysFromNoticeOfAppealToCrossAppeal ≤ 10 ∨
       n.goodCauseExtensionForCrossAppeal :=
-  (h.2 hCross).2.1
+  ((h.2.1 hCross).2).1
 
 
 
