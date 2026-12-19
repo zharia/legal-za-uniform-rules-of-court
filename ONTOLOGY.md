@@ -718,3 +718,12 @@ A current-law query must select the base text plus all overlays effective on the
 **Canonical relationships:** `withdrawsProceedings`, `requiresConsentOrLeaveAfterSetDown`, `deliversWithdrawalNotice`, `consentsToCostsAsCourtOrder`, `requestsTaxationOfConsentedCosts`, `appliesForCostsOrderWithoutConsent`, `abandonsJudgmentInWholeOrPart`, `immediatelyNotifiesRegistrarOfSettlementOrPostponement`, and `seeksJudgmentOnUnperformedWrittenSettlement`.
 
 **Formalisation boundary:** the Lean model captures the set-down gate, notice, costs alternatives, abandonment notice/effect and written-settlement enforcement notice. The costs consent's statutory court-order effect, the exact interaction between withdrawal and settlement enforcement, discontinuance/postponement edge cases, and the amendment chain still require explicit source-backed predicates and tests. The current baseline text does not use the word “discontinuance” as a separate operative mechanism; do not infer one from the heading.
+
+
+### Rule 41A — mediation completion and suspension expiry
+
+The suspension of procedural time limits is tied to the actual or deemed completion event, not invariably to the thirtieth day. Where mediation concludes before 30 days, the parties who mediated must notify the registrar and all other parties; the suspension then lapses on that earlier completion. If mediation is not completed earlier, it is deemed completed within 30 days from signature of the joint minute and the suspension lapses at that 30-day point. A judicial extension preserves the extended period only where notice of the extension is given to all parties within five days of the order. The completion minute remains a separate joint obligation of the parties and mediator, due within five days after conclusion and filed with the registrar.
+
+**Canonical relationships:** `concludesMediationBeforeThirtyDays`, `notifiesCompletionToRegistrarAndParties`, `lapsesSuspensionAtActualOrDeemedCompletion`, `deemsMediationCompleteAtThirtyDays`, and `notifiesAllPartiesOfExtensionWithinFiveDays`.
+
+**Formalisation correction:** the earlier predicate coupled every conclusion within 30 days to lapse only at day 30. That erased the express earlier-completion route in Rule 41A(8)(a). The revised predicate distinguishes early completion from the 30-day deemed-completion route. Rule 41A remains Partial pending complete clause-by-clause source proof, mediator and party-role edge cases, and adversarial deadline tests.
