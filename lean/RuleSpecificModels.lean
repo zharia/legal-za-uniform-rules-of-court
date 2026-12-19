@@ -9217,6 +9217,201 @@ theorem rule68_sheriff_fee_dispute_goes_to_taxing_officer
   h (Or.inl hdispute)
 
 
+
+/-! ## Rule 1B — e-Justice system requirements and exception routes -/
+
+structure Rule1BRegisteredUser where
+  registeredUser : Prop
+  maintainsEmailForDurationOfRegistration : Prop
+  maintainsAccurateContactInformation : Prop
+  updatesChangedInformationWithinTwentyFourHours : Prop
+  verifiesLegibilityAndOrientationBeforeSubmission : Prop
+  receivesDocumentsOnlyInMattersPartyOrOnRecord : Prop
+
+def Rule1BRegisteredUserCompliant (u : Rule1BRegisteredUser) : Prop :=
+  u.registeredUser →
+    (u.maintainsEmailForDurationOfRegistration ∧
+      u.maintainsAccurateContactInformation ∧
+      u.updatesChangedInformationWithinTwentyFourHours ∧
+      u.verifiesLegibilityAndOrientationBeforeSubmission ∧
+      u.receivesDocumentsOnlyInMattersPartyOrOnRecord)
+
+structure Rule1BPDFUpload where
+  documentUploaded : Prop
+  uploadedAsPDF : Prop
+  compliesWithHardCopyFormattingRules : Prop
+  notLockedOrPasswordProtected : Prop
+  withinMaximumSystemFileSize : Prop
+  sufficientlyLegible : Prop
+  convertedOriginalFormatRetainedUntilFinalisation : Prop
+  nonPDFExhibitOrAttachment : Prop
+  filedConventionallyOrAsCourtDirects : Prop
+  exhibitListUploadedToSystem : Prop
+
+def Rule1BPDFDocumentCompliant (u : Rule1BPDFUpload) : Prop :=
+  u.documentUploaded →
+    (u.uploadedAsPDF ∧ u.compliesWithHardCopyFormattingRules ∧
+      u.notLockedOrPasswordProtected ∧ u.withinMaximumSystemFileSize ∧
+      u.sufficientlyLegible ∧ u.convertedOriginalFormatRetainedUntilFinalisation)
+
+def Rule1BNonPDFExhibitCompliant (u : Rule1BPDFUpload) : Prop :=
+  u.nonPDFExhibitOrAttachment →
+    (u.filedConventionallyOrAsCourtDirects ∧ u.exhibitListUploadedToSystem)
+
+structure Rule1BHyperlinks where
+  hyperlinkIncluded : Prop
+  textReferenceToLinkSource : Prop
+  linkTargetsSameDocumentOrCaseFile : Prop
+  standardCitationRetainedForAuthority : Prop
+  pleadingHyperlinkTargetsDocumentOnRecord : Prop
+
+def Rule1BHyperlinkCompliant (h : Rule1BHyperlinks) : Prop :=
+  h.hyperlinkIncluded →
+    (h.textReferenceToLinkSource ∧ h.linkTargetsSameDocumentOrCaseFile ∧
+      h.standardCitationRetainedForAuthority ∧
+      h.pleadingHyperlinkTargetsDocumentOnRecord)
+
+structure Rule1BHardCopyUpload where
+  hardCopyRequiredOrFiled : Prop
+  hardCopyScannedAndUploadedAsPDF : Prop
+  filerRetainsHardCopy : Prop
+  hardCopyProducedIfCourtOrders : Prop
+  hardCopyAvailableForDurationOfMatter : Prop
+  retainedUntilCaseFinalised : Prop
+  courtFileIncludesUploadedHardCopy : Prop
+
+def Rule1BHardCopyCompliant (h : Rule1BHardCopyUpload) : Prop :=
+  h.hardCopyRequiredOrFiled →
+    (h.hardCopyScannedAndUploadedAsPDF ∧ h.filerRetainsHardCopy ∧
+      h.hardCopyProducedIfCourtOrders ∧ h.hardCopyAvailableForDurationOfMatter ∧
+      h.retainedUntilCaseFinalised ∧ h.courtFileIncludesUploadedHardCopy)
+
+structure Rule1BSizeAndImageHandling where
+  documentExceedsMaximumSystemSize : Prop
+  dividedIntoSeparateCompliantSegments : Prop
+  documentContainsImagesOtherThanText : Prop
+  imageScannedAtSufficientResolution : Prop
+
+def Rule1BSegmentationCompliant (s : Rule1BSizeAndImageHandling) : Prop :=
+  s.documentExceedsMaximumSystemSize → s.dividedIntoSeparateCompliantSegments
+
+def Rule1BImageQualityCompliant (s : Rule1BSizeAndImageHandling) : Prop :=
+  s.documentContainsImagesOtherThanText → s.imageScannedAtSufficientResolution
+
+structure Rule1BExhibitRecord where
+  partiesAgreeOnTrialOrHearingExhibits : Prop
+  exhibitsMarkedAndFiledOnSystem : Prop
+  conventionalMethodRequired : Prop
+  electronicallyMaintainableExhibits : Prop
+  maintainedInElectronicCourtRecord : Prop
+
+def Rule1BExhibitRecordCompliant (e : Rule1BExhibitRecord) : Prop :=
+  (e.partiesAgreeOnTrialOrHearingExhibits ∧ ¬ e.conventionalMethodRequired →
+    e.exhibitsMarkedAndFiledOnSystem) ∧
+    (e.electronicallyMaintainableExhibits → e.maintainedInElectronicCourtRecord)
+
+structure Rule1BExistingProceedingTransition where
+  proceedingCommencedBeforeSystemOperational : Prop
+  partiesAgreeToUseSystem : Prop
+  presidingJudgeDirectsSystemUse : Prop
+  continuesConventionallyToCompletion : Prop
+  partiesScanAndUploadHardCopies : Prop
+
+def Rule1BExistingProceedingCompliant (p : Rule1BExistingProceedingTransition) : Prop :=
+  p.proceedingCommencedBeforeSystemOperational →
+    ((p.partiesAgreeToUseSystem ∨ p.presidingJudgeDirectsSystemUse) →
+      p.partiesScanAndUploadHardCopies) ∧
+    (¬ p.partiesAgreeToUseSystem ∧ ¬ p.presidingJudgeDirectsSystemUse →
+      p.continuesConventionallyToCompletion)
+
+structure Rule1BFilingTimeAndOutage where
+  filingOrLodgingRequired : Prop
+  deliveredWithinOrdinaryRuleTime : Prop
+  filedAfterRule3ClosingTime : Prop
+  deemedFiledNextCourtDay : Prop
+  systemTechnicalProblemOnDay : Prop
+  conventionalMethodUsedAsFallback : Prop
+  registrarUploadsAfterConventionalFiling : Prop
+  deadlineMissedDueToTechnicalProblem : Prop
+  Rule27ReliefRouteAvailable : Prop
+  systemGeneratesDeliveryNotification : Prop
+  filingDeemedAtNotification : Prop
+
+def Rule1BTimeAndFilingCompliant (f : Rule1BFilingTimeAndOutage) : Prop :=
+  f.filingOrLodgingRequired →
+    (f.deliveredWithinOrdinaryRuleTime ∧
+      (f.filedAfterRule3ClosingTime → f.deemedFiledNextCourtDay) ∧
+      (f.systemGeneratesDeliveryNotification → f.filingDeemedAtNotification))
+
+def Rule1BOutageFallbackCompliant (f : Rule1BFilingTimeAndOutage) : Prop :=
+  f.systemTechnicalProblemOnDay →
+    (f.conventionalMethodUsedAsFallback ∧
+      f.registrarUploadsAfterConventionalFiling ∧
+      (f.deadlineMissedDueToTechnicalProblem → f.Rule27ReliefRouteAvailable))
+
+structure Rule1BRejectionAndService where
+  registrarRejectsNonCompliantDocument : Prop
+  rejectionReasonAndNoticeWithinFortyEightHours : Prop
+  correctedDocumentResubmittedWithinOneDay : Prop
+  timeLimitsRemainUnvaried : Prop
+  senderAndRecipientBothRegisteredUsers : Prop
+  sheriffServiceOrCourtOrderedMethod : Prop
+  serviceThroughSystemRequired : Prop
+  eitherPartyNotRegistered : Prop
+  conventionalServiceUsed : Prop
+  proofOfServiceFiledWithOriginalSimultaneously : Prop
+  serviceDeemedAtRegisteredEmailAddress : Prop
+
+def Rule1BRejectionCompliant (r : Rule1BRejectionAndService) : Prop :=
+  r.registrarRejectsNonCompliantDocument →
+    (r.rejectionReasonAndNoticeWithinFortyEightHours ∧
+      r.correctedDocumentResubmittedWithinOneDay ∧ r.timeLimitsRemainUnvaried)
+
+def Rule1BServiceMethodCompliant (s : Rule1BRejectionAndService) : Prop :=
+  (s.senderAndRecipientBothRegisteredUsers ∧
+    ¬ s.sheriffServiceOrCourtOrderedMethod →
+      (s.serviceThroughSystemRequired ∧ s.serviceDeemedAtRegisteredEmailAddress)) ∧
+  (s.eitherPartyNotRegistered →
+    (s.conventionalServiceUsed ∧ s.proofOfServiceFiledWithOriginalSimultaneously))
+
+structure Rule1BServiceDeskAndAdjudication where
+  serviceDeskAssistsWithRegistrationAndSystemUse : Prop
+  serviceDeskAssistsWithScanningFilingAndAccess : Prop
+  systemIssuedMatter : Prop
+  matterAdjudicatedThroughSystemUnlessCourtDirectsOtherwise : Prop
+  courtDirectsConventionalAdjudication : Prop
+
+def Rule1BServiceDeskCompliant (s : Rule1BServiceDeskAndAdjudication) : Prop :=
+  s.serviceDeskAssistsWithRegistrationAndSystemUse ∧
+    s.serviceDeskAssistsWithScanningFilingAndAccess
+
+def Rule1BAdjudicationRoute (s : Rule1BServiceDeskAndAdjudication) : Prop :=
+  s.systemIssuedMatter →
+    (s.matterAdjudicatedThroughSystemUnlessCourtDirectsOtherwise ∨
+      s.courtDirectsConventionalAdjudication)
+
+theorem rule1b_registered_user_must_update_contact_within_twenty_four_hours
+    (u : Rule1BRegisteredUser)
+    (h : Rule1BRegisteredUserCompliant u)
+    (hregistered : u.registeredUser) :
+    u.updatesChangedInformationWithinTwentyFourHours :=
+  (h hregistered).2.2.1
+
+theorem rule1b_outage_requires_conventional_fallback_and_registrar_upload
+    (f : Rule1BFilingTimeAndOutage)
+    (h : Rule1BOutageFallbackCompliant f)
+    (houtage : f.systemTechnicalProblemOnDay) :
+    f.conventionalMethodUsedAsFallback ∧ f.registrarUploadsAfterConventionalFiling :=
+  ⟨(h houtage).1, (h houtage).2.1⟩
+
+theorem rule1b_rejected_document_resubmission_is_one_day
+    (r : Rule1BRejectionAndService)
+    (h : Rule1BRejectionCompliant r)
+    (hrejected : r.registrarRejectsNonCompliantDocument) :
+    r.correctedDocumentResubmittedWithinOneDay :=
+  (h hrejected).2.1
+
+
 end SouthAfricanUniformRules
 
 
