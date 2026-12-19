@@ -5410,8 +5410,12 @@ structure Rule41AMediationElectionNotice2025 where
   newActionOrApplication : Prop
   plaintiffOrApplicantNoticeServedWithInitiatingProcess : Prop
   plaintiffOrApplicantStatesAgreementOrOpposition : Prop
+  plaintiffNoticeSubstantiallyForm27 : Prop
+  plaintiffNoticeReasonsClearlyAndConciselyStated : Prop
   defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit : Prop
   defendantOrRespondentStatesAgreementOrOpposition : Prop
+  defendantNoticeSubstantiallyForm27 : Prop
+  defendantNoticeReasonsClearlyAndConciselyStated : Prop
   urgentApplication : Prop
   courtDispensesWithNoticeRequirements : Prop
   noticesAreWithoutPrejudice : Prop
@@ -5421,10 +5425,14 @@ def ValidRule41AMediationElectionNotice2025
     (n : Rule41AMediationElectionNotice2025) : Prop :=
   (n.newActionOrApplication ∧ ¬ n.courtDispensesWithNoticeRequirements →
     (n.plaintiffOrApplicantNoticeServedWithInitiatingProcess ∧
-      n.plaintiffOrApplicantStatesAgreementOrOpposition)) ∧
+      n.plaintiffOrApplicantStatesAgreementOrOpposition ∧
+      n.plaintiffNoticeSubstantiallyForm27 ∧
+      n.plaintiffNoticeReasonsClearlyAndConciselyStated)) ∧
   (¬ n.courtDispensesWithNoticeRequirements →
     (n.defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit ∧
-      n.defendantOrRespondentStatesAgreementOrOpposition)) ∧
+      n.defendantOrRespondentStatesAgreementOrOpposition ∧
+      n.defendantNoticeSubstantiallyForm27 ∧
+      n.defendantNoticeReasonsClearlyAndConciselyStated)) ∧
   (n.courtDispensesWithNoticeRequirements → n.urgentApplication) ∧
   n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar
 
