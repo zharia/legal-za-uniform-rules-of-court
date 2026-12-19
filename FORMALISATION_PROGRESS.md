@@ -1624,3 +1624,9 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Updated the ontology, Rule 39 semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,954 declarations across seven modules.
 - [ ] Lean compilation and Pages/provenance/browser validation for Rule 39 are pending.
 - [ ] Rule 39 remains Partial pending complete third-party order edge cases, all transcript remedies, statutory/local transfer conditions and adversarial tests.
+
+
+### Rule 39 transcript sequence qualification — 19 December 2026
+
+- [x] Refined the Rule 39 transcript application model: a party's written application through the registrar to a judge is not treated as though a transcription order already exists. The copy-on-payment entitlement follows where transcription is ordered.
+- [x] No declaration-count change; inventory remains 2,954.
