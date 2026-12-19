@@ -5304,7 +5304,7 @@ theorem rule54_substituted_service_requires_qualified_recipient
     s.substituteRecipientApparentlyAtLeast16 ∧
       s.substituteRecipientApparentlyResidesOrWorksThere := by
   have hs : Rule54ServiceMethodConditions2026 s :=
-    (h.2.2.2.2.2.2.2.2.1)
+    (h.2.2.2.2.2.2.2.1)
   simp [Rule54ServiceMethodConditions2026, hm] at hs
   exact hs
 
@@ -10785,6 +10785,7 @@ structure Rule39TrialProcedure where
   plaintiffBearsBurdenOfProof : Prop
   debtOrLiquidatedDemand : Prop
   courtOrdersEvidenceOnLiquidatedDemand : Prop
+  evidenceTenderedForLiquidatedDemand : Prop
   plaintiffDischargesBurden : Prop
   judgmentGivenForProvedClaim : Prop
   defendantBarredByPleadingDefault : Prop
@@ -10824,13 +10825,14 @@ structure Rule39TrialProcedure where
   stenographerOrRecorderTakesOath : Prop
   partiesConsentToTransferToMagistratesCourtBeforeTrial : Prop
   matterWithinMagistratesCourtJurisdiction : Prop
-  courtPenalisesUnnecessarilyProlongedSuccessfulParty : Prop
+  courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty : Prop
 
 def Rule39PlaintiffDefaultRemedy (t : Rule39TrialProcedure) : Prop :=
   t.trialCalled ∧ t.plaintiffAppears ∧ ¬ t.defendantAppears →
     (t.plaintiffBearsBurdenOfProof →
       (t.plaintiffDischargesBurden → t.judgmentGivenForProvedClaim)) ∧
-    (t.debtOrLiquidatedDemand → t.courtOrdersEvidenceOnLiquidatedDemand)
+    (t.debtOrLiquidatedDemand ∧ t.evidenceTenderedForLiquidatedDemand →
+      t.courtOrdersEvidenceOnLiquidatedDemand)
 
 def Rule39DefendantDefaultRestriction (t : Rule39TrialProcedure) : Prop :=
   (t.defendantBarredByPleadingDefault ∧ t.defaultDulyProved) →
@@ -10864,9 +10866,8 @@ def Rule39TranscriptAccessCompliant (t : Rule39TrialProcedure) : Prop :=
     (t.transcriptionOrderedByJudge ∧ t.partyPaysPrescribedTranscriptFees)
 
 def Rule39TransferAndCostsCompliant (t : Rule39TrialProcedure) : Prop :=
-  (t.partiesConsentToTransferToMagistratesCourtBeforeTrial →
-    t.matterWithinMagistratesCourtJurisdiction) ∧
-    (t.courtPenalisesUnnecessarilyProlongedSuccessfulParty)
+  t.partiesConsentToTransferToMagistratesCourtBeforeTrial →
+    t.matterWithinMagistratesCourtJurisdiction
 
 theorem rule39_plaintiff_absence_entitles_defendant_to_absolution_or_proved_judgment
     (t : Rule39TrialProcedure)
