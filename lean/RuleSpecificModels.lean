@@ -9446,7 +9446,7 @@ theorem rule1b_rejected_document_resubmission_is_one_day
     (h : Rule1BRejectionCompliant r)
     (hrejected : r.registrarRejectsNonCompliantDocument) :
     r.correctedDocumentResubmittedWithinOneDay :=
-  (h hrejected).2.1
+  (h hrejected).2.2.1
 
 
 end SouthAfricanUniformRules
