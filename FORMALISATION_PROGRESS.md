@@ -1369,6 +1369,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added five executable Lean boundary examples: principal-case entry is impossible without payment or demanded-security default; failure to give notice or to plead makes provisional sentence final and lapses plaintiff security; an unwitnessed admission without affidavit verification is invalid; and an out-of-time dispute affidavit cannot satisfy Rule 8(5). CI caught a projection error in the final example; corrected to project the deadline component from the conjunction.
 - [x] Added `Rule8IntegratedCase`, `Rule8IntegratedCaseCoherent` and `ValidRule8IntegratedCase`, enclosing the existing Rule 8 submodels and enforcing shared facts across summons issuance/documents/set-down, defendant affidavit/reply, oral-evidence election and principal-case payment/security/notice/plea/finality. Added projection and cross-component consistency theorems. This is structural integration, not a completeness claim.
 - [ ] Validate the integrated model and existing boundary examples in Lean CI; then add adversarial cross-component cases. Rule 8 remains Partial until clause-level semantics and boundary coverage are complete.
+- [x] CI exposed an ordering mismatch between the principal-case gateway conjunctions; the equivalence proof now explicitly commutes the payment/security and defendant-intention components. The next Lean run validates this correction.
 
 
 ## Rule 8 integrated case model — 19 December 2026
