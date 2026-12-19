@@ -46,6 +46,8 @@ The existing Rule 1B implementation now has source-linked predicates for:
 
 A source-fidelity correction reversed an implication in the earlier filing-receipt predicate. The operative Gazette makes a system notification the event at which e-Justice delivery or filing is deemed to occur; the model now requires notification and deemed effect from an e-Justice delivery/filing event, rather than merely requiring notification after a separately asserted deemed effect. It also conditions the next-court-day rule on an e-Justice filing/delivery made after Rule 3 closing time.
 
+Rule 1B(10)(b) is now separately modelled: where a case commenced before e-Justice operation is moved to the system by party agreement or judicial direction, each party must scan/convert hard-copy documents to PDF and upload them. This is distinct from the default channel rule for new cases and the legacy-case right to remain conventional absent agreement or direction.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
