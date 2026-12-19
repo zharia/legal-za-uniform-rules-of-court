@@ -3631,6 +3631,56 @@ theorem rule49_appeal_heads_require_three_additional_copies_without_ejustice
       h.respondentThreeAdditionalCopiesFiledIfNoEJustice :=
   valid.2.2.2.2 hOffline
 
+/-! Rule 49(2)–(4): notice of appeal and cross-appeal deadlines/content.
+Rule 49(3)–(4) primary source: GN R.472/2013, GG 36638, pp. 11–12.
+Rule 49(2) text is present in the supplied consolidation with an amendment
+annotation to GN R.2642/1987; original Gazette page-image proof remains open. -/
+structure Rule49NoticeOfAppealAndCrossAppeal2026 where
+  leaveToAppealToFullCourtGranted : Prop
+  daysFromLeaveToNoticeOfAppeal : Nat
+  goodCauseExtensionForNoticeOfAppeal : Prop
+  noticeOfAppealDeliveredToAllParties : Prop
+  crossAppealNoticeDelivered : Prop
+  daysFromNoticeOfAppealToCrossAppeal : Nat
+  goodCauseExtensionForCrossAppeal : Prop
+  noticeOfAppealIdentifiesPartJudgmentOrOrder : Prop
+  noticeOfAppealIdentifiesVariationSought : Prop
+  crossAppealIdentifiesPartJudgmentOrOrder : Prop
+  crossAppealIdentifiesVariationSought : Prop
+
+def ValidRule49NoticeOfAppealAndCrossAppeal2026
+    (n : Rule49NoticeOfAppealAndCrossAppeal2026) : Prop :=
+  (n.leaveToAppealToFullCourtGranted →
+    ((n.daysFromLeaveToNoticeOfAppeal ≤ 20 ∨
+        n.goodCauseExtensionForNoticeOfAppeal) ∧
+      n.noticeOfAppealDeliveredToAllParties ∧
+      n.noticeOfAppealIdentifiesPartJudgmentOrOrder ∧
+      n.noticeOfAppealIdentifiesVariationSought)) ∧
+  (n.crossAppealNoticeDelivered →
+    (n.noticeOfAppealDeliveredToAllParties ∧
+      (n.daysFromNoticeOfAppealToCrossAppeal ≤ 10 ∨
+        n.goodCauseExtensionForCrossAppeal) ∧
+      n.crossAppealIdentifiesPartJudgmentOrOrder ∧
+      n.crossAppealIdentifiesVariationSought))
+
+theorem rule49_notice_of_appeal_requires_twenty_day_route_or_good_cause_extension
+    (n : Rule49NoticeOfAppealAndCrossAppeal2026)
+    (h : ValidRule49NoticeOfAppealAndCrossAppeal2026 n)
+    (hLeave : n.leaveToAppealToFullCourtGranted) :
+    (n.daysFromLeaveToNoticeOfAppeal ≤ 20 ∨
+      n.goodCauseExtensionForNoticeOfAppeal) ∧
+      n.noticeOfAppealDeliveredToAllParties :=
+  ⟨(h.1 hLeave).1, (h.1 hLeave).2.1⟩
+
+theorem rule49_cross_appeal_requires_ten_day_route_or_good_cause_extension
+    (n : Rule49NoticeOfAppealAndCrossAppeal2026)
+    (h : ValidRule49NoticeOfAppealAndCrossAppeal2026 n)
+    (hCross : n.crossAppealNoticeDelivered) :
+    n.daysFromNoticeOfAppealToCrossAppeal ≤ 10 ∨
+      n.goodCauseExtensionForCrossAppeal :=
+  (h.2 hCross).2.1
+
+
 
 /-! Rule 49(7)(b), GN R.6975/2025: registrar set-down after record delivery,
 including at least 20 days' written notice. -/
