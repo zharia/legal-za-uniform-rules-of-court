@@ -7,11 +7,11 @@
 
 | Notice | Publication date recited by later official Gazette | Provision impact currently attributed | Primary Gazette text / impact proof | Disposition |
 |---|---|---|---|---|
-| GN R.639/1975 | 4 April 1975 | Rule 68 | Original Gazette not yet retrieved/page-proofed. Later official GN R.6504/2025 recital identifies notice and date. | Identity/date supported; Rule 68 impact remains secondary-source-only. |
-| GN R.2527/1980 | 5 December 1980 | Rule 68 | Original Gazette not yet retrieved/page-proofed. Later official GN R.6504/2025 recital identifies notice and date. | Identity/date supported; Rule 68 impact remains secondary-source-only. |
-| GN R.500/1982 | 12 March 1982 | Rule 68 | Original Gazette not yet retrieved/page-proofed. Later official GN R.6504/2025 recital identifies notice and date. Distinguish this 1982 instrument from GN R.500/2010. | Identity/date supported; Rule 68 impact remains secondary-source-only. |
-| GN R.1077/1983 | 20 May 1983 | Rule 68 | Original Gazette not yet retrieved/page-proofed. Later official GN R.6504/2025 recital identifies notice and date. | Identity/date supported; Rule 68 impact remains secondary-source-only. |
-| GN R.2094/1985 | 13 September 1985 | Rule 70(10) | Original Gazette not yet retrieved/page-proofed. Later official GN R.6504/2025 recital identifies notice and date. | Identity/date supported; Rule 70(10) impact remains secondary-source-only. |
+| GN R.639/1975 | 4 April 1975 | Rule 68 (deputy-sheriff tariff); lower-authority transcription suggests Rule 68(1) | The 1980 annotated consolidation records Rule 68 as amended by R.639/1975 before its later substitution by R.2527/1980. Exact R.639 clause not yet recovered. | Rule-level and sequence corroborated by annotated consolidation; precise subrule and original Gazette impact unverified. |
+| GN R.2527/1980 | 5 December 1980 | Rule 68 (deputy-sheriff tariff) substituted | The annotated consolidation as at 5 December 1980 expressly records Rule 68 as substituted by R.2527/1980. The consolidated Rule 68 text is the deputy-sheriff tariff. | Rule-level operation and substitution verified in annotated consolidation; original Regulation Gazette 3106 still needed for primary clause proof. |
+| GN R.500/1982 | 12 March 1982 | Rule 63(2)(a) substituted; Rule 68(1) and Rule 68 tariff 5(d)(viii) substituted | The annotated consolidation as at 23 April 1982 attributes these three changes to R.500/1982 and records same-day GN R.775/1982 as a further amendment to the same provisions. Distinguish R.500/1982 from GN R.500/2010. | Clause/subrule impact provisionally mapped from annotated consolidation; original Regulation Gazette 3390 and R.775/1982 proof still required to separate the successive operations. |
+| GN R.1077/1983 | 20 May 1983 | Rule 68 (deputy-sheriff tariff) | The 1983/2026 consolidated amendment history records R.1077/1983 against Rule 68; exact affected subrule/tariff item has not yet been identified from a dated intermediate consolidation. | Rule-level mapping corroborated; precise operation and original Gazette proof open. |
+| GN R.2094/1985 | 13 September 1985 | Rule 70; Rule 70(10) attribution remains provisional | The consolidated amendment history records R.2094/1985 against Rule 70. The more specific Rule 70(10) attribution appears in the project impact annotations but has not yet been confirmed against the original notice or a dated intermediate consolidation. | Rule-level mapping corroborated; exact subrule and operative tariff change unverified. |
 
 **Official later recitals:**
 
@@ -35,6 +35,15 @@ The original Gazette 2543 scan has not been located, but the LawLibrary/AfricanL
 Discovery references: [LawLibrary/AfricanLII consolidated Rule 34 text](https://media.lawlibrary.org.za/media/legislation/301860/source_file/f9889ef43d2768f3/1965-r48.pdf#page=57); [Rule 70(11) historical snapshot showing 50%](https://media.lawlibrary.org.za/media/legislation/301714/source_file/3938550af9c7ff1f/1965-r48.pdf#page=100); [later Rule 70(11) consolidation showing the amended 100% text](https://media.lawlibrary.org.za/media/legislation/301860/source_file/f9889ef43d2768f3/1965-r48.pdf#page=98); [attorney tariff B(1)(a), D(7), F(8), subpart F and section H annotations](https://media.lawlibrary.org.za/media/legislation/300601/source_file/0570e137cf409e5d/1965-r48.pdf#page=104); [notarial tariff I(a) annotation](https://media.lawlibrary.org.za/media/legislation/300601/source_file/0570e137cf409e5d/1965-r48.pdf#page=118).
 
 These are annotated consolidations, not the 1969 Gazette itself. They permit a provisional provision-level impact map but do not certify the precise amending language, the initial tariff percentage, commencement mechanics, or all collateral changes. Preserve the original Gazette scan/page-proof blocker.
+
+## Dated intermediate consolidations — refined impact leads
+
+Two dated annotated versions materially improve the mapping without replacing the original Gazette requirement:
+
+- The [5 December 1980 consolidation](https://media.lawlibrary.org.za/media/legislation/301860/source_file/f9889ef43d2768f3/1965-r48.pdf#page=98) records Rule 68 as amended by GN R.639/1975 and then substituted by GN R.2527/1980. The Rule 68 text is the deputy-sheriff tariff. This establishes the sequence and the 1980 substitution at rule level; it does not expose R.639's exact operative clause.
+- The [23 April 1982 consolidation](https://media.lawlibrary.org.za/media/legislation/301974/source_file/40beefe6fa41b37c/1965-r48.pdf#page=104) records GN R.500/1982 as substituting Rule 63(2)(a), Rule 68(1), and Rule 68 tariff paragraph 5(d)(viii). It also records same-day GN R.775/1982 as further amending those same provisions. The latter must be analysed separately so the R.500 and R.775 operations are not conflated.
+
+The lower-authority course transcription's suggestion that R.500 changed Rule 63(2)(a), Rule 68(1) and tariff paragraph 5(d)(viii) is consistent with this dated annotated consolidation. The 1982 consolidation is the stronger corroboration; neither is the original Gazette.
 
 ## Independent secondary-consolidation cross-check
 
