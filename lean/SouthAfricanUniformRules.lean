@@ -4,8 +4,8 @@ import Std
 # Formal core of the South African Uniform Rules of Court
 
 Source: Uniform-Rules-of-Court.md, Rule 1 and the procedural architecture
-of Rules 2–71 and the Schedules. Source consolidation states that it is
-updated to 4 July 2025.
+of Rules 2–71 and the Schedules. The supplied consolidation is updated to
+4 July 2025; subsequent Gazette amendments are separately versioned.
 
 This module formalises the Rule 1 definitions and selected structural
 invariants. It deliberately does not purport to encode every operative
