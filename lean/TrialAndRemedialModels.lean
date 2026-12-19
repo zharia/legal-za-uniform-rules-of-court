@@ -2824,12 +2824,14 @@ structure Rule40AttorneyMeritsInquiry where
   attorneyInquiresIntoMeans : Prop
   attorneyInquiresIntoMerits : Prop
   attorneySatisfiedProperlyMayAssist : Prop
+  nominatedAdvocateWillingAndAble : Prop
   attorneyRequestsRegistrarToNominateAdvocate : Prop
 
 def ValidRule40AttorneyMeritsInquiry (a : Rule40AttorneyMeritsInquiry) : Prop :=
   a.attorneyInquiresIntoMeans ∧ a.attorneyInquiresIntoMerits ∧
   (a.attorneySatisfiedProperlyMayAssist →
-    a.attorneyRequestsRegistrarToNominateAdvocate)
+    (a.nominatedAdvocateWillingAndAble ∧
+      a.attorneyRequestsRegistrarToNominateAdvocate))
 
 structure Rule40ReplacementPractitioner where
   appointedAttorneyOrAdvocateUnableToAct : Prop
