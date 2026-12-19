@@ -10253,6 +10253,12 @@ theorem rule8_integrated_case_uses_one_principal_case_gateway
       hroute, _, _, _, _, _⟩
   simp [MayEnterPrincipalCase, MayEnterRule8PrincipalCase,
     hgrantEntry, hwishesEntry, hroute]
+  intro hgrant
+  constructor
+  · rintro ⟨hroute, hwishes⟩
+    exact ⟨hwishes, hroute⟩
+  · rintro ⟨hwishes, hroute⟩
+    exact ⟨hroute, hwishes⟩
 
 theorem rule8_integrated_case_aligns_finality_and_security_lapse
     (c : Rule8IntegratedCase)
