@@ -8630,7 +8630,7 @@ structure Rule41AbandonmentFacts where
 def Rule41AbandonmentCompliant (a : Rule41AbandonmentFacts) : Prop :=
   a.decisionOrJudgmentInPartyFavour ∧
     a.abandonmentWholeOrPart ∧ a.noticeOfAbandonmentDelivered ∧
-    a.costsRulesApplyMutatisMutandis
+    a.abandonedPartHasNoFurtherEffect ∧ a.costsRulesApplyMutatisMutandis
 
 structure Rule41SettlementPerformance where
   settlementOrAgreementToPostponeOrWithdrawReached : Prop
