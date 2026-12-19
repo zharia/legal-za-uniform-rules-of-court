@@ -2573,7 +2573,6 @@ theorem rule67_A4_order_copy_fee_is_two_rand_twenty :
 structure Rule37PreTrialDirectionAmendment where
   directionMadeBeforeCommencementOfTrial : Prop
   directionAmended : Prop
-  amendmentMadeBeforeCommencementOfTrial : Prop
 
 def Rule37CourtMayAmendPreTrialDirection
     (a : Rule37PreTrialDirectionAmendment) : Prop :=
@@ -2581,8 +2580,6 @@ def Rule37CourtMayAmendPreTrialDirection
 
 def ValidRule37PreTrialDirectionAmendment
     (a : Rule37PreTrialDirectionAmendment) : Prop :=
-  a.directionAmended →
-    (a.directionMadeBeforeCommencementOfTrial ∧
-      a.amendmentMadeBeforeCommencementOfTrial)
+  a.directionAmended → a.directionMadeBeforeCommencementOfTrial
 
 end SouthAfricanUniformRules
