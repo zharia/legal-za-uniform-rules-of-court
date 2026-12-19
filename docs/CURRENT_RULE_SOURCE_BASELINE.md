@@ -33,6 +33,19 @@ The primary Gazette text at GG 53897, pp. 26–27, draws two separate service ru
 
 The Lean model had incorrectly required conventional service whenever one party was unregistered, including sheriff service. That over-constrained the express sheriff exception. The predicate has been corrected so that the conventional fallback applies only when at least one party is unregistered **and** service is not by the sheriff. Regression theorems now prove both the non-registered conventional route and the sheriff exception. The court-order exception remains specific to the registered-user e-Justice default in paragraph (a), not imported into paragraph (b).
 
+## Additional Rule 1B controls modelled against GN R.6975/2025
+
+The existing Rule 1B implementation now has source-linked predicates for:
+- registered-user duties and the service desk assistance categories in subrule (16);
+- PDF upload constraints, hard-copy retention, oversized-file segmentation, non-text image resolution and non-PDF attachment handling under subrules (4), (6)–(8);
+- hyperlink source/citation restrictions under subrule (5);
+- conventional fallback and registrar upload when technical failure prevents e-filing under subrule (12), with Rule 27 relief only where prescribed time limits are missed;
+- the filing/deemed-service event when the e-Justice system generates a notification under subrule (13);
+- next-court-day treatment for submissions after Rule 3 closing time under subrule (11)(b); and
+- rejection notice, reasons, corrected resubmission and the rule that resubmission does not vary prescribed time limits under subrule (14).
+
+A source-fidelity correction reversed an implication in the earlier filing-receipt predicate. The operative Gazette makes a system notification the event at which e-Justice delivery or filing is deemed to occur; the model now requires notification and deemed effect from an e-Justice delivery/filing event, rather than merely requiring notification after a separately asserted deemed effect. It also conditions the next-court-day rule on an e-Justice filing/delivery made after Rule 3 closing time.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
