@@ -5983,6 +5983,14 @@ structure Rule8SetDownAndDefence where
   disputeAffidavitDeliveredByNoonOnCourtDayBefore : Prop
   disputeGroundsSetOutInAffidavit : Prop
   plaintiffGivenReasonableReplyOpportunity : Prop
+  signatureOrAgentAuthorityInDispute : Prop
+  courtElectsToHearOralEvidence : Prop
+
+def Rule8SetDownCompliant (d : Rule8SetDownAndDefence) : Prop :=
+  d.setDownBeforeNoonOnCourtDayBeforeHearing
+
+def Rule8CourtMayHearOralEvidence (d : Rule8SetDownAndDefence) : Prop :=
+  d.signatureOrAgentAuthorityInDispute → d.courtElectsToHearOralEvidence
 
 def Rule8ValidDisputeAffidavit (d : Rule8SetDownAndDefence) : Prop :=
   d.disputeAffidavitDeliveredByNoonOnCourtDayBefore ∧
@@ -6015,8 +6023,16 @@ structure Rule8RefusalAndSecurity where
   courtOrdersPleaWithinStatedTime : Prop
   plaintiffMustFurnishSecurityOnDemand : Prop
   securitySatisfactoryToRegistrar : Prop
+  defendantDemandedSecurity : Prop
+  plaintiffFurnishedSecurityAfterDemand : Prop
   defendantPaidJudgmentAndTaxedCosts : Prop
   plaintiffFailedToFurnishSecurityOnDemand : Prop
+
+def Rule8SecurityCompliant (s : Rule8RefusalAndSecurity) : Prop :=
+  s.defendantDemandedSecurity →
+    (s.plaintiffMustFurnishSecurityOnDemand ∧
+      s.securitySatisfactoryToRegistrar ∧
+      s.plaintiffFurnishedSecurityAfterDemand)
 
 def Rule8MayEnterPrincipalCase (s : Rule8RefusalAndSecurity) : Prop :=
   s.defendantPaidJudgmentAndTaxedCosts ∨
@@ -6390,7 +6406,7 @@ def Rule12CourtMayGrantIntervention (a : Rule12InterventionApplication) : Prop :
   Rule12InterventionEligible a → a.courtGrantsLeave
 
 def Rule12AncillaryOrders (a : Rule12InterventionApplication) : Prop :=
-  a.courtMakesFurtherProcedureDirections ∧ a.courtMakesCostsOrder
+  a.courtMakesFurtherProcedureDirections ∨ a.courtMakesCostsOrder
 
 theorem rule12_intervention_requires_eligibility_notice_and_stage
     (a : Rule12InterventionApplication)
@@ -6611,6 +6627,7 @@ structure Rule21FurtherParticulars where
   strictlyNecessaryForTrialPreparation : Prop
   requestDelivered : Prop
   replyDeliveredWithinTenDays : Prop
+  partyLitigatesInPerson : Prop
   requestAndReplyProperlySigned : Prop
   requestedPartyFailedOrInsufficientlyReplied : Prop
   courtOrdersDeliveryOrDismissalOrStrikeOut : Prop
@@ -6623,7 +6640,8 @@ def Rule21RequestPermitted (p : Rule21FurtherParticulars) : Prop :=
 
 def Rule21ReplyCompliant (p : Rule21FurtherParticulars) : Prop :=
   p.requestDelivered →
-    (p.replyDeliveredWithinTenDays ∧ p.requestAndReplyProperlySigned)
+    (p.replyDeliveredWithinTenDays ∧
+      (p.partyLitigatesInPerson ∨ p.requestAndReplyProperlySigned))
 
 def Rule21CourtApplicationAvailable (p : Rule21FurtherParticulars) : Prop :=
   p.requestedPartyFailedOrInsufficientlyReplied →
