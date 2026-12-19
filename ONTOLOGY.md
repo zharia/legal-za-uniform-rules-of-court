@@ -565,6 +565,22 @@ Rule 37B is an administrative inactivity mechanism, not a merits determination o
 
 The model distinguishes a pending extension application and a granted extension from the archive state. Once the 24-month trigger and 30-day notice conditions are met, archiving is represented as the required consequence if neither extension protection applies. The model remains partial pending full live-state integration, extension-condition coverage, cost discretion and adversarial transition tests.
 
+### Legal assistance to indigent persons — Rule 40
+
+Rule 40 establishes a court-supervised route for a natural person who cannot qualify for legal aid and cannot meet the prescribed means threshold to bring or defend proceedings with gratuitous attorney and advocate assistance.
+
+- **Eligibility and means:** the applicant is a natural person who does not qualify for legal aid, files a full financial affidavit, excludes household goods, clothing and tools of trade from the property calculation, holds property below R640,000 and cannot provide that amount from earnings within a reasonable time.
+- **Initial referral:** the registrar refers a qualifying applicant to an attorney and advocate. The attorney investigates means and merits; if satisfied the matter is proper for assistance, the attorney requests nomination of an advocate who is willing and able.
+- **Continuation:** a person already litigating may apply to continue as indigent after explaining the change in circumstances and notifying the opponent. If the opponent objects, the applicant must make a formal court application after proper notice.
+- **Documents and fees:** the registrar receives the financial affidavit, signed statement by attorney and advocate that they cannot pay fees and act gratuitously, and advocate's certificate of probabilis causa. Process is issued and documents accepted without office fees. Pleadings, process and filed documents are headed as indigent.
+- **Practitioner continuity:** the registrar maintains a roster and refers practitioners as far as possible in rotation. A replacement may be nominated if a practitioner becomes unable to act. Attorney/advocate may not withdraw, settle, compromise or discontinue assistance without a judge's leave; the judge may direct substitutes.
+- **Opponent challenge:** the opponent may at any time apply on notice for dismissal of the claim/defence or to debar continuation as an indigent litigant; the court may make an appropriate order including costs.
+- **Costs:** where the indigent litigant is awarded costs, ordinary attorney fees/disbursements may be included. Receipts are distributed first to sheriff service/execution charges, then to attorney and advocate taxed fees, pro rata if necessary.
+
+**Canonical relationships:** `appliesForIndigentStatus`, `provesFinancialMeansByAffidavit`, `isReferredToPractitionersByRegistrar`, `isAssessedForMeritsByAttorney`, `receivesWillingAdvocateNomination`, `continuesProceedingsAsIndigent`, `receivesGratuitousRepresentationFrom`, `isDebarredFromIndigentStatusByCourt`, and `distributesRecoveredCostsByPriority`.
+
+The Rule 40 model remains partial pending detailed registrar process timing, full judicial discretion, all costs consequences and adversarial review.
+
 ### Trial procedure — Rule 39
 
 Rule 39 formalises the conduct of the trial from non-appearance through evidence, addresses, record-keeping, transfer and costs.
