@@ -13,7 +13,13 @@
 | GN R.1077/1983 | 20 May 1983 | Rule 68 | Original Gazette not yet retrieved/page-proofed. Later official GN R.6504/2025 recital identifies notice and date. | Identity/date supported; Rule 68 impact remains secondary-source-only. |
 | GN R.2094/1985 | 13 September 1985 | Rule 70(10) | Original Gazette not yet retrieved/page-proofed. Later official GN R.6504/2025 recital identifies notice and date. | Identity/date supported; Rule 70(10) impact remains secondary-source-only. |
 
-**Official later recital:** [GN R.6504/2025, Government Gazette 53149, 15 August 2025, page 15 onward](https://media.lawlibrary.org.za/media/legislation/307154/source_file/c312442b22c48b40/rules-regulating-the-conduct-of-the-proceedings-of-the-magistrates-courts-of-south-africa-amendment.pdf#page=15). The notice is an official Gazette reproduction and its definition recites the historical amendment chain. The original five notices must still be retrieved for impact proof.
+**Official later recitals:**
+
+- [GN R.114/2013, Government Gazette 36157, 15 February 2013, pp. 15–16](https://www.justice.gov.za/legislation/notices/2013/20130215-gg36157-no114-rbc-highcourt.pdf#page=1), in its definition at page 15, recites R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985 with their respective dates. It then expressly substitutes Rule 68 and its sheriff tariff (pp. 16 onward). This independently corroborates identity/date and the fact that Rule 68 was being replaced in 2013; it does not disclose the operative wording of the five historical notices.
+- [GN R.1157/2020, Government Gazette 43856, 30 October 2020, pp. 68–69](https://www.justice.gov.za/legislation/notices/2020/20201030-gg43856rg11190gon1157-RulesBoard_HighCourt.pdf#page=1), repeats the same five identities and dates in the amendment-chain recital.
+- [GN R.6504/2025, Government Gazette 53149, 15 August 2025, page 15 onward](https://media.lawlibrary.org.za/media/legislation/307154/source_file/c312442b22c48b40/rules-regulating-the-conduct-of-the-proceedings-of-the-magistrates-courts-of-south-africa-amendment.pdf#page=15), is an additional later recital; it is not a substitute for the original instruments.
+
+The original five notices must still be retrieved for impact proof.
 
 **Independent later recital:** [GN R.6753/2025, Government Gazette 53572, 24 October 2025](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf#page=1) and [GN R.5560/2024, Government Gazette 51627, 22 November 2024](https://justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf#page=1). These recitals corroborate the amendment-chain identities/dates but do not replace the five original instruments.
 
