@@ -1032,3 +1032,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 68 models in-forma-pauperis service-fee exemption, necessary disbursements, least-expensive execution method, taxing-officer dispute determination and 90-day sheriff-account taxation request.
 - [x] Current seven-module inventory: 2,319 Lean declarations.
 - [ ] Remaining: Rule 1B rollout/technical limits and all edge cases; complete Rule 68 tariff-item schedule and exceptions; independent legal review.
+
+
+### Rule 1B e-Justice system — full subrule-structure pass — 19 December 2026
+
+- [x] Modelled the complete scope list in subrule (1) and the operational Rule 1A dependency.
+- [x] Added registered-user duties, permitted receipt scope, registrar/court delivery, PDF format and content constraints, non-PDF exhibits, hyperlinks, hard-copy retention, file-size segmentation, image resolution, agreed exhibits, legacy-case transition, time limits, outage fallback, notification timestamp, rejection and resubmission, service methods, adjudication route and each service-desk assistance category.
+- [x] Added explicit Rule 1B theorem projections for appeals/reviews scope, 24-hour contact update, outage fallback and one-day corrected resubmission.
+- [x] Source checked against official GN R.6975/2025, GG 53897, 24 December 2025, pp. 22–29; commencement clause at p. 41 states 30 January 2026.
+- [ ] Remaining: live division-by-division operational deployment map, system-configured maximum upload sizes and availability evidence, court-specific directions, outage evidence, service exceptions and comprehensive countermodel tests.
