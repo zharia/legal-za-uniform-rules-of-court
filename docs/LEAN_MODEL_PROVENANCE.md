@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1612 declarations across 133 module/section groups; 123 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1650 declarations across 133 module/section groups; 123 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -17,7 +17,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CriminalAndTariffModels.lean | 188 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 68 |
-| **Total** | **1612** |
+| **Total** | **1650** |
 
 ## Declaration-by-declaration inventory
 
@@ -2431,3 +2431,46 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def freeStateDirective1_2021EffectiveDate (L512)
 - def limpopoDirective6_2022EffectiveDate (L513)
 
+### lean/LocalDivisionDirectiveModels.lean — Gauteng Revised Consolidated Practice Directive 1/2024 and 2025 subsidiary directives
+
+**Declarations:** 38  
+**Rule/source references:** [Gauteng Revised Consolidated Practice Directive 1/2024](https://www.judiciary.org.za/images/Directives/Directives_-_April_2020/High_Court_of_South_Africa/Gauteng_Division/2024/Revised_Consolidated_Practice_Directive_1_of_2024_-_Court_Operations_in_the_Gauteng_Division.pdf); [Mandatory Mediation Directive 22 April 2025](https://www.judiciary.org.za/images/Directives/Directives_2025/DIRECTIVE%20ON%20MEDIATION%20IN%20THE%20GAUTENG%20DIVISION%20-%2022042025.pdf); [Mediation Protocol](https://www.judiciary.org.za/images/Directives/Directives_2025/MEDIATION%20PROTOCOL%20FOR%20THE%20GAUTENG%20DIVISION%20-%2022042025.pdf); [Johannesburg opposed-motion changes](https://www.judiciary.org.za/images/Directives/Directives_2025/DJP182012.20250422lt%20(Changes%20to%20Enrolments'%20Procedure%20and%20Related%20Aspects%20of%20the%20Opposed%20Motion%20Court%20in%20Johannesburg)%20(As%20Amended).pdf); [Johannesburg indexing/pagination directive](https://www.judiciary.org.za/images/Directives/Directives_2025/DJP362012.20251126lt%20(Indexing%20and%20Pagination%20of%20Bundles%20in%20all%20Opposed%20Cases)%2020251203lt%20(as%20amended).pdf)
+
+- inductive GautengNewCasePlatform (L525)
+- def gautengNewCasePlatform (L531)
+- def gautengHearingDateApplicationsPerFirmPerRollPerDay (L533)
+- def gautengHearingDateApplicationsPerDivisionPerDay (L534)
+- def gautengWarrantsAndSubpoenasPerFirmPerWeek (L535)
+- def gautengUrgentApplicationsExcludedFromDailyDateCap (L536)
+- def gautengHearingDateComplianceStatementRequired (L538)
+- def gautengRegistrarDateAllocationWithoutComplianceStatement (L539)
+- def gautengNewCasesMayBeIssuedOnCaseLines (L540)
+- def gautengFilingUploadConstitutesService (L541)
+- def gautengAfterHoursFilingTreatedAsFollowingCourtDay (L542)
+- structure GautengCivilTrialDateRequest (L544)
+- def ValidGautengCivilTrialDateRequest (L550)
+- theorem gauteng_civil_trial_date_requires_mediation_report (L557)
+- theorem gauteng_non_trial_date_is_not_subject_to_mandatory_trial_mediation (L565)
+- def gautengMediationDirectiveEffectiveDate (L571)
+- def gautengTrialRollResetDate (L572)
+- def gautengFreshTrialEnrolmentWindowMonths (L573)
+- def gautengRaf2025TrialReportLeadCourtDays (L574)
+- def gautengNonRaf2026TrialReportLeadCourtDays (L575)
+- def gautengTrialDateAfterResetRequiresFreshEnrolment (L577)
+- theorem gauteng_trial_dates_from_1_january_2027_require_fresh_enrolment (L581)
+- def gautengMediatorReportDeadlineDays (L587)
+- def gautengAgreementToMediateLeadDays (L588)
+- def gautengMediationFeesLeadDays (L589)
+- def gautengPartyFeedbackDeadlineCourtDays (L590)
+- theorem gauteng_mediator_report_due_within_five_days (L592)
+- theorem gauteng_agreement_to_mediate_signed_seven_days_before (L594)
+- theorem gauteng_mediation_fees_paid_ten_days_before (L596)
+- theorem gauteng_party_feedback_due_within_ten_court_days (L598)
+- def gautengRule41AProceduralTimeLimitsSuspendedDuringMediation (L601)
+- inductive GautengRule31DefaultJudgmentRoute (L603)
+- def gautengRule31Route (L608)
+- theorem gauteng_rule31_5_default_routes_to_registrar (L611)
+- theorem gauteng_rule31_2_default_routes_to_unopposed_motion (L614)
+- structure GautengRule315DefaultJudgmentChecklist (L617)
+- def ValidGautengRule315DefaultJudgmentChecklist (L624)
+- theorem gauteng_rule315_requires_complete_checklist_and_registrar_invitation (L632)
