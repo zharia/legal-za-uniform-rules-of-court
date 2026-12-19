@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2974 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2977 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1743 |
+| lean/RuleSpecificModels.lean | 1746 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 376 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2974** |
+| **Total** | **2977** |
 
 ## Declaration-by-declaration inventory
 
@@ -98,7 +98,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/ProceduralFramework.lean — Gregorian calendar arithmetic
 
-**Declarations:** 17  
+**Declarations:** 20  
 **Rule/source references:** [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure GregorianDate (L591)
@@ -3616,9 +3616,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 
 - structure Rule42RescissionVariation (L8672)
-- def Rule42GroundForRelief (L8681)
-- def Rule42ApplicationAndNoticeCompliant (L8687)
-- theorem rule42_ambiguous_order_variation_limited_to_error (L8693)
+- def Rule42GroundForRelief (L8682)
+- def Rule42ApplicationAndNoticeCompliant (L8690)
+- theorem rule42_ambiguous_order_variation_limited_to_error (L8696)
+- theorem rule42_party_application_requires_notice_to_affected_interests (L8701)
+- theorem rule42_mero_motu_order_still_requires_notice_of_proposed_order (L8706)
+- theorem rule42_mero_motu_route_does_not_require_party_application_notice (L8711)
 - structure Rule43MatrimonialInterimRelief (L8699)
 - def Rule43ReliefWithinScope (L8722)
 - def Rule43ApplicationCompliant (L8728)
