@@ -697,3 +697,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 
 - [x] Corrected the Rule 4A model to represent the Gazette's express permission to use one or more subsequent-document service methods. A valid service record must select at least one method and must have the matching physical, postal, facsimile or email address available for every selected method.
 - [x] Replaced the singular-channel theorem with a universal theorem over each selected method. This avoids under-modelling simultaneous/multiple permitted service channels.
+
+
+## Rule 1B(3) registered-user receipt and deemed-service semantics — GN R.6975/2025
+
+- [x] Expanded the receipt model to distinguish documents received from other registered users, registrar transmission and court transmission. Registered-user/registrar receipts are limited to matters in which the recipient is a party or on record; court transmission is separately constrained to a registered recipient.
+- [x] Added the Rule 1B(3)(b) deemed-service predicate for service through the registered user's e-Justice email address, with the relevant extraction theorems.
+- [x] Updated primary-source baseline and declaration provenance; the inventory now contains 1,663 declarations.
