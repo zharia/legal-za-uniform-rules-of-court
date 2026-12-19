@@ -445,6 +445,133 @@ theorem rule1_court_day_excludes_weekends_and_public_holidays
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hday, _⟩
   exact hday
 
+
+/-! ## Rules 2 and 3 — term administration, recess and registrar office hours -/
+
+structure Rule2TermNotice where
+  ChiefJusticeDeterminesTermsUnderSection9_2 : Prop
+  termsAndSessionsPublishedInGazette : Prop
+  copyAffixedToRegistrarsPublicNoticeBoard : Prop
+
+def Rule2TermNoticeCompliant (n : Rule2TermNotice) : Prop :=
+  n.ChiefJusticeDeterminesTermsUnderSection9_2 ∧
+    n.termsAndSessionsPublishedInGazette ∧
+    n.copyAffixedToRegistrarsPublicNoticeBoard
+
+structure Rule2TermBoundaryAdjustment where
+  prescribedCommencementIsCourtDay : Prop
+  termCommencesOnPrescribedDate : Prop
+  termCommencesNextSucceedingCourtDay : Prop
+  prescribedEndIsCourtDay : Prop
+  termEndsOnPrescribedDate : Prop
+  termEndsOnPrecedingCourtDay : Prop
+
+def Rule2TermBoundaryCompliant (t : Rule2TermBoundaryAdjustment) : Prop :=
+  (t.prescribedCommencementIsCourtDay →
+    t.termCommencesOnPrescribedDate) ∧
+  (¬ t.prescribedCommencementIsCourtDay →
+    t.termCommencesNextSucceedingCourtDay) ∧
+  (t.prescribedEndIsCourtDay → t.termEndsOnPrescribedDate) ∧
+  (¬ t.prescribedEndIsCourtDay → t.termEndsOnPrecedingCourtDay)
+
+structure Rule2RecessCoverage where
+  periodBetweenTerms : Prop
+  ordinaryCourtBusinessSuspended : Prop
+  atLeastOneJudgeAvailableOnSuchDays : Prop
+  availableJudgePerformsDutiesDirectedByJudgePresident : Prop
+  judgeSitsDuringOrOutsideTerm : Prop
+  sittingDirectedByJudgePresident : Prop
+
+def Rule2RecessCoverageCompliant (r : Rule2RecessCoverage) : Prop :=
+  (r.periodBetweenTerms →
+    (r.ordinaryCourtBusinessSuspended ∧
+      r.atLeastOneJudgeAvailableOnSuchDays ∧
+      r.availableJudgePerformsDutiesDirectedByJudgePresident)) ∧
+  (r.judgeSitsDuringOrOutsideTerm →
+    r.sittingDirectedByJudgePresident)
+
+structure Rule2SpecialSitting where
+  sittingAtOtherTimeThanPrescribed : Prop
+  sittingDuringRecess : Prop
+  sittingAtPlaceOtherThanSeatOrLocalSeat : Prop
+  expedientOrInterestsOfJustice : Prop
+  JudgePresidentDirectsOtherTime : Prop
+  section6_7AuthorityForOtherPlace : Prop
+  JudgePresidentDirectsOtherPlace : Prop
+
+def Rule2SpecialSittingPermitted (s : Rule2SpecialSitting) : Prop :=
+  (s.sittingAtOtherTimeThanPrescribed ∨ s.sittingDuringRecess →
+    (s.expedientOrInterestsOfJustice ∧
+      s.JudgePresidentDirectsOtherTime)) ∧
+  (s.sittingAtPlaceOtherThanSeatOrLocalSeat →
+    (s.expedientOrInterestsOfJustice ∧
+      s.section6_7AuthorityForOtherPlace ∧
+      s.JudgePresidentDirectsOtherPlace))
+
+inductive Rule3RegistrarTask
+  | ordinaryOfficeBusiness
+  | issueProcessOrFileOtherDocument
+  | fileNoticeOfIntentionToDefend
+  deriving DecidableEq, Repr
+
+structure Rule3RegistrarOfficeHours where
+  task : Rule3RegistrarTask
+  saturdaySundayOrPublicHoliday : Prop
+  within0900To1300 : Prop
+  within1400To1600 : Prop
+  within1400To1500 : Prop
+  registrarAcceptsOutsideOrdinaryHours : Prop
+  exceptionalCircumstances : Prop
+  judgeDirectsAcceptance : Prop
+  registrarAcceptsWhenDirectedByJudge : Prop
+
+def Rule3RegistrarOfficeHoursCompliant
+    (h : Rule3RegistrarOfficeHours) : Prop :=
+  (¬ h.saturdaySundayOrPublicHoliday →
+    match h.task with
+    | .ordinaryOfficeBusiness | .fileNoticeOfIntentionToDefend =>
+        h.within0900To1300 ∨ h.within1400To1600
+    | .issueProcessOrFileOtherDocument =>
+        h.within0900To1300 ∨ h.within1400To1500) ∧
+  (h.registrarAcceptsOutsideOrdinaryHours →
+    (h.exceptionalCircumstances ∨ h.judgeDirectsAcceptance)) ∧
+  (h.judgeDirectsAcceptance → h.registrarAcceptsWhenDirectedByJudge)
+
+theorem rule2_term_notice_requires_gazette_and_registrar_board_copy
+    (n : Rule2TermNotice)
+    (h : Rule2TermNoticeCompliant n) :
+    n.termsAndSessionsPublishedInGazette ∧
+      n.copyAffixedToRegistrarsPublicNoticeBoard :=
+  ⟨h.2.1, h.2.2⟩
+
+theorem rule2_non_court_commencement_rolls_forward
+    (t : Rule2TermBoundaryAdjustment)
+    (h : Rule2TermBoundaryCompliant t)
+    (hnotcourt : ¬ t.prescribedCommencementIsCourtDay) :
+    t.termCommencesNextSucceedingCourtDay :=
+  h.1.2 hnotcourt
+
+theorem rule2_non_court_end_rolls_back
+    (t : Rule2TermBoundaryAdjustment)
+    (h : Rule2TermBoundaryCompliant t)
+    (hnotcourt : ¬ t.prescribedEndIsCourtDay) :
+    t.termEndsOnPrecedingCourtDay :=
+  h.2.2.2 hnotcourt
+
+theorem rule2_recess_requires_judge_availability
+    (r : Rule2RecessCoverage)
+    (h : Rule2RecessCoverageCompliant r)
+    (hrecess : r.periodBetweenTerms) :
+    r.atLeastOneJudgeAvailableOnSuchDays :=
+  (h.1 hrecess).2.1
+
+theorem rule3_judge_direction_requires_registrar_acceptance
+    (h : Rule3RegistrarOfficeHours)
+    (hh : Rule3RegistrarOfficeHoursCompliant h)
+    (hjudge : h.judgeDirectsAcceptance) :
+    h.registrarAcceptsWhenDirectedByJudge :=
+  hh.2.2 hjudge
+
 def Rule1CourtDayRequirement (t : TimeRequirement) : Prop :=
   t.unit = .courtDays ∨ t.unit = .clearCourtDays
 
