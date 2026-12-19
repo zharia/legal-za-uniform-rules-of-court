@@ -5473,9 +5473,10 @@ def Rule3IsRestrictedTransaction (transaction : Rule3Transaction) : Prop :=
 
 def Rule3OrdinarilyOpen (access : Rule3RegistryAccess) : Prop :=
   access.day = .ordinaryWeekday ∧
-    if Rule3IsRestrictedTransaction access.transaction then
-      Rule3RestrictedFilingHours access.minuteOfDay
-    else Rule3OrdinaryOfficeHours access.minuteOfDay
+    ((Rule3IsRestrictedTransaction access.transaction ∧
+        Rule3RestrictedFilingHours access.minuteOfDay) ∨
+      (¬ Rule3IsRestrictedTransaction access.transaction ∧
+        Rule3OrdinaryOfficeHours access.minuteOfDay))
 
 def Rule3MayAcceptAtAnyTime (access : Rule3RegistryAccess) : Prop :=
   access.exceptionalCircumstances ∨ access.judgeHasDirectedAcceptance
@@ -5507,8 +5508,11 @@ theorem rule3_process_filing_closes_at_15h
     (htx : Rule3IsRestrictedTransaction a.transaction)
     (hafter : a.minuteOfDay ≥ 15 * 60) :
     ¬ Rule3OrdinarilyOpen a := by
-  simp [Rule3OrdinarilyOpen, hday, htx, Rule3RestrictedFilingHours]
-  omega
+  intro hopen
+  rcases hopen with ⟨_, hhours⟩
+  rcases hhours with ⟨_, hrs⟩ | ⟨hn, _⟩
+  · rcases hrs with ⟨hlo, hhi⟩ | ⟨hlo, hhi⟩ <;> omega
+  · exact hn htx
 
 theorem rule3_judicial_direction_requires_acceptance
     (a : Rule3RegistryAccess)
@@ -5602,11 +5606,13 @@ theorem rule5_publication_requires_form1_approval_and_signature
 
 theorem rule5_hearing_route_does_not_require_supporting_papers
     (r : Rule5NonInstitutingDocumentRequest)
-    (h : Rule5ValidNonInstitutingLeaveRoute r)
+    (hdoc : r.documentDoesNotInstituteProceedings)
+    (houtside : r.serviceOutsideRepublic)
     (hhearing : r.requestMadeAtHearing)
-    (hinfo : r.courtInformationProvidedAsRequired) :
-    r.documentDoesNotInstituteProceedings ∧ r.serviceOutsideRepublic := by
-  exact ⟨h.1, h.2.1⟩
+    (hinfo : r.courtInformationProvidedAsRequired)
+    (_hnoPapers : ¬ r.supportingPapersFiled) :
+    Rule5ValidNonInstitutingLeaveRoute r := by
+  exact ⟨hdoc, houtside, Or.inr ⟨hhearing, hinfo⟩⟩
 
 /-! ## Rule 10A — constitutional validity challenges -/
 
