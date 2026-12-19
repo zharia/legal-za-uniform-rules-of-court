@@ -16,12 +16,12 @@ conversion and are linked to their Gazette source in the amendment register.
 | 1B | Electronic filing and service procedures (2026 overlay) | GN R.6975/2025 | Expanded partial Rule1B e-Justice scope and operational controls |
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
 | 3 | Registrar’s office hours | 391 | Partial Rule3RegistryAccess model |
-| 3A | Admission of advocates | 401 | Partial model |
+| 3A | Admission of advocates | 401 | Partial advocate admission and enrolment process model |
 | 4 | Service | 461 | Partial Rule4 domestic service model |
 | 4A | Delivery of documents and notices | 739 | Partial model |
 | 5 | Edictal citation | 766 | Partial Rule5 leave-route model |
 | 6 | Applications | 792 | Partial model |
-| 7 | Power of attorney | 1019 | Partial model |
+| 7 | Power of attorney | 1019 | Partial power-of-attorney authority and appeal filing model |
 | 8 | Provisional sentence | 1061 | Partial Rule8 provisional sentence model |
 | 9 | Repealed | 1128 | Repealed by GN 992, G. 35932, effective 1 January 2013 |
 | 10 | Joinder of parties and causes of action | 1135 | Expanded partial Rule10 joinder model |
@@ -31,11 +31,11 @@ conversion and are linked to their Gazette source in the amendment register.
 | 13 | Third party procedure | 1233 | Expanded partial Rule13 third-party procedure model |
 | 14 | Proceedings by and against partnerships, firms and associations | 1306 | Expanded partial Rule14 entity proceedings model |
 | 15 | Change of parties | 1406 | Partial model |
-| 16 | Representation of parties | 1444 | Partial model |
-| 16A | Submissions by an amicus curiae | 1500 | Partial model |
+| 16 | Representation of parties | 1444 | Partial representation, termination and service-address model |
+| 16A | Submissions by an amicus curiae | 1500 | Partial constitutional notice and amicus admission model |
 | 17 | Summons | 1560 | Partial Rule17 summons model |
 | 18 | Rules relating to pleading generally | 1634 | Partial Rule18 pleading model |
-| 19 | Notice of intention to defend | 1721 | Partial model |
+| 19 | Notice of intention to defend | 1721 | Partial notice to defend and service-address model |
 | 20 | Declaration | 1784 | Partial Rule20 declaration model |
 | 21 | Further particulars | 1801 | Partial Rule21 further particulars model |
 | 22 | Plea | 1831 | Partial Rule22 plea model |
@@ -72,7 +72,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 46 | Execution – Immovable property | 4187 | Partial Rule46 immovable execution model |
 | 46A | Execution against residential immovable property | 4491 | Partial Rule46A residential execution safeguards model |
 | 47 | Security for costs | 4690 | Expanded partial Rule47 security for costs model |
-| 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
+| 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial legal-aid security exemption model |
 | 48 | Review of taxation | 4723 | Expanded partial Rule48 taxation review model |
 | 49 | Civil appeals from the High Court | 4796 | Current 2026 model plus explicitly historical pre-2026 baseline; GN R.7532/2026 security model |
 | 49A | Criminal appeals to the full court | 4986 | Current 2026 criminal full-court electronic appeal model |
@@ -98,8 +98,8 @@ conversion and are linked to their Gazette source in the amendment register.
 | 67 | Tariff of court fees | 5953 | Partial model |
 | 67A | Costs | 5979 | Partial costs and scale model |
 | 68 | Tariff for sheriffs | 6039 | Partial sheriff tariff application and dispute model; full tariff item schedule remains open |
-| 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial model |
-| 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Partial model |
+| 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial intermediary fee/transport/subsistence tariff model; GN R.6230/2025 |
+| 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Partial legal-practitioner tariff and reservation-fee model |
 | 70 | Taxation and tariff of fees of attorneys | 6524 | Partial model |
 | 71 | Repeal of Rules | 6943 | Partial repeal scope and appended Schedule saving model |
 
