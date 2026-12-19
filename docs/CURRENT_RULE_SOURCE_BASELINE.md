@@ -75,6 +75,8 @@ Rule 49(7)(b) is now separately modelled: after delivery of the appeal record, t
 
 Rule 49(15) is also modelled: appellant heads and authorities are due no later than 15 days before the hearing, respondent heads no later than 10 days before; where e-Justice is not operational, each party must file three additional copies with the registrar. The amendment also deletes Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14); those deleted provisions are not treated as current operative requirements.
 
+Rule 49(1)(a)–(b) is modelled as two distinct leave-to-appeal routes: leave may be requested at the time of judgment/order on a statement of grounds; if it was not requested then, the application and grounds must be delivered within 15 days after the order, or within 15 days after later reasons/full reasons, subject to the court's good-cause extension power. The at-judgment route is not incorrectly forced into the post-order 15-day calculation.
+
 ## Rule 49(2)–(4) notice of appeal and cross-appeal
 
 The model now encodes the 20-day notice-of-appeal period after leave to appeal to the full court, with a longer period only upon good cause; the 10-day cross-appeal period after delivery of the notice of appeal, likewise extendable for good cause; and the mandatory contents of every notice of appeal and cross-appeal (the part of the judgment/order appealed and the particular variation sought).
