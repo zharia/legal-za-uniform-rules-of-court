@@ -307,7 +307,7 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 | North West | [Directives](https://www.judiciary.org.za/index.php/courts/high-courts/north-west-division-of-the-high-court/directives) | Practice Directive Amendment 1 of 2026, index date 18 March 2026, with 1 October 2024 practice directive as the underlying instrument. | Current amendment and base directive identified; all operative timeframes and supersession provisions require modelling. | Indexed / scope open |
 | Western Cape | [Directives](https://www.judiciary.org.za/index.php/courts/high-courts/western-cape-division-of-the-high-court/directives) | Judge President Practice Directions — replacement/additions dated 21 August 2026, effective 5 October 2026; earlier 2022 and 2021 instruments also appear on the official index. | The official Judiciary-hosted 16-page PDF has now been retrieved and digested in `LOCAL_DIRECTIVE_DIGEST_2025_2026.md`. It expressly commences on 5 October 2026 and revises PD 24, 41, 42, 44 and 51, deletes PD 40A, 41(5) and 43, and inserts PD 24M/24S and PD 51A/51B. Full page-image proof, comparison against the prior consolidated directions, further operative instruments, formal models and local calendar effects remain open. | Indexed / scope open |
 
-**Seat-level gap:** the existing nine-Division register is not yet a canonical enumeration of every seat, circuit, local registry, applicable directive and calendar. M0 remains open until each Division's applicable seats and source-index scope are separately listed and reconciled. Do not infer that one Division-wide manual applies identically to every seat.
+**Seat-level inventory:** the 16 main/local seats are now enumerated in [HIGH_COURT_SEAT_REGISTER.md](HIGH_COURT_SEAT_REGISTER.md) against GN 7648/2026, GG 54935, effective 1 July 2026. The register records 9 main seats and 7 local seats, including the withdrawal of Lephalale as a Limpopo local seat and the transitional rule for pending trial-roll matters. Seat identity is now inventoried; per-seat directive applicability, exact boundary transcription, circuit courts and calendars remain open. Do not infer that one Division-wide manual applies identically to every seat.
 
 ## Source identity and provenance gaps
 
@@ -326,7 +326,8 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 - [x] Reconciled the chronology and impact map to 123 instrument rows.
 - [x] Reconciled the Division source register to nine Divisions.
 - [x] Recorded known historical source identity/date conflicts and five secondary-only tariff impact attributions.
-- [ ] Enumerate applicable seats, registries and local source indexes for all nine Divisions.
+- [x] Enumerate 9 main seats and 7 local seats from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
+- [ ] Enumerate circuit courts separately and map each seat to its current directives, registries, calendars and filing channels.
 - [ ] Reconcile every instrument's primary-source availability, publication/commencement, affected subrules/forms and transition/supersession evidence.
 - [ ] Reconcile every Rule and form row to clause-level source/model/test evidence, not just register presence.
 - [ ] Verify the complete inventory against the live repository tree and resolve any stale/duplicate register entries.
