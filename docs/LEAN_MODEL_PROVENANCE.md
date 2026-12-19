@@ -3117,17 +3117,25 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 11 — consolidation
 
-**Declarations:** 6  
+**Declarations:** 14  
 **Rule/source references:** [Rule 11, Uniform Rules of Court, source transcription lines 1209–1224](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1209-L1224).
 
 - structure Rule11ConsolidationApplication (L6853)
 - def Rule11CourtMayDirectFurtherProcedure (L6866)
 - def Rule11CourtMayGiveSingleJudgment (L6869)
+- def Rule11FurtherProcedureDirectionValid (L6872)
+- def Rule11SingleJudgmentValid (L6876)
+- def Rule11FurtherProcedureNormativeForce (L6880)
+- def Rule11SingleJudgmentNormativeForce (L6881)
+- theorem rule11_further_procedure_power_is_discretionary (L6883)
+- theorem rule11_single_judgment_power_is_discretionary (L6886)
+- theorem rule11_further_procedure_direction_requires_consolidation (L6889)
+- theorem rule11_single_judgment_requires_consolidation (L6895)
 - def Rule11ValidConsolidation (L6901)
 - theorem rule11_consolidation_requires_notice_and_party_application (L6909)
 - theorem rule11_consolidated_actions_proceed_as_one (L6914)
 
-**Proof boundary:** models party application, notice to interested parties, convenience threshold and consolidated-action/Rule 10 consequences. Court discretion over further procedure, costs and a single judgment is not exhaustive.
+**Proof boundary:** models separate actions, application by a party, notice to all interested parties, convenience, the consequence that consolidated actions proceed as one, and application of Rule 10 mutatis mutandis. The further-procedure and single-judgment powers are now represented as discretionary availability after consolidation; actual directions/judgments are separately constrained to follow a consolidation order. It does not imply that the court must make either further order. Complete procedural sequencing and adversarial boundary coverage remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 14 — entity proceedings
 
