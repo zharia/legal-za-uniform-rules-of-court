@@ -606,13 +606,13 @@ inductive GautengRule31DefaultJudgmentRoute
   deriving DecidableEq, Repr
 
 def gautengRule31Route (rule315 : Bool) : GautengRule31DefaultJudgmentRoute :=
-  if rule315 then .registrarRule315 else .unopposedMotionCourtRule
+  if rule315 then .registrarRule315 else .unopposedMotionCourtRule312
 
 theorem gauteng_rule31_5_default_routes_to_registrar :
     gautengRule31Route true = .registrarRule315 := rfl
 
 theorem gauteng_rule31_2_default_routes_to_unopposed_motion :
-    gautengRule31Route false = .unopposedMotionCourtRule := rfl
+    gautengRule31Route false = .unopposedMotionCourtRule312 := rfl
 
 structure GautengRule315DefaultJudgmentChecklist where
   rule315aComplianceCertificate : Prop
