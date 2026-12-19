@@ -5304,7 +5304,7 @@ theorem rule54_substituted_service_requires_qualified_recipient
     s.substituteRecipientApparentlyAtLeast16 ∧
       s.substituteRecipientApparentlyResidesOrWorksThere := by
   have hs : Rule54ServiceMethodConditions2026 s :=
-    (h.2.2.2.2.2.2.2.1)
+    (h.2.2.2.2.2.2.2.2.1)
   simp [Rule54ServiceMethodConditions2026, hm] at hs
   exact hs
 
@@ -10774,7 +10774,7 @@ theorem rule38a_referral_requires_written_party_consent
 theorem rule38a_referee_powers_require_court_confirmation
     (r : Rule38ARefereeReferral)
     (h : Rule38AReferralApplicationCompliant r) :
-    r.courtConfirmsRefereePowersInOrder := h.2.2.2.2.2.2.2
+    r.courtConfirmsRefereePowersInOrder := h.2.2.2.2.2.2
 
 /-! ## Rule 39 — trial sequence, default, evidence burdens and record -/
 
