@@ -6,7 +6,7 @@
 
 ## Method and limitations
 
-This chronology transcribes the amendment-instrument list in the supplied consolidation and appends the five later High Court instruments identified in the amendment register. It records the instrument, Gazette identifier and effective-date wording available in the source. Older Gazette publication dates are left blank where the supplied chronology does not state them; they have not been guessed.
+This chronology transcribes the amendment-instrument list in the supplied consolidation and appends the five later High Court instruments identified in the amendment register. It records the instrument, Gazette identifier and effective-date wording available in the source. Older Gazette publication dates are left blank where no reliable source states them; independently verified dates are entered with their source qualification. GN R.3553's 17 October 1969 notice date is distinct from its 1 November 1969 commencement; GN R.2171 was published and commenced on 6 October 1982.
 
 The source lists GN R.5560 twice; the duplicate was normalised to one instrument record. The GN R.645 correction entry is preserved as a separate GN R.841 correction record, with the original GN R.645 commencement retained. The source's special multi-date notes are retained verbatim in the final column; where more than one effective date is stated, all are shown.
 
@@ -29,7 +29,7 @@ These are source-reconciliation tasks, not corrections to the Rules' operative t
 | 1 | GNR 48 (original Rules) | G. 999 | 1965-01-12 | 1965-01-15 — Published 12 January 1965; effective 15 January 1965. |
 | 2 | GNR 235 | G. 1375 | Not stated in source list | 1966-02-18 — GNR 235, G. 1375 (with effect from 18 February 1966), |
 | 3 | GNR 2004 | G. 1915 | Not stated in source list | 1967-12-15 — GNR 2004, G. 1915 (with effect from 15 December 1967), |
-| 4 | GNR 3553 | G. 2543 | Not stated in source list | 1969-11-01 — GNR 3553, G. 2543 (with effect from 1 November 1969), |
+| 4 | GNR 3553 | G. 2543 | 1969-10-17 | 1969-11-01 — notice date/publication 17 October 1969; commencement 1 November 1969 |
 | 5 | GNR 2021 | G. 3304 | Not stated in source list | 1971-11-15 — GNR 2021, G. 3304 (with effect from 15 November 1971), |
 | 6 | GNR 1985 | G. 3695 | Not stated in source list | 1972-12-01 — GNR 1985, G. 3695 (with effect from 1 December 1972), |
 | 7 | GNR 480 | G. 3826 | Not stated in source list | 1973-04-01 — GNR 480, G. 3826 (with effect from 1 April 1973), |
@@ -46,7 +46,7 @@ These are source-reconciliation tasks, not corrections to the Rules' operative t
 | 18 | GNR 773 | G. 8169 | Not stated in source list | 1982-04-23 — GNR 773, G. 8169 (with effect from 23 April 1982), |
 | 19 | GNR 775 | G. 8169 | Not stated in source list | 1982-04-23 — GNR 775, G. 8169 (with effect from 23 April 1982), |
 | 20 | GNR 1873 | G. 8367 | Not stated in source list | 1982-09-03 — GNR 1873, G. 8367 (with effect from 3 September 1982), |
-| 21 | GNR 2171 | G. 8405 | Not stated in source list | 1982-10-06 — GNR 2170, G. 8405 (with effect from 6 October 1982), |
+| 21 | GNR 2171 | G. 8405 | 1982-10-06 | 1982-10-06 — GN R.2171, G. 8405 (published and effective 6 October 1982) |
 | 22 | GNR 645 | G. 8617 | Not stated in source list | 1983-03-25 — GNR 645, G. 8617 (with effect from 25 March 1983), |
 | 23 | GNR 841 (correction to GNR 645) | G. 8667 | Not stated in source list | 1983-04-22 — GNR 645, G. 8617 (corrected by GNR 841, G. 8667 (with effect from 22 April 1983)), |
 | 24 | GNR 1077 | G. 8719 | Not stated in source list | 1983-05-20 — GNR 1077, G. 8719 (with effect from 20 May 1983), |
