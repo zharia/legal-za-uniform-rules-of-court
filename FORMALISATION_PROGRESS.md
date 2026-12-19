@@ -2,7 +2,7 @@
 
 **Audit date:** 19 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted formalisation through Rule 46; the exact Lean provenance inventory now contains 3,008 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 3,008 declarations across seven modules after the Rule 46/GN R.5560 refinement. Rule 46 Lean build and unfinished-proof/axiom guard passed in [#50527002802](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527002802). Pages/provenance/browser validation for the updated 3,008-declaration inventory is pending; the Rule 45 Pages run #50526177927 does not validate the current Rule 46 provenance state.  
+**Lean inventory:** 3,008 declarations across seven modules after the Rule 46/GN R.5560 refinement. Rule 46 Lean build and unfinished-proof/axiom guard passed in [#50527002802](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527002802). Pages source/legal-consistency/provenance and Chromium browser acceptance for the updated 3,008-declaration inventory passed in [#50527307022](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527307022).  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1733,5 +1733,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added purchaser-loss written report and Rule 46(13)(b) transfer/registration powers.
 - [x] Added boundary theorems: a sale earlier than 45 days requires magistrate special leave; auction route requires CPA compliance.
 - [x] Updated Rule46/Rule46A provenance sections, ontology, semantic register, M0 matrix, source coverage and amendment impact map; inventory is now 3,008 declarations across seven modules.
-- [ ] Run Pages legal-consistency/provenance/browser checks against the regenerated 3,008-declaration inventory.
+- [x] Pages legal-consistency, exact 3,008-declaration provenance and Chromium desktop/mobile browser acceptance passed in [#50527307022](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527307022).
 - [ ] Verify GN R.3397/2023 Rule 46(1)(b) page images; complete Rule46A integration, unchanged subrules, preference arithmetic, purchaser remedies and independent practitioner review. Rule 46 remains Partial.
