@@ -859,3 +859,9 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Separate the matter-scoped receipt rule in subrule (3)(a) from registrar/court transmission authority in subrule (3)(c); retain the deemed-service rule as its own predicate.
 - [x] Lean build and unfinished-proof guard passed in [#50467509225](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50467509225).
 - [x] Updated the exact declaration inventory and count guard to 1,762; Pages provenance line-location retest is pending on the corrected inventory commit.
+
+
+## Historical tariff amendment source verification — GN R.810/1986
+
+- [x] Retrieved the Gazette 10212 reproduction and inspected the English operative amendment on printed p. 4. GN R.810/1986, dated 2 May 1986, expressly substitutes “0,35” for “0,30” in paragraph (a) of item 3 of the Rule 68 tariff. The amendment impact map now records the exact tariff item and primary Gazette reproduction rather than attributing this impact solely to a later consolidated annotation.
+- [ ] Five other older tariff impact attributions still require primary Gazette proof: GN R.639/1975, R.2527/1980, R.500/1982 and R.1077/1983 (Rule 68), and R.2094/1985 (Rule 70(10)).
