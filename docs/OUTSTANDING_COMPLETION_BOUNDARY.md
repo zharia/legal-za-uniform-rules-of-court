@@ -380,3 +380,12 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Added the private-execution sequencing theorem and negative boundary example.
 - [ ] Validate integrated Rule 14 Lean build and provenance/site checks. Global declaration inventory: 2692.
 - [ ] Complete status/estoppel evidence linkage and adversarial execution/reciprocity tests; Rule 14 remains partial.
+
+
+### Rule 15 substitution and review — 19 December 2026
+
+- [x] Added substitution notice, service, leave, document-copy, relation-back and preservation-of-prior-steps predicates.
+- [x] Added representative succession and the 20-day review gateway; review relief remains discretionary.
+- [x] Added integrated party-change coherence and negative timing examples.
+- [ ] Validate Lean build and refreshed provenance/site checks. Global declaration inventory: 2711.
+- [ ] Complete Rule 40 interaction, costs/adjournment alternatives and adversarial boundary coverage.
