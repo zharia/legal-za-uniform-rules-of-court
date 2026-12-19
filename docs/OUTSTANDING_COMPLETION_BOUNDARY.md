@@ -239,3 +239,8 @@ Extended Rule 4 beyond domestic service methods to cover service on an attorney 
 ### 19 December 2026 — Rule 4 domestic return detail
 
 Added the Rule 4(1) proviso requiring the sheriff's return to state the manner and circumstances of service for residence/business, employment, domicilium, corporate and partnership routes. Three declarations added; inventory: 2,540.
+
+
+### 19 December 2026 — Rules 2 and 3 court administration
+
+Rule 2 now models Gazette/public-board publication of terms and sessions, court-day adjustment of term starts/ends, recess suspension and judge availability, and Judge President special-time/place sittings under section 6(7). Rule 3 now distinguishes ordinary office hours from the shorter process/other-document filing window, treats notice of intention to defend as an exception to the short window, and captures exceptional acceptance and mandatory acceptance on judicial direction. Sixteen declarations added; inventory: 2,556.
