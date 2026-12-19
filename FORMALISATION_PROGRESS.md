@@ -934,3 +934,14 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rules 20–25: modelled declaration trigger/content, trial particulars, plea timing/content, exception and strike-out gates, reconvention, and replication/further-pleading deadlines.
 - [x] Added 58 declarations; declaration inventory now 1,973 total and 951 in `RuleSpecificModels.lean`. Provenance and the CI total guard have been updated.
 - [ ] These Rules remain partial. Rule 13 party-status/pleading rights, Rule 14 all entity definitions and status/estoppel routes, Rule 21 costs, Rule 22 deemed admissions and reconvention postponement, Rule 23 set-down clocks, Rule 24 conditional counterclaims, and Rule 25 full closure mechanics require further modelling and negative tests.
+
+
+### Further procedural Rules formalisation — Rules 26–30 — 19 December 2026
+
+- [x] Rule 26: encoded ipso facto bar for replication/subsequent pleadings and the five-day notice/cure route for other pleadings, including the requirement that any agreed further period must expire before bar.
+- [x] Rule 27: encoded good-cause/notice gate for extension or abridgement, post-expiry extension, condonation, and rule nisi revival after applicant default.
+- [x] Rule 28: encoded amendment notice and particulars, ten-day objection, conditional leave application, deemed consent/unopposed amendment, court-authorised amendment, page replacement and fifteen-day consequential adjustment.
+- [x] Rule 29: encoded the four pleadings-closure routes, written filing requirement, Registrar notice to all parties and ten-day trial set-down notice.
+- [x] Rule 30: expanded the irregular-step application gateway, no-knowing-further-step condition, notice/cure/application periods, court remedial power and restriction on further steps pending compliance.
+- [x] Added 30 declarations. Inventory now 2,019 declarations, including 997 in `RuleSpecificModels.lean`.
+- [ ] Remaining Rule 26–30 work: fully connect each deadline to the shared Rule 1 calendar and seasonal exclusions; encode every cost consequence, remedial alternative and exception; verify amendment histories and add boundary/countermodel suites.
