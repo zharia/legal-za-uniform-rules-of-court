@@ -6687,6 +6687,51 @@ def Rule17SummonsAddressCompliant (s : Rule17SummonsAddressFacts) : Prop :=
     s.registrarSignsAndIssuesAfterPlaintiffSignature ∧
     s.returnableToCourtThroughRegistrar ∧ s.sheriffReturnRequired
 
+structure Rule17SummonsPartyDetails where
+  defendantSurnameAndFirstNamesOrInitialsKnownToPlaintiffStated : Prop
+  defendantResidenceOrBusinessPlaceStated : Prop
+  defendantOccupationKnownToPlaintiff : Prop
+  defendantOccupationStatedIfKnown : Prop
+  defendantEmploymentAddressKnownToPlaintiff : Prop
+  defendantEmploymentAddressStatedIfKnown : Prop
+  defendantSuedInRepresentativeCapacity : Prop
+  defendantRepresentativeCapacityStated : Prop
+  plaintiffFullNamesStated : Prop
+  plaintiffIsNaturalPerson : Prop
+  plaintiffGenderStatedIfNaturalPerson : Prop
+  plaintiffOccupationStated : Prop
+  plaintiffResidenceOrBusinessPlaceStated : Prop
+  plaintiffSuesInRepresentativeCapacity : Prop
+  plaintiffRepresentativeCapacityStated : Prop
+
+def ValidRule17SummonsPartyDetails (p : Rule17SummonsPartyDetails) : Prop :=
+  p.defendantSurnameAndFirstNamesOrInitialsKnownToPlaintiffStated ∧
+  p.defendantResidenceOrBusinessPlaceStated ∧
+  (p.defendantOccupationKnownToPlaintiff →
+    p.defendantOccupationStatedIfKnown) ∧
+  (p.defendantEmploymentAddressKnownToPlaintiff →
+    p.defendantEmploymentAddressStatedIfKnown) ∧
+  (p.defendantSuedInRepresentativeCapacity →
+    p.defendantRepresentativeCapacityStated) ∧
+  p.plaintiffFullNamesStated ∧
+  (p.plaintiffIsNaturalPerson → p.plaintiffGenderStatedIfNaturalPerson) ∧
+  p.plaintiffOccupationStated ∧
+  p.plaintiffResidenceOrBusinessPlaceStated ∧
+  (p.plaintiffSuesInRepresentativeCapacity →
+    p.plaintiffRepresentativeCapacityStated)
+
+theorem rule17_defendant_representative_capacity_must_be_stated
+    (p : Rule17SummonsPartyDetails)
+    (h : ValidRule17SummonsPartyDetails p)
+    (hrepresentative : p.defendantSuedInRepresentativeCapacity) :
+    p.defendantRepresentativeCapacityStated := h.2.2.2.2.1 hrepresentative
+
+theorem rule17_natural_person_plaintiff_gender_must_be_stated
+    (p : Rule17SummonsPartyDetails)
+    (h : ValidRule17SummonsPartyDetails p)
+    (hnatural : p.plaintiffIsNaturalPerson) :
+    p.plaintiffGenderStatedIfNaturalPerson := h.2.2.2.2.2.2.1 hnatural
+
 structure Rule17ElectronicServiceElection where
   plaintiffElectsAlternativeManner : Prop
   preferredMannerStated : Prop
