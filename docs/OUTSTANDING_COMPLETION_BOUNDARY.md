@@ -199,3 +199,8 @@ Extended the Rule 45 model to cover the Form 19 security undertaking and sheriff
 ### 19 December 2026 — Rule 46 immovable execution lifecycle
 
 Expanded the Rule 46 model beyond the writ/notice/deadline skeleton. It now records sheriff access and locksmith constraints, first-attaching sheriff and good-cause venue/sheriff changes, encumbrance investigation and creditor notification, title-document demands, conveyancer replacement authority, purchaser-default cancellation and eviction routes, and post-transfer distribution-plan objections, review and payout conditions. Eight declarations were added; inventory: 2,471. Rule 46A remains partial and independent review is outstanding.
+
+
+### 19 December 2026 — Rules 59–63 and 65 procedural detail
+
+Expanded sworn-translator admission and registration, certified-translation evidentiary effect, interpreter competence/integrity and cost allocation, Rule 62 filing/inspection standards, Rule 63 no-seal and specified foreign power-of-attorney exceptions, and Rule 65 foreign-commissioner appointment/registrar notification. Eighteen declarations were added; inventory: 2,489. Rule 64/64A and Rule 66 remain at their narrower archival/writ-duration models; amendment-source and independent review remain open.
