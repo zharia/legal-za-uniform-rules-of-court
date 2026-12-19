@@ -3758,15 +3758,26 @@ inductive Rule49IntellectualPropertyAppealAct
   | tradeMarksAct1963
   deriving DecidableEq, Repr
 
+inductive Rule49IntellectualPropertyAgentType
+  | patentAgent
+  | tradeMarksAgent
+  deriving DecidableEq, Repr
+
 structure Rule49IntellectualPropertyAgentService where
   appealUnderAct : Rule49IntellectualPropertyAppealAct
+  relevantAgentType : Rule49IntellectualPropertyAgentType
   respondentRepresentedByRelevantAgentInProceedings : Prop
   noticeServedOnRelevantAgent : Prop
 
 def ValidRule49IntellectualPropertyAgentService
     (s : Rule49IntellectualPropertyAgentService) : Prop :=
   s.noticeServedOnRelevantAgent →
-    s.respondentRepresentedByRelevantAgentInProceedings
+    (match s.appealUnderAct, s.relevantAgentType with
+    | .patentsAct1978, .patentAgent =>
+        s.respondentRepresentedByRelevantAgentInProceedings
+    | .tradeMarksAct1963, .tradeMarksAgent =>
+        s.respondentRepresentedByRelevantAgentInProceedings
+    | _, _ => False)
 
 theorem rule49_ip_notice_may_use_relevant_representative_agent
     (s : Rule49IntellectualPropertyAgentService)
