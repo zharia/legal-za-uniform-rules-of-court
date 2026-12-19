@@ -6005,8 +6005,8 @@ def Rule4ServiceProofFilingAndStateServiceCompliant
     s.serviceCompliesWithLawRegulatingProceedingsAgainstState) ∧
   (s.sheriffServesOutsideIssuingCourtsJurisdiction →
     ¬ s.sheriffSignatureOnReturnRequiresAuthentication) ∧
-  (s.courtNotSatisfiedWithEffectivenessOfService →
-    s.courtOrdersFurtherServiceSteps)
+  (s.courtOrdersFurtherServiceSteps →
+    s.courtNotSatisfiedWithEffectivenessOfService)
 
 theorem rule4_foreign_service_requires_sworn_translation_and_certified_copy
     (s : Rule4ForeignServiceTransmission)
