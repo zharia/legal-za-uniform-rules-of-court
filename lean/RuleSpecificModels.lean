@@ -6657,7 +6657,7 @@ theorem rule21_reply_due_within_ten_days
     (p : Rule21FurtherParticulars)
     (h : Rule21ReplyCompliant p)
     (hr : p.requestDelivered) :
-    p.replyDeliveredWithinTenDays := h hr
+    p.replyDeliveredWithinTenDays := (h hr).1
 
 structure Rule22PleaFacts where
   defendantDeliveredNoticeToDefend : Prop
@@ -6758,7 +6758,7 @@ theorem rule23_vague_exception_requires_prior_opportunity
 theorem rule23_strike_out_requires_prejudice
     (e : Rule23ExceptionOrStrikeOut)
     (h : Rule23StrikeOutCompliant e) :
-    e.prejudiceIfMatterNotStruck := h.2.2.2
+    e.prejudiceIfMatterNotStruck := h.2.2.2.2.2
 
 structure Rule24ReconventionClaim where
   defendantCounterclaims : Prop
