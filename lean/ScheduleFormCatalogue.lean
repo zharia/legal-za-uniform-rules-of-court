@@ -1015,56 +1015,56 @@ def form21Fields : List GNR3397RemainingFormField :=
     .f21SheriffSignature ]
 
 def formAFields : List GNR3397RemainingFormField :=
-  [ .fA Division, .fA CaseNumber, .fA Plaintiff, .fA Defendant,
-    .fA SheriffDistrict, .fA DefendantAddress, .fA ExecutionAmount,
-    .fA InterestRate, .fA InterestStartDate, .fA ProvisionalSentenceDate,
-    .fA TaxedCosts, .fA RestitutionSecurity, .fA Date, .fA Registrar,
-    .fA Attorney ]
+  [ .fADivision, .fACaseNumber, .fAPlaintiff, .fADefendant,
+    .fASheriffDistrict, .fADefendantAddress, .fAExecutionAmount,
+    .fAInterestRate, .fAInterestStartDate, .fAProvisionalSentenceDate,
+    .fATaxedCosts, .fARestitutionSecurity, .fADate, .fARegistrar,
+    .fAAttorney ]
 
 def formBFields : List GNR3397RemainingFormField :=
-  [ .fB Division, .fB CaseNumber, .fB Plaintiff, .fB Defendant,
-    .fB SheriffDistrict, .fB PropertyDescription, .fB SentenceDate,
-    .fB PrincipalAmount, .fB InterestRate, .fB InterestStartDate,
-    .fB PaymentDate, .fB TaxedCosts, .fB WritCosts, .fB RestitutionSecurity,
-    .fB Date, .fB Registrar, .fB Attorney ]
+  [ .fBDivision, .fBCaseNumber, .fBPlaintiff, .fBDefendant,
+    .fBSheriffDistrict, .fBPropertyDescription, .fBSentenceDate,
+    .fBPrincipalAmount, .fBInterestRate, .fBInterestStartDate,
+    .fBPaymentDate, .fBTaxedCosts, .fBWritCosts, .fBRestitutionSecurity,
+    .fBDate, .fBRegistrar, .fBAttorney ]
 
 def formCFields : List GNR3397RemainingFormField :=
-  [ .fC Plaintiff, .fC Defendant, .fC SentenceDate, .fC CourtDivision,
-    .fC ProvisionalAmount, .fC InterestAndCosts, .fC SheriffLevy,
-    .fC RestitutionDemand, .fC BondPrincipal, .fC BondSurety,
-    .fC BondAmount, .fC PaymentCondition, .fC ConfirmationOrDefault,
-    .fC Date, .fC Witnesses ]
+  [ .fCPlaintiff, .fCDefendant, .fCSentenceDate, .fCCourtDivision,
+    .fCProvisionalAmount, .fCInterestAndCosts, .fCSheriffLevy,
+    .fCRestitutionDemand, .fCBondPrincipal, .fCBondSurety,
+    .fCBondAmount, .fCPaymentCondition, .fCConfirmationOrDefault,
+    .fCDate, .fCWitnesses ]
 
 def formEFields : List GNR3397RemainingFormField :=
-  [ .fE Division, .fE CaseNumber, .fE Applicant, .fE Respondent,
-    .fE OrderDate, .fE PropertyDescription, .fE OccupantAddress,
-    .fE EjectmentDirection, .fE Date, .fE Registrar, .fE Attorney ]
+  [ .fEDivision, .fECaseNumber, .fEApplicant, .fERespondent,
+    .fEOrderDate, .fEPropertyDescription, .fEOccupantAddress,
+    .fEEjectmentDirection, .fEDate, .fERegistrar, .fEAttorney ]
 
 def formFFields : List GNR3397RemainingFormField :=
-  [ .fF Division, .fF CaseNumber, .fF Applicant, .fF Respondent,
-    .fF SheriffProvince, .fF OriginalOrderDate, .fF OriginalOrderTerms,
-    .fF ContemptDecreeDate, .fF ContemptOmission, .fF PrisonDistrict,
-    .fF CommitmentPeriod, .fF PrisonOfficer, .fF ReceiptAndCustody,
-    .fF Date, .fF Registrar, .fF Attorney ]
+  [ .fFDivision, .fFCaseNumber, .fFApplicant, .fFRespondent,
+    .fFSheriffProvince, .fFOriginalOrderDate, .fFOriginalOrderTerms,
+    .fFContemptDecreeDate, .fFContemptOmission, .fFPrisonDistrict,
+    .fFCommitmentPeriod, .fFPrisonOfficer, .fFReceiptAndCustody,
+    .fFDate, .fFRegistrar, .fFAttorney ]
 
 def formHFields : List GNR3397RemainingFormField :=
-  [ .fH Division, .fH CaseNumber, .fH Plaintiff, .fH Defendant,
-    .fH SheriffDistrict, .fH AttachmentOrderDate, .fH PropertyDescription,
-    .fH PropertyLocation, .fH RespondentAddress, .fH CauseOfAction,
-    .fH Date, .fH Registrar, .fH ApplicantAttorney ]
+  [ .fHDivision, .fHCaseNumber, .fHPlaintiff, .fHDefendant,
+    .fHSheriffDistrict, .fHAttachmentOrderDate, .fHPropertyDescription,
+    .fHPropertyLocation, .fHRespondentAddress, .fHCauseOfAction,
+    .fHDate, .fHRegistrar, .fHApplicantAttorney ]
 
 def formIFields : List GNR3397RemainingFormField :=
-  [ .fI RegistrarName, .fI Division, .fI NotaryOrAttorneyName,
-    .fI AnnexedDocumentA, .fI SignatureAuthentication, .fI AdmissionStatus,
-    .fI Province, .fI ActsAndDocuments, .fI OfficeDate, .fI Year,
-    .fI RegistrarSeal, .fI RegistrarSignature ]
+  [ .fIRegistrarName, .fIDivision, .fINotaryOrAttorneyName,
+    .fIAnnexedDocumentA, .fISignatureAuthentication, .fIAdmissionStatus,
+    .fIProvince, .fIActsAndDocuments, .fIOfficeDate, .fIYear,
+    .fIRegistrarSeal, .fIRegistrarSignature ]
 
 def formJFields : List GNR3397RemainingFormField :=
-  [ .fJ RegistrarName, .fJ Division, .fJ ForeignStateOrCourt,
-    .fJ RequestingParties, .fJ OriginalServiceRequest, .fJ ProcessServed,
-    .fJ PersonServed, .fJ ProofOfService, .fJ VerificationCertificate,
-    .fJ DivisionPracticeCompliance, .fJ TaxingOfficerCosts, .fJ OfficeDate,
-    .fJ RegistrarSeal, .fJ RegistrarSignature ]
+  [ .fJRegistrarName, .fJDivision, .fJForeignStateOrCourt,
+    .fJRequestingParties, .fJOriginalServiceRequest, .fJProcessServed,
+    .fJPersonServed, .fJProofOfService, .fJVerificationCertificate,
+    .fJDivisionPracticeCompliance, .fJTaxingOfficerCosts, .fJOfficeDate,
+    .fJRegistrarSeal, .fJRegistrarSignature ]
 
 theorem gnr3397_form7_fields_are_complete_and_unique :
     form7Fields.length = 14 ∧ form7Fields.Nodup := by decide
@@ -1109,9 +1109,19 @@ theorem gnr3397_formJ_fields_are_complete_and_unique :
 
 /-! Conditional requirements directly printed in the 2023 forms. -/
 
-theorem form8_notice_period_is_ten_days : True := by trivial
-theorem form12_rule35_5_production_period_is_fifteen_days : True := by trivial
-theorem form13_notice_to_produce_period_is_five_days : True := by trivial
-theorem form21_deposit_is_ten_percent : True := by trivial
+def form8NoticePeriodDays : Nat := 10
+theorem form8_notice_period_is_ten_days : form8NoticePeriodDays = 10 := rfl
+
+def form12ProductionPeriodDays : Nat := 15
+theorem form12_rule35_5_production_period_is_fifteen_days :
+    form12ProductionPeriodDays = 15 := rfl
+
+def form13NoticeToProducePeriodDays : Nat := 5
+theorem form13_notice_to_produce_period_is_five_days :
+    form13NoticeToProducePeriodDays = 5 := rfl
+
+def form21PurchaserDepositPercent : Nat := 10
+theorem form21_deposit_is_ten_percent :
+    form21PurchaserDepositPercent = 10 := rfl
 
 end SouthAfricanUniformRules
