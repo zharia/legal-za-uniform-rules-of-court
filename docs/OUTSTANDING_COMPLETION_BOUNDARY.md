@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 19 December 2026, 17:10 SAST (main at `b4204aee1dbdd95d6b466da5662021641886989a`; 2,581 Lean declarations inventoried; all 91 Rule identifiers represented, full semantic completion still open)  
+**Audit date:** 19 December 2026, 17:10 SAST (main at `b4204aee1dbdd95d6b466da5662021641886989a`; 2,589 Lean declarations inventoried; all 91 Rule identifiers represented, full semantic completion still open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Formalisation-first execution boundary
