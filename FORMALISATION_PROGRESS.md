@@ -1673,3 +1673,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Reconciled all shifted declaration line references in both affected Lean modules (576 RuleSpecificModels references and 282 TrialAndRemedialModels references). The exact-count guard remains 2,977.
 - [x] Pages legal-source consistency, public-guide coverage, static-asset checks and Chromium browser smoke tests passed in [run #50517488321](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517488321). The updated public site was deployed and the deployed-site Chromium verification passed in [deployment #50517385779](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517385779).
 - [ ] Rule 42 remains Partial: source-image proof, complete amendment-chain verification, all remedial/exception interactions, and adversarial legal review remain open.
+
+## Rule 43 — discretionary evidence, disposition and variation powers — 19 December 2026
+
+- [x] Re-audited Rule 43(1)–(6) against the supplied consolidation, retaining spouse eligibility, four interim-relief categories, Form 17 sworn application, applicant service particulars, 10-day respondent reply, automatic bar, registrar summary-hearing referral and 10-day notice (subject to the default exception).
+- [x] Corrected an overstatement: Rule 43(5) gives the court discretion whether to hear evidence it considers necessary and whether to dismiss the application or make an order it deems fit. Those are now represented as discretionary powers, not mandatory steps in every hearing.
+- [x] Corrected Rule 43(6): a material change in either party's or a child's circumstances, or an inadequate costs contribution, is a ground for discretionary variation on the same procedure; it does not compel variation. Added a negative witness for absence of the stated trigger.
+- [x] Updated the canonical ontology, Rule 43 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,979 declarations across seven modules.
+- [x] Lean formalisation and unfinished-proof guard passed in [run #50517676534](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517676534).
+- [ ] Pages/provenance/browser validation is running in [run #50517765910](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517765910); do not close the site-validation item until it completes.
+- [ ] Rule 43 remains Partial: the attorney-of-record service exception, exact registrar timing, detailed judicial discretion/remedy boundaries, complete amendment-chain and Gazette page-image proof, and independent practitioner review remain open.
