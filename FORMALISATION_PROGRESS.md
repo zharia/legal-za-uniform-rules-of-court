@@ -31,8 +31,11 @@
 - [x] Corrected the stale Western Cape retrieval statement in `docs/LOCAL_DIVISION_DIRECTIVES.md`: the official 16-page PDF is retrieved and digested; page proof and prior-text comparison remain open.
 - [x] Enumerated all 16 main/local seats across the nine Divisions from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
 - [ ] Reconcile each seat to its registry, local directive set, Court Online/Caselines status, circuit sittings and local calendars.
+- [ ] Complete the section 7 circuit-district Gazette inventory for all nine Divisions. Two case-corroborated leads are recorded; neither is yet direct Gazette page proof or an exhaustive current inventory.
 - [ ] Independently verify the full inventory against the live repository tree and reconcile primary-source availability, version dates and exact impacts.
 - [ ] Retrieve and page-proof original Gazette 2543 for GN R.3553's operative text; retain its publication and commencement dates as separate fields.
+- [x] Added two case-corroborated circuit Gazette leads to `docs/CIRCUIT_COURT_REGISTER.md`: Eastern Cape Notice 48/1988, GG 11096 (East London Circuit District; historical territorial description confined to East London magisterial district; continued under Superior Courts Act s 50(3)); and Western Cape Notice 11/2021, GG 44086, amended by Notice 561/2021, GG 45176 (correctional-centre circuits, including Pollsmoor). The reported judgments provide strong discovery corroboration, but the original notices, full district lists/boundaries and current sitting calendars remain to be retrieved and page-proofed. This is not a completed circuit inventory.
+- [x] Strengthened the five older tariff identity/date records with the official 2013 GN R.114 and 2020 GN R.1157 amendment-chain recitals. These independently identify the five notices and dates; they do not prove the historical tariff clauses or impacts.
 - [ ] Retrieve and page-proof the five older tariff instruments still attributed through secondary sources.
 - [ ] Freeze the M0 baseline SHA only after all M0 exit conditions are met.
 
