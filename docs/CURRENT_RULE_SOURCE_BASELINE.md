@@ -50,7 +50,7 @@ Rule 1B(10)(b) is now separately modelled: where a case commenced before e-Justi
 
 ## Rule 4A subsequent-document service — GN R.6975/2025
 
-Rule 4A(1), as substituted by GN R.6975, permits one or more service methods for subsequent documents (excluding initiating process under Rule 4(1)(a)): hand at the physical service address; registered post to the postal address; facsimile or electronic mail to the respective addresses provided under the cross-referenced Rules 6(5)(b), 6(5)(d)(i), 17(3), 19(3) or 34(8). The Lean model now binds each method to its matching address-presence predicate instead of a generic “correct address” flag. Rule 4A(5) was repealed and is not treated as an operative provision.
+Rule 4A(1), as substituted by GN R.6975, permits one or more service methods for subsequent documents (excluding initiating process under Rule 4(1)(a)): hand at the physical service address; registered post to the postal address; facsimile or electronic mail to the respective addresses provided under the cross-referenced Rules 6(5)(b), 6(5)(d)(i), 17(3), 19(3) or 34(8). The Lean model now represents the Gazette's express allowance of one or more methods, requires at least one method, and binds every selected method to its matching address-presence predicate instead of a generic “correct address” flag. Rule 4A(5) was repealed and is not treated as an operative provision.
 
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
