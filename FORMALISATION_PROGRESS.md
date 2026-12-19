@@ -1157,9 +1157,8 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 ### Rule 54 — current 2026 criminal procedure — 19 December 2026
 
-- [x] Added GN R.7531/2026 (GG 54757, effective 3 July 2026) issuer routes for DPP and private prosecutions.
-- [x] Added Form 16B subpoena issuance, witness service alternatives, service-hours control, return-of-service and filing details.
-- [x] Added mandatory subpoena fields, section 158 information, DPP contact, non-compliance consequences, audiovisual arrangement contact, remote link and proof submission.
-- [x] Added unpaid contempt fine/warrant execution and section 149 venue-change route.
-- [x] Added 15 declarations; total Lean inventory now 2,521.
-- [ ] Remaining: reconcile Form 16B field labels against Rule 54(8)(d)(iv)–(v), complete all Form 16B fields and negative tests, and obtain independent legal review.
+- [x] Audited the canonical current Rule 54 implementation in RuleSpecificModels.lean against GN R.7531/2026 (GG 54757, effective 3 July 2026).
+- [x] Confirmed it models DPP/private-prosecution issuer routes, Form 16B, service methods and hours, service returns, required subpoena particulars, audiovisual link/contact/proof, contempt-fine warrants and section 149 venue changes.
+- [x] Removed a duplicate attempted model from CriminalAndTariffModels.lean; the older four-declaration baseline model remains distinct.
+- [x] Reconciled provenance attribution; total Lean inventory remains 2,506.
+- [ ] Remaining: reconcile Form 16B field labels against Rule 54(8)(d)(iv)–(v), complete field-by-field source audit and negative tests, and obtain independent legal review.
