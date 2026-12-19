@@ -209,3 +209,8 @@ Expanded sworn-translator admission and registration, certified-translation evid
 ### 19 December 2026 — Rule 58 interpleader lifecycle
 
 Expanded the model to cover disputed money, deliverable things and immovable property; payment/tender/security with the registrar; title deeds and transfer undertaking; sheriff/execution-creditor role reversal; claimant particulars and contact details; default/non-appearance bar; discretionary court directions; and stay of an existing action unless the court orders otherwise. Eleven declarations were added; inventory: 2,500. Detailed costs discretion and source-chain review remain open.
+
+
+### 19 December 2026 — Rules 64A and 66 statutory scope
+
+Clarified that Rule 64A's 30-year transfer obligation concerns minutes of evidence and proceedings in criminal cases and transfer to an Archives Act section 5 depot. Clarified Rule 66's continuing writ validity as non-renewal execution until judgment satisfaction, expressly qualified by Prescription Act 1969 section 11(a)(ii). Six declarations were added; inventory: 2,506. Prescription application and archive custody detail remain open.
