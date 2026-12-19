@@ -31,6 +31,17 @@ The original five notices must still be retrieved for impact proof.
 
 This corroborates the **rule-level** attributions in the amendment impact map, but remains a secondary consolidation and does not prove the operative clauses or exact subrule/item affected. In particular, Sabinet's entry identifies R.2094/1985 as a Rule 70 amendment but does not itself establish the narrower Rule 70(10) impact recorded in the AfricanLII annotation. Keep that subrule attribution provisional until the original Gazette is inspected. The original Gazette text remains mandatory for primary verification.
 
+## Further secondary detail — discovery leads only
+
+A separate student-hosted transcription of the 1965 Rules' amendment-history notes gives more granular candidate impacts:
+- R.639/1975: Rule 68(1) substituted.
+- R.2527/1980: Rule 68 substituted.
+- R.500/1982: Rule 63(2)(a), Rule 68(1) and Tariff paragraph 5(d)(viii) substituted.
+
+See the [University of KwaZulu-Natal course-hosted transcription](https://www.studocu.com/en-za/document/university-of-kwazulu-natal/bachelor-of-laws/gnr481965-updated-uniform-rules-of-court-for-high-court-proceedings/155869320). This is low-authority secondary material and is recorded only as a retrieval clue. It does not supersede the broader Sabinet cross-check, does not establish the full text or commencement of any amendment, and must not be used to certify the impact map. The R.1077 and R.2094 granular effects also remain unverified against original notices.
+
+A targeted search on 19 December 2026 for the original 1969 Gazette 2543 / GN R.3553, including exact-number searches against indexed Gazette repositories, did not locate a retrievable original scan. The later official recitals remain the best identity/date evidence currently available; they do not close the original-text requirement.
+
 ## Source-fidelity requirements
 
 - Do not promote the five impact mappings to primary-source verified on the strength of a later recital.
