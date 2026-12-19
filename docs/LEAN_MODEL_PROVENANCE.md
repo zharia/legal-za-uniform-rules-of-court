@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1456 declarations across 125 module/section groups; 120 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1459 declarations across 125 module/section groups; 120 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to the relevant source lines in the supplied consolidation and/or later Gazette overlays. Cross-cutting framework sections, source omissions and historical versions require separate review. The reviewer must check every declaration, not merely each group.
 
@@ -17,7 +17,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CriminalAndTariffModels.lean | 179 |
 | lean/ScheduleFormCatalogue.lean | 78 |
 | lean/LocalDivisionDirectiveModels.lean | 29 |
-| **Total** | **1456** |
+| **Total** | **1459** |
 
 ## Declaration-by-declaration inventory
 
@@ -2037,6 +2037,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule70DiscretionaryFeeAssessment (L1249)
 - def ValidRule70DiscretionaryFeeAssessment (L1257)
 
+- theorem rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent (L1222)
+- theorem rule70_legacy_increase_from_september_1985_to_march_1989_is_ten_percent (L1225)
+- theorem rule70_section_i_exclusion_applies_after_1985_amendment (L1228)
+- theorem rule70_section_i_not_excluded_in_initial_1984_uplift_period (L1231)
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
 
 **Declarations:** 3  
