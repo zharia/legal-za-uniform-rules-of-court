@@ -580,3 +580,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - **Source:** supplied consolidation, Rule 42(1)–(3), Uniform-Rules-of-Court.md lines 3835–3855. The Rule 42(1)(a) amendment annotation identifies GN R.235/1966; its original Gazette page-image and full historical amendment-chain proof remain open.
 - **Validation:** Lean formalisation and unfinished-proof guard passed in [run #50517152719](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517152719). Pages source/coverage checks and Chromium browser smoke tests passed in [run #50517488321](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517488321). The updated public guide was deployed and deployed-site Chromium verification passed in [deployment #50517385779](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517385779).
 - **Disposition:** Partial.
+
+### Rule 43 judicial-discretion correction — 19 December 2026
+
+- **Corrected:** Rule 43(5)'s evidence-hearing and dismissal/order powers are represented as discretionary, not as mandatory actions in every matter. Registrar referral and the 10-day hearing notice (subject to respondent default) remain separate procedural requirements.
+- **Corrected:** Rule 43(6) makes material change in a party's/child's circumstances or an inadequate costs contribution a ground for discretionary variation on the same procedure; the model no longer states that the court must vary its decision when a trigger exists.
+- **Boundary witness:** absence of both stated Rule 43(6) grounds cannot satisfy the variation-permitted predicate.
+- **Validation:** Lean and unfinished-proof checks passed in [run #50517676534](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517676534). Pages/provenance/browser validation is running in [run #50517765910](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517765910).
+- **Disposition:** Partial. Attorney-service exception, exact registrar timing, complete Gazette chain/page-image review, discretion/remedy boundaries and independent practitioner review remain open.
