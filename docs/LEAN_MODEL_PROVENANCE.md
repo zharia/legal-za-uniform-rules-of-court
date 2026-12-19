@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1799 declarations across 140 module/section groups; 130 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1841 declarations across 144 module/section groups; 134 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 777 |
+| lean/RuleSpecificModels.lean | 819 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1799** |
+| **Total** | **1841** |
 
 ## Declaration-by-declaration inventory
 
@@ -2696,3 +2696,77 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule2NonRecessIntervalWitness (L5818)
 - theorem rule2_rejects_inter_term_interval_not_treated_as_recess (L5822)
 **Proof boundary:** the model captures the 2019 substituted Rule 2 text, not the full pre-2019 amendment chain. Court-day computation is delegated to Rule 1 and the public-holiday calendar. The declarations prove only the encoded implications and permissions.
+
+### lean/RuleSpecificModels.lean — Rule 3 — registrar office hours
+
+**Declarations:** 16  
+**Rule/source references:** [Rule 3, Uniform Rules of Court, source transcription lines 391–400](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L391-L400); amendment annotation identifies GN R.2410/1991, G. 13558, effective 1 November 1991.
+
+- inductive Rule3DayKind (L5442)
+- inductive Rule3Transaction (L5449)
+- structure Rule3RegistryAccess (L5456)
+- def Rule3OrdinaryOfficeHours (L5463)
+- def Rule3RestrictedFilingHours (L5467)
+- def Rule3IsRestrictedTransaction (L5471)
+- def Rule3OrdinarilyOpen (L5474)
+- def Rule3MayAcceptAtAnyTime (L5480)
+- def Rule3MustAcceptByJudicialDirection (L5483)
+- def Rule3PermittedAccess (L5486)
+- theorem rule3_saturday_is_not_ordinary_office_day (L5489)
+- theorem rule3_sunday_is_not_ordinary_office_day (L5494)
+- theorem rule3_public_holiday_is_not_ordinary_office_day (L5499)
+- theorem rule3_process_filing_closes_at_15h (L5504)
+- theorem rule3_judicial_direction_requires_acceptance (L5513)
+- theorem rule3_exceptional_circumstances_allow_out_of_hours_access (L5518)
+
+**Proof boundary:** represents ordinary weekday opening intervals and the two statutory exceptions. The source text does not settle whether a tender exactly at closing is included; the model uses exclusive closing boundaries. No primary Gazette image audit of the 1991 amendment is claimed.
+
+### lean/RuleSpecificModels.lean — Rule 5 — edictal citation
+
+**Declarations:** 12  
+**Rule/source references:** [Rule 5, Uniform Rules of Court, source transcription lines 766–791](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L766-L791).
+
+- structure Rule5InstitutingProcessLeave (L5525)
+- def Rule5InstitutingServicePermitted (L5530)
+- structure Rule5LeaveApplication (L5534)
+- def Rule5ValidLeaveApplication (L5543)
+- structure Rule5LeaveOrder (L5550)
+- def Rule5ValidPublicationOrder (L5558)
+- structure Rule5NonInstitutingDocumentRequest (L5564)
+- def Rule5ValidNonInstitutingLeaveRoute (L5572)
+- theorem rule5_instituting_process_outside_republic_requires_leave (L5579)
+- theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries (L5588)
+- theorem rule5_publication_requires_form1_approval_and_signature (L5595)
+- theorem rule5_hearing_route_does_not_require_supporting_papers (L5603)
+
+**Proof boundary:** models the leave requirement for instituting process served outside the Republic; material particulars for leave, including the additional whereabouts/inquiry requirements for non-personal service; publication-form requirements; and the alternative hearing route for other documents. The court's open-ended discretion over service method and directions is not reduced to a deterministic outcome.
+
+### lean/RuleSpecificModels.lean — Rule 10A — validity challenges
+
+**Declarations:** 4  
+**Rule/source references:** [Rule 10A, Uniform Rules of Court, source transcription lines 1192–1208](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1192-L1208).
+
+- structure Rule10AValidityChallenge (L5613)
+- def Rule10ACompliantChallenge (L5621)
+- theorem rule10a_law_validity_challenge_requires_responsible_executive (L5629)
+- theorem rule10a_rules_board_challenge_requires_contemporaneous_notice_and_documents (L5635)
+
+**Proof boundary:** captures the mandatory joinder of responsible provincial/national executive authorities for a validity challenge and the contemporaneous notice/document service duty where a Rules Board rule is challenged. It does not model constitutional standing, jurisdiction or substantive validity.
+
+### lean/RuleSpecificModels.lean — Rule 15 — change of parties
+
+**Declarations:** 10  
+**Rule/source references:** [Rule 15, Uniform Rules of Court, source transcription lines 1406–1443](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1406-L1443).
+
+- structure Rule15PartyChange (L5645)
+- def Rule15ProceedingsContinue (L5659)
+- def Rule15ValidAdditionOrSubstitution (L5662)
+- structure Rule15RepresentativeSuccession (L5671)
+- def Rule15ValidRepresentativeSuccession (L5677)
+- structure Rule15ReviewOfSubstitution (L5683)
+- def Rule15TimelyReviewApplication (L5689)
+- theorem rule15_status_change_does_not_terminate_unless_cause_extinguished (L5692)
+- theorem rule15_addition_after_opposed_hearing_requires_leave (L5697)
+- theorem rule15_substitution_review_is_limited_to_twenty_days (L5703)
+
+**Proof boundary:** supplements the existing Rule 15(1) status-event theorem with the substitution route, notice recipients, restriction after commencement of an opposed hearing, sheriff service and document-copy requirements, representative succession, and the 20-day application period under subrule (4). The model does not resolve disputed questions about cause extinguishment or the court's remedial discretion.
