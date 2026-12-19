@@ -1575,5 +1575,6 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added 34 declarations for management designation, continuing party responsibility, registrar compliance-letter/referral powers, trial-readiness certification, discovery directions, conference notice and file preparation, minutes/timetables, issue statements, agenda, judicial engagement, decision options, record confidentiality, trial-judge use, judge separation and adverse-cost exposure.
 - [x] Preserved discretionary powers: registrar compliance letters/referral, discovery directions, dispensing with appearance and conference outcomes are represented as available powers, not automatic commands.
 - [x] Updated ontology, Rule 37A semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,925 declarations across seven modules.
-- [ ] Lean compilation and Pages/provenance/browser validation for Rule 37A are pending.
+- [x] Lean compilation and unfinished-proof checks passed in [run #50512267263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512267263).
+- [ ] Pages/provenance/browser validation is queued in [run #50512356395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512356395).
 - [ ] Rule 37A remains Partial: Division directive integration, complete procedural state transitions, all judicial directions/costs factors, source-history proof and adversarial tests remain open.
