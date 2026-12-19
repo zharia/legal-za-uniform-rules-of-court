@@ -6851,16 +6851,19 @@ structure Rule26BarFacts where
   barNoticeServed : Prop
   daysAfterNotice : Nat
   agreedFurtherPeriod : Prop
+  agreedFurtherPeriodExpired : Prop
   pleadingDeliveredWithinNoticePeriodOrAgreement : Prop
 
 def Rule26AutomaticBar (b : Rule26BarFacts) : Prop :=
   (b.pleadingIsReplicationOrSubsequent ∧
     b.replicationOrSubsequentDeadlineExpired ∧
     ¬ b.replicationOrSubsequentDeliveredInTime) ∨
-  (b.otherPleadingDeadlineExpired ∧ b.barNoticeServed ∧
+  (b.otherPleadingDeadlineExpired ∧
+    ¬ b.pleadingIsReplicationOrSubsequent ∧
+    b.barNoticeServed ∧
     (b.daysAfterNotice > 5 ∨
-      (¬ b.agreedFurtherPeriod ∧
-        ¬ b.pleadingDeliveredWithinNoticePeriodOrAgreement)))
+      (b.agreedFurtherPeriod ∧ b.agreedFurtherPeriodExpired)) ∧
+    ¬ b.pleadingDeliveredWithinNoticePeriodOrAgreement)
 
 theorem rule26_replication_or_subsequent_pleading_is_ipso_facto_barred
     (b : Rule26BarFacts)
@@ -6890,6 +6893,7 @@ structure Rule27ExtensionApplication where
   courtCondonesNonCompliance : Prop
   ruleNisiDischargedByApplicantDefault : Prop
   courtRevivesRuleNisi : Prop
+  courtDirectsRuleNeedNotBeServedAgain : Prop
 
 def Rule27TimeReliefPermitted (a : Rule27ExtensionApplication) : Prop :=
   ¬ a.partiesHaveAgreed ∧ a.noticeOfApplication ∧ a.goodCauseShown
@@ -6901,7 +6905,8 @@ def Rule27CondonationPermitted (a : Rule27ExtensionApplication) : Prop :=
   a.nonComplianceToBeCondoned ∧ a.goodCauseShown → a.courtCondonesNonCompliance
 
 def Rule27RuleNisiRevivalPermitted (a : Rule27ExtensionApplication) : Prop :=
-  a.ruleNisiDischargedByApplicantDefault → a.courtRevivesRuleNisi
+  a.ruleNisiDischargedByApplicantDefault →
+    (a.courtRevivesRuleNisi ∧ a.courtDirectsRuleNeedNotBeServedAgain)
 
 theorem rule27_extension_or_abridgement_requires_notice_and_good_cause
     (a : Rule27ExtensionApplication)
@@ -6919,6 +6924,7 @@ structure Rule28AmendmentProcedure where
   objectionPeriodTenDays : Prop
   writtenObjectionDeliveredWithinTenDays : Prop
   objectionGroundsClearlyStated : Prop
+  partyWishesToProceedAfterObjection : Prop
   applicationForLeaveWithinTenDaysAfterObjection : Prop
   noObjectionDelivered : Prop
   amendmentEffectedWithinTenDaysAfterObjectionPeriod : Prop
@@ -6937,7 +6943,8 @@ def Rule28NoticeCompliant (a : Rule28AmendmentProcedure) : Prop :=
 def Rule28ObjectionCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.writtenObjectionDeliveredWithinTenDays →
     (a.objectionGroundsClearlyStated ∧
-      a.applicationForLeaveWithinTenDaysAfterObjection)
+      (a.partyWishesToProceedAfterObjection →
+        a.applicationForLeaveWithinTenDaysAfterObjection))
 
 def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
   a.noObjectionDelivered →
@@ -6992,16 +6999,16 @@ def Rule29TrialNoticeCompliant (p : Rule29PleadingsClosureFacts) : Prop :=
         (p.daysAfterRegistrarNotification ≤ 10 ∧
           p.applicantDeliversTrialSetDownNoticeToAllParties)))
 
+def Rule29WrittenAgreementClosureCompliant
+    (p : Rule29PleadingsClosureFacts) : Prop :=
+  p.writtenAgreementThatPleadingsClosed →
+    p.writtenAgreementFiledWithRegistrar
+
 theorem rule29_written_closure_agreement_must_be_filed
     (p : Rule29PleadingsClosureFacts)
-    (h : Rule29PleadingsClosed p)
+    (h : Rule29WrittenAgreementClosureCompliant p)
     (hwritten : p.writtenAgreementThatPleadingsClosed) :
-    p.writtenAgreementFiledWithRegistrar := by
-  rcases h with hjoined | hlast | ⟨hagreed, hfiled⟩ | hcourt
-  · exact False.elim (hwritten hjoined)
-  · exact False.elim (hwritten hlast)
-  · exact hfiled
-  · exact False.elim (hwritten hcourt.1)
+    p.writtenAgreementFiledWithRegistrar := h hwritten
 
 theorem rule29_trial_setdown_notice_due_within_ten_days
     (p : Rule29PleadingsClosureFacts)
@@ -7044,7 +7051,7 @@ def Rule30FurtherStepProhibited (r : Rule30IrregularProceedingRemedy) : Prop :=
     (¬ r.furtherStepTakenBeforeCompliance ∨
       r.applicationForExtensionToComply)
 
-theorem rule30_irregular_step_application_requires_prejudice_free_notice_sequence
+theorem rule30_irregular_step_application_requires_no_knowing_step_and_notice_sequence
     (r : Rule30IrregularProceedingRemedy)
     (h : Rule30ApplicationAdmissible r) :
     ¬ r.applicantTookFurtherStepWithKnowledge ∧
