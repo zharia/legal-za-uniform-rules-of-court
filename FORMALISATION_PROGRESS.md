@@ -1171,3 +1171,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added default registrar direction of form/amount/manner and increase procedure requiring insufficiency, beneficiary application and notice to interested parties.
 - [x] Added 8 declarations; total Lean inventory now 2,514.
 - [ ] Remaining: costs discretion, what constitutes reasonable time, interaction with Rule 47A legal-aid exemption and independent legal review.
+
+
+### Rule 1 — definitions — 19 December 2026
+
+- [x] Added the complete baseline definition set: Act, action, advocate, application, attorney, combined summons, civil court, court day, deliver, judge, Master, mutatis mutandis, party, registrar and sheriff.
+- [x] Added proofs for delivery (copies served and original filed), party/attorney scope, registrar/assistant registrar scope and court-day exclusions.
+- [x] Retained the existing deadline engine and separately versioned class-action overlay.
+- [x] Added 6 declarations; total Lean inventory now 2,520.
+- [ ] Remaining: reconcile all GN R.6504/2025 and R.6975/2025 changes to definitions and prove downstream use across every Rule.
