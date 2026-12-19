@@ -1499,4 +1499,4 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 28: modelled the notifying party's liability for amendment costs where costs are occasioned, subject to a contrary court direction; amendment leave is expressly discretionary.
 - [x] Rule 30: expressly classified the court's set-aside/alternative remedial power as discretionary.
 - [ ] Integrate the Rule 26 recess clock with both bar routes, connect Rule 27 relief to the bar state, and add adversarial amendment/remedy tests. Rules 26–30 remain partial.
-- [ ] Lean CI and refreshed provenance/site validation pending. Declaration inventory: 2,778.
+- [x] Lean formalisation passed at [#50509712834](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509712834), including the 17 new declarations. [Pages/provenance validation](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509825006) is still running. Declaration inventory: 2,778.
