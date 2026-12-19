@@ -5684,8 +5684,8 @@ theorem rule2_other_place_direction_requires_threshold_and_statutory_route
 def Rule2MayDirectAtOtherTime (s : Rule2CourtSittings) : Prop :=
   s.otherTimeAppearsExpedientOrInInterestsOfJustice
 
-/-- Rule 2(5)(b) confers a discretionary power to sit away from the seat or
-    local seat when its threshold is met, subject to Superior Courts Act s 6(7). -/
+/-- Rule 2(5)(a) expressly permits the alternative-time direction to include
+    recess periods when the Judge President's threshold is met. -/
 def Rule2MayDirectAtOtherTimeDuringRecess (s : Rule2CourtSittings) : Prop :=
   s.otherTimeAppearsExpedientOrInInterestsOfJustice ∧
     s.otherTimePowerExtendsToRecessPeriods
@@ -5697,6 +5697,22 @@ theorem rule2_other_time_threshold_confers_discretionary_power
     (s : Rule2CourtSittings)
     (h : s.otherTimeAppearsExpedientOrInInterestsOfJustice) :
     Rule2MayDirectAtOtherTime s := h
+
+theorem rule2_directed_business_requires_sitting_and_discharge
+    (s : Rule2CourtSittings)
+    (h : ValidRule2CourtSittings s)
+    (hd : s.judgePresidentHasDirectedBusinessForSitting) :
+    s.judgesSitDuringAndOutsideTermOnDirectedDays ∧
+      s.directedSittingsDischargeBusinessDirectedByJudgePresident := by
+  rcases h with ⟨_, _, _, _, _, _, hdirected, _, _⟩
+  exact hdirected hd
+
+theorem rule2_recess_is_within_alternative_time_discretion
+    (s : Rule2CourtSittings)
+    (h : s.otherTimeAppearsExpedientOrInInterestsOfJustice)
+    (hr : s.otherTimePowerExtendsToRecessPeriods) :
+    Rule2MayDirectAtOtherTimeDuringRecess s := by
+  exact ⟨h, hr⟩
 
 theorem rule2_other_place_threshold_confers_discretionary_power
     (s : Rule2CourtSittings)
