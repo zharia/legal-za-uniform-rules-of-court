@@ -1441,3 +1441,15 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added projection theorem for component obligations and a negative boundary example preventing private execution before partnership assets are proceeded against.
 - [ ] Validate the integrated Rule 14 Lean build and refreshed provenance/site checks. Global declaration inventory: 2692.
 - [ ] Rule 14 remains partial pending complete status/estoppel evidentiary linkage, remaining subrule exceptions and adversarial tests.
+
+
+## Rule 15 substitution, representative succession and review — 19 December 2026
+
+- [x] Modelled notice to the further person, every other party and Registrar, sheriff service, and leave where an opposed hearing has commenced.
+- [x] Modelled copies of prior application documents/trial pleadings, with the represented-party/attorney-possession exception.
+- [x] Modelled relation-back to commencement and preservation of prior valid steps following addition/substitution.
+- [x] Modelled representative succession by notice to parties and Registrar, with deemed substitution unless the court orders otherwise.
+- [x] Modelled a party's review application within 20 days after service and preserved the court's discretionary remedial power.
+- [x] Added `Rule15IntegratedPartyChange` with coherence conditions and negative examples for post-hearing notice without leave and late review.
+- [ ] Validate the Rule 15 additions and refreshed provenance/site checks. The 19 new declarations bring the global inventory to 2711.
+- [ ] Rule 15 remains partial pending complete Rule 40 interaction, costs/adjournment/remedial alternatives and adversarial timing tests.
