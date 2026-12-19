@@ -2,7 +2,7 @@
 
 **Audit date:** 19 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted formalisation through Rule 44; the exact Lean provenance inventory now contains 2,983 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,983 declarations across seven modules after the Rule 44 continuation-permission refinement. The latest previously verified Rule 43 Lean and Pages/browser validations passed in runs [#50517676534](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517676534) and [#50517765910](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517765910). Validation of the Rule 44 commits is pending; do not treat those earlier runs as validation of the current head.  
+**Lean inventory:** 2,983 declarations across seven modules after the Rule 44 continuation-permission refinement. Rule 44's full seven-module Lean build and unfinished-proof/axiom guard passed in [#50519223687](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50519223687). The Pages source/provenance checks and Chromium browser acceptance suite passed in [#50519246607](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50519246607).  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1694,7 +1694,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added a negative eligibility theorem: a defended claim or a claim that has not been postponed does not satisfy the Rule 44(2) gateway.
 - [x] Added an evidence-independence theorem: where the claim is eligible, permission remains available notwithstanding that evidence has already been given.
 - [x] Updated the canonical ontology, semantic register, M0 matrix, source coverage index, Lean declaration provenance and exact-count guard. The seven-module inventory is now 2,983 declarations.
-- [ ] Run and inspect the Lean build, unfinished-proof/axiom guard, Pages source/provenance checks and browser suite against the Rule 44 commits.
+- [x] Lean build, unfinished-proof/axiom guard and full 19-job Lake build passed in [#50519223687](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50519223687). Pages JavaScript/index/navigation/guide/static-asset/legal-source checks and Chromium browser acceptance tests passed in [#50519246607](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50519246607). The Rule 44-specific unused-variable warning was removed; one unrelated pre-existing `hrefused` linter warning remains at RuleSpecificModels.lean:6772.
 - [ ] Verify GN R.2164/1987, GN R.2642/1987 and GN R.781/2015 against primary Gazette pages; confirm exact amendment scope and effective/supersession history.
 - [ ] Complete Rule 44 service exception and full divorce-action cross-rule procedure review; add broader negative/boundary cases and independent practitioner review.
 
