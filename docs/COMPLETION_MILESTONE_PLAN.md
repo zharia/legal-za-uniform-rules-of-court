@@ -20,7 +20,7 @@ This plan separates the **initial completion work** from a later, comprehensive 
 
 **Work:** reconcile the 91 Rule identifiers; every Schedule and the 38 active forms; historical forms and tariffs; all amendment chronology entries; all nine Division indexes and seats. Give every Rule, form, instrument and directive a stable inventory row with source, date, status, model, tests and open issues. Resolve known source-identity discrepancies (including GN R.2170/R.2171 and GN R.3553) or record why primary evidence is unavailable.
 
-**Deliverables:** canonical completion matrix; source-gap register; reconciled inventory; frozen baseline SHA.
+**Deliverables:** [canonical completion matrix](MASTER_COMPLETION_MATRIX.md); source-gap register; reconciled Rule/form/instrument/Division inventory; seat-level scope register; frozen baseline SHA. The matrix is the object-level index; specialist registers remain the evidence records.
 
 **Exit:** every in-scope object is accounted for; no item is marked complete merely because a source or model file exists.
 
@@ -134,7 +134,7 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 
 | Order | Milestone | Scope | Initial status |
 |---:|---|---|---|
-| 0 | M0 | Inventory and source ledger | Not started |
+| 0 | M0 | Inventory and source ledger | In progress |
 | 1 | M1 | Rules 1–18 | Not started |
 | 2 | M2 | Rules 19–37 | Not started |
 | 3 | M3 | Rules 38–54 | Not started |
