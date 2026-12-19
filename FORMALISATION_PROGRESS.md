@@ -1145,3 +1145,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added sheriff-as-applicant and execution-creditor-as-claimant roles, 15-day claim and hearing intervals, affidavit assurances, claimant default bar, 25-km address/email, court direction alternatives and action stay.
 - [x] Added 11 declarations; total Lean inventory now 2,500.
 - [ ] Remaining: full costs/expenses discretion, every claimant contestation route, source-chain verification and independent legal review.
+
+
+### Rules 64A and 66 — archive transfer and writ duration — 19 December 2026
+
+- [x] Rule 64A: scoped the 30-year transfer obligation to minutes of evidence and proceedings in criminal cases and Archives Act section 5 archives depots.
+- [x] Rule 66: made the Prescription Act 1969 section 11(a)(ii) qualification explicit in the non-renewal writ-duration model.
+- [x] Added 6 declarations; total Lean inventory now 2,506.
+- [ ] Remaining: archive custody/exception detail and full Prescription Act interruption/limitation analysis.
