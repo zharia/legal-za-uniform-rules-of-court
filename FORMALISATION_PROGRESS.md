@@ -17,7 +17,8 @@
 - [x] Each Division row records the official index, material identified and current coverage qualification. The matrix explicitly records that seat-level enumeration is not yet complete.
 - [x] Recorded the GN R.2170/R.2171 and GN R.3553 date/identity discrepancies without silently resolving them.
 - [x] Corrected the stale Western Cape retrieval statement in `docs/LOCAL_DIVISION_DIRECTIVES.md`: the official 16-page PDF is retrieved and digested; page proof and prior-text comparison remain open.
-- [ ] Enumerate every applicable seat/registry and reconcile the official source scope for each Division.
+- [x] Enumerated all 16 main/local seats across the nine Divisions from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
+- [ ] Reconcile each seat to its registry, local directive set, Court Online/Caselines status, circuit sittings and local calendars.
 - [ ] Independently verify the full inventory against the live repository tree and reconcile primary-source availability, version dates and exact impacts.
 - [ ] Resolve or retain evidenced blockers for the two historical Gazette identity/date discrepancies and five secondary-only tariff attributions.
 - [ ] Freeze the M0 baseline SHA only after all M0 exit conditions are met.
