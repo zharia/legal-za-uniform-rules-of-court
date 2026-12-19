@@ -788,3 +788,9 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 
 - [x] Added an explicit route for leave to appeal to be requested at the time of judgment/order on a statement of grounds, distinct from the 15-day post-order/later-reasons route and good-cause extension.
 - [x] Updated the Rule 49 theorem and provenance entry; declaration count remains 1,701.
+
+
+## Rule 49(11) repeal primary-source proof completed — GN R.317/2015
+
+- [x] Retrieved the official Judiciary-hosted GN R.317/2015 Gazette, GG 38694, 17 April 2015, and verified the express repeal of Rule 49(11), effective 22 May 2015.
+- [x] Recorded the repeal as a primary-source fact and linked it to the later GN R.6975/2025 deletion of former subrule (12), which depended on the repealed subrule.
