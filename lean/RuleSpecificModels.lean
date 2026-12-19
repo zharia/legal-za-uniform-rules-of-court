@@ -14467,6 +14467,9 @@ example : ¬ ValidRule49SpecialCaseAppeal2026
 end SouthAfricanUniformRules
 
 
+/-! Rule 49(1)(b)–(c) / Rule 27(3) interaction witnesses. -/
+namespace SouthAfricanUniformRules
+
 example : ¬ ValidRule49LeaveApplication2026
     ({ applicationMade := True
        leaveRequestedAtTimeOfJudgmentOrOrder := True
@@ -14478,8 +14481,6 @@ example : ¬ ValidRule49LeaveApplication2026
        goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) := by
   simp [ValidRule49LeaveApplication2026]
 
-/-! Rule 49(1)(b)–(c) / Rule 27(3) interaction witnesses. -/
-namespace SouthAfricanUniformRules
 
 example : ValidRule49LeaveApplication2026
     ({ applicationMade := True
