@@ -5800,8 +5800,7 @@ theorem rule4_residence_service_requires_adult_in_charge
     (h : Rule4ValidServiceMethod s)
     (hm : s.method = .residenceOrBusiness) :
     s.recipientApparentlyAtLeast16 ∧ s.recipientApparentlyInChargeOfPremises := by
-  subst hm
-  exact h
+  cases s.method <;> simp_all [Rule4ValidServiceMethod]
 
 theorem rule4_employment_service_requires_adult_in_authority
     (s : Rule4ServiceFacts)
@@ -5824,8 +5823,7 @@ theorem rule4_company_affixing_requires_no_willing_employee
     (h : Rule4ValidServiceMethod s)
     (hm : s.method = .companyAffixedWhenNoEmployee) :
     s.noEmployeeWillingToAccept ∧ s.copyAffixedToMainDoor := by
-  subst hm
-  exact h.2.2
+  cases s.method <;> simp_all [Rule4ValidServiceMethod]
 
 theorem rule4_written_agent_requires_written_authority
     (s : Rule4ServiceFacts)
@@ -5949,16 +5947,14 @@ theorem rule4_sheriff_service_proved_by_return
     (h : Rule4ProofOfServiceValid p)
     (hm : p.proofMethod = .sheriffReturn) :
     p.serviceBySheriffReturnProduced := by
-  subst hm
-  exact h.2
+  cases p.proofMethod <;> simp_all [Rule4ProofOfServiceValid]
 
 theorem rule4_non_sheriff_service_requires_affidavit
     (p : Rule4ProofFacts)
     (h : Rule4ProofOfServiceValid p)
     (hm : p.proofMethod = .nonSheriffAffidavit) :
     p.serviceByNonSheriffAffidavitProduced := by
-  subst hm
-  exact h.2
+  cases p.proofMethod <;> simp_all [Rule4ProofOfServiceValid]
 
 
 
@@ -6271,7 +6267,11 @@ def Rule18DamagesParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
     (p.deathOfAnotherDamagesClaim →
       (p.deceasedDateOfBirthStated ∧ p.claimantDateOfBirthStated))
 
-def Rule18NonComplianceIsIrregularStep : Prop := True
+def Rule18NonComplianceIsIrregularStep (p : Rule18PleadingFacts) : Prop :=
+  ¬ Rule18GeneralPleadingCompliant p ∨
+    ¬ Rule18ContractParticularsCompliant p ∨
+    ¬ Rule18DivorceParticularsCompliant p ∨
+    ¬ Rule18DamagesParticularsCompliant p
 
 theorem rule18_contract_reliance_requires_conclusion_particulars
     (p : Rule18PleadingFacts)
@@ -6308,8 +6308,7 @@ theorem rule18_noncompliance_entitles_opponent_to_rule30_route
       ¬ Rule18ContractParticularsCompliant p ∨
       ¬ Rule18DivorceParticularsCompliant p ∨
       ¬ Rule18DamagesParticularsCompliant p) :
-    Rule18NonComplianceIsIrregularStep := by
-  trivial
+    Rule18NonComplianceIsIrregularStep p := h
 
 
 end SouthAfricanUniformRules
