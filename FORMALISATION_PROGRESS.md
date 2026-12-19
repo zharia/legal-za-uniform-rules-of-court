@@ -1025,3 +1025,10 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Modelled the repeal trigger for former provincial/local division rules and the express saving for rules listed in the appended Schedule.
 - [x] Added three declarations; the seven-module Lean inventory now contains 2,280 declarations.
 - [ ] Remaining: exhaustive inventory of saved legacy rules and proof of the historical statutory repeal chain.
+
+### Rules 1B and 68 — e-Justice and sheriff tariff — 19 December 2026
+
+- [x] Rule 1B models system scope, registered-user duties, PDF/non-PDF submissions, hyperlinks, hard-copy retention, size/image handling, exhibits, existing proceedings, filing times, outages, rejection/resubmission, service methods, service-desk functions and electronic adjudication.
+- [x] Rule 68 models in-forma-pauperis service-fee exemption, necessary disbursements, least-expensive execution method, taxing-officer dispute determination and 90-day sheriff-account taxation request.
+- [x] Current seven-module inventory: 2,319 Lean declarations.
+- [ ] Remaining: Rule 1B rollout/technical limits and all edge cases; complete Rule 68 tariff-item schedule and exceptions; independent legal review.
