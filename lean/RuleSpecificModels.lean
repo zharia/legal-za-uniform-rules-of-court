@@ -5585,6 +5585,7 @@ structure Rule2CourtSittings where
   ordinaryBusinessSuspendedDuringRecess : Prop
   atLeastOneJudgeAvailableDuringRecess : Prop
   availableJudgePerformsDutiesDirectedByJudgePresident : Prop
+  judgePresidentHasDirectedBusinessForSitting : Prop
   judgesSitDuringAndOutsideTermOnDirectedDays : Prop
   directedSittingsDischargeBusinessDirectedByJudgePresident : Prop
   otherTimeAppearsExpedientOrInInterestsOfJustice : Prop
@@ -5609,8 +5610,9 @@ def ValidRule2CourtSittings (s : Rule2CourtSittings) : Prop :=
     (s.ordinaryBusinessSuspendedDuringRecess ∧
       s.atLeastOneJudgeAvailableDuringRecess ∧
       s.availableJudgePerformsDutiesDirectedByJudgePresident)) ∧
-  (s.judgesSitDuringAndOutsideTermOnDirectedDays →
-    s.directedSittingsDischargeBusinessDirectedByJudgePresident) ∧
+  (s.judgePresidentHasDirectedBusinessForSitting →
+    (s.judgesSitDuringAndOutsideTermOnDirectedDays ∧
+      s.directedSittingsDischargeBusinessDirectedByJudgePresident)) ∧
   (s.judgePresidentDirectsSittingAtOtherTime →
     s.otherTimeAppearsExpedientOrInInterestsOfJustice) ∧
   (s.judgePresidentDirectsSittingAtOtherPlace →
@@ -5623,21 +5625,24 @@ theorem rule2_terms_notice_requires_publication_and_posting
     (h : ValidRule2CourtSittings s) :
     s.termsAndSessionsNoticePublishedInGazette ∧
       s.noticeCopyAffixedAtRegistrarNoticeBoard := by
-  exact ⟨h.2.1, h.2.2.1⟩
+  rcases h with ⟨_, hpub, hpost, _, _, _, _, _, _⟩
+  exact ⟨hpub, hpost⟩
 
 theorem rule2_non_court_start_moves_to_next_court_day
     (s : Rule2CourtSittings)
     (h : ValidRule2CourtSittings s)
     (hn : ¬ s.civilTermOrCriminalSessionStartsOnCourtDay) :
     s.nonCourtDayStartMovedToNextCourtDay := by
-  exact h.2.2.2.1 hn
+  rcases h with ⟨_, _, _, hstart, _, _, _, _, _⟩
+  exact hstart hn
 
 theorem rule2_non_court_end_moves_to_preceding_court_day
     (s : Rule2CourtSittings)
     (h : ValidRule2CourtSittings s)
     (hn : ¬ s.civilTermOrCriminalSessionEndsOnCourtDay) :
     s.nonCourtDayEndMovedToPrecedingCourtDay := by
-  exact h.2.2.2.2.1 hn
+  rcases h with ⟨_, _, _, _, hend, _, _, _, _⟩
+  exact hend hn
 
 theorem rule2_recess_preserves_minimum_judicial_availability
     (s : Rule2CourtSittings)
@@ -5646,7 +5651,8 @@ theorem rule2_recess_preserves_minimum_judicial_availability
     s.ordinaryBusinessSuspendedDuringRecess ∧
       s.atLeastOneJudgeAvailableDuringRecess ∧
       s.availableJudgePerformsDutiesDirectedByJudgePresident := by
-  exact h.2.2.2.2.2.1 hr
+  rcases h with ⟨_, _, _, _, _, hrecess, _, _, _⟩
+  exact hrecess hr
 
 /-- A direction at another time requires the statutory threshold, but the
     Rule does not oblige the Judge President to make such a direction. -/
@@ -5655,7 +5661,8 @@ theorem rule2_other_time_direction_requires_threshold
     (h : ValidRule2CourtSittings s)
     (hd : s.judgePresidentDirectsSittingAtOtherTime) :
     s.otherTimeAppearsExpedientOrInInterestsOfJustice := by
-  exact h.2.2.2.2.2.2.2 hd
+  rcases h with ⟨_, _, _, _, _, _, _, htime, _⟩
+  exact htime hd
 
 theorem rule2_other_place_direction_requires_threshold_and_statutory_route
     (s : Rule2CourtSittings)
@@ -5664,6 +5671,7 @@ theorem rule2_other_place_direction_requires_threshold_and_statutory_route
     s.otherPlaceAppearsExpedientOrInInterestsOfJustice ∧
       s.otherPlaceIsElsewhereThanSeatOrLocalSeat ∧
       s.otherPlaceSittingCompliesWithSuperiorCourtsActSection6Subsection7 := by
-  exact h.2.2.2.2.2.2.2.2 hd
+  rcases h with ⟨_, _, _, _, _, _, _, _, hplace⟩
+  exact hplace hd
 
 end SouthAfricanUniformRules
