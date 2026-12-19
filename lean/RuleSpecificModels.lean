@@ -2035,25 +2035,27 @@ structure Rule49LeaveApplication2026 where
 def ValidRule49LeaveApplication2026
     (a : Rule49LeaveApplication2026) : Prop :=
   a.applicationMade →
-    ((a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
-        a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
-      (a.groundsForLeaveStatedWithApplication ∧
-        (if a.reasonsDeliveredLater then
-          a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
-        else
-          a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)))
+    ((a.leaveRequestedAtTimeOfJudgmentOrOrder →
+        a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∧
+      (¬ a.leaveRequestedAtTimeOfJudgmentOrOrder →
+        (a.groundsForLeaveStatedWithApplication ∧
+          (if a.reasonsDeliveredLater then
+            a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
+          else
+            a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted))))
 
 theorem rule49_leave_application_has_at_judgment_or_correct_fifteen_day_route
     (a : Rule49LeaveApplication2026)
     (h : ValidRule49LeaveApplication2026 a)
     (hMade : a.applicationMade) :
-    (a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
-      a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
-      (a.groundsForLeaveStatedWithApplication ∧
-        (if a.reasonsDeliveredLater then
-          a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
-        else
-          a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)) :=
+    (a.leaveRequestedAtTimeOfJudgmentOrOrder →
+        a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∧
+      (¬ a.leaveRequestedAtTimeOfJudgmentOrOrder →
+        (a.groundsForLeaveStatedWithApplication ∧
+          (if a.reasonsDeliveredLater then
+            a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
+          else
+            a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted))) :=
   h hMade
 
 /-! Rule 49(1)(c): where the court declares that reasons will be furnished
@@ -14463,6 +14465,18 @@ example : ¬ ValidRule49SpecialCaseAppeal2026
   simp [ValidRule49SpecialCaseAppeal2026]
 
 end SouthAfricanUniformRules
+
+
+example : ¬ ValidRule49LeaveApplication2026
+    ({ applicationMade := True
+       leaveRequestedAtTimeOfJudgmentOrOrder := True
+       groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
+       groundsForLeaveStatedWithApplication := True
+       daysFromOrderToApplication := 1
+       reasonsDeliveredLater := false
+       daysFromReasonsToApplication := 0
+       goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) := by
+  simp [ValidRule49LeaveApplication2026]
 
 /-! Rule 49(1)(b)–(c) / Rule 27(3) interaction witnesses. -/
 namespace SouthAfricanUniformRules
