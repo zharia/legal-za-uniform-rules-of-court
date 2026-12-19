@@ -65,6 +65,8 @@ A successful proof establishes a property of the encoded model. It does not, by 
 
 ## Repository contents
 
+| `docs/MASTER_COMPLETION_MATRIX.md` | Canonical M0 inventory: 91 Rules, 38 active forms, 123 amendment instruments and nine Division indexes, with baseline dispositions and open source/seat gaps |
+
 | Path | Purpose |
 | --- | --- |
 | `Uniform-Rules-of-Court-GG999-GNR48-19650112-SAFLII.pdf` | Supplied 180-page source PDF |
