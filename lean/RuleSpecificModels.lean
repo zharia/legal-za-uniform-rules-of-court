@@ -9455,13 +9455,13 @@ theorem rule48_case_requires_r100_or_taxing_master_consent
     (r : Rule48TaxationReview)
     (h : Rule48TaxingMasterCaseCompliant r) :
     r.aggregateAmountSoughtToBeReversedAtLeastR100 ∨
-      r.taxingMasterConsentsToSmallerAmount := h.2.2
+      r.taxingMasterConsentsToSmallerAmount := h.2.2.2
 
 theorem rule48_stated_case_records_any_finding_of_fact
     (r : Rule48TaxationReview)
     (h : Rule48TaxingMasterCaseCompliant r)
     (hfinding : r.taxingMasterMadeFindingOfFact) :
-    r.anyFindingOfFactSetOutInStatedCase := h.2.1 hfinding
+    r.anyFindingOfFactSetOutInStatedCase := h.2.2.1 hfinding
 
 theorem rule48_new_submission_grounds_are_limited_to_reviewed_items
     (r : Rule48TaxationReview)
