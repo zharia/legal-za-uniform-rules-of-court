@@ -7942,7 +7942,7 @@ theorem rule31_nonliquidated_default_requires_default_and_setdown
     (d : Rule31DefaultJudgmentFacts)
     (h : Rule31NonLiquidatedDefaultRoute d) :
     d.defendantInDefaultOfNoticeOrPlea ∧ d.plaintiffSetsDownForDefaultJudgment :=
-  ⟨h.2.2.1, h.2.2.2.1⟩
+  ⟨h.2.1, h.2.2.1⟩
 
 theorem rule31_default_rescission_window_is_twenty_days
     (d : Rule31DefaultJudgmentFacts)
@@ -9532,7 +9532,7 @@ theorem rule45_garnishee_attachment_requires_creditor_request_and_notice
     (g : Rule45GarnisheeAttachment)
     (h : Rule45GarnisheeAttachmentPermitted g) :
     g.judgmentCreditorRequestsAttachment ∧ g.sheriffServesGarnisheeNotice :=
-  ⟨h.2.1, h.2.2.1⟩
+  ⟨h.2.2.1, h.2.2.2.1⟩
 
 theorem rule45_garnishee_default_requires_sheriff_notification
     (g : Rule45GarnisheeAttachment)
