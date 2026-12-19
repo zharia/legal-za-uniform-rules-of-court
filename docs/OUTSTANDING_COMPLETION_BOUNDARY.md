@@ -320,3 +320,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Added the Department of Justice's July 2019 “Justice Today” description of Palm Ridge as a Circuit seat of the High Court.
 - [x] Reconciled GN 7648/2026: Palm Ridge is the seat of the Ekurhuleni Magisterial District within the Johannesburg local-seat jurisdiction schedule; it is not thereby a separately designated High Court local seat and the Gazette is not a section 7 circuit-district notice.
 - [ ] Retrieve the separate Palm Ridge High Court circuit establishment/continuation instrument and establish its territorial boundary and current status.
+
+
+### Rule 8 integrated formalisation — 19 December 2026
+
+- [x] The existing Rule 8 clause models are now enclosed in `Rule8IntegratedCase` with explicit coherence equations linking summons/document/set-down facts, defendant affidavit/reply facts, oral-evidence issue/election, and principal-case entry/payment/security/notice/plea/finality state.
+- [x] Added projection and consistency theorems; declaration inventory and provenance guard now target 2,595 declarations.
+- [ ] Integrated Lean build and refreshed Pages/provenance validation are pending. The prior boundary-test build passed at [#50504199879](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504199879); current integrated builds: [#50504526962](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504526962), [#50504556856](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504556856), [#50504574762](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50504574762).
+- [ ] Rule 8 remains partial. Continue clause-level exception/remedy semantics and adversarial boundary cases; do not reopen historical Gazette reconstruction as a prerequisite to unrelated Rule implementation.
