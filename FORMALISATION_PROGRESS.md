@@ -871,4 +871,4 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 
 - [x] Added a source-specific Lean record for GN R.810/1986, GG 10212, p. 4, preserving the exact Rule 68 item 3(a) substitution from 0.30 to 0.35 (35 cents). The historical event is explicitly separated from the current 2025 sheriff tariff rates.
 - [x] Added a theorem fixing the old/new rate pair and updated the provenance guard and inventory to 1,765 declarations. Full Lean build and unfinished-proof guard passed in [run #50467757612](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50467757612). Pages source/provenance and browser acceptance checks passed in [run #50467839614](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50467839614), including the complete Chromium browser acceptance suite. A preceding run #50467835005 also passed.
-- [ ] Five earlier historical tariff amendment instruments remain to be verified against primary Gazette texts.
+- [ ] Six older tariff amendment instruments remain to be verified against primary Gazette texts: GN R.639/1975, R.1546/1978, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985.
