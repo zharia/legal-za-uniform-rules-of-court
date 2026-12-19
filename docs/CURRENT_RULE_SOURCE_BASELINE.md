@@ -52,6 +52,8 @@ Rule 1B(10)(b) is now separately modelled: where a case commenced before e-Justi
 
 Rule 4A(1), as substituted by GN R.6975, permits one or more service methods for subsequent documents (excluding initiating process under Rule 4(1)(a)): hand at the physical service address; registered post to the postal address; facsimile or electronic mail to the respective addresses provided under the cross-referenced Rules 6(5)(b), 6(5)(d)(i), 17(3), 19(3) or 34(8). The Lean model now represents the Gazette's express allowance of one or more methods, requires at least one method, and binds every selected method to its matching address-presence predicate instead of a generic “correct address” flag. Rule 4A(5) was repealed and is not treated as an operative provision.
 
+Rule 1B(3) is now modelled separately from the general service-channel rule: documents received from other registered users or the registrar are limited to matters in which the registered user is a party or on record; court transmission requires a registered recipient; and service required on a registered user through the user's registered e-Justice email address is deemed service at that address. The model does not conflate the court's permissive transmission power with the registered-user receipt limitation.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
