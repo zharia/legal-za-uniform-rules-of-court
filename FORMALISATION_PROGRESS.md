@@ -902,3 +902,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added constructive positive witnesses for a valid Rule 2 scenario and adjusted term boundaries, plus negative witnesses rejecting non-court boundaries without the correct directional adjustment, recess without an available judge, time directions without the threshold, and an out-of-seat direction without the statutory route.
 - [ ] Rule 2 remains partial: verify the pre-2019 amendment chain (including GN R.235/1966) from each original Gazette and integrate the term-date adjustment with the shared court-day calculator. Do not mark Rule 2 complete.
 - [ ] Full semantic formalisation and source verification for the other Rule identifiers remains outstanding.
+
+
+### Additional Rule semantic implementation — 19 December 2026
+
+- [x] Rule 3: encoded ordinary registry hours (09:00–13:00 and 14:00–16:00), restricted process/document filing hours (09:00–13:00 and 14:00–15:00), exclusion of Saturdays/Sundays/public holidays, exceptional out-of-hours acceptance and mandatory acceptance when directed by a judge.
+- [x] Rule 5: encoded leave requirement for instituting process served outside the Republic; the material particulars for leave; extra last-known whereabouts and inquiry requirements for non-personal service; publication in a Form 1-near form approved and signed by the registrar; and the alternative hearing route for leave to serve other documents without supporting papers.
+- [x] Rule 10A: encoded mandatory joinder of responsible provincial/national executive authorities when validity of a law is challenged, and contemporaneous service on the Rules Board of the challenge basis and all challenge documents where a Board rule is challenged.
+- [x] Rule 15: expanded the existing status-change model to cover addition/substitution notice recipients, the post-commencement-of-opposed-hearing leave restriction, sheriff service, accompanying record copies, legal-representative succession and the 20-day set-aside/vary application period.
+- [x] Added 42 Lean declarations, positive logical projections and selected boundary/exception proofs. Updated the semantic register, declaration provenance inventory, CI count guard and completion boundary.
+- [ ] These are targeted models, not completion certificates. Rule 3's 1991 amendment and Rules 5, 10A and 15 require full Gazette chain/image proofing; the models still need exhaustive actor/exception/remedy cross-checks and stronger countermodel suites. Rules 4, 8, 17, 18 and the remaining Rules are not thereby completed.
