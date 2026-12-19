@@ -1354,3 +1354,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 - [x] Continued Rule 8 formalisation by making the Rule 8(7) oral-evidence power explicitly discretionary, rather than treating the existence of an authenticity/authority issue as a mandatory hearing. Added a source-linked predicate and theorems preserving the discretion/issue condition. Provenance inventory and guard now cover 2,568 declarations.
 - [x] Rule 8(7) increment passed the full Lean build and placeholder/axiom guard: [Lean CI #50503254499](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50503254499). The Pages provenance guard initially required the new Rule 8 group to carry a direct source link; that was added. The latest Pages run is queued as of this update; the preceding Pages suite passed at [#50503134868](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50503134868).
+
+
+## Rule 8(2)–(5) and Rule 8(11) formalisation — 19 December 2026
+
+- [x] Split the Rule 8 procedural chain into explicit obligations for registrar issuance and Rule 17(3)–(4) cross-application, copies/annexures/service of every founding document, the plaintiff's set-down deadline, and the defendant's appearance/admission-or-denial and affidavit/reply sequence.
+- [x] Added theorems proving the document-service conjunction, plaintiff set-down deadline and defendant affidavit timing/reply opportunity.
+- [x] Added a separate Rule 8(11) model for timely notice deeming the summons a combined summons, the ten-day plea step, ipso facto finality on failure, and lapse of plaintiff security.
+- [x] Updated the Rule 8 semantic register, canonical completion matrix and declaration-level provenance inventory; the inventory now contains 2,581 declarations, including 13 new Rule 8 declarations.
+- [x] Corrected the Rule 8(11) implication structure after CI caught a Lean parser/type error. The first Rule 8(2)–(5) build passed; the corrected combined Rule 8(11) build is running: [Lean CI #50503685102](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50503685102). Latest Pages/provenance validation for the supporting documentation passed at [#50503598607](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50503598607).
+- [ ] Once the corrected Lean build passes, continue with a Rule 8 boundary-test layer and integrate the subrule predicates into a single indexed Rule 8 model. Rule 8 remains Partial until semantic and test coverage are complete.
