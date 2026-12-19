@@ -879,3 +879,8 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 Created `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md` as a complete inventory of all 91 canonical Rule identifiers. It links each identifier to the consolidated source location or later Gazette overlay, structural subrule inventory, existing Lean coverage, and source-version qualification. It defines a clause-level acceptance contract covering actors, normative force, logic, deadlines, exceptions, procedural artefacts, consequences, cross-rule dependencies, executable positive/negative/boundary tests, and independent review.
 
 **This is not completion of semantic formalisation.** The existing Lean code has focused models for selected provisions; even where a Rule-specific section exists, the register labels it partial and does not imply complete clause coverage. Rules without a Rule-specific section remain explicitly unmodelled. The 4 July 2025 consolidated text is a located baseline, not proof of every historical amendment chain. Current overlays are separately recorded in `docs/CURRENT_RULE_SOURCE_BASELINE.md`; historical Gazette gaps remain in the amendment impact map and completion boundary.
+
+
+### GN R.2164/1987 primary-source closure
+
+Inspected the English text of Government Gazette 10958, 2 October 1987, p. 34. Clause 42 substitutes Rule 70(10) with a 35% increase excluding tariff Section I; clause 43(2) expressly commences that clause on 2 November 1987. Added a typed historical model and theorem to `lean/CriminalAndTariffModels.lean`, with provenance in `docs/LEAN_MODEL_PROVENANCE.md` and corrected the amendment impact/completion records. This is a historical source closure, not a claim that Rule 70's entire historical or current tariff has been audited.
