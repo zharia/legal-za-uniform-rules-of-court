@@ -17,6 +17,7 @@ source_urls = {
 high_court_r7531 = "https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf"
 high_court_r7532 = "https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf"
 magistrates_r7530 = "20260529-gg54757-RG7530-RB-MagistrateCourt.pdf"
+# Check only the source-bearing records above; R.7530 is a separate Magistrates' Courts notice.
 assert high_court_r7531 in source_urls["forms/FORM_16B_CRIMINAL_SUBPOENA.md"]
 assert high_court_r7531 in source_urls["docs/CURRENT_RULE_SOURCE_BASELINE.md"]
 assert high_court_r7532 in source_urls["AMENDMENT_REGISTER.md"]
