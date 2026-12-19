@@ -636,3 +636,11 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Added Lean regression theorems proving the qualified-recipient route has only the two recipient qualifications, door-affixing requires premises kept closed to prevent service, and authorised audiovisual link transmission requires coordinator contact details and proof.
 - [x] Corrected Rule 49/Rule 54 Gazette provenance headings and replaced invalid Gazette URLs with the official Judiciary-hosted Gazette bundle. Added `docs/CURRENT_RULE_SOURCE_BASELINE.md` and reconciled the Rule/subrule inventory with the 2026 overlays.
 - [ ] Full Rule 54 legal review still requires line-by-line review of every paragraph, transitional interaction, Form 16B field and the Criminal Procedure Act cross-references. The new theorems establish only the stated model invariants, not complete legal validation.
+
+
+## Rule 1B(17) service-channel source-fidelity correction — GN R.6975/2025
+
+- [x] Compared Rule 1B(17)(a)–(b) against the official English Gazette, GG 53897, pp. 26–27. The existing model incorrectly required conventional service whenever either party was not registered, even where service was effected by the sheriff.
+- [x] Corrected the model: paragraph (a) requires e-Justice only where both parties are registered and the sheriff/court-order exceptions do not apply; paragraph (b) requires conventional service for non-registered-party service only where service is not by the sheriff.
+- [x] Added positive and negative Lean regression theorems for the non-registered conventional route and sheriff-service exception. Updated the current Rule source baseline and the provenance inventory to 1,654 declarations.
+- [ ] The Rule 1B audit remains partial: every subrule (2)–(16), all interaction with Rule 3 and 27, service desk duties, legacy cases and all technical failure pathways still require full paragraph-level modelling and source/legal validation.
