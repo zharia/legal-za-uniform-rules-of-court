@@ -513,5 +513,5 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Added explicit representation of the Rule 37(11) amendment power and its pre-trial boundary.
 - [x] Updated semantic register, matrix, ontology and provenance. Inventory: 2,928 declarations.
-- [ ] Lean and Pages/browser validation are pending.
+- [ ] Lean and Pages/browser validation for the Rule 37 direction-amendment refinement are pending. The model does not invent a deadline for the amendment itself.
 - [ ] Remaining Rule 37 minute content and Rule 37A/local-directive integration remain open.
