@@ -5674,4 +5674,25 @@ theorem rule2_other_place_direction_requires_threshold_and_statutory_route
   rcases h with ⟨_, _, _, _, _, _, _, _, hplace⟩
   exact hplace hd
 
+/-- Rule 2(5)(a) confers a discretionary power to direct a sitting at
+    another time, including in recess, when expediency or the interests of
+    justice appears to the Judge President. -/
+def Rule2MayDirectAtOtherTime (s : Rule2CourtSittings) : Prop :=
+  s.otherTimeAppearsExpedientOrInInterestsOfJustice
+
+/-- Rule 2(5)(b) confers a discretionary power to sit away from the seat or
+    local seat when its threshold is met, subject to Superior Courts Act s 6(7). -/
+def Rule2MayDirectAtOtherPlace (s : Rule2CourtSittings) : Prop :=
+  s.otherPlaceAppearsExpedientOrInInterestsOfJustice
+
+theorem rule2_other_time_threshold_confers_discretionary_power
+    (s : Rule2CourtSittings)
+    (h : s.otherTimeAppearsExpedientOrInInterestsOfJustice) :
+    Rule2MayDirectAtOtherTime s := h
+
+theorem rule2_other_place_threshold_confers_discretionary_power
+    (s : Rule2CourtSittings)
+    (h : s.otherPlaceAppearsExpedientOrInInterestsOfJustice) :
+    Rule2MayDirectAtOtherPlace s := h
+
 end SouthAfricanUniformRules
