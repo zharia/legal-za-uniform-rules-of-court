@@ -1565,5 +1565,6 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added explicit medical-expense treatment (immobility travel/attendant costs, actual lost remuneration subject to the ministerial witness scale, costs-in-cause rule), expert-calling exceptions (court leave or unanimous party consent), plan/photo non-admission consequences, and medical-record copy duties.
 - [x] Preserved the existing 15-day medical examination notice, five-day objection/deemed agreement, 10-day medical-record and property-availability periods, two-month report period, five-day report notice, party-specific 30/60-day expert notices, 90/120-day expert summaries, 20-day joint minute and 60/10-day plan/photo route.
 - [x] Updated ontology, Rule 36 semantic register, matrix, provenance and exact-count guard. Inventory: 2,891 declarations.
-- [ ] Lean compilation and Pages/provenance/browser validation for Rule 36 are pending.
+- [x] Lean compilation and unfinished-proof checks passed in [run #50511968509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511968509).
+- [ ] Pages/provenance/browser validation is running in [run #50512040140](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512040140).
 - [ ] Rule 36 remains Partial: full discretion, property prejudice/cost edge cases, expert exceptions, case-management interactions, Gazette chain and adversarial tests remain open.
