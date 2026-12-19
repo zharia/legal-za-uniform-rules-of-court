@@ -5436,6 +5436,22 @@ theorem rule49_security_order_requires_prior_application_and_registrar_assessmen
       s.applicationToCourtGrantingLeaveOrCourtOfAppeal ∧
       s.registrarFixesAmountWhenOrdered := h horder
 
+/-! Negative witnesses: a party may apply without obtaining an order, and
+    the model does not impose security automatically merely because an appeal
+    record is to be lodged. -/
+example : ∃ s : Rule49AppealSecurityApplication2026,
+    ValidRule49AppealSecurityApplication2026 s ∧
+    s.partyAppliedForSecurityForCosts ∧ ¬ s.courtOrdersSecurity := by
+  refine ⟨⟨True, True, True, False, False⟩, ?_, trivial, trivial⟩
+  simp [ValidRule49AppealSecurityApplication2026]
+
+example : ∃ s : Rule49AppealSecurityApplication2026,
+    ValidRule49AppealSecurityApplication2026 s ∧
+    ¬ s.partyAppliedForSecurityForCosts ∧ ¬ s.courtOrdersSecurity := by
+  refine ⟨⟨False, False, False, False, False⟩, ?_, trivial, trivial⟩
+  simp [ValidRule49AppealSecurityApplication2026]
+
+
 
 inductive Rule54IndictmentIssuer2026
   | directorOfPublicProsecutions
