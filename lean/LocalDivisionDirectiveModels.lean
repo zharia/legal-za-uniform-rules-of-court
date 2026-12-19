@@ -512,4 +512,127 @@ theorem limpopo_nca_residential_property_is_reserved_to_rule46_process :
 def freeStateDirective1_2021EffectiveDate : Nat × Nat × Nat := (2021, 11, 30)
 def limpopoDirective6_2022EffectiveDate : Nat × Nat × Nat := (2022, 6, 7)
 
+
+/-! ## Gauteng Revised Consolidated Practice Directive 1/2024 and 2025
+mandatory-mediation instruments
+
+The 2024 directive applies to Pretoria and Johannesburg, took effect on
+26 February 2024 and was amended on 12 June 2024. The 22 April 2025
+Mediation Directive applies only to civil trials, with transitional rules
+through 31 December 2026 and a new trial-roll regime from 1 January 2027.
+-/
+
+inductive GautengNewCasePlatform
+  | courtOnline
+  | caseLines
+  | manual
+  deriving DecidableEq, Repr
+
+def gautengNewCasePlatform : GautengNewCasePlatform := .courtOnline
+
+def gautengHearingDateApplicationsPerFirmPerRollPerDay : Nat := 5
+def gautengHearingDateApplicationsPerDivisionPerDay : Nat := 20
+def gautengWarrantsAndSubpoenasPerFirmPerWeek : Nat := 80
+def gautengUrgentApplicationsExcludedFromDailyDateCap : Bool := true
+
+def gautengHearingDateComplianceStatementRequired : Bool := true
+def gautengRegistrarDateAllocationWithoutComplianceStatement : Bool := false
+def gautengNewCasesMayBeIssuedOnCaseLines : Bool := false
+def gautengFilingUploadConstitutesService : Bool := false
+def gautengAfterHoursFilingTreatedAsFollowingCourtDay : Bool := true
+
+structure GautengCivilTrialDateRequest where
+  civilTrial : Bool
+  commercialCourtCertified : Bool
+  accreditedMediatorReportProvided : Bool
+  judicialCaseManagerReportProvided : Bool
+
+def ValidGautengCivilTrialDateRequest
+    (r : GautengCivilTrialDateRequest) : Prop :=
+  if r.civilTrial then
+    r.accreditedMediatorReportProvided ∨
+      (r.commercialCourtCertified ∧ r.judicialCaseManagerReportProvided)
+  else True
+
+theorem gauteng_civil_trial_date_requires_mediation_report
+    (r : GautengCivilTrialDateRequest)
+    (h : ValidGautengCivilTrialDateRequest r)
+    (civil : r.civilTrial) :
+    r.accreditedMediatorReportProvided ∨
+      (r.commercialCourtCertified ∧ r.judicialCaseManagerReportProvided) := by
+  simpa [ValidGautengCivilTrialDateRequest, civil] using h
+
+theorem gauteng_non_trial_date_is_not_subject_to_mandatory_trial_mediation
+    (r : GautengCivilTrialDateRequest)
+    (nonTrial : r.civilTrial = false) :
+    ValidGautengCivilTrialDateRequest r := by
+  simp [ValidGautengCivilTrialDateRequest, nonTrial]
+
+def gautengMediationDirectiveEffectiveDate : Nat × Nat × Nat := (2025, 4, 22)
+def gautengTrialRollResetDate : Nat × Nat × Nat := (2027, 1, 1)
+def gautengFreshTrialEnrolmentWindowMonths : Nat := 18
+def gautengRaf2025TrialReportLeadCourtDays : Nat := 7
+def gautengNonRaf2026TrialReportLeadCourtDays : Nat := 30
+
+def gautengTrialDateAfterResetRequiresFreshEnrolment
+    (scheduledDateYYYYMMDD : Nat) : Bool :=
+  scheduledDateYYYYMMDD >= 20270101
+
+theorem gauteng_trial_dates_from_1_january_2027_require_fresh_enrolment
+    (scheduledDateYYYYMMDD : Nat)
+    (h : scheduledDateYYYYMMDD >= 20270101) :
+    gautengTrialDateAfterResetRequiresFreshEnrolment scheduledDateYYYYMMDD = true := by
+  simp [gautengTrialDateAfterResetRequiresFreshEnrolment, h]
+
+def gautengMediatorReportDeadlineDays : Nat := 5
+def gautengAgreementToMediateLeadDays : Nat := 7
+def gautengMediationFeesLeadDays : Nat := 10
+def gautengPartyFeedbackDeadlineCourtDays : Nat := 10
+
+theorem gauteng_mediator_report_due_within_five_days :
+    gautengMediatorReportDeadlineDays = 5 := rfl
+theorem gauteng_agreement_to_mediate_signed_seven_days_before :
+    gautengAgreementToMediateLeadDays = 7 := rfl
+theorem gauteng_mediation_fees_paid_ten_days_before :
+    gautengMediationFeesLeadDays = 10 := rfl
+theorem gauteng_party_feedback_due_within_ten_court_days :
+    gautengPartyFeedbackDeadlineCourtDays = 10 := rfl
+
+def gautengRule41AProceduralTimeLimitsSuspendedDuringMediation : Bool := true
+
+inductive GautengRule31DefaultJudgmentRoute
+  | registrarRule315
+  | unopposedMotionCourtRule312
+  deriving DecidableEq, Repr
+
+def gautengRule31Route (rule315 : Bool) : GautengRule31DefaultJudgmentRoute :=
+  if rule315 then .registrarRule315 else .unopposedMotionCourtRule
+
+theorem gauteng_rule31_5_default_routes_to_registrar :
+    gautengRule31Route true = .registrarRule315 := rfl
+
+theorem gauteng_rule31_2_default_routes_to_unopposed_motion :
+    gautengRule31Route false = .unopposedMotionCourtRule := rfl
+
+structure GautengRule315DefaultJudgmentChecklist where
+  rule315aComplianceCertificate : Prop
+  respondentInvitedToElectronicFile : Prop
+  completeAccurateChecklist : Prop
+  defaultJudgmentRegistrarInvited : Prop
+  notSubmittedDuringDiesNon : Prop
+
+def ValidGautengRule315DefaultJudgmentChecklist
+    (c : GautengRule315DefaultJudgmentChecklist) : Prop :=
+  c.rule315aComplianceCertificate ∧
+  c.respondentInvitedToElectronicFile ∧
+  c.completeAccurateChecklist ∧
+  c.defaultJudgmentRegistrarInvited ∧
+  c.notSubmittedDuringDiesNon
+
+theorem gauteng_rule315_requires_complete_checklist_and_registrar_invitation
+    (c : GautengRule315DefaultJudgmentChecklist)
+    (h : ValidGautengRule315DefaultJudgmentChecklist c) :
+    c.completeAccurateChecklist ∧ c.defaultJudgmentRegistrarInvited :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
 end SouthAfricanUniformRules
