@@ -229,3 +229,8 @@ Expanded the model to cover registrar determination/finality where only amount i
 ### 19 December 2026 — Rule 1 definition semantics
 
 Added an explicit 16-term Rule 1 definition fact model with proofs for the delivery rule (service of copies plus filing the original), attorney inclusion in party references, assistant-registrar inclusion and court-day exclusions. The existing deadline engine continues to handle court-day counting; the 2025 class-action definition remains separately modelled. Six declarations added; inventory: 2,520. Full later-amendment definition reconciliation remains open.
+
+
+### 19 December 2026 — Rule 4 cross-border and State service
+
+Extended Rule 4 beyond domestic service methods to cover service on an attorney of record in initiating application proceedings; the subrule 3(a)/3(b) foreign-service authority routes; the named-country legal-practitioner route; sworn translations, certified copies and DIRCO transmission; foreign service proof/authentication; incoming foreign requests and Form J return; State-service statutory routing; proof filing triggers; and cross-jurisdiction sheriff return authentication. Court further-step powers are modelled as discretionary. Seventeen declarations added; inventory: 2,537. Country-specific foreign law and individual State-service statutes remain open.
