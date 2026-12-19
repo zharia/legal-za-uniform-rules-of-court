@@ -342,4 +342,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Further-procedure directions and a single judgment are represented as discretionary powers available after consolidation, not mandatory consequences of a consolidation order.
 - [x] Actual directions and a single judgment each have a separate consistency predicate requiring consolidation.
-- [ ] Validate the eight-declaration increment in Lean CI and refresh the provenance/site checks. Declaration inventory: 2,626.
+- [x] Rule 11 Lean build and boundary checks passed in [#50505679978](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50505679978); Pages/provenance passed at [#50505593013](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50505593013). Declaration inventory at this checkpoint: 2,626.
+
+
+### Rule 12 discretion correction — 19 December 2026
+
+- [x] Eligibility, notice and stage define an eligible intervention application; they do not compel leave.
+- [x] Leave, further-procedure directions and costs are discretionary; actual orders require an eligible application.
+- [ ] Validate the eight new declarations and boundary example in Lean CI and the refreshed provenance/site checks. Declaration inventory: 2,634.
