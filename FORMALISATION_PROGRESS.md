@@ -776,3 +776,9 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 
 - [x] Tightened the special-service model so a Patents Act appeal can use only the patent agent category, and a Trade Marks Act appeal only the Trade Marks Act agent category; service on a mismatched agent type is invalid in the model.
 - [x] Updated the declaration provenance inventory and CI guard to 1,698 declarations.
+
+
+## Rule 49(1)(c) request for reasons — GN R.2642/1987
+
+- [x] Added a distinct 10-day request-for-reasons model where the court declares that reasons will be furnished on application. This is separate from the 15-day leave-to-appeal application period and later-reasons extension route.
+- [x] Verified the operative wording against GN R.2642/1987, GG 11045, p. 28, and updated provenance to 1,701 declarations.
