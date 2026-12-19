@@ -146,4 +146,7 @@ Coverage is **partial**, not exhaustive. The outstanding work and exact disposit
 
 Contributions should identify the precise Rule and subrule, cite the supplied source location, preserve mandatory/optional/discretionary distinctions, and include meaningful Lean propositions. Do not mark a provision complete merely because it has a catalogue entry or compiles.
 
-**Current formalisation inventory:** 2,740 Lean declarations across the seven formalisation modules. This measures encoded declarations, not certified legal completeness. The semantic register, master matrix and provenance inventory identify each Rule's current status and remaining work.
+**Current formalisation inventory:** 2,761 Lean declarations across the seven formalisation modules. This measures encoded declarations, not certified legal completeness. The semantic register, master matrix and provenance inventory identify each Rule's current status and remaining work.
+
+
+The Rules 20–25 models were extended with declaration receipt, further-particulars cost review, reconvention postponement/judgment, no-pleading-over, additional-title and joinder-of-issue consequences. These are partial formal models, not a completeness certification.
