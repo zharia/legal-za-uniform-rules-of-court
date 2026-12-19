@@ -8830,6 +8830,7 @@ theorem rule44_continuation_requires_undefended_postponed_claim
 theorem rule44_evidence_already_given_does_not_bar_continuation
     (d : Rule44DivorceServiceAndContinuation)
     (h : Rule44ContinuationEligible d)
+    (hgiven : d.evidenceAlreadyGiven)
     (hmay : Rule44PostponedUndefendedProceedingMayContinue d) :
     d.anotherCourtMayContinueProceedings := hmay h
 
