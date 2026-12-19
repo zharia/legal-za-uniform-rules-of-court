@@ -1203,7 +1203,7 @@ structure Rule60CertifiedTranslationEffect where
   alternativeTranslationCertifiedCorrect : Prop
   courtAdmitsAlternativeTranslation : Prop
 
-def Rule60TranslationCompliant (t : Rule60CertifiedTranslationEffect) : Prop :=
+def Rule60CertifiedTranslationEffectCompliant (t : Rule60CertifiedTranslationEffect) : Prop :=
   (t.swornTranslationProducedInProceedings →
     (t.swornTranslatorCertifiesTranslationCorrect ∧
       t.translationPrimaFacieCorrect ∧ t.translationAdmissibleOnProduction)) ∧
@@ -1254,7 +1254,7 @@ theorem rule59_translator_must_have_recent_certificate_or_other_proof
 
 theorem rule60_sworn_translation_is_prima_facie_correct_and_admissible
     (t : Rule60CertifiedTranslationEffect)
-    (h : Rule60TranslationCompliant t)
+    (h : Rule60CertifiedTranslationEffectCompliant t)
     (hsworn : t.swornTranslationProducedInProceedings) :
     t.swornTranslatorCertifiesTranslationCorrect ∧
       t.translationPrimaFacieCorrect ∧ t.translationAdmissibleOnProduction :=
