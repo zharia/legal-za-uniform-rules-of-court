@@ -4455,6 +4455,15 @@ def ValidRule53ReviewRecordAccess2026
             r.transcriptionCostsAreCostsInTheCause))))
 
 
+theorem rule53_review_notice_must_be_served_on_decisionmaker_and_affected_parties
+    (r : Rule53ReviewRecordAccess2026)
+    (h : ValidRule53ReviewRecordAccess2026 r)
+    (hNotice : r.noticeOfMotionReceived) :
+    r.noticeOfMotionDirectedToAndServedOnDecisionMaker ∧
+      r.noticeOfMotionServedOnAllAffectedParties := by
+  have hValid := h hNotice
+  exact ⟨hValid.1, hValid.2.1⟩
+
 def rule53RecordDispatchDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 53 1 15
     "date notice of motion is received"
