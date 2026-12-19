@@ -2,7 +2,7 @@
 
 - [x] Formalised Rule 53(1)'s saving clause (unless another law provides otherwise), decision-maker class, service on both recipient classes, show-cause requirement and review/correction/set-aside relief.
 - [x] Added typed predicates for review-decision identification and supporting affidavit content (subrule 2).
-- [x] Modelled the applicant's 10-day amendment window after record availability and the required notice plus accompanying affidavit (subrule 4).
+- [x] Modelled the applicant's 10-day amendment window after record availability and the required notice plus accompanying affidavit (subrule 4). A subsequent negative-condition audit corrected the implication so an amendment cannot validate unless the registrar has first made the record available.
 - [x] Modelled opposition notice within 15 days after the original or amended notice, including the 25 km physical address and conditional email/postal/facsimile particulars (subrule 5(a)).
 - [x] Modelled optional answering affidavits within 30 days after expiry of the Rule 53(4) period (subrule 5(b)).
 - [x] Modelled the Rule 6 replying-affidavit cross-reference, including the 10-day response window and court discretion for further affidavits (subrule 6).
