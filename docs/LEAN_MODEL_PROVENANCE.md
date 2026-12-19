@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2356 declarations across 181 module/section groups; 148 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2394 declarations across 187 module/section groups; 154 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1334 |
+| lean/RuleSpecificModels.lean | 1372 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2356** |
+| **Total** | **2394** |
 
 ## Declaration-by-declaration inventory
 
@@ -3528,23 +3528,23 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 - structure Rule50MagistratesAppealCurrent2026 (L10013)
 - def Rule50CurrentSetDownCompliant (L10038)
-- def Rule50CurrentRecordCompliant (L10048)
-- def Rule50CurrentHeadsCompliant (L10058)
-- theorem rule50_current_application_deems_appeal_prosecuted (L10062)
-- theorem rule50_current_ejustice_record_is_filed_and_served_once (L10070)
+- def Rule50CurrentRecordCompliant (L10050)
+- def Rule50CurrentHeadsCompliant (L10060)
+- theorem rule50_current_application_deems_appeal_prosecuted (L10064)
+- theorem rule50_current_ejustice_record_is_filed_and_served_once (L10072)
 
 **Rule51 current:**
 
-- structure Rule51CriminalAppealCurrent2026 (L10077)
-- def Rule51CurrentNoticeServiceCompliant (L10093)
-- def Rule51CurrentSection309CNoticeCompliant (L10104)
-- theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head (L10112)
+- structure Rule51CriminalAppealCurrent2026 (L10079)
+- def Rule51CurrentNoticeServiceCompliant (L10095)
+- def Rule51CurrentSection309CNoticeCompliant (L10106)
+- theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head (L10114)
 
 **Rule52 current:**
 
-- structure Rule52SupremeCourtAppealCurrent2026 (L10121)
-- def Rule52CurrentRecordTransmissionCompliant (L10135)
-- theorem rule52_current_record_to_sca_is_single_certified_copy (L10149)
+- structure Rule52SupremeCourtAppealCurrent2026 (L10123)
+- def Rule52CurrentRecordTransmissionCompliant (L10137)
+- theorem rule52_current_record_to_sca_is_single_certified_copy (L10151)
 
 **Proof boundary:** this is the operative 2026 layer for leave, set-down/lapse, e-Justice and conventional record copies, record format/omissions/special-case routes, heads of argument, criminal full-court electronic record and written-argument duties, magistrates' appeal prosecution and record certification, criminal notice service and incarceration, and Supreme Court of Appeal record transmission/poverty treatment. It supplements, and supersedes for current-law use, the explicitly pre-2026 baseline models above. Rule-specific exceptions and all associated procedural interactions remain open.
 
@@ -3553,14 +3553,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 8  
 **Rule/source references:** [GN R.6975/2025, GG 53897, Rule 53 amendment, effective 30 January 2026](https://www.justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf).
 
-- structure Rule53ReviewRecordAccessCurrent2026 (L10159)
-- def Rule53CurrentNoticeServiceCompliant (L10179)
-- def Rule53CurrentRecordDispatchCompliant (L10183)
-- def Rule53CurrentRegistrarAccessCompliant (L10188)
-- def Rule53CurrentApplicantRecordPortionsCompliant (L10199)
-- def Rule53CurrentTranscriptionCostsCompliant (L10207)
-- theorem rule53_current_record_dispatch_due_within_fifteen_days (L10211)
-- theorem rule53_current_operative_ejustice_record_is_accessed_through_system (L10216)
+- structure Rule53ReviewRecordAccessCurrent2026 (L10161)
+- def Rule53CurrentNoticeServiceCompliant (L10181)
+- def Rule53CurrentRecordDispatchCompliant (L10185)
+- def Rule53CurrentRegistrarAccessCompliant (L10190)
+- def Rule53CurrentApplicantRecordPortionsCompliant (L10201)
+- def Rule53CurrentTranscriptionCostsCompliant (L10209)
+- theorem rule53_current_record_dispatch_due_within_fifteen_days (L10213)
+- theorem rule53_current_operative_ejustice_record_is_accessed_through_system (L10218)
 
 **Proof boundary:** models service of the review notice, 15-day dispatch of the record and reasons, applicant notification, registrar's e-Justice/email/hard-copy access routes, applicant's delivery of relevant record portions, and transcription-cost allocation. Full interactions with access permissions, service and all exceptions remain open.
 
