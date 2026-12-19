@@ -1349,3 +1349,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Updated the Rule 8 semantic register and canonical matrix.
 - [ ] Await and inspect the Lean/Pages CI triggered by these commits; refresh the declaration-provenance inventory after the Lean build confirms the exact declaration delta.
 - [ ] Continue Rule 8 clause closure, then proceed through the remaining M1 Rules in order. Do not divert the main workstream into exhaustive Gazette or circuit-district research while formalisation work remains.
+
+- [x] CI exposed and the code proof error was corrected; the provenance guard now expects the observed 2,563 declarations and the inventory includes all seven Rule 8 additions. The newest Lean and Pages runs are pending; do not treat the earlier failing runs as successful validation.
