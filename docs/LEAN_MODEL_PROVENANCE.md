@@ -1659,13 +1659,31 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/CivilActionSequenceModels.lean — Rule 31 — confession and default judgment
 
-**Declarations:** 4  
+**Declarations:** 22  
 **Rule/source references:** [Rule 31, source line 2135](../Uniform-Rules-of-Court.md#L2135)
 
 - structure NonLiquidatedDefaultJudgment (L288)
 - def MaySeekNonLiquidatedDefaultJudgment (L294)
 - structure RescissionForGoodCause (L300)
 - def MayApplyForRule31Rescission (L306)
+- structure Rule31Confession (L331)
+- def ValidRule31Confession (L339)
+- theorem rule31_confession_requires_independent_witness_or_affidavit (L347)
+- structure Rule31HearingSetDown (L353)
+- def ValidRule31HearingSetDown (L362)
+- theorem rule31_nonliquidated_default_requires_evidence (L369)
+- inductive Rule31RegistrarDisposition (L373)
+- structure Rule31RegistrarApplication (L382)
+- def ValidRule31RegistrarApplication (L390)
+- def Rule31RegistrarMustReferToCourt (L395)
+- theorem rule31_residential_execution_must_be_referred (L398)
+- structure Rule31RegistrarReconsideration (L403)
+- def ValidRule31RegistrarReconsideration (L408)
+- structure Rule31ConsentRescission (L413)
+- def MaySeekRule31ConsentRescission (L418)
+- structure Rule31PaidRescission (L422)
+- def MaySeekRule31PaidRescission (L433)
+- theorem rule31_paid_rescission_requires_full_payment_and_proof (L441)
 
 ### lean/CivilActionSequenceModels.lean — Rule 32 — summary judgment
 
