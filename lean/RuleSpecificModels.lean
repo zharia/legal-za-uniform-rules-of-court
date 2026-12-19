@@ -10777,8 +10777,10 @@ theorem rule13_integrated_reconvention_route_requires_rule24
     (h : ValidRule13IntegratedProceeding p)
     (hother : p.pleading.reconventionClaimedAgainstPersonOtherThanIssuer) :
     p.pleading.otherPersonReconventionPermittedByRule24 := by
+  rcases h with
+    ⟨_, _, _, _, _, hpleading, _, _, _, _⟩
   exact rule13_reconvention_against_other_person_requires_rule24
-    p.pleading h.2.2.2.2.2.2 hother
+    p.pleading hpleading hother
 
 theorem rule13_integrated_separation_order_requires_joined_applicant
     (p : Rule13IntegratedProceeding)
@@ -10787,8 +10789,10 @@ theorem rule13_integrated_separation_order_requires_joined_applicant
     p.separation.applicantJoinedByThirdPartyNotice ∧
       p.separation.applicationByJoinedParty ∧
       p.separation.applicationMayBeMadeAtAnyTime := by
+  rcases h with
+    ⟨_, _, _, _, _, _, _, _, hseparation, _⟩
   have hsep := rule13_separation_order_requires_application_by_joined_party
-    p.separation h.2.2.2.2.2.2.2.2.2 horder
+    p.separation hseparation horder
   rcases hsep with ⟨hjoined, happ, hany, hissues⟩
   exact ⟨hjoined, happ, hany⟩
 
