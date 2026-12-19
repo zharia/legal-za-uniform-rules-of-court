@@ -363,4 +363,4 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Unified the core third-party procedure and supplemental pleading/role/separation models in `Rule13IntegratedProceeding`.
 - [x] Added coherence conditions and cross-component theorems/examples.
-- [ ] Validate the integrated build and provenance/site checks. Declaration inventory: 1573; Rule 13 remains partial pending exhaustive exceptions/remedies and adversarial boundary coverage.
+- [ ] Validate the integrated build and provenance/site checks. Declaration inventory: 2660; Rule 13 remains partial pending exhaustive exceptions/remedies and adversarial boundary coverage.
