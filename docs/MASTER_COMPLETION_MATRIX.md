@@ -320,6 +320,8 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 
 ## M0 exit checklist
 
+Specialist source registers now include `HIGH_COURT_SEAT_REGISTER.md`, `CIRCUIT_COURT_REGISTER.md` and `OLDER_TARIFF_SOURCE_RECONCILIATION.md`. These separate the 16 main/local seat identities, the uncompleted section 7 circuit-district Gazette inventory, and the five older tariff instruments' corroborated identity/date records from their still-unverified impact wording. Their existence is not an M0 pass.
+
 - [x] Reconciled the existing structural Rule inventory to 91 canonical identifiers.
 - [x] Reconciled the semantic register to the same 91 identifiers; none is certified complete; Rule 9 is repealed.
 - [x] Reconciled the active form crosswalk to 38 unique form identifiers.
