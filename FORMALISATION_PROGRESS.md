@@ -626,3 +626,13 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Corrected a Gauteng Rule 31(2) route constructor reference that caused the first integrated Lean build to fail. The corrected full seven-module Lean build and unfinished-proof/axiom guard passed in [CI #50423371842](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50423371842).
 - [x] Reconciled the completion boundary with the 38-form field inventories and current local-directive coverage. Updated the Division inventory to record the Western Cape Judge President's 21 August 2026 replacement/addition directions (effective 5 October 2026) and the additional 2026 Gauteng subsidiary directions now present on the official Judiciary index.
 - [ ] The newly identified Western Cape 2026 replacement directions and the remaining 2026 Gauteng subsidiary instruments require primary-source archival, full page transcription and Rule-level modelling. All other open items remain tracked in docs/OUTSTANDING_COMPLETION_BOUNDARY.md.
+
+
+## Rule 54 primary-source fidelity correction — GN R.7531/2026
+
+- [x] Compared the substituted Rule 54 against the official English Gazette text, GG 54757, pp. 238–241, and Form 16B against pp. 242–246. The current source overlay is GN R.7531/2026, effective 3 July 2026; the 4 July 2025 Rule 54 text is superseded in full.
+- [x] Removed an unsupported condition from Rule 54(6)(b): delivery to a qualified person at the witness's residence/business/employment is not textually conditional on first being unable to find the witness. That inability condition is not added to the operative service-method predicate.
+- [x] Added the missing conditional contact-detail requirement under Rule 54(8)(d)(iv), alongside audiovisual link transmission and proof requirements under Rule 54(8)(e).
+- [x] Added Lean regression theorems proving the qualified-recipient route has only the two recipient qualifications, door-affixing requires premises kept closed to prevent service, and authorised audiovisual link transmission requires coordinator contact details and proof.
+- [x] Corrected Rule 49/Rule 54 Gazette provenance headings and replaced invalid Gazette URLs with the official Judiciary-hosted Gazette bundle. Added `docs/CURRENT_RULE_SOURCE_BASELINE.md` and reconciled the Rule/subrule inventory with the 2026 overlays.
+- [ ] Full Rule 54 legal review still requires line-by-line review of every paragraph, transitional interaction, Form 16B field and the Criminal Procedure Act cross-references. The new theorems establish only the stated model invariants, not complete legal validation.
