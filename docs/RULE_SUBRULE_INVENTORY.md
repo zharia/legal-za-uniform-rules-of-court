@@ -1,14 +1,14 @@
 # Rule and subrule structural inventory
 
-**Source:** `Uniform-Rules-of-Court.md`, supplied consolidation updated to 4 July 2025, plus separately identified later Gazette overlays.
+**Source:** `Uniform-Rules-of-Court.md`, supplied consolidation updated to 4 July 2025, plus primary Gazette overlays verified through 3 July 2026. The 4 July 2025 text is not the current consolidated law by itself.
 **Purpose:** structural audit input for the semantic formalisation. This inventory records source locations and numbered paragraph markers; it does **not** claim that the legal meaning of each paragraph has been modelled or validated.
 **Generated from:** `SOURCE_COVERAGE.md` and the source Markdown. Rebuild/reconcile when the source conversion changes.
 
 | Rule | Heading | Source lines | Top-level marker count | Extracted top-level markers | Nested letter markers |
 |---|---|---:|---:|---|---:|
 | 1 | Definitions | 310–357 | 0 | No numbered subrules extracted | 0 |
-| 1A | Electronic filing and service definitions (2026 overlay) | Gazette overlay | — | — | 0 |
-| 1B | Electronic filing and service procedures (2026 overlay) | Gazette overlay | — | — | 0 |
+| 1A | Application of the e-Justice system | GN R.6975/2025, effective 30 January 2026 | — | — | 0 |
+| 1B | E-Justice system | GN R.6975/2025, effective 30 January 2026 | — | — | 0 |
 | 2 | Sittings of the Court and recess periods | 358–390 | 5 | 1, 2, 3, 4, 5 | 2 |
 | 3 | Registrar’s office hours | 391–400 | 0 | No numbered subrules extracted | 0 |
 | 3A | Admission of advocates | 401–460 | 5 | 1, 2, 3, 4, 5 | 5 |
@@ -69,13 +69,13 @@
 | 47 | Security for costs | 4690–4709 | 5 | 1, 2, 3, 4, 5 | 0 |
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710–4722 | 1 | 6 | 0 |
 | 48 | Review of taxation | 4723–4795 | 7 | 1, 2, 3, 4, 5, 6, 7 | 14 |
-| 49 | Civil appeals from the High Court | 4796–4985 | 18 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 | 19 |
+| 49 | Civil appeals from the High Court | 4796–4985; GN R.6975/2025 and R.7532/2026 overlays | 18 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18 | 19 |
 | 49A | Criminal appeals to the full court | 4986–5041 | 4 | 1, 2, 3, 4 | 8 |
 | 50 | Civil appeals from magistrates’ courts | 5042–5165 | 10 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 | 14 |
 | 51 | Criminal appeals from magistrates’ courts | 5166–5214 | 5 | 1, 2, 3, 4, 5 | 6 |
 | 52 | Criminal appeals to the Supreme Court of Appeal | 5215–5254 | 3 | 1, 2, 3 | 5 |
 | 53 | Reviews | 5255–5323 | 7 | 1, 2, 3, 4, 5, 6, 7 | 4 |
-| 54 | Criminal proceedings – Provincial and local divisions | 5324–5386 | 10 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 | 0 |
+| 54 | Criminal proceedings – High Court (complete replacement) | GN R.7531/2026, GG 54757, pp. 238–241 | 10 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 | Gazette structure |
 | 55 | Criminal proceedings – Circuit Court | 5387–5436 | 8 | 1, 2, 3, 4, 5, 6, 7, 8 | 0 |
 | 56 | Criminal proceedings – General | 5437–5446 | 2 | 1, 2 | 0 |
 | 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447–5585 | 18 | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 | 8 |
@@ -100,7 +100,8 @@
 
 ## Interpretation controls
 
-- Rules 1A and 1B are later Gazette overlays, not paragraphs in the 4 July 2025 base text. Their operative Gazette text must be retained as a separately versioned source.
+- Rules 1A and 1B were inserted by GN R.6975/2025, effective 30 January 2026; they are later overlays, not paragraphs in the 4 July 2025 base text. Their operative Gazette text must be retained as a separately versioned source.
+- Rule 54 was wholly substituted by GN R.7531/2026, effective 3 July 2026. The 2025 base text at lines 5324–5386 is historical and must not be treated as the current Rule 54. Rule 49(13) was further substituted by GN R.7532/2026, effective 3 July 2026.
 - A zero marker count is not proof that a Rule has no operative requirements. Definitions, short rules, repeal provisions, and extraction/layout variants may not use numbered subrules.
 - Nested letter counts are structural indicators only. Roman numerals, provisos, exceptions, tables, footnotes, source annotations and Gazette amendment history require separate extraction and review.
 - The source conversion has known tariff ellipses in Rule 68 item 5(d)(xi), Rule 68 item 10 and Rule 70 Section D item 4. These are source omissions and must not be reconstructed.
