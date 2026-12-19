@@ -2639,3 +2639,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure HistoricalRule68TariffAmendment (L1384)
 - def gnR8101986Rule68Item3a (L1393)
 - theorem gn_r810_1986_rule68_item3a_rate_substitution (L1401)
+
+
+## Historical Rule 70(10) percentage amendment — GN R.2164/1987
+
+- **Model:** `gnR21641987Rule70Subrule10` and theorem `gn_r2164_1987_rule70_10_is_35_percent_excluding_section_i` in `lean/CriminalAndTariffModels.lean`.
+- **Primary source:** Government Gazette 10958, 2 October 1987, p. 34, clauses 42 and 43(2). [Gazette reproduction](https://www.lac.org.na/laws/GGsa/rsagg10958.pdf).
+- **Verified text/effect:** clause 42 substitutes Rule 70(10) with a 35% increase excluding tariff Section I; clause 43(2) expressly commences clause 42 on 2 November 1987.
+- **Proof boundary:** this establishes the historical text and commencement of this amendment only. It does not complete the full Rule 70 amendment chain or current tariff proof.
