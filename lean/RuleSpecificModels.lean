@@ -12379,6 +12379,7 @@ def Rule49CurrentOmissionAndSpecialCaseCompliant
   (a.omissionsAgreedInWritingByParties → a.signedAgreementIncludedInRecord) ∧
     (a.specialCaseOnPointOfLaw → a.onlyNecessaryRecordPortionsDelivered)
 
+
 def Rule49CurrentHeadsAndNoticeCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
   a.hearingNoticeAtLeastTwentyDays ∧
     a.appellantHeadsAtLeastFifteenDaysBeforeHearing ∧
