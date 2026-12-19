@@ -570,3 +570,12 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - **Source:** supplied consolidation, Rule 41A(7)(b), (8)(a)–(c), lines 3787–3815; current overlay GN R.6230/2025, effective 4 July 2025.
 - **Still open:** mediator/party-role semantics, full primary Gazette page proof, Rule 37A interaction and adversarial tests.
 - **Disposition:** Partial.
+
+### Rule 42 application/mero motu notice distinction — 19 December 2026
+
+- **Corrected:** the model now distinguishes an affected-party application under Rule 42(1)–(2) from court-initiated *mero motu* action. The Rule 42(2) application-notice condition is conditional on the affected-party application route.
+- **Universal safeguard:** Rule 42(3) remains separately mandatory for either route: before making an order, the court must be satisfied that every party whose interests may be affected has notice of the proposed order.
+- **Tests/model:** added route-specific positive witnesses and a negative boundary demonstrating that mero motu action does not acquire the party-application notice predicate. This does not dispense with Rule 42(3).
+- **Source:** supplied consolidation, Rule 42(1)–(3), Uniform-Rules-of-Court.md lines 3835–3855. The Rule 42(1)(a) amendment annotation identifies GN R.235/1966; its original Gazette page-image and full historical amendment-chain proof remain open.
+- **Validation:** pending exact-commit Lean and Pages/provenance/browser runs.
+- **Disposition:** Partial.
