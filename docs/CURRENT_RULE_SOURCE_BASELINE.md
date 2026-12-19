@@ -60,6 +60,15 @@ The Rule 6(12)(c) amendment says a person against whom an order was granted in t
 
 The Rule 37A model now records the case-management judge's ability under subrule (9)(b)(i) to dispense with appearance by one or all parties, separately from the judge's choice of conventional or e-Justice conference method. The dispensation remains discretionary rather than a universal requirement.
 
+## Rule 49(7) and (10) appeal-record proof — GN R.6975/2025
+
+The Rule 49 appeal-record model was corrected against the substituted Gazette text (GG 53897, pp. 31–33):
+
+- Where e-Justice is not operational in the appeal division, the appellant files **three** record copies with the registrar and furnishes **two** to the respondent. The earlier model's registrar copy count was wrong and omitted the respondent's two copies.
+- The record index must accompany copies of all papers, documents and exhibits, excluding formal and immaterial documents, with each omission identified in the index.
+- The model no longer invents a requirement that the record be certified as correct or an extra-copy trigger based on the number of judges; neither requirement appears in the substituted text being modelled.
+- Rule 49(10) now has a distinct special-case route: an appeal turning exclusively on a point of law may be submitted as a special case by party agreement, with only necessary record portions delivered, subject to the court's power to require the whole record to be made available.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
