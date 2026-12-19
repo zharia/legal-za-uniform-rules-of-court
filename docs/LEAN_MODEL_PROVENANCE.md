@@ -1172,7 +1172,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — 2026 amendments — Rule 49(13), Rule 54 and Form 16B
 
 **Declarations:** 21  
-**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf)
 
 - structure Rule49AppealSecurityApplication2026 (L4133)
 - def ValidRule49AppealSecurityApplication2026 (L4140)
@@ -1706,7 +1706,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 49 — civil appeals from the High Court
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf)
 
 - structure HighCourtAppealLeave (L1581)
 - def ValidHighCourtAppealLeave (L1587)
@@ -1718,7 +1718,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 49(13) — appeal security, GN R.7532/2026
 
 **Declarations:** 9  
-**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf)
 
 - inductive Rule49SecurityForum (L1632)
 - structure Rule49AppealSecurity (L1637)
@@ -1798,7 +1798,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
 
 **Declarations:** 4  
-**Rule/source references:** [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
+**Rule/source references:** [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf)
 
 - structure IndictmentProcess (L16)
 - def ValidIndictmentProcess (L24)
@@ -2084,7 +2084,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ScheduleFormCatalogue.lean — 2026 First Schedule addition — Form 16B
 
 **Declarations:** 21  
-**Rule/source references:** [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf); [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
+**Rule/source references:** [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf); [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
 
 - def form16BRecord (L182)
 - def firstScheduleRecordsEffective2026 (L188)
