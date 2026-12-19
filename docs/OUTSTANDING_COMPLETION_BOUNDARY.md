@@ -102,3 +102,11 @@ A fresh web retrieval of the official Judiciary indexes confirms that the direct
 - The official index results are discovery evidence only. No text from a search snippet or secondary reproduction has been converted into an operative Lean predicate.
 
 The official index retrievals are linked in the research record: [Western Cape](https://www.judiciary.org.za/index.php/judiciary/directives/high-court-of-south-africa/western-cape-division-of-the-high-court), [Gauteng all pages](https://www.judiciary.org.za/index.php/judiciary/directives/high-court-of-south-africa/gauteng-division-of-the-high-court?showall=1), and [Judiciary directive index](https://www.judiciary.org.za/index.php/news-category/73-directives).
+
+## Rule 1B(3)(a)/(c) semantic separation — 19 December 2026
+
+A further source-level review of GN R.6975/2025, GG 53897, p. 25, identified that the model had conflated two distinct provisions: subrule (3)(a)'s matter-scoped agreement to receive documents from other registered users, and subrule (3)(c)'s separate authority for the registrar or court to send documents to a registered user through the system. The model now keeps the party/on-record condition on receipt from another registered user and does not incorrectly impose that same condition on the separate registrar-transmission predicate. The existing registered-user deemed-service predicate remains distinct.
+
+- Lean build and unfinished-proof guard passed after the code change: [#50467509225](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50467509225).
+- The first Pages provenance check after this change detected stale declaration line locations caused by the added theorem. The inventory and declaration-count guard have since been regenerated to 1,762 declarations; the line-number correction is committed in 699f5a3aaf26fbb16db3088b39c610613f4e6e5a.
+- A new Pages run on the corrected provenance state is required before this source/provenance refinement can be marked fully green.
