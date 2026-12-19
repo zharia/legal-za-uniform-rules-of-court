@@ -1,0 +1,83 @@
+# Current Rule source baseline and primary-Gazette overlay register
+
+**Research cut-off:** 19 December 2026  
+**Current-law effective cut-off established in this register:** 3 July 2026  
+**Scope:** Rules regulating proceedings of the Provincial and Local Divisions of the High Court of South Africa.
+
+## Source hierarchy
+
+1. The promulgated Government Gazette is the controlling primary source for the text of an amendment, its commencement clause and its replacement/insertion instructions.
+2. The 4 July 2025 supplied consolidation in `Uniform-Rules-of-Court.md` is a historical consolidated baseline, not the current law by itself.
+3. Every later Gazette amendment must be applied as a versioned overlay to the exact provision it changes. A later consolidation or commentary is useful as a cross-check, not a substitute for the amending instrument.
+4. A provision is not source-proved merely because its current text appears in a consolidation. The amendment instrument, commencement, superseded text, exact paragraph scope and any consequential Schedule changes must be recorded.
+
+## Primary-source overlay register: 2025–2026
+
+| Instrument | Gazette and date | Commencement | Affected provisions | Primary-source disposition |
+|---|---|---|---|---|
+| GN R.6230/2025 | GG 52750, 30 May 2025 | 4 July 2025 | Rules 41A, 68A and 70 | Primary Gazette source is recorded in `AMENDMENT_REGISTER.md`; source is part of the operative post-base layer. |
+| GN R.6504/2025 | GG 53149, 15 August 2025 | 19 September 2025 | Rule 1 class-action definition | Primary Gazette source is recorded; Rule 1 model is in `lean/RuleSpecificModels.lean`. |
+| GN R.6753/2025 | GG 53572, 24 October 2025 | 28 November 2025 | Rules 68 and 70 tariffs | Primary Gazette source is recorded; tariff changes must be read with the express blank/deleted positions, not reconstructed. |
+| GN R.6975/2025 | GG 53897, 24 December 2025 | 30 January 2026 | Rule 1 definitions; Rules 1A, 1B, 4A, 6, 37, 37A, 49, 49A, 50, 51, 52, 53 and 62 | Official English Gazette: https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf. Gazette states commencement at p. 41. The affected provisions must be treated as post-30 January 2026 text. |
+| GN R.7531/2026 | GG 54757, 29 May 2026 | 3 July 2026 | Complete substitution of Rule 54; insertion of First Schedule Form 16B | Official English Gazette PDF: https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf. High Court notice begins Gazette p. 236; Rule 54 replacement is pp. 238–241; Form 16B is pp. 242–246. |
+| GN R.7532/2026 | GG 54757, 29 May 2026 | 3 July 2026 | Rule 49(13)(a)–(b) | Same official Gazette bundle; High Court notice is at Gazette pp. 260–262. It replaces automatic appellant security with an application by a party desiring security, upon good cause, to the court granting leave or the court of appeal; if ordered, the registrar fixes the amount. |
+
+GN R.7530/2026 in GG 54757 is an amendment to the Magistrates' Courts Rules and is outside this repository's High Court Uniform Rules scope. It must not be conflated with High Court GN R.7531 or R.7532.
+
+## Rule 54 primary-source proof note — GN R.7531/2026
+
+The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
+
+- changes the initiating criminal-indictment writ issuer to the Director of Public Prosecutions, with a private-prosecution route through the prosecutor or legal representative;
+- updates the terminology and institutional references in the indictment and trial-notice provisions;
+- allocates criminal witness subpoena issue to the registrar's office, by the DPP or private party / legal representative;
+- requires the subpoena to correspond substantially with Form 16B;
+- specifies personal and qualified substitute-recipient service, and permits affixing to the outer/principal door where premises are kept closed to prevent service;
+- requires service as near as possible between 07:00 and 19:00;
+- prescribes return-of-service, docket/registrar filing, subpoena content and audiovisual-link requirements;
+- regulates unpaid contempt-fine warrants; and
+- permits an application on notice by or for the DPP or accused to change the trial venue, with an appropriate court order.
+
+The first implementation review found two fidelity issues and corrected them in the Lean model:
+
+1. **Qualified substitute-recipient service:** GN R.7531 Rule 54(6)(b) does not make prior inability to find the witness an express precondition. The model no longer imposes that extra condition. The recipient must appear at least 16 years old and apparently reside or work at the relevant premises.
+2. **Audiovisual testimony:** Rule 54(8)(d)(iv) requires the contact details of the person with whom the witness must arrange audiovisual testimony when the court has authorised it. The model now has a dedicated conditional contact-detail predicate in addition to link transmission and proof of the link/response.
+
+The remaining Rule 54 source-to-model audit must still check every proposition and exception against the complete Gazette pages and test all service-method branches. This note does not declare the entire Rule 54 model independently legally validated.
+
+## Rule 49(13) primary-source proof note — GN R.7532/2026
+
+From 3 July 2026:
+
+- automatic appellant security before lodging the appeal record is removed;
+- a party desiring security may apply upon good cause;
+- the application may be made to the court granting leave to appeal or the court of appeal;
+- the registrar fixes the amount only where the court orders security.
+
+The superseded automatic-security requirement must not remain as a current-law precondition. The model in `lean/TrialAndRemedialModels.lean` encodes the application, good-cause, forum, court-order and registrar-fixing sequence.
+
+## Rule-by-Rule proofing protocol
+
+The 91-identifier structural inventory in `RULE_SUBRULE_INVENTORY.md` is the denominator, not evidence of complete semantic formalisation. For every Rule identifier and every operative subrule, paragraph, proviso, exception, table, tariff item and Schedule cross-reference, the proofing record must contain:
+
+1. the exact current source version and primary Gazette locator;
+2. the text status: original, substituted, amended, inserted, repealed or unaffected;
+3. the responsible actor and legal capacity;
+4. triggering facts, preconditions and scope limitations;
+5. the normative modality (must, may, may not, court discretion);
+6. all alternative routes, provisos, exceptions and saving/transitional clauses;
+7. the time limit and the exact computation convention;
+8. the procedural consequence, cure, relief or discretion;
+9. any prescribed form and its exact current version;
+10. a Lean model or an explicit reason why executable modelling is unsuitable;
+11. positive and negative tests for each material condition; and
+12. an independent legal review status.
+
+A structural marker count, a theorem that merely repeats a field definition, a source annotation in a secondary consolidation, or a successful Lean build is not a substitute for this legal proofing record.
+
+## Known source-boundary limitations
+
+- The supplied 4 July 2025 text remains the baseline conversion and is not regenerated from all later Gazette scans.
+- The complete historical Gazette chain has not yet been collated as a page-image source set for all 123 instruments.
+- The Rule-by-Rule source proofing and semantic model remain incomplete. In particular, the 89 active Rule identifiers marked partial must not be represented as complete merely because declarations exist for them.
+- No independent practitioner review is represented by this register.
