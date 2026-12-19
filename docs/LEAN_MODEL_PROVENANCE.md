@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2589 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2824 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1502 |
-| lean/CivilActionSequenceModels.lean | 48 |
+| lean/RuleSpecificModels.lean | 1691 |
+| lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 278 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2589** |
+| **Total** | **2824** |
 
 ## Declaration-by-declaration inventory
 
@@ -1666,33 +1666,61 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def MaySeekNonLiquidatedDefaultJudgment (L294)
 - structure RescissionForGoodCause (L300)
 - def MayApplyForRule31Rescission (L306)
-- structure Rule31Confession (L331)
-- def ValidRule31Confession (L339)
-- theorem rule31_confession_requires_independent_witness_or_affidavit (L347)
-- structure Rule31HearingSetDown (L353)
-- def ValidRule31HearingSetDown (L362)
-- theorem rule31_nonliquidated_default_requires_evidence (L369)
-- inductive Rule31RegistrarDisposition (L373)
-- structure Rule31RegistrarApplication (L382)
-- def ValidRule31RegistrarApplication (L390)
-- def Rule31RegistrarMustReferToCourt (L395)
-- theorem rule31_residential_execution_must_be_referred (L398)
-- structure Rule31RegistrarReconsideration (L403)
-- def ValidRule31RegistrarReconsideration (L408)
-- structure Rule31ConsentRescission (L413)
-- def MaySeekRule31ConsentRescission (L418)
-- structure Rule31PaidRescission (L422)
-- def MaySeekRule31PaidRescission (L433)
-- theorem rule31_paid_rescission_requires_full_payment_and_proof (L441)
+- structure Rule31Confession (L483)
+- def ValidRule31Confession (L491)
+- theorem rule31_confession_requires_independent_witness_or_affidavit (L499)
+- structure Rule31HearingSetDown (L505)
+- def ValidRule31HearingSetDown (L514)
+- theorem rule31_nonliquidated_default_requires_evidence (L521)
+- inductive Rule31RegistrarDisposition (L525)
+- structure Rule31RegistrarApplication (L534)
+- def ValidRule31RegistrarApplication (L542)
+- def Rule31RegistrarMustReferToCourt (L547)
+- theorem rule31_residential_execution_must_be_referred (L550)
+- structure Rule31RegistrarReconsideration (L555)
+- def ValidRule31RegistrarReconsideration (L560)
+- structure Rule31ConsentRescission (L565)
+- def MaySeekRule31ConsentRescission (L570)
+- structure Rule31PaidRescission (L574)
+- def MaySeekRule31PaidRescission (L585)
+- theorem rule31_paid_rescission_requires_full_payment_and_proof (L593)
 
 ### lean/CivilActionSequenceModels.lean — Rule 32 — summary judgment
 
-**Declarations:** 3  
+**Declarations:** 31  
 **Rule/source references:** [Rule 32, source line 2252](../Uniform-Rules-of-Court.md#L2252)
 
 - inductive SummaryJudgmentClaim (L311)
 - structure SummaryJudgmentApplication (L318)
 - def MayApplyForSummaryJudgment (L324)
+- structure Rule32PlaintiffAffidavit (L327)
+- def ValidRule32PlaintiffAffidavit (L336)
+- theorem rule32_affidavit_must_verify_cause_and_amount (L341)
+- structure Rule32LiquidDocumentSetDown (L345)
+- def ValidRule32LiquidDocumentSetDown (L351)
+- theorem rule32_liquid_document_requires_copy_and_fifteen_days (L355)
+- structure Rule32DefendantSecurity (L362)
+- def ValidRule32Security (L366)
+- structure Rule32BonaFideDefenceEvidence (L369)
+- def ValidRule32DefenceAffidavit (L377)
+- theorem rule32_defence_affidavit_requires_five_days_and_full_disclosure (L382)
+- structure Rule32OralDefenceEvidence (L389)
+- def ValidRule32OralDefenceEvidence (L396)
+- def Rule32DefendantHasShownEntitlementToDefend (L401)
+- theorem rule32_valid_security_is_defence_route (L408)
+- structure Rule32EvidenceLimits (L414)
+- def ValidRule32EvidenceLimits (L419)
+- def Rule32CourtMayQuestionOralWitness (L422)
+- inductive Rule32Disposition (L425)
+- structure Rule32PartialClaimDisposition (L433)
+- def ValidRule32PartialClaimDisposition (L439)
+- structure Rule32LeaveTerms (L444)
+- def ValidRule32LeaveTerms (L451)
+- inductive Rule32CostOrder (L455)
+- structure Rule32Costs (L462)
+- def Rule32PlaintiffAbuseCostGround (L470)
+- def Rule32PlaintiffPostTrialCostGround (L473)
+- inductive Rule32Subrule8AStatus (L477)
 
 ### lean/TrialAndRemedialModels.lean — Rule 33 — special cases and separation of issues
 
