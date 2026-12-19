@@ -329,7 +329,7 @@ Specialist source registers now include `HIGH_COURT_SEAT_REGISTER.md`, `CIRCUIT_
 - [x] Reconciled the Division source register to nine Divisions.
 - [x] Corrected the GN R.2171 notice identity from Gazette 8405 and separated GN R.3553's notice/publication and commencement dates; five secondary-only tariff impact attributions remain open.
 - [x] Enumerated 9 main seats and 7 local seats from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
-- [ ] Enumerate every section 7 circuit district and its establishing/amending Gazette chain; use `docs/CIRCUIT_COURT_REGISTER.md`. Two case-corroborated leads are recorded (Eastern Cape Notice 48/1988; Western Cape Notice 11/2021 and Notice 561/2021), but original Gazette page proof and exhaustive current coverage remain open.
+- [ ] Enumerate every section 7 circuit district and its establishing/amending Gazette chain; use `docs/CIRCUIT_COURT_REGISTER.md`. Case-corroborated leads are recorded for Eastern Cape (Notice 48/1988) and Western Cape (Notice 11/2021 and Notice 561/2021); current Judiciary directory leads also identify East London and Polokwane Circuit Courts. Original Gazette page proof, complete district boundaries and exhaustive current coverage remain open.
 - [ ] Map each main/local seat and circuit district to its registry, directives, Court Online/Caselines status, sitting venues and calendars.
 - [ ] Reconcile every instrument's primary-source availability, publication/commencement, affected subrules/forms and transition/supersession evidence.
 - [ ] Reconcile every Rule and form row to clause-level source/model/test evidence, not just register presence.
