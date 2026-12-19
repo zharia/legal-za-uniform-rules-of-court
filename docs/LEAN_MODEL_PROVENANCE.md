@@ -3949,6 +3949,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule8IntegratedCase (L10215)
 - theorem rule8_integrated_case_preserves_all_component_obligations (L10229)
 - theorem rule8_integrated_case_uses_one_principal_case_gateway (L10245)
-- theorem rule8_integrated_case_aligns_finality_and_security_lapse (L10257)
+- theorem rule8_integrated_case_aligns_finality_and_security_lapse (L10263)
 
 **Proof boundary:** encloses the existing summons, issuance/documents, set-down, defendant response/defence, admission, signature/authority evidence, oral-evidence discretion, refusal, restitution security, principal-case gateway, pleading sequence and entry models. Coherence equations prevent the linked submodels from silently diverging on registrar issuance, incorporated Rule 17 requirements, founding-document service, set-down, affidavit/reply timing, oral-evidence issue/election, principal-case eligibility, payment/security alternative, notice, plea, finality and security lapse. This is a structural integration milestone, not exhaustive Rule 8 semantics; clause exceptions, remedies and adversarial boundary coverage remain open.
