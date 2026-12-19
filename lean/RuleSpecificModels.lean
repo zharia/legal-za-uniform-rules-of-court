@@ -11054,6 +11054,125 @@ example (e : Rule14ExecutionAfterEntityAssets)
     (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       e h hprivate).1
 
+
+/-! ## Rule 14 — integrated entity proceeding
+
+The integrated record connects the base entity-proceeding facts to the
+interpretation, particulars, Form 8, status, execution, reciprocal-route,
+association-particulars and continuation models.
+-/
+
+structure Rule14IntegratedProceeding where
+  core : Rule14EntityProceedingFacts
+  interpretation : Rule14Interpretation
+  partnerParticulars : Rule14PartnerParticularsTimingAndNotice
+  status : Rule14PartnerStatusAndEstoppel
+  execution : Rule14ExecutionAfterEntityAssets
+  reciprocal : Rule14ReciprocalApplications
+  associationParticulars : Rule14AssociationParticularsTiming
+  rule21 : Rule14Rule21CrossReference
+  associationContinuation : Rule14DissolutionContinuationFacts
+
+def Rule14IntegratedProceedingCoherent
+    (p : Rule14IntegratedProceeding) : Prop :=
+  p.core.partnershipOrFirm =
+    p.partnerParticulars.plaintiffSuesPartnershipOrFirm ∧
+  p.core.particularsRequested =
+    p.partnerParticulars.plaintiffDeliversParticularsNoticeToDefendant ∧
+  p.core.particularsDeliveredWithinTenDays =
+    p.partnerParticulars.defendantRespondsWithinTenDays ∧
+  p.core.proprietorOrEachPartnerFullNameAndResidentialAddressAtRelevantDate =
+    p.partnerParticulars.fullNameAndResidentialAddressAtRelevantDateDelivered ∧
+  p.core.Form8NoticeServedOnRelevantPersons =
+    p.partnerParticulars.Form8ServedConcurrentlyOnRelevantPersons ∧
+  p.core.affidavitProofOfServiceDelivered =
+    p.partnerParticulars.affidavitProofOfServiceDelivered ∧
+  p.core.personServedWithForm8 = p.status.personServedWithForm8 ∧
+  p.core.personDeemedPartyWithDefendantRights =
+    p.status.personDeemedPartyWithDefendantRights ∧
+  p.core.statusDisputed = p.status.statusDisputed ∧
+  p.core.courtDeterminesStatusInLimine =
+    p.status.courtDeterminesStatusInLimine ∧
+  p.core.judgmentAgainstPartnership = p.execution.judgmentAgainstPartnership ∧
+  p.core.executionFirstAgainstEntityAssets =
+    p.execution.executionFirstAgainstPartnershipAssets ∧
+  p.core.executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets =
+    p.execution.executionAgainstPrivateAssetsOfPerson ∧
+  p.core.associationConstitutionAndOfficeBearerListRequested =
+    p.associationParticulars.particularsNoticeDeliveredToDefendant ∧
+  p.core.associationCurrentConstitutionTrueCopyDelivered =
+    p.associationParticulars.currentConstitutionTrueCopyDelivered ∧
+  p.core.associationOfficeBearerNamesAddressesAndOfficesAtRelevantDateDelivered =
+    p.associationParticulars.officeBearerNamesAddressesAndOfficesAtRelevantDateDelivered ∧
+  p.core.constitutionAndOfficeBearerListDeliveredWithinTenDays =
+    p.associationParticulars.defendantCompliesWithinTenDays
+
+def ValidRule14IntegratedProceeding
+    (p : Rule14IntegratedProceeding) : Prop :=
+  Rule14EntityMaySueOrBeSued p.core ∧
+  Rule14PartnerParticularsCompliant p.core ∧
+  Rule14PartnerNamingCompliant p.core ∧
+  Rule14DeemedPartyCompliant p.core ∧
+  Rule14StatusDisputeRoute p.core ∧
+  Rule14AssociationParticularsCompliant p.core ∧
+  Rule14PartnerExecutionSequence p.core ∧
+  Rule14InterpretationValid p.interpretation ∧
+  Rule14PartnerParticularsTimingValid p.partnerParticulars ∧
+  Rule14PartnerStatusAndEstoppelValid p.status ∧
+  Rule14ExecutionAfterEntityAssetsValid p.execution ∧
+  Rule14ReciprocalApplicationsValid p.reciprocal ∧
+  Rule14AssociationParticularsTimingValid p.associationParticulars ∧
+  Rule14Rule21CrossReferenceValid p.rule21 ∧
+  Rule14DissolutionContinuationForAssociationMemberValid
+    p.associationContinuation ∧
+  Rule14IntegratedProceedingCoherent p
+
+theorem rule14_integrated_proceeding_preserves_component_obligations
+    (p : Rule14IntegratedProceeding)
+    (h : ValidRule14IntegratedProceeding p) :
+    Rule14EntityMaySueOrBeSued p.core ∧
+    Rule14PartnerParticularsCompliant p.core ∧
+    Rule14PartnerNamingCompliant p.core ∧
+    Rule14DeemedPartyCompliant p.core ∧
+    Rule14StatusDisputeRoute p.core ∧
+    Rule14AssociationParticularsCompliant p.core ∧
+    Rule14PartnerExecutionSequence p.core ∧
+    Rule14InterpretationValid p.interpretation ∧
+    Rule14PartnerParticularsTimingValid p.partnerParticulars ∧
+    Rule14PartnerStatusAndEstoppelValid p.status ∧
+    Rule14ExecutionAfterEntityAssetsValid p.execution ∧
+    Rule14ReciprocalApplicationsValid p.reciprocal ∧
+    Rule14AssociationParticularsTimingValid p.associationParticulars ∧
+    Rule14Rule21CrossReferenceValid p.rule21 ∧
+    Rule14DissolutionContinuationForAssociationMemberValid
+      p.associationContinuation ∧
+    Rule14IntegratedProceedingCoherent p := h
+
+theorem rule14_integrated_private_execution_requires_prior_entity_execution
+    (p : Rule14IntegratedProceeding)
+    (h : ValidRule14IntegratedProceeding p)
+    (hprivate : p.execution.executionAgainstPrivateAssetsOfPerson) :
+    p.execution.executionFirstAgainstPartnershipAssets ∧
+      p.execution.personHeldPartnerOrEstoppedFromDenyingStatus := by
+  rcases h with
+    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _⟩
+  exact
+    (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
+      p.execution hexecution hprivate).1
+
+example (p : Rule14IntegratedProceeding)
+    (h : ValidRule14IntegratedProceeding p)
+    (hprivate : p.execution.executionAgainstPrivateAssetsOfPerson)
+    (hnoEntityExecution : ¬ p.core.executionFirstAgainstEntityAssets) :
+    False := by
+  have hfirst :=
+    (rule14_integrated_private_execution_requires_prior_entity_execution
+      p h hprivate).1
+  have hsync := (rule14_integrated_proceeding_preserves_component_obligations
+    p h).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  exact hnoEntityExecution (hsync.2.2.2.2.2.2.2.2.2.2.2.2.2.1 ▸ hfirst)
+
+
 end SouthAfricanUniformRules
 
 
