@@ -398,3 +398,13 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Modelled the ten-day duty to notify the Registrar and all other parties of the former client's new address.
 - [x] Added negative boundary examples; global declaration inventory: 2717.
 - [ ] Validate the Rule 16 additions and complete Rule 40 interaction.
+
+
+### Rules 16–19 — 19 December 2026
+
+- [x] Rule 16 termination is linked to the Rule 40 gateway.
+- [x] Rule 17(4) party identity and representative-capacity particulars are modelled; court electronic-service consent is application-gated and discretionary.
+- [x] Rule 18 clause-specific pleading and damages particulars remain modelled with Rule30 irregular-step consequence.
+- [x] Rule 19 reciprocal electronic-service consent is application-gated and discretionary.
+- [x] Lean CI passed through [Rule17(4) additions #50508996830](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508996830) and [Rule19 consent integration #50508970974](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50508970974).
+- [ ] Validate refreshed provenance/site checks. Global declaration inventory: 2740.
