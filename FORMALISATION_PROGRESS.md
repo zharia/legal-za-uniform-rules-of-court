@@ -1650,3 +1650,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Kept settlement enforcement conditional on a written, signed and unperformed settlement and at least five days' notice to all interested parties.
 - [x] Added Rule 41 concepts and relationships to the canonical ontology; updated the Rule semantic register and completion matrix.
 - [ ] The precise court-order effect of costs consent, the interaction of settlement enforcement with prior withdrawal, and discontinuance/postponement edge cases still require additional predicates and tests. Rule 41 remains Partial.
+
+
+## Rule 41A — mediation suspension expiry correction — 19 December 2026
+
+- [x] Rechecked Rule 41A(7)(b) and (8)(a) against the 2025 current text (source lines 3787–3803).
+- [x] Corrected a semantic defect: early conclusion of mediation now requires completion notice to the registrar and all other parties and models suspension expiry at actual completion; the separate no-early-completion route models deemed completion and expiry at 30 days.
+- [x] Preserved the separate five-day notice requirement for a judicial extension and the joint completion-minute requirements.
+- [x] Updated the Lean model, ontology, Rule semantic register, completion matrix and outstanding boundary.
+- [ ] Rule 41A remains Partial pending mediator/party-role scope, full clause/source-image review, interaction with Rule 37A and adversarial deadline tests.
