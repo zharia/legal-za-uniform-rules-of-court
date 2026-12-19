@@ -755,3 +755,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Added a distinct optional application route for either party to seek an order confirming lapse where neither party applies for set-down.
 - [x] Added reinstatement of a lapsed appeal/cross-appeal only on application by the appellant or cross-appellant and upon good cause shown; the model does not treat reinstatement as automatic.
 - [x] Updated the Rule 49 source baseline and declaration provenance to 1,687 declarations.
+
+
+## Rule 49(2) primary Gazette proof completed — GN R.2642/1987
+
+- [x] Retrieved and compared the primary Gazette scan for GN R.2642/1987, GG 11045, 27 November 1987, p. 28. It substitutes the current 20-day notice-of-appeal rule with a good-cause extension and expressly repeals the relevant earlier R.2164/1987 amendments from 31 December 1987.
+- [x] Closed the previously open Rule 49(2) source gap. Rule 49(3)–(4) were already verified against GN R.472/2013, GG 36638, pp. 11–12.
+- [x] Updated the current Rule source baseline with both primary Gazette locators.
