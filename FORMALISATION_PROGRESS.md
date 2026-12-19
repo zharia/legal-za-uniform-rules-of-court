@@ -20,7 +20,7 @@
 - [x] Produced a declaration-to-clause crosswalk for all current and deleted Rule 49 provisions, identifying the existing dual-version declarations and historical-only paths. Remaining stale-predicate/version validation and adversarial testing stay open.
 - [ ] Add missing current-clause predicates and adversarial positive/negative/boundary tests, including the 49(1)(c) reasons-request route, 49(4) notice content, 49(7) e-Justice copy branch and 49(15) conditional copies.
 - [x] Kept the exact provenance inventory at 3,017 (no new declarations); updated the Rule 49 reconciliation crosswalk, completion matrix, README, website guidance and progress ledger. Pages checks and deployed Chromium verification passed in #1038/#1039 and deployment #35 attempt 2.
-- [ ] Complete the missing positive/negative/boundary witnesses, reconcile parallel Rule 49(13) security models, inspect GN R.2642/1987 primary pages, and complete independent practitioner review.
+- [ ] Extend positive/negative/boundary witnesses for omitted-record limits, special-case court override and remaining discretionary powers; visually inspect the relevant GN R.2642/1987 Gazette pages; complete practitioner-oriented case-law review and independent external practitioner review.
 - **Status remains Partial.** Opening the milestone and recording existing declarations does not establish legal completeness.
 
 ## Repository SOP and milestone tracking — 19 December 2026
