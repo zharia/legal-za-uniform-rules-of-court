@@ -1191,3 +1191,9 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added State-service statutory routing, Rule 4(6A) proof filing triggers and cross-jurisdiction sheriff return treatment.
 - [x] Added 17 declarations; total Lean inventory now 2,537.
 - [ ] Remaining: foreign-law detail for each country, full State-service statutes, exhaustive amendment chain and independent legal review.
+
+
+### Rule 4 — detailed domestic service returns — 19 December 2026
+
+- [x] Added the Rule 4(1) proviso for detailed sheriff returns on residence/business, employment, domicilium, company and partnership service routes.
+- [x] Added 3 declarations; total Lean inventory now 2,540.
