@@ -278,7 +278,7 @@ theorem eastern_cape_phase_two_new_cases_require_court_online
     (phaseTwo : m.phase = .phaseTwo)
     (newCase : m.newCase) :
     m.uploadedToCourtOnline :=
-  (h.2.1 phaseTwo) newCase
+  h.2 phaseTwo newCase
 
 structure EasternCapeRollRemoval where
   courtOnlineMatter : Prop
