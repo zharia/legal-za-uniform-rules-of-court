@@ -1197,3 +1197,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 - [x] Added the Rule 4(1) proviso for detailed sheriff returns on residence/business, employment, domicilium, company and partnership service routes.
 - [x] Added 3 declarations; total Lean inventory now 2,540.
+
+
+### Rules 2 and 3 — court terms, recess and registrar office hours — 19 December 2026
+
+- [x] Rule 2: Gazette and public-board notice, court-day term boundary adjustments, recess business suspension/judge availability and Judge President special-time/place powers.
+- [x] Rule 3: ordinary office hours, shorter process/document filing window, notice-of-intention-to-defend exception, exceptional-hours acceptance and mandatory judicial direction.
+- [x] Added 16 declarations; total Lean inventory now 2,556.
+- [ ] Remaining: reconcile historical term Gazette schedules and division-specific practice notices; verify exceptional registrar-hour practice.
