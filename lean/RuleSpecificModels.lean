@@ -10885,4 +10885,55 @@ theorem rule39_trial_record_includes_evidence_and_objections
     t.recordIncludesJudgmentsEvidenceObjectionsAndProceedings := h.1
 
 
+
+/-! ## Rule 40 — opponent review, court orders and costs distribution -/
+
+structure Rule40OpponentRemedyAndCosts where
+  personProceedingAsIndigent : Prop
+  opponentAppliesOnNotice : Prop
+  applicationSeeksDismissalOrDebarment : Prop
+  courtConsidersApplication : Prop
+  courtDismissesClaimOrDefence : Prop
+  courtDebarsFurtherIndigentStatus : Prop
+  courtMakesOtherJustOrder : Prop
+  courtMakesCostsOrder : Prop
+  indigentLitigantAwardedCosts : Prop
+  attorneyIncludesOrdinaryFeesAndDisbursementsInBill : Prop
+  sheriffServiceAndExecutionChargesPaidFirst : Prop
+  attorneyFeesAllowedOnTaxationPaid : Prop
+  advocateFeesAllowedOnTaxationPaid : Prop
+  practitionerFeesPaidProRataIfInsufficient : Prop
+
+def Rule40OpponentApplicationCompliant (r : Rule40OpponentRemedyAndCosts) : Prop :=
+  r.personProceedingAsIndigent →
+    (r.opponentAppliesOnNotice →
+      (r.applicationSeeksDismissalOrDebarment ∧ r.courtConsidersApplication ∧
+        (r.courtDismissesClaimOrDefence ∨ r.courtDebarsFurtherIndigentStatus ∨
+          r.courtMakesOtherJustOrder ∨ r.courtMakesCostsOrder)))
+
+def Rule40IndigentCostsDistributionCompliant
+    (r : Rule40OpponentRemedyAndCosts) : Prop :=
+  r.indigentLitigantAwardedCosts →
+    (r.attorneyIncludesOrdinaryFeesAndDisbursementsInBill ∧
+      r.sheriffServiceAndExecutionChargesPaidFirst ∧
+      r.attorneyFeesAllowedOnTaxationPaid ∧
+      r.advocateFeesAllowedOnTaxationPaid ∧
+      r.practitionerFeesPaidProRataIfInsufficient)
+
+theorem rule40_opponent_may_seek_dismissal_or_debarment_on_notice
+    (r : Rule40OpponentRemedyAndCosts)
+    (h : Rule40OpponentApplicationCompliant r)
+    (hindigent : r.personProceedingAsIndigent)
+    (happlication : r.opponentAppliesOnNotice) :
+    r.applicationSeeksDismissalOrDebarment :=
+  (h hindigent happlication).1
+
+theorem rule40_sheriff_charges_have_first_priority_in_indigent_costs
+    (r : Rule40OpponentRemedyAndCosts)
+    (h : Rule40IndigentCostsDistributionCompliant r)
+    (hawarded : r.indigentLitigantAwardedCosts) :
+    r.sheriffServiceAndExecutionChargesPaidFirst :=
+  (h hawarded).2.1
+
+
 end SouthAfricanUniformRules
