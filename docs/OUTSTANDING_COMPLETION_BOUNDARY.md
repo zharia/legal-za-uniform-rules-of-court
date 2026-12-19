@@ -531,3 +531,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Corrected a semantic/provenance grouping issue: 14 thing-production and commission-evidence declarations previously listed under Rule 38A are Rule 38 material. Rule 38 now has 42 declarations in the TrialAndRemedial provenance group; Rule 38A has five referee-specific declarations.
 - [x] Added the Rule 38A ontology entry. Declaration inventory unchanged at 2,948.
 - [ ] Re-run Pages/provenance/browser validation after the grouping correction.
+
+
+### Rule 39 formalisation extension — 19 December 2026
+
+- [x] Added six declarations for closing-reply advocate limits, third-party/counterclaim evidence order, and record/transcript certification and deemed-correctness safeguards.
+- [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,954 declarations.
+- [ ] Rule 39 Lean and Pages/browser validation are pending.
+- [ ] Rule 39 remains Partial pending full third-party order, transcript remedies, transfer conditions and adversarial tests.
