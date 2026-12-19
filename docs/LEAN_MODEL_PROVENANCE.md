@@ -3937,3 +3937,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule9_is_not_modelled_as_current_operative_text (L11772)
 
 **Proof boundary:** Rule 9 is not treated as current operative procedure. The model records the current consolidation's repeal annotation and the identified final repeal instrument. The original Gazette notice image has not yet been independently verified; the Rule9PrimaryRepealSourceVerified predicate is a proof obligation, not a claim that the proof has been supplied. Earlier historical amendment/repeal notices are not reconstructed here.
+
+
+### lean/RuleSpecificModels.lean — Rule 8 — integrated provisional-sentence case
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 8, source transcription lines 1061–1127](../Uniform-Rules-of-Court.md#L1061-L1127); clause-level source and version qualifications remain in the Rule semantic register.
+
+- structure Rule8IntegratedCase (L10156)
+- def Rule8IntegratedCaseCoherent (L10171)
+- def ValidRule8IntegratedCase (L10215)
+- theorem rule8_integrated_case_preserves_all_component_obligations (L10229)
+- theorem rule8_integrated_case_uses_one_principal_case_gateway (L10245)
+- theorem rule8_integrated_case_aligns_finality_and_security_lapse (L10257)
+
+**Proof boundary:** encloses the existing summons, issuance/documents, set-down, defendant response/defence, admission, signature/authority evidence, oral-evidence discretion, refusal, restitution security, principal-case gateway, pleading sequence and entry models. Coherence equations prevent the linked submodels from silently diverging on registrar issuance, incorporated Rule 17 requirements, founding-document service, set-down, affidavit/reply timing, oral-evidence issue/election, principal-case eligibility, payment/security alternative, notice, plea, finality and security lapse. This is a structural integration milestone, not exhaustive Rule 8 semantics; clause exceptions, remedies and adversarial boundary coverage remain open.
