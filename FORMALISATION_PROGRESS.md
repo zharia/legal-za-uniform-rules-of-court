@@ -1531,5 +1531,6 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Preserved discretionary language for protected-party proof, document inferences, stays and post-decision powers; the model does not turn every "may" into a duty.
 - [x] Added an executable negative-boundary theorem proving that convenience alone does not compel the court to order separate determination.
 - [x] Updated the canonical ontology, Rule 33 semantic register, M0 matrix and declaration-level provenance. The exact inventory is now 2,843 declarations across seven modules.
-- [ ] Lean compilation and Pages/provenance/browser validation for Rule 33 are pending.
+- [x] Lean compilation and unfinished-proof checks passed in [run #50511038256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511038256).
+- [ ] Pages/provenance/browser validation for Rule 33 remains pending.
 - [ ] Rule 33 remains Partial: complete discretion/cost coverage, source/version reconstruction, cross-rule interactions and adversarial negative/boundary tests remain open.
