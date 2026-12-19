@@ -1421,3 +1421,14 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added projection theorems for component obligations, the Rule 24 reconvention condition and the joined-party separation gateway, plus cross-component negative examples.
 - [ ] Validate integrated Rule 13 Lean build and refreshed provenance/site checks. Declaration inventory: 2660.
 - [ ] Rule 13 remains partial pending complete clause-level exception/remedy coverage and further adversarial timing tests.
+
+
+## Rule 14 interpretation, execution and reciprocal routes — 19 December 2026
+
+- [x] Added the defined-term and relevant-date model.
+- [x] Added particulars notices before or after judgment, ten-day response, concurrent Form 8 service, affidavit proof and notice to an alleged proprietor/partner.
+- [x] Added deemed-party status, discretionary in-limine status determination, and the private-execution gateway after execution against partnership assets and proof of partner/estoppel status.
+- [x] Added reciprocal firm/partnership and association routes, association particulars timing, Rule 21(4) cross-reference and continuation against association members/servants/agents after dissolution/discontinuance.
+- [x] Added a negative execution-order boundary example.
+- [ ] Validate Rule 14 Lean build and provenance/site checks. The 27 new declarations bring the global inventory to 2687.
+- [ ] Rule 14 remains partial pending integrated case state, explicit status/estoppel proof linkage and adversarial timing/execution/reciprocity tests.
