@@ -8163,7 +8163,7 @@ theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
     e.sheriffReportsToCourtWithinFiveDaysOfAuction ∧
       e.reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid ∧
       e.courtReconsidersHowExecutionProceeds :=
-  (h.2 hnotachieved)
+  (h.2.2 hnotachieved)
 
 
 end SouthAfricanUniformRules
