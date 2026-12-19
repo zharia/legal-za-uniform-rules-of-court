@@ -1184,33 +1184,33 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - inductive Rule54SubpoenaIssuer2026 (L4200)
 - inductive Rule54SubpoenaServiceMethod2026 (L4206)
 - inductive Rule54AgreedCopyTransmission2026 (L4214)
-- structure Rule54CriminalSubpoena2026 (L4219)
-- def Rule54ServiceMethodConditions2026 (L4250)
-- def ValidRule54CriminalSubpoena2026 (L4262)
-- theorem rule54_substituted_service_requires_qualified_recipient (L4290)
-- theorem rule54_affixing_requires_closed_premises (L4301)
-- structure Rule54ChangeOfTrialPlace2026 (L4311)
-- def ValidRule54ChangeOfTrialPlace2026 (L4317)
-- structure Rule54CommittedForSentence2026 (L4325)
-- def ValidRule54CommittedForSentence2026 (L4330)
-- structure Rule54UnpaidContemptFineWarrant2026 (L4335)
-- def ValidRule54UnpaidContemptFineWarrant2026 (L4342)
+- structure Rule54CriminalSubpoena2026 (L4223)
+- def Rule54ServiceMethodConditions2026 (L4254)
+- def ValidRule54CriminalSubpoena2026 (L4266)
+- theorem rule54_substituted_service_requires_qualified_recipient (L4294)
+- theorem rule54_affixing_requires_closed_premises (L4305)
+- structure Rule54ChangeOfTrialPlace2026 (L4315)
+- def ValidRule54ChangeOfTrialPlace2026 (L4321)
+- structure Rule54CommittedForSentence2026 (L4329)
+- def ValidRule54CommittedForSentence2026 (L4334)
+- structure Rule54UnpaidContemptFineWarrant2026 (L4339)
+- def ValidRule54UnpaidContemptFineWarrant2026 (L4346)
 
 ### lean/RuleSpecificModels.lean — Rule 1 — class action definition inserted by GN R.6504
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
-- structure ClassActionDefinition2025 (L4355)
-- def ValidClassActionDefinition2025 (L4362)
+- structure ClassActionDefinition2025 (L4359)
+- def ValidClassActionDefinition2025 (L4366)
 
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation election notices
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 
-- structure Rule41AMediationElectionNotice2025 (L4375)
-- def ValidRule41AMediationElectionNotice2025 (L4386)
+- structure Rule41AMediationElectionNotice2025 (L4379)
+- def ValidRule41AMediationElectionNotice2025 (L4390)
 
 ### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
 
