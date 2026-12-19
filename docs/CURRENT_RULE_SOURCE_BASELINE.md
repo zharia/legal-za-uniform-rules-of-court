@@ -99,6 +99,20 @@ The Rule 49 implementation now has typed predicates for all currently operative 
 
 This closes the Rule 49 implementation/source-overlay workstream at the current-rule level, subject to two limitations: (1) the original 1965 Rule 49 text has not been independently page-image proofed paragraph by paragraph; and (2) the implementation has not yet undergone independent practitioner validation. Those limitations are not hidden by the model-coverage claim.
 
+## Rule 53 current-law overlay — GN R.6975/2025
+
+GN R.6975/2025, GG 53897, 24 December 2025, effective 30 January 2026, amends Rule 53 at Gazette pp. 38–39:
+
+- **Rule 53(1), opening words:** “inferior court” becomes “lower court”; the notice is directed and **served** on the magistrate, presiding officer, chairperson or officer, and **on all other parties affected**. The amendment therefore requires the model to preserve both recipient classes and the service modality.
+- **Rule 53(1)(b):** “despatch” is replaced by “send”; the decision-maker must send the record and reasons to the registrar within 15 days after receipt of the notice and notify the applicant that this has been done.
+- **Rule 53(3):** the former registrar-safety / applicant-certified multi-copy process is deleted and replaced. Under paragraph (a), the registrar makes a copy of the record available through e-Justice where operational and the applicant or legal representative has access; by email where there is no e-Justice access but an email address has been chosen for service; or as a hard copy upon payment of the prescribed copy charge. Under paragraph (b), the applicant furnishes the registrar a copy of necessary portions through e-Justice where operational, by email, or by lodging a hard copy. Paragraph (c) retains applicant-borne transcription costs as costs in the cause.
+
+The Lean model now represents the 2026 decision-maker categories, the two service-recipient classes, the 15-day dispatch and notice, the three registrar-to-applicant access channels, and the applicant-to-registrar return channels. It deliberately does not carry forward the superseded two-registrar-copy / one-copy-per-party requirement from the former Rule 53(3). The return-channel model conditions e-Justice use on operational availability but does not import paragraph (3)(a)'s no-access/email condition into paragraph (3)(b).
+
+**Scope limitation:** only the specified parts of Rule 53(1) and (3) have been updated here. Rule 53(1)(a), subrule (2), the 10-day amendment right in subrule (4), opposition notice/address and affidavit periods in subrule (5), and subrules (6)–(7) still require paragraph-level source proofing and semantic/negative tests. Earlier amendment instruments and commencement/supersession must also be fully reconciled.
+
+Primary source: [GN R.6975/2025, official English Gazette](https://www.ocj.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf), Rule 53 amendment, Gazette pp. 38–39.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
