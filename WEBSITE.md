@@ -85,3 +85,8 @@ These are navigation and source-index improvements; they do not expand the scope
 - The text expressly distinguishes appeals from rescission/review and warns that the stated Rule 49 day periods are not to be treated as universally expressed in court days. It directs users to check the governing version and counting rules.
 - Rule links and amendment-source links remain the navigation route to the actual provisions; this summary is orientation, not an exhaustive procedural guide or a deadline calculator.
 - Pending: Pages source/provenance checks, Chromium desktop/mobile smoke tests and deployed-site verification.
+
+
+## Rule 49 deadline guidance source note
+
+The appeal situation-finder now treats Rule 49 periods expressed in days as court days under the definition in Rule 1, unless context indicates otherwise. This is grounded in GN R.1343/2019, GG 42773, p. 31 (effective 22 November 2019). Rule 27's general extension, abridgment and condonation provisions remain distinct from Rule 49's specific routes. The guidance is orientation, not a deadline calculator.
