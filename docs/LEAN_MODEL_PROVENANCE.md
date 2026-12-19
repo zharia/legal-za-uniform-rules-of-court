@@ -3343,7 +3343,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 25  
 **Rule/source references:** [Rules 49–52, Uniform Rules of Court, source transcription lines 4796–5254](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4796-L5254).
 
-- structure Rule49CivilAppealLifecyclePre2026Pre2026 (L8590)
+- structure Rule49CivilAppealLifecyclePre2026 (L8590)
 - def Rule49Pre2026LeaveApplicationCompliant (L8618)
 - def Rule49Pre2026AppealNoticeCompliant (L8624)
 - def Rule49Pre2026CrossAppealCompliant (L8628)
@@ -3352,20 +3352,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule49Pre2026RecordAndHearingCompliant (L8639)
 - theorem rule49_pre2026_cross_appeal_has_ten_day_default_window (L8648)
 - theorem rule49_pre2026_record_deadline_requires_late_record_safeguard_or_timely_filing (L8657)
-- structure Rule49ACriminalFullCourtAppealPre2026Pre2026 (L8664)
+- structure Rule49ACriminalFullCourtAppealPre2026 (L8664)
 - def Rule49APre2026CriminalAppealCompliant (L8679)
 - theorem rule49a_pre2026_criminal_appeal_requires_dpp_and_registrar_address_notice (L8690)
-- structure Rule50MagistratesCivilAppealPre2026Pre2026 (L8697)
+- structure Rule50MagistratesCivilAppealPre2026 (L8697)
 - def Rule50Pre2026AppealProsecutionCompliant (L8716)
 - def Rule50Pre2026SetDownCompliant (L8723)
 - def Rule50Pre2026RecordCompliant (L8730)
 - theorem rule50_pre2026_appeal_lapses_if_not_prosecuted_within_sixty_days (L8734)
-- structure Rule51MagistratesCriminalAppealPre2026Pre2026 (L8744)
+- structure Rule51MagistratesCriminalAppealPre2026 (L8744)
 - def Rule51Pre2026CriminalAppealSetDownCompliant (L8760)
 - def Rule51Pre2026RecordResponsibilityCompliant (L8765)
 - def Rule51Pre2026Section309CNoticeCompliant (L8769)
 - theorem rule51_pre2026_section309c_notice_requires_ten_days_or_agreement (L8774)
-- structure Rule52SupremeCourtAppealRecordPre2026Pre2026 (L8783)
+- structure Rule52SupremeCourtAppealRecordPre2026 (L8783)
 - def Rule52Pre2026RecordTransmissionCompliant (L8795)
 - theorem rule52_pre2026_abbreviated_record_requires_appellant_and_state_agreement (L8805)
 
