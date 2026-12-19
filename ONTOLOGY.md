@@ -501,6 +501,24 @@ The repository's [Form 16B working transcription](forms/FORM_16B_CRIMINAL_SUBPOE
 
 GN R.7532 replaces the automatic Rule 49(13) appellant-security requirement with an application by a party desiring security, on good cause, to the court granting leave or the appeal court. If security is ordered, the registrar fixes its amount. The ontology must not encode security as an automatic condition precedent to every appeal.
 
+### Summary-judgment concepts — Rule 32
+
+Rule 32 creates a post-plea, claim-specific summary-judgment procedure. Its ontology must preserve the distinct application, evidentiary and disposition stages:
+
+- **Eligible claim:** a claim founded on a liquid document, for a liquidated monetary amount, delivery of specified movable property, or ejectment. Interest and costs may accompany the eligible claim; they are not independent eligibility classes.
+- **Summary-judgment application:** plaintiff's application delivered within 15 days after delivery of the plea.
+- **Plaintiff's supporting affidavit:** made by the plaintiff or another deponent able to swear positively; verifies the cause of action and amount, identifies relied-on points of law and material facts, and explains why the pleaded defence raises no issue for trial.
+- **Liquid-document annexure and hearing notice:** where the claim is founded on a liquid document, a copy is annexed and the notice specifies a hearing date at least 15 days after delivery of the notice.
+- **Defendant's answer:** either security satisfactory to the court, or evidence of a bona fide defence. The affidavit route requires delivery five days before hearing and full disclosure of the nature and grounds of defence and material facts. Oral evidence requires leave of court and a competent deponent.
+- **Evidence constraints:** plaintiff evidence is confined to the Rule 32(2) affidavit; cross-examination is prohibited, subject to the court's power to put elucidating questions to a person giving oral evidence.
+- **Disposition:** the court may enter summary judgment where the defendant establishes neither security nor a qualifying defence; it must grant leave where the defendant satisfies Rule 32(3). Where entitlement differs between defendants or only part of a claim is defensible, the court makes the corresponding separate or partial orders. Leave may be unconditional or subject to terms.
+- **Costs:** ordinary costs remain discretionary. Rule 32(9) provides distinct potential adverse costs consequences for an ineligible/abusive application or for an unreasonable defence after the plaintiff substantially succeeds at trial.
+- **Historical provision:** Rule 32(8A) is repealed with effect from 1 July 2019 and must not be treated as operative text.
+
+**Canonical relationships:** `followsPlea`, `seeksSummaryJudgmentOn`, `supportedByPlaintiffAffidavit`, `annexesLiquidDocument`, `setDownAfterNoticePeriod`, `opposesBySecurity`, `opposesByBonaFideDefence`, `grantsLeaveToDefend`, `entersJudgmentOnUndefendedBalance`, and `allocatesRule32Costs`.
+
+The Lean model distinguishes these routes, but remains partial. In particular, every exception, discretionary factor, cross-rule interaction, and amendment-source detail has not yet been exhaustively formalised or independently verified.
+
 ### Version and legal-effect invariant
 
 A current-law query must select the base text plus all overlays effective on the relevant date and jurisdiction. Historical rules, repeals, replacement tariffs and operational e-Justice status must remain separately addressable. The amendment register is a research index, not a substitute for a consolidated official rule text or independent legal review.
