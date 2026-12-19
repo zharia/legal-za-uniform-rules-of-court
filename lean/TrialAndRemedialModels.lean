@@ -2725,4 +2725,69 @@ def ValidRule38AudiovisualLinkDefinition
   v.audioCommunicationAvailable ∧ v.visualCommunicationAvailable ∧
   v.communicationBetweenWitnessAndCourtroom ∧ v.communicationTransmittedInRealTime
 
+
+/-! ## Rule 39 — supplementary closing, third-party order and transcript safeguards -/
+
+structure Rule39ClosingReplyLimit where
+  bothCasesClosed : Prop
+  plaintiffRepliesOnMatterArisingFromDefendantAddress : Prop
+  numberOfPlaintiffReplyAdvocates : Nat
+
+def ValidRule39ClosingReplyLimit (r : Rule39ClosingReplyLimit) : Prop :=
+  r.plaintiffRepliesOnMatterArisingFromDefendantAddress →
+    (r.bothCasesClosed ∧ r.numberOfPlaintiffReplyAdvocates ≤ 1)
+
+structure Rule39ThirdPartyEvidenceOrder where
+  nonPlaintiffCounterclaimDefendantsPresent : Prop
+  thirdPartiesPresent : Prop
+  mayAddressBeforeOwnEvidence : Prop
+  plaintiffAndDefendantEvidenceConcluded : Prop
+  counterclaimDefendantsLeadBeforeThirdParties : Prop
+  thirdPartiesLeadInOrderJoined : Prop
+  evidenceConcludedBeforeClosingAddresses : Prop
+  courtDirectsDifferentOrder : Prop
+  onusOnClaimantAgainstThirdPartyOrCounterclaimDefendant : Prop
+  courtDeterminesConvenientOrderAndReplyRights : Prop
+  onusRulingAppliesMutatisMutandis : Prop
+
+def ValidRule39ThirdPartyEvidenceOrder
+    (o : Rule39ThirdPartyEvidenceOrder) : Prop :=
+  (o.nonPlaintiffCounterclaimDefendantsPresent ∨ o.thirdPartiesPresent →
+    (o.mayAddressBeforeOwnEvidence ∧
+      (o.courtDirectsDifferentOrder ∨
+        (o.plaintiffAndDefendantEvidenceConcluded ∧
+          o.counterclaimDefendantsLeadBeforeThirdParties ∧
+          o.thirdPartiesLeadInOrderJoined ∧
+          o.evidenceConcludedBeforeClosingAddresses)))) ∧
+  (o.onusOnClaimantAgainstThirdPartyOrCounterclaimDefendant →
+    (o.courtDeterminesConvenientOrderAndReplyRights ∧
+      o.onusRulingAppliesMutatisMutandis))
+
+structure Rule39RecordCertificationAndTranscript where
+  shorthandOrMechanicalRecordMade : Prop
+  personTakingRecordCertifiesCorrectness : Prop
+  recordFiledWithRegistrar : Prop
+  transcriptionRequiredByCourtJudgeOrAppealingParty : Prop
+  transcriptPrepared : Prop
+  transcriberCertifiesTranscript : Prop
+  transcriptFiledWithRegistrar : Prop
+  shorthandOrMechanicalRecordAlsoFiled : Prop
+  transcriptDeemedCorrect : Prop
+  courtOrdersTranscriptIncorrectOrOtherwise : Prop
+  partyAppliesInWritingThroughRegistrarToJudge : Prop
+  transcriptCopySuppliedOnPaymentOfPrescribedFees : Prop
+
+def ValidRule39RecordCertificationAndTranscript
+    (r : Rule39RecordCertificationAndTranscript) : Prop :=
+  (r.shorthandOrMechanicalRecordMade →
+    (r.personTakingRecordCertifiesCorrectness ∧ r.recordFiledWithRegistrar)) ∧
+  (r.transcriptionRequiredByCourtJudgeOrAppealingParty →
+    (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
+      r.transcriptFiledWithRegistrar ∧ r.shorthandOrMechanicalRecordAlsoFiled)) ∧
+  (r.transcriptDeemedCorrect →
+    (r.transcriptPrepared ∧ ¬ r.courtOrdersTranscriptIncorrectOrOtherwise)) ∧
+  (r.partyAppliesInWritingThroughRegistrarToJudge →
+    (r.transcriptionRequiredByCourtJudgeOrAppealingParty ∧
+      r.transcriptCopySuppliedOnPaymentOfPrescribedFees))
+
 end SouthAfricanUniformRules
