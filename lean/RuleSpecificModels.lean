@@ -9290,15 +9290,22 @@ structure Rule45ExecutionWrit where
   judgmentExists : Prop
   judgmentCreditorIssuesWritAtOwnRisk : Prop
   writSubstantiallyForm18 : Prop
+  costsIncludedInWrit : Prop
   costsTaxedOrFixedInWriting : Prop
   specifiedUntaxedCostsIncludedConditionally : Prop
   originalAllocatedBillLodgedWithSheriffBeforeSale : Prop
   sheriffDemandsSatisfaction : Prop
+  sheriffDemandsMovablePropertyBePointedOut : Prop
   debtorPointsOutSufficientMovables : Prop
   sheriffSearchesIfNoPropertyPointedOut : Prop
   propertyInventoried : Prop
-  thirdPartyClaimIndemnityAccepted : Prop
-  debtorPersonallyServed : Prop
+  creditorGivesDifferentAssetLocationInstructions : Prop
+  sheriffProceedsToCreditorDirectedAssetLocation : Prop
+  thirdPartyClaimMade : Prop
+  plaintiffGivesIndemnity : Prop
+  sheriffSatisfiedWithIndemnity : Prop
+  sheriffRetainsOrSeizesAndKeepsClaimedProperty : Prop
+  satisfactionDemandedFromDebtorPersonally : Prop
   debtorWhereaboutsUnknown : Prop
   writtenAttachmentNoticeAndInventoryDelivered : Prop
   returnFiledWithRegistrar : Prop
@@ -9306,15 +9313,36 @@ structure Rule45ExecutionWrit where
 
 def Rule45WritIssueCompliant (w : Rule45ExecutionWrit) : Prop :=
   w.judgmentExists ∧ w.judgmentCreditorIssuesWritAtOwnRisk ∧
-    w.writSubstantiallyForm18 ∧ w.costsTaxedOrFixedInWriting
+    w.writSubstantiallyForm18 ∧
+    (¬ w.costsIncludedInWrit ∨ w.costsTaxedOrFixedInWriting ∨
+      w.specifiedUntaxedCostsIncludedConditionally)
+
+def Rule45CostsDistributionCompliant (w : Rule45ExecutionWrit) : Prop :=
+  w.specifiedUntaxedCostsIncludedConditionally →
+    (w.costsTaxedOrFixedInWriting ∨ w.originalAllocatedBillLodgedWithSheriffBeforeSale)
 
 def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
   w.sheriffDemandsSatisfaction ∧
+    w.sheriffDemandsMovablePropertyBePointedOut ∧
     (w.debtorPointsOutSufficientMovables ∨ w.sheriffSearchesIfNoPropertyPointedOut) ∧
     w.propertyInventoried ∧
-    (w.thirdPartyClaimIndemnityAccepted → w.propertyInventoried) ∧
-    (¬ w.debtorPersonallyServed →
+    (w.creditorGivesDifferentAssetLocationInstructions →
+      w.sheriffProceedsToCreditorDirectedAssetLocation) ∧
+    (¬ w.satisfactionDemandedFromDebtorPersonally →
       (w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered))
+
+/-- The Rule 45(3)(ii) trigger is whether satisfaction was demanded from the
+    debtor personally, not whether the debtor was personally served. -/
+theorem rule45_nonpersonal_satisfaction_demand_requires_notice_or_unknown_whereabouts
+    (w : Rule45ExecutionWrit)
+    (h : Rule45MovableAttachmentCompliant w)
+    (hnotPersonal : ¬ w.satisfactionDemandedFromDebtorPersonally) :
+    w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered :=
+  h.2.2.2.2.2 hnotPersonal
+
+def Rule45ThirdPartyClaimRetentionRequired (w : Rule45ExecutionWrit) : Prop :=
+  (w.thirdPartyClaimMade ∧ w.plaintiffGivesIndemnity ∧ w.sheriffSatisfiedWithIndemnity) →
+    w.sheriffRetainsOrSeizesAndKeepsClaimedProperty
 
 def Rule45SheriffReturnCompliant (w : Rule45ExecutionWrit) : Prop :=
   w.returnFiledWithRegistrar ∧ w.returnAndInventoryCopiedToIssuingParty
@@ -9328,21 +9356,24 @@ structure Rule45MovableSale where
   perishables : Prop
   debtorConsentsToImmediateSale : Prop
   creditorIndemnifiesSheriff : Prop
+  perishableSaleConductedInExpedientManner : Prop
   sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale : Prop
-  electronicAndPhysicalAuctionCompliantWithConsumerProtectionAct : Prop
+  auctionCompliesWithConsumerProtectionAct : Prop
+  electronicPlatformUsedSimultaneouslyWithPhysicalAuction : Prop
 
 def Rule45MovableSaleCompliant (s : Rule45MovableSale) : Prop :=
   s.propertyAttached ∧
     (s.perishables →
-      (s.debtorConsentsToImmediateSale ∨ s.creditorIndemnifiesSheriff)) ∧
+      ((s.debtorConsentsToImmediateSale ∨ s.creditorIndemnifiesSheriff) ∧
+        s.perishableSaleConductedInExpedientManner)) ∧
     (¬ s.perishables →
       (s.saleByPublicAuctionWherePracticable ∧ s.highestBidder ∧
-        s.dueAdvertisementByExecutionCreditor ∧ s.atLeastFifteenDaysFromSeizure)) ∧
-    s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale ∧
-    s.electronicAndPhysicalAuctionCompliantWithConsumerProtectionAct
+        s.dueAdvertisementByExecutionCreditor ∧ s.atLeastFifteenDaysFromSeizure ∧
+        s.auctionCompliesWithConsumerProtectionAct)) ∧
+    s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale
 
 structure Rule45IncorporealAttachment where
-  assetIsLeaseOrNegotiableSecurity : Prop
+  assetIsLeaseOrMoneySecurity : Prop
   noticeToRelevantObligorAndCounterparty : Prop
   sheriffTakesInstrumentIntoPossession : Prop
   registeredRight : Prop
@@ -9355,7 +9386,7 @@ structure Rule45IncorporealAttachment where
   warrantExhibitedBeforeEntryAndInventory : Prop
 
 def Rule45IncorporealAttachmentComplete (a : Rule45IncorporealAttachment) : Prop :=
-  (a.assetIsLeaseOrNegotiableSecurity →
+  (a.assetIsLeaseOrMoneySecurity →
     (a.noticeToRelevantObligorAndCounterparty ∧ a.sheriffTakesInstrumentIntoPossession ∧
       (a.registeredRight → a.noticeToRegistrarOfDeeds))) ∧
     (a.assetIsOtherIncorporealRight →
@@ -9363,52 +9394,120 @@ def Rule45IncorporealAttachmentComplete (a : Rule45IncorporealAttachment) : Prop
         a.titleDocumentTakenOrDiligentSearchCertificate ∧
         (a.immovableIncorporealRight → a.noticeToRelevantDeedsRegistry)))
 
+structure Rule45ThirdPartyInterestAttachment where
+  debtorHasInterestInPledgedLeasedOrConditionalSaleProperty : Prop
+  noticeWithWarrantServedOnExecutionDebtor : Prop
+  noticeWithWarrantServedOnThirdPerson : Prop
+  originalWarrantExhibitedToRelevantThirdPerson : Prop
+
+def Rule45ThirdPartyInterestAttachmentComplete
+    (a : Rule45ThirdPartyInterestAttachment) : Prop :=
+  a.debtorHasInterestInPledgedLeasedOrConditionalSaleProperty ∧
+    a.noticeWithWarrantServedOnExecutionDebtor ∧
+    a.noticeWithWarrantServedOnThirdPerson
+
+/-- Exhibition of the original warrant enables inspection, inventory and
+    valuation; it is not an extra condition for completing attachment. -/
+def Rule45ThirdPartyInterestInspectionPower
+    (a : Rule45ThirdPartyInterestAttachment) : Prop :=
+  a.originalWarrantExhibitedToRelevantThirdPerson
+
+theorem rule45_third_party_interest_attachment_requires_both_notices
+    (a : Rule45ThirdPartyInterestAttachment)
+    (h : Rule45ThirdPartyInterestAttachmentComplete a) :
+    a.noticeWithWarrantServedOnExecutionDebtor ∧
+      a.noticeWithWarrantServedOnThirdPerson :=
+  ⟨h.2.1, h.2.2⟩
+
 structure Rule45GarnisheeAttachment where
   debtOwedOrAccruingToJudgmentDebtor : Prop
   judgmentCreditorRequestsAttachment : Prop
   sheriffServesGarnisheeNotice : Prop
-  garnisheePaysSheriff : Prop
+  garnisheeNoticeRequiresPaymentUpToWritAmount : Prop
+  sheriffGivesReceipt : Prop
+  receiptDischargesDebtProTanto : Prop
   garnisheeRefusesOrNeglects : Prop
+  sheriffNotifiesJudgmentCreditorForthwith : Prop
   creditorCallsGarnisheeToShowCause : Prop
+  garnisheeDoesNotDisputeDebt : Prop
+  garnisheeDoesNotAppear : Prop
+  courtMayOrderExecutionWithoutPriorWrit : Prop
   garnisheeDisputesPartOnly : Prop
   admittedPart : Prop
-  garnisheeDisputesEntireDebt : Prop
-  issueTriedOrOtherJustOrder : Prop
+  courtMayOrderExecutionForAdmittedPart : Prop
+  noPartAdmitted : Prop
+  courtMayOrderIssueTriedOrOtherJustOrder : Prop
   thirdPartyCessionPreferenceOrRetentionPreserved : Prop
+  courtRetainsDiscretionOverApplicationAndRelatedCosts : Prop
   sheriffConsidersProceedingsDisproportionate : Prop
-  sheriffSellsDebtOrCedesAtNominalValueWithConsent : Prop
+  sheriffMaySellDebtByAuction : Prop
+  sheriffMayCedeDebtAtNominalValue : Prop
+  judgmentCreditorConsentsToCession : Prop
   writAndIncidentalCostsPaid : Prop
   writWithdrawn : Prop
 
 def Rule45GarnisheeAttachmentPermitted (g : Rule45GarnisheeAttachment) : Prop :=
   g.debtOwedOrAccruingToJudgmentDebtor ∧ g.judgmentCreditorRequestsAttachment ∧
-    g.sheriffServesGarnisheeNotice
+    g.sheriffServesGarnisheeNotice ∧ g.garnisheeNoticeRequiresPaymentUpToWritAmount
 
-def Rule45GarnisheeDefaultRemedy (g : Rule45GarnisheeAttachment) : Prop :=
-  g.garnisheeRefusesOrNeglects →
-    (g.creditorCallsGarnisheeToShowCause ∧
-      (g.garnisheeDisputesPartOnly → g.admittedPart) ∧
-      (g.garnisheeDisputesEntireDebt → g.issueTriedOrOtherJustOrder))
+def Rule45GarnisheeReceiptEffect (g : Rule45GarnisheeAttachment) : Prop :=
+  g.sheriffGivesReceipt → g.receiptDischargesDebtProTanto
+
+def Rule45GarnisheeDefaultNoticeRequired (g : Rule45GarnisheeAttachment) : Prop :=
+  g.garnisheeRefusesOrNeglects → g.sheriffNotifiesJudgmentCreditorForthwith
+
+def Rule45GarnisheeShowCauseAvailable (g : Rule45GarnisheeAttachment) : Prop :=
+  g.garnisheeRefusesOrNeglects ∧ g.sheriffNotifiesJudgmentCreditorForthwith
+
+/-- The court's execution power follows a show-cause step and either
+    non-dispute of the debt or non-appearance by the garnishee. -/
+def Rule45GarnisheeUncontestedExecutionPower (g : Rule45GarnisheeAttachment) : Prop :=
+  (g.creditorCallsGarnisheeToShowCause ∧
+    (g.garnisheeDoesNotDisputeDebt ∨ g.garnisheeDoesNotAppear)) →
+      g.courtMayOrderExecutionWithoutPriorWrit
+
+def Rule45GarnisheePartDisputeRemedy (g : Rule45GarnisheeAttachment) : Prop :=
+  (g.garnisheeDisputesPartOnly ∧ g.admittedPart) →
+    g.courtMayOrderExecutionForAdmittedPart
+
+def Rule45GarnisheeNoAdmissionRemedy (g : Rule45GarnisheeAttachment) : Prop :=
+  (g.garnisheeDisputesPartOnly ∧ g.noPartAdmitted) →
+    g.courtMayOrderIssueTriedOrOtherJustOrder
+
+def Rule45GarnisheeCostsWithinCourtDiscretion (g : Rule45GarnisheeAttachment) : Prop :=
+  g.courtRetainsDiscretionOverApplicationAndRelatedCosts
+
+/-- The sheriff has a choice of powers in the disproportionate-cost situation;
+    the model does not turn this discretion into a mandatory sale or cession. -/
+def Rule45GarnisheeAlternativeDispositionPower (g : Rule45GarnisheeAttachment) : Prop :=
+  g.sheriffConsidersProceedingsDisproportionate →
+    (g.sheriffMaySellDebtByAuction ∨
+      (g.sheriffMayCedeDebtAtNominalValue ∧ g.judgmentCreditorConsentsToCession))
 
 def Rule45GarnisheeSafeguards (g : Rule45GarnisheeAttachment) : Prop :=
   g.thirdPartyCessionPreferenceOrRetentionPreserved ∧
-    (g.sheriffConsidersProceedingsDisproportionate →
-      g.sheriffSellsDebtOrCedesAtNominalValueWithConsent) ∧
     (g.writAndIncidentalCostsPaid → g.writWithdrawn)
 
 theorem rule45_garnishee_attachment_requires_creditor_request_and_notice
     (g : Rule45GarnisheeAttachment)
     (h : Rule45GarnisheeAttachmentPermitted g) :
     g.judgmentCreditorRequestsAttachment ∧ g.sheriffServesGarnisheeNotice :=
-  ⟨h.2.1, h.2.2⟩
+  ⟨h.2.1, h.2.2.1⟩
 
-theorem rule45_garnishee_default_requires_show_cause_route
+theorem rule45_garnishee_default_requires_sheriff_notification
     (g : Rule45GarnisheeAttachment)
-    (h : Rule45GarnisheeDefaultRemedy g)
+    (h : Rule45GarnisheeDefaultNoticeRequired g)
     (hdefault : g.garnisheeRefusesOrNeglects) :
-    g.creditorCallsGarnisheeToShowCause :=
-  (h hdefault).1
+    g.sheriffNotifiesJudgmentCreditorForthwith :=
+  h hdefault
 
+theorem rule45_garnishee_no_dispute_or_nonappearance_enables_execution_power
+    (g : Rule45GarnisheeAttachment)
+    (h : Rule45GarnisheeUncontestedExecutionPower g)
+    (hshowCause : g.creditorCallsGarnisheeToShowCause)
+    (hcondition : g.garnisheeDoesNotDisputeDebt ∨ g.garnisheeDoesNotAppear) :
+    g.courtMayOrderExecutionWithoutPriorWrit :=
+  h ⟨hshowCause, hcondition⟩
 
 /-! ## Rule 45 — security undertakings, custody, distribution and third-party rights -/
 
