@@ -691,3 +691,9 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Corrected the Rule 54 audiovisual model to distinguish court authorisation from the later act of sending the link. Where the court authorises audiovisual testimony, the subpoena must include coordinator contact details and the link must be sent with proof of the link and any response submitted. The earlier model incorrectly made the contact/proof obligations depend on the link already having been sent.
 - [x] Updated the source-linked theorem and declaration line provenance. This is a dependency correction within the existing model and does not change the declaration count.
 - [ ] Form 16B's missing express DPP/audiovisual coordinator fields remain an unresolved Gazette Rule-to-form discrepancy requiring legal interpretation/Rules Board action.
+
+
+## Rule 4A one-or-more service channels — 19 December 2026
+
+- [x] Corrected the Rule 4A model to represent the Gazette's express permission to use one or more subsequent-document service methods. A valid service record must select at least one method and must have the matching physical, postal, facsimile or email address available for every selected method.
+- [x] Replaced the singular-channel theorem with a universal theorem over each selected method. This avoids under-modelling simultaneous/multiple permitted service channels.
