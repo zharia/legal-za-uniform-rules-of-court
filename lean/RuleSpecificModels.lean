@@ -1754,6 +1754,8 @@ theorem rule1b_conventional_fallback_requires_simultaneous_proof
 
 structure Rule49LeaveApplication2026 where
   applicationMade : Prop
+  leaveRequestedAtTimeOfJudgmentOrOrder : Prop
+  groundsForLeaveStatedAtTimeOfJudgmentOrOrder : Prop
   daysFromOrderToApplication : Nat
   reasonsDeliveredLater : Prop
   daysFromReasonsToApplication : Nat
@@ -1762,7 +1764,9 @@ structure Rule49LeaveApplication2026 where
 def ValidRule49LeaveApplication2026
     (a : Rule49LeaveApplication2026) : Prop :=
   a.applicationMade →
-    (a.daysFromOrderToApplication ≤ 15 ∨
+    ((a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
+        a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
+      a.daysFromOrderToApplication ≤ 15 ∨
       (a.reasonsDeliveredLater ∧ a.daysFromReasonsToApplication ≤ 15) ∨
       a.goodCauseExtensionGranted)
 
