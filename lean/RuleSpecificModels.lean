@@ -3672,14 +3672,23 @@ inductive Rule4AServiceMethod2026
 
 structure Rule4ASubsequentService2026 where
   notInitiatingProcessUnderRule4OneA : Prop
-  correctAddressFromSpecifiedRule : Prop
+  physicalServiceAddressProvided : Prop
+  postalServiceAddressProvided : Prop
+  facsimileAddressProvided : Prop
+  electronicMailAddressProvided : Prop
   method : Rule4AServiceMethod2026
   serviceEffected : Prop
 
+/-- Rule 4A(1), as substituted by GN R.6975/2025: each channel is tied to
+    the corresponding address supplied under the cross-referenced Rules. -/
 def ValidRule4ASubsequentService2026
     (s : Rule4ASubsequentService2026) : Prop :=
-  s.notInitiatingProcessUnderRule4OneA ∧
-    s.correctAddressFromSpecifiedRule ∧ s.serviceEffected
+  s.notInitiatingProcessUnderRule4OneA ∧ s.serviceEffected ∧
+    (match s.method with
+    | .handAtPhysicalServiceAddress => s.physicalServiceAddressProvided
+    | .registeredPostToPostalAddress => s.postalServiceAddressProvided
+    | .facsimileToProvidedAddress => s.facsimileAddressProvided
+    | .emailToProvidedAddress => s.electronicMailAddressProvided)
 
 structure Rule6UrgentOrderReconsideration2026 where
   orderGrantedInPersonAbsence : Prop
