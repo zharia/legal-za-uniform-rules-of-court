@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1514 declarations across 130 module/section groups; 120 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1604 declarations across 132 module/section groups; 122 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -15,9 +15,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 188 |
-| lean/ScheduleFormCatalogue.lean | 98 |
+| lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 60 |
-| **Total** | **1514** |
+| **Total** | **1604** |
 
 ## Declaration-by-declaration inventory
 
@@ -2178,7 +2178,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ScheduleFormCatalogue.lean — GN R.3397/2023 First Schedule Forms 1, 2A and 3 — field schemas
 
 **Declarations:** 20  
-**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md); [GN R.3397/2023, GG 48571, pp. 68–72](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf)
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md); [GN R.3397/2023, GG 48571, pp. 68–92](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf)
 
 - inductive Form1EdictalCitationField (L656)
 - def form1EdictalCitationFields (L676)
@@ -2200,6 +2200,108 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def form3ProvisionalSentenceFields (L823)
 - theorem form3_provisional_sentence_has_twenty_seven_field_slots (L833)
 - theorem form3_provisional_sentence_field_slots_are_unique (L836)
+
+### lean/ScheduleFormCatalogue.lean — GN R.3397/2023 remaining First and Second Schedule form field inventories
+
+**Declarations:** 49  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md); [GN R.3397/2023, GG 48571, pp. 68–92](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf); [GN R.61/2019, GG 42186](https://www.justice.gov.za/legislation/notices/2019/20190125-gg42186rg10907gon61-Rules-HC.pdf); [GN R.1603/2021, GG 45645](https://www.justice.gov.za/legislation/notices/2021/20211217-gg45645-rg11369-gon1603-RB-HighCourts.pdf); [GN R.4477/2024, GG 50272](https://www.justice.gov.za/legislation/notices/2024/20240308-gg50272rg11675gon4477-RB-HC.pdf); [GN R.1272/2017, GG 41257](https://archive.opengazettes.org.za/archive/ZA/2017/government-gazette-ZA-vol-629-no-41257-regulation-gazette-dated-2017-11-17.pdf); [GN R.107/2020, GG 43000](https://www.gov.za/sites/default/files/gcis_document/202002/43000rg11038gon107.pdf); [Second Schedule Form D source audit](../forms/FORM_SOURCE_AUDIT.md)
+
+- inductive GNR3397RemainingFormField (L848)
+- def form7Fields (L936)
+- def form8Fields (L942)
+- def form11Fields (L947)
+- def form12Fields (L953)
+- def form13Fields (L959)
+- def form14Fields (L964)
+- def form15Fields (L970)
+- def form16Fields (L975)
+- def form18Fields (L983)
+- def form19Fields (L990)
+- def form20Fields (L997)
+- def form21Fields (L1004)
+- def formAFields (L1017)
+- def formBFields (L1024)
+- def formCFields (L1031)
+- def formEFields (L1038)
+- def formFFields (L1043)
+- def formHFields (L1050)
+- def formIFields (L1056)
+- def formJFields (L1062)
+- theorem gnr3397_form7_fields_are_complete_and_unique (L1069)
+- theorem gnr3397_form8_fields_are_complete_and_unique (L1071)
+- theorem gnr3397_form11_fields_are_complete_and_unique (L1073)
+- theorem gnr3397_form12_fields_are_complete_and_unique (L1075)
+- theorem gnr3397_form13_fields_are_complete_and_unique (L1077)
+- theorem gnr3397_form14_fields_are_complete_and_unique (L1079)
+- theorem gnr3397_form15_fields_are_complete_and_unique (L1081)
+- theorem gnr3397_form16_fields_are_complete_and_unique (L1083)
+- theorem gnr3397_form18_fields_are_complete_and_unique (L1085)
+- theorem gnr3397_form19_fields_are_complete_and_unique (L1087)
+- theorem gnr3397_form20_fields_are_complete_and_unique (L1089)
+- theorem gnr3397_form21_fields_are_complete_and_unique (L1091)
+- theorem gnr3397_formA_fields_are_complete_and_unique (L1093)
+- theorem gnr3397_formB_fields_are_complete_and_unique (L1095)
+- theorem gnr3397_formC_fields_are_complete_and_unique (L1097)
+- theorem gnr3397_formE_fields_are_complete_and_unique (L1099)
+- theorem gnr3397_formF_fields_are_complete_and_unique (L1101)
+- theorem gnr3397_formH_fields_are_complete_and_unique (L1103)
+- theorem gnr3397_formI_fields_are_complete_and_unique (L1105)
+- theorem gnr3397_formJ_fields_are_complete_and_unique (L1107)
+- def form8NoticePeriodDays (L1112)
+- theorem form8_notice_period_is_ten_days (L1113)
+- def form12ProductionPeriodDays (L1115)
+- theorem form12_rule35_5_production_period_is_fifteen_days (L1116)
+- def form13NoticeToProducePeriodDays (L1119)
+- theorem form13_notice_to_produce_period_is_five_days (L1120)
+- def form21PurchaserDepositPercent (L1123)
+- theorem form21_deposit_is_ten_percent (L1124)
+
+### lean/ScheduleFormCatalogue.lean — Remaining active Schedule forms outside the GN R.3397/2023 set
+
+**Declarations:** 41  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md); [GN R.3397/2023, GG 48571, pp. 68–92](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf)
+
+- inductive AdditionalScheduleFormField (L1135)
+- def form2Fields (L1202)
+- def form2AFields (L1207)
+- def form2BFields (L1214)
+- def form2CNoticeFields (L1220)
+- def form2CAffidavitFields (L1226)
+- def form9Fields (L1237)
+- def form10Fields (L1244)
+- def form16AFields (L1252)
+- def form17Fields (L1259)
+- def form20AFields (L1264)
+- def form21AFields (L1270)
+- def form26Fields (L1276)
+- def formDFields (L1283)
+- theorem additional_form2_fields_are_complete_and_unique (L1290)
+- theorem additional_form2a_fields_are_complete_and_unique (L1292)
+- theorem additional_form2b_fields_are_complete_and_unique (L1294)
+- theorem additional_form2c_notice_fields_are_complete_and_unique (L1296)
+- theorem additional_form2c_affidavit_fields_are_complete_and_unique (L1298)
+- theorem additional_form9_fields_are_complete_and_unique (L1300)
+- theorem additional_form10_fields_are_complete_and_unique (L1302)
+- theorem additional_form16a_fields_are_complete_and_unique (L1304)
+- theorem additional_form17_fields_are_complete_and_unique (L1306)
+- theorem additional_form20a_fields_are_complete_and_unique (L1308)
+- theorem additional_form21a_fields_are_complete_and_unique (L1310)
+- theorem additional_form26_fields_are_complete_and_unique (L1312)
+- theorem additional_formD_fields_are_complete_and_unique (L1314)
+- def form2AResponseAffidavitDeadlineDays (L1317)
+- theorem form2a_respondent_answer_affidavit_deadline_is_fifteen_days (L1318)
+- def form16AProductionDeadlineDays (L1321)
+- theorem form16a_document_production_deadline_is_ten_days (L1322)
+- def form16APrivilegeNoticeDeadlineDays (L1325)
+- theorem form16a_privilege_notice_deadline_is_five_days (L1326)
+- def form17ReplyDeadlineDays (L1329)
+- theorem form17_rule43_reply_deadline_is_ten_days (L1330)
+- def form20AAmendedConditionsMinimumDays (L1333)
+- theorem form20a_amended_sale_conditions_require_twenty_five_days (L1334)
+- def form26InspectionPeriodDays (L1337)
+- theorem form26_bill_inspection_period_is_ten_days (L1338)
+- def form26OppositionPeriodAfterInspectionDays (L1341)
+- theorem form26_opposition_period_after_inspection_is_ten_days (L1342)
 
 ### lean/LocalDivisionDirectiveModels.lean — PD 14 — urgency classification (PDF pp. 10–11)
 
