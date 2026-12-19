@@ -6603,6 +6603,7 @@ structure Rule22PleaFacts where
   unadmittedFactsIdentifiedAndExtentSpecified : Prop
   defendantMaterialFactsClearlyAndConciselyStated : Prop
   everyAllegationAdmittedOrDeniedOrNotAdmitted : Prop
+  factsNotAdmittedOrDeniedDeemedAdmitted : Prop
   necessaryExplanationOrQualificationOfDenialStated : Prop
   reconventionClaimWouldExtinguishPlaintiffClaim : Prop
   postponementRequested : Prop
@@ -6619,6 +6620,7 @@ def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
     p.unadmittedFactsIdentifiedAndExtentSpecified ∧
     p.defendantMaterialFactsClearlyAndConciselyStated ∧
     p.everyAllegationAdmittedOrDeniedOrNotAdmitted ∧
+    p.factsNotAdmittedOrDeniedDeemedAdmitted ∧
     p.necessaryExplanationOrQualificationOfDenialStated
 
 def Rule22ReconventionPostponement (p : Rule22PleaFacts) : Prop :=
@@ -6639,6 +6641,7 @@ structure Rule23ExceptionOrStrikeOut where
   withinPeriodForSubsequentPleading : Prop
   noticeOfVaguenessDeliveredWithinTenDays : Prop
   opportunityToRemoveWithinFifteenDays : Prop
+  replyToVaguenessNoticeReceived : Prop
   exceptionDeliveredWithinTenDaysAfterReply : Prop
   exceptionDeliveredWithinFifteenDaysAfterReplyDue : Prop
   exceptionSetDownWithinFifteenDays : Prop
@@ -6656,8 +6659,10 @@ def Rule23VaguenessNoticeCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
       e.opportunityToRemoveWithinFifteenDays)
 
 def Rule23ExceptionTimingCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
-  e.exceptionDeliveredWithinTenDaysAfterReply ∨
-    e.exceptionDeliveredWithinFifteenDaysAfterReplyDue
+  (e.replyToVaguenessNoticeReceived →
+    e.exceptionDeliveredWithinTenDaysAfterReply) ∧
+    (¬ e.replyToVaguenessNoticeReceived →
+      e.exceptionDeliveredWithinFifteenDaysAfterReplyDue)
 
 def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
@@ -6731,25 +6736,25 @@ def Rule25InitialResponseCompliant (r : Rule25ReplicationSequence) : Prop :=
 
 def Rule25FurtherPleadingCompliant (r : Rule25ReplicationSequence) : Prop :=
   (r.pleaInReconventionExists →
-    r.daysAfterPleaInReconvention ≤ 10) ∧
+    (r.daysAfterPleaInReconvention ≤ 10 ∧
+      (¬ r.replicationInReconventionNecessary ∨
+        r.replicationInReconventionDelivered))) ∧
     (r.furtherPleadingDelivered → r.daysAfterOpposingPleading ≤ 10)
+
+def Rule25BareJoinderNeedsNoReplication (r : Rule25ReplicationSequence) : Prop :=
+  r.mereJoinderOfIssueOrBareDenialOnly → ¬ r.replicationNecessary
+
+theorem rule25_bare_joinder_does_not_require_replication
+    (r : Rule25ReplicationSequence)
+    (h : Rule25BareJoinderNeedsNoReplication r)
+    (hbare : r.mereJoinderOfIssueOrBareDenialOnly) :
+    ¬ r.replicationNecessary := h hbare
 
 theorem rule25_replication_or_plea_in_reconvention_due_within_fifteen_days
     (r : Rule25ReplicationSequence)
     (h : Rule25InitialResponseCompliant r)
     (hp : r.pleaServed) :
     r.daysAfterPlea ≤ 15 := (h hp).1
-
-theorem rule25_replication_not_required_for_bare_joinder_of_issue
-    (r : Rule25ReplicationSequence)
-    (h : Rule25InitialResponseCompliant r)
-    (hp : r.pleaServed)
-    (hbare : r.mereJoinderOfIssueOrBareDenialOnly)
-    (hnotrequired : ¬ r.replicationNecessary) :
-    ¬ r.replicationDelivered := by
-  intro hdel
-  have hneed := (h hp).2.1
-  exact hneed (False.elim (hnotrequired hneed))
 
 
 end SouthAfricanUniformRules
