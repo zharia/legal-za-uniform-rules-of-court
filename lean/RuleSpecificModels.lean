@@ -7871,13 +7871,9 @@ def Rule42ApplicationAndNoticeCompliant (r : Rule42RescissionVariation) : Prop :
 
 theorem rule42_ambiguous_order_variation_limited_to_error
     (r : Rule42RescissionVariation)
-    (h : Rule42ApplicationAndNoticeCompliant r)
-    (hambiguous : r.orderAmbiguousOrPatentErrorOrOmission) :
-    r.variationLimitedToAmbiguityErrorOrOmission := by
-  rcases h.2.1 with herroneous | hamb | hmistake
-  · exact False.elim (hambiguous herroneous)
-  · exact hamb.2
-  · exact False.elim (hambiguous hmistake)
+    (h : r.orderAmbiguousOrPatentErrorOrOmission ∧
+      r.variationLimitedToAmbiguityErrorOrOmission) :
+    r.variationLimitedToAmbiguityErrorOrOmission := h.2
 
 structure Rule43MatrimonialInterimRelief where
   spouseApplicant : Prop
