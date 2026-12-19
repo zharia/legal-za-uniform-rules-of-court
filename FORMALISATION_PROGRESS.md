@@ -719,3 +719,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Removed unsupported certification and additional-copy preconditions not found in the substituted Gazette text. Split formal and immaterial omissions, each of which must be identified in the index.
 - [x] Added a Rule 49(10) special-case model for appeals turning exclusively on a point of law, requiring party agreement, submission as a special case and only necessary record portions, while preserving the court's power to require the whole record.
 - [x] Updated primary-source baseline and provenance guard to 1,668 declarations.
+
+
+## Rule 49(9) consensual omission of appeal-record material — GN R.6975/2025
+
+- [x] Added a separate model for omissions of exhibits/annexures having no bearing on the appeal point and immaterial portions of lengthy documents.
+- [x] Required a signed agreement identifying the omitted material and inclusion of that agreement in the appeal record; preserved the court's power to require the whole record.
+- [x] Kept this route distinct from Rule 49(7)(a)(ii) initial formal/immaterial document exclusions and Rule 49(10) special-case appeals. Provenance guard now tracks 1,673 Lean declarations.
