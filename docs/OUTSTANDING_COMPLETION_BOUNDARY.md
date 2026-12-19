@@ -13,7 +13,7 @@ The seat identity baseline is now established from GN 7648/2026, GG 54935, effec
 
 ## Historical Gazette identity/date reconciliation
 
-The Gazette 8405 scan reproduction resolves the former GN R.2170/R.2171 ambiguity: R.2170 is the separate Appellate Division notice; R.2171 is the Uniform Rules amendment (Rule 43(8) and Rule 70). The chronology and impact map now use R.2171. GN R.3553's notice/publication date (17 October 1969) and commencement date (1 November 1969) are distinct, not contradictory; original Gazette 2543 text proof remains open. The five older tariff notices with secondary-only impact attribution also remain open for primary Gazette verification.
+The Gazette 8405 scan reproduction resolves the former GN R.2170/R.2171 ambiguity: R.2170 is the separate Appellate Division notice; R.2171 is the Uniform Rules amendment (Rule 43(8) and Rule 70). The chronology and impact map now use R.2171. GN R.3553's notice/publication date (17 October 1969) and commencement date (1 November 1969) are distinct, not contradictory. Annotated 1965 consolidation now provisionally maps Rule 34(10), Rule 70(11), attorney tariff item 8 and notary tariff paragraph (a) to R.3553; the initial Rule 70(11) uplift and its later R.1546/1978 amendment require original-source verification. Original Gazette 2543 text proof remains open. The five older tariff notices with secondary-only impact attribution also remain open for primary Gazette verification.
 
 ## Completion sequencing
 
