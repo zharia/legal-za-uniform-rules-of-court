@@ -143,3 +143,16 @@ The earlier `ValidRule49AppealSecurityApplication2026` incorrectly treated a par
 Rule 1's definition of “court day” expressly provides that only court days are included in computing any period expressed in days prescribed by the Rules, unless context indicates otherwise. Accordingly, the Rule 49 day-count fields denote court days. The public situation-finder's former caution against blanket conversion to court days was incorrect and has been replaced with the Rule 1 rule and a separate Rule 27 extension/condonation caveat. The model comment records that it does not perform calendar-date arithmetic.
 
 Primary-source verification: GN R.7532/2026, GG 54757, p. 262, page-image inspected. The amendment deletes the former automatic-security language, substitutes the discretionary application/good-cause language, requires registrar amount-setting where ordered, and commences 3 July 2026. Official PDF: `https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf`. GN R.2642/1987 primary Gazette pages remain outstanding; the amendment chronology reference alone is not treated as proof of the relevant Rule 49 text.
+
+
+### Rule 1 and Rule 27 primary-source cross-check
+
+The court-day interpretation is now grounded in the actual substituted Rule 1 published by GN R.1343/2019, GG 42773, p. 31, effective 22 November 2019. The Gazette expressly says only court days are included when computing periods expressed in days prescribed by the Rules or fixed by court order. The same substituted Rule 1 defines “deliver” as serving copies on all parties and filing the original with the registrar. GN R.6975/2025 subsequently added the e-Justice/conventional-method alternatives to that definition. Thus the public Rule 49 summary's court-day clarification is not an inference from general practice; it follows from Rule 1 itself. Rule 27(1)–(3) supplies the general court power to extend/abridge time and condone non-compliance on good cause, subject to the specific Rule 49 routes and their proper construction. Primary Rule 1 source: `https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf`.
+
+### Rule 49 negative/positive witnesses
+
+Added executable Lean examples for the two central Rule 49(13) boundaries: (i) a party may apply for security on good cause and the court may nevertheless make no order; and (ii) in the absence of an application, the model permits no security order. Added Rule 49(6) examples showing that an appellant's timely set-down application does not require a respondent application, and that if neither party applies the appeal lapses and the respondent retains the right to seek wasted costs. These are Lean `example` witnesses, not new declarations; the formalisation inventory remains 3,017.
+
+### GN R.2642/1987 source status
+
+The amendment chronology is independently corroborated by the current annotated consolidation, which identifies GN R.2642/1987 as substituting Rule 49(1)(b)–(c), (2), (4), and (6)(a), among other provisions, and records commencement on 1 January 1988. That is useful secondary amendment metadata only. The original Government Gazette 11045 pages containing the actual amendment text have not yet been obtained and visually inspected; the primary-source gate remains open.
