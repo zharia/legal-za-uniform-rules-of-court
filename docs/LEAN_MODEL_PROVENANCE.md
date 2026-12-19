@@ -3683,3 +3683,36 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule7_power_signed_for_party_requires_proof_of_signing_authority (L10635)
 
 **Proof boundary:** models default non-filing of a power of attorney, ten-day authority dispute and good-cause leave route, cessation/verification after dispute, appeal set-down and advocate-instruction filing, proper execution and proof of representative signature authority, and State Attorney exemption. Further exceptions and interactions remain open.
+
+### lean/RuleSpecificModels.lean — Rule 38A — semantic procedure model
+
+**Declarations:** 7  
+**Rule/source references:** [Rule 38A, source transcription lines 3384–3429](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3384-L3429).
+
+- structure Rule38ARefereeReferral (L10726)
+- def Rule38AReferralPermitted (L10749)
+- def Rule38AWrittenConsentCompliant (L10752)
+- def Rule38AReferralApplicationCompliant (L10760)
+- def Rule38ARemunerationCompliant (L10766)
+- theorem rule38a_referral_requires_written_party_consent (L10769)
+- theorem rule38a_referee_powers_require_court_confirmation (L10774)
+
+**Proof boundary:** Models civil-proceeding/party-consent gateway, written referee particulars, expertise/rates/issues/materials/powers/timeframe, court-confirmed powers, reasons/suitability and referee consent, and remuneration where no party agreement exists. All procedural interactions and detailed report-handling are not exhausted.
+
+### lean/RuleSpecificModels.lean — Rule 39 — semantic procedure model
+
+**Declarations:** 10  
+**Rule/source references:** [Rule 39, source transcription lines 3430–3568](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3430-L3568).
+
+- structure Rule39TrialProcedure (L10781)
+- def Rule39PlaintiffDefaultRemedy (L10830)
+- def Rule39DefendantDefaultRestriction (L10837)
+- def Rule39PlaintiffAbsentRemedyCurrent (L10842)
+- def Rule39SplitOnusCompliant (L10848)
+- def Rule39TrialRecordCompliant (L10855)
+- def Rule39TranscriptAccessCompliant (L10864)
+- def Rule39TransferAndCostsCompliant (L10868)
+- theorem rule39_plaintiff_absence_entitles_defendant_to_absolution_or_proved_judgment (L10872)
+- theorem rule39_trial_record_includes_evidence_and_objections (L10882)
+
+**Proof boundary:** Models non-appearance/default outcomes, burden and liquidated-demand exception, absolution, split onus, third-party mutatis mutandis route, trial record, transcript access, transfer to magistrates court and trial-control discretion. Full witness/address order, every reply/re-examination condition, oath and all cost-discretion edge cases remain open.
