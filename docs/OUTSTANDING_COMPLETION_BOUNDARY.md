@@ -441,3 +441,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Lean compilation and the unfinished-proof guard passed in [run #50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877).
 - [x] Pages/provenance/browser validation passed in [run #50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079), including source/coverage consistency and Chromium browser acceptance smoke tests.
 - [ ] Rule 31 remains Partial. The model does not yet exhaust costs, all registrar recording/decision conditions, exceptions, Gazette history or adversarial boundaries. The Rule 31(1)(c) written application through the registrar to a judge also remains to be represented explicitly.
+
+
+### Rule 32 formalisation extension — 19 December 2026
+
+- [x] Added 28 declarations beyond the previous Rule 32 skeleton. The model now represents the eligible claim classes; application and liquid-document hearing clocks; affidavit competence/content; security and bona fide-defence routes; oral-evidence leave; evidentiary limits; partial/multiple-defendant dispositions; leave conditions; costs grounds; and the historical repeal of subrule (8A).
+- [x] Updated the ontology and Rule 32 semantic register, matrix, declaration provenance and exact-count guard. Inventory: 2,824 declarations.
+- [ ] Lean compilation, provenance guard and Pages/browser checks for this Rule 32 change are pending.
+- [ ] Rule 32 remains Partial. Do not infer complete legal coverage from the new model: all discretionary factors, exceptions, cross-rule effects, amendment-chain proof and adversarial tests remain open.
