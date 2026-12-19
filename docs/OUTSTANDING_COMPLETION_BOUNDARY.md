@@ -496,5 +496,6 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Added 34 declarations for the full case-management lifecycle from designation and registrar compliance through trial readiness, conference, agenda, judicial powers, records, judge separation and costs.
 - [x] Preserved discretion in registrar, judge and conference powers; trial certification remains a necessary gate for managed cases.
 - [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,925 declarations.
-- [ ] Lean and Pages/browser validation are pending.
+- [x] Rule 37A Lean build passed in [#50512267263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512267263).
+- [ ] Pages/provenance/browser validation is queued in [#50512356395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512356395).
 - [ ] Rule 37A remains Partial pending Division directive integration, complete state-transition coverage and adversarial review.
