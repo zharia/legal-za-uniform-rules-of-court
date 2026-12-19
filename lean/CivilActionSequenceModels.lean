@@ -315,6 +315,8 @@ inductive SummaryJudgmentClaim
   | ejectment
   deriving DecidableEq, Repr
 
+def Rule32ClaimEligible (claim : SummaryJudgmentClaim) : Prop := True
+
 structure SummaryJudgmentApplication where
   defendantHasDeliveredPlea : Prop
   claimType : SummaryJudgmentClaim
@@ -322,9 +324,163 @@ structure SummaryJudgmentApplication where
   applicationDelivered : Prop
 
 def MayApplyForSummaryJudgment (a : SummaryJudgmentApplication) : Prop :=
-  a.defendantHasDeliveredPlea ∧ a.daysAfterPlea ≤ 15 ∧
-    a.applicationDelivered
+  a.defendantHasDeliveredPlea ∧ a.daysAfterPlea ≤ 15 ∧ a.applicationDelivered
 
+structure Rule32PlaintiffAffidavit where
+  deponentCanSwearPositively : Prop
+  causeOfActionVerified : Prop
+  amountVerified : Prop
+  pointOfLawIdentified : Prop
+  materialFactsIdentified : Prop
+  explainsWhyDefenceRaisesNoTrialIssue : Prop
+  deliveredWithApplication : Prop
+
+def ValidRule32PlaintiffAffidavit (a : Rule32PlaintiffAffidavit) : Prop :=
+  a.deponentCanSwearPositively ∧ a.causeOfActionVerified ∧
+  a.amountVerified ∧ a.pointOfLawIdentified ∧ a.materialFactsIdentified ∧
+  a.explainsWhyDefenceRaisesNoTrialIssue ∧ a.deliveredWithApplication
+
+theorem rule32_affidavit_must_verify_cause_and_amount
+    (a : Rule32PlaintiffAffidavit) (h : ValidRule32PlaintiffAffidavit a) :
+    a.causeOfActionVerified ∧ a.amountVerified := ⟨h.2.1, h.2.2.1⟩
+
+structure Rule32LiquidDocumentSetDown where
+  claimFoundedOnLiquidDocument : Prop
+  documentCopyAnnexed : Prop
+  statedHearingDate : Prop
+  daysFromNoticeToHearing : Nat
+
+def ValidRule32LiquidDocumentSetDown (s : Rule32LiquidDocumentSetDown) : Prop :=
+  s.claimFoundedOnLiquidDocument → (s.documentCopyAnnexed ∧
+    s.statedHearingDate ∧ s.daysFromNoticeToHearing ≥ 15)
+
+theorem rule32_liquid_document_requires_copy_and_fifteen_days
+    (s : Rule32LiquidDocumentSetDown)
+    (h : ValidRule32LiquidDocumentSetDown s)
+    (claim : s.claimFoundedOnLiquidDocument) :
+    s.documentCopyAnnexed ∧ s.daysFromNoticeToHearing ≥ 15 :=
+  ⟨(h claim).1, (h claim).2.2⟩
+
+structure Rule32DefendantSecurity where
+  securityGiven : Prop
+  securitySatisfactoryToCourt : Prop
+
+def ValidRule32Security (s : Rule32DefendantSecurity) : Prop :=
+  s.securityGiven ∧ s.securitySatisfactoryToCourt
+
+structure Rule32BonaFideDefenceEvidence where
+  affidavitDelivered : Prop
+  daysBeforeHearing : Nat
+  deponentCanSwearPositively : Prop
+  bonaFideDefence : Prop
+  natureAndGroundsDisclosedFully : Prop
+  materialFactsDisclosedFully : Prop
+
+def ValidRule32DefenceAffidavit (e : Rule32BonaFideDefenceEvidence) : Prop :=
+  e.affidavitDelivered ∧ e.daysBeforeHearing ≥ 5 ∧
+  e.deponentCanSwearPositively ∧ e.bonaFideDefence ∧
+  e.natureAndGroundsDisclosedFully ∧ e.materialFactsDisclosedFully
+
+theorem rule32_defence_affidavit_requires_five_days_and_full_disclosure
+    (e : Rule32BonaFideDefenceEvidence)
+    (h : ValidRule32DefenceAffidavit e) :
+    e.daysBeforeHearing ≥ 5 ∧ e.natureAndGroundsDisclosedFully ∧
+      e.materialFactsDisclosedFully := by
+  exact ⟨h.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+
+structure Rule32OralDefenceEvidence where
+  courtGrantsLeaveForOralEvidence : Prop
+  deponentCanSwearPositively : Prop
+  bonaFideDefence : Prop
+  natureAndGroundsDisclosedFully : Prop
+  materialFactsDisclosedFully : Prop
+
+def ValidRule32OralDefenceEvidence (e : Rule32OralDefenceEvidence) : Prop :=
+  e.courtGrantsLeaveForOralEvidence ∧ e.deponentCanSwearPositively ∧
+  e.bonaFideDefence ∧ e.natureAndGroundsDisclosedFully ∧
+  e.materialFactsDisclosedFully
+
+def Rule32DefendantHasShownEntitlementToDefend
+    (security : Rule32DefendantSecurity)
+    (affidavit : Rule32BonaFideDefenceEvidence)
+    (oral : Rule32OralDefenceEvidence) : Prop :=
+  ValidRule32Security security ∨ ValidRule32DefenceAffidavit affidavit ∨
+  ValidRule32OralDefenceEvidence oral
+
+theorem rule32_valid_security_is_defence_route
+    (s : Rule32DefendantSecurity) (h : ValidRule32Security s) :
+    Rule32DefendantHasShownEntitlementToDefend s
+      (by exact ⟨False, 0, False, False, False, False⟩)
+      (by exact ⟨False, False, False, False, False⟩) := Or.inl h
+
+structure Rule32EvidenceLimits where
+  plaintiffEvidenceConfinedToRule32Affidavit : Prop
+  crossExaminationProhibited : Prop
+  courtMayQuestionOralWitness : Prop
+
+def ValidRule32EvidenceLimits (e : Rule32EvidenceLimits) : Prop :=
+  e.plaintiffEvidenceConfinedToRule32Affidavit ∧ e.crossExaminationProhibited
+
+def Rule32CourtMayQuestionOralWitness (e : Rule32EvidenceLimits) : Prop :=
+  e.courtMayQuestionOralWitness
+
+inductive Rule32Disposition
+  | summaryJudgment
+  | leaveToDefend
+  | judgmentAgainstNonEntitledDefendant
+  | partialLeaveAndBalanceJudgment
+  | combinedSeparateDefendantAndPartialOrders
+  deriving DecidableEq, Repr
+
+structure Rule32PartialClaimDisposition where
+  defendantEntitledOnPart : Prop
+  balanceAlreadyPaid : Prop
+  leaveOnDefensiblePart : Prop
+  judgmentOnBalance : Prop
+
+def ValidRule32PartialClaimDisposition
+    (d : Rule32PartialClaimDisposition) : Prop :=
+  d.defendantEntitledOnPart → (d.leaveOnDefensiblePart ∧
+    (d.balanceAlreadyPaid ∨ d.judgmentOnBalance))
+
+structure Rule32LeaveTerms where
+  leaveGranted : Prop
+  unconditional : Bool
+  securityCondition : Prop
+  pleadingTimeCondition : Prop
+  otherCourtTerms : Prop
+
+def ValidRule32LeaveTerms (t : Rule32LeaveTerms) : Prop :=
+  t.leaveGranted → (t.unconditional = true ∨ t.securityCondition ∨
+    t.pleadingTimeCondition ∨ t.otherCourtTerms)
+
+inductive Rule32CostOrder
+  | ordinaryDiscretionaryCosts
+  | stayUntilPlaintiffPaysDefendantCosts
+  | attorneyAndClientCostsAgainstPlaintiff
+  | attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence
+  deriving DecidableEq, Repr
+
+structure Rule32Costs where
+  applicationOutsideEligibleClaims : Prop
+  plaintiffKnewDefenceEntitledToLeave : Prop
+  summaryJudgmentRefused : Prop
+  plaintiffLaterSubstantiallySucceeds : Prop
+  defenceFoundUnreasonable : Prop
+  order : Rule32CostOrder
+
+def Rule32CostsDiscretion (c : Rule32Costs) : Prop := True
+
+def Rule32PlaintiffAbuseCostGround (c : Rule32Costs) : Prop :=
+  c.applicationOutsideEligibleClaims ∨ c.plaintiffKnewDefenceEntitledToLeave
+
+def Rule32PlaintiffPostTrialCostGround (c : Rule32Costs) : Prop :=
+  c.summaryJudgmentRefused ∧ c.plaintiffLaterSubstantiallySucceeds ∧
+  c.defenceFoundUnreasonable
+
+inductive Rule32Subrule8AStatus
+  | repealedWithEffectFrom1July2019
+  deriving DecidableEq, Repr
 
 /-! ## Rule 31 — confession formalities, registrar discretion and rescission routes -/
 
