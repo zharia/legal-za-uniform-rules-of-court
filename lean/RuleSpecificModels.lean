@@ -11157,8 +11157,8 @@ theorem rule14_integrated_private_execution_requires_prior_entity_execution
   rcases h with
     ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _⟩
   exact
-    (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
-      p.execution hexecution hprivate).1
+    rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
+      p.execution hexecution hprivate
 
 example (p : Rule14IntegratedProceeding)
     (h : ValidRule14IntegratedProceeding p)
@@ -11172,8 +11172,10 @@ example (p : Rule14IntegratedProceeding)
   have hfirst :=
     (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       p.execution hexecution hprivate).1
-  rw [← hfirstEq] at hfirst
-  exact hnoEntityExecution hfirst
+  have hcore : p.core.executionFirstAgainstEntityAssets := by
+    rw [hfirstEq]
+    exact hfirst
+  exact hnoEntityExecution hcore
 
 
 end SouthAfricanUniformRules
