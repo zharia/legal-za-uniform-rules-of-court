@@ -1125,3 +1125,15 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added post-transfer plan preparation/inspection, preference ordering, objection/review deadlines and transfer-certificate payout gate.
 - [x] Added 8 declarations; total Lean inventory now 2,471.
 - [ ] Remaining: exhaustive Rule 46(5) preference/reserve exceptions, detailed distribution arithmetic, Rule 46A discretion factors and full primary-source amendment-chain review.
+
+
+### Rules 59–63 and 65 — translation, filing and foreign documents — 19 December 2026
+
+- [x] Rule 59: competency certificate within six months or other proof to court; oath/affirmation before admitting judge, endorsement and inter-division registrar notice.
+- [x] Rule 60: sworn translation prima facie effect/admissibility; alternative competent certified translation only on the no-sworn-translator/interests-of-justice routes and court admission.
+- [x] Rule 61: interpreter competence and oath; discretionary competence/integrity inquiry; interpretation-cost default and official-language representative-request exception.
+- [x] Rule 62: additional judge copies, physical document standards, numbered paragraphs, represented respondent affidavit details, registrar rejection and inspection leave/good cause.
+- [x] Rule 63: no-seal certificate and specified Lesotho/Botswana/Eswatini magistrates power-of-attorney exception.
+- [x] Rule 65: foreign commissioner appointment/residence restriction and inter-division registrar notification.
+- [x] Added 18 declarations; total Lean inventory now 2,489.
+- [ ] Remaining: exhaustive statutory/Convention version proof, Rule 64/64A archive scope, Rule 66 prescription interaction and independent legal review.
