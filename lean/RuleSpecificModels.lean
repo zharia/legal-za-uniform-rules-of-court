@@ -1671,12 +1671,16 @@ structure EJusticeServiceContext where
   eJusticeService : Prop
   conventionalService : Prop
 
+/-- GN R.6975 Rule 1B(17): the conventional-method fallback for a
+    non-registered party applies only to service other than service by sheriff.
+    Rule 1B(17)(a) separately exempts sheriff service and court-ordered methods
+    from the mandatory e-Justice route when both parties are registered. -/
 def ValidEJusticeService (s : EJusticeServiceContext) : Prop :=
   (s.servingPartyRegistered ∧ s.recipientRegistered ∧
       ¬ s.sheriffService ∧ ¬ s.courtOrdersOtherMethod →
         s.eJusticeService) ∧
-    (¬ (s.servingPartyRegistered ∧ s.recipientRegistered) →
-        s.conventionalService)
+    (¬ (s.servingPartyRegistered ∧ s.recipientRegistered) ∧
+      ¬ s.sheriffService → s.conventionalService)
 
 theorem registered_user_service_uses_ejustice_unless_exception
     (s : EJusticeServiceContext)
@@ -1685,6 +1689,26 @@ theorem registered_user_service_uses_ejustice_unless_exception
     (hsheriff : ¬ s.sheriffService)
     (hnoOrder : ¬ s.courtOrdersOtherMethod) :
     s.eJusticeService := h.1 ⟨hboth.1, hboth.2, hsheriff, hnoOrder⟩
+
+theorem non_registered_party_service_uses_conventional_method_unless_sheriff
+    (s : EJusticeServiceContext)
+    (h : ValidEJusticeService s)
+    (hnotBoth : ¬ (s.servingPartyRegistered ∧ s.recipientRegistered))
+    (hsheriff : ¬ s.sheriffService) :
+    s.conventionalService := h.2 ⟨hnotBoth, hsheriff⟩
+
+/-- A sheriff-served document is not forced into the conventional fallback
+    merely because one or both parties are not registered users. -/
+theorem ejustice_sheriff_service_is_exempt_from_channel_fallback :
+    ValidEJusticeService
+      { servingPartyRegistered := False
+        recipientRegistered := False
+        sheriffService := True
+        courtOrdersOtherMethod := False
+        eJusticeService := False
+        conventionalService := False } := by
+  simp [ValidEJusticeService]
+
 
 structure Rule49LeaveApplication2026 where
   applicationMade : Prop
