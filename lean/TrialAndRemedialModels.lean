@@ -2567,4 +2567,22 @@ theorem rule67_certificate_fee_is_two_rand :
 theorem rule67_A4_order_copy_fee_is_two_rand_twenty :
     rule67FeeCents .photocopyOfA4CourtOrderPage = 220 := rfl
 
+
+/-! ## Rule 37 — pre-trial direction amendment -/
+
+structure Rule37PreTrialDirectionAmendment where
+  directionMadeBeforeCommencementOfTrial : Prop
+  directionAmended : Prop
+  amendmentMadeBeforeCommencementOfTrial : Prop
+
+def Rule37CourtMayAmendPreTrialDirection
+    (a : Rule37PreTrialDirectionAmendment) : Prop :=
+  a.directionMadeBeforeCommencementOfTrial
+
+def ValidRule37PreTrialDirectionAmendment
+    (a : Rule37PreTrialDirectionAmendment) : Prop :=
+  a.directionAmended →
+    (a.directionMadeBeforeCommencementOfTrial ∧
+      a.amendmentMadeBeforeCommencementOfTrial)
+
 end SouthAfricanUniformRules
