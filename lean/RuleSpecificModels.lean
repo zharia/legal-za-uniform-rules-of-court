@@ -9282,9 +9282,6 @@ structure Rule47SecurityForCosts where
   registrarSatisfiedOriginalSecurityNoLongerSufficient : Prop
   registrarMayIncreaseSecurityAmount : Prop
   registrarDecisionOnIncreaseIsFinal : Prop
-  personReceivesStatutoryLegalAid : Prop
-  legalAidRecipientCompelledToGiveSecurity : Prop
-  courtDirectsLegalAidRecipientToGiveSecurity : Prop
 
 def Rule47DemandCompliant (s : Rule47SecurityForCosts) : Prop :=
   s.partyEntitledAndDesiringToDemandSecurity ∧ s.proceedingsCommenced ∧
@@ -9311,11 +9308,6 @@ def Rule47SecurityFormCompliant (s : Rule47SecurityForCosts) : Prop :=
     s.partiesOtherwiseAgreeOnFormAmountOrManner) ∨
       s.registrarDirectsFormAmountAndManner
 
-def Rule47LegalAidExemption (s : Rule47SecurityForCosts) : Prop :=
-  s.personReceivesStatutoryLegalAid →
-    (s.legalAidRecipientCompelledToGiveSecurity →
-      s.courtDirectsLegalAidRecipientToGiveSecurity)
-
 def Rule47RegistrarAmountDecisionFinal (s : Rule47SecurityForCosts) : Prop :=
   s.onlyAmountContested →
     (s.registrarDeterminesAmount ∧ s.registrarDecisionOnAmountIsFinal)
@@ -9334,15 +9326,6 @@ theorem rule47_security_demand_requires_grounds_and_amount
     (h : Rule47DemandCompliant s) :
     s.groundsForSecurityStated ∧ s.amountDemandedStated :=
   ⟨h.2.2.2.1, h.2.2.2.2⟩
-
-theorem rule47_legal_aid_recipient_exempt_unless_court_directs
-    (s : Rule47SecurityForCosts)
-    (h : Rule47LegalAidExemption s)
-    (haid : s.personReceivesStatutoryLegalAid)
-    (hnodirection : ¬ s.courtDirectsLegalAidRecipientToGiveSecurity) :
-    ¬ s.legalAidRecipientCompelledToGiveSecurity := by
-  intro hcompelled
-  exact hnodirection (h haid hcompelled)
 
 theorem rule47_security_application_is_optional_not_an_automatic_stay
     (s : Rule47SecurityForCosts)
