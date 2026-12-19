@@ -660,3 +660,12 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Identified a substantive Rule-to-form mismatch: Rule 54(8)(d)(iv)–(v) requires audiovisual-coordinator contact details and DPP name/contact details, while Form 16B expressly labels State Advocate and Court Manager contact fields but no DPP or audiovisual coordinator field.
 - [x] Preserved the promulgated form transcription without silently inserting unpromulgated fields. Recorded the discrepancy in the form source audit and current Rule source baseline. The Rule model separately encodes the Rule's contact requirements.
 - [ ] The mismatch requires independent practitioner interpretation and may require a Rules Board correction. The 39-field transcription is not a substitute for resolving this legal inconsistency.
+
+
+## Rule 1B broader source proofing — GN R.6975/2025
+
+- [x] Audited the existing upload/hyperlink/outage/rejection model against Gazette Rule 1B(4)–(14) and confirmed the existing upload structure already models PDF-only uploads, formatting, locked files, maximum size/segmentation, legibility, image resolution, retention of converted originals, hard-copy custody/production and non-PDF exhibit fallback/listing.
+- [x] Corrected the Rule 1B(13) filing-receipt predicate: an e-Justice delivery/filing event now requires the system-generated notification and is deemed effective at that notification. The after-closing next-court-day rule is conditional on an e-Justice delivery/filing event.
+- [x] Expanded Rule 1B(16) service-desk predicates to include assistance with service through e-Justice of non-initiating hard copies on registered users and other required system assistance.
+- [x] Consolidated duplicate provisional models into the existing source-linked Rule 1B models; the provenance guard now targets 1,657 declarations across seven Lean modules.
+- [ ] Remaining Rule 1B legal audit: exact scope and conditionality of service desk assistance, all legacy-case conversion responsibilities in subrule (10), Rule 3 closing-time interactions, technical outage evidence and Rule 27 remedial interaction require complete negative/exception testing and independent source review.
