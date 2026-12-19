@@ -13,7 +13,7 @@ conversion and are linked to their Gazette source in the amendment register.
 |---|---|---:|---|
 | 1 | Definitions | 310 | Foundational model |
 | 1A | Electronic filing and service definitions (2026 overlay) | GN R.6975/2025 | Partial conditional e-Justice scope model; operational activation remains a factual dependency |
-| 1B | Electronic filing and service procedures (2026 overlay) | GN R.6975/2025 | Partial e-Justice filing, service, outage and user-duty model; operational scope still conditional |
+| 1B | Electronic filing and service procedures (2026 overlay) | GN R.6975/2025 | Expanded partial Rule1B e-Justice scope and operational controls |
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
 | 3 | Registrar’s office hours | 391 | Partial Rule3RegistryAccess model |
 | 3A | Admission of advocates | 401 | Partial model |
