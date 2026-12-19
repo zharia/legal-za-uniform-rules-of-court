@@ -115,3 +115,10 @@ The following is the present declaration-level mapping. It is an audit index, no
 3. Add executable positive/negative witnesses for optional respondent set-down, no-application lapse, record copy branches, omitted-record limits, special-case court override, and non-exercise of discretionary powers.
 4. Audit deadline counting and extension interaction against Rules 1, 2 and 27; Rule 49's bare day counts must not be silently converted to court days.
 5. Complete practitioner-oriented case-law review, public-guide coverage and deployed browser validation.
+
+
+### CI and source-version evidence update
+
+- Lean runs #720 failed on the duplicate model; the duplicate block was removed. The corrected seven-module builds passed in #721, #722, #723 and #724. The latest semantically updated record-model source compiled in #724; subsequent source edits only restore exact pre-existing provenance line offsets after the audited predicate refinements.
+- Pages check #1035 passed JavaScript, catalogue, navigation, accessibility, public-guide and static-asset stages, then rejected stale provenance line references. The source line layout has been restored to match the 3,017-declaration inventory; a new Pages run is required to confirm the correction.
+- GN R.7532/2026 Rule 49(13) substitution was verified in the official Gazette text at p. 262, including the 3 July 2026 commencement. The official Gazette page-image inspection remains open.
