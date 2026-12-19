@@ -1432,3 +1432,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added a negative execution-order boundary example.
 - [x] Rule 14 Lean build passed in [#50506814375](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50506814375); refreshed provenance/Pages checks passed in [#50506839049](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50506839049). The 27 new declarations bring the global inventory to 2687.
 - [ ] Rule 14 remains partial pending integrated case state, explicit status/estoppel proof linkage and adversarial timing/execution/reciprocity tests.
+
+
+## Rule 14 integrated entity proceeding — 19 December 2026
+
+- [x] Added `Rule14IntegratedProceeding` to enclose the core entity facts and supplementary interpretation, particulars, Form 8, status, execution, reciprocal, association-particulars, Rule 21 and continuation models.
+- [x] Added coherence equations linking particulars, ten-day response, Form 8/affidavit service, deemed-party status, status dispute/in-limine decision, partnership execution sequence and association particulars.
+- [x] Added projection theorem for component obligations and a negative boundary example preventing private execution before partnership assets are proceeded against.
+- [ ] Validate the integrated Rule 14 Lean build and refreshed provenance/site checks. Global declaration inventory: 2692.
+- [ ] Rule 14 remains partial pending complete status/estoppel evidentiary linkage, remaining subrule exceptions and adversarial tests.
