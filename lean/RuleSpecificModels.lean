@@ -11123,6 +11123,7 @@ def ValidRule14IntegratedProceeding
   Rule14ReciprocalApplicationsValid p.reciprocal ∧
   Rule14AssociationParticularsTimingValid p.associationParticulars ∧
   Rule14Rule21CrossReferenceValid p.rule21 ∧
+  Rule14DissolutionContinuation p.core ∧
   Rule14DissolutionContinuationForAssociationMemberValid
     p.associationContinuation ∧
   Rule14IntegratedProceedingCoherent p
@@ -11144,6 +11145,7 @@ theorem rule14_integrated_proceeding_preserves_component_obligations
     Rule14ReciprocalApplicationsValid p.reciprocal ∧
     Rule14AssociationParticularsTimingValid p.associationParticulars ∧
     Rule14Rule21CrossReferenceValid p.rule21 ∧
+    Rule14DissolutionContinuation p.core ∧
     Rule14DissolutionContinuationForAssociationMemberValid
       p.associationContinuation ∧
     Rule14IntegratedProceedingCoherent p := h
