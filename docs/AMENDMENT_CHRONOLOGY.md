@@ -12,12 +12,12 @@ The source lists GN R.5560 twice; the duplicate was normalised to one instrument
 
 This is an instrument-level chronology, not by itself a complete mapping of every instrument to every amended subrule or form.
 
-### Source-identity discrepancies requiring primary Gazette resolution
+### Historical source identity and date reconciliation
 
-Two historical identity details are not silently normalised:
+The two previously flagged records now have distinct dispositions:
 
-- **GN R.2170 / GN R.2171, Gazette 8405, 6 October 1982:** the supplied Department/SAFLII consolidation's front-matter chronology records GN R.2170, while the later official Gazette preamble in GN R.981/2010 identifies GN R.2171 for the same Gazette number and date. The AfricanLII consolidated history also records R.2170. Until Gazette 8405 itself is inspected, retain the source variant in each provenance record and do not infer which notice number is correct.
-- **GN R.3553, Gazette 2543:** the supplied consolidation's chronology gives an effective date of 1 November 1969, whereas the GN R.981/2010 preamble identifies the notice date as 17 October 1969. These may be publication/effective dates rather than a true contradiction; the original Gazette must be inspected before filling the publication-date column or changing the effective-date record.
+- **GN R.2171, Gazette 8405, 6 October 1982:** the Gazette scan reproduction shows that GN R.2170 is the separate Appellate Division rules notice, while GN R.2171 is the notice amending the Rules of the several provincial and local Divisions. The GN R.2171 text inserts Rule 43(8) and substitutes Rule 70. The consolidated chronology/impact row is corrected to R.2171. The earlier R.2170 attribution was an identity error in the supplied consolidation's chronology, not an alternative identifier for this amendment. [Gazette 8405 scan reproduction](https://media.lawlibrary.org.za/media/legislation/286614/source_file/688ea947a3c633ff/rules-regulating-the-conduct-of-the-proceedings-of-the-several-provincial-and-local-divisions-of-the-high-court-of-south-africa-amendment.pdf), notice R.2171.
+- **GN R.3553, Gazette 2543:** there is no date contradiction. The notice date/publication date is 17 October 1969; the commencement/effective date is 1 November 1969. The official later Gazette preamble identifies the former and the supplied chronology identifies the latter. The original Gazette 2543 text itself remains to be retrieved and page-proofed; do not conflate those two date fields.
 
 These are source-reconciliation tasks, not corrections to the Rules' operative text. See the official later Gazette preamble at https://www.gov.za/sites/default/files/gcis_document/201409/33689981.pdf and the supplied consolidation's source list. No date or notice number has been guessed.
  An annotation-derived impact index is now available in [AMENDMENT_IMPACT_MAP.md](AMENDMENT_IMPACT_MAP.md): it maps 107 instruments from source annotations and five later Gazette overlays, while ten older instruments remain explicitly unmapped pending primary-Gazette review. It is not an independently certified legal consolidation.
@@ -46,7 +46,7 @@ These are source-reconciliation tasks, not corrections to the Rules' operative t
 | 18 | GNR 773 | G. 8169 | Not stated in source list | 1982-04-23 — GNR 773, G. 8169 (with effect from 23 April 1982), |
 | 19 | GNR 775 | G. 8169 | Not stated in source list | 1982-04-23 — GNR 775, G. 8169 (with effect from 23 April 1982), |
 | 20 | GNR 1873 | G. 8367 | Not stated in source list | 1982-09-03 — GNR 1873, G. 8367 (with effect from 3 September 1982), |
-| 21 | GNR 2170 | G. 8405 | Not stated in source list | 1982-10-06 — GNR 2170, G. 8405 (with effect from 6 October 1982), |
+| 21 | GNR 2171 | G. 8405 | Not stated in source list | 1982-10-06 — GNR 2170, G. 8405 (with effect from 6 October 1982), |
 | 22 | GNR 645 | G. 8617 | Not stated in source list | 1983-03-25 — GNR 645, G. 8617 (with effect from 25 March 1983), |
 | 23 | GNR 841 (correction to GNR 645) | G. 8667 | Not stated in source list | 1983-04-22 — GNR 645, G. 8617 (corrected by GNR 841, G. 8667 (with effect from 22 April 1983)), |
 | 24 | GNR 1077 | G. 8719 | Not stated in source list | 1983-05-20 — GNR 1077, G. 8719 (with effect from 20 May 1983), |
