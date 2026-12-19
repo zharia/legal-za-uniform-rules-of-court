@@ -962,3 +962,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Modelled eligible personal-injury/death claims, expiry of the notice-to-defend period, affidavit amount/grounds and documentary proof, liability admission or judgment threshold, reasonable-proportion/mitigation factors, insurance or means requirement, payment/confidentiality safeguards, court consent to withdrawal, and adjustment powers.
 - [x] Added nine declarations; inventory now 2,063 declarations, including 1,041 in `RuleSpecificModels.lean`.
 - [ ] Complete the exact interim-amount cap, further applications on good cause, all subrule (10) repayment/variation/contribution alternatives, and Rule 6 procedure interactions.
+
+
+### Rules 36 and 37 — medical examinations, experts and pre-trial procedure — 19 December 2026
+
+- [x] Rule 36: modelled examination notice and 15-day lead time, own medical adviser and expense requirements, five-day objection/deemed-agreement route, medical-record production, examination report timing and party notification, expert notices/summaries (plaintiff 30/90 days; defendant 60/120 days), joint expert minute and plan/photo admission.
+- [x] Rule 37: modelled discovery within 15 days after trial-date notice, plaintiff/defendant conference notice routes, conference timing, pre-trial preparation lists, signed minutes/filed 25 days before trial, judicial conference record, costs and deviation powers.
+- [x] Added 24 declarations; inventory now 2,087 declarations, including 1,065 in `RuleSpecificModels.lean`.
+- [ ] Remaining: Rule 36 property inspection, second/final examination, detailed cost treatment and all privilege/consent exceptions; Rule 37 exhaustive minute content, every judicial direction, fee exceptions and integration with Rule 37A.
