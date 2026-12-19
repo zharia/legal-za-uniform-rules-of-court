@@ -157,3 +157,10 @@ Rule 1B now has a broader semantic model covering user obligations, document for
 The Rule 1B model now explicitly covers the six application domains in subrule (1); registered-user email/contact/24-hour update and legibility duties; receipt restrictions; PDF and non-PDF exhibit handling; hyperlink constraints; hard-copy scanning/retention; file-size segmentation and image resolution; electronic exhibit records; transition of pre-operational cases; Rule 3 closing-time treatment; conventional fallback during outages and Rule 27 relief; notification time; registrar rejection/48-hour notice/one-day resubmission; registered-user service versus conventional service; system adjudication; and the service desk's enumerated assistance duties.
 
 The text is checked against GN R.6975/2025, GG 53897, 24 December 2025, pp. 22–29 (Rules 1A and 1B), effective 30 January 2026. Remaining work is operational: map each court/division's actual activation date and system limits, verify all exceptions against deployment instructions, and add exhaustive positive/negative witnesses. The model must not treat a court as operational merely because the Gazette rule exists.
+
+
+### Rules 49–53 current appellate and review record overlay — 19 December 2026
+
+GN R.6975/2025, GG 53897, effective 30 January 2026, is now modelled alongside the pre-2026 pathways. The new current models distinguish e-Justice and conventional record routes, current leave/notice and set-down requirements, cross-appeal and lapse treatment, criminal appeal notice and address duties, magistrates' appeal record responsibility, SCA record transmission, and Rule 53 review record dispatch/access.
+
+The pre-2026 models remain explicitly version-labelled rather than being silently overwritten. Remaining work is to model every transitional/late-filing route, judicial extension, record-omission exception, incarcerated litigant edge case, and the live system/deployment conditions. The current 2026 overlay has a passing Lean build; it is not yet an independently practitioner-validated statement of every appeal scenario.
