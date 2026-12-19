@@ -578,6 +578,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule35PleadingInspection (L481)
 - inductive Rule35DefinedDocument (L490)
 
+- structure Rule35DiscoveryScope (L13487)
+- def ValidRule35DiscoveryScope (L13497)
+- structure Rule35OtherPartyUseOfUndisclosedDocument (L13505)
+- def MayUseRule35UndisclosedDocumentAsOtherParty (L13511)
+- structure Rule35RAFSection21Discovery (L13516)
+- def ValidRule35RAFSection21Discovery (L13521)
+- structure Rule35FormerPossessionLocation (L13526)
+- def ValidRule35FormerPossessionLocation (L13531)
+- structure Rule35CourtProductionDisposition (L13536)
+- def ValidRule35CourtProductionDisposition (L13541)
+
 ### lean/RuleSpecificModels.lean — Rule 36 — inspections, examinations and expert testimony
 
 **Declarations:** 36  
