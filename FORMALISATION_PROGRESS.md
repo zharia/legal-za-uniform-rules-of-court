@@ -2,7 +2,7 @@
 
 **Audit date:** 19 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted models through Rule 31; the exact Lean provenance inventory now contains 2,796 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,873 declarations across seven modules after the Rule 34 multi-party and late-acceptance refinements. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
+**Lean inventory:** 2,883 declarations across seven modules after the Rule 35 discovery-scope extension. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1546,3 +1546,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [ ] Pages/provenance/browser validation is being rerun after the first attempt exposed six missing Rule 34 declaration rows in the provenance inventory. The six rows have now been added in commit [6ecb792](https://github.com/zharia/legal-za-uniform-rules-of-court/commit/6ecb79287192c5a4d454bead59f6671544bd8869); the failed run is [#50511336722](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511336722).
 - [x] Rule 33 Lean compilation passed in [run #50511038256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511038256); Pages/browser validation remains outstanding.
 - [ ] Rule 34 remains Partial: all offeror/offeree combinations, detailed cost discretion, cross-rule effects, amendment history and adversarial tests remain open.
+
+
+## Rule 35 — discovery, inspection and production — 19 December 2026
+
+- [x] Audited the existing 30-declaration Rule 35 model against the complete supplied Rule 35 text (subrules (1)–(15)).
+- [x] Added explicit discovery scope covering relevant documents and recordings, matters not necessarily between the two parties, and possession/control now or previously; added explicit other-party use of undisclosed material, the Road Accident Fund Act section 21 route, former-possession whereabouts and court control over produced documents.
+- [x] Preserved the existing Form 11–15, 20-day discovery, 10-day further-discovery, 5-day inspection, 15-day trial-particulars, authenticity, original-production and post-appearance targeted-production models.
+- [x] Updated the ontology, Rule 35 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,883 declarations across seven modules.
+- [ ] Lean compilation and Pages/provenance/browser validation for Rule 35 are pending.
+- [ ] Rule 35 remains Partial: full privilege boundaries, every discretionary exception, costs, all third-party/cross-rule interactions, Gazette history and adversarial tests remain open.
