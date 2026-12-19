@@ -539,3 +539,9 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,954 declarations.
 - [ ] Rule 39 Lean and Pages/browser validation are pending.
 - [ ] Rule 39 remains Partial pending full third-party order, transcript remedies, transfer conditions and adversarial tests.
+
+
+### Rule 39 transcript application qualification — 19 December 2026
+
+- [x] Corrected the transcript model so a party may apply through the registrar for transcription without assuming that an order already exists; transcript preparation/certification and copy-on-payment follow the court's order.
+- [x] Provenance line references refreshed; inventory remains 2,954.
