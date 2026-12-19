@@ -535,6 +535,27 @@ Rule 32 creates a post-plea, claim-specific summary-judgment procedure. Its onto
 
 The Lean model distinguishes these routes, but remains partial. In particular, every exception, discretionary factor, cross-rule interaction, and amendment-source detail has not yet been exhaustively formalised or independently verified.
 
+### Offers, tenders and settlement consequences — Rule 34
+
+Rule 34 formalises settlement offers and tenders across actions, including specified third-party and contribution situations. The ontology distinguishes the offer, its notice, acceptance, performance and later cost consequences:
+
+- **Money offer:** in an action claiming a sum of money, the defendant may make a written unconditional or without-prejudice offer, signed by the defendant or an attorney authorised in writing.
+- **Act tender:** where performance of an act is claimed, the defendant may tender performance. Unless the act must be performed personally, an irrevocable power of attorney is executed and delivered to the registrar with the tender.
+- **Contribution or indemnity:** a party potentially liable to contribute, or a Rule 13 third party from whom relief is claimed, may offer a specific sum/proportion or a written indemnity whose conditions are fully stated. Multiple defendants and third parties may also offer settlement or performance in respect of claims between parties.
+- **Notice to all parties:** the notice identifies whether the offer is unconditional or without prejudice, the costs offered and conditions, whether claim and costs or claim only are covered, and reasons where the defendant disclaims costs liability. Such a disclaimer permits a costs-only set-down.
+- **Acceptance:** acceptance is ordinarily within 15 days after receipt of notice; later acceptance requires written consent or court order on fair conditions.
+- **Registrar handover:** after acceptance of a tender accompanied by a power of attorney, the registrar hands it to the plaintiff or attorney once satisfied that the requirements are met.
+- **Enforcement after non-performance:** failure to pay or perform within 10 days after notice of acceptance permits an application through the registrar to a judge, on five days' written notice, for judgment under the offer/tender and application costs.
+- **Notice address:** where the address differs from Rule 19(3), it must include a physical address (not a post office box or poste restante) within 25 km of the registrar and an email address if available; notice is delivered at either permitted address.
+- **Costs after acceptance:** where the offer is not in satisfaction of claim and costs, a costs order may be sought on at least five days' notice.
+- **Without-prejudice confidentiality:** the offer must not be disclosed to the court before judgment or appear on the registrar's case file; after judgment it may be relevant to costs.
+- **Reconsideration and sanction:** where a costs judgment was made in ignorance of the offer, written notice to the registrar within five days triggers fresh consideration, without removing judicial costs discretion. Improper pre-judgment disclosure may result in costs against the disclosing party even if successful.
+- **Extended application:** Rule 34 applies mutatis mutandis to motion relief, reconvention and Rule 13 third-party relief.
+
+**Canonical relationships:** `makesSettlementOffer`, `tendersPerformanceOf`, `securesPerformanceByIrrevocablePowerOfAttorney`, `offersContributionTo`, `indemnifiesOnStatedConditions`, `notifiesAllPartiesOfOffer`, `acceptsWithinOrAfterFifteenDays`, `handsOverTenderAuthorityThroughRegistrar`, `enforcesAcceptedOfferAfterDefault`, `protectsWithoutPrejudiceDisclosure`, `reconsidersCostsAfterLateNotice`, and `appliesMutatisMutandisTo`.
+
+The Rule 34 model remains partial. The detailed combinations of offeror, offeree, claim type, tendered act and cost allocation require further clause-level modelling and adversarial testing.
+
 ### Version and legal-effect invariant
 
 A current-law query must select the base text plus all overlays effective on the relevant date and jurisdiction. Historical rules, repeals, replacement tariffs and operational e-Justice status must remain separately addressable. The amendment register is a research index, not a substitute for a consolidated official rule text or independent legal review.
