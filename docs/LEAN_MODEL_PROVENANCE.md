@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2520 declarations across 188 module/section groups; 178 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2537 declarations across 188 module/section groups; 178 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 257 |
-| lean/RuleSpecificModels.lean | 1449 |
+| lean/RuleSpecificModels.lean | 1466 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 278 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2520** |
+| **Total** | **2537** |
 
 ## Declaration-by-declaration inventory
 
@@ -2907,7 +2907,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 4 — service
 
-**Declarations:** 27  
+**Declarations:** 44  
 **Rule/source references:** [Rule 4, Uniform Rules of Court, source transcription lines 461–738](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L461-L738).
 
 - inductive Rule4ServiceMethod (L5733)
@@ -2937,6 +2937,23 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule4ProofOfServiceValid (L5939)
 - theorem rule4_sheriff_service_proved_by_return (L5947)
 - theorem rule4_non_sheriff_service_requires_affidavit (L5954)
+- structure Rule4InitiatingApplicationAttorneyService (L5850)
+- def Rule4AttorneyOfRecordServicePermitted (L5855)
+- inductive Rule4ListedForeignServiceCountry (L5861)
+- structure Rule4ForeignServiceAuthority (L5876)
+- def Rule4ForeignServiceAuthorityCompliant (L5892)
+- structure Rule4ForeignServiceTransmission (L5908)
+- def Rule4ForeignServiceTransmissionCompliant (L5917)
+- structure Rule4ForeignServiceProof (L5927)
+- def Rule4ForeignServiceProofCompliant (L5939)
+- structure Rule4IncomingForeignServiceRequest (L5951)
+- def Rule4IncomingForeignServiceRequestCompliant (L5966)
+- structure Rule4ServiceProofFilingAndStateService (L5983)
+- def Rule4ServiceProofFilingAndStateServiceCompliant (L5997)
+- theorem rule4_foreign_service_requires_sworn_translation_and_certified_copy (L6011)
+- theorem rule4_incoming_foreign_request_requires_two_process_copies (L6019)
+- theorem rule4_state_service_follows_applicable_state_proceedings_law (L6026)
+- theorem rule4_service_proof_filing_trigger_requires_registrar_filing (L6033)
 
 **Proof boundary:** models selected domestic service modes, recipient qualifications, domicilium absence, corporate/partnership routes, Sunday/time restrictions, explanation/return duties, alternative court directions and proof. Foreign service, State service, incoming requests, translation/transmission and full Gazette chain remain incomplete.
 
