@@ -3708,6 +3708,48 @@ theorem rule49_registrar_setdown_requires_twenty_days_notice
       s.partiesGivenAtLeast20DaysWrittenNotice :=
   h hRecord
 
+/-! Rule 49(6)(a)(iii)–(b): confirmation of lapsing and reinstatement. -/
+structure Rule49LapseConfirmation2026 where
+  appealOrCrossAppealDeemedLapsed : Prop
+  eitherPartyAppliesForConfirmation : Prop
+  courtOrdersConfirmationOfLapse : Prop
+
+def ValidRule49LapseConfirmation2026
+    (l : Rule49LapseConfirmation2026) : Prop :=
+  (l.eitherPartyAppliesForConfirmation →
+    l.appealOrCrossAppealDeemedLapsed) ∧
+  (l.courtOrdersConfirmationOfLapse →
+    (l.appealOrCrossAppealDeemedLapsed ∧
+      l.eitherPartyAppliesForConfirmation))
+
+theorem rule49_confirmation_application_requires_lapse
+    (l : Rule49LapseConfirmation2026)
+    (h : ValidRule49LapseConfirmation2026 l)
+    (hApplication : l.eitherPartyAppliesForConfirmation) :
+    l.appealOrCrossAppealDeemedLapsed := h.1 hApplication
+
+structure Rule49Reinstatement2026 where
+  appealOrCrossAppealLapsed : Prop
+  applicationByAppellantOrCrossAppellant : Prop
+  goodCauseShown : Prop
+  courtOrdersReinstatement : Prop
+
+def ValidRule49Reinstatement2026
+    (r : Rule49Reinstatement2026) : Prop :=
+  r.courtOrdersReinstatement →
+    (r.appealOrCrossAppealLapsed ∧
+      r.applicationByAppellantOrCrossAppellant ∧
+      r.goodCauseShown)
+
+theorem rule49_reinstatement_requires_application_and_good_cause
+    (r : Rule49Reinstatement2026)
+    (h : ValidRule49Reinstatement2026 r)
+    (hReinstated : r.courtOrdersReinstatement) :
+    r.appealOrCrossAppealLapsed ∧
+      r.applicationByAppellantOrCrossAppellant ∧
+      r.goodCauseShown := h hReinstated
+
+
 
 /-! Rule 49(10), GN R.6975/2025: special-case appeal by agreement on an
     exclusively legal point, with the court retaining power to require the
