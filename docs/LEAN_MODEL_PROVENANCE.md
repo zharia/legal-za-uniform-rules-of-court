@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2948 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2954 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -13,11 +13,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/ProceduralFramework.lean | 273 |
 | lean/RuleSpecificModels.lean | 1743 |
 | lean/CivilActionSequenceModels.lean | 94 |
-| lean/TrialAndRemedialModels.lean | 350 |
+| lean/TrialAndRemedialModels.lean | 356 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2948** |
+| **Total** | **2954** |
 
 ## Declaration-by-declaration inventory
 
@@ -1949,7 +1949,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/TrialAndRemedialModels.lean — Rule 39 — trial attendance and burden
 
-**Declarations:** 36  
+**Declarations:** 42  
 **Rule/source references:** [Rule 39, source line 3430](../Uniform-Rules-of-Court.md#L3430)
 
 - structure TrialNonAppearance (L788)
@@ -1988,6 +1988,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidTrialProcedureVariation (L1020)
 - structure TrialJudgeAdvocateConference (L1024)
 - def ValidTrialJudgeAdvocateConference (L1029)
+- structure Rule39ClosingReplyLimit (L2731)
+- def ValidRule39ClosingReplyLimit (L2736)
+- structure Rule39ThirdPartyEvidenceOrder (L2740)
+- def ValidRule39ThirdPartyEvidenceOrder (L2753)
+- structure Rule39RecordCertificationAndTranscript (L2766)
+- def ValidRule39RecordCertificationAndTranscript (L2780)
 
 ### lean/TrialAndRemedialModels.lean — Rule 41 — withdrawal and settlement
 
