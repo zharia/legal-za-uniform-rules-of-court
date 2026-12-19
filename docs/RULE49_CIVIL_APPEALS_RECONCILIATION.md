@@ -110,7 +110,7 @@ The following is the present declaration-level mapping. It is an audit index, no
 
 ### Remaining substantive gaps after this crosswalk
 
-1. Complete primary-source page inspection of GN R.2642/1987, particularly the amendments affecting Rule 49(2) and (16)–(18).
+1. Complete visual page-image inspection of the relevant GN R.2642/1987 pages; the Gazette scan's extracted text has now been retrieved and reconciled for the Rule 49 amendments.
 2. Reconcile the parallel 2026 Rule 49(13) security models into one canonical state or explicitly document their different abstraction boundaries.
 3. Add executable positive/negative witnesses for optional respondent set-down, no-application lapse, record copy branches, omitted-record limits, special-case court override, and non-exercise of discretionary powers.
 4. Rule 1 expressly defines court days and requires periods expressed in days under the Rules to be computed in court days, unless context indicates otherwise. The Rule 49 model now documents this interpretation. Further work remains to test the interaction of Rule 27's general extension/abridgment/condonation powers with Rule 49's specific good-cause routes and automatic lapse.
@@ -161,3 +161,8 @@ The amendment chronology is independently corroborated by the current annotated 
 ### Rule 49(7) delivery semantics made explicit
 
 Rule 1's definition of “deliver” requires both service of copies on all parties and filing the original with the registrar. The detailed `Rule49AppealRecord2026` model already required service on all other parties, but its companion field name did not make the original-filing element explicit. Renamed that field to `recordDeliveredWithSetDownApplicationAndOriginalFiledWithRegistrar`; its validity predicate now expressly requires simultaneous delivery with the set-down application and filing of the original with the registrar, alongside service on all other parties. This is a field refinement, not a new declaration; the 3,017 declaration inventory and existing provenance line offsets are unchanged.
+
+
+### GN R.2642/1987 Gazette source recovered
+
+Recovered the full 27 November 1987 Government Gazette No. 11045 scan, reproduced by Sabinet under Government Printer copyright authority, at `https://www.lac.org.na/laws/GGsa/rsagg11045.pdf`. The Department of Justice notice appears at Gazette pp. 27–28 (PDF pages 27–28 by the scan's page sequence). Its extracted English text confirms Rule 49 amendment item 34: (a) heading; (b) Rule 49(1)(b) leave-application timing, later reasons and good-cause extension; (c) Rule 49(1)(c) 10-day reasons request; (d) Rule 49(2) full-court appeal notice within 20 days with good-cause extension; (e) Rule 49(4) cross-appeal within 10 days with good-cause extension; (f) Rule 49(6)(a) 60-day appellant set-down, 10-day respondent fallback, deemed lapse and wasted-cost application; (g) Rule 49(7)(c) registrar assignment and at least 20 days' written notice; (h) Rule 49(15) 15/10-day heads and three additional copies; and (i) Rule 49(18) urgent-appeal direction by the Judge President in consultation with parties. The English Gazette text is extracted at source lines 3649–3819. The PDF screenshot endpoint refused access to this host, so visual page-image inspection remains open; this is not a reason to discard the recovered Gazette text. The official Justice Gazette notice index and current consolidated annotation independently confirm GN R.2642/1987, GG 11045, 27 November 1987, effective 1 January 1988.
