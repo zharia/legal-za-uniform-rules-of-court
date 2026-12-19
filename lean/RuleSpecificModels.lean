@@ -13598,4 +13598,213 @@ def ValidRule36MedicalRecordCopyDuty
       (d.informationMadeAvailableWithinTenDaysIfAble ∧
         (d.copiesOrRecordsRequested → d.copiesOrRecordsProvidedOnRequest)))
 
+
+/-! ## Rule 37A — supplementary judicial case-management lifecycle -/
+
+structure Rule37AManagementTrigger where
+  noticeOfIntentionToDefendFiled : Prop
+  defendedActionCategoryDesignatedByJudgePresident : Prop
+  otherProceedingsDesignatedForManagement : Prop
+  judgePresidentDeterminesAppropriate : Prop
+  judgePresidentActsOwnAccord : Prop
+  partyRequestsManagement : Prop
+
+def ValidRule37AManagementTrigger (t : Rule37AManagementTrigger) : Prop :=
+  t.noticeOfIntentionToDefendFiled ∧
+  (t.defendedActionCategoryDesignatedByJudgePresident ∨
+    (t.otherProceedingsDesignatedForManagement ∧
+      t.judgePresidentDeterminesAppropriate ∧
+      (t.judgePresidentActsOwnAccord ∨ t.partyRequestsManagement)))
+
+structure Rule37APartyResponsibility where
+  partiesAndLegalRepresentativesPrepareProperly : Prop
+  partiesAndLegalRepresentativesComplyWithRules : Prop
+  partiesAndLegalRepresentativesActProfessionallyToExpedite : Prop
+
+def ValidRule37APartyResponsibility (r : Rule37APartyResponsibility) : Prop :=
+  r.partiesAndLegalRepresentativesPrepareProperly ∧
+  r.partiesAndLegalRepresentativesComplyWithRules ∧
+  r.partiesAndLegalRepresentativesActProfessionallyToExpedite
+
+structure Rule37ARegistrarCompliance where
+  designatedCategoryMatter : Prop
+  beforeCloseOfPleadings : Prop
+  partyFailsRuleTimeLimit : Prop
+  registrarIssuesComplianceLetter : Prop
+  partyFailsToAdhereToLetter : Prop
+  registrarRefersToDesignatedCaseManagementJudge : Prop
+
+def ValidRule37ARegistrarCompliance (r : Rule37ARegistrarCompliance) : Prop :=
+  (r.designatedCategoryMatter ∧ r.beforeCloseOfPleadings ∧
+    r.partyFailsRuleTimeLimit → r.registrarIssuesComplianceLetter) ∧
+  (r.registrarIssuesComplianceLetter ∧ r.partyFailsToAdhereToLetter →
+    r.registrarRefersToDesignatedCaseManagementJudge)
+
+structure Rule37ATrialReadinessCertification where
+  caseSubjectToJudicialManagement : Prop
+  trialDateAllocated : Prop
+  caseManagementConferenceHeld : Prop
+  judgeCertifiesTrialReady : Prop
+  caseReadyForTrial : Prop
+  NonTrialIssuesResolvedOrAddressed : Prop
+  remainingTrialIssuesAdequatelyDefined : Prop
+  Rule35CompliedIfApplicable : Prop
+  Rule36Subrule9CompliedIfApplicable : Prop
+  potentialTrialDelaysPreemptedAsPracticallyPossible : Prop
+
+def ValidRule37ATrialReadinessCertification
+    (c : Rule37ATrialReadinessCertification) : Prop :=
+  (c.judgeCertifiesTrialReady →
+    (c.caseSubjectToJudicialManagement ∧ c.caseManagementConferenceHeld ∧
+      c.caseReadyForTrial ∧ c.NonTrialIssuesResolvedOrAddressed ∧
+      c.remainingTrialIssuesAdequatelyDefined ∧
+      c.Rule35CompliedIfApplicable ∧ c.Rule36Subrule9CompliedIfApplicable ∧
+      c.potentialTrialDelaysPreemptedAsPracticallyPossible))
+
+def Rule37ACaseMayProceedToTrial (c : Rule37ATrialReadinessCertification) : Prop :=
+  ¬ c.caseSubjectToJudicialManagement ∨ c.judgeCertifiesTrialReady
+
+structure Rule37ADiscoveryDirections where
+  judgeConsidersDirectionsMayExpediteTrialReadiness : Prop
+  judgeOrdersDiscoveryDirections : Prop
+
+def Rule37AMayOrderDiscoveryDirections (d : Rule37ADiscoveryDirections) : Prop :=
+  d.judgeConsidersDirectionsMayExpediteTrialReadiness
+
+structure Rule37AConferenceNotice where
+  designatedDefendedAction : Prop
+  pleadingsClosed : Prop
+  partyAppliesForTrialDate : Prop
+  registrarIssuesElectronicNotice : Prop
+  noticeSentToRule17Or19Addresses : Prop
+  dateTimeAndPlaceSpecified : Prop
+  caseManagementJudgeIdentifiedIfAvailable : Prop
+  preTrialMeetingRequired : Prop
+  courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore : Prop
+  agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore : Prop
+
+def ValidRule37AConferenceNotice (n : Rule37AConferenceNotice) : Prop :=
+  (n.designatedDefendedAction ∧ n.pleadingsClosed ∧ n.partyAppliesForTrialDate →
+    (n.registrarIssuesElectronicNotice ∧
+      n.noticeSentToRule17Or19Addresses ∧ n.dateTimeAndPlaceSpecified ∧
+      n.caseManagementJudgeIdentifiedIfAvailable ∧ n.preTrialMeetingRequired)) ∧
+  (n.preTrialMeetingRequired →
+    (n.courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore ∧
+      n.agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore))
+
+structure Rule37AConferenceMinute where
+  recordsAgreementOrRespectivePositionsOnAllAgendaIssues : Prop
+  remainingStepsToTrialReadinessIdentified : Prop
+  mutuallyBindingTimetableForRemainingStepsSetOut : Prop
+
+def ValidRule37AConferenceMinute (m : Rule37AConferenceMinute) : Prop :=
+  m.recordsAgreementOrRespectivePositionsOnAllAgendaIssues ∧
+  (m.remainingStepsToTrialReadinessIdentified →
+    m.mutuallyBindingTimetableForRemainingStepsSetOut)
+
+structure Rule37AStatementOfIssues where
+  undisputedIssuesIdentified : Prop
+  disputedIssuesAndNatureOfDisputeIdentified : Prop
+  respectiveContentionsForEachDisputedIssueSetOut : Prop
+  judgeDispensesWithAppearanceOfOneOrAllParties : Prop
+
+def ValidRule37AStatementOfIssues (s : Rule37AStatementOfIssues) : Prop :=
+  s.undisputedIssuesIdentified ∧
+  s.disputedIssuesAndNatureOfDisputeIdentified ∧
+  s.respectiveContentionsForEachDisputedIssueSetOut
+
+def Rule37AJudgeMayDispenseWithAppearance (s : Rule37AStatementOfIssues) : Prop :=
+  s.disputedIssuesAndNatureOfDisputeIdentified
+
+structure Rule37APreTrialAgenda where
+  Rules35_36_And37Subrule6Addressed : Prop
+  admissionsAndIssueNarrowingEnquiriesAddressed : Prop
+  outstandingTrialReadinessStepsAndPeriodsAddressed : Prop
+  expertWitnessesAndSingleJointExpertFeasibilityAddressed : Prop
+  intendedWitnessesAndEvidenceNatureAddressed : Prop
+  refereeReferralPossibilityAddressed : Prop
+  electronicDiscoveryAddressed : Prop
+  videoConferenceEvidenceAddressed : Prop
+  suitableTrialDatesAndDurationAddressed : Prop
+  otherTrialReadinessMattersAddressed : Prop
+
+def ValidRule37APreTrialAgenda (a : Rule37APreTrialAgenda) : Prop :=
+  a.Rules35_36_And37Subrule6Addressed ∧
+  a.admissionsAndIssueNarrowingEnquiriesAddressed ∧
+  a.outstandingTrialReadinessStepsAndPeriodsAddressed ∧
+  a.expertWitnessesAndSingleJointExpertFeasibilityAddressed ∧
+  a.intendedWitnessesAndEvidenceNatureAddressed ∧
+  a.refereeReferralPossibilityAddressed ∧
+  a.electronicDiscoveryAddressed ∧ a.videoConferenceEvidenceAddressed ∧
+  a.suitableTrialDatesAndDurationAddressed ∧ a.otherTrialReadinessMattersAddressed
+
+structure Rule37AConferenceJudgeEngagement where
+  settlementOnAllOrSomeIssuesExplored : Prop
+  voluntaryMediationConsideredIfAppropriate : Prop
+  witnessNumbersAndRepetitionAddressed : Prop
+  issuesToBeTriedIdentifiedAndRecorded : Prop
+
+def ValidRule37AConferenceJudgeEngagement
+    (j : Rule37AConferenceJudgeEngagement) : Prop :=
+  j.settlementOnAllOrSomeIssuesExplored ∧
+  j.witnessNumbersAndRepetitionAddressed ∧
+  j.issuesToBeTriedIdentifiedAndRecorded
+
+inductive Rule37AConferenceDecision
+  | certifyTrialReady
+  | refuseCertification
+  | imposeTermsAndFurtherConference
+  | strikeFromCaseManagementRoll
+  | expediteInterlocutoryApplications
+  | separateIssuesWithoutPartyAgreement
+  | recordDecisionsAndDirectPlaintiffMinute
+  | makeCostsOrderIncludingDeBonisPropriis
+  deriving DecidableEq, Repr
+
+structure Rule37AConferenceOutcome where
+  conferenceHeld : Prop
+  decision : Rule37AConferenceDecision
+
+def ValidRule37AConferenceOutcome (o : Rule37AConferenceOutcome) : Prop :=
+  o.conferenceHeld
+
+structure Rule37AConferenceRecord where
+  minutesAndPartySubmissionsIncluded : Prop
+  judicialDirectionsIncluded : Prop
+  issuesForTrialIncluded : Prop
+  settlementDiscussionsExcluded : Prop
+  settlementOffersExcluded : Prop
+
+def ValidRule37AConferenceRecord (r : Rule37AConferenceRecord) : Prop :=
+  r.minutesAndPartySubmissionsIncluded ∧ r.judicialDirectionsIncluded ∧
+  r.issuesForTrialIncluded ∧ r.settlementDiscussionsExcluded ∧
+  r.settlementOffersExcluded
+
+structure Rule37ATrialJudgeUse where
+  caseManagementRecordInCourtFile : Prop
+  trialJudgeMayConsiderForConductOfTrial : Prop
+  trialJudgeMayConsiderForPostponement : Prop
+  trialJudgeMayConsiderForCosts : Prop
+
+def ValidRule37ATrialJudgeUse (u : Rule37ATrialJudgeUse) : Prop :=
+  u.caseManagementRecordInCourtFile →
+    (u.trialJudgeMayConsiderForConductOfTrial ∧
+      u.trialJudgeMayConsiderForPostponement ∧ u.trialJudgeMayConsiderForCosts)
+
+structure Rule37AJudgeSeparation where
+  caseManagementJudgeIsTrialJudge : Prop
+  partiesAgreeInWritingToSameJudge : Prop
+
+def ValidRule37AJudgeSeparation (j : Rule37AJudgeSeparation) : Prop :=
+  j.caseManagementJudgeIsTrialJudge → j.partiesAgreeInWritingToSameJudge
+
+structure Rule37AAdverseCosts where
+  partyFailsToAdhereToPrinciplesOrRequirements : Prop
+  adverseCostsPenaltyImposed : Prop
+  costsDeBonisPropriisAgainstRepresentativeOrOtherPerson : Prop
+  conductUnreasonablyFrustratesManagementObjectives : Prop
+
+def Rule37AMayPenaliseNonCompliance (c : Rule37AAdverseCosts) : Prop :=
+  c.partyFailsToAdhereToPrinciplesOrRequirements
+
 end SouthAfricanUniformRules
