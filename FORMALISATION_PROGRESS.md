@@ -1053,3 +1053,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added current Rule53 review notice/service, 15-day record dispatch, registrar access, applicant record portions and transcription-cost route.
 - [x] Retained prior models with explicit Pre2026 names; added 37 declarations in the current-version overlay. Inventory now 2,356 declarations, including 1,334 in RuleSpecificModels.lean.
 - [ ] Remaining: transitional cases, extension/condonation, record omission, judicial directions, all appeal-specific variants and external practitioner review.
+
+### Current 2026 appellate amendments — Rules 49–53 — 19 December 2026
+
+- [x] Preserved earlier Rules 49–52 models as explicitly pre-2026 baselines.
+- [x] Added current models reflecting GN R.6975/2025 (effective 30 January 2026): Rule 49 leave, set-down/lapse, record copies and format, omissions/special case, heads; Rule 49A electronic address/record/fee/argument/responsibility; Rule 50 40/60-day set-down, addresses, record certification/copies and heads; Rule 51 notice service and incarcerated-appellant routes; Rule 52 current SCA record copies, poverty and incarceration.
+- [x] Added Rule 53 current record service, dispatch and registrar/applicant e-Justice/email/hard-copy access routes.
+- [x] Rule 49(13) security-for-costs model reflects GN R.7532/2026 (effective 3 July 2026).
+- [x] Added 37 declarations; total Lean inventory now 2,356.
+- [ ] Remaining: all exceptions, condonation and urgent appeal routes, full negative/boundary tests, and independent legal review.
