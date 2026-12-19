@@ -1124,4 +1124,222 @@ def form21PurchaserDepositPercent : Nat := 10
 theorem form21_deposit_is_ten_percent :
     form21PurchaserDepositPercent = 10 := rfl
 
+
+/-! ## Remaining active Schedule forms outside the GN R.3397/2023 set
+
+These field inventories complete the field-slot catalogue for Forms 2, 2(A),
+2B, 2C (notice and affidavit), 9, 10, 16A, 17, 20A, 21A, 26 and Second
+Schedule Form D. Forms 16B, 25 and 27 are catalogued above.
+-/
+
+inductive AdditionalScheduleFormField
+  | f2Division | f2Applicant | f2HearingDate | f2HearingTime | f2OrderA
+  | f2OrderB | f2OrderC | f2AffidavitDeponent | f2Date | f2Attorney
+  | f2ADivision | f2AApplicant | f2ARespondent | f2AOrderPrayer
+  | f2ASupportingAffidavit | f2AServiceAddress | f2AIntentionDeadline
+  | f2AAnswerAffidavitDeadline | f2AOppositionAddress
+  | f2AUnopposedHearingDate | f2AUnopposedHearingTime | f2ADate
+  | f2AAttorney | f2ARespondentAddress | f2ARegistrar
+  | f2BDivision | f2BCaseNumber | f2BApplicant | f2BRespondent
+  | f2BJudgmentDate | f2BCosts | f2BWrittenConsentAnnexure
+  | f2BDate | f2BAttorney | f2BApplicantAddress | f2BRegistrar
+  | f2BRespondentAddress | f2BProofOfService
+  | f2CDivision | f2CCaseNumber | f2CApplicant | f2CRespondent
+  | f2CHearingDate | f2CHearingTime | f2CRescissionOrder
+  | f2CCostsPrayer | f2CSupportingAffidavit | f2CDate
+  | f2CAttorney | f2CApplicantAddress | f2CRegistrar
+  | f2CRespondentAddress | f2CProofOfService
+  | f2CAffidavitDeponent | f2CAffidavitIdentityNumber
+  | f2CAffidavitResidence | f2CApplicantCapacity
+  | f2CJudgmentDebtorIdentity | f2CReasonAffectedByJudgment
+  | f2CRespondentJudgmentCreditor | f2CPersonalKnowledge
+  | f2CStatutoryBasis | f2CDefaultJudgmentDate
+  | f2CJudgmentAmountInterestCosts | f2COrderAnnexureA
+  | f2CPaymentProofAnnexureB | f2CConsentNotObtainedReasons
+  | f2CCostsAlternative | f2CCostsReasons
+  | f2COathOrAffirmationPlace | f2COathOrAffirmationDate
+  | f2CCommissionerName | f2CCommissionerCapacity | f2CCommissionerAddress
+  | f9Division | f9CaseNumber | f9Plaintiff | f9Defendant
+  | f9DefendantAddress | f9DefendantSexOccupation | f9PlaintiffAddress
+  | f9PlaintiffSexOccupation | f9CauseOfAction | f9NoticeToDefendDays
+  | f9RegistrarAddress | f9Rule19ServiceAddress | f9Date
+  | f9Registrar | f9PlaintiffAttorney
+  | f10Division | f10CaseNumber | f10Plaintiff | f10Defendant
+  | f10DefendantAddress | f10DefendantSexOccupation | f10PlaintiffAddress
+  | f10PlaintiffSexOccupation | f10ReliefClaimed | f10ParticularsOfClaim
+  | f10NoticeToDefendDays | f10RegistrarAddress | f10Rule19ServiceAddress
+  | f10PleaOrExceptionDeadline | f10Counterclaim | f10DefaultJudgmentWarning
+  | f10Date | f10Registrar | f10PlaintiffAttorney
+  | f16ADivision | f16ACaseNumber | f16APlaintiff | f16ADefendant
+  | f16AWitnessNames | f16AWitnessSexOccupation | f16AWitnessAddress
+  | f16ADocumentsToProduce | f16AThingToProduce | f16AProductionDeadline
+  | f16APrivilegeClaim | f16APrivilegeNoticeDeadline
+  | f16AReturnAfterInspection | f16ADate | f16ARegistrar | f16AAttorney
+  | f17Division | f17CaseNumber | f17Applicant | f17Respondent
+  | f17ReplyDeadline | f17Rule6ServiceAddress | f17AdmitOrDeny
+  | f17DefenceSummary | f17Date | f17Attorney | f17ServiceAddress
+  | f20ADivision | f20ACaseNumber | f20AExecutionCreditor
+  | f20AJudgmentDebtor | f20ASheriff | f20AAttachedInventory
+  | f20AExecutionAmount | f20ACosts | f20ARule46AmendedConditionsDeadline
+  | f20ADate | f20ASheriffSignature
+  | f21ADivision | f21ACaseNumber | f21ASheriffApplicant
+  | f21APurchaser | f21AExecutionCreditor | f21AJudgmentDebtor
+  | f21APropertyDescription | f21ASaleDate | f21ACancellationRelief
+  | f21ASheriffReport | f21ADate | f21ASheriffAddress
+  | f26Division | f26CaseNumber | f26PlaintiffApplicant
+  | f26DefendantRespondent | f26PartySubmittingBill
+  | f26TaxingMasterPlace | f26InspectionAddress | f26InspectionHours
+  | f26InspectionPeriod | f26OppositionPeriod | f26ItemsObjectedTo
+  | f26ObjectionReasons | f26Date | f26Attorney | f26ServiceAddress
+  | fDExecutionSaleReference | fDExecutionCreditor | fDJudgmentDebtor
+  | fDCaseNumber | fDRegistrarOfDeeds | fDProvince
+  | fDRegisteredOwner | fDFarmDescription | fDDistrict
+  | fDExtentMorgen | fDExtentSquareRoods | fDTransferDeedNumber
+  | fDRegistrationDate | fDBonds | fDServitudes | fDGroupAreasStatus
+  | fDSearchFee | fDDate | fDRegistrarSignature
+  deriving DecidableEq, Repr
+
+def form2Fields : List AdditionalScheduleFormField :=
+  [ .f2Division, .f2Applicant, .f2HearingDate, .f2HearingTime,
+    .f2OrderA, .f2OrderB, .f2OrderC, .f2AffidavitDeponent,
+    .f2Date, .f2Attorney ]
+
+def form2AFields : List AdditionalScheduleFormField :=
+  [ .f2ADivision, .f2AApplicant, .f2ARespondent, .f2AOrderPrayer,
+    .f2ASupportingAffidavit, .f2AServiceAddress, .f2AIntentionDeadline,
+    .f2AAnswerAffidavitDeadline, .f2AOppositionAddress,
+    .f2AUnopposedHearingDate, .f2AUnopposedHearingTime, .f2ADate,
+    .f2AAttorney, .f2ARespondentAddress, .f2ARegistrar ]
+
+def form2BFields : List AdditionalScheduleFormField :=
+  [ .f2BDivision, .f2BCaseNumber, .f2BApplicant, .f2BRespondent,
+    .f2BJudgmentDate, .f2BCosts, .f2BWrittenConsentAnnexure, .f2BDate,
+    .f2BAttorney, .f2BApplicantAddress, .f2BRegistrar,
+    .f2BRespondentAddress, .f2BProofOfService ]
+
+def form2CNoticeFields : List AdditionalScheduleFormField :=
+  [ .f2CDivision, .f2CCaseNumber, .f2CApplicant, .f2CRespondent,
+    .f2CHearingDate, .f2CHearingTime, .f2CRescissionOrder, .f2CCostsPrayer,
+    .f2CSupportingAffidavit, .f2CDate, .f2CAttorney, .f2CApplicantAddress,
+    .f2CRegistrar, .f2CRespondentAddress, .f2CProofOfService ]
+
+def form2CAffidavitFields : List AdditionalScheduleFormField :=
+  [ .f2CAffidavitDeponent, .f2CAffidavitIdentityNumber, .f2CAffidavitResidence,
+    .f2CApplicantCapacity, .f2CJudgmentDebtorIdentity,
+    .f2CReasonAffectedByJudgment, .f2CRespondentJudgmentCreditor,
+    .f2CPersonalKnowledge, .f2CStatutoryBasis, .f2CDefaultJudgmentDate,
+    .f2CJudgmentAmountInterestCosts, .f2COrderAnnexureA,
+    .f2CPaymentProofAnnexureB, .f2CConsentNotObtainedReasons,
+    .f2CCostsAlternative, .f2CCostsReasons, .f2COathOrAffirmationPlace,
+    .f2COathOrAffirmationDate, .f2CCommissionerName,
+    .f2CCommissionerCapacity, .f2CCommissionerAddress ]
+
+def form9Fields : List AdditionalScheduleFormField :=
+  [ .f9Division, .f9CaseNumber, .f9Plaintiff, .f9Defendant,
+    .f9DefendantAddress, .f9DefendantSexOccupation, .f9PlaintiffAddress,
+    .f9PlaintiffSexOccupation, .f9CauseOfAction, .f9NoticeToDefendDays,
+    .f9RegistrarAddress, .f9Rule19ServiceAddress, .f9Date, .f9Registrar,
+    .f9PlaintiffAttorney ]
+
+def form10Fields : List AdditionalScheduleFormField :=
+  [ .f10Division, .f10CaseNumber, .f10Plaintiff, .f10Defendant,
+    .f10DefendantAddress, .f10DefendantSexOccupation, .f10PlaintiffAddress,
+    .f10PlaintiffSexOccupation, .f10ReliefClaimed, .f10ParticularsOfClaim,
+    .f10NoticeToDefendDays, .f10RegistrarAddress, .f10Rule19ServiceAddress,
+    .f10PleaOrExceptionDeadline, .f10Counterclaim, .f10DefaultJudgmentWarning,
+    .f10Date, .f10Registrar, .f10PlaintiffAttorney ]
+
+def form16AFields : List AdditionalScheduleFormField :=
+  [ .f16ADivision, .f16ACaseNumber, .f16APlaintiff, .f16ADefendant,
+    .f16AWitnessNames, .f16AWitnessSexOccupation, .f16AWitnessAddress,
+    .f16ADocumentsToProduce, .f16AThingToProduce, .f16AProductionDeadline,
+    .f16APrivilegeClaim, .f16APrivilegeNoticeDeadline,
+    .f16AReturnAfterInspection, .f16ADate, .f16ARegistrar, .f16AAttorney ]
+
+def form17Fields : List AdditionalScheduleFormField :=
+  [ .f17Division, .f17CaseNumber, .f17Applicant, .f17Respondent,
+    .f17ReplyDeadline, .f17Rule6ServiceAddress, .f17AdmitOrDeny,
+    .f17DefenceSummary, .f17Date, .f17Attorney, .f17ServiceAddress ]
+
+def form20AFields : List AdditionalScheduleFormField :=
+  [ .f20ADivision, .f20ACaseNumber, .f20AExecutionCreditor,
+    .f20AJudgmentDebtor, .f20ASheriff, .f20AAttachedInventory,
+    .f20AExecutionAmount, .f20ACosts, .f20ARule46AmendedConditionsDeadline,
+    .f20ADate, .f20ASheriffSignature ]
+
+def form21AFields : List AdditionalScheduleFormField :=
+  [ .f21ADivision, .f21ACaseNumber, .f21ASheriffApplicant, .f21APurchaser,
+    .f21AExecutionCreditor, .f21AJudgmentDebtor, .f21APropertyDescription,
+    .f21ASaleDate, .f21ACancellationRelief, .f21ASheriffReport,
+    .f21ADate, .f21ASheriffAddress ]
+
+def form26Fields : List AdditionalScheduleFormField :=
+  [ .f26Division, .f26CaseNumber, .f26PlaintiffApplicant,
+    .f26DefendantRespondent, .f26PartySubmittingBill, .f26TaxingMasterPlace,
+    .f26InspectionAddress, .f26InspectionHours, .f26InspectionPeriod,
+    .f26OppositionPeriod, .f26ItemsObjectedTo, .f26ObjectionReasons,
+    .f26Date, .f26Attorney, .f26ServiceAddress ]
+
+def formDFields : List AdditionalScheduleFormField :=
+  [ .fDExecutionSaleReference, .fDExecutionCreditor, .fDJudgmentDebtor,
+    .fDCaseNumber, .fDRegistrarOfDeeds, .fDProvince, .fDRegisteredOwner,
+    .fDFarmDescription, .fDDistrict, .fDExtentMorgen, .fDExtentSquareRoods,
+    .fDTransferDeedNumber, .fDRegistrationDate, .fDBonds, .fDServitudes,
+    .fDGroupAreasStatus, .fDSearchFee, .fDDate, .fDRegistrarSignature ]
+
+theorem additional_form2_fields_are_complete_and_unique :
+    form2Fields.length = 10 ∧ form2Fields.Nodup := by decide
+theorem additional_form2a_fields_are_complete_and_unique :
+    form2AFields.length = 15 ∧ form2AFields.Nodup := by decide
+theorem additional_form2b_fields_are_complete_and_unique :
+    form2BFields.length = 13 ∧ form2BFields.Nodup := by decide
+theorem additional_form2c_notice_fields_are_complete_and_unique :
+    form2CNoticeFields.length = 15 ∧ form2CNoticeFields.Nodup := by decide
+theorem additional_form2c_affidavit_fields_are_complete_and_unique :
+    form2CAffidavitFields.length = 21 ∧ form2CAffidavitFields.Nodup := by decide
+theorem additional_form9_fields_are_complete_and_unique :
+    form9Fields.length = 15 ∧ form9Fields.Nodup := by decide
+theorem additional_form10_fields_are_complete_and_unique :
+    form10Fields.length = 19 ∧ form10Fields.Nodup := by decide
+theorem additional_form16a_fields_are_complete_and_unique :
+    form16AFields.length = 16 ∧ form16AFields.Nodup := by decide
+theorem additional_form17_fields_are_complete_and_unique :
+    form17Fields.length = 11 ∧ form17Fields.Nodup := by decide
+theorem additional_form20a_fields_are_complete_and_unique :
+    form20AFields.length = 11 ∧ form20AFields.Nodup := by decide
+theorem additional_form21a_fields_are_complete_and_unique :
+    form21AFields.length = 12 ∧ form21AFields.Nodup := by decide
+theorem additional_form26_fields_are_complete_and_unique :
+    form26Fields.length = 15 ∧ form26Fields.Nodup := by decide
+theorem additional_formD_fields_are_complete_and_unique :
+    formDFields.length = 19 ∧ formDFields.Nodup := by decide
+
+def form2AResponseAffidavitDeadlineDays : Nat := 15
+theorem form2a_respondent_answer_affidavit_deadline_is_fifteen_days :
+    form2AResponseAffidavitDeadlineDays = 15 := rfl
+
+def form16AProductionDeadlineDays : Nat := 10
+theorem form16a_document_production_deadline_is_ten_days :
+    form16AProductionDeadlineDays = 10 := rfl
+
+def form16APrivilegeNoticeDeadlineDays : Nat := 5
+theorem form16a_privilege_notice_deadline_is_five_days :
+    form16APrivilegeNoticeDeadlineDays = 5 := rfl
+
+def form17ReplyDeadlineDays : Nat := 10
+theorem form17_rule43_reply_deadline_is_ten_days :
+    form17ReplyDeadlineDays = 10 := rfl
+
+def form20AAmendedConditionsMinimumDays : Nat := 25
+theorem form20a_amended_sale_conditions_require_twenty_five_days :
+    form20AAmendedConditionsMinimumDays = 25 := rfl
+
+def form26InspectionPeriodDays : Nat := 10
+theorem form26_bill_inspection_period_is_ten_days :
+    form26InspectionPeriodDays = 10 := rfl
+
+def form26OppositionPeriodAfterInspectionDays : Nat := 10
+theorem form26_opposition_period_after_inspection_is_ten_days :
+    form26OppositionPeriodAfterInspectionDays = 10 := rfl
+
 end SouthAfricanUniformRules
