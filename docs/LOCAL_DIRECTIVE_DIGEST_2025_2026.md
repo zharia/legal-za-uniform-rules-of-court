@@ -72,15 +72,35 @@ The directive implements Court Online but retains a hybrid manual/digital system
 
 The PDF contents identify procedures for registration, urgent applications, ordinary enrolment, existing CaseLines matters, trial procedure, return dates, set-downs, orders/judgments, taxation, leave to appeal and Court Online downtime. The Judiciary-hosted PDF is image-only in available text extraction; this summary is limited to the official index and searchable page 2. Full image transcription of all 25 pages and annexures remains required before modelling every deadline or declaring the directive fully ingested.
 
+## Free State — Practice Directive 1/2021: NCA default judgments
+
+**Official source:** [Judge President's Practice Directive 1/2021 (one-page Judiciary PDF)](https://www.judiciary.org.za/images/Directives/Directives_-_April_2020/High_Court_of_South_Africa/Free_State_Division/Judge_President_Practice_Directive_1-2021.pdf).  
+**Official index:** [Free State directives](https://www.judiciary.org.za/index.php/courts/high-courts/free-state-division-of-the-high-court/directives).  
+**Date:** 30 November 2021; effective immediately.
+
+The directive applies to Rule 31(5) default-judgment applications pertaining to the National Credit Act 34 of 2005. Such applications are no longer considered by the Registrar's office and must be placed directly on the motion-court roll by notice of set down. The directive contains no residential-property exception in its text.
+
+**Rule crosswalk:** Rule 31(5); Rule 46 must be considered independently where residential property is involved.
+
+## Limpopo — Judge President's Practice Directive 6/2022: NCA default judgments
+
+**Official source:** [Practice Directive 6/2022 (two-page Judiciary PDF)](https://www.judiciary.org.za/images/Directives/Directives_-_April_2020/High_Court_of_South_Africa/Limpopo_Division/Limpopo_Division_of_the_High_Court_Judge_Presidents_Practice_Directive_No.6_of_2022.pdf).  
+**Official index:** [Limpopo directives](https://www.judiciary.org.za/index.php/courts/high-courts/limpopo-division-of-the-high-court/directives).  
+**Dated:** 2 June 2022; effective 7 June 2022.
+
+The directive reverses the prior Limpopo position under which NCA-related Rule 31(5) default-judgment applications were placed on the motion-court roll. It directs the Registrar to grant such default judgments, except special cases involving residential property where Rule 46 applies. The directive records that the Division adopted the approach in *Nedbank Limited v Mollentze*, case 2757/2021, delivered by the Mpumalanga High Court on 23 March 2022.
+
+**Rule crosswalk:** Rules 31(5) and 46. This is a division-specific routing rule; it does not amend the national Rule 31(5).
+
 ## Remaining Division-level source boundary
 
 | Division | Latest source found | Status |
 |---|---|---|
 | Gauteng | Consolidated Practice Directive 1/2024, amended 12 June 2024, plus numerous 2025–2026 subsidiary directions and roll notices. | Consolidated instrument identified; subsidiary directions, including mediation, commercial court, seat and term-specific directions, need full impact mapping. |
-| Free State | Judge President's Practice Directive 1/2021 on official index. | Currentness and later unindexed/circular directions must be verified; complete current manual not established. |
-| Limpopo | Practice Directive No. 6 of 2022 and other subject-specific directions. | Complete current consolidated manual and seat-specific Thohoyandou directions not established. |
-| Western Cape | Judiciary index lists 21 August 2026 replacement/addition directions, effective 5 October 2026. | Official PDF not retrieved from Judiciary index in this pass. A secondary reproduction exists but is not treated as authoritative. Do not implement from the secondary copy. |
+| Western Cape | The official Judiciary directives index currently exposes entries through 2022; a secondary reproduction claims replacement/additions dated 21 August 2026, effective 5 October 2026. | The 2026 instrument has not been retrieved from an official Judiciary source. The secondary reproduction is not treated as authoritative. Do not implement from it. |
 | North West | Amendment 1 of 2026 and 1 October 2024 base directive. | See LOCAL_DIRECTIVE_NORTH_WEST_2026.md; certified archive/source discrepancy and remaining annexures still require closure. |
+| Free State | Practice Directive 1/2021. | The NCA Rule 31(5) route is now transcribed and modelled; the official index does not establish a complete current practice manual or all later seat-specific directions. |
+| Limpopo | Practice Directive 6/2022. | The NCA Rule 31(5)/Rule 46 exception is now transcribed and modelled; the official index does not establish a complete current practice manual or all later seat-specific directions. |
 
 ## Modelling and precedence controls
 
