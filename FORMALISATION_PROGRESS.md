@@ -1586,7 +1586,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Preserved the separate judge-in-chambers extension route, required timetable and written trial-setdown application date, and referral to a Rule 37A case-management judge after extension.
 - [x] Updated the ontology, Rule 37B semantic register and M0 matrix. No new declarations were added; inventory remains 2,925.
 - [x] Lean compilation and unfinished-proof checks passed in [run #50512655786](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512655786). The model deliberately does not impose an amendment deadline absent express wording.
-- [ ] Pages/provenance/browser validation is queued in [run #50512771928](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512771928).
+- [x] Pages/provenance/browser validation passed in [run #50512771928](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512771928).
 - [ ] Rule 37B remains Partial pending integration with actual file state, all extension conditions/costs and adversarial state-transition tests.
 
 
@@ -1594,7 +1594,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 - [x] Added an explicit model of the Rule 37(11) power to amend a pre-trial direction made before commencement of trial, including the timing boundary.
 - [x] Updated the Rule 37 semantic register, M0 matrix, ontology, provenance and exact-count guard. Inventory: 2,928 declarations.
-- [x] Initial Rule 37B Lean compilation passed in [run #50512447753](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512447753).
+- [x] Rule 37B Lean compilation passed in [run #50512447753](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512447753); the archive-state correction is also included in later successful Rule 37 builds.
 - [ ] Pages/provenance/browser validation is being rerun after [run #50512613613](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512613613) found that the three Rule 37(11) declarations had been assigned to the wrong Lean module in the provenance file. They are now correctly recorded under `TrialAndRemedialModels.lean`.
 - [ ] Rule 37 remains Partial pending full minute-content and Rule 37A/local-directive integration and adversarial tests.
 
@@ -1604,5 +1604,6 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Expanded the existing Rule 38 model to cover document and thing subpoenas, registrar-held production, inspection and return, privilege exceptions, commission applications and subpoenas, examination modes, admissibility objections, certified commission records and audiovisual evidence orders.
 - [x] Corrected two conditions: affidavit evidence now requires sufficient reason as well as the cross-examination safeguard; document/thing return is tied to completion of inspection and copying rather than imposed prematurely.
 - [x] Updated the ontology, Rule 38 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,948 declarations across seven modules.
-- [ ] Lean compilation and Pages/provenance/browser validation for Rule 38 are pending.
+- [x] Lean compilation and unfinished-proof checks passed in [run #50512964623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512964623).
+- [ ] Pages/provenance/browser validation is running in [run #50513085948](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513085948).
 - [ ] Rule 38 remains Partial: commission terms, remedies/costs, privilege disputes, cross-rule dependencies and adversarial tests remain open.
