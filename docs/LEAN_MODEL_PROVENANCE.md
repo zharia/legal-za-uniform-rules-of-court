@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1761 declarations across 139 module/section groups; 129 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1762 declarations across 139 module/section groups; 129 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 745 |
+| lean/RuleSpecificModels.lean | 746 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 188 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1761** |
+| **Total** | **1762** |
 
 ## Declaration-by-declaration inventory
 
@@ -744,7 +744,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — 2025 e-Justice amendments — Rules 1, 1A and 1B
 
-**Declarations:** 20  
+**Declarations:** 26  
 **Rule/source references:** [GN R.6975/2025, GG 53897, pp. 21–27](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1, historical base source line 310](../Uniform-Rules-of-Court.md#L310)
 
 - inductive CourtFilingChannel (L1586)
@@ -1157,7 +1157,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 49 — appeal set-down and record controls
 
-**Declarations:** 47  
+**Declarations:** 44  
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796)
 
 - structure Rule49SetDown2026 (L3560)
@@ -1235,7 +1235,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
 
-**Declarations:** 51  
+**Declarations:** 54  
 **Rule/source references:** [GN R.6975/2025, GG 53897, pp. 33–41](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rules 49A, 50–53 and 62, historical base source](../Uniform-Rules-of-Court.md#L4986)
 
 - structure Rule49ACriminalAppealNotice2026 (L4114)
@@ -1288,54 +1288,55 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure EJusticeRegisteredUserReceipt2026 (L5082)
 - def ValidEJusticeRegisteredUserReceipt2026 (L5092)
 - theorem ejustice_registered_user_receipt_is_limited_to_matter_party_or_on_record (L5103)
-- theorem ejustice_registered_email_service_is_deemed_service (L5110)
-- structure EJusticeAdjudication2026 (L5118)
-- def ValidEJusticeAdjudication2026 (L5123)
+- theorem ejustice_registrar_transmission_requires_registered_recipient (L5110)
+- theorem ejustice_registered_email_service_is_deemed_service (L5116)
+- structure EJusticeAdjudication2026 (L5124)
+- def ValidEJusticeAdjudication2026 (L5129)
 
 ### lean/RuleSpecificModels.lean — 2026 amendments — Rule 49(13), Rule 54 and Form 16B
 
 **Declarations:** 23  
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [Rule 54 historical base line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7531/2026, GG 54757, pp. 238–246](CURRENT_RULE_SOURCE_BASELINE.md#rule-54-primary-source-proof-note--gn-r75312026); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf); [GN R.7531/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
 
-- structure Rule49AppealSecurityApplication2026 (L5132)
-- def ValidRule49AppealSecurityApplication2026 (L5139)
-- theorem rule49_security_requires_good_cause_application (L5149)
-- theorem rule49_security_order_requires_prior_application_and_registrar_assessment (L5157)
-- inductive Rule54IndictmentIssuer2026 (L5166)
-- structure Rule54IndictmentProcess2026 (L5172)
-- def ValidRule54IndictmentProcess2026 (L5184)
-- inductive Rule54SubpoenaIssuer2026 (L5199)
-- inductive Rule54SubpoenaServiceMethod2026 (L5205)
-- inductive Rule54AgreedCopyTransmission2026 (L5213)
-- structure Rule54CriminalSubpoena2026 (L5222)
-- def Rule54ServiceMethodConditions2026 (L5254)
-- def ValidRule54CriminalSubpoena2026 (L5264)
-- theorem rule54_substituted_service_requires_qualified_recipient (L5294)
-- theorem rule54_affixing_requires_closed_premises (L5305)
-- theorem rule54_qualified_recipient_route_has_only_recipient_conditions (L5317)
-- theorem rule54_audiovisual_link_requires_contact_and_proof (L5328)
-- structure Rule54ChangeOfTrialPlace2026 (L5339)
-- def ValidRule54ChangeOfTrialPlace2026 (L5345)
-- structure Rule54CommittedForSentence2026 (L5353)
-- def ValidRule54CommittedForSentence2026 (L5358)
-- structure Rule54UnpaidContemptFineWarrant2026 (L5363)
-- def ValidRule54UnpaidContemptFineWarrant2026 (L5370)
+- structure Rule49AppealSecurityApplication2026 (L5138)
+- def ValidRule49AppealSecurityApplication2026 (L5145)
+- theorem rule49_security_requires_good_cause_application (L5155)
+- theorem rule49_security_order_requires_prior_application_and_registrar_assessment (L5163)
+- inductive Rule54IndictmentIssuer2026 (L5172)
+- structure Rule54IndictmentProcess2026 (L5178)
+- def ValidRule54IndictmentProcess2026 (L5190)
+- inductive Rule54SubpoenaIssuer2026 (L5205)
+- inductive Rule54SubpoenaServiceMethod2026 (L5211)
+- inductive Rule54AgreedCopyTransmission2026 (L5219)
+- structure Rule54CriminalSubpoena2026 (L5228)
+- def Rule54ServiceMethodConditions2026 (L5260)
+- def ValidRule54CriminalSubpoena2026 (L5270)
+- theorem rule54_substituted_service_requires_qualified_recipient (L5300)
+- theorem rule54_affixing_requires_closed_premises (L5311)
+- theorem rule54_qualified_recipient_route_has_only_recipient_conditions (L5323)
+- theorem rule54_audiovisual_link_requires_contact_and_proof (L5334)
+- structure Rule54ChangeOfTrialPlace2026 (L5345)
+- def ValidRule54ChangeOfTrialPlace2026 (L5351)
+- structure Rule54CommittedForSentence2026 (L5359)
+- def ValidRule54CommittedForSentence2026 (L5364)
+- structure Rule54UnpaidContemptFineWarrant2026 (L5369)
+- def ValidRule54UnpaidContemptFineWarrant2026 (L5376)
 
 ### lean/RuleSpecificModels.lean — Rule 1 — class action definition inserted by GN R.6504
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
-- structure ClassActionDefinition2025 (L5383)
-- def ValidClassActionDefinition2025 (L5390)
+- structure ClassActionDefinition2025 (L5389)
+- def ValidClassActionDefinition2025 (L5396)
 
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation election notices
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 
-- structure Rule41AMediationElectionNotice2025 (L5403)
-- def ValidRule41AMediationElectionNotice2025 (L5414)
+- structure Rule41AMediationElectionNotice2025 (L5409)
+- def ValidRule41AMediationElectionNotice2025 (L5420)
 
 ### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
 
