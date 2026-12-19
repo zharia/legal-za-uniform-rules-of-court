@@ -372,3 +372,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Added a negative boundary test preventing private execution before partnership assets are proceeded against.
 - [x] Rule 14 Lean build passed in [#50506814375](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50506814375); provenance/Pages passed in [#50506839049](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50506839049). Global declaration inventory: 2,687.
 - [ ] Integrate the supplementary models and complete status/estoppel/execution edge cases. Rule 14 remains partial.
+
+
+### Rule 14 integrated entity proceeding — 19 December 2026
+
+- [x] Added the integrated entity-proceeding record and cross-model coherence constraints.
+- [x] Added the private-execution sequencing theorem and negative boundary example.
+- [ ] Validate integrated Rule 14 Lean build and provenance/site checks. Global declaration inventory: 2692.
+- [ ] Complete status/estoppel evidence linkage and adversarial execution/reciprocity tests; Rule 14 remains partial.
