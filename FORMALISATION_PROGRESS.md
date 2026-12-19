@@ -1,8 +1,8 @@
 # Formalisation progress
 
 **Audit date:** 19 December 2026  
-**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted models through Rule 31; the exact Lean provenance inventory now contains 2,796 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,974 declarations across seven modules after the Rule 40 indigent-assistance expansion. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
+**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted formalisation through Rule 44; the exact Lean provenance inventory now contains 2,983 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
+**Lean inventory:** 2,983 declarations across seven modules after the Rule 44 continuation-permission refinement. The latest previously verified Rule 43 Lean and Pages/browser validations passed in runs [#50517676534](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517676534) and [#50517765910](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517765910). Validation of the Rule 44 commits is pending; do not treat those earlier runs as validation of the current head.  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1683,3 +1683,19 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Lean formalisation and unfinished-proof guard passed in [run #50517676534](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517676534).
 - [ ] Pages/provenance/browser validation is running in [run #50517765910](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50517765910); do not close the site-validation item until it completes.
 - [ ] Rule 43 remains Partial: the attorney-of-record service exception, exact registrar timing, detailed judicial discretion/remedy boundaries, complete amendment-chain and Gazette page-image proof, and independent practitioner review remain open.
+## Rule 44 — divorce actions and annulment — 19 December 2026
+
+**Milestone:** M3 — trial, remedies, appeal and review.  
+**Source basis:** supplied 4 July 2025 consolidation, Rule 44(1)–(2), source transcription lines 3915–3927. The source annotation identifies substitutions by GN R.2164/1987 (GG 10958), GN R.2642/1987 (GG 11045) and GN R.781/2015 (GG 39148). These instrument identities and annotations are recorded as supplied-source evidence; the operative Gazette clauses, page images, commencement/supersession chain and any transitional effect have not been independently verified in this batch.
+
+- [x] Retained the default rule that process claiming divorce or nullity must be served personally unless the court authorises another method.
+- [x] Separated Rule 44(2) eligibility (an undefended divorce/nullity claim **and** postponement) from the consequence.
+- [x] Corrected the consequence from an asserted actual continuation to permission for continuation before another court. The rule says proceedings *may* continue; the model no longer treats continuation as compulsory.
+- [x] Added a negative eligibility theorem: a defended claim or a claim that has not been postponed does not satisfy the Rule 44(2) gateway.
+- [x] Added an evidence-independence theorem: where the claim is eligible, permission remains available notwithstanding that evidence has already been given.
+- [x] Updated the canonical ontology, semantic register, M0 matrix, source coverage index, Lean declaration provenance and exact-count guard. The seven-module inventory is now 2,983 declarations.
+- [ ] Run and inspect the Lean build, unfinished-proof/axiom guard, Pages source/provenance checks and browser suite against the Rule 44 commits.
+- [ ] Verify GN R.2164/1987, GN R.2642/1987 and GN R.781/2015 against primary Gazette pages; confirm exact amendment scope and effective/supersession history.
+- [ ] Complete Rule 44 service exception and full divorce-action cross-rule procedure review; add broader negative/boundary cases and independent practitioner review.
+
+**Model boundary:** lean/RuleSpecificModels.lean contains the integrated service/continuation model. The older MatrimonialProcessService in lean/TrialAndRemedialModels.lean is retained as a service-only legacy subset and is separately provenance-indexed. Neither model purports to encode all divorce procedure, substantive matrimonial law or every service exception.
