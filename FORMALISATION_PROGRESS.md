@@ -895,7 +895,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 ### Rule 2 semantic formalisation and source verification — 19 December 2026
 
-- [x] Checked the current substituted Rule 2(1)–(5) text against GN R.1343/2019, GG 42773, Gazette pp. 30–31, using the official Department of Justice Gazette PDF. The notice identifies commencement on 22 November 2019.
+- [x] Checked the current substituted Rule 2(1)–(5) text against GN R.1343/2019, GG 42773, Gazette pp. 30–31, using the official Department of Justice Gazette PDF. The consolidated amendment annotation gives 22 November 2019 as the commencement date; the retrieved Gazette PDF text itself did not independently expose that date.
 - [x] Added `Rule2CourtSittings` and `ValidRule2CourtSittings` in `lean/RuleSpecificModels.lean`. The model distinguishes Chief Justice determination and cumulative notice duties; forward commencement and backward expiry adjustment on non-court days; recess suspension with minimum judicial availability; Judge President-directed sittings; and conditional time/place powers, including recess and the Superior Courts Act 2013 s 6(7) route.
 - [x] Added theorem projections for each major obligation/power and explicit discretionary-power predicates. Court-day arithmetic is deliberately delegated to Rule 1 and the public-holiday calendar rather than duplicated.
 - [x] Updated the 91-Rule semantic register, declaration-level provenance inventory, module README, completion boundary and CI count guard. The seven-module Lean declaration inventory now contains 1,799 declarations, including 777 in `RuleSpecificModels.lean`.
