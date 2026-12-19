@@ -8692,7 +8692,7 @@ theorem rule49a_criminal_appeal_requires_dpp_and_registrar_address_notice
     (h : Rule49ACriminalAppealCompliant a)
     (hleave : a.leaveGrantedUnderCriminalProcedureAct) :
     a.noticeDeliveredToRegistrar ∧ a.noticeDeliveredToDirectorOfPublicProsecutions :=
-  ⟨(h hleave).2.1.1, (h hleave).2.1.2⟩
+  ⟨(h hleave).2.1, (h hleave).2.2.1⟩
 
 structure Rule50MagistratesCivilAppeal where
   appealNoted : Prop
@@ -8715,9 +8715,10 @@ structure Rule50MagistratesCivilAppeal where
 
 def Rule50AppealProsecutionCompliant (a : Rule50MagistratesCivilAppeal) : Prop :=
   a.appealNoted →
-    (a.appealProsecutedWithinSixtyDays ∧
+    ((a.appealProsecutedWithinSixtyDays ∧ ¬ a.appealLapsed) ∨
+      (¬ a.appealProsecutedWithinSixtyDays ∧ a.appealLapsed)) ∧
       (a.crossAppealNoted → a.appealProsecuted) ∧
-      (a.appealLapsed → a.crossAppealSetDownWithinTwentyDaysAfterLapse))
+      (a.appealLapsed → a.crossAppealSetDownWithinTwentyDaysAfterLapse)
 
 def Rule50SetDownCompliant (a : Rule50MagistratesCivilAppeal) : Prop :=
   (a.appellantAppliesForHearingWithinFortyDays ∨
@@ -8733,8 +8734,12 @@ def Rule50RecordCompliant (a : Rule50MagistratesCivilAppeal) : Prop :=
 theorem rule50_appeal_lapses_if_not_prosecuted_within_sixty_days
     (a : Rule50MagistratesCivilAppeal)
     (h : Rule50AppealProsecutionCompliant a)
-    (hnotprosecuted : ¬ a.appealProsecutedWithinSixtyDays) :
-    ¬ a.appealProsecutedWithinSixtyDays := hnotprosecuted
+    (hnotprosecuted : ¬ a.appealProsecutedWithinSixtyDays)
+    (hnoted : a.appealNoted) :
+    a.appealLapsed := by
+  rcases (h hnoted).1 with hprosecuted | hlapsed
+  · exact False.elim (hnotprosecuted hprosecuted.1)
+  · exact hlapsed.2
 
 structure Rule51MagistratesCriminalAppeal where
   convictedPersonAppealsConvictionSentenceOrOrder : Prop
@@ -8802,7 +8807,7 @@ theorem rule52_abbreviated_record_requires_appellant_and_state_agreement
     (h : Rule52RecordTransmissionCompliant r)
     (habbreviated : r.appellantAndStateAgreeToAbbreviatedRecord) :
     r.abbreviatedRecordCopiesCertified :=
-  (h.2.2.2.2.2.1 habbreviated)
+  (h.2.2.2.2.1 habbreviated)
 
 
 
