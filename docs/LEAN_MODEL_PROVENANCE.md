@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2540 declarations across 188 module/section groups; 178 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2556 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -10,14 +10,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 | Module | Declaration count |
 |---|---:|
-| lean/ProceduralFramework.lean | 257 |
+| lean/ProceduralFramework.lean | 273 |
 | lean/RuleSpecificModels.lean | 1469 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 278 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2540** |
+| **Total** | **2556** |
 
 ## Declaration-by-declaration inventory
 
@@ -2904,6 +2904,38 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule10a_rules_board_challenge_requires_contemporaneous_notice_and_documents (L5648)
 
 **Proof boundary:** captures mandatory joinder of responsible provincial/national executive authorities for a validity challenge and contemporaneous Rules Board notice/document service where a Board rule is challenged. It does not model constitutional standing, jurisdiction or substantive validity.
+
+### lean/ProceduralFramework.lean — Rule 2 — terms, sessions, recess and special sittings
+
+**Declarations:** 12  
+**Rule/source references:** [Rule 2, Uniform Rules of Court, source transcription lines 358–391](../Uniform-Rules-of-Court.md#L358-L391); the 2021–2036 term-window data is separately represented in the procedural framework.
+
+- structure Rule2TermNotice (L451)
+- def Rule2TermNoticeCompliant (L456)
+- structure Rule2TermBoundaryAdjustment (L461)
+- def Rule2TermBoundaryCompliant (L469)
+- structure Rule2RecessCoverage (L477)
+- def Rule2RecessCoverageCompliant (L485)
+- structure Rule2SpecialSitting (L493)
+- def Rule2SpecialSittingPermitted (L502)
+- theorem rule2_term_notice_requires_gazette_and_registrar_board_copy (L540)
+- theorem rule2_non_court_commencement_rolls_forward (L547)
+- theorem rule2_non_court_end_rolls_back (L554)
+- theorem rule2_recess_requires_judge_availability (L561)
+
+**Proof boundary:** models Gazette/public-board notice, court-day adjustment of term boundaries, recess suspension and judge availability, and Judge President special-time/place directions. The annual term dates are data-backed separately; complete historic Gazette schedule reconciliation remains open.
+
+### lean/ProceduralFramework.lean — Rule 3 — registrar office hours
+
+**Declarations:** 4  
+**Rule/source references:** [Rule 3, Uniform Rules of Court, source transcription lines 392–399](../Uniform-Rules-of-Court.md#L392-L399).
+
+- inductive Rule3RegistrarTask (L511)
+- structure Rule3RegistrarOfficeHours (L517)
+- def Rule3RegistrarOfficeHoursCompliant (L528)
+- theorem rule3_judge_direction_requires_registrar_acceptance (L568)
+
+**Proof boundary:** distinguishes ordinary business and notice-of-intention-to-defend hours from the shorter process/other-document filing window, excludes weekends/public holidays from ordinary hours, and preserves exceptional-circumstance and mandatory judge-direction acceptance. Actual registrar practice and division-specific notices remain outside this Rule text model.
 
 ### lean/RuleSpecificModels.lean — Rule 4 — service
 
