@@ -645,7 +645,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 37 — pre-trial conference
 
-**Declarations:** 21  
+**Declarations:** 24  
 **Rule/source references:** [Rule 37, Uniform Rules of Court, source transcription lines 2907–3010](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2907-L3010).
 
 - structure Rule37PreTrialSequence (L8379)
