@@ -5415,6 +5415,9 @@ def ValidRule49AppealSecurityApplication2026
       s.applicationToCourtGrantingLeaveOrCourtOfAppeal ∧
       s.registrarFixesAmountWhenOrdered)
 
+
+
+
 theorem rule49_security_requires_good_cause_application
     (s : Rule49AppealSecurityApplication2026)
     (h : ValidRule49AppealSecurityApplication2026 s)
@@ -5423,7 +5426,6 @@ theorem rule49_security_requires_good_cause_application
       s.applicationToCourtGrantingLeaveOrCourtOfAppeal := by
   have hconditions := h horder
   exact ⟨hconditions.1, hconditions.2.1, hconditions.2.2.1⟩
-
 theorem rule49_security_order_requires_prior_application_and_registrar_assessment
     (s : Rule49AppealSecurityApplication2026)
     (h : ValidRule49AppealSecurityApplication2026 s)
