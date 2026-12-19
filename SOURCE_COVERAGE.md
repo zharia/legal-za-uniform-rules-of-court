@@ -42,11 +42,11 @@ conversion and are linked to their Gazette source in the amendment register.
 | 23 | Exceptions and applications to strike out | 1868 | Partial Rule23 exception/strike-out model |
 | 24 | Claim in reconvention | 1911 | Partial Rule24 reconvention model |
 | 25 | Replication and plea in reconvention | 1941 | Partial Rule25 replication model |
-| 26 | Failure to deliver pleadings – Barring | 1970 | Partial model |
-| 27 | Extension of time and removal of bar and condonation | 1984 | Partial model |
-| 28 | Amendment of pleadings and documents | 2006 | Partial model |
-| 29 | Close of pleadings and notice of set down of trials | 2050 | Partial model |
-| 30 | Irregular proceedings | 2076 | Partial model |
+| 26 | Failure to deliver pleadings – Barring | 1970 | Partial Rule26 model: ipso facto bar for replication/subsequent pleadings, five-day notice route and seasonal exclusion |
+| 27 | Extension of time and removal of bar and condonation | 1984 | Partial Rule27 model: notice/good-cause time relief, post-expiry extension, condonation and rule nisi revival |
+| 28 | Amendment of pleadings and documents | 2006 | Partial Rule28 model: amendment notice, objection/consent, leave, implementation and consequential adjustment |
+| 29 | Close of pleadings and notice of set down of trials | 2050 | Partial Rule29 model: pleadings closure alternatives and registrar/trial set-down notice |
+| 30 | Irregular proceedings | 2076 | Expanded partial Rule30 model: irregular-step application gateway, notice/cure/application periods, court remedies and stay on further steps |
 | 30A | Non-compliance with Rules and Court Orders | 2114 | Partial model |
 | 31 | Judgment on confession and by default and rescission of judgments | 2135 | Partial model |
 | 32 | Summary judgment | 2252 | Partial model |
