@@ -73,6 +73,8 @@ Rule 49(9) is separately modelled: omission of exhibits/annexures is limited to 
 
 Rule 49(7)(b) is now separately modelled: after delivery of the appeal record, the registrar must assign the hearing date, set down the appeal or any condonation application as applicable, and give the parties at least 20 days' written notice. This is not conflated with the appellant's 60-day application deadline or the respondent's 10-day fallback window under Rule 49(6)(a).
 
+Rule 49(15) is also modelled: appellant heads and authorities are due no later than 15 days before the hearing, respondent heads no later than 10 days before; where e-Justice is not operational, each party must file three additional copies with the registrar. The amendment also deletes Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14); those deleted provisions are not treated as current operative requirements.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
