@@ -1359,7 +1359,7 @@ structure Rule62FilingAndInspection where
   firstPageBearsFilingAttorneyNameAndAddress : Prop
   documentNonCompliantWithRule62 : Prop
   registrarElectsToRejectDocument : Prop
-  applicantOrPartyOrInterestedPerson : Prop
+  partyToCause : Prop
   personalInterestInCause : Prop
   registrarGrantsLeaveOnGoodCause : Prop
   inspectionOrCopyMadeAtRegistrarsOffice : Prop
@@ -1377,7 +1377,7 @@ def Rule62FilingAndInspectionCompliant (f : Rule62FilingAndInspection) : Prop :=
     f.firstPageBearsFilingAttorneyNameAndAddress) ∧
   (f.registrarElectsToRejectDocument → f.documentNonCompliantWithRule62) ∧
   (f.inspectionOrCopyMadeAtRegistrarsOffice →
-    ((f.applicantOrPartyOrInterestedPerson ∨ f.personalInterestInCause) ∧
+    ((f.partyToCause ∨ f.personalInterestInCause) ∧
       f.registrarGrantsLeaveOnGoodCause))
 
 structure Rule63ForeignDocumentExceptions where
