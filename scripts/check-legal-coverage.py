@@ -91,6 +91,20 @@ assert "PD 18 — Judicial case management" in local_directive
 assert "north_west_new_proceeding_requires_form27_notice" in local_lean
 assert "north_west_trial_date_requires_readiness_certificate" in local_lean
 assert "north_west_post_commencement_filing_requires_ejustice" in local_lean
+assert "eastern_cape_phase_two_new_cases_require_court_online" in local_lean
+assert "eastern_cape_court_online_removal_requires_five_clear_days" in local_lean
+assert "mpumalanga_daily_issue_cap_is_fifteen_except_rule6_12" not in local_lean
+assert "mpumalanga_nonurgent_daily_issue_cap_is_fifteen" in local_lean
+assert "mpumalanga_stale_unopposed_application_requires_notice" in local_lean
+assert "kzn_urgent_application_requires_urgency_mark_and_certificate" in local_lean
+assert "kzn_trial_date_requires_judicial_readiness_certification" in local_lean
+assert "kzn_legacy_case_lines_file_is_created_by_registrar" in local_lean
+assert "northern_cape_new_cases_must_be_initiated_online" in local_lean
+assert "northern_cape_first_phase_is_motion_limited" in local_lean
+assert "northern_cape_legacy_matters_under_three_years_require_upload" in local_lean
+directive_digest = (root / "docs/LOCAL_DIRECTIVE_DIGEST_2025_2026.md").read_text()
+for marker in ("Eastern Cape — Directive 1 of 2025", "Mpumalanga — Amended Practice Directives", "KwaZulu-Natal — Directive 1 of 2026", "Northern Cape — Court Online Practice Directives 1 of 2025"):
+    assert marker in directive_digest, f"missing local directive digest section: {marker}"
 
 impact_text = impact
 assert "Rule 68 item 3(a): 0.15 replaced by 0.25" in impact_text
