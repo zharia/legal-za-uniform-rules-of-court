@@ -455,7 +455,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 10 — joinder
 
-**Declarations:** 7  
+**Declarations:** 10  
 **Rule/source references:** [Rule 10, Uniform Rules of Court, source transcription lines 1135–1191](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1135-L1191).
 
 - structure Rule10JoinderFacts (L6084)
@@ -465,12 +465,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule10SeparateTrialsAreDiscretionary (L6104)
 - theorem rule10_plaintiff_joinder_requires_entitlement_and_common_question (L6107)
 - theorem rule10_defendant_joinder_requires_common_question (L6113)
+- structure PlaintiffJoinder (L134)
+- def ValidPlaintiffJoinder (L139)
+- theorem plaintiff_joinder_requires_common_substantial_question (L144)
 
 **Proof boundary:** models plaintiff and defendant common-question joinder, conditional plaintiff joinder and separate-trial discretion. Full costs discretion and conditional joinder mechanics need further proof.
 
 ### lean/RuleSpecificModels.lean — Rule 15 — change of parties
 
-**Declarations:** 10  
+**Declarations:** 13  
 **Rule/source references:** [Rule 15, Uniform Rules of Court, source transcription lines 1406–1443](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1406-L1443).
 
 - structure Rule15PartyChange (L5658)
@@ -483,6 +486,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule15_status_change_does_not_terminate_unless_cause_extinguished (L5705)
 - theorem rule15_addition_after_opposed_hearing_requires_leave (L5710)
 - theorem rule15_substitution_review_is_limited_to_twenty_days (L5716)
+- inductive PartyStatusEvent (L150)
+- def StatusEventAloneTerminates (L157)
+- theorem rule15_status_event_alone_does_not_terminate (L159)
 
 **Proof boundary:** supplements the existing Rule 15(1) status-event theorem with substitution, notice recipients, post-hearing leave, sheriff service, document-copy requirements, representative succession and the 20-day review period. It does not resolve disputed cause-extinguishment or remedial discretion.
 
@@ -560,7 +566,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 36 — inspections, examinations and expert testimony
 
-**Declarations:** 16  
+**Declarations:** 36  
 **Rule/source references:** [Rule 36, Uniform Rules of Court, source transcription lines 2725–2906](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2725-L2906).
 
 - structure Rule36MedicalExaminationNotice (L7440)
@@ -579,12 +585,32 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule36PlanOrPhotographAdmissionEffect (L7542)
 - theorem rule36_medical_exam_requires_fifteen_day_notice_and_adviser_right (L7547)
 - theorem rule36_expert_notice_deadlines_differ_by_party (L7553)
+- structure MedicalExaminationObjection (L500)
+- def ValidMedicalExaminationObjection (L513)
+- structure MedicalRecordsDisclosure (L526)
+- def ValidMedicalRecordsDisclosure (L533)
+- structure FurtherMedicalExamination (L538)
+- def ValidFurtherMedicalExamination (L544)
+- structure DeathClaimMedicalExamination (L549)
+- def ValidDeathClaimMedicalExamination (L555)
+- structure PropertyInspectionNotice (L561)
+- def ValidPropertyInspectionNotice (L568)
+- structure PropertyInspectionResponse (L574)
+- def ValidPropertyInspectionResponse (L580)
+- structure PropertyInspectionObjection (L588)
+- def ValidPropertyInspectionObjection (L593)
+- structure Rule36ExaminationReport (L598)
+- def ValidRule36ExaminationReport (L608)
+- structure JointExpertAppointmentAndMinute (L617)
+- def ValidJointExpertAppointmentAndMinute (L624)
+- structure Rule36PlanOrPhotographNotice (L632)
+- def ValidRule36PlanOrPhotographNotice (L643)
 
 **Proof boundary:** captures medical examination eligibility/notice/expense/objection, deemed agreement, medical records, examination reports, expert notice and summary deadlines, joint-expert minute, and plan/photo admission. Property examination and every cost/privilege exception remain incomplete.
 
 ### lean/RuleSpecificModels.lean — Rule 37 — pre-trial conference
 
-**Declarations:** 8  
+**Declarations:** 21  
 **Rule/source references:** [Rule 37, Uniform Rules of Court, source transcription lines 2907–3010](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2907-L3010).
 
 - structure Rule37PreTrialSequence (L7566)
@@ -595,6 +621,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule37CostsAndDeviationPowers (L7607)
 - theorem rule37_discovery_due_within_fifteen_days_after_trial_notice (L7613)
 - theorem rule37_minutes_must_be_filed_twenty_five_days_before_trial (L7621)
+- structure PreTrialPreparation (L657)
+- def ValidPreTrialPreparation (L671)
+- theorem pretrial_minutes_due_at_least_twenty_five_days_before_trial (L683)
+- structure PreTrialConferenceNoticeSequence (L688)
+- def ValidPreTrialConferenceNoticeSequence (L696)
+- structure PreTrialPartyPreparationList (L705)
+- def ValidPreTrialPartyPreparationList (L711)
+- structure PreTrialConferenceMinutesContent (L717)
+- def ValidPreTrialConferenceMinutesContent (L733)
+- structure JudicialPreTrialConference (L749)
+- def ValidJudicialPreTrialConference (L761)
+- structure PreTrialCostsAndDirections (L774)
+- def ValidPreTrialCostsAndDirections (L786)
 
 **Proof boundary:** captures discovery after trial-date notice, conference notice, timing, pre-trial lists/minutes, judicial conference record, costs and deviation powers. The complete minutes catalogue, every direction, fee exceptions and integration with Rule 37A remain open.
 
@@ -654,7 +693,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 8 — provisional sentence
 
-**Declarations:** 18  
+**Declarations:** 34  
 **Rule/source references:** [Rule 8, Uniform Rules of Court, source transcription lines 1061–1127](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1061-L1127).
 
 - structure Rule8ProvisionalSentenceSummons (L5965)
@@ -675,6 +714,22 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule8PrincipalCaseCompliance (L6064)
 - def Rule8DefaultConsequence (L6069)
 - theorem rule8_failure_to_give_notice_or_plea_makes_sentence_final (L6073)
+- structure ProvisionalSentenceSummons (L1247)
+- def ValidProvisionalSentenceSummons (L1256)
+- structure ProvisionalSentenceDefence (L1265)
+- def ValidProvisionalSentenceDefence (L1271)
+- structure PrincipalCaseEntry (L1278)
+- def MayEnterPrincipalCase (L1288)
+- def ValidPrincipalCaseEntry (L1293)
+- structure ProvisionalSentenceAdmission (L1304)
+- def ValidProvisionalSentenceAdmission (L1310)
+- def CourtMayGiveFinalJudgmentOnProvisionalSentenceAdmission (L1316)
+- structure ProvisionalSentenceSignatureEvidence (L1320)
+- def ValidProvisionalSentenceSignatureEvidence (L1325)
+- structure ProvisionalSentenceRefusal (L1331)
+- def ValidProvisionalSentenceRefusal (L1339)
+- structure ProvisionalSentenceRestitutionSecurity (L1346)
+- def ValidProvisionalSentenceRestitutionSecurity (L1352)
 
 **Proof boundary:** captures summons eligibility/form, minimum appearance period, registrar issue, Rule 17 particulars, founding documents, dispute-affidavit timing/grounds and reply opportunity, admission route, set-down, oral-evidence discretion, security and principal-case/default gates. Some discretion and the complete security de restituendo sequence remain open.
 
@@ -688,7 +743,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 12 — intervention
 
-**Declarations:** 5  
+**Declarations:** 7  
 **Rule/source references:** [Rule 12, Uniform Rules of Court, source transcription lines 1225–1232](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1225-L1232).
 
 - structure Rule12InterventionApplication (L6401)
@@ -696,12 +751,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule12CourtMayGrantIntervention (L6413)
 - def Rule12AncillaryOrders (L6416)
 - theorem rule12_intervention_requires_eligibility_notice_and_stage (L6419)
+- structure InterventionApplication (L1372)
+- def MayApplyToIntervene (L1377)
 
 **Proof boundary:** supplements eligibility/notice with the any-stage application and court leave, further-procedure and costs powers. The full remedial discretion remains open.
 
 ### lean/RuleSpecificModels.lean — Rule 13 — third-party procedure
 
-**Declarations:** 9  
+**Declarations:** 11  
 **Rule/source references:** [Rule 13, Uniform Rules of Court, source transcription lines 1233–1305](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1233-L1305).
 
 - structure Rule13ThirdPartyProcedure (L6427)
@@ -713,6 +770,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule13_third_party_notice_requires_ground_and_form7_service (L6477)
 - theorem rule13_after_close_requires_court_leave (L6484)
 - theorem rule13_defended_third_party_notice_requires_issuer_notification (L6493)
+- structure ThirdPartyNotice (L1383)
+- def ValidThirdPartyNotice (L1394)
 
 **Proof boundary:** captures grounds, Form 7, sheriff service, copies, registrar/party notice, leave after close, defended notices and party status. Full pleading rights, cross-claims, role allocation and separation of issues remain incomplete.
 
