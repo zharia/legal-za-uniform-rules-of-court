@@ -69,8 +69,8 @@ conversion and are linked to their Gazette source in the amendment register.
 | 44 | Divorce actions and annulment of marriages | 3915 | Partial Rule44 divorce service model |
 | 45 | Execution – General and movables | 3928 | Partial model |
 | 45A | Suspension of orders by the court | 4178 | Partial model |
-| 46 | Execution – Immovable property | 4187 | Partial model |
-| 46A | Execution against residential immovable property | 4491 | Partial model |
+| 46 | Execution – Immovable property | 4187 | Partial Rule46 immovable execution model |
+| 46A | Execution against residential immovable property | 4491 | Partial Rule46A residential execution safeguards model |
 | 47 | Security for costs | 4690 | Partial model |
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
 | 48 | Review of taxation | 4723 | Partial model |
