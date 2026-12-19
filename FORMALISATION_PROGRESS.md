@@ -1543,7 +1543,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Modelled the Rule 34(8) alternative service address constraints, without-prejudice confidentiality, post-judgment disclosure, improper-disclosure cost consequence and mutatis-mutandis scope.
 - [x] Updated the canonical ontology, Rule 34 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,873 declarations across seven modules.
 - [x] Rule 34 Lean build, including the mixed-party offer and fair late-acceptance/address refinements, passed in [run #50511387160](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511387160).
-- [ ] Pages/provenance/browser validation remains pending. The first two attempts exposed six omitted Rule 34 rows and then one omitted Rule 33 declaration; both provenance gaps have now been repaired. The current provenance file contains all 2,883 declaration rows, matching the seven source modules. Failed diagnostic runs: [#50511336722](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511336722) and [#50511499294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511499294).
+- [x] Pages/provenance/browser validation passed in [run #50511867158](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511867158), including source/coverage consistency and browser acceptance. The two earlier diagnostic failures exposed six omitted Rule 34 rows and one omitted Rule 33 declaration; both are repaired, and the provenance inventory now matches all 2,883 declarations.
 - [x] Rule 33 Lean compilation passed in [run #50511038256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511038256); Pages/browser validation remains outstanding.
 - [ ] Rule 34 remains Partial: all offeror/offeree combinations, detailed cost discretion, cross-rule effects, amendment history and adversarial tests remain open.
 
@@ -1555,7 +1555,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Preserved the existing Form 11–15, 20-day discovery, 10-day further-discovery, 5-day inspection, 15-day trial-particulars, authenticity, original-production and post-appearance targeted-production models.
 - [x] Updated the ontology, Rule 35 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,883 declarations across seven modules.
 - [x] Lean compilation and unfinished-proof checks passed in [run #50511615449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511615449).
-- [ ] Pages/provenance/browser validation is running in [run #50511867158](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511867158).
+- [x] Pages/provenance/browser validation passed in [run #50511867158](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511867158), including the corrected 2,883-row provenance inventory and browser acceptance.
 - [ ] Rule 35 remains Partial: full privilege boundaries, every discretionary exception, costs, all third-party/cross-rule interactions, Gazette history and adversarial tests remain open.
 
 
