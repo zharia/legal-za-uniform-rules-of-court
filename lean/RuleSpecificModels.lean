@@ -12325,6 +12325,14 @@ theorem rule2_rejects_inter_term_interval_not_treated_as_recess :
 
 /-! ## Current appellate procedure after GN R.6975/2025 and GN R.7532/2026 -/
 
+/-! Rule 49 timing interpretation: Rule 1 defines “court day” and provides
+    that only court days are included in the computation of any period expressed
+    in days prescribed by the Uniform Rules, unless context indicates otherwise.
+    The day-count fields below therefore denote Rule 1 court-day periods. This
+    model checks the legal predicates, not calendar-date arithmetic. Rule 27's
+    general extension/abridgment/condonation powers remain separately applicable
+    subject to Rule 49's specific provisions. -/
+
 structure Rule49CivilAppealCurrent2026 where
   leaveRequired : Prop
   leaveAppliedForAtJudgment : Prop
