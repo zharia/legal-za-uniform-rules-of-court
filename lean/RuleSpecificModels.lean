@@ -4476,7 +4476,11 @@ def ValidRule53ReviewRecordAccess2026
               r.necessaryPortionsLodgedAsHardCopy))) ∧
         (r.transcriptionCostsIncurred →
           (r.applicantBearsTranscriptionCosts ∧
-            r.transcriptionCostsAreCostsInTheCause))))
+            r.transcriptionCostsAreCostsInTheCause)) ∧
+        (r.copyOfRecordMadeAvailable ∧
+          (r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess ∨
+            r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess ∨
+            r.hardCopyRequested)))
 
 
 theorem rule53_review_notice_must_be_served_on_decisionmaker_and_affected_parties
@@ -4509,9 +4513,174 @@ theorem rule53_record_access_follows_current_2026_channel_conditions
           r.necessaryPortionsLodgedAsHardCopy))) ∧
     (r.transcriptionCostsIncurred →
       (r.applicantBearsTranscriptionCosts ∧
-        r.transcriptionCostsAreCostsInTheCause)) := by
+        r.transcriptionCostsAreCostsInTheCause)) ∧
+    (r.copyOfRecordMadeAvailable ∧
+      (r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess ∨
+        r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess ∨
+        r.hardCopyRequested)) := by
   have hValid := h hNotice
   exact hValid.2.2.2.2.2
+
+/-! Positive and negative executable witnesses for the three Rule 53(3)(a)
+    access channels. These examples also ensure that an empty channel selection
+    cannot satisfy the registrar's obligation to make the record available. -/
+
+example : ValidRule53ReviewRecordAccess2026
+    { decisionMaker := .lowerCourt
+      noticeOfMotionReceived := True
+      noticeOfMotionDirectedToAndServedOnDecisionMaker := True
+      noticeOfMotionServedOnAllAffectedParties := True
+      daysFromNoticeReceiptToRecordDispatch := 15
+      recordAndReasonsSentToRegistrar := True
+      applicantNotifiedOfDispatch := True
+      eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess := True
+      eJusticeSystemOperational := True
+      applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess := False
+      hardCopyRequested := False
+      prescribedCopyChargePaid := False
+      copyOfRecordMadeAvailable := True
+      recordMadeAvailableThroughEJustice := True
+      recordEmailedToApplicant := False
+      hardCopyMadeAvailable := False
+      necessaryPortionsFurnishedToRegistrar := True
+      necessaryPortionsFurnishedThroughEJustice := True
+      necessaryPortionsFurnishedByEmail := False
+      necessaryPortionsLodgedAsHardCopy := False
+      transcriptionCostsIncurred := False
+      applicantBearsTranscriptionCosts := False
+      transcriptionCostsAreCostsInTheCause := False } := by
+  simp [ValidRule53ReviewRecordAccess2026]
+
+example : ValidRule53ReviewRecordAccess2026
+    { decisionMaker := .tribunal
+      noticeOfMotionReceived := True
+      noticeOfMotionDirectedToAndServedOnDecisionMaker := True
+      noticeOfMotionServedOnAllAffectedParties := True
+      daysFromNoticeReceiptToRecordDispatch := 15
+      recordAndReasonsSentToRegistrar := True
+      applicantNotifiedOfDispatch := True
+      eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess := False
+      eJusticeSystemOperational := False
+      applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess := True
+      hardCopyRequested := False
+      prescribedCopyChargePaid := False
+      copyOfRecordMadeAvailable := True
+      recordMadeAvailableThroughEJustice := False
+      recordEmailedToApplicant := True
+      hardCopyMadeAvailable := False
+      necessaryPortionsFurnishedToRegistrar := True
+      necessaryPortionsFurnishedThroughEJustice := False
+      necessaryPortionsFurnishedByEmail := True
+      necessaryPortionsLodgedAsHardCopy := False
+      transcriptionCostsIncurred := False
+      applicantBearsTranscriptionCosts := False
+      transcriptionCostsAreCostsInTheCause := False } := by
+  simp [ValidRule53ReviewRecordAccess2026]
+
+example : ValidRule53ReviewRecordAccess2026
+    { decisionMaker := .board
+      noticeOfMotionReceived := True
+      noticeOfMotionDirectedToAndServedOnDecisionMaker := True
+      noticeOfMotionServedOnAllAffectedParties := True
+      daysFromNoticeReceiptToRecordDispatch := 15
+      recordAndReasonsSentToRegistrar := True
+      applicantNotifiedOfDispatch := True
+      eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess := False
+      eJusticeSystemOperational := False
+      applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess := False
+      hardCopyRequested := True
+      prescribedCopyChargePaid := True
+      copyOfRecordMadeAvailable := True
+      recordMadeAvailableThroughEJustice := False
+      recordEmailedToApplicant := False
+      hardCopyMadeAvailable := True
+      necessaryPortionsFurnishedToRegistrar := True
+      necessaryPortionsFurnishedThroughEJustice := False
+      necessaryPortionsFurnishedByEmail := False
+      necessaryPortionsLodgedAsHardCopy := True
+      transcriptionCostsIncurred := False
+      applicantBearsTranscriptionCosts := False
+      transcriptionCostsAreCostsInTheCause := False } := by
+  simp [ValidRule53ReviewRecordAccess2026]
+
+example : ¬ ValidRule53ReviewRecordAccess2026
+    { decisionMaker := .lowerCourt
+      noticeOfMotionReceived := True
+      noticeOfMotionDirectedToAndServedOnDecisionMaker := True
+      noticeOfMotionServedOnAllAffectedParties := True
+      daysFromNoticeReceiptToRecordDispatch := 15
+      recordAndReasonsSentToRegistrar := True
+      applicantNotifiedOfDispatch := True
+      eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess := False
+      eJusticeSystemOperational := False
+      applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess := False
+      hardCopyRequested := False
+      prescribedCopyChargePaid := False
+      copyOfRecordMadeAvailable := False
+      recordMadeAvailableThroughEJustice := False
+      recordEmailedToApplicant := False
+      hardCopyMadeAvailable := False
+      necessaryPortionsFurnishedToRegistrar := True
+      necessaryPortionsFurnishedThroughEJustice := False
+      necessaryPortionsFurnishedByEmail := True
+      necessaryPortionsLodgedAsHardCopy := False
+      transcriptionCostsIncurred := False
+      applicantBearsTranscriptionCosts := False
+      transcriptionCostsAreCostsInTheCause := False } := by
+  simp [ValidRule53ReviewRecordAccess2026]
+
+example : ¬ ValidRule53ReviewRecordAccess2026
+    { decisionMaker := .lowerCourt
+      noticeOfMotionReceived := True
+      noticeOfMotionDirectedToAndServedOnDecisionMaker := True
+      noticeOfMotionServedOnAllAffectedParties := True
+      daysFromNoticeReceiptToRecordDispatch := 15
+      recordAndReasonsSentToRegistrar := True
+      applicantNotifiedOfDispatch := True
+      eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess := False
+      eJusticeSystemOperational := False
+      applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess := False
+      hardCopyRequested := True
+      prescribedCopyChargePaid := False
+      copyOfRecordMadeAvailable := True
+      recordMadeAvailableThroughEJustice := False
+      recordEmailedToApplicant := False
+      hardCopyMadeAvailable := True
+      necessaryPortionsFurnishedToRegistrar := True
+      necessaryPortionsFurnishedThroughEJustice := False
+      necessaryPortionsFurnishedByEmail := False
+      necessaryPortionsLodgedAsHardCopy := True
+      transcriptionCostsIncurred := False
+      applicantBearsTranscriptionCosts := False
+      transcriptionCostsAreCostsInTheCause := False } := by
+  simp [ValidRule53ReviewRecordAccess2026]
+
+example : ¬ ValidRule53ReviewRecordAccess2026
+    { decisionMaker := .lowerCourt
+      noticeOfMotionReceived := True
+      noticeOfMotionDirectedToAndServedOnDecisionMaker := True
+      noticeOfMotionServedOnAllAffectedParties := True
+      daysFromNoticeReceiptToRecordDispatch := 15
+      recordAndReasonsSentToRegistrar := True
+      applicantNotifiedOfDispatch := True
+      eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess := True
+      eJusticeSystemOperational := True
+      applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess := False
+      hardCopyRequested := False
+      prescribedCopyChargePaid := False
+      copyOfRecordMadeAvailable := True
+      recordMadeAvailableThroughEJustice := False
+      recordEmailedToApplicant := False
+      hardCopyMadeAvailable := False
+      necessaryPortionsFurnishedToRegistrar := True
+      necessaryPortionsFurnishedThroughEJustice := True
+      necessaryPortionsFurnishedByEmail := False
+      necessaryPortionsLodgedAsHardCopy := False
+      transcriptionCostsIncurred := False
+      applicantBearsTranscriptionCosts := False
+      transcriptionCostsAreCostsInTheCause := False } := by
+  simp [ValidRule53ReviewRecordAccess2026]
+
 
 def rule53RecordDispatchDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 53 1 15
