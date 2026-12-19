@@ -5408,10 +5408,7 @@ structure Rule49AppealSecurityApplication2026 where
   courtOrdersSecurity : Prop
   registrarFixesAmountWhenOrdered : Prop
 
-/-! The rule creates an application-based, discretionary route. A party's
-    desire to seek security is not itself a procedural duty, and an application
-    does not compel the court to order security. The implications below run
-    only from an order to its statutory preconditions and consequence. -/
+/-! Discretionary application route: a desire is not a duty and an application does not compel an order. -/
 def ValidRule49AppealSecurityApplication2026
     (s : Rule49AppealSecurityApplication2026) : Prop :=
   s.courtOrdersSecurity →
@@ -5435,22 +5432,6 @@ theorem rule49_security_order_requires_prior_application_and_registrar_assessmen
     s.partyAppliedForSecurityForCosts ∧ s.goodCauseShown ∧
       s.applicationToCourtGrantingLeaveOrCourtOfAppeal ∧
       s.registrarFixesAmountWhenOrdered := h horder
-
-/-! Negative witnesses: a party may apply without obtaining an order, and
-    the model does not impose security automatically merely because an appeal
-    record is to be lodged. -/
-example : ∃ s : Rule49AppealSecurityApplication2026,
-    ValidRule49AppealSecurityApplication2026 s ∧
-    s.partyAppliedForSecurityForCosts ∧ ¬ s.courtOrdersSecurity := by
-  refine ⟨⟨True, True, True, False, False⟩, ?_, trivial, trivial⟩
-  simp [ValidRule49AppealSecurityApplication2026]
-
-example : ∃ s : Rule49AppealSecurityApplication2026,
-    ValidRule49AppealSecurityApplication2026 s ∧
-    ¬ s.partyAppliedForSecurityForCosts ∧ ¬ s.courtOrdersSecurity := by
-  refine ⟨⟨False, False, False, False, False⟩, ?_, trivial, trivial⟩
-  simp [ValidRule49AppealSecurityApplication2026]
-
 
 
 inductive Rule54IndictmentIssuer2026
@@ -14312,3 +14293,17 @@ def Rule37AMayPenaliseNonCompliance (c : Rule37AAdverseCosts) : Prop :=
 
 
 end SouthAfricanUniformRules
+
+/-! Negative witnesses for the Rule 49(13) discretionary security route. -/
+example : ∃ s : Rule49AppealSecurityApplication2026,
+    ValidRule49AppealSecurityApplication2026 s ∧
+    s.partyAppliedForSecurityForCosts ∧ ¬ s.courtOrdersSecurity := by
+  refine ⟨⟨True, True, True, False, False⟩, ?_, trivial, by simp⟩
+  simp [ValidRule49AppealSecurityApplication2026]
+
+example : ∃ s : Rule49AppealSecurityApplication2026,
+    ValidRule49AppealSecurityApplication2026 s ∧
+    ¬ s.partyAppliedForSecurityForCosts ∧ ¬ s.courtOrdersSecurity := by
+  refine ⟨⟨False, False, False, False, False⟩, ?_, by simp, by simp⟩
+  simp [ValidRule49AppealSecurityApplication2026]
+
