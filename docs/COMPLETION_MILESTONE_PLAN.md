@@ -1,0 +1,158 @@
+# Completion milestone plan: full Rules, Schedules and independent audit
+
+**Baseline:** 19 December 2026  
+**Scope:** all 91 canonical Rule identifiers (including lettered Rules), all Schedules and active/historical forms, the 1965–2026 amendment history, all nine High Court Divisions and applicable seats, ontology, Lean models, public guide and release evidence.
+
+This plan separates the **initial completion work** from a later, comprehensive audit of **everything already in the repository and everything completed during the initial phase**. The audit starts only after the initial completion candidate is frozen. It is not satisfied by rerunning CI or reviewing only recent commits.
+
+## Completion principles
+
+- Primary legal sources control; secondary consolidations are discovery aids and must be labelled.
+- Publication, commencement and supersession are separate facts.
+- A model's existence is not semantic completeness. Every subrule, exception, discretion, remedy, actor, trigger, proviso and cross-reference needs a disposition.
+- Lean proves consequences of the encoded model, not the correctness of legal interpretation.
+- Historical versions must remain distinct from current text.
+- A milestone closes only on committed evidence and passing acceptance checks. Unavailable sources and unresolved legal questions remain explicit blockers.
+
+# Phase I — initial completion
+
+## M0 — Baseline and exhaustive inventory
+
+**Work:** reconcile the 91 Rule identifiers; every Schedule and the 38 active forms; historical forms and tariffs; all amendment chronology entries; all nine Division indexes and seats. Give every Rule, form, instrument and directive a stable inventory row with source, date, status, model, tests and open issues. Resolve known source-identity discrepancies (including GN R.2170/R.2171 and GN R.3553) or record why primary evidence is unavailable.
+
+**Deliverables:** canonical completion matrix; source-gap register; reconciled inventory; frozen baseline SHA.
+
+**Exit:** every in-scope object is accounted for; no item is marked complete merely because a source or model file exists.
+
+## M1 — Foundational Rules (Rules 1–18)
+
+Includes Rules 1, 1A, 1B and all inserted/lettered provisions. Verify operative text and amendments; formalise definitions, court days, time computation, sittings/recesses, registrar hours, issue/service, appearance, representation, notices and foundational applications. Trace definitions into downstream Rules. Add positive, negative and boundary tests.
+
+**Exit:** clause-by-clause source map and disposition for every provision; exceptions and discretionary powers distinguished; unresolved clauses visibly block completion.
+
+## M2 — Parties, pleadings and interlocutory procedure (Rules 19–37)
+
+Reconcile joinder, pleadings, amendments, exceptions, counterclaims, discovery, inspection, admissions, expert evidence, subpoenas and interlocutory applications. Model procedural transitions, filing/service, deadlines, discretion, sanctions and relief. Cross-link prescribed forms and test default, waiver, defective notice, late delivery and extension routes.
+
+**Exit:** every clause and cross-reference has a source-backed disposition and executable test coverage appropriate to its legal effect.
+
+## M3 — Trial, remedies, appeal and review (Rules 38–54)
+
+Reconcile trial enrolment/preparation, mediation, trial conduct, evidence, judgment, execution interfaces, appeal and review. Keep historical and current versions of Rules 49–53 distinct. Resolve the Rule 54/Form 16B discrepancy against GN R.7531/2026. Test deadlines, prerequisites, discretion, judicial powers and alternative routes.
+
+**Exit:** every provision is mapped to the correct effective text; source/form discrepancies are resolved or explicitly escalated.
+
+## M4 — Special proceedings and costs (Rules 55–71)
+
+Cover every remaining Rule and lettered provision, including curatorship, interpleader, interpreters/translators, authentication, archives, commissioners, writ duration, criminal subpoena interfaces and tariffs. Reconstruct Rules 68, 68A and 70 source/effective-date chains, including the five older secondary-only impact attributions and the 1985–1989 Rule 70(10) interval. Preserve printed blanks and deleted items without inventing fees.
+
+**Exit:** each clause and operative tariff item has source evidence, date/version status, model disposition and boundary/arithmetic tests. Any irretrievable source gap is a release limitation.
+
+## M5 — All Schedules and forms
+
+Cover every First and Second Schedule provision, all 38 active forms, historical versions, notices, certificates and tariffs. Compare every active form line-by-line with primary Gazette page images, including footnotes and layout-sensitive fields. Complete schemas (types, requiredness, conditionality, allowed values and cross-field validation), exhaustive governing-Rule links and historical version selection.
+
+**Exit:** 38/38 active forms have documented primary-source comparison and complete schema/traceability disposition; any legal discrepancy has a named disposition and cannot be concealed by an inventory count.
+
+## M6 — Amendment and historical-law reconstruction
+
+Verify every chronology instrument against primary Gazette evidence. Prioritise the five older tariff instruments still supported only by secondary-source attribution. Record notice/publication date separately from commencement; map every impact to exact subrules, paragraphs, forms and tariff items. Reconstruct substitutions, insertions, deletions, savings, transitional provisions and historical text selection. Add source-to-model fidelity regressions.
+
+**Exit:** every instrument has a source-backed impact/date disposition. No historical version is offered for dates the repository cannot substantiate.
+
+## M7 — Division directives and local calendars
+
+Cover all nine Divisions and applicable seats: practice directions/manuals, subsidiary notices, circulars, local forms, Court Online rollout, sitting/recess calendars and deadline conventions. Retrieve and page-check current texts, compare replacements with prior directions, record scope/seat/case class/commencement, and model only evidenced local overrides. Close the known Western Cape comparison, Gauteng subsidiary, Northern Cape, North West and other inventory gaps.
+
+**Exit:** every Division and in-scope seat has an explicit current-source disposition; absence of a located source is recorded as a gap, not as proof no local direction exists.
+
+## M8 — Integrated ontology and cross-system assurance
+
+Reconcile actors, concepts, events, documents, remedies, deadlines and state transitions across all Rules, forms, amendments and local directives. Complete Rule-to-Rule, Rule-to-form, Rule-to-directive and source-to-predicate traceability. Find orphaned/duplicated concepts, stale labels, contradictions and missing links. Add positive/negative cross-Rule, service, filing, deadline, discretion, version and seat-selection tests. Ensure public procedural journeys reflect the source model without erasing exceptions.
+
+**Exit:** every concept/reference has a disposition; no unexplained orphan or contradictory operative model remains.
+
+## M9 — Initial completion candidate
+
+Bring README, public guide, source notes, technical docs, formalisation register, progress ledger and acceptance boundary into agreement. Run full Lean build, provenance/axiom/unfinished-proof guards, site checks, browser tests and consistency checks. Publish a dated candidate statement with source cut-off, verified scope, historical interval and known limitations. Freeze the candidate SHA for the independent audit.
+
+**Exit:** M0–M8 are closed or have explicit approved limitations; all required automated checks pass; the evidence bundle is reproducible. This is an initial completion candidate, not yet the post-audit release.
+
+# Phase II — comprehensive audit after initial work
+
+**Entry condition:** M0–M9 have reached their exit gates and the candidate SHA is frozen. The audit examines the entire repository, including pre-existing work and every item marked Complete. Findings are recorded against the frozen SHA. Material corrections return to the relevant implementation milestone and trigger repeat audit of affected areas.
+
+## A1 — Independent primary-source and version audit
+
+Re-open every operative Rule, Schedule, form, amendment and local directive. Independently verify text, page images, publication/commencement, supersession, savings, transition and historical version selection.
+
+**Pass:** no unsupported operative text/date/source claim; every conflict or unavailable source is explicit.
+
+## A2 — Independent semantic audit of all 91 Rule identifiers
+
+A reviewer other than the original model author compares every clause with its Lean representation. Inspect duties, permissions, discretion, exceptions, provisos, deeming provisions, remedies, sanctions, actors, recipients, triggers and cross-references. Revisit earlier work and all claimed-complete entries.
+
+**Pass:** every clause has independent disposition; discrepancies are corrected or explicitly block completion.
+
+## A3 — Proof, provenance and adversarial test audit
+
+Inspect theorem statements/dependencies for vacuity, over-strong assumptions, circularity, unintended axioms, placeholders and untested branches. Reconcile every declaration to a source or labelled framework role. Run boundary, negative, holiday, recess, leap-year, service and exception tests. Seed deliberate defects to confirm tests detect them.
+
+**Pass:** proofs are non-vacuous, provenance meets the declared standard and adversarial regressions detect seeded defects.
+
+## A4 — Schedule, form and document-workflow audit
+
+Independently compare active and historical forms to source images; verify schemas, conditional requirements, validation, Rule links and version transitions. Walk representative end-to-end document workflows from initiation through filing, service, response, hearing and post-order steps.
+
+**Pass:** every form is source-proved and schema/traceability tested, or a documented exception blocks full-completion claims.
+
+## A5 — Local procedure and calendar audit
+
+Independently verify Division/seat scope, directive currency, precedence, Court Online dates, calendars and deadline adjustments. Test date, seat, case type and event selection, including overlaps/conflicts with national Rules.
+
+**Pass:** no local rule is applied outside its scope or omitted where an authoritative source establishes applicability.
+
+## A6 — Public product, accessibility and documentation audit
+
+Inspect every public page, navigation path, Rule/form page, search, procedural journey, source link and asset. Conduct human desktop/mobile, keyboard-only, focus, screen-reader, contrast, zoom/reflow and cross-browser checks. Reconcile public explanations, README and technical documentation with the audited legal/source model.
+
+**Pass:** critical journeys and accessibility checks pass; no stale or materially misleading content remains.
+
+## A7 — Independent South African practitioner review
+
+Provide the frozen evidence pack to a suitably qualified independent High Court practitioner and relevant specialists. Obtain written review of interpretation, legal hierarchy, local practice and usability. Record each finding, severity, affected artefact, disposition and correction evidence.
+
+**Pass:** all findings are closed or accepted with documented reasons; any unresolved material finding blocks release. Reviewer identity/qualifications/date are recorded with consent.
+
+## A8 — Final post-audit release
+
+Repeat all relevant validation against the corrected audit candidate. Publish exact source cut-off, verified scope, exclusions, historical coverage and reviewer status. Produce an audit report tied to commit SHA and evidence links.
+
+**Pass:** A1–A7 findings are disposed of; final CI, human sign-off and practitioner sign-off are recorded; release claims do not exceed evidence.
+
+# Tracking table
+
+| Order | Milestone | Scope | Initial status |
+|---:|---|---|---|
+| 0 | M0 | Inventory and source ledger | Not started |
+| 1 | M1 | Rules 1–18 | Not started |
+| 2 | M2 | Rules 19–37 | Not started |
+| 3 | M3 | Rules 38–54 | Not started |
+| 4 | M4 | Rules 55–71 | Not started |
+| 5 | M5 | Schedules and all forms | Not started |
+| 6 | M6 | Amendments and historical versions | Not started |
+| 7 | M7 | All Divisions and local calendars | Not started |
+| 8 | M8 | Ontology and integrated assurance | Not started |
+| 9 | M9 | Initial completion candidate | Not started |
+| 10 | A1 | Independent source/version audit | Blocked until M9 |
+| 11 | A2 | Independent audit of all Rules | Blocked until M9 |
+| 12 | A3 | Proof/provenance/adversarial audit | Blocked until M9 |
+| 13 | A4 | Forms/document workflows | Blocked until M9 |
+| 14 | A5 | Local procedure/calendars | Blocked until M9 |
+| 15 | A6 | Public product/accessibility | Blocked until M9 |
+| 16 | A7 | Practitioner review | Blocked until M9 |
+| 17 | A8 | Final release | Blocked until A1–A7 |
+
+**Status discipline:** use Not started, In progress, Partial, Blocked (with reason), or Complete. Mark Complete only when the exit gate is evidenced by committed artefacts and passing checks. Do not use declaration counts or percentages as proxies for legal completeness.
+
+**Existing evidence records:** this plan sequences the criteria in [OUTSTANDING_COMPLETION_BOUNDARY.md](OUTSTANDING_COMPLETION_BOUNDARY.md), per-Rule dispositions in [RULE_SEMANTIC_FORMALISATION_REGISTER.md](RULE_SEMANTIC_FORMALISATION_REGISTER.md), [AMENDMENT_IMPACT_MAP.md](AMENDMENT_IMPACT_MAP.md), [FORM_RULE_TRACEABILITY.md](FORM_RULE_TRACEABILITY.md), [LOCAL_DIVISION_DIRECTIVES.md](LOCAL_DIVISION_DIRECTIVES.md) and [DEPLOYED_SITE_HUMAN_ACCEPTANCE.md](DEPLOYED_SITE_HUMAN_ACCEPTANCE.md). Those records remain the evidence; this plan defines sequence and exit gates.
