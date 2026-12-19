@@ -47,9 +47,9 @@ Use only these statuses: `Not started`, `In progress`, `Partial`, `Blocked` (sta
 For every work item:
 1. Identify its milestone in `docs/COMPLETION_MILESTONE_PLAN.md` before editing.
 2. Read the relevant row(s) in `docs/MASTER_COMPLETION_MATRIX.md` and the specialist evidence register; treat the matrix as the object-level index, not as a substitute for source evidence.
-3. Work only on the earliest unblocked milestone. Do not begin M(n+1) while M(n)'s exit gate is unmet, and do not begin A1–A8 until M9's candidate SHA is frozen.
+3. Keep the golden path on executable legal formalisation. M0 is a minimum viable inventory/baseline, not a prerequisite to exhaustive Gazette fact-checking. Once the relevant working text and material uncertainty are identified, proceed with M1–M4 modelling; a source gap blocks only the affected predicate/version, not unrelated formalisation. Continue bounded M0 source-gap work alongside modelling. Do not begin A1–A8 until M9's candidate SHA is frozen.
 4. Keep one canonical status per item in the milestone plan/matrix; put chronology in `FORMALISATION_PROGRESS.md` and acceptance dispositions in `docs/OUTSTANDING_COMPLETION_BOUNDARY.md`.
-5. A blocked item must name the missing source, reviewer, decision or test. Record a concrete next action; do not hide blockers in prose or silently downgrade scope.
+5. A blocked item must name the missing source, reviewer, decision or test. Record a concrete next action; do not hide blockers in prose or silently downgrade scope. Prefer an explicit assumption/variant and a bounded follow-up over allowing an isolated historical-source gap to stall the formalisation programme.
 6. When evidence changes, update the object row, specialist register and both tracking ledgers in the same batch. Preserve the prior state where an audit trail matters.
 
 The current M0 specialist registers include `docs/HIGH_COURT_SEAT_REGISTER.md`, `docs/CIRCUIT_COURT_REGISTER.md` and `docs/OLDER_TARIFF_SOURCE_RECONCILIATION.md`. They distinguish seat identity from circuit-district status and historical instrument identity/date from proof of the instrument's operative impact.
