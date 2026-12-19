@@ -39,6 +39,14 @@ def Rule33SeparateIssuePower (s : SeparateIssueOrder) : Prop :=
 def Rule33SeparateIssueOrderMade (s : SeparateIssueOrder) : Prop :=
   Rule33SeparateIssuePower s ∧ s.courtOrdersSeparateDetermination
 
+/-- Negative boundary: a convenient issue gives the court power to separate
+    it, but does not itself prove that the court exercised that discretion. -/
+theorem rule33_separate_issue_power_does_not_compel_order :
+    ∃ s : SeparateIssueOrder,
+      Rule33SeparateIssuePower s ∧ ¬ s.courtOrdersSeparateDetermination := by
+  refine ⟨⟨True, False, False⟩, ?_⟩
+  exact ⟨True.intro, id⟩
+
 
 structure Rule33SpecialCaseSignatures where
   eachRepresentedPartyHasAdvocateSignature : Prop
