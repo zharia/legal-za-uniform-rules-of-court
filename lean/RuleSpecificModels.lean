@@ -8297,7 +8297,9 @@ structure Rule45ExecutionWrit where
   sheriffSearchesIfNoPropertyPointedOut : Prop
   propertyInventoried : Prop
   thirdPartyClaimIndemnityAccepted : Prop
-  debtorPersonallyServedOrWrittenAttachmentNotice : Prop
+  debtorPersonallyServed : Prop
+  debtorWhereaboutsUnknown : Prop
+  writtenAttachmentNoticeAndInventoryDelivered : Prop
   returnFiledWithRegistrar : Prop
   returnAndInventoryCopiedToIssuingParty : Prop
 
@@ -8310,8 +8312,8 @@ def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
     (w.debtorPointsOutSufficientMovables ∨ w.sheriffSearchesIfNoPropertyPointedOut) ∧
     w.propertyInventoried ∧
     (w.thirdPartyClaimIndemnityAccepted → w.propertyInventoried) ∧
-    (¬ w.debtorPersonallyServedOrWrittenAttachmentNotice →
-      w.debtorPersonallyServedOrWrittenAttachmentNotice)
+    (¬ w.debtorPersonallyServed →
+      (w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered))
 
 def Rule45SheriffReturnCompliant (w : Rule45ExecutionWrit) : Prop :=
   w.returnFiledWithRegistrar ∧ w.returnAndInventoryCopiedToIssuingParty
