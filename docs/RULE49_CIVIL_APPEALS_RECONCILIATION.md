@@ -81,3 +81,8 @@ The broader audit has also confirmed that Rule 49 record timing and service are 
 ### Optional respondent set-down right corrected
 
 The current integrated predicate `Rule49CurrentSetDownCompliant` also encoded the respondent's Rule 49(6)(a)(ii) option as a mandatory step: whenever the appellant had not applied within 60 days, the predicate required the respondent to apply within the following 10 days. The rule confers a right to apply in that window; it does not compel the respondent to exercise it. The predicate now constrains the respondent's application only when that option is exercised, and then requires that the appellant did not apply within the 60-day period. The separate `Rule49SetDown2026` model continues to represent the lapse consequence only where neither party applies. Corrective source commit: `8e9c02a921b53d711efb7545e09066e594fd3c87`.
+
+
+### Record-delivery and presentation requirements made explicit
+
+The detailed `Rule49AppealRecord2026` model already captured delivery with the set-down application, service on all other parties, conditional conventional copy counts, spacing, pagination and line numbering, but omitted the express requirement that the record be clearly typed. The integrated `Rule49CivilAppealCurrent2026` predicate also did not require simultaneous delivery with the set-down application or service on all other parties. Added `recordClearlyTyped` to the detailed model and made the integrated current predicate require simultaneous delivery, service on all other parties, clear typing, double-spacing, sequential pagination and every-tenth-line numbering. This is a refinement of existing declarations, so the provenance count remains 3,017. Source commit: `1b0dcd4c8308b4c399f87349e3d589a195159962`.
