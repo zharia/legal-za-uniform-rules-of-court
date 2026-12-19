@@ -67,7 +67,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 42 | Variation and rescission of orders | 3835 | Partial Rule42 variation/rescission model |
 | 43 | Interim relief in matrimonial matters | 3856 | Partial Rule43 matrimonial interim relief model |
 | 44 | Divorce actions and annulment of marriages | 3915 | Partial personal-service and postponed undefended-proceeding continuation-permission model |
-| 45 | Execution – General and movables | 3928 | Partial Rule45 execution model; GN R.5560/2024 amendments need full reconciliation |
+| 45 | Execution – General and movables | 3928 | Expanded partial Rule45 model; GN R.5560/2024 official Gazette pp.19–22 and English page images checked; full crosswalk in `docs/GN_R5560_2024_RULE45_RECONCILIATION.md` |
 | 45A | Suspension of orders by the court | 4178 | Partial Rule45A suspension model; GN R.1157/2020 |
 | 46 | Execution – Immovable property | 4187 | Partial Rule46 immovable execution model |
 | 46A | Execution against residential immovable property | 4491 | Partial Rule46A residential execution safeguards model |
