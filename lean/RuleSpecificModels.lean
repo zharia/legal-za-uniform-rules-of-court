@@ -3865,7 +3865,7 @@ theorem rule49_respondent_setdown_application_within_10_days_after_expiry
 structure Rule49AppealRecord2026 where
   eJusticeOperational : Prop
   recordDeliveredWithSetDownApplication : Prop
-  recordServedOnAllOtherParties : Prop; recordClearlyTyped : Prop
+  recordServedOnAllOtherParties recordClearlyTyped : Prop
   registrarReceivesThreeCopiesIfNoEJustice : Prop
   respondentReceivesTwoCopiesIfNoEJustice : Prop
   indexAndAllNonFormalOrImmaterialDocumentsDelivered : Prop
@@ -12332,7 +12332,8 @@ structure Rule49CivilAppealCurrent2026 where
   threeRecordCopiesFiledWhenEJusticeNotOperational : Prop
   twoRecordCopiesServedWhenEJusticeNotOperational : Prop
   completeIndexAndNecessaryPapersDelivered : Prop
-  formalOrImmaterialOmissionsListedInIndex : Prop; recordDeliveredSimultaneouslyWithSetDownApplication : Prop; recordServedOnAllOtherParties : Prop; recordClearlyTyped : Prop
+  formalOrImmaterialOmissionsListedInIndex : Prop
+  recordDeliveredSimultaneouslyWithSetDownApplication recordServedOnAllOtherParties recordClearlyTyped : Prop
   recordDoubleSpacedAndSequentiallyPaginated : Prop
   everyTenthLineNumbered : Prop
   omissionsAgreedInWritingByParties : Prop
