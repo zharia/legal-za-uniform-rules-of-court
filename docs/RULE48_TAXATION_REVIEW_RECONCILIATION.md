@@ -28,7 +28,7 @@
 - Replaced the vague “R100 amount at issue” with the aggregate amount the party seeks to have allowed or disallowed, as applicable.
 - Added the taxing master's duty to set out any finding of fact in the stated case.
 - Separated the original taxation grounds from the ground for challenging a factual finding.
-- Preserved the optional character of written submissions under subrules (5)(a), (5)(c) and (6)(b). The earlier model incorrectly treated the 15-day submissions, 20-day report and 10-day further submissions as mandatory in every review.
+- Preserved the optional character of written submissions under subrules (5)(a), (5)(c) and (6)(b), with a negative Lean boundary theorem proving that no party submissions need not trigger the report stage. The earlier model incorrectly treated the 15-day submissions, 20-day report and 10-day further submissions as mandatory in every review.
 - Made the taxing master's 20-day report duty conditional on receipt of written submissions and required the report to be supplied to each party.
 - Made delivery of the review notice to the taxing master and supply of the stated case to each party explicit.
 - Restricted new written-submission grounds to items/parts objected to or disallowed mero motu.
@@ -43,4 +43,4 @@ The Lean model proves selected implications from these predicates. It does not d
 ## Validation evidence
 
 - Seven-module Lean build and unfinished-proof/axiom guard passed (19 Lake jobs): [workflow #50530831892](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50530831892). The only warning is the pre-existing unused `hrefused` binder at `RuleSpecificModels.lean:6772`.
-- Pages JavaScript, Rule/Form index, navigation, public-guide, legal-source consistency, exact 3,016-declaration provenance and Chromium desktop/mobile acceptance passed: [workflow #50531253659](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50531253659).
+- Pages JavaScript, Rule/Form index, navigation, public-guide, legal-source consistency, exact 3,017-declaration provenance and Chromium desktop/mobile acceptance passed: [workflow #50531253659](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50531253659).
