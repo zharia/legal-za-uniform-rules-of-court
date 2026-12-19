@@ -145,3 +145,8 @@ Rules 1A, 30A, 49–52, 55–58, 59–61 and 63–67A now have additional Lean s
 ### 19 December 2026 — Rule 71 and inventory reconciliation
 
 Rule 71 now has a small formal model for the repeal scope and appended-Schedule saving. The declaration inventory has increased to 2,280 across seven Lean modules. This is not evidence that all 91 Rule identifiers are semantically complete: multiple Rules remain partial, and the amendment/source verification and independent legal review workstreams remain open.
+
+
+### 19 December 2026 — Rules 1B and 68
+
+Rule 1B now has a broader semantic model covering user obligations, document formats, links, hard-copy retention, exhibits, existing proceedings, filing/outage routes, rejection, service, service-desk functions and electronic adjudication. Rule 68 now models in-forma-pauperis service fees, least-cost execution method, fee disputes and taxation requests. Both remain partial; operational details and the complete sheriff tariff are not yet formally verified. The seven-module declaration inventory is 2,319.
