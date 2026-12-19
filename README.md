@@ -83,7 +83,7 @@ Coverage is **partial**, not exhaustive. The outstanding work and exact disposit
 ## Source and legal-use limitations
 
 - The supplied PDF and its text conversion are the base inputs; later primary Gazette notices control where they amend or substitute the base text. Consult the Gazette PDF where extraction has lost visual layout.
-- A source omission or ellipsis remains an omission. No missing legal text or tariff amount is inferred.
+- A source omission or ellipsis is classified against the controlling Gazette and amendment history. Blank tariff positions and expressly deleted items are recorded as such; no missing legal text or tariff amount is inferred.
 - The model combines the supplied 4 July 2025 base consolidation with selected 2025–2026 Gazette overlays; it is not a complete consolidated statement of the Rules currently in force.
 - The repository is a research and formal-methods resource, not legal advice, a court-approved rules engine or a substitute for checking current primary legal sources and obtaining qualified legal advice.
 
