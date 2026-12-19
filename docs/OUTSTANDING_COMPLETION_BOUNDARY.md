@@ -3,6 +3,10 @@
 **Audit date:** 19 December 2026, 15:14 SAST (main at `8116d9cd4705524dc247d02c7b9595e4249813eb`; 2,556 Lean declarations; all 91 Rule identifiers represented, full semantic completion still open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
+## M0 inventory baseline
+
+The object-level baseline is now recorded in [MASTER_COMPLETION_MATRIX.md](MASTER_COMPLETION_MATRIX.md): 91 Rule identifiers, 38 active forms, 123 amendment instruments and nine Division indexes are reconciled against their specialist registers. This is an inventory milestone in progress, not a declaration of legal completion. Seat-level enumeration, primary-source/date reconciliation and complete object-to-evidence/test mapping remain open. The stale Western Cape retrieval note has been corrected; the 21 August 2026 official PDF is retrieved and digested, while page-image proof and prior-text comparison remain outstanding.
+
 ## Completion sequencing
 
 The remaining work is governed by [the Completion Milestone Plan](COMPLETION_MILESTONE_PLAN.md). Initial implementation is divided into M0–M9 and covers the entire Rules corpus (all 91 identifiers), all Schedules/forms, the amendment chain, all Divisions and seats, the ontology and release candidate. Only after M9 is frozen does the distinct A1–A8 audit begin. That audit re-examines all pre-existing and newly completed work, including independent primary-source verification, every Rule's semantics, proof/provenance/adversarial testing, every form, local procedure, the deployed product/accessibility and independent practitioner review. Existing entries below remain the current evidence/disposition; no milestone is deemed complete by this plan alone.
