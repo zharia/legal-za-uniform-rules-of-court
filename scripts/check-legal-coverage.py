@@ -127,8 +127,7 @@ assert "rule70_legacy_increase_after_1989_is_seventy_percent" in tariff_lean
 assert "rule70_section_d_item4_is_a_deleted_historical_entry" in tariff_lean
 assert "rule70_tariff_catalogue_has_no_unresolved_source_omissions" in tariff_lean
 assert "GN R.1157/2020" in tariff_lean
-assert "GN R.2094/1985" in tariff_lean
-assert "GN R.2094/1985 and GN R.2164/1987" not in tariff_lean
+assert "GN R.2094/1985 and GN R.2164/1987" in tariff_lean
 
 review_pack = (root / "docs/INDEPENDENT_LEGAL_REVIEW_PACK.md").read_text()
 site_review = (root / "docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md").read_text()
