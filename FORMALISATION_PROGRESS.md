@@ -1162,3 +1162,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Removed a duplicate attempted model from CriminalAndTariffModels.lean; the older four-declaration baseline model remains distinct.
 - [x] Reconciled provenance attribution; total Lean inventory remains 2,506.
 - [ ] Remaining: reconcile Form 16B field labels against Rule 54(8)(d)(iv)–(v), complete field-by-field source audit and negative tests, and obtain independent legal review.
+
+
+### Rule 47 — security for costs — 19 December 2026
+
+- [x] Added registrar final determination where only amount is contested.
+- [x] Added on-notice application, security/stay order, and discretionary dismissal/striking/other remedy after failure to furnish security within a reasonable time.
+- [x] Added default registrar direction of form/amount/manner and increase procedure requiring insufficiency, beneficiary application and notice to interested parties.
+- [x] Added 8 declarations; total Lean inventory now 2,514.
+- [ ] Remaining: costs discretion, what constitutes reasonable time, interaction with Rule 47A legal-aid exemption and independent legal review.
