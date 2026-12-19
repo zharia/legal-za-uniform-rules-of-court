@@ -2,7 +2,7 @@
 
 **Authority:** First Schedule to the High Court Uniform Rules, inserted by GN R.7531, Government Gazette 54757, 29 May 2026; effective 3 July 2026.
 
-**Source:** [Official Government Gazette PDF](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf), Form 16B.
+**Source:** [Official Government Gazette PDF](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf), Form 16B.
 
 This is an accessible, field-structured working transcription of the Gazette form. It is not a facsimile of the official printed form. The official Gazette controls if any field, instruction or wording differs.
 
@@ -212,3 +212,14 @@ Attach proof that the link was sent and any response received.
 ---
 
 **Statutory material:** The Gazette form directs that the provisions of section 158 of the Criminal Procedure Act 51 of 1977 be printed on the reverse. This Markdown transcription does not reproduce that statutory text; consult the current Act and the official Gazette form.
+
+
+## Rule-to-form discrepancy requiring resolution
+
+A primary-source cross-check identifies a substantive gap between substituted Rule 54(8)(d) and the printed Form 16B:
+
+- Rule 54(8)(d)(iv) requires contact details of the person with whom the witness must arrange audiovisual testimony when authorised.
+- Rule 54(8)(d)(v) requires the name and contact details of the Director of Public Prosecutions.
+- The Gazette's Form 16B provides fields for the State Advocate and Court Manager, but does not expressly label a field for the DPP or for the audiovisual coordinator/Registrar contact person.
+
+The transcription deliberately preserves the Gazette form rather than silently inserting fields and misrepresenting them as promulgated. The Rule 54 Lean model separately requires the contact details specified by the Rule. This Rule-to-Form mismatch must be referred for legal interpretation and, if necessary, formal correction by the Rules Board. Do not assume that the State Advocate or Court Manager fields necessarily satisfy either statutory information requirement.
