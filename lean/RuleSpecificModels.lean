@@ -10518,12 +10518,14 @@ structure Rule16RepresentationStatus where
   selfRepresentedEmailProvidedIfAvailable : Prop
   selfRepresentedPostalOrFaxProvidedIfAvailable : Prop
   newServiceAddressNoticeReceived : Prop
+  noticeAddressBecomesServiceAddress : Prop
   priorServiceDulyEffectedElsewhere : Prop
   attorneyCeasesToAct : Prop
   attorneyNotifiesFormerClientRegistrarAndOtherParties : Prop
   formerClientNewAddressWithinTenDays : Prop
   subsequentServiceCostsIncurred : Prop
   courtOrdersOtherwiseOnServiceCosts : Prop
+  liableForSubsequentServiceCosts : Prop
   registrarNoticeStatesRecipientsAndServiceDetails : Prop
   formerClientNoticeExplainsTenDayDuty : Prop
 
@@ -10541,9 +10543,7 @@ def Rule16TerminationNoticeCompliant (r : Rule16RepresentationStatus) : Prop :=
           r.selfRepresentedPostalOrFaxProvidedIfAvailable)))
 
 def Rule16ServiceAddressEffect (r : Rule16RepresentationStatus) : Prop :=
-  r.newServiceAddressNoticeReceived →
-    (r.priorServiceDulyEffectedElsewhere ∨
-      r.attorneySuppliesServiceAddress ∨ r.selfRepresentedServiceAddressWithinTwentyFiveKm)
+  r.newServiceAddressNoticeReceived → r.noticeAddressBecomesServiceAddress
 
 def Rule16AttorneyWithdrawalNoticeCompliant (r : Rule16RepresentationStatus) : Prop :=
   r.attorneyCeasesToAct →
@@ -10552,9 +10552,10 @@ def Rule16AttorneyWithdrawalNoticeCompliant (r : Rule16RepresentationStatus) : P
       r.formerClientNoticeExplainsTenDayDuty)
 
 def Rule16FormerClientAddressAndCosts (r : Rule16RepresentationStatus) : Prop :=
-  (r.attorneyCeasesToAct →
-    (r.formerClientNewAddressWithinTenDays ∨
-      (r.subsequentServiceCostsIncurred ∧ ¬ r.courtOrdersOtherwiseOnServiceCosts)))
+  r.attorneyCeasesToAct →
+    (¬ r.formerClientNewAddressWithinTenDays →
+      (r.subsequentServiceCostsIncurred →
+        (r.courtOrdersOtherwiseOnServiceCosts ∨ r.liableForSubsequentServiceCosts)))
 
 theorem rule16_withdrawing_attorney_must_notify_client_registrar_and_parties
     (r : Rule16RepresentationStatus)
@@ -10563,15 +10564,17 @@ theorem rule16_withdrawing_attorney_must_notify_client_registrar_and_parties
     r.attorneyNotifiesFormerClientRegistrarAndOtherParties :=
   (h hceases).1
 
-theorem rule16_former_client_has_ten_days_to_provide_new_address
+theorem rule16_failed_address_update_makes_subsequent_service_costs_recoverable
     (r : Rule16RepresentationStatus)
     (h : Rule16FormerClientAddressAndCosts r)
     (hceases : r.attorneyCeasesToAct)
-    (hnoextra : ¬ r.subsequentServiceCostsIncurred) :
-    r.formerClientNewAddressWithinTenDays := by
-  rcases h hceases with hwithin | hcosts
-  · exact hwithin
-  · exact False.elim (hnoextra hcosts.1)
+    (hnoaddress : ¬ r.formerClientNewAddressWithinTenDays)
+    (hcosts : r.subsequentServiceCostsIncurred)
+    (hnoorder : ¬ r.courtOrdersOtherwiseOnServiceCosts) :
+    r.liableForSubsequentServiceCosts := by
+  rcases h hceases hnoaddress hcosts with horder | hliable
+  · exact False.elim (hnoorder horder)
+  · exact hliable
 
 
 end SouthAfricanUniformRules
