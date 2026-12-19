@@ -458,5 +458,6 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Preserved discretionary character for court powers expressed as "may"; the model does not convert them into mandatory results.
 - [x] Added a negative-boundary theorem demonstrating that convenience of separate determination does not itself compel the court to make the order.
 - [x] Updated ontology, semantic register, master matrix and provenance. Inventory: 2,843 declarations.
-- [ ] Lean compilation and Pages/browser validation are pending.
+- [x] Lean compilation and unfinished-proof checks passed in [run #50511038256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511038256).
+- [ ] Pages/provenance/browser validation remains pending.
 - [ ] Rule 33 remains Partial pending complete discretion, costs, cross-rule, Gazette and adversarial coverage.
