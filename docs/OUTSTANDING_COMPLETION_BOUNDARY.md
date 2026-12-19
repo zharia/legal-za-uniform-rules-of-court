@@ -499,3 +499,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Rule 37A Lean build passed in [#50512267263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512267263).
 - [ ] Pages/provenance/browser validation is queued in [#50512356395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512356395).
 - [ ] Rule 37A remains Partial pending Division directive integration, complete state-transition coverage and adversarial review.
+
+
+### Rule 37B refinement — 19 December 2026
+
+- [x] Corrected the archive predicate so that the file is archived after the 24-month trigger and 30-day notice when no extension application is pending and no extension has been granted. Pending/granted extension states expressly prevent archiving.
+- [x] Updated the ontology, semantic register and master matrix. Declaration inventory unchanged at 2,925.
+- [ ] Lean and Pages/browser validation for this refinement are pending.
+- [ ] Full live file-state transitions and extension/cost discretion remain open.
