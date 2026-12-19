@@ -4085,3 +4085,31 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_integrated_private_execution_requires_prior_entity_execution (L11151)
 
 **Proof boundary:** joins the core entity facts to interpretation, particulars/Form 8, deemed-party and status-dispute, execution, reciprocal application, association particulars, Rule 21(4), and association-member continuation models. Coherence equations prevent the base proceeding facts and supplementary models from describing divergent particulars, notice, status, execution and association-information states. Rule 14 remains partial pending full status/estoppel evidence and edge-case coverage.
+
+
+### lean/RuleSpecificModels.lean — Rule 15 — substitution, succession and review
+
+**Declarations:** 19  
+**Rule/source references:** [Rule 15, source transcription lines 1406–1443](../Uniform-Rules-of-Court.md#L1406-L1443).
+
+- structure Rule15SubstitutionNoticeService (L12819)
+- def Rule15SubstitutionNoticeValid (L12833)
+- theorem rule15_substitution_notice_requires_all_recipients_and_sheriff_service (L12847)
+- theorem rule15_post_hearing_notice_requires_leave (L12854)
+- structure Rule15SubstitutionConsequences (L12860)
+- def Rule15SubstitutionConsequencesValid (L12865)
+- theorem rule15_addition_preserves_prior_steps_and_commencement_effect (L12871)
+- structure Rule15RepresentativeSuccessionEffect (L12878)
+- def Rule15RepresentativeSuccessionEffectValid (L12886)
+- theorem rule15_representative_is_deemed_substituted_unless_court_orders_otherwise (L12894)
+- structure Rule15ReviewApplicationAndOrders (L12903)
+- def Rule15ReviewApplicationValid (L12913)
+- def Rule15ReviewNormativeForce (L12919)
+- theorem rule15_review_power_is_discretionary (L12921)
+- theorem rule15_review_application_requires_party_and_twenty_day_window (L12924)
+- structure Rule15IntegratedPartyChange (L12932)
+- def Rule15IntegratedPartyChangeCoherent (L12939)
+- def ValidRule15IntegratedPartyChange (L12960)
+- theorem rule15_integrated_party_change_preserves_component_obligations (L12969)
+
+**Proof boundary:** models notice to the further person, all parties and Registrar; sheriff service; leave after commencement of an opposed hearing; copies of prior application documents or trial pleadings subject to the represented-party exception; continuation as if joined from commencement and preservation of prior valid steps; representative succession by notice unless the court orders otherwise; and a party's review application within 20 days, with the court's remedial power classified as discretionary. An integrated party-change record ties the notice, substitution, succession and review models together. Rule 15 remains partial pending complete interaction with Rule 40 and adversarial timing/remedy cases.
