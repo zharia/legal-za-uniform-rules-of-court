@@ -8416,6 +8416,86 @@ theorem rule45_garnishee_default_requires_show_cause_route
     g.creditorCallsGarnisheeToShowCause :=
   (h hdefault).1
 
+
+/-! ## Rule 45 — security undertakings, custody, distribution and third-party rights -/
+
+structure Rule45SecurityUndertaking where
+  movablePropertyAttached : Prop
+  debtorUndertakesInWritingToProduceOnSaleDay : Prop
+  suretyJoinsUndertaking : Prop
+  suretyHasSufficientMeans : Prop
+  sheriffSatisfiedWithSurety : Prop
+  undertakingSubstantiallyForm19 : Prop
+  attachmentNotLegallyRemovedBeforeSale : Prop
+
+def Rule45SecurityUndertakingCompliant (u : Rule45SecurityUndertaking) : Prop :=
+  u.movablePropertyAttached ∧
+    u.debtorUndertakesInWritingToProduceOnSaleDay ∧
+    u.suretyJoinsUndertaking ∧ u.suretyHasSufficientMeans ∧
+    u.sheriffSatisfiedWithSurety ∧ u.undertakingSubstantiallyForm19
+
+structure Rule45CustodyAndStorage where
+  compliantUndertakingGiven : Prop
+  executionCreditorDirectsOtherwise : Prop
+  sheriffRemovesGoodsToSecurityOrKeepsPossession : Prop
+  storageAndCustodyExpensesRecoverableFromDebtor : Prop
+  expensesDefrayedOutOfLevy : Prop
+
+def Rule45CustodyAndStorageCompliant (c : Rule45CustodyAndStorage) : Prop :=
+  (¬ c.compliantUndertakingGiven ∧ ¬ c.executionCreditorDirectsOtherwise) →
+    (c.sheriffRemovesGoodsToSecurityOrKeepsPossession ∧
+      c.storageAndCustodyExpensesRecoverableFromDebtor ∧
+      c.expensesDefrayedOutOfLevy)
+
+structure Rule45MovableDistribution where
+  writsLodgedWithSheriffBySaleDay : Prop
+  priorHypothecPreserved : Prop
+  writsRankProRataSubjectToRule46Preference : Prop
+  otherSheriffsSentSaleNoticeAtLeastTenDaysBefore : Prop
+  certificatesOfOtherAttachmentsAndCreditorRankingAccepted : Prop
+  surplusPaidToJudgmentDebtor : Prop
+  writtenAccountOfCostsAndChargesDelivered : Prop
+  debtorAppliesForTaxation : Prop
+  disallowedCostsRefunded : Prop
+
+def Rule45MovableDistributionCompliant (d : Rule45MovableDistribution) : Prop :=
+  d.priorHypothecPreserved ∧
+    (d.writsLodgedWithSheriffBySaleDay →
+      (d.writsRankProRataSubjectToRule46Preference ∧
+        d.otherSheriffsSentSaleNoticeAtLeastTenDaysBefore ∧
+        d.certificatesOfOtherAttachmentsAndCreditorRankingAccepted)) ∧
+    d.surplusPaidToJudgmentDebtor ∧ d.writtenAccountOfCostsAndChargesDelivered ∧
+    (d.debtorAppliesForTaxation → d.disallowedCostsRefunded)
+
+structure Rule45ThirdPartyRightsAndSheriffConduct where
+  lienAttachedUnderRule45_8bMutatisMutandis : Prop
+  thirdPartyRealRightAffectsProperty : Prop
+  thirdPartyAgreesToSaleFreeOfRight : Prop
+  saleRemainsSubjectToThirdPartyRight : Prop
+  sheriffOrPersonOnSheriffsBehalfPurchasesAtSale : Prop
+
+def Rule45ThirdPartyRightsCompliant (r : Rule45ThirdPartyRightsAndSheriffConduct) : Prop :=
+  (r.lienAttachedUnderRule45_8bMutatisMutandis → True) ∧
+    (r.thirdPartyRealRightAffectsProperty →
+      (r.thirdPartyAgreesToSaleFreeOfRight ∨ r.saleRemainsSubjectToThirdPartyRight)) ∧
+    ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale
+
+theorem rule45_surety_undertaking_requires_form19_and_sheriff_satisfaction
+    (u : Rule45SecurityUndertaking)
+    (h : Rule45SecurityUndertakingCompliant u) :
+    u.undertakingSubstantiallyForm19 ∧ u.sheriffSatisfiedWithSurety :=
+  ⟨h.2.2.2.2.2.2, h.2.2.2.2.1⟩
+
+theorem rule45_writ_distribution_preserves_prior_hypothec
+    (d : Rule45MovableDistribution)
+    (h : Rule45MovableDistributionCompliant d) :
+    d.priorHypothecPreserved := h.1
+
+theorem rule45_sheriff_may_not_purchase_at_execution_sale
+    (r : Rule45ThirdPartyRightsAndSheriffConduct)
+    (h : Rule45ThirdPartyRightsCompliant r) :
+    ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := h.2.2.2
+
 structure Rule45ASuspension where
   applicationMade : Prop
   courtOrdersSuspension : Prop
