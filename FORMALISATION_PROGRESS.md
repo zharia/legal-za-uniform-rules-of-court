@@ -8,12 +8,21 @@
 - [x] Modelled the Rule 6 replying-affidavit cross-reference, including the 10-day response window and court discretion for further affidavits (subrule 6).
 - [x] Modelled the Rule 6 set-down cross-reference (mutatis mutandis) (subrule 7), including distinct unopposed, replying-affidavit, no-reply and question-of-law routes; respondent fallback on applicant default; and five-day notice of the allocated date.
 - [x] Added paired positive/negative date-boundary witnesses for the 10-day amendment, 15-day opposition notice, 30-day answering-affidavit and 10-day replying-affidavit windows.
-- [ ] Add exact date-calculation witnesses and negative tests for the Rule 6 five-day allocation/notice windows.
+- [x] Added exact date-calculation witnesses and paired positive/negative boundary tests for every Rule 6(5)(f) five-court-day trigger and the allocated-date notice window.
 - [x] Added date-calculation functions and Easter-period regression witnesses for the 10-day amendment, 15-day opposition notice, 30-day answering-affidavit and 10-day replying-affidavit periods, using the Rule 1 default day unit and next-court-day adjustment.
 - [x] Added paired positive/negative deadline boundary witnesses for the four Rule 53 periods; detailed Rule 6 set-down routes are represented separately. The latest Rule 53(4) precondition correction is included in the successful Lean run below.
-- [ ] Add exact date arithmetic and negative boundary witnesses for the Rule 6 five-day allocation/notice windows; complete primary Gazette page-image proofing and historical amendment-chain reconciliation.
+- [x] Formalised five distinct Rule 6(5)(f) trigger routes as date-based five-court-day expiries, with Easter-period regression and paired fifth-/sixth-court-day acceptance/rejection witnesses for all five routes.
+- [ ] Complete primary Gazette page-image proofing and historical amendment-chain reconciliation.
 - [x] Expanded Rule 53 model, set-down branches and positive/negative deadline witnesses passed the integrated Lean build in [run #50430816509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430816509). The provenance inventory and complete Pages/browser acceptance checks passed in [run #50430912693](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430912693).
 - [x] Re-ran the Lean build after the final Rule 53(4) negative-condition correction; [run #50431008366](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50431008366) passed.
+
+## Rule 6(5)(f) exact five-court-day deadlines — 19 December 2026
+
+- [x] Added distinct date resolvers for the applicant's five-day set-down application after no answering affidavit/notice; after a replying affidavit; after expiry of the replying-affidavit period where no reply is delivered; after a question-of-law notice; and the written notice of an allocated date after registrar notification.
+- [x] Added exact date regressions for each trigger, including an Easter-period case, using Rule 1 court-day counting and the next-court-day adjustment.
+- [x] Added paired positive and negative fifth-/sixth-court-day witnesses for each of the five routes.
+- [x] Added 22 declarations to `lean/RuleSpecificModels.lean`; provenance inventory and CI declaration guard updated to 1,761 declarations.
+- [ ] Independent primary-Gazette page-image proofing and legal review of the full Rule 6 amendment history remain open.
 
 ## Rule 53 current-law correction — GN R.6975/2025 — 19 December 2026
 
