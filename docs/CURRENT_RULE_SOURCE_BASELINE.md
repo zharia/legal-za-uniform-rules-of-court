@@ -90,3 +90,8 @@ A structural marker count, a theorem that merely repeats a field definition, a s
 - The complete historical Gazette chain has not yet been collated as a page-image source set for all 123 instruments.
 - The Rule-by-Rule source proofing and semantic model remain incomplete. In particular, the 89 active Rule identifiers marked partial must not be represented as complete merely because declarations exist for them.
 - No independent practitioner review is represented by this register.
+
+
+## Rule 54 / Form 16B consistency exception
+
+The primary-source comparison reveals that Rule 54(8)(d)(iv)–(v) expressly requires audiovisual-coordinator contact details and DPP name/contact details, while the printed Form 16B provides State Advocate and Court Manager contact fields without expressly labelling either required category. The Rule model encodes the Rule's express requirements; the form transcription preserves the Gazette form. This is an unresolved Rule-to-form inconsistency, not a licence to amend the promulgated form by editorial fiat. Independent practitioner interpretation and possible Rules Board correction are required.
