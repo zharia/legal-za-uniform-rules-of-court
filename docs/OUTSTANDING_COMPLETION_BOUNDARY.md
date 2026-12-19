@@ -21,7 +21,7 @@
 
 ## Rule 2 — current substituted text and semantic model
 
-GN R.1343/2019, GG 42773, substituted Rule 2 and commenced on 22 November 2019. The official Department of Justice Gazette PDF has been checked against the consolidated text for Rule 2(1)–(5), Gazette pp. 30–31. `lean/RuleSpecificModels.lean` now contains `Rule2CourtSittings`, its validity predicate and theorems for cumulative notice requirements, opposite-direction term-boundary adjustment, recess judicial availability, and the threshold conditions for the Judge President's time/place powers.
+GN R.1343/2019, GG 42773, substituted Rule 2. The 22 November 2019 commencement date is stated in the consolidated amendment annotation; the official Department of Justice Gazette PDF was checked against the consolidated text for Rule 2(1)–(5), Gazette pp. 30–31. The date was not independently located in the retrieved Gazette PDF text. `lean/RuleSpecificModels.lean` now contains `Rule2CourtSittings`, its validity predicate and theorems for cumulative notice requirements, opposite-direction term-boundary adjustment, recess judicial availability, and the threshold conditions for the Judge President's time/place powers.
 
 The model preserves the distinction between mandatory duties and discretionary powers. It does not independently calculate court days; that remains dependent on Rule 1 and the public-holiday calendar. GN R.235/1966 and the full pre-2019 amendment history have not yet been source-reconciled. Rule 2 is a focused, source-backed partial milestone, not a closed Rule.
 
