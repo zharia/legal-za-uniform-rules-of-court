@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1673 declarations across 133 module/section groups; 123 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1676 declarations across 133 module/section groups; 123 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 657 |
+| lean/RuleSpecificModels.lean | 660 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 188 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1673** |
+| **Total** | **1676** |
 
 ## Declaration-by-declaration inventory
 
@@ -1080,7 +1080,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 49 — appeal set-down and record controls
 
-**Declarations:** 19  
+**Declarations:** 22  
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796)
 
 - structure Rule49SetDown2026 (L3532)
@@ -1093,147 +1093,150 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule49AppealHeads2026 (L3598)
 - def ValidRule49AppealHeads2026 (L3604)
 - theorem rule49_appeal_heads_have_distinct_minimum_periods (L3610)
-- structure Rule49SpecialCaseAppeal2026 (L3620)
-- def ValidRule49SpecialCaseAppeal2026 (L3628)
-- theorem rule49_special_case_requires_point_of_law_and_party_agreement (L3636)
-- theorem rule49_court_may_require_whole_record_in_special_case (L3645)
-- structure Rule49RecordOmissionAgreement2026 (L3654)
-- def ValidRule49RecordOmissionAgreement2026 (L3664)
-- theorem rule49_omissions_require_no_bearing_or_immateriality_and_signed_recorded_agreement (L3676)
-- theorem rule49_omitted_exhibits_must_have_no_bearing_on_appeal_point (L3686)
-- theorem rule49_court_may_require_whole_record_after_omissions (L3693)
+- structure Rule49RegistrarSetDown2026 (L3619)
+- def ValidRule49RegistrarSetDown2026 (L3625)
+- theorem rule49_registrar_setdown_requires_twenty_days_notice (L3631)
+- structure Rule49SpecialCaseAppeal2026 (L3643)
+- def ValidRule49SpecialCaseAppeal2026 (L3651)
+- theorem rule49_special_case_requires_point_of_law_and_party_agreement (L3659)
+- theorem rule49_court_may_require_whole_record_in_special_case (L3668)
+- structure Rule49RecordOmissionAgreement2026 (L3677)
+- def ValidRule49RecordOmissionAgreement2026 (L3687)
+- theorem rule49_omissions_require_no_bearing_or_immateriality_and_signed_recorded_agreement (L3699)
+- theorem rule49_omitted_exhibits_must_have_no_bearing_on_appeal_point (L3709)
+- theorem rule49_court_may_require_whole_record_after_omissions (L3716)
 
 ### lean/RuleSpecificModels.lean — Rule 1B — registered-user and service-desk duties
 
 **Declarations:** 4  
 **Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
-- structure EJusticeRegisteredUserDuties (L3705)
-- def ValidEJusticeRegisteredUserDuties (L3712)
-- structure EJusticeServiceDeskAssistance (L3719)
-- def ValidEJusticeServiceDeskAssistance (L3729)
+- structure EJusticeRegisteredUserDuties (L3728)
+- def ValidEJusticeRegisteredUserDuties (L3735)
+- structure EJusticeServiceDeskAssistance (L3742)
+- def ValidEJusticeServiceDeskAssistance (L3752)
 
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 4A, 6(12)(c), 37(6)(j) and 37A
 
 **Declarations:** 12  
 **Rule/source references:** [GN R.6975/2025, GG 53897, p. 28](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 4A, historical base source line 739](../Uniform-Rules-of-Court.md#L739)
 
-- inductive Rule4AServiceMethod2026 (L3744)
-- structure Rule4ASubsequentService2026 (L3751)
-- def ValidRule4ASubsequentService2026 (L3762)
-- theorem rule4a_each_service_method_requires_its_corresponding_address (L3773)
-- structure Rule6UrgentOrderReconsideration2026 (L3794)
-- def ValidRule6UrgentOrderReconsideration2026 (L3803)
-- theorem rule6_urgent_reconsideration_is_not_automatic (L3809)
-- structure Rule37DocumentPreparationAllocation2026 (L3818)
-- def ValidRule37DocumentPreparationAllocation2026 (L3824)
-- inductive Rule37AConferenceMethod2026 (L3831)
-- structure Rule37ACaseManagementConference2026 (L3836)
-- def ValidRule37ACaseManagementConference2026 (L3847)
+- inductive Rule4AServiceMethod2026 (L3767)
+- structure Rule4ASubsequentService2026 (L3774)
+- def ValidRule4ASubsequentService2026 (L3785)
+- theorem rule4a_each_service_method_requires_its_corresponding_address (L3796)
+- structure Rule6UrgentOrderReconsideration2026 (L3817)
+- def ValidRule6UrgentOrderReconsideration2026 (L3826)
+- theorem rule6_urgent_reconsideration_is_not_automatic (L3832)
+- structure Rule37DocumentPreparationAllocation2026 (L3841)
+- def ValidRule37DocumentPreparationAllocation2026 (L3847)
+- inductive Rule37AConferenceMethod2026 (L3854)
+- structure Rule37ACaseManagementConference2026 (L3859)
+- def ValidRule37ACaseManagementConference2026 (L3870)
 
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
 
 **Declarations:** 51  
 **Rule/source references:** [GN R.6975/2025, GG 53897, pp. 33–41](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rules 49A, 50–53 and 62, historical base source](../Uniform-Rules-of-Court.md#L4986)
 
-- structure Rule49ACriminalAppealNotice2026 (L3862)
-- def ValidRule49ACriminalAppealNotice2026 (L3872)
-- structure Rule49ACriminalRecord2026 (L3884)
-- def ValidRule49ACriminalRecord2026 (L3898)
-- structure Rule50AppealSetDown2026 (L3909)
-- def ValidRule50AppealSetDown2026 (L3926)
-- theorem rule50_appellant_setdown_application_within_40_days (L3949)
-- theorem rule50_respondent_setdown_application_before_60_day_expiry (L3957)
-- theorem rule50_setdown_application_deems_appeal_duly_prosecuted (L3967)
-- def rule50AppellantSetDownDeadlineSpecification (L3977)
-- def rule50RespondentSetDownDeadlineSpecification (L3981)
-- def rule50AppellantSetDownExpiry (L3985)
-- def rule50RespondentSetDownExpiry (L3989)
-- structure Rule50SetDownDateTimeline (L3993)
-- def ValidRule50SetDownDateTimeline (L4003)
-- theorem rule50_appellant_setdown_deadline_is_forty_court_days (L4022)
-- theorem rule50_respondent_setdown_deadline_is_sixty_court_days (L4026)
-- theorem rule50_appellant_may_apply_on_day_forty (L4030)
-- theorem rule50_appellant_cannot_apply_after_day_forty (L4040)
-- theorem rule50_respondent_may_apply_before_appellant_deadline (L4050)
-- theorem rule50_respondent_may_apply_on_day_forty_one (L4060)
-- theorem rule50_respondent_may_apply_on_day_sixty (L4070)
-- theorem rule50_respondent_cannot_apply_after_day_sixty (L4080)
-- theorem rule50_court_day_count_excludes_holidays_for_appellant_deadline (L4090)
-- theorem rule50_court_day_count_excludes_holidays_for_respondent_deadline (L4094)
-- inductive Rule51ServiceChannel2026 (L4098)
-- structure Rule51NoticeService2026 (L4105)
-- def ValidRule51NoticeService2026 (L4112)
-- structure Rule51IncarceratedAppellantNotice2026 (L4121)
-- def ValidRule51IncarceratedAppellantNotice2026 (L4128)
-- structure Rule52ReservedQuestionRecord2026 (L4137)
-- def ValidRule52ReservedQuestionRecord2026 (L4151)
-- structure Rule53ReviewRecordAccess2026 (L4165)
-- def ValidRule53ReviewRecordAccess2026 (L4182)
-- def rule53RecordDispatchDeadlineSpecification (L4200)
-- def rule53RecordDispatchExpiry (L4204)
-- structure Rule53RecordDispatchDates (L4208)
-- def ValidRule53RecordDispatchDates (L4215)
-- theorem rule53_record_dispatch_counts_fifteen_court_days_across_easter (L4223)
-- theorem rule53_record_dispatch_valid_on_court_day_deadline (L4227)
-- theorem rule53_record_dispatch_rejects_day_after_court_day_deadline (L4234)
-- structure Rule62CourtFileAndBundle2026 (L4241)
-- def ValidRule62CourtFileAndBundle2026 (L4262)
-- structure EJusticeTrialExhibit2026 (L4286)
-- def ValidEJusticeTrialExhibit2026 (L4293)
-- structure EJusticeSystemScope2026 (L4301)
-- def ValidEJusticeSystemScope2026 (L4310)
-- structure EJusticeRegisteredUserReceipt2026 (L4316)
-- def ValidEJusticeRegisteredUserReceipt2026 (L4326)
-- theorem ejustice_registered_user_receipt_is_limited_to_matter_party_or_on_record (L4337)
-- theorem ejustice_registered_email_service_is_deemed_service (L4344)
-- structure EJusticeAdjudication2026 (L4352)
-- def ValidEJusticeAdjudication2026 (L4357)
+- structure Rule49ACriminalAppealNotice2026 (L3885)
+- def ValidRule49ACriminalAppealNotice2026 (L3895)
+- structure Rule49ACriminalRecord2026 (L3907)
+- def ValidRule49ACriminalRecord2026 (L3921)
+- structure Rule50AppealSetDown2026 (L3932)
+- def ValidRule50AppealSetDown2026 (L3949)
+- theorem rule50_appellant_setdown_application_within_40_days (L3972)
+- theorem rule50_respondent_setdown_application_before_60_day_expiry (L3980)
+- theorem rule50_setdown_application_deems_appeal_duly_prosecuted (L3990)
+- def rule50AppellantSetDownDeadlineSpecification (L4000)
+- def rule50RespondentSetDownDeadlineSpecification (L4004)
+- def rule50AppellantSetDownExpiry (L4008)
+- def rule50RespondentSetDownExpiry (L4012)
+- structure Rule50SetDownDateTimeline (L4016)
+- def ValidRule50SetDownDateTimeline (L4026)
+- theorem rule50_appellant_setdown_deadline_is_forty_court_days (L4045)
+- theorem rule50_respondent_setdown_deadline_is_sixty_court_days (L4049)
+- theorem rule50_appellant_may_apply_on_day_forty (L4053)
+- theorem rule50_appellant_cannot_apply_after_day_forty (L4063)
+- theorem rule50_respondent_may_apply_before_appellant_deadline (L4073)
+- theorem rule50_respondent_may_apply_on_day_forty_one (L4083)
+- theorem rule50_respondent_may_apply_on_day_sixty (L4093)
+- theorem rule50_respondent_cannot_apply_after_day_sixty (L4103)
+- theorem rule50_court_day_count_excludes_holidays_for_appellant_deadline (L4113)
+- theorem rule50_court_day_count_excludes_holidays_for_respondent_deadline (L4117)
+- inductive Rule51ServiceChannel2026 (L4121)
+- structure Rule51NoticeService2026 (L4128)
+- def ValidRule51NoticeService2026 (L4135)
+- structure Rule51IncarceratedAppellantNotice2026 (L4144)
+- def ValidRule51IncarceratedAppellantNotice2026 (L4151)
+- structure Rule52ReservedQuestionRecord2026 (L4160)
+- def ValidRule52ReservedQuestionRecord2026 (L4174)
+- structure Rule53ReviewRecordAccess2026 (L4188)
+- def ValidRule53ReviewRecordAccess2026 (L4205)
+- def rule53RecordDispatchDeadlineSpecification (L4223)
+- def rule53RecordDispatchExpiry (L4227)
+- structure Rule53RecordDispatchDates (L4231)
+- def ValidRule53RecordDispatchDates (L4238)
+- theorem rule53_record_dispatch_counts_fifteen_court_days_across_easter (L4246)
+- theorem rule53_record_dispatch_valid_on_court_day_deadline (L4250)
+- theorem rule53_record_dispatch_rejects_day_after_court_day_deadline (L4257)
+- structure Rule62CourtFileAndBundle2026 (L4264)
+- def ValidRule62CourtFileAndBundle2026 (L4285)
+- structure EJusticeTrialExhibit2026 (L4309)
+- def ValidEJusticeTrialExhibit2026 (L4316)
+- structure EJusticeSystemScope2026 (L4324)
+- def ValidEJusticeSystemScope2026 (L4333)
+- structure EJusticeRegisteredUserReceipt2026 (L4339)
+- def ValidEJusticeRegisteredUserReceipt2026 (L4349)
+- theorem ejustice_registered_user_receipt_is_limited_to_matter_party_or_on_record (L4360)
+- theorem ejustice_registered_email_service_is_deemed_service (L4367)
+- structure EJusticeAdjudication2026 (L4375)
+- def ValidEJusticeAdjudication2026 (L4380)
 
 ### lean/RuleSpecificModels.lean — 2026 amendments — Rule 49(13), Rule 54 and Form 16B
 
 **Declarations:** 23  
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [Rule 54 historical base line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7531/2026, GG 54757, pp. 238–246](CURRENT_RULE_SOURCE_BASELINE.md#rule-54-primary-source-proof-note--gn-r75312026); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf)
 
-- structure Rule49AppealSecurityApplication2026 (L4366)
-- def ValidRule49AppealSecurityApplication2026 (L4373)
-- theorem rule49_security_requires_good_cause_application (L4383)
-- theorem rule49_security_order_requires_prior_application_and_registrar_assessment (L4391)
-- inductive Rule54IndictmentIssuer2026 (L4400)
-- structure Rule54IndictmentProcess2026 (L4406)
-- def ValidRule54IndictmentProcess2026 (L4418)
-- inductive Rule54SubpoenaIssuer2026 (L4433)
-- inductive Rule54SubpoenaServiceMethod2026 (L4439)
-- inductive Rule54AgreedCopyTransmission2026 (L4447)
-- structure Rule54CriminalSubpoena2026 (L4456)
-- def Rule54ServiceMethodConditions2026 (L4488)
-- def ValidRule54CriminalSubpoena2026 (L4498)
-- theorem rule54_substituted_service_requires_qualified_recipient (L4528)
-- theorem rule54_affixing_requires_closed_premises (L4539)
-- theorem rule54_qualified_recipient_route_has_only_recipient_conditions (L4551)
-- theorem rule54_audiovisual_link_requires_contact_and_proof (L4562)
-- structure Rule54ChangeOfTrialPlace2026 (L4573)
-- def ValidRule54ChangeOfTrialPlace2026 (L4579)
-- structure Rule54CommittedForSentence2026 (L4587)
-- def ValidRule54CommittedForSentence2026 (L4592)
-- structure Rule54UnpaidContemptFineWarrant2026 (L4597)
-- def ValidRule54UnpaidContemptFineWarrant2026 (L4604)
+- structure Rule49AppealSecurityApplication2026 (L4389)
+- def ValidRule49AppealSecurityApplication2026 (L4396)
+- theorem rule49_security_requires_good_cause_application (L4406)
+- theorem rule49_security_order_requires_prior_application_and_registrar_assessment (L4414)
+- inductive Rule54IndictmentIssuer2026 (L4423)
+- structure Rule54IndictmentProcess2026 (L4429)
+- def ValidRule54IndictmentProcess2026 (L4441)
+- inductive Rule54SubpoenaIssuer2026 (L4456)
+- inductive Rule54SubpoenaServiceMethod2026 (L4462)
+- inductive Rule54AgreedCopyTransmission2026 (L4470)
+- structure Rule54CriminalSubpoena2026 (L4479)
+- def Rule54ServiceMethodConditions2026 (L4511)
+- def ValidRule54CriminalSubpoena2026 (L4521)
+- theorem rule54_substituted_service_requires_qualified_recipient (L4551)
+- theorem rule54_affixing_requires_closed_premises (L4562)
+- theorem rule54_qualified_recipient_route_has_only_recipient_conditions (L4574)
+- theorem rule54_audiovisual_link_requires_contact_and_proof (L4585)
+- structure Rule54ChangeOfTrialPlace2026 (L4596)
+- def ValidRule54ChangeOfTrialPlace2026 (L4602)
+- structure Rule54CommittedForSentence2026 (L4610)
+- def ValidRule54CommittedForSentence2026 (L4615)
+- structure Rule54UnpaidContemptFineWarrant2026 (L4620)
+- def ValidRule54UnpaidContemptFineWarrant2026 (L4627)
 
 ### lean/RuleSpecificModels.lean — Rule 1 — class action definition inserted by GN R.6504
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
-- structure ClassActionDefinition2025 (L4617)
-- def ValidClassActionDefinition2025 (L4624)
+- structure ClassActionDefinition2025 (L4640)
+- def ValidClassActionDefinition2025 (L4647)
 
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation election notices
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 
-- structure Rule41AMediationElectionNotice2025 (L4637)
-- def ValidRule41AMediationElectionNotice2025 (L4648)
+- structure Rule41AMediationElectionNotice2025 (L4660)
+- def ValidRule41AMediationElectionNotice2025 (L4671)
 
 ### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
 
