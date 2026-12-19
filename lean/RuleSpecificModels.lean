@@ -10948,6 +10948,7 @@ structure Rule41AMediationProcess2025 where
   agreementToMediateEnteredBeforeCommencement : Prop
   proceduralTimeLimitsSuspendedFromMinuteToConclusion : Prop
   partyAppliesToLiftAbusedSuspension : Prop
+  courtConsidersApplicationToLiftSuspension : Prop
   mediationConcludedWithinThirtyDays : Prop
   courtExtendsForGoodCause : Prop
   multiplePartiesSomeDeclineMediation : Prop
@@ -10956,7 +10957,9 @@ structure Rule41AMediationProcess2025 where
   unresolvedIssuesProceedToLitigation : Prop
   communicationsConfidentialAndInadmissible : Prop
   legalOrDiscoveryOrPartyAgreementExceptionApplies : Prop
+  mediationConcludedBeforeThirtyDays : Prop
   completionNoticeGivenToRegistrarAndAllOtherParties : Prop
+  suspensionLapsesAtThirtyDays : Prop
   extensionOrderNoticeGivenToAllWithinFiveDays : Prop
   jointMinuteByPartiesAndMediatorWithinFiveDays : Prop
   jointMinuteRecordsFullPartialOrFailedOutcome : Prop
@@ -10967,7 +10970,11 @@ structure Rule41AMediationProcess2025 where
   mediatorFeesSharedEquallyUnlessAgreedOtherwise : Prop
 
 def Rule41AMediationReferralPermitted (m : Rule41AMediationProcess2025) : Prop :=
-  m.partiesAgreeToMediate ∨ m.judgeOrCaseManagementJudgeDirectsConsideration
+  m.partiesAgreeToMediate
+
+def Rule41AMediationConsiderationMayBeDirected
+    (m : Rule41AMediationProcess2025) : Prop :=
+  m.judgeOrCaseManagementJudgeDirectsConsideration
 
 def Rule41AMediationCommencementCompliant (m : Rule41AMediationProcess2025) : Prop :=
   (m.trialOrOpposedApplicationAlreadyCommenced → m.leaveOfCourtObtained) ∧
@@ -10978,7 +10985,7 @@ def Rule41AMediationSuspensionAndDurationCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
   m.proceduralTimeLimitsSuspendedFromMinuteToConclusion ∧
     (m.partyAppliesToLiftAbusedSuspension →
-      m.proceduralTimeLimitsSuspendedFromMinuteToConclusion) ∧
+      m.courtConsidersApplicationToLiftSuspension) ∧
     (m.mediationConcludedWithinThirtyDays ∨ m.courtExtendsForGoodCause)
 
 def Rule41AMediationMultiplePartyAndIssueCompliant
@@ -10995,9 +11002,9 @@ def Rule41AMediationConfidentialityCompliant
 
 def Rule41AMediationCompletionAndMinuteCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
-  (m.completionNoticeGivenToRegistrarAndAllOtherParties ∨
-    (m.mediationConcludedWithinThirtyDays ∧
-      m.proceduralTimeLimitsSuspendedFromMinuteToConclusion)) ∧
+  (m.mediationConcludedBeforeThirtyDays →
+    m.completionNoticeGivenToRegistrarAndAllOtherParties) ∧
+    (m.mediationConcludedWithinThirtyDays → m.suspensionLapsesAtThirtyDays) ∧
     (m.courtExtendsForGoodCause → m.extensionOrderNoticeGivenToAllWithinFiveDays) ∧
     m.jointMinuteByPartiesAndMediatorWithinFiveDays ∧
     m.jointMinuteRecordsFullPartialOrFailedOutcome ∧
@@ -11028,7 +11035,7 @@ theorem rule41a_joint_minute_must_be_filed_with_registrar
     (m : Rule41AMediationProcess2025)
     (h : Rule41AMediationCompletionAndMinuteCompliant m) :
     m.jointMinuteFiledWithRegistrar :=
-  h.2.2.2.2.2.2
+  h.2.2.2.2.2
 
 
 end SouthAfricanUniformRules
