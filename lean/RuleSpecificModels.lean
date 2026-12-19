@@ -12251,7 +12251,12 @@ structure Rule16RepresentationStatus where
   newServiceAddressNoticeReceived : Prop
   noticeAddressBecomesServiceAddress : Prop
   priorServiceDulyEffectedElsewhere : Prop
+  priorServiceRemainsValid : Prop
+  courtOrdersOtherwiseOnPriorServiceValidity : Prop
   attorneyCeasesToAct : Prop
+  withdrawalNoticeSentByFaxOrEmail : Prop
+  faxOrEmailNoticeCompliesWithRule4A : Prop
+  formerClientNotifiesRegistrarAndAllOtherPartiesOfNewAddress : Prop
   attorneyNotifiesFormerClientRegistrarAndOtherParties : Prop
   formerClientNewAddressWithinTenDays : Prop
   subsequentServiceCostsIncurred : Prop
@@ -12274,19 +12279,27 @@ def Rule16TerminationNoticeCompliant (r : Rule16RepresentationStatus) : Prop :=
           r.selfRepresentedPostalOrFaxProvidedIfAvailable)))
 
 def Rule16ServiceAddressEffect (r : Rule16RepresentationStatus) : Prop :=
-  r.newServiceAddressNoticeReceived → r.noticeAddressBecomesServiceAddress
+  r.newServiceAddressNoticeReceived →
+    (r.noticeAddressBecomesServiceAddress ∧
+      (r.priorServiceDulyEffectedElsewhere →
+        (r.priorServiceRemainsValid ∨
+          r.courtOrdersOtherwiseOnPriorServiceValidity)))
 
 def Rule16AttorneyWithdrawalNoticeCompliant (r : Rule16RepresentationStatus) : Prop :=
   r.attorneyCeasesToAct →
     (r.attorneyNotifiesFormerClientRegistrarAndOtherParties ∧
       r.registrarNoticeStatesRecipientsAndServiceDetails ∧
-      r.formerClientNoticeExplainsTenDayDuty)
+      r.formerClientNoticeExplainsTenDayDuty ∧
+      (r.withdrawalNoticeSentByFaxOrEmail →
+        r.faxOrEmailNoticeCompliesWithRule4A))
 
 def Rule16FormerClientAddressAndCosts (r : Rule16RepresentationStatus) : Prop :=
   r.attorneyCeasesToAct →
-    (¬ r.formerClientNewAddressWithinTenDays →
-      (r.subsequentServiceCostsIncurred →
-        (r.courtOrdersOtherwiseOnServiceCosts ∨ r.liableForSubsequentServiceCosts)))
+    ((r.formerClientNewAddressWithinTenDays →
+        r.formerClientNotifiesRegistrarAndAllOtherPartiesOfNewAddress) ∧
+      (¬ r.formerClientNewAddressWithinTenDays →
+        (r.subsequentServiceCostsIncurred →
+          (r.courtOrdersOtherwiseOnServiceCosts ∨ r.liableForSubsequentServiceCosts))))
 
 theorem rule16_withdrawing_attorney_must_notify_client_registrar_and_parties
     (r : Rule16RepresentationStatus)
@@ -12303,9 +12316,36 @@ theorem rule16_failed_address_update_makes_subsequent_service_costs_recoverable
     (hcosts : r.subsequentServiceCostsIncurred)
     (hnoorder : ¬ r.courtOrdersOtherwiseOnServiceCosts) :
     r.liableForSubsequentServiceCosts := by
-  rcases h hceases hnoaddress hcosts with horder | hliable
+  rcases (h hceases).2 hnoaddress hcosts with horder | hliable
   · exact False.elim (hnoorder horder)
   · exact hliable
+
+theorem rule16_service_address_change_preserves_prior_valid_service
+    (r : Rule16RepresentationStatus)
+    (h : Rule16ServiceAddressEffect r)
+    (hnotice : r.newServiceAddressNoticeReceived)
+    (hprior : r.priorServiceDulyEffectedElsewhere) :
+    r.noticeAddressBecomesServiceAddress ∧
+      (r.priorServiceRemainsValid ∨
+        r.courtOrdersOtherwiseOnPriorServiceValidity) := by
+  exact ⟨(h hnotice).1, (h hnotice).2 hprior⟩
+
+theorem rule16_fax_or_email_withdrawal_notice_requires_rule4a
+    (r : Rule16RepresentationStatus)
+    (h : Rule16AttorneyWithdrawalNoticeCompliant r)
+    (hceases : r.attorneyCeasesToAct)
+    (hfax : r.withdrawalNoticeSentByFaxOrEmail) :
+    r.faxOrEmailNoticeCompliesWithRule4A :=
+  (h hceases).2.2.2 hfax
+
+theorem rule16_timely_new_address_must_be_notified_to_registrar_and_parties
+    (r : Rule16RepresentationStatus)
+    (h : Rule16FormerClientAddressAndCosts r)
+    (hceases : r.attorneyCeasesToAct)
+    (htimely : r.formerClientNewAddressWithinTenDays) :
+    r.formerClientNotifiesRegistrarAndAllOtherPartiesOfNewAddress :=
+  (h hceases).1 htimely
+
 
 
 
