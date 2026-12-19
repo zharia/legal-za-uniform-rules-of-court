@@ -1500,3 +1500,15 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 30: expressly classified the court's set-aside/alternative remedial power as discretionary.
 - [ ] Integrate the Rule 26 recess clock with both bar routes, connect Rule 27 relief to the bar state, and add adversarial amendment/remedy tests. Rules 26–30 remain partial.
 - [x] Lean formalisation passed at [#50509712834](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509712834), including the 17 new declarations. [Pages/provenance validation](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509825006) is still running. Declaration inventory: 2,778.
+
+
+## Rule 31 — confession, default judgment and rescission — 19 December 2026
+
+- [x] Expanded the existing Rule 31 model to represent the personal-signature and independent-witness/affidavit requirements for confession, and exclude divorce/nullity actions from that route.
+- [x] Added the non-liquidated default-hearing route, evidence requirement and the five-day set-down notice rule, retaining the express no-notice exception for default in delivering notice of intention to defend.
+- [x] Added the liquidated-claim registrar route, its available disposition classes, and the mandatory referral where residential property is sought to be declared specially executable.
+- [x] Added the 20-day reconsideration window following knowledge of a registrar decision and separated the Form 2B written-consent rescission route from the Form 2C paid-judgment route.
+- [x] The paid-rescission predicate requires payment of judgment debt, interest and costs, proof of payment, proof of service, and keeps the two distinct qualifying 10-day periods separate.
+- [x] Updated the Rule 31 semantic register, M0 matrix, declaration provenance and exact-count provenance guard. The declared Lean inventory is now 2,796 declarations.
+- [ ] Run and inspect Lean compilation, provenance guard, and Pages/browser validation for the Rule 31 commit chain before recording validation as passed.
+- [ ] Rule 31 remains Partial: registrar cost allocation/recording details, complete exceptions and discretion, full source-chain reconstruction, clause-level negative/boundary coverage and independent review remain open.
