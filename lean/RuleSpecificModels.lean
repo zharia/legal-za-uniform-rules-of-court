@@ -10145,4 +10145,73 @@ theorem rule52_current_record_to_sca_is_single_certified_copy
   h.2.1
 
 
+
+/-! ## Rule 53 — current review record service and access routes under GN R.6975/2025 -/
+
+structure Rule53ReviewRecordAccessCurrent2026 where
+  reviewNoticeServedOnDecisionMaker : Prop
+  reviewNoticeServedOnAffectedParties : Prop
+  recordSentToRegistrarWithinFifteenDays : Prop
+  reasonsSentWithRecord : Prop
+  decisionMakerNotifiesApplicantOfDispatch : Prop
+  eJusticeOperational : Prop
+  applicantOrRepresentativeHasEJusticeAccess : Prop
+  recordMadeAvailableThroughEJustice : Prop
+  applicantOrRepresentativeHasChosenEmailAddress : Prop
+  recordSentToEmailAddress : Prop
+  hardCopyRecordMadeAvailable : Prop
+  prescribedCopyChargePaid : Prop
+  applicantMustFurnishRelevantRecordPortions : Prop
+  applicantFurnishesPortionsThroughEJustice : Prop
+  applicantFurnishesPortionsByEmail : Prop
+  applicantLodgesHardCopyPortionsWithRegistrar : Prop
+  transcriptionCostsBorneByApplicant : Prop
+  transcriptionCostsCostsInCause : Prop
+
+def Rule53CurrentNoticeServiceCompliant
+    (r : Rule53ReviewRecordAccessCurrent2026) : Prop :=
+  r.reviewNoticeServedOnDecisionMaker ∧ r.reviewNoticeServedOnAffectedParties
+
+def Rule53CurrentRecordDispatchCompliant
+    (r : Rule53ReviewRecordAccessCurrent2026) : Prop :=
+  r.recordSentToRegistrarWithinFifteenDays ∧
+    r.reasonsSentWithRecord ∧ r.decisionMakerNotifiesApplicantOfDispatch
+
+def Rule53CurrentRegistrarAccessCompliant
+    (r : Rule53ReviewRecordAccessCurrent2026) : Prop :=
+  (r.eJusticeOperational ∧ r.applicantOrRepresentativeHasEJusticeAccess →
+    r.recordMadeAvailableThroughEJustice) ∧
+  (¬ (r.eJusticeOperational ∧ r.applicantOrRepresentativeHasEJusticeAccess) ∧
+    r.applicantOrRepresentativeHasChosenEmailAddress →
+      r.recordSentToEmailAddress) ∧
+  (¬ (r.eJusticeOperational ∧ r.applicantOrRepresentativeHasEJusticeAccess) ∧
+    ¬ r.applicantOrRepresentativeHasChosenEmailAddress →
+      (r.hardCopyRecordMadeAvailable ∧ r.prescribedCopyChargePaid))
+
+def Rule53CurrentApplicantRecordPortionsCompliant
+    (r : Rule53ReviewRecordAccessCurrent2026) : Prop :=
+  r.applicantMustFurnishRelevantRecordPortions →
+    (r.eJusticeOperational → r.applicantFurnishesPortionsThroughEJustice) ∧
+    (¬ r.eJusticeOperational →
+      (r.applicantFurnishesPortionsByEmail ∨
+        r.applicantLodgesHardCopyPortionsWithRegistrar))
+
+def Rule53CurrentTranscriptionCostsCompliant
+    (r : Rule53ReviewRecordAccessCurrent2026) : Prop :=
+  r.transcriptionCostsBorneByApplicant ∧ r.transcriptionCostsCostsInCause
+
+theorem rule53_current_record_dispatch_due_within_fifteen_days
+    (r : Rule53ReviewRecordAccessCurrent2026)
+    (h : Rule53CurrentRecordDispatchCompliant r) :
+    r.recordSentToRegistrarWithinFifteenDays := h.1
+
+theorem rule53_current_operative_ejustice_record_is_accessed_through_system
+    (r : Rule53ReviewRecordAccessCurrent2026)
+    (h : Rule53CurrentRegistrarAccessCompliant r)
+    (hejustice : r.eJusticeOperational)
+    (haccess : r.applicantOrRepresentativeHasEJusticeAccess) :
+    r.recordMadeAvailableThroughEJustice :=
+  (h.1 ⟨hejustice, haccess⟩)
+
+
 end SouthAfricanUniformRules
