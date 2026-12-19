@@ -189,3 +189,8 @@ Rule 41A now has a current 2025 process model for referral by party agreement, j
 ### 19 December 2026 — Rule 9 repeal status and 91-identifier inventory
 
 Rule 9 is explicitly represented as repealed, not as current operative procedure. The consolidation annotation identifies GN 992/2012 with effect from 1 January 2013. The Lean model distinguishes recorded repeal status from primary-Gazette proof; the original Gazette notice image and the earlier historical amendment chain remain unverified. Corrected the semantic register's instrument year. The seven-module declaration inventory is 2,452; this is a source/model inventory count, not a measure of legal completeness.
+
+
+### 19 December 2026 — Rule 45 execution safeguards and distribution
+
+Extended the Rule 45 model to cover the Form 19 security undertaking and sheriff-approved surety, custody/storage costs where no undertaking is furnished, prior hypothec and Rule 46 preference preservation, inter-sheriff notices and attachment certificates, surplus payment and account/taxation, lien procedure, third-party real rights, and the prohibition on sheriff purchases at execution sales. Eleven declarations were added; inventory: 2,463. Remaining sale/consumer-protection and garnishee dispute/cost details remain open.
