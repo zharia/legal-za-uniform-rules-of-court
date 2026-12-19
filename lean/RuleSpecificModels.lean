@@ -11156,9 +11156,10 @@ theorem rule14_integrated_private_execution_requires_prior_entity_execution
       p.execution.personHeldPartnerOrEstoppedFromDenyingStatus := by
   rcases h with
     ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _⟩
-  exact
+  have hresult :=
     rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       p.execution hexecution hprivate
+  exact ⟨hresult.1, hresult.2.1⟩
 
 example (p : Rule14IntegratedProceeding)
     (h : ValidRule14IntegratedProceeding p)
