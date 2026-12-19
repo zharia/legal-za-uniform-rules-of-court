@@ -16,11 +16,11 @@
 - [x] Seven-module Lean build and unfinished-proof/axiom guard passed on the corrected record-model source in [#50535767933](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50535767933) (run #729). Exact 3,017-declaration provenance, legal-source consistency and Chromium desktop/mobile checks passed in [#50535781782](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50535781782) (run #1039).
 
 - [x] Identified material stale-version risks requiring audit: Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14) are deleted from 30 January 2026; Rule 49(8)–(10) were substituted; Rule 49(15)'s three additional copies are conditional on e-Justice non-operation.
-- [x] Inspected GN R.6975 Gazette page images pp. 30–33 and reconciled the visible amendment markup/deletions. GN R.7532 official notice text and commencement were cross-checked; its page-image inspection remains open.
+- [x] Inspected GN R.6975 Gazette page images pp. 30–33 and reconciled the visible amendment markup/deletions. GN R.7532 official notice text and Gazette page image p. 262 were inspected; its 3 July 2026 commencement was confirmed.
 - [x] Produced a declaration-to-clause crosswalk for all current and deleted Rule 49 provisions, identifying the existing dual-version declarations and historical-only paths. Remaining stale-predicate/version validation and adversarial testing stay open.
 - [ ] Add missing current-clause predicates and adversarial positive/negative/boundary tests, including the 49(1)(c) reasons-request route, 49(4) notice content, 49(7) e-Justice copy branch and 49(15) conditional copies.
 - [x] Kept the exact provenance inventory at 3,017 (no new declarations); updated the Rule 49 reconciliation crosswalk, completion matrix, README, website guidance and progress ledger. Pages checks and deployed Chromium verification passed in #1038/#1039 and deployment #35 attempt 2.
-- [ ] Complete the missing positive/negative/boundary witnesses, reconcile parallel Rule 49(13) security models, inspect GN R.7532 page image and GN R.2642/1987 primary pages, and complete independent practitioner review.
+- [ ] Complete the missing positive/negative/boundary witnesses, reconcile parallel Rule 49(13) security models, inspect GN R.2642/1987 primary pages, and complete independent practitioner review.
 - **Status remains Partial.** Opening the milestone and recording existing declarations does not establish legal completeness.
 
 ## Repository SOP and milestone tracking — 19 December 2026
