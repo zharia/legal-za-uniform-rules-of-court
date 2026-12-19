@@ -3659,7 +3659,7 @@ def ValidRule49NoticeOfAppealAndCrossAppeal2026
     (n.noticeOfAppealDeliveredToAllParties ∧
       (n.daysFromNoticeOfAppealToCrossAppeal ≤ 10 ∨
         n.goodCauseExtensionForCrossAppeal) ∧
-      n.crossAppealUsesAppealProcedureMutatisMutandis) ∧
+      n.crossAppealUsesAppealProcedureMutatisMutandis)) ∧
   (n.noticeOfAppealDeliveredToAllParties →
     (n.noticeOfAppealIdentifiesPartJudgmentOrOrder ∧
       n.noticeOfAppealIdentifiesVariationSought)) ∧
