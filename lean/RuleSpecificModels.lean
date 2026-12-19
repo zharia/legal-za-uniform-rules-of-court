@@ -9171,6 +9171,7 @@ theorem rule71_appended_schedule_exception_preserves_rule
 structure Rule68SheriffTariffApplication where
   processForInFormaPauperisProceedings : Prop
   serviceFeeCharged : Prop
+  necessaryServiceDisbursementsExist : Prop
   necessaryServiceDisbursementsRecovered : Prop
   multipleMethodsAvailable : Prop
   leastExpensiveMethodAdopted : Prop
@@ -9186,7 +9187,7 @@ structure Rule68SheriffTariffApplication where
 def Rule68InFormaPauperisServiceCompliant (t : Rule68SheriffTariffApplication) : Prop :=
   t.processForInFormaPauperisProceedings →
     (¬ t.serviceFeeCharged ∧
-      (t.necessaryServiceDisbursementsRecovered ∨ ¬ t.necessaryServiceDisbursementsRecovered))
+      (t.necessaryServiceDisbursementsExist → t.necessaryServiceDisbursementsRecovered))
 
 def Rule68LeastCostMethodCompliant (t : Rule68SheriffTariffApplication) : Prop :=
   t.multipleMethodsAvailable →
