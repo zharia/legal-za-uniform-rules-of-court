@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2135 declarations across 163 module/section groups; 153 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2154 declarations across 164 module/section groups; 154 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1113 |
+| lean/RuleSpecificModels.lean | 1132 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2135** |
+| **Total** | **2154** |
 
 ## Declaration-by-declaration inventory
 
@@ -3216,3 +3216,30 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule44_divorce_process_requires_personal_service_or_leave (L7962)
 
 **Proof boundary:** models Rule 42 rescission/variation grounds and affected-party notice; Rule 43 relief categories, Form 17 sworn application, service/address, 10-day reply, default bar, hearing and variation on material change; and Rule 44 personal service and continuation of postponed undefended divorce/nullity matters. Detailed Rule 42 procedural remedies, Rule 43 evidence/costs and all exceptions remain open.
+
+### lean/RuleSpecificModels.lean — Rules 46 and 46A — immovable and residential execution
+
+**Declarations:** 19  
+**Rule/source references:** [Rule 46, Uniform Rules of Court, source transcription lines 4187–4490](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4187-L4490); [Rule 46A, lines 4491–4689](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4491-L4689).
+
+- structure Rule46ImmovableExecution (L7969)
+- def Rule46WritMayIssue (L8005)
+- def Rule46WritContentCompliant (L8010)
+- def Rule46AttachmentCompliant (L8014)
+- def Rule46PreferentSaleGate (L8022)
+- def Rule46SaleNoticeAndTimingCompliant (L8028)
+- def Rule46ConditionsOfSaleCompliant (L8034)
+- def Rule46DistributionCompliant (L8041)
+- theorem rule46_writ_requires_movable_return_or_special_executability (L8049)
+- theorem rule46_conditions_of_sale_have_staged_deadlines (L8056)
+- structure Rule46AResidentialExecution (L8066)
+- def Rule46AApplicationCompliant (L8105)
+- def Rule46APrimaryResidenceOrderPermitted (L8113)
+- def Rule46ARespondentAndHearingCompliant (L8122)
+- def Rule46AEvidenceCompliant (L8130)
+- def Rule46AReservePriceAndAuctionReview (L8139)
+- def Rule46ACourtPowers (L8146)
+- theorem rule46a_primary_residence_execution_requires_court_order_and_alternatives (L8149)
+- theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration (L8159)
+
+**Proof boundary:** models movable-process/special-executability gateway, writ identifiers, attachment notices, preferential-creditor sale gate, sale/advertisement/conditions/distribution deadlines, and Rule 46A primary-residence judicial oversight, alternative means, Form 2A notice/service, 10-day respondent affidavit, valuations/encumbrances, reserve-price factors and five-day post-auction report. Full execution exceptions, sale cancellation, eviction, transfer, distribution priority and detailed judicial discretion remain incomplete.
