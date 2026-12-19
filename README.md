@@ -65,6 +65,8 @@ A successful proof establishes a property of the encoded model. It does not, by 
 
 ## Repository contents
 
+| `docs/CIRCUIT_COURT_REGISTER.md` | Section 7 circuit districts by Division, establishing Gazette chain, territorial boundaries and sitting calendars; deliberately distinct from main/local seats |
+| `docs/OLDER_TARIFF_SOURCE_RECONCILIATION.md` | Five pre-1986 tariff notices: verified identity/date recitals separated from still-unverified primary impact evidence |
 | `docs/HIGH_COURT_SEAT_REGISTER.md` | Gazette-backed register of all 9 main and 7 local High Court seats, GN 7648/2026 jurisdiction transition, stale Lephalale directory entry and proposed future seats |
 | `docs/MASTER_COMPLETION_MATRIX.md` | Canonical M0 inventory: 91 Rules, 38 active forms, 123 amendment instruments and nine Division indexes, with baseline dispositions and open source/seat gaps |
 
