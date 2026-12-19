@@ -4675,10 +4675,10 @@ structure Rule53ReviewProcedure2026 where
 def ValidRule53ReviewProcedure2026 (r : Rule53ReviewProcedure2026) : Prop :=
   r.decisionOrProceedingsIdentified ∧
   r.supportingAffidavitSetsOutGroundsFactsAndCircumstances ∧
-  (r.registrarMadeRecordAvailable →
-    (r.applicantAmendsNoticeOrSupportingAffidavit →
-      (r.daysFromRecordAvailabilityToAmendment ≤ 10 ∧
-        r.amendmentNoticeAndAccompanyingAffidavitDelivered))) ∧
+  (r.applicantAmendsNoticeOrSupportingAffidavit →
+    (r.registrarMadeRecordAvailable ∧
+      r.daysFromRecordAvailabilityToAmendment ≤ 10 ∧
+      r.amendmentNoticeAndAccompanyingAffidavitDelivered)) ∧
   (r.opponentDesiresToOppose →
     (r.daysFromOppositionTriggerReceiptToOppositionNotice ≤ 15 ∧
       r.oppositionNoticeDelivered ∧
