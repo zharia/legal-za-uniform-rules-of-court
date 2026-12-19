@@ -1342,6 +1342,110 @@ def WritRemainsExecutable (w : ExecutionWrit) : Prop :=
   w.issuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
   w.prescriptionActLimitationSatisfied
 
+
+/-! ## Rules 62, 63 and 65 — filing standards, foreign authentication exceptions and commissioner administration -/
+
+structure Rule62FilingAndInspection where
+  matterHeardByMultipleJudges : Prop
+  copiesFiledForEachAdditionalJudge : Prop
+  documentIsExhibitOrFacsimile : Prop
+  documentLegible : Prop
+  documentPrintedOrTypedInPermanentBlackOrBlueBlackInk : Prop
+  documentA4AndOneSided : Prop
+  documentIsStatedCaseAffidavitOrGroundsOfAppeal : Prop
+  documentDividedIntoConciseConsecutivelyNumberedParagraphs : Prop
+  respondentAffidavitFiled : Prop
+  respondentRepresented : Prop
+  firstPageBearsFilingAttorneyNameAndAddress : Prop
+  documentNonCompliantWithRule62 : Prop
+  registrarElectsToRejectDocument : Prop
+  applicantOrPartyOrInterestedPerson : Prop
+  personalInterestInCause : Prop
+  registrarGrantsLeaveOnGoodCause : Prop
+  inspectionOrCopyMadeAtRegistrarsOffice : Prop
+
+def Rule62FilingAndInspectionCompliant (f : Rule62FilingAndInspection) : Prop :=
+  (f.matterHeardByMultipleJudges →
+    f.copiesFiledForEachAdditionalJudge) ∧
+  (¬ f.documentIsExhibitOrFacsimile →
+    (f.documentLegible ∧
+      f.documentPrintedOrTypedInPermanentBlackOrBlueBlackInk ∧
+      f.documentA4AndOneSided)) ∧
+  (f.documentIsStatedCaseAffidavitOrGroundsOfAppeal →
+    f.documentDividedIntoConciseConsecutivelyNumberedParagraphs) ∧
+  (f.respondentAffidavitFiled ∧ f.respondentRepresented →
+    f.firstPageBearsFilingAttorneyNameAndAddress) ∧
+  (f.registrarElectsToRejectDocument → f.documentNonCompliantWithRule62) ∧
+  (f.inspectionOrCopyMadeAtRegistrarsOffice →
+    ((f.applicantOrPartyOrInterestedPerson ∨ f.personalInterestInCause) ∧
+      f.registrarGrantsLeaveOnGoodCause))
+
+structure Rule63ForeignDocumentExceptions where
+  documentExecutedOutsideRepublic : Prop
+  excludedAffidavitOrDeclarationBeforePrescribedOfficer : Prop
+  noSealOfOfficeOnAuthenticatingOfficer : Prop
+  officerCertifiesAbsenceOfSealUnderSignature : Prop
+  powerOfAttorneyExecutedInLesothoBotswanaOrEswatini : Prop
+  authorityForMagistratesCourtProceedings : Prop
+  powerOfAttorneyAppearsDulySigned : Prop
+  signatureAttestedByTwoCompetentWitnesses : Prop
+  authenticationDispensedWithForSpecifiedPowerOfAttorney : Prop
+
+def Rule63ForeignDocumentExceptionsCompliant
+    (d : Rule63ForeignDocumentExceptions) : Prop :=
+  (d.documentExecutedOutsideRepublic ∧
+      ¬ d.excludedAffidavitOrDeclarationBeforePrescribedOfficer ∧
+      d.noSealOfOfficeOnAuthenticatingOfficer →
+    d.officerCertifiesAbsenceOfSealUnderSignature) ∧
+  (d.powerOfAttorneyExecutedInLesothoBotswanaOrEswatini ∧
+      d.authorityForMagistratesCourtProceedings →
+    (d.authenticationDispensedWithForSpecifiedPowerOfAttorney ∧
+      d.powerOfAttorneyAppearsDulySigned ∧
+      d.signatureAttestedByTwoCompetentWitnesses))
+
+structure Rule65CommissionerAppointmentAndNotice where
+  appointedByHighCourtDivision : Prop
+  appointedForAffidavitsOutsideRepublic : Prop
+  personResidesWithinRepublic : Prop
+  newlyAppointedAsForeignCommissioner : Prop
+  eligibleForEnrolmentInOtherDivisions : Prop
+  appointingRegistrarNotifiesAllOtherRegistrars : Prop
+  nameAndAddressSentToOtherRegistrars : Prop
+
+def Rule65CommissionerAppointmentCompliant
+    (c : Rule65CommissionerAppointmentAndNotice) : Prop :=
+  (c.newlyAppointedAsForeignCommissioner →
+    (c.appointedByHighCourtDivision ∧
+      c.appointedForAffidavitsOutsideRepublic ∧
+      ¬ c.personResidesWithinRepublic)) ∧
+  (c.eligibleForEnrolmentInOtherDivisions →
+    (c.appointedByHighCourtDivision ∧
+      c.appointedForAffidavitsOutsideRepublic ∧
+      c.appointingRegistrarNotifiesAllOtherRegistrars ∧
+      c.nameAndAddressSentToOtherRegistrars))
+
+theorem rule62_multiple_judge_hearing_requires_additional_copies
+    (f : Rule62FilingAndInspection)
+    (h : Rule62FilingAndInspectionCompliant f)
+    (hmultiple : f.matterHeardByMultipleJudges) :
+    f.copiesFiledForEachAdditionalJudge := h.1 hmultiple
+
+theorem rule63_no_seal_requires_officer_certificate
+    (d : Rule63ForeignDocumentExceptions)
+    (h : Rule63ForeignDocumentExceptionsCompliant d)
+    (houtside : d.documentExecutedOutsideRepublic)
+    (hnotexcluded : ¬ d.excludedAffidavitOrDeclarationBeforePrescribedOfficer)
+    (hnoseal : d.noSealOfOfficeOnAuthenticatingOfficer) :
+    d.officerCertifiesAbsenceOfSealUnderSignature :=
+  h.1 ⟨houtside, hnotexcluded, hnoseal⟩
+
+theorem rule65_resident_may_not_be_newly_appointed_foreign_commissioner
+    (c : Rule65CommissionerAppointmentAndNotice)
+    (h : Rule65CommissionerAppointmentCompliant c)
+    (hnew : c.newlyAppointedAsForeignCommissioner) :
+    ¬ c.personResidesWithinRepublic :=
+  (h.1 hnew).2.2
+
 /-! ## Rule 67A — costs -/
 
 structure CostsAssessment where
