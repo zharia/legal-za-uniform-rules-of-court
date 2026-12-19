@@ -13160,4 +13160,88 @@ example (g : Rule16Rule40TerminationGateway)
     False :=
   hnotRule40 (rule16_party_termination_is_subject_to_rule40 g h htermination)
 
+
+/-! ## Rule 19(3)(b)–(d) — reciprocal electronic-service consent -/
+
+structure Rule19ElectronicConsentApplication where
+  defendantElectsAlternativeServiceManner : Prop
+  preferredMannerSpecified : Prop
+  actionDefended : Prop
+  defendantRequestsWrittenConsent : Prop
+  plaintiffGivesWrittenConsent : Prop
+  plaintiffRefusesOrFailsConsent : Prop
+  defendantAppliesForCourtConsent : Prop
+  courtGrantsConsent : Prop
+  courtTermsAreJustAndAppropriate : Prop
+
+def Rule19ElectronicConsentApplicationValid
+    (s : Rule19ElectronicConsentApplication) : Prop :=
+  (s.defendantElectsAlternativeServiceManner →
+    s.preferredMannerSpecified) ∧
+  ((s.actionDefended ∧ s.defendantRequestsWrittenConsent) →
+    (s.plaintiffGivesWrittenConsent ∨ s.plaintiffRefusesOrFailsConsent)) ∧
+  (s.courtGrantsConsent →
+    (s.actionDefended ∧ s.defendantRequestsWrittenConsent ∧
+      s.plaintiffRefusesOrFailsConsent ∧
+      s.defendantAppliesForCourtConsent ∧
+      s.courtTermsAreJustAndAppropriate))
+
+def Rule19ElectronicConsentNormativeForce : NormativeForce := .discretionary
+
+theorem rule19_court_electronic_consent_is_discretionary :
+    Rule19ElectronicConsentNormativeForce = .discretionary := rfl
+
+theorem rule19_court_consent_requires_defendant_application_after_refusal
+    (s : Rule19ElectronicConsentApplication)
+    (h : Rule19ElectronicConsentApplicationValid s)
+    (hgrant : s.courtGrantsConsent) :
+    s.defendantAppliesForCourtConsent ∧
+      s.courtTermsAreJustAndAppropriate := by
+  rcases h.2.2 hgrant with
+    ⟨_, _, _, happly, hterms⟩
+  exact ⟨happly, hterms⟩
+
+structure Rule19IntegratedNotice where
+  core : Rule19NoticeToDefend
+  electronicConsent : Rule19ElectronicConsentApplication
+
+def Rule19IntegratedNoticeCoherent
+    (n : Rule19IntegratedNotice) : Prop :=
+  n.core.preferredAlternativeServiceMethodSpecified =
+    n.electronicConsent.defendantElectsAlternativeServiceManner ∧
+  n.core.plaintiffConsentsInWritingToEmailOrFax =
+    n.electronicConsent.plaintiffGivesWrittenConsent ∧
+  n.core.courtGrantsAlternativeServiceConsent =
+    n.electronicConsent.courtGrantsConsent
+
+def ValidRule19IntegratedNotice (n : Rule19IntegratedNotice) : Prop :=
+  Rule19OrdinaryNoticeCompliant n.core ∧
+  Rule19StateNoticeCompliant n.core ∧
+  Rule19ServiceAddressCompliant n.core ∧
+  Rule19AlternativeServiceCompliant n.core ∧
+  Rule19LateNoticeAndCosts n.core ∧
+  Rule19NoWaiverOfJurisdictionOrIrregularity n.core ∧
+  Rule19ElectronicConsentApplicationValid n.electronicConsent ∧
+  Rule19IntegratedNoticeCoherent n
+
+theorem rule19_integrated_notice_preserves_deadline_service_and_consent_obligations
+    (n : Rule19IntegratedNotice)
+    (h : ValidRule19IntegratedNotice n) :
+    Rule19OrdinaryNoticeCompliant n.core ∧
+    Rule19StateNoticeCompliant n.core ∧
+    Rule19ServiceAddressCompliant n.core ∧
+    Rule19AlternativeServiceCompliant n.core ∧
+    Rule19LateNoticeAndCosts n.core ∧
+    Rule19NoWaiverOfJurisdictionOrIrregularity n.core ∧
+    Rule19ElectronicConsentApplicationValid n.electronicConsent ∧
+    Rule19IntegratedNoticeCoherent n := h
+
+example (s : Rule19ElectronicConsentApplication)
+    (h : Rule19ElectronicConsentApplicationValid s)
+    (hgrant : s.courtGrantsConsent)
+    (hnoApplication : ¬ s.defendantAppliesForCourtConsent) :
+    False :=
+  hnoApplication
+    (rule19_court_consent_requires_defendant_application_after_refusal s h hgrant).1
+
 end SouthAfricanUniformRules
