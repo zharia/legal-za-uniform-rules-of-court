@@ -66,7 +66,7 @@ for key in expected:
             )
 
 total = sum(len(lines) for lines in expected.values())
-assert total == 1681, f"expected 1681 Lean declarations, got {total}"
+assert total == 1687, f"expected 1687 Lean declarations, got {total}"
 print(
     f"Lean provenance inventory passed: {total} declarations across {len(modules)} modules; "
     "declaration kinds/names/counts exact."
