@@ -1153,3 +1153,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 66: made the Prescription Act 1969 section 11(a)(ii) qualification explicit in the non-renewal writ-duration model.
 - [x] Added 6 declarations; total Lean inventory now 2,506.
 - [ ] Remaining: archive custody/exception detail and full Prescription Act interruption/limitation analysis.
+
+
+### Rule 54 — current 2026 criminal procedure — 19 December 2026
+
+- [x] Added GN R.7531/2026 (GG 54757, effective 3 July 2026) issuer routes for DPP and private prosecutions.
+- [x] Added Form 16B subpoena issuance, witness service alternatives, service-hours control, return-of-service and filing details.
+- [x] Added mandatory subpoena fields, section 158 information, DPP contact, non-compliance consequences, audiovisual arrangement contact, remote link and proof submission.
+- [x] Added unpaid contempt fine/warrant execution and section 149 venue-change route.
+- [x] Added 15 declarations; total Lean inventory now 2,521.
+- [ ] Remaining: reconcile Form 16B field labels against Rule 54(8)(d)(iv)–(v), complete all Form 16B fields and negative tests, and obtain independent legal review.
