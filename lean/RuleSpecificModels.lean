@@ -682,7 +682,7 @@ def ValidPreTrialPreparation (p : PreTrialPreparation) : Prop :=
 
 theorem pretrial_minutes_due_at_least_twenty_five_days_before_trial
     (p : PreTrialPreparation) (h : ValidPreTrialPreparation p) :
-    p.daysMinutesBeforeTrial ≥ 25 := h.2.2.2
+    p.daysMinutesBeforeTrial ≥ 25 := h.2.2.2.2
 
 
 structure PreTrialConferenceNoticeSequence where
