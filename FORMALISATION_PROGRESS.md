@@ -733,3 +733,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Added a distinct registrar-stage model triggered after appeal-record delivery. It requires date assignment, set-down of the appeal/condonation application as applicable, and at least 20 days' written notice to the parties.
 - [x] Kept the registrar's 20-day notice obligation distinct from the appellant's 60-day and respondent's 10-day set-down application windows.
 - [x] Updated the Rule 49 source baseline and provenance guard to 1,676 declarations.
+
+
+## Rule 49(15) offline appeal-head copies and repeal chain — GN R.6975/2025
+
+- [x] Extended the appeal-head model to require appellant heads/authorities at least 15 days before hearing and respondent heads at least 10 days before hearing; where e-Justice is not operational, three additional copies for each party must be filed with the registrar.
+- [x] Recorded the GN R.6975 deletion of Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14), so superseded procedural steps are not carried forward as current obligations.
+- [x] Updated the provenance inventory to 1,677 declarations.
