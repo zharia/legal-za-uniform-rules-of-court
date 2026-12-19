@@ -36,6 +36,12 @@ The following is the current main/local seat inventory established by the 2026 G
 
 **Inventory count:** 9 main seats and 7 local seats (16 seat records across 9 Divisions).
 
+## Independent current-directory cross-check
+
+The Judiciary's [Annual Judiciary Report 2025/2026, pp. 5–6](https://www.judiciary.org.za/phocadownload/Judiciary-Annual-Report/Annual%20Judiciary%20Report%202025-2026.pdf#page=13) independently lists the nine Divisions and their main/local seats, including Bhisho, Gqeberha, Mthatha, Johannesburg, Durban, Thohoyandou and Middelburg. It corroborates the current 16-seat inventory, although GN 7648/2026 remains the controlling source for territorial jurisdiction and the effective-date transition.
+
+The [Office of the Chief Justice court-directory page](https://www.ocj.gov.za/about/sa-courts.html) still lists Lephalale as a Limpopo local seat alongside Thohoyandou. That entry conflicts with the later GN 7648/2026 withdrawal and current Schedule. The OCJ directory is therefore stale on this legal-status point; its Lephalale row must not be used as proof of a current High Court local seat.
+
 ## Seat boundaries and transitional treatment
 
 The table above identifies seats; it does not reproduce the full Column D jurisdiction descriptions. For legal selection of a seat, use the exact magisterial district and sub-district allocation in the Gazette Schedule, not geographic proximity or an old division-wide description. The Schedule's full boundary text is the controlling source and must be transcribed/modelled before automated seat selection is claimed.
