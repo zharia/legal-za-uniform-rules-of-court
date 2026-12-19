@@ -9260,6 +9260,7 @@ theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
 /-! ## Rules 47 and 48 — security for costs and taxation review -/
 
 structure Rule47SecurityForCosts where
+  partyEntitledAndDesiringToDemandSecurity : Prop
   proceedingsCommenced : Prop
   noticeDeliveredAsSoonAsPracticable : Prop
   groundsForSecurityStated : Prop
@@ -9269,28 +9270,46 @@ structure Rule47SecurityForCosts where
   registrarDecisionOnAmountIsFinal : Prop
   liabilityToGiveSecurityContested : Prop
   securityNotFurnishedWithinTenDaysOfDemandOrDecision : Prop
-  courtApplicationOnNotice : Prop
-  proceedingsStayedUntilOrderCompliedWith : Prop
+  otherPartyMayApplyOnNoticeForSecurityAndStay : Prop
+  courtMayOrderSecurityAndStayUntilCompliedWith : Prop
   securityNotGivenWithinReasonableTime : Prop
-  courtDismissesProceedingsOrStrikesPleadingOrOtherOrder : Prop
+  courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder : Prop
   registrarDirectsFormAmountAndManner : Prop
-  courtOrPartiesAgreeOtherwise : Prop
-  registrarIncreasesInsufficientSecurityOnApplicationAndNotice : Prop
+  courtOtherwiseDirectsFormAmountOrManner : Prop
+  partiesOtherwiseAgreeOnFormAmountOrManner : Prop
+  applicationByPartyInWhoseFavourSecurityIsProvided : Prop
+  interestedPartiesGivenNoticeOfIncreaseApplication : Prop
+  registrarSatisfiedOriginalSecurityNoLongerSufficient : Prop
+  registrarMayIncreaseSecurityAmount : Prop
+  registrarDecisionOnIncreaseIsFinal : Prop
   personReceivesStatutoryLegalAid : Prop
   legalAidRecipientCompelledToGiveSecurity : Prop
   courtDirectsLegalAidRecipientToGiveSecurity : Prop
 
 def Rule47DemandCompliant (s : Rule47SecurityForCosts) : Prop :=
-  s.proceedingsCommenced ∧ s.noticeDeliveredAsSoonAsPracticable ∧
-    s.groundsForSecurityStated ∧ s.amountDemandedStated
+  s.partyEntitledAndDesiringToDemandSecurity ∧ s.proceedingsCommenced ∧
+    s.noticeDeliveredAsSoonAsPracticable ∧ s.groundsForSecurityStated ∧
+    s.amountDemandedStated
 
+/-- Rule 47(3) creates an option to apply on notice after liability is contested
+    or the demanded/fixed security is not furnished within ten days. It does
+    not make the application or a stay automatic. -/
 def Rule47CourtApplicationAvailable (s : Rule47SecurityForCosts) : Prop :=
   (s.liabilityToGiveSecurityContested ∨
     s.securityNotFurnishedWithinTenDaysOfDemandOrDecision) →
-    (s.courtApplicationOnNotice ∧ s.proceedingsStayedUntilOrderCompliedWith)
+    (s.otherPartyMayApplyOnNoticeForSecurityAndStay ∧
+      s.courtMayOrderSecurityAndStayUntilCompliedWith)
+
+/-- Rule 47(4) gives the court a discretionary default-remedy power only after
+    security has not been given within a reasonable time. -/
+def Rule47CourtDefaultRemedyAvailable (s : Rule47SecurityForCosts) : Prop :=
+  s.securityNotGivenWithinReasonableTime →
+    s.courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder
 
 def Rule47SecurityFormCompliant (s : Rule47SecurityForCosts) : Prop :=
-  s.courtOrPartiesAgreeOtherwise ∨ s.registrarDirectsFormAmountAndManner
+  (s.courtOtherwiseDirectsFormAmountOrManner ∨
+    s.partiesOtherwiseAgreeOnFormAmountOrManner) ∨
+      s.registrarDirectsFormAmountAndManner
 
 def Rule47LegalAidExemption (s : Rule47SecurityForCosts) : Prop :=
   s.personReceivesStatutoryLegalAid →
@@ -9301,10 +9320,20 @@ def Rule47RegistrarAmountDecisionFinal (s : Rule47SecurityForCosts) : Prop :=
   s.onlyAmountContested →
     (s.registrarDeterminesAmount ∧ s.registrarDecisionOnAmountIsFinal)
 
+/-- Registrar may increase security only on the beneficiary party's
+    application, notice to interested parties and satisfaction that the
+    original amount is no longer sufficient. The decision is final. -/
+def Rule47RegistrarIncreaseAvailable (s : Rule47SecurityForCosts) : Prop :=
+  (s.applicationByPartyInWhoseFavourSecurityIsProvided ∧
+    s.interestedPartiesGivenNoticeOfIncreaseApplication ∧
+    s.registrarSatisfiedOriginalSecurityNoLongerSufficient) →
+      (s.registrarMayIncreaseSecurityAmount ∧ s.registrarDecisionOnIncreaseIsFinal)
+
 theorem rule47_security_demand_requires_grounds_and_amount
     (s : Rule47SecurityForCosts)
     (h : Rule47DemandCompliant s) :
-    s.groundsForSecurityStated ∧ s.amountDemandedStated := ⟨h.2.2.1, h.2.2.2⟩
+    s.groundsForSecurityStated ∧ s.amountDemandedStated :=
+  ⟨h.2.2.2.1, h.2.2.2.2⟩
 
 theorem rule47_legal_aid_recipient_exempt_unless_court_directs
     (s : Rule47SecurityForCosts)
@@ -9314,6 +9343,31 @@ theorem rule47_legal_aid_recipient_exempt_unless_court_directs
     ¬ s.legalAidRecipientCompelledToGiveSecurity := by
   intro hcompelled
   exact hnodirection (h haid hcompelled)
+
+theorem rule47_security_application_is_optional_not_an_automatic_stay
+    (s : Rule47SecurityForCosts)
+    (h : Rule47CourtApplicationAvailable s)
+    (htrigger : s.liabilityToGiveSecurityContested ∨
+      s.securityNotFurnishedWithinTenDaysOfDemandOrDecision) :
+    s.otherPartyMayApplyOnNoticeForSecurityAndStay ∧
+      s.courtMayOrderSecurityAndStayUntilCompliedWith :=
+  h htrigger
+
+theorem rule47_default_remedy_is_discretionary_after_reasonable_time
+    (s : Rule47SecurityForCosts)
+    (h : Rule47CourtDefaultRemedyAvailable s)
+    (hdefault : s.securityNotGivenWithinReasonableTime) :
+    s.courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder :=
+  h hdefault
+
+theorem rule47_registrar_increase_requires_application_notice_and_insufficiency
+    (s : Rule47SecurityForCosts)
+    (h : Rule47RegistrarIncreaseAvailable s)
+    (happlication : s.applicationByPartyInWhoseFavourSecurityIsProvided)
+    (hnotice : s.interestedPartiesGivenNoticeOfIncreaseApplication)
+    (hinsufficient : s.registrarSatisfiedOriginalSecurityNoLongerSufficient) :
+    s.registrarMayIncreaseSecurityAmount ∧ s.registrarDecisionOnIncreaseIsFinal :=
+  h ⟨happlication, hnotice, hinsufficient⟩
 
 structure Rule48TaxationReview where
   dissatisfiedWithTaxingMasterRuling : Prop
