@@ -13021,7 +13021,7 @@ structure Rule41AMediationProcess2025 where
   legalOrDiscoveryOrPartyAgreementExceptionApplies : Prop
   mediationConcludedBeforeThirtyDays : Prop
   completionNoticeGivenToRegistrarAndAllOtherParties : Prop
-  suspensionLapsesAtThirtyDays : Prop
+  suspensionLapsesAtActualOrDeemedCompletion : Prop
   extensionOrderNoticeGivenToAllWithinFiveDays : Prop
   jointMinuteByPartiesAndMediatorWithinFiveDays : Prop
   jointMinuteRecordsFullPartialOrFailedOutcome : Prop
@@ -13065,8 +13065,10 @@ def Rule41AMediationConfidentialityCompliant
 def Rule41AMediationCompletionAndMinuteCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
   (m.mediationConcludedBeforeThirtyDays →
-    m.completionNoticeGivenToRegistrarAndAllOtherParties) ∧
-    (m.mediationConcludedWithinThirtyDays → m.suspensionLapsesAtThirtyDays) ∧
+    (m.completionNoticeGivenToRegistrarAndAllOtherParties ∧
+      m.suspensionLapsesAtActualOrDeemedCompletion)) ∧
+    (¬ m.mediationConcludedBeforeThirtyDays →
+      m.suspensionLapsesAtActualOrDeemedCompletion) ∧
     (m.courtExtendsForGoodCause → m.extensionOrderNoticeGivenToAllWithinFiveDays) ∧
     m.jointMinuteByPartiesAndMediatorWithinFiveDays ∧
     m.jointMinuteRecordsFullPartialOrFailedOutcome ∧
