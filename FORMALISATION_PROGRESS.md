@@ -970,3 +970,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 37: modelled discovery within 15 days after trial-date notice, plaintiff/defendant conference notice routes, conference timing, pre-trial preparation lists, signed minutes/filed 25 days before trial, judicial conference record, costs and deviation powers.
 - [x] Added 24 declarations; inventory now 2,087 declarations, including 1,065 in `RuleSpecificModels.lean`.
 - [ ] Remaining: Rule 36 property inspection, second/final examination, detailed cost treatment and all privilege/consent exceptions; Rule 37 exhaustive minute content, every judicial direction, fee exceptions and integration with Rule 37A.
+
+
+### Rules 38 and 40 — evidence procurement and indigent representation — 19 December 2026
+
+- [x] Rule 38: modelled Form 16 witness subpoenas (maximum four names), sheriff service, Form 16A document/thing production, ten-day lodge/whereabouts routes, registrar inspection conditions, five-day notice to parties, privilege exception, oral evidence default and affidavit/cross-examination restriction, commission and audiovisual-link routes.
+- [x] Rule 40: modelled natural-person/no-legal-aid eligibility, continuation application and notice, means/property threshold, attorney means/merits inquiry, registrar advocate nomination, gratuitous representation, certificate of probabilis causa, free process and indigent pleading labels.
+- [x] Added 21 declarations; inventory now 2,108 declarations, including 1,086 in `RuleSpecificModels.lean`.
+- [ ] Remaining: Rule 38 commission evidence record/certification and audiovisual directions require fuller negative tests; Rule 40 opponent applications, judge review, costs distribution, practitioner withdrawal and edge cases require full modelling and source review.
