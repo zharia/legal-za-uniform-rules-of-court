@@ -385,7 +385,7 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 ### Rule 15 substitution and review — 19 December 2026
 
 - [x] Added substitution notice, service, leave, document-copy, relation-back and preservation-of-prior-steps predicates.
-- [x] Added representative succession and the 20-day review gateway; review relief remains discretionary.
+- [x] Added representative succession and the 20-day review gateway; review orders require an application, ancillary terms require a review disposition, and relief remains discretionary.
 - [x] Added integrated party-change coherence and negative timing examples.
 - [x] Rule 15 and the then-current Rule 14 integrated model passed Lean CI at [#50507199637](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507199637); the 2,711-declaration provenance/site checks passed at [#50507452863](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50507452863). A later addition of the Rule 14 dissolution-continuation obligation is still being revalidated.
 - [ ] Complete Rule 40 interaction, costs/adjournment alternatives and adversarial boundary coverage.
