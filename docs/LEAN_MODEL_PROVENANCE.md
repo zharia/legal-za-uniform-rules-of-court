@@ -673,7 +673,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** captures discovery after trial-date notice, conference notice, timing, pre-trial lists/minutes, judicial conference record, costs, fee exceptions, deviation powers and the power to amend a pre-trial direction before commencement of trial. The complete minutes catalogue and integration with Rule 37A remain open.
 - structure Rule37PreTrialDirectionAmendment (L2573)
 - def Rule37CourtMayAmendPreTrialDirection (L2578)
-- def ValidRule37PreTrialDirectionAmendment (L2582)
+- def ValidRule37PreTrialDirectionAmendment (L2581)
 
 ### lean/RuleSpecificModels.lean — Rule 37A — judicial case management
 
