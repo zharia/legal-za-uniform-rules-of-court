@@ -14,7 +14,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/RuleSpecificModels.lean | 634 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
-| lean/CriminalAndTariffModels.lean | 185 |
+| lean/CriminalAndTariffModels.lean | 188 |
 | lean/ScheduleFormCatalogue.lean | 78 |
 | lean/LocalDivisionDirectiveModels.lean | 60 |
 | **Total** | **1494** |
@@ -671,7 +671,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — 2025 e-Justice amendments — Rules 1, 1A and 1B
 
 **Declarations:** 17  
-**Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310)
 
 - inductive CourtFilingChannel (L1586)
 - inductive EJusticeActivity (L1592)
@@ -722,7 +722,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B exact-hour and court-day deadlines
 
 **Declarations:** 9  
-**Rule/source references:** Rule 1B: later Gazette overlay; [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
+**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - def eJusticeContactUpdateDeadlineSpecification (L1887)
 - def eJusticeRejectionNoticeDeadlineSpecification (L1897)
@@ -1056,7 +1056,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B — upload, hyperlink, outage and rejection controls
 
 **Declarations:** 11  
-**Rule/source references:** Rule 1B: later Gazette overlay; [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
+**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure EJusticeDocumentUpload2026 (L3347)
 - def ValidEJusticeDocumentUpload2026 (L3367)
@@ -1089,7 +1089,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B — registered-user and service-desk duties
 
 **Declarations:** 4  
-**Rule/source references:** Rule 1B: later Gazette overlay; [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
+**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - structure EJusticeRegisteredUserDuties (L3546)
 - def ValidEJusticeRegisteredUserDuties (L3553)
@@ -1099,7 +1099,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 4A, 6(12)(c), 37(6)(j) and 37A
 
 **Declarations:** 10  
-**Rule/source references:** [Rule 4A, source line 739](../Uniform-Rules-of-Court.md#L739); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [Rule 4A, source line 739](../Uniform-Rules-of-Court.md#L739)
 
 - inductive Rule4AServiceMethod2026 (L3581)
 - structure Rule4ASubsequentService2026 (L3588)
@@ -1115,7 +1115,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
 
 **Declarations:** 51  
-**Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
 
 - structure Rule49ACriminalAppealNotice2026 (L3653)
 - def ValidRule49ACriminalAppealNotice2026 (L3663)
@@ -1883,7 +1883,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 68 — sheriff tariff and account taxation
 
 **Declarations:** 12  
-**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 
 - inductive SheriffTariffItem (L448)
 - def sheriffTariffCents (L458)
@@ -1898,14 +1898,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure UrgentSheriffInstruction (L517)
 - def ValidUrgentSheriffInstruction (L524)
 
-- theorem rule68_tariff_blank_entries_are_source_confirmed (L813)
-- theorem rule68_tariff_item_5d_xi_is_blank_in_both_substituted_tariffs (L817)
-- theorem rule68_tariff_item_10_is_blank_in_both_substituted_tariffs (L822)
-- theorem rule68_tariff_source_gaps_are_empty (L829)
 ### lean/CriminalAndTariffModels.lean — Rule 68A — intermediary fees in non-criminal proceedings
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 68A, source line 6361](../Uniform-Rules-of-Court.md#L6361); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Rule/source references:** [Rule 68A, source line 6361](../Uniform-Rules-of-Court.md#L6361); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 
 - structure IntermediaryCourtFee (L531)
 - def ValidIntermediaryCourtFee (L537)
@@ -1916,8 +1912,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/CriminalAndTariffModels.lean — Rule 68: percentage commissions, travel and possession
 
-**Declarations:** 38  
-**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Declarations:** 41  
+**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 
 - def rule68PercentOfCents (L594)
 - def rule68ImmovableSaleCommissionCents (L597)
@@ -1945,116 +1941,119 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule68FixedTariffEntry (L733)
 - def rule68FixedTariffCatalogue (L740)
 - theorem rule68_fixed_tariff_catalogue_has_fifty_one_entries (L794)
-- inductive Rule68TariffSourceGapKind (L797)
-- structure Rule68TariffSourceGap (L802)
-- def rule68TariffSourceGaps (L807)
-- theorem rule68_tariff_source_gaps_are_explicit (L812)
-- structure Rule68CriminalCourtAttendance (L817)
-- def ValidRule68CriminalCourtAttendance (L821)
-- structure Rule68InsuranceCharge (L825)
-- def ValidRule68InsuranceCharge (L830)
-- structure Rule68ThirdPartyMovableClaim (L834)
-- def ValidRule68ThirdPartyMovableClaim (L840)
-- structure Rule68BankCharge (L846)
-- def ValidRule68BankCharge (L851)
+- structure Rule68TariffBlankEntry (L802)
+- def rule68TariffBlankEntries (L808)
+- theorem rule68_tariff_blank_entries_are_source_confirmed (L813)
+- theorem rule68_tariff_item_5d_xi_is_blank_in_both_substituted_tariffs (L817)
+- theorem rule68_tariff_item_10_is_blank_in_both_substituted_tariffs (L822)
+- def rule68TariffSourceGaps (L827)
+- theorem rule68_tariff_source_gaps_are_empty (L829)
+- structure Rule68CriminalCourtAttendance (L833)
+- def ValidRule68CriminalCourtAttendance (L837)
+- structure Rule68InsuranceCharge (L841)
+- def ValidRule68InsuranceCharge (L846)
+- structure Rule68ThirdPartyMovableClaim (L850)
+- def ValidRule68ThirdPartyMovableClaim (L856)
+- structure Rule68BankCharge (L862)
+- def ValidRule68BankCharge (L867)
 
 ### lean/CriminalAndTariffModels.lean — Rule 69 — legal-practitioner appearance tariff
 
 **Declarations:** 6  
 **Rule/source references:** [Rule 69, source line 6436](../Uniform-Rules-of-Court.md#L6436)
 
-- inductive PractitionerFeeScale (L858)
-- def practitionerFeePerQuarterHourCents (L864)
-- structure MultiplePractitionerFees (L869)
-- def ValidMultiplePractitionerFees (L874)
-- structure PractitionerReservationFee (L879)
-- def ValidPractitionerReservationFee (L886)
+- inductive PractitionerFeeScale (L874)
+- def practitionerFeePerQuarterHourCents (L880)
+- structure MultiplePractitionerFees (L885)
+- def ValidMultiplePractitionerFees (L890)
+- structure PractitionerReservationFee (L895)
+- def ValidPractitionerReservationFee (L902)
 
 ### lean/CriminalAndTariffModels.lean — Rule 70 — taxation of attorney costs
 
 **Declarations:** 18  
 **Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 
-- def rule70CountableDays (L901)
-- structure TaxationNoticeAndObjection (L904)
-- def ValidTaxationNoticeAndObjection (L917)
-- structure TaxingMasterDecision (L928)
-- def ValidTaxingMasterDecision (L945)
-- def Rule70EffectivePageWordCount (L958)
-- def Rule70PageMeetsMinimumWordCount (L961)
-- theorem first_schedule_forms_are_exempt_from_rule70_page_minimum (L966)
-- structure Rule70MultipleAttorneyTaxation (L972)
-- def ValidRule70MultipleAttorneyTaxation (L977)
-- structure Rule70ContemptCostHearing (L983)
-- def ValidRule70ContemptCostHearing (L988)
-- theorem rule69_scale_A_is_R375_per_quarter (L993)
-- theorem rule69_scale_B_is_R750_per_quarter (L996)
-- theorem rule69_scale_C_is_R1125_per_quarter (L999)
-- theorem rule70_excluded_taxation_period_dates_are_not_counted (L1002)
-- theorem sheriff_travel_distance_rounds_up_to_next_kilometre (L1006)
-- theorem sheriff_travel_exact_kilometres_are_not_rounded_twice (L1010)
+- def rule70CountableDays (L917)
+- structure TaxationNoticeAndObjection (L920)
+- def ValidTaxationNoticeAndObjection (L933)
+- structure TaxingMasterDecision (L944)
+- def ValidTaxingMasterDecision (L961)
+- def Rule70EffectivePageWordCount (L974)
+- def Rule70PageMeetsMinimumWordCount (L977)
+- theorem first_schedule_forms_are_exempt_from_rule70_page_minimum (L982)
+- structure Rule70MultipleAttorneyTaxation (L988)
+- def ValidRule70MultipleAttorneyTaxation (L993)
+- structure Rule70ContemptCostHearing (L999)
+- def ValidRule70ContemptCostHearing (L1004)
+- theorem rule69_scale_A_is_R375_per_quarter (L1009)
+- theorem rule69_scale_B_is_R750_per_quarter (L1012)
+- theorem rule69_scale_C_is_R1125_per_quarter (L1015)
+- theorem rule70_excluded_taxation_period_dates_are_not_counted (L1018)
+- theorem sheriff_travel_distance_rounds_up_to_next_kilometre (L1022)
+- theorem sheriff_travel_exact_kilometres_are_not_rounded_twice (L1026)
 
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff entries reproduced in the supplied consolidation
 
 **Declarations:** 45  
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1157/2020, GG 43856](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02)
 
-- inductive Rule70TariffSection (L1022)
-- inductive Rule70TariffUnit (L1026)
-- structure Rule70TariffEntry (L1040)
-- def rule70TariffCatalogue (L1050)
-- structure Rule70TaxationJurisdiction (L1082)
-- def ValidRule70TaxationJurisdiction (L1091)
-- structure Rule70TaxationDocumentRequest (L1099)
-- def ValidRule70TaxationDocumentRequest (L1103)
-- structure Rule70WitnessPreparationFee (L1108)
-- def ValidRule70WitnessPreparationFee (L1113)
-- structure Rule70BillDraftingCertificate (L1117)
-- def ValidRule70BillDraftingCertificate (L1123)
-- structure Rule70BillDraftingTaxingDecision (L1130)
-- def ValidRule70BillDraftingTaxingDecision (L1140)
-- structure Rule70WastedCosts (L1150)
-- def ValidRule70WastedCosts (L1157)
-- structure Rule70TaxationMisbehaviour (L1164)
-- def ValidRule70TaxationMisbehaviour (L1171)
-- inductive Rule70HistoricalTariffRegime (L1188)
-- def rule70HistoricalIncreasePercent (L1197)
-- def rule70SectionIExcludedFromHistoricalIncrease (L1207)
-- def rule70Uses1993Tariff (L1216)
-- theorem rule70_1993_tariff_replaces_legacy_percentage_regimes (L1219)
-- theorem rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent (L1222)
-- theorem rule70_legacy_increase_from_september_1985_to_march_1989_is_ten_percent (L1225)
-- theorem rule70_section_i_exclusion_applies_after_1985_amendment (L1228)
-- theorem rule70_section_i_not_excluded_in_initial_1984_uplift_period (L1231)
-- theorem rule70_no_legacy_increase_before_september_1984 (L1234)
-- theorem rule70_legacy_increase_after_1989_is_seventy_percent (L1237)
-- theorem rule70_legacy_increase_after_1991_is_one_hundred_percent (L1240)
-- def rule70BillDrawingPercentage (L1244)
-- def rule70TaxationFirstTierPercentage (L1246)
-- def rule70TaxationSecondTierPercentage (L1247)
-- def rule70TaxationBalancePercentage (L1248)
-- def rule70TaxationFirstThresholdCents (L1249)
-- def rule70TaxationSecondThresholdCents (L1250)
-- def rule70Rule67ACostOrderIncreasePercentage (L1252)
-- theorem rule70_bill_drawing_percentage_is_eleven (L1254)
-- theorem rule70_taxation_tiers_are_eleven_six_three (L1257)
-- theorem rule70_taxation_tiers_each_cover_ten_thousand_rand (L1262)
-- theorem rule70_tariff_catalogue_has_twenty_eight_entries (L1266)
-- theorem rule70_tariff_catalogue_has_no_unresolved_source_omissions (L1269)
-- def rule70SectionAComplexitySensitiveItems (L1273)
-- structure Rule70DiscretionaryFeeAssessment (L1276)
-- def ValidRule70DiscretionaryFeeAssessment (L1284)
+- inductive Rule70TariffSection (L1038)
+- inductive Rule70TariffUnit (L1042)
+- structure Rule70TariffEntry (L1056)
+- def rule70TariffCatalogue (L1066)
+- structure Rule70TaxationJurisdiction (L1098)
+- def ValidRule70TaxationJurisdiction (L1107)
+- structure Rule70TaxationDocumentRequest (L1115)
+- def ValidRule70TaxationDocumentRequest (L1119)
+- structure Rule70WitnessPreparationFee (L1124)
+- def ValidRule70WitnessPreparationFee (L1129)
+- structure Rule70BillDraftingCertificate (L1133)
+- def ValidRule70BillDraftingCertificate (L1139)
+- structure Rule70BillDraftingTaxingDecision (L1146)
+- def ValidRule70BillDraftingTaxingDecision (L1156)
+- structure Rule70WastedCosts (L1166)
+- def ValidRule70WastedCosts (L1173)
+- structure Rule70TaxationMisbehaviour (L1180)
+- def ValidRule70TaxationMisbehaviour (L1187)
+- inductive Rule70HistoricalTariffRegime (L1206)
+- def rule70HistoricalIncreasePercent (L1215)
+- def rule70SectionIExcludedFromHistoricalIncrease (L1227)
+- def rule70Uses1993Tariff (L1236)
+- theorem rule70_1993_tariff_replaces_legacy_percentage_regimes (L1239)
+- theorem rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent (L1242)
+- theorem rule70_1985_to_1989_increase_rate_is_unverified (L1245)
+- theorem rule70_1985_to_1989_section_i_exclusion_is_unverified (L1248)
+- theorem rule70_section_i_exclusion_applies_to_initial_1984_uplift (L1251)
+- theorem rule70_no_legacy_increase_before_september_1984 (L1254)
+- theorem rule70_legacy_increase_after_1989_is_seventy_percent (L1257)
+- theorem rule70_legacy_increase_after_1991_is_one_hundred_percent (L1260)
+- def rule70BillDrawingPercentage (L1264)
+- def rule70TaxationFirstTierPercentage (L1266)
+- def rule70TaxationSecondTierPercentage (L1267)
+- def rule70TaxationBalancePercentage (L1268)
+- def rule70TaxationFirstThresholdCents (L1269)
+- def rule70TaxationSecondThresholdCents (L1270)
+- def rule70Rule67ACostOrderIncreasePercentage (L1272)
+- theorem rule70_bill_drawing_percentage_is_eleven (L1274)
+- theorem rule70_taxation_tiers_are_eleven_six_three (L1277)
+- theorem rule70_taxation_tiers_each_cover_ten_thousand_rand (L1282)
+- theorem rule70_tariff_catalogue_has_twenty_eight_entries (L1286)
+- theorem rule70_tariff_catalogue_has_no_unresolved_source_omissions (L1289)
+- def rule70SectionAComplexitySensitiveItems (L1293)
+- structure Rule70DiscretionaryFeeAssessment (L1296)
+- def ValidRule70DiscretionaryFeeAssessment (L1304)
 
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
 
 **Declarations:** 5  
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1157/2020, GG 43856](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02); [GN R.1157/2020, GG 43856, D4 deletion](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
 
-- def updateRule70TariffEntry2025 (L1301)
-- def rule70TariffCatalogueEffective2025 (L1332)
-- theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1335)
-- theorem rule70_section_d_item4_is_a_deleted_historical_entry (L1345)
-- theorem rule70_section_d_item4_is_not_source_omission (L1350)
+- def updateRule70TariffEntry2025 (L1321)
+- def rule70TariffCatalogueEffective2025 (L1352)
+- theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1355)
+- theorem rule70_section_d_item4_is_a_deleted_historical_entry (L1365)
+- theorem rule70_section_d_item4_is_not_source_omission (L1370)
 
 ### lean/ScheduleFormCatalogue.lean — Module-level
 
