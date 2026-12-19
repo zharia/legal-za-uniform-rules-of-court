@@ -9295,6 +9295,7 @@ structure Rule45ExecutionWrit where
   costsAgreedInWritingInFixedSum : Prop
   specifiedUntaxedCostsIncludedConditionally : Prop
   originalAllocatedBillLodgedWithSheriffBeforeSale : Prop
+  sheriffProceedsForthwith : Prop
   sheriffProceedsToDwellingEmploymentOrBusiness : Prop
   sheriffDemandsSatisfaction : Prop
   sheriffDemandsMovablePropertyBePointedOut : Prop
@@ -9325,7 +9326,8 @@ def Rule45CostsDistributionCompliant (w : Rule45ExecutionWrit) : Prop :=
     (w.costsTaxed ∨ w.originalAllocatedBillLodgedWithSheriffBeforeSale)
 
 def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
-  (w.creditorGivesDifferentAssetLocationInstructions →
+  w.sheriffProceedsForthwith ∧
+    (w.creditorGivesDifferentAssetLocationInstructions →
       w.sheriffProceedsToCreditorDirectedAssetLocation) ∧
     (¬ w.creditorGivesDifferentAssetLocationInstructions →
       w.sheriffProceedsToDwellingEmploymentOrBusiness) ∧
@@ -9362,6 +9364,7 @@ structure Rule45MovableSale where
   perishables : Prop
   debtorConsentsToImmediateSale : Prop
   creditorIndemnifiesSheriff : Prop
+  perishableSaleImmediately : Prop
   perishableSaleConductedInExpedientManner : Prop
   sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale : Prop
   auctionCompliesWithConsumerProtectionAct : Prop
@@ -9371,7 +9374,7 @@ def Rule45MovableSaleCompliant (s : Rule45MovableSale) : Prop :=
   s.propertyAttached ∧
     (s.perishables →
       ((s.debtorConsentsToImmediateSale ∨ s.creditorIndemnifiesSheriff) ∧
-        s.perishableSaleConductedInExpedientManner)) ∧
+        s.perishableSaleImmediately ∧ s.perishableSaleConductedInExpedientManner)) ∧
     (¬ s.perishables →
       (s.saleSubjectToRule58 ∧ s.saleByPublicAuctionWherePracticable ∧ s.highestBidder ∧
         s.dueAdvertisementByExecutionCreditor ∧ s.atLeastFifteenDaysFromSeizure ∧
@@ -9398,6 +9401,7 @@ theorem rule45_perishable_sale_route_does_not_require_public_auction_or_cpa :
     perishables := True
     debtorConsentsToImmediateSale := True
     creditorIndemnifiesSheriff := False
+    perishableSaleImmediately := True
     perishableSaleConductedInExpedientManner := True
     sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := True
     auctionCompliesWithConsumerProtectionAct := False
@@ -9589,6 +9593,7 @@ structure Rule45MovableDistribution where
   writsRankProRataSubjectToRule46Preference : Prop
   otherSheriffsSentSaleNoticeAtLeastTenDaysBefore : Prop
   certificatesOfOtherAttachmentsAndCreditorRankingAccepted : Prop
+  surplusRemains : Prop
   surplusPaidToJudgmentDebtor : Prop
   writtenAccountOfCostsAndChargesDelivered : Prop
   debtorAppliesForTaxation : Prop
@@ -9600,7 +9605,8 @@ def Rule45MovableDistributionCompliant (d : Rule45MovableDistribution) : Prop :=
       d.writsRankProRataSubjectToRule46Preference) ∧
     d.otherSheriffsSentSaleNoticeAtLeastTenDaysBefore ∧
     d.certificatesOfOtherAttachmentsAndCreditorRankingAccepted ∧
-    d.surplusPaidToJudgmentDebtor ∧ d.writtenAccountOfCostsAndChargesDelivered ∧
+    (d.surplusRemains → d.surplusPaidToJudgmentDebtor) ∧
+    d.writtenAccountOfCostsAndChargesDelivered ∧
     (d.debtorAppliesForTaxation → d.disallowedCostsRefunded)
 
 /-- Rule 45(8)(c)(ii): once the original warrant is exhibited, the
