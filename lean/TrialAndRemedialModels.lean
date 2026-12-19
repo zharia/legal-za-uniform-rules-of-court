@@ -217,6 +217,18 @@ def ValidRule34ContributionOffer (o : Rule34ContributionOffer) : Prop :=
   (o.specificSumOrProportionOffered ∨
     (o.writtenIndemnityGiven ∧ o.indemnityConditionsFullySetOut))
 
+structure Rule34MultipleDefendantOrThirdPartyOffer where
+  offerorIsOneOfSeveralDefendantsOrThirdParty : Prop
+  claimBelongsToPlaintiffOrDefendant : Prop
+  writtenSettlementOfferMade : Prop
+  tenderToPerformClaimedActMade : Prop
+
+def ValidRule34MultipleDefendantOrThirdPartyOffer
+    (o : Rule34MultipleDefendantOrThirdPartyOffer) : Prop :=
+  o.offerorIsOneOfSeveralDefendantsOrThirdParty ∧
+  o.claimBelongsToPlaintiffOrDefendant ∧
+  (o.writtenSettlementOfferMade ∨ o.tenderToPerformClaimedActMade)
+
 structure Rule34OfferNotice where
   noticeGivenToAllParties : Prop
   unconditionalOrWithoutPrejudiceSpecified : Prop
@@ -245,7 +257,8 @@ structure Rule34Acceptance where
 def ValidRule34Acceptance (a : Rule34Acceptance) : Prop :=
   a.acceptedWithinFifteenDays ∨
     (a.acceptedAfterFifteenDays ∧
-      (a.writtenConsentForLateAcceptance ∨ a.courtOrderForLateAcceptance))
+      (a.writtenConsentForLateAcceptance ∨
+        (a.courtOrderForLateAcceptance ∧ a.fairConditionsImposed)))
 
 structure Rule34RegistrarHandover where
   acceptedTenderIncludesPowerOfAttorney : Prop
