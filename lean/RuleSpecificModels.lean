@@ -6876,7 +6876,6 @@ theorem rule26_replication_or_subsequent_pleading_is_ipso_facto_barred
 theorem rule26_other_pleading_requires_notice_before_bar
     (b : Rule26BarFacts)
     (hbar : Rule26AutomaticBar b)
-    (hother : b.otherPleadingDeadlineExpired)
     (hnotrep : ¬ b.pleadingIsReplicationOrSubsequent) :
     b.barNoticeServed := by
   rcases hbar with hrep | hotherRoute
