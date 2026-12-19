@@ -1,8 +1,8 @@
 # Formalisation progress
 
 **Audit date:** 19 December 2026  
-**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised.  
-**Lean inventory:** 2,448 declarations across seven modules and 193 module/section groups; 160 groups have explicit Rule/Gazette/document source links.  
+**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation added targeted Rules 1–4, bringing the enforced Lean declaration inventory to 2,556.  
+**Lean inventory:** 2,556 declarations across seven modules; the current provenance checker and Pages CI enforce the inventory. The latest recorded full Lean build is run [#50488950267](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50488950267) (success); latest Pages/provenance/browser suite is [#50489049878](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50489049878) (success).  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1205,3 +1205,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 3: ordinary office hours, shorter process/document filing window, notice-of-intention-to-defend exception, exceptional-hours acceptance and mandatory judicial direction.
 - [x] Added 16 declarations; total Lean inventory now 2,556.
 - [ ] Remaining: reconcile historical term Gazette schedules and division-specific practice notices; verify exceptional registrar-hour practice.
+
+
+## Repository continuation checkpoint — 19 December 2026, 15:14 SAST
+
+- [x] Reconciled the opening status block with the live repository: 2,556 Lean declarations, seven build modules, and all 91 Rule identifiers represented by at least one targeted model. Earlier 2,448/193-group figures were stale and have been removed from the current summary.
+- [x] Verified the current `main` head is `8116d9cd4705524dc247d02c7b9595e4249813eb`; latest full Lean build recorded at this checkpoint is [#50488950267](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50488950267), successful; latest Pages legal-coverage/provenance/Chromium suite is [#50489049878](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50489049878), successful.
+- [x] Confirmed the recent Rules 1–3 implementation and provenance/documentation updates are present on `main`; no feature branch or pull request is outstanding.
+- [ ] The outstanding legal and technical work remains governed by the eleven criteria in `docs/OUTSTANDING_COMPLETION_BOUNDARY.md`. No status is promoted to closed merely because the repository now has a typed model for every Rule identifier.
