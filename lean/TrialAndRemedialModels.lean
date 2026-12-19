@@ -1129,6 +1129,79 @@ def MayApplyForSecurityOrder (s : SecurityForCostsDemand) : Prop :=
     (¬ s.securityFurnished ∧ s.daysAfterDemandOrRegistrarDecision ≥ 10))
 
 
+
+/-! ## Rule 47 — registrar amount decisions, court remedies and security increases -/
+
+structure Rule47RegistrarAmountDecision where
+  onlyAmountOfSecurityContested : Prop
+  registrarDeterminesAmountToBeGiven : Prop
+  registrarDecisionFinal : Prop
+
+def Rule47RegistrarAmountDecisionCompliant
+    (r : Rule47RegistrarAmountDecision) : Prop :=
+  r.onlyAmountOfSecurityContested →
+    (r.registrarDeterminesAmountToBeGiven ∧ r.registrarDecisionFinal)
+
+structure Rule47SecurityApplicationAndRemedy where
+  liabilityToGiveSecurityContested : Prop
+  securityNotFurnishedWithinTenDays : Prop
+  applicationMadeOnNotice : Prop
+  courtOrdersSecurity : Prop
+  courtOrdersStayUntilCompliance : Prop
+  securityNotGivenWithinReasonableTime : Prop
+  courtDismissesProceedings : Prop
+  courtStrikesOutDefaultingPartyPleadings : Prop
+  courtMakesOtherJustOrder : Prop
+
+def Rule47SecurityApplicationAndRemedyCompliant
+    (s : Rule47SecurityApplicationAndRemedy) : Prop :=
+  ((s.liabilityToGiveSecurityContested ∨
+      s.securityNotFurnishedWithinTenDays) →
+    s.applicationMadeOnNotice) ∧
+  (s.courtOrdersSecurity → s.courtOrdersStayUntilCompliance) ∧
+  ((s.courtDismissesProceedings ∨
+      s.courtStrikesOutDefaultingPartyPleadings ∨
+      s.courtMakesOtherJustOrder) →
+    s.securityNotGivenWithinReasonableTime)
+
+structure Rule47SecurityFormAndIncrease where
+  courtOtherwiseDirectsFormAmountOrManner : Prop
+  partiesOtherwiseAgreeFormAmountOrManner : Prop
+  registrarDirectsFormAmountAndManner : Prop
+  originalSecurityNoLongerSufficient : Prop
+  applicationByPartyBenefitedBySecurity : Prop
+  interestedPartiesGivenNotice : Prop
+  registrarIncreasesSecurityAmount : Prop
+  registrarIncreaseDecisionFinal : Prop
+
+def Rule47SecurityFormAndIncreaseCompliant
+    (s : Rule47SecurityFormAndIncrease) : Prop :=
+  (¬ s.courtOtherwiseDirectsFormAmountOrManner ∧
+      ¬ s.partiesOtherwiseAgreeFormAmountOrManner →
+    s.registrarDirectsFormAmountAndManner) ∧
+  (s.registrarIncreasesSecurityAmount →
+    (s.originalSecurityNoLongerSufficient ∧
+      s.applicationByPartyBenefitedBySecurity ∧
+      s.interestedPartiesGivenNotice ∧
+      s.registrarIncreaseDecisionFinal))
+
+theorem rule47_amount_only_dispute_is_decided_finally_by_registrar
+    (r : Rule47RegistrarAmountDecision)
+    (h : Rule47RegistrarAmountDecisionCompliant r)
+    (hamount : r.onlyAmountOfSecurityContested) :
+    r.registrarDeterminesAmountToBeGiven ∧ r.registrarDecisionFinal :=
+  h hamount
+
+theorem rule47_increased_security_requires_insufficiency_application_and_notice
+    (s : Rule47SecurityFormAndIncrease)
+    (h : Rule47SecurityFormAndIncreaseCompliant s)
+    (hincrease : s.registrarIncreasesSecurityAmount) :
+    s.originalSecurityNoLongerSufficient ∧
+      s.applicationByPartyBenefitedBySecurity ∧
+      s.interestedPartiesGivenNotice :=
+  let hconditions := (h.2 hincrease)
+  ⟨hconditions.1, hconditions.2.1, hconditions.2.2.1⟩
+
 /-! ## Rule 58 — interpleader stake, claimant participation, court powers and stay -/
 
 inductive Rule58SubjectMatter
