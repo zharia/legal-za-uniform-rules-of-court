@@ -184,3 +184,8 @@ Rule 38A now models the written party-consent/referee particulars and referral a
 ### 19 December 2026 — Rule 41A mediation lifecycle
 
 Rule 41A now has a current 2025 process model for referral by party agreement, judicial direction to consider mediation, leave after trial commencement, election minute and mediation agreement, time-limit suspension/upliftment, 30-day completion/extension, partial-party and partial-issue mediation, confidentiality, completion notice, five-day joint minute, without-prejudice protection, settlement cross-reference and equal mediator fees. The model is not yet exhaustive for mediator appointment/qualification or every interaction with Rule 37A and Rule 41. Inventory: 2,448 Lean declarations.
+
+
+### 19 December 2026 — Rule 9 repeal status and 91-identifier inventory
+
+Rule 9 is explicitly represented as repealed, not as current operative procedure. The consolidation annotation identifies GN 992/2012 with effect from 1 January 2013. The Lean model distinguishes recorded repeal status from primary-Gazette proof; the original Gazette notice image and the earlier historical amendment chain remain unverified. Corrected the semantic register's instrument year. The seven-module declaration inventory is 2,452; this is a source/model inventory count, not a measure of legal completeness.
