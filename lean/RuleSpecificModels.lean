@@ -9356,6 +9356,7 @@ structure Rule48TaxationReview where
   dissatisfiedWithTaxingMasterRuling : Prop
   itemObjectedToOrDisallowedMeroMotu : Prop
   noticeWithinFifteenDaysAfterAllocatur : Prop
+  reviewNoticeDeliveredToTaxingMaster : Prop
   noticeIdentifiesEachItemOrPart : Prop
   noticeAllegesObjectionOrMeroMotuDisallowance : Prop
   noticeStatesGroundsReliedOnAtTaxationWithoutArgument : Prop
@@ -9363,6 +9364,7 @@ structure Rule48TaxationReview where
   disputedFindingOfFactIdentified : Prop
   groundForChallengingFindingStatedWithoutArgument : Prop
   taxingMasterSuppliesCaseWithinTwentyDays : Prop
+  statedCaseSuppliedToEachParty : Prop
   taxingMasterMadeFindingOfFact : Prop
   anyFindingOfFactSetOutInStatedCase : Prop
   aggregateAmountSoughtToBeReversedAtLeastR100 : Prop
@@ -9374,6 +9376,7 @@ structure Rule48TaxationReview where
   newGroundsRelateToObjectedOrMeroMotuItems : Prop
   taxingMasterReceivesWrittenSubmissions : Prop
   taxingMasterReportWithinTwentyDaysOfReceipt : Prop
+  taxingMasterReportSuppliedToEachParty : Prop
   partiesElectToMakeFurtherWrittenSubmissionsOnReport : Prop
   furtherSubmissionsWithinTenDaysOfReportReceipt : Prop
   taxingMasterLaysCaseAndSubmissionsBeforeJudgeForthwith : Prop
@@ -9394,6 +9397,7 @@ def Rule48ReviewNoticeCompliant (r : Rule48TaxationReview) : Prop :=
   r.dissatisfiedWithTaxingMasterRuling ∧
     r.itemObjectedToOrDisallowedMeroMotu ∧
     r.noticeWithinFifteenDaysAfterAllocatur ∧
+    r.reviewNoticeDeliveredToTaxingMaster ∧
     r.noticeIdentifiesEachItemOrPart ∧
     r.noticeAllegesObjectionOrMeroMotuDisallowance ∧
     r.noticeStatesGroundsReliedOnAtTaxationWithoutArgument ∧
@@ -9403,6 +9407,7 @@ def Rule48ReviewNoticeCompliant (r : Rule48TaxationReview) : Prop :=
 
 def Rule48TaxingMasterCaseCompliant (r : Rule48TaxationReview) : Prop :=
   r.taxingMasterSuppliesCaseWithinTwentyDays ∧
+    r.statedCaseSuppliedToEachParty ∧
     (r.taxingMasterMadeFindingOfFact →
       r.anyFindingOfFactSetOutInStatedCase) ∧
     (r.aggregateAmountSoughtToBeReversedAtLeastR100 ∨
@@ -9416,7 +9421,8 @@ def Rule48SubmissionsSequenceCompliant (r : Rule48TaxationReview) : Prop :=
       (r.submissionsIncludeNewGroundsNotRaisedAtTaxation →
         r.newGroundsRelateToObjectedOrMeroMotuItems))) ∧
     (r.taxingMasterReceivesWrittenSubmissions →
-      r.taxingMasterReportWithinTwentyDaysOfReceipt) ∧
+      (r.taxingMasterReportWithinTwentyDaysOfReceipt ∧
+        r.taxingMasterReportSuppliedToEachParty)) ∧
     (r.partiesElectToMakeFurtherWrittenSubmissionsOnReport →
       (r.furtherSubmissionsWithinTenDaysOfReportReceipt ∧
         r.taxingMasterLaysCaseAndSubmissionsBeforeJudgeForthwith))
