@@ -150,3 +150,10 @@ Rule 71 now has a small formal model for the repeal scope and appended-Schedule 
 ### 19 December 2026 — Rules 1B and 68
 
 Rule 1B now has a broader semantic model covering user obligations, document formats, links, hard-copy retention, exhibits, existing proceedings, filing/outage routes, rejection, service, service-desk functions and electronic adjudication. Rule 68 now models in-forma-pauperis service fees, least-cost execution method, fee disputes and taxation requests. Both remain partial; operational details and the complete sheriff tariff are not yet formally verified. The seven-module declaration inventory is 2,319.
+
+
+### Rule 1B e-Justice formalisation expanded — 19 December 2026
+
+The Rule 1B model now explicitly covers the six application domains in subrule (1); registered-user email/contact/24-hour update and legibility duties; receipt restrictions; PDF and non-PDF exhibit handling; hyperlink constraints; hard-copy scanning/retention; file-size segmentation and image resolution; electronic exhibit records; transition of pre-operational cases; Rule 3 closing-time treatment; conventional fallback during outages and Rule 27 relief; notification time; registrar rejection/48-hour notice/one-day resubmission; registered-user service versus conventional service; system adjudication; and the service desk's enumerated assistance duties.
+
+The text is checked against GN R.6975/2025, GG 53897, 24 December 2025, pp. 22–29 (Rules 1A and 1B), effective 30 January 2026. Remaining work is operational: map each court/division's actual activation date and system limits, verify all exceptions against deployment instructions, and add exhaustive positive/negative witnesses. The model must not treat a court as operational merely because the Gazette rule exists.
