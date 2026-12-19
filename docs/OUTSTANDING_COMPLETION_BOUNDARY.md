@@ -507,3 +507,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Updated the ontology, semantic register and master matrix. Declaration inventory unchanged at 2,925.
 - [ ] Lean and Pages/browser validation for this refinement are pending.
 - [ ] Full live file-state transitions and extension/cost discretion remain open.
+
+
+### Rule 37 pre-trial direction amendment — 19 December 2026
+
+- [x] Added explicit representation of the Rule 37(11) amendment power and its pre-trial boundary.
+- [x] Updated semantic register, matrix, ontology and provenance. Inventory: 2,928 declarations.
+- [ ] Lean and Pages/browser validation are pending.
+- [ ] Remaining Rule 37 minute content and Rule 37A/local-directive integration remain open.
