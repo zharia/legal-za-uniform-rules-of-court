@@ -10178,6 +10178,12 @@ def Rule8IntegratedCaseCoherent (c : Rule8IntegratedCase) : Prop :=
       c.issuance.documentsServedWithSummons) ∧
   c.summons.setDownBeforeNoonOnCourtDayButOne =
     c.setDown.setDownBeforeNoonOnCourtDayButOne ∧
+  c.defendantResponse.defendantDeliversDisputeAffidavit =
+    c.defence.affidavitDelivered ∧
+  c.defendantResponse.affidavitDeliveredByNoonOnCourtDayButOneBeforeAppearance =
+    c.defence.affidavitDeliveredBeforeNoonOnCourtDayButOne ∧
+  c.defendantResponse.plaintiffReceivesReasonableOpportunityToReply =
+    c.defence.plaintiffGivenReasonableOpportunityToReply ∧
   c.signatureEvidence.courtHearsOralEvidence =
     c.oralEvidence.courtElectsToHearOralEvidence ∧
   (c.signatureEvidence.authenticityOfDefendantOrAgentSignatureAtIssue ∨
@@ -10189,7 +10195,11 @@ def Rule8IntegratedCaseCoherent (c : Rule8IntegratedCase) : Prop :=
     c.principalEntry.provisionalSentenceGranted ∧
   c.principalGateway.defendantWishesToEnterPrincipalCase =
     c.principalSequence.defendantEntitledAndWishesToEnter ∧
-  c.principalGateway.judgmentAmountAndTaxedCostsPaid =
+  c.principalGateway.defendantWishesToEnterPrincipalCase =
+    c.principalEntry.defendantWishesToEnterPrincipalCase ∧
+  (c.principalGateway.judgmentAmountAndTaxedCostsPaid ∨
+    (c.principalGateway.securityDemanded ∧
+      c.principalGateway.plaintiffFailedToFurnishSecurity)) =
     c.principalEntry.amountAndTaxedCostsPaidOrSecurityNotFurnished ∧
   c.principalSequence.noticeDeliveredWithinTwoMonths =
     c.principalEntry.noticeWithinTwoMonths ∧
@@ -10238,8 +10248,11 @@ theorem rule8_integrated_case_uses_one_principal_case_gateway
     MayEnterPrincipalCase c.principalEntry =
       MayEnterRule8PrincipalCase c.principalGateway := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hcoherent⟩
-  rcases hcoherent with ⟨_, _, _, _, _, _, _, _, _, hpaid, _, _, _, _, _⟩
-  simp [MayEnterPrincipalCase, MayEnterRule8PrincipalCase, hpaid]
+  rcases hcoherent with
+    ⟨hgrantSeq, hgrantEntry, hwishesSeq, hwishesEntry, hroute,
+      hnotice, hplea, hfinal, hsecurity, hlapse⟩
+  simp [MayEnterPrincipalCase, MayEnterRule8PrincipalCase,
+    hgrantEntry, hwishesEntry, hroute]
 
 theorem rule8_integrated_case_aligns_finality_and_security_lapse
     (c : Rule8IntegratedCase)
@@ -10248,9 +10261,10 @@ theorem rule8_integrated_case_aligns_finality_and_security_lapse
       c.principalEntry.provisionalSentenceBecameFinalJudgment ∧
     c.principalSequence.plaintiffSecurityLapses =
       c.principalEntry.plaintiffSecurityLapsed := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hcoherent⟩
-  exact ⟨hcoherent.2.2.2.2.2.2.2.2.2.2.2.2.1,
-    hcoherent.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hcoherent⟩
+  rcases hcoherent with
+    ⟨_, _, _, _, _, _, _, _, hfinal, _, _, hlapse⟩
+  exact ⟨hfinal, hlapse⟩
 
 end SouthAfricanUniformRules
 
