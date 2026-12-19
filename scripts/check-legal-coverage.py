@@ -113,9 +113,14 @@ assert "70% uplift" in impact_text
 assert "rsagg11694.pdf" in impact_text
 
 tariff_lean = (root / "lean/CriminalAndTariffModels.lean").read_text()
+assert "rule68_tariff_blank_entries_are_source_confirmed" in tariff_lean
+assert "rule68_tariff_item_5d_xi_is_blank_in_both_substituted_tariffs" in tariff_lean
+assert "rule68_tariff_item_10_is_blank_in_both_substituted_tariffs" in tariff_lean
+assert "rule68_tariff_source_gaps_are_empty" in tariff_lean
 assert "rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent" in tariff_lean
 assert "rule70_legacy_increase_from_september_1985_to_march_1989_is_ten_percent" not in tariff_lean
 assert "rule70_1985_to_1989_increase_rate_is_unverified" in tariff_lean
+assert "rule70_1985_to_1989_section_i_exclusion_is_unverified" in tariff_lean
 assert "rule70_1985_to_1989_section_i_exclusion_is_unverified" in tariff_lean
 assert "rule70_section_i_exclusion_applies_to_initial_1984_uplift" in tariff_lean
 assert "rule70_legacy_increase_after_1989_is_seventy_percent" in tariff_lean
