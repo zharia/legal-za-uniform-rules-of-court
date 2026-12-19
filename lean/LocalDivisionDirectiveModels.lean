@@ -270,8 +270,7 @@ def ValidEasternCapeCourtOnlineMatter (m : EasternCapeCourtOnlineMatter) : Prop 
   (m.phase = .phaseOne →
     (m.newCase ∧ ¬ m.motionProceeding → m.uploadedToCourtOnline)) ∧
   (m.phase = .phaseTwo →
-    (m.newCase → m.uploadedToCourtOnline) ∧
-    (m.lowerCourtReview → m.uploadedToCourtOnline))
+    (m.newCase → m.uploadedToCourtOnline))
 
 theorem eastern_cape_phase_two_new_cases_require_court_online
     (m : EasternCapeCourtOnlineMatter)
@@ -307,13 +306,14 @@ https://www.judiciary.org.za/images/Directives/Directives_2025/Court%20online%20
 
 structure MpumalangaCourtOnlineIssuance where
   applicationsIssuedByFirmToday : Nat
-  rule6_12UrgentApplication : Prop
+  rule6_12UrgentApplicationsIssuedToday : Nat
   initiatedOnCourtOnline : Prop
 
 def ValidMpumalangaCourtOnlineIssuance
     (i : MpumalangaCourtOnlineIssuance) : Prop :=
   i.initiatedOnCourtOnline ∧
-    (i.applicationsIssuedByFirmToday ≤ 15 ∨ i.rule6_12UrgentApplication)
+    i.rule6_12UrgentApplicationsIssuedToday ≤ i.applicationsIssuedByFirmToday ∧
+    i.applicationsIssuedByFirmToday - i.rule6_12UrgentApplicationsIssuedToday ≤ 15
 
 theorem mpumalanga_new_case_issuance_uses_court_online
     (i : MpumalangaCourtOnlineIssuance)
@@ -321,28 +321,31 @@ theorem mpumalanga_new_case_issuance_uses_court_online
     i.initiatedOnCourtOnline :=
   h.1
 
-theorem mpumalanga_daily_issue_cap_is_fifteen_except_rule6_12
+theorem mpumalanga_nonurgent_daily_issue_cap_is_fifteen
     (i : MpumalangaCourtOnlineIssuance)
-    (h : ValidMpumalangaCourtOnlineIssuance i)
-    (notUrgent : ¬ i.rule6_12UrgentApplication) :
-    i.applicationsIssuedByFirmToday ≤ 15 := by
-  exact h.2.resolve_right notUrgent
+    (h : ValidMpumalangaCourtOnlineIssuance i) :
+    i.applicationsIssuedByFirmToday -
+      i.rule6_12UrgentApplicationsIssuedToday ≤ 15 :=
+  h.2.2
 
 structure MpumalangaStaleService where
   unopposed : Prop
   monthsSinceService : Nat
+  noIntentionToDefendOrNoticeOfOpposition : Prop
   noticeOfSetDownServed : Prop
 
 def ValidMpumalangaStaleService (s : MpumalangaStaleService) : Prop :=
-  (s.unopposed ∧ 6 ≤ s.monthsSinceService) → s.noticeOfSetDownServed
+  (s.unopposed ∧ 6 ≤ s.monthsSinceService ∧
+    s.noIntentionToDefendOrNoticeOfOpposition) → s.noticeOfSetDownServed
 
 theorem mpumalanga_stale_unopposed_application_requires_notice
     (s : MpumalangaStaleService)
     (h : ValidMpumalangaStaleService s)
     (unopposed : s.unopposed)
-    (stale : 6 ≤ s.monthsSinceService) :
+    (stale : 6 ≤ s.monthsSinceService)
+    (noNotice : s.noIntentionToDefendOrNoticeOfOpposition) :
     s.noticeOfSetDownServed :=
-  h ⟨unopposed, stale⟩
+  h ⟨unopposed, stale, noNotice⟩
 
 structure MpumalangaRollRemoval where
   noticeAtLeastFiveClearCourtDaysBeforeHearing : Prop
