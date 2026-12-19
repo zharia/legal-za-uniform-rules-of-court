@@ -8617,8 +8617,7 @@ def Rule41WithdrawalPermitted (w : Rule41WithdrawalFacts) : Prop :=
     w.noticeOfWithdrawalDelivered
 
 def Rule41WithdrawalCostsEffect (w : Rule41WithdrawalFacts) : Prop :=
-  (w.consentToPayCostsInNotice → w.costsTaxedOnRequest) ∧
-    (¬ w.consentToPayCostsInNotice → w.otherPartyAppliesForCosts)
+  w.consentToPayCostsInNotice → w.costsTaxedOnRequest
 
 structure Rule41AbandonmentFacts where
   decisionOrJudgmentInPartyFavour : Prop
