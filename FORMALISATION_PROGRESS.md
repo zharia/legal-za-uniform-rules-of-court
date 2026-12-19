@@ -7,6 +7,14 @@
 
 ---
 
+## Repository SOP and milestone tracking — 19 December 2026
+
+- [x] Updated the root `AGENTS.md` with an explicit task-sequencing protocol: identify the earliest unblocked milestone, consult the canonical matrix and specialist evidence, keep one status per object, and record blockers/next actions.
+- [x] Updated `.github/AGENTS.md`, `docs/AGENTS.md`, `forms/AGENTS.md`, `lean/AGENTS.md` and `scripts/AGENTS.md` with subtree-specific milestone gates and evidence requirements.
+- [x] Consolidated the README repository inventory so the canonical matrix, seat register, circuit register and older-tariff source register are listed in the main repository contents table.
+- [x] Confirmed the six AGENTS files are the complete set in the repository tree; no additional nested instruction files were left unaligned.
+- [x] Preserved the two-phase delivery sequence: M0–M9 initial completion, then A1–A8 independent audit only after M9's candidate SHA is frozen.
+
 ## M0 — canonical inventory baseline — 19 December 2026
 
 - [x] Created `docs/MASTER_COMPLETION_MATRIX.md` as the object-level M0 index, reconciled directly against the existing specialist registers.
