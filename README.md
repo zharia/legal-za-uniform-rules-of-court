@@ -8,6 +8,49 @@ This repository brings together the supplied consolidated text, a canonical proc
 
 > **Source boundary:** the canonical base text is the supplied consolidation updated to **4 July 2025** (last reviewed there for updates on **30 May 2025**). Later High Court amendments through the 2026 Gazette notices are tracked separately in [AMENDMENT_REGISTER.md](AMENDMENT_REGISTER.md). The base snapshot is not represented as a current consolidated version. Selected amendment overlays through **3 July 2026** are separately modelled and indexed, but the overlays are not yet exhaustive or independently legally validated.
 
+## Repository operating procedures (SOPs)
+
+All contributors and coding agents must follow the repository instructions in [`AGENTS.md`](AGENTS.md) and any more specific instructions in the relevant subdirectory. These are working rules, not optional suggestions.
+
+### Work and change control
+
+1. Work directly on `main`. Do not create branches, pull requests, parallel workstreams or speculative refactors unless the repository owner explicitly directs otherwise.
+2. Before changing anything, inspect the current source, the applicable milestone, the progress ledger, the outstanding-boundary register and the relevant source/model/test registers. Reconcile the live repository state; do not rely on an old conversation summary.
+3. Work in coherent, reviewable batches. Preserve existing architecture and identifiers unless a change is necessary and documented. Avoid unrelated churn.
+4. Never report a task as complete because a file exists, a catalogue entry is present, a declaration count increased or code compiles. Completion requires the relevant milestone's evidence and exit gate.
+5. Commit substantive changes with descriptive messages. Update the relevant tracking records in the same work batch, including evidence, blockers and the next actionable task.
+6. Do not claim a CI run passed until the exact run for the relevant commit has completed successfully. Record the run URL and commit SHA. A prior green run does not validate later changes.
+
+### Legal-source and formalisation standard
+
+- Primary legislation, Gazette notices and official court instruments control. Secondary consolidations and indexes may locate evidence but must be labelled as secondary.
+- Record publication, commencement, effective, transitional and supersession dates distinctly. Preserve historical versions; do not silently rewrite past law as current law.
+- Cite the precise Rule, subrule, paragraph, Schedule, form, Gazette and page. Inspect page images where extraction, tables, typography, footnotes or layout can affect meaning.
+- Preserve the legal distinction between duties, permissions, discretions, presumptions, exceptions, provisos, deeming provisions, remedies and sanctions. Do not infer omitted wording, amounts or legal consequences.
+- A Lean theorem proves a consequence of its encoded premises. It does not certify the source, completeness or correctness of the legal interpretation. Every material predicate needs traceable provenance and appropriate positive, negative and boundary tests.
+- Keep source gaps and legal uncertainty visible. Do not convert an unavailable source into an assumption or a false statement of absence.
+
+### Task and milestone tracking
+
+The authoritative sequence and acceptance gates are in [`docs/COMPLETION_MILESTONE_PLAN.md`](docs/COMPLETION_MILESTONE_PLAN.md): M0–M9 cover initial completion; A1–A8 are a separate audit of the entire repository after the initial candidate is frozen. Do not start or mark the audit complete ahead of its entry condition.
+
+Use the following records for their defined purposes:
+
+- [`FORMALISATION_PROGRESS.md`](FORMALISATION_PROGRESS.md) — chronological work log, current technical state, evidence and next work queue.
+- [`docs/OUTSTANDING_COMPLETION_BOUNDARY.md`](docs/OUTSTANDING_COMPLETION_BOUNDARY.md) — acceptance criteria, evidence, dispositions and unresolved blockers.
+- [`docs/RULE_SUBRULE_INVENTORY.md`](docs/RULE_SUBRULE_INVENTORY.md) and [`docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`](docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md) — structural and semantic Rule coverage.
+- [`AMENDMENT_REGISTER.md`](AMENDMENT_REGISTER.md), [`docs/AMENDMENT_CHRONOLOGY.md`](docs/AMENDMENT_CHRONOLOGY.md) and [`docs/AMENDMENT_IMPACT_MAP.md`](docs/AMENDMENT_IMPACT_MAP.md) — instrument identity, dates and affected provisions.
+- [`docs/FORM_RULE_TRACEABILITY.md`](docs/FORM_RULE_TRACEABILITY.md) and the form-source audit — form identity, source, version and governing-Rule evidence.
+- [`docs/LOCAL_DIVISION_DIRECTIVES.md`](docs/LOCAL_DIVISION_DIRECTIVES.md) and the relevant Division digests — local instruments, scope and currency.
+- [`docs/LEAN_MODEL_PROVENANCE.md`](docs/LEAN_MODEL_PROVENANCE.md) — declaration-level source/framework provenance.
+- [`docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md`](docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md) — human website and accessibility acceptance.
+
+Use only these milestone states: **Not started**, **In progress**, **Partial**, **Blocked** (with reason), and **Complete**. A completion entry must point to committed artefacts and passing checks or recorded human/external evidence. Keep one authoritative status per tracked item; link supporting registers rather than maintaining competing task lists.
+
+### Definition of done
+
+A change is done only when its source basis and scope are documented; the implementation and relevant cross-references are updated; meaningful positive, negative and boundary tests are added where applicable; relevant automated checks pass; public and technical documentation agree; and the progress/boundary registers record evidence and remaining limitations. Human or practitioner review must be identified as such and cannot be self-certified by an automated test.
+
 ## Completion roadmap
 
 The remaining work is sequenced in [docs/COMPLETION_MILESTONE_PLAN.md](docs/COMPLETION_MILESTONE_PLAN.md). It divides initial completion into ten bounded milestones covering all 91 Rule identifiers, all Schedules and forms, the amendment history, all nine Divisions, integrated ontology and a frozen completion candidate. A separate eight-stage audit then re-examines **all existing and newly completed work**, including independent source, semantic, proof, form, local-practice, website/accessibility and practitioner review. The audit phase does not begin until the initial candidate is frozen. See [the evidence-based completion boundary](docs/OUTSTANDING_COMPLETION_BOUNDARY.md) for current dispositions; the plan's milestones are not marked complete merely because existing partial models or inventories exist.
