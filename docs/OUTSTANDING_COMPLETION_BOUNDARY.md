@@ -552,5 +552,6 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Added 20 declarations for continuation applications, registrar referral, attorney merits inquiry, practitioner replacement/rotation, withdrawal leave, opponent challenge, gratuitous representation statement, file headings and costs priority.
 - [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,974 declarations.
-- [ ] Rule 40 Lean and Pages/browser validation are pending.
+- [x] Rule 40 Lean build passed in [#50513747388](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513747388).
+- [ ] Pages/provenance/browser validation is pending.
 - [ ] Rule 40 remains Partial pending registrar workflow, judicial discretion, costs and adversarial coverage.
