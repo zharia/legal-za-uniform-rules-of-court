@@ -14316,5 +14316,68 @@ example : ∃ s : Rule49SetDown2026,
   refine ⟨⟨False, 0, False, 0, True, True⟩, ?_, by simp, by simp, by simp, trivial⟩
   simp [ValidRule49SetDown2026]
 
+/-! Rule 49(7) conditional record-copy witnesses: electronic filing does not
+    require conventional paper copies; when e-Justice is unavailable, the
+    registrar and respondent copy counts become mandatory. -/
+example : ∃ r : Rule49AppealRecord2026,
+    ValidRule49AppealRecord2026 r ∧ r.eJusticeOperational ∧
+    ¬ r.registrarReceivesThreeCopiesIfNoEJustice ∧
+    ¬ r.respondentReceivesTwoCopiesIfNoEJustice := by
+  refine ⟨⟨True, True, True, False, False, True, True, True, True,
+    False, False, False, False⟩, ?_, trivial, by simp, by simp⟩
+  simp [ValidRule49AppealRecord2026]
+
+example : ∃ r : Rule49AppealRecord2026,
+    ValidRule49AppealRecord2026 r ∧ ¬ r.eJusticeOperational ∧
+    r.registrarReceivesThreeCopiesIfNoEJustice ∧
+    r.respondentReceivesTwoCopiesIfNoEJustice := by
+  refine ⟨⟨False, True, True, True, True, True, True, True, True,
+    False, False, False, False⟩, ?_, by simp, trivial, trivial⟩
+  simp [ValidRule49AppealRecord2026]
+
+example : ∃ r : Rule49AppealRecord2026,
+    ¬ ValidRule49AppealRecord2026 r ∧ ¬ r.eJusticeOperational ∧
+    ¬ r.registrarReceivesThreeCopiesIfNoEJustice := by
+  refine ⟨⟨False, True, True, False, True, True, True, True, True,
+    False, False, False, False⟩, ?_, by simp, by simp⟩
+  simp [ValidRule49AppealRecord2026]
+
+/-! Rule 49(15) conditional additional-copy witnesses. -/
+example : ∃ h : Rule49AppealHeads2026,
+    ValidRule49AppealHeads2026 h ∧ h.eJusticeOperational ∧
+    ¬ h.appellantThreeAdditionalCopiesFiledIfNoEJustice ∧
+    ¬ h.respondentThreeAdditionalCopiesFiledIfNoEJustice := by
+  refine ⟨⟨15, 10, True, True, True, False, False⟩, ?_, trivial, by simp, by simp⟩
+  simp [ValidRule49AppealHeads2026]
+
+example : ∃ h : Rule49AppealHeads2026,
+    ValidRule49AppealHeads2026 h ∧ ¬ h.eJusticeOperational ∧
+    h.appellantThreeAdditionalCopiesFiledIfNoEJustice ∧
+    h.respondentThreeAdditionalCopiesFiledIfNoEJustice := by
+  refine ⟨⟨15, 10, True, True, False, True, True⟩, ?_, by simp, trivial, trivial⟩
+  simp [ValidRule49AppealHeads2026]
+
+example : ∃ h : Rule49AppealHeads2026,
+    ¬ ValidRule49AppealHeads2026 h ∧ ¬ h.eJusticeOperational ∧
+    ¬ h.respondentThreeAdditionalCopiesFiledIfNoEJustice := by
+  refine ⟨⟨15, 10, True, True, False, True, False⟩, ?_, by simp, by simp⟩
+  simp [ValidRule49AppealHeads2026]
+
+/-! Rule 49(4) notice-content witness: both the appealed portion and the
+    precise variation sought are required for each delivered notice. -/
+example : ∃ n : Rule49NoticeOfAppealAndCrossAppeal2026,
+    ValidRule49NoticeOfAppealAndCrossAppeal2026 n ∧
+    n.noticeOfAppealDeliveredToAllParties ∧ n.crossAppealNoticeDelivered := by
+  refine ⟨⟨True, 20, False, True, True, 10, False, True,
+    True, True, True, True⟩, ?_, trivial, trivial⟩
+  simp [ValidRule49NoticeOfAppealAndCrossAppeal2026]
+
+example : ∃ n : Rule49NoticeOfAppealAndCrossAppeal2026,
+    ¬ ValidRule49NoticeOfAppealAndCrossAppeal2026 n ∧
+    n.crossAppealNoticeDelivered ∧ ¬ n.crossAppealIdentifiesVariationSought := by
+  refine ⟨⟨True, 20, False, True, True, 10, False, True,
+    True, True, True, False⟩, ?_, trivial, by simp⟩
+  simp [ValidRule49NoticeOfAppealAndCrossAppeal2026]
+
 
 end SouthAfricanUniformRules
