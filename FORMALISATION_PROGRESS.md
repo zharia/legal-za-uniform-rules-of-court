@@ -1270,6 +1270,16 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [ ] The outstanding legal and technical work remains governed by the eleven criteria in `docs/OUTSTANDING_COMPLETION_BOUNDARY.md`. No status is promoted to closed merely because the repository now has a typed model for every Rule identifier.
 
 
+
+## Circuit-district source audit continuation — 19 December 2026
+
+- [x] Retrieved the official Government Gazette copy of **GN 956 / Notice 1 of 2017**, GG 41090 (1 September 2017), and verified that it is a Judge President's section 7(1) notice establishing/defining the Mbombela and Middelburg circuit districts. Transcribed the Part A and Part B magisterial-district lists and the concurrent Emakhazeni rule into `docs/CIRCUIT_COURT_REGISTER.md`.
+- [x] Corrected the Mpumalanga legal-source chain: the 2016 Practice Directive No. 1 reproduction is distinct from (i) GN 956/2017, the section 7 circuit-boundary notice, and (ii) GN 955/2017, the Chief Justice's section 8(3) procedural directive. GN 615/2019 established the separate Mpumalanga Division effective 1 May 2019; GN 7648/2026 separately identifies Mbombela and Middelburg as main/local seats.
+- [x] Corrected the description of *Mhlongo v Mokoena* [2022] ZASCA 78. The SCA declared clause 1.5's attempted exclusion of Gauteng jurisdiction before 1 May 2019 invalid; it did not invalidate the whole GN 956/2017 section 7 notice or its circuit-district schedules. The Court confirmed concurrent jurisdiction during the interim period.
+- [x] Updated the circuit register's Division row and legal analysis. Mpumalanga now has primary-source section 7 establishment evidence, rather than being described merely as an unresolved 2016 practice-directive lead.
+- [ ] Inspect Gazette 41090 page images to verify the tabular schedule transcription; search for every later section 7 amendment/withdrawal and reconcile the current sitting calendar. Do not infer that the 2017 districts were withdrawn merely because Mbombela and Middelburg later became statutory main/local seats.
+- [ ] Continue the nine-Division circuit-district search; Gauteng and KwaZulu-Natal still lack a verified section 7 district inventory, and the Eastern Cape/Western Cape correctional circuit chains remain incomplete.
+
 ## Western Cape 2026 directive source ingestion — 19 December 2026
 
 - [x] Retrieved the primary 16-page PDF from the official Judiciary Western Cape directives index; confirmed the express commencement date of 5 October 2026.
