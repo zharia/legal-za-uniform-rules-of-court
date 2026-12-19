@@ -329,7 +329,8 @@ Specialist source registers now include `HIGH_COURT_SEAT_REGISTER.md`, `CIRCUIT_
 - [x] Reconciled the Division source register to nine Divisions.
 - [x] Corrected the GN R.2171 notice identity from Gazette 8405 and separated GN R.3553's notice/publication and commencement dates; five secondary-only tariff impact attributions remain open.
 - [x] Enumerated 9 main seats and 7 local seats from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
-- [ ] Enumerate circuit courts separately and map each seat to its current directives, registries, calendars and filing channels.
+- [ ] Enumerate every section 7 circuit district and its establishing/amending Gazette chain; use `docs/CIRCUIT_COURT_REGISTER.md`.
+- [ ] Map each main/local seat and circuit district to its registry, directives, Court Online/Caselines status, sitting venues and calendars.
 - [ ] Reconcile every instrument's primary-source availability, publication/commencement, affected subrules/forms and transition/supersession evidence.
 - [ ] Reconcile every Rule and form row to clause-level source/model/test evidence, not just register presence.
 - [ ] Verify the complete inventory against the live repository tree and resolve any stale/duplicate register entries.
