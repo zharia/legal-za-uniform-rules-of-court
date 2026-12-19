@@ -18,7 +18,7 @@
 | 1 | Definitions | Uniform-Rules-of-Court.md:310 | 0 top-level; 0 nested letter markers | Partial model (not exhaustive) | GN R.6504/2025 and R.6975/2025 overlays also apply |
 | 1A | Application of the e-Justice system | GN R.6975, Rule 1A | — top-level; 0 nested letter markers | No rule-specific semantic model evidenced | GN R.6975/2025; effective 30 Jan 2026; operational scope conditional |
 | 1B | E-Justice system | GN R.6975, Rule 1B | — top-level; 0 nested letter markers | Partial model (not exhaustive) | GN R.6975/2025; effective 30 Jan 2026; operational scope conditional |
-| 2 | Sittings of the Court and recess periods | Uniform-Rules-of-Court.md:358 | 5 top-level; 2 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
+| 2 | Sittings of the Court and recess periods | Uniform-Rules-of-Court.md:358; GN R.1343/2019, GG 42773, pp. 30–31 | 5 top-level; 2 nested letter markers | Partial Rule 2(1)–(5) model in `Rule2CourtSittings`; mandatory notice, term-boundary adjustments, recess availability, directed sittings and conditional discretionary powers | Current substituted text image/text checked against official Gazette; historical pre-2019 chain and Rule 1 court-day calendar integration remain open |
 | 3 | Registrar’s office hours | Uniform-Rules-of-Court.md:391 | 0 top-level; 0 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
 | 3A | Admission of advocates | Uniform-Rules-of-Court.md:401 | 5 top-level; 5 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
 | 4 | Service | Uniform-Rules-of-Court.md:461 | 17 top-level; 34 nested letter markers | No rule-specific semantic model evidenced | Base text transcription; amendment chain not exhaustively proved |
@@ -133,6 +133,14 @@ The 4 July 2025 supplied consolidation is the baseline for the rules whose text 
 - GN R.7532/2026 (Rule 49(13); effective 3 July 2026).
 
 Historical amendment instruments that remain unverified against their own primary Gazette text are listed in `docs/AMENDMENT_IMPACT_MAP.md` and `docs/OUTSTANDING_COMPLETION_BOUNDARY.md`. The Gazette preambles and consolidated annotations can identify amendment history but cannot prove the exact substituted words or provision impact.
+
+## Rule 2 source-backed implementation milestone
+
+Rule 2 was substituted by GN R.1343/2019, GG 42773, effective 22 November 2019. The official Department of Justice Gazette PDF was checked against the current consolidation for all five subrules (Gazette pp. 30–31). The Lean record `Rule2CourtSittings` distinguishes: (i) Chief Justice determination, Gazette publication and registrar-board posting; (ii) forward adjustment of a non-court commencement day and backward adjustment of a non-court end day; (iii) recess suspension subject to the subrule (4) judicial-availability carve-out; (iv) Judge President-directed sittings during and outside term; and (v) the conditional, discretionary powers to direct another time (including recess) or another place subject to Superior Courts Act 2013 s 6(7).
+
+The model does not calculate court days itself: Rule 1's definition and the applicable public-holiday calendar remain the date-calculation authority. The 2019 substitution is source-verified, but the earlier Rule 2 amendment chain (including GN R.235/1966) is not yet exhaustively reconstructed from each original Gazette. The Rule is therefore **partial**, not complete.
+
+Primary source: [GN R.1343/2019, official Department of Justice Gazette PDF, GG 42773, pp. 30–31](https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf).
 
 ## Known source and extraction hazards
 
