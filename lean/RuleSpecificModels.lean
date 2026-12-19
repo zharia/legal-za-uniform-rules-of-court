@@ -10657,7 +10657,9 @@ structure Rule19NoticeToDefend where
   preferredAlternativeServiceMethodSpecified : Prop
   plaintiffConsentsInWritingToEmailOrFax : Prop
   courtGrantsAlternativeServiceConsent : Prop
+  noticeOfIntentionToDefendDelivered : Prop
   defendantObjectsToJurisdictionOrIrregularity : Prop
+  jurisdictionOrIrregularityObjectionPreserved : Prop
   lateNoticeDeliveredBeforeDefaultJudgment : Prop
   plaintiffAppliedForDefaultJudgmentBeforeLateNotice : Prop
   plaintiffCostsOfLateNoticePayable : Prop
@@ -10696,10 +10698,16 @@ theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens
   · exact hdays
   · exact False.elim (hnocourtshortening hshort)
 
+def Rule19NoWaiverOfJurisdictionOrIrregularity (n : Rule19NoticeToDefend) : Prop :=
+  n.noticeOfIntentionToDefendDelivered →
+    n.jurisdictionOrIrregularityObjectionPreserved
+
 theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection
     (n : Rule19NoticeToDefend)
-    (h : n.defendantObjectsToJurisdictionOrIrregularity) :
-    n.defendantObjectsToJurisdictionOrIrregularity := h
+    (h : Rule19NoWaiverOfJurisdictionOrIrregularity n)
+    (hnotice : n.noticeOfIntentionToDefendDelivered) :
+    n.jurisdictionOrIrregularityObjectionPreserved :=
+  h hnotice
 
 theorem rule19_late_notice_after_default_application_carries_costs
     (n : Rule19NoticeToDefend)
