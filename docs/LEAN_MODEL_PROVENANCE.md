@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2521 declarations across 187 module/section groups; 177 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2506 declarations across 187 module/section groups; 177 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -14,10 +14,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/RuleSpecificModels.lean | 1449 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 270 |
-| lean/CriminalAndTariffModels.lean | 209 |
+| lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2521** |
+| **Total** | **2506** |
 
 ## Declaration-by-declaration inventory
 
@@ -2053,28 +2053,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
 
-**Declarations:** 19  
-**Rule/source references:** [Rule 54, baseline transcription line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7531/2026, GG 54757, pp. 236–247, effective 3 July 2026](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
+**Declarations:** 4  
+**Rule/source references:** [Rule 54, baseline transcription line 5324](../Uniform-Rules-of-Court.md#L5324)
 
 - structure IndictmentProcess (L17)
 - def ValidIndictmentProcess (L25)
 - structure CriminalSubpoenaService (L31)
 - def ValidCriminalSubpoenaService (L41)
-- structure Rule54IndictmentProcess2026 (L53)
-- def Rule54IndictmentProcess2026Compliant (L64)
-- structure Rule54SubpoenaIssuance2026 (L78)
-- def Rule54SubpoenaIssuance2026Compliant (L88)
-- structure Rule54SubpoenaServiceAndReturn2026 (L99)
-- def Rule54SubpoenaServiceAndReturn2026Compliant (L113)
-- structure Rule54SubpoenaContentAndAudiovisual2026 (L127)
-- def Rule54SubpoenaContentAndAudiovisual2026Compliant (L138)
-- structure Rule54ContemptFineAndVenueChange2026 (L150)
-- def Rule54ContemptFineAndVenueChange2026Compliant (L159)
-- theorem rule54_public_indictment_writ_is_issued_by_dpp (L168)
-- theorem rule54_criminal_subpoena_must_correspond_to_form16b (L175)
-- theorem rule54_audiovisual_subpoena_requires_link_and_proof (L180)
-- theorem rule54_unpaid_contempt_fine_requires_warrant_execution (L188)
-- theorem rule54_change_of_trial_place_requires_notice_application (L197)
 
 ### lean/CriminalAndTariffModels.lean — Rule 55 — Circuit Court criminal process
 
