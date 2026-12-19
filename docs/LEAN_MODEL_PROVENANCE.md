@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2842 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2843 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -13,11 +13,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/ProceduralFramework.lean | 273 |
 | lean/RuleSpecificModels.lean | 1691 |
 | lean/CivilActionSequenceModels.lean | 94 |
-| lean/TrialAndRemedialModels.lean | 296 |
+| lean/TrialAndRemedialModels.lean | 297 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2842** |
+| **Total** | **2843** |
 
 ## Declaration-by-declaration inventory
 
@@ -1724,7 +1724,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/TrialAndRemedialModels.lean — Rule 33 — special cases and separation of issues
 
-**Declarations:** 22  
+**Declarations:** 23  
 **Rule/source references:** [Rule 33, source line 2354](../Uniform-Rules-of-Court.md#L2354)
 
 - structure SpecialCaseStatement (L16)
@@ -1732,519 +1732,519 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure SeparateIssueOrder (L29)
 - def Rule33SeparateIssuePower (L36)
 - def Rule33SeparateIssueOrderMade (L39)
-- structure Rule33SpecialCaseSignatures (L43)
-- def ValidRule33SpecialCaseSignatures (L49)
-- structure Rule33SpecialCaseSetDown (L55)
-- def ValidRule33SpecialCaseSetDown (L61)
-- structure Rule33ProtectedPartyVerification (L66)
-- def Rule33CourtMayRequireProtectedPartyProof (L71)
-- def ValidRule33ProtectedPartyProof (L76)
-- structure Rule33SpecialCaseHearing (L80)
-- def ValidRule33SpecialCaseHearing (L86)
-- structure Rule33SeparateIssueOrder (L92)
-- def Rule33CourtMayOrderSeparateIssue (L101)
-- def Rule33CourtMustOrderSeparateIssueOnApplication (L107)
-- def Rule33StayRequiresSeparateCourtDirection (L113)
-- structure Rule33PostDecisionDirections (L116)
-- def Rule33PostDecisionPowersAvailable (L121)
-- structure Rule33AgreedFactsPointOfLaw (L127)
-- def Rule33MayGiveJudgmentWithoutEvidence (L132)
+- theorem rule33_separate_issue_power_does_not_compel_order (L44)
+- structure Rule33SpecialCaseSignatures (L51)
+- def ValidRule33SpecialCaseSignatures (L57)
+- structure Rule33SpecialCaseSetDown (L63)
+- def ValidRule33SpecialCaseSetDown (L69)
+- structure Rule33ProtectedPartyVerification (L74)
+- def Rule33CourtMayRequireProtectedPartyProof (L79)
+- def ValidRule33ProtectedPartyProof (L84)
+- structure Rule33SpecialCaseHearing (L88)
+- def ValidRule33SpecialCaseHearing (L94)
+- structure Rule33SeparateIssueOrder (L100)
+- def Rule33CourtMayOrderSeparateIssue (L109)
+- def Rule33CourtMustOrderSeparateIssueOnApplication (L115)
+- def Rule33StayRequiresSeparateCourtDirection (L121)
+- structure Rule33PostDecisionDirections (L124)
+- def Rule33PostDecisionPowersAvailable (L129)
+- structure Rule33AgreedFactsPointOfLaw (L135)
 
 ### lean/TrialAndRemedialModels.lean — Rule 34 — offers and tenders
 
 **Declarations:** 6  
 **Rule/source references:** [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398)
 
-- structure SettlementOffer (L140)
-- def ValidSettlementOffer (L149)
-- def ValidOfferAcceptance (L154)
-- structure AcceptedOfferDefault (L157)
-- def MayApplyForJudgmentOnAcceptedOffer (L161)
-- def WithoutPrejudiceOfferProtectedBeforeJudgment (L165)
+- structure SettlementOffer (L148)
+- def ValidSettlementOffer (L157)
+- def ValidOfferAcceptance (L162)
+- structure AcceptedOfferDefault (L165)
+- def MayApplyForJudgmentOnAcceptedOffer (L169)
+- def WithoutPrejudiceOfferProtectedBeforeJudgment (L173)
 
 ### lean/TrialAndRemedialModels.lean — Rule 34A — interim payments
 
 **Declarations:** 3  
 **Rule/source references:** [Rule 34A, source line 2491](../Uniform-Rules-of-Court.md#L2491)
 
-- structure InterimPaymentApplication (L171)
-- def InterimPaymentThreshold (L182)
-- def InterimPaymentMayBeOrdered (L192)
+- structure InterimPaymentApplication (L179)
+- def InterimPaymentThreshold (L190)
+- def InterimPaymentMayBeOrdered (L200)
 
 ### lean/TrialAndRemedialModels.lean — Rule 37B — administrative archiving
 
 **Declarations:** 11  
 **Rule/source references:** [Rule 37B, source line 3220](../Uniform-Rules-of-Court.md#L3220)
 
-- structure AdministrativeArchiving (L198)
-- def Rule37BArchivingTrigger (L205)
-- def RegistrarMayArchive (L210)
-- structure ArchivingExtension (L213)
-- def ValidArchivingExtension (L219)
-- structure Rule37BArchiveTrigger (L226)
-- def ValidRule37BArchiveTrigger (L236)
-- structure Rule37BExtensionApplication (L248)
-- def ValidRule37BExtensionApplication (L254)
-- structure Rule37BExtensionOrder (L261)
-- def ValidRule37BExtensionOrder (L270)
+- structure AdministrativeArchiving (L206)
+- def Rule37BArchivingTrigger (L213)
+- def RegistrarMayArchive (L218)
+- structure ArchivingExtension (L221)
+- def ValidArchivingExtension (L227)
+- structure Rule37BArchiveTrigger (L234)
+- def ValidRule37BArchiveTrigger (L244)
+- structure Rule37BExtensionApplication (L256)
+- def ValidRule37BExtensionApplication (L262)
+- structure Rule37BExtensionOrder (L269)
+- def ValidRule37BExtensionOrder (L278)
 
 ### lean/TrialAndRemedialModels.lean — Rule 38A — referral to referee
 
 **Declarations:** 19  
 **Rule/source references:** [Rule 38A, source line 3384](../Uniform-Rules-of-Court.md#L3384)
 
-- structure RefereeReferral (L280)
-- def ValidRefereeReferral (L301)
-- structure RefereeInvestigationReport (L319)
-- def ValidRefereeInvestigationReport (L326)
-- def CourtMayDetermineRefereeRemuneration (L334)
-- structure ThingProductionSubpoena (L340)
-- def ValidThingProductionSubpoena (L353)
-- structure CommissionEvidenceOrder (L365)
-- def ValidCommissionEvidenceOrder (L372)
-- structure CommissionWitnessSubpoena (L377)
-- def ValidCommissionWitnessSubpoena (L382)
-- structure CommissionerOralEvidenceProcedure (L386)
-- def ValidCommissionerOralEvidenceProcedure (L394)
-- structure CommissionerAdmissibilityObjection (L402)
-- def ValidCommissionerAdmissibilityObjection (L407)
-- structure CommissionEvidenceRecord (L412)
-- def ValidCommissionEvidenceRecord (L420)
-- structure AudiovisualLinkDefinition (L428)
-- def ValidAudiovisualLinkDefinition (L432)
+- structure RefereeReferral (L288)
+- def ValidRefereeReferral (L309)
+- structure RefereeInvestigationReport (L327)
+- def ValidRefereeInvestigationReport (L334)
+- def CourtMayDetermineRefereeRemuneration (L342)
+- structure ThingProductionSubpoena (L348)
+- def ValidThingProductionSubpoena (L361)
+- structure CommissionEvidenceOrder (L373)
+- def ValidCommissionEvidenceOrder (L380)
+- structure CommissionWitnessSubpoena (L385)
+- def ValidCommissionWitnessSubpoena (L390)
+- structure CommissionerOralEvidenceProcedure (L394)
+- def ValidCommissionerOralEvidenceProcedure (L402)
+- structure CommissionerAdmissibilityObjection (L410)
+- def ValidCommissionerAdmissibilityObjection (L415)
+- structure CommissionEvidenceRecord (L420)
+- def ValidCommissionEvidenceRecord (L428)
+- structure AudiovisualLinkDefinition (L436)
+- def ValidAudiovisualLinkDefinition (L440)
 
 ### lean/TrialAndRemedialModels.lean — Rule 42 — variation and rescission
 
 **Declarations:** 3  
 **Rule/source references:** [Rule 42, source line 3835](../Uniform-Rules-of-Court.md#L3835)
 
-- inductive Rule42Ground (L437)
-- structure Rule42Application (L443)
-- def ValidRule42Application (L450)
+- inductive Rule42Ground (L445)
+- structure Rule42Application (L451)
+- def ValidRule42Application (L458)
 
 ### lean/TrialAndRemedialModels.lean — Rule 43 — interim matrimonial relief
 
 **Declarations:** 8  
 **Rule/source references:** [Rule 43, source line 3856](../Uniform-Rules-of-Court.md#L3856)
 
-- inductive InterimMatrimonialRelief (L457)
-- structure Rule43Application (L464)
-- def Rule43RespondentBarred (L482)
-- def ValidRule43Papers (L485)
-- structure Rule43SummaryHearing (L499)
-- def ValidRule43SummaryHearing (L509)
-- structure Rule43VariationApplication (L516)
-- def ValidRule43VariationApplication (L522)
+- inductive InterimMatrimonialRelief (L465)
+- structure Rule43Application (L472)
+- def Rule43RespondentBarred (L490)
+- def ValidRule43Papers (L493)
+- structure Rule43SummaryHearing (L507)
+- def ValidRule43SummaryHearing (L517)
+- structure Rule43VariationApplication (L524)
+- def ValidRule43VariationApplication (L530)
 
 ### lean/TrialAndRemedialModels.lean — Rule 44 — divorce and nullity service
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 44, source line 3915](../Uniform-Rules-of-Court.md#L3915)
 
-- structure MatrimonialProcessService (L530)
-- def ValidMatrimonialProcessService (L535)
+- structure MatrimonialProcessService (L538)
+- def ValidMatrimonialProcessService (L543)
 
 ### lean/TrialAndRemedialModels.lean — Rule 36 — medical examination and expert evidence
 
 **Declarations:** 4  
 **Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725)
 
-- structure MedicalExaminationNotice (L542)
-- def ValidMedicalExaminationNotice (L559)
-- structure ExpertEvidenceNotice (L572)
-- def ValidExpertEvidenceNotice (L585)
+- structure MedicalExaminationNotice (L550)
+- def ValidMedicalExaminationNotice (L567)
+- structure ExpertEvidenceNotice (L580)
+- def ValidExpertEvidenceNotice (L593)
 
 ### lean/TrialAndRemedialModels.lean — Rule 39 — trial attendance and burden
 
 **Declarations:** 36  
 **Rule/source references:** [Rule 39, source line 3430](../Uniform-Rules-of-Court.md#L3430)
 
-- structure TrialNonAppearance (L599)
-- def Rule39PlaintiffAbsentRemedy (L613)
-- def DefendantEntitledToAbsolutionFromInstanceWithCosts (L616)
-- def Rule39DefendantAbsentClaimProof (L620)
-- def Rule39DefaultingDefendantMayAppear (L627)
-- structure TrialAbsolutionApplication (L634)
-- def ValidTrialAbsolutionApplication (L645)
-- structure TrialOnusRuling (L656)
-- def ValidTrialOnusRuling (L663)
-- structure TrialSplitOnusSequence (L669)
-- def ValidTrialSplitOnusSequence (L681)
-- structure TrialThirdPartySequence (L692)
-- def ValidTrialThirdPartySequence (L699)
-- structure TrialClosingAddresses (L706)
-- def ValidTrialClosingAddresses (L712)
-- structure TrialWitnessAdvocateLimit (L717)
-- def ValidTrialWitnessAdvocateLimit (L722)
-- structure TrialProceedingsRecord (L726)
-- def ValidTrialProceedingsRecord (L739)
-- structure TrialStenographerOath (L749)
-- def ValidTrialStenographerOath (L754)
-- structure TrialTransferToMagistratesCourt (L758)
-- def ValidTrialTransferToMagistratesCourt (L765)
-- structure TrialCostsPenalty (L772)
-- def ValidTrialCostsPenalty (L779)
-- structure TrialPlaintiffAbsentOutcome (L788)
-- def ValidTrialPlaintiffAbsentOutcome (L796)
-- def CourtMayGrantFinalJudgmentForDefendant (L802)
-- structure TrialClaimRoleEquivalence (L807)
-- def ValidTrialClaimRoleEquivalence (L812)
-- structure TrialOpeningStatement (L818)
-- def ValidTrialOpeningStatement (L823)
-- structure TrialProcedureVariation (L827)
-- def ValidTrialProcedureVariation (L831)
-- structure TrialJudgeAdvocateConference (L835)
-- def ValidTrialJudgeAdvocateConference (L840)
+- structure TrialNonAppearance (L607)
+- def Rule39PlaintiffAbsentRemedy (L621)
+- def DefendantEntitledToAbsolutionFromInstanceWithCosts (L624)
+- def Rule39DefendantAbsentClaimProof (L628)
+- def Rule39DefaultingDefendantMayAppear (L635)
+- structure TrialAbsolutionApplication (L642)
+- def ValidTrialAbsolutionApplication (L653)
+- structure TrialOnusRuling (L664)
+- def ValidTrialOnusRuling (L671)
+- structure TrialSplitOnusSequence (L677)
+- def ValidTrialSplitOnusSequence (L689)
+- structure TrialThirdPartySequence (L700)
+- def ValidTrialThirdPartySequence (L707)
+- structure TrialClosingAddresses (L714)
+- def ValidTrialClosingAddresses (L720)
+- structure TrialWitnessAdvocateLimit (L725)
+- def ValidTrialWitnessAdvocateLimit (L730)
+- structure TrialProceedingsRecord (L734)
+- def ValidTrialProceedingsRecord (L747)
+- structure TrialStenographerOath (L757)
+- def ValidTrialStenographerOath (L762)
+- structure TrialTransferToMagistratesCourt (L766)
+- def ValidTrialTransferToMagistratesCourt (L773)
+- structure TrialCostsPenalty (L780)
+- def ValidTrialCostsPenalty (L787)
+- structure TrialPlaintiffAbsentOutcome (L796)
+- def ValidTrialPlaintiffAbsentOutcome (L804)
+- def CourtMayGrantFinalJudgmentForDefendant (L810)
+- structure TrialClaimRoleEquivalence (L815)
+- def ValidTrialClaimRoleEquivalence (L820)
+- structure TrialOpeningStatement (L826)
+- def ValidTrialOpeningStatement (L831)
+- structure TrialProcedureVariation (L835)
+- def ValidTrialProcedureVariation (L839)
+- structure TrialJudgeAdvocateConference (L843)
+- def ValidTrialJudgeAdvocateConference (L848)
 
 ### lean/TrialAndRemedialModels.lean — Rule 41 — withdrawal and settlement
 
 **Declarations:** 28  
 **Rule/source references:** [Rule 41, source line 3660](../Uniform-Rules-of-Court.md#L3660)
 
-- structure WithdrawalOfProceedings (L848)
-- def ValidWithdrawal (L855)
-- structure WrittenSettlementEnforcement (L859)
-- def MayApplyForSettlementJudgment (L866)
-- structure WithdrawalCosts (L874)
-- def ValidWithdrawalCosts (L881)
-- structure AbandonmentOfJudgment (L890)
-- def ValidAbandonmentOfJudgment (L897)
-- structure SettlementOrPostponementNotice (L905)
-- def ValidSettlementOrPostponementNotice (L909)
-- structure Rule42VariationScope (L915)
-- def ValidRule42VariationScope (L922)
-- structure Rule47SecurityOrder (L929)
-- def ValidRule47SecurityOrder (L946)
-- structure ExecutionCostsOnWrit (L960)
-- def ValidExecutionCostsOnWrit (L967)
-- structure MovableExecutionDistribution (L974)
-- def ValidMovableExecutionDistribution (L986)
-- structure MovableAttachmentCustody (L1000)
-- def ValidMovableAttachmentCustody (L1008)
-- structure SheriffReturnAndInventory (L1017)
-- def ValidSheriffReturnAndInventory (L1021)
-- structure IncorporealAttachment (L1026)
-- def ValidIncorporealAttachment (L1038)
-- structure GarnisheeDebtAttachment (L1049)
-- def ValidGarnisheeDebtAttachment (L1070)
-- structure ResidentialExecutionSafeguards (L1088)
-- def ValidResidentialExecutionSafeguards (L1120)
+- structure WithdrawalOfProceedings (L856)
+- def ValidWithdrawal (L863)
+- structure WrittenSettlementEnforcement (L867)
+- def MayApplyForSettlementJudgment (L874)
+- structure WithdrawalCosts (L882)
+- def ValidWithdrawalCosts (L889)
+- structure AbandonmentOfJudgment (L898)
+- def ValidAbandonmentOfJudgment (L905)
+- structure SettlementOrPostponementNotice (L913)
+- def ValidSettlementOrPostponementNotice (L917)
+- structure Rule42VariationScope (L923)
+- def ValidRule42VariationScope (L930)
+- structure Rule47SecurityOrder (L937)
+- def ValidRule47SecurityOrder (L954)
+- structure ExecutionCostsOnWrit (L968)
+- def ValidExecutionCostsOnWrit (L975)
+- structure MovableExecutionDistribution (L982)
+- def ValidMovableExecutionDistribution (L994)
+- structure MovableAttachmentCustody (L1008)
+- def ValidMovableAttachmentCustody (L1016)
+- structure SheriffReturnAndInventory (L1025)
+- def ValidSheriffReturnAndInventory (L1029)
+- structure IncorporealAttachment (L1034)
+- def ValidIncorporealAttachment (L1046)
+- structure GarnisheeDebtAttachment (L1057)
+- def ValidGarnisheeDebtAttachment (L1078)
+- structure ResidentialExecutionSafeguards (L1096)
+- def ValidResidentialExecutionSafeguards (L1128)
 
 ### lean/TrialAndRemedialModels.lean — Rule 50 — civil appeals from magistrates' courts
 
 **Declarations:** 3  
 **Rule/source references:** [Rule 50, source line 5042](../Uniform-Rules-of-Court.md#L5042)
 
-- structure MagistratesCivilAppeal (L1151)
-- def ValidMagistratesCivilAppeal (L1163)
-- theorem unprosecuted_appeal_lapses_after_sixty_days (L1176)
+- structure MagistratesCivilAppeal (L1159)
+- def ValidMagistratesCivilAppeal (L1171)
+- theorem unprosecuted_appeal_lapses_after_sixty_days (L1184)
 
 ### lean/TrialAndRemedialModels.lean — Rule 53 — review record and notice
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 53, source line 5255](../Uniform-Rules-of-Court.md#L5255)
 
-- structure ReviewApplication (L1186)
-- def ValidReviewApplication (L1194)
+- structure ReviewApplication (L1194)
+- def ValidReviewApplication (L1202)
 
 ### lean/TrialAndRemedialModels.lean — Rule 45A — suspension of orders
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 45A, source line 4178](../Uniform-Rules-of-Court.md#L4178)
 
-- structure OrderSuspension (L1204)
-- def ValidOrderSuspension (L1210)
+- structure OrderSuspension (L1212)
+- def ValidOrderSuspension (L1218)
 
 ### lean/TrialAndRemedialModels.lean — Rule 47 — security for costs
 
 **Declarations:** 10  
 **Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690)
 
-- structure SecurityForCostsDemand (L1217)
-- def MayApplyForSecurityOrder (L1224)
-- structure Rule47RegistrarAmountDecision (L1233)
-- def Rule47RegistrarAmountDecisionCompliant (L1238)
-- structure Rule47SecurityApplicationAndRemedy (L1243)
-- def Rule47SecurityApplicationAndRemedyCompliant (L1254)
-- structure Rule47SecurityFormAndIncrease (L1265)
-- def Rule47SecurityFormAndIncreaseCompliant (L1275)
-- theorem rule47_amount_only_dispute_is_decided_finally_by_registrar (L1286)
-- theorem rule47_increased_security_requires_insufficiency_application_and_notice (L1293)
+- structure SecurityForCostsDemand (L1225)
+- def MayApplyForSecurityOrder (L1232)
+- structure Rule47RegistrarAmountDecision (L1241)
+- def Rule47RegistrarAmountDecisionCompliant (L1246)
+- structure Rule47SecurityApplicationAndRemedy (L1251)
+- def Rule47SecurityApplicationAndRemedyCompliant (L1262)
+- structure Rule47SecurityFormAndIncrease (L1273)
+- def Rule47SecurityFormAndIncreaseCompliant (L1283)
+- theorem rule47_amount_only_dispute_is_decided_finally_by_registrar (L1294)
+- theorem rule47_increased_security_requires_insufficiency_application_and_notice (L1301)
 
 ### lean/TrialAndRemedialModels.lean — Rules 59–61 — sworn translators and interpretation
 
 **Declarations:** 15  
 **Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735); [Rule 60, source line 5776](../Uniform-Rules-of-Court.md#L5776); [Rule 61, source line 5793](../Uniform-Rules-of-Court.md#L5793)
 
-- structure SwornTranslatorAdmission (L1398)
-- def ValidSwornTranslatorAdmission (L1404)
-- structure ForeignLanguageDocument (L1409)
-- def ValidForeignDocumentTranslation (L1416)
-- structure CourtInterpreter (L1422)
-- def ValidCourtInterpretation (L1427)
+- structure SwornTranslatorAdmission (L1406)
+- def ValidSwornTranslatorAdmission (L1412)
+- structure ForeignLanguageDocument (L1417)
+- def ValidForeignDocumentTranslation (L1424)
+- structure CourtInterpreter (L1430)
+- def ValidCourtInterpretation (L1435)
 
-- structure Rule59TranslatorAdmissionAndRegistration (L1434)
-- def Rule59AdmissionAndRegistrationCompliant (L1447)
-- structure Rule60CertifiedTranslationEffect (L1460)
-- def Rule60CertifiedTranslationEffectCompliant (L1471)
-- structure Rule61InterpreterSafeguardsAndCosts (L1480)
-- def Rule61InterpreterAndCostsCompliant (L1496)
-- theorem rule59_translator_must_have_recent_certificate_or_other_proof (L1513)
-- theorem rule60_sworn_translation_is_prima_facie_correct_and_admissible (L1520)
-- theorem rule61_uncomprehended_evidence_requires_competent_sworn_interpreter (L1528)
+- structure Rule59TranslatorAdmissionAndRegistration (L1442)
+- def Rule59AdmissionAndRegistrationCompliant (L1455)
+- structure Rule60CertifiedTranslationEffect (L1468)
+- def Rule60CertifiedTranslationEffectCompliant (L1479)
+- structure Rule61InterpreterSafeguardsAndCosts (L1488)
+- def Rule61InterpreterAndCostsCompliant (L1504)
+- theorem rule59_translator_must_have_recent_certificate_or_other_proof (L1521)
+- theorem rule60_sworn_translation_is_prima_facie_correct_and_admissible (L1528)
+- theorem rule61_uncomprehended_evidence_requires_competent_sworn_interpreter (L1536)
 
 ### lean/TrialAndRemedialModels.lean — Rule 62 — filing and preparation of documents
 
 **Declarations:** 5  
 **Rule/source references:** [Rule 62, source line 5811](../Uniform-Rules-of-Court.md#L5811)
 
-- structure HearingBundlePreparation (L1537)
-- def ValidHearingBundle (L1545)
+- structure HearingBundlePreparation (L1545)
+- def ValidHearingBundle (L1553)
 
-- structure Rule62FilingAndInspection (L1613)
-- def Rule62FilingAndInspectionCompliant (L1632)
-- theorem rule62_multiple_judge_hearing_requires_additional_copies (L1692)
+- structure Rule62FilingAndInspection (L1621)
+- def Rule62FilingAndInspectionCompliant (L1640)
+- theorem rule62_multiple_judge_hearing_requires_additional_copies (L1700)
 
 ### lean/TrialAndRemedialModels.lean — Rule 63 — authentication of foreign documents
 
 **Declarations:** 5  
 **Rule/source references:** [Rule 63, source line 5846](../Uniform-Rules-of-Court.md#L5846)
 
-- inductive ForeignAuthenticationRoute (L1554)
-- def SufficientForeignAuthentication (L1565)
+- inductive ForeignAuthenticationRoute (L1562)
+- def SufficientForeignAuthentication (L1573)
 
-- structure Rule63ForeignDocumentExceptions (L1648)
-- def Rule63ForeignDocumentExceptionsCompliant (L1659)
-- theorem rule63_no_seal_requires_officer_certificate (L1698)
+- structure Rule63ForeignDocumentExceptions (L1656)
+- def Rule63ForeignDocumentExceptionsCompliant (L1667)
+- theorem rule63_no_seal_requires_officer_certificate (L1706)
 
 ### lean/TrialAndRemedialModels.lean — Rule 64 — destruction of documents
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 64, source line 5916](../Uniform-Rules-of-Court.md#L5916)
 
-- structure DocumentDestruction (L1578)
-- def RegistrarMayDestroyDocuments (L1584)
+- structure DocumentDestruction (L1586)
+- def RegistrarMayDestroyDocuments (L1592)
 
 ### lean/TrialAndRemedialModels.lean — Rule 65 — commissioners
 
 **Declarations:** 5  
 **Rule/source references:** [Rule 65, source line 5931](../Uniform-Rules-of-Court.md#L5931)
 
-- structure ForeignCommissioner (L1591)
-- def CommissionerEligibleForOtherDivisionEnrolment (L1595)
+- structure ForeignCommissioner (L1599)
+- def CommissionerEligibleForOtherDivisionEnrolment (L1603)
 
-- structure Rule65CommissionerAppointmentAndNotice (L1671)
-- def Rule65CommissionerAppointmentCompliant (L1680)
-- theorem rule65_resident_may_not_be_newly_appointed_foreign_commissioner (L1707)
+- structure Rule65CommissionerAppointmentAndNotice (L1679)
+- def Rule65CommissionerAppointmentCompliant (L1688)
+- theorem rule65_resident_may_not_be_newly_appointed_foreign_commissioner (L1715)
 
 ### lean/TrialAndRemedialModels.lean — Rule 66 — duration of writs
 
 **Declarations:** 5  
 **Rule/source references:** [Rule 66, source line 5944](../Uniform-Rules-of-Court.md#L5944)
 
-- structure ExecutionWrit (L1601)
-- def WritRemainsExecutable (L1606)
+- structure ExecutionWrit (L1609)
+- def WritRemainsExecutable (L1614)
 
-- structure Rule66WritPrescriptionStatus (L1737)
-- def Rule66ExecutionWithoutRenewalPermitted (L1742)
-- theorem rule66_unsatisfied_judgment_writ_remains_executable_without_renewal (L1747)
+- structure Rule66WritPrescriptionStatus (L1745)
+- def Rule66ExecutionWithoutRenewalPermitted (L1750)
+- theorem rule66_unsatisfied_judgment_writ_remains_executable_without_renewal (L1755)
 
 ### lean/TrialAndRemedialModels.lean — Rule 67A — costs
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 67A, source line 5979](../Uniform-Rules-of-Court.md#L5979)
 
-- structure CostsAssessment (L1756)
-- def ValidCostsAssessment (L1762)
+- structure CostsAssessment (L1764)
+- def ValidCostsAssessment (L1770)
 
 ### lean/TrialAndRemedialModels.lean — Rule 40 — assistance to indigent litigants
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 40, source line 3569](../Uniform-Rules-of-Court.md#L3569)
 
-- structure IndigentLitigantApplication (L1770)
-- def ValidIndigentLitigantApplication (L1779)
+- structure IndigentLitigantApplication (L1778)
+- def ValidIndigentLitigantApplication (L1787)
 
 ### lean/TrialAndRemedialModels.lean — Rule 47A — legal-aid security exemption
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 47A, source line 4710](../Uniform-Rules-of-Court.md#L4710)
 
-- structure LegalAidSecurityPosition (L1789)
-- def ExemptFromOpposingPartySecurity (L1793)
+- structure LegalAidSecurityPosition (L1797)
+- def ExemptFromOpposingPartySecurity (L1801)
 
 ### lean/TrialAndRemedialModels.lean — Rule 64A — archival transfer of criminal records
 
 **Declarations:** 5  
 **Rule/source references:** [Rule 64A, source line 5922](../Uniform-Rules-of-Court.md#L5922)
 
-- structure CriminalRecordArchivalTransfer (L1798)
-- def RequiredCriminalRecordTransfer (L1803)
+- structure CriminalRecordArchivalTransfer (L1806)
+- def RequiredCriminalRecordTransfer (L1811)
 
-- structure Rule64ACriminalArchiveScope (L1717)
-- def Rule64ACriminalArchiveTransferCompliant (L1723)
-- theorem rule64a_criminal_minutes_transfer_after_thirty_years (L1729)
+- structure Rule64ACriminalArchiveScope (L1725)
+- def Rule64ACriminalArchiveTransferCompliant (L1731)
+- theorem rule64a_criminal_minutes_transfer_after_thirty_years (L1737)
 
 ### lean/TrialAndRemedialModels.lean — Rule 71 — repeal and scheduled preservation
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 71, source line 6943](../Uniform-Rules-of-Court.md#L6943)
 
-- structure LegacyRuleDisposition (L1809)
-- def ValidRule71Disposition (L1813)
+- structure LegacyRuleDisposition (L1817)
+- def ValidRule71Disposition (L1821)
 
 ### lean/TrialAndRemedialModels.lean — Rule 38 — procuring evidence for trial
 
 **Declarations:** 8  
 **Rule/source references:** [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257)
 
-- structure TrialSubpoena (L1820)
-- def ValidTrialSubpoena (L1825)
-- structure DocumentProductionSubpoena (L1829)
-- def ValidDocumentProduction (L1841)
-- structure AffidavitEvidenceException (L1850)
-- def AffidavitEvidencePermitted (L1855)
-- structure AudiovisualEvidenceApplication (L1859)
-- def ValidAudiovisualEvidenceApplication (L1867)
+- structure TrialSubpoena (L1828)
+- def ValidTrialSubpoena (L1833)
+- structure DocumentProductionSubpoena (L1837)
+- def ValidDocumentProduction (L1849)
+- structure AffidavitEvidenceException (L1858)
+- def AffidavitEvidencePermitted (L1863)
+- structure AudiovisualEvidenceApplication (L1867)
+- def ValidAudiovisualEvidenceApplication (L1875)
 
 ### lean/TrialAndRemedialModels.lean — Rule 37A — judicial case management
 
 **Declarations:** 30  
 **Rule/source references:** [Rule 37A, source line 3021](../Uniform-Rules-of-Court.md#L3021)
 
-- structure JudicialCaseManagementDesignation (L1877)
-- def SubjectToJudicialCaseManagement (L1882)
-- structure TrialReadinessCertification (L1888)
-- def ValidTrialReadinessCertification (L1896)
-- structure CaseManagementConferencePreparation (L1905)
-- def ValidCaseManagementConferencePreparation (L1912)
-- structure CaseManagementJudicialSeparation (L1920)
-- def ValidCaseManagementJudicialSeparation (L1924)
-- structure CaseManagementComplianceLetter (L1930)
-- def ValidCaseManagementComplianceLetter (L1937)
-- def TrialMayProceedInJudiciallyManagedCase (L1945)
-- structure CaseManagementDiscoveryDirection (L1949)
-- def ValidCaseManagementDiscoveryDirection (L1953)
-- structure CaseManagementConferenceNotice (L1958)
-- def ValidCaseManagementConferenceNotice (L1965)
-- structure CaseManagementConferenceMinute (L1973)
-- def ValidCaseManagementConferenceMinute (L1981)
-- structure CaseManagementDetailedIssuesStatement (L1990)
-- def ValidCaseManagementDetailedIssuesStatement (L1995)
-- structure CaseManagementPreTrialMeetingAgenda (L2000)
-- def ValidCaseManagementPreTrialMeetingAgenda (L2012)
-- structure CaseManagementConferenceJudgeEngagement (L2025)
-- def ValidCaseManagementConferenceJudgeEngagement (L2032)
-- structure CaseManagementConferenceDecision (L2040)
-- def ValidCaseManagementConferenceDecision (L2055)
-- structure CaseManagementRecordForTrial (L2065)
-- def ValidCaseManagementRecordForTrial (L2073)
-- structure CaseManagementFailureCosts (L2081)
-- def ValidCaseManagementFailureCosts (L2085)
-- def Rule37ARequiresDifferentCaseManagementAndTrialJudges (L2089)
+- structure JudicialCaseManagementDesignation (L1885)
+- def SubjectToJudicialCaseManagement (L1890)
+- structure TrialReadinessCertification (L1896)
+- def ValidTrialReadinessCertification (L1904)
+- structure CaseManagementConferencePreparation (L1913)
+- def ValidCaseManagementConferencePreparation (L1920)
+- structure CaseManagementJudicialSeparation (L1928)
+- def ValidCaseManagementJudicialSeparation (L1932)
+- structure CaseManagementComplianceLetter (L1938)
+- def ValidCaseManagementComplianceLetter (L1945)
+- def TrialMayProceedInJudiciallyManagedCase (L1953)
+- structure CaseManagementDiscoveryDirection (L1957)
+- def ValidCaseManagementDiscoveryDirection (L1961)
+- structure CaseManagementConferenceNotice (L1966)
+- def ValidCaseManagementConferenceNotice (L1973)
+- structure CaseManagementConferenceMinute (L1981)
+- def ValidCaseManagementConferenceMinute (L1989)
+- structure CaseManagementDetailedIssuesStatement (L1998)
+- def ValidCaseManagementDetailedIssuesStatement (L2003)
+- structure CaseManagementPreTrialMeetingAgenda (L2008)
+- def ValidCaseManagementPreTrialMeetingAgenda (L2020)
+- structure CaseManagementConferenceJudgeEngagement (L2033)
+- def ValidCaseManagementConferenceJudgeEngagement (L2040)
+- structure CaseManagementConferenceDecision (L2048)
+- def ValidCaseManagementConferenceDecision (L2063)
+- structure CaseManagementRecordForTrial (L2073)
+- def ValidCaseManagementRecordForTrial (L2081)
+- structure CaseManagementFailureCosts (L2089)
+- def ValidCaseManagementFailureCosts (L2093)
+- def Rule37ARequiresDifferentCaseManagementAndTrialJudges (L2097)
 
 ### lean/TrialAndRemedialModels.lean — Rule 49 — civil appeals from the High Court
 
 **Declarations:** 6  
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 
-- structure HighCourtAppealLeave (L2095)
-- def ValidHighCourtAppealLeave (L2101)
-- structure HighCourtAppealNotice (L2106)
-- def ValidHighCourtAppealNotice (L2113)
-- structure HighCourtAppealSetDown (L2119)
-- def ValidHighCourtAppealSetDown (L2128)
+- structure HighCourtAppealLeave (L2103)
+- def ValidHighCourtAppealLeave (L2109)
+- structure HighCourtAppealNotice (L2114)
+- def ValidHighCourtAppealNotice (L2121)
+- structure HighCourtAppealSetDown (L2127)
+- def ValidHighCourtAppealSetDown (L2136)
 
 ### lean/TrialAndRemedialModels.lean — Rule 49(13) — appeal security, GN R.7532/2026
 
 **Declarations:** 9  
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 
-- inductive Rule49SecurityForum (L2146)
-- structure Rule49AppealSecurity (L2151)
-- def ValidRule49AppealSecurity (L2159)
-- theorem rule49_security_is_not_automatic (L2165)
-- theorem rule49_security_requires_good_cause (L2172)
-- theorem rule49_registrar_fixes_ordered_security_amount (L2179)
-- structure Rule49RecordSecurityInteraction (L2189)
-- def ValidRule49RecordSecurityInteraction (L2195)
-- theorem rule49_record_lodging_does_not_trigger_automatic_security (L2202)
+- inductive Rule49SecurityForum (L2154)
+- structure Rule49AppealSecurity (L2159)
+- def ValidRule49AppealSecurity (L2167)
+- theorem rule49_security_is_not_automatic (L2173)
+- theorem rule49_security_requires_good_cause (L2180)
+- theorem rule49_registrar_fixes_ordered_security_amount (L2187)
+- structure Rule49RecordSecurityInteraction (L2197)
+- def ValidRule49RecordSecurityInteraction (L2203)
+- theorem rule49_record_lodging_does_not_trigger_automatic_security (L2210)
 
 ### lean/TrialAndRemedialModels.lean — Rule 51 — criminal appeals from magistrates' courts
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 51, source line 5166](../Uniform-Rules-of-Court.md#L5166)
 
-- structure MagistratesCriminalAppealNotice (L2221)
-- def ValidMagistratesCriminalAppealNotice (L2226)
+- structure MagistratesCriminalAppealNotice (L2229)
+- def ValidMagistratesCriminalAppealNotice (L2234)
 
 ### lean/TrialAndRemedialModels.lean — Rule 52 — criminal appeals to the Supreme Court of Appeal
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 52, source line 5215](../Uniform-Rules-of-Court.md#L5215)
 
-- structure SupremeCourtCriminalAppealRecord (L2233)
-- def ValidSupremeCourtCriminalAppealRecord (L2240)
+- structure SupremeCourtCriminalAppealRecord (L2241)
+- def ValidSupremeCourtCriminalAppealRecord (L2248)
 
 ### lean/TrialAndRemedialModels.lean — Rule 58 — interpleader
 
 **Declarations:** 13  
 **Rule/source references:** [Rule 58, source line 5648](../Uniform-Rules-of-Court.md#L5648)
 
-- structure InterpleaderNotice (L2250)
-- def ValidInterpleaderNotice (L2260)
-- inductive Rule58SubjectMatter (L1305)
-- structure Rule58StakeSecurity (L1311)
-- def Rule58StakeSecurityCompliant (L1323)
-- structure Rule58ClaimantResponse (L1337)
-- def Rule58ClaimantResponseCompliant (L1347)
-- structure Rule58CourtDirections (L1356)
-- def Rule58CourtDirectionsCompliant (L1365)
-- structure Rule58ActionStay (L1371)
-- def Rule58ActionStayCompliant (L1376)
-- theorem rule58_money_stake_must_be_paid_to_registrar (L1381)
-- theorem rule58_interpleader_stays_existing_action_unless_court_orders_otherwise (L1388)
+- structure InterpleaderNotice (L2258)
+- def ValidInterpleaderNotice (L2268)
+- inductive Rule58SubjectMatter (L1313)
+- structure Rule58StakeSecurity (L1319)
+- def Rule58StakeSecurityCompliant (L1331)
+- structure Rule58ClaimantResponse (L1345)
+- def Rule58ClaimantResponseCompliant (L1355)
+- structure Rule58CourtDirections (L1364)
+- def Rule58CourtDirectionsCompliant (L1373)
+- structure Rule58ActionStay (L1379)
+- def Rule58ActionStayCompliant (L1384)
+- theorem rule58_money_stake_must_be_paid_to_registrar (L1389)
+- theorem rule58_interpleader_stays_existing_action_unless_court_orders_otherwise (L1396)
 
 ### lean/TrialAndRemedialModels.lean — Rule 10A — constitutional and other validity challenges
 
 **Declarations:** 4  
 **Rule/source references:** [Rule 10A, source line 1192](../Uniform-Rules-of-Court.md#L1192); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
-- structure LawValidityChallenge (L2272)
-- def ValidLawChallengeJoinder (L2276)
-- structure RulesBoardChallenge (L2280)
-- def ValidRulesBoardChallenge (L2285)
+- structure LawValidityChallenge (L2280)
+- def ValidLawChallengeJoinder (L2284)
+- structure RulesBoardChallenge (L2288)
+- def ValidRulesBoardChallenge (L2293)
 
 ### lean/TrialAndRemedialModels.lean — Rule 45 — execution and attachment of movables
 
 **Declarations:** 7  
 **Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928)
 
-- structure ExecutionWritIssue (L2292)
-- def ValidExecutionWritIssue (L2297)
-- def CostsMayBeIncludedInExecutionProcess (L2300)
-- structure MovableAttachment (L2304)
-- def ValidMovableAttachment (L2314)
-- structure MovableExecutionSale (L2321)
-- def ValidMovableExecutionSale (L2330)
+- structure ExecutionWritIssue (L2300)
+- def ValidExecutionWritIssue (L2305)
+- def CostsMayBeIncludedInExecutionProcess (L2308)
+- structure MovableAttachment (L2312)
+- def ValidMovableAttachment (L2322)
+- structure MovableExecutionSale (L2329)
+- def ValidMovableExecutionSale (L2338)
 
 ### lean/TrialAndRemedialModels.lean — Rule 49A — criminal appeals to the full court
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
 
-- structure CriminalFullCourtAppeal (L2341)
-- def ValidCriminalFullCourtAppeal (L2352)
+- structure CriminalFullCourtAppeal (L2349)
+- def ValidCriminalFullCourtAppeal (L2360)
 
 ### lean/TrialAndRemedialModels.lean — Rule 67 — court fees
 
 **Declarations:** 4  
 **Rule/source references:** [Rule 67, source line 5953](../Uniform-Rules-of-Court.md#L5953)
 
-- inductive Rule67FeeItem (L2366)
-- def rule67FeeCents (L2373)
-- theorem rule67_certificate_fee_is_two_rand (L2377)
-- theorem rule67_A4_order_copy_fee_is_two_rand_twenty (L2380)
+- inductive Rule67FeeItem (L2374)
+- def rule67FeeCents (L2381)
+- theorem rule67_certificate_fee_is_two_rand (L2385)
+- theorem rule67_A4_order_copy_fee_is_two_rand_twenty (L2388)
 
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
 
