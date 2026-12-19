@@ -10501,4 +10501,77 @@ theorem rule69_reservation_fee_is_not_allowed_more_than_seven_days_before
   (h hcharged).2.2 hmore
 
 
+
+/-! ## Rule 16 — representation, termination and withdrawal of attorneys -/
+
+structure Rule16RepresentationStatus where
+  attorneyActsForParty : Prop
+  attorneyNotifiesAllOtherParties : Prop
+  attorneySuppliesServiceAddress : Prop
+  partyTerminatesAttorneyAuthority : Prop
+  terminationNoticeGivenToRegistrar : Prop
+  terminationNoticeGivenToAllOtherParties : Prop
+  newAttorneyAppointed : Prop
+  newAttorneyNameAndAddressProvided : Prop
+  partyActsInPerson : Prop
+  selfRepresentedServiceAddressWithinTwentyFiveKm : Prop
+  selfRepresentedEmailProvidedIfAvailable : Prop
+  selfRepresentedPostalOrFaxProvidedIfAvailable : Prop
+  newServiceAddressNoticeReceived : Prop
+  priorServiceDulyEffectedElsewhere : Prop
+  attorneyCeasesToAct : Prop
+  attorneyNotifiesFormerClientRegistrarAndOtherParties : Prop
+  formerClientNewAddressWithinTenDays : Prop
+  subsequentServiceCostsIncurred : Prop
+  courtOrdersOtherwiseOnServiceCosts : Prop
+  registrarNoticeStatesRecipientsAndServiceDetails : Prop
+  formerClientNoticeExplainsTenDayDuty : Prop
+
+def Rule16InitialRepresentationNoticeCompliant (r : Rule16RepresentationStatus) : Prop :=
+  r.attorneyActsForParty →
+    (r.attorneyNotifiesAllOtherParties ∧ r.attorneySuppliesServiceAddress)
+
+def Rule16TerminationNoticeCompliant (r : Rule16RepresentationStatus) : Prop :=
+  r.partyTerminatesAttorneyAuthority →
+    (r.terminationNoticeGivenToRegistrar ∧ r.terminationNoticeGivenToAllOtherParties ∧
+      (r.newAttorneyAppointed → r.newAttorneyNameAndAddressProvided) ∧
+      (r.partyActsInPerson →
+        (r.selfRepresentedServiceAddressWithinTwentyFiveKm ∧
+          r.selfRepresentedEmailProvidedIfAvailable ∧
+          r.selfRepresentedPostalOrFaxProvidedIfAvailable)))
+
+def Rule16ServiceAddressEffect (r : Rule16RepresentationStatus) : Prop :=
+  r.newServiceAddressNoticeReceived →
+    (r.priorServiceDulyEffectedElsewhere ∨
+      r.attorneySuppliesServiceAddress ∨ r.selfRepresentedServiceAddressWithinTwentyFiveKm)
+
+def Rule16AttorneyWithdrawalNoticeCompliant (r : Rule16RepresentationStatus) : Prop :=
+  r.attorneyCeasesToAct →
+    (r.attorneyNotifiesFormerClientRegistrarAndOtherParties ∧
+      r.registrarNoticeStatesRecipientsAndServiceDetails ∧
+      r.formerClientNoticeExplainsTenDayDuty)
+
+def Rule16FormerClientAddressAndCosts (r : Rule16RepresentationStatus) : Prop :=
+  (r.attorneyCeasesToAct →
+    (r.formerClientNewAddressWithinTenDays ∨
+      (r.subsequentServiceCostsIncurred ∧ ¬ r.courtOrdersOtherwiseOnServiceCosts)))
+
+theorem rule16_withdrawing_attorney_must_notify_client_registrar_and_parties
+    (r : Rule16RepresentationStatus)
+    (h : Rule16AttorneyWithdrawalNoticeCompliant r)
+    (hceases : r.attorneyCeasesToAct) :
+    r.attorneyNotifiesFormerClientRegistrarAndOtherParties :=
+  (h hceases).1
+
+theorem rule16_former_client_has_ten_days_to_provide_new_address
+    (r : Rule16RepresentationStatus)
+    (h : Rule16FormerClientAddressAndCosts r)
+    (hceases : r.attorneyCeasesToAct)
+    (hnoextra : ¬ r.subsequentServiceCostsIncurred) :
+    r.formerClientNewAddressWithinTenDays := by
+  rcases h hceases with hwithin | hcosts
+  · exact hwithin
+  · exact False.elim (hnoextra hcosts.1)
+
+
 end SouthAfricanUniformRules
