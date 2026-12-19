@@ -6143,22 +6143,27 @@ theorem rule17_other_claim_uses_form10_with_particulars
 
 structure Rule17SummonsAddressFacts where
   signedByAttorneyOrSelfRepresentedPlaintiff : Prop
+  attorneyActsForPlaintiff : Prop
   actingAttorneyPhysicalAddressWithin25Km : Prop
   plaintiffPhysicalAddressWithin25Km : Prop
-  postalAddressWhereAvailable : Prop
-  facsimileAddressWhereAvailable : Prop
-  emailAddressWhereAvailable : Prop
+  postalAddressAvailable : Prop
+  postalAddressProvided : Prop
+  facsimileAddressAvailable : Prop
+  facsimileAddressProvided : Prop
+  emailAddressAvailable : Prop
+  emailAddressProvided : Prop
   registrarSignsAndIssuesAfterPlaintiffSignature : Prop
   returnableToCourtThroughRegistrar : Prop
   sheriffReturnRequired : Prop
 
 def Rule17SummonsAddressCompliant (s : Rule17SummonsAddressFacts) : Prop :=
   s.signedByAttorneyOrSelfRepresentedPlaintiff ∧
-    (s.actingAttorneyPhysicalAddressWithin25Km ∨
-      s.plaintiffPhysicalAddressWithin25Km) ∧
-    s.postalAddressWhereAvailable ∧
-    s.facsimileAddressWhereAvailable ∧
-    s.emailAddressWhereAvailable ∧
+    (if s.attorneyActsForPlaintiff then
+        s.actingAttorneyPhysicalAddressWithin25Km
+      else s.plaintiffPhysicalAddressWithin25Km) ∧
+    (s.postalAddressAvailable → s.postalAddressProvided) ∧
+    (s.facsimileAddressAvailable → s.facsimileAddressProvided) ∧
+    (s.emailAddressAvailable → s.emailAddressProvided) ∧
     s.registrarSignsAndIssuesAfterPlaintiffSignature ∧
     s.returnableToCourtThroughRegistrar ∧ s.sheriffReturnRequired
 
@@ -6198,6 +6203,7 @@ structure Rule18PleadingFacts where
   eachParagraphDistinctAvermentAsNearlyAsPossible : Prop
   materialFactsClearAndConcise : Prop
   particularityEnablesOpposingPartyToReply : Prop
+  denialOfFactInPreviousPleading : Prop
   denialAnswersSubstance : Prop
   contractReliedUpon : Prop
   contractWritten : Prop
@@ -6215,10 +6221,15 @@ structure Rule18PleadingFacts where
   plaintiffDateOfBirthStated : Prop
   injuryNatureAndExtentStated : Prop
   disabilityNatureEffectsAndDurationStated : Prop
+  medicalExpensesParticularsPracticable : Prop
   medicalExpensesParticularised : Prop
+  painAndSufferingParticularsPracticable : Prop
   painAndSufferingParticularised : Prop
+  earningDisabilityParticularsPracticable : Prop
   earningDisabilityParticularised : Prop
+  amenitiesDisabilityParticularsPracticable : Prop
   amenitiesDisabilityParticularised : Prop
+  disfigurementParticularsPracticable : Prop
   disfigurementParticularised : Prop
   deathOfAnotherDamagesClaim : Prop
   deceasedDateOfBirthStated : Prop
@@ -6239,7 +6250,7 @@ def Rule18GeneralPleadingCompliant (p : Rule18PleadingFacts) : Prop :=
     p.eachParagraphDistinctAvermentAsNearlyAsPossible ∧
     p.materialFactsClearAndConcise ∧
     p.particularityEnablesOpposingPartyToReply ∧
-    p.denialAnswersSubstance
+    (p.denialOfFactInPreviousPleading → p.denialAnswersSubstance)
 
 def Rule18ContractParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
   p.contractReliedUpon →
@@ -6257,11 +6268,19 @@ def Rule18DamagesParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
     (p.personalInjuryDamages →
       (p.plaintiffDateOfBirthStated ∧ p.injuryNatureAndExtentStated ∧
         p.disabilityNatureEffectsAndDurationStated ∧
-        p.medicalExpensesParticularised ∧ p.painAndSufferingParticularised ∧
-        p.earningDisabilityParticularised ∧ p.amenitiesDisabilityParticularised ∧
-        p.disfigurementParticularised)) ∧
+        (p.medicalExpensesParticularsPracticable → p.medicalExpensesParticularised) ∧
+        (p.painAndSufferingParticularsPracticable → p.painAndSufferingParticularised) ∧
+        (p.earningDisabilityParticularsPracticable → p.earningDisabilityParticularised) ∧
+        (p.amenitiesDisabilityParticularsPracticable → p.amenitiesDisabilityParticularised) ∧
+        (p.disfigurementParticularsPracticable → p.disfigurementParticularised))) ∧
     (p.deathOfAnotherDamagesClaim →
       (p.deceasedDateOfBirthStated ∧ p.claimantDateOfBirthStated))
+
+def Rule18ImpliedTermCircumstancesRequired : Prop := False
+
+theorem rule18_implied_term_inference_circumstances_need_not_be_pleaded :
+    ¬ Rule18ImpliedTermCircumstancesRequired := by
+  simp [Rule18ImpliedTermCircumstancesRequired]
 
 def Rule18NonComplianceIsIrregularStep (p : Rule18PleadingFacts) : Prop :=
   ¬ Rule18GeneralPleadingCompliant p ∨
@@ -6288,9 +6307,11 @@ theorem rule18_injury_claim_requires_injury_and_disability_particulars
     (hi : p.personalInjuryDamages) :
     p.plaintiffDateOfBirthStated ∧ p.injuryNatureAndExtentStated ∧
       p.disabilityNatureEffectsAndDurationStated ∧
-      p.medicalExpensesParticularised ∧ p.painAndSufferingParticularised ∧
-      p.earningDisabilityParticularised ∧ p.amenitiesDisabilityParticularised ∧
-      p.disfigurementParticularised := (h.2.1) hi
+      (p.medicalExpensesParticularsPracticable → p.medicalExpensesParticularised) ∧
+      (p.painAndSufferingParticularsPracticable → p.painAndSufferingParticularised) ∧
+      (p.earningDisabilityParticularsPracticable → p.earningDisabilityParticularised) ∧
+      (p.amenitiesDisabilityParticularsPracticable → p.amenitiesDisabilityParticularised) ∧
+      (p.disfigurementParticularsPracticable → p.disfigurementParticularised) := (h.2.1) hi
 
 theorem rule18_death_claim_requires_birth_dates
     (p : Rule18PleadingFacts)
