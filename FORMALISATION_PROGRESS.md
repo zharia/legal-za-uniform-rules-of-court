@@ -354,7 +354,7 @@ Form 16B has a 39-field Lean schema and Markdown working transcription. Working 
   pleading variant, further-particulars pathway, exception/strike-out outcome,
   bar/condonation route, amendment objection/leave, close-of-pleadings trigger
   and trial set-down condition.
-- [ ] Rules 30–47A: remaining gaps are subrule-specific: Rule 30/30A sanctions and exceptions; Rules 31–34A full judgment/settlement alternatives; Rules 35–36 third-party discovery and expert/cost variants; Rules 37/37A complete conference and judicial directions; Rule 38 commissions and evidence admissibility; Rule 39 evidentiary order and judicial discretion; Rule 41 residual costs/postponement consequences; Rules 45–46 residual incorporeal attachment and sale/distribution exceptions; Rule 46A discretionary court powers; Rule 47 security form and default consequences; and the remaining execution-sale and taxation exceptions.
+- [ ] Rules 30–48: remaining gaps are subrule-specific: Rule 30/30A sanctions and exceptions; Rules 31–34A full judgment/settlement alternatives; Rules 35–36 third-party discovery and expert/cost variants; Rules 37/37A complete conference and judicial directions; Rule 38 commissions and evidence admissibility; Rule 39 evidentiary order and judicial discretion; Rule 41 residual costs/postponement consequences; Rules 45–46 residual incorporeal attachment and sale/distribution exceptions; Rule 46A discretionary court powers; Rule 47 security form and default consequences; and the remaining execution-sale and taxation-review exceptions.
 - [ ] Rules 48–53: complete taxation review, civil appeal and criminal appeal/
   review procedures, including all record, prosecution, set-down and
   reinstatement alternatives.
@@ -1748,3 +1748,14 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Full seven-module Lean build and unfinished-proof/axiom guard passed in [#50528151712](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50528151712) (19 Lake jobs). The only warning remains the unrelated unused hrefused binder in RuleSpecificModels.
 - [x] Pages legal-consistency, exact 3,011-declaration provenance and Chromium desktop/mobile browser acceptance passed in [#50528588044](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50528588044).
 - [ ] Review reasonable-time and entitlement case law, costs, historical amendment chain, exceptions and independent practitioner review. Rule 47 remains Partial.
+
+
+### Rule 48 — review of taxation — 19 December 2026
+
+- [x] Refined the review notice: each item/part must be identified; the notice alleges prior objection or mero motu disallowance; taxation grounds are stated without argument; any challenged factual finding and its challenge ground are separately stated without argument.
+- [x] Corrected the stated-case requirements: taxing master supplies it within 20 days and records any finding of fact; the R100 bar is measured by the aggregate amount sought to be reversed, subject to taxing-master consent for a smaller amount.
+- [x] Corrected Rule 48(5) optionality: parties may, but need not, submit written submissions within 15 days; the 20-day taxing-master report duty follows receipt of submissions; further submissions within 10 days are optional, with forthwith referral when elected.
+- [x] Added the four distinct judicial powers under (6)(a), and the further-information route under (6)(b), including circulation to parties, optional 10-day submissions and forthwith return to the judge.
+- [x] Separated the judge/court's discretionary costs order from its power to fix review costs as a sum.
+- [x] Added `docs/RULE48_TAXATION_REVIEW_RECONCILIATION.md`; refreshed Rule48 provenance and exact declaration inventory to 3,016 across seven modules.
+- [ ] Remaining: primary Gazette page-image audit of the 1966/1967/1987 amendments and 2000 substitution; Rule 70 interaction; reviewable-error and costs case law; deadline exceptions; adversarial negative/boundary tests and independent practitioner review. Rule 48 remains Partial.
