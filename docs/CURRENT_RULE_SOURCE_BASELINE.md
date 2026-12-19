@@ -71,6 +71,8 @@ The Rule 49 appeal-record model was corrected against the substituted Gazette te
 
 Rule 49(9) is separately modelled: omission of exhibits/annexures is limited to material having no bearing on the appeal point; immaterial portions of lengthy documents may also be omitted; any omission requires an agreement signed by the parties, specifying the omitted material and included in the appeal record; and the court retains power to require the whole record. This is distinct from Rule 49(7)(a)(ii)'s exclusion of formal and immaterial documents from the initial index/copy set and from Rule 49(10)'s special-case procedure.
 
+Rule 49(7)(b) is now separately modelled: after delivery of the appeal record, the registrar must assign the hearing date, set down the appeal or any condonation application as applicable, and give the parties at least 20 days' written notice. This is not conflated with the appellant's 60-day application deadline or the respondent's 10-day fallback window under Rule 49(6)(a).
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
