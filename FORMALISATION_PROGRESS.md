@@ -845,3 +845,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Verified Pages run [#50465316130](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465316130): provenance/legal-source consistency checks and the full local Chromium browser acceptance smoke suite passed.
 - [x] Corrected the Western Cape directive digest: the official Judiciary High Court directives index lists the 21 August 2026 replacement/addition Practice Directions. The Western Cape High Court recorded their 5 October 2026 commencement in *Purple Rain Properties 403 (Pty) Ltd v Whale Rock Coastal Reserve Homeowners Association and Another* [2026] ZAWCHC 798 (1 December 2026). The PDF is still not archived or page-proofed; no operative requirements have been inferred from a secondary reproduction.
 - [x] Follow-up Pages run [#50465398028](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465398028) completed successfully: all source/provenance consistency checks and the complete local Chromium browser acceptance smoke suite passed. The preceding run [#50465394737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465394737) also passed.
+
+## High Court Gazette source identity regression closed — 19 December 2026
+
+- [x] Corrected GN R.7531/2026 (Rule 54/Form 16B) and GN R.7532/2026 (Rule 49(13)) references to their distinct official High Court Gazette PDFs, removing the cross-link to Magistrates' Courts GN R.7530.
+- [x] Added a regression assertion in `scripts/check-legal-coverage.py` for the four source-bearing records.
+- [x] Verified passing Pages run [#50465622167](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465622167): source/coverage consistency and all Chromium browser smoke steps passed.
+- [ ] No broader criterion is implied: the remaining 91-Rule semantics, 38-form visual proofing, 123-instrument subrule/form mapping, complete Division directive ingestion, independent practitioner review, and human visual/accessibility acceptance remain open as set out in `docs/OUTSTANDING_COMPLETION_BOUNDARY.md`.
