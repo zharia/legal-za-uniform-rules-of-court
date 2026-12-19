@@ -10531,6 +10531,170 @@ example (a : Rule12InterventionApplication)
     Rule12CourtMayGrantIntervention a ∧ ¬ a.courtGrantsLeave :=
   ⟨heligible, hnoLeave⟩
 
+
+/-! ## Rule 13(2), (6)–(9) — pleading rights, role allocation and separation
+
+These models complete the currently unrepresented Rule 13 interfaces: the
+incorporated pleading/summons standards, third-party pleading and reconvention
+limits, the role reversal for further pleadings, notices between existing
+parties, and the joined party's separation application.
+-/
+
+structure Rule13StatementRequirements where
+  natureAndGroundsOfThirdPartyClaimStated : Prop
+  questionOrIssueToBeDeterminedStated : Prop
+  reliefOrRemedyClaimedStated : Prop
+  Rule17AndRule18RequirementsAppliedMutatisMutandis : Prop
+
+def Rule13StatementRequirementsCompliant
+    (s : Rule13StatementRequirements) : Prop :=
+  s.natureAndGroundsOfThirdPartyClaimStated ∧
+    s.questionOrIssueToBeDeterminedStated ∧
+    s.reliefOrRemedyClaimedStated ∧
+    s.Rule17AndRule18RequirementsAppliedMutatisMutandis
+
+theorem rule13_notice_statement_requires_claim_issue_relief_and_pleading_standards
+    (s : Rule13StatementRequirements)
+    (h : Rule13StatementRequirementsCompliant s) :
+    s.natureAndGroundsOfThirdPartyClaimStated ∧
+      s.questionOrIssueToBeDeterminedStated ∧
+      s.reliefOrRemedyClaimedStated ∧
+      s.Rule17AndRule18RequirementsAppliedMutatisMutandis := h
+
+structure Rule13ThirdPartyPleadingRights where
+  thirdPartyHasBeenServed : Prop
+  thirdPartyMayPleadOrExcept : Prop
+  thirdPartyMayContestIssuerLiabilityOnAnyGround : Prop
+  reconventionClaimedAgainstPersonOtherThanIssuer : Prop
+  otherPersonReconventionPermittedByRule24 : Prop
+
+def Rule13ThirdPartyPleadingRightsValid
+    (r : Rule13ThirdPartyPleadingRights) : Prop :=
+  (r.thirdPartyMayPleadOrExcept → r.thirdPartyHasBeenServed) ∧
+  (r.thirdPartyMayContestIssuerLiabilityOnAnyGround →
+    (r.thirdPartyHasBeenServed ∧ r.thirdPartyMayPleadOrExcept)) ∧
+  (r.reconventionClaimedAgainstPersonOtherThanIssuer →
+    r.otherPersonReconventionPermittedByRule24)
+
+theorem rule13_third_party_may_contest_issuer_liability_on_any_ground
+    (r : Rule13ThirdPartyPleadingRights)
+    (h : Rule13ThirdPartyPleadingRightsValid r)
+    (hcontest : r.thirdPartyMayContestIssuerLiabilityOnAnyGround) :
+    r.thirdPartyHasBeenServed ∧ r.thirdPartyMayPleadOrExcept := h.2.1 hcontest
+
+theorem rule13_reconvention_against_other_person_requires_rule24
+    (r : Rule13ThirdPartyPleadingRights)
+    (h : Rule13ThirdPartyPleadingRightsValid r)
+    (hreconvention : r.reconventionClaimedAgainstPersonOtherThanIssuer) :
+    r.otherPersonReconventionPermittedByRule24 := h.2.2 hreconvention
+
+structure Rule13FurtherPleadingRoleAllocation where
+  thirdPartyPleaRelatesToIssuerClaim : Prop
+  issuerTreatedAsPlaintiffForThatClaim : Prop
+  thirdPartyTreatedAsDefendantForThatClaim : Prop
+  thirdPartyPleaRelatesToOriginalPlaintiffClaim : Prop
+  thirdPartyTreatedAsDefendantOnOriginalClaim : Prop
+  originalPlaintiffFilesFurtherPleadings : Prop
+
+def Rule13FurtherPleadingRolesValid
+    (r : Rule13FurtherPleadingRoleAllocation) : Prop :=
+  (r.thirdPartyPleaRelatesToIssuerClaim →
+    (r.issuerTreatedAsPlaintiffForThatClaim ∧
+      r.thirdPartyTreatedAsDefendantForThatClaim)) ∧
+  (r.thirdPartyPleaRelatesToOriginalPlaintiffClaim →
+    (r.thirdPartyTreatedAsDefendantOnOriginalClaim ∧
+      r.originalPlaintiffFilesFurtherPleadings))
+
+theorem rule13_issuer_is_plaintiff_on_third_party_claim
+    (r : Rule13FurtherPleadingRoleAllocation)
+    (h : Rule13FurtherPleadingRolesValid r)
+    (hclaim : r.thirdPartyPleaRelatesToIssuerClaim) :
+    r.issuerTreatedAsPlaintiffForThatClaim ∧
+      r.thirdPartyTreatedAsDefendantForThatClaim := h.1 hclaim
+
+theorem rule13_original_plaintiff_pleads_when_third_party_plea_relates_to_original_claim
+    (r : Rule13FurtherPleadingRoleAllocation)
+    (h : Rule13FurtherPleadingRolesValid r)
+    (hclaim : r.thirdPartyPleaRelatesToOriginalPlaintiffClaim) :
+    r.thirdPartyTreatedAsDefendantOnOriginalClaim ∧
+      r.originalPlaintiffFilesFurtherPleadings := h.2 hclaim
+
+structure Rule13ExistingPartyThirdPartyNotice where
+  issuerIsPartyToAction : Prop
+  recipientIsAlreadyParty : Prop
+  issuerHasSubruleOneClaimAgainstRecipient : Prop
+  thirdPartyNoticeServed : Prop
+  noFurtherNoticeToDefendRequired : Prop
+  sameThirdPartyNoticeRightsAndDutiesApply : Prop
+
+def Rule13ExistingPartyNoticeValid
+    (n : Rule13ExistingPartyThirdPartyNotice) : Prop :=
+  (n.issuerIsPartyToAction ∧ n.recipientIsAlreadyParty ∧
+    n.issuerHasSubruleOneClaimAgainstRecipient) →
+    (n.thirdPartyNoticeServed ∧ n.noFurtherNoticeToDefendRequired ∧
+      n.sameThirdPartyNoticeRightsAndDutiesApply)
+
+theorem rule13_existing_party_route_waives_second_notice_to_defend
+    (n : Rule13ExistingPartyThirdPartyNotice)
+    (h : Rule13ExistingPartyNoticeValid n)
+    (hroute : n.issuerIsPartyToAction ∧ n.recipientIsAlreadyParty ∧
+      n.issuerHasSubruleOneClaimAgainstRecipient) :
+    n.thirdPartyNoticeServed ∧ n.noFurtherNoticeToDefendRequired ∧
+      n.sameThirdPartyNoticeRightsAndDutiesApply := h hroute
+
+structure Rule13SeparationApplication where
+  applicantJoinedByThirdPartyNotice : Prop
+  applicationByJoinedParty : Prop
+  applicationMayBeMadeAtAnyTime : Prop
+  issuesAriseByVirtueOfThirdPartyNotice : Prop
+  courtOrdersSeparation : Prop
+  courtOrdersSeparateHearingOfIssue : Prop
+  decisionOnOtherActionIssuesBindsApplicant : Prop
+
+def Rule13SeparationApplicationValid
+    (s : Rule13SeparationApplication) : Prop :=
+  (s.courtOrdersSeparation →
+    (s.applicantJoinedByThirdPartyNotice ∧
+      s.applicationByJoinedParty ∧ s.applicationMayBeMadeAtAnyTime ∧
+      s.issuesAriseByVirtueOfThirdPartyNotice)) ∧
+  (s.courtOrdersSeparateHearingOfIssue →
+    (s.courtOrdersSeparation ∧
+      s.decisionOnOtherActionIssuesBindsApplicant))
+
+def Rule13SeparationNormativeForce : NormativeForce := .discretionary
+
+theorem rule13_separation_power_is_discretionary :
+    Rule13SeparationNormativeForce = .discretionary := rfl
+
+theorem rule13_separation_order_requires_application_by_joined_party
+    (s : Rule13SeparationApplication)
+    (h : Rule13SeparationApplicationValid s)
+    (horder : s.courtOrdersSeparation) :
+    s.applicantJoinedByThirdPartyNotice ∧
+      s.applicationByJoinedParty ∧ s.applicationMayBeMadeAtAnyTime ∧
+      s.issuesAriseByVirtueOfThirdPartyNotice := h.1 horder
+
+theorem rule13_separate_hearing_order_requires_binding_condition
+    (s : Rule13SeparationApplication)
+    (h : Rule13SeparationApplicationValid s)
+    (hhearing : s.courtOrdersSeparateHearingOfIssue) :
+    s.courtOrdersSeparation ∧
+      s.decisionOnOtherActionIssuesBindsApplicant := h.2 hhearing
+
+example (r : Rule13ThirdPartyPleadingRights)
+    (h : Rule13ThirdPartyPleadingRightsValid r)
+    (hreconvention : r.reconventionClaimedAgainstPersonOtherThanIssuer)
+    (hnotRule24 : ¬ r.otherPersonReconventionPermittedByRule24) :
+    False :=
+  hnotRule24 (rule13_reconvention_against_other_person_requires_rule24 r h hreconvention)
+
+example (s : Rule13SeparationApplication)
+    (h : Rule13SeparationApplicationValid s)
+    (hhearing : s.courtOrdersSeparateHearingOfIssue)
+    (hnotBinding : ¬ s.decisionOnOtherActionIssuesBindsApplicant) :
+    False :=
+  hnotBinding (rule13_separate_hearing_order_requires_binding_condition s h hhearing)
+
 end SouthAfricanUniformRules
 
 
