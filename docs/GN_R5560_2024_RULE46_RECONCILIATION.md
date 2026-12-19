@@ -52,7 +52,13 @@ The Department of Justice Rules Board notice index was checked through 19 Decemb
 - Added the Rule 46(8) Form 21, court-ordered conditions, three-copy, inspection, sheriff-circulation, debtor-service, modification and CPA/auction-law requirements.
 - Added purchaser-loss sheriff written report and the Rule 46(13)(b) transfer/performance powers.
 
-## 4. Remaining work
+## 4. Validation evidence
+
+- Full seven-module Lean build and unfinished-proof/axiom guard passed: [workflow #50527002802](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527002802).
+- Pages legal-consistency checks, exact 3,008-declaration provenance validation and Chromium desktop/mobile browser acceptance passed: [workflow #50527307022](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50527307022).
+- Rule 46 remains Partial; CI proves the encoded model compiles and provenance is internally consistent, not that all execution-law exceptions or remedies are complete.
+
+## 5. Remaining work
 
 - Verify GN R.3397/2023 Rule 46(1)(b) primary Gazette page images and reconcile the full 2023 amendment chain affecting Rules 46 and 46A.
 - Complete Rule 46(4) inspection powers, good-cause venue/sheriff edge cases, and the detailed purchaser-default resale/eviction remedies.
@@ -61,7 +67,7 @@ The Department of Justice Rules Board notice index was checked through 19 Decemb
 - Verify the substituted Form 21 field-by-field against the Gazette pages 24–25 and the current First Schedule transcription.
 - Add broader negative/boundary witnesses and independent practitioner review. Rule 46 remains Partial.
 
-## 5. Source references
+## 6. Source references
 
 - [GN R.5560/2024, GG 51627, official Department of Justice PDF (English Gazette pp.22–25)](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf).
 - [GN R.3397/2023, GG 48571, official Department of Justice PDF](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf).
