@@ -131,7 +131,7 @@ The directive reverses the prior Limpopo position under which NCA-related Rule 3
 | Division | Latest source found | Status |
 |---|---|---|
 | Gauteng | Consolidated Practice Directive 1/2024, amended 12 June 2024, plus numerous 2025–2026 subsidiary directions and roll notices. | Consolidated instrument identified; subsidiary directions, including mediation, commercial court, seat and term-specific directions, need full impact mapping. |
-| Western Cape | The official Judiciary High Court directives index lists the Judge President's replacement/addition Practice Directions dated 21 August 2026. A reported Western Cape High Court judgment, *Purple Rain Properties 403 (Pty) Ltd v Whale Rock Coastal Reserve Homeowners Association and Another* [2026] ZAWCHC 798 (1 December 2026), records that the revisions took effect on 5 October 2026. | The official index establishes the instrument's existence and date, but the linked primary PDF has not yet been retrieved, archived or page-proofed in this workstream. The judgment corroborates commencement, not the full text. A secondary reproduction is not used as the operative source; no Rule-level implementation is made from it. |
+| Western Cape | Judge President's Replacement and Additions to the Practice Directions, dated 21 August 2026, official Judiciary-hosted 16-page PDF; effective 5 October 2026 (Fourth Term 2026). | Primary PDF retrieved and text reviewed. It revises PD 24, deletes PD 40A, revises PD 41(4) and deletes PD 41(5), revises PD 42 and PD 44, and revises PD 51 by inserting criminal case-flow/pre-trial requirements. Detailed digest below. Page-image proof and full operative-instrument comparison remain to be completed; this is not a complete Western Cape manual. |
 | North West | Amendment 1 of 2026 and 1 October 2024 base directive. | See LOCAL_DIRECTIVE_NORTH_WEST_2026.md; certified archive/source discrepancy and remaining annexures still require closure. |
 | Free State | Practice Directive 1/2021. | The NCA Rule 31(5) route is now transcribed and modelled; the official index does not establish a complete current practice manual or all later seat-specific directions. |
 | Limpopo | Practice Directive 6/2022. | The NCA Rule 31(5)/Rule 46 exception is now transcribed and modelled; the official index does not establish a complete current practice manual or all later seat-specific directions. |
@@ -153,3 +153,55 @@ The directive reverses the prior Limpopo position under which NCA-related Rule 3
 - Complete Gauteng subsidiary directive impact mapping, including 2025–2026 mediation and commercial-court directions.
 - Complete all nine Division local sitting/term/recess calendars and rule-specific deadline calculations.
 - Add further source-backed models and negative tests for each instrument's scope, phase, seat, filing channel, commencement and supersession.
+
+
+## Western Cape Division — Judge President replacement/additions, 21 August 2026
+
+**Primary source:** [Official Judiciary PDF — Replacement and Additions to the Practice Directions of the Western Cape Division of the High Court](https://www.judiciary.org.za/images/Directives/Directives_2026/REPLACEMENT%20AND%20ADDITIONS%20TO%20THE%20PRACTICE%20DIRECTIONS%20OF%20THE%20WESTERN%20CAPE%20DIVISION%20OF%20THE%20HIGH%20COURT%20DATED%2021%20AUGUST%202026.pdf), 16 pages. Issued by the Judge President on 21 August 2026; expressly effective 5 October 2026, commencement of the Fourth Term 2026 (PDF pp. 1–3).
+
+### Changes expressly identified by the instrument
+
+- PD 24 is revised by inserting PD 24M (semi-urgent matters) and PD 24S (summary judgment).
+- PD 40A is deleted.
+- PD 41(4) is revised and PD 41(5) is deleted.
+- PD 42 is revised.
+- PD 43 is deleted.
+- PD 44 is revised.
+- PD 51 is revised by inserting PD 51A (criminal matters) and PD 51B (criminal pre-trial conferences). (PDF pp. 3, 5–16)
+
+### Motion court and semi-urgent matters — PD 24M/24S
+
+- PD 24M(1) defines semi-urgent matters as opposed matters too urgent to await the ordinary continuous roll but not of extreme urgency (p. 4).
+- PD 24M(2) restricts referral to specified categories: minor children; immediate accrual division under section 8 of the Matrimonial Property Act; refugee/asylum and other immigration/visa matters; contempt; interim interdicts including restraint of trade; provisional sequestration, winding-up and business rescue; curator appointments; and opposed interlocutory applications including compel/amend applications (pp. 4–5).
+- An exceptional residual category is retained where the duty Judge considers brief written submissions accompanying the practice note warrant referral; reasons must be recorded in the postponement order. Expedited dates require exceptional written motivation to the Judge President and judicial availability (p. 4).
+- The duty Judge retains discretion to determine whether a matter is semi-urgent (p. 5). Dates for exceptions, special pleas, and Rules 30/30A applications may be obtained from the Registrar in the Fourth Division (p. 5).
+- PD 24S routes all summary-judgment applications, opposed or unopposed, to the duty Judge calling the unopposed motion roll, unless volume/complexity warrants a separate hearing. Semi-urgent listing is exceptional and at the duty Judge's discretion (p. 5).
+
+### Trials, opposed matters and allocation — PD 38–44
+
+- PD 38 permits the plaintiff's attorney, or any party if the plaintiff's attorney defaults, to apply for a trial date after close of pleadings by entering the Registrar's required particulars in the trial-date register (p. 6).
+- PD 39 requires consecutive numbering and secure collation of pleadings/documents, a complete index, and a questionnaire substantially following Schedule Form E before applying for a trial date. PD 40 prohibits allocation until compliance (p. 6).
+- Revised PD 41(4) allows an application brought after referral to pre-trial case management to be dealt with by the case-management Judge, in that Judge's discretion and in consultation with the parties (p. 6).
+- PD 42(1) permits refusal of allocation and striking from the roll where Rule 62(4) is unmet or the signed Rule 37(1)(a) minute and trial-readiness certificate have not been filed (pp. 6–7).
+- PD 42(2) requires a practice note before 12h00 and at least 20 court days before trial, from plaintiff's counsel/attorney (or plaintiff if both parties are unrepresented). It must cover case/party/date identifiers, contact details, claim/issues, settlement prospects, mediation/arbitration prospects, duration/witnesses/Rule 38(2) affidavit evidence, out-of-town participants, interpreter needs, page exclusions/duplicates, trial-ready release and inspection-in-loco needs, plus other allocation-relevant information (pp. 7–8).
+- If plaintiff is unrepresented, defendant's attorney performs the PD 42(2) obligation. Late-discovered out-of-town witnesses/counsel must be reported to the relevant Judge's secretary. Settlement, withdrawal, postponement or abandoned issues must be reported without delay under Rule 41(3), with continuous-roll entry deletion where applicable; non-compliance may result in the matter not being heard (p. 8).
+- PD 44(1) separates opposed-motion and semi-urgent rolls from the continuous trial roll. Under PD 44(2), an applicant or respondent applies for an opposed-motion date under Rule 6(5)(f) only after PD 39 and Rule 62(4) compliance. The Registrar allocates the first available date, with at least 25 court days' notice (p. 9).
+- PD 44(4)–(13) imposes heads-of-argument and practice-note requirements: applicant's heads/practice note at least 30 court days before hearing; respondent's heads at least 20 court days before; a matter-specific court timetable may supersede the default; heads must be concise, numbered, supported by an authorities list and proposed draft order, with unavailable authority texts supplied separately and hard copies delivered where applicable. Heads are limited to 40 pages unless a Judge directs otherwise (pp. 9–10).
+
+### Criminal case flow — PD 51A/51B
+
+- PD 51A requires a Chief Registrar-issued pre-trial date before a regional/magistrates' court transfers and enrols a criminal matter for High Court trial under CPA sections 75(1)(c) and 144(4) (p. 11).
+- The Judge President/designate, after consultation with the DPP, determines term capacity. The DPP must send the Chief Registrar/designate a practice note at least one calendar month before transfer, including indictment, substantial-facts summary, witnesses, recommended seat/circuit, duration, investigating-officer identifiers/contact, originating court/case number, readiness/finalisation confirmation, defence/prosecutor contact details, disclosure confirmation and resource requirements (pp. 11–12).
+- Within one month of receiving the practice note, the Chief Registrar, consulting the Judge President's office, considers courtroom, interpreter, security and holding-facility resources and informs the DPP and transferring-court clerk of resource availability and proposed dates (p. 12).
+- Non-compliance with PD 51A(3) requires an enquiry; the matter may then be struck from the High Court roll or other appropriate directions made. Criminal trials proceed on a continuous roll save exceptional circumstances; designated prosecutors and defence representatives must remain available save exceptional circumstances, and inability to do so must be notified by practice note (pp. 13–14).
+- PD 51B requires a judicial pre-trial conference for every transferred criminal matter to confirm trial readiness and remand it to an allocated trial date, subject to judicial/facility availability. The first conference is at 09h00 and attended by accused, appointed legal representative(s) and designated prosecutor (pp. 14–15).
+- The conference checks transfer/readiness, custody/bail/warning status, disclosure, defence consultation/instructions, prosecution consultation, possible CPA s 105A plea agreement, s 220 admissions, trial duration, interpreter/intermediary needs and other readiness/interlocutory matters. Further conferences may be directed (pp. 15–16).
+- The designated prosecutor must file a pre-trial minute no later than three days before each conference. The Judge records decisions/orders and outstanding issues. The pre-trial Judge handles specified readiness applications (including particulars, bail, mental assessment and CPA s 342A); trial-issue applications (charges, joinder/separation, prosecution/stay, evidence/admissibility and media) are reserved to the trial Judge and are not brought by civil motion absent Judge President authorisation (pp. 16–17).
+
+### National Rule crosswalk and scope
+
+Relevant national Rules include 6(5)(f), 30, 30A, 37, 38(2), 41(3), 41A and 62(4), together with CPA ss 75(1)(c), 105A, 144(4), 153, 158, 170A, 220 and 342A. The directive creates Division-specific roll, filing and case-flow obligations; it does not amend the national Rules.
+
+### Remaining Western Cape work
+
+The official PDF is now retrieved and text-indexed, closing the prior retrieval gap. Still required: page-image comparison of the full 16-page PDF; comparison against the pre-existing consolidated Western Cape Practice Directions to establish the exact text replaced/deleted; identification of any subsequent instruments; and formal modelling/negative tests for the objectively testable deadlines, scope and routing requirements. The broader Western Cape directive set and seat-specific calendars remain outside this instrument-specific digest.
