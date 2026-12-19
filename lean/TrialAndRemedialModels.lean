@@ -2023,6 +2023,7 @@ structure DocumentProductionSubpoena where
   otherPartiesNotified : Prop
   registrarSetsProtectiveInspectionConditions : Prop
   conditionsCommunicatedToOtherParties : Prop
+  inspectionAndCopyingOccurred : Prop
   documentReturnedAfterInspectionAndCopying : Prop
 
 def ValidDocumentProduction (p : DocumentProductionSubpoena) : Prop :=
@@ -2032,15 +2033,17 @@ def ValidDocumentProduction (p : DocumentProductionSubpoena) : Prop :=
       p.registrarSetsProtectiveInspectionConditions ∧
       p.daysToNotifyOtherPartiesAfterLodgement ≤ 5 ∧
       p.otherPartiesNotified ∧ p.conditionsCommunicatedToOtherParties ∧
-      p.documentReturnedAfterInspectionAndCopying))
+      (p.inspectionAndCopyingOccurred →
+        p.documentReturnedAfterInspectionAndCopying)))
 
 structure AffidavitEvidenceException where
+  courtFindsSufficientReason : Prop
   courtOrdersEvidenceOnAffidavit : Prop
   otherPartyReasonablyRequiresCrossExamination : Prop
   witnessCanBeProduced : Prop
 
 def AffidavitEvidencePermitted (e : AffidavitEvidenceException) : Prop :=
-  e.courtOrdersEvidenceOnAffidavit ∧
+  e.courtFindsSufficientReason ∧ e.courtOrdersEvidenceOnAffidavit ∧
   ¬ (e.otherPartyReasonablyRequiresCrossExamination ∧ e.witnessCanBeProduced)
 
 structure AudiovisualEvidenceApplication where
@@ -2581,5 +2584,141 @@ def Rule37CourtMayAmendPreTrialDirection
 def ValidRule37PreTrialDirectionAmendment
     (a : Rule37PreTrialDirectionAmendment) : Prop :=
   a.directionAmended → a.directionMadeBeforeCommencementOfTrial
+
+
+/-! ## Rule 38 — supplementary production, commission and audiovisual procedures -/
+
+structure Rule38ThingProductionSubpoena where
+  thingSpecifiedInSubpoena : Prop
+  form16ASubstantiallyFollowed : Prop
+  privilegeClaimed : Prop
+  daysToNotifyRegistrarOfWhereabouts : Nat
+  whereaboutsGivenToRegistrar : Prop
+  thingMadeAvailableForInspection : Prop
+  registrarSetsProtectiveConditions : Prop
+  copyingOrPhotographingPermittedOnConditions : Prop
+  daysToNotifyPartiesAfterRegistrarNotification : Nat
+  allOtherPartiesNotifiedOfWhereAndWhen : Prop
+  thingReturnedAfterInspectionAndCopying : Prop
+
+def ValidRule38ThingProduction (t : Rule38ThingProductionSubpoena) : Prop :=
+  t.thingSpecifiedInSubpoena ∧ t.form16ASubstantiallyFollowed ∧
+  (¬ t.privilegeClaimed →
+    (t.daysToNotifyRegistrarOfWhereabouts ≤ 10 ∧
+      t.whereaboutsGivenToRegistrar ∧ t.thingMadeAvailableForInspection ∧
+      t.registrarSetsProtectiveConditions ∧
+      t.copyingOrPhotographingPermittedOnConditions ∧
+      t.daysToNotifyPartiesAfterRegistrarNotification ≤ 5 ∧
+      t.allOtherPartiesNotifiedOfWhereAndWhen ∧
+      t.thingReturnedAfterInspectionAndCopying))
+
+structure Rule38DocumentReturnEntitlement where
+  documentProducedByWitness : Prop
+  inspectionAndCopyingCompleted : Prop
+  documentReturnedToProducer : Prop
+
+def ValidRule38DocumentReturnEntitlement
+    (r : Rule38DocumentReturnEntitlement) : Prop :=
+  r.inspectionAndCopyingCompleted → r.documentReturnedToProducer
+
+structure Rule38CommissionApplication where
+  applicationOnNotice : Prop
+  evidenceTakenBeforeOrDuringTrial : Prop
+  convenientOrNecessaryForJustice : Prop
+  courtOrdersEvidenceBeforeCommissioner : Prop
+  courtSetsTermsForUseOfDeposition : Prop
+  courtMayDeferUntilPleadingsDiscoveryOrParticulars : Prop
+
+def Rule38CommissionOrderAvailable (a : Rule38CommissionApplication) : Prop :=
+  a.applicationOnNotice ∧ a.evidenceTakenBeforeOrDuringTrial ∧
+  a.convenientOrNecessaryForJustice
+
+def ValidRule38CommissionOrder (a : Rule38CommissionApplication) : Prop :=
+  a.courtOrdersEvidenceBeforeCommissioner →
+    (Rule38CommissionOrderAvailable a ∧ a.courtSetsTermsForUseOfDeposition)
+
+structure Rule38CommissionSubpoena where
+  commissionerWithinRepublic : Prop
+  witnessRequiredToAttend : Prop
+  subpoenaIssuedAsIfForTrial : Prop
+
+def ValidRule38CommissionSubpoena (s : Rule38CommissionSubpoena) : Prop :=
+  s.commissionerWithinRepublic ∧ s.witnessRequiredToAttend →
+    s.subpoenaIssuedAsIfForTrial
+
+inductive Rule38CommissionExaminationMode
+  | oralInPresenceOfParties
+  | interrogatoriesAndCrossInterrogatories
+  deriving DecidableEq, Repr
+
+structure Rule38CommissionExamination where
+  mode : Rule38CommissionExaminationMode
+  courtDirectsInterrogatories : Prop
+  partiesOrRepresentativesPresent : Prop
+  crossExaminationAndReExaminationAvailable : Prop
+
+def ValidRule38CommissionExamination
+    (e : Rule38CommissionExamination) : Prop :=
+  match e.mode with
+  | .oralInPresenceOfParties =>
+      e.partiesOrRepresentativesPresent ∧
+      e.crossExaminationAndReExaminationAvailable
+  | .interrogatoriesAndCrossInterrogatories =>
+      e.courtDirectsInterrogatories
+
+structure Rule38CommissionObjection where
+  objectionToAdmissibilityRaised : Prop
+  commissionerRecordsObjection : Prop
+  commissionerDoesNotDecideAdmissibility : Prop
+  trialCourtDeterminesObjection : Prop
+
+def ValidRule38CommissionObjection (o : Rule38CommissionObjection) : Prop :=
+  o.objectionToAdmissibilityRaised →
+    (o.commissionerRecordsObjection ∧
+      o.commissionerDoesNotDecideAdmissibility ∧
+      o.trialCourtDeterminesObjection)
+
+structure Rule38CommissionRecord where
+  evidenceRecordedAsInCourt : Prop
+  transcriptOrMechanicalRecordCertifiedByTranscriber : Prop
+  recordCertifiedByCommissioner : Prop
+  narrativeFormUsed : Prop
+  commissionerReturnsRecordToRegistrar : Prop
+  certificateAccompaniesRecord : Prop
+  recordBecomesPartOfCaseRecord : Prop
+
+def ValidRule38CommissionRecord (r : Rule38CommissionRecord) : Prop :=
+  r.evidenceRecordedAsInCourt ∧
+  (r.transcriptOrMechanicalRecordCertifiedByTranscriber →
+    r.recordCertifiedByCommissioner) ∧
+  (r.commissionerReturnsRecordToRegistrar →
+    (r.certificateAccompaniesRecord ∧ r.recordBecomesPartOfCaseRecord))
+
+structure Rule38AudiovisualOrder where
+  applicationOnNotice : Prop
+  courtFindsConvenienceOrInterestsOfJustice : Prop
+  draftOrderSupplied : Prop
+  witnessIdentified : Prop
+  premisesFromWhichEvidenceGivenSpecified : Prop
+  premisesToWhichEvidenceTransmittedSpecified : Prop
+  courtGivesTakingAndRecordingDirections : Prop
+
+def ValidRule38AudiovisualOrder (o : Rule38AudiovisualOrder) : Prop :=
+  o.applicationOnNotice ∧ o.courtFindsConvenienceOrInterestsOfJustice ∧
+  o.draftOrderSupplied ∧ o.witnessIdentified ∧
+  o.premisesFromWhichEvidenceGivenSpecified ∧
+  o.premisesToWhichEvidenceTransmittedSpecified ∧
+  o.courtGivesTakingAndRecordingDirections
+
+structure Rule38AudiovisualLinkDefinition where
+  audioCommunicationAvailable : Prop
+  visualCommunicationAvailable : Prop
+  communicationBetweenWitnessAndCourtroom : Prop
+  communicationTransmittedInRealTime : Prop
+
+def ValidRule38AudiovisualLinkDefinition
+    (v : Rule38AudiovisualLinkDefinition) : Prop :=
+  v.audioCommunicationAvailable ∧ v.visualCommunicationAvailable ∧
+  v.communicationBetweenWitnessAndCourtroom ∧ v.communicationTransmittedInRealTime
 
 end SouthAfricanUniformRules
