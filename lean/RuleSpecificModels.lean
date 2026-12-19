@@ -3716,13 +3716,26 @@ theorem rule4a_each_service_method_requires_its_corresponding_address
 structure Rule6UrgentOrderReconsideration2026 where
   orderGrantedInPersonAbsence : Prop
   orderGrantedInUrgentApplication : Prop
+  reconsiderationInvokedByAffectedPerson : Prop
   reconsiderationNoticeDelivered : Prop
   matterSetDownForReconsideration : Prop
 
+/-- The amended Rule 6(12)(c) confers an option ("may"), not an automatic
+    obligation to seek reconsideration whenever an ex parte urgent order exists. -/
 def ValidRule6UrgentOrderReconsideration2026
     (r : Rule6UrgentOrderReconsideration2026) : Prop :=
-  (r.orderGrantedInPersonAbsence ∧ r.orderGrantedInUrgentApplication) →
+  (r.orderGrantedInPersonAbsence ∧ r.orderGrantedInUrgentApplication ∧
+    r.reconsiderationInvokedByAffectedPerson) →
     (r.reconsiderationNoticeDelivered ∧ r.matterSetDownForReconsideration)
+
+theorem rule6_urgent_reconsideration_is_not_automatic :
+    ValidRule6UrgentOrderReconsideration2026
+      { orderGrantedInPersonAbsence := True
+        orderGrantedInUrgentApplication := True
+        reconsiderationInvokedByAffectedPerson := False
+        reconsiderationNoticeDelivered := False
+        matterSetDownForReconsideration := False } := by
+  simp [ValidRule6UrgentOrderReconsideration2026]
 
 structure Rule37DocumentPreparationAllocation2026 where
   conventionalMethodUsed : Prop
@@ -3745,6 +3758,7 @@ inductive Rule37AConferenceMethod2026
 structure Rule37ACaseManagementConference2026 where
   conferenceMethod : Rule37AConferenceMethod2026
   judgeDeterminesMethod : Prop
+  judgeDispensesWithAppearanceOfOneOrAllParties : Prop
   conferenceRecordIncludedInCourtFile : Prop
   minutesIncluded : Prop
   judicialDirectionsIncluded : Prop
