@@ -64,3 +64,8 @@ The effective date, not publication date, governs the version transition. Model 
 7. Independent practitioner review remains a separate external gate; automation cannot self-certify it.
 
 **Completion boundary:** Rule 49 remains Partial until all gates are met. Existing declarations are a starting implementation, not proof of clause completeness.
+
+
+## Implementation audit correction — 19 December 2026
+
+The initial incremental Lean patch attempted to add a second Rule 49(1) leave-application model in `RuleSpecificModels.lean`. The seven-module build exposed that `Rule49LeaveApplication2026` and `ValidRule49LeaveApplication2026` already existed in that module; the duplicate definitions also made the dependent theorem projections invalid. The redundant appended block has been removed rather than renaming or multiplying overlapping models. No new Rule 49 declarations are claimed by this milestone. The canonical existing current-version model is `Rule49CivilAppealCurrent2026` at `RuleSpecificModels.lean` (original declaration block around lines 12310–12410), with related detailed Rule 49 models in that module and `TrialAndRemedialModels.lean`. The milestone therefore proceeds by clause-by-clause audit and refinement of the existing model, not by duplicating it. The provenance inventory is restored to 3,017 declarations; the failed CI run is recorded in the progress ledger, and a fresh build is required after the corrective commit.
