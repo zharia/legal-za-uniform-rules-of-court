@@ -565,6 +565,21 @@ Rule 37B is an administrative inactivity mechanism, not a merits determination o
 
 The model distinguishes a pending extension application and a granted extension from the archive state. Once the 24-month trigger and 30-day notice conditions are met, archiving is represented as the required consequence if neither extension protection applies. The model remains partial pending full live-state integration, extension-condition coverage, cost discretion and adversarial transition tests.
 
+### Referral to referee — Rule 38A
+
+Rule 38A creates a consensual route for referral of a factual matter in civil proceedings to an independent referee for investigation and report to the court.
+
+- **Consent:** all parties consent in writing, with signatures.
+- **Referral specification:** the consent records the referee's full name, work address and expertise; hourly/daily rates and other remuneration arrangements; succinct factual issues; documents/material to be considered; powers proposed for court approval; and any appropriate report timeframe.
+- **Court application:** the parties provide the original written consent, reasons why referral is appropriate, submissions on the nominated referee's suitability, and the referee's written consent confirming availability and expertise.
+- **Powers:** the referee's powers are case-specific and confirmed by the court.
+- **Remuneration:** the parties agree rates before appointment; if there is no agreement, the court may determine remuneration on request.
+- **Report:** the referee investigates the referred issues and reports to the court within the agreed or court-directed period.
+
+**Canonical relationships:** `consentsToRefereeReferral`, `nominatesRefereeFor`, `definesIssuesForInvestigation`, `suppliesMaterialsToReferee`, `confirmsRefereePowersByCourtOrder`, `setsRefereeRemuneration`, and `receivesRefereeReportFrom`.
+
+The Rule 38A model remains partial pending detailed referee powers, report evaluation/objection procedures and adversarial testing. It is kept distinct from Rule 38 commission evidence, despite the shared commissioner/referee terminology.
+
 ### Procuring evidence for trial — Rule 38
 
 Rule 38 distinguishes compulsory attendance, production of documents or things, evidence on affidavit, commissions and audiovisual testimony.
