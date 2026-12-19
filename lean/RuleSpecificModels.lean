@@ -4506,7 +4506,10 @@ theorem rule53_record_access_follows_current_2026_channel_conditions
           r.eJusticeSystemOperational) ∧
         (r.necessaryPortionsFurnishedThroughEJustice ∨
           r.necessaryPortionsFurnishedByEmail ∨
-          r.necessaryPortionsLodgedAsHardCopy))) := by
+          r.necessaryPortionsLodgedAsHardCopy))) ∧
+    (r.transcriptionCostsIncurred →
+      (r.applicantBearsTranscriptionCosts ∧
+        r.transcriptionCostsAreCostsInTheCause)) := by
   have hValid := h hNotice
   exact hValid.2.2.2.2.2
 
