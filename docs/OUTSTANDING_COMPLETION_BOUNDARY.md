@@ -82,3 +82,11 @@ A targeted audit found that several High Court source references had been cross-
 - The first run of the new guard failed because the provenance correction had not yet reached the commit being tested. The correction was then committed; rerun [#50465622167](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465622167) is queued and its final result remains to be recorded.
 
 This source-link defect is corrected in the current files. The regression guard's successful CI result is pending; no broader legal-coverage criterion is closed by this correction.
+
+## Verification close-out — 19 December 2026, 10:xx SAST
+
+The High Court Gazette source-identity regression guard is now green in Pages run [#50465622167](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465622167). All 11 workflow steps completed successfully, including the corrected legal-source/coverage consistency check and the Chromium browser acceptance smoke tests. This supersedes the earlier queued/in-progress note above.
+
+The source-identity guard now passes against the current four source-bearing records. The previous failure was a transient commit-order mismatch: the run tested the commit before the final provenance URL correction. The follow-up run passed after the correction and guard refinement.
+
+This closes the regression-check item for the R.7531/R.7532 URL crosswire. It does not close primary Gazette page-image proofing of unrelated source records, exhaustive Rule/form formalisation, or the human review dependencies.
