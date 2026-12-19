@@ -2,7 +2,7 @@
 
 **Authority:** First Schedule to the High Court Uniform Rules, inserted by GN R.7531, Government Gazette 54757, 29 May 2026; effective 3 July 2026.
 
-**Source:** [Official Government Gazette PDF](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7530-RB-MagistrateCourt.pdf), Form 16B.
+**Source:** [Official Government Gazette PDF](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf), Form 16B.
 
 This is an accessible, field-structured working transcription of the Gazette form. It is not a facsimile of the official printed form. The official Gazette controls if any field, instruction or wording differs.
 
