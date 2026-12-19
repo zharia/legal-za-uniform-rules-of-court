@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2891 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2925 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1709 |
+| lean/RuleSpecificModels.lean | 1743 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 327 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2891** |
+| **Total** | **2925** |
 
 ## Declaration-by-declaration inventory
 
@@ -671,6 +671,48 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidPreTrialCostsAndDirections (L787)
 
 **Proof boundary:** captures discovery after trial-date notice, conference notice, timing, pre-trial lists/minutes, judicial conference record, costs and deviation powers. The complete minutes catalogue, every direction, fee exceptions and integration with Rule 37A remain open.
+
+### lean/RuleSpecificModels.lean — Rule 37A — judicial case management
+
+**Declarations:** 34  
+**Rule/source references:** [Rule 37A, source transcription lines 3010–3219](../Uniform-Rules-of-Court.md#L3010-L3219); GN R.6975/2025 overlay declarations are separately listed in the amendment provenance group above.
+
+- structure Rule37AManagementTrigger (L13604)
+- def ValidRule37AManagementTrigger (L13612)
+- structure Rule37APartyResponsibility (L13619)
+- def ValidRule37APartyResponsibility (L13624)
+- structure Rule37ARegistrarCompliance (L13629)
+- def Rule37ARegistrarMayIssueComplianceLetter (L13637)
+- def Rule37ARegistrarMayReferToCaseManagementJudge (L13642)
+- structure Rule37ATrialReadinessCertification (L13646)
+- def ValidRule37ATrialReadinessCertification (L13658)
+- def Rule37ACaseMayProceedToTrial (L13667)
+- structure Rule37ADiscoveryDirections (L13670)
+- def Rule37AMayOrderDiscoveryDirections (L13674)
+- structure Rule37AConferenceNotice (L13677)
+- def ValidRule37AConferenceNotice (L13689)
+- structure Rule37AConferenceMinute (L13698)
+- def ValidRule37AConferenceMinute (L13703)
+- structure Rule37AStatementOfIssues (L13708)
+- def ValidRule37AStatementOfIssues (L13714)
+- def Rule37AJudgeMayDispenseWithAppearance (L13719)
+- structure Rule37APreTrialAgenda (L13724)
+- def ValidRule37APreTrialAgenda (L13736)
+- structure Rule37AConferenceJudgeEngagement (L13746)
+- def ValidRule37AConferenceJudgeEngagement (L13752)
+- inductive Rule37AConferenceDecision (L13758)
+- structure Rule37AConferenceOutcome (L13769)
+- def ValidRule37AConferenceOutcome (L13773)
+- structure Rule37AConferenceRecord (L13776)
+- def ValidRule37AConferenceRecord (L13783)
+- structure Rule37ATrialJudgeUse (L13788)
+- def ValidRule37ATrialJudgeUse (L13794)
+- structure Rule37AJudgeSeparation (L13799)
+- def ValidRule37AJudgeSeparation (L13803)
+- structure Rule37AAdverseCosts (L13806)
+- def Rule37AMayPenaliseNonCompliance (L13812)
+
+**Proof boundary:** captures designation triggers, continuing party responsibility, registrar compliance-letter/referral powers, certification prerequisites, discovery directions, electronic conference notice, pre-conference file/minute requirements, agenda and issues statements, judicial engagement, conference decision options, record exclusions, trial-judge use, judge separation and adverse-cost exposure. Full interaction with Division directives, every case-management direction, costs discretion and adversarial state-transition tests remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation
 
