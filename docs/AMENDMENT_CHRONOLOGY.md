@@ -10,7 +10,17 @@ This chronology transcribes the amendment-instrument list in the supplied consol
 
 The source lists GN R.5560 twice; the duplicate was normalised to one instrument record. The GN R.645 correction entry is preserved as a separate GN R.841 correction record, with the original GN R.645 commencement retained. The source's special multi-date notes are retained verbatim in the final column; where more than one effective date is stated, all are shown.
 
-This is an instrument-level chronology, not by itself a complete mapping of every instrument to every amended subrule or form. An annotation-derived impact index is now available in [AMENDMENT_IMPACT_MAP.md](AMENDMENT_IMPACT_MAP.md): it maps 107 instruments from source annotations and five later Gazette overlays, while ten older instruments remain explicitly unmapped pending primary-Gazette review. It is not an independently certified legal consolidation.
+This is an instrument-level chronology, not by itself a complete mapping of every instrument to every amended subrule or form.
+
+### Source-identity discrepancies requiring primary Gazette resolution
+
+Two historical identity details are not silently normalised:
+
+- **GN R.2170 / GN R.2171, Gazette 8405, 6 October 1982:** the supplied Department/SAFLII consolidation's front-matter chronology records GN R.2170, while the later official Gazette preamble in GN R.981/2010 identifies GN R.2171 for the same Gazette number and date. The AfricanLII consolidated history also records R.2170. Until Gazette 8405 itself is inspected, retain the source variant in each provenance record and do not infer which notice number is correct.
+- **GN R.3553, Gazette 2543:** the supplied consolidation's chronology gives an effective date of 1 November 1969, whereas the GN R.981/2010 preamble identifies the notice date as 17 October 1969. These may be publication/effective dates rather than a true contradiction; the original Gazette must be inspected before filling the publication-date column or changing the effective-date record.
+
+These are source-reconciliation tasks, not corrections to the Rules' operative text. See the official later Gazette preamble at https://www.gov.za/sites/default/files/gcis_document/201409/33689981.pdf and the supplied consolidation's source list. No date or notice number has been guessed.
+ An annotation-derived impact index is now available in [AMENDMENT_IMPACT_MAP.md](AMENDMENT_IMPACT_MAP.md): it maps 107 instruments from source annotations and five later Gazette overlays, while ten older instruments remain explicitly unmapped pending primary-Gazette review. It is not an independently certified legal consolidation.
 
 ## Chronology
 
