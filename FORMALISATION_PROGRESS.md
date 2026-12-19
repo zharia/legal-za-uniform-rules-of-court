@@ -740,3 +740,11 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Extended the appeal-head model to require appellant heads/authorities at least 15 days before hearing and respondent heads at least 10 days before hearing; where e-Justice is not operational, three additional copies for each party must be filed with the registrar.
 - [x] Recorded the GN R.6975 deletion of Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14), so superseded procedural steps are not carried forward as current obligations.
 - [x] Updated the provenance inventory to 1,677 declarations.
+
+
+## Rule 49(2)–(4) notice and cross-appeal formalisation — 19 December 2026
+
+- [x] Added the 20-day notice-of-appeal route after leave, including good-cause extension; the 10-day cross-appeal route after notice, including good-cause extension; and mandatory contents for both notices.
+- [x] Verified Rule 49(3)–(4) against the primary GN R.472/2013 Gazette, GG 36638, pp. 11–12.
+- [ ] Rule 49(2)'s amendment chain points to GN R.2164/1987 and R.2642/1987. The operative text is modelled from the supplied consolidation, but the 1987 primary Gazette pages remain to be retrieved and proofed. This source gap is explicitly recorded.
+- [x] Provenance inventory updated to 1,681 declarations.
