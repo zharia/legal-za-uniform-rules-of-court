@@ -1490,3 +1490,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 25: formalised the effect of a general joinder of issue as a denial of material allegations not specifically dealt with.
 - [ ] Add integrated cross-rule pleading-sequence model and adversarial boundary tests; Rules 20–25 remain partial.
 - [ ] Lean CI and refreshed provenance/site validation pending. Declaration inventory: 2,761.
+
+
+## Rules 26–30 — time, amendment and irregularity consequences — 19 December 2026
+
+- [x] Rule 26: added an explicit arithmetic model for excluding days between 16 December and 15 January from pleading periods; the model exposes counted days and proves they cannot exceed calendar days.
+- [x] Rule 27: classified extension/abridgement, condonation and rule nisi revival as discretionary court powers.
+- [x] Rule 28: modelled the notifying party's liability for amendment costs where costs are occasioned, subject to a contrary court direction; amendment leave is expressly discretionary.
+- [x] Rule 30: expressly classified the court's set-aside/alternative remedial power as discretionary.
+- [ ] Integrate the Rule 26 recess clock with both bar routes, connect Rule 27 relief to the bar state, and add adversarial amendment/remedy tests. Rules 26–30 remain partial.
+- [ ] Lean CI and refreshed provenance/site validation pending. Declaration inventory: 2,778.
