@@ -8494,7 +8494,7 @@ theorem rule45_writ_distribution_preserves_prior_hypothec
 theorem rule45_sheriff_may_not_purchase_at_execution_sale
     (r : Rule45ThirdPartyRightsAndSheriffConduct)
     (h : Rule45ThirdPartyRightsCompliant r) :
-    ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := h.2.2.2
+    ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := h.2.2
 
 structure Rule45ASuspension where
   applicationMade : Prop
