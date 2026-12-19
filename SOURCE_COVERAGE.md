@@ -55,11 +55,11 @@ conversion and are linked to their Gazette source in the amendment register.
 | 34A | Interim payments | 2491 | Partial Rule34A interim-payment model |
 | 35 | Discovery, inspection and production of documents | 2556 | Partial model |
 | 36 | Inspections, examinations and expert testimony | 2725 | Partial Rule36 examination and expert evidence model |
-| 37 | Pre-trial conference | 2907 | Partial Rule37 pre-trial conference model |
-| 37A | Judicial case management | 3021 | Partial model |
-| 37B | Administrative archiving | 3220 | Partial model |
-| 38 | Procuring evidence for trial | 3257 | Partial Rule38 evidence procurement model |
-| 38A | Referral of particular matters for investigation by referee | 3384 | Extended partial referee referral and remuneration model |
+| 37 | Pre-trial conference | 2907 | Expanded partial model: discovery after trial notice, conference timetable/minutes, judicial conference, costs/fees, deviation and pre-trial direction amendment |
+| 37A | Judicial case management | 3021 | Expanded partial lifecycle: designation, registrar compliance, trial-readiness certification, conference agenda/minutes, judicial outcomes, records, judge separation and costs |
+| 37B | Administrative archiving | 3220 | Refined partial model: 24-month trigger, 30-day notice, extension bar, mandatory archive absent extension, judge timetable and Rule 37A referral |
+| 38 | Procuring evidence for trial | 3257 | Expanded partial model: witness/document/thing subpoenas, production/inspection, affidavit evidence, commissions, commissioner records and audiovisual link |
+| 38A | Referral of particular matters for investigation by referee | 3384 | Referee-specific model: written party consent, referee identity/expertise/rates, issues/materials/powers, court approval, report and remuneration; distinct from Rule 38 commissions |
 | 39 | Trial | 3430 | Extended partial trial sequence, record and transcript model |
 | 40 | Legal assistance to indigent persons | 3569 | Extended partial opponent remedy and costs distribution model |
 | 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Partial Rule41 withdrawal and settlement model |
