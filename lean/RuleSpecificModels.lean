@@ -10143,6 +10143,115 @@ theorem rule1b_rejected_document_resubmission_is_one_day
   (h hrejected).2.2.1
 
 
+
+/-! ## Rule 8 — integrated provisional-sentence case model
+
+This enclosing model connects the clause-level predicates into one case record.
+The coherence predicate prevents independently-valid submodels from describing
+contradictory summons, set-down, security and principal-case states. It is a
+structural integration layer; it does not purport to exhaust every Rule 8
+exception or replace the clause-indexed source register.
+-/
+
+structure Rule8IntegratedCase where
+  summons : ProvisionalSentenceSummons
+  issuance : Rule8IssuanceAndDocuments
+  setDown : Rule8PlaintiffSetDown
+  defendantResponse : Rule8DefendantResponse
+  defence : ProvisionalSentenceDefence
+  admission : ProvisionalSentenceAdmission
+  signatureEvidence : ProvisionalSentenceSignatureEvidence
+  oralEvidence : Rule8OralEvidenceDiscretion
+  refusal : ProvisionalSentenceRefusal
+  restitutionSecurity : Rule8RestitutionSecurityDemand
+  principalGateway : Rule8PrincipalCaseGateway
+  principalSequence : Rule8PrincipalCasePleadingSequence
+  principalEntry : PrincipalCaseEntry
+
+def Rule8IntegratedCaseCoherent (c : Rule8IntegratedCase) : Prop :=
+  c.summons.issuedByRegistrar = c.issuance.summonsIssuedByRegistrar ∧
+  c.summons.rule17Subrules3And4AppliedMutatisMutandis =
+    c.issuance.rule17Subrules3And4AppliedMutatisMutandis ∧
+  c.summons.supportingDocumentsAnnexedAndServed =
+    (c.issuance.everyFoundingDocumentCopied ∧
+      c.issuance.everyFoundingDocumentAnnexed ∧
+      c.issuance.documentsServedWithSummons) ∧
+  c.summons.setDownBeforeNoonOnCourtDayButOne =
+    c.setDown.setDownBeforeNoonOnCourtDayButOne ∧
+  c.signatureEvidence.courtHearsOralEvidence =
+    c.oralEvidence.courtElectsToHearOralEvidence ∧
+  (c.signatureEvidence.authenticityOfDefendantOrAgentSignatureAtIssue ∨
+    c.signatureEvidence.authorityOfDefendantAgentAtIssue) =
+      c.oralEvidence.authenticityOrAuthorityInIssue ∧
+  c.principalGateway.provisionalSentenceGranted =
+    c.principalSequence.provisionalSentenceGranted ∧
+  c.principalGateway.provisionalSentenceGranted =
+    c.principalEntry.provisionalSentenceGranted ∧
+  c.principalGateway.defendantWishesToEnterPrincipalCase =
+    c.principalSequence.defendantEntitledAndWishesToEnter ∧
+  c.principalGateway.judgmentAmountAndTaxedCostsPaid =
+    c.principalEntry.amountAndTaxedCostsPaidOrSecurityNotFurnished ∧
+  c.principalSequence.noticeDeliveredWithinTwoMonths =
+    c.principalEntry.noticeWithinTwoMonths ∧
+  c.principalSequence.pleaDeliveredWithinTenDaysAfterNotice =
+    c.principalEntry.pleaWithinTenDaysAfterNotice ∧
+  c.principalSequence.provisionalSentenceIpsoFactoFinal =
+    c.principalEntry.provisionalSentenceBecameFinalJudgment ∧
+  c.principalSequence.plaintiffSecurityWasGiven =
+    c.principalEntry.plaintiffSecurityFurnished ∧
+  c.principalSequence.plaintiffSecurityLapses =
+    c.principalEntry.plaintiffSecurityLapsed
+
+def ValidRule8IntegratedCase (c : Rule8IntegratedCase) : Prop :=
+  ValidProvisionalSentenceSummons c.summons ∧
+  ValidRule8IssuanceAndDocuments c.issuance ∧
+  ValidRule8PlaintiffSetDown c.setDown ∧
+  ValidRule8DefendantResponse c.defendantResponse ∧
+  ValidProvisionalSentenceDefence c.defence ∧
+  ValidProvisionalSentenceAdmission c.admission ∧
+  ValidProvisionalSentenceSignatureEvidence c.signatureEvidence ∧
+  ValidProvisionalSentenceRefusal c.refusal ∧
+  ValidRule8RestitutionSecurityDemand c.restitutionSecurity ∧
+  ValidRule8PrincipalCasePleadingSequence c.principalSequence ∧
+  ValidPrincipalCaseEntry c.principalEntry ∧
+  Rule8IntegratedCaseCoherent c
+
+theorem rule8_integrated_case_preserves_all_component_obligations
+    (c : Rule8IntegratedCase)
+    (h : ValidRule8IntegratedCase c) :
+    ValidProvisionalSentenceSummons c.summons ∧
+    ValidRule8IssuanceAndDocuments c.issuance ∧
+    ValidRule8PlaintiffSetDown c.setDown ∧
+    ValidRule8DefendantResponse c.defendantResponse ∧
+    ValidProvisionalSentenceDefence c.defence ∧
+    ValidProvisionalSentenceAdmission c.admission ∧
+    ValidProvisionalSentenceSignatureEvidence c.signatureEvidence ∧
+    ValidProvisionalSentenceRefusal c.refusal ∧
+    ValidRule8RestitutionSecurityDemand c.restitutionSecurity ∧
+    ValidRule8PrincipalCasePleadingSequence c.principalSequence ∧
+    ValidPrincipalCaseEntry c.principalEntry ∧
+    Rule8IntegratedCaseCoherent c := h
+
+theorem rule8_integrated_case_uses_one_principal_case_gateway
+    (c : Rule8IntegratedCase)
+    (h : ValidRule8IntegratedCase c) :
+    MayEnterPrincipalCase c.principalEntry =
+      MayEnterRule8PrincipalCase c.principalGateway := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hcoherent⟩
+  rcases hcoherent with ⟨_, _, _, _, _, _, _, _, _, hpaid, _, _, _, _, _⟩
+  simp [MayEnterPrincipalCase, MayEnterRule8PrincipalCase, hpaid]
+
+theorem rule8_integrated_case_aligns_finality_and_security_lapse
+    (c : Rule8IntegratedCase)
+    (h : ValidRule8IntegratedCase c) :
+    c.principalSequence.provisionalSentenceIpsoFactoFinal =
+      c.principalEntry.provisionalSentenceBecameFinalJudgment ∧
+    c.principalSequence.plaintiffSecurityLapses =
+      c.principalEntry.plaintiffSecurityLapsed := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hcoherent⟩
+  exact ⟨hcoherent.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hcoherent.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
 end SouthAfricanUniformRules
 
 
