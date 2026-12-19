@@ -115,8 +115,9 @@ Primary source: [GN R.6975/2025, official English Gazette](https://www.ocj.gov.z
 
 ## Rule 53 remaining procedural clauses — targeted model extension
 
-The Rule 53 procedure model now also represents the unchanged procedural provisions in subrules (2), (4), (5), (6) and (7), read with the current Rule 6 provisions:
+The Rule 53 procedure model now represents the statutory saving clause and show-cause relief in subrule (1), and the unchanged procedural provisions in subrules (2), (4), (5), (6) and (7), read with the current Rule 6 provisions:
 
+- **Subrule (1) and paragraph (a):** where no other law provides otherwise, review proceedings use notice of motion; the notice is directed and served on the decision-maker and affected parties, calls on them to show cause, and seeks review and correction or setting aside. The decision-maker class is typed separately.
 - **Subrule (2):** the notice must identify the decision/proceedings under review and be supported by an affidavit stating the grounds, facts and circumstances relied upon.
 - **Subrule (4):** the applicant may amend, add to or vary the notice and supplement the affidavit within 10 days after the registrar makes the record available, by delivery of a notice and accompanying affidavit.
 - **Subrule (5)(a):** an opposing decision-maker or affected party must give notice of intention to oppose within 15 days after receipt of the notice of motion or any amendment; the notice must appoint a physical address within 25 km of the registrar, an email address where available, and postal or facsimile details where available.
