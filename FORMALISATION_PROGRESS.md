@@ -2,7 +2,7 @@
 
 **Audit date:** 19 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted models through Rule 31; the exact Lean provenance inventory now contains 2,796 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,556 declarations across seven modules; the current provenance checker and Pages CI enforce the inventory. The latest recorded full Lean build is run [#50488950267](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50488950267) (success); latest Pages/provenance/browser suite is [#50489049878](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50489049878) (success).  
+**Lean inventory:** 2,824 declarations across seven modules after the Rule 32 expansion. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 validation is pending.  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1513,3 +1513,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Lean compilation passed in [run #50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877), including the unfinished-proof guard and formalisation build.
 - [x] Pages/provenance/browser validation passed in [run #50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079), including source/coverage consistency and Chromium browser acceptance smoke tests.
 - [ ] Rule 31 remains Partial: registrar cost allocation/recording details, complete exceptions and discretion, full source-chain reconstruction, clause-level negative/boundary coverage and independent review remain open.
+
+
+## Rule 32 — summary judgment — 19 December 2026
+
+- [x] Expanded the Rule 32 model from the three-item claim/application skeleton to a staged model covering eligible claim classes, application timing, plaintiff affidavit contents and competence, liquid-document annexure and set-down, defendant security, bona fide defence by affidavit or oral evidence, evidence restrictions, split-claim outcomes, leave terms, costs grounds and the repealed historical subrule (8A).
+- [x] Kept the two distinct 15-day periods separate: the plaintiff's application deadline after plea and the minimum hearing interval for a liquid-document claim. The defendant affidavit's five-day pre-hearing period remains a third, separate clock.
+- [x] Updated the canonical ontology, Rule 32 semantic register, M0 matrix, declaration-level provenance and exact-count provenance guard. The current inventory is 2,824 declarations across seven modules.
+- [ ] Lean compilation and Pages/provenance/browser validation for the Rule 32 implementation are pending. Do not treat this model as validated until those runs complete.
+- [ ] Rule 32 remains Partial: full discretionary-factor coverage, all clause-level interactions, complete exception/remedy analysis, Gazette page-image/commencement proof and adversarial negative/boundary tests remain open.
