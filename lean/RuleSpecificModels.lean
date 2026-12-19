@@ -8102,9 +8102,9 @@ def Rule46SheriffSaleAdministrationCompliant
       s.mortgageeNamesAndAddressesRecorded ∧
       s.executionCreditorNotifiedOfEncumbrances)) ∧
   (s.sheriffRequiresTitleDocumentsByNotice → s.titleDocumentsDeliveredForthwith) ∧
-  (s.appointedConveyancerFailsToProceedTimelyOrSatisfactorily →
+  (s.sheriffAppointsReplacementConveyancer →
     (s.executionCreditorAppointsConveyancer ∧
-      s.sheriffAppointsReplacementConveyancer)) ∧
+      s.appointedConveyancerFailsToProceedTimelyOrSatisfactorily)) ∧
   ¬ s.sheriffOrAgentPurchasesImmovablePropertyAtSale
 
 structure Rule46PurchaserDefaultAndEviction where
@@ -8124,14 +8124,16 @@ structure Rule46PurchaserDefaultAndEviction where
 def Rule46PurchaserDefaultCompliant (p : Rule46PurchaserDefaultAndEviction) : Prop :=
   (p.purchaserFailsToPerformConditions →
     (p.sheriffGivesPurchaserDueNotice ∧ p.sheriffReportsDefaultToJudge ∧
-      p.reportSubstantiallyForm21A ∧ p.judgeCancelsSaleSummarily ∧
+      p.reportSubstantiallyForm21A)) ∧
+  (p.judgeCancelsSaleSummarily →
+    (p.purchaserFailsToPerformConditions ∧
       p.sheriffNotifiesJudgmentDebtorOfCancellation)) ∧
-  (p.aggrievedPreferentOrExecutionCreditorAppliesForLoss →
-    (p.purchaserNotifiedReportWillBePlacedBeforeJudge ∧
-      p.judgeAwardsLossAgainstPurchaser)) ∧
-  (p.purchaserOrDerivativeOccupierInPossession →
-    (p.affectedPersonsGivenNoticeOfEvictionApplication ∧
-      p.sheriffAppliesToJudgeForEviction))
+  (p.judgeAwardsLossAgainstPurchaser →
+    (p.aggrievedPreferentOrExecutionCreditorAppliesForLoss ∧
+      p.purchaserNotifiedReportWillBePlacedBeforeJudge)) ∧
+  (p.sheriffAppliesToJudgeForEviction →
+    (p.purchaserOrDerivativeOccupierInPossession ∧
+      p.affectedPersonsGivenNoticeOfEvictionApplication))
 
 structure Rule46DistributionReview where
   creditorCertifiesPostWritPaymentsBeforeDistributionPlan : Prop
@@ -8177,7 +8179,9 @@ theorem rule46_distribution_payout_requires_final_plan_and_transfer_certificate
     (hfinal : d.noObjectionOrAllConcurOrPlanConfirmed)
     (htransfer : d.conveyancerCertifiesTransfer) :
     d.sheriffPaysOutAccordingToFinalPlan :=
-  h.2.2.2.2.2.2.2.2.2.2 ⟨hfinal, htransfer⟩
+  by
+    rcases h with ⟨_, _, _, _, _, _, _, _, hpayout⟩
+    exact hpayout ⟨hfinal, htransfer⟩
 
 /-! ## Rule 46A — judicial oversight of residential execution -/
 
