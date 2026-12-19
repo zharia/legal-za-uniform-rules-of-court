@@ -2064,20 +2064,22 @@ structure Rule49ReasonsRequest2026 where
   courtDeclaredReasonsFurnishedOnApplication : Prop
   applicationForReasonsDelivered : Prop
   daysFromOrderToReasonsRequest : Nat
-  rule27CondonationGranted : Prop
+  rule27Condonation : ExtensionOrCondonation
 
 def ValidRule49ReasonsRequest2026
     (r : Rule49ReasonsRequest2026) : Prop :=
   r.courtDeclaredReasonsFurnishedOnApplication →
     (r.applicationForReasonsDelivered ∧
-      (r.daysFromOrderToReasonsRequest ≤ 10 ∨ r.rule27CondonationGranted))
+      (r.daysFromOrderToReasonsRequest ≤ 10 ∨
+        ValidExtensionOrCondonation r.rule27Condonation))
 
 theorem rule49_reasons_request_requires_ten_day_compliance_or_rule27_condonation
     (r : Rule49ReasonsRequest2026)
     (h : ValidRule49ReasonsRequest2026 r)
     (hDeclared : r.courtDeclaredReasonsFurnishedOnApplication) :
     r.applicationForReasonsDelivered ∧
-      (r.daysFromOrderToReasonsRequest ≤ 10 ∨ r.rule27CondonationGranted) :=
+      (r.daysFromOrderToReasonsRequest ≤ 10 ∨
+        ValidExtensionOrCondonation r.rule27Condonation) :=
   h hDeclared
 
 /-- Combined cross-rule gate: later reasons may support the later Rule 49(1)(b)
@@ -2090,7 +2092,8 @@ def Rule49LeaveAndReasonsCrossRuleCompliant
     (a.reasonsDeliveredLater →
       (¬ r.courtDeclaredReasonsFurnishedOnApplication ∨
         (r.applicationForReasonsDelivered ∧
-          (r.daysFromOrderToReasonsRequest ≤ 10 ∨ r.rule27CondonationGranted))))
+          (r.daysFromOrderToReasonsRequest ≤ 10 ∨
+            ValidExtensionOrCondonation r.rule27Condonation))))
 
 
 
@@ -14520,7 +14523,11 @@ example : Rule49LeaveAndReasonsCrossRuleCompliant
     ({ courtDeclaredReasonsFurnishedOnApplication := True
        applicationForReasonsDelivered := True
        daysFromOrderToReasonsRequest := 14
-       rule27CondonationGranted := True } : Rule49ReasonsRequest2026) := by
+       rule27Condonation := {
+         applicationOnNotice := True
+         goodCauseShown := True
+         courtGrantsRelief := True
+       } } : Rule49ReasonsRequest2026) := by
   simp [Rule49LeaveAndReasonsCrossRuleCompliant,
     ValidRule49LeaveApplication2026, ValidRule49ReasonsRequest2026]
 
@@ -14536,7 +14543,11 @@ example : ¬ Rule49LeaveAndReasonsCrossRuleCompliant
     ({ courtDeclaredReasonsFurnishedOnApplication := True
        applicationForReasonsDelivered := True
        daysFromOrderToReasonsRequest := 14
-       rule27CondonationGranted := False } : Rule49ReasonsRequest2026) := by
+       rule27Condonation := {
+         applicationOnNotice := True
+         goodCauseShown := False
+         courtGrantsRelief := False
+       } } : Rule49ReasonsRequest2026) := by
   simp [Rule49LeaveAndReasonsCrossRuleCompliant,
     ValidRule49LeaveApplication2026, ValidRule49ReasonsRequest2026]
 
