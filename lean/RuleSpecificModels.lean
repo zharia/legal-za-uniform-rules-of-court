@@ -8176,6 +8176,7 @@ structure Rule47SecurityForCosts where
   amountDemandedStated : Prop
   onlyAmountContested : Prop
   registrarDeterminesAmount : Prop
+  registrarDecisionOnAmountIsFinal : Prop
   liabilityToGiveSecurityContested : Prop
   securityNotFurnishedWithinTenDaysOfDemandOrDecision : Prop
   courtApplicationOnNotice : Prop
@@ -8186,6 +8187,7 @@ structure Rule47SecurityForCosts where
   courtOrPartiesAgreeOtherwise : Prop
   registrarIncreasesInsufficientSecurityOnApplicationAndNotice : Prop
   personReceivesStatutoryLegalAid : Prop
+  legalAidRecipientCompelledToGiveSecurity : Prop
   courtDirectsLegalAidRecipientToGiveSecurity : Prop
 
 def Rule47DemandCompliant (s : Rule47SecurityForCosts) : Prop :=
@@ -8201,7 +8203,13 @@ def Rule47SecurityFormCompliant (s : Rule47SecurityForCosts) : Prop :=
   s.courtOrPartiesAgreeOtherwise ∨ s.registrarDirectsFormAmountAndManner
 
 def Rule47LegalAidExemption (s : Rule47SecurityForCosts) : Prop :=
-  s.personReceivesStatutoryLegalAid → ¬ s.courtDirectsLegalAidRecipientToGiveSecurity
+  s.personReceivesStatutoryLegalAid →
+    (s.legalAidRecipientCompelledToGiveSecurity →
+      s.courtDirectsLegalAidRecipientToGiveSecurity)
+
+def Rule47RegistrarAmountDecisionFinal (s : Rule47SecurityForCosts) : Prop :=
+  s.onlyAmountContested →
+    (s.registrarDeterminesAmount ∧ s.registrarDecisionOnAmountIsFinal)
 
 theorem rule47_security_demand_requires_grounds_and_amount
     (s : Rule47SecurityForCosts)
@@ -8211,8 +8219,11 @@ theorem rule47_security_demand_requires_grounds_and_amount
 theorem rule47_legal_aid_recipient_exempt_unless_court_directs
     (s : Rule47SecurityForCosts)
     (h : Rule47LegalAidExemption s)
-    (haid : s.personReceivesStatutoryLegalAid) :
-    ¬ s.courtDirectsLegalAidRecipientToGiveSecurity := h haid
+    (haid : s.personReceivesStatutoryLegalAid)
+    (hnodirection : ¬ s.courtDirectsLegalAidRecipientToGiveSecurity) :
+    ¬ s.legalAidRecipientCompelledToGiveSecurity := by
+  intro hcompelled
+  exact hnodirection (h haid hcompelled)
 
 structure Rule48TaxationReview where
   dissatisfiedWithTaxingMasterRuling : Prop
@@ -8221,6 +8232,7 @@ structure Rule48TaxationReview where
   noticeIdentifiesEachItemOrPart : Prop
   noticeAllegesObjectionOrMeroMotuDisallowance : Prop
   noticeStatesGroundsButNotArgument : Prop
+  intendsToChallengeFindingOfFact : Prop
   disputedFindingOfFactAndChallengeGroundStated : Prop
   taxingMasterSuppliesCaseWithinTwentyDays : Prop
   amountAtIssueAtLeastR100 : Prop
@@ -8241,7 +8253,8 @@ def Rule48ReviewNoticeCompliant (r : Rule48TaxationReview) : Prop :=
     r.noticeIdentifiesEachItemOrPart ∧
     r.noticeAllegesObjectionOrMeroMotuDisallowance ∧
     r.noticeStatesGroundsButNotArgument ∧
-    r.disputedFindingOfFactAndChallengeGroundStated
+    (r.intendsToChallengeFindingOfFact →
+      r.disputedFindingOfFactAndChallengeGroundStated)
 
 def Rule48TaxingMasterCaseCompliant (r : Rule48TaxationReview) : Prop :=
   r.taxingMasterSuppliesCaseWithinTwentyDays ∧
