@@ -782,3 +782,9 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 
 - [x] Added a distinct 10-day request-for-reasons model where the court declares that reasons will be furnished on application. This is separate from the 15-day leave-to-appeal application period and later-reasons extension route.
 - [x] Verified the operative wording against GN R.2642/1987, GG 11045, p. 28, and updated provenance to 1,701 declarations.
+
+
+## Rule 49(1)(a) at-judgment leave request route
+
+- [x] Added an explicit route for leave to appeal to be requested at the time of judgment/order on a statement of grounds, distinct from the 15-day post-order/later-reasons route and good-cause extension.
+- [x] Updated the Rule 49 theorem and provenance entry; declaration count remains 1,701.
