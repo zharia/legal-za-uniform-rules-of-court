@@ -676,3 +676,11 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Added a distinct transition predicate for pre-existing cases moved to e-Justice by party agreement or judicial direction. It requires parties to scan/convert hard-copy documents to PDF and upload them, as Rule 1B(10)(b) provides.
 - [x] Added a theorem extracting both migration duties from a valid transition. Updated the provenance inventory and guard to 1,660 Lean declarations.
 - [ ] The entire Rule 1B subrule suite still requires exhaustive boundary/exception testing, particularly service desk operational scope and interplay with Rules 3 and 27.
+
+
+## Rule 4A subsequent-document service channel proof — GN R.6975/2025
+
+- [x] Replaced the generic address-compliance flag with method-specific address predicates for hand service, registered post, facsimile and email, tied to the address categories in the substituted Rule 4A(1).
+- [x] Added a theorem that the selected service method entails its corresponding address being provided. The model excludes initiating process and does not treat repealed Rule 4A(5) as operative.
+- [x] Updated source-baseline and declaration-provenance documentation; the inventory now contains 1,661 declarations.
+- [ ] Cross-reference proofing remains open for each address under Rules 6(5), 17(3), 19(3) and 34(8), including how changed/invalid addresses affect the Rule 4A service route.
