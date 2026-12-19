@@ -8805,6 +8805,194 @@ theorem rule52_abbreviated_record_requires_appellant_and_state_agreement
   (h.2.2.2.2.2.1 habbreviated)
 
 
+
+/-! ## Rules 55–58 — circuit criminal process, curatorship and interpleader -/
+
+structure Rule55CircuitCourtProcess where
+  processSummonsAccusedOrWitness : Prop
+  processIssuedByAuthorisedRegistrarOrClerk : Prop
+  attorneyGeneralWitnessProcessNeedNotBeEndorsed : Prop
+  arrestAndBailProcess : Prop
+  arrestProcessIssuedByMagistrateOrJudge : Prop
+  processDatedOnIssue : Prop
+  processSignedByIssuingOfficer : Prop
+  processEndorsedByPersonSuingItOut : Prop
+  processDirectedToSheriff : Prop
+  circuitRegistrarTransmitsExecutionWarrantList : Prop
+  provincialRegistrarHasCircuitRecords : Prop
+  provincialDivisionExecutionProcessIssued : Prop
+  unpaidContemptFine : Prop
+  fineParticularsAndWarrantDeliveredToSheriff : Prop
+  circuitRegistrarReturnsFineRegisterToProvincialRegistrar : Prop
+
+def Rule55SummonsProcessCompliant (p : Rule55CircuitCourtProcess) : Prop :=
+  p.processSummonsAccusedOrWitness ∧ p.processIssuedByAuthorisedRegistrarOrClerk ∧
+    p.processDatedOnIssue ∧ p.processSignedByIssuingOfficer ∧
+    p.processEndorsedByPersonSuingItOut ∧ p.processDirectedToSheriff
+
+def Rule55ArrestProcessCompliant (p : Rule55CircuitCourtProcess) : Prop :=
+  p.arrestAndBailProcess → p.arrestProcessIssuedByMagistrateOrJudge
+
+def Rule55UnpaidFineExecutionCompliant (p : Rule55CircuitCourtProcess) : Prop :=
+  p.unpaidContemptFine → p.fineParticularsAndWarrantDeliveredToSheriff
+
+structure Rule56CriminalServiceAndEvidence where
+  processOrDocumentUnderRule54Or55 : Prop
+  servedBySection329PoliceOfficer : Prop
+  criminalProceeding : Prop
+  appliesRule39Subrules16To19And21 : Prop
+
+def Rule56PoliceServicePermitted (s : Rule56CriminalServiceAndEvidence) : Prop :=
+  s.processOrDocumentUnderRule54Or55 → s.servedBySection329PoliceOfficer
+
+def Rule56Rule39EvidenceProvisionsApply (s : Rule56CriminalServiceAndEvidence) : Prop :=
+  s.criminalProceeding → s.appliesRule39Subrules16To19And21
+
+structure Rule57CuratorshipApplication where
+  exParteInitialApplication : Prop
+  seeksCuratorAdLitemFirst : Prop
+  applicantLocusStandiSetOut : Prop
+  courtJurisdictionSetOut : Prop
+  patientIdentityAgeSexMeansAndHealthSetOut : Prop
+  relationshipAndAssociationSetOut : Prop
+  factsOfIncapacitySetOut : Prop
+  proposedCuratorsIdentifiedAndWilling : Prop
+  familiarWitnessAffidavitFiled : Prop
+  twoMedicalPractitionerAffidavitsFiled : Prop
+  recentMedicalExaminationsAndOpinions : Prop
+  medicalPractitionersIndependentWherePossible : Prop
+  courtAppointsCuratorAdLitemOrMakesOtherOrder : Prop
+  curatorInterviewsPatientWithoutDelay : Prop
+  patientInformedUnlessDetrimentalToHealth : Prop
+  curatorInvestigatesAndReportsToCourtAndApplicant : Prop
+  masterReceivesApplicationAndReports : Prop
+  masterReportsMeansSuitabilitySecurityAndAccounts : Prop
+  curatorReceivesMastersReport : Prop
+  finalHearingOnNoticeToCurator : Prop
+  courtMayHearPatientAndOtherWitnesses : Prop
+  courtMakesFinalCapacityAndCuratorOrderOrDismisses : Prop
+  separateCuratorsForPersonAndProperty : Prop
+  curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication : Prop
+  masterReportsOnReleaseApplication : Prop
+  courtMayObtainFurtherEvidenceOrCuratorAdLitem : Prop
+
+def Rule57InitialApplicationCompliant (a : Rule57CuratorshipApplication) : Prop :=
+  a.exParteInitialApplication ∧ a.seeksCuratorAdLitemFirst ∧
+    a.applicantLocusStandiSetOut ∧ a.courtJurisdictionSetOut ∧
+    a.patientIdentityAgeSexMeansAndHealthSetOut ∧
+    a.relationshipAndAssociationSetOut ∧ a.factsOfIncapacitySetOut ∧
+    a.proposedCuratorsIdentifiedAndWilling
+
+def Rule57SupportingEvidenceCompliant (a : Rule57CuratorshipApplication) : Prop :=
+  a.familiarWitnessAffidavitFiled ∧ a.twoMedicalPractitionerAffidavitsFiled ∧
+    a.recentMedicalExaminationsAndOpinions ∧ a.medicalPractitionersIndependentWherePossible
+
+def Rule57CuratorAndMasterReportsCompliant (a : Rule57CuratorshipApplication) : Prop :=
+  a.curatorInterviewsPatientWithoutDelay ∧
+    (a.patientInformedUnlessDetrimentalToHealth) ∧
+    a.curatorInvestigatesAndReportsToCourtAndApplicant ∧
+    a.masterReceivesApplicationAndReports ∧
+    a.masterReportsMeansSuitabilitySecurityAndAccounts ∧ a.curatorReceivesMastersReport
+
+def Rule57ReleaseApplicationCompliant (a : Rule57CuratorshipApplication) : Prop :=
+  a.curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication ∧
+    a.masterReportsOnReleaseApplication
+
+theorem rule57_initial_curator_application_requires_two_medical_reports
+    (a : Rule57CuratorshipApplication)
+    (h : Rule57SupportingEvidenceCompliant a) :
+    a.twoMedicalPractitionerAffidavitsFiled := h.2.1
+
+theorem rule57_release_requires_notice_to_curator_and_master
+    (a : Rule57CuratorshipApplication)
+    (h : Rule57ReleaseApplicationCompliant a) :
+    a.curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := h.1
+
+structure Rule57APOCAApplication where
+  applicationUnderPOCASections28_30_2Or47ReadWith42 : Prop
+  appointmentVariationRescissionOrDischarge : Prop
+  broughtUnderRule6AndFirstScheduleForms : Prop
+  curatorAppointmentMayBeCombinedWithPreservationOrRestraintRelief : Prop
+  interlocutoryOrderNeeded : Prop
+  interlocutoryApplicationOnRule6_11Notice : Prop
+  statutoryProvisionIdentified : Prop
+  groundsAndCuratorFunctionsParticularised : Prop
+  affectedPersonAndPropertyIdentified : Prop
+  curatorIdentityPowersAndDutiesParticularised : Prop
+  dischargeVariationOrRescissionGroundsParticularised : Prop
+  draftOrderAttached : Prop
+  courtConfirmsOrVariesCuratorPowers : Prop
+  courtMayDirectServiceJoinderOrFurtherEvidence : Prop
+
+def Rule57APOCAApplicationCompliant (a : Rule57APOCAApplication) : Prop :=
+  a.applicationUnderPOCASections28_30_2Or47ReadWith42 ∧
+    a.appointmentVariationRescissionOrDischarge ∧
+    a.broughtUnderRule6AndFirstScheduleForms ∧
+    a.statutoryProvisionIdentified ∧ a.groundsAndCuratorFunctionsParticularised ∧
+    a.affectedPersonAndPropertyIdentified ∧
+    a.curatorIdentityPowersAndDutiesParticularised ∧
+    a.dischargeVariationOrRescissionGroundsParticularised ∧ a.draftOrderAttached
+
+def Rule57AInterlocutoryApplicationCompliant (a : Rule57APOCAApplication) : Prop :=
+  a.interlocutoryOrderNeeded → a.interlocutoryApplicationOnRule6_11Notice
+
+structure Rule58Interpleader where
+  applicantExposedToTwoOrMoreAdverseClaims : Prop
+  sheriffActsAsApplicantForExecutionDispute : Prop
+  executionCreditorActsAsClaimant : Prop
+  moneyPaidToRegistrar : Prop
+  deliverableThingTenderedOrSecured : Prop
+  immovableTitleDeedsLodgedIfAvailable : Prop
+  undertakingToSignTransferDocuments : Prop
+  noticeStatesNatureOfLiabilityOrPropertyOrClaim : Prop
+  claimantsGivenAtLeastFifteenDaysToDeliverParticulars : Prop
+  courtApplicationDateAtLeastFifteenDaysAfterClaimsDue : Prop
+  applicantAffidavitClaimsNoInterestBeyondCosts : Prop
+  applicantAffidavitDeniesCollusion : Prop
+  applicantUndertakesToAbideByCourtDirections : Prop
+  claimantProvidesServiceAddressAndEmailWhereAvailable : Prop
+  claimantDeliversParticularsInTime : Prop
+  claimantAppearsToSupportClaim : Prop
+  claimantBarredForDefault : Prop
+  courtAdjudicatesClaimOrJoinsOrStatesSpecialCase : Prop
+  interpleaderNotProperAndDismissed : Prop
+  courtMakesCostsAndExpensesOrder : Prop
+  actionStayedPendingInterpleader : Prop
+  courtOrdersOtherwiseOnApplication : Prop
+
+def Rule58SubjectMatterSecured (i : Rule58Interpleader) : Prop :=
+  i.moneyPaidToRegistrar ∨ i.deliverableThingTenderedOrSecured ∨
+    (i.immovableTitleDeedsLodgedIfAvailable ∧ i.undertakingToSignTransferDocuments)
+
+def Rule58NoticeAndAffidavitCompliant (i : Rule58Interpleader) : Prop :=
+  i.noticeStatesNatureOfLiabilityOrPropertyOrClaim ∧
+    i.claimantsGivenAtLeastFifteenDaysToDeliverParticulars ∧
+    i.courtApplicationDateAtLeastFifteenDaysAfterClaimsDue ∧
+    i.applicantAffidavitClaimsNoInterestBeyondCosts ∧
+    i.applicantAffidavitDeniesCollusion ∧
+    i.applicantUndertakesToAbideByCourtDirections
+
+def Rule58ClaimantDefaultRemedy (i : Rule58Interpleader) : Prop :=
+  (¬ i.claimantDeliversParticularsInTime ∨ ¬ i.claimantAppearsToSupportClaim) →
+    i.claimantBarredForDefault
+
+def Rule58CourtPowersAndStay (i : Rule58Interpleader) : Prop :=
+  (i.claimantDeliversParticularsInTime ∧ i.claimantAppearsToSupportClaim →
+    (i.courtAdjudicatesClaimOrJoinsOrStatesSpecialCase ∨
+      i.interpleaderNotProperAndDismissed)) ∧
+    (i.actionStayedPendingInterpleader ∨ i.courtOrdersOtherwiseOnApplication)
+
+theorem rule58_claimant_particulars_minimum_period_is_fifteen_days
+    (i : Rule58Interpleader)
+    (h : Rule58NoticeAndAffidavitCompliant i) :
+    i.claimantsGivenAtLeastFifteenDaysToDeliverParticulars := h.2.1
+
+theorem rule58_execution_interpleader_treats_sheriff_as_applicant
+    (i : Rule58Interpleader)
+    (h : i.sheriffActsAsApplicantForExecutionDispute) :
+    i.sheriffActsAsApplicantForExecutionDispute := h
+
+
 end SouthAfricanUniformRules
 
 
