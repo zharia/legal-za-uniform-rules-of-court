@@ -1510,5 +1510,6 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added the 20-day reconsideration window following knowledge of a registrar decision and separated the Form 2B written-consent rescission route from the Form 2C paid-judgment route.
 - [x] The paid-rescission predicate requires payment of judgment debt, interest and costs, proof of payment, proof of service, and keeps the two distinct qualifying 10-day periods separate.
 - [x] Updated the Rule 31 semantic register, M0 matrix, declaration provenance and exact-count provenance guard. The declared Lean inventory is now 2,796 declarations.
-- [ ] Run and inspect Lean compilation, provenance guard, and Pages/browser validation for the Rule 31 commit chain before recording validation as passed.
+- [x] Lean compilation passed in [run #50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877), including the unfinished-proof guard and formalisation build.
+- [ ] Pages/provenance/browser validation [run #50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079) is still running; record its final outcome before closing the validation batch.
 - [ ] Rule 31 remains Partial: registrar cost allocation/recording details, complete exceptions and discretion, full source-chain reconstruction, clause-level negative/boundary coverage and independent review remain open.
