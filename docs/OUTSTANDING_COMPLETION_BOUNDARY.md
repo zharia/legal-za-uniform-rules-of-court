@@ -429,6 +429,14 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 ### Continuation checkpoint — Rules 26–30 and next M2 work — 19 December 2026
 
 - [x] Reconciled the latest formalisation record: Rules 26–30 received targeted recess arithmetic, discretionary-relief and remedial-consequence refinements; the Lean build passed in [#50509712834](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509712834). The provenance inventory records 2,778 declarations.
-- [ ] Pages/provenance/browser run [#50509825006](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509825006) was still reported running at the last progress entry; verify its final result before treating the full validation batch as closed.
+- [ ] Pages/provenance/browser validation for the Rules 26–30 batch completed successfully in [#50509876190](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50509876190).
 - [ ] Continue M2 at Rule 31: expand the existing partial model across confession formalities, non-liquidated default judgment and notice, registrar powers and mandatory residential-property referral, reconsideration, costs, and the two distinct rescission routes (consent and payment). Keep the 20-day knowledge periods and 10-day service/set-down periods distinct; preserve the express weekend/public-holiday exclusions in Rule 31(6)(c)–(d).
 - [ ] After Rule 31, continue sequentially through Rules 32–37, maintaining the ontology and updating the Rule register, matrix, provenance inventory, tests and both tracking ledgers in the same implementation batch.
+
+
+### Rule 31 formalisation extension — 19 December 2026
+
+- [x] Added 18 Lean declarations covering confession formalities, non-liquidated default-hearing prerequisites, registrar disposition categories and residential-property referral, reconsideration, and separate consent/paid rescission routes.
+- [x] Updated the Rule 31 semantic register, master matrix, provenance group and exact declaration-count guard (2,796 declarations).
+- [ ] Lean compilation and all relevant CI checks for the Rule 31 change are pending; do not treat the new declarations as validated until the corresponding run completes.
+- [ ] Rule 31 remains Partial. The model does not yet exhaust costs, all registrar recording/decision conditions, exceptions, Gazette history or adversarial boundaries. The Rule 31(1)(c) written application through the registrar to a judge also remains to be represented explicitly.
