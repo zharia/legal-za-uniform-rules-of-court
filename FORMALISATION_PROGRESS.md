@@ -1403,3 +1403,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Classified leave, further-procedure directions and costs orders as discretionary powers. Added validity predicates requiring actual leave/ancillary orders to arise from an eligible application.
 - [x] Added a boundary example demonstrating that an eligible application can remain without leave being granted.
 - [ ] Validate Rule 12 in Lean CI and refresh the declaration/provenance/site checks. The eight new declarations bring the inventory to 2,634.
+
+
+## Rule 13 pleading rights and separation — 19 December 2026
+
+- [x] Added subrule (2) statement requirements, including the Rule 17/18 pleading and summons provisions applied mutatis mutandis.
+- [x] Formalised subrule (6) third-party pleading/exception and liability-contest rights, including the Rule 24 boundary on reconvention against other persons.
+- [x] Formalised subrule (7) role allocation for further pleadings, subrule (8) existing-party notice without a second notice to defend, and subrule (9) separation applications with the binding-condition requirement.
+- [x] Classified separation as discretionary and added negative examples for impermissible reconvention and an unbound separate hearing.
+- [ ] Validate the 20 new declarations in Lean CI and refresh provenance/site checks. Declaration inventory: 2,654. Rule 13 remains partial pending integrated state and adversarial sequence coverage.
