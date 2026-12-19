@@ -3716,3 +3716,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule39_trial_record_includes_evidence_and_objections (L10882)
 
 **Proof boundary:** Models non-appearance/default outcomes, burden and liquidated-demand exception, absolution, split onus, third-party mutatis mutandis route, trial record, transcript access, transfer to magistrates court and trial-control discretion. Full witness/address order, every reply/re-examination condition, oath and all cost-discretion edge cases remain open.
+
+### lean/RuleSpecificModels.lean — Rule 40 — opponent remedies and costs distribution
+
+**Declarations:** 5  
+**Rule/source references:** [Rule 40, source transcription lines 3569–3659](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3569-L3659).
+
+- structure Rule40OpponentRemedyAndCosts (L10891)
+- def Rule40OpponentApplicationCompliant (L10907)
+- def Rule40IndigentCostsDistributionCompliant (L10914)
+- theorem rule40_opponent_may_seek_dismissal_or_debarment_on_notice (L10923)
+- theorem rule40_sheriff_charges_have_first_priority_in_indigent_costs (L10931)
+
+**Proof boundary:** adds the opponent's on-notice dismissal/debarment application, court remedial discretion, and costs distribution priority (sheriff first, then taxed attorney/advocate fees pro rata where needed).
