@@ -1062,3 +1062,15 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 49(13) security-for-costs model reflects GN R.7532/2026 (effective 3 July 2026).
 - [x] Added 37 declarations; total Lean inventory now 2,356.
 - [ ] Remaining: all exceptions, condonation and urgent appeal routes, full negative/boundary tests, and independent legal review.
+
+### Rules 3A, 7, 16, 16A, 19 and 47A — representation and admission — 19 December 2026
+
+- [x] Rule 3A advocate admission: six-week notice, supporting/identity affidavits, prior-attorney certificate, service and oath.
+- [x] Rule 7 powers of attorney: authority dispute, appeal filing, execution and State Attorney exemption.
+- [x] Rule 16 representation, address changes, attorney termination/withdrawal and subsequent service-cost liability.
+- [x] Rule 16A constitutional issue notice, amicus consent/contested application, opposition and court control.
+- [x] Rule 19 ordinary/State notice periods, service addresses, alternative service, late notice and non-waiver.
+- [x] Rule 47A legal-aid security exemption.
+- [x] Rule 68A intermediary fee/allowance tariff and Rule 69 practitioner fees/reservation fees.
+- [x] Added 38 declarations; total Lean inventory now 2,412.
+- [ ] Remaining: full exception/negative tests, source-chain verification, annual rate updates and independent legal review.
