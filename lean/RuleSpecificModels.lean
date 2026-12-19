@@ -8427,6 +8427,161 @@ theorem rule45a_appeal_suspension_requires_section18_compliance
   h.2.2.2 happeal
 
 
+
+/-! ## Rule 1A — territorial/operational scope of e-Justice -/
+
+structure Rule1AEJusticeOperationalScope where
+  courtOrDivisionIdentified : Prop
+  eJusticeSystemInOperationInThatCourt : Prop
+
+def Rule1AEJusticeApplies (s : Rule1AEJusticeOperationalScope) : Prop :=
+  s.courtOrDivisionIdentified ∧ s.eJusticeSystemInOperationInThatCourt
+
+theorem rule1a_ejustice_applies_only_where_operational
+    (s : Rule1AEJusticeOperationalScope)
+    (h : Rule1AEJusticeApplies s) :
+    s.eJusticeSystemInOperationInThatCourt := h.2
+
+/-! ## Rule 30A — enforcement of rules, requests, notices and court directions -/
+
+structure Rule30AComplianceNotice where
+  defaultUnderRulesOrRequestOrNotice : Prop
+  defaultUnderCourtOrderOrDirection : Prop
+  defaultInRule37AJudicialCaseManagement : Prop
+  otherPartyDeliversNoticeOfIntendedApplication : Prop
+  tenDaysAfterDeliveryElapsed : Prop
+  defaultRemainsUnremedied : Prop
+  applicationOnNoticeToCourt : Prop
+  courtOrdersCompliance : Prop
+  courtStrikesClaimOrDefence : Prop
+  courtMakesOtherFitOrder : Prop
+
+def Rule30AQualifyingDefault (n : Rule30AComplianceNotice) : Prop :=
+  n.defaultUnderRulesOrRequestOrNotice ∨
+    n.defaultUnderCourtOrderOrDirection ∨
+    n.defaultInRule37AJudicialCaseManagement
+
+def Rule30ANoticeAndApplicationPermitted (n : Rule30AComplianceNotice) : Prop :=
+  Rule30AQualifyingDefault n ∧
+    n.otherPartyDeliversNoticeOfIntendedApplication ∧
+    n.tenDaysAfterDeliveryElapsed ∧ n.defaultRemainsUnremedied ∧
+    n.applicationOnNoticeToCourt
+
+def Rule30ACourtRemedies (n : Rule30AComplianceNotice) : Prop :=
+  n.courtOrdersCompliance ∨ n.courtStrikesClaimOrDefence ∨
+    n.courtMakesOtherFitOrder
+
+theorem rule30a_application_requires_ten_day_notice_and_uncured_default
+    (n : Rule30AComplianceNotice)
+    (h : Rule30ANoticeAndApplicationPermitted n) :
+    n.otherPartyDeliversNoticeOfIntendedApplication ∧
+      n.tenDaysAfterDeliveryElapsed ∧ n.defaultRemainsUnremedied :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+/-! ## Rules 59–61 — sworn translators, document translation and interpreters -/
+
+structure Rule59SwornTranslatorAdmission where
+  languagesFromAndIntoSpecified : Prop
+  competencyToCourtSatisfaction : Prop
+  writtenCompetencyCertificateAfterExamination : Prop
+  examinationWithinSixMonthsBeforeApplication : Prop
+  competencyOtherwiseProvedToCourt : Prop
+  admittedAndEnrolledByHighCourtDivision : Prop
+  registrarNotifiesOtherDivisionsAndFurnishesAddress : Prop
+  oathOrAffirmationTakenBeforeJudgeBeforeCommencing : Prop
+  oathSubscribedByTranslator : Prop
+  judgeEndorsesFactDateAndSignature : Prop
+
+def Rule59AdmissionCompliant (t : Rule59SwornTranslatorAdmission) : Prop :=
+  t.languagesFromAndIntoSpecified ∧ t.competencyToCourtSatisfaction ∧
+    (t.writtenCompetencyCertificateAfterExamination ∧
+      t.examinationWithinSixMonthsBeforeApplication ∨
+      t.competencyOtherwiseProvedToCourt) ∧
+    t.admittedAndEnrolledByHighCourtDivision ∧
+    t.registrarNotifiesOtherDivisionsAndFurnishesAddress ∧
+    t.oathOrAffirmationTakenBeforeJudgeBeforeCommencing ∧
+    t.oathSubscribedByTranslator ∧ t.judgeEndorsesFactDateAndSignature
+
+theorem rule59_competency_requires_recent_certificate_or_other_proof
+    (t : Rule59SwornTranslatorAdmission)
+    (h : Rule59AdmissionCompliant t) :
+    (t.writtenCompetencyCertificateAfterExamination ∧
+      t.examinationWithinSixMonthsBeforeApplication) ∨
+      t.competencyOtherwiseProvedToCourt := h.2.2.1
+
+structure Rule60DocumentTranslation where
+  documentProducedInProceedings : Prop
+  languageNotOfficialLanguageOfRepublic : Prop
+  translationAccompaniesDocument : Prop
+  swornTranslatorCertifiesCorrectness : Prop
+  noSwornTranslatorAvailable : Prop
+  interestsOfJusticeDoNotRequireSwornTranslation : Prop
+  expenseInconvenienceOrDelayGround : Prop
+  alternativeTranslatorCompetentToCourtSatisfaction : Prop
+  courtAdmitsAlternativeTranslation : Prop
+
+def Rule60SwornTranslationRequired (t : Rule60DocumentTranslation) : Prop :=
+  t.documentProducedInProceedings ∧ t.languageNotOfficialLanguageOfRepublic
+
+def Rule60TranslationCompliant (t : Rule60DocumentTranslation) : Prop :=
+  Rule60SwornTranslationRequired t →
+    (t.translationAccompaniesDocument ∧ t.swornTranslatorCertifiesCorrectness)
+
+def Rule60AlternativeTranslationPermitted (t : Rule60DocumentTranslation) : Prop :=
+  (t.noSwornTranslatorAvailable ∨
+    (t.interestsOfJusticeDoNotRequireSwornTranslation ∧
+      t.expenseInconvenienceOrDelayGround)) ∧
+    t.alternativeTranslatorCompetentToCourtSatisfaction ∧
+    t.courtAdmitsAlternativeTranslation
+
+theorem rule60_nonofficial_document_requires_sworn_translation_unless_exception
+    (t : Rule60DocumentTranslation)
+    (h : Rule60TranslationCompliant t)
+    (hrequired : Rule60SwornTranslationRequired t) :
+    t.translationAccompaniesDocument ∧ t.swornTranslatorCertifiesCorrectness :=
+  h hrequired
+
+structure Rule61InterpreterUse where
+  evidenceGivenInLanguageNotSufficientlyUnderstood : Prop
+  interpreterCompetentInLanguagesConcerned : Prop
+  interpreterSwornToInterpretFaithfully : Prop
+  courtConsidersCompetenceOrIntegrityInquiryExpedient : Prop
+  partyRequestsCompetenceInquiryOnReasonableGrounds : Prop
+  courtSatisfiesItselfAsToCompetenceAndIntegrity : Prop
+  interpretationCostsInCause : Prop
+  courtOrdersDifferentCostsTreatment : Prop
+  partyRepresentativeRequiresOfficialLanguageInterpretation : Prop
+  requestingPartyPaysInterpretationCosts : Prop
+
+def Rule61InterpreterRequired (i : Rule61InterpreterUse) : Prop :=
+  i.evidenceGivenInLanguageNotSufficientlyUnderstood →
+    (i.interpreterCompetentInLanguagesConcerned ∧
+      i.interpreterSwornToInterpretFaithfully)
+
+def Rule61CompetenceInquiryPermitted (i : Rule61InterpreterUse) : Prop :=
+  (i.courtConsidersCompetenceOrIntegrityInquiryExpedient ∨
+    i.partyRequestsCompetenceInquiryOnReasonableGrounds) →
+      i.courtSatisfiesItselfAsToCompetenceAndIntegrity
+
+def Rule61InterpretationCostsCompliant (i : Rule61InterpreterUse) : Prop :=
+  (¬ i.courtOrdersDifferentCostsTreatment → i.interpretationCostsInCause) ∧
+    (i.partyRepresentativeRequiresOfficialLanguageInterpretation →
+      i.requestingPartyPaysInterpretationCosts)
+
+theorem rule61_interpreter_must_be_competent_and_sworn
+    (i : Rule61InterpreterUse)
+    (h : Rule61InterpreterRequired i)
+    (hneeded : i.evidenceGivenInLanguageNotSufficientlyUnderstood) :
+    i.interpreterCompetentInLanguagesConcerned ∧
+      i.interpreterSwornToInterpretFaithfully := h hneeded
+
+theorem rule61_party_requested_official_language_interpretation_is_party_cost
+    (i : Rule61InterpreterUse)
+    (h : Rule61InterpretationCostsCompliant i)
+    (hrequest : i.partyRepresentativeRequiresOfficialLanguageInterpretation) :
+    i.requestingPartyPaysInterpretationCosts := h.2 hrequest
+
+
 end SouthAfricanUniformRules
 
 
