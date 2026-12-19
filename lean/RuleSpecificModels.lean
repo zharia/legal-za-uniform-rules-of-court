@@ -11165,12 +11165,15 @@ example (p : Rule14IntegratedProceeding)
     (hprivate : p.execution.executionAgainstPrivateAssetsOfPerson)
     (hnoEntityExecution : ¬ p.core.executionFirstAgainstEntityAssets) :
     False := by
+  rcases h with
+    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, hcoherent⟩
+  rcases hcoherent with
+    ⟨_, _, _, _, _, _, _, _, _, _, _, hfirstEq, _, _, _, _, _⟩
   have hfirst :=
-    (rule14_integrated_private_execution_requires_prior_entity_execution
-      p h hprivate).1
-  have hsync := (rule14_integrated_proceeding_preserves_component_obligations
-    p h).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-  exact hnoEntityExecution (hsync.2.2.2.2.2.2.2.2.2.2.2.2.2.1 ▸ hfirst)
+    (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
+      p.execution hexecution hprivate).1
+  rw [← hfirstEq] at hfirst
+  exact hnoEntityExecution hfirst
 
 
 end SouthAfricanUniformRules
