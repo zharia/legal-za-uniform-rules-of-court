@@ -1137,3 +1137,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 65: foreign commissioner appointment/residence restriction and inter-division registrar notification.
 - [x] Added 18 declarations; total Lean inventory now 2,489.
 - [ ] Remaining: exhaustive statutory/Convention version proof, Rule 64/64A archive scope, Rule 66 prescription interaction and independent legal review.
+
+
+### Rule 58 — interpleader lifecycle — 19 December 2026
+
+- [x] Added money, deliverable-thing and immovable-property stake handling; registrar payment/tender/security and title-deed/transfer undertaking.
+- [x] Added sheriff-as-applicant and execution-creditor-as-claimant roles, 15-day claim and hearing intervals, affidavit assurances, claimant default bar, 25-km address/email, court direction alternatives and action stay.
+- [x] Added 11 declarations; total Lean inventory now 2,500.
+- [ ] Remaining: full costs/expenses discretion, every claimant contestation route, source-chain verification and independent legal review.
