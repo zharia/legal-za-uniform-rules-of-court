@@ -5755,7 +5755,7 @@ def rule2AllConditionsWitness : Rule2CourtSittings where
 
 theorem rule2_all_conditions_positive_witness_is_valid :
     ValidRule2CourtSittings rule2AllConditionsWitness := by
-  decide
+  simp [ValidRule2CourtSittings, rule2AllConditionsWitness]
 
 /-- Both term boundaries are deliberately non-court days; the witness
     validates only when commencement moves forward and expiry moves back. -/
@@ -5768,7 +5768,7 @@ def rule2AdjustedTermBoundaryWitness : Rule2CourtSittings :=
 
 theorem rule2_adjusted_non_court_term_boundaries_are_valid :
     ValidRule2CourtSittings rule2AdjustedTermBoundaryWitness := by
-  decide
+  simp [ValidRule2CourtSittings, rule2AdjustedTermBoundaryWitness, rule2AllConditionsWitness]
 
 def rule2StartWithoutForwardAdjustmentWitness : Rule2CourtSittings :=
   { rule2AdjustedTermBoundaryWitness with
@@ -5776,7 +5776,8 @@ def rule2StartWithoutForwardAdjustmentWitness : Rule2CourtSittings :=
 
 theorem rule2_rejects_non_court_start_without_forward_adjustment :
     ¬ ValidRule2CourtSittings rule2StartWithoutForwardAdjustmentWitness := by
-  decide
+  simp [ValidRule2CourtSittings, rule2StartWithoutForwardAdjustmentWitness,
+    rule2AdjustedTermBoundaryWitness, rule2AllConditionsWitness]
 
 def rule2EndWithoutBackwardAdjustmentWitness : Rule2CourtSittings :=
   { rule2AdjustedTermBoundaryWitness with
@@ -5784,7 +5785,8 @@ def rule2EndWithoutBackwardAdjustmentWitness : Rule2CourtSittings :=
 
 theorem rule2_rejects_non_court_end_without_backward_adjustment :
     ¬ ValidRule2CourtSittings rule2EndWithoutBackwardAdjustmentWitness := by
-  decide
+  simp [ValidRule2CourtSittings, rule2EndWithoutBackwardAdjustmentWitness,
+    rule2AdjustedTermBoundaryWitness, rule2AllConditionsWitness]
 
 def rule2RecessWithoutJudgeAvailabilityWitness : Rule2CourtSittings :=
   { rule2AllConditionsWitness with
@@ -5792,7 +5794,8 @@ def rule2RecessWithoutJudgeAvailabilityWitness : Rule2CourtSittings :=
 
 theorem rule2_rejects_recess_without_available_judge :
     ¬ ValidRule2CourtSittings rule2RecessWithoutJudgeAvailabilityWitness := by
-  decide
+  simp [ValidRule2CourtSittings, rule2RecessWithoutJudgeAvailabilityWitness,
+    rule2AllConditionsWitness]
 
 def rule2OtherTimeWithoutThresholdWitness : Rule2CourtSittings :=
   { rule2AllConditionsWitness with
@@ -5800,7 +5803,8 @@ def rule2OtherTimeWithoutThresholdWitness : Rule2CourtSittings :=
 
 theorem rule2_rejects_other_time_direction_without_threshold :
     ¬ ValidRule2CourtSittings rule2OtherTimeWithoutThresholdWitness := by
-  decide
+  simp [ValidRule2CourtSittings, rule2OtherTimeWithoutThresholdWitness,
+    rule2AllConditionsWitness]
 
 def rule2OtherPlaceWithoutSection6_7Witness : Rule2CourtSittings :=
   { rule2AllConditionsWitness with
@@ -5808,7 +5812,8 @@ def rule2OtherPlaceWithoutSection6_7Witness : Rule2CourtSittings :=
 
 theorem rule2_rejects_other_place_direction_without_section6_7_route :
     ¬ ValidRule2CourtSittings rule2OtherPlaceWithoutSection6_7Witness := by
-  decide
+  simp [ValidRule2CourtSittings, rule2OtherPlaceWithoutSection6_7Witness,
+    rule2AllConditionsWitness]
 
 def rule2NonRecessIntervalWitness : Rule2CourtSittings :=
   { rule2AllConditionsWitness with
@@ -5816,6 +5821,7 @@ def rule2NonRecessIntervalWitness : Rule2CourtSittings :=
 
 theorem rule2_rejects_inter_term_interval_not_treated_as_recess :
     ¬ ValidRule2CourtSittings rule2NonRecessIntervalWitness := by
-  decide
+  simp [ValidRule2CourtSittings, rule2NonRecessIntervalWitness,
+    rule2AllConditionsWitness]
 
 end SouthAfricanUniformRules
