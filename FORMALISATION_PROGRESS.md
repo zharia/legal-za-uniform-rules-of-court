@@ -6,7 +6,8 @@
 - [x] Modelled opposition notice within 15 days after the original or amended notice, including the 25 km physical address and conditional email/postal/facsimile particulars (subrule 5(a)).
 - [x] Modelled optional answering affidavits within 30 days after expiry of the Rule 53(4) period (subrule 5(b)).
 - [x] Modelled the Rule 6 replying-affidavit cross-reference, including the 10-day response window and court discretion for further affidavits (subrule 6).
-- [x] Modelled the Rule 6 set-down cross-reference (mutatis mutandis) (subrule 7).
+- [x] Modelled the Rule 6 set-down cross-reference (mutatis mutandis) (subrule 7), including distinct unopposed, replying-affidavit, no-reply and question-of-law routes; respondent fallback on applicant default; and five-day notice of the allocated date.
+- [ ] Add exact date-calculation witnesses and negative tests for the Rule 6 five-day allocation/notice windows.
 - [x] Added date-calculation functions and Easter-period regression witnesses for the 10-day amendment, 15-day opposition notice, 30-day answering-affidavit and 10-day replying-affidavit periods, using the Rule 1 default day unit and next-court-day adjustment.
 - [ ] Add negative deadline witnesses and boundary cases for each period; model all Rule 6 set-down routes rather than the current explicit cross-reference predicate; verify all Rule 53 amendment instruments and Gazette page images.
 - [ ] Run and pass the integrated Lean and Pages checks on the final source/provenance commits before marking this milestone build-verified.
