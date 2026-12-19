@@ -1082,3 +1082,9 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 40: opponent on-notice dismissal/debarment application, court remedies and priority distribution of awarded costs.
 - [x] Added 22 declarations; total Lean inventory now 2,434.
 - [ ] Remaining: complete Rule 39 witness sequence, all Rule 38A report/implementation details, every Rule 40 exception, negative tests and independent legal review.
+
+### Rule 41A — current mediation lifecycle — 19 December 2026
+
+- [x] Added current GN R.6230/2025 mediation process: agreement/referral, leave after trial start, joint minute and mediation agreement, suspension/upliftment, 30-day completion/extension, multi-party/issue mediation, confidentiality, completion notice, five-day joint minute, settlement and fee allocation.
+- [x] Added 12 declarations; total Lean inventory now 2,446.
+- [ ] Remaining: mediator appointment/qualification, all exceptions and complete Rule 37A/Rule 41 interactions.
