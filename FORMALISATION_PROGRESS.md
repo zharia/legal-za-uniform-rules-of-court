@@ -978,3 +978,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Rule 40: modelled natural-person/no-legal-aid eligibility, continuation application and notice, means/property threshold, attorney means/merits inquiry, registrar advocate nomination, gratuitous representation, certificate of probabilis causa, free process and indigent pleading labels.
 - [x] Added 21 declarations; inventory now 2,108 declarations, including 1,086 in `RuleSpecificModels.lean`.
 - [ ] Remaining: Rule 38 commission evidence record/certification and audiovisual directions require fuller negative tests; Rule 40 opponent applications, judge review, costs distribution, practitioner withdrawal and edge cases require full modelling and source review.
+
+
+### Rules 41–44 — withdrawal, rescission, matrimonial interim relief and divorce — 19 December 2026
+
+- [x] Rule 41: modelled withdrawal before/after set-down, consent or leave, notice, costs routes, abandonment and enforcement of written settlement on five days' notice.
+- [x] Rule 42: modelled erroneous order in absence, ambiguity/patent error/omission limited variation, common mistake and notice to all affected parties.
+- [x] Rule 43: modelled matrimonial interim-relief categories, sworn Form 17 application, 25 km/email contact, service, respondent 10-day reply and automatic bar, registrar hearing, judicial order and variation on material change.
+- [x] Rule 44: modelled personal service for divorce/nullity process unless court authorises another method, and continuation of postponed undefended proceedings before another court.
+- [x] Added 27 declarations; inventory now 2,135 declarations, including 1,113 in `RuleSpecificModels.lean`.
+- [ ] Remaining: Rule 41 discontinuance/postponement nuances and costs; Rule 42 complete remedy/notice mechanics; Rule 43 evidence/costs and detailed procedural edge cases; Rule 44 service exceptions and full divorce-action procedure.
