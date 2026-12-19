@@ -14293,6 +14293,8 @@ def Rule37AMayPenaliseNonCompliance (c : Rule37AAdverseCosts) : Prop :=
 
 end SouthAfricanUniformRules
 
+namespace SouthAfricanUniformRules
+
 /-! Negative witnesses for the Rule 49(13) discretionary security route. -/
 example : ∃ s : Rule49AppealSecurityApplication2026,
     ValidRule49AppealSecurityApplication2026 s ∧
@@ -14306,3 +14308,5 @@ example : ∃ s : Rule49AppealSecurityApplication2026,
   refine ⟨⟨False, False, False, False, False⟩, ?_, by simp, by simp⟩
   simp [ValidRule49AppealSecurityApplication2026]
 
+
+end SouthAfricanUniformRules
