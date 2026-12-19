@@ -58,10 +58,10 @@ conversion and are linked to their Gazette source in the amendment register.
 | 37 | Pre-trial conference | 2907 | Partial Rule37 pre-trial conference model |
 | 37A | Judicial case management | 3021 | Partial model |
 | 37B | Administrative archiving | 3220 | Partial model |
-| 38 | Procuring evidence for trial | 3257 | Partial model |
+| 38 | Procuring evidence for trial | 3257 | Partial Rule38 evidence procurement model |
 | 38A | Referral of particular matters for investigation by referee | 3384 | Partial model |
 | 39 | Trial | 3430 | Partial model |
-| 40 | Legal assistance to indigent persons | 3569 | Partial model |
+| 40 | Legal assistance to indigent persons | 3569 | Partial Rule40 indigent litigant legal assistance model |
 | 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Partial model |
 | 41A | Mediation as a dispute resolution mechanism | 3695 | Partial model |
 | 42 | Variation and rescission of orders | 3835 | Partial model |
