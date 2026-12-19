@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2873 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2883 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1691 |
+| lean/RuleSpecificModels.lean | 1701 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 327 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2873** |
+| **Total** | **2883** |
 
 ## Declaration-by-declaration inventory
 
@@ -544,7 +544,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 35 — discovery
 
-**Declarations:** 30  
+**Declarations:** 40  
 **Rule/source references:** [Rule 35, source line 2556](../Uniform-Rules-of-Court.md#L2556)
 
 - structure DiscoveryDemand (L261)
@@ -1749,6 +1749,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule33PostDecisionDirections (L124)
 - def Rule33PostDecisionPowersAvailable (L129)
 - structure Rule33AgreedFactsPointOfLaw (L135)
+- def Rule33MayGiveJudgmentWithoutEvidence (L140)
 
 ### lean/TrialAndRemedialModels.lean — Rule 34 — offers and tenders
 
