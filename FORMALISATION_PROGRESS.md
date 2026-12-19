@@ -1221,3 +1221,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added a page-referenced digest of PD 24M/24S, PD 40A deletion, PD 41 changes, PD 42, PD 43 deletion, PD 44 and new criminal PD 51A/51B.
 - [x] Updated the Division inventory and completion boundary to remove the obsolete statement that the primary PDF had not been retrieved.
 - [ ] Remaining: full page-image proofreading, comparison against prior consolidated Western Cape directions, subsequent-instrument search, formal predicates/negative tests, and complete Division/seat calendars.
+
+
+## Continuation audit — 19 December 2026, source reconciliation
+
+- [x] Confirmed the latest Pages/site-check workflow for documentation head `148691094300bf6449910deb35ef5548ce623100` completed successfully: [run #50491945613](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50491945613).
+- [x] Reconciled `AMENDMENT_REGISTER.md`'s stale historical-source verification tally with the detailed impact map: six older notices have Gazette-reproduction checks and five remain secondary-source-only. No primary-source status was promoted without evidence.
+- [x] Added two explicit historical identity discrepancies to `docs/AMENDMENT_CHRONOLOGY.md`: GN R.2170/R.2171 (Gazette 8405) and the distinction between GN R.3553's recorded effective date and the later Gazette preamble's notice date. The underlying 1982 and 1969 Gazettes still require inspection; no silent normalisation was made.
+- [ ] The remaining completion boundary is unchanged in substance: full primary-source reconciliation, all-form image proofing, exhaustive Rule/subrule semantics, complete local directives, practitioner review and manual deployed-site acceptance are not self-certifiable from this documentation-only batch.
