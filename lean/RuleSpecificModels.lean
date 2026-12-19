@@ -8282,6 +8282,149 @@ theorem rule48_case_requires_r100_or_taxing_master_consent
     r.amountAtIssueAtLeastR100 ∨ r.taxingMasterConsentsToSmallerAmount := h.2
 
 
+
+/-! ## Rule 45 — execution: general, movables, incorporeals and garnishees -/
+
+structure Rule45ExecutionWrit where
+  judgmentExists : Prop
+  judgmentCreditorIssuesWritAtOwnRisk : Prop
+  writSubstantiallyForm18 : Prop
+  costsTaxedOrFixedInWriting : Prop
+  specifiedUntaxedCostsIncludedConditionally : Prop
+  originalAllocatedBillLodgedWithSheriffBeforeSale : Prop
+  sheriffDemandsSatisfaction : Prop
+  debtorPointsOutSufficientMovables : Prop
+  sheriffSearchesIfNoPropertyPointedOut : Prop
+  propertyInventoried : Prop
+  thirdPartyClaimIndemnityAccepted : Prop
+  debtorPersonallyServedOrWrittenAttachmentNotice : Prop
+  returnFiledWithRegistrar : Prop
+  returnAndInventoryCopiedToIssuingParty : Prop
+
+def Rule45WritIssueCompliant (w : Rule45ExecutionWrit) : Prop :=
+  w.judgmentExists ∧ w.judgmentCreditorIssuesWritAtOwnRisk ∧
+    w.writSubstantiallyForm18 ∧ w.costsTaxedOrFixedInWriting
+
+def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
+  w.sheriffDemandsSatisfaction ∧
+    (w.debtorPointsOutSufficientMovables ∨ w.sheriffSearchesIfNoPropertyPointedOut) ∧
+    w.propertyInventoried ∧
+    (w.thirdPartyClaimIndemnityAccepted → w.propertyInventoried) ∧
+    (¬ w.debtorPersonallyServedOrWrittenAttachmentNotice →
+      w.debtorPersonallyServedOrWrittenAttachmentNotice)
+
+def Rule45SheriffReturnCompliant (w : Rule45ExecutionWrit) : Prop :=
+  w.returnFiledWithRegistrar ∧ w.returnAndInventoryCopiedToIssuingParty
+
+structure Rule45MovableSale where
+  propertyAttached : Prop
+  saleByPublicAuctionWherePracticable : Prop
+  highestBidder : Prop
+  dueAdvertisementByExecutionCreditor : Prop
+  atLeastFifteenDaysFromSeizure : Prop
+  perishables : Prop
+  debtorConsentsToImmediateSale : Prop
+  creditorIndemnifiesSheriff : Prop
+  sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale : Prop
+  electronicAndPhysicalAuctionCompliantWithConsumerProtectionAct : Prop
+
+def Rule45MovableSaleCompliant (s : Rule45MovableSale) : Prop :=
+  s.propertyAttached ∧
+    (s.perishables →
+      (s.debtorConsentsToImmediateSale ∨ s.creditorIndemnifiesSheriff)) ∧
+    (¬ s.perishables →
+      (s.saleByPublicAuctionWherePracticable ∧ s.highestBidder ∧
+        s.dueAdvertisementByExecutionCreditor ∧ s.atLeastFifteenDaysFromSeizure)) ∧
+    s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale ∧
+    s.electronicAndPhysicalAuctionCompliantWithConsumerProtectionAct
+
+structure Rule45IncorporealAttachment where
+  assetIsLeaseOrNegotiableSecurity : Prop
+  noticeToRelevantObligorAndCounterparty : Prop
+  sheriffTakesInstrumentIntoPossession : Prop
+  registeredRight : Prop
+  noticeToRegistrarOfDeeds : Prop
+  assetIsOtherIncorporealRight : Prop
+  noticeToAllInterestedParties : Prop
+  titleDocumentTakenOrDiligentSearchCertificate : Prop
+  immovableIncorporealRight : Prop
+  noticeToRelevantDeedsRegistry : Prop
+  warrantExhibitedBeforeEntryAndInventory : Prop
+
+def Rule45IncorporealAttachmentComplete (a : Rule45IncorporealAttachment) : Prop :=
+  (a.assetIsLeaseOrNegotiableSecurity →
+    (a.noticeToRelevantObligorAndCounterparty ∧ a.sheriffTakesInstrumentIntoPossession ∧
+      (a.registeredRight → a.noticeToRegistrarOfDeeds))) ∧
+    (a.assetIsOtherIncorporealRight →
+      (a.noticeToAllInterestedParties ∧
+        a.titleDocumentTakenOrDiligentSearchCertificate ∧
+        (a.immovableIncorporealRight → a.noticeToRelevantDeedsRegistry)))
+
+structure Rule45GarnisheeAttachment where
+  debtOwedOrAccruingToJudgmentDebtor : Prop
+  judgmentCreditorRequestsAttachment : Prop
+  sheriffServesGarnisheeNotice : Prop
+  garnisheePaysSheriff : Prop
+  garnisheeRefusesOrNeglects : Prop
+  creditorCallsGarnisheeToShowCause : Prop
+  garnisheeDisputesPartOnly : Prop
+  admittedPart : Prop
+  garnisheeDisputesEntireDebt : Prop
+  issueTriedOrOtherJustOrder : Prop
+  thirdPartyCessionPreferenceOrRetentionPreserved : Prop
+  sheriffConsidersProceedingsDisproportionate : Prop
+  sheriffSellsDebtOrCedesAtNominalValueWithConsent : Prop
+  writAndIncidentalCostsPaid : Prop
+  writWithdrawn : Prop
+
+def Rule45GarnisheeAttachmentPermitted (g : Rule45GarnisheeAttachment) : Prop :=
+  g.debtOwedOrAccruingToJudgmentDebtor ∧ g.judgmentCreditorRequestsAttachment ∧
+    g.sheriffServesGarnisheeNotice
+
+def Rule45GarnisheeDefaultRemedy (g : Rule45GarnisheeAttachment) : Prop :=
+  g.garnisheeRefusesOrNeglects →
+    (g.creditorCallsGarnisheeToShowCause ∧
+      (g.garnisheeDisputesPartOnly → g.admittedPart) ∧
+      (g.garnisheeDisputesEntireDebt → g.issueTriedOrOtherJustOrder))
+
+def Rule45GarnisheeSafeguards (g : Rule45GarnisheeAttachment) : Prop :=
+  g.thirdPartyCessionPreferenceOrRetentionPreserved ∧
+    (g.sheriffConsidersProceedingsDisproportionate →
+      g.sheriffSellsDebtOrCedesAtNominalValueWithConsent) ∧
+    (g.writAndIncidentalCostsPaid → g.writWithdrawn)
+
+theorem rule45_garnishee_attachment_requires_creditor_request_and_notice
+    (g : Rule45GarnisheeAttachment)
+    (h : Rule45GarnisheeAttachmentPermitted g) :
+    g.judgmentCreditorRequestsAttachment ∧ g.sheriffServesGarnisheeNotice :=
+  ⟨h.2.1, h.2.2⟩
+
+theorem rule45_garnishee_default_requires_show_cause_route
+    (g : Rule45GarnisheeAttachment)
+    (h : Rule45GarnisheeDefaultRemedy g)
+    (hdefault : g.garnisheeRefusesOrNeglects) :
+    g.creditorCallsGarnisheeToShowCause :=
+  (h hdefault).1
+
+structure Rule45ASuspension where
+  applicationMade : Prop
+  courtOrdersSuspension : Prop
+  periodDeemedFitByCourt : Prop
+  appeal : Prop
+  complianceWithSection18OfSuperiorCourtsAct : Prop
+
+def Rule45ASuspensionPermitted (s : Rule45ASuspension) : Prop :=
+  s.applicationMade ∧ s.courtOrdersSuspension ∧ s.periodDeemedFitByCourt ∧
+    (s.appeal → s.complianceWithSection18OfSuperiorCourtsAct)
+
+theorem rule45a_appeal_suspension_requires_section18_compliance
+    (s : Rule45ASuspension)
+    (h : Rule45ASuspensionPermitted s)
+    (happeal : s.appeal) :
+    s.complianceWithSection18OfSuperiorCourtsAct :=
+  h.2.2.2 happeal
+
+
 end SouthAfricanUniformRules
 
 
