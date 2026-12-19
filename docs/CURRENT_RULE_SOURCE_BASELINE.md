@@ -85,6 +85,8 @@ Primary Gazette proof is now complete for these provisions:
 
 Rule 49(6)(a)(iii)–(b) is now modelled separately from the automatic lapsing predicate: either party may apply for an order confirming lapsing; and an appeal or cross-appeal that has lapsed may be reinstated by the court on application by the appellant or cross-appellant and upon good cause shown. The model does not turn either application into an automatic step.
 
+Rule 49(16)–(18) are now modelled against GN R.2642/1987, GG 11045, pp. 28–29: (16) permits notice of appeal under the Patents Act 1978 or Trade Marks Act 1963 to be served on the relevant agent who represented the respondent; (17) applies Rule 49 to statutory appeals from the Supreme Court only to the extent that the statute does not regulate the matter; and (18) preserves the Judge President's discretionary urgent-appeal direction power, conditional on consultation with the parties and specification of the disposal time and manner.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
