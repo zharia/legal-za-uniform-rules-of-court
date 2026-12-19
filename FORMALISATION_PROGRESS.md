@@ -1554,5 +1554,6 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added explicit discovery scope covering relevant documents and recordings, matters not necessarily between the two parties, and possession/control now or previously; added explicit other-party use of undisclosed material, the Road Accident Fund Act section 21 route, former-possession whereabouts and court control over produced documents.
 - [x] Preserved the existing Form 11–15, 20-day discovery, 10-day further-discovery, 5-day inspection, 15-day trial-particulars, authenticity, original-production and post-appearance targeted-production models.
 - [x] Updated the ontology, Rule 35 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,883 declarations across seven modules.
-- [ ] Lean compilation and Pages/provenance/browser validation for Rule 35 are pending.
+- [x] Lean compilation and unfinished-proof checks passed in [run #50511615449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511615449).
+- [ ] Pages/provenance/browser validation is running in [run #50511867158](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511867158).
 - [ ] Rule 35 remains Partial: full privilege boundaries, every discretionary exception, costs, all third-party/cross-rule interactions, Gazette history and adversarial tests remain open.
