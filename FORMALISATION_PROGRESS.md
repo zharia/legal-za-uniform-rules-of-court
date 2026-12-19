@@ -617,3 +617,12 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Proved by Lean that the combined set contains 38 unique identifiers and is a permutation of the active Schedule catalogue.
 - [x] Proved the active catalogue split: 28 active First Schedule entries before separately inserted Form 16B, plus 9 active Second Schedule entries; with Form 16B the current total is 29 + 9 = 38.
 - [ ] This is an identity/availability proof only. It does not establish source currency, exact field transcription, rule compliance, or legal correctness. The source qualifications in forms/FORM_SOURCE_AUDIT.md remain operative.
+
+
+## Continued completion pass — 19 December 2026
+
+- [x] Extended the 38-form work from identifier presence to typed field-slot inventories for every active Schedule form; selected conditional predicates now cover Forms 2A, 8, 12, 13, 16A, 17, 20A, 21, 26 and 27, alongside the dedicated Form 16B and Form 25 models. The remaining gap is complete data typing, requiredness, allowed values, cross-field validation and full Rule semantics for every form.
+- [x] Expanded local directive work beyond the earlier four-Division digest: Free State and Limpopo NCA Rule 31(5) routing, Gauteng 2024 consolidated operations and 2025 mandatory mediation/subsidiary directives have been inventoried and selected requirements modelled. The latest declaration inventory now covers 1,650 Lean declarations across seven modules.
+- [x] Corrected a Gauteng Rule 31(2) route constructor reference that caused the first integrated Lean build to fail. The corrected full seven-module Lean build and unfinished-proof/axiom guard passed in [CI #50423371842](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50423371842).
+- [x] Reconciled the completion boundary with the 38-form field inventories and current local-directive coverage. Updated the Division inventory to record the Western Cape Judge President's 21 August 2026 replacement/addition directions (effective 5 October 2026) and the additional 2026 Gauteng subsidiary directions now present on the official Judiciary index.
+- [ ] The newly identified Western Cape 2026 replacement directions and the remaining 2026 Gauteng subsidiary instruments require primary-source archival, full page transcription and Rule-level modelling. All other open items remain tracked in docs/OUTSTANDING_COMPLETION_BOUNDARY.md.
