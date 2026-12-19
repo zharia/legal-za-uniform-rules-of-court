@@ -1408,7 +1408,10 @@ theorem rule8_security_default_is_not_inferred_without_demand
     ¬ (MayEnterRule8PrincipalCase p ∧
       ¬ p.judgmentAmountAndTaxedCostsPaid) := by
   intro h
-  exact h.1.2.2.2.1 hnoDemand
+  rcases h with ⟨hgate, hnotPaid⟩
+  rcases hgate.2.2 with hpaid | ⟨hdemand, _⟩
+  · exact hnotPaid hpaid
+  · exact hnoDemand hdemand
 
 /-! ## Rule 11 — consolidation of actions -/
 
