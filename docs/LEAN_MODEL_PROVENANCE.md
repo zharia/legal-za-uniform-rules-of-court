@@ -1457,7 +1457,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 8(7) — oral-evidence discretion
 
 **Declarations:** 5
-**Rule/source references:** Rule 8(7), supplied current consolidation; historical and current substitution provenance is tracked in the Rule semantic register.
+**Rule/source references:** [Rule 8(7)](../Uniform-Rules-of-Court.md), supplied current consolidation; historical and current substitution provenance is tracked in the Rule semantic register.
 
 - structure Rule8OralEvidenceDiscretion (L1332)
 - def MayHearRule8OralEvidence (L1336)
