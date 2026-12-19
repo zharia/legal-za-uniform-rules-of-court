@@ -1770,11 +1770,13 @@ def ValidRule49LeaveApplication2026
       (a.reasonsDeliveredLater ∧ a.daysFromReasonsToApplication ≤ 15) ∨
       a.goodCauseExtensionGranted)
 
-theorem rule49_leave_application_has_fifteen_day_route_or_extension
+theorem rule49_leave_application_has_at_judgment_or_fifteen_day_route
     (a : Rule49LeaveApplication2026)
     (h : ValidRule49LeaveApplication2026 a)
     (hMade : a.applicationMade) :
-    a.daysFromOrderToApplication ≤ 15 ∨
+    (a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
+      a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
+      a.daysFromOrderToApplication ≤ 15 ∨
       (a.reasonsDeliveredLater ∧ a.daysFromReasonsToApplication ≤ 15) ∨
       a.goodCauseExtensionGranted := h hMade
 
