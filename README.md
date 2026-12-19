@@ -67,6 +67,11 @@ A successful proof establishes a property of the encoded model. It does not, by 
 
 | Path | Purpose |
 | --- | --- |
+| `AGENTS.md` and `.github/AGENTS.md` | Repository-wide operating model, source hierarchy, milestone sequence, definition of done and CI workflow SOP |
+| `docs/AGENTS.md` | Documentation, evidence-register and status-update SOP |
+| `forms/AGENTS.md` | Schedule/form source proof, schema, Rule traceability and workflow-test SOP |
+| `lean/AGENTS.md` | Lean modelling, provenance, theorem quality and Rule-milestone SOP |
+| `scripts/AGENTS.md` | Deterministic checker, fixtures, diagnostics and milestone-validation SOP |
 | `docs/MASTER_COMPLETION_MATRIX.md` | Canonical M0 object-level inventory for 91 Rules, 38 active forms, 123 amendment instruments and nine Division indexes; includes source, model/test evidence and open-work fields |
 | `docs/HIGH_COURT_SEAT_REGISTER.md` | Gazette-backed register of 9 main and 7 local High Court seats, GN 7648/2026 jurisdiction transition and the stale OCJ Lephalale directory entry |
 | `docs/CIRCUIT_COURT_REGISTER.md` | Section 7 circuit districts by Division, establishing Gazette chains, boundaries and sitting calendars; distinct from main/local seats |
