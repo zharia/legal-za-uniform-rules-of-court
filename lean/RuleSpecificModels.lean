@@ -3676,7 +3676,7 @@ structure Rule4ASubsequentService2026 where
   postalServiceAddressProvided : Prop
   facsimileAddressProvided : Prop
   electronicMailAddressProvided : Prop
-  method : Rule4AServiceMethod2026
+  methods : List Rule4AServiceMethod2026
   serviceEffected : Prop
 
 /-- Rule 4A(1), as substituted by GN R.6975/2025: each channel is tied to
@@ -3684,21 +3684,25 @@ structure Rule4ASubsequentService2026 where
 def ValidRule4ASubsequentService2026
     (s : Rule4ASubsequentService2026) : Prop :=
   s.notInitiatingProcessUnderRule4OneA ∧ s.serviceEffected ∧
-    (match s.method with
-    | .handAtPhysicalServiceAddress => s.physicalServiceAddressProvided
-    | .registeredPostToPostalAddress => s.postalServiceAddressProvided
-    | .facsimileToProvidedAddress => s.facsimileAddressProvided
-    | .emailToProvidedAddress => s.electronicMailAddressProvided)
+    s.methods ≠ [] ∧
+    (∀ method, method ∈ s.methods →
+      match method with
+      | .handAtPhysicalServiceAddress => s.physicalServiceAddressProvided
+      | .registeredPostToPostalAddress => s.postalServiceAddressProvided
+      | .facsimileToProvidedAddress => s.facsimileAddressProvided
+      | .emailToProvidedAddress => s.electronicMailAddressProvided)
 
-theorem rule4a_service_method_requires_its_corresponding_address
+theorem rule4a_each_service_method_requires_its_corresponding_address
     (s : Rule4ASubsequentService2026)
-    (h : ValidRule4ASubsequentService2026 s) :
-    match s.method with
+    (h : ValidRule4ASubsequentService2026 s)
+    (method : Rule4AServiceMethod2026)
+    (hIncluded : method ∈ s.methods) :
+    match method with
     | .handAtPhysicalServiceAddress => s.physicalServiceAddressProvided
     | .registeredPostToPostalAddress => s.postalServiceAddressProvided
     | .facsimileToProvidedAddress => s.facsimileAddressProvided
     | .emailToProvidedAddress => s.electronicMailAddressProvided :=
-  h.2.2
+  h.2.2.2 method hIncluded
 
 
 structure Rule6UrgentOrderReconsideration2026 where
