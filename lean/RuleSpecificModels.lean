@@ -5961,6 +5961,109 @@ theorem rule4_non_sheriff_service_requires_affidavit
   exact h.2
 
 
+
+/-! ## Rule 8 — provisional sentence procedure -/
+
+structure Rule8ProvisionalSentenceSummons where
+  claimIsOfKindForWhichLawAllowsProvisionalSentence : Prop
+  summonsSubstantiallyInForm3 : Prop
+  appearancePeriodAtLeastTenRule1DaysAfterService : Prop
+  issuedByRegistrar : Prop
+  rule17Subrules3And4RequirementsMet : Prop
+  allFoundingDocumentsAnnexedAndServed : Prop
+
+def Rule8ValidSummons (s : Rule8ProvisionalSentenceSummons) : Prop :=
+  s.claimIsOfKindForWhichLawAllowsProvisionalSentence ∧
+    s.summonsSubstantiallyInForm3 ∧
+    s.appearancePeriodAtLeastTenRule1DaysAfterService ∧
+    s.issuedByRegistrar ∧
+    s.rule17Subrules3And4RequirementsMet ∧
+    s.allFoundingDocumentsAnnexedAndServed
+
+theorem rule8_summons_requires_at_least_ten_days
+    (s : Rule8ProvisionalSentenceSummons)
+    (h : Rule8ValidSummons s) :
+    s.appearancePeriodAtLeastTenRule1DaysAfterService := h.2.2.1
+
+structure Rule8SetDownAndDefence where
+  setDownBeforeNoonOnCourtDayBeforeHearing : Prop
+  defendantAppearsOnNamedDay : Prop
+  defendantAdmitsLiability : Prop
+  defendantDeniesLiability : Prop
+  disputeAffidavitDeliveredByNoonOnCourtDayBefore : Prop
+  disputeGroundsSetOutInAffidavit : Prop
+  plaintiffGivenReasonableReplyOpportunity : Prop
+
+def Rule8ValidDisputeAffidavit (d : Rule8SetDownAndDefence) : Prop :=
+  d.disputeAffidavitDeliveredByNoonOnCourtDayBefore ∧
+    d.disputeGroundsSetOutInAffidavit ∧
+    d.plaintiffGivenReasonableReplyOpportunity
+
+theorem rule8_dispute_affidavit_requires_grounded_timely_delivery
+    (d : Rule8SetDownAndDefence)
+    (h : Rule8ValidDisputeAffidavit d) :
+    d.disputeAffidavitDeliveredByNoonOnCourtDayBefore ∧
+      d.disputeGroundsSetOutInAffidavit := ⟨h.1, h.2.1⟩
+
+structure Rule8AdmissionForFinalJudgment where
+  liabilityAdmittedAtHearing : Prop
+  priorAdmissionFiledWithRegistrar : Prop
+  admissionSignedByDefendant : Prop
+  witnessedByDefendantAttorneyNotOpposingParty : Prop
+  alternativelyVerifiedByAffidavit : Prop
+
+def Rule8AdmissionSupportsFinalJudgment
+    (a : Rule8AdmissionForFinalJudgment) : Prop :=
+  a.liabilityAdmittedAtHearing ∨
+    (a.priorAdmissionFiledWithRegistrar ∧
+      a.admissionSignedByDefendant ∧
+      (a.witnessedByDefendantAttorneyNotOpposingParty ∨
+        a.alternativelyVerifiedByAffidavit))
+
+structure Rule8RefusalAndSecurity where
+  courtRefusesProvisionalSentence : Prop
+  courtOrdersPleaWithinStatedTime : Prop
+  plaintiffMustFurnishSecurityOnDemand : Prop
+  securitySatisfactoryToRegistrar : Prop
+  defendantPaidJudgmentAndTaxedCosts : Prop
+  plaintiffFailedToFurnishSecurityOnDemand : Prop
+
+def Rule8MayEnterPrincipalCase (s : Rule8RefusalAndSecurity) : Prop :=
+  s.defendantPaidJudgmentAndTaxedCosts ∨
+    s.plaintiffFailedToFurnishSecurityOnDemand
+
+theorem rule8_principal_case_entry_requires_payment_or_security_default
+    (s : Rule8RefusalAndSecurity)
+    (h : Rule8MayEnterPrincipalCase s) :
+    s.defendantPaidJudgmentAndTaxedCosts ∨
+      s.plaintiffFailedToFurnishSecurityOnDemand := h
+
+structure Rule8PrincipalCaseNotice where
+  entitledAndWishesToEnterPrincipalCase : Prop
+  noticeDeliveredWithinTwoMonthsOfProvisionalSentence : Prop
+  pleaDeliveredWithinTenDaysAfterNotice : Prop
+  noticeNotDelivered : Prop
+  pleaNotDelivered : Prop
+  provisionalSentenceBecomesFinal : Prop
+  plaintiffSecurityLapses : Prop
+
+def Rule8PrincipalCaseCompliance (p : Rule8PrincipalCaseNotice) : Prop :=
+  p.entitledAndWishesToEnterPrincipalCase →
+    (p.noticeDeliveredWithinTwoMonthsOfProvisionalSentence ∧
+      p.pleaDeliveredWithinTenDaysAfterNotice)
+
+def Rule8DefaultConsequence (p : Rule8PrincipalCaseNotice) : Prop :=
+  (p.noticeNotDelivered ∨ p.pleaNotDelivered) →
+    (p.provisionalSentenceBecomesFinal ∧ p.plaintiffSecurityLapses)
+
+theorem rule8_failure_to_give_notice_or_plea_makes_sentence_final
+    (p : Rule8PrincipalCaseNotice)
+    (h : Rule8DefaultConsequence p)
+    (hdefault : p.noticeNotDelivered ∨ p.pleaNotDelivered) :
+    p.provisionalSentenceBecomesFinal ∧ p.plaintiffSecurityLapses :=
+  h hdefault
+
+
 end SouthAfricanUniformRules
 
 
