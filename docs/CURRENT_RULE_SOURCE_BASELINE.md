@@ -217,3 +217,10 @@ The validity predicate now requires the registrar actually to make a copy of the
 - hard copy: where requested, the prescribed copy charge must be paid and the hard copy made available.
 
 Positive executable examples cover all three channels. Negative examples reject no channel selected, an unpaid hard-copy charge, and a failure to provide the selected e-Justice route. Rule 53(3)(b)'s return of necessary portions remains a separate obligation and permits e-Justice where operational, email or hard-copy lodgement. Source: GN R.6975/2025, GG 53897, p. 39.
+
+
+## Rule 53 — GN R.6975/2025 page-image proof
+
+**Closed for the 2026 amendment text:** Gazette pp. 38–39 were inspected as page images and compared with the extracted text and current Rule 53 model. Page 38 confirms the substituted Rule 53(1) scope, service recipients, and the opening of paragraph (1)(b)'s 15-day record-and-reasons dispatch obligation. Page 39 confirms the completion of paragraph (1)(b), the replacement Rule 53(3)(a)(i)–(iii) e-Justice/email/hard-copy channels, the applicant's return of necessary record portions under (3)(b), and the transcription-cost allocation under (3)(c). The superseded bracketed text is distinguished from the inserted operative text. No discrepancy was identified in these two pages between the Gazette image and the working transcription/model.
+
+This closes only the page-image comparison for the 2026 amendment text on pp. 38–39. It does not close the historical 1967/1987/2015/2023 amendment chain or independent legal review.
