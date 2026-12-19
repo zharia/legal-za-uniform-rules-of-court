@@ -3643,6 +3643,7 @@ structure Rule49NoticeOfAppealAndCrossAppeal2026 where
   crossAppealNoticeDelivered : Prop
   daysFromNoticeOfAppealToCrossAppeal : Nat
   goodCauseExtensionForCrossAppeal : Prop
+  crossAppealUsesAppealProcedureMutatisMutandis : Prop
   noticeOfAppealIdentifiesPartJudgmentOrOrder : Prop
   noticeOfAppealIdentifiesVariationSought : Prop
   crossAppealIdentifiesPartJudgmentOrOrder : Prop
@@ -3657,7 +3658,8 @@ def ValidRule49NoticeOfAppealAndCrossAppeal2026
   (n.crossAppealNoticeDelivered →
     (n.noticeOfAppealDeliveredToAllParties ∧
       (n.daysFromNoticeOfAppealToCrossAppeal ≤ 10 ∨
-        n.goodCauseExtensionForCrossAppeal))) ∧
+        n.goodCauseExtensionForCrossAppeal) ∧
+      n.crossAppealUsesAppealProcedureMutatisMutandis) ∧
   (n.noticeOfAppealDeliveredToAllParties →
     (n.noticeOfAppealIdentifiesPartJudgmentOrOrder ∧
       n.noticeOfAppealIdentifiesVariationSought)) ∧
