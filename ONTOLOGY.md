@@ -535,6 +535,26 @@ Rule 32 creates a post-plea, claim-specific summary-judgment procedure. Its onto
 
 The Lean model distinguishes these routes, but remains partial. In particular, every exception, discretionary factor, cross-rule interaction, and amendment-source detail has not yet been exhaustively formalised or independently verified.
 
+### Discovery, inspection and production — Rule 35
+
+Rule 35 establishes staged documentary discovery and production duties. The ontology distinguishes initial discovery from later inspection, trial-document particulars, authenticity notices, original production and targeted production requests.
+
+- **Discovery demand:** in an action, a party may give written notice after close of pleadings (or with a judge's leave) requiring discovery on oath within 20 days of documents and tape recordings relevant to any matter in question, including material not confined to an issue between the demanding and disclosing parties, if in the other's possession or control now or previously.
+- **Discovery affidavit (Form 11):** the affidavit separately schedules documents in possession/control, documents subject to a valid objection to produce, and documents formerly held but no longer held. Bundles may be specified by nature if initialled and consecutively numbered. Witness statements taken for the proceedings, attorney-client and attorney-advocate communications, pleadings, affidavits and notices in the action are omitted from the schedules.
+- **Further discovery:** a party believing additional relevant material exists may require inspection under subrule (6), or an oath within 10 days that it is not held, with known whereabouts stated.
+- **Non-disclosure:** the defaulting party may not use an undisclosed document at trial without leave on appropriate terms; another party is not barred from using it.
+- **Special discovery routes:** Road Accident Fund actions permit Form 12 discovery against the specified driver/owner/insurer/employer categories, including the section 21 extension; a cessionary plaintiff's defendant has corresponding rights against the cedent.
+- **Inspection (Forms 13 and 14):** Form 13 notice triggers a Form 14 time notice within five days; inspection is arranged within five days after that notice and may occur over five days during normal business hours, with copying/transcription rights. Bankers' and constantly used business books are inspected at usual custody. Failure to produce bars trial use absent good cause.
+- **Default and sanctions:** a court may order compliance; continued non-compliance may result in dismissal of a claim or striking out a defence.
+- **Trial particulars and authenticity:** Rule 35(8) requires document particulars not less than 15 days before trial. Rule 35(9) permits a 10-day notice to admit execution/authenticity; failure to admit can affect proof and costs.
+- **Original and judicial production:** non-privileged originals may be required on at least five days' notice (or during hearing with leave). The court may order production under oath and determine how produced material is dealt with.
+- **Pleading references and targeted production:** Form 15 may require production/inspection, a reasoned objection within 10 days, or sworn non-possession/whereabouts within 10 days. After appearance to defend, clearly specified documents relevant to reasonably anticipated issues may be sought for inspection within five days or an objection/non-possession response within 10 days.
+- **Applications and definitions:** discovery provisions apply to applications as the court directs. For Rules 35 and 38, "document" includes electronic matter and ECTA data messages; "tape recording" includes audio, film, magnetic and other visual/sound/information recordings.
+
+**Canonical relationships:** `demandsDiscoveryOf`, `disclosesUnderOath`, `schedulesDocumentsByStatus`, `objectsToProductionOf`, `identifiesFormerPossessionOf`, `requestsFurtherDiscoveryFrom`, `makesAvailableForInspection`, `admitsAuthenticityOf`, `producesOriginalAtHearing`, `ordersProductionUnderOath`, and `precludesUseAfterNonCompliance`.
+
+The current models are partial. Privilege boundaries, all discretionary exceptions, costs, the full cross-rule and third-party interactions, and amendment-source verification remain open.
+
 ### Offers, tenders and settlement consequences — Rule 34
 
 Rule 34 formalises settlement offers and tenders across actions, including specified third-party and contribution situations. The ontology distinguishes the offer, its notice, acceptance, performance and later cost consequences:
