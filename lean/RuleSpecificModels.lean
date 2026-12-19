@@ -4554,6 +4554,117 @@ theorem rule53_record_dispatch_rejects_day_after_court_day_deadline :
         recordAndReasonsSentToRegistrar := true
         applicantNotifiedOfDispatch := true } = false := by native_decide
 
+/-! Rule 53(2), (4)–(7): notice contents, amendment, opposition,
+    replying affidavits and imported Rule 6 set-down procedure.
+    The time limits use Rule 1's default day computation as represented by
+    ruleCourtDayDeadlineSpecification. -/
+
+inductive Rule53OppositionNoticeTrigger
+  | originalNotice
+  | amendedNotice
+  deriving DecidableEq, Repr
+
+structure Rule53ReviewProcedure2026 where
+  decisionOrProceedingsIdentified : Prop
+  supportingAffidavitSetsOutGroundsFactsAndCircumstances : Prop
+  registrarMadeRecordAvailable : Prop
+  applicantAmendsNoticeOrSupportingAffidavit : Prop
+  daysFromRecordAvailabilityToAmendment : Nat
+  amendmentNoticeAndAccompanyingAffidavitDelivered : Prop
+  opponentDesiresToOppose : Prop
+  oppositionNoticeTrigger : Rule53OppositionNoticeTrigger
+  daysFromOppositionTriggerReceiptToOppositionNotice : Nat
+  oppositionNoticeDelivered : Prop
+  opponentAppointedPhysicalAddressWithin25Km : Prop
+  opponentEmailAddressAvailable : Prop
+  opponentAppointedEmailAddressWhenAvailable : Prop
+  opponentPostalOrFaxAddressAvailable : Prop
+  opponentStatedPostalOrFaxAddressWhenAvailable : Prop
+  opponentDesiresToDeliverAnsweringAffidavit : Prop
+  daysFromExpiryOfSubrule4WindowToAnsweringAffidavit : Nat
+  answeringAffidavitDelivered : Prop
+  answeringAffidavitServedOnApplicant : Prop
+  applicantDeliversReplyingAffidavit : Prop
+  daysFromAnsweringAffidavitServiceToReply : Nat
+  courtPermitsFurtherAffidavits : Prop
+  furtherAffidavitDelivered : Prop
+  reviewProceedingsSetDown : Prop
+  rule6SetDownProcedureAppliedMutatisMutandis : Prop
+
+def ValidRule53ReviewProcedure2026 (r : Rule53ReviewProcedure2026) : Prop :=
+  r.decisionOrProceedingsIdentified ∧
+  r.supportingAffidavitSetsOutGroundsFactsAndCircumstances ∧
+  (r.registrarMadeRecordAvailable →
+    (r.applicantAmendsNoticeOrSupportingAffidavit →
+      (r.daysFromRecordAvailabilityToAmendment ≤ 10 ∧
+        r.amendmentNoticeAndAccompanyingAffidavitDelivered))) ∧
+  (r.opponentDesiresToOppose →
+    (r.daysFromOppositionTriggerReceiptToOppositionNotice ≤ 15 ∧
+      r.oppositionNoticeDelivered ∧
+      r.opponentAppointedPhysicalAddressWithin25Km ∧
+      (r.opponentEmailAddressAvailable →
+        r.opponentAppointedEmailAddressWhenAvailable) ∧
+      (r.opponentPostalOrFaxAddressAvailable →
+        r.opponentStatedPostalOrFaxAddressWhenAvailable) ∧
+      (r.opponentDesiresToDeliverAnsweringAffidavit →
+        (r.daysFromExpiryOfSubrule4WindowToAnsweringAffidavit ≤ 30 ∧
+          r.answeringAffidavitDelivered)))) ∧
+  (r.applicantDeliversReplyingAffidavit →
+    (r.answeringAffidavitServedOnApplicant ∧
+      r.daysFromAnsweringAffidavitServiceToReply ≤ 10)) ∧
+  (r.furtherAffidavitDelivered → r.courtPermitsFurtherAffidavits) ∧
+  (r.reviewProceedingsSetDown →
+    r.rule6SetDownProcedureAppliedMutatisMutandis)
+
+theorem rule53_subrule2_requires_identification_and_supporting_affidavit
+    (r : Rule53ReviewProcedure2026)
+    (h : ValidRule53ReviewProcedure2026 r) :
+    r.decisionOrProceedingsIdentified ∧
+      r.supportingAffidavitSetsOutGroundsFactsAndCircumstances := by
+  exact ⟨h.1, h.2.1⟩
+
+theorem rule53_subrule4_amendment_is_limited_to_ten_days
+    (r : Rule53ReviewProcedure2026)
+    (h : ValidRule53ReviewProcedure2026 r)
+    (hRecord : r.registrarMadeRecordAvailable)
+    (hAmend : r.applicantAmendsNoticeOrSupportingAffidavit) :
+    r.daysFromRecordAvailabilityToAmendment ≤ 10 ∧
+      r.amendmentNoticeAndAccompanyingAffidavitDelivered := by
+  exact (h.2.2.1 hRecord) hAmend
+
+theorem rule53_subrule5_opposition_notice_is_limited_to_fifteen_days
+    (r : Rule53ReviewProcedure2026)
+    (h : ValidRule53ReviewProcedure2026 r)
+    (hOpposes : r.opponentDesiresToOppose) :
+    r.daysFromOppositionTriggerReceiptToOppositionNotice ≤ 15 ∧
+      r.oppositionNoticeDelivered ∧
+      r.opponentAppointedPhysicalAddressWithin25Km := by
+  have hOpposition := h.2.2.2.1 hOpposes
+  exact ⟨hOpposition.1, hOpposition.2.1, hOpposition.2.2.1⟩
+
+theorem rule53_subrule7_imports_rule6_setdown_procedure
+    (r : Rule53ReviewProcedure2026)
+    (h : ValidRule53ReviewProcedure2026 r)
+    (hSetDown : r.reviewProceedingsSetDown) :
+    r.rule6SetDownProcedureAppliedMutatisMutandis := by
+  exact h.2.2.2.2.2.2 hSetDown
+
+def rule53ApplicantAmendmentDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 53 4 10
+    "date the registrar makes the record available to the applicant"
+
+def rule53OppositionNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 53 5 15
+    "date the opponent receives the notice of motion or amended notice"
+
+def rule53OppositionAffidavitDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 53 5 30
+    "expiry of the applicant's Rule 53(4) amendment period"
+
+def rule53ReplyAffidavitDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 53 6 10
+    "date the applicant is served with the answering affidavit under Rule 6(5)(e)"
+
 structure Rule62CourtFileAndBundle2026 where
   moreThanOneJudgeHearsMatter : Prop
   additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits : Prop
