@@ -9593,6 +9593,8 @@ structure Rule45MovableDistribution where
   priorHypothecPreserved : Prop
   writsRankProRataSubjectToRule46Preference : Prop
   otherSheriffsSentSaleNoticeAtLeastTenDaysBefore : Prop
+  electronicAuctionUsedSimultaneouslyWithPhysicalAuction : Prop
+  electronicSaleNoticeCompliesWithConsumerProtectionAct : Prop
   anotherSheriffPresentsAttachmentRankingCertificate : Prop
   certificatesOfOtherAttachmentsAndCreditorRankingAccepted : Prop
   surplusRemains : Prop
@@ -9608,6 +9610,8 @@ def Rule45MovableDistributionCompliant (d : Rule45MovableDistribution) : Prop :=
     (d.writsLodgedWithSheriffBySaleDay →
       d.writsRankProRataSubjectToRule46Preference) ∧
     d.otherSheriffsSentSaleNoticeAtLeastTenDaysBefore ∧
+    (d.electronicAuctionUsedSimultaneouslyWithPhysicalAuction →
+      d.electronicSaleNoticeCompliesWithConsumerProtectionAct) ∧
     (d.anotherSheriffPresentsAttachmentRankingCertificate →
       d.certificatesOfOtherAttachmentsAndCreditorRankingAccepted) ∧
     (d.surplusRemains → d.surplusPaidToJudgmentDebtor) ∧
