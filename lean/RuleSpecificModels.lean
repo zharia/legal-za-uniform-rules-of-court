@@ -9891,12 +9891,13 @@ def Rule49CurrentLeaveApplicationCompliant (a : Rule49CivilAppealCurrent2026) : 
       a.goodCauseExtensionGranted)
 
 def Rule49CurrentSetDownCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
-  (a.appellantSetDownApplicationWithinSixtyDays ∧
-    (a.appellantLegalRepresentativePhysicalAndEmailAddressProvided ∨
+  (a.appellantSetDownApplicationWithinSixtyDays →
+    ((a.appellantLegalRepresentativePhysicalAndEmailAddressProvided ∨
       (a.unrepresentedAppellantResidentialAddressProvided ∧
         a.unrepresentedAppellantEmailProvidedIfAvailable)) ∧
-    a.everyOtherPartyNameAndAddressProvided) ∨
-  (a.respondentSetDownApplicationWithinTenDaysAfterSixty)
+      a.everyOtherPartyNameAndAddressProvided)) ∧
+  (¬ a.appellantSetDownApplicationWithinSixtyDays →
+    a.respondentSetDownApplicationWithinTenDaysAfterSixty)
 
 def Rule49CurrentLapseCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
   a.noPartyAppliesForSetDown →
@@ -10023,7 +10024,9 @@ structure Rule50MagistratesAppealCurrent2026 where
   eJusticeOperational : Prop
   oneRecordCopyFiledAndServed : Prop
   twoRecordCopiesFiledWhenEJusticeUnavailable : Prop
-  extraCopiesForMoreThanTwoJudgesOnRegistrarRequest : Prop
+  appealHeardByMoreThanTwoJudges : Prop
+  registrarRequestsAdditionalCopies : Prop
+  additionalCopiesProvided : Prop
   recordCompleteAndIndexed : Prop
   recordCertifiedByFilerOrPreparer : Prop
   recordDoubleSpacedAndSequentiallyPaginated : Prop
@@ -10046,7 +10049,8 @@ def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop
   (a.eJusticeOperational → a.oneRecordCopyFiledAndServed) ∧
     (¬ a.eJusticeOperational →
       (a.twoRecordCopiesFiledWhenEJusticeUnavailable ∧
-        a.extraCopiesForMoreThanTwoJudgesOnRegistrarRequest)) ∧
+        ((a.appealHeardByMoreThanTwoJudges ∧ a.registrarRequestsAdditionalCopies) →
+          a.additionalCopiesProvided))) ∧
     a.recordCompleteAndIndexed ∧ a.recordCertifiedByFilerOrPreparer ∧
     a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.everyTenthLineNumbered ∧
     a.formalDocumentsOmittedAndListed
@@ -10076,7 +10080,9 @@ structure Rule51CriminalAppealCurrent2026 where
   appellantOrRepresentativeProvidedEmail : Prop
   noticeServedByEmail : Prop
   noticeServedBySheriffOrStateAuthorisedPerson : Prop
-  registeredPostUsedOnlyWhenNoOtherMeans : Prop
+  addressForServiceProvided : Prop
+  noOtherMeansAvailable : Prop
+  registeredPostUsed : Prop
   section309CNoticeRequired : Prop
   eJusticeOperationalForNotice : Prop
   noticeSentThroughEJusticeOrEmail : Prop
@@ -10085,12 +10091,15 @@ structure Rule51CriminalAppealCurrent2026 where
   correctionalCentreHeadHandsHardCopyToAppellant : Prop
 
 def Rule51CurrentNoticeServiceCompliant (a : Rule51CriminalAppealCurrent2026) : Prop :=
-  (a.eJusticeOperationalAndAppellantHasAccess → a.noticeServedThroughEJustice) ∧
-    (a.appellantOrRepresentativeProvidedEmail → a.noticeServedByEmail) ∧
-    (¬ a.eJusticeOperationalAndAppellantHasAccess ∧
-      ¬ a.appellantOrRepresentativeProvidedEmail →
-      (a.noticeServedBySheriffOrStateAuthorisedPerson ∨
-        a.registeredPostUsedOnlyWhenNoOtherMeans))
+  (a.noticeServedThroughEJustice →
+    a.eJusticeOperationalAndAppellantHasAccess) ∧
+  (a.noticeServedByEmail → a.appellantOrRepresentativeProvidedEmail) ∧
+  (a.noticeServedBySheriffOrStateAuthorisedPerson →
+    a.addressForServiceProvided) ∧
+  (a.registeredPostUsed →
+    (a.noOtherMeansAvailable ∧ a.addressForServiceProvided)) ∧
+  (a.noticeServedThroughEJustice ∨ a.noticeServedByEmail ∨
+    a.noticeServedBySheriffOrStateAuthorisedPerson ∨ a.registeredPostUsed)
 
 def Rule51CurrentSection309CNoticeCompliant
     (a : Rule51CriminalAppealCurrent2026) : Prop :=
@@ -10116,7 +10125,7 @@ structure Rule52SupremeCourtAppealCurrent2026 where
   appellantAndStateAgreeToAbbreviatedRecord : Prop
   abbreviatedRecordCopyCertified : Prop
   supremeCourtMayRequireWholeRecord : Prop
-  appellantPaysPrescribedCopyFeeOrUnableToPay : Prop
+  appellantPaysPrescribedCopyFee : Prop
   registrarFindsAppellantUnableToPay : Prop
   appellantReceivesElectronicRecordCopy : Prop
   appellantIncarcerated : Prop
@@ -10131,7 +10140,7 @@ def Rule52CurrentRecordTransmissionCompliant
     (r.appellantAndStateAgreeToAbbreviatedRecord →
       r.abbreviatedRecordCopyCertified) ∧
     r.supremeCourtMayRequireWholeRecord ∧
-    r.appellantPaysPrescribedCopyFeeOrUnableToPay ∧
+    (r.appellantPaysPrescribedCopyFee ∨ r.registrarFindsAppellantUnableToPay) ∧
     r.appellantReceivesElectronicRecordCopy ∧
     (r.appellantIncarcerated →
       (r.hardCopyServedOnCorrectionalCentreHead ∧
