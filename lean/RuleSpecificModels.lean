@@ -11067,4 +11067,25 @@ theorem rule41a_defendant_notice_requires_form27_and_concise_reasons
   exact ⟨hn.2.2.1, hn.2.2.2⟩
 
 
+
+/-! ## Rule 9 — repealed-rule status and source-proof boundary -/
+
+structure Rule9RepealStatusEvidence where
+  currentConsolidatedTextMarksRule9Repealed : Prop
+  repealNoticeIdentifiedAsGNR2094_1985 : Prop
+  originalGazetteNoticeImageVerified : Prop
+
+def Rule9RepealStatusRecorded (e : Rule9RepealStatusEvidence) : Prop :=
+  e.currentConsolidatedTextMarksRule9Repealed ∧
+    e.repealNoticeIdentifiedAsGNR2094_1985
+
+def Rule9PrimaryRepealSourceVerified (e : Rule9RepealStatusEvidence) : Prop :=
+  Rule9RepealStatusRecorded e ∧ e.originalGazetteNoticeImageVerified
+
+theorem rule9_is_not_modelled_as_current_operative_text
+    (e : Rule9RepealStatusEvidence)
+    (h : Rule9RepealStatusRecorded e) :
+    e.currentConsolidatedTextMarksRule9Repealed := h.1
+
+
 end SouthAfricanUniformRules
