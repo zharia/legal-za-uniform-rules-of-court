@@ -224,3 +224,8 @@ The current Rule 54 model now captures the GN R.7531/2026 replacement effective 
 ### 19 December 2026 — Rule 47 security for costs lifecycle
 
 Expanded the model to cover registrar determination/finality where only amount is disputed; on-notice court applications for liability/default; security and stay orders; discretionary dismissal/striking/other orders after unreasonable non-compliance; default form/amount/manner directions; and registrar increases on application, insufficiency and notice to interested parties. Eight declarations were added; inventory: 2,514. Full costs discretion and source-chain review remain open.
+
+
+### 19 December 2026 — Rule 1 definition semantics
+
+Added an explicit 16-term Rule 1 definition fact model with proofs for the delivery rule (service of copies plus filing the original), attorney inclusion in party references, assistant-registrar inclusion and court-day exclusions. The existing deadline engine continues to handle court-day counting; the 2025 class-action definition remains separately modelled. Six declarations added; inventory: 2,520. Full later-amendment definition reconciliation remains open.
