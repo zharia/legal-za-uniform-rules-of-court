@@ -2661,20 +2661,23 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 2 — sittings, term boundaries and recess
 
-**Declarations:** 12  
+**Declarations:** 15  
 **Rule/source references:** [GN R.1343/2019, GG 42773, 18 October 2019, effective 22 November 2019, Rule 2(1)–(5), pp. 30–31](https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf)
 
 - structure Rule2CourtSittings (L5576)
-- def ValidRule2CourtSittings (L5601)
-- theorem rule2_terms_notice_requires_publication_and_posting (L5623)
-- theorem rule2_non_court_start_moves_to_next_court_day (L5631)
-- theorem rule2_non_court_end_moves_to_preceding_court_day (L5639)
-- theorem rule2_recess_preserves_minimum_judicial_availability (L5647)
-- theorem rule2_other_time_direction_requires_threshold (L5659)
-- theorem rule2_other_place_direction_requires_threshold_and_statutory_route (L5667)
-- def Rule2MayDirectAtOtherTime (L5680)
-- def Rule2MayDirectAtOtherPlace (L5685)
-- theorem rule2_other_time_threshold_confers_discretionary_power (L5688)
-- theorem rule2_other_place_threshold_confers_discretionary_power (L5693)
+- def ValidRule2CourtSittings (L5603)
+- theorem rule2_terms_notice_requires_publication_and_posting (L5626)
+- theorem rule2_non_court_start_moves_to_next_court_day (L5634)
+- theorem rule2_non_court_end_moves_to_preceding_court_day (L5642)
+- theorem rule2_recess_preserves_minimum_judicial_availability (L5650)
+- theorem rule2_other_time_direction_requires_threshold (L5662)
+- theorem rule2_other_place_direction_requires_threshold_and_statutory_route (L5670)
+- def Rule2MayDirectAtOtherTime (L5684)
+- def Rule2MayDirectAtOtherTimeDuringRecess (L5689)
+- def Rule2MayDirectAtOtherPlace (L5693)
+- theorem rule2_other_time_threshold_confers_discretionary_power (L5696)
+- theorem rule2_directed_business_requires_sitting_and_discharge (L5701)
+- theorem rule2_recess_is_within_alternative_time_discretion (L5710)
+- theorem rule2_other_place_threshold_confers_discretionary_power (L5717)
 
 **Proof boundary:** the model captures the 2019 substituted Rule 2 text, not the full pre-2019 amendment chain. Court-day computation is delegated to Rule 1 and the public-holiday calendar. The declarations prove only the encoded implications and permissions.
