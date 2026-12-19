@@ -43,6 +43,7 @@ The following terms are the ontology's root vocabulary. The definitions below pr
 | PDF | Portable document format preserving the exact format, including font and colour, irrespective of application platform. | File format |
 | registered user | A person or entity registered to use the e-Justice system. | User role |
 | service desk | A registrar-controlled service point assisting litigants and members of the public with e-Justice filing, service, lodging or access. | Administrative service |
+| sign | Affixing or appending a signature, including a qualifying electronic signature, as defined by Rule 1 and the Electronic Communications and Transactions Act. | Authentication act |
 | judge | A judge sitting otherwise than in open court. | Judicial actor / capacity |
 | Master | The Master of the High Court as defined in the Administration of Estates Act, 1965 (Act 66 of 1965). | Office-holder / institution |
 | mutatis mutandis | “Subject to the necessary changes”. | Interpretive instruction |
