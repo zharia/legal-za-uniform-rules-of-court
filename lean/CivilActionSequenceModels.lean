@@ -325,4 +325,123 @@ def MayApplyForSummaryJudgment (a : SummaryJudgmentApplication) : Prop :=
   a.defendantHasDeliveredPlea ∧ a.daysAfterPlea ≤ 15 ∧
     a.applicationDelivered
 
+
+/-! ## Rule 31 — confession formalities, registrar discretion and rescission routes -/
+
+structure Rule31Confession where
+  divorceOrNullityAction : Bool
+  signedPersonallyByDefendant : Prop
+  witnessedByDefendantAttorney : Prop
+  witnessingAttorneyAlsoActsForPlaintiff : Bool
+  verifiedByAffidavit : Prop
+  furnishedToPlaintiff : Prop
+
+def ValidRule31Confession (c : Rule31Confession) : Prop :=
+  c.divorceOrNullityAction = false ∧
+  c.signedPersonallyByDefendant ∧
+  (c.witnessedByDefendantAttorney ∧
+    c.witnessingAttorneyAlsoActsForPlaintiff = false ∨
+    c.verifiedByAffidavit) ∧
+  c.furnishedToPlaintiff
+
+theorem rule31_confession_requires_independent_witness_or_affidavit
+    (c : Rule31Confession) (h : ValidRule31Confession c) :
+    (c.witnessedByDefendantAttorney ∧
+      c.witnessingAttorneyAlsoActsForPlaintiff = false) ∨
+      c.verifiedByAffidavit := h.2.2.1
+
+structure Rule31HearingSetDown where
+  claimIsNotDebtOrLiquidatedDemand : Prop
+  defendantInDefault : Prop
+  defaultIsFailureToGiveNoticeOfIntentionToDefend : Bool
+  plaintiffSetsDown : Prop
+  noticeOfSetDownGiven : Prop
+  daysNotice : Nat
+  evidenceHeard : Prop
+
+def ValidRule31HearingSetDown (s : Rule31HearingSetDown) : Prop :=
+  s.claimIsNotDebtOrLiquidatedDemand ∧ s.defendantInDefault ∧
+  s.plaintiffSetsDown ∧
+  (s.defaultIsFailureToGiveNoticeOfIntentionToDefend = true ∨
+    (s.noticeOfSetDownGiven ∧ s.daysNotice ≥ 5)) ∧
+  s.evidenceHeard
+
+theorem rule31_nonliquidated_default_requires_evidence
+    (s : Rule31HearingSetDown) (h : ValidRule31HearingSetDown s) :
+    s.evidenceHeard := h.2.2.2.2
+
+inductive Rule31RegistrarDisposition
+  | grantAsRequested
+  | grantPartOrAmendedTerms
+  | refuse
+  | postpone
+  | requestSubmissions
+  | requireOpenCourtHearing
+  deriving DecidableEq, Repr
+
+structure Rule31RegistrarApplication where
+  allClaimsAreDebtOrLiquidatedDemand : Prop
+  writtenApplicationToRegistrar : Prop
+  defaultOfPlea : Prop
+  fiveDaysNoticeOfIntention : Prop
+  residentialPropertySpeciallyExecutable : Prop
+  disposition : Rule31RegistrarDisposition
+
+def ValidRule31RegistrarApplication (a : Rule31RegistrarApplication) : Prop :=
+  a.allClaimsAreDebtOrLiquidatedDemand ∧
+  a.writtenApplicationToRegistrar ∧
+  (a.defaultOfPlea → a.fiveDaysNoticeOfIntention)
+
+def Rule31RegistrarMustReferToCourt (a : Rule31RegistrarApplication) : Prop :=
+  a.residentialPropertySpeciallyExecutable
+
+theorem rule31_residential_execution_must_be_referred
+    (a : Rule31RegistrarApplication)
+    (h : Rule31RegistrarMustReferToCourt a) :
+    a.residentialPropertySpeciallyExecutable := h
+
+structure Rule31RegistrarReconsideration where
+  partyDissatisfied : Prop
+  daysSinceKnowledge : Nat
+  matterSetDownForReconsideration : Prop
+
+def ValidRule31RegistrarReconsideration
+    (r : Rule31RegistrarReconsideration) : Prop :=
+  r.partyDissatisfied ∧ r.daysSinceKnowledge ≤ 20 ∧
+  r.matterSetDownForReconsideration
+
+structure Rule31ConsentRescission where
+  personAffectedByDefaultJudgment : Prop
+  plaintiffConsentedInWriting : Prop
+  applicationInForm2B : Prop
+
+def MaySeekRule31ConsentRescission (r : Rule31ConsentRescission) : Prop :=
+  r.personAffectedByDefaultJudgment ∧
+  r.plaintiffConsentedInWriting ∧ r.applicationInForm2B
+
+structure Rule31PaidRescission where
+  personAffectedByDefaultJudgment : Prop
+  judgmentDebtPaid : Prop
+  judgmentInterestPaid : Prop
+  judgmentCostsPaid : Prop
+  applicationInForm2C : Prop
+  reasonableProofOfPaymentAttached : Prop
+  serviceOnCreditorProved : Prop
+  qualifyingDaysBeforeHearing : Nat
+  qualifyingDaysAfterServiceForSetDown : Nat
+
+def MaySeekRule31PaidRescission (r : Rule31PaidRescission) : Prop :=
+  r.personAffectedByDefaultJudgment ∧
+  r.judgmentDebtPaid ∧ r.judgmentInterestPaid ∧ r.judgmentCostsPaid ∧
+  r.applicationInForm2C ∧ r.reasonableProofOfPaymentAttached ∧
+  r.serviceOnCreditorProved ∧
+  r.qualifyingDaysBeforeHearing ≥ 10 ∧
+  r.qualifyingDaysAfterServiceForSetDown ≥ 10
+
+theorem rule31_paid_rescission_requires_full_payment_and_proof
+    (r : Rule31PaidRescission) (h : MaySeekRule31PaidRescission r) :
+    r.judgmentDebtPaid ∧ r.judgmentInterestPaid ∧
+      r.judgmentCostsPaid ∧ r.reasonableProofOfPaymentAttached := by
+  exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1⟩
+
 end SouthAfricanUniformRules
