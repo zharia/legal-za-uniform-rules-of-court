@@ -1774,6 +1774,28 @@ theorem rule49_leave_application_has_fifteen_day_route_or_extension
       (a.reasonsDeliveredLater ∧ a.daysFromReasonsToApplication ≤ 15) ∨
       a.goodCauseExtensionGranted := h hMade
 
+/-! Rule 49(1)(c): where the court declares that reasons will be furnished
+    on application, the request for reasons must be delivered within 10 days. -/
+structure Rule49ReasonsRequest2026 where
+  courtDeclaredReasonsFurnishedOnApplication : Prop
+  applicationForReasonsDelivered : Prop
+  daysFromOrderToReasonsRequest : Nat
+
+def ValidRule49ReasonsRequest2026
+    (r : Rule49ReasonsRequest2026) : Prop :=
+  r.courtDeclaredReasonsFurnishedOnApplication →
+    (r.applicationForReasonsDelivered ∧
+      r.daysFromOrderToReasonsRequest ≤ 10)
+
+theorem rule49_reasons_request_due_within_ten_days
+    (r : Rule49ReasonsRequest2026)
+    (h : ValidRule49ReasonsRequest2026 r)
+    (hDeclared : r.courtDeclaredReasonsFurnishedOnApplication) :
+    r.applicationForReasonsDelivered ∧
+      r.daysFromOrderToReasonsRequest ≤ 10 :=
+  h hDeclared
+
+
 
 
 /-! ## Rule 30 — explicit challenge timetable
