@@ -34,7 +34,7 @@ This is an **annotation-derived impact index**, not a complete independent audit
 | 18 | GNR 773 | G. 8169 | 1982-04-23 — GNR 773, G. 8169 (with effect from 23 April 1982), | Rules: 64A | Extracted from supplied source annotations |
 | 19 | GNR 775 | G. 8169 | 1982-04-23 — GNR 775, G. 8169 (with effect from 23 April 1982), | Rules: 63(2) | Extracted from supplied source annotations |
 | 20 | GNR 1873 | G. 8367 | 1982-09-03 — GNR 1873, G. 8367 (with effect from 3 September 1982), | Rules: 4(9) | Extracted from supplied source annotations |
-| 21 | GNR 2170 | G. 8405 | 1982-10-06 — GNR 2170, G. 8405 (with effect from 6 October 1982), | Rules: 43, 70 | Extracted from supplied source annotations |
+| 21 | GNR 2171 | G. 8405 | 1982-10-06 — GN R.2171, G. 8405 (published and effective 6 October 1982) | Rule 43(8) inserted; Rule 70 substituted | Primary Gazette scan reproduction inspected; identity and Rule-level impact verified |
 | 22 | GNR 645 | G. 8617 | 1983-03-25 — GNR 645, G. 8617 (with effect from 25 March 1983), | Rules: 49, 49A | Extracted from supplied source annotations |
 | 23 | GNR 841 (correction to GNR 645) | G. 8667 | 1983-04-22 — GNR 645, G. 8617 (corrected by GNR 841, G. 8667 (with effect from 22 April 1983)), | Rules: 49 | Extracted from supplied source annotations |
 | 24 | GNR 1077 | G. 8719 | 1983-05-20 — GNR 1077, G. 8719 (with effect from 20 May 1983), | Rules: 68 — sheriff tariff | Mapped from AfricanLII consolidated amendment annotation |
