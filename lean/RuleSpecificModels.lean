@@ -10345,7 +10345,7 @@ theorem rule16a_contested_route_requires_service_on_all_parties
     (htrigger : a.noWrittenConsentObtained ∧
       a.applicationMadeWithinFiveDaysAfterTwentyDayPeriod) :
     a.applicationServedOnAllParties :=
-  (h htrigger).2.2.2.2.1
+  (h htrigger).2.2.2.2
 
 /-! ## Rule 47A — legal-aid security exemption -/
 
