@@ -11,7 +11,8 @@
 - [ ] Add exact date-calculation witnesses and negative tests for the Rule 6 five-day allocation/notice windows.
 - [x] Added date-calculation functions and Easter-period regression witnesses for the 10-day amendment, 15-day opposition notice, 30-day answering-affidavit and 10-day replying-affidavit periods, using the Rule 1 default day unit and next-court-day adjustment.
 - [ ] Add negative deadline witnesses and boundary cases for each period; model all Rule 6 set-down routes rather than the current explicit cross-reference predicate; verify all Rule 53 amendment instruments and Gazette page images.
-- [ ] Run and pass the integrated Lean and Pages checks on the final source/provenance commits before marking this milestone build-verified.
+- [x] Expanded Rule 53 model, set-down branches and positive/negative deadline witnesses passed the integrated Lean build in [run #50430816509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430816509). The provenance inventory and complete Pages/browser acceptance checks passed in [run #50430912693](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430912693).
+- [ ] Re-run the Lean build after the final Rule 53(4) negative-condition correction; run #50431008366 is pending.
 
 ## Rule 53 current-law correction — GN R.6975/2025 — 19 December 2026
 
