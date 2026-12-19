@@ -115,6 +115,9 @@ assert "kzn_legacy_case_lines_file_is_created_by_registrar" in local_lean
 assert "northern_cape_new_cases_must_be_initiated_online" in local_lean
 assert "northern_cape_first_phase_is_motion_limited" in local_lean
 assert "northern_cape_legacy_matters_under_three_years_require_upload" in local_lean
+assert "limpopo_nca_residential_property_is_reserved_to_rule46_process" in local_lean
+assert "limpopo_nca_rule31_5_default_uses_registrar_without_rule46_property" in local_lean
+assert "free_state_nca_rule31_5_defaults_are_set_down_on_motion_roll" in local_lean
 directive_digest = (root / "docs/LOCAL_DIRECTIVE_DIGEST_2025_2026.md").read_text()
 for marker in ("Eastern Cape — Directive 1 of 2025", "Mpumalanga — Amended Practice Directives", "KwaZulu-Natal — Directive 1 of 2026", "Northern Cape — Court Online Practice Directives 1 of 2025"):
     assert marker in directive_digest, f"missing local directive digest section: {marker}"
