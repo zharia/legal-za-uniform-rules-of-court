@@ -1419,5 +1419,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added `Rule13IntegratedProceeding` to enclose the core notice/service sequence and all supplementary Rule 13 statement, pleading, role-allocation, existing-party and separation models.
 - [x] Added coherence equations linking claim/issue/relief particulars and Rules 17/18, party status on service, pleading/exception and liability contest, Rule 24 reconvention, subrule (7) role allocation, existing-party notice and separation application/order.
 - [x] Added projection theorems for component obligations, the Rule 24 reconvention condition and the joined-party separation gateway, plus cross-component negative examples.
-- [ ] Validate integrated Rule 13 Lean build and refreshed provenance/site checks. Declaration inventory: 1573.
+- [ ] Validate integrated Rule 13 Lean build and refreshed provenance/site checks. Declaration inventory: 2660.
 - [ ] Rule 13 remains partial pending complete clause-level exception/remedy coverage and further adversarial timing tests.
