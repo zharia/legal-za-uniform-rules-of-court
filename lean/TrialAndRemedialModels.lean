@@ -1540,6 +1540,48 @@ theorem rule65_resident_may_not_be_newly_appointed_foreign_commissioner
     ¬ c.personResidesWithinRepublic :=
   (h.1 hnew).2.2
 
+
+/-! ## Rules 64A and 66 — criminal archive scope and prescription-qualified writ duration -/
+
+structure Rule64ACriminalArchiveScope where
+  recordIsMinuteOfEvidenceOrProceedingsInCriminalCase : Prop
+  criminalProceedingsDisposed : Prop
+  thirtyYearsElapsedAfterDisposal : Prop
+  transferToArchivesDepotUnderArchivesActSection5 : Prop
+
+def Rule64ACriminalArchiveTransferCompliant
+    (r : Rule64ACriminalArchiveScope) : Prop :=
+  r.recordIsMinuteOfEvidenceOrProceedingsInCriminalCase ∧
+    (r.criminalProceedingsDisposed ∧ r.thirtyYearsElapsedAfterDisposal →
+      r.transferToArchivesDepotUnderArchivesActSection5)
+
+theorem rule64a_criminal_minutes_transfer_after_thirty_years
+    (r : Rule64ACriminalArchiveScope)
+    (h : Rule64ACriminalArchiveTransferCompliant r)
+    (hdisposed : r.criminalProceedingsDisposed)
+    (h30 : r.thirtyYearsElapsedAfterDisposal) :
+    r.transferToArchivesDepotUnderArchivesActSection5 :=
+  h.2 ⟨hdisposed, h30⟩
+
+structure Rule66WritPrescriptionStatus where
+  writIssuedForJudgment : Prop
+  judgmentSatisfiedInFull : Prop
+  prescriptionActSection11aIIAllowsExecution : Prop
+  executionWithoutRenewalSought : Prop
+
+def Rule66ExecutionWithoutRenewalPermitted
+    (w : Rule66WritPrescriptionStatus) : Prop :=
+  w.writIssuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
+    w.prescriptionActSection11aIIAllowsExecution ∧
+    w.executionWithoutRenewalSought
+
+theorem rule66_unsatisfied_judgment_writ_remains_executable_without_renewal
+    (w : Rule66WritPrescriptionStatus)
+    (h : Rule66ExecutionWithoutRenewalPermitted w) :
+    w.writIssuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
+      w.prescriptionActSection11aIIAllowsExecution :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
 /-! ## Rule 67A — costs -/
 
 structure CostsAssessment where
