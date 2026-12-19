@@ -378,6 +378,73 @@ theorem court_day_deadline_excludes_weekend_days :
       exampleWeekendDeadline = 1 := by
   decide
 
+
+/-! ## Rule 1 — complete operative definition set -/
+
+structure Rule1DefinitionFacts where
+  ActMeansSuperiorCourtsAct2013 : Prop
+  actionMeansProceedingCommencedBySummons : Prop
+  advocateMeansAdmittedAndEnrolledLegalPractitioner : Prop
+  applicationMeansNoticeOfMotionOrRule6Application : Prop
+  attorneyMeansAdmittedAndEnrolledLegalPractitioner : Prop
+  combinedSummonsIncludesRule17Subrule2Particulars : Prop
+  civilCourtMeansHighCourtUnderSection6 : Prop
+  deliverMeansServeCopiesOnAllPartiesAndFileOriginalWithRegistrar : Prop
+  judgeMeansJudgeSittingOtherwiseThanInOpenCourt : Prop
+  MasterMeansMasterUnderAdministrationOfEstatesAct1965 : Prop
+  mutatisMutandisMeansNecessaryChanges : Prop
+  partyIncludesAttorneyAsContextRequires : Prop
+  registrarIncludesAssistantRegistrar : Prop
+  sheriffIncludesSection2AppointeeAndActingDeputyAndSection6ADesignee : Prop
+  courtDayExcludesPublicHolidaySaturdayAndSunday : Prop
+  onlyCourtDaysCountForDaysPrescribedOrOrdered : Prop
+
+def Rule1DefinitionsCompliant (d : Rule1DefinitionFacts) : Prop :=
+  d.ActMeansSuperiorCourtsAct2013 ∧
+    d.actionMeansProceedingCommencedBySummons ∧
+    d.advocateMeansAdmittedAndEnrolledLegalPractitioner ∧
+    d.applicationMeansNoticeOfMotionOrRule6Application ∧
+    d.attorneyMeansAdmittedAndEnrolledLegalPractitioner ∧
+    d.combinedSummonsIncludesRule17Subrule2Particulars ∧
+    d.civilCourtMeansHighCourtUnderSection6 ∧
+    d.deliverMeansServeCopiesOnAllPartiesAndFileOriginalWithRegistrar ∧
+    d.judgeMeansJudgeSittingOtherwiseThanInOpenCourt ∧
+    d.MasterMeansMasterUnderAdministrationOfEstatesAct1965 ∧
+    d.mutatisMutandisMeansNecessaryChanges ∧
+    d.partyIncludesAttorneyAsContextRequires ∧
+    d.registrarIncludesAssistantRegistrar ∧
+    d.sheriffIncludesSection2AppointeeAndActingDeputyAndSection6ADesignee ∧
+    d.courtDayExcludesPublicHolidaySaturdayAndSunday ∧
+    d.onlyCourtDaysCountForDaysPrescribedOrOrdered
+
+theorem rule1_deliver_requires_service_and_original_filing
+    (d : Rule1DefinitionFacts)
+    (h : Rule1DefinitionsCompliant d) :
+    d.deliverMeansServeCopiesOnAllPartiesAndFileOriginalWithRegistrar := by
+  rcases h with ⟨_, _, _, _, _, _, _, hdeliver, _, _, _, _, _, _, _, _⟩
+  exact hdeliver
+
+theorem rule1_party_definition_includes_attorney_as_context_requires
+    (d : Rule1DefinitionFacts)
+    (h : Rule1DefinitionsCompliant d) :
+    d.partyIncludesAttorneyAsContextRequires := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hparty, _, _, _, _⟩
+  exact hparty
+
+theorem rule1_registrar_includes_assistant_registrar
+    (d : Rule1DefinitionFacts)
+    (h : Rule1DefinitionsCompliant d) :
+    d.registrarIncludesAssistantRegistrar := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hregistrar, _, _, _⟩
+  exact hregistrar
+
+theorem rule1_court_day_excludes_weekends_and_public_holidays
+    (d : Rule1DefinitionFacts)
+    (h : Rule1DefinitionsCompliant d) :
+    d.courtDayExcludesPublicHolidaySaturdayAndSunday := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hday, _⟩
+  exact hday
+
 def Rule1CourtDayRequirement (t : TimeRequirement) : Prop :=
   t.unit = .courtDays ∨ t.unit = .clearCourtDays
 
