@@ -6861,7 +6861,7 @@ def Rule26AutomaticBar (b : Rule26BarFacts) : Prop :=
   (b.otherPleadingDeadlineExpired ∧
     ¬ b.pleadingIsReplicationOrSubsequent ∧
     b.barNoticeServed ∧
-    (b.daysAfterNotice > 5 ∨
+    ((¬ b.agreedFurtherPeriod ∧ b.daysAfterNotice > 5) ∨
       (b.agreedFurtherPeriod ∧ b.agreedFurtherPeriodExpired)) ∧
     ¬ b.pleadingDeliveredWithinNoticePeriodOrAgreement)
 
@@ -6876,11 +6876,12 @@ theorem rule26_replication_or_subsequent_pleading_is_ipso_facto_barred
 theorem rule26_other_pleading_requires_notice_before_bar
     (b : Rule26BarFacts)
     (hbar : Rule26AutomaticBar b)
-    (hother : b.otherPleadingDeadlineExpired) :
+    (hother : b.otherPleadingDeadlineExpired)
+    (hnotrep : ¬ b.pleadingIsReplicationOrSubsequent) :
     b.barNoticeServed := by
   rcases hbar with hrep | hotherRoute
-  · exact False.elim (hother (hrep.2.1))
-  · exact hotherRoute.2.1
+  · exact False.elim (hnotrep hrep.1)
+  · exact hotherRoute.2.2.1
 
 structure Rule27ExtensionApplication where
   partiesHaveAgreed : Prop
