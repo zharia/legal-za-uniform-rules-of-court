@@ -749,8 +749,10 @@ def ValidForm2ARespondentServiceDetails
     (s : Form2ARespondentServiceDetails) : Prop :=
   s.serviceAddressWithin25Km ∧
   (s.emailAvailable → s.emailProvided) ∧
-  (s.postalAddressAvailable → s.postalAddressProvided) ∧
-  (s.facsimileAvailable → s.facsimileProvided)
+  (s.postalAddressProvided → s.postalAddressAvailable) ∧
+  (s.facsimileProvided → s.facsimileAvailable) ∧
+  ((s.postalAddressAvailable ∨ s.facsimileAvailable) →
+    (s.postalAddressProvided ∨ s.facsimileProvided))
 
 theorem form2a_service_address_must_be_within_25_kilometres
     (s : Form2ARespondentServiceDetails)
@@ -765,19 +767,28 @@ theorem form2a_email_is_required_when_available
     s.emailProvided :=
   h.2.1 available
 
-theorem form2a_postal_address_is_required_when_available
+theorem form2a_postal_or_facsimile_address_is_required_when_available
     (s : Form2ARespondentServiceDetails)
     (h : ValidForm2ARespondentServiceDetails s)
-    (available : s.postalAddressAvailable) :
-    s.postalAddressProvided :=
-  h.2.2.1 available
+    (available : s.postalAddressAvailable ∨ s.facsimileAvailable) :
+    s.postalAddressProvided ∨ s.facsimileProvided :=
+  h.2.2.2.2 available
 
-theorem form2a_facsimile_is_required_when_available
-    (s : Form2ARespondentServiceDetails)
-    (h : ValidForm2ARespondentServiceDetails s)
-    (available : s.facsimileAvailable) :
-    s.facsimileProvided :=
-  h.2.2.2 available
+def form2ARespondentServiceDetailsWithoutOptionalChannels :
+    Form2ARespondentServiceDetails :=
+  { serviceAddressWithin25Km := True
+    emailAvailable := False
+    emailProvided := False
+    postalAddressAvailable := False
+    postalAddressProvided := False
+    facsimileAvailable := False
+    facsimileProvided := False }
+
+theorem form2a_optional_contact_channels_need_not_be_invented :
+    ValidForm2ARespondentServiceDetails
+      form2ARespondentServiceDetailsWithoutOptionalChannels := by
+  simp [ValidForm2ARespondentServiceDetails,
+    form2ARespondentServiceDetailsWithoutOptionalChannels]
 
 inductive Form3ProvisionalSentenceField
   | division
