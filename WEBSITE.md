@@ -77,3 +77,11 @@ These are navigation and source-index improvements; they do not expand the scope
 - Each stage links to relevant Rule-index entries; where a plain-language Rule explanation exists, the link goes directly to that explanation. The map also identifies cross-cutting provisions such as e-Justice, delivery, filing, authentication and tariffs.
 - The map is semantic, static HTML with responsive CSS and no JavaScript dependency. It preserves the existing `#court-journey` anchor and is reachable from the main navigation and popup menu.
 - Maintenance: review the Rule links whenever the index or amendments change. Keep procedural branches distinct, avoid implying universal applicability, and ensure links resolve to existing Rule identifiers. The roadmap is an orientation index, not a complete procedural flowchart or deadline engine.
+
+
+## Rule 49 appeal orientation update (19 December 2026)
+
+- The situation finder’s appeal/review result now gives a concise, version-aware civil High Court appeal overview: leave and later-reasons timing, the separate reasons-request period, full-court notice, cross-appeal, appellant/respondent set-down sequence, lapse if neither party acts, record/e-Justice and heads requirements, and the post-3 July 2026 good-cause security application.
+- The text expressly distinguishes appeals from rescission/review and warns that the stated Rule 49 day periods are not to be treated as universally expressed in court days. It directs users to check the governing version and counting rules.
+- Rule links and amendment-source links remain the navigation route to the actual provisions; this summary is orientation, not an exhaustive procedural guide or a deadline calculator.
+- Pending: Pages source/provenance checks, Chromium desktop/mobile smoke tests and deployed-site verification.
