@@ -106,3 +106,8 @@ Form 21 is no longer a source/currency gap. No active Schedule form body remains
 - [ ] Build field-level form schemas and rule-to-form relationships in Lean; current proofs establish identifiers and transcription availability, not form semantics.
 
 The body-location/transcription gap is closed at working-text level. Source authority, currency, visual fidelity, field-level modelling and legal validation remain distinct open workstreams.
+
+
+## Form 16B — Rule 54(8)(d) source-to-form discrepancy (19 December 2026)
+
+The Gazette's substituted Rule 54(8)(d)(iv)–(v) requires (respectively) contact details of the person with whom a witness arranges authorised audiovisual testimony, and the name/contact details of the Director of Public Prosecutions. The promulgated Form 16B contains State Advocate and Court Manager contact fields but no expressly labelled DPP or audiovisual-coordinator/Registrar contact field. The transcription preserves the official form and does not add unpromulgated fields. The discrepancy is open for independent legal interpretation and possible Rules Board correction. The Rule 54 model separately requires both Rule-specified contact categories.
