@@ -140,3 +140,8 @@ Source index: [AfricanLII current-law history for GN R.48/1965](https://africanl
 ### 19 December 2026 — additional Rule models through Rule 67A
 
 Rules 1A, 30A, 49–52, 55–58, 59–61 and 63–67A now have additional Lean semantic models and provenance entries. These are targeted partial models, not declarations of complete Rule coverage. In particular, appeal procedure edge cases, curatorship safeguards, full authentication proof routes, complete costs/tariff treatment and historical amendment chains remain outstanding. The current Lean declaration inventory is 2,277 declarations; this count is an inventory metric, not a measure of legal completeness.
+
+
+### 19 December 2026 — Rule 71 and inventory reconciliation
+
+Rule 71 now has a small formal model for the repeal scope and appended-Schedule saving. The declaration inventory has increased to 2,280 across seven Lean modules. This is not evidence that all 91 Rule identifiers are semantically complete: multiple Rules remain partial, and the amendment/source verification and independent legal review workstreams remain open.
