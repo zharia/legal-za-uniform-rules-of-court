@@ -1578,7 +1578,7 @@ theorem rule66_unsatisfied_judgment_writ_remains_executable_without_renewal
     (h : Rule66ExecutionWithoutRenewalPermitted w) :
     w.writIssuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
       w.prescriptionActSection11aIIAllowsExecution :=
-  ⟨h.1, h.2.1, h.2.2.1⟩
+  ⟨h.1, h.2.1, h.2.2⟩
 
 /-! ## Rule 67A — costs -/
 
