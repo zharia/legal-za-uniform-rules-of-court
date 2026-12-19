@@ -23,6 +23,14 @@ The original five notices must still be retrieved for impact proof.
 
 **Independent later recital:** [GN R.6753/2025, Government Gazette 53572, 24 October 2025](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf#page=1) and [GN R.5560/2024, Government Gazette 51627, 22 November 2024](https://justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf#page=1). These recitals corroborate the amendment-chain identities/dates but do not replace the five original instruments.
 
+## Independent secondary-consolidation cross-check
+
+[Sabinet Discover's High Court Rules consolidation](https://discover.sabinet.co.za/pages/rules-of-court-high-court) independently records the following rule-level history:
+- Rule 68 was amended by GN R.639/1975, substituted by GN R.2527/1980, and amended by GN R.500/1982 and GN R.1077/1983.
+- Rule 70 was amended by GN R.2094/1985.
+
+This corroborates the **rule-level** attributions in the amendment impact map, but remains a secondary consolidation and does not prove the operative clauses or exact subrule/item affected. In particular, Sabinet's entry identifies R.2094/1985 as a Rule 70 amendment but does not itself establish the narrower Rule 70(10) impact recorded in the AfricanLII annotation. Keep that subrule attribution provisional until the original Gazette is inspected. The original Gazette text remains mandatory for primary verification.
+
 ## Source-fidelity requirements
 
 - Do not promote the five impact mappings to primary-source verified on the strength of a later recital.
