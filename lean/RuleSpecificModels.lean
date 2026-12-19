@@ -3805,7 +3805,12 @@ theorem rule49_ip_notice_may_use_relevant_representative_agent
     (s : Rule49IntellectualPropertyAgentService)
     (h : ValidRule49IntellectualPropertyAgentService s)
     (hServed : s.noticeServedOnRelevantAgent) :
-    s.respondentRepresentedByRelevantAgentInProceedings := h hServed
+    match s.appealUnderAct, s.relevantAgentType with
+    | .patentsAct1978, .patentAgent =>
+        s.respondentRepresentedByRelevantAgentInProceedings
+    | .tradeMarksAct1963, .tradeMarksAgent =>
+        s.respondentRepresentedByRelevantAgentInProceedings
+    | _, _ => False := h hServed
 
 structure Rule49StatutoryAppealScope2026 where
   appealFromSupremeCourtUnderStatute : Prop
