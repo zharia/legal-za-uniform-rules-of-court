@@ -1405,12 +1405,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 6  
 **Rule/source references:** [Rule 49, source lines 4796–4985](../Uniform-Rules-of-Court.md#L4796); GN R.6975/2025, GG 53897, effective 30 January 2026.
 
-- structure Rule49LeaveApplication2026 (L14299)
-- def ValidRule49LeaveApplication2026 (L14317)
-- theorem rule49_leave_application_requires_grounds_and_timely_or_extended_route (L14336)
-- theorem rule49_reasons_request_has_separate_ten_day_limit (L14345)
-- theorem rule49_leave_hearing_uses_same_division_judge_if_presiding_judge_unavailable (L14351)
-- inductive Rule49DeletedSubrule2026 (L14362)
+- structure Rule49LeaveApplication2026 (L14296)
+- def ValidRule49LeaveApplication2026 (L14314)
+- theorem rule49_leave_application_requires_grounds_and_timely_or_extended_route (L14333)
+- theorem rule49_reasons_request_has_separate_ten_day_limit (L14342)
+- theorem rule49_leave_hearing_uses_same_division_judge_if_presiding_judge_unavailable (L14348)
+- inductive Rule49DeletedSubrule2026 (L14359)
 
 **Proof boundary:** captures the current 15-day leave application clock (including later reasons and good-cause extension), the separate ten-day reasons request where the order stipulates an application, registrar-arranged hearing with written notice, the presiding judge and same-division fallback. The deletion ledger marks former subrules (5), (7)(c), (7)(d), (12) and (14) as historical-only after GN R.6975. The deletion ledger is a historical-version index only; it does not purport to prove legal effect.
 
