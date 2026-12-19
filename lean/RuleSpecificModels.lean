@@ -4414,7 +4414,22 @@ def ValidRule52ReservedQuestionRecord2026
       (r.appellantIncarcerated →
         r.hardCopyServedOnCorrectionalCentreHead))
 
+/-! Rule 53(1) and (3), as amended by GN R.6975/2025, GG 53897,
+    effective 30 January 2026. The 2026 text changes the review decision-maker
+    scope wording, requires service (not merely delivery) on the decision-maker
+    and affected parties, and replaces the former record-access procedure. -/
+
+inductive Rule53ReviewDecisionMaker2026
+  | lowerCourt
+  | tribunal
+  | board
+  | officerPerformingJudicialFunction
+  | officerPerformingQuasiJudicialFunction
+  | officerPerformingAdministrativeFunction
+  deriving DecidableEq, Repr
+
 structure Rule53ReviewRecordAccess2026 where
+  decisionMaker : Rule53ReviewDecisionMaker2026
   noticeOfMotionReceived : Prop
   noticeOfMotionDirectedToAndServedOnDecisionMaker : Prop
   noticeOfMotionServedOnAllAffectedParties : Prop
@@ -4425,11 +4440,14 @@ structure Rule53ReviewRecordAccess2026 where
   applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess : Prop
   hardCopyRequested : Prop
   prescribedCopyChargePaid : Prop
+  copyOfRecordMadeAvailable : Prop
   recordMadeAvailableThroughEJustice : Prop
   recordEmailedToApplicant : Prop
   hardCopyMadeAvailable : Prop
   necessaryPortionsFurnishedToRegistrar : Prop
-  necessaryPortionsFurnishedThroughPermittedChannel : Prop
+  necessaryPortionsFurnishedThroughEJustice : Prop
+  necessaryPortionsFurnishedByEmail : Prop
+  necessaryPortionsLodgedAsHardCopy : Prop
   transcriptionCostsIncurred : Prop
   applicantBearsTranscriptionCosts : Prop
   transcriptionCostsAreCostsInTheCause : Prop
@@ -4443,13 +4461,16 @@ def ValidRule53ReviewRecordAccess2026
       r.recordAndReasonsSentToRegistrar ∧
       r.applicantNotifiedOfDispatch ∧
       ((r.eJusticeOperationalAndApplicantHasAccess →
-          r.recordMadeAvailableThroughEJustice) ∧
+          (r.copyOfRecordMadeAvailable ∧ r.recordMadeAvailableThroughEJustice)) ∧
         (r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess →
-          r.recordEmailedToApplicant) ∧
+          (r.copyOfRecordMadeAvailable ∧ r.recordEmailedToApplicant)) ∧
         (r.hardCopyRequested →
-          (r.prescribedCopyChargePaid ∧ r.hardCopyMadeAvailable)) ∧
+          (r.copyOfRecordMadeAvailable ∧ r.prescribedCopyChargePaid ∧
+            r.hardCopyMadeAvailable)) ∧
         (r.necessaryPortionsFurnishedToRegistrar ∧
-          r.necessaryPortionsFurnishedThroughPermittedChannel) ∧
+          (r.necessaryPortionsFurnishedThroughEJustice ∨
+            r.necessaryPortionsFurnishedByEmail ∨
+            r.necessaryPortionsLodgedAsHardCopy)) ∧
         (r.transcriptionCostsIncurred →
           (r.applicantBearsTranscriptionCosts ∧
             r.transcriptionCostsAreCostsInTheCause))))
@@ -4463,6 +4484,26 @@ theorem rule53_review_notice_must_be_served_on_decisionmaker_and_affected_partie
       r.noticeOfMotionServedOnAllAffectedParties := by
   have hValid := h hNotice
   exact ⟨hValid.1, hValid.2.1⟩
+
+
+
+theorem rule53_record_access_follows_current_2026_channel_conditions
+    (r : Rule53ReviewRecordAccess2026)
+    (h : ValidRule53ReviewRecordAccess2026 r)
+    (hNotice : r.noticeOfMotionReceived) :
+    (r.eJusticeOperationalAndApplicantHasAccess →
+      (r.copyOfRecordMadeAvailable ∧ r.recordMadeAvailableThroughEJustice)) ∧
+    (r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess →
+      (r.copyOfRecordMadeAvailable ∧ r.recordEmailedToApplicant)) ∧
+    (r.hardCopyRequested →
+      (r.copyOfRecordMadeAvailable ∧ r.prescribedCopyChargePaid ∧
+        r.hardCopyMadeAvailable)) ∧
+    (r.necessaryPortionsFurnishedToRegistrar →
+      (r.necessaryPortionsFurnishedThroughEJustice ∨
+        r.necessaryPortionsFurnishedByEmail ∨
+        r.necessaryPortionsLodgedAsHardCopy)) := by
+  have hValid := h hNotice
+  exact hValid.2.2.2.2.2
 
 def rule53RecordDispatchDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 53 1 15
