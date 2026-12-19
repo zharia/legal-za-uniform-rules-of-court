@@ -93,10 +93,10 @@
 | 59 | Sworn translators | Uniform-Rules-of-Court.md:5735 | 4 top-level; 2 nested letter markers | Partial sworn translator competency, enrolment and oath model | Remaining exceptions, source-chain proof and paragraph-level completeness open |
 | 60 | Translation of documents | Uniform-Rules-of-Court.md:5776 | 3 top-level; 0 nested letter markers | Partial sworn translation and interests-of-justice exception model | Remaining exceptions, source-chain proof and paragraph-level completeness open |
 | 61 | Interpretation of evidence | Uniform-Rules-of-Court.md:5793 | 3 top-level; 0 nested letter markers | Partial interpreter competence, oath and interpretation-cost model | Remaining exceptions, source-chain proof and paragraph-level completeness open |
-| 62 | Filing, preparation and inspection of documents | Uniform-Rules-of-Court.md:5811 | 7 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
+| 62 | Filing, preparation and inspection of documents | Uniform-Rules-of-Court.md:5811 | 7 top-level; 0 nested letter markers | Partial court-file format, bundle, pagination, index and inspection model | Complete filing exceptions and all document-rejection/inspection conditions remain open |
 | 63 | Authentication of documents executed outside the Republic for use within the | Uniform-Rules-of-Court.md:5846 | 6 top-level; 6 nested letter markers | Partial foreign document authentication, Apostille and magistrates power-of-attorney exemption model | Remaining exceptions, source-chain proof and paragraph-level completeness open |
 | 64 | Destruction of documents | Uniform-Rules-of-Court.md:5916 | 0 top-level; 0 nested letter markers | Partial civil file destruction and criminal archive-transfer model | Remaining exceptions, source-chain proof and paragraph-level completeness open |
-| 64A | Transfer of criminal records to archives | Uniform-Rules-of-Court.md:5922 | 0 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
+| 64A | Transfer of criminal records to archives | Uniform-Rules-of-Court.md:5922 | 0 top-level; 0 nested letter markers | Partial 30-year criminal record transfer-to-archives model | Archive transfer trigger and records scope require full statutory-source reconciliation |
 | 65 | Commissioners of the Court | Uniform-Rules-of-Court.md:5931 | 0 top-level; 0 nested letter markers | Partial foreign commissioner enrolment and residence restriction model | Remaining exceptions, source-chain proof and paragraph-level completeness open |
 | 66 | Duration of writs of execution | Uniform-Rules-of-Court.md:5944 | 0 top-level; 0 nested letter markers | Partial writ duration and Prescription Act qualification model | Remaining exceptions, source-chain proof and paragraph-level completeness open |
 | 67 | Tariff of court fees | Uniform-Rules-of-Court.md:5953 | 0 top-level; 5 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
@@ -105,7 +105,7 @@
 | 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | Uniform-Rules-of-Court.md:6361 | 3 top-level; 12 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
 | 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | Uniform-Rules-of-Court.md:6436 | 8 top-level; 12 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
 | 70 | Taxation and tariff of fees of attorneys | Uniform-Rules-of-Court.md:6524 | 14 top-level; 60 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
-| 71 | Repeal of Rules | Uniform-Rules-of-Court.md:6943 | 0 top-level; 0 nested letter markers | Partial model (not exhaustive) | Base text transcription; amendment chain not exhaustively proved |
+| 71 | Repeal of Rules | Uniform-Rules-of-Court.md:6943 | 0 top-level; 0 nested letter markers | Partial repeal-scope and appended-Schedule saving model | Saved legacy rules and statutory repeal chain not exhaustively inventoried |
 
 ## Semantic completeness contract
 
