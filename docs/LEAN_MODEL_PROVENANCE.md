@@ -3952,3 +3952,35 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule8_integrated_case_aligns_finality_and_security_lapse (L10263)
 
 **Proof boundary:** encloses the existing summons, issuance/documents, set-down, defendant response/defence, admission, signature/authority evidence, oral-evidence discretion, refusal, restitution security, principal-case gateway, pleading sequence and entry models. Coherence equations prevent the linked submodels from silently diverging on registrar issuance, incorporated Rule 17 requirements, founding-document service, set-down, affidavit/reply timing, oral-evidence issue/election, principal-case eligibility, payment/security alternative, notice, plea, finality and security lapse. This is a structural integration milestone, not exhaustive Rule 8 semantics; clause exceptions, remedies and adversarial boundary coverage remain open.
+
+
+### lean/RuleSpecificModels.lean — Rule 10 — detailed joinder, costs and separate trials
+
+**Declarations:** 23  
+**Rule/source references:** [Rule 10, source transcription lines 1135–1191](../Uniform-Rules-of-Court.md#L1135-L1191).
+
+- structure Rule10PlaintiffJoinder (L10283)
+- def Rule10PlaintiffJoinderPermitted (L10291)
+- theorem rule10_plaintiff_joinder_requires_substantially_same_question (L10299)
+- theorem rule10_conditional_plaintiff_joinder_is_tied_to_other_claim_failure (L10304)
+- structure Rule10CauseOfActionJoinder (L10311)
+- def Rule10CauseOfActionJoinderPermitted (L10314)
+- theorem rule10_plaintiff_may_join_several_causes_of_action (L10318)
+- structure Rule10DefendantJoinder (L10323)
+- def Rule10DefendantJoinderPermitted (L10328)
+- theorem rule10_defendant_joinder_requires_substantially_same_question (L10333)
+- structure Rule10TrialDisposition (L10338)
+- def Rule10ValidTrialDisposition (L10346)
+- theorem rule10_conclusion_of_joined_trial_requires_disposition_and_just_costs (L10352)
+- structure Rule10CostsPowers (L10362)
+- def Rule10CostsOrdersAuthorised (L10379)
+- def Rule10CostsNormativeForce (L10399)
+- theorem rule10_costs_orders_are_discretionary_powers (L10401)
+- theorem rule10_joined_plaintiff_costs_order_requires_failure_and_joinder_costs (L10404)
+- structure Rule10SeparateTrialApplication (L10410)
+- def Rule10SeparateTrialOrderValid (L10418)
+- def Rule10SeparateTrialNormativeForce (L10425)
+- theorem rule10_separate_trial_power_is_discretionary (L10427)
+- theorem rule10_separate_trial_order_requires_party_application_and_scope (L10430)
+
+**Proof boundary:** extends the earlier coarse Rule10JoinderFacts summary with separate typed gateways for each joinder route, conditional joinder, multiple causes, trial disposition, costs consequences and separate trials. The cost model preserves the discretionary force of subrule (4)(a)–(c), including joint-and-several orders, contribution between unsuccessful defendants and the plaintiff shortfall route. It does not infer that any discretionary order must be made. Rule 10 remains partial pending exhaustive paragraph-level exception/remedy review and adversarial tests.
