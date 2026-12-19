@@ -164,3 +164,8 @@ The text is checked against GN R.6975/2025, GG 53897, 24 December 2025, pp. 22�
 GN R.6975/2025, GG 53897, effective 30 January 2026, is now modelled alongside the pre-2026 pathways. The new current models distinguish e-Justice and conventional record routes, current leave/notice and set-down requirements, cross-appeal and lapse treatment, criminal appeal notice and address duties, magistrates' appeal record responsibility, SCA record transmission, and Rule 53 review record dispatch/access.
 
 The pre-2026 models remain explicitly version-labelled rather than being silently overwritten. Remaining work is to model every transitional/late-filing route, judicial extension, record-omission exception, incarcerated litigant edge case, and the live system/deployment conditions. The current 2026 overlay has a passing Lean build; it is not yet an independently practitioner-validated statement of every appeal scenario.
+
+
+### 19 December 2026 — current appellate amendments (GN R.6975/2025 and GN R.7532/2026)
+
+Rules 49–52 now have explicitly versioned pre-2026 baseline models and a separate operative 2026 layer reflecting the 30 January 2026 e-Justice/appeal amendments. Rule 49(13) reflects the 3 July 2026 security-for-costs change. Rule 53 now has a current record-service/access model. These models cover important current routes but do not complete every appeal/review exception, discretion, condonation pathway or cross-rule interaction. The declaration inventory is now 2,356.
