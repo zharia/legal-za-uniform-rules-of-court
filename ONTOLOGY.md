@@ -553,6 +553,18 @@ Rule 36 regulates medical and property examinations, medical information, expert
 
 The Rule 36 model remains partial. Full discretionary conditions, detailed property prejudice and cost disputes, all expert exceptions, cross-rule case-management effects, and amendment-source verification remain open.
 
+### Administrative archiving — Rule 37B
+
+Rule 37B is an administrative inactivity mechanism, not a merits determination or dismissal of the underlying action.
+
+- **Trigger:** 24 months after summons issue, either no written application for trial set-down has been made to the registrar, or the matter is not ready for referral to Rule 37A case management.
+- **Notice and archive:** the registrar gives 30 days' written notice, then removes the file from the administrative pending record and archives it, subject to the extension mechanism.
+- **Extension application:** a party who has not taken the required steps may, after receiving the notice, apply to a judge in chambers for more time to render the matter ready for a trial-setdown application.
+- **Extension order:** the judge may grant an extension on terms and conditions, including costs. A granted order must contain a timetable for further conduct and a date by which the written trial-setdown application must be made.
+- **Return to case management:** where extension is granted, the registrar refers the matter to a case-management judge and Rule 37A applies mutatis mutandis.
+
+The model distinguishes a pending extension application and a granted extension from the archive state. Once the 24-month trigger and 30-day notice conditions are met, archiving is represented as the required consequence if neither extension protection applies. The model remains partial pending full live-state integration, extension-condition coverage, cost discretion and adversarial transition tests.
+
 ### Judicial case management — Rule 37A
 
 Rule 37A creates a judicial case-management track after a notice of intention to defend has been filed. It supplements rather than displaces the parties' primary responsibility for preparation and compliance.
