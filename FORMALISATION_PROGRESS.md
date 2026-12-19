@@ -1814,3 +1814,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Refined `Rule49AppealRecord2026` to name explicitly the Rule 1 requirement that the original appeal record be filed with the registrar at the same time as the set-down application, while copies are served on all other parties. No new declaration; declaration count and provenance line offsets unchanged.
 
 - [x] Recovered primary Gazette scan text for GN R.2642/1987 (GG 11045, 27 November 1987) and reconciled Rule 49 amendment item 34: Rule 49(1)(b)–(c), (2), (4), (6)(a), (7)(c), (15) and (18). Source scan and detailed amendment map are recorded in `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md`; screenshot inspection remains blocked by the host's inaccessible PDF image endpoint.
+
+- [x] Added executable Rule 49(4), (7)(a) and (15) boundary witnesses: appeal/cross-appeal notice particulars; e-Justice versus conventional appeal-record copy requirements; and conditional additional heads copies. Includes positive and negative cases; no new declarations, provenance remains 3,017. Lean validation pending run #742.
