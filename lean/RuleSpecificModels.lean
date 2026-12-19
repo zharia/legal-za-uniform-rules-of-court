@@ -10790,8 +10790,6 @@ theorem rule13_integrated_separation_order_requires_joined_applicant
       p.separation.applicationByJoinedParty ∧
       p.separation.applicationMayBeMadeAtAnyTime := by
   rcases h with
-    ⟨_, _, _, _, _, _, _, _, hseparation, _⟩
-  rcases h with
     ⟨_, _, _, _, _, _, _, _, hseparation, hcoherent⟩
   rcases hcoherent with
     ⟨_, _, _, _, _, _, _, _, _, _, horderEq, _⟩
@@ -11041,7 +11039,7 @@ example (p : Rule14EntityProceedingFacts)
     (hfirm : p.entity = .firm)
     (hnames : p.partnerNamesAlleged)
     (herror : p.partnerNameErrorOrOmission) :
-    p.partnerNameErrorIsNotDefence :=
+    p.partnerNameErrorIsNotDefence := by
   have hname := h (Or.inr hfirm)
   have hnotOmitted : p.partnerNameErrorOrOmission → p.partnerNameErrorIsNotDefence :=
     hname.elim (fun hnone => False.elim (hnone hnames)) id
