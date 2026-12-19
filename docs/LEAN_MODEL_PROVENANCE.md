@@ -3667,3 +3667,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule19_late_notice_after_default_application_carries_costs (L10712)
 
 **Proof boundary:** Models ordinary ten-day period with seasonal exclusion, State/official twenty-day minimum and court-shortening route, service-address and electronic-address particulars, alternative service consent/court route, late notice before default judgment and costs, and non-waiver of jurisdiction/irregularity objections. Cross-rule default judgment and service interactions remain open.
+
+### lean/RuleSpecificModels.lean — Rule 7 — power of attorney authority
+
+**Declarations:** 8  
+**Rule/source references:** [Rule 7, source transcription lines 1019–1080](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1019-L1080).
+
+- structure Rule7AuthorityToAct (L10583)
+- def Rule7AuthorityDisputeCompliant (L10604)
+- def Rule7AuthorityAfterDisputeCompliant (L10609)
+- def Rule7AppealPowerCompliant (L10614)
+- def Rule7PowerExecutionCompliant (L10619)
+- def Rule7StateAttorneyExemption (L10624)
+- theorem rule7_attorney_appeal_setdown_requires_filed_power (L10628)
+- theorem rule7_power_signed_for_party_requires_proof_of_signing_authority (L10635)
+
+**Proof boundary:** models default non-filing of a power of attorney, ten-day authority dispute and good-cause leave route, cessation/verification after dispute, appeal set-down and advocate-instruction filing, proper execution and proof of representative signature authority, and State Attorney exemption. Further exceptions and interactions remain open.
