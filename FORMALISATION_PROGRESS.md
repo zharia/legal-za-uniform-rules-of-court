@@ -748,3 +748,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Verified Rule 49(3)–(4) against the primary GN R.472/2013 Gazette, GG 36638, pp. 11–12.
 - [ ] Rule 49(2)'s amendment chain points to GN R.2164/1987 and R.2642/1987. The operative text is modelled from the supplied consolidation, but the 1987 primary Gazette pages remain to be retrieved and proofed. This source gap is explicitly recorded.
 - [x] Provenance inventory updated to 1,681 declarations.
+
+
+## Rule 49(6)(a)(iii)–(b) lapse confirmation and reinstatement
+
+- [x] Added a distinct optional application route for either party to seek an order confirming lapse where neither party applies for set-down.
+- [x] Added reinstatement of a lapsed appeal/cross-appeal only on application by the appellant or cross-appellant and upon good cause shown; the model does not treat reinstatement as automatic.
+- [x] Updated the Rule 49 source baseline and declaration provenance to 1,687 declarations.
