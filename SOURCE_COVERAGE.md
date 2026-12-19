@@ -48,10 +48,10 @@ conversion and are linked to their Gazette source in the amendment register.
 | 29 | Close of pleadings and notice of set down of trials | 2050 | Partial Rule29 model: pleadings closure alternatives and registrar/trial set-down notice |
 | 30 | Irregular proceedings | 2076 | Expanded partial Rule30 model: irregular-step application gateway, notice/cure/application periods, court remedies and stay on further steps |
 | 30A | Non-compliance with Rules and Court Orders | 2114 | Partial model |
-| 31 | Judgment on confession and by default and rescission of judgments | 2135 | Partial model |
-| 32 | Summary judgment | 2252 | Partial model |
-| 33 | Special cases and adjudication upon points of law | 2354 | Partial model |
-| 34 | Offer to settle | 2398 | Partial model |
+| 31 | Judgment on confession and by default and rescission of judgments | 2135 | Partial Rule31 model: confession, default judgment, registrar judgment, reconsideration and paid rescission |
+| 32 | Summary judgment | 2252 | Partial Rule32 model: eligible claim types, plaintiff affidavit, defendant security/bona fide defence and partial leave routes |
+| 33 | Special cases and adjudication upon points of law | 2354 | Partial Rule33 model: agreed special case, document/fact particulars and separate question of law/fact |
+| 34 | Offer to settle | 2398 | Partial Rule34 model: settlement offers/tenders, acceptance, payment default, enforcement and without-prejudice confidentiality |
 | 34A | Interim payments | 2491 | Partial model |
 | 35 | Discovery, inspection and production of documents | 2556 | Partial model |
 | 36 | Inspections, examinations and expert testimony | 2725 | Partial model |
