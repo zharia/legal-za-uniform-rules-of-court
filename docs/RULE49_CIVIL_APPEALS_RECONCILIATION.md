@@ -1,0 +1,61 @@
+# Rule 49 — civil appeals from the High Court: formalisation milestone
+
+**Opened:** 19 December 2026  
+**Branch:** `main` (direct-to-main repository policy)  
+**Status:** In progress  
+**Scope:** Rule 49 as in force from 3 July 2026, with historical versions retained as separately identified source states.
+
+## Governing source set and version control
+
+1. Supplied consolidation: `Uniform-Rules-of-Court.md`, Rule 49, source lines 4796–4985. It is a historical base transcription, not the current text.
+2. GN R.6975, GG 53897, 24 December 2025, effective 30 January 2026. Official Rules Board notice: https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf . It substitutes Rule 49(1)(b) and (e), Rule 49(6)(a), Rule 49(7)(a) and (b), Rule 49(8)–(10), deletes Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14), and amends Rule 49(15).
+3. GN R.7532, GG 54757, 29 May 2026, effective 3 July 2026. Official Gazette: https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf . It substitutes Rule 49(13)(a)–(b), replacing automatic appellant security with an application on good cause and requiring the registrar to fix the amount only where the court orders security.
+4. Current consolidated text and amendment annotations cross-checked against AfricanLII's 3 July 2026 consolidation: https://africanlii.org/en/akn/za/act/gn/1965/r48/eng%402026-07-03 . AfricanLII is a secondary consolidation, used as a navigation/cross-check aid, not as a substitute for the Gazettes.
+
+The effective date, not publication date, governs the version transition. Model the 30 January 2026 and 3 July 2026 states distinctly. Do not silently apply the current wording to proceedings governed by an earlier version.
+
+## Clause-level work programme
+
+| Provision | Current legal effect to formalise / verify | Existing model or required work |
+|---|---|---|
+| 49(1)(a)–(e) | Leave may be requested when judgment/order is given; otherwise application with grounds within 15 days, alternatively 15 days after later reasons; court may extend for good cause; reasons-request within 10 days where the order stipulates that route; registrar sets down and notifies; hearing by trial/hearing judge or another judge of the division if unavailable. | Audit existing leave model against current (b)/(e), preserve the distinct 10-day reasons request, registrar notice and judge substitution. |
+| 49(2) | Full-court notice within 20 days after leave, subject to good-cause longer period. | Verify delivery to every party and extension semantics. |
+| 49(3) | Cross-appeal within 10 days after notice of appeal, subject to good-cause extension; appeal provisions apply mutatis mutandis. | Verify cross-appeal dependency and inherited requirements. |
+| 49(4) | Appeal/cross-appeal notice identifies appealed portion and precise variation sought. | Add/verify content-completeness predicate and negative tests. |
+| 49(5) | Deleted by GN R.6975 with effect 30 January 2026. | Retain only as a historical Witwatersrand routing provision; do not represent as current. |
+| 49(6)(a)(i)–(iii) | Appellant applies for hearing date within 60 days and supplies representation-sensitive address details plus every other party's name/address; if appellant defaults, respondent has 10 days after expiry; if neither applies, appeal and cross-appeal are deemed lapsed and either party may seek confirmation; respondent may seek wasted costs. | Audit address alternatives, trigger, lapse, confirmation and wasted-cost right independently. |
+| 49(6)(b) | Appeal court may reinstate a lapsed appeal/cross-appeal on appellant/cross-appellant application and good cause. | Preserve discretion; test absence of application/good cause. |
+| 49(7)(a)(i)–(ii) | Simultaneously with set-down application, deliver one appeal-record copy; where e-Justice is not operational in the hearing division, file three registrar copies and furnish two respondent copies; also deliver complete index and case papers/documents/exhibits except formal/immaterial documents, identifying omissions in index. | Existing electronic/conventional copy-count model needs clause-level reconciliation and negative branch tests. |
+| 49(7)(b) | Registrar assigns hearing date (including condonation + appeal where applicable), sets down and gives at least 20 days' notice. | Verify registrar duty and condonation sequencing. |
+| 49(7)(c)–(d) | Deleted by GN R.6975 from 30 January 2026. | Historical-only; remove current 40-day record-default/lapse rule semantics if any are retained from the old text. |
+| 49(8) | Record is clearly typed, double-spaced, consecutively paginated, every tenth line numbered. | Current formatting predicate; do not retain superseded A4, binding or 35mm-margin requirements as current law. |
+| 49(9)(a)–(b) | Parties may agree to omit irrelevant exhibits/annexures and immaterial portions; agreement specifies omissions, is signed and included in record; court may require whole record. | Model agreement, scope limitation, signature/inclusion and judicial override. |
+| 49(10) | If appeal turns exclusively on law, parties may agree to special-case form and deliver only necessary record portions; court may require whole record. | Model exclusive-point-of-law gateway and consent; preserve court power. |
+| 49(11) | Repealed by GN R.317/2015, effective 22 May 2015. | Historical marker only. |
+| 49(12) | Deleted by GN R.6975, effective 30 January 2026. | Historical execution-pending-appeal security provision only; no current Rule 49(12) obligation. |
+| 49(13)(a)–(b) | A party desiring security may, on good cause, apply to court granting leave or appeal court; if security ordered, registrar fixes amount. | Existing post-July 2026 model; verify source date and distinguish 30 Jan–2 Jul 2026 text from the 3 July substitution. |
+| 49(14) | Deleted by GN R.6975, effective 30 January 2026. | Historical government/provincial-administration exemption only; no current subrule. |
+| 49(15) | Appellant heads and authorities at least 15 days before hearing; respondent at least 10 days; three additional registrar copies only where e-Justice is not operational. | Verify current conditional copy rule and distinguish delivery from filing. |
+| 49(16) | Specified Patents Act and Trade Marks Act notices may be served on the relevant agent who represented respondent. | Verify statutory references, eligible agent and permissive force. |
+| 49(17) | Rule applies to statutory full-court appeals only insofar as statute does not regulate the matter. | Preserve statutory-precedence / residual-scope boundary. |
+| 49(18) | Judge President, in consultation with concerned parties, may direct urgent treatment and prescribe time/manner of disposal and prosecution. | Model consultation, discretion and scope of direction; no automatic urgency. |
+
+## Cross-rule dependencies
+
+- Rule 1 court-day definition and Rule 2 calendar/recess framework must govern only periods expressed in court days. Rule 49's stated 10-, 15-, 20- and 60-day periods are not to be silently converted into court days.
+- Rule 4A and Rules 1A/1B govern applicable service/e-Justice context; Rule 49(7) and (15) contain their own express e-Justice availability branches.
+- Rule 27 condonation/extension doctrine may be relevant, but do not collapse Rule 49's express good-cause powers into a generic automatic extension.
+- Rule 49A, 50–53 are adjacent appeal/review tracks, not interchangeable with a civil High Court appeal.
+- Rule 70 and applicable costs law may affect appeal costs and wasted costs; do not infer a tariff or amount from Rule 49 alone.
+
+## Acceptance gates
+
+1. Primary Gazette text and commencement/version intervals verified, including page-image inspection of the relevant Rule 49 amendment clauses.
+2. Current and historical clauses mapped individually; deleted/repealed provisions remain historical, not current obligations.
+3. Existing Lean declarations reconciled against every current clause; stale predicates corrected or explicitly versioned.
+4. Positive, negative and boundary tests cover each deadline, alternative, discretion, service/copy branch, omission, deletion and cross-rule dependency.
+5. Provenance inventory and canonical Rule matrix agree exactly with the Lean source.
+6. Seven-module Lean build, unfinished-proof/axiom guard, exact provenance inventory and relevant Pages/browser checks pass for the resulting commit.
+7. Independent practitioner review remains a separate external gate; automation cannot self-certify it.
+
+**Completion boundary:** Rule 49 remains Partial until all gates are met. Existing declarations are a starting implementation, not proof of clause completeness.
