@@ -1606,7 +1606,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Updated the ontology, Rule 38 semantic register, M0 matrix, declaration provenance and exact-count guard. Inventory: 2,948 declarations across seven modules.
 - [x] Lean compilation and unfinished-proof checks passed in [run #50512964623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512964623).
 - [x] Pages/provenance/browser validation passed in [run #50513085948](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513085948), including source consistency and browser acceptance before the later Rule 38/38A provenance regrouping.
-- [ ] Re-run Pages validation for the subsequent Rule 38/38A grouping correction; queued as [run #50513327787](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513327787).
+- [x] Pages/provenance/browser validation passed in [run #50513327787](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513327787), validating the corrected Rule 38/38A module grouping.
 - [ ] Rule 38 remains Partial: commission terms, remedies/costs, privilege disputes, cross-rule dependencies and adversarial tests remain open.
 
 
@@ -1622,7 +1622,8 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Audited the existing 36-declaration trial model against Rule 39(1)–(24).
 - [x] Added explicit limits on the plaintiff's closing reply, the sequencing of non-plaintiff counterclaim defendants and third parties, and the full certification/filing/deemed-correctness path for shorthand/mechanical records and transcripts.
 - [x] Updated the ontology, Rule 39 semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,954 declarations across seven modules.
-- [ ] Lean compilation and Pages/provenance/browser validation for Rule 39 are pending.
+- [ ] Lean compilation is running in [run #50513533908](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513533908).
+- [x] Pages/provenance/browser validation passed in [run #50513492811](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50513492811) for the Rule 39 declaration/provenance batch before the final transcript-order refinement.
 - [ ] Rule 39 remains Partial pending complete third-party order edge cases, all transcript remedies, statutory/local transfer conditions and adversarial tests.
 
 
