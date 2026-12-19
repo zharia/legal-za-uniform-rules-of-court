@@ -1755,7 +1755,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 36  
 **Rule/source references:** [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398); Rule 34(8) 2023 address amendment is identified in the source text.
 
-- def Rule33MayGiveJudgmentWithoutEvidence (L140)
 - structure SettlementOffer (L148)
 - def ValidSettlementOffer (L157)
 - def ValidOfferAcceptance (L162)
@@ -1786,6 +1785,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def MayApplyForRule34Costs (L307)
 - structure Rule34WithoutPrejudiceProtection (L311)
 - def ValidRule34WithoutPrejudiceProtection (L317)
+- def Rule34PostJudgmentDisclosureForCosts (L323)
+- structure Rule34CostsReconsideration (L327)
+- def ValidRule34CostsReconsideration (L334)
+- structure Rule34ImproperDisclosure (L340)
+- def Rule34ImproperDisclosureCostConsequence (L345)
+- inductive Rule34ExtendedApplication (L350)
 
 ### lean/TrialAndRemedialModels.lean — Rule 34A — interim payments
 
