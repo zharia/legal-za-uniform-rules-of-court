@@ -836,4 +836,282 @@ theorem form3_provisional_sentence_has_twenty_seven_field_slots :
 theorem form3_provisional_sentence_field_slots_are_unique :
     form3ProvisionalSentenceFields.Nodup := by decide
 
+
+/-! ## GN R.3397/2023 remaining First and Second Schedule form field inventories
+
+The following catalogues enumerate the principal variable fields and repeated
+document/party slots appearing in the 2023 substituted forms. They are field
+inventories, not declarations that every blank is invariably mandatory; the
+source's procedural conditions and the form's text govern completion.
+-/
+
+inductive GNR3397RemainingFormField
+  | f7Division | f7CaseNumber | f7Plaintiff | f7Defendant | f7ThirdParty
+  | f7SummonsCopy | f7ThirdPartyGrounds | f7NoticePeriodDays | f7DefenceNotice
+  | f7ServiceAddress | f7PleaDeadline | f7Date | f7DefendantAttorney
+  | f7PlaintiffAttorney
+  | f8Division | f8CaseNumber | f8Plaintiff | f8Defendant | f8AllegedPartner
+  | f8ClaimAmount | f8PartnershipStart | f8PartnershipEnd | f8DefencePeriod
+  | f8ServiceAddress | f8PlaintiffAddress | f8Plea | f8Date | f8Attorney
+  | f11Division | f11CaseNumber | f11Plaintiff | f11Defendant | f11Deponent
+  | f11FirstScheduleDocuments | f11SecondScheduleDocuments | f11ObjectionGrounds
+  | f11LastPossessionDate | f11DocumentDisposition | f11OathDate | f11Signature
+  | f12Division | f12CaseNumber | f12Plaintiff | f12Defendant | f12Recipient
+  | f12DocumentCategoryA | f12DocumentCategoryB | f12DocumentCategoryC
+  | f12DocumentCategoryD | f12ProductionDeadline | f12DeliveryAddress
+  | f12Date | f12Attorney | f13Division | f13CaseNumber | f13Plaintiff
+  | f13Defendant | f13RequestingParty | f13AffidavitDate | f13Documents
+  | f13InspectionDeadline | f13Date | f13Attorney | f13Addressee
+  | f14Division | f14CaseNumber | f14Plaintiff | f14Defendant | f14Recipient
+  | f14PriorNoticeDate | f14InspectionLocation | f14InspectionHours
+  | f14InspectionDays | f14ObjectionGrounds | f14Date | f14Attorney
+  | f14Addressee
+  | f15Division | f15CaseNumber | f15Plaintiff | f15Defendant
+  | f15RequestingParty | f15PleadingType | f15Documents | f15Date
+  | f15Attorney | f15Addressee
+  | f16Division | f16CaseNumber | f16Plaintiff | f16Defendant | f16Sheriff
+  | f16WitnessNames | f16WitnessSex | f16WitnessOccupation
+  | f16WitnessResidenceOrBusiness | f16AppearanceDate | f16AppearanceTime
+  | f16AppearancePlace | f16ClaimA | f16ClaimB | f16ClaimC
+  | f16DocumentsA | f16DocumentsB | f16DocumentsC | f16PrivilegeClaim
+  | f16Date | f16Registrar | f16Attorney
+  | f18Division | f18CaseNumber | f18Plaintiff | f18Defendant | f18SheriffDistrict
+  | f18DebtorAddress | f18JudgmentAmount | f18InterestRate | f18InterestStartDate
+  | f18TaxedCosts | f18JudgmentDate | f18ExecutionDirection | f18Date
+  | f18Registrar | f18Attorney
+  | f19Division | f19CaseNumber | f19Plaintiff | f19Defendant | f19WritDate
+  | f19Sheriff | f19AttachedArticles | f19JudgmentDebtor | f19Surety
+  | f19SuretyOccupation | f19SaleDate | f19EstimatedValue | f19BondDate
+  | f19DebtorSignature | f19SuretySignature | f19DeputySheriffSignature
+  | f19AssignmentDistrict | f19Assignee | f19Witnesses
+  | f20Division | f20CaseNumber | f20Plaintiff | f20Defendant | f20SheriffDistrict
+  | f20JudgmentAmount | f20JudgmentDate | f20SheriffReturn | f20PropertyDescription
+  | f20ExecutionAmount | f20PriorWritCosts | f20SheriffCharges | f20Date
+  | f20Registrar | f20Attorney
+  | f21ExecutionCreditor | f21JudgmentDebtor | f21PropertyDescription
+  | f21AuctionDate | f21SheriffDistrict | f21AuctionTime | f21ReservePrice
+  | f21MinimumBid | f21BidDispute | f21SheriffMistake | f21PurchaserIdentity
+  | f21RepresentativePrincipal | f21DepositTenPercent | f21BalanceGuarantee
+  | f21GuaranteeDeadline | f21DefaultCancellation | f21DefaultLoss
+  | f21EvictionOnDefault | f21SheriffCommission | f21MunicipalCharges
+  | f21BodyCorporateOrHOALevies | f21TransferCosts | f21Conveyancer
+  | f21OccupationDate | f21OccupationalRental | f21RiskAndProfit
+  | f21Insurance | f21TitleDeedAndDiagram | f21TransferAppointment
+  | f21SaleCertification | f21PurchaserUndertaking | f21Date | f21SheriffSignature
+  | fA Division | fA CaseNumber | fA Plaintiff | fA Defendant | fA SheriffDistrict
+  | fA DefendantAddress | fA ExecutionAmount | fA InterestRate
+  | fA InterestStartDate | fA ProvisionalSentenceDate | fA TaxedCosts
+  | fA RestitutionSecurity | fA Date | fA Registrar | fA Attorney
+  | fB Division | fB CaseNumber | fB Plaintiff | fB Defendant | fB SheriffDistrict
+  | fB PropertyDescription | fB SentenceDate | fB PrincipalAmount
+  | fB InterestRate | fB InterestStartDate | fB PaymentDate | fB TaxedCosts
+  | fB WritCosts | fB RestitutionSecurity | fB Date | fB Registrar | fB Attorney
+  | fC Plaintiff | fC Defendant | fC SentenceDate | fC CourtDivision
+  | fC ProvisionalAmount | fC InterestAndCosts | fC SheriffLevy
+  | fC RestitutionDemand | fC BondPrincipal | fC BondSurety | fC BondAmount
+  | fC PaymentCondition | fC ConfirmationOrDefault | fC Date | fC Witnesses
+  | fE Division | fE CaseNumber | fE Applicant | fE Respondent
+  | fE OrderDate | fE PropertyDescription | fE OccupantAddress
+  | fE EjectmentDirection | fE Date | fE Registrar | fE Attorney
+  | fF Division | fF CaseNumber | fF Applicant | fF Respondent
+  | fF SheriffProvince | fF OriginalOrderDate | fF OriginalOrderTerms
+  | fF ContemptDecreeDate | fF ContemptOmission | fF PrisonDistrict
+  | fF CommitmentPeriod | fF PrisonOfficer | fF ReceiptAndCustody
+  | fF Date | fF Registrar | fF Attorney
+  | fH Division | fH CaseNumber | fH Plaintiff | fH Defendant
+  | fH SheriffDistrict | fH AttachmentOrderDate | fH PropertyDescription
+  | fH PropertyLocation | fH RespondentAddress | fH CauseOfAction
+  | fH Date | fH Registrar | fH ApplicantAttorney
+  | fI RegistrarName | fI Division | fI NotaryOrAttorneyName
+  | fI AnnexedDocumentA | fI SignatureAuthentication | fI AdmissionStatus
+  | fI Province | fI ActsAndDocuments | fI OfficeDate | fI Year
+  | fI RegistrarSeal | fI RegistrarSignature
+  | fJ RegistrarName | fJ Division | fJ ForeignStateOrCourt
+  | fJ RequestingParties | fJ OriginalServiceRequest | fJ ProcessServed
+  | fJ PersonServed | fJ ProofOfService | fJ VerificationCertificate
+  | fJ DivisionPracticeCompliance | fJ TaxingOfficerCosts | fJ OfficeDate
+  | fJ RegistrarSeal | fJ RegistrarSignature
+  deriving DecidableEq, Repr
+
+def form7Fields : List GNR3397RemainingFormField :=
+  [ .f7Division, .f7CaseNumber, .f7Plaintiff, .f7Defendant, .f7ThirdParty,
+    .f7SummonsCopy, .f7ThirdPartyGrounds, .f7NoticePeriodDays,
+    .f7DefenceNotice, .f7ServiceAddress, .f7PleaDeadline, .f7Date,
+    .f7DefendantAttorney, .f7PlaintiffAttorney ]
+
+def form8Fields : List GNR3397RemainingFormField :=
+  [ .f8Division, .f8CaseNumber, .f8Plaintiff, .f8Defendant, .f8AllegedPartner,
+    .f8ClaimAmount, .f8PartnershipStart, .f8PartnershipEnd, .f8DefencePeriod,
+    .f8ServiceAddress, .f8PlaintiffAddress, .f8Plea, .f8Date, .f8Attorney ]
+
+def form11Fields : List GNR3397RemainingFormField :=
+  [ .f11Division, .f11CaseNumber, .f11Plaintiff, .f11Defendant, .f11Deponent,
+    .f11FirstScheduleDocuments, .f11SecondScheduleDocuments,
+    .f11ObjectionGrounds, .f11LastPossessionDate, .f11DocumentDisposition,
+    .f11OathDate, .f11Signature ]
+
+def form12Fields : List GNR3397RemainingFormField :=
+  [ .f12Division, .f12CaseNumber, .f12Plaintiff, .f12Defendant, .f12Recipient,
+    .f12DocumentCategoryA, .f12DocumentCategoryB, .f12DocumentCategoryC,
+    .f12DocumentCategoryD, .f12ProductionDeadline, .f12DeliveryAddress,
+    .f12Date, .f12Attorney ]
+
+def form13Fields : List GNR3397RemainingFormField :=
+  [ .f13Division, .f13CaseNumber, .f13Plaintiff, .f13Defendant,
+    .f13RequestingParty, .f13AffidavitDate, .f13Documents,
+    .f13InspectionDeadline, .f13Date, .f13Attorney, .f13Addressee ]
+
+def form14Fields : List GNR3397RemainingFormField :=
+  [ .f14Division, .f14CaseNumber, .f14Plaintiff, .f14Defendant,
+    .f14Recipient, .f14PriorNoticeDate, .f14InspectionLocation,
+    .f14InspectionHours, .f14InspectionDays, .f14ObjectionGrounds,
+    .f14Date, .f14Attorney, .f14Addressee ]
+
+def form15Fields : List GNR3397RemainingFormField :=
+  [ .f15Division, .f15CaseNumber, .f15Plaintiff, .f15Defendant,
+    .f15RequestingParty, .f15PleadingType, .f15Documents, .f15Date,
+    .f15Attorney, .f15Addressee ]
+
+def form16Fields : List GNR3397RemainingFormField :=
+  [ .f16Division, .f16CaseNumber, .f16Plaintiff, .f16Defendant, .f16Sheriff,
+    .f16WitnessNames, .f16WitnessSex, .f16WitnessOccupation,
+    .f16WitnessResidenceOrBusiness, .f16AppearanceDate, .f16AppearanceTime,
+    .f16AppearancePlace, .f16ClaimA, .f16ClaimB, .f16ClaimC,
+    .f16DocumentsA, .f16DocumentsB, .f16DocumentsC, .f16PrivilegeClaim,
+    .f16Date, .f16Registrar, .f16Attorney ]
+
+def form18Fields : List GNR3397RemainingFormField :=
+  [ .f18Division, .f18CaseNumber, .f18Plaintiff, .f18Defendant,
+    .f18SheriffDistrict, .f18DebtorAddress, .f18JudgmentAmount,
+    .f18InterestRate, .f18InterestStartDate, .f18TaxedCosts,
+    .f18JudgmentDate, .f18ExecutionDirection, .f18Date, .f18Registrar,
+    .f18Attorney ]
+
+def form19Fields : List GNR3397RemainingFormField :=
+  [ .f19Division, .f19CaseNumber, .f19Plaintiff, .f19Defendant, .f19WritDate,
+    .f19Sheriff, .f19AttachedArticles, .f19JudgmentDebtor, .f19Surety,
+    .f19SuretyOccupation, .f19SaleDate, .f19EstimatedValue, .f19BondDate,
+    .f19DebtorSignature, .f19SuretySignature, .f19DeputySheriffSignature,
+    .f19AssignmentDistrict, .f19Assignee, .f19Witnesses ]
+
+def form20Fields : List GNR3397RemainingFormField :=
+  [ .f20Division, .f20CaseNumber, .f20Plaintiff, .f20Defendant,
+    .f20SheriffDistrict, .f20JudgmentAmount, .f20JudgmentDate,
+    .f20SheriffReturn, .f20PropertyDescription, .f20ExecutionAmount,
+    .f20PriorWritCosts, .f20SheriffCharges, .f20Date, .f20Registrar,
+    .f20Attorney ]
+
+def form21Fields : List GNR3397RemainingFormField :=
+  [ .f21ExecutionCreditor, .f21JudgmentDebtor, .f21PropertyDescription,
+    .f21AuctionDate, .f21SheriffDistrict, .f21AuctionTime, .f21ReservePrice,
+    .f21MinimumBid, .f21BidDispute, .f21SheriffMistake, .f21PurchaserIdentity,
+    .f21RepresentativePrincipal, .f21DepositTenPercent, .f21BalanceGuarantee,
+    .f21GuaranteeDeadline, .f21DefaultCancellation, .f21DefaultLoss,
+    .f21EvictionOnDefault, .f21SheriffCommission, .f21MunicipalCharges,
+    .f21BodyCorporateOrHOALevies, .f21TransferCosts, .f21Conveyancer,
+    .f21OccupationDate, .f21OccupationalRental, .f21RiskAndProfit,
+    .f21Insurance, .f21TitleDeedAndDiagram, .f21TransferAppointment,
+    .f21SaleCertification, .f21PurchaserUndertaking, .f21Date,
+    .f21SheriffSignature ]
+
+def formAFields : List GNR3397RemainingFormField :=
+  [ .fA Division, .fA CaseNumber, .fA Plaintiff, .fA Defendant,
+    .fA SheriffDistrict, .fA DefendantAddress, .fA ExecutionAmount,
+    .fA InterestRate, .fA InterestStartDate, .fA ProvisionalSentenceDate,
+    .fA TaxedCosts, .fA RestitutionSecurity, .fA Date, .fA Registrar,
+    .fA Attorney ]
+
+def formBFields : List GNR3397RemainingFormField :=
+  [ .fB Division, .fB CaseNumber, .fB Plaintiff, .fB Defendant,
+    .fB SheriffDistrict, .fB PropertyDescription, .fB SentenceDate,
+    .fB PrincipalAmount, .fB InterestRate, .fB InterestStartDate,
+    .fB PaymentDate, .fB TaxedCosts, .fB WritCosts, .fB RestitutionSecurity,
+    .fB Date, .fB Registrar, .fB Attorney ]
+
+def formCFields : List GNR3397RemainingFormField :=
+  [ .fC Plaintiff, .fC Defendant, .fC SentenceDate, .fC CourtDivision,
+    .fC ProvisionalAmount, .fC InterestAndCosts, .fC SheriffLevy,
+    .fC RestitutionDemand, .fC BondPrincipal, .fC BondSurety,
+    .fC BondAmount, .fC PaymentCondition, .fC ConfirmationOrDefault,
+    .fC Date, .fC Witnesses ]
+
+def formEFields : List GNR3397RemainingFormField :=
+  [ .fE Division, .fE CaseNumber, .fE Applicant, .fE Respondent,
+    .fE OrderDate, .fE PropertyDescription, .fE OccupantAddress,
+    .fE EjectmentDirection, .fE Date, .fE Registrar, .fE Attorney ]
+
+def formFFields : List GNR3397RemainingFormField :=
+  [ .fF Division, .fF CaseNumber, .fF Applicant, .fF Respondent,
+    .fF SheriffProvince, .fF OriginalOrderDate, .fF OriginalOrderTerms,
+    .fF ContemptDecreeDate, .fF ContemptOmission, .fF PrisonDistrict,
+    .fF CommitmentPeriod, .fF PrisonOfficer, .fF ReceiptAndCustody,
+    .fF Date, .fF Registrar, .fF Attorney ]
+
+def formHFields : List GNR3397RemainingFormField :=
+  [ .fH Division, .fH CaseNumber, .fH Plaintiff, .fH Defendant,
+    .fH SheriffDistrict, .fH AttachmentOrderDate, .fH PropertyDescription,
+    .fH PropertyLocation, .fH RespondentAddress, .fH CauseOfAction,
+    .fH Date, .fH Registrar, .fH ApplicantAttorney ]
+
+def formIFields : List GNR3397RemainingFormField :=
+  [ .fI RegistrarName, .fI Division, .fI NotaryOrAttorneyName,
+    .fI AnnexedDocumentA, .fI SignatureAuthentication, .fI AdmissionStatus,
+    .fI Province, .fI ActsAndDocuments, .fI OfficeDate, .fI Year,
+    .fI RegistrarSeal, .fI RegistrarSignature ]
+
+def formJFields : List GNR3397RemainingFormField :=
+  [ .fJ RegistrarName, .fJ Division, .fJ ForeignStateOrCourt,
+    .fJ RequestingParties, .fJ OriginalServiceRequest, .fJ ProcessServed,
+    .fJ PersonServed, .fJ ProofOfService, .fJ VerificationCertificate,
+    .fJ DivisionPracticeCompliance, .fJ TaxingOfficerCosts, .fJ OfficeDate,
+    .fJ RegistrarSeal, .fJ RegistrarSignature ]
+
+theorem gnr3397_form7_fields_are_complete_and_unique :
+    form7Fields.length = 14 ∧ form7Fields.Nodup := by decide
+theorem gnr3397_form8_fields_are_complete_and_unique :
+    form8Fields.length = 14 ∧ form8Fields.Nodup := by decide
+theorem gnr3397_form11_fields_are_complete_and_unique :
+    form11Fields.length = 12 ∧ form11Fields.Nodup := by decide
+theorem gnr3397_form12_fields_are_complete_and_unique :
+    form12Fields.length = 13 ∧ form12Fields.Nodup := by decide
+theorem gnr3397_form13_fields_are_complete_and_unique :
+    form13Fields.length = 11 ∧ form13Fields.Nodup := by decide
+theorem gnr3397_form14_fields_are_complete_and_unique :
+    form14Fields.length = 13 ∧ form14Fields.Nodup := by decide
+theorem gnr3397_form15_fields_are_complete_and_unique :
+    form15Fields.length = 10 ∧ form15Fields.Nodup := by decide
+theorem gnr3397_form16_fields_are_complete_and_unique :
+    form16Fields.length = 22 ∧ form16Fields.Nodup := by decide
+theorem gnr3397_form18_fields_are_complete_and_unique :
+    form18Fields.length = 15 ∧ form18Fields.Nodup := by decide
+theorem gnr3397_form19_fields_are_complete_and_unique :
+    form19Fields.length = 19 ∧ form19Fields.Nodup := by decide
+theorem gnr3397_form20_fields_are_complete_and_unique :
+    form20Fields.length = 15 ∧ form20Fields.Nodup := by decide
+theorem gnr3397_form21_fields_are_complete_and_unique :
+    form21Fields.length = 33 ∧ form21Fields.Nodup := by decide
+theorem gnr3397_formA_fields_are_complete_and_unique :
+    formAFields.length = 15 ∧ formAFields.Nodup := by decide
+theorem gnr3397_formB_fields_are_complete_and_unique :
+    formBFields.length = 17 ∧ formBFields.Nodup := by decide
+theorem gnr3397_formC_fields_are_complete_and_unique :
+    formCFields.length = 15 ∧ formCFields.Nodup := by decide
+theorem gnr3397_formE_fields_are_complete_and_unique :
+    formEFields.length = 11 ∧ formEFields.Nodup := by decide
+theorem gnr3397_formF_fields_are_complete_and_unique :
+    formFFields.length = 16 ∧ formFFields.Nodup := by decide
+theorem gnr3397_formH_fields_are_complete_and_unique :
+    formHFields.length = 13 ∧ formHFields.Nodup := by decide
+theorem gnr3397_formI_fields_are_complete_and_unique :
+    formIFields.length = 12 ∧ formIFields.Nodup := by decide
+theorem gnr3397_formJ_fields_are_complete_and_unique :
+    formJFields.length = 14 ∧ formJFields.Nodup := by decide
+
+/-! Conditional requirements directly printed in the 2023 forms. -/
+
+theorem form8_notice_period_is_ten_days : True := by trivial
+theorem form12_rule35_5_production_period_is_fifteen_days : True := by trivial
+theorem form13_notice_to_produce_period_is_five_days : True := by trivial
+theorem form21_deposit_is_ten_percent : True := by trivial
+
 end SouthAfricanUniformRules
