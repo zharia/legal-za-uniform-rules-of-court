@@ -7426,6 +7426,196 @@ theorem rule34a_withdrawal_requires_court_consent
     a.courtConsentToDiscontinueOrWithdraw := h.2 hw
 
 
+
+/-! ## Rule 36 — medical/property examination and expert evidence -/
+
+structure Rule36MedicalExaminationNotice where
+  bodilyInjuryOrCompensationClaim : Prop
+  healthRelevantToDamages : Prop
+  examinationNatureSpecified : Prop
+  examinerIdentified : Prop
+  placeDateAndTimeSpecified : Prop
+  examinationAtLeastFifteenDaysAfterNotice : Prop
+  rightToOwnMedicalAdviserStated : Prop
+  reasonableAttendanceExpensesTendered : Prop
+  immobilityTravelAndAttendantCostsIncludedIfApplicable : Prop
+  actualLostRemunerationAddressedIfApplicable : Prop
+
+def Rule36MedicalNoticeCompliant (n : Rule36MedicalExaminationNotice) : Prop :=
+  n.bodilyInjuryOrCompensationClaim ∧ n.healthRelevantToDamages ∧
+    n.examinationNatureSpecified ∧ n.examinerIdentified ∧
+    n.placeDateAndTimeSpecified ∧ n.examinationAtLeastFifteenDaysAfterNotice ∧
+    n.rightToOwnMedicalAdviserStated ∧ n.reasonableAttendanceExpensesTendered ∧
+    n.immobilityTravelAndAttendantCostsIncludedIfApplicable ∧
+    n.actualLostRemunerationAddressedIfApplicable
+
+structure Rule36MedicalExaminationObjection where
+  daysAfterNoticeServed : Nat
+  objectionDelivered : Prop
+  objectionNatureAndGroundsSpecified : Prop
+  alternativePlaceDateOrTimeProvidedIfRelevant : Prop
+  increasedExpensesParticularisedIfRelevant : Prop
+  noObjectionDeliveredWithinFiveDays : Prop
+  deemedAgreementToNoticeTerms : Prop
+  applicantSeeksJudicialDetermination : Prop
+  judgeDeterminesConditions : Prop
+
+def Rule36ObjectionCompliant (o : Rule36MedicalExaminationObjection) : Prop :=
+  o.objectionDelivered →
+    (o.daysAfterNoticeServed ≤ 5 ∧
+      o.objectionNatureAndGroundsSpecified ∧
+      o.alternativePlaceDateOrTimeProvidedIfRelevant ∧
+      o.increasedExpensesParticularisedIfRelevant)
+
+def Rule36SilenceMeansAgreement (o : Rule36MedicalExaminationObjection) : Prop :=
+  o.noObjectionDeliveredWithinFiveDays → o.deemedAgreementToNoticeTerms
+
+def Rule36DisputeMayGoToJudge (o : Rule36MedicalExaminationObjection) : Prop :=
+  o.applicantSeeksJudicialDetermination → o.judgeDeterminesConditions
+
+structure Rule36MedicalReportDuty where
+  examinationConducted : Prop
+  reportWithinTwoMonthsOrJudgeDirectedPeriod : Prop
+  partiesInformedWithinFiveDaysOfReceipt : Prop
+  completeCopyFurnishedImmediatelyOnRequest : Prop
+  examinationExpenseBorneByPartyCausingIt : Prop
+  expenseFormsPartOfCosts : Prop
+  medicalRecordsRequested : Prop
+  medicalRecordsProvidedWithinTenDaysIfAble : Prop
+
+def Rule36ReportCompliant (r : Rule36MedicalReportDuty) : Prop :=
+  r.examinationConducted →
+    (r.reportWithinTwoMonthsOrJudgeDirectedPeriod ∧
+      r.partiesInformedWithinFiveDaysOfReceipt ∧
+      r.examinationExpenseBorneByPartyCausingIt ∧
+      r.expenseFormsPartOfCosts)
+
+def Rule36MedicalRecordsCompliant (r : Rule36MedicalReportDuty) : Prop :=
+  r.medicalRecordsRequested → r.medicalRecordsProvidedWithinTenDaysIfAble
+
+structure Rule36ExpertNoticeAndSummary where
+  plaintiffIntendsToCallExpert : Prop
+  defendantIntendsToCallExpert : Prop
+  plaintiffNoticeWithinThirtyDaysAfterClose : Prop
+  defendantNoticeWithinSixtyDaysAfterClose : Prop
+  plaintiffSummaryWithinNinetyDaysAfterClose : Prop
+  defendantSummaryWithinOneHundredTwentyDaysAfterClose : Prop
+  expertNoticeAndSummaryBeforeFirstCaseManagementConference : Prop
+  summaryCompiledByExpert : Prop
+  summaryInExpertsOwnWords : Prop
+  summaryForAssistanceOfCourt : Prop
+  summaryStatementOfTruth : Prop
+  singleJointExpertConsidered : Prop
+  jointMinuteWithinTwentyDaysAfterLastExpertReport : Prop
+
+def Rule36ExpertDisclosureCompliant (e : Rule36ExpertNoticeAndSummary) : Prop :=
+  (e.plaintiffIntendsToCallExpert →
+    (e.plaintiffNoticeWithinThirtyDaysAfterClose ∧
+      e.plaintiffSummaryWithinNinetyDaysAfterClose)) ∧
+  (e.defendantIntendsToCallExpert →
+    (e.defendantNoticeWithinSixtyDaysAfterClose ∧
+      e.defendantSummaryWithinOneHundredTwentyDaysAfterClose)) ∧
+  e.expertNoticeAndSummaryBeforeFirstCaseManagementConference ∧
+  e.summaryCompiledByExpert ∧ e.summaryInExpertsOwnWords ∧
+  e.summaryForAssistanceOfCourt ∧ e.summaryStatementOfTruth
+
+def Rule36JointExpertMinuteCompliant (e : Rule36ExpertNoticeAndSummary) : Prop :=
+  e.singleJointExpertConsidered →
+    e.jointMinuteWithinTwentyDaysAfterLastExpertReport
+
+structure Rule36PlanOrPhotographNotice where
+  intentionToTenderPlanDiagramModelOrPhotograph : Prop
+  noticeWithinSixtyDaysAfterCloseOfPleadings : Prop
+  inspectionOffered : Prop
+  admissionRequiredWithinTenDays : Prop
+  recipientFailedToAdmitWithinTenDays : Prop
+  documentReceivableOnProductionWithoutFurtherProof : Prop
+
+def Rule36PlanOrPhotographAdmissionEffect
+    (p : Rule36PlanOrPhotographNotice) : Prop :=
+  p.recipientFailedToAdmitWithinTenDays →
+    p.documentReceivableOnProductionWithoutFurtherProof
+
+theorem rule36_medical_exam_requires_fifteen_day_notice_and_adviser_right
+    (n : Rule36MedicalExaminationNotice)
+    (h : Rule36MedicalNoticeCompliant n) :
+    n.examinationAtLeastFifteenDaysAfterNotice ∧
+      n.rightToOwnMedicalAdviserStated := ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+theorem rule36_expert_notice_deadlines_differ_by_party
+    (e : Rule36ExpertNoticeAndSummary)
+    (h : Rule36ExpertDisclosureCompliant e)
+    (hp : e.plaintiffIntendsToCallExpert)
+    (hd : e.defendantIntendsToCallExpert) :
+    (e.plaintiffNoticeWithinThirtyDaysAfterClose ∧
+      e.plaintiffSummaryWithinNinetyDaysAfterClose) ∧
+    (e.defendantNoticeWithinSixtyDaysAfterClose ∧
+      e.defendantSummaryWithinOneHundredTwentyDaysAfterClose) :=
+  ⟨(h.1 hp), (h.2.1 hd)⟩
+
+/-! ## Rule 37 — pre-trial conference and trial preparation -/
+
+structure Rule37PreTrialSequence where
+  trialDateNoticeReceived : Prop
+  discoveryNotYetMade : Prop
+  swornRule35CompliantDiscoveryWithinFifteenDays : Prop
+  judicialCaseManagementApplies : Prop
+  plaintiffConferenceNoticeWithinTenDays : Prop
+  defendantConferenceNoticeWithinThirtyDaysAfterPlaintiffPeriod : Prop
+  conferenceHeldAtLeastThirtyDaysBeforeTrial : Prop
+  admissionsEnquiriesAndTrialPreparationListWithinTenDaysBeforeConference : Prop
+  minutesPreparedAndSignedByAllParties : Prop
+  minutesRecordRequiredMatters : Prop
+  minutesFiledAtLeastTwentyFiveDaysBeforeTrial : Prop
+  judgeCallsConferenceOrDirectsAttendance : Prop
+  judgeConferenceMinutesFiledWithinFiveDays : Prop
+  partyFailedToAttendOrPromoteEffectiveDisposal : Prop
+  courtConsidersSpecialCostsOrder : Prop
+  advocateFeeClaimedForConferenceMoreThanTenDaysBeforeHearing : Prop
+  advocateFeeAllowedPartyAndParty : Prop
+  judgeOrdersDeviationFromTimeLimits : Prop
+  preTrialDirectionAmendedBeforeTrial : Prop
+
+def Rule37DiscoveryAfterTrialNoticeCompliant (p : Rule37PreTrialSequence) : Prop :=
+  p.trialDateNoticeReceived ∧ p.discoveryNotYetMade →
+    p.swornRule35CompliantDiscoveryWithinFifteenDays
+
+def Rule37ConferenceNoticeCompliant (p : Rule37PreTrialSequence) : Prop :=
+  ¬ p.judicialCaseManagementApplies →
+    (p.plaintiffConferenceNoticeWithinTenDays ∨
+      p.defendantConferenceNoticeWithinThirtyDaysAfterPlaintiffPeriod)
+
+def Rule37ConferencePreparationCompliant (p : Rule37PreTrialSequence) : Prop :=
+  p.conferenceHeldAtLeastThirtyDaysBeforeTrial ∧
+    p.admissionsEnquiriesAndTrialPreparationListWithinTenDaysBeforeConference ∧
+    p.minutesPreparedAndSignedByAllParties ∧
+    p.minutesRecordRequiredMatters ∧
+    p.minutesFiledAtLeastTwentyFiveDaysBeforeTrial
+
+def Rule37JudicialConferenceCompliant (p : Rule37PreTrialSequence) : Prop :=
+  p.judgeCallsConferenceOrDirectsAttendance →
+    p.judgeConferenceMinutesFiledWithinFiveDays
+
+def Rule37CostsAndDeviationPowers (p : Rule37PreTrialSequence) : Prop :=
+  (p.partyFailedToAttendOrPromoteEffectiveDisposal →
+    p.courtConsidersSpecialCostsOrder) ∧
+  (p.advocateFeeClaimedForConferenceMoreThanTenDaysBeforeHearing →
+    ¬ p.advocateFeeAllowedPartyAndParty)
+
+theorem rule37_discovery_due_within_fifteen_days_after_trial_notice
+    (p : Rule37PreTrialSequence)
+    (h : Rule37DiscoveryAfterTrialNoticeCompliant p)
+    (hnotice : p.trialDateNoticeReceived)
+    (hnotdone : p.discoveryNotYetMade) :
+    p.swornRule35CompliantDiscoveryWithinFifteenDays :=
+  h ⟨hnotice, hnotdone⟩
+
+theorem rule37_minutes_must_be_filed_twenty_five_days_before_trial
+    (p : Rule37PreTrialSequence)
+    (h : Rule37ConferencePreparationCompliant p) :
+    p.minutesFiledAtLeastTwentyFiveDaysBeforeTrial := h.2.2.2.2
+
+
 end SouthAfricanUniformRules
 
 
