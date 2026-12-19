@@ -5094,7 +5094,7 @@ def ValidEJusticeRegisteredUserReceipt2026
   (r.documentReceivedFromRegisteredUserThroughSystem →
     (r.recipientIsRegisteredUser ∧ r.recipientIsPartyOrOnRecordInMatter)) ∧
   (r.registrarSendsThroughSystem →
-    (r.recipientIsRegisteredUser ∧ r.recipientIsPartyOrOnRecordInMatter)) ∧
+    r.recipientIsRegisteredUser) ∧
   (r.courtSendsThroughSystem → r.recipientIsRegisteredUser) ∧
   (r.serviceRequiredOnRegisteredUser ∧
     r.serviceThroughSystemAtRegisteredEmailAddress →
@@ -5106,6 +5106,12 @@ theorem ejustice_registered_user_receipt_is_limited_to_matter_party_or_on_record
     (hReceived : r.documentReceivedFromRegisteredUserThroughSystem) :
     r.recipientIsRegisteredUser ∧ r.recipientIsPartyOrOnRecordInMatter :=
   h.1 hReceived
+
+theorem ejustice_registrar_transmission_requires_registered_recipient
+    (r : EJusticeRegisteredUserReceipt2026)
+    (h : ValidEJusticeRegisteredUserReceipt2026 r)
+    (hSent : r.registrarSendsThroughSystem) :
+    r.recipientIsRegisteredUser := h.2.1 hSent
 
 theorem ejustice_registered_email_service_is_deemed_service
     (r : EJusticeRegisteredUserReceipt2026)
