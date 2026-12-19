@@ -471,4 +471,45 @@ theorem northern_cape_legacy_matters_under_three_years_require_upload
     m.legacyFileUploadedWithinSixMonths :=
   h.2.2 eligible
 
+
+/-! ## Free State Practice Directive 1/2021 and Limpopo Practice Directive 6/2022
+
+Free State Directive 1/2021, dated 30 November 2021 and effective immediately,
+requires NCA-related Rule 31(5) default-judgment applications to be placed on
+the motion-court roll rather than determined by the Registrar.
+
+Limpopo Directive 6/2022, dated 2 June 2022 and effective 7 June 2022, reverses
+the earlier Limpopo position: the Registrar grants NCA-related Rule 31(5)
+default judgments, except special cases involving residential property where
+Rule 46 applies.
+-/
+
+inductive NcaDefaultJudgmentLocalRoute
+  | registrar
+  | motionCourt
+  | rule46ResidentialProperty
+  deriving DecidableEq, Repr
+
+def freeStateNcaDefaultJudgmentRoute : NcaDefaultJudgmentLocalRoute :=
+  .motionCourt
+
+def limpopoNcaDefaultJudgmentRoute
+    (residentialProperty : Bool) : NcaDefaultJudgmentLocalRoute :=
+  if residentialProperty then .rule46ResidentialProperty else .registrar
+
+theorem free_state_nca_rule31_5_defaults_are_set_down_on_motion_roll :
+    freeStateNcaDefaultJudgmentRoute = .motionCourt := rfl
+
+theorem limpopo_nca_rule31_5_default_uses_registrar_without_rule46_property
+    (residentialProperty : Bool)
+    (h : residentialProperty = false) :
+    limpopoNcaDefaultJudgmentRoute residentialProperty = .registrar := by
+  simp [limpopoNcaDefaultJudgmentRoute, h]
+
+theorem limpopo_nca_residential_property_is_reserved_to_rule46_process :
+    limpopoNcaDefaultJudgmentRoute true = .rule46ResidentialProperty := rfl
+
+def freeStateDirective1_2021EffectiveDate : Nat × Nat × Nat := (2021, 11, 30)
+def limpopoDirective6_2022EffectiveDate : Nat × Nat × Nat := (2022, 6, 7)
+
 end SouthAfricanUniformRules
