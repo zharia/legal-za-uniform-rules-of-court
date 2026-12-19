@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2514 declarations across 187 module/section groups; 177 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2520 declarations across 188 module/section groups; 178 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -10,14 +10,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 | Module | Declaration count |
 |---|---:|
-| lean/ProceduralFramework.lean | 251 |
+| lean/ProceduralFramework.lean | 257 |
 | lean/RuleSpecificModels.lean | 1449 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 278 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2514** |
+| **Total** | **2520** |
 
 ## Declaration-by-declaration inventory
 
@@ -349,6 +349,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem amendment_instrument_chronology_has_123_records (L2007)
 - theorem amendment_instrument_chronology_dates_are_valid (L2011)
 - theorem amendment_instrument_chronology_includes_july_2026_rule54 (L2015)
+
+### lean/ProceduralFramework.lean — Rule 1 — operative definitions
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 1, Uniform Rules of Court, source transcription lines 310–357](../Uniform-Rules-of-Court.md#L310-L357); current day-unit and court-day calculations are also enforced by the deadline engine.
+
+- structure Rule1DefinitionFacts (L384)
+- def Rule1DefinitionsCompliant (L402)
+- theorem rule1_deliver_requires_service_and_original_filing (L420)
+- theorem rule1_party_definition_includes_attorney_as_context_requires (L427)
+- theorem rule1_registrar_includes_assistant_registrar (L434)
+- theorem rule1_court_day_excludes_weekends_and_public_holidays (L441)
+
+**Proof boundary:** records the baseline definition set for action, application, legal practitioners, combined summons, civil court, deliver, judge, Master, mutatis mutandis, party, registrar, sheriff and court day. The GN R.6504/2025 class-action overlay is modelled separately. Full definition/version reconciliation for all later amendments remains open.
 
 ### lean/RuleSpecificModels.lean — Rule 53 — 2026 decision-maker and record access
 
