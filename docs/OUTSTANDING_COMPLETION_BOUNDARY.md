@@ -489,3 +489,12 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Rule 36 Lean build and unfinished-proof checks passed in [run #50511968509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511968509).
 - [ ] Pages/provenance/browser validation is running in [run #50512040140](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512040140).
 - [ ] Rule 36 remains Partial pending exhaustive discretion, property prejudice/cost, expert exceptions, case-management and amendment-source coverage.
+
+
+### Rule 37A formalisation extension — 19 December 2026
+
+- [x] Added 34 declarations for the full case-management lifecycle from designation and registrar compliance through trial readiness, conference, agenda, judicial powers, records, judge separation and costs.
+- [x] Preserved discretion in registrar, judge and conference powers; trial certification remains a necessary gate for managed cases.
+- [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,925 declarations.
+- [ ] Lean and Pages/browser validation are pending.
+- [ ] Rule 37A remains Partial pending Division directive integration, complete state-transition coverage and adversarial review.
