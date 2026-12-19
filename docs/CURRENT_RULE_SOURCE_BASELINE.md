@@ -69,6 +69,8 @@ The Rule 49 appeal-record model was corrected against the substituted Gazette te
 - The model no longer invents a requirement that the record be certified as correct or an extra-copy trigger based on the number of judges; neither requirement appears in the substituted text being modelled.
 - Rule 49(10) now has a distinct special-case route: an appeal turning exclusively on a point of law may be submitted as a special case by party agreement, with only necessary record portions delivered, subject to the court's power to require the whole record to be made available.
 
+Rule 49(9) is separately modelled: omission of exhibits/annexures is limited to material having no bearing on the appeal point; immaterial portions of lengthy documents may also be omitted; any omission requires an agreement signed by the parties, specifying the omitted material and included in the appeal record; and the court retains power to require the whole record. This is distinct from Rule 49(7)(a)(ii)'s exclusion of formal and immaterial documents from the initial index/copy set and from Rule 49(10)'s special-case procedure.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
