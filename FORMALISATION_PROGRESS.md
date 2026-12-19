@@ -1578,3 +1578,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Lean compilation and unfinished-proof checks passed in [run #50512267263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512267263).
 - [ ] Pages/provenance/browser validation is queued in [run #50512356395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512356395).
 - [ ] Rule 37A remains Partial: Division directive integration, complete procedural state transitions, all judicial directions/costs factors, source-history proof and adversarial tests remain open.
+
+
+## Rule 37B — administrative archiving — 19 December 2026
+
+- [x] Refined the archive-state predicate to reflect the rule's mandatory consequence: after the 24-month trigger and 30-day written notice, archiving is blocked while an extension application is pending or an extension has been granted; absent either protection, the file must be archived.
+- [x] Preserved the separate judge-in-chambers extension route, required timetable and written trial-setdown application date, and referral to a Rule 37A case-management judge after extension.
+- [x] Updated the ontology, Rule 37B semantic register and M0 matrix. No new declarations were added; inventory remains 2,925.
+- [ ] Lean compilation and Pages/provenance/browser validation for this refinement are pending.
+- [ ] Rule 37B remains Partial pending integration with actual file state, all extension conditions/costs and adversarial state-transition tests.
