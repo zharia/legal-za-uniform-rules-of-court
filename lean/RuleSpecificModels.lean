@@ -9427,6 +9427,14 @@ def Rule48SubmissionsSequenceCompliant (r : Rule48TaxationReview) : Prop :=
       (r.furtherSubmissionsWithinTenDaysOfReportReceipt ∧
         r.taxingMasterLaysCaseAndSubmissionsBeforeJudgeForthwith))
 
+theorem rule48_optional_submission_route_does_not_force_a_report
+    (r : Rule48TaxationReview)
+    (hnoWritten : ¬ r.partiesElectToMakeWrittenSubmissionsOnStatedCase)
+    (hnoReceipt : ¬ r.taxingMasterReceivesWrittenSubmissions)
+    (hnoFurther : ¬ r.partiesElectToMakeFurtherWrittenSubmissionsOnReport) :
+    Rule48SubmissionsSequenceCompliant r := by
+  simp [Rule48SubmissionsSequenceCompliant, hnoWritten, hnoReceipt, hnoFurther]
+
 def Rule48FurtherInformationCompliant (r : Rule48TaxationReview) : Prop :=
   r.judgeRequestsFurtherInformation →
     (r.judgeMayRequireFurtherInformationFromTaxingMaster ∧
