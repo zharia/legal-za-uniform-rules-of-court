@@ -13543,4 +13543,59 @@ def ValidRule35CourtProductionDisposition
   d.courtOrderedProductionUnderOath →
     (d.documentProduced ∧ d.courtDealsWithProducedDocumentAsAppropriate)
 
+
+/-! ## Rule 36 — supplementary medical-expense, expert and exhibit boundaries -/
+
+structure Rule36MedicalExpenseTreatment where
+  personBeingExaminedIsImmobile : Prop
+  motorTravelAndAttendantCostsIncludedIfRequired : Prop
+  remunerationActuallyLostDuringAbsence : Prop
+  lostRemunerationWithinMinisterialWitnessAmount : Prop
+  amountsPaidAreCostsInCauseUnlessCourtDirectsOtherwise : Prop
+
+def ValidRule36MedicalExpenseTreatment
+    (e : Rule36MedicalExpenseTreatment) : Prop :=
+  (e.personBeingExaminedIsImmobile →
+    e.motorTravelAndAttendantCostsIncludedIfRequired) ∧
+  (e.remunerationActuallyLostDuringAbsence →
+    e.lostRemunerationWithinMinisterialWitnessAmount) ∧
+  e.amountsPaidAreCostsInCauseUnlessCourtDirectsOtherwise
+
+structure Rule36ExpertCallingException where
+  courtGrantsLeave : Prop
+  allPartiesConsent : Prop
+
+def Rule36ExpertMayBeCalledByException
+    (e : Rule36ExpertCallingException) : Prop :=
+  e.courtGrantsLeave ∨ e.allPartiesConsent
+
+structure Rule36PlanOrPhotographNonAdmission where
+  planDiagramModelOrPhotographNoticeGiven : Prop
+  recipientFailsToAdmitWithinTenDays : Prop
+  itemReceivableOnMereProduction : Prop
+  recipientExpresslyDoesNotAdmit : Prop
+  itemProvedAtHearing : Prop
+  costsOfProofMayBeOrderedAgainstRecipient : Prop
+
+def ValidRule36PlanOrPhotographNonAdmission
+    (n : Rule36PlanOrPhotographNonAdmission) : Prop :=
+  (n.recipientFailsToAdmitWithinTenDays →
+    n.itemReceivableOnMereProduction) ∧
+  (n.recipientExpresslyDoesNotAdmit →
+    (n.itemProvedAtHearing ∧ n.costsOfProofMayBeOrderedAgainstRecipient))
+
+structure Rule36MedicalRecordCopyDuty where
+  relevantMedicalReportHospitalRecordOrImaging : Prop
+  writtenNoticeRequiresDisclosure : Prop
+  informationMadeAvailableWithinTenDaysIfAble : Prop
+  copiesOrRecordsRequested : Prop
+  copiesOrRecordsProvidedOnRequest : Prop
+
+def ValidRule36MedicalRecordCopyDuty
+    (d : Rule36MedicalRecordCopyDuty) : Prop :=
+  (d.relevantMedicalReportHospitalRecordOrImaging ∧
+    d.writtenNoticeRequiresDisclosure →
+      (d.informationMadeAvailableWithinTenDaysIfAble ∧
+        (d.copiesOrRecordsRequested → d.copiesOrRecordsProvidedOnRequest)))
+
 end SouthAfricanUniformRules
