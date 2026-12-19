@@ -4559,6 +4559,46 @@ theorem rule53_record_dispatch_rejects_day_after_court_day_deadline :
     The time limits use Rule 1's default day computation as represented by
     ruleCourtDayDeadlineSpecification. -/
 
+/-! Rule 53(1) scope and paragraph (a): statutory saving clause,
+    reviewable decision-maker classes, service and show-cause relief. -/
+
+structure Rule53ReviewNoticeScope2026 where
+  decisionMaker : Rule53ReviewDecisionMaker2026
+  proceedingSeeksReviewOfDecisionOrProceedings : Prop
+  anotherLawOtherwiseProvides : Prop
+  noticeOfMotionUsed : Prop
+  noticeDirectedToAndServedOnDecisionMaker : Prop
+  noticeServedOnAllAffectedParties : Prop
+  noticeCallsOnRecipientsToShowCause : Prop
+  reliefSoughtIsReviewCorrectionOrSettingAside : Prop
+
+def ValidRule53ReviewNoticeScope2026 (r : Rule53ReviewNoticeScope2026) : Prop :=
+  (r.proceedingSeeksReviewOfDecisionOrProceedings →
+    (r.anotherLawOtherwiseProvides ∨ r.noticeOfMotionUsed)) ∧
+  (r.noticeOfMotionUsed →
+    (r.noticeDirectedToAndServedOnDecisionMaker ∧
+      r.noticeServedOnAllAffectedParties ∧
+      r.noticeCallsOnRecipientsToShowCause ∧
+      r.reliefSoughtIsReviewCorrectionOrSettingAside))
+
+theorem rule53_subrule1_saving_clause_and_show_cause_relief
+    (r : Rule53ReviewNoticeScope2026)
+    (h : ValidRule53ReviewNoticeScope2026 r)
+    (hReview : r.proceedingSeeksReviewOfDecisionOrProceedings)
+    (hNoAlternativeLaw : ¬ r.anotherLawOtherwiseProvides) :
+    r.noticeOfMotionUsed ∧
+      r.noticeDirectedToAndServedOnDecisionMaker ∧
+      r.noticeServedOnAllAffectedParties ∧
+      r.noticeCallsOnRecipientsToShowCause ∧
+      r.reliefSoughtIsReviewCorrectionOrSettingAside := by
+  have hNotice : r.noticeOfMotionUsed := by
+    rcases h.1 hReview with hAlternative | hNotice
+    · exact False.elim (hNoAlternativeLaw hAlternative)
+    · exact hNotice
+  have hRequirements := h.2 hNotice
+  exact ⟨hNotice, hRequirements.1, hRequirements.2.1,
+    hRequirements.2.2.1, hRequirements.2.2.2⟩
+
 inductive Rule53OppositionNoticeTrigger
   | originalNotice
   | amendedNotice
