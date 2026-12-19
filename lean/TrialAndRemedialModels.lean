@@ -31,11 +31,13 @@ structure SeparateIssueOrder where
   courtOrdersSeparateDetermination : Prop
   furtherProceedingsStayed : Prop
 
-/-- Rule 33(4) confers a power to order separate determination; it does not
-    make a stay an automatic consequence in every case. -/
+/-- Convenience of separate determination is the threshold for the Rule 33(4)
+    power; it does not make exercise of that discretion automatic. -/
 def Rule33SeparateIssuePower (s : SeparateIssueOrder) : Prop :=
-  s.issueCanConvenientlyBeDecidedSeparately →
-    s.courtOrdersSeparateDetermination
+  s.issueCanConvenientlyBeDecidedSeparately
+
+def Rule33SeparateIssueOrderMade (s : SeparateIssueOrder) : Prop :=
+  Rule33SeparateIssuePower s ∧ s.courtOrdersSeparateDetermination
 
 
 structure Rule33SpecialCaseSignatures where
@@ -68,7 +70,8 @@ structure Rule33ProtectedPartyVerification where
 
 def Rule33CourtMayRequireProtectedPartyProof
     (v : Rule33ProtectedPartyVerification) : Prop :=
-  v.minorOrPersonOfUnsoundMindIsParty → v.courtRequiresProofOfTruth
+  v.minorOrPersonOfUnsoundMindIsParty
+
 
 def ValidRule33ProtectedPartyProof
     (v : Rule33ProtectedPartyVerification) : Prop :=
@@ -97,8 +100,9 @@ structure Rule33SeparateIssueOrder where
 
 def Rule33CourtMayOrderSeparateIssue (s : Rule33SeparateIssueOrder) : Prop :=
   s.pendingAction ∧ s.questionOfLawOrFactIdentified ∧
-  s.issueConvenientlySeparable → s.courtActsMeroMotu ∨
-    s.partyAppliesForSeparateDecision → s.courtOrdersSeparateDetermination
+  s.issueConvenientlySeparable ∧
+  (s.courtActsMeroMotu ∨ s.partyAppliesForSeparateDecision)
+
 
 def Rule33CourtMustOrderSeparateIssueOnApplication
     (s : Rule33SeparateIssueOrder) : Prop :=
@@ -111,34 +115,25 @@ def Rule33StayRequiresSeparateCourtDirection (s : Rule33SeparateIssueOrder) : Pr
 
 structure Rule33PostDecisionDirections where
   courtHasDecidedSeparatedQuestion : Prop
-  appropriateJudgmentGiven : Prop
-  directionsForRemainingIssuesGiven : Prop
+  courtMayGiveAppropriateJudgment : Prop
+  courtMayDirectHearingOfRemainingIssues : Prop
 
-def ValidRule33PostDecisionDirections
+def Rule33PostDecisionPowersAvailable
     (d : Rule33PostDecisionDirections) : Prop :=
-  d.courtHasDecidedSeparatedQuestion →
-    (d.appropriateJudgmentGiven ∧ d.directionsForRemainingIssuesGiven)
+  d.courtHasDecidedSeparatedQuestion ∧
+  d.courtMayGiveAppropriateJudgment ∧
+  d.courtMayDirectHearingOfRemainingIssues
 
 structure Rule33AgreedFactsPointOfLaw where
   disputeIsQuestionOfLaw : Prop
   partiesAgreeOnFacts : Prop
   factsAdmittedAndRecordedAtTrial : Prop
-  courtGivesJudgmentWithoutEvidence : Prop
 
-def MayDetermineRule33AgreedFactsPointOfLaw
+def Rule33MayGiveJudgmentWithoutEvidence
     (p : Rule33AgreedFactsPointOfLaw) : Prop :=
   p.disputeIsQuestionOfLaw ∧ p.partiesAgreeOnFacts ∧
-  p.factsAdmittedAndRecordedAtTrial →
-    p.courtGivesJudgmentWithoutEvidence
+    p.factsAdmittedAndRecordedAtTrial
 
-theorem rule33_agreed_facts_allow_decision_without_evidence
-    (p : Rule33AgreedFactsPointOfLaw)
-    (h : MayDetermineRule33AgreedFactsPointOfLaw p)
-    (hlaw : p.disputeIsQuestionOfLaw)
-    (hfacts : p.partiesAgreeOnFacts)
-    (hrecorded : p.factsAdmittedAndRecordedAtTrial) :
-    p.courtGivesJudgmentWithoutEvidence :=
-  h ⟨hlaw, hfacts, hrecorded⟩
 
 /-! ## Rule 34 — offers and tenders -/
 
