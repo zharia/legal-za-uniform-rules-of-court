@@ -3441,3 +3441,58 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule71_appended_schedule_exception_preserves_rule (L9157)
 
 **Proof boundary:** models the repealing scope and appended-Schedule saving. It does not independently inventory every saved legacy rule or prove the historical statutory repeal chain.
+
+### lean/RuleSpecificModels.lean — Rule 1B — e-Justice system requirements
+
+**Declarations:** 32  
+**Rule/source references:** [GN R.6975/2025, GG 53897, 24 December 2025, Rules 1A and 1B; effective 30 January 2026](https://www.gov.za/sites/default/files/gcis_document/202512/53897rg11922gon6975.pdf).
+
+- structure Rule1BSystemScope (L9223)
+- def Rule1BSystemScopeCompliant (L9231)
+- theorem rule1b_scope_includes_appeals_and_reviews (L9236)
+- structure Rule1BRegisteredUser (L9241)
+- def Rule1BRegisteredUserCompliant (L9251)
+- structure Rule1BPDFUpload (L9260)
+- def Rule1BPDFDocumentCompliant (L9272)
+- def Rule1BRegistrarOrCourtMaySendDocuments (L9278)
+- def Rule1BNonPDFExhibitCompliant (L9282)
+- structure Rule1BHyperlinks (L9286)
+- def Rule1BHyperlinkCompliant (L9293)
+- structure Rule1BHardCopyUpload (L9299)
+- def Rule1BHardCopyCompliant (L9308)
+- structure Rule1BSizeAndImageHandling (L9314)
+- def Rule1BSegmentationCompliant (L9320)
+- def Rule1BImageQualityCompliant (L9323)
+- structure Rule1BExhibitRecord (L9326)
+- def Rule1BExhibitRecordCompliant (L9333)
+- structure Rule1BExistingProceedingTransition (L9338)
+- def Rule1BExistingProceedingCompliant (L9345)
+- structure Rule1BFilingTimeAndOutage (L9352)
+- def Rule1BTimeAndFilingCompliant (L9365)
+- def Rule1BOutageFallbackCompliant (L9371)
+- structure Rule1BRejectionAndService (L9377)
+- def Rule1BRejectionCompliant (L9391)
+- def Rule1BServiceMethodCompliant (L9397)
+- structure Rule1BServiceDeskAndAdjudication (L9404)
+- def Rule1BServiceDeskCompliant (L9416)
+- def Rule1BAdjudicationRoute (L9425)
+- theorem rule1b_registered_user_must_update_contact_within_twenty_four_hours (L9430)
+- theorem rule1b_outage_requires_conventional_fallback_and_registrar_upload (L9437)
+- theorem rule1b_rejected_document_resubmission_is_one_day (L9444)
+
+**Proof boundary:** models system scope, registered-user responsibilities, PDF and non-PDF filing, hyperlink integrity, hard-copy retention, size segmentation and image quality, exhibit handling, pre-existing proceedings, filing-time and outage fallback, rejection/resubmission, service methods, service-desk functions and electronic adjudication. Full operational rollout schedules, all system-specific technical limits, every exception and all service/deemed-service combinations require further primary-source and implementation verification.
+
+### lean/RuleSpecificModels.lean — Rule 68 — sheriff tariff and taxation
+
+**Declarations:** 7  
+**Rule/source references:** [Rule 68, Uniform Rules of Court, source transcription lines 6039–6130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6039-L6130).
+
+- structure Rule68SheriffTariffApplication (L9171)
+- def Rule68InFormaPauperisServiceCompliant (L9187)
+- def Rule68LeastCostMethodCompliant (L9192)
+- def Rule68SheriffFeeDisputeCompliant (L9198)
+- def Rule68SheriffAccountTaxationTimely (L9202)
+- theorem rule68_in_forma_pauperis_service_fee_is_not_chargeable (L9205)
+- theorem rule68_sheriff_fee_dispute_goes_to_taxing_officer (L9212)
+
+**Proof boundary:** models in forma pauperis service-fee exemption (while preserving necessary disbursements), least-expensive method with stated exceptions, taxing-officer determination of disputed/unlisted charges, and the 90-day taxation request period. The full current sheriff tariff schedule and all fee item exceptions remain to be formalised.
