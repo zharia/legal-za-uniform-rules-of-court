@@ -1240,9 +1240,9 @@ theorem rule70_taxation_tiers_each_cover_ten_thousand_rand :
 theorem rule70_tariff_catalogue_has_twenty_eight_entries :
     rule70TariffCatalogue.length = 28 := by decide
 
-theorem rule70_tariff_catalogue_marks_only_D4_as_source_omitted :
+theorem rule70_tariff_catalogue_has_no_unresolved_source_omissions :
     (rule70TariffCatalogue.filter (fun entry => entry.sourceTextOmitted)).map
-      (fun entry => entry.code) = ["D4"] := by decide
+      (fun entry => entry.code) = [] := by decide
 
 def rule70SectionAComplexitySensitiveItems : List String :=
   ["A1", "A2", "A3", "A6", "A7", "A8"]
