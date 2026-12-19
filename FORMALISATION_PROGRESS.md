@@ -1213,3 +1213,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Verified the current `main` head is `8116d9cd4705524dc247d02c7b9595e4249813eb`; latest full Lean build recorded at this checkpoint is [#50488950267](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50488950267), successful; latest Pages legal-coverage/provenance/Chromium suite is [#50489049878](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50489049878), successful.
 - [x] Confirmed the recent Rules 1–3 implementation and provenance/documentation updates are present on `main`; no feature branch or pull request is outstanding.
 - [ ] The outstanding legal and technical work remains governed by the eleven criteria in `docs/OUTSTANDING_COMPLETION_BOUNDARY.md`. No status is promoted to closed merely because the repository now has a typed model for every Rule identifier.
+
+
+## Western Cape 2026 directive source ingestion — 19 December 2026
+
+- [x] Retrieved the primary 16-page PDF from the official Judiciary Western Cape directives index; confirmed the express commencement date of 5 October 2026.
+- [x] Added a page-referenced digest of PD 24M/24S, PD 40A deletion, PD 41 changes, PD 42, PD 43 deletion, PD 44 and new criminal PD 51A/51B.
+- [x] Updated the Division inventory and completion boundary to remove the obsolete statement that the primary PDF had not been retrieved.
+- [ ] Remaining: full page-image proofreading, comparison against prior consolidated Western Cape directions, subsequent-instrument search, formal predicates/negative tests, and complete Division/seat calendars.
