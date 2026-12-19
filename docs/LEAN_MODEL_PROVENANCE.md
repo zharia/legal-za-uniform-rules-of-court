@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2154 declarations across 164 module/section groups; 154 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2169 declarations across 165 module/section groups; 155 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1132 |
+| lean/RuleSpecificModels.lean | 1147 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2154** |
+| **Total** | **2169** |
 
 ## Declaration-by-declaration inventory
 
@@ -3243,3 +3243,26 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration (L8159)
 
 **Proof boundary:** models movable-process/special-executability gateway, writ identifiers, attachment notices, preferential-creditor sale gate, sale/advertisement/conditions/distribution deadlines, and Rule 46A primary-residence judicial oversight, alternative means, Form 2A notice/service, 10-day respondent affidavit, valuations/encumbrances, reserve-price factors and five-day post-auction report. Full execution exceptions, sale cancellation, eviction, transfer, distribution priority and detailed judicial discretion remain incomplete.
+
+### lean/RuleSpecificModels.lean — Rules 47 and 48 — security for costs and taxation review
+
+**Declarations:** 15  
+**Rule/source references:** [Rule 47, Uniform Rules of Court, source transcription lines 4690–4722](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4690-L4722); [Rule 48, lines 4723–4795](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4723-L4795).
+
+- structure Rule47SecurityForCosts (L8172)
+- def Rule47DemandCompliant (L8193)
+- def Rule47CourtApplicationAvailable (L8197)
+- def Rule47SecurityFormCompliant (L8202)
+- def Rule47LegalAidExemption (L8205)
+- def Rule47RegistrarAmountDecisionFinal (L8210)
+- theorem rule47_security_demand_requires_grounds_and_amount (L8214)
+- theorem rule47_legal_aid_recipient_exempt_unless_court_directs (L8219)
+- structure Rule48TaxationReview (L8228)
+- def Rule48ReviewNoticeCompliant (L8249)
+- def Rule48TaxingMasterCaseCompliant (L8259)
+- def Rule48SubmissionsSequenceCompliant (L8263)
+- def Rule48FurtherInformationCompliant (L8269)
+- theorem rule48_review_notice_due_within_fifteen_days (L8274)
+- theorem rule48_case_requires_r100_or_taxing_master_consent (L8279)
+
+**Proof boundary:** captures security-demand notice/grounds/amount, registrar amount determination/finality, 10-day non-compliance court application/stay, default remedies, registrar form/manner, increase of insufficient security and Rule 47A statutory legal-aid exemption; and taxation review within 15 days, required notice contents, 20-day stated case, R100 threshold/consent, 15/20/10-day submissions sequence, further-information route and costs discretion. Full costs/appeal details and source amendment reconciliation remain open.
