@@ -1180,3 +1180,14 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Retained the existing deadline engine and separately versioned class-action overlay.
 - [x] Added 6 declarations; total Lean inventory now 2,520.
 - [ ] Remaining: reconcile all GN R.6504/2025 and R.6975/2025 changes to definitions and prove downstream use across every Rule.
+
+
+### Rule 4 — cross-border, State and incoming-request service — 19 December 2026
+
+- [x] Added service on an attorney of record for initiating application proceedings.
+- [x] Added Rule 4(3)(a)/(b) foreign-service authority routes and Rule 4(4) enumerated-country legal-practitioner route.
+- [x] Added sworn translation/certified-copy, registrar-to-DIRCO transmission, foreign proof certificates and conditional authentication.
+- [x] Added incoming foreign requests, two-copy/translation delivery, proof affidavit/seal, taxing-master charges and Form J return.
+- [x] Added State-service statutory routing, Rule 4(6A) proof filing triggers and cross-jurisdiction sheriff return treatment.
+- [x] Added 17 declarations; total Lean inventory now 2,537.
+- [ ] Remaining: foreign-law detail for each country, full State-service statutes, exhaustive amendment chain and independent legal review.
