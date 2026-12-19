@@ -6840,6 +6840,219 @@ theorem rule25_replication_or_plea_in_reconvention_due_within_fifteen_days
     r.daysAfterPlea ≤ 15 := (h hp).1
 
 
+
+/-! ## Rules 26–30 — barring, condonation, amendment, closure and irregularity -/
+
+structure Rule26BarFacts where
+  pleadingIsReplicationOrSubsequent : Prop
+  replicationOrSubsequentDeadlineExpired : Prop
+  replicationOrSubsequentDeliveredInTime : Prop
+  otherPleadingDeadlineExpired : Prop
+  barNoticeServed : Prop
+  daysAfterNotice : Nat
+  agreedFurtherPeriod : Prop
+  pleadingDeliveredWithinNoticePeriodOrAgreement : Prop
+
+def Rule26AutomaticBar (b : Rule26BarFacts) : Prop :=
+  (b.pleadingIsReplicationOrSubsequent ∧
+    b.replicationOrSubsequentDeadlineExpired ∧
+    ¬ b.replicationOrSubsequentDeliveredInTime) ∨
+  (b.otherPleadingDeadlineExpired ∧ b.barNoticeServed ∧
+    (b.daysAfterNotice > 5 ∨
+      (¬ b.agreedFurtherPeriod ∧
+        ¬ b.pleadingDeliveredWithinNoticePeriodOrAgreement)))
+
+theorem rule26_replication_or_subsequent_pleading_is_ipso_facto_barred
+    (b : Rule26BarFacts)
+    (hkind : b.pleadingIsReplicationOrSubsequent)
+    (hexpired : b.replicationOrSubsequentDeadlineExpired)
+    (hnotdelivered : ¬ b.replicationOrSubsequentDeliveredInTime) :
+    Rule26AutomaticBar b :=
+  Or.inl ⟨hkind, hexpired, hnotdelivered⟩
+
+theorem rule26_other_pleading_requires_notice_before_bar
+    (b : Rule26BarFacts)
+    (hbar : Rule26AutomaticBar b)
+    (hother : b.otherPleadingDeadlineExpired) :
+    b.barNoticeServed := by
+  rcases hbar with hrep | hotherRoute
+  · exact False.elim (hother (hrep.2.1))
+  · exact hotherRoute.2.1
+
+structure Rule27ExtensionApplication where
+  partiesHaveAgreed : Prop
+  noticeOfApplication : Prop
+  goodCauseShown : Prop
+  applicationAfterOriginalExpiry : Prop
+  courtGrantsExtensionOrAbridgement : Prop
+  courtVariesOrCancelsExpiryConsequences : Prop
+  nonComplianceToBeCondoned : Prop
+  courtCondonesNonCompliance : Prop
+  ruleNisiDischargedByApplicantDefault : Prop
+  courtRevivesRuleNisi : Prop
+
+def Rule27TimeReliefPermitted (a : Rule27ExtensionApplication) : Prop :=
+  ¬ a.partiesHaveAgreed ∧ a.noticeOfApplication ∧ a.goodCauseShown
+
+def Rule27LateExtensionPermitted (a : Rule27ExtensionApplication) : Prop :=
+  a.applicationAfterOriginalExpiry ∧ a.goodCauseShown
+
+def Rule27CondonationPermitted (a : Rule27ExtensionApplication) : Prop :=
+  a.nonComplianceToBeCondoned ∧ a.goodCauseShown → a.courtCondonesNonCompliance
+
+def Rule27RuleNisiRevivalPermitted (a : Rule27ExtensionApplication) : Prop :=
+  a.ruleNisiDischargedByApplicantDefault → a.courtRevivesRuleNisi
+
+theorem rule27_extension_or_abridgement_requires_notice_and_good_cause
+    (a : Rule27ExtensionApplication)
+    (h : Rule27TimeReliefPermitted a) :
+    a.noticeOfApplication ∧ a.goodCauseShown := ⟨h.2.1, h.2.2⟩
+
+theorem rule27_extension_may_be_granted_after_expiry_on_good_cause
+    (a : Rule27ExtensionApplication)
+    (h : Rule27LateExtensionPermitted a) :
+    a.applicationAfterOriginalExpiry ∧ a.goodCauseShown := h
+
+structure Rule28AmendmentProcedure where
+  noticeToAllOtherParties : Prop
+  particularsOfAmendmentFurnished : Prop
+  objectionPeriodTenDays : Prop
+  writtenObjectionDeliveredWithinTenDays : Prop
+  objectionGroundsClearlyStated : Prop
+  applicationForLeaveWithinTenDaysAfterObjection : Prop
+  noObjectionDelivered : Prop
+  amendmentEffectedWithinTenDaysAfterObjectionPeriod : Prop
+  courtAuthorisedAmendment : Prop
+  amendmentEffectedWithinTenDaysOfAuthorisation : Prop
+  amendedPagesDelivered : Prop
+  consequentialAdjustmentWithinFifteenDays : Prop
+  partyAffectedByAmendment : Prop
+  costsOccasionedByAmendmentPaidByNotifyingParty : Prop
+  courtGrantsLeaveBeforeJudgment : Prop
+
+def Rule28NoticeCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  a.noticeToAllOtherParties ∧ a.particularsOfAmendmentFurnished ∧
+    a.objectionPeriodTenDays
+
+def Rule28ObjectionCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  a.writtenObjectionDeliveredWithinTenDays →
+    (a.objectionGroundsClearlyStated ∧
+      a.applicationForLeaveWithinTenDaysAfterObjection)
+
+def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
+  a.noObjectionDelivered →
+    a.amendmentEffectedWithinTenDaysAfterObjectionPeriod
+
+def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  a.courtAuthorisedAmendment →
+    (a.amendmentEffectedWithinTenDaysOfAuthorisation ∧
+      a.amendedPagesDelivered)
+
+def Rule28ConsequentialAdjustmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  a.partyAffectedByAmendment →
+    a.consequentialAdjustmentWithinFifteenDays
+
+theorem rule28_notice_requires_particulars_and_ten_day_objection_period
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28NoticeCompliant a) :
+    a.noticeToAllOtherParties ∧ a.particularsOfAmendmentFurnished ∧
+      a.objectionPeriodTenDays := h
+
+theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28UnopposedAmendmentPermitted a)
+    (hno : a.noObjectionDelivered) :
+    a.amendmentEffectedWithinTenDaysAfterObjectionPeriod := h hno
+
+structure Rule29PleadingsClosureFacts where
+  partiesJoinedIssueWithoutNewMatter : Prop
+  lastDayForFurtherPleadingElapsedWithoutFiling : Prop
+  writtenAgreementThatPleadingsClosed : Prop
+  writtenAgreementFiledWithRegistrar : Prop
+  partiesUnableToAgreeOnClosure : Prop
+  partyAppliesForClosureOrder : Prop
+  courtDeclaresPleadingsClosed : Prop
+  trialDateAllocatedByRegistrar : Prop
+  registrarInformsAllParties : Prop
+  partyAppliedForTrialDate : Prop
+  daysAfterRegistrarNotification : Nat
+  applicantDeliversTrialSetDownNoticeToAllParties : Prop
+
+def Rule29PleadingsClosed (p : Rule29PleadingsClosureFacts) : Prop :=
+  p.partiesJoinedIssueWithoutNewMatter ∨
+    p.lastDayForFurtherPleadingElapsedWithoutFiling ∨
+    (p.writtenAgreementThatPleadingsClosed ∧ p.writtenAgreementFiledWithRegistrar) ∨
+    (p.partiesUnableToAgreeOnClosure ∧ p.partyAppliesForClosureOrder ∧
+      p.courtDeclaresPleadingsClosed)
+
+def Rule29TrialNoticeCompliant (p : Rule29PleadingsClosureFacts) : Prop :=
+  p.trialDateAllocatedByRegistrar →
+    (p.registrarInformsAllParties ∧
+      (p.partyAppliedForTrialDate →
+        (p.daysAfterRegistrarNotification ≤ 10 ∧
+          p.applicantDeliversTrialSetDownNoticeToAllParties)))
+
+theorem rule29_written_closure_agreement_must_be_filed
+    (p : Rule29PleadingsClosureFacts)
+    (h : Rule29PleadingsClosed p)
+    (hwritten : p.writtenAgreementThatPleadingsClosed) :
+    p.writtenAgreementFiledWithRegistrar := by
+  rcases h with hjoined | hlast | ⟨hagreed, hfiled⟩ | hcourt
+  · exact False.elim (hwritten hjoined)
+  · exact False.elim (hwritten hlast)
+  · exact hfiled
+  · exact False.elim (hwritten hcourt.1)
+
+theorem rule29_trial_setdown_notice_due_within_ten_days
+    (p : Rule29PleadingsClosureFacts)
+    (h : Rule29TrialNoticeCompliant p)
+    (hallocated : p.trialDateAllocatedByRegistrar)
+    (hparty : p.partyAppliedForTrialDate) :
+    p.daysAfterRegistrarNotification ≤ 10 :=
+  (h hallocated).2 hparty |>.1
+
+structure Rule30IrregularProceedingRemedy where
+  irregularOrImproperStepTaken : Prop
+  applicationOnNoticeToAllParties : Prop
+  particularsOfIrregularitySpecified : Prop
+  applicantTookFurtherStepWithKnowledge : Prop
+  noticeToRemoveCauseWithinTenDaysOfKnowledge : Prop
+  opponentGivenTenDaysToRemoveCause : Prop
+  applicationWithinFifteenDaysAfterCurePeriod : Prop
+  courtFindsStepIrregularOrImproper : Prop
+  courtSetsAsideWholeOrPart : Prop
+  courtGrantsLeaveToAmendOrOtherOrder : Prop
+  courtOrderNotYetCompliedWith : Prop
+  furtherStepTakenBeforeCompliance : Prop
+  applicationForExtensionToComply : Prop
+
+def Rule30ApplicationAdmissible (r : Rule30IrregularProceedingRemedy) : Prop :=
+  r.irregularOrImproperStepTaken ∧
+    r.applicationOnNoticeToAllParties ∧
+    r.particularsOfIrregularitySpecified ∧
+    ¬ r.applicantTookFurtherStepWithKnowledge ∧
+    r.noticeToRemoveCauseWithinTenDaysOfKnowledge ∧
+    r.opponentGivenTenDaysToRemoveCause ∧
+    r.applicationWithinFifteenDaysAfterCurePeriod
+
+def Rule30CourtRemedy (r : Rule30IrregularProceedingRemedy) : Prop :=
+  r.courtFindsStepIrregularOrImproper →
+    (r.courtSetsAsideWholeOrPart ∨ r.courtGrantsLeaveToAmendOrOtherOrder)
+
+def Rule30FurtherStepProhibited (r : Rule30IrregularProceedingRemedy) : Prop :=
+  r.courtOrderNotYetCompliedWith →
+    (¬ r.furtherStepTakenBeforeCompliance ∨
+      r.applicationForExtensionToComply)
+
+theorem rule30_irregular_step_application_requires_prejudice_free_notice_sequence
+    (r : Rule30IrregularProceedingRemedy)
+    (h : Rule30ApplicationAdmissible r) :
+    ¬ r.applicantTookFurtherStepWithKnowledge ∧
+      r.noticeToRemoveCauseWithinTenDaysOfKnowledge ∧
+      r.opponentGivenTenDaysToRemoveCause ∧
+      r.applicationWithinFifteenDaysAfterCurePeriod := ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+
 end SouthAfricanUniformRules
 
 
