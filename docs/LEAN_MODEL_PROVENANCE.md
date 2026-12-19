@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1494 declarations across 129 module/section groups; 119 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1514 declarations across 130 module/section groups; 120 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -15,9 +15,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 188 |
-| lean/ScheduleFormCatalogue.lean | 78 |
+| lean/ScheduleFormCatalogue.lean | 98 |
 | lean/LocalDivisionDirectiveModels.lean | 60 |
-| **Total** | **1494** |
+| **Total** | **1514** |
 
 ## Declaration-by-declaration inventory
 
@@ -2047,7 +2047,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
 
 **Declarations:** 5  
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [GN R.1157/2020, GG 43856, D4 deletion](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02); [GN R.1157/2020, GG 43856, D4 deletion](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
 
 - def updateRule70TariffEntry2025 (L1321)
 - def rule70TariffCatalogueEffective2025 (L1352)
@@ -2174,6 +2174,32 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form27_mediation_notice_records_an_election (L631)
 - theorem form27_mediation_notice_requires_reasons (L636)
 - theorem form27_mediation_notice_requires_identified_party_and_case (L642)
+
+### lean/ScheduleFormCatalogue.lean — GN R.3397/2023 First Schedule Forms 1, 2A and 3 — field schemas
+
+**Declarations:** 20  
+**Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md); [GN R.3397/2023, GG 48571, pp. 68–72](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf)
+
+- inductive Form1EdictalCitationField (L656)
+- def form1EdictalCitationFields (L676)
+- theorem form1_edictal_citation_has_seventeen_field_slots (L682)
+- theorem form1_edictal_citation_field_slots_are_unique (L685)
+- inductive Form2AExecutionApplicationField (L688)
+- def form2AExecutionApplicationFields (L715)
+- theorem form2a_execution_application_has_twenty_four_field_slots (L726)
+- theorem form2a_execution_application_field_slots_are_unique (L729)
+- def form2ARespondentAffidavitDeadlineDays (L734)
+- structure Form2ARespondentServiceDetails (L739)
+- def ValidForm2ARespondentServiceDetails (L748)
+- theorem form2a_service_address_must_be_within_25_kilometres (L757)
+- theorem form2a_email_is_required_when_available (L763)
+- theorem form2a_postal_or_facsimile_address_is_required_when_available (L770)
+- def form2ARespondentServiceDetailsWithoutOptionalChannels (L777)
+- theorem form2a_optional_contact_channels_need_not_be_invented (L787)
+- inductive Form3ProvisionalSentenceField (L793)
+- def form3ProvisionalSentenceFields (L823)
+- theorem form3_provisional_sentence_has_twenty_seven_field_slots (L833)
+- theorem form3_provisional_sentence_field_slots_are_unique (L836)
 
 ### lean/LocalDivisionDirectiveModels.lean — PD 14 — urgency classification (PDF pp. 10–11)
 
