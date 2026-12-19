@@ -11046,4 +11046,25 @@ theorem rule41a_joint_minute_must_be_filed_with_registrar
   h.2.2.2.2.2.2
 
 
+
+theorem rule41a_plaintiff_notice_requires_form27_and_concise_reasons
+    (n : Rule41AMediationElectionNotice2025)
+    (h : ValidRule41AMediationElectionNotice2025 n)
+    (hnew : n.newActionOrApplication)
+    (hnoturgentdispense : ¬ n.courtDispensesWithNoticeRequirements) :
+    n.plaintiffNoticeSubstantiallyForm27 ∧
+      n.plaintiffNoticeReasonsClearlyAndConciselyStated := by
+  have hn := h.1 ⟨hnew, hnoturgentdispense⟩
+  exact ⟨hn.2.2.1, hn.2.2.2⟩
+
+theorem rule41a_defendant_notice_requires_form27_and_concise_reasons
+    (n : Rule41AMediationElectionNotice2025)
+    (h : ValidRule41AMediationElectionNotice2025 n)
+    (hnoturgentdispense : ¬ n.courtDispensesWithNoticeRequirements) :
+    n.defendantNoticeSubstantiallyForm27 ∧
+      n.defendantNoticeReasonsClearlyAndConciselyStated := by
+  have hn := h.2.1 hnoturgentdispense
+  exact ⟨hn.2.2.1, hn.2.2.2⟩
+
+
 end SouthAfricanUniformRules
