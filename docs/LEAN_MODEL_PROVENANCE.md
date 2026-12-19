@@ -728,7 +728,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 1B exact-hour and court-day deadlines
 
 **Declarations:** 9  
-**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
+**Rule/source references:** [GN R.6975/2025, GG 53897, pp. 24–27](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
 - def eJusticeContactUpdateDeadlineSpecification (L1953)
 - def eJusticeRejectionNoticeDeadlineSpecification (L1963)
@@ -1107,7 +1107,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 4A, 6(12)(c), 37(6)(j) and 37A
 
 **Declarations:** 11  
-**Rule/source references:** [Rule 4A, source line 739](../Uniform-Rules-of-Court.md#L739)
+**Rule/source references:** [GN R.6975/2025, GG 53897, p. 28](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 4A, historical base source line 739](../Uniform-Rules-of-Court.md#L739)
 
 - inductive Rule4AServiceMethod2026 (L3666)
 - structure Rule4ASubsequentService2026 (L3673)
@@ -1124,7 +1124,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
 
 **Declarations:** 51  
-**Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
+**Rule/source references:** [GN R.6975/2025, GG 53897, pp. 33–41](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rules 49A, 50–53 and 62, historical base source](../Uniform-Rules-of-Court.md#L4986)
 
 - structure Rule49ACriminalAppealNotice2026 (L3758)
 - def ValidRule49ACriminalAppealNotice2026 (L3768)
