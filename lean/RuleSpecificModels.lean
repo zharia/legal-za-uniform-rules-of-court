@@ -8904,7 +8904,7 @@ structure Rule46ImmovableExecution where
   courtOrderedConditionsIncludedInSaleConditions : Prop
   interestedPartyMayAmendConditionsTwentyFiveDaysBeforeSale : Prop
   sheriffSettlesConditionsTwentyDaysBeforeSale : Prop
-  saleAndConditionsComplyWithConsumerProtectionAct : Prop
+  saleAndConditionsComplyWithApplicableAuctionLawIncludingConsumerProtectionAct : Prop
   executionCreditorSuppliesThreeCopiesOfConditionsToSheriff : Prop
   conditionsAvailableForInspectionFifteenDaysBeforeSale : Prop
   sheriffFurnishesConditionsCopyToOtherSheriffsForthwith : Prop
@@ -8981,7 +8981,7 @@ def Rule46ConditionsOfSaleCompliant (e : Rule46ImmovableExecution) : Prop :=
       e.courtOrderedConditionsIncludedInSaleConditions) ∧
     e.interestedPartyMayAmendConditionsTwentyFiveDaysBeforeSale ∧
     e.sheriffSettlesConditionsTwentyDaysBeforeSale ∧
-    e.saleAndConditionsComplyWithConsumerProtectionAct ∧
+    e.saleAndConditionsComplyWithApplicableAuctionLawIncludingConsumerProtectionAct ∧
     e.executionCreditorSuppliesThreeCopiesOfConditionsToSheriff ∧
     e.conditionsAvailableForInspectionFifteenDaysBeforeSale ∧
     e.sheriffFurnishesConditionsCopyToOtherSheriffsForthwith ∧
@@ -9069,6 +9069,7 @@ structure Rule46PurchaserDefaultAndEviction where
   sheriffNotifiesJudgmentDebtorOfCancellation : Prop
   aggrievedPreferentOrExecutionCreditorAppliesForLoss : Prop
   purchaserNotifiedReportWillBePlacedBeforeJudge : Prop
+  sheriffSubmitsWrittenLossReportToJudge : Prop
   judgeAwardsLossAgainstPurchaser : Prop
   purchaserOrDerivativeOccupierInPossession : Prop
   affectedPersonsGivenNoticeOfEvictionApplication : Prop
@@ -9083,6 +9084,7 @@ def Rule46PurchaserDefaultCompliant (p : Rule46PurchaserDefaultAndEviction) : Pr
       p.sheriffNotifiesJudgmentDebtorOfCancellation)) ∧
   (p.judgeAwardsLossAgainstPurchaser →
     (p.aggrievedPreferentOrExecutionCreditorAppliesForLoss ∧
+      p.sheriffSubmitsWrittenLossReportToJudge ∧
       p.purchaserNotifiedReportWillBePlacedBeforeJudge)) ∧
   (p.sheriffAppliesToJudgeForEviction →
     (p.purchaserOrDerivativeOccupierInPossession ∧
