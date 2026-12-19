@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2019 declarations across 155 module/section groups; 145 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2054 declarations across 156 module/section groups; 146 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 997 |
+| lean/RuleSpecificModels.lean | 1032 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2019** |
+| **Total** | **2054** |
 
 ## Declaration-by-declaration inventory
 
@@ -3035,3 +3035,47 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule30_irregular_step_application_requires_no_knowing_step_and_notice_sequence (L7054)
 
 **Proof boundary:** models automatic bar for replication/subsequent pleadings and notice-based bar for other pleadings; good-cause time relief/condonation and rule nisi revival; amendment notice, objection and unopposed/court-authorised routes; pleadings-closure triggers and trial-date notice; and Rule 30 irregular-step gateways and remedies. The model still needs complete seasonal-calendar integration for every affected deadline, costs, all remedial alternatives and full exception/countermodel tests.
+
+### lean/RuleSpecificModels.lean — Rules 31–34 — confession/default, summary judgment, special cases and settlement offers
+
+**Declarations:** 36  
+**Rule/source references:** [Rules 31–34, Uniform Rules of Court, source transcription lines 2130–2455](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2130-L2455)
+
+- structure Rule31ConfessionFacts (L7066)
+- def Rule31ConfessionPermitted (L7075)
+- def Rule31ConfessionJudgmentApplication (L7081)
+- theorem rule31_confession_requires_personal_signature_and_independent_verification (L7086)
+- structure Rule31DefaultJudgmentFacts (L7093)
+- def Rule31NonLiquidatedDefaultRoute (L7106)
+- def Rule31DefaultHearingNoticeCompliant (L7112)
+- def Rule31RescissionWithinTwentyDays (L7116)
+- theorem rule31_nonliquidated_default_requires_default_and_setdown (L7120)
+- theorem rule31_default_rescission_window_is_twenty_days (L7126)
+- structure Rule31RegistrarDefaultJudgment (L7131)
+- def Rule31RegistrarRouteCompliant (L7144)
+- def Rule31RegistrarReconsiderationCompliant (L7152)
+- structure Rule31PaidJudgmentRescission (L7158)
+- def Rule31PaidRescissionCompliant (L7168)
+- theorem rule31_paid_rescission_requires_debt_interest_and_costs (L7175)
+- inductive Rule32EligibleClaim (L7183)
+- structure Rule32SummaryJudgmentApplication (L7190)
+- def Rule32ApplicationCompliant (L7202)
+- structure Rule32DefenceToSummaryJudgment (L7213)
+- def Rule32DefenceEstablished (L7222)
+- theorem rule32_summary_judgment_requires_prior_plea_and_timely_affidavit (L7231)
+- theorem rule32_bona_fide_defence_requires_full_particulars (L7237)
+- structure Rule33SpecialCase (L7249)
+- def Rule33SpecialCaseCompliant (L7263)
+- structure Rule33SeparateQuestion (L7272)
+- def Rule33SeparateQuestionPermitted (L7281)
+- theorem rule33_special_case_requires_agreed_facts_and_questions_of_law (L7285)
+- structure Rule34OfferOrTender (L7293)
+- def Rule34OfferValid (L7315)
+- def Rule34AcceptanceTimelyOrAuthorised (L7325)
+- def Rule34DefaultEnforcementAvailable (L7330)
+- def Rule34WithoutPrejudiceConfidentiality (L7335)
+- def Rule34CostsReconsiderationWindow (L7339)
+- theorem rule34_offer_acceptance_period_is_fifteen_days (L7343)
+- theorem rule34_default_enforcement_requires_five_day_notice (L7353)
+
+**Proof boundary:** models confession signatures/exclusions, non-liquidated default routes and rescission, registrar default judgment/reconsideration, paid-judgment rescission, eligible summary-judgment claims and affidavit/security defences, agreed special cases/separate questions, and settlement offers/tenders, acceptance, default enforcement and without-prejudice confidentiality. Full registrar discretion, all rescission routes, partial summary-judgment orders, Rule 34 costs/address particulars and all exceptions remain open.
