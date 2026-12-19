@@ -83,10 +83,22 @@ A targeted audit found that several High Court source references had been cross-
 
 This source-link defect is corrected in the current files. The regression guard's successful CI result is pending; no broader legal-coverage criterion is closed by this correction.
 
-## Verification close-out — 19 December 2026, 10:xx SAST
+## Verification close-out — 19 December 2026, morning SAST
 
 The High Court Gazette source-identity regression guard is now green in Pages run [#50465622167](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465622167). All 11 workflow steps completed successfully, including the corrected legal-source/coverage consistency check and the Chromium browser acceptance smoke tests. This supersedes the earlier queued/in-progress note above.
 
 The source-identity guard now passes against the current four source-bearing records. The previous failure was a transient commit-order mismatch: the run tested the commit before the final provenance URL correction. The follow-up run passed after the correction and guard refinement.
 
 This closes the regression-check item for the R.7531/R.7532 URL crosswire. It does not close primary Gazette page-image proofing of unrelated source records, exhaustive Rule/form formalisation, or the human review dependencies.
+
+
+## Further official-index delta — 19 December 2026
+
+A fresh web retrieval of the official Judiciary indexes confirms that the directive inventory still has a live currency boundary:
+
+- The Western Cape official Division index continues to list the 21 August 2026 Judge President replacement/additions instrument. The official page is discoverable, but its linked attachment is not exposed in the retrievable page text in this pass. The secondary reproduction located by search is not adopted as primary evidence; its apparent operative content remains quarantined.
+- The Gauteng all-pages index lists 2026 material beyond the previously noted 10 September Judge President notice, including the 12 October SIC roll direction, 28 October unopposed-motion direction and 16 November recirculation of the 6 October 2025 arbitration-dispute directive. These are not automatically permanent amendments to the consolidated practice directive; each must be classified by subject, duration, issuing authority and supersession.
+- The same Judiciary all-pages index records a 13 November 2026 Mpumalanga Civil Trial Allocation Roll for 23 November 2026. This is a date-specific roll notice, not a general amendment to the Division's practice directions. It must be retained as historical roll/calendar evidence if local calendar reconstruction is in scope, not treated as a current procedural rule.
+- The official index results are discovery evidence only. No text from a search snippet or secondary reproduction has been converted into an operative Lean predicate.
+
+The official index retrievals are linked in the research record: [Western Cape](https://www.judiciary.org.za/index.php/judiciary/directives/high-court-of-south-africa/western-cape-division-of-the-high-court), [Gauteng all pages](https://www.judiciary.org.za/index.php/judiciary/directives/high-court-of-south-africa/gauteng-division-of-the-high-court?showall=1), and [Judiciary directive index](https://www.judiciary.org.za/index.php/news-category/73-directives).
