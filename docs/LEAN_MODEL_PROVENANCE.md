@@ -2200,7 +2200,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/TrialAndRemedialModels.lean — Rule 38 — procuring evidence for trial
 
-**Declarations:** 19  
+**Declarations:** 28  
 **Rule/source references:** [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257).
 
 - structure TrialSubpoena (L2007)
@@ -2223,6 +2223,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule38AudiovisualOrder (L2699)
 - structure Rule38AudiovisualLinkDefinition (L2715)
 
+- def ValidRule38ThingProduction (L2605)
+- def ValidRule38DocumentReturnEntitlement (L2622)
+- def ValidRule38CommissionOrder (L2638)
+- def ValidRule38CommissionSubpoena (L2647)
+- def ValidRule38CommissionExamination (L2662)
+- def ValidRule38CommissionObjection (L2677)
+- def ValidRule38CommissionRecord (L2692)
+- def ValidRule38AudiovisualOrder (L2708)
+- def ValidRule38AudiovisualLinkDefinition (L2721)
 **Proof boundary:** covers trial subpoenas, Form 16/16A, document/thing production and inspection, privilege exceptions, registrar protection, 10-day lodging/location and five-day party notice, return after inspection, oral evidence default and affidavit exception, commission applications/subpoenas/examination modes/objections/recording/return, and audiovisual-link applications/directions/real-time definition. Complete remedies, costs, all commissioner terms and adversarial cases remain open.
 
 ### lean/TrialAndRemedialModels.lean — Rule 37A — judicial case management
