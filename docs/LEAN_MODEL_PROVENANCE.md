@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2506 declarations across 187 module/section groups; 177 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2514 declarations across 187 module/section groups; 177 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -13,11 +13,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/ProceduralFramework.lean | 251 |
 | lean/RuleSpecificModels.lean | 1449 |
 | lean/CivilActionSequenceModels.lean | 48 |
-| lean/TrialAndRemedialModels.lean | 270 |
+| lean/TrialAndRemedialModels.lean | 278 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2506** |
+| **Total** | **2514** |
 
 ## Declaration-by-declaration inventory
 
@@ -1770,11 +1770,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/TrialAndRemedialModels.lean — Rule 47 — security for costs
 
-**Declarations:** 2  
+**Declarations:** 10  
 **Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690)
 
 - structure SecurityForCostsDemand (L1119)
 - def MayApplyForSecurityOrder (L1126)
+- structure Rule47RegistrarAmountDecision (L1135)
+- def Rule47RegistrarAmountDecisionCompliant (L1140)
+- structure Rule47SecurityApplicationAndRemedy (L1145)
+- def Rule47SecurityApplicationAndRemedyCompliant (L1156)
+- structure Rule47SecurityFormAndIncrease (L1167)
+- def Rule47SecurityFormAndIncreaseCompliant (L1177)
+- theorem rule47_amount_only_dispute_is_decided_finally_by_registrar (L1188)
+- theorem rule47_increased_security_requires_insufficiency_application_and_notice (L1195)
 
 ### lean/TrialAndRemedialModels.lean — Rules 59–61 — sworn translators and interpretation
 
