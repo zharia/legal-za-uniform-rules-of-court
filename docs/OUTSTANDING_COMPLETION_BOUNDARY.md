@@ -546,3 +546,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Corrected the transcript model so a party may apply through the registrar for transcription without assuming that an order already exists; transcript preparation/certification and copy-on-payment follow the court's order.
 - [x] Provenance line references refreshed; inventory remains 2,954.
+
+
+### Rule 40 formalisation extension — 19 December 2026
+
+- [x] Added 20 declarations for continuation applications, registrar referral, attorney merits inquiry, practitioner replacement/rotation, withdrawal leave, opponent challenge, gratuitous representation statement, file headings and costs priority.
+- [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,974 declarations.
+- [ ] Rule 40 Lean and Pages/browser validation are pending.
+- [ ] Rule 40 remains Partial pending registrar workflow, judicial discretion, costs and adversarial coverage.
