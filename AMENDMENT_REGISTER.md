@@ -15,7 +15,7 @@ This register deliberately keeps the supplied consolidation immutable. Later ame
 
 ## Verified later amendments
 
-The complete chronology and its current annotation-derived impact map are indexed in [docs/AMENDMENT_CHRONOLOGY.md](docs/AMENDMENT_CHRONOLOGY.md) and [docs/AMENDMENT_IMPACT_MAP.md](docs/AMENDMENT_IMPACT_MAP.md). The latter maps all 123 chronology entries at Rule level: 107 base-source instruments, ten older tariff notices, five later Gazette overlays and the original promulgation. Three older tariff notices have Gazette-reproduction checks; seven Rule-impact attributions remain secondary-source only.
+The complete chronology and its current annotation-derived impact map are indexed in [docs/AMENDMENT_CHRONOLOGY.md](docs/AMENDMENT_CHRONOLOGY.md) and [docs/AMENDMENT_IMPACT_MAP.md](docs/AMENDMENT_IMPACT_MAP.md). The latter maps all 123 chronology entries at Rule level: 107 base-source instruments, ten older tariff notices, five later Gazette overlays and the original promulgation. Six older tariff notices have Gazette-reproduction checks (GN R.1546/1978, R.1577/1979, R.1996/1984, R.210/1989, R.810/1986 and R.2164/1987); five Rule-impact attributions remain secondary-source only (GN R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985).
 
 | Gazette | Notice | Publication | Effective date | Subject | Ingestion state |
 |---|---|---:|---:|---|---|
