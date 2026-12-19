@@ -5844,6 +5844,200 @@ theorem rule4_joint_representatives_each_must_be_served
     s.everyJointRepresentativeServed := by
   cases s.method <;> simp_all [Rule4ValidServiceMethod]
 
+
+/-! ## Rule 4 — attorney, cross-border, State and incoming-request service routes -/
+
+structure Rule4InitiatingApplicationAttorneyService where
+  documentInitiatesApplicationProceedings : Prop
+  respondentAlreadyRepresentedByAttorneyOfRecord : Prop
+  initiatingPartyServesAttorneyOfRecord : Prop
+
+def Rule4AttorneyOfRecordServicePermitted
+    (s : Rule4InitiatingApplicationAttorneyService) : Prop :=
+  s.initiatingPartyServesAttorneyOfRecord →
+    (s.documentInitiatesApplicationProceedings ∧
+      s.respondentAlreadyRepresentedByAttorneyOfRecord)
+
+inductive Rule4ListedForeignServiceCountry
+  | australia
+  | botswana
+  | finland
+  | france
+  | hongKong
+  | lesotho
+  | malawi
+  | newZealand
+  | spain
+  | swaziland
+  | unitedKingdom
+  | zimbabwe
+  deriving DecidableEq, Repr
+
+structure Rule4ForeignServiceAuthority where
+  serviceUnderSubrule3a : Prop
+  serverAuthorisedUnderLawOfForeignCountry : Prop
+  certificateFromSAHeadOfMissionOrQualifiedOfficial : Prop
+  certificateFromForeignOfficerServingOnBehalfOfRepublic : Prop
+  certificateFromHostCountryDiplomaticOrConsularOfficer : Prop
+  certificateFromHostJusticeDepartmentOfficial : Prop
+  serviceUnderSubrule3b : Prop
+  serverIsSAMissionPersonOrForeignDiplomaticOfficer : Prop
+  hostLawPermitsServiceOrDoesNotProhibitIt : Prop
+  hostAuthoritiesHaveNotObjected : Prop
+  serviceUnderSubrule4 : Prop
+  listedCountry : Rule4ListedForeignServiceCountry
+  serverIsHostCountryLegalPractitioner : Prop
+  serverAuthorisedByHostCountryLaw : Prop
+
+def Rule4ForeignServiceAuthorityCompliant
+    (s : Rule4ForeignServiceAuthority) : Prop :=
+  (s.serviceUnderSubrule3a →
+    (s.serverAuthorisedUnderLawOfForeignCountry ∧
+      (s.certificateFromSAHeadOfMissionOrQualifiedOfficial ∨
+        s.certificateFromForeignOfficerServingOnBehalfOfRepublic ∨
+        s.certificateFromHostCountryDiplomaticOrConsularOfficer ∨
+        s.certificateFromHostJusticeDepartmentOfficial))) ∧
+  (s.serviceUnderSubrule3b →
+    (s.serverIsSAmissionPersonOrForeignDiplomaticOfficer ∧
+      s.hostLawPermitsServiceOrDoesNotProhibitIt ∧
+      s.hostAuthoritiesHaveNotObjected)) ∧
+  (s.serviceUnderSubrule4 →
+    (s.serverIsHostCountryLegalPractitioner ∧
+      s.serverAuthorisedByHostCountryLaw))
+
+structure Rule4ForeignServiceTransmission where
+  foreignCountryServiceRequired : Prop
+  swornTranslationIntoOfficialLanguageOfDestinationCountryOrPart : Prop
+  certifiedCopyOfProcessAndTranslation : Prop
+  serviceUnderSubrule3 : Prop
+  processDeliveredToRegistrar : Prop
+  registrarTransmitsToDIRCO : Prop
+  registrarSatisfiedSufficientTimeForService : Prop
+
+def Rule4ForeignServiceTransmissionCompliant
+    (s : Rule4ForeignServiceTransmission) : Prop :=
+  (s.foreignCountryServiceRequired →
+    (s.swornTranslationIntoOfficialLanguageOfDestinationCountryOrPart ∧
+      s.certifiedCopyOfProcessAndTranslation)) ∧
+  (s.serviceUnderSubrule3 →
+    (s.processDeliveredToRegistrar ∧
+      s.registrarTransmitsToDIRCO ∧
+      s.registrarSatisfiedSufficientTimeForService))
+
+structure Rule4ForeignServiceProof where
+  serviceUnderSubrule3aOr4 : Prop
+  serverIdentifiesSelfAndForeignLawAuthority : Prop
+  certificateStatesServiceRequiredByForeignLaw : Prop
+  certificateStatesMannerAndDateOfService : Prop
+  certificateAuthenticatedWhenSubrule4Used : Prop
+  serviceUnderSubrule3b : Prop
+  certificateStatesMannerAndDate : Prop
+  certificateStatesForeignLawPermissionOrNoProhibition : Prop
+  certificateStatesNoHostAuthorityObjection : Prop
+
+def Rule4ForeignServiceProofCompliant
+    (p : Rule4ForeignServiceProof) : Prop :=
+  (p.serviceUnderSubrule3aOr4 →
+    (p.serverIdentifiesSelfAndForeignLawAuthority ∧
+      p.certificateStatesServiceRequiredByForeignLaw ∧
+      p.certificateStatesMannerAndDateOfService ∧
+      (p.certificateAuthenticatedWhenSubrule4Used))) ∧
+  (p.serviceUnderSubrule3b →
+    (p.certificateStatesMannerAndDate ∧
+      p.certificateStatesForeignLawPermissionOrNoProhibition ∧
+      p.certificateStatesNoHostAuthorityObjection))
+
+structure Rule4IncomingForeignServiceRequest where
+  requestFromForeignStateTerritoryOrCourt : Prop
+  requestTransmittedToRegistrarUnderSuperiorCourtsActSection40_2 : Prop
+  registrarSendsTwoProcessCopiesToServer : Prop
+  originalProcessNotEnglish : Prop
+  registrarSendsTwoEnglishTranslationCopies : Prop
+  personServedReceivesOneProcessCopy : Prop
+  personServedReceivesOneTranslationCopyWhenApplicable : Prop
+  serverReturnsOneProcessCopyToRegistrar : Prop
+  proofByAffidavitBeforeMagistrateJusticeOrCommissioner : Prop
+  sheriffOrRegistrarCertificateAndSealVerifiesAffidavit : Prop
+  serviceChargesParticularsReturned : Prop
+  taxingMasterCertifiesServiceCharges : Prop
+  registrarReturnsRequestProofFormJAndChargesToDIRCO : Prop
+
+def Rule4IncomingForeignServiceRequestCompliant
+    (r : Rule4IncomingForeignServiceRequest) : Prop :=
+  (r.requestFromForeignStateTerritoryOrCourt →
+    (r.requestTransmittedToRegistrarUnderSuperiorCourtsActSection40_2 ∧
+      r.registrarSendsTwoProcessCopiesToServer ∧
+      (r.originalProcessNotEnglish →
+        r.registrarSendsTwoEnglishTranslationCopies) ∧
+      r.personServedReceivesOneProcessCopy ∧
+      (r.originalProcessNotEnglish →
+        r.personServedReceivesOneTranslationCopyWhenApplicable) ∧
+      r.serverReturnsOneProcessCopyToRegistrar ∧
+      r.proofByAffidavitBeforeMagistrateJusticeOrCommissioner ∧
+      r.sheriffOrRegistrarCertificateAndSealVerifiesAffidavit ∧
+      r.serviceChargesParticularsReturned ∧
+      r.taxingMasterCertifiesServiceCharges ∧
+      r.registrarReturnsRequestProofFormJAndChargesToDIRCO))
+
+structure Rule4ServiceProofFilingAndStateService where
+  proofAndServedProcessFurnishedToRequesterWithoutDelay : Prop
+  matterSetDown : Prop
+  matterDefended : Prop
+  registrarRequestsProofFiling : Prop
+  legalPractitionerMandateTerminated : Prop
+  proofFiledWithRegistrarWhenTriggerOccurs : Prop
+  stateOrOrganOrOfficeHolderIsDefendantOrRespondent : Prop
+  serviceCompliesWithLawRegulatingProceedingsAgainstState : Prop
+  sheriffServesOutsideIssuingCourtsJurisdiction : Prop
+  sheriffSignatureOnReturnRequiresAuthentication : Prop
+  courtNotSatisfiedWithEffectivenessOfService : Prop
+  courtOrdersFurtherServiceSteps : Prop
+
+def Rule4ServiceProofFilingAndStateServiceCompliant
+    (s : Rule4ServiceProofFilingAndStateService) : Prop :=
+  (s.proofAndServedProcessFurnishedToRequesterWithoutDelay →
+    ((s.matterSetDown ∨ s.matterDefended ∨
+        s.registrarRequestsProofFiling ∨
+        s.legalPractitionerMandateTerminated) →
+      s.proofFiledWithRegistrarWhenTriggerOccurs)) ∧
+  (s.stateOrOrganOrOfficeHolderIsDefendantOrRespondent →
+    s.serviceCompliesWithLawRegulatingProceedingsAgainstState) ∧
+  (s.sheriffServesOutsideIssuingCourtsJurisdiction →
+    ¬ s.sheriffSignatureOnReturnRequiresAuthentication) ∧
+  (s.courtNotSatisfiedWithEffectivenessOfService →
+    s.courtOrdersFurtherServiceSteps)
+
+theorem rule4_foreign_service_requires_sworn_translation_and_certified_copy
+    (s : Rule4ForeignServiceTransmission)
+    (h : Rule4ForeignServiceTransmissionCompliant s)
+    (hforeign : s.foreignCountryServiceRequired) :
+    s.swornTranslationIntoOfficialLanguageOfDestinationCountryOrPart ∧
+      s.certifiedCopyOfProcessAndTranslation :=
+  h.1 hforeign
+
+theorem rule4_incoming_foreign_request_requires_two_process_copies
+    (r : Rule4IncomingForeignServiceRequest)
+    (h : Rule4IncomingForeignServiceRequestCompliant r)
+    (hrequest : r.requestFromForeignStateTerritoryOrCourt) :
+    r.registrarSendsTwoProcessCopiesToServer :=
+  (h hrequest).2.1
+
+theorem rule4_state_service_follows_applicable_state_proceedings_law
+    (s : Rule4ServiceProofFilingAndStateService)
+    (h : Rule4ServiceProofFilingAndStateServiceCompliant s)
+    (hstate : s.stateOrOrganOrOfficeHolderIsDefendantOrRespondent) :
+    s.serviceCompliesWithLawRegulatingProceedingsAgainstState :=
+  (h.2.1) hstate
+
+theorem rule4_service_proof_filing_trigger_requires_registrar_filing
+    (s : Rule4ServiceProofFilingAndStateService)
+    (h : Rule4ServiceProofFilingAndStateServiceCompliant s)
+    (hproof : s.proofAndServedProcessFurnishedToRequesterWithoutDelay)
+    (htrigger : s.matterSetDown ∨ s.matterDefended ∨
+      s.registrarRequestsProofFiling ∨ s.legalPractitionerMandateTerminated) :
+    s.proofFiledWithRegistrarWhenTriggerOccurs :=
+  (h.1 hproof) htrigger
+
 inductive Rule4ServiceDocumentKind
   | civilSummonsOrderOrNotice
   | otherCivilAct
