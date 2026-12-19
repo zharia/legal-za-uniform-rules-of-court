@@ -26,22 +26,22 @@ conversion and are linked to their Gazette source in the amendment register.
 | 9 | Repealed | 1128 | Repealed by GN 992, G. 35932, effective 1 January 2013 |
 | 10 | Joinder of parties and causes of action | 1135 | Expanded partial Rule10 joinder model |
 | 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
-| 11 | Consolidation of actions | 1209 | Partial model |
-| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Partial model |
-| 13 | Third party procedure | 1233 | Partial model |
-| 14 | Proceedings by and against partnerships, firms and associations | 1306 | Partial model |
+| 11 | Consolidation of actions | 1209 | Expanded partial Rule11 consolidation model |
+| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Expanded partial Rule12 intervention model |
+| 13 | Third party procedure | 1233 | Expanded partial Rule13 third-party procedure model |
+| 14 | Proceedings by and against partnerships, firms and associations | 1306 | Expanded partial Rule14 entity proceedings model |
 | 15 | Change of parties | 1406 | Partial model |
 | 16 | Representation of parties | 1444 | Partial model |
 | 16A | Submissions by an amicus curiae | 1500 | Partial model |
 | 17 | Summons | 1560 | Partial Rule17 summons model |
 | 18 | Rules relating to pleading generally | 1634 | Partial Rule18 pleading model |
 | 19 | Notice of intention to defend | 1721 | Partial model |
-| 20 | Declaration | 1784 | Partial model |
-| 21 | Further particulars | 1801 | Partial model |
-| 22 | Plea | 1831 | Partial model |
-| 23 | Exceptions and applications to strike out | 1868 | Partial model |
-| 24 | Claim in reconvention | 1911 | Partial model |
-| 25 | Replication and plea in reconvention | 1941 | Partial model |
+| 20 | Declaration | 1784 | Partial Rule20 declaration model |
+| 21 | Further particulars | 1801 | Partial Rule21 further particulars model |
+| 22 | Plea | 1831 | Partial Rule22 plea model |
+| 23 | Exceptions and applications to strike out | 1868 | Partial Rule23 exception/strike-out model |
+| 24 | Claim in reconvention | 1911 | Partial Rule24 reconvention model |
+| 25 | Replication and plea in reconvention | 1941 | Partial Rule25 replication model |
 | 26 | Failure to deliver pleadings – Barring | 1970 | Partial model |
 | 27 | Extension of time and removal of bar and condonation | 1984 | Partial model |
 | 28 | Amendment of pleadings and documents | 2006 | Partial model |
