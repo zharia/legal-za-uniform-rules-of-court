@@ -10037,11 +10037,13 @@ structure Rule50MagistratesAppealCurrent2026 where
 
 def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
   a.appealNoted →
-    ((a.appellantAppliesWithinFortyDays ∧ a.noticeToAllOtherParties ∧
-      (a.representativePhysicalAndEmailAddressProvided ∨
-        (a.unrepresentedResidentialAndPostalAddressProvided ∧
-          a.unrepresentedEmailProvidedIfAvailable))) ∨
-      a.respondentAppliesBeforeSixtyDayExpiry) ∧
+    ((a.appellantAppliesWithinFortyDays →
+      (a.noticeToAllOtherParties ∧
+        (a.representativePhysicalAndEmailAddressProvided ∨
+          (a.unrepresentedResidentialAndPostalAddressProvided ∧
+            a.unrepresentedEmailProvidedIfAvailable)))) ∧
+      (¬ a.appellantAppliesWithinFortyDays →
+        a.respondentAppliesBeforeSixtyDayExpiry)) ∧
     (a.applicationByOrForAppellantOrRespondentReceived →
       a.appealDeemedDulyProsecuted)
 
