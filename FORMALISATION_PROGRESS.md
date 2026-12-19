@@ -36,8 +36,12 @@ This section supersedes earlier milestone snapshots below where their point-in-t
 
 ### Remaining work and acceptance criteria
 
+- [x] Added page-referenced digests and selected formal models for the 2025 Eastern Cape, Mpumalanga and Northern Cape Court Online directives and KZN Directive 1 of 2026. Four Division-specific sections were added to the Lean local-directive module; the Northern Cape source is image-only and full page-image transcription remains open. See docs/LOCAL_DIRECTIVE_DIGEST_2025_2026.md.
+- [x] Corrected the Rule 70 Section D4 false gap: GN R.1157/2020 expressly deleted item 4 effective 1 December 2020; Lean now treats it as a deleted historical entry. Two Rule 68 ellipses remain unresolved.
+- [x] Added the historical Rule 70 Section I exclusion as a separate predicate from the percentage uplift. GN R.210/1989 expressly includes the exclusion; GN R.1557/1996 deletes it. The exact GN R.2094/1985 text still needs primary Gazette verification.
+
 - [x] Added a six-declaration Form 27 schema to `lean/ScheduleFormCatalogue.lean`, capturing party/capacity, case number, division, mediation election, reasons and signature/date. The Form 27 schema passed the full Lean build and unfinished-proof/axiom guard in [CI #50411636684](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50411636684).
-- [x] The refreshed 1,454-declaration Lean provenance inventory and 38-form crosswalk passed all legal consistency checks and Chromium browser acceptance tests in [Pages CI #50412030749](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50412030749).
+- [x] The refreshed 1,491-declaration Lean provenance inventory and 38-form crosswalk passed all legal consistency checks and Chromium browser acceptance tests in [Pages CI #50412030749](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50412030749).
 
 - [x] Added `docs/FORM_RULE_TRACEABILITY.md`, a 38-form explicit Rule-reference crosswalk with current-version source mapping (29 First Schedule, 9 Second Schedule). Pages CI now checks the complete active-form count and Schedule split. This is a textual crosswalk, not a complete governing-Rule analysis or field-level validation schema.
 
