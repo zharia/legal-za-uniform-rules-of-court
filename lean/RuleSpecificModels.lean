@@ -8069,6 +8069,116 @@ theorem rule46_conditions_of_sale_have_staged_deadlines
       e.conditionsServedOnDebtorFifteenDaysBeforeSale :=
   ⟨h.1, h.2.2.1, h.2.2.2.2⟩
 
+
+/-! ## Rule 46 — sheriff's execution powers, purchaser default and distribution review -/
+
+structure Rule46SheriffSaleAdministration where
+  propertyOrStructureLocked : Prop
+  reasonableAttemptsToGainAccessFailed : Prop
+  sheriffUsesLocksmith : Prop
+  saleConductedOutsidePropertyDistrict : Prop
+  saleConductedBySheriffOtherThanFirstAttachingSheriff : Prop
+  goodCauseAuthorisesDifferentVenueOrSheriff : Prop
+  writtenCreditorInstructionsToProceedReceived : Prop
+  registeredBondsAndEncumbrancesRecorded : Prop
+  mortgageeNamesAndAddressesRecorded : Prop
+  executionCreditorNotifiedOfEncumbrances : Prop
+  sheriffRequiresTitleDocumentsByNotice : Prop
+  titleDocumentsDeliveredForthwith : Prop
+  executionCreditorAppointsConveyancer : Prop
+  appointedConveyancerFailsToProceedTimelyOrSatisfactorily : Prop
+  sheriffAppointsReplacementConveyancer : Prop
+  sheriffOrAgentPurchasesImmovablePropertyAtSale : Prop
+
+def Rule46SheriffSaleAdministrationCompliant
+    (s : Rule46SheriffSaleAdministration) : Prop :=
+  (s.sheriffUsesLocksmith →
+    (s.propertyOrStructureLocked ∧ s.reasonableAttemptsToGainAccessFailed)) ∧
+  ((s.saleConductedOutsidePropertyDistrict ∨
+      s.saleConductedBySheriffOtherThanFirstAttachingSheriff) →
+    s.goodCauseAuthorisesDifferentVenueOrSheriff) ∧
+  (s.writtenCreditorInstructionsToProceedReceived →
+    (s.registeredBondsAndEncumbrancesRecorded ∧
+      s.mortgageeNamesAndAddressesRecorded ∧
+      s.executionCreditorNotifiedOfEncumbrances)) ∧
+  (s.sheriffRequiresTitleDocumentsByNotice → s.titleDocumentsDeliveredForthwith) ∧
+  (s.appointedConveyancerFailsToProceedTimelyOrSatisfactorily →
+    (s.executionCreditorAppointsConveyancer ∧
+      s.sheriffAppointsReplacementConveyancer)) ∧
+  ¬ s.sheriffOrAgentPurchasesImmovablePropertyAtSale
+
+structure Rule46PurchaserDefaultAndEviction where
+  purchaserFailsToPerformConditions : Prop
+  sheriffGivesPurchaserDueNotice : Prop
+  sheriffReportsDefaultToJudge : Prop
+  reportSubstantiallyForm21A : Prop
+  judgeCancelsSaleSummarily : Prop
+  sheriffNotifiesJudgmentDebtorOfCancellation : Prop
+  aggrievedPreferentOrExecutionCreditorAppliesForLoss : Prop
+  purchaserNotifiedReportWillBePlacedBeforeJudge : Prop
+  judgeAwardsLossAgainstPurchaser : Prop
+  purchaserOrDerivativeOccupierInPossession : Prop
+  affectedPersonsGivenNoticeOfEvictionApplication : Prop
+  sheriffAppliesToJudgeForEviction : Prop
+
+def Rule46PurchaserDefaultCompliant (p : Rule46PurchaserDefaultAndEviction) : Prop :=
+  (p.purchaserFailsToPerformConditions →
+    (p.sheriffGivesPurchaserDueNotice ∧ p.sheriffReportsDefaultToJudge ∧
+      p.reportSubstantiallyForm21A ∧ p.judgeCancelsSaleSummarily ∧
+      p.sheriffNotifiesJudgmentDebtorOfCancellation)) ∧
+  (p.aggrievedPreferentOrExecutionCreditorAppliesForLoss →
+    (p.purchaserNotifiedReportWillBePlacedBeforeJudge ∧
+      p.judgeAwardsLossAgainstPurchaser)) ∧
+  (p.purchaserOrDerivativeOccupierInPossession →
+    (p.affectedPersonsGivenNoticeOfEvictionApplication ∧
+      p.sheriffAppliesToJudgeForEviction))
+
+structure Rule46DistributionReview where
+  creditorCertifiesPostWritPaymentsBeforeDistributionPlan : Prop
+  sheriffPreparesPlanWithinTenDaysAfterTransferRegistration : Prop
+  planForwardedToRegistrarAndOtherSheriffs : Prop
+  partiesAndDebtorNotifiedOfFifteenDayInspection : Prop
+  executionCostsAndChargesDeductedFirst : Prop
+  preferentCreditorsPaidInLegalOrder : Prop
+  otherWritCreditorsRankUnderInsolvencyActSections96And98ATo103 : Prop
+  objectionNotifiedBeforeInspectionExpires : Prop
+  objectionBroughtToJudgeWithinTenDaysAfterInspection : Prop
+  tenDaysNoticeToSheriffAndInterestedParties : Prop
+  judgeConfirmsOrAmendsPlanAndMayOrderCosts : Prop
+  noObjectionOrAllConcurOrPlanConfirmed : Prop
+  conveyancerCertifiesTransfer : Prop
+  sheriffPaysOutAccordingToFinalPlan : Prop
+
+def Rule46DistributionReviewCompliant (d : Rule46DistributionReview) : Prop :=
+  d.creditorCertifiesPostWritPaymentsBeforeDistributionPlan ∧
+    d.sheriffPreparesPlanWithinTenDaysAfterTransferRegistration ∧
+    d.planForwardedToRegistrarAndOtherSheriffs ∧
+    d.partiesAndDebtorNotifiedOfFifteenDayInspection ∧
+    d.executionCostsAndChargesDeductedFirst ∧
+    d.preferentCreditorsPaidInLegalOrder ∧
+    d.otherWritCreditorsRankUnderInsolvencyActSections96And98ATo103 ∧
+    (d.objectionNotifiedBeforeInspectionExpires →
+      (d.objectionBroughtToJudgeWithinTenDaysAfterInspection ∧
+        d.tenDaysNoticeToSheriffAndInterestedParties ∧
+        d.judgeConfirmsOrAmendsPlanAndMayOrderCosts)) ∧
+    (d.noObjectionOrAllConcurOrPlanConfirmed ∧
+      d.conveyancerCertifiesTransfer → d.sheriffPaysOutAccordingToFinalPlan)
+
+theorem rule46_locksmith_entry_requires_reasonable_failed_access_attempts
+    (s : Rule46SheriffSaleAdministration)
+    (h : Rule46SheriffSaleAdministrationCompliant s)
+    (hlocksmith : s.sheriffUsesLocksmith) :
+    s.propertyOrStructureLocked ∧ s.reasonableAttemptsToGainAccessFailed :=
+  h.1 hlocksmith
+
+theorem rule46_distribution_payout_requires_final_plan_and_transfer_certificate
+    (d : Rule46DistributionReview)
+    (h : Rule46DistributionReviewCompliant d)
+    (hfinal : d.noObjectionOrAllConcurOrPlanConfirmed)
+    (htransfer : d.conveyancerCertifiesTransfer) :
+    d.sheriffPaysOutAccordingToFinalPlan :=
+  h.2.2.2.2.2.2.2.2.2.2 ⟨hfinal, htransfer⟩
+
 /-! ## Rule 46A — judicial oversight of residential execution -/
 
 structure Rule46AResidentialExecution where
