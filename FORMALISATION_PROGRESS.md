@@ -1576,7 +1576,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Preserved discretionary powers: registrar compliance letters/referral, discovery directions, dispensing with appearance and conference outcomes are represented as available powers, not automatic commands.
 - [x] Updated ontology, Rule 37A semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,925 declarations across seven modules.
 - [x] Lean compilation and unfinished-proof checks passed in [run #50512267263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512267263).
-- [ ] Pages/provenance/browser validation is queued in [run #50512356395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512356395).
+- [x] Pages/provenance/browser validation passed in [run #50512356395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50512356395), including source consistency and browser acceptance.
 - [ ] Rule 37A remains Partial: Division directive integration, complete procedural state transitions, all judicial directions/costs factors, source-history proof and adversarial tests remain open.
 
 
