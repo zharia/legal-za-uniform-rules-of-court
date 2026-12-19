@@ -74,12 +74,12 @@ conversion and are linked to their Gazette source in the amendment register.
 | 47 | Security for costs | 4690 | Expanded partial Rule47 security for costs model |
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial model |
 | 48 | Review of taxation | 4723 | Expanded partial Rule48 taxation review model |
-| 49 | Civil appeals from the High Court | 4796 | Partial civil appeal lifecycle model; GN R.7532/2026 amendment reconciliation open |
-| 49A | Criminal appeals to the full court | 4986 | Partial criminal full-court appeal model |
-| 50 | Civil appeals from magistrates’ courts | 5042 | Partial civil magistrates appeal model |
-| 51 | Criminal appeals from magistrates’ courts | 5166 | Partial criminal magistrates appeal model |
-| 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Partial Supreme Court of Appeal record model |
-| 53 | Reviews | 5255 | Partial model |
+| 49 | Civil appeals from the High Court | 4796 | Current and pre-2026 Rule49 civil appeal models |
+| 49A | Criminal appeals to the full court | 4986 | Current and pre-2026 Rule49A criminal appeal models |
+| 50 | Civil appeals from magistrates’ courts | 5042 | Current and pre-2026 Rule50 civil appeal models |
+| 51 | Criminal appeals from magistrates’ courts | 5166 | Current and pre-2026 Rule51 criminal appeal models |
+| 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Current and pre-2026 Rule52 SCA record models |
+| 53 | Reviews | 5255 | Current Rule53 review record and e-Justice access models |
 | 54 | Criminal proceedings – Provincial and local divisions | 5324 | Partial model |
 | 55 | Criminal proceedings – Circuit Court | 5387 | Partial Circuit Court process model |
 | 56 | Criminal proceedings – General | 5437 | Partial criminal police service and Rule 39 cross-application model |
