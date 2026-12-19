@@ -29,8 +29,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - inductive RuleId (L16)
 - def allRuleIds (L27)
 - def RuleId (L38)
-- def RuleId (L38)
-- def RuleId (L38)
+- def RuleId (L58)
+- def RuleId (L64)
 - theorem rule_catalogue_has_no_duplicate_identifiers (L67)
 - theorem lettered_rule_reference_retains_suffix (L70)
 - theorem ejustice_rules_retain_distinct_lettered_references (L73)
@@ -3713,7 +3713,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 48 — review of taxation
 
-**Declarations:** 7  
+**Declarations:** 12
 **Rule/source references:** [Rule 48, current transcription lines 4723–4795](../Uniform-Rules-of-Court.md#L4723-L4795).
 
 - structure Rule48TaxationReview (L9355)
