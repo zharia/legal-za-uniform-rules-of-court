@@ -150,3 +150,10 @@ The SCA held that the Gauteng Division's Practice Directive No. 1 of 2015 could 
 - **Northern Cape:** no new primary section 7 instrument was located in this search batch; the inventory remains unenumerated rather than a no-district finding.
 
 Searches used official Justice/Judiciary material, Gazette-indexed web results and reported judgments. The search result set is a discovery aid, not proof that no other notice exists. Continue with the Gazette archive and Division registrar/Judge President records; record the exact notice and page image before upgrading any entry.
+
+
+### Palm Ridge — further official operational and jurisdiction evidence
+
+A further official Department of Justice publication, [Justice Today Online, July 2019](https://www.justice.gov.za/jt/2018-2022/201907-ft-Courts.html), describes Palm Ridge as providing a “Circuit seat of the High Court”. This independently corroborates that the High Court circuit function was not confined to the 2012 opening announcement. It remains operational-status evidence, not the section 7 Gazette notice establishing a circuit district or its territorial boundary.
+
+The 2026 seat-jurisdiction Gazette must also be read carefully. GN 7648/2026 places the Ekurhuleni Magisterial District, with its seat at Palm Ridge, within the area allocated to the Johannesburg local seat. That is a magisterial-district/seat description in the High Court local-seat jurisdiction schedule; it does not establish Palm Ridge as a separate High Court local seat, nor does it replace a section 7 circuit-district notice. The announced Palm Ridge local-seat proposal and the High Court's operational circuit sittings remain separate propositions. See [GN 7648/2026, GG 54935, Schedule](https://justice.gov.za/legislation/notices/2026/20260702-gg54935gon7648-SupCourts-Jurisdiction.pdf#page=5).
