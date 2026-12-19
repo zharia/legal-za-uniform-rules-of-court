@@ -12,6 +12,10 @@
 - [x] Reconciled the live Rule 49 implementation baseline: existing models cover leave/set-down, lapse/reinstatement, record and heads controls, statutory appeals, urgent directions, special cases, omissions and the post-3 July 2026 security application.
 - [x] Inspected the current 3 July 2026 consolidated Rule 49 against the supplied historical text and identified the GN R.6975/2025 and GN R.7532/2026 version transitions.
 - [x] Created `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md` with a clause-by-clause work programme for subrules (1)–(18), historical deletions, current legal effect, cross-rule dependencies and acceptance gates.
+- [x] Added six Lean declarations for Rule 49(1): current leave-application grounds/timing, the separate ten-day reasons-request condition, registrar hearing notice, presiding-judge allocation and same-division fallback; retained a typed historical deletion ledger without a vacuous proof claim.
+- [x] Updated the declaration-level provenance inventory from 3,017 to 3,023 declarations and corrected exact source line references; updated the Rule semantic register and master matrix.
+- [ ] Validate the new six-declaration Lean delta and exact provenance count in CI; run the Pages legal-consistency/browser workflow after Lean passes.
+
 - [x] Identified material stale-version risks requiring audit: Rule 49(5), Rule 49(7)(c)–(d), Rule 49(12) and Rule 49(14) are deleted from 30 January 2026; Rule 49(8)–(10) were substituted; Rule 49(15)'s three additional copies are conditional on e-Justice non-operation.
 - [x] Inspected GN R.6975 Gazette page images pp. 30–33 and reconciled the visible amendment markup/deletions. GN R.7532 official notice text and commencement were cross-checked; its page-image inspection remains open.
 - [ ] Reconcile every existing Rule 49 Lean declaration to the current text; remove or version historical-only obligations, especially the former Rule 49(7)(c)–(d), (12) and (14) paths.
