@@ -63,6 +63,8 @@ structure Rule54IndictmentProcess2026 where
 
 def Rule54IndictmentProcess2026Compliant
     (p : Rule54IndictmentProcess2026) : Prop :=
+  ((p.publicProsecution ∧ ¬ p.privateProsecution) ∨
+      (p.privateProsecution ∧ ¬ p.publicProsecution)) ∧
   (p.publicProsecution →
     p.DirectorOfPublicProsecutionsPresentsIndictment) ∧
   (p.privateProsecution →
@@ -106,7 +108,7 @@ structure Rule54SubpoenaServiceAndReturn2026 where
   originalExhibitedToWitness : Prop
   returnSpecifiesMannerOfService : Prop
   returnFiledWithCaseDocketOrRegistrar : Prop
-  returnContainsDetailsAndCircumstancesForAlternativeService : Prop
+  returnContainsDetailsAndCircumstancesForService : Prop
 
 def Rule54SubpoenaServiceAndReturn2026Compliant
     (s : Rule54SubpoenaServiceAndReturn2026) : Prop :=
@@ -120,9 +122,7 @@ def Rule54SubpoenaServiceAndReturn2026Compliant
   (s.witnessRequestsOriginal → s.originalExhibitedToWitness) ∧
   s.returnSpecifiesMannerOfService ∧
   s.returnFiledWithCaseDocketOrRegistrar ∧
-  ((s.deliveredAtResidenceBusinessOrEmployment ∨
-      s.premisesClosedToPreventService) →
-    s.returnContainsDetailsAndCircumstancesForAlternativeService)
+  s.returnContainsDetailsAndCircumstancesForService
 
 structure Rule54SubpoenaContentAndAudiovisual2026 where
   uniqueCourtReferenceAndCaseNumber : Prop
@@ -183,7 +183,7 @@ theorem rule54_audiovisual_subpoena_requires_link_and_proof
     (hav : s.audiovisualEvidenceAuthorised) :
     s.remoteTestimonyLinkSentToWitness ∧
       s.proofOfLinkAndAnyResponseSubmittedToCourt :=
-  ⟨(h.2.2.2.2.2 hav).2.2.1, (h.2.2.2.2.2 hav).2.2.2⟩
+  (h.2.2.2.2.2 hav).2
 
 theorem rule54_unpaid_contempt_fine_requires_warrant_execution
     (p : Rule54ContemptFineAndVenueChange2026)
