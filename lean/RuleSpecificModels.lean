@@ -9464,7 +9464,7 @@ theorem rule48_new_submission_grounds_are_limited_to_reviewed_items
     (hnew : r.submissionsIncludeNewGroundsNotRaisedAtTaxation) :
     r.newGroundsRelateToObjectedOrMeroMotuItems := by
   rcases h with ⟨hwritten, _hreport, _hfurther⟩
-  rcases hwritten helect with ⟨_hscope, _htime, hgrounds⟩
+  rcases hwritten helect with ⟨_hscope, _htime, _hreceived, hgrounds⟩
   exact hgrounds hnew
 
 theorem rule48_further_information_is_circulated_and_referred_forthwith
