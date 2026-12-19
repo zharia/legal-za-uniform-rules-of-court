@@ -92,6 +92,40 @@ The directive reverses the prior Limpopo position under which NCA-related Rule 3
 
 **Rule crosswalk:** Rules 31(5) and 46. This is a division-specific routing rule; it does not amend the national Rule 31(5).
 
+## Gauteng — Revised Consolidated Practice Directive 1/2024 and 2025 subsidiary directives
+
+**Primary sources:**
+- [Revised Consolidated Practice Directive 1/2024 (163 pages)](https://www.judiciary.org.za/images/Directives/Directives_-_April_2020/High_Court_of_South_Africa/Gauteng_Division/2024/Revised_Consolidated_Practice_Directive_1_of_2024_-_Court_Operations_in_the_Gauteng_Division.pdf) — effective 26 February 2024; amended 12 June 2024.
+- [Directive introducing mandatory mediation (22 April 2025)](https://www.judiciary.org.za/images/Directives/Directives_2025/DIRECTIVE%20ON%20MEDIATION%20IN%20THE%20GAUTENG%20DIVISION%20-%2022042025.pdf).
+- [Mediation Protocol (41 pages)](https://www.judiciary.org.za/images/Directives/Directives_2025/MEDIATION%20PROTOCOL%20FOR%20THE%20GAUTENG%20DIVISION%20-%2022042025.pdf).
+- [Johannesburg opposed-motion enrolment changes (22 April 2025, corrected)](https://www.judiciary.org.za/images/Directives/Directives_2025/DJP182012.20250422lt%20(Changes%20to%20Enrolments'%20Procedure%20and%20Related%20Aspects%20of%20the%20Opposed%20Motion%20Court%20in%20Johannesburg)%20(As%20Amended).pdf).
+- [Johannesburg indexing and pagination directive (1 December 2025, as amended)](https://www.judiciary.org.za/images/Directives/Directives_2025/DJP362012.20251126lt%20(Indexing%20and%20Pagination%20of%20Bundles%20in%20all%20Opposed%20Cases)%2020251203lt%20(as%20amended).pdf).
+
+### Consolidated Practice Directive 1/2024
+
+- New cases must be initiated on Court Online; no new cases are issued in person or created on CaseLines (paras 2.1–2.5).
+- A firm is limited to five hearing-date applications per roll per day and twenty per Division per day; urgent applications are excluded. Warrants/subpoenas are capped at 80 per firm per week (paras 4.1–4.4).
+- A directive-compliance statement is required with every hearing-date request; without it, the Registrar does not allocate a date (paras 5.1–5.3).
+- Uploading to Court Online/CaseLines constitutes filing for the applicable platform but does not constitute service; service remains under Rules 4/4A. E-mail service requires a delivery/read receipt uploaded as proof (paras 6.1–6.4).
+- Documents filed outside court hours are treated as filed on the following court day (para 6.5).
+- Rule 31(5) default-judgment applications require a Rule 31(5)(a) compliance affidavit/certificate, invitation of the respondent to the electronic file, a complete checklist and invitation of the default-judgment Registrar. Rule 31(2) defaults do not go to that Registrar and must be enrolled in unopposed motion court. No Rule 31(5) applications may be submitted during dies non (paras 32.1–32.8).
+- The directive states it applies to both Pretoria and Johannesburg, but subsidiary DJP directions remain applicable. It supersedes previous directives and the manual-recomposition project was still work in progress in June 2024.
+
+### Mandatory civil-trial mediation (22 April 2025)
+
+- The Directive applies only to civil trials; it does not prevent a court from ordering or encouraging mediation in non-trial matters (paras 9–10).
+- From 22 April 2025, no civil trial date may be issued without a mediation report from an accredited mediator, or (for matters certified for the Commercial Court) a report from the judicial case manager (para 13).
+- The transitional rules distinguish RAF and non-RAF cases: specified 2025 RAF dates require a report seven court days before trial; RAF dates from 1 January 2026 are withdrawn and require fresh set-down with a report; 2026 non-RAF dates are provisional and require a report 30 court days before trial or are struck without costs (paras 16–19).
+- From 1 January 2027, trial dates for all categories set down after that date are withdrawn; fresh enrolments must be made within 18 months from a compliant request (paras 12, 22).
+- The Protocol suspends Rules-based time limits for pleadings/notices/steps from signature of the Rule 41A(4)(a) minute until conclusion of mediation (para 4.8.7). The mediator provides the Rule 41A(8)(b) joint minute and outcome report within five days (para 5.4.2); the Agreement to Mediate is signed at least one week before the session (para 6.3.1); fees are paid at least ten days in advance unless otherwise agreed (para 5.5.1); party feedback is due within ten court days (para 7.3.1).
+
+### Johannesburg opposed-motion and bundle directives
+
+- The opposed-motion changes apply to Johannesburg only. Applicant heads are due within 15 days after the applicant's replying affidavit was due or the respondent's answering affidavit was filed; respondent heads are due within 10 days after applicant heads. A party in default receives a formal demand on three days' notice and may then be compelled through the Special Interlocutory Court; the order allows five days to comply. The revised periods took effect 1 May 2025; first enrolments under the new Registrar procedure began January 2026.
+- The indexing/pagination directive applies to all Johannesburg cases and was to be enforced strictly from Term 1 of 2026. Bundles must be accurately described and indexed; attachments must be separately accessible; Court Online bundles must be exported to CaseLines within the prescribed category-specific period (2 days for general unopposed motion; 10 days for general opposed motion); parties must file a compliance certificate within two days after upload. Without the certificate, the matter is not further processed and may be struck with punitive costs.
+
+**Rule crosswalk:** Rules 4, 4A, 6, 31(2), 31(5), 35, 37, 41A and 46; Superior Courts Act section 8(4)(b); Rule 2 court hours.
+
 ## Remaining Division-level source boundary
 
 | Division | Latest source found | Status |
