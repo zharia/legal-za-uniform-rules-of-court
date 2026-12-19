@@ -110,7 +110,7 @@ The following is the present declaration-level mapping. It is an audit index, no
 
 ### Remaining substantive gaps after this crosswalk
 
-1. Complete source-page inspection of GN R.7532/2026 and the relevant GN R.2642/1987 pages; the latter is particularly important for Rule 49(2) and (16)–(18).
+1. Complete primary-source page inspection of GN R.2642/1987, particularly the amendments affecting Rule 49(2) and (16)–(18).
 2. Reconcile the parallel 2026 Rule 49(13) security models into one canonical state or explicitly document their different abstraction boundaries.
 3. Add executable positive/negative witnesses for optional respondent set-down, no-application lapse, record copy branches, omitted-record limits, special-case court override, and non-exercise of discretionary powers.
 4. Rule 1 expressly defines court days and requires periods expressed in days under the Rules to be computed in court days, unless context indicates otherwise. The Rule 49 model now documents this interpretation. Further work remains to test the interaction of Rule 27's general extension/abridgment/condonation powers with Rule 49's specific good-cause routes and automatic lapse.
