@@ -726,3 +726,10 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Added a separate model for omissions of exhibits/annexures having no bearing on the appeal point and immaterial portions of lengthy documents.
 - [x] Required a signed agreement identifying the omitted material and inclusion of that agreement in the appeal record; preserved the court's power to require the whole record.
 - [x] Kept this route distinct from Rule 49(7)(a)(ii) initial formal/immaterial document exclusions and Rule 49(10) special-case appeals. Provenance guard now tracks 1,673 Lean declarations.
+
+
+## Rule 49(7)(b) registrar set-down and notice — GN R.6975/2025
+
+- [x] Added a distinct registrar-stage model triggered after appeal-record delivery. It requires date assignment, set-down of the appeal/condonation application as applicable, and at least 20 days' written notice to the parties.
+- [x] Kept the registrar's 20-day notice obligation distinct from the appellant's 60-day and respondent's 10-day set-down application windows.
+- [x] Updated the Rule 49 source baseline and provenance guard to 1,676 declarations.
