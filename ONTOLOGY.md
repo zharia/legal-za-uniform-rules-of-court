@@ -705,3 +705,16 @@ The Rule 34 model remains partial. The detailed combinations of offeror, offeree
 
 A current-law query must select the base text plus all overlays effective on the relevant date and jurisdiction. Historical rules, repeals, replacement tariffs and operational e-Justice status must remain separately addressable. The amendment register is a research index, not a substitute for a consolidated official rule text or independent legal review.
 
+
+
+### Rule 41 — withdrawal, abandonment and settlement
+
+**Proceeding withdrawal:** the initiating party may withdraw before set-down; after set-down, withdrawal requires either party consent or leave of court. Withdrawal is effected by delivery of a notice. A notice may include consent to pay costs; that consent has the effect of a costs order, and the taxing master taxes those costs at the other party's request. If the notice contains no costs consent, the other party may apply to court on notice for a costs order. This is a permission, not an automatic costs order or a mandatory application.
+
+**Abandonment:** a party in whose favour a decision or judgment has been given may abandon it wholly or partly by delivering notice. The abandoned part ceases to have effect; the Rule 41(1) costs provisions apply mutatis mutandis.
+
+**Settlement / postponement / withdrawal agreement:** once reached, the plaintiff/applicant's attorney must immediately inform the registrar. A party to a written settlement signed by the parties or their legal representatives, not carried out, and not withdrawn may apply for judgment in its terms on at least five days' notice to all interested parties. The application is permissive; the notice condition qualifies the application route.
+
+**Canonical relationships:** `withdrawsProceedings`, `requiresConsentOrLeaveAfterSetDown`, `deliversWithdrawalNotice`, `consentsToCostsAsCourtOrder`, `requestsTaxationOfConsentedCosts`, `appliesForCostsOrderWithoutConsent`, `abandonsJudgmentInWholeOrPart`, `immediatelyNotifiesRegistrarOfSettlementOrPostponement`, and `seeksJudgmentOnUnperformedWrittenSettlement`.
+
+**Formalisation boundary:** the Lean model captures the set-down gate, notice, costs alternatives, abandonment notice/effect and written-settlement enforcement notice. The costs consent's statutory court-order effect, the exact interaction between withdrawal and settlement enforcement, discontinuance/postponement edge cases, and the amendment chain still require explicit source-backed predicates and tests. The current baseline text does not use the word “discontinuance” as a separate operative mechanism; do not infer one from the heading.
