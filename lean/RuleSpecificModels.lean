@@ -4436,7 +4436,7 @@ structure Rule53ReviewRecordAccess2026 where
   daysFromNoticeReceiptToRecordDispatch : Nat
   recordAndReasonsSentToRegistrar : Prop
   applicantNotifiedOfDispatch : Prop
-  eJusticeOperationalAndApplicantHasAccess : Prop
+  eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess : Prop
   applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess : Prop
   hardCopyRequested : Prop
   prescribedCopyChargePaid : Prop
@@ -4460,7 +4460,7 @@ def ValidRule53ReviewRecordAccess2026
       r.daysFromNoticeReceiptToRecordDispatch ≤ 15 ∧
       r.recordAndReasonsSentToRegistrar ∧
       r.applicantNotifiedOfDispatch ∧
-      ((r.eJusticeOperationalAndApplicantHasAccess →
+      ((r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess →
           (r.copyOfRecordMadeAvailable ∧ r.recordMadeAvailableThroughEJustice)) ∧
         (r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess →
           (r.copyOfRecordMadeAvailable ∧ r.recordEmailedToApplicant)) ∧
@@ -4468,9 +4468,13 @@ def ValidRule53ReviewRecordAccess2026
           (r.copyOfRecordMadeAvailable ∧ r.prescribedCopyChargePaid ∧
             r.hardCopyMadeAvailable)) ∧
         (r.necessaryPortionsFurnishedToRegistrar ∧
-          (r.necessaryPortionsFurnishedThroughEJustice ∨
-            r.necessaryPortionsFurnishedByEmail ∨
-            r.necessaryPortionsLodgedAsHardCopy)) ∧
+          ((r.necessaryPortionsFurnishedThroughEJustice →
+              r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess) ∧
+            (r.necessaryPortionsFurnishedByEmail →
+              r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess) ∧
+            (r.necessaryPortionsFurnishedThroughEJustice ∨
+              r.necessaryPortionsFurnishedByEmail ∨
+              r.necessaryPortionsLodgedAsHardCopy))) ∧
         (r.transcriptionCostsIncurred →
           (r.applicantBearsTranscriptionCosts ∧
             r.transcriptionCostsAreCostsInTheCause))))
@@ -4491,7 +4495,7 @@ theorem rule53_record_access_follows_current_2026_channel_conditions
     (r : Rule53ReviewRecordAccess2026)
     (h : ValidRule53ReviewRecordAccess2026 r)
     (hNotice : r.noticeOfMotionReceived) :
-    (r.eJusticeOperationalAndApplicantHasAccess →
+    (r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess →
       (r.copyOfRecordMadeAvailable ∧ r.recordMadeAvailableThroughEJustice)) ∧
     (r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess →
       (r.copyOfRecordMadeAvailable ∧ r.recordEmailedToApplicant)) ∧
@@ -4499,9 +4503,13 @@ theorem rule53_record_access_follows_current_2026_channel_conditions
       (r.copyOfRecordMadeAvailable ∧ r.prescribedCopyChargePaid ∧
         r.hardCopyMadeAvailable)) ∧
     (r.necessaryPortionsFurnishedToRegistrar →
-      (r.necessaryPortionsFurnishedThroughEJustice ∨
-        r.necessaryPortionsFurnishedByEmail ∨
-        r.necessaryPortionsLodgedAsHardCopy)) := by
+      ((r.necessaryPortionsFurnishedThroughEJustice →
+          r.eJusticeOperationalAndApplicantOrLegalRepresentativeHasAccess) ∧
+        (r.necessaryPortionsFurnishedByEmail →
+          r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess) ∧
+        (r.necessaryPortionsFurnishedThroughEJustice ∨
+          r.necessaryPortionsFurnishedByEmail ∨
+          r.necessaryPortionsLodgedAsHardCopy))) := by
   have hValid := h hNotice
   exact hValid.2.2.2.2.2
 
