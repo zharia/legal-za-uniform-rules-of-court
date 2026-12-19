@@ -6329,6 +6329,204 @@ theorem rule18_noncompliance_entitles_opponent_to_rule30_route
     Rule18NonComplianceIsIrregularStep p := h
 
 
+
+/-! ## Rule 11 — consolidation of separate actions -/
+
+structure Rule11ConsolidationApplication where
+  separateActionsInstituted : Prop
+  applicantIsPartyToActions : Prop
+  noticeToAllInterestedParties : Prop
+  consolidationAppearsConvenientToCourt : Prop
+  courtOrdersConsolidation : Prop
+  consolidatedActionsProceedAsOne : Prop
+  Rule10JoinderPrinciplesAppliedMutatisMutandis : Prop
+  courtDirectsFurtherProcedure : Prop
+  courtGivesOneJudgmentDisposingAllDisputes : Prop
+
+def Rule11ValidConsolidation (a : Rule11ConsolidationApplication) : Prop :=
+  a.separateActionsInstituted ∧ a.applicantIsPartyToActions ∧
+    a.noticeToAllInterestedParties ∧
+    (a.consolidationAppearsConvenientToCourt →
+      (a.courtOrdersConsolidation →
+        (a.consolidatedActionsProceedAsOne ∧
+          a.Rule10JoinderPrinciplesAppliedMutatisMutandis)))
+
+theorem rule11_consolidation_requires_notice_and_party_application
+    (a : Rule11ConsolidationApplication)
+    (h : Rule11ValidConsolidation a) :
+    a.applicantIsPartyToActions ∧ a.noticeToAllInterestedParties := ⟨h.2.1, h.2.2.1⟩
+
+theorem rule11_consolidated_actions_proceed_as_one
+    (a : Rule11ConsolidationApplication)
+    (h : Rule11ValidConsolidation a)
+    (hconvenient : a.consolidationAppearsConvenientToCourt)
+    (horder : a.courtOrdersConsolidation) :
+    a.consolidatedActionsProceedAsOne ∧
+      a.Rule10JoinderPrinciplesAppliedMutatisMutandis :=
+  (h.2.2.2 hconvenient) horder
+
+/-! ## Rule 12 — intervention at any stage on notice -/
+
+structure Rule12InterventionApplication where
+  applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant : Prop
+  noticeToAllParties : Prop
+  applicationAtAnyStage : Prop
+  courtGrantsLeave : Prop
+  courtMakesFurtherProcedureDirections : Prop
+  courtMakesCostsOrder : Prop
+
+def Rule12InterventionEligible (a : Rule12InterventionApplication) : Prop :=
+  a.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant ∧
+    a.noticeToAllParties ∧ a.applicationAtAnyStage
+
+def Rule12CourtMayGrantIntervention (a : Rule12InterventionApplication) : Prop :=
+  Rule12InterventionEligible a → a.courtGrantsLeave
+
+theorem rule12_intervention_requires_eligibility_notice_and_stage
+    (a : Rule12InterventionApplication)
+    (h : Rule12InterventionEligible a) :
+    a.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant ∧
+      a.noticeToAllParties ∧ a.applicationAtAnyStage := h
+
+/-! ## Rule 13 — third-party notice, pleadings and separation -/
+
+structure Rule13ThirdPartyProcedure where
+  contributionOrIndemnityClaim : Prop
+  substantiallySameQuestionOrIssue : Prop
+  properToDetermineWithThirdParty : Prop
+  noticeSubstantiallyInForm7 : Prop
+  sheriffServesThirdPartyNotice : Prop
+  claimGroundsQuestionAndReliefStated : Prop
+  allFiledPleadingsCopiedToThirdParty : Prop
+  noticeFiledWithRegistrar : Prop
+  noticeCopyServedOnExistingParties : Prop
+  beforeCloseOfPleadings : Prop
+  courtLeaveAfterClose : Prop
+  thirdPartyIntendsToDefend : Prop
+  thirdPartyNoticeOfIntentionToDefend : Prop
+  issuerInformsAllOtherParties : Prop
+  thirdPartyPleadingOrExceptionDelivered : Prop
+  thirdPartyMayContestIssuerLiabilityOnAnyGround : Prop
+  reconventionOnlyAgainstIssuerUnlessRule24Allows : Prop
+  separationApplicationByJoinedParty : Prop
+  courtOrdersSeparation : Prop
+
+def Rule13SubstantiveGround (p : Rule13ThirdPartyProcedure) : Prop :=
+  p.contributionOrIndemnityClaim ∨
+    (p.substantiallySameQuestionOrIssue ∧ p.properToDetermineWithThirdParty)
+
+def Rule13ServiceAndTimingCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
+  Rule13SubstantiveGround p ∧
+    p.noticeSubstantiallyInForm7 ∧ p.sheriffServesThirdPartyNotice ∧
+    p.claimGroundsQuestionAndReliefStated ∧
+    p.allFiledPleadingsCopiedToThirdParty ∧
+    p.noticeFiledWithRegistrar ∧ p.noticeCopyServedOnExistingParties ∧
+    (p.beforeCloseOfPleadings ∨ p.courtLeaveAfterClose)
+
+def Rule13DefendedThirdPartyCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
+  p.thirdPartyIntendsToDefend →
+    (p.thirdPartyNoticeOfIntentionToDefend ∧ p.issuerInformsAllOtherParties)
+
+theorem rule13_third_party_notice_requires_ground_and_form7_service
+    (p : Rule13ThirdPartyProcedure)
+    (h : Rule13ServiceAndTimingCompliant p) :
+    Rule13SubstantiveGround p ∧
+      p.noticeSubstantiallyInForm7 ∧ p.sheriffServesThirdPartyNotice :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem rule13_after_close_requires_court_leave
+    (p : Rule13ThirdPartyProcedure)
+    (h : Rule13ServiceAndTimingCompliant p)
+    (hclosed : ¬ p.beforeCloseOfPleadings) :
+    p.courtLeaveAfterClose := by
+  rcases h.2.2.2.2.2.2.2 with hbefore | hleave
+  · exact False.elim (hclosed hbefore)
+  · exact hleave
+
+theorem rule13_defended_third_party_notice_requires_issuer_notification
+    (p : Rule13ThirdPartyProcedure)
+    (h : Rule13DefendedThirdPartyCompliant p)
+    (hintends : p.thirdPartyIntendsToDefend) :
+    p.thirdPartyNoticeOfIntentionToDefend ∧ p.issuerInformsAllOtherParties :=
+  h hintends
+
+/-! ## Rule 14 — proceedings by and against non-corporate entities -/
+
+inductive Rule14EntityKind
+  | partnership
+  | firm
+  | association
+  deriving DecidableEq, Repr
+
+structure Rule14EntityProceedingFacts where
+  entity : Rule14EntityKind
+  suesOrIsSuedInOwnName : Prop
+  partnerNamesAlleged : Prop
+  partnerNameErrorOrOmission : Prop
+  partnershipOrFirm : Prop
+  particularsRequested : Prop
+  particularsDeliveredWithinTenDays : Prop
+  proprietorOrEachPartnerFullNameAndResidentialAddressAtRelevantDate : Prop
+  Form8NoticeServedOnRelevantPersons : Prop
+  affidavitProofOfServiceDelivered : Prop
+  personAllegedAsPartnerOrProprietorNotified : Prop
+  personDeemedPartyWithDefendantRights : Prop
+  statusDisputed : Prop
+  courtDeterminesStatusInLimine : Prop
+  executionFirstAgainstEntityAssets : Prop
+  executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets : Prop
+  partnershipDissolvedAfterRelevantDate : Prop
+  firmDiscontinuedAfterRelevantDate : Prop
+  proceedingsContinueAgainstAllegedPartnersOrProprietorIndividually : Prop
+  associationConstitutionAndOfficeBearerListRequested : Prop
+  constitutionAndOfficeBearerListDeliveredWithinTenDays : Prop
+
+def Rule14EntityMaySueOrBeSued (p : Rule14EntityProceedingFacts) : Prop :=
+  p.suesOrIsSuedInOwnName
+
+def Rule14PartnerParticularsCompliant (p : Rule14EntityProceedingFacts) : Prop :=
+  p.partnershipOrFirm ∧ p.particularsRequested →
+    (p.particularsDeliveredWithinTenDays ∧
+      p.proprietorOrEachPartnerFullNameAndResidentialAddressAtRelevantDate ∧
+      p.Form8NoticeServedOnRelevantPersons ∧
+      p.affidavitProofOfServiceDelivered)
+
+def Rule14AssociationParticularsCompliant (p : Rule14EntityProceedingFacts) : Prop :=
+  p.entity = .association ∧ p.associationConstitutionAndOfficeBearerListRequested →
+    (p.constitutionAndOfficeBearerListDeliveredWithinTenDays)
+
+def Rule14PartnerExecutionSequence (p : Rule14EntityProceedingFacts) : Prop :=
+  p.executionFirstAgainstEntityAssets →
+    p.executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets
+
+def Rule14DissolutionContinuation (p : Rule14EntityProceedingFacts) : Prop :=
+  (p.partnershipDissolvedAfterRelevantDate ∨ p.firmDiscontinuedAfterRelevantDate) →
+    p.proceedingsContinueAgainstAllegedPartnersOrProprietorIndividually
+
+theorem rule14_partner_particulars_due_within_ten_days
+    (p : Rule14EntityProceedingFacts)
+    (h : Rule14PartnerParticularsCompliant p)
+    (hpartnership : p.partnershipOrFirm)
+    (hrequest : p.particularsRequested) :
+    p.particularsDeliveredWithinTenDays :=
+  (h ⟨hpartnership, hrequest⟩).1
+
+theorem rule14_execution_reaches_private_partner_assets_only_after_entity_assets
+    (p : Rule14EntityProceedingFacts)
+    (h : Rule14PartnerExecutionSequence p)
+    (hfirst : p.executionFirstAgainstEntityAssets) :
+    p.executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets :=
+  h hfirst
+
+theorem rule14_dissolution_does_not_terminate_proceedings
+    (p : Rule14EntityProceedingFacts)
+    (h : Rule14DissolutionContinuation p)
+    (hdissolved : p.partnershipDissolvedAfterRelevantDate ∨
+      p.firmDiscontinuedAfterRelevantDate) :
+    p.proceedingsContinueAgainstAllegedPartnersOrProprietorIndividually :=
+  h hdissolved
+
+
 end SouthAfricanUniformRules
 
 
