@@ -12810,4 +12810,182 @@ theorem rule9_is_not_modelled_as_current_operative_text
     e.currentConsolidatedTextMarksRule9Repealed := h.1
 
 
+
+/-! ## Rule 15 — substitution consequences, notice service and review -/
+
+structure Rule15SubstitutionNoticeService where
+  noticeToFurtherPerson : Prop
+  noticeToEveryOtherParty : Prop
+  noticeToRegistrar : Prop
+  sheriffServesAllNoticesExceptRegistrar : Prop
+  opposedHearingCommenced : Prop
+  courtLeaveAfterOpposedHearingCommenced : Prop
+  applicationProceedings : Prop
+  applicationProceedingsCopiesSupplied : Prop
+  trialMatter : Prop
+  trialPleadingsCopiesSupplied : Prop
+  joinedPartyAlreadyRepresentedAndAttorneyHasCopies : Prop
+  courtMayImposeAdjournmentTermsOnLeave : Prop
+
+def Rule15SubstitutionNoticeValid
+    (n : Rule15SubstitutionNoticeService) : Prop :=
+  n.noticeToFurtherPerson ∧
+    n.noticeToEveryOtherParty ∧
+    n.noticeToRegistrar ∧
+    n.sheriffServesAllNoticesExceptRegistrar ∧
+    (n.opposedHearingCommenced → n.courtLeaveAfterOpposedHearingCommenced) ∧
+    (n.applicationProceedings ∧
+      ¬ n.joinedPartyAlreadyRepresentedAndAttorneyHasCopies →
+        n.applicationProceedingsCopiesSupplied) ∧
+    (n.trialMatter ∧
+      ¬ n.joinedPartyAlreadyRepresentedAndAttorneyHasCopies →
+        n.trialPleadingsCopiesSupplied)
+
+theorem rule15_substitution_notice_requires_all_recipients_and_sheriff_service
+    (n : Rule15SubstitutionNoticeService)
+    (h : Rule15SubstitutionNoticeValid n) :
+    n.noticeToFurtherPerson ∧ n.noticeToEveryOtherParty ∧
+      n.noticeToRegistrar ∧ n.sheriffServesAllNoticesExceptRegistrar :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem rule15_post_hearing_notice_requires_leave
+    (n : Rule15SubstitutionNoticeService)
+    (h : Rule15SubstitutionNoticeValid n)
+    (hhearing : n.opposedHearingCommenced) :
+    n.courtLeaveAfterOpposedHearingCommenced := h.2.2.2.2.1 hhearing
+
+structure Rule15SubstitutionConsequences where
+  furtherPersonAddedOrSubstituted : Prop
+  proceedingsContinueForNewPersonAsIfPartyFromCommencement : Prop
+  allPriorValidStepsRemainInForce : Prop
+
+def Rule15SubstitutionConsequencesValid
+    (c : Rule15SubstitutionConsequences) : Prop :=
+  c.furtherPersonAddedOrSubstituted →
+    (c.proceedingsContinueForNewPersonAsIfPartyFromCommencement ∧
+      c.allPriorValidStepsRemainInForce)
+
+theorem rule15_addition_preserves_prior_steps_and_commencement_effect
+    (c : Rule15SubstitutionConsequences)
+    (h : Rule15SubstitutionConsequencesValid c)
+    (hadded : c.furtherPersonAddedOrSubstituted) :
+    c.proceedingsContinueForNewPersonAsIfPartyFromCommencement ∧
+      c.allPriorValidStepsRemainInForce := h hadded
+
+structure Rule15RepresentativeSuccessionEffect where
+  partyDiedOrCeasedToBeCapable : Prop
+  representativeHasLegalCapacity : Prop
+  noticeToAllOtherParties : Prop
+  noticeToRegistrar : Prop
+  courtOtherwiseOrders : Prop
+  representativeDeemedSubstitutedForAllPurposes : Prop
+
+def Rule15RepresentativeSuccessionEffectValid
+    (s : Rule15RepresentativeSuccessionEffect) : Prop :=
+  (s.partyDiedOrCeasedToBeCapable ∧
+    s.representativeHasLegalCapacity ∧
+    s.noticeToAllOtherParties ∧ s.noticeToRegistrar ∧
+    ¬ s.courtOtherwiseOrders) →
+    s.representativeDeemedSubstitutedForAllPurposes
+
+theorem rule15_representative_is_deemed_substituted_unless_court_orders_otherwise
+    (s : Rule15RepresentativeSuccessionEffect)
+    (h : Rule15RepresentativeSuccessionEffectValid s)
+    (htrigger : s.partyDiedOrCeasedToBeCapable ∧
+      s.representativeHasLegalCapacity ∧
+      s.noticeToAllOtherParties ∧ s.noticeToRegistrar ∧
+      ¬ s.courtOtherwiseOrders) :
+    s.representativeDeemedSubstitutedForAllPurposes := h htrigger
+
+structure Rule15ReviewApplicationAndOrders where
+  applicantIsPartyToProceedings : Prop
+  noticeServedUnderSubruleTwoOrThree : Prop
+  daysAfterService : Nat
+  applicationDelivered : Prop
+  courtSetsAsideOrVariesAdditionOrSubstitution : Prop
+  courtDismissesApplication : Prop
+  courtConfirmsAdditionOrSubstitution : Prop
+  courtImposesTermsOnAffidavitsPleadingsAdjournmentOrCosts : Prop
+
+def Rule15ReviewApplicationValid
+    (r : Rule15ReviewApplicationAndOrders) : Prop :=
+  r.applicationDelivered →
+    (r.applicantIsPartyToProceedings ∧
+      r.noticeServedUnderSubruleTwoOrThree ∧ r.daysAfterService ≤ 20)
+
+def Rule15ReviewNormativeForce : NormativeForce := .discretionary
+
+theorem rule15_review_power_is_discretionary :
+    Rule15ReviewNormativeForce = .discretionary := rfl
+
+theorem rule15_review_application_requires_party_and_twenty_day_window
+    (r : Rule15ReviewApplicationAndOrders)
+    (h : Rule15ReviewApplicationValid r)
+    (happlication : r.applicationDelivered) :
+    r.applicantIsPartyToProceedings ∧
+      r.noticeServedUnderSubruleTwoOrThree ∧ r.daysAfterService ≤ 20 :=
+  h happlication
+
+structure Rule15IntegratedPartyChange where
+  core : Rule15PartyChange
+  notice : Rule15SubstitutionNoticeService
+  consequences : Rule15SubstitutionConsequences
+  representative : Rule15RepresentativeSuccessionEffect
+  review : Rule15ReviewApplicationAndOrders
+
+def Rule15IntegratedPartyChangeCoherent
+    (p : Rule15IntegratedPartyChange) : Prop :=
+  p.core.noticeToFurtherPerson = p.notice.noticeToFurtherPerson ∧
+  p.core.noticeToEveryOtherParty = p.notice.noticeToEveryOtherParty ∧
+  p.core.noticeToRegistrar = p.notice.noticeToRegistrar ∧
+  p.core.opposedHearingHasCommenced = p.notice.opposedHearingCommenced ∧
+  p.core.courtLeaveAfterCommencement =
+    p.notice.courtLeaveAfterOpposedHearingCommenced ∧
+  p.core.sheriffServedJoinedParty =
+    p.notice.sheriffServesAllNoticesExceptRegistrar ∧
+  p.core.applicationProceedingsCopiesSupplied =
+    p.notice.applicationProceedingsCopiesSupplied ∧
+  p.core.trialPleadingsCopiesSupplied =
+    p.notice.trialPleadingsCopiesSupplied ∧
+  p.core.joinedPartyAlreadyRepresentedAndAttorneyHasCopies =
+    p.notice.joinedPartyAlreadyRepresentedAndAttorneyHasCopies ∧
+  p.consequences.furtherPersonAddedOrSubstituted =
+    p.core.furtherPersonNecessaryOrProper ∧
+  p.review.noticeServedUnderSubruleTwoOrThree =
+    (p.core.noticeToFurtherPerson ∧ p.core.noticeToEveryOtherParty)
+
+def ValidRule15IntegratedPartyChange
+    (p : Rule15IntegratedPartyChange) : Prop :=
+  Rule15ValidAdditionOrSubstitution p.core ∧
+  Rule15SubstitutionNoticeValid p.notice ∧
+  Rule15SubstitutionConsequencesValid p.consequences ∧
+  Rule15RepresentativeSuccessionEffectValid p.representative ∧
+  Rule15ReviewApplicationValid p.review ∧
+  Rule15IntegratedPartyChangeCoherent p
+
+theorem rule15_integrated_party_change_preserves_component_obligations
+    (p : Rule15IntegratedPartyChange)
+    (h : ValidRule15IntegratedPartyChange p) :
+    Rule15ValidAdditionOrSubstitution p.core ∧
+    Rule15SubstitutionNoticeValid p.notice ∧
+    Rule15SubstitutionConsequencesValid p.consequences ∧
+    Rule15RepresentativeSuccessionEffectValid p.representative ∧
+    Rule15ReviewApplicationValid p.review ∧
+    Rule15IntegratedPartyChangeCoherent p := h
+
+example (n : Rule15SubstitutionNoticeService)
+    (h : Rule15SubstitutionNoticeValid n)
+    (hhearing : n.opposedHearingCommenced)
+    (hnoleave : ¬ n.courtLeaveAfterOpposedHearingCommenced) :
+    False :=
+  hnoleave (rule15_post_hearing_notice_requires_leave n h hhearing)
+
+example (r : Rule15ReviewApplicationAndOrders)
+    (h : Rule15ReviewApplicationValid r)
+    (happlication : r.applicationDelivered)
+    (hlate : 20 < r.daysAfterService) :
+    False :=
+  Nat.not_lt_of_ge (rule15_review_application_requires_party_and_twenty_day_window
+    r h happlication).2.2 hlate
+
 end SouthAfricanUniformRules
