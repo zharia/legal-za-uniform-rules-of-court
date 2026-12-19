@@ -4350,6 +4350,7 @@ structure Rule54CriminalSubpoena2026 where
   section158InformationIncluded : Prop
   DPPNameAndContactIncluded : Prop
   nonComplianceConsequencesIncluded : Prop
+  courtAuthorisedAudiovisualTestimony : Prop
   audiovisualLinkSentWhenAuthorised : Prop
   audiovisualCoordinatorContactIncluded : Prop
   proofOfLinkAndAnyResponseSubmitted : Prop
@@ -4389,8 +4390,9 @@ def ValidRule54CriminalSubpoena2026
   s.section158InformationIncluded ∧
   s.DPPNameAndContactIncluded ∧
   s.nonComplianceConsequencesIncluded ∧
-  (s.audiovisualLinkSentWhenAuthorised →
+  (s.courtAuthorisedAudiovisualTestimony →
     (s.audiovisualCoordinatorContactIncluded ∧
+      s.audiovisualLinkSentWhenAuthorised ∧
       s.proofOfLinkAndAnyResponseSubmitted))
 
 theorem rule54_substituted_service_requires_qualified_recipient
@@ -4430,8 +4432,9 @@ theorem rule54_qualified_recipient_route_has_only_recipient_conditions
 theorem rule54_audiovisual_link_requires_contact_and_proof
     (s : Rule54CriminalSubpoena2026)
     (h : ValidRule54CriminalSubpoena2026 s)
-    (ha : s.audiovisualLinkSentWhenAuthorised) :
+    (ha : s.courtAuthorisedAudiovisualTestimony) :
     s.audiovisualCoordinatorContactIncluded ∧
+      s.audiovisualLinkSentWhenAuthorised ∧
       s.proofOfLinkAndAnyResponseSubmitted := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hav⟩
   exact hav ha
