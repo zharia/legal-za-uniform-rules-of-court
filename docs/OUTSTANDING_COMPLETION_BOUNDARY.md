@@ -1,7 +1,13 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 19 December 2026, 15:14 SAST (main at `8116d9cd4705524dc247d02c7b9595e4249813eb`; 2,556 Lean declarations; all 91 Rule identifiers represented, full semantic completion still open)  
+**Audit date:** 19 December 2026, 17:10 SAST (main at `cd01932c7fbe82f8b9314e4a73ea5a84e66a470d`; 2,561 Lean declarations inventoried; all 91 Rule identifiers represented, full semantic completion still open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
+
+## Formalisation-first execution boundary
+
+The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
+
+Rule 8(9)–(10) now has separate predicates for security furnished on demand and the principal-case gateway (payment of judgment and taxed costs, or failure to furnish demanded security). CI is pending for this change; the declaration inventory has been expanded from 2,556 to 2,561 entries. This is targeted formalisation progress, not closure of Rule 8.
 
 ## M0 inventory baseline
 
