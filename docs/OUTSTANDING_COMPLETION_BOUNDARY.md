@@ -438,5 +438,6 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 
 - [x] Added 18 Lean declarations covering confession formalities, non-liquidated default-hearing prerequisites, registrar disposition categories and residential-property referral, reconsideration, and separate consent/paid rescission routes.
 - [x] Updated the Rule 31 semantic register, master matrix, provenance group and exact declaration-count guard (2,796 declarations).
-- [ ] Lean compilation and all relevant CI checks for the Rule 31 change are pending; do not treat the new declarations as validated until the corresponding run completes.
+- [x] Lean compilation and the unfinished-proof guard passed in [run #50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877).
+- [ ] Pages/provenance/browser validation [run #50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079) remains in progress; the batch is not fully validated until it completes.
 - [ ] Rule 31 remains Partial. The model does not yet exhaust costs, all registrar recording/decision conditions, exceptions, Gazette history or adversarial boundaries. The Rule 31(1)(c) written application through the registrar to a judge also remains to be represented explicitly.
