@@ -1,3 +1,13 @@
+## Rule 53 review-notice service proof — 19 December 2026
+
+- [x] Re-read the supplied Rule 53(1) source text and preserved its distinct recipients: the decision-maker (magistrate, presiding officer, chairperson or officer) and every other affected party.
+- [x] Added the notice-service theorem requiring both recipient classes when the Rule 53 review notice is received.
+- [x] Kept this as a focused Rule 53(1) predicate proof; it does not purport to formalise all seven subrules or to close Rule 53.
+- [x] Integrated Lean formalisation workflow passed on commit `b8b739eae56e8abf9a4bf52e5db42f10bd9fd412` (run [#50427743263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50427743263)).
+- [ ] Continue paragraph-level proofing of Rule 53(1)(a)–(b), subrules (2)–(7), their exceptions, deadlines, recipients and consequences; reconcile the 1967/1987/2015/2023 amendment chain against primary Gazette pages.
+
+**Source boundary:** The supplied consolidation's Rule 53(1) expressly directs notice to the decision-maker and all affected parties. Rule 53(1)(b) separately requires dispatch of the record and reasons to the registrar within 15 days after receipt, with notification to the applicant. The present theorem proves only the recipient requirement. The consolidation records the 2023 substitution of paragraph (1)(b) by GN R.3397/2023, effective 19 June 2023. This entry is not a primary-Gazette page-image proof or independent legal review.
+
 ## Rule 49(13) 2026 appeal-security amendment — 19 December 2026
 
 - [x] Read the primary Gazette instrument GN R.7532, GG 54757 (29 May 2026), effective 3 July 2026.
