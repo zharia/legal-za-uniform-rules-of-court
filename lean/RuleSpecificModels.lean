@@ -7709,7 +7709,6 @@ theorem rule38_subpoena_may_name_no_more_than_four_witnesses
 
 theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination
     (e : Rule38AffidavitEvidence)
-    (h : Rule38AffidavitEvidencePermitted e)
     (hcross : e.anotherPartyReasonablyRequiresCrossExamination)
     (hproduce : e.witnessCanBeProduced) :
     ¬ Rule38AffidavitEvidencePermitted e := by
@@ -7835,7 +7834,7 @@ theorem rule41_post_setdown_withdrawal_requires_consent_or_leave
     (hsetdown : w.matterSetDown) :
     w.consentOfAllParties ∨ w.leaveOfCourt := by
   rcases h.1 with hbefore | hconsent | hleave
-  · exact False.elim (hsetdown hbefore)
+  · exact False.elim (hbefore hsetdown)
   · exact Or.inl hconsent
   · exact Or.inr hleave
 
