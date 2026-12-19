@@ -3,6 +3,7 @@
 **Status:** Targeted semantic refinement; Rule 48 remains Partial.  
 **Audit date:** 19 December 2026.  
 **Source text:** [Rule 48, current supplied consolidation, lines 4723–4795](../Uniform-Rules-of-Court.md#L4723-L4795).  
+**Substitution instrument:** [GN R.849, Government Gazette 21499, 25 August 2000](https://media.lawlibrary.org.za/media/legislation/295255/source_file/9f7a2298be7583f4/rules-regulating-the-conduct-of-the-proceedings-of-the-several-provincial-and-local-divisions-of-the-high-court-of-south-africa-amendment.pdf), Rule 48 substitution at Gazette pp. 7–10; commencement 25 September 2000.  
 **Related rule:** Rule 70 governs taxation and the taxing master's assessment; this model addresses only the review procedure in Rule 48.
 
 ## Clause-by-clause treatment
@@ -35,4 +36,10 @@
 
 ## Proof boundary and open work
 
-The Lean model proves selected implications from these predicates. It does not determine the merits of a taxation review, define the full scope of reviewable errors, or encode the taxing master's complete Rule 70 jurisdiction. The supplied consolidation records historical Rule 48 amendments in 1966, 1967, 1987 and substitution in 2000; primary Gazette page-image verification and transitional/version analysis for those instruments remain outstanding. Case-law review, cross-rule interaction with Rule 70, costs practice, complete deadline exceptions and independent practitioner review remain open. Rule 48 is therefore **Partial**; a successful Lean build is not a legal-completeness finding.
+The Lean model proves selected implications from these predicates. It does not determine the merits of a taxation review, define the full scope of reviewable errors, or encode the taxing master's complete Rule 70 jurisdiction. The GN R.849/2000 Gazette page images have now been inspected. The instrument substituted Rule 48, raised the threshold from the earlier R50 formulation to R100, and commenced on 25 September 2000. The supplied consolidation records earlier amendments by GN R.235/1966, GN R.2004/1967, GN R.2164/1987 and GN R.2642/1987; the precise earlier amendment pages and their transitional/version effects have not yet been independently page-image verified. Case-law crosschecks include *Maseka v Law Society of the Northern Provinces* [2010] ZANWHC 13 at [5]–[6] (Rule 48 notice and stated-case procedure), *Rogers v Rogers* [2012] ZANWHC 46 at [11] (citing *Daywine Properties (Pty) Ltd v Murphy and Another* 1991 (3) SA 216 (D) on the need to object at taxation before invoking Rule 48), and *Life Rosepark Hospital v Taxing Master of the High Court* [2022] ZAFSHC 334. These are recorded as review leads, not as a substitute for full judgment analysis or an expanded case-law model. Cross-rule interaction with Rule 70, costs practice, complete deadline exceptions and independent practitioner review remain open. Case-law review, cross-rule interaction with Rule 70, costs practice, complete deadline exceptions and independent practitioner review remain open. Rule 48 is therefore **Partial**; a successful Lean build is not a legal-completeness finding.
+
+
+## Validation evidence
+
+- Seven-module Lean build and unfinished-proof/axiom guard passed (19 Lake jobs): [workflow #50530831892](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50530831892). The only warning is the pre-existing unused `hrefused` binder at `RuleSpecificModels.lean:6772`.
+- Pages JavaScript, Rule/Form index, navigation, public-guide, legal-source consistency, exact 3,016-declaration provenance and Chromium desktop/mobile acceptance passed: [workflow #50531253659](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50531253659).
