@@ -364,3 +364,11 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 - [x] Unified the core third-party procedure and supplemental pleading/role/separation models in `Rule13IntegratedProceeding`.
 - [x] Added coherence conditions and cross-component theorems/examples.
 - [ ] Validate the integrated build and provenance/site checks. Declaration inventory: 2660; Rule 13 remains partial pending exhaustive exceptions/remedies and adversarial boundary coverage.
+
+
+### Rule 14 interpretation and reciprocal procedure — 19 December 2026
+
+- [x] Added 27 declarations for definitions, particulars notices and deadlines, Form 8 service, status, estoppel-sensitive execution, reciprocal defendant/association routes, Rule 21(4) and continuation.
+- [x] Added a negative boundary test preventing private execution before partnership assets are proceeded against.
+- [ ] Validate Rule 14 Lean build and provenance/site checks. Global declaration inventory: 2687.
+- [ ] Integrate the supplementary models and complete status/estoppel/execution edge cases. Rule 14 remains partial.
