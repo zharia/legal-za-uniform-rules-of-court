@@ -1011,3 +1011,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added two garnishee route theorems and a Rule 45A section 18 appeal-constraint theorem.
 - [x] Added 17 declarations; inventory now 2,186 declarations, including 1,164 in `RuleSpecificModels.lean`.
 - [ ] Remaining: Rule 45 sale, distribution, security, lien, garnishee and sheriff restrictions; reconcile legacy deadlines with GN R.5560/2024; full Rule 46/46A integration; primary Gazette amendment chain proof.
+
+### Rules 49–67A — appellate, criminal, curatorship and evidentiary procedure — 19 December 2026
+
+- [x] Added partial Rule 49 civil appeal lifecycle, Rule 49A criminal full-court appeal, Rule 50 civil magistrates appeal, Rule 51 criminal magistrates appeal, and Rule 52 Supreme Court of Appeal record models.
+- [x] Added partial Rules 55–58 Circuit Court process, criminal police service, curatorship and POCA curatorship, and interpleader models.
+- [x] Added/recorded partial Rules 59–61 sworn translators, translation and interpretation; Rules 63–67A authentication, archives, foreign commissioners, writ duration and costs models.
+- [x] Added 69 declarations for these groups; total inventory now 2,277 declarations across seven Lean modules.
+- [ ] Remaining: full paragraph-level and exception coverage, historical Gazette verification, full costs/tariff reconciliation, all negative/boundary tests, and independent legal review.
