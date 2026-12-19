@@ -9358,15 +9358,17 @@ structure Rule48TaxationReview where
   noticeWithinFifteenDaysAfterAllocatur : Prop
   noticeIdentifiesEachItemOrPart : Prop
   noticeAllegesObjectionOrMeroMotuDisallowance : Prop
-  noticeStatesGroundsButNotArgument : Prop
+  noticeStatesGroundsReliedOnAtTaxationWithoutArgument : Prop
   intendsToChallengeFindingOfFact : Prop
-  disputedFindingOfFactAndChallengeGroundStated : Prop
+  disputedFindingOfFactIdentified : Prop
+  groundForChallengingFindingStatedWithoutArgument : Prop
   taxingMasterSuppliesCaseWithinTwentyDays : Prop
   taxingMasterMadeFindingOfFact : Prop
   anyFindingOfFactSetOutInStatedCase : Prop
   aggregateAmountSoughtToBeReversedAtLeastR100 : Prop
   taxingMasterConsentsToSmallerAmount : Prop
   partiesElectToMakeWrittenSubmissionsOnStatedCase : Prop
+  writtenSubmissionsAddressObjectedOrMeroMotuItems : Prop
   partiesSubmissionsWithinFifteenDaysOfCaseReceipt : Prop
   submissionsIncludeNewGroundsNotRaisedAtTaxation : Prop
   newGroundsRelateToObjectedOrMeroMotuItems : Prop
@@ -9394,9 +9396,10 @@ def Rule48ReviewNoticeCompliant (r : Rule48TaxationReview) : Prop :=
     r.noticeWithinFifteenDaysAfterAllocatur ∧
     r.noticeIdentifiesEachItemOrPart ∧
     r.noticeAllegesObjectionOrMeroMotuDisallowance ∧
-    r.noticeStatesGroundsButNotArgument ∧
+    r.noticeStatesGroundsReliedOnAtTaxationWithoutArgument ∧
     (r.intendsToChallengeFindingOfFact →
-      r.disputedFindingOfFactAndChallengeGroundStated)
+      (r.disputedFindingOfFactIdentified ∧
+        r.groundForChallengingFindingStatedWithoutArgument))
 
 def Rule48TaxingMasterCaseCompliant (r : Rule48TaxationReview) : Prop :=
   r.taxingMasterSuppliesCaseWithinTwentyDays ∧
@@ -9407,7 +9410,8 @@ def Rule48TaxingMasterCaseCompliant (r : Rule48TaxationReview) : Prop :=
 
 def Rule48SubmissionsSequenceCompliant (r : Rule48TaxationReview) : Prop :=
   (r.partiesElectToMakeWrittenSubmissionsOnStatedCase →
-    (r.partiesSubmissionsWithinFifteenDaysOfCaseReceipt ∧
+    (r.writtenSubmissionsAddressObjectedOrMeroMotuItems ∧
+      r.partiesSubmissionsWithinFifteenDaysOfCaseReceipt ∧
       (r.submissionsIncludeNewGroundsNotRaisedAtTaxation →
         r.newGroundsRelateToObjectedOrMeroMotuItems))) ∧
     (r.taxingMasterReceivesWrittenSubmissions →
