@@ -315,8 +315,6 @@ inductive SummaryJudgmentClaim
   | ejectment
   deriving DecidableEq, Repr
 
-def Rule32ClaimEligible (claim : SummaryJudgmentClaim) : Prop := True
-
 structure SummaryJudgmentApplication where
   defendantHasDeliveredPlea : Prop
   claimType : SummaryJudgmentClaim
@@ -468,8 +466,6 @@ structure Rule32Costs where
   plaintiffLaterSubstantiallySucceeds : Prop
   defenceFoundUnreasonable : Prop
   order : Rule32CostOrder
-
-def Rule32CostsDiscretion (c : Rule32Costs) : Prop := True
 
 def Rule32PlaintiffAbuseCostGround (c : Rule32Costs) : Prop :=
   c.applicationOutsideEligibleClaims ∨ c.plaintiffKnewDefenceEntitledToLeave
