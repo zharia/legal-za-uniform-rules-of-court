@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1783 declarations across 140 module/section groups; 130 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1797 declarations across 140 module/section groups; 130 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 761 |
+| lean/RuleSpecificModels.lean | 775 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1783** |
+| **Total** | **1797** |
 
 ## Declaration-by-declaration inventory
 
@@ -2679,5 +2679,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule2_directed_business_requires_sitting_and_discharge (L5701)
 - theorem rule2_recess_is_within_alternative_time_discretion (L5710)
 - theorem rule2_other_place_threshold_confers_discretionary_power (L5717)
+- def rule2AllConditionsWitness (L5724)
+- theorem rule2_all_conditions_positive_witness_is_valid (L5748)
+- def rule2AdjustedTermBoundaryWitness (L5754)
+- theorem rule2_adjusted_non_court_term_boundaries_are_valid (L5761)
+- def rule2StartWithoutForwardAdjustmentWitness (L5765)
+- theorem rule2_rejects_non_court_start_without_forward_adjustment (L5769)
+- def rule2EndWithoutBackwardAdjustmentWitness (L5773)
+- theorem rule2_rejects_non_court_end_without_backward_adjustment (L5777)
+- def rule2RecessWithoutJudgeAvailabilityWitness (L5781)
+- theorem rule2_rejects_recess_without_available_judge (L5785)
+- def rule2OtherTimeWithoutThresholdWitness (L5789)
+- theorem rule2_rejects_other_time_direction_without_threshold (L5793)
+- def rule2OtherPlaceWithoutSection6_7Witness (L5797)
+- theorem rule2_rejects_other_place_direction_without_section6_7_route (L5801)
 
 **Proof boundary:** the model captures the 2019 substituted Rule 2 text, not the full pre-2019 amendment chain. Court-day computation is delegated to Rule 1 and the public-holiday calendar. The declarations prove only the encoded implications and permissions.
