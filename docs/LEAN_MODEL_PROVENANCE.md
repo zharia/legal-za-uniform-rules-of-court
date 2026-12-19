@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2319 declarations across 179 module/section groups; 146 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2356 declarations across 180 module/section groups; 147 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1297 |
+| lean/RuleSpecificModels.lean | 1334 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2319** |
+| **Total** | **2356** |
 
 ## Declaration-by-declaration inventory
 
@@ -3496,3 +3496,48 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule68_sheriff_fee_dispute_goes_to_taxing_officer (L9211)
 
 **Proof boundary:** models in forma pauperis service-fee exemption (while preserving necessary disbursements), least-expensive method with stated exceptions, taxing-officer determination of disputed/unlisted charges, and the 90-day taxation request period. The full current sheriff tariff schedule and all fee item exceptions remain to be formalised.
+
+### lean/RuleSpecificModels.lean — Rules 49–53 — 2026 appellate and review record pathways
+
+**Declarations:** 37  
+**Rule/source references:** [GN R.6975/2025, GG 53897, 24 December 2025, amendments to Rules 49–53, pp. 29–40; commencement 30 January 2026](https://www.gov.za/sites/default/files/gcis_document/202512/53897rg11922gon6975.pdf#page=10).
+
+- structure Rule49CivilAppealCurrent2026 (L9849)
+- def Rule49CurrentLeaveApplicationCompliant (L9887)
+- def Rule49CurrentSetDownCompliant (L9893)
+- def Rule49CurrentLapseCompliant (L9901)
+- def Rule49CurrentRecordDeliveryCompliant (L9906)
+- def Rule49CurrentOmissionAndSpecialCaseCompliant (L9915)
+- def Rule49CurrentHeadsAndNoticeCompliant (L9921)
+- theorem rule49_current_ejustice_record_requires_one_electronic_record_route (L9928)
+- theorem rule49_current_conventional_record_requires_three_filed_and_two_served (L9935)
+- theorem rule49_current_no_setdown_means_appeal_lapses (L9943)
+- structure Rule49ACriminalAppealCurrent2026 (L9950)
+- def Rule49ACurrentAddressNoticeCompliant (L9971)
+- def Rule49ACurrentRecordAndFeeCompliant (L9984)
+- def Rule49ACurrentWrittenArgumentCompliant (L9990)
+- def Rule49ACurrentRecordResponsibility (L9995)
+- theorem rule49a_current_unrepresented_notice_requires_dpp_and_registrar (L10001)
+- structure Rule50MagistratesAppealCurrent2026 (L10012)
+- def Rule50CurrentSetDownCompliant (L10035)
+- def Rule50CurrentRecordCompliant (L10045)
+- def Rule50CurrentHeadsCompliant (L10054)
+- theorem rule50_current_application_deems_appeal_prosecuted (L10058)
+- theorem rule50_current_ejustice_record_is_filed_and_served_once (L10066)
+- structure Rule51CriminalAppealCurrent2026 (L10073)
+- def Rule51CurrentNoticeServiceCompliant (L10087)
+- def Rule51CurrentSection309CNoticeCompliant (L10095)
+- theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head (L10103)
+- structure Rule52SupremeCourtAppealCurrent2026 (L10112)
+- def Rule52CurrentRecordTransmissionCompliant (L10126)
+- theorem rule52_current_record_to_sca_is_single_certified_copy (L10140)
+- structure Rule53ReviewRecordAccessCurrent2026 (L10150)
+- def Rule53CurrentNoticeServiceCompliant (L10170)
+- def Rule53CurrentRecordDispatchCompliant (L10174)
+- def Rule53CurrentRegistrarAccessCompliant (L10179)
+- def Rule53CurrentApplicantRecordPortionsCompliant (L10190)
+- def Rule53CurrentTranscriptionCostsCompliant (L10198)
+- theorem rule53_current_record_dispatch_due_within_fifteen_days (L10202)
+- theorem rule53_current_operative_ejustice_record_is_accessed_through_system (L10207)
+
+**Proof boundary:** adds current e-Justice and conventional record/notice paths for civil appeals, criminal appeals, magistrates' civil and criminal appeals, Supreme Court of Appeal record transmission, and Rule 53 review record dispatch/access. The 2026 text is Gazette-verified; full historic transition, late/extension routes and every appeal-specific exception remain open.
