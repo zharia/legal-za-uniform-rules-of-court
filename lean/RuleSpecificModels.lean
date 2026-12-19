@@ -10693,7 +10693,8 @@ example (s : Rule13SeparationApplication)
     (hhearing : s.courtOrdersSeparateHearingOfIssue)
     (hnotBinding : ¬ s.decisionOnOtherActionIssuesBindsApplicant) :
     False :=
-  hnotBinding (rule13_separate_hearing_order_requires_binding_condition s h hhearing)
+  hnotBinding
+    (rule13_separate_hearing_order_requires_binding_condition s h hhearing).2
 
 end SouthAfricanUniformRules
 
