@@ -7097,7 +7097,7 @@ def Rule14PartnerParticularsCompliant (p : Rule14EntityProceedingFacts) : Prop :
       p.affidavitProofOfServiceDelivered)
 
 def Rule14PartnerNamingCompliant (p : Rule14EntityProceedingFacts) : Prop :=
-  p.entity = .partnership →
+  (p.entity = .partnership ∨ p.entity = .firm) →
     (¬ p.partnerNamesAlleged ∨
       (p.partnerNameErrorOrOmission → p.partnerNameErrorIsNotDefence))
 
@@ -10807,6 +10807,238 @@ example (p : Rule13IntegratedProceeding)
     False :=
   hnotJoined
     (rule13_integrated_separation_order_requires_joined_applicant p h horder).1
+
+
+/-! ## Rule 14 — definitions, reciprocal routes and omitted subrules
+
+This extension supplies explicit semantics for the interpretation clauses,
+the before/after-judgment particulars notices, Form 8 notice to an alleged
+partner/proprietor, estoppel, execution against private assets, reciprocal
+defendant/association routes and Rule 21(4)'s incorporated procedure.
+-/
+
+structure Rule14Interpretation where
+  associationIsUnincorporatedAndNotPartnership : Prop
+  firmIsBusinessBySoleProprietorUnderDifferentName : Prop
+  firmIncludesBusinessCarriedOnByBodyCorporate : Prop
+  plaintiffIncludesApplicant : Prop
+  defendantIncludesRespondent : Prop
+  relevantDateIsCauseOfActionAccrual : Prop
+  sueAndSuedIncludeActionsAndApplications : Prop
+
+def Rule14InterpretationValid (i : Rule14Interpretation) : Prop :=
+  i.associationIsUnincorporatedAndNotPartnership ∧
+    i.firmIsBusinessBySoleProprietorUnderDifferentName ∧
+    i.firmIncludesBusinessCarriedOnByBodyCorporate ∧
+    i.plaintiffIncludesApplicant ∧ i.defendantIncludesRespondent ∧
+    i.relevantDateIsCauseOfActionAccrual ∧
+    i.sueAndSuedIncludeActionsAndApplications
+
+theorem rule14_interpretation_preserves_relevant_date_and_application_scope
+    (i : Rule14Interpretation)
+    (h : Rule14InterpretationValid i) :
+    i.relevantDateIsCauseOfActionAccrual ∧
+      i.sueAndSuedIncludeActionsAndApplications := ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+structure Rule14PartnerParticularsTimingAndNotice where
+  plaintiffSuesPartnershipOrFirm : Prop
+  plaintiffDeliversParticularsNoticeToDefendant : Prop
+  noticeDeliveredBeforeOrAfterJudgment : Prop
+  defendantRespondsWithinTenDays : Prop
+  fullNameAndResidentialAddressAtRelevantDateDelivered : Prop
+  Form8ServedConcurrentlyOnRelevantPersons : Prop
+  affidavitProofOfServiceDelivered : Prop
+  personAllegedAsPartnerOrProprietorInSummonsOrNoticeOfMotion : Prop
+  Form8NoticeDeliveredToAllegedPerson : Prop
+
+def Rule14PartnerParticularsTimingValid
+    (p : Rule14PartnerParticularsTimingAndNotice) : Prop :=
+  (p.plaintiffSuesPartnershipOrFirm ∧
+    p.plaintiffDeliversParticularsNoticeToDefendant →
+      (p.noticeDeliveredBeforeOrAfterJudgment ∧
+        p.defendantRespondsWithinTenDays ∧
+        p.fullNameAndResidentialAddressAtRelevantDateDelivered ∧
+        p.Form8ServedConcurrentlyOnRelevantPersons ∧
+        p.affidavitProofOfServiceDelivered)) ∧
+  (p.personAllegedAsPartnerOrProprietorInSummonsOrNoticeOfMotion →
+    p.Form8NoticeDeliveredToAllegedPerson)
+
+theorem rule14_partner_particulars_notice_requires_concurrent_form8_and_affidavit
+    (p : Rule14PartnerParticularsTimingAndNotice)
+    (h : Rule14PartnerParticularsTimingValid p)
+    (hrequest : p.plaintiffSuesPartnershipOrFirm ∧
+      p.plaintiffDeliversParticularsNoticeToDefendant) :
+    p.defendantRespondsWithinTenDays ∧
+      p.fullNameAndResidentialAddressAtRelevantDateDelivered ∧
+      p.Form8ServedConcurrentlyOnRelevantPersons ∧
+      p.affidavitProofOfServiceDelivered := by
+  rcases h.1 hrequest with ⟨_, hdays, hdetails, hform, haffidavit⟩
+  exact ⟨hdays, hdetails, hform, haffidavit⟩
+
+structure Rule14PartnerStatusAndEstoppel where
+  personServedWithForm8 : Prop
+  personDeemedPartyWithDefendantRights : Prop
+  anyPartyAversPersonWasPartnerOrProprietor : Prop
+  anyPartyAversPersonEstoppedFromDenyingStatus : Prop
+  statusDisputed : Prop
+  courtDeterminesStatusInLimine : Prop
+
+def Rule14PartnerStatusAndEstoppelValid
+    (s : Rule14PartnerStatusAndEstoppel) : Prop :=
+  (s.personServedWithForm8 → s.personDeemedPartyWithDefendantRights) ∧
+  (s.courtDeterminesStatusInLimine → s.statusDisputed)
+
+def Rule14CourtMayDeterminePartnerStatusInLimine
+    (s : Rule14PartnerStatusAndEstoppel) : Prop :=
+  s.statusDisputed
+
+def Rule14StatusDeterminationNormativeForce : NormativeForce := .discretionary
+
+theorem rule14_status_determination_power_is_discretionary :
+    Rule14StatusDeterminationNormativeForce = .discretionary := rfl
+
+theorem rule14_form8_service_deems_person_a_party
+    (s : Rule14PartnerStatusAndEstoppel)
+    (h : Rule14PartnerStatusAndEstoppelValid s)
+    (hserved : s.personServedWithForm8) :
+    s.personDeemedPartyWithDefendantRights := h.1 hserved
+
+structure Rule14ExecutionAfterEntityAssets where
+  judgmentAgainstPartnership : Prop
+  executionFirstAgainstPartnershipAssets : Prop
+  executionAgainstPrivateAssetsOfPerson : Prop
+  personHeldPartnerOrEstoppedFromDenyingStatus : Prop
+  privateExecutionTreatedAsJudgmentAgainstThatPerson : Prop
+
+def Rule14ExecutionAfterEntityAssetsValid
+    (e : Rule14ExecutionAfterEntityAssets) : Prop :=
+  (e.executionAgainstPrivateAssetsOfPerson →
+    (e.judgmentAgainstPartnership ∧
+      e.executionFirstAgainstPartnershipAssets ∧
+      e.personHeldPartnerOrEstoppedFromDenyingStatus ∧
+      e.privateExecutionTreatedAsJudgmentAgainstThatPerson))
+
+theorem rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
+    (e : Rule14ExecutionAfterEntityAssets)
+    (h : Rule14ExecutionAfterEntityAssetsValid e)
+    (hprivate : e.executionAgainstPrivateAssetsOfPerson) :
+    e.executionFirstAgainstPartnershipAssets ∧
+      e.personHeldPartnerOrEstoppedFromDenyingStatus ∧
+      e.privateExecutionTreatedAsJudgmentAgainstThatPerson := by
+  rcases h hprivate with ⟨_, hfirst, hstatus, hjudgment⟩
+  exact ⟨hfirst, hstatus, hjudgment⟩
+
+structure Rule14ReciprocalApplications where
+  defendantSuedByFirmOrPartnership : Prop
+  subruleFiveAppliesToDefendantMutatisMutandis : Prop
+  defendantSuedByAssociation : Prop
+  associationParticularsApplyToDefendantMutatisMutandis : Prop
+  plaintiffAllegesDefendantAssociationMemberServantOrAgentLiableForDebt : Prop
+  defendantAllegesPlaintiffAssociationMemberServantOrAgentResponsibleForCosts : Prop
+  subrulesFiveDToHApplyToAssociationMemberOrAgent : Prop
+  subruleSevenAppliesToDefendantAssociationMemberOrAgent : Prop
+
+def Rule14ReciprocalApplicationsValid
+    (r : Rule14ReciprocalApplications) : Prop :=
+  (r.defendantSuedByFirmOrPartnership →
+    r.subruleFiveAppliesToDefendantMutatisMutandis) ∧
+  (r.defendantSuedByAssociation →
+    r.associationParticularsApplyToDefendantMutatisMutandis) ∧
+  ((r.plaintiffAllegesDefendantAssociationMemberServantOrAgentLiableForDebt ∨
+      r.defendantAllegesPlaintiffAssociationMemberServantOrAgentResponsibleForCosts) →
+    r.subrulesFiveDToHApplyToAssociationMemberOrAgent) ∧
+  (r.plaintiffAllegesDefendantAssociationMemberServantOrAgentLiableForDebt →
+    r.subruleSevenAppliesToDefendantAssociationMemberOrAgent)
+
+theorem rule14_reciprocal_routes_apply_to_defendants_and_association_members
+    (r : Rule14ReciprocalApplications)
+    (h : Rule14ReciprocalApplicationsValid r)
+    (hdefendant : r.defendantSuedByFirmOrPartnership)
+    (hassociation : r.defendantSuedByAssociation) :
+    r.subruleFiveAppliesToDefendantMutatisMutandis ∧
+      r.associationParticularsApplyToDefendantMutatisMutandis :=
+  ⟨h.1 hdefendant, h.2.1 hassociation⟩
+
+structure Rule14AssociationParticularsTiming where
+  associationSued : Prop
+  particularsNoticeDeliveredToDefendant : Prop
+  noticeDeliveredBeforeOrAfterJudgment : Prop
+  defendantCompliesWithinTenDays : Prop
+  currentConstitutionTrueCopyDelivered : Prop
+  officeBearerNamesAddressesAndOfficesAtRelevantDateDelivered : Prop
+
+def Rule14AssociationParticularsTimingValid
+    (a : Rule14AssociationParticularsTiming) : Prop :=
+  (a.associationSued ∧ a.particularsNoticeDeliveredToDefendant →
+    (a.noticeDeliveredBeforeOrAfterJudgment ∧
+      a.defendantCompliesWithinTenDays ∧
+      a.currentConstitutionTrueCopyDelivered ∧
+      a.officeBearerNamesAddressesAndOfficesAtRelevantDateDelivered))
+
+theorem rule14_association_particulars_due_within_ten_days
+    (a : Rule14AssociationParticularsTiming)
+    (h : Rule14AssociationParticularsTimingValid a)
+    (hrequest : a.associationSued ∧ a.particularsNoticeDeliveredToDefendant) :
+    a.defendantCompliesWithinTenDays := (h hrequest).2.1
+
+structure Rule14Rule21CrossReference where
+  partnershipOrFirmParticularsCircumstances : Prop
+  associationParticularsCircumstances : Prop
+  Rule21SubruleFourAppliedMutatisMutandis : Prop
+
+def Rule14Rule21CrossReferenceValid (r : Rule14Rule21CrossReference) : Prop :=
+  (r.partnershipOrFirmParticularsCircumstances ∨
+    r.associationParticularsCircumstances) →
+    r.Rule21SubruleFourAppliedMutatisMutandis
+
+theorem rule14_particulars_routes_apply_rule21_subrule_four
+    (r : Rule14Rule21CrossReference)
+    (h : Rule14Rule21CrossReferenceValid r)
+    (hroute : r.partnershipOrFirmParticularsCircumstances ∨
+      r.associationParticularsCircumstances) :
+    r.Rule21SubruleFourAppliedMutatisMutandis := h hroute
+
+structure Rule14DissolutionContinuationFacts where
+  associationMemberServantOrAgentLiableForDebt : Prop
+  associationMemberServantOrAgentOfDefendant : Prop
+  associationMemberServantOrAgentStatusRelevantDate : Prop
+  associationDissolvedOrDiscontinuedAfterRelevantDate : Prop
+  proceedingsContinueAgainstMemberServantOrAgentAsIfIndividuallySued : Prop
+
+def Rule14DissolutionContinuationForAssociationMemberValid
+    (d : Rule14DissolutionContinuationFacts) : Prop :=
+  (d.associationMemberServantOrAgentLiableForDebt ∧
+    d.associationMemberServantOrAgentOfDefendant ∧
+    d.associationMemberServantOrAgentStatusRelevantDate ∧
+    d.associationDissolvedOrDiscontinuedAfterRelevantDate) →
+    d.proceedingsContinueAgainstMemberServantOrAgentAsIfIndividuallySued
+
+theorem rule14_association_member_continuation_follows_subrule_ten_a
+    (d : Rule14DissolutionContinuationFacts)
+    (h : Rule14DissolutionContinuationForAssociationMemberValid d)
+    (htrigger : d.associationMemberServantOrAgentLiableForDebt ∧
+      d.associationMemberServantOrAgentOfDefendant ∧
+      d.associationMemberServantOrAgentStatusRelevantDate ∧
+      d.associationDissolvedOrDiscontinuedAfterRelevantDate) :
+    d.proceedingsContinueAgainstMemberServantOrAgentAsIfIndividuallySued :=
+  h htrigger
+
+example (p : Rule14EntityProceedingFacts)
+    (h : Rule14PartnerNamingCompliant p)
+    (hfirm : p.entity = .firm)
+    (hnames : p.partnerNamesAlleged)
+    (herror : p.partnerNameErrorOrOmission) :
+    p.partnerNameErrorIsNotDefence :=
+  h (Or.inr hfirm) (Or.inr ⟨hnames, herror⟩)
+
+example (e : Rule14ExecutionAfterEntityAssets)
+    (h : Rule14ExecutionAfterEntityAssetsValid e)
+    (hprivate : e.executionAgainstPrivateAssetsOfPerson)
+    (hnoEntityExecution : ¬ e.executionFirstAgainstPartnershipAssets) :
+    False :=
+  hnoEntityExecution
+    (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
+      e h hprivate).1
 
 end SouthAfricanUniformRules
 
