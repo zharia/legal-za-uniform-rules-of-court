@@ -2,9 +2,9 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1459 declarations across 125 module/section groups; 120 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1491 declarations across 129 module/section groups; 109 groups have explicit Rule/Gazette/document source links.
 
-This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to the relevant source lines in the supplied consolidation and/or later Gazette overlays. Cross-cutting framework sections, source omissions and historical versions require separate review. The reviewer must check every declaration, not merely each group.
+This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
 ## Coverage totals
 
@@ -14,10 +14,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/RuleSpecificModels.lean | 634 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
-| lean/CriminalAndTariffModels.lean | 179 |
+| lean/CriminalAndTariffModels.lean | 185 |
 | lean/ScheduleFormCatalogue.lean | 78 |
-| lean/LocalDivisionDirectiveModels.lean | 29 |
-| **Total** | **1459** |
+| lean/LocalDivisionDirectiveModels.lean | 60 |
+| **Total** | **1491** |
 
 ## Declaration-by-declaration inventory
 
@@ -400,7 +400,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 17–18 — summons and pleadings
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 18, source line 1634](../Uniform-Rules-of-Court.md#L1634)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure CombinedSummonsResponse (L167)
 - def ValidCombinedSummonsResponse (L173)
@@ -412,7 +412,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 26–27 — bar, extension and condonation
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 27, source line 1984](../Uniform-Rules-of-Court.md#L1984)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure BarNotice (L200)
 - def PartyIsBarred (L207)
@@ -424,7 +424,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 30 and 30A — irregularity and non-compliance
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076); [Rule 30A, source line 2114](../Uniform-Rules-of-Court.md#L2114)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure IrregularStepChallenge (L230)
 - def ValidIrregularStepChallenge (L236)
@@ -542,7 +542,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 45–46A — execution
 
 **Declarations:** 15  
-**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure ImmovableExecutionGate (L993)
 - def ValidOrdinaryImmovableExecution (L997)
@@ -650,7 +650,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 30 and 30A — judicial remedies and procedural consequences
 
 **Declarations:** 15  
-**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076); [Rule 30A, source line 2114](../Uniform-Rules-of-Court.md#L2114)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure Rule30ApplicationNotice (L1498)
 - def ValidRule30ApplicationNotice (L1502)
@@ -671,7 +671,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — 2025 e-Justice amendments — Rules 1, 1A and 1B
 
 **Declarations:** 17  
-**Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); Rule 1A: later Gazette overlay; Rule 1B: later Gazette overlay; [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
 
 - inductive CourtFilingChannel (L1586)
 - inductive EJusticeActivity (L1592)
@@ -764,7 +764,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 17, 26, 35, 43 and 58 date deadlines
 
 **Declarations:** 28  
-**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 35, source line 2556](../Uniform-Rules-of-Court.md#L2556); [Rule 43, source line 3856](../Uniform-Rules-of-Court.md#L3856); [Rule 58, source line 5648](../Uniform-Rules-of-Court.md#L5648)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - def rule17CombinedSummonsPleadingDeadlineSpecification (L2065)
 - def rule17CombinedSummonsPleadingExpiry (L2069)
@@ -798,7 +798,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 28, 29, 34, 37 and 38 date deadlines
 
 **Declarations:** 54  
-**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006); [Rule 29, source line 2050](../Uniform-Rules-of-Court.md#L2050); [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398); [Rule 37, source line 2907](../Uniform-Rules-of-Court.md#L2907); [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - def rule28ObjectionDeadlineSpecification (L2205)
 - def rule28ObjectionExpiry (L2209)
@@ -858,7 +858,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 47, 48, 49A and 51 date deadlines
 
 **Declarations:** 24  
-**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690); [Rule 48, source line 4723](../Uniform-Rules-of-Court.md#L4723); [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986); [Rule 51, source line 5166](../Uniform-Rules-of-Court.md#L5166)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - def rule47SecurityFurnishingDeadlineSpecification (L2440)
 - def rule47SecurityFurnishingExpiry (L2444)
@@ -930,7 +930,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rules 36, 41A, 45, 46A, 57, 68 and 70 date deadlines
 
 **Declarations:** 120  
-**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725); [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695); [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491); [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447); [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - def rule36MedicalExaminationLeadTimeSpecification (L2715)
 - def rule36MedicalExaminationEarliestDate (L2719)
@@ -1099,7 +1099,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 4A, 6(12)(c), 37(6)(j) and 37A
 
 **Declarations:** 10  
-**Rule/source references:** [Rule 4A, source line 739](../Uniform-Rules-of-Court.md#L739); [Rule 6, source line 792](../Uniform-Rules-of-Court.md#L792); [Rule 37, source line 2907](../Uniform-Rules-of-Court.md#L2907); [Rule 37A, source line 3021](../Uniform-Rules-of-Court.md#L3021); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
 
 - inductive Rule4AServiceMethod2026 (L3581)
 - structure Rule4ASubsequentService2026 (L3588)
@@ -1115,7 +1115,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
 
 **Declarations:** 51  
-**Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986); [Rule 50, source line 5042](../Uniform-Rules-of-Court.md#L5042); [Rule 51, source line 5166](../Uniform-Rules-of-Court.md#L5166); [Rule 52, source line 5215](../Uniform-Rules-of-Court.md#L5215); [Rule 53, source line 5255](../Uniform-Rules-of-Court.md#L5255); [Rule 62, source line 5811](../Uniform-Rules-of-Court.md#L5811); [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
+**Rule/source references:** [GN R.6975/2025, GG 53897](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf)
 
 - structure Rule49ACriminalAppealNotice2026 (L3653)
 - def ValidRule49ACriminalAppealNotice2026 (L3663)
@@ -1172,7 +1172,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — 2026 amendments — Rule 49(13), Rule 54 and Form 16B
 
 **Declarations:** 21  
-**Rule/source references:** [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [Rule 54, source line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7532/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf); [GN R.7531/2026, GG 54757](https://justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
 
 - structure Rule49AppealSecurityApplication2026 (L4133)
 - def ValidRule49AppealSecurityApplication2026 (L4140)
@@ -1564,7 +1564,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rules 59–61 — sworn translators and interpretation
 
 **Declarations:** 6  
-**Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735); [Rule 61, source line 5793](../Uniform-Rules-of-Court.md#L5793)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure SwornTranslatorAdmission (L1132)
 - def ValidSwornTranslatorAdmission (L1138)
@@ -1913,7 +1913,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 68: percentage commissions, travel and possession
 
 **Declarations:** 38  
-**Rule/source references:** [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 
 - def rule68PercentOfCents (L594)
 - def rule68ImmovableSaleCommissionCents (L597)
@@ -1992,66 +1992,66 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff entries reproduced in the supplied consolidation
 
-**Declarations:** 41  
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
+**Declarations:** 45  
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1157/2020, GG 43856](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
 
 - inductive Rule70TariffSection (L1022)
 - inductive Rule70TariffUnit (L1026)
-- structure Rule70TariffEntry (L1039)
-- def rule70TariffCatalogue (L1049)
-- structure Rule70TaxationJurisdiction (L1081)
-- def ValidRule70TaxationJurisdiction (L1090)
-- structure Rule70TaxationDocumentRequest (L1098)
-- def ValidRule70TaxationDocumentRequest (L1102)
-- structure Rule70WitnessPreparationFee (L1107)
-- def ValidRule70WitnessPreparationFee (L1112)
-- structure Rule70BillDraftingCertificate (L1116)
-- def ValidRule70BillDraftingCertificate (L1122)
-- structure Rule70BillDraftingTaxingDecision (L1129)
-- def ValidRule70BillDraftingTaxingDecision (L1139)
-- structure Rule70WastedCosts (L1149)
-- def ValidRule70WastedCosts (L1156)
-- structure Rule70TaxationMisbehaviour (L1163)
-- def ValidRule70TaxationMisbehaviour (L1170)
-- inductive Rule70HistoricalTariffRegime (L1183)
-- def rule70HistoricalIncreasePercent (L1191)
-- def rule70Uses1993Tariff (L1198)
-- theorem rule70_1993_tariff_replaces_legacy_percentage_regimes (L1201)
-- theorem rule70_legacy_increase_from_september_1984_to_march_1989_is_ten_percent (L1204)
-- theorem rule70_no_legacy_increase_before_september_1984 (L1207)
-- theorem rule70_legacy_increase_after_1989_is_seventy_percent (L1210)
-- theorem rule70_legacy_increase_after_1991_is_one_hundred_percent (L1213)
-- def rule70BillDrawingPercentage (L1217)
-- def rule70TaxationFirstTierPercentage (L1219)
-- def rule70TaxationSecondTierPercentage (L1220)
-- def rule70TaxationBalancePercentage (L1221)
-- def rule70TaxationFirstThresholdCents (L1222)
-- def rule70TaxationSecondThresholdCents (L1223)
-- def rule70Rule67ACostOrderIncreasePercentage (L1225)
-- theorem rule70_bill_drawing_percentage_is_eleven (L1227)
-- theorem rule70_taxation_tiers_are_eleven_six_three (L1230)
-- theorem rule70_taxation_tiers_each_cover_ten_thousand_rand (L1235)
-- theorem rule70_tariff_catalogue_has_twenty_eight_entries (L1239)
-- theorem rule70_tariff_catalogue_marks_only_D4_as_source_omitted (L1242)
-- def rule70SectionAComplexitySensitiveItems (L1246)
-- structure Rule70DiscretionaryFeeAssessment (L1249)
-- def ValidRule70DiscretionaryFeeAssessment (L1257)
-
+- structure Rule70TariffEntry (L1040)
+- def rule70TariffCatalogue (L1050)
+- structure Rule70TaxationJurisdiction (L1082)
+- def ValidRule70TaxationJurisdiction (L1091)
+- structure Rule70TaxationDocumentRequest (L1099)
+- def ValidRule70TaxationDocumentRequest (L1103)
+- structure Rule70WitnessPreparationFee (L1108)
+- def ValidRule70WitnessPreparationFee (L1113)
+- structure Rule70BillDraftingCertificate (L1117)
+- def ValidRule70BillDraftingCertificate (L1123)
+- structure Rule70BillDraftingTaxingDecision (L1130)
+- def ValidRule70BillDraftingTaxingDecision (L1140)
+- structure Rule70WastedCosts (L1150)
+- def ValidRule70WastedCosts (L1157)
+- structure Rule70TaxationMisbehaviour (L1164)
+- def ValidRule70TaxationMisbehaviour (L1171)
+- inductive Rule70HistoricalTariffRegime (L1188)
+- def rule70HistoricalIncreasePercent (L1197)
+- def rule70SectionIExcludedFromHistoricalIncrease (L1207)
+- def rule70Uses1993Tariff (L1216)
+- theorem rule70_1993_tariff_replaces_legacy_percentage_regimes (L1219)
 - theorem rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent (L1222)
 - theorem rule70_legacy_increase_from_september_1985_to_march_1989_is_ten_percent (L1225)
 - theorem rule70_section_i_exclusion_applies_after_1985_amendment (L1228)
 - theorem rule70_section_i_not_excluded_in_initial_1984_uplift_period (L1231)
+- theorem rule70_no_legacy_increase_before_september_1984 (L1234)
+- theorem rule70_legacy_increase_after_1989_is_seventy_percent (L1237)
+- theorem rule70_legacy_increase_after_1991_is_one_hundred_percent (L1240)
+- def rule70BillDrawingPercentage (L1244)
+- def rule70TaxationFirstTierPercentage (L1246)
+- def rule70TaxationSecondTierPercentage (L1247)
+- def rule70TaxationBalancePercentage (L1248)
+- def rule70TaxationFirstThresholdCents (L1249)
+- def rule70TaxationSecondThresholdCents (L1250)
+- def rule70Rule67ACostOrderIncreasePercentage (L1252)
+- theorem rule70_bill_drawing_percentage_is_eleven (L1254)
+- theorem rule70_taxation_tiers_are_eleven_six_three (L1257)
+- theorem rule70_taxation_tiers_each_cover_ten_thousand_rand (L1262)
+- theorem rule70_tariff_catalogue_has_twenty_eight_entries (L1266)
+- theorem rule70_tariff_catalogue_has_no_unresolved_source_omissions (L1269)
+- def rule70SectionAComplexitySensitiveItems (L1273)
+- structure Rule70DiscretionaryFeeAssessment (L1276)
+- def ValidRule70DiscretionaryFeeAssessment (L1284)
+
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
 
-**Declarations:** 3  
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1157/2020, GG 43856, pp. 74–75](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
+**Declarations:** 5  
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1157/2020, GG 43856](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
 
-- def updateRule70TariffEntry2025 (L1274)
-- def rule70TariffCatalogueEffective2025 (L1305)
-- theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1308)
+- def updateRule70TariffEntry2025 (L1301)
+- def rule70TariffCatalogueEffective2025 (L1332)
+- theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1335)
+- theorem rule70_section_d_item4_is_a_deleted_historical_entry (L1345)
+- theorem rule70_section_d_item4_is_not_source_omission (L1350)
 
-- theorem rule70_section_d_item4_is_a_deleted_historical_entry (L1319)
-- theorem rule70_section_d_item4_is_not_source_omission (L1324)
 ### lean/ScheduleFormCatalogue.lean — Module-level
 
 **Declarations:** 20  
@@ -2175,7 +2175,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/LocalDivisionDirectiveModels.lean — PD 14 — urgency classification (PDF pp. 10–11)
 
 **Declarations:** 7  
-**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure NorthWestUrgencyFacts (L21)
 - def NorthWestExParteUrgency (L26)
@@ -2188,7 +2188,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/LocalDivisionDirectiveModels.lean — PD 15 — trial-date allocation (PDF pp. 11–12)
 
 **Declarations:** 4  
-**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure NorthWestTrialDateRequest (L56)
 - def ValidNorthWestTrialDateRequest (L67)
@@ -2198,7 +2198,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/LocalDivisionDirectiveModels.lean — PD 16A — mandatory mediation (PDF p. 13)
 
 **Declarations:** 6  
-**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure NorthWestMediationRecord (L91)
 - def ValidNorthWestMediationRecord (L101)
@@ -2210,7 +2210,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/LocalDivisionDirectiveModels.lean — PD 18 — judicial case management (PDF pp. 13–16)
 
 **Declarations:** 7  
-**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure NorthWestCaseManagementReferral (L142)
 - def NorthWestAutomaticCaseManagementReferral (L151)
@@ -2223,11 +2223,66 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/LocalDivisionDirectiveModels.lean — PD 23 — exclusive e-justice filing from 13 April 2026
 
 **Declarations:** 5  
-**Rule/source references:** [North West PD Amendment 1/2026](LOCAL_DIRECTIVE_NORTH_WEST_2026.md)
+**Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 
 - structure NorthWestFilingRecord (L217)
 - def ValidNorthWestFilingRecord (L223)
 - theorem north_west_post_commencement_filing_requires_ejustice (L227)
 - theorem north_west_post_commencement_service_requires_ejustice (L234)
 - theorem north_west_non_ejustice_filing_after_commencement_is_noncompliant (L241)
+
+### lean/LocalDivisionDirectiveModels.lean — Eastern Cape Directive 1 of 2025 — Court Online
+
+**Declarations:** 7  
+**Rule/source references:** [Eastern Cape Directive 1 of 2025](https://www.judiciary.org.za/images/Directives/Directives_2026/Eastern%20Cape%20Division%20Directive%201%20of%202025%20%E2%80%93%20Court%20Online.pdf)
+
+- inductive EasternCapeCourtOnlinePhase (L257)
+- structure EasternCapeCourtOnlineMatter (L262)
+- def ValidEasternCapeCourtOnlineMatter (L269)
+- theorem eastern_cape_phase_two_new_cases_require_court_online (L275)
+- structure EasternCapeRollRemoval (L283)
+- def ValidEasternCapeRollRemoval (L288)
+- theorem eastern_cape_court_online_removal_requires_five_clear_days (L292)
+
+### lean/LocalDivisionDirectiveModels.lean — Mpumalanga amended Practice Directives and Court Online Directive
+
+**Declarations:** 10  
+**Rule/source references:** [Mpumalanga amended Practice Directives 2025](https://www.judiciary.org.za/images/Directives/Directives_2025/AMENDED_PRACTICE_DIRECTIVES_2025.pdf); [Mpumalanga Court Online Directive 2025](https://www.judiciary.org.za/images/Directives/Directives_2025/Court%20online%20directive%2018-07-2025.pdf)
+
+- structure MpumalangaCourtOnlineIssuance (L307)
+- def ValidMpumalangaCourtOnlineIssuance (L312)
+- theorem mpumalanga_new_case_issuance_uses_court_online (L318)
+- theorem mpumalanga_nonurgent_daily_issue_cap_is_fifteen (L324)
+- structure MpumalangaStaleService (L331)
+- def ValidMpumalangaStaleService (L337)
+- theorem mpumalanga_stale_unopposed_application_requires_notice (L341)
+- structure MpumalangaRollRemoval (L350)
+- def ValidMpumalangaRollRemoval (L354)
+- theorem mpumalanga_roll_removal_requires_five_clear_days (L357)
+
+### lean/LocalDivisionDirectiveModels.lean — KwaZulu-Natal Directive 1 of 2026 — Court Online and CaseLines
+
+**Declarations:** 9  
+**Rule/source references:** [KZN Directive 1 of 2026](https://www.judiciary.org.za/images/Directives/Directives_2026/KZN%20Court%20Online%20Directives%20%28Final%20June%202026%29.pdf)
+
+- structure KwaZuluNatalUrgentOnlineApplication (L369)
+- def ValidKwaZuluNatalUrgentOnlineApplication (L374)
+- theorem kzn_urgent_application_requires_urgency_mark_and_certificate (L380)
+- structure KwaZuluNatalTrialCertification (L387)
+- def ValidKwaZuluNatalTrialCertification (L394)
+- theorem kzn_trial_date_requires_judicial_readiness_certification (L402)
+- structure KwaZuluNatalLegacyCaseLinesFile (L409)
+- def ValidKwaZuluNatalLegacyCaseLinesFile (L416)
+- theorem kzn_legacy_case_lines_file_is_created_by_registrar (L423)
+
+### lean/LocalDivisionDirectiveModels.lean — Northern Cape Directive 1 of 2025 — Court Online
+
+**Declarations:** 5  
+**Rule/source references:** [Northern Cape Directive 1 of 2025](https://www.judiciary.org.za/images/Directives/Directives_2025/DIRECTIVE%201%20OF%202025%20%28COURT%20ONLINE%29.pdf)
+
+- structure NorthernCapeCourtOnlineMatter (L438)
+- def ValidNorthernCapeCourtOnlineMatter (L446)
+- theorem northern_cape_new_cases_must_be_initiated_online (L453)
+- theorem northern_cape_first_phase_is_motion_limited (L460)
+- theorem northern_cape_legacy_matters_under_three_years_require_upload (L467)
 
