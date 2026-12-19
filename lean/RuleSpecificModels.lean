@@ -7942,7 +7942,7 @@ theorem rule31_nonliquidated_default_requires_default_and_setdown
     (d : Rule31DefaultJudgmentFacts)
     (h : Rule31NonLiquidatedDefaultRoute d) :
     d.defendantInDefaultOfNoticeOrPlea ∧ d.plaintiffSetsDownForDefaultJudgment :=
-  ⟨h.2.1, h.2.2.1⟩
+  ⟨h.2.2.1, h.2.2.2.1⟩
 
 theorem rule31_default_rescission_window_is_twenty_days
     (d : Rule31DefaultJudgmentFacts)
@@ -9291,9 +9291,11 @@ structure Rule45ExecutionWrit where
   judgmentCreditorIssuesWritAtOwnRisk : Prop
   writSubstantiallyForm18 : Prop
   costsIncludedInWrit : Prop
-  costsTaxedOrFixedInWriting : Prop
+  costsTaxed : Prop
+  costsAgreedInWritingInFixedSum : Prop
   specifiedUntaxedCostsIncludedConditionally : Prop
   originalAllocatedBillLodgedWithSheriffBeforeSale : Prop
+  sheriffProceedsToDwellingEmploymentOrBusiness : Prop
   sheriffDemandsSatisfaction : Prop
   sheriffDemandsMovablePropertyBePointedOut : Prop
   debtorPointsOutSufficientMovables : Prop
@@ -9314,20 +9316,23 @@ structure Rule45ExecutionWrit where
 def Rule45WritIssueCompliant (w : Rule45ExecutionWrit) : Prop :=
   w.judgmentExists ∧ w.judgmentCreditorIssuesWritAtOwnRisk ∧
     w.writSubstantiallyForm18 ∧
-    (¬ w.costsIncludedInWrit ∨ w.costsTaxedOrFixedInWriting ∨
+    (¬ w.costsIncludedInWrit ∨ w.costsTaxed ∨
+      w.costsAgreedInWritingInFixedSum ∨
       w.specifiedUntaxedCostsIncludedConditionally)
 
 def Rule45CostsDistributionCompliant (w : Rule45ExecutionWrit) : Prop :=
   w.specifiedUntaxedCostsIncludedConditionally →
-    (w.costsTaxedOrFixedInWriting ∨ w.originalAllocatedBillLodgedWithSheriffBeforeSale)
+    (w.costsTaxed ∨ w.originalAllocatedBillLodgedWithSheriffBeforeSale)
 
 def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
-  w.sheriffDemandsSatisfaction ∧
+  (w.creditorGivesDifferentAssetLocationInstructions →
+      w.sheriffProceedsToCreditorDirectedAssetLocation) ∧
+    (¬ w.creditorGivesDifferentAssetLocationInstructions →
+      w.sheriffProceedsToDwellingEmploymentOrBusiness) ∧
+    w.sheriffDemandsSatisfaction ∧
     w.sheriffDemandsMovablePropertyBePointedOut ∧
     (w.debtorPointsOutSufficientMovables ∨ w.sheriffSearchesIfNoPropertyPointedOut) ∧
     w.propertyInventoried ∧
-    (w.creditorGivesDifferentAssetLocationInstructions →
-      w.sheriffProceedsToCreditorDirectedAssetLocation) ∧
     (¬ w.satisfactionDemandedFromDebtorPersonally →
       (w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered))
 
@@ -9412,6 +9417,7 @@ structure Rule45IncorporealAttachment where
   immovableIncorporealRight : Prop
   noticeToRelevantDeedsRegistry : Prop
   warrantExhibitedBeforeEntryAndInventory : Prop
+  sheriffMayEnterAndInventoryValueIncorporealRight : Prop
 
 def Rule45IncorporealAttachmentComplete (a : Rule45IncorporealAttachment) : Prop :=
   (a.assetIsLeaseOrMoneySecurity →
@@ -9427,6 +9433,7 @@ structure Rule45ThirdPartyInterestAttachment where
   noticeWithWarrantServedOnExecutionDebtor : Prop
   noticeWithWarrantServedOnThirdPerson : Prop
   originalWarrantExhibitedToRelevantThirdPerson : Prop
+  sheriffMayEnterAndInventoryValueDebtorInterest : Prop
 
 def Rule45ThirdPartyInterestAttachmentComplete
     (a : Rule45ThirdPartyInterestAttachment) : Prop :=
@@ -9438,7 +9445,8 @@ def Rule45ThirdPartyInterestAttachmentComplete
     valuation; it is not an extra condition for completing attachment. -/
 def Rule45ThirdPartyInterestInspectionPower
     (a : Rule45ThirdPartyInterestAttachment) : Prop :=
-  a.originalWarrantExhibitedToRelevantThirdPerson
+  a.originalWarrantExhibitedToRelevantThirdPerson →
+    a.sheriffMayEnterAndInventoryValueDebtorInterest
 
 theorem rule45_third_party_interest_attachment_requires_both_notices
     (a : Rule45ThirdPartyInterestAttachment)
@@ -9448,10 +9456,12 @@ theorem rule45_third_party_interest_attachment_requires_both_notices
   ⟨h.2.1, h.2.2⟩
 
 structure Rule45GarnisheeAttachment where
+  debtSubjectToAttachment : Prop
   debtOwedOrAccruingToJudgmentDebtor : Prop
   judgmentCreditorRequestsAttachment : Prop
   sheriffServesGarnisheeNotice : Prop
   garnisheeNoticeRequiresPaymentUpToWritAmount : Prop
+  garnisheePaysSheriff : Prop
   sheriffGivesReceipt : Prop
   receiptDischargesDebtProTanto : Prop
   garnisheeRefusesOrNeglects : Prop
@@ -9475,11 +9485,13 @@ structure Rule45GarnisheeAttachment where
   writWithdrawn : Prop
 
 def Rule45GarnisheeAttachmentPermitted (g : Rule45GarnisheeAttachment) : Prop :=
-  g.debtOwedOrAccruingToJudgmentDebtor ∧ g.judgmentCreditorRequestsAttachment ∧
-    g.sheriffServesGarnisheeNotice ∧ g.garnisheeNoticeRequiresPaymentUpToWritAmount
+  g.debtSubjectToAttachment ∧ g.debtOwedOrAccruingToJudgmentDebtor ∧
+    g.judgmentCreditorRequestsAttachment ∧ g.sheriffServesGarnisheeNotice ∧
+    g.garnisheeNoticeRequiresPaymentUpToWritAmount
 
 def Rule45GarnisheeReceiptEffect (g : Rule45GarnisheeAttachment) : Prop :=
-  g.sheriffGivesReceipt → g.receiptDischargesDebtProTanto
+  (g.garnisheePaysSheriff ∧ g.sheriffGivesReceipt) →
+    g.receiptDischargesDebtProTanto
 
 def Rule45GarnisheeDefaultNoticeRequired (g : Rule45GarnisheeAttachment) : Prop :=
   g.garnisheeRefusesOrNeglects → g.sheriffNotifiesJudgmentCreditorForthwith
@@ -9594,7 +9606,8 @@ def Rule45MovableDistributionCompliant (d : Rule45MovableDistribution) : Prop :=
 /-- Rule 45(8)(c)(ii): once the original warrant is exhibited, the
     sheriff has the power to enter and inventory/value incorporeal rights. -/
 def Rule45IncorporealInspectionPower (a : Rule45IncorporealAttachment) : Prop :=
-  a.warrantExhibitedBeforeEntryAndInventory
+  a.warrantExhibitedBeforeEntryAndInventory →
+    a.sheriffMayEnterAndInventoryValueIncorporealRight
 
 structure Rule45LienAttachment where
   propertySubjectToLien : Prop
