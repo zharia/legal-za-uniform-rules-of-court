@@ -5,7 +5,7 @@
 
 ## M0 inventory baseline
 
-The object-level baseline is now recorded in [MASTER_COMPLETION_MATRIX.md](MASTER_COMPLETION_MATRIX.md): 91 Rule identifiers, 38 active forms, 123 amendment instruments and nine Division indexes are reconciled against their specialist registers. This is an inventory milestone in progress, not a declaration of legal completion. Seat-level enumeration, primary-source/date reconciliation and complete object-to-evidence/test mapping remain open. The stale Western Cape retrieval note has been corrected; the 21 August 2026 official PDF is retrieved and digested, while page-image proof and prior-text comparison remain outstanding.
+The object-level baseline is now recorded in [MASTER_COMPLETION_MATRIX.md](MASTER_COMPLETION_MATRIX.md): 91 Rule identifiers, 38 active forms, 123 amendment instruments and nine Division indexes are reconciled against their specialist registers. This is an inventory milestone in progress, not a declaration of legal completion. The 16 main/local seat identities are now enumerated from GN 7648/2026. Per-seat registry/directive/calendar mapping, circuit-court inventory, primary-source/date reconciliation and complete object-to-evidence/test mapping remain open. The stale Western Cape retrieval note has been corrected; the 21 August 2026 official PDF is retrieved and digested, while page-image proof and prior-text comparison remain outstanding.
 
 ## High Court seat jurisdiction — GN 7648/2026
 
