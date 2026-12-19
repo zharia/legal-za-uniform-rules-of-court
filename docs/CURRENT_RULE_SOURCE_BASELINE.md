@@ -83,6 +83,8 @@ Source status is differentiated:
 - **Rule 49(3)–(4):** primary Gazette proofed against GN R.472/2013, GG 36638, 12 July 2013, pp. 11–12. Official source: https://www.justice.gov.za/legislation/notices/2013/20130712-gg36638-no472-rules-mc.pdf.
 - **Rule 49(2):** the text and amendment chain identify GN R.2164/1987, GG 10958, as amended by GN R.2642/1987, GG 11045. The operative 20-day/good-cause text is modelled, but the original 1987 Gazette page images have not yet been retrieved and compared. Primary-source proof for this subrule remains open; the 2013 Gazette does not amend it.
 
+Rule 49(6)(a)(iii)–(b) is now modelled separately from the automatic lapsing predicate: either party may apply for an order confirming lapsing; and an appeal or cross-appeal that has lapsed may be reinstated by the court on application by the appellant or cross-appellant and upon good cause shown. The model does not turn either application into an automatic step.
+
 ## Rule 54 primary-source proof note — GN R.7531/2026
 
 The former Rule 54 in the 4 July 2025 base consolidation is superseded in full from 3 July 2026. The replacement:
