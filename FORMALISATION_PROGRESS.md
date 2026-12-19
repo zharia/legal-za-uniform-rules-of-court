@@ -762,3 +762,11 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 - [x] Retrieved and compared the primary Gazette scan for GN R.2642/1987, GG 11045, 27 November 1987, p. 28. It substitutes the current 20-day notice-of-appeal rule with a good-cause extension and expressly repeals the relevant earlier R.2164/1987 amendments from 31 December 1987.
 - [x] Closed the previously open Rule 49(2) source gap. Rule 49(3)–(4) were already verified against GN R.472/2013, GG 36638, pp. 11–12.
 - [x] Updated the current Rule source baseline with both primary Gazette locators.
+
+
+## Rule 49(16)–(18) final current subrules — GN R.2642/1987
+
+- [x] Modelled the intellectual-property appeal special-service route for Patents Act and Trade Marks Act appeals where the respondent was represented by the relevant agent.
+- [x] Modelled the statutory-appeal scope rule: Rule 49 fills matters not regulated by the statute, while statutory procedure governs matters it does regulate.
+- [x] Modelled the Judge President's discretionary urgent-appeal direction, requiring consultation with the parties and specification of disposal time and manner.
+- [x] Compared these provisions with the primary Gazette scan GN R.2642/1987, GG 11045, pp. 28–29; updated the source baseline and declaration guard to 1,697 declarations.
