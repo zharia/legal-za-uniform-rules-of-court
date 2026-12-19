@@ -2,7 +2,7 @@
 
 > **Status:** Source-derived domain ontology  
 > **Primary authority:** `Uniform-Rules-of-Court.md`, converted from the supplied 180-page SAFLII PDF  
-> **Source version:** Rules stated to be updated to 4 July 2025; last reviewed for updates on 30 May 2025  
+> **Base source version:** Rules stated to be updated to 4 July 2025; last reviewed for updates on 30 May 2025. **Current-law overlays:** GN R.6975/2025 (effective 30 January 2026), GN R.7531/2026 and GN R.7532/2026 (effective 3 July 2026), as listed in the versioned amendment ontology.  
 > **Jurisdictional scope:** Rules regulating the conduct of proceedings of the Provincial and Local Divisions of the High Court of South Africa, as described by the source.
 
 ## 1. Purpose and modelling principles
@@ -30,13 +30,24 @@ The following terms are the ontology's root vocabulary. The definitions below pr
 | attorney | A legal practitioner as defined, admitted and enrolled as such, under the Legal Practice Act, 2014 (Act 28 of 2014). | Legal practitioner |
 | combined summons | A summons with particulars of plaintiff's claim annexed thereto in terms of Rule 17(2). | Procedural document |
 | court | In relation to civil matters, the High Court as referred to in section 6 of the Act. | Institution / adjudicative body |
+| conventional method | Filing, service and lodging of hard-copy court processes, pleadings, notices or other documents, court-file administration and hearings in use before the e-Justice system operates. | Procedural method |
 | court day | A day that is not a public holiday, Saturday or Sunday. Only court days are included when computing any period expressed in days under the Rules or fixed by court order. | Temporal unit / rule |
-| deliver | To serve copies on all parties and file the original with the registrar. | Procedural act |
+| deliver | To serve copies on all parties and file the original with the registrar, either through the e-Justice system or by the conventional method. | Procedural act |
+| document | Written, printed or electronic matter, including pleadings, notices, data and data messages as defined in the Electronic Communications and Transactions Act. | Procedural artefact |
+| e-Justice system | The electronic system for filing, service or lodging of documents, administration of court case files and adjudication of cases as provided for in the Rules; it applies only in courts where operational. | Procedural system |
+| electronic | Technology having electrical, digital, magnetic, wireless, optical, electromagnetic or other intangible form or similar capabilities. | Technical concept |
+| electronic communication | Communication by means of data or data messages under the Electronic Communications and Transactions Act. | Communication method |
+| electronic mail address | An electronic address to or from which an email under the Electronic Communications and Transactions Act is sent or received. | Address |
+| hard copy | Information set forth in paper form. | Procedural artefact |
+| hyperlink | A key word or reference in a text providing a link to another text, within the meaning of the Electronic Communications and Transactions Act. | Navigation aid |
+| PDF | Portable document format preserving the exact format, including font and colour, irrespective of application platform. | File format |
+| registered user | A person or entity registered to use the e-Justice system. | User role |
+| service desk | A registrar-controlled service point assisting litigants and members of the public with e-Justice filing, service, lodging or access. | Administrative service |
 | judge | A judge sitting otherwise than in open court. | Judicial actor / capacity |
 | Master | The Master of the High Court as defined in the Administration of Estates Act, 1965 (Act 66 of 1965). | Office-holder / institution |
 | mutatis mutandis | “Subject to the necessary changes”. | Interpretive instruction |
 | party | A reference to a party, plaintiff or other litigant includes that party's attorney, with or without an advocate, as the context may require. | Procedural participant / contextual inclusion |
-| registrar | Includes an assistant registrar. | Court officer |
+| registrar | Includes a senior or chief registrar. | Court officer |
 | sheriff | A person appointed under section 2 of the Sheriffs' Act, 1986 (Act 90 of 1986); includes an acting sheriff, deputy sheriff, and a person designated to serve process under section 6A of that Act. | Court officer / process server |
 
 **Important modelling constraints**
@@ -46,7 +57,7 @@ The following terms are the ontology's root vocabulary. The definitions below pr
 - `deliver` is a compound procedural operation: service of copies on all parties **and** filing of the original with the registrar. A generic file upload or dispatch is not equivalent.
 - `court day` is a defined counting unit, not simply a calendar day.
 - `party` has a context-sensitive inclusion of the party's attorney (with or without an advocate). This does not make the attorney and client the same legal person.
-- `registrar` includes an assistant registrar; `sheriff` includes the additional statutory categories stated in Rule 1.
+- `registrar` includes a senior or chief registrar under the 2026 amendment; the former assistant-registrar wording is superseded. `sheriff` includes the additional statutory categories stated in Rule 1.
 - Rule 1's opening qualification applies to all its definitions: context may indicate otherwise.
 
 ## 3. Core ontology: entities and classes
@@ -431,11 +442,41 @@ The amendment vocabulary introduces or operationalises:
 - **Electronic communication / electronic mail address:** defined channels for filing, service and notifications.
 - **PDF document:** the standard electronic filing format, subject to express exceptions for exhibits/attachments and oversized documents capable of compliant segmentation.
 - **Filing receipt / system notification:** evidence used to determine deemed delivery or filing.
+- **Conventional method:** the defined pre-e-Justice method for hard-copy process, service, lodging, court-file administration and hearings.
 - **Rejected document:** a filing rejected by the registrar with reasons and a prescribed correction path; rejection does not itself extend underlying rule deadlines.
 - **Service desk:** assistance for registration, scanning/PDF conversion, filing/lodging, access and copying.
 - **Conventional fallback:** the required path where the system is unavailable or a rule/exemption directs a non-electronic method.
 
 These are not universal assumptions that every division has an operational system. Local implementation status remains external, versioned data.
+
+
+
+### Review decision and record-access concepts — Rule 53 (2026)
+
+GN R.6975/2025, GG 53897, pp. 38–39, effective 30 January 2026, substituted the opening of Rule 53(1), paragraph (1)(b), and all of subrule (3). The ontology must represent the following concepts without carrying forward the superseded copy-count/certification procedure:
+
+- **Reviewable decision or proceedings:** a decision or proceedings of a lower court, tribunal, board or officer performing judicial, quasi-judicial or administrative functions.
+- **Review decision-maker:** the magistrate, presiding officer, chairperson or relevant officer to whom the notice of motion is directed and served.
+- **Affected party:** every other party affected by the review, who must also be served with the notice of motion.
+- **Review record and reasons:** the record of the proceedings sought to be corrected or set aside, together with reasons the decision-maker is required or desires to give or make.
+- **Record dispatch:** the decision-maker's obligation to send the record and reasons to the registrar within 15 days after receipt of the notice of motion and notify the applicant that this has been done.
+- **Record-access channel:** the registrar's provision of a copy of the record to the applicant through (i) e-Justice where operational and the applicant or legal representative has access; (ii) the chosen email address where the applicant or legal representative lacks e-Justice access but has chosen an email address for service; or (iii) a hard copy upon payment of the prescribed copy charge.
+- **Necessary record portions:** the portions required for the review, which the applicant must furnish to the registrar through e-Justice where operational, by email or by lodging a hard copy.
+- **Transcription costs:** costs, if any, borne by the applicant and treated as costs in the cause.
+
+**Canonical relationships**
+
+| Relation | Domain → Range | Meaning |
+|---|---|---|
+| `seeksReviewOf` | Review proceeding → Decision / proceedings | Identifies the decision or proceedings challenged. |
+| `noticeServedOnDecisionMaker` | Notice of motion → Review decision-maker | Records service on the magistrate, presiding officer, chairperson or officer. |
+| `noticeServedOnAffectedParty` | Notice of motion → Affected party | Records service on each other affected party. |
+| `recordSentToRegistrar` | Review decision-maker → Review record | Records dispatch of the record and reasons within 15 days. |
+| `recordMadeAvailableThrough` | Registrar → Record-access channel | Records the applicable access route under Rule 53(3)(a). |
+| `necessaryPortionsFurnishedBy` | Applicant → Registrar | Records return of necessary portions through a permitted channel under Rule 53(3)(b). |
+| `transcriptionCostsBorneBy` | Transcription costs → Applicant | Records the express cost allocation under Rule 53(3)(c). |
+
+The access route and return route are separate relationships. The e-Justice/email eligibility conditions in paragraph (3)(a) must not be imported into paragraph (3)(b), whose text permits e-Justice where operational, email or hard-copy lodgement. The 2026 Gazette image proof for Rule 53(1) and (3) appears in the source baseline. The Rule 53 model remains partial: this ontology entry does not establish that every Rule 53 subrule or historical amendment has been formally validated.
 
 ### Class-action concept
 
