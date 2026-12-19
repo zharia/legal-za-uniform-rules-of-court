@@ -633,13 +633,16 @@ structure Rule42Application where
   ground : Rule42Ground
   affectedPartyApplies : Prop
   courtActsMeroMotu : Prop
-  noticeToAllAffectedPartiesOfProposedOrder : Prop
-  courtSatisfiedAllAffectedPartiesHaveNotice : Prop
+  applicationNoticeToAllAffectedInterests : Prop
+  variationLimitedToAmbiguityErrorOrOmission : Prop
+  courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder : Prop
 
 def ValidRule42Application (a : Rule42Application) : Prop :=
   (a.affectedPartyApplies ∨ a.courtActsMeroMotu) ∧
-  a.noticeToAllAffectedPartiesOfProposedOrder ∧
-  a.courtSatisfiedAllAffectedPartiesHaveNotice
+    (a.affectedPartyApplies → a.applicationNoticeToAllAffectedInterests) ∧
+    (a.ground = .ambiguityOrPatentErrorOrOmission →
+      a.variationLimitedToAmbiguityErrorOrOmission) ∧
+    a.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder
 
 /-! ## Rule 43 — interim matrimonial relief -/
 
