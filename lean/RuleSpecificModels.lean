@@ -10936,4 +10936,99 @@ theorem rule40_sheriff_charges_have_first_priority_in_indigent_costs
   (h hawarded).2.1
 
 
+
+/-! ## Rule 41A — current mediation process after GN R.6230/2025 -/
+
+structure Rule41AMediationProcess2025 where
+  partiesAgreeToMediate : Prop
+  judgeOrCaseManagementJudgeDirectsConsideration : Prop
+  trialOrOpposedApplicationAlreadyCommenced : Prop
+  leaveOfCourtObtained : Prop
+  jointSignedElectionMinuteDelivered : Prop
+  agreementToMediateEnteredBeforeCommencement : Prop
+  proceduralTimeLimitsSuspendedFromMinuteToConclusion : Prop
+  partyAppliesToLiftAbusedSuspension : Prop
+  mediationConcludedWithinThirtyDays : Prop
+  courtExtendsForGoodCause : Prop
+  multiplePartiesSomeDeclineMediation : Prop
+  willingPartiesProceedDespiteOtherRefusal : Prop
+  multipleIssuesSomeReferredSomeRemainLitigation : Prop
+  unresolvedIssuesProceedToLitigation : Prop
+  communicationsConfidentialAndInadmissible : Prop
+  legalOrDiscoveryOrPartyAgreementExceptionApplies : Prop
+  completionNoticeGivenToRegistrarAndAllOtherParties : Prop
+  extensionOrderNoticeGivenToAllWithinFiveDays : Prop
+  jointMinuteByPartiesAndMediatorWithinFiveDays : Prop
+  jointMinuteRecordsFullPartialOrFailedOutcome : Prop
+  jointMinuteListsIssuesResolvedAndUnresolved : Prop
+  jointMinuteFiledWithRegistrar : Prop
+  withoutPrejudiceOffersNotDisclosedBeforeJudgment : Prop
+  settlementRule41AppliesMutatisMutandis : Prop
+  mediatorFeesSharedEquallyUnlessAgreedOtherwise : Prop
+
+def Rule41AMediationReferralPermitted (m : Rule41AMediationProcess2025) : Prop :=
+  m.partiesAgreeToMediate ∨ m.judgeOrCaseManagementJudgeDirectsConsideration
+
+def Rule41AMediationCommencementCompliant (m : Rule41AMediationProcess2025) : Prop :=
+  (m.trialOrOpposedApplicationAlreadyCommenced → m.leaveOfCourtObtained) ∧
+    m.jointSignedElectionMinuteDelivered ∧
+    m.agreementToMediateEnteredBeforeCommencement
+
+def Rule41AMediationSuspensionAndDurationCompliant
+    (m : Rule41AMediationProcess2025) : Prop :=
+  m.proceduralTimeLimitsSuspendedFromMinuteToConclusion ∧
+    (m.partyAppliesToLiftAbusedSuspension →
+      m.proceduralTimeLimitsSuspendedFromMinuteToConclusion) ∧
+    (m.mediationConcludedWithinThirtyDays ∨ m.courtExtendsForGoodCause)
+
+def Rule41AMediationMultiplePartyAndIssueCompliant
+    (m : Rule41AMediationProcess2025) : Prop :=
+  (m.multiplePartiesSomeDeclineMediation →
+    m.willingPartiesProceedDespiteOtherRefusal) ∧
+    (m.multipleIssuesSomeReferredSomeRemainLitigation →
+      m.unresolvedIssuesProceedToLitigation)
+
+def Rule41AMediationConfidentialityCompliant
+    (m : Rule41AMediationProcess2025) : Prop :=
+  m.communicationsConfidentialAndInadmissible ∨
+    m.legalOrDiscoveryOrPartyAgreementExceptionApplies
+
+def Rule41AMediationCompletionAndMinuteCompliant
+    (m : Rule41AMediationProcess2025) : Prop :=
+  (m.completionNoticeGivenToRegistrarAndAllOtherParties ∨
+    (m.mediationConcludedWithinThirtyDays ∧
+      m.proceduralTimeLimitsSuspendedFromMinuteToConclusion)) ∧
+    (m.courtExtendsForGoodCause → m.extensionOrderNoticeGivenToAllWithinFiveDays) ∧
+    m.jointMinuteByPartiesAndMediatorWithinFiveDays ∧
+    m.jointMinuteRecordsFullPartialOrFailedOutcome ∧
+    m.jointMinuteListsIssuesResolvedAndUnresolved ∧
+    m.jointMinuteFiledWithRegistrar
+
+def Rule41AMediationSettlementAndFeesCompliant
+    (m : Rule41AMediationProcess2025) : Prop :=
+  (m.withoutPrejudiceOffersNotDisclosedBeforeJudgment) ∧
+    (m.settlementRule41AppliesMutatisMutandis) ∧
+    m.mediatorFeesSharedEquallyUnlessAgreedOtherwise
+
+theorem rule41a_mediation_after_trial_start_requires_leave
+    (m : Rule41AMediationProcess2025)
+    (h : Rule41AMediationCommencementCompliant m)
+    (hstarted : m.trialOrOpposedApplicationAlreadyCommenced) :
+    m.leaveOfCourtObtained :=
+  (h.1 hstarted)
+
+theorem rule41a_willing_parties_may_mediate_despite_other_party_refusal
+    (m : Rule41AMediationProcess2025)
+    (h : Rule41AMediationMultiplePartyAndIssueCompliant m)
+    (hmultiple : m.multiplePartiesSomeDeclineMediation) :
+    m.willingPartiesProceedDespiteOtherRefusal :=
+  (h.1 hmultiple)
+
+theorem rule41a_joint_minute_must_be_filed_with_registrar
+    (m : Rule41AMediationProcess2025)
+    (h : Rule41AMediationCompletionAndMinuteCompliant m) :
+    m.jointMinuteFiledWithRegistrar :=
+  h.2.2.2.2.2.2
+
+
 end SouthAfricanUniformRules
