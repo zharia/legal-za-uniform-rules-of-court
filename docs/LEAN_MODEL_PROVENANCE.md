@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1841 declarations across 144 module/section groups; 134 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1915 declarations across 149 module/section groups; 139 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 819 |
+| lean/RuleSpecificModels.lean | 893 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **1841** |
+| **Total** | **1915** |
 
 ## Declaration-by-declaration inventory
 
@@ -2770,3 +2770,117 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule15_substitution_review_is_limited_to_twenty_days (L5709)
 
 **Proof boundary:** supplements the existing Rule 15(1) status-event theorem with the substitution route, notice recipients, restriction after commencement of an opposed hearing, sheriff service and document-copy requirements, representative succession, and the 20-day application period under subrule (4). The model does not resolve disputed questions about cause extinguishment or the court's remedial discretion.
+
+### lean/RuleSpecificModels.lean — Rule 4 — service
+
+**Declarations:** 27  
+**Rule/source references:** [Rule 4, Uniform Rules of Court, source transcription lines 461–738](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L461-L738)
+
+- inductive Rule4ServiceMethod (L5726)
+- structure Rule4ServiceFacts (L5744)
+- def Rule4ValidServiceMethod (L5765)
+- theorem rule4_residence_service_requires_adult_in_charge (L5798)
+- theorem rule4_employment_service_requires_adult_in_authority (L5805)
+- theorem rule4_domicilium_left_only_when_no_person_present (L5812)
+- theorem rule4_company_affixing_requires_no_willing_employee (L5819)
+- theorem rule4_written_agent_requires_written_authority (L5826)
+- theorem rule4_joint_representatives_each_must_be_served (L5833)
+- inductive Rule4ServiceDocumentKind (L5840)
+- inductive Rule4Day (L5847)
+- structure Rule4ServiceTiming (L5852)
+- def Rule4SundayServicePermitted (L5858)
+- def Rule4TimingCompliant (L5863)
+- theorem rule4_sunday_civil_process_requires_direction (L5867)
+- theorem rule4_warrant_of_arrest_is_sunday_exception (L5878)
+- structure Rule4ExplanationAndReturn (L5885)
+- def Rule4ExplanationDutySatisfied (L5889)
+- theorem rule4_service_requires_explanation_and_record (L5893)
+- structure Rule4AlternativeDirections (L5899)
+- def Rule4AlternativeDirectionValid (L5906)
+- theorem rule4_unavailable_ordinary_service_requires_court_directions (L5913)
+- inductive Rule4ServiceProof (L5919)
+- structure Rule4ProofFacts (L5925)
+- def Rule4ProofOfServiceValid (L5933)
+- theorem rule4_sheriff_service_proved_by_return (L5941)
+- theorem rule4_non_sheriff_service_requires_affidavit (L5948)
+
+**Proof boundary:** models selected domestic service modes, adult-recipient and authority conditions, domicilium absence, corporate and partnership routes, Sunday restrictions, near-as-possible service hours, explanation/return duties, court directions where ordinary modes fail, and two proof-of-service routes. Foreign service, State service, incoming foreign requests, translation/transmission, and all exceptions remain incomplete.
+
+### lean/RuleSpecificModels.lean — Rule 8 — provisional sentence
+
+**Declarations:** 15  
+**Rule/source references:** [Rule 8, Uniform Rules of Court, source transcription lines 1061–1127](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1061-L1127)
+
+- structure Rule8ProvisionalSentenceSummons (L5959)
+- def Rule8ValidSummons (L5967)
+- theorem rule8_summons_requires_at_least_ten_days (L5975)
+- structure Rule8SetDownAndDefence (L5980)
+- def Rule8ValidDisputeAffidavit (L5989)
+- theorem rule8_dispute_affidavit_requires_grounded_timely_delivery (L5994)
+- structure Rule8AdmissionForFinalJudgment (L6000)
+- def Rule8AdmissionSupportsFinalJudgment (L6007)
+- structure Rule8RefusalAndSecurity (L6015)
+- def Rule8MayEnterPrincipalCase (L6023)
+- theorem rule8_principal_case_entry_requires_payment_or_security_default (L6027)
+- structure Rule8PrincipalCaseNotice (L6033)
+- def Rule8PrincipalCaseCompliance (L6042)
+- def Rule8DefaultConsequence (L6047)
+- theorem rule8_failure_to_give_notice_or_plea_makes_sentence_final (L6051)
+
+**Proof boundary:** captures summons eligibility/form, minimum appearance period, registrar issue, Rule 17 particulars, founding documents, dispute-affidavit timing/grounds and reply opportunity, admission route, principal-case entry gate and default consequences. It does not yet encode every court discretion, set-down detail, oral-evidence power or the complete security de restituendo sequence.
+
+### lean/RuleSpecificModels.lean — Rule 10 — joinder
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 10, Uniform Rules of Court, source transcription lines 1135–1191](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1135-L1191)
+
+- structure Rule10JoinderFacts (L6062)
+- def Rule10ValidPlaintiffJoinder (L6071)
+- def Rule10ValidDefendantJoinder (L6075)
+- def Rule10SeparateTrialsAreDiscretionary (L6079)
+- theorem rule10_plaintiff_joinder_requires_entitlement_and_common_question (L6082)
+- theorem rule10_defendant_joinder_requires_common_question (L6088)
+
+**Proof boundary:** supplements the original plaintiff-joinder predicate with common-question tests for plaintiff and defendant joinder and records the separate-trial discretion. The complete costs discretion and conditional joinder mechanics still need explicit models.
+
+### lean/RuleSpecificModels.lean — Rule 17 — summons
+
+**Declarations:** 12  
+**Rule/source references:** [Rule 17, Uniform Rules of Court, source transcription lines 1560–1633](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1560-L1633)
+
+- inductive Rule17ClaimType (L6095)
+- inductive Rule17SummonsForm (L6100)
+- def Rule17RequiredSummonsForm (L6105)
+- structure Rule17SummonsParticulars (L6110)
+- def Rule17SummonsFormCompliant (L6116)
+- theorem rule17_liquidated_demand_uses_form9 (L6122)
+- theorem rule17_other_claim_uses_form10_with_particulars (L6130)
+- structure Rule17SummonsAddressFacts (L6144)
+- def Rule17SummonsAddressCompliant (L6159)
+- structure Rule17ElectronicServiceElection (L6171)
+- def Rule17ElectronicExchangePermitted (L6180)
+- theorem rule17_alternative_service_election_requires_specified_method (L6187)
+
+**Proof boundary:** captures Form 9/Form 10 selection, annexed material facts for non-liquidated claims, 25 km physical address, conditionally available postal/facsimile/email addresses, registrar issue/return route and alternative service election/consent. Rule 17(4) party identity particulars and all other summons content remain incomplete.
+
+### lean/RuleSpecificModels.lean — Rule 18 — pleading
+
+**Declarations:** 14  
+**Rule/source references:** [Rule 18, Uniform Rules of Court, source transcription lines 1634–1720](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1634-L1720)
+
+- structure Rule18PleadingFacts (L6195)
+- def Rule18SignatureCompliant (L6239)
+- def Rule18GeneralPleadingCompliant (L6245)
+- def Rule18ContractParticularsCompliant (L6256)
+- def Rule18DivorceParticularsCompliant (L6261)
+- def Rule18DamagesParticularsCompliant (L6267)
+- def Rule18ImpliedTermCircumstancesRequired (L6280)
+- theorem rule18_implied_term_inference_circumstances_need_not_be_pleaded (L6282)
+- def Rule18NonComplianceIsIrregularStep (L6286)
+- theorem rule18_contract_reliance_requires_conclusion_particulars (L6292)
+- theorem rule18_written_contract_requires_copy (L6298)
+- theorem rule18_injury_claim_requires_injury_and_disability_particulars (L6305)
+- theorem rule18_death_claim_requires_birth_dates (L6317)
+- theorem rule18_noncompliance_entitles_opponent_to_rule30_route (L6323)
+
+**Proof boundary:** captures signature routes, action title, numbering/distinct averments, material-fact particularity, substantive denials, contract particulars/copies, divorce particulars, damages/personal-injury practicability and birth-date particulars, implied-term exception, and Rule 30 irregular-step consequence. Full clause-by-clause validation and source-image/amendment proof remain open.
