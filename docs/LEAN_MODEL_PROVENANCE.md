@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2928 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2948 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -13,11 +13,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/ProceduralFramework.lean | 273 |
 | lean/RuleSpecificModels.lean | 1743 |
 | lean/CivilActionSequenceModels.lean | 94 |
-| lean/TrialAndRemedialModels.lean | 330 |
+| lean/TrialAndRemedialModels.lean | 350 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2928** |
+| **Total** | **2948** |
 
 ## Declaration-by-declaration inventory
 
@@ -1870,9 +1870,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 3  
 **Rule/source references:** [Rule 37(11), source transcription line 3010](../Uniform-Rules-of-Court.md#L3010).
 
-- structure Rule37PreTrialDirectionAmendment (L2573)
-- def Rule37CourtMayAmendPreTrialDirection (L2578)
-- def ValidRule37PreTrialDirectionAmendment (L2581)
+- structure Rule37PreTrialDirectionAmendment (L2576)
+- def Rule37CourtMayAmendPreTrialDirection (L2580)
+- def ValidRule37PreTrialDirectionAmendment (L2584)
 
 **Proof boundary:** represents the court's power to amend a direction made under Rule 37 before commencement of trial. It does not invent a separate deadline for the amendment itself.
 
@@ -2200,104 +2200,117 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/TrialAndRemedialModels.lean — Rule 38 — procuring evidence for trial
 
-**Declarations:** 8  
-**Rule/source references:** [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257)
+**Declarations:** 19  
+**Rule/source references:** [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257).
 
 - structure TrialSubpoena (L2007)
 - def ValidTrialSubpoena (L2012)
 - structure DocumentProductionSubpoena (L2016)
-- def ValidDocumentProduction (L2028)
-- structure AffidavitEvidenceException (L2037)
-- def AffidavitEvidencePermitted (L2042)
-- structure AudiovisualEvidenceApplication (L2046)
-- def ValidAudiovisualEvidenceApplication (L2054)
+- def ValidDocumentProduction (L2029)
+- structure AffidavitEvidenceException (L2039)
+- def AffidavitEvidencePermitted (L2045)
+- structure AudiovisualEvidenceApplication (L2049)
+- def ValidAudiovisualEvidenceApplication (L2057)
+- structure Rule38ThingProductionSubpoena (L2591)
+- structure Rule38DocumentReturnEntitlement (L2617)
+- structure Rule38CommissionApplication (L2626)
+- def Rule38CommissionOrderAvailable (L2634)
+- structure Rule38CommissionSubpoena (L2642)
+- inductive Rule38CommissionExaminationMode (L2651)
+- structure Rule38CommissionExamination (L2656)
+- structure Rule38CommissionObjection (L2671)
+- structure Rule38CommissionRecord (L2683)
+- structure Rule38AudiovisualOrder (L2699)
+- structure Rule38AudiovisualLinkDefinition (L2715)
+
+**Proof boundary:** covers trial subpoenas, Form 16/16A, document/thing production and inspection, privilege exceptions, registrar protection, 10-day lodging/location and five-day party notice, return after inspection, oral evidence default and affidavit exception, commission applications/subpoenas/examination modes/objections/recording/return, and audiovisual-link applications/directions/real-time definition. Complete remedies, costs, all commissioner terms and adversarial cases remain open.
 
 ### lean/TrialAndRemedialModels.lean — Rule 37A — judicial case management
 
 **Declarations:** 30  
 **Rule/source references:** [Rule 37A, source line 3021](../Uniform-Rules-of-Court.md#L3021)
 
-- structure JudicialCaseManagementDesignation (L2064)
-- def SubjectToJudicialCaseManagement (L2069)
-- structure TrialReadinessCertification (L2075)
-- def ValidTrialReadinessCertification (L2083)
-- structure CaseManagementConferencePreparation (L2092)
-- def ValidCaseManagementConferencePreparation (L2099)
-- structure CaseManagementJudicialSeparation (L2107)
-- def ValidCaseManagementJudicialSeparation (L2111)
-- structure CaseManagementComplianceLetter (L2117)
-- def ValidCaseManagementComplianceLetter (L2124)
-- def TrialMayProceedInJudiciallyManagedCase (L2132)
-- structure CaseManagementDiscoveryDirection (L2136)
-- def ValidCaseManagementDiscoveryDirection (L2140)
-- structure CaseManagementConferenceNotice (L2145)
-- def ValidCaseManagementConferenceNotice (L2152)
-- structure CaseManagementConferenceMinute (L2160)
-- def ValidCaseManagementConferenceMinute (L2168)
-- structure CaseManagementDetailedIssuesStatement (L2177)
-- def ValidCaseManagementDetailedIssuesStatement (L2182)
-- structure CaseManagementPreTrialMeetingAgenda (L2187)
-- def ValidCaseManagementPreTrialMeetingAgenda (L2199)
-- structure CaseManagementConferenceJudgeEngagement (L2212)
-- def ValidCaseManagementConferenceJudgeEngagement (L2219)
-- structure CaseManagementConferenceDecision (L2227)
-- def ValidCaseManagementConferenceDecision (L2242)
-- structure CaseManagementRecordForTrial (L2252)
-- def ValidCaseManagementRecordForTrial (L2260)
-- structure CaseManagementFailureCosts (L2268)
-- def ValidCaseManagementFailureCosts (L2272)
-- def Rule37ARequiresDifferentCaseManagementAndTrialJudges (L2276)
+- structure JudicialCaseManagementDesignation (L2067)
+- def SubjectToJudicialCaseManagement (L2072)
+- structure TrialReadinessCertification (L2078)
+- def ValidTrialReadinessCertification (L2086)
+- structure CaseManagementConferencePreparation (L2095)
+- def ValidCaseManagementConferencePreparation (L2102)
+- structure CaseManagementJudicialSeparation (L2110)
+- def ValidCaseManagementJudicialSeparation (L2114)
+- structure CaseManagementComplianceLetter (L2120)
+- def ValidCaseManagementComplianceLetter (L2127)
+- def TrialMayProceedInJudiciallyManagedCase (L2135)
+- structure CaseManagementDiscoveryDirection (L2139)
+- def ValidCaseManagementDiscoveryDirection (L2143)
+- structure CaseManagementConferenceNotice (L2148)
+- def ValidCaseManagementConferenceNotice (L2155)
+- structure CaseManagementConferenceMinute (L2163)
+- def ValidCaseManagementConferenceMinute (L2171)
+- structure CaseManagementDetailedIssuesStatement (L2180)
+- def ValidCaseManagementDetailedIssuesStatement (L2185)
+- structure CaseManagementPreTrialMeetingAgenda (L2190)
+- def ValidCaseManagementPreTrialMeetingAgenda (L2202)
+- structure CaseManagementConferenceJudgeEngagement (L2215)
+- def ValidCaseManagementConferenceJudgeEngagement (L2222)
+- structure CaseManagementConferenceDecision (L2230)
+- def ValidCaseManagementConferenceDecision (L2245)
+- structure CaseManagementRecordForTrial (L2255)
+- def ValidCaseManagementRecordForTrial (L2263)
+- structure CaseManagementFailureCosts (L2271)
+- def ValidCaseManagementFailureCosts (L2275)
+- def Rule37ARequiresDifferentCaseManagementAndTrialJudges (L2279)
 
 ### lean/TrialAndRemedialModels.lean — Rule 49 — civil appeals from the High Court
 
 **Declarations:** 6  
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 
-- structure HighCourtAppealLeave (L2282)
-- def ValidHighCourtAppealLeave (L2288)
-- structure HighCourtAppealNotice (L2293)
-- def ValidHighCourtAppealNotice (L2300)
-- structure HighCourtAppealSetDown (L2306)
-- def ValidHighCourtAppealSetDown (L2315)
+- structure HighCourtAppealLeave (L2285)
+- def ValidHighCourtAppealLeave (L2291)
+- structure HighCourtAppealNotice (L2296)
+- def ValidHighCourtAppealNotice (L2303)
+- structure HighCourtAppealSetDown (L2309)
+- def ValidHighCourtAppealSetDown (L2318)
 
 ### lean/TrialAndRemedialModels.lean — Rule 49(13) — appeal security, GN R.7532/2026
 
 **Declarations:** 9  
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 
-- inductive Rule49SecurityForum (L2333)
-- structure Rule49AppealSecurity (L2338)
-- def ValidRule49AppealSecurity (L2346)
-- theorem rule49_security_is_not_automatic (L2352)
-- theorem rule49_security_requires_good_cause (L2359)
-- theorem rule49_registrar_fixes_ordered_security_amount (L2366)
-- structure Rule49RecordSecurityInteraction (L2376)
-- def ValidRule49RecordSecurityInteraction (L2382)
-- theorem rule49_record_lodging_does_not_trigger_automatic_security (L2389)
+- inductive Rule49SecurityForum (L2336)
+- structure Rule49AppealSecurity (L2341)
+- def ValidRule49AppealSecurity (L2349)
+- theorem rule49_security_is_not_automatic (L2355)
+- theorem rule49_security_requires_good_cause (L2362)
+- theorem rule49_registrar_fixes_ordered_security_amount (L2369)
+- structure Rule49RecordSecurityInteraction (L2379)
+- def ValidRule49RecordSecurityInteraction (L2385)
+- theorem rule49_record_lodging_does_not_trigger_automatic_security (L2392)
 
 ### lean/TrialAndRemedialModels.lean — Rule 51 — criminal appeals from magistrates' courts
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 51, source line 5166](../Uniform-Rules-of-Court.md#L5166)
 
-- structure MagistratesCriminalAppealNotice (L2408)
-- def ValidMagistratesCriminalAppealNotice (L2413)
+- structure MagistratesCriminalAppealNotice (L2411)
+- def ValidMagistratesCriminalAppealNotice (L2416)
 
 ### lean/TrialAndRemedialModels.lean — Rule 52 — criminal appeals to the Supreme Court of Appeal
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 52, source line 5215](../Uniform-Rules-of-Court.md#L5215)
 
-- structure SupremeCourtCriminalAppealRecord (L2420)
-- def ValidSupremeCourtCriminalAppealRecord (L2427)
+- structure SupremeCourtCriminalAppealRecord (L2423)
+- def ValidSupremeCourtCriminalAppealRecord (L2430)
 
 ### lean/TrialAndRemedialModels.lean — Rule 58 — interpleader
 
 **Declarations:** 13  
 **Rule/source references:** [Rule 58, source line 5648](../Uniform-Rules-of-Court.md#L5648)
 
-- structure InterpleaderNotice (L2437)
-- def ValidInterpleaderNotice (L2447)
+- structure InterpleaderNotice (L2440)
+- def ValidInterpleaderNotice (L2450)
 - inductive Rule58SubjectMatter (L1492)
 - structure Rule58StakeSecurity (L1498)
 - def Rule58StakeSecurityCompliant (L1510)
@@ -2315,41 +2328,41 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 4  
 **Rule/source references:** [Rule 10A, source line 1192](../Uniform-Rules-of-Court.md#L1192); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 
-- structure LawValidityChallenge (L2459)
-- def ValidLawChallengeJoinder (L2463)
-- structure RulesBoardChallenge (L2467)
-- def ValidRulesBoardChallenge (L2472)
+- structure LawValidityChallenge (L2462)
+- def ValidLawChallengeJoinder (L2466)
+- structure RulesBoardChallenge (L2470)
+- def ValidRulesBoardChallenge (L2475)
 
 ### lean/TrialAndRemedialModels.lean — Rule 45 — execution and attachment of movables
 
 **Declarations:** 7  
 **Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928)
 
-- structure ExecutionWritIssue (L2479)
-- def ValidExecutionWritIssue (L2484)
-- def CostsMayBeIncludedInExecutionProcess (L2487)
-- structure MovableAttachment (L2491)
-- def ValidMovableAttachment (L2501)
-- structure MovableExecutionSale (L2508)
-- def ValidMovableExecutionSale (L2517)
+- structure ExecutionWritIssue (L2482)
+- def ValidExecutionWritIssue (L2487)
+- def CostsMayBeIncludedInExecutionProcess (L2490)
+- structure MovableAttachment (L2494)
+- def ValidMovableAttachment (L2504)
+- structure MovableExecutionSale (L2511)
+- def ValidMovableExecutionSale (L2520)
 
 ### lean/TrialAndRemedialModels.lean — Rule 49A — criminal appeals to the full court
 
 **Declarations:** 2  
 **Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
 
-- structure CriminalFullCourtAppeal (L2528)
-- def ValidCriminalFullCourtAppeal (L2539)
+- structure CriminalFullCourtAppeal (L2531)
+- def ValidCriminalFullCourtAppeal (L2542)
 
 ### lean/TrialAndRemedialModels.lean — Rule 67 — court fees
 
 **Declarations:** 4  
 **Rule/source references:** [Rule 67, source line 5953](../Uniform-Rules-of-Court.md#L5953)
 
-- inductive Rule67FeeItem (L2553)
-- def rule67FeeCents (L2560)
-- theorem rule67_certificate_fee_is_two_rand (L2564)
-- theorem rule67_A4_order_copy_fee_is_two_rand_twenty (L2567)
+- inductive Rule67FeeItem (L2556)
+- def rule67FeeCents (L2563)
+- theorem rule67_certificate_fee_is_two_rand (L2567)
+- theorem rule67_A4_order_copy_fee_is_two_rand_twenty (L2570)
 
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
 
