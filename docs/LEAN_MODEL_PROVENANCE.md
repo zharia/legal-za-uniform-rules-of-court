@@ -757,18 +757,26 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 12 — intervention
 
-**Declarations:** 7  
+**Declarations:** 15  
 **Rule/source references:** [Rule 12, Uniform Rules of Court, source transcription lines 1225–1232](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1225-L1232).
 
 - structure Rule12InterventionApplication (L6925)
 - def Rule12InterventionEligible (L6933)
 - def Rule12CourtMayGrantIntervention (L6938)
+- def Rule12LeaveOrderValid (L6941)
 - def Rule12AncillaryOrders (L6944)
+- def Rule12AncillaryOrdersValid (L6947)
+- def Rule12LeaveNormativeForce (L6950)
+- def Rule12AncillaryOrdersNormativeForce (L6951)
+- theorem rule12_leave_power_is_discretionary (L6953)
+- theorem rule12_ancillary_orders_are_discretionary (L6956)
+- theorem rule12_leave_order_requires_eligible_application (L6959)
+- theorem rule12_ancillary_orders_require_eligible_application (L6965)
 - theorem rule12_intervention_requires_eligibility_notice_and_stage (L6971)
 - structure InterventionApplication (L1637)
 - def MayApplyToIntervene (L1642)
 
-**Proof boundary:** supplements eligibility/notice with the any-stage application and court leave, further-procedure and costs powers. The full remedial discretion remains open.
+**Proof boundary:** models entitlement/liability to be joined, notice to all parties, an application at any stage, and the court's powers to grant leave and make further-procedure/costs orders. The power to grant leave and ancillary orders is explicitly discretionary: eligibility opens the power but does not compel its exercise. Actual leave or ancillary orders are constrained to follow an eligible application. Detailed procedural consequences and adversarial boundary coverage remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 13 — third-party procedure
 
