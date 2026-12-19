@@ -7358,6 +7358,74 @@ theorem rule34_default_enforcement_requires_five_day_notice
   (h hfail).1
 
 
+
+/-! ## Rule 34A — interim payments in personal-injury and death claims -/
+
+structure Rule34AInterimPaymentFacts where
+  claimForPersonalInjuryOrDeathDamages : Prop
+  noticeToDefendPeriodExpired : Prop
+  interimPaymentApplicationMade : Prop
+  claimForMedicalCostsOrLossOfIncome : Prop
+  affidavitStatesAmountAndGrounds : Prop
+  documentaryProofOrCertifiedCopiesAttached : Prop
+  defendantAdmittedLiabilityInWriting : Prop
+  plaintiffHasJudgmentForDamagesToBeDetermined : Prop
+  courtConsidersInterimPaymentJust : Prop
+  amountIsReasonableProportionOfLikelyDamages : Prop
+  contributoryNegligenceSetoffAndCounterclaimConsidered : Prop
+  defendantInsuredOrHasMeans : Prop
+  courtOrdersInterimPayment : Prop
+  paymentPaidInFullUnlessCourtOrdersOtherwise : Prop
+  courtDirectsFurtherProcedureOrEarlyTrial : Prop
+  interimPaymentNotDisclosedBeforeQuantumDetermined : Prop
+  courtConsentToDiscontinueOrWithdraw : Prop
+  actionDiscontinuedOrClaimWithdrawn : Prop
+  courtOrdersRepaymentVariationDischargeOrContribution : Prop
+
+def Rule34AApplicationPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
+  a.claimForPersonalInjuryOrDeathDamages ∧
+    a.noticeToDefendPeriodExpired ∧
+    a.interimPaymentApplicationMade ∧
+    a.claimForMedicalCostsOrLossOfIncome
+
+def Rule34AApplicationEvidenceCompliant (a : Rule34AInterimPaymentFacts) : Prop :=
+  a.affidavitStatesAmountAndGrounds ∧
+    a.documentaryProofOrCertifiedCopiesAttached
+
+def Rule34AInterimPaymentOrderPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
+  (a.defendantAdmittedLiabilityInWriting ∨
+    a.plaintiffHasJudgmentForDamagesToBeDetermined) ∧
+    a.courtConsidersInterimPaymentJust ∧
+    a.amountIsReasonableProportionOfLikelyDamages ∧
+    a.contributoryNegligenceSetoffAndCounterclaimConsidered ∧
+    a.defendantInsuredOrHasMeans
+
+def Rule34AConfidentialityAndWithdrawal (a : Rule34AInterimPaymentFacts) : Prop :=
+  a.interimPaymentNotDisclosedBeforeQuantumDetermined ∧
+    (a.actionDiscontinuedOrClaimWithdrawn → a.courtConsentToDiscontinueOrWithdraw)
+
+def Rule34AFinalAdjustmentPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
+  a.courtOrdersRepaymentVariationDischargeOrContribution
+
+theorem rule34a_application_requires_expiry_of_notice_to_defend_period
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AApplicationPermitted a) :
+    a.noticeToDefendPeriodExpired := h.2.1
+
+theorem rule34a_order_requires_liability_admission_or_judgment_and_means
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AInterimPaymentOrderPermitted a) :
+    (a.defendantAdmittedLiabilityInWriting ∨
+      a.plaintiffHasJudgmentForDamagesToBeDetermined) ∧
+      a.defendantInsuredOrHasMeans := ⟨h.1, h.2.2.2.2⟩
+
+theorem rule34a_withdrawal_requires_court_consent
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AConfidentialityAndWithdrawal a)
+    (hw : a.actionDiscontinuedOrClaimWithdrawn) :
+    a.courtConsentToDiscontinueOrWithdraw := h.2 hw
+
+
 end SouthAfricanUniformRules
 
 
