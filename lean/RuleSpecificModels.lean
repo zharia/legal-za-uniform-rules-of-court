@@ -5804,4 +5804,12 @@ theorem rule2_rejects_other_place_direction_without_section6_7_route :
     ¬ ValidRule2CourtSittings rule2OtherPlaceWithoutSection6_7Witness := by
   decide
 
+def rule2NonRecessIntervalWitness : Rule2CourtSittings :=
+  { rule2AllConditionsWitness with
+    intervalBetweenTermsIsRecess := False }
+
+theorem rule2_rejects_inter_term_interval_not_treated_as_recess :
+    ¬ ValidRule2CourtSittings rule2NonRecessIntervalWitness := by
+  decide
+
 end SouthAfricanUniformRules
