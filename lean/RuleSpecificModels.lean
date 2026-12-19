@@ -8021,9 +8021,9 @@ def Rule46AttachmentCompliant (e : Rule46ImmovableExecution) : Prop :=
 
 def Rule46PreferentSaleGate (e : Rule46ImmovableExecution) : Prop :=
   e.propertySubjectToPreferentClaim →
-    (e.preferentCreditorsAndMunicipalityAndBodyCorporateNotified ∧
-      (e.reservePriceOrNoReserveAgreementWithinTenDays ∨
-        e.impossibleToNotifyOrNoResponse))
+    (e.impossibleToNotifyOrNoResponse ∨
+      (e.preferentCreditorsAndMunicipalityAndBodyCorporateNotified ∧
+        e.reservePriceOrNoReserveAgreementWithinTenDays))
 
 def Rule46SaleNoticeAndTimingCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.saleAtLeastFortyFiveDaysAfterAttachmentNotice ∧
