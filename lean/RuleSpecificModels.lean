@@ -6074,6 +6074,9 @@ def Rule10ValidDefendantJoinder (j : Rule10JoinderFacts) : Prop :=
   j.multipleDefendantsJoined ∧
     j.questionBetweenDefendantsAndPlaintiffSubstantiallySame
 
+def Rule10ConditionalPlaintiffJoinderAvailable (j : Rule10JoinderFacts) : Prop :=
+  j.joinderConditionalOnAnotherPlaintiffFailing
+
 def Rule10SeparateTrialsAreDiscretionary (j : Rule10JoinderFacts) : Prop :=
   j.courtOrdersSeparateTrialsOnApplication
 
@@ -6341,6 +6344,12 @@ structure Rule11ConsolidationApplication where
   courtDirectsFurtherProcedure : Prop
   courtGivesOneJudgmentDisposingAllDisputes : Prop
 
+def Rule11CourtMayDirectFurtherProcedure (a : Rule11ConsolidationApplication) : Prop :=
+  a.courtOrdersConsolidation → a.courtDirectsFurtherProcedure
+
+def Rule11CourtMayGiveSingleJudgment (a : Rule11ConsolidationApplication) : Prop :=
+  a.courtOrdersConsolidation → a.courtGivesOneJudgmentDisposingAllDisputes
+
 def Rule11ValidConsolidation (a : Rule11ConsolidationApplication) : Prop :=
   a.separateActionsInstituted ∧ a.applicantIsPartyToActions ∧
     a.noticeToAllInterestedParties ∧
@@ -6379,6 +6388,9 @@ def Rule12InterventionEligible (a : Rule12InterventionApplication) : Prop :=
 
 def Rule12CourtMayGrantIntervention (a : Rule12InterventionApplication) : Prop :=
   Rule12InterventionEligible a → a.courtGrantsLeave
+
+def Rule12AncillaryOrders (a : Rule12InterventionApplication) : Prop :=
+  a.courtMakesFurtherProcedureDirections ∧ a.courtMakesCostsOrder
 
 theorem rule12_intervention_requires_eligibility_notice_and_stage
     (a : Rule12InterventionApplication)
@@ -6572,6 +6584,7 @@ structure Rule20DeclarationDuty where
   natureOfClaimStated : Prop
   legalConclusionsStated : Prop
   reliefPrayedFor : Prop
+  severalDistinctClaimsFoundedOnSeparateAndDistinctFacts : Prop
   separateDistinctClaimsAndFacts : Prop
 
 def Rule20DeclarationRequired (d : Rule20DeclarationDuty) : Prop :=
@@ -6582,7 +6595,9 @@ def Rule20DeclarationCompliant (d : Rule20DeclarationDuty) : Prop :=
   Rule20DeclarationRequired d →
     (d.daysAfterReceipt ≤ 15 ∧ d.declarationDelivered ∧
       d.natureOfClaimStated ∧ d.legalConclusionsStated ∧
-      d.reliefPrayedFor ∧ d.separateDistinctClaimsAndFacts)
+      d.reliefPrayedFor ∧
+      (d.severalDistinctClaimsFoundedOnSeparateAndDistinctFacts →
+        d.separateDistinctClaimsAndFacts))
 
 theorem rule20_declaration_due_within_fifteen_days
     (d : Rule20DeclarationDuty)
@@ -6607,7 +6622,8 @@ def Rule21RequestPermitted (p : Rule21FurtherParticulars) : Prop :=
     p.strictlyNecessaryForTrialPreparation
 
 def Rule21ReplyCompliant (p : Rule21FurtherParticulars) : Prop :=
-  p.requestDelivered → p.replyDeliveredWithinTenDays
+  p.requestDelivered →
+    (p.replyDeliveredWithinTenDays ∧ p.requestAndReplyProperlySigned)
 
 def Rule21CourtApplicationAvailable (p : Rule21FurtherParticulars) : Prop :=
   p.requestedPartyFailedOrInsufficientlyReplied →
@@ -6640,6 +6656,7 @@ structure Rule22PleaFacts where
   reconventionClaimWouldExtinguishPlaintiffClaim : Prop
   postponementRequested : Prop
   courtOrdersOtherwise : Prop
+  judgmentOnNonExtinguishedPartMayBeGiven : Prop
 
 def Rule22PleaDue (p : Rule22PleaFacts) : Prop :=
   p.defendantDeliveredNoticeToDefend →
@@ -6658,6 +6675,9 @@ def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
 def Rule22ReconventionPostponement (p : Rule22PleaFacts) : Prop :=
   p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
     p.postponementRequested ∧ ¬ p.courtOrdersOtherwise
+
+def Rule22UnansweredAllegationsDeemedAdmitted (p : Rule22PleaFacts) : Prop :=
+  p.factsNotAdmittedOrDeniedDeemedAdmitted
 
 theorem rule22_plea_requires_material_facts_and_responses
     (p : Rule22PleaFacts)
@@ -6679,6 +6699,7 @@ structure Rule23ExceptionOrStrikeOut where
   exceptionSetDownWithinFifteenDays : Prop
   strikeOutNoticeDeliveredWithinTenDays : Prop
   opportunityToRemoveWithinFifteenDaysOfNotice : Prop
+  strikeOutSetDownWithinFiveDaysAfterRule6ReplyOrExpiry : Prop
   prejudiceIfMatterNotStruck : Prop
   groundsClearlyAndConciselyStated : Prop
 
@@ -6696,10 +6717,17 @@ def Rule23ExceptionTimingCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
     (¬ e.replyToVaguenessNoticeReceived →
       e.exceptionDeliveredWithinFifteenDaysAfterReplyDue)
 
+def Rule23ExceptionCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  Rule23ExceptionGround e ∧ e.withinPeriodForSubsequentPleading ∧
+    Rule23ExceptionTimingCompliant e ∧ e.exceptionSetDownWithinFifteenDays ∧
+    e.groundsClearlyAndConciselyStated
+
 def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
+    e.withinPeriodForSubsequentPleading ∧
     e.strikeOutNoticeDeliveredWithinTenDays ∧
     e.opportunityToRemoveWithinFifteenDaysOfNotice ∧
+    e.strikeOutSetDownWithinFiveDaysAfterRule6ReplyOrExpiry ∧
     e.prejudiceIfMatterNotStruck
 
 theorem rule23_vague_exception_requires_prior_opportunity
@@ -6777,6 +6805,9 @@ def Rule25FurtherPleadingCompliant (r : Rule25ReplicationSequence) : Prop :=
 
 def Rule25BareJoinderNeedsNoReplication (r : Rule25ReplicationSequence) : Prop :=
   r.mereJoinderOfIssueOrBareDenialOnly → ¬ r.replicationNecessary
+
+def Rule25IssueJoinedAndPleadingsClosed (r : Rule25ReplicationSequence) : Prop :=
+  r.mereJoinderOfIssueOrBareDenialOnly
 
 theorem rule25_bare_joinder_does_not_require_replication
     (r : Rule25ReplicationSequence)
