@@ -30,7 +30,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `docs/LOCAL_DIRECTIVE_NORTH_WEST_2026.md` | Source-backed North West 2026 directive digest, rule crosswalk and deadline catalogue; selected Lean model passed full build #50409987403 |
 | `docs/INDEPENDENT_LEGAL_REVIEW_PACK.md` | Scope, method and sign-off pack for independent South African procedural-law review |
 | `docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md` | Manual website visual, keyboard, screen-reader and accessibility acceptance matrix |
-| `docs/LEAN_MODEL_PROVENANCE.md` | Declaration-by-declaration inventory and first-pass source crosswalk for all 1,454 Lean declarations |
+| `docs/LEAN_MODEL_PROVENANCE.md` | Declaration-by-declaration inventory and first-pass source crosswalk for all 1,456 Lean declarations |
 | `docs/FORM_RULE_TRACEABILITY.md` | Explicit Rule-reference and controlling-version crosswalk for all 38 active Schedule forms; CI verified 38 entries in #50412030749 |
 | `scripts/check-lean-provenance.py` | CI checker ensuring all 1,448 Lean declarations are represented in the provenance inventory; passed [Pages CI #50410744584](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50410744584) |
 | `scripts/browser-audit.cjs` | Chromium smoke tests for desktop/mobile and keyboard interaction, run locally in Pages CI and against the deployed Pages URL; local consistency and browser suite passed [#50407988859](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50407988859), deployed-site browser suite passed [#50407595954](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50407595954) |
