@@ -12357,8 +12357,8 @@ def Rule49CurrentSetDownCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
       (a.unrepresentedAppellantResidentialAddressProvided ∧
         a.unrepresentedAppellantEmailProvidedIfAvailable)) ∧
       a.everyOtherPartyNameAndAddressProvided)) ∧
-  (¬ a.appellantSetDownApplicationWithinSixtyDays →
-    a.respondentSetDownApplicationWithinTenDaysAfterSixty)
+  (a.respondentSetDownApplicationWithinTenDaysAfterSixty →
+    ¬ a.appellantSetDownApplicationWithinSixtyDays)
 
 def Rule49CurrentLapseCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
   a.noPartyAppliesForSetDown →
