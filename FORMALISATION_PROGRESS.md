@@ -2,7 +2,7 @@
 
 **Audit date:** 19 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted models through Rule 31; the exact Lean provenance inventory now contains 2,796 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,925 declarations across seven modules after the Rule 37A case-management extension. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
+**Lean inventory:** 2,928 declarations across seven modules after the Rule 37 pre-trial direction amendment refinement. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1587,3 +1587,11 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Updated the ontology, Rule 37B semantic register and M0 matrix. No new declarations were added; inventory remains 2,925.
 - [ ] Lean compilation and Pages/provenance/browser validation for this refinement are pending.
 - [ ] Rule 37B remains Partial pending integration with actual file state, all extension conditions/costs and adversarial state-transition tests.
+
+
+## Rule 37 — pre-trial conference refinement — 19 December 2026
+
+- [x] Added an explicit model of the Rule 37(11) power to amend a pre-trial direction made before commencement of trial, including the timing boundary.
+- [x] Updated the Rule 37 semantic register, M0 matrix, ontology, provenance and exact-count guard. Inventory: 2,928 declarations.
+- [ ] Lean compilation and Pages/provenance/browser validation for this refinement are pending.
+- [ ] Rule 37 remains Partial pending full minute-content and Rule 37A/local-directive integration and adversarial tests.
