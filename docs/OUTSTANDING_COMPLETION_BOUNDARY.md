@@ -466,6 +466,7 @@ These are work queues, not assertions of completion. Criteria 2, 3, 5, 6, 7, 8, 
 ### Rule 34 formalisation extension — 19 December 2026
 
 - [x] Added 28 declarations for monetary offers, act tenders and powers of attorney, contribution/indemnity offers, notice contents, acceptance, registrar handover, enforcement, address rules, costs, confidentiality, reconsideration and improper disclosure.
-- [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,871 declarations.
+- [x] Updated ontology, semantic register, matrix, provenance and exact-count guard. Inventory: 2,873 declarations.
 - [ ] Lean compilation and Pages/browser validation for Rule 34 are pending.
+- [x] Rule 33 Lean build passed in [run #50511038256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50511038256); Pages/browser validation remains outstanding.
 - [ ] Rule 34 remains Partial pending exhaustive offeror/offeree combinations, discretion/cost analysis, source/version proof and adversarial tests.
