@@ -4416,17 +4416,20 @@ def ValidRule52ReservedQuestionRecord2026
 
 structure Rule53ReviewRecordAccess2026 where
   noticeOfMotionReceived : Prop
+  noticeOfMotionDirectedToAndServedOnDecisionMaker : Prop
+  noticeOfMotionServedOnAllAffectedParties : Prop
   daysFromNoticeReceiptToRecordDispatch : Nat
   recordAndReasonsSentToRegistrar : Prop
   applicantNotifiedOfDispatch : Prop
   eJusticeOperationalAndApplicantHasAccess : Prop
-  applicantHasEmailButNoEJusticeAccess : Prop
+  applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess : Prop
   hardCopyRequested : Prop
   prescribedCopyChargePaid : Prop
   recordMadeAvailableThroughEJustice : Prop
   recordEmailedToApplicant : Prop
   hardCopyMadeAvailable : Prop
   necessaryPortionsFurnishedToRegistrar : Prop
+  necessaryPortionsFurnishedThroughPermittedChannel : Prop
   transcriptionCostsIncurred : Prop
   applicantBearsTranscriptionCosts : Prop
   transcriptionCostsAreCostsInTheCause : Prop
@@ -4434,16 +4437,19 @@ structure Rule53ReviewRecordAccess2026 where
 def ValidRule53ReviewRecordAccess2026
     (r : Rule53ReviewRecordAccess2026) : Prop :=
   r.noticeOfMotionReceived →
-    (r.daysFromNoticeReceiptToRecordDispatch ≤ 15 ∧
+    (r.noticeOfMotionDirectedToAndServedOnDecisionMaker ∧
+      r.noticeOfMotionServedOnAllAffectedParties ∧
+      r.daysFromNoticeReceiptToRecordDispatch ≤ 15 ∧
       r.recordAndReasonsSentToRegistrar ∧
       r.applicantNotifiedOfDispatch ∧
       ((r.eJusticeOperationalAndApplicantHasAccess →
           r.recordMadeAvailableThroughEJustice) ∧
-        (r.applicantHasEmailButNoEJusticeAccess →
+        (r.applicantOrLegalRepresentativeHasChosenEmailAddressButNoEJusticeAccess →
           r.recordEmailedToApplicant) ∧
         (r.hardCopyRequested →
           (r.prescribedCopyChargePaid ∧ r.hardCopyMadeAvailable)) ∧
-        r.necessaryPortionsFurnishedToRegistrar ∧
+        (r.necessaryPortionsFurnishedToRegistrar ∧
+          r.necessaryPortionsFurnishedThroughPermittedChannel) ∧
         (r.transcriptionCostsIncurred →
           (r.applicantBearsTranscriptionCosts ∧
             r.transcriptionCostsAreCostsInTheCause))))
