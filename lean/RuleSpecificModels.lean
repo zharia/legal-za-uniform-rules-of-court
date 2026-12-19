@@ -2024,7 +2024,7 @@ structure Rule49LeaveApplication2026 where
   groundsForLeaveStatedAtTimeOfJudgmentOrOrder : Prop
   groundsForLeaveStatedWithApplication : Prop
   daysFromOrderToApplication : Nat
-  reasonsDeliveredLater : Prop
+  reasonsDeliveredLater : Bool
   daysFromReasonsToApplication : Nat
   goodCauseExtensionGranted : Prop
 
@@ -2038,10 +2038,10 @@ def ValidRule49LeaveApplication2026
     ((a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
         a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
       (a.groundsForLeaveStatedWithApplication ∧
-        ((a.reasonsDeliveredLater ∧
-            (a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)) ∨
-          (¬ a.reasonsDeliveredLater ∧
-            (a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted))))
+        (if a.reasonsDeliveredLater then
+          a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
+        else
+          a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)))
 
 theorem rule49_leave_application_has_at_judgment_or_correct_fifteen_day_route
     (a : Rule49LeaveApplication2026)
@@ -2050,10 +2050,10 @@ theorem rule49_leave_application_has_at_judgment_or_correct_fifteen_day_route
     (a.leaveRequestedAtTimeOfJudgmentOrOrder ∧
       a.groundsForLeaveStatedAtTimeOfJudgmentOrOrder) ∨
       (a.groundsForLeaveStatedWithApplication ∧
-        ((a.reasonsDeliveredLater ∧
-            (a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)) ∨
-          (¬ a.reasonsDeliveredLater ∧
-            (a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)))) :=
+        (if a.reasonsDeliveredLater then
+          a.daysFromReasonsToApplication ≤ 15 ∨ a.goodCauseExtensionGranted
+        else
+          a.daysFromOrderToApplication ≤ 15 ∨ a.goodCauseExtensionGranted)) :=
   h hMade
 
 /-! Rule 49(1)(c): where the court declares that reasons will be furnished
@@ -14473,7 +14473,7 @@ example : ValidRule49LeaveApplication2026
        groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
        groundsForLeaveStatedWithApplication := True
        daysFromOrderToApplication := 40
-       reasonsDeliveredLater := True
+       reasonsDeliveredLater := true
        daysFromReasonsToApplication := 15
        goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) := by
   simp [ValidRule49LeaveApplication2026]
@@ -14484,7 +14484,7 @@ example : ¬ ValidRule49LeaveApplication2026
        groundsForLeaveStatedAtTimeOfJudgmentOrOrder := False
        groundsForLeaveStatedWithApplication := False
        daysFromOrderToApplication := 5
-       reasonsDeliveredLater := False
+       reasonsDeliveredLater := false
        daysFromReasonsToApplication := 0
        goodCauseExtensionGranted := False } : Rule49LeaveApplication2026) := by
   simp [ValidRule49LeaveApplication2026]
