@@ -174,3 +174,8 @@ Rules 49–52 now have explicitly versioned pre-2026 baseline models and a separ
 ### 19 December 2026 — additional core procedural and tariff Rules
 
 Added targeted models for Rules 3A, 7, 16, 16A, 19, 47A, 68A and 69; Rule 68A incorporates the GN R.6230/2025 fee and allowance structure. The semantic register now describes the concrete model scope for previously generic entries including Rules 1, 4A, 6, 35, 37A, 37B, 38A, 39, 41A, 54, 67 and 70. These remain partial and require full paragraph-level, exception and primary-source review. Seven-module Lean inventory: 2,412 declarations.
+
+
+### 19 December 2026 — Rules 38A, 39 and 40 procedural depth
+
+Rule 38A now models the written party-consent/referee particulars and referral application. Rule 39 now models trial default, liquidated-demand evidence exception, plaintiff absence, split onus, record/transcript access and transfer. Rule 40 now includes opponent on-notice dismissal/debarment remedies and priority distribution of awarded costs. These remain partial models; the full Rule 39 trial sequence and every exception/discretion require further proof. Inventory: 2,434 Lean declarations.
