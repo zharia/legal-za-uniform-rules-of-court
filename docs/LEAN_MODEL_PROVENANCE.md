@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2108 declarations across 161 module/section groups; 151 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2135 declarations across 163 module/section groups; 153 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1086 |
+| lean/RuleSpecificModels.lean | 1113 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2108** |
+| **Total** | **2135** |
 
 ## Declaration-by-declaration inventory
 
@@ -3173,3 +3173,46 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule40_continuation_requires_changed_circumstances_and_notice (L7774)
 
 **Proof boundary:** captures natural-person/no-legal-aid eligibility, continuing-application changed-circumstance and notice route, financial affidavit/property threshold, practitioner means/merits inquiry, gratuitous representation, certificate of probabilis causa, free process, indigent-document heading, roster/rotation and judge-leave control. Court review, opponent remedies, costs distribution and all edge cases remain incomplete.
+
+### lean/RuleSpecificModels.lean — Rule 41 — withdrawal, abandonment and settlement
+
+**Declarations:** 10  
+**Rule/source references:** [Rule 41, Uniform Rules of Court, source transcription lines 3660–3694](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3660-L3694).
+
+- structure Rule41WithdrawalFacts (L7784)
+- def Rule41WithdrawalPermitted (L7794)
+- def Rule41WithdrawalCostsEffect (L7798)
+- structure Rule41AbandonmentFacts (L7802)
+- def Rule41AbandonmentCompliant (L7809)
+- structure Rule41SettlementPerformance (L7814)
+- def Rule41SettlementNotificationDuty (L7822)
+- def Rule41SettlementJudgmentApplication (L7826)
+- theorem rule41_post_setdown_withdrawal_requires_consent_or_leave (L7831)
+- theorem rule41_settlement_or_postponement_must_be_reported_to_registrar (L7841)
+
+**Proof boundary:** models withdrawal before/after set-down, consent/leave, notice, costs consent/application, abandonment and written settlement enforcement on five days' notice. Postponement and discontinuance edge cases remain incomplete.
+
+### lean/RuleSpecificModels.lean — Rules 42–44 — rescission, matrimonial interim relief and divorce actions
+
+**Declarations:** 17  
+**Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
+
+- structure Rule42RescissionVariation (L7851)
+- def Rule42GroundForRelief (L7860)
+- def Rule42ApplicationAndNoticeCompliant (L7866)
+- theorem rule42_ambiguous_order_variation_limited_to_error (L7872)
+- structure Rule43MatrimonialInterimRelief (L7882)
+- def Rule43ReliefWithinScope (L7905)
+- def Rule43ApplicationCompliant (L7911)
+- def Rule43RespondentReplyCompliant (L7918)
+- def Rule43DefaultBar (L7922)
+- def Rule43HearingCompliant (L7925)
+- def Rule43VariationPermitted (L7930)
+- theorem rule43_respondent_reply_due_within_ten_days (L7934)
+- theorem rule43_material_change_allows_variation (L7939)
+- structure Rule44DivorceServiceAndContinuation (L7945)
+- def Rule44ServiceCompliant (L7954)
+- def Rule44PostponedUndefendedProceedingMayContinue (L7958)
+- theorem rule44_divorce_process_requires_personal_service_or_leave (L7962)
+
+**Proof boundary:** models Rule 42 rescission/variation grounds and affected-party notice; Rule 43 relief categories, Form 17 sworn application, service/address, 10-day reply, default bar, hearing and variation on material change; and Rule 44 personal service and continuation of postponed undefended divorce/nullity matters. Detailed Rule 42 procedural remedies, Rule 43 evidence/costs and all exceptions remain open.
