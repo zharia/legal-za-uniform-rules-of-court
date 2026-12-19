@@ -9011,7 +9011,8 @@ structure Rule63ForeignDocumentAuthentication where
   authenticatedByRecognisedForeignNotary : Prop
   activeServiceAndSADFCommissionedOfficer : Prop
   apostilleFromHagueConventionState : Prop
-  authenticatorHasNoOfficialSealAndCertifiesThatFact : Prop
+  authenticatorHasNoOfficialSeal : Prop
+  noSealFactCertified : Prop
   courtOrPublicOfficeSatisfiedActuallySigned : Prop
   lesothoBotswanaEswatiniMagistratesCourtPowerOfAttorney : Prop
   dulySignedAndAttestedByTwoCompetentWitnesses : Prop
@@ -9028,8 +9029,7 @@ def Rule63AuthenticationSufficient (d : Rule63ForeignDocumentAuthentication) : P
   d.foreignDocumentForUseInRepublic ∧
     (Rule63RecognisedAuthenticationRoute d ∨ d.courtOrPublicOfficeSatisfiedActuallySigned) ∧
     (Rule63RecognisedAuthenticationRoute d →
-      (¬ d.authenticatorHasNoOfficialSealAndCertifiesThatFact ∨
-        d.authenticatorHasNoOfficialSealAndCertifiesThatFact))
+      (d.authenticatorHasNoOfficialSeal → d.noSealFactCertified))
 
 def Rule63MagistratesPowerOfAttorneyExemption
     (d : Rule63ForeignDocumentAuthentication) : Prop :=
