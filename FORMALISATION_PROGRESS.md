@@ -1115,3 +1115,13 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added lien procedure, third-party real-right preservation and the sheriff/non-agent purchase prohibition.
 - [x] Added 11 declarations; total Lean inventory now 2,463.
 - [ ] Remaining: full sale-notice/Consumer Protection Act edge cases, garnishee cost/dispute adjudication, and full Rule 46/46A cross-rule proof.
+
+
+### Rule 46 — immovable execution lifecycle — 19 December 2026
+
+- [x] Added locksmith-entry preconditions and first-attaching-sheriff/good-cause venue rules.
+- [x] Added encumbrance investigation, creditor notification, title-document demand and conveyancer replacement authority.
+- [x] Added purchaser-default notice/report/Form 21A, discretionary cancellation and loss routes, and notice-based eviction application.
+- [x] Added post-transfer plan preparation/inspection, preference ordering, objection/review deadlines and transfer-certificate payout gate.
+- [x] Added 8 declarations; total Lean inventory now 2,471.
+- [ ] Remaining: exhaustive Rule 46(5) preference/reserve exceptions, detailed distribution arithmetic, Rule 46A discretion factors and full primary-source amendment-chain review.
