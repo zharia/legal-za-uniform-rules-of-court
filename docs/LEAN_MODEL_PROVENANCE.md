@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 1604 declarations across 132 module/section groups; 122 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 1612 declarations across 133 module/section groups; 123 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -16,8 +16,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 188 |
 | lean/ScheduleFormCatalogue.lean | 188 |
-| lean/LocalDivisionDirectiveModels.lean | 60 |
-| **Total** | **1604** |
+| lean/LocalDivisionDirectiveModels.lean | 68 |
+| **Total** | **1612** |
 
 ## Declaration-by-declaration inventory
 
@@ -2416,4 +2416,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem northern_cape_new_cases_must_be_initiated_online (L453)
 - theorem northern_cape_first_phase_is_motion_limited (L460)
 - theorem northern_cape_legacy_matters_under_three_years_require_upload (L467)
+
+### lean/LocalDivisionDirectiveModels.lean — Free State Practice Directive 1/2021 and Limpopo Practice Directive 6/2022
+
+**Declarations:** 8  
+**Rule/source references:** [Free State Practice Directive 1/2021](https://www.judiciary.org.za/images/Directives/Directives_-_April_2020/High_Court_of_South_Africa/Free_State_Division/Judge_President_Practice_Directive_1-2021.pdf); [Limpopo Practice Directive 6/2022](https://www.judiciary.org.za/images/Directives/Directives_-_April_2020/High_Court_of_South_Africa/Limpopo_Division/Limpopo_Division_of_the_High_Court_Judge_Presidents_Practice_Directive_No.6_of_2022.pdf)
+
+- inductive NcaDefaultJudgmentLocalRoute (L487)
+- def freeStateNcaDefaultJudgmentRoute (L493)
+- def limpopoNcaDefaultJudgmentRoute (L496)
+- theorem free_state_nca_rule31_5_defaults_are_set_down_on_motion_roll (L500)
+- theorem limpopo_nca_rule31_5_default_uses_registrar_without_rule46_property (L503)
+- theorem limpopo_nca_residential_property_is_reserved_to_rule46_process (L509)
+- def freeStateDirective1_2021EffectiveDate (L512)
+- def limpopoDirective6_2022EffectiveDate (L513)
 
