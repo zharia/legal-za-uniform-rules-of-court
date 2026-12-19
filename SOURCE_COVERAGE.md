@@ -15,11 +15,11 @@ conversion and are linked to their Gazette source in the amendment register.
 | 1A | Electronic filing and service definitions (2026 overlay) | GN R.6975/2025 | Partial model |
 | 1B | Electronic filing and service procedures (2026 overlay) | GN R.6975/2025 | Partial model |
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
-| 3 | Registrar’s office hours | 391 | Partial model |
+| 3 | Registrar’s office hours | 391 | Partial Rule3RegistryAccess model |
 | 3A | Admission of advocates | 401 | Partial model |
 | 4 | Service | 461 | Partial model |
 | 4A | Delivery of documents and notices | 739 | Partial model |
-| 5 | Edictal citation | 766 | Partial model |
+| 5 | Edictal citation | 766 | Partial Rule5 leave-route model |
 | 6 | Applications | 792 | Partial model |
 | 7 | Power of attorney | 1019 | Partial model |
 | 8 | Provisional sentence | 1061 | Partial model |
