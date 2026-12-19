@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2054 declarations across 156 module/section groups; 146 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2063 declarations across 157 module/section groups; 147 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 251 |
-| lean/RuleSpecificModels.lean | 1032 |
+| lean/RuleSpecificModels.lean | 1041 |
 | lean/CivilActionSequenceModels.lean | 48 |
 | lean/TrialAndRemedialModels.lean | 235 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2054** |
+| **Total** | **2063** |
 
 ## Declaration-by-declaration inventory
 
@@ -3079,3 +3079,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule34_default_enforcement_requires_five_day_notice (L7353)
 
 **Proof boundary:** models confession signatures/exclusions, non-liquidated default routes and rescission, registrar default judgment/reconsideration, paid-judgment rescission, eligible summary-judgment claims and affidavit/security defences, agreed special cases/separate questions, and settlement offers/tenders, acceptance, default enforcement and without-prejudice confidentiality. Full registrar discretion, all rescission routes, partial summary-judgment orders, Rule 34 costs/address particulars and all exceptions remain open.
+
+### lean/RuleSpecificModels.lean — Rule 34A — interim payments
+
+**Declarations:** 9  
+**Rule/source references:** [Rule 34A, Uniform Rules of Court, source transcription lines 2510–2580](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2510-L2580)
+
+- structure Rule34AInterimPaymentFacts (L7364)
+- def Rule34AApplicationPermitted (L7385)
+- def Rule34AApplicationEvidenceCompliant (L7391)
+- def Rule34AInterimPaymentOrderPermitted (L7395)
+- def Rule34AConfidentialityAndWithdrawal (L7403)
+- def Rule34AFinalAdjustmentPermitted (L7407)
+- theorem rule34a_application_requires_expiry_of_notice_to_defend_period (L7410)
+- theorem rule34a_order_requires_liability_admission_or_judgment_and_means (L7415)
+- theorem rule34a_withdrawal_requires_court_consent (L7422)
+
+**Proof boundary:** captures eligible personal-injury/death claims, expiry of the notice-to-defend period, affidavit/documentary proof, liability-admission or judgment threshold, means/insurance requirement, payment confidentiality, withdrawal consent and adjustment powers. The model does not yet encode every remedial order, interim-payment calculation or interaction with Rule 6 motion procedure.
