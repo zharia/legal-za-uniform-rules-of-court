@@ -12916,6 +12916,33 @@ def Rule15ReviewApplicationValid
     (r.applicantIsPartyToProceedings ∧
       r.noticeServedUnderSubruleTwoOrThree ∧ r.daysAfterService ≤ 20)
 
+def Rule15ReviewOrdersValid
+    (r : Rule15ReviewApplicationAndOrders) : Prop :=
+  ((r.courtSetsAsideOrVariesAdditionOrSubstitution ∨
+      r.courtDismissesApplication ∨
+      r.courtConfirmsAdditionOrSubstitution) →
+    r.applicationDelivered) ∧
+  (r.courtImposesTermsOnAffidavitsPleadingsAdjournmentOrCosts →
+    (r.courtSetsAsideOrVariesAdditionOrSubstitution ∨
+      r.courtDismissesApplication ∨
+      r.courtConfirmsAdditionOrSubstitution))
+
+theorem rule15_review_orders_require_an_application
+    (r : Rule15ReviewApplicationAndOrders)
+    (h : Rule15ReviewOrdersValid r)
+    (horder : r.courtSetsAsideOrVariesAdditionOrSubstitution ∨
+      r.courtDismissesApplication ∨
+      r.courtConfirmsAdditionOrSubstitution) :
+    r.applicationDelivered := h.1 horder
+
+theorem rule15_terms_require_a_review_order
+    (r : Rule15ReviewApplicationAndOrders)
+    (h : Rule15ReviewOrdersValid r)
+    (hterms : r.courtImposesTermsOnAffidavitsPleadingsAdjournmentOrCosts) :
+    r.courtSetsAsideOrVariesAdditionOrSubstitution ∨
+      r.courtDismissesApplication ∨
+      r.courtConfirmsAdditionOrSubstitution := h.2 hterms
+
 def Rule15ReviewNormativeForce : NormativeForce := .discretionary
 
 theorem rule15_review_power_is_discretionary :
@@ -12964,6 +12991,7 @@ def ValidRule15IntegratedPartyChange
   Rule15SubstitutionConsequencesValid p.consequences ∧
   Rule15RepresentativeSuccessionEffectValid p.representative ∧
   Rule15ReviewApplicationValid p.review ∧
+  Rule15ReviewOrdersValid p.review ∧
   Rule15IntegratedPartyChangeCoherent p
 
 theorem rule15_integrated_party_change_preserves_component_obligations
@@ -12974,6 +13002,7 @@ theorem rule15_integrated_party_change_preserves_component_obligations
     Rule15SubstitutionConsequencesValid p.consequences ∧
     Rule15RepresentativeSuccessionEffectValid p.representative ∧
     Rule15ReviewApplicationValid p.review ∧
+    Rule15ReviewOrdersValid p.review ∧
     Rule15IntegratedPartyChangeCoherent p := h
 
 example (n : Rule15SubstitutionNoticeService)
