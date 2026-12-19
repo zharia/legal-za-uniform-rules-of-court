@@ -1430,5 +1430,5 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added deemed-party status, discretionary in-limine status determination, and the private-execution gateway after execution against partnership assets and proof of partner/estoppel status.
 - [x] Added reciprocal firm/partnership and association routes, association particulars timing, Rule 21(4) cross-reference and continuation against association members/servants/agents after dissolution/discontinuance.
 - [x] Added a negative execution-order boundary example.
-- [ ] Validate Rule 14 Lean build and provenance/site checks. The 27 new declarations bring the global inventory to 2687.
+- [x] Rule 14 Lean build passed in [#50506814375](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50506814375); refreshed provenance/Pages checks passed in [#50506839049](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50506839049). The 27 new declarations bring the global inventory to 2687.
 - [ ] Rule 14 remains partial pending integrated case state, explicit status/estoppel proof linkage and adversarial timing/execution/reciprocity tests.
