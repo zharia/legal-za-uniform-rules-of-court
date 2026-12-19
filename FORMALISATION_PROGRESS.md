@@ -2,7 +2,7 @@
 
 **Audit date:** 19 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. The 19 December 2026 continuation has expanded targeted models through Rule 31; the exact Lean provenance inventory now contains 2,796 declarations across seven source modules. This count is an implementation inventory, not a measure of legal completeness.  
-**Lean inventory:** 2,948 declarations across seven modules after the Rule 38 production/commission expansion. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
+**Lean inventory:** 2,954 declarations across seven modules after the Rule 39 trial-order and transcript safeguards. Rule 31's latest Lean and Pages/browser validations passed in runs [#50510255877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510255877) and [#50510319079](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510319079). Rule 32 Lean and Pages/browser validation passed in [#50510659385](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510659385) and [#50510771294](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50510771294). Rule 33 Lean validation is pending.  
 **Outstanding closure:** paragraph-by-paragraph semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -1615,3 +1615,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Separated the Rule 38 thing-production, commission and audiovisual declarations from the Rule 38A referee group. Fourteen existing declarations were reassigned to Rule 38; Rule 38A now correctly contains the five referee-specific declarations.
 - [x] Added a dedicated Rule 38A ontology section distinguishing referee referral from Rule 38 commission evidence. No Lean declarations were added or removed; inventory remains 2,948.
 - [ ] Pages/provenance/browser validation is still running for the Rule 38 and Rule 38A boundary correction.
+
+
+## Rule 39 — trial procedure refinement — 19 December 2026
+
+- [x] Audited the existing 36-declaration trial model against Rule 39(1)–(24).
+- [x] Added explicit limits on the plaintiff's closing reply, the sequencing of non-plaintiff counterclaim defendants and third parties, and the full certification/filing/deemed-correctness path for shorthand/mechanical records and transcripts.
+- [x] Updated the ontology, Rule 39 semantic register, M0 matrix, provenance and exact-count guard. Inventory: 2,954 declarations across seven modules.
+- [ ] Lean compilation and Pages/provenance/browser validation for Rule 39 are pending.
+- [ ] Rule 39 remains Partial pending complete third-party order edge cases, all transcript remedies, statutory/local transfer conditions and adversarial tests.
