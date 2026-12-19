@@ -6934,11 +6934,39 @@ def Rule12InterventionEligible (a : Rule12InterventionApplication) : Prop :=
   a.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant ∧
     a.noticeToAllParties ∧ a.applicationAtAnyStage
 
+/-- Eligibility and notice open the court's discretion; they do not compel leave. -/
 def Rule12CourtMayGrantIntervention (a : Rule12InterventionApplication) : Prop :=
-  Rule12InterventionEligible a → a.courtGrantsLeave
+  Rule12InterventionEligible a
+
+def Rule12LeaveOrderValid (a : Rule12InterventionApplication) : Prop :=
+  a.courtGrantsLeave → Rule12InterventionEligible a
 
 def Rule12AncillaryOrders (a : Rule12InterventionApplication) : Prop :=
   a.courtMakesFurtherProcedureDirections ∨ a.courtMakesCostsOrder
+
+def Rule12AncillaryOrdersValid (a : Rule12InterventionApplication) : Prop :=
+  Rule12AncillaryOrders a → Rule12InterventionEligible a
+
+def Rule12LeaveNormativeForce : NormativeForce := .discretionary
+def Rule12AncillaryOrdersNormativeForce : NormativeForce := .discretionary
+
+theorem rule12_leave_power_is_discretionary :
+    Rule12LeaveNormativeForce = .discretionary := rfl
+
+theorem rule12_ancillary_orders_are_discretionary :
+    Rule12AncillaryOrdersNormativeForce = .discretionary := rfl
+
+theorem rule12_leave_order_requires_eligible_application
+    (a : Rule12InterventionApplication)
+    (h : Rule12LeaveOrderValid a)
+    (hleave : a.courtGrantsLeave) :
+    Rule12InterventionEligible a := h hleave
+
+theorem rule12_ancillary_orders_require_eligible_application
+    (a : Rule12InterventionApplication)
+    (h : Rule12AncillaryOrdersValid a)
+    (horder : Rule12AncillaryOrders a) :
+    Rule12InterventionEligible a := h horder
 
 theorem rule12_intervention_requires_eligibility_notice_and_stage
     (a : Rule12InterventionApplication)
@@ -10495,6 +10523,13 @@ example (a : Rule11ConsolidationApplication)
     Rule11CourtMayDirectFurtherProcedure a ∧
       ¬ a.courtDirectsFurtherProcedure :=
   ⟨horder, hnoFurtherDirection⟩
+
+
+example (a : Rule12InterventionApplication)
+    (heligible : Rule12InterventionEligible a)
+    (hnoLeave : ¬ a.courtGrantsLeave) :
+    Rule12CourtMayGrantIntervention a ∧ ¬ a.courtGrantsLeave :=
+  ⟨heligible, hnoLeave⟩
 
 end SouthAfricanUniformRules
 
