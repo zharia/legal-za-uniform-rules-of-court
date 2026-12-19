@@ -1915,6 +1915,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule42Application (L632)
 - def ValidRule42Application (L639)
 
+**Proof boundary:** this shared model is aligned with the route-specific model in RuleSpecificModels: Rule 42(2) application notice is conditional on an affected-party application; an ambiguous/error/omission variation is confined to the defect; Rule 42(3) notice of the proposed order remains universal.
+
 ### lean/TrialAndRemedialModels.lean — Rule 43 — interim matrimonial relief
 
 **Declarations:** 8  
@@ -3612,26 +3614,26 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rules 42–44 — rescission, matrimonial interim relief and divorce actions
 
-**Declarations:** 17  
+**Declarations:** 20  
 **Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 
-- structure Rule42RescissionVariation (L8672)
+- structure Rule42RescissionVariation (L8671)
 - def Rule42GroundForRelief (L8682)
 - def Rule42ApplicationAndNoticeCompliant (L8690)
 - theorem rule42_ambiguous_order_variation_limited_to_error (L8696)
 - theorem rule42_party_application_requires_notice_to_affected_interests (L8701)
-- theorem rule42_mero_motu_order_still_requires_notice_of_proposed_order (L8706)
-- theorem rule42_mero_motu_route_does_not_require_party_application_notice (L8711)
-- structure Rule43MatrimonialInterimRelief (L8699)
-- def Rule43ReliefWithinScope (L8722)
-- def Rule43ApplicationCompliant (L8728)
-- def Rule43RespondentReplyCompliant (L8735)
-- def Rule43DefaultBar (L8739)
-- def Rule43HearingCompliant (L8742)
-- def Rule43VariationPermitted (L8747)
-- theorem rule43_respondent_reply_due_within_ten_days (L8751)
-- theorem rule43_material_change_allows_variation (L8756)
-- structure Rule44DivorceServiceAndContinuation (L8762)
+- theorem rule42_mero_motu_order_still_requires_notice_of_proposed_order (L8707)
+- theorem rule42_mero_motu_route_does_not_require_party_application_notice (L8712)
+- structure Rule43MatrimonialInterimRelief (L8721)
+- def Rule43ReliefWithinScope (L8744)
+- def Rule43ApplicationCompliant (L8750)
+- def Rule43RespondentReplyCompliant (L8757)
+- def Rule43DefaultBar (L8761)
+- def Rule43HearingCompliant (L8764)
+- def Rule43VariationPermitted (L8769)
+- theorem rule43_respondent_reply_due_within_ten_days (L8773)
+- theorem rule43_material_change_allows_variation (L8778)
+- structure Rule44DivorceServiceAndContinuation (L8784)
 - def Rule44ServiceCompliant (L8771)
 - def Rule44PostponedUndefendedProceedingMayContinue (L8775)
 - theorem rule44_divorce_process_requires_personal_service_or_leave (L8779)
