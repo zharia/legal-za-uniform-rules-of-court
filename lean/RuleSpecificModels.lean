@@ -10598,7 +10598,7 @@ structure Rule7AuthorityToAct where
   proofOfSigningAuthorityProducedToRegistrar : Prop
   registrarNotesProofOnPower : Prop
   stateAttorneyOrDeputyOrProfessionalAssistantActs : Prop
-  writtenInstructionByStateAttorneyOrDeputy : Prop
+  attorneyInstructedInWritingByStateAttorneyOrDeputy : Prop
   stateAttorneyActsInOfficialCapacity : Prop
 
 def Rule7AuthorityDisputeCompliant (a : Rule7AuthorityToAct) : Prop :=
@@ -10622,8 +10622,10 @@ def Rule7PowerExecutionCompliant (a : Rule7AuthorityToAct) : Prop :=
       (a.proofOfSigningAuthorityProducedToRegistrar ∧ a.registrarNotesProofOnPower))
 
 def Rule7StateAttorneyExemption (a : Rule7AuthorityToAct) : Prop :=
-  a.stateAttorneyOrDeputyOrProfessionalAssistantActs →
-    (a.writtenInstructionByStateAttorneyOrDeputy ∧ a.stateAttorneyActsInOfficialCapacity)
+  (a.stateAttorneyOrDeputyOrProfessionalAssistantActs ∧
+    a.stateAttorneyActsInOfficialCapacity) ∨
+  (a.attorneyInstructedInWritingByStateAttorneyOrDeputy ∧
+    a.stateAttorneyActsInOfficialCapacity)
 
 theorem rule7_attorney_appeal_setdown_requires_filed_power
     (a : Rule7AuthorityToAct)
