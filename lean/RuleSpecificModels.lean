@@ -8974,6 +8974,19 @@ def Rule46SaleNoticeAndTimingCompliant (e : Rule46ImmovableExecution) : Prop :=
     e.publicAuctionConducted ∧ e.propertySoldToHighestBidder ∧
     Rule46PreferentSaleGate e
 
+theorem rule46_sale_before_forty_five_days_requires_magistrate_leave
+    (e : Rule46ImmovableExecution)
+    (h : Rule46SaleNoticeAndTimingCompliant e)
+    (hbefore : ¬ e.saleAtLeastFortyFiveDaysAfterAttachmentNotice) :
+    e.specialLeaveOfMagistrateForEarlierSale :=
+  h.1.resolve_left hbefore
+
+theorem rule46_execution_auction_requires_consumer_protection_compliance
+    (e : Rule46ImmovableExecution)
+    (h : Rule46SaleNoticeAndTimingCompliant e) :
+    e.auctionCompliesWithConsumerProtectionAct :=
+  h.2.2.1
+
 def Rule46ConditionsOfSaleCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.conditionsOfSalePreparedThirtyFiveDaysBeforeSale ∧
     e.conditionsOfSaleSubstantiallyForm21AndSubmittedToSheriff ∧
