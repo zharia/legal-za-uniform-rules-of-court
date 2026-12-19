@@ -2775,6 +2775,7 @@ structure Rule39RecordCertificationAndTranscript where
   transcriptDeemedCorrect : Prop
   courtOrdersTranscriptIncorrectOrOtherwise : Prop
   partyAppliesInWritingThroughRegistrarToJudge : Prop
+  judgeOrdersTranscriptionOnPartyApplication : Prop
   transcriptCopySuppliedOnPaymentOfPrescribedFees : Prop
 
 def ValidRule39RecordCertificationAndTranscript
@@ -2787,7 +2788,9 @@ def ValidRule39RecordCertificationAndTranscript
   (r.transcriptDeemedCorrect →
     (r.transcriptPrepared ∧ ¬ r.courtOrdersTranscriptIncorrectOrOtherwise)) ∧
   (r.partyAppliesInWritingThroughRegistrarToJudge →
-    (r.transcriptionRequiredByCourtJudgeOrAppealingParty ∧
-      r.transcriptCopySuppliedOnPaymentOfPrescribedFees))
+    (r.judgeOrdersTranscriptionOnPartyApplication →
+      (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
+        r.transcriptFiledWithRegistrar ∧
+        r.transcriptCopySuppliedOnPaymentOfPrescribedFees)))
 
 end SouthAfricanUniformRules
