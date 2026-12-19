@@ -9412,6 +9412,7 @@ def Rule48SubmissionsSequenceCompliant (r : Rule48TaxationReview) : Prop :=
   (r.partiesElectToMakeWrittenSubmissionsOnStatedCase →
     (r.writtenSubmissionsAddressObjectedOrMeroMotuItems ∧
       r.partiesSubmissionsWithinFifteenDaysOfCaseReceipt ∧
+      r.taxingMasterReceivesWrittenSubmissions ∧
       (r.submissionsIncludeNewGroundsNotRaisedAtTaxation →
         r.newGroundsRelateToObjectedOrMeroMotuItems))) ∧
     (r.taxingMasterReceivesWrittenSubmissions →
