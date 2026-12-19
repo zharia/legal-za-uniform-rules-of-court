@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 2979 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 2983 declarations across 190 module/section groups; 180 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1748 |
+| lean/RuleSpecificModels.lean | 1752 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 376 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **2979** |
+| **Total** | **2983** |
 
 ## Declaration-by-declaration inventory
 
@@ -3614,7 +3614,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rules 42–44 — rescission, matrimonial interim relief and divorce actions
 
-**Declarations:** 22  
+**Declarations:** 26  
 **Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 
 - structure Rule42RescissionVariation (L8671)
@@ -3637,8 +3637,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule43_6_variation_requires_material_change_or_inadequate_contribution (L8793)
 - structure Rule44DivorceServiceAndContinuation (L8800)
 - def Rule44ServiceCompliant (L8809)
-- def Rule44PostponedUndefendedProceedingMayContinue (L8813)
-- theorem rule44_divorce_process_requires_personal_service_or_leave (L8817)
+- def Rule44ContinuationEligible (L8816)
+- def Rule44PostponedUndefendedProceedingMayContinue (L8821)
+- theorem rule44_continuation_requires_undefended_postponed_claim (L8825)
+- theorem rule44_continuation_ineligible_if_defended_or_not_postponed (L8830)
+- theorem rule44_evidence_already_given_does_not_bar_continuation (L8839)
+- theorem rule44_divorce_process_requires_personal_service_or_leave (L8846)
 
 **Proof boundary:** models Rule 42's three grounds, conditional Rule 42(2) application notice and universal Rule 42(3) proposed-order notice; Rule 43 relief categories, Form 17 sworn application, service/address, 10-day reply, automatic bar, mandatory registrar/notice duties and separately represented discretionary evidence, disposition and variation powers; and Rule 44 personal service and continuation of postponed undefended divorce/nullity matters. Detailed Rule 42 procedural remedies, Rule 43 evidence/costs and all exceptions remain open.
 
