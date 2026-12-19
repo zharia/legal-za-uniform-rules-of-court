@@ -7977,9 +7977,11 @@ structure Rule46ImmovableExecution where
   writSubstantiallyInForm20 : Prop
   noticeSubstantiallyInForm20A : Prop
   noticeServedOnOwnerAndRegistrar : Prop
+  propertyOccupiedByPersonOtherThanOwner : Prop
   occupierOtherThanOwnerServed : Prop
   registrarServedByRegisteredPrepaidLetter : Prop
   noticeDrawsAttentionToRule46Subrule8a3 : Prop
+  propertySubjectToPreferentClaim : Prop
   preferentCreditorsAndMunicipalityAndBodyCorporateNotified : Prop
   reservePriceOrNoReserveAgreementWithinTenDays : Prop
   impossibleToNotifyOrNoResponse : Prop
@@ -8013,13 +8015,15 @@ def Rule46AttachmentCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.sheriffOfPropertyDistrictAttaches ∧ e.writSubstantiallyInForm20 ∧
     e.noticeSubstantiallyInForm20A ∧
     e.noticeServedOnOwnerAndRegistrar ∧
-    (e.occupierOtherThanOwnerServed) ∧
-    (e.noticeDrawsAttentionToRule46Subrule8a3)
+    (e.propertyOccupiedByPersonOtherThanOwner →
+      e.occupierOtherThanOwnerServed) ∧
+    e.noticeDrawsAttentionToRule46Subrule8a3
 
 def Rule46PreferentSaleGate (e : Rule46ImmovableExecution) : Prop :=
-  e.preferentCreditorsAndMunicipalityAndBodyCorporateNotified →
-    (e.reservePriceOrNoReserveAgreementWithinTenDays ∨
-      e.impossibleToNotifyOrNoResponse)
+  e.propertySubjectToPreferentClaim →
+    (e.preferentCreditorsAndMunicipalityAndBodyCorporateNotified ∧
+      (e.reservePriceOrNoReserveAgreementWithinTenDays ∨
+        e.impossibleToNotifyOrNoResponse))
 
 def Rule46SaleNoticeAndTimingCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.saleAtLeastFortyFiveDaysAfterAttachmentNotice ∧
@@ -8062,6 +8066,7 @@ theorem rule46_conditions_of_sale_have_staged_deadlines
 structure Rule46AResidentialExecution where
   residentialImmovableProperty : Prop
   courtDeterminesWhetherPrimaryResidence : Prop
+  propertyIsPrimaryResidence : Prop
   courtConsidersAlternativeMeansOfSatisfyingDebt : Prop
   allRelevantFactorsConsidered : Prop
   executionAgainstPrimaryResidenceWarranted : Prop
@@ -8075,9 +8080,18 @@ structure Rule46AResidentialExecution where
   hearingDateStated : Prop
   respondentsGivenTenDaysToFileAffidavit : Prop
   applicantAddressWithin25Km : Prop
+  applicantEmailAvailable : Prop
   applicantEmailProvidedIfAvailable : Prop
+  respondentAddressWithin25Km : Prop
+  respondentEmailAvailable : Prop
+  respondentEmailProvidedIfAvailable : Prop
   hearingAtLeastFiveDaysAfterReplyPeriodExpires : Prop
+  marketValuationApplicable : Prop
   supportingMarketAndMunicipalValuationsFiled : Prop
+  municipalValuationApplicable : Prop
+  mortgageAmountsApplicable : Prop
+  ratesAmountsApplicable : Prop
+  leviesAmountsApplicable : Prop
   mortgageRatesAndLeviesAmountsFiled : Prop
   courtConsidersReservePrice : Prop
   reservePriceFactorsConsidered : Prop
@@ -8097,21 +8111,30 @@ def Rule46AApplicationCompliant (e : Rule46AResidentialExecution) : Prop :=
       e.courtAuthorisesAlternativeService)
 
 def Rule46APrimaryResidenceOrderPermitted (e : Rule46AResidentialExecution) : Prop :=
-  e.courtDeterminesWhetherPrimaryResidence ∧
+  e.residentialImmovableProperty ∧
+    e.courtDeterminesWhetherPrimaryResidence ∧
     e.courtConsidersAlternativeMeansOfSatisfyingDebt ∧
-    (¬ e.residentialImmovableProperty ∨
+    (e.propertyIsPrimaryResidence →
       (e.allRelevantFactorsConsidered ∧ e.executionAgainstPrimaryResidenceWarranted)) ∧
     e.courtOrdersExecutionAgainstProperty ∧
     e.registrarWritIssuedOnlyAfterCourtOrder
 
 def Rule46ARespondentAndHearingCompliant (e : Rule46AResidentialExecution) : Prop :=
   e.hearingDateStated ∧ e.respondentsGivenTenDaysToFileAffidavit ∧
-    e.applicantAddressWithin25Km ∧ e.applicantEmailProvidedIfAvailable ∧
+    e.applicantAddressWithin25Km ∧
+    (e.applicantEmailAvailable → e.applicantEmailProvidedIfAvailable) ∧
+    e.respondentAddressWithin25Km ∧
+    (e.respondentEmailAvailable → e.respondentEmailProvidedIfAvailable) ∧
     e.hearingAtLeastFiveDaysAfterReplyPeriodExpires
 
 def Rule46AEvidenceCompliant (e : Rule46AResidentialExecution) : Prop :=
-  e.supportingMarketAndMunicipalValuationsFiled ∧
-    e.mortgageRatesAndLeviesAmountsFiled
+  (e.marketValuationApplicable →
+    e.supportingMarketAndMunicipalValuationsFiled) ∧
+    (e.municipalValuationApplicable →
+      e.supportingMarketAndMunicipalValuationsFiled) ∧
+    ((e.mortgageAmountsApplicable ∨ e.ratesAmountsApplicable ∨
+      e.leviesAmountsApplicable) →
+        e.mortgageRatesAndLeviesAmountsFiled)
 
 def Rule46AReservePriceAndAuctionReview (e : Rule46AResidentialExecution) : Prop :=
   e.courtConsidersReservePrice ∧ e.reservePriceFactorsConsidered ∧
@@ -8126,11 +8149,12 @@ def Rule46ACourtPowers (e : Rule46AResidentialExecution) : Prop :=
 theorem rule46a_primary_residence_execution_requires_court_order_and_alternatives
     (e : Rule46AResidentialExecution)
     (h : Rule46APrimaryResidenceOrderPermitted e) :
-    e.courtDeterminesWhetherPrimaryResidence ∧
+    e.residentialImmovableProperty ∧
+      e.courtDeterminesWhetherPrimaryResidence ∧
       e.courtConsidersAlternativeMeansOfSatisfyingDebt ∧
       e.courtOrdersExecutionAgainstProperty ∧
       e.registrarWritIssuedOnlyAfterCourtOrder :=
-  ⟨h.1, h.2.1, h.2.2.2.1, h.2.2.2.2⟩
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
     (e : Rule46AResidentialExecution)
