@@ -4299,7 +4299,7 @@ theorem rule54_substituted_service_requires_qualified_recipient
   have hs : Rule54ServiceMethodConditions2026 s :=
     (h.2.2.2.2.2.2.2.2.1)
   simp [Rule54ServiceMethodConditions2026, hm] at hs
-  exact ⟨hs.2.1, hs.2.2⟩
+  exact hs
 
 theorem rule54_affixing_requires_closed_premises
     (s : Rule54CriminalSubpoena2026)
