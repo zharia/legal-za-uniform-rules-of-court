@@ -6694,20 +6694,43 @@ structure Rule17ElectronicServiceElection where
   plaintiffRequestedWrittenConsent : Prop
   defendantGaveWrittenConsent : Prop
   defendantRefusedOrFailedConsent : Prop
+  plaintiffAppliesToCourtForConsent : Prop
   courtGrantsConsentOnApplication : Prop
+  courtSetsJustAndAppropriateTerms : Prop
 
 def Rule17ElectronicExchangePermitted (e : Rule17ElectronicServiceElection) : Prop :=
   (e.plaintiffElectsAlternativeManner → e.preferredMannerStated) ∧
     (e.actionDefended ∧ e.plaintiffRequestedWrittenConsent →
       (e.defendantGaveWrittenConsent ∨
         (e.defendantRefusedOrFailedConsent ∧
-          e.courtGrantsConsentOnApplication)))
+          e.plaintiffAppliesToCourtForConsent ∧
+          e.courtGrantsConsentOnApplication ∧
+          e.courtSetsJustAndAppropriateTerms)))
+
+def Rule17CourtConsentNormativeForce : NormativeForce := .discretionary
+
+theorem rule17_court_consent_power_is_discretionary :
+    Rule17CourtConsentNormativeForce = .discretionary := rfl
 
 theorem rule17_alternative_service_election_requires_specified_method
     (e : Rule17ElectronicServiceElection)
     (h : Rule17ElectronicExchangePermitted e)
     (he : e.plaintiffElectsAlternativeManner) :
     e.preferredMannerStated := h.1 he
+
+theorem rule17_court_ordered_alternative_exchange_requires_application_and_just_terms
+    (e : Rule17ElectronicServiceElection)
+    (h : Rule17ElectronicExchangePermitted e)
+    (hdefended : e.actionDefended)
+    (hrequest : e.plaintiffRequestedWrittenConsent)
+    (hnoConsent : ¬ e.defendantGaveWrittenConsent)
+    (hrefused : e.defendantRefusedOrFailedConsent) :
+    e.plaintiffAppliesToCourtForConsent ∧
+      e.courtGrantsConsentOnApplication ∧
+      e.courtSetsJustAndAppropriateTerms := by
+  rcases h.2 ⟨hdefended, hrequest⟩ with hconsent | hroute
+  · exact False.elim (hnoConsent hconsent)
+  · exact ⟨hroute.2.1, hroute.2.2.1, hroute.2.2.2⟩
 
 /-! ## Rule 18 — general pleading requirements and specialised particulars -/
 
