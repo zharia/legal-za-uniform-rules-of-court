@@ -45,6 +45,10 @@
 | First | 16B | Subpoena in criminal proceedings | None extracted | GN R.7531/2026, GG 54757, effective 3 July 2026 | forms/FORM_16B_CRIMINAL_SUBPOENA.md |
 | First | 21 | Conditions of sale in execution of immovable property (current substituted text) | Rule 46, Rule 46(14) | GN R.5560/2024, GG 51627, effective 27 December 2024 | forms/FORM_21_CURRENT_2024.md |
 
+## Field-schema status
+
+Typed field inventories are now implemented for Forms 1, 2A and 3 from GN R.3397/2023, alongside the existing Form 16B, Form 25 and Form 27 models. Form 2A's 10-day response period and conditional service-address channels are represented. These are selected schemas, not full Schedule validation.
+
 ## Source/version controls
 
 - First Schedule Form 2A (GN R.3397/2023; Rule 46A application) is distinct from First Schedule Form 2(A) (GN R.3/2016; notice of motion).
