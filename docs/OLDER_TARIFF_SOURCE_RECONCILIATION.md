@@ -36,6 +36,10 @@ Discovery references: [LawLibrary/AfricanLII consolidated Rule 34 text](https://
 
 These are annotated consolidations, not the 1969 Gazette itself. They permit a provisional provision-level impact map but do not certify the precise amending language, the initial tariff percentage, commencement mechanics, or all collateral changes. Preserve the original Gazette scan/page-proof blocker.
 
+## Original Gazette locator — 23 April 1982
+
+The [Government Gazette 8169 scan](https://www.lac.org.na/laws/GGsa/rsagg8169.pdf) has been located. Its published index identifies both GN R.773 and GN R.775 under the Justice Department on page 6; the Gazette index is reproduced at [page 22 of the scan](https://www.lac.org.na/laws/GGsa/rsagg8169.pdf#page=22). The notice texts are therefore precisely locatable in the primary Gazette, but the operative page image (p. 6) still needs inspection and transcription before marking either instrument primary-source verified. The original [Gazette 8088 scan](https://www.lac.org.na/laws/GGsa/rsagg8088.pdf) is also identified as the primary-source locator for GN R.500/1982; inspect its notice page before certification.
+
 ## Dated intermediate consolidations — refined impact leads
 
 Two dated annotated versions materially improve the mapping without replacing the original Gazette requirement:
