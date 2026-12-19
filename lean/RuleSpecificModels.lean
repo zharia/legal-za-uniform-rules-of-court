@@ -4665,6 +4665,40 @@ def rule53ReplyAffidavitDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 53 6 10
     "date the applicant is served with the answering affidavit under Rule 6(5)(e)"
 
+def rule53ApplicantAmendmentExpiry (recordAvailable : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule53ApplicantAmendmentDeadlineSpecification
+    recordAvailable 30 .nextCourtDay 15
+
+def rule53OppositionNoticeExpiry (noticeReceived : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule53OppositionNoticeDeadlineSpecification
+    noticeReceived 30 .nextCourtDay 15
+
+def rule53OppositionAffidavitExpiry (subrule4WindowExpiry : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule53OppositionAffidavitDeadlineSpecification
+    subrule4WindowExpiry 45 .nextCourtDay 15
+
+def rule53ReplyAffidavitExpiry (answeringAffidavitServed : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule53ReplyAffidavitDeadlineSpecification
+    answeringAffidavitServed 30 .nextCourtDay 15
+
+theorem rule53_amendment_window_counts_ten_court_days_across_easter :
+    rule53ApplicantAmendmentExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 7 } := by native_decide
+
+theorem rule53_opposition_notice_counts_fifteen_court_days_across_easter :
+    rule53OppositionNoticeExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule53_opposition_affidavit_counts_thirty_court_days_after_amendment_window :
+    rule53OppositionAffidavitExpiry { year := 2026, month := 4, day := 7 } =
+      some { year := 2026, month := 5, day := 21 } := by native_decide
+
+theorem rule53_reply_affidavit_counts_ten_court_days :
+    rule53ReplyAffidavitExpiry { year := 2026, month := 4, day := 7 } =
+      some { year := 2026, month := 4, day := 21 } := by native_decide
+
 structure Rule62CourtFileAndBundle2026 where
   moreThanOneJudgeHearsMatter : Prop
   additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits : Prop
