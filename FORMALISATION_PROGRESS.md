@@ -4,9 +4,9 @@
 - [x] Updated the Rule 53(1) decision-maker scope to distinguish lower courts, tribunals, boards and officers performing judicial, quasi-judicial or administrative functions.
 - [x] Preserved the express requirement that the notice of motion be directed to and served on the decision-maker and all affected parties; the focused service theorem remains in place.
 - [x] Replaced the obsolete Rule 53(3) access abstraction with the 2026 three-channel copy-of-record model: e-Justice where operational and accessible; email where there is no e-Justice access and an email address has been chosen for service; or hard copy on payment of the prescribed copy charge.
-- [x] Modelled the applicant's return of necessary record portions to the registrar through e-Justice, email or hard-copy lodgement, and retained the transcription-costs-in-the-cause rule.
+- [x] Modelled the applicant's return of necessary record portions to the registrar through e-Justice where operational, email or hard-copy lodgement. The return-channel model does not import the separate paragraph (3)(a) access/selected-email conditions into paragraph (3)(b). Transcription costs remain applicant-borne and costs in the cause.
 - [x] Added a theorem extracting the 2026 record-access channel conditions.
-- [ ] Add explicit positive and negative executable witnesses for each access channel and its boundary conditions; audit whether any transitional/operational exceptions require further state.
+- [ ] Add explicit positive and negative executable witnesses for each access channel and its boundary conditions; audit whether any transitional/operational exceptions require further state. Initial CI exposed an extraction-theorem shape mismatch; the theorem was aligned with the full validity conjunction and the return-channel constraints were narrowed to the text of paragraph (3)(b). The corrected build is pending in run #461 / latest commit.
 - [ ] Complete paragraph-level Rule 53(1)(a)–(b), subrules (2)–(7), and the 1967/1987/2015/2023/2026 amendment chain. The present work does not close Rule 53.
 - [ ] Reconcile the updated Rule 53 model with the ontology, provenance index and public guide.
 
