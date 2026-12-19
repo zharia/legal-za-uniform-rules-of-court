@@ -682,7 +682,7 @@ def ValidPreTrialPreparation (p : PreTrialPreparation) : Prop :=
 
 theorem pretrial_minutes_due_at_least_twenty_five_days_before_trial
     (p : PreTrialPreparation) (h : ValidPreTrialPreparation p) :
-    p.daysMinutesBeforeTrial ≥ 25 := h.2.2.2.2
+    p.daysMinutesBeforeTrial ≥ 25 := h.2.2.2
 
 
 structure PreTrialConferenceNoticeSequence where
@@ -8468,14 +8468,14 @@ def Rule45MovableDistributionCompliant (d : Rule45MovableDistribution) : Prop :=
     (d.debtorAppliesForTaxation → d.disallowedCostsRefunded)
 
 structure Rule45ThirdPartyRightsAndSheriffConduct where
-  lienAttachedUnderRule45_8bMutatisMutandis : Prop
+  lienAttachmentCompliantWithRule45_8b : Prop
   thirdPartyRealRightAffectsProperty : Prop
   thirdPartyAgreesToSaleFreeOfRight : Prop
   saleRemainsSubjectToThirdPartyRight : Prop
   sheriffOrPersonOnSheriffsBehalfPurchasesAtSale : Prop
 
 def Rule45ThirdPartyRightsCompliant (r : Rule45ThirdPartyRightsAndSheriffConduct) : Prop :=
-  (r.lienAttachedUnderRule45_8bMutatisMutandis → True) ∧
+  r.lienAttachmentCompliantWithRule45_8b ∧
     (r.thirdPartyRealRightAffectsProperty →
       (r.thirdPartyAgreesToSaleFreeOfRight ∨ r.saleRemainsSubjectToThirdPartyRight)) ∧
     ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale
@@ -8484,7 +8484,7 @@ theorem rule45_surety_undertaking_requires_form19_and_sheriff_satisfaction
     (u : Rule45SecurityUndertaking)
     (h : Rule45SecurityUndertakingCompliant u) :
     u.undertakingSubstantiallyForm19 ∧ u.sheriffSatisfiedWithSurety :=
-  ⟨h.2.2.2.2.2.2, h.2.2.2.2.1⟩
+  ⟨h.2.2.2.2.2, h.2.2.2.2.1⟩
 
 theorem rule45_writ_distribution_preserves_prior_hypothec
     (d : Rule45MovableDistribution)
