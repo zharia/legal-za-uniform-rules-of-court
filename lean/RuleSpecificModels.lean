@@ -14308,5 +14308,19 @@ example : ∃ s : Rule49AppealSecurityApplication2026,
   refine ⟨⟨False, False, False, False, False⟩, ?_, by simp, by simp⟩
   simp [ValidRule49AppealSecurityApplication2026]
 
+/-! Positive and negative witnesses for the Rule 49(6) set-down sequence. -/
+example : ∃ s : Rule49SetDown2026,
+    ValidRule49SetDown2026 s ∧ s.appellantApplied ∧
+    ¬ s.respondentApplied ∧ ¬ s.appealDeemedLapsed := by
+  refine ⟨⟨True, 60, False, 0, False, False⟩, ?_, trivial, by simp, by simp⟩
+  simp [ValidRule49SetDown2026]
+
+example : ∃ s : Rule49SetDown2026,
+    ValidRule49SetDown2026 s ∧ ¬ s.appellantApplied ∧
+    ¬ s.respondentApplied ∧ s.appealDeemedLapsed ∧
+    s.respondentMayApplyForWastedCosts := by
+  refine ⟨⟨False, 0, False, 0, True, True⟩, ?_, by simp, by simp, by simp, trivial⟩
+  simp [ValidRule49SetDown2026]
+
 
 end SouthAfricanUniformRules
