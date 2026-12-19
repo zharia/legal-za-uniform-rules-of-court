@@ -1618,7 +1618,7 @@ example (r : Rule8DefendantResponse)
     (hlate : ¬ r.affidavitDeliveredByNoonOnCourtDayButOneBeforeAppearance) :
     False := by
   have htimely := (h happears).2 haffidavit
-  exact llate htimely
+  exact hlate htimely
 
 /-! ## Rule 11 — consolidation of actions -/
 
