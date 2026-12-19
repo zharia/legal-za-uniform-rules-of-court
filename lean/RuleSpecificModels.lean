@@ -10720,4 +10720,168 @@ theorem rule19_late_notice_after_default_application_carries_costs
   (h hlate) happlication
 
 
+
+/-! ## Rule 38A — court referral to a referee -/
+
+structure Rule38ARefereeReferral where
+  civilProceedings : Prop
+  partiesConsentToReferral : Prop
+  writtenConsentSignedByAllParties : Prop
+  refereeIdentityAndFullNamesSpecified : Prop
+  refereeWorkAddressSpecified : Prop
+  refereeExpertiseSpecified : Prop
+  refereeHourlyOrDailyRatesSpecified : Prop
+  remunerationAgreementSpecified : Prop
+  factualIssuesSuccinctlyIdentified : Prop
+  documentsAndMaterialsIdentified : Prop
+  proposedRefereePowersIdentified : Prop
+  reportTimeframeSpecifiedWhereAppropriate : Prop
+  courtConfirmsRefereePowersInOrder : Prop
+  originalWrittenConsentProvidedToCourt : Prop
+  writtenReasonsForReferralProvided : Prop
+  submissionsExplainRefereeSuitability : Prop
+  refereeWrittenConsentProvided : Prop
+  refereeConfirmsAvailability : Prop
+  refereeConfirmsNecessaryExpertise : Prop
+  partiesAgreedRemuneration : Prop
+  courtAskedToFixRemunerationIfNoAgreement : Prop
+
+def Rule38AReferralPermitted (r : Rule38ARefereeReferral) : Prop :=
+  r.civilProceedings ∧ r.partiesConsentToReferral
+
+def Rule38AWrittenConsentCompliant (r : Rule38ARefereeReferral) : Prop :=
+  r.writtenConsentSignedByAllParties ∧
+    r.refereeIdentityAndFullNamesSpecified ∧ r.refereeWorkAddressSpecified ∧
+    r.refereeExpertiseSpecified ∧ r.refereeHourlyOrDailyRatesSpecified ∧
+    r.remunerationAgreementSpecified ∧ r.factualIssuesSuccinctlyIdentified ∧
+    r.documentsAndMaterialsIdentified ∧ r.proposedRefereePowersIdentified ∧
+    r.reportTimeframeSpecifiedWhereAppropriate
+
+def Rule38AReferralApplicationCompliant (r : Rule38ARefereeReferral) : Prop :=
+  r.originalWrittenConsentProvidedToCourt ∧ r.writtenReasonsForReferralProvided ∧
+    r.submissionsExplainRefereeSuitability ∧ r.refereeWrittenConsentProvided ∧
+    r.refereeConfirmsAvailability ∧ r.refereeConfirmsNecessaryExpertise ∧
+    r.courtConfirmsRefereePowersInOrder
+
+def Rule38ARemunerationCompliant (r : Rule38ARefereeReferral) : Prop :=
+  r.partiesAgreedRemuneration ∨ r.courtAskedToFixRemunerationIfNoAgreement
+
+theorem rule38a_referral_requires_written_party_consent
+    (r : Rule38ARefereeReferral)
+    (h : Rule38AWrittenConsentCompliant r) :
+    r.writtenConsentSignedByAllParties := h.1
+
+theorem rule38a_referee_powers_require_court_confirmation
+    (r : Rule38ARefereeReferral)
+    (h : Rule38AReferralApplicationCompliant r) :
+    r.courtConfirmsRefereePowersInOrder := h.2.2.2.2.2.2.2
+
+/-! ## Rule 39 — trial sequence, default, evidence burdens and record -/
+
+structure Rule39TrialProcedure where
+  trialCalled : Prop
+  plaintiffAppears : Prop
+  defendantAppears : Prop
+  plaintiffBearsBurdenOfProof : Prop
+  debtOrLiquidatedDemand : Prop
+  courtOrdersEvidenceOnLiquidatedDemand : Prop
+  plaintiffDischargesBurden : Prop
+  judgmentGivenForProvedClaim : Prop
+  defendantBarredByPleadingDefault : Prop
+  defaultDulyProved : Prop
+  courtAllowsDefaultingDefendantInInterestsOfJustice : Prop
+  defendantAppearsAndPlaintiffAbsent : Prop
+  defendantLeadsEvidenceForFinalJudgment : Prop
+  defendantSatisfiesCourtForFinalJudgment : Prop
+  absolutionFromInstanceWithCosts : Prop
+  claimInReconventionOrThirdPartyClaim : Prop
+  claimantTreatedAsPlaintiff : Prop
+  defendantToClaimTreatedAsDefendant : Prop
+  defendantAppliesForAbsolutionAtCloseOfPlaintiffCase : Prop
+  defendantAddressesForAbsolution : Prop
+  plaintiffRepliesOnAbsolution : Prop
+  defendantRepliesOnMattersArising : Prop
+  onusRulingRequestedAtOpening : Prop
+  courtRulesOnOnus : Prop
+  courtLaterAltersOnusRulingToPreventInjustice : Prop
+  splitOnusAcrossIssues : Prop
+  plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst : Prop
+  defendantLeadsEvidenceOnDefendantOnusIssues : Prop
+  plaintiffMayLeadRebuttalEvidence : Prop
+  plaintiffAlreadyLedEvidenceOnDefendantOnusIssue : Prop
+  plaintiffMayCrossExamineDefendantWitnesses : Prop
+  plaintiffMayReexamineAfterCrossExamination : Prop
+  recordIncludesJudgmentsEvidenceObjectionsAndProceedings : Prop
+  recordIncludesInspectionAndDemonstrations : Prop
+  recordKeptByCourtApprovedMeans : Prop
+  shorthandOrMechanicalRecordCertifiedAndFiled : Prop
+  transcriptCertifiedByTranscriber : Prop
+  certifiedTranscriptDeemedCorrectUnlessCourtOrdersOtherwise : Prop
+  partyAppliesForTranscriptionThroughRegistrar : Prop
+  transcriptionOrderedByJudge : Prop
+  partyPaysPrescribedTranscriptFees : Prop
+  courtVariesTrialProcedureByOrder : Prop
+  stenographerOrRecorderTakesOath : Prop
+  partiesConsentToTransferToMagistratesCourtBeforeTrial : Prop
+  matterWithinMagistratesCourtJurisdiction : Prop
+  courtPenalisesUnnecessarilyProlongedSuccessfulParty : Prop
+
+def Rule39PlaintiffDefaultRemedy (t : Rule39TrialProcedure) : Prop :=
+  t.trialCalled ∧ t.plaintiffAppears ∧ ¬ t.defendantAppears →
+    (t.plaintiffBearsBurdenOfProof →
+      (t.plaintiffDischargesBurden → t.judgmentGivenForProvedClaim)) ∧
+    (t.debtOrLiquidatedDemand → t.courtOrdersEvidenceOnLiquidatedDemand)
+
+def Rule39DefendantDefaultRestriction (t : Rule39TrialProcedure) : Prop :=
+  (t.defendantBarredByPleadingDefault ∧ t.defaultDulyProved) →
+    (t.courtAllowsDefaultingDefendantInInterestsOfJustice ∨
+      ¬ t.defendantAppears)
+
+def Rule39PlaintiffAbsentRemedyCurrent (t : Rule39TrialProcedure) : Prop :=
+  t.trialCalled ∧ t.defendantAppearsAndPlaintiffAbsent →
+    (t.absolutionFromInstanceWithCosts ∨
+      (t.defendantLeadsEvidenceForFinalJudgment ∧
+        t.defendantSatisfiesCourtForFinalJudgment))
+
+def Rule39SplitOnusCompliant (t : Rule39TrialProcedure) : Prop :=
+  t.splitOnusAcrossIssues →
+    (t.plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst ∧
+      t.defendantLeadsEvidenceOnDefendantOnusIssues ∧
+      (t.plaintiffMayLeadRebuttalEvidence ∨
+        t.plaintiffAlreadyLedEvidenceOnDefendantOnusIssue))
+
+def Rule39TrialRecordCompliant (t : Rule39TrialProcedure) : Prop :=
+  t.recordIncludesJudgmentsEvidenceObjectionsAndProceedings ∧
+    t.recordIncludesInspectionAndDemonstrations ∧
+    t.recordKeptByCourtApprovedMeans ∧
+    (t.shorthandOrMechanicalRecordCertifiedAndFiled →
+      t.transcriptCertifiedByTranscriber) ∧
+    (t.transcriptCertifiedByTranscriber →
+      t.certifiedTranscriptDeemedCorrectUnlessCourtOrdersOtherwise)
+
+def Rule39TranscriptAccessCompliant (t : Rule39TrialProcedure) : Prop :=
+  t.partyAppliesForTranscriptionThroughRegistrar →
+    (t.transcriptionOrderedByJudge ∧ t.partyPaysPrescribedTranscriptFees)
+
+def Rule39TransferAndCostsCompliant (t : Rule39TrialProcedure) : Prop :=
+  (t.partiesConsentToTransferToMagistratesCourtBeforeTrial →
+    t.matterWithinMagistratesCourtJurisdiction) ∧
+    (t.courtPenalisesUnnecessarilyProlongedSuccessfulParty)
+
+theorem rule39_plaintiff_absence_entitles_defendant_to_absolution_or_proved_judgment
+    (t : Rule39TrialProcedure)
+    (h : Rule39PlaintiffAbsentRemedyCurrent t)
+    (hcalled : t.trialCalled)
+    (hdefendant : t.defendantAppearsAndPlaintiffAbsent) :
+    t.absolutionFromInstanceWithCosts ∨
+      (t.defendantLeadsEvidenceForFinalJudgment ∧
+        t.defendantSatisfiesCourtForFinalJudgment) :=
+  h ⟨hcalled, hdefendant⟩
+
+theorem rule39_trial_record_includes_evidence_and_objections
+    (t : Rule39TrialProcedure)
+    (h : Rule39TrialRecordCompliant t) :
+    t.recordIncludesJudgmentsEvidenceObjectionsAndProceedings := h.1
+
+
 end SouthAfricanUniformRules
