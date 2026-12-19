@@ -59,8 +59,8 @@ They have different subrule locations and scopes. The Lean model now has separat
 
 ## 5. Validation evidence
 
-- Full seven-module Lean build and unfinished-proof/axiom guard passed: [workflow #50525666281](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50525666281), including all 19 Lake build jobs.
-- Pages JavaScript/index/navigation/guide/static-asset/legal-source checks, exact 3,005-declaration provenance validation and Chromium desktop/mobile browser acceptance passed: [workflow #50525703604](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50525703604).
+- Full seven-module Lean build and unfinished-proof/axiom guard passed: [workflow #50526097324](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50526097324), including all 19 Lake build jobs.
+- Pages JavaScript/index/navigation/guide/static-asset/legal-source checks, exact 3,005-declaration provenance validation and Chromium desktop/mobile browser acceptance passed: [workflow #50526177927](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50526177927).
 - The only Lean warning is an unrelated pre-existing unused binder at `lean/RuleSpecificModels.lean:6772`.
 
 ## 6. Remaining work
