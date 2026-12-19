@@ -1388,3 +1388,10 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added executable boundary examples for a missing common-question gateway and a separate-trial order without a valid party application.
 - [x] Updated semantic register, master matrix, provenance inventory and declaration guard to 2,618 declarations.
 - [ ] Validate Rule 10 additions in Lean CI and the updated provenance checker; Rule 10 remains partial pending complete paragraph-level costs/remedy edge cases and adversarial tests.
+
+
+## Rule 11 discretion correction — 19 December 2026
+
+- [x] Corrected the semantics of the Rule 11(1)(c) powers. Consolidation makes further-procedure directions and a single judgment available; it does not compel either outcome.
+- [x] Added explicit discretionary normative-force declarations and consistency predicates requiring any actual further direction or single judgment to follow a consolidation order.
+- [ ] Validate the Rule 11 correction in Lean CI and refresh the Pages/provenance checks. Rule 11 remains partial.
