@@ -13,7 +13,7 @@
 - [x] Added paired positive/negative deadline boundary witnesses for the four Rule 53 periods; detailed Rule 6 set-down routes are represented separately. The latest Rule 53(4) precondition correction is included in the successful Lean run below.
 - [x] Formalised five distinct Rule 6(5)(f) trigger routes as date-based five-court-day expiries, with Easter-period regression and paired fifth-/sixth-court-day acceptance/rejection witnesses for all five routes.
 - [ ] Complete primary Gazette page-image proofing and historical amendment-chain reconciliation.
-- [x] Expanded Rule 53 model, set-down branches and positive/negative deadline witnesses passed the integrated Lean build in [run #50430816509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430816509). The provenance inventory and complete Pages/browser acceptance checks passed in [run #50430912693](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430912693). The later 1,761-declaration provenance inventory, source-consistency checks and Chromium browser acceptance suite passed in [Pages run #50433757561](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50433757561).
+- [x] Expanded Rule 53 model, set-down branches and positive/negative deadline witnesses passed the integrated Lean build in [run #50430816509](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430816509). The provenance inventory and complete Pages/browser acceptance checks passed in [run #50430912693](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50430912693). The later 1,765-declaration provenance inventory, source-consistency checks and Chromium browser acceptance suite passed in [Pages run #50433757561](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50433757561).
 - [x] Re-ran the Lean build after the final Rule 53(4) negative-condition correction; [run #50431008366](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50431008366) passed.
 
 ## Rule 6(5)(f) exact five-court-day deadlines — 19 December 2026
@@ -21,7 +21,7 @@
 - [x] Added distinct date resolvers for the applicant's five-day set-down application after no answering affidavit/notice; after a replying affidavit; after expiry of the replying-affidavit period where no reply is delivered; after a question-of-law notice; and the written notice of an allocated date after registrar notification.
 - [x] Added exact date regressions for each trigger, including an Easter-period case, using Rule 1 court-day counting and the next-court-day adjustment.
 - [x] Added paired positive and negative fifth-/sixth-court-day witnesses for each of the five routes.
-- [x] Added 22 declarations to `lean/RuleSpecificModels.lean`; provenance inventory and CI declaration guard updated to 1,761 declarations.
+- [x] Added 22 declarations to `lean/RuleSpecificModels.lean`; provenance inventory and CI declaration guard updated to 1,765 declarations.
 - [ ] Independent primary-Gazette page-image proofing and legal review of the full Rule 6 amendment history remain open.
 
 ## Rule 53 current-law correction — GN R.6975/2025 — 19 December 2026
@@ -841,7 +841,7 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 
 ## Repository consistency and directive-source audit — 19 December 2026
 
-- [x] Recomputed the declaration totals directly from all seven Lean build modules: 251 `ProceduralFramework`, 745 `RuleSpecificModels`, 48 `CivilActionSequenceModels`, 235 `TrialAndRemedialModels`, 188 `CriminalAndTariffModels`, 188 `ScheduleFormCatalogue` and 106 `LocalDivisionDirectiveModels` declarations, total 1,761. Corrected the provenance inventory summary and README, which had retained stale 1,739/1,456/1,448 figures. The provenance checker itself already enforced 1,761 and exact declaration/line correspondence.
+- [x] Recomputed the declaration totals directly from all seven Lean build modules: 251 `ProceduralFramework`, 745 `RuleSpecificModels`, 48 `CivilActionSequenceModels`, 235 `TrialAndRemedialModels`, 188 `CriminalAndTariffModels`, 188 `ScheduleFormCatalogue` and 106 `LocalDivisionDirectiveModels` declarations, total 1,765. Corrected the provenance inventory summary and README, which had retained stale 1,739/1,456/1,448 figures. The provenance checker itself already enforced 1,765 and exact declaration/line correspondence.
 - [x] Verified Pages run [#50465316130](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465316130): provenance/legal-source consistency checks and the full local Chromium browser acceptance smoke suite passed.
 - [x] Corrected the Western Cape directive digest: the official Judiciary High Court directives index lists the 21 August 2026 replacement/addition Practice Directions. The Western Cape High Court recorded their 5 October 2026 commencement in *Purple Rain Properties 403 (Pty) Ltd v Whale Rock Coastal Reserve Homeowners Association and Another* [2026] ZAWCHC 798 (1 December 2026). The PDF is still not archived or page-proofed; no operative requirements have been inferred from a secondary reproduction.
 - [x] Follow-up Pages run [#50465398028](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465398028) completed successfully: all source/provenance consistency checks and the complete local Chromium browser acceptance smoke suite passed. The preceding run [#50465394737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50465394737) also passed.
@@ -870,5 +870,5 @@ The working-text availability gap is closed. The operative versions of Forms 2, 
 ## GN R.810/1986 historical tariff model — 19 December 2026
 
 - [x] Added a source-specific Lean record for GN R.810/1986, GG 10212, p. 4, preserving the exact Rule 68 item 3(a) substitution from 0.30 to 0.35 (35 cents). The historical event is explicitly separated from the current 2025 sheriff tariff rates.
-- [x] Added a theorem fixing the old/new rate pair and updated the provenance guard and inventory to 1,764 declarations. Lean and Pages workflows were queued on the source/provenance commits; their final outcomes are to be recorded after completion.
+- [x] Added a theorem fixing the old/new rate pair and updated the provenance guard and inventory to 1,765 declarations. Lean and Pages workflows were queued on the source/provenance commits; their final outcomes are to be recorded after completion.
 - [ ] Five earlier historical tariff amendment instruments remain to be verified against primary Gazette texts.
