@@ -5255,3 +5255,125 @@ def ValidRule41AMediationElectionNotice2025
 
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 6(5)(f) — five-court-day allocation and notice deadlines
+
+The five-day periods are distinct from the underlying affidavit periods.
+Each trigger below is the event specified by the relevant limb of Rule
+6(5)(f): expiry of the answering-affidavit period; delivery of a replying
+affidavit; expiry of the replying-affidavit period where no reply is delivered;
+delivery of a question-of-law notice; or registrar notification of the
+allocated hearing date. Rule 1 supplies the default court-day computation.
+-/
+
+def rule6FiveCourtDayDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 6 5 5
+    "the event specified by the applicable limb of Rule 6(5)(f)"
+
+def rule6NoAnswerSetDownApplicationExpiry (answeringPeriodExpiry : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule6FiveCourtDayDeadlineSpecification
+    answeringPeriodExpiry 30 .nextCourtDay 15
+
+def rule6AfterReplySetDownApplicationExpiry (replyingAffidavitDelivered : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule6FiveCourtDayDeadlineSpecification
+    replyingAffidavitDelivered 30 .nextCourtDay 15
+
+def rule6NoReplySetDownApplicationExpiry (replyingPeriodExpiry : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule6FiveCourtDayDeadlineSpecification
+    replyingPeriodExpiry 30 .nextCourtDay 15
+
+def rule6QuestionOfLawSetDownApplicationExpiry (questionOfLawNoticeDelivered : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule6FiveCourtDayDeadlineSpecification
+    questionOfLawNoticeDelivered 30 .nextCourtDay 15
+
+def rule6AllocatedDateNoticeExpiry (registrarNotification : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule6FiveCourtDayDeadlineSpecification
+    registrarNotification 30 .nextCourtDay 15
+
+def rule6FiveDayDeadlineSatisfied (triggerDate deliveryDate : GregorianDate)
+    (searchFuel adjustmentFuel : Nat) : Bool :=
+  match resolveSouthAfricanDeadlineExpiry rule6FiveCourtDayDeadlineSpecification
+      triggerDate searchFuel .nextCourtDay adjustmentFuel with
+  | none => false
+  | some deadline => gregorianDateOnOrBefore deliveryDate deadline
+
+theorem rule6_no_answer_setdown_window_is_five_court_days :
+    rule6NoAnswerSetDownApplicationExpiry
+      { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 3, day := 27 } := by native_decide
+
+theorem rule6_after_reply_setdown_window_counts_easter_correctly :
+    rule6AfterReplySetDownApplicationExpiry
+      { year := 2026, month := 4, day := 1 } =
+      some { year := 2026, month := 4, day := 10 } := by native_decide
+
+theorem rule6_no_reply_setdown_window_is_five_court_days :
+    rule6NoReplySetDownApplicationExpiry
+      { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 3, day := 27 } := by native_decide
+
+theorem rule6_question_of_law_setdown_window_is_five_court_days :
+    rule6QuestionOfLawSetDownApplicationExpiry
+      { year := 2026, month := 4, day := 7 } =
+      some { year := 2026, month := 4, day := 14 } := by native_decide
+
+theorem rule6_allocated_date_notice_window_is_five_court_days :
+    rule6AllocatedDateNoticeExpiry
+      { year := 2026, month := 3, day := 20 } =
+      some { year := 2026, month := 3, day := 27 } := by native_decide
+
+theorem rule6_no_answer_setdown_accepts_fifth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 3, day := 27 } 30 15 = true := by native_decide
+
+theorem rule6_no_answer_setdown_rejects_sixth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 3, day := 30 } 30 15 = false := by native_decide
+
+theorem rule6_after_reply_accepts_fifth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 4, day := 1 }
+      { year := 2026, month := 4, day := 10 } 30 15 = true := by native_decide
+
+theorem rule6_after_reply_rejects_sixth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 4, day := 1 }
+      { year := 2026, month := 4, day := 13 } 30 15 = false := by native_decide
+
+theorem rule6_no_reply_accepts_fifth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 3, day := 27 } 30 15 = true := by native_decide
+
+theorem rule6_no_reply_rejects_sixth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 3, day := 30 } 30 15 = false := by native_decide
+
+theorem rule6_question_of_law_accepts_fifth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 4, day := 7 }
+      { year := 2026, month := 4, day := 14 } 30 15 = true := by native_decide
+
+theorem rule6_question_of_law_rejects_sixth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 4, day := 7 }
+      { year := 2026, month := 4, day := 15 } 30 15 = false := by native_decide
+
+theorem rule6_allocated_date_notice_accepts_fifth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 3, day := 27 } 30 15 = true := by native_decide
+
+theorem rule6_allocated_date_notice_rejects_sixth_court_day :
+    rule6FiveDayDeadlineSatisfied
+      { year := 2026, month := 3, day := 20 }
+      { year := 2026, month := 3, day := 30 } 30 15 = false := by native_decide
