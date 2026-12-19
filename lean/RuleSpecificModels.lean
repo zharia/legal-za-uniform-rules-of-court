@@ -12346,6 +12346,38 @@ theorem rule16_timely_new_address_must_be_notified_to_registrar_and_parties
     r.formerClientNotifiesRegistrarAndAllOtherPartiesOfNewAddress :=
   (h hceases).1 htimely
 
+example (r : Rule16RepresentationStatus)
+    (h : Rule16ServiceAddressEffect r)
+    (hnotice : r.newServiceAddressNoticeReceived)
+    (hprior : r.priorServiceDulyEffectedElsewhere)
+    (hnotValid : ¬ r.priorServiceRemainsValid)
+    (hnoCourtOrder : ¬ r.courtOrdersOtherwiseOnPriorServiceValidity) :
+    False := by
+  rcases rule16_service_address_change_preserves_prior_valid_service
+      r h hnotice hprior with ⟨_, hpriorRoute⟩
+  rcases hpriorRoute with hvalid | horder
+  · exact hnotValid hvalid
+  · exact hnoCourtOrder horder
+
+example (r : Rule16RepresentationStatus)
+    (h : Rule16AttorneyWithdrawalNoticeCompliant r)
+    (hceases : r.attorneyCeasesToAct)
+    (hfax : r.withdrawalNoticeSentByFaxOrEmail)
+    (hnotRule4A : ¬ r.faxOrEmailNoticeCompliesWithRule4A) :
+    False :=
+  hnotRule4A (rule16_fax_or_email_withdrawal_notice_requires_rule4a
+    r h hceases hfax)
+
+example (r : Rule16RepresentationStatus)
+    (h : Rule16FormerClientAddressAndCosts r)
+    (hceases : r.attorneyCeasesToAct)
+    (htimely : r.formerClientNewAddressWithinTenDays)
+    (hnotNotified : ¬ r.formerClientNotifiesRegistrarAndAllOtherPartiesOfNewAddress) :
+    False :=
+  hnotNotified (rule16_timely_new_address_must_be_notified_to_registrar_and_parties
+    r h hceases htimely)
+
+
 
 
 
