@@ -6527,6 +6527,231 @@ theorem rule14_dissolution_does_not_terminate_proceedings
   h hdissolved
 
 
+
+/-! ## Rules 20–25 — declaration, particulars, plea, exceptions and reconvention -/
+
+structure Rule20DeclarationDuty where
+  claimIsDebtOrLiquidatedDemand : Prop
+  defendantDeliveredNoticeToDefend : Prop
+  summonsIsCombined : Prop
+  plaintiffReceivedNotice : Prop
+  daysAfterReceipt : Nat
+  declarationDelivered : Prop
+  natureOfClaimStated : Prop
+  legalConclusionsStated : Prop
+  reliefPrayedFor : Prop
+  separateDistinctClaimsAndFacts : Prop
+
+def Rule20DeclarationRequired (d : Rule20DeclarationDuty) : Prop :=
+  d.claimIsDebtOrLiquidatedDemand ∧
+    d.defendantDeliveredNoticeToDefend ∧ ¬ d.summonsIsCombined
+
+def Rule20DeclarationCompliant (d : Rule20DeclarationDuty) : Prop :=
+  Rule20DeclarationRequired d →
+    (d.daysAfterReceipt ≤ 15 ∧ d.declarationDelivered ∧
+      d.natureOfClaimStated ∧ d.legalConclusionsStated ∧
+      d.reliefPrayedFor ∧ d.separateDistinctClaimsAndFacts)
+
+theorem rule20_declaration_due_within_fifteen_days
+    (d : Rule20DeclarationDuty)
+    (h : Rule20DeclarationCompliant d)
+    (hrequired : Rule20DeclarationRequired d) :
+    d.daysAfterReceipt ≤ 15 := (h hrequired).1
+
+structure Rule21FurtherParticulars where
+  pleadingsClosed : Prop
+  atLeastTwentyDaysBeforeTrial : Prop
+  strictlyNecessaryForTrialPreparation : Prop
+  requestDelivered : Prop
+  replyDeliveredWithinTenDays : Prop
+  requestAndReplyProperlySigned : Prop
+  requestedPartyFailedOrInsufficientlyReplied : Prop
+  courtOrdersDeliveryOrDismissalOrStrikeOut : Prop
+  requestUnnecessary : Prop
+  courtDisallowsUnnecessaryCosts : Prop
+
+def Rule21RequestPermitted (p : Rule21FurtherParticulars) : Prop :=
+  p.pleadingsClosed ∧ p.atLeastTwentyDaysBeforeTrial ∧
+    p.strictlyNecessaryForTrialPreparation
+
+def Rule21ReplyCompliant (p : Rule21FurtherParticulars) : Prop :=
+  p.requestDelivered → p.replyDeliveredWithinTenDays
+
+def Rule21CourtApplicationAvailable (p : Rule21FurtherParticulars) : Prop :=
+  p.requestedPartyFailedOrInsufficientlyReplied →
+    p.courtOrdersDeliveryOrDismissalOrStrikeOut
+
+theorem rule21_further_particulars_are_limited_to_strict_trial_necessity
+    (p : Rule21FurtherParticulars)
+    (h : Rule21RequestPermitted p) :
+    p.pleadingsClosed ∧ p.atLeastTwentyDaysBeforeTrial ∧
+      p.strictlyNecessaryForTrialPreparation := h
+
+theorem rule21_reply_due_within_ten_days
+    (p : Rule21FurtherParticulars)
+    (h : Rule21ReplyCompliant p)
+    (hr : p.requestDelivered) :
+    p.replyDeliveredWithinTenDays := h hr
+
+structure Rule22PleaFacts where
+  defendantDeliveredNoticeToDefend : Prop
+  declarationServed : Prop
+  combinedSummons : Prop
+  daysAfterRelevantServiceOrNotice : Nat
+  pleaOrExceptionOrStrikeOutDelivered : Prop
+  materialFactsAdmittedOrDeniedOrConfessedAndAvoided : Prop
+  unadmittedFactsIdentifiedAndExtentSpecified : Prop
+  defendantMaterialFactsClearlyAndConciselyStated : Prop
+  everyAllegationAdmittedOrDeniedOrNotAdmitted : Prop
+  necessaryExplanationOrQualificationOfDenialStated : Prop
+  reconventionClaimWouldExtinguishPlaintiffClaim : Prop
+  postponementRequested : Prop
+  courtOrdersOtherwise : Prop
+
+def Rule22PleaDue (p : Rule22PleaFacts) : Prop :=
+  p.defendantDeliveredNoticeToDefend →
+    ((p.declarationServed ∧ ¬ p.combinedSummons) ∨ p.combinedSummons →
+      (p.daysAfterRelevantServiceOrNotice ≤ 20 ∧
+        p.pleaOrExceptionOrStrikeOutDelivered))
+
+def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
+  p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∧
+    p.unadmittedFactsIdentifiedAndExtentSpecified ∧
+    p.defendantMaterialFactsClearlyAndConciselyStated ∧
+    p.everyAllegationAdmittedOrDeniedOrNotAdmitted ∧
+    p.necessaryExplanationOrQualificationOfDenialStated
+
+def Rule22ReconventionPostponement (p : Rule22PleaFacts) : Prop :=
+  p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
+    p.postponementRequested ∧ ¬ p.courtOrdersOtherwise
+
+theorem rule22_plea_requires_material_facts_and_responses
+    (p : Rule22PleaFacts)
+    (h : Rule22PleaContentCompliant p) :
+    p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∧
+      p.unadmittedFactsIdentifiedAndExtentSpecified ∧
+      p.defendantMaterialFactsClearlyAndConciselyStated := ⟨h.1, h.2.1, h.2.2.1⟩
+
+structure Rule23ExceptionOrStrikeOut where
+  pleadingVagueOrEmbarrassing : Prop
+  pleadingLacksNecessaryAverments : Prop
+  pleadingContainsScandalousVexatiousOrIrrelevantMatter : Prop
+  withinPeriodForSubsequentPleading : Prop
+  noticeOfVaguenessDeliveredWithinTenDays : Prop
+  opportunityToRemoveWithinFifteenDays : Prop
+  exceptionDeliveredWithinTenDaysAfterReply : Prop
+  exceptionDeliveredWithinFifteenDaysAfterReplyDue : Prop
+  exceptionSetDownWithinFifteenDays : Prop
+  strikeOutNoticeDeliveredWithinTenDays : Prop
+  opportunityToRemoveWithinFifteenDaysOfNotice : Prop
+  prejudiceIfMatterNotStruck : Prop
+  groundsClearlyAndConciselyStated : Prop
+
+def Rule23ExceptionGround (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  e.pleadingVagueOrEmbarrassing ∨ e.pleadingLacksNecessaryAverments
+
+def Rule23VaguenessNoticeCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  e.pleadingVagueOrEmbarrassing →
+    (e.noticeOfVaguenessDeliveredWithinTenDays ∧
+      e.opportunityToRemoveWithinFifteenDays)
+
+def Rule23ExceptionTimingCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  e.exceptionDeliveredWithinTenDaysAfterReply ∨
+    e.exceptionDeliveredWithinFifteenDaysAfterReplyDue
+
+def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
+    e.strikeOutNoticeDeliveredWithinTenDays ∧
+    e.opportunityToRemoveWithinFifteenDaysOfNotice ∧
+    e.prejudiceIfMatterNotStruck
+
+theorem rule23_vague_exception_requires_prior_opportunity
+    (e : Rule23ExceptionOrStrikeOut)
+    (h : Rule23VaguenessNoticeCompliant e)
+    (hvague : e.pleadingVagueOrEmbarrassing) :
+    e.noticeOfVaguenessDeliveredWithinTenDays ∧
+      e.opportunityToRemoveWithinFifteenDays := h hvague
+
+theorem rule23_strike_out_requires_prejudice
+    (e : Rule23ExceptionOrStrikeOut)
+    (h : Rule23StrikeOutCompliant e) :
+    e.prejudiceIfMatterNotStruck := h.2.2.2
+
+structure Rule24ReconventionClaim where
+  defendantCounterclaims : Prop
+  claimMaterialFactsComplyWithRules18And20 : Prop
+  deliveredWithPlea : Prop
+  plaintiffAgreesToLaterDelivery : Prop
+  courtAllowsLaterDelivery : Prop
+  separatelyDocumentedOrClearlyHeaded : Prop
+  courtLeaveToJoinOtherPersons : Prop
+  otherPersonsJoinedWithPlaintiff : Prop
+  conditionalOnConventionClaimOrDefenceFailing : Prop
+  rule24RequirementsComplied : Prop
+
+def Rule24DeliveryPermitted (r : Rule24ReconventionClaim) : Prop :=
+  r.deliveredWithPlea ∨ r.plaintiffAgreesToLaterDelivery ∨
+    r.courtAllowsLaterDelivery
+
+def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
+  r.defendantCounterclaims ∧
+    r.claimMaterialFactsComplyWithRules18And20 ∧
+    Rule24DeliveryPermitted r ∧
+    r.separatelyDocumentedOrClearlyHeaded ∧
+    (r.otherPersonsJoinedWithPlaintiff → r.courtLeaveToJoinOtherPersons)
+
+theorem rule24_reconvention_requires_rules18_and20_particulars
+    (r : Rule24ReconventionClaim)
+    (h : Rule24ReconventionCompliant r) :
+    r.claimMaterialFactsComplyWithRules18And20 := h.2.1
+
+theorem rule24_joining_other_persons_requires_leave
+    (r : Rule24ReconventionClaim)
+    (h : Rule24ReconventionCompliant r)
+    (hjoin : r.otherPersonsJoinedWithPlaintiff) :
+    r.courtLeaveToJoinOtherPersons := h.2.2.2.2 hjoin
+
+structure Rule25ReplicationSequence where
+  pleaServed : Prop
+  daysAfterPlea : Nat
+  replicationNecessary : Prop
+  replicationDelivered : Prop
+  pleaInReconventionExists : Prop
+  pleaToReconventionDelivered : Prop
+  daysAfterPleaInReconvention : Nat
+  furtherPleadingDelivered : Prop
+  daysAfterOpposingPleading : Nat
+  mereJoinderOfIssueOrBareDenialOnly : Prop
+
+def Rule25InitialResponseCompliant (r : Rule25ReplicationSequence) : Prop :=
+  r.pleaServed →
+    (r.daysAfterPlea ≤ 15 ∧
+      (¬ r.replicationNecessary ∨ r.replicationDelivered) ∧
+      (¬ r.pleaInReconventionExists ∨ r.pleaToReconventionDelivered))
+
+def Rule25FurtherPleadingCompliant (r : Rule25ReplicationSequence) : Prop :=
+  (r.pleaInReconventionExists →
+    r.daysAfterPleaInReconvention ≤ 10) ∧
+    (r.furtherPleadingDelivered → r.daysAfterOpposingPleading ≤ 10)
+
+theorem rule25_replication_or_plea_in_reconvention_due_within_fifteen_days
+    (r : Rule25ReplicationSequence)
+    (h : Rule25InitialResponseCompliant r)
+    (hp : r.pleaServed) :
+    r.daysAfterPlea ≤ 15 := (h hp).1
+
+theorem rule25_replication_not_required_for_bare_joinder_of_issue
+    (r : Rule25ReplicationSequence)
+    (h : Rule25InitialResponseCompliant r)
+    (hp : r.pleaServed)
+    (hbare : r.mereJoinderOfIssueOrBareDenialOnly)
+    (hnotrequired : ¬ r.replicationNecessary) :
+    ¬ r.replicationDelivered := by
+  intro hdel
+  have hneed := (h hp).2.1
+  exact hneed (False.elim (hnotrequired hneed))
+
+
 end SouthAfricanUniformRules
 
 
