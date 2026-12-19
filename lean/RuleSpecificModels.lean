@@ -3631,6 +3631,7 @@ structure Rule49SpecialCaseAppeal2026 where
   appealSubmittedAsSpecialCase : Prop
   onlyNecessaryRecordPortionsDelivered : Prop
   courtOrdersWholeRecordMadeAvailable : Prop
+  wholeRecordMadeAvailable : Prop
 
 def ValidRule49SpecialCaseAppeal2026
     (s : Rule49SpecialCaseAppeal2026) : Prop :=
@@ -3638,7 +3639,7 @@ def ValidRule49SpecialCaseAppeal2026
     (s.appealSubmittedAsSpecialCase ∧
       s.onlyNecessaryRecordPortionsDelivered)) ∧
   (s.courtOrdersWholeRecordMadeAvailable →
-    s.courtOrdersWholeRecordMadeAvailable)
+    s.wholeRecordMadeAvailable)
 
 theorem rule49_special_case_requires_point_of_law_and_party_agreement
     (s : Rule49SpecialCaseAppeal2026)
@@ -3653,7 +3654,7 @@ theorem rule49_court_may_require_whole_record_in_special_case
     (s : Rule49SpecialCaseAppeal2026)
     (h : ValidRule49SpecialCaseAppeal2026 s)
     (hCourtOrders : s.courtOrdersWholeRecordMadeAvailable) :
-    s.courtOrdersWholeRecordMadeAvailable := h.2 hCourtOrders
+    s.wholeRecordMadeAvailable := h.2 hCourtOrders
 
 
 
