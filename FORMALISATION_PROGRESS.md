@@ -891,3 +891,13 @@ Inspected the English text of Government Gazette 10958, 2 October 1987, p. 34. C
 The 91-identifier semantic register is now committed at `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. It is an inventory and acceptance contract, not a claim that the 91 Rules are complete. It records each Rule's baseline source location/overlay, structural marker inventory, existing Lean coverage (partial only), and version qualification. The register makes explicit that no Rule may be marked complete without clause-level source traceability, exception/deadline/consequence modelling, negative and boundary tests, and independent practitioner review.
 
 GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 34, clause 42 substitutes Rule 70(10) with a 35% increase excluding tariff Section I; clause 43(2) makes that substitution effective 2 November 1987. The remaining historical tariff-source gaps are five: R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985. This does not close full amendment-chain verification across all 91 Rules.
+
+
+### Rule 2 semantic formalisation and source verification — 19 December 2026
+
+- [x] Checked the current substituted Rule 2(1)–(5) text against GN R.1343/2019, GG 42773, Gazette pp. 30–31, using the official Department of Justice Gazette PDF. The notice identifies commencement on 22 November 2019.
+- [x] Added `Rule2CourtSittings` and `ValidRule2CourtSittings` in `lean/RuleSpecificModels.lean`. The model distinguishes Chief Justice determination and cumulative notice duties; forward commencement and backward expiry adjustment on non-court days; recess suspension with minimum judicial availability; Judge President-directed sittings; and conditional time/place powers, including recess and the Superior Courts Act 2013 s 6(7) route.
+- [x] Added theorem projections for each major obligation/power and explicit discretionary-power predicates. Court-day arithmetic is deliberately delegated to Rule 1 and the public-holiday calendar rather than duplicated.
+- [x] Updated the 91-Rule semantic register, declaration-level provenance inventory, module README, completion boundary and CI count guard. The seven-module Lean declaration inventory now contains 1,783 declarations, including 761 in `RuleSpecificModels.lean`.
+- [ ] Rule 2 remains partial: verify the pre-2019 amendment chain (including GN R.235/1966) from each original Gazette, integrate the term-date adjustment with the shared court-day calculator, and add explicit positive/negative countermodel tests. Do not mark Rule 2 complete.
+- [ ] Full semantic formalisation and source verification for the other Rule identifiers remains outstanding.
