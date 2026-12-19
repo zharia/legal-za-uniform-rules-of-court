@@ -9373,6 +9373,33 @@ def Rule45MovableSaleCompliant (s : Rule45MovableSale) : Prop :=
         s.auctionCompliesWithConsumerProtectionAct)) ∧
     s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale
 
+theorem rule45_sale_requires_fifteen_day_notice_to_other_sheriffs
+    (s : Rule45MovableSale)
+    (h : Rule45MovableSaleCompliant s) :
+    s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale :=
+  h.2.2.2
+
+theorem rule45_perishable_sale_route_does_not_require_public_auction_or_cpa :
+    ∃ s : Rule45MovableSale,
+      Rule45MovableSaleCompliant s ∧ s.perishables ∧
+        ¬ s.auctionCompliesWithConsumerProtectionAct := by
+  refine ⟨{
+    propertyAttached := True
+    saleSubjectToRule58 := False
+    saleByPublicAuctionWherePracticable := False
+    highestBidder := False
+    dueAdvertisementByExecutionCreditor := False
+    atLeastFifteenDaysFromSeizure := False
+    perishables := True
+    debtorConsentsToImmediateSale := True
+    creditorIndemnifiesSheriff := False
+    perishableSaleConductedInExpedientManner := True
+    sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := True
+    auctionCompliesWithConsumerProtectionAct := False
+    electronicPlatformUsedSimultaneouslyWithPhysicalAuction := False
+  }, ?_⟩
+  simp [Rule45MovableSaleCompliant]
+
 structure Rule45IncorporealAttachment where
   assetIsLeaseOrMoneySecurity : Prop
   noticeToRelevantObligorAndCounterparty : Prop
@@ -9587,6 +9614,12 @@ theorem rule45_lien_attachment_requires_notice_to_debtor_and_lienholder
     a.noticeWithWarrantServedOnExecutionDebtor ∧
       a.noticeWithWarrantServedOnLienHolder :=
   ⟨h.2.1, h.2.2⟩
+
+theorem rule45_distribution_requires_ten_day_notice_independent_of_writs
+    (d : Rule45MovableDistribution)
+    (h : Rule45MovableDistributionCompliant d) :
+    d.otherSheriffsSentSaleNoticeAtLeastTenDaysBefore :=
+  h.2.2.1
 
 structure Rule45ThirdPartyRightsAndSheriffConduct where
   lienAttachmentCompliantWithRule45_8b : Prop
