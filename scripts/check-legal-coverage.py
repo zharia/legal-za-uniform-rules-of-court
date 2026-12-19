@@ -122,6 +122,7 @@ for marker in ("Eastern Cape — Directive 1 of 2025", "Mpumalanga — Amended P
 impact_text = impact
 assert "Rule 68 item 3(a): 0.15 replaced by 0.25" in impact_text
 assert "Rule 70(10): 10% uplift" in impact_text
+assert "Rule 70(10) (substituted with effect from 2 November 1987)" in impact_text
 assert "70% uplift" in impact_text
 assert "rsagg11694.pdf" in impact_text
 
