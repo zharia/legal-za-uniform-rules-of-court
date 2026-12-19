@@ -7779,6 +7779,73 @@ theorem rule40_continuation_requires_changed_circumstances_and_notice
   exact ⟨(h hc).1, (h hc).2.1⟩
 
 
+
+/-! ## Rule 41 — withdrawal, abandonment, settlement and discontinuance -/
+
+structure Rule41WithdrawalFacts where
+  proceedingsInstitutedByApplicant : Prop
+  matterSetDown : Prop
+  consentOfAllParties : Prop
+  leaveOfCourt : Prop
+  noticeOfWithdrawalDelivered : Prop
+  consentToPayCostsInNotice : Prop
+  otherPartyAppliesForCosts : Prop
+  costsTaxedOnRequest : Prop
+
+def Rule41WithdrawalPermitted (w : Rule41WithdrawalFacts) : Prop :=
+  (¬ w.matterSetDown ∨ w.consentOfAllParties ∨ w.leaveOfCourt) ∧
+    w.noticeOfWithdrawalDelivered
+
+def Rule41WithdrawalCostsEffect (w : Rule41WithdrawalFacts) : Prop :=
+  (w.consentToPayCostsInNotice → w.costsTaxedOnRequest) ∧
+    (¬ w.consentToPayCostsInNotice → w.otherPartyAppliesForCosts)
+
+structure Rule41AbandonmentFacts where
+  decisionOrJudgmentInPartyFavour : Prop
+  abandonmentWholeOrPart : Prop
+  noticeOfAbandonmentDelivered : Prop
+  abandonedPartHasNoFurtherEffect : Prop
+  costsRulesApplyMutatisMutandis : Prop
+
+def Rule41AbandonmentCompliant (a : Rule41AbandonmentFacts) : Prop :=
+  a.decisionOrJudgmentInPartyFavour ∧
+    a.abandonmentWholeOrPart ∧ a.noticeOfAbandonmentDelivered ∧
+    a.costsRulesApplyMutatisMutandis
+
+structure Rule41SettlementPerformance where
+  settlementOrAgreementToPostponeOrWithdrawReached : Prop
+  plaintiffOrApplicantAttorneyInformsRegistrarImmediately : Prop
+  settlementReducedToWritingAndSigned : Prop
+  settlementNotCarriedOut : Prop
+  partyAppliesForJudgmentInTermsOfSettlement : Prop
+  atLeastFiveDaysNoticeToAllInterestedParties : Prop
+
+def Rule41SettlementNotificationDuty (s : Rule41SettlementPerformance) : Prop :=
+  s.settlementOrAgreementToPostponeOrWithdrawReached →
+    s.plaintiffOrApplicantAttorneyInformsRegistrarImmediately
+
+def Rule41SettlementJudgmentApplication (s : Rule41SettlementPerformance) : Prop :=
+  s.settlementReducedToWritingAndSigned ∧ s.settlementNotCarriedOut ∧
+    s.partyAppliesForJudgmentInTermsOfSettlement →
+      s.atLeastFiveDaysNoticeToAllInterestedParties
+
+theorem rule41_post_setdown_withdrawal_requires_consent_or_leave
+    (w : Rule41WithdrawalFacts)
+    (h : Rule41WithdrawalPermitted w)
+    (hsetdown : w.matterSetDown) :
+    w.consentOfAllParties ∨ w.leaveOfCourt := by
+  rcases h.1 with hbefore | hconsent | hleave
+  · exact False.elim (hsetdown hbefore)
+  · exact Or.inl hconsent
+  · exact Or.inr hleave
+
+theorem rule41_settlement_or_postponement_must_be_reported_to_registrar
+    (s : Rule41SettlementPerformance)
+    (h : Rule41SettlementNotificationDuty s)
+    (hreached : s.settlementOrAgreementToPostponeOrWithdrawReached) :
+    s.plaintiffOrApplicantAttorneyInformsRegistrarImmediately := h hreached
+
+
 end SouthAfricanUniformRules
 
 
