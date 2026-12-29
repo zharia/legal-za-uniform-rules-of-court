@@ -17534,7 +17534,7 @@ theorem rule16a_consent_route_requires_lodgement_within_five_days
 theorem rule16a_contested_route_requires_service_on_all_parties
     (a : Rule16AAmicusApplication)
     (h : Rule16AContestedAdmissionCompliant a)
-    (htrigger : a.noWrittenConsentObtained ∧
+    (htrigger : a.unableToObtainWrittenConsent ∧
       a.applicationMadeWithinFiveDaysAfterTwentyDayPeriod) :
     a.applicationServedOnAllParties :=
   (h htrigger).2.2.2.2
