@@ -1631,3 +1631,14 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and source/provenance validation pending after model commit 6117f145398a0c544d49acc5b4c31ca8d40cdeb9. Exact declaration inventory is 3,300; Rule 68 provenance now records 28 declarations.
 - [ ] Rule 68 remains Partial. Item 5(c)(ix)–(xix), item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
 - [ ] Sole source: Rule 68 tariff item 5(c)(iv)–(viii) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
+
+
+## Rule 68 tariff item 5(c)(ix)–(xii) — sale notice, copies and affixing — 29 December 2026
+
+- [x] Item 5(c)(ix)–(x): combined R148,00 fee requires creditor-prepared sale notice in consultation with sheriff and verification of publication in the specified newspapers and Gazette.
+- [x] Item 5(c)(xi): R27,00 per copy forwarded to each judgment creditor who caused attachment and each mortgagee whose address is known; the model requires all known recipients to be served with a copy.
+- [x] Item 5(c)(xii): R62,00 inclusive fee requires affixing at both the magistrates' court notice board and at or near the place of sale, plus item 3-compliant travel costs where claimed.
+- [x] Added positive/negative tests for consultation, publication, recipient completeness, both affixing locations and the travel-cost condition.
+- [ ] Integrated Lean and source/provenance validation pending after model commit 8fe3a2eb2d6538937599d4711cc76e9ea4b02e78. Exact declaration inventory is 3,303; Rule 68 provenance now records 31 declarations.
+- [ ] Rule 68 remains Partial. Item 5(c)(xiii)–(xix), item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
+- [ ] Sole source: Rule 68 tariff item 5(c)(ix)–(xii) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
