@@ -2384,3 +2384,5 @@ The Pages audit correctly detected that the Rule 52 current-model field addition
 ## 29 December 2026 — Rule 52 discretionary poverty-copy correction
 
 A source-fidelity review found that the first Rule 52 poverty model forced a free copy whenever the registrar determined inability to pay. The rule confers discretion: the appellant may pay the prescribed fee or receive a no-fee copy if the registrar grants it; any poverty determination/free-copy grant must be final. The predicate now permits both routes and separately proves that a free-copy grant requires a final registrar determination. Code commit e10ea035f83e57792e3d39017f1554c5628ecf34; provenance commit 080af713808eda289ab3c84c84da49d8795e95f9; exact-count guard 3,163 in 5a56ef5ed5ccd4a93fe0fc8d727c7bb73cf7895c. Lean and Pages validation are pending. Rule 52 remains Partial.
+
+The discretionary poverty-copy correction passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52519932147](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519932147). Exact provenance/Pages validation is still running; no Pages success is claimed yet.
