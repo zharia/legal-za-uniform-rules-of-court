@@ -4077,7 +4077,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — GN R.6753/2025 Rule 70 replacement tariff overlay — effective 28 November 2025
 **Declarations:** 5  
-**Rule/source references:** [GN R.6753/2025, GG 53572, 24 October 2025, as recorded in the repository's amendment/source documentation](../AMENDMENT_REGISTER.md#gn-r67532025); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
+**Rule/source references:** [GN R.6753/2025, GG 53572, 24 October 2025, as recorded in the repository's amendment/source documentation](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
 - inductive Rule70AttorneyTariffVersion (L23974)
 - def rule70AttorneyTariffRateCents (L23979)
 - def rule70TelephoneTimeRateCents (L24000)
