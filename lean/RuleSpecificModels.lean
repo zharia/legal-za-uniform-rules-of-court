@@ -13314,7 +13314,8 @@ def Rule68Item12FeeClaimCompliant (c : Rule68Item12FeeClaim) : Prop :=
         (¬ c.criminalProcess) ∧
         c.amountCents = c.units * 1600
     | .attemptedService =>
-        c.amountCents = (if c.multipleDocumentsSamePerson then 7400 else c.units * 7400)
+        (c.multipleDocumentsSamePerson ∧ c.amountCents = 7400) ∨
+          (¬ c.multipleDocumentsSamePerson ∧ c.amountCents = c.units * 7400)
 
 theorem rule68_sheriff_account_taxation_request_within_ninety_days
     (t : Rule68SheriffTariffApplication)
@@ -14669,49 +14670,49 @@ example : Rule68Item12FeeClaimCompliant
     { kind := .registration, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 3200 } := by
-  norm_num [Rule68Item12FeeClaimCompliant]
+  decide
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .registration, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 3100 } := by
-  norm_num [Rule68Item12FeeClaimCompliant]
+  decide
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .service, units := 3, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 29700 } := by
-  norm_num [Rule68Item12FeeClaimCompliant]
+  decide
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 3200 } := by
-  norm_num [Rule68Item12FeeClaimCompliant]
+  decide
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 1, criminalProcess := False,
       documentMentionedOrAnnexed := True, multipleDocumentsSamePerson := False,
       amountCents := 1600 } := by
-  norm_num [Rule68Item12FeeClaimCompliant]
+  decide
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 1, criminalProcess := True,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 1600 } := by
-  norm_num [Rule68Item12FeeClaimCompliant]
+  decide
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .attemptedService, units := 4, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := True,
       amountCents := 7400 } := by
-  norm_num [Rule68Item12FeeClaimCompliant]
+  decide
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .attemptedService, units := 4, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := True,
       amountCents := 29600 } := by
-  norm_num [Rule68Item12FeeClaimCompliant]
+  decide
 
 end SouthAfricanUniformRules
 
