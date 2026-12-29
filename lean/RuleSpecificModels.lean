@@ -9596,17 +9596,30 @@ structure Rule46AResidentialExecution where
   sheriffPersonallyServesJudgmentDebtor : Prop
   courtAuthorisesAlternativeService : Prop
   hearingDateStated : Prop
+  respondentsInformedToAppearOnHearingDate : Prop
   respondentsGivenTenDaysToFileAffidavit : Prop
   applicantAddressWithin25Km : Prop
+  applicantPostalOrFacsimileAddressWhereAvailable : Prop
   applicantEmailAvailable : Prop
   applicantEmailProvidedIfAvailable : Prop
   respondentAddressWithin25Km : Prop
   respondentEmailAvailable : Prop
   respondentEmailProvidedIfAvailable : Prop
+  respondentPostalOrFacsimileAddressWhereAvailable : Prop
+  respondentElectsToOppose : Prop
+  respondentElectsToOpposeAndMakeSubmissions : Prop
+  respondentElectsToMakeSubmissionsWithoutOpposition : Prop
+  respondentAdmitsOrDeniesFoundingAllegations : Prop
+  respondentStatesOppositionReasonsAndGrounds : Prop
+  respondentOppositionOrSubmissionsInAffidavit : Prop
+  registrarPlacesMatterOnRollForStatedHearingDate : Prop
   hearingAtLeastFiveDaysAfterReplyPeriodExpires : Prop
   marketValuationApplicable : Prop
   supportingMarketAndMunicipalValuationsFiled : Prop
   municipalValuationApplicable : Prop
+  otherRelevantFactorDocumentsFiled : Prop
+  courtCallsForOtherNecessaryDocuments : Prop
+  otherNecessaryDocumentsFiled : Prop
   mortgageAmountsApplicable : Prop
   ratesAmountsApplicable : Prop
   leviesAmountsApplicable : Prop
@@ -9618,7 +9631,33 @@ structure Rule46AResidentialExecution where
   reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid : Prop
   courtReconsidersHowExecutionProceeds : Prop
   courtMayOrderHighestBidSale : Prop
-  courtMayPostponeRefuseOrMakeCostsOrder : Prop
+  courtMayPostponeApplicationOnTerms : Prop
+  courtMayRefuseApplicationIfNoMerit : Prop
+  courtMayMakeCostsOrderIncludingPunitiveForDelay : Prop
+  courtMayMakeOtherAppropriateOrder : Prop
+  courtMayOrderConditionsOfSale : Prop
+  courtMayOrderMunicipalityToFurnishRates : Prop
+  courtMayOrderBodyCorporateToFurnishLevies : Prop
+  goodCauseForCondonation : Prop
+  courtMayCondoneMissingRule46ADocument : Prop
+  courtMayCondoneLateRespondentAffidavit : Prop
+  noOtherSatisfactoryMeansOfSatisfyingDebt : Prop
+  courtMaySetReservePrice : Prop
+  marketValueConsideredForReservePrice : Prop
+  ratesAndLeviesConsideredForReservePrice : Prop
+  registeredMortgageAmountsConsideredForReservePrice : Prop
+  equityBetweenReserveAndMarketValueConsidered : Prop
+  judgmentDebtReductionConsidered : Prop
+  occupationAndOccupantsCircumstancesConsidered : Prop
+  likelihoodReserveNotAchievedAndNoSaleConsidered : Prop
+  prejudiceIfReserveNotAchievedConsidered : Prop
+  otherProtectiveFactorsConsidered : Prop
+  sheriffReportContainsAuctionDateTimeAndPlace : Prop
+  sheriffReportContainsParticipantNamesIdentityNumbersAndContacts : Prop
+  sheriffReportContainsHighestBidOrOffer : Prop
+  sheriffReportContainsOtherRelevantFactors : Prop
+  courtMustOrderHowExecutionProceedsAfterReconsideration : Prop
+  courtMayOrderHighestBidSale : Prop
 
 def Rule46AApplicationCompliant (e : Rule46AResidentialExecution) : Prop :=
   e.residentialImmovableProperty ∧
@@ -9633,17 +9672,30 @@ def Rule46APrimaryResidenceOrderPermitted (e : Rule46AResidentialExecution) : Pr
     e.courtDeterminesWhetherPrimaryResidence ∧
     e.courtConsidersAlternativeMeansOfSatisfyingDebt ∧
     (e.propertyIsPrimaryResidence →
-      (e.allRelevantFactorsConsidered ∧ e.executionAgainstPrimaryResidenceWarranted)) ∧
+      (e.noOtherSatisfactoryMeansOfSatisfyingDebt ∧
+        e.allRelevantFactorsConsidered ∧ e.executionAgainstPrimaryResidenceWarranted)) ∧
     e.courtOrdersExecutionAgainstProperty ∧
     e.registrarWritIssuedOnlyAfterCourtOrder
 
 def Rule46ARespondentAndHearingCompliant (e : Rule46AResidentialExecution) : Prop :=
-  e.hearingDateStated ∧ e.respondentsGivenTenDaysToFileAffidavit ∧
+  e.hearingDateStated ∧ e.respondentsInformedToAppearOnHearingDate ∧
     e.applicantAddressWithin25Km ∧
     (e.applicantEmailAvailable → e.applicantEmailProvidedIfAvailable) ∧
-    e.respondentAddressWithin25Km ∧
-    (e.respondentEmailAvailable → e.respondentEmailProvidedIfAvailable) ∧
-    e.hearingAtLeastFiveDaysAfterReplyPeriodExpires
+    e.applicantPostalOrFacsimileAddressWhereAvailable ∧
+    e.hearingAtLeastFiveDaysAfterReplyPeriodExpires ∧
+    e.registrarPlacesMatterOnRollForStatedHearingDate
+
+def Rule46ARespondentResponseCompliant (e : Rule46AResidentialExecution) : Prop :=
+  ((e.respondentElectsToOppose ∨ e.respondentElectsToOpposeAndMakeSubmissions) →
+    (e.respondentAdmitsOrDeniesFoundingAllegations ∧
+      e.respondentStatesOppositionReasonsAndGrounds ∧
+      e.respondentOppositionOrSubmissionsInAffidavit)) ∧
+    ((e.respondentElectsToOppose ∨ e.respondentElectsToOpposeAndMakeSubmissions ∨
+      e.respondentElectsToMakeSubmissionsWithoutOpposition) →
+      (e.respondentsGivenTenDaysToFileAffidavit ∧
+        e.respondentAddressWithin25Km ∧
+        (e.respondentEmailAvailable → e.respondentEmailProvidedIfAvailable) ∧
+        e.respondentPostalOrFacsimileAddressWhereAvailable))
 
 def Rule46AEvidenceCompliant (e : Rule46AResidentialExecution) : Prop :=
   (e.marketValuationApplicable →
@@ -9652,17 +9704,41 @@ def Rule46AEvidenceCompliant (e : Rule46AResidentialExecution) : Prop :=
       e.supportingMarketAndMunicipalValuationsFiled) ∧
     ((e.mortgageAmountsApplicable ∨ e.ratesAmountsApplicable ∨
       e.leviesAmountsApplicable) →
-        e.mortgageRatesAndLeviesAmountsFiled)
+        e.mortgageRatesAndLeviesAmountsFiled) ∧
+    (e.courtCallsForOtherNecessaryDocuments → e.otherNecessaryDocumentsFiled)
 
 def Rule46AReservePriceAndAuctionReview (e : Rule46AResidentialExecution) : Prop :=
-  e.courtConsidersReservePrice ∧ e.reservePriceFactorsConsidered ∧
+  e.courtConsidersReservePrice ∧ e.courtMaySetReservePrice ∧
+    e.marketValueConsideredForReservePrice ∧
+    e.ratesAndLeviesConsideredForReservePrice ∧
+    e.registeredMortgageAmountsConsideredForReservePrice ∧
+    e.equityBetweenReserveAndMarketValueConsidered ∧
+    e.judgmentDebtReductionConsidered ∧
+    e.occupationAndOccupantsCircumstancesConsidered ∧
+    e.likelihoodReserveNotAchievedAndNoSaleConsidered ∧
+    e.prejudiceIfReserveNotAchievedConsidered ∧
+    e.otherProtectiveFactorsConsidered ∧
     (e.reservePriceNotAchieved →
       (e.sheriffReportsToCourtWithinFiveDaysOfAuction ∧
-        e.reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid ∧
-        e.courtReconsidersHowExecutionProceeds))
+        e.sheriffReportContainsAuctionDateTimeAndPlace ∧
+        e.sheriffReportContainsParticipantNamesIdentityNumbersAndContacts ∧
+        e.sheriffReportContainsHighestBidOrOffer ∧
+        e.sheriffReportContainsOtherRelevantFactors ∧
+        e.courtReconsidersHowExecutionProceeds ∧
+        e.courtMustOrderHowExecutionProceedsAfterReconsideration))
 
 def Rule46ACourtPowers (e : Rule46AResidentialExecution) : Prop :=
-  e.courtMayOrderHighestBidSale ∨ e.courtMayPostponeRefuseOrMakeCostsOrder
+  e.courtMayOrderConditionsOfSale ∧
+    e.courtMayOrderMunicipalityToFurnishRates ∧
+    e.courtMayOrderBodyCorporateToFurnishLevies ∧
+    (e.goodCauseForCondonation →
+      (e.courtMayCondoneMissingRule46ADocument ∧
+        e.courtMayCondoneLateRespondentAffidavit)) ∧
+    e.courtMayPostponeApplicationOnTerms ∧
+    e.courtMayRefuseApplicationIfNoMerit ∧
+    e.courtMayMakeCostsOrderIncludingPunitiveForDelay ∧
+    e.courtMayMakeOtherAppropriateOrder ∧
+    e.courtMayOrderHighestBidSale
 
 theorem rule46a_primary_residence_execution_requires_court_order_and_alternatives
     (e : Rule46AResidentialExecution)
