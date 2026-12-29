@@ -3765,37 +3765,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule16_integrated_termination_preserves_notice_and_rule40 (L19965)
 **Proof boundary:** Models attorney appearance and service address, party termination, replacement attorney/self-representation address requirements, effective service address and preservation of prior valid service unless the court orders otherwise, attorney withdrawal notices, Rule 4A compliance when fax/e-mail is used, the former client's ten-day notification of a new address to the Registrar and all parties, and subsequent service-cost liability. Three additional theorems and negative boundary examples cover prior-service preservation, Rule 4A withdrawal communications and the ten-day address notification. Interactions with Rule 40 and all exceptional court directions remain open.
 - theorem rule16_no_further_attorney_requires_rule16_2b_address_particulars (L18633)
-### lean/RuleSpecificModels.lean — Rule 19 — semantic procedure model
-**Declarations:** 10  
-**Rule/source references:** [Rule 19, source transcription lines 1721–1785](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1721-L1785).
-- structure Rule19NoticeToDefend (L18790)
-- def Rule19OrdinaryNoticeCompliant (L18819)
-- def Rule19StateNoticeCompliant (L18824)
-- def Rule19ServiceAddressCompliant (L18828)
-- def Rule19AlternativeServiceCompliant (L18834)
-- def Rule19LateNoticeAndCosts (L18864)
-- theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens (L18869)
-- def Rule19NoWaiverOfJurisdictionOrIrregularity (L18880)
-- theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection (L18884)
-- theorem rule19_late_notice_after_default_application_carries_costs (L18891)
-**Proof boundary:** Models ordinary ten-day period with seasonal exclusion, State/official twenty-day minimum and court-shortening route, service-address and electronic-address particulars, alternative service consent/court route, late notice before default judgment and costs, and non-waiver of jurisdiction/irregularity objections. Cross-rule default judgment and service interactions remain open.
-### lean/RuleSpecificModels.lean — Rule 7 — power of attorney authority
-**Declarations:** 13  
-**Rule/source references:** [Rule 7, source transcription lines 1019–1060](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1019-L1080).
-- structure Rule7AuthorityToAct (L18659)
-- def Rule7AuthorityDisputeCompliant (L18682)
-- def Rule7AuthorityAfterDisputeCompliant (L18688)
-- def Rule7AppealPowerCompliant (L18694)
-- def Rule7PowerExecutionCompliant (L18699)
-- def Rule7StateAttorneyExemption (L18705)
-- theorem rule7_attorney_appeal_setdown_requires_filed_power (L18721)
-- theorem rule7_power_signed_for_party_requires_proof_of_signing_authority (L18728)
-**Proof boundary:** models default non-filing of a power of attorney, ten-day authority dispute and good-cause leave route, cessation/verification after dispute, appeal set-down and advocate-instruction filing, proper execution and proof of representative signature authority, and State Attorney exemption. Further exceptions and interactions remain open.
-- def Rule7AppealPowerWithStateAttorneyExemptionCompliant (L18711)
-- def CourtMayPostponeRule7HearingToEstablishAuthority (L18715)
-- theorem rule7_no_authority_dispute_means_no_dispute_deadline_condition (L18736)
-- theorem rule7_state_attorney_exemption_satisfies_appeal_power_gate (L18752)
-- theorem rule7_dispute_requires_person_acting_for_party (L18745)
 ### lean/RuleSpecificModels.lean — Rule 19 — notice of intention to defend
 **Declarations:** 22  
 **Rule/source references:** [Rule 19, source transcription lines 1721–1783](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1721-L1783); [Rule 1 court-day definition, lines 310–357](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L310-L357).
@@ -3823,6 +3792,23 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule19_late_notice_after_default_application_carries_costs (L18891)
 **Proof boundary:** models the Rule 19(1) section 24 opaque exception, executable 10-court-day clock excluding the inclusive 16 December–15 January vacation, 20-court-day State minimum and shorter-period authorisation, service address/contact requirements, alternative-service election, defendant-requested written fax/e-mail consent, refusal/failure and discretionary court-consent route on just terms, non-waiver, and late-notice costs. Official-capacity classification, 25-km calculation, field-level negatives and historical/source-version proof remain open.
 
+### lean/RuleSpecificModels.lean — Rule 7 — power of attorney authority
+**Declarations:** 13  
+**Rule/source references:** [Rule 7, source transcription lines 1019–1060](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1019-L1080).
+- structure Rule7AuthorityToAct (L18659)
+- def Rule7AuthorityDisputeCompliant (L18682)
+- def Rule7AuthorityAfterDisputeCompliant (L18688)
+- def Rule7AppealPowerCompliant (L18694)
+- def Rule7PowerExecutionCompliant (L18699)
+- def Rule7StateAttorneyExemption (L18705)
+- theorem rule7_attorney_appeal_setdown_requires_filed_power (L18721)
+- theorem rule7_power_signed_for_party_requires_proof_of_signing_authority (L18728)
+**Proof boundary:** models default non-filing of a power of attorney, ten-day authority dispute and good-cause leave route, cessation/verification after dispute, appeal set-down and advocate-instruction filing, proper execution and proof of representative signature authority, and State Attorney exemption. Further exceptions and interactions remain open.
+- def Rule7AppealPowerWithStateAttorneyExemptionCompliant (L18711)
+- def CourtMayPostponeRule7HearingToEstablishAuthority (L18715)
+- theorem rule7_no_authority_dispute_means_no_dispute_deadline_condition (L18736)
+- theorem rule7_state_attorney_exemption_satisfies_appeal_power_gate (L18752)
+- theorem rule7_dispute_requires_person_acting_for_party (L18745)
 ### lean/RuleSpecificModels.lean — Rule 38A — semantic procedure model
 **Declarations:** 7  
 **Rule/source references:** [Rule 38A, source transcription lines 3384–3429](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3384-L3429).
