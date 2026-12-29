@@ -7,6 +7,10 @@
 
 Rule 5 now has a clause-specific model and audit in [RULE5_EDICTAL_CITATION_AUDIT.md](RULE5_EDICTAL_CITATION_AUDIT.md). The model distinguishes instituting process from other documents; exposes the Rule 5(2) claim, grounds, jurisdiction and service-method particulars; conditions whereabouts/inquiry facts on non-personal service; models the court's manner/time order and the Form 1 publication requirements; and distinguishes the Rule 5(3) hearing request without filed papers. The first build found two theorem-proof defects; the corrected model passed the integrated Lean build in run #52600487801 and the 3,558-declaration provenance/Pages checks passed in run #52600608432. Rule 5 remains Partial. Source scope is limited to the Rule 5 text in the supplied Uniform Rules transcription; foreign-law content is not imported.
 
+## Rule 6 applications — current closure boundary
+
+Rule 6 has a clause-by-clause audit in [RULE6_APPLICATIONS_AUDIT.md](RULE6_APPLICATIONS_AUDIT.md) and a new Lean tranche for urgent ex parte supplements, Rule 57/Master submission, affidavit strike-out and State-period scope. The build is pending. Material remaining work includes complete source-to-predicate mapping, allocation-trigger branch tests, service/deadline boundaries, deleted-subrule version handling and source/version proof. Rule 6 remains Partial. Only the supplied Rule 6 transcription and inline annotations are admitted.
+
 ## Formalisation-first execution boundary
 
 The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
