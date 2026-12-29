@@ -2652,3 +2652,11 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [x] Added seven named Lean declarations, positive/negative regression tests and a provenance section with exact source and line references. Exact declaration inventory updated to 3,234 across seven modules.
 - [ ] Validate the integrated Lean build and full Pages/source/provenance/browser pipeline; repair any failures.
 - [ ] Rule 70 remains Partial: tariff items and rates, every conditional tariff charge/exception, historical/current rate transition proof, full Rule 70(1) mandate transition interpretation and independent review remain outstanding. Sole source remains Rule 70 and its inline annotations in Uniform-Rules-of-Court.md; no external source introduced.
+
+
+### Rule 70 integrated-build correction — 29 December 2026
+
+- [x] First build exposed a duplicated field-name suffix in the immediately preceding Rule 70(5A) model; corrected the structure field to match its predicate and fixture references.
+- [x] Removed an invalid DecidableEq derivation from the new Rule 70 structure because its fields include propositions.
+- [x] Corrected the Rule 70 wasted-cost theorem to project the first component of the conjunction, preserving the additional requirement that appropriate facts and circumstances were considered.
+- [ ] Confirm the latest integrated Lean run and repair any remaining build errors before treating this Rule 70 increment as validated.
