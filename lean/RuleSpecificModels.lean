@@ -7324,7 +7324,7 @@ def Rule13DefendedThirdPartyCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
       p.thirdPartyReceivesSubsequentDocumentsWhenDefending)
 
 def Rule13PartyStatusCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
-  p.thirdPartyBecomesPartyUponService
+  p.thirdPartyBecomesPartyUponService → p.sheriffServesThirdPartyNotice
 
 def Rule13ExistingPartyNoticeCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
   p.noticeServedOnExistingPartyAlreadyInAction →
@@ -7389,10 +7389,13 @@ theorem rule13_no_qualifying_claim_or_issue_precludes_third_party_notice
   · exact hnoContribution hcontribution
   · exact hnoSameIssue hsame
 
-theorem rule13_third_party_does_not_become_party_before_service
+theorem rule13_third_party_cannot_become_party_without_service
     (p : Rule13ThirdPartyProcedure)
-    (h : Rule13PartyStatusCompliant p) :
-    p.thirdPartyBecomesPartyUponService := h
+    (h : Rule13PartyStatusCompliant p)
+    (hnotServed : ¬ p.sheriffServesThirdPartyNotice) :
+    ¬ p.thirdPartyBecomesPartyUponService := by
+  intro hparty
+  exact hnotServed (h hparty)
 
 theorem rule13_separation_application_must_be_by_joined_party
     (s : Rule13SeparationApplication)
