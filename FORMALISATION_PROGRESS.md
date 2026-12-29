@@ -3457,3 +3457,21 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance, Pages/source consistency and browser acceptance after the latest Rule 22 commits.
 - **Rule 22 remains Partial.** Court powers and application gateways are now distinct; allegation-level pleading semantics and exhaustive boundary evidence remain open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 23 — exceptions and strike-out applications: executable court-day periods — 30 December 2026
+
+- [x] Re-inspected Rule 23(1)–(4) at `Uniform-Rules-of-Court.md:1868–1910` and Rule 1 court-day definition at `:310–357`. Rule 6(5)(f) remains an internal cross-reference; its trigger is supplied, not imported from outside the repository corpus.
+- [x] Replaced supplied time-window propositions with Gregorian court-day calculations for the vague-pleading notice (10 days), removal opportunity (15 days), exception after reply (10 days) or reply due (15 days), exception set-down (15 days), strike-out notice (10 days), removal opportunity (15 days) and set-down (5 days after the Rule 6 trigger).
+- [x] Added 10/11-day and 5/6-day executable boundary fixtures.
+- [x] Added explicit application requirement for strike-out and no-pleading-over consequence after exception or strike-out application.
+- [x] Added `docs/RULE23_EXCEPTIONS_STRIKE_OUT_AUDIT.md`, updated the Rule 23 master matrix and indexed the new declarations. Provenance now records **3,722 declarations** across eight Lean modules.
+- [ ] Add 15/16-day boundaries for each removal/set-down/exception branch, including reply received and reply overdue branches.
+- [ ] Add cross-year, month-end, leap-year, public-holiday and invalid-date fixtures for all Rule 23 periods.
+- [ ] Add negative witnesses for each exception/strike-out ground, subsequent-pleading period, prejudice, set-down trigger and no-pleading-over condition.
+- [ ] Validate the Rule 6(5)(f) trigger and holiday inputs only against the corresponding source material already included in the repository documentation.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest commits.
+- **Rule 23 remains Partial.** Date arithmetic is executable; legal/factual characterisation and exhaustive adversarial proof remain open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
