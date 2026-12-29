@@ -9056,6 +9056,35 @@ theorem rule43_6_variation_requires_material_change_or_inadequate_contribution
   intro h
   exact hno h.1
 
+/-! ## Rule 43(5) — purpose constraint on discretionary orders -/
+
+structure Rule43DispositiveOrder where
+  applicationDismissed : Prop
+  otherOrderMade : Prop
+  otherOrderEnsuresJustAndExpeditiousDecision : Prop
+
+def Rule43DispositiveOrderCompliant (o : Rule43DispositiveOrder) : Prop :=
+  o.otherOrderMade → o.otherOrderEnsuresJustAndExpeditiousDecision
+
+example : Rule43DispositiveOrderCompliant
+    ({ applicationDismissed := True
+       otherOrderMade := False
+       otherOrderEnsuresJustAndExpeditiousDecision := False } : Rule43DispositiveOrder) := by
+  simp [Rule43DispositiveOrderCompliant]
+
+example : Rule43DispositiveOrderCompliant
+    ({ applicationDismissed := False
+       otherOrderMade := True
+       otherOrderEnsuresJustAndExpeditiousDecision := True } : Rule43DispositiveOrder) := by
+  simp [Rule43DispositiveOrderCompliant]
+
+example : ¬ Rule43DispositiveOrderCompliant
+    ({ applicationDismissed := False
+       otherOrderMade := True
+       otherOrderEnsuresJustAndExpeditiousDecision := False } : Rule43DispositiveOrder) := by
+  simp [Rule43DispositiveOrderCompliant]
+
+
 structure Rule44DivorceServiceAndContinuation where
   divorceOrNullityProcess : Prop
   personalServiceEffected : Prop
