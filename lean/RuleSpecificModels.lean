@@ -7747,6 +7747,43 @@ theorem rule20_declaration_due_within_fifteen_days
     (hrequired : Rule20DeclarationRequired d) :
     Rule20DeclarationDateTimely d.receiptDate d.declarationDeliveryDate = true := (h hrequired).1
 
+
+theorem rule20_combined_summons_excludes_declaration_duty
+    (d : Rule20DeclarationDuty)
+    (hcombined : d.summonsIsCombined) :
+    ¬ Rule20DeclarationRequired d := by
+  intro hrequired
+  exact hrequired.2.2.2 hcombined
+
+theorem rule20_declaration_must_state_claim_nature_legal_conclusions_and_relief
+    (d : Rule20DeclarationDuty)
+    (h : Rule20DeclarationCompliant d)
+    (hrequired : Rule20DeclarationRequired d) :
+    d.declarationDelivered ∧ d.natureOfClaimStated ∧
+      d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
+      (d.severalDistinctClaimsFoundedOnSeparateAndDistinctFacts →
+        d.separateDistinctClaimsAndFacts) := by
+  rcases h hrequired with ⟨_, hdelivered, hnature, hlegal, hrelief, hseparate⟩
+  exact ⟨hdelivered, hnature, hlegal, hrelief, hseparate⟩
+
+example :
+    Rule20DeclarationDateTimely
+      { year := 2026, month := 2, day := 2 }
+      { year := 2026, month := 2, day := 23 } = true := by
+  decide
+
+example :
+    Rule20DeclarationDateTimely
+      { year := 2026, month := 2, day := 2 }
+      { year := 2026, month := 2, day := 24 } = false := by
+  decide
+
+example :
+    Rule20DeclarationDateTimely
+      { year := 2026, month := 2, day := 30 }
+      { year := 2026, month := 2, day := 23 } = false := by
+  decide
+
 structure Rule21FurtherParticulars where
   pleadingsClosed : Prop
   atLeastTwentyDaysBeforeTrial : Prop
