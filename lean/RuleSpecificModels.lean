@@ -14133,13 +14133,13 @@ structure Rule52SupremeCourtAppealCurrent2026 where
 
 def Rule52CurrentAppellantCopyFeeCompliant
     (r : Rule52SupremeCourtAppealCurrent2026) : Prop :=
-  (r.questionArisesAsToInabilityToPay →
-    r.registrarDecisionOnInabilityIsFinal) ∧
   (r.registrarDeterminesAppellantUnableToPay →
     (r.questionArisesAsToInabilityToPay ∧
-      r.registrarDecisionOnInabilityIsFinal ∧
-      r.appellantReceivesCopiesWithoutFee)) ∧
-  (¬ r.registrarDeterminesAppellantUnableToPay →
+      r.registrarDecisionOnInabilityIsFinal)) ∧
+  (r.appellantReceivesCopiesWithoutFee →
+    (r.registrarDeterminesAppellantUnableToPay ∧
+      r.registrarDecisionOnInabilityIsFinal)) ∧
+  (r.appellantReceivesCopiesWithoutFee ∨
     r.appellantPaysPrescribedCopyFee)
 
 def Rule52CurrentRecordTransmissionCompliant
@@ -14182,14 +14182,21 @@ theorem rule52_abbreviated_record_requires_party_consent_sufficient_parts_certif
   rcases h with ⟨_, _, _, habbreviatedRecord, _⟩
   exact habbreviatedRecord habbreviated
 
-theorem rule52_poverty_copy_route_requires_final_registrar_decision_and_no_fee
+theorem rule52_registrar_poverty_determination_requires_final_decision
     (r : Rule52SupremeCourtAppealCurrent2026)
     (h : Rule52CurrentAppellantCopyFeeCompliant r)
     (hpoverty : r.registrarDeterminesAppellantUnableToPay) :
     r.questionArisesAsToInabilityToPay ∧
-      r.registrarDecisionOnInabilityIsFinal ∧
-      r.appellantReceivesCopiesWithoutFee :=
-  h.2.1 hpoverty
+      r.registrarDecisionOnInabilityIsFinal :=
+  h.1 hpoverty
+
+theorem rule52_free_copy_requires_final_poverty_determination
+    (r : Rule52SupremeCourtAppealCurrent2026)
+    (h : Rule52CurrentAppellantCopyFeeCompliant r)
+    (hFree : r.appellantReceivesCopiesWithoutFee) :
+    r.registrarDeterminesAppellantUnableToPay ∧
+      r.registrarDecisionOnInabilityIsFinal :=
+  h.2.1 hFree
 
 theorem rule52_current_section319_record_has_one_certified_sca_copy
     (r : Rule52SupremeCourtAppealCurrent2026)
