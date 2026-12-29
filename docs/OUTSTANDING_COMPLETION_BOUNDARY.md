@@ -19,6 +19,10 @@ Rule 7 has a clause-closure audit in [RULE7_POWER_OF_ATTORNEY_AUDIT.md](RULE7_PO
 
 Rule 8 has a clause-closure audit in [RULE8_PROVISIONAL_SENTENCE_AUDIT.md](RULE8_PROVISIONAL_SENTENCE_AUDIT.md). The integrated case now includes explicit payment-or-appearance summons instructions and typed personal/counsel/authorised-attorney appearance routes linked to the response. The corrected build is pending. Duplicate legacy structures, deadline/security boundary tests, complete source/version proof and independent review remain open. Rule 8 remains Partial. No content from Rule 17 or the Right of Appearance in Courts Act has been imported.
 
+## Rule 9 repeal tombstone — current boundary
+
+Rule 9 is recorded as repealed by GN 992 in G. 35932 with effect from 1 January 2013, exactly as stated in the supplied transcription. [RULE9_REPEAL_AUDIT.md](RULE9_REPEAL_AUDIT.md) preserves the tombstone and forbids an operative model from being inferred from the ellipsis heading. Pre-repeal text and Gazette page proof remain unresolved unless already in the repository's documented source corpus.
+
 ## Formalisation-first execution boundary
 
 The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
