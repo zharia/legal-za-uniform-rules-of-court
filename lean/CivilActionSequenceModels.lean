@@ -159,8 +159,9 @@ theorem further_particulars_are_confined_to_necessity
     (h : p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
       p.strictlyNecessaryForTrial ∧ p.requestDelivered)
     (hv : ValidFurtherParticularsRequest p) :
-    p.daysToReply ≤ 10 ∧ p.replyDelivered :=
-  hv h
+    p.daysToReply ≤ 10 ∧ p.replyDelivered := by
+  have hresult := hv h
+  exact ⟨hresult.1, hresult.2.1⟩
 
 /-! ## Rule 22 — plea -/
 
