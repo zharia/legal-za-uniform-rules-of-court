@@ -13894,7 +13894,7 @@ structure Rule51CriminalAppealCurrent2026 where
   noOtherMeansAvailable : Prop
   registeredPostUsed : Prop
   section309CNoticeRequired : Prop
-  section309CNoticeAtLeastTenDaysBeforeHearing : Prop
+  daysNoticeBeforeSection309CHearing : Nat
   shorterNoticePeriodAgreedByAppellantOrRepresentative : Prop
   shorterNoticePeriodAgreedByDppOrDesignatedPerson : Prop
   section309CNoticeSubstantiallyForm25 : Prop
@@ -13953,7 +13953,7 @@ def Rule51CurrentNoticeServiceCompliant (a : Rule51CriminalAppealCurrent2026) : 
 def Rule51CurrentSection309CNoticeCompliant
     (a : Rule51CriminalAppealCurrent2026) : Prop :=
   a.section309CNoticeRequired →
-    ((a.section309CNoticeAtLeastTenDaysBeforeHearing ∨
+    ((a.daysNoticeBeforeSection309CHearing ≥ 10 ∨
         (a.shorterNoticePeriodAgreedByAppellantOrRepresentative ∧
           a.shorterNoticePeriodAgreedByDppOrDesignatedPerson)) ∧
       a.section309CNoticeSubstantiallyForm25 ∧
