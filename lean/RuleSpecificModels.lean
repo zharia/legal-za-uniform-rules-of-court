@@ -13638,8 +13638,11 @@ structure Rule40OpponentRemedyAndCosts where
   courtMakesOtherJustOrder : Prop
   courtMakesCostsOrder : Prop
   indigentLitigantAwardedCosts : Prop
+  costsReceivedInWholeOrPart : Prop
   attorneyIncludesOrdinaryFeesAndDisbursementsInBill : Prop
   sheriffServiceAndExecutionChargesPaidFirst : Prop
+  fundsRemainAfterSheriffCharges : Prop
+  sufficientFundsForFullPractitionerFees : Prop
   attorneyFeesAllowedOnTaxationPaid : Prop
   advocateFeesAllowedOnTaxationPaid : Prop
   practitionerFeesPaidProRataIfInsufficient : Prop
@@ -13647,18 +13650,18 @@ structure Rule40OpponentRemedyAndCosts where
 def Rule40OpponentApplicationCompliant (r : Rule40OpponentRemedyAndCosts) : Prop :=
   r.personProceedingAsIndigent →
     (r.opponentAppliesOnNotice →
-      (r.applicationSeeksDismissalOrDebarment ∧ r.courtConsidersApplication ∧
-        (r.courtDismissesClaimOrDefence ∨ r.courtDebarsFurtherIndigentStatus ∨
-          r.courtMakesOtherJustOrder ∨ r.courtMakesCostsOrder)))
+      (r.applicationSeeksDismissalOrDebarment ∧ r.courtConsidersApplication))
 
 def Rule40IndigentCostsDistributionCompliant
     (r : Rule40OpponentRemedyAndCosts) : Prop :=
-  r.indigentLitigantAwardedCosts →
-    (r.attorneyIncludesOrdinaryFeesAndDisbursementsInBill ∧
-      r.sheriffServiceAndExecutionChargesPaidFirst ∧
-      r.attorneyFeesAllowedOnTaxationPaid ∧
-      r.advocateFeesAllowedOnTaxationPaid ∧
-      r.practitionerFeesPaidProRataIfInsufficient)
+  (r.indigentLitigantAwardedCosts ∧ r.costsReceivedInWholeOrPart →
+    (r.sheriffServiceAndExecutionChargesPaidFirst ∧
+      (r.fundsRemainAfterSheriffCharges ∧
+        r.attorneyIncludesOrdinaryFeesAndDisbursementsInBill →
+          ((r.sufficientFundsForFullPractitionerFees →
+              (r.attorneyFeesAllowedOnTaxationPaid ∧ r.advocateFeesAllowedOnTaxationPaid)) ∧
+            (¬ r.sufficientFundsForFullPractitionerFees →
+              r.practitionerFeesPaidProRataIfInsufficient)))))
 
 theorem rule40_opponent_may_seek_dismissal_or_debarment_on_notice
     (r : Rule40OpponentRemedyAndCosts)
@@ -13676,6 +13679,101 @@ theorem rule40_sheriff_charges_have_first_priority_in_indigent_costs
   (h hawarded).2.1
 
 
+
+
+/-! ## Rule 40(1)–(5) indigent application and practitioner process -/
+
+structure Rule40IndigentApplicationAndPractitionerProcess2022 where
+  naturalPerson : Prop
+  seeksToBringOrDefendProceedings : Prop
+  seeksContinuationOfExistingActionOrDefence : Prop
+  doesNotQualifyForLegalAid : Prop
+  continuationAlterationInCircumstancesSetOut : Prop
+  continuationNoticeToOppositePartyGiven : Prop
+  oppositePartyObjectsToContinuationApplication : Prop
+  formalCourtApplicationMadeAfterProperNotice : Prop
+  registrarRefersApplicantToAttorneyAndAdvocate : Prop
+  attorneyInquiresIntoMeansAndMerits : Prop
+  attorneySatisfiedMatterProperlyToAssist : Prop
+  attorneyRequestsRegistrarNominateAdvocate : Prop
+  registrarNominatesWillingAndAbleAdvocate : Prop
+  nominatedAdvocateWillingAndAbleToAct : Prop
+  practitionersActGratuitously : Prop
+  attorneyOrAdvocateBecomesUnableToAct : Prop
+  replacementRequestMade : Prop
+  registrarMayNominateReplacementPractitioner : Prop
+  proceedingsInstituted : Prop
+  affidavitLodgedWithRegistrar : Prop
+  affidavitSetsOutFullFinancialPosition : Prop
+  nonExemptPropertyValue : Nat
+  unableToProvideR640000FromEarningsWithinReasonableTime : Prop
+  attorneyAndAdvocateSignGratuitousStatement : Prop
+  advocateIssuesProbabilisCausaCertificate : Prop
+  registrarIssuesProcessWithoutFee : Prop
+  registrarAcceptsDocumentsWithoutFee : Prop
+  pleadingsProcessDocumentsHeadedAsIndigent : Prop
+  registrarMaintainsPractitionerRoster : Prop
+  registrarRefersAsFarAsPossibleInRotation : Prop
+  practitionersWithdrawSettleCompromiseOrDiscontinue : Prop
+  judgeGrantsLeaveForWithdrawalOrSettlementOrDiscontinuance : Prop
+  judgeMayGiveSubstituteDirections : Prop
+
+def Rule40IndigentEligibilityCompliant
+    (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
+  r.naturalPerson ∧ r.doesNotQualifyForLegalAid ∧
+    (r.seeksToBringOrDefendProceedings ∨ r.seeksContinuationOfExistingActionOrDefence)
+
+def Rule40ContinuationApplicationCompliant
+    (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
+  (r.seeksContinuationOfExistingActionOrDefence →
+    (r.continuationAlterationInCircumstancesSetOut ∧
+      r.continuationNoticeToOppositePartyGiven)) ∧
+  (r.oppositePartyObjectsToContinuationApplication →
+    r.formalCourtApplicationMadeAfterProperNotice)
+
+def Rule40PractitionerReferralCompliant
+    (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
+  r.registrarRefersApplicantToAttorneyAndAdvocate →
+    (r.attorneyInquiresIntoMeansAndMerits ∧
+      (r.attorneySatisfiedMatterProperlyToAssist →
+        (r.attorneyRequestsRegistrarNominateAdvocate ∧
+          r.registrarNominatesWillingAndAbleAdvocate ∧
+          r.nominatedAdvocateWillingAndAbleToAct ∧
+          r.practitionersActGratuitously)))
+
+def Rule40ReplacementPractitionerPermitted
+    (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
+  (r.attorneyOrAdvocateBecomesUnableToAct ∧ r.replacementRequestMade →
+    r.registrarMayNominateReplacementPractitioner)
+
+def Rule40FinancialLodgementCompliant
+    (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
+  r.proceedingsInstituted →
+    (r.affidavitLodgedWithRegistrar ∧
+      r.affidavitSetsOutFullFinancialPosition ∧
+      r.nonExemptPropertyValue < 640000 ∧
+      r.unableToProvideR640000FromEarningsWithinReasonableTime ∧
+      r.attorneyAndAdvocateSignGratuitousStatement ∧
+      r.practitionersActGratuitously ∧
+      r.advocateIssuesProbabilisCausaCertificate ∧
+      r.registrarIssuesProcessWithoutFee ∧
+      r.registrarAcceptsDocumentsWithoutFee)
+
+def Rule40IndigentDocumentsHeadedCompliant
+    (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
+  r.proceedingsInstituted → r.pleadingsProcessDocumentsHeadedAsIndigent
+
+def Rule40RegistrarRosterCompliant
+    (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
+  r.registrarRefersApplicantToAttorneyAndAdvocate →
+    (r.registrarMaintainsPractitionerRoster ∧
+      r.registrarRefersAsFarAsPossibleInRotation)
+
+def Rule40PractitionerConductCompliant
+    (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
+  r.practitionersActGratuitously ∧
+  (r.practitionersWithdrawSettleCompromiseOrDiscontinue →
+    r.judgeGrantsLeaveForWithdrawalOrSettlementOrDiscontinuance)
 
 /-! ## Rule 41A — current mediation process after GN R.6230/2025 -/
 
