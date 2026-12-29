@@ -4,7 +4,7 @@
 **Baseline branch:** `main`  
 **Milestone:** M0 — baseline and exhaustive inventory  
 
-**Specialist Rule closure audits:** [Rule 4 — Service](docs/RULE4_SERVICE_COMPLETION_AUDIT.md) · [Rule 5 — Edictal citation](docs/RULE5_EDICTAL_CITATION_AUDIT.md) · [Rule 6 — Applications](docs/RULE6_APPLICATIONS_AUDIT.md)
+**Specialist Rule closure audits:** [Rule 4 — Service](docs/RULE4_SERVICE_COMPLETION_AUDIT.md) · [Rule 5 — Edictal citation](docs/RULE5_EDICTAL_CITATION_AUDIT.md) · [Rule 6 — Applications](docs/RULE6_APPLICATIONS_AUDIT.md) · [Rule 7 — Power of attorney](docs/RULE7_POWER_OF_ATTORNEY_AUDIT.md)
 **Status:** In progress — 91 Rules, 38 active forms, 123 amendment instruments, nine Divisions and 16 main/local seats are indexed. Remaining M0 work is the section 7 circuit-district Gazette inventory, per-seat registry/directive mapping, original Gazette 2543 proof, five older tariff instruments' primary impact proof, full live-tree/evidence reconciliation and baseline freeze. The circuit-district collection protocol is in `CIRCUIT_COURT_REGISTER.md`; the five tariff source records are in `OLDER_TARIFF_SOURCE_RECONCILIATION.md`.
 
 ## Purpose and authority
