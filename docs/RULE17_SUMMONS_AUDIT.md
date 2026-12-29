@@ -1,6 +1,6 @@
 # Rule 17 — Summons: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — source transcription reviewed; model exists; important procedural sequence and adversarial proof remain incomplete.  
+**Status:** Partial — the defendant notice trigger and combined-summons 20-court-day response sequence are now modelled and regression-tested; the chapeau, summons actor/process sequence and other adversarial/source-proof work remain incomplete.  
 **Permitted source:** `Uniform-Rules-of-Court.md`, Rule 17, lines 1560–1633, including only the amendment annotations printed with the Rule. No other legal source is admitted by this audit.
 
 ## Source boundary
@@ -11,9 +11,9 @@ The operative wording reviewed is the repository's supplied consolidation. Its o
 
 | Provision | Source requirement | Existing formalisation | Closure assessment |
 |---|---|---|---|
-| 17(1), chapeau | A claimant may sue out summons or combined summons through the registrar, addressed to the sheriff, informing defendant of the defend/notice sequence | No complete process/actor/issue model identified in the Rule17-specific declarations | Open: model claimant, registrar, sheriff, defendant and process type; distinguish permission to sue out from mandatory content |
-| 17(1)(a) | Defendant who disputes and wishes to defend gives notice within the time stated in summons | No Rule17-specific theorem models notice-of-intention-to-defend trigger or summons-stated deadline | Open: model dispute/wish-to-defend conditions and a deadline parameter without inventing a period |
-| 17(1)(b) | For a combined summons, plea (with/without reconvention), exception or strike-out application within 20 days after notice of intention to defend | No Rule17-specific model of the 20-day post-notice clock or alternative responsive pleading | Material gap: model the four permitted response forms, combined-summons trigger, notice event and exact 20-day boundary; do not conflate with Rule 19 or Rule 22 deadlines |
+| 17(1), chapeau | A claimant may sue out summons or combined summons through the registrar, addressed to the sheriff, informing defendant of the defend/notice sequence | No complete process/actor/issue model identified in the Rule17-specific declarations; claimant's ability to sue out through registrar and summons directed to sheriff remain open | Open: model claimant, registrar, sheriff, defendant and process type; distinguish permission to sue out from mandatory content |
+| 17(1)(a) | Defendant who disputes and wishes to defend gives notice within the time stated in summons | `Rule17DefenceSequenceFacts` and `Rule17DefenceSequenceCompliant` now model the conditional trigger and require notice within the time stated in summons | Open: model dispute/wish-to-defend conditions and a deadline parameter without inventing a period |
+| 17(1)(b) | For a combined summons, plea (with/without reconvention), exception or strike-out application within 20 days after notice of intention to defend | `Rule17CombinedSummonsResponseKind`, `rule17CombinedSummonsResponseDeadline` and `Rule17DefenceSequenceCompliant` now model plea (with/without reconvention), exception or strike-out application within 20 court days after notice; 20/21-court-day examples pass | Material gap: model the four permitted response forms, combined-summons trigger, notice event and exact 20-day boundary; do not conflate with Rule 19 or Rule 22 deadlines |
 | 17(2)(a) | Non-debt/liquidated claim uses Form 10; material facts annexed and comply with Rule 18 | `Rule17SummonsFormCompliant`; positive theorem for Form 10 and particulars | Partial: add explicit negative witnesses for wrong form, absent annexure and Rule 18 non-compliance |
 | 17(2)(b) | Debt/liquidated demand uses Form 9 | Existing form selector and positive theorem | Partial: add wrong-form negative witness and confirm no Form 10 annexure condition is imported into this route |
 | 17(3)(a) | Acting attorney signs; attorney physical address within 25 km; available postal/fax/e-mail addresses | `Rule17SummonsAddressCompliant` | Partial: supplied propositions do not calculate distance; add conditional-contact negative witnesses and source-linked measurement limitation |
@@ -27,7 +27,7 @@ The operative wording reviewed is the repository's supplied consolidation. Its o
 
 ## Model defects and semantic cautions
 
-1. The 20-day response sequence in 17(1)(b) is not represented in the Rule17-specific model. This is a substantive gap, not merely missing documentation.
+1. **Rule 17(1) sequence — implemented, subject to remaining actor/process review:** the model now conditions notice on the defendant disputing and wishing to defend, requires notice within the summons-stated time, and requires a combined-summons response after notice. The response alternatives are a typed set; the deadline uses Rule 1's court-day engine with the trigger day excluded and expiry day included. Exact 20/21 court-day regression examples pass.
 2. The current address predicates encode 25 km as supplied propositions. They do not calculate distance. No geometric or address-normalisation rule may be invented.
 3. Rule 17(3)(c) is currently represented by Boolean facts; the statutory ordering ("after paragraph (a) or (b) has been complied with") needs an explicit transition/ordering invariant.
 4. The court's Rule 17(3)(f) power is discretionary. A compliance predicate must not imply that consent is automatically granted.
@@ -35,13 +35,15 @@ The operative wording reviewed is the repository's supplied consolidation. Its o
 
 ## Required acceptance evidence
 
-- [ ] Positive and negative witnesses for every conditional branch in 17(1)–(4).
-- [ ] Combined-summons response sequence with exactly 20 days accepted and 21 days rejected, measured from the notice event under the repository's Rule 1 time-computation model where applicable.
+- [ ] Positive and negative witnesses for every conditional branch in 17(1)–(4), including the claimant/registrar/sheriff chapeau.
+- [x] Combined-summons response sequence uses Rule 1 court-day computation, excludes the notice day, includes the response day, and demonstrates exactly 20 court days accepted / 21 rejected.
 - [ ] Distinguish a summons from a combined summons; distinguish debt/liquidated from other claims.
 - [ ] Prove each available-contact condition independently and preserve the non-availability exception.
 - [ ] Prove registrar signature/issue occurs only after party signature and applicable address compliance.
 - [ ] Preserve the discretionary nature of 17(3)(f), with no theorem that compels the court to grant consent.
 - [ ] Refresh provenance and exact declaration-count guard after any Lean change; run integrated Lean, unfinished-proof/axiom and Pages/source-consistency workflows.
 - [ ] Independent clause-by-clause legal review against the permitted source transcription and its printed annotations.
+
+**Validation:** integrated Lean build and unfinished-proof/axiom guard passed in [run #52619224950](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52619224950). Provenance inventory refreshed to 3,638 named declarations; Pages/source consistency run is pending.
 
 **Source-proof disposition:** transcription and printed amendment annotations reviewed. Original Gazette page-image proof and a complete historical/current version chain are not demonstrated by this audit. Rule 17 remains **Partial**.
