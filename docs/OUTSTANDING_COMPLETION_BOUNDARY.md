@@ -1209,3 +1209,7 @@ Current Lean declaration inventory: **3,204** across seven modules. The provenan
 ## 29 December 2026 — Rule 60 discretionary alternative-translation correction
 
 Rule 60(3) now models the alternative route as discretionary: exception grounds do not compel the court to admit an alternative translation. If admitted, the route requires a recognised exception, a competent translator and certification of correctness. Rule 60(1) compliance now accepts either a sworn translation or an actually admitted lawful alternative. The parallel effect model was aligned. Positive/negative witnesses added. Lean passed #52532389445; exact 3,204-declaration provenance/Pages checks remain pending after Rule 58/59 duplicate group cleanup. Rule 60 remains Partial.
+
+## 29 December 2026 — Rules 60–61 discretion and cost corrections validated
+
+Rule 60(3) now constrains an alternative translation only when the court actually admits it; an exception does not compel admission, and the alternative must be certified correct by a competent translator. Rule 61(3) now applies cost allocation only when interpreter services are employed, identifies official-language evidence and the representative's request separately, and preserves a different court order. Rule 61 no-service, party-cost and court-override boundaries have regression witnesses. Seven-module Lean passed #52534525436; exact 3,205-declaration provenance/source consistency/Pages/browser checks passed #52534588612. Rules 60–61 remain Partial pending full source/version and adversarial review.
