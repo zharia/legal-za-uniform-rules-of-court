@@ -11124,6 +11124,67 @@ example : ¬ Rule59AdmissionCompliant
        judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
   simp [Rule59AdmissionCompliant]
 
+def rule59ValidTranslatorFixture : Rule59SwornTranslatorAdmission :=
+  { languagesFromAndIntoSpecified := True
+    permittedOfficialOrOfficialForeignLanguagePair := True
+    competencyToCourtSatisfaction := True
+    writtenCompetencyCertificateAfterExamination := True
+    certificateIssuedByAppropriatelyQualifiedSwornTranslator := True
+    examinationCoversLanguagesFromAndInto := True
+    examinationWithinSixMonthsBeforeApplication := True
+    competencyOtherwiseProvedToCourt := False
+    admittedAndEnrolledByHighCourtDivision := True
+    deemedForAllDivisionsWithinAdmittedLanguagePairs := True
+    registrarNotifiesOtherDivisions := True
+    registrarFurnishesAddressToOtherRegistrars := True
+    oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
+    oathTakenBeforeJudgeOfAdmittingDivision := True
+    oathOrAffirmationSubscribedByTranslator := True
+    oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
+    oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
+    oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
+    oathSubscribesPrescribedFaithfulTranslationUndertaking := True
+    judgeEndorsesFactDateAndSignature := True }
+
+example : Rule59AdmissionCompliant
+    { rule59ValidTranslatorFixture with
+      writtenCompetencyCertificateAfterExamination := False
+      certificateIssuedByAppropriatelyQualifiedSwornTranslator := False
+      examinationCoversLanguagesFromAndInto := False
+      examinationWithinSixMonthsBeforeApplication := False
+      competencyOtherwiseProvedToCourt := True } := by
+  simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule59AdmissionCompliant
+    { rule59ValidTranslatorFixture with
+      oathTakenBeforeJudgeOfAdmittingDivision := False } := by
+  simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule59AdmissionCompliant
+    { rule59ValidTranslatorFixture with
+      oathOrAffirmationSubscribedByTranslator := False } := by
+  simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule59AdmissionCompliant
+    { rule59ValidTranslatorFixture with
+      oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := False } := by
+  simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule59AdmissionCompliant
+    { rule59ValidTranslatorFixture with
+      oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := False } := by
+  simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule59AdmissionCompliant
+    { rule59ValidTranslatorFixture with
+      oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := False } := by
+  simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule59AdmissionCompliant
+    { rule59ValidTranslatorFixture with
+      judgeEndorsesFactDateAndSignature := False } := by
+  simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
 structure Rule60DocumentTranslation where
   documentProducedInProceedings : Prop
   languageNotOfficialLanguageOfRepublic : Prop
