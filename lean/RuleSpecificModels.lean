@@ -18763,8 +18763,8 @@ structure Rule19CalendarDay where
   deriving DecidableEq, Repr
 
 def Rule19VacationDay (d : Rule19CalendarDay) : Bool :=
-  (d.month == 12 && 16 ≤ d.dayOfMonth && d.dayOfMonth ≤ 31) ||
-  (d.month == 1 && 1 ≤ d.dayOfMonth && d.dayOfMonth ≤ 15)
+  (d.month == 12 && decide (16 ≤ d.dayOfMonth) && decide (d.dayOfMonth ≤ 31)) ||
+  (d.month == 1 && decide (1 ≤ d.dayOfMonth) && decide (d.dayOfMonth ≤ 15))
 
 def Rule19CountableCourtDay (d : Rule19CalendarDay) : Bool :=
   isCourtDayBool { weekday := d.weekday, isPublicHoliday := d.isPublicHoliday } &&
