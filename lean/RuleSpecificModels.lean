@@ -15160,6 +15160,112 @@ example : Rule68Item5cMiddleFeeClaimCompliant
       expensesAreReasonableAndNecessary := False, amountCents := 8100 } := by
   simp [Rule68Item5cMiddleFeeClaimCompliant]
 
+
+/-! ## Rule 68 tariff item 5(c)(ix)–(xii) — sale notice, copies and affixing -/
+
+inductive Rule68Item5cSaleNoticeChargeKind where
+  | considerAndVerifySaleNotice
+  | forwardSaleNoticeCopies
+  | affixSaleNoticeCopies
+  deriving DecidableEq, Repr
+
+structure Rule68Item5cSaleNoticeFeeClaim where
+  kind : Rule68Item5cSaleNoticeChargeKind
+  noticePreparedByExecutionCreditor : Prop
+  noticePreparedInConsultationWithSheriff : Prop
+  publicationVerifiedInNewspapersAndGazette : Prop
+  requiredKnownCopyRecipients : Nat
+  copiesForwarded : Nat
+  noticeAffixedToMagistratesCourtBoard : Prop
+  noticeAffixedAtOrNearSalePlace : Prop
+  travelCostsCents : Nat
+  travelCostsComplyWithItem3 : Prop
+  amountCents : Nat
+
+def Rule68Item5cSaleNoticeFeeClaimCompliant
+    (c : Rule68Item5cSaleNoticeFeeClaim) : Prop :=
+  match c.kind with
+  | .considerAndVerifySaleNotice =>
+      c.noticePreparedByExecutionCreditor ∧
+        c.noticePreparedInConsultationWithSheriff ∧
+        c.publicationVerifiedInNewspapersAndGazette ∧
+        c.amountCents = 14800
+  | .forwardSaleNoticeCopies =>
+      c.requiredKnownCopyRecipients > 0 ∧
+        c.copiesForwarded = c.requiredKnownCopyRecipients ∧
+        c.amountCents = c.copiesForwarded * 2700
+  | .affixSaleNoticeCopies =>
+      c.noticeAffixedToMagistratesCourtBoard ∧
+        c.noticeAffixedAtOrNearSalePlace ∧
+        (c.travelCostsCents = 0 ∨ c.travelCostsComplyWithItem3) ∧
+        c.amountCents = 6200 + c.travelCostsCents
+
+example : Rule68Item5cSaleNoticeFeeClaimCompliant
+    { kind := .considerAndVerifySaleNotice,
+      noticePreparedByExecutionCreditor := True,
+      noticePreparedInConsultationWithSheriff := True,
+      publicationVerifiedInNewspapersAndGazette := True,
+      requiredKnownCopyRecipients := 0, copiesForwarded := 0,
+      noticeAffixedToMagistratesCourtBoard := False,
+      noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
+      travelCostsComplyWithItem3 := False, amountCents := 14800 } := by
+  simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
+
+example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
+    { kind := .considerAndVerifySaleNotice,
+      noticePreparedByExecutionCreditor := True,
+      noticePreparedInConsultationWithSheriff := False,
+      publicationVerifiedInNewspapersAndGazette := True,
+      requiredKnownCopyRecipients := 0, copiesForwarded := 0,
+      noticeAffixedToMagistratesCourtBoard := False,
+      noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
+      travelCostsComplyWithItem3 := False, amountCents := 14800 } := by
+  simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
+
+example : Rule68Item5cSaleNoticeFeeClaimCompliant
+    { kind := .forwardSaleNoticeCopies,
+      noticePreparedByExecutionCreditor := False,
+      noticePreparedInConsultationWithSheriff := False,
+      publicationVerifiedInNewspapersAndGazette := False,
+      requiredKnownCopyRecipients := 4, copiesForwarded := 4,
+      noticeAffixedToMagistratesCourtBoard := False,
+      noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
+      travelCostsComplyWithItem3 := False, amountCents := 10800 } := by
+  simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
+
+example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
+    { kind := .forwardSaleNoticeCopies,
+      noticePreparedByExecutionCreditor := False,
+      noticePreparedInConsultationWithSheriff := False,
+      publicationVerifiedInNewspapersAndGazette := False,
+      requiredKnownCopyRecipients := 4, copiesForwarded := 3,
+      noticeAffixedToMagistratesCourtBoard := False,
+      noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
+      travelCostsComplyWithItem3 := False, amountCents := 8100 } := by
+  simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
+
+example : Rule68Item5cSaleNoticeFeeClaimCompliant
+    { kind := .affixSaleNoticeCopies,
+      noticePreparedByExecutionCreditor := False,
+      noticePreparedInConsultationWithSheriff := False,
+      publicationVerifiedInNewspapersAndGazette := False,
+      requiredKnownCopyRecipients := 0, copiesForwarded := 0,
+      noticeAffixedToMagistratesCourtBoard := True,
+      noticeAffixedAtOrNearSalePlace := True, travelCostsCents := 1500,
+      travelCostsComplyWithItem3 := True, amountCents := 7700 } := by
+  simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
+
+example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
+    { kind := .affixSaleNoticeCopies,
+      noticePreparedByExecutionCreditor := False,
+      noticePreparedInConsultationWithSheriff := False,
+      publicationVerifiedInNewspapersAndGazette := False,
+      requiredKnownCopyRecipients := 0, copiesForwarded := 0,
+      noticeAffixedToMagistratesCourtBoard := True,
+      noticeAffixedAtOrNearSalePlace := False, travelCostsCents := 0,
+      travelCostsComplyWithItem3 := False, amountCents := 6200 } := by
+  simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
+
 end SouthAfricanUniformRules
 
 
