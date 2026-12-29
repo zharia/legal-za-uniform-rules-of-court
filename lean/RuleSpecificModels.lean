@@ -1864,6 +1864,11 @@ theorem rule30A_court_order_requires_valid_notice_and_continuing_default
     o.validDefaultNotice ∧ o.defaultRemainsAfterTenDayPeriod ∧
       o.applicationOnNotice := h horder
 
+def Rule30ACourtOrderNormativeForce : NormativeForce := .discretionary
+
+theorem rule30A_court_order_is_discretionary :
+    Rule30ACourtOrderNormativeForce = .discretionary := rfl
+
 
 /-! ## 2025 e-Justice amendments — Rules 1, 1A and 1B
 Source: GN R.6975, GG 53897, effective 30 January 2026.
