@@ -2039,8 +2039,7 @@ def SufficientForeignAuthentication
   route = .foreignGovernmentAuthority ∨
   route = .dulyAuthorisedForeignPerson ∨
   route = .listedCommonwealthNotary ∨
-  route = .defenceForceCommissionedOfficerOnActiveService ∨
-
+  route = .defenceForceCommissionedOfficerOnActiveService
 
 structure Rule63HagueApostilleRecognition where
   documentAuthenticatedUnderHagueConvention : Prop
