@@ -37,7 +37,7 @@ Rule 11's consolidation model has an audit in [RULE11_CONSOLIDATION_AUDIT.md](RU
 
 ## Rule 12 intervention — current closure boundary
 
-Rule 12's existing model covers eligibility, notice to all parties, application at any stage and discretionary leave/ancillary orders. New negative witnesses cover missing notice and ineligible applicants. The integrated build and provenance validation are pending. Rule 12 remains Partial pending the any-stage boundary, complete source/version proof and independent review.
+Rule 12's existing model covers eligibility, notice to all parties, application at any stage and discretionary leave/ancillary orders. New negative witnesses cover missing notice and ineligible applicants. The integrated Lean build passes in run #52607576676; the 3,606-declaration provenance/Pages validation is pending. Rule 12 remains Partial pending the any-stage boundary, complete source/version proof and independent review.
 
 ## Rule 13 third-party procedure — current closure boundary
 
