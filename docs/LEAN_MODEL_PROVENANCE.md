@@ -2174,6 +2174,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule40ContinuationApplication (L3156)
 - structure Rule40RegistrarReferral (L3162)
 - def Rule40RegistrarMayRefer (L3169)
+- def ValidRule40RegistrarReferral (L3173)
 - structure Rule40AttorneyMeritsInquiry (L3176)
 - def ValidRule40AttorneyMeritsInquiry (L3185)
 - structure Rule40ReplacementPractitioner (L3194)
@@ -2184,11 +2185,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule40PractitionerWithdrawal (L3220)
 - structure Rule40OpponentChallenge (L3229)
 - def Rule40OpponentMayChallenge (L3236)
+- def ValidRule40OpponentChallenge (L3240)
 - structure Rule40GratuitousRepresentationStatement (L3244)
 - def ValidRule40GratuitousRepresentationStatement (L3250)
+- structure Rule40ProcessWithoutFee (L3257)
+- def ValidRule40ProcessWithoutFee (L3269)
 - structure Rule40IndigentRecordHeading (L3281)
 - def ValidRule40IndigentRecordHeading (L3286)
 - structure Rule40CostsDistribution (L3290)
+- def Rule40AttorneyMayIncludeOrdinaryFeesAndDisbursements (L3299)
 - def ValidRule40CostsDistribution (L3303)
 
 ### lean/TrialAndRemedialModels.lean — Rule 47A — legal-aid security exemption
