@@ -384,7 +384,7 @@ def ValidServiceEvent (s : ServiceEvent) : Prop :=
 
 theorem valid_service_explains_contents (s : ServiceEvent)
     (h : ValidServiceEvent s) : s.contentsExplained := by
-  rcases h with ⟨_, _, _, _, hcontents, _⟩
+  rcases h with ⟨_, _, _, _, _, hcontents, _⟩
   exact hcontents
 
 /-- Rule 4(6): domestic proof of service takes one of the source-recognised forms. -/
