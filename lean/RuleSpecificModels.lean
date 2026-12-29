@@ -9163,6 +9163,70 @@ example : ¬ Rule43VariationPermitted
 
 end SouthAfricanUniformRules
 
+
+/-! ## Rule 44(1)–(2) personal service and postponed undefended continuation regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule44ServiceCompliant
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := True
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := True
+       proceedingsPostponed := True
+       evidenceAlreadyGiven := True } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ServiceCompliant]
+
+example : Rule44ServiceCompliant
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := False
+       courtAuthorisesOtherThanPersonalService := True
+       undefendedDivorceOrNullityClaim := False
+       proceedingsPostponed := False
+       evidenceAlreadyGiven := False } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ServiceCompliant]
+
+example : ¬ Rule44ServiceCompliant
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := False
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := True
+       proceedingsPostponed := True
+       evidenceAlreadyGiven := False } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ServiceCompliant]
+
+example : Rule44PostponedUndefendedProceedingMayContinue
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := True
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := True
+       proceedingsPostponed := True
+       evidenceAlreadyGiven := True } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44PostponedUndefendedProceedingMayContinue,
+    Rule44ContinuationEligible]
+
+example : ¬ Rule44PostponedUndefendedProceedingMayContinue
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := True
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := False
+       proceedingsPostponed := True
+       evidenceAlreadyGiven := True } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44PostponedUndefendedProceedingMayContinue,
+    Rule44ContinuationEligible]
+
+example : ¬ Rule44PostponedUndefendedProceedingMayContinue
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := True
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := True
+       proceedingsPostponed := False
+       evidenceAlreadyGiven := False } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44PostponedUndefendedProceedingMayContinue,
+    Rule44ContinuationEligible]
+
+end SouthAfricanUniformRules
+
 /-! ## Rule 46 — execution against immovable property -/
 
 structure Rule46ImmovableExecution where
