@@ -2008,3 +2008,8 @@ The Rule 38 witness subpoena predicate omitted issue from the registrar's office
 
 
 - [x] Rule 38 privilege handling passed Lean in [run #52419350766](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419350766), commit `c9b9768ccd48a987da2fea7bdc0d1d9ff8349434`. The refreshed 659-row RuleSpecificModels provenance check passed in [run #52419373346](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419373346), commit `488a8c5c50a2de99a8a7b182987b41b21a1864b8`; the source baseline, semantic register, matrix and boundary checks are running.
+
+
+### Document Rule 38(8) signed certificate content correction
+
+The Rule 38 commission-return certificate must now be signed by the commissioner and expressly state that it is a record of the evidence given before the commissioner. Both commission-record models enforce the signature and content separately, with negative regressions for each omission. Source: `Uniform-Rules-of-Court.md:3257–3383`, Rule 38(8). No named declarations added; inventory remains 3,018. Code commits `f09b4207a12df99ab8d8de7c07216772b343fcd3` and `dfefc48e35d764606b0b93b6bc98f2f4ff7f8c5c`; provenance refreshed in `859fa98f15ea8ee869208f4998202f804935ba9e`. Validation pending.
