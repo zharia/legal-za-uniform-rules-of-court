@@ -610,3 +610,8 @@ The service-channel audit found that the non-registered-user branch still impose
 
 
 The first Lean build for the Rule 1B(17) change failed only because the four new examples omitted five required, unrelated rejection-state fields in their shared structure literals. The fixtures now explicitly initialise those fields to `False`; the service predicate and its exception semantics are unchanged. Corrected build is pending on commit `e3990257e5294434dd097061a3946c867f1bf379`.
+
+
+## Rule 4A and Rule 54 regression extension — 29 December 2026
+
+Added Rule 4A examples for multiple selected channels, method-specific address matching and rejection of an empty channel selection. Added Rule 54 examples for the absence of audiovisual obligations without court authorisation and failure when authorisation exists but coordinator contact is omitted. The Form 16B transcription remains unchanged; its documented discrepancy is not silently repaired. Sources are restricted to the existing Rule 4A GN R.6975/2025 and Rule 54 GN R.7531/2026 records in `CURRENT_RULE_SOURCE_BASELINE.md`. Commit `ed49d4e534d53bff94340bab2edde79e122631b3`; validation pending. Both Rules remain Partial pending full clause-level proof, exception coverage and independent review.
