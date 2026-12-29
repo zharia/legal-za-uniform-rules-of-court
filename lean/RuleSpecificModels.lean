@@ -10821,19 +10821,24 @@ def Rule1BHyperlinkCompliant (h : Rule1BHyperlinks) : Prop :=
       h.pleadingHyperlinkTargetsDocumentOnRecord)
 
 structure Rule1BHardCopyUpload where
-  hardCopyRequiredOrFiled : Prop
+  hardCopyRequiredToBeFiled : Prop
   hardCopyScannedAndUploadedAsPDF : Prop
+  hardCopyFiledThroughEJustice : Prop
   filerRetainsHardCopy : Prop
   hardCopyProducedIfCourtOrders : Prop
   hardCopyAvailableForDurationOfMatter : Prop
   retainedUntilCaseFinalised : Prop
   courtFileIncludesUploadedHardCopy : Prop
+  courtNotRequiredToRetainUploadedHardCopy : Prop
 
 def Rule1BHardCopyCompliant (h : Rule1BHardCopyUpload) : Prop :=
-  h.hardCopyRequiredOrFiled →
+  (h.hardCopyRequiredToBeFiled →
+    (h.hardCopyScannedAndUploadedAsPDF ∧ h.hardCopyFiledThroughEJustice)) ∧
+  (h.hardCopyFiledThroughEJustice →
     (h.hardCopyScannedAndUploadedAsPDF ∧ h.filerRetainsHardCopy ∧
       h.hardCopyProducedIfCourtOrders ∧ h.hardCopyAvailableForDurationOfMatter ∧
-      h.retainedUntilCaseFinalised ∧ h.courtFileIncludesUploadedHardCopy)
+      h.retainedUntilCaseFinalised ∧ h.courtFileIncludesUploadedHardCopy ∧
+      h.courtNotRequiredToRetainUploadedHardCopy))
 
 structure Rule1BSizeAndImageHandling where
   documentExceedsMaximumSystemSize : Prop
@@ -15079,5 +15084,60 @@ example : Rule1BSegmentationCompliant
        documentContainsImagesOtherThanText := False
        imageScannedAtSufficientResolution := False } : Rule1BSizeAndImageHandling) := by
   simp [Rule1BSegmentationCompliant]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 1B(6)(a)–(d) hard-copy custody and court-retention regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule1BHardCopyCompliant
+    ({ hardCopyRequiredToBeFiled := True
+       hardCopyScannedAndUploadedAsPDF := True
+       hardCopyFiledThroughEJustice := True
+       filerRetainsHardCopy := True
+       hardCopyProducedIfCourtOrders := True
+       hardCopyAvailableForDurationOfMatter := True
+       retainedUntilCaseFinalised := True
+       courtFileIncludesUploadedHardCopy := True
+       courtNotRequiredToRetainUploadedHardCopy := True } : Rule1BHardCopyUpload) := by
+  simp [Rule1BHardCopyCompliant]
+
+example : ¬ Rule1BHardCopyCompliant
+    ({ hardCopyRequiredToBeFiled := True
+       hardCopyScannedAndUploadedAsPDF := False
+       hardCopyFiledThroughEJustice := False
+       filerRetainsHardCopy := True
+       hardCopyProducedIfCourtOrders := True
+       hardCopyAvailableForDurationOfMatter := True
+       retainedUntilCaseFinalised := True
+       courtFileIncludesUploadedHardCopy := True
+       courtNotRequiredToRetainUploadedHardCopy := True } : Rule1BHardCopyUpload) := by
+  simp [Rule1BHardCopyCompliant]
+
+example : ¬ Rule1BHardCopyCompliant
+    ({ hardCopyRequiredToBeFiled := False
+       hardCopyScannedAndUploadedAsPDF := True
+       hardCopyFiledThroughEJustice := True
+       filerRetainsHardCopy := False
+       hardCopyProducedIfCourtOrders := True
+       hardCopyAvailableForDurationOfMatter := True
+       retainedUntilCaseFinalised := True
+       courtFileIncludesUploadedHardCopy := True
+       courtNotRequiredToRetainUploadedHardCopy := True } : Rule1BHardCopyUpload) := by
+  simp [Rule1BHardCopyCompliant]
+
+example : ¬ Rule1BHardCopyCompliant
+    ({ hardCopyRequiredToBeFiled := False
+       hardCopyScannedAndUploadedAsPDF := True
+       hardCopyFiledThroughEJustice := True
+       filerRetainsHardCopy := True
+       hardCopyProducedIfCourtOrders := True
+       hardCopyAvailableForDurationOfMatter := True
+       retainedUntilCaseFinalised := True
+       courtFileIncludesUploadedHardCopy := False
+       courtNotRequiredToRetainUploadedHardCopy := True } : Rule1BHardCopyUpload) := by
+  simp [Rule1BHardCopyCompliant]
 
 end SouthAfricanUniformRules
