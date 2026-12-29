@@ -12048,6 +12048,149 @@ theorem rule58_execution_interpleader_treats_sheriff_as_applicant
       i.executionCreditorActsAsClaimant :=
   h hAttached
 
+def rule58InterpleaderFixture : Rule58Interpleader :=
+  { applicantUnderLiabilityOrExpectsToBeSued := True
+    twoOrMoreClaimantsMakeAdverseClaimsInRespectOfLiability := True
+    applicantMayDeliverInterpleaderNotice := True
+    interpleaderNoticeDelivered := True
+    propertyAttachedInExecution := True
+    sheriffActsAsApplicantForExecutionDispute := True
+    executionCreditorActsAsClaimant := True
+    claimsRelateToMoney := True
+    claimsRelateToDeliverableThing := True
+    claimsRelateToImmovableProperty := True
+    moneyPaidToRegistrar := True
+    deliverableThingTenderedToRegistrar := True
+    registrarDirectsStepsToSecureDeliverableThing := False
+    applicantTakesRegistrarDirectedStepsToSecureThing := False
+    immovableTitleDeedsAvailable := True
+    immovableTitleDeedsLodgedIfAvailable := True
+    undertakingToSignTransferDocuments := True
+    noticeStatesNatureOfLiabilityOrPropertyOrClaim := True
+    claimantsGivenAtLeastFifteenDaysToDeliverParticulars := True
+    courtApplicationDateAtLeastFifteenDaysAfterClaimsDue := True
+    applicantAffidavitClaimsNoInterestBeyondCosts := True
+    applicantAffidavitDeniesCollusion := True
+    applicantUndertakesToAbideByCourtDirections := True
+    claimantNoticeAndAffidavitDulyDelivered := True
+    claimantDeliversParticulars := True
+    claimantDeliversParticularsInTime := True
+    claimantAppearsToSupportClaim := True
+    claimantServiceAddressWithin25Kilometres := True
+    claimantServiceAddressSpecifiedSimultaneouslyWithParticulars := True
+    claimantEmailAddressAvailable := True
+    claimantEmailAddressSpecified := True
+    courtMayBarClaimantForDefault := True
+    courtMayAdjudicateClaimAfterEvidence := True
+    courtMayJoinClaimantAsDefendant := True
+    courtMayStateSpecialCase := True
+    courtMayDismissIfImproper := True
+    courtMayMakeCostsAndExpensesOrder := True
+    interpleaderNoticeIssuedByDefendant := True
+    actionStayedPendingInterpleader := True
+    otherPartyToActionAppliesForDifferentStayOrder := False
+    courtOrdersOtherwiseOnApplication := False }
+
+example : Rule58InterpleaderNoticePower rule58InterpleaderFixture := by
+  simp [Rule58InterpleaderNoticePower, rule58InterpleaderFixture]
+
+example : ¬ Rule58InterpleaderNoticePower
+    { rule58InterpleaderFixture with
+      applicantUnderLiabilityOrExpectsToBeSued := False
+      applicantMayDeliverInterpleaderNotice := False } := by
+  simp [Rule58InterpleaderNoticePower, rule58InterpleaderFixture]
+
+example : ¬ Rule58InterpleaderNoticePower
+    { rule58InterpleaderFixture with
+      twoOrMoreClaimantsMakeAdverseClaimsInRespectOfLiability := False
+      applicantMayDeliverInterpleaderNotice := False } := by
+  simp [Rule58InterpleaderNoticePower, rule58InterpleaderFixture]
+
+example : Rule58SubjectMatterSecured
+    { rule58InterpleaderFixture with
+      deliverableThingTenderedToRegistrar := False
+      registrarDirectsStepsToSecureDeliverableThing := True
+      applicantTakesRegistrarDirectedStepsToSecureThing := True } := by
+  simp [Rule58SubjectMatterSecured, rule58InterpleaderFixture]
+
+example : ¬ Rule58SubjectMatterSecured
+    { rule58InterpleaderFixture with
+      deliverableThingTenderedToRegistrar := False
+      registrarDirectsStepsToSecureDeliverableThing := True
+      applicantTakesRegistrarDirectedStepsToSecureThing := False } := by
+  simp [Rule58SubjectMatterSecured, rule58InterpleaderFixture]
+
+example : ¬ Rule58SubjectMatterSecured
+    { rule58InterpleaderFixture with
+      deliverableThingTenderedToRegistrar := False
+      registrarDirectsStepsToSecureDeliverableThing := False
+      applicantTakesRegistrarDirectedStepsToSecureThing := True } := by
+  simp [Rule58SubjectMatterSecured, rule58InterpleaderFixture]
+
+example : Rule58ClaimantDefaultRemedy
+    { rule58InterpleaderFixture with
+      claimantDeliversParticularsInTime := False
+      courtMayBarClaimantForDefault := True } := by
+  simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
+
+example : Rule58ClaimantDefaultRemedy
+    { rule58InterpleaderFixture with
+      claimantDeliversParticulars := True
+      claimantDeliversParticularsInTime := True
+      claimantAppearsToSupportClaim := False
+      courtMayBarClaimantForDefault := True } := by
+  simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
+
+example : ¬ Rule58ClaimantDefaultRemedy
+    { rule58InterpleaderFixture with
+      claimantNoticeAndAffidavitDulyDelivered := False
+      claimantDeliversParticularsInTime := False
+      courtMayBarClaimantForDefault := False } := by
+  simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
+
+example : Rule58CourtPowersAndStay
+    { rule58InterpleaderFixture with
+      claimantDeliversParticulars := False
+      claimantAppearsToSupportClaim := False
+      courtMayAdjudicateClaimAfterEvidence := False
+      courtMayJoinClaimantAsDefendant := False
+      courtMayStateSpecialCase := False
+      courtMayDismissIfImproper := False
+      courtMayMakeCostsAndExpensesOrder := False } := by
+  simp [Rule58CourtPowersAndStay, rule58InterpleaderFixture]
+
+example : ¬ Rule58CourtPowersAndStay
+    { rule58InterpleaderFixture with
+      claimantDeliversParticulars := True
+      claimantAppearsToSupportClaim := True
+      courtMayAdjudicateClaimAfterEvidence := False } := by
+  simp [Rule58CourtPowersAndStay, rule58InterpleaderFixture]
+
+example : ¬ Rule58CourtPowersAndStay
+    { rule58InterpleaderFixture with
+      interpleaderNoticeIssuedByDefendant := True
+      actionStayedPendingInterpleader := False
+      otherPartyToActionAppliesForDifferentStayOrder := False
+      courtOrdersOtherwiseOnApplication := False } := by
+  simp [Rule58CourtPowersAndStay, rule58InterpleaderFixture]
+
+example : ¬ Rule58CourtPowersAndStay
+    { rule58InterpleaderFixture with
+      interpleaderNoticeIssuedByDefendant := True
+      actionStayedPendingInterpleader := False
+      otherPartyToActionAppliesForDifferentStayOrder := False
+      courtOrdersOtherwiseOnApplication := True } := by
+  simp [Rule58CourtPowersAndStay, rule58InterpleaderFixture]
+
+example : Rule58CourtPowersAndStay
+    { rule58InterpleaderFixture with
+      interpleaderNoticeIssuedByDefendant := True
+      actionStayedPendingInterpleader := False
+      otherPartyToActionAppliesForDifferentStayOrder := True
+      courtOrdersOtherwiseOnApplication := True } := by
+  simp [Rule58CourtPowersAndStay, rule58InterpleaderFixture]
+
+
 
 
 /-! ## Rules 63–67A — authentication, archives, commissioners, writ duration and costs -/
