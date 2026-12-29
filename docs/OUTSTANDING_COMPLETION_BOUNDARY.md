@@ -656,3 +656,6 @@ The model now requires electronic court-record retention only where an exhibit i
 
 
 Rule 1B(13) receipt-model consolidation passed Lean and unfinished-proof checks in [run #52415465229](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415465229), commit `7aceb035f6cfd2ae1b3fab251ee769731e4c8b1c`. Pages source/provenance checks passed for the receipt cleanup and subsequent source/register/matrix updates in runs #52415483983, #52415505376, #52415509781 and #52415516549. Rule 1B(9)(b) exhibit-scope tests are now pending validation.
+
+
+Rule 1B(9)(b) exhibit-retention scope passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52415621416](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415621416), commit `1e97e3a49e756ef53a10347a9d99843ce972a8f0`. The source/register check passed in [run #52415672525](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415672525), commit `128f0212e7fdb963373bd89b1097e59a73113b3f`; later matrix/boundary Pages checks are still running.
