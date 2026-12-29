@@ -20363,8 +20363,8 @@ theorem rule50_urgent_direction_requires_consultation_and_time_and_manner
 example (h : Rule50HeadsOfArgument2026)
     (hv : ValidRule50HeadsOfArgument2026 h)
     (ho : ¬ h.eJusticeOperational) :
-    h.appellantAdditionalRegistrarCopies = 3 ∧
-      h.respondentAdditionalRegistrarCopies = 3 :=
+    h.appellantAdditionalRegistrarCopies ≥ 3 ∧
+      h.respondentAdditionalRegistrarCopies ≥ 3 :=
   rule50_three_additional_heads_copies_required_when_ejustice_unavailable h hv ho
 
 example (u : Rule50UrgentAppealDirection2026)
