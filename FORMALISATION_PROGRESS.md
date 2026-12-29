@@ -3590,3 +3590,23 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Run final Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance on the same final commit.
 - **Rule 27 remains Partial.** The agreement gateway correction and first adversarial witnesses are in Lean; integrated bar/remedy proof and source-version evidence remain outstanding.
 - **Source restriction:** no authority outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 28 — amendment procedure, deemed consent and consequential adjustment — 30 December 2026
+
+- [x] Re-inspected Rule 28(1)–(10) at `Uniform-Rules-of-Court.md:2006–2049`, Rule 1 court-day convention and the Rule 26 seasonal proviso. Only sources and inline annotations in the repository transcription were used.
+- [x] Tightened notice eligibility: notice route is for a non-sworn document filed in proceedings, with all-party notice, particulars, ten-day objection period and stated consequence.
+- [x] Replaced the broad “no objection” proposition with a valid-objection test: objection must be written, timely and state clear/concise grounds. Late or defective objections do not block deemed consent after expiry.
+- [x] Computed objection-period expiry from the notice date; unopposed amendment effect has a separate 10-day window after that expiry.
+- [x] Added the leave-application-lodged condition and 10-day application window after a valid objection.
+- [x] Separated court-authorised timing from page-delivery compliance; all relevant amended pages must be delivered unless court otherwise directs.
+- [x] Added sworn-statement amendment leave requirement, costs-liability/override, affected-party Rule 23/30 routes, and discretionary pre-judgment general leave.
+- [x] Added boundary regressions for objection expiry and unopposed amendment effect; added `docs/RULE28_AMENDMENT_AUDIT.md`, updated the master matrix and reconciled provenance to **3,760 declarations**.
+- [ ] Add negative witnesses for sworn-statement notice route, non-filed documents, missing notice/particulars, defective/late objection, missing leave application, late effect, missing amended pages, consequential adjustment and costs override.
+- [ ] Resolve Rule 26 seasonal-exclusion interaction for Rule 28(5)–(7) amendment-effect/page-delivery periods strictly from Rules 26 and 28 as transcribed; do not infer a blanket pause.
+- [ ] Add cross-year, month-end, leap-year, public-holiday and invalid-date fixtures for all Rule 28 10/15-day periods.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest Rule 28 commits.
+- **Rule 28 remains Partial.** The primary routes and deadlines are explicit; seasonal scope, countermodels and source/version proof remain open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
