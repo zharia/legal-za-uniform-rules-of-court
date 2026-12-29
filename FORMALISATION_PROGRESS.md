@@ -3,8 +3,9 @@
 - [x] Re-read Rule 6(1)–(15) in `Uniform-Rules-of-Court.md:792–1018`, including deleted subrules and inline amendment annotations; no outside source was introduced.
 - [x] Added `docs/RULE6_APPLICATIONS_AUDIT.md` with a clause-by-clause model disposition and remaining fidelity/source-proof work.
 - [x] Added explicit Rule 6 urgent ex parte supplements, Master-submission categories and Rule 57 exception, affidavit strike-out matter/prejudice/costs semantics, and State-service 15-day scope to `lean/SouthAfricanUniformRules.lean`.
-- [ ] Integrated Lean validation for commit `f9cc3fb4d2625fc12ca77e8a26a3d7a56e899506` is queued; repair any failures and add adversarial boundary witnesses.
-- [ ] Refresh the eight-module declaration provenance and exact-count guard; update the Rule 6 matrix and source crosswalk with validated declarations.
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52601195360](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52601195360), commit `f9cc3fb4d2625fc12ca77e8a26a3d7a56e899506`.
+- [ ] Add adversarial boundary witnesses and finish the remaining clause-to-model crosswalk.
+- [x] Refreshed the eight-module provenance inventory to 3,578 declarations and updated the exact-count guard; Pages/source/provenance validation is in progress.
 - **Rule 6 remains Partial.** Existing models for notice, opposition, replies, deadlines, urgent applications, set-down, renewal and counter-applications remain subject to the clause-closure audit.
 
 ## Rule 5 edictal citation — clause-level model and audit (29 December 2026)
