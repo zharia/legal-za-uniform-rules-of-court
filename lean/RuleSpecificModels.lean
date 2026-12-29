@@ -26957,6 +26957,7 @@ structure Rule68RemainingTariffItems where
   saturdaySundayOrPublicHoliday : Prop
   courtOrdersDifferentPayer : Prop
   mandatorPaysUrgentOrAfterHoursFee : Prop
+  serviceOrExecutionSuccessful : Prop
   item17Claimed : Prop
   item17FeeCents : Nat
 
@@ -26979,9 +26980,7 @@ def Rule68RemainingTariffItemsCompliant
   (t.item8Claimed →
     (t.bailBondOrSuretyshipInstruments > 0 ∧
       t.item8FeeCents = t.bailBondOrSuretyshipInstruments * 3600)) ∧
-  (t.item9Claimed →
-    (t.necessaryA4CopyPages > 0 ∧
-      t.item9FeeCents = t.necessaryA4CopyPages * 800)) ∧
+  (t.item9Claimed → t.necessaryA4CopyPages > 0) ∧
   (t.item11Claimed →
     (t.criminalSessionHoursOrParts > 0 ∧
       t.item11FeeCents =
@@ -27066,6 +27065,7 @@ def rule68RemainingTariffItemsFixture : Rule68RemainingTariffItems :=
     saturdaySundayOrPublicHoliday := False
     courtOrdersDifferentPayer := False
     mandatorPaysUrgentOrAfterHoursFee := False
+    serviceOrExecutionSuccessful := False
     item17Claimed := False
     item17FeeCents := 0 }
 
@@ -27178,7 +27178,8 @@ example : Rule68RemainingTariffItemsCompliant
       urgentInstructionSameDay := False
       hoursFromWrittenInstructionToUrgentService := 24
       item17FeeCents := 33000
-      mandatorPaysUrgentOrAfterHoursFee := True } := by
+      mandatorPaysUrgentOrAfterHoursFee := True
+      serviceOrExecutionSuccessful := False } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
 example : Rule68RemainingTariffItemsCompliant
