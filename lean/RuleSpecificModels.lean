@@ -14112,13 +14112,16 @@ structure Rule52SupremeCourtAppealCurrent2026 where
   oneCertifiedCopyToSupremeCourtOfAppealForSection319 : Prop
   oneCopyToStateForSection319 : Prop
   appellantAndStateAgreeToAbbreviatedRecord : Prop
+  abbreviatedRecordUsed : Prop
   abbreviatedRecordContainsOnlyAgreedSufficientParts : Prop
   abbreviatedRecordCopyCertified : Prop
   supremeCourtMayRequireWholeRecord : Prop
   appellantRequestsRecordCopy : Prop
   appellantPaysPrescribedCopyFee : Prop
+  questionArisesAsToInabilityToPay : Prop
   registrarDeterminesAppellantUnableToPay : Prop
   registrarDecisionOnInabilityIsFinal : Prop
+  appellantReceivesCopiesWithoutFee : Prop
   appellantReceivesOrdinaryRecordCopiesForSections316Or318 : Prop
   appellantReceivesElectronicRecordCopyForSection319 : Prop
   appellantIncarcerated : Prop
@@ -14128,37 +14131,65 @@ structure Rule52SupremeCourtAppealCurrent2026 where
   recordsHeldByDivisionRegistrar : Prop
   circuitRecordRegistrarIsCustodianDivisionRegistrar : Prop
 
+def Rule52CurrentAppellantCopyFeeCompliant
+    (r : Rule52SupremeCourtAppealCurrent2026) : Prop :=
+  (r.questionArisesAsToInabilityToPay →
+    r.registrarDecisionOnInabilityIsFinal) ∧
+  (r.registrarDeterminesAppellantUnableToPay →
+    (r.questionArisesAsToInabilityToPay ∧
+      r.registrarDecisionOnInabilityIsFinal ∧
+      r.appellantReceivesCopiesWithoutFee)) ∧
+  (¬ r.registrarDeterminesAppellantUnableToPay →
+    r.appellantPaysPrescribedCopyFee)
+
 def Rule52CurrentRecordTransmissionCompliant
     (r : Rule52SupremeCourtAppealCurrent2026) : Prop :=
   (r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318 ∨
     r.reservedQuestionUnderSection319) ∧
-    ((r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318) →
-      (r.sixCopiesToSupremeCourtOfAppealForSections316Or318 ∧
-        r.oneOfSixCopiesCertifiedForSections316Or318 ∧
-        r.stateReceivesCopiesAsNecessaryForSections316Or318 ∧
-        (r.appellantRequestsRecordCopy →
-          (r.appellantReceivesOrdinaryRecordCopiesForSections316Or318 ∧
-            (r.appellantPaysPrescribedCopyFee ∨
-              (r.registrarDeterminesAppellantUnableToPay ∧
-                r.registrarDecisionOnInabilityIsFinal)))))) ∧
-    (r.reservedQuestionUnderSection319 →
-      (r.oneCertifiedCopyToSupremeCourtOfAppealForSection319 ∧
-        r.oneCopyToStateForSection319 ∧
-        (r.appellantAndStateAgreeToAbbreviatedRecord →
-          (r.abbreviatedRecordContainsOnlyAgreedSufficientParts ∧
-            r.abbreviatedRecordCopyCertified)) ∧
-        r.supremeCourtMayRequireWholeRecord ∧
-        (r.appellantRequestsRecordCopy →
-          (r.appellantReceivesElectronicRecordCopyForSection319 ∧
-            (r.appellantPaysPrescribedCopyFee ∨
-              (r.registrarDeterminesAppellantUnableToPay ∧
-                r.registrarDecisionOnInabilityIsFinal)))) ∧
-        (r.appellantIncarcerated →
-          (r.hardCopyServedOnCorrectionalCentreHead ∧
-            r.correctionalCentreHeadHandsRecordToAppellant)))) ∧
-    (r.trialCourtWasCircuitLocalDivision →
-      (r.recordsHeldByDivisionRegistrar ∧
-        r.circuitRecordRegistrarIsCustodianDivisionRegistrar))
+  ((r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318) →
+    (r.sixCopiesToSupremeCourtOfAppealForSections316Or318 ∧
+      r.oneOfSixCopiesCertifiedForSections316Or318 ∧
+      r.stateReceivesCopiesAsNecessaryForSections316Or318 ∧
+      (r.appellantRequestsRecordCopy →
+        (r.appellantReceivesOrdinaryRecordCopiesForSections316Or318 ∧
+          Rule52CurrentAppellantCopyFeeCompliant r)))) ∧
+  (r.reservedQuestionUnderSection319 →
+    (r.oneCertifiedCopyToSupremeCourtOfAppealForSection319 ∧
+      r.oneCopyToStateForSection319 ∧
+      (r.appellantRequestsRecordCopy →
+        (r.appellantReceivesElectronicRecordCopyForSection319 ∧
+          Rule52CurrentAppellantCopyFeeCompliant r)) ∧
+      (r.appellantIncarcerated →
+        (r.hardCopyServedOnCorrectionalCentreHead ∧
+          r.correctionalCentreHeadHandsRecordToAppellant)))) ∧
+  (r.abbreviatedRecordUsed →
+    (r.appellantAndStateAgreeToAbbreviatedRecord ∧
+      r.abbreviatedRecordContainsOnlyAgreedSufficientParts ∧
+      r.abbreviatedRecordCopyCertified ∧
+      r.supremeCourtMayRequireWholeRecord)) ∧
+  (r.trialCourtWasCircuitLocalDivision →
+    (r.recordsHeldByDivisionRegistrar ∧
+      r.circuitRecordRegistrarIsCustodianDivisionRegistrar))
+
+theorem rule52_abbreviated_record_requires_party_consent_sufficient_parts_certification_and_whole_record_power
+    (r : Rule52SupremeCourtAppealCurrent2026)
+    (h : Rule52CurrentRecordTransmissionCompliant r)
+    (habbreviated : r.abbreviatedRecordUsed) :
+    r.appellantAndStateAgreeToAbbreviatedRecord ∧
+      r.abbreviatedRecordContainsOnlyAgreedSufficientParts ∧
+      r.abbreviatedRecordCopyCertified ∧
+      r.supremeCourtMayRequireWholeRecord := by
+  rcases h with ⟨_, _, _, habbreviatedRecord, _⟩
+  exact habbreviatedRecord habbreviated
+
+theorem rule52_poverty_copy_route_requires_final_registrar_decision_and_no_fee
+    (r : Rule52SupremeCourtAppealCurrent2026)
+    (h : Rule52CurrentAppellantCopyFeeCompliant r)
+    (hpoverty : r.registrarDeterminesAppellantUnableToPay) :
+    r.questionArisesAsToInabilityToPay ∧
+      r.registrarDecisionOnInabilityIsFinal ∧
+      r.appellantReceivesCopiesWithoutFee :=
+  h.2.1 hpoverty
 
 theorem rule52_current_section319_record_has_one_certified_sca_copy
     (r : Rule52SupremeCourtAppealCurrent2026)
