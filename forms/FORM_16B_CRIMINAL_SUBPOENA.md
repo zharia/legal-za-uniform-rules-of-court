@@ -222,7 +222,7 @@ A primary-source cross-check identifies a substantive gap between substituted Ru
 - Rule 54(8)(d)(v) requires the name and contact details of the Director of Public Prosecutions.
 - The Gazette's Form 16B provides fields for the State Advocate and Court Manager, but does not expressly label a field for the DPP or for the audiovisual coordinator/Registrar contact person.
 
-The transcription deliberately preserves the Gazette form rather than silently inserting fields and misrepresenting them as promulgated. The Rule 54 Lean model separately requires the contact details specified by the Rule. This Rule-to-Form mismatch must be referred for legal interpretation and, if necessary, formal correction by the Rules Board. Do not assume that the State Advocate or Court Manager fields necessarily satisfy either statutory information requirement.
+The transcription deliberately preserves the Gazette form rather than silently inserting fields and misrepresenting them as promulgated. The Rule 54/Form 16B alignment model now requires the exact 39-field catalogue and represents the missing DPP and audiovisual-coordinator contacts as separate supplements; the operative Rule 54 subpoena predicate still requires the contact details specified by the Rule. This Rule-to-Form mismatch must be referred for legal interpretation and, if necessary, formal correction by the Rules Board. Do not assume that the State Advocate or Court Manager fields necessarily satisfy either statutory information requirement.
 
 
 ### Further Gazette-form / Rule 54 distinctions — retained without silent amendment
