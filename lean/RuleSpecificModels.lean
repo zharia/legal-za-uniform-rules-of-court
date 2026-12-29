@@ -10779,6 +10779,9 @@ structure Rule1BPDFUpload where
   compliesWithHardCopyFormattingRules : Prop
   notLockedOrPasswordProtected : Prop
   withinMaximumSystemFileSize : Prop
+  documentExceedsMaximumSystemSize : Prop
+  dividedIntoSeparateCompliantSegments : Prop
+  everySegmentWithinMaximumSystemFileSize : Prop
   sufficientlyLegible : Prop
   convertedOriginalFormatRetainedUntilFinalisation : Prop
   nonPDFExhibitOrAttachment : Prop
@@ -10788,7 +10791,12 @@ structure Rule1BPDFUpload where
 def Rule1BPDFDocumentCompliant (u : Rule1BPDFUpload) : Prop :=
   u.documentUploaded →
     (u.uploadedAsPDF ∧ u.compliesWithHardCopyFormattingRules ∧
-      u.notLockedOrPasswordProtected ∧ u.withinMaximumSystemFileSize ∧
+      u.notLockedOrPasswordProtected ∧
+      (u.withinMaximumSystemFileSize ∨
+        (u.documentExceedsMaximumSystemSize ∧
+          u.dividedIntoSeparateCompliantSegments ∧
+          u.everySegmentWithinMaximumSystemFileSize)) ∧
+      (u.withinMaximumSystemFileSize ↔ ¬ u.documentExceedsMaximumSystemSize) ∧
       u.sufficientlyLegible ∧ u.convertedOriginalFormatRetainedUntilFinalisation)
 
 def Rule1BRegistrarOrCourtMaySendDocuments
@@ -14843,5 +14851,60 @@ example : ValidRule54IndictmentProcess2026
        privateProsecution := True
        privateProsecutionServiceCostsPaidToSheriffAtDelivery := True } : Rule54IndictmentProcess2026) := by
   simp [ValidRule54IndictmentProcess2026]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 1B(4), (7) oversized-PDF segmentation regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule1BPDFDocumentCompliant
+    ({ documentUploaded := True
+       uploadedAsPDF := True
+       compliesWithHardCopyFormattingRules := True
+       notLockedOrPasswordProtected := True
+       withinMaximumSystemFileSize := False
+       documentExceedsMaximumSystemSize := True
+       dividedIntoSeparateCompliantSegments := True
+       everySegmentWithinMaximumSystemFileSize := True
+       sufficientlyLegible := True
+       convertedOriginalFormatRetainedUntilFinalisation := True
+       nonPDFExhibitOrAttachment := False
+       filedConventionallyOrAsCourtDirects := False
+       exhibitListUploadedToSystem := False } : Rule1BPDFUpload) := by
+  simp [Rule1BPDFDocumentCompliant]
+
+example : ¬ Rule1BPDFDocumentCompliant
+    ({ documentUploaded := True
+       uploadedAsPDF := True
+       compliesWithHardCopyFormattingRules := True
+       notLockedOrPasswordProtected := True
+       withinMaximumSystemFileSize := False
+       documentExceedsMaximumSystemSize := True
+       dividedIntoSeparateCompliantSegments := False
+       everySegmentWithinMaximumSystemFileSize := False
+       sufficientlyLegible := True
+       convertedOriginalFormatRetainedUntilFinalisation := True
+       nonPDFExhibitOrAttachment := False
+       filedConventionallyOrAsCourtDirects := False
+       exhibitListUploadedToSystem := False } : Rule1BPDFUpload) := by
+  simp [Rule1BPDFDocumentCompliant]
+
+example : ¬ Rule1BPDFDocumentCompliant
+    ({ documentUploaded := True
+       uploadedAsPDF := True
+       compliesWithHardCopyFormattingRules := True
+       notLockedOrPasswordProtected := True
+       withinMaximumSystemFileSize := True
+       documentExceedsMaximumSystemSize := True
+       dividedIntoSeparateCompliantSegments := True
+       everySegmentWithinMaximumSystemFileSize := True
+       sufficientlyLegible := True
+       convertedOriginalFormatRetainedUntilFinalisation := True
+       nonPDFExhibitOrAttachment := False
+       filedConventionallyOrAsCourtDirects := False
+       exhibitListUploadedToSystem := False } : Rule1BPDFUpload) := by
+  simp [Rule1BPDFDocumentCompliant]
 
 end SouthAfricanUniformRules
