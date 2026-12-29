@@ -13808,7 +13808,7 @@ theorem rule8_integrated_case_uses_one_principal_case_gateway
       MayEnterRule8PrincipalCase c.principalGateway := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hcoherent, _, _⟩
   rcases hcoherent with
-    ⟨_, _, _, _, _, _, _, _, _, _, hgrantEntry, _, hwishesEntry,
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, hgrantEntry, _, hwishesEntry,
       hroute, _, _, _, _, _⟩
   simp [MayEnterPrincipalCase, MayEnterRule8PrincipalCase,
     hgrantEntry, hwishesEntry, hroute]
@@ -13826,9 +13826,9 @@ theorem rule8_integrated_case_aligns_finality_and_security_lapse
       c.principalEntry.provisionalSentenceBecameFinalJudgment ∧
     c.principalSequence.plaintiffSecurityLapses =
       c.principalEntry.plaintiffSecurityLapsed := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hcoherent⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hcoherent, _, _⟩
   rcases hcoherent with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hfinal, _, hlapse⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hfinal, _, hlapse⟩
   exact ⟨hfinal, hlapse⟩
 
 
