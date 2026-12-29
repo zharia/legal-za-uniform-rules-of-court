@@ -92,3 +92,10 @@ The second implementation increment adds explicit models for Rule 4(2)'s impossi
 The expanded core module passed the integrated Lean build and unfinished-proof/axiom guard in [run #52598770484](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52598770484), commit `440f6e2b21999a63f596bd2663fd92685c7bad56`. The provenance inventory previously omitted the core module; the guard and inventory have now been extended to include it, with 3,542 declarations across eight modules. The 3,529-declaration intermediate state passed the Pages checks in [run #52598665353](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52598665353). The final 3,542-declaration provenance check remains pending.
 
 **Still open:** adversarial route tests, the source-to-predicate completeness audit for every new structure, exact primary-page proof of each annotated amendment, and a complete versioned Rule 4 model. The Rule remains Partial.
+
+
+### Precision corrections to the Rule 4 model — 29 December 2026
+
+The next refinement removes the generic `circumstancesPreventedPreferredServiceHours` field from the earlier service-event predicate and uses the source's qualitative `serviceAsNearAsPossibleToPreferredHours` formulation. The minute-level time model rejects invalid clock values and includes explicit 07:00 and 19:00 boundary theorems. Disability service now carries a typed representative capacity (guardian, tutor, curator or like representative); explanation proof is bound to the selected return, affidavit or signed receipt; and incoming-request proof attestation distinguishes the named attesting officer classes and mutually exclusive sheriff versus judge-appointed-server verification routes.
+
+The core-module provenance group now contains 218 declarations. The full inventory and exact-count guard have been corrected to 3,548 declarations across eight modules. Final validation of this updated state remains pending. This refinement does not close the outstanding need for a complete Rule 4 subrule-to-predicate proof table, adversarial test matrix, amendment-page evidence and independent review.
