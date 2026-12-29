@@ -18887,3 +18887,50 @@ example : ¬ Rule46AHighestBidSaleAfterReserveFailureCompliant
   simp [Rule46AHighestBidSaleAfterReserveFailureCompliant]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 46A(8)(a) — court-initiated or affected-party sale-condition power -/
+
+namespace SouthAfricanUniformRules
+
+structure Rule46AConditionsOfSaleDirection where
+  courtActsOfOwnAccord : Prop
+  affectedPartyAppliesForCondition : Prop
+  courtOrdersConditionIncludedInSale : Prop
+  conditionConsideredAppropriateByCourt : Prop
+
+def Rule46AConditionsOfSaleDirectionCompliant
+    (d : Rule46AConditionsOfSaleDirection) : Prop :=
+  d.courtOrdersConditionIncludedInSale →
+    ((d.courtActsOfOwnAccord ∨ d.affectedPartyAppliesForCondition) ∧
+      d.conditionConsideredAppropriateByCourt)
+
+example : Rule46AConditionsOfSaleDirectionCompliant
+    ({ courtActsOfOwnAccord := True
+       affectedPartyAppliesForCondition := False
+       courtOrdersConditionIncludedInSale := True
+       conditionConsideredAppropriateByCourt := True } : Rule46AConditionsOfSaleDirection) := by
+  simp [Rule46AConditionsOfSaleDirectionCompliant]
+
+example : Rule46AConditionsOfSaleDirectionCompliant
+    ({ courtActsOfOwnAccord := False
+       affectedPartyAppliesForCondition := True
+       courtOrdersConditionIncludedInSale := True
+       conditionConsideredAppropriateByCourt := True } : Rule46AConditionsOfSaleDirection) := by
+  simp [Rule46AConditionsOfSaleDirectionCompliant]
+
+example : ¬ Rule46AConditionsOfSaleDirectionCompliant
+    ({ courtActsOfOwnAccord := False
+       affectedPartyAppliesForCondition := False
+       courtOrdersConditionIncludedInSale := True
+       conditionConsideredAppropriateByCourt := True } : Rule46AConditionsOfSaleDirection) := by
+  simp [Rule46AConditionsOfSaleDirectionCompliant]
+
+example : ¬ Rule46AConditionsOfSaleDirectionCompliant
+    ({ courtActsOfOwnAccord := True
+       affectedPartyAppliesForCondition := False
+       courtOrdersConditionIncludedInSale := True
+       conditionConsideredAppropriateByCourt := False } : Rule46AConditionsOfSaleDirection) := by
+  simp [Rule46AConditionsOfSaleDirectionCompliant]
+
+end SouthAfricanUniformRules
