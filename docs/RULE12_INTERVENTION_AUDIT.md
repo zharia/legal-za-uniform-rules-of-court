@@ -34,4 +34,4 @@
 
 ## Executable negative witnesses — 29 December 2026
 
-Added Lean theorems proving that absent notice to all parties precludes eligibility and that a person who does not satisfy the Rule's plaintiff/defendant eligibility condition cannot receive intervention leave. The integrated build is pending.
+Added Lean theorems proving that absent notice to all parties precludes eligibility and that a person who does not satisfy the Rule's plaintiff/defendant eligibility condition cannot receive intervention leave. The integrated Lean build and unfinished-proof/axiom guard passed in [run #52607576676](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52607576676). The 3,606-declaration provenance/Pages validation is pending.
