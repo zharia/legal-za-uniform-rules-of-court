@@ -8758,11 +8758,11 @@ def Rule27TimeReliefPermitted (a : Rule27ExtensionApplication) : Prop :=
   ¬ a.partiesAgreeToTimeRelief ∧ a.timeLimitWithinRuleOrCourtOrderScope ∧
     a.noticeOfApplication ∧ a.goodCauseShown
 
-def Rule27PartyAgreementTimeReliefCompliant (a : Rule27ExtensionApplication) : Prop :=
-  a.partiesAgreeToTimeRelief
-
-def Rule27TimeReliefRouteCompliant (a : Rule27ExtensionApplication) : Prop :=
-  Rule27PartyAgreementTimeReliefCompliant a ∨ Rule27TimeReliefPermitted a
+theorem rule27_party_agreement_excludes_rule27_one_court_route
+    (a : Rule27ExtensionApplication)
+    (h : Rule27TimeReliefPermitted a) :
+    ¬ a.partiesAgreeToTimeRelief :=
+  h.1
 
 def Rule27TimeReliefOrderCompliant (a : Rule27ExtensionApplication) : Prop :=
   a.courtGrantsExtensionOrAbridgement → Rule27TimeReliefPermitted a
@@ -8840,11 +8840,6 @@ theorem rule27_expiry_adjustment_requires_late_extension_order
     (hadjust : a.courtRecallsExpiryConsequences ∨ a.courtVariesOrCancelsExpiryConsequences) :
     Rule27LateExtensionPermitted a ∧ a.courtGrantsExtensionOrAbridgement :=
   h hadjust
-
-theorem rule27_party_agreement_is_an_independent_time_relief_route
-    (a : Rule27ExtensionApplication)
-    (h : Rule27PartyAgreementTimeReliefCompliant a) :
-    a.partiesAgreeToTimeRelief := h
 
 theorem rule27_expiry_recall_requires_extension_order
     (a : Rule27ExtensionApplication)
