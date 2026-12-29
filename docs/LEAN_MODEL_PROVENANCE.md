@@ -3293,10 +3293,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule30a_application_requires_ten_day_notice_and_uncured_default (L10963)
 **Proof boundary:** Models qualifying non-compliance, notice and the ten-day opportunity to cure before an application, with the court's remedial discretion.
 ### lean/RuleSpecificModels.lean — Rule 58 — clause-level interpleader model
-**Declarations:** 13
+**Declarations:** 11
 **Rule/source references:** [Rule 58, source transcription lines 5648–5734](../Uniform-Rules-of-Court.md#L5648-L5734); [Rule 1 court-day definition, source transcription lines 310–357](../Uniform-Rules-of-Court.md#L310-L357)
-- theorem rule58_claim_particulars_minimum_period_is_15_court_days (L2588)
-- theorem rule58_interpleader_application_minimum_period_is_15_court_days (L2592)
 - structure Rule58Interpleader (L12101)
 - def Rule58InterpleaderNoticePower (L12153)
 - def Rule58ExecutionInterpleaderRolesCompliant (L12158)
