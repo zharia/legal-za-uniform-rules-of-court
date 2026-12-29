@@ -1,9 +1,11 @@
+**Current indexed Lean inventory:** 3,594 declarations across eight modules. The inventory includes the core Rules 1–6 module and is guarded by the exact-count provenance check.
+
 ## Rule 8 provisional sentence — canonical summons and appearance integration (29 December 2026)
 
 - [x] Re-read Rule 8(1)–(11) and all inline amendment annotations in `Uniform-Rules-of-Court.md:1061–1127`; no source outside the repository's Uniform Rules documentation was used.
 - [x] Added `docs/RULE8_PROVISIONAL_SENTENCE_AUDIT.md`, including clause closure, duplicate-model risk, source/version proof and outstanding tests.
 - [x] Added explicit payment-or-appearance summons-call semantics and typed appearance capacities (personal, counsel, attorney with the right-of-appearance cross-reference); integrated both into `Rule8IntegratedCase` and linked them to the defendant response.
-- [ ] The initial build's proof-placeholder guard matched the ordinary word “admit” in a comment; the comment was corrected. Corrected integrated build is running.
+- [x] The initial build's proof-placeholder guard matched the ordinary word “admit” in a comment; the comment was corrected. Corrected integrated Lean build and unfinished-proof guard passed in [run #52604293787](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52604293787).
 - [ ] Classify or consolidate duplicate legacy Rule 8 structures; add 10-day, noon, two-month, security-demand and plea deadline boundary tests; complete source/version proof and provenance.
 - **Rule 8 remains Partial.** The named Rule 17 and Right of Appearance Act references are not treated as permission to import their contents from outside the documented source corpus.
 
@@ -11,10 +13,10 @@
 
 - [x] Re-read Rule 7(1)–(5) and the inline amendment annotations in `Uniform-Rules-of-Court.md:1019–1060`; no external source used.
 - [x] Added `docs/RULE7_POWER_OF_ATTORNEY_AUDIT.md` with clause-level requirements, transcription ambiguity and source-proof gates.
-- [x] Corrected the existing Rule 7 model: authority dispute is optional; timing/leave conditions apply only when disputed; post-dispute cessation/authority proof is conditional; court postponement is a permission; appeal filing is State-Attorney-exemption-aware; execution conditions apply only when a power is filed.
+- [x] Corrected the existing Rule 7 model: authority dispute is optional and only available for a person acting for a party; timing/leave conditions apply only when disputed; post-dispute cessation/authority proof is conditional; court postponement is a permission; appeal filing is State-Attorney-exemption-aware; written instruction by or on behalf is represented; execution conditions apply only when a power is filed.
 - [x] Added negative/positive theorems for no-dispute optionality and State Attorney exemption.
 - [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52602638603](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52602638603), commit `f220f27b5a578bc79a2087a279665867d58fb626`.
-- [ ] Complete the 3,588-declaration provenance/Pages validation, add the telegram wording/source proof resolution if the documented corpus permits it, and complete Rule 7 boundary tests.
+- [ ] Complete the 3,594-declaration provenance/Pages validation, add the telegram wording/source proof resolution if the documented corpus permits it, and complete Rule 7 boundary tests.
 - **Rule 7 remains Partial.** The “telegramended” transcription is preserved as unresolved; no content from the State Attorney Act has been imported.
 
 ## Rule 6 applications — source audit and executable refinement (29 December 2026)
