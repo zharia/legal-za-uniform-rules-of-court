@@ -13460,7 +13460,10 @@ theorem rule50_current_application_deems_appeal_prosecuted
     (hnoted : a.appealNoted)
     (happlication : a.applicationByOrForAppellantOrRespondentReceived) :
     a.appealDeemedDulyProsecuted :=
-  (h hnoted).2 happlication
+  by
+    rcases h with ⟨_, _, _, _, hnotedRule⟩
+    rcases hnotedRule hnoted with ⟨_, _, happlicationRoute, _, _, _⟩
+    exact (happlicationRoute happlication).1
 
 theorem rule50_current_record_has_2026_ejustice_or_conventional_copy_route
     (a : Rule50MagistratesAppealCurrent2026)
@@ -17186,7 +17189,7 @@ example : Rule39TranscriptAccessCompliant
        partyAppliesForTranscriptionThroughRegistrar := True
        transcriptionOrderedByJudge := False
        partyPaysPrescribedTranscriptFees := False } : Rule39TrialProcedure) := by
-  simp [Rule39TranscriptAccessCompliant, rule39TrialProcedureDefault]
+  simp [Rule39TranscriptAccessCompliant]
 
 example : ¬ Rule39TranscriptAccessCompliant
     ({ rule39TrialProcedureDefault with
