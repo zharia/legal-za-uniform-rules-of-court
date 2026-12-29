@@ -8495,7 +8495,8 @@ structure Rule38WitnessSubpoena where
   thingMadeAvailableForInspection : Prop
   thingInspectionConditionsSetByRegistrar : Prop
   partiesNotifiedWithinFiveDaysOfWhereaboutsNotice : Prop
-  inspectionAndCopyingOrPhotographingCompleted : Prop
+  documentInspectionAndCopyingCompleted : Prop
+  thingInspectionCopyingOrPhotographingCompleted : Prop
   producedDocumentOrThingReturnedAfterInspection : Prop
 
 def Rule38WitnessSubpoenaCompliant (s : Rule38WitnessSubpoena) : Prop :=
@@ -8512,7 +8513,7 @@ def Rule38DocumentProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
       (s.documentLodgedWithRegistrarWithinTenDays ∧
         s.registrarSetsInspectionAndCopyConditions ∧
         s.otherPartiesNotifiedWithinFiveDaysOfLodgement)) ∧
-    (s.inspectionAndCopyingOrPhotographingCompleted →
+    (s.documentInspectionAndCopyingCompleted →
       s.producedDocumentOrThingReturnedAfterInspection)
 
 def Rule38ThingProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
@@ -8525,7 +8526,7 @@ def Rule38ThingProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
         s.thingMadeAvailableForInspection ∧
         s.thingInspectionConditionsSetByRegistrar ∧
         s.partiesNotifiedWithinFiveDaysOfWhereaboutsNotice)) ∧
-    (s.inspectionAndCopyingOrPhotographingCompleted →
+    (s.thingInspectionCopyingOrPhotographingCompleted →
       s.producedDocumentOrThingReturnedAfterInspection)
 
 structure Rule38AffidavitEvidence where
@@ -15373,7 +15374,8 @@ example : Rule38WitnessSubpoenaCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38WitnessSubpoenaCompliant]
 
@@ -15396,7 +15398,8 @@ example : ¬ Rule38WitnessSubpoenaCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38WitnessSubpoenaCompliant]
 
@@ -15419,7 +15422,8 @@ example : ¬ Rule38WitnessSubpoenaCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38WitnessSubpoenaCompliant]
 
@@ -15442,7 +15446,8 @@ example : Rule38DocumentProductionCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38DocumentProductionCompliant]
 
@@ -15465,7 +15470,8 @@ example : ¬ Rule38DocumentProductionCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := True
+       documentInspectionAndCopyingCompleted := True
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38DocumentProductionCompliant]
 
@@ -15488,7 +15494,8 @@ example : Rule38ThingProductionCompliant
        thingMadeAvailableForInspection := True
        thingInspectionConditionsSetByRegistrar := True
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := True
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38ThingProductionCompliant]
 
@@ -15511,7 +15518,8 @@ example : ¬ Rule38ThingProductionCompliant
        thingMadeAvailableForInspection := True
        thingInspectionConditionsSetByRegistrar := True
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := True
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38ThingProductionCompliant]
 
@@ -15602,7 +15610,8 @@ example : Rule38DocumentProductionCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38DocumentProductionCompliant]
 
@@ -15625,7 +15634,8 @@ example : ¬ Rule38ThingProductionCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38ThingProductionCompliant]
 
@@ -15680,7 +15690,8 @@ example : Rule38ThingProductionCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38ThingProductionCompliant]
 
@@ -15703,7 +15714,8 @@ example : ¬ Rule38ThingProductionCompliant
        thingMadeAvailableForInspection := False
        thingInspectionConditionsSetByRegistrar := False
        partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
-       inspectionAndCopyingOrPhotographingCompleted := False
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38ThingProductionCompliant]
 
