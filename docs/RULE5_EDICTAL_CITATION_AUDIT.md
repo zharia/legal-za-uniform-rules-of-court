@@ -6,7 +6,7 @@
 
 ## Disposition
 
-**Status: Partial.** Rule 5 has an existing generic leave model and a new clause-specific model. The new model separates instituting process from other documents, distinguishes the application and hearing-request routes, and exposes the application particulars and conditional publication requirements. It has not yet passed its current Lean run, and the source-to-predicate crosswalk and full adversarial test matrix remain open.
+**Status: Partial.** Rule 5 has an existing generic leave model and a new clause-specific model. The new model separates instituting process from other documents, distinguishes the application and hearing-request routes, and exposes the application particulars and conditional publication requirements. The first Lean run exposed two proof-shape defects in the conditional non-personal-service and publication theorems; these were corrected by replacing equality-to-True/False tests on propositions with explicit negation/disjunction elimination. The corrected build is pending. The source-to-predicate crosswalk and full adversarial test matrix remain open.
 
 ## Clause-by-clause closure register
 
