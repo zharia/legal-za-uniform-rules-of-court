@@ -1637,6 +1637,23 @@ def MayApplyToIntervene (i : InterventionApplication) : Prop :=
   i.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant ∧
   i.noticeToAllParties ∧ i.applicationAtAnyStage
 
+
+
+theorem rule12_missing_notice_precludes_intervention_eligibility
+    (a : Rule12InterventionApplication)
+    (hnoNotice : ¬ a.noticeToAllParties) :
+    ¬ Rule12InterventionEligible a := by
+  intro h
+  exact hnoNotice h.2.1
+
+theorem rule12_ineligible_person_cannot_receive_intervention_leave
+    (a : Rule12InterventionApplication)
+    (hnotEligible : ¬ a.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant)
+    (h : Rule12LeaveOrderValid a)
+    (hleave : a.courtGrantsLeave) :
+    False :=
+  hnotEligible (h hleave).1
+
 /-! ## Rule 13 — third-party procedure -/
 
 structure ThirdPartyNotice where
