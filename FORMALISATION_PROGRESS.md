@@ -2894,3 +2894,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and provenance validation pending after model commit 993c4989a1e71b5993454e8ce41fbd688e928f2c. The exact seven-module declaration guard is 3,280; the Rule 68 provenance section is updated to 11 declarations.
 - [ ] Rule 68 remains Partial. Items 3–17, their exceptions and calculations, full amendment/version reconciliation and independent review remain open.
 - [ ] Sole source: Rule 68 tariff items 1, 2(a) and 2(b), reproduced in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
+
+
+- [x] Corrected the Rule 68 tariff item 1–2 model after the first integrated run exposed two implementation issues: a conditional over a proposition lacked a decidability witness, and the first test tactic was not imported by the Lean target. The model now expresses the attempted-service same-person alternative propositionally and uses simplifier-checked regression proofs. The provenance refresh also reconciled all 2,028 declarations in RuleSpecificModels.lean after the inserted block shifted later source lines.
+- [ ] Exact declaration count guard and integrated validation updated to 3,283 after the three new declarations (inductive, structure, predicate); run #52570902413 pending.
