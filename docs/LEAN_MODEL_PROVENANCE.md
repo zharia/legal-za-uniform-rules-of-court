@@ -4660,9 +4660,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule50HeadsOfArgument2026 (L20302)
 - theorem rule50_appellant_heads_and_authorities_due_fifteen_days_before_hearing (L20314)
 - theorem rule50_respondent_heads_and_authorities_due_ten_days_before_hearing (L20321)
-- theorem rule50_three_additional_heads_copies_only_when_ejustice_unavailable (L20328)
+- theorem rule50_three_additional_heads_copies_required_when_ejustice_unavailable (L20328)
 - structure Rule50UrgentAppealDirection2026 (L20336)
 - def ValidRule50UrgentAppealDirection2026 (L20343)
 - theorem rule50_urgent_direction_requires_consultation_and_time_and_manner (L20349)
+- theorem rule50_non_merits_formal_documents_must_be_omitted (L20532)
 
 **Proof boundary:** captures the appellant's 15-day and respondent's 10-day heads/authorities delivery requirements; the three additional registrar copies for each party only when e-Justice is not operational; and the Judge President's discretionary urgent-treatment direction, conditioned on consultation and specification of disposal time and manner. This does not certify the full Rule 50 history or close the remaining integrated date, exception, source-image and independent-review work.
