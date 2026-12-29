@@ -3257,3 +3257,17 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] The subsequent outstanding-boundary update is under validation in [run #1904](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52596934962), commit `4e2246cd664c6fc6371513f543665c7085920495`; its result has not yet been confirmed.
 - [ ] The next implementation increment remains executable Rule 4 clause coverage, beginning with the domestic fidelity defects and then the distinct foreign-service and incoming-request pathways. Documentation validation is not a substitute for the Lean implementation or source proof.
 - **Scope restriction reaffirmed:** only the Uniform Rules text and source documents already directly recorded in the repository's Uniform Rules source documentation may support the work. An express reference to an external law may be represented as a dependency, but its contents must not be imported unless that instrument is already in the documented corpus.
+
+
+## Rule 16 — adversarial closure matrix and source-boundary disposition — 29 December 2026
+
+- [x] Re-inspected the live canonical Rule16RepresentationStatus model and its five operative predicates in lean/RuleSpecificModels.lean; confirmed the no-new-attorney trigger correction is present.
+- [x] Expanded docs/RULE16_REPRESENTATION_AUDIT.md into a clause-by-clause adversarial closure matrix covering Rules 16(1)–(4), separating represented routes from actual negative/boundary evidence.
+- [x] Explicitly recorded that the 10-day and 25-km inputs are propositions, not executable date/distance calculations; no claim of mathematical boundary proof is made.
+- [x] Reaffirmed that Rule 40 and Rule 4A remain opaque cross-references and that the only Rule 16 source is the supplied transcription and its inline amendment annotations.
+- [ ] Add field-specific negative witnesses for all notice recipients, service-address particulars, optional contact routes, withdrawal notices and registrar/former-client notices.
+- [ ] Add receipt/non-receipt, court-override, no-cost-incurred and 10-day boundary tests; derive date arithmetic only from the permitted Rule 1 source text.
+- [ ] Add an explicit 25-km boundary representation only with a source-supported measurement convention; otherwise retain the distance condition as an unresolved supplied proposition.
+- [ ] Reconcile Rule 16 historical/current amendments only against instruments already included in the repository's Uniform Rules source documentation; obtain primary-page proof only from that corpus or mark the relevant version unresolved.
+- [ ] Refresh provenance/count guards and run integrated Lean, unfinished-proof/axiom, Pages/source consistency and browser checks after implementation.
+- **Rule 16 remains Partial.** Documentation now states the exact gap between encoded implications and demonstrated legal/time/distance boundary completeness.
