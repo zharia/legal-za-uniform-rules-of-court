@@ -1,6 +1,6 @@
 # Formalisation progress
 
-## Rule 4 service — clause-closure audit opened (29 December 2026)
+## Rule 4 service — clause-closure audit and Lean fidelity inspection (29 December 2026)
 
 - [x] Re-read the complete Rule 4(1)–(15) transcription and its inline amendment annotations in `Uniform-Rules-of-Court.md`; did not add any source outside the repository's documented Uniform Rules source corpus.
 - [x] Added [`docs/RULE4_SERVICE_COMPLETION_AUDIT.md`](docs/RULE4_SERVICE_COMPLETION_AUDIT.md), a clause-by-clause closure register for every subrule and paragraph, including all nine domestic service modes, the exact return-detail proviso, attorney-of-record service, Sunday/time controls, foreign service routes, proof, filing triggers, State service, incoming foreign requests and Form J return bundle.
@@ -3073,3 +3073,14 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Removed the obsolete provenance group and regenerated all Lean declaration line references, module totals and the exact declaration count.
 - [x] The consolidated canonical model passed the integrated seven-module Lean build and unfinished-proof/axiom guard in [run #52593594648](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52593594648), commit `eac1e3587014bfb488b180248cc11c6616794928`.
 - [x] Refreshed provenance and the 3,330 exact declaration guard; legal-source consistency, static-site checks and Chromium browser acceptance passed in [run #52593715837](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52593715837), provenance/count commit `adf69b5e9f9298b7bd3474d2a217880af62a63be`.
+
+
+## Rule 4 Lean fidelity inspection — 29 December 2026
+
+- [x] Inspected the canonical Rule 4 block in `lean/SouthAfricanUniformRules.lean` against the source transcription and clause-closure audit.
+- [x] Recorded concrete mismatches in `docs/RULE4_SERVICE_COMPLETION_AUDIT.md`: over-broad service-hours fallback; collapsed disability-recipient classes; missing multi-occupant residence boundary; collapsed partnership and local-authority recipient alternatives; missing exact return-detail, explanation-proof and filing-trigger predicates; and absent clause-level foreign/incoming-request/cost-return models.
+- [ ] Replace the over-broad service-hours fallback and expand domestic recipient/building/return predicates in the canonical Lean model.
+- [ ] Add explicit Rule 4(2)–(15) models, including foreign service routes, certificates, filing triggers, incoming request copy counts, Form J and cost certification.
+- [ ] Add positive, negative and boundary witnesses; update declaration-to-source provenance and exact-count checks.
+- [ ] Run Lean build, unfinished-proof/axiom guard and Pages/source consistency checks; record the exact successful run.
+- **Rule 4 remains Partial.** No source outside the repository's documented Uniform Rules source corpus was used.
