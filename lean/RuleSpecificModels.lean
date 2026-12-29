@@ -8199,7 +8199,7 @@ theorem rule23_strike_out_requires_application
 theorem rule23_strike_out_requires_prejudice
     (e : Rule23ExceptionOrStrikeOut)
     (h : Rule23StrikeOutCompliant e) :
-    e.prejudiceIfMatterNotStruck := h.2.2.2.2.2
+    e.prejudiceIfMatterNotStruck := h.2.2.2.2.2.2
 
 theorem rule23_no_pleading_over_after_exception_or_strikeout
     (e : Rule23ExceptionOrStrikeOut)
