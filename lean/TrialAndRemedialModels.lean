@@ -2021,6 +2021,10 @@ def ValidHearingBundle (b : HearingBundlePreparation) : Prop :=
       b.pagesCollatedAndConsecutivelyNumbered ∧
       b.pagesSuitablySecured ∧ b.completeIndexDelivered))
 
+example : ¬ Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with reproductionOnSuitablePaper := False } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
 /-! ## Rule 63 — authentication of foreign documents -/
 
 inductive ForeignAuthenticationRoute
@@ -2091,6 +2095,7 @@ structure Rule62FilingAndInspection where
   documentIsReproducedByAnyMethod : Prop
   reproductionOnSuitablePaper : Prop
   reproductionClearAndLegible : Prop
+  documentOnGoodQualityPaper : Prop
   documentA4AndOneSided : Prop
   documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar : Prop
   documentDividedIntoConciseConsecutivelyNumberedParagraphs : Prop
@@ -2113,6 +2118,7 @@ def Rule62FilingAndInspectionCompliant (f : Rule62FilingAndInspection) : Prop :=
     f.copiesFiledForEachAdditionalJudge) ∧
   (¬ f.documentIsExhibitOrFacsimile →
     (f.documentLegible ∧
+      f.documentOnGoodQualityPaper ∧
       f.documentA4AndOneSided ∧
       (f.documentPrintedOrTypedInPermanentBlackOrBlueBlackInk ∨
         (f.documentIsReproducedByAnyMethod ∧
@@ -2175,32 +2181,39 @@ def Rule65CommissionerAppointmentCompliant
       c.appointingRegistrarNotifiesAllOtherRegistrars ∧
       c.nameAndAddressSentToOtherRegistrars))
 
-example : Rule62FilingAndInspectionCompliant
-    ({ matterHeardByMultipleJudges := False
-       copiesFiledForEachAdditionalJudge := False
-       documentIsExhibitOrFacsimile := False
-       documentLegible := True
-       documentPrintedOrTypedInPermanentBlackOrBlueBlackInk := False
-       documentIsReproducedByAnyMethod := True
-       reproductionOnSuitablePaper := True
-       reproductionClearAndLegible := True
-       documentA4AndOneSided := True
-       documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
-       documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
-       applicantOrPlaintiffResponsibleForHearing := False
-       daysBeforeHearingDocumentsCollated := 0
-       pagesConsecutivelyNumberedAndSuitablySecured := False
-       completeIndexPreparedAndDelivered := False
-       respondentAffidavitFiled := False
-       respondentRepresented := False
-       firstPageBearsFilingAttorneyNameAndAddress := False
-       documentNonCompliantWithRule62 := False
-       registrarElectsToRejectDocument := False
-       partyToCause := False
-       personalInterestInCause := False
-       registrarGrantsLeaveOnGoodCause := False
-       inspectionOrCopyMadeAtRegistrarsOffice := False } : Rule62FilingAndInspection) := by
-  simp [Rule62FilingAndInspectionCompliant]
+def rule62ReproducedDocumentFixture : Rule62FilingAndInspection :=
+  { matterHeardByMultipleJudges := False
+    copiesFiledForEachAdditionalJudge := False
+    documentIsExhibitOrFacsimile := False
+    documentLegible := True
+    documentPrintedOrTypedInPermanentBlackOrBlueBlackInk := False
+    documentIsReproducedByAnyMethod := True
+    reproductionOnSuitablePaper := True
+    reproductionClearAndLegible := True
+    documentOnGoodQualityPaper := True
+    documentA4AndOneSided := True
+    documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
+    documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
+    applicantOrPlaintiffResponsibleForHearing := False
+    daysBeforeHearingDocumentsCollated := 0
+    pagesConsecutivelyNumberedAndSuitablySecured := False
+    completeIndexPreparedAndDelivered := False
+    respondentAffidavitFiled := False
+    respondentRepresented := False
+    firstPageBearsFilingAttorneyNameAndAddress := False
+    documentNonCompliantWithRule62 := False
+    registrarElectsToRejectDocument := False
+    partyToCause := False
+    personalInterestInCause := False
+    registrarGrantsLeaveOnGoodCause := False
+    inspectionOrCopyMadeAtRegistrarsOffice := False }
+
+example : Rule62FilingAndInspectionCompliant rule62ReproducedDocumentFixture := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+example : ¬ Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with documentOnGoodQualityPaper := False } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
 
 example : ¬ Rule62FilingAndInspectionCompliant
     ({ matterHeardByMultipleJudges := False
@@ -2211,6 +2224,7 @@ example : ¬ Rule62FilingAndInspectionCompliant
        documentIsReproducedByAnyMethod := True
        reproductionOnSuitablePaper := False
        reproductionClearAndLegible := True
+       documentOnGoodQualityPaper := True
        documentA4AndOneSided := True
        documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
        documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
@@ -2241,6 +2255,7 @@ example : ¬ Rule62FilingAndInspectionCompliant
        documentIsReproducedByAnyMethod := False
        reproductionOnSuitablePaper := False
        reproductionClearAndLegible := False
+       documentOnGoodQualityPaper := True
        documentA4AndOneSided := True
        documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
        documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
@@ -2268,6 +2283,7 @@ example : ¬ Rule62FilingAndInspectionCompliant
        documentIsReproducedByAnyMethod := False
        reproductionOnSuitablePaper := False
        reproductionClearAndLegible := False
+       documentOnGoodQualityPaper := True
        documentA4AndOneSided := True
        documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
        documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
