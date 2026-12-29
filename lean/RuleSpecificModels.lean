@@ -13508,8 +13508,9 @@ theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
     (hrequired : a.section309CNoticeRequired)
     (hincarcerated : a.appellantIncarcerated) :
     a.noticeDeliveredToCorrectionalCentreHead ∧
-      a.correctionalCentreHeadHandsHardCopyToAppellant :=
-  (h hrequired).2 hincarcerated
+      a.correctionalCentreHeadHandsHardCopyToAppellant := by
+  rcases h hrequired with ⟨_, _, _, _, hincarceratedNotice⟩
+  exact hincarceratedNotice hincarcerated
 
 structure Rule52SupremeCourtAppealCurrent2026 where
   appealGrantedUnderSection316 : Prop
