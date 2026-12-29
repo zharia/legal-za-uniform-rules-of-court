@@ -18095,6 +18095,7 @@ example (r : Rule16RepresentationStatus)
 
 structure Rule7AuthorityToAct where
   personActsForParty : Prop
+  authorityDisputed : Prop
   authorityDisputedWithinTenDaysAfterComingToNotice : Prop
   courtGrantsLeaveForLateDisputeOnGoodCause : Prop
   disputeBeforeJudgment : Prop
@@ -18105,6 +18106,7 @@ structure Rule7AuthorityToAct where
   powerOfAttorneyFiledWithHearingDateApplication : Prop
   attorneyInstructsAdvocateForNonSetdownParty : Prop
   powerOfAttorneyFiledBeforeHearing : Prop
+  powerOfAttorneyFiled : Prop
   powerSignedByOrForParty : Prop
   powerDulyExecuted : Prop
   signedOnBehalfOfParty : Prop
@@ -18115,13 +18117,14 @@ structure Rule7AuthorityToAct where
   stateAttorneyActsInOfficialCapacity : Prop
 
 def Rule7AuthorityDisputeCompliant (a : Rule7AuthorityToAct) : Prop :=
-  a.personActsForParty →
+  a.authorityDisputed →
     (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
       (a.courtGrantsLeaveForLateDisputeOnGoodCause ∧ a.disputeBeforeJudgment))
 
 def Rule7AuthorityAfterDisputeCompliant (a : Rule7AuthorityToAct) : Prop :=
-  (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
-    a.courtGrantsLeaveForLateDisputeOnGoodCause) →
+  (a.authorityDisputed ∧
+    (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
+      (a.courtGrantsLeaveForLateDisputeOnGoodCause ∧ a.disputeBeforeJudgment))) →
       (a.personCeasesToActAfterDispute ∨ a.personSatisfiesCourtOfAuthority)
 
 def Rule7AppealPowerCompliant (a : Rule7AuthorityToAct) : Prop :=
@@ -18130,15 +18133,26 @@ def Rule7AppealPowerCompliant (a : Rule7AuthorityToAct) : Prop :=
       a.powerOfAttorneyFiledBeforeHearing)
 
 def Rule7PowerExecutionCompliant (a : Rule7AuthorityToAct) : Prop :=
-  a.powerSignedByOrForParty ∧ a.powerDulyExecuted ∧
-    (a.signedOnBehalfOfParty →
-      (a.proofOfSigningAuthorityProducedToRegistrar ∧ a.registrarNotesProofOnPower))
+  a.powerOfAttorneyFiled →
+    (a.powerSignedByOrForParty ∧ a.powerDulyExecuted ∧
+      (a.signedOnBehalfOfParty →
+        (a.proofOfSigningAuthorityProducedToRegistrar ∧ a.registrarNotesProofOnPower)))
 
 def Rule7StateAttorneyExemption (a : Rule7AuthorityToAct) : Prop :=
   (a.stateAttorneyOrDeputyOrProfessionalAssistantActs ∧
     a.stateAttorneyActsInOfficialCapacity) ∨
   (a.attorneyInstructedInWritingByStateAttorneyOrDeputy ∧
     a.stateAttorneyActsInOfficialCapacity)
+
+def Rule7AppealPowerWithStateAttorneyExemptionCompliant
+    (a : Rule7AuthorityToAct) : Prop :=
+  Rule7StateAttorneyExemption a ∨ Rule7AppealPowerCompliant a
+
+def CourtMayPostponeRule7HearingToEstablishAuthority
+    (a : Rule7AuthorityToAct) : Prop :=
+  a.authorityDisputed ∧
+    (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
+      (a.courtGrantsLeaveForLateDisputeOnGoodCause ∧ a.disputeBeforeJudgment))
 
 theorem rule7_attorney_appeal_setdown_requires_filed_power
     (a : Rule7AuthorityToAct)
@@ -18150,9 +18164,23 @@ theorem rule7_attorney_appeal_setdown_requires_filed_power
 theorem rule7_power_signed_for_party_requires_proof_of_signing_authority
     (a : Rule7AuthorityToAct)
     (h : Rule7PowerExecutionCompliant a)
+    (hfiled : a.powerOfAttorneyFiled)
     (hsigned : a.signedOnBehalfOfParty) :
     a.proofOfSigningAuthorityProducedToRegistrar :=
-  (h.2.2 hsigned).1
+  (h hfiled).2.2 hsigned |>.1
+
+theorem rule7_no_authority_dispute_means_no_dispute_deadline_condition
+    (a : Rule7AuthorityToAct)
+    (hnot : ¬ a.authorityDisputed) :
+    Rule7AuthorityDisputeCompliant a := by
+  intro hdisputed
+  exact False.elim (hnot hdisputed)
+
+theorem rule7_state_attorney_exemption_satisfies_appeal_power_gate
+    (a : Rule7AuthorityToAct)
+    (h : Rule7StateAttorneyExemption a) :
+    Rule7AppealPowerWithStateAttorneyExemptionCompliant a :=
+  Or.inl h
 
 /-! ## Rule 19 — notice of intention to defend -/
 
