@@ -15053,6 +15053,113 @@ example : ¬ Rule68Item5cFirstFeeClaimCompliant
       amountCents := 22000 } := by
   simp [Rule68Item5cFirstFeeClaimCompliant]
 
+
+/-! ## Rule 68 tariff item 5(c)(iv)–(viii) — withdrawal, encumbrances and notices -/
+
+inductive Rule68Item5cMiddleChargeKind where
+  | authorisedSaleWithdrawalOrStayNotice
+  | judicialAttachmentUpliftment
+  | ascertainAndRecordBondsOrEncumbrances
+  | notifyExecutionCreditorOfEncumbrances
+  | considerPreferentCreditorProof
+  | rule46Subrule6Notice
+  deriving DecidableEq, Repr
+
+structure Rule68Item5cMiddleFeeClaim where
+  kind : Rule68Item5cMiddleChargeKind
+  units : Nat
+  sheriffAuthorisedToSell : Prop
+  saleNotHeldBecauseAttachmentWithdrawnOrStayed : Prop
+  judicialAttachmentUplifted : Prop
+  reasonableExpensesCents : Nat
+  expensesAreReasonableAndNecessary : Prop
+  amountCents : Nat
+
+def Rule68Item5cMiddleFeeClaimCompliant
+    (c : Rule68Item5cMiddleFeeClaim) : Prop :=
+  match c.kind with
+  | .authorisedSaleWithdrawalOrStayNotice =>
+      c.units > 0 ∧ c.sheriffAuthorisedToSell ∧
+        c.saleNotHeldBecauseAttachmentWithdrawnOrStayed ∧
+        c.amountCents = c.units * 29300
+  | .judicialAttachmentUpliftment =>
+      c.units > 0 ∧ c.judicialAttachmentUplifted ∧
+        c.amountCents = c.units * 29300
+  | .ascertainAndRecordBondsOrEncumbrances =>
+      c.units > 0 ∧
+        (c.reasonableExpensesCents = 0 ∨ c.expensesAreReasonableAndNecessary) ∧
+        c.amountCents = c.units * 14800 + c.reasonableExpensesCents
+  | .notifyExecutionCreditorOfEncumbrances =>
+      c.units > 0 ∧ c.amountCents = c.units * 2700
+  | .considerPreferentCreditorProof =>
+      c.units > 0 ∧ c.amountCents = c.units * 1600
+  | .rule46Subrule6Notice =>
+      c.units > 0 ∧ c.amountCents = c.units * 2700
+
+example : Rule68Item5cMiddleFeeClaimCompliant
+    { kind := .authorisedSaleWithdrawalOrStayNotice, units := 1,
+      sheriffAuthorisedToSell := True,
+      saleNotHeldBecauseAttachmentWithdrawnOrStayed := True,
+      judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
+      expensesAreReasonableAndNecessary := False, amountCents := 29300 } := by
+  simp [Rule68Item5cMiddleFeeClaimCompliant]
+
+example : ¬ Rule68Item5cMiddleFeeClaimCompliant
+    { kind := .authorisedSaleWithdrawalOrStayNotice, units := 1,
+      sheriffAuthorisedToSell := False,
+      saleNotHeldBecauseAttachmentWithdrawnOrStayed := True,
+      judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
+      expensesAreReasonableAndNecessary := False, amountCents := 29300 } := by
+  simp [Rule68Item5cMiddleFeeClaimCompliant]
+
+example : Rule68Item5cMiddleFeeClaimCompliant
+    { kind := .judicialAttachmentUpliftment, units := 1,
+      sheriffAuthorisedToSell := False,
+      saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
+      judicialAttachmentUplifted := True, reasonableExpensesCents := 0,
+      expensesAreReasonableAndNecessary := False, amountCents := 29300 } := by
+  simp [Rule68Item5cMiddleFeeClaimCompliant]
+
+example : Rule68Item5cMiddleFeeClaimCompliant
+    { kind := .ascertainAndRecordBondsOrEncumbrances, units := 1,
+      sheriffAuthorisedToSell := False,
+      saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
+      judicialAttachmentUplifted := False, reasonableExpensesCents := 1250,
+      expensesAreReasonableAndNecessary := True, amountCents := 16050 } := by
+  simp [Rule68Item5cMiddleFeeClaimCompliant]
+
+example : ¬ Rule68Item5cMiddleFeeClaimCompliant
+    { kind := .ascertainAndRecordBondsOrEncumbrances, units := 1,
+      sheriffAuthorisedToSell := False,
+      saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
+      judicialAttachmentUplifted := False, reasonableExpensesCents := 1250,
+      expensesAreReasonableAndNecessary := False, amountCents := 16050 } := by
+  simp [Rule68Item5cMiddleFeeClaimCompliant]
+
+example : Rule68Item5cMiddleFeeClaimCompliant
+    { kind := .notifyExecutionCreditorOfEncumbrances, units := 2,
+      sheriffAuthorisedToSell := False,
+      saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
+      judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
+      expensesAreReasonableAndNecessary := False, amountCents := 5400 } := by
+  simp [Rule68Item5cMiddleFeeClaimCompliant]
+
+example : Rule68Item5cMiddleFeeClaimCompliant
+    { kind := .considerPreferentCreditorProof, units := 1,
+      sheriffAuthorisedToSell := False,
+      saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
+      judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
+      expensesAreReasonableAndNecessary := False, amountCents := 1600 } := by
+  simp [Rule68Item5cMiddleFeeClaimCompliant]
+
+example : Rule68Item5cMiddleFeeClaimCompliant
+    { kind := .rule46Subrule6Notice, units := 3,
+      sheriffAuthorisedToSell := False,
+      saleNotHeldBecauseAttachmentWithdrawnOrStayed := False,
+      judicialAttachmentUplifted := False, reasonableExpensesCents := 0,
+      expensesAreReasonableAndNecessary := False, amountCents := 8100 } := by
+  simp [Rule68Item5cMiddleFeeClaimCompliant]
+
 end SouthAfricanUniformRules
 
 
