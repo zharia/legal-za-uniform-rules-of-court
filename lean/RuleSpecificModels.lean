@@ -7316,16 +7316,6 @@ theorem rule13_defended_notice_requires_immediate_issuer_notification
     (hintends : p.thirdPartyIntendsToDefend) :
     p.issuerInformsAllOtherPartiesImmediatelyUponReceipt :=
   (h hintends).2.1
-
-theorem rule13_contesting_third_party_may_raise_unraised_ground
-    (r : Rule13ThirdPartyPleadingRights)
-    (h : Rule13ThirdPartyPleadingRightsValid r)
-    (hcontest : r.thirdPartyMayContestIssuerLiabilityOnAnyGround) :
-    r.groundsNotRaisedByIssuerMayBeRaised :=
-  by
-    rcases h with ⟨_, _, hgrounds, _⟩
-    exact hgrounds hcontest
-
 /-! ## Rule 14 — proceedings by and against non-corporate entities -/
 
 inductive Rule14EntityKind
@@ -7422,7 +7412,7 @@ theorem rule14_dissolution_does_not_terminate_proceedings
     (hdissolved : p.partnershipDissolvedAfterRelevantDate ∨
       p.firmDiscontinuedAfterRelevantDate) :
     p.proceedingsContinueAgainstAllegedPartnersOrProprietorIndividually :=
-  h hdissolved
+  (h hdissolved).2
 
 
 
@@ -14205,6 +14195,16 @@ theorem rule13_reconvention_against_other_person_requires_rule24
     (hreconvention : r.reconventionClaimedAgainstPersonOtherThanIssuer) :
     r.otherPersonReconventionPermittedByRule24 := h.2.2.2 hreconvention
 
+
+theorem rule13_contesting_third_party_may_raise_unraised_ground
+    (r : Rule13ThirdPartyPleadingRights)
+    (h : Rule13ThirdPartyPleadingRightsValid r)
+    (hcontest : r.thirdPartyMayContestIssuerLiabilityOnAnyGround) :
+    r.groundsNotRaisedByIssuerMayBeRaised :=
+  by
+    rcases h with ⟨_, _, hgrounds, _⟩
+    exact hgrounds hcontest
+
 structure Rule13FurtherPleadingRoleAllocation where
   thirdPartyPleaRelatesToIssuerClaim : Prop
   issuerTreatedAsPlaintiffForThatClaim : Prop
@@ -14731,8 +14731,6 @@ def Rule14IntegratedProceedingCoherent
 def ValidRule14IntegratedProceeding
     (p : Rule14IntegratedProceeding) : Prop :=
   Rule14EntityMaySueOrBeSued p.core ∧
-    (p.core.partnershipOrFirm =
-      (p.core.entity = .partnership ∨ p.core.entity = .firm)) ∧
   Rule14PartnerParticularsCompliant p.core ∧
   Rule14PartnerNamingCompliant p.core ∧
   Rule14DeemedPartyCompliant p.core ∧
@@ -14782,7 +14780,7 @@ theorem rule14_integrated_private_execution_requires_prior_entity_execution
     p.execution.executionFirstAgainstPartnershipAssets ∧
       p.execution.personHeldPartnerOrEstoppedFromDenyingStatus := by
   rcases h with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _, _⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _, _⟩
   have hresult :=
     rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       p.execution hexecution hprivate
@@ -14794,7 +14792,7 @@ example (p : Rule14IntegratedProceeding)
     (hnoEntityExecution : ¬ p.core.executionFirstAgainstEntityAssets) :
     False := by
   rcases h with
-    ⟨_, _, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, hcoherent, _⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, hcoherent, _⟩
   have hfirst :=
     (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       p.execution hexecution hprivate).1
@@ -14828,7 +14826,7 @@ theorem rule14_entity_kind_matches_partnership_or_firm_flag
     (h : ValidRule14IntegratedProceeding p) :
     p.core.partnershipOrFirm =
       (p.core.entity = .partnership ∨ p.core.entity = .firm) := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hkind⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hkind⟩
   exact hkind
 
 /-! Rule 68 tariff items 1 and 2: source-exact amount and exception tests. -/
