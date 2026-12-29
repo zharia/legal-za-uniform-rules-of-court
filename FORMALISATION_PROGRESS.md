@@ -1,9 +1,11 @@
 # Formalisation progress
 
 **Audit date:** 29 December 2026  
-**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. Rules 49A, 50 and 51 have received targeted current/historical version work; each remains Partial.  
-**Lean inventory:** 3,155 declarations across seven source modules. The seven-module Lean build and unfinished-proof/axiom guard passed in [run #52518069136](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52518069136); exact declaration provenance, source consistency and Pages/browser checks passed in [run #52518390270](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52518390270). This is an implementation inventory, not a measure of legal completeness.  
+**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. Rules 49A, 50, 51 and 52 have received targeted current/historical version work; each remains Partial.  
+**Lean inventory:** 3,163 declarations across seven source modules. The seven-module Lean build and unfinished-proof/axiom guard passed in [run #52519932147](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519932147); exact declaration provenance, source consistency and Pages/browser checks passed in [run #52520125114](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52520125114). This is an implementation inventory, not a measure of legal completeness.  
 **Outstanding closure:** M0 source/commencement inventory; clause-by-clause semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
+
+---
 
 ---
 
