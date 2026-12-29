@@ -14545,6 +14545,8 @@ def Rule14ExecutionAfterEntityAssetsValid
   (e.executionAgainstPrivateAssetsOfPerson →
     (e.judgmentAgainstPartnership ∧
       e.executionFirstAgainstPartnershipAssets ∧
+      e.entityAssetExecutionCompleted ∧
+      e.amountRemainsUnpaidAfterEntityAssetExecution ∧
       e.personHeldPartnerOrEstoppedFromDenyingStatus ∧
       e.privateExecutionTreatedAsJudgmentAgainstThatPerson))
 
@@ -14555,7 +14557,7 @@ theorem rule14_private_execution_requires_prior_entity_execution_and_partner_or_
     e.executionFirstAgainstPartnershipAssets ∧
       e.personHeldPartnerOrEstoppedFromDenyingStatus ∧
       e.privateExecutionTreatedAsJudgmentAgainstThatPerson := by
-  rcases h hprivate with ⟨_, hfirst, hstatus, hjudgment⟩
+  rcases h hprivate with ⟨_, hfirst, _, _, hstatus, hjudgment⟩
   exact ⟨hfirst, hstatus, hjudgment⟩
 
 structure Rule14ReciprocalApplications where
@@ -14617,14 +14619,14 @@ structure Rule14Rule21CrossReference where
   Rule21SubruleFourAppliedMutatisMutandis : Prop
 
 def Rule14Rule21CrossReferenceValid (r : Rule14Rule21CrossReference) : Prop :=
-  (r.partnershipOrFirmParticularsCircumstances ∨
+  (r.partnershipOrFirmSubruleFiveParagraphAOrBParticularsCircumstances ∨
     r.associationParticularsCircumstances) →
     r.Rule21SubruleFourAppliedMutatisMutandis
 
 theorem rule14_particulars_routes_apply_rule21_subrule_four
     (r : Rule14Rule21CrossReference)
     (h : Rule14Rule21CrossReferenceValid r)
-    (hroute : r.partnershipOrFirmParticularsCircumstances ∨
+    (hroute : r.partnershipOrFirmSubruleFiveParagraphAOrBParticularsCircumstances ∨
       r.associationParticularsCircumstances) :
     r.Rule21SubruleFourAppliedMutatisMutandis := h hroute
 
@@ -14810,7 +14812,7 @@ theorem rule14_private_execution_requires_completed_entity_execution_and_unpaid_
     (hprivate : e.executionAgainstPrivateAssetsOfPerson) :
     e.entityAssetExecutionCompleted ∧
       e.amountRemainsUnpaidAfterEntityAssetExecution := by
-  rcases h hprivate with ⟨_, _, _, hcompleted, hunpaid, _, _⟩
+  rcases h hprivate with ⟨_, _, hcompleted, hunpaid, _, _⟩
   exact ⟨hcompleted, hunpaid⟩
 
 theorem rule14_dissolution_continuation_requires_identified_persons
