@@ -49,3 +49,8 @@
 ## Executable precision corrections — 29 December 2026
 
 The Rule 13 core model now distinguishes the third-party copy containing pleadings from the registrar and existing-party copies that must exclude pleadings; requires issuer notification immediately upon receipt of a defended notice; preserves the express permission to raise a ground not raised by the issuer; and replaces the over-specific Rule 17/18 field with the source's generic rules-regarding-pleadings-and-summonses cross-reference. Positive/negative witnesses were added for the copy exclusions and immediate notification. The 3,606-declaration provenance/Pages validation passed in [run #52608343825](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52608343825); integrated Lean validation is pending.
+
+
+## Additional source-fidelity correction — party status is conditional on service
+
+A further review found that the core predicate `Rule13PartyStatusCompliant` required the third party already to be a party in every modelled state. Rule 13(5) instead makes party status arise after service. The predicate now requires that if the model records the third party as a party, the sheriff-service fact must hold. A negative theorem rejects party status without service. Further boundary theorems cover absence of either substantive gateway and the joined-party requirement for a separation application. The integrated build and 3,624-declaration provenance/Pages validation are pending.
