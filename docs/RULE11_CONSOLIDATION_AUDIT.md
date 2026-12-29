@@ -47,4 +47,4 @@ Four Lean theorems now establish that:
 - a further-procedure direction cannot stand without a consolidation order; and
 - a single judgment disposing of all disputes cannot stand without a consolidation order.
 
-These witnesses supplement the existing notice and convenience tests. The integrated build and 3,619-declaration provenance/Pages checks are pending. Rule 11 remains Partial pending the full test matrix, source/version proof and independent review.
+These witnesses supplement the existing notice and convenience tests. The integrated Lean build and unfinished-proof/axiom guard passed in [run #52613365843](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52613365843). The 3,619-declaration provenance/source consistency and Pages checks passed in [run #52613433771](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52613433771). Rule 11 remains Partial pending the full test matrix, source/version proof and independent review.
