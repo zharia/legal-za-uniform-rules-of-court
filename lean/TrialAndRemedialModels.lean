@@ -2088,6 +2088,9 @@ structure Rule62FilingAndInspection where
   documentIsExhibitOrFacsimile : Prop
   documentLegible : Prop
   documentPrintedOrTypedInPermanentBlackOrBlueBlackInk : Prop
+  documentIsReproducedByAnyMethod : Prop
+  reproductionOnSuitablePaper : Prop
+  reproductionClearAndLegible : Prop
   documentA4AndOneSided : Prop
   documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar : Prop
   documentDividedIntoConciseConsecutivelyNumberedParagraphs : Prop
@@ -2110,8 +2113,11 @@ def Rule62FilingAndInspectionCompliant (f : Rule62FilingAndInspection) : Prop :=
     f.copiesFiledForEachAdditionalJudge) ∧
   (¬ f.documentIsExhibitOrFacsimile →
     (f.documentLegible ∧
-      f.documentPrintedOrTypedInPermanentBlackOrBlueBlackInk ∧
-      f.documentA4AndOneSided)) ∧
+      f.documentA4AndOneSided ∧
+      (f.documentPrintedOrTypedInPermanentBlackOrBlueBlackInk ∨
+        (f.documentIsReproducedByAnyMethod ∧
+          f.reproductionOnSuitablePaper ∧
+          f.reproductionClearAndLegible)))) ∧
   (f.documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar →
     f.documentDividedIntoConciseConsecutivelyNumberedParagraphs) ∧
   (f.applicantOrPlaintiffResponsibleForHearing →
@@ -2169,6 +2175,60 @@ def Rule65CommissionerAppointmentCompliant
       c.appointingRegistrarNotifiesAllOtherRegistrars ∧
       c.nameAndAddressSentToOtherRegistrars))
 
+example : Rule62FilingAndInspectionCompliant
+    ({ matterHeardByMultipleJudges := False
+       copiesFiledForEachAdditionalJudge := False
+       documentIsExhibitOrFacsimile := False
+       documentLegible := True
+       documentPrintedOrTypedInPermanentBlackOrBlueBlackInk := False
+       documentIsReproducedByAnyMethod := True
+       reproductionOnSuitablePaper := True
+       reproductionClearAndLegible := True
+       documentA4AndOneSided := True
+       documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
+       documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
+       applicantOrPlaintiffResponsibleForHearing := False
+       daysBeforeHearingDocumentsCollated := 0
+       pagesConsecutivelyNumberedAndSuitablySecured := False
+       completeIndexPreparedAndDelivered := False
+       respondentAffidavitFiled := False
+       respondentRepresented := False
+       firstPageBearsFilingAttorneyNameAndAddress := False
+       documentNonCompliantWithRule62 := False
+       registrarElectsToRejectDocument := False
+       partyToCause := False
+       personalInterestInCause := False
+       registrarGrantsLeaveOnGoodCause := False
+       inspectionOrCopyMadeAtRegistrarsOffice := False } : Rule62FilingAndInspection) := by
+  simp [Rule62FilingAndInspectionCompliant]
+
+example : ¬ Rule62FilingAndInspectionCompliant
+    ({ matterHeardByMultipleJudges := False
+       copiesFiledForEachAdditionalJudge := False
+       documentIsExhibitOrFacsimile := False
+       documentLegible := True
+       documentPrintedOrTypedInPermanentBlackOrBlueBlackInk := False
+       documentIsReproducedByAnyMethod := True
+       reproductionOnSuitablePaper := False
+       reproductionClearAndLegible := True
+       documentA4AndOneSided := True
+       documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
+       documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
+       applicantOrPlaintiffResponsibleForHearing := False
+       daysBeforeHearingDocumentsCollated := 0
+       pagesConsecutivelyNumberedAndSuitablySecured := False
+       completeIndexPreparedAndDelivered := False
+       respondentAffidavitFiled := False
+       respondentRepresented := False
+       firstPageBearsFilingAttorneyNameAndAddress := False
+       documentNonCompliantWithRule62 := False
+       registrarElectsToRejectDocument := False
+       partyToCause := False
+       personalInterestInCause := False
+       registrarGrantsLeaveOnGoodCause := False
+       inspectionOrCopyMadeAtRegistrarsOffice := False } : Rule62FilingAndInspection) := by
+  simp [Rule62FilingAndInspectionCompliant]
+
 /-- Rule 62(4): the applicant/plaintiff must complete the indexed,
     secured and consecutively numbered hearing papers at least five days
     before the hearing. -/
@@ -2178,6 +2238,9 @@ example : ¬ Rule62FilingAndInspectionCompliant
        documentIsExhibitOrFacsimile := False
        documentLegible := True
        documentPrintedOrTypedInPermanentBlackOrBlueBlackInk := True
+       documentIsReproducedByAnyMethod := False
+       reproductionOnSuitablePaper := False
+       reproductionClearAndLegible := False
        documentA4AndOneSided := True
        documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
        documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
@@ -2202,6 +2265,9 @@ example : ¬ Rule62FilingAndInspectionCompliant
        documentIsExhibitOrFacsimile := False
        documentLegible := True
        documentPrintedOrTypedInPermanentBlackOrBlueBlackInk := True
+       documentIsReproducedByAnyMethod := False
+       reproductionOnSuitablePaper := False
+       reproductionClearAndLegible := False
        documentA4AndOneSided := True
        documentIsStatedCaseAffidavitGroundsOfAppealOrSimilar := False
        documentDividedIntoConciseConsecutivelyNumberedParagraphs := False
