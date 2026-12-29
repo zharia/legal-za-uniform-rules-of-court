@@ -1822,3 +1822,8 @@ The Rule 18 model now has distinct contract nature/time/place/parties propositio
 ## Rule 19 notice-to-defend model — 29 December 2026
 
 The canonical Rule 19 model now computes the ordinary 10-court-day notice period from an ordered calendar-day sequence, excluding the summons-service day and the inclusive 16 December–15 January vacation. It includes exact 10/11 court-day examples and an opaque section 24 guard. The State minimum is numeric (20 court days), subject to separately represented court authorisation for a shorter period. Written fax/e-mail consent and the court route are separated; the court route requires defendant request, plaintiff refusal/failure, defendant application, judicial grant and just/appropriate terms, with discretionary force. Personal-service override and preservation of an existing right to object are also modelled. Calendar continuity, State-office enumeration, 25-km computation, negative/boundary fixtures, source-version proof and independent review remain open. The only sources are Rule 19 and Rule 1 text/annotations within Uniform-Rules-of-Court.md.
+
+
+## Rule 19 validation — 29 December 2026
+
+Rule 19's current implementation passed the integrated Lean build and unfinished-proof/axiom guard in [#52622741075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622741075). The 3,652-declaration provenance/source consistency checks and public guide browser acceptance passed in [#52622937311](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622937311). Outstanding Rule 19 work remains as recorded above; passing CI does not certify complete legal/source proof.
