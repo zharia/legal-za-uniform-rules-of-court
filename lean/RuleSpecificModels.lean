@@ -13466,8 +13466,12 @@ structure Rule51CriminalAppealCurrent2026 where
   noOtherMeansAvailable : Prop
   registeredPostUsed : Prop
   section309CNoticeRequired : Prop
+  section309CNoticeAtLeastTenDaysBeforeHearing : Prop
+  shorterNoticePeriodAgreedByAppellantAndDirectorOfPublicProsecutions : Prop
+  section309CNoticeSubstantiallyForm25 : Prop
   eJusticeOperationalForNotice : Prop
-  noticeSentThroughEJusticeOrEmail : Prop
+  noticeSentThroughEJustice : Prop
+  noticeSentToEmailAddress : Prop
   appellantIncarcerated : Prop
   noticeDeliveredToCorrectionalCentreHead : Prop
   correctionalCentreHeadHandsHardCopyToAppellant : Prop
@@ -13486,7 +13490,14 @@ def Rule51CurrentNoticeServiceCompliant (a : Rule51CriminalAppealCurrent2026) : 
 def Rule51CurrentSection309CNoticeCompliant
     (a : Rule51CriminalAppealCurrent2026) : Prop :=
   a.section309CNoticeRequired →
-    ((a.eJusticeOperationalForNotice → a.noticeSentThroughEJusticeOrEmail) ∧
+    ((a.section309CNoticeAtLeastTenDaysBeforeHearing ∨
+        a.shorterNoticePeriodAgreedByAppellantAndDirectorOfPublicProsecutions) ∧
+      a.section309CNoticeSubstantiallyForm25 ∧
+      (a.eJusticeOperationalForNotice →
+        (a.noticeSentThroughEJustice ∨ a.noticeSentToEmailAddress)) ∧
+      (¬ a.eJusticeOperationalForNotice →
+        (a.appellantOrRepresentativeProvidedEmail ∧
+          a.noticeSentToEmailAddress)) ∧
       (a.appellantIncarcerated →
         (a.noticeDeliveredToCorrectionalCentreHead ∧
           a.correctionalCentreHeadHandsHardCopyToAppellant)))
