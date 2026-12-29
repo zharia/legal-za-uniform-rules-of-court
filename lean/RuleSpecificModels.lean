@@ -26672,7 +26672,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       item5dVClaimed := True
       personsRequiringAttachmentNotice := 3
       attachmentNoticesGiven := 2
-      item5dVFeeHundredthsOfCent := 580000
+      item5dVFeeHundredthsOfCent := 580000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -26681,7 +26681,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       item5dVClaimed := True
       personsRequiringAttachmentNotice := 3
       attachmentNoticesGiven := 3
-      item5dVFeeHundredthsOfCent := 580000
+      item5dVFeeHundredthsOfCent := 580000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
