@@ -13323,6 +13323,12 @@ theorem rule49a_current_unrepresented_notice_requires_dpp_and_registrar
 structure Rule50MagistratesAppealCurrent2026 where
   appealNoted : Prop
   appealProsecutedWithinSixtyDays : Prop
+  appealDeemedLapsedIfNotProsecutedWithinSixtyDays : Prop
+  crossAppealDulyNoted : Prop
+  crossAppealDeemedProsecutedWithAppeal : Prop
+  appealHasLapsed : Prop
+  crossAppealSetDownApplicationWithinTwentyDaysAfterLapse : Prop
+  crossAppealDeemedLapsed : Prop
   appellantAppliesWithinFortyDays : Prop
   noticeToAllOtherParties : Prop
   representativePhysicalAndEmailAddressProvided : Prop
@@ -13331,6 +13337,15 @@ structure Rule50MagistratesAppealCurrent2026 where
   respondentAppliesBeforeSixtyDayExpiry : Prop
   applicationByOrForAppellantOrRespondentReceived : Prop
   appealDeemedDulyProsecuted : Prop
+  registrarAssignsHearingDate : Prop
+  hearingDateAtLeastFortyDaysAfterApplication : Prop
+  allPartiesConsentInWritingToEarlierDate : Prop
+  subrule7RequirementsCompliedBeforeDateAssigned : Prop
+  partiesAndClerkGivenTwentyDaysWrittenNotice : Prop
+  appealSetDownNoticeDelivered : Prop
+  crossAppealSetDownNoticeDelivered : Prop
+  appealSetDownEffective : Prop
+  crossAppealSetDownEffective : Prop
   eJusticeOperational : Prop
   oneRecordCopyFiledAndServed : Prop
   twoRecordCopiesFiledWhenEJusticeUnavailable : Prop
@@ -13341,12 +13356,34 @@ structure Rule50MagistratesAppealCurrent2026 where
   recordCertifiedByFilerOrPreparer : Prop
   recordDoubleSpacedAndSequentiallyPaginated : Prop
   everyTenthLineNumbered : Prop
+  twoCertifiedRecordCopiesServedOnEachOtherPartyAtLeastFifteenDaysBeforeHearing : Prop
+  formalDocumentsAffectMerits : Prop
   formalDocumentsOmittedAndListed : Prop
+  formalDocumentsOmittedDespiteAffectingMerits : Prop
+  writtenConsentForNonMeritsExhibitsOrRecordPortions : Prop
+  omissionAgreementSignedAndFiledWithIncompleteRecord : Prop
+  courtMayRequireCompleteOriginalRecord : Prop
+  specialCaseExclusivelyPointOfLaw : Prop
+  partiesAgreeSpecialCase : Prop
+  onlyNecessaryRecordPortionsSubmitted : Prop
   appellantHeadsAtLeastFifteenDaysBeforeHearing : Prop
+  appellantHeadsAndAuthoritiesDelivered : Prop
   respondentHeadsAtLeastTenDaysBeforeHearing : Prop
+  respondentHeadsAndAuthoritiesDelivered : Prop
+  threeAdditionalCopiesOfEachHeadsFiledWithRegistrar : Prop
+  judgePresidentDirectsUrgentAppeal : Prop
+  judgePresidentConsultsParties : Prop
+  urgentDisposalTimeAndMannerDirected : Prop
 
 def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
-  a.appealNoted →
+  (¬ a.appealProsecutedWithinSixtyDays →
+    a.appealDeemedLapsedIfNotProsecutedWithinSixtyDays) ∧
+  (a.crossAppealDulyNoted ∧ a.appealProsecutedWithinSixtyDays →
+    a.crossAppealDeemedProsecutedWithAppeal) ∧
+  (a.appealHasLapsed ∧ a.crossAppealDulyNoted →
+    (a.crossAppealSetDownApplicationWithinTwentyDaysAfterLapse ∨
+      a.crossAppealDeemedLapsed)) ∧
+  (a.appealNoted →
     ((a.appellantAppliesWithinFortyDays →
       (a.noticeToAllOtherParties ∧
         (a.representativePhysicalAndEmailAddressProvided ∨
@@ -13355,7 +13392,20 @@ def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Pro
       (¬ a.appellantAppliesWithinFortyDays →
         a.respondentAppliesBeforeSixtyDayExpiry)) ∧
     (a.applicationByOrForAppellantOrRespondentReceived →
-      a.appealDeemedDulyProsecuted)
+      (a.appealDeemedDulyProsecuted ∧
+        a.registrarAssignsHearingDate ∧
+        (a.hearingDateAtLeastFortyDaysAfterApplication ∨
+          a.allPartiesConsentInWritingToEarlierDate) ∧
+        a.subrule7RequirementsCompliedBeforeDateAssigned ∧
+        a.partiesAndClerkGivenTwentyDaysWrittenNotice)) ∧
+  (a.appealSetDownNoticeDelivered →
+    (a.appealSetDownEffective ∧
+      (a.crossAppealDulyNoted → a.crossAppealSetDownEffective))) ∧
+  (a.crossAppealSetDownNoticeDelivered →
+    (a.crossAppealSetDownEffective ∧
+      a.appealSetDownEffective)) ∧
+  (a.judgePresidentDirectsUrgentAppeal →
+    (a.judgePresidentConsultsParties ∧ a.urgentDisposalTimeAndMannerDirected))
 
 def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
   (a.eJusticeOperational → a.oneRecordCopyFiledAndServed) ∧
@@ -13365,11 +13415,22 @@ def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop
           a.additionalCopiesProvided))) ∧
     a.recordCompleteAndIndexed ∧ a.recordCertifiedByFilerOrPreparer ∧
     a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.everyTenthLineNumbered ∧
-    a.formalDocumentsOmittedAndListed
+    a.twoCertifiedRecordCopiesServedOnEachOtherPartyAtLeastFifteenDaysBeforeHearing ∧
+    (a.formalDocumentsAffectMerits →
+      ¬ a.formalDocumentsOmittedAndListed) ∧
+    ¬ a.formalDocumentsOmittedDespiteAffectingMerits ∧
+    (a.formalDocumentsOmittedAndListed → a.recordCompleteAndIndexed) ∧
+    (a.writtenConsentForNonMeritsExhibitsOrRecordPortions →
+      a.omissionAgreementSignedAndFiledWithIncompleteRecord) ∧
+    (a.specialCaseExclusivelyPointOfLaw →
+      (a.partiesAgreeSpecialCase ∧ a.onlyNecessaryRecordPortionsSubmitted))
 
 def Rule50CurrentHeadsCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
   a.appellantHeadsAtLeastFifteenDaysBeforeHearing ∧
-    a.respondentHeadsAtLeastTenDaysBeforeHearing
+    a.appellantHeadsAndAuthoritiesDelivered ∧
+    a.respondentHeadsAtLeastTenDaysBeforeHearing ∧
+    a.respondentHeadsAndAuthoritiesDelivered ∧
+    a.threeAdditionalCopiesOfEachHeadsFiledWithRegistrar
 
 theorem rule50_current_application_deems_appeal_prosecuted
     (a : Rule50MagistratesAppealCurrent2026)
