@@ -9078,7 +9078,7 @@ theorem rule28_objection_application_must_be_lodged_within_ten_days
     a.leaveApplicationLodged ∧
       Rule28WithinExpiry (rule28LeaveApplicationExpiry a.objectionDeliveryDate)
         a.leaveApplicationDate = true :=
-  (h hobjection).2.2
+  (h hobjection).2.2 hwishes
 
 def Rule28GeneralLeaveNormativeForce : NormativeForce := .discretionary
 
