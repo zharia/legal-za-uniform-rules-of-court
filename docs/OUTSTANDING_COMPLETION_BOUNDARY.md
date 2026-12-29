@@ -1270,3 +1270,14 @@ The duplicate weaker Rule 64A model has been removed. The canonical trigger now 
 - [x] Refreshed all TrialAndRemedialModels provenance line references and exact declaration counts; repository inventory now 3,211 declarations across seven modules.
 - [ ] Validate the integrated Lean and Pages/source/provenance/browser pipelines; repair any failures before proceeding.
 - [ ] Rule 66 remains Partial: the referenced statutory provision is named by the Rule but its text is not included in the Uniform Rules source documentation; its legal content is therefore opaque and is not imported. The exact condition, source/version proof and independent review remain open.
+
+
+## Rule 68 — permissive disbursements and numeric taxation deadline — 29 December 2026
+
+- [x] Corrected Rule 68(1)'s in forma pauperis service condition. The earlier model incorrectly required necessary service disbursements to be recovered whenever they existed. The source says such disbursements may be recovered, not that they must be recovered. The model now permits non-recovery and rejects recovery where no necessary service disbursement exists; the service fee itself remains prohibited.
+- [x] Replaced the opaque boolean for the Rule 68(3)(b) taxation request period with an elapsed court-day count. A request is timely when no more than 90 court days have elapsed after the sheriff's account was rendered.
+- [x] The court-day basis is grounded solely in Rule 1's definition within the same Uniform-Rules-of-Court.md source document, which directs that only court days be included in computation of time expressed in days under these Rules.
+- [x] Added positive and negative regressions for optional disbursement recovery, recovery without a necessary disbursement, the service-fee prohibition, and the 90/91 court-day boundary.
+- [x] Refreshed RuleSpecificModels provenance and exact declaration guard to 3,214 declarations across seven modules.
+- [ ] Validate Lean and the full Pages/source/provenance/browser pipeline; repair any failures before proceeding.
+- [ ] Rule 68 remains Partial: tariff-item catalogue proof, every conditional tariff charge and exception, historical/current rate transition proof, and independent review remain outstanding. No source beyond the Uniform Rules document and its own annotations has been introduced.
