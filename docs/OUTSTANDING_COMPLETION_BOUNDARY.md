@@ -918,3 +918,6 @@ Rule 48 now has an integrated positive/negative regression matrix for notice, st
 ## Rule 47–48 validation
 
 Rule 47/47A positive and negative regressions passed Lean in run #52504895152. Rule 48 integrated clause regressions passed Lean in run #52505047337. The declaration inventory/checker is reconciled to 3,088; Pages/provenance validation is in progress on runs #52505121659 and #52505138821.
+
+
+Rule 49(6)(a) now separately requires an actually noted cross-appeal before the respondent uses the 10-day fallback to set down that cross-appeal; the appellant's 60-day default and respondent's 10-day period are also tested. Source boundary remains the existing repository Rule49 documentation only; no new sources added. Rule 49 remains partial.
