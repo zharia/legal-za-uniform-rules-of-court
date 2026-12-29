@@ -24011,6 +24011,28 @@ def rule70MinimumBillFeeCents
   | .July2025Base => 32200
   | .November2025GN6753 => 35000
 
+/- Exact Section E percentage arithmetic is represented in hundredths of a cent.
+   This preserves the source percentages without inventing a rounding convention. -/
+def rule70SectionEBillDrawingFeeHundredthsOfCent
+    (attorneyFeeBaseCents : Nat) : Nat :=
+  attorneyFeeBaseCents * 11
+
+def rule70SectionETaxationAttendanceFeeHundredthsOfCent
+    (totalBillAmountCents : Nat) : Nat :=
+  (min totalBillAmountCents 1000000) * 11 +
+    (min (totalBillAmountCents - min totalBillAmountCents 1000000) 1000000) * 6 +
+    (totalBillAmountCents - min totalBillAmountCents 2000000) * 3
+
+theorem rule70_section_e_percentage_fees_are_exact_piecewise_amounts :
+    rule70SectionEBillDrawingFeeHundredthsOfCent 100000 = 1100000 ∧
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent 0 = 0 ∧
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent 1000000 = 11000000 ∧
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent 1000001 = 11000006 ∧
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent 2000000 = 17000000 ∧
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent 2000001 = 17000003 ∧
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent 3000000 = 20000000 := by
+  decide
+
 def rule70AttorneyTariffFixedUnit
     (item : Rule70AttorneyTariffFixedItem) : Rule70AttorneyTariffUnit :=
   match item with
