@@ -929,3 +929,13 @@ Rule 46 passed Lean for inspection, sale venue, conditions amendments, transfer 
 
 
 Rule 49A(1)(b) record-copy and fee/poverty obligations are now gated to section 315(3) full-court appeals; appellant copy requests require either prescribed-fee payment or a final registrar poverty decision authorising free supply. Two declarations are provenance-indexed. Sole sources: `Uniform-Rules-of-Court.md:4986–5041` and the already documented GN R.6975 current-version summary in `CURRENT_RULE_SOURCE_BASELINE.md`. Rule 49A remains partial.
+
+
+
+## Strict source boundary and Rule-by-Rule closure — 29 December 2026
+
+Only sources already included directly in the repository's Uniform Rules source documentation may be used for this continuation. No new external authority is to be introduced. If a question of current wording, commencement, amendment, exception or transition cannot be answered from that documented set, retain it as an explicit unresolved source gap. Do not use general legal knowledge or inference to manufacture a source-backed proposition.
+
+The current matrix remains 90 Partial, one Repealed, zero Complete. All 91 identifiers have a typed model entry, but this is not exhaustive formalisation. Closure requires clause-by-clause traceability, semantic branch coverage, positive/negative/boundary tests, cross-rule consistency, exact provenance, integrated Lean and Pages checks, documented source/version resolution and independent legal review. Every active Schedule form must pass its own source-to-field audit. No Rule is to be promoted solely because Lean compiles.
+
+Rule 49A(1)(b) applicability and appellant-copy fee/poverty conditions have been refined and passed Lean in run #52506427087. Provenance offsets were refreshed in commit 7915d7e8a357fba19bed01dd01b79002033588dc; Pages validation is running in #52508393758. Rule 49A remains Partial. Immediate queue: finish its remaining branches/version reconciliation; close Rule 49; then proceed sequentially through every remaining Rule and active form, updating the code and all evidence registers together.
