@@ -1797,22 +1797,47 @@ theorem rule30_further_step_before_compliance_requires_extension_application
     (hunpaid : ¬ c.orderCompliedWith) :
     c.applicationForExtensionToComply := h ⟨horder, hstep, hunpaid⟩
 
+def rule30ADefaultNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 30 1 10
+    "date notice of intention to apply is delivered"
+
+def Rule30ATenCourtDaysElapsed
+    (noticeDeliveryDate applicationDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays rule30ADefaultNoticeDeadlineSpecification
+      noticeDeliveryDate applicationDate with
+  | some countedDays => decide (countedDays ≥ 10)
+  | none => false
+
+example : Rule30ATenCourtDaysElapsed
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 16 } = true := by
+  native_decide
+
+example : Rule30ATenCourtDaysElapsed
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 13 } = false := by
+  native_decide
+
 structure Rule30ADefaultNotice where
   failureToComplyWithRuleRequestOrNotice : Prop
   failureToComplyWithCourtOrderOrDirection : Prop
+  failureInRule37AJudicialCaseManagementProcess : Prop
   noticeOfIntentionToApplyDelivered : Prop
-  daysElapsedAfterDelivery : Nat
+  noticeDeliveryDate : GregorianDate
+  applicationDate : GregorianDate
 
 def ValidRule30ADefaultNotice (n : Rule30ADefaultNotice) : Prop :=
   (n.failureToComplyWithRuleRequestOrNotice ∨
-    n.failureToComplyWithCourtOrderOrDirection) ∧
+    n.failureToComplyWithCourtOrderOrDirection ∨
+    n.failureInRule37AJudicialCaseManagementProcess) ∧
   n.noticeOfIntentionToApplyDelivered ∧
-  n.daysElapsedAfterDelivery ≥ 10
+  Rule30ATenCourtDaysElapsed n.noticeDeliveryDate n.applicationDate = true
 
 theorem rule30A_application_gateway_requires_ten_elapsed_days
     (n : Rule30ADefaultNotice)
     (h : ValidRule30ADefaultNotice n) :
-    n.daysElapsedAfterDelivery ≥ 10 := h.2.2
+    Rule30ATenCourtDaysElapsed n.noticeDeliveryDate n.applicationDate = true :=
+  h.2.2
 
 inductive Rule30ARelief
   | compliance
@@ -8668,16 +8693,27 @@ example : Rule29TrialNoticeDateTimely
     { year := 2026, month := 2, day := 17 } = false := by
   native_decide
 
+def Rule30WithinCourtDays
+    (subrule amount : Nat) (triggerDate completionDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays
+      (ruleCourtDayDeadlineSpecification 30 subrule amount "Rule 30 prescribed period")
+      triggerDate completionDate with
+  | some countedDays => decide (countedDays ≤ amount)
+  | none => false
+
 structure Rule30IrregularProceedingRemedy where
   irregularOrImproperStepTaken : Prop
+  applicantIsPartyToCause : Prop
   applicationOnNoticeToAllParties : Prop
   particularsOfIrregularitySpecified : Prop
   applicantTookFurtherStepWithKnowledge : Prop
-  noticeToRemoveCauseWithinTenDaysOfKnowledge : Prop
-  opponentGivenTenDaysToRemoveCause : Prop
-  applicationWithinFifteenDaysAfterCurePeriod : Prop
+  dateIrregularityBecameKnown : GregorianDate
+  writtenNoticeToRemoveCauseDate : GregorianDate
+  curePeriodExpiryDate : GregorianDate
+  applicationDeliveryDate : GregorianDate
   courtFindsStepIrregularOrImproper : Prop
   courtSetsAsideWholeOrPart : Prop
+  remedyScopeAppliesToAllOrSomeParties : Prop
   courtGrantsLeaveToAmendOrOtherOrder : Prop
   courtOrderNotYetCompliedWith : Prop
   furtherStepTakenBeforeCompliance : Prop
@@ -8685,16 +8721,23 @@ structure Rule30IrregularProceedingRemedy where
 
 def Rule30ApplicationAdmissible (r : Rule30IrregularProceedingRemedy) : Prop :=
   r.irregularOrImproperStepTaken ∧
+    r.applicantIsPartyToCause ∧
     r.applicationOnNoticeToAllParties ∧
     r.particularsOfIrregularitySpecified ∧
     ¬ r.applicantTookFurtherStepWithKnowledge ∧
-    r.noticeToRemoveCauseWithinTenDaysOfKnowledge ∧
-    r.opponentGivenTenDaysToRemoveCause ∧
-    r.applicationWithinFifteenDaysAfterCurePeriod
+    Rule30WithinCourtDays 2 10 r.dateIrregularityBecameKnown
+      r.writtenNoticeToRemoveCauseDate = true ∧
+    Rule30WithinCourtDays 2 10 r.writtenNoticeToRemoveCauseDate
+      r.curePeriodExpiryDate = true ∧
+    Rule30WithinCourtDays 2 15 r.curePeriodExpiryDate
+      r.applicationDeliveryDate = true
 
 def Rule30CourtRemedy (r : Rule30IrregularProceedingRemedy) : Prop :=
-  r.courtFindsStepIrregularOrImproper →
-    (r.courtSetsAsideWholeOrPart ∨ r.courtGrantsLeaveToAmendOrOtherOrder)
+  (r.courtSetsAsideWholeOrPart →
+    (r.courtFindsStepIrregularOrImproper ∧
+      r.remedyScopeAppliesToAllOrSomeParties)) ∧
+  (r.courtGrantsLeaveToAmendOrOtherOrder →
+    r.courtFindsStepIrregularOrImproper)
 
 def Rule30FurtherStepProhibited (r : Rule30IrregularProceedingRemedy) : Prop :=
   r.courtOrderNotYetCompliedWith →
@@ -8705,9 +8748,14 @@ theorem rule30_irregular_step_application_requires_no_knowing_step_and_notice_se
     (r : Rule30IrregularProceedingRemedy)
     (h : Rule30ApplicationAdmissible r) :
     ¬ r.applicantTookFurtherStepWithKnowledge ∧
-      r.noticeToRemoveCauseWithinTenDaysOfKnowledge ∧
-      r.opponentGivenTenDaysToRemoveCause ∧
-      r.applicationWithinFifteenDaysAfterCurePeriod := ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+      Rule30WithinCourtDays 2 10 r.dateIrregularityBecameKnown
+        r.writtenNoticeToRemoveCauseDate = true ∧
+      Rule30WithinCourtDays 2 10 r.writtenNoticeToRemoveCauseDate
+        r.curePeriodExpiryDate = true ∧
+      Rule30WithinCourtDays 2 15 r.curePeriodExpiryDate
+        r.applicationDeliveryDate = true := by
+  rcases h with ⟨_, _, _, _, hnostep, hnotice, hcure, happ⟩
+  exact ⟨hnostep, hnotice, hcure, happ⟩
 
 
 /-! ## Rules 26–30 — recess counting, discretion and amendment costs -/
