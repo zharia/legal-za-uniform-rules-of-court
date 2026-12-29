@@ -21,7 +21,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 4A | Delivery of documents and notices | 739 | Partial model |
 | 5 | Edictal citation | 766 | Clause-specific Rule5(1)–(3) application and hearing-route model; build, adversarial tests and provenance pending |
 | 6 | Applications | 792 | Existing broad model plus clause-specific urgent ex parte, Master/Rule 57, strike-out and State-period refinements; validation pending |
-| 7 | Power of attorney | 1019 | Partial power-of-attorney authority and appeal filing model |
+| 7 | Power of attorney | 1019 | Corrected optional authority-dispute, State Attorney-exempt appeal filing and filed-power execution model; provenance and boundary tests pending |
 | 8 | Provisional sentence | 1061 | Partial Rule8 provisional sentence model |
 | 9 | Repealed | 1128 | Repealed by GN 992, G. 35932, effective 1 January 2013 |
 | 10 | Joinder of parties and causes of action | 1135 | Expanded partial Rule10 joinder model |
