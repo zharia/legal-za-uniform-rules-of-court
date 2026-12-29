@@ -24369,4 +24369,91 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture]
 
+/-! ## Rule 70 tariff cross-reference and Section B notes -/
+
+structure Rule70AttorneyTariffCrossReferenceAndSectionB where
+  attorneyPerformsAdvocateFunctionUnderLegalPracticeAct : Prop
+  rule69TariffAppliedToAdvocateFunction : Prop
+  attorneyPerformsSectionBWork : Prop
+  sectionBTariffAppliedToAttorneyWork : Prop
+  rule69TariffAppliedToSectionBWork : Prop
+  dispatchedLettersClaimedUnderSectionBItemThree : Prop
+  numberOfLettersWrittenSpecified : Prop
+  totalAmountChargedForLettersSpecified : Prop
+  dispatchedLetterParticularsIndividuallySpecified : Prop
+  correctnessOfLetterItemDisputed : Prop
+  underlyingPapersAvailableForInspectionByOpposingPartyAndTaxingOfficer : Prop
+
+def Rule70AttorneyTariffCrossReferenceAndSectionBCompliant
+    (t : Rule70AttorneyTariffCrossReferenceAndSectionB) : Prop :=
+  (t.attorneyPerformsAdvocateFunctionUnderLegalPracticeAct →
+    t.rule69TariffAppliedToAdvocateFunction) ∧
+  (t.attorneyPerformsSectionBWork →
+    (t.sectionBTariffAppliedToAttorneyWork ∧
+      ¬ t.rule69TariffAppliedToSectionBWork)) ∧
+  (t.dispatchedLettersClaimedUnderSectionBItemThree →
+    (t.numberOfLettersWrittenSpecified ∧
+      t.totalAmountChargedForLettersSpecified)) ∧
+  (t.dispatchedLettersClaimedUnderSectionBItemThree ∧
+      t.correctnessOfLetterItemDisputed →
+    t.underlyingPapersAvailableForInspectionByOpposingPartyAndTaxingOfficer)
+
+theorem rule70_section_b_attorney_work_uses_section_b_not_rule_69
+    (t : Rule70AttorneyTariffCrossReferenceAndSectionB)
+    (h : Rule70AttorneyTariffCrossReferenceAndSectionBCompliant t)
+    (hb : t.attorneyPerformsSectionBWork) :
+    t.sectionBTariffAppliedToAttorneyWork ∧
+      ¬ t.rule69TariffAppliedToSectionBWork := h.2.1 hb
+
+def rule70AttorneyTariffCrossReferenceFixture :
+    Rule70AttorneyTariffCrossReferenceAndSectionB :=
+  { attorneyPerformsAdvocateFunctionUnderLegalPracticeAct := False
+    rule69TariffAppliedToAdvocateFunction := False
+    attorneyPerformsSectionBWork := False
+    sectionBTariffAppliedToAttorneyWork := False
+    rule69TariffAppliedToSectionBWork := False
+    dispatchedLettersClaimedUnderSectionBItemThree := False
+    numberOfLettersWrittenSpecified := False
+    totalAmountChargedForLettersSpecified := False
+    dispatchedLetterParticularsIndividuallySpecified := False
+    correctnessOfLetterItemDisputed := False
+    underlyingPapersAvailableForInspectionByOpposingPartyAndTaxingOfficer := False }
+
+example : Rule70AttorneyTariffCrossReferenceAndSectionBCompliant
+    { rule70AttorneyTariffCrossReferenceFixture with
+      attorneyPerformsAdvocateFunctionUnderLegalPracticeAct := True
+      rule69TariffAppliedToAdvocateFunction := True
+      attorneyPerformsSectionBWork := True
+      sectionBTariffAppliedToAttorneyWork := True
+      rule69TariffAppliedToSectionBWork := False } := by
+  simp [Rule70AttorneyTariffCrossReferenceAndSectionBCompliant,
+    rule70AttorneyTariffCrossReferenceFixture]
+
+example : ¬ Rule70AttorneyTariffCrossReferenceAndSectionBCompliant
+    { rule70AttorneyTariffCrossReferenceFixture with
+      attorneyPerformsSectionBWork := True
+      sectionBTariffAppliedToAttorneyWork := False
+      rule69TariffAppliedToSectionBWork := True } := by
+  simp [Rule70AttorneyTariffCrossReferenceAndSectionBCompliant,
+    rule70AttorneyTariffCrossReferenceFixture]
+
+example : ¬ Rule70AttorneyTariffCrossReferenceAndSectionBCompliant
+    { rule70AttorneyTariffCrossReferenceFixture with
+      dispatchedLettersClaimedUnderSectionBItemThree := True
+      numberOfLettersWrittenSpecified := True
+      totalAmountChargedForLettersSpecified := False } := by
+  simp [Rule70AttorneyTariffCrossReferenceAndSectionBCompliant,
+    rule70AttorneyTariffCrossReferenceFixture]
+
+example : ¬ Rule70AttorneyTariffCrossReferenceAndSectionBCompliant
+    { rule70AttorneyTariffCrossReferenceFixture with
+      dispatchedLettersClaimedUnderSectionBItemThree := True
+      numberOfLettersWrittenSpecified := True
+      totalAmountChargedForLettersSpecified := True
+      correctnessOfLetterItemDisputed := True
+      underlyingPapersAvailableForInspectionByOpposingPartyAndTaxingOfficer := False } := by
+  simp [Rule70AttorneyTariffCrossReferenceAndSectionBCompliant,
+    rule70AttorneyTariffCrossReferenceFixture]
+
+
 end SouthAfricanUniformRules
