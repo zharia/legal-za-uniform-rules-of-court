@@ -365,6 +365,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** records the baseline definition set for action, application, legal practitioners, combined summons, civil court, deliver, judge, Master, mutatis mutandis, party, registrar, sheriff and court day. The GN R.6504/2025 class-action overlay is modelled separately. Full definition/version reconciliation for all later amendments remains open.
 
 ### lean/RuleSpecificModels.lean — Rule 53 — 2026 decision-maker and record access
+- def rule58InterpleaderFixture (L12051)
 
 **Declarations:** 3  
 **Rule/source references:** [Rule 53, GN R.6975/2025, GG 53897, pp. 38–39](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025)
