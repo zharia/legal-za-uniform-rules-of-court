@@ -5483,7 +5483,7 @@ structure Rule54IndictmentProcess2026 where
   writIndictmentAndNoticeDeliveredToSheriff : Prop
   copiesForEachAccused : Prop
   privateProsecution : Prop
-  privateProsecutionServiceCostsPaidToSheriff : Prop
+  privateProsecutionServiceCostsPaidToSheriffAtDelivery : Prop
 
 def ValidRule54IndictmentProcess2026
     (p : Rule54IndictmentProcess2026) : Prop :=
@@ -5496,7 +5496,7 @@ def ValidRule54IndictmentProcess2026
       (p.privateProsecution →
         ((p.writIssuer = .privateProsecutor ∨
           p.writIssuer = .privateProsecutorLegalRepresentative) ∧
-          p.privateProsecutionServiceCostsPaidToSheriff)) ∧
+          p.privateProsecutionServiceCostsPaidToSheriffAtDelivery)) ∧
       (¬ p.privateProsecution →
         p.writIssuer = .directorOfPublicProsecutions))
 
@@ -14774,7 +14774,7 @@ example : ValidRule54IndictmentProcess2026
        writIndictmentAndNoticeDeliveredToSheriff := True
        copiesForEachAccused := True
        privateProsecution := False
-       privateProsecutionServiceCostsPaidToSheriff := False } : Rule54IndictmentProcess2026) := by
+       privateProsecutionServiceCostsPaidToSheriffAtDelivery := False } : Rule54IndictmentProcess2026) := by
   simp [ValidRule54IndictmentProcess2026]
 
 example : ValidRule54IndictmentProcess2026
@@ -14789,7 +14789,22 @@ example : ValidRule54IndictmentProcess2026
        writIndictmentAndNoticeDeliveredToSheriff := True
        copiesForEachAccused := True
        privateProsecution := True
-       privateProsecutionServiceCostsPaidToSheriff := True } : Rule54IndictmentProcess2026) := by
+       privateProsecutionServiceCostsPaidToSheriffAtDelivery := True } : Rule54IndictmentProcess2026) := by
+  simp [ValidRule54IndictmentProcess2026]
+
+example : ¬ ValidRule54IndictmentProcess2026
+    ({ indictmentPresented := True
+       writIssuer := .privateProsecutor
+       trialNoticeIssuer := .otherProsecutor
+       sheriffDeliveryIssuer := .directorOfPublicProsecutions
+       writIssued := True
+       writDirectedToSheriff := True
+       noticeOfTrialEndorsedOrAnnexed := True
+       noticeSpecifiesCourtSessionAndTime := True
+       writIndictmentAndNoticeDeliveredToSheriff := True
+       copiesForEachAccused := True
+       privateProsecution := True
+       privateProsecutionServiceCostsPaidToSheriffAtDelivery := False } : Rule54IndictmentProcess2026) := by
   simp [ValidRule54IndictmentProcess2026]
 
 end SouthAfricanUniformRules
@@ -14811,7 +14826,7 @@ example : ValidRule54IndictmentProcess2026
        writIndictmentAndNoticeDeliveredToSheriff := True
        copiesForEachAccused := True
        privateProsecution := False
-       privateProsecutionServiceCostsPaidToSheriff := False } : Rule54IndictmentProcess2026) := by
+       privateProsecutionServiceCostsPaidToSheriffAtDelivery := False } : Rule54IndictmentProcess2026) := by
   simp [ValidRule54IndictmentProcess2026]
 
 example : ValidRule54IndictmentProcess2026
@@ -14826,7 +14841,7 @@ example : ValidRule54IndictmentProcess2026
        writIndictmentAndNoticeDeliveredToSheriff := True
        copiesForEachAccused := True
        privateProsecution := True
-       privateProsecutionServiceCostsPaidToSheriff := True } : Rule54IndictmentProcess2026) := by
+       privateProsecutionServiceCostsPaidToSheriffAtDelivery := True } : Rule54IndictmentProcess2026) := by
   simp [ValidRule54IndictmentProcess2026]
 
 end SouthAfricanUniformRules
