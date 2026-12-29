@@ -7377,6 +7377,30 @@ theorem rule13_defended_notice_requires_immediate_issuer_notification
     (hintends : p.thirdPartyIntendsToDefend) :
     p.issuerInformsAllOtherPartiesImmediatelyUponReceipt :=
   (h hintends).2.1
+
+
+theorem rule13_no_qualifying_claim_or_issue_precludes_third_party_notice
+    (p : Rule13ThirdPartyProcedure)
+    (hnoContribution : ¬ p.contributionOrIndemnityClaim)
+    (hnoSameIssue : ¬ p.substantiallySameQuestionOrIssue) :
+    ¬ Rule13SubstantiveGround p := by
+  intro h
+  rcases h with hcontribution | ⟨hsame, _⟩
+  · exact hnoContribution hcontribution
+  · exact hnoSameIssue hsame
+
+theorem rule13_third_party_does_not_become_party_before_service
+    (p : Rule13ThirdPartyProcedure)
+    (h : Rule13PartyStatusCompliant p) :
+    p.thirdPartyBecomesPartyUponService := h
+
+theorem rule13_separation_application_must_be_by_joined_party
+    (s : Rule13SeparationApplication)
+    (h : Rule13SeparationApplicationValid s)
+    (horder : s.courtOrdersSeparation) :
+    s.applicationByJoinedParty := (h horder).1
+
+
 /-! ## Rule 14 — proceedings by and against non-corporate entities -/
 
 inductive Rule14EntityKind
