@@ -1585,3 +1585,15 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 
 - [x] Corrected the Rule 68 tariff item 1–2 model after the first integrated run exposed two implementation issues: a conditional over a proposition lacked a decidability witness, and the first test tactic was not imported by the Lean target. The model now expresses the attempted-service same-person alternative propositionally and uses simplifier-checked regression proofs. The provenance refresh also reconciled all 2,028 declarations in RuleSpecificModels.lean after the inserted block shifted later source lines.
 - [ ] Exact declaration count guard and integrated validation updated to 3,283 after the three new declarations (inductive, structure, predicate); run #52570902413 pending.
+
+
+## Rule 68 tariff items 3–4 — travel and postage — 29 December 2026
+
+- [x] Item 3(a): represented actual and necessary forward/return travel, distance measured in kilometres or parts, and the R7,50 rate.
+- [x] Items 3(c)–(d): represented the sheriff-office baseline only when the office is within the allocated jurisdiction and nearer than the closest courthouse; otherwise the closest-courthouse baseline applies.
+- [x] Item 3(b): represented fair and equitable apportionment of a shared journey by reference to each party's distance from the sheriff's office, while retaining a service fee for each service made or attempted.
+- [x] Item 4: distinguished civil postage at the postal tariff from free criminal postage; represented the optional official-franking route through the registrar or, where no registrar exists in the sheriff's town or city, the magistrate.
+- [x] Added positive/negative tests for both distance baselines, unnecessary travel, shared-journey allocation, per-service fees, criminal postage and the franking route.
+- [ ] Integrated Lean and source/provenance validation pending after model commit 8db4a6158a0ef81e36d4d5ac46cbbef62afd4acf. Exact declaration inventory is 3,289; Rule 68 provenance now records 17 declarations.
+- [ ] Rule 68 remains Partial. Items 5–17, their detailed sub-item conditions and calculations, amendment/version reconciliation and independent review remain open.
+- [ ] Sole source: Rule 68 tariff items 3 and 4 in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
