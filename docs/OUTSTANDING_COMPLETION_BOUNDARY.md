@@ -759,3 +759,6 @@ Rule 38 privilege-protection predicates passed Lean in [run #52419350766](https:
 ### Record Rule 38(8) certificate source correction
 
 Rule 38(8) now requires the commissioner-return certificate to be signed by the commissioner and to state that it records the evidence given before the commissioner. Both commission-record models enforce both elements; negative regressions cover missing signature and missing content. Source: `Uniform-Rules-of-Court.md:3257–3383`. No declaration count change (3,018); provenance refreshed. Validation pending.
+
+
+Rule 38(8) signed-certificate requirements passed Lean in runs #52419599445 and #52419629968; the refreshed provenance passed in #52419656018. Source baseline, semantic register and matrix Pages checks remain in progress.
