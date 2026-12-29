@@ -2562,3 +2562,14 @@ The Rule 54/62 matrix and outstanding-boundary updates were then checked by the 
 - [x] Updated the declaration provenance and exact-count guard to 3,214 declarations across seven modules.
 - [ ] Await and inspect the Lean build and Pages/provenance/browser checks for commit d0d19b1; no pass is claimed before completion.
 - [ ] Continue Rule 65–71 clause audit, then reconcile the earliest unclosed M1–M3 clauses. Rule 64A remains Partial pending exact elapsed-time computation, full Archives Act source proof, archive custody workflow and independent review.
+
+
+## Rule 65 — remove weak duplicate and complete appointment consequence — 29 December 2026
+
+- [x] Removed the two-declaration ForeignCommissioner / CommissionerEligibleForOtherDivisionEnrolment stub. The detailed Rule65CommissionerAppointmentAndNotice model is now the sole operative Rule 65 model.
+- [x] Added the express consequence that a person duly appointed by a Division for taking affidavits outside the Republic thereby becomes a commissioner of the High Court, in addition to the existing cross-Division enrolment entitlement.
+- [x] Preserved the prospective bar on newly appointing a person resident within the Republic and the registrar's circulation of each appointee's name and address to registrars of all other Divisions.
+- [x] Added a theorem deriving the High Court commissioner status from the appointment and purpose conditions; updated positive/negative fixtures.
+- [x] Refreshed Rule 65 declaration provenance and exact inventory guard to 3,213 declarations across seven modules.
+- [ ] Validate the complete seven-module Lean build and Pages/source/provenance/browser pipeline; repair any failures before proceeding.
+- [ ] Rule 65 remains Partial pending source-version/historical appointment transition reconciliation and independent review. No external source has been added; the sole source remains Rule 65 in Uniform-Rules-of-Court.md.
