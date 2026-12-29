@@ -1,3 +1,12 @@
+## Rule 18 — contract particulars and death-claim claimant coverage (29 December 2026)
+
+- [x] Replaced the compressed contract conclusion-details proposition with four distinct requirements: contract nature (written/oral), conclusion time, conclusion place and contracting parties; the written true-copy condition remains separate.
+- [x] Updated the contract implication theorem to return all four independent particulars.
+- [x] Renamed the claimant birth-date field to `allClaimantsDateOfBirthStated`, preventing the model from describing a single claimant as sufficient for Rule 18(11).
+- [x] Refreshed RuleSpecificModels declaration source line references; no named declaration count change.
+- [ ] Confirm Lean build for commit `2aa12ac9974ec7dd8890e9b0d83af04e462704aa` and Pages/provenance consistency for `ecb4727c1a9fd21b6fa7d1228df85dbd7260c7be`.
+- **Rule 18 remains Partial.** Independent missing-field tests, enumerated claimant identity coverage, exhaustive Rule 18(12) proof and complete clause-level adversarial review remain open.
+
 ## Rule 17 — corrected deadline regression and validation state (29 December 2026)
 
 - [x] Corrected the inverted 21-day rejection regression discovered by the first build; exact 20-court-day acceptance and 21-court-day rejection are now executable.
