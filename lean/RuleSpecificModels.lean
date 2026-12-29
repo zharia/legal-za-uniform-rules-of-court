@@ -14553,7 +14553,12 @@ service.
 namespace SouthAfricanUniformRules
 
 example : Rule1BServiceMethodCompliant
-    ({ senderAndRecipientBothRegisteredUsers := False
+    ({ registrarRejectsNonCompliantDocument := False
+       documentFailsRule1B4 := False
+       rejectionReasonAndNoticeWithinFortyEightHours := False
+       correctedDocumentResubmittedWithinOneDay := False
+       timeLimitsRemainUnvaried := False
+       senderAndRecipientBothRegisteredUsers := False
        sheriffService := True
        serviceMethodOrderedByCourt := False
        serviceThroughSystemRequired := False
@@ -14564,7 +14569,12 @@ example : Rule1BServiceMethodCompliant
   simp [Rule1BServiceMethodCompliant]
 
 example : Rule1BServiceMethodCompliant
-    ({ senderAndRecipientBothRegisteredUsers := False
+    ({ registrarRejectsNonCompliantDocument := False
+       documentFailsRule1B4 := False
+       rejectionReasonAndNoticeWithinFortyEightHours := False
+       correctedDocumentResubmittedWithinOneDay := False
+       timeLimitsRemainUnvaried := False
+       senderAndRecipientBothRegisteredUsers := False
        sheriffService := False
        serviceMethodOrderedByCourt := False
        serviceThroughSystemRequired := False
@@ -14575,7 +14585,12 @@ example : Rule1BServiceMethodCompliant
   simp [Rule1BServiceMethodCompliant]
 
 example : ¬ Rule1BServiceMethodCompliant
-    ({ senderAndRecipientBothRegisteredUsers := False
+    ({ registrarRejectsNonCompliantDocument := False
+       documentFailsRule1B4 := False
+       rejectionReasonAndNoticeWithinFortyEightHours := False
+       correctedDocumentResubmittedWithinOneDay := False
+       timeLimitsRemainUnvaried := False
+       senderAndRecipientBothRegisteredUsers := False
        sheriffService := False
        serviceMethodOrderedByCourt := False
        serviceThroughSystemRequired := False
@@ -14586,7 +14601,12 @@ example : ¬ Rule1BServiceMethodCompliant
   simp [Rule1BServiceMethodCompliant]
 
 example : Rule1BServiceMethodCompliant
-    ({ senderAndRecipientBothRegisteredUsers := True
+    ({ registrarRejectsNonCompliantDocument := False
+       documentFailsRule1B4 := False
+       rejectionReasonAndNoticeWithinFortyEightHours := False
+       correctedDocumentResubmittedWithinOneDay := False
+       timeLimitsRemainUnvaried := False
+       senderAndRecipientBothRegisteredUsers := True
        sheriffService := False
        serviceMethodOrderedByCourt := True
        serviceThroughSystemRequired := False
