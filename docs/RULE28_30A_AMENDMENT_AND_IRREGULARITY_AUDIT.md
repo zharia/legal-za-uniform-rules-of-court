@@ -1,0 +1,54 @@
+# Rules 28–30A — amendments, closure and irregular proceedings: rule-by-rule formalisation audit
+
+**Status:** Partial. Canonical models now exist for Rules 28, 29, 30 and 30A. Rule 28 amendment periods, Rule 29 trial-notice period, Rule 30 irregular-step notice/cure/application periods and Rule 30A default-notice period are date-computed through the Rule 1 court-day engine. Court powers are distinguished from mandatory consequences.
+
+**Permitted sources only:** Uniform-Rules-of-Court.md, Rules 28–30A, lines 2006–2134, and Rule 1, lines 310–357. Rule 23 and Rule 37A remain internal cross-references unless their operative text is directly in the same source documentation. No outside legal authority is admitted.
+
+## Rule 28 — Amendment of pleadings and documents (source lines 2006–2049)
+
+| Subrule | Formalisation now present | Outstanding work |
+|---|---|---|
+| 28(1) | Amendment limited to documents other than sworn statements; notice to all other parties and particulars | Add negative witnesses for sworn-statement exclusion, omitted recipients and incomplete particulars |
+| 28(2) | Notice states that absent written objection within 10 court days amendment will be effected; objection clock date-computed | Add 10/11-day and notice-content negative witnesses |
+| 28(3) | Objection grounds must be clear and concise | Add separate clarity and concision counterexamples |
+| 28(4) | Objection within 10 court days; if notifier wishes to proceed, leave application within 10 court days after objection | Add second 10/11-day boundary and no-application/late-application tests |
+| 28(5) | No objection plus expiry deems consent; unopposed amendment effected within 10 court days after objection period expiry | Add explicit consent theorem tests and 10/11-day effect boundary |
+| 28(6) | Court-authorised amendment effected within 10 court days after authorisation unless court directs otherwise | Add 10/11-day and court-override negative witnesses |
+| 28(7) | Each relevant page delivered in amended form unless court directs otherwise | Add page-by-page completeness and court-direction alternatives |
+| 28(8) | Affected party may adjust within 15 court days or court-determined period; Rule 23/30 steps remain available as internal cross-references | Add 15/16-day and court-determined-period witnesses; preserve Rule 23/30 as opaque cross-references |
+| 28(9) | Notifying party bears costs occasioned unless court directs otherwise | Add costs/override counterexamples |
+| 28(10) | Court leave before judgment on court-imposed terms; leave power classified discretionary | Add before/after-judgment and terms boundary tests |
+
+## Rule 29 — Close of pleadings and notice of set down of trials (source lines 2050–2075)
+
+- Rule 29(1)(a): closure by joining issue without new matter and without further pleading.
+- Rule 29(1)(b): closure when last day for replication/subsequent pleading expires without filing.
+- Rule 29(1)(c): written closure agreement must be filed with registrar.
+- Rule 29(1)(d): where parties cannot agree, a party applies and the court declares pleadings closed.
+- Rule 29(2)(a): registrar informs all parties of allocated trial dates.
+- Rule 29(2)(b): party who applied for the trial date delivers notice to all other parties within 10 court days after registrar notification; the date clock is executable.
+- Outstanding: independent witnesses for all four closure routes, written-agreement filing failure, 10/11-day notice boundary, and date/calendar continuity.
+
+## Rule 30 — Irregular proceedings (source lines 2076–2113)
+
+- Rule 30(1): a party to the cause may apply to set aside another party's irregular step.
+- Rule 30(2): application on notice to all parties with particulars; applicant must not have taken a further step with knowledge; written notice to remove cause within 10 court days of awareness; opponent receives 10 court days; application within 15 court days after that period expires. All three periods are now date-computed.
+- Rule 30(3): actual setting-aside or other relief requires a finding of irregularity; scope may be all or some parties; court remedial power is discretionary.
+- Rule 30(4): no further step until compliance with the court order, except an extension application.
+- Rule 30(5): source marks the subrule repealed; no operative duty is modelled.
+- Outstanding: 10/11, 15/16 and sequential-period tests; applicant-step, party-standing, scope and remedy alternatives; order-compliance/extension counterexamples; independent review of the exact sequential date arithmetic.
+
+## Rule 30A — Non-compliance with Rules and Court Orders (source lines 2114–2134)
+
+- Rule 30A(1): default classes include failure to comply with Rules, a request/notice under them, a court order/direction, or a Rule 37A judicial case-management process; notice of intention to apply is followed by 10 court days before seeking compliance or strike-out relief. The date clock is executable.
+- Rule 30A(2): if default continues after the 10-day period, application is on notice and court may make an appropriate order; judicial power is classified discretionary.
+- Outstanding: 10/9-day boundary, separate witnesses for each default class, continuing-default and cured-default counterexamples, compliance vs strike-out relief alternatives, and court-discretion tests.
+
+## Cross-rule and source-proof constraints
+
+1. Rule 1 supplies the court-day calculation; the date engine must be checked for calendar continuity, leap years, holidays and year transitions.
+2. Rule 23 and Rule 37A remain opaque cross-references unless their operative text is directly included in Uniform-Rules-of-Court.md.
+3. Rule 30(5) is repealed in the source transcription and must not be given invented operative content.
+4. Only amendment annotations printed in Uniform-Rules-of-Court.md are admitted. Primary Gazette page-image proof and full historical/current version reconciliation remain open.
+
+**Acceptance status:** Rules 28, 29, 30 and 30A remain **Partial**. Date-computation is now present for the principal statutory periods; clause-level negatives, boundary witnesses and source/version proof remain incomplete.
