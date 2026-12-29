@@ -16626,6 +16626,7 @@ example : Rule41SettlementJudgmentApplication
        settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
+       settlementReached := True
        settlementReducedToWritingAndSigned := True
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
@@ -16638,6 +16639,7 @@ example : ¬ Rule41SettlementJudgmentApplication
        settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := True
+       settlementReached := True
        settlementReducedToWritingAndSigned := True
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
@@ -16650,6 +16652,7 @@ example : ¬ Rule41SettlementJudgmentApplication
        settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
+       settlementReached := True
        settlementReducedToWritingAndSigned := False
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
@@ -16728,6 +16731,7 @@ example : ¬ Rule41SettlementJudgmentApplication
        settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
+       settlementReached := True
        settlementReducedToWritingAndSigned := True
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
