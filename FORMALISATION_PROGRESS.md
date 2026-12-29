@@ -3399,3 +3399,6 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance, Pages/source consistency and browser acceptance checks after the latest Rule 20 commits.
 - **Rule 20 remains Partial.** No remedy or judicial discretion has been invented beyond the three subrules in the supplied source.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+- [x] Rule 20 canonical Lean regressions passed in [Lean formalisation run #52627888555](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52627888555), commit `c6215b4b732850e6d1671d7720d640201b5022aa`. This validates the build, including compiled evaluation of the Gregorian deadline fixtures; it does not close the source/version audit.
