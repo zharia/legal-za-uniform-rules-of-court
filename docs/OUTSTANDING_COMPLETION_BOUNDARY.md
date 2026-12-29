@@ -659,3 +659,8 @@ Rule 1B(13) receipt-model consolidation passed Lean and unfinished-proof checks 
 
 
 Rule 1B(9)(b) exhibit-retention scope passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52415621416](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415621416), commit `1e97e3a49e756ef53a10347a9d99843ce972a8f0`. The source/register check passed in [run #52415672525](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415672525), commit `128f0212e7fdb963373bd89b1097e59a73113b3f`; later matrix/boundary Pages checks are still running.
+
+
+## Rule 54 Form 16B contact/proof boundary tests — 29 December 2026
+
+Added negative Lean witnesses proving that (1) substantial correspondence with Form 16B does not cure omission of the DPP name/contact particulars expressly required by Rule 54(8)(d)(v), and (2) court-authorised audiovisual testimony requires proof of the link and any response. The Form 16B transcription and discrepancy note remain unaltered. Source: GN R.7531/2026, GG 54757, pp. 240–246, already in the source documentation. No declaration count change (3,018). Validation pending.
