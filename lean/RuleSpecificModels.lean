@@ -24380,7 +24380,6 @@ structure Rule70AttorneyTariffCrossReferenceAndSectionB where
   dispatchedLettersClaimedUnderSectionBItemThree : Prop
   numberOfLettersWrittenSpecified : Prop
   totalAmountChargedForLettersSpecified : Prop
-  dispatchedLetterParticularsIndividuallySpecified : Prop
   correctnessOfLetterItemDisputed : Prop
   underlyingPapersAvailableForInspectionByOpposingPartyAndTaxingOfficer : Prop
 
@@ -24415,7 +24414,6 @@ def rule70AttorneyTariffCrossReferenceFixture :
     dispatchedLettersClaimedUnderSectionBItemThree := False
     numberOfLettersWrittenSpecified := False
     totalAmountChargedForLettersSpecified := False
-    dispatchedLetterParticularsIndividuallySpecified := False
     correctnessOfLetterItemDisputed := False
     underlyingPapersAvailableForInspectionByOpposingPartyAndTaxingOfficer := False }
 
