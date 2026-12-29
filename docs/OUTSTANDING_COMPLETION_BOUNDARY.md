@@ -921,3 +921,8 @@ Rule 47/47A positive and negative regressions passed Lean in run #52504895152. R
 
 
 Rule 49(6)(a) now separately requires an actually noted cross-appeal before the respondent uses the 10-day fallback to set down that cross-appeal; the appellant's 60-day default and respondent's 10-day period are also tested. Source boundary remains the existing repository Rule49 documentation only; no new sources added. Rule 49 remains partial.
+
+
+## Rules 46–49 latest validation
+
+Rule 46 passed Lean for inspection, sale venue, conditions amendments, transfer effect and distribution-plan inspection. Rule 47/47A and Rule 48 regression matrices passed Lean. Rule 49's respondent cross-appeal fallback passed Lean. The current inventory is 3,090 declarations; final provenance validation after correcting the Rule 49 module assignment is running as Pages #52506083823.
