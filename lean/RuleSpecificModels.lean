@@ -20146,4 +20146,141 @@ example : ¬ ValidRule50HearingAllocationAndReciprocalSetDown2026
       crossAppealSetDownNoticeGiven := False } := by
   simp [ValidRule50HearingAllocationAndReciprocalSetDown2026]
 
+
+/-! ## Rule 50 — current record delivery and record-content safeguards
+
+The current delivery branches follow the GN R.6975/2025 Rule 50(7)(a) overlay
+already recorded in the repository source documentation. Unchanged record-content,
+formatting, certification and omission provisions are grounded in the supplied
+Rule 50 transcription. -/
+
+structure Rule50CurrentRecordDelivery2026 where
+  eJusticeOperational : Prop
+  electronicRecordCopyFiledAndServed : Prop
+  registrarCopiesFiled : Nat
+  registrarRequestsAdditionalCopies : Prop
+  numberOfJudges : Nat
+  additionalCopiesFiled : Nat
+  recordContainsCompletePleadingsEvidenceAndNecessaryDocuments : Prop
+  indexIncluded : Prop
+  recordCertifiedByAttorneyPartyOrPreparer : Prop
+  doubleSpacingAndPermittedPaperFormat : Prop
+  consecutivePageNumbering : Prop
+  everyTenthLineNumbered : Prop
+
+def ValidRule50CurrentRecordDelivery2026
+    (r : Rule50CurrentRecordDelivery2026) : Prop :=
+  (r.eJusticeOperational → r.electronicRecordCopyFiledAndServed) ∧
+  (¬ r.eJusticeOperational → r.registrarCopiesFiled ≥ 2) ∧
+  ((¬ r.eJusticeOperational ∧ r.registrarRequestsAdditionalCopies ∧
+      r.numberOfJudges > 2) →
+    r.additionalCopiesFiled ≥ r.numberOfJudges - 2) ∧
+  r.recordContainsCompletePleadingsEvidenceAndNecessaryDocuments ∧
+  r.indexIncluded ∧
+  r.recordCertifiedByAttorneyPartyOrPreparer ∧
+  r.doubleSpacingAndPermittedPaperFormat ∧
+  r.consecutivePageNumbering ∧
+  r.everyTenthLineNumbered
+
+theorem rule50_ejustice_record_must_be_filed_and_served_electronically
+    (r : Rule50CurrentRecordDelivery2026)
+    (h : ValidRule50CurrentRecordDelivery2026 r)
+    (he : r.eJusticeOperational) :
+    r.electronicRecordCopyFiledAndServed :=
+  h.1 he
+
+theorem rule50_offline_record_requires_two_registrar_copies
+    (r : Rule50CurrentRecordDelivery2026)
+    (h : ValidRule50CurrentRecordDelivery2026 r)
+    (ho : ¬ r.eJusticeOperational) :
+    r.registrarCopiesFiled ≥ 2 :=
+  h.2.1 ho
+
+theorem rule50_additional_offline_copies_require_registrar_request_and_judge_count
+    (r : Rule50CurrentRecordDelivery2026)
+    (h : ValidRule50CurrentRecordDelivery2026 r)
+    (hOffline : ¬ r.eJusticeOperational)
+    (hRequested : r.registrarRequestsAdditionalCopies)
+    (hMoreThanTwo : r.numberOfJudges > 2) :
+    r.additionalCopiesFiled ≥ r.numberOfJudges - 2 :=
+  h.2.2.1 ⟨hOffline, hRequested, hMoreThanTwo⟩
+
+structure Rule50RecordOmissionAndSpecialCase2026 where
+  formalDocumentOmitted : Prop
+  formalDocumentAffectsAppealMerits : Prop
+  listOfOmittedFormalDocumentsIncluded : Prop
+  otherRecordPortionOmitted : Prop
+  omittedPortionHasNoBearingOnAppealPoint : Prop
+  writtenConsentOfParties : Prop
+  consentSignedAndFiledWithRegistrar : Prop
+  courtRequestsEntireOriginalRecord : Prop
+  entireOriginalRecordMadeAvailable : Prop
+  appealDecidedExclusivelyOnPointOfLaw : Prop
+  partiesAgreeToSpecialCase : Prop
+  specialCaseSubmitted : Prop
+  onlyNecessaryRecordPortionsSubmitted : Prop
+
+def ValidRule50RecordOmissionAndSpecialCase2026
+    (r : Rule50RecordOmissionAndSpecialCase2026) : Prop :=
+  (r.formalDocumentOmitted →
+    (¬ r.formalDocumentAffectsAppealMerits ∧
+      r.listOfOmittedFormalDocumentsIncluded)) ∧
+  (r.otherRecordPortionOmitted →
+    (r.omittedPortionHasNoBearingOnAppealPoint ∧
+      r.writtenConsentOfParties ∧
+      r.consentSignedAndFiledWithRegistrar)) ∧
+  (r.courtRequestsEntireOriginalRecord →
+    r.entireOriginalRecordMadeAvailable) ∧
+  (r.specialCaseSubmitted →
+    (r.appealDecidedExclusivelyOnPointOfLaw ∧
+      r.partiesAgreeToSpecialCase ∧
+      r.onlyNecessaryRecordPortionsSubmitted))
+
+theorem rule50_merits_affecting_formal_documents_cannot_be_omitted
+    (r : Rule50RecordOmissionAndSpecialCase2026)
+    (h : ValidRule50RecordOmissionAndSpecialCase2026 r)
+    (hMerits : r.formalDocumentAffectsAppealMerits) :
+    ¬ r.formalDocumentOmitted := by
+  intro hOmitted
+  exact h.1 hOmitted |>.1 hMerits
+
+theorem rule50_other_record_omissions_require_no_merits_bearing_and_filed_written_consent
+    (r : Rule50RecordOmissionAndSpecialCase2026)
+    (h : ValidRule50RecordOmissionAndSpecialCase2026 r)
+    (hOmitted : r.otherRecordPortionOmitted) :
+    r.omittedPortionHasNoBearingOnAppealPoint ∧
+      r.writtenConsentOfParties ∧
+      r.consentSignedAndFiledWithRegistrar :=
+  h.2.1 hOmitted
+
+theorem rule50_court_may_require_entire_original_record
+    (r : Rule50RecordOmissionAndSpecialCase2026)
+    (h : ValidRule50RecordOmissionAndSpecialCase2026 r)
+    (hRequest : r.courtRequestsEntireOriginalRecord) :
+    r.entireOriginalRecordMadeAvailable :=
+  h.2.2.1 hRequest
+
+theorem rule50_special_case_requires_exclusive_point_of_law_and_party_agreement
+    (r : Rule50RecordOmissionAndSpecialCase2026)
+    (h : ValidRule50RecordOmissionAndSpecialCase2026 r)
+    (hSpecialCase : r.specialCaseSubmitted) :
+    r.appealDecidedExclusivelyOnPointOfLaw ∧
+      r.partiesAgreeToSpecialCase ∧
+      r.onlyNecessaryRecordPortionsSubmitted :=
+  h.2.2.2 hSpecialCase
+
+example (r : Rule50CurrentRecordDelivery2026)
+    (h : ValidRule50CurrentRecordDelivery2026 r)
+    (he : r.eJusticeOperational) :
+    r.electronicRecordCopyFiledAndServed :=
+  rule50_ejustice_record_must_be_filed_and_served_electronically r h he
+
+example (r : Rule50RecordOmissionAndSpecialCase2026)
+    (h : ValidRule50RecordOmissionAndSpecialCase2026 r)
+    (hm : r.formalDocumentAffectsAppealMerits) :
+    ¬ r.formalDocumentOmitted :=
+  rule50_merits_affecting_formal_documents_cannot_be_omitted r h hm
+
+
+
 end SouthAfricanUniformRules
