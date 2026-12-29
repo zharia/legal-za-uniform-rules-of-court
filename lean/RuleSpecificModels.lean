@@ -13462,6 +13462,7 @@ structure Rule39TrialProcedure where
   excessiveExaminationOrCrossExamination : Prop
   overElaborationInArgument : Prop
   courtPenalisesSuccessfulPartyInCosts : Prop
+deriving Inhabited
 
 def Rule39PlaintiffDefaultRemedy (t : Rule39TrialProcedure) : Prop :=
   (t.claimInReconventionOrThirdPartyClaim →
@@ -15825,5 +15826,122 @@ example : ¬ Rule38ThingProductionCompliant
        thingInspectionCopyingOrPhotographingCompleted := True
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38ThingProductionCompliant]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 39 source-bound default, onus, record, transfer and costs regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule39PlaintiffDefaultRemedy
+    ({ (default : Rule39TrialProcedure) with
+       trialCalled := True
+       plaintiffAppears := True
+       defendantAppears := False
+       debtOrLiquidatedDemand := True
+       evidenceTenderedForLiquidatedDemand := True
+       courtOrdersEvidenceOnLiquidatedDemand := False } : Rule39TrialProcedure) := by
+  simp [Rule39PlaintiffDefaultRemedy]
+
+example : ¬ Rule39PlaintiffDefaultRemedy
+    ({ (default : Rule39TrialProcedure) with
+       trialCalled := True
+       plaintiffAppears := True
+       defendantAppears := False
+       debtOrLiquidatedDemand := True
+       evidenceTenderedForLiquidatedDemand := False
+       courtOrdersEvidenceOnLiquidatedDemand := True } : Rule39TrialProcedure) := by
+  simp [Rule39PlaintiffDefaultRemedy]
+
+example : Rule39DefendantDefaultRestriction
+    ({ (default : Rule39TrialProcedure) with
+       defendantBarredByPleadingDefault := True
+       caseSetDownForHearing := False
+       defaultDulyProved := True
+       defendantAppears := True
+       courtAllowsDefaultingDefendantInInterestsOfJustice := False } : Rule39TrialProcedure) := by
+  simp [Rule39DefendantDefaultRestriction]
+
+example : ¬ Rule39DefendantDefaultRestriction
+    ({ (default : Rule39TrialProcedure) with
+       defendantBarredByPleadingDefault := True
+       caseSetDownForHearing := True
+       defaultDulyProved := True
+       defendantAppears := True
+       courtAllowsDefaultingDefendantInInterestsOfJustice := False } : Rule39TrialProcedure) := by
+  simp [Rule39DefendantDefaultRestriction]
+
+example : Rule39SplitOnusCompliant
+    ({ (default : Rule39TrialProcedure) with
+       splitOnusAcrossIssues := True
+       plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
+       defendantLeadsEvidenceOnDefendantOnusIssues := True
+       plaintiffMayLeadRebuttalEvidence := True
+       plaintiffMayCrossExamineDefendantWitnesses := True
+       plaintiffMayReexamineAfterCrossExamination := True
+       plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
+  simp [Rule39SplitOnusCompliant]
+
+example : ¬ Rule39SplitOnusCompliant
+    ({ (default : Rule39TrialProcedure) with
+       splitOnusAcrossIssues := True
+       plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
+       defendantLeadsEvidenceOnDefendantOnusIssues := True
+       plaintiffMayLeadRebuttalEvidence := True
+       plaintiffMayCrossExamineDefendantWitnesses := False
+       plaintiffMayReexamineAfterCrossExamination := True
+       plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
+  simp [Rule39SplitOnusCompliant]
+
+example : Rule39TrialRecordCompliant
+    ({ (default : Rule39TrialProcedure) with
+       recordIncludesJudgmentsEvidenceObjectionsAndProceedings := True
+       recordIncludesInspectionAndDemonstrations := True
+       recordKeptByCourtApprovedMeans := True
+       partyRepresented := True
+       onlyOneAdvocateExaminesEachWitnessForEachParty := True
+       recordingOfficerEmployed := True
+       stenographerOrRecorderTakesOath := True } : Rule39TrialProcedure) := by
+  simp [Rule39TrialRecordCompliant]
+
+example : ¬ Rule39TrialRecordCompliant
+    ({ (default : Rule39TrialProcedure) with
+       recordIncludesJudgmentsEvidenceObjectionsAndProceedings := True
+       recordIncludesInspectionAndDemonstrations := True
+       recordKeptByCourtApprovedMeans := True
+       partyRepresented := True
+       onlyOneAdvocateExaminesEachWitnessForEachParty := True
+       recordingOfficerEmployed := True
+       stenographerOrRecorderTakesOath := False } : Rule39TrialProcedure) := by
+  simp [Rule39TrialRecordCompliant]
+
+example : Rule39TransferAndCostsCompliant
+    ({ (default : Rule39TrialProcedure) with
+       partiesConsentToTransferToMagistratesCourtBeforeTrial := True
+       writtenTransferApplicationMade := True
+       transferApplicationThroughRegistrar := True
+       matterWithinMagistratesCourtJurisdiction := True
+       courtPenalisesSuccessfulPartyInCosts := True
+       courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty := True
+       successfulPartyUndulyProlongsProceedings := True
+       unnecessaryWitnessesCalled := True } : Rule39TrialProcedure) := by
+  simp [Rule39TransferAndCostsCompliant]
+
+example : ¬ Rule39TransferAndCostsCompliant
+    ({ (default : Rule39TrialProcedure) with
+       partiesConsentToTransferToMagistratesCourtBeforeTrial := True
+       writtenTransferApplicationMade := False
+       transferApplicationThroughRegistrar := True
+       matterWithinMagistratesCourtJurisdiction := True } : Rule39TrialProcedure) := by
+  simp [Rule39TransferAndCostsCompliant]
+
+example : ¬ Rule39TransferAndCostsCompliant
+    ({ (default : Rule39TrialProcedure) with
+       courtPenalisesSuccessfulPartyInCosts := True
+       courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty := True
+       successfulPartyUndulyProlongsProceedings := False
+       unnecessaryWitnessesCalled := True } : Rule39TrialProcedure) := by
+  simp [Rule39TransferAndCostsCompliant]
 
 end SouthAfricanUniformRules
