@@ -18113,16 +18113,17 @@ structure Rule7AuthorityToAct where
   proofOfSigningAuthorityProducedToRegistrar : Prop
   registrarNotesProofOnPower : Prop
   stateAttorneyOrDeputyOrProfessionalAssistantActs : Prop
-  attorneyInstructedInWritingByStateAttorneyOrDeputy : Prop
+  attorneyInstructedInWritingByOrOnBehalfOfStateAttorneyOrDeputy : Prop
   stateAttorneyActsInOfficialCapacity : Prop
 
 def Rule7AuthorityDisputeCompliant (a : Rule7AuthorityToAct) : Prop :=
   a.authorityDisputed →
-    (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
-      (a.courtGrantsLeaveForLateDisputeOnGoodCause ∧ a.disputeBeforeJudgment))
+    (a.personActsForParty ∧
+      (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
+        (a.courtGrantsLeaveForLateDisputeOnGoodCause ∧ a.disputeBeforeJudgment)))
 
 def Rule7AuthorityAfterDisputeCompliant (a : Rule7AuthorityToAct) : Prop :=
-  (a.authorityDisputed ∧
+  (a.personActsForParty ∧ a.authorityDisputed ∧
     (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
       (a.courtGrantsLeaveForLateDisputeOnGoodCause ∧ a.disputeBeforeJudgment))) →
       (a.personCeasesToActAfterDispute ∨ a.personSatisfiesCourtOfAuthority)
@@ -18150,7 +18151,7 @@ def Rule7AppealPowerWithStateAttorneyExemptionCompliant
 
 def CourtMayPostponeRule7HearingToEstablishAuthority
     (a : Rule7AuthorityToAct) : Prop :=
-  a.authorityDisputed ∧
+  a.personActsForParty ∧ a.authorityDisputed ∧
     (a.authorityDisputedWithinTenDaysAfterComingToNotice ∨
       (a.courtGrantsLeaveForLateDisputeOnGoodCause ∧ a.disputeBeforeJudgment))
 
@@ -18175,6 +18176,15 @@ theorem rule7_no_authority_dispute_means_no_dispute_deadline_condition
     Rule7AuthorityDisputeCompliant a := by
   intro hdisputed
   exact False.elim (hnot hdisputed)
+
+
+
+theorem rule7_dispute_requires_person_acting_for_party
+    (a : Rule7AuthorityToAct)
+    (h : Rule7AuthorityDisputeCompliant a)
+    (hdisputed : a.authorityDisputed) :
+    a.personActsForParty :=
+  (h hdisputed).1
 
 theorem rule7_state_attorney_exemption_satisfies_appeal_power_gate
     (a : Rule7AuthorityToAct)
