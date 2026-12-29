@@ -3541,7 +3541,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Expanded expiry consequences to include recall, variation and cancellation; each requires the qualifying late extension order.
 - [x] Refined Rule 27(4) to include either court or judge as decision-maker; no-re-service direction remains conditional on revival.
 - [x] Added theorems for court-order gateway, agreement route, expiry recall, condonation good cause, revival after applicant default and no-re-service after revival.
-- [x] Added `docs/RULE27_EXTENSION_AND_CONDONATION_AUDIT.md`, updated the master matrix and reconciled provenance to **3,744 declarations**.
+- [x] Added `docs/RULE27_EXTENSION_AND_CONDONATION_AUDIT.md`, updated the master matrix and reconciled provenance to **3,742 declarations**.
 - [ ] Add negative witnesses for no agreement/notice/good cause, party agreement, after-expiry extension, each recall/variation/cancellation action, condonation and revival.
 - [ ] Specify order-term alternatives without inventing a closed list; identify when the court has made an extension order versus a consequence-adjustment order.
 - [ ] Integrate Rule 27 relief with Rule 26 bar state without assuming automatic removal of a bar.
@@ -3569,3 +3569,6 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm latest Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance.
 - **Rule 27 remains Partial.** Gateways and consequences are now explicit; exhaustive adversarial and source-version proof remains open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+- [x] Rule 27's integrated Lean build and unfinished-proof guard passed in [Lean formalisation run #52634444828](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52634444828), commit `cdccbe3dbda3698b40d3ea450b06b9389973d58f`. The provenance inventory was subsequently reconciled to the current source count of 3,742 declarations; Pages/source-consistency validation is pending for that exact count.
