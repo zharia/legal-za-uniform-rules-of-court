@@ -4063,7 +4063,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Current 2026 appellate models for Rules 49–52
 
-**Declarations:** 32  
+**Declarations:** 34
 **Rule/source references:** [GN R.6975/2025, GG 53897, Rules 49, 49A, 50, 51 and 52, effective 30 January 2026](https://www.justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [GN R.7532/2026, GG 54757, Rule 49(13), effective 3 July 2026](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf).
 
 **Rule49 current:**
@@ -4087,6 +4087,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule49ACurrentWrittenArgumentCompliant (L13639)
 - def Rule49ACurrentRecordResponsibility (L13652)
 - theorem rule49a_current_unrepresented_notice_may_be_sent_to_registrar_or_dpp (L13658)
+- structure Rule49AAppellantRecordCopyChoice (L19475)
+- def Rule49AAppellantRecordCopyChoiceCompliant (L19484)
 
 **Rule50 current:**
 
