@@ -361,6 +361,13 @@ Rule 59 remains **Partial**. The source's amendment annotations identify the 199
 
 ## Rule 67 — quantity-exact current registrar fee claims — 29 December 2026
 
+- [x] The current tariff model distinguishes the registrar's certificate on certified copies (R2.00 each) from a photocopy of an A4-size page or part thereof of a registrar-made court order (R2.20 per page or part).
+- [x] Typed fee claims require a positive unit count and exact amount equality; positive and negative quantity/undercharge tests pass.
+- [x] Rule 67(a) repealed and Rule 67(c)(ii) omitted positions remain excluded; no fee is invented for either.
+- [x] Integrated seven-module Lean build passed in [run #52561332891](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52561332891), commit `b1b633f2b11105c9d1d57eab392e3245691edd8a`.
+- [ ] Rule 67 remains Partial pending source-image proof for historical substitutions, complete amendment-chain reconciliation, interaction with actual registrar fee claims and independent legal review.
+- [ ] Sole legal source: Rule 67 and its printed amendment annotations in `Uniform-Rules-of-Court.md`, source lines 5953 onward. No external source introduced.
+
 - [x] Extended the canonical Rule 67 model in TrialAndRemedialModels.lean rather than creating a duplicate model in RuleSpecificModels.lean.
 - [x] The fee-item type now distinguishes the registrar's certificate on a certified copy (R2.00 each) from a photocopy of an A4-size page or part thereof of a registrar-made court order (R2.20 per page or part).
 - [x] Added a typed fee claim with a positive unit count and exact amount equality; added positive tests for three certificates and four A4 page/part units, and negative tests for an undercharge and a zero-unit claim.
@@ -369,3 +376,18 @@ Rule 59 remains **Partial**. The source's amendment annotations identify the 199
 - [ ] Integrated Lean and Pages/provenance validation pending after code commit 88bc278709e702daf48c95df706e31760a94fea0, provenance commit b19e49fd3284e27fbc42ff5b759cf6f83445b8ce, and count-guard commit 078931b0c4013a1c3eddd0512e16a042476672ad.
 - [ ] Rule 67 remains Partial pending source-image proof for its historical substitutions, complete amendment-chain reconciliation, interactions with actual registrar fee claims, and independent legal review.
 - [ ] Sole legal source: Rule 67 and its printed amendment annotations in Uniform-Rules-of-Court.md, lines 5953 onward. No external source has been introduced.
+
+
+## Rule 67A — costs, fee categories, scale, discretion and taxation
+
+**Sole legal source:** `Uniform-Rules-of-Court.md`, Rule 67A(1)–(6), source lines 5979–6038, including the directly reproduced insertion annotation: Rule 67A inserted by GNR 4477 in G. 50272 with effect from 12 April 2024. No source outside this document is used.
+
+The model now distinguishes the four operative fee routes in subrule (1): attorney fees under Rule 70; fees for an attorney with a right to appear in the Superior Courts who actually appears, under Rules 69 and 70 where applicable; advocate fees under Rule 69; and services by the described section 34(2)(a)(ii) advocate for work ordinarily performed by an attorney, under Rule 70. A claimed party-and-party fee/disbursement must be within a court costs award and included in the party-and-party bill; a claimed appearing-attorney route separately requires the right to appear and actual appearance.
+
+Subrule (2)'s six considerations are represented by a closed factor type and an optional list. The model does not require every factor to be considered: the source says the court *may* have regard to them. Subrule (3) uses a typed A/B/C scale and requires the applied scale to match the scale specified in the order, defaulting to A only when no scale is specified. The complexity/value-or-importance consideration remains discretionary.
+
+Subrule (4) distinguishes an application by any party for urgent portions from the court's indication of those portions. Multiple-practitioner fees are permitted only where an application exists, more than one eligible practitioner appears, and the order specifies the applicable Rule 69 scale. Subrule (5) requires party-and-party bill taxation to be effected by the taxing master under Rules 69 and 70. Subrule (6) gates the taxing master's ability to have regard to Legal Practice Council guidelines to tariff items that require discretion.
+
+Positive and negative regressions cover independent fee categories, appearing-attorney qualifications, absence of a costs award, taxing-master route, application gates, multiple-practitioner scale indication, guideline discretion and default-A versus expressly specified scales.
+
+**Outstanding:** Rule 67A remains Partial. The consolidation reproduces an insertion annotation but does not itself supply the Gazette page image or the full instrument-level source proof. Remaining work includes independent proof of the insertion/version boundary using only documentation already included here, exhaustive cross-rule tariff consistency for Rules 69 and 70, all exceptional combinations under subrule (4), and independent practitioner review. If the permitted source documentation cannot prove an item, it remains an explicit source gap.
