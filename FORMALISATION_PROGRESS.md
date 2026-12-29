@@ -2981,3 +2981,20 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and source/provenance validation pending after model commit 13b011a0850a234b31836d78d56041c4feb97f1d. Exact declaration inventory is 3,311; Rule 68 provenance now records 39 declarations.
 - [ ] Rule 68 remains Partial. Item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
 - [ ] Sole source: Rule 68 tariff item 5(c)(xv)–(xix) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
+
+
+## Rule 68 tariff item 5(d)–(e) — movable execution and possession — 29 December 2026
+
+- [x] Item 5(d)(i), (vii): percentage charge is 9% of the amount paid, with R100 minimum and R974 maximum.
+- [x] Item 5(d)(ii)–(iv): R100 abortive attachment attempt; R32 withdrawal/stay before attachment; R223 attachment.
+- [x] Item 5(d)(v): R26 for the first attachment notice and R16 for each additional identical notice.
+- [x] Item 5(d)(vi): 3% of the lesser of attached-property value and writ amount, capped at R672.
+- [x] Item 5(d)(viii)–(x): 9% of money taken in execution capped at R974; R100 sale-advertisement preparation; movable-sale commission of 9% on the first R15,000 or part and 6% thereafter, capped at R634.
+- [x] Item 5(d)(xii): third-party claim/release commission protection; written express direction by the judgment creditor shifts liability to that creditor.
+- [x] Item 5(d)(xiii): insurance must be necessary and directed in writing; R53 inclusive fee plus the premium actually paid.
+- [x] Item 5(e)(i)–(iv): continuous necessary officer presence and employment/purpose definition; reasonable inclusive fee capped at R185 per officer per day; reasonable/necessary removal and storage; reasonable animal stabling/feeding; necessary livestock tending; and R8 per day only with no officer, no security bond and continuing sheriff supervision.
+- [x] Added positive/negative regressions for percentage floors and caps, notice count, lesser-value calculation, third-party release, insurance premium, officer definition/cap, expense reasonableness and the no-officer supervision route.
+- [ ] Item 5(d)(xi) is printed as an ellipsis in the supplied source. It is intentionally left unmodelled and recorded as a source gap; no missing tariff item is inferred.
+- [ ] Integrated Lean and source/provenance validation pending. Declaration inventory after this addition: 3,316 across the seven tracked Lean modules; Rule 68 item 5(d)–(e) contributes five declarations.
+- [ ] Rule 68 remains Partial. Items 6–17, full fee exception combinations, amendment/version proof and independent review remain outstanding.
+- [ ] Sole source: Rule 68 tariff items 5(d)–(e), Uniform-Rules-of-Court.md, source lines 6039–6435. No external source or authority has been added.
