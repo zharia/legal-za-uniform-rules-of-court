@@ -19247,9 +19247,9 @@ example : Rule47RegistrarIncreaseAvailable
 example : ¬ Rule47RegistrarIncreaseAvailable
     ({ rule47SecurityDefault with
        applicationByPartyInWhoseFavourSecurityIsProvided := True
-       interestedPartiesGivenNoticeOfIncreaseApplication := False
+       interestedPartiesGivenNoticeOfIncreaseApplication := True
        registrarSatisfiedOriginalSecurityNoLongerSufficient := True
-       registrarMayIncreaseSecurityAmount := True
+       registrarMayIncreaseSecurityAmount := False
        registrarDecisionOnIncreaseIsFinal := True } : Rule47SecurityForCosts) := by
   simp [Rule47RegistrarIncreaseAvailable, rule47SecurityDefault]
 
