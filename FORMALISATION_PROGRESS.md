@@ -1,3 +1,11 @@
+## Rule 18 — field-level particulars and validation closure update (29 December 2026)
+
+- [x] Corrected the nested conjunction proofs for the four decomposed contract particulars and the written true-copy condition.
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52620522577](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52620522577).
+- [x] 3,638-declaration provenance/source consistency, public-guide checks and browser acceptance passed in [run #52620561136](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52620561136).
+- [x] Rule 18(12) aggregate groups are explicitly mapped to 18(1)–(11); Rule 30 remains an opaque cross-reference, not an imported authority.
+- **Rule 18 remains Partial.** Field-specific negative tests, enumerated claimant identities, complete amendment/version proof and independent legal review remain open.
+
 ## Rule 18 — contract particulars and death-claim claimant coverage (29 December 2026)
 
 - [x] Replaced the compressed contract conclusion-details proposition with four distinct requirements: contract nature (written/oral), conclusion time, conclusion place and contracting parties; the written true-copy condition remains separate.
