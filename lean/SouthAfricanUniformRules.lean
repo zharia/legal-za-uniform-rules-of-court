@@ -1068,6 +1068,8 @@ structure Rule4PartnershipDelivery where
   fallbackServedByMannerSetForthInRule4 : Prop
 
 def ValidRule4PartnershipDelivery (e : Rule4PartnershipDelivery) : Prop :=
+  (e.hasPlaceOfBusiness ∨ e.noPlaceOfBusiness) ∧
+  ¬ (e.hasPlaceOfBusiness ∧ e.noPlaceOfBusiness) ∧
   (e.hasPlaceOfBusiness →
     e.servedAtPlaceOfBusinessByParagraphTwoManner) ∧
   (e.noPlaceOfBusiness →
@@ -1086,14 +1088,18 @@ inductive Rule4StatutoryBodyRecipient
   deriving DecidableEq, Repr
 
 structure Rule4LocalBodyDelivery where
+  isLocalAuthority : Prop
+  isStatutoryBody : Prop
   localAuthorityRecipient : Option Rule4LocalAuthorityRecipient
   statutoryBodyRecipient : Option Rule4StatutoryBodyRecipient
   mannerProvidedByLaw : Prop
 
 def ValidRule4LocalBodyDelivery (e : Rule4LocalBodyDelivery) : Prop :=
-  e.localAuthorityRecipient.isSome ∨
-  e.statutoryBodyRecipient.isSome ∨
-  e.mannerProvidedByLaw
+  (e.isLocalAuthority ∨ e.isStatutoryBody) ∧
+  (e.isLocalAuthority →
+    (e.localAuthorityRecipient.isSome ∨ e.mannerProvidedByLaw)) ∧
+  (e.isStatutoryBody →
+    (e.statutoryBodyRecipient.isSome ∨ e.mannerProvidedByLaw))
 
 def Rule4ReturnDetailsRequired (m : ServiceMethod) : Prop :=
   m = .residenceOrBusiness ∨
@@ -1201,6 +1207,7 @@ def ValidRule4ForeignServiceThreeB (e : Rule4ForeignServiceThreeB) : Prop :=
 inductive Rule4EnumeratedCountry
   | australia | botswana | finland | france | hongKong | lesotho | malawi
   | newZealand | spain | swaziland | unitedKingdom | zimbabwe
+  | stateGrantedIndependenceByLaw
   deriving DecidableEq, Repr
 
 structure Rule4ForeignPractitionerRoute where
@@ -1347,6 +1354,96 @@ def ValidRule4IncomingServiceFormJReturn
   e.formJSealedWithDivisionSeal ∧
   e.costParticularsReturned ∧
   e.taxingMasterCertificateOrCopyReturned
+
+
+
+/-- Rule 4(2): alternative directions are available only when the listed
+    methods cannot be used and an application is made; the Rule 5(2) cross-
+    reference is retained without importing material beyond that Rule's text. -/
+structure Rule4AlternativeServiceDirection where
+  listedMethodsImpossible : Prop
+  applicationByPersonWishingService : Prop
+  courtGivesDirections : Prop
+  personKnownOrBelievedWithinRepublic : Prop
+  whereaboutsCannotBeAscertained : Prop
+  Rule5SubruleTwoAppliedMutatisMutandis : Prop
+
+def CourtMayGiveRule4AlternativeServiceDirections
+    (e : Rule4AlternativeServiceDirection) : Prop :=
+  e.listedMethodsImpossible ∧ e.applicationByPersonWishingService
+
+def ValidRule4AlternativeServiceDirection
+    (e : Rule4AlternativeServiceDirection) : Prop :=
+  (e.courtGivesDirections →
+    CourtMayGiveRule4AlternativeServiceDirections e) ∧
+  ((e.personKnownOrBelievedWithinRepublic ∧
+      e.whereaboutsCannotBeAscertained ∧ e.courtGivesDirections) →
+    e.Rule5SubruleTwoAppliedMutatisMutandis)
+
+theorem rule4_alternative_directions_require_impossibility_and_application
+    (e : Rule4AlternativeServiceDirection)
+    (h : ValidRule4AlternativeServiceDirection e)
+    (hd : e.courtGivesDirections) :
+    e.listedMethodsImpossible ∧ e.applicationByPersonWishingService :=
+  h.1 hd
+
+/-- Rule 4(9) is represented as a referral to the governing service law only.
+    No content of that law is imported by this model. -/
+structure Rule4StateServiceCrossReference where
+  defendantOrRespondentIsStateOrganOrNamedOfficialInOfficialCapacity : Prop
+  initiatingSummonsOrNotice : Prop
+  serviceUnderGoverningLawCrossReference : Prop
+
+def ValidRule4StateServiceCrossReference
+    (e : Rule4StateServiceCrossReference) : Prop :=
+  (e.defendantOrRespondentIsStateOrganOrNamedOfficialInOfficialCapacity ∧
+      e.initiatingSummonsOrNotice) →
+    e.serviceUnderGoverningLawCrossReference
+
+/-- Rule 4(10) confers a power, not an automatic further-step duty. -/
+structure Rule4FurtherServiceSteps where
+  courtNotSatisfiedWithEffectiveness : Prop
+  courtOrdersFurtherSteps : Prop
+
+def CourtMayOrderFurtherRule4ServiceSteps
+    (e : Rule4FurtherServiceSteps) : Prop :=
+  e.courtNotSatisfiedWithEffectiveness
+
+def ValidRule4FurtherServiceSteps (e : Rule4FurtherServiceSteps) : Prop :=
+  e.courtOrdersFurtherSteps →
+    CourtMayOrderFurtherRule4ServiceSteps e
+
+theorem rule4_further_steps_are_not_automatic
+    (e : Rule4FurtherServiceSteps)
+    (h : ValidRule4FurtherServiceSteps e)
+    (hsatisfied : ¬ e.courtNotSatisfiedWithEffectiveness) :
+    ¬ e.courtOrdersFurtherSteps := by
+  intro horder
+  exact hsatisfied (h horder)
+
+/-- Rule 4(13) requires the proof affidavit to be sworn before one of the
+    expressly named officers. -/
+inductive Rule4IncomingProofAttestingOfficer
+  | magistrate
+  | justiceOfThePeace
+  | commissionerOfOaths
+  deriving DecidableEq, Repr
+
+structure Rule4IncomingProofAttestation where
+  officer : Rule4IncomingProofAttestingOfficer
+  affidavitMadeBeforeOfficer : Prop
+  sheriffCertificateAndSealWhenSheriffServed : Prop
+  registrarCertificateAndSealWhenJudgeAppointedPersonServed : Prop
+  serviceBySheriffOrSheriff : Prop
+  serviceByJudgeAppointedPerson : Prop
+
+def ValidRule4IncomingProofAttestation
+    (e : Rule4IncomingProofAttestation) : Prop :=
+  e.affidavitMadeBeforeOfficer ∧
+  (e.serviceBySheriffOrSheriff →
+    e.sheriffCertificateAndSealWhenSheriffServed) ∧
+  (e.serviceByJudgeAppointedPerson →
+    e.registrarCertificateAndSealWhenJudgeAppointedPersonServed)
 
 
 end SouthAfricanUniformRules
