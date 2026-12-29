@@ -3383,3 +3383,19 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Run and record the final Lean build, unfinished-proof/axiom guard, Pages source consistency and browser acceptance checks after the latest provenance reconciliation.
 - **Rule 19 remains Partial.** The clock is executable over a supplied ordered calendar; it is not yet a self-validating civil-calendar engine or exhaustive clause proof.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 20 — declaration: executable deadline and clause closure increment — 30 December 2026
+
+- [x] Re-inspected the Rule 20 source transcription at `Uniform-Rules-of-Court.md:1784–1800` and the Rule 1 court-day definition at `:310–357`. The inline Rule 20(1) substitution annotations are the only amendment history admitted for this audit.
+- [x] Audited the canonical Rule 20(1)–(3) model: debt/liquidated-demand trigger, notice receipt, combined-summons exclusion, 15-court-day Gregorian deadline, declaration content and conditional separation of distinct claims.
+- [x] Added canonical deadline boundary examples: fifteenth court day accepted; sixteenth rejected; invalid Gregorian date rejected.
+- [x] Added theorem proving combined summons excludes the duty and theorem deriving all required declaration content from compliance.
+- [x] Added `docs/RULE20_DECLARATION_AUDIT.md`, updated the master matrix and indexed the eight canonical Rule 20 declarations.
+- [ ] Add negative witnesses for each trigger and content omission; broaden calendar fixtures and validate public-holiday inputs solely against the repository's documented source corpus.
+- [ ] Reconcile the legacy CivilActionSequence Rule 20 abstraction with the canonical RuleSpecificModels representation and document whether it remains supplementary.
+- [ ] Complete primary-page and historical-version proof only from instruments already directly included in the repository source documentation.
+- [ ] Run integrated Lean, unfinished-proof/axiom, provenance, Pages/source consistency and browser acceptance checks after the latest Rule 20 commits.
+- **Rule 20 remains Partial.** No remedy or judicial discretion has been invented beyond the three subrules in the supplied source.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
