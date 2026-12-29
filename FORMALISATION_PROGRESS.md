@@ -3626,3 +3626,21 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance on the same final commit.
 - **Rule 29 remains Partial.** All six positive route/recipient theorems compile; negative branch evidence and source-version proof remain open.
 - **Source restriction:** only Rule 29 and Rule 1 text directly included in the repository source documentation was used.
+
+
+
+## Rule 29 — pleadings closure and trial set-down notice — 30 December 2026
+
+- [x] Re-inspected `Uniform-Rules-of-Court.md:2050–2075`; no source outside the directly documented Rule 29 text and Rule 1 calendar was used.
+- [x] Split Rule 29(1)(a) into joined issue, no new matter and no further pleading.
+- [x] Split Rule 29(1)(b) into expiry of the last allowed day and non-filing of the further pleading.
+- [x] Retained the filed-written-agreement route and the disagreement/application/court-declaration route as separate alternatives.
+- [x] Added negative witnesses for each missing closure condition, unfiled agreement, absent application/declaration, registrar failure, applicant failure to notify, and invalid trial-notice date.
+- [x] Retained the executable 10-court-day trial set-down notice period and existing positive route theorems.
+- [x] Updated the combined Rules 28–30A audit, master matrix and provenance. The eight-module inventory now records **3,767 declarations**.
+- [ ] Add positive fixture coverage for each of the four closure routes.
+- [ ] Confirm 10/11-day and invalid-date boundaries in the integrated Lean run; add month-end, cross-year, leap-year and public-holiday fixtures.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance after the latest Rule 29 commits.
+- **Rule 29 remains Partial.** Closure conditions are now granular and adversarial negatives are present; positive route and source-version evidence remain open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
