@@ -27,6 +27,10 @@ Rule 9 is recorded as repealed by GN 992 in G. 35932 with effect from 1 January 
 
 Rule 10 has a clause-level audit in [RULE10_JOINDER_AUDIT.md](RULE10_JOINDER_AUDIT.md). The former plaintiff-joinder condition was too strict; it now follows the text's “any one or more” entitlement wording. Relationship modes, judgment/absolution outcomes and joint/several cost consequences are separately represented. The integrated Lean build and provenance update remain pending. Rule 10 remains Partial.
 
+## Rule 10 joinder — current closure boundary
+
+Rule 10's plaintiff entitlement predicate now follows “any one or more” rather than requiring every plaintiff to sue separately; joint/joint-and-several/separate/alternative modes are typed; trial disposition can award judgment and absolution to different joined parties; and explicit joinder-cost recipient and one-paying-absolves-others conditions are modelled. The integrated Lean build passes. The exact 3,597-declaration provenance inventory is committed; Pages/provenance validation is pending. Rule 10 remains Partial.
+
 ## Formalisation-first execution boundary
 
 The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
