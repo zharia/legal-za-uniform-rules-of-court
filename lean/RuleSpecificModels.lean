@@ -19615,4 +19615,55 @@ example : ¬ Rule49ACurrentWrittenArgumentCompliant
       fourCopiesFiledSimultaneouslyIfEJusticeNotOperational := False } := by
   simp [Rule49ACurrentWrittenArgumentCompliant, rule49AWrittenArgumentFixture]
 
+
+/-! ## Rule 49A(1)(b) — payment or final registrar poverty decision -/
+
+example : Rule49ACurrentRecordAndFeeCompliant
+    { rule49AWrittenArgumentFixture with
+      appealUnderSection3153ToFullCourt := True
+      registrarPreparesElectronicRecordCopy := True
+      stateReceivesElectronicRecordCopy := True
+      appellantPaysPrescribedFee := True
+      registrarConsidersAppellantTooPoor := False
+      registrarDecidesToFurnishWithoutFee := False
+      registrarPovertyDecisionIsFinal := False
+      appellantReceivesElectronicRecordCopy := True } := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+example : Rule49ACurrentRecordAndFeeCompliant
+    { rule49AWrittenArgumentFixture with
+      appealUnderSection3153ToFullCourt := True
+      registrarPreparesElectronicRecordCopy := True
+      stateReceivesElectronicRecordCopy := True
+      appellantPaysPrescribedFee := False
+      registrarConsidersAppellantTooPoor := True
+      registrarDecidesToFurnishWithoutFee := True
+      registrarPovertyDecisionIsFinal := True
+      appellantReceivesElectronicRecordCopy := True } := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentRecordAndFeeCompliant
+    { rule49AWrittenArgumentFixture with
+      appealUnderSection3153ToFullCourt := True
+      registrarPreparesElectronicRecordCopy := True
+      stateReceivesElectronicRecordCopy := True
+      appellantPaysPrescribedFee := False
+      registrarConsidersAppellantTooPoor := True
+      registrarDecidesToFurnishWithoutFee := True
+      registrarPovertyDecisionIsFinal := False
+      appellantReceivesElectronicRecordCopy := True } := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentRecordAndFeeCompliant
+    { rule49AWrittenArgumentFixture with
+      appealUnderSection3153ToFullCourt := True
+      registrarPreparesElectronicRecordCopy := True
+      stateReceivesElectronicRecordCopy := True
+      appellantPaysPrescribedFee := False
+      registrarConsidersAppellantTooPoor := False
+      registrarDecidesToFurnishWithoutFee := False
+      registrarPovertyDecisionIsFinal := False
+      appellantReceivesElectronicRecordCopy := True } := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
 end SouthAfricanUniformRules
