@@ -2962,7 +2962,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_dissolution_does_not_terminate_proceedings (L7694)
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
-**Declarations:** 72
+**Declarations:** 84
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 - def rule20DeclarationDeadlineSpecification (L7706)
 - def Rule20DeclarationDateTimely (L7710)
@@ -2981,6 +2981,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule21_court_remedy_is_discretionary (L7831)
 - theorem rule21_further_particulars_are_limited_to_strict_trial_necessity (L7834)
 - theorem rule21_reply_due_within_ten_days (L7840)
+- def rule21RequestLeadTimeSpecification (L7787)
+- def rule21ReplyDeadlineSpecification (L7790)
+- def Rule21RequestDateTimely (L7793)
+- def Rule21ReplyDateTimely (L7800)
+- def Rule21SignatureRouteCompliant (L7837)
+- def Rule21SignatureCompliant (L7843)
+- theorem rule21_court_order_requires_failure_and_application (L7884)
+- def Rule21CostsReviewCompliant (L7894)
+- def Rule21WastedCostsOrderCompliant (L7898)
+- def Rule21WastedCostsNormativeForce (L7904)
+- theorem rule21_wasted_costs_power_is_discretionary (L7906)
+- theorem rule21_unnecessary_request_or_reply_costs_must_be_disallowed (L7909)
 - def rule22PleaDeadlineSpecification (L7846)
 - def Rule22PleaDateTimely (L7850)
 - structure Rule22PleaFacts (L7877)
