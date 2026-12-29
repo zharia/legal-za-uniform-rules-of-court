@@ -5745,12 +5745,31 @@ structure Rule54ChangeOfTrialPlace2026 where
   madeOnNotice : Prop
   madeByDPPOrAccused : Prop
   courtMayMakeAppropriateOrder : Prop
+  courtActuallyMakesOrder : Prop
 
 def ValidRule54ChangeOfTrialPlace2026
     (a : Rule54ChangeOfTrialPlace2026) : Prop :=
-  a.applicationToChangePlaceOfTrial →
-    (a.madeOnNotice ∧ a.madeByDPPOrAccused ∧
-      a.courtMayMakeAppropriateOrder)
+  (a.applicationToChangePlaceOfTrial →
+    (a.madeOnNotice ∧ a.madeByDPPOrAccused)) ∧
+  (a.courtActuallyMakesOrder →
+    (a.applicationToChangePlaceOfTrial ∧
+      a.courtMayMakeAppropriateOrder))
+
+def rule54ChangeOfTrialPlaceDeclinedFixture : Rule54ChangeOfTrialPlace2026 :=
+  { applicationToChangePlaceOfTrial := True
+    madeOnNotice := True
+    madeByDPPOrAccused := True
+    courtMayMakeAppropriateOrder := True
+    courtActuallyMakesOrder := False }
+
+theorem rule54_change_of_trial_place_application_requires_notice_and_authorised_applicant
+    (a : Rule54ChangeOfTrialPlace2026)
+    (h : ValidRule54ChangeOfTrialPlace2026 a)
+    (ha : a.applicationToChangePlaceOfTrial) :
+    a.madeOnNotice ∧ a.madeByDPPOrAccused :=
+  h.1 ha
+
+
 
 
 
@@ -22121,6 +22140,58 @@ example : ¬ Rule52CurrentRecordTransmissionCompliant
        recordsHeldByDivisionRegistrar := False
        circuitRecordRegistrarIsCustodianDivisionRegistrar := False } : Rule52SupremeCourtAppealCurrent2026) := by
   simp [Rule52CurrentRecordTransmissionCompliant]
+
+
+/-! ## Rule 54(10) application and discretionary order boundary regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule54ChangeOfTrialPlace2026
+    rule54ChangeOfTrialPlaceDeclinedFixture := by
+  simp [ValidRule54ChangeOfTrialPlace2026,
+    rule54ChangeOfTrialPlaceDeclinedFixture]
+
+example : ValidRule54ChangeOfTrialPlace2026
+    ({ applicationToChangePlaceOfTrial := True
+       madeOnNotice := True
+       madeByDPPOrAccused := True
+       courtMayMakeAppropriateOrder := True
+       courtActuallyMakesOrder := True } : Rule54ChangeOfTrialPlace2026) := by
+  simp [ValidRule54ChangeOfTrialPlace2026]
+
+example : ¬ ValidRule54ChangeOfTrialPlace2026
+    ({ applicationToChangePlaceOfTrial := False
+       madeOnNotice := False
+       madeByDPPOrAccused := False
+       courtMayMakeAppropriateOrder := True
+       courtActuallyMakesOrder := True } : Rule54ChangeOfTrialPlace2026) := by
+  simp [ValidRule54ChangeOfTrialPlace2026]
+
+example : ¬ ValidRule54ChangeOfTrialPlace2026
+    ({ applicationToChangePlaceOfTrial := True
+       madeOnNotice := False
+       madeByDPPOrAccused := True
+       courtMayMakeAppropriateOrder := True
+       courtActuallyMakesOrder := False } : Rule54ChangeOfTrialPlace2026) := by
+  simp [ValidRule54ChangeOfTrialPlace2026]
+
+example : ¬ ValidRule54ChangeOfTrialPlace2026
+    ({ applicationToChangePlaceOfTrial := True
+       madeOnNotice := True
+       madeByDPPOrAccused := False
+       courtMayMakeAppropriateOrder := True
+       courtActuallyMakesOrder := False } : Rule54ChangeOfTrialPlace2026) := by
+  simp [ValidRule54ChangeOfTrialPlace2026]
+
+example : ¬ ValidRule54ChangeOfTrialPlace2026
+    ({ applicationToChangePlaceOfTrial := True
+       madeOnNotice := True
+       madeByDPPOrAccused := True
+       courtMayMakeAppropriateOrder := False
+       courtActuallyMakesOrder := True } : Rule54ChangeOfTrialPlace2026) := by
+  simp [ValidRule54ChangeOfTrialPlace2026]
+
+end SouthAfricanUniformRules
 
 
 /-! ## Rule 54(5) Circuit Court exception to registrar-office issue route — GN R.7531/2026 -/
