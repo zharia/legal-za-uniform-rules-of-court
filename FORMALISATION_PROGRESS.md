@@ -3,7 +3,8 @@
 - [x] Re-read Rule 5(1)–(3) in `Uniform-Rules-of-Court.md:766–790`; no outside source was used.
 - [x] Added `docs/RULE5_EDICTAL_CITATION_AUDIT.md` with clause-level requirements, source boundary, acceptance gates and outstanding tasks.
 - [x] Added `Rule5InstitutingProcessApplication` and `Rule5OtherDocumentForeignService` models in `lean/SouthAfricanUniformRules.lean`. The models separate instituting process from later documents, expose each Rule 5(2) application particular, preserve the non-personal-service inquiry condition, make publication-form approval/signature conditional, and distinguish an application from a request at a hearing without filed papers.
-- [ ] Integrated Lean validation for commit `93b48ee231225aefec895834b06b75393d0019e5` is in progress; repair any proof/compilation defects before marking the model validated.
+- [x] The first build of commit `93b48ee231225aefec895834b06b75393d0019e5` exposed two proof-shape errors in the conditional non-personal/publication theorems; the predicates were corrected to use negated propositions and explicit disjunction elimination in commit `932ccaa7f5fa238e9f780b2b901f42b648c7749d`.
+- [ ] Integrated Lean validation for the corrected commit is queued; no successful result is claimed yet.
 - [ ] Add negative/boundary witnesses and refresh the eight-module declaration provenance and exact-count guard.
 - **Rule 5 remains Partial.** The base transcription is the only source used; its amendment/version chronology remains open within the repository's documented source corpus.
 
