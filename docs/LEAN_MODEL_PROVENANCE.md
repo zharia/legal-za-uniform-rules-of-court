@@ -4709,3 +4709,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule49a_section3165b_condition_required_for_full_court_record_route (L20960)
 
 **Proof boundary:** makes the express Rule 49A(1)(b) “subject to section 316(5)(b)” dependency visible as an opaque premise only when the section 315(3) full-court record route is invoked. The contents of the Criminal Procedure Act provision are not imported or assumed. Positive, negative and inapplicable-route examples are included. The external statutory condition remains unresolved within the user's source boundary until that instrument is directly included in the repository's authorised source documentation.
+
+### lean/RuleSpecificModels.lean — Rule 52(1)(c) — section 319 abbreviated/full record boundary
+
+**Declarations:** 4  
+**Rule/source references:** [Rule 52, supplied source lines 5225–5280](../Uniform-Rules-of-Court.md#L5225-L5280); [GN R.6975/2025 Rule 52 current-version overlay](CURRENT_RULE_SOURCE_BASELINE.md); [amendment source record](../AMENDMENT_REGISTER.md#L26).
+
+- structure Rule52Section319AbbreviationAndWholeRecord2026 (L21237)
+- def ValidRule52Section319AbbreviationAndWholeRecord2026 (L21245)
+- theorem rule52_section319_without_agreed_abbreviation_transmits_whole_record (L21256)
+- theorem rule52_supreme_court_call_for_whole_section319_record_must_be_satisfied (L21263)
+
+**Proof boundary:** models the full-record default where appellant and State have not agreed to an abbreviated record; the agreement, sufficiency and certification conditions for an abbreviated record; the Supreme Court of Appeal's retained power to call for the whole record; and the obligation to transmit the whole record when that power is exercised. The existing six-copy sections 316/318 route is unchanged. Positive and negative branch witnesses are executable. Rule 52 remains Partial pending full historical source/version proof, all copy/fee exceptions and independent review.
