@@ -2031,7 +2031,6 @@ inductive ForeignAuthenticationRoute
   | listedCommonwealthNotary
   | defenceForceCommissionedOfficerOnActiveService
   | hagueApostille
-  | courtOrPublicOfficeAcceptsActualSignature
   deriving DecidableEq, Repr
 
 def SufficientForeignAuthentication
@@ -2042,8 +2041,55 @@ def SufficientForeignAuthentication
   route = .dulyAuthorisedForeignPerson ∨
   route = .listedCommonwealthNotary ∨
   route = .defenceForceCommissionedOfficerOnActiveService ∨
-  route = .hagueApostille ∨
-  route = .courtOrPublicOfficeAcceptsActualSignature
+  route = .hagueApostille
+
+structure Rule63DiscretionaryActualSignatureAcceptance where
+  acceptingAuthorityIsCourtOrPublicOffice : Prop
+  documentActuallySignedByPurportedSigner : Prop
+  actualSignatureShownToSatisfactionOfAcceptingAuthority : Prop
+  courtOrPublicOfficeAcceptsWithoutRule63Authentication : Prop
+
+/-- Rule 63(4) is a discretionary acceptance power, not an ordinary
+    authentication route. Its conditions constrain an actual acceptance. -/
+def Rule63DiscretionaryActualSignatureAcceptanceCompliant
+    (a : Rule63DiscretionaryActualSignatureAcceptance) : Prop :=
+  a.courtOrPublicOfficeAcceptsWithoutRule63Authentication →
+    (a.acceptingAuthorityIsCourtOrPublicOffice ∧
+      a.documentActuallySignedByPurportedSigner ∧
+      a.actualSignatureShownToSatisfactionOfAcceptingAuthority)
+
+theorem rule63_discretionary_acceptance_requires_actual_signature_shown_to_authority
+    (a : Rule63DiscretionaryActualSignatureAcceptance)
+    (h : Rule63DiscretionaryActualSignatureAcceptanceCompliant a)
+    (haccepted : a.courtOrPublicOfficeAcceptsWithoutRule63Authentication) :
+    a.acceptingAuthorityIsCourtOrPublicOffice ∧
+      a.documentActuallySignedByPurportedSigner ∧
+      a.actualSignatureShownToSatisfactionOfAcceptingAuthority :=
+  h haccepted
+
+example : Rule63DiscretionaryActualSignatureAcceptanceCompliant
+    ({ acceptingAuthorityIsCourtOrPublicOffice := True
+       documentActuallySignedByPurportedSigner := True
+       actualSignatureShownToSatisfactionOfAcceptingAuthority := True
+       courtOrPublicOfficeAcceptsWithoutRule63Authentication := False } :
+       Rule63DiscretionaryActualSignatureAcceptance) := by
+  simp [Rule63DiscretionaryActualSignatureAcceptanceCompliant]
+
+example : Rule63DiscretionaryActualSignatureAcceptanceCompliant
+    ({ acceptingAuthorityIsCourtOrPublicOffice := True
+       documentActuallySignedByPurportedSigner := True
+       actualSignatureShownToSatisfactionOfAcceptingAuthority := True
+       courtOrPublicOfficeAcceptsWithoutRule63Authentication := True } :
+       Rule63DiscretionaryActualSignatureAcceptance) := by
+  simp [Rule63DiscretionaryActualSignatureAcceptanceCompliant]
+
+example : ¬ Rule63DiscretionaryActualSignatureAcceptanceCompliant
+    ({ acceptingAuthorityIsCourtOrPublicOffice := True
+       documentActuallySignedByPurportedSigner := False
+       actualSignatureShownToSatisfactionOfAcceptingAuthority := True
+       courtOrPublicOfficeAcceptsWithoutRule63Authentication := True } :
+       Rule63DiscretionaryActualSignatureAcceptance) := by
+  simp [Rule63DiscretionaryActualSignatureAcceptanceCompliant]
 
 /-! ## Rule 64 — destruction of documents -/
 
