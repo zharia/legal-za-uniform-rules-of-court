@@ -16030,6 +16030,30 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     reservationFeeCents := 0
     firstDayFeeCents := 0 }
 
+example : Rule69AppearanceFeeCompliant
+    { rule69ReservationFeeFixture with
+      preparationBeforeHearing := True
+      workChargedByQuarterHour := True } := by
+  simp [Rule69AppearanceFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69AppearanceFeeCompliant
+    { rule69ReservationFeeFixture with
+      necessaryPerusal := True
+      workChargedByQuarterHour := False } := by
+  simp [Rule69AppearanceFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69AppearanceFeeCompliant
+    { rule69ReservationFeeFixture with
+      opposedApplicationFirstDayFee := True
+      trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearance := False } := by
+  simp [Rule69AppearanceFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69AppearanceFeeCompliant
+    { rule69ReservationFeeFixture with
+      unopposedApplicationAppearance := True
+      minimumOneHourCharged := False } := by
+  simp [Rule69AppearanceFeeCompliant, rule69ReservationFeeFixture]
+
 example : Rule69ScaleFeeCompliant
     { rule69ReservationFeeFixture with
       scaleFeeClaimed := True
