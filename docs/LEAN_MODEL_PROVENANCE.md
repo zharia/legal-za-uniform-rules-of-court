@@ -4703,3 +4703,22 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule49a_section3165b_condition_required_for_full_court_record_route (L20905)
 
 **Proof boundary:** makes the express Rule 49A(1)(b) “subject to section 316(5)(b)” dependency visible as an opaque premise only when the section 315(3) full-court record route is invoked. The contents of the Criminal Procedure Act provision are not imported or assumed. Positive, negative and inapplicable-route examples are included. The external statutory condition remains unresolved within the user's source boundary until that instrument is directly included in the repository's authorised source documentation.
+
+### lean/RuleSpecificModels.lean — Rule 51 — current-version notice, set-down, responsibility and argument gates
+
+**Declarations:** 11  
+**Rule/source references:** [Rule 51, supplied source lines 5166–5224](../Uniform-Rules-of-Court.md#L5166-L5224); [GN R.6975/2025 Rule 51 current-version overlay](CURRENT_RULE_SOURCE_BASELINE.md); [amendment source record](../AMENDMENT_REGISTER.md#L26).
+
+- def Rule51CurrentSetDownCompliant (L13910)
+- def Rule51CurrentRecordResponsibilityCompliant (L13917)
+- def Rule51CurrentWrittenArgumentCompliant (L13924)
+- theorem rule51_current_setdown_requires_eligible_appeal_actor_notice_and_judge_president_day (L13973)
+- theorem rule51_current_record_responsibility_follows_representation_status (L13983)
+- theorem rule51_current_written_arguments_require_both_parties_and_mutatis_mutandis_content (L13992)
+- theorem rule51_current_offline_written_arguments_require_four_simultaneous_copies (L14003)
+- theorem rule51_current_section309c_notice_requires_both_recipients (L14019)
+- theorem rule51_current_shorter_section309c_notice_requires_both_agreements (L14028)
+- theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head (L14040)
+- def rule51CurrentCompliantFixture (L20952)
+
+**Proof boundary:** extends the current Rule 51 overlay to the Judge President's day/eligible set-down actor, legal-representative versus DPP record responsibility, both-party written argument and mutatis-mutandis content, four simultaneous hard copies only where e-Justice is unavailable, both recipients for section 309C(9) notice, shorter notice only by agreement of both sides, and the incarcerated-appellant hard-copy route. Historical Rule 51(2) registered-post wording is superseded by the GN R.6975/2025 current service routes; the current source baseline retains the exact e-Justice/email/sheriff/registered-post hierarchy. Rule 51 remains Partial pending complete amendment/version proof, full source-linked subrule review and independent practitioner review.
