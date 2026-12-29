@@ -7113,14 +7113,16 @@ theorem rule18_contract_reliance_requires_conclusion_particulars
     (h : Rule18ContractParticularsCompliant p)
     (hc : p.contractReliedUpon) :
     p.contractNatureStated ∧ p.contractConclusionTimeStated ∧
-      p.contractConclusionPlaceStated ∧ p.contractConclusionPartiesStated := (h hc).1
+      p.contractConclusionPlaceStated ∧ p.contractConclusionPartiesStated := by
+  have hparts := h hc
+  exact ⟨hparts.1, hparts.2.1, hparts.2.2.1, hparts.2.2.2.1⟩
 
 theorem rule18_written_contract_requires_copy
     (p : Rule18PleadingFacts)
     (h : Rule18ContractParticularsCompliant p)
     (hc : p.contractReliedUpon)
     (hw : p.contractWritten) :
-    p.trueCopyOfWrittenContractAnnexed := (h hc).2 hw
+    p.trueCopyOfWrittenContractAnnexed := (h hc).2.2.2.2 hw
 
 theorem rule18_injury_claim_requires_injury_and_disability_particulars
     (p : Rule18PleadingFacts)
