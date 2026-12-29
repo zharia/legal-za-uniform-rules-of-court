@@ -9265,152 +9265,6 @@ example : ¬ Rule44PostponedUndefendedProceedingMayContinue
 end SouthAfricanUniformRules
 
 
-/-! ## Rule 45(2)–(7) costs, satisfaction sequence and auction regressions -/
-
-namespace SouthAfricanUniformRules
-
-example : Rule45CostsDistributionCompliant
-    ({ judgmentExists := True
-       judgmentCreditorIssuesWritAtOwnRisk := True
-       writSubstantiallyForm18 := True
-       costsIncludedInWrit := True
-       costsTaxed := False
-       costsAgreedInWritingInFixedSum := False
-       specifiedUntaxedCostsIncludedConditionally := True
-       originalAllocatedBillLodgedWithSheriffBeforeSale := False
-       untaxedCostsExcludedFromAccountAndDistributionPlan := True
-       sheriffProceedsForthwith := True
-       sheriffProceedsToDwellingEmploymentOrBusiness := True
-       sheriffDemandsSatisfaction := True
-       executionSatisfiedOnDemand := False
-       sheriffDemandsMovablePropertyBePointedOut := True
-       debtorPointsOutSufficientMovables := False
-       sheriffSearchesIfNoPropertyPointedOut := True
-       propertyInventoried := True
-       creditorGivesDifferentAssetLocationInstructions := False
-       sheriffProceedsToCreditorDirectedAssetLocation := False
-       thirdPartyClaimMade := False
-       plaintiffGivesIndemnity := False
-       sheriffSatisfiedWithIndemnity := False
-       sheriffRetainsOrSeizesAndKeepsClaimedProperty := False
-       satisfactionDemandedFromDebtorPersonally := False
-       debtorWhereaboutsUnknown := True
-       writtenAttachmentNoticeAndInventoryDelivered := False
-       returnFiledWithRegistrar := True
-       returnAndInventoryCopiedToIssuingParty := True } : Rule45ExecutionWrit) := by
-  simp [Rule45CostsDistributionCompliant]
-
-example : ¬ Rule45CostsDistributionCompliant
-    ({ judgmentExists := True
-       judgmentCreditorIssuesWritAtOwnRisk := True
-       writSubstantiallyForm18 := True
-       costsIncludedInWrit := True
-       costsTaxed := False
-       costsAgreedInWritingInFixedSum := False
-       specifiedUntaxedCostsIncludedConditionally := True
-       originalAllocatedBillLodgedWithSheriffBeforeSale := False
-       untaxedCostsExcludedFromAccountAndDistributionPlan := False
-       sheriffProceedsForthwith := True
-       sheriffProceedsToDwellingEmploymentOrBusiness := True
-       sheriffDemandsSatisfaction := True
-       executionSatisfiedOnDemand := False
-       sheriffDemandsMovablePropertyBePointedOut := True
-       debtorPointsOutSufficientMovables := False
-       sheriffSearchesIfNoPropertyPointedOut := True
-       propertyInventoried := True
-       creditorGivesDifferentAssetLocationInstructions := False
-       sheriffProceedsToCreditorDirectedAssetLocation := False
-       thirdPartyClaimMade := False
-       plaintiffGivesIndemnity := False
-       sheriffSatisfiedWithIndemnity := False
-       sheriffRetainsOrSeizesAndKeepsClaimedProperty := False
-       satisfactionDemandedFromDebtorPersonally := False
-       debtorWhereaboutsUnknown := True
-       writtenAttachmentNoticeAndInventoryDelivered := False
-       returnFiledWithRegistrar := True
-       returnAndInventoryCopiedToIssuingParty := True } : Rule45ExecutionWrit) := by
-  simp [Rule45CostsDistributionCompliant]
-
-example : Rule45MovableAttachmentCompliant
-    ({ judgmentExists := True
-       judgmentCreditorIssuesWritAtOwnRisk := True
-       writSubstantiallyForm18 := True
-       costsIncludedInWrit := False
-       costsTaxed := False
-       costsAgreedInWritingInFixedSum := False
-       specifiedUntaxedCostsIncludedConditionally := False
-       originalAllocatedBillLodgedWithSheriffBeforeSale := False
-       untaxedCostsExcludedFromAccountAndDistributionPlan := False
-       sheriffProceedsForthwith := True
-       sheriffProceedsToDwellingEmploymentOrBusiness := True
-       sheriffDemandsSatisfaction := True
-       executionSatisfiedOnDemand := True
-       sheriffDemandsMovablePropertyBePointedOut := False
-       debtorPointsOutSufficientMovables := False
-       sheriffSearchesIfNoPropertyPointedOut := False
-       propertyInventoried := False
-       creditorGivesDifferentAssetLocationInstructions := False
-       sheriffProceedsToCreditorDirectedAssetLocation := False
-       thirdPartyClaimMade := False
-       plaintiffGivesIndemnity := False
-       sheriffSatisfiedWithIndemnity := False
-       sheriffRetainsOrSeizesAndKeepsClaimedProperty := False
-       satisfactionDemandedFromDebtorPersonally := True
-       debtorWhereaboutsUnknown := False
-       writtenAttachmentNoticeAndInventoryDelivered := False
-       returnFiledWithRegistrar := True
-       returnAndInventoryCopiedToIssuingParty := True } : Rule45ExecutionWrit) := by
-  simp [Rule45MovableAttachmentCompliant]
-
-example : ¬ Rule45MovableAttachmentCompliant
-    ({ judgmentExists := True
-       judgmentCreditorIssuesWritAtOwnRisk := True
-       writSubstantiallyForm18 := True
-       costsIncludedInWrit := False
-       costsTaxed := False
-       costsAgreedInWritingInFixedSum := False
-       specifiedUntaxedCostsIncludedConditionally := False
-       originalAllocatedBillLodgedWithSheriffBeforeSale := False
-       untaxedCostsExcludedFromAccountAndDistributionPlan := False
-       sheriffProceedsForthwith := True
-       sheriffProceedsToDwellingEmploymentOrBusiness := True
-       sheriffDemandsSatisfaction := True
-       executionSatisfiedOnDemand := False
-       sheriffDemandsMovablePropertyBePointedOut := True
-       debtorPointsOutSufficientMovables := False
-       sheriffSearchesIfNoPropertyPointedOut := False
-       propertyInventoried := True
-       creditorGivesDifferentAssetLocationInstructions := False
-       sheriffProceedsToCreditorDirectedAssetLocation := False
-       thirdPartyClaimMade := False
-       plaintiffGivesIndemnity := False
-       sheriffSatisfiedWithIndemnity := False
-       sheriffRetainsOrSeizesAndKeepsClaimedProperty := False
-       satisfactionDemandedFromDebtorPersonally := True
-       debtorWhereaboutsUnknown := False
-       writtenAttachmentNoticeAndInventoryDelivered := False
-       returnFiledWithRegistrar := True
-       returnAndInventoryCopiedToIssuingParty := True } : Rule45ExecutionWrit) := by
-  simp [Rule45MovableAttachmentCompliant]
-
-example : ¬ Rule45MovableSaleCompliant
-    ({ propertyAttached := True
-       saleSubjectToRule58 := True
-       saleByPublicAuctionWherePracticable := False
-       highestBidder := True
-       dueAdvertisementByExecutionCreditor := True
-       atLeastFifteenDaysFromSeizure := True
-       perishables := False
-       debtorConsentsToImmediateSale := False
-       creditorIndemnifiesSheriff := False
-       perishableSaleImmediately := False
-       perishableSaleConductedInExpedientManner := False
-       sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := True
-       auctionCompliesWithConsumerProtectionAct := True
-       electronicPlatformUsedSimultaneouslyWithPhysicalAuction := True } : Rule45MovableSale) := by
-  simp [Rule45MovableSaleCompliant]
-
-end SouthAfricanUniformRules
 
 /-! ## Rule 46 — execution against immovable property -/
 
@@ -10463,6 +10317,154 @@ theorem rule45_sheriff_may_not_purchase_at_execution_sale
     (r : Rule45ThirdPartyRightsAndSheriffConduct)
     (h : Rule45ThirdPartyRightsCompliant r) :
     ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := h.2.2
+
+/-! ## Rule 45(2)–(7) costs, satisfaction sequence and auction regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule45CostsDistributionCompliant
+    ({ judgmentExists := True
+       judgmentCreditorIssuesWritAtOwnRisk := True
+       writSubstantiallyForm18 := True
+       costsIncludedInWrit := True
+       costsTaxed := False
+       costsAgreedInWritingInFixedSum := False
+       specifiedUntaxedCostsIncludedConditionally := True
+       originalAllocatedBillLodgedWithSheriffBeforeSale := False
+       untaxedCostsExcludedFromAccountAndDistributionPlan := True
+       sheriffProceedsForthwith := True
+       sheriffProceedsToDwellingEmploymentOrBusiness := True
+       sheriffDemandsSatisfaction := True
+       executionSatisfiedOnDemand := False
+       sheriffDemandsMovablePropertyBePointedOut := True
+       debtorPointsOutSufficientMovables := False
+       sheriffSearchesIfNoPropertyPointedOut := True
+       propertyInventoried := True
+       creditorGivesDifferentAssetLocationInstructions := False
+       sheriffProceedsToCreditorDirectedAssetLocation := False
+       thirdPartyClaimMade := False
+       plaintiffGivesIndemnity := False
+       sheriffSatisfiedWithIndemnity := False
+       sheriffRetainsOrSeizesAndKeepsClaimedProperty := False
+       satisfactionDemandedFromDebtorPersonally := False
+       debtorWhereaboutsUnknown := True
+       writtenAttachmentNoticeAndInventoryDelivered := False
+       returnFiledWithRegistrar := True
+       returnAndInventoryCopiedToIssuingParty := True } : Rule45ExecutionWrit) := by
+  simp [Rule45CostsDistributionCompliant]
+
+example : ¬ Rule45CostsDistributionCompliant
+    ({ judgmentExists := True
+       judgmentCreditorIssuesWritAtOwnRisk := True
+       writSubstantiallyForm18 := True
+       costsIncludedInWrit := True
+       costsTaxed := False
+       costsAgreedInWritingInFixedSum := False
+       specifiedUntaxedCostsIncludedConditionally := True
+       originalAllocatedBillLodgedWithSheriffBeforeSale := False
+       untaxedCostsExcludedFromAccountAndDistributionPlan := False
+       sheriffProceedsForthwith := True
+       sheriffProceedsToDwellingEmploymentOrBusiness := True
+       sheriffDemandsSatisfaction := True
+       executionSatisfiedOnDemand := False
+       sheriffDemandsMovablePropertyBePointedOut := True
+       debtorPointsOutSufficientMovables := False
+       sheriffSearchesIfNoPropertyPointedOut := True
+       propertyInventoried := True
+       creditorGivesDifferentAssetLocationInstructions := False
+       sheriffProceedsToCreditorDirectedAssetLocation := False
+       thirdPartyClaimMade := False
+       plaintiffGivesIndemnity := False
+       sheriffSatisfiedWithIndemnity := False
+       sheriffRetainsOrSeizesAndKeepsClaimedProperty := False
+       satisfactionDemandedFromDebtorPersonally := False
+       debtorWhereaboutsUnknown := True
+       writtenAttachmentNoticeAndInventoryDelivered := False
+       returnFiledWithRegistrar := True
+       returnAndInventoryCopiedToIssuingParty := True } : Rule45ExecutionWrit) := by
+  simp [Rule45CostsDistributionCompliant]
+
+example : Rule45MovableAttachmentCompliant
+    ({ judgmentExists := True
+       judgmentCreditorIssuesWritAtOwnRisk := True
+       writSubstantiallyForm18 := True
+       costsIncludedInWrit := False
+       costsTaxed := False
+       costsAgreedInWritingInFixedSum := False
+       specifiedUntaxedCostsIncludedConditionally := False
+       originalAllocatedBillLodgedWithSheriffBeforeSale := False
+       untaxedCostsExcludedFromAccountAndDistributionPlan := False
+       sheriffProceedsForthwith := True
+       sheriffProceedsToDwellingEmploymentOrBusiness := True
+       sheriffDemandsSatisfaction := True
+       executionSatisfiedOnDemand := True
+       sheriffDemandsMovablePropertyBePointedOut := False
+       debtorPointsOutSufficientMovables := False
+       sheriffSearchesIfNoPropertyPointedOut := False
+       propertyInventoried := False
+       creditorGivesDifferentAssetLocationInstructions := False
+       sheriffProceedsToCreditorDirectedAssetLocation := False
+       thirdPartyClaimMade := False
+       plaintiffGivesIndemnity := False
+       sheriffSatisfiedWithIndemnity := False
+       sheriffRetainsOrSeizesAndKeepsClaimedProperty := False
+       satisfactionDemandedFromDebtorPersonally := True
+       debtorWhereaboutsUnknown := False
+       writtenAttachmentNoticeAndInventoryDelivered := False
+       returnFiledWithRegistrar := True
+       returnAndInventoryCopiedToIssuingParty := True } : Rule45ExecutionWrit) := by
+  simp [Rule45MovableAttachmentCompliant]
+
+example : ¬ Rule45MovableAttachmentCompliant
+    ({ judgmentExists := True
+       judgmentCreditorIssuesWritAtOwnRisk := True
+       writSubstantiallyForm18 := True
+       costsIncludedInWrit := False
+       costsTaxed := False
+       costsAgreedInWritingInFixedSum := False
+       specifiedUntaxedCostsIncludedConditionally := False
+       originalAllocatedBillLodgedWithSheriffBeforeSale := False
+       untaxedCostsExcludedFromAccountAndDistributionPlan := False
+       sheriffProceedsForthwith := True
+       sheriffProceedsToDwellingEmploymentOrBusiness := True
+       sheriffDemandsSatisfaction := True
+       executionSatisfiedOnDemand := False
+       sheriffDemandsMovablePropertyBePointedOut := True
+       debtorPointsOutSufficientMovables := False
+       sheriffSearchesIfNoPropertyPointedOut := False
+       propertyInventoried := True
+       creditorGivesDifferentAssetLocationInstructions := False
+       sheriffProceedsToCreditorDirectedAssetLocation := False
+       thirdPartyClaimMade := False
+       plaintiffGivesIndemnity := False
+       sheriffSatisfiedWithIndemnity := False
+       sheriffRetainsOrSeizesAndKeepsClaimedProperty := False
+       satisfactionDemandedFromDebtorPersonally := True
+       debtorWhereaboutsUnknown := False
+       writtenAttachmentNoticeAndInventoryDelivered := False
+       returnFiledWithRegistrar := True
+       returnAndInventoryCopiedToIssuingParty := True } : Rule45ExecutionWrit) := by
+  simp [Rule45MovableAttachmentCompliant]
+
+example : ¬ Rule45MovableSaleCompliant
+    ({ propertyAttached := True
+       saleSubjectToRule58 := True
+       saleByPublicAuctionWherePracticable := False
+       highestBidder := True
+       dueAdvertisementByExecutionCreditor := True
+       atLeastFifteenDaysFromSeizure := True
+       perishables := False
+       debtorConsentsToImmediateSale := False
+       creditorIndemnifiesSheriff := False
+       perishableSaleImmediately := False
+       perishableSaleConductedInExpedientManner := False
+       sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := True
+       auctionCompliesWithConsumerProtectionAct := True
+       electronicPlatformUsedSimultaneouslyWithPhysicalAuction := True } : Rule45MovableSale) := by
+  simp [Rule45MovableSaleCompliant]
+
+end SouthAfricanUniformRules
+
 
 structure Rule45ASuspension where
   applicationMade : Prop
