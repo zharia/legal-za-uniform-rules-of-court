@@ -14441,6 +14441,106 @@ example : ¬ Rule53CurrentTranscriptionCostsCompliant
   simp [Rule53CurrentTranscriptionCostsCompliant, rule53CurrentRecordAccessFixture]
 
 
+/-! Rule 53(3)(a)–(b): current record-access and return-channel branch proofs. -/
+
+theorem rule53_current_email_access_fallback_requires_chosen_service_address
+    (r : Rule53ReviewRecordAccessCurrent2026)
+    (h : Rule53CurrentRegistrarAccessCompliant r)
+    (hNoEJusticeAccess : ¬ (r.eJusticeOperational ∧
+      r.applicantOrRepresentativeHasEJusticeAccess))
+    (hEmailChosen : r.applicantOrRepresentativeHasChosenEmailAddress) :
+    r.recordSentToEmailAddress :=
+  (h.2.1 ⟨hNoEJusticeAccess, hEmailChosen⟩)
+
+theorem rule53_current_hardcopy_fallback_requires_charge_and_delivery
+    (r : Rule53ReviewRecordAccessCurrent2026)
+    (h : Rule53CurrentRegistrarAccessCompliant r)
+    (hNoEJusticeAccess : ¬ (r.eJusticeOperational ∧
+      r.applicantOrRepresentativeHasEJusticeAccess))
+    (hNoEmail : ¬ r.applicantOrRepresentativeHasChosenEmailAddress) :
+    r.hardCopyRecordMadeAvailable ∧ r.prescribedCopyChargePaid :=
+  h.2.2 ⟨hNoEJusticeAccess, hNoEmail⟩
+
+theorem rule53_current_applicant_must_return_record_portions_by_permitted_channel
+    (r : Rule53ReviewRecordAccessCurrent2026)
+    (h : Rule53CurrentApplicantRecordPortionsCompliant r)
+    (hMustFurnish : r.applicantMustFurnishRelevantRecordPortions) :
+    (r.eJusticeOperational → r.applicantFurnishesPortionsThroughEJustice) ∧
+      (¬ r.eJusticeOperational →
+        (r.applicantFurnishesPortionsByEmail ∨
+          r.applicantLodgesHardCopyPortionsWithRegistrar)) :=
+  h hMustFurnish
+
+example : Rule53CurrentRegistrarAccessCompliant
+    { rule53CurrentRecordAccessFixture with
+      eJusticeOperational := True
+      applicantOrRepresentativeHasEJusticeAccess := True
+      recordMadeAvailableThroughEJustice := True } := by
+  simp [Rule53CurrentRegistrarAccessCompliant, rule53CurrentRecordAccessFixture]
+
+example : Rule53CurrentRegistrarAccessCompliant
+    { rule53CurrentRecordAccessFixture with
+      eJusticeOperational := False
+      applicantOrRepresentativeHasEJusticeAccess := False
+      applicantOrRepresentativeHasChosenEmailAddress := True
+      recordSentToEmailAddress := True } := by
+  simp [Rule53CurrentRegistrarAccessCompliant, rule53CurrentRecordAccessFixture]
+
+example : Rule53CurrentRegistrarAccessCompliant
+    { rule53CurrentRecordAccessFixture with
+      eJusticeOperational := False
+      applicantOrRepresentativeHasEJusticeAccess := False
+      applicantOrRepresentativeHasChosenEmailAddress := False
+      hardCopyRecordMadeAvailable := True
+      prescribedCopyChargePaid := True } := by
+  simp [Rule53CurrentRegistrarAccessCompliant, rule53CurrentRecordAccessFixture]
+
+example : ¬ Rule53CurrentRegistrarAccessCompliant
+    { rule53CurrentRecordAccessFixture with
+      eJusticeOperational := False
+      applicantOrRepresentativeHasEJusticeAccess := False
+      applicantOrRepresentativeHasChosenEmailAddress := False
+      hardCopyRecordMadeAvailable := True
+      prescribedCopyChargePaid := False } := by
+  simp [Rule53CurrentRegistrarAccessCompliant, rule53CurrentRecordAccessFixture]
+
+example : ¬ Rule53CurrentRegistrarAccessCompliant
+    { rule53CurrentRecordAccessFixture with
+      eJusticeOperational := True
+      applicantOrRepresentativeHasEJusticeAccess := True
+      recordMadeAvailableThroughEJustice := False } := by
+  simp [Rule53CurrentRegistrarAccessCompliant, rule53CurrentRecordAccessFixture]
+
+example : Rule53CurrentApplicantRecordPortionsCompliant
+    { rule53CurrentRecordAccessFixture with
+      applicantMustFurnishRelevantRecordPortions := True
+      eJusticeOperational := True
+      applicantFurnishesPortionsThroughEJustice := True } := by
+  simp [Rule53CurrentApplicantRecordPortionsCompliant, rule53CurrentRecordAccessFixture]
+
+example : Rule53CurrentApplicantRecordPortionsCompliant
+    { rule53CurrentRecordAccessFixture with
+      applicantMustFurnishRelevantRecordPortions := True
+      eJusticeOperational := False
+      applicantFurnishesPortionsByEmail := True } := by
+  simp [Rule53CurrentApplicantRecordPortionsCompliant, rule53CurrentRecordAccessFixture]
+
+example : Rule53CurrentApplicantRecordPortionsCompliant
+    { rule53CurrentRecordAccessFixture with
+      applicantMustFurnishRelevantRecordPortions := True
+      eJusticeOperational := False
+      applicantLodgesHardCopyPortionsWithRegistrar := True } := by
+  simp [Rule53CurrentApplicantRecordPortionsCompliant, rule53CurrentRecordAccessFixture]
+
+example : ¬ Rule53CurrentApplicantRecordPortionsCompliant
+    { rule53CurrentRecordAccessFixture with
+      applicantMustFurnishRelevantRecordPortions := True
+      eJusticeOperational := False
+      applicantFurnishesPortionsByEmail := False
+      applicantLodgesHardCopyPortionsWithRegistrar := False } := by
+  simp [Rule53CurrentApplicantRecordPortionsCompliant, rule53CurrentRecordAccessFixture]
+
+
 /-! ## Rule 3A — admission and enrolment as an advocate -/
 
 structure Rule3AAdvocateAdmission where
