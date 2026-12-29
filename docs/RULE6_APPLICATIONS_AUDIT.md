@@ -60,3 +60,15 @@ The supplied Rule 6 transcription includes inline amendment annotations for the 
 - Audit the exact trigger mapping in Rule 6(5)(f), service-triggered periods, 24-hour return-day boundary and State 15-day service period.
 - Add negative/boundary tests and update the semantic register, matrix, provenance and progress/boundary ledgers.
 - Reconcile the Rule 6 inline amendment annotations to the repository's documented source materials; no outside source is permitted.
+
+
+## Executable model refinement — 29 December 2026
+
+A new clause-specific tranche has been added to `lean/SouthAfricanUniformRules.lean`:
+
+- `Rule6UrgentExParteSupplement` separates the urgent ex parte basis/reliance-on-law requirement from the permissions to hear in chambers and apply Rule 6(12) as necessary.
+- `Rule6MasterSubmission` separates deceased-estate, alleged-prodigal, disability, curator and trust administrator/trustee categories, and makes the Rule 57 exception conditional on whether Rule 57 otherwise provides for Master submission.
+- `Rule6AffidavitStrikeOutDisposition` distinguishes the application, matter class, prejudice threshold, strike-out order and costs discretion.
+- `Rule6StateServicePeriod` ties the 15-day default (or specially authorised shorter period) to the State/official and Rule 6(5)(b)/rule-nisi scope.
+
+The first integrated Lean build for this tranche is pending. The audit remains Partial; the new structures require negative/boundary witnesses, full source-to-predicate mapping and validation. No external source has been used.
