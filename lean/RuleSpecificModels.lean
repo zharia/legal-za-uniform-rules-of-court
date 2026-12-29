@@ -15335,3 +15335,157 @@ example : ¬ ValidRule37ACaseManagementConference2026
   simp [ValidRule37ACaseManagementConference2026]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 38(1) subpoena issuance, Form 16A and return regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule38WitnessSubpoenaCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := False
+       productionRequiredAtTrial := False
+       documentSubpoenaSubstantiallyInForm16A := False
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := False
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := False
+       thingMadeAvailableForInspection := False
+       thingInspectionConditionsSetByRegistrar := False
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
+       inspectionAndCopyingOrPhotographingCompleted := False
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38WitnessSubpoenaCompliant]
+
+example : ¬ Rule38WitnessSubpoenaCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 0
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := False
+       productionRequiredAtTrial := False
+       documentSubpoenaSubstantiallyInForm16A := False
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := False
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := False
+       thingMadeAvailableForInspection := False
+       thingInspectionConditionsSetByRegistrar := False
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
+       inspectionAndCopyingOrPhotographingCompleted := False
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38WitnessSubpoenaCompliant]
+
+example : ¬ Rule38WitnessSubpoenaCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := False
+       numberOfWitnessesNamed := 4
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := False
+       productionRequiredAtTrial := False
+       documentSubpoenaSubstantiallyInForm16A := False
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := False
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := False
+       thingMadeAvailableForInspection := False
+       thingInspectionConditionsSetByRegistrar := False
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
+       inspectionAndCopyingOrPhotographingCompleted := False
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38WitnessSubpoenaCompliant]
+
+example : Rule38DocumentProductionCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := True
+       productionRequiredAtTrial := True
+       documentSubpoenaSubstantiallyInForm16A := True
+       documentLodgedWithRegistrarWithinTenDays := True
+       privilegeClaimed := False
+       registrarSetsInspectionAndCopyConditions := True
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := True
+       thingWhereaboutsProvidedWithinTenDays := False
+       thingMadeAvailableForInspection := False
+       thingInspectionConditionsSetByRegistrar := False
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
+       inspectionAndCopyingOrPhotographingCompleted := False
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38DocumentProductionCompliant]
+
+example : ¬ Rule38DocumentProductionCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := True
+       productionRequiredAtTrial := True
+       documentSubpoenaSubstantiallyInForm16A := True
+       documentLodgedWithRegistrarWithinTenDays := True
+       privilegeClaimed := False
+       registrarSetsInspectionAndCopyConditions := True
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := True
+       thingWhereaboutsProvidedWithinTenDays := False
+       thingMadeAvailableForInspection := False
+       thingInspectionConditionsSetByRegistrar := False
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
+       inspectionAndCopyingOrPhotographingCompleted := True
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38DocumentProductionCompliant]
+
+example : Rule38ThingProductionCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := True
+       productionRequiredAtTrial := True
+       documentSubpoenaSubstantiallyInForm16A := True
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := False
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := True
+       thingMadeAvailableForInspection := True
+       thingInspectionConditionsSetByRegistrar := True
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := True
+       inspectionAndCopyingOrPhotographingCompleted := False
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38ThingProductionCompliant]
+
+example : ¬ Rule38ThingProductionCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := True
+       productionRequiredAtTrial := True
+       documentSubpoenaSubstantiallyInForm16A := False
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := False
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := True
+       thingMadeAvailableForInspection := True
+       thingInspectionConditionsSetByRegistrar := True
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := True
+       inspectionAndCopyingOrPhotographingCompleted := False
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38ThingProductionCompliant]
+
+end SouthAfricanUniformRules
