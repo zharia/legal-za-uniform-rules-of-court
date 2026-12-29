@@ -24932,8 +24932,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       itemTwoFeeAmountHundredthsOfCent := 3500000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffFixedRateCents,
-    rule70AttorneyTariffRateCents,
-    rule70MinimumBillFeeCents]
+    rule70AttorneyTariffRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24977,7 +24978,9 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       itemOneFeeClaimed := True
       itemOneFeeAmountHundredthsOfCent := 3499900 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture, rule70MinimumBillFeeCents]
+    rule70AttorneyTariffSpecialFixture, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 
 /-! ## Rule 70 tariff item-specific work and document conditions -/
