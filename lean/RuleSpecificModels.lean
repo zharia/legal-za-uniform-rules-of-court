@@ -14617,3 +14617,113 @@ example : Rule1BServiceMethodCompliant
   simp [Rule1BServiceMethodCompliant]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 4A channel alternatives and address regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule4ASubsequentService2026
+    ({ notInitiatingProcessUnderRule4OneA := True
+       physicalServiceAddressProvided := True
+       postalServiceAddressProvided := False
+       facsimileAddressProvided := False
+       electronicMailAddressProvided := True
+       methods := [.handAtPhysicalServiceAddress, .emailToProvidedAddress]
+       serviceEffected := True } : Rule4ASubsequentService2026) := by
+  simp [ValidRule4ASubsequentService2026]
+
+example : ¬ ValidRule4ASubsequentService2026
+    ({ notInitiatingProcessUnderRule4OneA := True
+       physicalServiceAddressProvided := True
+       postalServiceAddressProvided := False
+       facsimileAddressProvided := False
+       electronicMailAddressProvided := False
+       methods := [.emailToProvidedAddress]
+       serviceEffected := True } : Rule4ASubsequentService2026) := by
+  simp [ValidRule4ASubsequentService2026]
+
+example : ¬ ValidRule4ASubsequentService2026
+    ({ notInitiatingProcessUnderRule4OneA := True
+       physicalServiceAddressProvided := True
+       postalServiceAddressProvided := True
+       facsimileAddressProvided := True
+       electronicMailAddressProvided := True
+       methods := []
+       serviceEffected := True } : Rule4ASubsequentService2026) := by
+  simp [ValidRule4ASubsequentService2026]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 54 audiovisual authorisation regressions — GN R.7531/2026 -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule54CriminalSubpoena2026
+    ({ issuer := .directorOfPublicProsecutions
+       issuedFromRegistrarOffice := True
+       directedToSheriff := True
+       deliveredToSheriffForService := True
+       sufficientCopiesForPersonsServed := True
+       privateProsecution := False
+       privateProsecutionCostsPaid := False
+       substantiallyCorrespondsWithForm16B := True
+       serviceMethod := .personal
+       substituteRecipientApparentlyAtLeast16 := False
+       substituteRecipientApparentlyResidesOrWorksThere := False
+       premisesKeptClosedToPreventService := False
+       serviceBetweenSevenAndNineteenWherePossible := True
+       witnessRequestsOriginal := False
+       originalExhibitedToWitness := False
+       returnOfServiceSpecifiesMethod := True
+       agreedCopyTransmission := none
+       witnessAgreedToCopyTransmission := False
+       agreedCopyTransmissionProofAttached := False
+       returnAndOriginalFiledInDocketOrWithRegistrar := True
+       requiredServiceCircumstancesRecorded := True
+       uniqueCourtReferenceAndCaseNumber := True
+       appearanceDateTimeCourtAddressAndCourtroom := True
+       section158InformationIncluded := True
+       DPPNameAndContactIncluded := True
+       nonComplianceConsequencesIncluded := True
+       courtAuthorisedAudiovisualTestimony := False
+       audiovisualLinkSentWhenAuthorised := False
+       audiovisualCoordinatorContactIncluded := False
+       proofOfLinkAndAnyResponseSubmitted := False } : Rule54CriminalSubpoena2026) := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ¬ ValidRule54CriminalSubpoena2026
+    ({ issuer := .directorOfPublicProsecutions
+       issuedFromRegistrarOffice := True
+       directedToSheriff := True
+       deliveredToSheriffForService := True
+       sufficientCopiesForPersonsServed := True
+       privateProsecution := False
+       privateProsecutionCostsPaid := False
+       substantiallyCorrespondsWithForm16B := True
+       serviceMethod := .personal
+       substituteRecipientApparentlyAtLeast16 := False
+       substituteRecipientApparentlyResidesOrWorksThere := False
+       premisesKeptClosedToPreventService := False
+       serviceBetweenSevenAndNineteenWherePossible := True
+       witnessRequestsOriginal := False
+       originalExhibitedToWitness := False
+       returnOfServiceSpecifiesMethod := True
+       agreedCopyTransmission := none
+       witnessAgreedToCopyTransmission := False
+       agreedCopyTransmissionProofAttached := False
+       returnAndOriginalFiledInDocketOrWithRegistrar := True
+       requiredServiceCircumstancesRecorded := True
+       uniqueCourtReferenceAndCaseNumber := True
+       appearanceDateTimeCourtAddressAndCourtroom := True
+       section158InformationIncluded := True
+       DPPNameAndContactIncluded := True
+       nonComplianceConsequencesIncluded := True
+       courtAuthorisedAudiovisualTestimony := True
+       audiovisualLinkSentWhenAuthorised := True
+       audiovisualCoordinatorContactIncluded := False
+       proofOfLinkAndAnyResponseSubmitted := True } : Rule54CriminalSubpoena2026) := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+end SouthAfricanUniformRules
