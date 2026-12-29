@@ -6923,6 +6923,82 @@ theorem rule17_court_ordered_alternative_exchange_requires_application_and_just_
   rcases h.2 ⟨hdefended, hrequest⟩ with hconsent | hroute
   · exact False.elim (hnoConsent hconsent)
   · exact ⟨hroute.2.1, hroute.2.2.1, hroute.2.2.2⟩
+ 
+/-! Rule 17(1): defendant notice and combined-summons response sequence.
+    Rule 1 defines unqualified periods expressed in days as court days. -/
+
+inductive Rule17CombinedSummonsResponseKind
+  | pleaWithOrWithoutReconvention
+  | exception
+  | applicationToStrikeOut
+  deriving DecidableEq, Repr
+
+def rule17CombinedSummonsResponseDeadline : DeadlineSpecification :=
+  { authority := { number := 17, subrule := some 1, suffix := "" }
+    requirement := { amount := 20, unit := .courtDays, startsAfterTrigger := true }
+    triggerDescription := "giving notice of intention to defend"
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def rule17ExampleWeekday (index : Nat) : Weekday :=
+  match index % 7 with
+  | 0 => .monday
+  | 1 => .tuesday
+  | 2 => .wednesday
+  | 3 => .thursday
+  | 4 => .friday
+  | 5 => .saturday
+  | _ => .sunday
+
+def rule17ExampleCourtDayWindow (daysAfterTrigger : Nat) : List CalendarDay :=
+  (List.range (daysAfterTrigger + 1)).map fun index =>
+    { weekday := rule17ExampleWeekday index, isPublicHoliday := false }
+
+structure Rule17DefenceSequenceFacts where
+  defendantDisputesAndWishesToDefend : Prop
+  noticeOfIntentionToDefendGiven : Prop
+  noticeWithinTimeStatedInSummons : Prop
+  combinedSummons : Prop
+  responseDelivered : Prop
+  responseKind : Rule17CombinedSummonsResponseKind
+  noticeToResponseCalendarDays : List CalendarDay
+
+def Rule17DefenceSequenceCompliant (f : Rule17DefenceSequenceFacts) : Prop :=
+  (f.defendantDisputesAndWishesToDefend →
+    (f.noticeOfIntentionToDefendGiven ∧ f.noticeWithinTimeStatedInSummons)) ∧
+  (f.combinedSummons ∧ f.noticeOfIntentionToDefendGiven →
+    (f.responseDelivered ∧
+      countDeadlineDays rule17CombinedSummonsResponseDeadline
+        f.noticeToResponseCalendarDays ≤ 20))
+
+theorem rule17_combined_summons_response_is_due_within_twenty_court_days
+    (f : Rule17DefenceSequenceFacts)
+    (h : Rule17DefenceSequenceCompliant f)
+    (hcombined : f.combinedSummons)
+    (hnotice : f.noticeOfIntentionToDefendGiven) :
+    f.responseDelivered ∧
+      countDeadlineDays rule17CombinedSummonsResponseDeadline
+        f.noticeToResponseCalendarDays ≤ 20 :=
+  h.2 ⟨hcombined, hnotice⟩
+
+example :
+    countDeadlineDays rule17CombinedSummonsResponseDeadline
+      (rule17ExampleCourtDayWindow 28) = 20 := by
+  decide
+
+example :
+    countDeadlineDays rule17CombinedSummonsResponseDeadline
+      (rule17ExampleCourtDayWindow 29) = 21 := by
+  decide
+
+example : ¬ (21 ≤
+    countDeadlineDays rule17CombinedSummonsResponseDeadline
+      (rule17ExampleCourtDayWindow 29)) := by
+  decide
+
 
 /-! ## Rule 18 — general pleading requirements and specialised particulars -/
 
