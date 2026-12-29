@@ -223,3 +223,15 @@ A primary-source cross-check identifies a substantive gap between substituted Ru
 - The Gazette's Form 16B provides fields for the State Advocate and Court Manager, but does not expressly label a field for the DPP or for the audiovisual coordinator/Registrar contact person.
 
 The transcription deliberately preserves the Gazette form rather than silently inserting fields and misrepresenting them as promulgated. The Rule 54 Lean model separately requires the contact details specified by the Rule. This Rule-to-Form mismatch must be referred for legal interpretation and, if necessary, formal correction by the Rules Board. Do not assume that the State Advocate or Court Manager fields necessarily satisfy either statutory information requirement.
+
+
+### Further Gazette-form / Rule 54 distinctions — retained without silent amendment
+
+The following distinctions are recorded against the same promulgated Form 16B in GN R.7531/2026. They are not grounds to rewrite the Gazette form or to import form wording as an unstated Rule precondition:
+
+1. **Audiovisual paragraph:** the Gazette form's witness section states that the court has ordered audiovisual testimony and directs the witness to contact the Registrar, but it does not present this as an optional checkbox. Rule 54(8)(d)(iv)–(e) makes the relevant contact, link and proof duties conditional on court authorisation. The checkbox presentation in this accessible Markdown working transcription is an editorial usability aid, not wording or a control printed in the Gazette.
+2. **Affixing condition:** the Gazette form's front-side service list refers to affixing the subpoena to the principal or outer door without repeating the Rule 54(8)(a)(i) condition that the premises are kept closed so as to prevent service. The qualifier shown in this Markdown working transcription is an editorial clarification drawn from the Rule, not text printed in the form.
+3. **Prior attempts:** the reverse-side return-of-service section includes wording that the witness could not be found and fields for previous attempts and reasons they were unsuccessful. Rule 54(6)(b) does not expressly make a prior unsuccessful attempt or inability to find the witness a precondition to delivery to a qualified recipient. The form's return fields are preserved, but the model must not convert them into an additional Rule 54(6)(b) precondition.
+4. **Agreed electronic copy:** the reverse-side return includes e-mail and cellphone transmission of a scanned copy where the witness agrees, with delivery receipt or screenshot. This is represented as an additional agreed-copy transmission record; it is not substituted for the service methods expressly stated in Rule 54(6) and Rule 54(8)(a)(i).
+
+The official Gazette remains controlling for the printed form. This transcription remains a structured working aid, not a facsimile. All distinctions above are based solely on GN R.7531/2026, GG 54757, pp. 243–246.
