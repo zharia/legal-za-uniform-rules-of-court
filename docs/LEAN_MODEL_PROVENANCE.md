@@ -4065,3 +4065,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_five_minute_or_part_units_round_up (L24186)
 - def rule70AttorneyTariffSpecialFixture (L24198)
 **Proof boundary:** formalises the Section A item 11 travel/waiting cap and necessary reasonable conveyance; Section D item 3 actual telephone cost plus attorney/candidate five-minute-or-part units; Section D item 5 witness expense and preparation-fee conditions; Section D item 6 15% increase only under a Rule 67A(4)(a) costs order and as allowed at taxation; Section E item 1's 11% bill-drawing fee and its taxed/untaxed base; Section E item 2's 11%/6%/3% progressive taxation-attendance bands; Section E item 3 third-party drafting certificate, refusal/denial triggers and strict greater-than-20% item-or-amount threshold; and the R322 minimum for each of items 1 and 2. Tests include five-minute rounding, travel caps, telephone arithmetic, witness preparation, 15% uplift, percentage and minimum-fee boundaries. Source is only the appended tariff in Uniform-Rules-of-Court.md.
+
+### lean/RuleSpecificModels.lean — Rule 70 tariff Rule 69 cross-reference and Section B notes
+**Declarations:** 4  
+**Rule/source references:** [Rule 70 appended Tariff, Sections A item 10 and B items 1–3, supplied source lines 6690–6812](../Uniform-Rules-of-Court.md#L6690-L6812).
+- structure Rule70AttorneyTariffCrossReferenceAndSectionB (L24374)
+- def Rule70AttorneyTariffCrossReferenceAndSectionBCompliant (L24386)
+- theorem rule70_section_b_attorney_work_uses_section_b_not_rule_69 (L24400)
+- def rule70AttorneyTariffCrossReferenceFixture (L24407)
+**Proof boundary:** Section A item 10 applies the Rule 69 tariff where an attorney appears or performs another advocate function under the Legal Practice Act. Section B Note 2 gives precedence to the Section B fee where an attorney performs work listed in Section B, and excludes the Rule 69 fee for that work. Section B Note 1 requires the number of dispatched letters and total amount charged to be specified; individual particulars need not be itemised, and the underlying papers must be available for inspection by the opposing party and taxing officer if correctness is disputed. Sole source is the appended tariff in Uniform-Rules-of-Court.md.
