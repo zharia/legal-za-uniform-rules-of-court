@@ -1871,3 +1871,7 @@ A further review of the already-recorded GN R.6975/2025 Rule 1B(17) source note 
 ### 29 December 2026 — Rule 1B registration-state consistency
 
 The Rule 1B(17) service predicate now also enforces that the two registration-state facts are mutually exclusive and exhaustive: both parties registered if and only if neither party is unregistered. This prevents contradictory or unclassified input states from bypassing both service-channel routes or activating both at once. Added a negative Lean witness for contradictory registration flags. The source is the existing Rule 1B(17)(a)–(b) text recorded in `docs/CURRENT_RULE_SOURCE_BASELINE.md`; no external authority was added. Code commit `0c7317581062a5c02c0e2bb02f6dc4e8990a0cdc`; Lean validation pending.
+
+
+- [x] The Rule 1B registration-state equivalence invariant and contradictory-state negative witness passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52414599307](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414599307), commit `0c7317581062a5c02c0e2bb02f6dc4e8990a0cdc`.
+- [x] Pages validation exposed stale RuleSpecificModels provenance line references after the two-line Rule 1B refinement. Regenerated the affected module's declaration line references (374 rows) in commit `6df0547e1a90eaf4f05f08cea43781df279c7518`; the declaration inventory remains 3,017. The provenance/site check is rerunning against the refreshed ledger.
