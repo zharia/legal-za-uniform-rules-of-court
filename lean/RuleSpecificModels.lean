@@ -7401,7 +7401,7 @@ theorem rule13_separation_application_must_be_by_joined_party
     (s : Rule13SeparationApplication)
     (h : Rule13SeparationApplicationValid s)
     (horder : s.courtOrdersSeparation) :
-    s.applicationByJoinedParty := (h horder).1
+    s.applicationByJoinedParty := (h.1 horder).2.1
 
 
 /-! ## Rule 14 — proceedings by and against non-corporate entities -/
