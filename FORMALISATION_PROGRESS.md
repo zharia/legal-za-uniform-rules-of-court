@@ -1900,3 +1900,8 @@ The audit found a weaker duplicate of the filing/deemed-delivery notification ru
 
 
 - [x] Rule 1B(4)/(7) oversized-PDF segmentation now passes the seven-module Lean build and unfinished-proof/axiom guard in [run #52415303431](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415303431), commit `98eeb2da5fee7a6c74ebeb841a6723b31ec7accb`. The provenance/source consistency check passed after refreshing the affected line references in [run #52415323178](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415323178), commit `72cf62e509690d4a390c4e33052f3ec3c355d14e`; the source baseline update also passed in [run #52415344556](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415344556), commit `728b2dd8b5d1efd58007ee4820afed9e31705617`.
+
+
+### 29 December 2026 — Rule 1B(9)(b) exhibit-retention scope
+
+The Rule 1B(9)(b) predicate previously required every electronically maintainable exhibit to be retained in the electronic court record, even if it had not been tendered at a trial or hearing. The Gazette's trigger is conjunctive: the exhibit must be tendered at a trial/hearing and be capable of electronic maintenance. Added an explicit `exhibitsTenderedAtTrialOrHearing` fact and conditioned electronic retention on both elements. Added positive, negative and non-trigger regression examples. Source: GN R.6975/2025, GG 53897, p. 27, already included in the source baseline. No named declarations added; inventory remains 3,018. Code commit `1e97e3a49e756ef53a10347a9d99843ce972a8f0`; provenance refreshed in `3be41ab309e5395177714a539b213a33aa4c4178`. Validation pending.
