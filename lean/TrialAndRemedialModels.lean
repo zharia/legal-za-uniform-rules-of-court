@@ -2347,11 +2347,67 @@ def Rule65CommissionerAppointmentCompliant
     (c.appointedByHighCourtDivision ∧
       c.appointedForAffidavitsOutsideRepublic ∧
       ¬ c.personResidesWithinRepublic)) ∧
+  (c.appointedByHighCourtDivision ∧ c.appointedForAffidavitsOutsideRepublic →
+    (c.eligibleForEnrolmentInOtherDivisions ∧
+      c.appointingRegistrarNotifiesAllOtherRegistrars ∧
+      c.nameAndAddressSentToOtherRegistrars)) ∧
   (c.eligibleForEnrolmentInOtherDivisions →
     (c.appointedByHighCourtDivision ∧
-      c.appointedForAffidavitsOutsideRepublic ∧
-      c.appointingRegistrarNotifiesAllOtherRegistrars ∧
-      c.nameAndAddressSentToOtherRegistrars))
+      c.appointedForAffidavitsOutsideRepublic))
+
+/-- Appointment for taking affidavits outside the Republic confers the
+    cross-Division enrolment entitlement by operation of Rule 65. -/
+theorem rule65_appointment_confers_cross_division_enrolment
+    (c : Rule65CommissionerAppointmentAndNotice)
+    (h : Rule65CommissionerAppointmentCompliant c)
+    (happointed : c.appointedByHighCourtDivision)
+    (hforeign : c.appointedForAffidavitsOutsideRepublic) :
+    c.eligibleForEnrolmentInOtherDivisions :=
+  (h.2.1 ⟨happointed, hforeign⟩).1
+
+/-- The appointing Division's registrar must circulate the appointee's name
+    and address to registrars of all other Divisions. -/
+theorem rule65_appointment_triggers_registrar_circulation
+    (c : Rule65CommissionerAppointmentAndNotice)
+    (h : Rule65CommissionerAppointmentCompliant c)
+    (happointed : c.appointedByHighCourtDivision)
+    (hforeign : c.appointedForAffidavitsOutsideRepublic) :
+    c.appointingRegistrarNotifiesAllOtherRegistrars ∧
+      c.nameAndAddressSentToOtherRegistrars :=
+  (h.2.1 ⟨happointed, hforeign⟩).2
+
+example : Rule65CommissionerAppointmentCompliant
+    ({ appointedByHighCourtDivision := True
+       appointedForAffidavitsOutsideRepublic := True
+       personResidesWithinRepublic := False
+       newlyAppointedAsForeignCommissioner := True
+       eligibleForEnrolmentInOtherDivisions := True
+       appointingRegistrarNotifiesAllOtherRegistrars := True
+       nameAndAddressSentToOtherRegistrars := True } :
+       Rule65CommissionerAppointmentAndNotice) := by
+  simp [Rule65CommissionerAppointmentCompliant]
+
+example : ¬ Rule65CommissionerAppointmentCompliant
+    ({ appointedByHighCourtDivision := True
+       appointedForAffidavitsOutsideRepublic := True
+       personResidesWithinRepublic := True
+       newlyAppointedAsForeignCommissioner := True
+       eligibleForEnrolmentInOtherDivisions := True
+       appointingRegistrarNotifiesAllOtherRegistrars := True
+       nameAndAddressSentToOtherRegistrars := True } :
+       Rule65CommissionerAppointmentAndNotice) := by
+  simp [Rule65CommissionerAppointmentCompliant]
+
+example : ¬ Rule65CommissionerAppointmentCompliant
+    ({ appointedByHighCourtDivision := True
+       appointedForAffidavitsOutsideRepublic := True
+       personResidesWithinRepublic := False
+       newlyAppointedAsForeignCommissioner := False
+       eligibleForEnrolmentInOtherDivisions := True
+       appointingRegistrarNotifiesAllOtherRegistrars := False
+       nameAndAddressSentToOtherRegistrars := True } :
+       Rule65CommissionerAppointmentAndNotice) := by
+  simp [Rule65CommissionerAppointmentCompliant]
 
 def rule62ReproducedDocumentFixture : Rule62FilingAndInspection :=
   { matterHeardByMultipleJudges := False
