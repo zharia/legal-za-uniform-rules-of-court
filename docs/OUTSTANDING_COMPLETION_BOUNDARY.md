@@ -1430,7 +1430,7 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [x] The integrated compliance predicate now rejects an item 2 amount unless it equals the exact progressive 11% / 6% / 3% calculation over the first R10,000, next R10,000 and remaining balance.
 - [x] Added negative regressions for an item 1 amount one hundredth of a cent above the calculated value and an item 2 amount one hundredth of a cent below the calculated value.
 - [x] Refreshed all RuleSpecificModels provenance line references. The seven-module declaration inventory remains 3,269; the exact-count guard remains 3,269.
-- [ ] Lean validation for the integrated compliance predicate and new negative regressions is pending in the runs triggered by commits 255cfeda927ff7a8b9490fa27a685b26d08ce66f and a89faa41d63cb0074467a36659c21e5ea3f7fa83.
+- [x] Lean validation for the integrated compliance predicate and new negative regressions passed in [run #52553496809](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52553496809), commit 4b3f949594a26345f6f568b1a4be14c6913a892b; and [run #52553683139](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52553683139), commit 5cc298cd1248ff619840953f11b37f6825825096. The later Rule 71 Schedule catalogue also passed in run #52554071811.
 - [ ] Rule 70 remains Partial. Complete item-by-item amendment proof, source-image verification, remaining tariff exceptions, cross-rule consistency and independent legal review remain outstanding.
 - [ ] The only legal source basis is Rule 70 and its appended tariff in Uniform-Rules-of-Court.md, together with GN R.6753/2025 facts already present in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md. No new authority has been added.
 
