@@ -8155,13 +8155,31 @@ theorem rule25_general_joinder_of_issue_operates_as_denial
 
 /-! ## Rules 26–30 — barring, condonation, amendment, closure and irregularity -/
 
+def Rule26FiveCourtDaysElapsed (noticeDate assessmentDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays rule26BarNoticeDeadlineSpecification
+      noticeDate assessmentDate
+      (rule26SeasonalExclusionDatesBetween noticeDate assessmentDate) with
+  | some countedDays => decide (countedDays > 5)
+  | none => false
+
+example : Rule26FiveCourtDaysElapsed
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 8 } = false := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsed
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 9 } = true := by
+  native_decide
+
 structure Rule26BarFacts where
   pleadingIsReplicationOrSubsequent : Prop
   replicationOrSubsequentDeadlineExpired : Prop
   replicationOrSubsequentDeliveredInTime : Prop
   otherPleadingDeadlineExpired : Prop
   barNoticeServed : Prop
-  daysAfterNotice : Nat
+  barNoticeDate : GregorianDate
+  barAssessmentDate : GregorianDate
   agreedFurtherPeriod : Prop
   agreedFurtherPeriodExpired : Prop
   pleadingDeliveredWithinNoticePeriodOrAgreement : Prop
@@ -8173,7 +8191,8 @@ def Rule26AutomaticBar (b : Rule26BarFacts) : Prop :=
   (b.otherPleadingDeadlineExpired ∧
     ¬ b.pleadingIsReplicationOrSubsequent ∧
     b.barNoticeServed ∧
-    ((¬ b.agreedFurtherPeriod ∧ b.daysAfterNotice > 5) ∨
+    ((¬ b.agreedFurtherPeriod ∧
+        Rule26FiveCourtDaysElapsed b.barNoticeDate b.barAssessmentDate = true) ∨
       (b.agreedFurtherPeriod ∧ b.agreedFurtherPeriodExpired)) ∧
     ¬ b.pleadingDeliveredWithinNoticePeriodOrAgreement)
 
