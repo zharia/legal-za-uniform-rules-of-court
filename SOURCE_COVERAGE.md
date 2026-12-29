@@ -27,7 +27,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 10 | Joinder of parties and causes of action | 1135 | Corrected “any one or more” plaintiff gateway, typed joinder modes and explicit cost consequences; Lean build passes; provenance/Pages validation pending |
 | 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
 | 11 | Consolidation of actions | 1209 | Rule 11 consolidation model plus notice/convenience negative and positive witnesses; Lean build passes; 3,600-declaration provenance/Pages checks pass; adversarial tests pending |
-| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Existing intervention model plus negative eligibility/notice witnesses; build and provenance pending |
+| 12 | Intervention of persons as plaintiffs or defendants | 1225 | Existing intervention model plus negative eligibility/notice witnesses; Lean build passes; provenance/Pages validation pending |
 | 13 | Third party procedure | 1231 | Integrated third-party procedure plus copy exclusions, immediacy and pleading-right refinements; build and provenance pending |
 | 14 | Proceedings by and against partnerships, firms and associations | 1306 | Expanded partial Rule14 entity proceedings model |
 | 15 | Change of parties | 1406 | Partial model |
