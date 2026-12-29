@@ -4631,3 +4631,22 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule50_cross_appeal_setdown_notice_also_sets_down_pending_appeal (L19964)
 
 **Proof boundary:** adds the 60-day appeal prosecution/lapse condition; the automatic prosecution of a duly noted cross-appeal when the main appeal is prosecuted; the 20-day post-lapse cross-appeal hearing-date preservation route; the registrar's prohibition on assigning a hearing date before Rule 50(7)(a)–(c) compliance; the 40-day minimum hearing lead time subject to written consent of all parties; the 20-day written set-down notice to parties and originating clerk; and reciprocal set-down effect for a pending appeal/cross-appeal. This is a source-bounded extension, not completion of Rule 50: record-content/version branches, heads-of-argument edges, urgent directions, full historical amendment proof, integrated date tests and independent review remain open.
+
+### lean/RuleSpecificModels.lean — Rule 50 — current record delivery and omission safeguards
+
+**Declarations:** 11  
+**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [GN R.6975/2025 current Rule 50 overlay](../AMENDMENT_REGISTER.md#L26); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
+
+- structure Rule50CurrentRecordDelivery2026 (L20157)
+- def ValidRule50CurrentRecordDelivery2026 (L20171)
+- theorem rule50_ejustice_record_must_be_filed_and_served_electronically (L20185)
+- theorem rule50_offline_record_requires_two_registrar_copies (L20192)
+- theorem rule50_additional_offline_copies_require_registrar_request_and_judge_count (L20199)
+- structure Rule50RecordOmissionAndSpecialCase2026 (L20208)
+- def ValidRule50RecordOmissionAndSpecialCase2026 (L20223)
+- theorem rule50_merits_affecting_formal_documents_cannot_be_omitted (L20239)
+- theorem rule50_other_record_omissions_require_no_merits_bearing_and_filed_written_consent (L20247)
+- theorem rule50_court_may_require_entire_original_record (L20256)
+- theorem rule50_special_case_requires_exclusive_point_of_law_and_party_agreement (L20263)
+
+**Proof boundary:** models the substituted electronic/offline record delivery branches; the registrar-requested additional offline copies for appeals heard by more than two judges; completeness, index, certification and retained record-format requirements; omission of formal documents only where they do not affect the merits and with an omission list; written, signed and filed party consent for other omissions with no bearing on the appeal point; the court's power to require the entire original record; and the exclusive-point-of-law/party-agreement special-case route. This does not close the historical version chain, detailed positive/negative copy-count tests, the heads-of-argument/urgent-direction branches or independent review.
