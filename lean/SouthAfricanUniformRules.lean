@@ -1478,4 +1478,128 @@ theorem rule4_preferred_service_window_excludes_1900 :
   simp [WithinRule4PreferredWindow]
 
 
+
+/-!
+## Rule 5 — edictal citation and leave for foreign service
+
+The model separates instituting process from later documents, the required
+application particulars, non-personal-service inquiries, publication-form
+conditions and the distinct hearing request route. It does not import foreign
+service law or any material outside the documented Uniform Rules corpus.
+-/
+
+structure Rule5InstitutingProcessApplication where
+  processInstitutesProceedings : Prop
+  serviceOutsideRepublic : Prop
+  applicationMadeToCourt : Prop
+  courtLeaveGranted : Prop
+  natureAndExtentOfClaimSetOutConcisely : Prop
+  groundsOfClaimSetOut : Prop
+  jurisdictionGroundsSetOut : Prop
+  mannerOfServiceRequested : Prop
+  serviceOtherThanPersonalRequested : Prop
+  lastKnownWhereaboutsSetOut : Prop
+  inquiriesToAscertainPresentWhereaboutsSetOut : Prop
+  courtOrdersMannerOfService : Prop
+  courtOrdersTimeForNoticeToDefendOrOtherStep : Prop
+  serviceByPublicationOrdered : Prop
+  publicationFormNearFirstScheduleForm1 : Prop
+  publicationFormApprovedByRegistrar : Prop
+  publicationFormSignedByRegistrar : Prop
+
+def Rule5LeaveRequired (a : Rule5InstitutingProcessApplication) : Prop :=
+  a.processInstitutesProceedings ∧ a.serviceOutsideRepublic
+
+def ValidRule5InstitutingProcessApplication
+    (a : Rule5InstitutingProcessApplication) : Prop :=
+  (Rule5LeaveRequired a →
+    (a.applicationMadeToCourt ∧ a.courtLeaveGranted)) ∧
+  (a.courtLeaveGranted →
+    (a.natureAndExtentOfClaimSetOutConcisely ∧
+      a.groundsOfClaimSetOut ∧
+      a.jurisdictionGroundsSetOut ∧
+      a.mannerOfServiceRequested ∧
+      a.courtOrdersMannerOfService ∧
+      a.courtOrdersTimeForNoticeToDefendOrOtherStep ∧
+      (a.serviceOtherThanPersonalRequested = False ∨
+        (a.lastKnownWhereaboutsSetOut ∧
+          a.inquiriesToAscertainPresentWhereaboutsSetOut)) ∧
+      (a.serviceByPublicationOrdered = False ∨
+        (a.publicationFormNearFirstScheduleForm1 ∧
+          a.publicationFormApprovedByRegistrar ∧
+          a.publicationFormSignedByRegistrar))))
+
+theorem rule5_instituting_process_abroad_requires_leave
+    (a : Rule5InstitutingProcessApplication)
+    (h : ValidRule5InstitutingProcessApplication a)
+    (hi : a.processInstitutesProceedings)
+    (hf : a.serviceOutsideRepublic) :
+    a.courtLeaveGranted := by
+  exact (h.1 ⟨hi, hf⟩).2
+
+theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries
+    (a : Rule5InstitutingProcessApplication)
+    (h : ValidRule5InstitutingProcessApplication a)
+    (hleave : a.courtLeaveGranted)
+    (hnonpersonal : a.serviceOtherThanPersonalRequested = True) :
+    a.lastKnownWhereaboutsSetOut ∧
+      a.inquiriesToAscertainPresentWhereaboutsSetOut := by
+  have hdetails := h.2 hleave
+  rcases hdetails with ⟨_, _, _, _, _, _, hservice, _⟩
+  exact hservice.elim (fun hpersonal => by cases hnonpersonal.symm.trans hpersonal)
+    id
+
+theorem rule5_publication_requires_form_and_registrar_approval_and_signature
+    (a : Rule5InstitutingProcessApplication)
+    (h : ValidRule5InstitutingProcessApplication a)
+    (hleave : a.courtLeaveGranted)
+    (hpublication : a.serviceByPublicationOrdered = True) :
+    a.publicationFormNearFirstScheduleForm1 ∧
+      a.publicationFormApprovedByRegistrar ∧
+      a.publicationFormSignedByRegistrar := by
+  have hdetails := h.2 hleave
+  rcases hdetails with ⟨_, _, _, _, _, _, _, hpublication⟩
+  exact hpublication.elim (fun hnot => by cases hpublication.symm.trans hnot)
+    id
+
+inductive Rule5OtherDocumentLeaveRoute
+  | applicationUnderSubruleTwo
+  | requestAtHearing
+  deriving DecidableEq, Repr
+
+structure Rule5OtherDocumentForeignService where
+  documentDoesNotInstituteProceedings : Prop
+  serviceOutsideRepublic : Prop
+  leaveRequested : Prop
+  route : Rule5OtherDocumentLeaveRoute
+  applicationPapersFiled : Prop
+  courtMayActOnInformationFromBarOrOtherManner : Prop
+  courtLeaveGranted : Prop
+  courtOrdersMannerOfService : Prop
+
+def ValidRule5OtherDocumentForeignService
+    (e : Rule5OtherDocumentForeignService) : Prop :=
+  (e.documentDoesNotInstituteProceedings ∧
+    e.serviceOutsideRepublic ∧ e.leaveRequested) →
+    (match e.route with
+     | .applicationUnderSubruleTwo =>
+         e.applicationPapersFiled ∧ e.courtLeaveGranted
+     | .requestAtHearing =>
+         (¬ e.applicationPapersFiled ∧
+           e.courtMayActOnInformationFromBarOrOtherManner ∧
+           e.courtLeaveGranted)) ∧
+      e.courtOrdersMannerOfService
+
+theorem rule5_hearing_request_for_other_document_needs_no_filed_papers
+    (e : Rule5OtherDocumentForeignService)
+    (h : ValidRule5OtherDocumentForeignService e)
+    (htrigger : e.documentDoesNotInstituteProceedings ∧
+      e.serviceOutsideRepublic ∧ e.leaveRequested)
+    (hroute : e.route = .requestAtHearing) :
+    ¬ e.applicationPapersFiled := by
+  have hvalid := h htrigger
+  rw [hroute] at hvalid
+  exact hvalid.1.1
+
+
 end SouthAfricanUniformRules
