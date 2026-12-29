@@ -1036,3 +1036,7 @@ The prior handover's 720 source-unit / 394 accepted / 326 unresolved counts, 676
 ## 29 December 2026 — Rule 49A(1)(b) statutory dependency boundary
 
 Three declarations now preserve the express Criminal Procedure Act s 316(5)(b) condition as an opaque premise for the section 315(3) record route. No contents of that external Act were imported. The GN R.6975/2025 §9(b) deletion of Rule 49A(1)(c) is recorded as the reason the former Witwatersrand routing is historical-only from 30 January 2026. Commit 478ce20cb1a97efedc447a3833d73351b58c4607; provenance/count guard updated to 3,138; CI pending. The external statutory dependency remains an explicit unresolved limitation under the source boundary. Rule 49A remains Partial.
+
+## 29 December 2026 — Rule 51 current-version implementation checkpoint
+
+Eleven declarations extend Rule 51's current-version model across set-down actor/day, record responsibility, both-party arguments, conditional four-copy offline filing, section 309C(9) notice recipients and shorter-period agreement, e-Justice/email delivery and incarcerated hard-copy service. Code commit fd1837fc191cdf0c28816a31fdb6feeff10508af; provenance index commit 72d206382784e0b6a5112b2bc11ce2fbbc2f5a36. The exact inventory is expected to be 3,149 declarations. Lean and Pages validation are pending. Rule 51 remains Partial.
