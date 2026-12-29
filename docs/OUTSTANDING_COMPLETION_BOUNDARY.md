@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 30 December 2026 (current provenance inventory specifies 3,742 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
+**Audit date:** 30 December 2026 (current provenance inventory specifies 3,760 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Rule 4 service — current clause-closure boundary (29 December 2026)\n\nThe full Rule 4(1)–(15) source transcription has been decomposed into a clause-by-clause acceptance register in [RULE4_SERVICE_COMPLETION_AUDIT.md](RULE4_SERVICE_COMPLETION_AUDIT.md). The Lean model is now clause-specific across the domestic modes, foreign-service authorisation and certificates, Rule 4(5) translation/transmission, Rule 4(6A) delivery/filing triggers, Rule 4(8) authentication exception, Rule 4(9) State-service cross-reference, Rule 4(10) judicial discretion, and the incoming foreign-request/Form J workflow in Rule 4(11)–(15). A first clause-specific Lean tranche is now committed: domestic recipient/building/return distinctions, qualitative time proximity, proof-instrument and filing-trigger structures, foreign service/proof routes, incoming request copy counts and Form J return dependencies. Its integrated Lean build passes in run #52598770484; the expanded 3,548-declaration provenance inventory is committed and its final Pages validation remains pending; the Rule remains Partial. Only the source text and inline amendment annotations already present in `Uniform-Rules-of-Court.md` are admitted; foreign-law and State-service statute contents are not imported.\n\n## Rule 5 edictal citation — current closure boundary
@@ -1930,3 +1930,11 @@ Rule 27 now distinguishes party agreement from a court application on notice and
 The Rule 27(1) model now treats party agreement as excluding the court route, not as an independently modelled Rule 27 court order. The court route requires a covered time limit, notice and good cause. Rule 27(2) expiry-consequence adjustment remains tied to a late extension order; Rule 27(3) condonation remains distinct and requires non-compliance plus good cause; Rule 27(4) revival remains tied to applicant-default discharge, with no-reservice dependent on revival. Negative witnesses now cover agreement, out-of-scope time, missing notice, missing good cause and no non-compliance for condonation.
 
 **Still open:** independent expiry-remedy and rule nisi countermodels, Rule 26 bar integration, three time-limit source variants, Gazette page-image/historical-version proof and final integrated validation. Rule 27 remains Partial.
+
+
+
+## Rule 28 — current formalisation boundary (30 December 2026)
+
+The Rule 28 model now distinguishes a valid timely objection from a late or defective one, computes objection expiry and the subsequent unopposed amendment window, requires the leave application after a valid objection, handles court-authorised amendments and page delivery, requires leave for sworn-statement amendment, and models consequential adjustment, Rule 23/30 routes, costs liability and general leave.
+
+**Still open:** the Rule 26 seasonal-exclusion interaction for amendment effect/page delivery under Rule 28(5)–(7); full calendar and countermodel coverage; and Gazette page-image/historical-version proof. Rule 28 remains Partial.
