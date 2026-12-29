@@ -26419,7 +26419,7 @@ def rule68MovablePercentageFeeHundredths (amountCents percentage : Nat) : Nat :=
   amountCents * percentage
 
 def rule68MovableWritSaleCommissionHundredths (proceedsCents : Nat) : Nat :=
-  min 63400
+  min 6340000
     (if proceedsCents ≤ 1500000 then proceedsCents * 9
      else 1500000 * 9 + (proceedsCents - 1500000) * 6)
 
@@ -26468,6 +26468,7 @@ structure Rule68MovablePropertyAndPossessionTariff where
   insuranceNecessary : Prop
   creditorDirectedInsuranceInWriting : Prop
   insurancePremiumPaidCents : Nat
+  insurancePremiumReimbursedCents : Nat
   item5dXIIIClaimed : Prop
   item5dXIIIFeeCents : Nat
   officersNecessarilyLeftInPossession : Nat
@@ -26498,7 +26499,7 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
   (t.item5dIClaimed →
     (t.writPaidOnPresentation ∧
       t.item5dIFeeHundredthsOfCent =
-        min 97400 (max 10000
+        min 9740000 (max 1000000
           (rule68MovablePercentageFeeHundredths
             t.amountPaidOnPresentationCents 9)))) ∧
   (t.item5dIIClaimed →
@@ -26511,11 +26512,11 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
     (t.personsRequiringAttachmentNotice > 0 ∧
       t.attachmentNoticesGiven = t.personsRequiringAttachmentNotice ∧
       t.item5dVFeeHundredthsOfCent =
-        2600 + (t.personsRequiringAttachmentNotice - 1) * 1600)) ∧
+        260000 + (t.personsRequiringAttachmentNotice - 1) * 160000)) ∧
   (t.item5dVIClaimed →
     (t.attachmentWithdrawnByCreditorOrStayedBeforeSale ∧
       t.item5dVIFeeHundredthsOfCent =
-        min 67200
+        min 6720000
           (min t.attachedPropertyValueCents t.writAmountCents * 3))) ∧
   (t.item5dVIIClaimed →
     (t.writPaidByDebtorAfterAttachmentBeforeSale ∧
@@ -26526,7 +26527,7 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
   (t.item5dVIIIClaimed →
     (t.moneyTakenInExecutionCents > 0 ∧
       t.item5dVIIIFeeHundredthsOfCent =
-        min 97400
+        min 9740000
           (rule68MovablePercentageFeeHundredths
             t.moneyTakenInExecutionCents 9))) ∧
   (t.item5dIXClaimed →
@@ -26546,7 +26547,8 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
     t.commissionChargedToJudgmentCreditorOnClaimedProperty) ∧
   (t.item5dXIIIClaimed →
     (t.insuranceNecessary ∧ t.creditorDirectedInsuranceInWriting ∧
-      t.item5dXIIIFeeCents = 5300)) ∧
+      t.item5dXIIIFeeCents = 5300 ∧
+      t.insurancePremiumReimbursedCents = t.insurancePremiumPaidCents)) ∧
   (t.item5eIClaimed →
     (t.officersNecessarilyLeftInPossession > 0 ∧ t.possessionDays > 0 ∧
       t.continuousNecessaryOfficerPresence ∧
@@ -26613,6 +26615,7 @@ def rule68MovablePropertyAndPossessionFixture :
     insuranceNecessary := False
     creditorDirectedInsuranceInWriting := False
     insurancePremiumPaidCents := 0
+    insurancePremiumReimbursedCents := 0
     item5dXIIIClaimed := False
     item5dXIIIFeeCents := 0
     officersNecessarilyLeftInPossession := 0
@@ -26648,7 +26651,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       item5dIClaimed := True
       writPaidOnPresentation := True
       amountPaidOnPresentationCents := 100000
-      item5dIFeeHundredthsOfCent := 899999 } := by
+      item5dIFeeHundredthsOfCent := 999999 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture,
     rule68MovablePercentageFeeHundredths]
@@ -26658,7 +26661,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       item5dIClaimed := True
       writPaidOnPresentation := True
       amountPaidOnPresentationCents := 100000
-      item5dIFeeHundredthsOfCent := 900000 } := by
+      item5dIFeeHundredthsOfCent := 1000000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture,
     rule68MovablePercentageFeeHundredths]
@@ -26668,7 +26671,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       item5dVClaimed := True
       personsRequiringAttachmentNotice := 3
       attachmentNoticesGiven := 2
-      item5dVFeeHundredthsOfCent := 5800 } := by
+      item5dVFeeHundredthsOfCent := 580000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -26687,7 +26690,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       attachmentWithdrawnByCreditorOrStayedBeforeSale := True
       attachedPropertyValueCents := 500000
       writAmountCents := 400000
-      item5dVIFeeHundredthsOfCent := 150000 } := by
+      item5dVIFeeHundredthsOfCent := 1500000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant]
 
 example : Rule68MovablePropertyAndPossessionTariffCompliant
@@ -26696,7 +26699,7 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       attachmentWithdrawnByCreditorOrStayedBeforeSale := True
       attachedPropertyValueCents := 500000
       writAmountCents := 400000
-      item5dVIFeeHundredthsOfCent := 120000 } := by
+      item5dVIFeeHundredthsOfCent := 1200000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant]
 
 example : Rule68MovablePropertyAndPossessionTariffCompliant
@@ -26744,6 +26747,29 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       attachedMovablePropertyRemainsUnderSheriffSupervision := True
       item5eIVDays := 4
       item5eIVFeeCents := 3200 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dXIIIClaimed := True
+      insuranceNecessary := True
+      creditorDirectedInsuranceInWriting := True
+      insurancePremiumPaidCents := 12500
+      insurancePremiumReimbursedCents := 12500
+      item5dXIIIFeeCents := 5300 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dXIIIClaimed := True
+      insuranceNecessary := True
+      creditorDirectedInsuranceInWriting := True
+      insurancePremiumPaidCents := 12500
+      insurancePremiumReimbursedCents := 12000
+      item5dXIIIFeeCents := 5300 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
