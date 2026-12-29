@@ -624,3 +624,6 @@ Rule 4A's multiple-channel/address-boundary regressions and Rule 54's court-auth
 
 
 Rule 1B registration-state integrity was tightened on 29 December 2026: the model now requires the both-registered fact to be equivalent to the negation of the either-unregistered fact, with a negative regression for contradictory flags. This is a consistency constraint on the two mutually exclusive service branches, grounded in the already-recorded Rule 1B(17)(a)–(b) source note. Commit `0c7317581062a5c02c0e2bb02f6dc4e8990a0cdc`; validation pending. Rule 1B remains Partial.
+
+
+Rule 1B registration-state consistency passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52414599307](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414599307), commit `0c7317581062a5c02c0e2bb02f6dc4e8990a0cdc`. Pages checks then found stale line references in the RuleSpecificModels provenance ledger (374 affected rows after the two-line predicate/structure expansion). Those offsets were regenerated in `6df0547e1a90eaf4f05f08cea43781df279c7518`; the provenance/site check is pending. This was a documentation-index defect, not a Lean build failure.
