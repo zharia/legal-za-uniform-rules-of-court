@@ -383,8 +383,9 @@ def ValidServiceEvent (s : ServiceEvent) : Prop :=
   s.contentsExplained ∧ s.explanationRecordedInProof
 
 theorem valid_service_explains_contents (s : ServiceEvent)
-    (h : ValidServiceEvent s) : s.contentsExplained :=
-  h.2.2.2.2.1
+    (h : ValidServiceEvent s) : s.contentsExplained := by
+  rcases h with ⟨_, _, _, _, hcontents, _⟩
+  exact hcontents
 
 /-- Rule 4(6): domestic proof of service takes one of the source-recognised forms. -/
 inductive DomesticServiceProof
@@ -1751,7 +1752,6 @@ theorem rule6_state_service_period_has_fifteen_day_default
 
 theorem rule6_master_submission_required_when_rule57_so_provides
     (e : Rule6MasterSubmission)
-    (h57 : e.applicationUnderRule57)
     (hotherwise : e.Rule57OtherwiseRequiresMasterSubmission) :
     Rule6MasterSubmissionRequired e :=
   Or.inr hotherwise
@@ -1777,7 +1777,7 @@ theorem rule6_fourteen_day_state_period_requires_shorter_period_authorisation
 
 theorem rule6_fifteen_day_state_period_satisfies_default
     (e : Rule6StateServicePeriod)
-    (hscope : e.appliesToStateOrNamedOfficialInOfficialCapacity ∧
+    (_hscope : e.appliesToStateOrNamedOfficialInOfficialCapacity ∧
       e.periodIsForRule6SubruleFiveParagraphBOrRuleNisiReturn)
     (hdays : e.daysAfterService ≥ 15) :
     ValidRule6StateServicePeriod e := by
