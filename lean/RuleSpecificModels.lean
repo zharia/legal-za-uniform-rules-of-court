@@ -10900,6 +10900,7 @@ def Rule1BRejectionCompliant (r : Rule1BRejectionAndService) : Prop :=
       r.correctedDocumentResubmittedWithinOneDay ∧ r.timeLimitsRemainUnvaried)
 
 def Rule1BServiceMethodCompliant (s : Rule1BRejectionAndService) : Prop :=
+  (s.senderAndRecipientBothRegisteredUsers ↔ ¬ s.eitherPartyNotRegistered) ∧
   (s.senderAndRecipientBothRegisteredUsers ∧
     ¬ s.sheriffService ∧ ¬ s.serviceMethodOrderedByCourt →
       (s.serviceThroughSystemRequired ∧ s.serviceDeemedAtRegisteredEmailAddress)) ∧
@@ -14611,6 +14612,22 @@ example : Rule1BServiceMethodCompliant
        serviceMethodOrderedByCourt := True
        serviceThroughSystemRequired := False
        eitherPartyNotRegistered := False
+       conventionalServiceUsed := False
+       proofOfServiceFiledWithOriginalSimultaneously := False
+       serviceDeemedAtRegisteredEmailAddress := False } : Rule1BRejectionAndService) := by
+  simp [Rule1BServiceMethodCompliant]
+
+example : ¬ Rule1BServiceMethodCompliant
+    ({ registrarRejectsNonCompliantDocument := False
+       documentFailsRule1B4 := False
+       rejectionReasonAndNoticeWithinFortyEightHours := False
+       correctedDocumentResubmittedWithinOneDay := False
+       timeLimitsRemainUnvaried := False
+       senderAndRecipientBothRegisteredUsers := True
+       sheriffService := True
+       serviceMethodOrderedByCourt := False
+       serviceThroughSystemRequired := False
+       eitherPartyNotRegistered := True
        conventionalServiceUsed := False
        proofOfServiceFiledWithOriginalSimultaneously := False
        serviceDeemedAtRegisteredEmailAddress := False } : Rule1BRejectionAndService) := by
