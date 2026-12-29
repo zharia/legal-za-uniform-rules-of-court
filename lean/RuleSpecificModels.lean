@@ -7322,7 +7322,9 @@ theorem rule13_contesting_third_party_may_raise_unraised_ground
     (h : Rule13ThirdPartyPleadingRightsValid r)
     (hcontest : r.thirdPartyMayContestIssuerLiabilityOnAnyGround) :
     r.groundsNotRaisedByIssuerMayBeRaised :=
-  h.2.2.1 hcontest
+  by
+    rcases h with ⟨_, _, hgrounds, _⟩
+    exact hgrounds hcontest
 
 /-! ## Rule 14 — proceedings by and against non-corporate entities -/
 
