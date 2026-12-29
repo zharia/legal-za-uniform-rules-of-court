@@ -3032,13 +3032,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/CivilActionSequenceModels.lean — Rule 20 — declaration (legacy supplementary model)
 **Declarations:** 4  
-**Rule/source references:** Rule 20, source transcription lines 1784–1800.
+**Rule/source references:** [Rule 20, source transcription lines 1784–1800](../Uniform-Rules-of-Court.md#L1784-L1800).
 - def rule20DeclarationDeadline (L58)
 **Proof boundary:** legacy supplementary declaration model with 15-court-day Rule 1 deadline and conditional separate-claims particulars; canonical current model is the RuleSpecificModels group above.
 
 ### lean/CivilActionSequenceModels.lean — Rule 21 — further particulars (legacy supplementary model)
 **Declarations:** 9  
-**Rule/source references:** Rule 21, source transcription lines 1801–1830.
+**Rule/source references:** [Rule 21, source transcription lines 1801–1830](../Uniform-Rules-of-Court.md#L1801-L1830).
 - def LegacyRule21SignatureCompliant (L131)
 - def LegacyRule21CourtOrderCompliant (L141)
 - theorem further_particulars_are_confined_to_necessity (L157)
