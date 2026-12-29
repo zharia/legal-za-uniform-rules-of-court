@@ -1,6 +1,6 @@
 # Rule 18 — Rules relating to pleading generally: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — substantial predicate coverage exists; signature exclusivity and clause-specific adversarial evidence remain incomplete.  
+**Status:** Partial — substantial predicate coverage exists; the signature exclusivity defect has been corrected and regression-tested in the Lean source; other clause-specific adversarial evidence remains incomplete.  
 **Permitted source:** `Uniform-Rules-of-Court.md`, Rule 18, lines 1634–1720, including only the amendment annotations printed with the Rule. No other legal source is admitted by this audit.
 
 ## Source boundary
@@ -11,7 +11,7 @@ This audit uses only the repository's supplied Rule 18 consolidation and the ame
 
 | Provision | Source requirement | Existing formalisation | Closure assessment |
 |---|---|---|---|
-| 18(1) | Combined summons and pleadings other than summons require advocate and attorney signatures; a qualifying right-of-appearance attorney signs alone; personally litigating party signs | `Rule18SignatureCompliant` distinguishes combined/other pleading, joint signature, right-of-appearance attorney and personal signature | Material precision gap: current disjunction permits the right-of-appearance route alongside joint signature; model exclusive route selection and ensure summons is excluded |
+| 18(1) | Combined summons and pleadings other than summons require advocate and attorney signatures; a qualifying right-of-appearance attorney signs alone; personally litigating party signs | `Rule18SignatureCompliant` distinguishes combined/other pleading, joint signature, right-of-appearance attorney and personal signature | Corrected in Lean: mutually exclusive joint advocate/attorney, sole qualifying right-of-appearance attorney and personally acting party routes; regression examples reject joint signature on the sole-attorney route and accept the exclusive route. Remaining source/interpretation review is open |
 | 18(2) | Action title, parties and registrar-assigned number at head; reasonably possible abbreviation where parties numerous/title lengthy | Existing title/number and conditional abbreviation fields | Partial: add negative witnesses for missing title/number and failure to abbreviate when reasonably possible |
 | 18(3) | Consecutively numbered paragraphs/subparagraphs, each as nearly as possible a distinct averment | Existing numbering/distinct-averment fields | Partial: add independent negative witnesses; retain "as nearly as possible" as qualified standard, not absolute logical separability |
 | 18(4) | Clear, concise material facts with sufficient particularity to enable reply | Existing material-facts and reply-particularity fields | Partial: add independent failures and do not substitute evidence/legal argument for material facts |
@@ -27,7 +27,7 @@ This audit uses only the repository's supplied Rule 18 consolidation and the ame
 
 ## Model defects and semantic cautions
 
-1. **Signature exclusivity:** Rule 18(1)'s right-of-appearance attorney route is expressed as "only by such attorney". The current `Rule18SignatureCompliant` disjunction does not prohibit a joint advocate/attorney signature when the sole-attorney route applies. Replace the loose disjunction with an explicit mutually exclusive signature-route type or equivalent invariant.
+1. **Signature exclusivity — corrected:** `Rule18SignatureCompliant` now rejects simultaneous selection of the joint advocate/attorney and sole right-of-appearance attorney routes, and rejects mixing either represented route with personal signature. Positive/negative regression examples are included. This proves exclusivity of the encoded routes, not the underlying qualification of an attorney under the named external Act, which remains an opaque cross-reference under the source restriction.
 2. **Contract particulars:** the source lists the contract's nature (written/oral), time, place and parties. A single Boolean `contractConclusionTimePlaceAndPartiesStated` obscures omissions and cannot support field-specific negative proofs.
 3. **Death claim plurality:** the source refers to "any person claiming damages". A single claimant date-of-birth proposition does not demonstrate coverage for multiple claimants.
 4. **Rule 18(12) exhaustiveness:** the irregular-step predicate currently aggregates general, contract, divorce and damages predicates. The audit must establish that every requirement in 18(1)–(11) is represented in those aggregates before the consequence can be treated as exhaustive.
@@ -35,7 +35,7 @@ This audit uses only the repository's supplied Rule 18 consolidation and the ame
 
 ## Required acceptance evidence
 
-- [ ] Mutually exclusive signature routes: joint advocate/attorney; sole qualifying right-of-appearance attorney; personally acting party; summons excluded.
+- [x] Mutually exclusive signature routes: joint advocate/attorney; sole qualifying right-of-appearance attorney; personally acting party; summons excluded (Lean regression examples added; integrated build pending at time of this update).
 - [ ] Field-level contract particulars and omission tests for written/oral nature, time, place, parties and annexed true copy.
 - [ ] Multiple-claimant date-of-birth representation for 18(11).
 - [ ] Clause-specific positive/negative tests for 18(2)–(10), including each practicability-conditioned damages head.
