@@ -8740,11 +8740,12 @@ theorem rule26_other_pleading_requires_notice_before_bar
   · exact hotherRoute.2.2.1
 
 structure Rule27ExtensionApplication where
-  partiesHaveAgreed : Prop
+  partiesAgreeToTimeRelief : Prop
   noticeOfApplication : Prop
   goodCauseShown : Prop
   applicationAfterOriginalExpiry : Prop
   courtGrantsExtensionOrAbridgement : Prop
+  courtRecallsExpiryConsequences : Prop
   courtVariesOrCancelsExpiryConsequences : Prop
   nonComplianceToBeCondoned : Prop
   courtCondonesNonCompliance : Prop
@@ -8753,7 +8754,18 @@ structure Rule27ExtensionApplication where
   courtDirectsRuleNeedNotBeServedAgain : Prop
 
 def Rule27TimeReliefPermitted (a : Rule27ExtensionApplication) : Prop :=
-  ¬ a.partiesHaveAgreed ∧ a.noticeOfApplication ∧ a.goodCauseShown
+  ¬ a.partiesAgreeToTimeRelief ∧ a.noticeOfApplication ∧ a.goodCauseShown
+
+def Rule27PartyAgreementTimeReliefCompliant (a : Rule27ExtensionApplication) : Prop :=
+  a.partiesAgreeToTimeRelief
+
+def Rule27TimeReliefRouteCompliant (a : Rule27ExtensionApplication) : Prop :=
+  Rule27PartyAgreementTimeReliefCompliant a ∨ Rule27TimeReliefPermitted a
+
+def Rule27TimeReliefNormativeForce : NormativeForce := .discretionary
+
+theorem rule27_court_time_relief_power_is_discretionary :
+    Rule27TimeReliefNormativeForce = .discretionary := rfl
 
 def Rule27LateExtensionPermitted (a : Rule27ExtensionApplication) : Prop :=
   Rule27TimeReliefPermitted a ∧ a.applicationAfterOriginalExpiry
@@ -8764,7 +8776,7 @@ def Rule27ExpiryConsequencesAdjustmentAvailable
 
 def Rule27ExpiryConsequencesAdjustmentCompliant
     (a : Rule27ExtensionApplication) : Prop :=
-  a.courtVariesOrCancelsExpiryConsequences →
+  (a.courtRecallsExpiryConsequences ∨ a.courtVariesOrCancelsExpiryConsequences) →
     Rule27ExpiryConsequencesAdjustmentAvailable a
 
 def Rule27ExpiryConsequencesAdjustmentNormativeForce : NormativeForce := .discretionary
@@ -8794,6 +8806,18 @@ def Rule27RuleNisiRevivalNormativeForce : NormativeForce := .discretionary
 
 theorem rule27_rule_nisi_revival_power_is_discretionary :
     Rule27RuleNisiRevivalNormativeForce = .discretionary := rfl
+
+theorem rule27_party_agreement_is_an_independent_time_relief_route
+    (a : Rule27ExtensionApplication)
+    (h : Rule27PartyAgreementTimeReliefCompliant a) :
+    a.partiesAgreeToTimeRelief := h
+
+theorem rule27_expiry_recall_requires_extension_order
+    (a : Rule27ExtensionApplication)
+    (h : Rule27ExpiryConsequencesAdjustmentCompliant a)
+    (hrecall : a.courtRecallsExpiryConsequences) :
+    Rule27ExpiryConsequencesAdjustmentAvailable a :=
+  h (Or.inl hrecall)
 
 theorem rule27_extension_or_abridgement_requires_notice_and_good_cause
     (a : Rule27ExtensionApplication)
