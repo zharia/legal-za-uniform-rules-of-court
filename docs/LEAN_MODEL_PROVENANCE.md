@@ -3294,8 +3294,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule30a_application_requires_ten_day_notice_and_uncured_default (L10963)
 **Proof boundary:** Models qualifying non-compliance, notice and the ten-day opportunity to cure before an application, with the court's remedial discretion.
 ### lean/RuleSpecificModels.lean — Rules 59–61 — translators, translations and interpretation
-**Declarations:** 19
 **Declarations:** 20
+**Rule/source references:** [Rules 59–61, supplied Uniform Rules transcription lines 5735–5810](../Uniform-Rules-of-Court.md#L5735-L5810).
 - structure Rule59SwornTranslatorAdmission (L10972)
 - def Rule59AdmissionCompliant (L10994)
 - theorem rule59_competency_requires_recent_certificate_or_other_proof (L11015)
