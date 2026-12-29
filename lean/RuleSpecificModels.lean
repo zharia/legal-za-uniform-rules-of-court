@@ -24301,6 +24301,8 @@ structure Rule70AttorneyTariffSpecialConditions where
   billHasBeenTaxed : Bool
   billDrawingPercentage : Nat
   billDrawingFeeBaseAmountCents : Nat
+  attorneyFeesAsChargedInBillCents : Nat
+  attorneyFeesAllowedOnTaxationCents : Nat
   billDrawingFeeAmountHundredthsOfCent : Nat
   billDrawingBaseIsAllowedTaxedFees : Prop
   billDrawingBaseIsChargedFeesWhenUntaxed : Prop
@@ -24371,8 +24373,11 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
     (t.billDrawn ∧ t.necessaryBillCopiesMade ∧ t.settlementAttended ∧
       t.billDrawingPercentage = 11 ∧
       (if t.billHasBeenTaxed then
-        t.billDrawingBaseIsAllowedTaxedFees
-      else t.billDrawingBaseIsChargedFeesWhenUntaxed) ∧
+        (t.billDrawingBaseIsAllowedTaxedFees ∧
+          t.billDrawingFeeBaseAmountCents = t.attorneyFeesAllowedOnTaxationCents)
+      else
+        (t.billDrawingBaseIsChargedFeesWhenUntaxed ∧
+          t.billDrawingFeeBaseAmountCents = t.attorneyFeesAsChargedInBillCents)) ∧
       t.billDrawingFeeAmountHundredthsOfCent =
         rule70SectionEBillDrawingFeeHundredthsOfCent t.billDrawingFeeBaseAmountCents)) ∧
   (t.taxationAttendanceFeeClaimed →
@@ -24453,6 +24458,8 @@ def rule70AttorneyTariffSpecialFixture : Rule70AttorneyTariffSpecialConditions :
     billHasBeenTaxed := false
     billDrawingPercentage := 0
     billDrawingFeeBaseAmountCents := 0
+    attorneyFeesAsChargedInBillCents := 0
+    attorneyFeesAllowedOnTaxationCents := 0
     billDrawingFeeAmountHundredthsOfCent := 0
     billDrawingBaseIsAllowedTaxedFees := False
     billDrawingBaseIsChargedFeesWhenUntaxed := False
@@ -24589,6 +24596,7 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       billDrawingPercentage := 11
       billDrawingBaseIsAllowedTaxedFees := True
       billDrawingFeeBaseAmountCents := 100000
+      attorneyFeesAllowedOnTaxationCents := 100000
       billDrawingFeeAmountHundredthsOfCent := 1100000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
@@ -24618,6 +24626,22 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
     rule70SectionEBillDrawingFeeHundredthsOfCent,
     rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      billDrawingFeeClaimed := True
+      billDrawn := True
+      necessaryBillCopiesMade := True
+      settlementAttended := True
+      billHasBeenTaxed := false
+      billDrawingPercentage := 11
+      billDrawingBaseIsChargedFeesWhenUntaxed := True
+      billDrawingFeeBaseAmountCents := 200000
+      attorneyFeesAsChargedInBillCents := 200000
+      billDrawingFeeAmountHundredthsOfCent := 2200000 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70AttorneyTariffRateCents, rule70MinimumBillFeeCents]
+
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
       billDrawingFeeClaimed := True
@@ -24628,6 +24652,7 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       billDrawingPercentage := 11
       billDrawingBaseIsAllowedTaxedFees := True
       billDrawingFeeBaseAmountCents := 100000
+      attorneyFeesAllowedOnTaxationCents := 99999
       billDrawingFeeAmountHundredthsOfCent := 1100001 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70SectionEBillDrawingFeeHundredthsOfCent]
