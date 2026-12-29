@@ -19516,6 +19516,8 @@ example : ¬ Rule1BHardCopyCompliant
 
 end SouthAfricanUniformRules
 
+namespace SouthAfricanUniformRules
+
 example : Rule68SheriffAccountTaxationTimely
     ({ processForInFormaPauperisProceedings := False
        serviceFeeCharged := False
@@ -19553,6 +19555,8 @@ example : ¬ Rule68SheriffAccountTaxationTimely
        courtDaysFromAccountToTaxationRequest := 1 } :
        Rule68SheriffTariffApplication) := by
   simp [Rule68SheriffAccountTaxationTimely]
+
+end SouthAfricanUniformRules
 
 
 /-! ## Rule 1B(12) outage trigger and (15) court-direction scope regressions — GN R.6975/2025 -/
