@@ -26672,7 +26672,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       item5dVClaimed := True
       personsRequiringAttachmentNotice := 3
       attachmentNoticesGiven := 2
-      item5dVFeeHundredthsOfCent := 580000 } := by
+      item5dVFeeHundredthsOfCent := 58000000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -26692,7 +26692,8 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       attachedPropertyValueCents := 500000
       writAmountCents := 400000
       item5dVIFeeHundredthsOfCent := 1500000 } := by
-  simp [Rule68MovablePropertyAndPossessionTariffCompliant]
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
 
 example : Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
@@ -26774,6 +26775,8 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
+
+set_option maxRecDepth 4096
 
 /-! Rule 68 item 5(d) remaining fee and exception boundaries -/
 
