@@ -11300,6 +11300,8 @@ structure Rule61InterpreterUse where
   courtConsidersCompetenceOrIntegrityInquiryExpedient : Prop
   partyRequestsCompetenceInquiryOnReasonableGrounds : Prop
   courtSatisfiesItselfAsToCompetenceAndIntegrity : Prop
+  interpretationServiceEmployed : Prop
+  evidenceGivenInOfficialLanguage : Prop
   interpretationCostsInCause : Prop
   courtOrdersDifferentCostsTreatment : Prop
   partyRepresentativeRequiresOfficialLanguageInterpretation : Prop
@@ -11321,11 +11323,15 @@ def Rule61CompetenceInquiryLawful (i : Rule61InterpreterUse) : Prop :=
     Rule61CompetenceInquiryPower i
 
 def Rule61InterpretationCostsCompliant (i : Rule61InterpreterUse) : Prop :=
-  (¬ i.courtOrdersDifferentCostsTreatment ∧
-    ¬ i.partyRepresentativeRequiresOfficialLanguageInterpretation →
-      i.interpretationCostsInCause) ∧
-    (i.partyRepresentativeRequiresOfficialLanguageInterpretation →
-      i.requestingPartyPaysInterpretationCosts)
+  i.interpretationServiceEmployed →
+    ((i.evidenceGivenInOfficialLanguage ∧
+        i.partyRepresentativeRequiresOfficialLanguageInterpretation →
+      (i.courtOrdersDifferentCostsTreatment ∨
+        i.requestingPartyPaysInterpretationCosts)) ∧
+    (¬ (i.evidenceGivenInOfficialLanguage ∧
+          i.partyRepresentativeRequiresOfficialLanguageInterpretation) ∧
+      ¬ i.courtOrdersDifferentCostsTreatment →
+        i.interpretationCostsInCause))
 
 /-- A request on reasonable grounds creates an available inquiry power,
     not a mandatory inquiry event. -/
@@ -11341,6 +11347,8 @@ theorem rule61_reasonable_request_does_not_compel_inquiry :
       courtConsidersCompetenceOrIntegrityInquiryExpedient := False
       partyRequestsCompetenceInquiryOnReasonableGrounds := True
       courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := False
+      evidenceGivenInOfficialLanguage := False
       interpretationCostsInCause := True
       courtOrdersDifferentCostsTreatment := False
       partyRepresentativeRequiresOfficialLanguageInterpretation := False
@@ -11364,13 +11372,83 @@ theorem rule61_interpreter_must_be_competent_and_sworn
     i.interpreterCompetentInLanguagesConcerned ∧
       i.interpreterSwornToInterpretFaithfully := h hneeded
 
-theorem rule61_party_requested_official_language_interpretation_is_party_cost
+theorem rule61_official_language_request_uses_party_cost_unless_court_orders_otherwise
     (i : Rule61InterpreterUse)
     (h : Rule61InterpretationCostsCompliant i)
+    (hEmployed : i.interpretationServiceEmployed)
+    (hOfficial : i.evidenceGivenInOfficialLanguage)
     (hrequest : i.partyRepresentativeRequiresOfficialLanguageInterpretation) :
-    i.requestingPartyPaysInterpretationCosts := h.2 hrequest
+    i.courtOrdersDifferentCostsTreatment ∨
+      i.requestingPartyPaysInterpretationCosts :=
+  (h hEmployed).1 ⟨hOfficial, hrequest⟩
+
+theorem rule61_costs_are_not_triggered_without_interpreter_service
+    (i : Rule61InterpreterUse)
+    (hNoService : ¬ i.interpretationServiceEmployed) :
+    Rule61InterpretationCostsCompliant i := by
+  simp [Rule61InterpretationCostsCompliant, hNoService]
 
 
+
+example : Rule61InterpretationCostsCompliant
+    ({ evidenceGivenInLanguageNotSufficientlyUnderstood := True
+       interpreterCompetentInLanguagesConcerned := True
+       interpreterSwornToInterpretFaithfully := True
+       courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+       partyRequestsCompetenceInquiryOnReasonableGrounds := False
+       courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+       interpretationServiceEmployed := False
+       evidenceGivenInOfficialLanguage := True
+       interpretationCostsInCause := False
+       courtOrdersDifferentCostsTreatment := False
+       partyRepresentativeRequiresOfficialLanguageInterpretation := True
+       requestingPartyPaysInterpretationCosts := False } : Rule61InterpreterUse) := by
+  simp [Rule61InterpretationCostsCompliant]
+
+example : Rule61InterpretationCostsCompliant
+    ({ evidenceGivenInLanguageNotSufficientlyUnderstood := True
+       interpreterCompetentInLanguagesConcerned := True
+       interpreterSwornToInterpretFaithfully := True
+       courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+       partyRequestsCompetenceInquiryOnReasonableGrounds := False
+       courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+       interpretationServiceEmployed := True
+       evidenceGivenInOfficialLanguage := True
+       interpretationCostsInCause := False
+       courtOrdersDifferentCostsTreatment := False
+       partyRepresentativeRequiresOfficialLanguageInterpretation := True
+       requestingPartyPaysInterpretationCosts := True } : Rule61InterpreterUse) := by
+  simp [Rule61InterpretationCostsCompliant]
+
+example : Rule61InterpretationCostsCompliant
+    ({ evidenceGivenInLanguageNotSufficientlyUnderstood := True
+       interpreterCompetentInLanguagesConcerned := True
+       interpreterSwornToInterpretFaithfully := True
+       courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+       partyRequestsCompetenceInquiryOnReasonableGrounds := False
+       courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+       interpretationServiceEmployed := True
+       evidenceGivenInOfficialLanguage := True
+       interpretationCostsInCause := False
+       courtOrdersDifferentCostsTreatment := True
+       partyRepresentativeRequiresOfficialLanguageInterpretation := True
+       requestingPartyPaysInterpretationCosts := False } : Rule61InterpreterUse) := by
+  simp [Rule61InterpretationCostsCompliant]
+
+example : ¬ Rule61InterpretationCostsCompliant
+    ({ evidenceGivenInLanguageNotSufficientlyUnderstood := True
+       interpreterCompetentInLanguagesConcerned := True
+       interpreterSwornToInterpretFaithfully := True
+       courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+       partyRequestsCompetenceInquiryOnReasonableGrounds := False
+       courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+       interpretationServiceEmployed := True
+       evidenceGivenInOfficialLanguage := True
+       interpretationCostsInCause := False
+       courtOrdersDifferentCostsTreatment := False
+       partyRepresentativeRequiresOfficialLanguageInterpretation := True
+       requestingPartyPaysInterpretationCosts := False } : Rule61InterpreterUse) := by
+  simp [Rule61InterpretationCostsCompliant]
 
 /-! ## Rules 49–52 — civil and criminal appellate procedure -/
 
