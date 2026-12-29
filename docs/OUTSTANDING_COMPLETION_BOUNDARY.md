@@ -1096,3 +1096,10 @@ Source-to-model review found that the Rule 54(5) registrar-office issue requirem
 ## 29 December 2026 — Rule 54/Form 16B field-level alignment
 
 Six declarations link the exact 39-field catalogue to the Rule 54 subpoena model, require the DPP contact supplement and conditional audiovisual-coordinator supplement, and constrain child-witness, substitute-service and affixing form details. Ten positive/negative witnesses added. Code commit 91474e891d23081617a38dbe912d0c8f050dfa90; provenance commit ef88dd338657a80c52ea4d4fa4a6627f34334e04; exact-count guard 3,169 in 4c2138b8fee56176b6a9d19840adb357d9dd1659. CI pending. The official Gazette form remains unchanged; the legal/form mismatch remains for independent interpretation.
+
+
+## Rule 53(3)(c) — conditional transcription-cost allocation
+
+A source-to-predicate audit found that the current 2026 Rule 53 model required the applicant to bear transcription costs and required those costs to be costs in the cause even where no transcription costs had been incurred. The supplied Rule 53(3)(c) text says “The costs of transcription, if any”, making the allocation conditional. Added an explicit `transcriptionCostsIncurred` trigger and made both allocation consequences conditional on that trigger. Added a positive no-cost example, a positive incurred-cost example, and separate negative examples for failure to allocate either consequence. The exact source is only `Uniform-Rules-of-Court.md`, Rule 53(3)(c), within the repository's source documentation; no additional source was used.
+
+Code commit: `4b631333cdc1041cbfc3c734bd1fb8dff19e553b`. Provenance refresh: `bb9ee4c1cec7a7df7d1c278a2bc177995e090e37` (1,181 RuleSpecificModels line references refreshed). Exact declaration guard: `08fdfccfb59a5bc4f5c35ea0d01b19e1c920a95f`, now 3,165 named Lean declarations across seven modules. The preceding 3,163-declaration Lean build passed in [run #52519932147](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519932147); validation of this increment is pending. Rule 53 remains Partial.
