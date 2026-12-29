@@ -417,7 +417,9 @@ structure Rule37BArchiveTrigger where
   registrarGivesWrittenNotice : Prop
   daysOfNotice : Nat
   extensionApplicationPending : Prop
+  pendingApplicationMeetsRule37B2 : Prop
   extensionGranted : Prop
+  grantedOrderMeetsRule37B3To5 : Prop
   registrarRemovesFileFromPendingRecordAndArchives : Prop
 
 def ValidRule37BArchiveTrigger (a : Rule37BArchiveTrigger) : Prop :=
@@ -425,10 +427,13 @@ def ValidRule37BArchiveTrigger (a : Rule37BArchiveTrigger) : Prop :=
       (¬ a.writtenApplicationForTrialSetDownMade ∨
         ¬ a.matterReadyForReferralToRule37ACaseManagement)) →
     (a.registrarGivesWrittenNotice ∧ a.daysOfNotice ≥ 30 ∧
+      ¬ (a.extensionApplicationPending ∧ a.extensionGranted) ∧
       (a.extensionApplicationPending →
-        ¬ a.registrarRemovesFileFromPendingRecordAndArchives) ∧
+        (a.pendingApplicationMeetsRule37B2 ∧
+          ¬ a.registrarRemovesFileFromPendingRecordAndArchives)) ∧
       (a.extensionGranted →
-        ¬ a.registrarRemovesFileFromPendingRecordAndArchives) ∧
+        (a.grantedOrderMeetsRule37B3To5 ∧
+          ¬ a.registrarRemovesFileFromPendingRecordAndArchives)) ∧
       (¬ a.extensionApplicationPending ∧ ¬ a.extensionGranted →
         a.registrarRemovesFileFromPendingRecordAndArchives))
 
@@ -461,6 +466,92 @@ def ValidRule37BExtensionOrder (o : Rule37BExtensionOrder) : Prop :=
       o.writtenTrialSetDownApplicationDateSpecified ∧
       o.registrarRefersMatterToCaseManagementJudge ∧
       o.Rule37AAppliesMutatisMutandis)
+
+
+/-! ## Rule 37B(2)–(5) extension validity and archive-suspension regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesWrittenNotice := True
+       daysOfNotice := 30
+       extensionApplicationPending := True
+       pendingApplicationMeetsRule37B2 := True
+       extensionGranted := False
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := False } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ¬ ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesWrittenNotice := True
+       daysOfNotice := 30
+       extensionApplicationPending := True
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := False
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := False } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesWrittenNotice := True
+       daysOfNotice := 30
+       extensionApplicationPending := False
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := True
+       grantedOrderMeetsRule37B3To5 := True
+       registrarRemovesFileFromPendingRecordAndArchives := False } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ¬ ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesWrittenNotice := True
+       daysOfNotice := 30
+       extensionApplicationPending := False
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := True
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := False } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesWrittenNotice := True
+       daysOfNotice := 30
+       extensionApplicationPending := False
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := False
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := True } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ¬ ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesWrittenNotice := True
+       daysOfNotice := 30
+       extensionApplicationPending := True
+       pendingApplicationMeetsRule37B2 := True
+       extensionGranted := True
+       grantedOrderMeetsRule37B3To5 := True
+       registrarRemovesFileFromPendingRecordAndArchives := False } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+end SouthAfricanUniformRules
+
 
 /-! ## Rule 38A — referral to referee -/
 
