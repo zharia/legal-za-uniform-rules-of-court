@@ -11432,12 +11432,10 @@ def Rule63CourtOrPublicOfficeAcceptancePower
 
 def Rule63AuthenticationSufficient (d : Rule63ForeignDocumentAuthentication) : Prop :=
   d.executedOutsideRepublic ∧ d.foreignDocumentForUseInRepublic ∧
-    (Rule63RecognisedAuthenticationRoute d ∨
-      Rule63CourtOrPublicOfficeAcceptancePower d) ∧
-    (Rule63RecognisedAuthenticationRoute d →
-      (d.authenticationAtForeignPlace ∧ d.authenticatorSignsAuthentication ∧
-        (d.authenticatorSealAffixed ∨
-          (d.authenticatorHasNoOfficialSeal ∧ d.noSealFactCertifiedUnderSignature))))
+    Rule63RecognisedAuthenticationRoute d ∧
+    d.authenticationAtForeignPlace ∧ d.authenticatorSignsAuthentication ∧
+    (d.authenticatorSealAffixed ∨
+      (d.authenticatorHasNoOfficialSeal ∧ d.noSealFactCertifiedUnderSignature))
 
 def Rule63MagistratesPowerOfAttorneyExemption
     (d : Rule63ForeignDocumentAuthentication) : Prop :=
@@ -11448,6 +11446,55 @@ theorem rule63_hague_apostille_is_a_sufficient_authentication_route
     (d : Rule63ForeignDocumentAuthentication)
     (h : d.apostilleFromHagueConventionState) :
     Rule63RecognisedAuthenticationRoute d := Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
+
+/-- A no-seal authenticator must certify the absence of an official seal
+    under the authenticator's signature. -/
+example : ¬ Rule63AuthenticationSufficient
+    ({ executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := True
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := True
+       authenticatorSignsAuthentication := True
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := True
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := False
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } : Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+
+/-- Rule 63(4) supplies a discretionary alternative; its availability does
+    not make acceptance automatic. -/
+theorem rule63_actual_signature_acceptance_is_discretionary :
+    ∃ d : Rule63ForeignDocumentAuthentication,
+      Rule63CourtOrPublicOfficeAcceptancePower d ∧
+      ¬ Rule63AuthenticationSufficient d := by
+  refine ⟨
+    { executedOutsideRepublic := False
+      foreignDocumentForUseInRepublic := False
+      authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+      authenticatedByRecognisedUkConsularOfficer := False
+      authenticatedByForeignGovernmentAuthority := False
+      foreignAuthorisedAuthenticatorCertified := False
+      authenticatedByRecognisedForeignNotary := False
+      activeServiceAndSADFCommissionedOfficer := False
+      apostilleFromHagueConventionState := False
+      authenticationAtForeignPlace := False
+      authenticatorSignsAuthentication := False
+      authenticatorSealAffixed := False
+      authenticatorHasNoOfficialSeal := False
+      noSealFactCertifiedUnderSignature := False
+      courtOrPublicOfficeSatisfiedActuallySigned := True
+      lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+      dulySignedAndAttestedByTwoCompetentWitnesses := False }, ?_⟩
+  simp [Rule63CourtOrPublicOfficeAcceptancePower, Rule63AuthenticationSufficient,
+    Rule63RecognisedAuthenticationRoute]
 
 structure Rule64RecordsRetention where
   matterNotAdjudicated : Prop
