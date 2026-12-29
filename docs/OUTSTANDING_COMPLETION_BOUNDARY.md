@@ -1072,3 +1072,7 @@ Lean identified two positive fixtures that did not unfold the nested Rule52Curre
 ## 29 December 2026 — Rule 52 downstream provenance correction
 
 The exact source checker identified Rule 53 line references shifted by Rule 52's added fields/fixtures. Refreshed 297 RuleSpecificModels declaration line references against the current source. Commit f330fb05f58a9f1b8bfea249390f89a3e7dee91f; no declaration count change; inventory remains 3,162. Pages revalidation pending.
+
+## 29 December 2026 — Rule 52 discretionary poverty-copy boundary
+
+Corrected an overconstraint: inability to pay does not automatically compel a free copy; the rule permits a discretionary no-fee grant. The model now permits fee payment or a free-copy grant, and requires a final registrar determination for the latter. Code commit e10ea035f83e57792e3d39017f1554c5628ecf34; provenance commit 080af713808eda289ab3c84c84da49d8795e95f9; exact count 3,163. Lean/Pages validation pending.
