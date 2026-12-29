@@ -1807,8 +1807,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule60_alternative_translation_admission_is_discretionary_and_conditioned (L1943)
 - theorem rule61_uncomprehended_evidence_requires_competent_sworn_interpreter (L2000)
 ### lean/TrialAndRemedialModels.lean — Rule 62 — filing and preparation of documents
-**Declarations:** 5  
-**Declarations:** 6
+**Declarations:** 6  
+**Rule/source references:** [Rule 62, source line 5813](../Uniform-Rules-of-Court.md#L5813)
 - structure HearingBundlePreparation (L2009)
 - def rule62ReproducedDocumentFixture (L2184)
 - def ValidHearingBundle (L2017)
