@@ -1,0 +1,34 @@
+# Rule 11 — consolidation of actions: clause-closure audit
+
+**Audit date:** 29 December 2026  
+**Controlling text:** `Uniform-Rules-of-Court.md`, Rule 11 (lines 1209–1224).  
+**Source boundary:** only the supplied Rule 11 transcription is used. Rule 10 is treated as a cross-reference by identity; no additional Rule 10 content is imported from outside the repository.
+
+## Disposition
+
+**Status: Partial.** The existing Lean model represents separate actions, party application, notice to interested parties, convenience, the consolidation order, proceeding as one action, Rule 10 mutatis-mutandis application, further-procedure directions and a single judgment. It correctly treats the latter two as discretionary powers. The remaining work is adversarial negative/boundary coverage and source/version proof.
+
+## Clause-by-clause closure register
+
+| Clause | Source requirement | Model disposition |
+|---|---|---|
+| Main paragraph | Separate actions have been instituted; any party may apply; notice to all interested parties; court must consider consolidation convenient; court may order consolidation | `Rule11ValidConsolidation` requires separate actions, applicant party, notice to all interested parties and (if order made) judicial convenience. |
+| Consequence | Consolidated actions proceed as one action | Conditional on the consolidation order in `Rule11ValidConsolidation`. |
+| (b) | Rule 10 applies mutatis mutandis to the consolidated action | Explicit cross-reference proposition; substantive Rule 10 content is not imported here. |
+| (c), further procedure | Court may make any order it considers appropriate regarding further procedure | Separate discretionary power and validity predicate; actual direction requires consolidation. |
+| (c), single judgment | Court may give one judgment disposing of all matters in dispute | Separate discretionary power and validity predicate; actual judgment requires consolidation. |
+
+## Acceptance gates
+
+1. Preserve the separate-actions, party-application, interested-party-notice and convenience conditions.
+2. Preserve the “may” force of consolidation, further directions and one-judgment powers.
+3. Positive and negative witnesses for missing notice, non-party applicant, lack of convenience, no consolidation, and the Rule 10 carry-over.
+4. Exact source provenance and version qualification.
+5. Integrated Lean build, provenance guard and Pages/source checks.
+6. Rule 11 remains **Partial** until adversarial tests and independent review are complete.
+
+## Outstanding tasks
+
+- Add negative witnesses for absent notice, non-party applicant and lack of convenience.
+- Add a witness showing neither further-procedure direction nor one judgment can be treated as an operative order without consolidation.
+- Reconcile the source/version state only against the repository's documented Uniform Rules source material.
