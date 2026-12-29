@@ -4650,3 +4650,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule50_special_case_requires_exclusive_point_of_law_and_party_agreement (L20263)
 
 **Proof boundary:** models the substituted electronic/offline record delivery branches; the registrar-requested additional offline copies for appeals heard by more than two judges; completeness, index, certification and retained record-format requirements; omission of formal documents only where they do not affect the merits and with an omission list; written, signed and filed party consent for other omissions with no bearing on the appeal point; the court's power to require the entire original record; and the exclusive-point-of-law/party-agreement special-case route. This does not close the historical version chain, detailed positive/negative copy-count tests, the heads-of-argument/urgent-direction branches or independent review.
+
+### lean/RuleSpecificModels.lean — Rule 50 — heads of argument and urgent directions
+
+**Declarations:** 8  
+**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [GN R.6975/2025 current Rule 50 overlay](../AMENDMENT_REGISTER.md#L26); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
+
+- structure Rule50HeadsOfArgument2026 (L20293)
+- def ValidRule50HeadsOfArgument2026 (L20302)
+- theorem rule50_appellant_heads_and_authorities_due_fifteen_days_before_hearing (L20314)
+- theorem rule50_respondent_heads_and_authorities_due_ten_days_before_hearing (L20321)
+- theorem rule50_three_additional_heads_copies_only_when_ejustice_unavailable (L20328)
+- structure Rule50UrgentAppealDirection2026 (L20336)
+- def ValidRule50UrgentAppealDirection2026 (L20343)
+- theorem rule50_urgent_direction_requires_consultation_and_time_and_manner (L20349)
+
+**Proof boundary:** captures the appellant's 15-day and respondent's 10-day heads/authorities delivery requirements; the three additional registrar copies for each party only when e-Justice is not operational; and the Judge President's discretionary urgent-treatment direction, conditioned on consultation and specification of disposal time and manner. This does not certify the full Rule 50 history or close the remaining integrated date, exception, source-image and independent-review work.
