@@ -13543,7 +13543,7 @@ theorem rule39_plaintiff_absence_entitles_defendant_to_absolution_or_proved_judg
     t.absolutionFromInstanceWithCosts ∨
       (t.defendantLeadsEvidenceForFinalJudgment ∧
         t.defendantSatisfiesCourtForFinalJudgment) :=
-  h.2 ⟨hcalled, hdefendant⟩
+  h.2.2 ⟨hcalled, hdefendant⟩
 
 theorem rule39_trial_record_includes_evidence_and_objections
     (t : Rule39TrialProcedure)
@@ -15842,7 +15842,7 @@ example : Rule39PlaintiffDefaultRemedy
        debtOrLiquidatedDemand := True
        evidenceTenderedForLiquidatedDemand := True
        courtOrdersEvidenceOnLiquidatedDemand := False } : Rule39TrialProcedure) := by
-  simp [Rule39PlaintiffDefaultRemedy]
+  simp [Rule39PlaintiffDefaultRemedy, instInhabitedRule39TrialProcedure]
 
 example : ¬ Rule39PlaintiffDefaultRemedy
     ({ (default : Rule39TrialProcedure) with
@@ -15852,7 +15852,7 @@ example : ¬ Rule39PlaintiffDefaultRemedy
        debtOrLiquidatedDemand := True
        evidenceTenderedForLiquidatedDemand := False
        courtOrdersEvidenceOnLiquidatedDemand := True } : Rule39TrialProcedure) := by
-  simp [Rule39PlaintiffDefaultRemedy]
+  simp [Rule39PlaintiffDefaultRemedy, instInhabitedRule39TrialProcedure]
 
 example : Rule39DefendantDefaultRestriction
     ({ (default : Rule39TrialProcedure) with
@@ -15861,7 +15861,7 @@ example : Rule39DefendantDefaultRestriction
        defaultDulyProved := True
        defendantAppears := True
        courtAllowsDefaultingDefendantInInterestsOfJustice := False } : Rule39TrialProcedure) := by
-  simp [Rule39DefendantDefaultRestriction]
+  simp [Rule39DefendantDefaultRestriction, instInhabitedRule39TrialProcedure]
 
 example : ¬ Rule39DefendantDefaultRestriction
     ({ (default : Rule39TrialProcedure) with
@@ -15870,7 +15870,7 @@ example : ¬ Rule39DefendantDefaultRestriction
        defaultDulyProved := True
        defendantAppears := True
        courtAllowsDefaultingDefendantInInterestsOfJustice := False } : Rule39TrialProcedure) := by
-  simp [Rule39DefendantDefaultRestriction]
+  simp [Rule39DefendantDefaultRestriction, instInhabitedRule39TrialProcedure]
 
 example : Rule39SplitOnusCompliant
     ({ (default : Rule39TrialProcedure) with
@@ -15903,7 +15903,7 @@ example : Rule39TrialRecordCompliant
        onlyOneAdvocateExaminesEachWitnessForEachParty := True
        recordingOfficerEmployed := True
        stenographerOrRecorderTakesOath := True } : Rule39TrialProcedure) := by
-  simp [Rule39TrialRecordCompliant]
+  simp [Rule39TrialRecordCompliant, instInhabitedRule39TrialProcedure]
 
 example : ¬ Rule39TrialRecordCompliant
     ({ (default : Rule39TrialProcedure) with
@@ -15914,7 +15914,7 @@ example : ¬ Rule39TrialRecordCompliant
        onlyOneAdvocateExaminesEachWitnessForEachParty := True
        recordingOfficerEmployed := True
        stenographerOrRecorderTakesOath := False } : Rule39TrialProcedure) := by
-  simp [Rule39TrialRecordCompliant]
+  simp [Rule39TrialRecordCompliant, instInhabitedRule39TrialProcedure]
 
 example : Rule39TransferAndCostsCompliant
     ({ (default : Rule39TrialProcedure) with
@@ -15926,7 +15926,7 @@ example : Rule39TransferAndCostsCompliant
        courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty := True
        successfulPartyUndulyProlongsProceedings := True
        unnecessaryWitnessesCalled := True } : Rule39TrialProcedure) := by
-  simp [Rule39TransferAndCostsCompliant]
+  simp [Rule39TransferAndCostsCompliant, instInhabitedRule39TrialProcedure]
 
 example : ¬ Rule39TransferAndCostsCompliant
     ({ (default : Rule39TrialProcedure) with
@@ -15934,7 +15934,7 @@ example : ¬ Rule39TransferAndCostsCompliant
        writtenTransferApplicationMade := False
        transferApplicationThroughRegistrar := True
        matterWithinMagistratesCourtJurisdiction := True } : Rule39TrialProcedure) := by
-  simp [Rule39TransferAndCostsCompliant]
+  simp [Rule39TransferAndCostsCompliant, instInhabitedRule39TrialProcedure]
 
 example : ¬ Rule39TransferAndCostsCompliant
     ({ (default : Rule39TrialProcedure) with
@@ -15942,6 +15942,6 @@ example : ¬ Rule39TransferAndCostsCompliant
        courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty := True
        successfulPartyUndulyProlongsProceedings := False
        unnecessaryWitnessesCalled := True } : Rule39TrialProcedure) := by
-  simp [Rule39TransferAndCostsCompliant]
+  simp [Rule39TransferAndCostsCompliant, instInhabitedRule39TrialProcedure]
 
 end SouthAfricanUniformRules
