@@ -1957,3 +1957,8 @@ The outage predicate now triggers only where a technical problem prevents upload
 
 
 - [x] Rule 1B(15)'s permission-modality predicate passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52416577488](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416577488), commit `953af678fd35fd6c286d2afc805bf9b3edf8cf0c`. The source baseline, semantic register, matrix and boundary checks passed in [runs #52416601441](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416601441), [#52416606681](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416606681), [#52416614661](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416614661) and [#52416626257](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416626257).
+
+
+### 29 December 2026 — Rule 37A(7)(a)(ii) conference-mode notice
+
+The Rule 37A conference notice predicate omitted the amended requirement that the registrar's notice state whether the conference is to be held using the conventional method or the e-Justice system. Added `conferenceMethodSpecified` to `Rule37AConferenceNotice` and made it mandatory whenever the notice is required. Added positive and negative regression examples. The case-management judge's separate discretion under subrule (9)(b)(i) remains optional and is not made a universal requirement. Source: GN R.6975/2025, GG 53897, p. 29, already included in the source baseline. No named declarations added; inventory remains 3,018. Code commit `42440100f43b8f6ed00da71986becfdc62122063`; provenance refreshed in `200bd670b2c851954fcc5f8acfe590936d42dc18`. Validation pending.
