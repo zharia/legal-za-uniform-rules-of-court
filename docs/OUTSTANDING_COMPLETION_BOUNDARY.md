@@ -721,3 +721,8 @@ A judge's exercise of the appearance-dispensation power is now conditional on co
 
 
 Rule 37A notice regression fixtures were corrected after the first build revealed that they omitted the mandatory pre-trial meeting and two-day file/minute requirements under Rule 37A(7)(c)–(d). The corrected notice tests passed in [run #52417201760](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52417201760). The typed conference-mode model passed in [run #52417260858](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52417260858), and the conventional/e-Justice plus optional-dispensation examples passed in [run #52417319898](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52417319898). The statement-consideration precondition remains pending.
+
+
+## Rule 37B extension validity and archive hold — 29 December 2026
+
+A pending application or granted extension now suspends archiving only when the application satisfies Rule 37B(2) or the order satisfies Rules 37B(3)–(5). Pending and granted states cannot coexist. Added six regressions for valid/invalid application and order states, ordinary archiving and contradictory state. The 24-month trigger from summons issue and 30-day written notice remain. The pending-application hold is explicitly labelled as an interpretation of “subject to subrule (2)”, not an express standalone sentence. Source: `Uniform-Rules-of-Court.md`, Rule 37B(1)–(5). No declaration count change (3,018); provenance refreshed. Validation pending.
