@@ -1078,3 +1078,7 @@ The exact source checker identified Rule 53 line references shifted by Rule 52's
 Corrected an overconstraint: inability to pay does not automatically compel a free copy; the rule permits a discretionary no-fee grant. The model now permits fee payment or a free-copy grant, and requires a final registrar determination for the latter. Code commit e10ea035f83e57792e3d39017f1554c5628ecf34; provenance commit 080af713808eda289ab3c84c84da49d8795e95f9; exact count 3,163. Lean/Pages validation pending.
 
 The Rule 52 discretionary poverty-copy predicate and the 3,163-declaration codebase passed Lean in [run #52519932147](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519932147). Exact provenance/Pages validation remains pending.
+
+## 29 December 2026 — Rule 52 validation disposition
+
+The Rule 52 section 319 full-record/default and SCA call-up model, together with the discretionary final registrar poverty-copy route, passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52519932147](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519932147). Exact declaration provenance, legal-source consistency and Pages/browser checks passed in [run #52520125114](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52520125114). Current inventory: 3,163 declarations. Rule 52 remains Partial pending full amendment-chain, exception and independent review.
