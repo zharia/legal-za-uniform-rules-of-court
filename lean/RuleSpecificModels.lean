@@ -9863,6 +9863,13 @@ theorem rule32_summary_judgment_requires_prior_plea_and_timely_affidavit
     a.defendantHasDeliveredPlea ∧
       a.noticeAndAffidavitWithinFifteenDaysOfPlea := ⟨h.1, h.2.1⟩
 
+theorem rule32_application_includes_associated_interest_and_costs_if_claimed
+    (a : Rule32SummaryJudgmentApplication)
+    (h : Rule32ApplicationCompliant a)
+    (hclaim : a.interestOrCostsClaimed) :
+    a.associatedInterestAndCostsIncluded :=
+  (h.2.2.2.2.2.2.1) hclaim
+
 theorem rule32_bona_fide_defence_requires_full_particulars
     (d : Rule32DefenceToSummaryJudgment)
     (h : Rule32DefenceEstablished d)
