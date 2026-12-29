@@ -9036,7 +9036,7 @@ theorem rule28_no_valid_objection_after_expiry_deems_consent
     (a : Rule28AmendmentProcedure)
     (h : Rule28ConsentDeemed a) :
     Rule28NoObjectionAsContemplated a ∧
-      Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate := h
+      Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate = true := h
 
 theorem rule28_no_written_objection_after_expiry_deems_consent
     (a : Rule28AmendmentProcedure)
@@ -9052,7 +9052,8 @@ theorem rule28_unexpired_objection_period_does_not_deem_consent
     (hunexpired : Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate = false) :
     ¬ Rule28ConsentDeemed a := by
   intro hconsent
-  exact hunexpired hconsent.2
+  have hfalse : true = false := hconsent.2.symm.trans hunexpired
+  cases hfalse
 
 def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.courtAuthorisedAmendment →
@@ -9175,6 +9176,11 @@ example : Rule28ObjectionPeriodExpired
 example : Rule28ObjectionPeriodExpired
     { year := 2026, month := 2, day := 2 }
     { year := 2026, month := 2, day := 17 } = true := by
+  native_decide
+
+example : Rule28ObjectionPeriodExpired
+    { year := 2026, month := 2, day := 30 }
+    { year := 2026, month := 3, day := 20 } = false := by
   native_decide
 
 example : rule28UnopposedAmendmentExpiryFromNotice
