@@ -1,3 +1,12 @@
+## Rule 10 joinder — cost-allocation branch proofs (29 December 2026)
+
+- [x] Re-read Rule 10(1)–(5) in `Uniform-Rules-of-Court.md:1135–1191`; source audit uses only that transcription.
+- [x] Added four explicit theorems for successful-defendant pro-rata excess recovery, plaintiff shortfall conditions, one-paying-defendant discharge under 10(4)(c), and plaintiff-cost pro-rata excess recovery.
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52612719314](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52612719314), commit `96fb6e071a5cbdd096157dcdb7cee6ffd3a087e1`.
+- [x] Refreshed declaration-level provenance and exact-count guard to 3,615 declarations, including all four new Rule 10 theorems.
+- [ ] Pages/source consistency validation for the 3,615-declaration inventory is pending.
+- **Rule 10 remains Partial.** Additional negative/boundary witnesses, complete paragraph-level cost allocation review, amendment/version proof and independent review remain outstanding.
+
 ## Rule 8 provisional sentence — discretion correction and clause-closure audit (29 December 2026)
 
 - [x] Re-read Rule 8(1)–(11) in `Uniform-Rules-of-Court.md:1061–1127`; no external sources used. Rule 17 and the Right of Appearance in Courts Act are retained as opaque named cross-references only.
