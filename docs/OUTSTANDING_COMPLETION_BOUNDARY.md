@@ -1408,3 +1408,16 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [x] Updated exact declaration inventory to 3,262 across seven modules and refreshed all affected RuleSpecificModels provenance line references.
 - [ ] Validate the integrated Lean build and full Pages/source/provenance/browser pipeline.
 - [ ] Rule 70 remains Partial pending independent source-image review of the complete GN R.6753 tariff, exact amendment/version reconciliation for every tariff item, and independent legal review. Only the GN R.6753 source facts already recorded in AMENDMENT_REGISTER.md and CURRENT_RULE_SOURCE_BASELINE.md are used.
+
+
+## Rule 70 — Section E percentage-fee arithmetic and proof repair — 29 December 2026
+
+- [x] Repaired the versioned July 2025 / November 2025 tariff regression proof strategy. The prior simplification did not consistently reduce the base tariff's fixed-rate helper after introducing the version selector; a first attempt using decide was invalid for structures containing proposition-valued fields. Restored proposition-aware simp proofs with the base-rate helper explicitly unfolded.
+- [x] Integrated Lean build passed after the proof repair in [run #52551505248](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52551505248), commit e457f5decb680f424ec7cd94d18996e8e0e522e0.
+- [x] Added exact Section E item 1 and item 2 percentage arithmetic. Item 1 is represented as 11% of the source-defined fee base; item 2 is represented as 11% of the first R10,000 or portion, 6% of the next R10,000 or portion, and 3% of the balance.
+- [x] Used hundredths of a cent as the exact output unit so the model does not invent a rounding convention absent from the source. Added evaluations at zero, both R10,000 bracket boundaries and immediately after each boundary.
+- [x] Integrated Lean build passed with the percentage arithmetic in [run #52551643020](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52551643020), commit ac771884fa84d29a9d6254c62b6ed59600174c19.
+- [x] Added all three declarations to docs/LEAN_MODEL_PROVENANCE.md, refreshed RuleSpecificModels line references, and updated the exact seven-module declaration guard to 3,269.
+- [ ] Final Pages/source/provenance check for the 3,269-declaration update; a previous Pages run failed only because the new provenance group lacked a Markdown source link. That link has since been corrected; the rerun is pending.
+- [ ] Rule 70 remains Partial. Still outstanding: independent source-image review of the complete GN R.6753/2025 tariff, exact amendment/version reconciliation for every item, further negative and boundary tests, integrated cross-rule tariff checks and independent legal review.
+- [ ] No source outside the existing source documentation in this repository was added. The Rule 70 calculations rely on Section E of Uniform-Rules-of-Court.md and the already-recorded GN R.6753/2025 source facts in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md.
