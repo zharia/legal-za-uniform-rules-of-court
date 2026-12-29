@@ -11864,9 +11864,10 @@ def Rule58ClaimantServiceDetailsCompliant (i : Rule58Interpleader) : Prop :=
         i.claimantEmailAddressSpecified))
 
 def Rule58ClaimantDefaultRemedy (i : Rule58Interpleader) : Prop :=
-  (¬ i.claimantDeliversParticularsInTime ∨
-    ¬ i.claimantAppearsToSupportClaim) →
-      i.courtMayBarClaimantForDefault
+  (i.interpleaderNoticeDelivered ∧
+    (¬ i.claimantDeliversParticularsInTime ∨
+      ¬ i.claimantAppearsToSupportClaim)) →
+        i.courtMayBarClaimantForDefault
 
 def Rule58CourtPowersAndStay (i : Rule58Interpleader) : Prop :=
   (i.interpleaderNoticeDelivered →
