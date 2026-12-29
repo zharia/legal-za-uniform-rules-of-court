@@ -855,3 +855,8 @@ Rule 63 source-proof refinement: the recognised subrule (2)/(2A) routes are now 
 
 
 Rules 64/64A source-proof refinement: the registrar's power to authorise destruction after the specified three-year and undisposed/unwithdrawn conditions is distinct from the registrar actually authorising it; the conditions confer discretion and do not compel destruction. The Rule 64A transfer duty is scoped to minutes of evidence and proceedings in criminal cases and arises 30 years after disposal. Source: `Uniform-Rules-of-Court.md:5916–5930` only.
+
+
+## Rule 39 trial sequence and record corrections — 29 December 2026
+
+The Rule 39 audit corrected the discretionary onus ruling, split-onus sequence and third-party evidence ordering; made the specific-recording obligation conditional on a court direction; added court-selected recording means and recorder officer/oath status; narrowed judgment after defendant non-appearance to the burden actually discharged; and required undue prolongation by the successful party for a costs penalty. The defendant's reply on an absolution application is constrained to matters arising. Provenance refreshed. Sole source: `Uniform-Rules-of-Court.md:3430–3568`. Validation pending.
