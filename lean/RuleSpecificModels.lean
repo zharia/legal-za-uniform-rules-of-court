@@ -7784,13 +7784,37 @@ example :
       { year := 2026, month := 2, day := 23 } = false := by
   native_decide
 
+def rule21RequestLeadTimeSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 21 2 20
+
+def rule21ReplyDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 21 2 10
+
+def Rule21RequestDateTimely
+    (requestDate trialDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDaysBackward rule21RequestLeadTimeSpecification
+      requestDate trialDate with
+  | some countedDays => decide (20 ≤ countedDays)
+  | none => false
+
+def Rule21ReplyDateTimely
+    (requestReceiptDate replyDeliveryDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays rule21ReplyDeadlineSpecification
+      requestReceiptDate replyDeliveryDate with
+  | some countedDays => decide (countedDays ≤ 10)
+  | none => false
+
 structure Rule21FurtherParticulars where
   pleadingsClosed : Prop
-  atLeastTwentyDaysBeforeTrial : Prop
+  requestDate : GregorianDate
+  trialDate : GregorianDate
+  requestReceiptDate : GregorianDate
+  replyDeliveryDate : GregorianDate
   strictlyNecessaryForTrialPreparation : Prop
   requestDelivered : Prop
-  replyDeliveredWithinTenDays : Prop
-  partyLitigatesInPerson : Prop
+  replyDelivered : Prop
+  requestingPartyLitigatesInPerson : Prop
+  replyingPartyLitigatesInPerson : Prop
   requestSignedByAdvocateAndAttorney : Prop
   requestSignedByQualifyingAttorneyAlone : Prop
   replySignedByAdvocateAndAttorney : Prop
@@ -7798,33 +7822,42 @@ structure Rule21FurtherParticulars where
   requestedPartyFailedOrInsufficientlyReplied : Prop
   partyAppliesForCourtOrder : Prop
   courtOrdersDeliveryOrDismissalOrStrikeOut : Prop
-  requestUnnecessary : Prop
+  trialConcluded : Prop
+  requestOrReplyUnnecessary : Prop
   courtDisallowsUnnecessaryCosts : Prop
+  courtOrdersWastedCosts : Prop
+  wastedCostsPayableByEitherParty : Prop
+  wastedCostsBasisAttorneyClientOrOtherwise : Prop
 
 def Rule21RequestPermitted (p : Rule21FurtherParticulars) : Prop :=
-  p.pleadingsClosed ∧ p.atLeastTwentyDaysBeforeTrial ∧
+  p.pleadingsClosed ∧
+    Rule21RequestDateTimely p.requestDate p.trialDate = true ∧
     p.strictlyNecessaryForTrialPreparation
+
+def Rule21SignatureRouteCompliant
+    (litigatesInPerson signedByAdvocateAndAttorney signedByQualifyingAttorneyAlone : Prop) : Prop :=
+  litigatesInPerson ∨
+    ((signedByAdvocateAndAttorney ∧ ¬ signedByQualifyingAttorneyAlone) ∨
+      (signedByQualifyingAttorneyAlone ∧ ¬ signedByAdvocateAndAttorney))
+
+def Rule21SignatureCompliant (p : Rule21FurtherParticulars) : Prop :=
+  Rule21SignatureRouteCompliant p.requestingPartyLitigatesInPerson
+    p.requestSignedByAdvocateAndAttorney p.requestSignedByQualifyingAttorneyAlone ∧
+  (p.replyDelivered →
+    Rule21SignatureRouteCompliant p.replyingPartyLitigatesInPerson
+      p.replySignedByAdvocateAndAttorney p.replySignedByQualifyingAttorneyAlone)
 
 def Rule21ReplyCompliant (p : Rule21FurtherParticulars) : Prop :=
   p.requestDelivered →
-    (p.replyDeliveredWithinTenDays ∧
-      (p.partyLitigatesInPerson ∨
-        (((p.requestSignedByAdvocateAndAttorney ∧
-            ¬ p.requestSignedByQualifyingAttorneyAlone) ∨
-          (p.requestSignedByQualifyingAttorneyAlone ∧
-            ¬ p.requestSignedByAdvocateAndAttorney)) ∧
-          (¬ p.replyDeliveredWithinTenDays ∨
-            (p.replySignedByAdvocateAndAttorney ∧
-              ¬ p.replySignedByQualifyingAttorneyAlone) ∨
-            (p.replySignedByQualifyingAttorneyAlone ∧
-              ¬ p.replySignedByAdvocateAndAttorney)))))
+    (p.replyDelivered ∧
+      Rule21ReplyDateTimely p.requestReceiptDate p.replyDeliveryDate = true)
 
 def Rule21CourtApplicationAvailable (p : Rule21FurtherParticulars) : Prop :=
-  p.requestedPartyFailedOrInsufficientlyReplied
+  p.requestedPartyFailedOrInsufficientlyReplied ∧ p.partyAppliesForCourtOrder
 
 def Rule21CourtOrderCompliant (p : Rule21FurtherParticulars) : Prop :=
   p.courtOrdersDeliveryOrDismissalOrStrikeOut →
-    (p.requestedPartyFailedOrInsufficientlyReplied ∧ p.partyAppliesForCourtOrder)
+    Rule21CourtApplicationAvailable p
 
 def Rule21CourtOrderNormativeForce : NormativeForce := .discretionary
 
@@ -7834,14 +7867,64 @@ theorem rule21_court_remedy_is_discretionary :
 theorem rule21_further_particulars_are_limited_to_strict_trial_necessity
     (p : Rule21FurtherParticulars)
     (h : Rule21RequestPermitted p) :
-    p.pleadingsClosed ∧ p.atLeastTwentyDaysBeforeTrial ∧
+    p.pleadingsClosed ∧
+      Rule21RequestDateTimely p.requestDate p.trialDate = true ∧
       p.strictlyNecessaryForTrialPreparation := h
 
 theorem rule21_reply_due_within_ten_days
     (p : Rule21FurtherParticulars)
     (h : Rule21ReplyCompliant p)
     (hr : p.requestDelivered) :
-    p.replyDeliveredWithinTenDays := (h hr).1
+    p.replyDelivered ∧
+      Rule21ReplyDateTimely p.requestReceiptDate p.replyDeliveryDate = true :=
+  h hr
+
+def Rule21CostsReviewCompliant (p : Rule21FurtherParticulars) : Prop :=
+  (p.trialConcluded ∧ p.requestOrReplyUnnecessary) →
+    p.courtDisallowsUnnecessaryCosts
+
+def Rule21WastedCostsOrderCompliant (p : Rule21FurtherParticulars) : Prop :=
+  p.courtOrdersWastedCosts →
+    (p.trialConcluded ∧ p.requestOrReplyUnnecessary ∧
+      p.wastedCostsPayableByEitherParty ∧
+      p.wastedCostsBasisAttorneyClientOrOtherwise)
+
+def Rule21WastedCostsNormativeForce : NormativeForce := .discretionary
+
+theorem rule21_wasted_costs_power_is_discretionary :
+    Rule21WastedCostsNormativeForce = .discretionary := rfl
+
+theorem rule21_unnecessary_request_or_reply_costs_must_be_disallowed
+    (p : Rule21FurtherParticulars)
+    (h : Rule21CostsReviewCompliant p)
+    (htrial : p.trialConcluded)
+    (hunnecessary : p.requestOrReplyUnnecessary) :
+    p.courtDisallowsUnnecessaryCosts :=
+  h ⟨htrial, hunnecessary⟩
+
+example :
+    Rule21RequestDateTimely
+      { year := 2026, month := 2, day := 2 }
+      { year := 2026, month := 3, day := 2 } = true := by
+  native_decide
+
+example :
+    Rule21RequestDateTimely
+      { year := 2026, month := 2, day := 3 }
+      { year := 2026, month := 3, day := 2 } = false := by
+  native_decide
+
+example :
+    Rule21ReplyDateTimely
+      { year := 2026, month := 2, day := 2 }
+      { year := 2026, month := 2, day := 16 } = true := by
+  native_decide
+
+example :
+    Rule21ReplyDateTimely
+      { year := 2026, month := 2, day := 2 }
+      { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
 
 def rule22PleaDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 22 1 20
