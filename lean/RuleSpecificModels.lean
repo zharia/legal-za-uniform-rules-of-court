@@ -11787,14 +11787,16 @@ example : ¬ Rule57InitialApplicationCompliant
 
 example : Rule57ReleaseApplicationCompliant
     { rule57CuratorshipFixture with
-      curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := True
-      masterReportsOnReleaseApplication := True } := by
+      daysNoticeToCuratorAndMasterBeforeReleaseApplication := 15
+      masterReportsWithoutDelayOnReleaseApplication := True
+      masterCommentsOnReleaseApplicationForCourt := True } := by
   simp [Rule57ReleaseApplicationCompliant, rule57CuratorshipFixture]
 
 example : ¬ Rule57ReleaseApplicationCompliant
     { rule57CuratorshipFixture with
-      curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := False
-      masterReportsOnReleaseApplication := True } := by
+      daysNoticeToCuratorAndMasterBeforeReleaseApplication := 14
+      masterReportsWithoutDelayOnReleaseApplication := True
+      masterCommentsOnReleaseApplicationForCourt := True } := by
   simp [Rule57ReleaseApplicationCompliant, rule57CuratorshipFixture]
 
 structure Rule57APOCAApplication where
