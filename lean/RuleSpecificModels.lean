@@ -15261,3 +15261,46 @@ example : ¬ ValidRule37AConferenceNotice
   simp [ValidRule37AConferenceNotice]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 37A(9)(b)(i) discretionary appearance and method regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule37ACaseManagementConference2026
+    ({ conferenceMethod := .conventional
+       judgeDeterminesMethod := True
+       judgeDispensesWithAppearanceOfOneOrAllParties := False
+       conferenceRecordIncludedInCourtFile := True
+       minutesIncluded := True
+       judicialDirectionsIncluded := True
+       issuesForTrialRecordIncluded := True
+       settlementDiscussionsExcluded := True
+       settlementOffersExcluded := True } : Rule37ACaseManagementConference2026) := by
+  simp [ValidRule37ACaseManagementConference2026]
+
+example : ValidRule37ACaseManagementConference2026
+    ({ conferenceMethod := .eJustice
+       judgeDeterminesMethod := True
+       judgeDispensesWithAppearanceOfOneOrAllParties := True
+       conferenceRecordIncludedInCourtFile := True
+       minutesIncluded := True
+       judicialDirectionsIncluded := True
+       issuesForTrialRecordIncluded := True
+       settlementDiscussionsExcluded := True
+       settlementOffersExcluded := True } : Rule37ACaseManagementConference2026) := by
+  simp [ValidRule37ACaseManagementConference2026]
+
+example : ¬ ValidRule37ACaseManagementConference2026
+    ({ conferenceMethod := .eJustice
+       judgeDeterminesMethod := False
+       judgeDispensesWithAppearanceOfOneOrAllParties := True
+       conferenceRecordIncludedInCourtFile := True
+       minutesIncluded := True
+       judicialDirectionsIncluded := True
+       issuesForTrialRecordIncluded := True
+       settlementDiscussionsExcluded := True
+       settlementOffersExcluded := True } : Rule37ACaseManagementConference2026) := by
+  simp [ValidRule37ACaseManagementConference2026]
+
+end SouthAfricanUniformRules
