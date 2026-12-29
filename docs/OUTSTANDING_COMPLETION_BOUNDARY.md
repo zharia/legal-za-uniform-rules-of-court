@@ -882,3 +882,8 @@ Rule 43 remains partial. New Rule 43(5) order-purpose model and positive/negativ
 
 
 Rule 45 remains partial. Added source-bound models for the specified untaxed-cost exception, the quantitative disproportionate-cost test for garnishee debt disposal, and incorporeal attachment without prior court application. Source: `Uniform-Rules-of-Court.md:3928–4177` only. The source itself identifies Rule 45(12)(h)–(k) as repealed; no reconstruction is permitted. Outstanding: full clause-level audit and regressions, Rules 46/58 interaction proof, source-version evidence within existing documentation and independent review.
+
+
+## Latest Rule 41A–45 validation
+
+Rule 41A passed Lean in run #52501813218. Rule 42 and Rule 43 passed Lean in run #52501862309. Rule 45's new subrule (2), (8) and (12)(f) models passed Lean in run #52502283566. Provenance/site validation is pending after reconciling the declaration inventory and checker count to 3,062. All source claims remain bounded to the repository's direct Uniform Rules source documentation; no new external source is used.
