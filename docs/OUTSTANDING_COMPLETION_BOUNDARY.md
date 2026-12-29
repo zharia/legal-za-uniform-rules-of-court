@@ -664,3 +664,8 @@ Rule 1B(9)(b) exhibit-retention scope passed the seven-module Lean build and unf
 ## Rule 54 Form 16B contact/proof boundary tests — 29 December 2026
 
 Added negative Lean witnesses proving that (1) substantial correspondence with Form 16B does not cure omission of the DPP name/contact particulars expressly required by Rule 54(8)(d)(v), and (2) court-authorised audiovisual testimony requires proof of the link and any response. The Form 16B transcription and discrepancy note remain unaltered. Source: GN R.7531/2026, GG 54757, pp. 240–246, already in the source documentation. No declaration count change (3,018). Validation pending.
+
+
+## Form 16B source/transcription distinctions — 29 December 2026
+
+Expanded the Form 16B discrepancy note without changing the working transcription or adding any missing DPP/coordinator fields. Explicitly documented the form's unqualified audiovisual paragraph versus Rule 54's authorisation trigger; the affixing option's omission of the Rule's closed-premises qualifier; the return section's prior-attempt fields versus the absence of a prior-attempt precondition in Rule 54(6)(b); and agreed electronic-copy transmission as supplemental rather than an alternative Rule 54 service method. Editorial controls in the Markdown working aid are now expressly distinguished from the Gazette's printed wording. Source: GN R.7531/2026, GG 54757, pp. 243–246. Documentation commit `82c8a9a6c8332eace2ca8c7874c6b3adf1af8746`.
