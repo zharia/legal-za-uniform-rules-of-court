@@ -13402,6 +13402,7 @@ structure Rule39TrialProcedure where
   plaintiffDischargesBurden : Prop
   judgmentGivenForProvedClaim : Prop
   defendantBarredByPleadingDefault : Prop
+  caseSetDownForHearing : Prop
   defaultDulyProved : Prop
   courtAllowsDefaultingDefendantInInterestsOfJustice : Prop
   defendantAppearsAndPlaintiffAbsent : Prop
@@ -13425,62 +13426,94 @@ structure Rule39TrialProcedure where
   plaintiffAlreadyLedEvidenceOnDefendantOnusIssue : Prop
   plaintiffMayCrossExamineDefendantWitnesses : Prop
   plaintiffMayReexamineAfterCrossExamination : Prop
+  plaintiffMayRecallWitnessAtLaterStage : Prop
   recordIncludesJudgmentsEvidenceObjectionsAndProceedings : Prop
   recordIncludesInspectionAndDemonstrations : Prop
   recordKeptByCourtApprovedMeans : Prop
+  shorthandOrMechanicalRecordMade : Prop
   shorthandOrMechanicalRecordCertifiedAndFiled : Prop
+  transcriptPrepared : Prop
   transcriptCertifiedByTranscriber : Prop
+  transcriptAndUnderlyingRecordFiledWithRegistrar : Prop
+  partyAppealingRequiresTranscript : Prop
   certifiedTranscriptDeemedCorrectUnlessCourtOrdersOtherwise : Prop
   partyAppliesForTranscriptionThroughRegistrar : Prop
   transcriptionOrderedByJudge : Prop
   partyPaysPrescribedTranscriptFees : Prop
-  courtVariesTrialProcedureByOrder : Prop
+  recordingOfficerEmployed : Prop
   stenographerOrRecorderTakesOath : Prop
+  courtVariesTrialProcedureByOrder : Prop
   partiesConsentToTransferToMagistratesCourtBeforeTrial : Prop
+  writtenTransferApplicationMade : Prop
+  transferApplicationThroughRegistrar : Prop
   matterWithinMagistratesCourtJurisdiction : Prop
   courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty : Prop
+  successfulPartyUndulyProlongsProceedings : Prop
+  unnecessaryWitnessesCalled : Prop
+  excessiveExaminationOrCrossExamination : Prop
+  overElaborationInArgument : Prop
+  courtPenalisesSuccessfulPartyInCosts : Prop
 
 def Rule39PlaintiffDefaultRemedy (t : Rule39TrialProcedure) : Prop :=
-  t.trialCalled ∧ t.plaintiffAppears ∧ ¬ t.defendantAppears →
+  (t.claimInReconventionOrThirdPartyClaim →
+    (t.claimantTreatedAsPlaintiff ∧ t.defendantToClaimTreatedAsDefendant)) ∧
+  (t.trialCalled ∧ t.plaintiffAppears ∧ ¬ t.defendantAppears →
     (t.plaintiffBearsBurdenOfProof →
       (t.plaintiffDischargesBurden → t.judgmentGivenForProvedClaim)) ∧
-    (t.debtOrLiquidatedDemand ∧ t.evidenceTenderedForLiquidatedDemand →
-      t.courtOrdersEvidenceOnLiquidatedDemand)
+    (t.debtOrLiquidatedDemand ∧ t.courtOrdersEvidenceOnLiquidatedDemand →
+      t.evidenceTenderedForLiquidatedDemand))
 
 def Rule39DefendantDefaultRestriction (t : Rule39TrialProcedure) : Prop :=
-  (t.defendantBarredByPleadingDefault ∧ t.defaultDulyProved) →
+  (t.claimInReconventionOrThirdPartyClaim →
+    (t.claimantTreatedAsPlaintiff ∧ t.defendantToClaimTreatedAsDefendant)) ∧
+  (t.defendantBarredByPleadingDefault ∧ t.caseSetDownForHearing ∧ t.defaultDulyProved →
     (t.courtAllowsDefaultingDefendantInInterestsOfJustice ∨
-      ¬ t.defendantAppears)
+      ¬ t.defendantAppears))
 
 def Rule39PlaintiffAbsentRemedyCurrent (t : Rule39TrialProcedure) : Prop :=
-  t.trialCalled ∧ t.defendantAppearsAndPlaintiffAbsent →
+  (t.claimInReconventionOrThirdPartyClaim →
+    (t.claimantTreatedAsPlaintiff ∧ t.defendantToClaimTreatedAsDefendant)) ∧
+  (t.trialCalled ∧ t.defendantAppearsAndPlaintiffAbsent →
     (t.absolutionFromInstanceWithCosts ∨
       (t.defendantLeadsEvidenceForFinalJudgment ∧
-        t.defendantSatisfiesCourtForFinalJudgment))
+        t.defendantSatisfiesCourtForFinalJudgment)))
 
 def Rule39SplitOnusCompliant (t : Rule39TrialProcedure) : Prop :=
   t.splitOnusAcrossIssues →
     (t.plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst ∧
       t.defendantLeadsEvidenceOnDefendantOnusIssues ∧
       (t.plaintiffMayLeadRebuttalEvidence ∨
-        t.plaintiffAlreadyLedEvidenceOnDefendantOnusIssue))
+        t.plaintiffAlreadyLedEvidenceOnDefendantOnusIssue) ∧
+      t.plaintiffMayCrossExamineDefendantWitnesses ∧
+      t.plaintiffMayReexamineAfterCrossExamination ∧
+      t.plaintiffMayRecallWitnessAtLaterStage)
 
 def Rule39TrialRecordCompliant (t : Rule39TrialProcedure) : Prop :=
   t.recordIncludesJudgmentsEvidenceObjectionsAndProceedings ∧
     t.recordIncludesInspectionAndDemonstrations ∧
     t.recordKeptByCourtApprovedMeans ∧
-    (t.shorthandOrMechanicalRecordCertifiedAndFiled →
-      t.transcriptCertifiedByTranscriber) ∧
+    (t.shorthandOrMechanicalRecordMade →
+      t.shorthandOrMechanicalRecordCertifiedAndFiled) ∧
+    ((t.transcriptionOrderedByJudge ∨ t.partyAppealingRequiresTranscript) →
+      (t.transcriptPrepared ∧ t.transcriptCertifiedByTranscriber ∧
+        t.transcriptAndUnderlyingRecordFiledWithRegistrar)) ∧
     (t.transcriptCertifiedByTranscriber →
-      t.certifiedTranscriptDeemedCorrectUnlessCourtOrdersOtherwise)
+      t.certifiedTranscriptDeemedCorrectUnlessCourtOrdersOtherwise) ∧
+    (t.recordingOfficerEmployed → t.stenographerOrRecorderTakesOath)
 
 def Rule39TranscriptAccessCompliant (t : Rule39TrialProcedure) : Prop :=
   t.partyAppliesForTranscriptionThroughRegistrar →
     (t.transcriptionOrderedByJudge ∧ t.partyPaysPrescribedTranscriptFees)
 
 def Rule39TransferAndCostsCompliant (t : Rule39TrialProcedure) : Prop :=
-  t.partiesConsentToTransferToMagistratesCourtBeforeTrial →
-    t.matterWithinMagistratesCourtJurisdiction
+  (t.partiesConsentToTransferToMagistratesCourtBeforeTrial →
+    (t.matterWithinMagistratesCourtJurisdiction ∧
+      t.writtenTransferApplicationMade ∧ t.transferApplicationThroughRegistrar)) ∧
+  (t.courtPenalisesSuccessfulPartyInCosts →
+    (t.courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty ∧
+      t.successfulPartyUndulyProlongsProceedings ∧
+      (t.unnecessaryWitnessesCalled ∨ t.excessiveExaminationOrCrossExamination ∨
+        t.overElaborationInArgument)))
 
 theorem rule39_plaintiff_absence_entitles_defendant_to_absolution_or_proved_judgment
     (t : Rule39TrialProcedure)
