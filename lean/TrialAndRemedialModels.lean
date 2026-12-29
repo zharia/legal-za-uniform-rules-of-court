@@ -3254,6 +3254,30 @@ def ValidRule40GratuitousRepresentationStatement
   s.attorneyActsGratuitouslyInProfessionalCapacity ∧
   s.advocateActsGratuitouslyInProfessionalCapacity
 
+structure Rule40ProcessWithoutFee where
+  proceedingsInstituted : Prop
+  financialPositionAffidavitLodged : Prop
+  affidavitStatesPropertyBelowThresholdExcludingListedExemptions : Prop
+  affidavitStatesUnableToProvideThresholdFromEarnings : Prop
+  attorneyAndAdvocateStatementSigned : Prop
+  bothPractitionersSatisfiedApplicantCannotPayFees : Prop
+  bothPractitionersActGratuitously : Prop
+  advocateProbabilisCausaCertificateLodged : Prop
+  registrarIssuesAllProcessWithoutFee : Prop
+  registrarAcceptsAllDocumentsWithoutFee : Prop
+
+def ValidRule40ProcessWithoutFee (p : Rule40ProcessWithoutFee) : Prop :=
+  p.proceedingsInstituted →
+    (p.financialPositionAffidavitLodged ∧
+      p.affidavitStatesPropertyBelowThresholdExcludingListedExemptions ∧
+      p.affidavitStatesUnableToProvideThresholdFromEarnings ∧
+      p.attorneyAndAdvocateStatementSigned ∧
+      p.bothPractitionersSatisfiedApplicantCannotPayFees ∧
+      p.bothPractitionersActGratuitously ∧
+      p.advocateProbabilisCausaCertificateLodged ∧
+      p.registrarIssuesAllProcessWithoutFee ∧
+      p.registrarAcceptsAllDocumentsWithoutFee)
+
 structure Rule40IndigentRecordHeading where
   pleadingsHeadedAsIndigent : Prop
   processHeadedAsIndigent : Prop
@@ -3682,5 +3706,51 @@ example : ¬ ValidRule40CostsDistribution
        fundsInsufficientForFullPractitionerFees := True
        proRataIfInsufficientFunds := False } : Rule40CostsDistribution) := by
   simp [ValidRule40CostsDistribution]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 40(2) process-without-fee documentary gate regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule40ProcessWithoutFee
+    ({ proceedingsInstituted := True
+       financialPositionAffidavitLodged := True
+       affidavitStatesPropertyBelowThresholdExcludingListedExemptions := True
+       affidavitStatesUnableToProvideThresholdFromEarnings := True
+       attorneyAndAdvocateStatementSigned := True
+       bothPractitionersSatisfiedApplicantCannotPayFees := True
+       bothPractitionersActGratuitously := True
+       advocateProbabilisCausaCertificateLodged := True
+       registrarIssuesAllProcessWithoutFee := True
+       registrarAcceptsAllDocumentsWithoutFee := True } : Rule40ProcessWithoutFee) := by
+  simp [ValidRule40ProcessWithoutFee]
+
+example : ¬ ValidRule40ProcessWithoutFee
+    ({ proceedingsInstituted := True
+       financialPositionAffidavitLodged := True
+       affidavitStatesPropertyBelowThresholdExcludingListedExemptions := True
+       affidavitStatesUnableToProvideThresholdFromEarnings := True
+       attorneyAndAdvocateStatementSigned := True
+       bothPractitionersSatisfiedApplicantCannotPayFees := True
+       bothPractitionersActGratuitously := True
+       advocateProbabilisCausaCertificateLodged := False
+       registrarIssuesAllProcessWithoutFee := True
+       registrarAcceptsAllDocumentsWithoutFee := True } : Rule40ProcessWithoutFee) := by
+  simp [ValidRule40ProcessWithoutFee]
+
+example : ¬ ValidRule40ProcessWithoutFee
+    ({ proceedingsInstituted := True
+       financialPositionAffidavitLodged := True
+       affidavitStatesPropertyBelowThresholdExcludingListedExemptions := True
+       affidavitStatesUnableToProvideThresholdFromEarnings := True
+       attorneyAndAdvocateStatementSigned := True
+       bothPractitionersSatisfiedApplicantCannotPayFees := True
+       bothPractitionersActGratuitously := True
+       advocateProbabilisCausaCertificateLodged := True
+       registrarIssuesAllProcessWithoutFee := False
+       registrarAcceptsAllDocumentsWithoutFee := True } : Rule40ProcessWithoutFee) := by
+  simp [ValidRule40ProcessWithoutFee]
 
 end SouthAfricanUniformRules
