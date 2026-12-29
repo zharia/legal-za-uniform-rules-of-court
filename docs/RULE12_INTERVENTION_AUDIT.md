@@ -30,3 +30,8 @@
 
 - Add negative witnesses for each eligibility conjunct and for ancillary orders without an eligible application.
 - Reconcile the current version and any source history only from the repository's Uniform Rules source documentation.
+
+
+## Executable negative witnesses — 29 December 2026
+
+Added Lean theorems proving that absent notice to all parties precludes eligibility and that a person who does not satisfy the Rule's plaintiff/defendant eligibility condition cannot receive intervention leave. The integrated build is pending.
