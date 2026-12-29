@@ -15241,9 +15241,9 @@ example : ValidRule37AConferenceNotice
        dateTimeAndPlaceSpecified := True
        conferenceMethodSpecified := True
        caseManagementJudgeIdentifiedIfAvailable := True
-       preTrialMeetingRequired := False
-       courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore := False
-       agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore := False } : Rule37AConferenceNotice) := by
+       preTrialMeetingRequired := True
+       courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore := True
+       agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore := True } : Rule37AConferenceNotice) := by
   simp [ValidRule37AConferenceNotice]
 
 example : ¬ ValidRule37AConferenceNotice
@@ -15255,9 +15255,9 @@ example : ¬ ValidRule37AConferenceNotice
        dateTimeAndPlaceSpecified := True
        conferenceMethodSpecified := False
        caseManagementJudgeIdentifiedIfAvailable := True
-       preTrialMeetingRequired := False
-       courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore := False
-       agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore := False } : Rule37AConferenceNotice) := by
+       preTrialMeetingRequired := True
+       courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore := True
+       agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore := True } : Rule37AConferenceNotice) := by
   simp [ValidRule37AConferenceNotice]
 
 end SouthAfricanUniformRules
