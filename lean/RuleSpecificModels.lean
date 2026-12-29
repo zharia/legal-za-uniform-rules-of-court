@@ -7815,6 +7815,18 @@ example :
       { year := 2026, month := 2, day := 24 } = false := by
   native_decide
 
+example :
+    Rule20DeclarationDateTimely
+      { year := 2026, month := 12, day := 10 }
+      { year := 2027, month := 2, day := 2 } = true := by
+  native_decide
+
+example :
+    Rule20DeclarationDateTimely
+      { year := 2026, month := 12, day := 10 }
+      { year := 2027, month := 2, day := 3 } = false := by
+  native_decide
+
 def rule21RequestLeadTimeSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 21 2 20 "date of trial"
 
@@ -7999,6 +8011,16 @@ example : Rule22PleaDateTimely
 example : Rule22PleaDateTimely
     { year := 2027, month := 2, day := 1 }
     { year := 2027, month := 3, day := 2 } = false := by
+  native_decide
+
+example : Rule22PleaDateTimely
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 9 } = true := by
+  native_decide
+
+example : Rule22PleaDateTimely
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 10 } = false := by
   native_decide
 
 structure Rule22PleaFacts where
@@ -8253,6 +8275,16 @@ example : Rule23WithinCourtDays 2 5
     { year := 2027, month := 2, day := 9 } = false := by
   native_decide
 
+example : Rule23PleadingWithinCourtDays 1 10
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 26 } = true := by
+  native_decide
+
+example : Rule23PleadingWithinCourtDays 1 10
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 27 } = false := by
+  native_decide
+
 inductive Rule24JoinderMode where
   | jointly
   | severally
@@ -8485,6 +8517,16 @@ example : Rule25WithinCourtDays 5 10
     { year := 2027, month := 2, day := 16 } = false := by
   native_decide
 
+example : Rule25WithinCourtDays 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 2 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 3 } = false := by
+  native_decide
+
 
 /-! ## Rules 20–25 — supplementary clause-level consequences -/
 
@@ -8628,6 +8670,16 @@ example : Rule26FiveCourtDaysElapsed
 example : Rule26FiveCourtDaysElapsed
     { year := 2027, month := 2, day := 1 }
     { year := 2027, month := 2, day := 9 } = true := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsed
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 19 } = false := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsed
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 20 } = true := by
   native_decide
 
 structure Rule26BarFacts where
