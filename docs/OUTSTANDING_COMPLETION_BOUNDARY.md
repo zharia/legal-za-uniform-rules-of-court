@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,214 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
+**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,319 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Formalisation-first execution boundary
@@ -1704,3 +1704,6 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and provenance validation pending. Declaration inventory target: 3,319 across seven tracked modules.
 - [ ] Rule 68 remains Partial pending full tariff interaction tests, historical amendment/version reconciliation, source-image proof where available within the repository's source documentation, and independent review.
 - [ ] Sole source: Rule 68 tariff items 6–17, Uniform-Rules-of-Court.md, lines 6039–6435. No external source or authority has been added.
+
+
+- [x] Rule 68 tariff items 5(d)–(e) and 6–17 integrated build passed in [Lean run #52589706293](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52589706293), commit `7c37dfa4979b499f38ede4180b27f889b0e218fb`. Exact provenance/source consistency and site checks passed in [run #52589139655](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52589139655), commit `6ccd0679799ec22c84f85710cd3a3cacc70e9445`. The item 5(d)(xi) and item 10 ellipses, and item 9 printed rate “8,.0”, remain explicit source gaps; Rule 68 remains Partial.
