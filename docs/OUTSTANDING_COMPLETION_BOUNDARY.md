@@ -978,3 +978,15 @@ The current Rule 50 set-down model previously encoded the appellant's 40-day and
 
 
 - [x] Rule 50(4)(a)–(b) appellant/respondent set-down timing and the respondent's “in like manner” notice/address obligations passed the integrated Lean build in [run #52511102435](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52511102435), commit `6ae3507d5c7ead206cffb75c888dd4f14e10a7dd`. Exact 3,095-declaration provenance and source/legal-consistency checks passed in [run #52511177395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52511177395), commit `f4e54536488873405580529f48abfe9a68306605`. Rule 50 remains Partial; its remaining prosecution/lapse timing, cross-appeal deadline edges, current/historical source reconciliation, other exceptions and independent review remain open.
+
+## 29 December 2026 — Rule 50 prosecution and hearing allocation checkpoint
+
+**Status: In progress; all new code awaits CI validation.**
+
+Commit 8160d1d2ffea59e717b5cee474fe31d8e4e018d2 adds 13 declarations to lean/RuleSpecificModels.lean. The model now explicitly represents the 60-day appeal prosecution/lapse rule; automatic prosecution of a duly noted cross-appeal; the 20-day post-lapse cross-appeal hearing-date application exception; the Rule 50(7)(a)–(c) precondition to registrar set-down; the 40-day hearing lead time and written-consent exception; the 20-day written notice to parties and originating clerk; and reciprocal set-down effect.
+
+The sole legal text used is Uniform-Rules-of-Court.md:5042–5165, read with the current Rule 50 version summary already in docs/CURRENT_RULE_SOURCE_BASELINE.md. No new source has been introduced.
+
+The provenance index and exact-count guard have been updated to **3,108 declarations**. The new Lean build, unfinished-proof/axiom guard, exact provenance check and Pages validation have not yet been observed; this checkpoint must not be represented as validated until the relevant workflows pass on the exact commits.
+
+Rule 50 remains **Partial**. Open work includes full record-content and current/historical copy-route reconciliation, heads-of-argument deadlines and copies, urgent directions, exception and boundary tests, amendment/version proof and independent practitioner review.
