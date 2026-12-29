@@ -1883,7 +1883,7 @@ A source-to-model comparison of GN R.7531/2026, GG 54757, p. 239, exposed a conf
 
 The same comparison identified that Rule 54(4) requires private-prosecution costs and charges to be handed to the sheriff **at the same time** as delivery. The field now encodes that temporal relationship (`privateProsecutionServiceCostsPaidToSheriffAtDelivery`), with a negative witness proving that payment not made at delivery fails. Two positive examples demonstrate independent notice/delivery actors for DPP and private-prosecution writ routes.
 
-The primary source is the already-listed GN R.7531/2026 source record in `docs/CURRENT_RULE_SOURCE_BASELINE.md`; no external authority was added. One new Lean inductive records the permitted Rule 54(3)–(4) actor class. The current declaration inventory is 3,018 across seven modules. Lean and provenance validation are pending.
+The primary source is the already-listed GN R.7531/2026 source record in `docs/CURRENT_RULE_SOURCE_BASELINE.md`; no external authority was added. One new Lean inductive records the permitted Rule 54(3)–(4) actor class. The current declaration inventory is 3,019 across seven modules. Lean and provenance validation are pending.
 
 
 ### 29 December 2026 — Rule 1B(4)/(7) oversized-document correction
@@ -2032,3 +2032,6 @@ Corrected the liquidated-demand default: evidence is not required unless the cou
 ### 29 December 2026 — Rule 39 closing addresses and transcript application
 
 The Rule 39(10) closing-address model now requires the plaintiff to address first and the defendant second once both cases are closed; a plaintiff reply must follow the defendant's address, concern only matters arising, and involve no more than one advocate. Rule 39(19) transcript access previously made a party's application imply that the judge must order transcription. The predicate now treats the application as a request only; if the judge orders transcription, the prescribed-fee condition applies to supply of the copy. Added positive/negative regressions for address order, reply scope/advocate limit and the discretionary transcript-order path. Source: `Uniform-Rules-of-Court.md:3430–3568`. No named declarations added; inventory remains 3,018. Code commits `8e934c0b3034e1a104e87a7721212ca43f307085` and `a78794c0b53af8394c8f34f9f98fa00cde060963`; provenance refreshed in `3b8d2059c3cacdfc5d9580f6568896d5ded9da65`. Validation pending.
+
+
+- [x] Added one private `Rule39TrialProcedure` fixture definition so the Rule 39 regression examples reduce deterministically without relying on an opaque derived default. The provenance inventory now explicitly includes it and the guard script expects 3,019 declarations. Code commit `5feb2512cf5e1b29978d55d6c44ce745df87e222`; provenance updated in `92bcc2b296eaa7a19c1261b1c8c7fbb5f16417fd`; guard updated in `13023e9b7a1fc8dee314c4d503dfdda64e82956d`. Lean validation pending.
