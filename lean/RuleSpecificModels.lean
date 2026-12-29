@@ -9201,14 +9201,14 @@ example : Rule28ObjectionPeriodExpired
   native_decide
 
 example : Rule28WithinExpiry
-    (rule28UnopposedAmendmentExpiry
-      (rule28ObjectionExpiry { year := 2026, month := 2, day := 2 }))
+    (rule28UnopposedAmendmentExpiryFromNotice
+      { year := 2026, month := 2, day := 2 })
     { year := 2026, month := 3, day := 2 } = true := by
   native_decide
 
 example : Rule28WithinExpiry
-    (rule28UnopposedAmendmentExpiry
-      (rule28ObjectionExpiry { year := 2026, month := 2, day := 2 }))
+    (rule28UnopposedAmendmentExpiryFromNotice
+      { year := 2026, month := 2, day := 2 })
     { year := 2026, month := 3, day := 3 } = false := by
   native_decide
 
