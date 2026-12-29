@@ -13331,7 +13331,7 @@ theorem rule49a_current_unrepresented_notice_may_be_sent_to_registrar_or_dpp
     a.unrepresentedAppellantNotifiesRegistrar ∨
       a.unrepresentedAppellantNotifiesDpp := by
   rcases h hleave with ⟨_, _, hunrepresentedRoute⟩
-  exact (hunrepresentedRoute hunrepresented).1
+  exact ((h hleave).2.2 hunrepresented).1
 
 structure Rule50MagistratesAppealCurrent2026 where
   appealNoted : Prop
@@ -13423,7 +13423,7 @@ def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Pro
       (a.crossAppealSetDownEffective ∧
         a.appealSetDownEffective)) ∧
     (a.judgePresidentDirectsUrgentAppeal →
-      (a.judgePresidentConsultsParties ∧ a.urgentDisposalTimeAndMannerDirected)))
+      (a.judgePresidentConsultsParties ∧ a.urgentDisposalTimeAndMannerDirected))))
 
 def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
   (a.eJusticeOperational → a.oneRecordCopyFiledAndServed) ∧
