@@ -7841,8 +7841,9 @@ def Rule21SignatureRouteCompliant
       (signedByQualifyingAttorneyAlone ∧ ¬ signedByAdvocateAndAttorney))
 
 def Rule21SignatureCompliant (p : Rule21FurtherParticulars) : Prop :=
-  Rule21SignatureRouteCompliant p.requestingPartyLitigatesInPerson
-    p.requestSignedByAdvocateAndAttorney p.requestSignedByQualifyingAttorneyAlone ∧
+  (p.requestDelivered →
+    Rule21SignatureRouteCompliant p.requestingPartyLitigatesInPerson
+      p.requestSignedByAdvocateAndAttorney p.requestSignedByQualifyingAttorneyAlone) ∧
   (p.replyDelivered →
     Rule21SignatureRouteCompliant p.replyingPartyLitigatesInPerson
       p.replySignedByAdvocateAndAttorney p.replySignedByQualifyingAttorneyAlone)
@@ -7878,6 +7879,17 @@ theorem rule21_reply_due_within_ten_days
     p.replyDelivered ∧
       Rule21ReplyDateTimely p.requestReceiptDate p.replyDeliveryDate = true :=
   h hr
+
+
+theorem rule21_court_order_requires_failure_and_application
+    (p : Rule21FurtherParticulars)
+    (h : Rule21CourtOrderCompliant p)
+    (horder : p.courtOrdersDeliveryOrDismissalOrStrikeOut) :
+    p.requestedPartyFailedOrInsufficientlyReplied ∧ p.partyAppliesForCourtOrder :=
+  h horder
+
+example : ¬ Rule21SignatureRouteCompliant False False False := by
+  simp [Rule21SignatureRouteCompliant]
 
 def Rule21CostsReviewCompliant (p : Rule21FurtherParticulars) : Prop :=
   (p.trialConcluded ∧ p.requestOrReplyUnnecessary) →
