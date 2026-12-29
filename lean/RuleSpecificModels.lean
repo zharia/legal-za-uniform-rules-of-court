@@ -8866,7 +8866,7 @@ def Rule43CourtDiscretionAvailable (a : Rule43MatrimonialInterimRelief) : Prop :
   a.courtMayHearEvidenceAsConsidersNecessary ∧
     a.courtMayDismissApplicationOrMakeOrderAsDeemsFit ∧
     (a.materialChangeOrCostsContributionInadequate →
-      a.courtMayVaryDecisionOnSameProcedure)
+      (a.courtMayVaryDecisionOnSameProcedure ∧ a.variationUsesSameProcedure))
 
 def Rule43VariationPermitted (a : Rule43MatrimonialInterimRelief) : Prop :=
   a.materialChangeOrCostsContributionInadequate ∧
@@ -8883,7 +8883,7 @@ theorem rule43_material_change_allows_variation
     (h : Rule43CourtDiscretionAvailable a)
     (hchange : a.materialChangeOrCostsContributionInadequate) :
     Rule43VariationPermitted a := by
-  exact ⟨hchange, h.2.2 hchange, a.variationUsesSameProcedure⟩
+  exact ⟨hchange, (h.2.2 hchange).1, (h.2.2 hchange).2⟩
 
 theorem rule43_6_variation_requires_material_change_or_inadequate_contribution
     (a : Rule43MatrimonialInterimRelief)
