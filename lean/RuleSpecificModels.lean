@@ -19693,4 +19693,35 @@ example : ¬ Rule49ACurrentRecordResponsibility
       dppEnsuresRecordAndExhibitsIfAppellantUnrepresented := False } := by
   simp [Rule49ACurrentRecordResponsibility, rule49AWrittenArgumentFixture]
 
+
+/-! ## Rule 49A(1)(a) — notice recipient, address and ten-day boundaries -/
+
+example : Rule49ACurrentAddressNoticeCompliant rule49AWrittenArgumentFixture := by
+  simp [Rule49ACurrentAddressNoticeCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentAddressNoticeCompliant
+    { rule49AWrittenArgumentFixture with
+      representativeElectronicallyNotifiesDpp := False } := by
+  simp [Rule49ACurrentAddressNoticeCompliant, rule49AWrittenArgumentFixture]
+
+example : Rule49ACurrentAddressNoticeCompliant
+    { rule49AWrittenArgumentFixture with
+      legalRepresentativeExists := False
+      unrepresentedAppellantNotifiesRegistrar := True
+      unrepresentedResidentialAndPostalAddressProvided := True
+      unrepresentedEmailProvidedIfAvailable := True } := by
+  simp [Rule49ACurrentAddressNoticeCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentAddressNoticeCompliant
+    { rule49AWrittenArgumentFixture with
+      legalRepresentativeExists := False
+      unrepresentedAppellantNotifiesDpp := True
+      unrepresentedResidentialAndPostalAddressProvided := False
+      unrepresentedEmailProvidedIfAvailable := True } := by
+  simp [Rule49ACurrentAddressNoticeCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentAddressNoticeCompliant
+    { rule49AWrittenArgumentFixture with daysFromLeaveToNotice := 11 } := by
+  simp [Rule49ACurrentAddressNoticeCompliant, rule49AWrittenArgumentFixture]
+
 end SouthAfricanUniformRules
