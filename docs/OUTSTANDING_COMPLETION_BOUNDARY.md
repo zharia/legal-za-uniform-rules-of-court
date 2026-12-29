@@ -890,3 +890,6 @@ Rule 41A passed Lean in run #52501813218. Rule 42 and Rule 43 passed Lean in run
 
 
 Rule 45 additional edge models now cover the conditional sale-day undertaking, Rule 45(9) lien inspection power and the Rule 45(12)(b) creditor show-cause right. Six declarations are provenance-indexed; Lean validation pending. Sole source: `Uniform-Rules-of-Court.md:3928–4177`.
+
+
+Rule 46A remains partial. New source-bound models cover applicant notice content, additional-party service direction, court-initiated/affected-party conditions of sale and the conditional highest-bid sale after reserve-price failure. Eight declarations are provenance-indexed. Sole source: `Uniform-Rules-of-Court.md:4491–4689`. Outstanding: full integrated Rule 46/46A execution-sale, sale/eviction/transfer interaction and adversarial testing, plus independent review. No external source may be introduced.
