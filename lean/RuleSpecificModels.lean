@@ -8859,6 +8859,94 @@ theorem rule27_extension_may_be_granted_after_expiry_on_good_cause
     a.applicationAfterOriginalExpiry ∧ a.goodCauseShown :=
   ⟨h.2, h.1.2.2.2⟩
 
+/-! Rule 27 adversarial witnesses: the court route is not available where
+    agreement exists, or where any statutory gateway condition is absent. -/
+
+example :
+    ¬ Rule27TimeReliefPermitted
+      { partiesAgreeToTimeRelief := True
+        timeLimitWithinRuleOrCourtOrderScope := True
+        noticeOfApplication := True
+        goodCauseShown := True
+        applicationAfterOriginalExpiry := False
+        courtGrantsExtensionOrAbridgement := False
+        courtRecallsExpiryConsequences := False
+        courtVariesOrCancelsExpiryConsequences := False
+        nonComplianceToBeCondoned := False
+        courtCondonesNonCompliance := False
+        ruleNisiDischargedByApplicantDefault := False
+        courtOrJudgeRevivesRuleNisi := False
+        courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefPermitted]
+
+example :
+    ¬ Rule27TimeReliefPermitted
+      { partiesAgreeToTimeRelief := False
+        timeLimitWithinRuleOrCourtOrderScope := False
+        noticeOfApplication := True
+        goodCauseShown := True
+        applicationAfterOriginalExpiry := False
+        courtGrantsExtensionOrAbridgement := False
+        courtRecallsExpiryConsequences := False
+        courtVariesOrCancelsExpiryConsequences := False
+        nonComplianceToBeCondoned := False
+        courtCondonesNonCompliance := False
+        ruleNisiDischargedByApplicantDefault := False
+        courtOrJudgeRevivesRuleNisi := False
+        courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefPermitted]
+
+example :
+    ¬ Rule27TimeReliefPermitted
+      { partiesAgreeToTimeRelief := False
+        timeLimitWithinRuleOrCourtOrderScope := True
+        noticeOfApplication := False
+        goodCauseShown := True
+        applicationAfterOriginalExpiry := False
+        courtGrantsExtensionOrAbridgement := False
+        courtRecallsExpiryConsequences := False
+        courtVariesOrCancelsExpiryConsequences := False
+        nonComplianceToBeCondoned := False
+        courtCondonesNonCompliance := False
+        ruleNisiDischargedByApplicantDefault := False
+        courtOrJudgeRevivesRuleNisi := False
+        courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefPermitted]
+
+example :
+    ¬ Rule27TimeReliefPermitted
+      { partiesAgreeToTimeRelief := False
+        timeLimitWithinRuleOrCourtOrderScope := True
+        noticeOfApplication := True
+        goodCauseShown := False
+        applicationAfterOriginalExpiry := False
+        courtGrantsExtensionOrAbridgement := False
+        courtRecallsExpiryConsequences := False
+        courtVariesOrCancelsExpiryConsequences := False
+        nonComplianceToBeCondoned := False
+        courtCondonesNonCompliance := False
+        ruleNisiDischargedByApplicantDefault := False
+        courtOrJudgeRevivesRuleNisi := False
+        courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefPermitted]
+
+example :
+    ¬ Rule27CondonationPermitted
+      { partiesAgreeToTimeRelief := False
+        timeLimitWithinRuleOrCourtOrderScope := True
+        noticeOfApplication := True
+        goodCauseShown := True
+        applicationAfterOriginalExpiry := False
+        courtGrantsExtensionOrAbridgement := False
+        courtRecallsExpiryConsequences := False
+        courtVariesOrCancelsExpiryConsequences := False
+        nonComplianceToBeCondoned := False
+        courtCondonesNonCompliance := False
+        ruleNisiDischargedByApplicantDefault := False
+        courtOrJudgeRevivesRuleNisi := False
+        courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27CondonationPermitted]
+
 def Rule28WithinExpiry
     (expiryDate : Option GregorianDate) (completionDate : GregorianDate) : Bool :=
   match expiryDate with
