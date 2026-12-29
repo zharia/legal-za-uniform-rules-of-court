@@ -322,6 +322,219 @@ theorem form16B_field_catalogue_has_no_duplicate_fields :
     form16BFields.Nodup := by decide
 
 
+
+/-! ## Rule 54 / Form 16B field-level alignment — GN R.7531/2026
+
+The 39-field catalogue is now linked to the Rule 54 subpoena predicate. The
+Gazette form does not label a DPP-contact field or an audiovisual-coordinator
+contact field. Rule 54(8)(d)(iv)–(v) nevertheless requires those details; the
+alignment therefore requires a separate DPP contact supplement, and a separate
+coordinator contact supplement when audiovisual testimony is authorised.
+-/
+
+structure Rule54Form16BAlignment2026 where
+  subpoena : Rule54CriminalSubpoena2026
+  fieldsPresent : List Form16BField
+  divisionCaseAndCourtLocationFieldsCompleted : Prop
+  courtroomDateTimeAndPhysicalAddressFieldsCompleted : Prop
+  uniqueReferencePoliceStationAndCASFieldsCompleted : Prop
+  accusedOffenceAndWitnessIdentityFieldsCompleted : Prop
+  childWitness : Prop
+  guardianOrAppropriateAdultDetailsCompleted : Prop
+  witnessContactDetailsCompleted : Prop
+  productionItemsOrNoProductionMarked : Prop
+  witnessRightsAndConsequencesCompleted : Prop
+  stateAdvocateCourtManagerAndInvestigatingOfficerContactsCompleted : Prop
+  explanationAndReceiptFieldsCompleted : Prop
+  returnOfServiceFieldsCompleted : Prop
+  substituteServiceDetailsCompleted : Prop
+  affixingAndPriorAttemptDetailsCompleted : Prop
+  dppContactSupplementProvided : Prop
+  audiovisualCoordinatorContactSupplementProvided : Prop
+
+def ValidRule54Form16BAlignment2026
+    (a : Rule54Form16BAlignment2026) : Prop :=
+  ValidRule54CriminalSubpoena2026 a.subpoena ∧
+  a.fieldsPresent = form16BFields ∧
+  a.divisionCaseAndCourtLocationFieldsCompleted ∧
+  a.courtroomDateTimeAndPhysicalAddressFieldsCompleted ∧
+  a.uniqueReferencePoliceStationAndCASFieldsCompleted ∧
+  a.accusedOffenceAndWitnessIdentityFieldsCompleted ∧
+  (a.childWitness → a.guardianOrAppropriateAdultDetailsCompleted) ∧
+  a.witnessContactDetailsCompleted ∧
+  a.productionItemsOrNoProductionMarked ∧
+  a.witnessRightsAndConsequencesCompleted ∧
+  a.stateAdvocateCourtManagerAndInvestigatingOfficerContactsCompleted ∧
+  a.explanationAndReceiptFieldsCompleted ∧
+  a.returnOfServiceFieldsCompleted ∧
+  (a.subpoena.serviceMethod = .deliveryToPersonAtLeast16AtResidenceOrWork →
+    a.substituteServiceDetailsCompleted) ∧
+  (a.subpoena.serviceMethod = .affixedToOuterOrPrincipalDoor →
+    a.affixingAndPriorAttemptDetailsCompleted) ∧
+  a.dppContactSupplementProvided ∧
+  a.subpoena.DPPNameAndContactIncluded ∧
+  (a.subpoena.courtAuthorisedAudiovisualTestimony →
+    (a.audiovisualCoordinatorContactSupplementProvided ∧
+      a.subpoena.audiovisualCoordinatorContactIncluded ∧
+      a.subpoena.audiovisualLinkSentWhenAuthorised ∧
+      a.subpoena.proofOfLinkAndAnyResponseSubmitted))
+
+def rule54Form16BAlignmentFixture : Rule54Form16BAlignment2026 :=
+  { subpoena :=
+      { issuer := .directorOfPublicProsecutions
+        issuedFromRegistrarOffice := True
+        directedToSheriff := True
+        deliveredToSheriffForService := True
+        sufficientCopiesForPersonsServed := True
+        privateProsecution := False
+        privateProsecutionCostsPaid := False
+        substantiallyCorrespondsWithForm16B := True
+        serviceMethod := .personal
+        substituteRecipientApparentlyAtLeast16 := False
+        substituteRecipientApparentlyResidesOrWorksThere := False
+        premisesKeptClosedToPreventService := False
+        serviceBetweenSevenAndNineteenWherePossible := True
+        witnessRequestsOriginal := False
+        originalExhibitedToWitness := False
+        returnOfServiceSpecifiesMethod := True
+        agreedCopyTransmission := none
+        witnessAgreedToCopyTransmission := False
+        agreedCopyTransmissionProofAttached := False
+        returnAndOriginalFiledInDocketOrWithRegistrar := True
+        requiredServiceCircumstancesRecorded := True
+        uniqueCourtReferenceAndCaseNumber := True
+        appearanceDateTimeCourtAddressAndCourtroom := True
+        section158InformationIncluded := True
+        DPPNameAndContactIncluded := True
+        nonComplianceConsequencesIncluded := True
+        courtAuthorisedAudiovisualTestimony := False
+        audiovisualLinkSentWhenAuthorised := False
+        audiovisualCoordinatorContactIncluded := False
+        proofOfLinkAndAnyResponseSubmitted := False }
+    fieldsPresent := form16BFields
+    divisionCaseAndCourtLocationFieldsCompleted := True
+    courtroomDateTimeAndPhysicalAddressFieldsCompleted := True
+    uniqueReferencePoliceStationAndCASFieldsCompleted := True
+    accusedOffenceAndWitnessIdentityFieldsCompleted := True
+    childWitness := False
+    guardianOrAppropriateAdultDetailsCompleted := False
+    witnessContactDetailsCompleted := True
+    productionItemsOrNoProductionMarked := True
+    witnessRightsAndConsequencesCompleted := True
+    stateAdvocateCourtManagerAndInvestigatingOfficerContactsCompleted := True
+    explanationAndReceiptFieldsCompleted := True
+    returnOfServiceFieldsCompleted := True
+    substituteServiceDetailsCompleted := False
+    affixingAndPriorAttemptDetailsCompleted := False
+    dppContactSupplementProvided := True
+    audiovisualCoordinatorContactSupplementProvided := False }
+
+theorem rule54_form16b_alignment_uses_all_catalogued_fields
+    (a : Rule54Form16BAlignment2026)
+    (h : ValidRule54Form16BAlignment2026 a) :
+    a.fieldsPresent = form16BFields :=
+  h.2.1
+
+theorem rule54_form16b_alignment_requires_dpp_contact_supplement
+    (a : Rule54Form16BAlignment2026)
+    (h : ValidRule54Form16BAlignment2026 a) :
+    a.dppContactSupplementProvided := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hDpp, _, _⟩
+  exact hDpp
+
+theorem rule54_form16b_alignment_requires_coordinator_contact_when_audiovisual_authorised
+    (a : Rule54Form16BAlignment2026)
+    (h : ValidRule54Form16BAlignment2026 a)
+    (ha : a.subpoena.courtAuthorisedAudiovisualTestimony) :
+    a.audiovisualCoordinatorContactSupplementProvided := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hav⟩
+  exact (hav ha).1
+
+example : ValidRule54Form16BAlignment2026
+    rule54Form16BAlignmentFixture := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ¬ ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      dppContactSupplementProvided := False } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      subpoena := { rule54Form16BAlignmentFixture.subpoena with
+        courtAuthorisedAudiovisualTestimony := True
+        audiovisualLinkSentWhenAuthorised := True
+        audiovisualCoordinatorContactIncluded := True
+        proofOfLinkAndAnyResponseSubmitted := True }
+      audiovisualCoordinatorContactSupplementProvided := True } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ¬ ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      subpoena := { rule54Form16BAlignmentFixture.subpoena with
+        courtAuthorisedAudiovisualTestimony := True
+        audiovisualLinkSentWhenAuthorised := True
+        audiovisualCoordinatorContactIncluded := True
+        proofOfLinkAndAnyResponseSubmitted := True }
+      audiovisualCoordinatorContactSupplementProvided := False } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      subpoena := { rule54Form16BAlignmentFixture.subpoena with
+        serviceMethod := .deliveryToPersonAtLeast16AtResidenceOrWork
+        substituteRecipientApparentlyAtLeast16 := True
+        substituteRecipientApparentlyResidesOrWorksThere := True }
+      substituteServiceDetailsCompleted := True } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ¬ ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      subpoena := { rule54Form16BAlignmentFixture.subpoena with
+        serviceMethod := .deliveryToPersonAtLeast16AtResidenceOrWork
+        substituteRecipientApparentlyAtLeast16 := True
+        substituteRecipientApparentlyResidesOrWorksThere := True }
+      substituteServiceDetailsCompleted := False } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      subpoena := { rule54Form16BAlignmentFixture.subpoena with
+        serviceMethod := .affixedToOuterOrPrincipalDoor
+        premisesKeptClosedToPreventService := True }
+      affixingAndPriorAttemptDetailsCompleted := True } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ¬ ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      subpoena := { rule54Form16BAlignmentFixture.subpoena with
+        serviceMethod := .affixedToOuterOrPrincipalDoor
+        premisesKeptClosedToPreventService := True }
+      affixingAndPriorAttemptDetailsCompleted := False } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      childWitness := True
+      guardianOrAppropriateAdultDetailsCompleted := True } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+example : ¬ ValidRule54Form16BAlignment2026
+    { rule54Form16BAlignmentFixture with
+      childWitness := True
+      guardianOrAppropriateAdultDetailsCompleted := False } := by
+  simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
 /-! ## Department-hosted form currency audit
 
 The Department portal's 19 linked PDFs are not a uniform current-form set.
