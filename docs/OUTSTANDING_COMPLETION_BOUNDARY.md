@@ -1213,3 +1213,11 @@ Rule 60(3) now models the alternative route as discretionary: exception grounds 
 ## 29 December 2026 — Rules 60–61 discretion and cost corrections validated
 
 Rule 60(3) now constrains an alternative translation only when the court actually admits it; an exception does not compel admission, and the alternative must be certified correct by a competent translator. Rule 61(3) now applies cost allocation only when interpreter services are employed, identifies official-language evidence and the representative's request separately, and preserves a different court order. Rule 61 no-service, party-cost and court-override boundaries have regression witnesses. Seven-module Lean passed #52534525436; exact 3,205-declaration provenance/source consistency/Pages/browser checks passed #52534588612. Rules 60–61 remain Partial pending full source/version and adversarial review.
+
+## 29 December 2026 — Rule 62 repair and full CI recovery
+
+Rule 62's negative witness for unsuitable reproduction paper was moved after the Rule 62 predicate and fixture, eliminating the forward-reference compile failure. The Rule 62 provenance group now has one correct declaration count and an explicit source link to the Rule 62 heading at source line 5813. TrialAndRemedialModels provenance line references were checked against the current source. The exact declaration guard is 3,207. Seven-module Lean passed #52535776161; complete exact-provenance, source-consistency, Pages and browser acceptance passed #52536181606. Rule 62 remains Partial: historical source proof, complete exceptions, electronic-document interaction and independent legal review remain open.
+
+## 29 December 2026 — Rule 54/Form 16B alignment validation
+
+The six-declaration Form 16B alignment model links all 39 catalogue fields to the Rule 54 subpoena predicate and requires separate DPP and conditional audiovisual-coordinator contact supplements, plus conditional child-witness, substitute-service and affixing details. Lean passed #52535776161 and exact provenance/source consistency/Pages/browser checks passed #52536181606. Rule 54 remains Partial: complete historical source/version proof, service and return edge cases, legal interpretation of the Rule/Form mismatch and independent review remain open.
