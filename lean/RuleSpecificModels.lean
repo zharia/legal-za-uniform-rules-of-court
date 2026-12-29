@@ -8600,12 +8600,10 @@ theorem rule27_extension_may_be_granted_after_expiry_on_good_cause
     a.applicationAfterOriginalExpiry ∧ a.goodCauseShown :=
   ⟨h.2, h.1.2.2⟩
 
-def Rule28WithinCourtDays
-    (subrule amount : Nat) (triggerDate completionDate : GregorianDate) : Bool :=
-  match countSouthAfricanDeadlineDays
-      (ruleCourtDayDeadlineSpecification 28 subrule amount "Rule 28 prescribed period")
-      triggerDate completionDate with
-  | some countedDays => decide (countedDays ≤ amount)
+def Rule28WithinExpiry
+    (expiryDate : Option GregorianDate) (completionDate : GregorianDate) : Bool :=
+  match expiryDate with
+  | some deadline => gregorianDateOnOrBefore completionDate deadline
   | none => false
 
 structure Rule28AmendmentProcedure where
@@ -8648,14 +8646,14 @@ def Rule28NoticeCompliant (a : Rule28AmendmentProcedure) : Prop :=
 
 def Rule28ObjectionCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.writtenObjectionDelivered →
-    (Rule28WithinCourtDays 2 10 a.noticeDeliveryDate a.objectionDeliveryDate = true ∧
+    (Rule28WithinExpiry (rule28ObjectionExpiry a.noticeDeliveryDate) a.objectionDeliveryDate = true ∧
       a.objectionGroundsClearlyAndConciselyStated ∧
       (a.partyWishesToProceedAfterObjection →
-        Rule28WithinCourtDays 4 10 a.objectionDeliveryDate a.leaveApplicationDate = true))
+        Rule28WithinExpiry (rule28LeaveApplicationExpiry a.objectionDeliveryDate) a.leaveApplicationDate = true))
 
 def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
   (a.noObjectionDelivered ∧ a.objectionPeriodExpired) →
-    Rule28WithinCourtDays 5 10 a.objectionPeriodExpiryDate a.amendmentEffectedDate = true
+    Rule28WithinExpiry (rule28UnopposedAmendmentExpiry a.objectionPeriodExpiryDate) a.amendmentEffectedDate = true
 
 def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
   a.noObjectionDelivered ∧ a.objectionPeriodExpired
@@ -8670,7 +8668,7 @@ def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Pro
     ((a.courtOtherwiseDirectsAuthorisedTiming →
         a.courtDirectedAuthorisedTimingComplied) ∧
       (¬ a.courtOtherwiseDirectsAuthorisedTiming →
-        Rule28WithinCourtDays 6 10 a.courtAuthorisationDate a.courtAmendmentEffectedDate = true) ∧
+        Rule28WithinExpiry (rule28CourtAuthorisedAmendmentExpiry a.courtAuthorisationDate) a.courtAmendmentEffectedDate = true) ∧
       (a.courtOtherwiseDirectsPageDelivery →
         a.courtDirectedPageDeliveryComplied) ∧
       (¬ a.courtOtherwiseDirectsPageDelivery → a.amendedPagesDelivered))
@@ -8680,7 +8678,7 @@ def Rule28ConsequentialAdjustmentCompliant (a : Rule28AmendmentProcedure) : Prop
     (a.courtDeterminesOtherAdjustmentPeriod →
       a.consequentialAdjustmentWithinCourtDeterminedPeriod) ∧
     (¬ a.courtDeterminesOtherAdjustmentPeriod →
-      Rule28WithinCourtDays 8 15 a.amendmentEffectedDate a.consequentialAdjustmentDate = true)
+      Rule28WithinExpiry (rule28ConsequentialAdjustmentExpiry a.amendmentEffectedDate) a.consequentialAdjustmentDate = true)
 
 def Rule28GeneralLeaveCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.courtGrantsLeaveBeforeJudgment →
@@ -8697,28 +8695,21 @@ theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days
     (a : Rule28AmendmentProcedure)
     (h : Rule28UnopposedAmendmentPermitted a)
     (hno : a.noObjectionDelivered ∧ a.objectionPeriodExpired) :
-    Rule28WithinCourtDays 5 10 a.objectionPeriodExpiryDate a.amendmentEffectedDate = true :=
+    Rule28WithinExpiry (rule28UnopposedAmendmentExpiry a.objectionPeriodExpiryDate) a.amendmentEffectedDate = true :=
   h hno
 
-example : Rule28WithinCourtDays 2 10
-    { year := 2026, month := 2, day := 2 }
+example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, day := 2 })
     { year := 2026, month := 2, day := 16 } = true := by
   native_decide
 
-example : Rule28WithinCourtDays 2 10
-    { year := 2026, month := 2, day := 2 }
+example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, day := 2 })
     { year := 2026, month := 2, day := 17 } = false := by
   native_decide
 
-def rule29TrialNoticeDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 29 2 10
-    "date registrar notifies the party that applied for the trial date"
-
 def Rule29TrialNoticeDateTimely
     (notificationDate noticeDeliveryDate : GregorianDate) : Bool :=
-  match countSouthAfricanDeadlineDays rule29TrialNoticeDeadlineSpecification
-      notificationDate noticeDeliveryDate with
-  | some countedDays => decide (countedDays ≤ 10)
+  match rule29TrialSetDownNoticeExpiry notificationDate with
+  | some deadline => gregorianDateOnOrBefore noticeDeliveryDate deadline
   | none => false
 
 structure Rule29PleadingsClosureFacts where
