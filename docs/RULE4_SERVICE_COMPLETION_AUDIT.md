@@ -61,3 +61,18 @@ No country-specific foreign-law conclusion, State-service statute content, or ot
 5. Integrated proof-flow tests from service event through proof delivery, filing triggers, incoming request returns and Form J.
 6. Lean build, unfinished-proof/axiom guard, exact provenance guard and source-consistency checks passing.
 7. Rule 4 remains **Partial** until all gates are evidenced.
+
+
+## Canonical Lean model inspection — 29 December 2026
+
+The existing implementation in `lean/SouthAfricanUniformRules.lean` was inspected directly against the clause table above. This is a source-fidelity review, not a compilation result. It identifies concrete omissions that must be fixed before the existing model can be treated as a faithful Rule 4 implementation:
+
+- `ServiceEvent` represents the 07:00–19:00 requirement as an integer hour and currently accepts any out-of-window hour whenever `circumstancesPreventedPreferredServiceHours` is supplied. The source says “as near as possible”; it does not state this Boolean safe-harbour. Replace the broad exception with a source-faithful representation that records the service time and the facts supporting proximity, without inventing a legal threshold.
+- `Rule4ServiceParticulars` collapses the Rule 4(1)(a)(i) guardian, tutor, curator and like-representative alternatives into one field. It also does not distinguish a minor from another person under legal disability. Model the stated recipient alternatives and preserve the source's disjunction.
+- The residence/business method does not encode the multi-occupant-building definition or its hotel, boarding-house, hostel and similar-residential-building exception.
+- The partnership/association fallback is a single undifferentiated proposition; it does not retain the separate partner, proprietor, chairperson and secretary recipient alternatives or the requirement that the manner be one set forth in Rule 4.
+- The local-authority/statutory-body method is one generic officer flag. It does not distinguish the municipal-manager's office route from the secretary/similar-officer/board-or-committee-member route, nor retain the alternative “manner provided by law” branch.
+- No predicate in the inspected Rule 4 block models the return-detail proviso's exact five-method scope, the Rule 4(1)(d) proof-instrument alternatives, or the independent Rule 4(6A)(b)(i)–(iv) filing triggers.
+- The inspected Rule 4 block contains no clause-level model for Rule 4(2)–(5), (7)–(15). The existing generic foreign-service flags and three-way domestic proof enumeration are not substitutes for the foreign route, certificate, incoming-request, return-bundle and cost-certification structures specified in this audit.
+
+These are implementation defects/omissions established by comparing the current Lean declarations with the transcription in `Uniform-Rules-of-Court.md`; they are not resolved by the existing generic model summary. The next Rule 4 code increment must address them in the canonical model, add meaningful positive/negative/boundary witnesses, and refresh declaration provenance. Until then Rule 4 remains **Partial**.
