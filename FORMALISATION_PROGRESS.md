@@ -2296,3 +2296,13 @@ Extended the Rule 50 model beyond the previously completed subrule (4) set-down 
 **Validation:** Lean compilation, unfinished-proof/axiom guard, exact provenance validation and Pages checks are pending for the new commit sequence. No claim of successful validation is made yet.
 
 **Remaining Rule 50 work:** verify the exact current and historical branches for record copies, record formatting/content/certification, formal-document omission, party-agreed omissions, special-case records, heads-of-argument deadlines/copies, urgent directions and all exceptions; add integrated positive/negative/boundary date tests; reconcile amendment/version evidence; and obtain independent legal review. Rule 50 remains Partial.
+
+## 29 December 2026 — Rule 50 record delivery and omission extension
+
+**Status: In progress — validation pending.**
+
+Added 11 declarations in commit acf9f235745847ffd05a4e712a76d0f4c0256c41. The new current-version record model distinguishes the GN R.6975/2025 e-Justice filed-and-served copy from the offline two-registrar-copy route, and requires registrar-requested additional copies for each judge above two. It also models completeness, indexing, certification and retained record formatting. A separate record-omission model captures the merits exception for formal documents, the no-bearing/written-consent/signed-and-filed conditions for other omissions, the court's power to call for the full original record, and the exclusive-point-of-law special-case route by party agreement.
+
+**Source boundary:** the supplied Rule 50 text at Uniform-Rules-of-Court.md:5042–5165 and GN R.6975/2025 already directly listed in AMENDMENT_REGISTER.md and summarised in CURRENT_RULE_SOURCE_BASELINE.md. No new source introduced.
+
+The provenance index and exact declaration guard have been updated to **3,120 declarations**. The new Lean and Pages workflows are pending; the preceding Rule 50 prosecution/hearing model's Lean workflow passed on commit 8160d1d2ffea59e717b5cee474fe31d8e4e018d2. Rule 50 remains Partial. Outstanding work includes historical copy/version reconciliation, detailed copy-count and format negative/boundary tests, heads-of-argument deadlines/copies, urgent directions, amendment-chain proof, integrated date regressions and independent legal review.
