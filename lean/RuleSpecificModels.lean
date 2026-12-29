@@ -14197,7 +14197,7 @@ theorem rule52_current_section319_record_has_one_certified_sca_copy
     (hreserved : r.reservedQuestionUnderSection319) :
     r.oneCertifiedCopyToSupremeCourtOfAppealForSection319 :=
   by
-    rcases h with ⟨_, _, hsection319, _⟩
+    rcases h with ⟨_, _, hsection319, _, _⟩
     exact (hsection319 hreserved).1
 
 theorem rule52_current_sections316_318_require_six_sca_copies
@@ -14206,7 +14206,7 @@ theorem rule52_current_sections316_318_require_six_sca_copies
     (happeal : r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318) :
     r.sixCopiesToSupremeCourtOfAppealForSections316Or318 :=
   by
-    rcases h with ⟨_, hsections316Or318, _, _⟩
+    rcases h with ⟨_, hsections316Or318, _, _, _⟩
     exact (hsections316Or318 happeal).1
 
 
@@ -14224,13 +14224,16 @@ example : Rule52CurrentRecordTransmissionCompliant
        oneCertifiedCopyToSupremeCourtOfAppealForSection319 := True
        oneCopyToStateForSection319 := True
        appellantAndStateAgreeToAbbreviatedRecord := False
+       abbreviatedRecordUsed := False
        abbreviatedRecordContainsOnlyAgreedSufficientParts := False
        abbreviatedRecordCopyCertified := False
        supremeCourtMayRequireWholeRecord := True
        appellantRequestsRecordCopy := True
        appellantPaysPrescribedCopyFee := True
+       questionArisesAsToInabilityToPay := False
        registrarDeterminesAppellantUnableToPay := False
        registrarDecisionOnInabilityIsFinal := False
+       appellantReceivesCopiesWithoutFee := False
        appellantReceivesOrdinaryRecordCopiesForSections316Or318 := False
        appellantReceivesElectronicRecordCopyForSection319 := True
        appellantIncarcerated := True
@@ -14251,13 +14254,16 @@ example : Rule52CurrentRecordTransmissionCompliant
        oneCertifiedCopyToSupremeCourtOfAppealForSection319 := False
        oneCopyToStateForSection319 := False
        appellantAndStateAgreeToAbbreviatedRecord := False
+       abbreviatedRecordUsed := False
        abbreviatedRecordContainsOnlyAgreedSufficientParts := False
        abbreviatedRecordCopyCertified := False
        supremeCourtMayRequireWholeRecord := False
        appellantRequestsRecordCopy := True
        appellantPaysPrescribedCopyFee := True
+       questionArisesAsToInabilityToPay := False
        registrarDeterminesAppellantUnableToPay := False
        registrarDecisionOnInabilityIsFinal := False
+       appellantReceivesCopiesWithoutFee := False
        appellantReceivesOrdinaryRecordCopiesForSections316Or318 := True
        appellantReceivesElectronicRecordCopyForSection319 := False
        appellantIncarcerated := False
@@ -14278,13 +14284,16 @@ example : ¬ Rule52CurrentRecordTransmissionCompliant
        oneCertifiedCopyToSupremeCourtOfAppealForSection319 := False
        oneCopyToStateForSection319 := False
        appellantAndStateAgreeToAbbreviatedRecord := False
+       abbreviatedRecordUsed := False
        abbreviatedRecordContainsOnlyAgreedSufficientParts := False
        abbreviatedRecordCopyCertified := False
        supremeCourtMayRequireWholeRecord := False
        appellantRequestsRecordCopy := False
        appellantPaysPrescribedCopyFee := False
+       questionArisesAsToInabilityToPay := False
        registrarDeterminesAppellantUnableToPay := False
        registrarDecisionOnInabilityIsFinal := False
+       appellantReceivesCopiesWithoutFee := False
        appellantReceivesOrdinaryRecordCopiesForSections316Or318 := False
        appellantReceivesElectronicRecordCopyForSection319 := False
        appellantIncarcerated := False
@@ -21344,5 +21353,128 @@ example : ¬ ValidRule52Section319AbbreviationAndWholeRecord2026
   simp [ValidRule52Section319AbbreviationAndWholeRecord2026]
 
 
+
+
+/-! Rule 52 fee and abbreviated-record branch regressions. -/
+
+example : Rule52CurrentAppellantCopyFeeCompliant
+    ({ appealGrantedUnderSection316 := False
+       appealNotedUnderSection318 := False
+       reservedQuestionUnderSection319 := True
+       sixCopiesToSupremeCourtOfAppealForSections316Or318 := False
+       oneOfSixCopiesCertifiedForSections316Or318 := False
+       stateReceivesCopiesAsNecessaryForSections316Or318 := False
+       oneCertifiedCopyToSupremeCourtOfAppealForSection319 := True
+       oneCopyToStateForSection319 := True
+       appellantAndStateAgreeToAbbreviatedRecord := False
+       abbreviatedRecordUsed := False
+       abbreviatedRecordContainsOnlyAgreedSufficientParts := False
+       abbreviatedRecordCopyCertified := False
+       supremeCourtMayRequireWholeRecord := False
+       appellantRequestsRecordCopy := True
+       appellantPaysPrescribedCopyFee := False
+       questionArisesAsToInabilityToPay := True
+       registrarDeterminesAppellantUnableToPay := True
+       registrarDecisionOnInabilityIsFinal := True
+       appellantReceivesCopiesWithoutFee := True
+       appellantReceivesOrdinaryRecordCopiesForSections316Or318 := False
+       appellantReceivesElectronicRecordCopyForSection319 := True
+       appellantIncarcerated := False
+       hardCopyServedOnCorrectionalCentreHead := False
+       correctionalCentreHeadHandsRecordToAppellant := False
+       trialCourtWasCircuitLocalDivision := False
+       recordsHeldByDivisionRegistrar := False
+       circuitRecordRegistrarIsCustodianDivisionRegistrar := False } : Rule52SupremeCourtAppealCurrent2026) := by
+  simp [Rule52CurrentAppellantCopyFeeCompliant]
+
+example : ¬ Rule52CurrentAppellantCopyFeeCompliant
+    ({ appealGrantedUnderSection316 := False
+       appealNotedUnderSection318 := False
+       reservedQuestionUnderSection319 := True
+       sixCopiesToSupremeCourtOfAppealForSections316Or318 := False
+       oneOfSixCopiesCertifiedForSections316Or318 := False
+       stateReceivesCopiesAsNecessaryForSections316Or318 := False
+       oneCertifiedCopyToSupremeCourtOfAppealForSection319 := True
+       oneCopyToStateForSection319 := True
+       appellantAndStateAgreeToAbbreviatedRecord := False
+       abbreviatedRecordUsed := False
+       abbreviatedRecordContainsOnlyAgreedSufficientParts := False
+       abbreviatedRecordCopyCertified := False
+       supremeCourtMayRequireWholeRecord := False
+       appellantRequestsRecordCopy := True
+       appellantPaysPrescribedCopyFee := False
+       questionArisesAsToInabilityToPay := True
+       registrarDeterminesAppellantUnableToPay := True
+       registrarDecisionOnInabilityIsFinal := False
+       appellantReceivesCopiesWithoutFee := True
+       appellantReceivesOrdinaryRecordCopiesForSections316Or318 := False
+       appellantReceivesElectronicRecordCopyForSection319 := True
+       appellantIncarcerated := False
+       hardCopyServedOnCorrectionalCentreHead := False
+       correctionalCentreHeadHandsRecordToAppellant := False
+       trialCourtWasCircuitLocalDivision := False
+       recordsHeldByDivisionRegistrar := False
+       circuitRecordRegistrarIsCustodianDivisionRegistrar := False } : Rule52SupremeCourtAppealCurrent2026) := by
+  simp [Rule52CurrentAppellantCopyFeeCompliant]
+
+example : Rule52CurrentRecordTransmissionCompliant
+    ({ appealGrantedUnderSection316 := True
+       appealNotedUnderSection318 := False
+       reservedQuestionUnderSection319 := False
+       sixCopiesToSupremeCourtOfAppealForSections316Or318 := True
+       oneOfSixCopiesCertifiedForSections316Or318 := True
+       stateReceivesCopiesAsNecessaryForSections316Or318 := True
+       oneCertifiedCopyToSupremeCourtOfAppealForSection319 := False
+       oneCopyToStateForSection319 := False
+       appellantAndStateAgreeToAbbreviatedRecord := True
+       abbreviatedRecordUsed := True
+       abbreviatedRecordContainsOnlyAgreedSufficientParts := True
+       abbreviatedRecordCopyCertified := True
+       supremeCourtMayRequireWholeRecord := True
+       appellantRequestsRecordCopy := False
+       appellantPaysPrescribedCopyFee := False
+       questionArisesAsToInabilityToPay := False
+       registrarDeterminesAppellantUnableToPay := False
+       registrarDecisionOnInabilityIsFinal := False
+       appellantReceivesCopiesWithoutFee := False
+       appellantReceivesOrdinaryRecordCopiesForSections316Or318 := False
+       appellantReceivesElectronicRecordCopyForSection319 := False
+       appellantIncarcerated := False
+       hardCopyServedOnCorrectionalCentreHead := False
+       correctionalCentreHeadHandsRecordToAppellant := False
+       trialCourtWasCircuitLocalDivision := False
+       recordsHeldByDivisionRegistrar := False
+       circuitRecordRegistrarIsCustodianDivisionRegistrar := False } : Rule52SupremeCourtAppealCurrent2026) := by
+  simp [Rule52CurrentRecordTransmissionCompliant]
+
+example : ¬ Rule52CurrentRecordTransmissionCompliant
+    ({ appealGrantedUnderSection316 := True
+       appealNotedUnderSection318 := False
+       reservedQuestionUnderSection319 := False
+       sixCopiesToSupremeCourtOfAppealForSections316Or318 := True
+       oneOfSixCopiesCertifiedForSections316Or318 := True
+       stateReceivesCopiesAsNecessaryForSections316Or318 := True
+       oneCertifiedCopyToSupremeCourtOfAppealForSection319 := False
+       oneCopyToStateForSection319 := False
+       appellantAndStateAgreeToAbbreviatedRecord := False
+       abbreviatedRecordUsed := True
+       abbreviatedRecordContainsOnlyAgreedSufficientParts := True
+       abbreviatedRecordCopyCertified := True
+       supremeCourtMayRequireWholeRecord := True
+       appellantRequestsRecordCopy := False
+       appellantPaysPrescribedCopyFee := False
+       questionArisesAsToInabilityToPay := False
+       registrarDeterminesAppellantUnableToPay := False
+       registrarDecisionOnInabilityIsFinal := False
+       appellantReceivesCopiesWithoutFee := False
+       appellantReceivesOrdinaryRecordCopiesForSections316Or318 := False
+       appellantReceivesElectronicRecordCopyForSection319 := False
+       appellantIncarcerated := False
+       hardCopyServedOnCorrectionalCentreHead := False
+       correctionalCentreHeadHandsRecordToAppellant := False
+       trialCourtWasCircuitLocalDivision := False
+       recordsHeldByDivisionRegistrar := False
+       circuitRecordRegistrarIsCustodianDivisionRegistrar := False } : Rule52SupremeCourtAppealCurrent2026) := by
+  simp [Rule52CurrentRecordTransmissionCompliant]
 
 end SouthAfricanUniformRules
