@@ -39,3 +39,15 @@
 - Refine trial disposition and the one-paying-absolves-others cost consequences.
 - Add adversarial witnesses for each clause and cost route.
 - Reconcile Rule 10's source/version status only against the repository's existing source documentation.
+
+
+## Executable correction — 29 December 2026
+
+The Rule 10 model now:
+- uses the source's “one or more” entitlement test for proposed plaintiffs rather than requiring every plaintiff to be separately entitled;
+- gives plaintiff and defendant joinder a typed four-way relationship mode (joint, joint and several, separate, alternative);
+- separates parties entitled to judgment from parties for whom absolution is appropriate, allowing both outcomes where the joined action requires them;
+- records the other-party recipient of joinder costs; and
+- makes the one-paying-absolves-others consequence explicit for both defendant-cost and plaintiff-cost joint/several orders.
+
+Positive/negative witnesses have been added for the corrected entitlement and cost consequences. The integrated Lean build for the correction is pending.
