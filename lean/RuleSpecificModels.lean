@@ -12793,45 +12793,93 @@ theorem rule66_writ_requires_no_renewal_before_full_satisfaction
     ¬ w.judgmentSatisfiedInFull ∧ w.executionConsistentWithPrescriptionAct :=
   ⟨h.2.1, h.2.2⟩
 
+inductive Rule67AScale where
+  | A
+  | B
+  | C
+  deriving DecidableEq, Repr
+
+/-- Rule 67A(2) lists considerations the court may have regard to. The list
+    type deliberately permits no factor, one factor or any combination; it
+    does not turn a discretionary list into a mandatory checklist. -/
+inductive Rule67ACostsFactor where
+  | rule41A
+  | nonComplianceWithRules30A37And37A
+  | prolixDraftingUnnecessaryAnnexuresOrProcedures
+  | unnecessaryEvidenceCrossExaminationOrArgumentTime
+  | litigationConductAndPersonalCostsAgainstRepresentative
+  | suitabilityForMagistratesCourt
+  deriving DecidableEq, Repr
+
 structure Rule67ACostsAwardAndTaxation where
   courtHasAwardedCosts : Prop
+  partyPartyFeesOrDisbursementsIncludedInBill : Prop
+  partyPartyBillSubmittedForTaxation : Prop
   partyPartyFeesTaxedUnderRules69And70 : Prop
+  taxationByTaxingMasterUnderRules69And70 : Prop
+  attorneyFeesClaimed : Prop
   attorneyFeesUnderRule70 : Prop
+  appearingAttorneyFeesClaimed : Prop
+  appearingAttorneyFeesUnderRules69And70WhereApplicable : Prop
+  advocateFeesClaimed : Prop
   advocateFeesUnderRule69 : Prop
+  section34AdvocateOrdinaryAttorneyWorkClaimed : Prop
   advocateOrdinaryAttorneyWorkUnderRule70 : Prop
-  orderConsidersRule41AAndNonCompliance : Prop
-  orderConsidersProlixityAndUnnecessaryEvidence : Prop
-  orderConsidersLegalRepresentativeConduct : Prop
-  orderConsidersMagistratesCourtAppropriateness : Prop
-  costsOrderSpecifiesRule69Scale : Prop
-  scaleAAppliesIfNoScaleSpecified : Prop
+  costsFactorsCourtMayConsider : List Rule67ACostsFactor
+  costsOrderScaleSpecified : Option Rule67AScale
+  scaleApplied : Rule67AScale
   scaleSelectedByComplexityAndValueOrImportance : Prop
-  courtIdentifiesUrgentPortionsOnApplication : Prop
-  courtAllowsMultipleLegalRepresentativesOnApplication : Prop
+  applicationByAnyPartyForUrgentPortions : Prop
+  urgentPortionsIndicated : Prop
+  applicationByAnyPartyForMultiplePractitionerFees : Prop
+  moreThanOneEligiblePractitionerAppears : Prop
+  multiplePractitionerFeesAllowed : Prop
+  multiplePractitionerFeesScaleSpecified : Option Rule67AScale
+  tariffItemRequiresDiscretion : Prop
   taxingMasterMayConsiderLpcGuidelines : Prop
 
 def Rule67ACostsTariffCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
-  c.courtHasAwardedCosts →
-    ((c.attorneyFeesUnderRule70 ∧ c.advocateFeesUnderRule69) ∧
-      (c.advocateOrdinaryAttorneyWorkUnderRule70))
+  (c.partyPartyFeesOrDisbursementsIncludedInBill → c.courtHasAwardedCosts) ∧
+  (c.attorneyFeesClaimed → c.attorneyFeesUnderRule70) ∧
+  (c.appearingAttorneyFeesClaimed →
+    c.appearingAttorneyFeesUnderRules69And70WhereApplicable) ∧
+  (c.advocateFeesClaimed → c.advocateFeesUnderRule69) ∧
+  (c.section34AdvocateOrdinaryAttorneyWorkClaimed →
+    c.advocateOrdinaryAttorneyWorkUnderRule70) ∧
+  (c.partyPartyBillSubmittedForTaxation →
+    (c.partyPartyFeesTaxedUnderRules69And70 ∧
+      c.taxationByTaxingMasterUnderRules69And70)) ∧
+  (c.urgentPortionsIndicated → c.applicationByAnyPartyForUrgentPortions) ∧
+  (c.multiplePractitionerFeesAllowed →
+    (c.applicationByAnyPartyForMultiplePractitionerFees ∧
+      c.moreThanOneEligiblePractitionerAppears ∧
+      c.multiplePractitionerFeesScaleSpecified.isSome)) ∧
+  (c.taxingMasterMayConsiderLpcGuidelines → c.tariffItemRequiresDiscretion)
 
 def Rule67AScaleDeterminationCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
-  c.costsOrderSpecifiesRule69Scale ∨ c.scaleAAppliesIfNoScaleSpecified
+  c.courtHasAwardedCosts →
+    c.scaleApplied = c.costsOrderScaleSpecified.getD Rule67AScale.A
 
-def Rule67ACostsFactorsConsidered (c : Rule67ACostsAwardAndTaxation) : Prop :=
-  c.orderConsidersRule41AAndNonCompliance ∧
-    c.orderConsidersProlixityAndUnnecessaryEvidence ∧
-    c.orderConsidersLegalRepresentativeConduct ∧
-    c.orderConsidersMagistratesCourtAppropriateness
+/-- Rule 67A(2) is a list of permissive considerations, not a condition that
+    every listed factor must be considered in every costs decision. -/
+def Rule67ARecordedCostsFactorsAreDiscretionary
+    (_c : Rule67ACostsAwardAndTaxation) : Prop := True
 
 theorem rule67a_unspecified_scale_defaults_to_scale_a
     (c : Rule67ACostsAwardAndTaxation)
     (h : Rule67AScaleDeterminationCompliant c)
-    (hunspecified : ¬ c.costsOrderSpecifiesRule69Scale) :
-    c.scaleAAppliesIfNoScaleSpecified := by
-  rcases h with hs | ha
-  · exact False.elim (hunspecified hs)
-  · exact ha
+    (hunspecified : c.costsOrderScaleSpecified = none)
+    (hcosts : c.courtHasAwardedCosts) :
+    c.scaleApplied = Rule67AScale.A := by
+  rw [hunspecified, Option.getD_none] at h
+  exact h hcosts
+
+theorem rule67a_taxing_master_guidelines_are_only_available_for_discretionary_items
+    (c : Rule67ACostsAwardAndTaxation)
+    (h : Rule67ACostsTariffCompliant c)
+    (hguidelines : c.taxingMasterMayConsiderLpcGuidelines) :
+    c.tariffItemRequiresDiscretion := by
+  exact h.2.2.2.2.2.2.2.2.2 hguidelines
 
 
 
