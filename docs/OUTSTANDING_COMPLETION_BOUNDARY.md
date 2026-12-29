@@ -1028,3 +1028,7 @@ Six declarations preserve the historical Witwatersrand Local Division routing an
 ## 29 December 2026 — Rule 49A routing proof correction
 
 Initial Lean validation exposed three failed match-reduction proofs in the version-tagged Rule 49A(1)(c) model. Replaced the rewrites with explicit simplification under the version equality and a named historical-route premise. Commit 792bb9c2bbbbc9ecbf79f89d8ae6c63465362945; revalidation pending. No declarations were added or removed; the exact inventory remains 3,135.
+
+## Handover figures not reconciled to the live repository
+
+The prior handover's 720 source-unit / 394 accepted / 326 unresolved counts, 676-row generator input and 93-row ActRule crosswalk / 75 unmapped rows could not be located in the current repository tree or searchable repository text. They are not accepted as verified current inventory. The canonical project plan in this repository is M0–M9 followed by A1–A8; M0's current object index covers 91 Rule identifiers, 38 active forms, 123 amendment rows and nine Division indexes. M0 remains In progress. The handover figures remain an explicit reconciliation blocker until their exact artefacts can be identified; do not fabricate or backfill them from unrelated inventories.
