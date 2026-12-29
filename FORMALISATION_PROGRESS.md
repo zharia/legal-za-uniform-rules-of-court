@@ -2364,3 +2364,7 @@ Source review of the supplied Rule 51 text and the already documented GN R.6975/
 ## 29 December 2026 — Rule 51 integrated and historical compliance gates
 
 A further Rule 51 code increment added an integrated current-version predicate and theorem requiring the set-down, record-responsibility, written-argument, notice-service and section 309C dimensions to hold together. It also added explicit historical pre-2026 set-down and representation-sensitive record-responsibility theorems. Code commits 6fee0c5e7517c9765f3808639d6892cc14bd1983 and 9de3217009af59a3e8af46a1fd350d2a92442ba5; the subsequent hand-delivery correction remains under validation. Provenance was reconciled in commit 242c734bfea52c7a673060699704d8b81422d715 and the exact count guard raised to **3,155** in e2765ce49e577f3054b1995862ff676e29f57ac2. Rule 51 remains Partial.
+
+## 29 December 2026 — Rule 52 section 319 full-record/default branch
+
+Added a four-declaration supplement in commit 6d59b887732ff01aeaef6a933b6e98b2553b8d6d. It now distinguishes the full-record default where appellant and State have not agreed to abbreviate; the agreed, sufficient and certified abbreviated-record path; the SCA's retained whole-record call-up power; and the obligation to transmit the whole record when called for. The existing six-copy sections 316/318 route is unchanged. Provenance and exact-count guard are updated to **3,159 declarations**. Lean and Pages validation are pending. Rule 52 remains Partial pending historical source/version proof, all copy/fee exceptions and independent review.
