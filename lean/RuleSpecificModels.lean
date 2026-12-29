@@ -23970,6 +23970,47 @@ def rule70AttorneyTariffFixedRateCents
   | .F1 => 82800
   | .F2 => 20800
 
+
+inductive Rule70AttorneyTariffVersion where
+  | July2025Base
+  | November2025GN6753
+  deriving DecidableEq, Repr
+
+def rule70AttorneyTariffRateCents
+    (version : Rule70AttorneyTariffVersion)
+    (item : Rule70AttorneyTariffFixedItem) : Nat :=
+  match version with
+  | .July2025Base => rule70AttorneyTariffFixedRateCents item
+  | .November2025GN6753 =>
+    match item with
+    | .A1Attorney | .A2Attorney | .A3Attorney | .A4Attorney |
+      .A5Attorney | .A6Attorney | .A7Attorney | .A8Attorney |
+      .A9Attorney | .C2Attorney | .D2Attorney => 44000
+    | .A1Candidate | .A2Candidate | .A4Candidate | .A5Candidate |
+      .A6Candidate | .A7Candidate | .A8Candidate | .A9Candidate |
+      .C2Candidate | .D2Candidate => 13700
+    | .B1 | .B3 => 17700
+    | .B2 => 44000
+    | .C1 => 8900
+    | .D1 => 800
+    | .D7 => 200
+    | .F1 => 87400
+    | .F2 => 21900
+
+def rule70TelephoneTimeRateCents
+    (version : Rule70AttorneyTariffVersion) (byAttorney : Bool) : Nat :=
+  match version, byAttorney with
+  | .July2025Base, true => 14000
+  | .July2025Base, false => 4300
+  | .November2025GN6753, true => 14800
+  | .November2025GN6753, false => 4500
+
+def rule70MinimumBillFeeCents
+    (version : Rule70AttorneyTariffVersion) : Nat :=
+  match version with
+  | .July2025Base => 32200
+  | .November2025GN6753 => 35000
+
 def rule70AttorneyTariffFixedUnit
     (item : Rule70AttorneyTariffFixedItem) : Rule70AttorneyTariffUnit :=
   match item with
@@ -24055,6 +24096,7 @@ def rule70FiveMinuteUnits (minutes : Nat) : Nat :=
   (minutes + 4) / 5
 
 structure Rule70AttorneyTariffSpecialConditions where
+  tariffVersion : Rule70AttorneyTariffVersion
   travelOrWaitingFeeClaimed : Prop
   travelOrWaitingTimeNecessarilySpent : Prop
   taxingOfficerConsidersTravelOrWaitingFairAndReasonable : Prop
@@ -24122,9 +24164,9 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
     (t.travelOrWaitingTimeNecessarilySpent ∧
       t.taxingOfficerConsidersTravelOrWaitingFairAndReasonable ∧
       ((t.travelOrWaitingByAttorney ∧
-          t.travelOrWaitingRatePerQuarterHourCents ≤ 41700) ∨
+          t.travelOrWaitingRatePerQuarterHourCents ≤ rule70AttorneyTariffRateCents t.tariffVersion .A1Attorney) ∨
         (t.travelOrWaitingByCandidateAttorney ∧
-          t.travelOrWaitingRatePerQuarterHourCents ≤ 13000)))) ∧
+          t.travelOrWaitingRatePerQuarterHourCents ≤ rule70AttorneyTariffRateCents t.tariffVersion .A1Candidate)))) ∧
   (t.conveyanceFeeClaimed → t.conveyanceNecessaryAndReasonable) ∧
   (t.necessaryTelephoneCallClaimed →
     (t.telephoneCallWasNecessary ∧
@@ -24133,10 +24175,12 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
         (t.telephoneCallByCandidateAttorney ∧ ¬ t.telephoneCallByAttorney)) ∧
       ((t.telephoneCallByAttorney ∧
           t.telephoneTimeChargeCents =
-            rule70FiveMinuteUnits t.telephoneCallMinutes * 14000) ∨
+            rule70FiveMinuteUnits t.telephoneCallMinutes *
+              rule70TelephoneTimeRateCents t.tariffVersion true) ∨
         (t.telephoneCallByCandidateAttorney ∧
           t.telephoneTimeChargeCents =
-            rule70FiveMinuteUnits t.telephoneCallMinutes * 4300)) ∧
+            rule70FiveMinuteUnits t.telephoneCallMinutes *
+              rule70TelephoneTimeRateCents t.tariffVersion false)) ∧
       t.telephoneTotalChargeCents =
         t.telephoneActualCostCents + t.telephoneTimeChargeCents)) ∧
   (t.witnessExpensesAllowed →
@@ -24180,8 +24224,8 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
           t.totalBillItemCountIncludingExpenses * 20 ∨
         t.taxedOffAmountCents * 100 >
           t.totalBillAmountIncludingExpensesCents * 20))) ∧
-  (t.itemOneFeeClaimed → t.itemOneFeeAmountCents ≥ 32200) ∧
-  (t.itemTwoFeeClaimed → t.itemTwoFeeAmountCents ≥ 32200)
+  (t.itemOneFeeClaimed → t.itemOneFeeAmountCents ≥ rule70MinimumBillFeeCents t.tariffVersion) ∧
+  (t.itemTwoFeeClaimed → t.itemTwoFeeAmountCents ≥ rule70MinimumBillFeeCents t.tariffVersion)
 
 theorem rule70_five_minute_or_part_units_round_up :
     rule70FiveMinuteUnits 0 = 0 ∧
@@ -24196,7 +24240,8 @@ theorem rule70_five_minute_or_part_units_round_up :
 set_option maxRecDepth 32768
 
 def rule70AttorneyTariffSpecialFixture : Rule70AttorneyTariffSpecialConditions :=
-  { travelOrWaitingFeeClaimed := False
+  { tariffVersion := .July2025Base
+    travelOrWaitingFeeClaimed := False
     travelOrWaitingTimeNecessarilySpent := False
     taxingOfficerConsidersTravelOrWaitingFairAndReasonable := False
     travelOrWaitingByAttorney := False
