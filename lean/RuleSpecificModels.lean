@@ -8716,6 +8716,7 @@ structure Rule41SettlementPerformance where
   settlementOrAgreementToPostponeOrWithdrawReached : Prop
   plaintiffOrApplicantAttorneyInformsRegistrarImmediately : Prop
   proceedingsWithdrawn : Prop
+  settlementReached : Prop
   settlementReducedToWritingAndSigned : Prop
   settlementNotCarriedOut : Prop
   partyAppliesForJudgmentInTermsOfSettlement : Prop
@@ -8728,9 +8729,9 @@ def Rule41SettlementNotificationDuty (s : Rule41SettlementPerformance) : Prop :=
 
 def Rule41SettlementJudgmentApplication (s : Rule41SettlementPerformance) : Prop :=
   s.partyAppliesForJudgmentInTermsOfSettlement →
-    (s.settlementOrAgreementToPostponeOrWithdrawReached ∧
-      ¬ s.proceedingsWithdrawn ∧ s.settlementReducedToWritingAndSigned ∧
-      s.settlementNotCarriedOut ∧ s.atLeastFiveDaysNoticeToAllInterestedParties ∧
+    (s.settlementReached ∧ ¬ s.proceedingsWithdrawn ∧
+      s.settlementReducedToWritingAndSigned ∧ s.settlementNotCarriedOut ∧
+      s.atLeastFiveDaysNoticeToAllInterestedParties ∧
       s.courtMayGrantJudgmentInTermsOfSettlement)
 
 theorem rule41_post_setdown_withdrawal_requires_consent_or_leave
@@ -16622,6 +16623,7 @@ example : ¬ Rule41AbandonmentCompliant
 
 example : Rule41SettlementJudgmentApplication
     ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
        settlementReducedToWritingAndSigned := True
@@ -16633,6 +16635,7 @@ example : Rule41SettlementJudgmentApplication
 
 example : ¬ Rule41SettlementJudgmentApplication
     ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := True
        settlementReducedToWritingAndSigned := True
@@ -16644,6 +16647,7 @@ example : ¬ Rule41SettlementJudgmentApplication
 
 example : ¬ Rule41SettlementJudgmentApplication
     ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
        settlementReducedToWritingAndSigned := False
@@ -16721,12 +16725,26 @@ example : ¬ Rule41AbandonmentCompliant
 
 example : ¬ Rule41SettlementJudgmentApplication
     ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
        settlementReducedToWritingAndSigned := True
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := False
+       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+  simp [Rule41SettlementJudgmentApplication]
+
+
+example : ¬ Rule41SettlementJudgmentApplication
+    ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
+       proceedingsWithdrawn := False
+       settlementReached := False
+       settlementReducedToWritingAndSigned := True
+       settlementNotCarriedOut := True
+       partyAppliesForJudgmentInTermsOfSettlement := True
+       atLeastFiveDaysNoticeToAllInterestedParties := True
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
