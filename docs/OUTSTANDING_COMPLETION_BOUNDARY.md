@@ -1396,3 +1396,15 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [x] Updated exact declaration inventory to 3,257 across seven modules.
 - [ ] Confirm the integrated Lean build for this increment and complete Pages/source/provenance checks.
 - [ ] Rule 70 remains Partial pending full item-by-item tariff source audit, current-rate amendment reconciliation and independent legal review. No external source introduced.
+
+
+## GN R.6753/2025 — current Rule 70 tariff overlay — effective 28 November 2025
+
+- [x] Added a separately versioned replacement tariff; the 4 July 2025 base tariff remains preserved for historical analysis.
+- [x] Encoded GN R.6753 fixed rates for Sections A, B, C, D and F, the revised D3 telephone rates, and the Section E minimum fee of R350 per item.
+- [x] Updated the Rule 70 travel/waiting caps, telephone calculation and E1/E2 minimum-fee checks to use the selected tariff version.
+- [x] Added a source-exact theorem for all 29 fixed-rate item/role values, both telephone rates and the E1/E2 minimum fee, plus versioned positive/negative regressions.
+- [x] Preserved the source-confirmed Section D4 ellipsis as a deleted/omitted item; no fee or description was invented.
+- [x] Updated exact declaration inventory to 3,262 across seven modules and refreshed all affected RuleSpecificModels provenance line references.
+- [ ] Validate the integrated Lean build and full Pages/source/provenance/browser pipeline.
+- [ ] Rule 70 remains Partial pending independent source-image review of the complete GN R.6753 tariff, exact amendment/version reconciliation for every tariff item, and independent legal review. Only the GN R.6753 source facts already recorded in AMENDMENT_REGISTER.md and CURRENT_RULE_SOURCE_BASELINE.md are used.
