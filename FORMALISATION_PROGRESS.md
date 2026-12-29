@@ -1,3 +1,16 @@
+## Rule 19 — notice-to-defend formalisation and source-boundary tranche (29 December 2026)
+
+- [x] Replaced the supplied ordinary ten-day proposition with an executable calendar-day list and court-day counter; service day excluded; 16 December–15 January inclusive excluded; notice-delivery day included.
+- [x] Added exact 10/11 court-day boundary examples and direct seasonal-boundary examples.
+- [x] Replaced the State 20-day proposition with a numeric minimum of 20 court days, preserving the specially authorised shorter-period exception.
+- [x] Added defendant/attorney delivery and an explicit opaque section 24 exception guard.
+- [x] Separated alternative-service election from the defendant written request, plaintiff written consent/refusal, court application, judicial grant and just/appropriate terms; court power classified as discretionary.
+- [x] Added personal-service override and non-waiver of an existing jurisdiction/irregularity right.
+- [x] Reconciled 24 canonical Rule19 declarations in RuleSpecificModels provenance; 3,652 total named declarations; 6 legacy parallel Rule19 declarations remain in CivilActionSequenceModels and are not counted as the canonical Rule19 model.
+- [ ] Confirm corrected Lean build after State-category field rename and Pages/source consistency for the 3,652 inventory.
+- [ ] Add continuous calendar validation, State category enumeration, 25-km computation, field-level negatives, late-notice boundaries, complete amendment proof and independent review.
+- **Rule 19 remains Partial.**
+
 ## Rule 18 — field-level particulars and validation closure update (29 December 2026)
 
 - [x] Corrected the nested conjunction proofs for the four decomposed contract particulars and the written true-copy condition.
