@@ -372,3 +372,18 @@ Added direct boundary tests for the current notice predicate: represented-appell
 ### Rule 49A(1)(b), (3) — record and set-down regressions
 
 Added further positive/negative boundary coverage for the section 315(3) record route and the registrar's set-down duty: the record/fee predicate is inapplicable outside that route; it rejects omission of registrar preparation or State supply within the route; set-down requires both assignment of a hearing date and written notice to the DPP and appellant/representative. These tests use only the supplied Rule 49A text and the current-version summary already documented in the repository. Lean validation pending in run #52510507100 (commit 25be1145498762fc8410799935de1bfadb0b44eb). Rule 49A remains Partial pending full version reconciliation and review.
+
+
+## Rule 70(1)–(3A), (6)–(9) — taxation scope, indemnity, VAT, copying and page rules — 29 December 2026
+
+- [x] Formalised the bill jurisdiction gate: attorney services in the attorney's capacity, litigious work, tariff subject to Rule 70(5), and exclusion where another officer is empowered to tax.
+- [x] Preserved the pre-promulgation mandate transition: prior taxation provisions continue for work done or to be done pursuant to a mandate accepted before the relevant promulgation.
+- [x] Constrained the taxing master's call for books, documents, papers or accounts to material considered necessary to enable proper determination of a taxation issue.
+- [x] Formalised the Rule 70(3) necessary/proper indemnity threshold and exclusions for over-caution, negligence, mistake, special advocate fees, special witness/other-person charges and unusual expenses against the opposing party, preserving the source's "save as against the party who incurred the same" qualification.
+- [x] Made VAT addition conditional on VAT being chargeable on the relevant item.
+- [x] Prohibited allowance of unnecessary duplication in advocate briefs; copying fees under Rule 70(6)(b) require a document reasonably required for proceedings; copying charges must be disallowed to the extent reasonably reducible by printed forms.
+- [x] Formalised Rule 70(8): where more than one attorney was necessarily engaged, each is remunerated under the tariff for the work necessarily done by that attorney.
+- [x] Formalised Rule 70(9): except First Schedule forms, a page must contain at least 250 words; each four figures count as one word. Added boundary tests at 246 words plus 16 figures (passes) and 246 words plus 15 figures (fails).
+- [x] Added seven named Lean declarations, positive/negative regression tests and a provenance section with exact source and line references. Exact declaration inventory updated to 3,234 across seven modules.
+- [ ] Validate the integrated Lean build and full Pages/source/provenance/browser pipeline; repair any failures.
+- [ ] Rule 70 remains Partial: tariff items and rates, every conditional tariff charge/exception, historical/current rate transition proof, full Rule 70(1) mandate transition interpretation and independent review remain outstanding. Sole source remains Rule 70 and its inline annotations in Uniform-Rules-of-Court.md; no external source introduced.
