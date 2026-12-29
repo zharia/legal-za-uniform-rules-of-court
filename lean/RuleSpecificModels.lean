@@ -24605,6 +24605,22 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
     rule70SectionEBillDrawingFeeHundredthsOfCent,
     rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      billDrawingFeeClaimed := True
+      billDrawn := True
+      necessaryBillCopiesMade := True
+      settlementAttended := True
+      billHasBeenTaxed := true
+      billDrawingPercentage := 11
+      billDrawingBaseIsAllowedTaxedFees := True
+      billDrawingFeeBaseAmountCents := 100000
+      attorneyFeesAllowedOnTaxationCents := 100000
+      billDrawingFeeAmountHundredthsOfCent := 1100001 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70AttorneyTariffRateCents, rule70MinimumBillFeeCents]
+
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
       taxationAttendanceFeeClaimed := True
@@ -24653,7 +24669,7 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       billDrawingBaseIsAllowedTaxedFees := True
       billDrawingFeeBaseAmountCents := 100000
       attorneyFeesAllowedOnTaxationCents := 99999
-      billDrawingFeeAmountHundredthsOfCent := 1100001 } := by
+      billDrawingFeeAmountHundredthsOfCent := 1100000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70SectionEBillDrawingFeeHundredthsOfCent]
 
