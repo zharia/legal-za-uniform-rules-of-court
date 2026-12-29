@@ -32,3 +32,8 @@
 - Add negative witnesses for absent notice, non-party applicant and lack of convenience.
 - Add a witness showing neither further-procedure direction nor one judgment can be treated as an operative order without consolidation.
 - Reconcile the source/version state only against the repository's documented Uniform Rules source material.
+
+
+## Executable witnesses — 29 December 2026
+
+Added negative and positive Lean witnesses for the notice and convenience gates: absent notice to interested parties precludes a valid consolidation application; an actual consolidation order requires the court's convenience condition; and no consolidation order is valid where convenience is absent. The integrated build is pending.
