@@ -14122,12 +14122,12 @@ structure Rule50MagistratesAppealCurrent2026 where
   appealHasLapsed : Prop
   crossAppealSetDownApplicationWithinTwentyDaysAfterLapse : Prop
   crossAppealDeemedLapsed : Prop
+  appellantRepresentedByAttorney : Prop
   appellantAppliesForSetDown : Prop
   daysFromNotingToAppellantSetDownApplication : Nat
   noticeToAllOtherParties : Prop
-  representativePhysicalAndEmailAddressProvided : Prop
-  unrepresentedResidentialAndPostalAddressProvided : Prop
-  unrepresentedEmailProvidedIfAvailable : Prop
+  appellantFullResidentialAndPostalAddressesProvided : Prop
+  appellantAttorneyAddressProvidedIfRepresented : Prop
   respondentAppliesForSetDown : Prop
   daysFromNotingToRespondentSetDownApplication : Nat
   applicationByOrForAppellantOrRespondentReceived : Prop
@@ -14185,16 +14185,16 @@ def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Pro
     ((a.appellantAppliesForSetDown →
       (a.daysFromNotingToAppellantSetDownApplication ≤ 40 ∧
         a.noticeToAllOtherParties ∧
-        (a.representativePhysicalAndEmailAddressProvided ∨
-          (a.unrepresentedResidentialAndPostalAddressProvided ∧
-            a.unrepresentedEmailProvidedIfAvailable)))) ∧
+        ((a.appellantFullResidentialAndPostalAddressesProvided ∧
+          (¬ a.appellantRepresentedByAttorney ∨
+            a.appellantAttorneyAddressProvidedIfRepresented))))) ∧
       (a.respondentAppliesForSetDown →
         (a.daysFromNotingToRespondentSetDownApplication < 60 ∧
           ¬ a.appellantAppliesForSetDown ∧
           a.noticeToAllOtherParties ∧
-          (a.representativePhysicalAndEmailAddressProvided ∨
-            (a.unrepresentedResidentialAndPostalAddressProvided ∧
-              a.unrepresentedEmailProvidedIfAvailable)))) ∧
+          ((a.appellantFullResidentialAndPostalAddressesProvided ∧
+          (¬ a.appellantRepresentedByAttorney ∨
+            a.appellantAttorneyAddressProvidedIfRepresented))))) ∧
       (a.applicationByOrForAppellantOrRespondentReceived →
         (a.appellantAppliesForSetDown ∨ a.respondentAppliesForSetDown)) ∧
       ((a.appellantAppliesForSetDown ∨ a.respondentAppliesForSetDown) →
@@ -14261,10 +14261,33 @@ theorem rule50_current_respondent_fallback_is_before_sixty_days_and_in_like_mann
     a.daysFromNotingToRespondentSetDownApplication < 60 ∧
       ¬ a.appellantAppliesForSetDown ∧
       a.noticeToAllOtherParties ∧
-      (a.representativePhysicalAndEmailAddressProvided ∨
-        (a.unrepresentedResidentialAndPostalAddressProvided ∧
-          a.unrepresentedEmailProvidedIfAvailable)) := by
+      ((a.appellantFullResidentialAndPostalAddressesProvided ∧
+          (¬ a.appellantRepresentedByAttorney ∨
+            a.appellantAttorneyAddressProvidedIfRepresented))) := by
   exact (h.2.2.2.2 hnoted).2.1 hrespondent
+
+theorem rule50_current_appellant_address_requirements
+    (a : Rule50MagistratesAppealCurrent2026)
+    (h : Rule50CurrentSetDownCompliant a)
+    (hnoted : a.appealNoted)
+    (happellant : a.appellantAppliesForSetDown) :
+    a.appellantFullResidentialAndPostalAddressesProvided ∧
+      (¬ a.appellantRepresentedByAttorney ∨
+        a.appellantAttorneyAddressProvidedIfRepresented) := by
+  have hroute := (h.2.2.2.2 hnoted).1 happellant
+  exact hroute.2.2
+
+theorem rule50_current_respondent_address_requirements
+    (a : Rule50MagistratesAppealCurrent2026)
+    (h : Rule50CurrentSetDownCompliant a)
+    (hnoted : a.appealNoted)
+    (hrespondent : a.respondentAppliesForSetDown) :
+    a.appellantFullResidentialAndPostalAddressesProvided ∧
+      (¬ a.appellantRepresentedByAttorney ∨
+        a.appellantAttorneyAddressProvidedIfRepresented) := by
+  have hroute := (h.2.2.2.2 hnoted).2.1 hrespondent
+  exact hroute.2.2.2
+
 
 theorem rule50_current_application_deems_appeal_prosecuted
     (a : Rule50MagistratesAppealCurrent2026)
