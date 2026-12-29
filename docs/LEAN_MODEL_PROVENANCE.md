@@ -1830,10 +1830,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule63ForeignDocumentExceptionsCompliant (L2261)
 - theorem rule63_no_seal_requires_officer_certificate (L2422)
 ### lean/TrialAndRemedialModels.lean — Rule 64 — destruction of documents
-**Declarations:** 2  
+**Declarations:** 4  
 **Rule/source references:** [Rule 64, source line 5916](../Uniform-Rules-of-Court.md#L5916)
-- structure DocumentDestruction (L2129)
-- def RegistrarMayDestroyDocuments (L2135)
+- structure DocumentDestruction (L2128)
+- def RegistrarMayDestroyDocuments (L2141)
+- def Rule64DestructionAuthorised (L2150)
+- theorem rule64_permission_does_not_compel_authorisation (L2214)
 ### lean/TrialAndRemedialModels.lean — Rule 65 — commissioners
 **Declarations:** 5  
 **Rule/source references:** [Rule 65, source line 5931](../Uniform-Rules-of-Court.md#L5931)
