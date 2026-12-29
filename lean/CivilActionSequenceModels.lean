@@ -141,13 +141,13 @@ def Rule21CourtRemedyAvailable (p : FurtherParticularsRequest) : Prop :=
 def LegacyRule21CourtOrderCompliant (p : FurtherParticularsRequest) : Prop :=
   p.courtMakesAppropriateOrder → Rule21CourtRemedyAvailable p
 
-def Rule21CostsReviewCompliant (p : FurtherParticularsRequest) : Prop :=
+def LegacyRule21CostsReviewCompliant (p : FurtherParticularsRequest) : Prop :=
   (p.trialConcluded ∧ p.requestOrReplyUnnecessary) → p.costsDisallowed
 
-def Rule21WastedCostsNormativeForce : NormativeForce := .discretionary
+def LegacyRule21WastedCostsNormativeForce : NormativeForce := .discretionary
 
-theorem rule21_wasted_costs_power_is_discretionary :
-    Rule21WastedCostsNormativeForce = .discretionary := rfl
+theorem legacy_rule21_wasted_costs_power_is_discretionary :
+    LegacyRule21WastedCostsNormativeForce = .discretionary := rfl
 
 def ValidFurtherParticularsRequest (p : FurtherParticularsRequest) : Prop :=
   (p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
