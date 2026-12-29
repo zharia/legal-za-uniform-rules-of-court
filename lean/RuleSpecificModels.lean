@@ -11307,7 +11307,7 @@ theorem rule51_pre2026_section309c_notice_requires_ten_days_or_agreement
     (a : Rule51MagistratesCriminalAppealPre2026)
     (h : Rule51Pre2026Section309CNoticeCompliant a)
     (hnoAgreement : ¬ a.shorterNoticeAgreedByAllRequiredParticipants) :
-    a.section309CNoticeAtLeastTenDaysBeforeHearing := by
+    a.daysNoticeBeforeSection309CHearing ≥ 10 := by
   rcases h.2.2 with htime | hagreed
   · exact htime
   · exact False.elim (hnoAgreement hagreed)
