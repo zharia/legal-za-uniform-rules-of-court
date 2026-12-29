@@ -2898,8 +2898,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule17ExampleCourtDayWindow (L6956)
 - structure Rule17DefenceSequenceFacts (L6960)
 - def Rule17DefenceSequenceCompliant (L6969)
+- theorem rule17_combined_summons_response_is_due_within_twenty_court_days (L6977)
 **Proof boundary:** captures Form 9/Form 10 selection, annexed material facts for non-liquidated claims, 25 km address, conditionally available contact channels, registrar issue/return and alternative service election/consent. Rule 17(1) now models the defendant's notice-of-intention-to-defend trigger and the combined-summons response alternatives, with a 20-court-day deadline computed using the Rule 1 court-day calendar engine; exact 20/21-court-day regression examples are included. Party identity particulars, full clause-level negative coverage, 25-km distance calculation and complete source/version proof remain open.
-**Proof boundary:** captures Form 9/Form 10 selection, annexed material facts for non-liquidated claims, 25 km physical address, conditionally available contact channels, registrar issue/return and alternative service election/consent. Rule 17(4) party identity particulars and all summons content remain incomplete.
 ### lean/RuleSpecificModels.lean — Rule 18 — pleading
 **Declarations:** 14  
 **Rule/source references:** [Rule 18, Uniform Rules of Court, source transcription lines 1634–1720](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1634-L1720).
