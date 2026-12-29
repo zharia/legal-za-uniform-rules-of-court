@@ -10946,7 +10946,7 @@ structure Rule1BServiceDeskAndAdjudication where
   serviceDeskProvidesCaseFileAccessCopiesAndTransmission : Prop
   serviceDeskProvidesOtherSystemAssistance : Prop
   systemIssuedMatter : Prop
-  adjudicationThroughSystem : Prop
+  systemAdjudicationPermitted : Prop
   courtDirectsOtherwise : Prop
 
 def Rule1BServiceDeskCompliant (s : Rule1BServiceDeskAndAdjudication) : Prop :=
@@ -10960,8 +10960,7 @@ def Rule1BServiceDeskCompliant (s : Rule1BServiceDeskAndAdjudication) : Prop :=
 
 def Rule1BAdjudicationRoute (s : Rule1BServiceDeskAndAdjudication) : Prop :=
   s.systemIssuedMatter →
-    (s.adjudicationThroughSystem ∨
-      s.courtDirectsOtherwise)
+    (s.systemAdjudicationPermitted ↔ ¬ s.courtDirectsOtherwise)
 
 theorem rule1b_registered_user_must_update_contact_within_twenty_four_hours
     (u : Rule1BRegisteredUser)
@@ -15181,7 +15180,7 @@ example : Rule1BAdjudicationRoute
        serviceDeskProvidesCaseFileAccessCopiesAndTransmission := True
        serviceDeskProvidesOtherSystemAssistance := True
        systemIssuedMatter := True
-       adjudicationThroughSystem := False
+       systemAdjudicationPermitted := False
        courtDirectsOtherwise := True } : Rule1BServiceDeskAndAdjudication) := by
   simp [Rule1BAdjudicationRoute]
 
@@ -15194,8 +15193,34 @@ example : ¬ Rule1BAdjudicationRoute
        serviceDeskProvidesCaseFileAccessCopiesAndTransmission := True
        serviceDeskProvidesOtherSystemAssistance := True
        systemIssuedMatter := True
-       adjudicationThroughSystem := False
+       systemAdjudicationPermitted := False
        courtDirectsOtherwise := False } : Rule1BServiceDeskAndAdjudication) := by
+  simp [Rule1BAdjudicationRoute]
+
+example : Rule1BAdjudicationRoute
+    ({ serviceDeskExplainsHowSystemOperates := True
+       serviceDeskScansAndConvertsHardCopyForRegistrarIssue := True
+       serviceDeskScansFilesAndUploadsUnderCaseNumber := True
+       serviceDeskServesNonInitiatingHardCopyOnRegisteredUser := True
+       serviceDeskRegistersLitigants := True
+       serviceDeskProvidesCaseFileAccessCopiesAndTransmission := True
+       serviceDeskProvidesOtherSystemAssistance := True
+       systemIssuedMatter := True
+       systemAdjudicationPermitted := True
+       courtDirectsOtherwise := False } : Rule1BServiceDeskAndAdjudication) := by
+  simp [Rule1BAdjudicationRoute]
+
+example : ¬ Rule1BAdjudicationRoute
+    ({ serviceDeskExplainsHowSystemOperates := True
+       serviceDeskScansAndConvertsHardCopyForRegistrarIssue := True
+       serviceDeskScansFilesAndUploadsUnderCaseNumber := True
+       serviceDeskServesNonInitiatingHardCopyOnRegisteredUser := True
+       serviceDeskRegistersLitigants := True
+       serviceDeskProvidesCaseFileAccessCopiesAndTransmission := True
+       serviceDeskProvidesOtherSystemAssistance := True
+       systemIssuedMatter := True
+       systemAdjudicationPermitted := True
+       courtDirectsOtherwise := True } : Rule1BServiceDeskAndAdjudication) := by
   simp [Rule1BAdjudicationRoute]
 
 end SouthAfricanUniformRules
