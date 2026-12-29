@@ -9014,12 +9014,12 @@ def Rule28ValidObjectionDelivered (a : Rule28AmendmentProcedure) : Prop :=
 def Rule28NoObjectionAsContemplated (a : Rule28AmendmentProcedure) : Prop :=
   ¬ Rule28ValidObjectionDelivered a
 
+def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
+  Rule28NoObjectionAsContemplated a ∧ a.objectionPeriodExpired
+
 def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
   Rule28ConsentDeemed a →
     Rule28WithinExpiry (rule28UnopposedAmendmentExpiry a.objectionPeriodExpiryDate) a.amendmentEffectedDate = true
-
-def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
-  Rule28NoObjectionAsContemplated a ∧ a.objectionPeriodExpired
 
 theorem rule28_no_valid_objection_within_period_deems_consent
     (a : Rule28AmendmentProcedure)
@@ -9116,7 +9116,7 @@ theorem rule28_notice_requires_particulars_and_ten_day_objection_period
 theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days
     (a : Rule28AmendmentProcedure)
     (h : Rule28UnopposedAmendmentPermitted a)
-    (hno : a.noObjectionDelivered ∧ a.objectionPeriodExpired) :
+    (hno : Rule28ConsentDeemed a) :
     Rule28WithinExpiry (rule28UnopposedAmendmentExpiry a.objectionPeriodExpiryDate) a.amendmentEffectedDate = true :=
   h hno
 
