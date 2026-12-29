@@ -9580,6 +9580,51 @@ theorem rule46_distribution_payout_requires_final_plan_and_transfer_certificate
     rcases h with ⟨_, _, _, _, _, _, _, _, _, hpayout⟩
     exact hpayout ⟨hfinal, htransfer⟩
 
+
+/-! ## Rule 46(14)(b)(ii) written concurrence and inspection-period alternative regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule46DistributionReviewCompliant
+    ({ creditorCertifiesPostWritPaymentsBeforeDistributionPlan := True
+       sheriffPreparesPlanWithinTenDaysAfterTransferRegistration := True
+       planForwardedToRegistrarAndOtherSheriffs := True
+       partiesAndDebtorNotifiedOfFifteenDayInspection := True
+       allWritPartiesSignifyWrittenAgreementToPlan := True
+       planLiesForInspectionFifteenDays := False
+       executionCostsAndChargesDeductedFirst := True
+       preferentCreditorsPaidInLegalOrder := True
+       otherWritCreditorsRankUnderInsolvencyActSections96And98ATo103 := True
+       objectionNotifiedBeforeInspectionExpires := False
+       objectionBroughtToJudgeWithinTenDaysAfterInspection := False
+       tenDaysNoticeToSheriffAndInterestedParties := False
+       judgeConfirmsOrAmendsPlanAndMayOrderCosts := False
+       noObjectionOrAllConcurOrPlanConfirmed := True
+       conveyancerCertifiesTransfer := True
+       sheriffPaysOutAccordingToFinalPlan := True } : Rule46DistributionReview) := by
+  simp [Rule46DistributionReviewCompliant]
+
+example : ¬ Rule46DistributionReviewCompliant
+    ({ creditorCertifiesPostWritPaymentsBeforeDistributionPlan := True
+       sheriffPreparesPlanWithinTenDaysAfterTransferRegistration := True
+       planForwardedToRegistrarAndOtherSheriffs := True
+       partiesAndDebtorNotifiedOfFifteenDayInspection := True
+       allWritPartiesSignifyWrittenAgreementToPlan := False
+       planLiesForInspectionFifteenDays := False
+       executionCostsAndChargesDeductedFirst := True
+       preferentCreditorsPaidInLegalOrder := True
+       otherWritCreditorsRankUnderInsolvencyActSections96And98ATo103 := True
+       objectionNotifiedBeforeInspectionExpires := False
+       objectionBroughtToJudgeWithinTenDaysAfterInspection := False
+       tenDaysNoticeToSheriffAndInterestedParties := False
+       judgeConfirmsOrAmendsPlanAndMayOrderCosts := False
+       noObjectionOrAllConcurOrPlanConfirmed := True
+       conveyancerCertifiesTransfer := True
+       sheriffPaysOutAccordingToFinalPlan := True } : Rule46DistributionReview) := by
+  simp [Rule46DistributionReviewCompliant]
+
+end SouthAfricanUniformRules
+
 /-! ## Rule 46A — judicial oversight of residential execution -/
 
 structure Rule46AResidentialExecution where
