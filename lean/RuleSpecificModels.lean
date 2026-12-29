@@ -12881,7 +12881,7 @@ theorem rule67a_taxing_master_guidelines_are_only_available_for_discretionary_it
     (h : Rule67ACostsTariffCompliant c)
     (hguidelines : c.taxingMasterMayConsiderLpcGuidelines) :
     c.tariffItemRequiresDiscretion := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hguidelinesAvailable⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hguidelinesAvailable⟩
   exact hguidelinesAvailable hguidelines
 
 
@@ -12937,6 +12937,8 @@ example : ¬ Rule67ACostsTariffCompliant
 
 example : ¬ Rule67ACostsTariffCompliant
     { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
       appearingAttorneyFeesClaimed := True
       appearingAttorneyHasRightToAppearInSuperiorCourts := True
       appearingAttorneyActuallyAppears := False
@@ -12945,6 +12947,8 @@ example : ¬ Rule67ACostsTariffCompliant
 
 example : Rule67ACostsTariffCompliant
     { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
       appearingAttorneyFeesClaimed := True
       appearingAttorneyHasRightToAppearInSuperiorCourts := True
       appearingAttorneyActuallyAppears := True
