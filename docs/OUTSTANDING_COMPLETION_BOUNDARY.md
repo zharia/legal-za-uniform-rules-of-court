@@ -849,3 +849,6 @@ Rule 59 now expressly models language-pair scope, qualified sworn-translator cer
 
 
 Rule 62(4) source-proof refinement: the applicant/plaintiff's hearing bundle must be collated, consecutively numbered and suitably secured, with a complete index prepared and delivered no later than five days before hearing. The Rule 62 model now encodes this trigger and deadline and has negative boundary tests for a four-day interval and a missing index. Source: `Uniform-Rules-of-Court.md:5811–5845` only.
+
+
+Rule 63 source-proof refinement: the recognised subrule (2)/(2A) routes are now kept distinct from the discretionary subrule (4) actual-signature acceptance power. Recognised authentication requires execution outside the Republic, foreign-place authentication by signature and seal, or a no-seal certificate under signature. The special power-of-attorney exception retains the source's historical place-name “Swaziland” and two competent witnesses. Added a no-seal negative test and a witness that subrule (4) acceptance power is not automatic. Source: `Uniform-Rules-of-Court.md:5846–5915` only.
