@@ -15922,13 +15922,12 @@ structure Rule69AdvocateTariffApplication where
   subsequentOpposedDaysChargedByQuarterHour : Prop
   trialAppearanceDayFeeIncludesPreparationConsultation : Prop
   workChargedByQuarterHour : Prop
+  reservationFeeClaimed : Prop
   reservationCancellationChargeApplied : Prop
-  settledWithdrawnOrPostponedOnSetDownOrWithinTwoDays : Prop
-  settledWithdrawnOrPostponedThreeToSevenDaysBefore : Prop
-  settledWithdrawnOrPostponedMoreThanSevenDaysBefore : Prop
-  fullFirstDayReservationFee : Prop
-  twoThirdsDayReservationFee : Prop
-  noReservationFee : Prop
+  trialOrOpposedApplication : Prop
+  settledWithdrawnOrPostponedAtInstanceOfAnyParty : Prop
+  courtDaysBeforeSetDown : Nat
+  reservationFeeWithinApplicableCap : Prop
 
 def Rule69MultiplePractitionerFeesCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
   a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill →
@@ -15946,14 +15945,19 @@ def Rule69AppearanceFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
       a.trialAppearanceDayFeeIncludesPreparationConsultation) ∧
     (a.subsequentOpposedDaysChargedByQuarterHour → a.workChargedByQuarterHour)
 
+/-- Reservation fees are permissive, not automatic. A claimed fee is
+    constrained to a trial/opposed application cancelled, settled or postponed
+    at a party's instance, where a cancellation-reservation charge was levied.
+    The amount must not exceed the applicable cap: a full first-day fee for
+    cancellation on set-down day or within two days; two-thirds for three to
+    seven days. No fee is claimable more than seven court days before set-down. -/
 def Rule69ReservationFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
-  a.reservationCancellationChargeApplied →
-    ((a.settledWithdrawnOrPostponedOnSetDownOrWithinTwoDays →
-      a.fullFirstDayReservationFee) ∧
-      (a.settledWithdrawnOrPostponedThreeToSevenDaysBefore →
-        a.twoThirdsDayReservationFee) ∧
-      (a.settledWithdrawnOrPostponedMoreThanSevenDaysBefore →
-        a.noReservationFee))
+  a.reservationFeeClaimed →
+    (a.reservationCancellationChargeApplied ∧
+      a.trialOrOpposedApplication ∧
+      a.settledWithdrawnOrPostponedAtInstanceOfAnyParty ∧
+      a.courtDaysBeforeSetDown ≤ 7 ∧
+      a.reservationFeeWithinApplicableCap)
 
 theorem rule69_multiple_appearing_practitioners_require_court_authorisation
     (a : Rule69AdvocateTariffApplication)
@@ -15962,13 +15966,91 @@ theorem rule69_multiple_appearing_practitioners_require_court_authorisation
     a.courtAuthorisesMultiplePractitioners :=
   (h hmultiple).1
 
-theorem rule69_reservation_fee_is_not_allowed_more_than_seven_days_before
+theorem rule69_claimed_reservation_fee_requires_charge_and_within_seven_days
     (a : Rule69AdvocateTariffApplication)
     (h : Rule69ReservationFeeCompliant a)
-    (hcharged : a.reservationCancellationChargeApplied)
-    (hmore : a.settledWithdrawnOrPostponedMoreThanSevenDaysBefore) :
-    a.noReservationFee :=
-  (h hcharged).2.2 hmore
+    (hclaimed : a.reservationFeeClaimed) :
+    a.reservationCancellationChargeApplied ∧
+      a.trialOrOpposedApplication ∧
+      a.settledWithdrawnOrPostponedAtInstanceOfAnyParty ∧
+      a.courtDaysBeforeSetDown ≤ 7 ∧
+      a.reservationFeeWithinApplicableCap :=
+  h hclaimed
+
+
+def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
+  { moreThanOneAppearingPractitionerIncludedInPartyPartyBill := False
+    courtAuthorisesMultiplePractitioners := False
+    additionalPractitionerFeesOnCourtDirectedScale := False
+    scaleASelected := False
+    scaleBSelected := False
+    scaleCSelected := False
+    scaleQuarterHourFeeCents := 0
+    unopposedApplicationAppearance := False
+    minimumOneHourCharged := False
+    opposedApplicationFirstDayFee := False
+    subsequentOpposedDaysChargedByQuarterHour := False
+    trialAppearanceDayFeeIncludesPreparationConsultation := False
+    workChargedByQuarterHour := False
+    reservationFeeClaimed := False
+    reservationCancellationChargeApplied := False
+    trialOrOpposedApplication := False
+    settledWithdrawnOrPostponedAtInstanceOfAnyParty := False
+    courtDaysBeforeSetDown := 0
+    reservationFeeWithinApplicableCap := False }
+
+example : Rule69ReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := True
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
+      courtDaysBeforeSetDown := 2
+      reservationFeeWithinApplicableCap := True } := by
+  simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
+
+example : Rule69ReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := True
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
+      courtDaysBeforeSetDown := 7
+      reservationFeeWithinApplicableCap := True } := by
+  simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
+
+example : Rule69ReservationFeeCompliant rule69ReservationFeeFixture := by
+  simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69ReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := True
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
+      courtDaysBeforeSetDown := 8
+      reservationFeeWithinApplicableCap := True } := by
+  simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69ReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := False
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
+      courtDaysBeforeSetDown := 2
+      reservationFeeWithinApplicableCap := True } := by
+  simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69ReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := True
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := False
+      courtDaysBeforeSetDown := 2
+      reservationFeeWithinApplicableCap := True } := by
+  simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
 
 
 
