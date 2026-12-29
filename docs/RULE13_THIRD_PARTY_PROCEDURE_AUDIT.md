@@ -44,3 +44,8 @@
 - Implement the four precision corrections above and add negative witnesses.
 - Verify coherence across the integrated core, statement, pleading, role-allocation, existing-party and separation components.
 - Reconcile the Rule 13(3) substitution annotations (1971 and 1997) only against source records already in the repository's Uniform Rules documentation.
+
+
+## Executable precision corrections — 29 December 2026
+
+The Rule 13 core model now distinguishes the third-party copy containing pleadings from the registrar and existing-party copies that must exclude pleadings; requires issuer notification immediately upon receipt of a defended notice; preserves the express permission to raise a ground not raised by the issuer; and replaces the over-specific Rule 17/18 field with the source's generic rules-regarding-pleadings-and-summonses cross-reference. Positive/negative witnesses were added for the copy exclusions and immediate notification. Integrated Lean validation is pending.
