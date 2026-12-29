@@ -15355,7 +15355,7 @@ example : Rule68Item5cImmovableSaleCommissionCompliant
       commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
       commissionPaidByPurchaser := True,
       auctionConductingFeeAlsoClaimed := False } := by
-  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+  simp [Rule68Item5cImmovableSaleCommissionCompliant]
 
 example : Rule68Item5cImmovableSaleCommissionCompliant
     { saleProceedsCents := 100000,
@@ -15363,7 +15363,7 @@ example : Rule68Item5cImmovableSaleCommissionCompliant
       commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
       commissionPaidByPurchaser := True,
       auctionConductingFeeAlsoClaimed := False } := by
-  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+  simp [Rule68Item5cImmovableSaleCommissionCompliant]
 
 example : Rule68Item5cImmovableSaleCommissionCompliant
     { saleProceedsCents := 500000000,
@@ -15371,7 +15371,7 @@ example : Rule68Item5cImmovableSaleCommissionCompliant
       commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
       commissionPaidByPurchaser := True,
       auctionConductingFeeAlsoClaimed := False } := by
-  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+  simp [Rule68Item5cImmovableSaleCommissionCompliant]
 
 example : ¬ Rule68Item5cImmovableSaleCommissionCompliant
     { saleProceedsCents := 10000000,
@@ -15379,7 +15379,7 @@ example : ¬ Rule68Item5cImmovableSaleCommissionCompliant
       commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
       commissionPaidByPurchaser := True,
       auctionConductingFeeAlsoClaimed := True } := by
-  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+  simp [Rule68Item5cImmovableSaleCommissionCompliant]
 
 example : ¬ Rule68Item5cImmovableSaleCommissionCompliant
     { saleProceedsCents := 10000000,
@@ -15387,7 +15387,7 @@ example : ¬ Rule68Item5cImmovableSaleCommissionCompliant
       commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
       commissionPaidByPurchaser := True,
       auctionConductingFeeAlsoClaimed := False } := by
-  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+  simp [Rule68Item5cImmovableSaleCommissionCompliant]
 
 end SouthAfricanUniformRules
 
