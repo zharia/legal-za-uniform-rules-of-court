@@ -10019,8 +10019,9 @@ def Rule45MovableSaleCompliant (s : Rule45MovableSale) : Prop :=
 theorem rule45_sale_requires_fifteen_day_notice_to_other_sheriffs
     (s : Rule45MovableSale)
     (h : Rule45MovableSaleCompliant s) :
-    s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale :=
-  h.2.2.2
+    s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := by
+  rcases h with ⟨_, _, _, _, hnotice⟩
+  exact hnotice
 
 theorem rule45_perishable_sale_route_does_not_require_public_auction_or_cpa :
     ∃ s : Rule45MovableSale,
