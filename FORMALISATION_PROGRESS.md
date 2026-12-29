@@ -2606,3 +2606,8 @@ The Rule 54/62 matrix and outstanding-boundary updates were then checked by the 
 - [x] Refreshed Rule 69 provenance and exact declaration inventory to 3,215 declarations across seven modules.
 - [ ] Validate the complete Lean and Pages/source/provenance/browser pipelines; repair any failure before proceeding.
 - [ ] Rule 69 remains Partial pending full line-item tariff proof, remaining exceptions, historical/current tariff reconciliation and independent review. The source boundary remains the Rule 69 text and inline amendment annotations in Uniform-Rules-of-Court.md; no external authority added.
+
+
+### Rule 69 — further appearance and multiple-practitioner closure
+
+The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and requires the day fee to include preparation, consultation and appearance on the same day. The unopposed application route now requires both the minimum one-hour charge and quarter-hour charging units. The Rule 69(8)(3) predicate covers all six enumerated work classes. Added a theorem deriving quarter-hour charging from any of those work classes and positive/negative regressions for trial appearance content, unopposed minimum/unit charging, and multiple-practitioner authorisation/directed-scale requirements. Sole source remains Rule 69(1), (2), (7) and (8) in Uniform-Rules-of-Court.md, including its inline amendment annotations. No external source introduced.
