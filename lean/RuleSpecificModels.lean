@@ -18142,7 +18142,7 @@ def Rule7PowerExecutionCompliant (a : Rule7AuthorityToAct) : Prop :=
 def Rule7StateAttorneyExemption (a : Rule7AuthorityToAct) : Prop :=
   (a.stateAttorneyOrDeputyOrProfessionalAssistantActs ∧
     a.stateAttorneyActsInOfficialCapacity) ∨
-  (a.attorneyInstructedInWritingByStateAttorneyOrDeputy ∧
+  (a.attorneyInstructedInWritingByOrOnBehalfOfStateAttorneyOrDeputy ∧
     a.stateAttorneyActsInOfficialCapacity)
 
 def Rule7AppealPowerWithStateAttorneyExemptionCompliant
