@@ -8826,13 +8826,15 @@ structure Rule42RescissionVariation where
   courtActsMeroMotu : Prop
   applicationNoticeToAllAffectedInterests : Prop
   orderErroneouslySoughtOrGrantedInAbsence : Prop
+  affectedPartyAbsentWhenOrderSoughtOrGranted : Prop
   orderAmbiguousOrPatentErrorOrOmission : Prop
   variationLimitedToAmbiguityErrorOrOmission : Prop
   orderResultOfCommonMistake : Prop
   courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder : Prop
 
 def Rule42GroundForRelief (r : Rule42RescissionVariation) : Prop :=
-  r.orderErroneouslySoughtOrGrantedInAbsence ∨
+  (r.orderErroneouslySoughtOrGrantedInAbsence ∧
+      r.affectedPartyAbsentWhenOrderSoughtOrGranted) ∨
     (r.orderAmbiguousOrPatentErrorOrOmission ∧
       r.variationLimitedToAmbiguityErrorOrOmission) ∨
     r.orderResultOfCommonMistake
@@ -8870,6 +8872,92 @@ theorem rule42_mero_motu_route_does_not_require_party_application_notice
     (hcourt : r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder) :
     Rule42ApplicationAndNoticeCompliant r := by
   exact ⟨Or.inr hmero, (fun happ => False.elim (hnot happ)), hground, hcourt⟩
+
+/-! ## Rule 42(1)–(3) ground and notice boundary regressions -/
+
+example : Rule42GroundForRelief
+    ({ partyAffectedApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := True
+       affectedPartyAbsentWhenOrderSoughtOrGranted := True
+       orderAmbiguousOrPatentErrorOrOmission := False
+       variationLimitedToAmbiguityErrorOrOmission := False
+       orderResultOfCommonMistake := False
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
+  simp [Rule42GroundForRelief]
+
+example : ¬ Rule42GroundForRelief
+    ({ partyAffectedApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := True
+       affectedPartyAbsentWhenOrderSoughtOrGranted := False
+       orderAmbiguousOrPatentErrorOrOmission := False
+       variationLimitedToAmbiguityErrorOrOmission := False
+       orderResultOfCommonMistake := False
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
+  simp [Rule42GroundForRelief]
+
+example : Rule42GroundForRelief
+    ({ partyAffectedApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := False
+       affectedPartyAbsentWhenOrderSoughtOrGranted := False
+       orderAmbiguousOrPatentErrorOrOmission := True
+       variationLimitedToAmbiguityErrorOrOmission := True
+       orderResultOfCommonMistake := False
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
+  simp [Rule42GroundForRelief]
+
+example : ¬ Rule42GroundForRelief
+    ({ partyAffectedApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := False
+       affectedPartyAbsentWhenOrderSoughtOrGranted := False
+       orderAmbiguousOrPatentErrorOrOmission := True
+       variationLimitedToAmbiguityErrorOrOmission := False
+       orderResultOfCommonMistake := False
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
+  simp [Rule42GroundForRelief]
+
+example : Rule42GroundForRelief
+    ({ partyAffectedApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := False
+       affectedPartyAbsentWhenOrderSoughtOrGranted := False
+       orderAmbiguousOrPatentErrorOrOmission := False
+       variationLimitedToAmbiguityErrorOrOmission := False
+       orderResultOfCommonMistake := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
+  simp [Rule42GroundForRelief]
+
+example : ¬ Rule42ApplicationAndNoticeCompliant
+    ({ partyAffectedApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := False
+       orderErroneouslySoughtOrGrantedInAbsence := False
+       affectedPartyAbsentWhenOrderSoughtOrGranted := False
+       orderAmbiguousOrPatentErrorOrOmission := False
+       variationLimitedToAmbiguityErrorOrOmission := False
+       orderResultOfCommonMistake := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
+  simp [Rule42ApplicationAndNoticeCompliant, Rule42GroundForRelief]
+
+example : ¬ Rule42ApplicationAndNoticeCompliant
+    ({ partyAffectedApplies := False
+       courtActsMeroMotu := True
+       applicationNoticeToAllAffectedInterests := False
+       orderErroneouslySoughtOrGrantedInAbsence := False
+       affectedPartyAbsentWhenOrderSoughtOrGranted := False
+       orderAmbiguousOrPatentErrorOrOmission := False
+       variationLimitedToAmbiguityErrorOrOmission := False
+       orderResultOfCommonMistake := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
+  simp [Rule42ApplicationAndNoticeCompliant, Rule42GroundForRelief]
 
 structure Rule43MatrimonialInterimRelief where
   spouseApplicant : Prop
