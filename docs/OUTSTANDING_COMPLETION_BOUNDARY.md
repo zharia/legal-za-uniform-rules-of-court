@@ -1006,3 +1006,7 @@ Only Uniform-Rules-of-Court.md:5042–5165 and GN R.6975/2025 already recorded i
 Eight declarations model the appellant's 15-day and respondent's 10-day heads/authorities deadlines, conditional three additional registrar copies for each party only when e-Justice is unavailable, and the Judge President's discretionary urgent-treatment direction with consultation and disposal time/manner requirements. Provenance and the exact-count guard are updated to 3,128 declarations.
 
 Only the supplied Rule 50 transcription and GN R.6975/2025 already included in the source documentation were used. No new source has been introduced. Rule 50 remains Partial pending CI, negative/boundary tests, historical source reconciliation and independent review.
+
+## 29 December 2026 — Rule 50 semantic precision correction
+
+The Rule 50 heads model now requires at least three additional registrar copies for each party when e-Justice is unavailable, without treating the absence of an electronic-system copy requirement as a prohibition on voluntary copies. The formal-document omission predicate now requires non-merits formal documents to be omitted and retains the merits exception. Added the corresponding theorem. Code commit ab751cc0c188ffad089b6a52249e4dd10e5fae76; provenance/count guard updated to 3,129 declarations; CI pending. Rule 50 remains Partial.
