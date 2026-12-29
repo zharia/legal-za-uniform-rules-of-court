@@ -14,7 +14,7 @@
 - [x] Added `docs/RULE12_INTERVENTION_AUDIT.md` with clause-level disposition and outstanding gates.
 - [x] Added negative Lean theorems showing missing notice precludes eligibility and an ineligible person cannot receive intervention leave.
 - [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52607576676](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52607576676).
-- [ ] The 3,606-declaration provenance/Pages validation is pending.
+- [ ] The 3,606-declaration provenance/Pages validation passed in [run #52608343825](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52608343825).
 - **Rule 12 remains Partial** pending complete negative witnesses for the any-stage condition, full source/version proof and independent review.
 
 ## Rule 11 consolidation — negative and convenience witnesses (29 December 2026)
@@ -44,7 +44,7 @@
 - [ ] Historical pre-repeal text and Gazette page proof remain unresolved unless those materials are already directly included in the repository's Uniform Rules source documentation.
 - **Rule 9 status: Repealed.** No outside source used.
 
-**Current indexed Lean inventory:** 3,600 declarations across eight modules. The inventory includes the core Rules 1–6 module and is guarded by the exact-count provenance check.
+**Current indexed Lean inventory:** 3,606 declarations across eight modules. The inventory includes the core Rules 1–6 module and is guarded by the exact-count provenance check.
 
 ## Rule 8 provisional sentence — canonical summons and appearance integration (29 December 2026)
 
