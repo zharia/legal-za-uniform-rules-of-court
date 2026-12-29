@@ -18934,3 +18934,50 @@ example : ¬ Rule46AConditionsOfSaleDirectionCompliant
   simp [Rule46AConditionsOfSaleDirectionCompliant]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 46(4)(a) — sheriff entry to inspect improvements and locksmith limit -/
+
+namespace SouthAfricanUniformRules
+
+structure Rule46SheriffEntryForImprovements where
+  sheriffEntersPropertyBuildingOrStructure : Prop
+  entryPurposeIsToAscertainImprovementsAndTheirCondition : Prop
+  propertyBuildingOrStructureLocked : Prop
+  reasonableAttemptsToGainAccessFailed : Prop
+  sheriffUsesLocksmith : Prop
+
+def Rule46SheriffEntryCompliant
+    (e : Rule46SheriffEntryForImprovements) : Prop :=
+  (e.sheriffEntersPropertyBuildingOrStructure →
+    e.entryPurposeIsToAscertainImprovementsAndTheirCondition) ∧
+  (e.sheriffUsesLocksmith →
+    (e.sheriffEntersPropertyBuildingOrStructure ∧
+      e.propertyBuildingOrStructureLocked ∧
+      e.reasonableAttemptsToGainAccessFailed))
+
+example : Rule46SheriffEntryCompliant
+    ({ sheriffEntersPropertyBuildingOrStructure := True
+       entryPurposeIsToAscertainImprovementsAndTheirCondition := True
+       propertyBuildingOrStructureLocked := True
+       reasonableAttemptsToGainAccessFailed := True
+       sheriffUsesLocksmith := True } : Rule46SheriffEntryForImprovements) := by
+  simp [Rule46SheriffEntryCompliant]
+
+example : ¬ Rule46SheriffEntryCompliant
+    ({ sheriffEntersPropertyBuildingOrStructure := True
+       entryPurposeIsToAscertainImprovementsAndTheirCondition := False
+       propertyBuildingOrStructureLocked := False
+       reasonableAttemptsToGainAccessFailed := False
+       sheriffUsesLocksmith := False } : Rule46SheriffEntryForImprovements) := by
+  simp [Rule46SheriffEntryCompliant]
+
+example : ¬ Rule46SheriffEntryCompliant
+    ({ sheriffEntersPropertyBuildingOrStructure := True
+       entryPurposeIsToAscertainImprovementsAndTheirCondition := True
+       propertyBuildingOrStructureLocked := True
+       reasonableAttemptsToGainAccessFailed := False
+       sheriffUsesLocksmith := True } : Rule46SheriffEntryForImprovements) := by
+  simp [Rule46SheriffEntryCompliant]
+
+end SouthAfricanUniformRules
