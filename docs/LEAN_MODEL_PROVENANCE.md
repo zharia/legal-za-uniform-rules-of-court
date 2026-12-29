@@ -2058,6 +2058,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule67FeeCents (L3290)
 - theorem rule67_certificate_fee_is_two_rand (L3294)
 - theorem rule67_A4_order_copy_fee_is_two_rand_twenty (L3297)
+- structure Rule67FeeClaim (L3300)
+- def Rule67FeeClaimCompliant (L3305)
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
 **Declarations:** 4  
 **Rule/source references:** [Rule 54, baseline transcription line 5324](../Uniform-Rules-of-Court.md#L5324)
@@ -2723,8 +2725,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule2_rejects_other_place_direction_without_section6_7_route (L14799)
 - def rule2NonRecessIntervalWitness (L14804)
 - theorem rule2_rejects_inter_term_interval_not_treated_as_recess (L14808)
-- structure Rule67FeeClaim (L3300)
-- def Rule67FeeClaimCompliant (L3305)
 **Proof boundary:** the model captures the 2019 substituted Rule 2 text, not the full pre-2019 amendment chain. Court-day computation is delegated to Rule 1 and the public-holiday calendar. The declarations prove only the encoded implications and permissions.
 ### lean/RuleSpecificModels.lean — Rule 3 — registrar office hours
 **Declarations:** 16  
