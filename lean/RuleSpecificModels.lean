@@ -11315,7 +11315,9 @@ def Rule51Pre2026Section309CNoticeCompliant (a : Rule51MagistratesCriminalAppeal
 theorem rule51_pre2026_section309c_notice_requires_ten_days_or_agreement
     (a : Rule51MagistratesCriminalAppealPre2026)
     (h : Rule51Pre2026Section309CNoticeCompliant a)
-    (hnoAgreement : ¬ a.shorterNoticeAgreedByAllRequiredParticipants) :
+    (hnoAgreement :
+      ¬ (a.shorterNoticeAgreedByAppellantOrRepresentative ∧
+        a.shorterNoticeAgreedByDppOrDesignatedPerson)) :
     a.daysNoticeBeforeSection309CHearing ≥ 10 := by
   rcases h.2.2 with htime | hagreed
   · exact htime
@@ -13892,6 +13894,7 @@ theorem rule50_current_record_has_2026_ejustice_or_conventional_copy_route
       (¬ a.eJusticeOperational → a.twoRecordCopiesFiledWhenEJusticeUnavailable) := by
   exact ⟨h.1, fun hoffline => (h.2.1 hoffline).1⟩
 
+/- Rule 1 supplies the court-day meaning for the numeric Rule 51(5)(a) notice period. -/
 structure Rule51CriminalAppealCurrent2026 where
   convictedPersonAppealsConvictionSentenceOrOrder : Prop
   prosecutorAppealsDismissalOrOtherDecision : Prop
