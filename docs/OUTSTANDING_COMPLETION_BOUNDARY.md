@@ -1569,3 +1569,15 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and Pages/provenance validation pending after code commit `44f1eaf1fd3e0b63eb0204c506ff9e78bfe7ffb1`, court-day field rename commit `79318330c7ae628862718627fe137fdf495ac630`, and provenance refresh `0a1588597f9267a180bc29952bfd3a4ee822dc6c`.
 - [ ] Rule 68 remains Partial: complete tariff items 1–17, all sub-item exceptions, amendment-chain proof and independent review remain outstanding.
 - [ ] Sole sources: Rule 68(1)–(3) and tariff in `Uniform-Rules-of-Court.md`, plus Rule 1's definition of “court day” in that same file. No outside source introduced.
+
+
+## Rule 68 tariff items 1–2 — registration, service and attempted service — 29 December 2026
+
+- [x] Added a typed charge-kind enumeration for registration, service, separate-document service and attempted service.
+- [x] Formalised item 1 at R16,00 per document and item 2(a) service at R99,00 per process.
+- [x] Formalised the separate-document R16,00 charge only where the document is neither mentioned in the process nor annexed to it; the separate-document charge is prohibited for criminal process.
+- [x] Formalised item 2(b) attempted service at R74,00 and the same-person rule that multiple documents attempted on one person count as one attempted service.
+- [x] Added positive and negative regressions for exact amounts, undercharge, mentioned/annexed documents, criminal-process exemption and same-person aggregation.
+- [ ] Integrated Lean and provenance validation pending after model commit 993c4989a1e71b5993454e8ce41fbd688e928f2c. The exact seven-module declaration guard is 3,280; the Rule 68 provenance section is updated to 11 declarations.
+- [ ] Rule 68 remains Partial. Items 3–17, their exceptions and calculations, full amendment/version reconciliation and independent review remain open.
+- [ ] Sole source: Rule 68 tariff items 1, 2(a) and 2(b), reproduced in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
