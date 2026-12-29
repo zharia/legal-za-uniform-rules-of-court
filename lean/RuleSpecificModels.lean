@@ -12861,6 +12861,104 @@ theorem rule71_appended_schedule_exception_preserves_rule
   intro hscope
   exact hscope.2.2 hpreserved
 
+/- The appended Schedule is catalogued as the 40 entries printed in the supplied
+   consolidation. Grouped rule ranges remain single source rows; no omitted
+   historic text is reconstructed from the Schedule headings. -/
+inductive Rule71PreservedScheduleEntry where
+  | TransvaalRule1Terms
+  | TransvaalRule2Vacations
+  | TransvaalRule47SetDown
+  | TransvaalRule48SetDown
+  | TransvaalRule49SetDown
+  | TransvaalRule108CriminalSessions
+  | TransvaalRule109WitwatersrandLocalDivisionSittings
+  | TransvaalCasesInLastWeekOfTerm
+  | TransvaalRules1To26CircuitCourtRules
+  | TransvaalRule163AdmissionOfAdvocates
+  | OrangeFreeStateRule1Terms
+  | OrangeFreeStateRule2Vacations
+  | OrangeFreeStateRule47SetDown
+  | OrangeFreeStateRule48SetDown
+  | OrangeFreeStateRule49SetDown
+  | OrangeFreeStateRule103AdmissionOfAdvocates
+  | OrangeFreeStateRules107To124CircuitCourtRules
+  | CapeProvinceRule3SittingsAndVacations
+  | CapeProvinceRule5Subrule1AdmissionOfAdvocates
+  | CapeProvinceRule7DerelictLandsAct
+  | CapeProvinceRule34SetDown
+  | CapeProvinceRule39Subrules22To32Execution
+  | CapeProvinceRule50Jurors
+  | CapeProvinceRules52And54To63CircuitCourtRules
+  | NatalOrderIIISetDownAndSittings
+  | NatalOrderXI61SetDown
+  | NatalOrderXI62WithdrawalOfSetDown
+  | NatalOrderXI67SetDown
+  | NatalOrderXXVIIIExecutiveDativeAndOthers
+  | NatalOrderXXXIIAdmissionOfAdvocatesAndAttorneysWhereNotAlreadyRepealed
+  | NatalOrderXXXIVCircuitCourtRules
+  | EasternCapeRule2ParagraphsBAndCSittingsAndVacations
+  | EasternCapeRule2ParagraphDAdmissionOfAdvocates
+  | EasternCapeRule2ParagraphNCircuitCourtRules
+  | EasternCapeRule34DefendedCasesAndExceptions
+  | EasternCapeRule39Subrules22To32Execution
+  | GriqualandWestRule2BRule3Subrules1And4SittingsAndVacations
+  | GriqualandWestRule2CAdmissionOfAdvocates
+  | GriqualandWestRule34DefendedCasesAndExceptions
+  | GriqualandWestRule39Subrules22To32Execution
+  deriving DecidableEq, Repr
+
+def rule71PreservedScheduleEntries : List Rule71PreservedScheduleEntry :=
+  [ .TransvaalRule1Terms
+  , .TransvaalRule2Vacations
+  , .TransvaalRule47SetDown
+  , .TransvaalRule48SetDown
+  , .TransvaalRule49SetDown
+  , .TransvaalRule108CriminalSessions
+  , .TransvaalRule109WitwatersrandLocalDivisionSittings
+  , .TransvaalCasesInLastWeekOfTerm
+  , .TransvaalRules1To26CircuitCourtRules
+  , .TransvaalRule163AdmissionOfAdvocates
+  , .OrangeFreeStateRule1Terms
+  , .OrangeFreeStateRule2Vacations
+  , .OrangeFreeStateRule47SetDown
+  , .OrangeFreeStateRule48SetDown
+  , .OrangeFreeStateRule49SetDown
+  , .OrangeFreeStateRule103AdmissionOfAdvocates
+  , .OrangeFreeStateRules107To124CircuitCourtRules
+  , .CapeProvinceRule3SittingsAndVacations
+  , .CapeProvinceRule5Subrule1AdmissionOfAdvocates
+  , .CapeProvinceRule7DerelictLandsAct
+  , .CapeProvinceRule34SetDown
+  , .CapeProvinceRule39Subrules22To32Execution
+  , .CapeProvinceRule50Jurors
+  , .CapeProvinceRules52And54To63CircuitCourtRules
+  , .NatalOrderIIISetDownAndSittings
+  , .NatalOrderXI61SetDown
+  , .NatalOrderXI62WithdrawalOfSetDown
+  , .NatalOrderXI67SetDown
+  , .NatalOrderXXVIIIExecutiveDativeAndOthers
+  , .NatalOrderXXXIIAdmissionOfAdvocatesAndAttorneysWhereNotAlreadyRepealed
+  , .NatalOrderXXXIVCircuitCourtRules
+  , .EasternCapeRule2ParagraphsBAndCSittingsAndVacations
+  , .EasternCapeRule2ParagraphDAdmissionOfAdvocates
+  , .EasternCapeRule2ParagraphNCircuitCourtRules
+  , .EasternCapeRule34DefendedCasesAndExceptions
+  , .EasternCapeRule39Subrules22To32Execution
+  , .GriqualandWestRule2BRule3Subrules1And4SittingsAndVacations
+  , .GriqualandWestRule2CAdmissionOfAdvocates
+  , .GriqualandWestRule34DefendedCasesAndExceptions
+  , .GriqualandWestRule39Subrules22To32Execution
+  ]
+
+theorem rule71_appended_schedule_has_forty_source_rows :
+    rule71PreservedScheduleEntries.length = 40 := by
+  rfl
+
+theorem rule71_appended_schedule_entries_are_unique :
+    rule71PreservedScheduleEntries.Nodup := by
+  decide
+
+
 example : Rule71RepealApplies
     { ruleMadeUnderLawRepealedBySection46 := True
       ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
