@@ -648,3 +648,8 @@ Removed the weaker duplicate notification implication from the Rule 1B time/outa
 
 
 Rule 1B(4)/(7) oversized-PDF segmentation passed Lean build and unfinished-proof checks in [run #52415303431](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415303431), commit `98eeb2da5fee7a6c74ebeb841a6723b31ec7accb`. Refreshed provenance/source consistency passed in [run #52415323178](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415323178), and the source-baseline check passed in [run #52415344556](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415344556). The subsequent Rule 1B(13) receipt consolidation remains under validation.
+
+
+## Rule 1B(9)(b) electronic exhibit retention scope — 29 December 2026
+
+The model now requires electronic court-record retention only where an exhibit is both tendered at a trial/hearing and capable of electronic maintenance. It no longer imposes retention on electronically maintainable material that has not been tendered. Three regression examples cover the trigger, non-trigger and failure. Source: GN R.6975/2025, GG 53897, p. 27. No declaration count change (3,018); provenance offsets refreshed. Validation pending.
