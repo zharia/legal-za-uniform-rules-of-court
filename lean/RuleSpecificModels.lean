@@ -3734,44 +3734,6 @@ theorem rule49_leave_application_requires_granted_extension_deadline :
         extensionDeadline := some { year := 2026, month := 5, day := 10 } } = true := by native_decide
 
 
-example : Rule68SheriffAccountTaxationTimely
-    ({ processForInFormaPauperisProceedings := False
-       serviceFeeCharged := False
-       necessaryServiceDisbursementsExist := False
-       necessaryServiceDisbursementsRecovered := False
-       multipleMethodsAvailable := False
-       leastExpensiveMethodAdopted := False
-       reasonableObjectionToLeastExpensiveMethod := False
-       mandatorRequestsSpecificMethod := False
-       mandatorPaysAdditionalCost := False
-       feeValidityOrAmountDisputed := False
-       necessaryWorkWithoutTariffItem := False
-       taxingOfficerDeterminesDispute := False
-       sheriffAccountRendered := True
-       sheriffAccountTaxationRequested := False
-       courtDaysFromAccountToTaxationRequest := 120 } :
-       Rule68SheriffTariffApplication) := by
-  simp [Rule68SheriffAccountTaxationTimely]
-
-example : ¬ Rule68SheriffAccountTaxationTimely
-    ({ processForInFormaPauperisProceedings := False
-       serviceFeeCharged := False
-       necessaryServiceDisbursementsExist := False
-       necessaryServiceDisbursementsRecovered := False
-       multipleMethodsAvailable := False
-       leastExpensiveMethodAdopted := False
-       reasonableObjectionToLeastExpensiveMethod := False
-       mandatorRequestsSpecificMethod := False
-       mandatorPaysAdditionalCost := False
-       feeValidityOrAmountDisputed := False
-       necessaryWorkWithoutTariffItem := False
-       taxingOfficerDeterminesDispute := False
-       sheriffAccountRendered := False
-       sheriffAccountTaxationRequested := True
-       courtDaysFromAccountToTaxationRequest := 1 } :
-       Rule68SheriffTariffApplication) := by
-  simp [Rule68SheriffAccountTaxationTimely]
-
 
 /-! ## Rule 1B — upload, hyperlink, outage and rejection controls
 Source: GN R.6975, GG 53897, Rule 1B(4), (5), (12)–(14), effective
@@ -19553,6 +19515,44 @@ example : ¬ Rule1BHardCopyCompliant
   simp [Rule1BHardCopyCompliant]
 
 end SouthAfricanUniformRules
+
+example : Rule68SheriffAccountTaxationTimely
+    ({ processForInFormaPauperisProceedings := False
+       serviceFeeCharged := False
+       necessaryServiceDisbursementsExist := False
+       necessaryServiceDisbursementsRecovered := False
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := True
+       sheriffAccountTaxationRequested := False
+       courtDaysFromAccountToTaxationRequest := 120 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68SheriffAccountTaxationTimely]
+
+example : ¬ Rule68SheriffAccountTaxationTimely
+    ({ processForInFormaPauperisProceedings := False
+       serviceFeeCharged := False
+       necessaryServiceDisbursementsExist := False
+       necessaryServiceDisbursementsRecovered := False
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := False
+       sheriffAccountTaxationRequested := True
+       courtDaysFromAccountToTaxationRequest := 1 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68SheriffAccountTaxationTimely]
 
 
 /-! ## Rule 1B(12) outage trigger and (15) court-direction scope regressions — GN R.6975/2025 -/
