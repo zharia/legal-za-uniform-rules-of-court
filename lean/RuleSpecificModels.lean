@@ -15266,6 +15266,129 @@ example : ¬ Rule68Item5cSaleNoticeFeeClaimCompliant
       travelCostsComplyWithItem3 := False, amountCents := 6200 } := by
   simp [Rule68Item5cSaleNoticeFeeClaimCompliant]
 
+
+/-! ## Rule 68 tariff item 5(c)(xiii)–(xiv) — auction preparation and commission -/
+
+inductive Rule68Item5cAuctionServiceKind where
+  | considerOriginalConditionsOfSale
+  | considerFurtherOrAmendedConditionsOfSale
+  | settleConditionsOfSale
+  | legallyRequiredAuctionAttendance
+  | conductAuction
+  deriving DecidableEq, Repr
+
+structure Rule68Item5cAuctionServiceFeeClaim where
+  kind : Rule68Item5cAuctionServiceKind
+  units : Nat
+  commissionClaimedUnderItemXiv : Prop
+  amountCents : Nat
+
+def Rule68Item5cAuctionServiceFeeClaimCompliant
+    (c : Rule68Item5cAuctionServiceFeeClaim) : Prop :=
+  match c.kind with
+  | .considerOriginalConditionsOfSale =>
+      c.units > 0 ∧ c.amountCents = c.units * 14800
+  | .considerFurtherOrAmendedConditionsOfSale =>
+      c.units > 0 ∧ c.amountCents = c.units * 14800
+  | .settleConditionsOfSale =>
+      c.units > 0 ∧ c.amountCents = c.units * 14800
+  | .legallyRequiredAuctionAttendance =>
+      c.units > 0 ∧ c.amountCents = c.units * 44500
+  | .conductAuction =>
+      c.units > 0 ∧ ¬ c.commissionClaimedUnderItemXiv ∧
+        c.amountCents = c.units * 29300
+
+structure Rule68Item5cImmovableSaleCommission where
+  saleProceedsCents : Nat
+  commissionTenThousandthsOfCent : Nat
+  commissionIncludesSheriffBankChargesAndTrustPaymentExpenses : Prop
+  commissionPaidByPurchaser : Prop
+  auctionConductingFeeAlsoClaimed : Prop
+
+def Rule68Item5cImmovableSaleCommissionCompliant
+    (c : Rule68Item5cImmovableSaleCommission) : Prop :=
+  let firstBandCents := min c.saleProceedsCents 10000000
+  let secondBandCents := min (c.saleProceedsCents - 10000000) 30000000
+  let balanceCents := c.saleProceedsCents - 40000000
+  let rawCommission := firstBandCents * 600 +
+    secondBandCents * 350 + balanceCents * 150
+  c.saleProceedsCents > 0 ∧
+    c.commissionTenThousandthsOfCent =
+      max (300000 * 10000) (min rawCommission (4000000 * 10000)) ∧
+    c.commissionIncludesSheriffBankChargesAndTrustPaymentExpenses ∧
+    c.commissionPaidByPurchaser ∧
+    ¬ c.auctionConductingFeeAlsoClaimed
+
+example : Rule68Item5cAuctionServiceFeeClaimCompliant
+    { kind := .considerOriginalConditionsOfSale, units := 1,
+      commissionClaimedUnderItemXiv := False, amountCents := 14800 } := by
+  simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
+
+example : Rule68Item5cAuctionServiceFeeClaimCompliant
+    { kind := .considerFurtherOrAmendedConditionsOfSale, units := 2,
+      commissionClaimedUnderItemXiv := False, amountCents := 29600 } := by
+  simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
+
+example : Rule68Item5cAuctionServiceFeeClaimCompliant
+    { kind := .settleConditionsOfSale, units := 1,
+      commissionClaimedUnderItemXiv := False, amountCents := 14800 } := by
+  simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
+
+example : Rule68Item5cAuctionServiceFeeClaimCompliant
+    { kind := .legallyRequiredAuctionAttendance, units := 1,
+      commissionClaimedUnderItemXiv := False, amountCents := 44500 } := by
+  simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
+
+example : Rule68Item5cAuctionServiceFeeClaimCompliant
+    { kind := .conductAuction, units := 1,
+      commissionClaimedUnderItemXiv := False, amountCents := 29300 } := by
+  simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
+
+example : ¬ Rule68Item5cAuctionServiceFeeClaimCompliant
+    { kind := .conductAuction, units := 1,
+      commissionClaimedUnderItemXiv := True, amountCents := 29300 } := by
+  simp [Rule68Item5cAuctionServiceFeeClaimCompliant]
+
+example : Rule68Item5cImmovableSaleCommissionCompliant
+    { saleProceedsCents := 10000000,
+      commissionTenThousandthsOfCent := 6000000000,
+      commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
+      commissionPaidByPurchaser := True,
+      auctionConductingFeeAlsoClaimed := False } := by
+  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+
+example : Rule68Item5cImmovableSaleCommissionCompliant
+    { saleProceedsCents := 100000,
+      commissionTenThousandthsOfCent := 3000000000,
+      commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
+      commissionPaidByPurchaser := True,
+      auctionConductingFeeAlsoClaimed := False } := by
+  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+
+example : Rule68Item5cImmovableSaleCommissionCompliant
+    { saleProceedsCents := 500000000,
+      commissionTenThousandthsOfCent := 40000000000,
+      commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
+      commissionPaidByPurchaser := True,
+      auctionConductingFeeAlsoClaimed := False } := by
+  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+
+example : ¬ Rule68Item5cImmovableSaleCommissionCompliant
+    { saleProceedsCents := 10000000,
+      commissionTenThousandthsOfCent := 6000000000,
+      commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
+      commissionPaidByPurchaser := True,
+      auctionConductingFeeAlsoClaimed := True } := by
+  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+
+example : ¬ Rule68Item5cImmovableSaleCommissionCompliant
+    { saleProceedsCents := 10000000,
+      commissionTenThousandthsOfCent := 5000000000,
+      commissionIncludesSheriffBankChargesAndTrustPaymentExpenses := True,
+      commissionPaidByPurchaser := True,
+      auctionConductingFeeAlsoClaimed := False } := by
+  norm_num [Rule68Item5cImmovableSaleCommissionCompliant]
+
 end SouthAfricanUniformRules
 
 
