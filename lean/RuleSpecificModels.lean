@@ -13641,7 +13641,10 @@ def Rule49ACurrentRecordAndFeeCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
   a.appealUnderSection3153ToFullCourt →
     (a.registrarPreparesElectronicRecordCopy ∧ a.stateReceivesElectronicRecordCopy ∧
-      a.appellantPaysFeeOrRegistrarFindsUnableToPay ∧
+      (a.appellantPaysPrescribedFee ∨
+        (a.registrarConsidersAppellantTooPoor ∧
+          a.registrarDecidesToFurnishWithoutFee ∧
+          a.registrarPovertyDecisionIsFinal)) ∧
       a.appellantReceivesElectronicRecordCopy)
 
 def Rule49ACurrentWrittenArgumentCompliant
@@ -19568,7 +19571,10 @@ def rule49AWrittenArgumentFixture : Rule49ACriminalAppealCurrent2026 :=
     unrepresentedEmailProvidedIfAvailable := False
     registrarPreparesElectronicRecordCopy := False
     stateReceivesElectronicRecordCopy := False
-    appellantPaysFeeOrRegistrarFindsUnableToPay := False
+    appellantPaysPrescribedFee := False
+    registrarConsidersAppellantTooPoor := False
+    registrarDecidesToFurnishWithoutFee := False
+    registrarPovertyDecisionIsFinal := False
     appellantReceivesElectronicRecordCopy := False
     appellantWrittenArgumentWithinRegistrarTime := True
     dppWrittenArgumentWithinRegistrarTime := True
