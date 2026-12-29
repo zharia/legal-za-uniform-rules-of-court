@@ -2380,3 +2380,7 @@ The first Lean run after adding the explicit poverty/free-copy predicate failed 
 ## 29 December 2026 — Rule 52 provenance line refresh
 
 The Pages audit correctly detected that the Rule 52 current-model field additions had shifted downstream Rule 53 declaration locations by nine lines. Refreshed all **297** RuleSpecificModels provenance line references against the current source file in commit f330fb05f58a9f1b8bfea249390f89a3e7dee91f. No declaration names or counts changed; inventory remains 3,162. Pages revalidation is pending.
+
+## 29 December 2026 — Rule 52 discretionary poverty-copy correction
+
+A source-fidelity review found that the first Rule 52 poverty model forced a free copy whenever the registrar determined inability to pay. The rule confers discretion: the appellant may pay the prescribed fee or receive a no-fee copy if the registrar grants it; any poverty determination/free-copy grant must be final. The predicate now permits both routes and separately proves that a free-copy grant requires a final registrar determination. Code commit e10ea035f83e57792e3d39017f1554c5628ecf34; provenance commit 080af713808eda289ab3c84c84da49d8795e95f9; exact-count guard 3,163 in 5a56ef5ed5ccd4a93fe0fc8d727c7bb73cf7895c. Lean and Pages validation are pending. Rule 52 remains Partial.
