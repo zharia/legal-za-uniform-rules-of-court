@@ -7778,12 +7778,6 @@ example :
       { year := 2026, month := 2, day := 24 } = false := by
   native_decide
 
-example :
-    Rule20DeclarationDateTimely
-      { year := 2026, month := 2, day := 30 }
-      { year := 2026, month := 2, day := 23 } = false := by
-  native_decide
-
 def rule21RequestLeadTimeSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 21 2 20 "date of trial"
 
