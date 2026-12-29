@@ -773,3 +773,8 @@ Rule 38 return triggers are now method-specific: document return follows inspect
 ## Rule 39 trial procedure and record audit — 29 December 2026
 
 Rule 39 now distinguishes the liquidated-demand no-evidence default from a court order requiring evidence; limits the pleading-default bar to set-down and proved default; maps counterclaim/third-party roles; encodes opening-outline, absolution-address and one-advocate rights; preserves split-onus cross-examination, re-examination and later recall; and requires recorder oath, record certification/filing, transcript preparation/certification/filing and the deemed-correct default. Magistrates' court transfer now requires consent, written application through the registrar and jurisdiction. Costs penalties require undue prolongation by one of the specified forms of conduct. Source: `Uniform-Rules-of-Court.md:3430–3568`. No declaration count change (3,018); provenance refreshed. Lean validation pending.
+
+
+## Rule 39 closing addresses and transcript application — 29 December 2026
+
+Closing addresses now follow plaintiff then defendant after both cases close; any plaintiff reply must follow the defendant's address, be limited to matters arising, and involve at most one advocate. A Rule 39(19) party application no longer compels the judge to order transcription; prescribed fees attach only when transcription is ordered and a copy is sought. Positive/negative regressions added. Source: `Uniform-Rules-of-Court.md:3430–3568`. No declaration count change (3,018); provenance refreshed. Lean validation pending.
