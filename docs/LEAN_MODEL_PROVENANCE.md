@@ -3728,7 +3728,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule46ACondonationPermitted (L9969)
 ### lean/RuleSpecificModels.lean — Rule 47 — security for costs
 
-**Declarations:** 11  
+**Declarations:** 12
 **Rule/source references:** [Rule 47, current transcription lines 4690–4710](../Uniform-Rules-of-Court.md#L4690-L4710); semantic correction: [RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md](RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md).
 
 - structure Rule47SecurityForCosts (L10017)
@@ -3743,7 +3743,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule47_default_remedy_is_discretionary_after_reasonable_time (L10094)
 - theorem rule47_registrar_increase_requires_application_notice_and_insufficiency (L10101)
 
-**Proof boundary:** models entitlement/desire and prompt demand notice; grounds and amount; registrar's final amount determination where only amount is contested; optional on-notice court application and potential security/stay order after contested liability or 10-day non-furnishing; discretionary default remedies after a reasonable time; registrar-directed security form/amount/manner unless court or parties direct otherwise; and registrar increase on beneficiary application, notice and insufficiency. Rule 47A legal-aid exemption is kept in its separate model. Entitlement categories, reasonable-time case-law, costs consequences and historical amendment proof remain open.
+- def rule47SecurityDefault (L19143)
+**Proof boundary:** models entitlement/desire and prompt demand notice with grounds and amount; final registrar amount determination where only the amount is contested; optional on-notice court application/stay route after contested liability or 10-day non-furnishing; discretionary default remedies only after a reasonable time; registrar-directed form/amount/manner unless court or parties direct otherwise; and increase on beneficiary application, notice and insufficiency with final decision. A reusable false-state fixture and positive/negative regression matrix now exercise each branch. Rule 47A remains a separate model for the legal-aid exemption. Entitlement categories, reasonable-time boundaries, costs consequences and complete source-version proof remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 48 — review of taxation
 
