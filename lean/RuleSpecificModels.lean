@@ -8256,25 +8256,40 @@ structure Rule24ReconventionClaim where
   claimMaterialFactsComplyWithRules18And20 : Prop
   deliveredWithPlea : Prop
   plaintiffAgreesToLaterDelivery : Prop
+  plaintiffRefusesLaterDelivery : Prop
   courtAllowsLaterDelivery : Prop
   separatelyDocumentedOrClearlyHeaded : Prop
+  partyNamesOrDescriptionsNotRepeated : Prop
   courtLeaveToJoinOtherPersons : Prop
   otherPersonsEntitledToSueDefendantAndPlaintiff : Prop
   joinderMode : Rule24JoinderMode
   courtTermsForJoinderComplied : Prop
   otherPersonsJoinedWithPlaintiff : Prop
+  pleaHasAdditionalTitleCorrespondingToAction : Prop
+  allFurtherPleadingsCarryAdditionalTitle : Prop
+  rule18_2ProvisoApplies : Prop
   conditionalOnConventionClaimOrDefenceFailing : Prop
-  rule24RequirementsComplied : Prop
+  otherPartyMayActUnderRule30 : Prop
 
 def Rule24DeliveryPermitted (r : Rule24ReconventionClaim) : Prop :=
   r.deliveredWithPlea ∨ r.plaintiffAgreesToLaterDelivery ∨
-    r.courtAllowsLaterDelivery
+    (r.plaintiffRefusesLaterDelivery ∧ r.courtAllowsLaterDelivery)
+
+def Rule24DocumentFormatCompliant (r : Rule24ReconventionClaim) : Prop :=
+  r.separatelyDocumentedOrClearlyHeaded ∧ r.partyNamesOrDescriptionsNotRepeated
+
+def Rule24TitleCompliant (r : Rule24ReconventionClaim) : Prop :=
+  r.otherPersonsJoinedWithPlaintiff →
+    (r.rule18_2ProvisoApplies ∨
+      (r.pleaHasAdditionalTitleCorrespondingToAction ∧
+        r.allFurtherPleadingsCarryAdditionalTitle))
 
 def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
   r.defendantCounterclaims ∧
     r.claimMaterialFactsComplyWithRules18And20 ∧
     Rule24DeliveryPermitted r ∧
-    r.separatelyDocumentedOrClearlyHeaded ∧
+    Rule24DocumentFormatCompliant r ∧
+    Rule24TitleCompliant r ∧
     (r.otherPersonsJoinedWithPlaintiff →
       (r.otherPersonsEntitledToSueDefendantAndPlaintiff ∧
         r.courtLeaveToJoinOtherPersons ∧ r.courtTermsForJoinderComplied))
@@ -8282,16 +8297,38 @@ def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
 def Rule24NonComplianceIsIrregularStep (r : Rule24ReconventionClaim) : Prop :=
   r.defendantCounterclaims ∧ ¬ Rule24ReconventionCompliant r
 
+def Rule24Rule30ActionAvailable (r : Rule24ReconventionClaim) : Prop :=
+  Rule24NonComplianceIsIrregularStep r → r.otherPartyMayActUnderRule30
+
+theorem rule24_later_delivery_after_refusal_requires_court_permission
+    (r : Rule24ReconventionClaim)
+    (h : Rule24DeliveryPermitted r)
+    (hnotWithPlea : ¬ r.deliveredWithPlea)
+    (hnotAgrees : ¬ r.plaintiffAgreesToLaterDelivery)
+    (hrefuses : r.plaintiffRefusesLaterDelivery) :
+    r.courtAllowsLaterDelivery := by
+  rcases h with hwith | hagree | ⟨hrefusal, hcourt⟩
+  · exact False.elim (hnotWithPlea hwith)
+  · exact False.elim (hnotAgrees hagree)
+  · exact hcourt
+
 theorem rule24_reconvention_requires_rules18_and20_particulars
     (r : Rule24ReconventionClaim)
     (h : Rule24ReconventionCompliant r) :
     r.claimMaterialFactsComplyWithRules18And20 := h.2.1
 
+theorem rule24_document_must_be_separate_or_headed_without_repeating_parties
+    (r : Rule24ReconventionClaim)
+    (h : Rule24ReconventionCompliant r) :
+    r.separatelyDocumentedOrClearlyHeaded ∧ r.partyNamesOrDescriptionsNotRepeated :=
+  h.2.2.2.2.1
+
 theorem rule24_joining_other_persons_requires_leave
     (r : Rule24ReconventionClaim)
     (h : Rule24ReconventionCompliant r)
     (hjoin : r.otherPersonsJoinedWithPlaintiff) :
-    r.courtLeaveToJoinOtherPersons := (h.2.2.2.2 hjoin).2.1
+    r.courtLeaveToJoinOtherPersons :=
+  (h.2.2.2.2.2.2 hjoin).2.1
 
 theorem rule24_joining_other_persons_requires_entitlement_and_terms
     (r : Rule24ReconventionClaim)
@@ -8299,8 +8336,24 @@ theorem rule24_joining_other_persons_requires_entitlement_and_terms
     (hjoin : r.otherPersonsJoinedWithPlaintiff) :
     r.otherPersonsEntitledToSueDefendantAndPlaintiff ∧
       r.courtTermsForJoinderComplied := by
-  have hjoinFacts := h.2.2.2.2 hjoin
+  have hjoinFacts := h.2.2.2.2.2.2 hjoin
   exact ⟨hjoinFacts.1, hjoinFacts.2.2⟩
+
+theorem rule24_joining_other_persons_requires_additional_title_unless_rule18_proviso
+    (r : Rule24ReconventionClaim)
+    (h : Rule24ReconventionCompliant r)
+    (hjoin : r.otherPersonsJoinedWithPlaintiff) :
+    r.rule18_2ProvisoApplies ∨
+      (r.pleaHasAdditionalTitleCorrespondingToAction ∧
+        r.allFurtherPleadingsCarryAdditionalTitle) :=
+  h.2.2.2.2.2 hjoin
+
+theorem rule24_irregular_claim_entitles_other_party_to_rule30_route
+    (r : Rule24ReconventionClaim)
+    (h : Rule24Rule30ActionAvailable r)
+    (hirregular : Rule24NonComplianceIsIrregularStep r) :
+    r.otherPartyMayActUnderRule30 :=
+  h hirregular
 
 structure Rule25ReplicationSequence where
   pleaServed : Prop
