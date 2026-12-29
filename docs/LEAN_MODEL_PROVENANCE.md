@@ -4087,6 +4087,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule49ACurrentWrittenArgumentCompliant (L13644)
 - def Rule49ACurrentRecordResponsibility (L13662)
 - theorem rule49a_current_unrepresented_notice_may_be_sent_to_registrar_or_dpp (L13668)
+- def rule49AWrittenArgumentFixture (L19554)
 - structure Rule49AAppellantRecordCopyChoice (L19483)
 - def Rule49AAppellantRecordCopyChoiceCompliant (L19492)
 
