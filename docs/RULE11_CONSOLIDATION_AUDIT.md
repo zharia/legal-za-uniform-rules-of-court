@@ -37,3 +37,14 @@
 ## Executable witnesses — 29 December 2026
 
 Added negative and positive Lean witnesses for the notice and convenience gates: absent notice to interested parties precludes a valid consolidation application; an actual consolidation order requires the court's convenience condition; and no consolidation order is valid where convenience is absent. The integrated Lean build and unfinished-proof/axiom guard passed in [run #52606436271](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52606436271). The exact 3,600-declaration provenance inventory has been regenerated; Pages/provenance validation passed in [run #52606854829](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52606854829).
+
+
+## Additional negative boundary witnesses — 29 December 2026
+
+Four Lean theorems now establish that:
+- consolidation cannot be valid unless separate actions have been instituted;
+- a non-party cannot satisfy the applicant gateway;
+- a further-procedure direction cannot stand without a consolidation order; and
+- a single judgment disposing of all disputes cannot stand without a consolidation order.
+
+These witnesses supplement the existing notice and convenience tests. The integrated build and 3,619-declaration provenance/Pages checks are pending. Rule 11 remains Partial pending the full test matrix, source/version proof and independent review.
