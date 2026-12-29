@@ -726,3 +726,8 @@ Rule 37A notice regression fixtures were corrected after the first build reveale
 ## Rule 37B extension validity and archive hold — 29 December 2026
 
 A pending application or granted extension now suspends archiving only when the application satisfies Rule 37B(2) or the order satisfies Rules 37B(3)–(5). Pending and granted states cannot coexist. Added six regressions for valid/invalid application and order states, ordinary archiving and contradictory state. The 24-month trigger from summons issue and 30-day written notice remain. The pending-application hold is explicitly labelled as an interpretation of “subject to subrule (2)”, not an express standalone sentence. Source: `Uniform-Rules-of-Court.md`, Rule 37B(1)–(5). No declaration count change (3,018); provenance refreshed. Validation pending.
+
+
+## Rule 37B applicant eligibility and in-chambers order — 29 December 2026
+
+The extension route now requires an applicant who is a party, has received the registrar's archive notice, has taken none of the Rule 37B(1) steps, and seeks time to render the matter ready. A granted extension order must be made by a judge in chambers and include the mandatory terms, timetable, trial-setdown date and Rule 37A referral. Costs remain discretionary. Positive/negative application and order regressions added. Source: `Uniform-Rules-of-Court.md`, Rule 37B(2)–(5). No declaration count change (3,018); provenance refreshed. Validation pending.
