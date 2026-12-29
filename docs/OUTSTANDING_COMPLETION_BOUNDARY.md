@@ -1024,3 +1024,7 @@ The Rule 50 extension through current record-format/omission, heads-of-argument,
 ## 29 December 2026 — Rule 49A(1)(c) versioned routing disposition
 
 Six declarations preserve the historical Witwatersrand Local Division routing and its two notification outcomes while excluding that historical route from the current version from 30 January 2026. Positive historical tests and negative current/wrong-division cases are included. Code commit 286bfef23d2736b5692c7daf7a6ff620b86070f2; provenance and exact-count guard updated to 3,135 declarations; CI pending. Rule 49A remains Partial.
+
+## 29 December 2026 — Rule 49A routing proof correction
+
+Initial Lean validation exposed three failed match-reduction proofs in the version-tagged Rule 49A(1)(c) model. Replaced the rewrites with explicit simplification under the version equality and a named historical-route premise. Commit 792bb9c2bbbbc9ecbf79f89d8ae6c63465362945; revalidation pending. No declarations were added or removed; the exact inventory remains 3,135.
