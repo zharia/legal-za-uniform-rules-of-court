@@ -2016,3 +2016,6 @@ The Rule 38 commission-return certificate must now be signed by the commissioner
 
 
 - [x] Rule 38(8) commission-certificate signature/content requirements passed Lean in [runs #52419599445](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419599445) and [#52419629968](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419629968), commits `f09b4207a12df99ab8d8de7c07216772b343fcd3` and `dfefc48e35d764606b0b93b6bc98f2f4ff7f8c5c`. The 684-row provenance refresh passed in [run #52419656018](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419656018), commit `859fa98f15ea8ee869208f4998202f804935ba9e`; source baseline/register/matrix checks are still running.
+
+
+- [x] Rule 38 privilege protection is now method-specific: document privilege requires the registrar to prohibit inspection/copying; thing privilege requires prohibition of inspection, copying **and photographing**. The two predicates no longer share a less precise prohibition. Added positive and negative thing-privilege regressions. No named declarations added; inventory remains 3,018. Code commit `0e83aaa253c14e23a29e5d6b9bc62348f04a8ada`; provenance refreshed in `efddbce6e77c5cf82b14b122d3bbcff8ed176d5f`. Validation pending.
