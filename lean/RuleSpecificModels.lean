@@ -8817,6 +8817,20 @@ def Rule27RuleNisiRevivalNormativeForce : NormativeForce := .discretionary
 theorem rule27_rule_nisi_revival_power_is_discretionary :
     Rule27RuleNisiRevivalNormativeForce = .discretionary := rfl
 
+theorem rule27_revival_requires_discharge_by_applicant_default
+    (a : Rule27ExtensionApplication)
+    (h : Rule27RuleNisiRevivalOrderCompliant a)
+    (hrevive : a.courtOrJudgeRevivesRuleNisi) :
+    a.ruleNisiDischargedByApplicantDefault :=
+  h.1 hrevive
+
+theorem rule27_no_reservice_direction_requires_revival
+    (a : Rule27ExtensionApplication)
+    (h : Rule27RuleNisiRevivalOrderCompliant a)
+    (hnoreservice : a.courtOrJudgeDirectsRuleNeedNotBeServedAgain) :
+    a.courtOrJudgeRevivesRuleNisi :=
+  h.2 hnoreservice
+
 theorem rule27_party_agreement_is_an_independent_time_relief_route
     (a : Rule27ExtensionApplication)
     (h : Rule27PartyAgreementTimeReliefCompliant a) :
