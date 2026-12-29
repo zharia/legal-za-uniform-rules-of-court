@@ -13647,6 +13647,26 @@ structure Rule40OpponentRemedyAndCosts where
   advocateFeesAllowedOnTaxationPaid : Prop
   practitionerFeesPaidProRataIfInsufficient : Prop
 
+private def rule40OpponentRemedyAndCostsDefault : Rule40OpponentRemedyAndCosts := {
+  personProceedingAsIndigent := False,
+  opponentAppliesOnNotice := False,
+  applicationSeeksDismissalOrDebarment := False,
+  courtConsidersApplication := False,
+  courtDismissesClaimOrDefence := False,
+  courtDebarsFurtherIndigentStatus := False,
+  courtMakesOtherJustOrder := False,
+  courtMakesCostsOrder := False,
+  indigentLitigantAwardedCosts := False,
+  costsReceivedInWholeOrPart := False,
+  attorneyIncludesOrdinaryFeesAndDisbursementsInBill := False,
+  sheriffServiceAndExecutionChargesPaidFirst := False,
+  fundsRemainAfterSheriffCharges := False,
+  sufficientFundsForFullPractitionerFees := False,
+  attorneyFeesAllowedOnTaxationPaid := False,
+  advocateFeesAllowedOnTaxationPaid := False,
+  practitionerFeesPaidProRataIfInsufficient := False
+}
+
 def Rule40OpponentApplicationCompliant (r : Rule40OpponentRemedyAndCosts) : Prop :=
   r.personProceedingAsIndigent →
     (r.opponentAppliesOnNotice →
@@ -13717,6 +13737,42 @@ structure Rule40IndigentApplicationAndPractitionerProcess2022 where
   practitionersWithdrawSettleCompromiseOrDiscontinue : Prop
   judgeGrantsLeaveForWithdrawalOrSettlementOrDiscontinuance : Prop
   judgeMayGiveSubstituteDirections : Prop
+
+private def rule40IndigentProcessDefault : Rule40IndigentApplicationAndPractitionerProcess2022 := {
+  naturalPerson := False,
+  seeksToBringOrDefendProceedings := False,
+  seeksContinuationOfExistingActionOrDefence := False,
+  doesNotQualifyForLegalAid := False,
+  continuationAlterationInCircumstancesSetOut := False,
+  continuationNoticeToOppositePartyGiven := False,
+  oppositePartyObjectsToContinuationApplication := False,
+  formalCourtApplicationMadeAfterProperNotice := False,
+  registrarRefersApplicantToAttorneyAndAdvocate := False,
+  attorneyInquiresIntoMeansAndMerits := False,
+  attorneySatisfiedMatterProperlyToAssist := False,
+  attorneyRequestsRegistrarNominateAdvocate := False,
+  registrarNominatesWillingAndAbleAdvocate := False,
+  nominatedAdvocateWillingAndAbleToAct := False,
+  practitionersActGratuitously := False,
+  attorneyOrAdvocateBecomesUnableToAct := False,
+  replacementRequestMade := False,
+  registrarMayNominateReplacementPractitioner := False,
+  proceedingsInstituted := False,
+  affidavitLodgedWithRegistrar := False,
+  affidavitSetsOutFullFinancialPosition := False,
+  nonExemptPropertyValue := 0,
+  unableToProvideR640000FromEarningsWithinReasonableTime := False,
+  attorneyAndAdvocateSignGratuitousStatement := False,
+  advocateIssuesProbabilisCausaCertificate := False,
+  registrarIssuesProcessWithoutFee := False,
+  registrarAcceptsDocumentsWithoutFee := False,
+  pleadingsProcessDocumentsHeadedAsIndigent := False,
+  registrarMaintainsPractitionerRoster := False,
+  registrarRefersAsFarAsPossibleInRotation := False,
+  practitionersWithdrawSettleCompromiseOrDiscontinue := False,
+  judgeGrantsLeaveForWithdrawalOrSettlementOrDiscontinuance := False,
+  judgeMayGiveSubstituteDirections := False
+}
 
 def Rule40IndigentEligibilityCompliant
     (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
@@ -16137,5 +16193,209 @@ example : Rule39TranscriptAccessCompliant
        transcriptionOrderedByJudge := True
        partyPaysPrescribedTranscriptFees := True } : Rule39TrialProcedure) := by
   simp [Rule39TranscriptAccessCompliant, rule39TrialProcedureDefault]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 40(1)–(7) indigent process, opponent remedy and costs regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule40IndigentEligibilityCompliant
+    ({ rule40IndigentProcessDefault with
+       naturalPerson := True
+       seeksToBringOrDefendProceedings := True
+       doesNotQualifyForLegalAid := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40IndigentEligibilityCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40IndigentEligibilityCompliant
+    ({ rule40IndigentProcessDefault with
+       naturalPerson := True
+       seeksToBringOrDefendProceedings := True
+       doesNotQualifyForLegalAid := False } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40IndigentEligibilityCompliant, rule40IndigentProcessDefault]
+
+example : Rule40ContinuationApplicationCompliant
+    ({ rule40IndigentProcessDefault with
+       seeksContinuationOfExistingActionOrDefence := True
+       continuationAlterationInCircumstancesSetOut := True
+       continuationNoticeToOppositePartyGiven := True
+       oppositePartyObjectsToContinuationApplication := True
+       formalCourtApplicationMadeAfterProperNotice := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40ContinuationApplicationCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40ContinuationApplicationCompliant
+    ({ rule40IndigentProcessDefault with
+       seeksContinuationOfExistingActionOrDefence := True
+       continuationAlterationInCircumstancesSetOut := True
+       continuationNoticeToOppositePartyGiven := True
+       oppositePartyObjectsToContinuationApplication := True
+       formalCourtApplicationMadeAfterProperNotice := False } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40ContinuationApplicationCompliant, rule40IndigentProcessDefault]
+
+example : Rule40PractitionerReferralCompliant
+    ({ rule40IndigentProcessDefault with
+       registrarRefersApplicantToAttorneyAndAdvocate := True
+       attorneyInquiresIntoMeansAndMerits := True
+       attorneySatisfiedMatterProperlyToAssist := True
+       attorneyRequestsRegistrarNominateAdvocate := True
+       registrarNominatesWillingAndAbleAdvocate := True
+       nominatedAdvocateWillingAndAbleToAct := True
+       practitionersActGratuitously := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40PractitionerReferralCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40PractitionerReferralCompliant
+    ({ rule40IndigentProcessDefault with
+       registrarRefersApplicantToAttorneyAndAdvocate := True
+       attorneyInquiresIntoMeansAndMerits := False
+       attorneySatisfiedMatterProperlyToAssist := True
+       attorneyRequestsRegistrarNominateAdvocate := True
+       registrarNominatesWillingAndAbleAdvocate := True
+       nominatedAdvocateWillingAndAbleToAct := True
+       practitionersActGratuitously := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40PractitionerReferralCompliant, rule40IndigentProcessDefault]
+
+example : Rule40ReplacementPractitionerPermitted
+    ({ rule40IndigentProcessDefault with
+       attorneyOrAdvocateBecomesUnableToAct := True
+       replacementRequestMade := True
+       registrarMayNominateReplacementPractitioner := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40ReplacementPractitionerPermitted, rule40IndigentProcessDefault]
+
+example : Rule40FinancialLodgementCompliant
+    ({ rule40IndigentProcessDefault with
+       proceedingsInstituted := True
+       affidavitLodgedWithRegistrar := True
+       affidavitSetsOutFullFinancialPosition := True
+       nonExemptPropertyValue := 639999
+       unableToProvideR640000FromEarningsWithinReasonableTime := True
+       attorneyAndAdvocateSignGratuitousStatement := True
+       practitionersActGratuitously := True
+       advocateIssuesProbabilisCausaCertificate := True
+       registrarIssuesProcessWithoutFee := True
+       registrarAcceptsDocumentsWithoutFee := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40FinancialLodgementCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40FinancialLodgementCompliant
+    ({ rule40IndigentProcessDefault with
+       proceedingsInstituted := True
+       affidavitLodgedWithRegistrar := True
+       affidavitSetsOutFullFinancialPosition := True
+       nonExemptPropertyValue := 640000
+       unableToProvideR640000FromEarningsWithinReasonableTime := True
+       attorneyAndAdvocateSignGratuitousStatement := True
+       practitionersActGratuitously := True
+       advocateIssuesProbabilisCausaCertificate := True
+       registrarIssuesProcessWithoutFee := True
+       registrarAcceptsDocumentsWithoutFee := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40FinancialLodgementCompliant, rule40IndigentProcessDefault]
+
+example : Rule40IndigentDocumentsHeadedCompliant
+    ({ rule40IndigentProcessDefault with
+       proceedingsInstituted := True
+       pleadingsProcessDocumentsHeadedAsIndigent := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40IndigentDocumentsHeadedCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40IndigentDocumentsHeadedCompliant
+    ({ rule40IndigentProcessDefault with
+       proceedingsInstituted := True
+       pleadingsProcessDocumentsHeadedAsIndigent := False } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40IndigentDocumentsHeadedCompliant, rule40IndigentProcessDefault]
+
+example : Rule40RegistrarRosterCompliant
+    ({ rule40IndigentProcessDefault with
+       registrarRefersApplicantToAttorneyAndAdvocate := True
+       registrarMaintainsPractitionerRoster := True
+       registrarRefersAsFarAsPossibleInRotation := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40RegistrarRosterCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40RegistrarRosterCompliant
+    ({ rule40IndigentProcessDefault with
+       registrarRefersApplicantToAttorneyAndAdvocate := True
+       registrarMaintainsPractitionerRoster := True
+       registrarRefersAsFarAsPossibleInRotation := False } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40RegistrarRosterCompliant, rule40IndigentProcessDefault]
+
+example : Rule40PractitionerConductCompliant
+    ({ rule40IndigentProcessDefault with
+       practitionersActGratuitously := True
+       practitionersWithdrawSettleCompromiseOrDiscontinue := True
+       judgeGrantsLeaveForWithdrawalOrSettlementOrDiscontinuance := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40PractitionerConductCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40PractitionerConductCompliant
+    ({ rule40IndigentProcessDefault with
+       practitionersActGratuitously := True
+       practitionersWithdrawSettleCompromiseOrDiscontinue := True
+       judgeGrantsLeaveForWithdrawalOrSettlementOrDiscontinuance := False } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
+  simp [Rule40PractitionerConductCompliant, rule40IndigentProcessDefault]
+
+example : Rule40OpponentApplicationCompliant
+    ({ rule40OpponentRemedyAndCostsDefault with
+       personProceedingAsIndigent := True
+       opponentAppliesOnNotice := True
+       applicationSeeksDismissalOrDebarment := True
+       courtConsidersApplication := True } : Rule40OpponentRemedyAndCosts) := by
+  simp [Rule40OpponentApplicationCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : ¬ Rule40OpponentApplicationCompliant
+    ({ rule40OpponentRemedyAndCostsDefault with
+       personProceedingAsIndigent := True
+       opponentAppliesOnNotice := True
+       applicationSeeksDismissalOrDebarment := False
+       courtConsidersApplication := True } : Rule40OpponentRemedyAndCosts) := by
+  simp [Rule40OpponentApplicationCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : Rule40IndigentCostsDistributionCompliant
+    ({ rule40OpponentRemedyAndCostsDefault with
+       indigentLitigantAwardedCosts := True
+       costsReceivedInWholeOrPart := False } : Rule40OpponentRemedyAndCosts) := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : Rule40IndigentCostsDistributionCompliant
+    ({ rule40OpponentRemedyAndCostsDefault with
+       indigentLitigantAwardedCosts := True
+       costsReceivedInWholeOrPart := True
+       attorneyIncludesOrdinaryFeesAndDisbursementsInBill := True
+       sheriffServiceAndExecutionChargesPaidFirst := True
+       fundsRemainAfterSheriffCharges := True
+       sufficientFundsForFullPractitionerFees := True
+       attorneyFeesAllowedOnTaxationPaid := True
+       advocateFeesAllowedOnTaxationPaid := True } : Rule40OpponentRemedyAndCosts) := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : Rule40IndigentCostsDistributionCompliant
+    ({ rule40OpponentRemedyAndCostsDefault with
+       indigentLitigantAwardedCosts := True
+       costsReceivedInWholeOrPart := True
+       attorneyIncludesOrdinaryFeesAndDisbursementsInBill := True
+       sheriffServiceAndExecutionChargesPaidFirst := True
+       fundsRemainAfterSheriffCharges := True
+       sufficientFundsForFullPractitionerFees := False
+       practitionerFeesPaidProRataIfInsufficient := True } : Rule40OpponentRemedyAndCosts) := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : ¬ Rule40IndigentCostsDistributionCompliant
+    ({ rule40OpponentRemedyAndCostsDefault with
+       indigentLitigantAwardedCosts := True
+       costsReceivedInWholeOrPart := True
+       attorneyIncludesOrdinaryFeesAndDisbursementsInBill := True
+       sheriffServiceAndExecutionChargesPaidFirst := False
+       fundsRemainAfterSheriffCharges := True
+       sufficientFundsForFullPractitionerFees := True
+       attorneyFeesAllowedOnTaxationPaid := True
+       advocateFeesAllowedOnTaxationPaid := True } : Rule40OpponentRemedyAndCosts) := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : ¬ Rule40IndigentCostsDistributionCompliant
+    ({ rule40OpponentRemedyAndCostsDefault with
+       indigentLitigantAwardedCosts := True
+       costsReceivedInWholeOrPart := True
+       attorneyIncludesOrdinaryFeesAndDisbursementsInBill := True
+       sheriffServiceAndExecutionChargesPaidFirst := True
+       fundsRemainAfterSheriffCharges := True
+       sufficientFundsForFullPractitionerFees := False
+       practitionerFeesPaidProRataIfInsufficient := False } : Rule40OpponentRemedyAndCosts) := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
 
 end SouthAfricanUniformRules
