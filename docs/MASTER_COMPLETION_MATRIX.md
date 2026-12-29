@@ -484,3 +484,23 @@ Added further positive/negative boundary coverage for the section 315(3) record 
 - [x] Integrated Lean build passed in [run #52554071811](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52554071811), commit 4e41a554c9f14d332ee1409729ae09b9afdd4b45.
 - [ ] Rule 71 remains **Partial**: instrument-by-instrument proof of the historic Schedule entries, reconciliation of the Schedule's 1966/1991 amendments and the 2023 substitution, and independent legal review remain outstanding.
 - [ ] Source boundary: Rule 71 and its appended Schedule in Uniform-Rules-of-Court.md and the amendment annotations already present there. No external authority or new source has been introduced.
+
+
+## Rule 71 — Schedule-backed repeal exception — 29 December 2026
+
+- [x] Replaced the free-standing preservation boolean in the Rule 71 repeal scope with an optional value of the exact 40-constructor appended-Schedule type.
+- [x] Added a membership predicate and a theorem establishing that every Schedule constructor occurs in the source-extracted preserved-entry list.
+- [x] The repeal trigger now tests absence of an enumerated Schedule entry; a preserved entry is no longer represented by an ungrounded boolean.
+- [x] The Schedule catalogue remains 40 source rows and is proved duplicate-free.
+- [ ] Integrated Lean validation for the Option-backed Schedule exception and exhaustive membership theorem is running in [run #52555448185](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52555448185), commit a4ac2663ff190cd70a83c009772cb8a35eb48d52. The preceding attempt failed because the proof did not unfold list membership; the proof has been corrected to simplify against the explicit list.
+- [ ] Rule 71 remains Partial pending primary-source proof of every historical Schedule entry and its amendments, plus independent legal review. The typed Schedule catalogue is a transcription index, not a reconstruction of the historical rules.
+- [ ] No source beyond Rule 71 and its appended Schedule in Uniform-Rules-of-Court.md has been added.
+
+## Rule 70 — Section E item 1 base-source equality — 29 December 2026
+
+- [x] Added separate numeric values for attorney fees as charged in an untaxed bill and attorney fees allowed on taxation.
+- [x] The item 1 fee base must now equal the charged-fee amount when the bill is untaxed, or the allowed-fee amount when taxed, before the exact 11% calculation is accepted.
+- [x] Added positive coverage for both taxed and untaxed routes, plus separate negative regressions for an incorrect source base and an incorrect percentage amount.
+- [ ] Integrated Lean validation is running in [run #52554806266](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52554806266) and [run #52554866428](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52554866428). The latter covers the Rule 70 E1 base equality and mismatch regressions.
+- [ ] Rule 70 remains Partial; full tariff item/version proof and independent legal review remain outstanding.
+- [ ] Source boundary remains Rule 70 and its appended tariff in Uniform-Rules-of-Court.md, with GN R.6753/2025 facts only as already recorded in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md.
