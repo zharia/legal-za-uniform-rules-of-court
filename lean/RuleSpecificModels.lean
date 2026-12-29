@@ -7912,6 +7912,9 @@ def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
       p.factsNotAdmittedOrDeniedDeemedAdmitted ∧
       p.necessaryExplanationOrQualificationOfDenialStated)
 
+def Rule22NonComplianceIsIrregularStep (p : Rule22PleaFacts) : Prop :=
+  ¬ Rule22PleaContentCompliant p
+
 def Rule22ReconventionPostponement (p : Rule22PleaFacts) : Prop :=
   p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
     p.postponementRequested ∧ ¬ p.courtOrdersOtherwise
@@ -7985,6 +7988,13 @@ theorem rule23_strike_out_requires_prejudice
     (h : Rule23StrikeOutCompliant e) :
     e.prejudiceIfMatterNotStruck := h.2.2.2.2.2
 
+inductive Rule24JoinderMode where
+  | jointly
+  | severally
+  | separately
+  | alternatively
+  deriving DecidableEq, Repr
+
 structure Rule24ReconventionClaim where
   defendantCounterclaims : Prop
   claimMaterialFactsComplyWithRules18And20 : Prop
@@ -7993,6 +8003,9 @@ structure Rule24ReconventionClaim where
   courtAllowsLaterDelivery : Prop
   separatelyDocumentedOrClearlyHeaded : Prop
   courtLeaveToJoinOtherPersons : Prop
+  otherPersonsEntitledToSueDefendantAndPlaintiff : Prop
+  joinderMode : Rule24JoinderMode
+  courtTermsForJoinderComplied : Prop
   otherPersonsJoinedWithPlaintiff : Prop
   conditionalOnConventionClaimOrDefenceFailing : Prop
   rule24RequirementsComplied : Prop
@@ -8006,7 +8019,12 @@ def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
     r.claimMaterialFactsComplyWithRules18And20 ∧
     Rule24DeliveryPermitted r ∧
     r.separatelyDocumentedOrClearlyHeaded ∧
-    (r.otherPersonsJoinedWithPlaintiff → r.courtLeaveToJoinOtherPersons)
+    (r.otherPersonsJoinedWithPlaintiff →
+      (r.otherPersonsEntitledToSueDefendantAndPlaintiff ∧
+        r.courtLeaveToJoinOtherPersons ∧ r.courtTermsForJoinderComplied))
+
+def Rule24NonComplianceIsIrregularStep (r : Rule24ReconventionClaim) : Prop :=
+  ¬ Rule24ReconventionCompliant r
 
 theorem rule24_reconvention_requires_rules18_and20_particulars
     (r : Rule24ReconventionClaim)
@@ -8017,7 +8035,16 @@ theorem rule24_joining_other_persons_requires_leave
     (r : Rule24ReconventionClaim)
     (h : Rule24ReconventionCompliant r)
     (hjoin : r.otherPersonsJoinedWithPlaintiff) :
-    r.courtLeaveToJoinOtherPersons := h.2.2.2.2 hjoin
+    r.courtLeaveToJoinOtherPersons := (h.2.2.2.2 hjoin).2.1
+
+theorem rule24_joining_other_persons_requires_entitlement_and_terms
+    (r : Rule24ReconventionClaim)
+    (h : Rule24ReconventionCompliant r)
+    (hjoin : r.otherPersonsJoinedWithPlaintiff) :
+    r.otherPersonsEntitledToSueDefendantAndPlaintiff ∧
+      r.courtTermsForJoinderComplied := by
+  have hjoinFacts := h.2.2.2.2 hjoin
+  exact ⟨hjoinFacts.1, hjoinFacts.2.2⟩
 
 structure Rule25ReplicationSequence where
   pleaServed : Prop
