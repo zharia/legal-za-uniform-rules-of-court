@@ -860,8 +860,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule49ReasonsRequest2026 (L2065)
 - theorem rule49_reasons_request_requires_ten_day_compliance_or_rule27_condonation (L2072)
 ### lean/RuleSpecificModels.lean — Rule 30 — explicit challenge timetable
-**Declarations:** 22  
+**Declarations:** 23  
 **Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
+- def Rule30WithinCourtDays (L8777)
 - structure Rule30ChallengeTimeline (L2091)
 - def ValidRule30ChallengeTimeline (L2099)
 - theorem rule30_challenge_requires_three_numeric_time_limits (L2108)
@@ -2964,7 +2965,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_dissolution_does_not_terminate_proceedings (L7694)
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
-**Declarations:** 96
+**Declarations:** 101
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 - def rule20DeclarationDeadlineSpecification (L7706)
 - def Rule20DeclarationDateTimely (L7710)
@@ -3023,6 +3024,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule23StrikeOutCompliant (L8123)
 - theorem rule23_vague_exception_requires_prior_opportunity (L8131)
 - theorem rule23_strike_out_requires_prejudice (L8138)
+- def Rule23WithinCourtDays (L8117)
+- def Rule23PleadingOverNotRequired (L8177)
+- theorem rule23_exception_setdown_requires_fifteen_day_window (L8188)
+- theorem rule23_strike_out_requires_application (L8194)
+- theorem rule23_no_pleading_over_after_exception_or_strikeout (L8204)
 - structure Rule24ReconventionClaim (L8160)
 - def Rule24DeliveryPermitted (L8175)
 - def Rule24ReconventionCompliant (L8179)
@@ -3387,7 +3393,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 **Proof boundary:** captures declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Complete Rule 21 costs, Rule 22 deemed admissions/postponement, Rule 23 set-down, Rule 24 alternatives and Rule 25 pleading closure require further refinement.
 ### lean/RuleSpecificModels.lean — Rules 26–30 — barring, condonation, amendment, closure and irregularity
-**Declarations:** 45  
+**Declarations:** 49  
 **Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130).
 - def Rule26FiveCourtDaysElapsed (L8384)
 - structure Rule26BarFacts (L8401)
@@ -3418,9 +3424,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule28UnopposedAmendmentPermitted (L8558)
 - def Rule28CourtAuthorisedAmendmentCompliant (L8562)
 - def Rule28ConsequentialAdjustmentCompliant (L8567)
+- def Rule28ConsentDeemed (L8654)
+- theorem rule28_no_objection_within_period_deems_consent (L8657)
 - def Rule28GeneralLeaveCompliant (L8574)
 - theorem rule28_notice_requires_particulars_and_ten_day_objection_period (L8578)
 - theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days (L8585)
+- def rule29TrialNoticeDeadlineSpecification (L8602)
+- def Rule29TrialNoticeDateTimely (L8606)
 - def rule29TrialNoticeDeadlineSpecification (L8602)
 - def Rule29TrialNoticeDateTimely (L8606)
 - structure Rule29PleadingsClosureFacts (L8613)
@@ -3734,8 +3744,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule1a_ejustice_applies_only_where_operational (L11664)
 **Proof boundary:** Models that Rule 1A applies only where the e-Justice system has been operationally designated; it does not assert universal activation.
 ### lean/RuleSpecificModels.lean — Rule 30A — non-compliance with Rules and orders
-**Declarations:** 5  
+**Declarations:** 9  
 **Rule/source references:** [Rule 30A, Uniform Rules of Court, source transcription lines 2114–2145](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2114-L2145).
+- def rule30ADefaultNoticeDeadlineSpecification (L1800)
+- def Rule30ATenCourtDaysElapsed (L1804)
+- def Rule30ACourtOrderNormativeForce (L1867)
+- theorem rule30A_court_order_is_discretionary (L1869)
 - structure Rule30AComplianceNotice (L11671)
 - def Rule30AQualifyingDefault (L11683)
 - def Rule30ANoticeAndApplicationPermitted (L11688)
