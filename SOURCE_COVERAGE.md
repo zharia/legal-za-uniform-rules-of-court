@@ -17,7 +17,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 2 | Sittings of the Court and recess periods | 358 | Partial model |
 | 3 | Registrar’s office hours | 391 | Partial Rule3RegistryAccess model |
 | 3A | Admission of advocates | 401 | Expanded partial model; separate six-week deadlines, qualified identity verifier, scoped supplemental service and oath trigger; clause/version audit remains open |
-| 4 | Service | 461 | Partial Rule4 domestic service model |
+| 4 | Service | 461 | Existing model plus clause-specific Rule 4 service, proof, foreign-route and incoming-request structures; Lean validation and provenance reconciliation pending |
 | 4A | Delivery of documents and notices | 739 | Partial model |
 | 5 | Edictal citation | 766 | Partial Rule5 leave-route model |
 | 6 | Applications | 792 | Partial model |
