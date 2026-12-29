@@ -1,3 +1,11 @@
+## Rule 17 — corrected deadline regression and validation state (29 December 2026)
+
+- [x] Corrected the inverted 21-day rejection regression discovered by the first build; exact 20-court-day acceptance and 21-court-day rejection are now executable.
+- [x] Corrected integrated Lean build and unfinished-proof/axiom guard passed in [run #52619729706](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52619729706).
+- [x] Added the missing Rule 17 combined-summons theorem to the declaration provenance inventory; total is 3,638 named declarations, including 2,122 in RuleSpecificModels.
+- [x] Updated the exact declaration-count assertion from 3,631 to 3,638 in `scripts/check-lean-provenance.py`.
+- [ ] Confirm the Pages/source consistency workflow after the count-guard correction (commit `47b17c6f54a883b554116737a0287fac8838e720`).
+
 ## Rule 17 — defendant notice and combined-summons response sequence (29 December 2026)
 
 - [x] Added typed response alternatives: plea with or without reconvention, exception, and application to strike out.
