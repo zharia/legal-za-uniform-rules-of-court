@@ -1521,10 +1521,10 @@ def ValidRule5InstitutingProcessApplication
       a.mannerOfServiceRequested ∧
       a.courtOrdersMannerOfService ∧
       a.courtOrdersTimeForNoticeToDefendOrOtherStep ∧
-      (a.serviceOtherThanPersonalRequested = False ∨
+      (¬ a.serviceOtherThanPersonalRequested ∨
         (a.lastKnownWhereaboutsSetOut ∧
           a.inquiriesToAscertainPresentWhereaboutsSetOut)) ∧
-      (a.serviceByPublicationOrdered = False ∨
+      (¬ a.serviceByPublicationOrdered ∨
         (a.publicationFormNearFirstScheduleForm1 ∧
           a.publicationFormApprovedByRegistrar ∧
           a.publicationFormSignedByRegistrar))))
@@ -1541,26 +1541,28 @@ theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries
     (a : Rule5InstitutingProcessApplication)
     (h : ValidRule5InstitutingProcessApplication a)
     (hleave : a.courtLeaveGranted)
-    (hnonpersonal : a.serviceOtherThanPersonalRequested = True) :
+    (hnonpersonal : a.serviceOtherThanPersonalRequested) :
     a.lastKnownWhereaboutsSetOut ∧
       a.inquiriesToAscertainPresentWhereaboutsSetOut := by
   have hdetails := h.2 hleave
   rcases hdetails with ⟨_, _, _, _, _, _, hservice, _⟩
-  exact hservice.elim (fun hpersonal => by cases hnonpersonal.symm.trans hpersonal)
-    id
+  rcases hservice with hpersonal | hfacts
+  · exact False.elim (hpersonal hnonpersonal)
+  · exact hfacts
 
 theorem rule5_publication_requires_form_and_registrar_approval_and_signature
     (a : Rule5InstitutingProcessApplication)
     (h : ValidRule5InstitutingProcessApplication a)
     (hleave : a.courtLeaveGranted)
-    (hpublication : a.serviceByPublicationOrdered = True) :
+    (hpublication : a.serviceByPublicationOrdered) :
     a.publicationFormNearFirstScheduleForm1 ∧
       a.publicationFormApprovedByRegistrar ∧
       a.publicationFormSignedByRegistrar := by
   have hdetails := h.2 hleave
   rcases hdetails with ⟨_, _, _, _, _, _, _, hpublication⟩
-  exact hpublication.elim (fun hnot => by cases hpublication.symm.trans hnot)
-    id
+  rcases hpublication with hnot | hform
+  · exact False.elim (hnot hpublication)
+  · exact hform
 
 inductive Rule5OtherDocumentLeaveRoute
   | applicationUnderSubruleTwo
