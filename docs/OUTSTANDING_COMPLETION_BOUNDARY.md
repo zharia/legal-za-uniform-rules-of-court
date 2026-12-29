@@ -1489,3 +1489,15 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [x] Integrated Lean build passed in [run #52557058213](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52557058213), commit 5aaa95421999446f3400c9ded69d4cf94f771b18.
 - [ ] Rule 70 remains Partial pending full item-by-item amendment reconciliation, source-image proof of the complete tariff, remaining discretionary/conditional tariff cases, cross-rule checks and independent legal review.
 - [ ] Sole source basis: Rule 70 and its appended tariff in Uniform-Rules-of-Court.md; GN R.6753/2025 facts only as already recorded in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md.
+
+
+### Rule 70 Section E item 3 — certificate, refusal and 20% threshold boundaries
+
+- [x] Added positive and negative tests for the third-party bill-drafter certificate: the attorney's perusal/correctness certification and consistency of descriptions with necessary work, time and figures.
+- [x] Added tests constraining the taxing officer's actual refusal-to-tax outcome to a third-party-drafted bill with at least one unsatisfied certificate requirement; refusal is not encoded as mandatory.
+- [x] Added positive threshold tests for denial of items 1 and 2 remuneration where a party-and-party bill includes work not done or attorney-and-client work, and either the taxed-off item count or amount exceeds 20% including expenses.
+- [x] Added negative boundary test proving exactly 20% is insufficient; the source says “more than 20 per cent”.
+- [x] Refreshed RuleSpecificModels provenance line references. The tests add no declarations; the exact declaration count remains 3,275.
+- [ ] Integrated Lean validation is pending for commit 7a90f8630df607614ec3295a8025992b306df6b9; provenance refresh is commit c7dd261c1ee89dae49fd8e1120817fce5824b8c3.
+- [ ] Rule 70 remains Partial pending full tariff item/version reconciliation, remaining negative and exception cases, cross-rule fee interactions, Gazette page-image audit and independent practitioner review.
+- [ ] Source boundary: Rule 70 Section E item 3 in Uniform-Rules-of-Court.md; no new source or external authority.
