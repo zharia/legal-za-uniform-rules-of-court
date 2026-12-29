@@ -3309,25 +3309,25 @@ example : Rule67FeeClaimCompliant
     { item := .registrarCertificateOnCertifiedCopy
       units := 3
       amountCents := 600 } := by
-  decide
+  norm_num [Rule67FeeClaimCompliant, rule67FeeCents]
 
 example : Rule67FeeClaimCompliant
     { item := .photocopyOfA4CourtOrderPageOrPart
       units := 4
       amountCents := 880 } := by
-  decide
+  norm_num [Rule67FeeClaimCompliant, rule67FeeCents]
 
 example : ¬ Rule67FeeClaimCompliant
     { item := .photocopyOfA4CourtOrderPageOrPart
       units := 2
       amountCents := 439 } := by
-  decide
+  norm_num [Rule67FeeClaimCompliant, rule67FeeCents]
 
 example : ¬ Rule67FeeClaimCompliant
     { item := .registrarCertificateOnCertifiedCopy
       units := 0
       amountCents := 0 } := by
-  decide
+  norm_num [Rule67FeeClaimCompliant, rule67FeeCents]
 
 
 /-! ## Rule 37 — pre-trial direction amendment -/
