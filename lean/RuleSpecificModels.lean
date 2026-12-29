@@ -8827,13 +8827,6 @@ theorem rule27_condonation_requires_good_cause
     a.nonComplianceToBeCondoned ∧ a.goodCauseShown :=
   h hcondone
 
-theorem rule27_revival_requires_prior_discharge_for_applicant_default
-    (a : Rule27ExtensionApplication)
-    (h : Rule27RuleNisiRevivalOrderCompliant a)
-    (hrevive : a.courtOrJudgeRevivesRuleNisi) :
-    a.ruleNisiDischargedByApplicantDefault :=
-  h.1 hrevive
-
 theorem rule27_no_reservice_direction_requires_revival
     (a : Rule27ExtensionApplication)
     (h : Rule27RuleNisiRevivalOrderCompliant a)
