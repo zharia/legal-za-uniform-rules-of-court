@@ -8553,7 +8553,7 @@ structure Rule28AmendmentProcedure where
   noticeDeliveryDate : GregorianDate
   writtenObjectionDelivered : Prop
   objectionDeliveryDate : GregorianDate
-  objectionGroundsClearlyStated : Prop
+  objectionGroundsClearlyAndConciselyStated : Prop
   partyWishesToProceedAfterObjection : Prop
   leaveApplicationDate : GregorianDate
   noObjectionDelivered : Prop
@@ -8563,7 +8563,11 @@ structure Rule28AmendmentProcedure where
   courtAuthorisedAmendment : Prop
   courtAuthorisationDate : GregorianDate
   courtAmendmentEffectedDate : GregorianDate
+  courtOtherwiseDirectsAuthorisedTiming : Prop
+  courtDirectedAuthorisedTimingComplied : Prop
   amendedPagesDelivered : Prop
+  courtOtherwiseDirectsPageDelivery : Prop
+  courtDirectedPageDeliveryComplied : Prop
   partyAffectedByAmendment : Prop
   consequentialAdjustmentDate : GregorianDate
   courtDeterminesOtherAdjustmentPeriod : Prop
@@ -8581,7 +8585,7 @@ def Rule28NoticeCompliant (a : Rule28AmendmentProcedure) : Prop :=
 def Rule28ObjectionCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.writtenObjectionDelivered →
     (Rule28WithinCourtDays 2 10 a.noticeDeliveryDate a.objectionDeliveryDate = true ∧
-      a.objectionGroundsClearlyStated ∧
+      a.objectionGroundsClearlyAndConciselyStated ∧
       (a.partyWishesToProceedAfterObjection →
         Rule28WithinCourtDays 4 10 a.objectionDeliveryDate a.leaveApplicationDate = true))
 
@@ -8589,10 +8593,23 @@ def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
   (a.noObjectionDelivered ∧ a.objectionPeriodExpired) →
     Rule28WithinCourtDays 5 10 a.objectionPeriodExpiryDate a.amendmentEffectedDate = true
 
+def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
+  a.noObjectionDelivered ∧ a.objectionPeriodExpired
+
+theorem rule28_no_objection_within_period_deems_consent
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28ConsentDeemed a) :
+    a.noObjectionDelivered ∧ a.objectionPeriodExpired := h
+
 def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.courtAuthorisedAmendment →
-    (Rule28WithinCourtDays 6 10 a.courtAuthorisationDate a.courtAmendmentEffectedDate = true ∧
-      a.amendedPagesDelivered)
+    ((a.courtOtherwiseDirectsAuthorisedTiming →
+        a.courtDirectedAuthorisedTimingComplied) ∧
+      (¬ a.courtOtherwiseDirectsAuthorisedTiming →
+        Rule28WithinCourtDays 6 10 a.courtAuthorisationDate a.courtAmendmentEffectedDate = true) ∧
+      (a.courtOtherwiseDirectsPageDelivery →
+        a.courtDirectedPageDeliveryComplied) ∧
+      (¬ a.courtOtherwiseDirectsPageDelivery → a.amendedPagesDelivered))
 
 def Rule28ConsequentialAdjustmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.partyAffectedByAmendment →
@@ -8642,6 +8659,7 @@ def Rule29TrialNoticeDateTimely
 
 structure Rule29PleadingsClosureFacts where
   partiesJoinedIssueWithoutNewMatter : Prop
+  noFurtherPleadingDeliveredAfterJoinder : Prop
   lastDayForFurtherPleadingElapsedWithoutFiling : Prop
   writtenAgreementThatPleadingsClosed : Prop
   writtenAgreementFiledWithRegistrar : Prop
@@ -8656,7 +8674,7 @@ structure Rule29PleadingsClosureFacts where
   applicantDeliversTrialSetDownNoticeToAllParties : Prop
 
 def Rule29PleadingsClosed (p : Rule29PleadingsClosureFacts) : Prop :=
-  p.partiesJoinedIssueWithoutNewMatter ∨
+  (p.partiesJoinedIssueWithoutNewMatter ∧ p.noFurtherPleadingDeliveredAfterJoinder) ∨
     p.lastDayForFurtherPleadingElapsedWithoutFiling ∨
     (p.writtenAgreementThatPleadingsClosed ∧ p.writtenAgreementFiledWithRegistrar) ∨
     (p.partiesUnableToAgreeOnClosure ∧ p.partyAppliesForClosureOrder ∧
