@@ -1107,3 +1107,7 @@ Code commit: `4b631333cdc1041cbfc3c734bd1fb8dff19e553b`. Provenance refresh: `bb
 ## 29 December 2026 — Rule 54 Form 16B proof correction
 
 Lean identified a missing explicit non-Circuit-Court applicability value in the Form 16B fixture and an off-by-one conjunction projection in the DPP supplement theorem. Both corrected in adb2c924fd7cecc9ac5d6b80ffc9daa808c1a5da; declaration inventory unchanged at 3,169; revalidation pending.
+
+## 29 December 2026 — Rule 54 discretionary powers and core regressions
+
+Section 121 sentence listing is now represented as a permissive court power; section 149 venue change is an application on notice by/for DPP or accused, with the court's discretion to make an order, not an automatic order outcome. Thirteen positive/negative tests cover indictment roles/costs, sentence listing, venue-change application, unpaid contempt fine execution, original production, agreed copy transmission and Circuit Court exception. Code commits 87b3d2f49eb66a880b556c518b8091e5e0655b53 and 01deaeb48dba0da7353f0e92f288f4eeefd9f04f; provenance refresh a09b37d2a0003fed2d545bade3c0a8f6729200a. CI pending; inventory unchanged at 3,169.
