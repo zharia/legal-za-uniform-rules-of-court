@@ -11103,28 +11103,104 @@ structure Rule60DocumentTranslation where
   interestsOfJusticeDoNotRequireSwornTranslation : Prop
   expenseInconvenienceOrDelayGround : Prop
   alternativeTranslatorCompetentToCourtSatisfaction : Prop
+  alternativeTranslatorCertifiesCorrectness : Prop
   courtAdmitsAlternativeTranslation : Prop
 
 def Rule60SwornTranslationRequired (t : Rule60DocumentTranslation) : Prop :=
   t.documentProducedInProceedings ∧ t.languageNotOfficialLanguageOfRepublic
 
+/-- Rule 60(3) is a permissive exception: its conditions constrain an
+    alternative translation if the court admits it; they do not compel
+    the court to exercise that power. -/
+def Rule60AlternativeTranslationPermitted (t : Rule60DocumentTranslation) : Prop :=
+  t.courtAdmitsAlternativeTranslation →
+    ((t.noSwornTranslatorAvailable ∨
+      (t.interestsOfJusticeDoNotRequireSwornTranslation ∧
+        t.expenseInconvenienceOrDelayGround)) ∧
+      t.alternativeTranslatorCompetentToCourtSatisfaction ∧
+      t.alternativeTranslatorCertifiesCorrectness)
+
 def Rule60TranslationCompliant (t : Rule60DocumentTranslation) : Prop :=
   Rule60SwornTranslationRequired t →
-    (t.translationAccompaniesDocument ∧ t.swornTranslatorCertifiesCorrectness)
+    ((t.translationAccompaniesDocument ∧ t.swornTranslatorCertifiesCorrectness) ∨
+      (t.courtAdmitsAlternativeTranslation ∧
+        Rule60AlternativeTranslationPermitted t))
 
-def Rule60AlternativeTranslationPermitted (t : Rule60DocumentTranslation) : Prop :=
-  (t.noSwornTranslatorAvailable ∨
-    (t.interestsOfJusticeDoNotRequireSwornTranslation ∧
-      t.expenseInconvenienceOrDelayGround)) ∧
-    t.alternativeTranslatorCompetentToCourtSatisfaction ∧
-    t.courtAdmitsAlternativeTranslation
-
-theorem rule60_nonofficial_document_requires_sworn_translation_unless_exception
+theorem rule60_nonofficial_document_requires_sworn_or_lawful_alternative
     (t : Rule60DocumentTranslation)
     (h : Rule60TranslationCompliant t)
     (hrequired : Rule60SwornTranslationRequired t) :
-    t.translationAccompaniesDocument ∧ t.swornTranslatorCertifiesCorrectness :=
+    (t.translationAccompaniesDocument ∧ t.swornTranslatorCertifiesCorrectness) ∨
+      (t.courtAdmitsAlternativeTranslation ∧
+        Rule60AlternativeTranslationPermitted t) :=
   h hrequired
+
+theorem rule60_alternative_admission_requires_exception_competence_and_correctness
+    (t : Rule60DocumentTranslation)
+    (h : Rule60AlternativeTranslationPermitted t)
+    (hadmit : t.courtAdmitsAlternativeTranslation) :
+    (t.noSwornTranslatorAvailable ∨
+      (t.interestsOfJusticeDoNotRequireSwornTranslation ∧
+        t.expenseInconvenienceOrDelayGround)) ∧
+      t.alternativeTranslatorCompetentToCourtSatisfaction ∧
+      t.alternativeTranslatorCertifiesCorrectness :=
+  h hadmit
+
+example : Rule60TranslationCompliant
+    ({ documentProducedInProceedings := True
+       languageNotOfficialLanguageOfRepublic := True
+       translationAccompaniesDocument := False
+       swornTranslatorCertifiesCorrectness := False
+       noSwornTranslatorAvailable := True
+       interestsOfJusticeDoNotRequireSwornTranslation := False
+       expenseInconvenienceOrDelayGround := False
+       alternativeTranslatorCompetentToCourtSatisfaction := True
+       alternativeTranslatorCertifiesCorrectness := True
+       courtAdmitsAlternativeTranslation := True } : Rule60DocumentTranslation) := by
+  simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted]
+
+example : Rule60TranslationCompliant
+    ({ documentProducedInProceedings := True
+       languageNotOfficialLanguageOfRepublic := True
+       translationAccompaniesDocument := True
+       swornTranslatorCertifiesCorrectness := True
+       noSwornTranslatorAvailable := False
+       interestsOfJusticeDoNotRequireSwornTranslation := False
+       expenseInconvenienceOrDelayGround := False
+       alternativeTranslatorCompetentToCourtSatisfaction := False
+       alternativeTranslatorCertifiesCorrectness := False
+       courtAdmitsAlternativeTranslation := False } : Rule60DocumentTranslation) := by
+  simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted]
+
+example : ¬ Rule60TranslationCompliant
+    ({ documentProducedInProceedings := True
+       languageNotOfficialLanguageOfRepublic := True
+       translationAccompaniesDocument := False
+       swornTranslatorCertifiesCorrectness := False
+       noSwornTranslatorAvailable := True
+       interestsOfJusticeDoNotRequireSwornTranslation := False
+       expenseInconvenienceOrDelayGround := False
+       alternativeTranslatorCompetentToCourtSatisfaction := True
+       alternativeTranslatorCertifiesCorrectness := False
+       courtAdmitsAlternativeTranslation := True } : Rule60DocumentTranslation) := by
+  simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted]
+
+example : ¬ Rule60TranslationCompliant
+    ({ documentProducedInProceedings := True
+       languageNotOfficialLanguageOfRepublic := True
+       translationAccompaniesDocument := False
+       swornTranslatorCertifiesCorrectness := False
+       noSwornTranslatorAvailable := False
+       interestsOfJusticeDoNotRequireSwornTranslation := False
+       expenseInconvenienceOrDelayGround := False
+       alternativeTranslatorCompetentToCourtSatisfaction := True
+       alternativeTranslatorCertifiesCorrectness := True
+       courtAdmitsAlternativeTranslation := True } : Rule60DocumentTranslation) := by
+  simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted]
 
 structure Rule61InterpreterUse where
   evidenceGivenInLanguageNotSufficientlyUnderstood : Prop
