@@ -14714,6 +14714,157 @@ example : ¬ Rule68Item12FeeClaimCompliant
       amountCents := 29600 } := by
   simp [Rule68Item12FeeClaimCompliant]
 
+
+/-! ## Rule 68 tariff item 3 — distance, baseline and shared-journey allocation -/
+
+structure Rule68Item3TravelClaim where
+  sheriffOfficeWithinAllocatedJurisdiction : Prop
+  actualAndNecessaryTravel : Prop
+  forwardAndReturnOfficeDistanceKmOrPart : Nat
+  forwardAndReturnClosestCourthouseDistanceKmOrPart : Nat
+  billableDistanceKmOrPart : Nat
+  amountCents : Nat
+
+def Rule68Item3TravelClaimCompliant (t : Rule68Item3TravelClaim) : Prop :=
+  t.actualAndNecessaryTravel ∧
+    ((t.sheriffOfficeWithinAllocatedJurisdiction ∧
+        t.forwardAndReturnOfficeDistanceKmOrPart <
+          t.forwardAndReturnClosestCourthouseDistanceKmOrPart) →
+      t.billableDistanceKmOrPart = t.forwardAndReturnOfficeDistanceKmOrPart) ∧
+    (¬ (t.sheriffOfficeWithinAllocatedJurisdiction ∧
+        t.forwardAndReturnOfficeDistanceKmOrPart <
+          t.forwardAndReturnClosestCourthouseDistanceKmOrPart) →
+      t.billableDistanceKmOrPart =
+        t.forwardAndReturnClosestCourthouseDistanceKmOrPart) ∧
+    t.amountCents = t.billableDistanceKmOrPart * 750
+
+structure Rule68Item3SharedJourneyAllocation where
+  multipleProcessesCapableOfServiceOnSameJourney : Prop
+  roundJourneyAllowanceCents : Nat
+  totalAllocatedTravelCents : Nat
+  allocationFairAndEquitable : Prop
+  allocationRegardsEachPartyDistanceFromSheriffOffice : Prop
+  numberOfServicesMadeOrAttempted : Nat
+  serviceFeesCharged : Nat
+
+def Rule68Item3SharedJourneyAllocationCompliant
+    (a : Rule68Item3SharedJourneyAllocation) : Prop :=
+  a.multipleProcessesCapableOfServiceOnSameJourney →
+    (a.allocationFairAndEquitable ∧
+      a.allocationRegardsEachPartyDistanceFromSheriffOffice ∧
+      a.totalAllocatedTravelCents = a.roundJourneyAllowanceCents ∧
+      a.serviceFeesCharged = a.numberOfServicesMadeOrAttempted)
+
+ /-! ## Rule 68 tariff item 4 — civil and criminal postage -/
+
+structure Rule68Item4PostageClaim where
+  criminalMatter : Prop
+  civilPostageMatchesPostalTariff : Prop
+  criminalPostageCharged : Prop
+  frankingRouteUsed : Prop
+  registrarExistsInSheriffTownOrCity : Prop
+  takenToRegistrar : Prop
+  takenToMagistrate : Prop
+  officialFrankingStampApplied : Prop
+
+def Rule68Item4PostageClaimCompliant (p : Rule68Item4PostageClaim) : Prop :=
+  (p.criminalMatter → ¬ p.criminalPostageCharged) ∧
+    (¬ p.criminalMatter → p.civilPostageMatchesPostalTariff) ∧
+    (p.frankingRouteUsed →
+      ((p.registrarExistsInSheriffTownOrCity → p.takenToRegistrar) ∧
+        (¬ p.registrarExistsInSheriffTownOrCity → p.takenToMagistrate) ∧
+        p.officialFrankingStampApplied))
+
+example : Rule68Item3TravelClaimCompliant
+    { sheriffOfficeWithinAllocatedJurisdiction := True
+      actualAndNecessaryTravel := True
+      forwardAndReturnOfficeDistanceKmOrPart := 8
+      forwardAndReturnClosestCourthouseDistanceKmOrPart := 12
+      billableDistanceKmOrPart := 8
+      amountCents := 6000 } := by
+  simp [Rule68Item3TravelClaimCompliant]
+
+example : ¬ Rule68Item3TravelClaimCompliant
+    { sheriffOfficeWithinAllocatedJurisdiction := True
+      actualAndNecessaryTravel := False
+      forwardAndReturnOfficeDistanceKmOrPart := 8
+      forwardAndReturnClosestCourthouseDistanceKmOrPart := 12
+      billableDistanceKmOrPart := 8
+      amountCents := 6000 } := by
+  simp [Rule68Item3TravelClaimCompliant]
+
+example : Rule68Item3TravelClaimCompliant
+    { sheriffOfficeWithinAllocatedJurisdiction := False
+      actualAndNecessaryTravel := True
+      forwardAndReturnOfficeDistanceKmOrPart := 8
+      forwardAndReturnClosestCourthouseDistanceKmOrPart := 12
+      billableDistanceKmOrPart := 12
+      amountCents := 9000 } := by
+  simp [Rule68Item3TravelClaimCompliant]
+
+example : Rule68Item3SharedJourneyAllocationCompliant
+    { multipleProcessesCapableOfServiceOnSameJourney := True
+      roundJourneyAllowanceCents := 15000
+      totalAllocatedTravelCents := 15000
+      allocationFairAndEquitable := True
+      allocationRegardsEachPartyDistanceFromSheriffOffice := True
+      numberOfServicesMadeOrAttempted := 3
+      serviceFeesCharged := 3 } := by
+  simp [Rule68Item3SharedJourneyAllocationCompliant]
+
+example : ¬ Rule68Item3SharedJourneyAllocationCompliant
+    { multipleProcessesCapableOfServiceOnSameJourney := True
+      roundJourneyAllowanceCents := 15000
+      totalAllocatedTravelCents := 15000
+      allocationFairAndEquitable := False
+      allocationRegardsEachPartyDistanceFromSheriffOffice := True
+      numberOfServicesMadeOrAttempted := 3
+      serviceFeesCharged := 3 } := by
+  simp [Rule68Item3SharedJourneyAllocationCompliant]
+
+example : ¬ Rule68Item3SharedJourneyAllocationCompliant
+    { multipleProcessesCapableOfServiceOnSameJourney := True
+      roundJourneyAllowanceCents := 15000
+      totalAllocatedTravelCents := 15000
+      allocationFairAndEquitable := True
+      allocationRegardsEachPartyDistanceFromSheriffOffice := True
+      numberOfServicesMadeOrAttempted := 3
+      serviceFeesCharged := 2 } := by
+  simp [Rule68Item3SharedJourneyAllocationCompliant]
+
+example : Rule68Item4PostageClaimCompliant
+    { criminalMatter := True
+      civilPostageMatchesPostalTariff := False
+      criminalPostageCharged := False
+      frankingRouteUsed := True
+      registrarExistsInSheriffTownOrCity := False
+      takenToRegistrar := False
+      takenToMagistrate := True
+      officialFrankingStampApplied := True } := by
+  simp [Rule68Item4PostageClaimCompliant]
+
+example : ¬ Rule68Item4PostageClaimCompliant
+    { criminalMatter := True
+      civilPostageMatchesPostalTariff := False
+      criminalPostageCharged := True
+      frankingRouteUsed := False
+      registrarExistsInSheriffTownOrCity := False
+      takenToRegistrar := False
+      takenToMagistrate := False
+      officialFrankingStampApplied := False } := by
+  simp [Rule68Item4PostageClaimCompliant]
+
+example : Rule68Item4PostageClaimCompliant
+    { criminalMatter := False
+      civilPostageMatchesPostalTariff := True
+      criminalPostageCharged := False
+      frankingRouteUsed := True
+      registrarExistsInSheriffTownOrCity := True
+      takenToRegistrar := True
+      takenToMagistrate := False
+      officialFrankingStampApplied := True } := by
+  simp [Rule68Item4PostageClaimCompliant]
+
 end SouthAfricanUniformRules
 
 
