@@ -1076,3 +1076,5 @@ The exact source checker identified Rule 53 line references shifted by Rule 52's
 ## 29 December 2026 — Rule 52 discretionary poverty-copy boundary
 
 Corrected an overconstraint: inability to pay does not automatically compel a free copy; the rule permits a discretionary no-fee grant. The model now permits fee payment or a free-copy grant, and requires a final registrar determination for the latter. Code commit e10ea035f83e57792e3d39017f1554c5628ecf34; provenance commit 080af713808eda289ab3c84c84da49d8795e95f9; exact count 3,163. Lean/Pages validation pending.
+
+The Rule 52 discretionary poverty-copy predicate and the 3,163-declaration codebase passed Lean in [run #52519932147](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519932147). Exact provenance/Pages validation remains pending.
