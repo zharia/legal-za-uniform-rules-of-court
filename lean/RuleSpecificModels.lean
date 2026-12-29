@@ -6972,9 +6972,15 @@ structure Rule18PleadingFacts where
 
 def Rule18SignatureCompliant (p : Rule18PleadingFacts) : Prop :=
   ¬ p.combinedSummonsOrOtherPleading ∨
-    p.signedByAdvocateAndAttorney ∨
-    p.signedByRightOfAppearanceAttorney ∨
-    p.partyActsPersonallyAndSigns
+    (p.signedByAdvocateAndAttorney ∧
+      ¬ p.signedByRightOfAppearanceAttorney ∧
+      ¬ p.partyActsPersonallyAndSigns) ∨
+    (p.signedByRightOfAppearanceAttorney ∧
+      ¬ p.signedByAdvocateAndAttorney ∧
+      ¬ p.partyActsPersonallyAndSigns) ∨
+    (p.partyActsPersonallyAndSigns ∧
+      ¬ p.signedByAdvocateAndAttorney ∧
+      ¬ p.signedByRightOfAppearanceAttorney)
 
 def Rule18GeneralPleadingCompliant (p : Rule18PleadingFacts) : Prop :=
   Rule18SignatureCompliant p ∧
@@ -7061,6 +7067,99 @@ theorem rule18_noncompliance_entitles_opponent_to_rule30_route
       ¬ Rule18DivorceParticularsCompliant p ∨
       ¬ Rule18DamagesParticularsCompliant p) :
     Rule18NonComplianceIsIrregularStep p := h
+
+-- A qualifying right-of-appearance attorney uses the exclusive sole-attorney
+-- signature route; a joint signature must not satisfy that route.
+example : ¬ Rule18SignatureCompliant
+    { combinedSummonsOrOtherPleading := True
+      signedByAdvocateAndAttorney := True
+      signedByRightOfAppearanceAttorney := True
+      partyActsPersonallyAndSigns := False
+      actionTitleAndRegistrarNumberAtHead := True
+      abbreviationReasonablyPossibleForLengthyTitle := False
+      titleAbbreviatedWhereReasonablyPossible := False
+      paragraphsConsecutivelyNumbered := True
+      eachParagraphDistinctAvermentAsNearlyAsPossible := True
+      materialFactsClearAndConcise := True
+      particularityEnablesOpposingPartyToReply := True
+      denialOfFactInPreviousPleading := False
+      denialAnswersSubstance := False
+      contractReliedUpon := False
+      contractWritten := False
+      contractConclusionTimePlaceAndPartiesStated := False
+      trueCopyOfWrittenContractAnnexed := False
+      impliedTermReliedUpon := False
+      impliedTermInferenceCircumstancesStated := False
+      divorceClaimWithRelevantTimeDatePlaceOrPersons := False
+      divorceRelevantDetailsStated := False
+      divorceAssetDivisionTransferOrForfeitureClaim := False
+      groundsForDivorceAssetReliefStated := False
+      damagesClaim := False
+      damagesParticularisedForReasonableQuantumAssessment := False
+      personalInjuryDamages := False
+      plaintiffDateOfBirthStated := False
+      injuryNatureAndExtentStated := False
+      disabilityNatureEffectsAndDurationStated := False
+      medicalExpensesParticularsPracticable := False
+      medicalExpensesParticularised := False
+      painAndSufferingParticularsPracticable := False
+      painAndSufferingParticularised := False
+      earningDisabilityParticularsPracticable := False
+      earningDisabilityParticularised := False
+      amenitiesDisabilityParticularsPracticable := False
+      amenitiesDisabilityParticularised := False
+      disfigurementParticularsPracticable := False
+      disfigurementParticularised := False
+      deathOfAnotherDamagesClaim := False
+      deceasedDateOfBirthStated := False
+      claimantDateOfBirthStated := False } := by
+  simp [Rule18SignatureCompliant]
+
+example : Rule18SignatureCompliant
+    { combinedSummonsOrOtherPleading := True
+      signedByAdvocateAndAttorney := False
+      signedByRightOfAppearanceAttorney := True
+      partyActsPersonallyAndSigns := False
+      actionTitleAndRegistrarNumberAtHead := True
+      abbreviationReasonablyPossibleForLengthyTitle := False
+      titleAbbreviatedWhereReasonablyPossible := False
+      paragraphsConsecutivelyNumbered := True
+      eachParagraphDistinctAvermentAsNearlyAsPossible := True
+      materialFactsClearAndConcise := True
+      particularityEnablesOpposingPartyToReply := True
+      denialOfFactInPreviousPleading := False
+      denialAnswersSubstance := False
+      contractReliedUpon := False
+      contractWritten := False
+      contractConclusionTimePlaceAndPartiesStated := False
+      trueCopyOfWrittenContractAnnexed := False
+      impliedTermReliedUpon := False
+      impliedTermInferenceCircumstancesStated := False
+      divorceClaimWithRelevantTimeDatePlaceOrPersons := False
+      divorceRelevantDetailsStated := False
+      divorceAssetDivisionTransferOrForfeitureClaim := False
+      groundsForDivorceAssetReliefStated := False
+      damagesClaim := False
+      damagesParticularisedForReasonableQuantumAssessment := False
+      personalInjuryDamages := False
+      plaintiffDateOfBirthStated := False
+      injuryNatureAndExtentStated := False
+      disabilityNatureEffectsAndDurationStated := False
+      medicalExpensesParticularsPracticable := False
+      medicalExpensesParticularised := False
+      painAndSufferingParticularsPracticable := False
+      painAndSufferingParticularised := False
+      earningDisabilityParticularsPracticable := False
+      earningDisabilityParticularised := False
+      amenitiesDisabilityParticularsPracticable := False
+      amenitiesDisabilityParticularised := False
+      disfigurementParticularsPracticable := False
+      disfigurementParticularised := False
+      deathOfAnotherDamagesClaim := False
+      deceasedDateOfBirthStated := False
+      claimantDateOfBirthStated := False } := by
+  simp [Rule18SignatureCompliant]
+
 
 
 
