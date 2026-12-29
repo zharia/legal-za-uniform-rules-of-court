@@ -20863,4 +20863,66 @@ example : ¬ ValidRule49ALocalDivisionRouting2026
 
 
 
+
+/-! ## Rule 49A(1)(b) — preserve the express section 316(5)(b) dependency
+
+The amended Rule 49A(1)(b) makes the registrar's section 315(3) full-court record
+route subject to Criminal Procedure Act section 316(5)(b). That external statutory
+content is not imported here: it remains an opaque, caller-supplied condition, and
+is required only when the section 315(3) route is invoked. -/
+
+structure Rule49ASection3165bRecordGate2026 where
+  appeal : Rule49ACriminalAppealCurrent2026
+  section316Subrule5bConditionSatisfied : Prop
+
+def ValidRule49ASection3165bRecordGate2026
+    (g : Rule49ASection3165bRecordGate2026) : Prop :=
+  (g.appeal.appealUnderSection3153ToFullCourt →
+    g.section316Subrule5bConditionSatisfied) ∧
+  Rule49ACurrentRecordAndFeeCompliant g.appeal
+
+theorem rule49a_section3165b_condition_required_for_full_court_record_route
+    (g : Rule49ASection3165bRecordGate2026)
+    (h : ValidRule49ASection3165bRecordGate2026 g)
+    (hFullCourtRoute : g.appeal.appealUnderSection3153ToFullCourt) :
+    g.section316Subrule5bConditionSatisfied :=
+  h.1 hFullCourtRoute
+
+example : ValidRule49ASection3165bRecordGate2026
+    { appeal := { rule49AWrittenArgumentFixture with
+        appealUnderSection3153ToFullCourt := True
+        registrarPreparesElectronicRecordCopy := True
+        stateReceivesElectronicRecordCopy := True
+        appellantPaysPrescribedFee := True
+        registrarConsidersAppellantTooPoor := False
+        registrarDecidesToFurnishWithoutFee := False
+        registrarPovertyDecisionIsFinal := False
+        appellantReceivesElectronicRecordCopy := True }
+      section316Subrule5bConditionSatisfied := True } := by
+  simp [ValidRule49ASection3165bRecordGate2026,
+    Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ ValidRule49ASection3165bRecordGate2026
+    { appeal := { rule49AWrittenArgumentFixture with
+        appealUnderSection3153ToFullCourt := True
+        registrarPreparesElectronicRecordCopy := True
+        stateReceivesElectronicRecordCopy := True
+        appellantPaysPrescribedFee := True
+        registrarConsidersAppellantTooPoor := False
+        registrarDecidesToFurnishWithoutFee := False
+        registrarPovertyDecisionIsFinal := False
+        appellantReceivesElectronicRecordCopy := True }
+      section316Subrule5bConditionSatisfied := False } := by
+  simp [ValidRule49ASection3165bRecordGate2026,
+    Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+example : ValidRule49ASection3165bRecordGate2026
+    { appeal := { rule49AWrittenArgumentFixture with
+        appealUnderSection3153ToFullCourt := False }
+      section316Subrule5bConditionSatisfied := False } := by
+  simp [ValidRule49ASection3165bRecordGate2026,
+    Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+
+
 end SouthAfricanUniformRules
