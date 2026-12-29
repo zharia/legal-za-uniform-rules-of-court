@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 29 December 2026 (current provenance inventory specifies 3,611 declarations across eight modules, including `SouthAfricanUniformRules.lean`; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
+**Audit date:** 30 December 2026 (current provenance inventory specifies 3,673 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Rule 4 service — current clause-closure boundary (29 December 2026)\n\nThe full Rule 4(1)–(15) source transcription has been decomposed into a clause-by-clause acceptance register in [RULE4_SERVICE_COMPLETION_AUDIT.md](RULE4_SERVICE_COMPLETION_AUDIT.md). The Lean model is now clause-specific across the domestic modes, foreign-service authorisation and certificates, Rule 4(5) translation/transmission, Rule 4(6A) delivery/filing triggers, Rule 4(8) authentication exception, Rule 4(9) State-service cross-reference, Rule 4(10) judicial discretion, and the incoming foreign-request/Form J workflow in Rule 4(11)–(15). A first clause-specific Lean tranche is now committed: domestic recipient/building/return distinctions, qualitative time proximity, proof-instrument and filing-trigger structures, foreign service/proof routes, incoming request copy counts and Form J return dependencies. Its integrated Lean build passes in run #52598770484; the expanded 3,548-declaration provenance inventory is committed and its final Pages validation remains pending; the Rule remains Partial. Only the source text and inline amendment annotations already present in `Uniform-Rules-of-Court.md` are admitted; foreign-law and State-service statute contents are not imported.\n\n## Rule 5 edictal citation — current closure boundary
@@ -1827,3 +1827,11 @@ The canonical Rule 19 model now computes the ordinary 10-court-day notice period
 ## Rule 19 validation — 29 December 2026
 
 Rule 19's current implementation passed the integrated Lean build and unfinished-proof/axiom guard in [#52622741075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622741075). The 3,652-declaration provenance/source consistency checks and public guide browser acceptance passed in [#52622937311](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622937311). Outstanding Rule 19 work remains as recorded above; passing CI does not certify complete legal/source proof.
+
+
+
+## Rule 19 — current formalisation boundary (30 December 2026)
+
+The canonical Rule 19 model now includes a supplied ordered calendar interval, an executable count of countable court days excluding the summons-service day and the inclusive 16 December–15 January vacation, a numeric 20-court-day State minimum with a separate shortening-order exception, the service-address/contact and personal-service override conditions, alternative-service election, defendant-requested written fax/e-mail consent, refusal/failure and discretionary court-consent gateway, non-waiver and late-notice costs. The 24 canonical declarations are indexed in the provenance ledger.
+
+**Still open:** weekday/public-holiday/date continuity is not validated from Gregorian dates; the State/executive category and 25-km measurement are supplied propositions; field-specific negatives and all late-notice temporal boundaries are incomplete; primary Gazette page-image and version proof is not established. Rule 19 remains Partial. Its only legal sources are the repository's Rule 19 and Rule 1 transcriptions and inline amendment annotations. The section 24 reference and other cross-references remain opaque; no external authority is imported.
