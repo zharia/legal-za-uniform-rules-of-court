@@ -19272,3 +19272,154 @@ example : Rule47ASecurityExemptionApplies
   simp [Rule47ASecurityExemptionApplies]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 48(1)–(7) — integrated source-bound regression matrix -/
+
+namespace SouthAfricanUniformRules
+
+def rule48TaxationDefault : Rule48TaxationReview :=
+  { dissatisfiedWithTaxingMasterRuling := False
+    itemObjectedToOrDisallowedMeroMotu := False
+    noticeWithinFifteenDaysAfterAllocatur := False
+    reviewNoticeDeliveredToTaxingMaster := False
+    noticeIdentifiesEachItemOrPart := False
+    noticeAllegesObjectionOrMeroMotuDisallowance := False
+    noticeStatesGroundsReliedOnAtTaxationWithoutArgument := False
+    intendsToChallengeFindingOfFact := False
+    disputedFindingOfFactIdentified := False
+    groundForChallengingFindingStatedWithoutArgument := False
+    taxingMasterSuppliesCaseWithinTwentyDays := False
+    statedCaseSuppliedToEachParty := False
+    taxingMasterMadeFindingOfFact := False
+    anyFindingOfFactSetOutInStatedCase := False
+    aggregateAmountSoughtToBeReversedAtLeastR100 := False
+    taxingMasterConsentsToSmallerAmount := False
+    partiesElectToMakeWrittenSubmissionsOnStatedCase := False
+    writtenSubmissionsAddressObjectedOrMeroMotuItems := False
+    partiesSubmissionsWithinFifteenDaysOfCaseReceipt := False
+    submissionsIncludeNewGroundsNotRaisedAtTaxation := False
+    newGroundsRelateToObjectedOrMeroMotuItems := False
+    taxingMasterReceivesWrittenSubmissions := False
+    taxingMasterReportWithinTwentyDaysOfReceipt := False
+    taxingMasterReportSuppliedToEachParty := False
+    partiesElectToMakeFurtherWrittenSubmissionsOnReport := False
+    furtherSubmissionsWithinTenDaysOfReportReceipt := False
+    taxingMasterLaysCaseAndSubmissionsBeforeJudgeForthwith := False
+    judgeMayDecideOnMeritsOfCaseAndSubmissions := False
+    judgeMayRequireFurtherInformationFromTaxingMaster := False
+    judgeMayHearPartiesOrLegalRepresentativesInChambers := False
+    judgeMayReferCaseForDecisionToCourt := False
+    judgeRequestsFurtherInformation := False
+    furtherInformationSuppliedToJudge := False
+    furtherInformationSuppliedToParties := False
+    partiesElectToMakeSubmissionsOnFurtherInformation := False
+    partiesSubmissionsOnFurtherInformationWithinTenDaysOfReceipt := False
+    taxingMasterLaysFurtherInformationAndAnySubmissionsBeforeJudgeForthwith := False
+    judgeOrCourtMayMakeCostsOrderAsDeemsFit := False
+    judgeOrCourtMayFixReviewCostsAsSum := False }
+
+example : Rule48ReviewNoticeCompliant
+    ({ rule48TaxationDefault with
+       dissatisfiedWithTaxingMasterRuling := True
+       itemObjectedToOrDisallowedMeroMotu := True
+       noticeWithinFifteenDaysAfterAllocatur := True
+       reviewNoticeDeliveredToTaxingMaster := True
+       noticeIdentifiesEachItemOrPart := True
+       noticeAllegesObjectionOrMeroMotuDisallowance := True
+       noticeStatesGroundsReliedOnAtTaxationWithoutArgument := True } : Rule48TaxationReview) := by
+  simp [Rule48ReviewNoticeCompliant, rule48TaxationDefault]
+
+example : ¬ Rule48ReviewNoticeCompliant
+    ({ rule48TaxationDefault with
+       dissatisfiedWithTaxingMasterRuling := True
+       itemObjectedToOrDisallowedMeroMotu := True
+       noticeWithinFifteenDaysAfterAllocatur := True
+       reviewNoticeDeliveredToTaxingMaster := True
+       noticeIdentifiesEachItemOrPart := True
+       noticeAllegesObjectionOrMeroMotuDisallowance := True
+       noticeStatesGroundsReliedOnAtTaxationWithoutArgument := False } : Rule48TaxationReview) := by
+  simp [Rule48ReviewNoticeCompliant, rule48TaxationDefault]
+
+example : Rule48TaxingMasterCaseCompliant
+    ({ rule48TaxationDefault with
+       taxingMasterSuppliesCaseWithinTwentyDays := True
+       statedCaseSuppliedToEachParty := True
+       aggregateAmountSoughtToBeReversedAtLeastR100 := True } : Rule48TaxationReview) := by
+  simp [Rule48TaxingMasterCaseCompliant, rule48TaxationDefault]
+
+example : ¬ Rule48TaxingMasterCaseCompliant
+    ({ rule48TaxationDefault with
+       taxingMasterSuppliesCaseWithinTwentyDays := True
+       statedCaseSuppliedToEachParty := True
+       aggregateAmountSoughtToBeReversedAtLeastR100 := False
+       taxingMasterConsentsToSmallerAmount := False } : Rule48TaxationReview) := by
+  simp [Rule48TaxingMasterCaseCompliant, rule48TaxationDefault]
+
+example : Rule48SubmissionsSequenceCompliant rule48TaxationDefault := by
+  simp [Rule48SubmissionsSequenceCompliant, rule48TaxationDefault]
+
+example : Rule48SubmissionsSequenceCompliant
+    ({ rule48TaxationDefault with
+       partiesElectToMakeWrittenSubmissionsOnStatedCase := True
+       writtenSubmissionsAddressObjectedOrMeroMotuItems := True
+       partiesSubmissionsWithinFifteenDaysOfCaseReceipt := True
+       submissionsIncludeNewGroundsNotRaisedAtTaxation := True
+       newGroundsRelateToObjectedOrMeroMotuItems := True
+       taxingMasterReceivesWrittenSubmissions := True
+       taxingMasterReportWithinTwentyDaysOfReceipt := True
+       taxingMasterReportSuppliedToEachParty := True
+       partiesElectToMakeFurtherWrittenSubmissionsOnReport := True
+       furtherSubmissionsWithinTenDaysOfReportReceipt := True
+       taxingMasterLaysCaseAndSubmissionsBeforeJudgeForthwith := True } : Rule48TaxationReview) := by
+  simp [Rule48SubmissionsSequenceCompliant, rule48TaxationDefault]
+
+example : ¬ Rule48SubmissionsSequenceCompliant
+    ({ rule48TaxationDefault with
+       partiesElectToMakeWrittenSubmissionsOnStatedCase := True
+       writtenSubmissionsAddressObjectedOrMeroMotuItems := True
+       partiesSubmissionsWithinFifteenDaysOfCaseReceipt := True
+       submissionsIncludeNewGroundsNotRaisedAtTaxation := True
+       newGroundsRelateToObjectedOrMeroMotuItems := False
+       taxingMasterReceivesWrittenSubmissions := True
+       taxingMasterReportWithinTwentyDaysOfReceipt := True
+       taxingMasterReportSuppliedToEachParty := True } : Rule48TaxationReview) := by
+  simp [Rule48SubmissionsSequenceCompliant, rule48TaxationDefault]
+
+example : Rule48FurtherInformationCompliant
+    ({ rule48TaxationDefault with
+       judgeRequestsFurtherInformation := True
+       judgeMayRequireFurtherInformationFromTaxingMaster := True
+       furtherInformationSuppliedToJudge := True
+       furtherInformationSuppliedToParties := True
+       partiesElectToMakeSubmissionsOnFurtherInformation := True
+       partiesSubmissionsOnFurtherInformationWithinTenDaysOfReceipt := True
+       taxingMasterLaysFurtherInformationAndAnySubmissionsBeforeJudgeForthwith := True } : Rule48TaxationReview) := by
+  simp [Rule48FurtherInformationCompliant, rule48TaxationDefault]
+
+example : ¬ Rule48FurtherInformationCompliant
+    ({ rule48TaxationDefault with
+       judgeRequestsFurtherInformation := True
+       judgeMayRequireFurtherInformationFromTaxingMaster := True
+       furtherInformationSuppliedToJudge := True
+       furtherInformationSuppliedToParties := False
+       partiesElectToMakeSubmissionsOnFurtherInformation := False
+       partiesSubmissionsOnFurtherInformationWithinTenDaysOfReceipt := False
+       taxingMasterLaysFurtherInformationAndAnySubmissionsBeforeJudgeForthwith := True } : Rule48TaxationReview) := by
+  simp [Rule48FurtherInformationCompliant, rule48TaxationDefault]
+
+example : Rule48JudicialPowersAvailable
+    ({ rule48TaxationDefault with
+       judgeMayDecideOnMeritsOfCaseAndSubmissions := True
+       judgeMayRequireFurtherInformationFromTaxingMaster := True
+       judgeMayHearPartiesOrLegalRepresentativesInChambers := True
+       judgeMayReferCaseForDecisionToCourt := True } : Rule48TaxationReview) := by
+  simp [Rule48JudicialPowersAvailable, rule48TaxationDefault]
+
+example : Rule48CostsDiscretionAvailable
+    ({ rule48TaxationDefault with
+       judgeOrCourtMayMakeCostsOrderAsDeemsFit := True
+       judgeOrCourtMayFixReviewCostsAsSum := True } : Rule48TaxationReview) := by
+  simp [Rule48CostsDiscretionAvailable, rule48TaxationDefault]
+
+end SouthAfricanUniformRules
