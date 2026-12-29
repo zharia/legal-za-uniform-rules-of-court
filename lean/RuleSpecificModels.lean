@@ -16231,7 +16231,6 @@ structure Rule70TaxationNoticeProcedure where
   writtenConsentToTaxationInAbsence : Prop
   failedToGiveNoticeOfIntentionToOppose : Prop
   writOrPostWritBill : Prop
-  partyGaveNoticeToOppose : Prop
   partyAppearsAtTaxation : Prop
   taxingMasterProceedsInAbsence : Prop
 
@@ -16249,6 +16248,8 @@ def Rule70TaxationNoticeProcedureCompliant
     (t.courtDaysAfterInspectionWindowToOpposition ≤ 10 ∧
       t.oppositionIdentifiesObjectedItems ∧
       t.oppositionBrieflySummarisesReasons)) ∧
+  (t.failedToGiveNoticeOfIntentionToOppose →
+    ¬ t.oppositionNoticeDelivered) ∧
   (t.taxingMasterProceedsWithTaxation →
     (t.liablePartyReceivedDueRule70_3BNotice ∧
       (t.writtenConsentToTaxationInAbsence ∨
@@ -16258,7 +16259,7 @@ def Rule70TaxationNoticeProcedureCompliant
           t.hearingNoticeStatesDateTimeAndPlace ∧
           t.hearingNoticeStatesRightToBePresent)))) ∧
   (t.taxingMasterProceedsInAbsence →
-    (t.partyGaveNoticeToOppose ∧ ¬ t.partyAppearsAtTaxation))
+    (t.oppositionNoticeDelivered ∧ ¬ t.partyAppearsAtTaxation))
 
 theorem rule70_taxation_requires_due_notice_and_ten_day_hearing_notice_unless_exception
     (t : Rule70TaxationNoticeProcedure)
@@ -16294,7 +16295,6 @@ def rule70TaxationNoticeFixture : Rule70TaxationNoticeProcedure :=
     writtenConsentToTaxationInAbsence := False
     failedToGiveNoticeOfIntentionToOppose := False
     writOrPostWritBill := False
-    partyGaveNoticeToOppose := True
     partyAppearsAtTaxation := True
     taxingMasterProceedsInAbsence := False }
 
@@ -16329,7 +16329,7 @@ example : ¬ Rule70TaxationNoticeProcedureCompliant
     { rule70TaxationNoticeFixture with
       partyAppearsAtTaxation := False
       taxingMasterProceedsInAbsence := True
-      partyGaveNoticeToOppose := False } := by
+      oppositionNoticeDelivered := False } := by
   simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
 
 /-! ## Rule 16 — representation, termination and withdrawal of attorneys -/
