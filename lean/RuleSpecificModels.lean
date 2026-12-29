@@ -24151,6 +24151,8 @@ structure Rule70AttorneyTariffSpecialConditions where
   settlementAttended : Prop
   billHasBeenTaxed : Bool
   billDrawingPercentage : Nat
+  billDrawingFeeBaseAmountCents : Nat
+  billDrawingFeeAmountHundredthsOfCent : Nat
   billDrawingBaseIsAllowedTaxedFees : Prop
   billDrawingBaseIsChargedFeesWhenUntaxed : Prop
   taxationAttendanceFeeClaimed : Prop
@@ -24161,6 +24163,8 @@ structure Rule70AttorneyTariffSpecialConditions where
   taxationBalanceRatePercent : Nat
   taxationFirstBracketCapCents : Nat
   taxationSecondBracketCapCents : Nat
+  totalAmountOfBillCents : Nat
+  taxationAttendanceFeeAmountHundredthsOfCent : Nat
   thirdPartyDraftedBill : Prop
   requiredBillCertificateAccompaniesBill : Prop
   attorneyProperlyPerusedAndFoundBillCorrect : Prop
@@ -24219,7 +24223,9 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
       t.billDrawingPercentage = 11 ∧
       (if t.billHasBeenTaxed then
         t.billDrawingBaseIsAllowedTaxedFees
-      else t.billDrawingBaseIsChargedFeesWhenUntaxed))) ∧
+      else t.billDrawingBaseIsChargedFeesWhenUntaxed) ∧
+      t.billDrawingFeeAmountHundredthsOfCent =
+        rule70SectionEBillDrawingFeeHundredthsOfCent t.billDrawingFeeBaseAmountCents)) ∧
   (t.taxationAttendanceFeeClaimed →
     (t.itemOneFeeClaimed ∧ t.arrangingAndAttendingTaxation ∧
       t.obtainingConsentToTaxation ∧
@@ -24227,7 +24233,9 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
       t.taxationSecondBracketRatePercent = 6 ∧
       t.taxationBalanceRatePercent = 3 ∧
       t.taxationFirstBracketCapCents = 1000000 ∧
-      t.taxationSecondBracketCapCents = 1000000)) ∧
+      t.taxationSecondBracketCapCents = 1000000 ∧
+      t.taxationAttendanceFeeAmountHundredthsOfCent =
+        rule70SectionETaxationAttendanceFeeHundredthsOfCent t.totalAmountOfBillCents)) ∧
   (t.thirdPartyDraftedBill →
     (t.requiredBillCertificateAccompaniesBill ∧
       t.attorneyProperlyPerusedAndFoundBillCorrect ∧
@@ -24295,6 +24303,8 @@ def rule70AttorneyTariffSpecialFixture : Rule70AttorneyTariffSpecialConditions :
     settlementAttended := False
     billHasBeenTaxed := false
     billDrawingPercentage := 0
+    billDrawingFeeBaseAmountCents := 0
+    billDrawingFeeAmountHundredthsOfCent := 0
     billDrawingBaseIsAllowedTaxedFees := False
     billDrawingBaseIsChargedFeesWhenUntaxed := False
     taxationAttendanceFeeClaimed := False
@@ -24305,6 +24315,8 @@ def rule70AttorneyTariffSpecialFixture : Rule70AttorneyTariffSpecialConditions :
     taxationBalanceRatePercent := 0
     taxationFirstBracketCapCents := 0
     taxationSecondBracketCapCents := 0
+    totalAmountOfBillCents := 0
+    taxationAttendanceFeeAmountHundredthsOfCent := 0
     thirdPartyDraftedBill := False
     requiredBillCertificateAccompaniesBill := False
     attorneyProperlyPerusedAndFoundBillCorrect := False
@@ -24412,7 +24424,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       settlementAttended := True
       billHasBeenTaxed := true
       billDrawingPercentage := 11
-      billDrawingBaseIsAllowedTaxedFees := True } := by
+      billDrawingBaseIsAllowedTaxedFees := True
+      billDrawingFeeBaseAmountCents := 100000
+      billDrawingFeeAmountHundredthsOfCent := 1100000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
@@ -24429,6 +24443,8 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       taxationBalanceRatePercent := 3
       taxationFirstBracketCapCents := 1000000
       taxationSecondBracketCapCents := 1000000
+      totalAmountOfBillCents := 3000000
+      taxationAttendanceFeeAmountHundredthsOfCent := 20000000
       itemOneFeeAmountCents := 32200 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
