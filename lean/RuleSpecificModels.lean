@@ -9821,6 +9821,8 @@ structure Rule32SummaryJudgmentApplication where
   causeOfActionAndAmountVerified : Prop
   pointOfLawAndSupportingFactsIdentified : Prop
   explainsWhyDefenceRaisesNoIssueForTrial : Prop
+  interestOrCostsClaimed : Prop
+  associatedInterestAndCostsIncluded : Prop
   liquidDocumentClaim : Prop
   liquidDocumentCopyAnnexed : Prop
   hearingAtLeastFifteenDaysAfterNotice : Prop
@@ -9832,6 +9834,7 @@ def Rule32ApplicationCompliant (a : Rule32SummaryJudgmentApplication) : Prop :=
     a.causeOfActionAndAmountVerified ∧
     a.pointOfLawAndSupportingFactsIdentified ∧
     a.explainsWhyDefenceRaisesNoIssueForTrial ∧
+    (a.interestOrCostsClaimed → a.associatedInterestAndCostsIncluded) ∧
     (a.liquidDocumentClaim →
       (a.liquidDocumentCopyAnnexed ∧
         a.hearingAtLeastFifteenDaysAfterNotice))
