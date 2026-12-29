@@ -12820,6 +12820,8 @@ structure Rule67ACostsAwardAndTaxation where
   attorneyFeesClaimed : Prop
   attorneyFeesUnderRule70 : Prop
   appearingAttorneyFeesClaimed : Prop
+  appearingAttorneyHasRightToAppearInSuperiorCourts : Prop
+  appearingAttorneyActuallyAppears : Prop
   appearingAttorneyFeesUnderRules69And70WhereApplicable : Prop
   advocateFeesClaimed : Prop
   advocateFeesUnderRule69 : Prop
@@ -12842,7 +12844,9 @@ def Rule67ACostsTariffCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
   (c.partyPartyFeesOrDisbursementsIncludedInBill → c.courtHasAwardedCosts) ∧
   (c.attorneyFeesClaimed → c.attorneyFeesUnderRule70) ∧
   (c.appearingAttorneyFeesClaimed →
-    c.appearingAttorneyFeesUnderRules69And70WhereApplicable) ∧
+    (c.appearingAttorneyHasRightToAppearInSuperiorCourts ∧
+      c.appearingAttorneyActuallyAppears ∧
+      c.appearingAttorneyFeesUnderRules69And70WhereApplicable)) ∧
   (c.advocateFeesClaimed → c.advocateFeesUnderRule69) ∧
   (c.section34AdvocateOrdinaryAttorneyWorkClaimed →
     c.advocateOrdinaryAttorneyWorkUnderRule70) ∧
@@ -12871,8 +12875,8 @@ theorem rule67a_unspecified_scale_defaults_to_scale_a
     (hunspecified : c.costsOrderScaleSpecified = none)
     (hcosts : c.courtHasAwardedCosts) :
     c.scaleApplied = Rule67AScale.A := by
-  rw [hunspecified, Option.getD_none] at h
-  exact h hcosts
+  have hscale := h hcosts
+  simpa [hunspecified] using hscale
 
 theorem rule67a_taxing_master_guidelines_are_only_available_for_discretionary_items
     (c : Rule67ACostsAwardAndTaxation)
@@ -12880,6 +12884,142 @@ theorem rule67a_taxing_master_guidelines_are_only_available_for_discretionary_it
     (hguidelines : c.taxingMasterMayConsiderLpcGuidelines) :
     c.tariffItemRequiresDiscretion := by
   exact h.2.2.2.2.2.2.2.2.2 hguidelines
+
+
+/-! ## Rule 67A — category-specific costs routes, discretion and scale defaults -/
+
+def rule67ACostsFixture : Rule67ACostsAwardAndTaxation where
+  courtHasAwardedCosts := False
+  partyPartyFeesOrDisbursementsIncludedInBill := False
+  partyPartyBillSubmittedForTaxation := False
+  partyPartyFeesTaxedUnderRules69And70 := False
+  taxationByTaxingMasterUnderRules69And70 := False
+  attorneyFeesClaimed := False
+  attorneyFeesUnderRule70 := False
+  appearingAttorneyFeesClaimed := False
+  appearingAttorneyHasRightToAppearInSuperiorCourts := False
+  appearingAttorneyActuallyAppears := False
+  appearingAttorneyFeesUnderRules69And70WhereApplicable := False
+  advocateFeesClaimed := False
+  advocateFeesUnderRule69 := False
+  section34AdvocateOrdinaryAttorneyWorkClaimed := False
+  advocateOrdinaryAttorneyWorkUnderRule70 := False
+  costsFactorsCourtMayConsider := []
+  costsOrderScaleSpecified := none
+  scaleApplied := .A
+  scaleSelectedByComplexityAndValueOrImportance := False
+  applicationByAnyPartyForUrgentPortions := False
+  urgentPortionsIndicated := False
+  applicationByAnyPartyForMultiplePractitionerFees := False
+  moreThanOneEligiblePractitionerAppears := False
+  multiplePractitionerFeesAllowed := False
+  multiplePractitionerFeesScaleSpecified := none
+  tariffItemRequiresDiscretion := False
+  taxingMasterMayConsiderLpcGuidelines := False
+
+example : Rule67ACostsTariffCompliant rule67ACostsFixture := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      attorneyFeesClaimed := True
+      attorneyFeesUnderRule70 := True
+      advocateFeesClaimed := True
+      advocateFeesUnderRule69 := True } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      attorneyFeesClaimed := True
+      attorneyFeesUnderRule70 := False } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      appearingAttorneyFeesClaimed := True
+      appearingAttorneyHasRightToAppearInSuperiorCourts := True
+      appearingAttorneyActuallyAppears := False
+      appearingAttorneyFeesUnderRules69And70WhereApplicable := True } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      appearingAttorneyFeesClaimed := True
+      appearingAttorneyHasRightToAppearInSuperiorCourts := True
+      appearingAttorneyActuallyAppears := True
+      appearingAttorneyFeesUnderRules69And70WhereApplicable := True } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      courtHasAwardedCosts := False } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      partyPartyBillSubmittedForTaxation := True
+      partyPartyFeesTaxedUnderRules69And70 := True
+      taxationByTaxingMasterUnderRules69And70 := False } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      urgentPortionsIndicated := True
+      applicationByAnyPartyForUrgentPortions := True
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B
+      tariffItemRequiresDiscretion := True
+      taxingMasterMayConsiderLpcGuidelines := True } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := False
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      taxingMasterMayConsiderLpcGuidelines := True
+      tariffItemRequiresDiscretion := False } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : Rule67AScaleDeterminationCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      costsOrderScaleSpecified := none
+      scaleApplied := .A } := by
+  simp [Rule67AScaleDeterminationCompliant]
+
+example : Rule67AScaleDeterminationCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      costsOrderScaleSpecified := some .C
+      scaleApplied := .C } := by
+  simp [Rule67AScaleDeterminationCompliant]
+
+example : ¬ Rule67AScaleDeterminationCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      costsOrderScaleSpecified := none
+      scaleApplied := .B } := by
+  simp [Rule67AScaleDeterminationCompliant]
+
+example : Rule67ARecordedCostsFactorsAreDiscretionary
+    { rule67ACostsFixture with costsFactorsCourtMayConsider := [] } := by
+  simp [Rule67ARecordedCostsFactorsAreDiscretionary]
+
+example : Rule67ARecordedCostsFactorsAreDiscretionary
+    { rule67ACostsFixture with
+      costsFactorsCourtMayConsider := [.rule41A, .suitabilityForMagistratesCourt] } := by
+  simp [Rule67ARecordedCostsFactorsAreDiscretionary]
 
 
 
