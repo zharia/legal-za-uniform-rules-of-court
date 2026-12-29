@@ -1,3 +1,12 @@
+## Rule 14 entity proceedings — execution and identity refinements (29 December 2026)
+
+- [x] Re-read Rule 14(1)–(12) in `Uniform-Rules-of-Court.md:1306–1450`, including inline amendment annotations; no external source used.
+- [x] Added `docs/RULE14_ENTITY_PROCEEDINGS_AUDIT.md` with clause closure and identified precision gaps.
+- [x] Added entity-kind/partnership-or-firm consistency, explicit completed entity-asset execution and unpaid-balance conditions before private execution, and identification of persons alleged/stated as partners/proprietor in dissolution/discontinuance continuation.
+- [x] Narrowed the Rule 21(4) cross-reference trigger to Rule 14(5)(a)/(b) or (9).
+- [ ] Integrated Lean build, provenance refresh and Pages validation pending.
+- **Rule 14 remains Partial** pending complete negative/boundary witnesses, source/version proof and independent review.
+
 ## Rule 13 third-party procedure — copy, timing and pleading-rights corrections (29 December 2026)
 
 - [x] Re-read Rule 13(1)–(9) in `Uniform-Rules-of-Court.md:1231–1305`, including the Rule 13(3) amendment annotations; no outside source used.
