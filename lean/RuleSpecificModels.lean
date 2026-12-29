@@ -16391,7 +16391,7 @@ structure Rule70TaxingMasterDiscretionAndMisconduct where
   taxationCompletedInAbsenceAfterExpulsion : Prop
   taxationAdjournedForJudgeDirections : Prop
   referredToJudgeInChambersForTaxationDirections : Prop
-  taxationAdjournedAndWrittenReportSubmittedToJudgeInChambersToJudgeInChambers : Prop
+  taxationAdjournedAndWrittenReportSubmittedToJudgeInChambers : Prop
   judgeDirectsContemptProceedings : Prop
   contemptProceedingsHeldByJudgeInChambers : Prop
 
@@ -23696,7 +23696,6 @@ structure Rule70ScopeIndemnityAndCopying where
   pageIsFirstScheduleForm : Prop
   pageWordCount : Nat
   numberOfFigures : Nat
-  deriving DecidableEq
 
 def Rule70ScopeIndemnityAndCopyingCompliant
     (r : Rule70ScopeIndemnityAndCopying) : Prop :=
