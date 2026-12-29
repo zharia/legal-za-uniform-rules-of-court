@@ -2274,3 +2274,25 @@ The current Rule 50 set-down model previously encoded the appellant's 40-day and
 
 
 - [x] Rule 50(4)(a)–(b) appellant/respondent set-down timing and the respondent's “in like manner” notice/address obligations passed the integrated Lean build in [run #52511102435](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52511102435), commit `6ae3507d5c7ead206cffb75c888dd4f14e10a7dd`. Exact 3,095-declaration provenance and source/legal-consistency checks passed in [run #52511177395](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52511177395), commit `f4e54536488873405580529f48abfe9a68306605`. Rule 50 remains Partial; its remaining prosecution/lapse timing, cross-appeal deadline edges, current/historical source reconciliation, other exceptions and independent review remain open.
+
+## 29 December 2026 — Rule 50 prosecution, cross-appeal and hearing allocation extension
+
+**Status: In progress — validation pending.**
+
+Extended the Rule 50 model beyond the previously completed subrule (4) set-down window work. The new source-bounded model covers:
+
+- the 60-day period to prosecute the appeal and the deemed-lapse consequence where it is not prosecuted;
+- automatic prosecution of a duly noted cross-appeal when the main appeal is prosecuted;
+- the cross-appeal's 20-day post-lapse application to the registrar for a hearing date, including the consequence of failure to apply within that period;
+- the registrar's subrule (5)(a) gate against assigning a hearing date before Rule 50(7)(a)–(c) compliance;
+- the 40-day minimum between receipt of the hearing-date application and hearing, subject to written consent of all parties to an earlier date;
+- at least 20 days' written set-down notice to the parties and originating clerk; and
+- reciprocal set-down effect for pending appeals and cross-appeals.
+
+**Source boundary:** only the supplied Rule 50 text at Uniform-Rules-of-Court.md:5042–5165 and the current-version summary already present in docs/CURRENT_RULE_SOURCE_BASELINE.md were used. No source was added.
+
+**Code commit:** 8160d1d2ffea59e717b5cee474fe31d8e4e018d2. Thirteen declarations were added at the end of lean/RuleSpecificModels.lean, preserving the existing source-line references. The provenance index and exact-count guard have been updated to 3,108 declarations. The Rule 50 row in the master matrix now records the added semantic coverage.
+
+**Validation:** Lean compilation, unfinished-proof/axiom guard, exact provenance validation and Pages checks are pending for the new commit sequence. No claim of successful validation is made yet.
+
+**Remaining Rule 50 work:** verify the exact current and historical branches for record copies, record formatting/content/certification, formal-document omission, party-agreed omissions, special-case records, heads-of-argument deadlines/copies, urgent directions and all exceptions; add integrated positive/negative/boundary date tests; reconcile amendment/version evidence; and obtain independent legal review. Rule 50 remains Partial.
