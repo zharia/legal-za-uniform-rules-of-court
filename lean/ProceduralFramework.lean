@@ -2213,4 +2213,197 @@ theorem amendment_instrument_chronology_includes_july_2026_rule54 :
   decide
 
 
+
+/-! ## Rule 1 — executable typed definitions, without importing referenced Acts -/
+
+/-- Exact external instrument identities named by the supplied Rule 1 text.
+Their substantive contents remain opaque unless included in the source record. -/
+inductive Rule1ReferencedInstrument
+  | superiorCourtsAct2013
+  | legalPracticeAct2014
+  | administrationOfEstatesAct1965
+  | sheriffsAct1986
+  deriving DecidableEq, Repr
+
+inductive Rule1ProceedingInitiation
+  | summons
+  | noticeOfMotion
+  | otherRule6Application
+  | other
+  deriving DecidableEq, Repr
+
+inductive Rule1SheriffAppointmentKind
+  | section2Appointee
+  | actingSheriffUnderSection5
+  | actingSheriffUnderSection6
+  | deputySheriff
+  | section6ADesignee
+  | other
+  deriving DecidableEq, Repr
+
+structure Rule1LegalPractitionerStatus where
+  isLegalPractitioner : Bool
+  admitted : Bool
+  enrolled : Bool
+  governingInstrument : Rule1ReferencedInstrument
+  deriving DecidableEq, Repr
+
+structure Rule1SemanticDefinitionFacts where
+  actInstrument : Rule1ReferencedInstrument
+  actionInitiation : Rule1ProceedingInitiation
+  applicationInitiation : Rule1ProceedingInitiation
+  advocateStatus : Rule1LegalPractitionerStatus
+  attorneyStatus : Rule1LegalPractitionerStatus
+  combinedSummonsIsSummons : Bool
+  combinedSummonsParticularsAnnexed : Bool
+  combinedSummonsParticularsUnderRule17Subrule2 : Bool
+  civilCourtIsHighCourtUnderSection6 : Bool
+  deliverCopiesServedOnAllParties : Bool
+  deliverOriginalFiledWithRegistrar : Bool
+  judgeSittingInOpenCourt : Bool
+  masterIsHighCourtMaster : Bool
+  masterInstrument : Rule1ReferencedInstrument
+  mutatisMutandisNecessaryChangesApplied : Bool
+  partyIsPlaintiffOrOtherLitigant : Bool
+  partyIsAttorney : Bool
+  contextRequiresAttorneyIncluded : Bool
+  registrarIsRegistrar : Bool
+  registrarIsAssistantRegistrar : Bool
+  sheriffAppointmentKind : Rule1SheriffAppointmentKind
+  dayIsSaturday : Bool
+  dayIsSunday : Bool
+  dayIsPublicHoliday : Bool
+  prescribedOrOrderedDayPeriodsUseCourtDays : Bool
+  deriving DecidableEq, Repr
+
+def Rule1SemanticDefinitionsCompliant
+    (d : Rule1SemanticDefinitionFacts) : Bool :=
+  d.actInstrument == .superiorCourtsAct2013 &&
+  d.actionInitiation == .summons &&
+  (d.applicationInitiation == .noticeOfMotion ||
+    d.applicationInitiation == .otherRule6Application) &&
+  d.advocateStatus.isLegalPractitioner &&
+  d.advocateStatus.admitted &&
+  d.advocateStatus.enrolled &&
+  d.advocateStatus.governingInstrument == .legalPracticeAct2014 &&
+  d.attorneyStatus.isLegalPractitioner &&
+  d.attorneyStatus.admitted &&
+  d.attorneyStatus.enrolled &&
+  d.attorneyStatus.governingInstrument == .legalPracticeAct2014 &&
+  d.combinedSummonsIsSummons &&
+  d.combinedSummonsParticularsAnnexed &&
+  d.combinedSummonsParticularsUnderRule17Subrule2 &&
+  d.civilCourtIsHighCourtUnderSection6 &&
+  d.deliverCopiesServedOnAllParties &&
+  d.deliverOriginalFiledWithRegistrar &&
+  !d.judgeSittingInOpenCourt &&
+  d.masterIsHighCourtMaster &&
+  d.masterInstrument == .administrationOfEstatesAct1965 &&
+  d.mutatisMutandisNecessaryChangesApplied &&
+  (d.partyIsPlaintiffOrOtherLitigant ||
+    (d.partyIsAttorney && d.contextRequiresAttorneyIncluded)) &&
+  (d.registrarIsRegistrar || d.registrarIsAssistantRegistrar) &&
+  d.sheriffAppointmentKind != .other &&
+  !d.dayIsSaturday &&
+  !d.dayIsSunday &&
+  !d.dayIsPublicHoliday &&
+  d.prescribedOrOrderedDayPeriodsUseCourtDays
+
+def rule1SemanticDefinitionFixture : Rule1SemanticDefinitionFacts :=
+  { actInstrument := .superiorCourtsAct2013
+    actionInitiation := .summons
+    applicationInitiation := .noticeOfMotion
+    advocateStatus :=
+      { isLegalPractitioner := true
+        admitted := true
+        enrolled := true
+        governingInstrument := .legalPracticeAct2014 }
+    attorneyStatus :=
+      { isLegalPractitioner := true
+        admitted := true
+        enrolled := true
+        governingInstrument := .legalPracticeAct2014 }
+    combinedSummonsIsSummons := true
+    combinedSummonsParticularsAnnexed := true
+    combinedSummonsParticularsUnderRule17Subrule2 := true
+    civilCourtIsHighCourtUnderSection6 := true
+    deliverCopiesServedOnAllParties := true
+    deliverOriginalFiledWithRegistrar := true
+    judgeSittingInOpenCourt := false
+    masterIsHighCourtMaster := true
+    masterInstrument := .administrationOfEstatesAct1965
+    mutatisMutandisNecessaryChangesApplied := true
+    partyIsPlaintiffOrOtherLitigant := false
+    partyIsAttorney := true
+    contextRequiresAttorneyIncluded := true
+    registrarIsRegistrar := false
+    registrarIsAssistantRegistrar := true
+    sheriffAppointmentKind := .section6ADesignee
+    dayIsSaturday := false
+    dayIsSunday := false
+    dayIsPublicHoliday := false
+    prescribedOrOrderedDayPeriodsUseCourtDays := true }
+
+example : Rule1SemanticDefinitionsCompliant rule1SemanticDefinitionFixture = true := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      actionInitiation := .other } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      applicationInitiation := .summons } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      advocateStatus := { rule1SemanticDefinitionFixture.advocateStatus with
+        enrolled := false } } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      combinedSummonsParticularsUnderRule17Subrule2 := false } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      deliverOriginalFiledWithRegistrar := false } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      partyIsPlaintiffOrOtherLitigant := false
+      partyIsAttorney := true
+      contextRequiresAttorneyIncluded := false } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      registrarIsAssistantRegistrar := false
+      registrarIsRegistrar := false } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      sheriffAppointmentKind := .other } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      judgeSittingInOpenCourt := true } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      dayIsPublicHoliday := true } = false := by
+  decide
+
+example : Rule1SemanticDefinitionsCompliant
+    { rule1SemanticDefinitionFixture with
+      prescribedOrOrderedDayPeriodsUseCourtDays := false } = false := by
+  decide
+
 end SouthAfricanUniformRules
