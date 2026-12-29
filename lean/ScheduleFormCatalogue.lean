@@ -697,54 +697,54 @@ def rule55CircuitCourtProcessFixture : Rule55CircuitCourtProcess :=
     eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict := False }
 
 example : Rule55SummonsProcessCompliant rule55CircuitCourtProcessFixture := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       processForAttorneyGeneralOrDeputyAsWitness := True
       processEndorsedByPersonSuingItOut := False } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : ¬ Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       processForAttorneyGeneralOrDeputyAsWitness := False
       processEndorsedByPersonSuingItOut := False } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       summonsIssuer := .magistratesCourtClerkOfDistrict
       circuitRegistrarAtPlaceOfSitting := False } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : ¬ Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       summonsIssuer := .magistratesCourtClerkOfDistrict
       circuitRegistrarAtPlaceOfSitting := True } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       summonsIssuer := .circuitCourtRegistrar } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : Rule55ArrestProcessCompliant
     { rule55CircuitCourtProcessFixture with
       arrestAndBailProcess := True
       arrestProcessIssuedByMagistrateOrJudge := True } := by
-  simp [Rule55ArrestProcessCompliant, rule55CircuitCourtProcessFixture]
+  simp [Rule55ArrestProcessCompliant, Rule55ProcessDateSignatureAndDirectionCompliant, rule55CircuitCourtProcessFixture]
 
 example : ¬ Rule55ArrestProcessCompliant
     { rule55CircuitCourtProcessFixture with
       arrestAndBailProcess := True
       arrestProcessIssuedByMagistrateOrJudge := False } := by
-  simp [Rule55ArrestProcessCompliant, rule55CircuitCourtProcessFixture]
+  simp [Rule55ArrestProcessCompliant, Rule55ProcessDateSignatureAndDirectionCompliant, rule55CircuitCourtProcessFixture]
 
 example : Rule55WarrantListTransmissionCompliant
     { rule55CircuitCourtProcessFixture with
@@ -787,6 +787,7 @@ example : ¬ Rule55UnpaidFineExecutionCompliant
 example : Rule55FineReturnCompliant
     { rule55CircuitCourtProcessFixture with
       circuitCourtClosedInCircuitTown := True
+      fineParticularsAndWarrantDeliveredToSheriff := True
       circuitRegistrarReturnsFineRegisterToProvincialRegistrar := True
       fineReturnTransmittedImmediatelyOnClosing := True
       fineReturnCoversAllFinesDuringSitting := True
@@ -801,6 +802,7 @@ example : Rule55FineReturnCompliant
 example : ¬ Rule55FineReturnCompliant
     { rule55CircuitCourtProcessFixture with
       circuitCourtClosedInCircuitTown := True
+      fineParticularsAndWarrantDeliveredToSheriff := True
       circuitRegistrarReturnsFineRegisterToProvincialRegistrar := True
       fineReturnTransmittedImmediatelyOnClosing := True
       fineReturnCoversAllFinesDuringSitting := True
@@ -823,6 +825,29 @@ example : ¬ Rule55MultiDistrictClerkDutiesCompliant
       circuitDistrictComprisesMultipleMagisterialDistricts := True
       eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict := False } := by
   simp [Rule55MultiDistrictClerkDutiesCompliant, rule55CircuitCourtProcessFixture]
+
+
+example : Rule55FineReturnCompliant
+    { rule55CircuitCourtProcessFixture with
+      circuitCourtClosedInCircuitTown := True
+      circuitRegistrarReturnsFineRegisterToProvincialRegistrar := True
+      fineReturnTransmittedImmediatelyOnClosing := True
+      fineReturnCoversAllFinesDuringSitting := True
+      fineReturnIncludesPartyNames := True
+      fineReturnIncludesFineAmounts := True
+      fineReturnIncludesDateImposed := True
+      fineReturnIncludesDateWarrantDelivered := False
+      fineReturnIncludesRemissionExtent := True
+      fineReturnIncludesPaidWithoutWarrantStatus := True } := by
+  simp [Rule55FineReturnCompliant, rule55CircuitCourtProcessFixture]
+
+example : ¬ Rule55ArrestProcessCompliant
+    { rule55CircuitCourtProcessFixture with
+      arrestAndBailProcess := True
+      arrestProcessIssuedByMagistrateOrJudge := True
+      processSignedByIssuingOfficer := False } := by
+  simp [Rule55ArrestProcessCompliant, Rule55ProcessDateSignatureAndDirectionCompliant,
+    rule55CircuitCourtProcessFixture]
 
 /-! ## Department-hosted form currency audit
 
