@@ -15921,8 +15921,14 @@ structure Rule69AdvocateTariffApplication where
   minimumOneHourCharged : Prop
   opposedApplicationFirstDayFee : Prop
   subsequentOpposedDaysChargedByQuarterHour : Prop
-  trialAppearanceDayFeeIncludesPreparationConsultation : Prop
+  trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearanceAndSameDayAppearance : Prop
   workChargedByQuarterHour : Prop
+  preparationBeforeHearing : Prop
+  preTrialOrCaseManagementConference : Prop
+  draftingOrSettingAffidavitsPleadingsHeadsOrOtherNecessaryDocuments : Prop
+  necessaryConsultation : Prop
+  necessaryPerusal : Prop
+  inspectionInLocoInSituOrOtherwise : Prop
   reservationFeeClaimed : Prop
   reservationCancellationChargeApplied : Prop
   trialOrOpposedApplication : Prop
@@ -15948,8 +15954,13 @@ def Rule69ScaleFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
 def Rule69AppearanceFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
   (a.unopposedApplicationAppearance → a.minimumOneHourCharged) ∧
     (a.opposedApplicationFirstDayFee →
-      a.trialAppearanceDayFeeIncludesPreparationConsultation) ∧
-    (a.subsequentOpposedDaysChargedByQuarterHour → a.workChargedByQuarterHour)
+      a.trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearance) ∧
+    (a.subsequentOpposedDaysChargedByQuarterHour → a.workChargedByQuarterHour) ∧
+    ((a.preparationBeforeHearing ∨
+      a.preTrialOrCaseManagementConference ∨
+      a.draftingOrSettingAffidavitsPleadingsHeadsOrOtherNecessaryDocuments ∨
+      a.necessaryConsultation ∨ a.necessaryPerusal ∨
+      a.inspectionInLocoInSituOrOtherwise) → a.workChargedByQuarterHour)
 
 /-- Reservation fees are permissive, not automatic. A claimed fee is
     constrained to a trial/opposed application cancelled, settled or postponed
@@ -16003,8 +16014,14 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     minimumOneHourCharged := False
     opposedApplicationFirstDayFee := False
     subsequentOpposedDaysChargedByQuarterHour := False
-    trialAppearanceDayFeeIncludesPreparationConsultation := False
+    trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearance := False
     workChargedByQuarterHour := False
+    preparationBeforeHearing := False
+    preTrialOrCaseManagementConference := False
+    draftingOrSettingAffidavitsPleadingsHeadsOrOtherNecessaryDocuments := False
+    necessaryConsultation := False
+    necessaryPerusal := False
+    inspectionInLocoInSituOrOtherwise := False
     reservationFeeClaimed := False
     reservationCancellationChargeApplied := False
     trialOrOpposedApplication := False
