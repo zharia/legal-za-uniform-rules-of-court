@@ -5177,7 +5177,7 @@ structure Rule53ReviewProcedure2026 where
   opponentDesiresToOppose : Prop
   oppositionNoticeTrigger : Rule53OppositionNoticeTrigger
   daysFromOppositionTriggerReceiptToOppositionNotice : Nat
-  oppositionNoticeDelivered : Prop
+  oppositionNoticeDeliveredToApplicant : Prop
   opponentAppointedPhysicalAddressWithin25Km : Prop
   opponentEmailAddressAvailable : Prop
   opponentAppointedEmailAddressWhenAvailable : Prop
@@ -5204,7 +5204,7 @@ def ValidRule53ReviewProcedure2026 (r : Rule53ReviewProcedure2026) : Prop :=
       r.amendmentNoticeAndAccompanyingAffidavitDelivered)) ∧
   (r.opponentDesiresToOppose →
     (r.daysFromOppositionTriggerReceiptToOppositionNotice ≤ 15 ∧
-      r.oppositionNoticeDelivered ∧
+      r.oppositionNoticeDeliveredToApplicant ∧
       r.opponentAppointedPhysicalAddressWithin25Km ∧
       (r.opponentEmailAddressAvailable →
         r.opponentAppointedEmailAddressWhenAvailable) ∧
@@ -5242,7 +5242,7 @@ theorem rule53_subrule5_opposition_notice_is_limited_to_fifteen_days
     (h : ValidRule53ReviewProcedure2026 r)
     (hOpposes : r.opponentDesiresToOppose) :
     r.daysFromOppositionTriggerReceiptToOppositionNotice ≤ 15 ∧
-      r.oppositionNoticeDelivered ∧
+      r.oppositionNoticeDeliveredToApplicant ∧
       r.opponentAppointedPhysicalAddressWithin25Km := by
   have hOpposition := h.2.2.2.1 hOpposes
   exact ⟨hOpposition.1, hOpposition.2.1, hOpposition.2.2.1⟩
