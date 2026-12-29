@@ -2357,7 +2357,7 @@ theorem rule65_appointment_confers_cross_division_enrolment
     (happointed : c.appointedByHighCourtDivision)
     (hforeign : c.appointedForAffidavitsOutsideRepublic) :
     c.eligibleForEnrolmentInOtherDivisions :=
-  (h.2.1 ⟨happointed, hforeign⟩).1
+  (h.2.1 ⟨happointed, hforeign⟩).2.1
 
 /-- The appointing Division's registrar must circulate the appointee's name
     and address to registrars of all other Divisions. -/
@@ -2376,7 +2376,8 @@ theorem rule65_appointment_triggers_registrar_circulation
     (hforeign : c.appointedForAffidavitsOutsideRepublic) :
     c.appointingRegistrarNotifiesAllOtherRegistrars ∧
       c.nameAndAddressSentToOtherRegistrars :=
-  (h.2.1 ⟨happointed, hforeign⟩).2
+  ⟨(h.2.1 ⟨happointed, hforeign⟩).2.2.1,
+    (h.2.1 ⟨happointed, hforeign⟩).2.2.2⟩
 
 example : Rule65CommissionerAppointmentCompliant
     ({ appointedByHighCourtDivision := True
