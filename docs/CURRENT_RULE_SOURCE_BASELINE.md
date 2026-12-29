@@ -311,3 +311,11 @@ Rules 64/64A are now modelled directly from `Uniform-Rules-of-Court.md:5916–59
 
 
 **Rule-by-rule source boundary:** Rule 42's current audit and model use only the direct consolidated Uniform Rules source text at `Uniform-Rules-of-Court.md:3835–3855`. Do not add external authorities, legislation, commentary, case law, Gazette documents or web material unless they are already directly included in this repository's Uniform Rules source documentation. Where that documentation does not establish an amendment, commencement, exception or transition, record the gap as unresolved rather than importing another source.
+
+## Rule 55 — Criminal proceedings – Circuit Court
+
+**Source boundary:** the supplied consolidation at [Rule 55, lines 5387–5434](../Uniform-Rules-of-Court.md#L5387-L5434), including its inline amendment annotations: subrule (3) substituted by GNR 2004 in G. 1915 (effective 15 December 1967) and amended by GNR 2410 in G. 13558 (effective 1 November 1991); subrules (6) and (7) amended by GNR 2410 in G. 13558 (effective 1 November 1991).
+
+The model now covers all eight subrules: summons-process issuers and the conditional magistrates' clerk/judge-clerk route; the Attorney-General/deputy witness endorsement exception; issue irrespective of whether the sitting date has been appointed; arrest-and-bail process by magistrate or judge; common dating/signature/endorsement/direction formalities; execution-warrant list transmission at court closing; the Provincial Division's power to issue execution process after circuit records are deposited; unpaid contempt-fine particulars and warrant; immediate circuit-town fine returns with all prescribed contents; and the multi-magisterial-district clerk duty. The date-of-warrant-delivery return field is conditional on a warrant actually having been delivered; the paid-without-warrant status remains a required return item.
+
+The model treats the subrule (5) Provincial Division route as a discretionary power, not an assertion that process is always issued. The source-chain, commencement/current-law status and independent legal review remain open; this is not a declaration of complete Rule 55 validation.
