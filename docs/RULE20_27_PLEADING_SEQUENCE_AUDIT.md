@@ -29,7 +29,7 @@
 | 22(2) | Material facts answered by admission, denial or confession-and-avoidance; unadmitted facts and extent identified; defence facts concise | Add one negative witness per missing answer/defence field and ensure qualification is not conflated with admission |
 | 22(3) | Unanswered allegations deemed admitted; necessary explanation/qualification of denial represented | Add per-allegation rather than aggregate witness cases; distinguish stated “not admitted” from silence using the source's exact wording |
 | 22(4) | Postponement of judgment on extinguishable portion where requested, unless court orders otherwise; discretionary judgment on non-extinguished part | Add witnesses for extinguishable/non-extinguishable portions, other defence, court override and no-request branch |
-| 22(5) | Plea-content requirements are represented | Add explicit failure-to-comply-to-irregular-step consequence and opaque Rule 30 route |
+| 22(5) | Failure of a delivered plea to comply with Rule 22(2)–(3) is explicitly represented as an irregular step | Add negative witnesses for each failure and retain Rule 30 as an opaque internal cross-reference |
 
 ## Rule 23 — Exceptions and applications to strike out (source lines 1868–1910)
 
@@ -47,10 +47,10 @@
 | Clause | Formalisation now present | Outstanding work |
 |---|---|---|
 | 24(1) | Counterclaim with plea; later delivery by plaintiff agreement or court leave; Rules 18/20 material-fact dependency; separate document or headed portion | Add negative tests for each alternative delivery/form requirement and ensure no repetition of party names is not treated as mandatory |
-| 24(2) | Joining other persons requires court leave; claim against joined persons and plaintiff represented | Refine exact entitlement, joint/several/separate/alternative modes, and court-imposed manner/terms |
+| 24(2) | Entitlement, court leave, four joinder modes (jointly, severally, separately, alternatively), court-term compliance and discretionary leave are explicit | Add independent witnesses for each mode, missing entitlement/leave/terms, and alternative court-term outcomes |
 | 24(3) | Corresponding additional title and continuing title through later pleadings | Add title mismatch and omitted-later-title witnesses; retain Rule 18(2) proviso as an internal cross-reference |
 | 24(4) | Conditional counterclaim if claim/defence in convention fails | Add both failure triggers and non-trigger counterexamples |
-| 24(5) | General compliance predicate exists | Add explicit irregular-step consequence and opaque Rule 30 route |
+| 24(5) | Failure to comply with an operative reconvention is explicitly represented as an irregular step | Add negative witnesses for each subrule and retain Rule 30 as an opaque internal cross-reference |
 
 ## Rule 25 — Replication and plea in reconvention (source lines 1941–1969)
 
