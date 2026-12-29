@@ -13586,6 +13586,14 @@ theorem rule49_current_conventional_record_requires_three_filed_and_two_served
       a.twoRecordCopiesServedWhenEJusticeNotOperational :=
   (h.2.1 hnotoperational)
 
+theorem rule49_current_lapse_flag_exactly_tracks_absence_of_both_setdown_routes
+    (a : Rule49CivilAppealCurrent2026)
+    (h : Rule49CurrentLapseCompliant a) :
+    a.noPartyAppliesForSetDown ↔
+      (¬ a.appellantSetDownApplicationWithinSixtyDays ∧
+        ¬ a.respondentSetDownApplicationWithinTenDaysAfterSixty) :=
+  h.1
+
 theorem rule49_current_no_setdown_means_appeal_lapses
     (a : Rule49CivilAppealCurrent2026)
     (h : Rule49CurrentLapseCompliant a)
