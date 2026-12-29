@@ -1863,3 +1863,6 @@ A further review of the already-recorded GN R.6975/2025 Rule 1B(17) source note 
 
 
 - [x] The corrected Rule 1B service-channel model and all four sheriff/conventional/court-ordered regression examples passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52414240705](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414240705) on commit `e3990257e5294434dd097061a3946c867f1bf379`. This validation applies to that exact Rule 1B state; the later Rule 4A/Rule 54 test extension is being validated separately.
+
+
+- [x] Rule 4A's multiple-channel/address-boundary examples and Rule 54's court-authorisation audiovisual examples passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52414335935](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414335935) on commit `ed49d4e534d53bff94340bab2edde79e122631b3`. The inventory remains 3,017 named declarations; no provenance declarations were added.
