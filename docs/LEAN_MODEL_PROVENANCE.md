@@ -1460,15 +1460,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem declaration_contents_follow_when_delivered (L90)
 ### lean/CivilActionSequenceModels.lean — Rule 21 — further particulars
 **Declarations:** 9  
-**Rule/source references:** [Rule 21, source line 1801](../Uniform-Rules-of-Court.md#L1801)
+**Rule/source references:** [Rule 21, source transcription lines 1801–1830](../Uniform-Rules-of-Court.md#L1801-L1830).
 - structure FurtherParticularsRequest (L110)
-- def ValidFurtherParticularsRequest (L152)
-- theorem further_particulars_are_confined_to_necessity (L157- def Rule21SignatureCompliant (L131)
+- def LegacyRule21SignatureCompliant (L131)
 - def Rule21CourtRemedyAvailable (L137)
+- def LegacyRule21CourtOrderCompliant (L141)
 - def Rule21CostsReviewCompliant (L144)
 - def Rule21WastedCostsNormativeForce (L147)
 - theorem rule21_wasted_costs_power_is_discretionary (L149)
-)
+- def ValidFurtherParticularsRequest (L152)
+- theorem further_particulars_are_confined_to_necessity (L157)
+
 ### lean/CivilActionSequenceModels.lean — Rule 22 — plea
 **Declarations:** 4  
 **Rule/source references:** [Rule 22, source line 1831](../Uniform-Rules-of-Court.md#L1831)
