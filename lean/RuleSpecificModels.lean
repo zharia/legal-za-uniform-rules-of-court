@@ -16368,6 +16368,163 @@ example : ¬ Rule70TaxationNoticeProcedureCompliant
       oppositionNoticeDelivered := False } := by
   simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
 
+/-! ## Rule 70(5)–(5A) — tariff discretion, wasted costs and misconduct -/
+
+structure Rule70TaxingMasterDiscretionAndMisconduct where
+  taxingMasterDepartsFromTariff : Prop
+  caseIsExtraordinaryOrExceptional : Prop
+  strictTariffAdherenceWouldBeInequitable : Prop
+  itemIsListedInRule70_5b : Prop
+  timeNecessarilyTakenConsidered : Prop
+  complexityConsidered : Prop
+  natureOfSubjectMatterConsidered : Prop
+  amountInDisputeConsidered : Prop
+  otherRelevantFactorsConsidered : Prop
+  wastedCostsGranted : Prop
+  failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney : Prop
+  wastedCostsOrderedDeBonisPropriis : Prop
+  attorneyIsOrderedToPay : Prop
+  appropriateCircumstancesForPersonalOrder : Prop
+  misbehaviourAtTaxation : Prop
+  partyOrAttorneyExpelled : Prop
+  taxationCompletedInAbsenceAfterExpulsion : Prop
+  taxationAdjournedForJudgeDirections : Prop
+  taxationAdjournedAndWrittenReportSubmitted : Prop
+  judgeDirectsContemptProceedings : Prop
+  contemptProceedingsHeldByJudgeInChambers : Prop
+
+def Rule70TaxingMasterDiscretionAndMisconductCompliant
+    (m : Rule70TaxingMasterDiscretionAndMisconduct) : Prop :=
+  (m.taxingMasterDepartsFromTariff →
+    (m.caseIsExtraordinaryOrExceptional ∧
+      m.strictTariffAdherenceWouldBeInequitable)) ∧
+  (m.itemIsListedInRule70_5b →
+    (m.timeNecessarilyTakenConsidered ∧
+      m.complexityConsidered ∧
+      m.natureOfSubjectMatterConsidered ∧
+      m.amountInDisputeConsidered ∧
+      m.otherRelevantFactorsConsidered)) ∧
+  (m.wastedCostsGranted →
+    m.failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney) ∧
+  (m.wastedCostsOrderedDeBonisPropriis →
+    (m.wastedCostsGranted ∧ m.attorneyIsOrderedToPay ∧
+      m.appropriateCircumstancesForPersonalOrder)) ∧
+  ((m.partyOrAttorneyExpelled ∨
+    m.taxationAdjournedForJudgeDirections ∨
+    m.taxationAdjournedAndWrittenReportSubmitted) →
+      m.misbehaviourAtTaxation) ∧
+  (m.partyOrAttorneyExpelled →
+    m.taxationCompletedInAbsenceAfterExpulsion) ∧
+  (m.contemptProceedingsHeldByJudgeInChambers →
+    (m.taxationAdjournedAndWrittenReportSubmitted ∧
+      m.judgeDirectsContemptProceedings))
+
+theorem rule70_tariff_departure_requires_exceptional_inequity
+    (m : Rule70TaxingMasterDiscretionAndMisconduct)
+    (h : Rule70TaxingMasterDiscretionAndMisconductCompliant m)
+    (hdeparture : m.taxingMasterDepartsFromTariff) :
+    m.caseIsExtraordinaryOrExceptional ∧
+      m.strictTariffAdherenceWouldBeInequitable :=
+  (h.1 hdeparture)
+
+theorem rule70_wasted_costs_require_failure_or_withdrawal
+    (m : Rule70TaxingMasterDiscretionAndMisconduct)
+    (h : Rule70TaxingMasterDiscretionAndMisconductCompliant m)
+    (hgranted : m.wastedCostsGranted) :
+    m.failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney :=
+  h.2.2.1 hgranted
+
+def rule70TaxingMasterDiscretionFixture :
+    Rule70TaxingMasterDiscretionAndMisconduct :=
+  { taxingMasterDepartsFromTariff := False
+    caseIsExtraordinaryOrExceptional := False
+    strictTariffAdherenceWouldBeInequitable := False
+    itemIsListedInRule70_5b := False
+    timeNecessarilyTakenConsidered := False
+    complexityConsidered := False
+    natureOfSubjectMatterConsidered := False
+    amountInDisputeConsidered := False
+    otherRelevantFactorsConsidered := False
+    wastedCostsGranted := False
+    failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney := False
+    wastedCostsOrderedDeBonisPropriis := False
+    attorneyIsOrderedToPay := False
+    appropriateCircumstancesForPersonalOrder := False
+    misbehaviourAtTaxation := False
+    partyOrAttorneyExpelled := False
+    taxationCompletedInAbsenceAfterExpulsion := False
+    taxationAdjournedForJudgeDirections := False
+    taxationAdjournedAndWrittenReportSubmitted := False
+    judgeDirectsContemptProceedings := False
+    contemptProceedingsHeldByJudgeInChambers := False }
+
+example : Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      taxingMasterDepartsFromTariff := True
+      caseIsExtraordinaryOrExceptional := True
+      strictTariffAdherenceWouldBeInequitable := True
+      itemIsListedInRule70_5b := True
+      timeNecessarilyTakenConsidered := True
+      complexityConsidered := True
+      natureOfSubjectMatterConsidered := True
+      amountInDisputeConsidered := True
+      otherRelevantFactorsConsidered := True } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      taxingMasterDepartsFromTariff := True
+      caseIsExtraordinaryOrExceptional := False
+      strictTariffAdherenceWouldBeInequitable := True } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      itemIsListedInRule70_5b := True
+      timeNecessarilyTakenConsidered := True
+      complexityConsidered := True
+      natureOfSubjectMatterConsidered := True
+      amountInDisputeConsidered := True
+      otherRelevantFactorsConsidered := False } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      wastedCostsGranted := True
+      failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney := False } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      wastedCostsOrderedDeBonisPropriis := True
+      wastedCostsGranted := True
+      attorneyIsOrderedToPay := True
+      appropriateCircumstancesForPersonalOrder := False
+      failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney := True } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      misbehaviourAtTaxation := True
+      taxationAdjournedAndWrittenReportSubmitted := True
+      judgeDirectsContemptProceedings := True
+      contemptProceedingsHeldByJudgeInChambers := True } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      partyOrAttorneyExpelled := True
+      taxationCompletedInAbsenceAfterExpulsion := False
+      misbehaviourAtTaxation := True } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
 /-! ## Rule 16 — representation, termination and withdrawal of attorneys -/
 
 structure Rule16RepresentationStatus where
