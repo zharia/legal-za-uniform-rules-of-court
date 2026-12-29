@@ -20219,6 +20219,7 @@ structure Rule50RecordOmissionAndSpecialCase2026 where
   partiesAgreeToSpecialCase : Prop
   specialCaseSubmitted : Prop
   onlyNecessaryRecordPortionsSubmitted : Prop
+  formalDocumentPresent : Prop
 
 def ValidRule50RecordOmissionAndSpecialCase2026
     (r : Rule50RecordOmissionAndSpecialCase2026) : Prop :=
@@ -20234,7 +20235,9 @@ def ValidRule50RecordOmissionAndSpecialCase2026
   (r.specialCaseSubmitted →
     (r.appealDecidedExclusivelyOnPointOfLaw ∧
       r.partiesAgreeToSpecialCase ∧
-      r.onlyNecessaryRecordPortionsSubmitted))
+      r.onlyNecessaryRecordPortionsSubmitted)) ∧
+  ((r.formalDocumentPresent ∧ ¬ r.formalDocumentAffectsAppealMerits) →
+    r.formalDocumentOmitted)
 
 theorem rule50_merits_affecting_formal_documents_cannot_be_omitted
     (r : Rule50RecordOmissionAndSpecialCase2026)
@@ -20304,12 +20307,9 @@ def ValidRule50HeadsOfArgument2026 (h : Rule50HeadsOfArgument2026) : Prop :=
     h.appellantStatementAndAuthoritiesDelivered) ∧
   (h.daysBeforeHearingForRespondent ≥ 10 ∧
     h.respondentStatementAndAuthoritiesDelivered) ∧
-  (h.eJusticeOperational →
-    (h.appellantAdditionalRegistrarCopies = 0 ∧
-      h.respondentAdditionalRegistrarCopies = 0)) ∧
   (¬ h.eJusticeOperational →
-    (h.appellantAdditionalRegistrarCopies = 3 ∧
-      h.respondentAdditionalRegistrarCopies = 3))
+    (h.appellantAdditionalRegistrarCopies ≥ 3 ∧
+      h.respondentAdditionalRegistrarCopies ≥ 3))
 
 theorem rule50_appellant_heads_and_authorities_due_fifteen_days_before_hearing
     (h : Rule50HeadsOfArgument2026)
@@ -20325,7 +20325,7 @@ theorem rule50_respondent_heads_and_authorities_due_ten_days_before_hearing
       h.respondentStatementAndAuthoritiesDelivered :=
   hv.2.1
 
-theorem rule50_three_additional_heads_copies_only_when_ejustice_unavailable
+theorem rule50_three_additional_heads_copies_required_when_ejustice_unavailable
     (h : Rule50HeadsOfArgument2026)
     (hv : ValidRule50HeadsOfArgument2026 h)
     (ho : ¬ h.eJusticeOperational) :
@@ -20527,5 +20527,16 @@ example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
       specialCaseSubmitted := True
       onlyNecessaryRecordPortionsSubmitted := True } := by
   simp [ValidRule50RecordOmissionAndSpecialCase2026]
+
+
+theorem rule50_non_merits_formal_documents_must_be_omitted
+    (r : Rule50RecordOmissionAndSpecialCase2026)
+    (h : ValidRule50RecordOmissionAndSpecialCase2026 r)
+    (hPresent : r.formalDocumentPresent)
+    (hNoMerits : ¬ r.formalDocumentAffectsAppealMerits) :
+    r.formalDocumentOmitted :=
+  (h.2.2.2.2) ⟨hPresent, hNoMerits⟩
+
+
 
 end SouthAfricanUniformRules
