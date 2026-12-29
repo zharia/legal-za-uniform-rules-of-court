@@ -24499,4 +24499,89 @@ example : ¬ Rule70AttorneyTariffCrossReferenceAndSectionBCompliant
     rule70AttorneyTariffCrossReferenceFixture]
 
 
+theorem rule70_november_2025_replacement_tariff_rates_are_source_exact :
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A1Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A1Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A2Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A2Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A3Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A4Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A4Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A5Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A5Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A6Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A6Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A7Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A7Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A8Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A8Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A9Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .A9Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .B1 = 17700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .B2 = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .B3 = 17700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .C1 = 8900) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .C2Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .C2Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .D1 = 800) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .D2Attorney = 44000) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .D2Candidate = 13700) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .D7 = 200) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .F1 = 87400) ∧
+    (rule70AttorneyTariffRateCents .November2025GN6753 .F2 = 21900) ∧
+    (rule70TelephoneTimeRateCents .November2025GN6753 true = 14800) ∧
+    (rule70TelephoneTimeRateCents .November2025GN6753 false = 4500) ∧
+    (rule70MinimumBillFeeCents .November2025GN6753 = 35000) := by
+  decide
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      tariffVersion := .November2025GN6753
+      travelOrWaitingFeeClaimed := True
+      travelOrWaitingTimeNecessarilySpent := True
+      taxingOfficerConsidersTravelOrWaitingFairAndReasonable := True
+      travelOrWaitingByAttorney := True
+      travelOrWaitingRatePerQuarterHourCents := 44000
+      itemOneFeeClaimed := True
+      itemOneFeeAmountCents := 35000
+      itemTwoFeeClaimed := True
+      itemTwoFeeAmountCents := 35000 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70MinimumBillFeeCents]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      tariffVersion := .November2025GN6753
+      travelOrWaitingFeeClaimed := True
+      travelOrWaitingTimeNecessarilySpent := True
+      taxingOfficerConsidersTravelOrWaitingFairAndReasonable := True
+      travelOrWaitingByAttorney := True
+      travelOrWaitingRatePerQuarterHourCents := 44001 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents]
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      tariffVersion := .November2025GN6753
+      necessaryTelephoneCallClaimed := True
+      telephoneCallWasNecessary := True
+      telephoneCallByAttorney := True
+      telephoneCallMinutes := 6
+      telephoneActualCostCents := 1000
+      telephoneTimeChargeCents := 29600
+      telephoneTotalChargeCents := 30600 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
+    rule70TelephoneTimeRateCents]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      tariffVersion := .November2025GN6753
+      itemOneFeeClaimed := True
+      itemOneFeeAmountCents := 34999 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70MinimumBillFeeCents]
+
+
 end SouthAfricanUniformRules
