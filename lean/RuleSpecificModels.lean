@@ -11502,24 +11502,65 @@ structure Rule64RecordsRetention where
   threeYearsSinceLastFiledDocument : Prop
   registrarAuthorisesDestruction : Prop
   destructionSubjectToArchivesAct : Prop
+  recordIsMinutesOfEvidenceOrProceedingsInCriminalCase : Prop
   criminalCaseDisposed : Prop
   thirtyYearsSinceDisposal : Prop
   criminalEvidenceRecordTransferredToArchivesDepot : Prop
 
-def Rule64CivilFileDestructionPermitted (r : Rule64RecordsRetention) : Prop :=
+/-- The registrar has a discretionary power to authorise destruction only
+    after three years from the last filed document, where the matter is
+    neither adjudicated nor withdrawn and the Archives Act is respected. -/
+def Rule64CivilFileDestructionPower (r : Rule64RecordsRetention) : Prop :=
   r.matterNotAdjudicated ∧ r.matterNotWithdrawn ∧
-    r.threeYearsSinceLastFiledDocument ∧ r.registrarAuthorisesDestruction ∧
-    r.destructionSubjectToArchivesAct
+    r.threeYearsSinceLastFiledDocument ∧ r.destructionSubjectToArchivesAct
+
+def Rule64CivilFileDestructionPermitted (r : Rule64RecordsRetention) : Prop :=
+  Rule64CivilFileDestructionPower r
+
+/-- This records the exercise, not merely the existence, of the registrar's
+    Rule 64 discretion. -/
+def Rule64CivilFileDestructionAuthorised (r : Rule64RecordsRetention) : Prop :=
+  Rule64CivilFileDestructionPower r ∧ r.registrarAuthorisesDestruction
 
 def Rule64ACriminalRecordTransferDue (r : Rule64RecordsRetention) : Prop :=
-  r.criminalCaseDisposed ∧ r.thirtyYearsSinceDisposal →
-    r.criminalEvidenceRecordTransferredToArchivesDepot
+  (r.recordIsMinutesOfEvidenceOrProceedingsInCriminalCase ∧
+    r.criminalCaseDisposed ∧ r.thirtyYearsSinceDisposal) →
+      r.criminalEvidenceRecordTransferredToArchivesDepot
 
 theorem rule64_destruction_requires_three_years_and_undisposed_matter
     (r : Rule64RecordsRetention)
     (h : Rule64CivilFileDestructionPermitted r) :
     r.threeYearsSinceLastFiledDocument ∧ r.matterNotAdjudicated ∧ r.matterNotWithdrawn :=
   ⟨h.2.2.1, h.1, h.2.1⟩
+
+/-- Three years and the other source conditions confer a discretionary
+    power; they do not compel the registrar to authorise destruction. -/
+theorem rule64_destruction_power_does_not_compel_authorisation :
+    ∃ r : Rule64RecordsRetention,
+      Rule64CivilFileDestructionPower r ∧
+      ¬ r.registrarAuthorisesDestruction := by
+  refine ⟨
+    { matterNotAdjudicated := True
+      matterNotWithdrawn := True
+      threeYearsSinceLastFiledDocument := True
+      registrarAuthorisesDestruction := False
+      destructionSubjectToArchivesAct := True
+      recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := False
+      criminalCaseDisposed := False
+      thirtyYearsSinceDisposal := False
+      criminalEvidenceRecordTransferredToArchivesDepot := False }, ?_⟩
+  simp [Rule64CivilFileDestructionPower]
+
+/-- Rule 64A's thirty-year transfer duty is confined to the specified
+    minutes of evidence and proceedings in criminal cases. -/
+theorem rule64a_transfer_requires_scope_disposal_and_thirty_years
+    (r : Rule64RecordsRetention)
+    (h : Rule64ACriminalRecordTransferDue r)
+    (hscope : r.recordIsMinutesOfEvidenceOrProceedingsInCriminalCase)
+    (hdisposed : r.criminalCaseDisposed)
+    (hthirty : r.thirtyYearsSinceDisposal) :
+    r.criminalEvidenceRecordTransferredToArchivesDepot :=
+  h ⟨hscope, hdisposed, hthirty⟩
 
 structure Rule65ForeignCommissioner where
   appointedByDivisionForAffidavitsOutsideRepublic : Prop
