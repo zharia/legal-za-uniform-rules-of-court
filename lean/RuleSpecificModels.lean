@@ -10891,7 +10891,7 @@ structure Rule1BFilingTimeAndOutage where
   deliveredWithinOrdinaryRuleTime : Prop
   filedAfterRule3ClosingTime : Prop
   deemedFiledNextCourtDay : Prop
-  systemTechnicalProblemOnDay : Prop
+  technicalProblemPreventsUploadingOrDelivery : Prop
   conventionalMethodUsedAsFallback : Prop
   registrarUploadsAfterConventionalFiling : Prop
   deadlineMissedDueToTechnicalProblem : Prop
@@ -10903,7 +10903,7 @@ def Rule1BTimeAndFilingCompliant (f : Rule1BFilingTimeAndOutage) : Prop :=
       (f.filedAfterRule3ClosingTime → f.deemedFiledNextCourtDay))
 
 def Rule1BOutageFallbackCompliant (f : Rule1BFilingTimeAndOutage) : Prop :=
-  f.systemTechnicalProblemOnDay →
+  f.technicalProblemPreventsUploadingOrDelivery →
     (f.conventionalMethodUsedAsFallback ∧
       f.registrarUploadsAfterConventionalFiling ∧
       (f.deadlineMissedDueToTechnicalProblem → f.Rule27ReliefRouteAvailable))
@@ -10946,8 +10946,8 @@ structure Rule1BServiceDeskAndAdjudication where
   serviceDeskProvidesCaseFileAccessCopiesAndTransmission : Prop
   serviceDeskProvidesOtherSystemAssistance : Prop
   systemIssuedMatter : Prop
-  matterAdjudicatedThroughSystemUnlessCourtDirectsOtherwise : Prop
-  courtDirectsConventionalAdjudication : Prop
+  adjudicationThroughSystem : Prop
+  courtDirectsOtherwise : Prop
 
 def Rule1BServiceDeskCompliant (s : Rule1BServiceDeskAndAdjudication) : Prop :=
   s.serviceDeskExplainsHowSystemOperates ∧
@@ -10960,8 +10960,8 @@ def Rule1BServiceDeskCompliant (s : Rule1BServiceDeskAndAdjudication) : Prop :=
 
 def Rule1BAdjudicationRoute (s : Rule1BServiceDeskAndAdjudication) : Prop :=
   s.systemIssuedMatter →
-    (s.matterAdjudicatedThroughSystemUnlessCourtDirectsOtherwise ∨
-      s.courtDirectsConventionalAdjudication)
+    (s.adjudicationThroughSystem ∨
+      s.courtDirectsOtherwise)
 
 theorem rule1b_registered_user_must_update_contact_within_twenty_four_hours
     (u : Rule1BRegisteredUser)
@@ -10973,7 +10973,7 @@ theorem rule1b_registered_user_must_update_contact_within_twenty_four_hours
 theorem rule1b_outage_requires_conventional_fallback_and_registrar_upload
     (f : Rule1BFilingTimeAndOutage)
     (h : Rule1BOutageFallbackCompliant f)
-    (houtage : f.systemTechnicalProblemOnDay) :
+    (houtage : f.technicalProblemPreventsUploadingOrDelivery) :
     f.conventionalMethodUsedAsFallback ∧ f.registrarUploadsAfterConventionalFiling :=
   ⟨(h houtage).1, (h houtage).2.1⟩
 
@@ -15152,5 +15152,50 @@ example : ¬ Rule1BHardCopyCompliant
        courtFileIncludesUploadedHardCopy := True
        courtNotRequiredToRetainUploadedHardCopy := True } : Rule1BHardCopyUpload) := by
   simp [Rule1BHardCopyCompliant]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 1B(12) outage trigger and (15) court-direction scope regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule1BOutageFallbackCompliant
+    ({ filingOrLodgingRequired := False
+       deliveredWithinOrdinaryRuleTime := True
+       filedAfterRule3ClosingTime := False
+       deemedFiledNextCourtDay := False
+       technicalProblemPreventsUploadingOrDelivery := False
+       conventionalMethodUsedAsFallback := False
+       registrarUploadsAfterConventionalFiling := False
+       deadlineMissedDueToTechnicalProblem := False
+       Rule27ReliefRouteAvailable := False } : Rule1BFilingTimeAndOutage) := by
+  simp [Rule1BOutageFallbackCompliant]
+
+example : Rule1BAdjudicationRoute
+    ({ serviceDeskExplainsHowSystemOperates := True
+       serviceDeskScansAndConvertsHardCopyForRegistrarIssue := True
+       serviceDeskScansFilesAndUploadsUnderCaseNumber := True
+       serviceDeskServesNonInitiatingHardCopyOnRegisteredUser := True
+       serviceDeskRegistersLitigants := True
+       serviceDeskProvidesCaseFileAccessCopiesAndTransmission := True
+       serviceDeskProvidesOtherSystemAssistance := True
+       systemIssuedMatter := True
+       adjudicationThroughSystem := False
+       courtDirectsOtherwise := True } : Rule1BServiceDeskAndAdjudication) := by
+  simp [Rule1BAdjudicationRoute]
+
+example : ¬ Rule1BAdjudicationRoute
+    ({ serviceDeskExplainsHowSystemOperates := True
+       serviceDeskScansAndConvertsHardCopyForRegistrarIssue := True
+       serviceDeskScansFilesAndUploadsUnderCaseNumber := True
+       serviceDeskServesNonInitiatingHardCopyOnRegisteredUser := True
+       serviceDeskRegistersLitigants := True
+       serviceDeskProvidesCaseFileAccessCopiesAndTransmission := True
+       serviceDeskProvidesOtherSystemAssistance := True
+       systemIssuedMatter := True
+       adjudicationThroughSystem := False
+       courtDirectsOtherwise := False } : Rule1BServiceDeskAndAdjudication) := by
+  simp [Rule1BAdjudicationRoute]
 
 end SouthAfricanUniformRules
