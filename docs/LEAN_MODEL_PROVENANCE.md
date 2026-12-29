@@ -4044,3 +4044,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_act_on_1993_tariff_change_date_remains_in_prior_period (L23914)
 - theorem rule70_act_after_1993_tariff_change_uses_r974_tariff_only (L23918)
 **Proof boundary:** classifies the historical treatment of an act by the act's date: the prior tariff through 10 March 1989; 70% increase after that commencement date; 100% increase after 1 November 1991; and only the R974 tariff for acts after 1 July 1993. Exact-day and first-day-after boundary theorems prove the transitions. This models the express Rule 70(10) historical treatment only; it does not reconstruct missing tariff schedules or prove the monetary value of any historical item. Sole source is Rule 70(10) and the inline amendment annotations in Uniform-Rules-of-Court.md.
+
+### lean/RuleSpecificModels.lean — Rule 70 appended tariff Sections A–D and F — fixed-rate item catalogue
+**Declarations:** 6  
+**Rule/source references:** [Rule 70 appended Tariff of Fees of Attorneys, supplied source lines 6688–6942](../Uniform-Rules-of-Court.md#L6688-L6942).
+- inductive Rule70AttorneyTariffUnit (L23925)
+- inductive Rule70AttorneyTariffFixedItem (L23934)
+- def rule70AttorneyTariffFixedRateCents (L23956)
+- def rule70AttorneyTariffFixedUnit (L23973)
+- theorem rule70_attorney_tariff_fixed_rates_are_source_exact (L23987)
+- theorem rule70_attorney_tariff_fixed_units_are_source_exact (L24019)
+**Proof boundary:** records the fixed per-unit amounts and charging units for Section A items 1–9; Section B items 1–3; Section C items 1–2; Section D items 1, 2 and 7; and Section F items 1–2. Rates are represented in cents to avoid floating-point ambiguity. The catalogue deliberately does not invent entries for the source's omitted/ellipsis Section D item 4, and does not flatten discretionary, percentage, actual-cost, cross-rule or conditional items into fixed amounts. Those special tariff rules remain outstanding.
