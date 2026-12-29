@@ -534,6 +534,133 @@ example : ¬ ValidRule54Form16BAlignment2026
   simp [ValidRule54Form16BAlignment2026, rule54Form16BAlignmentFixture,
     ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
 
+
+/-! ## Rule 54 core procedural branch regressions -/
+
+example : ValidRule54IndictmentProcess2026
+    { indictmentPresented := True
+      writIssuer := .directorOfPublicProsecutions
+      trialNoticeIssuer := .directorOfPublicProsecutions
+      sheriffDeliveryIssuer := .directorOfPublicProsecutions
+      writIssued := True
+      writDirectedToSheriff := True
+      noticeOfTrialEndorsedOrAnnexed := True
+      noticeSpecifiesCourtSessionAndTime := True
+      writIndictmentAndNoticeDeliveredToSheriff := True
+      copiesForEachAccused := True
+      privateProsecution := False
+      privateProsecutionServiceCostsPaidToSheriffAtDelivery := False } := by
+  simp [ValidRule54IndictmentProcess2026]
+
+example : ValidRule54IndictmentProcess2026
+    { indictmentPresented := True
+      writIssuer := .privateProsecutorLegalRepresentative
+      trialNoticeIssuer := .otherProsecutorLegalRepresentative
+      sheriffDeliveryIssuer := .otherProsecutor
+      writIssued := True
+      writDirectedToSheriff := True
+      noticeOfTrialEndorsedOrAnnexed := True
+      noticeSpecifiesCourtSessionAndTime := True
+      writIndictmentAndNoticeDeliveredToSheriff := True
+      copiesForEachAccused := True
+      privateProsecution := True
+      privateProsecutionServiceCostsPaidToSheriffAtDelivery := True } := by
+  simp [ValidRule54IndictmentProcess2026]
+
+example : ¬ ValidRule54IndictmentProcess2026
+    { indictmentPresented := True
+      writIssuer := .privateProsecutor
+      trialNoticeIssuer := .otherProsecutor
+      sheriffDeliveryIssuer := .otherProsecutor
+      writIssued := True
+      writDirectedToSheriff := True
+      noticeOfTrialEndorsedOrAnnexed := True
+      noticeSpecifiesCourtSessionAndTime := True
+      writIndictmentAndNoticeDeliveredToSheriff := True
+      copiesForEachAccused := True
+      privateProsecution := True
+      privateProsecutionServiceCostsPaidToSheriffAtDelivery := False } := by
+  simp [ValidRule54IndictmentProcess2026]
+
+example : ValidRule54CommittedForSentence2026
+    { personCommittedForSentenceUnderSection121 := True
+      indictedBeforeHighCourt := True
+      courtMayBringUpAtAnyCriminalSitting := True } := by
+  simp [ValidRule54CommittedForSentence2026]
+
+example : ¬ ValidRule54CommittedForSentence2026
+    { personCommittedForSentenceUnderSection121 := True
+      indictedBeforeHighCourt := True
+      courtMayBringUpAtAnyCriminalSitting := False } := by
+  simp [ValidRule54CommittedForSentence2026]
+
+example : ValidRule54ChangeOfTrialPlace2026
+    { applicationToChangePlaceOfTrial := True
+      madeOnNotice := True
+      madeByDPPOrAccused := True
+      courtMayMakeAppropriateOrder := True } := by
+  simp [ValidRule54ChangeOfTrialPlace2026]
+
+example : ¬ ValidRule54ChangeOfTrialPlace2026
+    { applicationToChangePlaceOfTrial := True
+      madeOnNotice := False
+      madeByDPPOrAccused := True
+      courtMayMakeAppropriateOrder := True } := by
+  simp [ValidRule54ChangeOfTrialPlace2026]
+
+example : ValidRule54UnpaidContemptFineWarrant2026
+    { courtImposedContemptFine := True
+      fineNotDulyPaid := True
+      registrarFurnishesFineParticularsToSheriff := True
+      registrarDeliversCompletedWarrant := True
+      sheriffExecutesImmediatelyOnDelivery := True } := by
+  simp [ValidRule54UnpaidContemptFineWarrant2026]
+
+example : ¬ ValidRule54UnpaidContemptFineWarrant2026
+    { courtImposedContemptFine := True
+      fineNotDulyPaid := True
+      registrarFurnishesFineParticularsToSheriff := True
+      registrarDeliversCompletedWarrant := True
+      sheriffExecutesImmediatelyOnDelivery := False } := by
+  simp [ValidRule54UnpaidContemptFineWarrant2026]
+
+example : ValidRule54CriminalSubpoena2026
+    { rule54Form16BAlignmentFixture.subpoena with
+      witnessRequestsOriginal := True
+      originalExhibitedToWitness := True } := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026,
+    rule54Form16BAlignmentFixture]
+
+example : ¬ ValidRule54CriminalSubpoena2026
+    { rule54Form16BAlignmentFixture.subpoena with
+      witnessRequestsOriginal := True
+      originalExhibitedToWitness := False } := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026,
+    rule54Form16BAlignmentFixture]
+
+example : ValidRule54CriminalSubpoena2026
+    { rule54Form16BAlignmentFixture.subpoena with
+      agreedCopyTransmission := some .email
+      witnessAgreedToCopyTransmission := True
+      agreedCopyTransmissionProofAttached := True } := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026,
+    rule54Form16BAlignmentFixture]
+
+example : ¬ ValidRule54CriminalSubpoena2026
+    { rule54Form16BAlignmentFixture.subpoena with
+      agreedCopyTransmission := some .cellphone
+      witnessAgreedToCopyTransmission := True
+      agreedCopyTransmissionProofAttached := False } := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026,
+    rule54Form16BAlignmentFixture]
+
+example : ValidRule54CriminalSubpoena2026
+    { rule54Form16BAlignmentFixture.subpoena with
+      courtIsCircuitCourt := True
+      issuedFromRegistrarOffice := False } := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026,
+    rule54Form16BAlignmentFixture]
+
 /-! ## Department-hosted form currency audit
 
 The Department portal's 19 linked PDFs are not a uniform current-form set.
