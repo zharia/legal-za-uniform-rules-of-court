@@ -876,3 +876,6 @@ Corrected permissive costs application and request-based taxation, court-order e
 
 
 Rule 42 remains partial. Its source proof and Lean predicate/tests are limited to the direct source text in `Uniform-Rules-of-Court.md:3835–3855`; no external source was added. Outstanding: source-image and full amendment-chain proof within the supplied source documentation, complete adversarial tests, and independent procedural-law review.
+
+
+Rule 43 remains partial. New Rule 43(5) order-purpose model and positive/negative tests use only `Uniform-Rules-of-Court.md:3856–3914`. Outstanding: complete source-version evidence contained in the repository documentation, adversarial role/deadline tests and independent legal review. No external source may be added.
