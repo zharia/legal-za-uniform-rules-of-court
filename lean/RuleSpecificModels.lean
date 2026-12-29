@@ -20270,7 +20270,7 @@ theorem rule50_special_case_requires_exclusive_point_of_law_and_party_agreement
     r.appealDecidedExclusivelyOnPointOfLaw ∧
       r.partiesAgreeToSpecialCase ∧
       r.onlyNecessaryRecordPortionsSubmitted :=
-  h.2.2.2 hSpecialCase
+  h.2.2.2.1 hSpecialCase
 
 example (r : Rule50CurrentRecordDelivery2026)
     (h : ValidRule50CurrentRecordDelivery2026 r)
@@ -20331,7 +20331,7 @@ theorem rule50_three_additional_heads_copies_required_when_ejustice_unavailable
     (ho : ¬ h.eJusticeOperational) :
     h.appellantAdditionalRegistrarCopies = 3 ∧
       h.respondentAdditionalRegistrarCopies = 3 :=
-  hv.2.2.2 ho
+  hv.2.2 ho
 
 structure Rule50UrgentAppealDirection2026 where
   contemplatedAppeal : Prop
@@ -20365,7 +20365,7 @@ example (h : Rule50HeadsOfArgument2026)
     (ho : ¬ h.eJusticeOperational) :
     h.appellantAdditionalRegistrarCopies = 3 ∧
       h.respondentAdditionalRegistrarCopies = 3 :=
-  rule50_three_additional_heads_copies_only_when_ejustice_unavailable h hv ho
+  rule50_three_additional_heads_copies_required_when_ejustice_unavailable h hv ho
 
 example (u : Rule50UrgentAppealDirection2026)
     (h : ValidRule50UrgentAppealDirection2026 u)
