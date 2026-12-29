@@ -24129,7 +24129,8 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
   (t.necessaryTelephoneCallClaimed →
     (t.telephoneCallWasNecessary ∧
       t.telephoneCallMinutes > 0 ∧
-      (t.telephoneCallByAttorney ≠ t.telephoneCallByCandidateAttorney) ∧
+      ((t.telephoneCallByAttorney ∧ ¬ t.telephoneCallByCandidateAttorney) ∨
+        (t.telephoneCallByCandidateAttorney ∧ ¬ t.telephoneCallByAttorney)) ∧
       ((t.telephoneCallByAttorney ∧
           t.telephoneTimeChargeCents =
             rule70FiveMinuteUnits t.telephoneCallMinutes * 14000) ∨
@@ -24191,5 +24192,179 @@ theorem rule70_five_minute_or_part_units_round_up :
     rule70FiveMinuteUnits 11 = 3 := by
   decide
 
+
+def rule70AttorneyTariffSpecialFixture : Rule70AttorneyTariffSpecialConditions :=
+  { travelOrWaitingFeeClaimed := False
+    travelOrWaitingTimeNecessarilySpent := False
+    taxingOfficerConsidersTravelOrWaitingFairAndReasonable := False
+    travelOrWaitingByAttorney := False
+    travelOrWaitingByCandidateAttorney := False
+    travelOrWaitingRatePerQuarterHourCents := 0
+    conveyanceFeeClaimed := False
+    conveyanceNecessaryAndReasonable := False
+    necessaryTelephoneCallClaimed := False
+    telephoneCallWasNecessary := False
+    telephoneCallByAttorney := False
+    telephoneCallByCandidateAttorney := False
+    telephoneCallMinutes := 0
+    telephoneActualCostCents := 0
+    telephoneTimeChargeCents := 0
+    telephoneTotalChargeCents := 0
+    witnessExpensesAllowed := False
+    witnessExpensesFairAndReasonableAndDulyIncurred := False
+    witnessFeesAllowedOnTaxation := False
+    witnessPreparationFeeAllowed := False
+    courtOrderedWitnessPreparationFee := False
+    allInterestedPartiesConsentedToWitnessPreparationFee := False
+    sectionDUpliftClaimed := False
+    rule67A4aCostsOrderExists := False
+    sectionDUpliftAllowedAtTaxation := False
+    sectionDUpliftPercent := 0
+    billDrawingFeeClaimed := False
+    billDrawn := False
+    necessaryBillCopiesMade := False
+    settlementAttended := False
+    billHasBeenTaxed := false
+    billDrawingPercentage := 0
+    billDrawingBaseIsAllowedTaxedFees := False
+    billDrawingBaseIsChargedFeesWhenUntaxed := False
+    taxationAttendanceFeeClaimed := False
+    arrangingAndAttendingTaxation := False
+    obtainingConsentToTaxation := False
+    taxationFirstBracketRatePercent := 0
+    taxationSecondBracketRatePercent := 0
+    taxationBalanceRatePercent := 0
+    taxationFirstBracketCapCents := 0
+    taxationSecondBracketCapCents := 0
+    thirdPartyDraftedBill := False
+    requiredBillCertificateAccompaniesBill := False
+    attorneyProperlyPerusedAndFoundBillCorrect := False
+    billDescriptionsConsistentWithNecessaryWorkTimeAndFigures := False
+    taxingOfficerRefusesToTaxBill := False
+    partyAndPartyBill := False
+    workNotDoneCharged := False
+    attorneyClientWorkChargedInPartyAndPartyBill := False
+    excessiveFeesCharged := False
+    taxedOffItemCount := 0
+    totalBillItemCountIncludingExpenses := 0
+    taxedOffAmountCents := 0
+    totalBillAmountIncludingExpensesCents := 0
+    remunerationUnderItemsOneAndTwoDenied := False
+    itemOneFeeClaimed := False
+    itemOneFeeAmountCents := 0
+    itemTwoFeeClaimed := False
+    itemTwoFeeAmountCents := 0 }
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    rule70AttorneyTariffSpecialFixture := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      travelOrWaitingFeeClaimed := True
+      travelOrWaitingTimeNecessarilySpent := True
+      taxingOfficerConsidersTravelOrWaitingFairAndReasonable := True
+      travelOrWaitingByAttorney := True
+      travelOrWaitingRatePerQuarterHourCents := 41700
+      conveyanceFeeClaimed := True
+      conveyanceNecessaryAndReasonable := True } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      travelOrWaitingFeeClaimed := True
+      travelOrWaitingTimeNecessarilySpent := True
+      taxingOfficerConsidersTravelOrWaitingFairAndReasonable := True
+      travelOrWaitingByAttorney := True
+      travelOrWaitingRatePerQuarterHourCents := 41701 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      necessaryTelephoneCallClaimed := True
+      telephoneCallWasNecessary := True
+      telephoneCallByCandidateAttorney := True
+      telephoneCallMinutes := 6
+      telephoneActualCostCents := 1250
+      telephoneTimeChargeCents := 8600
+      telephoneTotalChargeCents := 9850 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      necessaryTelephoneCallClaimed := True
+      telephoneCallWasNecessary := True
+      telephoneCallByCandidateAttorney := True
+      telephoneCallMinutes := 6
+      telephoneActualCostCents := 1250
+      telephoneTimeChargeCents := 8601
+      telephoneTotalChargeCents := 9851 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      witnessPreparationFeeAllowed := True } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      sectionDUpliftClaimed := True
+      rule67A4aCostsOrderExists := True
+      sectionDUpliftAllowedAtTaxation := True
+      sectionDUpliftPercent := 14 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      billDrawingFeeClaimed := True
+      billDrawn := True
+      necessaryBillCopiesMade := True
+      settlementAttended := True
+      billHasBeenTaxed := true
+      billDrawingPercentage := 11
+      billDrawingBaseIsAllowedTaxedFees := True } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      taxationAttendanceFeeClaimed := True
+      itemOneFeeClaimed := True
+      arrangingAndAttendingTaxation := True
+      obtainingConsentToTaxation := True
+      taxationFirstBracketRatePercent := 11
+      taxationSecondBracketRatePercent := 6
+      taxationBalanceRatePercent := 3
+      taxationFirstBracketCapCents := 1000000
+      taxationSecondBracketCapCents := 1000000
+      itemOneFeeAmountCents := 32200 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      remunerationUnderItemsOneAndTwoDenied := True
+      partyAndPartyBill := True
+      excessiveFeesCharged := True
+      taxedOffItemCount := 20
+      totalBillItemCountIncludingExpenses := 100
+      taxedOffAmountCents := 0
+      totalBillAmountIncludingExpensesCents := 100000 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      itemOneFeeClaimed := True
+      itemOneFeeAmountCents := 32199 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture]
 
 end SouthAfricanUniformRules
