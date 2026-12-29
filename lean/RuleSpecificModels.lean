@@ -2637,6 +2637,10 @@ def rule28UnopposedAmendmentExpiry (objectionPeriodExpiry : GregorianDate) :
   resolveSouthAfricanDeadlineExpiry rule28UnopposedAmendmentDeadlineSpecification
     objectionPeriodExpiry 30 .nextCourtDay 10
 
+def rule28UnopposedAmendmentExpiryFromNotice (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  (rule28ObjectionExpiry noticeDate).bind rule28UnopposedAmendmentExpiry
+
 def rule28CourtAuthorisedAmendmentDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 28 6 10
     "date amendment is authorised by court order"
@@ -9023,7 +9027,7 @@ def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
 def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
   Rule28ConsentDeemed a →
     Rule28WithinExpiry
-      (rule28UnopposedAmendmentExpiry (rule28ObjectionExpiry a.noticeDeliveryDate))
+      (rule28UnopposedAmendmentExpiryFromNotice a.noticeDeliveryDate)
       a.amendmentEffectedDate = true
 
 theorem rule28_no_valid_objection_after_expiry_deems_consent
