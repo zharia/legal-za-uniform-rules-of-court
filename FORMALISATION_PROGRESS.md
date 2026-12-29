@@ -1,3 +1,12 @@
+## Rule 15 change of parties — conditional document-bundle correction (29 December 2026)
+
+- [x] Added `docs/RULE15_CHANGE_OF_PARTIES_AUDIT.md` with the Rule 15(1)–(4) clause-closure and source-proof register.
+- [x] Corrected the core Rule 15(2) copy requirement: application proceedings require the prior application bundle; trial matters require prior pleadings; the represented-party/attorney-in-possession exception applies to each relevant route. The core model no longer demands both bundles in every case.
+- [x] Added conditional-bundle theorems, a positive trial-only regression with no application bundle, and an exact 20-day review acceptance theorem; the existing 21-day rejection regression remains.
+- [x] Updated the eight-module declaration provenance and exact-count guard to 3,628 declarations.
+- [ ] Integrated Lean build and unfinished-proof/axiom guard for commit `4aab7995748f4397194f1b9ddf996352e1ba1442`, and 3,628-declaration Pages/source validation, are pending.
+- **Rule 15 remains Partial.** Complete Rule 40 interaction, all notice/document negative branches, source/version proof and independent review remain open.
+
 ## Rule 13 third-party procedure — conditional party status and boundary proofs (29 December 2026)
 
 - [x] Corrected `Rule13PartyStatusCompliant` to an equivalence: sheriff service makes the third party a party, and the third party cannot acquire party status before service.
