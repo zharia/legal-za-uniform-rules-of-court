@@ -9935,9 +9935,11 @@ def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
 theorem rule45_nonpersonal_satisfaction_demand_requires_notice_or_unknown_whereabouts
     (w : Rule45ExecutionWrit)
     (h : Rule45MovableAttachmentCompliant w)
+    (hnotSatisfied : ¬ w.executionSatisfiedOnDemand)
     (hnotPersonal : ¬ w.satisfactionDemandedFromDebtorPersonally) :
-    w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered :=
-  h.2.2.2.2.2.2.2 hnotPersonal
+    w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered := by
+  rcases h with ⟨_, _, _, _, _, hnotice⟩
+  exact hnotice ⟨hnotSatisfied, hnotPersonal⟩
 
 def Rule45ThirdPartyClaimRetentionRequired (w : Rule45ExecutionWrit) : Prop :=
   (w.thirdPartyClaimMade ∧ w.plaintiffGivesIndemnity ∧ w.sheriffSatisfiedWithIndemnity) →
