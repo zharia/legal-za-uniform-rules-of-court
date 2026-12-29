@@ -48,3 +48,10 @@ The Rule 8 transcription contains amendment annotations for subrules (1), (5), (
 - Add precise boundary witnesses for all deadlines and the security/entry/finality alternatives.
 - Verify coherence between admission, refusal, oral-evidence, security and principal-case components.
 - Complete source-page/version proof and independent review using only the documented source corpus.
+
+
+## Executable refinement — 29 December 2026
+
+A new canonical integrated component now explicitly models the Rule 8(1) summons call for payment of the claimed amount or, failing payment, appearance to acknowledge or contest liability. The defendant appearance route is typed as personal appearance, counsel, or an attorney with the right of appearance specified by the Rule's statutory cross-reference. The new components are included in `Rule8IntegratedCase`, and coherence links the typed appearance to the response model.
+
+The initial build was blocked by the repository's proof-placeholder grep matching the ordinary word “admit” in a new comment. The comment was rephrased; the corrected integrated build is running. The Right of Appearance in Courts Act is not imported. Earlier parallel Rule 8 declarations remain classified as legacy/overlapping until consolidation is completed.
