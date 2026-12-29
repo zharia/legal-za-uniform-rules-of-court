@@ -16259,7 +16259,8 @@ def Rule70TaxationNoticeProcedureCompliant
           t.hearingNoticeStatesDateTimeAndPlace ∧
           t.hearingNoticeStatesRightToBePresent)))) ∧
   (t.taxingMasterProceedsInAbsence →
-    (t.oppositionNoticeDelivered ∧ ¬ t.partyAppearsAtTaxation))
+    (t.taxingMasterProceedsWithTaxation ∧
+      t.oppositionNoticeDelivered ∧ ¬ t.partyAppearsAtTaxation))
 
 theorem rule70_taxation_requires_due_notice_and_ten_day_hearing_notice_unless_exception
     (t : Rule70TaxationNoticeProcedure)
@@ -16273,6 +16274,28 @@ theorem rule70_taxation_requires_due_notice_and_ten_day_hearing_notice_unless_ex
           t.hearingNoticeStatesDateTimeAndPlace ∧
           t.hearingNoticeStatesRightToBePresent)) :=
   (h.2.2.1) hproceeds
+
+theorem rule70_pre_enrolment_notice_requires_ten_day_inspection_window
+    (t : Rule70TaxationNoticeProcedure)
+    (h : Rule70TaxationNoticeProcedureCompliant t)
+    (henrol : t.taxationToBeEnrolled) :
+    t.partyAwardedOrderForCosts ∧
+      t.noticeSubstantiallyFollowsForm26 ∧
+      t.inspectionOpportunityAtStatedTime ∧
+      t.inspectionWindowCourtDays = 10 ∧
+      t.inspectionByPriorArrangement ∧
+      t.inspectionDuringNormalBusinessHours ∧
+      t.inspectionAvailableOnOneOrMoreDays :=
+  h.1 henrol
+
+theorem rule70_opposition_notice_requires_items_and_brief_reasons
+    (t : Rule70TaxationNoticeProcedure)
+    (h : Rule70TaxationNoticeProcedureCompliant t)
+    (hopposition : t.oppositionNoticeDelivered) :
+    t.courtDaysAfterInspectionWindowToOpposition ≤ 10 ∧
+      t.oppositionIdentifiesObjectedItems ∧
+      t.oppositionBrieflySummarisesReasons :=
+  h.2.1 hopposition
 
 def rule70TaxationNoticeFixture : Rule70TaxationNoticeProcedure :=
   { taxationToBeEnrolled := True
@@ -16297,6 +16320,19 @@ def rule70TaxationNoticeFixture : Rule70TaxationNoticeProcedure :=
     writOrPostWritBill := False
     partyAppearsAtTaxation := True
     taxingMasterProceedsInAbsence := False }
+
+example : ¬ Rule70TaxationNoticeProcedureCompliant
+    { rule70TaxationNoticeFixture with
+      oppositionNoticeDelivered := True
+      failedToGiveNoticeOfIntentionToOppose := True } := by
+  simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
+
+example : ¬ Rule70TaxationNoticeProcedureCompliant
+    { rule70TaxationNoticeFixture with
+      partyAppearsAtTaxation := False
+      taxingMasterProceedsInAbsence := True
+      oppositionNoticeDelivered := False } := by
+  simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
 
 example : Rule70TaxationNoticeProcedureCompliant rule70TaxationNoticeFixture := by
   simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
