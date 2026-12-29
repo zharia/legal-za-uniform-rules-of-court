@@ -887,3 +887,6 @@ Rule 45 remains partial. Added source-bound models for the specified untaxed-cos
 ## Latest Rule 41A–45 validation
 
 Rule 41A passed Lean in run #52501813218. Rule 42 and Rule 43 passed Lean in run #52501862309. Rule 45's new subrule (2), (8) and (12)(f) models passed Lean in run #52502283566. Provenance/site validation is pending after reconciling the declaration inventory and checker count to 3,062. All source claims remain bounded to the repository's direct Uniform Rules source documentation; no new external source is used.
+
+
+Rule 45 additional edge models now cover the conditional sale-day undertaking, Rule 45(9) lien inspection power and the Rule 45(12)(b) creditor show-cause right. Six declarations are provenance-indexed; Lean validation pending. Sole source: `Uniform-Rules-of-Court.md:3928–4177`.
