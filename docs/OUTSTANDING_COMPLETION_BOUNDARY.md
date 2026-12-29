@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,215 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
+**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,214 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Formalisation-first execution boundary
@@ -1237,3 +1237,15 @@ The Rule 64 model now separates the statutory conditions for the registrar's pow
 - Current code commit: `5a8d61a`.
 - Validation: pending for this commit; the previous Lean failures on the Rule 63 disjunction were corrected in `3458ca1`, but no pass is claimed until the current run completes.
 - Disposition: Rule 64 remains Partial. The model's three-year input is an abstract elapsed-full-years measure; exact calendar anniversary handling and the Archives Act's applicable retention/authorisation requirements remain for statutory source review. Rule 64A and the remainder of Rules 65–71 remain in the M4 queue.
+
+
+## Rule 64A — criminal-record archival transfer — 29 December 2026
+
+The duplicate weaker Rule 64A model has been removed. The canonical trigger now expressly requires (1) a record comprising minutes of evidence or proceedings in a criminal case, (2) disposal of that case, and (3) 30 years elapsed after disposal. The transfer-compliance predicate requires transfer to an Archives Act section 5 archives depot whenever all three trigger conditions are met. Positive and negative witnesses cover the scope and time boundary, including failure to transfer after the trigger.
+
+- Code: lean/TrialAndRemedialModels.lean, Rule 64A block.
+- Provenance: docs/LEAN_MODEL_PROVENANCE.md, four declarations, source-linked to Rule 64A at source line 5922.
+- Exact declaration count: 3,214 across seven modules.
+- Current code commit: d0d19b1.
+- Validation: pending for this commit.
+- Disposition: Rule 64A remains Partial pending exact calendar calculation, full Archives Act custody/transfer workflow, source/version proof and independent review.
