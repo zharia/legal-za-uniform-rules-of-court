@@ -3549,3 +3549,23 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest commits.
 - **Rule 27 remains Partial.** The agreement/court routes and discretionary consequences are explicit; terms and adversarial evidence remain open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 27 — extension, condonation and rule nisi revival — 30 December 2026
+
+- [x] Re-inspected `Uniform-Rules-of-Court.md:1984–2005`; only Rule 27 and its inline amendment annotations were admitted.
+- [x] Separated party agreement from the court-application route under Rule 27(1).
+- [x] Made the court route expressly depend on a time limit prescribed by the Rules or an order of court, absence of party agreement, application on notice and good cause.
+- [x] Preserved post-expiry extension and made recall/variation/cancellation of expiry consequences dependent on a late extension/abridgement order.
+- [x] Added explicit good-cause condition for condonation without importing Rule 27(1)'s notice requirement into Rule 27(3).
+- [x] Added rule nisi revival precondition (discharge by applicant's default) and made no-reservice direction conditional on revival.
+- [x] Added `docs/RULE27_EXTENSION_CONDONATION_AUDIT.md`, updated the master matrix and reconciled provenance. The eight-module inventory now records **3,742 declarations**.
+- [ ] Add positive and negative witnesses for agreement/application, time-limit scope, notice, good cause, post-expiry relief, each expiry-consequence remedy, condonation, revival and no-reservice.
+- [ ] Integrate Rule 26 bar facts with Rule 27 extension and condonation without treating relief as automatic.
+- [ ] Test Rules-prescribed, court-order-fixed and prior-extension-order-fixed time limits separately.
+- [ ] Add explicit judicial-term and recall/variation/cancellation outcome tests.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm latest Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance.
+- **Rule 27 remains Partial.** Gateways and consequences are now explicit; exhaustive adversarial and source-version proof remains open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
