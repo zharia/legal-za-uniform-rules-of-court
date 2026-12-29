@@ -35,3 +35,8 @@
 ## Executable negative witnesses — 29 December 2026
 
 Added Lean theorems proving that absent notice to all parties precludes eligibility and that a person who does not satisfy the Rule's plaintiff/defendant eligibility condition cannot receive intervention leave. The integrated Lean build and unfinished-proof/axiom guard passed in [run #52607576676](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52607576676). The 3,606-declaration provenance/Pages validation passed in [run #52608343825](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52608343825).
+
+
+## Additional stage and ancillary-order negative witnesses — 29 December 2026
+
+Two further Lean theorems now establish that an application not made at a stage of the proceedings cannot satisfy the Rule 12 eligibility gateway, and that ancillary costs/further-procedure orders cannot be made for a person who fails the Rule's eligibility condition. This closes the specific out-of-stage and ancillary-order negative-test gaps identified above. Integrated build and 3,621-declaration provenance/Pages validation are pending.
