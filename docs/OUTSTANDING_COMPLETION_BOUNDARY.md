@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,195 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
+**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,215 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Formalisation-first execution boundary
@@ -1225,3 +1225,15 @@ The six-declaration Form 16B alignment model links all 39 catalogue fields to th
 ## 29 December 2026 — Rule 62 reproduced-document route validated
 
 Rule 62(2) now models both permanent-ink printing/typewriting and the express clear/legible reproduction-on-suitable-paper route. Non-exhibit/facsimile documents separately require legibility, good-quality paper, A4 and one-sided format. Positive/negative regression witnesses cover reproduced documents, unsuitable paper and the good-quality-paper condition. Seven-module Lean passed #52535776161; exact 3,207-declaration provenance/source consistency/Pages/browser checks passed #52536360411. Rule 62 remains Partial pending full source/version, electronic-document and independent review.
+
+
+## Rule 64 — destruction of documents — 29 December 2026
+
+The Rule 64 model now separates the statutory conditions for the registrar's power from actual discretionary authorisation. Eligibility requires that the matter has not been adjudicated or withdrawn; three years have elapsed since the last document was filed; the documents were filed in the registrar's office and relate to that matter; and the Archives Act requirements are observed. A separate predicate records the registrar's actual authorisation. A theorem and negative witnesses establish that satisfaction of the eligibility conditions does not compel the registrar to authorise destruction.
+
+- Code: `lean/TrialAndRemedialModels.lean`, Rule 64 block.
+- Provenance: `docs/LEAN_MODEL_PROVENANCE.md`, four declarations, source-linked to Rule 64 at source line 5916.
+- Exact declaration count: 3,215 across seven modules.
+- Current code commit: `5a8d61a`.
+- Validation: pending for this commit; the previous Lean failures on the Rule 63 disjunction were corrected in `3458ca1`, but no pass is claimed until the current run completes.
+- Disposition: Rule 64 remains Partial. The model's three-year input is an abstract elapsed-full-years measure; exact calendar anniversary handling and the Archives Act's applicable retention/authorisation requirements remain for statutory source review. Rule 64A and the remainder of Rules 65–71 remain in the M4 queue.
