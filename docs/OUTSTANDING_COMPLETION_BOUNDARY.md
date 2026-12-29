@@ -23,6 +23,10 @@ Rule 8 has a clause-closure audit in [RULE8_PROVISIONAL_SENTENCE_AUDIT.md](RULE8
 
 Rule 9 is recorded as repealed by GN 992 in G. 35932 with effect from 1 January 2013, exactly as stated in the supplied transcription. [RULE9_REPEAL_AUDIT.md](RULE9_REPEAL_AUDIT.md) preserves the tombstone and forbids an operative model from being inferred from the ellipsis heading. Pre-repeal text and Gazette page proof remain unresolved unless already in the repository's documented source corpus.
 
+## Rule 10 joinder — current closure boundary
+
+Rule 10 has a clause-level audit in [RULE10_JOINDER_AUDIT.md](RULE10_JOINDER_AUDIT.md). The former plaintiff-joinder condition was too strict; it now follows the text's “any one or more” entitlement wording. Relationship modes, judgment/absolution outcomes and joint/several cost consequences are separately represented. The integrated Lean build and provenance update remain pending. Rule 10 remains Partial.
+
 ## Formalisation-first execution boundary
 
 The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
