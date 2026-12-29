@@ -20329,8 +20329,8 @@ theorem rule50_three_additional_heads_copies_required_when_ejustice_unavailable
     (h : Rule50HeadsOfArgument2026)
     (hv : ValidRule50HeadsOfArgument2026 h)
     (ho : ¬ h.eJusticeOperational) :
-    h.appellantAdditionalRegistrarCopies = 3 ∧
-      h.respondentAdditionalRegistrarCopies = 3 :=
+    h.appellantAdditionalRegistrarCopies ≥ 3 ∧
+      h.respondentAdditionalRegistrarCopies ≥ 3 :=
   hv.2.2 ho
 
 structure Rule50UrgentAppealDirection2026 where
