@@ -7746,7 +7746,8 @@ def rule20DeclarationDeadlineSpecification : DeadlineSpecification :=
 def Rule20DeclarationDateTimely
     (receiptDate declarationDeliveryDate : GregorianDate) : Bool :=
   match countSouthAfricanDeadlineDays rule20DeclarationDeadlineSpecification
-      receiptDate declarationDeliveryDate with
+      receiptDate declarationDeliveryDate
+      (rule26SeasonalExclusionDatesBetween receiptDate declarationDeliveryDate) with
   | some countedDays => decide (countedDays ≤ 15)
   | none => false
 
@@ -7975,7 +7976,8 @@ def rule22PleaDeadlineSpecification : DeadlineSpecification :=
 def Rule22PleaDateTimely
     (triggerDate pleaOrExceptionDate : GregorianDate) : Bool :=
   match countSouthAfricanDeadlineDays rule22PleaDeadlineSpecification
-      triggerDate pleaOrExceptionDate with
+      triggerDate pleaOrExceptionDate
+      (rule26SeasonalExclusionDatesBetween triggerDate pleaOrExceptionDate) with
   | some countedDays => decide (countedDays ≤ 20)
   | none => false
 
@@ -8128,6 +8130,18 @@ def Rule23WithinCourtDays
   | some countedDays => decide (countedDays ≤ amount)
   | none => false
 
+/-- Rule 23 exception delivery is a pleading deadline and inherits Rule 26's
+    inclusive 16 December–15 January exclusion. Notice, removal and set-down
+    periods remain on the ordinary Rule 1 clock. -/
+def Rule23PleadingWithinCourtDays
+    (subrule amount : Nat) (triggerDate completionDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays
+      (ruleCourtDayDeadlineSpecification 23 subrule amount "Rule 23 exception delivery period")
+      triggerDate completionDate
+      (rule26SeasonalExclusionDatesBetween triggerDate completionDate) with
+  | some countedDays => decide (countedDays ≤ amount)
+  | none => false
+
 structure Rule23ExceptionOrStrikeOut where
   pleadingVagueOrEmbarrassing : Prop
   pleadingLacksNecessaryAverments : Prop
@@ -8161,9 +8175,9 @@ def Rule23VaguenessNoticeCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
 def Rule23ExceptionTimingCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.exceptionDelivered ∧
     ((e.replyToVaguenessNoticeReceived →
-      Rule23WithinCourtDays 1 10 e.vaguenessReplyReceiptDate e.exceptionDeliveryDate = true) ∧
+      Rule23PleadingWithinCourtDays 1 10 e.vaguenessReplyReceiptDate e.exceptionDeliveryDate = true) ∧
     (¬ e.replyToVaguenessNoticeReceived →
-      Rule23WithinCourtDays 1 15 e.vaguenessReplyDueDate e.exceptionDeliveryDate = true))
+      Rule23PleadingWithinCourtDays 1 15 e.vaguenessReplyDueDate e.exceptionDeliveryDate = true))
 
 def Rule23ExceptionCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   Rule23ExceptionGround e ∧ e.withinPeriodForSubsequentPleading ∧
@@ -8358,7 +8372,8 @@ def Rule25WithinCourtDays
     (subrule amount : Nat) (triggerDate deliveryDate : GregorianDate) : Bool :=
   match countSouthAfricanDeadlineDays
       (ruleCourtDayDeadlineSpecification 25 subrule amount "Rule 25 prescribed period")
-      triggerDate deliveryDate with
+      triggerDate deliveryDate
+      (rule26SeasonalExclusionDatesBetween triggerDate deliveryDate) with
   | some countedDays => decide (countedDays ≤ amount)
   | none => false
 
