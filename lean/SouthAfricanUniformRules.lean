@@ -1743,4 +1743,52 @@ theorem rule6_state_service_period_has_fifteen_day_default
   · exact False.elim (hnoShorter hshorter)
 
 
+
+
+theorem rule6_master_submission_required_when_rule57_so_provides
+    (e : Rule6MasterSubmission)
+    (h57 : e.applicationUnderRule57)
+    (hotherwise : e.Rule57OtherwiseRequiresMasterSubmission) :
+    Rule6MasterSubmissionRequired e :=
+  Or.inr hotherwise
+
+theorem rule6_strike_out_cannot_be_ordered_without_prejudice
+    (e : Rule6AffidavitStrikeOutDisposition)
+    (h : ValidRule6AffidavitStrikeOutDisposition e)
+    (hnoPrejudice : ¬ e.applicantWouldBePrejudicedIfNotStruckOut) :
+    ¬ e.courtOrdersStrikeOut := by
+  intro horder
+  exact hnoPrejudice (h.1 horder).2
+
+theorem rule6_fourteen_day_state_period_requires_shorter_period_authorisation
+    (e : Rule6StateServicePeriod)
+    (h : ValidRule6StateServicePeriod e)
+    (hscope : e.appliesToStateOrNamedOfficialInOfficialCapacity ∧
+      e.periodIsForRule6SubruleFiveParagraphBOrRuleNisiReturn)
+    (hdays : e.daysAfterService = 14) :
+    e.courtSpeciallyAuthorisesShorterPeriod := by
+  rcases h hscope with hminimum | hauthorised
+  · omega
+  · exact hauthorised
+
+theorem rule6_fifteen_day_state_period_satisfies_default
+    (e : Rule6StateServicePeriod)
+    (hscope : e.appliesToStateOrNamedOfficialInOfficialCapacity ∧
+      e.periodIsForRule6SubruleFiveParagraphBOrRuleNisiReturn)
+    (hdays : e.daysAfterService ≥ 15) :
+    ValidRule6StateServicePeriod e := by
+  intro _
+  exact Or.inl hdays
+
+theorem rule6_twenty_three_hour_return_day_notice_is_insufficient
+    (a : ApplicationReturnDayAnticipation)
+    (horder : a.orderGrantedExParte)
+    (hreturn : a.returnDayAnticipated)
+    (hnotice : a.noticeHoursBeforeAnticipatedReturnDay = 23) :
+    ¬ ValidApplicationReturnDayAnticipation a := by
+  intro hvalid
+  have hminimum := hvalid ⟨horder, hreturn⟩
+  omega
+
+
 end SouthAfricanUniformRules
