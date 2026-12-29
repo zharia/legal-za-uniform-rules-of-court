@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 3017 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 3032 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1780 |
+| lean/RuleSpecificModels.lean | 1801 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 376 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **3017** |
+| **Total** | **3032** |
 
 ## Declaration-by-declaration inventory
 
@@ -3679,7 +3679,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 46A — residential immovable property
 
-**Declarations:** 10  
+**Declarations:** 12  
 **Rule/source references:** [Rule 46A, current transcription lines 4491–4689](../Uniform-Rules-of-Court.md#L4491-L4689).
 
 - def Rule46AttachmentCompliant (L9356)
@@ -3695,6 +3695,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 **Proof boundary:** models primary-residence judicial oversight, alternative means, Form 2A application/service, respondent affidavit and hearing timetable, valuation/encumbrance evidence, reserve-price factors and post-auction sheriff report. Full affected-party evidence, judicial discretion and post-auction remedies remain open.
 
+- def Rule46ARespondentResponseCompliant (L9737)
+- def Rule46ACondonationPermitted (L9781)
 ### lean/RuleSpecificModels.lean — Rule 47 — security for costs
 
 **Declarations:** 11  
