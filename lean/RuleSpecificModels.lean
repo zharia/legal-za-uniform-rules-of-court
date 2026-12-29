@@ -26902,4 +26902,307 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
+
+/-! ## Rule 68 tariff items 6–17 — inventory, returns, attendance, communications and urgency -/
+
+structure Rule68RemainingTariffItems where
+  inventoryHoursOrParts : Nat
+  item6aClaimed : Prop
+  item6aFeeCents : Nat
+  inventoryAssistanceNecessary : Prop
+  inventoryAssistanceDays : Nat
+  inventoryAssistanceFeeReasonable : Prop
+  item6bClaimed : Prop
+  item6bFeeCents : Nat
+  originalProcessesReturned : Nat
+  personsInReturns : Nat
+  returnMadeAndTypedForCourt : Prop
+  copyRequestedByParty : Prop
+  returnCopyProvided : Prop
+  item7Claimed : Prop
+  item7FeeCents : Nat
+  bailBondOrSuretyshipInstruments : Nat
+  item8Claimed : Prop
+  item8FeeCents : Nat
+  necessaryA4CopyPages : Nat
+  item9Claimed : Prop
+  item9FeeCents : Nat
+  criminalSessionHoursOrParts : Nat
+  item11Claimed : Prop
+  item11FeeCents : Nat
+  necessaryNonFormalLettersOrMessages : Nat
+  formalLetterAccompaniesProcessOrReturn : Prop
+  item12Claimed : Prop
+  item12FeeCents : Nat
+  necessaryTelephoneAttendances : Nat
+  item13Claimed : Prop
+  item13FeeCents : Nat
+  necessaryFaxOrEmailPages : Nat
+  item14Claimed : Prop
+  item14FeeCents : Nat
+  bankChargesActuallyIncurredCents : Nat
+  item15Claimed : Prop
+  item15FeeCents : Nat
+  interpleaderReferredToRule58 : Prop
+  item16Claimed : Prop
+  item16FeeCents : Nat
+  writtenMandatorInstruction : Prop
+  underlyingServiceOrExecutionIsItem2Or5 : Prop
+  item17UrgentRequested : Prop
+  urgentInstructionSameDay : Prop
+  hoursFromWrittenInstructionToUrgentService : Nat
+  item17AfterHoursRequested : Prop
+  weekdayMondayToFriday : Prop
+  beforeSevenOrAfterNineteen : Prop
+  saturdaySundayOrPublicHoliday : Prop
+  courtOrdersDifferentPayer : Prop
+  mandatorPaysUrgentOrAfterHoursFee : Prop
+  item17Claimed : Prop
+  item17FeeCents : Nat
+
+def Rule68RemainingTariffItemsCompliant
+    (t : Rule68RemainingTariffItems) : Prop :=
+  (t.item6aClaimed →
+    (t.inventoryHoursOrParts > 0 ∧
+      t.item6aFeeCents = t.inventoryHoursOrParts * 18500)) ∧
+  (t.item6bClaimed →
+    (t.inventoryAssistanceNecessary ∧
+      t.inventoryAssistanceDays > 0 ∧
+      t.inventoryAssistanceFeeReasonable ∧
+      t.item6bFeeCents ≤ t.inventoryAssistanceDays * 18500)) ∧
+  (t.item7Claimed →
+    (t.returnMadeAndTypedForCourt ∧
+      t.originalProcessesReturned > 0 ∧
+      t.personsInReturns ≤ t.originalProcessesReturned ∧
+      (t.copyRequestedByParty → t.returnCopyProvided) ∧
+      t.item7FeeCents = t.originalProcessesReturned * 6100)) ∧
+  (t.item8Claimed →
+    (t.bailBondOrSuretyshipInstruments > 0 ∧
+      t.item8FeeCents = t.bailBondOrSuretyshipInstruments * 3600)) ∧
+  (t.item9Claimed →
+    (t.necessaryA4CopyPages > 0 ∧
+      t.item9FeeCents = t.necessaryA4CopyPages * 800)) ∧
+  (t.item11Claimed →
+    (t.criminalSessionHoursOrParts > 0 ∧
+      t.item11FeeCents =
+        min 67200 (t.criminalSessionHoursOrParts * 14800))) ∧
+  (t.item12Claimed →
+    (t.necessaryNonFormalLettersOrMessages > 0 ∧
+      ¬ t.formalLetterAccompaniesProcessOrReturn ∧
+      t.item12FeeCents = t.necessaryNonFormalLettersOrMessages * 2700)) ∧
+  (t.item13Claimed →
+    (t.necessaryTelephoneAttendances > 0 ∧
+      t.item13FeeCents = t.necessaryTelephoneAttendances * 2400)) ∧
+  (t.item14Claimed →
+    (t.necessaryFaxOrEmailPages > 0 ∧
+      t.item14FeeCents = t.necessaryFaxOrEmailPages * 1000)) ∧
+  (t.item15Claimed →
+    (t.bankChargesActuallyIncurredCents > 0 ∧
+      t.item15FeeCents = t.bankChargesActuallyIncurredCents)) ∧
+  (t.item16Claimed →
+    (t.interpleaderReferredToRule58 ∧ t.item16FeeCents = 93700)) ∧
+  (t.item17Claimed →
+    (t.writtenMandatorInstruction ∧
+      t.underlyingServiceOrExecutionIsItem2Or5 ∧
+      ( (t.item17UrgentRequested ∧
+          (t.urgentInstructionSameDay ∨
+            t.hoursFromWrittenInstructionToUrgentService ≤ 24)) ∨
+        (t.item17AfterHoursRequested ∧
+          ((t.weekdayMondayToFriday ∧ t.beforeSevenOrAfterNineteen) ∨
+            t.saturdaySundayOrPublicHoliday))) ∧
+      t.item17FeeCents = 33000 ∧
+      (t.courtOrdersDifferentPayer ∨
+        t.mandatorPaysUrgentOrAfterHoursFee)))
+
+def rule68RemainingTariffItemsFixture : Rule68RemainingTariffItems :=
+  { inventoryHoursOrParts := 0
+    item6aClaimed := False
+    item6aFeeCents := 0
+    inventoryAssistanceNecessary := False
+    inventoryAssistanceDays := 0
+    inventoryAssistanceFeeReasonable := False
+    item6bClaimed := False
+    item6bFeeCents := 0
+    originalProcessesReturned := 0
+    personsInReturns := 0
+    returnMadeAndTypedForCourt := False
+    copyRequestedByParty := False
+    returnCopyProvided := False
+    item7Claimed := False
+    item7FeeCents := 0
+    bailBondOrSuretyshipInstruments := 0
+    item8Claimed := False
+    item8FeeCents := 0
+    necessaryA4CopyPages := 0
+    item9Claimed := False
+    item9FeeCents := 0
+    criminalSessionHoursOrParts := 0
+    item11Claimed := False
+    item11FeeCents := 0
+    necessaryNonFormalLettersOrMessages := 0
+    formalLetterAccompaniesProcessOrReturn := False
+    item12Claimed := False
+    item12FeeCents := 0
+    necessaryTelephoneAttendances := 0
+    item13Claimed := False
+    item13FeeCents := 0
+    necessaryFaxOrEmailPages := 0
+    item14Claimed := False
+    item14FeeCents := 0
+    bankChargesActuallyIncurredCents := 0
+    item15Claimed := False
+    item15FeeCents := 0
+    interpleaderReferredToRule58 := False
+    item16Claimed := False
+    item16FeeCents := 0
+    writtenMandatorInstruction := False
+    underlyingServiceOrExecutionIsItem2Or5 := False
+    item17UrgentRequested := False
+    urgentInstructionSameDay := False
+    hoursFromWrittenInstructionToUrgentService := 0
+    item17AfterHoursRequested := False
+    weekdayMondayToFriday := False
+    beforeSevenOrAfterNineteen := False
+    saturdaySundayOrPublicHoliday := False
+    courtOrdersDifferentPayer := False
+    mandatorPaysUrgentOrAfterHoursFee := False
+    item17Claimed := False
+    item17FeeCents := 0 }
+
+example : Rule68RemainingTariffItemsCompliant
+    rule68RemainingTariffItemsFixture := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item6aClaimed := True
+      inventoryHoursOrParts := 3
+      item6aFeeCents := 55500
+      item6bClaimed := True
+      inventoryAssistanceNecessary := True
+      inventoryAssistanceDays := 2
+      inventoryAssistanceFeeReasonable := True
+      item6bFeeCents := 30000 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : ¬ Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item6bClaimed := True
+      inventoryAssistanceNecessary := True
+      inventoryAssistanceDays := 1
+      inventoryAssistanceFeeReasonable := True
+      item6bFeeCents := 18501 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item7Claimed := True
+      originalProcessesReturned := 2
+      personsInReturns := 2
+      returnMadeAndTypedForCourt := True
+      copyRequestedByParty := True
+      returnCopyProvided := True
+      item7FeeCents := 12200 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : ¬ Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item7Claimed := True
+      originalProcessesReturned := 1
+      personsInReturns := 2
+      returnMadeAndTypedForCourt := True
+      item7FeeCents := 6100 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item8Claimed := True
+      bailBondOrSuretyshipInstruments := 2
+      item8FeeCents := 7200
+      item9Claimed := True
+      necessaryA4CopyPages := 5
+      item9FeeCents := 4000 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item11Claimed := True
+      criminalSessionHoursOrParts := 3
+      item11FeeCents := 44400 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item11Claimed := True
+      criminalSessionHoursOrParts := 10
+      item11FeeCents := 67200 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item12Claimed := True
+      necessaryNonFormalLettersOrMessages := 3
+      item12FeeCents := 8100
+      item13Claimed := True
+      necessaryTelephoneAttendances := 2
+      item13FeeCents := 4800
+      item14Claimed := True
+      necessaryFaxOrEmailPages := 4
+      item14FeeCents := 4000 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : ¬ Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item12Claimed := True
+      necessaryNonFormalLettersOrMessages := 1
+      formalLetterAccompaniesProcessOrReturn := True
+      item12FeeCents := 2700 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item15Claimed := True
+      bankChargesActuallyIncurredCents := 1234
+      item15FeeCents := 1234
+      item16Claimed := True
+      interpleaderReferredToRule58 := True
+      item16FeeCents := 93700 } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item17Claimed := True
+      writtenMandatorInstruction := True
+      underlyingServiceOrExecutionIsItem2Or5 := True
+      item17UrgentRequested := True
+      urgentInstructionSameDay := False
+      hoursFromWrittenInstructionToUrgentService := 24
+      item17FeeCents := 33000
+      mandatorPaysUrgentOrAfterHoursFee := True } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item17Claimed := True
+      writtenMandatorInstruction := True
+      underlyingServiceOrExecutionIsItem2Or5 := True
+      item17AfterHoursRequested := True
+      weekdayMondayToFriday := True
+      beforeSevenOrAfterNineteen := True
+      item17FeeCents := 33000
+      courtOrdersDifferentPayer := True } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
+example : ¬ Rule68RemainingTariffItemsCompliant
+    { rule68RemainingTariffItemsFixture with
+      item17Claimed := True
+      writtenMandatorInstruction := True
+      underlyingServiceOrExecutionIsItem2Or5 := True
+      item17UrgentRequested := True
+      urgentInstructionSameDay := False
+      hoursFromWrittenInstructionToUrgentService := 25
+      item17FeeCents := 33000
+      mandatorPaysUrgentOrAfterHoursFee := True } := by
+  simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
+
 end SouthAfricanUniformRules
