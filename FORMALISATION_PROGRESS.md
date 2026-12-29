@@ -2,7 +2,7 @@
 
 **Audit date:** 29 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. Rules 49A, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have received targeted current/historical version work; each remains Partial.  
-**Lean inventory:** 3,215 declarations across seven source modules, with the exact-count guard and Rule 64 declaration provenance updated in commit `5a8d61a`. The Rule 64 code change is awaiting its own seven-module Lean build and Pages/provenance validation; earlier passing runs do not validate this commit. This is an implementation inventory, not a measure of legal completeness.
+**Lean inventory:** 3,214 declarations across seven source modules, with the exact-count guard and Rule 64 declaration provenance updated in commits `5a8d61a` and `d0d19b1`. The Rule 64 code change is awaiting its own seven-module Lean build and Pages/provenance validation; earlier passing runs do not validate this commit. This is an implementation inventory, not a measure of legal completeness.
 **Outstanding closure:** M0 source/commencement inventory; clause-by-clause semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -2552,3 +2552,13 @@ The Rule 54/62 matrix and outstanding-boundary updates were then checked by the 
 - [x] Updated declaration provenance and the exact-count guard to 3,215 declarations across seven modules.
 - [ ] Await and inspect the seven-module Lean build and exact provenance/Pages/browser checks for the Rule 64 commit; repair any failure before proceeding.
 - [ ] Continue the M4 Rule 64A–71 audit, then return to the earliest unclosed M1–M3 clauses. Rule 64 remains Partial pending full source/version, cross-reference, historical and independent legal review.
+
+
+## Rule 64A — criminal-record archival transfer — 29 December 2026
+
+- [x] Removed the earlier weak duplicate transfer structure so there is one canonical Rule 64A scope model.
+- [x] Made the mandatory trigger explicit: the record must be minutes of evidence or proceedings in a criminal case, the case must have been disposed of, and 30 years must have elapsed after disposal.
+- [x] Added positive and negative witnesses for in-scope records, non-criminal records, undisposed cases, the pre-30-year boundary, and failure to transfer after the full trigger.
+- [x] Updated the declaration provenance and exact-count guard to 3,214 declarations across seven modules.
+- [ ] Await and inspect the Lean build and Pages/provenance/browser checks for commit d0d19b1; no pass is claimed before completion.
+- [ ] Continue Rule 65–71 clause audit, then reconcile the earliest unclosed M1–M3 clauses. Rule 64A remains Partial pending exact elapsed-time computation, full Archives Act source proof, archive custody workflow and independent review.
