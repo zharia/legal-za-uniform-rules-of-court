@@ -4667,3 +4667,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule50_non_merits_formal_documents_must_be_omitted (L20544)
 
 **Proof boundary:** captures the appellant's 15-day and respondent's 10-day heads/authorities delivery requirements; the three additional registrar copies for each party only when e-Justice is not operational; and the Judge President's discretionary urgent-treatment direction, conditioned on consultation and specification of disposal time and manner. This does not certify the full Rule 50 history or close the remaining integrated date, exception, source-image and independent-review work.
+
+### lean/RuleSpecificModels.lean — Rule 49A — historical local-division routing version boundary
+
+**Declarations:** 6  
+**Rule/source references:** [Rule 49A, supplied historical source lines 4986–5041](../Uniform-Rules-of-Court.md#L4986-L5041); [GN R.6975/2025 current-version summary](CURRENT_RULE_SOURCE_BASELINE.md); [GN R.6975/2025 source record](../AMENDMENT_REGISTER.md#L26).
+
+- inductive Rule49ARoutingVersion2026 (L20647)
+- structure Rule49ALocalDivisionRouting2026 (L20652)
+- def ValidRule49ALocalDivisionRouting2026 (L20660)
+- theorem rule49a_current_2026_version_does_not_carry_historical_local_division_routing (L20673)
+- theorem rule49a_historical_full_court_direction_requires_dpp_and_appellant_notice (L20681)
+- theorem rule49a_historical_no_full_court_direction_requires_provincial_registrar_notice (L20691)
+
+**Proof boundary:** retains the historical Rule 49A(1)(c) Witwatersrand Local Division routing as a pre-30 January 2026 version, including the Judge President's full-court direction and the alternative registrar notification routes. The 2026 current version explicitly does not carry that historical routing obligation. Positive historical branches and a negative current-version case are executable. This does not complete the remaining Rule 49A statutory exceptions or independent source/practitioner review.
