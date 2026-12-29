@@ -8848,20 +8848,6 @@ theorem rule27_expiry_adjustment_requires_late_extension_order
     Rule27LateExtensionPermitted a ∧ a.courtGrantsExtensionOrAbridgement :=
   h hadjust
 
-theorem rule27_revival_requires_discharge_by_applicant_default
-    (a : Rule27ExtensionApplication)
-    (h : Rule27RuleNisiRevivalOrderCompliant a)
-    (hrevive : a.courtOrJudgeRevivesRuleNisi) :
-    a.ruleNisiDischargedByApplicantDefault :=
-  h.1 hrevive
-
-theorem rule27_no_reservice_direction_requires_revival
-    (a : Rule27ExtensionApplication)
-    (h : Rule27RuleNisiRevivalOrderCompliant a)
-    (hnoreservice : a.courtOrJudgeDirectsRuleNeedNotBeServedAgain) :
-    a.courtOrJudgeRevivesRuleNisi :=
-  h.2 hnoreservice
-
 theorem rule27_party_agreement_is_an_independent_time_relief_route
     (a : Rule27ExtensionApplication)
     (h : Rule27PartyAgreementTimeReliefCompliant a) :
@@ -8877,13 +8863,13 @@ theorem rule27_expiry_recall_requires_extension_order
 theorem rule27_extension_or_abridgement_requires_notice_and_good_cause
     (a : Rule27ExtensionApplication)
     (h : Rule27TimeReliefPermitted a) :
-    a.noticeOfApplication ∧ a.goodCauseShown := ⟨h.2.1, h.2.2⟩
+    a.noticeOfApplication ∧ a.goodCauseShown := ⟨h.2.2.1, h.2.2.2⟩
 
 theorem rule27_extension_may_be_granted_after_expiry_on_good_cause
     (a : Rule27ExtensionApplication)
     (h : Rule27LateExtensionPermitted a) :
     a.applicationAfterOriginalExpiry ∧ a.goodCauseShown :=
-  ⟨h.2, h.1.2.2⟩
+  ⟨h.2, h.1.2.2.2⟩
 
 def Rule28WithinExpiry
     (expiryDate : Option GregorianDate) (completionDate : GregorianDate) : Bool :=
