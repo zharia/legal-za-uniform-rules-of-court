@@ -1281,3 +1281,15 @@ The duplicate weaker Rule 64A model has been removed. The canonical trigger now 
 - [x] Refreshed RuleSpecificModels provenance and exact declaration guard to 3,214 declarations across seven modules.
 - [ ] Validate Lean and the full Pages/source/provenance/browser pipeline; repair any failures before proceeding.
 - [ ] Rule 68 remains Partial: tariff-item catalogue proof, every conditional tariff charge and exception, historical/current rate transition proof, and independent review remain outstanding. No source beyond the Uniform Rules document and its own annotations has been introduced.
+
+
+## Rule 69 — scale exclusivity, work categories and permissive reservation fees — 29 December 2026
+
+- [x] Added a claimed-scale trigger and require exactly one of Scale A, B or C, at the source's respective R375, R750 or R1,125 per quarter-hour rates. A claimed scale fee with no selected scale or multiple selected scales is rejected.
+- [x] Enumerated all six Rule 69(8) item 3 work categories: preparation before hearing; pre-trial/case-management conferences; drafting/setting affidavits, pleadings, heads and other necessary documents; necessary consultations; necessary perusal; and inspections in loco/in situ/otherwise. Each category triggers quarter-hour charging.
+- [x] Made first-day opposed-application fees require the inclusive preparation, consultation and same-day appearance treatment; retained the minimum one-hour rule for unopposed applications.
+- [x] Corrected reservation fees from mandatory timing outcomes to a permissive claimed-fee model. A claimed fee now requires the source's cancellation-charge, trial/opposed-application and party-instance conditions; the amount is numerically capped at a full first-day fee for cancellation within two days and two-thirds for three to seven days. Claims beyond seven court days are rejected.
+- [x] Added positive/negative regressions for all three scales, absent/multiple scale selection, item 3 work charging, opposed and unopposed appearance conditions, reservation-fee eligibility and the 2/7/8-day boundaries.
+- [x] Refreshed Rule 69 provenance and exact declaration inventory to 3,215 declarations across seven modules.
+- [ ] Validate the complete Lean and Pages/source/provenance/browser pipelines; repair any failure before proceeding.
+- [ ] Rule 69 remains Partial pending full line-item tariff proof, remaining exceptions, historical/current tariff reconciliation and independent review. The source boundary remains the Rule 69 text and inline amendment annotations in Uniform-Rules-of-Court.md; no external authority added.
