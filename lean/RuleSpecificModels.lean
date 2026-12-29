@@ -18318,7 +18318,7 @@ def Rule16TerminationNoticeCompliant (r : Rule16RepresentationStatus) : Prop :=
   r.partyTerminatesAttorneyAuthority →
     (r.terminationNoticeGivenToRegistrar ∧ r.terminationNoticeGivenToAllOtherParties ∧
       (r.newAttorneyAppointed → r.newAttorneyNameAndAddressProvided) ∧
-      (r.partyActsInPerson →
+      (¬ r.newAttorneyAppointed →
         (r.selfRepresentedServiceAddressWithinTwentyFiveKm ∧
           r.selfRepresentedEmailProvidedIfAvailable ∧
           r.selfRepresentedPostalOrFaxProvidedIfAvailable)))
@@ -18421,6 +18421,29 @@ example (r : Rule16RepresentationStatus)
     False :=
   hnotNotified (rule16_timely_new_address_must_be_notified_to_registrar_and_parties
     r h hceases htimely)
+
+
+
+
+theorem rule16_no_further_attorney_requires_rule16_2b_address_particulars
+    (r : Rule16RepresentationStatus)
+    (h : Rule16TerminationNoticeCompliant r)
+    (hterminates : r.partyTerminatesAttorneyAuthority)
+    (hnoNewAttorney : ¬ r.newAttorneyAppointed) :
+    r.selfRepresentedServiceAddressWithinTwentyFiveKm ∧
+      r.selfRepresentedEmailProvidedIfAvailable ∧
+      r.selfRepresentedPostalOrFaxProvidedIfAvailable :=
+  (h hterminates).2.2.2 hnoNewAttorney
+
+example (r : Rule16RepresentationStatus)
+    (h : Rule16TerminationNoticeCompliant r)
+    (hterminates : r.partyTerminatesAttorneyAuthority)
+    (hnoNewAttorney : ¬ r.newAttorneyAppointed)
+    (hnoAddress : ¬ r.selfRepresentedServiceAddressWithinTwentyFiveKm) :
+    False :=
+  hnoAddress
+    (rule16_no_further_attorney_requires_rule16_2b_address_particulars
+      r h hterminates hnoNewAttorney).1
 
 
 
