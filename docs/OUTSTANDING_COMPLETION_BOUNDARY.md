@@ -868,3 +868,8 @@ Rule 39 source-bound corrections passed Lean in [run #52433462766](https://githu
 ## Rule 40 indigent-litigant lifecycle and costs waterfall — 29 December 2026
 
 Corrected the mandatory registrar referral, advocate nomination/acting chain, discretionary replacement nomination, roster-rotation qualification, practitioner gratuitous duty and judge-leave restriction, opponent's application right, and optional fee inclusion with sheriff-first/taxed-practitioner/pro-rata payment order. Added the full Rule 40(2) three-document gate for fee-free process. Sole source: `Uniform-Rules-of-Court.md:3569–3659`. Validation pending.
+
+
+## Rule 41 withdrawal, abandonment and settlement corrections — 29 December 2026
+
+Corrected permissive costs application and request-based taxation, court-order effect of a costs undertaking, the legal effect of partial abandonment, and the requirement to notify all interested parties at least five days before a settlement-judgment application. Added boundary regressions. Sole source: `Uniform-Rules-of-Court.md:3660–3694`. Validation pending.
