@@ -1157,3 +1157,6 @@ Sole source: `Uniform-Rules-of-Court.md`, Rule 57(3) and (5), within the reposit
 ## 29 December 2026 — Rule 57 cross-model tests and source boundary
 
 Twenty-five positive/negative witnesses now cover the detailed curator application, evidence, interview/consultation, appointment/dispensation, Master referral, hearing, final order, disability extension and release paths. The supplied Rule 57 source records the GNR 1603/2022 substitution effective 1 February 2022 and repeals subrules 12 and 16. Lean passed [#52523947967](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52523947967); provenance/source/Pages passed [#52524283612](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52524283612). Inventory: 3,184. Gazette page-image/amendment-chain proof and independent legal review remain open.
+
+
+- [x] Rule 57 initial-application and release-application boundary tests were added after the earlier 3,184-declaration validated state; the seven-module build passed in [run #52524423219](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52524423219). Two further named declarations in the criminal/tariff module are now included in the exact source inventory; current count is 3,186. Exact provenance/Pages validation for this count is pending.
