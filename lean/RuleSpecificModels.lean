@@ -8816,20 +8816,24 @@ structure Rule43MatrimonialInterimRelief where
   applicantAddressWithin25Km : Prop
   applicantEmailAddressAvailable : Prop
   applicantEmailAddressProvided : Prop
+  serviceAcceptedAtEitherApplicantAddress : Prop
   respondentRepresentedByAttorney : Prop
   sheriffServesApplication : Prop
   attorneyOfRecordServedInsteadOfSheriff : Prop
   respondentReplyWithinTenDays : Prop
+  respondentReplySwornAndInNatureOfPlea : Prop
   respondentReplySigned : Prop
   respondentAddressWithin15Km : Prop
   respondentAutomaticallyBarredOnDefault : Prop
   registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod : Prop
+  hearingIsSummary : Prop
   applicantGivenTenDaysHearingNotice : Prop
   respondentInDefault : Prop
   respondentGivenTenDaysHearingNotice : Prop
   courtMayHearEvidenceAsConsidersNecessary : Prop
   courtMayDismissApplicationOrMakeOrderAsDeemsFit : Prop
-  materialChangeOrCostsContributionInadequate : Prop
+  materialChangeInCircumstancesOfEitherPartyOrChild : Prop
+  contributionTowardsCostsProvesInadequate : Prop
   courtMayVaryDecisionOnSameProcedure : Prop
   variationUsesSameProcedure : Prop
 
@@ -8844,19 +8848,21 @@ def Rule43ApplicationCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
     a.swornDeclarationStatesReliefAndGrounds ∧ a.Form17NoticeDelivered ∧
     a.applicationAndNoticeSigned ∧ a.applicantAddressWithin25Km ∧
     (a.applicantEmailAddressAvailable → a.applicantEmailAddressProvided) ∧
+    a.serviceAcceptedAtEitherApplicantAddress ∧
     (a.sheriffServesApplication ∨
       (a.respondentRepresentedByAttorney ∧
         a.attorneyOfRecordServedInsteadOfSheriff))
 
 def Rule43RespondentReplyCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
-  a.respondentReplyWithinTenDays ∧ a.respondentReplySigned ∧
-    a.respondentAddressWithin15Km
+  a.respondentReplyWithinTenDays ∧ a.respondentReplySwornAndInNatureOfPlea ∧
+    a.respondentReplySigned ∧ a.respondentAddressWithin15Km
 
 def Rule43DefaultBar (a : Rule43MatrimonialInterimRelief) : Prop :=
   ¬ a.respondentReplyWithinTenDays → a.respondentAutomaticallyBarredOnDefault
 
 def Rule43HearingCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
   a.registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod ∧
+    a.hearingIsSummary ∧
     a.applicantGivenTenDaysHearingNotice ∧
     (a.respondentInDefault ∨ a.respondentGivenTenDaysHearingNotice)
 
@@ -8865,11 +8871,12 @@ to hear evidence, grant relief, or vary an earlier decision in every case. -/
 def Rule43CourtDiscretionAvailable (a : Rule43MatrimonialInterimRelief) : Prop :=
   a.courtMayHearEvidenceAsConsidersNecessary ∧
     a.courtMayDismissApplicationOrMakeOrderAsDeemsFit ∧
-    (a.materialChangeOrCostsContributionInadequate →
+    ((a.materialChangeInCircumstancesOfEitherPartyOrChild ∨ a.contributionTowardsCostsProvesInadequate) →
       (a.courtMayVaryDecisionOnSameProcedure ∧ a.variationUsesSameProcedure))
 
 def Rule43VariationPermitted (a : Rule43MatrimonialInterimRelief) : Prop :=
-  a.materialChangeOrCostsContributionInadequate ∧
+  (a.materialChangeInCircumstancesOfEitherPartyOrChild ∨
+    a.contributionTowardsCostsProvesInadequate) ∧
     a.courtMayVaryDecisionOnSameProcedure ∧
     a.variationUsesSameProcedure
 
@@ -8881,13 +8888,15 @@ theorem rule43_respondent_reply_due_within_ten_days
 theorem rule43_material_change_allows_variation
     (a : Rule43MatrimonialInterimRelief)
     (h : Rule43CourtDiscretionAvailable a)
-    (hchange : a.materialChangeOrCostsContributionInadequate) :
+    (hchange : a.materialChangeInCircumstancesOfEitherPartyOrChild ∨
+      a.contributionTowardsCostsProvesInadequate) :
     Rule43VariationPermitted a := by
   exact ⟨hchange, (h.2.2 hchange).1, (h.2.2 hchange).2⟩
 
 theorem rule43_6_variation_requires_material_change_or_inadequate_contribution
     (a : Rule43MatrimonialInterimRelief)
-    (hno : ¬ a.materialChangeOrCostsContributionInadequate) :
+    (hno : ¬ (a.materialChangeInCircumstancesOfEitherPartyOrChild ∨
+      a.contributionTowardsCostsProvesInadequate)) :
     ¬ Rule43VariationPermitted a := by
   intro h
   exact hno h.1
@@ -8963,20 +8972,24 @@ example : Rule43ApplicationCompliant
        applicantAddressWithin25Km := True
        applicantEmailAddressAvailable := False
        applicantEmailAddressProvided := False
+       serviceAcceptedAtEitherApplicantAddress := True
        respondentRepresentedByAttorney := False
        sheriffServesApplication := True
        attorneyOfRecordServedInsteadOfSheriff := False
        respondentReplyWithinTenDays := True
+       respondentReplySwornAndInNatureOfPlea := True
        respondentReplySigned := True
        respondentAddressWithin15Km := True
        respondentAutomaticallyBarredOnDefault := False
        registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       hearingIsSummary := True
        applicantGivenTenDaysHearingNotice := True
        respondentInDefault := False
        respondentGivenTenDaysHearingNotice := True
        courtMayHearEvidenceAsConsidersNecessary := True
        courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
-       materialChangeOrCostsContributionInadequate := False
+       materialChangeInCircumstancesOfEitherPartyOrChild := False
+       contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43ApplicationCompliant, Rule43ReliefWithinScope]
@@ -8993,20 +9006,24 @@ example : Rule43ApplicationCompliant
        applicantAddressWithin25Km := True
        applicantEmailAddressAvailable := True
        applicantEmailAddressProvided := True
+       serviceAcceptedAtEitherApplicantAddress := True
        respondentRepresentedByAttorney := True
        sheriffServesApplication := False
        attorneyOfRecordServedInsteadOfSheriff := True
        respondentReplyWithinTenDays := True
+       respondentReplySwornAndInNatureOfPlea := True
        respondentReplySigned := True
        respondentAddressWithin15Km := True
        respondentAutomaticallyBarredOnDefault := False
        registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       hearingIsSummary := True
        applicantGivenTenDaysHearingNotice := True
        respondentInDefault := False
        respondentGivenTenDaysHearingNotice := True
        courtMayHearEvidenceAsConsidersNecessary := True
        courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
-       materialChangeOrCostsContributionInadequate := False
+       materialChangeInCircumstancesOfEitherPartyOrChild := False
+       contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43ApplicationCompliant, Rule43ReliefWithinScope]
@@ -9023,20 +9040,24 @@ example : ¬ Rule43ApplicationCompliant
        applicantAddressWithin25Km := True
        applicantEmailAddressAvailable := False
        applicantEmailAddressProvided := False
+       serviceAcceptedAtEitherApplicantAddress := True
        respondentRepresentedByAttorney := False
        sheriffServesApplication := False
        attorneyOfRecordServedInsteadOfSheriff := True
        respondentReplyWithinTenDays := True
+       respondentReplySwornAndInNatureOfPlea := True
        respondentReplySigned := True
        respondentAddressWithin15Km := True
        respondentAutomaticallyBarredOnDefault := False
        registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       hearingIsSummary := True
        applicantGivenTenDaysHearingNotice := True
        respondentInDefault := False
        respondentGivenTenDaysHearingNotice := True
        courtMayHearEvidenceAsConsidersNecessary := True
        courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
-       materialChangeOrCostsContributionInadequate := False
+       materialChangeInCircumstancesOfEitherPartyOrChild := False
+       contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43ApplicationCompliant, Rule43ReliefWithinScope]
@@ -9053,20 +9074,24 @@ example : Rule43HearingCompliant
        applicantAddressWithin25Km := True
        applicantEmailAddressAvailable := False
        applicantEmailAddressProvided := False
+       serviceAcceptedAtEitherApplicantAddress := True
        respondentRepresentedByAttorney := False
        sheriffServesApplication := True
        attorneyOfRecordServedInsteadOfSheriff := False
        respondentReplyWithinTenDays := False
+       respondentReplySwornAndInNatureOfPlea := False
        respondentReplySigned := False
        respondentAddressWithin15Km := False
        respondentAutomaticallyBarredOnDefault := True
        registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       hearingIsSummary := True
        applicantGivenTenDaysHearingNotice := True
        respondentInDefault := True
        respondentGivenTenDaysHearingNotice := False
        courtMayHearEvidenceAsConsidersNecessary := True
        courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
-       materialChangeOrCostsContributionInadequate := False
+       materialChangeInCircumstancesOfEitherPartyOrChild := False
+       contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43HearingCompliant]
@@ -9083,20 +9108,24 @@ example : ¬ Rule43HearingCompliant
        applicantAddressWithin25Km := True
        applicantEmailAddressAvailable := False
        applicantEmailAddressProvided := False
+       serviceAcceptedAtEitherApplicantAddress := True
        respondentRepresentedByAttorney := False
        sheriffServesApplication := True
        attorneyOfRecordServedInsteadOfSheriff := False
        respondentReplyWithinTenDays := True
+       respondentReplySwornAndInNatureOfPlea := True
        respondentReplySigned := True
        respondentAddressWithin15Km := True
        respondentAutomaticallyBarredOnDefault := False
        registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       hearingIsSummary := True
        applicantGivenTenDaysHearingNotice := True
        respondentInDefault := False
        respondentGivenTenDaysHearingNotice := False
        courtMayHearEvidenceAsConsidersNecessary := True
        courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
-       materialChangeOrCostsContributionInadequate := False
+       materialChangeInCircumstancesOfEitherPartyOrChild := False
+       contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43HearingCompliant]
@@ -9113,20 +9142,24 @@ example : Rule43VariationPermitted
        applicantAddressWithin25Km := True
        applicantEmailAddressAvailable := False
        applicantEmailAddressProvided := False
+       serviceAcceptedAtEitherApplicantAddress := True
        respondentRepresentedByAttorney := False
        sheriffServesApplication := True
        attorneyOfRecordServedInsteadOfSheriff := False
        respondentReplyWithinTenDays := True
+       respondentReplySwornAndInNatureOfPlea := True
        respondentReplySigned := True
        respondentAddressWithin15Km := True
        respondentAutomaticallyBarredOnDefault := False
        registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       hearingIsSummary := True
        applicantGivenTenDaysHearingNotice := True
        respondentInDefault := False
        respondentGivenTenDaysHearingNotice := True
        courtMayHearEvidenceAsConsidersNecessary := True
        courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
-       materialChangeOrCostsContributionInadequate := True
+       materialChangeInCircumstancesOfEitherPartyOrChild := True
+       contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := True
        variationUsesSameProcedure := True } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43VariationPermitted]
@@ -9143,20 +9176,24 @@ example : ¬ Rule43VariationPermitted
        applicantAddressWithin25Km := True
        applicantEmailAddressAvailable := False
        applicantEmailAddressProvided := False
+       serviceAcceptedAtEitherApplicantAddress := True
        respondentRepresentedByAttorney := False
        sheriffServesApplication := True
        attorneyOfRecordServedInsteadOfSheriff := False
        respondentReplyWithinTenDays := True
+       respondentReplySwornAndInNatureOfPlea := True
        respondentReplySigned := True
        respondentAddressWithin15Km := True
        respondentAutomaticallyBarredOnDefault := False
        registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       hearingIsSummary := True
        applicantGivenTenDaysHearingNotice := True
        respondentInDefault := False
        respondentGivenTenDaysHearingNotice := True
        courtMayHearEvidenceAsConsidersNecessary := True
        courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
-       materialChangeOrCostsContributionInadequate := True
+       materialChangeInCircumstancesOfEitherPartyOrChild := True
+       contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := True
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43VariationPermitted]
