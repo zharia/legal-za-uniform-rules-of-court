@@ -19134,3 +19134,141 @@ example : ¬ Rule46PlanInspectionNoticeCompliant
   simp [Rule46PlanInspectionNoticeCompliant]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 47(1)–(6) and Rule 47A — security-for-costs regression matrix -/
+
+namespace SouthAfricanUniformRules
+
+def rule47SecurityDefault : Rule47SecurityForCosts :=
+  { partyEntitledAndDesiringToDemandSecurity := False
+    proceedingsCommenced := False
+    noticeDeliveredAsSoonAsPracticable := False
+    groundsForSecurityStated := False
+    amountDemandedStated := False
+    onlyAmountContested := False
+    registrarDeterminesAmount := False
+    registrarDecisionOnAmountIsFinal := False
+    liabilityToGiveSecurityContested := False
+    securityNotFurnishedWithinTenDaysOfDemandOrDecision := False
+    otherPartyMayApplyOnNoticeForSecurityAndStay := False
+    courtMayOrderSecurityAndStayUntilCompliedWith := False
+    securityNotGivenWithinReasonableTime := False
+    courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder := False
+    registrarDirectsFormAmountAndManner := False
+    courtOtherwiseDirectsFormAmountOrManner := False
+    partiesOtherwiseAgreeOnFormAmountOrManner := False
+    applicationByPartyInWhoseFavourSecurityIsProvided := False
+    interestedPartiesGivenNoticeOfIncreaseApplication := False
+    registrarSatisfiedOriginalSecurityNoLongerSufficient := False
+    registrarMayIncreaseSecurityAmount := False
+    registrarDecisionOnIncreaseIsFinal := False }
+
+example : Rule47DemandCompliant
+    ({ rule47SecurityDefault with
+       partyEntitledAndDesiringToDemandSecurity := True
+       proceedingsCommenced := True
+       noticeDeliveredAsSoonAsPracticable := True
+       groundsForSecurityStated := True
+       amountDemandedStated := True } : Rule47SecurityForCosts) := by
+  simp [Rule47DemandCompliant, rule47SecurityDefault]
+
+example : ¬ Rule47DemandCompliant
+    ({ rule47SecurityDefault with
+       partyEntitledAndDesiringToDemandSecurity := True
+       proceedingsCommenced := True
+       noticeDeliveredAsSoonAsPracticable := True
+       groundsForSecurityStated := False
+       amountDemandedStated := True } : Rule47SecurityForCosts) := by
+  simp [Rule47DemandCompliant, rule47SecurityDefault]
+
+example : Rule47RegistrarAmountDecisionFinal
+    ({ rule47SecurityDefault with
+       onlyAmountContested := True
+       registrarDeterminesAmount := True
+       registrarDecisionOnAmountIsFinal := True } : Rule47SecurityForCosts) := by
+  simp [Rule47RegistrarAmountDecisionFinal, rule47SecurityDefault]
+
+example : ¬ Rule47RegistrarAmountDecisionFinal
+    ({ rule47SecurityDefault with
+       onlyAmountContested := True
+       registrarDeterminesAmount := True
+       registrarDecisionOnAmountIsFinal := False } : Rule47SecurityForCosts) := by
+  simp [Rule47RegistrarAmountDecisionFinal, rule47SecurityDefault]
+
+example : Rule47CourtApplicationAvailable
+    ({ rule47SecurityDefault with
+       liabilityToGiveSecurityContested := True
+       otherPartyMayApplyOnNoticeForSecurityAndStay := True
+       courtMayOrderSecurityAndStayUntilCompliedWith := True } : Rule47SecurityForCosts) := by
+  simp [Rule47CourtApplicationAvailable, rule47SecurityDefault]
+
+example : Rule47CourtApplicationAvailable rule47SecurityDefault := by
+  simp [Rule47CourtApplicationAvailable, rule47SecurityDefault]
+
+example : ¬ Rule47CourtApplicationAvailable
+    ({ rule47SecurityDefault with
+       securityNotFurnishedWithinTenDaysOfDemandOrDecision := True
+       otherPartyMayApplyOnNoticeForSecurityAndStay := False
+       courtMayOrderSecurityAndStayUntilCompliedWith := True } : Rule47SecurityForCosts) := by
+  simp [Rule47CourtApplicationAvailable, rule47SecurityDefault]
+
+example : Rule47CourtDefaultRemedyAvailable
+    ({ rule47SecurityDefault with
+       securityNotGivenWithinReasonableTime := True
+       courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder := True } : Rule47SecurityForCosts) := by
+  simp [Rule47CourtDefaultRemedyAvailable, rule47SecurityDefault]
+
+example : ¬ Rule47CourtDefaultRemedyAvailable
+    ({ rule47SecurityDefault with
+       securityNotGivenWithinReasonableTime := True
+       courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder := False } : Rule47SecurityForCosts) := by
+  simp [Rule47CourtDefaultRemedyAvailable, rule47SecurityDefault]
+
+example : Rule47SecurityFormCompliant
+    ({ rule47SecurityDefault with
+       registrarDirectsFormAmountAndManner := True } : Rule47SecurityForCosts) := by
+  simp [Rule47SecurityFormCompliant, rule47SecurityDefault]
+
+example : Rule47SecurityFormCompliant
+    ({ rule47SecurityDefault with
+       partiesOtherwiseAgreeOnFormAmountOrManner := True } : Rule47SecurityForCosts) := by
+  simp [Rule47SecurityFormCompliant, rule47SecurityDefault]
+
+example : Rule47RegistrarIncreaseAvailable
+    ({ rule47SecurityDefault with
+       applicationByPartyInWhoseFavourSecurityIsProvided := True
+       interestedPartiesGivenNoticeOfIncreaseApplication := True
+       registrarSatisfiedOriginalSecurityNoLongerSufficient := True
+       registrarMayIncreaseSecurityAmount := True
+       registrarDecisionOnIncreaseIsFinal := True } : Rule47SecurityForCosts) := by
+  simp [Rule47RegistrarIncreaseAvailable, rule47SecurityDefault]
+
+example : ¬ Rule47RegistrarIncreaseAvailable
+    ({ rule47SecurityDefault with
+       applicationByPartyInWhoseFavourSecurityIsProvided := True
+       interestedPartiesGivenNoticeOfIncreaseApplication := False
+       registrarSatisfiedOriginalSecurityNoLongerSufficient := True
+       registrarMayIncreaseSecurityAmount := True
+       registrarDecisionOnIncreaseIsFinal := True } : Rule47SecurityForCosts) := by
+  simp [Rule47RegistrarIncreaseAvailable, rule47SecurityDefault]
+
+example : Rule47ASecurityExemptionApplies
+    ({ legalAidRenderedByStatutorilyEstablishedBoard := True
+       securityForOpposingPartyCostsDemanded := False
+       courtDirectsSecurityDespiteExemption := False } : Rule47ALegalAidSecurity) := by
+  simp [Rule47ASecurityExemptionApplies]
+
+example : ¬ Rule47ASecurityExemptionApplies
+    ({ legalAidRenderedByStatutorilyEstablishedBoard := True
+       securityForOpposingPartyCostsDemanded := True
+       courtDirectsSecurityDespiteExemption := False } : Rule47ALegalAidSecurity) := by
+  simp [Rule47ASecurityExemptionApplies]
+
+example : Rule47ASecurityExemptionApplies
+    ({ legalAidRenderedByStatutorilyEstablishedBoard := True
+       securityForOpposingPartyCostsDemanded := True
+       courtDirectsSecurityDespiteExemption := True } : Rule47ALegalAidSecurity) := by
+  simp [Rule47ASecurityExemptionApplies]
+
+end SouthAfricanUniformRules
