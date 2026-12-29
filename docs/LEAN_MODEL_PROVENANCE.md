@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 3092 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 3195 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1856 |
+| lean/RuleSpecificModels.lean | 1950 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 381 |
-| lean/CriminalAndTariffModels.lean | 194 |
-| lean/ScheduleFormCatalogue.lean | 188 |
+| lean/CriminalAndTariffModels.lean | 196 |
+| lean/ScheduleFormCatalogue.lean | 195 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **3092** |
+| **Total** | **3195** |
 
 ## Declaration-by-declaration inventory
 
@@ -4131,6 +4131,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule50 current:**
 - theorem rule50_current_appellant_setdown_application_is_within_forty_days (L14247)
 - theorem rule50_current_respondent_fallback_is_before_sixty_days_and_in_like_manner (L14256)
+- theorem rule50_current_appellant_address_requirements (L14269)
+- theorem rule50_current_respondent_address_requirements (L14280)
 
 - structure Rule50MagistratesAppealCurrent2026 (L14116)
 - def Rule50CurrentSetDownCompliant (L14174)
