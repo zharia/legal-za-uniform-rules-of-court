@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 30 December 2026 (current provenance inventory specifies 3,732 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
+**Audit date:** 30 December 2026 (current provenance inventory specifies 3,733 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Rule 4 service — current clause-closure boundary (29 December 2026)\n\nThe full Rule 4(1)–(15) source transcription has been decomposed into a clause-by-clause acceptance register in [RULE4_SERVICE_COMPLETION_AUDIT.md](RULE4_SERVICE_COMPLETION_AUDIT.md). The Lean model is now clause-specific across the domestic modes, foreign-service authorisation and certificates, Rule 4(5) translation/transmission, Rule 4(6A) delivery/filing triggers, Rule 4(8) authentication exception, Rule 4(9) State-service cross-reference, Rule 4(10) judicial discretion, and the incoming foreign-request/Form J workflow in Rule 4(11)–(15). A first clause-specific Lean tranche is now committed: domestic recipient/building/return distinctions, qualitative time proximity, proof-instrument and filing-trigger structures, foreign service/proof routes, incoming request copy counts and Form J return dependencies. Its integrated Lean build passes in run #52598770484; the expanded 3,548-declaration provenance inventory is committed and its final Pages validation remains pending; the Rule remains Partial. Only the source text and inline amendment annotations already present in `Uniform-Rules-of-Court.md` are admitted; foreign-law and State-service statute contents are not imported.\n\n## Rule 5 edictal citation — current closure boundary
@@ -1898,3 +1898,11 @@ The canonical Rule 24 model now requires a claim in reconvention with the plea u
 The canonical Rule 25 model now computes the 15-court-day initial response period, the 10-court-day period for a replication in reconvention, and the 10-court-day period for further pleadings. It separates necessary replication and plea-to-reconvention duties, makes the latter depend on Rule 22 compliance, records the Rule 29(b) closure condition for bare joinder, applies the denial effect to material allegations not specifically dealt with, and requires customary designation of further pleadings.
 
 **Still open:** full 15/16 and 10/11 boundary tests for every branch; invalid-date and broader calendar fixtures; necessity and Rule 22/Rule 29(b) negative witnesses; per-allegation issue-joinder proofs; holiday-source validation; and Gazette page-image/historical-version proof. Rule 25 remains Partial. Only the Rule 25 and Rule 1 transcriptions, inline annotations and internal cross-references are admitted.
+
+
+
+## Rule 26 — current formalisation boundary (30 December 2026)
+
+Rule 26's five-court-day notice period is executable with the inclusive 16 December–15 January exclusion. The same exclusion is now applied to the Rule 20 declaration, Rule 22 plea/exception, Rule 23 exception-delivery and Rule 25 pleading clocks. It is deliberately not applied to Rule 21 request/response periods or non-pleading Rule 23 notice/removal/set-down periods.
+
+**Still open:** underlying expiry and agreed-further-period facts in the bar model remain partly supplied; broader cross-rule vacation fixtures and negative witnesses; a complete inventory of pleading deadlines across all 91 Rules; holiday-source validation; and Gazette page-image/historical-version proof. Rule 26 remains Partial.
