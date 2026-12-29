@@ -9490,7 +9490,7 @@ theorem rule30_only_extension_application_may_be_taken_before_order_compliance
     r.applicationForExtensionToComply ∧
       r.extensionApplicationIsOnlyFurtherStep := by
   rcases h horder with hnone | hextension
-  · exact False.elim (hstep hnone)
+  · exact False.elim (hnone hstep)
   · exact hextension
 
 
