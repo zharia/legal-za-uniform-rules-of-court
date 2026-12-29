@@ -26557,9 +26557,10 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
       t.item5eIFeeCents ≤
         t.officersNecessarilyLeftInPossession * t.possessionDays * 18500)) ∧
   (t.removalOrStorageClaimed →
-    t.removalOrStorageExpensesReasonableAndNecessary) ∧
+    (t.removalOrStorageExpensesCents > 0 ∧
+      t.removalOrStorageExpensesReasonableAndNecessary)) ∧
   (t.animalStablingOrFeedingClaimed →
-    (t.removalOrStorageClaimed ∧ t.animalStablingOrFeedingChargesReasonable)) ∧
+    t.animalStablingOrFeedingChargesReasonable) ∧
   (t.livestockTendingClaimed →
     (t.livestockTendingExpensesNecessary ∧
       t.livestockTendingExpensesCents > 0)) ∧
