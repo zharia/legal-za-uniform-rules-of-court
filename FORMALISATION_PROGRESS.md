@@ -2624,3 +2624,16 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [x] Updated exact declaration inventory to 3,222 declarations across seven modules.
 - [ ] Validate the full Lean and Pages/source/provenance/browser pipelines; repair any failures.
 - [ ] Rule 70 remains Partial pending the remaining subrules (1)–(10), all tariff sections A–F and item-specific exceptions, historic transition rules and independent review. Sole source remains Rule 70 and Rule 1 in Uniform-Rules-of-Court.md; no external authority added.
+
+
+## Rule 70(5)–(5A) — tariff discretion, wasted costs and misconduct — 29 December 2026
+
+- [x] Modelled tariff departure only where the case is extraordinary or exceptional and strict adherence would be inequitable.
+- [x] Required the specified time, complexity, nature of subject matter, amount in dispute and other relevant factors to be considered for the Rule 70(5)(b) items.
+- [x] Modelled wasted costs as discretionary and conditional on the taxing party or attorney failing to appear or the bill being withdrawn; required consideration of appropriate facts and circumstances.
+- [x] Modelled a de bonis propriis order only where wasted costs are granted, the attorney is ordered to pay and appropriate circumstances exist.
+- [x] Modelled all three Rule 70(5A)(d) misconduct responses: expulsion with completion in absence; adjournment and referral to a judge in chambers for taxation directions; or adjournment with written report to a judge in chambers. Contempt proceedings require the judge's direction and are held in chambers.
+- [x] Added positive/negative regression cases for tariff departure, factor consideration, wasted-cost triggers, personal costs, referral and contempt pathways.
+- [x] Updated exact declaration inventory to 3,227 declarations across seven modules.
+- [ ] Validate full Lean and Pages/source/provenance/browser checks; repair any failures.
+- [ ] Rule 70 remains Partial pending Rules 70(1)–(10) remaining details, copying/printed-form provisions, multi-attorney entitlement, page-count rule, all tariff sections A–F and historic rate transitions, and independent review. Sole source remains the supplied Rule 70 text and its inline annotations in Uniform-Rules-of-Court.md.
