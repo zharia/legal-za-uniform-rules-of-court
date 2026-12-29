@@ -11984,9 +11984,9 @@ structure Rule58Interpleader where
   courtOrdersOtherwiseOnApplication : Prop
 
 def Rule58InterpleaderNoticePower (i : Rule58Interpleader) : Prop :=
-  (i.applicantUnderLiabilityOrExpectsToBeSued ∧
-    i.twoOrMoreClaimantsMakeAdverseClaimsInRespectOfLiability) →
-    i.applicantMayDeliverInterpleaderNotice
+  i.applicantMayDeliverInterpleaderNotice →
+    (i.applicantUnderLiabilityOrExpectsToBeSued ∧
+      i.twoOrMoreClaimantsMakeAdverseClaimsInRespectOfLiability)
 
 def Rule58ExecutionInterpleaderRolesCompliant
     (i : Rule58Interpleader) : Prop :=
@@ -12030,21 +12030,25 @@ def Rule58ClaimantServiceDetailsCompliant (i : Rule58Interpleader) : Prop :=
       i.serviceAcceptedAtClaimantPhysicalAddress)
 
 def Rule58ClaimantDefaultRemedy (i : Rule58Interpleader) : Prop :=
-  (i.claimantNoticeAndAffidavitDulyDelivered ∧
-    (¬ (i.claimantDeliversParticulars ∧ i.claimantDeliversParticularsInTime) ∨
-      (i.claimantDeliversParticulars ∧
-        ¬ i.claimantAppearsToSupportClaim))) →
-        (i.courtMayBarClaimantAndPersonsClaimingUnderClaimant ∧
-          i.barOperatesAsAgainstApplicant)
+  (i.courtMayBarClaimantAndPersonsClaimingUnderClaimant ∧
+    i.barOperatesAsAgainstApplicant) →
+      (i.claimantNoticeAndAffidavitDulyDelivered ∧
+        (¬ (i.claimantDeliversParticulars ∧ i.claimantDeliversParticularsInTime) ∨
+          (i.claimantDeliversParticulars ∧
+            ¬ i.claimantAppearsToSupportClaim)))
 
 def Rule58CourtPowersAndStay (i : Rule58Interpleader) : Prop :=
-  ((i.claimantDeliversParticulars ∧ i.claimantAppearsToSupportClaim) →
-    (i.courtMayAdjudicateClaimAfterEvidence ∧
-      (i.actionAlreadyCommencedInRespectOfSubjectMatter →
-        i.courtMayJoinClaimantAsDefendantInExistingAction) ∧
-      i.courtMayStateSpecialCase ∧
-      i.courtMayDismissIfImproper ∧
-      i.courtMayMakeCostsAndExpensesOrder)) ∧
+  (i.courtMayAdjudicateClaimAfterEvidence →
+    (i.claimantDeliversParticulars ∧ i.claimantAppearsToSupportClaim)) ∧
+  (i.courtMayJoinClaimantAsDefendantInExistingAction →
+    (i.claimantDeliversParticulars ∧ i.claimantAppearsToSupportClaim ∧
+      i.actionAlreadyCommencedInRespectOfSubjectMatter)) ∧
+  (i.courtMayStateSpecialCase →
+    (i.claimantDeliversParticulars ∧ i.claimantAppearsToSupportClaim)) ∧
+  (i.courtMayDismissIfImproper →
+    (i.claimantDeliversParticulars ∧ i.claimantAppearsToSupportClaim)) ∧
+  (i.courtMayMakeCostsAndExpensesOrder →
+    (i.claimantDeliversParticulars ∧ i.claimantAppearsToSupportClaim)) ∧
   (i.courtOrdersOtherwiseOnApplication →
     i.otherPartyToActionAppliesForDifferentStayOrder) ∧
   (i.interpleaderNoticeIssuedByDefendant →
