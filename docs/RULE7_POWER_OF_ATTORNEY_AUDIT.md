@@ -40,3 +40,19 @@ The inline amendment annotations identify the 1987 and 1971 instruments for the 
 - Add negative/boundary tests and an explicit court-postponement permission predicate.
 - Verify all Rule 7(5)(a) source text against only the repository's documented source material; if the source documentation does not resolve “telegramended”, retain the gap.
 - Complete source-page/version proof and independent review.
+
+
+## Executable correction — 29 December 2026
+
+The existing Rule 7 model has been corrected in `lean/RuleSpecificModels.lean`:
+
+- Authority dispute is now optional. If a dispute is made, it must be within 10 days after notice or supported by leave on good cause before judgment.
+- The cessation/authority-satisfaction consequence is triggered only by a valid dispute.
+- The court's ability to postpone the hearing to establish authority is exposed as a separate permission.
+- Appeal power filing is combined with the State Attorney exemption, so the filing route is not applied to an exempt actor.
+- Signature and execution requirements are conditional on a power actually having been filed.
+- Positive and negative theorems cover no-dispute optionality, State Attorney exemption and the filing/execution conditions.
+
+The corrected Rule 7 model passed the integrated Lean build and unfinished-proof/axiom guard in [run #52602638603](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52602638603). The expanded provenance inventory now includes the four new declarations; final 3,588-declaration Pages/provenance validation is pending.
+
+**Still unresolved:** the supplied Rule 7(5)(a) transcription contains the literal phrase “telegramended”. No correction or legal meaning is inferred. The State Attorney Act, 1957 is recorded only as a reference identity; its provisions are not imported.
