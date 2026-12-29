@@ -8540,6 +8540,8 @@ structure Rule38CommissionEvidence where
   commissionerExaminesWitnessOrally : Prop
   partiesMayCrossExamineAndReExamine : Prop
   commissionerRecordsObjectionsButDoesNotRuleAdmissibility : Prop
+  evidenceRecordedAsInCourt : Prop
+  narrativeFormUsed : Prop
   recordCertifiedByCommissionerAndTranscriber : Prop
   recordReturnedToRegistrarWithCertificate : Prop
 
@@ -8548,8 +8550,9 @@ def Rule38CommissionOrderPermitted (c : Rule38CommissionEvidence) : Prop :=
     c.courtOrdersCommission
 
 def Rule38CommissionRecordCompliant (c : Rule38CommissionEvidence) : Prop :=
-  c.commissionerRecordsObjectionsButDoesNotRuleAdmissibility ∧
-    c.recordCertifiedByCommissionerAndTranscriber ∧
+  c.evidenceRecordedAsInCourt ∧
+    c.commissionerRecordsObjectionsButDoesNotRuleAdmissibility ∧
+    (c.narrativeFormUsed ∨ c.recordCertifiedByCommissionerAndTranscriber) ∧
     c.recordReturnedToRegistrarWithCertificate
 
 structure Rule38AudiovisualEvidence where
@@ -15487,5 +15490,64 @@ example : ¬ Rule38ThingProductionCompliant
        inspectionAndCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38ThingProductionCompliant]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 38(7)–(8) narrative/transcript and mandatory-return regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule38CommissionRecordCompliant
+    ({ applicationOnNotice := True
+       courtFindsConvenientOrNecessaryForJustice := True
+       courtOrdersCommission := True
+       commissionerExaminesWitnessOrally := True
+       partiesMayCrossExamineAndReExamine := True
+       commissionerRecordsObjectionsButDoesNotRuleAdmissibility := True
+       evidenceRecordedAsInCourt := True
+       narrativeFormUsed := True
+       recordCertifiedByCommissionerAndTranscriber := False
+       recordReturnedToRegistrarWithCertificate := True } : Rule38CommissionEvidence) := by
+  simp [Rule38CommissionRecordCompliant]
+
+example : Rule38CommissionRecordCompliant
+    ({ applicationOnNotice := True
+       courtFindsConvenientOrNecessaryForJustice := True
+       courtOrdersCommission := True
+       commissionerExaminesWitnessOrally := True
+       partiesMayCrossExamineAndReExamine := True
+       commissionerRecordsObjectionsButDoesNotRuleAdmissibility := True
+       evidenceRecordedAsInCourt := True
+       narrativeFormUsed := False
+       recordCertifiedByCommissionerAndTranscriber := True
+       recordReturnedToRegistrarWithCertificate := True } : Rule38CommissionEvidence) := by
+  simp [Rule38CommissionRecordCompliant]
+
+example : ¬ Rule38CommissionRecordCompliant
+    ({ applicationOnNotice := True
+       courtFindsConvenientOrNecessaryForJustice := True
+       courtOrdersCommission := True
+       commissionerExaminesWitnessOrally := True
+       partiesMayCrossExamineAndReExamine := True
+       commissionerRecordsObjectionsButDoesNotRuleAdmissibility := True
+       evidenceRecordedAsInCourt := True
+       narrativeFormUsed := False
+       recordCertifiedByCommissionerAndTranscriber := False
+       recordReturnedToRegistrarWithCertificate := True } : Rule38CommissionEvidence) := by
+  simp [Rule38CommissionRecordCompliant]
+
+example : ¬ Rule38CommissionRecordCompliant
+    ({ applicationOnNotice := True
+       courtFindsConvenientOrNecessaryForJustice := True
+       courtOrdersCommission := True
+       commissionerExaminesWitnessOrally := True
+       partiesMayCrossExamineAndReExamine := True
+       commissionerRecordsObjectionsButDoesNotRuleAdmissibility := True
+       evidenceRecordedAsInCourt := True
+       narrativeFormUsed := True
+       recordCertifiedByCommissionerAndTranscriber := False
+       recordReturnedToRegistrarWithCertificate := False } : Rule38CommissionEvidence) := by
+  simp [Rule38CommissionRecordCompliant]
 
 end SouthAfricanUniformRules
