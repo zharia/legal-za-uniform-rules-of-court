@@ -1537,7 +1537,7 @@ theorem rule5_instituting_process_abroad_requires_leave
     a.courtLeaveGranted := by
   exact (h.1 ⟨hi, hf⟩).2
 
-theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries
+theorem rule5_instituting_process_nonpersonal_route_requires_whereabouts_and_inquiries
     (a : Rule5InstitutingProcessApplication)
     (h : ValidRule5InstitutingProcessApplication a)
     (hleave : a.courtLeaveGranted)
