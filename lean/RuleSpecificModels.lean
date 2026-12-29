@@ -8619,6 +8619,7 @@ structure Rule40IndigentApplication where
   processAndDocumentsAcceptedWithoutOfficeFees : Prop
   pleadingsAndProcessHeadedIndigent : Prop
   registrarMaintainsPractitionerRosterAndRotation : Prop
+  practitionerWithdrawsSettlesOrCompromises : Prop
   judgeLeaveForPractitionerToWithdrawSettleOrCompromise : Prop
   opponentMayApplyToDismissOrDebar : Prop
 
@@ -8645,7 +8646,8 @@ def Rule40FreeProcessAndControl (a : Rule40IndigentApplication) : Prop :=
   a.processAndDocumentsAcceptedWithoutOfficeFees ∧
     a.pleadingsAndProcessHeadedIndigent ∧
     a.registrarMaintainsPractitionerRosterAndRotation ∧
-    a.judgeLeaveForPractitionerToWithdrawSettleOrCompromise
+    (a.practitionerWithdrawsSettlesOrCompromises →
+      a.judgeLeaveForPractitionerToWithdrawSettleOrCompromise)
 
 theorem rule40_indigent_status_requires_natural_person_and_no_legal_aid
     (a : Rule40IndigentApplication)
@@ -13633,6 +13635,8 @@ structure Rule40OpponentRemedyAndCosts where
   opponentAppliesOnNotice : Prop
   applicationSeeksDismissalOrDebarment : Prop
   courtConsidersApplication : Prop
+  courtFindsApplicationWellFounded : Prop
+  courtMayMakeAnyOrderIncludingCosts : Prop
   courtDismissesClaimOrDefence : Prop
   courtDebarsFurtherIndigentStatus : Prop
   courtMakesOtherJustOrder : Prop
@@ -13652,6 +13656,8 @@ private def rule40OpponentRemedyAndCostsDefault : Rule40OpponentRemedyAndCosts :
   opponentAppliesOnNotice := False,
   applicationSeeksDismissalOrDebarment := False,
   courtConsidersApplication := False,
+  courtFindsApplicationWellFounded := False,
+  courtMayMakeAnyOrderIncludingCosts := False,
   courtDismissesClaimOrDefence := False,
   courtDebarsFurtherIndigentStatus := False,
   courtMakesOtherJustOrder := False,
@@ -13670,7 +13676,9 @@ private def rule40OpponentRemedyAndCostsDefault : Rule40OpponentRemedyAndCosts :
 def Rule40OpponentApplicationCompliant (r : Rule40OpponentRemedyAndCosts) : Prop :=
   r.personProceedingAsIndigent →
     (r.opponentAppliesOnNotice →
-      (r.applicationSeeksDismissalOrDebarment ∧ r.courtConsidersApplication))
+      (r.applicationSeeksDismissalOrDebarment ∧ r.courtConsidersApplication ∧
+        (r.courtFindsApplicationWellFounded →
+          r.courtMayMakeAnyOrderIncludingCosts)))
 
 def Rule40IndigentCostsDistributionCompliant
     (r : Rule40OpponentRemedyAndCosts) : Prop :=
@@ -13694,9 +13702,10 @@ theorem rule40_opponent_may_seek_dismissal_or_debarment_on_notice
 theorem rule40_sheriff_charges_have_first_priority_in_indigent_costs
     (r : Rule40OpponentRemedyAndCosts)
     (h : Rule40IndigentCostsDistributionCompliant r)
-    (hawarded : r.indigentLitigantAwardedCosts) :
+    (hawarded : r.indigentLitigantAwardedCosts)
+    (hreceived : r.costsReceivedInWholeOrPart) :
     r.sheriffServiceAndExecutionChargesPaidFirst :=
-  (h hawarded).2.1
+  (h ⟨hawarded, hreceived⟩).1
 
 
 
@@ -13705,6 +13714,7 @@ theorem rule40_sheriff_charges_have_first_priority_in_indigent_costs
 
 structure Rule40IndigentApplicationAndPractitionerProcess2022 where
   naturalPerson : Prop
+  indigentApplicationMadeToRegistrar : Prop
   seeksToBringOrDefendProceedings : Prop
   seeksContinuationOfExistingActionOrDefence : Prop
   doesNotQualifyForLegalAid : Prop
@@ -13740,6 +13750,7 @@ structure Rule40IndigentApplicationAndPractitionerProcess2022 where
 
 private def rule40IndigentProcessDefault : Rule40IndigentApplicationAndPractitionerProcess2022 := {
   naturalPerson := False,
+  indigentApplicationMadeToRegistrar := False,
   seeksToBringOrDefendProceedings := False,
   seeksContinuationOfExistingActionOrDefence := False,
   doesNotQualifyForLegalAid := False,
@@ -13779,7 +13790,7 @@ def Rule40IndigentEligibilityCompliant
   r.naturalPerson ∧ r.doesNotQualifyForLegalAid ∧
     (r.seeksToBringOrDefendProceedings ∨ r.seeksContinuationOfExistingActionOrDefence)
 
-def Rule40ContinuationApplicationCompliant
+def Rule40ContinuationApplicationCompliant2022
     (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
   (r.seeksContinuationOfExistingActionOrDefence →
     (r.continuationAlterationInCircumstancesSetOut ∧
@@ -13789,7 +13800,9 @@ def Rule40ContinuationApplicationCompliant
 
 def Rule40PractitionerReferralCompliant
     (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
-  r.registrarRefersApplicantToAttorneyAndAdvocate →
+  ((r.indigentApplicationMadeToRegistrar ∧ Rule40IndigentEligibilityCompliant r) →
+    r.registrarRefersApplicantToAttorneyAndAdvocate) ∧
+  (r.registrarRefersApplicantToAttorneyAndAdvocate →
     (r.attorneyInquiresIntoMeansAndMerits ∧
       (r.attorneySatisfiedMatterProperlyToAssist →
         (r.attorneyRequestsRegistrarNominateAdvocate ∧
@@ -13827,7 +13840,8 @@ def Rule40RegistrarRosterCompliant
 
 def Rule40PractitionerConductCompliant
     (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
-  r.practitionersActGratuitously ∧
+  (r.registrarRefersApplicantToAttorneyAndAdvocate →
+    r.practitionersActGratuitously) ∧
   (r.practitionersWithdrawSettleCompromiseOrDiscontinue →
     r.judgeGrantsLeaveForWithdrawalOrSettlementOrDiscontinuance)
 
@@ -16215,26 +16229,27 @@ example : ¬ Rule40IndigentEligibilityCompliant
        doesNotQualifyForLegalAid := False } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
   simp [Rule40IndigentEligibilityCompliant, rule40IndigentProcessDefault]
 
-example : Rule40ContinuationApplicationCompliant
+example : Rule40ContinuationApplicationCompliant2022
     ({ rule40IndigentProcessDefault with
        seeksContinuationOfExistingActionOrDefence := True
        continuationAlterationInCircumstancesSetOut := True
        continuationNoticeToOppositePartyGiven := True
        oppositePartyObjectsToContinuationApplication := True
        formalCourtApplicationMadeAfterProperNotice := True } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
-  simp [Rule40ContinuationApplicationCompliant, rule40IndigentProcessDefault]
+  simp [Rule40ContinuationApplicationCompliant2022, rule40IndigentProcessDefault]
 
-example : ¬ Rule40ContinuationApplicationCompliant
+example : ¬ Rule40ContinuationApplicationCompliant2022
     ({ rule40IndigentProcessDefault with
        seeksContinuationOfExistingActionOrDefence := True
        continuationAlterationInCircumstancesSetOut := True
        continuationNoticeToOppositePartyGiven := True
        oppositePartyObjectsToContinuationApplication := True
        formalCourtApplicationMadeAfterProperNotice := False } : Rule40IndigentApplicationAndPractitionerProcess2022) := by
-  simp [Rule40ContinuationApplicationCompliant, rule40IndigentProcessDefault]
+  simp [Rule40ContinuationApplicationCompliant2022, rule40IndigentProcessDefault]
 
 example : Rule40PractitionerReferralCompliant
     ({ rule40IndigentProcessDefault with
+       indigentApplicationMadeToRegistrar := True
        registrarRefersApplicantToAttorneyAndAdvocate := True
        attorneyInquiresIntoMeansAndMerits := True
        attorneySatisfiedMatterProperlyToAssist := True
