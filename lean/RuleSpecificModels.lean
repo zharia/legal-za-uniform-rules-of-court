@@ -12842,6 +12842,9 @@ structure Rule67ACostsAwardAndTaxation where
 
 def Rule67ACostsTariffCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
   (c.partyPartyFeesOrDisbursementsIncludedInBill → c.courtHasAwardedCosts) ∧
+  ((c.attorneyFeesClaimed ∨ c.appearingAttorneyFeesClaimed ∨
+      c.advocateFeesClaimed ∨ c.section34AdvocateOrdinaryAttorneyWorkClaimed) →
+    (c.courtHasAwardedCosts ∧ c.partyPartyFeesOrDisbursementsIncludedInBill)) ∧
   (c.attorneyFeesClaimed → c.attorneyFeesUnderRule70) ∧
   (c.appearingAttorneyFeesClaimed →
     (c.appearingAttorneyHasRightToAppearInSuperiorCourts ∧
@@ -12863,11 +12866,6 @@ def Rule67ACostsTariffCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
 def Rule67AScaleDeterminationCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
   c.courtHasAwardedCosts →
     c.scaleApplied = c.costsOrderScaleSpecified.getD Rule67AScale.A
-
-/-- Rule 67A(2) is a list of permissive considerations, not a condition that
-    every listed factor must be considered in every costs decision. -/
-def Rule67ARecordedCostsFactorsAreDiscretionary
-    (_c : Rule67ACostsAwardAndTaxation) : Prop := True
 
 theorem rule67a_unspecified_scale_defaults_to_scale_a
     (c : Rule67ACostsAwardAndTaxation)
@@ -13013,14 +13011,6 @@ example : ¬ Rule67AScaleDeterminationCompliant
       scaleApplied := .B } := by
   simp [Rule67AScaleDeterminationCompliant]
 
-example : Rule67ARecordedCostsFactorsAreDiscretionary
-    { rule67ACostsFixture with costsFactorsCourtMayConsider := [] } := by
-  simp [Rule67ARecordedCostsFactorsAreDiscretionary]
-
-example : Rule67ARecordedCostsFactorsAreDiscretionary
-    { rule67ACostsFixture with
-      costsFactorsCourtMayConsider := [.rule41A, .suitabilityForMagistratesCourt] } := by
-  simp [Rule67ARecordedCostsFactorsAreDiscretionary]
 
 
 
