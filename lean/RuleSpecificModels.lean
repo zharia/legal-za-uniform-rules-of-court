@@ -13501,40 +13501,76 @@ theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
   (h hrequired).2 hincarcerated
 
 structure Rule52SupremeCourtAppealCurrent2026 where
-  appealOrReservedQuestionUnderSections316To319 : Prop
-  registrarSendsOneCertifiedRecordCopyToSupremeCourtOfAppeal : Prop
-  registrarSendsOneRecordCopyToState : Prop
+  appealGrantedUnderSection316 : Prop
+  appealNotedUnderSection318 : Prop
+  reservedQuestionUnderSection319 : Prop
+  sixCopiesToSupremeCourtOfAppealForSections316Or318 : Prop
+  oneOfSixCopiesCertifiedForSections316Or318 : Prop
+  stateReceivesCopiesAsNecessaryForSections316Or318 : Prop
+  oneCertifiedCopyToSupremeCourtOfAppealForSection319 : Prop
+  oneCopyToStateForSection319 : Prop
   appellantAndStateAgreeToAbbreviatedRecord : Prop
+  abbreviatedRecordContainsOnlyAgreedSufficientParts : Prop
   abbreviatedRecordCopyCertified : Prop
   supremeCourtMayRequireWholeRecord : Prop
+  appellantRequestsRecordCopy : Prop
   appellantPaysPrescribedCopyFee : Prop
-  registrarFindsAppellantUnableToPay : Prop
-  appellantReceivesElectronicRecordCopy : Prop
+  registrarDeterminesAppellantUnableToPay : Prop
+  registrarDecisionOnInabilityIsFinal : Prop
+  appellantReceivesOrdinaryRecordCopiesForSections316Or318 : Prop
+  appellantReceivesElectronicRecordCopyForSection319 : Prop
   appellantIncarcerated : Prop
   hardCopyServedOnCorrectionalCentreHead : Prop
   correctionalCentreHeadHandsRecordToAppellant : Prop
+  trialCourtWasCircuitLocalDivision : Prop
+  recordsHeldByDivisionRegistrar : Prop
+  circuitRecordRegistrarIsCustodianDivisionRegistrar : Prop
 
 def Rule52CurrentRecordTransmissionCompliant
     (r : Rule52SupremeCourtAppealCurrent2026) : Prop :=
-  r.appealOrReservedQuestionUnderSections316To319 ∧
-    r.registrarSendsOneCertifiedRecordCopyToSupremeCourtOfAppeal ∧
-    r.registrarSendsOneRecordCopyToState ∧
-    (r.appellantAndStateAgreeToAbbreviatedRecord →
-      r.abbreviatedRecordCopyCertified) ∧
-    r.supremeCourtMayRequireWholeRecord ∧
-    (r.appellantPaysPrescribedCopyFee ∨ r.registrarFindsAppellantUnableToPay) ∧
-    r.appellantReceivesElectronicRecordCopy ∧
-    (r.appellantIncarcerated →
-      (r.hardCopyServedOnCorrectionalCentreHead ∧
-        r.correctionalCentreHeadHandsRecordToAppellant))
+  (r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318 ∨
+    r.reservedQuestionUnderSection319) ∧
+    ((r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318) →
+      (r.sixCopiesToSupremeCourtOfAppealForSections316Or318 ∧
+        r.oneOfSixCopiesCertifiedForSections316Or318 ∧
+        r.stateReceivesCopiesAsNecessaryForSections316Or318 ∧
+        (r.appellantRequestsRecordCopy →
+          (r.appellantReceivesOrdinaryRecordCopiesForSections316Or318 ∧
+            (r.appellantPaysPrescribedCopyFee ∨
+              (r.registrarDeterminesAppellantUnableToPay ∧
+                r.registrarDecisionOnInabilityIsFinal)))))) ∧
+    (r.reservedQuestionUnderSection319 →
+      (r.oneCertifiedCopyToSupremeCourtOfAppealForSection319 ∧
+        r.oneCopyToStateForSection319 ∧
+        (r.appellantAndStateAgreeToAbbreviatedRecord →
+          (r.abbreviatedRecordContainsOnlyAgreedSufficientParts ∧
+            r.abbreviatedRecordCopyCertified)) ∧
+        r.supremeCourtMayRequireWholeRecord ∧
+        (r.appellantRequestsRecordCopy →
+          (r.appellantReceivesElectronicRecordCopyForSection319 ∧
+            (r.appellantPaysPrescribedCopyFee ∨
+              (r.registrarDeterminesAppellantUnableToPay ∧
+                r.registrarDecisionOnInabilityIsFinal)))) ∧
+        (r.appellantIncarcerated →
+          (r.hardCopyServedOnCorrectionalCentreHead ∧
+            r.correctionalCentreHeadHandsRecordToAppellant)))) ∧
+    (r.trialCourtWasCircuitLocalDivision →
+      (r.recordsHeldByDivisionRegistrar ∧
+        r.circuitRecordRegistrarIsCustodianDivisionRegistrar))
 
-theorem rule52_current_record_to_sca_is_single_certified_copy
+theorem rule52_current_section319_record_has_one_certified_sca_copy
     (r : Rule52SupremeCourtAppealCurrent2026)
-    (h : Rule52CurrentRecordTransmissionCompliant r) :
-    r.registrarSendsOneCertifiedRecordCopyToSupremeCourtOfAppeal :=
-  h.2.1
+    (h : Rule52CurrentRecordTransmissionCompliant r)
+    (hreserved : r.reservedQuestionUnderSection319) :
+    r.oneCertifiedCopyToSupremeCourtOfAppealForSection319 :=
+  ((h.2.2 hreserved).1)
 
-
+theorem rule52_current_sections316_318_require_six_sca_copies
+    (r : Rule52SupremeCourtAppealCurrent2026)
+    (h : Rule52CurrentRecordTransmissionCompliant r)
+    (happeal : r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318) :
+    r.sixCopiesToSupremeCourtOfAppealForSections316Or318 :=
+  ((h.2.1 happeal).1).1
 
 /-! ## Rule 53 — current review record service and access routes under GN R.6975/2025 -/
 
