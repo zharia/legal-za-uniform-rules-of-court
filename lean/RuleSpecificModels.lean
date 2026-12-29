@@ -16046,6 +16046,30 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     reservationFeeCents := 0
     firstDayFeeCents := 0 }
 
+example : Rule69MultiplePractitionerFeesCompliant rule69ReservationFeeFixture := by
+  simp [Rule69MultiplePractitionerFeesCompliant, rule69ReservationFeeFixture]
+
+example : Rule69MultiplePractitionerFeesCompliant
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True } := by
+  simp [Rule69MultiplePractitionerFeesCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69MultiplePractitionerFeesCompliant
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := False
+      additionalPractitionerFeesOnCourtDirectedScale := True } := by
+  simp [Rule69MultiplePractitionerFeesCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69MultiplePractitionerFeesCompliant
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := False } := by
+  simp [Rule69MultiplePractitionerFeesCompliant, rule69ReservationFeeFixture]
+
 example : Rule69AppearanceFeeCompliant
     { rule69ReservationFeeFixture with
       trialAppearanceDayFee := True
