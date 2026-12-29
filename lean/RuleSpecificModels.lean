@@ -11792,10 +11792,17 @@ def Rule57AInterlocutoryApplicationCompliant (a : Rule57APOCAApplication) : Prop
 
 structure Rule58Interpleader where
   applicantExposedToTwoOrMoreAdverseClaims : Prop
+  applicantMayDeliverInterpleaderNotice : Prop
+  interpleaderNoticeDelivered : Prop
+  propertyAttachedInExecution : Prop
   sheriffActsAsApplicantForExecutionDispute : Prop
   executionCreditorActsAsClaimant : Prop
+  claimsRelateToMoney : Prop
+  claimsRelateToDeliverableThing : Prop
+  claimsRelateToImmovableProperty : Prop
   moneyPaidToRegistrar : Prop
   deliverableThingTenderedOrSecured : Prop
+  immovableTitleDeedsAvailable : Prop
   immovableTitleDeedsLodgedIfAvailable : Prop
   undertakingToSignTransferDocuments : Prop
   noticeStatesNatureOfLiabilityOrPropertyOrClaim : Prop
@@ -11804,47 +11811,88 @@ structure Rule58Interpleader where
   applicantAffidavitClaimsNoInterestBeyondCosts : Prop
   applicantAffidavitDeniesCollusion : Prop
   applicantUndertakesToAbideByCourtDirections : Prop
-  claimantProvidesServiceAddressAndEmailWhereAvailable : Prop
+  claimantDeliversParticulars : Prop
   claimantDeliversParticularsInTime : Prop
   claimantAppearsToSupportClaim : Prop
-  claimantBarredForDefault : Prop
-  courtAdjudicatesClaimOrJoinsOrStatesSpecialCase : Prop
-  interpleaderNotProperAndDismissed : Prop
-  courtMakesCostsAndExpensesOrder : Prop
+  claimantServiceAddressWithin25Kilometres : Prop
+  claimantServiceAddressSpecifiedSimultaneouslyWithParticulars : Prop
+  claimantEmailAddressAvailable : Prop
+  claimantEmailAddressSpecified : Prop
+  courtMayBarClaimantForDefault : Prop
+  courtMayAdjudicateClaimAfterEvidence : Prop
+  courtMayJoinClaimantAsDefendant : Prop
+  courtMayStateSpecialCase : Prop
+  courtMayDismissIfImproper : Prop
+  courtMayMakeCostsAndExpensesOrder : Prop
+  interpleaderNoticeIssuedByDefendant : Prop
   actionStayedPendingInterpleader : Prop
   courtOrdersOtherwiseOnApplication : Prop
 
+def Rule58InterpleaderNoticePower (i : Rule58Interpleader) : Prop :=
+  i.applicantExposedToTwoOrMoreAdverseClaims →
+    i.applicantMayDeliverInterpleaderNotice
+
+def Rule58ExecutionInterpleaderRolesCompliant
+    (i : Rule58Interpleader) : Prop :=
+  i.propertyAttachedInExecution →
+    (i.sheriffActsAsApplicantForExecutionDispute ∧
+      i.executionCreditorActsAsClaimant)
+
 def Rule58SubjectMatterSecured (i : Rule58Interpleader) : Prop :=
-  i.moneyPaidToRegistrar ∨ i.deliverableThingTenderedOrSecured ∨
-    (i.immovableTitleDeedsLodgedIfAvailable ∧ i.undertakingToSignTransferDocuments)
+  i.interpleaderNoticeDelivered →
+    ((i.claimsRelateToMoney → i.moneyPaidToRegistrar) ∧
+      (i.claimsRelateToDeliverableThing → i.deliverableThingTenderedOrSecured) ∧
+      (i.claimsRelateToImmovableProperty →
+        ((i.immovableTitleDeedsAvailable →
+            i.immovableTitleDeedsLodgedIfAvailable) ∧
+          i.undertakingToSignTransferDocuments)))
 
 def Rule58NoticeAndAffidavitCompliant (i : Rule58Interpleader) : Prop :=
-  i.noticeStatesNatureOfLiabilityOrPropertyOrClaim ∧
-    i.claimantsGivenAtLeastFifteenDaysToDeliverParticulars ∧
-    i.courtApplicationDateAtLeastFifteenDaysAfterClaimsDue ∧
-    i.applicantAffidavitClaimsNoInterestBeyondCosts ∧
-    i.applicantAffidavitDeniesCollusion ∧
-    i.applicantUndertakesToAbideByCourtDirections
+  i.interpleaderNoticeDelivered →
+    (i.noticeStatesNatureOfLiabilityOrPropertyOrClaim ∧
+      i.claimantsGivenAtLeastFifteenDaysToDeliverParticulars ∧
+      i.courtApplicationDateAtLeastFifteenDaysAfterClaimsDue ∧
+      i.applicantAffidavitClaimsNoInterestBeyondCosts ∧
+      i.applicantAffidavitDeniesCollusion ∧
+      i.applicantUndertakesToAbideByCourtDirections)
+
+def Rule58ClaimantServiceDetailsCompliant (i : Rule58Interpleader) : Prop :=
+  i.claimantDeliversParticulars →
+    (i.claimantServiceAddressWithin25Kilometres ∧
+      i.claimantServiceAddressSpecifiedSimultaneouslyWithParticulars ∧
+      (i.claimantEmailAddressAvailable →
+        i.claimantEmailAddressSpecified))
 
 def Rule58ClaimantDefaultRemedy (i : Rule58Interpleader) : Prop :=
-  (¬ i.claimantDeliversParticularsInTime ∨ ¬ i.claimantAppearsToSupportClaim) →
-    i.claimantBarredForDefault
+  (¬ i.claimantDeliversParticularsInTime ∨
+    ¬ i.claimantAppearsToSupportClaim) →
+      i.courtMayBarClaimantForDefault
 
 def Rule58CourtPowersAndStay (i : Rule58Interpleader) : Prop :=
-  (i.claimantDeliversParticularsInTime ∧ i.claimantAppearsToSupportClaim →
-    (i.courtAdjudicatesClaimOrJoinsOrStatesSpecialCase ∨
-      i.interpleaderNotProperAndDismissed)) ∧
-    (i.actionStayedPendingInterpleader ∨ i.courtOrdersOtherwiseOnApplication)
+  (i.interpleaderNoticeDelivered →
+    (i.courtMayAdjudicateClaimAfterEvidence ∧
+      i.courtMayJoinClaimantAsDefendant ∧
+      i.courtMayStateSpecialCase ∧
+      i.courtMayDismissIfImproper ∧
+      i.courtMayMakeCostsAndExpensesOrder)) ∧
+  (i.interpleaderNoticeIssuedByDefendant →
+    (i.actionStayedPendingInterpleader ∨
+      i.courtOrdersOtherwiseOnApplication))
 
 theorem rule58_claimant_particulars_minimum_period_is_fifteen_days
     (i : Rule58Interpleader)
-    (h : Rule58NoticeAndAffidavitCompliant i) :
-    i.claimantsGivenAtLeastFifteenDaysToDeliverParticulars := h.2.1
+    (h : Rule58NoticeAndAffidavitCompliant i)
+    (hNotice : i.interpleaderNoticeDelivered) :
+    i.claimantsGivenAtLeastFifteenDaysToDeliverParticulars :=
+  (h hNotice).2.1
 
 theorem rule58_execution_interpleader_treats_sheriff_as_applicant
     (i : Rule58Interpleader)
-    (h : i.sheriffActsAsApplicantForExecutionDispute) :
-    i.sheriffActsAsApplicantForExecutionDispute := h
+    (h : Rule58ExecutionInterpleaderRolesCompliant i)
+    (hAttached : i.propertyAttachedInExecution) :
+    i.sheriffActsAsApplicantForExecutionDispute ∧
+      i.executionCreditorActsAsClaimant :=
+  h hAttached
 
 
 
