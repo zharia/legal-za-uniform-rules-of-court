@@ -4088,7 +4088,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 70 Section E percentage-fee arithmetic
 **Declarations:** 3  
-**Rule/source references:** `Uniform-Rules-of-Court.md`, Rule 70 appended tariff, Section E items 1–2; `AMENDMENT_REGISTER.md`, GN R.6753/2025 tariff facts; `docs/CURRENT_RULE_SOURCE_BASELINE.md`, Rule 70 replacement tariff extraction.
+**Rule/source references:** [Rule 70 appended tariff, Section E items 1–2](../Uniform-Rules-of-Court.md); [GN R.6753/2025 tariff facts](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
 - def rule70SectionEBillDrawingFeeHundredthsOfCent (L24016)
 - def rule70SectionETaxationAttendanceFeeHundredthsOfCent (L24020)
 - theorem rule70_section_e_percentage_fees_are_exact_piecewise_amounts (L24026)
