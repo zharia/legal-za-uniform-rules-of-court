@@ -16273,7 +16273,7 @@ theorem rule70_taxation_requires_due_notice_and_ten_day_hearing_notice_unless_ex
         (t.hearingNoticeCourtDays ≥ 10 ∧
           t.hearingNoticeStatesDateTimeAndPlace ∧
           t.hearingNoticeStatesRightToBePresent)) :=
-  (h.2.2.1) hproceeds
+  (h.2.2.2.1) hproceeds
 
 theorem rule70_pre_enrolment_notice_requires_ten_day_inspection_window
     (t : Rule70TaxationNoticeProcedure)
