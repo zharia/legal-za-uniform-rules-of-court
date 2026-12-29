@@ -6994,9 +6994,8 @@ example :
       (rule17ExampleCourtDayWindow 29) = 21 := by
   decide
 
-example : ¬ (21 ≤
-    countDeadlineDays rule17CombinedSummonsResponseDeadline
-      (rule17ExampleCourtDayWindow 29)) := by
+example : ¬ (countDeadlineDays rule17CombinedSummonsResponseDeadline
+    (rule17ExampleCourtDayWindow 29) ≤ 20) := by
   decide
 
 
