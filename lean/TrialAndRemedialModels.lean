@@ -2236,14 +2236,6 @@ theorem rule64_permission_does_not_compel_authorisation :
 
 /-! ## Rule 65 — commissioners -/
 
-structure ForeignCommissioner where
-  appointedByDivision : Prop
-  appointedForAffidavitsOutsideRepublic : Prop
-
-def CommissionerEligibleForOtherDivisionEnrolment
-    (c : ForeignCommissioner) : Prop :=
-  c.appointedByDivision ∧ c.appointedForAffidavitsOutsideRepublic
-
 /-! ## Rule 66 — duration of writs -/
 
 structure ExecutionWrit where
@@ -2338,6 +2330,7 @@ structure Rule65CommissionerAppointmentAndNotice where
   personResidesWithinRepublic : Prop
   newlyAppointedAsForeignCommissioner : Prop
   eligibleForEnrolmentInOtherDivisions : Prop
+  becomesCommissionerOfHighCourt : Prop
   appointingRegistrarNotifiesAllOtherRegistrars : Prop
   nameAndAddressSentToOtherRegistrars : Prop
 
@@ -2348,7 +2341,8 @@ def Rule65CommissionerAppointmentCompliant
       c.appointedForAffidavitsOutsideRepublic ∧
       ¬ c.personResidesWithinRepublic)) ∧
   (c.appointedByHighCourtDivision ∧ c.appointedForAffidavitsOutsideRepublic →
-    (c.eligibleForEnrolmentInOtherDivisions ∧
+    (c.becomesCommissionerOfHighCourt ∧
+      c.eligibleForEnrolmentInOtherDivisions ∧
       c.appointingRegistrarNotifiesAllOtherRegistrars ∧
       c.nameAndAddressSentToOtherRegistrars)) ∧
   (c.eligibleForEnrolmentInOtherDivisions →
@@ -2367,6 +2361,14 @@ theorem rule65_appointment_confers_cross_division_enrolment
 
 /-- The appointing Division's registrar must circulate the appointee's name
     and address to registrars of all other Divisions. -/
+theorem rule65_appointment_makes_person_commissioner_of_high_court
+    (c : Rule65CommissionerAppointmentAndNotice)
+    (h : Rule65CommissionerAppointmentCompliant c)
+    (happointed : c.appointedByHighCourtDivision)
+    (hforeign : c.appointedForAffidavitsOutsideRepublic) :
+    c.becomesCommissionerOfHighCourt :=
+  (h.2.1 ⟨happointed, hforeign⟩).1
+
 theorem rule65_appointment_triggers_registrar_circulation
     (c : Rule65CommissionerAppointmentAndNotice)
     (h : Rule65CommissionerAppointmentCompliant c)
@@ -2382,6 +2384,7 @@ example : Rule65CommissionerAppointmentCompliant
        personResidesWithinRepublic := False
        newlyAppointedAsForeignCommissioner := True
        eligibleForEnrolmentInOtherDivisions := True
+       becomesCommissionerOfHighCourt := True
        appointingRegistrarNotifiesAllOtherRegistrars := True
        nameAndAddressSentToOtherRegistrars := True } :
        Rule65CommissionerAppointmentAndNotice) := by
@@ -2393,6 +2396,7 @@ example : ¬ Rule65CommissionerAppointmentCompliant
        personResidesWithinRepublic := True
        newlyAppointedAsForeignCommissioner := True
        eligibleForEnrolmentInOtherDivisions := True
+       becomesCommissionerOfHighCourt := True
        appointingRegistrarNotifiesAllOtherRegistrars := True
        nameAndAddressSentToOtherRegistrars := True } :
        Rule65CommissionerAppointmentAndNotice) := by
@@ -2404,6 +2408,7 @@ example : ¬ Rule65CommissionerAppointmentCompliant
        personResidesWithinRepublic := False
        newlyAppointedAsForeignCommissioner := False
        eligibleForEnrolmentInOtherDivisions := True
+       becomesCommissionerOfHighCourt := True
        appointingRegistrarNotifiesAllOtherRegistrars := False
        nameAndAddressSentToOtherRegistrars := True } :
        Rule65CommissionerAppointmentAndNotice) := by
