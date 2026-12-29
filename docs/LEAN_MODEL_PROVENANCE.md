@@ -3387,7 +3387,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 **Proof boundary:** captures declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Complete Rule 21 costs, Rule 22 deemed admissions/postponement, Rule 23 set-down, Rule 24 alternatives and Rule 25 pleading closure require further refinement.
 ### lean/RuleSpecificModels.lean — Rules 26–30 — barring, condonation, amendment, closure and irregularity
-**Declarations:** 41  
+**Declarations:** 45  
 **Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130).
 - def Rule26FiveCourtDaysElapsed (L8321)
 - structure Rule26BarFacts (L8338)
@@ -3411,14 +3411,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule27_rule_nisi_revival_power_is_discretionary (L8432)
 - theorem rule27_extension_or_abridgement_requires_notice_and_good_cause (L8435)
 - theorem rule27_extension_may_be_granted_after_expiry_on_good_cause (L8440)
+- def Rule28WithinCourtDays (L8509)
 - structure Rule28AmendmentProcedure (L8446)
 - def Rule28NoticeCompliant (L8464)
 - def Rule28ObjectionCompliant (L8468)
 - def Rule28UnopposedAmendmentPermitted (L8474)
 - def Rule28CourtAuthorisedAmendmentCompliant (L8478)
 - def Rule28ConsequentialAdjustmentCompliant (L8483)
+- def Rule28GeneralLeaveCompliant (L8574)
 - theorem rule28_notice_requires_particulars_and_ten_day_objection_period (L8487)
 - theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days (L8493)
+- def rule29TrialNoticeDeadlineSpecification (L8602)
+- def Rule29TrialNoticeDateTimely (L8606)
 - structure Rule29PleadingsClosureFacts (L8499)
 - def Rule29PleadingsClosed (L8513)
 - def Rule29TrialNoticeCompliant (L8520)
