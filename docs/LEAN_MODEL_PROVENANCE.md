@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 29 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 3548 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 3558 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -14,7 +14,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CriminalAndTariffModels.lean | 196 |
 | lean/ScheduleFormCatalogue.lean | 195 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **3548** |
+| **Total** | **3558** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -4184,8 +4184,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_section_e_percentage_fees_are_exact_piecewise_amounts (L25453)
 **Proof boundary:** Section E item 1 is represented as exactly 11% of the applicable attorney-fee base (fees as charged when untaxed, or allowed on taxation when taxed). Item 2 is represented as 11% of the first R10,000 or portion, 6% of the next R10,000 or portion, and 3% of the balance. Values are retained in hundredths of a cent, so no rounding convention absent from the source is invented. Boundary evaluations cover zero, both bracket transitions, and amounts immediately beyond each transition.
 ### lean/SouthAfricanUniformRules.lean — Rules 1–6 foundational and service models
-**Declarations:** 218  
-**Rule/source references:** [Uniform Rules transcription, Rules 1–6](../Uniform-Rules-of-Court.md); [Rule 4 clause-closure audit](RULE4_SERVICE_COMPLETION_AUDIT.md)
+**Declarations:** 228  
+**Rule/source references:** [Uniform Rules transcription, Rules 1–6](../Uniform-Rules-of-Court.md); [Rule 4 clause-closure audit](RULE4_SERVICE_COMPLETION_AUDIT.md); [Rule 5 edictal-citation audit](RULE5_EDICTAL_CITATION_AUDIT.md)
 - inductive LegalInstrument (L20)
 - inductive ApplicationInitiator (L28)
 - inductive Summons (L34)
@@ -4404,3 +4404,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule4_personal_service_via_like_representative (L1468)
 - theorem rule4_preferred_service_window_includes_0700 (L1472)
 - theorem rule4_preferred_service_window_excludes_1900 (L1476)
+- structure Rule5InstitutingProcessApplication (L1491)
+- def Rule5LeaveRequired (L1510)
+- def ValidRule5InstitutingProcessApplication (L1513)
+- theorem rule5_instituting_process_abroad_requires_leave (L1532)
+- theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries (L1540)
+- theorem rule5_publication_requires_form_and_registrar_approval_and_signature (L1553)
+- inductive Rule5OtherDocumentLeaveRoute (L1567)
+- structure Rule5OtherDocumentForeignService (L1572)
+- def ValidRule5OtherDocumentForeignService (L1582)
+- theorem rule5_hearing_request_for_other_document_needs_no_filed_papers (L1595)
