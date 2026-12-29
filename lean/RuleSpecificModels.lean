@@ -13497,6 +13497,7 @@ def Rule51CurrentNoticeServiceCompliant (a : Rule51CriminalAppealCurrent2026) : 
     a.addressForServiceProvided) ∧
   (a.registeredPostUsed →
     (a.noOtherMeansAvailable ∧ a.addressForServiceProvided)) ∧
+  (a.noOtherMeansAvailable → a.registeredPostUsed) ∧
   (a.noticeServedThroughEJustice ∨ a.noticeServedByEmail ∨
     a.noticeServedBySheriffOrStateAuthorisedPerson ∨ a.registeredPostUsed)
 
