@@ -19423,3 +19423,44 @@ example : Rule48CostsDiscretionAvailable
   simp [Rule48CostsDiscretionAvailable, rule48TaxationDefault]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 49(6)(a) — respondent's cross-appeal set-down fallback -/
+
+namespace SouthAfricanUniformRules
+
+structure Rule49RespondentCrossAppealSetDown2026 where
+  respondentAppliesToSetDownCrossAppeal : Prop
+  respondentHasNotedCrossAppeal : Prop
+  appellantFailedToApplyWithinSixtyDays : Prop
+  respondentAppliesWithinTenDaysAfterExpiry : Prop
+
+def ValidRule49RespondentCrossAppealSetDown2026
+    (s : Rule49RespondentCrossAppealSetDown2026) : Prop :=
+  s.respondentAppliesToSetDownCrossAppeal →
+    (s.respondentHasNotedCrossAppeal ∧
+      s.appellantFailedToApplyWithinSixtyDays ∧
+      s.respondentAppliesWithinTenDaysAfterExpiry)
+
+example : ValidRule49RespondentCrossAppealSetDown2026
+    ({ respondentAppliesToSetDownCrossAppeal := True
+       respondentHasNotedCrossAppeal := True
+       appellantFailedToApplyWithinSixtyDays := True
+       respondentAppliesWithinTenDaysAfterExpiry := True } : Rule49RespondentCrossAppealSetDown2026) := by
+  simp [ValidRule49RespondentCrossAppealSetDown2026]
+
+example : ¬ ValidRule49RespondentCrossAppealSetDown2026
+    ({ respondentAppliesToSetDownCrossAppeal := True
+       respondentHasNotedCrossAppeal := False
+       appellantFailedToApplyWithinSixtyDays := True
+       respondentAppliesWithinTenDaysAfterExpiry := True } : Rule49RespondentCrossAppealSetDown2026) := by
+  simp [ValidRule49RespondentCrossAppealSetDown2026]
+
+example : ¬ ValidRule49RespondentCrossAppealSetDown2026
+    ({ respondentAppliesToSetDownCrossAppeal := True
+       respondentHasNotedCrossAppeal := True
+       appellantFailedToApplyWithinSixtyDays := True
+       respondentAppliesWithinTenDaysAfterExpiry := False } : Rule49RespondentCrossAppealSetDown2026) := by
+  simp [ValidRule49RespondentCrossAppealSetDown2026]
+
+end SouthAfricanUniformRules
