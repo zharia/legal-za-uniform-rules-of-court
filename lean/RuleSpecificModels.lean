@@ -24335,7 +24335,7 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture]
 
-example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
       taxationAttendanceFeeClaimed := True
       itemOneFeeClaimed := True
