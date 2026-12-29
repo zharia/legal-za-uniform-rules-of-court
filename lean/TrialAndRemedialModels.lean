@@ -3041,8 +3041,12 @@ def ValidRule39RecordCertificationAndTranscript
   (r.transcriptionRequiredByCourtJudgeOrAppealingParty →
     (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
       r.transcriptFiledWithRegistrar ∧ r.shorthandOrMechanicalRecordAlsoFiled)) ∧
+  ((r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
+      ¬ r.courtOrdersTranscriptIncorrectOrOtherwise) →
+    r.transcriptDeemedCorrect) ∧
   (r.transcriptDeemedCorrect →
-    (r.transcriptPrepared ∧ ¬ r.courtOrdersTranscriptIncorrectOrOtherwise)) ∧
+    (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
+      ¬ r.courtOrdersTranscriptIncorrectOrOtherwise)) ∧
   (r.partyAppliesInWritingThroughRegistrarToJudge →
     (r.judgeOrdersTranscriptionOnPartyApplication →
       (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
