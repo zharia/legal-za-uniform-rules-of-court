@@ -8816,17 +8816,22 @@ structure Rule43MatrimonialInterimRelief where
   applicantAddressWithin25Km : Prop
   applicantEmailAddressAvailable : Prop
   applicantEmailAddressProvided : Prop
-  sheriffServesOrAttorneyOfRecordServed : Prop
+  respondentRepresentedByAttorney : Prop
+  sheriffServesApplication : Prop
+  attorneyOfRecordServedInsteadOfSheriff : Prop
   respondentReplyWithinTenDays : Prop
   respondentReplySigned : Prop
   respondentAddressWithin15Km : Prop
   respondentAutomaticallyBarredOnDefault : Prop
-  registrarBringsMatterForSummaryHearing : Prop
-  hearingNoticeTenDaysUnlessRespondentInDefault : Prop
+  registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod : Prop
+  applicantGivenTenDaysHearingNotice : Prop
+  respondentInDefault : Prop
+  respondentGivenTenDaysHearingNotice : Prop
   courtMayHearEvidenceAsConsidersNecessary : Prop
   courtMayDismissApplicationOrMakeOrderAsDeemsFit : Prop
   materialChangeOrCostsContributionInadequate : Prop
   courtMayVaryDecisionOnSameProcedure : Prop
+  variationUsesSameProcedure : Prop
 
 def Rule43ReliefWithinScope (a : Rule43MatrimonialInterimRelief) : Prop :=
   a.spouseApplicant ∧
@@ -8839,7 +8844,9 @@ def Rule43ApplicationCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
     a.swornDeclarationStatesReliefAndGrounds ∧ a.Form17NoticeDelivered ∧
     a.applicationAndNoticeSigned ∧ a.applicantAddressWithin25Km ∧
     (a.applicantEmailAddressAvailable → a.applicantEmailAddressProvided) ∧
-    a.sheriffServesOrAttorneyOfRecordServed
+    (a.sheriffServesApplication ∨
+      (a.respondentRepresentedByAttorney ∧
+        a.attorneyOfRecordServedInsteadOfSheriff))
 
 def Rule43RespondentReplyCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
   a.respondentReplyWithinTenDays ∧ a.respondentReplySigned ∧
@@ -8849,8 +8856,9 @@ def Rule43DefaultBar (a : Rule43MatrimonialInterimRelief) : Prop :=
   ¬ a.respondentReplyWithinTenDays → a.respondentAutomaticallyBarredOnDefault
 
 def Rule43HearingCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
-  a.registrarBringsMatterForSummaryHearing ∧
-    a.hearingNoticeTenDaysUnlessRespondentInDefault
+  a.registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod ∧
+    a.applicantGivenTenDaysHearingNotice ∧
+    (a.respondentInDefault ∨ a.respondentGivenTenDaysHearingNotice)
 
 /-- Rule 43(5) and (6) confer judicial powers; they do not compel the court
 to hear evidence, grant relief, or vary an earlier decision in every case. -/
@@ -8862,7 +8870,8 @@ def Rule43CourtDiscretionAvailable (a : Rule43MatrimonialInterimRelief) : Prop :
 
 def Rule43VariationPermitted (a : Rule43MatrimonialInterimRelief) : Prop :=
   a.materialChangeOrCostsContributionInadequate ∧
-    a.courtMayVaryDecisionOnSameProcedure
+    a.courtMayVaryDecisionOnSameProcedure ∧
+    a.variationUsesSameProcedure
 
 theorem rule43_respondent_reply_due_within_ten_days
     (a : Rule43MatrimonialInterimRelief)
@@ -8874,7 +8883,7 @@ theorem rule43_material_change_allows_variation
     (h : Rule43CourtDiscretionAvailable a)
     (hchange : a.materialChangeOrCostsContributionInadequate) :
     Rule43VariationPermitted a := by
-  exact ⟨hchange, h.2.2 hchange⟩
+  exact ⟨hchange, h.2.2 hchange, a.variationUsesSameProcedure⟩
 
 theorem rule43_6_variation_requires_material_change_or_inadequate_contribution
     (a : Rule43MatrimonialInterimRelief)
