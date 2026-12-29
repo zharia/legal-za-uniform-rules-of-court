@@ -910,3 +910,6 @@ Rule 46(4)(a) sheriff-entry/locksmith refinement passed Lean in run #52503595350
 
 
 Rule 47 and Rule 47A now have positive/negative regression coverage for each encoded route, including the optional-not-automatic court application, reasonable-time remedy, registrar amount/form/increase powers and legal-aid exemption/court-direction exception. Rule 47 remains partial. Sole source: `Uniform-Rules-of-Court.md:4690–4735`. Provenance total now 3,087; Lean/Pages validation pending.
+
+
+Rule 48 now has an integrated positive/negative regression matrix for notice, stated case/R100 threshold, optional submissions/report sequence, new-ground scope, further-information circulation, judicial powers and costs discretion. Source: `Uniform-Rules-of-Court.md:4723–4795` only. Rule 48 remains partial pending source-version proof within existing documentation, Rule 70 interaction review and independent legal review. Provenance total 3,088; validation pending.
