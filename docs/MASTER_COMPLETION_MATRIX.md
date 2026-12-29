@@ -408,3 +408,18 @@ Added further positive/negative boundary coverage for the section 315(3) record 
 - [x] Updated exact declaration inventory to 3,248 across seven modules and indexed exact source line references.
 - [ ] Validate the integrated Lean and Pages/source/provenance/browser pipelines.
 - [ ] Remaining tariff work: Section A item 10 Rule 69 cross-reference; Section A item 11 travel/waiting and conveyance; Section D item 3 telephone charges and item 5 testimony; Section D item 6 Rule 67A uplift; Section E items 1–3 including percentages, certification, denial and minimum fees; full amendment/current-rate reconciliation; independent review. No external source added.
+
+
+## Rule 70 appended tariff — variable and bill-of-costs conditions — 29 December 2026
+
+- [x] Formalised Section A item 11 travel/waiting remuneration: necessary time, taxing-officer fairness/reasonableness discretion, attorney/candidate quarter-hour caps, and necessary reasonable conveyance.
+- [x] Formalised Section D item 3 telephone charges as actual cost plus attorney R140 or candidate attorney R43 for every five minutes or part; added minute-unit rounding and arithmetic regressions.
+- [x] Formalised Section D item 5 testimony expenses as fair, reasonable and duly incurred where witness fees are allowed; preparation fees require a court order or consent of all interested parties.
+- [x] Formalised Section D item 6's 15% uplift only where a Rule 67A(4)(a) costs order exists and the increase is allowed at taxation.
+- [x] Formalised Section E item 1's 11% bill-drawing fee with the source's taxed/untaxed base distinction and required bill preparation, necessary copies and settlement attendance.
+- [x] Formalised Section E item 2's additional progressive 11%/6%/3% taxation-attendance bands and the first/second R10,000 caps.
+- [x] Formalised Section E item 3 certificate requirements for third-party bill drafting; conditional refusal to tax; denial of items 1 and 2 only on the source's party-and-party bill defects plus a strictly greater-than-20% item-count or total-amount threshold; and the R322 minimum for each of items 1 and 2.
+- [x] Added regression tests for five-minute rounding, attorney/candidate exclusivity, travel caps, phone arithmetic, witness preparation, the 15% uplift, taxation fee conditions, exact 20% boundary and minimum fee.
+- [x] Updated exact Lean declaration inventory to 3,253 across seven modules.
+- [ ] Validate the integrated Lean build and Pages/source/provenance/browser pipelines; repair any failures.
+- [ ] Rule 70 remains Partial: independent item-by-item audit of the complete tariff transcription, Section A item 10 cross-reference and Section B note precedence, amendment/current-rate proof (including the 2025 tariff changes), omitted entries and independent legal review remain outstanding. The source's ellipsis at Section D item 4 is deliberately preserved, not filled by inference. No external source introduced.
