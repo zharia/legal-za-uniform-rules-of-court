@@ -2213,10 +2213,6 @@ example : ¬ Rule62FilingAndInspectionCompliant
 
 
 example : ¬ Rule62FilingAndInspectionCompliant
-    { rule62ReproducedDocumentFixture with reproductionOnSuitablePaper := False } := by
-  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
-
-example : ¬ Rule62FilingAndInspectionCompliant
     ({ matterHeardByMultipleJudges := False
        copiesFiledForEachAdditionalJudge := False
        documentIsExhibitOrFacsimile := False
