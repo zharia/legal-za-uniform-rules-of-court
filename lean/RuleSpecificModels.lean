@@ -24688,7 +24688,7 @@ theorem rule70_tariff_work_scope_requires_item_specific_work
       (w.sectionB2NecessaryDocumentFeeClaimed →
         w.sectionB2DocumentIsNecessary) :=
   ⟨fun hs => (h.2.1 hs).2,
-    h.2.2.2.2.2.2.2.2.1,
+    h.2.2.2.1,
     fun hb => (h.2.2.2.2.2.2.1 hb).1⟩
 
 example : ¬ Rule70AttorneyTariffWorkScopeCompliant
