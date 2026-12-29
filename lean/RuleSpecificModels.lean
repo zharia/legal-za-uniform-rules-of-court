@@ -9881,9 +9881,11 @@ structure Rule45ExecutionWrit where
   costsAgreedInWritingInFixedSum : Prop
   specifiedUntaxedCostsIncludedConditionally : Prop
   originalAllocatedBillLodgedWithSheriffBeforeSale : Prop
+  untaxedCostsExcludedFromAccountAndDistributionPlan : Prop
   sheriffProceedsForthwith : Prop
   sheriffProceedsToDwellingEmploymentOrBusiness : Prop
   sheriffDemandsSatisfaction : Prop
+  executionSatisfiedOnDemand : Prop
   sheriffDemandsMovablePropertyBePointedOut : Prop
   debtorPointsOutSufficientMovables : Prop
   sheriffSearchesIfNoPropertyPointedOut : Prop
@@ -9908,8 +9910,10 @@ def Rule45WritIssueCompliant (w : Rule45ExecutionWrit) : Prop :=
       w.specifiedUntaxedCostsIncludedConditionally)
 
 def Rule45CostsDistributionCompliant (w : Rule45ExecutionWrit) : Prop :=
-  w.specifiedUntaxedCostsIncludedConditionally →
-    (w.costsTaxed ∨ w.originalAllocatedBillLodgedWithSheriffBeforeSale)
+  (w.specifiedUntaxedCostsIncludedConditionally ∧
+    ¬ w.costsTaxed ∧
+    ¬ w.originalAllocatedBillLodgedWithSheriffBeforeSale →
+      w.untaxedCostsExcludedFromAccountAndDistributionPlan)
 
 def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
   w.sheriffProceedsForthwith ∧
@@ -9918,9 +9922,10 @@ def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
     (¬ w.creditorGivesDifferentAssetLocationInstructions →
       w.sheriffProceedsToDwellingEmploymentOrBusiness) ∧
     w.sheriffDemandsSatisfaction ∧
-    w.sheriffDemandsMovablePropertyBePointedOut ∧
-    (w.debtorPointsOutSufficientMovables ∨ w.sheriffSearchesIfNoPropertyPointedOut) ∧
-    w.propertyInventoried ∧
+    (¬ w.executionSatisfiedOnDemand →
+      (w.sheriffDemandsMovablePropertyBePointedOut ∧
+        (w.debtorPointsOutSufficientMovables ∨ w.sheriffSearchesIfNoPropertyPointedOut) ∧
+        w.propertyInventoried)) ∧
     (¬ w.satisfactionDemandedFromDebtorPersonally →
       (w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered))
 
@@ -9965,6 +9970,8 @@ def Rule45MovableSaleCompliant (s : Rule45MovableSale) : Prop :=
       (s.saleSubjectToRule58 ∧ s.saleByPublicAuctionWherePracticable ∧ s.highestBidder ∧
         s.dueAdvertisementByExecutionCreditor ∧ s.atLeastFifteenDaysFromSeizure ∧
         s.auctionCompliesWithConsumerProtectionAct)) ∧
+    (s.electronicPlatformUsedSimultaneouslyWithPhysicalAuction →
+      (¬ s.perishables ∧ s.saleByPublicAuctionWherePracticable)) ∧
     s.sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale
 
 theorem rule45_sale_requires_fifteen_day_notice_to_other_sheriffs
