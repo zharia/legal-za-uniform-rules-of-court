@@ -826,6 +826,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule30ADefaultNotice (L1827)
 - def ValidRule30ADefaultNotice (L1835)
 - theorem rule30A_application_gateway_requires_ten_elapsed_days (L1842)
+- theorem rule30A_default_notice_must_be_given_by_another_party_to_the_defaulting_party (L1855)
 - inductive Rule30ARelief (L1848)
 - structure Rule30AApplicationOutcome (L1854)
 - def ValidRule30AApplicationOutcome (L1861)
