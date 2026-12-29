@@ -293,3 +293,8 @@ The current appeal models have been reconciled to the amendment clauses already 
 - **Rule 52:** sections 316/318 retain six copies to the SCA (one certified) and State copies as considered necessary, with appellant copies subject to fee/registrar poverty determination. The substituted section 319 reserved-question route requires one certified record copy to the SCA and one to the State; an abbreviated record requires appellant/State agreement, and the SCA may call for the whole record. The appellant may obtain an electronic copy subject to fee/poverty determination; an incarcerated appellant receives a hard copy through the correctional-centre head. The Circuit Local Division registrar definition is separately modelled.
 
 No source beyond the Uniform Rules transcription and GN R.6975/2025 already directly listed in the repository's source documentation has been added.
+
+
+## Rules 59–61 — source-to-model audit boundary
+
+The Rule 59–61 model refinement uses only the supplied transcription at `Uniform-Rules-of-Court.md:5735–5810`. Its printed amendment annotations are retained as annotations, not treated as independently verified Gazette-page evidence. No external case law, commentary, Gazette page, website or other source has been added to this rule-by-rule source proofing pass.
