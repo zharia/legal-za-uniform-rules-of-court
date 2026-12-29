@@ -1556,3 +1556,16 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 ### Rule 67A(1)(c) — section 34 advocate qualification and work classification
 
 The section 34(2)(a)(ii) exception is now represented with two independent source conditions: the advocate must fall within the described section 34 category, and the particular work must be work ordinarily performed by an attorney. Only then does the claimed fee route to Rule 70. Added positive and negative regressions, including a negative case where the advocate qualifies but the work does not. Sole source remains Rule 67A(1)(c) and its reproduced section 34 cross-reference in `Uniform-Rules-of-Court.md`; no external source was added. Lean validation is pending in run #52566629936 after code commit `583a674b99abc3f703efbdb2fcf74bda513bb2b2`; provenance line refresh is `26c741e5c996a3f69251dd64f9d507866275edf9`.
+
+
+## Rule 68 — request-triggered 90-court-day deadline correction — 29 December 2026
+
+- [x] Reconciled Rule 68(3)(b) with Rule 1's directly reproduced definition: the 90-day period is a court-day period, not a calendar-day period.
+- [x] Renamed the elapsed-time field from `calendarDaysFromAccountToTaxationRequest` to `courtDaysFromAccountToTaxationRequest`.
+- [x] Corrected the trigger: the 90-day constraint applies only if a taxation request is actually made. Merely rendering an account does not require it to be taxed within 90 days.
+- [x] The request predicate now requires both a rendered account and no more than 90 elapsed court days. The theorem returns both requirements.
+- [x] Retained the separate date-based Rule 68 deadline specification, which already uses the Rule 1 court-day specification, and its explicit 90-court-day expiry witness.
+- [x] Added positive/negative tests for a request on day 90, a request on day 91, no request after an account has been rendered, and a purported request without a rendered account.
+- [ ] Integrated Lean and Pages/provenance validation pending after code commit `44f1eaf1fd3e0b63eb0204c506ff9e78bfe7ffb1`, court-day field rename commit `79318330c7ae628862718627fe137fdf495ac630`, and provenance refresh `0a1588597f9267a180bc29952bfd3a4ee822dc6c`.
+- [ ] Rule 68 remains Partial: complete tariff items 1–17, all sub-item exceptions, amendment-chain proof and independent review remain outstanding.
+- [ ] Sole sources: Rule 68(1)–(3) and tariff in `Uniform-Rules-of-Court.md`, plus Rule 1's definition of “court day” in that same file. No outside source introduced.
