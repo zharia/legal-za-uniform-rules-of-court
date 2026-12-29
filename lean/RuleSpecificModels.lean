@@ -8447,17 +8447,9 @@ theorem rule26_counted_days_do_not_exceed_calendar_days
   exact Nat.le_add_right _ _
 
 def Rule27ExtensionNormativeForce : NormativeForce := .discretionary
-def Rule27CondonationNormativeForce : NormativeForce := .discretionary
-def Rule27RuleNisiRevivalNormativeForce : NormativeForce := .discretionary
 
 theorem rule27_extension_power_is_discretionary :
     Rule27ExtensionNormativeForce = .discretionary := rfl
-
-theorem rule27_condonation_power_is_discretionary :
-    Rule27CondonationNormativeForce = .discretionary := rfl
-
-theorem rule27_rule_nisi_revival_power_is_discretionary :
-    Rule27RuleNisiRevivalNormativeForce = .discretionary := rfl
 
 structure Rule28AmendmentCostConsequence where
   noticeOfAmendmentGiven : Prop
