@@ -15168,6 +15168,65 @@ def Rule41AMediationSettlementAndFeesCompliant
     (m.settlementReached → m.settlementRule41AppliesMutatisMutandis) ∧
     m.mediatorFeesSharedEquallyUnlessAgreedOtherwise
 
+
+
+/-! ## Rule 41A regression fixtures for timing, participation and suspension -/
+
+def rule41AMediationDefault : Rule41AMediationProcess2025 :=
+  { partiesAgreeToMediate := False
+    judgmentAlreadyGiven := False
+    judgeOrCaseManagementJudgeDirectsConsideration := False
+    trialOrOpposedApplicationAlreadyCommenced := False
+    leaveOfCourtObtained := False
+    jointSignedElectionMinuteDelivered := False
+    agreementToMediateEnteredBeforeCommencement := False
+    proceduralTimeLimitsSuspendedFromMinuteToConclusion := False
+    partyAppliesToLiftAbusedSuspension := False
+    courtConsidersApplicationToLiftSuspension := False
+    mediationConcludedWithinThirtyDays := False
+    courtExtendsForGoodCause := False
+    partiesShowGoodCauseForExtension := False
+    multiplePartiesSomeDeclineMediation := False
+    willingPartiesProceedDespiteOtherRefusal := False
+    timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := False
+    multipleIssuesSomeReferredSomeRemainLitigation := False
+    unresolvedIssuesProceedToLitigation := False
+    communicationsConfidentialAndInadmissible := False
+    legalOrDiscoveryOrPartyAgreementExceptionApplies := False
+    communicationsDisclosedOrAdmittedInEvidence := False
+    mediationActuallyConcluded := False
+    mediationConcludedBeforeThirtyDays := False
+    completionNoticeGivenToRegistrarAndAllOtherParties := False
+    suspensionLapsesAtActualOrDeemedCompletion := False
+    extensionOrderNoticeGivenToAllWithinFiveDays := False
+    suspensionRemainsDuringExtendedPeriod := False
+    suspensionLapsesAtExtendedCompletion := False
+    jointMinuteByPartiesAndMediatorWithinFiveDays := False
+    jointMinuteRecordsFullPartialOrFailedOutcome := False
+    jointMinuteIdentifiesAgreedIssuesNotRequiringCourtHearing := False
+    jointMinuteFiledWithRegistrar := False
+    withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
+    settlementReached := False
+    settlementRule41AppliesMutatisMutandis := False
+    mediatorFeesSharedEquallyUnlessAgreedOtherwise := False }
+
+def rule41AMediationNoticeDefault : Rule41AMediationElectionNotice2025 :=
+  { newActionOrApplication := False
+    plaintiffOrApplicantNoticeServedWithInitiatingProcess := False
+    initiatingNoticeServedOnEachDefendantOrRespondent := False
+    plaintiffOrApplicantStatesAgreementOrOpposition := False
+    plaintiffNoticeSubstantiallyForm27 := False
+    plaintiffNoticeReasonsClearlyAndConciselyStated := False
+    defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit := False
+    defendantNoticeServedOnEachPlaintiffOrApplicantOrAttorney := False
+    defendantOrRespondentStatesAgreementOrOpposition := False
+    defendantNoticeSubstantiallyForm27 := False
+    defendantNoticeReasonsClearlyAndConciselyStated := False
+    urgentApplication := False
+    courtDispensesWithNoticeRequirements := False
+    noticesAreWithoutPrejudice := False
+    noticesNotFiledWithRegistrar := False }
+
 theorem rule41a_mediation_after_trial_start_requires_leave
     (m : Rule41AMediationProcess2025)
     (h : Rule41AMediationCommencementCompliant m)
@@ -18230,5 +18289,144 @@ example : ¬ Rule41AMediationReferralPermitted
        settlementRule41AppliesMutatisMutandis := False
        mediatorFeesSharedEquallyUnlessAgreedOtherwise := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationReferralPermitted]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 41A timing, election, extension, confidentiality and settlement regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule41AMediationElectionNotice2025 rule41AMediationNoticeDefault := by
+  simp [ValidRule41AMediationElectionNotice2025, rule41AMediationNoticeDefault]
+
+example : ¬ ValidRule41AMediationElectionNotice2025
+    ({ rule41AMediationNoticeDefault with
+       newActionOrApplication := True
+       plaintiffOrApplicantNoticeServedWithInitiatingProcess := True
+       initiatingNoticeServedOnEachDefendantOrRespondent := False
+       plaintiffOrApplicantStatesAgreementOrOpposition := True
+       plaintiffNoticeSubstantiallyForm27 := True
+       plaintiffNoticeReasonsClearlyAndConciselyStated := True
+       defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit := True
+       defendantNoticeServedOnEachPlaintiffOrApplicantOrAttorney := True
+       defendantOrRespondentStatesAgreementOrOpposition := True
+       defendantNoticeSubstantiallyForm27 := True
+       defendantNoticeReasonsClearlyAndConciselyStated := True
+       noticesAreWithoutPrejudice := True
+       noticesNotFiledWithRegistrar := True }) := by
+  simp [ValidRule41AMediationElectionNotice2025, rule41AMediationNoticeDefault]
+
+example : Rule41AMediationCommencementCompliant rule41AMediationDefault := by
+  simp [Rule41AMediationCommencementCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationCommencementCompliant
+    ({ rule41AMediationDefault with partiesAgreeToMediate := True }) := by
+  simp [Rule41AMediationCommencementCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationSuspensionAndDurationCompliant rule41AMediationDefault := by
+  simp [Rule41AMediationSuspensionAndDurationCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationSuspensionAndDurationCompliant
+    ({ rule41AMediationDefault with
+       partiesAgreeToMediate := True
+       proceduralTimeLimitsSuspendedFromMinuteToConclusion := False }) := by
+  simp [Rule41AMediationSuspensionAndDurationCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationMultiplePartyAndIssueCompliant
+    ({ rule41AMediationDefault with
+       multiplePartiesSomeDeclineMediation := True
+       willingPartiesProceedDespiteOtherRefusal := True
+       timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := True }) := by
+  simp [Rule41AMediationMultiplePartyAndIssueCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationMultiplePartyAndIssueCompliant
+    ({ rule41AMediationDefault with
+       multiplePartiesSomeDeclineMediation := True
+       willingPartiesProceedDespiteOtherRefusal := True
+       timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := False }) := by
+  simp [Rule41AMediationMultiplePartyAndIssueCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationConfidentialityCompliant
+    ({ rule41AMediationDefault with
+       communicationsConfidentialAndInadmissible := True }) := by
+  simp [Rule41AMediationConfidentialityCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationConfidentialityCompliant
+    ({ rule41AMediationDefault with
+       communicationsDisclosedOrAdmittedInEvidence := True }) := by
+  simp [Rule41AMediationConfidentialityCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationConfidentialityCompliant
+    ({ rule41AMediationDefault with
+       legalOrDiscoveryOrPartyAgreementExceptionApplies := True
+       communicationsDisclosedOrAdmittedInEvidence := True }) := by
+  simp [Rule41AMediationConfidentialityCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationCompletionAndMinuteCompliant
+    ({ rule41AMediationDefault with
+       suspensionLapsesAtActualOrDeemedCompletion := True }) := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationCompletionAndMinuteCompliant
+    ({ rule41AMediationDefault with
+       courtExtendsForGoodCause := True
+       partiesShowGoodCauseForExtension := True
+       suspensionLapsesAtActualOrDeemedCompletion := True }) := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationCompletionAndMinuteCompliant
+    ({ rule41AMediationDefault with
+       courtExtendsForGoodCause := True
+       partiesShowGoodCauseForExtension := True
+       extensionOrderNoticeGivenToAllWithinFiveDays := True
+       suspensionRemainsDuringExtendedPeriod := True }) := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationCompletionAndMinuteCompliant
+    ({ rule41AMediationDefault with
+       courtExtendsForGoodCause := True
+       partiesShowGoodCauseForExtension := True
+       extensionOrderNoticeGivenToAllWithinFiveDays := True
+       suspensionRemainsDuringExtendedPeriod := False }) := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationCompletionAndMinuteCompliant
+    ({ rule41AMediationDefault with
+       mediationActuallyConcluded := True
+       mediationConcludedBeforeThirtyDays := True
+       completionNoticeGivenToRegistrarAndAllOtherParties := True
+       suspensionLapsesAtActualOrDeemedCompletion := True
+       jointMinuteByPartiesAndMediatorWithinFiveDays := True
+       jointMinuteRecordsFullPartialOrFailedOutcome := True
+       jointMinuteIdentifiesAgreedIssuesNotRequiringCourtHearing := True
+       jointMinuteFiledWithRegistrar := True }) := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationCompletionAndMinuteCompliant
+    ({ rule41AMediationDefault with
+       mediationActuallyConcluded := True
+       mediationConcludedBeforeThirtyDays := True
+       completionNoticeGivenToRegistrarAndAllOtherParties := False
+       suspensionLapsesAtActualOrDeemedCompletion := True
+       jointMinuteByPartiesAndMediatorWithinFiveDays := True
+       jointMinuteRecordsFullPartialOrFailedOutcome := True
+       jointMinuteIdentifiesAgreedIssuesNotRequiringCourtHearing := True
+       jointMinuteFiledWithRegistrar := True }) := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationSettlementAndFeesCompliant
+    ({ rule41AMediationDefault with
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True }) := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationSettlementAndFeesCompliant
+    ({ rule41AMediationDefault with
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+       settlementReached := True
+       settlementRule41AppliesMutatisMutandis := False
+       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True }) := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 end SouthAfricanUniformRules
