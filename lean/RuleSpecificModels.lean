@@ -14332,6 +14332,7 @@ structure Rule53ReviewRecordAccessCurrent2026 where
   applicantFurnishesPortionsThroughEJustice : Prop
   applicantFurnishesPortionsByEmail : Prop
   applicantLodgesHardCopyPortionsWithRegistrar : Prop
+  transcriptionCostsIncurred : Prop
   transcriptionCostsBorneByApplicant : Prop
   transcriptionCostsCostsInCause : Prop
 
@@ -14365,7 +14366,8 @@ def Rule53CurrentApplicantRecordPortionsCompliant
 
 def Rule53CurrentTranscriptionCostsCompliant
     (r : Rule53ReviewRecordAccessCurrent2026) : Prop :=
-  r.transcriptionCostsBorneByApplicant ∧ r.transcriptionCostsCostsInCause
+  r.transcriptionCostsIncurred →
+    (r.transcriptionCostsBorneByApplicant ∧ r.transcriptionCostsCostsInCause)
 
 theorem rule53_current_record_dispatch_due_within_fifteen_days
     (r : Rule53ReviewRecordAccessCurrent2026)
@@ -14380,6 +14382,62 @@ theorem rule53_current_operative_ejustice_record_is_accessed_through_system
     r.recordMadeAvailableThroughEJustice :=
   (h.1 ⟨hejustice, haccess⟩)
 
+
+
+/-! Rule 53(3)(c): the transcription-cost allocation applies only where costs are incurred. -/
+
+def rule53CurrentRecordAccessFixture : Rule53ReviewRecordAccessCurrent2026 :=
+  { reviewNoticeServedOnDecisionMaker := False
+    reviewNoticeServedOnAffectedParties := False
+    recordSentToRegistrarWithinFifteenDays := False
+    reasonsSentWithRecord := False
+    decisionMakerNotifiesApplicantOfDispatch := False
+    eJusticeOperational := False
+    applicantOrRepresentativeHasEJusticeAccess := False
+    recordMadeAvailableThroughEJustice := False
+    applicantOrRepresentativeHasChosenEmailAddress := False
+    recordSentToEmailAddress := False
+    hardCopyRecordMadeAvailable := False
+    prescribedCopyChargePaid := False
+    applicantMustFurnishRelevantRecordPortions := False
+    applicantFurnishesPortionsThroughEJustice := False
+    applicantFurnishesPortionsByEmail := False
+    applicantLodgesHardCopyPortionsWithRegistrar := False
+    transcriptionCostsIncurred := False
+    transcriptionCostsBorneByApplicant := False
+    transcriptionCostsCostsInCause := False }
+
+theorem rule53_current_transcription_costs_are_allocated_if_incurred
+    (r : Rule53ReviewRecordAccessCurrent2026)
+    (h : Rule53CurrentTranscriptionCostsCompliant r)
+    (hCosts : r.transcriptionCostsIncurred) :
+    r.transcriptionCostsBorneByApplicant ∧ r.transcriptionCostsCostsInCause :=
+  h hCosts
+
+example : Rule53CurrentTranscriptionCostsCompliant
+    rule53CurrentRecordAccessFixture := by
+  simp [Rule53CurrentTranscriptionCostsCompliant, rule53CurrentRecordAccessFixture]
+
+example : Rule53CurrentTranscriptionCostsCompliant
+    { rule53CurrentRecordAccessFixture with
+      transcriptionCostsIncurred := True
+      transcriptionCostsBorneByApplicant := True
+      transcriptionCostsCostsInCause := True } := by
+  simp [Rule53CurrentTranscriptionCostsCompliant, rule53CurrentRecordAccessFixture]
+
+example : ¬ Rule53CurrentTranscriptionCostsCompliant
+    { rule53CurrentRecordAccessFixture with
+      transcriptionCostsIncurred := True
+      transcriptionCostsBorneByApplicant := False
+      transcriptionCostsCostsInCause := True } := by
+  simp [Rule53CurrentTranscriptionCostsCompliant, rule53CurrentRecordAccessFixture]
+
+example : ¬ Rule53CurrentTranscriptionCostsCompliant
+    { rule53CurrentRecordAccessFixture with
+      transcriptionCostsIncurred := True
+      transcriptionCostsBorneByApplicant := True
+      transcriptionCostsCostsInCause := False } := by
+  simp [Rule53CurrentTranscriptionCostsCompliant, rule53CurrentRecordAccessFixture]
 
 
 /-! ## Rule 3A — admission and enrolment as an advocate -/
