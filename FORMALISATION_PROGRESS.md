@@ -1,3 +1,13 @@
+## Rule 7 power of attorney — semantic correction and source audit (29 December 2026)
+
+- [x] Re-read Rule 7(1)–(5) and the inline amendment annotations in `Uniform-Rules-of-Court.md:1019–1060`; no external source used.
+- [x] Added `docs/RULE7_POWER_OF_ATTORNEY_AUDIT.md` with clause-level requirements, transcription ambiguity and source-proof gates.
+- [x] Corrected the existing Rule 7 model: authority dispute is optional; timing/leave conditions apply only when disputed; post-dispute cessation/authority proof is conditional; court postponement is a permission; appeal filing is State-Attorney-exemption-aware; execution conditions apply only when a power is filed.
+- [x] Added negative/positive theorems for no-dispute optionality and State Attorney exemption.
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52602638603](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52602638603), commit `f220f27b5a578bc79a2087a279665867d58fb626`.
+- [ ] Complete the 3,588-declaration provenance/Pages validation, add the telegram wording/source proof resolution if the documented corpus permits it, and complete Rule 7 boundary tests.
+- **Rule 7 remains Partial.** The “telegramended” transcription is preserved as unresolved; no content from the State Attorney Act has been imported.
+
 ## Rule 6 applications — source audit and executable refinement (29 December 2026)
 
 - [x] Re-read Rule 6(1)–(15) in `Uniform-Rules-of-Court.md:792–1018`, including deleted subrules and inline amendment annotations; no outside source was introduced.
