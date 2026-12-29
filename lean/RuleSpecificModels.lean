@@ -19820,4 +19820,178 @@ example : (True → True ∧ True ∧ True ∧ True) := by
   simp
 
 
+
+/-! ## Rule 50 — prosecution, cross-appeal lapse, hearing allocation and reciprocal set-down
+
+These predicates supplement the Rule 50(4) current-version application model above.
+They are limited to the supplied Rule 50 text and the already documented GN R.6975/2025
+overlay. Elapsed values below are calendar-day counts unless the source-specific
+deadline specification expressly supplies a court-day calculation. -/
+
+structure Rule50AppealProsecutionAndCrossAppeal2026 where
+  appealNoted : Prop
+  daysFromNotingToProsecution : Nat
+  appealProsecuted : Prop
+  appealLapsed : Prop
+  crossAppealNoted : Prop
+  crossAppealProsecuted : Prop
+  daysAfterAppealLapseToCrossAppealApplication : Nat
+  crossAppealHearingDateApplicationMade : Prop
+  crossAppealLapsed : Prop
+
+def ValidRule50AppealProsecutionAndCrossAppeal2026
+    (s : Rule50AppealProsecutionAndCrossAppeal2026) : Prop :=
+  s.appealNoted →
+    (s.appealProsecuted → s.daysFromNotingToProsecution ≤ 60) ∧
+    ((s.daysFromNotingToProsecution > 60 ∧ ¬ s.appealProsecuted) →
+      s.appealLapsed) ∧
+    (s.appealLapsed →
+      (s.daysFromNotingToProsecution > 60 ∧ ¬ s.appealProsecuted)) ∧
+    ((s.appealProsecuted ∧ s.crossAppealNoted) →
+      s.crossAppealProsecuted) ∧
+    ((s.crossAppealNoted ∧ s.appealLapsed) →
+      (s.crossAppealHearingDateApplicationMade ∨ s.crossAppealLapsed)) ∧
+    (s.crossAppealHearingDateApplicationMade →
+      (s.crossAppealNoted ∧ s.appealLapsed ∧
+        s.daysAfterAppealLapseToCrossAppealApplication ≤ 20)) ∧
+    (s.crossAppealLapsed →
+      (s.crossAppealNoted ∧ s.appealLapsed ∧
+        s.daysAfterAppealLapseToCrossAppealApplication > 20 ∧
+        ¬ s.crossAppealHearingDateApplicationMade)) ∧
+    ((s.crossAppealNoted ∧ s.appealLapsed ∧
+        s.daysAfterAppealLapseToCrossAppealApplication > 20 ∧
+        ¬ s.crossAppealHearingDateApplicationMade) →
+      s.crossAppealLapsed)
+
+theorem rule50_appeal_not_prosecuted_within_sixty_days_lapses
+    (s : Rule50AppealProsecutionAndCrossAppeal2026)
+    (h : ValidRule50AppealProsecutionAndCrossAppeal2026 s)
+    (hNoted : s.appealNoted)
+    (hLate : s.daysFromNotingToProsecution > 60)
+    (hNotProsecuted : ¬ s.appealProsecuted) :
+    s.appealLapsed :=
+  ((h hNoted).2.1) ⟨hLate, hNotProsecuted⟩
+
+theorem rule50_prosecution_of_appeal_prosecutes_noted_cross_appeal
+    (s : Rule50AppealProsecutionAndCrossAppeal2026)
+    (h : ValidRule50AppealProsecutionAndCrossAppeal2026 s)
+    (hNoted : s.appealNoted)
+    (hProsecuted : s.appealProsecuted)
+    (hCrossNoted : s.crossAppealNoted) :
+    s.crossAppealProsecuted :=
+  ((h hNoted).2.2.2.1) ⟨hProsecuted, hCrossNoted⟩
+
+theorem rule50_cross_appeal_lapses_after_twenty_days_without_hearing_application
+    (s : Rule50AppealProsecutionAndCrossAppeal2026)
+    (h : ValidRule50AppealProsecutionAndCrossAppeal2026 s)
+    (hNoted : s.appealNoted)
+    (hCrossNoted : s.crossAppealNoted)
+    (hAppealLapsed : s.appealLapsed)
+    (hLate : s.daysAfterAppealLapseToCrossAppealApplication > 20)
+    (hNoApplication : ¬ s.crossAppealHearingDateApplicationMade) :
+    s.crossAppealLapsed :=
+  ((h hNoted).2.2.2.2.2.2.2) ⟨hCrossNoted, hAppealLapsed, hLate, hNoApplication⟩
+
+theorem rule50_timely_cross_appeal_hearing_application_preserves_cross_appeal
+    (s : Rule50AppealProsecutionAndCrossAppeal2026)
+    (h : ValidRule50AppealProsecutionAndCrossAppeal2026 s)
+    (hNoted : s.appealNoted)
+    (hApplication : s.crossAppealHearingDateApplicationMade) :
+    s.daysAfterAppealLapseToCrossAppealApplication ≤ 20 :=
+  ((h hNoted).2.2.2.2.2.1 hApplication).2.2
+
+structure Rule50HearingAllocationAndReciprocalSetDown2026 where
+  applicationReceived : Prop
+  ruleSevenSubruleSevenAtoCComplied : Prop
+  registrarAssignsHearingDate : Prop
+  daysFromApplicationReceiptToHearing : Nat
+  allPartiesConsentToEarlierDate : Prop
+  earlierDateConsentInWriting : Prop
+  writtenNoticeToPartiesAndOriginatingClerk : Prop
+  daysWrittenNoticeBeforeHearing : Nat
+  appealPending : Prop
+  crossAppealPending : Prop
+  appealSetDownNoticeGiven : Prop
+  crossAppealSetDownNoticeGiven : Prop
+
+def ValidRule50HearingAllocationAndReciprocalSetDown2026
+    (s : Rule50HearingAllocationAndReciprocalSetDown2026) : Prop :=
+  ((s.applicationReceived ∧ s.ruleSevenSubruleSevenAtoCComplied) →
+    s.registrarAssignsHearingDate) ∧
+  (s.registrarAssignsHearingDate →
+    (s.applicationReceived ∧ s.ruleSevenSubruleSevenAtoCComplied ∧
+      (s.daysFromApplicationReceiptToHearing ≥ 40 ∨
+        (s.allPartiesConsentToEarlierDate ∧ s.earlierDateConsentInWriting)))) ∧
+  (s.registrarAssignsHearingDate →
+    (s.writtenNoticeToPartiesAndOriginatingClerk ∧
+      s.daysWrittenNoticeBeforeHearing ≥ 20)) ∧
+  ((s.appealSetDownNoticeGiven ∧ s.crossAppealPending) →
+    s.crossAppealSetDownNoticeGiven) ∧
+  ((s.crossAppealSetDownNoticeGiven ∧ s.appealPending) →
+    s.appealSetDownNoticeGiven)
+
+theorem rule50_registrar_must_wait_for_record_compliance_before_setdown
+    (s : Rule50HearingAllocationAndReciprocalSetDown2026)
+    (h : ValidRule50HearingAllocationAndReciprocalSetDown2026 s)
+    (hAssigned : s.registrarAssignsHearingDate) :
+    s.ruleSevenSubruleSevenAtoCComplied :=
+  (h.2.1 hAssigned).2.1
+
+theorem rule50_hearing_date_requires_forty_days_or_written_consent
+    (s : Rule50HearingAllocationAndReciprocalSetDown2026)
+    (h : ValidRule50HearingAllocationAndReciprocalSetDown2026 s)
+    (hAssigned : s.registrarAssignsHearingDate) :
+    s.daysFromApplicationReceiptToHearing ≥ 40 ∨
+      (s.allPartiesConsentToEarlierDate ∧ s.earlierDateConsentInWriting) :=
+  (h.2.1 hAssigned).2.2
+
+theorem rule50_setdown_notice_requires_twenty_days_to_parties_and_clerk
+    (s : Rule50HearingAllocationAndReciprocalSetDown2026)
+    (h : ValidRule50HearingAllocationAndReciprocalSetDown2026 s)
+    (hAssigned : s.registrarAssignsHearingDate) :
+    s.writtenNoticeToPartiesAndOriginatingClerk ∧
+      s.daysWrittenNoticeBeforeHearing ≥ 20 :=
+  h.2.2.1 hAssigned
+
+theorem rule50_appeal_setdown_notice_also_sets_down_pending_cross_appeal
+    (s : Rule50HearingAllocationAndReciprocalSetDown2026)
+    (h : ValidRule50HearingAllocationAndReciprocalSetDown2026 s)
+    (hAppealNotice : s.appealSetDownNoticeGiven)
+    (hCrossPending : s.crossAppealPending) :
+    s.crossAppealSetDownNoticeGiven :=
+  (h.2.2.2.1) ⟨hAppealNotice, hCrossPending⟩
+
+theorem rule50_cross_appeal_setdown_notice_also_sets_down_pending_appeal
+    (s : Rule50HearingAllocationAndReciprocalSetDown2026)
+    (h : ValidRule50HearingAllocationAndReciprocalSetDown2026 s)
+    (hCrossNotice : s.crossAppealSetDownNoticeGiven)
+    (hAppealPending : s.appealPending) :
+    s.appealSetDownNoticeGiven :=
+  (h.2.2.2.2) ⟨hCrossNotice, hAppealPending⟩
+
+example (s : Rule50AppealProsecutionAndCrossAppeal2026)
+    (h : ValidRule50AppealProsecutionAndCrossAppeal2026 s)
+    (hn : s.appealNoted) (hl : s.daysFromNotingToProsecution > 60)
+    (hp : ¬ s.appealProsecuted) :
+    s.appealLapsed :=
+  rule50_appeal_not_prosecuted_within_sixty_days_lapses s h hn hl hp
+
+example (s : Rule50AppealProsecutionAndCrossAppeal2026)
+    (h : ValidRule50AppealProsecutionAndCrossAppeal2026 s)
+    (hn : s.appealNoted) (hc : s.crossAppealNoted)
+    (hl : s.appealLapsed) (hd : s.daysAfterAppealLapseToCrossAppealApplication > 20)
+    (ha : ¬ s.crossAppealHearingDateApplicationMade) :
+    s.crossAppealLapsed :=
+  rule50_cross_appeal_lapses_after_twenty_days_without_hearing_application
+    s h hn hc hl hd ha
+
+example (s : Rule50HearingAllocationAndReciprocalSetDown2026)
+    (h : ValidRule50HearingAllocationAndReciprocalSetDown2026 s)
+    (ha : s.registrarAssignsHearingDate) :
+    s.daysFromApplicationReceiptToHearing ≥ 40 ∨
+      (s.allPartiesConsentToEarlierDate ∧ s.earlierDateConsentInWriting) :=
+  rule50_hearing_date_requires_forty_days_or_written_consent s h ha
+
+
+
 end SouthAfricanUniformRules
