@@ -11423,6 +11423,13 @@ def Rule63RecognisedAuthenticationRoute (d : Rule63ForeignDocumentAuthentication
     d.authenticatedByRecognisedForeignNotary ∨
     d.activeServiceAndSADFCommissionedOfficer ∨ d.apostilleFromHagueConventionState
 
+/-- Rule 63(4) is a discretionary acceptance power for any document shown
+    to the court or public office's satisfaction to bear the purported
+    signatory's actual signature. It is not a mandatory acceptance rule. -/
+def Rule63CourtOrPublicOfficeAcceptancePower
+    (d : Rule63ForeignDocumentAuthentication) : Prop :=
+  d.courtOrPublicOfficeSatisfiedActuallySigned
+
 def Rule63AuthenticationSufficient (d : Rule63ForeignDocumentAuthentication) : Prop :=
   d.executedOutsideRepublic ∧ d.foreignDocumentForUseInRepublic ∧
     (Rule63RecognisedAuthenticationRoute d ∨
@@ -11431,13 +11438,6 @@ def Rule63AuthenticationSufficient (d : Rule63ForeignDocumentAuthentication) : P
       (d.authenticationAtForeignPlace ∧ d.authenticatorSignsAuthentication ∧
         (d.authenticatorSealAffixed ∨
           (d.authenticatorHasNoOfficialSeal ∧ d.noSealFactCertifiedUnderSignature))))
-
-/-- Rule 63(4) is a discretionary acceptance power for any document shown
-    to the court or public office's satisfaction to bear the purported
-    signatory's actual signature. It is not a mandatory acceptance rule. -/
-def Rule63CourtOrPublicOfficeAcceptancePower
-    (d : Rule63ForeignDocumentAuthentication) : Prop :=
-  d.courtOrPublicOfficeSatisfiedActuallySigned
 
 def Rule63MagistratesPowerOfAttorneyExemption
     (d : Rule63ForeignDocumentAuthentication) : Prop :=
