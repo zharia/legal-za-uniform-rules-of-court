@@ -18662,3 +18662,90 @@ example : ¬ Rule45IncorporealAttachmentMayProceedWithoutPriorApplication
   simp [Rule45IncorporealAttachmentMayProceedWithoutPriorApplication]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 45(5), (9) and (12)(b) — undertaking, lien inspection and show-cause rights -/
+
+namespace SouthAfricanUniformRules
+
+structure Rule45UndertakingProductionDuty where
+  undertakingGivenWithSurety : Prop
+  attachmentLegallyRemovedBeforeSale : Prop
+  debtorProducesPropertyOnSaleDay : Prop
+
+def Rule45UndertakingProductionCompliant
+    (u : Rule45UndertakingProductionDuty) : Prop :=
+  (u.undertakingGivenWithSurety ∧
+    ¬ u.attachmentLegallyRemovedBeforeSale) →
+      u.debtorProducesPropertyOnSaleDay
+
+example : Rule45UndertakingProductionCompliant
+    ({ undertakingGivenWithSurety := True
+       attachmentLegallyRemovedBeforeSale := True
+       debtorProducesPropertyOnSaleDay := False } : Rule45UndertakingProductionDuty) := by
+  simp [Rule45UndertakingProductionCompliant]
+
+example : Rule45UndertakingProductionCompliant
+    ({ undertakingGivenWithSurety := True
+       attachmentLegallyRemovedBeforeSale := False
+       debtorProducesPropertyOnSaleDay := True } : Rule45UndertakingProductionDuty) := by
+  simp [Rule45UndertakingProductionCompliant]
+
+example : ¬ Rule45UndertakingProductionCompliant
+    ({ undertakingGivenWithSurety := True
+       attachmentLegallyRemovedBeforeSale := False
+       debtorProducesPropertyOnSaleDay := False } : Rule45UndertakingProductionDuty) := by
+  simp [Rule45UndertakingProductionCompliant]
+
+structure Rule45LienInspection where
+  propertySubjectToLien : Prop
+  originalWarrantExhibitedToLienHolder : Prop
+  sheriffMayEnterAndInventoryOrValueProperty : Prop
+
+def Rule45LienInspectionPower (l : Rule45LienInspection) : Prop :=
+  l.propertySubjectToLien ∧
+    (l.originalWarrantExhibitedToLienHolder →
+      l.sheriffMayEnterAndInventoryOrValueProperty)
+
+example : Rule45LienInspectionPower
+    ({ propertySubjectToLien := True
+       originalWarrantExhibitedToLienHolder := True
+       sheriffMayEnterAndInventoryOrValueProperty := True } : Rule45LienInspection) := by
+  simp [Rule45LienInspectionPower]
+
+example : ¬ Rule45LienInspectionPower
+    ({ propertySubjectToLien := True
+       originalWarrantExhibitedToLienHolder := True
+       sheriffMayEnterAndInventoryOrValueProperty := False } : Rule45LienInspection) := by
+  simp [Rule45LienInspectionPower]
+
+structure Rule45GarnisheeShowCauseRight where
+  garnisheeRefusesOrNeglectsNotice : Prop
+  sheriffNotifiesJudgmentCreditorForthwith : Prop
+  judgmentCreditorMayCallGarnisheeToShowCause : Prop
+
+def Rule45GarnisheeShowCauseRightCompliant
+    (g : Rule45GarnisheeShowCauseRight) : Prop :=
+  (g.garnisheeRefusesOrNeglectsNotice →
+    (g.sheriffNotifiesJudgmentCreditorForthwith ∧
+      g.judgmentCreditorMayCallGarnisheeToShowCause))
+
+example : Rule45GarnisheeShowCauseRightCompliant
+    ({ garnisheeRefusesOrNeglectsNotice := True
+       sheriffNotifiesJudgmentCreditorForthwith := True
+       judgmentCreditorMayCallGarnisheeToShowCause := True } : Rule45GarnisheeShowCauseRight) := by
+  simp [Rule45GarnisheeShowCauseRightCompliant]
+
+example : ¬ Rule45GarnisheeShowCauseRightCompliant
+    ({ garnisheeRefusesOrNeglectsNotice := True
+       sheriffNotifiesJudgmentCreditorForthwith := False
+       judgmentCreditorMayCallGarnisheeToShowCause := True } : Rule45GarnisheeShowCauseRight) := by
+  simp [Rule45GarnisheeShowCauseRightCompliant]
+
+example : ¬ Rule45GarnisheeShowCauseRightCompliant
+    ({ garnisheeRefusesOrNeglectsNotice := True
+       sheriffNotifiesJudgmentCreditorForthwith := True
+       judgmentCreditorMayCallGarnisheeToShowCause := False } : Rule45GarnisheeShowCauseRight) := by
+  simp [Rule45GarnisheeShowCauseRightCompliant]
+
+end SouthAfricanUniformRules
