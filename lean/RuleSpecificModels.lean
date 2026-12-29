@@ -15720,3 +15720,58 @@ example : ¬ Rule38ThingProductionCompliant
   simp [Rule38ThingProductionCompliant]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 38(1)(c)(v) thing-return after inspection/copying/photographing regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule38ThingProductionCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := True
+       productionRequiredAtTrial := True
+       documentSubpoenaSubstantiallyInForm16A := True
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
+       registrarMustNotAllowInspectionCopyingOrPhotographing := False
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := True
+       thingMadeAvailableForInspection := True
+       thingInspectionConditionsSetByRegistrar := True
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := True
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := True
+       producedDocumentOrThingReturnedAfterInspection := True } : Rule38WitnessSubpoena) := by
+  simp [Rule38ThingProductionCompliant]
+
+example : ¬ Rule38ThingProductionCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := True
+       productionRequiredAtTrial := True
+       documentSubpoenaSubstantiallyInForm16A := True
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
+       registrarMustNotAllowInspectionCopyingOrPhotographing := False
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := True
+       thingMadeAvailableForInspection := True
+       thingInspectionConditionsSetByRegistrar := True
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := True
+       documentInspectionAndCopyingCompleted := False
+       thingInspectionCopyingOrPhotographingCompleted := True
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38ThingProductionCompliant]
+
+end SouthAfricanUniformRules
