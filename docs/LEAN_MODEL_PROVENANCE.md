@@ -4408,7 +4408,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule5LeaveRequired (L1510)
 - def ValidRule5InstitutingProcessApplication (L1513)
 - theorem rule5_instituting_process_abroad_requires_leave (L1532)
-- theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries (L1540)
+- theorem rule5_instituting_process_nonpersonal_route_requires_whereabouts_and_inquiries (L1540)
 - theorem rule5_publication_requires_form_and_registrar_approval_and_signature (L1553)
 - inductive Rule5OtherDocumentLeaveRoute (L1567)
 - structure Rule5OtherDocumentForeignService (L1572)
