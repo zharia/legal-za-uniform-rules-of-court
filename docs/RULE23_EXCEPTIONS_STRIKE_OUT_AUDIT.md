@@ -1,0 +1,49 @@
+# Rule 23 — Exceptions and applications to strike out: clause-by-clause formalisation and source-proof audit
+
+**Status:** Partial — the Rule 23(1) and (2) time windows now use executable Gregorian court-day calculations; prejudice, grounds, subsequent-pleading-period, and no-pleading-over conditions are represented. Full branch and countermodel coverage remains open.  
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 23, lines 1868–1900 (and its continuation through line 1920 as transcribed), and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
+
+## Source boundary
+
+Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2642, GNR 1262 and GNR 1343. Rule 23(2) carries the inline substitution annotation for GNR 1343. Only those annotations are used. The reference to Rule 6(5)(f) is an internal cross-reference to the supplied Uniform Rules transcription; this audit treats the answering/reply affidavit trigger date as an input and does not import external material.
+
+## Clause register
+
+| Provision | Source requirement | Canonical model | Closure assessment |
+|---|---|---|---|
+| 23(1) | Exception for vague/embarrassing pleading or lack of necessary averments, within subsequent-pleading period; set down within 15 days after delivery | `Rule23ExceptionGround`, `Rule23ExceptionCompliant`, `Rule23WithinCourtDays` | Exception ground, subsequent-pleading period, 15-day set-down clock and clear/concise grounds are represented. |
+| 23(1)(a) | For vague/embarrassing exception, notice within 10 days of receipt; allow 15 days from notice to remove complaint | `Rule23VaguenessNoticeCompliant` | Both periods now use Gregorian court-day calculations. |
+| 23(1)(b) | Exception within 10 days after reply received, or 15 days after reply is due | `Rule23ExceptionTimingCompliant` | The received-reply and no-reply-by-due-date branches are distinct and date-computed. |
+| 23(2) | Strike out scandalous/vexatious/irrelevant matter within subsequent-pleading period; set down within five days after Rule 6(5)(f) trigger; give 10-day notice and 15-day opportunity to remove; applicant must show prejudice | `Rule23StrikeOutCompliant` | All three clock segments are date-computed; Rule 6(5)(f) trigger remains an explicit input; prejudice is mandatory. |
+| 23(3) | Exception grounds must be clearly and concisely stated | `Rule23ExceptionCompliant` | Explicit. |
+| 23(4) | No plea, replication or other pleading over is necessary after an exception or strike-out application | `Rule23PleadingOverNotRequired` | Trigger and consequence are explicit. |
+
+## Executable evidence
+
+- Ten-court-day notice boundary: the tenth countable court day is accepted; the eleventh is rejected.
+- Five-court-day strike-out set-down boundary: the fifth countable court day is accepted; the sixth is rejected.
+- Exception timing selects the 10-day reply-received branch or the 15-day reply-due branch.
+- Exception set-down is limited to 15 court days after exception delivery.
+- Strike-out compliance requires the pleading category, subsequent-pleading period, notice/removal windows, Rule 6(5)(f) trigger window and prejudice.
+- The no-pleading-over predicate applies after either an exception or strike-out application.
+
+## Semantic cautions and remaining closure work
+
+1. All periods use the Rule 1 court-day definition through the shared Gregorian calendar. Public-holiday input provenance and all month/year edge cases require broader verification.
+2. The Rule 6(5)(f) affidavit/expiry trigger is supplied as a date. The model does not duplicate Rule 6's procedural sequence inside Rule 23.
+3. The “period allowed for filing any subsequent pleading” is represented as a supplied proposition because its length depends on the preceding pleading route; no generic period is invented.
+4. The model records grounds and prejudice as propositions; it does not decide whether a real pleading is vague, embarrassing, scandalous, vexatious, irrelevant, or prejudicial.
+5. Rule 23(1)(b)'s “reply is due” date is an explicit input constrained by the 15-day removal window. The model does not infer whether a particular reply is legally due on a given day beyond that encoded condition.
+6. Inline amendment annotations do not establish original Gazette page-image proof or a complete historical text chain.
+
+## Acceptance evidence still required
+
+- [ ] Add separate 10/11 and 15/16 boundary tests for both exception timing branches and for the 15-day exception set-down window.
+- [ ] Add month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for every Rule 23 clock.
+- [ ] Add negative witnesses for each exception ground, subsequent-pleading period, notice, removal opportunity, reply/no-reply branch, set-down condition, prejudice and no-pleading-over trigger.
+- [ ] Validate the Rule 6(5)(f) trigger only against the corresponding Rule 6 text already present in the repository source documentation.
+- [ ] Verify shared holiday inputs only against source material directly indexed in the repository's source documentation.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+
+**Source-proof disposition:** Rule 23 and Rule 1 transcriptions and their inline annotations have been reviewed. Rule 23 remains **Partial** pending the listed adversarial, calendar and version-proof work.
