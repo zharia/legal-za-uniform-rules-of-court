@@ -3963,6 +3963,34 @@ def ValidRule49LeaveApplicationSetDown2026
       (¬ s.judgeWhoPresidedAtTrialAvailable →
         s.applicationHeardByAnotherJudgeOfSameDivision))
 
+
+example : ValidRule49LeaveApplicationSetDown2026
+    ({ leaveApplicationUnderRule49Subrule1BMade := True
+       registrarArrangesHearingDate := True
+       registrarGivesWrittenNoticeToParties := True
+       judgeWhoPresidedAtTrialAvailable := True
+       applicationHeardByTrialJudge := True
+       applicationHeardByAnotherJudgeOfSameDivision := False } : Rule49LeaveApplicationSetDown2026) := by
+  simp [ValidRule49LeaveApplicationSetDown2026]
+
+example : ¬ ValidRule49LeaveApplicationSetDown2026
+    ({ leaveApplicationUnderRule49Subrule1BMade := True
+       registrarArrangesHearingDate := True
+       registrarGivesWrittenNoticeToParties := True
+       judgeWhoPresidedAtTrialAvailable := True
+       applicationHeardByTrialJudge := False
+       applicationHeardByAnotherJudgeOfSameDivision := True } : Rule49LeaveApplicationSetDown2026) := by
+  simp [ValidRule49LeaveApplicationSetDown2026]
+
+example : ValidRule49LeaveApplicationSetDown2026
+    ({ leaveApplicationUnderRule49Subrule1BMade := True
+       registrarArrangesHearingDate := True
+       registrarGivesWrittenNoticeToParties := True
+       judgeWhoPresidedAtTrialAvailable := False
+       applicationHeardByTrialJudge := False
+       applicationHeardByAnotherJudgeOfSameDivision := True } : Rule49LeaveApplicationSetDown2026) := by
+  simp [ValidRule49LeaveApplicationSetDown2026]
+
 /-! Rule 49(2)–(4): notice of appeal and cross-appeal deadlines/content.
 Rule 49(3)–(4) primary source: GN R.472/2013, GG 36638, pp. 11–12.
 Rule 49(2) text is present in the supplied consolidation with an amendment
