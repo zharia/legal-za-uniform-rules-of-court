@@ -9599,12 +9599,14 @@ structure Rule46AResidentialExecution where
   respondentsInformedToAppearOnHearingDate : Prop
   respondentsGivenTenDaysToFileAffidavit : Prop
   applicantAddressWithin25Km : Prop
+  applicantPostalOrFacsimileAddressAvailable : Prop
   applicantPostalOrFacsimileAddressWhereAvailable : Prop
   applicantEmailAvailable : Prop
   applicantEmailProvidedIfAvailable : Prop
   respondentAddressWithin25Km : Prop
   respondentEmailAvailable : Prop
   respondentEmailProvidedIfAvailable : Prop
+  respondentPostalOrFacsimileAddressAvailable : Prop
   respondentPostalOrFacsimileAddressWhereAvailable : Prop
   respondentElectsToOppose : Prop
   respondentElectsToOpposeAndMakeSubmissions : Prop
@@ -9638,6 +9640,8 @@ structure Rule46AResidentialExecution where
   courtMayOrderMunicipalityToFurnishRates : Prop
   courtMayOrderBodyCorporateToFurnishLevies : Prop
   goodCauseForCondonation : Prop
+  courtCondonesMissingRule46ADocument : Prop
+  courtCondonesLateRespondentAffidavit : Prop
   courtMayCondoneMissingRule46ADocument : Prop
   courtMayCondoneLateRespondentAffidavit : Prop
   noOtherSatisfactoryMeansOfSatisfyingDebt : Prop
@@ -9680,7 +9684,8 @@ def Rule46ARespondentAndHearingCompliant (e : Rule46AResidentialExecution) : Pro
   e.hearingDateStated ∧ e.respondentsInformedToAppearOnHearingDate ∧
     e.applicantAddressWithin25Km ∧
     (e.applicantEmailAvailable → e.applicantEmailProvidedIfAvailable) ∧
-    e.applicantPostalOrFacsimileAddressWhereAvailable ∧
+    (e.applicantPostalOrFacsimileAddressAvailable →
+      e.applicantPostalOrFacsimileAddressWhereAvailable) ∧
     e.hearingAtLeastFiveDaysAfterReplyPeriodExpires ∧
     e.registrarPlacesMatterOnRollForStatedHearingDate
 
@@ -9694,7 +9699,8 @@ def Rule46ARespondentResponseCompliant (e : Rule46AResidentialExecution) : Prop 
       (e.respondentsGivenTenDaysToFileAffidavit ∧
         e.respondentAddressWithin25Km ∧
         (e.respondentEmailAvailable → e.respondentEmailProvidedIfAvailable) ∧
-        e.respondentPostalOrFacsimileAddressWhereAvailable))
+        (e.respondentPostalOrFacsimileAddressAvailable →
+          e.respondentPostalOrFacsimileAddressWhereAvailable)))
 
 def Rule46AEvidenceCompliant (e : Rule46AResidentialExecution) : Prop :=
   (e.marketValuationApplicable →
@@ -9726,6 +9732,12 @@ def Rule46AReservePriceAndAuctionReview (e : Rule46AResidentialExecution) : Prop
         e.sheriffReportContainsOtherRelevantFactors ∧
         e.courtReconsidersHowExecutionProceeds ∧
         e.courtMustOrderHowExecutionProceedsAfterReconsideration))
+
+def Rule46ACondonationPermitted (e : Rule46AResidentialExecution) : Prop :=
+  (e.courtCondonesMissingRule46ADocument →
+    (e.goodCauseForCondonation ∧ e.courtMayCondoneMissingRule46ADocument)) ∧
+  (e.courtCondonesLateRespondentAffidavit →
+    (e.goodCauseForCondonation ∧ e.courtMayCondoneLateRespondentAffidavit))
 
 def Rule46ACourtPowers (e : Rule46AResidentialExecution) : Prop :=
   e.courtMayOrderConditionsOfSale ∧
