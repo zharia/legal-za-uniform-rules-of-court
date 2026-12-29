@@ -11725,6 +11725,43 @@ example : ¬ Rule57CuratorAndMasterReportsCompliant
   simp [Rule57CuratorAndMasterReportsCompliant, rule57CuratorshipFixture]
 
 
+
+example : Rule57InitialApplicationCompliant
+    { rule57CuratorshipFixture with
+      exParteInitialApplication := True
+      seeksCuratorAdLitemFirst := True
+      applicantLocusStandiSetOut := True
+      courtJurisdictionSetOut := True
+      patientIdentityAgeSexMeansAndHealthSetOut := True
+      relationshipAndAssociationSetOut := True
+      factsOfIncapacitySetOut := True
+      proposedCuratorsIdentifiedAndWilling := True } := by
+  simp [Rule57InitialApplicationCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57InitialApplicationCompliant
+    { rule57CuratorshipFixture with
+      exParteInitialApplication := False
+      seeksCuratorAdLitemFirst := True
+      applicantLocusStandiSetOut := True
+      courtJurisdictionSetOut := True
+      patientIdentityAgeSexMeansAndHealthSetOut := True
+      relationshipAndAssociationSetOut := True
+      factsOfIncapacitySetOut := True
+      proposedCuratorsIdentifiedAndWilling := True } := by
+  simp [Rule57InitialApplicationCompliant, rule57CuratorshipFixture]
+
+example : Rule57ReleaseApplicationCompliant
+    { rule57CuratorshipFixture with
+      curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := True
+      masterReportsOnReleaseApplication := True } := by
+  simp [Rule57ReleaseApplicationCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57ReleaseApplicationCompliant
+    { rule57CuratorshipFixture with
+      curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := False
+      masterReportsOnReleaseApplication := True } := by
+  simp [Rule57ReleaseApplicationCompliant, rule57CuratorshipFixture]
+
 structure Rule57APOCAApplication where
   applicationUnderPOCASections28_30_2Or47ReadWith42 : Prop
   appointmentVariationRescissionOrDischarge : Prop
