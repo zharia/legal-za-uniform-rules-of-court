@@ -1735,3 +1735,12 @@ The subsequent Rule 3A refinement separately applies the six-week deadline to bo
 
 
 The duplicate compact Rule 3A abstraction has been removed; the detailed Rule3AAdvocateAdmission model is now the sole Rule 3A representation. The declaration provenance group for the obsolete abstraction was removed and the full line map regenerated in the current batch. The consolidated source passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52593594648](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52593594648). The regenerated provenance, exact 3,330-count guard, legal-source consistency and browser acceptance passed in [run #52593715837](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52593715837).
+
+
+## Rule 4 — service: implementation fidelity boundary (29 December 2026)
+
+**Status: Partial.** The clause-closure audit is now supplemented by a direct inspection of the canonical Rule 4 Lean block. The inspection records concrete fidelity defects and missing models in `docs/RULE4_SERVICE_COMPLETION_AUDIT.md`. In particular, the current service-hours fallback is broader than the source wording “as near as possible”; recipient classes and entity-specific routes are collapsed; and the model does not yet encode the precise return-detail proviso, explanation-proof alternatives, four independent Rule 4(6A) filing triggers, or clause-level Rule 4(2)–(15) pathways.
+
+**Acceptance still open:** correct the service-hours representation without inventing a threshold; model the source's distinct recipient/building/entity alternatives; implement each remaining clause and proof/return route; add positive, negative and boundary witnesses; refresh declaration provenance and exact-count guards; reconcile only the amendment instruments already identified in the repository's source documentation; and pass Lean, axiom/unfinished-proof, provenance and Pages/source-consistency checks. A successful build alone will not close legal completeness.
+
+**Source boundary:** the Rule 4 text and inline amendment annotations in `Uniform-Rules-of-Court.md`, together with source material already included directly in the repository's Uniform Rules source documentation. No additional authority is admitted. Where that corpus does not establish a proposition or historical version, record an explicit unresolved dependency.
