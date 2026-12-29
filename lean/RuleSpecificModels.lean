@@ -8741,6 +8741,7 @@ theorem rule26_other_pleading_requires_notice_before_bar
 
 structure Rule27ExtensionApplication where
   partiesAgreeToTimeRelief : Prop
+  timeLimitWithinRuleOrCourtOrderScope : Prop
   noticeOfApplication : Prop
   goodCauseShown : Prop
   applicationAfterOriginalExpiry : Prop
@@ -8754,7 +8755,8 @@ structure Rule27ExtensionApplication where
   courtOrJudgeDirectsRuleNeedNotBeServedAgain : Prop
 
 def Rule27TimeReliefPermitted (a : Rule27ExtensionApplication) : Prop :=
-  ¬ a.partiesAgreeToTimeRelief ∧ a.noticeOfApplication ∧ a.goodCauseShown
+  ¬ a.partiesAgreeToTimeRelief ∧ a.timeLimitWithinRuleOrCourtOrderScope ∧
+    a.noticeOfApplication ∧ a.goodCauseShown
 
 def Rule27PartyAgreementTimeReliefCompliant (a : Rule27ExtensionApplication) : Prop :=
   a.partiesAgreeToTimeRelief
@@ -8769,7 +8771,8 @@ theorem rule27_court_extension_order_requires_notice_and_good_cause
     (a : Rule27ExtensionApplication)
     (h : Rule27TimeReliefOrderCompliant a)
     (hextension : a.courtGrantsExtensionOrAbridgement) :
-    ¬ a.partiesAgreeToTimeRelief ∧ a.noticeOfApplication ∧ a.goodCauseShown :=
+    ¬ a.partiesAgreeToTimeRelief ∧ a.timeLimitWithinRuleOrCourtOrderScope ∧
+      a.noticeOfApplication ∧ a.goodCauseShown :=
   h hextension
 
 def Rule27TimeReliefNormativeForce : NormativeForce := .discretionary
@@ -8816,6 +8819,34 @@ def Rule27RuleNisiRevivalNormativeForce : NormativeForce := .discretionary
 
 theorem rule27_rule_nisi_revival_power_is_discretionary :
     Rule27RuleNisiRevivalNormativeForce = .discretionary := rfl
+
+theorem rule27_condonation_requires_good_cause
+    (a : Rule27ExtensionApplication)
+    (h : Rule27CondonationOrderCompliant a)
+    (hcondone : a.courtCondonesNonCompliance) :
+    a.nonComplianceToBeCondoned ∧ a.goodCauseShown :=
+  h hcondone
+
+theorem rule27_revival_requires_prior_discharge_for_applicant_default
+    (a : Rule27ExtensionApplication)
+    (h : Rule27RuleNisiRevivalOrderCompliant a)
+    (hrevive : a.courtOrJudgeRevivesRuleNisi) :
+    a.ruleNisiDischargedByApplicantDefault :=
+  h.1 hrevive
+
+theorem rule27_no_reservice_direction_requires_revival
+    (a : Rule27ExtensionApplication)
+    (h : Rule27RuleNisiRevivalOrderCompliant a)
+    (hnoReservice : a.courtOrJudgeDirectsRuleNeedNotBeServedAgain) :
+    a.courtOrJudgeRevivesRuleNisi :=
+  h.2 hnoReservice
+
+theorem rule27_expiry_adjustment_requires_late_extension_order
+    (a : Rule27ExtensionApplication)
+    (h : Rule27ExpiryConsequencesAdjustmentCompliant a)
+    (hadjust : a.courtRecallsExpiryConsequences ∨ a.courtVariesOrCancelsExpiryConsequences) :
+    Rule27LateExtensionPermitted a ∧ a.courtGrantsExtensionOrAbridgement :=
+  h hadjust
 
 theorem rule27_revival_requires_discharge_by_applicant_default
     (a : Rule27ExtensionApplication)
