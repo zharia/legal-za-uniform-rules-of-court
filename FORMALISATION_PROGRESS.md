@@ -1,3 +1,13 @@
+## Rule 13 third-party procedure — copy, timing and pleading-rights corrections (29 December 2026)
+
+- [x] Re-read Rule 13(1)–(9) in `Uniform-Rules-of-Court.md:1231–1305`, including the Rule 13(3) amendment annotations; no outside source used.
+- [x] Added `docs/RULE13_THIRD_PARTY_PROCEDURE_AUDIT.md` with clause-by-clause coverage and the identified model gaps.
+- [x] Corrected Rule 13(2)'s over-specific Rule 17/18 reference to the generic pleading-and-summonses cross-reference in the text.
+- [x] Distinguished the pleadings bundle served on the third party from the registrar/existing-party copies without pleadings; added immediate notification upon receipt under 13(4); made the unraised-ground permission explicit under 13(6).
+- [x] Added Lean theorems for copy exclusions, immediate notification and the ability to raise an unraised ground.
+- [ ] Integrated Lean build, exact provenance refresh and Pages/source validation pending.
+- **Rule 13 remains Partial** pending the complete adversarial matrix, source/version proof and independent review.
+
 ## Rule 12 intervention — eligibility and notice boundary witnesses (29 December 2026)
 
 - [x] Re-read the complete Rule 12 text in `Uniform-Rules-of-Court.md:1225–1230`; no external source used.
