@@ -898,3 +898,6 @@ Rule 46A remains partial. New source-bound models cover applicant notice content
 ## Rule 45 and Rule 46A validation
 
 Rule 45's additional edge models passed Lean in run #52502896641. Rule 46A notice, service, conditions-of-sale and highest-bid models passed in runs #52503203279 and #52503246085. The provenance inventory has been expanded to 59 Rule 45 and 28 Rule 46A declarations; Pages validation is pending on runs #52503375046, #52503386088 and #52503399944.
+
+
+Rule 46(4)(a) now expressly constrains entry to ascertain improvements and their condition; locksmith use requires the property/building/structure to be locked and reasonable access attempts to have failed. Two declarations are provenance-indexed. Sole source: `Uniform-Rules-of-Court.md:4187–4490`. Rule 46 remains partial pending full subrule and Rule 46A interaction review.
