@@ -13541,10 +13541,13 @@ def Rule49CurrentSetDownCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
       a.respondentEveryOtherPartyNameAndAddressProvided))
 
 def Rule49CurrentLapseCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
-  a.noPartyAppliesForSetDown →
+  (a.noPartyAppliesForSetDown ↔
+    (¬ a.appellantSetDownApplicationWithinSixtyDays ∧
+      ¬ a.respondentSetDownApplicationWithinTenDaysAfterSixty)) ∧
+  (a.noPartyAppliesForSetDown →
     (a.appealDeemedLapsed ∧ a.crossAppealDeemedLapsed ∧
       a.applicationToConfirmLapseAvailable ∧
-      a.respondentWastedCostsApplicationAvailable)
+      a.respondentWastedCostsApplicationAvailable))
 
 def Rule49CurrentRecordDeliveryCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
   (a.eJusticeOperationalAtAppealDivision → a.recordDeliveredThroughEJustice) ∧
@@ -19789,5 +19792,64 @@ example : ¬ Rule49ACurrentSetDownCompliant
     { rule49AWrittenArgumentFixture with
       writtenNoticeToDppAndAppellantOrRepresentative := False } := by
   simp [Rule49ACurrentSetDownCompliant, rule49AWrittenArgumentFixture]
+
+
+/-! Rule 49(6)(a): the lapse trigger must correspond to the absence of both
+    timely set-down applications; lapse consequences then follow. -/
+
+example : Rule49CurrentLapseCompliant
+    { (Classical.choice (inferInstance : Nonempty Rule49CivilAppealCurrent2026)) with
+      appellantSetDownApplicationWithinSixtyDays := False
+      respondentSetDownApplicationWithinTenDaysAfterSixty := False
+      noPartyAppliesForSetDown := True
+      appealDeemedLapsed := True
+      crossAppealDeemedLapsed := True
+      applicationToConfirmLapseAvailable := True
+      respondentWastedCostsApplicationAvailable := True } := by
+  simp [Rule49CurrentLapseCompliant]
+
+example : ¬ Rule49CurrentLapseCompliant
+    { (Classical.choice (inferInstance : Nonempty Rule49CivilAppealCurrent2026)) with
+      appellantSetDownApplicationWithinSixtyDays := True
+      respondentSetDownApplicationWithinTenDaysAfterSixty := False
+      noPartyAppliesForSetDown := True
+      appealDeemedLapsed := True
+      crossAppealDeemedLapsed := True
+      applicationToConfirmLapseAvailable := True
+      respondentWastedCostsApplicationAvailable := True } := by
+  simp [Rule49CurrentLapseCompliant]
+
+example : ¬ Rule49CurrentLapseCompliant
+    { (Classical.choice (inferInstance : Nonempty Rule49CivilAppealCurrent2026)) with
+      appellantSetDownApplicationWithinSixtyDays := False
+      respondentSetDownApplicationWithinTenDaysAfterSixty := True
+      noPartyAppliesForSetDown := True
+      appealDeemedLapsed := True
+      crossAppealDeemedLapsed := True
+      applicationToConfirmLapseAvailable := True
+      respondentWastedCostsApplicationAvailable := True } := by
+  simp [Rule49CurrentLapseCompliant]
+
+example : ¬ Rule49CurrentLapseCompliant
+    { (Classical.choice (inferInstance : Nonempty Rule49CivilAppealCurrent2026)) with
+      appellantSetDownApplicationWithinSixtyDays := False
+      respondentSetDownApplicationWithinTenDaysAfterSixty := False
+      noPartyAppliesForSetDown := False
+      appealDeemedLapsed := True
+      crossAppealDeemedLapsed := True
+      applicationToConfirmLapseAvailable := True
+      respondentWastedCostsApplicationAvailable := True } := by
+  simp [Rule49CurrentLapseCompliant]
+
+example : ¬ Rule49CurrentLapseCompliant
+    { (Classical.choice (inferInstance : Nonempty Rule49CivilAppealCurrent2026)) with
+      appellantSetDownApplicationWithinSixtyDays := False
+      respondentSetDownApplicationWithinTenDaysAfterSixty := False
+      noPartyAppliesForSetDown := True
+      appealDeemedLapsed := False
+      crossAppealDeemedLapsed := True
+      applicationToConfirmLapseAvailable := True
+      respondentWastedCostsApplicationAvailable := True } := by
+  simp [Rule49CurrentLapseCompliant]
 
 end SouthAfricanUniformRules
