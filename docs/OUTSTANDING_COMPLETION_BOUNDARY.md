@@ -765,3 +765,6 @@ Rule 38(8) signed-certificate requirements passed Lean in runs #52419599445 and 
 
 
 Rule 38 privilege protections are now distinct by subject: documents prohibit inspection/copying; things prohibit inspection/copying/photographing. The thing route has positive and negative regressions. No declaration count change (3,018); provenance refreshed. Code commit `0e83aaa253c14e23a29e5d6b9bc62348f04a8ada`; validation pending.
+
+
+Rule 38 return triggers are now method-specific: document return follows inspection/copying; thing return follows inspection/copying/photographing. The shared predicate was removed and thing-return positive/negative tests added. No declaration count change (3,018); provenance refreshed. Code commits `e52fd56fbddf69339c80b7b3bb075d4075c19848` and `73ae273c0f8a97dbedba420be6246ea0eadd3383`; validation pending.
