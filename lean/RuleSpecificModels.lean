@@ -8968,8 +8968,7 @@ structure Rule28AmendmentProcedure where
   partyWishesToProceedAfterObjection : Prop
   leaveApplicationLodged : Prop
   leaveApplicationDate : GregorianDate
-  objectionPeriodExpired : Prop
-  objectionPeriodExpiryDate : GregorianDate
+  objectionPeriodAssessmentDate : GregorianDate
   amendmentEffectedDate : GregorianDate
   courtAuthorisedAmendment : Prop
   courtAuthorisationDate : GregorianDate
@@ -9014,17 +9013,24 @@ def Rule28ValidObjectionDelivered (a : Rule28AmendmentProcedure) : Prop :=
 def Rule28NoObjectionAsContemplated (a : Rule28AmendmentProcedure) : Prop :=
   ¬ Rule28ValidObjectionDelivered a
 
+def Rule28ObjectionPeriodExpired (noticeDate assessmentDate : GregorianDate) : Prop :=
+  ¬ Rule28WithinExpiry (rule28ObjectionExpiry noticeDate) assessmentDate = true
+
 def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
-  Rule28NoObjectionAsContemplated a ∧ a.objectionPeriodExpired
+  Rule28NoObjectionAsContemplated a ∧
+    Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate
 
 def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
   Rule28ConsentDeemed a →
-    Rule28WithinExpiry (rule28UnopposedAmendmentExpiry a.objectionPeriodExpiryDate) a.amendmentEffectedDate = true
+    Rule28WithinExpiry
+      (rule28UnopposedAmendmentExpiry (rule28ObjectionExpiry a.noticeDeliveryDate))
+      a.amendmentEffectedDate = true
 
-theorem rule28_no_valid_objection_within_period_deems_consent
+theorem rule28_no_valid_objection_after_expiry_deems_consent
     (a : Rule28AmendmentProcedure)
     (h : Rule28ConsentDeemed a) :
-    Rule28NoObjectionAsContemplated a ∧ a.objectionPeriodExpired := h
+    Rule28NoObjectionAsContemplated a ∧
+      Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate := h
 
 def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.courtAuthorisedAmendment →
