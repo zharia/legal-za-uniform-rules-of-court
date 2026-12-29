@@ -1,7 +1,7 @@
 # Rule 22 — Plea: clause-by-clause formalisation and source-proof audit
 
 **Status:** Partial — the 20-court-day plea/exception clock, alternative triggers, pleading-content obligations, reconvention postponement, court-override gateways and Rule 30 irregular-step consequence are represented. Field-level allegation tests and complete adversarial evidence remain open.  
-**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 22, lines 1831–1867, and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 22, lines 1831–1867, Rule 1, lines 310–357, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only amendment annotations printed in the supplied transcriptions. No other legal authority is admitted.
 
 ## Source boundary
 
@@ -20,6 +20,7 @@ Rule 22(1) records inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 ## Executable and theorem evidence
 
 - The shared Gregorian deadline model already contains 20/21-court-day boundary fixtures for a February 2027 trigger.
+- The Rule 22 plea/exception clock also applies Rule 26's inclusive 16 December–15 January exclusion; a 10 December 2026 trigger yields a 20th countable day on 9 February 2027, with 10 February outside the period.
 - The combined-summons branch selects the notice-to-defend date; the ordinary branch selects service of the declaration.
 - Pleading-content theorem derives admission/denial/confession-and-avoidance, identification of facts not admitted, and concise material defence facts.
 - Court override requires an application by an interested person.
@@ -29,7 +30,7 @@ Rule 22(1) records inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 
 ## Semantic cautions and remaining closure work
 
-1. The deadline is computed in court days using Rule 1's definition; calendar and holiday correctness depends on the shared Gregorian/public-holiday engine and its documented inputs.
+1. The deadline is computed in court days using Rule 1 and Rule 26; calendar and holiday correctness depends on the shared Gregorian/public-holiday engine and its documented inputs.
 2. The model records whether the reconvention claim would extinguish the plaintiff's claim as a supplied legal/factual proposition; it does not calculate claim overlap or quantum.
 3. Individual allegation treatment and the extent of non-admission are represented by aggregate propositions; no natural-language pleading parser or per-allegation proof exists yet.
 4. The court's override and alternative-order powers are discretionary; default postponement is not treated as discretionary once the stated conditions are satisfied.
