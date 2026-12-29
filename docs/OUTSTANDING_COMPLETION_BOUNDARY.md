@@ -1812,3 +1812,8 @@ The Rule 17 model now represents the defendant's conditional notice-of-intention
 ## Rule 18 contract and death-claim particulars refinement — 29 December 2026
 
 The Rule 18 model now separates the contract's nature, conclusion time, conclusion place and contracting parties into four distinct propositions; the written-contract true-copy requirement remains a separate conditional duty. Rule 18(11) now uses `allClaimantsDateOfBirthStated` rather than a singular claimant field. This avoids the false implication that one claimant's birth date suffices, but the universal proposition is not yet an enumerated collection of claimant identities. Lean build and Pages/provenance validation for the current commits are pending. Rule 18 remains Partial; field-specific negative witnesses, enumerated claimant testing and complete Rule 18(12) coverage remain open.
+
+
+## Rule 18 field-level particulars and validation — 29 December 2026
+
+The Rule 18 model now has distinct contract nature/time/place/parties propositions, a separate written-contract copy condition, and an all-claimants birth-date proposition. Its irregular-step aggregate spans the general/signature, contract, divorce and damages/death requirement groups, with the implied-term exception correctly carrying no affirmative pleading duty. Lean build and unfinished-proof/axiom guard passed in [#52620522577](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52620522577); 3,638-declaration provenance/source consistency and browser checks passed in [#52620561136](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52620561136). Rule 18 remains Partial pending negative field tests, enumerated claimant identities, full amendment/version proof and independent review.
