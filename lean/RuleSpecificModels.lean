@@ -4375,6 +4375,7 @@ structure Rule37ACaseManagementConference2026 where
   conferenceMethod : Rule37AConferenceMethod2026
   judgeDeterminesMethod : Prop
   judgeDispensesWithAppearanceOfOneOrAllParties : Prop
+  completeStatementOfIssuesConsidered : Prop
   conferenceRecordIncludedInCourtFile : Prop
   minutesIncluded : Prop
   judicialDirectionsIncluded : Prop
@@ -4384,7 +4385,10 @@ structure Rule37ACaseManagementConference2026 where
 
 def ValidRule37ACaseManagementConference2026
     (c : Rule37ACaseManagementConference2026) : Prop :=
-  c.judgeDeterminesMethod ∧ c.conferenceRecordIncludedInCourtFile ∧
+  c.judgeDeterminesMethod ∧
+  (c.judgeDispensesWithAppearanceOfOneOrAllParties →
+    c.completeStatementOfIssuesConsidered) ∧
+  c.conferenceRecordIncludedInCourtFile ∧
     c.minutesIncluded ∧ c.judicialDirectionsIncluded ∧
     c.issuesForTrialRecordIncluded ∧ c.settlementDiscussionsExcluded ∧
     c.settlementOffersExcluded
@@ -15271,6 +15275,7 @@ example : ValidRule37ACaseManagementConference2026
     ({ conferenceMethod := .conventional
        judgeDeterminesMethod := True
        judgeDispensesWithAppearanceOfOneOrAllParties := False
+       completeStatementOfIssuesConsidered := False
        conferenceRecordIncludedInCourtFile := True
        minutesIncluded := True
        judicialDirectionsIncluded := True
@@ -15283,6 +15288,7 @@ example : ValidRule37ACaseManagementConference2026
     ({ conferenceMethod := .eJustice
        judgeDeterminesMethod := True
        judgeDispensesWithAppearanceOfOneOrAllParties := True
+       completeStatementOfIssuesConsidered := True
        conferenceRecordIncludedInCourtFile := True
        minutesIncluded := True
        judicialDirectionsIncluded := True
@@ -15295,6 +15301,19 @@ example : ¬ ValidRule37ACaseManagementConference2026
     ({ conferenceMethod := .eJustice
        judgeDeterminesMethod := False
        judgeDispensesWithAppearanceOfOneOrAllParties := True
+       conferenceRecordIncludedInCourtFile := True
+       minutesIncluded := True
+       judicialDirectionsIncluded := True
+       issuesForTrialRecordIncluded := True
+       settlementDiscussionsExcluded := True
+       settlementOffersExcluded := True } : Rule37ACaseManagementConference2026) := by
+  simp [ValidRule37ACaseManagementConference2026]
+
+example : ¬ ValidRule37ACaseManagementConference2026
+    ({ conferenceMethod := .eJustice
+       judgeDeterminesMethod := True
+       judgeDispensesWithAppearanceOfOneOrAllParties := True
+       completeStatementOfIssuesConsidered := False
        conferenceRecordIncludedInCourtFile := True
        minutesIncluded := True
        judicialDirectionsIncluded := True
