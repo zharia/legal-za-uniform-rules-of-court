@@ -10885,7 +10885,8 @@ structure Rule1BRejectionAndService where
   correctedDocumentResubmittedWithinOneDay : Prop
   timeLimitsRemainUnvaried : Prop
   senderAndRecipientBothRegisteredUsers : Prop
-  sheriffServiceOrCourtOrderedMethod : Prop
+  sheriffService : Prop
+  serviceMethodOrderedByCourt : Prop
   serviceThroughSystemRequired : Prop
   eitherPartyNotRegistered : Prop
   conventionalServiceUsed : Prop
@@ -10900,9 +10901,9 @@ def Rule1BRejectionCompliant (r : Rule1BRejectionAndService) : Prop :=
 
 def Rule1BServiceMethodCompliant (s : Rule1BRejectionAndService) : Prop :=
   (s.senderAndRecipientBothRegisteredUsers ∧
-    ¬ s.sheriffServiceOrCourtOrderedMethod →
+    ¬ s.sheriffService ∧ ¬ s.serviceMethodOrderedByCourt →
       (s.serviceThroughSystemRequired ∧ s.serviceDeemedAtRegisteredEmailAddress)) ∧
-  (s.eitherPartyNotRegistered →
+  (s.eitherPartyNotRegistered ∧ ¬ s.sheriffService →
     (s.conventionalServiceUsed ∧ s.proofOfServiceFiledWithOriginalSimultaneously))
 
 structure Rule1BServiceDeskAndAdjudication where
@@ -14536,5 +14537,63 @@ example : ¬ ValidRule49ReasonsRequest2026
          courtGrantsRelief := False
        } } : Rule49ReasonsRequest2026) := by
   simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 1B(17) service-channel exception regressions — GN R.6975/2025
+
+The sheriff exception in paragraph (b) applies whether or not a party is a
+registered user. The court-ordered-method exception is separately represented
+for the registered-user paragraph (a); it is not allowed to erase paragraph
+(b)'s express simultaneous-proof requirement for non-sheriff conventional
+service.
+-/
+
+namespace SouthAfricanUniformRules
+
+example : Rule1BServiceMethodCompliant
+    ({ senderAndRecipientBothRegisteredUsers := False
+       sheriffService := True
+       serviceMethodOrderedByCourt := False
+       serviceThroughSystemRequired := False
+       eitherPartyNotRegistered := True
+       conventionalServiceUsed := False
+       proofOfServiceFiledWithOriginalSimultaneously := False
+       serviceDeemedAtRegisteredEmailAddress := False } : Rule1BRejectionAndService) := by
+  simp [Rule1BServiceMethodCompliant]
+
+example : Rule1BServiceMethodCompliant
+    ({ senderAndRecipientBothRegisteredUsers := False
+       sheriffService := False
+       serviceMethodOrderedByCourt := False
+       serviceThroughSystemRequired := False
+       eitherPartyNotRegistered := True
+       conventionalServiceUsed := True
+       proofOfServiceFiledWithOriginalSimultaneously := True
+       serviceDeemedAtRegisteredEmailAddress := False } : Rule1BRejectionAndService) := by
+  simp [Rule1BServiceMethodCompliant]
+
+example : ¬ Rule1BServiceMethodCompliant
+    ({ senderAndRecipientBothRegisteredUsers := False
+       sheriffService := False
+       serviceMethodOrderedByCourt := False
+       serviceThroughSystemRequired := False
+       eitherPartyNotRegistered := True
+       conventionalServiceUsed := True
+       proofOfServiceFiledWithOriginalSimultaneously := False
+       serviceDeemedAtRegisteredEmailAddress := False } : Rule1BRejectionAndService) := by
+  simp [Rule1BServiceMethodCompliant]
+
+example : Rule1BServiceMethodCompliant
+    ({ senderAndRecipientBothRegisteredUsers := True
+       sheriffService := False
+       serviceMethodOrderedByCourt := True
+       serviceThroughSystemRequired := False
+       eitherPartyNotRegistered := False
+       conventionalServiceUsed := False
+       proofOfServiceFiledWithOriginalSimultaneously := False
+       serviceDeemedAtRegisteredEmailAddress := False } : Rule1BRejectionAndService) := by
+  simp [Rule1BServiceMethodCompliant]
 
 end SouthAfricanUniformRules
