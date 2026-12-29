@@ -4681,3 +4681,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule49a_historical_no_full_court_direction_requires_provincial_registrar_notice (L20691)
 
 **Proof boundary:** retains the historical Rule 49A(1)(c) Witwatersrand Local Division routing as a pre-30 January 2026 version, including the Judge President's full-court direction and the alternative registrar notification routes. The 2026 current version explicitly does not carry that historical routing obligation. Positive historical branches and a negative current-version case are executable. This does not complete the remaining Rule 49A statutory exceptions or independent source/practitioner review.
+
+### lean/RuleSpecificModels.lean — Rule 49A(1)(b) — opaque section 316(5)(b) dependency
+
+**Declarations:** 3  
+**Rule/source references:** [GN R.6975/2025 Rule 49A amendment, Gazette p. 34](../AMENDMENT_REGISTER.md#L26); [current Rule 49A version summary](CURRENT_RULE_SOURCE_BASELINE.md).
+
+- structure Rule49ASection3165bRecordGate2026 (L20874)
+- def ValidRule49ASection3165bRecordGate2026 (L20878)
+- theorem rule49a_section3165b_condition_required_for_full_court_record_route (L20884)
+
+**Proof boundary:** makes the express Rule 49A(1)(b) “subject to section 316(5)(b)” dependency visible as an opaque premise only when the section 315(3) full-court record route is invoked. The contents of the Criminal Procedure Act provision are not imported or assumed. Positive, negative and inapplicable-route examples are included. The external statutory condition remains unresolved within the user's source boundary until that instrument is directly included in the repository's authorised source documentation.
