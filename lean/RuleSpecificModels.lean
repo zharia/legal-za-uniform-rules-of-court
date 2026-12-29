@@ -13592,6 +13592,7 @@ theorem rule49_current_no_setdown_means_appeal_lapses
 
 structure Rule49ACriminalAppealCurrent2026 where
   leaveGrantedUnderSections316To319 : Prop
+  appealUnderSection3153ToFullCourt : Prop
   daysFromLeaveToNotice : Nat
   legalRepresentativeExists : Prop
   representativeElectronicallyNotifiesRegistrar : Prop
@@ -13632,9 +13633,10 @@ def Rule49ACurrentAddressNoticeCompliant
 
 def Rule49ACurrentRecordAndFeeCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
-  a.registrarPreparesElectronicRecordCopy ∧ a.stateReceivesElectronicRecordCopy ∧
-    a.appellantPaysFeeOrRegistrarFindsUnableToPay ∧
-    a.appellantReceivesElectronicRecordCopy
+  a.appealUnderSection3153ToFullCourt →
+    (a.registrarPreparesElectronicRecordCopy ∧ a.stateReceivesElectronicRecordCopy ∧
+      a.appellantPaysFeeOrRegistrarFindsUnableToPay ∧
+      a.appellantReceivesElectronicRecordCopy)
 
 def Rule49ACurrentWrittenArgumentCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
@@ -19462,5 +19464,80 @@ example : ¬ ValidRule49RespondentCrossAppealSetDown2026
        appellantFailedToApplyWithinSixtyDays := True
        respondentAppliesWithinTenDaysAfterExpiry := False } : Rule49RespondentCrossAppealSetDown2026) := by
   simp [ValidRule49RespondentCrossAppealSetDown2026]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 49A(1)(b) — section 315(3) record and appellant fee alternative -/
+
+namespace SouthAfricanUniformRules
+
+structure Rule49AAppellantRecordCopyChoice where
+  appealUnderSection3153ToFullCourt : Prop
+  appellantRequestsRecordCopies : Prop
+  prescribedFeePaid : Prop
+  registrarConsidersAppellantTooPoor : Prop
+  registrarDecidesToFurnishCopiesWithoutFee : Prop
+  registrarDecisionOnPovertyIsFinal : Prop
+  appellantReceivesRequestedNumberOfCopies : Prop
+
+def Rule49AAppellantRecordCopyChoiceCompliant
+    (c : Rule49AAppellantRecordCopyChoice) : Prop :=
+  (c.appellantRequestsRecordCopies ∧ c.appealUnderSection3153ToFullCourt) →
+    (c.appellantReceivesRequestedNumberOfCopies ∧
+      (c.prescribedFeePaid ∨
+        (c.registrarConsidersAppellantTooPoor ∧
+          c.registrarDecidesToFurnishCopiesWithoutFee ∧
+          c.registrarDecisionOnPovertyIsFinal)))
+
+example : Rule49AAppellantRecordCopyChoiceCompliant
+    ({ appealUnderSection3153ToFullCourt := False
+       appellantRequestsRecordCopies := True
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := False
+       registrarDecidesToFurnishCopiesWithoutFee := False
+       registrarDecisionOnPovertyIsFinal := False
+       appellantReceivesRequestedNumberOfCopies := False } : Rule49AAppellantRecordCopyChoice) := by
+  simp [Rule49AAppellantRecordCopyChoiceCompliant]
+
+example : Rule49AAppellantRecordCopyChoiceCompliant
+    ({ appealUnderSection3153ToFullCourt := True
+       appellantRequestsRecordCopies := True
+       prescribedFeePaid := True
+       registrarConsidersAppellantTooPoor := False
+       registrarDecidesToFurnishCopiesWithoutFee := False
+       registrarDecisionOnPovertyIsFinal := False
+       appellantReceivesRequestedNumberOfCopies := True } : Rule49AAppellantRecordCopyChoice) := by
+  simp [Rule49AAppellantRecordCopyChoiceCompliant]
+
+example : Rule49AAppellantRecordCopyChoiceCompliant
+    ({ appealUnderSection3153ToFullCourt := True
+       appellantRequestsRecordCopies := True
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := True
+       registrarDecidesToFurnishCopiesWithoutFee := True
+       registrarDecisionOnPovertyIsFinal := True
+       appellantReceivesRequestedNumberOfCopies := True } : Rule49AAppellantRecordCopyChoice) := by
+  simp [Rule49AAppellantRecordCopyChoiceCompliant]
+
+example : ¬ Rule49AAppellantRecordCopyChoiceCompliant
+    ({ appealUnderSection3153ToFullCourt := True
+       appellantRequestsRecordCopies := True
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := False
+       registrarDecidesToFurnishCopiesWithoutFee := False
+       registrarDecisionOnPovertyIsFinal := False
+       appellantReceivesRequestedNumberOfCopies := True } : Rule49AAppellantRecordCopyChoice) := by
+  simp [Rule49AAppellantRecordCopyChoiceCompliant]
+
+example : ¬ Rule49AAppellantRecordCopyChoiceCompliant
+    ({ appealUnderSection3153ToFullCourt := True
+       appellantRequestsRecordCopies := True
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := True
+       registrarDecidesToFurnishCopiesWithoutFee := True
+       registrarDecisionOnPovertyIsFinal := False
+       appellantReceivesRequestedNumberOfCopies := True } : Rule49AAppellantRecordCopyChoice) := by
+  simp [Rule49AAppellantRecordCopyChoiceCompliant]
 
 end SouthAfricanUniformRules
