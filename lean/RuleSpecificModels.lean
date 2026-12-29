@@ -13674,7 +13674,7 @@ exception or replace the clause-indexed source register.
 -/
 
 /-- Rule 8(1): the summons must call for payment of the amount claimed or,
-failing payment, appearance to admit or deny liability. -/
+failing payment, appearance to acknowledge or contest liability. -/
 structure Rule8SummonsCall where
   paymentOfClaimedAmountCalledFor : Prop
   appearanceRequiredIfPaymentNotMade : Prop
