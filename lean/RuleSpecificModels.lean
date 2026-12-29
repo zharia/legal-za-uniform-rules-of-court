@@ -20369,4 +20369,163 @@ example (u : Rule50UrgentAppealDirection2026)
 
 
 
+
+/-! Rule 50(7)–(8) regressions: e-Justice/offline copy counts, requested
+    extra copies, completeness/certification/format and omission safeguards. -/
+
+example : ValidRule50CurrentRecordDelivery2026
+    { eJusticeOperational := True
+      electronicRecordCopyFiledAndServed := True
+      registrarCopiesFiled := 0
+      registrarRequestsAdditionalCopies := False
+      numberOfJudges := 3
+      additionalCopiesFiled := 0
+      recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
+      indexIncluded := True
+      recordCertifiedByAttorneyPartyOrPreparer := True
+      doubleSpacingAndPermittedPaperFormat := True
+      consecutivePageNumbering := True
+      everyTenthLineNumbered := True } := by
+  simp [ValidRule50CurrentRecordDelivery2026]
+
+example : ValidRule50CurrentRecordDelivery2026
+    { eJusticeOperational := False
+      electronicRecordCopyFiledAndServed := False
+      registrarCopiesFiled := 2
+      registrarRequestsAdditionalCopies := False
+      numberOfJudges := 2
+      additionalCopiesFiled := 0
+      recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
+      indexIncluded := True
+      recordCertifiedByAttorneyPartyOrPreparer := True
+      doubleSpacingAndPermittedPaperFormat := True
+      consecutivePageNumbering := True
+      everyTenthLineNumbered := True } := by
+  simp [ValidRule50CurrentRecordDelivery2026]
+
+example : ValidRule50CurrentRecordDelivery2026
+    { eJusticeOperational := False
+      electronicRecordCopyFiledAndServed := False
+      registrarCopiesFiled := 2
+      registrarRequestsAdditionalCopies := True
+      numberOfJudges := 4
+      additionalCopiesFiled := 2
+      recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
+      indexIncluded := True
+      recordCertifiedByAttorneyPartyOrPreparer := True
+      doubleSpacingAndPermittedPaperFormat := True
+      consecutivePageNumbering := True
+      everyTenthLineNumbered := True } := by
+  simp [ValidRule50CurrentRecordDelivery2026]
+
+example : ¬ ValidRule50CurrentRecordDelivery2026
+    { eJusticeOperational := False
+      electronicRecordCopyFiledAndServed := False
+      registrarCopiesFiled := 1
+      registrarRequestsAdditionalCopies := False
+      numberOfJudges := 2
+      additionalCopiesFiled := 0
+      recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
+      indexIncluded := True
+      recordCertifiedByAttorneyPartyOrPreparer := True
+      doubleSpacingAndPermittedPaperFormat := True
+      consecutivePageNumbering := True
+      everyTenthLineNumbered := True } := by
+  simp [ValidRule50CurrentRecordDelivery2026]
+
+example : ¬ ValidRule50CurrentRecordDelivery2026
+    { eJusticeOperational := False
+      electronicRecordCopyFiledAndServed := False
+      registrarCopiesFiled := 2
+      registrarRequestsAdditionalCopies := True
+      numberOfJudges := 4
+      additionalCopiesFiled := 1
+      recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
+      indexIncluded := True
+      recordCertifiedByAttorneyPartyOrPreparer := True
+      doubleSpacingAndPermittedPaperFormat := True
+      consecutivePageNumbering := True
+      everyTenthLineNumbered := True } := by
+  simp [ValidRule50CurrentRecordDelivery2026]
+
+example : ValidRule50RecordOmissionAndSpecialCase2026
+    { formalDocumentOmitted := True
+      formalDocumentAffectsAppealMerits := False
+      listOfOmittedFormalDocumentsIncluded := True
+      otherRecordPortionOmitted := True
+      omittedPortionHasNoBearingOnAppealPoint := True
+      writtenConsentOfParties := True
+      consentSignedAndFiledWithRegistrar := True
+      courtRequestsEntireOriginalRecord := True
+      entireOriginalRecordMadeAvailable := True
+      appealDecidedExclusivelyOnPointOfLaw := True
+      partiesAgreeToSpecialCase := True
+      specialCaseSubmitted := True
+      onlyNecessaryRecordPortionsSubmitted := True } := by
+  simp [ValidRule50RecordOmissionAndSpecialCase2026]
+
+example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
+    { formalDocumentOmitted := True
+      formalDocumentAffectsAppealMerits := True
+      listOfOmittedFormalDocumentsIncluded := True
+      otherRecordPortionOmitted := False
+      omittedPortionHasNoBearingOnAppealPoint := False
+      writtenConsentOfParties := False
+      consentSignedAndFiledWithRegistrar := False
+      courtRequestsEntireOriginalRecord := False
+      entireOriginalRecordMadeAvailable := False
+      appealDecidedExclusivelyOnPointOfLaw := False
+      partiesAgreeToSpecialCase := False
+      specialCaseSubmitted := False
+      onlyNecessaryRecordPortionsSubmitted := False } := by
+  simp [ValidRule50RecordOmissionAndSpecialCase2026]
+
+example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
+    { formalDocumentOmitted := False
+      formalDocumentAffectsAppealMerits := False
+      listOfOmittedFormalDocumentsIncluded := True
+      otherRecordPortionOmitted := True
+      omittedPortionHasNoBearingOnAppealPoint := True
+      writtenConsentOfParties := False
+      consentSignedAndFiledWithRegistrar := True
+      courtRequestsEntireOriginalRecord := False
+      entireOriginalRecordMadeAvailable := False
+      appealDecidedExclusivelyOnPointOfLaw := False
+      partiesAgreeToSpecialCase := False
+      specialCaseSubmitted := False
+      onlyNecessaryRecordPortionsSubmitted := False } := by
+  simp [ValidRule50RecordOmissionAndSpecialCase2026]
+
+example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
+    { formalDocumentOmitted := False
+      formalDocumentAffectsAppealMerits := False
+      listOfOmittedFormalDocumentsIncluded := True
+      otherRecordPortionOmitted := False
+      omittedPortionHasNoBearingOnAppealPoint := False
+      writtenConsentOfParties := False
+      consentSignedAndFiledWithRegistrar := False
+      courtRequestsEntireOriginalRecord := True
+      entireOriginalRecordMadeAvailable := False
+      appealDecidedExclusivelyOnPointOfLaw := False
+      partiesAgreeToSpecialCase := False
+      specialCaseSubmitted := False
+      onlyNecessaryRecordPortionsSubmitted := False } := by
+  simp [ValidRule50RecordOmissionAndSpecialCase2026]
+
+example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
+    { formalDocumentOmitted := False
+      formalDocumentAffectsAppealMerits := False
+      listOfOmittedFormalDocumentsIncluded := True
+      otherRecordPortionOmitted := False
+      omittedPortionHasNoBearingOnAppealPoint := False
+      writtenConsentOfParties := False
+      consentSignedAndFiledWithRegistrar := False
+      courtRequestsEntireOriginalRecord := False
+      entireOriginalRecordMadeAvailable := False
+      appealDecidedExclusivelyOnPointOfLaw := False
+      partiesAgreeToSpecialCase := False
+      specialCaseSubmitted := True
+      onlyNecessaryRecordPortionsSubmitted := True } := by
+  simp [ValidRule50RecordOmissionAndSpecialCase2026]
+
 end SouthAfricanUniformRules
