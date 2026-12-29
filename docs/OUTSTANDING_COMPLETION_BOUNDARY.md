@@ -901,3 +901,6 @@ Rule 45's additional edge models passed Lean in run #52502896641. Rule 46A notic
 
 
 Rule 46(4)(a) now expressly constrains entry to ascertain improvements and their condition; locksmith use requires the property/building/structure to be locked and reasonable access attempts to have failed. Two declarations are provenance-indexed. Sole source: `Uniform-Rules-of-Court.md:4187–4490`. Rule 46 remains partial pending full subrule and Rule 46A interaction review.
+
+
+Rule 46 now separately models the good-cause sale-venue exception and Rule 46(8)(d) linkage, written amendments to conditions of sale delivered to the sheriff at least 25 days before sale, transfer's as-if-owner legal effect, and distribution-plan notice/inspection at both offices. Eight declarations are provenance-indexed. Sole source: `Uniform-Rules-of-Court.md:4187–4490`. Lean and Pages validation pending.
