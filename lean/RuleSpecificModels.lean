@@ -6063,6 +6063,8 @@ structure Rule15PartyChange where
   opposedHearingHasCommenced : Prop
   courtLeaveAfterCommencement : Prop
   sheriffServedJoinedParty : Prop
+  applicationProceedings : Prop
+  trialMatter : Prop
   applicationProceedingsCopiesSupplied : Prop
   trialPleadingsCopiesSupplied : Prop
   joinedPartyAlreadyRepresentedAndAttorneyHasCopies : Prop
@@ -6076,8 +6078,12 @@ def Rule15ValidAdditionOrSubstitution (p : Rule15PartyChange) : Prop :=
     p.noticeToRegistrar ∧
     (p.opposedHearingHasCommenced → p.courtLeaveAfterCommencement) ∧
     p.sheriffServedJoinedParty ∧
-    (p.joinedPartyAlreadyRepresentedAndAttorneyHasCopies ∨
-      (p.applicationProceedingsCopiesSupplied ∧ p.trialPleadingsCopiesSupplied))
+    (p.applicationProceedings ∧
+      ¬ p.joinedPartyAlreadyRepresentedAndAttorneyHasCopies →
+        p.applicationProceedingsCopiesSupplied) ∧
+    (p.trialMatter ∧
+      ¬ p.joinedPartyAlreadyRepresentedAndAttorneyHasCopies →
+        p.trialPleadingsCopiesSupplied)
 
 structure Rule15RepresentativeSuccession where
   partyDiedOrCeasedToBeCapable : Prop
@@ -19507,6 +19513,8 @@ def Rule15IntegratedPartyChangeCoherent
     p.notice.courtLeaveAfterOpposedHearingCommenced ∧
   p.core.sheriffServedJoinedParty =
     p.notice.sheriffServesAllNoticesExceptRegistrar ∧
+  p.core.applicationProceedings = p.notice.applicationProceedings ∧
+  p.core.trialMatter = p.notice.trialMatter ∧
   p.core.applicationProceedingsCopiesSupplied =
     p.notice.applicationProceedingsCopiesSupplied ∧
   p.core.trialPleadingsCopiesSupplied =
@@ -19553,6 +19561,33 @@ example (r : Rule15ReviewApplicationAndOrders)
     False :=
   Nat.not_lt_of_ge (rule15_review_application_requires_party_and_twenty_day_window
     r h happlication).2.2 hlate
+
+
+
+theorem rule15_application_bundle_not_required_for_trial_only_change
+    (p : Rule15PartyChange)
+    (h : Rule15ValidAdditionOrSubstitution p)
+    (htrial : p.trialMatter)
+    (hnotApplication : ¬ p.applicationProceedings)
+    (hnotRepresented : ¬ p.joinedPartyAlreadyRepresentedAndAttorneyHasCopies) :
+    p.trialPleadingsCopiesSupplied ∧
+      (p.applicationProceedingsCopiesSupplied → p.applicationProceedings) := by
+  have htrialCopies := h.2.2.2.2.2.2.2
+  have hnotices := htrialCopies.2
+  have htrialRequired := hnotices.2 htrial
+  have happRequired := hnotices.1
+  exact ⟨htrialRequired hnotRepresented,
+    fun happ => False.elim (hnotApplication (by assumption))⟩
+
+theorem rule15_review_application_is_valid_on_twentieth_day
+    (r : Rule15ReviewApplicationAndOrders)
+    (hparty : r.applicantIsPartyToProceedings)
+    (hnotice : r.noticeServedUnderSubruleTwoOrThree)
+    (hday : r.daysAfterService = 20) :
+    Rule15ReviewApplicationValid r := by
+  intro _
+  exact ⟨hparty, hnotice, le_of_eq hday⟩
+
 
 
 /-! ## Rule 16(2)(a) — termination remains subject to Rule 40 -/
