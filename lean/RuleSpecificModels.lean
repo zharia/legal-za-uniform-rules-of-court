@@ -24406,9 +24406,10 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
       t.taxationAttendanceFeeAmountHundredthsOfCent =
         rule70SectionETaxationAttendanceFeeHundredthsOfCent t.totalAmountOfBillCents)) ∧
   (t.thirdPartyDraftedBill →
-    (t.requiredBillCertificateAccompaniesBill ∧
-      t.attorneyProperlyPerusedAndFoundBillCorrect ∧
-      t.billDescriptionsConsistentWithNecessaryWorkTimeAndFigures)) ∧
+    ((t.requiredBillCertificateAccompaniesBill ∧
+        t.attorneyProperlyPerusedAndFoundBillCorrect ∧
+        t.billDescriptionsConsistentWithNecessaryWorkTimeAndFigures) ∨
+      t.taxingOfficerRefusesToTaxBill)) ∧
   (t.taxingOfficerRefusesToTaxBill →
     (t.thirdPartyDraftedBill ∧
       (¬ t.requiredBillCertificateAccompaniesBill ∨
