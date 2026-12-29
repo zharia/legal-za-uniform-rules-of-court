@@ -1038,7 +1038,8 @@ def ValidExpertEvidenceNotice (e : ExpertEvidenceNotice) : Prop :=
 structure TrialNonAppearance where
   plaintiffAppears : Bool
   defendantAppears : Bool
-  plaintiffDischargesBurden : Prop
+  plaintiffDischargesBurdenToExtentOfJudgment : Prop
+  judgmentGivenOnlyToExtentBurdenDischarged : Prop
   plaintiffClaimIsLiquidatedDebtOrDemand : Prop
   courtOrdersEvidenceDespiteLiquidatedClaim : Prop
   evidenceLedToProveClaim : Prop
@@ -1058,10 +1059,11 @@ def DefendantEntitledToAbsolutionFromInstanceWithCosts
 
 def Rule39DefendantAbsentClaimProof (t : TrialNonAppearance) : Prop :=
   (t.plaintiffAppears = true ∧ t.defendantAppears = false) →
-    (t.plaintiffDischargesBurden ∧
-      (t.plaintiffClaimIsLiquidatedDebtOrDemand →
-        (t.evidenceLedToProveClaim ∨
-          ¬ t.courtOrdersEvidenceDespiteLiquidatedClaim)))
+    (t.judgmentGivenOnlyToExtentBurdenDischarged →
+      t.plaintiffDischargesBurdenToExtentOfJudgment) ∧
+    (t.plaintiffClaimIsLiquidatedDebtOrDemand ∧
+        t.courtOrdersEvidenceDespiteLiquidatedClaim →
+      t.evidenceLedToProveClaim)
 
 def Rule39DefaultingDefendantMayAppear (t : TrialNonAppearance) : Prop :=
   t.defendantAttemptsToAppear →
@@ -1076,6 +1078,7 @@ structure TrialAbsolutionApplication where
   defendantOrOneAdvocateAddresses : Prop
   plaintiffOrOneAdvocateReplies : Prop
   defendantRepliesOnMatterArising : Prop
+  defendantReplyLimitedToMatterArising : Prop
   absolutionGranted : Prop
   defendantCaseNotClosed : Prop
   defendantBrieflyOutlinesIntendedFacts : Prop
@@ -1086,7 +1089,8 @@ def ValidTrialAbsolutionApplication
   (a.defendantAppliesForAbsolution →
     (a.plaintiffCaseClosed ∧ a.defendantOrOneAdvocateAddresses ∧
       a.plaintiffOrOneAdvocateReplies ∧
-      a.defendantRepliesOnMatterArising)) ∧
+      (a.defendantRepliesOnMatterArising →
+        a.defendantReplyLimitedToMatterArising))) ∧
   (a.plaintiffCaseClosed ∧ ¬ a.absolutionGranted ∧
       a.defendantCaseNotClosed →
     (a.defendantBrieflyOutlinesIntendedFacts ∧
@@ -1100,8 +1104,8 @@ structure TrialOnusRuling where
   courtAltersEarlierRuling : Prop
 
 def ValidTrialOnusRuling (r : TrialOnusRuling) : Prop :=
-  (r.eitherPartyAppliesAtOpening →
-    (r.courtHearsArgument ∧ r.courtRulesOnBurdenOfAdducingEvidence)) ∧
+  (r.courtRulesOnBurdenOfAdducingEvidence →
+    (r.eitherPartyAppliesAtOpening ∧ r.courtHearsArgument)) ∧
   (r.courtAltersEarlierRuling →
     r.laterAlterationNecessaryToPreventInjustice)
 
@@ -1114,23 +1118,32 @@ structure TrialSplitOnusSequence where
   plaintiffRebuttalEvidenceOnDefendantOnusIssues : Prop
   plaintiffAlreadyLedEvidenceOnIssueBeforeClosing : Prop
   furtherPlaintiffEvidenceBarredOnThatIssue : Prop
+  defendantCaseNotClosed : Prop
+  absolutionNotGranted : Prop
   defendantMayCrossExaminePlaintiffWitnessAtAnyStage : Prop
   plaintiffMayReExamineAfterCross : Prop
+  plaintiffMayRecallWitnessLaterOnSameIssue : Prop
 
 def ValidTrialSplitOnusSequence (s : TrialSplitOnusSequence) : Prop :=
   (s.plaintiffHasOnusOnSomeIssues ∧ s.defendantHasOnusOnOtherIssues →
     (s.plaintiffLeadsEvidenceOnOwnOnusIssuesFirst ∧
-      s.plaintiffMayCloseAfterOwnOnusEvidence ∧
-      s.defendantLeadsEvidenceOnOwnOnusIssuesNext)) ∧
+      s.plaintiffMayCloseAfterOwnOnusEvidence)) ∧
+  (s.defendantCaseNotClosed ∧ s.absolutionNotGranted →
+    s.defendantLeadsEvidenceOnOwnOnusIssuesNext) ∧
+  (s.plaintiffAlreadyLedEvidenceOnIssueBeforeClosing →
+    s.furtherPlaintiffEvidenceBarredOnThatIssue) ∧
   (s.plaintiffRebuttalEvidenceOnDefendantOnusIssues →
-    ¬ s.plaintiffAlreadyLedEvidenceOnIssueBeforeClosing ∨
-      s.furtherPlaintiffEvidenceBarredOnThatIssue) ∧
+    ¬ s.plaintiffAlreadyLedEvidenceOnIssueBeforeClosing) ∧
   (s.defendantMayCrossExaminePlaintiffWitnessAtAnyStage →
-    s.plaintiffMayReExamineAfterCross)
+    s.plaintiffMayReExamineAfterCross) ∧
+  (s.plaintiffMayRecallWitnessLaterOnSameIssue →
+    s.defendantMayCrossExaminePlaintiffWitnessAtAnyStage)
 
 structure TrialThirdPartySequence where
   thirdPartyOrNonPlaintiffCounterclaimDefendant : Prop
   partyMayAddressBeforeOwnEvidence : Prop
+  plaintiffAndDefendantEvidenceConcluded : Prop
+  evidenceConcludedBeforeClosingAddresses : Prop
   defendantsToCounterclaimLeadBeforeThirdParties : Prop
   thirdPartiesLeadInOrderJoined : Prop
   courtOrdersDifferentConvenientOrder : Prop
@@ -1138,6 +1151,8 @@ structure TrialThirdPartySequence where
 def ValidTrialThirdPartySequence (s : TrialThirdPartySequence) : Prop :=
   s.thirdPartyOrNonPlaintiffCounterclaimDefendant →
     (s.partyMayAddressBeforeOwnEvidence ∧
+      s.plaintiffAndDefendantEvidenceConcluded ∧
+      s.evidenceConcludedBeforeClosingAddresses ∧
       (s.courtOrdersDifferentConvenientOrder ∨
         (s.defendantsToCounterclaimLeadBeforeThirdParties ∧
           s.thirdPartiesLeadInOrderJoined)))
@@ -1167,7 +1182,9 @@ structure TrialProceedingsRecord where
   evidenceRecorded : Prop
   objectionsRecorded : Prop
   generalProceedingsAndInspectionsRecorded : Prop
+  courtSpecificallyOrdersOtherPortionRecorded : Prop
   specificallyOrderedMattersRecorded : Prop
+  recordKeptByMeansCourtConsidersAppropriate : Prop
   shorthandOrMechanicalRecordingUsed : Prop
   recordCertifiedAndFiledWithRegistrar : Prop
   transcriptRequiredByCourtOrAppeal : Prop
@@ -1178,7 +1195,9 @@ structure TrialProceedingsRecord where
 def ValidTrialProceedingsRecord (r : TrialProceedingsRecord) : Prop :=
   r.judgmentsAndRulingsRecorded ∧ r.evidenceRecorded ∧
   r.objectionsRecorded ∧ r.generalProceedingsAndInspectionsRecorded ∧
-  r.specificallyOrderedMattersRecorded ∧
+  (r.courtSpecificallyOrdersOtherPortionRecorded →
+    r.specificallyOrderedMattersRecorded) ∧
+  r.recordKeptByMeansCourtConsidersAppropriate ∧
   (r.shorthandOrMechanicalRecordingUsed →
     r.recordCertifiedAndFiledWithRegistrar) ∧
   (r.transcriptRequiredByCourtOrAppeal → r.transcriptPreparedIfRequired) ∧
@@ -1187,12 +1206,14 @@ def ValidTrialProceedingsRecord (r : TrialProceedingsRecord) : Prop :=
 
 structure TrialStenographerOath where
   personTakesCourtRecord : Prop
+  deemedOfficerOfCourt : Prop
   oathTakenBeforeDutiesCommence : Prop
   faithfullyRecordsAndTranscribes : Prop
 
 def ValidTrialStenographerOath (o : TrialStenographerOath) : Prop :=
   o.personTakesCourtRecord →
-    (o.oathTakenBeforeDutiesCommence ∧ o.faithfullyRecordsAndTranscribes)
+    (o.deemedOfficerOfCourt ∧ o.oathTakenBeforeDutiesCommence ∧
+      o.faithfullyRecordsAndTranscribes)
 
 structure TrialTransferToMagistratesCourt where
   partiesConsent : Prop
@@ -1210,6 +1231,7 @@ def ValidTrialTransferToMagistratesCourt
 
 structure TrialCostsPenalty where
   successfulParty : Prop
+  proceedingsUndulyProlongedBySuccessfulParty : Prop
   unnecessaryWitnessesCalled : Prop
   excessiveExaminationOrCrossExamination : Prop
   overElaborationInArgument : Prop
@@ -1217,7 +1239,7 @@ structure TrialCostsPenalty where
 
 def ValidTrialCostsPenalty (c : TrialCostsPenalty) : Prop :=
   c.costsPenaltyImposed →
-    (c.successfulParty ∧
+    (c.successfulParty ∧ c.proceedingsUndulyProlongedBySuccessfulParty ∧
       (c.unnecessaryWitnessesCalled ∨
         c.excessiveExaminationOrCrossExamination ∨
         c.overElaborationInArgument))
@@ -3472,5 +3494,102 @@ example : ¬ ValidRule39ClosingReplyLimit
        plaintiffRepliesOnMatterArisingFromDefendantAddress := True
        numberOfPlaintiffReplyAdvocates := 2 } : Rule39ClosingReplyLimit) := by
   simp [ValidRule39ClosingReplyLimit]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 39(11), (13)–(15) and (24) boundary regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidTrialOnusRuling
+    ({ eitherPartyAppliesAtOpening := True
+       courtHearsArgument := True
+       courtRulesOnBurdenOfAdducingEvidence := False
+       laterAlterationNecessaryToPreventInjustice := False
+       courtAltersEarlierRuling := False } : TrialOnusRuling) := by
+  simp [ValidTrialOnusRuling]
+
+example : ¬ ValidTrialOnusRuling
+    ({ eitherPartyAppliesAtOpening := False
+       courtHearsArgument := False
+       courtRulesOnBurdenOfAdducingEvidence := True
+       laterAlterationNecessaryToPreventInjustice := False
+       courtAltersEarlierRuling := False } : TrialOnusRuling) := by
+  simp [ValidTrialOnusRuling]
+
+example : ¬ ValidTrialOnusRuling
+    ({ eitherPartyAppliesAtOpening := True
+       courtHearsArgument := True
+       courtRulesOnBurdenOfAdducingEvidence := True
+       laterAlterationNecessaryToPreventInjustice := False
+       courtAltersEarlierRuling := True } : TrialOnusRuling) := by
+  simp [ValidTrialOnusRuling]
+
+example : ValidTrialSplitOnusSequence
+    ({ plaintiffHasOnusOnSomeIssues := True
+       defendantHasOnusOnOtherIssues := True
+       plaintiffLeadsEvidenceOnOwnOnusIssuesFirst := True
+       plaintiffMayCloseAfterOwnOnusEvidence := True
+       defendantLeadsEvidenceOnOwnOnusIssuesNext := True
+       plaintiffRebuttalEvidenceOnDefendantOnusIssues := False
+       plaintiffAlreadyLedEvidenceOnIssueBeforeClosing := False
+       furtherPlaintiffEvidenceBarredOnThatIssue := False
+       defendantCaseNotClosed := True
+       absolutionNotGranted := True
+       defendantMayCrossExaminePlaintiffWitnessAtAnyStage := True
+       plaintiffMayReExamineAfterCross := True
+       plaintiffMayRecallWitnessLaterOnSameIssue := True } : TrialSplitOnusSequence) := by
+  simp [ValidTrialSplitOnusSequence]
+
+example : ¬ ValidTrialSplitOnusSequence
+    ({ plaintiffHasOnusOnSomeIssues := True
+       defendantHasOnusOnOtherIssues := True
+       plaintiffLeadsEvidenceOnOwnOnusIssuesFirst := True
+       plaintiffMayCloseAfterOwnOnusEvidence := True
+       defendantLeadsEvidenceOnOwnOnusIssuesNext := True
+       plaintiffRebuttalEvidenceOnDefendantOnusIssues := True
+       plaintiffAlreadyLedEvidenceOnIssueBeforeClosing := True
+       furtherPlaintiffEvidenceBarredOnThatIssue := True
+       defendantCaseNotClosed := True
+       absolutionNotGranted := True
+       defendantMayCrossExaminePlaintiffWitnessAtAnyStage := True
+       plaintiffMayReExamineAfterCross := True
+       plaintiffMayRecallWitnessLaterOnSameIssue := True } : TrialSplitOnusSequence) := by
+  simp [ValidTrialSplitOnusSequence]
+
+example : ¬ ValidTrialSplitOnusSequence
+    ({ plaintiffHasOnusOnSomeIssues := True
+       defendantHasOnusOnOtherIssues := True
+       plaintiffLeadsEvidenceOnOwnOnusIssuesFirst := True
+       plaintiffMayCloseAfterOwnOnusEvidence := True
+       defendantLeadsEvidenceOnOwnOnusIssuesNext := False
+       plaintiffRebuttalEvidenceOnDefendantOnusIssues := False
+       plaintiffAlreadyLedEvidenceOnIssueBeforeClosing := False
+       furtherPlaintiffEvidenceBarredOnThatIssue := False
+       defendantCaseNotClosed := True
+       absolutionNotGranted := True
+       defendantMayCrossExaminePlaintiffWitnessAtAnyStage := False
+       plaintiffMayReExamineAfterCross := False
+       plaintiffMayRecallWitnessLaterOnSameIssue := False } : TrialSplitOnusSequence) := by
+  simp [ValidTrialSplitOnusSequence]
+
+example : ValidTrialCostsPenalty
+    ({ successfulParty := True
+       proceedingsUndulyProlongedBySuccessfulParty := True
+       unnecessaryWitnessesCalled := True
+       excessiveExaminationOrCrossExamination := False
+       overElaborationInArgument := False
+       costsPenaltyImposed := True } : TrialCostsPenalty) := by
+  simp [ValidTrialCostsPenalty]
+
+example : ¬ ValidTrialCostsPenalty
+    ({ successfulParty := True
+       proceedingsUndulyProlongedBySuccessfulParty := False
+       unnecessaryWitnessesCalled := True
+       excessiveExaminationOrCrossExamination := False
+       overElaborationInArgument := False
+       costsPenaltyImposed := True } : TrialCostsPenalty) := by
+  simp [ValidTrialCostsPenalty]
 
 end SouthAfricanUniformRules
