@@ -720,6 +720,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 
 - inductive MediationPosition (L800)
+- structure Rule41AMediationDefinition (L800)
+- def ValidRule41AMediationDefinition (L809)
 - structure MediationNotice (L806)
 - def ValidMediationNotice (L821)
 - theorem mediation_notice_is_not_filed_with_registrar (L832)
@@ -4295,6 +4297,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule41AMediationConfidentialityCompliant (L15100)
 - def Rule41AMediationCompletionAndMinuteCompliant (L15105)
 - def Rule41AMediationSettlementAndFeesCompliant (L15118)
+- def rule41AMediationDefault (L15175)
+- def rule41AMediationNoticeDefault (L15213)
 - theorem rule41a_mediation_after_trial_start_requires_leave (L15124)
 - theorem rule41a_willing_parties_may_mediate_despite_other_party_refusal (L15131)
 - theorem rule41a_joint_minute_must_be_filed_with_registrar (L15138)
