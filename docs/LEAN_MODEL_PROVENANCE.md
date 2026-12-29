@@ -1893,13 +1893,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure LegalAidSecurityPosition (L2513)
 - def ExemptFromOpposingPartySecurity (L2517)
 ### lean/TrialAndRemedialModels.lean — Rule 64A — archival transfer of criminal records
-**Declarations:** 5  
+**Declarations:** 4  
 **Rule/source references:** [Rule 64A, source line 5922](../Uniform-Rules-of-Court.md#L5922)
-- structure CriminalRecordArchivalTransfer (L2522)
-- def RequiredCriminalRecordTransfer (L2527)
-- structure Rule64ACriminalArchiveScope (L2441)
-- def Rule64ACriminalArchiveTransferCompliant (L2447)
-- theorem rule64a_criminal_minutes_transfer_after_thirty_years (L2453)
+- structure Rule64ACriminalArchiveScope (L2494)
+- def Rule64ATransferRequired (L2502)
+- def Rule64ACriminalArchiveTransferCompliant (L2510)
+- theorem rule64a_criminal_minutes_transfer_after_thirty_years (L2515)
 ### lean/TrialAndRemedialModels.lean — Rule 71 — repeal and scheduled preservation
 **Declarations:** 2  
 **Rule/source references:** [Rule 71, source line 6943](../Uniform-Rules-of-Court.md#L6943)
