@@ -20450,6 +20450,7 @@ example : ¬ ValidRule50CurrentRecordDelivery2026
 
 example : ValidRule50RecordOmissionAndSpecialCase2026
     { formalDocumentOmitted := True
+      formalDocumentPresent := True
       formalDocumentAffectsAppealMerits := False
       listOfOmittedFormalDocumentsIncluded := True
       otherRecordPortionOmitted := True
@@ -20466,6 +20467,7 @@ example : ValidRule50RecordOmissionAndSpecialCase2026
 
 example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
     { formalDocumentOmitted := True
+      formalDocumentPresent := True
       formalDocumentAffectsAppealMerits := True
       listOfOmittedFormalDocumentsIncluded := True
       otherRecordPortionOmitted := False
@@ -20482,6 +20484,7 @@ example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
 
 example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
     { formalDocumentOmitted := False
+      formalDocumentPresent := False
       formalDocumentAffectsAppealMerits := False
       listOfOmittedFormalDocumentsIncluded := True
       otherRecordPortionOmitted := True
@@ -20498,6 +20501,7 @@ example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
 
 example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
     { formalDocumentOmitted := False
+      formalDocumentPresent := False
       formalDocumentAffectsAppealMerits := False
       listOfOmittedFormalDocumentsIncluded := True
       otherRecordPortionOmitted := False
@@ -20514,6 +20518,7 @@ example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
 
 example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
     { formalDocumentOmitted := False
+      formalDocumentPresent := False
       formalDocumentAffectsAppealMerits := False
       listOfOmittedFormalDocumentsIncluded := True
       otherRecordPortionOmitted := False
