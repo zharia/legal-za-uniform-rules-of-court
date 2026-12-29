@@ -16382,6 +16382,7 @@ structure Rule70TaxingMasterDiscretionAndMisconduct where
   otherRelevantFactorsConsidered : Prop
   wastedCostsGranted : Prop
   failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney : Prop
+  appropriateFactsAndCircumstancesConsideredForWastedCosts : Prop
   wastedCostsOrderedDeBonisPropriis : Prop
   attorneyIsOrderedToPay : Prop
   appropriateCircumstancesForPersonalOrder : Prop
@@ -16389,7 +16390,8 @@ structure Rule70TaxingMasterDiscretionAndMisconduct where
   partyOrAttorneyExpelled : Prop
   taxationCompletedInAbsenceAfterExpulsion : Prop
   taxationAdjournedForJudgeDirections : Prop
-  taxationAdjournedAndWrittenReportSubmitted : Prop
+  referredToJudgeInChambersForTaxationDirections : Prop
+  taxationAdjournedAndWrittenReportSubmittedToJudgeInChambersToJudgeInChambers : Prop
   judgeDirectsContemptProceedings : Prop
   contemptProceedingsHeldByJudgeInChambers : Prop
 
@@ -16405,18 +16407,21 @@ def Rule70TaxingMasterDiscretionAndMisconductCompliant
       m.amountInDisputeConsidered ∧
       m.otherRelevantFactorsConsidered)) ∧
   (m.wastedCostsGranted →
-    m.failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney) ∧
+    (m.failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney ∧
+      m.appropriateFactsAndCircumstancesConsideredForWastedCosts)) ∧
   (m.wastedCostsOrderedDeBonisPropriis →
     (m.wastedCostsGranted ∧ m.attorneyIsOrderedToPay ∧
       m.appropriateCircumstancesForPersonalOrder)) ∧
   ((m.partyOrAttorneyExpelled ∨
     m.taxationAdjournedForJudgeDirections ∨
-    m.taxationAdjournedAndWrittenReportSubmitted) →
+    m.taxationAdjournedAndWrittenReportSubmittedToJudgeInChambers) →
       m.misbehaviourAtTaxation) ∧
+  (m.taxationAdjournedForJudgeDirections →
+    m.referredToJudgeInChambersForTaxationDirections) ∧
   (m.partyOrAttorneyExpelled →
     m.taxationCompletedInAbsenceAfterExpulsion) ∧
   (m.contemptProceedingsHeldByJudgeInChambers →
-    (m.taxationAdjournedAndWrittenReportSubmitted ∧
+    (m.taxationAdjournedAndWrittenReportSubmittedToJudgeInChambers ∧
       m.judgeDirectsContemptProceedings))
 
 theorem rule70_tariff_departure_requires_exceptional_inequity
@@ -16447,6 +16452,7 @@ def rule70TaxingMasterDiscretionFixture :
     otherRelevantFactorsConsidered := False
     wastedCostsGranted := False
     failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney := False
+    appropriateFactsAndCircumstancesConsideredForWastedCosts := False
     wastedCostsOrderedDeBonisPropriis := False
     attorneyIsOrderedToPay := False
     appropriateCircumstancesForPersonalOrder := False
@@ -16454,7 +16460,8 @@ def rule70TaxingMasterDiscretionFixture :
     partyOrAttorneyExpelled := False
     taxationCompletedInAbsenceAfterExpulsion := False
     taxationAdjournedForJudgeDirections := False
-    taxationAdjournedAndWrittenReportSubmitted := False
+    referredToJudgeInChambersForTaxationDirections := False
+    taxationAdjournedAndWrittenReportSubmittedToJudgeInChambers := False
     judgeDirectsContemptProceedings := False
     contemptProceedingsHeldByJudgeInChambers := False }
 
@@ -16494,7 +16501,8 @@ example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
 example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
     { rule70TaxingMasterDiscretionFixture with
       wastedCostsGranted := True
-      failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney := False } := by
+      failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney := False
+      appropriateFactsAndCircumstancesConsideredForWastedCosts := True } := by
   simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
     rule70TaxingMasterDiscretionFixture]
 
@@ -16502,6 +16510,7 @@ example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
     { rule70TaxingMasterDiscretionFixture with
       wastedCostsOrderedDeBonisPropriis := True
       wastedCostsGranted := True
+      appropriateFactsAndCircumstancesConsideredForWastedCosts := True
       attorneyIsOrderedToPay := True
       appropriateCircumstancesForPersonalOrder := False
       failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney := True } := by
@@ -16511,7 +16520,7 @@ example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
 example : Rule70TaxingMasterDiscretionAndMisconductCompliant
     { rule70TaxingMasterDiscretionFixture with
       misbehaviourAtTaxation := True
-      taxationAdjournedAndWrittenReportSubmitted := True
+      taxationAdjournedAndWrittenReportSubmittedToJudgeInChambers := True
       judgeDirectsContemptProceedings := True
       contemptProceedingsHeldByJudgeInChambers := True } := by
   simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
