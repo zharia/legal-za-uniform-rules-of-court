@@ -12838,25 +12838,76 @@ theorem rule67a_unspecified_scale_defaults_to_scale_a
 /-! ## Rule 71 — repeal of former provincial and local division rules -/
 
 structure Rule71RepealScope where
-  ruleMadeUnderRepealedLawOrSpecifiedSuperiorCourtsActProvision : Prop
+  ruleMadeUnderLawRepealedBySection46 : Prop
+  ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 : Prop
   regulatedProvincialOrLocalDivisionProceedings : Prop
   ruleExpresslyPreservedInAppendedSchedule : Prop
   repealedByCurrentRule71 : Prop
 
 def Rule71RepealApplies (r : Rule71RepealScope) : Prop :=
-  r.ruleMadeUnderRepealedLawOrSpecifiedSuperiorCourtsActProvision ∧
+  ((r.ruleMadeUnderLawRepealedBySection46 ∨
+      r.ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11) ∧
     r.regulatedProvincialOrLocalDivisionProceedings ∧
-    ¬ r.ruleExpresslyPreservedInAppendedSchedule →
+    ¬ r.ruleExpresslyPreservedInAppendedSchedule) →
       r.repealedByCurrentRule71
 
 theorem rule71_appended_schedule_exception_preserves_rule
     (r : Rule71RepealScope)
     (hpreserved : r.ruleExpresslyPreservedInAppendedSchedule) :
-    ¬ (r.ruleMadeUnderRepealedLawOrSpecifiedSuperiorCourtsActProvision ∧
+    ¬ ((r.ruleMadeUnderLawRepealedBySection46 ∨
+        r.ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11) ∧
       r.regulatedProvincialOrLocalDivisionProceedings ∧
       ¬ r.ruleExpresslyPreservedInAppendedSchedule) := by
   intro hscope
   exact hscope.2.2 hpreserved
+
+example : Rule71RepealApplies
+    { ruleMadeUnderLawRepealedBySection46 := True
+      ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
+      regulatedProvincialOrLocalDivisionProceedings := True
+      ruleExpresslyPreservedInAppendedSchedule := False
+      repealedByCurrentRule71 := True } := by
+  simp [Rule71RepealApplies]
+
+example : Rule71RepealApplies
+    { ruleMadeUnderLawRepealedBySection46 := False
+      ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := True
+      regulatedProvincialOrLocalDivisionProceedings := True
+      ruleExpresslyPreservedInAppendedSchedule := False
+      repealedByCurrentRule71 := True } := by
+  simp [Rule71RepealApplies]
+
+example : Rule71RepealApplies
+    { ruleMadeUnderLawRepealedBySection46 := True
+      ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
+      regulatedProvincialOrLocalDivisionProceedings := True
+      ruleExpresslyPreservedInAppendedSchedule := True
+      repealedByCurrentRule71 := False } := by
+  simp [Rule71RepealApplies]
+
+example : Rule71RepealApplies
+    { ruleMadeUnderLawRepealedBySection46 := True
+      ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
+      regulatedProvincialOrLocalDivisionProceedings := False
+      ruleExpresslyPreservedInAppendedSchedule := False
+      repealedByCurrentRule71 := False } := by
+  simp [Rule71RepealApplies]
+
+example : Rule71RepealApplies
+    { ruleMadeUnderLawRepealedBySection46 := False
+      ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
+      regulatedProvincialOrLocalDivisionProceedings := True
+      ruleExpresslyPreservedInAppendedSchedule := False
+      repealedByCurrentRule71 := False } := by
+  simp [Rule71RepealApplies]
+
+example : ¬ Rule71RepealApplies
+    { ruleMadeUnderLawRepealedBySection46 := True
+      ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
+      regulatedProvincialOrLocalDivisionProceedings := True
+      ruleExpresslyPreservedInAppendedSchedule := False
+      repealedByCurrentRule71 := False } := by
+  simp [Rule71RepealApplies]
 
 
 
