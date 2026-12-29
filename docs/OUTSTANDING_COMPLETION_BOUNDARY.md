@@ -645,3 +645,6 @@ Rule 54 actor separation and private-prosecution cost timing passed the seven-mo
 ## Rule 1B(13) notification/deemed-delivery model consolidation — 29 December 2026
 
 Removed the weaker duplicate notification implication from the Rule 1B time/outage model. The single `EJusticeFilingReceipt` predicate now carries subrule (13)'s event-triggered semantics. Three Lean examples test event-plus-notification, event-without-notification failure, and no-event/no-notification. Source: GN R.6975/2025, GG 53897, p. 27. No declaration count change (3,018). Provenance offsets refreshed. Validation pending.
+
+
+Rule 1B(4)/(7) oversized-PDF segmentation passed Lean build and unfinished-proof checks in [run #52415303431](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415303431), commit `98eeb2da5fee7a6c74ebeb841a6723b31ec7accb`. Refreshed provenance/source consistency passed in [run #52415323178](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415323178), and the source-baseline check passed in [run #52415344556](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415344556). The subsequent Rule 1B(13) receipt consolidation remains under validation.
