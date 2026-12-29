@@ -1020,3 +1020,7 @@ Record format now states A4 standard paper and double spacing; other omitted rec
 ## 29 December 2026 — Rule 50 validation disposition
 
 The Rule 50 extension through current record-format/omission, heads-of-argument, conditional-copy and urgent-direction refinements passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52516223274](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52516223274), commit a7396d72d876bbceb8bdd9add70db9429a4feb2f. Exact declaration provenance, legal-source consistency and Pages/browser checks passed in [run #52516270021](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52516270021), commit dbc283149ac745d182a609a3a7e4aeb20afada63. The exact inventory is 3,129 declarations. Rule 50 remains Partial: the compiler and current targeted regressions do not close full historical source/version reconciliation, all exception and timing edges, or independent practitioner review.
+
+## 29 December 2026 — Rule 49A(1)(c) versioned routing disposition
+
+Six declarations preserve the historical Witwatersrand Local Division routing and its two notification outcomes while excluding that historical route from the current version from 30 January 2026. Positive historical tests and negative current/wrong-division cases are included. Code commit 286bfef23d2736b5692c7daf7a6ff620b86070f2; provenance and exact-count guard updated to 3,135 declarations; CI pending. Rule 49A remains Partial.
