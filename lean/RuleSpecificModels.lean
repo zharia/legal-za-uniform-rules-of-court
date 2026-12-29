@@ -24193,6 +24193,8 @@ theorem rule70_five_minute_or_part_units_round_up :
   decide
 
 
+set_option maxRecDepth 8192
+
 def rule70AttorneyTariffSpecialFixture : Rule70AttorneyTariffSpecialConditions :=
   { travelOrWaitingFeeClaimed := False
     travelOrWaitingTimeNecessarilySpent := False
