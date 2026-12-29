@@ -20675,8 +20675,7 @@ theorem rule49a_current_2026_version_does_not_carry_historical_local_division_ro
     (hVersion : r.version = .currentFrom30January2026)
     (h : ValidRule49ALocalDivisionRouting2026 r) :
     ¬ r.historicalRoutingOperative := by
-  rw [hVersion] at h
-  exact h
+  simpa [ValidRule49ALocalDivisionRouting2026, hVersion] using h
 
 theorem rule49a_historical_full_court_direction_requires_dpp_and_appellant_notice
     (r : Rule49ALocalDivisionRouting2026)
@@ -20685,8 +20684,15 @@ theorem rule49a_historical_full_court_direction_requires_dpp_and_appellant_notic
     (hDirected : r.judgePresidentDirectsFullCourt)
     (h : ValidRule49ALocalDivisionRouting2026 r) :
     r.registrarNotifiesDppAndAppellant := by
-  rw [hVersion] at h
-  exact ((h hActive).2.1) hDirected
+  have hHistorical :
+      r.historicalRoutingOperative →
+        (r.appealAgainstWitwatersrandLocalDivision ∧
+          (r.judgePresidentDirectsFullCourt →
+            r.registrarNotifiesDppAndAppellant) ∧
+          (¬ r.judgePresidentDirectsFullCourt →
+            r.registrarNotifiesProvincialRegistrarDppAndAppellant)) := by
+    simpa [ValidRule49ALocalDivisionRouting2026, hVersion] using h
+  exact ((hHistorical hActive).2.1) hDirected
 
 theorem rule49a_historical_no_full_court_direction_requires_provincial_registrar_notice
     (r : Rule49ALocalDivisionRouting2026)
@@ -20695,8 +20701,15 @@ theorem rule49a_historical_no_full_court_direction_requires_provincial_registrar
     (hNotDirected : ¬ r.judgePresidentDirectsFullCourt)
     (h : ValidRule49ALocalDivisionRouting2026 r) :
     r.registrarNotifiesProvincialRegistrarDppAndAppellant := by
-  rw [hVersion] at h
-  exact ((h hActive).2.2) hNotDirected
+  have hHistorical :
+      r.historicalRoutingOperative →
+        (r.appealAgainstWitwatersrandLocalDivision ∧
+          (r.judgePresidentDirectsFullCourt →
+            r.registrarNotifiesDppAndAppellant) ∧
+          (¬ r.judgePresidentDirectsFullCourt →
+            r.registrarNotifiesProvincialRegistrarDppAndAppellant)) := by
+    simpa [ValidRule49ALocalDivisionRouting2026, hVersion] using h
+  exact ((hHistorical hActive).2.2) hNotDirected
 
 example : ValidRule49ALocalDivisionRouting2026
     { version := .currentFrom30January2026
