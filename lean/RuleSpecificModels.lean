@@ -23682,7 +23682,7 @@ structure Rule70ScopeIndemnityAndCopying where
   specialAdvocateFeeClaimedAgainstOpposingParty : Prop
   specialWitnessOrOtherPersonChargesClaimedAgainstOpposingParty : Prop
   otherUnusualExpensesClaimedAgainstOpposingParty : Prop
-  costsAllowedAgainstPartyWhoIncurredThem : Prop
+  costsAllowedAgainstPartyOtherThanThePartyWhoIncurredThem : Prop
   vatIsChargeableOnItem : Prop
   vatAddedToItem : Prop
   unnecessaryDuplicationInAdvocateBrief : Prop
@@ -23695,7 +23695,7 @@ structure Rule70ScopeIndemnityAndCopying where
   eachAttorneyRemuneratedForWorkNecessarilyDone : Prop
   pageIsFirstScheduleForm : Prop
   pageWordCount : Nat
-  figuresCountedAsWords : Nat
+  numberOfFigures : Nat
   deriving DecidableEq
 
 def Rule70ScopeIndemnityAndCopyingCompliant
@@ -23719,7 +23719,7 @@ def Rule70ScopeIndemnityAndCopyingCompliant
       r.specialAdvocateFeeClaimedAgainstOpposingParty ∨
       r.specialWitnessOrOtherPersonChargesClaimedAgainstOpposingParty ∨
       r.otherUnusualExpensesClaimedAgainstOpposingParty) →
-    ¬ r.costsAllowedAgainstPartyWhoIncurredThem) ∧
+    ¬ r.costsAllowedAgainstPartyOtherThanThePartyWhoIncurredThem) ∧
   (r.vatAddedToItem → r.vatIsChargeableOnItem) ∧
   (r.unnecessaryDuplicationInAdvocateBrief →
     ¬ r.copyingFeeForUnnecessaryDuplicationAllowed) ∧
@@ -23730,7 +23730,7 @@ def Rule70ScopeIndemnityAndCopyingCompliant
   (r.moreThanOneAttorneyNecessarilyEngaged →
     r.eachAttorneyRemuneratedForWorkNecessarilyDone) ∧
   (¬ r.pageIsFirstScheduleForm →
-    (r.pageWordCount ≥ 250 ∧ r.figuresCountedAsWords ≥ 0))
+    (r.pageWordCount + r.numberOfFigures / 4 ≥ 250))
 
 def rule70ScopeCopyingFixture : Rule70ScopeIndemnityAndCopying :=
   { billPresentedForTaxation := True
@@ -23752,7 +23752,7 @@ def rule70ScopeCopyingFixture : Rule70ScopeIndemnityAndCopying :=
     specialAdvocateFeeClaimedAgainstOpposingParty := False
     specialWitnessOrOtherPersonChargesClaimedAgainstOpposingParty := False
     otherUnusualExpensesClaimedAgainstOpposingParty := False
-    costsAllowedAgainstPartyWhoIncurredThem := False
+    costsAllowedAgainstPartyOtherThanThePartyWhoIncurredThem := False
     vatIsChargeableOnItem := False
     vatAddedToItem := False
     unnecessaryDuplicationInAdvocateBrief := False
@@ -23765,7 +23765,7 @@ def rule70ScopeCopyingFixture : Rule70ScopeIndemnityAndCopying :=
     eachAttorneyRemuneratedForWorkNecessarilyDone := False
     pageIsFirstScheduleForm := False
     pageWordCount := 250
-    figuresCountedAsWords := 0 }
+    numberOfFigures := 0 }
 
 theorem rule70_taxing_master_scope_excludes_other_empowered_officer
     (r : Rule70ScopeIndemnityAndCopying)
@@ -23820,7 +23820,7 @@ example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
 example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
     { rule70ScopeCopyingFixture with
       costsIncurredOrIncreasedThroughNegligence := True
-      costsAllowedAgainstPartyWhoIncurredThem := True } := by
+      costsAllowedAgainstPartyOtherThanThePartyWhoIncurredThem := True } := by
   simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
 
 example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
@@ -23854,7 +23854,22 @@ example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
 example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
     { rule70ScopeCopyingFixture with
       pageIsFirstScheduleForm := False
-      pageWordCount := 249 } := by
+      pageWordCount := 249
+      numberOfFigures := 0 } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      pageIsFirstScheduleForm := False
+      pageWordCount := 246
+      numberOfFigures := 16 } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      pageIsFirstScheduleForm := False
+      pageWordCount := 246
+      numberOfFigures := 15 } := by
   simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
 
 
