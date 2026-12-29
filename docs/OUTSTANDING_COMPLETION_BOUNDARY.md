@@ -677,3 +677,8 @@ Tightened the standalone oversized-document segmentation predicate to require no
 
 
 Rule 54 Form 16B contact/proof boundary regressions passed Lean and unfinished-proof checks in [run #52415845066](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415845066), commit `1b0d87e4e6a358438503c2195fdbe2f0ba9d406c`. The expanded Form 16B source/transcription distinction note passed Pages in [run #52415918209](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415918209), and source/register checks passed in [run #52415954913](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415954913). Rule 1B(7)'s separate per-segment-size regression remains under validation.
+
+
+## Rule 1B(6)(a)–(d) hard-copy duty separation — 29 December 2026
+
+The hard-copy model now separates (a) scan/upload when a hard copy is required from (b)–(c) party custody, production, availability and retention, and (d) court-file inclusion without imposing physical-retention duties on the court. Four regressions test the required-upload, party-custody and court-file-inclusion branches. Source: GN R.6975/2025, GG 53897, pp. 25–26. No declaration count change (3,018); provenance offsets refreshed. Validation pending.
