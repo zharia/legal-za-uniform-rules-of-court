@@ -705,3 +705,8 @@ Rule 1B(12)'s blocking-failure trigger passed Lean in [run #52416519357](https:/
 
 
 Rule 1B(15)'s permission-modality correction passed Lean in [run #52416577488](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416577488), commit `953af678fd35fd6c286d2afc805bf9b3edf8cf0c`. Source baseline, semantic register, matrix and boundary checks all passed in runs #52416601441, #52416606681, #52416614661 and #52416626257. The current Rule 1B changes in this batch are validated; the broader Rule-by-Rule completion boundary remains open.
+
+
+## Rule 37A(7)(a)(ii) conference-mode notice — 29 December 2026
+
+The notice model now requires the registrar's notice to state whether the case-management conference will use the conventional method or the e-Justice system. The judge's separate subrule (9)(b)(i) discretion to dispense with one or all appearances remains discretionary. Two regression examples cover the notice trigger and missing-mode failure. Source: GN R.6975/2025, GG 53897, p. 29. No declaration count change (3,018); provenance references refreshed. Validation pending.
