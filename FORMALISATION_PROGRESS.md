@@ -2849,3 +2849,18 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 
 
 - [x] Rule 67's quantity-exact registrar fee claims passed the integrated seven-module Lean build and unfinished-proof/axiom guard in [run #52561332891](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52561332891), commit `b1b633f2b11105c9d1d57eab392e3245691edd8a`. The exact seven-module inventory is 3,277 declarations; the provenance inventory and count guard agree. The README's displayed count was also refreshed to 3,277 in commit `b08696c7f3a6e12bbb80378c52ceafb5e6e04a9d`.
+
+
+## Rule 67A — category-specific costs and taxation model — 29 December 2026
+
+- [x] Replaced the former over-broad tariff predicate, which required attorney, advocate and ordinary-attorney-work routes together whenever costs were awarded, with independent claimed-category implications tied to the court costs award and party-and-party bill.
+- [x] The appearing-attorney route now separately requires both a right to appear in the Superior Courts and actual appearance, then applies Rules 69 and 70 where applicable.
+- [x] Represented Rule 67A(2)'s six factors as a closed optional list. The source says the court may have regard to them; no all-factor checklist is imposed.
+- [x] Replaced the loose scale booleans with a typed A/B/C scale. The applied scale must match the scale specified in the order, or default to A when no scale is specified.
+- [x] Added application gates for urgent-portion indications and multiple-practitioner fee/scale indications; the latter also requires more than one eligible practitioner actually appearing.
+- [x] Party-and-party taxation now requires the taxing-master route under Rules 69 and 70. Legal Practice Council guidelines are available only where the tariff item requires discretion.
+- [x] Added positive/negative tests for fee-category routes, appearance qualification, costs-award gate, taxation route, urgency and multiple-practitioner applications, guideline discretion and scale defaults.
+- [x] Updated the exact seven-module inventory to 3,280 declarations and refreshed the declaration-by-declaration provenance lines and guard.
+- [ ] Integrated Lean and Pages/provenance validation pending after code commit `e9d2799917569103722624694fd174805d916e89`, theorem correction `7f4628f36de1e99329d775b6de226a2454802c06`, provenance `675ee34da7d01e06c5cc6d139f3cd22a287a7baa`, and exact-count guard `596a735e770eb8ed7b9955fa4faeec505cc9d148`.
+- [ ] Rule 67A remains Partial: full insertion-instrument/page-image proof is not present in the allowed source documentation; complete Rules 69/70 cross-tariff reconciliation, remaining Rule 67A(4) combinations and independent review remain open.
+- [ ] Sole source: Rule 67A(1)–(6) and the insertion annotation reproduced in `Uniform-Rules-of-Court.md`, lines 5979–6038. No external authority added.
