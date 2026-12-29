@@ -1987,3 +1987,7 @@ The extension-application predicate did not explicitly require the applicant to 
 
 
 - [x] Rule 37B archive notice is now explicitly modelled as written notice to **all parties**, not merely a generic registrar notice. Added a negative regression where the 30-day period is stated but notice has not been given to all parties. No named declarations added; inventory remains 3,018. Code commit `b5e588f2b2cea6d4bac10e9ee68366d5569c3a2a`; Lean validation pending.
+
+
+- [x] Rule 37A's statement-consideration precondition and all current notice/mode/dispensation regressions passed the seven-module Lean build in [run #52418217693](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52418217693), commit `f60f69bcd17bca3d26c6e791a0135d63f1643d95`. The preceding build failure was a missing field in one negative fixture; the fixture was completed and the full build passed.
+- [x] Rule 37B's extension-applicant eligibility, judge-in-chambers order, valid/invalid pending and granted states, alternative trigger branch, 24-month threshold, 30-day notice and extension-order regressions passed in [run #52418333791](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52418333791), commit `645c4e06bf6e35cc5bf4a1ccd0e770573f3a12dc`. The subsequent explicit all-parties notice requirement is awaiting its own build.
