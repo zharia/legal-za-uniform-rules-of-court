@@ -14199,7 +14199,7 @@ theorem rule13_reconvention_against_other_person_requires_rule24
     (r : Rule13ThirdPartyPleadingRights)
     (h : Rule13ThirdPartyPleadingRightsValid r)
     (hreconvention : r.reconventionClaimedAgainstPersonOtherThanIssuer) :
-    r.otherPersonReconventionPermittedByRule24 := h.2.2 hreconvention
+    r.otherPersonReconventionPermittedByRule24 := h.2.2.2 hreconvention
 
 structure Rule13FurtherPleadingRoleAllocation where
   thirdPartyPleaRelatesToIssuerClaim : Prop
