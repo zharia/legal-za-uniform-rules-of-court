@@ -382,6 +382,7 @@ def ValidRule54Form16BAlignment2026
 def rule54Form16BAlignmentFixture : Rule54Form16BAlignment2026 :=
   { subpoena :=
       { issuer := .directorOfPublicProsecutions
+        courtIsCircuitCourt := False
         issuedFromRegistrarOffice := True
         directedToSheriff := True
         deliveredToSheriffForService := True
@@ -439,7 +440,7 @@ theorem rule54_form16b_alignment_requires_dpp_contact_supplement
     (a : Rule54Form16BAlignment2026)
     (h : ValidRule54Form16BAlignment2026 a) :
     a.dppContactSupplementProvided := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hDpp, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hDpp, _, _⟩
   exact hDpp
 
 theorem rule54_form16b_alignment_requires_coordinator_contact_when_audiovisual_authorised
