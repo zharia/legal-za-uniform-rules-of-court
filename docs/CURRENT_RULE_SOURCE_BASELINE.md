@@ -307,3 +307,6 @@ Rule 63 source-to-model refinement: subrules (2)/(2A) deemed-sufficient authenti
 
 
 Rules 64/64A are now modelled directly from `Uniform-Rules-of-Court.md:5916–5930`: Rule 64's discretionary authorisation is separated from eligibility, and Rule 64A's mandatory transfer is limited to criminal minutes of evidence and proceedings 30 years after disposal. No external source added.
+
+
+**Rule-by-rule source boundary:** Rule 42's current audit and model use only the direct consolidated Uniform Rules source text at `Uniform-Rules-of-Court.md:3835–3855`. Do not add external authorities, legislation, commentary, case law, Gazette documents or web material unless they are already directly included in this repository's Uniform Rules source documentation. Where that documentation does not establish an amendment, commencement, exception or transition, record the gap as unresolved rather than importing another source.
