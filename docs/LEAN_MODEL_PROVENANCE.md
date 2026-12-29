@@ -1465,9 +1465,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def LegacyRule21SignatureCompliant (L131)
 - def Rule21CourtRemedyAvailable (L137)
 - def LegacyRule21CourtOrderCompliant (L141)
-- def Rule21CostsReviewCompliant (L144)
-- def Rule21WastedCostsNormativeForce (L147)
-- theorem rule21_wasted_costs_power_is_discretionary (L149)
+- def LegacyRule21CostsReviewCompliant (L144)
+- def LegacyRule21WastedCostsNormativeForce (L147)
+- theorem legacy_rule21_wasted_costs_power_is_discretionary (L149)
 - def ValidFurtherParticularsRequest (L152)
 - theorem further_particulars_are_confined_to_necessity (L157)
 
