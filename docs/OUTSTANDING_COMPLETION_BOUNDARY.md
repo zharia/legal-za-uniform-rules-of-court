@@ -1056,3 +1056,7 @@ The current Rule 51 model now has an integrated predicate spanning set-down, rec
 ## 29 December 2026 — Rule 51 validation disposition
 
 The Rule 51 current/historical model, including the hand-delivery/proof-of-receipt alternative, numeric 10-day notice and shorter-agreement route, passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52518069136](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52518069136). Exact declaration provenance, legal-source consistency and Pages/browser checks passed in [run #52518390270](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52518390270). Current inventory: 3,155 declarations. Rule 51 remains Partial pending full amendment-chain, exceptions, historical branch and independent review.
+
+## 29 December 2026 — Rule 52 section 319 full-record boundary
+
+Four declarations now formalise the full-record default absent appellant/State agreement, the certified sufficient abbreviated-record route, the SCA's retained power to call for the whole record, and the duty to transmit it when called for. Code commit 6d59b887732ff01aeaef6a933b6e98b2553b8d6d; provenance and exact-count guard updated to 3,159; CI pending. Rule 52 remains Partial.
