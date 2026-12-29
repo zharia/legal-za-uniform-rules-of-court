@@ -12837,30 +12837,6 @@ theorem rule67a_unspecified_scale_defaults_to_scale_a
 
 /-! ## Rule 71 — repeal of former provincial and local division rules -/
 
-structure Rule71RepealScope where
-  ruleMadeUnderLawRepealedBySection46 : Prop
-  ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 : Prop
-  regulatedProvincialOrLocalDivisionProceedings : Prop
-  ruleExpresslyPreservedInAppendedSchedule : Prop
-  repealedByCurrentRule71 : Prop
-
-def Rule71RepealApplies (r : Rule71RepealScope) : Prop :=
-  ((r.ruleMadeUnderLawRepealedBySection46 ∨
-      r.ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11) ∧
-    r.regulatedProvincialOrLocalDivisionProceedings ∧
-    ¬ r.ruleExpresslyPreservedInAppendedSchedule) →
-      r.repealedByCurrentRule71
-
-theorem rule71_appended_schedule_exception_preserves_rule
-    (r : Rule71RepealScope)
-    (hpreserved : r.ruleExpresslyPreservedInAppendedSchedule) :
-    ¬ ((r.ruleMadeUnderLawRepealedBySection46 ∨
-        r.ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11) ∧
-      r.regulatedProvincialOrLocalDivisionProceedings ∧
-      ¬ r.ruleExpresslyPreservedInAppendedSchedule) := by
-  intro hscope
-  exact hscope.2.2 hpreserved
-
 /- The appended Schedule is catalogued as the 40 entries printed in the supplied
    consolidation. Grouped rule ranges remain single source rows; no omitted
    historic text is reconstructed from the Schedule headings. -/
@@ -12950,6 +12926,40 @@ def rule71PreservedScheduleEntries : List Rule71PreservedScheduleEntry :=
   , .GriqualandWestRule39Subrules22To32Execution
   ]
 
+def rule71ScheduleEntryIsPreserved (entry : Rule71PreservedScheduleEntry) : Prop :=
+  entry ∈ rule71PreservedScheduleEntries
+
+theorem rule71_every_schedule_entry_is_preserved :
+    ∀ entry : Rule71PreservedScheduleEntry, rule71ScheduleEntryIsPreserved entry := by
+  intro entry
+  cases entry <;> decide
+
+structure Rule71RepealScope where
+  ruleMadeUnderLawRepealedBySection46 : Prop
+  ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 : Prop
+  regulatedProvincialOrLocalDivisionProceedings : Prop
+  appendedScheduleEntry : Option Rule71PreservedScheduleEntry
+  repealedByCurrentRule71 : Prop
+
+def Rule71RepealApplies (r : Rule71RepealScope) : Prop :=
+  ((r.ruleMadeUnderLawRepealedBySection46 ∨
+      r.ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11) ∧
+    r.regulatedProvincialOrLocalDivisionProceedings ∧
+    r.appendedScheduleEntry = none) →
+      r.repealedByCurrentRule71
+
+theorem rule71_appended_schedule_exception_preserves_rule
+    (r : Rule71RepealScope)
+    (hpreserved : ∃ entry, r.appendedScheduleEntry = some entry) :
+    ¬ ((r.ruleMadeUnderLawRepealedBySection46 ∨
+        r.ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11) ∧
+      r.regulatedProvincialOrLocalDivisionProceedings ∧
+      r.appendedScheduleEntry = none) := by
+  rcases hpreserved with ⟨entry, hentry⟩
+  intro hscope
+  rw [hentry] at hscope
+  cases hscope.2.2
+
 theorem rule71_appended_schedule_has_forty_source_rows :
     rule71PreservedScheduleEntries.length = 40 := by
   rfl
@@ -12959,11 +12969,12 @@ theorem rule71_appended_schedule_entries_are_unique :
   decide
 
 
+
 example : Rule71RepealApplies
     { ruleMadeUnderLawRepealedBySection46 := True
       ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
       regulatedProvincialOrLocalDivisionProceedings := True
-      ruleExpresslyPreservedInAppendedSchedule := False
+      appendedScheduleEntry := none
       repealedByCurrentRule71 := True } := by
   simp [Rule71RepealApplies]
 
@@ -12971,7 +12982,7 @@ example : Rule71RepealApplies
     { ruleMadeUnderLawRepealedBySection46 := False
       ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := True
       regulatedProvincialOrLocalDivisionProceedings := True
-      ruleExpresslyPreservedInAppendedSchedule := False
+      appendedScheduleEntry := none
       repealedByCurrentRule71 := True } := by
   simp [Rule71RepealApplies]
 
@@ -12979,7 +12990,7 @@ example : Rule71RepealApplies
     { ruleMadeUnderLawRepealedBySection46 := True
       ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
       regulatedProvincialOrLocalDivisionProceedings := True
-      ruleExpresslyPreservedInAppendedSchedule := True
+      appendedScheduleEntry := some .TransvaalRule1Terms
       repealedByCurrentRule71 := False } := by
   simp [Rule71RepealApplies]
 
@@ -12987,7 +12998,7 @@ example : Rule71RepealApplies
     { ruleMadeUnderLawRepealedBySection46 := True
       ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
       regulatedProvincialOrLocalDivisionProceedings := False
-      ruleExpresslyPreservedInAppendedSchedule := False
+      appendedScheduleEntry := none
       repealedByCurrentRule71 := False } := by
   simp [Rule71RepealApplies]
 
@@ -12995,7 +13006,7 @@ example : Rule71RepealApplies
     { ruleMadeUnderLawRepealedBySection46 := False
       ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
       regulatedProvincialOrLocalDivisionProceedings := True
-      ruleExpresslyPreservedInAppendedSchedule := False
+      appendedScheduleEntry := none
       repealedByCurrentRule71 := False } := by
   simp [Rule71RepealApplies]
 
@@ -13003,9 +13014,10 @@ example : ¬ Rule71RepealApplies
     { ruleMadeUnderLawRepealedBySection46 := True
       ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
       regulatedProvincialOrLocalDivisionProceedings := True
-      ruleExpresslyPreservedInAppendedSchedule := False
+      appendedScheduleEntry := none
       repealedByCurrentRule71 := False } := by
   simp [Rule71RepealApplies]
+
 
 
 
