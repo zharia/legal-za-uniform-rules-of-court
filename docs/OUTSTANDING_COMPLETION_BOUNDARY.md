@@ -1707,3 +1707,16 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 
 
 - [x] Rule 68 tariff items 5(d)–(e) and 6–17 integrated build passed in [Lean run #52589706293](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52589706293), commit `7c37dfa4979b499f38ede4180b27f889b0e218fb`. Exact provenance/source consistency and site checks passed in [run #52589139655](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52589139655), commit `6ccd0679799ec22c84f85710cd3a3cacc70e9445`. The item 5(d)(xi) and item 10 ellipses, and item 9 printed rate “8,.0”, remain explicit source gaps; Rule 68 remains Partial.
+
+
+## Rule 1 — typed executable definitions — 29 December 2026
+
+- [x] Added typed commencement categories for action (summons) and application (notice of motion or another Rule 6 application).
+- [x] Added legal-practitioner status fields and required admitted/enrolled status and the exact Legal Practice Act reference for both advocate and attorney.
+- [x] Formalised combined summons as a summons with the Rule 17(2) particulars annexed; civil court as the High Court/section 6 reference; “deliver” as service of copies on all parties plus filing the original with the registrar.
+- [x] Formalised judge sitting otherwise than in open court; Master and Administration of Estates Act identity; necessary changes for mutatis mutandis; context-sensitive inclusion of an attorney as a party; registrar/assistant registrar; sheriff appointment routes under sections 2, 5, 6 and 6A; and exclusion of Saturdays, Sundays and public holidays from court-day computation.
+- [x] Added twelve positive/negative executable witnesses covering initiation types, practitioner enrolment, combined-summons content, original filing, contextual party inclusion, registrar identity, sheriff category, open-court status, public holidays and day-unit selection.
+- [x] External Acts are represented only by exact instrument identity tokens. Their substantive provisions are not imported as premises.
+- [ ] Integrated Lean and exact provenance validation pending. Seven declarations added; target inventory 3,326 across seven modules.
+- [ ] Rule 1 remains Partial pending full current/historical definition overlay reconciliation, downstream use of each definition across all Rules, remaining exceptions and independent review.
+- [ ] Sole source for this batch: Rule 1, Uniform-Rules-of-Court.md, lines 310–357. No new source introduced.
