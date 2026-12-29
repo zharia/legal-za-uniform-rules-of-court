@@ -3681,3 +3681,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance after the latest Rule 30 commits.
 - **Rule 30 remains Partial.** The standing, sequence, hearing, remedy and extension-only rules are explicit; exhaustive boundaries and source-version proof remain open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 31 — confession, default judgment, registrar route and rescission — 30 December 2026
+
+- [x] Rechecked Rule 31(1)–(6) against `Uniform-Rules-of-Court.md:2135–2251`; only the source transcription and its inline amendment annotations were used.
+- [x] Corrected the confession predicate so it requires an actual whole/part confession, excludes divorce/nullity relief, and requires personal signature plus independent attorney witness or affidavit verification.
+- [x] Added a distinct Rule 31(3) model for a plaintiff barred from delivering a declaration: defendant sets the action down and applies either for absolution from the instance or, after adducing evidence, for judgment.
+- [x] Corrected the registrar default route so five-day notice is conditional on plea default; it is not imposed on the separate failure-to-deliver-notice-of-intention-to-defend route.
+- [x] Updated the master matrix and reconciled provenance to **3,776 declarations** across eight Lean modules.
+- [ ] Complete Rule 31(5)(b) registrar disposition alternatives, open-court referral option, recording duty and residential-special-execution mandatory referral.
+- [ ] Formalise Rule 31(5)(e) costs bands and conditions strictly from the supplied Rule 31 and referenced Rule 70 text in this same source document; do not import any external tariff.
+- [ ] Complete Rule 31(5)(d) reconsideration application/set-down date calculation and all 20/21-day boundaries.
+- [ ] Complete Rule 31(6)(a) consent-based rescission and Rule 31(6)(b)–(d) paid-debt rescission, including separate 10-day service and hearing lead times and Form 2B/2C fields.
+- [ ] Add 5/6-day, 10/11-day, 20/21-day and invalid-date fixtures; add negative witnesses for each confession/default/rescission branch.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance on the same final commit.
+- **Rule 31 remains Partial.** The confession, barred-declaration and plea-default notice omissions have been corrected; registrar alternatives, rescission and source-version proof remain outstanding.
+- **Source restriction:** no source outside the repository's directly documented Uniform Rules source corpus was used.
