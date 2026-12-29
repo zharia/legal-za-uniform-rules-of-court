@@ -1,3 +1,10 @@
+## Rule 9 repeal tombstone — historical disposition (29 December 2026)
+
+- [x] Confirmed the supplied transcription contains only the Rule 9 heading and repeal annotation: GN 992 in G. 35932, effective 1 January 2013.
+- [x] Added `docs/RULE9_REPEAL_AUDIT.md`; preserved the repeal identity/date and explicitly prohibited inventing operative predicates from the ellipsis heading.
+- [ ] Historical pre-repeal text and Gazette page proof remain unresolved unless those materials are already directly included in the repository's Uniform Rules source documentation.
+- **Rule 9 status: Repealed.** No outside source used.
+
 **Current indexed Lean inventory:** 3,594 declarations across eight modules. The inventory includes the core Rules 1–6 module and is guarded by the exact-count provenance check.
 
 ## Rule 8 provisional sentence — canonical summons and appearance integration (29 December 2026)
