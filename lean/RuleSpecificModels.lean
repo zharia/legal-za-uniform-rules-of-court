@@ -8277,7 +8277,8 @@ theorem rule27_extension_or_abridgement_requires_notice_and_good_cause
 theorem rule27_extension_may_be_granted_after_expiry_on_good_cause
     (a : Rule27ExtensionApplication)
     (h : Rule27LateExtensionPermitted a) :
-    a.applicationAfterOriginalExpiry ∧ a.goodCauseShown := h
+    a.applicationAfterOriginalExpiry ∧ a.goodCauseShown :=
+  ⟨h.2, h.1.2.2⟩
 
 structure Rule28AmendmentProcedure where
   noticeToAllOtherParties : Prop
