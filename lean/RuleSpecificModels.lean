@@ -8955,6 +8955,8 @@ def Rule28WithinExpiry
 
 structure Rule28AmendmentProcedure where
   documentIsSwornStatement : Prop
+  documentFiledInProceedings : Prop
+  amendmentActuallyEffected : Prop
   noticeToAllOtherParties : Prop
   particularsOfAmendmentFurnished : Prop
   objectionPeriodTenDays : Prop
@@ -8964,6 +8966,7 @@ structure Rule28AmendmentProcedure where
   objectionDeliveryDate : GregorianDate
   objectionGroundsClearlyAndConciselyStated : Prop
   partyWishesToProceedAfterObjection : Prop
+  leaveApplicationLodged : Prop
   leaveApplicationDate : GregorianDate
   objectionPeriodExpired : Prop
   objectionPeriodExpiryDate : GregorianDate
@@ -8991,7 +8994,7 @@ structure Rule28AmendmentProcedure where
   courtTermsForLeaveComplied : Prop
 
 def Rule28NoticeCompliant (a : Rule28AmendmentProcedure) : Prop :=
-  ¬ a.documentIsSwornStatement ∧
+  ¬ a.documentIsSwornStatement ∧ a.documentFiledInProceedings ∧
     a.noticeToAllOtherParties ∧ a.particularsOfAmendmentFurnished ∧
     a.objectionPeriodTenDays ∧ a.noticeStatesObjectionConsequence
 
@@ -9000,7 +9003,8 @@ def Rule28ObjectionCompliant (a : Rule28AmendmentProcedure) : Prop :=
     (Rule28WithinExpiry (rule28ObjectionExpiry a.noticeDeliveryDate) a.objectionDeliveryDate = true ∧
       a.objectionGroundsClearlyAndConciselyStated ∧
       (a.partyWishesToProceedAfterObjection →
-        Rule28WithinExpiry (rule28LeaveApplicationExpiry a.objectionDeliveryDate) a.leaveApplicationDate = true))
+        (a.leaveApplicationLodged ∧
+          Rule28WithinExpiry (rule28LeaveApplicationExpiry a.objectionDeliveryDate) a.leaveApplicationDate = true)))
 
 def Rule28ValidObjectionDelivered (a : Rule28AmendmentProcedure) : Prop :=
   a.writtenObjectionDelivered ∧
@@ -9027,16 +9031,17 @@ def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Pro
     ((a.courtOtherwiseDirectsAuthorisedTiming →
         a.courtDirectedAuthorisedTimingComplied) ∧
       (¬ a.courtOtherwiseDirectsAuthorisedTiming →
-        Rule28WithinExpiry (rule28CourtAuthorisedAmendmentExpiry a.courtAuthorisationDate) a.courtAmendmentEffectedDate = true) ∧
-      (a.courtOtherwiseDirectsPageDelivery →
-        a.courtDirectedPageDeliveryComplied) ∧
-      (¬ a.courtOtherwiseDirectsPageDelivery → a.allRelevantAmendedPagesDelivered))
+        Rule28WithinExpiry (rule28CourtAuthorisedAmendmentExpiry a.courtAuthorisationDate) a.courtAmendmentEffectedDate = true))
 
-def Rule28UnopposedAmendedPagesDeliveryCompliant (a : Rule28AmendmentProcedure) : Prop :=
-  Rule28UnopposedAmendmentPermitted a →
+def Rule28AmendedPagesDeliveryCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  a.amendmentActuallyEffected →
     ((a.courtOtherwiseDirectsPageDelivery →
         a.courtDirectedPageDeliveryComplied) ∧
       (¬ a.courtOtherwiseDirectsPageDelivery → a.allRelevantAmendedPagesDelivered))
+
+def Rule28SwornStatementAmendmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  (a.documentIsSwornStatement ∧ a.amendmentActuallyEffected) →
+    a.courtGrantsGeneralLeave
 
 def Rule28ConsequentialAdjustmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   (a.partyAffectedByAmendment ∧ a.consequentialAdjustmentMade) →
@@ -9056,6 +9061,24 @@ def Rule28CostsLiabilityCompliant (a : Rule28AmendmentProcedure) : Prop :=
 def Rule28GeneralLeaveCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.courtGrantsGeneralLeave →
     (a.judgmentNotYetGiven ∧ a.courtTermsForLeaveComplied)
+
+theorem rule28_sworn_statement_amendment_requires_court_leave
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28SwornStatementAmendmentCompliant a)
+    (hsworn : a.documentIsSwornStatement)
+    (heffected : a.amendmentActuallyEffected) :
+    a.courtGrantsGeneralLeave :=
+  h ⟨hsworn, heffected⟩
+
+theorem rule28_objection_application_must_be_lodged_within_ten_days
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28ObjectionCompliant a)
+    (hobjection : a.writtenObjectionDelivered)
+    (hwishes : a.partyWishesToProceedAfterObjection) :
+    a.leaveApplicationLodged ∧
+      Rule28WithinExpiry (rule28LeaveApplicationExpiry a.objectionDeliveryDate)
+        a.leaveApplicationDate = true :=
+  (h hobjection).2.2
 
 def Rule28GeneralLeaveNormativeForce : NormativeForce := .discretionary
 
