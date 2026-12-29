@@ -4063,5 +4063,5 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule70AttorneyTariffSpecialConditions (L24057)
 - def Rule70AttorneyTariffSpecialConditionsCompliant (L24119)
 - theorem rule70_five_minute_or_part_units_round_up (L24186)
-- def rule70AttorneyTariffSpecialFixture (L24196)
+- def rule70AttorneyTariffSpecialFixture (L24198)
 **Proof boundary:** formalises the Section A item 11 travel/waiting cap and necessary reasonable conveyance; Section D item 3 actual telephone cost plus attorney/candidate five-minute-or-part units; Section D item 5 witness expense and preparation-fee conditions; Section D item 6 15% increase only under a Rule 67A(4)(a) costs order and as allowed at taxation; Section E item 1's 11% bill-drawing fee and its taxed/untaxed base; Section E item 2's 11%/6%/3% progressive taxation-attendance bands; Section E item 3 third-party drafting certificate, refusal/denial triggers and strict greater-than-20% item-or-amount threshold; and the R322 minimum for each of items 1 and 2. Tests include five-minute rounding, travel caps, telephone arithmetic, witness preparation, 15% uplift, percentage and minimum-fee boundaries. Source is only the appended tariff in Uniform-Rules-of-Court.md.
