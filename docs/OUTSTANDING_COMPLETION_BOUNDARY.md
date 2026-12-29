@@ -841,3 +841,8 @@ Reconciled the current models to GN R.6975/2025 (GG 53897, effective 30 January 
 ## Integrated Lean validation — Rules 43–52
 
 The latest integrated Lean build passed in [run #52428998758](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52428998758), commit `c34f02e22525ce911c4e46382e96b625f32949e8`. The provenance inventory and declaration guard reconcile at 3,036 declarations. This validates compilation and the included regressions for the recent Rules 43–52 corrections; it does not close the full Rule-by-Rule audit. Rule 46A still needs broader positive/negative boundary examples; Rule 50's newly expanded conditions need dedicated scenario coverage; and all rules remain subject to clause/version/source-chain reconciliation and independent review. Only sources already present in the repository's Uniform Rules source documentation are in scope.
+
+
+## Rules 59–61 refinement — 29 December 2026
+
+Rule 59 now expressly models language-pair scope, qualified sworn-translator certification, examination in both translation directions, six-month recency, other proof to the court, enrolment, inter-division notification/address, and prescribed oath/affirmation and judicial endorsement. Rule 61(2) is now a discretionary power rather than a mandatory inquiry on a reasonable request. Negative and positive boundary tests added. Exact source: `Uniform-Rules-of-Court.md:5735–5810`. No external source added. Provenance refreshed; Lean validation pending.
