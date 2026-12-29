@@ -16,7 +16,7 @@
 
 | Clause | Formalisation now present | Outstanding work |
 |---|---|---|
-| 21(1)–(2) | Request permitted only after pleadings close, at least 20 days before trial and where strictly necessary; reply within 10 days | The 20-day and 10-day conditions remain supplied propositions rather than date-computed deadlines; add exact 20/19 and 10/11 court-day boundary tests |
+| 21(1)–(2) | Request permitted only after pleadings close, at least 20 court days before trial and where strictly necessary; reply within 10 court days; both periods are Gregorian/Rule 1 date-computed with 20/19 and 10/11 boundary fixtures | Add calendar-continuity and holiday/month/year transition fixtures; confirm date-trigger/receipt semantics independently |
 | 21(3) | Request and reply signature routes distinguish joint advocate/attorney from sole qualifying right-of-appearance attorney; litigant-in-person exception; mutually exclusive routes | Add negative witnesses for missing/dual signatures and ensure the same party's representation route is consistent across request/reply |
 | 21(4) | Failure/insufficient reply is the gateway to application; actual court order requires failure and application; court-order force is discretionary | Add separate witnesses for delivery order, dismissal and striking-out alternatives; prove no order absent application |
 | 21(5) | Trial-cost review requires disallowance of costs for unnecessary request/reply; wasted-cost power is discretionary | Add witnesses distinguishing unnecessary request from unnecessary reply and each costs outcome |
