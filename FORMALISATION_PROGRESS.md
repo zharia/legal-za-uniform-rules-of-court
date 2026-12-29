@@ -1853,3 +1853,10 @@ A further review of the already-recorded GN R.6975/2025 Rule 1B(17) source note 
 
 
 - [x] First Lean run on the Rule 1B sheriff-exception patch exposed a fixture-construction omission: the four new service examples had not populated the five unrelated rejection-state fields in the shared record. Added explicit `False` values for those fields; no legal predicate was weakened and no declaration count changed. Corrected Lean validation is running against `e3990257e5294434dd097061a3946c867f1bf379`.
+
+
+### 29 December 2026 — Rule 4A and Rule 54 boundary regressions
+
+- Rule 4A: added executable examples confirming that the model permits selection of more than one service channel, requires the address corresponding to each selected method, and rejects an empty method list. The predicates remain anchored to the existing GN R.6975/2025 source record; no new source was introduced.
+- Rule 54: added executable examples confirming that, absent court authorisation, audiovisual coordinator-contact/link/proof duties are not activated, and that authorisation with a missing coordinator contact fails the subpoena-validity predicate. This directly guards the court-authorisation trigger against accidental substitution by a link-sent condition. The controlling source is the already-recorded GN R.7531/2026 replacement in `docs/CURRENT_RULE_SOURCE_BASELINE.md`, pp. 238–241; the Form 16B discrepancy remains separately documented and unaltered.
+- No named Lean declarations were added; declaration inventory remains 3,017. Lean build for `ed49d4e534d53bff94340bab2edde79e122631b3` is pending.
