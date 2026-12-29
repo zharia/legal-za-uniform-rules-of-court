@@ -9018,7 +9018,10 @@ def Rule28NoObjectionAsContemplated (a : Rule28AmendmentProcedure) : Prop :=
   ¬ Rule28ValidObjectionDelivered a
 
 def Rule28ObjectionPeriodExpired (noticeDate assessmentDate : GregorianDate) : Prop :=
-  ¬ Rule28WithinExpiry (rule28ObjectionExpiry noticeDate) assessmentDate = true
+  match rule28ObjectionExpiry noticeDate with
+  | some objectionExpiry =>
+      ¬ gregorianDateOnOrBefore assessmentDate objectionExpiry
+  | none => False
 
 def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
   Rule28NoObjectionAsContemplated a ∧
@@ -9144,7 +9147,7 @@ theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days
     (h : Rule28UnopposedAmendmentPermitted a)
     (hno : Rule28ConsentDeemed a) :
     Rule28WithinExpiry
-      (rule28UnopposedAmendmentExpiry (rule28ObjectionExpiry a.noticeDeliveryDate))
+      (rule28UnopposedAmendmentExpiryFromNotice a.noticeDeliveryDate)
       a.amendmentEffectedDate = true :=
   h hno
 
@@ -9163,6 +9166,21 @@ example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, 
 
 example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, day := 2 })
     { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
+
+example : Rule28ObjectionPeriodExpired
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 16 } = False := by
+  native_decide
+
+example : Rule28ObjectionPeriodExpired
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 17 } := by
+  native_decide
+
+example : rule28UnopposedAmendmentExpiryFromNotice
+    { year := 2026, month := 2, day := 2 } =
+    some { year := 2026, month := 3, day := 2 } := by
   native_decide
 
 example : ¬ Rule28ObjectionPeriodExpired
