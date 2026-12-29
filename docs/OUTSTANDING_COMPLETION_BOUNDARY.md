@@ -778,3 +778,8 @@ Rule 39 now distinguishes the liquidated-demand no-evidence default from a court
 ## Rule 39 closing addresses and transcript application — 29 December 2026
 
 Closing addresses now follow plaintiff then defendant after both cases close; any plaintiff reply must follow the defendant's address, be limited to matters arising, and involve at most one advocate. A Rule 39(19) party application no longer compels the judge to order transcription; prescribed fees attach only when transcription is ordered and a copy is sought. Positive/negative regressions added. Source: `Uniform-Rules-of-Court.md:3430–3568`. No declaration count change (3,018); provenance refreshed. Lean validation pending.
+
+
+### 29 December 2026 — Rule 39 deterministic regression fixture
+
+One private `Rule39TrialProcedure` fixture definition was added to support deterministic record-update tests; the provenance inventory now includes it and the guard script expects 3,019 declarations across seven modules. Code commit `5feb2512cf5e1b29978d55d6c44ce745df87e222`; provenance `92bcc2b296eaa7a19c1261b1c8c7fbb5f16417fd`; guard `13023e9b7a1fc8dee314c4d503dfdda64e82956d`. Validation pending.
