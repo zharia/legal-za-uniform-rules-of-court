@@ -1,7 +1,7 @@
 # Rule 16 — representation of parties: clause-closure and source-proof audit
 
 **Audit date:** 29 December 2026  
-**Controlling source:** `Uniform-Rules-of-Court.md`, Rule 16(1)–(4), lines 1444–1510 (verify exact line range against the current source file when regenerating this audit).  
+**Controlling source:** `Uniform-Rules-of-Court.md`, Rule 16(1)–(4), lines 1444–1497.  
 **Source boundary:** only the Rule 16 transcription and its inline amendment annotations are used. Rule 40 and Rule 4A remain named cross-references; their contents are not imported from outside the repository's documented source corpus.
 
 ## Clause-by-clause closure register
@@ -19,7 +19,7 @@
 
 ## Executable correction
 
-The core Rule 16(2)(b) model now triggers the 25-km address, e-mail-if-available and postal/fax-if-available requirements whenever no new attorney is appointed, rather than only when a separate `partyActsInPerson` flag is true. A theorem and negative regression expose the no-new-attorney condition.
+The core Rule 16(2)(b) model now triggers the 25-km address, e-mail-if-available and postal/fax-if-available requirements whenever no new attorney is appointed, rather than only when a separate `partyActsInPerson` flag is true. A theorem and negative regression expose the no-new-attorney condition. The integrated Lean build and unfinished-proof/axiom guard passed in [run #52616353022](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52616353022); the 3,629-declaration Pages/provenance run is pending.
 
 ## Source/version proof boundary
 
