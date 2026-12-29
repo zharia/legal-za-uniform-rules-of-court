@@ -2611,3 +2611,16 @@ The Rule 54/62 matrix and outstanding-boundary updates were then checked by the 
 ### Rule 69 — further appearance and multiple-practitioner closure
 
 The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and requires the day fee to include preparation, consultation and appearance on the same day. The unopposed application route now requires both the minimum one-hour charge and quarter-hour charging units. The Rule 69(8)(3) predicate covers all six enumerated work classes. Added a theorem deriving quarter-hour charging from any of those work classes and positive/negative regressions for trial appearance content, unopposed minimum/unit charging, and multiple-practitioner authorisation/directed-scale requirements. Sole source remains Rule 69(1), (2), (7) and (8) in Uniform-Rules-of-Court.md, including its inline amendment annotations. No external source introduced.
+
+
+## Rule 70(3B)–(4) — inspection, opposition, due notice and hearing notice — 29 December 2026
+
+- [x] Added a structured Rule 70(3B)–(4) model with exact 10-court-day inspection and opposition windows, prior arrangement, normal business hours, availability on one or more days, Form 26 substantial compliance, and objection particulars/reasons.
+- [x] Encoded Rule 70(4)'s requirement that due Rule 70(3B) notice must always have been received before taxation proceeds.
+- [x] Encoded the distinct exceptions to the additional 10-court-day hearing notice: written consent to taxation in absence, failure to give notice of intention to oppose, and writ/post-writ bills. Where no exception applies, the notice must state date, time, place and the right to be present.
+- [x] Constrained proceeding in a party's absence to a party who delivered opposition notice and then failed to appear. Contradictory opposition and failure-to-oppose facts are rejected.
+- [x] Added positive/negative tests for inspection length, opposition deadline, due notice, the hearing-notice exception, contradictory opposition status and absence proceeding.
+- [x] Added theorems deriving the 10-day inspection and opposition requirements and the hearing-notice rule.
+- [x] Updated exact declaration inventory to 3,222 declarations across seven modules.
+- [ ] Validate the full Lean and Pages/source/provenance/browser pipelines; repair any failures.
+- [ ] Rule 70 remains Partial pending the remaining subrules (1)–(10), all tariff sections A–F and item-specific exceptions, historic transition rules and independent review. Sole source remains Rule 70 and Rule 1 in Uniform-Rules-of-Court.md; no external authority added.
