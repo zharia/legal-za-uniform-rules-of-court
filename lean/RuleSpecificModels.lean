@@ -20635,4 +20635,114 @@ example : ¬ ValidRule50UrgentAppealDirection2026
       appealProsecutionMannerSpecified := False } := by
   simp [ValidRule50UrgentAppealDirection2026]
 
+
+/-! ## Rule 49A(1)(c) — historical local-division routing is version-bounded
+
+The supplied consolidation retains the former Witwatersrand Local Division routing
+paragraph. The GN R.6975/2025 current-version summary in the repository records that
+this former routing paragraph is not carried into the version effective 30 January
+2026. The model preserves the historical branch without imposing it on the current
+text. -/
+
+inductive Rule49ARoutingVersion2026
+  | historicalBefore30January2026
+  | currentFrom30January2026
+  deriving DecidableEq, Repr
+
+structure Rule49ALocalDivisionRouting2026 where
+  version : Rule49ARoutingVersion2026
+  historicalRoutingOperative : Prop
+  appealAgainstWitwatersrandLocalDivision : Prop
+  judgePresidentDirectsFullCourt : Prop
+  registrarNotifiesDppAndAppellant : Prop
+  registrarNotifiesProvincialRegistrarDppAndAppellant : Prop
+
+def ValidRule49ALocalDivisionRouting2026
+    (r : Rule49ALocalDivisionRouting2026) : Prop :=
+  match r.version with
+  | .currentFrom30January2026 =>
+      ¬ r.historicalRoutingOperative
+  | .historicalBefore30January2026 =>
+      r.historicalRoutingOperative →
+        (r.appealAgainstWitwatersrandLocalDivision ∧
+          (r.judgePresidentDirectsFullCourt →
+            r.registrarNotifiesDppAndAppellant) ∧
+          (¬ r.judgePresidentDirectsFullCourt →
+            r.registrarNotifiesProvincialRegistrarDppAndAppellant))
+
+theorem rule49a_current_2026_version_does_not_carry_historical_local_division_routing
+    (r : Rule49ALocalDivisionRouting2026)
+    (hVersion : r.version = .currentFrom30January2026)
+    (h : ValidRule49ALocalDivisionRouting2026 r) :
+    ¬ r.historicalRoutingOperative := by
+  rw [hVersion] at h
+  exact h
+
+theorem rule49a_historical_full_court_direction_requires_dpp_and_appellant_notice
+    (r : Rule49ALocalDivisionRouting2026)
+    (hVersion : r.version = .historicalBefore30January2026)
+    (hActive : r.historicalRoutingOperative)
+    (hDirected : r.judgePresidentDirectsFullCourt)
+    (h : ValidRule49ALocalDivisionRouting2026 r) :
+    r.registrarNotifiesDppAndAppellant := by
+  rw [hVersion] at h
+  exact ((h hActive).2.1) hDirected
+
+theorem rule49a_historical_no_full_court_direction_requires_provincial_registrar_notice
+    (r : Rule49ALocalDivisionRouting2026)
+    (hVersion : r.version = .historicalBefore30January2026)
+    (hActive : r.historicalRoutingOperative)
+    (hNotDirected : ¬ r.judgePresidentDirectsFullCourt)
+    (h : ValidRule49ALocalDivisionRouting2026 r) :
+    r.registrarNotifiesProvincialRegistrarDppAndAppellant := by
+  rw [hVersion] at h
+  exact ((h hActive).2.2) hNotDirected
+
+example : ValidRule49ALocalDivisionRouting2026
+    { version := .currentFrom30January2026
+      historicalRoutingOperative := False
+      appealAgainstWitwatersrandLocalDivision := False
+      judgePresidentDirectsFullCourt := False
+      registrarNotifiesDppAndAppellant := False
+      registrarNotifiesProvincialRegistrarDppAndAppellant := False } := by
+  simp [ValidRule49ALocalDivisionRouting2026]
+
+example : ¬ ValidRule49ALocalDivisionRouting2026
+    { version := .currentFrom30January2026
+      historicalRoutingOperative := True
+      appealAgainstWitwatersrandLocalDivision := True
+      judgePresidentDirectsFullCourt := True
+      registrarNotifiesDppAndAppellant := True
+      registrarNotifiesProvincialRegistrarDppAndAppellant := False } := by
+  simp [ValidRule49ALocalDivisionRouting2026]
+
+example : ValidRule49ALocalDivisionRouting2026
+    { version := .historicalBefore30January2026
+      historicalRoutingOperative := True
+      appealAgainstWitwatersrandLocalDivision := True
+      judgePresidentDirectsFullCourt := True
+      registrarNotifiesDppAndAppellant := True
+      registrarNotifiesProvincialRegistrarDppAndAppellant := False } := by
+  simp [ValidRule49ALocalDivisionRouting2026]
+
+example : ValidRule49ALocalDivisionRouting2026
+    { version := .historicalBefore30January2026
+      historicalRoutingOperative := True
+      appealAgainstWitwatersrandLocalDivision := True
+      judgePresidentDirectsFullCourt := False
+      registrarNotifiesDppAndAppellant := False
+      registrarNotifiesProvincialRegistrarDppAndAppellant := True } := by
+  simp [ValidRule49ALocalDivisionRouting2026]
+
+example : ¬ ValidRule49ALocalDivisionRouting2026
+    { version := .historicalBefore30January2026
+      historicalRoutingOperative := True
+      appealAgainstWitwatersrandLocalDivision := False
+      judgePresidentDirectsFullCourt := True
+      registrarNotifiesDppAndAppellant := True
+      registrarNotifiesProvincialRegistrarDppAndAppellant := False } := by
+  simp [ValidRule49ALocalDivisionRouting2026]
+
+
+
 end SouthAfricanUniformRules
