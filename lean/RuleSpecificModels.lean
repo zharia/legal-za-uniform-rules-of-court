@@ -13811,7 +13811,7 @@ def Rule40PractitionerReferralCompliant
         (r.attorneyRequestsRegistrarNominateAdvocate ∧
           r.registrarNominatesWillingAndAbleAdvocate ∧
           r.nominatedAdvocateWillingAndAbleToAct ∧
-          r.practitionersActGratuitously)))
+          r.practitionersActGratuitously))))
 
 def Rule40ReplacementPractitionerPermitted
     (r : Rule40IndigentApplicationAndPractitionerProcess2022) : Prop :=
