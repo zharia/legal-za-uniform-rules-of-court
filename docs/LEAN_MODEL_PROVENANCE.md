@@ -3626,7 +3626,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rules 42–44 — rescission, matrimonial interim relief and divorce actions
 
-**Declarations:** 26  
+**Declarations:** 28
 **Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 
 - structure Rule42RescissionVariation (L8824)
@@ -3636,6 +3636,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule42_party_application_requires_notice_to_affected_interests (L8856)
 - theorem rule42_mero_motu_order_still_requires_notice_of_proposed_order (L8862)
 - theorem rule42_mero_motu_route_does_not_require_party_application_notice (L8867)
+- structure Rule43DispositiveOrder (L9061)
+- def Rule43DispositiveOrderCompliant (L9066)
 - structure Rule43MatrimonialInterimRelief (L8962)
 - def Rule43ReliefWithinScope (L8995)
 - def Rule43ApplicationCompliant (L9001)
@@ -3656,7 +3658,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule44_evidence_already_given_does_not_bar_continuation (L9127)
 - theorem rule44_divorce_process_requires_personal_service_or_leave (L9133)
 
-**Proof boundary:** models Rule 42's three grounds, conditional Rule 42(2) application notice and universal Rule 42(3) proposed-order notice; Rule 43 relief categories, Form 17 sworn application, service/address, 10-day reply, automatic bar, mandatory registrar/notice duties and separately represented discretionary evidence, disposition and variation powers; and Rule 44 personal service, the conjunctive undefended/postponed eligibility gate, permission (rather than mandatory occurrence) for continuation before another court, a negative eligibility witness, and the express non-disqualification of evidence already given. The separate `TrialAndRemedialModels.lean` Rule 44 entry is a service-only legacy subset. Detailed Rule 42 procedural remedies, Rule 43 evidence/costs, Rule 44 service exceptions/full divorce procedure and all Gazette proof remain open.
+**Proof boundary:** models Rule 42's three grounds, including the separate absence-of-affected-party condition in paragraph (a), conditional Rule 42(2) application notice and universal Rule 42(3) proposed-order notice; Rule 43 relief categories, Form 17 sworn application, service/address, 10-day reply, automatic bar, registrar/notice duties, discretionary evidence/disposition and variation powers, plus a distinct Rule 43(5) requirement that any non-dismissal order ensure a just and expeditious decision; and Rule 44 personal service, the undefended/postponed eligibility gate, permissive continuation before another court and non-disqualification of evidence already given. The separate `TrialAndRemedialModels.lean` Rule 44 entry is a service-only legacy subset. Detailed Rule 42 procedural remedies, Rule 43 further evidence/costs edges, Rule 44 service exceptions/full divorce procedure and full amendment/source proof remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 46 — execution against immovable property
 
