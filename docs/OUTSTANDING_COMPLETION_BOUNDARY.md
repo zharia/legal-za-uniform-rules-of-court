@@ -33,7 +33,7 @@ Rule 10's plaintiff entitlement predicate now follows “any one or more” rath
 
 ## Rule 11 consolidation — current closure boundary
 
-Rule 11's consolidation model has an audit in [RULE11_CONSOLIDATION_AUDIT.md](RULE11_CONSOLIDATION_AUDIT.md) and new negative/positive witnesses for notice and judicial convenience. The integrated build and provenance validation are pending. Rule 11 remains Partial pending the full adversarial test matrix, source/version proof and independent review.
+Rule 11's consolidation model has an audit in [RULE11_CONSOLIDATION_AUDIT.md](RULE11_CONSOLIDATION_AUDIT.md) and new negative/positive witnesses for notice and judicial convenience. The integrated Lean build passes; the 3,600-declaration provenance/Pages validation is pending. Rule 11 remains Partial pending the full adversarial test matrix, source/version proof and independent review.
 
 ## Formalisation-first execution boundary
 
