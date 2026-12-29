@@ -10983,6 +10983,11 @@ structure Rule59SwornTranslatorAdmission where
   registrarNotifiesOtherDivisions : Prop
   registrarFurnishesAddressToOtherRegistrars : Prop
   oathOrAffirmationTakenBeforeJudgeBeforeCommencing : Prop
+  oathTakenBeforeJudgeOfAdmittingDivision : Prop
+  oathOrAffirmationSubscribedByTranslator : Prop
+  oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity : Prop
+  oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility : Prop
+  oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage : Prop
   oathSubscribesPrescribedFaithfulTranslationUndertaking : Prop
   judgeEndorsesFactDateAndSignature : Prop
 
@@ -10999,6 +11004,11 @@ def Rule59AdmissionCompliant (t : Rule59SwornTranslatorAdmission) : Prop :=
     t.registrarNotifiesOtherDivisions ∧
     t.registrarFurnishesAddressToOtherRegistrars ∧
     t.oathOrAffirmationTakenBeforeJudgeBeforeCommencing ∧
+    t.oathTakenBeforeJudgeOfAdmittingDivision ∧
+    t.oathOrAffirmationSubscribedByTranslator ∧
+    t.oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity ∧
+    t.oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility ∧
+    t.oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage ∧
     t.oathSubscribesPrescribedFaithfulTranslationUndertaking ∧
     t.judgeEndorsesFactDateAndSignature
 
@@ -11036,6 +11046,11 @@ example : ¬ Rule59AdmissionCompliant
        registrarNotifiesOtherDivisions := True
        registrarFurnishesAddressToOtherRegistrars := True
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
+       oathTakenBeforeJudgeOfAdmittingDivision := True
+       oathOrAffirmationSubscribedByTranslator := True
+       oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
+       oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
+       oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
        oathSubscribesPrescribedFaithfulTranslationUndertaking := True
        judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
   simp [Rule59AdmissionCompliant]
@@ -11054,6 +11069,11 @@ example : ¬ Rule59AdmissionCompliant
        registrarNotifiesOtherDivisions := True
        registrarFurnishesAddressToOtherRegistrars := True
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
+       oathTakenBeforeJudgeOfAdmittingDivision := True
+       oathOrAffirmationSubscribedByTranslator := True
+       oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
+       oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
+       oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
        oathSubscribesPrescribedFaithfulTranslationUndertaking := True
        judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
   simp [Rule59AdmissionCompliant]
@@ -11072,6 +11092,11 @@ example : ¬ Rule59AdmissionCompliant
        registrarNotifiesOtherDivisions := True
        registrarFurnishesAddressToOtherRegistrars := True
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
+       oathTakenBeforeJudgeOfAdmittingDivision := True
+       oathOrAffirmationSubscribedByTranslator := True
+       oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
+       oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
+       oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
        oathSubscribesPrescribedFaithfulTranslationUndertaking := True
        judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
   simp [Rule59AdmissionCompliant]
@@ -11090,6 +11115,11 @@ example : ¬ Rule59AdmissionCompliant
        registrarNotifiesOtherDivisions := True
        registrarFurnishesAddressToOtherRegistrars := True
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
+       oathTakenBeforeJudgeOfAdmittingDivision := True
+       oathOrAffirmationSubscribedByTranslator := True
+       oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
+       oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
+       oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
        oathSubscribesPrescribedFaithfulTranslationUndertaking := True
        judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
   simp [Rule59AdmissionCompliant]
