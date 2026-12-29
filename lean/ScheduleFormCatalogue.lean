@@ -697,41 +697,47 @@ def rule55CircuitCourtProcessFixture : Rule55CircuitCourtProcess :=
     eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict := False }
 
 example : Rule55SummonsProcessCompliant rule55CircuitCourtProcessFixture := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
+  unfold Rule55SummonsProcessCompliant
+  simp [Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       processForAttorneyGeneralOrDeputyAsWitness := True
       processEndorsedByPersonSuingItOut := False } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
+  unfold Rule55SummonsProcessCompliant
+  simp [Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : ¬ Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       processForAttorneyGeneralOrDeputyAsWitness := False
       processEndorsedByPersonSuingItOut := False } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
+  unfold Rule55SummonsProcessCompliant
+  simp [Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       summonsIssuer := .magistratesCourtClerkOfDistrict
       circuitRegistrarAtPlaceOfSitting := False } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
+  unfold Rule55SummonsProcessCompliant
+  simp [Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : ¬ Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       summonsIssuer := .magistratesCourtClerkOfDistrict
       circuitRegistrarAtPlaceOfSitting := True } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
+  unfold Rule55SummonsProcessCompliant
+  simp [Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       summonsIssuer := .circuitCourtRegistrar } := by
-  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
+  unfold Rule55SummonsProcessCompliant
+  simp [Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
     rule55CircuitCourtProcessFixture]
 
 example : Rule55ArrestProcessCompliant
