@@ -1048,3 +1048,7 @@ Removed a redundant Rule 51 provenance block after the exact checker identified 
 ## 29 December 2026 — Rule 51 section 309C hand-delivery correction
 
 The source preserves Rule 51(5)(b)(i) hand-delivery to both recipients with proof of receipt marked on a copy retained by the registrar; GN R.6975/2025 substitutes only subparagraph (ii) with the e-Justice/email route. The prior model wrongly required electronic/email delivery in every case. Two fields, a proof theorem, hand-delivery positive/negative witnesses and explicit 10-day/shorter-agreement tests now restore the correct alternative. Code commit ea9dd7eeec502d1a5f14b90184067f09a8614786; provenance commit ce6acc0aa7b529c7fd1d94af0459cd7d3d94d1e6; exact-count guard 3,151 in aea806d0f0500fd38afa415d9952894ecd178fa5. Lean/Pages pending. Rule 51 remains Partial.
+
+## 29 December 2026 — Rule 51 integrated and historical compliance gates
+
+The current Rule 51 model now has an integrated predicate spanning set-down, record responsibility, written arguments, general notice service and section 309C notice. The pre-2026 baseline has explicit set-down and representation-sensitive record-responsibility theorems. Code commits 6fee0c5e7517c9765f3808639d6892cc14bd1983 and 9de3217009af59a3e8af46a1fd350d2a92442ba5; provenance commit 242c734bfea52c7a673060699704d8b81422d715; exact-count guard 3,155 in e2765ce49e577f3054b1995862ff676e29f57ac2. Latest hand-delivery correction is still awaiting CI. Rule 51 remains Partial.
