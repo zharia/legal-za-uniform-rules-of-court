@@ -621,3 +621,6 @@ The corrected Rule 1B service-channel model and its four regression examples pas
 
 
 Rule 4A's multiple-channel/address-boundary regressions and Rule 54's court-authorisation audiovisual regressions passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52414335935](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414335935), commit `ed49d4e534d53bff94340bab2edde79e122631b3`. The test additions introduce no named declarations and leave the 3,017-declaration provenance inventory unchanged. These checks validate the examples, not the legal completeness of either Rule.
+
+
+Rule 1B registration-state integrity was tightened on 29 December 2026: the model now requires the both-registered fact to be equivalent to the negation of the either-unregistered fact, with a negative regression for contradictory flags. This is a consistency constraint on the two mutually exclusive service branches, grounded in the already-recorded Rule 1B(17)(a)–(b) source note. Commit `0c7317581062a5c02c0e2bb02f6dc4e8990a0cdc`; validation pending. Rule 1B remains Partial.
