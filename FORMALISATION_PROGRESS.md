@@ -3420,3 +3420,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 
 
 - [x] Rule 20 canonical Lean regressions passed in [Lean formalisation run #52627888555](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52627888555), commit `c6215b4b732850e6d1671d7720d640201b5022aa`. This validates the build, including compiled evaluation of the Gregorian deadline fixtures; it does not close the source/version audit.
+
+
+
+## Rule 21 — further particulars: executable deadlines, signatures and costs — 30 December 2026
+
+- [x] Re-inspected Rule 21(1)–(5) at `Uniform-Rules-of-Court.md:1801–1830` and the Rule 1 court-day definition at `:310–357`; no external authority was imported. The Right of Appearance in Courts Act reference remains opaque.
+- [x] Replaced supplied 20-day and 10-day propositions in the canonical model with Gregorian court-day calculations: 20-day backward lead time before trial and 10-day forward reply period after receipt.
+- [x] Added 20/19-day and 10/11-day boundary regressions using native evaluation.
+- [x] Separated requesting-party and replying-party in-person exceptions and signature routes; the permitted joint advocate/attorney and qualifying-attorney-alone routes are mutually exclusive.
+- [x] Tightened the Rule 21(4) court-order gateway to require failure/insufficient reply and an application; marked court order power discretionary.
+- [x] Added Rule 21(5) mandatory disallowance of costs for unnecessary requests/replies after trial conclusion and a separate discretionary wasted-cost order model.
+- [x] Added `docs/RULE21_FURTHER_PARTICULARS_AUDIT.md`, updated the master matrix, repaired the malformed legacy Rule 21 provenance block and reconciled all eight Lean modules to **3,695 declarations**.
+- [ ] Add month-end, cross-year, leap-year, holiday and invalid-date fixtures; verify shared holiday inputs only against the permitted source documentation.
+- [ ] Add field-specific negative witnesses for each signature route, request/application condition, remedy alternative and costs condition; identify which party pays and the applicable basis.
+- [ ] Reconcile the legacy Rule 21 abstraction with the canonical model and prevent semantic divergence.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance, Pages/source consistency and browser acceptance after the latest commits.
+- **Rule 21 remains Partial.** The deadlines are executable over the shared calendar; complete calendar-source proof and all adversarial cases remain open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
