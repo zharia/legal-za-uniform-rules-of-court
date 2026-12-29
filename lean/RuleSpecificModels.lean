@@ -8750,8 +8750,8 @@ structure Rule27ExtensionApplication where
   nonComplianceToBeCondoned : Prop
   courtCondonesNonCompliance : Prop
   ruleNisiDischargedByApplicantDefault : Prop
-  courtRevivesRuleNisi : Prop
-  courtDirectsRuleNeedNotBeServedAgain : Prop
+  courtOrJudgeRevivesRuleNisi : Prop
+  courtOrJudgeDirectsRuleNeedNotBeServedAgain : Prop
 
 def Rule27TimeReliefPermitted (a : Rule27ExtensionApplication) : Prop :=
   ¬ a.partiesAgreeToTimeRelief ∧ a.noticeOfApplication ∧ a.goodCauseShown
@@ -8761,6 +8761,16 @@ def Rule27PartyAgreementTimeReliefCompliant (a : Rule27ExtensionApplication) : P
 
 def Rule27TimeReliefRouteCompliant (a : Rule27ExtensionApplication) : Prop :=
   Rule27PartyAgreementTimeReliefCompliant a ∨ Rule27TimeReliefPermitted a
+
+def Rule27TimeReliefOrderCompliant (a : Rule27ExtensionApplication) : Prop :=
+  a.courtGrantsExtensionOrAbridgement → Rule27TimeReliefPermitted a
+
+theorem rule27_court_extension_order_requires_notice_and_good_cause
+    (a : Rule27ExtensionApplication)
+    (h : Rule27TimeReliefOrderCompliant a)
+    (hextension : a.courtGrantsExtensionOrAbridgement) :
+    ¬ a.partiesAgreeToTimeRelief ∧ a.noticeOfApplication ∧ a.goodCauseShown :=
+  h hextension
 
 def Rule27TimeReliefNormativeForce : NormativeForce := .discretionary
 
@@ -8799,8 +8809,8 @@ def Rule27RuleNisiRevivalPermitted (a : Rule27ExtensionApplication) : Prop :=
   a.ruleNisiDischargedByApplicantDefault
 
 def Rule27RuleNisiRevivalOrderCompliant (a : Rule27ExtensionApplication) : Prop :=
-  (a.courtRevivesRuleNisi → a.ruleNisiDischargedByApplicantDefault) ∧
-    (a.courtDirectsRuleNeedNotBeServedAgain → a.courtRevivesRuleNisi)
+  (a.courtOrJudgeRevivesRuleNisi → a.ruleNisiDischargedByApplicantDefault) ∧
+    (a.courtOrJudgeDirectsRuleNeedNotBeServedAgain → a.courtOrJudgeRevivesRuleNisi)
 
 def Rule27RuleNisiRevivalNormativeForce : NormativeForce := .discretionary
 
