@@ -4051,26 +4051,36 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - inductive Rule70AttorneyTariffUnit (L23925)
 - inductive Rule70AttorneyTariffFixedItem (L23934)
 - def rule70AttorneyTariffFixedRateCents (L23956)
-- def rule70AttorneyTariffFixedUnit (L23973)
-- theorem rule70_attorney_tariff_fixed_rates_are_source_exact (L23987)
-- theorem rule70_attorney_tariff_fixed_units_are_source_exact (L24019)
+- def rule70AttorneyTariffFixedUnit (L24014)
+- theorem rule70_attorney_tariff_fixed_rates_are_source_exact (L24028)
+- theorem rule70_attorney_tariff_fixed_units_are_source_exact (L24060)
 **Proof boundary:** records the fixed per-unit amounts and charging units for Section A items 1–9; Section B items 1–3; Section C items 1–2; Section D items 1, 2 and 7; and Section F items 1–2. Rates are represented in cents to avoid floating-point ambiguity. The catalogue deliberately does not invent entries for the source's omitted/ellipsis Section D item 4, and does not flatten discretionary, percentage, actual-cost, cross-rule or conditional items into fixed amounts. Those special tariff rules remain outstanding.
 
 ### lean/RuleSpecificModels.lean — Rule 70 appended tariff — variable, discretionary and bill-of-costs conditions
 **Declarations:** 5  
 **Rule/source references:** [Rule 70 appended Tariff of Fees of Attorneys, supplied source lines 6688–6942](../Uniform-Rules-of-Court.md#L6688-L6942).
-- def rule70FiveMinuteUnits (L24054)
-- structure Rule70AttorneyTariffSpecialConditions (L24057)
-- def Rule70AttorneyTariffSpecialConditionsCompliant (L24119)
-- theorem rule70_five_minute_or_part_units_round_up (L24186)
-- def rule70AttorneyTariffSpecialFixture (L24198)
+- def rule70FiveMinuteUnits (L24095)
+- structure Rule70AttorneyTariffSpecialConditions (L24098)
+- def Rule70AttorneyTariffSpecialConditionsCompliant (L24161)
+- theorem rule70_five_minute_or_part_units_round_up (L24230)
+- def rule70AttorneyTariffSpecialFixture (L24242)
 **Proof boundary:** formalises the Section A item 11 travel/waiting cap and necessary reasonable conveyance; Section D item 3 actual telephone cost plus attorney/candidate five-minute-or-part units; Section D item 5 witness expense and preparation-fee conditions; Section D item 6 15% increase only under a Rule 67A(4)(a) costs order and as allowed at taxation; Section E item 1's 11% bill-drawing fee and its taxed/untaxed base; Section E item 2's 11%/6%/3% progressive taxation-attendance bands; Section E item 3 third-party drafting certificate, refusal/denial triggers and strict greater-than-20% item-or-amount threshold; and the R322 minimum for each of items 1 and 2. Tests include five-minute rounding, travel caps, telephone arithmetic, witness preparation, 15% uplift, percentage and minimum-fee boundaries. Source is only the appended tariff in Uniform-Rules-of-Court.md.
 
 ### lean/RuleSpecificModels.lean — Rule 70 tariff Rule 69 cross-reference and Section B notes
 **Declarations:** 4  
 **Rule/source references:** [Rule 70 appended Tariff, Sections A item 10 and B items 1–3, supplied source lines 6690–6812](../Uniform-Rules-of-Court.md#L6690-L6812).
-- structure Rule70AttorneyTariffCrossReferenceAndSectionB (L24374)
-- def Rule70AttorneyTariffCrossReferenceAndSectionBCompliant (L24386)
-- theorem rule70_section_b_attorney_work_uses_section_b_not_rule_69 (L24400)
-- def rule70AttorneyTariffCrossReferenceFixture (L24407)
+- structure Rule70AttorneyTariffCrossReferenceAndSectionB (L24419)
+- def Rule70AttorneyTariffCrossReferenceAndSectionBCompliant (L24431)
+- theorem rule70_section_b_attorney_work_uses_section_b_not_rule_69 (L24445)
+- def rule70AttorneyTariffCrossReferenceFixture (L24452)
 **Proof boundary:** Section A item 10 applies the Rule 69 tariff where an attorney appears or performs another advocate function under the Legal Practice Act. Section B Note 2 gives precedence to the Section B fee where an attorney performs work listed in Section B, and excludes the Rule 69 fee for that work. Section B Note 1 requires the number of dispatched letters and total amount charged to be specified; individual particulars need not be itemised, and the underlying papers must be available for inspection by the opposing party and taxing officer if correctness is disputed. Sole source is the appended tariff in Uniform-Rules-of-Court.md.
+
+### lean/RuleSpecificModels.lean — GN R.6753/2025 Rule 70 replacement tariff overlay — effective 28 November 2025
+**Declarations:** 5  
+**Rule/source references:** [GN R.6753/2025, GG 53572, 24 October 2025, as recorded in the repository's amendment/source documentation](../AMENDMENT_REGISTER.md#gn-r67532025); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
+- inductive Rule70AttorneyTariffVersion (L23974)
+- def rule70AttorneyTariffRateCents (L23979)
+- def rule70TelephoneTimeRateCents (L24000)
+- def rule70MinimumBillFeeCents (L24008)
+- theorem rule70_november_2025_replacement_tariff_rates_are_source_exact (L24502)
+**Proof boundary:** preserves the 4 July 2025 base tariff and adds a separately named 28 November 2025 version. The replacement overlay records Section A attorney/candidate rates R440/R137 per quarter-hour; Section B R177/R440/R177 per page; Section C R89 per page and R440/R137 per quarter-hour; Section D R8 per A4 page, R440/R137 per quarter-hour, R148/R45 per five minutes and R2 per upload page; Section E minimum R350 per item for items 1 and 2; and Section F R874 per warrant and R219 per reissue. The 15% Section D6 uplift and Section E percentage bands are unchanged. Tests prove all fixed-rate item identities, telephone rates, minimum fee, travel cap, telephone calculation and minimum-fee boundary under the November 2025 version. The source-confirmed Section D4 ellipsis remains unfilled. Source is the GN R.6753 amendment fact record already included in AMENDMENT_REGISTER.md and CURRENT_RULE_SOURCE_BASELINE.md; no additional source introduced.
