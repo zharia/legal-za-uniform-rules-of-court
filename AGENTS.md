@@ -18,6 +18,10 @@ These instructions apply to the entire repository. More specific `AGENTS.md` fil
 - Cite exact Rule/subrule/paragraph, instrument, Gazette, page and source location. Inspect original page images when layout, tables, footnotes, handwriting or extraction quality may alter meaning.
 - Do not invent missing text, fees, dates, local practice or legal effects. Record unavailable sources and unresolved interpretation as explicit blockers.
 
+## User-imposed source boundary for Rule formalisation
+
+For Rule-by-Rule legal formalisation and source proofing, use only sources already included directly in `Uniform-Rules-of-Court.md` or the repository's existing source documentation for the Uniform Rules (including its expressly recorded source documents and amendment overlays). Do not introduce case law, commentary, external legislation, web-search results or other material as supporting authority unless that source is already included in that source documentation. A Rule's express cross-reference may be represented as a cross-reference, but the contents of an external instrument must not be imported as a premise unless the instrument is already included in the source documentation. If a proposition cannot be established within this boundary, mark that proposition/source dependency unresolved; do not silently supplement the record.
+
 ## Formalisation discipline
 
 - Distinguish obligation, permission, discretion, condition, exception, proviso, presumption, deeming rule, remedy and sanction.
