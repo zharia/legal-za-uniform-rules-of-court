@@ -12876,12 +12876,13 @@ structure Rule68SheriffTariffApplication where
   necessaryWorkWithoutTariffItem : Prop
   taxingOfficerDeterminesDispute : Prop
   sheriffAccountRendered : Prop
-  taxationRequestedWithinNinetyDays : Prop
+  courtDaysFromAccountToTaxationRequest : Nat
 
 def Rule68InFormaPauperisServiceCompliant (t : Rule68SheriffTariffApplication) : Prop :=
   t.processForInFormaPauperisProceedings →
     (¬ t.serviceFeeCharged ∧
-      (t.necessaryServiceDisbursementsExist → t.necessaryServiceDisbursementsRecovered))
+      (t.necessaryServiceDisbursementsRecovered →
+        t.necessaryServiceDisbursementsExist))
 
 def Rule68LeastCostMethodCompliant (t : Rule68SheriffTariffApplication) : Prop :=
   t.multipleMethodsAvailable →
@@ -12894,7 +12895,15 @@ def Rule68SheriffFeeDisputeCompliant (t : Rule68SheriffTariffApplication) : Prop
     t.taxingOfficerDeterminesDispute
 
 def Rule68SheriffAccountTaxationTimely (t : Rule68SheriffTariffApplication) : Prop :=
-  t.sheriffAccountRendered → t.taxationRequestedWithinNinetyDays
+  t.sheriffAccountRendered →
+    t.courtDaysFromAccountToTaxationRequest ≤ 90
+
+theorem rule68_sheriff_account_taxation_request_within_ninety_court_days
+    (t : Rule68SheriffTariffApplication)
+    (h : Rule68SheriffAccountTaxationTimely t)
+    (hrendered : t.sheriffAccountRendered) :
+    t.courtDaysFromAccountToTaxationRequest ≤ 90 :=
+  h hrendered
 
 theorem rule68_in_forma_pauperis_service_fee_is_not_chargeable
     (t : Rule68SheriffTariffApplication)
@@ -12909,6 +12918,97 @@ theorem rule68_sheriff_fee_dispute_goes_to_taxing_officer
     (hdispute : t.feeValidityOrAmountDisputed) :
     t.taxingOfficerDeterminesDispute :=
   h (Or.inl hdispute)
+
+
+example : Rule68InFormaPauperisServiceCompliant
+    ({ processForInFormaPauperisProceedings := True
+       serviceFeeCharged := False
+       necessaryServiceDisbursementsExist := True
+       necessaryServiceDisbursementsRecovered := False
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := False
+       courtDaysFromAccountToTaxationRequest := 0 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68InFormaPauperisServiceCompliant]
+
+example : ¬ Rule68InFormaPauperisServiceCompliant
+    ({ processForInFormaPauperisProceedings := True
+       serviceFeeCharged := False
+       necessaryServiceDisbursementsExist := False
+       necessaryServiceDisbursementsRecovered := True
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := False
+       courtDaysFromAccountToTaxationRequest := 0 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68InFormaPauperisServiceCompliant]
+
+example : ¬ Rule68InFormaPauperisServiceCompliant
+    ({ processForInFormaPauperisProceedings := True
+       serviceFeeCharged := True
+       necessaryServiceDisbursementsExist := True
+       necessaryServiceDisbursementsRecovered := False
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := False
+       courtDaysFromAccountToTaxationRequest := 0 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68InFormaPauperisServiceCompliant]
+
+example : Rule68SheriffAccountTaxationTimely
+    ({ processForInFormaPauperisProceedings := False
+       serviceFeeCharged := False
+       necessaryServiceDisbursementsExist := False
+       necessaryServiceDisbursementsRecovered := False
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := True
+       courtDaysFromAccountToTaxationRequest := 90 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68SheriffAccountTaxationTimely]
+
+example : ¬ Rule68SheriffAccountTaxationTimely
+    ({ processForInFormaPauperisProceedings := False
+       serviceFeeCharged := False
+       necessaryServiceDisbursementsExist := False
+       necessaryServiceDisbursementsRecovered := False
+       multipleMethodsAvailable := False
+       leastExpensiveMethodAdopted := False
+       reasonableObjectionToLeastExpensiveMethod := False
+       mandatorRequestsSpecificMethod := False
+       mandatorPaysAdditionalCost := False
+       feeValidityOrAmountDisputed := False
+       necessaryWorkWithoutTariffItem := False
+       taxingOfficerDeterminesDispute := False
+       sheriffAccountRendered := True
+       courtDaysFromAccountToTaxationRequest := 91 } :
+       Rule68SheriffTariffApplication) := by
+  simp [Rule68SheriffAccountTaxationTimely]
 
 
 
