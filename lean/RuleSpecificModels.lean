@@ -16752,4 +16752,30 @@ example : ¬ Rule41SettlementJudgmentApplication
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
+
+example : Rule41WithdrawalPermitted
+    ({ proceedingsInstitutedByApplicant := True
+       matterSetDown := True
+       consentOfAllParties := False
+       leaveOfCourt := True
+       noticeOfWithdrawalDelivered := True
+       consentToPayCostsInNotice := False
+       consentToPayCostsHasEffectOfCourtOrder := False
+       otherPartyRequestsTaxation := False
+       costsTaxedOnRequest := False
+       otherPartyMayApplyForCostsOnNotice := True } : Rule41WithdrawalFacts) := by
+  simp [Rule41WithdrawalPermitted]
+
+example : ¬ Rule41SettlementJudgmentApplication
+    ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
+       proceedingsWithdrawn := False
+       settlementReached := False
+       settlementReducedToWritingAndSigned := True
+       settlementNotCarriedOut := True
+       partyAppliesForJudgmentInTermsOfSettlement := True
+       atLeastFiveDaysNoticeToAllInterestedParties := True
+       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+  simp [Rule41SettlementJudgmentApplication]
+
 end SouthAfricanUniformRules
