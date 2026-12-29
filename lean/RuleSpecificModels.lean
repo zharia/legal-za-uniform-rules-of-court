@@ -7708,11 +7708,11 @@ def rule20DeclarationDeadlineSpecification : DeadlineSpecification :=
     "date plaintiff receives notice of intention to defend"
 
 def Rule20DeclarationDateTimely
-    (receiptDate declarationDeliveryDate : GregorianDate) : Prop :=
+    (receiptDate declarationDeliveryDate : GregorianDate) : Bool :=
   match countSouthAfricanDeadlineDays rule20DeclarationDeadlineSpecification
       receiptDate declarationDeliveryDate with
-  | some countedDays => countedDays ≤ 15
-  | none => False
+  | some countedDays => decide (countedDays ≤ 15)
+  | none => false
 
 structure Rule20DeclarationDuty where
   claimIsDebtOrLiquidatedDemand : Prop
@@ -7735,7 +7735,7 @@ def Rule20DeclarationRequired (d : Rule20DeclarationDuty) : Prop :=
 
 def Rule20DeclarationCompliant (d : Rule20DeclarationDuty) : Prop :=
   Rule20DeclarationRequired d →
-    (Rule20DeclarationDateTimely d.receiptDate d.declarationDeliveryDate ∧ d.declarationDelivered ∧
+    (Rule20DeclarationDateTimely d.receiptDate d.declarationDeliveryDate = true ∧ d.declarationDelivered ∧
       d.natureOfClaimStated ∧ d.legalConclusionsStated ∧
       d.reliefPrayedFor ∧
       (d.severalDistinctClaimsFoundedOnSeparateAndDistinctFacts →
@@ -7745,7 +7745,7 @@ theorem rule20_declaration_due_within_fifteen_days
     (d : Rule20DeclarationDuty)
     (h : Rule20DeclarationCompliant d)
     (hrequired : Rule20DeclarationRequired d) :
-    Rule20DeclarationDateTimely d.receiptDate d.declarationDeliveryDate := (h hrequired).1
+    Rule20DeclarationDateTimely d.receiptDate d.declarationDeliveryDate = true := (h hrequired).1
 
 structure Rule21FurtherParticulars where
   pleadingsClosed : Prop
@@ -7811,36 +7811,36 @@ def rule22PleaDeadlineSpecification : DeadlineSpecification :=
     "date declaration is served, or date notice of intention to defend is delivered for a combined summons"
 
 def Rule22PleaDateTimely
-    (triggerDate pleaOrExceptionDate : GregorianDate) : Prop :=
+    (triggerDate pleaOrExceptionDate : GregorianDate) : Bool :=
   match countSouthAfricanDeadlineDays rule22PleaDeadlineSpecification
       triggerDate pleaOrExceptionDate with
-  | some countedDays => countedDays ≤ 20
-  | none => False
+  | some countedDays => decide (countedDays ≤ 20)
+  | none => false
 
 example : Rule20DeclarationDateTimely
     { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 22 } := by
+    { year := 2027, month := 2, day := 22 } = true := by
   native_decide
 
-example : ¬ Rule20DeclarationDateTimely
+example : Rule20DeclarationDateTimely
     { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 23 } := by
+    { year := 2027, month := 2, day := 23 } = false := by
   native_decide
 
 example : Rule22PleaDateTimely
     { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 3, day := 1 } := by
+    { year := 2027, month := 3, day := 1 } = true := by
   native_decide
 
-example : ¬ Rule22PleaDateTimely
+example : Rule22PleaDateTimely
     { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 3, day := 2 } := by
+    { year := 2027, month := 3, day := 2 } = false := by
   native_decide
 
 structure Rule22PleaFacts where
   defendantDeliveredNoticeToDefend : Prop
   declarationServed : Prop
-  combinedSummons : Prop
+  combinedSummons : Bool
   declarationServiceDate : GregorianDate
   noticeOfIntentionDate : GregorianDate
   pleaOrExceptionDate : GregorianDate
@@ -7860,10 +7860,9 @@ structure Rule22PleaFacts where
 
 def Rule22PleaDue (p : Rule22PleaFacts) : Prop :=
   p.defendantDeliveredNoticeToDefend →
-    (((p.declarationServed ∧ ¬ p.combinedSummons) ∨ p.combinedSummons) →
+    (((p.declarationServed ∧ p.combinedSummons = false) ∨ p.combinedSummons = true) →
       (Rule22PleaDateTimely
-        (if p.combinedSummons then p.noticeOfIntentionDate else p.declarationServiceDate)
-        p.pleaOrExceptionDate ∧
+        (if p.combinedSummons then p.noticeOfIntentionDate else p.declarationServiceDate) p.pleaOrExceptionDate = true ∧
         (p.pleaDelivered ∨ p.exceptionDelivered) ∧
         (p.applicationToStrikeOutDelivered → p.exceptionDelivered)))
 
@@ -7885,10 +7884,13 @@ def Rule22UnansweredAllegationsDeemedAdmitted (p : Rule22PleaFacts) : Prop :=
 
 theorem rule22_plea_requires_material_facts_and_responses
     (p : Rule22PleaFacts)
-    (h : Rule22PleaContentCompliant p) :
+    (h : Rule22PleaContentCompliant p)
+    (hplea : p.pleaDelivered) :
     p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∧
       p.unadmittedFactsIdentifiedAndExtentSpecified ∧
-      p.defendantMaterialFactsClearlyAndConciselyStated := ⟨h.1, h.2.1, h.2.2.1⟩
+      p.defendantMaterialFactsClearlyAndConciselyStated := by
+  have hc := h hplea
+  exact ⟨hc.1, hc.2.1, hc.2.2.1⟩
 
 structure Rule23ExceptionOrStrikeOut where
   pleadingVagueOrEmbarrassing : Prop
