@@ -3511,3 +3511,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest Rule 25 commits.
 - **Rule 25 remains Partial.** The operative deadlines and pleading effects are now explicit; exhaustive adversarial and source-version proof remains open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 26 — pleading bar and seasonal-exclusion integration — 30 December 2026
+
+- [x] Re-inspected Rule 26 at `Uniform-Rules-of-Court.md:1970–1983` and Rule 1 at `:310–357`; only the source's inline substitution annotation was used.
+- [x] Confirmed the two bar routes: replication/subsequent pleading is ipso facto barred after its Rule 25 deadline; other pleadings require notice and five court days (or expiry of an agreed further period).
+- [x] Added inclusive seasonal-boundary witnesses: 16 December and 15 January excluded; 15 December and 16 January not excluded; five-day notice period pauses over the seasonal interval.
+- [x] Integrated Rule 26's pleading-only seasonal exclusion into Rule 20 declaration, Rule 22 plea/exception, Rule 23 exception-delivery and Rule 25 replication/reconvention/further-pleading clocks. Rule 21 request/response periods and non-pleading Rule 23 notice/removal/set-down periods remain unpaused.
+- [x] Added `docs/RULE26_BARRING_AND_SEASONAL_EXCLUSION_AUDIT.md`, updated Rules 20/22/23/25 audits and master matrix, and reconciled provenance to **3,733 declarations**.
+- [ ] Add a full cross-rule vacation-crossing regression for each affected deadline, including boundary dates and post-15-January resumption.
+- [ ] Replace the remaining supplied underlying-deadline and agreed-further-period expiry propositions with linked date evidence where the relevant rule model supplies a computable date.
+- [ ] Add negative witnesses for missing notice, delivery on the final day, delivery after the final day, and agreed-period extension failure.
+- [ ] Audit all remaining pleading deadlines in the 91-rule corpus against Rule 26; ensure the exclusion is not incorrectly applied to non-pleading notices, applications or requests.
+- [ ] Verify holiday and seasonal calendar inputs only against source material directly indexed in the repository source documentation.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest commits.
+- **Rule 26 remains Partial.** Its seasonal exclusion is now applied across the identified pleading clocks, but not every pleading deadline in the 91-rule set has yet been reconciled.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
