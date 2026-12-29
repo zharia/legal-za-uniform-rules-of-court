@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 29 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 3558 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 3578 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -14,7 +14,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CriminalAndTariffModels.lean | 196 |
 | lean/ScheduleFormCatalogue.lean | 195 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **3558** |
+| **Total** | **3578** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -4184,8 +4184,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_section_e_percentage_fees_are_exact_piecewise_amounts (L25453)
 **Proof boundary:** Section E item 1 is represented as exactly 11% of the applicable attorney-fee base (fees as charged when untaxed, or allowed on taxation when taxed). Item 2 is represented as 11% of the first R10,000 or portion, 6% of the next R10,000 or portion, and 3% of the balance. Values are retained in hundredths of a cent, so no rounding convention absent from the source is invented. Boundary evaluations cover zero, both bracket transitions, and amounts immediately beyond each transition.
 ### lean/SouthAfricanUniformRules.lean — Rules 1–6 foundational and service models
-**Declarations:** 228  
-**Rule/source references:** [Uniform Rules transcription, Rules 1–6](../Uniform-Rules-of-Court.md); [Rule 4 clause-closure audit](RULE4_SERVICE_COMPLETION_AUDIT.md); [Rule 5 edictal-citation audit](RULE5_EDICTAL_CITATION_AUDIT.md)
+**Declarations:** 248  
+**Rule/source references:** [Uniform Rules transcription, Rules 1–6](../Uniform-Rules-of-Court.md); [Rule 4 clause-closure audit](RULE4_SERVICE_COMPLETION_AUDIT.md); [Rule 5 edictal-citation audit](RULE5_EDICTAL_CITATION_AUDIT.md); [Rule 6 applications audit](RULE6_APPLICATIONS_AUDIT.md)
 - inductive LegalInstrument (L20)
 - inductive ApplicationInitiator (L28)
 - inductive Summons (L34)
@@ -4414,3 +4414,23 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule5OtherDocumentForeignService (L1572)
 - def ValidRule5OtherDocumentForeignService (L1582)
 - theorem rule5_hearing_request_for_other_document_needs_no_filed_papers (L1595)
+- structure Rule6UrgentExParteSupplement (L1616)
+- def ValidRule6UrgentExParteSupplement (L1620)
+- def CourtMayHearUrgentExParteApplicationInChambers (L1625)
+- def Rule6SubruleTwelveMayApplyToUrgentExParteApplication (L1629)
+- theorem rule6_urgent_ex_parte_requires_basis_and_relied_on_law (L1633)
+- inductive Rule6MasterSubmissionKind (L1640)
+- structure Rule6MasterSubmission (L1649)
+- def Rule6MasterSubmissionRequired (L1657)
+- def ValidRule6MasterSubmission (L1661)
+- theorem rule6_master_submission_required_for_alleged_prodigal (L1668)
+- theorem rule6_rule57_master_exception_applies_only_when_rule57_does_not_require (L1674)
+- inductive Rule6AffidavitMatterClass (L1684)
+- structure Rule6AffidavitStrikeOutDisposition (L1690)
+- def CourtMayStrikeOutRule6AffidavitMatter (L1698)
+- def CourtMayMakeRule6AffidavitStrikeOutCostsOrder (L1703)
+- def ValidRule6AffidavitStrikeOutDisposition (L1707)
+- theorem rule6_affidavit_strike_out_requires_application_and_prejudice (L1714)
+- structure Rule6StateServicePeriod (L1722)
+- def ValidRule6StateServicePeriod (L1728)
+- theorem rule6_state_service_period_has_fifteen_day_default (L1734)
