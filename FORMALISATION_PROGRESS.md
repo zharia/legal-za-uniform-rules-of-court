@@ -1,3 +1,10 @@
+## Rule 19 — validation completed (29 December 2026)
+
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52622741075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622741075).
+- [x] 3,652-declaration provenance inventory and source-consistency audit passed in [run #52622937311](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622937311).
+- [x] Public guide and Playwright browser acceptance smoke tests passed in [run #52622937311](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622937311).
+- **Rule 19 remains Partial** for the documented legal/source gaps; passing CI validates compilation and project guards, not complete legal proof.
+
 ## Rule 19 — notice-to-defend formalisation and source-boundary tranche (29 December 2026)
 
 - [x] Replaced the supplied ordinary ten-day proposition with an executable calendar-day list and court-day counter; service day excluded; 16 December–15 January inclusive excluded; notice-delivery day included.
