@@ -2137,6 +2137,41 @@ def RegistrarMayDestroyDocuments (d : DocumentDestruction) : Prop :=
   d.yearsSinceLastDocumentFiled ≥ 3 ∧
   d.ArchivesActRequirementsObserved
 
+example : RegistrarMayDestroyDocuments
+    ({ matterAdjudicated := False
+       matterWithdrawn := False
+       yearsSinceLastDocumentFiled := 3
+       ArchivesActRequirementsObserved := True } : DocumentDestruction) := by
+  simp [RegistrarMayDestroyDocuments]
+
+example : ¬ RegistrarMayDestroyDocuments
+    ({ matterAdjudicated := False
+       matterWithdrawn := False
+       yearsSinceLastDocumentFiled := 2
+       ArchivesActRequirementsObserved := True } : DocumentDestruction) := by
+  simp [RegistrarMayDestroyDocuments]
+
+example : ¬ RegistrarMayDestroyDocuments
+    ({ matterAdjudicated := True
+       matterWithdrawn := False
+       yearsSinceLastDocumentFiled := 3
+       ArchivesActRequirementsObserved := True } : DocumentDestruction) := by
+  simp [RegistrarMayDestroyDocuments]
+
+example : ¬ RegistrarMayDestroyDocuments
+    ({ matterAdjudicated := False
+       matterWithdrawn := True
+       yearsSinceLastDocumentFiled := 3
+       ArchivesActRequirementsObserved := True } : DocumentDestruction) := by
+  simp [RegistrarMayDestroyDocuments]
+
+example : ¬ RegistrarMayDestroyDocuments
+    ({ matterAdjudicated := False
+       matterWithdrawn := False
+       yearsSinceLastDocumentFiled := 3
+       ArchivesActRequirementsObserved := False } : DocumentDestruction) := by
+  simp [RegistrarMayDestroyDocuments]
+
 /-! ## Rule 65 — commissioners -/
 
 structure ForeignCommissioner where
