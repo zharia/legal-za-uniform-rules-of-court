@@ -13523,7 +13523,7 @@ theorem rule39_plaintiff_absence_entitles_defendant_to_absolution_or_proved_judg
     t.absolutionFromInstanceWithCosts ∨
       (t.defendantLeadsEvidenceForFinalJudgment ∧
         t.defendantSatisfiesCourtForFinalJudgment) :=
-  h ⟨hcalled, hdefendant⟩
+  h.2 ⟨hcalled, hdefendant⟩
 
 theorem rule39_trial_record_includes_evidence_and_objections
     (t : Rule39TrialProcedure)
