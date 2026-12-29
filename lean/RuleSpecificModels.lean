@@ -24305,7 +24305,8 @@ def rule70AttorneyTariffSpecialFixture : Rule70AttorneyTariffSpecialConditions :
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     rule70AttorneyTariffSpecialFixture := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24317,7 +24318,8 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       conveyanceFeeClaimed := True
       conveyanceNecessaryAndReasonable := True } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24327,7 +24329,8 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       travelOrWaitingByAttorney := True
       travelOrWaitingRatePerQuarterHourCents := 41701 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24339,7 +24342,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       telephoneTimeChargeCents := 8600
       telephoneTotalChargeCents := 9850 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits]
+    rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
+    rule70AttorneyTariffRateCents, rule70TelephoneTimeRateCents,
+    rule70MinimumBillFeeCents]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24351,13 +24356,16 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       telephoneTimeChargeCents := 8601
       telephoneTotalChargeCents := 9851 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits]
+    rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
+    rule70AttorneyTariffRateCents, rule70TelephoneTimeRateCents,
+    rule70MinimumBillFeeCents]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
       witnessPreparationFeeAllowed := True } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24366,7 +24374,8 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       sectionDUpliftAllowedAtTaxation := True
       sectionDUpliftPercent := 14 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24378,7 +24387,8 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       billDrawingPercentage := 11
       billDrawingBaseIsAllowedTaxedFees := True } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24393,7 +24403,8 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       taxationSecondBracketCapCents := 1000000
       itemOneFeeAmountCents := 32200 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24405,14 +24416,16 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       taxedOffAmountCents := 0
       totalBillAmountIncludingExpensesCents := 100000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
       itemOneFeeClaimed := True
       itemOneFeeAmountCents := 32199 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
-    rule70AttorneyTariffSpecialFixture]
+    rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffRateCents,
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
 
 /-! ## Rule 70 tariff cross-reference and Section B notes -/
 
