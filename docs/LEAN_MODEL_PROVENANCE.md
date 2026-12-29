@@ -283,7 +283,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def recentAmendments2025To2026 (L1975)
 - theorem recent_amendment_provenance_has_twenty_three_entries (L2001)
 ### lean/ProceduralFramework.lean — Schedule identity and provenance
-**Declarations:** 6  
+**Declarations:** 7  
 **Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 - inductive ScheduleId (L2007)
 - structure ScheduleFormId (L2012)
