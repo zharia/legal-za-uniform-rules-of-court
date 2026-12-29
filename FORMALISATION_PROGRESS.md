@@ -1,3 +1,13 @@
+## Rules 20–27 — latest closure update (29 December 2026)
+
+- [x] Rule 22(5): added a scoped irregular-step predicate for a delivered plea that fails Rule 22(2)–(3).
+- [x] Rule 24(2): added the four joinder modes, entitlement, leave and court-term compliance; court leave is classified as discretionary.
+- [x] Rule 24(5): added a scoped irregular-step predicate for a delivered counterclaim that fails Rule 24.
+- [x] Rule 23: classified strike-out relief as discretionary, subject to the prejudice gate.
+- [x] Refreshed the provenance inventory to 3,683 declarations; Pages source consistency passed in the latest completed site-check run.
+- [ ] Add field-specific negative witnesses for the new Rule 22/24 irregularity and joinder conditions; date-compute Rule 21/23/25 deadlines; complete Rule 26 underlying-deadline integration and source/version proof.
+- **Rules 20–27 remain Partial.**
+
 ## Rules 20–27 — canonical pleading-sequence refinement (29 December 2026)
 
 - [x] Rule 20: connected the 15-day declaration duty to a Rule 1 Gregorian court-day calculation; added 15/16-day regression examples; separate-claim requirement remains conditional on several distinct claims.
