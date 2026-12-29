@@ -15921,7 +15921,7 @@ structure Rule69AdvocateTariffApplication where
   minimumOneHourCharged : Prop
   opposedApplicationFirstDayFee : Prop
   subsequentOpposedDaysChargedByQuarterHour : Prop
-  trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearanceAndSameDayAppearance : Prop
+  trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearance : Prop
   workChargedByQuarterHour : Prop
   preparationBeforeHearing : Prop
   preTrialOrCaseManagementConference : Prop
