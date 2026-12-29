@@ -791,3 +791,8 @@ Rule 39's trial procedure and record regressions passed Lean in [run #5242168862
 ### 29 December 2026 — Rule 40 model expansion
 
 Added a detailed Rule 40(1)–(5) application/practitioner lifecycle model and refined Rule 40(6)–(7) opponent/cost predicates. Declaration inventory is now 3,030 across seven modules; provenance and guard updated. Source proof and Lean validation pending.
+
+
+## Rule 40 detailed formalisation — 29 December 2026
+
+Rule 40(1)–(5) now has a detailed eligibility, continuation, referral, practitioner appointment/replacement, financial qualification, fee-free process, indigent-heading, roster and practitioner-conduct model. Rule 40(6) opponent applications are modelled as on-notice procedures with discretionary outcomes; Rule 40(7) costs priority is sheriff first, then taxed practitioner fees, pro rata only when insufficient. The older coarse practitioner-control predicate now requires judicial leave only when withdrawal/settlement/compromise occurs. Source: `Uniform-Rules-of-Court.md:3569–3659`. Inventory 3,030; provenance and guard updated. Lean validation pending.
