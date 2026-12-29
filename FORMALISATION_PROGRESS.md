@@ -1,3 +1,10 @@
+## Rule 12 intervention — any-stage and ancillary-order boundary proofs (29 December 2026)
+
+- [x] Added negative Lean theorems: an application not made at any stage of the proceedings cannot satisfy eligibility; an ineligible applicant cannot receive ancillary costs/further-procedure orders.
+- [x] Indexed both new declarations; provenance inventory and exact-count guard now target 3,621 declarations.
+- [ ] Integrated Lean build and unfinished-proof/axiom guard for commit `ded0e4a0bfd1f3557b258f9a4337337a4d4a66c8`, plus 3,621-declaration Pages/source validation, are pending.
+- **Rule 12 remains Partial** pending complete positive/negative boundary matrix, source/version proof and independent review.
+
 ## Rule 11 consolidation — additional negative boundary witnesses (29 December 2026)
 
 - [x] Added four Lean theorems: separate actions are a necessary gateway; non-parties cannot apply; further-procedure directions require consolidation; one judgment disposing all disputes requires consolidation.
