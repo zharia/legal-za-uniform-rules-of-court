@@ -5,6 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 
 modules = [
+    "lean/SouthAfricanUniformRules.lean",
     "lean/ProceduralFramework.lean",
     "lean/RuleSpecificModels.lean",
     "lean/CivilActionSequenceModels.lean",
@@ -66,7 +67,7 @@ for key in expected:
             )
 
 total = sum(len(lines) for lines in expected.values())
-assert total == 3330, f"expected 3330 Lean declarations, got {total}"
+assert total == 3529, f"expected 3529 Lean declarations, got {total}"
 print(
     f"Lean provenance inventory passed: {total} declarations across {len(modules)} modules; "
     "declaration kinds/names/counts exact."
