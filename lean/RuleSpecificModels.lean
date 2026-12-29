@@ -3733,6 +3733,7 @@ theorem rule49_leave_application_requires_granted_extension_deadline :
         goodCauseExtensionGranted := true
         extensionDeadline := some { year := 2026, month := 5, day := 10 } } = true := by native_decide
 
+
 example : Rule68SheriffAccountTaxationTimely
     ({ processForInFormaPauperisProceedings := False
        serviceFeeCharged := False
@@ -3770,7 +3771,6 @@ example : ¬ Rule68SheriffAccountTaxationTimely
        courtDaysFromAccountToTaxationRequest := 1 } :
        Rule68SheriffTariffApplication) := by
   simp [Rule68SheriffAccountTaxationTimely]
-
 
 
 /-! ## Rule 1B — upload, hyperlink, outage and rejection controls
