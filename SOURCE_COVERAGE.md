@@ -24,7 +24,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 7 | Power of attorney | 1019 | Corrected optional authority-dispute, State Attorney-exempt appeal filing and filed-power execution model; 3,594-declaration provenance/Pages checks pass; boundary/source proof pending |
 | 8 | Provisional sentence | 1061 | Integrated Rule 8 model plus explicit summons call and typed appearance; Lean build and 3,594-declaration provenance/Pages checks pass; legacy-model audit pending |
 | 9 | Repealed | 1128 | Repeal tombstone and instrument/date recorded; page proof and historical pre-repeal text remain unresolved |
-| 10 | Joinder of parties and causes of action | 1135 | Expanded partial Rule10 joinder model |
+| 10 | Joinder of parties and causes of action | 1135 | Corrected “any one or more” plaintiff gateway, typed joinder modes and explicit cost consequences; build pending |
 | 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
 | 11 | Consolidation of actions | 1209 | Expanded partial Rule11 consolidation model |
 | 12 | Intervention of persons as plaintiffs or defendants | 1225 | Expanded partial Rule12 intervention model |
