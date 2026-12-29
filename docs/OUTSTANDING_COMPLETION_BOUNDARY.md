@@ -1512,3 +1512,6 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 
 
 - [x] CI exposed that the refusal-with-defective-certificate regression had accidentally been classified as a negative example even though Rule 70(3)(b)(i) expressly permits the taxing officer to refuse taxation on that defect. The model's refusal route was already correctly encoded; the test polarity is now corrected to positive in commit `502e4a97f5b36f974eb6113f63f9e18d0517078a`. The non-third-party refusal case remains a negative regression. Provenance was refreshed in `a9cdd98c4e66eb3c72feedf7582a9e77f2269e07`. Integrated validation for this final correction is pending.
+
+
+- [x] The final Rule 70 item 3 regression polarity correction passed the integrated seven-module Lean build and unfinished-proof/axiom guard in [run #52558593761](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52558593761), commit `502e4a97f5b36f974eb6113f63f9e18d0517078a`. The earlier failure at run #52557959140 was the deliberately over-negative classification; this correction restores the positive refusal route required by the source while retaining the negative test for refusal where no third-party bill was drafted.
