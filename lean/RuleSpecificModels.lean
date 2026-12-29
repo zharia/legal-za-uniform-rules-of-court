@@ -9032,6 +9032,22 @@ theorem rule28_no_valid_objection_after_expiry_deems_consent
     Rule28NoObjectionAsContemplated a ∧
       Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate := h
 
+theorem rule28_no_written_objection_after_expiry_deems_consent
+    (a : Rule28AmendmentProcedure)
+    (hno : ¬ a.writtenObjectionDelivered)
+    (hexpired : Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate) :
+    Rule28ConsentDeemed a := by
+  refine ⟨?_, hexpired⟩
+  intro hvalid
+  exact hno hvalid.1
+
+theorem rule28_unexpired_objection_period_does_not_deem_consent
+    (a : Rule28AmendmentProcedure)
+    (hunexpired : ¬ Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate) :
+    ¬ Rule28ConsentDeemed a := by
+  intro hconsent
+  exact hunexpired hconsent.2
+
 def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.courtAuthorisedAmendment →
     ((a.courtOtherwiseDirectsAuthorisedTiming →
