@@ -13595,6 +13595,7 @@ structure Rule49ACriminalAppealCurrent2026 where
   appealUnderSection3153ToFullCourt : Prop
   daysFromLeaveToNotice : Nat
   legalRepresentativeExists : Prop
+  appellantRepresentedByAttorney : Prop
   representativeElectronicallyNotifiesRegistrar : Prop
   representativeElectronicallyNotifiesDpp : Prop
   representativePhysicalAndEmailAddressProvided : Prop
@@ -13666,9 +13667,9 @@ def Rule49ACurrentSetDownCompliant
       a.writtenNoticeToDppAndAppellantOrRepresentative)
 
 def Rule49ACurrentRecordResponsibility (a : Rule49ACriminalAppealCurrent2026) : Prop :=
-  (a.legalRepresentativeExists →
+  (a.appellantRepresentedByAttorney →
     a.appellantLegalRepresentativeEnsuresRecordAndExhibits) ∧
-  (¬ a.legalRepresentativeExists →
+  (¬ a.appellantRepresentedByAttorney →
     a.dppEnsuresRecordAndExhibitsIfAppellantUnrepresented)
 
 theorem rule49a_current_unrepresented_notice_may_be_sent_to_registrar_or_dpp
@@ -19562,6 +19563,7 @@ def rule49AWrittenArgumentFixture : Rule49ACriminalAppealCurrent2026 :=
     appealUnderSection3153ToFullCourt := False
     daysFromLeaveToNotice := 10
     legalRepresentativeExists := True
+    appellantRepresentedByAttorney := True
     representativeElectronicallyNotifiesRegistrar := True
     representativeElectronicallyNotifiesDpp := True
     representativePhysicalAndEmailAddressProvided := True
