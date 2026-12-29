@@ -16437,7 +16437,7 @@ theorem rule70_wasted_costs_require_failure_or_withdrawal
     (h : Rule70TaxingMasterDiscretionAndMisconductCompliant m)
     (hgranted : m.wastedCostsGranted) :
     m.failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney :=
-  h.2.2.1 hgranted
+  (h.2.2.1 hgranted).1
 
 def rule70TaxingMasterDiscretionFixture :
     Rule70TaxingMasterDiscretionAndMisconduct :=
