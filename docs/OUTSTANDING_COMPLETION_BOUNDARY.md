@@ -807,3 +807,8 @@ Withdrawal notice is now required in every case; consent or leave applies only a
 
 
 Rule 41(4) settlement enforcement is now distinct from the Rule 41(3) notification trigger: an agreement to postpone or withdraw no longer suffices; the model requires a written, signed, unperformed settlement, proceedings not withdrawn and five days' notice to all interested parties. Added a negative regression and refreshed provenance. Source: `Uniform-Rules-of-Court.md`, Rule 41(3)–(4), lines 3680–3694. Lean validation pending.
+
+
+### 29 December 2026 — Rules 43–44 procedural boundary audit
+
+Rule 43's service model was too permissive: it allowed service on an attorney even where the respondent was unrepresented. It now requires sheriff service, or service on the attorney of record only where the respondent is represented. The hearing model now separates the registrar's prompt referral, the applicant's 10-day notice, and the respondent's 10-day notice unless the respondent is in default. The variation model now requires both the material-change/inadequate-contribution trigger and use of the same procedure. Added positive and negative tests for service, hearing notice and variation. Rule 44's current model was checked against the directly documented text: personal service unless court-authorised alternative, and continuation permission limited to postponed undefended divorce/nullity claims even where evidence has already been given. Refreshed 899 RuleSpecificModels provenance references. Source exclusively `Uniform-Rules-of-Court.md:3856–3927` for Rules 43–44; no outside source introduced. Lean validation pending.
