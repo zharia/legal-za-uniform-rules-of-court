@@ -35,6 +35,10 @@ Rule 10's plaintiff entitlement predicate now follows “any one or more” rath
 
 Rule 11's consolidation model has an audit in [RULE11_CONSOLIDATION_AUDIT.md](RULE11_CONSOLIDATION_AUDIT.md) and new negative/positive witnesses for notice and judicial convenience. The integrated Lean build passes; the 3,600-declaration provenance/Pages validation passed in run #52606854829. Rule 11 remains Partial pending the full adversarial test matrix, source/version proof and independent review.
 
+## Rule 12 intervention — current closure boundary
+
+Rule 12's existing model covers eligibility, notice to all parties, application at any stage and discretionary leave/ancillary orders. New negative witnesses cover missing notice and ineligible applicants. The integrated build and provenance validation are pending. Rule 12 remains Partial pending the any-stage boundary, complete source/version proof and independent review.
+
 ## Formalisation-first execution boundary
 
 The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
