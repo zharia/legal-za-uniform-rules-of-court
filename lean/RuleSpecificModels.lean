@@ -8678,8 +8678,9 @@ structure Rule41WithdrawalFacts where
   otherPartyMayApplyForCostsOnNotice : Prop
 
 def Rule41WithdrawalPermitted (w : Rule41WithdrawalFacts) : Prop :=
-  (¬ w.matterSetDown ∨ w.consentOfAllParties ∨ w.leaveOfCourt) ∧
-    w.noticeOfWithdrawalDelivered
+  w.proceedingsInstitutedByApplicant ∧
+    w.noticeOfWithdrawalDelivered ∧
+    (¬ w.matterSetDown ∨ w.consentOfAllParties ∨ w.leaveOfCourt)
 
 def Rule41WithdrawalCostsEffect (w : Rule41WithdrawalFacts) : Prop :=
   (w.consentToPayCostsInNotice →
@@ -8727,7 +8728,8 @@ def Rule41SettlementNotificationDuty (s : Rule41SettlementPerformance) : Prop :=
 
 def Rule41SettlementJudgmentApplication (s : Rule41SettlementPerformance) : Prop :=
   s.partyAppliesForJudgmentInTermsOfSettlement →
-    (¬ s.proceedingsWithdrawn ∧ s.settlementReducedToWritingAndSigned ∧
+    (s.settlementOrAgreementToPostponeOrWithdrawReached ∧
+      ¬ s.proceedingsWithdrawn ∧ s.settlementReducedToWritingAndSigned ∧
       s.settlementNotCarriedOut ∧ s.atLeastFiveDaysNoticeToAllInterestedParties ∧
       s.courtMayGrantJudgmentInTermsOfSettlement)
 
