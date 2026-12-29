@@ -1,7 +1,7 @@
 # Rule 23 — Exceptions and applications to strike out: clause-by-clause formalisation and source-proof audit
 
 **Status:** Partial — the Rule 23(1) and (2) time windows now use executable Gregorian court-day calculations; prejudice, grounds, subsequent-pleading-period, and no-pleading-over conditions are represented. Full branch and countermodel coverage remains open.  
-**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 23, lines 1868–1900 (and its continuation through line 1920 as transcribed), and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 23, lines 1868–1910, and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
 
 ## Source boundary
 
