@@ -10832,12 +10832,13 @@ structure Rule1BHardCopyUpload where
   courtNotRequiredToRetainUploadedHardCopy : Prop
 
 def Rule1BHardCopyCompliant (h : Rule1BHardCopyUpload) : Prop :=
+  (h.hardCopyScannedAndUploadedAsPDF ↔ h.hardCopyFiledThroughEJustice) ∧
   (h.hardCopyRequiredToBeFiled →
     (h.hardCopyScannedAndUploadedAsPDF ∧ h.hardCopyFiledThroughEJustice)) ∧
   (h.hardCopyFiledThroughEJustice →
-    (h.hardCopyScannedAndUploadedAsPDF ∧ h.filerRetainsHardCopy ∧
-      h.hardCopyProducedIfCourtOrders ∧ h.hardCopyAvailableForDurationOfMatter ∧
-      h.retainedUntilCaseFinalised ∧ h.courtFileIncludesUploadedHardCopy ∧
+    (h.filerRetainsHardCopy ∧ h.hardCopyProducedIfCourtOrders ∧
+      h.hardCopyAvailableForDurationOfMatter ∧ h.retainedUntilCaseFinalised ∧
+      h.courtFileIncludesUploadedHardCopy ∧
       h.courtNotRequiredToRetainUploadedHardCopy))
 
 structure Rule1BSizeAndImageHandling where
@@ -15137,6 +15138,18 @@ example : ¬ Rule1BHardCopyCompliant
        hardCopyAvailableForDurationOfMatter := True
        retainedUntilCaseFinalised := True
        courtFileIncludesUploadedHardCopy := False
+       courtNotRequiredToRetainUploadedHardCopy := True } : Rule1BHardCopyUpload) := by
+  simp [Rule1BHardCopyCompliant]
+
+example : ¬ Rule1BHardCopyCompliant
+    ({ hardCopyRequiredToBeFiled := False
+       hardCopyScannedAndUploadedAsPDF := True
+       hardCopyFiledThroughEJustice := False
+       filerRetainsHardCopy := True
+       hardCopyProducedIfCourtOrders := True
+       hardCopyAvailableForDurationOfMatter := True
+       retainedUntilCaseFinalised := True
+       courtFileIncludesUploadedHardCopy := True
        courtNotRequiredToRetainUploadedHardCopy := True } : Rule1BHardCopyUpload) := by
   simp [Rule1BHardCopyCompliant]
 
