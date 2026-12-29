@@ -1837,13 +1837,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule64DestructionAuthorised (L2150)
 - theorem rule64_permission_does_not_compel_authorisation (L2223)
 ### lean/TrialAndRemedialModels.lean — Rule 65 — commissioners
-**Declarations:** 5  
+**Declarations:** 7  
 **Rule/source references:** [Rule 65, source line 5931](../Uniform-Rules-of-Court.md#L5931)
 - structure ForeignCommissioner (L2239)
 - def CommissionerEligibleForOtherDivisionEnrolment (L2243)
 - structure Rule65CommissionerAppointmentAndNotice (L2335)
 - def Rule65CommissionerAppointmentCompliant (L2344)
-- theorem rule65_resident_may_not_be_newly_appointed_foreign_commissioner (L2493)
+- theorem rule65_appointment_confers_cross_division_enrolment (L2360)
+- theorem rule65_appointment_triggers_registrar_circulation (L2370)
+- theorem rule65_resident_may_not_be_newly_appointed_foreign_commissioner (L2549)
 ### lean/TrialAndRemedialModels.lean — Rule 66 — duration of writs
 **Declarations:** 5  
 **Rule/source references:** [Rule 66, source line 5944](../Uniform-Rules-of-Court.md#L5944)
