@@ -39,6 +39,10 @@ Rule 11's consolidation model has an audit in [RULE11_CONSOLIDATION_AUDIT.md](RU
 
 Rule 12's existing model covers eligibility, notice to all parties, application at any stage and discretionary leave/ancillary orders. New negative witnesses cover missing notice and ineligible applicants. The integrated build and provenance validation are pending. Rule 12 remains Partial pending the any-stage boundary, complete source/version proof and independent review.
 
+## Rule 13 third-party procedure — current closure boundary
+
+Rule 13 has a clause-level audit in [RULE13_THIRD_PARTY_PROCEDURE_AUDIT.md](RULE13_THIRD_PARTY_PROCEDURE_AUDIT.md). The model now distinguishes the third-party pleadings bundle from copies without pleadings, requires immediate issuer notification, preserves unraised-ground rights, and uses the source's generic pleading/summonses cross-reference. The integrated build and provenance validation are pending. Rule 13 remains Partial pending complete branch tests and source/version proof.
+
 ## Formalisation-first execution boundary
 
 The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
