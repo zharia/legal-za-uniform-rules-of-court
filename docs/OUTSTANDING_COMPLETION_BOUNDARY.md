@@ -745,3 +745,6 @@ Rule 37B's all-parties archive notice passed Lean in [run #52418411839](https://
 ## Rule 38 subpoena and commission-record corrections — 29 December 2026
 
 Rule 38 witness subpoenas now require registrar issue and 1–4 named witnesses; document and thing production both require Form 16A and trial production particulars; both require return after inspection/copying/photographing. Commission records now permit narrative recording or a transcript/mechanical record certified by both transcriber and commissioner, and require the commissioner to return the record with certificate for inclusion in the case record. Positive/negative regressions added. Source: `Uniform-Rules-of-Court.md:3257–3383`. No declaration count change (3,018); provenance refreshed. Validation pending.
+
+
+Rule 38 subpoena issuance/count, Form 16A production and return, and commission-record alternatives/mandatory return all passed Lean in runs #52419075749 and #52419045593. The 683-row provenance refresh passed in #52419104319. Source documentation Pages checks are still running.
