@@ -13606,12 +13606,15 @@ structure Rule49ACriminalAppealCurrent2026 where
   stateReceivesElectronicRecordCopy : Prop
   appellantPaysFeeOrRegistrarFindsUnableToPay : Prop
   appellantReceivesElectronicRecordCopy : Prop
-  writtenArgumentWithinRegistrarTime : Prop
-  argumentReferencesRecordAndAuthorities : Prop
-  listOfAuthoritiesIncluded : Prop
+  appellantWrittenArgumentWithinRegistrarTime : Prop
+  dppWrittenArgumentWithinRegistrarTime : Prop
+  appellantArgumentReferencesRecordAndAuthorities : Prop
+  dppArgumentReferencesRecordAndAuthorities : Prop
+  appellantListOfAuthoritiesIncluded : Prop
+  dppListOfAuthoritiesIncluded : Prop
   eJusticeOperationalForArgument : Prop
-  argumentFiledThroughEJustice : Prop
-  fourCopiesFiledIfEJusticeNotOperational : Prop
+  argumentsFiledThroughEJustice : Prop
+  fourCopiesFiledSimultaneouslyIfEJusticeNotOperational : Prop
   appellantLegalRepresentativeEnsuresRecordAndExhibits : Prop
   dppEnsuresRecordAndExhibitsIfAppellantUnrepresented : Prop
   registrarAssignsHearingDate : Prop
@@ -13640,10 +13643,15 @@ def Rule49ACurrentRecordAndFeeCompliant
 
 def Rule49ACurrentWrittenArgumentCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
-  a.writtenArgumentWithinRegistrarTime ∧ a.argumentReferencesRecordAndAuthorities ∧
-    a.listOfAuthoritiesIncluded ∧
-    (a.eJusticeOperationalForArgument → a.argumentFiledThroughEJustice) ∧
-    (¬ a.eJusticeOperationalForArgument → a.fourCopiesFiledIfEJusticeNotOperational)
+  a.appellantWrittenArgumentWithinRegistrarTime ∧
+    a.dppWrittenArgumentWithinRegistrarTime ∧
+    a.appellantArgumentReferencesRecordAndAuthorities ∧
+    a.dppArgumentReferencesRecordAndAuthorities ∧
+    a.appellantListOfAuthoritiesIncluded ∧
+    a.dppListOfAuthoritiesIncluded ∧
+    (a.eJusticeOperationalForArgument → a.argumentsFiledThroughEJustice) ∧
+    (¬ a.eJusticeOperationalForArgument →
+      a.fourCopiesFiledSimultaneouslyIfEJusticeNotOperational)
 
 def Rule49ACurrentSetDownCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
@@ -19539,5 +19547,63 @@ example : ¬ Rule49AAppellantRecordCopyChoiceCompliant
        registrarDecisionOnPovertyIsFinal := False
        appellantReceivesRequestedNumberOfCopies := True } : Rule49AAppellantRecordCopyChoice) := by
   simp [Rule49AAppellantRecordCopyChoiceCompliant]
+
+
+/-! ## Rule 49A(2) — separate appellant/DPP written-argument duties -/
+
+def rule49AWrittenArgumentFixture : Rule49ACriminalAppealCurrent2026 :=
+  { leaveGrantedUnderSections316To319 := True
+    appealUnderSection3153ToFullCourt := False
+    daysFromLeaveToNotice := 10
+    legalRepresentativeExists := True
+    representativeElectronicallyNotifiesRegistrar := True
+    representativeElectronicallyNotifiesDpp := True
+    representativePhysicalAndEmailAddressProvided := True
+    unrepresentedAppellantNotifiesRegistrar := False
+    unrepresentedAppellantNotifiesDpp := False
+    unrepresentedResidentialAndPostalAddressProvided := False
+    unrepresentedEmailProvidedIfAvailable := False
+    registrarPreparesElectronicRecordCopy := False
+    stateReceivesElectronicRecordCopy := False
+    appellantPaysFeeOrRegistrarFindsUnableToPay := False
+    appellantReceivesElectronicRecordCopy := False
+    appellantWrittenArgumentWithinRegistrarTime := True
+    dppWrittenArgumentWithinRegistrarTime := True
+    appellantArgumentReferencesRecordAndAuthorities := True
+    dppArgumentReferencesRecordAndAuthorities := True
+    appellantListOfAuthoritiesIncluded := True
+    dppListOfAuthoritiesIncluded := True
+    eJusticeOperationalForArgument := True
+    argumentsFiledThroughEJustice := True
+    fourCopiesFiledSimultaneouslyIfEJusticeNotOperational := False
+    appellantLegalRepresentativeEnsuresRecordAndExhibits := True
+    dppEnsuresRecordAndExhibitsIfAppellantUnrepresented := False
+    registrarAssignsHearingDate := True
+    writtenNoticeToDppAndAppellantOrRepresentative := True }
+
+example : Rule49ACurrentWrittenArgumentCompliant rule49AWrittenArgumentFixture := by
+  simp [Rule49ACurrentWrittenArgumentCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentWrittenArgumentCompliant
+    { rule49AWrittenArgumentFixture with dppWrittenArgumentWithinRegistrarTime := False } := by
+  simp [Rule49ACurrentWrittenArgumentCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentWrittenArgumentCompliant
+    { rule49AWrittenArgumentFixture with dppArgumentReferencesRecordAndAuthorities := False } := by
+  simp [Rule49ACurrentWrittenArgumentCompliant, rule49AWrittenArgumentFixture]
+
+example : Rule49ACurrentWrittenArgumentCompliant
+    { rule49AWrittenArgumentFixture with
+      eJusticeOperationalForArgument := False
+      argumentsFiledThroughEJustice := False
+      fourCopiesFiledSimultaneouslyIfEJusticeNotOperational := True } := by
+  simp [Rule49ACurrentWrittenArgumentCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentWrittenArgumentCompliant
+    { rule49AWrittenArgumentFixture with
+      eJusticeOperationalForArgument := False
+      argumentsFiledThroughEJustice := False
+      fourCopiesFiledSimultaneouslyIfEJusticeNotOperational := False } := by
+  simp [Rule49ACurrentWrittenArgumentCompliant, rule49AWrittenArgumentFixture]
 
 end SouthAfricanUniformRules
