@@ -3439,3 +3439,21 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance, Pages/source consistency and browser acceptance after the latest commits.
 - **Rule 21 remains Partial.** The deadlines are executable over the shared calendar; complete calendar-source proof and all adversarial cases remain open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 22 — plea: reconvention gateways and irregular-step consequences — 30 December 2026
+
+- [x] Re-inspected Rule 22(1)–(5) at `Uniform-Rules-of-Court.md:1831–1867` and the Rule 1 court-day definition at `:310–357`. Only the inline substitution/insertion annotations in the supplied transcription were used.
+- [x] Confirmed the canonical 20-court-day date calculation and distinct triggers for ordinary summons (declaration service) and combined summons (notice-to-defend delivery).
+- [x] Refined Rule 22(4): default postponement where the reconvention would extinguish the plaintiff's claim; interested-person application for court override; no-other-defence condition for judgment on the non-extinguished part; either-party application for another court order.
+- [x] Separated mandatory default postponement from discretionary court override; added application-gateway theorems.
+- [x] Added Rule 22(5) irregular-plea to other-party Rule 30 route.
+- [x] Added `docs/RULE22_PLEA_AUDIT.md`, updated the master matrix and indexed the new declarations. The eight-module provenance ledger now records **3,711 declarations**.
+- [ ] Add per-allegation tests for admission, denial, confession-and-avoidance, non-admission/extent, omission/deemed admission and qualified denials.
+- [ ] Add positive/negative witnesses for both deadline branches, plea/exception/strike-out alternatives, all reconvention applications and orders, and the Rule 30 entitlement.
+- [ ] Add month-end, cross-year, leap-year, public-holiday and invalid-date fixtures; validate shared holiday inputs only against the repository's permitted source documentation.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance, Pages/source consistency and browser acceptance after the latest Rule 22 commits.
+- **Rule 22 remains Partial.** Court powers and application gateways are now distinct; allegation-level pleading semantics and exhaustive boundary evidence remain open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
