@@ -1940,3 +1940,6 @@ The prior `hardCopyRequiredOrFiled` trigger conflated distinct obligations. Rule
 
 
 - [x] A further hard-copy consistency invariant now requires the scanned/uploaded fact to agree with the e-Justice filing fact, and requires filing/upload when the hard copy is required. A negative regression rejects contradictory upload/file state. No named declarations added; inventory remains 3,018. Code commit `ea655d12606d082734181cf06f06bb32ee107e42`; provenance refreshed in `12d83456d765068356152c0a1d69b790f4eae527`. Validation pending.
+
+
+- [x] The Rule 1B(6)(a)–(d) hard-copy trigger separation passed Lean and unfinished-proof checks in [run #52416196611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416196611), commit `d33c760d462f75c6d5bf3c8a93ebf4e08b7851fe`. The provenance, source baseline and semantic-register checks passed in [runs #52416214980](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416214980), [#52416238809](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416238809) and [#52416245680](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416245680). The subsequent hard-copy state-equivalence invariant is being validated separately.
