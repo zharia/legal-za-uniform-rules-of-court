@@ -682,3 +682,6 @@ Rule 54 Form 16B contact/proof boundary regressions passed Lean and unfinished-p
 ## Rule 1B(6)(a)–(d) hard-copy duty separation — 29 December 2026
 
 The hard-copy model now separates (a) scan/upload when a hard copy is required from (b)–(c) party custody, production, availability and retention, and (d) court-file inclusion without imposing physical-retention duties on the court. Four regressions test the required-upload, party-custody and court-file-inclusion branches. Source: GN R.6975/2025, GG 53897, pp. 25–26. No declaration count change (3,018); provenance offsets refreshed. Validation pending.
+
+
+Rule 1B(7)'s per-segment size invariant passed Lean in [run #52416015522](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416015522), commit `ce5e8ccb8ef651a5aaea65a58b330bfe7d1ab87c`. Provenance/source consistency and the subsequent source baseline, semantic register, matrix and boundary Pages checks all passed in runs #52416032362, #52416050524, #52416057099, #52416063559 and #52416077191. Rule 1B(6) hard-copy trigger separation remains under validation.
