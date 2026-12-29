@@ -11520,12 +11520,20 @@ structure Rule57CuratorshipApplication where
   masterReportsMeansSuitabilitySecurityAndAccounts : Prop
   curatorReceivesMastersReport : Prop
   finalHearingOnNoticeToCurator : Prop
-  courtMayHearPatientAndOtherWitnesses : Prop
+  courtMayRequireApplicantPatientAndOtherPersonsToAttendAndGiveEvidenceOrInformation : Prop
   courtMakesFinalCapacityAndCuratorOrderOrDismisses : Prop
   separateCuratorsForPersonAndProperty : Prop
-  curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication : Prop
-  masterReportsOnReleaseApplication : Prop
-  courtMayObtainFurtherEvidenceOrCuratorAdLitem : Prop
+  daysNoticeToCuratorAndMasterBeforeReleaseApplication : Nat
+  masterReportsWithoutDelayOnReleaseApplication : Prop
+  masterCommentsOnReleaseApplicationForCourt : Prop
+  courtMayDeclareApplicantNoLongerOfUnsoundMindAndCapable : Prop
+  courtMayOrderReleaseFromCuratorship : Prop
+  courtMayDismissReleaseApplication : Prop
+  courtMayAppointCuratorAdLitemForFurtherInquiry : Prop
+  courtMayCallForFurtherEvidence : Prop
+  courtMayPostponeToPermitFurtherEvidence : Prop
+  courtMayPostponeIndefinitely : Prop
+  courtMayMakeCostsOrOtherOrder : Prop
 
 def Rule57InitialApplicationCompliant (a : Rule57CuratorshipApplication) : Prop :=
   a.exParteInitialApplication ∧ a.seeksCuratorAdLitemFirst ∧
@@ -11561,8 +11569,19 @@ def Rule57CuratorAndMasterReportsCompliant (a : Rule57CuratorshipApplication) : 
     a.masterReportsMeansSuitabilitySecurityAndAccounts ∧ a.curatorReceivesMastersReport
 
 def Rule57ReleaseApplicationCompliant (a : Rule57CuratorshipApplication) : Prop :=
-  a.curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication ∧
-    a.masterReportsOnReleaseApplication
+  a.daysNoticeToCuratorAndMasterBeforeReleaseApplication ≥ 15 ∧
+    a.masterReportsWithoutDelayOnReleaseApplication ∧
+    a.masterCommentsOnReleaseApplicationForCourt
+
+def Rule57ReleaseCourtPowersAvailable (a : Rule57CuratorshipApplication) : Prop :=
+  a.courtMayDeclareApplicantNoLongerOfUnsoundMindAndCapable ∧
+    a.courtMayOrderReleaseFromCuratorship ∧
+    a.courtMayDismissReleaseApplication ∧
+    a.courtMayAppointCuratorAdLitemForFurtherInquiry ∧
+    a.courtMayCallForFurtherEvidence ∧
+    a.courtMayPostponeToPermitFurtherEvidence ∧
+    a.courtMayPostponeIndefinitely ∧
+    a.courtMayMakeCostsOrOtherOrder
 
 theorem rule57_available_medical_evidence_requires_two_recent_reports
     (a : Rule57CuratorshipApplication)
@@ -11576,10 +11595,18 @@ theorem rule57_available_medical_evidence_requires_two_recent_reports
       a.medicalPractitionersIndependentWherePossible :=
   h.2.1 hPossible
 
-theorem rule57_release_requires_notice_to_curator_and_master
+theorem rule57_release_requires_at_least_fifteen_days_notice_to_curator_and_master
     (a : Rule57CuratorshipApplication)
     (h : Rule57ReleaseApplicationCompliant a) :
-    a.curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := h.1
+    a.daysNoticeToCuratorAndMasterBeforeReleaseApplication ≥ 15 :=
+  h.1
+
+theorem rule57_release_master_reports_without_delay_and_comments_to_court
+    (a : Rule57CuratorshipApplication)
+    (h : Rule57ReleaseApplicationCompliant a) :
+    a.masterReportsWithoutDelayOnReleaseApplication ∧
+      a.masterCommentsOnReleaseApplicationForCourt :=
+  ⟨h.2.1, h.2.2⟩
 
 def rule57CuratorshipFixture : Rule57CuratorshipApplication :=
   { exParteInitialApplication := False
@@ -11614,12 +11641,20 @@ def rule57CuratorshipFixture : Rule57CuratorshipApplication :=
     masterReportsMeansSuitabilitySecurityAndAccounts := False
     curatorReceivesMastersReport := False
     finalHearingOnNoticeToCurator := False
-    courtMayHearPatientAndOtherWitnesses := False
+    courtMayRequireApplicantPatientAndOtherPersonsToAttendAndGiveEvidenceOrInformation := False
     courtMakesFinalCapacityAndCuratorOrderOrDismisses := False
     separateCuratorsForPersonAndProperty := False
-    curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := False
-    masterReportsOnReleaseApplication := False
-    courtMayObtainFurtherEvidenceOrCuratorAdLitem := False }
+    daysNoticeToCuratorAndMasterBeforeReleaseApplication := 0
+    masterReportsWithoutDelayOnReleaseApplication := False
+    masterCommentsOnReleaseApplicationForCourt := False
+    courtMayDeclareApplicantNoLongerOfUnsoundMindAndCapable := False
+    courtMayOrderReleaseFromCuratorship := False
+    courtMayDismissReleaseApplication := False
+    courtMayAppointCuratorAdLitemForFurtherInquiry := False
+    courtMayCallForFurtherEvidence := False
+    courtMayPostponeToPermitFurtherEvidence := False
+    courtMayPostponeIndefinitely := False
+    courtMayMakeCostsOrOtherOrder := False }
 
 
 /-! Rule 57(3): "as far as possible" evidence and report-content requirements. -/
@@ -22091,6 +22126,62 @@ example : ¬ Rule56Rule39EvidenceProvisionsApply
       criminalProceeding := True
       appliesRule39Subrules16To19And21 := False } := by
   simp [Rule56Rule39EvidenceProvisionsApply]
+
+
+/-! Rule 57(14)–(17): numeric notice, Master reporting and the complete
+    menu of discretionary release-hearing powers. -/
+
+example : Rule57ReleaseApplicationCompliant
+    { rule57CuratorshipFixture with
+      daysNoticeToCuratorAndMasterBeforeReleaseApplication := 15
+      masterReportsWithoutDelayOnReleaseApplication := True
+      masterCommentsOnReleaseApplicationForCourt := True } := by
+  simp [Rule57ReleaseApplicationCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57ReleaseApplicationCompliant
+    { rule57CuratorshipFixture with
+      daysNoticeToCuratorAndMasterBeforeReleaseApplication := 14
+      masterReportsWithoutDelayOnReleaseApplication := True
+      masterCommentsOnReleaseApplicationForCourt := True } := by
+  simp [Rule57ReleaseApplicationCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57ReleaseApplicationCompliant
+    { rule57CuratorshipFixture with
+      daysNoticeToCuratorAndMasterBeforeReleaseApplication := 15
+      masterReportsWithoutDelayOnReleaseApplication := False
+      masterCommentsOnReleaseApplicationForCourt := True } := by
+  simp [Rule57ReleaseApplicationCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57ReleaseApplicationCompliant
+    { rule57CuratorshipFixture with
+      daysNoticeToCuratorAndMasterBeforeReleaseApplication := 15
+      masterReportsWithoutDelayOnReleaseApplication := True
+      masterCommentsOnReleaseApplicationForCourt := False } := by
+  simp [Rule57ReleaseApplicationCompliant, rule57CuratorshipFixture]
+
+example : Rule57ReleaseCourtPowersAvailable
+    { rule57CuratorshipFixture with
+      courtMayDeclareApplicantNoLongerOfUnsoundMindAndCapable := True
+      courtMayOrderReleaseFromCuratorship := True
+      courtMayDismissReleaseApplication := True
+      courtMayAppointCuratorAdLitemForFurtherInquiry := True
+      courtMayCallForFurtherEvidence := True
+      courtMayPostponeToPermitFurtherEvidence := True
+      courtMayPostponeIndefinitely := True
+      courtMayMakeCostsOrOtherOrder := True } := by
+  simp [Rule57ReleaseCourtPowersAvailable, rule57CuratorshipFixture]
+
+example : ¬ Rule57ReleaseCourtPowersAvailable
+    { rule57CuratorshipFixture with
+      courtMayDeclareApplicantNoLongerOfUnsoundMindAndCapable := True
+      courtMayOrderReleaseFromCuratorship := True
+      courtMayDismissReleaseApplication := True
+      courtMayAppointCuratorAdLitemForFurtherInquiry := True
+      courtMayCallForFurtherEvidence := True
+      courtMayPostponeToPermitFurtherEvidence := True
+      courtMayPostponeIndefinitely := True
+      courtMayMakeCostsOrOtherOrder := False } := by
+  simp [Rule57ReleaseCourtPowersAvailable, rule57CuratorshipFixture]
 
 
 end SouthAfricanUniformRules
