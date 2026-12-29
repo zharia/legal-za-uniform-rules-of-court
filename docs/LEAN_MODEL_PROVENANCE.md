@@ -3920,7 +3920,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rules 63–67A — authentication, archives, commissioners and costs
 
-**Declarations:** 20  
+**Declarations:** 22  
 **Rule/source references:** [Rules 63–67A, Uniform Rules of Court, source transcription lines 5846–6054](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5846-L6054).
 
 - structure Rule63ForeignDocumentAuthentication (L11399)
