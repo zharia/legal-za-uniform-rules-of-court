@@ -9408,8 +9408,9 @@ theorem rule46_sale_before_forty_five_days_requires_magistrate_leave
 theorem rule46_execution_auction_requires_consumer_protection_compliance
     (e : Rule46ImmovableExecution)
     (h : Rule46SaleNoticeAndTimingCompliant e) :
-    e.auctionCompliesWithConsumerProtectionAct :=
-  h.2.2.1
+    e.auctionCompliesWithConsumerProtectionAct := by
+  rcases h with ⟨_, _, _, hCPA, _, _, _, _, _, _, _, _, _, _⟩
+  exact hCPA
 
 def Rule46ConditionsOfSaleCompliant (e : Rule46ImmovableExecution) : Prop :=
   e.conditionsOfSalePreparedThirtyFiveDaysBeforeSale ∧
@@ -9576,7 +9577,7 @@ theorem rule46_distribution_payout_requires_final_plan_and_transfer_certificate
     (htransfer : d.conveyancerCertifiesTransfer) :
     d.sheriffPaysOutAccordingToFinalPlan :=
   by
-    rcases h with ⟨_, _, _, _, _, _, _, _, hpayout⟩
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, hpayout⟩
     exact hpayout ⟨hfinal, htransfer⟩
 
 /-! ## Rule 46A — judicial oversight of residential execution -/
@@ -9660,7 +9661,6 @@ structure Rule46AResidentialExecution where
   sheriffReportContainsHighestBidOrOffer : Prop
   sheriffReportContainsOtherRelevantFactors : Prop
   courtMustOrderHowExecutionProceedsAfterReconsideration : Prop
-  courtMayOrderHighestBidSale : Prop
 
 def Rule46AApplicationCompliant (e : Rule46AResidentialExecution) : Prop :=
   e.residentialImmovableProperty ∧
