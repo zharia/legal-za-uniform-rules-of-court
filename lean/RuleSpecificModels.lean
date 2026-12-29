@@ -10918,10 +10918,15 @@ def Rule61InterpreterRequired (i : Rule61InterpreterUse) : Prop :=
     (i.interpreterCompetentInLanguagesConcerned ∧
       i.interpreterSwornToInterpretFaithfully)
 
-def Rule61CompetenceInquiryPermitted (i : Rule61InterpreterUse) : Prop :=
-  (i.courtConsidersCompetenceOrIntegrityInquiryExpedient ∨
-    i.partyRequestsCompetenceInquiryOnReasonableGrounds) →
-      i.courtSatisfiesItselfAsToCompetenceAndIntegrity
+/-- Rule 61(2) confers a discretion to inquire; the stated trigger does
+    not itself compel the court to conduct an inquiry. -/
+def Rule61CompetenceInquiryPower (i : Rule61InterpreterUse) : Prop :=
+  i.courtConsidersCompetenceOrIntegrityInquiryExpedient ∨
+    i.partyRequestsCompetenceInquiryOnReasonableGrounds
+
+def Rule61CompetenceInquiryLawful (i : Rule61InterpreterUse) : Prop :=
+  i.courtSatisfiesItselfAsToCompetenceAndIntegrity →
+    Rule61CompetenceInquiryPower i
 
 def Rule61InterpretationCostsCompliant (i : Rule61InterpreterUse) : Prop :=
   (¬ i.courtOrdersDifferentCostsTreatment ∧
@@ -10929,6 +10934,36 @@ def Rule61InterpretationCostsCompliant (i : Rule61InterpreterUse) : Prop :=
       i.interpretationCostsInCause) ∧
     (i.partyRepresentativeRequiresOfficialLanguageInterpretation →
       i.requestingPartyPaysInterpretationCosts)
+
+/-- A request on reasonable grounds creates an available inquiry power,
+    not a mandatory inquiry event. -/
+theorem rule61_reasonable_request_does_not_compel_inquiry :
+    ∃ i : Rule61InterpreterUse,
+      Rule61CompetenceInquiryPower i ∧
+      Rule61CompetenceInquiryLawful i ∧
+      ¬ i.courtSatisfiesItselfAsToCompetenceAndIntegrity := by
+  refine ⟨
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := True
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := True
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationCostsInCause := True
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := False
+      requestingPartyPaysInterpretationCosts := False }, ?_⟩
+  simp [Rule61CompetenceInquiryPower, Rule61CompetenceInquiryLawful]
+
+theorem rule61_inquiry_without_rule61_2_trigger_is_not_authorised
+    (i : Rule61InterpreterUse)
+    (h : Rule61CompetenceInquiryLawful i)
+    (hno : ¬ i.courtConsidersCompetenceOrIntegrityInquiryExpedient)
+    (hrequest : ¬ i.partyRequestsCompetenceInquiryOnReasonableGrounds) :
+    ¬ i.courtSatisfiesItselfAsToCompetenceAndIntegrity := by
+  intro hinquiry
+  have hp := h hinquiry
+  exact hp.elim hno hrequest
 
 theorem rule61_interpreter_must_be_competent_and_sworn
     (i : Rule61InterpreterUse)
