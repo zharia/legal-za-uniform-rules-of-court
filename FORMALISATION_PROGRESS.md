@@ -3572,3 +3572,21 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 
 
 - [x] Rule 27's integrated Lean build and unfinished-proof guard passed in [Lean formalisation run #52634444828](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52634444828), commit `cdccbe3dbda3698b40d3ea450b06b9389973d58f`. The provenance inventory was subsequently reconciled to the current source count of 3,742 declarations; Pages/source-consistency validation is pending for that exact count.
+
+
+
+## Rule 27 — extension, condonation and rule nisi revival — 30 December 2026
+
+- [x] Rechecked Rule 27(1)–(4) against `Uniform-Rules-of-Court.md:1984–2005`; retained only the inline amendment annotations in that source.
+- [x] Corrected a semantic overstatement: party agreement is not represented as a Rule 27(1) court-relief route. It is the condition that excludes the court's Rule 27(1) power; no independent legal effect of the agreement is inferred.
+- [x] Preserved the distinction between time extension/abridgement, adjustment of expiry consequences, condonation of non-compliance, and revival of a rule nisi.
+- [x] Added negative Lean countermodels for agreement, time outside the prescribed/ordered scope, missing notice, missing good cause, and absence of non-compliance for condonation.
+- [x] Updated the Rule 27 clause audit and master matrix; reconciled the eight-module provenance inventory to **3,742 declarations** and refreshed all source line references.
+- [ ] Add separate negative witnesses for absence of extension order before recall, variation or cancellation; test each remedy independently.
+- [ ] Add rule nisi negative witnesses for no applicant-default discharge, revival without discharge, and no-reservice direction without revival; exercise both court and judge actor routes.
+- [ ] Integrate Rule 26 barred-pleading state with Rule 27 extension and condonation, proving that application alone does not lift a bar.
+- [ ] Test the three time-limit sources expressly: prescribed by the Rules, fixed by a court order, and fixed by an order extending/abridging time; use only source text in this repository.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Run final Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance on the same final commit.
+- **Rule 27 remains Partial.** The agreement gateway correction and first adversarial witnesses are in Lean; integrated bar/remedy proof and source-version evidence remain outstanding.
+- **Source restriction:** no authority outside the repository's directly documented Uniform Rules source corpus was used.
