@@ -2238,15 +2238,6 @@ theorem rule64_permission_does_not_compel_authorisation :
 
 /-! ## Rule 66 — duration of writs -/
 
-structure ExecutionWrit where
-  issuedForJudgment : Prop
-  judgmentSatisfiedInFull : Prop
-  prescriptionActLimitationSatisfied : Prop
-
-def WritRemainsExecutable (w : ExecutionWrit) : Prop :=
-  w.issuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
-  w.prescriptionActLimitationSatisfied
-
 
 /-! ## Rules 62, 63 and 65 — filing standards, foreign authentication exceptions and commissioner administration -/
 
@@ -2656,6 +2647,34 @@ theorem rule66_unsatisfied_judgment_writ_remains_executable_without_renewal
     w.writIssuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
       w.prescriptionActSection11aIIAllowsExecution :=
   ⟨h.1, h.2.1, h.2.2⟩
+
+example : Rule66ExecutionWithoutRenewalPermitted
+    ({ writIssuedForJudgment := True
+       judgmentSatisfiedInFull := False
+       prescriptionActSection11aIIAllowsExecution := True } :
+       Rule66WritPrescriptionStatus) := by
+  simp [Rule66ExecutionWithoutRenewalPermitted]
+
+example : ¬ Rule66ExecutionWithoutRenewalPermitted
+    ({ writIssuedForJudgment := False
+       judgmentSatisfiedInFull := False
+       prescriptionActSection11aIIAllowsExecution := True } :
+       Rule66WritPrescriptionStatus) := by
+  simp [Rule66ExecutionWithoutRenewalPermitted]
+
+example : ¬ Rule66ExecutionWithoutRenewalPermitted
+    ({ writIssuedForJudgment := True
+       judgmentSatisfiedInFull := True
+       prescriptionActSection11aIIAllowsExecution := True } :
+       Rule66WritPrescriptionStatus) := by
+  simp [Rule66ExecutionWithoutRenewalPermitted]
+
+example : ¬ Rule66ExecutionWithoutRenewalPermitted
+    ({ writIssuedForJudgment := True
+       judgmentSatisfiedInFull := False
+       prescriptionActSection11aIIAllowsExecution := False } :
+       Rule66WritPrescriptionStatus) := by
+  simp [Rule66ExecutionWithoutRenewalPermitted]
 
 /-! ## Rule 67A — costs -/
 
