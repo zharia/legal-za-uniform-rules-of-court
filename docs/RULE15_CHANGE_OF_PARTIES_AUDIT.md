@@ -30,3 +30,10 @@ Rule 15(2) is annotated as substituted by GNR 235 in G. 1375, effective 18 Febru
 7. Independent source-to-predicate review and amendment/version proof within the documented corpus.
 
 **Status: Partial.** Existing models are substantial and integrated, but the clause-level negative/boundary matrix and source/version proof remain incomplete.
+
+
+## Executable fidelity refinements — 29 December 2026
+
+The core Rule 15(2) model previously required both application documents and trial pleadings to be supplied unless the joined person was represented by an attorney already holding them. That was over-restrictive: the source requires the application bundle in application proceedings, or the pleadings bundle in trial matters. The core model now has separate proceeding-kind flags and conditional bundle requirements, aligned with the detailed notice model. A positive trial-only regression demonstrates that the application bundle is not required in that route.
+
+Additional theorems expose the two conditional bundle requirements and prove that a review application on day 20 satisfies the stated maximum period. A 21-day negative regression already exists. The exact 3,628-declaration inventory is refreshed; integrated build and final Pages/source checks are pending.
