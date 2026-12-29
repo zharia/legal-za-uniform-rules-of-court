@@ -14204,6 +14204,7 @@ structure Rule37AConferenceNotice where
   registrarIssuesElectronicNotice : Prop
   noticeSentToRule17Or19Addresses : Prop
   dateTimeAndPlaceSpecified : Prop
+  conferenceMethodSpecified : Prop
   caseManagementJudgeIdentifiedIfAvailable : Prop
   preTrialMeetingRequired : Prop
   courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore : Prop
@@ -14213,7 +14214,8 @@ def ValidRule37AConferenceNotice (n : Rule37AConferenceNotice) : Prop :=
   (n.designatedDefendedAction ∧ n.pleadingsClosed ∧ n.partyAppliesForTrialDate →
     (n.registrarIssuesElectronicNotice ∧
       n.noticeSentToRule17Or19Addresses ∧ n.dateTimeAndPlaceSpecified ∧
-      n.caseManagementJudgeIdentifiedIfAvailable ∧ n.preTrialMeetingRequired)) ∧
+      n.conferenceMethodSpecified ∧ n.caseManagementJudgeIdentifiedIfAvailable ∧
+      n.preTrialMeetingRequired)) ∧
   (n.preTrialMeetingRequired →
     (n.courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore ∧
       n.agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore))
@@ -15222,5 +15224,40 @@ example : ¬ Rule1BAdjudicationRoute
        systemAdjudicationPermitted := True
        courtDirectsOtherwise := True } : Rule1BServiceDeskAndAdjudication) := by
   simp [Rule1BAdjudicationRoute]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 37A(7)(a) conference-method notice regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule37AConferenceNotice
+    ({ designatedDefendedAction := True
+       pleadingsClosed := True
+       partyAppliesForTrialDate := True
+       registrarIssuesElectronicNotice := True
+       noticeSentToRule17Or19Addresses := True
+       dateTimeAndPlaceSpecified := True
+       conferenceMethodSpecified := True
+       caseManagementJudgeIdentifiedIfAvailable := True
+       preTrialMeetingRequired := False
+       courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore := False
+       agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore := False } : Rule37AConferenceNotice) := by
+  simp [ValidRule37AConferenceNotice]
+
+example : ¬ ValidRule37AConferenceNotice
+    ({ designatedDefendedAction := True
+       pleadingsClosed := True
+       partyAppliesForTrialDate := True
+       registrarIssuesElectronicNotice := True
+       noticeSentToRule17Or19Addresses := True
+       dateTimeAndPlaceSpecified := True
+       conferenceMethodSpecified := False
+       caseManagementJudgeIdentifiedIfAvailable := True
+       preTrialMeetingRequired := False
+       courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore := False
+       agreedMinuteOrSignedMinuteWithExplanationDeliveredAtLeastTwoDaysBefore := False } : Rule37AConferenceNotice) := by
+  simp [ValidRule37AConferenceNotice]
 
 end SouthAfricanUniformRules
