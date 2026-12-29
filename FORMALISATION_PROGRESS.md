@@ -2933,3 +2933,14 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and source/provenance validation pending after model commit c60c2f5ad6d91bedfe6103fbf1f183b7feb8a30e. Exact declaration inventory is 3,297; Rule 68 provenance now records 25 declarations.
 - [ ] Rule 68 remains Partial. Item 5(c)(iv)–(xix), item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
 - [ ] Sole source: Rule 68 tariff item 5(c)(i)–(iii) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
+
+
+## Rule 68 tariff item 5(c)(iv)–(viii) — immovable-property execution notices and encumbrances — 29 December 2026
+
+- [x] Item 5(c)(iv)(aa)–(bb): R293,00 for the specified notice after an authorised sale is not held because attachment is withdrawn/stayed, and R293,00 for upliftment of judicial attachment.
+- [x] Item 5(c)(v): R148,00 for ascertaining/recording bonds and encumbrances, plus only reasonable and necessary expenses.
+- [x] Item 5(c)(vi)–(viii): R27,00 for notifying the execution creditor; R16,00 for considering preferent-creditor proof under Rule 46(5)(a); R27,00 for the Rule 46(6) notice.
+- [x] Added positive/negative tests for the authorised-sale and withdrawal/stay conditions, judicial upliftment, reasonable-expense gate and each fixed fee.
+- [ ] Integrated Lean and source/provenance validation pending after model commit 6117f145398a0c544d49acc5b4c31ca8d40cdeb9. Exact declaration inventory is 3,300; Rule 68 provenance now records 28 declarations.
+- [ ] Rule 68 remains Partial. Item 5(c)(ix)–(xix), item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
+- [ ] Sole source: Rule 68 tariff item 5(c)(iv)–(viii) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
