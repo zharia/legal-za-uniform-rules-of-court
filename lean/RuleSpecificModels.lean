@@ -13287,6 +13287,35 @@ def Rule68SheriffAccountTaxationTimely (t : Rule68SheriffTariffApplication) : Pr
     (t.sheriffAccountRendered ∧
       t.courtDaysFromAccountToTaxationRequest ≤ 90)
 
+/-! ## Rule 68 tariff items 1 and 2 — registration, service and attempted service -/
+
+inductive Rule68Item12ChargeKind where
+  | registration
+  | service
+  | separateDocument
+  | attemptedService
+  deriving DecidableEq, Repr
+
+structure Rule68Item12FeeClaim where
+  kind : Rule68Item12ChargeKind
+  units : Nat
+  criminalProcess : Prop
+  documentMentionedOrAnnexed : Prop
+  multipleDocumentsSamePerson : Prop
+  amountCents : Nat
+
+def Rule68Item12FeeClaimCompliant (c : Rule68Item12FeeClaim) : Prop :=
+  c.units > 0 ∧
+    match c.kind with
+    | .registration => c.amountCents = c.units * 1600
+    | .service => c.amountCents = c.units * 9900
+    | .separateDocument =>
+        (¬ c.documentMentionedOrAnnexed) ∧
+        (¬ c.criminalProcess) ∧
+        c.amountCents = c.units * 1600
+    | .attemptedService =>
+        c.amountCents = (if c.multipleDocumentsSamePerson then 7400 else c.units * 7400)
+
 theorem rule68_sheriff_account_taxation_request_within_ninety_days
     (t : Rule68SheriffTariffApplication)
     (h : Rule68SheriffAccountTaxationTimely t)
@@ -14632,6 +14661,57 @@ example (p : Rule14IntegratedProceeding)
     simp_all [Rule14IntegratedProceedingCoherent]
   exact hnoEntityExecution hcore
 
+
+
+/-! Rule 68 tariff items 1 and 2: source-exact amount and exception tests. -/
+
+example : Rule68Item12FeeClaimCompliant
+    { kind := .registration, units := 2, criminalProcess := False,
+      documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
+      amountCents := 3200 } := by
+  norm_num [Rule68Item12FeeClaimCompliant]
+
+example : ¬ Rule68Item12FeeClaimCompliant
+    { kind := .registration, units := 2, criminalProcess := False,
+      documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
+      amountCents := 3100 } := by
+  norm_num [Rule68Item12FeeClaimCompliant]
+
+example : Rule68Item12FeeClaimCompliant
+    { kind := .service, units := 3, criminalProcess := False,
+      documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
+      amountCents := 29700 } := by
+  norm_num [Rule68Item12FeeClaimCompliant]
+
+example : Rule68Item12FeeClaimCompliant
+    { kind := .separateDocument, units := 2, criminalProcess := False,
+      documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
+      amountCents := 3200 } := by
+  norm_num [Rule68Item12FeeClaimCompliant]
+
+example : ¬ Rule68Item12FeeClaimCompliant
+    { kind := .separateDocument, units := 1, criminalProcess := False,
+      documentMentionedOrAnnexed := True, multipleDocumentsSamePerson := False,
+      amountCents := 1600 } := by
+  norm_num [Rule68Item12FeeClaimCompliant]
+
+example : ¬ Rule68Item12FeeClaimCompliant
+    { kind := .separateDocument, units := 1, criminalProcess := True,
+      documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
+      amountCents := 1600 } := by
+  norm_num [Rule68Item12FeeClaimCompliant]
+
+example : Rule68Item12FeeClaimCompliant
+    { kind := .attemptedService, units := 4, criminalProcess := False,
+      documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := True,
+      amountCents := 7400 } := by
+  norm_num [Rule68Item12FeeClaimCompliant]
+
+example : ¬ Rule68Item12FeeClaimCompliant
+    { kind := .attemptedService, units := 4, criminalProcess := False,
+      documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := True,
+      amountCents := 29600 } := by
+  norm_num [Rule68Item12FeeClaimCompliant]
 
 end SouthAfricanUniformRules
 
