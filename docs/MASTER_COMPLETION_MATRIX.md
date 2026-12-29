@@ -423,3 +423,14 @@ Added further positive/negative boundary coverage for the section 315(3) record 
 - [x] Updated exact Lean declaration inventory to 3,253 across seven modules.
 - [ ] Validate the integrated Lean build and Pages/source/provenance/browser pipelines; repair any failures.
 - [ ] Rule 70 remains Partial: independent item-by-item audit of the complete tariff transcription, Section A item 10 cross-reference and Section B note precedence, amendment/current-rate proof (including the 2025 tariff changes), omitted entries and independent legal review remain outstanding. The source's ellipsis at Section D item 4 is deliberately preserved, not filled by inference. No external source introduced.
+
+
+## Rule 70 tariff — Rule 69 cross-reference and Section B notes — 29 December 2026
+
+- [x] Formalised Section A item 10: attorney appearances and other advocate functions under the Legal Practice Act use the Rule 69 tariff.
+- [x] Formalised Section B Note 2 precedence: where an attorney performs work listed in Section B, the Section B tariff applies and the Rule 69 tariff does not apply to that work.
+- [x] Formalised Section B Note 1: the number of dispatched letters and total amount charged must be specified; individual particulars need not be itemised; if correctness is disputed, the underlying papers must be available for inspection by the opposing party and taxing officer.
+- [x] Added positive and negative tests for tariff precedence, missing letter totals and disputed-letter inspection.
+- [x] Updated exact declaration inventory to 3,257 across seven modules.
+- [ ] Confirm the integrated Lean build for this increment and complete Pages/source/provenance checks.
+- [ ] Rule 70 remains Partial pending full item-by-item tariff source audit, current-rate amendment reconciliation and independent legal review. No external source introduced.
