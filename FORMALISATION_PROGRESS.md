@@ -1943,3 +1943,8 @@ The prior `hardCopyRequiredOrFiled` trigger conflated distinct obligations. Rule
 
 
 - [x] The Rule 1B(6)(a)–(d) hard-copy trigger separation passed Lean and unfinished-proof checks in [run #52416196611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416196611), commit `d33c760d462f75c6d5bf3c8a93ebf4e08b7851fe`. The provenance, source baseline and semantic-register checks passed in [runs #52416214980](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416214980), [#52416238809](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416238809) and [#52416245680](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416245680). The subsequent hard-copy state-equivalence invariant is being validated separately.
+
+
+### 29 December 2026 — Rule 1B(12) trigger and (15) permission semantics
+
+The outage predicate now triggers only where a technical problem prevents uploading or delivery, matching subrule (12)'s express threshold; a non-blocking technical issue does not activate conventional fallback. The adjudication predicate for subrule (15) has been corrected from an apparent mandatory route choice to a permission model: system adjudication is permitted for a system-issued matter unless the court directs otherwise, and the court's direction is not restricted to a conventional-method order. Added boundary examples for non-blocking technical problems, the default permission, the court-direction exception and contradictory permission state. Source: GN R.6975/2025, GG 53897, pp. 26–27, already in the source baseline. No named declarations added; inventory remains 3,018. Code commit `953af678fd35fd6c286d2afc805bf9b3edf8cf0c`; validation pending.
