@@ -1,3 +1,10 @@
+## Rule 11 consolidation — additional negative boundary witnesses (29 December 2026)
+
+- [x] Added four Lean theorems: separate actions are a necessary gateway; non-parties cannot apply; further-procedure directions require consolidation; one judgment disposing all disputes requires consolidation.
+- [x] Added all four declarations to `docs/LEAN_MODEL_PROVENANCE.md`; exact-count guard now targets 3,619 declarations across eight modules.
+- [ ] Integrated Lean build and unfinished-proof/axiom guard for commit `b03f917286848e794800213904769b8dd899475d`, plus Pages/provenance validation for the updated inventory, are pending.
+- **Rule 11 remains Partial.** Full positive/negative/boundary matrix, source/version proof and independent review remain open.
+
 ## Rule 10 joinder — cost-allocation branch proofs (29 December 2026)
 
 - [x] Re-read Rule 10(1)–(5) in `Uniform-Rules-of-Court.md:1135–1191`; source audit uses only that transcription.
