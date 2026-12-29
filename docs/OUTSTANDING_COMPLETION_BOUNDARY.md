@@ -1010,3 +1010,5 @@ Only the supplied Rule 50 transcription and GN R.6975/2025 already included in t
 ## 29 December 2026 — Rule 50 semantic precision correction
 
 The Rule 50 heads model now requires at least three additional registrar copies for each party when e-Justice is unavailable, without treating the absence of an electronic-system copy requirement as a prohibition on voluntary copies. The formal-document omission predicate now requires non-merits formal documents to be omitted and retains the merits exception. Added the corresponding theorem. Code commit ab751cc0c188ffad089b6a52249e4dd10e5fae76; provenance/count guard updated to 3,129 declarations; CI pending. Rule 50 remains Partial.
+
+The initial Lean run for the formal-document-presence refinement identified five incomplete test fixtures, not a predicate/proof failure. The fixtures were corrected to initialise formalDocumentPresent consistently with their omission scenarios in commit 9081b032abb9426f0fe267ef76c3d7f9b78bc25f. Revalidation is pending; no success is claimed until it passes.
