@@ -804,3 +804,6 @@ Rule 40's expanded formalisation passed Lean in [run #52423096451](https://githu
 ## Rule 41 withdrawal, abandonment and settlement — 29 December 2026
 
 Withdrawal notice is now required in every case; consent or leave applies only after set-down. Costs undertakings have court-order effect, taxation is on request, and absent an undertaking the other party may apply on notice for costs. Abandonment effect is subject to the abandonment and costs provisions apply mutatis mutandis. Settlement judgment requires a written/signed unperformed settlement, proceedings not withdrawn, five days' notice and the court's discretionary power. Source: `Uniform-Rules-of-Court.md:3660–3694`. Inventory remains 3,030; provenance refreshed. Lean validation pending.
+
+
+Rule 41(4) settlement enforcement is now distinct from the Rule 41(3) notification trigger: an agreement to postpone or withdraw no longer suffices; the model requires a written, signed, unperformed settlement, proceedings not withdrawn and five days' notice to all interested parties. Added a negative regression and refreshed provenance. Source: `Uniform-Rules-of-Court.md`, Rule 41(3)–(4), lines 3680–3694. Lean validation pending.
