@@ -11496,13 +11496,25 @@ structure Rule57CuratorshipApplication where
   relationshipAndAssociationSetOut : Prop
   factsOfIncapacitySetOut : Prop
   proposedCuratorsIdentifiedAndWilling : Prop
+  familiarWitnessEvidenceCanBeObtained : Prop
   familiarWitnessAffidavitFiled : Prop
+  familiarWitnessRelatedOrInterested : Prop
+  familiarWitnessRelationshipOrInterestDisclosed : Prop
+  medicalPractitionerEvidenceCanBeObtained : Prop
   twoMedicalPractitionerAffidavitsFiled : Prop
   recentMedicalExaminationsAndOpinions : Prop
+  medicalReportsStateObservedFacts : Prop
+  medicalReportsStateNatureExtentDurationAndReasons : Prop
+  medicalReportsAddressIncapacityToManageAffairs : Prop
+  medicalPractitionerWithAppropriateExpertiseAvailableWherePracticable : Prop
+  medicalPractitionerWithAppropriateExpertiseIncludedWherePracticable : Prop
   medicalPractitionersIndependentWherePossible : Prop
   courtAppointsCuratorAdLitemOrMakesOtherOrder : Prop
   curatorInterviewsPatientWithoutDelay : Prop
-  patientInformedUnlessDetrimentalToHealth : Prop
+  patientInformedOfPurposeAndNature : Prop
+  curatorWithholdsPurposeAndNatureFromPatient : Prop
+  curatorConsultsMedicalPractitionerBeforeWithholding : Prop
+  curatorSatisfiedDisclosureWouldBeDetrimentalToPatientHealth : Prop
   curatorInvestigatesAndReportsToCourtAndApplicant : Prop
   masterReceivesApplicationAndReports : Prop
   masterReportsMeansSuitabilitySecurityAndAccounts : Prop
@@ -11523,12 +11535,27 @@ def Rule57InitialApplicationCompliant (a : Rule57CuratorshipApplication) : Prop 
     a.proposedCuratorsIdentifiedAndWilling
 
 def Rule57SupportingEvidenceCompliant (a : Rule57CuratorshipApplication) : Prop :=
-  a.familiarWitnessAffidavitFiled ∧ a.twoMedicalPractitionerAffidavitsFiled ∧
-    a.recentMedicalExaminationsAndOpinions ∧ a.medicalPractitionersIndependentWherePossible
+  (a.familiarWitnessEvidenceCanBeObtained →
+    (a.familiarWitnessAffidavitFiled ∧
+      (a.familiarWitnessRelatedOrInterested →
+        a.familiarWitnessRelationshipOrInterestDisclosed))) ∧
+  (a.medicalPractitionerEvidenceCanBeObtained →
+    (a.twoMedicalPractitionerAffidavitsFiled ∧
+      a.recentMedicalExaminationsAndOpinions ∧
+      a.medicalReportsStateObservedFacts ∧
+      a.medicalReportsStateNatureExtentDurationAndReasons ∧
+      a.medicalReportsAddressIncapacityToManageAffairs ∧
+      a.medicalPractitionersIndependentWherePossible)) ∧
+  ((a.medicalPractitionerEvidenceCanBeObtained ∧
+      a.medicalPractitionerWithAppropriateExpertiseAvailableWherePracticable) →
+    a.medicalPractitionerWithAppropriateExpertiseIncludedWherePracticable)
 
 def Rule57CuratorAndMasterReportsCompliant (a : Rule57CuratorshipApplication) : Prop :=
   a.curatorInterviewsPatientWithoutDelay ∧
-    (a.patientInformedUnlessDetrimentalToHealth) ∧
+    (a.patientInformedOfPurposeAndNature ∨
+      (a.curatorWithholdsPurposeAndNatureFromPatient ∧
+        a.curatorConsultsMedicalPractitionerBeforeWithholding ∧
+        a.curatorSatisfiedDisclosureWouldBeDetrimentalToPatientHealth)) ∧
     a.curatorInvestigatesAndReportsToCourtAndApplicant ∧
     a.masterReceivesApplicationAndReports ∧
     a.masterReportsMeansSuitabilitySecurityAndAccounts ∧ a.curatorReceivesMastersReport
@@ -11537,15 +11564,166 @@ def Rule57ReleaseApplicationCompliant (a : Rule57CuratorshipApplication) : Prop 
   a.curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication ∧
     a.masterReportsOnReleaseApplication
 
-theorem rule57_initial_curator_application_requires_two_medical_reports
+theorem rule57_available_medical_evidence_requires_two_recent_reports
     (a : Rule57CuratorshipApplication)
-    (h : Rule57SupportingEvidenceCompliant a) :
-    a.twoMedicalPractitionerAffidavitsFiled := h.2.1
+    (h : Rule57SupportingEvidenceCompliant a)
+    (hPossible : a.medicalPractitionerEvidenceCanBeObtained) :
+    a.twoMedicalPractitionerAffidavitsFiled ∧
+      a.recentMedicalExaminationsAndOpinions ∧
+      a.medicalReportsStateObservedFacts ∧
+      a.medicalReportsStateNatureExtentDurationAndReasons ∧
+      a.medicalReportsAddressIncapacityToManageAffairs ∧
+      a.medicalPractitionersIndependentWherePossible :=
+  h.2.1 hPossible
 
 theorem rule57_release_requires_notice_to_curator_and_master
     (a : Rule57CuratorshipApplication)
     (h : Rule57ReleaseApplicationCompliant a) :
     a.curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := h.1
+
+def rule57CuratorshipFixture : Rule57CuratorshipApplication :=
+  { exParteInitialApplication := False
+    seeksCuratorAdLitemFirst := False
+    applicantLocusStandiSetOut := False
+    courtJurisdictionSetOut := False
+    patientIdentityAgeSexMeansAndHealthSetOut := False
+    relationshipAndAssociationSetOut := False
+    factsOfIncapacitySetOut := False
+    proposedCuratorsIdentifiedAndWilling := False
+    familiarWitnessEvidenceCanBeObtained := False
+    familiarWitnessAffidavitFiled := False
+    familiarWitnessRelatedOrInterested := False
+    familiarWitnessRelationshipOrInterestDisclosed := False
+    medicalPractitionerEvidenceCanBeObtained := False
+    twoMedicalPractitionerAffidavitsFiled := False
+    recentMedicalExaminationsAndOpinions := False
+    medicalReportsStateObservedFacts := False
+    medicalReportsStateNatureExtentDurationAndReasons := False
+    medicalReportsAddressIncapacityToManageAffairs := False
+    medicalPractitionerWithAppropriateExpertiseAvailableWherePracticable := False
+    medicalPractitionerWithAppropriateExpertiseIncludedWherePracticable := False
+    medicalPractitionersIndependentWherePossible := False
+    courtAppointsCuratorAdLitemOrMakesOtherOrder := False
+    curatorInterviewsPatientWithoutDelay := False
+    patientInformedOfPurposeAndNature := False
+    curatorWithholdsPurposeAndNatureFromPatient := False
+    curatorConsultsMedicalPractitionerBeforeWithholding := False
+    curatorSatisfiedDisclosureWouldBeDetrimentalToPatientHealth := False
+    curatorInvestigatesAndReportsToCourtAndApplicant := False
+    masterReceivesApplicationAndReports := False
+    masterReportsMeansSuitabilitySecurityAndAccounts := False
+    curatorReceivesMastersReport := False
+    finalHearingOnNoticeToCurator := False
+    courtMayHearPatientAndOtherWitnesses := False
+    courtMakesFinalCapacityAndCuratorOrderOrDismisses := False
+    separateCuratorsForPersonAndProperty := False
+    curatorAndMasterGivenFifteenDaysNoticeOfReleaseApplication := False
+    masterReportsOnReleaseApplication := False
+    courtMayObtainFurtherEvidenceOrCuratorAdLitem := False }
+
+
+/-! Rule 57(3): "as far as possible" evidence and report-content requirements. -/
+
+example : Rule57SupportingEvidenceCompliant rule57CuratorshipFixture := by
+  simp [Rule57SupportingEvidenceCompliant, rule57CuratorshipFixture]
+
+example : Rule57SupportingEvidenceCompliant
+    { rule57CuratorshipFixture with
+      familiarWitnessEvidenceCanBeObtained := True
+      familiarWitnessAffidavitFiled := True } := by
+  simp [Rule57SupportingEvidenceCompliant, rule57CuratorshipFixture]
+
+example : Rule57SupportingEvidenceCompliant
+    { rule57CuratorshipFixture with
+      familiarWitnessEvidenceCanBeObtained := True
+      familiarWitnessAffidavitFiled := True
+      familiarWitnessRelatedOrInterested := True
+      familiarWitnessRelationshipOrInterestDisclosed := True } := by
+  simp [Rule57SupportingEvidenceCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57SupportingEvidenceCompliant
+    { rule57CuratorshipFixture with
+      familiarWitnessEvidenceCanBeObtained := True
+      familiarWitnessAffidavitFiled := True
+      familiarWitnessRelatedOrInterested := True
+      familiarWitnessRelationshipOrInterestDisclosed := False } := by
+  simp [Rule57SupportingEvidenceCompliant, rule57CuratorshipFixture]
+
+example : Rule57SupportingEvidenceCompliant
+    { rule57CuratorshipFixture with
+      medicalPractitionerEvidenceCanBeObtained := True
+      twoMedicalPractitionerAffidavitsFiled := True
+      recentMedicalExaminationsAndOpinions := True
+      medicalReportsStateObservedFacts := True
+      medicalReportsStateNatureExtentDurationAndReasons := True
+      medicalReportsAddressIncapacityToManageAffairs := True
+      medicalPractitionersIndependentWherePossible := True
+      medicalPractitionerWithAppropriateExpertiseAvailableWherePracticable := True
+      medicalPractitionerWithAppropriateExpertiseIncludedWherePracticable := True } := by
+  simp [Rule57SupportingEvidenceCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57SupportingEvidenceCompliant
+    { rule57CuratorshipFixture with
+      medicalPractitionerEvidenceCanBeObtained := True
+      twoMedicalPractitionerAffidavitsFiled := True
+      recentMedicalExaminationsAndOpinions := True
+      medicalReportsStateObservedFacts := True
+      medicalReportsStateNatureExtentDurationAndReasons := True
+      medicalReportsAddressIncapacityToManageAffairs := True
+      medicalPractitionersIndependentWherePossible := True
+      medicalPractitionerWithAppropriateExpertiseAvailableWherePracticable := True
+      medicalPractitionerWithAppropriateExpertiseIncludedWherePracticable := False } := by
+  simp [Rule57SupportingEvidenceCompliant, rule57CuratorshipFixture]
+
+/-! Rule 57(5): withholding information requires prior medical consultation
+    and a satisfaction that disclosure would be detrimental to health. -/
+
+example : Rule57CuratorAndMasterReportsCompliant
+    { rule57CuratorshipFixture with
+      curatorInterviewsPatientWithoutDelay := True
+      patientInformedOfPurposeAndNature := True
+      curatorInvestigatesAndReportsToCourtAndApplicant := True
+      masterReceivesApplicationAndReports := True
+      masterReportsMeansSuitabilitySecurityAndAccounts := True
+      curatorReceivesMastersReport := True } := by
+  simp [Rule57CuratorAndMasterReportsCompliant, rule57CuratorshipFixture]
+
+example : Rule57CuratorAndMasterReportsCompliant
+    { rule57CuratorshipFixture with
+      curatorInterviewsPatientWithoutDelay := True
+      curatorWithholdsPurposeAndNatureFromPatient := True
+      curatorConsultsMedicalPractitionerBeforeWithholding := True
+      curatorSatisfiedDisclosureWouldBeDetrimentalToPatientHealth := True
+      curatorInvestigatesAndReportsToCourtAndApplicant := True
+      masterReceivesApplicationAndReports := True
+      masterReportsMeansSuitabilitySecurityAndAccounts := True
+      curatorReceivesMastersReport := True } := by
+  simp [Rule57CuratorAndMasterReportsCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57CuratorAndMasterReportsCompliant
+    { rule57CuratorshipFixture with
+      curatorInterviewsPatientWithoutDelay := True
+      curatorWithholdsPurposeAndNatureFromPatient := True
+      curatorConsultsMedicalPractitionerBeforeWithholding := False
+      curatorSatisfiedDisclosureWouldBeDetrimentalToPatientHealth := True
+      curatorInvestigatesAndReportsToCourtAndApplicant := True
+      masterReceivesApplicationAndReports := True
+      masterReportsMeansSuitabilitySecurityAndAccounts := True
+      curatorReceivesMastersReport := True } := by
+  simp [Rule57CuratorAndMasterReportsCompliant, rule57CuratorshipFixture]
+
+example : ¬ Rule57CuratorAndMasterReportsCompliant
+    { rule57CuratorshipFixture with
+      curatorInterviewsPatientWithoutDelay := True
+      curatorWithholdsPurposeAndNatureFromPatient := True
+      curatorConsultsMedicalPractitionerBeforeWithholding := True
+      curatorSatisfiedDisclosureWouldBeDetrimentalToPatientHealth := False
+      curatorInvestigatesAndReportsToCourtAndApplicant := True
+      masterReceivesApplicationAndReports := True
+      masterReportsMeansSuitabilitySecurityAndAccounts := True
+      curatorReceivesMastersReport := True } := by
+  simp [Rule57CuratorAndMasterReportsCompliant, rule57CuratorshipFixture]
+
 
 structure Rule57APOCAApplication where
   applicationUnderPOCASections28_30_2Or47ReadWith42 : Prop
