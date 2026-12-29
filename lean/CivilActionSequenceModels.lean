@@ -500,6 +500,72 @@ def ValidRule32PartialClaimDisposition
   d.defendantEntitledOnPart → (d.leaveOnDefensiblePart ∧
     (d.balanceAlreadyPaid ∨ d.judgmentOnBalance))
 
+structure Rule32SummaryJudgmentOutcome where
+  defendantHasShownEntitlementToDefend : Prop
+  courtGrantsLeaveToDefend : Prop
+  actionProceedsAsIfNoSummaryJudgmentApplication : Prop
+  courtMayEnterSummaryJudgment : Prop
+
+def Rule32LeaveToDefendOutcomeCompliant (o : Rule32SummaryJudgmentOutcome) : Prop :=
+  o.defendantHasShownEntitlementToDefend →
+    (o.courtGrantsLeaveToDefend ∧
+      o.actionProceedsAsIfNoSummaryJudgmentApplication)
+
+def Rule32SummaryJudgmentPowerAvailable (o : Rule32SummaryJudgmentOutcome) : Prop :=
+  ¬ o.defendantHasShownEntitlementToDefend →
+    o.courtMayEnterSummaryJudgment
+
+theorem rule32_established_defence_requires_leave_and_action_to_proceed
+    (o : Rule32SummaryJudgmentOutcome)
+    (h : Rule32LeaveToDefendOutcomeCompliant o)
+    (hdefence : o.defendantHasShownEntitlementToDefend) :
+    o.courtGrantsLeaveToDefend ∧
+      o.actionProceedsAsIfNoSummaryJudgmentApplication :=
+  h hdefence
+
+theorem rule32_no_established_defence_allows_summary_judgment_power
+    (o : Rule32SummaryJudgmentOutcome)
+    (h : Rule32SummaryJudgmentPowerAvailable o)
+    (hnodefence : ¬ o.defendantHasShownEntitlementToDefend) :
+    o.courtMayEnterSummaryJudgment :=
+  h hnodefence
+
+structure Rule32SplitDefendantDisposition where
+  oneDefendantEntitledToDefend : Prop
+  anotherDefendantNotEntitledToDefend : Prop
+  leaveToEntitledDefendant : Prop
+  judgmentAgainstNonEntitledDefendant : Prop
+  defendantEntitledToPartOfClaim : Prop
+  leaveToDefendPartOfClaim : Prop
+  balanceAlreadyPaid : Prop
+  judgmentOnUnpaidBalance : Prop
+  bothMixedAndPartialOrdersMade : Prop
+
+def Rule32SplitDispositionCompliant (d : Rule32SplitDefendantDisposition) : Prop :=
+  ((d.oneDefendantEntitledToDefend ∧ d.anotherDefendantNotEntitledToDefend) →
+    (d.leaveToEntitledDefendant ∧ d.judgmentAgainstNonEntitledDefendant)) ∧
+  (d.defendantEntitledToPartOfClaim →
+    (d.leaveToDefendPartOfClaim ∧
+      (d.balanceAlreadyPaid ∨ d.judgmentOnUnpaidBalance))) ∧
+  (d.bothMixedAndPartialOrdersMade →
+    (d.oneDefendantEntitledToDefend ∧ d.anotherDefendantNotEntitledToDefend ∧
+      d.defendantEntitledToPartOfClaim))
+
+theorem rule32_mixed_defendant_disposition_requires_both_orders
+    (d : Rule32SplitDefendantDisposition)
+    (h : Rule32SplitDispositionCompliant d)
+    (hmixed : d.oneDefendantEntitledToDefend ∧ d.anotherDefendantNotEntitledToDefend) :
+    d.leaveToEntitledDefendant ∧ d.judgmentAgainstNonEntitledDefendant :=
+  h.1 hmixed
+
+theorem rule32_part_claim_disposition_preserves_paid_balance
+    (d : Rule32SplitDefendantDisposition)
+    (h : Rule32SplitDispositionCompliant d)
+    (hpart : d.defendantEntitledToPartOfClaim) :
+    d.leaveToDefendPartOfClaim ∧
+      (d.balanceAlreadyPaid ∨ d.judgmentOnUnpaidBalance) :=
+  h.2.1 hpart
+
 structure Rule32LeaveTerms where
   leaveGranted : Prop
   unconditional : Bool
@@ -532,6 +598,16 @@ def Rule32PlaintiffAbuseCostGround (c : Rule32Costs) : Prop :=
 def Rule32PlaintiffPostTrialCostGround (c : Rule32Costs) : Prop :=
   c.summaryJudgmentRefused ∧ c.plaintiffLaterSubstantiallySucceeds ∧
   c.defenceFoundUnreasonable
+
+def Rule32CostsOrderCompliant (c : Rule32Costs) : Prop :=
+  match c.order with
+  | .ordinaryDiscretionaryCosts => True
+  | .stayUntilPlaintiffPaysDefendantCosts =>
+      Rule32PlaintiffAbuseCostGround c
+  | .attorneyAndClientCostsAgainstPlaintiff =>
+      Rule32PlaintiffAbuseCostGround c
+  | .attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence =>
+      Rule32PlaintiffPostTrialCostGround c
 
 inductive Rule32Subrule8AStatus
   | repealedWithEffectFrom1July2019
