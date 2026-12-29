@@ -18755,13 +18755,44 @@ theorem rule7_state_attorney_exemption_satisfies_appeal_power_gate
     Rule7AppealPowerWithStateAttorneyExemptionCompliant a :=
   Or.inl h
 
+structure Rule19CalendarDay where
+  weekday : Weekday
+  isPublicHoliday : Bool
+  month : Nat
+  dayOfMonth : Nat
+  deriving DecidableEq, Repr
+
+def Rule19VacationDay (d : Rule19CalendarDay) : Bool :=
+  (d.month == 12 && 16 ≤ d.dayOfMonth && d.dayOfMonth ≤ 31) ||
+  (d.month == 1 && 1 ≤ d.dayOfMonth && d.dayOfMonth ≤ 15)
+
+def Rule19CountableCourtDay (d : Rule19CalendarDay) : Bool :=
+  isCourtDayBool { weekday := d.weekday, isPublicHoliday := d.isPublicHoliday } &&
+    !Rule19VacationDay d
+
+/-- Input is the ordered interval from summons service through notice delivery;
+    the service day is excluded, the notice-delivery day is included. -/
+def countRule19NoticeDays (days : List Rule19CalendarDay) : Nat :=
+  ((days.drop 1).filter Rule19CountableCourtDay).length
+
+def Rule19OrdinaryNoticeWithinTenDays (days : List Rule19CalendarDay) : Prop :=
+  countRule19NoticeDays days ≤ 10
+
+def rule19ExampleCalendarWindow (daysAfterTrigger : Nat) : List Rule19CalendarDay :=
+  (List.range (daysAfterTrigger + 1)).map fun index =>
+    { weekday := rule17ExampleWeekday index
+      isPublicHoliday := false
+      month := 2
+      dayOfMonth := index + 1 }
+
 /-! ## Rule 19 — notice of intention to defend -/
 
 structure Rule19NoticeToDefend where
   summonsServed : Prop
   ordinaryCivilDefendant : Prop
   stateOrExecutiveOfficeDefendant : Prop
-  ordinaryNoticeWithinTenDaysExcludingVacation : Prop
+  section24ExceptionApplies : Prop
+  ordinaryNoticeCalendarDays : List Rule19CalendarDay
   stateNoticePeriodCourtDays : Nat
   courtAuthorisesShorterStatePeriod : Prop
   fullResidentialOrBusinessAddressProvided : Prop
@@ -18786,8 +18817,9 @@ structure Rule19NoticeToDefend where
   plaintiffCostsOfLateNoticePayable : Prop
 
 def Rule19OrdinaryNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
-  n.summonsServed ∧ n.ordinaryCivilDefendant →
-    n.ordinaryNoticeWithinTenDaysExcludingVacation
+  (n.summonsServed ∧ n.ordinaryCivilDefendant ∧ ¬ n.section24ExceptionApplies) →
+    (n.noticeOfIntentionToDefendDelivered ∧
+      Rule19OrdinaryNoticeWithinTenDays n.ordinaryNoticeCalendarDays)
 
 def Rule19StateNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
   n.summonsServed ∧ n.stateOrExecutiveOfficeDefendant →
@@ -18863,6 +18895,33 @@ theorem rule19_late_notice_after_default_application_carries_costs
     (happlication : n.plaintiffAppliedForDefaultJudgmentBeforeLateNotice) :
     n.plaintiffCostsOfLateNoticePayable :=
   (h hlate) happlication
+
+example : countRule19NoticeDays (rule19ExampleCalendarWindow 14) = 10 := by
+  decide
+
+example : countRule19NoticeDays (rule19ExampleCalendarWindow 15) = 11 := by
+  decide
+
+example : Rule19OrdinaryNoticeWithinTenDays
+    (rule19ExampleCalendarWindow 14) := by
+  decide
+
+example : ¬ Rule19OrdinaryNoticeWithinTenDays
+    (rule19ExampleCalendarWindow 15) := by
+  decide
+
+example : Rule19VacationDay
+    { weekday := .wednesday, isPublicHoliday := false, month := 12, dayOfMonth := 16 } = true := by
+  decide
+
+example : Rule19VacationDay
+    { weekday := .wednesday, isPublicHoliday := false, month := 1, dayOfMonth := 15 } = true := by
+  decide
+
+example : Rule19VacationDay
+    { weekday := .monday, isPublicHoliday := false, month := 12, dayOfMonth := 15 } = false := by
+  decide
+
 
 
 
