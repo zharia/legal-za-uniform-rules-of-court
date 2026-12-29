@@ -1249,3 +1249,14 @@ The duplicate weaker Rule 64A model has been removed. The canonical trigger now 
 - Current code commit: d0d19b1.
 - Validation: pending for this commit.
 - Disposition: Rule 64A remains Partial pending exact calendar calculation, full Archives Act custody/transfer workflow, source/version proof and independent review.
+
+
+## Rule 65 — remove weak duplicate and complete appointment consequence — 29 December 2026
+
+- [x] Removed the two-declaration ForeignCommissioner / CommissionerEligibleForOtherDivisionEnrolment stub. The detailed Rule65CommissionerAppointmentAndNotice model is now the sole operative Rule 65 model.
+- [x] Added the express consequence that a person duly appointed by a Division for taking affidavits outside the Republic thereby becomes a commissioner of the High Court, in addition to the existing cross-Division enrolment entitlement.
+- [x] Preserved the prospective bar on newly appointing a person resident within the Republic and the registrar's circulation of each appointee's name and address to registrars of all other Divisions.
+- [x] Added a theorem deriving the High Court commissioner status from the appointment and purpose conditions; updated positive/negative fixtures.
+- [x] Refreshed Rule 65 declaration provenance and exact inventory guard to 3,213 declarations across seven modules.
+- [ ] Validate the complete seven-module Lean build and Pages/source/provenance/browser pipeline; repair any failures before proceeding.
+- [ ] Rule 65 remains Partial pending source-version/historical appointment transition reconciliation and independent review. No external source has been added; the sole source remains Rule 65 in Uniform-Rules-of-Court.md.
