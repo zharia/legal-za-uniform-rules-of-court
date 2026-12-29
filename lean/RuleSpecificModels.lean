@@ -18790,7 +18790,7 @@ def rule19ExampleCalendarWindow (daysAfterTrigger : Nat) : List Rule19CalendarDa
 structure Rule19NoticeToDefend where
   summonsServed : Prop
   ordinaryCivilDefendant : Prop
-  stateOrExecutiveOfficeDefendant : Prop
+  stateOrExecutiveOfficeDefendantInOfficialCapacityOrState : Prop
   section24ExceptionApplies : Prop
   ordinaryNoticeCalendarDays : List Rule19CalendarDay
   stateNoticePeriodCourtDays : Nat
@@ -18810,19 +18810,23 @@ structure Rule19NoticeToDefend where
   courtGrantsAlternativeServiceConsent : Prop
   courtConsentTermsJustAndAppropriate : Prop
   noticeOfIntentionToDefendDelivered : Prop
-  defendantObjectsToJurisdictionOrIrregularity : Prop
+  noticeDeliveredPersonallyOrThroughAttorney : Prop
+  rightToObjectToJurisdictionOrIrregularityExists : Prop
   jurisdictionOrIrregularityObjectionPreserved : Prop
+  personalServiceRequiredByCourtOrderOrPractice : Prop
+  personalServiceUsed : Prop
+  appointedAddressUsed : Prop
   lateNoticeDeliveredBeforeDefaultJudgment : Prop
   plaintiffAppliedForDefaultJudgmentBeforeLateNotice : Prop
   plaintiffCostsOfLateNoticePayable : Prop
 
 def Rule19OrdinaryNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
   (n.summonsServed ∧ n.ordinaryCivilDefendant ∧ ¬ n.section24ExceptionApplies) →
-    (n.noticeOfIntentionToDefendDelivered ∧
+    (n.noticeOfIntentionToDefendDelivered ∧ n.noticeDeliveredPersonallyOrThroughAttorney ∧
       Rule19OrdinaryNoticeWithinTenDays n.ordinaryNoticeCalendarDays)
 
 def Rule19StateNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
-  n.summonsServed ∧ n.stateOrExecutiveOfficeDefendant →
+  n.summonsServed ∧ n.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState →
     (20 ≤ n.stateNoticePeriodCourtDays ∨ n.courtAuthorisesShorterStatePeriod)
 
 def Rule19ServiceAddressCompliant (n : Rule19NoticeToDefend) : Prop :=
@@ -18830,6 +18834,18 @@ def Rule19ServiceAddressCompliant (n : Rule19NoticeToDefend) : Prop :=
     n.registrarAddressWithinTwentyFiveKilometresProvided ∧
     n.registrarAddressNotPostOfficeBoxOrPosteRestante ∧
     n.emailAddressProvidedIfAvailable ∧ n.facsimileAddressProvidedIfAvailable
+
+def Rule19ServiceMethodCompliant (n : Rule19NoticeToDefend) : Prop :=
+  (n.personalServiceRequiredByCourtOrderOrPractice → n.personalServiceUsed) ∧
+    (n.appointedAddressUsed → ¬ n.personalServiceRequiredByCourtOrderOrPractice)
+
+theorem rule19_address_service_invalid_when_personal_service_required
+    (n : Rule19NoticeToDefend)
+    (h : Rule19ServiceMethodCompliant n)
+    (hpersonal : n.personalServiceRequiredByCourtOrderOrPractice) :
+    ¬ n.appointedAddressUsed := by
+  intro haddress
+  exact (h.2 haddress) hpersonal
 
 def Rule19AlternativeServiceCompliant (n : Rule19NoticeToDefend) : Prop :=
   n.defendantElectsAlternativeService →
@@ -18878,15 +18894,16 @@ theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens
   · exact False.elim (hnocourtshortening hshort)
 
 def Rule19NoWaiverOfJurisdictionOrIrregularity (n : Rule19NoticeToDefend) : Prop :=
-  n.noticeOfIntentionToDefendDelivered →
+  (n.noticeOfIntentionToDefendDelivered ∧ n.rightToObjectToJurisdictionOrIrregularityExists) →
     n.jurisdictionOrIrregularityObjectionPreserved
 
 theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection
     (n : Rule19NoticeToDefend)
     (h : Rule19NoWaiverOfJurisdictionOrIrregularity n)
-    (hnotice : n.noticeOfIntentionToDefendDelivered) :
+    (hnotice : n.noticeOfIntentionToDefendDelivered)
+    (hright : n.rightToObjectToJurisdictionOrIrregularityExists) :
     n.jurisdictionOrIrregularityObjectionPreserved :=
-  h hnotice
+  h ⟨hnotice, hright⟩
 
 theorem rule19_late_notice_after_default_application_carries_costs
     (n : Rule19NoticeToDefend)
