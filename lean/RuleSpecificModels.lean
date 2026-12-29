@@ -8571,7 +8571,9 @@ def Rule38AudiovisualOrderCompliant (a : Rule38AudiovisualEvidence) : Prop :=
 theorem rule38_subpoena_may_name_no_more_than_four_witnesses
     (s : Rule38WitnessSubpoena)
     (h : Rule38WitnessSubpoenaCompliant s) :
-    s.numberOfWitnessesNamed ≤ 4 := h.2.2.2.2.1
+    s.numberOfWitnessesNamed ≤ 4 := by
+  rcases h with ⟨_, _, _, hmax, _, _⟩
+  exact hmax
 
 theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination
     (e : Rule38AffidavitEvidence)
