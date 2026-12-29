@@ -618,3 +618,6 @@ Added Rule 4A examples for multiple selected channels, method-specific address m
 
 
 The corrected Rule 1B service-channel model and its four regression examples passed the seven-module Lean build and unfinished-proof/axiom guard in run [#52414240705](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414240705), commit `e3990257e5294434dd097061a3946c867f1bf379`. This does not yet validate the subsequent Rule 4A/Rule 54 test additions, whose build is pending.
+
+
+Rule 4A's multiple-channel/address-boundary regressions and Rule 54's court-authorisation audiovisual regressions passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52414335935](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414335935), commit `ed49d4e534d53bff94340bab2edde79e122631b3`. The test additions introduce no named declarations and leave the 3,017-declaration provenance inventory unchanged. These checks validate the examples, not the legal completeness of either Rule.
