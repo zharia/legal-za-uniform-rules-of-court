@@ -14242,7 +14242,7 @@ example : Rule52CurrentRecordTransmissionCompliant
        trialCourtWasCircuitLocalDivision := False
        recordsHeldByDivisionRegistrar := False
        circuitRecordRegistrarIsCustodianDivisionRegistrar := False } : Rule52SupremeCourtAppealCurrent2026) := by
-  simp [Rule52CurrentRecordTransmissionCompliant]
+  simp [Rule52CurrentRecordTransmissionCompliant, Rule52CurrentAppellantCopyFeeCompliant]
 
 example : Rule52CurrentRecordTransmissionCompliant
     ({ appealGrantedUnderSection316 := True
@@ -14272,7 +14272,7 @@ example : Rule52CurrentRecordTransmissionCompliant
        trialCourtWasCircuitLocalDivision := False
        recordsHeldByDivisionRegistrar := False
        circuitRecordRegistrarIsCustodianDivisionRegistrar := False } : Rule52SupremeCourtAppealCurrent2026) := by
-  simp [Rule52CurrentRecordTransmissionCompliant]
+  simp [Rule52CurrentRecordTransmissionCompliant, Rule52CurrentAppellantCopyFeeCompliant]
 
 example : ¬ Rule52CurrentRecordTransmissionCompliant
     ({ appealGrantedUnderSection316 := True
