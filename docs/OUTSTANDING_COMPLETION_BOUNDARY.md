@@ -640,3 +640,8 @@ The Rule 1B(4) PDF model was over-restrictive: it required the original upload t
 
 
 Rule 54 actor separation and private-prosecution cost timing passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52415086624](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415086624), commit `48bec576abc2b9be390124d9beeaed161aac275b`. The declaration inventory is now 3,018; Pages source/provenance/browser checks passed in [run #52415045633](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415045633), commit `449202fbd23fcb936b617b46f5693f87f1d3dd46`. The subsequent Rule 1B oversized-segmentation correction is awaiting its own Lean/Pages validation.
+
+
+## Rule 1B(13) notification/deemed-delivery model consolidation — 29 December 2026
+
+Removed the weaker duplicate notification implication from the Rule 1B time/outage model. The single `EJusticeFilingReceipt` predicate now carries subrule (13)'s event-triggered semantics. Three Lean examples test event-plus-notification, event-without-notification failure, and no-event/no-notification. Source: GN R.6975/2025, GG 53897, p. 27. No declaration count change (3,018). Provenance offsets refreshed. Validation pending.
