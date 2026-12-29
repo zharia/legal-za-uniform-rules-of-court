@@ -11406,10 +11406,13 @@ structure Rule63ForeignDocumentAuthentication where
   authenticatedByRecognisedForeignNotary : Prop
   activeServiceAndSADFCommissionedOfficer : Prop
   apostilleFromHagueConventionState : Prop
+  authenticationAtForeignPlace : Prop
+  authenticatorSignsAuthentication : Prop
+  authenticatorSealAffixed : Prop
   authenticatorHasNoOfficialSeal : Prop
-  noSealFactCertified : Prop
+  noSealFactCertifiedUnderSignature : Prop
   courtOrPublicOfficeSatisfiedActuallySigned : Prop
-  lesothoBotswanaEswatiniMagistratesCourtPowerOfAttorney : Prop
+  lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney : Prop
   dulySignedAndAttestedByTwoCompetentWitnesses : Prop
 
 def Rule63RecognisedAuthenticationRoute (d : Rule63ForeignDocumentAuthentication) : Prop :=
@@ -11421,14 +11424,24 @@ def Rule63RecognisedAuthenticationRoute (d : Rule63ForeignDocumentAuthentication
     d.activeServiceAndSADFCommissionedOfficer ∨ d.apostilleFromHagueConventionState
 
 def Rule63AuthenticationSufficient (d : Rule63ForeignDocumentAuthentication) : Prop :=
-  d.foreignDocumentForUseInRepublic ∧
-    (Rule63RecognisedAuthenticationRoute d ∨ d.courtOrPublicOfficeSatisfiedActuallySigned) ∧
+  d.executedOutsideRepublic ∧ d.foreignDocumentForUseInRepublic ∧
+    (Rule63RecognisedAuthenticationRoute d ∨
+      Rule63CourtOrPublicOfficeAcceptancePower d) ∧
     (Rule63RecognisedAuthenticationRoute d →
-      (d.authenticatorHasNoOfficialSeal → d.noSealFactCertified))
+      (d.authenticationAtForeignPlace ∧ d.authenticatorSignsAuthentication ∧
+        (d.authenticatorSealAffixed ∨
+          (d.authenticatorHasNoOfficialSeal ∧ d.noSealFactCertifiedUnderSignature))))
+
+/-- Rule 63(4) is a discretionary acceptance power for any document shown
+    to the court or public office's satisfaction to bear the purported
+    signatory's actual signature. It is not a mandatory acceptance rule. -/
+def Rule63CourtOrPublicOfficeAcceptancePower
+    (d : Rule63ForeignDocumentAuthentication) : Prop :=
+  d.courtOrPublicOfficeSatisfiedActuallySigned
 
 def Rule63MagistratesPowerOfAttorneyExemption
     (d : Rule63ForeignDocumentAuthentication) : Prop :=
-  d.lesothoBotswanaEswatiniMagistratesCourtPowerOfAttorney →
+  d.lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney →
     d.dulySignedAndAttestedByTwoCompetentWitnesses
 
 theorem rule63_hague_apostille_is_a_sufficient_authentication_route
