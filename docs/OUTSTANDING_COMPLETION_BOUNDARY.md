@@ -13,7 +13,7 @@ Rule 6 has a clause-by-clause audit in [RULE6_APPLICATIONS_AUDIT.md](RULE6_APPLI
 
 ## Rule 7 power of attorney — current closure boundary
 
-Rule 7 has a clause-closure audit in [RULE7_POWER_OF_ATTORNEY_AUDIT.md](RULE7_POWER_OF_ATTORNEY_AUDIT.md). The Lean model's optional-dispute semantics, dispute consequence, postponement power, State Attorney exemption-aware appeal filing and filed-power execution conditions have been corrected; the integrated build passes. The transcription's “telegramended” phrase remains unresolved and the State Attorney Act is not imported. The 3,594-declaration provenance/Pages check remains pending. Rule 7 remains Partial.
+Rule 7 has a clause-closure audit in [RULE7_POWER_OF_ATTORNEY_AUDIT.md](RULE7_POWER_OF_ATTORNEY_AUDIT.md). The Lean model's optional-dispute semantics, dispute consequence, postponement power, State Attorney exemption-aware appeal filing and filed-power execution conditions have been corrected; the integrated build passes. The transcription's “telegramended” phrase remains unresolved and the State Attorney Act is not imported. The 3,594-declaration provenance/Pages check passed in run #52604783062. Rule 7 remains Partial.
 
 ## Rule 8 provisional sentence — current closure boundary
 
