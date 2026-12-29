@@ -15301,6 +15301,7 @@ example : ¬ ValidRule37ACaseManagementConference2026
     ({ conferenceMethod := .eJustice
        judgeDeterminesMethod := False
        judgeDispensesWithAppearanceOfOneOrAllParties := True
+       completeStatementOfIssuesConsidered := True
        conferenceRecordIncludedInCourtFile := True
        minutesIncluded := True
        judicialDirectionsIncluded := True
