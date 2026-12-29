@@ -893,3 +893,8 @@ Rule 45 additional edge models now cover the conditional sale-day undertaking, R
 
 
 Rule 46A remains partial. New source-bound models cover applicant notice content, additional-party service direction, court-initiated/affected-party conditions of sale and the conditional highest-bid sale after reserve-price failure. Eight declarations are provenance-indexed. Sole source: `Uniform-Rules-of-Court.md:4491–4689`. Outstanding: full integrated Rule 46/46A execution-sale, sale/eviction/transfer interaction and adversarial testing, plus independent review. No external source may be introduced.
+
+
+## Rule 45 and Rule 46A validation
+
+Rule 45's additional edge models passed Lean in run #52502896641. Rule 46A notice, service, conditions-of-sale and highest-bid models passed in runs #52503203279 and #52503246085. The provenance inventory has been expanded to 59 Rule 45 and 28 Rule 46A declarations; Pages validation is pending on runs #52503375046, #52503386088 and #52503399944.
