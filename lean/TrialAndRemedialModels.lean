@@ -3754,3 +3754,82 @@ example : ¬ ValidRule40ProcessWithoutFee
   simp [ValidRule40ProcessWithoutFee]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 40(1)(b)–(c), (5)–(6) appointment and challenge regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule40AttorneyMeritsInquiry
+    ({ attorneyInquiresIntoMeans := True
+       attorneyInquiresIntoMerits := True
+       attorneySatisfiedProperlyMayAssist := True
+       nominatedAdvocateWillingAndAble := True
+       attorneyRequestsRegistrarToNominateAdvocate := True
+       registrarNominatesAdvocate := True
+       nominatedAdvocateActs := True } : Rule40AttorneyMeritsInquiry) := by
+  simp [ValidRule40AttorneyMeritsInquiry]
+
+example : ¬ ValidRule40AttorneyMeritsInquiry
+    ({ attorneyInquiresIntoMeans := False
+       attorneyInquiresIntoMerits := True
+       attorneySatisfiedProperlyMayAssist := False
+       nominatedAdvocateWillingAndAble := False
+       attorneyRequestsRegistrarToNominateAdvocate := False
+       registrarNominatesAdvocate := False
+       nominatedAdvocateActs := False } : Rule40AttorneyMeritsInquiry) := by
+  simp [ValidRule40AttorneyMeritsInquiry]
+
+example : ¬ ValidRule40AttorneyMeritsInquiry
+    ({ attorneyInquiresIntoMeans := True
+       attorneyInquiresIntoMerits := True
+       attorneySatisfiedProperlyMayAssist := True
+       nominatedAdvocateWillingAndAble := True
+       attorneyRequestsRegistrarToNominateAdvocate := True
+       registrarNominatesAdvocate := True
+       nominatedAdvocateActs := False } : Rule40AttorneyMeritsInquiry) := by
+  simp [ValidRule40AttorneyMeritsInquiry]
+
+example : Rule40ReplacementNominationAvailable
+    ({ appointedAttorneyOrAdvocateUnableToAct := False
+       practitionerRequestsReplacement := False
+       registrarMayNominateAnotherPractitioner := False } : Rule40ReplacementPractitioner) := by
+  simp [Rule40ReplacementNominationAvailable]
+
+example : ¬ Rule40ReplacementNominationAvailable
+    ({ appointedAttorneyOrAdvocateUnableToAct := False
+       practitionerRequestsReplacement := True
+       registrarMayNominateAnotherPractitioner := True } : Rule40ReplacementPractitioner) := by
+  simp [Rule40ReplacementNominationAvailable]
+
+example : ValidRule40PractitionerWithdrawal
+    ({ attorneyOrAdvocateActsGratuitously := True
+       seeksToWithdrawSettleCompromiseOrDiscontinueAssistance := True
+       judgeGrantsLeave := True
+       judgeDirectsSubstitutePractitioner := True } : Rule40PractitionerWithdrawal) := by
+  simp [ValidRule40PractitionerWithdrawal]
+
+example : ¬ ValidRule40PractitionerWithdrawal
+    ({ attorneyOrAdvocateActsGratuitously := True
+       seeksToWithdrawSettleCompromiseOrDiscontinueAssistance := True
+       judgeGrantsLeave := False
+       judgeDirectsSubstitutePractitioner := False } : Rule40PractitionerWithdrawal) := by
+  simp [ValidRule40PractitionerWithdrawal]
+
+example : ValidRule40OpponentChallenge
+    ({ opponentOfIndigentLitigant := True
+       applicationOnNotice := True
+       applicationAtAnyStage := True
+       seeksDismissalOrDebarringFromIndigentStatus := True
+       courtMakesFitOrderIncludingCosts := False } : Rule40OpponentChallenge) := by
+  simp [ValidRule40OpponentChallenge]
+
+example : ¬ ValidRule40OpponentChallenge
+    ({ opponentOfIndigentLitigant := False
+       applicationOnNotice := False
+       applicationAtAnyStage := False
+       seeksDismissalOrDebarringFromIndigentStatus := False
+       courtMakesFitOrderIncludingCosts := True } : Rule40OpponentChallenge) := by
+  simp [ValidRule40OpponentChallenge]
+
+end SouthAfricanUniformRules
