@@ -142,7 +142,7 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 | 1 | M1 | Rules 1–18 | In progress |
 | 2 | M2 | Rules 19–37 | In progress |
 | 3 | M3 | Rules 38–54 | In progress |
-| 4 | M4 | Rules 55–71 | Not started |
+| 4 | M4 | Rules 55–71 | In progress |
 | 5 | M5 | Schedules and all forms | Not started |
 | 6 | M6 | Amendments and historical versions | Not started |
 | 7 | M7 | All Divisions and local calendars | Not started |
