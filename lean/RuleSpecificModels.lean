@@ -1638,22 +1638,6 @@ def MayApplyToIntervene (i : InterventionApplication) : Prop :=
   i.noticeToAllParties ∧ i.applicationAtAnyStage
 
 
-
-theorem rule12_missing_notice_precludes_intervention_eligibility
-    (a : Rule12InterventionApplication)
-    (hnoNotice : ¬ a.noticeToAllParties) :
-    ¬ Rule12InterventionEligible a := by
-  intro h
-  exact hnoNotice h.2.1
-
-theorem rule12_ineligible_person_cannot_receive_intervention_leave
-    (a : Rule12InterventionApplication)
-    (hnotEligible : ¬ a.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant)
-    (h : Rule12LeaveOrderValid a)
-    (hleave : a.courtGrantsLeave) :
-    False :=
-  hnotEligible (h hleave).1
-
 /-! ## Rule 13 — third-party procedure -/
 
 structure ThirdPartyNotice where
@@ -7213,6 +7197,22 @@ theorem rule12_intervention_requires_eligibility_notice_and_stage
     (h : Rule12InterventionEligible a) :
     a.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant ∧
       a.noticeToAllParties ∧ a.applicationAtAnyStage := h
+
+
+theorem rule12_missing_notice_precludes_intervention_eligibility
+    (a : Rule12InterventionApplication)
+    (hnoNotice : ¬ a.noticeToAllParties) :
+    ¬ Rule12InterventionEligible a := by
+  intro h
+  exact hnoNotice h.2.1
+
+theorem rule12_ineligible_person_cannot_receive_intervention_leave
+    (a : Rule12InterventionApplication)
+    (hnotEligible : ¬ a.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant)
+    (h : Rule12LeaveOrderValid a)
+    (hleave : a.courtGrantsLeave) :
+    False :=
+  hnotEligible (h hleave).1
 
 /-! ## Rule 13 — third-party notice, pleadings and separation -/
 
