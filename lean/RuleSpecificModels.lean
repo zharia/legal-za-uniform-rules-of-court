@@ -7982,7 +7982,12 @@ structure Rule22PleaFacts where
   reconventionClaimWouldExtinguishPlaintiffClaim : Prop
   postponementRequested : Prop
   courtOrdersOtherwise : Prop
+  personInterestedAppliesForCourtOverride : Prop
+  noOtherDefenceRaised : Prop
   judgmentOnNonExtinguishedPartMayBeGiven : Prop
+  eitherPartyAppliesForOtherOrder : Prop
+  courtMakesOtherOrder : Prop
+  otherPartyMayActUnderRule30 : Prop
 
 def Rule22PleaDue (p : Rule22PleaFacts) : Prop :=
   p.defendantDeliveredNoticeToDefend →
@@ -8008,8 +8013,34 @@ def Rule22ReconventionPostponement (p : Rule22PleaFacts) : Prop :=
   p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
     p.postponementRequested ∧ ¬ p.courtOrdersOtherwise
 
+def Rule22CourtOverrideCompliant (p : Rule22PleaFacts) : Prop :=
+  p.courtOrdersOtherwise → p.personInterestedAppliesForCourtOverride
+
+def Rule22NonExtinguishedPartJudgmentCompliant (p : Rule22PleaFacts) : Prop :=
+  p.judgmentOnNonExtinguishedPartMayBeGiven →
+    (p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
+      p.postponementRequested ∧ p.noOtherDefenceRaised)
+
+def Rule22OtherOrderCompliant (p : Rule22PleaFacts) : Prop :=
+  p.courtMakesOtherOrder → p.eitherPartyAppliesForOtherOrder
+
+def Rule22CourtPostponementNormativeForce : NormativeForce := .discretionary
+
+theorem rule22_court_override_power_is_discretionary :
+    Rule22CourtPostponementNormativeForce = .discretionary := rfl
+
 def Rule22UnansweredAllegationsDeemedAdmitted (p : Rule22PleaFacts) : Prop :=
   p.factsNotAdmittedOrDeniedDeemedAdmitted
+
+def Rule22Rule30ActionAvailable (p : Rule22PleaFacts) : Prop :=
+  Rule22NonComplianceIsIrregularStep p → p.otherPartyMayActUnderRule30
+
+theorem rule22_irregular_plea_entitles_other_party_to_rule30_route
+    (p : Rule22PleaFacts)
+    (h : Rule22Rule30ActionAvailable p)
+    (hirregular : Rule22NonComplianceIsIrregularStep p) :
+    p.otherPartyMayActUnderRule30 :=
+  h hirregular
 
 theorem rule22_plea_requires_material_facts_and_responses
     (p : Rule22PleaFacts)
@@ -8020,6 +8051,27 @@ theorem rule22_plea_requires_material_facts_and_responses
       p.defendantMaterialFactsClearlyAndConciselyStated := by
   have hc := h hplea
   exact ⟨hc.1, hc.2.1, hc.2.2.1⟩
+
+theorem rule22_court_override_requires_interested_person_application
+    (p : Rule22PleaFacts)
+    (h : Rule22CourtOverrideCompliant p)
+    (horder : p.courtOrdersOtherwise) :
+    p.personInterestedAppliesForCourtOverride :=
+  h horder
+
+theorem rule22_non_extinguished_part_judgment_requires_no_other_defence
+    (p : Rule22PleaFacts)
+    (h : Rule22NonExtinguishedPartJudgmentCompliant p)
+    (hjudgment : p.judgmentOnNonExtinguishedPartMayBeGiven) :
+    p.noOtherDefenceRaised :=
+  (h hjudgment).2.2
+
+theorem rule22_other_order_requires_either_party_application
+    (p : Rule22PleaFacts)
+    (h : Rule22OtherOrderCompliant p)
+    (horder : p.courtMakesOtherOrder) :
+    p.eitherPartyAppliesForOtherOrder :=
+  h horder
 
 structure Rule23ExceptionOrStrikeOut where
   pleadingVagueOrEmbarrassing : Prop
