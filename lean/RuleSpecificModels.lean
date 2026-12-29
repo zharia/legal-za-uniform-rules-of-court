@@ -7229,8 +7229,8 @@ structure Rule13ThirdPartyProcedure where
   beforeCloseOfPleadings : Prop
   courtLeaveAfterClose : Prop
   thirdPartyIntendsToDefend : Prop
-  thirdPartyNoticeOfIntentionToDefend : Prop
-  issuerInformsAllOtherParties : Prop
+  thirdPartyNoticeOfIntentionToDefendAsIfSummons : Prop
+  issuerInformsAllOtherPartiesImmediatelyUponReceipt : Prop
   thirdPartyBecomesPartyUponService : Prop
   thirdPartyReceivesSubsequentDocumentsWhenDefending : Prop
   thirdPartyPleadingOrExceptionDelivered : Prop
@@ -7241,6 +7241,8 @@ structure Rule13ThirdPartyProcedure where
   noFurtherNoticeToDefendRequiredForExistingParty : Prop
   separationApplicationByJoinedParty : Prop
   courtOrdersSeparation : Prop
+  registrarCopyExcludesPleadings : Prop
+  existingPartyCopiesExcludePleadings : Prop
 
 def Rule13SubstantiveGround (p : Rule13ThirdPartyProcedure) : Prop :=
   p.contributionOrIndemnityClaim ∨
@@ -7251,12 +7253,13 @@ def Rule13ServiceAndTimingCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
     p.noticeSubstantiallyInForm7 ∧ p.sheriffServesThirdPartyNotice ∧
     p.claimGroundsQuestionAndReliefStated ∧
     p.allFiledPleadingsCopiedToThirdParty ∧
-    p.noticeFiledWithRegistrar ∧ p.noticeCopyServedOnExistingParties ∧
+    p.noticeFiledWithRegistrar ∧ p.registrarCopyExcludesPleadings ∧
+    p.noticeCopyServedOnExistingParties ∧ p.existingPartyCopiesExcludePleadings ∧
     (p.beforeCloseOfPleadings ∨ p.courtLeaveAfterClose)
 
 def Rule13DefendedThirdPartyCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
   p.thirdPartyIntendsToDefend →
-    (p.thirdPartyNoticeOfIntentionToDefend ∧ p.issuerInformsAllOtherParties ∧
+    (p.thirdPartyNoticeOfIntentionToDefendAsIfSummons ∧ p.issuerInformsAllOtherPartiesImmediatelyUponReceipt ∧
       p.thirdPartyReceivesSubsequentDocumentsWhenDefending)
 
 def Rule13PartyStatusCompliant (p : Rule13ThirdPartyProcedure) : Prop :=
@@ -7278,7 +7281,8 @@ theorem rule13_after_close_requires_court_leave
     (h : Rule13ServiceAndTimingCompliant p)
     (hclosed : ¬ p.beforeCloseOfPleadings) :
     p.courtLeaveAfterClose := by
-  rcases h.2.2.2.2.2.2.2 with hbefore | hleave
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, htiming⟩
+  rcases htiming with hbefore | hleave
   · exact False.elim (hclosed hbefore)
   · exact hleave
 
@@ -7286,9 +7290,39 @@ theorem rule13_defended_third_party_notice_requires_issuer_notification
     (p : Rule13ThirdPartyProcedure)
     (h : Rule13DefendedThirdPartyCompliant p)
     (hintends : p.thirdPartyIntendsToDefend) :
-    p.thirdPartyNoticeOfIntentionToDefend ∧ p.issuerInformsAllOtherParties ∧
+    p.thirdPartyNoticeOfIntentionToDefendAsIfSummons ∧ p.issuerInformsAllOtherPartiesImmediatelyUponReceipt ∧
       p.thirdPartyReceivesSubsequentDocumentsWhenDefending :=
   h hintends
+
+
+
+theorem rule13_registrar_copy_must_exclude_pleadings
+    (p : Rule13ThirdPartyProcedure)
+    (h : Rule13ServiceAndTimingCompliant p) :
+    p.registrarCopyExcludesPleadings := by
+  rcases h with ⟨_, _, _, _, _, _, hwithout, _, _, _⟩
+  exact hwithout
+
+theorem rule13_existing_party_copies_must_exclude_pleadings
+    (p : Rule13ThirdPartyProcedure)
+    (h : Rule13ServiceAndTimingCompliant p) :
+    p.existingPartyCopiesExcludePleadings := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hwithout, _⟩
+  exact hwithout
+
+theorem rule13_defended_notice_requires_immediate_issuer_notification
+    (p : Rule13ThirdPartyProcedure)
+    (h : Rule13DefendedThirdPartyCompliant p)
+    (hintends : p.thirdPartyIntendsToDefend) :
+    p.issuerInformsAllOtherPartiesImmediatelyUponReceipt :=
+  (h hintends).2.1
+
+theorem rule13_contesting_third_party_may_raise_unraised_ground
+    (r : Rule13ThirdPartyPleadingRights)
+    (h : Rule13ThirdPartyPleadingRightsValid r)
+    (hcontest : r.thirdPartyMayContestIssuerLiabilityOnAnyGround) :
+    r.groundsNotRaisedByIssuerMayBeRaised :=
+  h.2.1 hcontest
 
 /-! ## Rule 14 — proceedings by and against non-corporate entities -/
 
@@ -14120,14 +14154,14 @@ structure Rule13StatementRequirements where
   natureAndGroundsOfThirdPartyClaimStated : Prop
   questionOrIssueToBeDeterminedStated : Prop
   reliefOrRemedyClaimedStated : Prop
-  Rule17AndRule18RequirementsAppliedMutatisMutandis : Prop
+  rulesRegardingPleadingsAndSummonsesAppliedMutatisMutandis : Prop
 
 def Rule13StatementRequirementsCompliant
     (s : Rule13StatementRequirements) : Prop :=
   s.natureAndGroundsOfThirdPartyClaimStated ∧
     s.questionOrIssueToBeDeterminedStated ∧
     s.reliefOrRemedyClaimedStated ∧
-    s.Rule17AndRule18RequirementsAppliedMutatisMutandis
+    s.rulesRegardingPleadingsAndSummonsesAppliedMutatisMutandis
 
 theorem rule13_notice_statement_requires_claim_issue_relief_and_pleading_standards
     (s : Rule13StatementRequirements)
@@ -14135,7 +14169,7 @@ theorem rule13_notice_statement_requires_claim_issue_relief_and_pleading_standar
     s.natureAndGroundsOfThirdPartyClaimStated ∧
       s.questionOrIssueToBeDeterminedStated ∧
       s.reliefOrRemedyClaimedStated ∧
-      s.Rule17AndRule18RequirementsAppliedMutatisMutandis := h
+      s.rulesRegardingPleadingsAndSummonsesAppliedMutatisMutandis := h
 
 structure Rule13ThirdPartyPleadingRights where
   thirdPartyHasBeenServed : Prop
@@ -14143,12 +14177,15 @@ structure Rule13ThirdPartyPleadingRights where
   thirdPartyMayContestIssuerLiabilityOnAnyGround : Prop
   reconventionClaimedAgainstPersonOtherThanIssuer : Prop
   otherPersonReconventionPermittedByRule24 : Prop
+  groundsNotRaisedByIssuerMayBeRaised : Prop
 
 def Rule13ThirdPartyPleadingRightsValid
     (r : Rule13ThirdPartyPleadingRights) : Prop :=
   (r.thirdPartyMayPleadOrExcept → r.thirdPartyHasBeenServed) ∧
   (r.thirdPartyMayContestIssuerLiabilityOnAnyGround →
     (r.thirdPartyHasBeenServed ∧ r.thirdPartyMayPleadOrExcept)) ∧
+  (r.thirdPartyMayContestIssuerLiabilityOnAnyGround →
+    r.groundsNotRaisedByIssuerMayBeRaised) ∧
   (r.reconventionClaimedAgainstPersonOtherThanIssuer →
     r.otherPersonReconventionPermittedByRule24)
 
@@ -14294,7 +14331,7 @@ def Rule13IntegratedProceedingCoherent
     (p.statement.natureAndGroundsOfThirdPartyClaimStated ∧
       p.statement.questionOrIssueToBeDeterminedStated ∧
       p.statement.reliefOrRemedyClaimedStated) ∧
-  p.statement.Rule17AndRule18RequirementsAppliedMutatisMutandis ∧
+  p.statement.rulesRegardingPleadingsAndSummonsesAppliedMutatisMutandis ∧
   p.core.thirdPartyBecomesPartyUponService =
     p.pleading.thirdPartyHasBeenServed ∧
   p.core.thirdPartyPleadingOrExceptionDelivered =
