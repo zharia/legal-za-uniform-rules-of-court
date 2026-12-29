@@ -355,7 +355,7 @@ inductive ServiceAgent
 structure ServiceEvent where
   method : ServiceMethod
   agent : ServiceAgent
-  hour : Nat
+  minuteOfDay : Nat
   isSunday : Bool
   isCivilProcessOrAct : Bool
   isWarrantOfArrest : Bool
@@ -369,8 +369,10 @@ structure ServiceEvent where
   courtAuthorisedOtherServer : Prop
 
 def ValidServiceEvent (s : ServiceEvent) : Prop :=
-  ((7 ≤ s.hour ∧ s.hour < 19) ∨
-    s.serviceAsNearAsPossibleToPreferredHours) ∧
+  s.minuteOfDay < 24 * 60 ∧
+  ((7 * 60 ≤ s.minuteOfDay ∧ s.minuteOfDay ≤ 19 * 60) ∨
+    ((s.minuteOfDay < 7 * 60 ∨ s.minuteOfDay > 19 * 60) ∧
+      s.serviceAsNearAsPossibleToPreferredHours)) ∧
   (s.isSunday = false ∨ s.isCivilProcessOrAct = false ∨
     s.isWarrantOfArrest = true ∨ s.courtAuthorisedSundayService = true) ∧
   (s.agent = .initiatingPartyThroughAttorneyOfRecord →
@@ -1127,7 +1129,9 @@ structure Rule4ServiceTime where
   asNearAsPossibleToPreferredWindow : Prop
 
 def WithinRule4PreferredWindow (t : Rule4ServiceTime) : Prop :=
-  7 ≤ t.hour ∧ t.hour < 19 ∧ t.minute < 60
+  t.hour < 24 ∧ t.minute < 60 ∧
+    7 * 60 ≤ t.hour * 60 + t.minute ∧
+    t.hour * 60 + t.minute ≤ 19 * 60
 
 def ValidRule4ServiceTime (t : Rule4ServiceTime) : Prop :=
   t.hour < 24 ∧ t.minute < 60 ∧
@@ -1473,8 +1477,8 @@ theorem rule4_preferred_service_window_includes_0700 :
     WithinRule4PreferredWindow ⟨7, 0, True⟩ := by
   simp [WithinRule4PreferredWindow]
 
-theorem rule4_preferred_service_window_excludes_1900 :
-    ¬ WithinRule4PreferredWindow ⟨19, 0, True⟩ := by
+theorem rule4_preferred_service_window_includes_1900 :
+    WithinRule4PreferredWindow ⟨19, 0, True⟩ := by
   simp [WithinRule4PreferredWindow]
 
 
@@ -1789,6 +1793,16 @@ theorem rule6_twenty_three_hour_return_day_notice_is_insufficient
   intro hvalid
   have hminimum := hvalid ⟨horder, hreturn⟩
   omega
+
+
+
+
+theorem rule4_invalid_service_clock_time_rejected
+    (t : Rule4ServiceTime)
+    (hhour : t.hour ≥ 24) :
+    ¬ ValidRule4ServiceTime t := by
+  intro h
+  exact (Nat.not_lt_of_ge hhour) h.1
 
 
 end SouthAfricanUniformRules
