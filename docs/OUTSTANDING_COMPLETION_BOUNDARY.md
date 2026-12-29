@@ -1597,3 +1597,15 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and source/provenance validation pending after model commit 8db4a6158a0ef81e36d4d5ac46cbbef62afd4acf. Exact declaration inventory is 3,289; Rule 68 provenance now records 17 declarations.
 - [ ] Rule 68 remains Partial. Items 5–17, their detailed sub-item conditions and calculations, amendment/version reconciliation and independent review remain open.
 - [ ] Sole source: Rule 68 tariff items 3 and 4 in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
+
+
+## Rule 68 tariff item 5(a)–(b) — arrest, attachment and ejectment — 29 December 2026
+
+- [x] Item 5(a)(i): personal arrest, including conveyance, is R124,00 per person.
+- [x] Item 5(a)(ii): subsequent-day conveyance from custody and court attendance is R148,00 per hour or part thereof.
+- [x] Item 5(a)(iii)–(iv): attachment is R124,00; withdrawal or suspension of that attachment is R35,00 and is gated by the prior attachment.
+- [x] Item 5(b): ejectment is R342,00 for the first hour or part and R158,00 for each further half-hour or part, plus reasonable expenses necessarily incurred.
+- [x] Added positive/negative regressions for all four 5(a) charge routes, the prior-attachment condition, ejectment time arithmetic and the reasonable/necessary expense gate.
+- [ ] Integrated Lean and source/provenance validation pending after model commit 7ce29c04122ab3542b09417424fbfa905241edb3. Exact declaration inventory is 3,294; Rule 68 provenance now records 22 declarations.
+- [ ] Rule 68 remains Partial. Item 5(c)–(e), items 6–17, detailed exceptions/calculations, amendment/version reconciliation and independent review remain open.
+- [ ] Sole source: Rule 68 tariff item 5(a)–(b) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
