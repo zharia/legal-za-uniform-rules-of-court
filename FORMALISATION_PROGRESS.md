@@ -1850,3 +1850,6 @@ A further review of the already-recorded GN R.6975/2025 Rule 1B(17) source note 
 - No new named Lean declarations were added; the declaration inventory remains 3,017. Provenance line offsets after the changed structure move by one line only, within the current guard's tolerance.
 - Controlling source pointer: the Rule 1B(17) service-channel fidelity note in `docs/CURRENT_RULE_SOURCE_BASELINE.md`, recording GN R.6975/2025, GG 53897, pp. 26–27. No authority outside the repository's Uniform Rules source documentation was introduced.
 - Lean and Pages validation for commit `c56063d7bb7fb50a8d517e97814cf81464c01f6d` is pending.
+
+
+- [x] First Lean run on the Rule 1B sheriff-exception patch exposed a fixture-construction omission: the four new service examples had not populated the five unrelated rejection-state fields in the shared record. Added explicit `False` values for those fields; no legal predicate was weakened and no declaration count changed. Corrected Lean validation is running against `e3990257e5294434dd097061a3946c867f1bf379`.
