@@ -23872,4 +23872,52 @@ example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
   simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
 
 
+/-! ## Rule 70(10) — historical tariff treatment by date of act -/
+
+inductive Rule70HistoricalTariffTreatment where
+  | originalTariff
+  | increaseBySeventyPercent
+  | increaseByOneHundredPercent
+  | R974_1993TariffOnly
+  deriving DecidableEq, Repr
+
+def rule70HistoricalTariffTreatmentForAct
+    (actDate : GregorianDate) : Rule70HistoricalTariffTreatment :=
+  if gregorianDateStrictlyAfter actDate
+      { year := 1993, month := 7, day := 1 } then
+    .R974_1993TariffOnly
+  else if gregorianDateStrictlyAfter actDate
+      { year := 1991, month := 11, day := 1 } then
+    .increaseByOneHundredPercent
+  else if gregorianDateStrictlyAfter actDate
+      { year := 1989, month := 3, day := 10 } then
+    .increaseBySeventyPercent
+  else
+    .originalTariff
+
+theorem rule70_act_on_1989_commencement_date_uses_prior_tariff :
+    rule70HistoricalTariffTreatmentForAct
+      { year := 1989, month := 3, day := 10 } = .originalTariff := by decide
+
+theorem rule70_act_after_1989_commencement_receives_seventy_percent_increase :
+    rule70HistoricalTariffTreatmentForAct
+      { year := 1989, month := 3, day := 11 } = .increaseBySeventyPercent := by decide
+
+theorem rule70_act_on_1991_commencement_date_remains_in_seventy_percent_period :
+    rule70HistoricalTariffTreatmentForAct
+      { year := 1991, month := 11, day := 1 } = .increaseBySeventyPercent := by decide
+
+theorem rule70_act_after_1991_commencement_receives_one_hundred_percent_increase :
+    rule70HistoricalTariffTreatmentForAct
+      { year := 1991, month := 11, day := 2 } = .increaseByOneHundredPercent := by decide
+
+theorem rule70_act_on_1993_tariff_change_date_remains_in_prior_period :
+    rule70HistoricalTariffTreatmentForAct
+      { year := 1993, month := 7, day := 1 } = .increaseByOneHundredPercent := by decide
+
+theorem rule70_act_after_1993_tariff_change_uses_r974_tariff_only :
+    rule70HistoricalTariffTreatmentForAct
+      { year := 1993, month := 7, day := 2 } = .R974_1993TariffOnly := by decide
+
+
 end SouthAfricanUniformRules
