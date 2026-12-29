@@ -17064,8 +17064,9 @@ theorem rule3a_prior_attorney_must_supply_fit_and_proper_certificate
     (a : Rule3AAdvocateAdmission)
     (h : Rule3AInitialApplicationCompliant a)
     (hprior : a.previouslyAdmittedOrPractisedAsAttorney) :
-    a.lawSocietyFitAndProperCertificateDelivered :=
-  (h.2.2.2.2.2.2.1 hprior)
+    a.lawSocietyFitAndProperCertificateDelivered := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hCertificate, _, _⟩
+  exact (hCertificate hprior).1
 
 theorem rule3a_admission_requires_oath_or_affirmation
     (a : Rule3AAdvocateAdmission)
