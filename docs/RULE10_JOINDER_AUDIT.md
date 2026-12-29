@@ -51,3 +51,15 @@ The Rule 10 model now:
 - makes the one-paying-absolves-others consequence explicit for both defendant-cost and plaintiff-cost joint/several orders.
 
 Positive/negative witnesses have been added for the corrected entitlement and cost consequences. The corrected model passed the integrated Lean build and unfinished-proof/axiom guard in [run #52605772633](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52605772633), commit `ea763df0755799ff3125c8b560f8a8d4487ec003`. The exact 3,597-declaration provenance inventory has been regenerated; Pages/provenance validation is pending.
+
+
+## Cost-branch proof refinement — 29 December 2026
+
+Added four explicit Lean theorems to `lean/RuleSpecificModels.lean`:
+
+- Recovery of excess costs by a successful defendant requires the authorised joint-and-several unsuccessful-defendant order and actual payment above the pro-rata share.
+- A plaintiff shortfall order requires the successful defendant's inability to recover the whole costs from unsuccessful defendants.
+- The Rule 10(4)(c) joint-and-several plaintiff-cost route preserves the one-paying-defendant discharges the others consequence.
+- Contribution of excess plaintiff costs requires actual overpayment above the pro-rata share.
+
+The integrated Lean build and unfinished-proof/axiom guard passed in [run #52612719314](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52612719314). The provenance inventory has been extended to 3,615 declarations; the corresponding Pages/source consistency run is pending. Rule 10 remains Partial pending further adversarial branch tests and source/version proof.
