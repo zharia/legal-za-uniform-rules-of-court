@@ -14014,7 +14014,7 @@ theorem rule51_registered_post_requires_no_other_means_and_rule51_address
     a.noOtherMeansAvailable ∧
       (a.addressAppearsOnNoticeOfAppeal ∨
         a.addressLaterFurnishedToRegistrarInWriting) :=
-  h.2.2.1 hpost
+  h.2.2.2.1 hpost
 
 theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
     (a : Rule51CriminalAppealCurrent2026)
