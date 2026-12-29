@@ -11943,15 +11943,20 @@ structure Rule58Interpleader where
   claimsRelateToDeliverableThing : Prop
   claimsRelateToImmovableProperty : Prop
   moneyPaidToRegistrar : Prop
+  registrarHoldsMoneyUntilClaimsDecided : Prop
   deliverableThingTenderedToRegistrar : Prop
   registrarDirectsStepsToSecureDeliverableThing : Prop
   applicantTakesRegistrarDirectedStepsToSecureThing : Prop
-  immovableTitleDeedsAvailable : Prop
+  immovableTitleDeedsAvailableToApplicant : Prop
   immovableTitleDeedsLodgedIfAvailable : Prop
   undertakingToSignTransferDocuments : Prop
   noticeStatesNatureOfLiabilityOrPropertyOrClaim : Prop
+  noticeCallsClaimantsToDeliverParticularsByStatedTime : Prop
+  noticeStatesFurtherCourtApplicationDate : Prop
+  noticeStatesApplicantWillApplyForLiabilityOrClaimValidityDecision : Prop
   claimantsGivenAtLeastFifteenDaysToDeliverParticulars : Prop
   courtApplicationDateAtLeastFifteenDaysAfterClaimsDue : Prop
+  applicantAffidavitDeliveredWithInterpleaderNotice : Prop
   applicantAffidavitClaimsNoInterestBeyondCosts : Prop
   applicantAffidavitDeniesCollusion : Prop
   applicantUndertakesToAbideByCourtDirections : Prop
@@ -11963,9 +11968,13 @@ structure Rule58Interpleader where
   claimantServiceAddressSpecifiedSimultaneouslyWithParticulars : Prop
   claimantEmailAddressAvailable : Prop
   claimantEmailAddressSpecified : Prop
-  courtMayBarClaimantForDefault : Prop
+  serviceAcceptedAtClaimantPhysicalAddress : Prop
+  serviceAcceptedAtClaimantEmailAddress : Prop
+  courtMayBarClaimantAndPersonsClaimingUnderClaimant : Prop
+  barOperatesAsAgainstApplicant : Prop
   courtMayAdjudicateClaimAfterEvidence : Prop
-  courtMayJoinClaimantAsDefendant : Prop
+  actionAlreadyCommencedInRespectOfSubjectMatter : Prop
+  courtMayJoinClaimantAsDefendantInExistingAction : Prop
   courtMayStateSpecialCase : Prop
   courtMayDismissIfImproper : Prop
   courtMayMakeCostsAndExpensesOrder : Prop
@@ -11987,21 +11996,26 @@ def Rule58ExecutionInterpleaderRolesCompliant
 
 def Rule58SubjectMatterSecured (i : Rule58Interpleader) : Prop :=
   i.interpleaderNoticeDelivered →
-    ((i.claimsRelateToMoney → i.moneyPaidToRegistrar) ∧
+    ((i.claimsRelateToMoney →
+        (i.moneyPaidToRegistrar ∧ i.registrarHoldsMoneyUntilClaimsDecided)) ∧
       (i.claimsRelateToDeliverableThing →
         (i.deliverableThingTenderedToRegistrar ∨
           (i.registrarDirectsStepsToSecureDeliverableThing ∧
             i.applicantTakesRegistrarDirectedStepsToSecureThing))) ∧
       (i.claimsRelateToImmovableProperty →
-        ((i.immovableTitleDeedsAvailable →
+        ((i.immovableTitleDeedsAvailableToApplicant →
             i.immovableTitleDeedsLodgedIfAvailable) ∧
           i.undertakingToSignTransferDocuments)))
 
 def Rule58NoticeAndAffidavitCompliant (i : Rule58Interpleader) : Prop :=
   i.interpleaderNoticeDelivered →
     (i.noticeStatesNatureOfLiabilityOrPropertyOrClaim ∧
+      i.noticeCallsClaimantsToDeliverParticularsByStatedTime ∧
+      i.noticeStatesFurtherCourtApplicationDate ∧
+      i.noticeStatesApplicantWillApplyForLiabilityOrClaimValidityDecision ∧
       i.claimantsGivenAtLeastFifteenDaysToDeliverParticulars ∧
       i.courtApplicationDateAtLeastFifteenDaysAfterClaimsDue ∧
+      i.applicantAffidavitDeliveredWithInterpleaderNotice ∧
       i.applicantAffidavitClaimsNoInterestBeyondCosts ∧
       i.applicantAffidavitDeniesCollusion ∧
       i.applicantUndertakesToAbideByCourtDirections)
@@ -12011,19 +12025,23 @@ def Rule58ClaimantServiceDetailsCompliant (i : Rule58Interpleader) : Prop :=
     (i.claimantServiceAddressWithin25Kilometres ∧
       i.claimantServiceAddressSpecifiedSimultaneouslyWithParticulars ∧
       (i.claimantEmailAddressAvailable →
-        i.claimantEmailAddressSpecified))
+        (i.claimantEmailAddressSpecified ∧
+          i.serviceAcceptedAtClaimantEmailAddress)) ∧
+      i.serviceAcceptedAtClaimantPhysicalAddress
 
 def Rule58ClaimantDefaultRemedy (i : Rule58Interpleader) : Prop :=
   (i.claimantNoticeAndAffidavitDulyDelivered ∧
-    (¬ i.claimantDeliversParticularsInTime ∨
+    (¬ (i.claimantDeliversParticulars ∧ i.claimantDeliversParticularsInTime) ∨
       (i.claimantDeliversParticulars ∧
         ¬ i.claimantAppearsToSupportClaim))) →
-        i.courtMayBarClaimantForDefault
+        (i.courtMayBarClaimantAndPersonsClaimingUnderClaimant ∧
+          i.barOperatesAsAgainstApplicant)
 
 def Rule58CourtPowersAndStay (i : Rule58Interpleader) : Prop :=
   ((i.claimantDeliversParticulars ∧ i.claimantAppearsToSupportClaim) →
     (i.courtMayAdjudicateClaimAfterEvidence ∧
-      i.courtMayJoinClaimantAsDefendant ∧
+      (i.actionAlreadyCommencedInRespectOfSubjectMatter →
+        i.courtMayJoinClaimantAsDefendantInExistingAction) ∧
       i.courtMayStateSpecialCase ∧
       i.courtMayDismissIfImproper ∧
       i.courtMayMakeCostsAndExpensesOrder)) ∧
