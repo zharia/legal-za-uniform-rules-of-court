@@ -13813,6 +13813,28 @@ def Rule50CurrentHeadsCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop 
     (¬ a.eJusticeOperational →
       a.threeAdditionalCopiesOfEachHeadsFiledIfEJusticeUnavailable)
 
+theorem rule50_current_appellant_setdown_application_is_within_forty_days
+    (a : Rule50MagistratesAppealCurrent2026)
+    (h : Rule50CurrentSetDownCompliant a)
+    (hnoted : a.appealNoted)
+    (happellant : a.appellantAppliesForSetDown) :
+    a.daysFromNotingToAppellantSetDownApplication ≤ 40 := by
+  have hroute := (h.2.2.2.2 hnoted).1 happellant
+  exact hroute.1
+
+theorem rule50_current_respondent_fallback_is_before_sixty_days_and_in_like_manner
+    (a : Rule50MagistratesAppealCurrent2026)
+    (h : Rule50CurrentSetDownCompliant a)
+    (hnoted : a.appealNoted)
+    (hrespondent : a.respondentAppliesForSetDown) :
+    a.daysFromNotingToRespondentSetDownApplication < 60 ∧
+      ¬ a.appellantAppliesForSetDown ∧
+      a.noticeToAllOtherParties ∧
+      (a.representativePhysicalAndEmailAddressProvided ∨
+        (a.unrepresentedResidentialAndPostalAddressProvided ∧
+          a.unrepresentedEmailProvidedIfAvailable)) := by
+  exact (h.2.2.2.2 hnoted).2.1 hrespondent
+
 theorem rule50_current_application_deems_appeal_prosecuted
     (a : Rule50MagistratesAppealCurrent2026)
     (h : Rule50CurrentSetDownCompliant a)
