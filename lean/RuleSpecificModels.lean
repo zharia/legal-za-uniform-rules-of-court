@@ -11422,18 +11422,25 @@ def Rule55SummonsIssuerAuthorised (p : Rule55CircuitCourtProcess) : Prop :=
   | .magistratesCourtClerkOfDistrict => ¬ p.circuitRegistrarAtPlaceOfSitting
   | .clerkToJudgeInCircuitCourt => ¬ p.circuitRegistrarAtPlaceOfSitting
 
+def Rule55ProcessDateSignatureAndDirectionCompliant
+    (p : Rule55CircuitCourtProcess) : Prop :=
+  p.processDatedOnIssue ∧
+    p.processSignedByIssuingOfficer ∧
+    p.processDirectedToSheriff
+
 def Rule55SummonsProcessCompliant (p : Rule55CircuitCourtProcess) : Prop :=
   p.processSummonsAccusedOrWitness ∧
     Rule55SummonsIssuerAuthorised p ∧
     p.processMayBeIssuedRegardlessOfCourtDateAppointment ∧
-    p.processDatedOnIssue ∧
-    p.processSignedByIssuingOfficer ∧
+    Rule55ProcessDateSignatureAndDirectionCompliant p ∧
     (p.processForAttorneyGeneralOrDeputyAsWitness ∨
-      p.processEndorsedByPersonSuingItOut) ∧
-    p.processDirectedToSheriff
+      p.processEndorsedByPersonSuingItOut)
 
 def Rule55ArrestProcessCompliant (p : Rule55CircuitCourtProcess) : Prop :=
-  p.arrestAndBailProcess → p.arrestProcessIssuedByMagistrateOrJudge
+  p.arrestAndBailProcess →
+    (p.arrestProcessIssuedByMagistrateOrJudge ∧
+      Rule55ProcessDateSignatureAndDirectionCompliant p ∧
+      p.processEndorsedByPersonSuingItOut)
 
 def Rule55WarrantListTransmissionCompliant
     (p : Rule55CircuitCourtProcess) : Prop :=
@@ -11456,7 +11463,8 @@ def Rule55FineReturnCompliant (p : Rule55CircuitCourtProcess) : Prop :=
       p.fineReturnIncludesPartyNames ∧
       p.fineReturnIncludesFineAmounts ∧
       p.fineReturnIncludesDateImposed ∧
-      p.fineReturnIncludesDateWarrantDelivered ∧
+      (p.fineParticularsAndWarrantDeliveredToSheriff →
+        p.fineReturnIncludesDateWarrantDelivered) ∧
       p.fineReturnIncludesRemissionExtent ∧
       p.fineReturnIncludesPaidWithoutWarrantStatus)
 
