@@ -691,3 +691,8 @@ The Rule 1B(6) hard-copy predicate also enforces consistency between the scanned
 
 
 Rule 1B(6)(a)–(d) hard-copy duty separation passed Lean and unfinished-proof checks in [run #52416196611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416196611), commit `d33c760d462f75c6d5bf3c8a93ebf4e08b7851fe`. Provenance, source baseline and semantic register Pages checks passed in runs #52416214980, #52416238809 and #52416245680. The subsequent scanned/uploaded-state equivalence invariant remains under validation.
+
+
+## Rule 1B(12) and (15) trigger/modality correction — 29 December 2026
+
+Rule 1B(12) conventional fallback is now triggered only by a technical problem that prevents uploading or delivery. Rule 1B(15) is represented as permission to adjudicate through e-Justice, subject to any court direction otherwise; it is not treated as a mandatory adjudication method, and the court's direction is not restricted to conventional adjudication. Boundary examples cover non-blocking failures and the permission exception. Source: GN R.6975/2025, GG 53897, pp. 26–27. No declaration count change (3,018). Validation pending.
