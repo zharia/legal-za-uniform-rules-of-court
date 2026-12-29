@@ -1179,3 +1179,7 @@ The Rule 50 address-particulars correction passed the seven-module Lean build in
 ## 29 December 2026 — Rule 54 indictment workflow increment
 
 The Rule 54(1), (3)–(4) workflow now has a canonical positive fixture, a theorem deriving writ/notice/sheriff-delivery/per-accused-copy obligations, and four negative regression witnesses. The writ issuer remains separately typed from the trial-notice and sheriff-delivery actors. Code commits `efd04edbb1cb0a82504a9aa62aa765aee7d3a33c` and `1f12809bd1898c1146c0ca8d76092de7902ee435`; provenance `4260be826c89dab7bca0b4664cf95303934d979e`; exact count guard `4b2872745a287ec440c9db4bfd513f011c420c18`; inventory 3,197. Pages/count validation passed #52528760036; Lean pending #52528868035. Rule 54 remains Partial.
+
+## 29 December 2026 — Rule 54(10) discretionary order boundary
+
+Corrected the change-of-trial-place model so application validity (notice and authorised applicant) is distinct from the court's optional order. A valid application may be declined; an actual order requires an application and the court's power. Added a declined-application fixture, a named theorem and five positive/negative witnesses. Code `66057a8816a8b8d0d3cccfeac8d17a007e7470a3`; provenance `bf03b295fffa4e9f28673727597528418698bd91`; exact-count guard `5903fc6e09d07313576a1f426edef1c8e7d24123`; inventory 3,199. Lean #52529177770 and Pages/provenance/count checks pending. Rule 54 remains Partial.
