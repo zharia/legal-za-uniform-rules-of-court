@@ -8478,10 +8478,12 @@ theorem rule37_minutes_must_be_filed_twenty_five_days_before_trial
 
 structure Rule38WitnessSubpoena where
   witnessRequiredAtTrial : Prop
-  subpoenaContainsNoMoreThanFourNames : Prop
+  issuedFromRegistrarOffice : Prop
+  numberOfWitnessesNamed : Nat
   substantiallyInForm16 : Prop
   sheriffServesUnderRule4 : Prop
   documentOrThingSpecifiedForProduction : Prop
+  productionRequiredAtTrial : Prop
   documentSubpoenaSubstantiallyInForm16A : Prop
   documentLodgedWithRegistrarWithinTenDays : Prop
   privilegeClaimed : Prop
@@ -8491,27 +8493,34 @@ structure Rule38WitnessSubpoena where
   thingMadeAvailableForInspection : Prop
   thingInspectionConditionsSetByRegistrar : Prop
   partiesNotifiedWithinFiveDaysOfWhereaboutsNotice : Prop
+  inspectionAndCopyingOrPhotographingCompleted : Prop
   producedDocumentOrThingReturnedAfterInspection : Prop
 
 def Rule38WitnessSubpoenaCompliant (s : Rule38WitnessSubpoena) : Prop :=
-  s.witnessRequiredAtTrial ∧ s.subpoenaContainsNoMoreThanFourNames ∧
+  s.witnessRequiredAtTrial ∧ s.issuedFromRegistrarOffice ∧
+    1 ≤ s.numberOfWitnessesNamed ∧ s.numberOfWitnessesNamed ≤ 4 ∧
     s.substantiallyInForm16 ∧ s.sheriffServesUnderRule4
 
 def Rule38DocumentProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
-  s.documentOrThingSpecifiedForProduction ∧
+  s.documentOrThingSpecifiedForProduction ∧ s.productionRequiredAtTrial ∧
     s.documentSubpoenaSubstantiallyInForm16A ∧
     (s.privilegeClaimed ∨
       (s.documentLodgedWithRegistrarWithinTenDays ∧
         s.registrarSetsInspectionAndCopyConditions ∧
-        s.otherPartiesNotifiedWithinFiveDaysOfLodgement))
+        s.otherPartiesNotifiedWithinFiveDaysOfLodgement)) ∧
+    (s.inspectionAndCopyingOrPhotographingCompleted →
+      s.producedDocumentOrThingReturnedAfterInspection)
 
 def Rule38ThingProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
-  s.documentOrThingSpecifiedForProduction ∧
+  s.documentOrThingSpecifiedForProduction ∧ s.productionRequiredAtTrial ∧
+    s.documentSubpoenaSubstantiallyInForm16A ∧
     (s.privilegeClaimed ∨
       (s.thingWhereaboutsProvidedWithinTenDays ∧
         s.thingMadeAvailableForInspection ∧
         s.thingInspectionConditionsSetByRegistrar ∧
-        s.partiesNotifiedWithinFiveDaysOfWhereaboutsNotice))
+        s.partiesNotifiedWithinFiveDaysOfWhereaboutsNotice)) ∧
+    (s.inspectionAndCopyingOrPhotographingCompleted →
+      s.producedDocumentOrThingReturnedAfterInspection)
 
 structure Rule38AffidavitEvidence where
   evidenceOrdinarilyOral : Prop
@@ -8562,7 +8571,7 @@ def Rule38AudiovisualOrderCompliant (a : Rule38AudiovisualEvidence) : Prop :=
 theorem rule38_subpoena_may_name_no_more_than_four_witnesses
     (s : Rule38WitnessSubpoena)
     (h : Rule38WitnessSubpoenaCompliant s) :
-    s.subpoenaContainsNoMoreThanFourNames := h.2.1
+    s.numberOfWitnessesNamed ≤ 4 := h.2.2.2.2.1
 
 theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination
     (e : Rule38AffidavitEvidence)
