@@ -710,3 +710,6 @@ Rule 1B(15)'s permission-modality correction passed Lean in [run #52416577488](h
 ## Rule 37A(7)(a)(ii) conference-mode notice — 29 December 2026
 
 The notice model now requires the registrar's notice to state whether the case-management conference will use the conventional method or the e-Justice system. The judge's separate subrule (9)(b)(i) discretion to dispense with one or all appearances remains discretionary. Two regression examples cover the notice trigger and missing-mode failure. Source: GN R.6975/2025, GG 53897, p. 29. No declaration count change (3,018); provenance references refreshed. Validation pending.
+
+
+The Rule 37A conference notice now carries an optional typed mode value, requiring a specified conventional or e-Justice method when the notice is required. Positive/negative tests also demonstrate that the judge may or may not exercise the appearance-dispensation discretion; neither choice is made universally mandatory. Code commit `929a1749754430cc6628bd699e36d526b68e9b5e`; validation pending.
