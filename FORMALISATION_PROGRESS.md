@@ -1,3 +1,12 @@
+## Rule 18 — exclusive signature-route correction (29 December 2026)
+
+- [x] Corrected `Rule18SignatureCompliant` so the joint advocate/attorney, sole right-of-appearance attorney and personal-party routes are mutually exclusive; the summons exception remains unchanged.
+- [x] Added negative regression rejecting simultaneous joint and sole-attorney signature routes, plus a positive regression accepting the exclusive sole-attorney route.
+- [x] Refreshed all RuleSpecificModels declaration source line references in `LEAN_MODEL_PROVENANCE.md`; the named declaration inventory remains 3,631 because the existing definition was corrected in place and the new regression examples are anonymous.
+- [ ] Confirm integrated Lean build in run [#52618619503](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52618619503).
+- [ ] Run Pages/provenance source consistency after the refreshed line map.
+- **Rule 18 remains Partial.** Contract-field granularity, multiple-claimant birth dates, exhaustive Rule 18(12) coverage and complete clause-level adversarial tests remain open.
+
 ## Rules 17–18 — source-bounded clause audits and model gap classification (29 December 2026)
 
 - [x] Re-read the complete Rule 17 text at `Uniform-Rules-of-Court.md:1560–1633`, including the amendment annotations printed there; admitted no authority outside the source documentation.
