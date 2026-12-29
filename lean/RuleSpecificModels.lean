@@ -9685,12 +9685,13 @@ def Rule31ConfessionJudgmentApplication (c : Rule31ConfessionFacts) : Prop :=
     (c.confessionFurnishedToPlaintiff ∧
       c.writtenApplicationThroughRegistrarToJudge)
 
-theorem rule31_confession_requires_personal_signature_and_independent_verification
+theorem rule31_confession_requires_actual_confession_personal_signature_and_independent_verification
     (c : Rule31ConfessionFacts)
     (h : Rule31ConfessionPermitted c) :
-    c.defendantPersonallySignsConfession ∧
+    c.defendantConfessesWholeOrPart ∧ c.defendantPersonallySignsConfession ∧
       (c.witnessedByDefendantAttorneyNotPlaintiffAttorney ∨
-        c.alternativelyVerifiedByAffidavit) := ⟨h.2.1, h.2.2⟩
+        c.alternativelyVerifiedByAffidavit) :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
 
 structure Rule31DefaultJudgmentFacts where
   claimIsNotDebtOrLiquidatedDemand : Prop
