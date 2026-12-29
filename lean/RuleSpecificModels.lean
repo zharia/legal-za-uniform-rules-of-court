@@ -8599,6 +8599,17 @@ example : Rule28WithinCourtDays 2 10
     { year := 2026, month := 2, day := 17 } = false := by
   native_decide
 
+def rule29TrialNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 29 2 10
+    "date registrar notifies the party that applied for the trial date"
+
+def Rule29TrialNoticeDateTimely
+    (notificationDate noticeDeliveryDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays rule29TrialNoticeDeadlineSpecification
+      notificationDate noticeDeliveryDate with
+  | some countedDays => decide (countedDays ≤ 10)
+  | none => false
+
 structure Rule29PleadingsClosureFacts where
   partiesJoinedIssueWithoutNewMatter : Prop
   lastDayForFurtherPleadingElapsedWithoutFiling : Prop
@@ -8610,7 +8621,8 @@ structure Rule29PleadingsClosureFacts where
   trialDateAllocatedByRegistrar : Prop
   registrarInformsAllParties : Prop
   partyAppliedForTrialDate : Prop
-  daysAfterRegistrarNotification : Nat
+  registrarNotificationDate : GregorianDate
+  trialSetDownNoticeDeliveryDate : GregorianDate
   applicantDeliversTrialSetDownNoticeToAllParties : Prop
 
 def Rule29PleadingsClosed (p : Rule29PleadingsClosureFacts) : Prop :=
@@ -8624,7 +8636,7 @@ def Rule29TrialNoticeCompliant (p : Rule29PleadingsClosureFacts) : Prop :=
   p.trialDateAllocatedByRegistrar →
     (p.registrarInformsAllParties ∧
       (p.partyAppliedForTrialDate →
-        (p.daysAfterRegistrarNotification ≤ 10 ∧
+        (Rule29TrialNoticeDateTimely p.registrarNotificationDate p.trialSetDownNoticeDeliveryDate = true ∧
           p.applicantDeliversTrialSetDownNoticeToAllParties)))
 
 def Rule29WrittenAgreementClosureCompliant
@@ -8643,8 +8655,18 @@ theorem rule29_trial_setdown_notice_due_within_ten_days
     (h : Rule29TrialNoticeCompliant p)
     (hallocated : p.trialDateAllocatedByRegistrar)
     (hparty : p.partyAppliedForTrialDate) :
-    p.daysAfterRegistrarNotification ≤ 10 :=
+    Rule29TrialNoticeDateTimely p.registrarNotificationDate p.trialSetDownNoticeDeliveryDate = true :=
   (h hallocated).2 hparty |>.1
+
+example : Rule29TrialNoticeDateTimely
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 16 } = true := by
+  native_decide
+
+example : Rule29TrialNoticeDateTimely
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
 
 structure Rule30IrregularProceedingRemedy where
   irregularOrImproperStepTaken : Prop
