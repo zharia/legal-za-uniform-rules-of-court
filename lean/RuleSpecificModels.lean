@@ -7119,6 +7119,30 @@ theorem rule11_consolidated_actions_proceed_as_one
       a.Rule10JoinderPrinciplesAppliedMutatisMutandis :=
   h.2.2.2 horder
 
+
+
+theorem rule11_missing_notice_precludes_valid_consolidation
+    (a : Rule11ConsolidationApplication)
+    (hnoNotice : ¬ a.noticeToAllInterestedParties) :
+    ¬ Rule11ValidConsolidation a := by
+  intro h
+  exact hnoNotice h.2.2.1
+
+theorem rule11_consolidation_order_requires_judicial_convenience
+    (a : Rule11ConsolidationApplication)
+    (h : Rule11ValidConsolidation a)
+    (horder : a.courtOrdersConsolidation) :
+    a.consolidationAppearsConvenientToCourt :=
+  (h.2.2.2 horder).1
+
+theorem rule11_no_consolidation_order_without_convenience
+    (a : Rule11ConsolidationApplication)
+    (h : Rule11ValidConsolidation a)
+    (hnotConvenient : ¬ a.consolidationAppearsConvenientToCourt) :
+    ¬ a.courtOrdersConsolidation := by
+  intro horder
+  exact hnotConvenient (rule11_consolidation_order_requires_judicial_convenience a h horder)
+
 /-! ## Rule 12 — intervention at any stage on notice -/
 
 structure Rule12InterventionApplication where
