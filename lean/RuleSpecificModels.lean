@@ -12060,7 +12060,9 @@ theorem rule58_claimant_particulars_minimum_period_is_fifteen_days
     (h : Rule58NoticeAndAffidavitCompliant i)
     (hNotice : i.interpleaderNoticeDelivered) :
     i.claimantsGivenAtLeastFifteenDaysToDeliverParticulars :=
-  (h hNotice).2.1
+  by
+    rcases h hNotice with ⟨_, _, _, _, h15, _, _, _, _, _⟩
+    exact h15
 
 theorem rule58_execution_interpleader_treats_sheriff_as_applicant
     (i : Rule58Interpleader)
