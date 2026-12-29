@@ -1837,3 +1837,16 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added a substantive Rule 49(9) practitioner authority: *Eye Site Gauteng Incorporated v Stanley & De Kock Optometrists Incorporated* [2012] ZAWCHC 103, paras [39]–[51]. The court distinguished the duty to exclude formal/immaterial material from the separate written-consent omission mechanism; rejected mere potential relevance as a basis to include documents; treated conscientious record curation as counsel's duty; and imposed personal attorney-and-own-client costs for unnecessary record preparation. This is a case-law lead and application note, not an exhaustive precedent review.
 
 - [x] Further tightened Rule 49(1)(a)–(b): if leave is requested at the time of judgment/order, its grounds must be stated then; otherwise the later application must state its grounds and meet the correct 15-day trigger. Added a negative witness for an at-judgment request without grounds. This final refinement is in commit `4481d835ca9260f4c557418452ee436b19efb042`; its namespace correction is in `57972bf5b90b19272f564b793ae4fc7dfcda463`, and the corrected source and all Rule 49 witnesses passed the seven-module Lean build and unfinished-proof guard in [#751](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50539121933), so this last refinement is not yet marked validated.
+
+
+### 29 December 2026 — Rule 1B(17) sheriff exception regression
+
+A further review of the already-recorded GN R.6975/2025 Rule 1B(17) source note exposed a residual defect in the service predicate: the non-registered-user branch required conventional service and simultaneous proof even where service was effected by the sheriff. The Rule expressly excludes sheriff service from that conventional-method/proof condition.
+
+- Split the combined `sheriffServiceOrCourtOrderedMethod` flag into distinct `sheriffService` and `serviceMethodOrderedByCourt` facts.
+- Registered-user service through the system is required only where both parties are registered and service is neither by sheriff nor by a court-ordered method.
+- For a matter involving an unregistered party, conventional service and simultaneous filing of proof are required only where service is not by the sheriff. The court-ordered-method exception is not incorrectly imported into this separate paragraph (b) route.
+- Added four executable regression examples: unregistered-party sheriff service without conventional proof; non-sheriff conventional service with simultaneous proof; rejection of non-sheriff service without simultaneous proof; and the registered-user court-ordered-method exception.
+- No new named Lean declarations were added; the declaration inventory remains 3,017. Provenance line offsets after the changed structure move by one line only, within the current guard's tolerance.
+- Controlling source pointer: the Rule 1B(17) service-channel fidelity note in `docs/CURRENT_RULE_SOURCE_BASELINE.md`, recording GN R.6975/2025, GG 53897, pp. 26–27. No authority outside the repository's Uniform Rules source documentation was introduced.
+- Lean and Pages validation for commit `c56063d7bb7fb50a8d517e97814cf81464c01f6d` is pending.
