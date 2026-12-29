@@ -440,16 +440,14 @@ theorem rule54_form16b_alignment_requires_dpp_contact_supplement
     (a : Rule54Form16BAlignment2026)
     (h : ValidRule54Form16BAlignment2026 a) :
     a.dppContactSupplementProvided := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hDpp, _, _⟩
-  exact hDpp
+  exact h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem rule54_form16b_alignment_requires_coordinator_contact_when_audiovisual_authorised
     (a : Rule54Form16BAlignment2026)
     (h : ValidRule54Form16BAlignment2026 a)
     (ha : a.subpoena.courtAuthorisedAudiovisualTestimony) :
     a.audiovisualCoordinatorContactSupplementProvided := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hav⟩
-  exact (hav ha).1
+  exact (h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 ha).1
 
 example : ValidRule54Form16BAlignment2026
     rule54Form16BAlignmentFixture := by
