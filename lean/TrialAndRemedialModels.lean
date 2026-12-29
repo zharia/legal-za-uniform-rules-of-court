@@ -2234,6 +2234,80 @@ theorem rule64_permission_does_not_compel_authorisation :
   · simp [RegistrarMayDestroyDocuments]
   · simp [Rule64DestructionAuthorised, RegistrarMayDestroyDocuments]
 
+/-! ## Rule 64A — transfer of criminal proceedings records -/
+
+/-- Rule 64A applies to records of minutes of evidence and proceedings in
+    criminal cases. Thirty years after disposal, those records must be
+    transferred to an archives depot of the kind contemplated by section 5
+    of the Archives Act. The referenced Act is not supplemented from outside
+    the Uniform Rules source documentation. -/
+structure CriminalProceedingsArchiveTransfer where
+  criminalCase : Prop
+  recordsAreMinutesOfEvidenceAndProceedings : Prop
+  yearsSinceCaseDisposal : Nat
+  transferredToArchivesDepot : Prop
+  destinationIsSection5ArchivesDepot : Prop
+
+def Rule64AArchiveTransferRequired
+    (r : CriminalProceedingsArchiveTransfer) : Prop :=
+  (r.criminalCase ∧ r.recordsAreMinutesOfEvidenceAndProceedings ∧
+    r.yearsSinceCaseDisposal ≥ 30) →
+      (r.transferredToArchivesDepot ∧ r.destinationIsSection5ArchivesDepot)
+
+theorem rule64A_qualifying_records_must_be_transferred_after_thirty_years
+    (r : CriminalProceedingsArchiveTransfer)
+    (h : Rule64AArchiveTransferRequired r)
+    (hcriminal : r.criminalCase)
+    (hrecords : r.recordsAreMinutesOfEvidenceAndProceedings)
+    (hdisposed : r.yearsSinceCaseDisposal ≥ 30) :
+    r.transferredToArchivesDepot ∧ r.destinationIsSection5ArchivesDepot :=
+  h ⟨hcriminal, hrecords, hdisposed⟩
+
+example : Rule64AArchiveTransferRequired
+    ({ criminalCase := True
+       recordsAreMinutesOfEvidenceAndProceedings := True
+       yearsSinceCaseDisposal := 30
+       transferredToArchivesDepot := True
+       destinationIsSection5ArchivesDepot := True } :
+       CriminalProceedingsArchiveTransfer) := by
+  simp [Rule64AArchiveTransferRequired]
+
+example : ¬ Rule64AArchiveTransferRequired
+    ({ criminalCase := True
+       recordsAreMinutesOfEvidenceAndProceedings := True
+       yearsSinceCaseDisposal := 30
+       transferredToArchivesDepot := False
+       destinationIsSection5ArchivesDepot := True } :
+       CriminalProceedingsArchiveTransfer) := by
+  simp [Rule64AArchiveTransferRequired]
+
+example : ¬ Rule64AArchiveTransferRequired
+    ({ criminalCase := True
+       recordsAreMinutesOfEvidenceAndProceedings := True
+       yearsSinceCaseDisposal := 30
+       transferredToArchivesDepot := True
+       destinationIsSection5ArchivesDepot := False } :
+       CriminalProceedingsArchiveTransfer) := by
+  simp [Rule64AArchiveTransferRequired]
+
+example : Rule64AArchiveTransferRequired
+    ({ criminalCase := False
+       recordsAreMinutesOfEvidenceAndProceedings := True
+       yearsSinceCaseDisposal := 30
+       transferredToArchivesDepot := False
+       destinationIsSection5ArchivesDepot := False } :
+       CriminalProceedingsArchiveTransfer) := by
+  simp [Rule64AArchiveTransferRequired]
+
+example : Rule64AArchiveTransferRequired
+    ({ criminalCase := True
+       recordsAreMinutesOfEvidenceAndProceedings := True
+       yearsSinceCaseDisposal := 29
+       transferredToArchivesDepot := False
+       destinationIsSection5ArchivesDepot := False } :
+       CriminalProceedingsArchiveTransfer) := by
+  simp [Rule64AArchiveTransferRequired]
+
 /-! ## Rule 65 — commissioners -/
 
 structure ForeignCommissioner where
