@@ -1,3 +1,12 @@
+## Rule 10 joinder and costs — source fidelity correction (29 December 2026)
+
+- [x] Re-read Rule 10(1)–(5) in `Uniform-Rules-of-Court.md:1135–1191`; no external source used.
+- [x] Added `docs/RULE10_JOINDER_AUDIT.md`, recording the clause-by-clause requirements and the over-restriction in the former plaintiff-joinder predicate.
+- [x] Corrected the plaintiff entitlement gateway from “each plaintiff separately entitled” to the source's “any one or more”; added typed joint/joint-and-several/separate/alternative modes for both plaintiff and defendant joinder.
+- [x] Refined trial disposition to support judgment and absolution for different parties where appropriate; added explicit other-party joinder-cost recipient and one-paying-absolves-others conditions for both cost routes.
+- [ ] Integrated Lean build for commit `ea763df0755799ff3125c8b560f8a8d4487ec003` is queued; fix any errors, then update provenance and adversarial tests.
+- **Rule 10 remains Partial.** Amendment/version proof and independent review remain open.
+
 ## Rule 9 repeal tombstone — historical disposition (29 December 2026)
 
 - [x] Confirmed the supplied transcription contains only the Rule 9 heading and repeal annotation: GN 992 in G. 35932, effective 1 January 2013.
