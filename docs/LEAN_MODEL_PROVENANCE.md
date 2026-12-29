@@ -3494,7 +3494,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule1b_rejected_document_resubmission_is_one_day (L13690)
 **Proof boundary:** models system scope, registered-user responsibilities, PDF and non-PDF filing, hyperlink integrity, hard-copy retention, size segmentation and image quality, exhibit handling, pre-existing proceedings, filing-time and outage fallback, rejection/resubmission, service methods, service-desk functions and electronic adjudication. Full operational rollout schedules, all system-specific technical limits, every exception and all service/deemed-service combinations require further primary-source and implementation verification.
 ### lean/RuleSpecificModels.lean — Rule 68 — sheriff tariff and taxation
-**Declarations:** 8  
+**Declarations:** 11  
 **Rule/source references:** [Rule 68, Uniform Rules of Court, source transcription lines 6039–6130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6039-L6130).
 - structure Rule68SheriffTariffApplication (L13290)
 - def Rule68InFormaPauperisServiceCompliant (L13307)
@@ -3503,6 +3503,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule68SheriffAccountTaxationTimely (L13323)
 - theorem rule68_in_forma_pauperis_service_fee_is_not_chargeable (L13336)
 - theorem rule68_sheriff_fee_dispute_goes_to_taxing_officer (L13343)
+- inductive Rule68Item12ChargeKind (L13292)
+- structure Rule68Item12FeeClaim (L13299)
+- def Rule68Item12FeeClaimCompliant (L13307)
 **Proof boundary:** models in forma pauperis service-fee exemption (while preserving necessary disbursements), least-expensive method with stated exceptions, taxing-officer determination of disputed/unlisted charges, and the 90-day taxation request period. The full current sheriff tariff schedule and all fee item exceptions remain to be formalised.
 - theorem rule68_sheriff_account_taxation_request_within_ninety_days (L13328)
 ### lean/RuleSpecificModels.lean — Current 2026 appellate models for Rules 49–52
