@@ -15352,10 +15352,11 @@ theorem rule41a_plaintiff_notice_requires_form27_and_concise_reasons
 theorem rule41a_defendant_notice_requires_form27_and_concise_reasons
     (n : Rule41AMediationElectionNotice2025)
     (h : ValidRule41AMediationElectionNotice2025 n)
+    (hnew : n.newActionOrApplication)
     (hnoturgentdispense : ¬ n.courtDispensesWithNoticeRequirements) :
     n.defendantNoticeSubstantiallyForm27 ∧
       n.defendantNoticeReasonsClearlyAndConciselyStated := by
-  have hn := h.1 ⟨n.newActionOrApplication, hnoturgentdispense⟩
+  have hn := h.1 ⟨hnew, hnoturgentdispense⟩
   exact ⟨hn.2.2.2.2.2.2.2.2.1, hn.2.2.2.2.2.2.2.2.2.1⟩
 
 
