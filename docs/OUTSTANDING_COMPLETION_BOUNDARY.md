@@ -1221,3 +1221,7 @@ Rule 62's negative witness for unsuitable reproduction paper was moved after the
 ## 29 December 2026 — Rule 54/Form 16B alignment validation
 
 The six-declaration Form 16B alignment model links all 39 catalogue fields to the Rule 54 subpoena predicate and requires separate DPP and conditional audiovisual-coordinator contact supplements, plus conditional child-witness, substitute-service and affixing details. Lean passed #52535776161 and exact provenance/source consistency/Pages/browser checks passed #52536181606. Rule 54 remains Partial: complete historical source/version proof, service and return edge cases, legal interpretation of the Rule/Form mismatch and independent review remain open.
+
+## 29 December 2026 — Rule 62 reproduced-document route validated
+
+Rule 62(2) now models both permanent-ink printing/typewriting and the express clear/legible reproduction-on-suitable-paper route. Non-exhibit/facsimile documents separately require legibility, good-quality paper, A4 and one-sided format. Positive/negative regression witnesses cover reproduced documents, unsuitable paper and the good-quality-paper condition. Seven-module Lean passed #52535776161; exact 3,207-declaration provenance/source consistency/Pages/browser checks passed #52536360411. Rule 62 remains Partial pending full source/version, electronic-document and independent review.
