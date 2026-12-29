@@ -9131,16 +9131,27 @@ theorem rule28_affected_party_retains_rule23_and_rule30_routes
 theorem rule28_notice_requires_particulars_and_ten_day_objection_period
     (a : Rule28AmendmentProcedure)
     (h : Rule28NoticeCompliant a) :
-    ¬ a.documentIsSwornStatement ∧ a.noticeToAllOtherParties ∧
-      a.particularsOfAmendmentFurnished ∧ a.objectionPeriodTenDays ∧
-      a.noticeStatesObjectionConsequence := h
+    ¬ a.documentIsSwornStatement ∧ a.documentFiledInProceedings ∧
+      a.noticeToAllOtherParties ∧ a.particularsOfAmendmentFurnished ∧
+      a.objectionPeriodTenDays ∧ a.noticeStatesObjectionConsequence := h
 
 theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days
     (a : Rule28AmendmentProcedure)
     (h : Rule28UnopposedAmendmentPermitted a)
     (hno : Rule28ConsentDeemed a) :
-    Rule28WithinExpiry (rule28UnopposedAmendmentExpiry a.objectionPeriodExpiryDate) a.amendmentEffectedDate = true :=
+    Rule28WithinExpiry
+      (rule28UnopposedAmendmentExpiry (rule28ObjectionExpiry a.noticeDeliveryDate))
+      a.amendmentEffectedDate = true :=
   h hno
+
+theorem rule28_effected_amendment_requires_delivery_of_each_relevant_page
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28AmendedPagesDeliveryCompliant a)
+    (heffected : a.amendmentActuallyEffected) :
+    (a.courtOtherwiseDirectsPageDelivery →
+        a.courtDirectedPageDeliveryComplied) ∧
+      (¬ a.courtOtherwiseDirectsPageDelivery → a.allRelevantAmendedPagesDelivered) :=
+  h heffected
 
 example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, day := 2 })
     { year := 2026, month := 2, day := 16 } = true := by
