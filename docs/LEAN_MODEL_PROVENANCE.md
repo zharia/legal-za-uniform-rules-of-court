@@ -4616,19 +4616,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 13  
 **Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 
-- structure Rule50AppealProsecutionAndCrossAppeal2026 (L19831)
-- def ValidRule50AppealProsecutionAndCrossAppeal2026 (L19842)
-- theorem rule50_appeal_not_prosecuted_within_sixty_days_lapses (L19866)
-- theorem rule50_prosecution_of_appeal_prosecutes_noted_cross_appeal (L19875)
-- theorem rule50_cross_appeal_lapses_after_twenty_days_without_hearing_application (L19884)
-- theorem rule50_timely_cross_appeal_hearing_application_preserves_cross_appeal (L19895)
-- structure Rule50HearingAllocationAndReciprocalSetDown2026 (L19903)
-- def ValidRule50HearingAllocationAndReciprocalSetDown2026 (L19917)
-- theorem rule50_registrar_must_wait_for_record_compliance_before_setdown (L19933)
-- theorem rule50_hearing_date_requires_forty_days_or_written_consent (L19940)
-- theorem rule50_setdown_notice_requires_twenty_days_to_parties_and_clerk (L19948)
-- theorem rule50_appeal_setdown_notice_also_sets_down_pending_cross_appeal (L19956)
-- theorem rule50_cross_appeal_setdown_notice_also_sets_down_pending_appeal (L19964)
+- structure Rule50AppealProsecutionAndCrossAppeal2026 (L19832)
+- def ValidRule50AppealProsecutionAndCrossAppeal2026 (L19843)
+- theorem rule50_appeal_not_prosecuted_within_sixty_days_lapses (L19867)
+- theorem rule50_prosecution_of_appeal_prosecutes_noted_cross_appeal (L19876)
+- theorem rule50_cross_appeal_lapses_after_twenty_days_without_hearing_application (L19885)
+- theorem rule50_timely_cross_appeal_hearing_application_preserves_cross_appeal (L19896)
+- structure Rule50HearingAllocationAndReciprocalSetDown2026 (L19904)
+- def ValidRule50HearingAllocationAndReciprocalSetDown2026 (L19918)
+- theorem rule50_registrar_must_wait_for_record_compliance_before_setdown (L19934)
+- theorem rule50_hearing_date_requires_forty_days_or_written_consent (L19941)
+- theorem rule50_setdown_notice_requires_twenty_days_to_parties_and_clerk (L19949)
+- theorem rule50_appeal_setdown_notice_also_sets_down_pending_cross_appeal (L19957)
+- theorem rule50_cross_appeal_setdown_notice_also_sets_down_pending_appeal (L19965)
 
 **Proof boundary:** adds the 60-day appeal prosecution/lapse condition; the automatic prosecution of a duly noted cross-appeal when the main appeal is prosecuted; the 20-day post-lapse cross-appeal hearing-date preservation route; the registrar's prohibition on assigning a hearing date before Rule 50(7)(a)–(c) compliance; the 40-day minimum hearing lead time subject to written consent of all parties; the 20-day written set-down notice to parties and originating clerk; and reciprocal set-down effect for a pending appeal/cross-appeal. This is a source-bounded extension, not completion of Rule 50: record-content/version branches, heads-of-argument edges, urgent directions, full historical amendment proof, integrated date tests and independent review remain open.
 
@@ -4643,11 +4643,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule50_offline_record_requires_two_registrar_copies (L20192)
 - theorem rule50_additional_offline_copies_require_registrar_request_and_judge_count (L20199)
 - structure Rule50RecordOmissionAndSpecialCase2026 (L20208)
-- def ValidRule50RecordOmissionAndSpecialCase2026 (L20223)
-- theorem rule50_merits_affecting_formal_documents_cannot_be_omitted (L20239)
-- theorem rule50_other_record_omissions_require_no_merits_bearing_and_filed_written_consent (L20247)
-- theorem rule50_court_may_require_entire_original_record (L20256)
-- theorem rule50_special_case_requires_exclusive_point_of_law_and_party_agreement (L20263)
+- def ValidRule50RecordOmissionAndSpecialCase2026 (L20224)
+- theorem rule50_merits_affecting_formal_documents_cannot_be_omitted (L20242)
+- theorem rule50_other_record_omissions_require_no_merits_bearing_and_filed_written_consent (L20250)
+- theorem rule50_court_may_require_entire_original_record (L20259)
+- theorem rule50_special_case_requires_exclusive_point_of_law_and_party_agreement (L20266)
 
 **Proof boundary:** models the substituted electronic/offline record delivery branches; the registrar-requested additional offline copies for appeals heard by more than two judges; completeness, index, certification and retained record-format requirements; omission of formal documents only where they do not affect the merits and with an omission list; written, signed and filed party consent for other omissions with no bearing on the appeal point; the court's power to require the entire original record; and the exclusive-point-of-law/party-agreement special-case route. This does not close the historical version chain, detailed positive/negative copy-count tests, the heads-of-argument/urgent-direction branches or independent review.
 
@@ -4656,14 +4656,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 8  
 **Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [GN R.6975/2025 current Rule 50 overlay](../AMENDMENT_REGISTER.md#L26); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 
-- structure Rule50HeadsOfArgument2026 (L20293)
-- def ValidRule50HeadsOfArgument2026 (L20302)
+- structure Rule50HeadsOfArgument2026 (L20296)
+- def ValidRule50HeadsOfArgument2026 (L20305)
 - theorem rule50_appellant_heads_and_authorities_due_fifteen_days_before_hearing (L20314)
 - theorem rule50_respondent_heads_and_authorities_due_ten_days_before_hearing (L20321)
 - theorem rule50_three_additional_heads_copies_required_when_ejustice_unavailable (L20328)
 - structure Rule50UrgentAppealDirection2026 (L20336)
-- def ValidRule50UrgentAppealDirection2026 (L20343)
-- theorem rule50_urgent_direction_requires_consultation_and_time_and_manner (L20349)
-- theorem rule50_non_merits_formal_documents_must_be_omitted (L20532)
+- def ValidRule50UrgentAppealDirection2026 (L20345)
+- theorem rule50_urgent_direction_requires_consultation_and_time_and_manner (L20353)
+- theorem rule50_non_merits_formal_documents_must_be_omitted (L20544)
 
 **Proof boundary:** captures the appellant's 15-day and respondent's 10-day heads/authorities delivery requirements; the three additional registrar copies for each party only when e-Justice is not operational; and the Judge President's discretionary urgent-treatment direction, conditioned on consultation and specification of disposal time and manner. This does not certify the full Rule 50 history or close the remaining integrated date, exception, source-image and independent-review work.
