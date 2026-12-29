@@ -24618,7 +24618,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       billDrawingBaseIsAllowedTaxedFees := True
       billDrawingFeeBaseAmountCents := 100000
       attorneyFeesAllowedOnTaxationCents := 100000
-      billDrawingFeeAmountHundredthsOfCent := 1100000 } := by
+      billDrawingFeeAmountHundredthsOfCent := 1100000
+      itemOneFeeClaimed := True
+      itemOneFeeAmountHundredthsOfCent := 3220000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
@@ -24674,7 +24676,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       billDrawingBaseIsChargedFeesWhenUntaxed := True
       billDrawingFeeBaseAmountCents := 200000
       attorneyFeesAsChargedInBillCents := 200000
-      billDrawingFeeAmountHundredthsOfCent := 2200000 } := by
+      billDrawingFeeAmountHundredthsOfCent := 2200000
+      itemOneFeeClaimed := True
+      itemOneFeeAmountHundredthsOfCent := 3220000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70SectionEBillDrawingFeeHundredthsOfCent,
     rule70AttorneyTariffRateCents, rule70MinimumBillFeeCents]
@@ -24690,7 +24694,9 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       billDrawingBaseIsAllowedTaxedFees := True
       billDrawingFeeBaseAmountCents := 100000
       attorneyFeesAllowedOnTaxationCents := 99999
-      billDrawingFeeAmountHundredthsOfCent := 1100000 } := by
+      billDrawingFeeAmountHundredthsOfCent := 1100000
+      itemOneFeeClaimed := True
+      itemOneFeeAmountHundredthsOfCent := 3220000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70SectionEBillDrawingFeeHundredthsOfCent]
 
