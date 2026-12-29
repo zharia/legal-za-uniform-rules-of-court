@@ -14757,7 +14757,9 @@ def ValidRule14IntegratedProceeding
   Rule14DissolutionContinuation p.core ∧
   Rule14DissolutionContinuationForAssociationMemberValid
     p.associationContinuation ∧
-  Rule14IntegratedProceedingCoherent p
+  Rule14IntegratedProceedingCoherent p ∧
+  (p.core.partnershipOrFirm =
+    (p.core.entity = .partnership ∨ p.core.entity = .firm))
 
 theorem rule14_integrated_proceeding_preserves_component_obligations
     (p : Rule14IntegratedProceeding)
@@ -14780,8 +14782,6 @@ theorem rule14_integrated_proceeding_preserves_component_obligations
     Rule14DissolutionContinuationForAssociationMemberValid
       p.associationContinuation ∧
     Rule14IntegratedProceedingCoherent p ∧
-    (p.core.partnershipOrFirm =
-      (p.core.entity = .partnership ∨ p.core.entity = .firm)) ∧
     (p.core.partnershipOrFirm =
       (p.core.entity = .partnership ∨ p.core.entity = .firm)) := h
 
@@ -14838,7 +14838,7 @@ theorem rule14_entity_kind_matches_partnership_or_firm_flag
     (h : ValidRule14IntegratedProceeding p) :
     p.core.partnershipOrFirm =
       (p.core.entity = .partnership ∨ p.core.entity = .firm) := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hkind⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hcoherent, hkind⟩
   exact hkind
 
 /-! Rule 68 tariff items 1 and 2: source-exact amount and exception tests. -/
