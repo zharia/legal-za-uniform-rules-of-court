@@ -14670,49 +14670,49 @@ example : Rule68Item12FeeClaimCompliant
     { kind := .registration, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 3200 } := by
-  decide
+  simp [Rule68Item12FeeClaimCompliant]
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .registration, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 3100 } := by
-  decide
+  simp [Rule68Item12FeeClaimCompliant]
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .service, units := 3, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 29700 } := by
-  decide
+  simp [Rule68Item12FeeClaimCompliant]
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 2, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 3200 } := by
-  decide
+  simp [Rule68Item12FeeClaimCompliant]
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 1, criminalProcess := False,
       documentMentionedOrAnnexed := True, multipleDocumentsSamePerson := False,
       amountCents := 1600 } := by
-  decide
+  simp [Rule68Item12FeeClaimCompliant]
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .separateDocument, units := 1, criminalProcess := True,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := False,
       amountCents := 1600 } := by
-  decide
+  simp [Rule68Item12FeeClaimCompliant]
 
 example : Rule68Item12FeeClaimCompliant
     { kind := .attemptedService, units := 4, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := True,
       amountCents := 7400 } := by
-  decide
+  simp [Rule68Item12FeeClaimCompliant]
 
 example : ¬ Rule68Item12FeeClaimCompliant
     { kind := .attemptedService, units := 4, criminalProcess := False,
       documentMentionedOrAnnexed := False, multipleDocumentsSamePerson := True,
       amountCents := 29600 } := by
-  decide
+  simp [Rule68Item12FeeClaimCompliant]
 
 end SouthAfricanUniformRules
 
