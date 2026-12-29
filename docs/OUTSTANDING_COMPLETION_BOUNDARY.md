@@ -1137,3 +1137,7 @@ Expanded Rule 55 to cover all eight subrules, including issuer/location constrai
 ## 29 December 2026 — Rule 55 all-eight-subrule validation
 
 The Rule 55 eight-subrule model, common process formalities and conditional warrant-date return passed Lean in [#52523140748](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52523140748). Exact provenance, source consistency, Pages and browser checks passed in [#52523413110](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52523413110). Current inventory: 3,183 declarations. Rule 55 remains Partial pending historical source-chain reconciliation, circuit practice interactions and independent review.
+
+## 29 December 2026 — Rule 55/56 Lean validation
+
+Rule 55's eight-subrule model and 21 branch witnesses passed Lean [#52523140748](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52523140748). Rule 56's optional police-service and Rule 39 criminal-evidence cross-application tests passed Lean [#52523126729](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52523126729). Exact inventory: 3,183 declarations. Pages/source/provenance validation remains pending after the exact-count correction.
