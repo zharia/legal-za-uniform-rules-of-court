@@ -1848,3 +1848,8 @@ The canonical RuleSpecificModels module now uses date-based Rule 1 clocks for Ru
 Rule 20(1)–(3) is represented in the canonical model with a debt/liquidated-demand and notice-receipt trigger, combined-summons exclusion, executable 15-court-day Gregorian deadline, required declaration contents and conditional separate statement of distinct claims. Fifteenth/sixteenth court-day and invalid-date regressions now exist. Eight canonical declarations are indexed in the provenance ledger.
 
 **Still open:** negative witnesses for each trigger/content omission; broader weekend, public-holiday, leap-year and cross-year fixtures; source proof for shared holiday inputs; the legacy supplementary model's reconciliation; and Gazette page-image/historical-version proof. Rule 20 remains Partial. Sources are limited to the Rule 20 and Rule 1 transcriptions and the inline amendment annotations in the repository source documentation.
+
+
+## Rules 22–24 additional closure — 29 December 2026
+
+Rule 22(5) now explicitly treats a delivered plea's failure to comply with subrules (2)–(3) as an irregular step. Rule 24(2) now models entitlement, leave, all four joinder modes and compliance with court-imposed terms, with leave classified as discretionary. Rule 24(5) now explicitly marks non-compliance of a delivered reconvention as an irregular step. Rule 23 strike-out relief is classified as discretionary subject to prejudice. Rule 30 remains an opaque internal cross-reference. Negative witnesses and full source/version proof remain open.
