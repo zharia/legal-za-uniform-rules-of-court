@@ -19724,4 +19724,40 @@ example : ¬ Rule49ACurrentAddressNoticeCompliant
     { rule49AWrittenArgumentFixture with daysFromLeaveToNotice := 11 } := by
   simp [Rule49ACurrentAddressNoticeCompliant, rule49AWrittenArgumentFixture]
 
+
+/-! ## Rule 49A(1)(b), (3) — record applicability and registrar set-down -/
+
+example : Rule49ACurrentRecordAndFeeCompliant rule49AWrittenArgumentFixture := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentRecordAndFeeCompliant
+    { rule49AWrittenArgumentFixture with
+      appealUnderSection3153ToFullCourt := True
+      registrarPreparesElectronicRecordCopy := False
+      stateReceivesElectronicRecordCopy := True
+      appellantPaysPrescribedFee := True
+      appellantReceivesElectronicRecordCopy := True } := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentRecordAndFeeCompliant
+    { rule49AWrittenArgumentFixture with
+      appealUnderSection3153ToFullCourt := True
+      registrarPreparesElectronicRecordCopy := True
+      stateReceivesElectronicRecordCopy := False
+      appellantPaysPrescribedFee := True
+      appellantReceivesElectronicRecordCopy := True } := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
+
+example : Rule49ACurrentSetDownCompliant rule49AWrittenArgumentFixture := by
+  simp [Rule49ACurrentSetDownCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentSetDownCompliant
+    { rule49AWrittenArgumentFixture with registrarAssignsHearingDate := False } := by
+  simp [Rule49ACurrentSetDownCompliant, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentSetDownCompliant
+    { rule49AWrittenArgumentFixture with
+      writtenNoticeToDppAndAppellantOrRepresentative := False } := by
+  simp [Rule49ACurrentSetDownCompliant, rule49AWrittenArgumentFixture]
+
 end SouthAfricanUniformRules
