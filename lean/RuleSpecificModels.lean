@@ -13323,16 +13323,15 @@ def Rule49ACurrentRecordResponsibility (a : Rule49ACriminalAppealCurrent2026) : 
   (¬ a.legalRepresentativeExists →
     a.dppEnsuresRecordAndExhibitsIfAppellantUnrepresented)
 
-theorem rule49a_current_unrepresented_notice_requires_dpp_and_registrar
+theorem rule49a_current_unrepresented_notice_may_be_sent_to_registrar_or_dpp
     (a : Rule49ACriminalAppealCurrent2026)
     (h : Rule49ACurrentAddressNoticeCompliant a)
     (hleave : a.leaveGrantedUnderSections316To319)
     (hunrepresented : ¬ a.legalRepresentativeExists) :
-    a.unrepresentedAppellantNotifiesRegistrar ∧
+    a.unrepresentedAppellantNotifiesRegistrar ∨
       a.unrepresentedAppellantNotifiesDpp := by
-  have hu := h hleave
-  have hunrep := hu.2 hunrepresented
-  exact ⟨hunrep.1, hunrep.2.1⟩
+  rcases h hleave with ⟨_, _, hunrepresentedRoute⟩
+  exact (hunrepresentedRoute hunrepresented).1
 
 structure Rule50MagistratesAppealCurrent2026 where
   appealNoted : Prop
@@ -13589,14 +13588,14 @@ theorem rule52_current_section319_record_has_one_certified_sca_copy
     (h : Rule52CurrentRecordTransmissionCompliant r)
     (hreserved : r.reservedQuestionUnderSection319) :
     r.oneCertifiedCopyToSupremeCourtOfAppealForSection319 :=
-  ((h.2.2 hreserved).1)
+  ((h.2.2.1 hreserved).1)
 
 theorem rule52_current_sections316_318_require_six_sca_copies
     (r : Rule52SupremeCourtAppealCurrent2026)
     (h : Rule52CurrentRecordTransmissionCompliant r)
     (happeal : r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318) :
     r.sixCopiesToSupremeCourtOfAppealForSections316Or318 :=
-  ((h.2.1 happeal).1).1
+  (h.2.1 happeal).1
 
 
 /-! ## Rule 52(1)(a)–(c) record-copy routes and incarceration regressions -/
