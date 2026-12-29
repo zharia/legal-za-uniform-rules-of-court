@@ -1866,3 +1866,8 @@ A further review of the already-recorded GN R.6975/2025 Rule 1B(17) source note 
 
 
 - [x] Rule 4A's multiple-channel/address-boundary examples and Rule 54's court-authorisation audiovisual examples passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52414335935](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414335935) on commit `ed49d4e534d53bff94340bab2edde79e122631b3`. The inventory remains 3,017 named declarations; no provenance declarations were added.
+
+
+### 29 December 2026 — Rule 1B registration-state consistency
+
+The Rule 1B(17) service predicate now also enforces that the two registration-state facts are mutually exclusive and exhaustive: both parties registered if and only if neither party is unregistered. This prevents contradictory or unclassified input states from bypassing both service-channel routes or activating both at once. Added a negative Lean witness for contradictory registration flags. The source is the existing Rule 1B(17)(a)–(b) text recorded in `docs/CURRENT_RULE_SOURCE_BASELINE.md`; no external authority was added. Code commit `0c7317581062a5c02c0e2bb02f6dc4e8990a0cdc`; Lean validation pending.
