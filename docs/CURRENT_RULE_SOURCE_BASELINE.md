@@ -164,8 +164,9 @@ The former Rule 54 in the 4 July 2025 base consolidation is superseded in full f
 - specifies personal and qualified substitute-recipient service, and permits affixing to the outer/principal door where premises are kept closed to prevent service;
 - requires service as near as possible between 07:00 and 19:00;
 - prescribes return-of-service, docket/registrar filing, subpoena content and audiovisual-link requirements;
+- permits a person committed for sentence under section 121 and indicted before the High Court to be brought up at any sitting for criminal business (a discretionary listing power);
 - regulates unpaid contempt-fine warrants; and
-- permits an application on notice by or for the DPP or accused to change the trial venue, with an appropriate court order.
+- permits an application on notice by or for the DPP or accused to change the trial venue; the court may make such order as it deems meet (discretionary power, not an automatic grant).
 
 The first implementation review found two fidelity issues and corrected them in the Lean model:
 
@@ -176,7 +177,7 @@ The first implementation review found two fidelity issues and corrected them in 
 
 The Form 16B source comparison has also been expanded without changing the working transcription: the Gazette form's audiovisual paragraph is phrased as though authorisation has been granted, whereas Rule 54(8)(d)(iv)–(e) makes the associated contact/link/proof duties conditional on court authorisation; the form's front-side affixing option does not repeat the Rule's closed-premises condition; its return section records prior unsuccessful attempts even though Rule 54(6)(b) does not expressly make prior failure a precondition; and the form records agreed e-mail/cellphone copy transmission as an additional return entry, not as a replacement for the Rule's service methods. These are transcription/source distinctions, not silently amended legal requirements. See `forms/FORM_16B_CRIMINAL_SUBPOENA.md`.
 
-The Rule 54/Form 16B alignment model now requires the exact 39-field catalogue, completion of the form's court/case/witness/production/rights/contact/receipt/return sections, child-witness guardian details, conditional substitute/affixing return details, a separate DPP-contact supplement, and a separate audiovisual-coordinator contact supplement when court-authorised. Positive and negative witnesses cover the DPP/AV contact mismatch and conditional service details. The remaining Rule 54 source-to-model audit must still check every proposition and exception against the complete Gazette pages, test all service-method/return edge cases and obtain independent legal review. This note does not declare the entire Rule 54 model independently legally validated.
+The Rule 54/Form 16B alignment model now requires the exact 39-field catalogue, completion of the form's court/case/witness/production/rights/contact/receipt/return sections, child-witness guardian details, conditional substitute/affixing return details, a separate DPP-contact supplement, and a separate audiovisual-coordinator contact supplement when court-authorised. Positive and negative witnesses cover the DPP/AV contact mismatch and conditional service details. Thirteen additional branch witnesses cover DPP/private indictment issuers and delivery costs, the section 121 sentence-listing power, the discretionary section 149 venue-change power, unpaid contempt-fine warrant execution, witness access to the original, agreed electronic-copy transmission, and the Circuit Court exception. The remaining Rule 54 source-to-model audit must still check every proposition and exception against the complete Gazette pages, test all service-method/return edge cases and obtain independent legal review. This note does not declare the entire Rule 54 model independently legally validated.
 
 ## Rule 49(13) primary-source proof note — GN R.7532/2026
 
