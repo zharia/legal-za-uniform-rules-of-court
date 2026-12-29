@@ -24049,4 +24049,135 @@ theorem rule70_attorney_tariff_fixed_units_are_source_exact :
   decide
 
 
+/-! ## Rule 70 appended tariff — variable, discretionary and bill-of-costs conditions -/
+
+def rule70FiveMinuteUnits (minutes : Nat) : Nat :=
+  (minutes + 4) / 5
+
+structure Rule70AttorneyTariffSpecialConditions where
+  travelOrWaitingFeeClaimed : Prop
+  travelOrWaitingTimeNecessarilySpent : Prop
+  taxingOfficerConsidersTravelOrWaitingFairAndReasonable : Prop
+  travelOrWaitingByAttorney : Prop
+  travelOrWaitingByCandidateAttorney : Prop
+  travelOrWaitingRatePerQuarterHourCents : Nat
+  conveyanceFeeClaimed : Prop
+  conveyanceNecessaryAndReasonable : Prop
+  necessaryTelephoneCallClaimed : Prop
+  telephoneCallWasNecessary : Prop
+  telephoneCallByAttorney : Prop
+  telephoneCallByCandidateAttorney : Prop
+  telephoneCallMinutes : Nat
+  telephoneActualCostCents : Nat
+  telephoneTimeChargeCents : Nat
+  telephoneTotalChargeCents : Nat
+  witnessExpensesAllowed : Prop
+  witnessExpensesFairAndReasonableAndDulyIncurred : Prop
+  witnessFeesAllowedOnTaxation : Prop
+  witnessPreparationFeeAllowed : Prop
+  courtOrderedWitnessPreparationFee : Prop
+  allInterestedPartiesConsentedToWitnessPreparationFee : Prop
+  sectionDUpliftClaimed : Prop
+  rule67A4aCostsOrderExists : Prop
+  sectionDUpliftAllowedAtTaxation : Prop
+  billDrawingFeeClaimed : Prop
+  billHasBeenTaxed : Prop
+  billDrawingPercentage : Nat
+  billDrawingBaseIsAllowedTaxedFees : Prop
+  billDrawingBaseIsChargedFeesWhenUntaxed : Prop
+  taxationAttendanceFeeClaimed : Prop
+  taxationFirstBracketRatePercent : Nat
+  taxationSecondBracketRatePercent : Nat
+  taxationBalanceRatePercent : Nat
+  taxationFirstBracketCapCents : Nat
+  taxationSecondBracketCapCents : Nat
+  thirdPartyDraftedBill : Prop
+  requiredBillCertificateAccompaniesBill : Prop
+  attorneyProperlyPerusedAndFoundBillCorrect : Prop
+  billDescriptionsConsistentWithNecessaryWorkTimeAndFigures : Prop
+  taxingOfficerRefusesToTaxBill : Prop
+  partyAndPartyBill : Prop
+  workNotDoneCharged : Prop
+  attorneyClientWorkChargedInPartyAndPartyBill : Prop
+  excessiveFeesCharged : Prop
+  taxedOffItemCount : Nat
+  totalBillItemCountIncludingExpenses : Nat
+  taxedOffAmountCents : Nat
+  totalBillAmountIncludingExpensesCents : Nat
+  remunerationUnderItemsOneAndTwoDenied : Prop
+  itemOneFeeClaimed : Prop
+  itemOneFeeAmountCents : Nat
+  itemTwoFeeClaimed : Prop
+  itemTwoFeeAmountCents : Nat
+
+def Rule70AttorneyTariffSpecialConditionsCompliant
+    (t : Rule70AttorneyTariffSpecialConditions) : Prop :=
+  (t.travelOrWaitingFeeClaimed →
+    (t.travelOrWaitingTimeNecessarilySpent ∧
+      t.taxingOfficerConsidersTravelOrWaitingFairAndReasonable ∧
+      ((t.travelOrWaitingByAttorney ∧
+          t.travelOrWaitingRatePerQuarterHourCents ≤ 41700) ∨
+        (t.travelOrWaitingByCandidateAttorney ∧
+          t.travelOrWaitingRatePerQuarterHourCents ≤ 13000)))) ∧
+  (t.conveyanceFeeClaimed → t.conveyanceNecessaryAndReasonable) ∧
+  (t.necessaryTelephoneCallClaimed →
+    (t.telephoneCallWasNecessary ∧
+      ((t.telephoneCallByAttorney ∧
+          t.telephoneTimeChargeCents =
+            rule70FiveMinuteUnits t.telephoneCallMinutes * 14000) ∨
+        (t.telephoneCallByCandidateAttorney ∧
+          t.telephoneTimeChargeCents =
+            rule70FiveMinuteUnits t.telephoneCallMinutes * 4300)) ∧
+      t.telephoneTotalChargeCents =
+        t.telephoneActualCostCents + t.telephoneTimeChargeCents)) ∧
+  (t.witnessExpensesAllowed →
+    (t.witnessExpensesFairAndReasonableAndDulyIncurred ∧
+      t.witnessFeesAllowedOnTaxation)) ∧
+  (t.witnessPreparationFeeAllowed →
+    (t.courtOrderedWitnessPreparationFee ∨
+      t.allInterestedPartiesConsentedToWitnessPreparationFee)) ∧
+  (t.sectionDUpliftClaimed →
+    (t.rule67A4aCostsOrderExists ∧ t.sectionDUpliftAllowedAtTaxation)) ∧
+  (t.billDrawingFeeClaimed →
+    (t.billDrawingPercentage = 11 ∧
+      (if t.billHasBeenTaxed then
+        t.billDrawingBaseIsAllowedTaxedFees
+      else t.billDrawingBaseIsChargedFeesWhenUntaxed))) ∧
+  (t.taxationAttendanceFeeClaimed →
+    (t.taxationFirstBracketRatePercent = 11 ∧
+      t.taxationSecondBracketRatePercent = 6 ∧
+      t.taxationBalanceRatePercent = 3 ∧
+      t.taxationFirstBracketCapCents = 1000000 ∧
+      t.taxationSecondBracketCapCents = 1000000)) ∧
+  (t.thirdPartyDraftedBill →
+    (t.requiredBillCertificateAccompaniesBill ∧
+      t.attorneyProperlyPerusedAndFoundBillCorrect ∧
+      t.billDescriptionsConsistentWithNecessaryWorkTimeAndFigures)) ∧
+  (t.taxingOfficerRefusesToTaxBill →
+    (t.thirdPartyDraftedBill ∧
+      (¬ t.requiredBillCertificateAccompaniesBill ∨
+        ¬ t.attorneyProperlyPerusedAndFoundBillCorrect ∨
+        ¬ t.billDescriptionsConsistentWithNecessaryWorkTimeAndFigures))) ∧
+  (t.remunerationUnderItemsOneAndTwoDenied →
+    (t.partyAndPartyBill ∧
+      (t.workNotDoneCharged ∨
+        t.attorneyClientWorkChargedInPartyAndPartyBill ∨
+        t.excessiveFeesCharged) ∧
+      (t.taxedOffItemCount * 100 >
+          t.totalBillItemCountIncludingExpenses * 20 ∨
+        t.taxedOffAmountCents * 100 >
+          t.totalBillAmountIncludingExpensesCents * 20))) ∧
+  (t.itemOneFeeClaimed → t.itemOneFeeAmountCents ≥ 32200) ∧
+  (t.itemTwoFeeClaimed → t.itemTwoFeeAmountCents ≥ 32200)
+
+theorem rule70_five_minute_or_part_units_round_up :
+    rule70FiveMinuteUnits 0 = 0 ∧
+    rule70FiveMinuteUnits 1 = 1 ∧
+    rule70FiveMinuteUnits 5 = 1 ∧
+    rule70FiveMinuteUnits 6 = 2 ∧
+    rule70FiveMinuteUnits 10 = 2 ∧
+    rule70FiveMinuteUnits 11 = 3 := by
+  decide
+
+
 end SouthAfricanUniformRules
