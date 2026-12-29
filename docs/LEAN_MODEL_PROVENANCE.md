@@ -4031,3 +4031,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_requested_taxation_material_must_be_necessary (L23785)
 - theorem rule70_vat_addition_requires_chargeability (L23792)
 **Proof boundary:** models the bill's litigious-work/attorney-capacity scope and the exclusion where another officer is empowered to tax; preservation of prior taxation provisions for work pursuant to a pre-promulgation mandate; the taxing master's discretionary call for necessary records; the necessary/proper indemnity threshold and enumerated exclusions against the opposing party; VAT only where chargeable; prohibition of unnecessary brief duplication; discretionary copying only for documents reasonably required; reduction/disallowance where printed forms could reasonably reduce copying; separate remuneration for each necessarily engaged attorney for work necessarily done; and the 250-word page minimum excluding First Schedule forms, counting each four figures as one word. Tests cover each conditional boundary, including the 16-figure/246-word and 15-figure/246-word page edge. This does not prove the appended tariff's item rates or historical/current rate transition; those remain separately open. Sole source is Rule 70 and its inline annotations in Uniform-Rules-of-Court.md; no external authority has been added.
+
+### lean/RuleSpecificModels.lean — Rule 70(10) — historical tariff date transitions
+**Declarations:** 8  
+**Rule/source references:** [Rule 70(10) and its inline amendment annotations, supplied source lines 6675–6686](../Uniform-Rules-of-Court.md#L6675-L6686).
+- inductive Rule70HistoricalTariffTreatment (L23877)
+- def rule70HistoricalTariffTreatmentForAct (L23884)
+- theorem rule70_act_on_1989_commencement_date_uses_prior_tariff (L23898)
+- theorem rule70_act_after_1989_commencement_receives_seventy_percent_increase (L23902)
+- theorem rule70_act_on_1991_commencement_date_remains_in_seventy_percent_period (L23906)
+- theorem rule70_act_after_1991_commencement_receives_one_hundred_percent_increase (L23910)
+- theorem rule70_act_on_1993_tariff_change_date_remains_in_prior_period (L23914)
+- theorem rule70_act_after_1993_tariff_change_uses_r974_tariff_only (L23918)
+**Proof boundary:** classifies the historical treatment of an act by the act's date: the prior tariff through 10 March 1989; 70% increase after that commencement date; 100% increase after 1 November 1991; and only the R974 tariff for acts after 1 July 1993. Exact-day and first-day-after boundary theorems prove the transitions. This models the express Rule 70(10) historical treatment only; it does not reconstruct missing tariff schedules or prove the monetary value of any historical item. Sole source is Rule 70(10) and the inline amendment annotations in Uniform-Rules-of-Court.md.
