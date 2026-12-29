@@ -2910,7 +2910,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule18_injury_claim_requires_injury_and_disability_particulars (L7045)
 - theorem rule18_death_claim_requires_birth_dates (L7057)
 - theorem rule18_noncompliance_entitles_opponent_to_rule30_route (L7063)
-**Proof boundary:** captures signature, title, paragraphing, material-fact particularity, denials, contract/divorce/damages/injury/death particulars, implied-term exception and Rule 30 consequence. Full clause-level validation and Gazette proof remain open.
+**Proof boundary:** captures signature, title, paragraphing, material-fact particularity, denials, contract/divorce/damages/injury/death particulars, implied-term exception and Rule 30 consequence. The signature predicate now enforces mutually exclusive joint advocate/attorney, sole right-of-appearance attorney, and personally acting party routes; regression examples reject a joint signature on the sole-attorney route and accept the exclusive route. Contract-field granularity, multiple-claimant birth dates, exhaustive Rule 18(12) coverage and full clause-level negative/boundary proof remain open.
 ### lean/RuleSpecificModels.lean — Rule 11 — consolidation
 **Declarations:** 17  
 **Rule/source references:** [Rule 11, Uniform Rules of Court, source transcription lines 1209–1224](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1209-L1224).
