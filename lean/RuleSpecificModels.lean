@@ -13839,18 +13839,26 @@ defendant joinder. It also distinguishes the mandatory trial disposition from
 the court's discretionary costs and separate-trial powers.
 -/
 
+inductive Rule10ClaimRelationshipMode
+  | jointly
+  | jointlyAndSeverally
+  | separately
+  | inTheAlternative
+  deriving DecidableEq, Repr
+
 structure Rule10PlaintiffJoinder where
   eachPlaintiffHasAClaim : Prop
   sameDefendantOrDefendants : Prop
-  eachPlaintiffWouldBeEntitledToSueSeparately : Prop
+  oneOrMoreProposedPlaintiffsWouldBeEntitledToSueSeparately : Prop
   substantiallySameQuestionOfLawOrFact : Prop
   joinderIsConditional : Prop
   conditionalOnAnotherPlaintiffsClaimFailing : Prop
+  relationshipMode : Rule10ClaimRelationshipMode
 
 def Rule10PlaintiffJoinderPermitted (p : Rule10PlaintiffJoinder) : Prop :=
   p.eachPlaintiffHasAClaim ∧
     p.sameDefendantOrDefendants ∧
-    p.eachPlaintiffWouldBeEntitledToSueSeparately ∧
+    p.oneOrMoreProposedPlaintiffsWouldBeEntitledToSueSeparately ∧
     p.substantiallySameQuestionOfLawOrFact ∧
     (p.joinderIsConditional →
       p.conditionalOnAnotherPlaintiffsClaimFailing)
@@ -13883,6 +13891,7 @@ structure Rule10DefendantJoinder where
   severalDefendantsSued : Prop
   questionArisesBetweenDefendantsOrWithPlaintiff : Prop
   substantiallySameQuestionOfLawOrFact : Prop
+  relationshipMode : Rule10ClaimRelationshipMode
 
 def Rule10DefendantJoinderPermitted (d : Rule10DefendantJoinder) : Prop :=
   d.severalDefendantsSued ∧
@@ -13897,15 +13906,18 @@ theorem rule10_defendant_joinder_requires_substantially_same_question
 structure Rule10TrialDisposition where
   causesOrPartiesJoinedUnderRule10 : Prop
   trialHasConcluded : Prop
+  partiesEntitledToRelief : Prop
   judgmentInFavourOfPartiesEntitledToRelief : Prop
+  partiesRequiringAbsolution : Prop
   absolutionFromInstanceGranted : Prop
   costsOrderMade : Prop
   costsOrderIsJust : Prop
 
 def Rule10ValidTrialDisposition (d : Rule10TrialDisposition) : Prop :=
   (d.causesOrPartiesJoinedUnderRule10 ∧ d.trialHasConcluded) →
-    ((d.judgmentInFavourOfPartiesEntitledToRelief ∨
-      d.absolutionFromInstanceGranted) ∧
+    ((d.partiesEntitledToRelief ∨ d.partiesRequiringAbsolution) ∧
+      (d.partiesEntitledToRelief → d.judgmentInFavourOfPartiesEntitledToRelief) ∧
+      (d.partiesRequiringAbsolution → d.absolutionFromInstanceGranted) ∧
       d.costsOrderMade ∧ d.costsOrderIsJust)
 
 theorem rule10_conclusion_of_joined_trial_requires_disposition_and_just_costs
@@ -13913,35 +13925,41 @@ theorem rule10_conclusion_of_joined_trial_requires_disposition_and_just_costs
     (h : Rule10ValidTrialDisposition d)
     (hjoined : d.causesOrPartiesJoinedUnderRule10)
     (hconcluded : d.trialHasConcluded) :
-    (d.judgmentInFavourOfPartiesEntitledToRelief ∨
-      d.absolutionFromInstanceGranted) ∧
+    (d.partiesEntitledToRelief ∨ d.partiesRequiringAbsolution) ∧
+      (d.partiesEntitledToRelief → d.judgmentInFavourOfPartiesEntitledToRelief) ∧
+      (d.partiesRequiringAbsolution → d.absolutionFromInstanceGranted) ∧
       d.costsOrderMade ∧ d.costsOrderIsJust :=
   h ⟨hjoined, hconcluded⟩
 
 structure Rule10CostsPowers where
   unsuccessfulJoinedPlaintiff : Prop
   costsOccasionedByJoining : Prop
+  otherPartyReceivesJoinderCosts : Prop
   courtOrdersJoinedPlaintiffToPayJoinderCosts : Prop
   defendantSuccessfulOrAbsolved : Prop
   courtOrdersPlaintiffToPayDefendantCosts : Prop
   multipleUnsuccessfulDefendants : Prop
   courtOrdersUnsuccessfulDefendantsJointlyAndSeverally : Prop
+  onePayingUnsuccessfulDefendantAbsolvesOthersFromSuccessfulDefendantCosts : Prop
   defendantPaysMoreThanProRataShare : Prop
   defendantMayRecoverExcessFromOtherUnsuccessfulDefendants : Prop
   successfulDefendantCannotRecoverWholeCostsFromUnsuccessfulDefendants : Prop
   courtOrdersPlaintiffToPayUnrecoveredShortfall : Prop
   plaintiffSucceedsAgainstMultipleDefendants : Prop
   courtOrdersDefendantsJointlyAndSeverallyToPayPlaintiffCosts : Prop
+  onePayingUnsuccessfulDefendantAbsolvesOthersFromPlaintiffCosts : Prop
   defendantPaysMoreThanProRataPlaintiffCosts : Prop
   defendantMayRecoverProRataExcessFromOtherUnsuccessfulDefendants : Prop
 
 def Rule10CostsOrdersAuthorised (c : Rule10CostsPowers) : Prop :=
   (c.courtOrdersJoinedPlaintiffToPayJoinderCosts →
-    (c.unsuccessfulJoinedPlaintiff ∧ c.costsOccasionedByJoining)) ∧
+    (c.unsuccessfulJoinedPlaintiff ∧ c.costsOccasionedByJoining ∧
+      c.otherPartyReceivesJoinderCosts)) ∧
   (c.courtOrdersPlaintiffToPayDefendantCosts →
     c.defendantSuccessfulOrAbsolved) ∧
   (c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally →
-    (c.defendantSuccessfulOrAbsolved ∧ c.multipleUnsuccessfulDefendants)) ∧
+    (c.defendantSuccessfulOrAbsolved ∧ c.multipleUnsuccessfulDefendants ∧
+      c.onePayingUnsuccessfulDefendantAbsolvesOthersFromSuccessfulDefendantCosts)) ∧
   (c.defendantMayRecoverExcessFromOtherUnsuccessfulDefendants →
     (c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally ∧
       c.defendantPaysMoreThanProRataShare)) ∧
@@ -13950,7 +13968,8 @@ def Rule10CostsOrdersAuthorised (c : Rule10CostsPowers) : Prop :=
       c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally ∧
       c.successfulDefendantCannotRecoverWholeCostsFromUnsuccessfulDefendants)) ∧
   (c.courtOrdersDefendantsJointlyAndSeverallyToPayPlaintiffCosts →
-    c.plaintiffSucceedsAgainstMultipleDefendants) ∧
+    (c.plaintiffSucceedsAgainstMultipleDefendants ∧
+      c.onePayingUnsuccessfulDefendantAbsolvesOthersFromPlaintiffCosts)) ∧
   (c.defendantMayRecoverProRataExcessFromOtherUnsuccessfulDefendants →
     (c.courtOrdersDefendantsJointlyAndSeverallyToPayPlaintiffCosts ∧
       c.defendantPaysMoreThanProRataPlaintiffCosts))
@@ -13965,6 +13984,21 @@ theorem rule10_joined_plaintiff_costs_order_requires_failure_and_joinder_costs
     (h : Rule10CostsOrdersAuthorised c)
     (horder : c.courtOrdersJoinedPlaintiffToPayJoinderCosts) :
     c.unsuccessfulJoinedPlaintiff ∧ c.costsOccasionedByJoining := h.1 horder
+
+
+
+theorem rule10_plaintiff_joinder_uses_any_one_or_more_entitlement
+    (p : Rule10PlaintiffJoinder)
+    (h : Rule10PlaintiffJoinderPermitted p) :
+    p.oneOrMoreProposedPlaintiffsWouldBeEntitledToSueSeparately :=
+  h.2.2.1
+
+theorem rule10_joint_several_defendant_cost_order_preserves_one_payer_discharge
+    (c : Rule10CostsPowers)
+    (h : Rule10CostsOrdersAuthorised c)
+    (horder : c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally) :
+    c.onePayingUnsuccessfulDefendantAbsolvesOthersFromSuccessfulDefendantCosts :=
+  (h.2.2.2).1 horder |>.2.2
 
 structure Rule10SeparateTrialApplication where
   applicationByParty : Prop
