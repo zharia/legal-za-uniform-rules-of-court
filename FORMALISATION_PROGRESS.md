@@ -1,3 +1,12 @@
+## Rule 8 provisional sentence — canonical summons and appearance integration (29 December 2026)
+
+- [x] Re-read Rule 8(1)–(11) and all inline amendment annotations in `Uniform-Rules-of-Court.md:1061–1127`; no source outside the repository's Uniform Rules documentation was used.
+- [x] Added `docs/RULE8_PROVISIONAL_SENTENCE_AUDIT.md`, including clause closure, duplicate-model risk, source/version proof and outstanding tests.
+- [x] Added explicit payment-or-appearance summons-call semantics and typed appearance capacities (personal, counsel, attorney with the right-of-appearance cross-reference); integrated both into `Rule8IntegratedCase` and linked them to the defendant response.
+- [ ] The initial build's proof-placeholder guard matched the ordinary word “admit” in a comment; the comment was corrected. Corrected integrated build is running.
+- [ ] Classify or consolidate duplicate legacy Rule 8 structures; add 10-day, noon, two-month, security-demand and plea deadline boundary tests; complete source/version proof and provenance.
+- **Rule 8 remains Partial.** The named Rule 17 and Right of Appearance Act references are not treated as permission to import their contents from outside the documented source corpus.
+
 ## Rule 7 power of attorney — semantic correction and source audit (29 December 2026)
 
 - [x] Re-read Rule 7(1)–(5) and the inline amendment annotations in `Uniform-Rules-of-Court.md:1019–1060`; no external source used.
