@@ -1352,7 +1352,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 49 — appeal set-down and record controls
 
-**Declarations:** 46  
+**Declarations:** 48
 **Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796)
 
 - structure Rule49SetDown2026 (L3862)
@@ -1881,6 +1881,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule37CourtMayAmendPreTrialDirection (L2915)
 - def ValidRule37PreTrialDirectionAmendment (L2919)
 
+- structure Rule49RespondentCrossAppealSetDown2026 (L19432)
+- def ValidRule49RespondentCrossAppealSetDown2026 (L19438)
 **Proof boundary:** represents the court's power to amend a direction made under Rule 37 before commencement of trial. It does not invent a separate deadline for the amendment itself.
 
 ### lean/TrialAndRemedialModels.lean — Rule 37B — administrative archiving
