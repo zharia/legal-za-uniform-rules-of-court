@@ -797,6 +797,23 @@ def ValidPreTrialCostsAndDirections
 
 /-! ## Rule 41A — mediation -/
 
+structure Rule41AMediationDefinition where
+  disputeIsSubjectMatterOrAspectOfLitigation : Prop
+  mediationEnteredByAgreement : Prop
+  mediationIsVoluntary : Prop
+  mediatorIsImpartial : Prop
+  mediatorIsIndependent : Prop
+  mediatorFacilitatesDiscussionAndNegotiation : Prop
+  mediatorAssistsResolutionOrIssueIdentificationOrCompromiseOrOptionsOrPriorities : Prop
+
+def ValidRule41AMediationDefinition (m : Rule41AMediationDefinition) : Prop :=
+  m.disputeIsSubjectMatterOrAspectOfLitigation ∧
+  m.mediationEnteredByAgreement ∧ m.mediationIsVoluntary ∧
+  m.mediatorIsImpartial ∧ m.mediatorIsIndependent ∧
+  m.mediatorFacilitatesDiscussionAndNegotiation ∧
+  m.mediatorAssistsResolutionOrIssueIdentificationOrCompromiseOrOptionsOrPriorities
+
+
 inductive MediationPosition
   | agrees
   | opposes
@@ -5758,10 +5775,12 @@ GN R.6230, GG 52750, effective 4 July 2025.
 structure Rule41AMediationElectionNotice2025 where
   newActionOrApplication : Prop
   plaintiffOrApplicantNoticeServedWithInitiatingProcess : Prop
+  initiatingNoticeServedOnEachDefendantOrRespondent : Prop
   plaintiffOrApplicantStatesAgreementOrOpposition : Prop
   plaintiffNoticeSubstantiallyForm27 : Prop
   plaintiffNoticeReasonsClearlyAndConciselyStated : Prop
   defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit : Prop
+  defendantNoticeServedOnEachPlaintiffOrApplicantOrAttorney : Prop
   defendantOrRespondentStatesAgreementOrOpposition : Prop
   defendantNoticeSubstantiallyForm27 : Prop
   defendantNoticeReasonsClearlyAndConciselyStated : Prop
@@ -5774,16 +5793,17 @@ def ValidRule41AMediationElectionNotice2025
     (n : Rule41AMediationElectionNotice2025) : Prop :=
   (n.newActionOrApplication ∧ ¬ n.courtDispensesWithNoticeRequirements →
     (n.plaintiffOrApplicantNoticeServedWithInitiatingProcess ∧
+      n.initiatingNoticeServedOnEachDefendantOrRespondent ∧
       n.plaintiffOrApplicantStatesAgreementOrOpposition ∧
       n.plaintiffNoticeSubstantiallyForm27 ∧
-      n.plaintiffNoticeReasonsClearlyAndConciselyStated)) ∧
-  (¬ n.courtDispensesWithNoticeRequirements →
-    (n.defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit ∧
+      n.plaintiffNoticeReasonsClearlyAndConciselyStated ∧
+      n.defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit ∧
+      n.defendantNoticeServedOnEachPlaintiffOrApplicantOrAttorney ∧
       n.defendantOrRespondentStatesAgreementOrOpposition ∧
       n.defendantNoticeSubstantiallyForm27 ∧
-      n.defendantNoticeReasonsClearlyAndConciselyStated)) ∧
-  (n.courtDispensesWithNoticeRequirements → n.urgentApplication) ∧
-  n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar
+      n.defendantNoticeReasonsClearlyAndConciselyStated ∧
+      n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar) ∧
+  (n.courtDispensesWithNoticeRequirements → n.urgentApplication)
 
 
 
@@ -15043,6 +15063,7 @@ def Rule40PractitionerConductCompliant
 
 structure Rule41AMediationProcess2025 where
   partiesAgreeToMediate : Prop
+  judgmentAlreadyGiven : Prop
   judgeOrCaseManagementJudgeDirectsConsideration : Prop
   trialOrOpposedApplicationAlreadyCommenced : Prop
   leaveOfCourtObtained : Prop
@@ -15053,72 +15074,98 @@ structure Rule41AMediationProcess2025 where
   courtConsidersApplicationToLiftSuspension : Prop
   mediationConcludedWithinThirtyDays : Prop
   courtExtendsForGoodCause : Prop
+  partiesShowGoodCauseForExtension : Prop
   multiplePartiesSomeDeclineMediation : Prop
   willingPartiesProceedDespiteOtherRefusal : Prop
+  timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties : Prop
   multipleIssuesSomeReferredSomeRemainLitigation : Prop
   unresolvedIssuesProceedToLitigation : Prop
   communicationsConfidentialAndInadmissible : Prop
   legalOrDiscoveryOrPartyAgreementExceptionApplies : Prop
+  communicationsDisclosedOrAdmittedInEvidence : Prop
+  mediationActuallyConcluded : Prop
   mediationConcludedBeforeThirtyDays : Prop
   completionNoticeGivenToRegistrarAndAllOtherParties : Prop
   suspensionLapsesAtActualOrDeemedCompletion : Prop
   extensionOrderNoticeGivenToAllWithinFiveDays : Prop
+  suspensionRemainsDuringExtendedPeriod : Prop
+  suspensionLapsesAtExtendedCompletion : Prop
   jointMinuteByPartiesAndMediatorWithinFiveDays : Prop
   jointMinuteRecordsFullPartialOrFailedOutcome : Prop
-  jointMinuteListsIssuesResolvedAndUnresolved : Prop
+  jointMinuteIdentifiesAgreedIssuesNotRequiringCourtHearing : Prop
   jointMinuteFiledWithRegistrar : Prop
   withoutPrejudiceOffersNotDisclosedBeforeJudgment : Prop
+  settlementReached : Prop
   settlementRule41AppliesMutatisMutandis : Prop
   mediatorFeesSharedEquallyUnlessAgreedOtherwise : Prop
 
 def Rule41AMediationReferralPermitted (m : Rule41AMediationProcess2025) : Prop :=
-  m.partiesAgreeToMediate
+  m.partiesAgreeToMediate → ¬ m.judgmentAlreadyGiven
 
 def Rule41AMediationConsiderationMayBeDirected
     (m : Rule41AMediationProcess2025) : Prop :=
-  m.judgeOrCaseManagementJudgeDirectsConsideration
+  m.judgeOrCaseManagementJudgeDirectsConsideration →
+    ¬ m.judgmentAlreadyGiven
 
 def Rule41AMediationCommencementCompliant (m : Rule41AMediationProcess2025) : Prop :=
-  (m.trialOrOpposedApplicationAlreadyCommenced → m.leaveOfCourtObtained) ∧
-    m.jointSignedElectionMinuteDelivered ∧
-    m.agreementToMediateEnteredBeforeCommencement
+  (m.partiesAgreeToMediate →
+    (¬ m.judgmentAlreadyGiven ∧
+      (m.trialOrOpposedApplicationAlreadyCommenced → m.leaveOfCourtObtained) ∧
+      m.jointSignedElectionMinuteDelivered ∧
+      m.agreementToMediateEnteredBeforeCommencement))
 
 def Rule41AMediationSuspensionAndDurationCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
-  m.proceduralTimeLimitsSuspendedFromMinuteToConclusion ∧
+  (m.partiesAgreeToMediate →
+    m.proceduralTimeLimitsSuspendedFromMinuteToConclusion) ∧
     (m.partyAppliesToLiftAbusedSuspension →
       m.courtConsidersApplicationToLiftSuspension) ∧
-    (m.mediationConcludedWithinThirtyDays ∨ m.courtExtendsForGoodCause)
+    (m.courtExtendsForGoodCause → m.partiesShowGoodCauseForExtension) ∧
+    (m.partiesAgreeToMediate →
+      (m.mediationConcludedWithinThirtyDays ∨
+        (m.courtExtendsForGoodCause ∧ m.partiesShowGoodCauseForExtension)))
 
 def Rule41AMediationMultiplePartyAndIssueCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
   (m.multiplePartiesSomeDeclineMediation →
-    m.willingPartiesProceedDespiteOtherRefusal) ∧
+    (m.willingPartiesProceedDespiteOtherRefusal ∧
+      m.timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties)) ∧
     (m.multipleIssuesSomeReferredSomeRemainLitigation →
       m.unresolvedIssuesProceedToLitigation)
 
 def Rule41AMediationConfidentialityCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
-  m.communicationsConfidentialAndInadmissible ∨
-    m.legalOrDiscoveryOrPartyAgreementExceptionApplies
+  (¬ m.legalOrDiscoveryOrPartyAgreementExceptionApplies →
+    m.communicationsConfidentialAndInadmissible) ∧
+  (m.communicationsDisclosedOrAdmittedInEvidence →
+    m.legalOrDiscoveryOrPartyAgreementExceptionApplies)
 
 def Rule41AMediationCompletionAndMinuteCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
-  (m.mediationConcludedBeforeThirtyDays →
+  (m.mediationActuallyConcluded →
     (m.completionNoticeGivenToRegistrarAndAllOtherParties ∧
-      m.suspensionLapsesAtActualOrDeemedCompletion)) ∧
-    (¬ m.mediationConcludedBeforeThirtyDays →
+      m.jointMinuteByPartiesAndMediatorWithinFiveDays ∧
+      m.jointMinuteRecordsFullPartialOrFailedOutcome ∧
+      m.jointMinuteIdentifiesAgreedIssuesNotRequiringCourtHearing ∧
+      m.jointMinuteFiledWithRegistrar)) ∧
+    (m.mediationConcludedBeforeThirtyDays →
+      (m.completionNoticeGivenToRegistrarAndAllOtherParties ∧
+        m.suspensionLapsesAtActualOrDeemedCompletion)) ∧
+    (¬ m.mediationConcludedWithinThirtyDays ∧
+      ¬ (m.courtExtendsForGoodCause ∧ m.extensionOrderNoticeGivenToAllWithinFiveDays) →
       m.suspensionLapsesAtActualOrDeemedCompletion) ∧
-    (m.courtExtendsForGoodCause → m.extensionOrderNoticeGivenToAllWithinFiveDays) ∧
-    m.jointMinuteByPartiesAndMediatorWithinFiveDays ∧
-    m.jointMinuteRecordsFullPartialOrFailedOutcome ∧
-    m.jointMinuteListsIssuesResolvedAndUnresolved ∧
-    m.jointMinuteFiledWithRegistrar
+    (m.courtExtendsForGoodCause →
+      (m.partiesShowGoodCauseForExtension ∧
+        m.extensionOrderNoticeGivenToAllWithinFiveDays)) ∧
+    (m.courtExtendsForGoodCause ∧ m.extensionOrderNoticeGivenToAllWithinFiveDays →
+      m.suspensionRemainsDuringExtendedPeriod) ∧
+    (m.courtExtendsForGoodCause ∧ m.extensionOrderNoticeGivenToAllWithinFiveDays ∧
+      m.mediationActuallyConcluded → m.suspensionLapsesAtExtendedCompletion)
 
 def Rule41AMediationSettlementAndFeesCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
-  (m.withoutPrejudiceOffersNotDisclosedBeforeJudgment) ∧
-    (m.settlementRule41AppliesMutatisMutandis) ∧
+  m.withoutPrejudiceOffersNotDisclosedBeforeJudgment ∧
+    (m.settlementReached → m.settlementRule41AppliesMutatisMutandis) ∧
     m.mediatorFeesSharedEquallyUnlessAgreedOtherwise
 
 theorem rule41a_mediation_after_trial_start_requires_leave
@@ -18078,5 +18125,110 @@ example : ¬ Rule43HearingCompliant
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43HearingCompliant]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 41A(1)–(9) current source-bound edge regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule41AMediationDefinition
+    ({ disputeIsSubjectMatterOrAspectOfLitigation := True
+       mediationEnteredByAgreement := True
+       mediationIsVoluntary := True
+       mediatorIsImpartial := True
+       mediatorIsIndependent := True
+       mediatorFacilitatesDiscussionAndNegotiation := True
+       mediatorAssistsResolutionOrIssueIdentificationOrCompromiseOrOptionsOrPriorities := True } : Rule41AMediationDefinition) := by
+  simp [ValidRule41AMediationDefinition]
+
+example : ¬ ValidRule41AMediationDefinition
+    ({ disputeIsSubjectMatterOrAspectOfLitigation := True
+       mediationEnteredByAgreement := True
+       mediationIsVoluntary := True
+       mediatorIsImpartial := False
+       mediatorIsIndependent := True
+       mediatorFacilitatesDiscussionAndNegotiation := True
+       mediatorAssistsResolutionOrIssueIdentificationOrCompromiseOrOptionsOrPriorities := True } : Rule41AMediationDefinition) := by
+  simp [ValidRule41AMediationDefinition]
+
+example : Rule41AMediationReferralPermitted
+    ({ partiesAgreeToMediate := True
+       judgmentAlreadyGiven := False
+       judgeOrCaseManagementJudgeDirectsConsideration := False
+       trialOrOpposedApplicationAlreadyCommenced := False
+       leaveOfCourtObtained := False
+       jointSignedElectionMinuteDelivered := False
+       agreementToMediateEnteredBeforeCommencement := False
+       proceduralTimeLimitsSuspendedFromMinuteToConclusion := False
+       partyAppliesToLiftAbusedSuspension := False
+       courtConsidersApplicationToLiftSuspension := False
+       mediationConcludedWithinThirtyDays := False
+       courtExtendsForGoodCause := False
+       partiesShowGoodCauseForExtension := False
+       multiplePartiesSomeDeclineMediation := False
+       willingPartiesProceedDespiteOtherRefusal := False
+       timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := False
+       multipleIssuesSomeReferredSomeRemainLitigation := False
+       unresolvedIssuesProceedToLitigation := False
+       communicationsConfidentialAndInadmissible := False
+       legalOrDiscoveryOrPartyAgreementExceptionApplies := False
+       communicationsDisclosedOrAdmittedInEvidence := False
+       mediationActuallyConcluded := False
+       mediationConcludedBeforeThirtyDays := False
+       completionNoticeGivenToRegistrarAndAllOtherParties := False
+       suspensionLapsesAtActualOrDeemedCompletion := False
+       extensionOrderNoticeGivenToAllWithinFiveDays := False
+       suspensionRemainsDuringExtendedPeriod := False
+       suspensionLapsesAtExtendedCompletion := False
+       jointMinuteByPartiesAndMediatorWithinFiveDays := False
+       jointMinuteRecordsFullPartialOrFailedOutcome := False
+       jointMinuteIdentifiesAgreedIssuesNotRequiringCourtHearing := False
+       jointMinuteFiledWithRegistrar := False
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
+       settlementReached := False
+       settlementRule41AppliesMutatisMutandis := False
+       mediatorFeesSharedEquallyUnlessAgreedOtherwise := False } : Rule41AMediationProcess2025) := by
+  simp [Rule41AMediationReferralPermitted]
+
+example : ¬ Rule41AMediationReferralPermitted
+    ({ partiesAgreeToMediate := True
+       judgmentAlreadyGiven := True
+       judgeOrCaseManagementJudgeDirectsConsideration := False
+       trialOrOpposedApplicationAlreadyCommenced := False
+       leaveOfCourtObtained := False
+       jointSignedElectionMinuteDelivered := False
+       agreementToMediateEnteredBeforeCommencement := False
+       proceduralTimeLimitsSuspendedFromMinuteToConclusion := False
+       partyAppliesToLiftAbusedSuspension := False
+       courtConsidersApplicationToLiftSuspension := False
+       mediationConcludedWithinThirtyDays := False
+       courtExtendsForGoodCause := False
+       partiesShowGoodCauseForExtension := False
+       multiplePartiesSomeDeclineMediation := False
+       willingPartiesProceedDespiteOtherRefusal := False
+       timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := False
+       multipleIssuesSomeReferredSomeRemainLitigation := False
+       unresolvedIssuesProceedToLitigation := False
+       communicationsConfidentialAndInadmissible := False
+       legalOrDiscoveryOrPartyAgreementExceptionApplies := False
+       communicationsDisclosedOrAdmittedInEvidence := False
+       mediationActuallyConcluded := False
+       mediationConcludedBeforeThirtyDays := False
+       completionNoticeGivenToRegistrarAndAllOtherParties := False
+       suspensionLapsesAtActualOrDeemedCompletion := False
+       extensionOrderNoticeGivenToAllWithinFiveDays := False
+       suspensionRemainsDuringExtendedPeriod := False
+       suspensionLapsesAtExtendedCompletion := False
+       jointMinuteByPartiesAndMediatorWithinFiveDays := False
+       jointMinuteRecordsFullPartialOrFailedOutcome := False
+       jointMinuteIdentifiesAgreedIssuesNotRequiringCourtHearing := False
+       jointMinuteFiledWithRegistrar := False
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
+       settlementReached := False
+       settlementRule41AppliesMutatisMutandis := False
+       mediatorFeesSharedEquallyUnlessAgreedOtherwise := False } : Rule41AMediationProcess2025) := by
+  simp [Rule41AMediationReferralPermitted]
 
 end SouthAfricanUniformRules
