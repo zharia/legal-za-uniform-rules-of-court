@@ -8211,14 +8211,44 @@ def Rule27TimeReliefPermitted (a : Rule27ExtensionApplication) : Prop :=
   ¬ a.partiesHaveAgreed ∧ a.noticeOfApplication ∧ a.goodCauseShown
 
 def Rule27LateExtensionPermitted (a : Rule27ExtensionApplication) : Prop :=
-  a.applicationAfterOriginalExpiry ∧ a.goodCauseShown
+  Rule27TimeReliefPermitted a ∧ a.applicationAfterOriginalExpiry
+
+def Rule27ExpiryConsequencesAdjustmentAvailable
+    (a : Rule27ExtensionApplication) : Prop :=
+  Rule27LateExtensionPermitted a ∧ a.courtGrantsExtensionOrAbridgement
+
+def Rule27ExpiryConsequencesAdjustmentCompliant
+    (a : Rule27ExtensionApplication) : Prop :=
+  a.courtVariesOrCancelsExpiryConsequences →
+    Rule27ExpiryConsequencesAdjustmentAvailable a
+
+def Rule27ExpiryConsequencesAdjustmentNormativeForce : NormativeForce := .discretionary
+
+theorem rule27_expiry_consequence_adjustment_is_discretionary :
+    Rule27ExpiryConsequencesAdjustmentNormativeForce = .discretionary := rfl
 
 def Rule27CondonationPermitted (a : Rule27ExtensionApplication) : Prop :=
-  a.nonComplianceToBeCondoned ∧ a.goodCauseShown → a.courtCondonesNonCompliance
+  a.nonComplianceToBeCondoned ∧ a.goodCauseShown
+
+def Rule27CondonationOrderCompliant (a : Rule27ExtensionApplication) : Prop :=
+  a.courtCondonesNonCompliance → Rule27CondonationPermitted a
+
+def Rule27CondonationNormativeForce : NormativeForce := .discretionary
+
+theorem rule27_condonation_power_is_discretionary :
+    Rule27CondonationNormativeForce = .discretionary := rfl
 
 def Rule27RuleNisiRevivalPermitted (a : Rule27ExtensionApplication) : Prop :=
-  a.ruleNisiDischargedByApplicantDefault →
-    (a.courtRevivesRuleNisi ∧ a.courtDirectsRuleNeedNotBeServedAgain)
+  a.ruleNisiDischargedByApplicantDefault
+
+def Rule27RuleNisiRevivalOrderCompliant (a : Rule27ExtensionApplication) : Prop :=
+  (a.courtRevivesRuleNisi → a.ruleNisiDischargedByApplicantDefault) ∧
+    (a.courtDirectsRuleNeedNotBeServedAgain → a.courtRevivesRuleNisi)
+
+def Rule27RuleNisiRevivalNormativeForce : NormativeForce := .discretionary
+
+theorem rule27_rule_nisi_revival_power_is_discretionary :
+    Rule27RuleNisiRevivalNormativeForce = .discretionary := rfl
 
 theorem rule27_extension_or_abridgement_requires_notice_and_good_cause
     (a : Rule27ExtensionApplication)
