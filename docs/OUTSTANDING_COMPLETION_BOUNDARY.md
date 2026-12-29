@@ -907,3 +907,6 @@ Rule 46 now separately models the good-cause sale-venue exception and Rule 46(8)
 
 
 Rule 46(4)(a) sheriff-entry/locksmith refinement passed Lean in run #52503595350. The full declaration inventory reconciled to 3,086 and passed Pages/provenance validation in run #52504130534. The further Rule 46 venue, written-condition-amendment, transfer-effect and plan-inspection models are awaiting the next Lean/Pages cycle.
+
+
+Rule 47 and Rule 47A now have positive/negative regression coverage for each encoded route, including the optional-not-automatic court application, reasonable-time remedy, registrar amount/form/increase powers and legal-aid exemption/court-direction exception. Rule 47 remains partial. Sole source: `Uniform-Rules-of-Court.md:4690–4735`. Provenance total now 3,087; Lean/Pages validation pending.
