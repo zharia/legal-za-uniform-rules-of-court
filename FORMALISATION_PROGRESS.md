@@ -4,7 +4,7 @@
 - [x] Added `docs/RULE11_CONSOLIDATION_AUDIT.md` with clause closure and source boundary.
 - [x] Added Lean theorems showing missing notice precludes consolidation, an actual order requires convenience, and no order is permitted without convenience.
 - [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52606436271](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52606436271).
-- [x] Updated exact eight-module inventory to 3,600 declarations and indexed the three new Rule 11 theorems; Pages/provenance validation pending.
+- [x] Updated exact eight-module inventory to 3,600 declarations and indexed the three new Rule 11 theorems; Pages/provenance validation passed in [run #52606854829](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52606854829).
 - **Rule 11 remains Partial** pending the full negative/positive test matrix, source/version proof and independent review.
 
 ## Rule 10 joinder and costs — source fidelity correction (29 December 2026)
@@ -25,7 +25,7 @@
 - [ ] Historical pre-repeal text and Gazette page proof remain unresolved unless those materials are already directly included in the repository's Uniform Rules source documentation.
 - **Rule 9 status: Repealed.** No outside source used.
 
-**Current indexed Lean inventory:** 3,594 declarations across eight modules. The inventory includes the core Rules 1–6 module and is guarded by the exact-count provenance check.
+**Current indexed Lean inventory:** 3,600 declarations across eight modules. The inventory includes the core Rules 1–6 module and is guarded by the exact-count provenance check.
 
 ## Rule 8 provisional sentence — canonical summons and appearance integration (29 December 2026)
 
