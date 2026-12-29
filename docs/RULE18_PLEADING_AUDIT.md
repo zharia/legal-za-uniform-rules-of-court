@@ -35,7 +35,7 @@ This audit uses only the repository's supplied Rule 18 consolidation and the ame
 
 ## Required acceptance evidence
 
-- [x] Mutually exclusive signature routes: joint advocate/attorney; sole qualifying right-of-appearance attorney; personally acting party; summons excluded (Lean regression examples added; integrated build pending at time of this update).
+- [x] Mutually exclusive signature routes: joint advocate/attorney; sole qualifying right-of-appearance attorney; personally acting party; summons excluded (Lean regression examples added; integrated Lean build and unfinished-proof/axiom guard passed in [#52618619503](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52618619503)).
 - [ ] Field-level contract particulars and omission tests for written/oral nature, time, place, parties and annexed true copy.
 - [ ] Multiple-claimant date-of-birth representation for 18(11).
 - [ ] Clause-specific positive/negative tests for 18(2)–(10), including each practicability-conditioned damages head.
