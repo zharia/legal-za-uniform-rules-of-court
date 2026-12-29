@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 30 December 2026 (current provenance inventory specifies 3,773 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
+**Audit date:** 30 December 2026 (current provenance inventory specifies 3,773 declarations across eight Lean modules; all 91 Rule identifiers have targeted models; exhaustive semantic completion remains open)
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Rule 4 service — current clause-closure boundary (29 December 2026)\n\nThe full Rule 4(1)–(15) source transcription has been decomposed into a clause-by-clause acceptance register in [RULE4_SERVICE_COMPLETION_AUDIT.md](RULE4_SERVICE_COMPLETION_AUDIT.md). The Lean model is now clause-specific across the domestic modes, foreign-service authorisation and certificates, Rule 4(5) translation/transmission, Rule 4(6A) delivery/filing triggers, Rule 4(8) authentication exception, Rule 4(9) State-service cross-reference, Rule 4(10) judicial discretion, and the incoming foreign-request/Form J workflow in Rule 4(11)–(15). A first clause-specific Lean tranche is now committed: domestic recipient/building/return distinctions, qualitative time proximity, proof-instrument and filing-trigger structures, foreign service/proof routes, incoming request copy counts and Form J return dependencies. Its integrated Lean build passes in run #52598770484; the expanded 3,548-declaration provenance inventory is committed and its final Pages validation remains pending; the Rule remains Partial. Only the source text and inline amendment annotations already present in `Uniform-Rules-of-Court.md` are admitted; foreign-law and State-service statute contents are not imported.\n\n## Rule 5 edictal citation — current closure boundary
@@ -1960,3 +1960,11 @@ Rule 29 now separates the elements of each closure route. Automatic closure by j
 Rule 30 now distinguishes an irregular step taken by another party, applicant standing, hearing/finding/scope prerequisites, and the narrow extension-only exception to the stay on further steps. Rule 30A now requires the notice to be given by another party and delivered to the defaulting party, with the 10-court-day wait retained.
 
 **Still open:** sequential Rule 30 date-boundary tests, negative applicant/standing/step/hearing/remedy cases, Rule 30(4) non-extension-step countermodel, Rule 30A 10/9-day and default-class/relief alternatives, and Gazette/version proof. Rules 30 and 30A remain Partial.
+
+
+
+## Rule 30 — current formalisation boundary (30 December 2026)
+
+Rule 30 now models standing, the other-party step, all-party notice, particulars, the no-knowing-further-step restriction, the 10/10/15-court-day sequence, a hearing and irregularity finding before remedy, whole/part and all/some-party set-aside scope, and the extension-only exception to the post-order stay. Rule 30(5) remains repealed and has no operative model.
+
+**Still open:** complete 10/11 and 15/16 sequential boundary matrices, explicit knowing-step and scope negatives, broader calendar tests, and Gazette page-image/historical-version proof. Rule 30 remains Partial.
