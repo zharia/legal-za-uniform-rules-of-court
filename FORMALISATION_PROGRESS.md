@@ -3610,3 +3610,19 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest Rule 28 commits.
 - **Rule 28 remains Partial.** The primary routes and deadlines are explicit; seasonal scope, countermodels and source/version proof remain open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 29 — closure of pleadings and trial set-down notice — 30 December 2026
+
+- [x] Rechecked Rule 29(1)(a)–(d) and (2)(a)–(b) against `Uniform-Rules-of-Court.md:2050–2075`; no external source admitted.
+- [x] Added explicit positive theorems for all four closure routes: joinder without new matter/further pleading; expiry of last day for replication/subsequent pleading without filing; written agreement filed with Registrar; inability to agree followed by party application and court declaration.
+- [x] Added theorems requiring Registrar notification to all parties and trial-set-down notice to all parties by the party who applied for the date within the Rule 29(2)(b) period.
+- [x] Preserved the executable 10/11-court-day trial-notice boundary fixtures.
+- [x] Updated the clause audit, master matrix and eight-module provenance inventory to **3,766 declarations**; exact provenance-count guard refreshed.
+- [ ] Add negative countermodels for each closure route, including written agreement not filed, joined issue with new matter/further pleading, and court closure without application or inability to agree.
+- [ ] Add cross-year, leap-year, public-holiday and invalid-date fixtures for Rule 29(2)(b).
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance on the same final commit.
+- **Rule 29 remains Partial.** All six positive route/recipient theorems compile; negative branch evidence and source-version proof remain open.
+- **Source restriction:** only Rule 29 and Rule 1 text directly included in the repository source documentation was used.
