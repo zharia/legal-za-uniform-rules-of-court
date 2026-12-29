@@ -1655,3 +1655,16 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and source/provenance validation pending after model commit 557f4f46bb2b2cfdce001e4d7a33b65aea0da80e and tactic correction 25be3a0a4dcf37224e0a81490ab3f56d16101029. Exact declaration inventory is 3,308; Rule 68 provenance now records 36 declarations.
 - [ ] Rule 68 remains Partial. Item 5(c)(xv)–(xix), item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
 - [ ] Sole source: Rule 68 tariff item 5(c)(xiii)–(xiv) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
+
+
+## Rule 68 tariff item 5(c)(xv)–(xix) — post-sale notices, transfer and distribution — 29 December 2026
+
+- [x] Item 5(c)(xv)(aa)–(dd): purchaser-default notice and Rule 46(11) report at R74,00; specified debtor cancellation notice and Rule 46(11)(c) notice at R27,00.
+- [x] Item 5(c)(xvi): transfer to purchaser at R35,00.
+- [x] Item 5(c)(xvii)(aa)–(bb): receipt of Rule 46(14)(a) certificate at R27,00; distribution plan including necessary copies and forwarding to registrar at R148,00.
+- [x] Item 5(c)(xviii): R27,00 per notice to each party who lodged a writ and the execution debtor that the distribution plan lies for inspection.
+- [x] Item 5(c)(xix): Rule 46A(9)(d) report at R74,00.
+- [x] Added positive/negative tests for event gates, exact fee rates, plan preparation/forwarding and notice recipient coverage.
+- [ ] Integrated Lean and source/provenance validation pending after model commit 13b011a0850a234b31836d78d56041c4feb97f1d. Exact declaration inventory is 3,311; Rule 68 provenance now records 39 declarations.
+- [ ] Rule 68 remains Partial. Item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
+- [ ] Sole source: Rule 68 tariff item 5(c)(xv)–(xix) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
