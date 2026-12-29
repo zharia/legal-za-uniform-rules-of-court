@@ -2030,7 +2030,6 @@ inductive ForeignAuthenticationRoute
   | dulyAuthorisedForeignPerson
   | listedCommonwealthNotary
   | defenceForceCommissionedOfficerOnActiveService
-  | hagueApostille
   deriving DecidableEq, Repr
 
 def SufficientForeignAuthentication
@@ -2041,7 +2040,41 @@ def SufficientForeignAuthentication
   route = .dulyAuthorisedForeignPerson ∨
   route = .listedCommonwealthNotary ∨
   route = .defenceForceCommissionedOfficerOnActiveService ∨
-  route = .hagueApostille
+
+
+structure Rule63HagueApostilleRecognition where
+  documentAuthenticatedUnderHagueConvention : Prop
+  documentEmanatesFromConventionParty : Prop
+
+def Rule63HagueApostilleSufficient
+    (a : Rule63HagueApostilleRecognition) : Prop :=
+  a.documentAuthenticatedUnderHagueConvention ∧
+    a.documentEmanatesFromConventionParty
+
+theorem rule63_hague_apostille_requires_convention_party_origin
+    (a : Rule63HagueApostilleRecognition)
+    (h : Rule63HagueApostilleSufficient a) :
+    a.documentAuthenticatedUnderHagueConvention ∧
+      a.documentEmanatesFromConventionParty :=
+  h
+
+example : Rule63HagueApostilleSufficient
+    ({ documentAuthenticatedUnderHagueConvention := True
+       documentEmanatesFromConventionParty := True } :
+       Rule63HagueApostilleRecognition) := by
+  simp [Rule63HagueApostilleSufficient]
+
+example : ¬ Rule63HagueApostilleSufficient
+    ({ documentAuthenticatedUnderHagueConvention := True
+       documentEmanatesFromConventionParty := False } :
+       Rule63HagueApostilleRecognition) := by
+  simp [Rule63HagueApostilleSufficient]
+
+example : ¬ Rule63HagueApostilleSufficient
+    ({ documentAuthenticatedUnderHagueConvention := False
+       documentEmanatesFromConventionParty := True } :
+       Rule63HagueApostilleRecognition) := by
+  simp [Rule63HagueApostilleSufficient]
 
 structure Rule63DiscretionaryActualSignatureAcceptance where
   acceptingAuthorityIsCourtOrPublicOffice : Prop
