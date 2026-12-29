@@ -2964,7 +2964,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_dissolution_does_not_terminate_proceedings (L7694)
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
-**Declarations:** 84
+**Declarations:** 96
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 - def rule20DeclarationDeadlineSpecification (L7706)
 - def Rule20DeclarationDateTimely (L7710)
@@ -3003,6 +3003,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule22ReconventionPostponement (L8007)
 - def Rule22UnansweredAllegationsDeemedAdmitted (L8011)
 - theorem rule22_plea_requires_material_facts_and_responses (L8014)
+- def Rule22PostponementDefaultCompliant (L8017)
+- def Rule22CourtOverrideCompliant (L8020)
+- def Rule22NonExtinguishedPartJudgmentCompliant (L8023)
+- def Rule22OtherOrderCompliant (L8028)
+- def Rule22CourtOverrideNormativeForce (L8031)
+- theorem rule22_court_override_power_is_discretionary (L8033)
+- def Rule22Rule30ActionAvailable (L8039)
+- theorem rule22_irregular_plea_entitles_other_party_to_rule30_route (L8042)
+- theorem rule22_default_postponement_follows_when_reconvention_would_extinguish_claim (L8059)
+- theorem rule22_court_override_requires_interested_person_application (L8066)
+- theorem rule22_non_extinguished_part_judgment_requires_no_other_defence (L8073)
+- theorem rule22_other_order_requires_either_party_application (L8080)
 - structure Rule23ExceptionOrStrikeOut (L8024)
 - def Rule23ExceptionGround (L8041)
 - def Rule23VaguenessNoticeCompliant (L8044)
