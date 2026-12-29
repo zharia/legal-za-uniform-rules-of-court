@@ -2,7 +2,7 @@
 
 **Audit date:** 29 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. Rules 49A, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have received targeted current/historical version work; each remains Partial.  
-**Lean inventory:** 3,207 declarations across seven source modules. Seven-module Lean build and unfinished-proof/axiom guard passed in [run #52535776161](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52535776161); exact declaration provenance, source consistency, Pages and browser acceptance passed in [run #52536181606](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52536181606). This is an implementation inventory, not a measure of legal completeness.
+**Lean inventory:** 3,215 declarations across seven source modules, with the exact-count guard and Rule 64 declaration provenance updated in commit `5a8d61a`. The Rule 64 code change is awaiting its own seven-module Lean build and Pages/provenance validation; earlier passing runs do not validate this commit. This is an implementation inventory, not a measure of legal completeness.
 **Outstanding closure:** M0 source/commencement inventory; clause-by-clause semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -2541,3 +2541,14 @@ Rule 62(2) now represents the supplied transcription's express deeming route for
 
 **Source:** supplied Rule 62(1)–(7) transcription in `Uniform-Rules-of-Court.md`, lines 5811–5845; no external source introduced. Code commits `39607d3a21f3b4d8b1abb4a837a8e9ea1788ed03`, `56f9b8313d4bd8912013963921f26bab71d157ce` and fixture-order correction `d4497b9497ca61187cdf477cd110754b67f90824`; provenance commit `ba6e313f2d836ed44feaf8772a9d4ff5eb42437e`; exact-count guard `e743f54d86ceaea6a47fb18136dea3e03abe7d3e`; inventory **3,207**. Seven-module Lean passed [#52535805182](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52535805182); exact provenance, source consistency, Pages and browser checks passed [#52536181606](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52536181606). Rule 62 remains Partial.
 The Rule 54/62 matrix and outstanding-boundary updates were then checked by the full Pages pipeline, including exact Lean provenance, source consistency, static-site checks and Playwright browser acceptance: [run #52536360411](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52536360411) passed. No branch or pull request was created. The project remains incomplete; the 11-stage completion plan and its remaining source-reconciliation, semantic, historical-version, form, directive, negative-test and independent-review gates remain controlling.
+
+
+## Rule 64 — destruction eligibility versus discretionary authorisation — 29 December 2026
+
+- [x] Reconciled the operative Rule 64 sentence against the existing model: the destruction power is confined to a matter not adjudicated and not withdrawn, after three years from the last filing, subject to the Archives Act.
+- [x] Added the document-scope conditions expressly present in the Rule: the documents must have been filed in the registrar's office and must relate to the qualifying matter.
+- [x] Separated the registrar's power to authorise destruction from the registrar's actual exercise of that discretion. Eligibility does not itself authorise or compel destruction.
+- [x] Added positive and negative witnesses for the three-year threshold, adjudication, withdrawal, Archives Act compliance, registrar-office custody, matter relationship, and non-compulsion of authorisation.
+- [x] Updated declaration provenance and the exact-count guard to 3,215 declarations across seven modules.
+- [ ] Await and inspect the seven-module Lean build and exact provenance/Pages/browser checks for the Rule 64 commit; repair any failure before proceeding.
+- [ ] Continue the M4 Rule 64A–71 audit, then return to the earliest unclosed M1–M3 clauses. Rule 64 remains Partial pending full source/version, cross-reference, historical and independent legal review.
