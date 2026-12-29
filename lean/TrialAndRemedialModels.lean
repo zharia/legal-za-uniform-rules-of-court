@@ -3170,18 +3170,26 @@ def Rule40RegistrarMayRefer (r : Rule40RegistrarReferral) : Prop :=
   r.applicantIsNaturalPerson ∧ r.applicantSeeksToBringOrDefendProceedings ∧
   r.applicantDoesNotQualifyForLegalAid ∧ r.registrarSatisfiedIndigenceCriteriaMet
 
+def ValidRule40RegistrarReferral (r : Rule40RegistrarReferral) : Prop :=
+  Rule40RegistrarMayRefer r → r.registrarRefersToAttorneyAndAdvocate
+
 structure Rule40AttorneyMeritsInquiry where
   attorneyInquiresIntoMeans : Prop
   attorneyInquiresIntoMerits : Prop
   attorneySatisfiedProperlyMayAssist : Prop
   nominatedAdvocateWillingAndAble : Prop
   attorneyRequestsRegistrarToNominateAdvocate : Prop
+  registrarNominatesAdvocate : Prop
+  nominatedAdvocateActs : Prop
 
 def ValidRule40AttorneyMeritsInquiry (a : Rule40AttorneyMeritsInquiry) : Prop :=
   a.attorneyInquiresIntoMeans ∧ a.attorneyInquiresIntoMerits ∧
   (a.attorneySatisfiedProperlyMayAssist →
     (a.nominatedAdvocateWillingAndAble ∧
-      a.attorneyRequestsRegistrarToNominateAdvocate))
+      a.attorneyRequestsRegistrarToNominateAdvocate)) ∧
+  (a.attorneyRequestsRegistrarToNominateAdvocate ∧
+      a.nominatedAdvocateWillingAndAble ∧ a.registrarNominatesAdvocate →
+    a.nominatedAdvocateActs)
 
 structure Rule40ReplacementPractitioner where
   appointedAttorneyOrAdvocateUnableToAct : Prop
@@ -3190,15 +3198,18 @@ structure Rule40ReplacementPractitioner where
 
 def Rule40ReplacementNominationAvailable
     (r : Rule40ReplacementPractitioner) : Prop :=
-  r.appointedAttorneyOrAdvocateUnableToAct ∧ r.practitionerRequestsReplacement
+  r.registrarMayNominateAnotherPractitioner →
+    (r.appointedAttorneyOrAdvocateUnableToAct ∧ r.practitionerRequestsReplacement)
 
 structure Rule40RosterRotation where
   registrarMaintainsAttorneyAndAdvocateRoster : Prop
+  rotationIsPossibleForReferral : Prop
   referralsMadeAsFarAsPossibleInRotation : Prop
 
 def ValidRule40RosterRotation (r : Rule40RosterRotation) : Prop :=
   r.registrarMaintainsAttorneyAndAdvocateRoster ∧
-  r.referralsMadeAsFarAsPossibleInRotation
+  (r.rotationIsPossibleForReferral →
+    r.referralsMadeAsFarAsPossibleInRotation)
 
 structure Rule40PractitionerWithdrawal where
   attorneyOrAdvocateActsGratuitously : Prop
@@ -3208,8 +3219,12 @@ structure Rule40PractitionerWithdrawal where
 
 def ValidRule40PractitionerWithdrawal
     (w : Rule40PractitionerWithdrawal) : Prop :=
-  w.seeksToWithdrawSettleCompromiseOrDiscontinueAssistance →
-    w.judgeGrantsLeave
+  w.attorneyOrAdvocateActsGratuitously ∧
+  (w.seeksToWithdrawSettleCompromiseOrDiscontinueAssistance →
+    w.judgeGrantsLeave) ∧
+  (w.judgeDirectsSubstitutePractitioner →
+    (w.seeksToWithdrawSettleCompromiseOrDiscontinueAssistance ∧
+      w.judgeGrantsLeave))
 
 structure Rule40OpponentChallenge where
   opponentOfIndigentLitigant : Prop
@@ -3221,6 +3236,10 @@ structure Rule40OpponentChallenge where
 def Rule40OpponentMayChallenge (c : Rule40OpponentChallenge) : Prop :=
   c.opponentOfIndigentLitigant ∧ c.applicationOnNotice ∧
   c.applicationAtAnyStage ∧ c.seeksDismissalOrDebarringFromIndigentStatus
+
+def ValidRule40OpponentChallenge (c : Rule40OpponentChallenge) : Prop :=
+  c.courtMakesFitOrderIncludingCosts →
+    Rule40OpponentMayChallenge c
 
 structure Rule40GratuitousRepresentationStatement where
   attorneyAndAdvocateSignStatement : Prop
@@ -3250,14 +3269,21 @@ structure Rule40CostsDistribution where
   costsReceivedInWholeOrPart : Prop
   sheriffServiceAndExecutionChargesPaidFirst : Prop
   attorneyAndAdvocateTaxedFeesPaidNext : Prop
+  fundsInsufficientForFullPractitionerFees : Prop
   proRataIfInsufficientFunds : Prop
 
+def Rule40AttorneyMayIncludeOrdinaryFeesAndDisbursements
+    (c : Rule40CostsDistribution) : Prop :=
+  c.indigentLitigantAwardedCosts
+
 def ValidRule40CostsDistribution (c : Rule40CostsDistribution) : Prop :=
-  c.indigentLitigantAwardedCosts →
-    (c.attorneyIncludesOrdinaryFeesAndDisbursementsInBill ∧
-      (c.costsReceivedInWholeOrPart →
-        (c.sheriffServiceAndExecutionChargesPaidFirst ∧
-          c.attorneyAndAdvocateTaxedFeesPaidNext ∧ c.proRataIfInsufficientFunds)))
+  (c.attorneyIncludesOrdinaryFeesAndDisbursementsInBill →
+    c.indigentLitigantAwardedCosts) ∧
+  (c.indigentLitigantAwardedCosts ∧ c.costsReceivedInWholeOrPart →
+    (c.sheriffServiceAndExecutionChargesPaidFirst ∧
+      c.attorneyAndAdvocateTaxedFeesPaidNext)) ∧
+  (c.fundsInsufficientForFullPractitionerFees →
+    c.proRataIfInsufficientFunds)
 
 end SouthAfricanUniformRules
 
@@ -3591,5 +3617,70 @@ example : ¬ ValidTrialCostsPenalty
        overElaborationInArgument := False
        costsPenaltyImposed := True } : TrialCostsPenalty) := by
   simp [ValidTrialCostsPenalty]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 40(1)–(7) source-bound discretion and fee-order regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule40RegistrarReferral
+    ({ applicantIsNaturalPerson := True
+       applicantSeeksToBringOrDefendProceedings := True
+       applicantDoesNotQualifyForLegalAid := True
+       registrarSatisfiedIndigenceCriteriaMet := True
+       registrarRefersToAttorneyAndAdvocate := True } : Rule40RegistrarReferral) := by
+  simp [ValidRule40RegistrarReferral, Rule40RegistrarMayRefer]
+
+example : ¬ ValidRule40RegistrarReferral
+    ({ applicantIsNaturalPerson := True
+       applicantSeeksToBringOrDefendProceedings := True
+       applicantDoesNotQualifyForLegalAid := True
+       registrarSatisfiedIndigenceCriteriaMet := True
+       registrarRefersToAttorneyAndAdvocate := False } : Rule40RegistrarReferral) := by
+  simp [ValidRule40RegistrarReferral, Rule40RegistrarMayRefer]
+
+example : ValidRule40RosterRotation
+    ({ registrarMaintainsAttorneyAndAdvocateRoster := True
+       rotationIsPossibleForReferral := False
+       referralsMadeAsFarAsPossibleInRotation := False } : Rule40RosterRotation) := by
+  simp [ValidRule40RosterRotation]
+
+example : ¬ ValidRule40RosterRotation
+    ({ registrarMaintainsAttorneyAndAdvocateRoster := True
+       rotationIsPossibleForReferral := True
+       referralsMadeAsFarAsPossibleInRotation := False } : Rule40RosterRotation) := by
+  simp [ValidRule40RosterRotation]
+
+example : ValidRule40CostsDistribution
+    ({ indigentLitigantAwardedCosts := True
+       attorneyIncludesOrdinaryFeesAndDisbursementsInBill := False
+       costsReceivedInWholeOrPart := True
+       sheriffServiceAndExecutionChargesPaidFirst := True
+       attorneyAndAdvocateTaxedFeesPaidNext := True
+       fundsInsufficientForFullPractitionerFees := False
+       proRataIfInsufficientFunds := False } : Rule40CostsDistribution) := by
+  simp [ValidRule40CostsDistribution]
+
+example : ¬ ValidRule40CostsDistribution
+    ({ indigentLitigantAwardedCosts := True
+       attorneyIncludesOrdinaryFeesAndDisbursementsInBill := False
+       costsReceivedInWholeOrPart := True
+       sheriffServiceAndExecutionChargesPaidFirst := False
+       attorneyAndAdvocateTaxedFeesPaidNext := True
+       fundsInsufficientForFullPractitionerFees := False
+       proRataIfInsufficientFunds := False } : Rule40CostsDistribution) := by
+  simp [ValidRule40CostsDistribution]
+
+example : ¬ ValidRule40CostsDistribution
+    ({ indigentLitigantAwardedCosts := True
+       attorneyIncludesOrdinaryFeesAndDisbursementsInBill := False
+       costsReceivedInWholeOrPart := False
+       sheriffServiceAndExecutionChargesPaidFirst := False
+       attorneyAndAdvocateTaxedFeesPaidNext := False
+       fundsInsufficientForFullPractitionerFees := True
+       proRataIfInsufficientFunds := False } : Rule40CostsDistribution) := by
+  simp [ValidRule40CostsDistribution]
 
 end SouthAfricanUniformRules
