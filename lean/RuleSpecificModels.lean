@@ -13260,6 +13260,7 @@ theorem rule49_current_no_setdown_means_appeal_lapses
 
 structure Rule49ACriminalAppealCurrent2026 where
   leaveGrantedUnderSections316To319 : Prop
+  daysFromLeaveToNotice : Nat
   legalRepresentativeExists : Prop
   representativeElectronicallyNotifiesRegistrar : Prop
   representativeElectronicallyNotifiesDpp : Prop
@@ -13274,23 +13275,28 @@ structure Rule49ACriminalAppealCurrent2026 where
   appellantReceivesElectronicRecordCopy : Prop
   writtenArgumentWithinRegistrarTime : Prop
   argumentReferencesRecordAndAuthorities : Prop
+  listOfAuthoritiesIncluded : Prop
+  eJusticeOperationalForArgument : Prop
   argumentFiledThroughEJustice : Prop
   fourCopiesFiledIfEJusticeNotOperational : Prop
   appellantLegalRepresentativeEnsuresRecordAndExhibits : Prop
   dppEnsuresRecordAndExhibitsIfAppellantUnrepresented : Prop
+  registrarAssignsHearingDate : Prop
+  writtenNoticeToDppAndAppellantOrRepresentative : Prop
 
 def Rule49ACurrentAddressNoticeCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
   a.leaveGrantedUnderSections316To319 →
+    (a.daysFromLeaveToNotice ≤ 10 ∧
     (a.legalRepresentativeExists →
       (a.representativeElectronicallyNotifiesRegistrar ∧
         a.representativeElectronicallyNotifiesDpp ∧
         a.representativePhysicalAndEmailAddressProvided)) ∧
     (¬ a.legalRepresentativeExists →
-      (a.unrepresentedAppellantNotifiesRegistrar ∧
-        a.unrepresentedAppellantNotifiesDpp ∧
+      ((a.unrepresentedAppellantNotifiesRegistrar ∨
+        a.unrepresentedAppellantNotifiesDpp) ∧
         a.unrepresentedResidentialAndPostalAddressProvided ∧
-        a.unrepresentedEmailProvidedIfAvailable))
+        a.unrepresentedEmailProvidedIfAvailable)))
 
 def Rule49ACurrentRecordAndFeeCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
@@ -13301,7 +13307,15 @@ def Rule49ACurrentRecordAndFeeCompliant
 def Rule49ACurrentWrittenArgumentCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
   a.writtenArgumentWithinRegistrarTime ∧ a.argumentReferencesRecordAndAuthorities ∧
-    (a.argumentFiledThroughEJustice ∨ a.fourCopiesFiledIfEJusticeNotOperational)
+    a.listOfAuthoritiesIncluded ∧
+    (a.eJusticeOperationalForArgument → a.argumentFiledThroughEJustice) ∧
+    (¬ a.eJusticeOperationalForArgument → a.fourCopiesFiledIfEJusticeNotOperational)
+
+def Rule49ACurrentSetDownCompliant
+    (a : Rule49ACriminalAppealCurrent2026) : Prop :=
+  a.leaveGrantedUnderSections316To319 →
+    (a.registrarAssignsHearingDate ∧
+      a.writtenNoticeToDppAndAppellantOrRepresentative)
 
 def Rule49ACurrentRecordResponsibility (a : Rule49ACriminalAppealCurrent2026) : Prop :=
   (a.legalRepresentativeExists →
