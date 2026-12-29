@@ -11190,12 +11190,21 @@ structure Rule60DocumentTranslation where
   languageNotOfficialLanguageOfRepublic : Prop
   translationAccompaniesDocument : Prop
   swornTranslatorCertifiesCorrectness : Prop
+  swornTranslationProduced : Prop
+  swornTranslationPrimaFacieCorrect : Prop
+  swornTranslationAdmissibleUponProduction : Prop
   noSwornTranslatorAvailable : Prop
   interestsOfJusticeDoNotRequireSwornTranslation : Prop
   expenseInconvenienceOrDelayGround : Prop
   alternativeTranslatorCompetentToCourtSatisfaction : Prop
   alternativeTranslatorCertifiesCorrectness : Prop
   courtAdmitsAlternativeTranslation : Prop
+
+def Rule60SwornTranslationPrimaFacieEffect
+    (t : Rule60DocumentTranslation) : Prop :=
+  (t.swornTranslationProduced ∧ t.swornTranslatorCertifiesCorrectness) →
+    (t.swornTranslationPrimaFacieCorrect ∧
+      t.swornTranslationAdmissibleUponProduction)
 
 def Rule60SwornTranslationRequired (t : Rule60DocumentTranslation) : Prop :=
   t.documentProducedInProceedings ∧ t.languageNotOfficialLanguageOfRepublic
@@ -11242,6 +11251,9 @@ example : Rule60TranslationCompliant
        languageNotOfficialLanguageOfRepublic := True
        translationAccompaniesDocument := False
        swornTranslatorCertifiesCorrectness := False
+       swornTranslationProduced := False
+       swornTranslationPrimaFacieCorrect := False
+       swornTranslationAdmissibleUponProduction := False
        noSwornTranslatorAvailable := True
        interestsOfJusticeDoNotRequireSwornTranslation := False
        expenseInconvenienceOrDelayGround := False
@@ -11256,6 +11268,9 @@ example : Rule60TranslationCompliant
        languageNotOfficialLanguageOfRepublic := True
        translationAccompaniesDocument := True
        swornTranslatorCertifiesCorrectness := True
+       swornTranslationProduced := True
+       swornTranslationPrimaFacieCorrect := True
+       swornTranslationAdmissibleUponProduction := True
        noSwornTranslatorAvailable := False
        interestsOfJusticeDoNotRequireSwornTranslation := False
        expenseInconvenienceOrDelayGround := False
@@ -11270,6 +11285,9 @@ example : ¬ Rule60TranslationCompliant
        languageNotOfficialLanguageOfRepublic := True
        translationAccompaniesDocument := False
        swornTranslatorCertifiesCorrectness := False
+       swornTranslationProduced := False
+       swornTranslationPrimaFacieCorrect := False
+       swornTranslationAdmissibleUponProduction := False
        noSwornTranslatorAvailable := True
        interestsOfJusticeDoNotRequireSwornTranslation := False
        expenseInconvenienceOrDelayGround := False
@@ -11284,6 +11302,9 @@ example : ¬ Rule60TranslationCompliant
        languageNotOfficialLanguageOfRepublic := True
        translationAccompaniesDocument := False
        swornTranslatorCertifiesCorrectness := False
+       swornTranslationProduced := False
+       swornTranslationPrimaFacieCorrect := False
+       swornTranslationAdmissibleUponProduction := False
        noSwornTranslatorAvailable := False
        interestsOfJusticeDoNotRequireSwornTranslation := False
        expenseInconvenienceOrDelayGround := False
@@ -11292,6 +11313,56 @@ example : ¬ Rule60TranslationCompliant
        courtAdmitsAlternativeTranslation := True } : Rule60DocumentTranslation) := by
   simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
     Rule60AlternativeTranslationPermitted]
+
+
+
+example : Rule60SwornTranslationPrimaFacieEffect
+    ({ documentProducedInProceedings := True
+       languageNotOfficialLanguageOfRepublic := True
+       translationAccompaniesDocument := True
+       swornTranslatorCertifiesCorrectness := True
+       swornTranslationProduced := True
+       swornTranslationPrimaFacieCorrect := True
+       swornTranslationAdmissibleUponProduction := True
+       noSwornTranslatorAvailable := False
+       interestsOfJusticeDoNotRequireSwornTranslation := False
+       expenseInconvenienceOrDelayGround := False
+       alternativeTranslatorCompetentToCourtSatisfaction := False
+       alternativeTranslatorCertifiesCorrectness := False
+       courtAdmitsAlternativeTranslation := False } : Rule60DocumentTranslation) := by
+  simp [Rule60SwornTranslationPrimaFacieEffect]
+
+example : ¬ Rule60SwornTranslationPrimaFacieEffect
+    ({ documentProducedInProceedings := True
+       languageNotOfficialLanguageOfRepublic := True
+       translationAccompaniesDocument := True
+       swornTranslatorCertifiesCorrectness := True
+       swornTranslationProduced := True
+       swornTranslationPrimaFacieCorrect := False
+       swornTranslationAdmissibleUponProduction := True
+       noSwornTranslatorAvailable := False
+       interestsOfJusticeDoNotRequireSwornTranslation := False
+       expenseInconvenienceOrDelayGround := False
+       alternativeTranslatorCompetentToCourtSatisfaction := False
+       alternativeTranslatorCertifiesCorrectness := False
+       courtAdmitsAlternativeTranslation := False } : Rule60DocumentTranslation) := by
+  simp [Rule60SwornTranslationPrimaFacieEffect]
+
+example : Rule60SwornTranslationPrimaFacieEffect
+    ({ documentProducedInProceedings := True
+       languageNotOfficialLanguageOfRepublic := True
+       translationAccompaniesDocument := False
+       swornTranslatorCertifiesCorrectness := False
+       swornTranslationProduced := False
+       swornTranslationPrimaFacieCorrect := False
+       swornTranslationAdmissibleUponProduction := False
+       noSwornTranslatorAvailable := True
+       interestsOfJusticeDoNotRequireSwornTranslation := False
+       expenseInconvenienceOrDelayGround := False
+       alternativeTranslatorCompetentToCourtSatisfaction := True
+       alternativeTranslatorCertifiesCorrectness := True
+       courtAdmitsAlternativeTranslation := True } : Rule60DocumentTranslation) := by
+  simp [Rule60SwornTranslationPrimaFacieEffect]
 
 structure Rule61InterpreterUse where
   evidenceGivenInLanguageNotSufficientlyUnderstood : Prop
