@@ -71,4 +71,4 @@ A new clause-specific tranche has been added to `lean/SouthAfricanUniformRules.l
 - `Rule6AffidavitStrikeOutDisposition` distinguishes the application, matter class, prejudice threshold, strike-out order and costs discretion.
 - `Rule6StateServicePeriod` ties the 15-day default (or specially authorised shorter period) to the State/official and Rule 6(5)(b)/rule-nisi scope.
 
-The first integrated Lean build for this tranche is pending. The audit remains Partial; the new structures require negative/boundary witnesses, full source-to-predicate mapping and validation. No external source has been used.
+The integrated Lean build and unfinished-proof/axiom guard passed in [run #52601195360](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52601195360). The 3,578-declaration provenance and Pages/source checks are running. The audit remains Partial; the new structures require negative/boundary witnesses, full source-to-predicate mapping and validation. No external source has been used.
