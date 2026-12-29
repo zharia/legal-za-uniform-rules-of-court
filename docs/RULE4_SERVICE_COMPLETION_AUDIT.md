@@ -1,0 +1,63 @@
+# Rule 4 — service: clause-closure and source-proof audit
+
+**Audit date:** 29 December 2026  
+**Controlling text:** `Uniform-Rules-of-Court.md`, “Rule 4 — Service” (the complete transcribed Rule 4 text immediately preceding Rule 4A).  
+**Source boundary:** This audit uses only the Rule 4 text and amendment annotations printed directly beneath its clauses in that file. It introduces no external authority. An amendment annotation is a source lead, not proof of the Gazette page or the full historical wording.
+
+## Disposition
+
+**Status: Partial.** The repository has a substantial typed model for the nine domestic service modes, the attorney-of-record route, Sunday/time controls, explanation of process, and selected proof routes. That model is not an exhaustive implementation of Rule 4(1)–(15). In particular, the foreign-service and incoming-request pathways are not yet represented with sufficient clause-level fidelity. No completion claim is made.
+
+## Clause-by-clause closure register
+
+| Source clause | Requirements visible in the controlling transcription | Formalisation / proof work still required |
+|---|---|---|
+| 4(1)(a)(i) | Personal delivery; for a minor/person under legal disability, delivery to guardian, tutor, curator or like representative | Preserve the recipient classes separately; verify that the model does not treat a generic guardian/curator flag as proof of the relevant capacity. |
+| 4(1)(a)(ii) | Delivery at residence/business to person apparently in charge and apparently at least 16; special meaning of the occupied portion of multi-occupant buildings, excluding the listed residential-building types | Model the building-type exception and occupied-portion boundary. Verify the 12 April 2024 substitution against the cited Gazette page and preserve the pre-amendment version. |
+| 4(1)(a)(iii) | Delivery at employment to a person apparently at least 16 and apparently in authority over the person served | Keep age and authority conjunctive; add negative witnesses for each missing condition. |
+| 4(1)(a)(iv) | Chosen domicilium; delivery to a person apparently at least 16; if nobody is present, sheriff may leave a copy there | Model the no-person-present branch as a permission, not a duty; verify the 2024 and 2025 amendment sequence and the operative wording of each version. |
+| 4(1)(a)(v) | Company/corporation: responsible employee at registered office or principal place of business within jurisdiction; if no employee is willing to accept, affix to main door; or another manner provided by law | Model employee willingness, the conditional affixing branch, and the alternative-law branch without importing the content of an unlisted law. |
+| 4(1)(a)(vi) | Delivery to agent duly authorised in writing | Preserve written authority as a necessary condition and distinguish agent identity from proof of authority. |
+| 4(1)(a)(vii) | Partnership/firm/voluntary association: business-place route; absent business place, service on specified office-holder/person in one of the Rule's permitted manners | Model each entity type and each fallback recipient; do not allow the no-business-place fallback to bypass the prescribed service manner. |
+| 4(1)(a)(viii) | Local authority/statutory body: delivery to the municipal manager or a person in attendance at that office, or to the secretary/similar officer/board or committee member; alternatively a manner provided by law | Distinguish local authority from statutory body recipient classes. External-law content remains outside scope unless already in source documentation. |
+| 4(1)(a)(ix) | Where two or more persons are sued jointly in representative capacity, each must be served | Add a cardinality-sensitive witness: service on one but not all is invalid. |
+| 4(1) proviso | For service under (ii), (iii), (iv), (v) and (vii), return must state details of manner and circumstances | Make the return-detail duty conditional on precisely these modes; test that it is not imposed by this proviso on the other modes. |
+| 4(1)(aA) | Initiating application document may be served by initiating party on an already represented attorney of record | Keep this as a permission and confine it to the stated initiating-document/represented-party conditions. |
+| 4(1)(b) | Service as near as possible between 07:00 and 19:00 | Existing time model needs source-faithful treatment of “as near as possible”; do not turn this into an unqualified permission to serve at any other hour. |
+| 4(1)(c) | Sunday civil summons/order/notice and civil-action proceedings/acts invalid unless court/judge otherwise directs; warrant of arrest excepted | Add a complete decision table for civil/non-civil, warrant/non-warrant and judicial direction. |
+| 4(1)(d) | Server must explain nature and contents; explanation must be stated in return, affidavit or signed receipt | Bind explanation and its recorded proof to the actual service event and accepted proof instrument. |
+| 4(2) | If none of the listed methods is possible, court may direct service; where person is known/believed in Republic but whereabouts cannot be ascertained, Rule 5(2) applies mutatis mutandis | Model the impossibility trigger, court discretion, domestic-location condition and cross-reference. Do not import additional Rule 5 content beyond the Rule 5 source text in this repository. |
+| 4(3)(a) | Foreign service by person certified by one of four enumerated diplomatic/consular/justice-department official classes to be authorised under foreign law | Enumerate all four certifier classes and model the certification/foreign-law-authorisation predicate. |
+| 4(3)(b) | Alternative foreign service by the persons in (a)(i) or (ii), if foreign law permits, or no prohibiting law exists and foreign authorities have not objected | Keep the two alternative legal conditions distinct; do not collapse absence of prohibition and absence of objection into one vague authorisation flag. |
+| 4(4) | Additional practitioner route for the expressly listed countries/states, by locally authorised attorney/solicitor/notary/legal practitioner | Encode the exact list as it appears in the versioned source; do not silently modernise country names or add countries. Verify the 1976/1980 amendments and version history. |
+| 4(5)(a) | Foreign process/document accompanied by sworn translation into an official language of the country/part and certified copies of both original and translation | Model language/territorial destination and the two-copy requirements separately. |
+| 4(5)(b)–(c) | Process under (3) delivered to registrar; registrar transmits it and translation to the named Director-General for the indicated destination; registrar must be satisfied there is sufficient time for service | Preserve the (3)-only delivery trigger, transmission actor/recipient and sufficient-time judgment. Version-proof the 2019 substitution. |
+| 4(6)(a)–(b) | Sheriff return; otherwise affidavit, subject to signed-receipt route for the enumerated attorney/staff and State/official recipients | Model proof type and recipient-specific signed-receipt alternative. Avoid treating all non-sheriff service as affidavit-only. |
+| 4(6A)(a) | Proof document and served process/document furnished without delay to requester | Model recipient and “without delay” duty as its own obligation. |
+| 4(6A)(b)(i)–(iv) | Requester files each proof document when setting down, learning matter defended, registrar requests filing, or legal-practitioner mandate terminates | Model four independent triggers and filing duty; verify that one trigger does not erase another. |
+| 4(7)(a) | Foreign proof certificate for (3)(a)/(4): identity, foreign-law authority, compliance with foreign law, manner/date; (4) certificate duly authenticated | Distinguish (3)(a) from (4), and make authentication conditional on the (4) route. |
+| 4(7)(b) | Foreign proof certificate for (3)(b): service, manner/date, and affirmation of permission/no prohibition plus no foreign-authority objection | Model every affirmation independently and tie it to the (3)(b) route. |
+| 4(8) | No sheriff authentication required for domestic service by a sheriff outside issuing court jurisdiction | Explicit negative exception: do not demand authentication in this case. |
+| 4(9) | State/organ/official defendant or respondent: initiating summons/notice served under any law regulating such proceedings/service | Represent the referral to the governing law without importing that law's content unless it is already in the source documentation. |
+| 4(10) | If court not satisfied service effective, it may order further steps as it deems fit | Model dissatisfaction as trigger and further steps as discretion, not automatic invalidity or mandatory re-service. |
+| 4(11) | On qualifying incoming foreign request transmitted to registrar under the stated Act provision, registrar sends two process copies and, if needed, two English translation copies to sheriff/person appointed by judge | Model incoming request, transmission trigger, recipient alternatives and exact copy counts. The cross-referenced Act remains an identity/cross-reference only under the source boundary. |
+| 4(12) | Server delivers one process/citation copy and one translation copy if any to person served, in accordance with Rule 4 | Tie delivery to the Rule 4 service modes and conditional translation. |
+| 4(13)(a)–(b) | Return to registrar of one process/citation copy, proof affidavit before specified officer with route-specific verification, and cost particulars | Distinguish sheriff seal/certificate from registrar seal/certificate for judge-appointed server; preserve the affidavit attestation requirement. |
+| 4(14) | Charges submitted to taxing master, who certifies correctness/amount payable | Model submission and certification as sequential duties; do not invent tariff amounts. |
+| 4(15)(a)–(c) | Registrar returns request, proof plus sealed Form J certificate, and cost particulars plus taxing-master certificate/copy to named Director-General | Model the full return bundle, destination, seal and cost-certificate dependencies. Form J must be checked against its Schedule source before any form-level completion claim. |
+
+## Source/version proof still required
+
+The inline annotations identify amendment instruments for Rule 4(1), (1)(a)(ii), (1)(a)(iv), (3), (3)(a)(i), (3)(a)(iii), (3)(b), (4), (5)(b)–(c), (6)(b), (6A), (7)(a)–(b), (8), (9), (10), and (11)–(15). The repository must reconcile each annotated instrument to its existing source documentation, effective date and affected clause. The annotations alone do not prove the full Gazette text, page image, commencement or transitional treatment.
+
+No country-specific foreign-law conclusion, State-service statute content, or other external legal proposition is admitted by this audit. Where the Rule itself refers outward, the model records the cross-reference and leaves the referred instrument's substantive content unresolved.
+
+## Acceptance gates
+
+1. One canonical Rule 4 model with explicit typed routes for every clause above.
+2. Positive, negative and boundary witnesses for every conditional branch, exception and discretion.
+3. Clause-level provenance for every legal predicate, including historical/current versions.
+4. Primary-page proof for each source instrument already named by the source documentation, or an explicit unresolved source blocker.
+5. Integrated proof-flow tests from service event through proof delivery, filing triggers, incoming request returns and Form J.
+6. Lean build, unfinished-proof/axiom guard, exact provenance guard and source-consistency checks passing.
+7. Rule 4 remains **Partial** until all gates are evidenced.
