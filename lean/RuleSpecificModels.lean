@@ -7703,12 +7703,24 @@ theorem rule14_dissolution_does_not_terminate_proceedings
 
 /-! ## Rules 20–25 — declaration, particulars, plea, exceptions and reconvention -/
 
+def rule20DeclarationDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 20 1 15
+    "date plaintiff receives notice of intention to defend"
+
+def Rule20DeclarationDateTimely
+    (receiptDate declarationDeliveryDate : GregorianDate) : Prop :=
+  match countSouthAfricanDeadlineDays rule20DeclarationDeadlineSpecification
+      receiptDate declarationDeliveryDate with
+  | some countedDays => countedDays ≤ 15
+  | none => False
+
 structure Rule20DeclarationDuty where
   claimIsDebtOrLiquidatedDemand : Prop
   defendantDeliveredNoticeToDefend : Prop
   summonsIsCombined : Prop
   plaintiffReceivedNotice : Prop
-  daysAfterReceipt : Nat
+  receiptDate : GregorianDate
+  declarationDeliveryDate : GregorianDate
   declarationDelivered : Prop
   natureOfClaimStated : Prop
   legalConclusionsStated : Prop
@@ -7723,7 +7735,7 @@ def Rule20DeclarationRequired (d : Rule20DeclarationDuty) : Prop :=
 
 def Rule20DeclarationCompliant (d : Rule20DeclarationDuty) : Prop :=
   Rule20DeclarationRequired d →
-    (d.daysAfterReceipt ≤ 15 ∧ d.declarationDelivered ∧
+    (Rule20DeclarationDateTimely d.receiptDate d.declarationDeliveryDate ∧ d.declarationDelivered ∧
       d.natureOfClaimStated ∧ d.legalConclusionsStated ∧
       d.reliefPrayedFor ∧
       (d.severalDistinctClaimsFoundedOnSeparateAndDistinctFacts →
@@ -7733,7 +7745,7 @@ theorem rule20_declaration_due_within_fifteen_days
     (d : Rule20DeclarationDuty)
     (h : Rule20DeclarationCompliant d)
     (hrequired : Rule20DeclarationRequired d) :
-    d.daysAfterReceipt ≤ 15 := (h hrequired).1
+    Rule20DeclarationDateTimely d.receiptDate d.declarationDeliveryDate := (h hrequired).1
 
 structure Rule21FurtherParticulars where
   pleadingsClosed : Prop
@@ -7789,12 +7801,27 @@ theorem rule21_reply_due_within_ten_days
     (hr : p.requestDelivered) :
     p.replyDeliveredWithinTenDays := (h hr).1
 
+def rule22PleaDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 22 1 20
+    "date declaration is served, or date notice of intention to defend is delivered for a combined summons"
+
+def Rule22PleaDateTimely
+    (triggerDate pleaOrExceptionDate : GregorianDate) : Prop :=
+  match countSouthAfricanDeadlineDays rule22PleaDeadlineSpecification
+      triggerDate pleaOrExceptionDate with
+  | some countedDays => countedDays ≤ 20
+  | none => False
+
 structure Rule22PleaFacts where
   defendantDeliveredNoticeToDefend : Prop
   declarationServed : Prop
   combinedSummons : Prop
-  daysAfterRelevantServiceOrNotice : Nat
-  pleaOrExceptionOrStrikeOutDelivered : Prop
+  declarationServiceDate : GregorianDate
+  noticeOfIntentionDate : GregorianDate
+  pleaOrExceptionDate : GregorianDate
+  pleaDelivered : Prop
+  exceptionDelivered : Prop
+  applicationToStrikeOutDelivered : Prop
   materialFactsAdmittedOrDeniedOrConfessedAndAvoided : Prop
   unadmittedFactsIdentifiedAndExtentSpecified : Prop
   defendantMaterialFactsClearlyAndConciselyStated : Prop
@@ -7808,17 +7835,21 @@ structure Rule22PleaFacts where
 
 def Rule22PleaDue (p : Rule22PleaFacts) : Prop :=
   p.defendantDeliveredNoticeToDefend →
-    ((p.declarationServed ∧ ¬ p.combinedSummons) ∨ p.combinedSummons →
-      (p.daysAfterRelevantServiceOrNotice ≤ 20 ∧
-        p.pleaOrExceptionOrStrikeOutDelivered))
+    (((p.declarationServed ∧ ¬ p.combinedSummons) ∨ p.combinedSummons) →
+      (Rule22PleaDateTimely
+        (if p.combinedSummons then p.noticeOfIntentionDate else p.declarationServiceDate)
+        p.pleaOrExceptionDate ∧
+        (p.pleaDelivered ∨ p.exceptionDelivered) ∧
+        (p.applicationToStrikeOutDelivered → p.exceptionDelivered)))
 
 def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
-  p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∧
-    p.unadmittedFactsIdentifiedAndExtentSpecified ∧
-    p.defendantMaterialFactsClearlyAndConciselyStated ∧
-    p.everyAllegationAdmittedOrDeniedOrNotAdmitted ∧
-    p.factsNotAdmittedOrDeniedDeemedAdmitted ∧
-    p.necessaryExplanationOrQualificationOfDenialStated
+  p.pleaDelivered →
+    (p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∧
+      p.unadmittedFactsIdentifiedAndExtentSpecified ∧
+      p.defendantMaterialFactsClearlyAndConciselyStated ∧
+      p.everyAllegationAdmittedOrDeniedOrNotAdmitted ∧
+      p.factsNotAdmittedOrDeniedDeemedAdmitted ∧
+      p.necessaryExplanationOrQualificationOfDenialStated)
 
 def Rule22ReconventionPostponement (p : Rule22PleaFacts) : Prop :=
   p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
