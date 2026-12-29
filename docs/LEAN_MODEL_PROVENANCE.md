@@ -316,7 +316,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule1_court_day_excludes_weekends_and_public_holidays (L441)
 **Proof boundary:** records the baseline definition set for action, application, legal practitioners, combined summons, civil court, deliver, judge, Master, mutatis mutandis, party, registrar, sheriff and court day. The GN R.6504/2025 class-action overlay is modelled separately. Full definition/version reconciliation for all later amendments remains open.
 ### lean/RuleSpecificModels.lean — Rule 53 — 2026 decision-maker and record access
-- def rule58InterpleaderFixture (L12242)
 **Declarations:** 3  
 **Rule/source references:** [Rule 53, GN R.6975/2025, GG 53897, pp. 38–39](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025)
 - inductive Rule53ReviewDecisionMaker2026 (L4776)
@@ -3293,9 +3292,30 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule30ACourtRemedies (L10959)
 - theorem rule30a_application_requires_ten_day_notice_and_uncured_default (L10963)
 **Proof boundary:** Models qualifying non-compliance, notice and the ten-day opportunity to cure before an application, with the court's remedial discretion.
+### lean/RuleSpecificModels.lean — Rule 58 — clause-level interpleader model
+**Declarations:** 17
+**Rule/source references:** [Rule 58, source transcription lines 5648–5734](../Uniform-Rules-of-Court.md#L5648-L5734); [Rule 1 court-day definition, source transcription lines 310–357](../Uniform-Rules-of-Court.md#L310-L357)
+- def rule58ClaimParticularsMinimumPeriodSpecification (L2541)
+- def rule58ClaimParticularsEarliestDate (L2545)
+- def rule58CourtApplicationMinimumPeriodSpecification (L2550)
+- def rule58CourtApplicationEarliestDate (L2554)
+- theorem rule58_claim_particulars_minimum_period_is_15_court_days (L2588)
+- theorem rule58_interpleader_application_minimum_period_is_15_court_days (L2592)
+- structure Rule58Interpleader (L12101)
+- def Rule58InterpleaderNoticePower (L12153)
+- def Rule58ExecutionInterpleaderRolesCompliant (L12158)
+- def Rule58SubjectMatterSecured (L12164)
+- def Rule58NoticeAndAffidavitCompliant (L12177)
+- def Rule58ClaimantServiceDetailsCompliant (L12190)
+- def Rule58ClaimantDefaultRemedy (L12199)
+- def Rule58CourtPowersAndStay (L12207)
+- theorem rule58_claimant_particulars_minimum_period_is_fifteen_days (L12225)
+- theorem rule58_execution_interpleader_treats_sheriff_as_applicant (L12234)
+- def rule58InterpleaderFixture (L12242)
 ### lean/RuleSpecificModels.lean — Rules 59–61 — translators, translations and interpretation
 **Declarations:** 21
 **Rule/source references:** [Rules 59–61, supplied Uniform Rules transcription lines 5735–5810](../Uniform-Rules-of-Court.md#L5735-L5810).
+- def rule59ValidTranslatorFixture (L11127)
 - structure Rule59SwornTranslatorAdmission (L10972)
 - def Rule59AdmissionCompliant (L10994)
 - def rule59ValidTranslatorFixture (L11127)
