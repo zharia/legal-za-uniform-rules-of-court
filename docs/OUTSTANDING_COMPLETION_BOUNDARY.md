@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,172 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
+**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,175 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Formalisation-first execution boundary
@@ -1118,3 +1118,7 @@ Section 121 sentence listing is now represented as a permissive court power; sec
 ## 29 December 2026 — Rule 54 validation disposition
 
 The Form 16B 39-field alignment model, its DPP/audiovisual contact supplements and the 13 Rule 54 procedural branch witnesses passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52521999357](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52521999357). Exact declaration provenance, source consistency and Pages/browser checks passed in [run #52522085596](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52522085596). Current inventory: 3,169 declarations. Rule 54 remains Partial pending full Gazette source proof, remaining service/return edge cases, independent interpretation of the Form 16B mismatch and practitioner review.
+
+## 29 December 2026 — Rule 53 current record-access route proofs
+
+Three theorems now extract the current Rule 53(3)(a)–(b) channel conditions: selected-email fallback, paid hard-copy fallback, and the applicant's permitted return channels. Nine positive/negative examples cover e-Justice, email, hard copy, unpaid hard-copy rejection, failed e-Justice availability and applicant return routes. Code commit db2a54b80a56897f527de6674b16736128a3eb46; seven-module Lean build passed [#52522409027](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52522409027). Inventory is 3,175 declarations. Exact provenance/Pages validation for this code increment remains pending. Rule 53 remains Partial.
