@@ -13604,7 +13604,10 @@ structure Rule49ACriminalAppealCurrent2026 where
   unrepresentedEmailProvidedIfAvailable : Prop
   registrarPreparesElectronicRecordCopy : Prop
   stateReceivesElectronicRecordCopy : Prop
-  appellantPaysFeeOrRegistrarFindsUnableToPay : Prop
+  appellantPaysPrescribedFee : Prop
+  registrarConsidersAppellantTooPoor : Prop
+  registrarDecidesToFurnishWithoutFee : Prop
+  registrarPovertyDecisionIsFinal : Prop
   appellantReceivesElectronicRecordCopy : Prop
   appellantWrittenArgumentWithinRegistrarTime : Prop
   dppWrittenArgumentWithinRegistrarTime : Prop
