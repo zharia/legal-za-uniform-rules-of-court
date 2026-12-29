@@ -846,3 +846,6 @@ The latest integrated Lean build passed in [run #52428998758](https://github.com
 ## Rules 59–61 refinement — 29 December 2026
 
 Rule 59 now expressly models language-pair scope, qualified sworn-translator certification, examination in both translation directions, six-month recency, other proof to the court, enrolment, inter-division notification/address, and prescribed oath/affirmation and judicial endorsement. Rule 61(2) is now a discretionary power rather than a mandatory inquiry on a reasonable request. Negative and positive boundary tests added. Exact source: `Uniform-Rules-of-Court.md:5735–5810`. No external source added. Provenance refreshed; Lean validation pending.
+
+
+Rule 62(4) source-proof refinement: the applicant/plaintiff's hearing bundle must be collated, consecutively numbered and suitably secured, with a complete index prepared and delivered no later than five days before hearing. The Rule 62 model now encodes this trigger and deadline and has negative boundary tests for a four-day interval and a missing index. Source: `Uniform-Rules-of-Court.md:5811–5845` only.
