@@ -4081,10 +4081,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 70 tariff Rule 69 cross-reference and Section B notes
 **Declarations:** 4  
 **Rule/source references:** [Rule 70 appended Tariff, Sections A item 10 and B items 1–3, supplied source lines 6690–6812](../Uniform-Rules-of-Court.md#L6690-L6812).
-- structure Rule70AttorneyTariffCrossReferenceAndSectionB (L24864)
-- def Rule70AttorneyTariffCrossReferenceAndSectionBCompliant (L24876)
-- theorem rule70_section_b_attorney_work_uses_section_b_not_rule_69 (L24890)
-- def rule70AttorneyTariffCrossReferenceFixture (L24897)
+- structure Rule70AttorneyTariffCrossReferenceAndSectionB (L24894)
+- def Rule70AttorneyTariffCrossReferenceAndSectionBCompliant (L24906)
+- theorem rule70_section_b_attorney_work_uses_section_b_not_rule_69 (L24920)
+- def rule70AttorneyTariffCrossReferenceFixture (L24927)
 **Proof boundary:** Section A item 10 applies the Rule 69 tariff where an attorney appears or performs another advocate function under the Legal Practice Act. Section B Note 2 gives precedence to the Section B fee where an attorney performs work listed in Section B, and excludes the Rule 69 fee for that work. Section B Note 1 requires the number of dispatched letters and total amount charged to be specified; individual particulars need not be itemised, and the underlying papers must be available for inspection by the opposing party and taxing officer if correctness is disputed. Sole source is the appended tariff in Uniform-Rules-of-Court.md.
 
 ### lean/RuleSpecificModels.lean — GN R.6753/2025 Rule 70 replacement tariff overlay — effective 28 November 2025
@@ -4094,7 +4094,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule70AttorneyTariffRateCents (L24156)
 - def rule70TelephoneTimeRateCents (L24177)
 - def rule70MinimumBillFeeCents (L24185)
-- theorem rule70_november_2025_replacement_tariff_rates_are_source_exact (L24947)
+- theorem rule70_november_2025_replacement_tariff_rates_are_source_exact (L24977)
 **Proof boundary:** preserves the 4 July 2025 base tariff and adds a separately named 28 November 2025 version. The replacement overlay records Section A attorney/candidate rates R440/R137 per quarter-hour; Section B R177/R440/R177 per page; Section C R89 per page and R440/R137 per quarter-hour; Section D R8 per A4 page, R440/R137 per quarter-hour, R148/R45 per five minutes and R2 per upload page; Section E minimum R350 per item for items 1 and 2; and Section F R874 per warrant and R219 per reissue. The 15% Section D6 uplift and Section E percentage bands are unchanged. Tests prove all fixed-rate item identities, telephone rates, minimum fee, travel cap, telephone calculation and minimum-fee boundary under the November 2025 version. The source-confirmed Section D4 ellipsis remains unfilled. Source is the GN R.6753 amendment fact record already included in AMENDMENT_REGISTER.md and CURRENT_RULE_SOURCE_BASELINE.md; no additional source introduced.
 
 
@@ -4103,10 +4103,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 70 tariff item-specific work and document conditions
 **Declarations:** 4  
 **Rule/source references:** [Rule 70 appended tariff, Sections B–D](../Uniform-Rules-of-Court.md); [GN R.6753/2025 tariff facts](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
-- structure Rule70AttorneyTariffWorkScope (L25069)
-- def Rule70AttorneyTariffWorkScopeCompliant (L25096)
-- def rule70AttorneyTariffWorkScopeFixture (L25121)
-- theorem rule70_tariff_work_scope_requires_item_specific_work (L25148)
+- structure Rule70AttorneyTariffWorkScope (L25099)
+- def Rule70AttorneyTariffWorkScopeCompliant (L25126)
+- def rule70AttorneyTariffWorkScopeFixture (L25151)
+- theorem rule70_tariff_work_scope_requires_item_specific_work (L25178)
 **Proof boundary:** separates necessary-copy, paper-only scanning, arranged translation, checked/verified/described portal upload, formal-document exclusions, necessary-document, letter, perusal and sorting/pagination conditions. The entries are indexed to the existing Rule 70 text and GN R.6753 source facts already documented in the repository.
 ### lean/RuleSpecificModels.lean — Rule 70 Section E percentage-fee arithmetic
 **Declarations:** 3  
