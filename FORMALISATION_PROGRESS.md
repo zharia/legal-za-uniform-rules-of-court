@@ -2662,3 +2662,13 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [ ] Confirm the latest integrated Lean run and repair any remaining build errors before treating this Rule 70 increment as validated.
 
 - [x] Integrated seven-module Lean build passed in [run #52546529784](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52546529784), commit dbe79821386f40c1cbaab69a0f20ecd878a314a3. The Rule 70(5A) field-name and wasted-cost theorem projection corrections are included in that validated build. Rule 70(1)–(3A), (6)–(9) remains Partial pending independent source review and the outstanding tariff/version work.
+
+
+## Rule 70(10) — historical tariff date transitions — 29 December 2026
+
+- [x] Replaced the unformalised historical rate-transition boundary with a date-indexed classification of tariff treatment by the date the act was performed.
+- [x] Encoded the source's 70% increase for acts after the 10 March 1989 commencement date, 100% increase for acts after the 1 November 1991 commencement date, and exclusive R974 tariff treatment for acts after 1 July 1993.
+- [x] Added six exact-date and first-day-after boundary theorems, including the 1 July 1993 boundary where the prior 100% period still applies on that date and the R974-only treatment begins after it.
+- [x] Updated provenance and the exact declaration guard to 3,242 declarations across seven modules.
+- [ ] Validate the integrated Lean build and Pages/source/provenance/browser pipeline.
+- [ ] Rule 70 remains Partial: the appended tariff's item-by-item rate and charge proof, source-version reconciliation and independent legal review remain outstanding. No source outside Rule 70 and its inline annotations in Uniform-Rules-of-Court.md has been introduced.
