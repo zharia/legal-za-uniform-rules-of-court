@@ -2019,3 +2019,6 @@ The Rule 38 commission-return certificate must now be signed by the commissioner
 
 
 - [x] Rule 38 privilege protection is now method-specific: document privilege requires the registrar to prohibit inspection/copying; thing privilege requires prohibition of inspection, copying **and photographing**. The two predicates no longer share a less precise prohibition. Added positive and negative thing-privilege regressions. No named declarations added; inventory remains 3,018. Code commit `0e83aaa253c14e23a29e5d6b9bc62348f04a8ada`; provenance refreshed in `efddbce6e77c5cf82b14b122d3bbcff8ed176d5f`. Validation pending.
+
+
+- [x] Rule 38 producer-return triggers are now differentiated: document return follows inspection/copying; thing return follows inspection/copying/photographing. The previous shared trigger incorrectly imported the thing-specific photographing route into the document model. Added positive and negative thing-return regressions. No named declarations added; inventory remains 3,018. Code commits `e52fd56fbddf69339c80b7b3bb075d4075c19848` and `73ae273c0f8a97dbedba420be6246ea0eadd3383`; provenance refreshed in `7dd91cb0f71cf885700ecd800a21648087305ddd`. Validation pending.
