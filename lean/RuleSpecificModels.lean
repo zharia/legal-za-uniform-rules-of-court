@@ -12883,7 +12883,8 @@ theorem rule67a_taxing_master_guidelines_are_only_available_for_discretionary_it
     (h : Rule67ACostsTariffCompliant c)
     (hguidelines : c.taxingMasterMayConsiderLpcGuidelines) :
     c.tariffItemRequiresDiscretion := by
-  exact h.2.2.2.2.2.2.2.2.2 hguidelines
+  rcases h with ⟨_, _, _, _, _, _, _, _, hguidelinesAvailable⟩
+  exact hguidelinesAvailable hguidelines
 
 
 /-! ## Rule 67A — category-specific costs routes, discretion and scale defaults -/
