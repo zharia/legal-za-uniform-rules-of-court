@@ -12942,11 +12942,11 @@ structure Rule71RepealScope where
   repealedByCurrentRule71 : Prop
 
 def Rule71RepealApplies (r : Rule71RepealScope) : Prop :=
-  ((r.ruleMadeUnderLawRepealedBySection46 ∨
-      r.ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11) ∧
-    r.regulatedProvincialOrLocalDivisionProceedings ∧
-    r.appendedScheduleEntry = none) →
-      r.repealedByCurrentRule71
+  r.repealedByCurrentRule71 ↔
+    ((r.ruleMadeUnderLawRepealedBySection46 ∨
+        r.ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11) ∧
+      r.regulatedProvincialOrLocalDivisionProceedings ∧
+      r.appendedScheduleEntry = none)
 
 theorem rule71_appended_schedule_exception_preserves_rule
     (r : Rule71RepealScope)
@@ -13016,6 +13016,22 @@ example : ¬ Rule71RepealApplies
       regulatedProvincialOrLocalDivisionProceedings := True
       appendedScheduleEntry := none
       repealedByCurrentRule71 := False } := by
+  simp [Rule71RepealApplies]
+
+example : ¬ Rule71RepealApplies
+    { ruleMadeUnderLawRepealedBySection46 := True
+      ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
+      regulatedProvincialOrLocalDivisionProceedings := False
+      appendedScheduleEntry := none
+      repealedByCurrentRule71 := True } := by
+  simp [Rule71RepealApplies]
+
+example : ¬ Rule71RepealApplies
+    { ruleMadeUnderLawRepealedBySection46 := True
+      ruleMadeUnderSection43Subsection2ParagraphAAsSubstitutedBySection11 := False
+      regulatedProvincialOrLocalDivisionProceedings := True
+      appendedScheduleEntry := some .TransvaalRule1Terms
+      repealedByCurrentRule71 := True } := by
   simp [Rule71RepealApplies]
 
 
