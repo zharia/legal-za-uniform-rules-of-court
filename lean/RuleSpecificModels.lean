@@ -11974,7 +11974,7 @@ structure Rule58Interpleader where
   barOperatesAsAgainstApplicant : Prop
   courtMayAdjudicateClaimAfterEvidence : Prop
   actionAlreadyCommencedInRespectOfSubjectMatter : Prop
-  courtMayJoinClaimantAsDefendantInExistingAction : Prop
+  courtMayJoinClaimantAsDefendantInExistingActionInExistingAction : Prop
   courtMayStateSpecialCase : Prop
   courtMayDismissIfImproper : Prop
   courtMayMakeCostsAndExpensesOrder : Prop
@@ -12027,7 +12027,7 @@ def Rule58ClaimantServiceDetailsCompliant (i : Rule58Interpleader) : Prop :=
       (i.claimantEmailAddressAvailable →
         (i.claimantEmailAddressSpecified ∧
           i.serviceAcceptedAtClaimantEmailAddress)) ∧
-      i.serviceAcceptedAtClaimantPhysicalAddress
+      i.serviceAcceptedAtClaimantPhysicalAddress)
 
 def Rule58ClaimantDefaultRemedy (i : Rule58Interpleader) : Prop :=
   (i.claimantNoticeAndAffidavitDulyDelivered ∧
@@ -12078,15 +12078,20 @@ def rule58InterpleaderFixture : Rule58Interpleader :=
     claimsRelateToDeliverableThing := True
     claimsRelateToImmovableProperty := True
     moneyPaidToRegistrar := True
+    registrarHoldsMoneyUntilClaimsDecided := True
     deliverableThingTenderedToRegistrar := True
     registrarDirectsStepsToSecureDeliverableThing := False
     applicantTakesRegistrarDirectedStepsToSecureThing := False
-    immovableTitleDeedsAvailable := True
+    immovableTitleDeedsAvailableToApplicant := True
     immovableTitleDeedsLodgedIfAvailable := True
     undertakingToSignTransferDocuments := True
     noticeStatesNatureOfLiabilityOrPropertyOrClaim := True
+    noticeCallsClaimantsToDeliverParticularsByStatedTime := True
+    noticeStatesFurtherCourtApplicationDate := True
+    noticeStatesApplicantWillApplyForLiabilityOrClaimValidityDecision := True
     claimantsGivenAtLeastFifteenDaysToDeliverParticulars := True
     courtApplicationDateAtLeastFifteenDaysAfterClaimsDue := True
+    applicantAffidavitDeliveredWithInterpleaderNotice := True
     applicantAffidavitClaimsNoInterestBeyondCosts := True
     applicantAffidavitDeniesCollusion := True
     applicantUndertakesToAbideByCourtDirections := True
@@ -12098,9 +12103,13 @@ def rule58InterpleaderFixture : Rule58Interpleader :=
     claimantServiceAddressSpecifiedSimultaneouslyWithParticulars := True
     claimantEmailAddressAvailable := True
     claimantEmailAddressSpecified := True
-    courtMayBarClaimantForDefault := True
+    serviceAcceptedAtClaimantPhysicalAddress := True
+    serviceAcceptedAtClaimantEmailAddress := True
+    courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
+    barOperatesAsAgainstApplicant := True
     courtMayAdjudicateClaimAfterEvidence := True
-    courtMayJoinClaimantAsDefendant := True
+    actionAlreadyCommencedInRespectOfSubjectMatter := True
+    courtMayJoinClaimantAsDefendantInExistingAction := True
     courtMayStateSpecialCase := True
     courtMayDismissIfImproper := True
     courtMayMakeCostsAndExpensesOrder := True
@@ -12148,7 +12157,7 @@ example : ¬ Rule58SubjectMatterSecured
 example : Rule58ClaimantDefaultRemedy
     { rule58InterpleaderFixture with
       claimantDeliversParticularsInTime := False
-      courtMayBarClaimantForDefault := True } := by
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
   simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
 
 example : Rule58ClaimantDefaultRemedy
