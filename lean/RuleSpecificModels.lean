@@ -10487,6 +10487,45 @@ theorem rule45a_appeal_suspension_requires_section18_compliance
 
 
 
+
+/-! ## Rule 45A suspension trigger and appeal condition regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule45ASuspensionPermitted
+    ({ applicationMade := True
+       courtOrdersSuspension := True
+       periodDeemedFitByCourt := True
+       appeal := False
+       complianceWithSection18OfSuperiorCourtsAct := False } : Rule45ASuspension) := by
+  simp [Rule45ASuspensionPermitted]
+
+example : Rule45ASuspensionPermitted
+    ({ applicationMade := True
+       courtOrdersSuspension := True
+       periodDeemedFitByCourt := True
+       appeal := True
+       complianceWithSection18OfSuperiorCourtsAct := True } : Rule45ASuspension) := by
+  simp [Rule45ASuspensionPermitted]
+
+example : ¬ Rule45ASuspensionPermitted
+    ({ applicationMade := False
+       courtOrdersSuspension := True
+       periodDeemedFitByCourt := True
+       appeal := False
+       complianceWithSection18OfSuperiorCourtsAct := False } : Rule45ASuspension) := by
+  simp [Rule45ASuspensionPermitted]
+
+example : ¬ Rule45ASuspensionPermitted
+    ({ applicationMade := True
+       courtOrdersSuspension := True
+       periodDeemedFitByCourt := True
+       appeal := True
+       complianceWithSection18OfSuperiorCourtsAct := False } : Rule45ASuspension) := by
+  simp [Rule45ASuspensionPermitted]
+
+end SouthAfricanUniformRules
+
 /-! ## Rule 1A — territorial/operational scope of e-Justice -/
 
 structure Rule1AEJusticeOperationalScope where
