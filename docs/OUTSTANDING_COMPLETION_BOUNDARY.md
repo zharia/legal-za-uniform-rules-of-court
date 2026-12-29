@@ -1685,3 +1685,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and source/provenance validation pending. Declaration inventory after this addition: 3,316 across the seven tracked Lean modules; Rule 68 item 5(d)–(e) contributes five declarations.
 - [ ] Rule 68 remains Partial. Items 6–17, full fee exception combinations, amendment/version proof and independent review remain outstanding.
 - [ ] Sole source: Rule 68 tariff items 5(d)–(e), Uniform-Rules-of-Court.md, source lines 6039–6435. No external source or authority has been added.
+
+
+## Rule 68 tariff items 6–17 — remaining sheriff charges — 29 December 2026
+
+- [x] Item 6(a): inventory and stocktaking at R185 per hour or part; item 6(b): necessary assistance at a reasonable inclusive daily fee capped at R185.
+- [x] Item 7: R61 per original process return; no more than one person per original; provide the copy when requested.
+- [x] Item 8: R36 per bail bond, deed of suretyship or indemnity bond.
+- [x] Item 9: necessity and A4 page-count gate modelled; rate deliberately left unresolved because the supplied source text prints “8,.0”. No rate has been inferred.
+- [x] Item 11: criminal-session attendance at R148 per hour or part, capped at R672 per day.
+- [x] Item 12: R27 per necessary non-formal letter/fax/e-mail; formal letters accompanying process or returns excluded.
+- [x] Item 13: R24 per necessary telephone attendance.
+- [x] Item 14: R10 per necessary fax/e-mail page, separate from telephone attendance charges.
+- [x] Item 15: actual bank charges incurred only.
+- [x] Item 16: R937 for interpleaders referred to Rule 58.
+- [x] Item 17: R330 additional urgent/after-hours fee on written mandator instruction for item 2 or 5 service/execution, irrespective of success; mandator pays unless court orders otherwise. Model includes same-day/24-hour urgency and weekday/weekend/public-holiday after-hours boundaries.
+- [ ] Item 10 is an ellipsis in the supplied text and remains an explicit source gap. Item 9's rate also remains a source-transcription gap. No external source has been consulted to fill either gap.
+- [ ] Integrated Lean and provenance validation pending. Declaration inventory target: 3,319 across seven tracked modules.
+- [ ] Rule 68 remains Partial pending full tariff interaction tests, historical amendment/version reconciliation, source-image proof where available within the repository's source documentation, and independent review.
+- [ ] Sole source: Rule 68 tariff items 6–17, Uniform-Rules-of-Court.md, lines 6039–6435. No external source or authority has been added.
