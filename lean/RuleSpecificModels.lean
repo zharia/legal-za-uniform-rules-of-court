@@ -5568,6 +5568,35 @@ def ValidRule54IndictmentProcess2026
       (¬ p.privateProsecution →
         p.writIssuer = .directorOfPublicProsecutions))
 
+
+/-- Canonical positive witness for the Rule 54(1), (3) and (4) indictment
+    workflow. Notice and sheriff-delivery actors are separately represented
+    from the writ issuer; the rule does not require them to be the same actor. -/
+def rule54IndictmentProcessFixture : Rule54IndictmentProcess2026 :=
+  { indictmentPresented := True
+    writIssuer := .directorOfPublicProsecutions
+    trialNoticeIssuer := .otherProsecutor
+    sheriffDeliveryIssuer := .otherProsecutorLegalRepresentative
+    writIssued := True
+    writDirectedToSheriff := True
+    noticeOfTrialEndorsedOrAnnexed := True
+    noticeSpecifiesCourtSessionAndTime := True
+    writIndictmentAndNoticeDeliveredToSheriff := True
+    copiesForEachAccused := True
+    privateProsecution := False
+    privateProsecutionServiceCostsPaidToSheriffAtDelivery := False }
+
+theorem rule54_indictment_workflow_requires_writ_notice_delivery_and_copies
+    (p : Rule54IndictmentProcess2026)
+    (h : ValidRule54IndictmentProcess2026 p)
+    (hp : p.indictmentPresented) :
+    p.writIssued ∧ p.writDirectedToSheriff ∧
+      p.noticeOfTrialEndorsedOrAnnexed ∧
+      p.noticeSpecifiesCourtSessionAndTime ∧
+      p.writIndictmentAndNoticeDeliveredToSheriff ∧
+      p.copiesForEachAccused :=
+  (h hp).1.1.1.1.1.1.1
+
 inductive Rule54SubpoenaIssuer2026
   | directorOfPublicProsecutions
   | privateProsecutor
@@ -17376,6 +17405,38 @@ example : ¬ ValidRule54CriminalSubpoena2026
        audiovisualCoordinatorContactIncluded := False
        proofOfLinkAndAnyResponseSubmitted := True } : Rule54CriminalSubpoena2026) := by
   simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+end SouthAfricanUniformRules
+
+
+
+/-! ## Rule 54(1), (3)–(4) workflow completeness regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule54IndictmentProcess2026
+    rule54IndictmentProcessFixture := by
+  simp [ValidRule54IndictmentProcess2026, rule54IndictmentProcessFixture]
+
+example : ¬ ValidRule54IndictmentProcess2026
+    { rule54IndictmentProcessFixture with
+      noticeOfTrialEndorsedOrAnnexed := False } := by
+  simp [ValidRule54IndictmentProcess2026, rule54IndictmentProcessFixture]
+
+example : ¬ ValidRule54IndictmentProcess2026
+    { rule54IndictmentProcessFixture with
+      noticeSpecifiesCourtSessionAndTime := False } := by
+  simp [ValidRule54IndictmentProcess2026, rule54IndictmentProcessFixture]
+
+example : ¬ ValidRule54IndictmentProcess2026
+    { rule54IndictmentProcessFixture with
+      writIndictmentAndNoticeDeliveredToSheriff := False } := by
+  simp [ValidRule54IndictmentProcess2026, rule54IndictmentProcessFixture]
+
+example : ¬ ValidRule54IndictmentProcess2026
+    { rule54IndictmentProcessFixture with
+      copiesForEachAccused := False } := by
+  simp [ValidRule54IndictmentProcess2026, rule54IndictmentProcessFixture]
 
 end SouthAfricanUniformRules
 
