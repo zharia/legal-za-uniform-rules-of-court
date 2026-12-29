@@ -17087,7 +17087,7 @@ theorem rule3a_prior_attorney_certificate_must_meet_six_week_deadline
     (hPrior : a.previouslyAdmittedOrPractisedAsAttorney) :
     a.fitAndProperCertificateDeliveredAtLeastSixWeeksBeforeHearing := by
   rcases h with ⟨_, _, _, _, _, _, _, _, hCertificate, _, _⟩
-  exact hCertificate.2
+  exact (hCertificate hPrior).2
 
 theorem rule3a_bar_or_society_service_must_meet_six_week_deadline
     (a : Rule3AAdvocateAdmission)
