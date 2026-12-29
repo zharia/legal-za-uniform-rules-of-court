@@ -357,3 +357,15 @@ The current model distinguishes the two alternative competency routes: (a) writt
 The oath/affirmation model has been expanded to represent each express component of Rule 59(4): it must be taken before commencing the functions; be subscribed by the translator; identify the translator's capacity as a translator of the High Court of South Africa; undertake faithful and correct translation to the best of the translator's knowledge and ability; cover documents translated into an official language from a language in respect of which the translator has been admitted and enrolled; be taken/made before a judge of the admitting division; and carry the judge's endorsement of the fact, date and signature. Added a valid alternative-competency-route witness and negative witnesses for missing oath content, subscription, admitting-division judge and endorsement.
 
 Rule 59 remains **Partial**. The source's amendment annotations identify the 1997 and 2023 substitutions, but complete instrument-level proof, historical version snapshots, all admission/notification timing edge cases, integrated translation/interpretation cross-rule checks and independent legal review remain outstanding. No external legal sources are to be added; any proposition not established by this supplied Rule text must remain an explicit source gap.
+
+
+## Rule 67 — quantity-exact current registrar fee claims — 29 December 2026
+
+- [x] Extended the canonical Rule 67 model in TrialAndRemedialModels.lean rather than creating a duplicate model in RuleSpecificModels.lean.
+- [x] The fee-item type now distinguishes the registrar's certificate on a certified copy (R2.00 each) from a photocopy of an A4-size page or part thereof of a registrar-made court order (R2.20 per page or part).
+- [x] Added a typed fee claim with a positive unit count and exact amount equality; added positive tests for three certificates and four A4 page/part units, and negative tests for an undercharge and a zero-unit claim.
+- [x] Existing Rule 67(a) repealed and Rule 67(c)(ii) omitted positions remain excluded from the operative fee type; no fee is invented for either.
+- [x] Updated exact declaration inventory from 3,275 to 3,277 and indexed the two new declarations in the provenance ledger. Source line references refreshed for the affected Lean modules.
+- [ ] Integrated Lean and Pages/provenance validation pending after code commit 88bc278709e702daf48c95df706e31760a94fea0, provenance commit b19e49fd3284e27fbc42ff5b759cf6f83445b8ce, and count-guard commit 078931b0c4013a1c3eddd0512e16a042476672ad.
+- [ ] Rule 67 remains Partial pending source-image proof for its historical substitutions, complete amendment-chain reconciliation, interactions with actual registrar fee claims, and independent legal review.
+- [ ] Sole legal source: Rule 67 and its printed amendment annotations in Uniform-Rules-of-Court.md, lines 5953 onward. No external source has been introduced.
