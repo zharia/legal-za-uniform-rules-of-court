@@ -14782,7 +14782,7 @@ theorem rule14_integrated_private_execution_requires_prior_entity_execution
     p.execution.executionFirstAgainstPartnershipAssets ∧
       p.execution.personHeldPartnerOrEstoppedFromDenyingStatus := by
   rcases h with
-    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _, _⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _, _, _⟩
   have hresult :=
     rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       p.execution hexecution hprivate
@@ -14828,8 +14828,8 @@ theorem rule14_entity_kind_matches_partnership_or_firm_flag
     (h : ValidRule14IntegratedProceeding p) :
     p.core.partnershipOrFirm =
       (p.core.entity = .partnership ∨ p.core.entity = .firm) := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hkind⟩
-  exact hkind.2
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hkind⟩
+  exact hkind
 
 /-! Rule 68 tariff items 1 and 2: source-exact amount and exception tests. -/
 
