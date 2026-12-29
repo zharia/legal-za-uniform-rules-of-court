@@ -1,0 +1,48 @@
+# Rule 21 — Further particulars: clause-by-clause formalisation and source-proof audit
+
+**Status:** Partial — request and reply deadlines now use the shared Gregorian court-day engine; signature routes, application gateway, mandatory cost disallowance and discretionary wasted-cost orders are represented. Full calendar/source proof and exhaustive negative evidence remain open.  
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 21, lines 1801–1830, and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
+
+## Source boundary
+
+Rule 21(2) and (3) contain inline substitution annotations for GNR 3397 (effective 19 June 2023) and GNR 873 (effective 1 July 1996). Rule 21 as a whole also carries the inline substitution history for GNR 2164 and GNR 2642. This audit records only those annotations. The reference in Rule 21(3) to section 4(2) of the Right of Appearance in Courts Act is retained as an opaque statutory condition; the Act's contents are not imported.
+
+## Clause register
+
+| Provision | Source requirement | Canonical model | Closure assessment |
+|---|---|---|---|
+| 21(1) | Further particulars are not to be requested except as permitted by subrules (2)–(4) | `Rule21RequestPermitted` | Encodes the positive permitted route; add exhaustive negative witnesses for each excluded precondition. |
+| 21(2) | After pleadings close, any party may deliver a request not less than 20 days before trial, only for particulars strictly necessary to prepare for trial; comply within 10 days after receipt | `Rule21RequestDateTimely`, `Rule21ReplyDateTimely`, `Rule21RequestPermitted`, `Rule21ReplyCompliant` | Both periods now use Gregorian court-day calculations through the shared Rule 1 engine. Boundary fixtures prove 20/19 days before trial and 10/11 days after receipt. |
+| 21(3) | Request and reply signatures: unless the relevant party litigates in person, both advocate and attorney sign, or a qualifying attorney with right of appearance signs alone | `Rule21SignatureRouteCompliant`, `Rule21SignatureCompliant` | Requesting and replying parties are separated; each has a distinct in-person exception and mutually exclusive joint/sole signature route. The referenced Act remains opaque. |
+| 21(4) | On failure to deliver timeously or sufficiently, requesting party may apply for delivery, dismissal or striking out of defence; court may make appropriate order | `Rule21CourtApplicationAvailable`, `Rule21CourtOrderCompliant` | Failure and application are required before a court order; court power is marked discretionary. |
+| 21(5) | At trial conclusion court considers necessity of its own accord; disallows all costs of and flowing from unnecessary request/reply; may order either party to pay wasted costs on attorney-and-client basis or otherwise | `Rule21CostsReviewCompliant`, `Rule21WastedCostsOrderCompliant` | Mandatory disallowance and discretionary wasted-cost power are separate predicates; basis and liable-party conditions are explicit. |
+
+## Executable evidence
+
+- Request lead time: 20 court days from the request date through the day before trial is accepted; 19 is rejected.
+- Reply time: 10 court days after request receipt is accepted; 11 is rejected.
+- Signature route rejects a non-personal litigant with neither permitted signature route.
+- Court order theorem requires failure/insufficient response and an application by the requesting party.
+- Own-motion cost theorem derives mandatory disallowance after trial where request or reply was unnecessary.
+- The shared calendar engine excludes Saturdays, Sundays and public holidays under the Rule 1 definition. The Rule-specific fixtures use February 2026 dates without an identified public holiday.
+
+## Semantic cautions and remaining closure work
+
+1. The 20-day backward computation excludes the trial date and includes the request date, as represented by the shared backward deadline helper. The convention is documented and testable; an independent legal review of this interpretation remains part of the outstanding audit.
+2. The exact status of a qualifying attorney is represented as a supplied proposition, not independently adjudicated; the referenced Act remains opaque.
+3. The model separates the requesting and replying parties for the in-person exception. Real-world party identity and representation facts are supplied inputs, not inferred.
+4. The court's Rule 21(4) and Rule 21(5) powers remain discretionary. The model does not convert a power to make an appropriate order into an automatic entitlement to a particular remedy.
+5. The own-motion duty is represented as a consequence when the trial has concluded and an unnecessary request/reply is identified. The model does not determine factual necessity of a real request.
+6. Amendment annotations are not original Gazette page-image proof. No external Act, case, practice directive or other source has been added.
+
+## Acceptance evidence still required
+
+- [ ] Add separate negative witnesses for pleadings not closed, fewer than 20 court days before trial, non-necessity, late reply and each omitted signature route.
+- [ ] Add month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for both forward and backward deadlines.
+- [ ] Add explicit negative tests for each Rule 21(4) application/order gateway and each Rule 21(5) costs condition; distinguish which party is ordered to pay and the permitted costs basis.
+- [ ] Verify shared public-holiday inputs only against source material already directly indexed in the repository's source documentation.
+- [ ] Reconcile the legacy `CivilActionSequenceModels.lean` Rule 21 abstraction with this canonical model; prevent divergent signatures, deadlines and costs semantics.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments already directly included in the repository source documentation.
+- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+
+**Source-proof disposition:** the Rule 21 transcription and inline amendment annotations have been reviewed. Rule 21 remains **Partial** pending the listed adversarial, calendar, legacy-reconciliation and version-proof work.
