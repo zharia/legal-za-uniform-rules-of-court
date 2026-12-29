@@ -1,3 +1,12 @@
+## Rule 8 provisional sentence — discretion correction and clause-closure audit (29 December 2026)
+
+- [x] Re-read Rule 8(1)–(11) in `Uniform-Rules-of-Court.md:1061–1127`; no external sources used. Rule 17 and the Right of Appearance in Courts Act are retained as opaque named cross-references only.
+- [x] Replaced `docs/RULE8_PROVISIONAL_SENTENCE_AUDIT.md` with a clause-by-clause requirements and acceptance register.
+- [x] Corrected the legacy Rule 8(7) predicate: the court's ability to hear oral evidence is a permission when authenticity/authority is in issue; actual exercise is represented separately.
+- [x] Refreshed the eight-module declaration inventory and exact-count guard to 3,611 declarations, including five declarations previously absent from the inventory (two Rule 8 and three Rule 14).
+- [ ] Integrated Lean and Pages/provenance validation for commits `8f293a7417c10c473c98445f19f20028fce1ccd0` and `6cb573290bdb0144af760c4563c031f4f2c3ad31` is pending.
+- **Rule 8 remains Partial.** Boundary tests for each of the 11 subrules, duplicate legacy/canonical model consolidation, amendment/version proof and independent review remain open.
+
 ## Rule 14 entity proceedings — execution and identity refinements (29 December 2026)
 
 - [x] Re-read Rule 14(1)–(12) in `Uniform-Rules-of-Court.md:1306–1450`, including inline amendment annotations; no external source used.
