@@ -3662,7 +3662,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 46 — execution against immovable property
 
-**Declarations:** 22
+**Declarations:** 30
 **Rule/source references:** [Rule 46, current transcription lines 4187–4490](../Uniform-Rules-of-Court.md#L4187-L4490); [GN R.5560/2024, GG 51627, official Gazette pp.22–23](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf); [GN R.3397/2023, GG 48571, official Gazette](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf); clause crosswalk: [GN_R5560_2024_RULE46_RECONCILIATION.md](GN_R5560_2024_RULE46_RECONCILIATION.md).
 
 - structure Rule46ImmovableExecution (L9455)
@@ -3688,7 +3688,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 - structure Rule46SheriffEntryForImprovements (L18943)
 - def Rule46SheriffEntryCompliant (L18950)
-**Proof boundary:** models the insufficient-movables/special-executability/registrar-judgment gateway; property and title identifiers; Form 20/20A attachment and service; sheriff entry to ascertain improvements/condition and the locksmith threshold after reasonable failed access attempts; conditional registrar postal service; detailed preferent-creditor/reserve-price gate; 45-day sale/special leave; forthwith and 10-day sheriff notices; sale notice content/copies/publication; CPA auction compliance; Form 21 and staged conditions; modification route; purchaser default, loss report and eviction; transfer/trust and distribution plan. Rule 46A integration, full source-version proof, all inspection/good-cause edges, preference arithmetic and independent review remain open.
+- structure Rule46SaleVenueAuthority (L18990)
+- def Rule46SaleVenueAuthorityCompliant (L18997)
+- structure Rule46ConditionsAmendmentSubmission (L19027)
+- def Rule46ConditionsAmendmentSubmissionCompliant (L19033)
+- structure Rule46TransferEffect (L19060)
+- def Rule46TransferEffectCompliant (L19067)
+- structure Rule46PlanInspectionNotice (L19097)
+- def Rule46PlanInspectionNoticeCompliant (L19106)
+**Proof boundary:** models the writ gateway, identifiers, attachment/service, sheriff inspection/locksmith threshold, preferent-creditor/reserve-price gate, 45-day sale/special leave, sheriff notices, sale notice content/publication, CPA auction, Form 21 staged conditions, written further/amended conditions to sheriff at least 25 days before sale, conditions modification, sale venue/first-attaching sheriff/good-cause route subject to Rule 46(8)(d), purchaser default/loss report/eviction, transfer against payment and performance with sheriff acts legally effective as if owner, and distribution-plan preparation/notice/inspection at both sheriff and registrar offices with the written-concurrence alternative. Rule 46 remains partial pending full Rule 46A integration, unchanged subrules, detailed preference arithmetic, remaining sale and remedy exceptions, source-version proof and independent review.
 
 ### lean/RuleSpecificModels.lean — Rule 46A — residential immovable property
 
