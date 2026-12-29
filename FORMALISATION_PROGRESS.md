@@ -2,7 +2,7 @@
 
 **Audit date:** 29 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. Rules 49A, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have received targeted current/historical version work; each remains Partial.  
-**Lean inventory:** 3,275 declarations across seven source modules. The current Rule 70 and Rule 71 increments pass the integrated Lean build (Rule 70: run #52553496809 and #52553683139; Rule 71: run #52554071811). The 3,273 exact-count guard and refreshed source provenance are committed; final Pages/provenance validation is queued. This is an implementation inventory, not a measure of legal completeness.
+**Lean inventory:** 3,275 declarations across seven source modules. The current Rule 70 and Rule 71 increments pass the integrated Lean build (Rule 70: run #52553496809 and #52553683139; Rule 71: run #52554071811). The 3,275 exact-count guard and refreshed source provenance are committed; Pages/source/provenance checks passed in run #52557211076 and #52557132254, with the latest documentation-only check in run #52557264587 pending. This is an implementation inventory, not a measure of legal completeness.
 **Outstanding closure:** M0 source/commencement inventory; clause-by-clause semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -2790,3 +2790,15 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [ ] Integrated Lean build for the corrected minimum-fee regressions is running after commit 5aaa95421999446f3400c9ded69d4cf94f771b18; provenance refresh is commit eb0fc9b2bf23c647dc7c0737dea1ff06a2308e8d.
 - [ ] Rule 70 remains Partial. Outstanding: exhaustive item-by-item review of the full GN R.6753/2025 tariff against its Gazette page images; exact source/version mapping for every item and exception; all remaining negative/boundary tests; cross-rule fee interactions; and independent South African procedural-law review.
 - [ ] Source boundary: Section E items 1–3 in Uniform-Rules-of-Court.md and the GN R.6753/2025 tariff facts already recorded in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md. No source has been added beyond the repository's existing source documentation.
+
+
+## Rule 70 — exact item 1 and item 2 charges, including minimums — 29 December 2026
+
+- [x] Replaced whole-cent fee fields with hundredths-of-a-cent amounts, avoiding an unstated rounding rule.
+- [x] Enforced the exact item 1 charge as the greater of the 11% calculated fee and the applicable minimum fee (R322 under the base tariff; R350 under the November 2025 overlay).
+- [x] Enforced the exact item 2 charge as the greater of the progressive 11%/6%/3% calculation and the applicable minimum fee.
+- [x] Coupled the item 1 and item 2 fee-claim flags to the corresponding bill-drawing and taxation-attendance conditions. Item 2 now also requires item 1, as the source says it is charged in addition to item 1.
+- [x] Added positive/negative tests for taxed and untaxed item 1 bases, fee-base mismatch, percentage mismatch, item 2 calculation mismatch, and both tariff-version minimums.
+- [x] Integrated Lean build passed in [run #52557058213](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52557058213), commit 5aaa95421999446f3400c9ded69d4cf94f771b18.
+- [ ] Rule 70 remains Partial pending full item-by-item amendment reconciliation, source-image proof of the complete tariff, remaining discretionary/conditional tariff cases, cross-rule checks and independent legal review.
+- [ ] Sole source basis: Rule 70 and its appended tariff in Uniform-Rules-of-Court.md; GN R.6753/2025 facts only as already recorded in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md.
