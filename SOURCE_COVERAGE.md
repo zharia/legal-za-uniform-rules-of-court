@@ -19,7 +19,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 3A | Admission of advocates | 401 | Expanded partial model; separate six-week deadlines, qualified identity verifier, scoped supplemental service and oath trigger; clause/version audit remains open |
 | 4 | Service | 461 | Existing model plus clause-specific Rule 4 service, proof, foreign-route and incoming-request structures; Lean validation and provenance reconciliation pending |
 | 4A | Delivery of documents and notices | 739 | Partial model |
-| 5 | Edictal citation | 766 | Partial Rule5 leave-route model |
+| 5 | Edictal citation | 766 | Clause-specific Rule5(1)–(3) application and hearing-route model; build, adversarial tests and provenance pending |
 | 6 | Applications | 792 | Partial model |
 | 7 | Power of attorney | 1019 | Partial power-of-attorney authority and appeal filing model |
 | 8 | Provisional sentence | 1061 | Partial Rule8 provisional sentence model |
