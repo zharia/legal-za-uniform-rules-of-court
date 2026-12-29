@@ -387,3 +387,13 @@ Added further positive/negative boundary coverage for the section 315(3) record 
 - [x] Added seven named Lean declarations, positive/negative regression tests and a provenance section with exact source and line references. Exact declaration inventory updated to 3,234 across seven modules.
 - [ ] Validate the integrated Lean build and full Pages/source/provenance/browser pipeline; repair any failures.
 - [ ] Rule 70 remains Partial: tariff items and rates, every conditional tariff charge/exception, historical/current rate transition proof, full Rule 70(1) mandate transition interpretation and independent review remain outstanding. Sole source remains Rule 70 and its inline annotations in Uniform-Rules-of-Court.md; no external source introduced.
+
+
+## Rule 70(10) — historical tariff date transitions — 29 December 2026
+
+- [x] Replaced the unformalised historical rate-transition boundary with a date-indexed classification of tariff treatment by the date the act was performed.
+- [x] Encoded the source's 70% increase for acts after the 10 March 1989 commencement date, 100% increase for acts after the 1 November 1991 commencement date, and exclusive R974 tariff treatment for acts after 1 July 1993.
+- [x] Added six exact-date and first-day-after boundary theorems, including the 1 July 1993 boundary where the prior 100% period still applies on that date and the R974-only treatment begins after it.
+- [x] Updated provenance and the exact declaration guard to 3,242 declarations across seven modules.
+- [ ] Validate the integrated Lean build and Pages/source/provenance/browser pipeline.
+- [ ] Rule 70 remains Partial: the appended tariff's item-by-item rate and charge proof, source-version reconciliation and independent legal review remain outstanding. No source outside Rule 70 and its inline annotations in Uniform-Rules-of-Court.md has been introduced.
