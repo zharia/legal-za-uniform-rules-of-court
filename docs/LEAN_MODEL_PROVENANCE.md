@@ -1789,8 +1789,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule47_amount_only_dispute_is_decided_finally_by_registrar (L1749)
 - theorem rule47_increased_security_requires_insufficiency_application_and_notice (L1756)
 ### lean/TrialAndRemedialModels.lean — Rules 59–61 — sworn translators and interpretation
-**Declarations:** 15  
 **Declarations:** 16
+**Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735); [Rule 60, source line 5776](../Uniform-Rules-of-Court.md#L5776); [Rule 61, source line 5793](../Uniform-Rules-of-Court.md#L5793)
 - structure SwornTranslatorAdmission (L1861)
 - def ValidSwornTranslatorAdmission (L1867)
 - structure ForeignLanguageDocument (L1872)
