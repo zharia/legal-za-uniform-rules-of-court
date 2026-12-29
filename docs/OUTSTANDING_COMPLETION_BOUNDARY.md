@@ -1260,3 +1260,13 @@ The duplicate weaker Rule 64A model has been removed. The canonical trigger now 
 - [x] Refreshed Rule 65 declaration provenance and exact inventory guard to 3,213 declarations across seven modules.
 - [ ] Validate the complete seven-module Lean build and Pages/source/provenance/browser pipeline; repair any failures before proceeding.
 - [ ] Rule 65 remains Partial pending source-version/historical appointment transition reconciliation and independent review. No external source has been added; the sole source remains Rule 65 in Uniform-Rules-of-Court.md.
+
+
+## Rule 66 — consolidate writ-duration model and test statutory qualification — 29 December 2026
+
+- [x] Removed the duplicate two-declaration generic ExecutionWrit/WritRemainsExecutable stub; retained Rule66WritPrescriptionStatus as the sole source-specific model.
+- [x] Preserved all three express conditions: a writ issued for judgment, judgment not satisfied in full, and the condition imposed by the source's express cross-reference to section 11(a)(ii) of the Prescription Act, 1969.
+- [x] Added positive and negative witnesses for non-issued writs, satisfied judgments and failure of the incorporated statutory condition.
+- [x] Refreshed all TrialAndRemedialModels provenance line references and exact declaration counts; repository inventory now 3,211 declarations across seven modules.
+- [ ] Validate the integrated Lean and Pages/source/provenance/browser pipelines; repair any failures before proceeding.
+- [ ] Rule 66 remains Partial: the referenced statutory provision is named by the Rule but its text is not included in the Uniform Rules source documentation; its legal content is therefore opaque and is not imported. The exact condition, source/version proof and independent review remain open.
