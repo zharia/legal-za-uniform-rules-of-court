@@ -41,3 +41,14 @@
 - Implement the entity-kind, execution-sequence, continuation-identity and Rule 21(4) scope refinements.
 - Complete the source-to-predicate crosswalk and amendment/page proof using only the repository's documented source corpus.
 - Add negative/boundary witnesses and independent review.
+
+
+## Executable refinements — 29 December 2026
+
+The Lean model now requires:
+- the partnership/firm flag to agree with the entity kind;
+- private-partner execution to follow completed execution against partnership assets and an unsatisfied balance;
+- continuation after dissolution/discontinuance to identify the persons alleged by the plaintiff or stated by the entity as partners/proprietor; and
+- the Rule 21(4) cross-reference trigger to be limited to Rule 14(5)(a)/(b) or Rule 14(9).
+
+The integrated build is pending. The added predicates are not a substitute for the remaining source-to-predicate and version audit.
