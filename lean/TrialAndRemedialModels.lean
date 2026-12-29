@@ -1935,10 +1935,19 @@ def Rule60CertifiedTranslationEffectCompliant (t : Rule60CertifiedTranslationEff
   (t.swornTranslationProducedInProceedings →
     (t.swornTranslatorCertifiesTranslationCorrect ∧
       t.translationPrimaFacieCorrect ∧ t.translationAdmissibleOnProduction)) ∧
-  ((t.noSwornTranslatorAvailable ∨ t.interestsOfJusticeException) →
-    (t.alternativeTranslatorCompetentToCourtsSatisfaction ∧
-      t.alternativeTranslationCertifiedCorrect ∧
-      t.courtAdmitsAlternativeTranslation))
+  (t.courtAdmitsAlternativeTranslation →
+    ((t.noSwornTranslatorAvailable ∨ t.interestsOfJusticeException) ∧
+      t.alternativeTranslatorCompetentToCourtsSatisfaction ∧
+      t.alternativeTranslationCertifiedCorrect))
+
+theorem rule60_alternative_translation_admission_is_discretionary_and_conditioned
+    (t : Rule60CertifiedTranslationEffect)
+    (h : Rule60CertifiedTranslationEffectCompliant t)
+    (hadmit : t.courtAdmitsAlternativeTranslation) :
+    (t.noSwornTranslatorAvailable ∨ t.interestsOfJusticeException) ∧
+      t.alternativeTranslatorCompetentToCourtsSatisfaction ∧
+      t.alternativeTranslationCertifiedCorrect :=
+  h.2 hadmit
 
 structure Rule61InterpreterSafeguardsAndCosts where
   evidenceNotSufficientlyUnderstood : Prop
