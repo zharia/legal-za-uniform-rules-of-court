@@ -26409,4 +26409,342 @@ example : ¬ Rule70AttorneyTariffWorkScopeCompliant
     rule70AttorneyTariffWorkScopeFixture]
 
 
+
+/-! ## Rule 68 tariff item 5(d)–(e) — movable execution and possession -/
+
+/-- Monetary values are represented in cents; percentage results are retained
+in hundredths of a cent so the source's percentages are exact without inventing
+a rounding convention. -/
+def rule68MovablePercentageFeeHundredths (amountCents percentage : Nat) : Nat :=
+  amountCents * percentage
+
+def rule68MovableWritSaleCommissionHundredths (proceedsCents : Nat) : Nat :=
+  min 63400
+    (if proceedsCents ≤ 1500000 then proceedsCents * 9
+     else 1500000 * 9 + (proceedsCents - 1500000) * 6)
+
+structure Rule68MovablePropertyAndPossessionTariff where
+  writPaidOnPresentation : Prop
+  amountPaidOnPresentationCents : Nat
+  item5dIClaimed : Prop
+  item5dIFeeHundredthsOfCent : Nat
+  abortiveAttachmentAttempt : Prop
+  item5dIIClaimed : Prop
+  item5dIIFeeCents : Nat
+  writWithdrawnOrStayedBeforeAttachment : Prop
+  item5dIIIClaimed : Prop
+  item5dIIIFeeCents : Nat
+  propertyAttached : Prop
+  item5dIVClaimed : Prop
+  item5dIVFeeCents : Nat
+  personsRequiringAttachmentNotice : Nat
+  attachmentNoticesGiven : Nat
+  item5dVClaimed : Prop
+  item5dVFeeHundredthsOfCent : Nat
+  attachmentWithdrawnByCreditorOrStayedBeforeSale : Prop
+  attachedPropertyValueCents : Nat
+  writAmountCents : Nat
+  item5dVIClaimed : Prop
+  item5dVIFeeHundredthsOfCent : Nat
+  writPaidByDebtorAfterAttachmentBeforeSale : Prop
+  amountPaidAfterAttachmentCents : Nat
+  item5dVIIClaimed : Prop
+  item5dVIIFeeHundredthsOfCent : Nat
+  moneyTakenInExecutionCents : Nat
+  item5dVIIIClaimed : Prop
+  item5dVIIIFeeHundredthsOfCent : Nat
+  saleAdvertisementsDrawn : Prop
+  item5dIXClaimed : Prop
+  item5dIXFeeCents : Nat
+  movablePropertySoldInExecution : Prop
+  movableSaleProceedsCents : Nat
+  item5dXClaimed : Prop
+  item5dXFeeHundredthsOfCent : Nat
+  thirdPartyClaimedAttachedProperty : Prop
+  attachedPropertyReleasedBecauseOfThirdPartyClaim : Prop
+  creditorExpresslyDirectedAttachmentInWriting : Prop
+  commissionChargedToJudgmentDebtorOnClaimedProperty : Prop
+  commissionChargedToJudgmentCreditorOnClaimedProperty : Prop
+  insuranceNecessary : Prop
+  creditorDirectedInsuranceInWriting : Prop
+  insurancePremiumPaidCents : Nat
+  item5dXIIIClaimed : Prop
+  item5dXIIIFeeCents : Nat
+  officersNecessarilyLeftInPossession : Nat
+  possessionDays : Nat
+  continuousNecessaryOfficerPresence : Prop
+  officerEmployedAndPaidBySheriff : Prop
+  officerSolelyRetainsPossession : Prop
+  officerFeeReasonable : Prop
+  item5eIClaimed : Prop
+  item5eIFeeCents : Nat
+  removalOrStorageClaimed : Prop
+  removalOrStorageExpensesCents : Nat
+  removalOrStorageExpensesReasonableAndNecessary : Prop
+  animalStablingOrFeedingClaimed : Prop
+  animalStablingOrFeedingChargesReasonable : Prop
+  livestockTendingClaimed : Prop
+  livestockTendingExpensesCents : Nat
+  livestockTendingExpensesNecessary : Prop
+  noOfficerLeftInPossession : Prop
+  noSecurityBondTaken : Prop
+  attachedMovablePropertyRemainsUnderSheriffSupervision : Prop
+  item5eIVClaimed : Prop
+  item5eIVDays : Nat
+  item5eIVFeeCents : Nat
+
+def Rule68MovablePropertyAndPossessionTariffCompliant
+    (t : Rule68MovablePropertyAndPossessionTariff) : Prop :=
+  (t.item5dIClaimed →
+    (t.writPaidOnPresentation ∧
+      t.item5dIFeeHundredthsOfCent =
+        min 97400 (max 10000
+          (rule68MovablePercentageFeeHundredths
+            t.amountPaidOnPresentationCents 9)))) ∧
+  (t.item5dIIClaimed →
+    (t.abortiveAttachmentAttempt ∧ t.item5dIIFeeCents = 10000)) ∧
+  (t.item5dIIIClaimed →
+    (t.writWithdrawnOrStayedBeforeAttachment ∧ t.item5dIIIFeeCents = 3200)) ∧
+  (t.item5dIVClaimed →
+    (t.propertyAttached ∧ t.item5dIVFeeCents = 22300)) ∧
+  (t.item5dVClaimed →
+    (t.personsRequiringAttachmentNotice > 0 ∧
+      t.attachmentNoticesGiven = t.personsRequiringAttachmentNotice ∧
+      t.item5dVFeeHundredthsOfCent =
+        2600 + (t.personsRequiringAttachmentNotice - 1) * 1600)) ∧
+  (t.item5dVIClaimed →
+    (t.attachmentWithdrawnByCreditorOrStayedBeforeSale ∧
+      t.item5dVIFeeHundredthsOfCent =
+        min 67200
+          (min t.attachedPropertyValueCents t.writAmountCents * 3))) ∧
+  (t.item5dVIIClaimed →
+    (t.writPaidByDebtorAfterAttachmentBeforeSale ∧
+      t.item5dVIIFeeHundredthsOfCent =
+        min 97400 (max 10000
+          (rule68MovablePercentageFeeHundredths
+            t.amountPaidAfterAttachmentCents 9)))) ∧
+  (t.item5dVIIIClaimed →
+    (t.moneyTakenInExecutionCents > 0 ∧
+      t.item5dVIIIFeeHundredthsOfCent =
+        min 97400
+          (rule68MovablePercentageFeeHundredths
+            t.moneyTakenInExecutionCents 9))) ∧
+  (t.item5dIXClaimed →
+    (t.saleAdvertisementsDrawn ∧ t.item5dIXFeeCents = 10000)) ∧
+  (t.item5dXClaimed →
+    (t.movablePropertySoldInExecution ∧
+      t.item5dXFeeHundredthsOfCent =
+        rule68MovableWritSaleCommissionHundredths
+          t.movableSaleProceedsCents)) ∧
+  (t.thirdPartyClaimedAttachedProperty ∧
+      t.attachedPropertyReleasedBecauseOfThirdPartyClaim ∧
+      ¬ t.creditorExpresslyDirectedAttachmentInWriting →
+    ¬ t.commissionChargedToJudgmentDebtorOnClaimedProperty) ∧
+  (t.thirdPartyClaimedAttachedProperty ∧
+      t.attachedPropertyReleasedBecauseOfThirdPartyClaim ∧
+      t.creditorExpresslyDirectedAttachmentInWriting →
+    t.commissionChargedToJudgmentCreditorOnClaimedProperty) ∧
+  (t.item5dXIIIClaimed →
+    (t.insuranceNecessary ∧ t.creditorDirectedInsuranceInWriting ∧
+      t.item5dXIIIFeeCents = 5300)) ∧
+  (t.item5eIClaimed →
+    (t.officersNecessarilyLeftInPossession > 0 ∧ t.possessionDays > 0 ∧
+      t.continuousNecessaryOfficerPresence ∧
+      t.officerEmployedAndPaidBySheriff ∧ t.officerSolelyRetainsPossession ∧
+      t.officerFeeReasonable ∧
+      t.item5eIFeeCents ≤
+        t.officersNecessarilyLeftInPossession * t.possessionDays * 18500)) ∧
+  (t.removalOrStorageClaimed →
+    t.removalOrStorageExpensesReasonableAndNecessary) ∧
+  (t.animalStablingOrFeedingClaimed →
+    (t.removalOrStorageClaimed ∧ t.animalStablingOrFeedingChargesReasonable)) ∧
+  (t.livestockTendingClaimed →
+    (t.livestockTendingExpensesNecessary ∧
+      t.livestockTendingExpensesCents > 0)) ∧
+  (t.item5eIVClaimed →
+    (t.noOfficerLeftInPossession ∧ t.noSecurityBondTaken ∧
+      t.attachedMovablePropertyRemainsUnderSheriffSupervision ∧
+      t.item5eIVDays > 0 ∧
+      t.item5eIVFeeCents = t.item5eIVDays * 800))
+
+def rule68MovablePropertyAndPossessionFixture :
+    Rule68MovablePropertyAndPossessionTariff :=
+  { writPaidOnPresentation := False
+    amountPaidOnPresentationCents := 0
+    item5dIClaimed := False
+    item5dIFeeHundredthsOfCent := 0
+    abortiveAttachmentAttempt := False
+    item5dIIClaimed := False
+    item5dIIFeeCents := 0
+    writWithdrawnOrStayedBeforeAttachment := False
+    item5dIIIClaimed := False
+    item5dIIIFeeCents := 0
+    propertyAttached := False
+    item5dIVClaimed := False
+    item5dIVFeeCents := 0
+    personsRequiringAttachmentNotice := 0
+    attachmentNoticesGiven := 0
+    item5dVClaimed := False
+    item5dVFeeHundredthsOfCent := 0
+    attachmentWithdrawnByCreditorOrStayedBeforeSale := False
+    attachedPropertyValueCents := 0
+    writAmountCents := 0
+    item5dVIClaimed := False
+    item5dVIFeeHundredthsOfCent := 0
+    writPaidByDebtorAfterAttachmentBeforeSale := False
+    amountPaidAfterAttachmentCents := 0
+    item5dVIIClaimed := False
+    item5dVIIFeeHundredthsOfCent := 0
+    moneyTakenInExecutionCents := 0
+    item5dVIIIClaimed := False
+    item5dVIIIFeeHundredthsOfCent := 0
+    saleAdvertisementsDrawn := False
+    item5dIXClaimed := False
+    item5dIXFeeCents := 0
+    movablePropertySoldInExecution := False
+    movableSaleProceedsCents := 0
+    item5dXClaimed := False
+    item5dXFeeHundredthsOfCent := 0
+    thirdPartyClaimedAttachedProperty := False
+    attachedPropertyReleasedBecauseOfThirdPartyClaim := False
+    creditorExpresslyDirectedAttachmentInWriting := False
+    commissionChargedToJudgmentDebtorOnClaimedProperty := False
+    commissionChargedToJudgmentCreditorOnClaimedProperty := False
+    insuranceNecessary := False
+    creditorDirectedInsuranceInWriting := False
+    insurancePremiumPaidCents := 0
+    item5dXIIIClaimed := False
+    item5dXIIIFeeCents := 0
+    officersNecessarilyLeftInPossession := 0
+    possessionDays := 0
+    continuousNecessaryOfficerPresence := False
+    officerEmployedAndPaidBySheriff := False
+    officerSolelyRetainsPossession := False
+    officerFeeReasonable := False
+    item5eIClaimed := False
+    item5eIFeeCents := 0
+    removalOrStorageClaimed := False
+    removalOrStorageExpensesCents := 0
+    removalOrStorageExpensesReasonableAndNecessary := False
+    animalStablingOrFeedingClaimed := False
+    animalStablingOrFeedingChargesReasonable := False
+    livestockTendingClaimed := False
+    livestockTendingExpensesCents := 0
+    livestockTendingExpensesNecessary := False
+    noOfficerLeftInPossession := False
+    noSecurityBondTaken := False
+    attachedMovablePropertyRemainsUnderSheriffSupervision := False
+    item5eIVClaimed := False
+    item5eIVDays := 0
+    item5eIVFeeCents := 0 }
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    rule68MovablePropertyAndPossessionFixture := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dIClaimed := True
+      writPaidOnPresentation := True
+      amountPaidOnPresentationCents := 100000
+      item5dIFeeHundredthsOfCent := 899999 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture,
+    rule68MovablePercentageFeeHundredths]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dIClaimed := True
+      writPaidOnPresentation := True
+      amountPaidOnPresentationCents := 100000
+      item5dIFeeHundredthsOfCent := 900000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture,
+    rule68MovablePercentageFeeHundredths]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dVClaimed := True
+      personsRequiringAttachmentNotice := 3
+      attachmentNoticesGiven := 2
+      item5dVFeeHundredthsOfCent := 5800 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dVClaimed := True
+      personsRequiringAttachmentNotice := 3
+      attachmentNoticesGiven := 3
+      item5dVFeeHundredthsOfCent := 5800 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dVIClaimed := True
+      attachmentWithdrawnByCreditorOrStayedBeforeSale := True
+      attachedPropertyValueCents := 500000
+      writAmountCents := 400000
+      item5dVIFeeHundredthsOfCent := 150000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dVIClaimed := True
+      attachmentWithdrawnByCreditorOrStayedBeforeSale := True
+      attachedPropertyValueCents := 500000
+      writAmountCents := 400000
+      item5dVIFeeHundredthsOfCent := 120000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5eIClaimed := True
+      officersNecessarilyLeftInPossession := 2
+      possessionDays := 3
+      continuousNecessaryOfficerPresence := True
+      officerEmployedAndPaidBySheriff := True
+      officerSolelyRetainsPossession := True
+      officerFeeReasonable := True
+      item5eIFeeCents := 111000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5eIClaimed := True
+      officersNecessarilyLeftInPossession := 1
+      possessionDays := 2
+      continuousNecessaryOfficerPresence := False
+      officerEmployedAndPaidBySheriff := True
+      officerSolelyRetainsPossession := True
+      officerFeeReasonable := True
+      item5eIFeeCents := 1000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5eIVClaimed := True
+      noOfficerLeftInPossession := True
+      noSecurityBondTaken := True
+      attachedMovablePropertyRemainsUnderSheriffSupervision := True
+      item5eIVDays := 4
+      item5eIVFeeCents := 3200 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5eIVClaimed := True
+      noOfficerLeftInPossession := True
+      noSecurityBondTaken := False
+      attachedMovablePropertyRemainsUnderSheriffSupervision := True
+      item5eIVDays := 4
+      item5eIVFeeCents := 3200 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
 end SouthAfricanUniformRules
