@@ -5,8 +5,9 @@
 - [x] Modelled Rule 17(1)(b): after notice, a combined summons requires a response within 20 court days; uses Rule 1's court-day engine, excludes the trigger day and includes the response day.
 - [x] Added executable 20-court-day acceptance and 21-court-day rejection examples.
 - [x] Updated Rule 17's specialist audit, matrix, declaration provenance and outstanding-boundary ledger; named declaration inventory is 3,638 across eight modules.
-- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52619224950](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52619224950).
-- [ ] Confirm Pages/provenance validation for the 3,638-declaration inventory.
+- [x] First integrated Lean run [#52619224950](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52619224950) found an inverted 21-day rejection assertion; corrected it in commit `4eb0bd53a1261e72f470dbdeccbd64500e35a17b`.
+- [ ] Confirm corrected integrated Lean build and unfinished-proof/axiom guard.
+- [ ] Confirm Pages/provenance validation for the 3,638-declaration inventory after the theorem-index correction.
 - **Rule 17 remains Partial.** The claimant/registrar/sheriff process in the 17(1) chapeau, address-distance calculation, registrar sequencing, field-level 17(4) negatives, source/version proof and independent review remain open.
 
 ## Rule 18 — exclusive signature-route correction (29 December 2026)
