@@ -7913,7 +7913,7 @@ def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
       p.necessaryExplanationOrQualificationOfDenialStated)
 
 def Rule22NonComplianceIsIrregularStep (p : Rule22PleaFacts) : Prop :=
-  ¬ Rule22PleaContentCompliant p
+  p.pleaDelivered ∧ ¬ Rule22PleaContentCompliant p
 
 def Rule22ReconventionPostponement (p : Rule22PleaFacts) : Prop :=
   p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
@@ -8024,7 +8024,7 @@ def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
         r.courtLeaveToJoinOtherPersons ∧ r.courtTermsForJoinderComplied))
 
 def Rule24NonComplianceIsIrregularStep (r : Rule24ReconventionClaim) : Prop :=
-  ¬ Rule24ReconventionCompliant r
+  r.defendantCounterclaims ∧ ¬ Rule24ReconventionCompliant r
 
 theorem rule24_reconvention_requires_rules18_and20_particulars
     (r : Rule24ReconventionClaim)
