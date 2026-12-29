@@ -18886,7 +18886,7 @@ theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens
     (n : Rule19NoticeToDefend)
     (h : Rule19StateNoticeCompliant n)
     (hsummons : n.summonsServed)
-    (hstate : n.stateOrExecutiveOfficeDefendant)
+    (hstate : n.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState)
     (hnocourtshortening : ¬ n.courtAuthorisesShorterStatePeriod) :
     20 ≤ n.stateNoticePeriodCourtDays := by
   rcases h ⟨hsummons, hstate⟩ with hdays | hshort
