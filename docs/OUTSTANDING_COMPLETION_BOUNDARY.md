@@ -762,3 +762,6 @@ Rule 38(8) now requires the commissioner-return certificate to be signed by the 
 
 
 Rule 38(8) signed-certificate requirements passed Lean in runs #52419599445 and #52419629968; the refreshed provenance passed in #52419656018. Source baseline, semantic register and matrix Pages checks remain in progress.
+
+
+Rule 38 privilege protections are now distinct by subject: documents prohibit inspection/copying; things prohibit inspection/copying/photographing. The thing route has positive and negative regressions. No declaration count change (3,018); provenance refreshed. Code commit `0e83aaa253c14e23a29e5d6b9bc62348f04a8ada`; validation pending.
