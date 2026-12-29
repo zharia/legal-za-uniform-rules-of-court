@@ -16849,7 +16849,6 @@ example : ¬ Rule41AbandonmentCompliant
 
 example : Rule41SettlementJudgmentApplication
     ({ settlementOrAgreementToPostponeOrWithdrawReached := True
-       settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
        settlementReached := True
@@ -16862,7 +16861,6 @@ example : Rule41SettlementJudgmentApplication
 
 example : ¬ Rule41SettlementJudgmentApplication
     ({ settlementOrAgreementToPostponeOrWithdrawReached := True
-       settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := True
        settlementReached := True
@@ -16875,7 +16873,6 @@ example : ¬ Rule41SettlementJudgmentApplication
 
 example : ¬ Rule41SettlementJudgmentApplication
     ({ settlementOrAgreementToPostponeOrWithdrawReached := True
-       settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
        settlementReached := True
@@ -16954,7 +16951,6 @@ example : ¬ Rule41AbandonmentCompliant
 
 example : ¬ Rule41SettlementJudgmentApplication
     ({ settlementOrAgreementToPostponeOrWithdrawReached := True
-       settlementReached := True
        plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
        proceedingsWithdrawn := False
        settlementReached := True
