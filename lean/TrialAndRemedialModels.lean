@@ -2021,10 +2021,6 @@ def ValidHearingBundle (b : HearingBundlePreparation) : Prop :=
       b.pagesCollatedAndConsecutivelyNumbered ∧
       b.pagesSuitablySecured ∧ b.completeIndexDelivered))
 
-example : ¬ Rule62FilingAndInspectionCompliant
-    { rule62ReproducedDocumentFixture with reproductionOnSuitablePaper := False } := by
-  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
-
 /-! ## Rule 63 — authentication of foreign documents -/
 
 inductive ForeignAuthenticationRoute
@@ -2213,6 +2209,11 @@ example : Rule62FilingAndInspectionCompliant rule62ReproducedDocumentFixture := 
 
 example : ¬ Rule62FilingAndInspectionCompliant
     { rule62ReproducedDocumentFixture with documentOnGoodQualityPaper := False } := by
+  simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
+
+
+example : ¬ Rule62FilingAndInspectionCompliant
+    { rule62ReproducedDocumentFixture with reproductionOnSuitablePaper := False } := by
   simp [Rule62FilingAndInspectionCompliant, rule62ReproducedDocumentFixture]
 
 example : ¬ Rule62FilingAndInspectionCompliant
