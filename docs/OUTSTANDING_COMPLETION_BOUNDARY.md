@@ -751,3 +751,6 @@ Rule 38 subpoena issuance/count, Form 16A production and return, and commission-
 
 
 Rule 38 privilege handling now requires the registrar not to permit inspection/copying/photographing when privilege is claimed, in both document and thing production routes. Positive/negative regressions added. No declaration count change (3,018); provenance refreshed. Code commit `c9b9768ccd48a987da2fea7bdc0d1d9ff8349434`; validation pending.
+
+
+Rule 38 privilege-protection predicates passed Lean in [run #52419350766](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419350766), and the refreshed provenance check passed in [run #52419373346](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419373346). Source baseline, semantic register, matrix and boundary Pages checks remain in progress.
