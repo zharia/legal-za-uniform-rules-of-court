@@ -50,4 +50,4 @@ The Rule 10 model now:
 - records the other-party recipient of joinder costs; and
 - makes the one-paying-absolves-others consequence explicit for both defendant-cost and plaintiff-cost joint/several orders.
 
-Positive/negative witnesses have been added for the corrected entitlement and cost consequences. The integrated Lean build for the correction is pending.
+Positive/negative witnesses have been added for the corrected entitlement and cost consequences. The corrected model passed the integrated Lean build and unfinished-proof/axiom guard in [run #52605772633](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52605772633), commit `ea763df0755799ff3125c8b560f8a8d4487ec003`. The exact 3,597-declaration provenance inventory has been regenerated; Pages/provenance validation is pending.
