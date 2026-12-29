@@ -598,14 +598,16 @@ example : ValidRule54ChangeOfTrialPlace2026
     { applicationToChangePlaceOfTrial := True
       madeOnNotice := True
       madeByDPPOrAccused := True
-      courtMayMakeAppropriateOrder := True } := by
+      courtMayMakeAppropriateOrder := True
+      courtActuallyMakesOrder := False } := by
   simp [ValidRule54ChangeOfTrialPlace2026]
 
 example : ¬ ValidRule54ChangeOfTrialPlace2026
     { applicationToChangePlaceOfTrial := True
       madeOnNotice := False
       madeByDPPOrAccused := True
-      courtMayMakeAppropriateOrder := True } := by
+      courtMayMakeAppropriateOrder := True
+      courtActuallyMakesOrder := False } := by
   simp [ValidRule54ChangeOfTrialPlace2026]
 
 example : ValidRule54UnpaidContemptFineWarrant2026
