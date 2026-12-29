@@ -15912,6 +15912,7 @@ structure Rule69AdvocateTariffApplication where
   moreThanOneAppearingPractitionerIncludedInPartyPartyBill : Prop
   courtAuthorisesMultiplePractitioners : Prop
   additionalPractitionerFeesOnCourtDirectedScale : Prop
+  scaleFeeClaimed : Prop
   scaleASelected : Prop
   scaleBSelected : Prop
   scaleCSelected : Prop
@@ -15936,9 +15937,13 @@ def Rule69MultiplePractitionerFeesCompliant (a : Rule69AdvocateTariffApplication
       a.additionalPractitionerFeesOnCourtDirectedScale)
 
 def Rule69ScaleFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
-  (a.scaleASelected → a.scaleQuarterHourFeeCents = 37500) ∧
-    (a.scaleBSelected → a.scaleQuarterHourFeeCents = 75000) ∧
-    (a.scaleCSelected → a.scaleQuarterHourFeeCents = 112500)
+  a.scaleFeeClaimed →
+    ((a.scaleASelected ∧ ¬ a.scaleBSelected ∧ ¬ a.scaleCSelected ∧
+        a.scaleQuarterHourFeeCents = 37500) ∨
+      (a.scaleBSelected ∧ ¬ a.scaleASelected ∧ ¬ a.scaleCSelected ∧
+        a.scaleQuarterHourFeeCents = 75000) ∨
+      (a.scaleCSelected ∧ ¬ a.scaleASelected ∧ ¬ a.scaleBSelected ∧
+        a.scaleQuarterHourFeeCents = 112500))
 
 def Rule69AppearanceFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
   (a.unopposedApplicationAppearance → a.minimumOneHourCharged) ∧
@@ -15989,6 +15994,7 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
   { moreThanOneAppearingPractitionerIncludedInPartyPartyBill := False
     courtAuthorisesMultiplePractitioners := False
     additionalPractitionerFeesOnCourtDirectedScale := False
+    scaleFeeClaimed := False
     scaleASelected := False
     scaleBSelected := False
     scaleCSelected := False
@@ -16006,6 +16012,41 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     courtDaysBeforeSetDown := 0
     reservationFeeCents := 0
     firstDayFeeCents := 0 }
+
+example : Rule69ScaleFeeCompliant
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleASelected := True
+      scaleQuarterHourFeeCents := 37500 } := by
+  simp [Rule69ScaleFeeCompliant, rule69ReservationFeeFixture]
+
+example : Rule69ScaleFeeCompliant
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleBSelected := True
+      scaleQuarterHourFeeCents := 75000 } := by
+  simp [Rule69ScaleFeeCompliant, rule69ReservationFeeFixture]
+
+example : Rule69ScaleFeeCompliant
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleCSelected := True
+      scaleQuarterHourFeeCents := 112500 } := by
+  simp [Rule69ScaleFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69ScaleFeeCompliant
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleQuarterHourFeeCents := 37500 } := by
+  simp [Rule69ScaleFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69ScaleFeeCompliant
+    { rule69ReservationFeeFixture with
+      scaleFeeClaimed := True
+      scaleASelected := True
+      scaleBSelected := True
+      scaleQuarterHourFeeCents := 37500 } := by
+  simp [Rule69ScaleFeeCompliant, rule69ReservationFeeFixture]
 
 example : Rule69ReservationFeeCompliant
     { rule69ReservationFeeFixture with
