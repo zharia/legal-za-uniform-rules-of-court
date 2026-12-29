@@ -18981,3 +18981,156 @@ example : ¬ Rule46SheriffEntryCompliant
   simp [Rule46SheriffEntryCompliant]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 46(4)(b), (8)(a)(iii), (13)(b) and (14)(b)(ii) — venue, conditions, transfer and inspection -/
+
+namespace SouthAfricanUniformRules
+
+structure Rule46SaleVenueAuthority where
+  saleWithinPropertyDistrict : Prop
+  saleConductedByFirstAttachingSheriff : Prop
+  sheriffAuthorisesDifferentVenueOrSheriff : Prop
+  goodCauseShown : Prop
+  saleRemainsSubjectToRule46_8d : Prop
+
+def Rule46SaleVenueAuthorityCompliant
+    (v : Rule46SaleVenueAuthority) : Prop :=
+  (¬ v.saleWithinPropertyDistrict ∨ ¬ v.saleConductedByFirstAttachingSheriff) →
+    (v.sheriffAuthorisesDifferentVenueOrSheriff ∧
+      v.goodCauseShown ∧ v.saleRemainsSubjectToRule46_8d)
+
+example : Rule46SaleVenueAuthorityCompliant
+    ({ saleWithinPropertyDistrict := True
+       saleConductedByFirstAttachingSheriff := True
+       sheriffAuthorisesDifferentVenueOrSheriff := False
+       goodCauseShown := False
+       saleRemainsSubjectToRule46_8d := False } : Rule46SaleVenueAuthority) := by
+  simp [Rule46SaleVenueAuthorityCompliant]
+
+example : Rule46SaleVenueAuthorityCompliant
+    ({ saleWithinPropertyDistrict := False
+       saleConductedByFirstAttachingSheriff := False
+       sheriffAuthorisesDifferentVenueOrSheriff := True
+       goodCauseShown := True
+       saleRemainsSubjectToRule46_8d := True } : Rule46SaleVenueAuthority) := by
+  simp [Rule46SaleVenueAuthorityCompliant]
+
+example : ¬ Rule46SaleVenueAuthorityCompliant
+    ({ saleWithinPropertyDistrict := False
+       saleConductedByFirstAttachingSheriff := True
+       sheriffAuthorisesDifferentVenueOrSheriff := True
+       goodCauseShown := False
+       saleRemainsSubjectToRule46_8d := True } : Rule46SaleVenueAuthority) := by
+  simp [Rule46SaleVenueAuthorityCompliant]
+
+structure Rule46ConditionsAmendmentSubmission where
+  interestedPartySubmitsFurtherOrAmendedConditions : Prop
+  submissionMadeInWriting : Prop
+  submissionDeliveredToSheriff : Prop
+  submittedAtLeastTwentyFiveDaysBeforeSale : Prop
+
+def Rule46ConditionsAmendmentSubmissionCompliant
+    (s : Rule46ConditionsAmendmentSubmission) : Prop :=
+  s.interestedPartySubmitsFurtherOrAmendedConditions →
+    (s.submissionMadeInWriting ∧ s.submissionDeliveredToSheriff ∧
+      s.submittedAtLeastTwentyFiveDaysBeforeSale)
+
+example : Rule46ConditionsAmendmentSubmissionCompliant
+    ({ interestedPartySubmitsFurtherOrAmendedConditions := True
+       submissionMadeInWriting := True
+       submissionDeliveredToSheriff := True
+       submittedAtLeastTwentyFiveDaysBeforeSale := True } : Rule46ConditionsAmendmentSubmission) := by
+  simp [Rule46ConditionsAmendmentSubmissionCompliant]
+
+example : ¬ Rule46ConditionsAmendmentSubmissionCompliant
+    ({ interestedPartySubmitsFurtherOrAmendedConditions := True
+       submissionMadeInWriting := False
+       submissionDeliveredToSheriff := True
+       submittedAtLeastTwentyFiveDaysBeforeSale := True } : Rule46ConditionsAmendmentSubmission) := by
+  simp [Rule46ConditionsAmendmentSubmissionCompliant]
+
+example : ¬ Rule46ConditionsAmendmentSubmissionCompliant
+    ({ interestedPartySubmitsFurtherOrAmendedConditions := True
+       submissionMadeInWriting := True
+       submissionDeliveredToSheriff := True
+       submittedAtLeastTwentyFiveDaysBeforeSale := False } : Rule46ConditionsAmendmentSubmission) := by
+  simp [Rule46ConditionsAmendmentSubmissionCompliant]
+
+structure Rule46TransferEffect where
+  sheriffGivesTransferToPurchaser : Prop
+  purchaseMoneyPaid : Prop
+  conditionsOfSalePerformed : Prop
+  sheriffDoesActsNecessaryToRegisterTransfer : Prop
+  sheriffActsValidAndEffectualAsIfOwner : Prop
+
+def Rule46TransferEffectCompliant (t : Rule46TransferEffect) : Prop :=
+  (t.sheriffGivesTransferToPurchaser →
+    (t.purchaseMoneyPaid ∧ t.conditionsOfSalePerformed)) ∧
+  (t.sheriffDoesActsNecessaryToRegisterTransfer →
+    t.sheriffActsValidAndEffectualAsIfOwner)
+
+example : Rule46TransferEffectCompliant
+    ({ sheriffGivesTransferToPurchaser := True
+       purchaseMoneyPaid := True
+       conditionsOfSalePerformed := True
+       sheriffDoesActsNecessaryToRegisterTransfer := True
+       sheriffActsValidAndEffectualAsIfOwner := True } : Rule46TransferEffect) := by
+  simp [Rule46TransferEffectCompliant]
+
+example : ¬ Rule46TransferEffectCompliant
+    ({ sheriffGivesTransferToPurchaser := True
+       purchaseMoneyPaid := False
+       conditionsOfSalePerformed := True
+       sheriffDoesActsNecessaryToRegisterTransfer := False
+       sheriffActsValidAndEffectualAsIfOwner := False } : Rule46TransferEffect) := by
+  simp [Rule46TransferEffectCompliant]
+
+example : ¬ Rule46TransferEffectCompliant
+    ({ sheriffGivesTransferToPurchaser := False
+       purchaseMoneyPaid := False
+       conditionsOfSalePerformed := False
+       sheriffDoesActsNecessaryToRegisterTransfer := True
+       sheriffActsValidAndEffectualAsIfOwner := False } : Rule46TransferEffect) := by
+  simp [Rule46TransferEffectCompliant]
+
+structure Rule46PlanInspectionNotice where
+  distributionPlanPrepared : Prop
+  noticeGivenImmediatelyThereafter : Prop
+  allWritPartiesAndExecutionDebtorNotified : Prop
+  inspectionAtSheriffOffice : Prop
+  inspectionAtRegistrarOffice : Prop
+  inspectionPeriodFifteenDaysFromStatedDate : Prop
+  allWritPartiesSignifyWrittenAgreement : Prop
+
+def Rule46PlanInspectionNoticeCompliant
+    (n : Rule46PlanInspectionNotice) : Prop :=
+  (n.distributionPlanPrepared →
+    (n.noticeGivenImmediatelyThereafter ∧
+      n.allWritPartiesAndExecutionDebtorNotified)) ∧
+  (n.distributionPlanPrepared ∧ ¬ n.allWritPartiesSignifyWrittenAgreement →
+    (n.inspectionAtSheriffOffice ∧
+      n.inspectionAtRegistrarOffice ∧
+      n.inspectionPeriodFifteenDaysFromStatedDate))
+
+example : Rule46PlanInspectionNoticeCompliant
+    ({ distributionPlanPrepared := True
+       noticeGivenImmediatelyThereafter := True
+       allWritPartiesAndExecutionDebtorNotified := True
+       inspectionAtSheriffOffice := True
+       inspectionAtRegistrarOffice := True
+       inspectionPeriodFifteenDaysFromStatedDate := True
+       allWritPartiesSignifyWrittenAgreement := False } : Rule46PlanInspectionNotice) := by
+  simp [Rule46PlanInspectionNoticeCompliant]
+
+example : ¬ Rule46PlanInspectionNoticeCompliant
+    ({ distributionPlanPrepared := True
+       noticeGivenImmediatelyThereafter := True
+       allWritPartiesAndExecutionDebtorNotified := True
+       inspectionAtSheriffOffice := False
+       inspectionAtRegistrarOffice := True
+       inspectionPeriodFifteenDaysFromStatedDate := True
+       allWritPartiesSignifyWrittenAgreement := False } : Rule46PlanInspectionNotice) := by
+  simp [Rule46PlanInspectionNoticeCompliant]
+
+end SouthAfricanUniformRules
