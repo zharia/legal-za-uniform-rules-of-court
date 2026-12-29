@@ -8946,6 +8946,223 @@ theorem rule44_divorce_process_requires_personal_service_or_leave
 
 
 
+
+/-! ## Rule 43(2)–(6) service, hearing notice and variation regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule43ApplicationCompliant
+    ({ spouseApplicant := True
+       maintenancePendenteLiteClaimed := True
+       contributionToMatrimonialCostsClaimed := False
+       interimCareOfChildClaimed := False
+       interimContactWithChildClaimed := False
+       swornDeclarationStatesReliefAndGrounds := True
+       Form17NoticeDelivered := True
+       applicationAndNoticeSigned := True
+       applicantAddressWithin25Km := True
+       applicantEmailAddressAvailable := False
+       applicantEmailAddressProvided := False
+       respondentRepresentedByAttorney := False
+       sheriffServesApplication := True
+       attorneyOfRecordServedInsteadOfSheriff := False
+       respondentReplyWithinTenDays := True
+       respondentReplySigned := True
+       respondentAddressWithin15Km := True
+       respondentAutomaticallyBarredOnDefault := False
+       registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       applicantGivenTenDaysHearingNotice := True
+       respondentInDefault := False
+       respondentGivenTenDaysHearingNotice := True
+       courtMayHearEvidenceAsConsidersNecessary := True
+       courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
+       materialChangeOrCostsContributionInadequate := False
+       courtMayVaryDecisionOnSameProcedure := False
+       variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
+  simp [Rule43ApplicationCompliant, Rule43ReliefWithinScope]
+
+example : Rule43ApplicationCompliant
+    ({ spouseApplicant := True
+       maintenancePendenteLiteClaimed := False
+       contributionToMatrimonialCostsClaimed := False
+       interimCareOfChildClaimed := True
+       interimContactWithChildClaimed := False
+       swornDeclarationStatesReliefAndGrounds := True
+       Form17NoticeDelivered := True
+       applicationAndNoticeSigned := True
+       applicantAddressWithin25Km := True
+       applicantEmailAddressAvailable := True
+       applicantEmailAddressProvided := True
+       respondentRepresentedByAttorney := True
+       sheriffServesApplication := False
+       attorneyOfRecordServedInsteadOfSheriff := True
+       respondentReplyWithinTenDays := True
+       respondentReplySigned := True
+       respondentAddressWithin15Km := True
+       respondentAutomaticallyBarredOnDefault := False
+       registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       applicantGivenTenDaysHearingNotice := True
+       respondentInDefault := False
+       respondentGivenTenDaysHearingNotice := True
+       courtMayHearEvidenceAsConsidersNecessary := True
+       courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
+       materialChangeOrCostsContributionInadequate := False
+       courtMayVaryDecisionOnSameProcedure := False
+       variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
+  simp [Rule43ApplicationCompliant, Rule43ReliefWithinScope]
+
+example : ¬ Rule43ApplicationCompliant
+    ({ spouseApplicant := True
+       maintenancePendenteLiteClaimed := True
+       contributionToMatrimonialCostsClaimed := False
+       interimCareOfChildClaimed := False
+       interimContactWithChildClaimed := False
+       swornDeclarationStatesReliefAndGrounds := True
+       Form17NoticeDelivered := True
+       applicationAndNoticeSigned := True
+       applicantAddressWithin25Km := True
+       applicantEmailAddressAvailable := False
+       applicantEmailAddressProvided := False
+       respondentRepresentedByAttorney := False
+       sheriffServesApplication := False
+       attorneyOfRecordServedInsteadOfSheriff := True
+       respondentReplyWithinTenDays := True
+       respondentReplySigned := True
+       respondentAddressWithin15Km := True
+       respondentAutomaticallyBarredOnDefault := False
+       registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       applicantGivenTenDaysHearingNotice := True
+       respondentInDefault := False
+       respondentGivenTenDaysHearingNotice := True
+       courtMayHearEvidenceAsConsidersNecessary := True
+       courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
+       materialChangeOrCostsContributionInadequate := False
+       courtMayVaryDecisionOnSameProcedure := False
+       variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
+  simp [Rule43ApplicationCompliant, Rule43ReliefWithinScope]
+
+example : Rule43HearingCompliant
+    ({ spouseApplicant := True
+       maintenancePendenteLiteClaimed := True
+       contributionToMatrimonialCostsClaimed := False
+       interimCareOfChildClaimed := False
+       interimContactWithChildClaimed := False
+       swornDeclarationStatesReliefAndGrounds := True
+       Form17NoticeDelivered := True
+       applicationAndNoticeSigned := True
+       applicantAddressWithin25Km := True
+       applicantEmailAddressAvailable := False
+       applicantEmailAddressProvided := False
+       respondentRepresentedByAttorney := False
+       sheriffServesApplication := True
+       attorneyOfRecordServedInsteadOfSheriff := False
+       respondentReplyWithinTenDays := False
+       respondentReplySigned := False
+       respondentAddressWithin15Km := False
+       respondentAutomaticallyBarredOnDefault := True
+       registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       applicantGivenTenDaysHearingNotice := True
+       respondentInDefault := True
+       respondentGivenTenDaysHearingNotice := False
+       courtMayHearEvidenceAsConsidersNecessary := True
+       courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
+       materialChangeOrCostsContributionInadequate := False
+       courtMayVaryDecisionOnSameProcedure := False
+       variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
+  simp [Rule43HearingCompliant]
+
+example : ¬ Rule43HearingCompliant
+    ({ spouseApplicant := True
+       maintenancePendenteLiteClaimed := True
+       contributionToMatrimonialCostsClaimed := False
+       interimCareOfChildClaimed := False
+       interimContactWithChildClaimed := False
+       swornDeclarationStatesReliefAndGrounds := True
+       Form17NoticeDelivered := True
+       applicationAndNoticeSigned := True
+       applicantAddressWithin25Km := True
+       applicantEmailAddressAvailable := False
+       applicantEmailAddressProvided := False
+       respondentRepresentedByAttorney := False
+       sheriffServesApplication := True
+       attorneyOfRecordServedInsteadOfSheriff := False
+       respondentReplyWithinTenDays := True
+       respondentReplySigned := True
+       respondentAddressWithin15Km := True
+       respondentAutomaticallyBarredOnDefault := False
+       registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       applicantGivenTenDaysHearingNotice := True
+       respondentInDefault := False
+       respondentGivenTenDaysHearingNotice := False
+       courtMayHearEvidenceAsConsidersNecessary := True
+       courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
+       materialChangeOrCostsContributionInadequate := False
+       courtMayVaryDecisionOnSameProcedure := False
+       variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
+  simp [Rule43HearingCompliant]
+
+example : Rule43VariationPermitted
+    ({ spouseApplicant := True
+       maintenancePendenteLiteClaimed := True
+       contributionToMatrimonialCostsClaimed := False
+       interimCareOfChildClaimed := False
+       interimContactWithChildClaimed := False
+       swornDeclarationStatesReliefAndGrounds := True
+       Form17NoticeDelivered := True
+       applicationAndNoticeSigned := True
+       applicantAddressWithin25Km := True
+       applicantEmailAddressAvailable := False
+       applicantEmailAddressProvided := False
+       respondentRepresentedByAttorney := False
+       sheriffServesApplication := True
+       attorneyOfRecordServedInsteadOfSheriff := False
+       respondentReplyWithinTenDays := True
+       respondentReplySigned := True
+       respondentAddressWithin15Km := True
+       respondentAutomaticallyBarredOnDefault := False
+       registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       applicantGivenTenDaysHearingNotice := True
+       respondentInDefault := False
+       respondentGivenTenDaysHearingNotice := True
+       courtMayHearEvidenceAsConsidersNecessary := True
+       courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
+       materialChangeOrCostsContributionInadequate := True
+       courtMayVaryDecisionOnSameProcedure := True
+       variationUsesSameProcedure := True } : Rule43MatrimonialInterimRelief) := by
+  simp [Rule43VariationPermitted]
+
+example : ¬ Rule43VariationPermitted
+    ({ spouseApplicant := True
+       maintenancePendenteLiteClaimed := True
+       contributionToMatrimonialCostsClaimed := False
+       interimCareOfChildClaimed := False
+       interimContactWithChildClaimed := False
+       swornDeclarationStatesReliefAndGrounds := True
+       Form17NoticeDelivered := True
+       applicationAndNoticeSigned := True
+       applicantAddressWithin25Km := True
+       applicantEmailAddressAvailable := False
+       applicantEmailAddressProvided := False
+       respondentRepresentedByAttorney := False
+       sheriffServesApplication := True
+       attorneyOfRecordServedInsteadOfSheriff := False
+       respondentReplyWithinTenDays := True
+       respondentReplySigned := True
+       respondentAddressWithin15Km := True
+       respondentAutomaticallyBarredOnDefault := False
+       registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
+       applicantGivenTenDaysHearingNotice := True
+       respondentInDefault := False
+       respondentGivenTenDaysHearingNotice := True
+       courtMayHearEvidenceAsConsidersNecessary := True
+       courtMayDismissApplicationOrMakeOrderAsDeemsFit := True
+       materialChangeOrCostsContributionInadequate := True
+       courtMayVaryDecisionOnSameProcedure := True
+       variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
+  simp [Rule43VariationPermitted]
+
+end SouthAfricanUniformRules
+
 /-! ## Rule 46 — execution against immovable property -/
 
 structure Rule46ImmovableExecution where
