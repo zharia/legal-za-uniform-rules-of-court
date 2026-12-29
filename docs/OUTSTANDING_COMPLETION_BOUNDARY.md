@@ -913,3 +913,8 @@ Rule 47 and Rule 47A now have positive/negative regression coverage for each enc
 
 
 Rule 48 now has an integrated positive/negative regression matrix for notice, stated case/R100 threshold, optional submissions/report sequence, new-ground scope, further-information circulation, judicial powers and costs discretion. Source: `Uniform-Rules-of-Court.md:4723–4795` only. Rule 48 remains partial pending source-version proof within existing documentation, Rule 70 interaction review and independent legal review. Provenance total 3,088; validation pending.
+
+
+## Rule 47–48 validation
+
+Rule 47/47A positive and negative regressions passed Lean in run #52504895152. Rule 48 integrated clause regressions passed Lean in run #52505047337. The declaration inventory/checker is reconciled to 3,088; Pages/provenance validation is in progress on runs #52505121659 and #52505138821.
