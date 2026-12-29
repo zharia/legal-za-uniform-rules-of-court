@@ -8978,11 +8978,16 @@ structure Rule28AmendmentProcedure where
   courtOtherwiseDirectsPageDelivery : Prop
   courtDirectedPageDeliveryComplied : Prop
   partyAffectedByAmendment : Prop
+  consequentialAdjustmentMade : Prop
   consequentialAdjustmentDate : GregorianDate
   courtDeterminesOtherAdjustmentPeriod : Prop
   consequentialAdjustmentWithinCourtDeterminedPeriod : Prop
-  costsOccasionedByAmendmentPaidByNotifyingParty : Prop
-  courtGrantsLeaveBeforeJudgment : Prop
+  rule23StepAvailableUnderCrossReference : Prop
+  rule30StepAvailableUnderCrossReference : Prop
+  notifyingPartyLiableForCostsOccasioned : Prop
+  courtOtherwiseDirectsCosts : Prop
+  courtDirectedCostsTermsComplied : Prop
+  courtGrantsGeneralLeave : Prop
   judgmentNotYetGiven : Prop
   courtTermsForLeaveComplied : Prop
 
@@ -9021,15 +9026,49 @@ def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Pro
       (¬ a.courtOtherwiseDirectsPageDelivery → a.amendedPagesDelivered))
 
 def Rule28ConsequentialAdjustmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
-  a.partyAffectedByAmendment →
+  (a.partyAffectedByAmendment ∧ a.consequentialAdjustmentMade) →
     (a.courtDeterminesOtherAdjustmentPeriod →
       a.consequentialAdjustmentWithinCourtDeterminedPeriod) ∧
     (¬ a.courtDeterminesOtherAdjustmentPeriod →
       Rule28WithinExpiry (rule28ConsequentialAdjustmentExpiry a.amendmentEffectedDate) a.consequentialAdjustmentDate = true)
 
+def Rule28Rule23AndRule30RoutesPreserved (a : Rule28AmendmentProcedure) : Prop :=
+  a.partyAffectedByAmendment →
+    (a.rule23StepAvailableUnderCrossReference ∧ a.rule30StepAvailableUnderCrossReference)
+
+def Rule28CostsLiabilityCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  (a.courtOtherwiseDirectsCosts → a.courtDirectedCostsTermsComplied) ∧
+    (¬ a.courtOtherwiseDirectsCosts → a.notifyingPartyLiableForCostsOccasioned)
+
 def Rule28GeneralLeaveCompliant (a : Rule28AmendmentProcedure) : Prop :=
-  a.courtGrantsLeaveBeforeJudgment →
+  a.courtGrantsGeneralLeave →
     (a.judgmentNotYetGiven ∧ a.courtTermsForLeaveComplied)
+
+def Rule28GeneralLeaveNormativeForce : NormativeForce := .discretionary
+
+theorem rule28_general_leave_power_is_discretionary :
+    Rule28GeneralLeaveNormativeForce = .discretionary := rfl
+
+theorem rule28_costs_fall_on_notifying_party_unless_court_directs_otherwise
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28CostsLiabilityCompliant a)
+    (hnoOverride : ¬ a.courtOtherwiseDirectsCosts) :
+    a.notifyingPartyLiableForCostsOccasioned :=
+  h.2 hnoOverride
+
+theorem rule28_court_costs_override_requires_compliance_with_direction
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28CostsLiabilityCompliant a)
+    (hoverride : a.courtOtherwiseDirectsCosts) :
+    a.courtDirectedCostsTermsComplied :=
+  h.1 hoverride
+
+theorem rule28_affected_party_retains_rule23_and_rule30_routes
+    (a : Rule28AmendmentProcedure)
+    (h : Rule28Rule23AndRule30RoutesPreserved a)
+    (haffected : a.partyAffectedByAmendment) :
+    a.rule23StepAvailableUnderCrossReference ∧ a.rule30StepAvailableUnderCrossReference :=
+  h haffected
 
 theorem rule28_notice_requires_particulars_and_ten_day_objection_period
     (a : Rule28AmendmentProcedure)
@@ -9051,6 +9090,38 @@ example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, 
 
 example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, day := 2 })
     { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
+
+example : Rule28WithinExpiry (rule28LeaveApplicationExpiry { year := 2026, month := 2, day := 2 })
+    { year := 2026, month := 2, day := 16 } = true := by
+  native_decide
+
+example : Rule28WithinExpiry (rule28LeaveApplicationExpiry { year := 2026, month := 2, day := 2 })
+    { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
+
+example : Rule28WithinExpiry (rule28UnopposedAmendmentExpiry { year := 2026, month := 2, day := 16 })
+    { year := 2026, month := 3, day := 2 } = true := by
+  native_decide
+
+example : Rule28WithinExpiry (rule28UnopposedAmendmentExpiry { year := 2026, month := 2, day := 16 })
+    { year := 2026, month := 3, day := 3 } = false := by
+  native_decide
+
+example : Rule28WithinExpiry (rule28CourtAuthorisedAmendmentExpiry { year := 2026, month := 2, day := 2 })
+    { year := 2026, month := 2, day := 16 } = true := by
+  native_decide
+
+example : Rule28WithinExpiry (rule28CourtAuthorisedAmendmentExpiry { year := 2026, month := 2, day := 2 })
+    { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
+
+example : Rule28WithinExpiry (rule28ConsequentialAdjustmentExpiry { year := 2026, month := 2, day := 2 })
+    { year := 2026, month := 2, day := 23 } = true := by
+  native_decide
+
+example : Rule28WithinExpiry (rule28ConsequentialAdjustmentExpiry { year := 2026, month := 2, day := 2 })
+    { year := 2026, month := 2, day := 24 } = false := by
   native_decide
 
 def Rule29TrialNoticeDateTimely
