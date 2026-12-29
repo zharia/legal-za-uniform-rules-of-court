@@ -11,30 +11,6 @@ they do not claim to model every exception or subrule of each Rule.
 
 namespace SouthAfricanUniformRules
 
-/-! ## Rule 3A — admission of advocates -/
-
-/-- Rule 3A(1): the prescribed notice and supporting material precede the
-    hearing by at least six weeks. The model uses elapsed calendar days. -/
-structure AdvocateAdmissionApplication where
-  daysNoticeBeforeHearing : Nat
-  writtenNoticeToRegistrar : Prop
-  supportingDocumentsDelivered : Prop
-  identityAndDisciplinaryAffidavit : Prop
-  practitionerVerificationAffidavit : Prop
-
-def ValidAdvocateAdmissionApplication
-    (a : AdvocateAdmissionApplication) : Prop :=
-  a.daysNoticeBeforeHearing ≥ 42 ∧
-  a.writtenNoticeToRegistrar ∧
-  a.supportingDocumentsDelivered ∧
-  a.identityAndDisciplinaryAffidavit ∧
-  a.practitionerVerificationAffidavit
-
-theorem advocate_admission_requires_six_weeks_notice
-    (a : AdvocateAdmissionApplication)
-    (h : ValidAdvocateAdmissionApplication a) :
-    a.daysNoticeBeforeHearing ≥ 42 := h.1
-
 /-! ## Rule 7 — authority to act -/
 
 structure AuthorityChallenge where
