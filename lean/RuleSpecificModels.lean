@@ -9813,11 +9813,14 @@ theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
     (h : Rule46AReservePriceAndAuctionReview e)
     (hnotachieved : e.reservePriceNotAchieved) :
     e.sheriffReportsToCourtWithinFiveDaysOfAuction ∧
-      e.reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid ∧
-      e.courtReconsidersHowExecutionProceeds :=
-  by
-    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hunachieved⟩
-    exact hunachieved hnotachieved
+      e.sheriffReportContainsAuctionDateTimeAndPlace ∧
+      e.sheriffReportContainsParticipantNamesIdentityNumbersAndContacts ∧
+      e.sheriffReportContainsHighestBidOrOffer ∧
+      e.sheriffReportContainsOtherRelevantFactors ∧
+      e.courtReconsidersHowExecutionProceeds ∧
+      e.courtMustOrderHowExecutionProceedsAfterReconsideration := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hunachieved⟩
+  exact hunachieved hnotachieved
 
 
 
