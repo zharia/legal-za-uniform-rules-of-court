@@ -17021,13 +17021,18 @@ structure Rule3AAdvocateAdmission where
   writtenNoticeToRegistrar : Prop
   noticeGivenAtLeastSixWeeksBeforeHearing : Prop
   supportingDocumentsOriginalAndCopyDelivered : Prop
+  supportingDocumentsDeliveredAtLeastSixWeeksBeforeHearing : Prop
   applicantIdentityAndDisciplineAffidavitDelivered : Prop
   identityDocumentExamined : Prop
+  identityVerifierIsAttorneyOrCommissioner : Prop
   attorneyOrCommissionerIdentityVerificationAffidavit : Prop
   previouslyAdmittedOrPractisedAsAttorney : Prop
   lawSocietyFitAndProperCertificateDelivered : Prop
+  fitAndProperCertificateDeliveredAtLeastSixWeeksBeforeHearing : Prop
   supportingPapersServedOnBarOrSocietySecretary : Prop
+  supportingPapersServedAtLeastSixWeeksBeforeHearing : Prop
   supplementalDocumentsDeliveredBeforeHearing : Prop
+  supplementalDocumentsAreOutsideInitialBundle : Prop
   supplementalCopiesServedForthwith : Prop
   admittedAndAuthorisedToEnrol : Prop
   oathOrAffirmationTakenBeforeRegistrar : Prop
@@ -17036,14 +17041,19 @@ structure Rule3AAdvocateAdmission where
 def Rule3AInitialApplicationCompliant (a : Rule3AAdvocateAdmission) : Prop :=
   a.writtenNoticeToRegistrar ∧ a.noticeGivenAtLeastSixWeeksBeforeHearing ∧
     a.supportingDocumentsOriginalAndCopyDelivered ∧
+    a.supportingDocumentsDeliveredAtLeastSixWeeksBeforeHearing ∧
     a.applicantIdentityAndDisciplineAffidavitDelivered ∧
-    a.identityDocumentExamined ∧ a.attorneyOrCommissionerIdentityVerificationAffidavit ∧
+    a.identityDocumentExamined ∧ a.identityVerifierIsAttorneyOrCommissioner ∧
+    a.attorneyOrCommissionerIdentityVerificationAffidavit ∧
     (a.previouslyAdmittedOrPractisedAsAttorney →
-      a.lawSocietyFitAndProperCertificateDelivered) ∧
-    a.supportingPapersServedOnBarOrSocietySecretary
+      (a.lawSocietyFitAndProperCertificateDelivered ∧
+        a.fitAndProperCertificateDeliveredAtLeastSixWeeksBeforeHearing)) ∧
+    a.supportingPapersServedOnBarOrSocietySecretary ∧
+    a.supportingPapersServedAtLeastSixWeeksBeforeHearing
 
 def Rule3ASupplementalDocumentsCompliant (a : Rule3AAdvocateAdmission) : Prop :=
-  a.supplementalDocumentsDeliveredBeforeHearing →
+  (a.supplementalDocumentsDeliveredBeforeHearing ∧
+    a.supplementalDocumentsAreOutsideInitialBundle) →
     a.supplementalCopiesServedForthwith
 
 def Rule3AOathCompliant (a : Rule3AAdvocateAdmission) : Prop :=
@@ -17063,6 +17073,55 @@ theorem rule3a_admission_requires_oath_or_affirmation
     (hadmitted : a.admittedAndAuthorisedToEnrol) :
     a.oathOrAffirmationTakenBeforeRegistrar :=
   (h hadmitted).1
+
+theorem rule3a_initial_bundle_must_meet_six_week_deadline
+    (a : Rule3AAdvocateAdmission)
+    (h : Rule3AInitialApplicationCompliant a) :
+    a.supportingDocumentsDeliveredAtLeastSixWeeksBeforeHearing := by
+  rcases h with ⟨_, _, _, hDeadline, _, _, _, _, _, _, _⟩
+  exact hDeadline
+
+theorem rule3a_prior_attorney_certificate_must_meet_six_week_deadline
+    (a : Rule3AAdvocateAdmission)
+    (h : Rule3AInitialApplicationCompliant a)
+    (hPrior : a.previouslyAdmittedOrPractisedAsAttorney) :
+    a.fitAndProperCertificateDeliveredAtLeastSixWeeksBeforeHearing := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hCertificate, _, _⟩
+  exact hCertificate.2
+
+theorem rule3a_bar_or_society_service_must_meet_six_week_deadline
+    (a : Rule3AAdvocateAdmission)
+    (h : Rule3AInitialApplicationCompliant a) :
+    a.supportingPapersServedAtLeastSixWeeksBeforeHearing := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hDeadline⟩
+  exact hDeadline
+
+theorem rule3a_identity_verification_affidavit_requires_qualified_examiner
+    (a : Rule3AAdvocateAdmission)
+    (h : Rule3AInitialApplicationCompliant a) :
+    a.identityVerifierIsAttorneyOrCommissioner := by
+  rcases h with ⟨_, _, _, _, _, _, hQualified, _, _, _, _⟩
+  exact hQualified
+
+theorem rule3a_supplemental_service_excludes_initial_bundle
+    (a : Rule3AAdvocateAdmission)
+    (h : Rule3ASupplementalDocumentsCompliant a)
+    (hSupplemental : a.supplementalDocumentsDeliveredBeforeHearing)
+    (hOutside : a.supplementalDocumentsAreOutsideInitialBundle) :
+    a.supplementalCopiesServedForthwith :=
+  h ⟨hSupplemental, hOutside⟩
+
+example (a : Rule3AAdvocateAdmission)
+    (h : ¬ a.supportingDocumentsDeliveredAtLeastSixWeeksBeforeHearing) :
+    ¬ Rule3AInitialApplicationCompliant a := by
+  intro hCompliant
+  exact h (rule3a_initial_bundle_must_meet_six_week_deadline a hCompliant)
+
+example (a : Rule3AAdvocateAdmission)
+    (h : ¬ a.identityVerifierIsAttorneyOrCommissioner) :
+    ¬ Rule3AInitialApplicationCompliant a := by
+  intro hCompliant
+  exact h (rule3a_identity_verification_affidavit_requires_qualified_examiner a hCompliant)
 
 /-! ## Rule 16A — amicus curiae participation -/
 
