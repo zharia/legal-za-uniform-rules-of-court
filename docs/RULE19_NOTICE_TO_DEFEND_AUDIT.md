@@ -46,6 +46,6 @@ Rule 19(1)'s express reference to section 24 of the Act is retained as an opaque
 - [ ] Refresh provenance/count guard; run integrated Lean, unfinished-proof/axiom and Pages/source/browser checks.
 - [ ] Independent source/version review against the repository's permitted transcription and printed amendment annotations.
 
-**Validation:** corrected integrated Lean build and unfinished-proof/axiom guard are pending for the current Rule 19 implementation. The provenance inventory is 3,652 named declarations; the source-consistency and browser checks will be rerun after its refresh.
+**Validation:** integrated Lean build and unfinished-proof/axiom guard passed in [run #52622741075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622741075). The 3,652-declaration provenance/source consistency and Playwright browser acceptance checks passed in [run #52622937311](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622937311).
 
 **Source-proof disposition:** transcription and inline amendment annotations reviewed. Original Gazette page-image proof and complete historical/current version chain are not established by this audit. Rule 19 remains **Partial**.
