@@ -879,3 +879,6 @@ Rule 42 remains partial. Its source proof and Lean predicate/tests are limited t
 
 
 Rule 43 remains partial. New Rule 43(5) order-purpose model and positive/negative tests use only `Uniform-Rules-of-Court.md:3856–3914`. Outstanding: complete source-version evidence contained in the repository documentation, adversarial role/deadline tests and independent legal review. No external source may be added.
+
+
+Rule 45 remains partial. Added source-bound models for the specified untaxed-cost exception, the quantitative disproportionate-cost test for garnishee debt disposal, and incorporeal attachment without prior court application. Source: `Uniform-Rules-of-Court.md:3928–4177` only. The source itself identifies Rule 45(12)(h)–(k) as repealed; no reconstruction is permitted. Outstanding: full clause-level audit and regressions, Rules 46/58 interaction proof, source-version evidence within existing documentation and independent review.
