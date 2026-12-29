@@ -26521,7 +26521,7 @@ def Rule68MovablePropertyAndPossessionTariffCompliant
   (t.item5dVIIClaimed →
     (t.writPaidByDebtorAfterAttachmentBeforeSale ∧
       t.item5dVIIFeeHundredthsOfCent =
-        min 97400 (max 10000
+        min 9740000 (max 1000000
           (rule68MovablePercentageFeeHundredths
             t.amountPaidAfterAttachmentCents 9)))) ∧
   (t.item5dVIIIClaimed →
@@ -26672,7 +26672,7 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
       item5dVClaimed := True
       personsRequiringAttachmentNotice := 3
       attachmentNoticesGiven := 2
-      item5dVFeeHundredthsOfCent := 58000000 } := by
+      item5dVFeeHundredthsOfCent := 5800000000 } := by
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
@@ -26702,7 +26702,8 @@ example : Rule68MovablePropertyAndPossessionTariffCompliant
       attachedPropertyValueCents := 500000
       writAmountCents := 400000
       item5dVIFeeHundredthsOfCent := 1200000 } := by
-  simp [Rule68MovablePropertyAndPossessionTariffCompliant]
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
 
 example : Rule68MovablePropertyAndPossessionTariffCompliant
     { rule68MovablePropertyAndPossessionFixture with
