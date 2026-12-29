@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 30 December 2026 (current provenance inventory specifies 3,766 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
+**Audit date:** 30 December 2026 (current provenance inventory specifies 3,767 declarations across eight Lean modules; all 91 Rule identifiers have targeted models; exhaustive semantic completion remains open)
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Rule 4 service — current clause-closure boundary (29 December 2026)\n\nThe full Rule 4(1)–(15) source transcription has been decomposed into a clause-by-clause acceptance register in [RULE4_SERVICE_COMPLETION_AUDIT.md](RULE4_SERVICE_COMPLETION_AUDIT.md). The Lean model is now clause-specific across the domestic modes, foreign-service authorisation and certificates, Rule 4(5) translation/transmission, Rule 4(6A) delivery/filing triggers, Rule 4(8) authentication exception, Rule 4(9) State-service cross-reference, Rule 4(10) judicial discretion, and the incoming foreign-request/Form J workflow in Rule 4(11)–(15). A first clause-specific Lean tranche is now committed: domestic recipient/building/return distinctions, qualitative time proximity, proof-instrument and filing-trigger structures, foreign service/proof routes, incoming request copy counts and Form J return dependencies. Its integrated Lean build passes in run #52598770484; the expanded 3,548-declaration provenance inventory is committed and its final Pages validation remains pending; the Rule remains Partial. Only the source text and inline amendment annotations already present in `Uniform-Rules-of-Court.md` are admitted; foreign-law and State-service statute contents are not imported.\n\n## Rule 5 edictal citation — current closure boundary
@@ -1944,3 +1944,11 @@ The Rule 28 model now distinguishes a valid timely objection from a late or defe
 ## Rule 29 — current formalisation boundary (30 December 2026)
 
 All four Rule 29(1) closure routes now have explicit positive theorems. Rule 29(2)(a) registrar notification and Rule 29(2)(b) applicant delivery to all parties within 10 court days are also extracted by theorem; the 10/11-day date fixtures remain. Negative branch countermodels, broader calendar fixtures and Gazette/version proof remain outstanding. Rule 29 remains Partial.
+
+
+
+## Rule 29 — current formalisation boundary (30 December 2026)
+
+Rule 29 now separates the elements of each closure route. Automatic closure by joinder requires joined issue, no new matter and no further pleading. Closure after expiry requires both the last permitted day to have elapsed and the pleading not to have been filed. Written agreement must be filed with the registrar; the disagreement route requires a party application and court declaration. The registrar's trial-date notification and the applicant's 10-court-day set-down notice remain explicit.
+
+**Still open:** positive fixtures for each closure route, integrated 10/11-day and invalid-date confirmation, broader calendar tests, and Gazette page-image/historical-version proof. Rule 29 remains Partial.
