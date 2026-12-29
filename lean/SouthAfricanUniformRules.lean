@@ -955,4 +955,398 @@ theorem rule6_urgent_and_rule43_exception_counts_all_dates :
     rule6CountableDays [false, true, false] true = 3 := by
   decide
 
+
+/-!
+## Rule 4 — clause-specific service, proof and return semantics
+
+This second-layer model preserves the precise alternatives and triggers visible in
+Rule 4 of the supplied Uniform Rules transcription. It deliberately treats
+external-law references as unresolved dependencies: no content of an unlisted
+foreign or domestic instrument is imported.
+-/
+
+/-- The Rule 4(1)(a)(i) disability classes are distinct in the source. -/
+inductive Rule4DisabilityClass
+  | minor
+  | otherLegalDisability
+  deriving DecidableEq, Repr
+
+/-- The four recipient capacities expressly named by Rule 4(1)(a)(i). -/
+inductive Rule4DisabilityRepresentative
+  | guardian
+  | tutor
+  | curator
+  | likeRepresentative
+  deriving DecidableEq, Repr
+
+inductive Rule4PersonalRecipient
+  | personServed
+  | guardian
+  | tutor
+  | curator
+  | likeRepresentative
+  deriving DecidableEq, Repr
+
+def Rule4PersonalRecipientValid
+    (disability : Option Rule4DisabilityClass)
+    (recipient : Rule4PersonalRecipient) : Prop :=
+  match disability with
+  | none => recipient = .personServed
+  | some _ => recipient ≠ .personServed
+
+theorem rule4_personal_service_to_person_without_disability :
+    Rule4PersonalRecipientValid none .personServed := by
+  rfl
+
+theorem rule4_personal_service_for_disability_requires_representative
+    (d : Rule4DisabilityClass) :
+    Rule4PersonalRecipientValid (some d) .personServed → False := by
+  intro h
+  exact h rfl
+
+inductive Rule4ResidentialBuildingKind
+  | ordinaryBuilding
+  | hotel
+  | boardingHouse
+  | hostel
+  | similarResidentialBuilding
+  deriving DecidableEq, Repr
+
+structure Rule4ResidenceDelivery where
+  buildingKind : Rule4ResidentialBuildingKind
+  moreThanOneOccupantOrFamily : Prop
+  deliveredAtRelevantPremises : Prop
+  occupiedPortionIdentified : Prop
+  recipientApparentlyInCharge : Prop
+  recipientApparentlyAtLeastSixteen : Prop
+
+def ValidRule4ResidenceDelivery (e : Rule4ResidenceDelivery) : Prop :=
+  e.deliveredAtRelevantPremises ∧
+  e.recipientApparentlyInCharge ∧
+  e.recipientApparentlyAtLeastSixteen ∧
+  ((e.buildingKind ≠ .ordinaryBuilding ∨
+      ¬ e.moreThanOneOccupantOrFamily) ∨ e.occupiedPortionIdentified)
+
+theorem rule4_residence_recipient_must_be_at_least_sixteen
+    (e : Rule4ResidenceDelivery)
+    (h : ValidRule4ResidenceDelivery e) :
+    e.recipientApparentlyAtLeastSixteen := h.2.2.1
+
+structure Rule4EmploymentDelivery where
+  deliveredAtEmployment : Prop
+  recipientApparentlyAtLeastSixteen : Prop
+  recipientApparentlyInAuthorityOverPerson : Prop
+
+def ValidRule4EmploymentDelivery (e : Rule4EmploymentDelivery) : Prop :=
+  e.deliveredAtEmployment ∧
+  e.recipientApparentlyAtLeastSixteen ∧
+  e.recipientApparentlyInAuthorityOverPerson
+
+structure Rule4DomiciliumDelivery where
+  domiciliumChosen : Prop
+  personAtLeastSixteenReceivesCopy : Prop
+  nobodyPresent : Prop
+  sheriffLeavesCopyAtDomicilium : Prop
+
+def ValidRule4DomiciliumDelivery (e : Rule4DomiciliumDelivery) : Prop :=
+  e.domiciliumChosen ∧
+  (e.personAtLeastSixteenReceivesCopy ∨
+    (e.nobodyPresent ∧ e.sheriffLeavesCopyAtDomicilium))
+
+inductive Rule4PartnershipFallbackRecipient
+  | partner
+  | proprietor
+  | chairperson
+  | secretary
+  deriving DecidableEq, Repr
+
+structure Rule4PartnershipDelivery where
+  hasPlaceOfBusiness : Prop
+  servedAtPlaceOfBusinessByParagraphTwoManner : Prop
+  noPlaceOfBusiness : Prop
+  fallbackRecipient : Option Rule4PartnershipFallbackRecipient
+  fallbackServedByMannerSetForthInRule4 : Prop
+
+def ValidRule4PartnershipDelivery (e : Rule4PartnershipDelivery) : Prop :=
+  (e.hasPlaceOfBusiness →
+    e.servedAtPlaceOfBusinessByParagraphTwoManner) ∧
+  (e.noPlaceOfBusiness →
+    (e.fallbackRecipient.isSome ∧ e.fallbackServedByMannerSetForthInRule4))
+
+inductive Rule4LocalAuthorityRecipient
+  | municipalManager
+  | personAttendingMunicipalManagersOffice
+  deriving DecidableEq, Repr
+
+inductive Rule4StatutoryBodyRecipient
+  | secretary
+  | similarOfficer
+  | boardMember
+  | committeeMember
+  deriving DecidableEq, Repr
+
+structure Rule4LocalBodyDelivery where
+  localAuthorityRecipient : Option Rule4LocalAuthorityRecipient
+  statutoryBodyRecipient : Option Rule4StatutoryBodyRecipient
+  mannerProvidedByLaw : Prop
+
+def ValidRule4LocalBodyDelivery (e : Rule4LocalBodyDelivery) : Prop :=
+  e.localAuthorityRecipient.isSome ∨
+  e.statutoryBodyRecipient.isSome ∨
+  e.mannerProvidedByLaw
+
+def Rule4ReturnDetailsRequired (m : ServiceMethod) : Prop :=
+  m = .residenceOrBusiness ∨
+  m = .employment ∨
+  m = .domicilium ∨
+  m = .companyRegisteredOffice ∨
+  m = .partnershipOrAssociation
+
+structure Rule4ReturnOfService where
+  method : ServiceMethod
+  mannerAndCircumstancesRecorded : Prop
+
+def ValidRule4ReturnOfService (r : Rule4ReturnOfService) : Prop :=
+  Rule4ReturnDetailsRequired r.method →
+    r.mannerAndCircumstancesRecorded
+
+theorem rule4_return_details_required_for_employment :
+    Rule4ReturnDetailsRequired .employment := by
+  exact Or.inr (Or.inl rfl)
+
+theorem rule4_return_details_not_required_by_proviso_for_personal_service :
+    ¬ Rule4ReturnDetailsRequired .personal := by
+  simp [Rule4ReturnDetailsRequired]
+
+structure Rule4ServiceTime where
+  hour : Nat
+  minute : Nat
+  asNearAsPossibleToPreferredWindow : Prop
+
+def WithinRule4PreferredWindow (t : Rule4ServiceTime) : Prop :=
+  7 ≤ t.hour ∧ t.hour < 19 ∧ t.minute < 60
+
+def ValidRule4ServiceTime (t : Rule4ServiceTime) : Prop :=
+  (WithinRule4PreferredWindow t) ∨
+  (¬ WithinRule4PreferredWindow t ∧
+    t.asNearAsPossibleToPreferredWindow)
+
+inductive Rule4ExplanationProofInstrument
+  | returnOfService
+  | affidavit
+  | signedReceipt
+  deriving DecidableEq, Repr
+
+structure Rule4ExplanationEvidence where
+  natureAndContentsExplained : Prop
+  instrument : Rule4ExplanationProofInstrument
+  explanationRecordedInSelectedInstrument : Prop
+
+def ValidRule4ExplanationEvidence (e : Rule4ExplanationEvidence) : Prop :=
+  e.natureAndContentsExplained ∧
+  e.explanationRecordedInSelectedInstrument
+
+inductive Rule4ProofFilingTrigger
+  | matterSetDown
+  | knowledgeMatterDefended
+  | registrarRequestsFiling
+  | legalPractitionerMandateTerminated
+  deriving DecidableEq, Repr
+
+structure Rule4ProofFilingEvent where
+  trigger : Rule4ProofFilingTrigger
+  eachProofDocumentFiled : Prop
+
+def ValidRule4ProofFilingEvent (e : Rule4ProofFilingEvent) : Prop :=
+  e.eachProofDocumentFiled
+
+theorem each_rule4_filing_trigger_is_independently_represented
+    (t : Rule4ProofFilingTrigger) :
+    ∃ e : Rule4ProofFilingEvent, e.trigger = t := by
+  exact ⟨⟨t, True⟩, rfl⟩
+
+inductive Rule4ForeignCertifier
+  | headSouthAfricanMission
+  | missionPublicServiceOfficer
+  | foreignDiplomaticOrConsularOfficerActingForRepublic
+  | foreignCountryDiplomaticOrConsularOfficerInRepublic
+  | foreignJusticeDepartmentHeadOrDelegate
+  deriving DecidableEq, Repr
+
+structure Rule4ForeignServiceThreeA where
+  certifier : Rule4ForeignCertifier
+  certificateStatesServerAuthorisedUnderCountryLaw : Prop
+  serverEffectedService : Prop
+
+def ValidRule4ForeignServiceThreeA (e : Rule4ForeignServiceThreeA) : Prop :=
+  e.certificateStatesServerAuthorisedUnderCountryLaw ∧
+  e.serverEffectedService
+
+inductive Rule4ThreeBServer
+  | headSouthAfricanMission
+  | missionPublicServiceOfficer
+  deriving DecidableEq, Repr
+
+structure Rule4ForeignServiceThreeB where
+  server : Rule4ThreeBServer
+  foreignLawPermitsService : Prop
+  noForeignLawProhibitsService : Prop
+  foreignAuthoritiesHaveNotObjected : Prop
+
+def ValidRule4ForeignServiceThreeB (e : Rule4ForeignServiceThreeB) : Prop :=
+  e.foreignLawPermitsService ∨
+  (e.noForeignLawProhibitsService ∧
+    e.foreignAuthoritiesHaveNotObjected)
+
+inductive Rule4EnumeratedCountry
+  | australia | botswana | finland | france | hongKong | lesotho | malawi
+  | newZealand | spain | swaziland | unitedKingdom | zimbabwe
+  deriving DecidableEq, Repr
+
+structure Rule4ForeignPractitionerRoute where
+  country : Rule4EnumeratedCountry
+  practitionerIsAttorneySolicitorNotaryOrLegalPractitioner : Prop
+  authorisedUnderCountryLawToServe : Prop
+
+def ValidRule4ForeignPractitionerRoute
+    (e : Rule4ForeignPractitionerRoute) : Prop :=
+  e.practitionerIsAttorneySolicitorNotaryOrLegalPractitioner ∧
+  e.authorisedUnderCountryLawToServe
+
+structure Rule4ForeignTranslationBundle where
+  translatedIntoOfficialLanguageOfDestinationOrPart : Prop
+  translationIsSworn : Prop
+  certifiedCopyOfOriginal : Prop
+  certifiedCopyOfTranslation : Prop
+
+def ValidRule4ForeignTranslationBundle
+    (e : Rule4ForeignTranslationBundle) : Prop :=
+  e.translatedIntoOfficialLanguageOfDestinationOrPart ∧
+  e.translationIsSworn ∧
+  e.certifiedCopyOfOriginal ∧
+  e.certifiedCopyOfTranslation
+
+structure Rule4ForeignTransmission where
+  serviceUnderSubruleThree : Prop
+  deliveredToRegistrar : Prop
+  registrarTransmitsToDirectorGeneral : Prop
+  destinationIndicatedByDirectorGeneral : Prop
+  registrarSatisfiedSufficientTimeForService : Prop
+  translationAccompaniesTransmission : Prop
+
+def ValidRule4ForeignTransmission (e : Rule4ForeignTransmission) : Prop :=
+  e.serviceUnderSubruleThree →
+    (e.deliveredToRegistrar ∧
+      e.registrarTransmitsToDirectorGeneral ∧
+      e.destinationIndicatedByDirectorGeneral ∧
+      e.registrarSatisfiedSufficientTimeForService ∧
+      e.translationAccompaniesTransmission)
+
+inductive Rule4DomesticProofRoute
+  | sheriffReturn
+  | nonSheriffAffidavit
+  | signedReceiptForEnumeratedRecipient
+  deriving DecidableEq, Repr
+
+structure Rule4DomesticProofEvidence where
+  route : Rule4DomesticProofRoute
+  proofProduced : Prop
+
+def ValidRule4DomesticProofEvidence (e : Rule4DomesticProofEvidence) : Prop :=
+  e.proofProduced
+
+structure Rule4ForeignCertificateA where
+  identifiesServer : Prop
+  statesAuthorityUnderForeignLaw : Prop
+  statesComplianceWithForeignLaw : Prop
+  mannerAndDateOfService : Prop
+  dulyAuthenticatedForSubruleFour : Prop
+
+def ValidRule4ForeignCertificateA (e : Rule4ForeignCertificateA)
+    (serviceUnderSubruleFour : Prop) : Prop :=
+  e.identifiesServer ∧
+  e.statesAuthorityUnderForeignLaw ∧
+  e.statesComplianceWithForeignLaw ∧
+  e.mannerAndDateOfService ∧
+  (serviceUnderSubruleFour → e.dulyAuthenticatedForSubruleFour)
+
+structure Rule4ForeignCertificateB where
+  statesServiceEffected : Prop
+  mannerAndDateOfService : Prop
+  affirmsForeignLawPermissionOrNoProhibition : Prop
+  affirmsNoForeignAuthorityObjection : Prop
+
+def ValidRule4ForeignCertificateB (e : Rule4ForeignCertificateB) : Prop :=
+  e.statesServiceEffected ∧
+  e.mannerAndDateOfService ∧
+  e.affirmsForeignLawPermissionOrNoProhibition ∧
+  e.affirmsNoForeignAuthorityObjection
+
+def Rule4SheriffReturnAuthenticationRequired
+    (servedWithinRepublic : Prop)
+    (sheriffOutsideIssuingCourtJurisdiction : Prop) : Prop :=
+  ¬ (servedWithinRepublic ∧ sheriffOutsideIssuingCourtJurisdiction)
+
+structure Rule4ProofFurnishing where
+  proofAndServedDocumentFurnishedWithoutDelayToRequester : Prop
+
+def ValidRule4ProofFurnishing (e : Rule4ProofFurnishing) : Prop :=
+  e.proofAndServedDocumentFurnishedWithoutDelayToRequester
+
+structure Rule4IncomingForeignRequest where
+  qualifyingRequestReceivedAndTransmittedToRegistrar : Prop
+  processCopiesSentToServer : Nat
+  translationRequired : Prop
+  translationCopiesSentToServer : Nat
+
+def ValidRule4IncomingForeignRequest (e : Rule4IncomingForeignRequest) : Prop :=
+  e.qualifyingRequestReceivedAndTransmittedToRegistrar →
+    (e.processCopiesSentToServer = 2 ∧
+      (e.translationRequired → e.translationCopiesSentToServer = 2))
+
+structure Rule4IncomingServiceDelivery where
+  oneProcessOrCitationCopyDelivered : Prop
+  translationExists : Prop
+  oneTranslationCopyDeliveredWhenPresent : Prop
+
+def ValidRule4IncomingServiceDelivery (e : Rule4IncomingServiceDelivery) : Prop :=
+  e.oneProcessOrCitationCopyDelivered ∧
+  (e.translationExists → e.oneTranslationCopyDeliveredWhenPresent)
+
+structure Rule4IncomingServiceReturn where
+  oneProcessOrCitationCopyReturnedToRegistrar : Prop
+  affidavitBeforeSpecifiedOfficer : Prop
+  proofVerifiedBySheriffSealOrRegistrarSealAsApplicable : Prop
+  costParticularsReturned : Prop
+
+def ValidRule4IncomingServiceReturn (e : Rule4IncomingServiceReturn) : Prop :=
+  e.oneProcessOrCitationCopyReturnedToRegistrar ∧
+  e.affidavitBeforeSpecifiedOfficer ∧
+  e.proofVerifiedBySheriffSealOrRegistrarSealAsApplicable ∧
+  e.costParticularsReturned
+
+structure Rule4IncomingServiceTaxation where
+  chargesSubmittedToTaxingMaster : Prop
+  taxingMasterCertifiesCorrectChargesOrAmount : Prop
+
+def ValidRule4IncomingServiceTaxation (e : Rule4IncomingServiceTaxation) : Prop :=
+  e.chargesSubmittedToTaxingMaster →
+    e.taxingMasterCertifiesCorrectChargesOrAmount
+
+structure Rule4IncomingServiceFormJReturn where
+  requestReturnedToDirectorGeneral : Prop
+  proofReturnedWithFormJCertificate : Prop
+  formJSealedWithDivisionSeal : Prop
+  costParticularsReturned : Prop
+  taxingMasterCertificateOrCopyReturned : Prop
+
+def ValidRule4IncomingServiceFormJReturn
+    (e : Rule4IncomingServiceFormJReturn) : Prop :=
+  e.requestReturnedToDirectorGeneral ∧
+  e.proofReturnedWithFormJCertificate ∧
+  e.formJSealedWithDivisionSeal ∧
+  e.costParticularsReturned ∧
+  e.taxingMasterCertificateOrCopyReturned
+
+
 end SouthAfricanUniformRules
