@@ -26773,4 +26773,129 @@ example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
   simp [Rule68MovablePropertyAndPossessionTariffCompliant,
     rule68MovablePropertyAndPossessionFixture]
 
+
+/-! Rule 68 item 5(d) remaining fee and exception boundaries -/
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dIIClaimed := True
+      abortiveAttachmentAttempt := True
+      item5dIIFeeCents := 10000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dIIIClaimed := True
+      writWithdrawnOrStayedBeforeAttachment := False
+      item5dIIIFeeCents := 3200 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dIVClaimed := True
+      propertyAttached := True
+      item5dIVFeeCents := 22300 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dVIIClaimed := True
+      writPaidByDebtorAfterAttachmentBeforeSale := True
+      amountPaidAfterAttachmentCents := 200000
+      item5dVIIFeeHundredthsOfCent := 1800000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture,
+    rule68MovablePercentageFeeHundredths]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dVIIIClaimed := True
+      moneyTakenInExecutionCents := 2000000
+      item5dVIIIFeeHundredthsOfCent := 9740000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture,
+    rule68MovablePercentageFeeHundredths]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dIXClaimed := True
+      saleAdvertisementsDrawn := True
+      item5dIXFeeCents := 10000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dXClaimed := True
+      movablePropertySoldInExecution := True
+      movableSaleProceedsCents := 100000
+      item5dXFeeHundredthsOfCent := 900000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture,
+    rule68MovableWritSaleCommissionHundredths]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5dXClaimed := True
+      movablePropertySoldInExecution := True
+      movableSaleProceedsCents := 2000000
+      item5dXFeeHundredthsOfCent := 6340000 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture,
+    rule68MovableWritSaleCommissionHundredths]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      thirdPartyClaimedAttachedProperty := True
+      attachedPropertyReleasedBecauseOfThirdPartyClaim := True
+      commissionChargedToJudgmentDebtorOnClaimedProperty := True } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      thirdPartyClaimedAttachedProperty := True
+      attachedPropertyReleasedBecauseOfThirdPartyClaim := True
+      creditorExpresslyDirectedAttachmentInWriting := True
+      commissionChargedToJudgmentCreditorOnClaimedProperty := True } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      item5eIClaimed := True
+      officersNecessarilyLeftInPossession := 1
+      possessionDays := 1
+      continuousNecessaryOfficerPresence := True
+      officerEmployedAndPaidBySheriff := True
+      officerSolelyRetainsPossession := True
+      officerFeeReasonable := True
+      item5eIFeeCents := 18501 } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      removalOrStorageClaimed := True
+      removalOrStorageExpensesCents := 12500
+      removalOrStorageExpensesReasonableAndNecessary := True
+      animalStablingOrFeedingClaimed := True
+      animalStablingOrFeedingChargesReasonable := True
+      livestockTendingClaimed := True
+      livestockTendingExpensesCents := 3000
+      livestockTendingExpensesNecessary := True } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
+example : ¬ Rule68MovablePropertyAndPossessionTariffCompliant
+    { rule68MovablePropertyAndPossessionFixture with
+      removalOrStorageClaimed := True
+      removalOrStorageExpensesCents := 12500
+      removalOrStorageExpensesReasonableAndNecessary := False } := by
+  simp [Rule68MovablePropertyAndPossessionTariffCompliant,
+    rule68MovablePropertyAndPossessionFixture]
+
 end SouthAfricanUniformRules
