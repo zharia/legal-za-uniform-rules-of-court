@@ -376,6 +376,336 @@ def ValidCuratorshipReleaseHearingDecision
   (d.applicationDismissed →
     ¬ d.releaseFromCuratorshipOrdered)
 
+
+/-! ## Rule 57 cross-model regression fixtures and boundary witnesses -/
+
+structure Rule57RegressionFixtures where
+  application : CuratorAdLitemApplication
+  report : CuratorAdLitemReport
+  appointmentDecision : CuratorAdLitemAppointmentDecision
+  masterReferral : CuratorshipMasterReferral
+  hearing : CuratorshipHearingSetDown
+  finalOrder : CuratorshipFinalOrder
+  disabilityApplication : CuratorBonisDisabilityApplication
+  releaseNotice : CuratorshipReleaseNotice
+  releaseDecision : CuratorshipReleaseHearingDecision
+
+def rule57RegressionFixtures : Rule57RegressionFixtures :=
+  { application :=
+      { broughtExParte := False
+        locusStandiAndJurisdictionStated := False
+        patientAgeSexMeansAndPhysicalHealthStated := False
+        relationshipAndAssociationStated := False
+        factsSupportingIncapacityStated := False
+        proposedCuratorsIdentifiedAndWilling := False
+        supportingAffidavitPossible := False
+        supportingAffidavitFromPersonKnowingPatient := False
+        supportingDeponentRelatedToPatient := False
+        supportingDeponentHasPersonalInterest := False
+        relationshipOrInterestDetailsDisclosed := False
+        medicalEvidencePossible := False
+        numberOfMedicalPractitionersExaminingPatient := 0
+        recentExaminationsConducted := False
+        practitionersUnrelatedAndWithoutPersonalInterestWherePossible := False
+        independentPractitionersAvailable := False
+        appropriateExpertPractitionerPracticable := False
+        psychiatristOrAppropriateExpertPractitionerUsed := False
+        medicalOpinionsNatureExtentAndProbableDurationRecorded := False
+        reasonsForMedicalOpinionsRecorded := False
+        medicalOpinionOnIncapacityRecorded := False }
+    report :=
+      { appointed := False
+        patientInterviewedWithoutDelay := False
+        purposeExplainedToPatient := False
+        explanationWouldBeDetrimentalToHealth := False
+        medicalPractitionerConsultedBeforeWithholdingExplanation := False
+        curatorAppointmentAsAdvocateOrAttorneyPracticable := False
+        appointedCuratorIsAdvocateOrAttorney := False
+        inquiriesMade := False
+        mentalConditionMeansAndCircumstancesReported := False
+        considerationsInfluencingTermsOfOrderHighlighted := False
+        reportFiledWithRegistrar := False
+        reportCopyFurnishedToApplicant := False }
+    appointmentDecision :=
+      { courtAppointsSuggestedCurator := False
+        courtAppointsOtherSuitableCurator := False
+        applicationDismissed := False
+        otherOrderMade := False
+        requirementsDispensedWith := False
+        causeShownForDispensation := False
+        urgencySpecialCircumstancesOrOtherReason := False }
+    masterReferral :=
+      { curatorReportReceived := False
+        reportAndApplicationDocumentsSubmittedToMaster := False
+        meansAndCircumstancesInformationAvailable := False
+        masterCommentsOnMeansAndGeneralCircumstances := False
+        curatorSuitabilityInformationAvailable := False
+        masterCommentsOnCuratorSuitability := False
+        securityAccountAndPowersInformationAvailable := False
+        masterRecommendationsOnSecurityAccountsAndPowers := False
+        masterReportFurnishedToCuratorAdLitem := False }
+    hearing :=
+      { masterReportReceived := False
+        applicantPlacesMatterOnRoll := False
+        noticeToCuratorAdLitem := False
+        hearingOnSamePapers := False
+        courtRequiresAttendance := False
+        applicantPatientOrOtherPersonsAttend := False
+        oralEvidenceOrInformationFurnished := False }
+    finalOrder :=
+      { patientDeclaredUnsoundAndIncapable := False
+        suitableCuratorAppointed := False
+        termsOfAppointmentSet := False
+        applicationDismissed := False
+        serviceOnPatientDirected := False
+        separateCuratorsForPersonAndProperty := False
+        requirementsCompliedForEachCurator := False
+        costsOrderedFromPatientAssets := False }
+    disabilityApplication :=
+      { patientHasMentalOrPhysicalDisability := False
+        courtDirectsOtherwise := False
+        rules57Subrules1To11AppliedWithNecessaryChanges := False }
+    releaseNotice :=
+      { noticeDeliveredToCuratorAndMaster := False
+        daysNotice := 0
+        mastersReportDeliveredWithoutDelay := False
+        masterCommentsOnApplicationAndRelevantMatters := False }
+    releaseDecision :=
+      { applicantPreviouslyDeclaredUnsound := False
+        courtDeclaresApplicantCapable := False
+        releaseFromCuratorshipOrdered := False
+        applicationDismissed := False
+        curatorAdLitemAppointedForFurtherInquiry := False
+        furtherEvidenceRequired := False
+        hearingPostponedForFurtherEvidence := False
+        matterPostponedIndefinitely := False
+        costsOrOtherOrderMade := False } }
+
+example : ValidCuratorAdLitemApplication
+    { rule57RegressionFixtures.application with
+      broughtExParte := True
+      locusStandiAndJurisdictionStated := True
+      patientAgeSexMeansAndPhysicalHealthStated := True
+      relationshipAndAssociationStated := True
+      factsSupportingIncapacityStated := True
+      proposedCuratorsIdentifiedAndWilling := True
+      supportingAffidavitPossible := True
+      supportingAffidavitFromPersonKnowingPatient := True
+      medicalEvidencePossible := True
+      numberOfMedicalPractitionersExaminingPatient := 2
+      recentExaminationsConducted := True
+      practitionersUnrelatedAndWithoutPersonalInterestWherePossible := True
+      independentPractitionersAvailable := True
+      appropriateExpertPractitionerPracticable := True
+      psychiatristOrAppropriateExpertPractitionerUsed := True
+      medicalOpinionsNatureExtentAndProbableDurationRecorded := True
+      reasonsForMedicalOpinionsRecorded := True
+      medicalOpinionOnIncapacityRecorded := True } := by
+  simp [ValidCuratorAdLitemApplication, rule57RegressionFixtures]
+
+example : ValidCuratorAdLitemApplication
+    { rule57RegressionFixtures.application with
+      broughtExParte := True
+      locusStandiAndJurisdictionStated := True
+      patientAgeSexMeansAndPhysicalHealthStated := True
+      relationshipAndAssociationStated := True
+      factsSupportingIncapacityStated := True
+      proposedCuratorsIdentifiedAndWilling := True
+      supportingAffidavitPossible := False
+      medicalEvidencePossible := False } := by
+  simp [ValidCuratorAdLitemApplication, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorAdLitemApplication
+    { rule57RegressionFixtures.application with
+      broughtExParte := True
+      locusStandiAndJurisdictionStated := True
+      patientAgeSexMeansAndPhysicalHealthStated := True
+      relationshipAndAssociationStated := True
+      factsSupportingIncapacityStated := True
+      proposedCuratorsIdentifiedAndWilling := True
+      supportingAffidavitPossible := True
+      supportingAffidavitFromPersonKnowingPatient := True
+      supportingDeponentRelatedToPatient := True
+      relationshipOrInterestDetailsDisclosed := False } := by
+  simp [ValidCuratorAdLitemApplication, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorAdLitemApplication
+    { rule57RegressionFixtures.application with
+      broughtExParte := True
+      locusStandiAndJurisdictionStated := True
+      patientAgeSexMeansAndPhysicalHealthStated := True
+      relationshipAndAssociationStated := True
+      factsSupportingIncapacityStated := True
+      proposedCuratorsIdentifiedAndWilling := True
+      medicalEvidencePossible := True
+      numberOfMedicalPractitionersExaminingPatient := 1
+      recentExaminationsConducted := True
+      medicalOpinionsNatureExtentAndProbableDurationRecorded := True
+      reasonsForMedicalOpinionsRecorded := True
+      medicalOpinionOnIncapacityRecorded := True } := by
+  simp [ValidCuratorAdLitemApplication, rule57RegressionFixtures]
+
+example : ValidCuratorAdLitemReport
+    { rule57RegressionFixtures.report with
+      appointed := True
+      patientInterviewedWithoutDelay := True
+      purposeExplainedToPatient := True
+      curatorAppointmentAsAdvocateOrAttorneyPracticable := True
+      appointedCuratorIsAdvocateOrAttorney := True
+      inquiriesMade := True
+      mentalConditionMeansAndCircumstancesReported := True
+      considerationsInfluencingTermsOfOrderHighlighted := True
+      reportFiledWithRegistrar := True
+      reportCopyFurnishedToApplicant := True } := by
+  simp [ValidCuratorAdLitemReport, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorAdLitemReport
+    { rule57RegressionFixtures.report with
+      appointed := True
+      patientInterviewedWithoutDelay := True
+      explanationWouldBeDetrimentalToHealth := True
+      medicalPractitionerConsultedBeforeWithholdingExplanation := False
+      curatorAppointmentAsAdvocateOrAttorneyPracticable := False
+      inquiriesMade := True
+      mentalConditionMeansAndCircumstancesReported := True
+      considerationsInfluencingTermsOfOrderHighlighted := True
+      reportFiledWithRegistrar := True
+      reportCopyFurnishedToApplicant := True } := by
+  simp [ValidCuratorAdLitemReport, rule57RegressionFixtures]
+
+example : ValidCuratorAdLitemAppointmentDecision
+    { rule57RegressionFixtures.appointmentDecision with
+      courtAppointsOtherSuitableCurator := True
+      requirementsDispensedWith := True
+      causeShownForDispensation := True
+      urgencySpecialCircumstancesOrOtherReason := True } := by
+  simp [ValidCuratorAdLitemAppointmentDecision, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorAdLitemAppointmentDecision
+    { rule57RegressionFixtures.appointmentDecision with
+      courtAppointsOtherSuitableCurator := True
+      requirementsDispensedWith := True
+      causeShownForDispensation := False
+      urgencySpecialCircumstancesOrOtherReason := True } := by
+  simp [ValidCuratorAdLitemAppointmentDecision, rule57RegressionFixtures]
+
+example : ValidCuratorshipMasterReferral
+    { rule57RegressionFixtures.masterReferral with
+      curatorReportReceived := True
+      reportAndApplicationDocumentsSubmittedToMaster := True
+      meansAndCircumstancesInformationAvailable := True
+      masterCommentsOnMeansAndGeneralCircumstances := True
+      curatorSuitabilityInformationAvailable := True
+      masterCommentsOnCuratorSuitability := True
+      securityAccountAndPowersInformationAvailable := True
+      masterRecommendationsOnSecurityAccountsAndPowers := True
+      masterReportFurnishedToCuratorAdLitem := True } := by
+  simp [ValidCuratorshipMasterReferral, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorshipMasterReferral
+    { rule57RegressionFixtures.masterReferral with
+      curatorReportReceived := True
+      reportAndApplicationDocumentsSubmittedToMaster := True
+      meansAndCircumstancesInformationAvailable := True
+      masterCommentsOnMeansAndGeneralCircumstances := True
+      curatorSuitabilityInformationAvailable := True
+      masterCommentsOnCuratorSuitability := True
+      securityAccountAndPowersInformationAvailable := True
+      masterRecommendationsOnSecurityAccountsAndPowers := False
+      masterReportFurnishedToCuratorAdLitem := True } := by
+  simp [ValidCuratorshipMasterReferral, rule57RegressionFixtures]
+
+example : ValidCuratorshipHearingSetDown
+    { rule57RegressionFixtures.hearing with
+      masterReportReceived := True
+      applicantPlacesMatterOnRoll := True
+      noticeToCuratorAdLitem := True
+      hearingOnSamePapers := True
+      courtRequiresAttendance := True
+      applicantPatientOrOtherPersonsAttend := True
+      oralEvidenceOrInformationFurnished := True } := by
+  simp [ValidCuratorshipHearingSetDown, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorshipHearingSetDown
+    { rule57RegressionFixtures.hearing with
+      masterReportReceived := True
+      applicantPlacesMatterOnRoll := True
+      noticeToCuratorAdLitem := True
+      hearingOnSamePapers := True
+      courtRequiresAttendance := True
+      applicantPatientOrOtherPersonsAttend := True
+      oralEvidenceOrInformationFurnished := False } := by
+  simp [ValidCuratorshipHearingSetDown, rule57RegressionFixtures]
+
+example : ValidCuratorshipFinalOrder
+    { rule57RegressionFixtures.finalOrder with
+      patientDeclaredUnsoundAndIncapable := True
+      suitableCuratorAppointed := True
+      termsOfAppointmentSet := True
+      serviceOnPatientDirected := True
+      separateCuratorsForPersonAndProperty := True
+      requirementsCompliedForEachCurator := True
+      costsOrderedFromPatientAssets := True } := by
+  simp [ValidCuratorshipFinalOrder, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorshipFinalOrder
+    { rule57RegressionFixtures.finalOrder with
+      patientDeclaredUnsoundAndIncapable := True
+      suitableCuratorAppointed := False
+      termsOfAppointmentSet := True } := by
+  simp [ValidCuratorshipFinalOrder, rule57RegressionFixtures]
+
+example : ValidCuratorBonisDisabilityApplication
+    { rule57RegressionFixtures.disabilityApplication with
+      patientHasMentalOrPhysicalDisability := True
+      courtDirectsOtherwise := False
+      rules57Subrules1To11AppliedWithNecessaryChanges := True } := by
+  simp [ValidCuratorBonisDisabilityApplication, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorBonisDisabilityApplication
+    { rule57RegressionFixtures.disabilityApplication with
+      patientHasMentalOrPhysicalDisability := True
+      courtDirectsOtherwise := False
+      rules57Subrules1To11AppliedWithNecessaryChanges := False } := by
+  simp [ValidCuratorBonisDisabilityApplication, rule57RegressionFixtures]
+
+example : ValidCuratorshipReleaseNotice
+    { rule57RegressionFixtures.releaseNotice with
+      noticeDeliveredToCuratorAndMaster := True
+      daysNotice := 15
+      mastersReportDeliveredWithoutDelay := True
+      masterCommentsOnApplicationAndRelevantMatters := True } := by
+  simp [ValidCuratorshipReleaseNotice, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorshipReleaseNotice
+    { rule57RegressionFixtures.releaseNotice with
+      noticeDeliveredToCuratorAndMaster := True
+      daysNotice := 14
+      mastersReportDeliveredWithoutDelay := True
+      masterCommentsOnApplicationAndRelevantMatters := True } := by
+  simp [ValidCuratorshipReleaseNotice, rule57RegressionFixtures]
+
+example : ValidCuratorshipReleaseHearingDecision
+    { rule57RegressionFixtures.releaseDecision with
+      applicantPreviouslyDeclaredUnsound := True
+      courtDeclaresApplicantCapable := True
+      releaseFromCuratorshipOrdered := True
+      costsOrOtherOrderMade := True } := by
+  simp [ValidCuratorshipReleaseHearingDecision, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorshipReleaseHearingDecision
+    { rule57RegressionFixtures.releaseDecision with
+      applicantPreviouslyDeclaredUnsound := False
+      releaseFromCuratorshipOrdered := True } := by
+  simp [ValidCuratorshipReleaseHearingDecision, rule57RegressionFixtures]
+
+example : ¬ ValidCuratorshipReleaseHearingDecision
+    { rule57RegressionFixtures.releaseDecision with
+      applicantPreviouslyDeclaredUnsound := True
+      furtherEvidenceRequired := True
+      hearingPostponedForFurtherEvidence := False } := by
+  simp [ValidCuratorshipReleaseHearingDecision, rule57RegressionFixtures]
+
 /-! ## Rule 57A — curators under the Prevention of Organised Crime Act -/
 
 inductive CuratorOrderApplication
