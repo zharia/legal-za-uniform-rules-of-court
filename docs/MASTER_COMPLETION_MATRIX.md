@@ -397,3 +397,14 @@ Added further positive/negative boundary coverage for the section 315(3) record 
 - [x] Updated provenance and the exact declaration guard to 3,242 declarations across seven modules.
 - [ ] Validate the integrated Lean build and Pages/source/provenance/browser pipeline.
 - [ ] Rule 70 remains Partial: the appended tariff's item-by-item rate and charge proof, source-version reconciliation and independent legal review remain outstanding. No source outside Rule 70 and its inline annotations in Uniform-Rules-of-Court.md has been introduced.
+
+
+## Rule 70 appended tariff — fixed-rate item catalogue — 29 December 2026
+
+- [x] Added typed item and charging-unit identities for fixed tariff items in Sections A–D and F.
+- [x] Recorded all fixed rates in cents, avoiding floating-point representation: R417/R130 quarter-hour units; Section B page rates R168/R417/R168; Section C R84 per page and R417/R130 per quarter-hour; Section D R7 per A4 page, R417/R130 per quarter-hour and R2 per upload page; Section F R828 per warrant and R208 per reissue.
+- [x] Added source-exact Lean theorems for all 29 fixed-rate item/role combinations and all 28 charging-unit assignments.
+- [x] Did not invent a tariff entry for the source's ellipsis at Section D item 4. Variable, discretionary, percentage, actual-cost and conditional entries are not misrepresented as fixed rates.
+- [x] Updated exact declaration inventory to 3,248 across seven modules and indexed exact source line references.
+- [ ] Validate the integrated Lean and Pages/source/provenance/browser pipelines.
+- [ ] Remaining tariff work: Section A item 10 Rule 69 cross-reference; Section A item 11 travel/waiting and conveyance; Section D item 3 telephone charges and item 5 testimony; Section D item 6 Rule 67A uplift; Section E items 1–3 including percentages, certification, denial and minimum fees; full amendment/current-rate reconciliation; independent review. No external source added.
