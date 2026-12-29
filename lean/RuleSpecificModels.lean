@@ -9297,13 +9297,16 @@ structure Rule46ImmovableExecution where
   propertySectionalTitle : Prop
   bodyCorporateNotifiedIfSectionalTitle : Prop
   noticeCallsForReservePriceOrWrittenNoReserveAgreement : Prop
-  reservePriceOrNoReserveAgreementWithinTenDays : Prop
+  reasonableReservePriceStipulatedWithinTenDays : Prop
+  writtenAgreementToSaleWithoutReserveWithinTenDays : Prop
   proofOfStipulationOrAgreementProvidedToSheriff : Prop
   sheriffSatisfiedNotificationImpossible : Prop
   sheriffSatisfiedNotifiedPreferentCreditorFailedToStipulateOrAgree : Prop
   saleAtLeastFortyFiveDaysAfterAttachmentNotice : Prop
   specialLeaveOfMagistrateForEarlierSale : Prop
   allOtherSheriffsInformedForthwithOfSaleDayAndPlace : Prop
+  electronicPlatformAuctionUsed : Prop
+  electronicAuctionSimultaneousWithPhysicalAuction : Prop
   electronicAuctionMayRunSimultaneouslyWithPhysicalAuction : Prop
   auctionCompliesWithConsumerProtectionAct : Prop
   saleNoticeContainsDescriptionImprovementsDistrictAddressTimePlaceAndInspection : Prop
@@ -9368,16 +9371,22 @@ def Rule46PreferentSaleGate (e : Rule46ImmovableExecution) : Prop :=
         (¬ e.propertyRated ∨ e.localAuthorityNotifiedIfRated) ∧
         (¬ e.propertySectionalTitle ∨ e.bodyCorporateNotifiedIfSectionalTitle) ∧
         e.noticeCallsForReservePriceOrWrittenNoReserveAgreement ∧
-        e.reservePriceOrNoReserveAgreementWithinTenDays ∧
+        (e.reasonableReservePriceStipulatedWithinTenDays ∨
+          e.writtenAgreementToSaleWithoutReserveWithinTenDays) ∧
         e.proofOfStipulationOrAgreementProvidedToSheriff) ∨
         e.sheriffSatisfiedNotificationImpossible ∨
         (e.preferentCreditorsNotified ∧
+          (¬ e.propertyRated ∨ e.localAuthorityNotifiedIfRated) ∧
+          (¬ e.propertySectionalTitle ∨ e.bodyCorporateNotifiedIfSectionalTitle) ∧
+          e.noticeCallsForReservePriceOrWrittenNoReserveAgreement ∧
           e.sheriffSatisfiedNotifiedPreferentCreditorFailedToStipulateOrAgree)))
 
 def Rule46SaleNoticeAndTimingCompliant (e : Rule46ImmovableExecution) : Prop :=
   (e.saleAtLeastFortyFiveDaysAfterAttachmentNotice ∨
     e.specialLeaveOfMagistrateForEarlierSale) ∧
     e.allOtherSheriffsInformedForthwithOfSaleDayAndPlace ∧
+    (e.electronicPlatformAuctionUsed →
+      e.electronicAuctionSimultaneousWithPhysicalAuction) ∧
     e.auctionCompliesWithConsumerProtectionAct ∧
     e.saleNoticeContainsDescriptionImprovementsDistrictAddressTimePlaceAndInspection ∧
     e.executionCreditorSuppliesCopiesOfSaleNoticeAsSheriffRequires ∧
@@ -9523,6 +9532,8 @@ structure Rule46DistributionReview where
   sheriffPreparesPlanWithinTenDaysAfterTransferRegistration : Prop
   planForwardedToRegistrarAndOtherSheriffs : Prop
   partiesAndDebtorNotifiedOfFifteenDayInspection : Prop
+  allWritPartiesSignifyWrittenAgreementToPlan : Prop
+  planLiesForInspectionFifteenDays : Prop
   executionCostsAndChargesDeductedFirst : Prop
   preferentCreditorsPaidInLegalOrder : Prop
   otherWritCreditorsRankUnderInsolvencyActSections96And98ATo103 : Prop
@@ -9539,6 +9550,8 @@ def Rule46DistributionReviewCompliant (d : Rule46DistributionReview) : Prop :=
     d.sheriffPreparesPlanWithinTenDaysAfterTransferRegistration ∧
     d.planForwardedToRegistrarAndOtherSheriffs ∧
     d.partiesAndDebtorNotifiedOfFifteenDayInspection ∧
+    (¬ d.allWritPartiesSignifyWrittenAgreementToPlan →
+      d.planLiesForInspectionFifteenDays) ∧
     d.executionCostsAndChargesDeductedFirst ∧
     d.preferentCreditorsPaidInLegalOrder ∧
     d.otherWritCreditorsRankUnderInsolvencyActSections96And98ATo103 ∧
