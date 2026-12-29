@@ -10979,7 +10979,9 @@ structure Rule59SwornTranslatorAdmission where
   examinationWithinSixMonthsBeforeApplication : Prop
   competencyOtherwiseProvedToCourt : Prop
   admittedAndEnrolledByHighCourtDivision : Prop
-  registrarNotifiesOtherDivisionsAndFurnishesAddress : Prop
+  deemedForAllDivisionsWithinAdmittedLanguagePairs : Prop
+  registrarNotifiesOtherDivisions : Prop
+  registrarFurnishesAddressToOtherRegistrars : Prop
   oathOrAffirmationTakenBeforeJudgeBeforeCommencing : Prop
   oathSubscribesPrescribedFaithfulTranslationUndertaking : Prop
   judgeEndorsesFactDateAndSignature : Prop
@@ -10993,7 +10995,9 @@ def Rule59AdmissionCompliant (t : Rule59SwornTranslatorAdmission) : Prop :=
       t.examinationWithinSixMonthsBeforeApplication) ∨
       t.competencyOtherwiseProvedToCourt) ∧
     t.admittedAndEnrolledByHighCourtDivision ∧
-    t.registrarNotifiesOtherDivisionsAndFurnishesAddress ∧
+    t.deemedForAllDivisionsWithinAdmittedLanguagePairs ∧
+    t.registrarNotifiesOtherDivisions ∧
+    t.registrarFurnishesAddressToOtherRegistrars ∧
     t.oathOrAffirmationTakenBeforeJudgeBeforeCommencing ∧
     t.oathSubscribesPrescribedFaithfulTranslationUndertaking ∧
     t.judgeEndorsesFactDateAndSignature
@@ -11008,6 +11012,14 @@ theorem rule59_competency_requires_recent_certificate_or_other_proof
       t.competencyOtherwiseProvedToCourt := by
   exact h.2.2.2.1
 
+theorem rule59_cross_division_recognition_requires_scope_and_registrar_notification
+    (t : Rule59SwornTranslatorAdmission)
+    (h : Rule59AdmissionCompliant t) :
+    t.deemedForAllDivisionsWithinAdmittedLanguagePairs ∧
+      t.registrarNotifiesOtherDivisions ∧
+      t.registrarFurnishesAddressToOtherRegistrars := by
+  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
 /-- Rule 59's certificate route is not satisfied by an unqualified examiner. -/
 example : ¬ Rule59AdmissionCompliant
     ({ languagesFromAndIntoSpecified := True
@@ -11019,7 +11031,9 @@ example : ¬ Rule59AdmissionCompliant
        examinationWithinSixMonthsBeforeApplication := True
        competencyOtherwiseProvedToCourt := False
        admittedAndEnrolledByHighCourtDivision := True
-       registrarNotifiesOtherDivisionsAndFurnishesAddress := True
+       deemedForAllDivisionsWithinAdmittedLanguagePairs := True
+       registrarNotifiesOtherDivisions := True
+       registrarFurnishesAddressToOtherRegistrars := True
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
        oathSubscribesPrescribedFaithfulTranslationUndertaking := True
        judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
@@ -11035,7 +11049,9 @@ example : ¬ Rule59AdmissionCompliant
        examinationWithinSixMonthsBeforeApplication := False
        competencyOtherwiseProvedToCourt := False
        admittedAndEnrolledByHighCourtDivision := True
-       registrarNotifiesOtherDivisionsAndFurnishesAddress := True
+       deemedForAllDivisionsWithinAdmittedLanguagePairs := True
+       registrarNotifiesOtherDivisions := True
+       registrarFurnishesAddressToOtherRegistrars := True
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
        oathSubscribesPrescribedFaithfulTranslationUndertaking := True
        judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
@@ -11051,7 +11067,27 @@ example : ¬ Rule59AdmissionCompliant
        examinationWithinSixMonthsBeforeApplication := True
        competencyOtherwiseProvedToCourt := False
        admittedAndEnrolledByHighCourtDivision := True
-       registrarNotifiesOtherDivisionsAndFurnishesAddress := True
+       deemedForAllDivisionsWithinAdmittedLanguagePairs := True
+       registrarNotifiesOtherDivisions := True
+       registrarFurnishesAddressToOtherRegistrars := True
+       oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
+       oathSubscribesPrescribedFaithfulTranslationUndertaking := True
+       judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
+  simp [Rule59AdmissionCompliant]
+
+example : ¬ Rule59AdmissionCompliant
+    ({ languagesFromAndIntoSpecified := True
+       permittedOfficialOrOfficialForeignLanguagePair := True
+       competencyToCourtSatisfaction := True
+       writtenCompetencyCertificateAfterExamination := True
+       certificateIssuedByAppropriatelyQualifiedSwornTranslator := True
+       examinationCoversLanguagesFromAndInto := True
+       examinationWithinSixMonthsBeforeApplication := True
+       competencyOtherwiseProvedToCourt := False
+       admittedAndEnrolledByHighCourtDivision := True
+       deemedForAllDivisionsWithinAdmittedLanguagePairs := False
+       registrarNotifiesOtherDivisions := True
+       registrarFurnishesAddressToOtherRegistrars := True
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
        oathSubscribesPrescribedFaithfulTranslationUndertaking := True
        judgeEndorsesFactDateAndSignature := True } : Rule59SwornTranslatorAdmission) := by
