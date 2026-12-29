@@ -20283,4 +20283,90 @@ example (r : Rule50RecordOmissionAndSpecialCase2026)
 
 
 
+
+/-! ## Rule 50 — heads of argument and urgent appeal directions
+
+This extension uses the Rule 50(9) and (10) text in the supplied consolidation,
+read with the GN R.6975/2025 conditional-copy treatment already recorded in
+the repository's current-version source baseline. -/
+
+structure Rule50HeadsOfArgument2026 where
+  daysBeforeHearingForAppellant : Nat
+  appellantStatementAndAuthoritiesDelivered : Prop
+  appellantAdditionalRegistrarCopies : Nat
+  daysBeforeHearingForRespondent : Nat
+  respondentStatementAndAuthoritiesDelivered : Prop
+  respondentAdditionalRegistrarCopies : Nat
+  eJusticeOperational : Prop
+
+def ValidRule50HeadsOfArgument2026 (h : Rule50HeadsOfArgument2026) : Prop :=
+  (h.daysBeforeHearingForAppellant ≥ 15 ∧
+    h.appellantStatementAndAuthoritiesDelivered) ∧
+  (h.daysBeforeHearingForRespondent ≥ 10 ∧
+    h.respondentStatementAndAuthoritiesDelivered) ∧
+  (h.eJusticeOperational →
+    (h.appellantAdditionalRegistrarCopies = 0 ∧
+      h.respondentAdditionalRegistrarCopies = 0)) ∧
+  (¬ h.eJusticeOperational →
+    (h.appellantAdditionalRegistrarCopies = 3 ∧
+      h.respondentAdditionalRegistrarCopies = 3))
+
+theorem rule50_appellant_heads_and_authorities_due_fifteen_days_before_hearing
+    (h : Rule50HeadsOfArgument2026)
+    (hv : ValidRule50HeadsOfArgument2026 h) :
+    h.daysBeforeHearingForAppellant ≥ 15 ∧
+      h.appellantStatementAndAuthoritiesDelivered :=
+  hv.1
+
+theorem rule50_respondent_heads_and_authorities_due_ten_days_before_hearing
+    (h : Rule50HeadsOfArgument2026)
+    (hv : ValidRule50HeadsOfArgument2026 h) :
+    h.daysBeforeHearingForRespondent ≥ 10 ∧
+      h.respondentStatementAndAuthoritiesDelivered :=
+  hv.2.1
+
+theorem rule50_three_additional_heads_copies_only_when_ejustice_unavailable
+    (h : Rule50HeadsOfArgument2026)
+    (hv : ValidRule50HeadsOfArgument2026 h)
+    (ho : ¬ h.eJusticeOperational) :
+    h.appellantAdditionalRegistrarCopies = 3 ∧
+      h.respondentAdditionalRegistrarCopies = 3 :=
+  hv.2.2.2 ho
+
+structure Rule50UrgentAppealDirection2026 where
+  contemplatedAppeal : Prop
+  judgePresidentDirectsUrgentTreatment : Prop
+  partiesConsulted : Prop
+  disposalTimeSpecified : Prop
+  disposalMannerSpecified : Prop
+
+def ValidRule50UrgentAppealDirection2026
+    (u : Rule50UrgentAppealDirection2026) : Prop :=
+  u.judgePresidentDirectsUrgentTreatment →
+    (u.contemplatedAppeal ∧ u.partiesConsulted ∧
+      u.disposalTimeSpecified ∧ u.disposalMannerSpecified)
+
+theorem rule50_urgent_direction_requires_consultation_and_time_and_manner
+    (u : Rule50UrgentAppealDirection2026)
+    (h : ValidRule50UrgentAppealDirection2026 u)
+    (hd : u.judgePresidentDirectsUrgentTreatment) :
+    u.partiesConsulted ∧ u.disposalTimeSpecified ∧ u.disposalMannerSpecified := by
+  have hconditions := h hd
+  exact ⟨hconditions.2.1, hconditions.2.2.1, hconditions.2.2.2⟩
+
+example (h : Rule50HeadsOfArgument2026)
+    (hv : ValidRule50HeadsOfArgument2026 h)
+    (ho : ¬ h.eJusticeOperational) :
+    h.appellantAdditionalRegistrarCopies = 3 ∧
+      h.respondentAdditionalRegistrarCopies = 3 :=
+  rule50_three_additional_heads_copies_only_when_ejustice_unavailable h hv ho
+
+example (u : Rule50UrgentAppealDirection2026)
+    (h : ValidRule50UrgentAppealDirection2026 u)
+    (hd : u.judgePresidentDirectsUrgentTreatment) :
+    u.partiesConsulted ∧ u.disposalTimeSpecified ∧ u.disposalMannerSpecified :=
+  rule50_urgent_direction_requires_consultation_and_time_and_manner u h hd
+
+
+
 end SouthAfricanUniformRules
