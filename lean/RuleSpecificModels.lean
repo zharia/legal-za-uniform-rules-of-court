@@ -8487,6 +8487,7 @@ structure Rule38WitnessSubpoena where
   documentSubpoenaSubstantiallyInForm16A : Prop
   documentLodgedWithRegistrarWithinTenDays : Prop
   privilegeClaimed : Prop
+  registrarMustNotAllowInspectionOrCopying : Prop
   registrarSetsInspectionAndCopyConditions : Prop
   otherPartiesNotifiedWithinFiveDaysOfLodgement : Prop
   thingWhereaboutsProvidedWithinTenDays : Prop
@@ -8504,6 +8505,8 @@ def Rule38WitnessSubpoenaCompliant (s : Rule38WitnessSubpoena) : Prop :=
 def Rule38DocumentProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
   s.documentOrThingSpecifiedForProduction ∧ s.productionRequiredAtTrial ∧
     s.documentSubpoenaSubstantiallyInForm16A ∧
+    (s.privilegeClaimed →
+      s.registrarMustNotAllowInspectionOrCopying) ∧
     (s.privilegeClaimed ∨
       (s.documentLodgedWithRegistrarWithinTenDays ∧
         s.registrarSetsInspectionAndCopyConditions ∧
@@ -8514,6 +8517,8 @@ def Rule38DocumentProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
 def Rule38ThingProductionCompliant (s : Rule38WitnessSubpoena) : Prop :=
   s.documentOrThingSpecifiedForProduction ∧ s.productionRequiredAtTrial ∧
     s.documentSubpoenaSubstantiallyInForm16A ∧
+    (s.privilegeClaimed →
+      s.registrarMustNotAllowInspectionOrCopying) ∧
     (s.privilegeClaimed ∨
       (s.thingWhereaboutsProvidedWithinTenDays ∧
         s.thingMadeAvailableForInspection ∧
@@ -15355,6 +15360,7 @@ example : Rule38WitnessSubpoenaCompliant
        documentSubpoenaSubstantiallyInForm16A := False
        documentLodgedWithRegistrarWithinTenDays := False
        privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
        registrarSetsInspectionAndCopyConditions := False
        otherPartiesNotifiedWithinFiveDaysOfLodgement := False
        thingWhereaboutsProvidedWithinTenDays := False
@@ -15376,6 +15382,7 @@ example : ¬ Rule38WitnessSubpoenaCompliant
        documentSubpoenaSubstantiallyInForm16A := False
        documentLodgedWithRegistrarWithinTenDays := False
        privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
        registrarSetsInspectionAndCopyConditions := False
        otherPartiesNotifiedWithinFiveDaysOfLodgement := False
        thingWhereaboutsProvidedWithinTenDays := False
@@ -15397,6 +15404,7 @@ example : ¬ Rule38WitnessSubpoenaCompliant
        documentSubpoenaSubstantiallyInForm16A := False
        documentLodgedWithRegistrarWithinTenDays := False
        privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
        registrarSetsInspectionAndCopyConditions := False
        otherPartiesNotifiedWithinFiveDaysOfLodgement := False
        thingWhereaboutsProvidedWithinTenDays := False
@@ -15418,6 +15426,7 @@ example : Rule38DocumentProductionCompliant
        documentSubpoenaSubstantiallyInForm16A := True
        documentLodgedWithRegistrarWithinTenDays := True
        privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
        registrarSetsInspectionAndCopyConditions := True
        otherPartiesNotifiedWithinFiveDaysOfLodgement := True
        thingWhereaboutsProvidedWithinTenDays := False
@@ -15439,6 +15448,7 @@ example : ¬ Rule38DocumentProductionCompliant
        documentSubpoenaSubstantiallyInForm16A := True
        documentLodgedWithRegistrarWithinTenDays := True
        privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
        registrarSetsInspectionAndCopyConditions := True
        otherPartiesNotifiedWithinFiveDaysOfLodgement := True
        thingWhereaboutsProvidedWithinTenDays := False
@@ -15460,6 +15470,7 @@ example : Rule38ThingProductionCompliant
        documentSubpoenaSubstantiallyInForm16A := True
        documentLodgedWithRegistrarWithinTenDays := False
        privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
        registrarSetsInspectionAndCopyConditions := False
        otherPartiesNotifiedWithinFiveDaysOfLodgement := False
        thingWhereaboutsProvidedWithinTenDays := True
@@ -15481,6 +15492,7 @@ example : ¬ Rule38ThingProductionCompliant
        documentSubpoenaSubstantiallyInForm16A := False
        documentLodgedWithRegistrarWithinTenDays := False
        privilegeClaimed := False
+       registrarMustNotAllowInspectionOrCopying := False
        registrarSetsInspectionAndCopyConditions := False
        otherPartiesNotifiedWithinFiveDaysOfLodgement := False
        thingWhereaboutsProvidedWithinTenDays := True
@@ -15549,5 +15561,50 @@ example : ¬ Rule38CommissionRecordCompliant
        recordCertifiedByCommissionerAndTranscriber := False
        recordReturnedToRegistrarWithCertificate := False } : Rule38CommissionEvidence) := by
   simp [Rule38CommissionRecordCompliant]
+
+
+example : Rule38DocumentProductionCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := True
+       productionRequiredAtTrial := True
+       documentSubpoenaSubstantiallyInForm16A := True
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := True
+       registrarMustNotAllowInspectionOrCopying := True
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := False
+       thingMadeAvailableForInspection := False
+       thingInspectionConditionsSetByRegistrar := False
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
+       inspectionAndCopyingOrPhotographingCompleted := False
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38DocumentProductionCompliant]
+
+example : ¬ Rule38ThingProductionCompliant
+    ({ witnessRequiredAtTrial := True
+       issuedFromRegistrarOffice := True
+       numberOfWitnessesNamed := 1
+       substantiallyInForm16 := True
+       sheriffServesUnderRule4 := True
+       documentOrThingSpecifiedForProduction := True
+       productionRequiredAtTrial := True
+       documentSubpoenaSubstantiallyInForm16A := True
+       documentLodgedWithRegistrarWithinTenDays := False
+       privilegeClaimed := True
+       registrarMustNotAllowInspectionOrCopying := False
+       registrarSetsInspectionAndCopyConditions := False
+       otherPartiesNotifiedWithinFiveDaysOfLodgement := False
+       thingWhereaboutsProvidedWithinTenDays := False
+       thingMadeAvailableForInspection := False
+       thingInspectionConditionsSetByRegistrar := False
+       partiesNotifiedWithinFiveDaysOfWhereaboutsNotice := False
+       inspectionAndCopyingOrPhotographingCompleted := False
+       producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
+  simp [Rule38ThingProductionCompliant]
 
 end SouthAfricanUniformRules
