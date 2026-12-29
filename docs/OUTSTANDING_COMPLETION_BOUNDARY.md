@@ -718,3 +718,6 @@ The Rule 37A conference notice now carries an optional typed mode value, requiri
 ## Rule 37A(9)(b) statement-consideration precondition — 29 December 2026
 
 A judge's exercise of the appearance-dispensation power is now conditional on consideration of the complete statement of issues required by Rule 37A(9)(a). The power remains discretionary; no dispensation is required simply because the judge may grant one. Added a negative test for dispensing without considering the statement. Source: GN R.6975/2025, GG 53897, p. 29. No declaration count change (3,018); provenance refreshed. Validation pending.
+
+
+Rule 37A notice regression fixtures were corrected after the first build revealed that they omitted the mandatory pre-trial meeting and two-day file/minute requirements under Rule 37A(7)(c)–(d). The corrected notice tests passed in [run #52417201760](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52417201760). The typed conference-mode model passed in [run #52417260858](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52417260858), and the conventional/e-Justice plus optional-dispensation examples passed in [run #52417319898](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52417319898). The statement-consideration precondition remains pending.
