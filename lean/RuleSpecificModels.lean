@@ -13588,14 +13588,18 @@ theorem rule52_current_section319_record_has_one_certified_sca_copy
     (h : Rule52CurrentRecordTransmissionCompliant r)
     (hreserved : r.reservedQuestionUnderSection319) :
     r.oneCertifiedCopyToSupremeCourtOfAppealForSection319 :=
-  ((h.2.2.1 hreserved).1)
+  by
+    rcases h with ⟨_, _, hsection319, _⟩
+    exact (hsection319 hreserved).1
 
 theorem rule52_current_sections316_318_require_six_sca_copies
     (r : Rule52SupremeCourtAppealCurrent2026)
     (h : Rule52CurrentRecordTransmissionCompliant r)
     (happeal : r.appealGrantedUnderSection316 ∨ r.appealNotedUnderSection318) :
     r.sixCopiesToSupremeCourtOfAppealForSections316Or318 :=
-  (h.2.1 happeal).1
+  by
+    rcases h with ⟨_, hsections316Or318, _, _⟩
+    exact (hsections316Or318 happeal).1
 
 
 /-! ## Rule 52(1)(a)–(c) record-copy routes and incarceration regressions -/
