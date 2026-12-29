@@ -14977,6 +14977,82 @@ example : ¬ Rule68Item5bEjectmentFeeClaimCompliant
       amountCents := 70000 } := by
   simp [Rule68Item5bEjectmentFeeClaimCompliant]
 
+
+/-! ## Rule 68 tariff item 5(c)(i)–(iii) — immovable-property execution notices -/
+
+inductive Rule68Item5cFirstCharges where
+  | executionIncludingRequiredNotices
+  | singleLesseeOrOccupierNotice
+  | additionalIdenticalRecipientNotice
+  | valuationReportHalfHour
+  deriving DecidableEq, Repr
+
+structure Rule68Item5cFirstFeeClaim where
+  kind : Rule68Item5cFirstCharges
+  units : Nat
+  propertyOccupiedByNonOwner : Prop
+  ownerAndRegistrarNotified : Prop
+  nonOwnerOccupierNotified : Prop
+  halfHourOrPartUnits : Nat
+  amountCents : Nat
+
+def Rule68Item5cFirstFeeClaimCompliant
+    (c : Rule68Item5cFirstFeeClaim) : Prop :=
+  match c.kind with
+  | .executionIncludingRequiredNotices =>
+      c.units > 0 ∧ c.ownerAndRegistrarNotified ∧
+        (¬ c.propertyOccupiedByNonOwner ∨ c.nonOwnerOccupierNotified) ∧
+        c.amountCents = c.units * 29300
+  | .singleLesseeOrOccupierNotice =>
+      c.units > 0 ∧ c.amountCents = c.units * 2700
+  | .additionalIdenticalRecipientNotice =>
+      c.units > 0 ∧ c.amountCents = c.units * 1050
+  | .valuationReportHalfHour =>
+      c.halfHourOrPartUnits > 0 ∧
+        c.amountCents = c.halfHourOrPartUnits * 7400
+
+example : Rule68Item5cFirstFeeClaimCompliant
+    { kind := .executionIncludingRequiredNotices, units := 1,
+      propertyOccupiedByNonOwner := True, ownerAndRegistrarNotified := True,
+      nonOwnerOccupierNotified := True, halfHourOrPartUnits := 0,
+      amountCents := 29300 } := by
+  simp [Rule68Item5cFirstFeeClaimCompliant]
+
+example : ¬ Rule68Item5cFirstFeeClaimCompliant
+    { kind := .executionIncludingRequiredNotices, units := 1,
+      propertyOccupiedByNonOwner := True, ownerAndRegistrarNotified := True,
+      nonOwnerOccupierNotified := False, halfHourOrPartUnits := 0,
+      amountCents := 29300 } := by
+  simp [Rule68Item5cFirstFeeClaimCompliant]
+
+example : Rule68Item5cFirstFeeClaimCompliant
+    { kind := .singleLesseeOrOccupierNotice, units := 1,
+      propertyOccupiedByNonOwner := False, ownerAndRegistrarNotified := False,
+      nonOwnerOccupierNotified := False, halfHourOrPartUnits := 0,
+      amountCents := 2700 } := by
+  simp [Rule68Item5cFirstFeeClaimCompliant]
+
+example : Rule68Item5cFirstFeeClaimCompliant
+    { kind := .additionalIdenticalRecipientNotice, units := 3,
+      propertyOccupiedByNonOwner := False, ownerAndRegistrarNotified := False,
+      nonOwnerOccupierNotified := False, halfHourOrPartUnits := 0,
+      amountCents := 3150 } := by
+  simp [Rule68Item5cFirstFeeClaimCompliant]
+
+example : Rule68Item5cFirstFeeClaimCompliant
+    { kind := .valuationReportHalfHour, units := 0,
+      propertyOccupiedByNonOwner := False, ownerAndRegistrarNotified := False,
+      nonOwnerOccupierNotified := False, halfHourOrPartUnits := 3,
+      amountCents := 22200 } := by
+  simp [Rule68Item5cFirstFeeClaimCompliant]
+
+example : ¬ Rule68Item5cFirstFeeClaimCompliant
+    { kind := .valuationReportHalfHour, units := 0,
+      propertyOccupiedByNonOwner := False, ownerAndRegistrarNotified := False,
+      nonOwnerOccupierNotified := False, halfHourOrPartUnits := 3,
+      amountCents := 22000 } := by
+  simp [Rule68Item5cFirstFeeClaimCompliant]
+
 end SouthAfricanUniformRules
 
 
