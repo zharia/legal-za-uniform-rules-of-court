@@ -315,6 +315,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule1_registrar_includes_assistant_registrar (L434)
 - theorem rule1_court_day_excludes_weekends_and_public_holidays (L441)
 **Proof boundary:** records the baseline definition set for action, application, legal practitioners, combined summons, civil court, deliver, judge, Master, mutatis mutandis, party, registrar, sheriff and court day. The GN R.6504/2025 class-action overlay is modelled separately. Full definition/version reconciliation for all later amendments remains open.
+### lean/ProceduralFramework.lean — Rule 1 — typed executable definition semantics
+**Declarations:** 7  
+**Rule/source references:** [Rule 1, supplied consolidation lines 310–357](../Uniform-Rules-of-Court.md#L310-L357).
+- inductive Rule1ReferencedInstrument (L2221)
+- inductive Rule1ProceedingInitiation (L2228)
+- inductive Rule1SheriffAppointmentKind (L2235)
+- structure Rule1LegalPractitionerStatus (L2244)
+- structure Rule1SemanticDefinitionFacts (L2251)
+- def Rule1SemanticDefinitionsCompliant (L2279)
+- def rule1SemanticDefinitionFixture (L2312)
+**Proof boundary:** classifies action and application commencement routes; represents the exact referenced instrument identities without importing the substantive contents of those Acts; checks advocate/attorney legal-practitioner, admission, enrolment and Legal Practice Act reference conditions; tests the combined-summons annexure/Rule 17(2) conditions; models civil High Court/section 6 reference, both limbs of “deliver”, judge sitting outside open court, Master/Administration of Estates Act reference, necessary changes for mutatis mutandis, attorney inclusion only where context requires, registrar/assistant registrar, all sheriff appointment categories named in Rule 1, and exclusion of Saturdays, Sundays and public holidays from day-based periods. Twelve positive/negative witnesses test these boundaries. External statutory contents are opaque references only; the sole source for these definitions is the supplied Rule 1 text in Uniform-Rules-of-Court.md. This augments, rather than silently replaces, the earlier source checklist model.
+
 ### lean/RuleSpecificModels.lean — Rule 53 — 2026 decision-maker and record access
 **Declarations:** 3  
 **Rule/source references:** [Rule 53, GN R.6975/2025, GG 53897, pp. 38–39](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025)
