@@ -128,7 +128,7 @@ structure FurtherParticularsRequest where
   costsDisallowed : Prop
   courtOrdersWastedCosts : Prop
 
-def Rule21SignatureCompliant (p : FurtherParticularsRequest) : Prop :=
+def LegacyRule21SignatureCompliant (p : FurtherParticularsRequest) : Prop :=
   p.partyLitigatingInPerson ∨
     ((p.requestSignedByAdvocateAndAttorney ∨ p.requestSignedByQualifyingAttorneyAlone) ∧
       (¬ p.replyDelivered ∨ p.replySignedByAdvocateAndAttorney ∨
@@ -138,7 +138,7 @@ def Rule21CourtRemedyAvailable (p : FurtherParticularsRequest) : Prop :=
   p.failureToDeliverTimeouslyOrSufficiently ∧
     (p.applicationForDeliveryOrder ∨ p.applicationForDismissalOrStrikeOut)
 
-def Rule21CourtOrderCompliant (p : FurtherParticularsRequest) : Prop :=
+def LegacyRule21CourtOrderCompliant (p : FurtherParticularsRequest) : Prop :=
   p.courtMakesAppropriateOrder → Rule21CourtRemedyAvailable p
 
 def Rule21CostsReviewCompliant (p : FurtherParticularsRequest) : Prop :=
@@ -152,7 +152,7 @@ theorem rule21_wasted_costs_power_is_discretionary :
 def ValidFurtherParticularsRequest (p : FurtherParticularsRequest) : Prop :=
   (p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
     p.strictlyNecessaryForTrial ∧ p.requestDelivered) →
-      (p.daysToReply ≤ 10 ∧ p.replyDelivered ∧ Rule21SignatureCompliant p)
+      (p.daysToReply ≤ 10 ∧ p.replyDelivered ∧ LegacyRule21SignatureCompliant p)
 
 theorem further_particulars_are_confined_to_necessity
     (p : FurtherParticularsRequest)
