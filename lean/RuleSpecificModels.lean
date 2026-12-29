@@ -14793,3 +14793,40 @@ example : ValidRule54IndictmentProcess2026
   simp [ValidRule54IndictmentProcess2026]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 54(1), (3)–(4) actor separation regressions — GN R.7531/2026 -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule54IndictmentProcess2026
+    ({ indictmentPresented := True
+       writIssuer := .directorOfPublicProsecutions
+       trialNoticeIssuer := .otherProsecutor
+       sheriffDeliveryIssuer := .otherProsecutorLegalRepresentative
+       writIssued := True
+       writDirectedToSheriff := True
+       noticeOfTrialEndorsedOrAnnexed := True
+       noticeSpecifiesCourtSessionAndTime := True
+       writIndictmentAndNoticeDeliveredToSheriff := True
+       copiesForEachAccused := True
+       privateProsecution := False
+       privateProsecutionServiceCostsPaidToSheriff := False } : Rule54IndictmentProcess2026) := by
+  simp [ValidRule54IndictmentProcess2026]
+
+example : ValidRule54IndictmentProcess2026
+    ({ indictmentPresented := True
+       writIssuer := .privateProsecutor
+       trialNoticeIssuer := .otherProsecutor
+       sheriffDeliveryIssuer := .directorOfPublicProsecutions
+       writIssued := True
+       writDirectedToSheriff := True
+       noticeOfTrialEndorsedOrAnnexed := True
+       noticeSpecifiesCourtSessionAndTime := True
+       writIndictmentAndNoticeDeliveredToSheriff := True
+       copiesForEachAccused := True
+       privateProsecution := True
+       privateProsecutionServiceCostsPaidToSheriff := True } : Rule54IndictmentProcess2026) := by
+  simp [ValidRule54IndictmentProcess2026]
+
+end SouthAfricanUniformRules
