@@ -9675,7 +9675,7 @@ structure Rule31ConfessionFacts where
   writtenApplicationThroughRegistrarToJudge : Prop
 
 def Rule31ConfessionPermitted (c : Rule31ConfessionFacts) : Prop :=
-  ¬ c.claimIsDivorceOrNullityRelief ∧
+  ¬ c.claimIsDivorceOrNullityRelief ∧ c.defendantConfessesWholeOrPart ∧
     c.defendantPersonallySignsConfession ∧
     (c.witnessedByDefendantAttorneyNotPlaintiffAttorney ∨
       c.alternativelyVerifiedByAffidavit)
@@ -9730,9 +9730,31 @@ theorem rule31_default_rescission_window_is_twenty_days
     (h : Rule31RescissionWithinTwentyDays d) :
     d.daysAfterKnowledgeOfJudgment ≤ 20 := h.1
 
+structure Rule31BarredDeclarationFacts where
+  plaintiffBarredFromDeliveringDeclaration : Prop
+  defendantSetsActionDown : Prop
+  defendantAppliesForAbsolutionFromInstance : Prop
+  defendantAdducesEvidence : Prop
+  defendantAppliesForJudgment : Prop
+
+def Rule31BarredDeclarationRoute (b : Rule31BarredDeclarationFacts) : Prop :=
+  b.plaintiffBarredFromDeliveringDeclaration ∧
+    b.defendantSetsActionDown ∧
+    (b.defendantAppliesForAbsolutionFromInstance ∨
+      (b.defendantAdducesEvidence ∧ b.defendantAppliesForJudgment))
+
+theorem rule31_barred_declaration_allows_setdown_and_absolution_or_evidence_based_judgment
+    (b : Rule31BarredDeclarationFacts)
+    (h : Rule31BarredDeclarationRoute b) :
+    b.defendantSetsActionDown ∧
+      (b.defendantAppliesForAbsolutionFromInstance ∨
+        (b.defendantAdducesEvidence ∧ b.defendantAppliesForJudgment)) :=
+  ⟨h.2.1, h.2.2⟩
+
 structure Rule31RegistrarDefaultJudgment where
   everyClaimIsDebtOrLiquidatedDemand : Prop
   defendantInDefaultOfNoticeOrPlea : Prop
+  defendantDefaultedInPlea : Prop
   writtenApplicationFiledWithRegistrar : Prop
   pleaDefaultNoticeAtLeastFiveDays : Prop
   residentialPropertySpeciallyExecutable : Prop
@@ -9747,6 +9769,7 @@ def Rule31RegistrarRouteCompliant (r : Rule31RegistrarDefaultJudgment) : Prop :=
   r.everyClaimIsDebtOrLiquidatedDemand ∧
     r.defendantInDefaultOfNoticeOrPlea ∧
     r.writtenApplicationFiledWithRegistrar ∧
+    (r.defendantDefaultedInPlea → r.pleaDefaultNoticeAtLeastFiveDays) ∧
     (r.residentialPropertySpeciallyExecutable →
       r.registrarRefersResidentialExecutionToCourt) ∧
     r.registrarRecordsJudgmentOrDirection
