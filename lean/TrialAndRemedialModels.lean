@@ -612,6 +612,86 @@ example : ValidRule37BExtensionOrder
        Rule37AAppliesMutatisMutandis := False } : Rule37BExtensionOrder) := by
   simp [ValidRule37BExtensionOrder]
 
+
+example : ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := True
+       matterReadyForReferralToRule37ACaseManagement := False
+       registrarGivesWrittenNotice := True
+       daysOfNotice := 30
+       extensionApplicationPending := False
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := False
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := True } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 23
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := False
+       registrarGivesWrittenNotice := False
+       daysOfNotice := 0
+       extensionApplicationPending := False
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := False
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := False } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := True
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesWrittenNotice := False
+       daysOfNotice := 0
+       extensionApplicationPending := False
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := False
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := False } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ¬ ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesWrittenNotice := True
+       daysOfNotice := 29
+       extensionApplicationPending := False
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := False
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := True } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
+
+example : ¬ ValidRule37BExtensionApplication
+    ({ registrarArchiveNoticeReceived := True
+       applicantIsPartyToCase := True
+       applicantHasNotTakenStepsInRule37BSubrule1 := False
+       applicationToJudgeInChambers := True
+       extensionTimeRequestedToRenderMatterReady := True } : Rule37BExtensionApplication) := by
+  simp [ValidRule37BExtensionApplication]
+
+example : ¬ ValidRule37BExtensionApplication
+    ({ registrarArchiveNoticeReceived := True
+       applicantIsPartyToCase := True
+       applicantHasNotTakenStepsInRule37BSubrule1 := True
+       applicationToJudgeInChambers := True
+       extensionTimeRequestedToRenderMatterReady := False } : Rule37BExtensionApplication) := by
+  simp [ValidRule37BExtensionApplication]
+
+example : ¬ ValidRule37BExtensionOrder
+    ({ judgeGrantsExtension := True
+       judgeActsInChambers := True
+       termsAndConditionsForFurtherConductSet := True
+       costsOrderMadeIfAppropriate := False
+       timetableIncorporated := False
+       writtenTrialSetDownApplicationDateSpecified := True
+       registrarRefersMatterToCaseManagementJudge := True
+       Rule37AAppliesMutatisMutandis := True } : Rule37BExtensionOrder) := by
+  simp [ValidRule37BExtensionOrder]
+
 end SouthAfricanUniformRules
 
 
