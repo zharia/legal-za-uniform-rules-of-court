@@ -9017,15 +9017,14 @@ def Rule28ValidObjectionDelivered (a : Rule28AmendmentProcedure) : Prop :=
 def Rule28NoObjectionAsContemplated (a : Rule28AmendmentProcedure) : Prop :=
   ¬ Rule28ValidObjectionDelivered a
 
-def Rule28ObjectionPeriodExpired (noticeDate assessmentDate : GregorianDate) : Prop :=
+def Rule28ObjectionPeriodExpired (noticeDate assessmentDate : GregorianDate) : Bool :=
   match rule28ObjectionExpiry noticeDate with
-  | some objectionExpiry =>
-      ¬ gregorianDateOnOrBefore assessmentDate objectionExpiry
-  | none => False
+  | some objectionExpiry => !(gregorianDateOnOrBefore assessmentDate objectionExpiry)
+  | none => false
 
 def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
   Rule28NoObjectionAsContemplated a ∧
-    Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate
+    Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate = true
 
 def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
   Rule28ConsentDeemed a →
@@ -9042,7 +9041,7 @@ theorem rule28_no_valid_objection_after_expiry_deems_consent
 theorem rule28_no_written_objection_after_expiry_deems_consent
     (a : Rule28AmendmentProcedure)
     (hno : ¬ a.writtenObjectionDelivered)
-    (hexpired : Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate) :
+    (hexpired : Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate = true) :
     Rule28ConsentDeemed a := by
   refine ⟨?_, hexpired⟩
   intro hvalid
@@ -9050,7 +9049,7 @@ theorem rule28_no_written_objection_after_expiry_deems_consent
 
 theorem rule28_unexpired_objection_period_does_not_deem_consent
     (a : Rule28AmendmentProcedure)
-    (hunexpired : ¬ Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate) :
+    (hunexpired : Rule28ObjectionPeriodExpired a.noticeDeliveryDate a.objectionPeriodAssessmentDate = false) :
     ¬ Rule28ConsentDeemed a := by
   intro hconsent
   exact hunexpired hconsent.2
@@ -9170,12 +9169,12 @@ example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, 
 
 example : Rule28ObjectionPeriodExpired
     { year := 2026, month := 2, day := 2 }
-    { year := 2026, month := 2, day := 16 } = False := by
+    { year := 2026, month := 2, day := 16 } = false := by
   native_decide
 
 example : Rule28ObjectionPeriodExpired
     { year := 2026, month := 2, day := 2 }
-    { year := 2026, month := 2, day := 17 } := by
+    { year := 2026, month := 2, day := 17 } = true := by
   native_decide
 
 example : rule28UnopposedAmendmentExpiryFromNotice
