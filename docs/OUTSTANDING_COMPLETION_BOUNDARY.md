@@ -852,3 +852,6 @@ Rule 62(4) source-proof refinement: the applicant/plaintiff's hearing bundle mus
 
 
 Rule 63 source-proof refinement: the recognised subrule (2)/(2A) routes are now kept distinct from the discretionary subrule (4) actual-signature acceptance power. Recognised authentication requires execution outside the Republic, foreign-place authentication by signature and seal, or a no-seal certificate under signature. The special power-of-attorney exception retains the source's historical place-name “Swaziland” and two competent witnesses. Added a no-seal negative test and a witness that subrule (4) acceptance power is not automatic. Source: `Uniform-Rules-of-Court.md:5846–5915` only.
+
+
+Rules 64/64A source-proof refinement: the registrar's power to authorise destruction after the specified three-year and undisposed/unwithdrawn conditions is distinct from the registrar actually authorising it; the conditions confer discretion and do not compel destruction. The Rule 64A transfer duty is scoped to minutes of evidence and proceedings in criminal cases and arises 30 years after disposal. Source: `Uniform-Rules-of-Court.md:5916–5930` only.
