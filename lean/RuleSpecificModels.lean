@@ -1850,7 +1850,13 @@ theorem rule30A_application_gateway_requires_ten_elapsed_days
     (n : Rule30ADefaultNotice)
     (h : ValidRule30ADefaultNotice n) :
     Rule30ATenCourtDaysElapsed n.noticeDeliveryDate n.applicationDate = true :=
-  h.2.2
+  h.2.2.2.2
+
+theorem rule30A_default_notice_must_be_given_by_another_party_to_the_defaulting_party
+    (n : Rule30ADefaultNotice)
+    (h : ValidRule30ADefaultNotice n) :
+    n.noticeGivenByOtherParty ∧ n.noticeDeliveredToDefaultingParty :=
+  ⟨h.2.1, h.2.2.1⟩
 
 inductive Rule30ARelief
   | compliance
