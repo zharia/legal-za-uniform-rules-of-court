@@ -3830,8 +3830,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rules 59–61 — translators, translations and interpretation
 
-**Declarations:** 14  
-**Rule/source references:** [Rules 59–61, Uniform Rules of Court, source transcription lines 5735–5845](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5735-L5845).
+**Declarations:** 18  
+**Rule/source references:** [Rules 59–61, supplied Uniform Rules transcription lines 5735–5810](../Uniform-Rules-of-Court.md#L5735-L5810).
 
 - structure Rule59SwornTranslatorAdmission (L10784)
 - def Rule59AdmissionCompliant (L10799)
