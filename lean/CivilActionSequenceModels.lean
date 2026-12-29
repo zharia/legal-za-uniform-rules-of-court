@@ -55,31 +55,55 @@ theorem notice_to_defend_does_not_itself_waive_objection :
 
 /-! ## Rule 20 — declaration -/
 
+def rule20DeclarationDeadline : DeadlineSpecification :=
+  { authority := { number := 20, subrule := some 1, suffix := "" }
+    requirement := { amount := 15, unit := .courtDays, startsAfterTrigger := true }
+    triggerDescription := "plaintiff's receipt of notice of intention to defend"
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
 structure DeclarationRequirement where
   debtOrLiquidatedDemand : Bool
   combinedSummons : Bool
   noticeToDefendReceived : Prop
-  daysAfterReceipt : Nat
+  calendarDaysAfterReceipt : List CalendarDay
   declarationDelivered : Prop
   claimNatureStated : Prop
   legalConclusionsStated : Prop
   reliefPrayedFor : Prop
+  severalDistinctClaimsOnSeparateAndDistinctFacts : Prop
   distinctClaimsSeparatelyStated : Prop
 
 def ValidDeclaration (d : DeclarationRequirement) : Prop :=
   (d.debtOrLiquidatedDemand = true ∧ d.combinedSummons = false ∧
     d.noticeToDefendReceived →
-      d.declarationDelivered ∧ d.daysAfterReceipt ≤ 15) ∧
+      (d.declarationDelivered ∧
+        countDeadlineDays rule20DeclarationDeadline d.calendarDaysAfterReceipt ≤ 15)) ∧
   (d.declarationDelivered →
-    d.claimNatureStated ∧ d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
-      d.distinctClaimsSeparatelyStated)
+    (d.claimNatureStated ∧ d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
+      (d.severalDistinctClaimsOnSeparateAndDistinctFacts →
+        d.distinctClaimsSeparatelyStated)))
 
 theorem declaration_contents_follow_when_delivered
     (d : DeclarationRequirement) (h : ValidDeclaration d)
     (hd : d.declarationDelivered) :
     d.claimNatureStated ∧ d.legalConclusionsStated ∧ d.reliefPrayedFor ∧
-      d.distinctClaimsSeparatelyStated :=
+      (d.severalDistinctClaimsOnSeparateAndDistinctFacts →
+        d.distinctClaimsSeparatelyStated) :=
   h.2 hd
+
+example :
+    countDeadlineDays rule20DeclarationDeadline
+      (rule17ExampleCourtDayWindow 21) = 15 := by
+  decide
+
+example :
+    ¬ (countDeadlineDays rule20DeclarationDeadline
+      (rule17ExampleCourtDayWindow 22) ≤ 15) := by
+  decide
 
 /-! ## Rule 21 — further particulars -/
 
@@ -90,11 +114,45 @@ structure FurtherParticularsRequest where
   requestDelivered : Prop
   daysToReply : Nat
   replyDelivered : Prop
+  partyLitigatingInPerson : Prop
+  requestSignedByAdvocateAndAttorney : Prop
+  requestSignedByQualifyingAttorneyAlone : Prop
+  replySignedByAdvocateAndAttorney : Prop
+  replySignedByQualifyingAttorneyAlone : Prop
+  failureToDeliverTimeouslyOrSufficiently : Prop
+  applicationForDeliveryOrder : Prop
+  applicationForDismissalOrStrikeOut : Prop
+  courtMakesAppropriateOrder : Prop
+  trialConcluded : Prop
+  requestOrReplyUnnecessary : Prop
+  costsDisallowed : Prop
+  courtOrdersWastedCosts : Prop
+
+def Rule21SignatureCompliant (p : FurtherParticularsRequest) : Prop :=
+  p.partyLitigatingInPerson ∨
+    ((p.requestSignedByAdvocateAndAttorney ∨ p.requestSignedByQualifyingAttorneyAlone) ∧
+      (¬ p.replyDelivered ∨ p.replySignedByAdvocateAndAttorney ∨
+        p.replySignedByQualifyingAttorneyAlone))
+
+def Rule21CourtRemedyAvailable (p : FurtherParticularsRequest) : Prop :=
+  p.failureToDeliverTimeouslyOrSufficiently ∧
+    (p.applicationForDeliveryOrder ∨ p.applicationForDismissalOrStrikeOut)
+
+def Rule21CourtOrderCompliant (p : FurtherParticularsRequest) : Prop :=
+  p.courtMakesAppropriateOrder → Rule21CourtRemedyAvailable p
+
+def Rule21CostsReviewCompliant (p : FurtherParticularsRequest) : Prop :=
+  (p.trialConcluded ∧ p.requestOrReplyUnnecessary) → p.costsDisallowed
+
+def Rule21WastedCostsNormativeForce : NormativeForce := .discretionary
+
+theorem rule21_wasted_costs_power_is_discretionary :
+    Rule21WastedCostsNormativeForce = .discretionary := rfl
 
 def ValidFurtherParticularsRequest (p : FurtherParticularsRequest) : Prop :=
   (p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
     p.strictlyNecessaryForTrial ∧ p.requestDelivered) →
-      (p.daysToReply ≤ 10 ∧ p.replyDelivered)
+      (p.daysToReply ≤ 10 ∧ p.replyDelivered ∧ Rule21SignatureCompliant p)
 
 theorem further_particulars_are_confined_to_necessity
     (p : FurtherParticularsRequest)
