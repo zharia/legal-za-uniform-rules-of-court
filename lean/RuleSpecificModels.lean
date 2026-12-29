@@ -12932,7 +12932,7 @@ def rule71ScheduleEntryIsPreserved (entry : Rule71PreservedScheduleEntry) : Prop
 theorem rule71_every_schedule_entry_is_preserved :
     ∀ entry : Rule71PreservedScheduleEntry, rule71ScheduleEntryIsPreserved entry := by
   intro entry
-  cases entry <;> decide
+  cases entry <;> simp [rule71ScheduleEntryIsPreserved, rule71PreservedScheduleEntries]
 
 structure Rule71RepealScope where
   ruleMadeUnderLawRepealedBySection46 : Prop
