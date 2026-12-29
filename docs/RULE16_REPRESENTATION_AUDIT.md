@@ -36,3 +36,24 @@ The supplied Rule 16 text includes amendment annotations from 1966, 1971, 1987, 
 7. Integrated Lean build, unfinished-proof/axiom guard, Pages/source checks and independent review.
 
 **Status: Partial.** The no-new-attorney trigger has been corrected; the full adversarial matrix and source/version proof remain open.
+
+
+## Consolidated adversarial closure matrix — 29 December 2026
+
+The existing canonical model has five explicit predicates and theorem-level consequences. The following matrix separates what the current declarations establish from what remains unproved. A Boolean/Proposition field is not itself evidence that its real-world condition has been correctly sourced or measured.
+
+| Rule clause | Positive route represented | Negative/boundary evidence currently visible | Remaining closure work |
+|---|---|---|---|
+| 16(1) | Attorney representation notice and service address | No dedicated negative witness for missing notice or address is indexed in this audit | Add missing-notice and missing-address witnesses; verify source-line provenance |
+| 16(2)(a) | Termination notice to Registrar and all other parties; new attorney name/address | No dedicated negative witness for each recipient or new-attorney particulars | Add recipient and particulars negatives; keep Rule 40 opaque unless its text is in the permitted corpus |
+| 16(2)(b) | No-new-attorney branch requires address within 25 km and available contact particulars | Negative witness rejects missing 25-km address; no independent negative witnesses for each optional contact field | Add 25-km boundary and independent available-email / available-postal-or-fax negatives; do not infer unavailable contact details are mandatory |
+| 16(3) | New address takes effect on receipt; prior valid service preserved absent court order | Negative witness rejects loss of prior validity absent court order | Add explicit court-override and receipt/non-receipt boundary witnesses |
+| 16(4)(a) | Withdrawing attorney notifies former client, Registrar and all parties; fax/e-mail route cross-refers to Rule 4A | Rule 4A compliance theorem exists; no separate negative witnesses for each recipient | Add recipient omissions; preserve Rule 4A as an opaque cross-reference unless directly documented |
+| 16(4)(b) | Former client supplies new address within 10 days; subsequent service costs recoverable on default, subject to court order | Timely-notice theorem and costs implication exist | Add day-10/day-11 tests only after the permitted Rule 1 time-computation text is applied; add court-override and no-cost-incurred negatives |
+| 16(4)(c)–(d) | Registrar notice particulars and former-client warning represented | No dedicated negative witness for omitted particulars/warning | Add field-specific negatives |
+
+**Interpretive restraint:** the current model's formerClientNewAddressWithinTenDays and selfRepresentedServiceAddressWithinTwentyFiveKm fields are supplied propositions. They do not calculate elapsed days or geometric distance. Until executable calculations are tied to the permitted Rule 1 text and explicit measurement conventions, the model must not be described as proving the ten-day or 25-km boundary itself.
+
+**Source disposition:** the current Rule 16 audit relies only on Uniform-Rules-of-Court.md:1444–1497 and the inline amendment annotations printed there. Gazette page-image proof and complete historical/current version reconciliation are not established by those annotations alone. No additional authority has been admitted.
+
+**Status remains Partial.** The next Rule 16 increment is to add field-specific negative witnesses and only then connect time/distance calculations to source-supported definitions. Rule 40 and Rule 4A remain opaque cross-references under the user's source restriction.
