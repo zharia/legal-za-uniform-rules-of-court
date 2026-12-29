@@ -24597,4 +24597,135 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     rule70AttorneyTariffSpecialFixture, rule70MinimumBillFeeCents]
 
 
+/-! ## Rule 70 tariff item-specific work and document conditions -/
+
+structure Rule70AttorneyTariffWorkScope where
+  sectionD1CopyClaimed : Prop
+  copyOrScanIsNecessary : Prop
+  documentNotOtherwiseProvidedForInTariff : Prop
+  sectionD1ScanningFeeClaimed : Prop
+  documentExistsInPaperFormOnly : Prop
+  sectionD2TranslationFeeClaimed : Prop
+  translationArrangedAndProcured : Prop
+  sectionD7PortalUploadFeeClaimed : Prop
+  uploadChecked : Prop
+  uploadVerified : Prop
+  uploadDescribed : Prop
+  sectionB1FormalDocumentFeeClaimed : Prop
+  sectionB1InclusiveWorkPerformed : Prop
+  particularsOfClaimInSummonsAnnexure : Prop
+  sectionB1FeeChargedForExcludedParticulars : Prop
+  sectionB2NecessaryDocumentFeeClaimed : Prop
+  sectionB2DocumentIsNecessary : Prop
+  sectionB2InclusiveWorkPerformed : Prop
+  sectionB3LetterFeeClaimed : Prop
+  sectionB3InclusiveWorkPerformed : Prop
+  sectionC1PerusalFeeClaimed : Prop
+  sectionC1DocumentWithinEnumeratedCategories : Prop
+  sectionC1DocumentNecessaryForAction : Prop
+  sectionC2SortingFeeClaimed : Prop
+  sectionC2SortingArrangingPaginatingWorkPerformed : Prop
+
+def Rule70AttorneyTariffWorkScopeCompliant
+    (w : Rule70AttorneyTariffWorkScope) : Prop :=
+  (w.sectionD1CopyClaimed →
+    (w.copyOrScanIsNecessary ∧
+      w.documentNotOtherwiseProvidedForInTariff)) ∧
+  (w.sectionD1ScanningFeeClaimed →
+    (w.sectionD1CopyClaimed ∧ w.documentExistsInPaperFormOnly)) ∧
+  (w.sectionD2TranslationFeeClaimed →
+    w.translationArrangedAndProcured) ∧
+  (w.sectionD7PortalUploadFeeClaimed →
+    (w.uploadChecked ∧ w.uploadVerified ∧ w.uploadDescribed)) ∧
+  (w.sectionB1FormalDocumentFeeClaimed →
+    (w.sectionB1InclusiveWorkPerformed ∧
+      ¬ w.sectionB1FeeChargedForExcludedParticulars)) ∧
+  (w.particularsOfClaimInSummonsAnnexure →
+    ¬ w.sectionB1FeeChargedForExcludedParticulars) ∧
+  (w.sectionB2NecessaryDocumentFeeClaimed →
+    (w.sectionB2DocumentIsNecessary ∧ w.sectionB2InclusiveWorkPerformed)) ∧
+  (w.sectionB3LetterFeeClaimed → w.sectionB3InclusiveWorkPerformed) ∧
+  (w.sectionC1PerusalFeeClaimed →
+    (w.sectionC1DocumentWithinEnumeratedCategories ∧
+      w.sectionC1DocumentNecessaryForAction)) ∧
+  (w.sectionC2SortingFeeClaimed →
+    w.sectionC2SortingArrangingPaginatingWorkPerformed)
+
+def rule70AttorneyTariffWorkScopeFixture : Rule70AttorneyTariffWorkScope :=
+  { sectionD1CopyClaimed := False
+    copyOrScanIsNecessary := False
+    documentNotOtherwiseProvidedForInTariff := False
+    sectionD1ScanningFeeClaimed := False
+    documentExistsInPaperFormOnly := False
+    sectionD2TranslationFeeClaimed := False
+    translationArrangedAndProcured := False
+    sectionD7PortalUploadFeeClaimed := False
+    uploadChecked := False
+    uploadVerified := False
+    uploadDescribed := False
+    sectionB1FormalDocumentFeeClaimed := False
+    sectionB1InclusiveWorkPerformed := False
+    particularsOfClaimInSummonsAnnexure := False
+    sectionB1FeeChargedForExcludedParticulars := False
+    sectionB2NecessaryDocumentFeeClaimed := False
+    sectionB2DocumentIsNecessary := False
+    sectionB2InclusiveWorkPerformed := False
+    sectionB3LetterFeeClaimed := False
+    sectionB3InclusiveWorkPerformed := False
+    sectionC1PerusalFeeClaimed := False
+    sectionC1DocumentWithinEnumeratedCategories := False
+    sectionC1DocumentNecessaryForAction := False
+    sectionC2SortingFeeClaimed := False
+    sectionC2SortingArrangingPaginatingWorkPerformed := False }
+
+theorem rule70_tariff_work_scope_requires_item_specific_work
+    (w : Rule70AttorneyTariffWorkScope)
+    (h : Rule70AttorneyTariffWorkScopeCompliant w) :
+    (w.sectionD1ScanningFeeClaimed →
+        w.documentExistsInPaperFormOnly) ∧
+      (w.sectionD7PortalUploadFeeClaimed →
+        (w.uploadChecked ∧ w.uploadVerified ∧ w.uploadDescribed)) ∧
+      (w.sectionB2NecessaryDocumentFeeClaimed →
+        w.sectionB2DocumentIsNecessary) :=
+  ⟨fun hs => (h.2.1 hs).2,
+    h.2.2.2.2.2.2.2.2.1,
+    fun hb => (h.2.2.2.2.2.2.1 hb).1⟩
+
+example : ¬ Rule70AttorneyTariffWorkScopeCompliant
+    { rule70AttorneyTariffWorkScopeFixture with
+      sectionD1CopyClaimed := True
+      copyOrScanIsNecessary := True
+      documentNotOtherwiseProvidedForInTariff := False } := by
+  simp [Rule70AttorneyTariffWorkScopeCompliant,
+    rule70AttorneyTariffWorkScopeFixture]
+
+example : ¬ Rule70AttorneyTariffWorkScopeCompliant
+    { rule70AttorneyTariffWorkScopeFixture with
+      sectionD1CopyClaimed := True
+      sectionD1ScanningFeeClaimed := True
+      copyOrScanIsNecessary := True
+      documentNotOtherwiseProvidedForInTariff := True
+      documentExistsInPaperFormOnly := False } := by
+  simp [Rule70AttorneyTariffWorkScopeCompliant,
+    rule70AttorneyTariffWorkScopeFixture]
+
+example : ¬ Rule70AttorneyTariffWorkScopeCompliant
+    { rule70AttorneyTariffWorkScopeFixture with
+      sectionB1FormalDocumentFeeClaimed := True
+      sectionB1InclusiveWorkPerformed := True
+      particularsOfClaimInSummonsAnnexure := True
+      sectionB1FeeChargedForExcludedParticulars := True } := by
+  simp [Rule70AttorneyTariffWorkScopeCompliant,
+    rule70AttorneyTariffWorkScopeFixture]
+
+example : ¬ Rule70AttorneyTariffWorkScopeCompliant
+    { rule70AttorneyTariffWorkScopeFixture with
+      sectionD7PortalUploadFeeClaimed := True
+      uploadChecked := True
+      uploadVerified := True
+      uploadDescribed := False } := by
+  simp [Rule70AttorneyTariffWorkScopeCompliant,
+    rule70AttorneyTariffWorkScopeFixture]
+
+
 end SouthAfricanUniformRules
