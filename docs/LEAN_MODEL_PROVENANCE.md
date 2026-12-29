@@ -2964,7 +2964,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_dissolution_does_not_terminate_proceedings (L7730)
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
-**Declarations:** 103
+**Declarations:** 107
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 - def rule20DeclarationDeadlineSpecification (L7742)
 - def Rule20DeclarationDateTimely (L7746)
@@ -3040,11 +3040,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule24_document_must_be_separate_or_headed_without_repeating_parties (L8319)
 - theorem rule24_joining_other_persons_requires_additional_title_unless_rule18_proviso (L8341)
 - theorem rule24_irregular_claim_entitles_other_party_to_rule30_route (L8350)
+- def Rule25WithinCourtDays (L8357)
 - structure Rule25ReplicationSequence (L8357)
 - def Rule25InitialResponseCompliant (L8371)
 - def Rule25FurtherPleadingCompliant (L8377)
+- theorem rule25_further_pleadings_require_customary_designation (L8439)
 - def Rule25BareJoinderNeedsNoReplication (L8384)
 - def Rule25IssueJoinedAndPleadingsClosed (L8387)
+- def Rule25ReplicationJoinderOfIssueCompliant (L8583)
+- theorem rule25_joinder_of_issue_operates_as_denial_of_unaddressed_material_facts (L8446)
 - theorem rule25_bare_joinder_does_not_require_replication (L8390)
 - theorem rule25_replication_or_plea_in_reconvention_due_within_fifteen_days (L8396)
 - theorem rule20_declaration_clock_requires_receipt_of_notice (L8405)
