@@ -4,7 +4,9 @@
 - [x] Added `docs/RULE10_JOINDER_AUDIT.md`, recording the clause-by-clause requirements and the over-restriction in the former plaintiff-joinder predicate.
 - [x] Corrected the plaintiff entitlement gateway from “each plaintiff separately entitled” to the source's “any one or more”; added typed joint/joint-and-several/separate/alternative modes for both plaintiff and defendant joinder.
 - [x] Refined trial disposition to support judgment and absolution for different parties where appropriate; added explicit other-party joinder-cost recipient and one-paying-absolves-others conditions for both cost routes.
-- [ ] Integrated Lean build for commit `ea763df0755799ff3125c8b560f8a8d4487ec003` is queued; fix any errors, then update provenance and adversarial tests.
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52605772633](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52605772633), commit `ea763df0755799ff3125c8b560f8a8d4487ec003`.
+- [x] Updated the exact eight-module declaration inventory to 3,597 and indexed the three new Rule 10 declarations; final Pages/provenance validation is pending.
+- [ ] Add cost-allocation and conditional-joinder boundary witnesses and complete Rule 10 source/version proof.
 - **Rule 10 remains Partial.** Amendment/version proof and independent review remain open.
 
 ## Rule 9 repeal tombstone — historical disposition (29 December 2026)
