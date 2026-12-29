@@ -1,6 +1,6 @@
 ## Rule 13 third-party procedure — conditional party status and boundary proofs (29 December 2026)
 
-- [x] Corrected `Rule13PartyStatusCompliant`: third-party party-status is conditional on sheriff service, rather than being required unconditionally in every state.
+- [x] Corrected `Rule13PartyStatusCompliant` to an equivalence: sheriff service makes the third party a party, and the third party cannot acquire party status before service.
 - [x] Added negative/positive theorems for absence of both substantive grounds, party status without service, and the joined-party condition for a separation application.
 - [x] Indexed all three new declarations; exact provenance guard now targets 3,624 declarations across eight modules.
 - [ ] Integrated Lean build and unfinished-proof/axiom guard for commit `4c1844e2a5c643ba227d9b5028eed5229f2a9044`, and 3,624-declaration Pages/source validation, are pending.
