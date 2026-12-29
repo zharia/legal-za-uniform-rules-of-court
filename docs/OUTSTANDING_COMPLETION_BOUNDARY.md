@@ -1044,3 +1044,7 @@ Eleven declarations extend Rule 51's current-version model across set-down actor
 ## 29 December 2026 — Rule 51 provenance de-duplication
 
 Removed a redundant Rule 51 provenance block after the exact checker identified duplicate entries already present in the current-appellate/Rule 53 module groups. Existing Rule 51 declaration rows remain indexed. Commit d6b668b42aedc6d85e9659731c59ba06abf0b67e; inventory remains 3,149; Pages revalidation pending.
+
+## 29 December 2026 — Rule 51 section 309C hand-delivery correction
+
+The source preserves Rule 51(5)(b)(i) hand-delivery to both recipients with proof of receipt marked on a copy retained by the registrar; GN R.6975/2025 substitutes only subparagraph (ii) with the e-Justice/email route. The prior model wrongly required electronic/email delivery in every case. Two fields, a proof theorem, hand-delivery positive/negative witnesses and explicit 10-day/shorter-agreement tests now restore the correct alternative. Code commit ea9dd7eeec502d1a5f14b90184067f09a8614786; provenance commit ce6acc0aa7b529c7fd1d94af0459cd7d3d94d1e6; exact-count guard 3,151 in aea806d0f0500fd38afa415d9952894ecd178fa5. Lean/Pages pending. Rule 51 remains Partial.
