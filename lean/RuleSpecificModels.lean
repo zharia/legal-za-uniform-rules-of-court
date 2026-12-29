@@ -24341,7 +24341,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24355,7 +24357,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24367,7 +24371,9 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24381,7 +24387,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24395,7 +24403,9 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24403,7 +24413,9 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24414,7 +24426,9 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24430,7 +24444,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24449,7 +24465,9 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24494,7 +24512,9 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
@@ -24503,7 +24523,9 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
-    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents]
+    rule70TelephoneTimeRateCents, rule70MinimumBillFeeCents,
+    rule70SectionEBillDrawingFeeHundredthsOfCent,
+    rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
 /-! ## Rule 70 tariff cross-reference and Section B notes -/
 
