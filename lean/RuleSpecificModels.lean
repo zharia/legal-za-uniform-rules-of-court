@@ -15155,9 +15155,9 @@ def Rule41AMediationCompletionAndMinuteCompliant
       ¬ (m.courtExtendsForGoodCause ∧ m.extensionOrderNoticeGivenToAllWithinFiveDays) →
       m.suspensionLapsesAtActualOrDeemedCompletion) ∧
     (m.courtExtendsForGoodCause →
-      (m.partiesShowGoodCauseForExtension ∧
-        m.extensionOrderNoticeGivenToAllWithinFiveDays)) ∧
-    (m.courtExtendsForGoodCause ∧ m.extensionOrderNoticeGivenToAllWithinFiveDays →
+      m.partiesShowGoodCauseForExtension) ∧
+    (m.courtExtendsForGoodCause ∧ m.extensionOrderNoticeGivenToAllWithinFiveDays ∧
+      ¬ m.mediationActuallyConcluded →
       m.suspensionRemainsDuringExtendedPeriod) ∧
     (m.courtExtendsForGoodCause ∧ m.extensionOrderNoticeGivenToAllWithinFiveDays ∧
       m.mediationActuallyConcluded → m.suspensionLapsesAtExtendedCompletion)
