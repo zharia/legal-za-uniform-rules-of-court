@@ -11974,7 +11974,7 @@ structure Rule58Interpleader where
   barOperatesAsAgainstApplicant : Prop
   courtMayAdjudicateClaimAfterEvidence : Prop
   actionAlreadyCommencedInRespectOfSubjectMatter : Prop
-  courtMayJoinClaimantAsDefendantInExistingActionInExistingAction : Prop
+  courtMayJoinClaimantAsDefendantInExistingAction : Prop
   courtMayStateSpecialCase : Prop
   courtMayDismissIfImproper : Prop
   courtMayMakeCostsAndExpensesOrder : Prop
@@ -12128,13 +12128,13 @@ example : Rule58InterpleaderNoticePower rule58InterpleaderFixture := by
 example : ¬ Rule58InterpleaderNoticePower
     { rule58InterpleaderFixture with
       applicantUnderLiabilityOrExpectsToBeSued := False
-      applicantMayDeliverInterpleaderNotice := False } := by
+      applicantMayDeliverInterpleaderNotice := True } := by
   simp [Rule58InterpleaderNoticePower, rule58InterpleaderFixture]
 
 example : ¬ Rule58InterpleaderNoticePower
     { rule58InterpleaderFixture with
       twoOrMoreClaimantsMakeAdverseClaimsInRespectOfLiability := False
-      applicantMayDeliverInterpleaderNotice := False } := by
+      applicantMayDeliverInterpleaderNotice := True } := by
   simp [Rule58InterpleaderNoticePower, rule58InterpleaderFixture]
 
 example : Rule58SubjectMatterSecured
@@ -12169,14 +12169,14 @@ example : Rule58ClaimantDefaultRemedy
       claimantDeliversParticulars := True
       claimantDeliversParticularsInTime := True
       claimantAppearsToSupportClaim := False
-      courtMayBarClaimantForDefault := True } := by
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
   simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
 
 example : ¬ Rule58ClaimantDefaultRemedy
     { rule58InterpleaderFixture with
       claimantNoticeAndAffidavitDulyDelivered := False
       claimantDeliversParticularsInTime := False
-      courtMayBarClaimantForDefault := False } := by
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
   simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
 
 example : Rule58CourtPowersAndStay
@@ -12184,7 +12184,7 @@ example : Rule58CourtPowersAndStay
       claimantDeliversParticulars := False
       claimantAppearsToSupportClaim := False
       courtMayAdjudicateClaimAfterEvidence := False
-      courtMayJoinClaimantAsDefendant := False
+      courtMayJoinClaimantAsDefendantInExistingAction := False
       courtMayStateSpecialCase := False
       courtMayDismissIfImproper := False
       courtMayMakeCostsAndExpensesOrder := False } := by
