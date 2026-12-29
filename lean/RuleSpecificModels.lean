@@ -10838,11 +10838,14 @@ def Rule1BHardCopyCompliant (h : Rule1BHardCopyUpload) : Prop :=
 structure Rule1BSizeAndImageHandling where
   documentExceedsMaximumSystemSize : Prop
   dividedIntoSeparateCompliantSegments : Prop
+  everySegmentWithinMaximumSystemFileSize : Prop
   documentContainsImagesOtherThanText : Prop
   imageScannedAtSufficientResolution : Prop
 
 def Rule1BSegmentationCompliant (s : Rule1BSizeAndImageHandling) : Prop :=
-  s.documentExceedsMaximumSystemSize → s.dividedIntoSeparateCompliantSegments
+  s.documentExceedsMaximumSystemSize →
+    (s.dividedIntoSeparateCompliantSegments ∧
+      s.everySegmentWithinMaximumSystemFileSize)
 
 def Rule1BImageQualityCompliant (s : Rule1BSizeAndImageHandling) : Prop :=
   s.documentContainsImagesOtherThanText → s.imageScannedAtSufficientResolution
@@ -15045,5 +15048,36 @@ example : ¬ ValidRule54CriminalSubpoena2026
        audiovisualCoordinatorContactIncluded := True
        proofOfLinkAndAnyResponseSubmitted := False } : Rule54CriminalSubpoena2026) := by
   simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 1B(7) segment-size compliance regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule1BSegmentationCompliant
+    ({ documentExceedsMaximumSystemSize := True
+       dividedIntoSeparateCompliantSegments := True
+       everySegmentWithinMaximumSystemFileSize := True
+       documentContainsImagesOtherThanText := False
+       imageScannedAtSufficientResolution := False } : Rule1BSizeAndImageHandling) := by
+  simp [Rule1BSegmentationCompliant]
+
+example : ¬ Rule1BSegmentationCompliant
+    ({ documentExceedsMaximumSystemSize := True
+       dividedIntoSeparateCompliantSegments := True
+       everySegmentWithinMaximumSystemFileSize := False
+       documentContainsImagesOtherThanText := False
+       imageScannedAtSufficientResolution := False } : Rule1BSizeAndImageHandling) := by
+  simp [Rule1BSegmentationCompliant]
+
+example : Rule1BSegmentationCompliant
+    ({ documentExceedsMaximumSystemSize := False
+       dividedIntoSeparateCompliantSegments := False
+       everySegmentWithinMaximumSystemFileSize := False
+       documentContainsImagesOtherThanText := False
+       imageScannedAtSufficientResolution := False } : Rule1BSizeAndImageHandling) := by
+  simp [Rule1BSegmentationCompliant]
 
 end SouthAfricanUniformRules
