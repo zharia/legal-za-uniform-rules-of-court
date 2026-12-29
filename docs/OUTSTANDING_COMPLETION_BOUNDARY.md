@@ -699,3 +699,6 @@ Rule 1B(12) conventional fallback is now triggered only by a technical problem t
 
 
 Rule 1B(6) hard-copy state consistency passed Lean in [run #52416353950](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416353950), commit `ea655d12606d082734181cf06f06bb32ee107e42`. Provenance, source baseline, semantic register, matrix and boundary checks passed in runs #52416373913, #52416392038, #52416396897 and #52416411392. The subsequent Rule 1B(12)/(15) changes are pending their own Lean validation.
+
+
+Rule 1B(12)'s blocking-failure trigger passed Lean in [run #52416519357](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416519357), commit `de90f53658e3fc22fdbfc3dfaa6104f66001fdba`. Source-baseline and semantic-register checks passed in runs #52416601441 and #52416606681. Rule 1B(15)'s permission-modality correction remains pending validation.
