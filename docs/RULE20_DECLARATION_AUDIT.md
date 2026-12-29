@@ -1,7 +1,7 @@
 # Rule 20 — Declaration: clause-by-clause formalisation and source-proof audit
 
 **Status:** Partial — the operative trigger, 15-court-day deadline, required declaration contents and separate-claim separation are modelled. Boundary and adversarial evidence has been added; broader actor/service and source-version proof remain open.  
-**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 20, lines 1784–1800, Rule 1, lines 310–357, and only the amendment annotations printed in that source transcription. No other legal authority is admitted.
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 20, lines 1784–1800, Rule 1, lines 310–357, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only the amendment annotations printed in those source transcriptions. No other legal authority is admitted.
 
 ## Source boundary and amendment treatment
 
@@ -18,6 +18,7 @@ Rule 20(1) contains inline substitution history for GNR 235, GNR 2021, GNR 2164 
 ## Executable evidence
 
 - Canonical 15-court-day calculation is tested on a valid Gregorian interval: receipt 2 February 2026, delivery on the fifteenth countable court day (23 February) is timely; delivery on the sixteenth (24 February) is not.
+- The Rule 26 inclusive 16 December–15 January pleading exclusion is applied to the declaration clock; receipt 10 December 2026 yields a fifteenth countable day on 2 February 2027, with 3 February outside the period.
 - Invalid Gregorian dates are rejected by the canonical deadline predicate.
 - A combined summons is proved to exclude the Rule 20 declaration duty.
 - The content theorem derives delivery, nature of claim, legal conclusions, prayer for relief, and conditional separation of distinct claims from compliance.
@@ -25,7 +26,7 @@ Rule 20(1) contains inline substitution history for GNR 235, GNR 2021, GNR 2164 
 
 ## Semantic cautions and remaining closure work
 
-1. The deadline computation depends on the shared Gregorian calendar and South African public-holiday classification. The calculation is executable; independent proof of every holiday source entry and every historic calendar variant is not part of this Rule-specific audit.
+1. The deadline computation depends on the shared Gregorian calendar, South African public-holiday classification and Rule 26's inclusive seasonal exclusion for pleadings. The calculation is executable; independent proof of every holiday source entry and every historic calendar variant is not part of this Rule-specific audit.
 2. The source says “deliver”; the model records delivery as a proposition. The legal definition of delivery is present in Rule 1, but Rule 20-specific proof of service on every party and filing of the original is not separately decomposed here.
 3. The model records the three content obligations and separate-claim trigger, but does not parse declaration text or verify factual/legal sufficiency of a real pleading.
 4. No additional remedy, sanction or judicial discretion is inferred where Rule 20 itself does not state one. Procedural consequences elsewhere remain separate rule models and opaque cross-references unless directly sourced in the permitted corpus.
