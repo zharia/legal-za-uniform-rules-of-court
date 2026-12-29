@@ -3530,3 +3530,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest commits.
 - **Rule 26 remains Partial.** Its seasonal exclusion is now applied across the identified pleading clocks, but not every pleading deadline in the 91-rule set has yet been reconciled.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 27 — extension, condonation and rule nisi revival — 30 December 2026
+
+- [x] Re-inspected Rule 27(1)–(4) at `Uniform-Rules-of-Court.md:1984–2005`; only the GNR 235, GNR 2164 and GNR 2642 annotations printed in the source transcription were used.
+- [x] Added the independent party-agreement route and distinguished it from the court route, which requires absence of agreement, application on notice and good cause.
+- [x] Added a court-order compliance gateway for extension/abridgement and retained the post-expiry application route.
+- [x] Expanded expiry consequences to include recall, variation and cancellation; each requires the qualifying late extension order.
+- [x] Refined Rule 27(4) to include either court or judge as decision-maker; no-re-service direction remains conditional on revival.
+- [x] Added theorems for court-order gateway, agreement route, expiry recall, condonation good cause, revival after applicant default and no-re-service after revival.
+- [x] Added `docs/RULE27_EXTENSION_AND_CONDONATION_AUDIT.md`, updated the master matrix and reconciled provenance to **3,744 declarations**.
+- [ ] Add negative witnesses for no agreement/notice/good cause, party agreement, after-expiry extension, each recall/variation/cancellation action, condonation and revival.
+- [ ] Specify order-term alternatives without inventing a closed list; identify when the court has made an extension order versus a consequence-adjustment order.
+- [ ] Integrate Rule 27 relief with Rule 26 bar state without assuming automatic removal of a bar.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest commits.
+- **Rule 27 remains Partial.** The agreement/court routes and discretionary consequences are explicit; terms and adversarial evidence remain open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
