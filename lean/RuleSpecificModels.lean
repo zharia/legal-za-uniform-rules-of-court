@@ -8965,7 +8965,6 @@ structure Rule28AmendmentProcedure where
   objectionGroundsClearlyAndConciselyStated : Prop
   partyWishesToProceedAfterObjection : Prop
   leaveApplicationDate : GregorianDate
-  noObjectionDelivered : Prop
   objectionPeriodExpired : Prop
   objectionPeriodExpiryDate : GregorianDate
   amendmentEffectedDate : GregorianDate
@@ -8974,7 +8973,7 @@ structure Rule28AmendmentProcedure where
   courtAmendmentEffectedDate : GregorianDate
   courtOtherwiseDirectsAuthorisedTiming : Prop
   courtDirectedAuthorisedTimingComplied : Prop
-  amendedPagesDelivered : Prop
+  allRelevantAmendedPagesDelivered : Prop
   courtOtherwiseDirectsPageDelivery : Prop
   courtDirectedPageDeliveryComplied : Prop
   partyAffectedByAmendment : Prop
@@ -9003,17 +9002,25 @@ def Rule28ObjectionCompliant (a : Rule28AmendmentProcedure) : Prop :=
       (a.partyWishesToProceedAfterObjection →
         Rule28WithinExpiry (rule28LeaveApplicationExpiry a.objectionDeliveryDate) a.leaveApplicationDate = true))
 
+def Rule28ValidObjectionDelivered (a : Rule28AmendmentProcedure) : Prop :=
+  a.writtenObjectionDelivered ∧
+    Rule28WithinExpiry (rule28ObjectionExpiry a.noticeDeliveryDate) a.objectionDeliveryDate = true ∧
+    a.objectionGroundsClearlyAndConciselyStated
+
+def Rule28NoObjectionAsContemplated (a : Rule28AmendmentProcedure) : Prop :=
+  ¬ Rule28ValidObjectionDelivered a
+
 def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
-  (a.noObjectionDelivered ∧ a.objectionPeriodExpired) →
+  Rule28ConsentDeemed a →
     Rule28WithinExpiry (rule28UnopposedAmendmentExpiry a.objectionPeriodExpiryDate) a.amendmentEffectedDate = true
 
 def Rule28ConsentDeemed (a : Rule28AmendmentProcedure) : Prop :=
-  a.noObjectionDelivered ∧ a.objectionPeriodExpired
+  Rule28NoObjectionAsContemplated a ∧ a.objectionPeriodExpired
 
-theorem rule28_no_objection_within_period_deems_consent
+theorem rule28_no_valid_objection_within_period_deems_consent
     (a : Rule28AmendmentProcedure)
     (h : Rule28ConsentDeemed a) :
-    a.noObjectionDelivered ∧ a.objectionPeriodExpired := h
+    Rule28NoObjectionAsContemplated a ∧ a.objectionPeriodExpired := h
 
 def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.courtAuthorisedAmendment →
@@ -9023,7 +9030,13 @@ def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Pro
         Rule28WithinExpiry (rule28CourtAuthorisedAmendmentExpiry a.courtAuthorisationDate) a.courtAmendmentEffectedDate = true) ∧
       (a.courtOtherwiseDirectsPageDelivery →
         a.courtDirectedPageDeliveryComplied) ∧
-      (¬ a.courtOtherwiseDirectsPageDelivery → a.amendedPagesDelivered))
+      (¬ a.courtOtherwiseDirectsPageDelivery → a.allRelevantAmendedPagesDelivered))
+
+def Rule28UnopposedAmendedPagesDeliveryCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  Rule28UnopposedAmendmentPermitted a →
+    ((a.courtOtherwiseDirectsPageDelivery →
+        a.courtDirectedPageDeliveryComplied) ∧
+      (¬ a.courtOtherwiseDirectsPageDelivery → a.allRelevantAmendedPagesDelivered))
 
 def Rule28ConsequentialAdjustmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   (a.partyAffectedByAmendment ∧ a.consequentialAdjustmentMade) →
