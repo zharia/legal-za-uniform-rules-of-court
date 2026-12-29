@@ -20164,7 +20164,7 @@ structure Rule50CurrentRecordDelivery2026 where
   recordContainsCompletePleadingsEvidenceAndNecessaryDocuments : Prop
   indexIncluded : Prop
   recordCertifiedByAttorneyPartyOrPreparer : Prop
-  doubleSpacingAndPermittedPaperFormat : Prop
+  recordClearlyTypedOnA4StandardPaperAndDoubleSpaced : Prop
   consecutivePageNumbering : Prop
   everyTenthLineNumbered : Prop
 
@@ -20178,7 +20178,7 @@ def ValidRule50CurrentRecordDelivery2026
   r.recordContainsCompletePleadingsEvidenceAndNecessaryDocuments ∧
   r.indexIncluded ∧
   r.recordCertifiedByAttorneyPartyOrPreparer ∧
-  r.doubleSpacingAndPermittedPaperFormat ∧
+  r.recordClearlyTypedOnA4StandardPaperAndDoubleSpaced ∧
   r.consecutivePageNumbering ∧
   r.everyTenthLineNumbered
 
@@ -20212,7 +20212,7 @@ structure Rule50RecordOmissionAndSpecialCase2026 where
   otherRecordPortionOmitted : Prop
   omittedPortionHasNoBearingOnAppealPoint : Prop
   writtenConsentOfParties : Prop
-  consentSignedAndFiledWithRegistrar : Prop
+  consentSignedByOrOnBehalfOfPartiesAndFiledWithIncompleteRecord : Prop
   courtRequestsEntireOriginalRecord : Prop
   entireOriginalRecordMadeAvailable : Prop
   appealDecidedExclusivelyOnPointOfLaw : Prop
@@ -20229,7 +20229,7 @@ def ValidRule50RecordOmissionAndSpecialCase2026
   (r.otherRecordPortionOmitted →
     (r.omittedPortionHasNoBearingOnAppealPoint ∧
       r.writtenConsentOfParties ∧
-      r.consentSignedAndFiledWithRegistrar)) ∧
+      r.consentSignedByOrOnBehalfOfPartiesAndFiledWithIncompleteRecord)) ∧
   (r.courtRequestsEntireOriginalRecord →
     r.entireOriginalRecordMadeAvailable) ∧
   (r.specialCaseSubmitted →
@@ -20253,7 +20253,7 @@ theorem rule50_other_record_omissions_require_no_merits_bearing_and_filed_writte
     (hOmitted : r.otherRecordPortionOmitted) :
     r.omittedPortionHasNoBearingOnAppealPoint ∧
       r.writtenConsentOfParties ∧
-      r.consentSignedAndFiledWithRegistrar :=
+      r.consentSignedByOrOnBehalfOfPartiesAndFiledWithIncompleteRecord :=
   h.2.1 hOmitted
 
 theorem rule50_court_may_require_entire_original_record
@@ -20339,20 +20339,26 @@ structure Rule50UrgentAppealDirection2026 where
   partiesConsulted : Prop
   disposalTimeSpecified : Prop
   disposalMannerSpecified : Prop
+  appealProsecutionTimeSpecified : Prop
+  appealProsecutionMannerSpecified : Prop
 
 def ValidRule50UrgentAppealDirection2026
     (u : Rule50UrgentAppealDirection2026) : Prop :=
   u.judgePresidentDirectsUrgentTreatment →
     (u.contemplatedAppeal ∧ u.partiesConsulted ∧
-      u.disposalTimeSpecified ∧ u.disposalMannerSpecified)
+      u.disposalTimeSpecified ∧ u.disposalMannerSpecified ∧
+      u.appealProsecutionTimeSpecified ∧
+      u.appealProsecutionMannerSpecified)
 
 theorem rule50_urgent_direction_requires_consultation_and_time_and_manner
     (u : Rule50UrgentAppealDirection2026)
     (h : ValidRule50UrgentAppealDirection2026 u)
     (hd : u.judgePresidentDirectsUrgentTreatment) :
-    u.partiesConsulted ∧ u.disposalTimeSpecified ∧ u.disposalMannerSpecified := by
+    u.partiesConsulted ∧ u.disposalTimeSpecified ∧ u.disposalMannerSpecified ∧
+      u.appealProsecutionTimeSpecified ∧ u.appealProsecutionMannerSpecified := by
   have hconditions := h hd
-  exact ⟨hconditions.2.1, hconditions.2.2.1, hconditions.2.2.2⟩
+  exact ⟨hconditions.2.1, hconditions.2.2.1, hconditions.2.2.2.1,
+    hconditions.2.2.2.2.1, hconditions.2.2.2.2.2⟩
 
 example (h : Rule50HeadsOfArgument2026)
     (hv : ValidRule50HeadsOfArgument2026 h)
@@ -20364,7 +20370,8 @@ example (h : Rule50HeadsOfArgument2026)
 example (u : Rule50UrgentAppealDirection2026)
     (h : ValidRule50UrgentAppealDirection2026 u)
     (hd : u.judgePresidentDirectsUrgentTreatment) :
-    u.partiesConsulted ∧ u.disposalTimeSpecified ∧ u.disposalMannerSpecified :=
+    u.partiesConsulted ∧ u.disposalTimeSpecified ∧ u.disposalMannerSpecified ∧
+      u.appealProsecutionTimeSpecified ∧ u.appealProsecutionMannerSpecified :=
   rule50_urgent_direction_requires_consultation_and_time_and_manner u h hd
 
 
@@ -20383,7 +20390,7 @@ example : ValidRule50CurrentRecordDelivery2026
       recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
       indexIncluded := True
       recordCertifiedByAttorneyPartyOrPreparer := True
-      doubleSpacingAndPermittedPaperFormat := True
+      recordClearlyTypedOnA4StandardPaperAndDoubleSpaced := True
       consecutivePageNumbering := True
       everyTenthLineNumbered := True } := by
   simp [ValidRule50CurrentRecordDelivery2026]
@@ -20398,7 +20405,7 @@ example : ValidRule50CurrentRecordDelivery2026
       recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
       indexIncluded := True
       recordCertifiedByAttorneyPartyOrPreparer := True
-      doubleSpacingAndPermittedPaperFormat := True
+      recordClearlyTypedOnA4StandardPaperAndDoubleSpaced := True
       consecutivePageNumbering := True
       everyTenthLineNumbered := True } := by
   simp [ValidRule50CurrentRecordDelivery2026]
@@ -20413,7 +20420,7 @@ example : ValidRule50CurrentRecordDelivery2026
       recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
       indexIncluded := True
       recordCertifiedByAttorneyPartyOrPreparer := True
-      doubleSpacingAndPermittedPaperFormat := True
+      recordClearlyTypedOnA4StandardPaperAndDoubleSpaced := True
       consecutivePageNumbering := True
       everyTenthLineNumbered := True } := by
   simp [ValidRule50CurrentRecordDelivery2026]
@@ -20428,7 +20435,7 @@ example : ¬ ValidRule50CurrentRecordDelivery2026
       recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
       indexIncluded := True
       recordCertifiedByAttorneyPartyOrPreparer := True
-      doubleSpacingAndPermittedPaperFormat := True
+      recordClearlyTypedOnA4StandardPaperAndDoubleSpaced := True
       consecutivePageNumbering := True
       everyTenthLineNumbered := True } := by
   simp [ValidRule50CurrentRecordDelivery2026]
@@ -20443,7 +20450,7 @@ example : ¬ ValidRule50CurrentRecordDelivery2026
       recordContainsCompletePleadingsEvidenceAndNecessaryDocuments := True
       indexIncluded := True
       recordCertifiedByAttorneyPartyOrPreparer := True
-      doubleSpacingAndPermittedPaperFormat := True
+      recordClearlyTypedOnA4StandardPaperAndDoubleSpaced := True
       consecutivePageNumbering := True
       everyTenthLineNumbered := True } := by
   simp [ValidRule50CurrentRecordDelivery2026]
@@ -20456,7 +20463,7 @@ example : ValidRule50RecordOmissionAndSpecialCase2026
       otherRecordPortionOmitted := True
       omittedPortionHasNoBearingOnAppealPoint := True
       writtenConsentOfParties := True
-      consentSignedAndFiledWithRegistrar := True
+      consentSignedByOrOnBehalfOfPartiesAndFiledWithIncompleteRecord := True
       courtRequestsEntireOriginalRecord := True
       entireOriginalRecordMadeAvailable := True
       appealDecidedExclusivelyOnPointOfLaw := True
@@ -20473,7 +20480,7 @@ example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
       otherRecordPortionOmitted := False
       omittedPortionHasNoBearingOnAppealPoint := False
       writtenConsentOfParties := False
-      consentSignedAndFiledWithRegistrar := False
+      consentSignedByOrOnBehalfOfPartiesAndFiledWithIncompleteRecord := False
       courtRequestsEntireOriginalRecord := False
       entireOriginalRecordMadeAvailable := False
       appealDecidedExclusivelyOnPointOfLaw := False
@@ -20490,7 +20497,7 @@ example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
       otherRecordPortionOmitted := True
       omittedPortionHasNoBearingOnAppealPoint := True
       writtenConsentOfParties := False
-      consentSignedAndFiledWithRegistrar := True
+      consentSignedByOrOnBehalfOfPartiesAndFiledWithIncompleteRecord := True
       courtRequestsEntireOriginalRecord := False
       entireOriginalRecordMadeAvailable := False
       appealDecidedExclusivelyOnPointOfLaw := False
@@ -20507,7 +20514,7 @@ example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
       otherRecordPortionOmitted := False
       omittedPortionHasNoBearingOnAppealPoint := False
       writtenConsentOfParties := False
-      consentSignedAndFiledWithRegistrar := False
+      consentSignedByOrOnBehalfOfPartiesAndFiledWithIncompleteRecord := False
       courtRequestsEntireOriginalRecord := True
       entireOriginalRecordMadeAvailable := False
       appealDecidedExclusivelyOnPointOfLaw := False
@@ -20524,7 +20531,7 @@ example : ¬ ValidRule50RecordOmissionAndSpecialCase2026
       otherRecordPortionOmitted := False
       omittedPortionHasNoBearingOnAppealPoint := False
       writtenConsentOfParties := False
-      consentSignedAndFiledWithRegistrar := False
+      consentSignedByOrOnBehalfOfPartiesAndFiledWithIncompleteRecord := False
       courtRequestsEntireOriginalRecord := False
       entireOriginalRecordMadeAvailable := False
       appealDecidedExclusivelyOnPointOfLaw := False
@@ -20543,5 +20550,89 @@ theorem rule50_non_merits_formal_documents_must_be_omitted
   (h.2.2.2.2) ⟨hPresent, hNoMerits⟩
 
 
+
+
+/-! Rule 50(9)–(10) boundary regressions: distinct argument deadlines,
+    conditional additional copies and the full urgent-direction scope. -/
+
+example : ValidRule50HeadsOfArgument2026
+    { daysBeforeHearingForAppellant := 15
+      appellantStatementAndAuthoritiesDelivered := True
+      appellantAdditionalRegistrarCopies := 0
+      daysBeforeHearingForRespondent := 10
+      respondentStatementAndAuthoritiesDelivered := True
+      respondentAdditionalRegistrarCopies := 0
+      eJusticeOperational := True } := by
+  simp [ValidRule50HeadsOfArgument2026]
+
+example : ValidRule50HeadsOfArgument2026
+    { daysBeforeHearingForAppellant := 15
+      appellantStatementAndAuthoritiesDelivered := True
+      appellantAdditionalRegistrarCopies := 4
+      daysBeforeHearingForRespondent := 10
+      respondentStatementAndAuthoritiesDelivered := True
+      respondentAdditionalRegistrarCopies := 5
+      eJusticeOperational := True } := by
+  simp [ValidRule50HeadsOfArgument2026]
+
+example : ValidRule50HeadsOfArgument2026
+    { daysBeforeHearingForAppellant := 15
+      appellantStatementAndAuthoritiesDelivered := True
+      appellantAdditionalRegistrarCopies := 3
+      daysBeforeHearingForRespondent := 10
+      respondentStatementAndAuthoritiesDelivered := True
+      respondentAdditionalRegistrarCopies := 3
+      eJusticeOperational := False } := by
+  simp [ValidRule50HeadsOfArgument2026]
+
+example : ¬ ValidRule50HeadsOfArgument2026
+    { daysBeforeHearingForAppellant := 14
+      appellantStatementAndAuthoritiesDelivered := True
+      appellantAdditionalRegistrarCopies := 3
+      daysBeforeHearingForRespondent := 10
+      respondentStatementAndAuthoritiesDelivered := True
+      respondentAdditionalRegistrarCopies := 3
+      eJusticeOperational := False } := by
+  simp [ValidRule50HeadsOfArgument2026]
+
+example : ¬ ValidRule50HeadsOfArgument2026
+    { daysBeforeHearingForAppellant := 15
+      appellantStatementAndAuthoritiesDelivered := True
+      appellantAdditionalRegistrarCopies := 3
+      daysBeforeHearingForRespondent := 9
+      respondentStatementAndAuthoritiesDelivered := True
+      respondentAdditionalRegistrarCopies := 3
+      eJusticeOperational := False } := by
+  simp [ValidRule50HeadsOfArgument2026]
+
+example : ¬ ValidRule50HeadsOfArgument2026
+    { daysBeforeHearingForAppellant := 15
+      appellantStatementAndAuthoritiesDelivered := True
+      appellantAdditionalRegistrarCopies := 2
+      daysBeforeHearingForRespondent := 10
+      respondentStatementAndAuthoritiesDelivered := True
+      respondentAdditionalRegistrarCopies := 3
+      eJusticeOperational := False } := by
+  simp [ValidRule50HeadsOfArgument2026]
+
+example : ValidRule50UrgentAppealDirection2026
+    { contemplatedAppeal := True
+      judgePresidentDirectsUrgentTreatment := True
+      partiesConsulted := True
+      disposalTimeSpecified := True
+      disposalMannerSpecified := True
+      appealProsecutionTimeSpecified := True
+      appealProsecutionMannerSpecified := True } := by
+  simp [ValidRule50UrgentAppealDirection2026]
+
+example : ¬ ValidRule50UrgentAppealDirection2026
+    { contemplatedAppeal := True
+      judgePresidentDirectsUrgentTreatment := True
+      partiesConsulted := True
+      disposalTimeSpecified := True
+      disposalMannerSpecified := True
+      appealProsecutionTimeSpecified := True
+      appealProsecutionMannerSpecified := False } := by
+  simp [ValidRule50UrgentAppealDirection2026]
 
 end SouthAfricanUniformRules
