@@ -2964,7 +2964,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_dissolution_does_not_terminate_proceedings (L7730)
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
-**Declarations:** 101
+**Declarations:** 103
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 - def rule20DeclarationDeadlineSpecification (L7742)
 - def Rule20DeclarationDateTimely (L7746)
@@ -3033,6 +3033,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule24ReconventionCompliant (L8273)
 - theorem rule24_reconvention_requires_rules18_and20_particulars (L8285)
 - theorem rule24_joining_other_persons_requires_leave (L8290)
+- def Rule24DocumentFormatCompliant (L8278)
+- def Rule24TitleCompliant (L8281)
+- def Rule24Rule30ActionAvailable (L8300)
+- theorem rule24_later_delivery_after_refusal_requires_court_permission (L8303)
+- theorem rule24_document_must_be_separate_or_headed_without_repeating_parties (L8319)
+- theorem rule24_joining_other_persons_requires_additional_title_unless_rule18_proviso (L8341)
+- theorem rule24_irregular_claim_entitles_other_party_to_rule30_route (L8350)
 - structure Rule25ReplicationSequence (L8305)
 - def Rule25InitialResponseCompliant (L8319)
 - def Rule25FurtherPleadingCompliant (L8325)
@@ -3392,7 +3399,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 **Proof boundary:** captures declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Complete Rule 21 costs, Rule 22 deemed admissions/postponement, Rule 23 set-down, Rule 24 alternatives and Rule 25 pleading closure require further refinement.
 ### lean/RuleSpecificModels.lean — Rules 26–30 — barring, condonation, amendment, closure and irregularity
-**Declarations:** 49  
+**Declarations:** 48  
 **Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130).
 - def Rule26FiveCourtDaysElapsed (L8478)
 - structure Rule26BarFacts (L8495)
