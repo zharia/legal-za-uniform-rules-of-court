@@ -15389,6 +15389,174 @@ example : ¬ Rule68Item5cImmovableSaleCommissionCompliant
       auctionConductingFeeAlsoClaimed := False } := by
   simp [Rule68Item5cImmovableSaleCommissionCompliant]
 
+
+/-! ## Rule 68 tariff item 5(c)(xv)–(xix) — post-sale notices, transfer and distribution -/
+
+inductive Rule68Item5cPostSaleChargeKind where
+  | purchaserDefaultNotice
+  | rule46Subrule11Report
+  | notifyDebtorOfRule46Subrule11Cancellation
+  | rule46Subrule11cNotice
+  | transferToPurchaser
+  | receiveRule46Subrule14aCertificate
+  | prepareAndForwardDistributionPlan
+  | notifyPlanInspection
+  | rule46ASubrule9dReport
+  deriving DecidableEq, Repr
+
+structure Rule68Item5cPostSaleFeeClaim where
+  kind : Rule68Item5cPostSaleChargeKind
+  units : Nat
+  purchaserFailedToComplyWithSaleConditions : Prop
+  rule46Subrule11ReportMade : Prop
+  cancellationUnderRule46Subrule11aIII : Prop
+  rule46Subrule11cNoticeRequired : Prop
+  transferGivenToPurchaser : Prop
+  rule46Subrule14aCertificateReceived : Prop
+  distributionPlanPreparedIncludingNecessaryCopies : Prop
+  distributionPlanForwardedToRegistrar : Prop
+  partiesWhoLodgedWritsAndExecutionDebtorNotified : Prop
+  rule46ASubrule9dReportMade : Prop
+  amountCents : Nat
+
+def Rule68Item5cPostSaleFeeClaimCompliant
+    (c : Rule68Item5cPostSaleFeeClaim) : Prop :=
+  c.units > 0 ∧
+    match c.kind with
+    | .purchaserDefaultNotice =>
+        c.purchaserFailedToComplyWithSaleConditions ∧
+          c.amountCents = c.units * 7400
+    | .rule46Subrule11Report =>
+        c.rule46Subrule11ReportMade ∧ c.amountCents = c.units * 7400
+    | .notifyDebtorOfRule46Subrule11Cancellation =>
+        c.cancellationUnderRule46Subrule11aIII ∧ c.amountCents = c.units * 2700
+    | .rule46Subrule11cNotice =>
+        c.rule46Subrule11cNoticeRequired ∧ c.amountCents = c.units * 2700
+    | .transferToPurchaser =>
+        c.transferGivenToPurchaser ∧ c.amountCents = c.units * 3500
+    | .receiveRule46Subrule14aCertificate =>
+        c.rule46Subrule14aCertificateReceived ∧ c.amountCents = c.units * 2700
+    | .prepareAndForwardDistributionPlan =>
+        c.distributionPlanPreparedIncludingNecessaryCopies ∧
+          c.distributionPlanForwardedToRegistrar ∧ c.amountCents = c.units * 14800
+    | .notifyPlanInspection =>
+        c.partiesWhoLodgedWritsAndExecutionDebtorNotified ∧
+          c.amountCents = c.units * 2700
+    | .rule46ASubrule9dReport =>
+        c.rule46ASubrule9dReportMade ∧ c.amountCents = c.units * 7400
+
+example : Rule68Item5cPostSaleFeeClaimCompliant
+    { kind := .purchaserDefaultNotice, units := 1,
+      purchaserFailedToComplyWithSaleConditions := True,
+      rule46Subrule11ReportMade := False,
+      cancellationUnderRule46Subrule11aIII := False,
+      rule46Subrule11cNoticeRequired := False,
+      transferGivenToPurchaser := False,
+      rule46Subrule14aCertificateReceived := False,
+      distributionPlanPreparedIncludingNecessaryCopies := False,
+      distributionPlanForwardedToRegistrar := False,
+      partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
+      rule46ASubrule9dReportMade := False, amountCents := 7400 } := by
+  simp [Rule68Item5cPostSaleFeeClaimCompliant]
+
+example : ¬ Rule68Item5cPostSaleFeeClaimCompliant
+    { kind := .purchaserDefaultNotice, units := 1,
+      purchaserFailedToComplyWithSaleConditions := False,
+      rule46Subrule11ReportMade := False,
+      cancellationUnderRule46Subrule11aIII := False,
+      rule46Subrule11cNoticeRequired := False,
+      transferGivenToPurchaser := False,
+      rule46Subrule14aCertificateReceived := False,
+      distributionPlanPreparedIncludingNecessaryCopies := False,
+      distributionPlanForwardedToRegistrar := False,
+      partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
+      rule46ASubrule9dReportMade := False, amountCents := 7400 } := by
+  simp [Rule68Item5cPostSaleFeeClaimCompliant]
+
+example : Rule68Item5cPostSaleFeeClaimCompliant
+    { kind := .notifyDebtorOfRule46Subrule11Cancellation, units := 2,
+      purchaserFailedToComplyWithSaleConditions := False,
+      rule46Subrule11ReportMade := False,
+      cancellationUnderRule46Subrule11aIII := True,
+      rule46Subrule11cNoticeRequired := False,
+      transferGivenToPurchaser := False,
+      rule46Subrule14aCertificateReceived := False,
+      distributionPlanPreparedIncludingNecessaryCopies := False,
+      distributionPlanForwardedToRegistrar := False,
+      partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
+      rule46ASubrule9dReportMade := False, amountCents := 5400 } := by
+  simp [Rule68Item5cPostSaleFeeClaimCompliant]
+
+example : Rule68Item5cPostSaleFeeClaimCompliant
+    { kind := .transferToPurchaser, units := 1,
+      purchaserFailedToComplyWithSaleConditions := False,
+      rule46Subrule11ReportMade := False,
+      cancellationUnderRule46Subrule11aIII := False,
+      rule46Subrule11cNoticeRequired := False,
+      transferGivenToPurchaser := True,
+      rule46Subrule14aCertificateReceived := False,
+      distributionPlanPreparedIncludingNecessaryCopies := False,
+      distributionPlanForwardedToRegistrar := False,
+      partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
+      rule46ASubrule9dReportMade := False, amountCents := 3500 } := by
+  simp [Rule68Item5cPostSaleFeeClaimCompliant]
+
+example : Rule68Item5cPostSaleFeeClaimCompliant
+    { kind := .prepareAndForwardDistributionPlan, units := 1,
+      purchaserFailedToComplyWithSaleConditions := False,
+      rule46Subrule11ReportMade := False,
+      cancellationUnderRule46Subrule11aIII := False,
+      rule46Subrule11cNoticeRequired := False,
+      transferGivenToPurchaser := False,
+      rule46Subrule14aCertificateReceived := False,
+      distributionPlanPreparedIncludingNecessaryCopies := True,
+      distributionPlanForwardedToRegistrar := True,
+      partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
+      rule46ASubrule9dReportMade := False, amountCents := 14800 } := by
+  simp [Rule68Item5cPostSaleFeeClaimCompliant]
+
+example : ¬ Rule68Item5cPostSaleFeeClaimCompliant
+    { kind := .prepareAndForwardDistributionPlan, units := 1,
+      purchaserFailedToComplyWithSaleConditions := False,
+      rule46Subrule11ReportMade := False,
+      cancellationUnderRule46Subrule11aIII := False,
+      rule46Subrule11cNoticeRequired := False,
+      transferGivenToPurchaser := False,
+      rule46Subrule14aCertificateReceived := False,
+      distributionPlanPreparedIncludingNecessaryCopies := True,
+      distributionPlanForwardedToRegistrar := False,
+      partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
+      rule46ASubrule9dReportMade := False, amountCents := 14800 } := by
+  simp [Rule68Item5cPostSaleFeeClaimCompliant]
+
+example : Rule68Item5cPostSaleFeeClaimCompliant
+    { kind := .notifyPlanInspection, units := 4,
+      purchaserFailedToComplyWithSaleConditions := False,
+      rule46Subrule11ReportMade := False,
+      cancellationUnderRule46Subrule11aIII := False,
+      rule46Subrule11cNoticeRequired := False,
+      transferGivenToPurchaser := False,
+      rule46Subrule14aCertificateReceived := False,
+      distributionPlanPreparedIncludingNecessaryCopies := False,
+      distributionPlanForwardedToRegistrar := False,
+      partiesWhoLodgedWritsAndExecutionDebtorNotified := True,
+      rule46ASubrule9dReportMade := False, amountCents := 10800 } := by
+  simp [Rule68Item5cPostSaleFeeClaimCompliant]
+
+example : Rule68Item5cPostSaleFeeClaimCompliant
+    { kind := .rule46ASubrule9dReport, units := 1,
+      purchaserFailedToComplyWithSaleConditions := False,
+      rule46Subrule11ReportMade := False,
+      cancellationUnderRule46Subrule11aIII := False,
+      rule46Subrule11cNoticeRequired := False,
+      transferGivenToPurchaser := False,
+      rule46Subrule14aCertificateReceived := False,
+      distributionPlanPreparedIncludingNecessaryCopies := False,
+      distributionPlanForwardedToRegistrar := False,
+      partiesWhoLodgedWritsAndExecutionDebtorNotified := False,
+      rule46ASubrule9dReportMade := True, amountCents := 7400 } := by
+  simp [Rule68Item5cPostSaleFeeClaimCompliant]
+
 end SouthAfricanUniformRules
 
 
