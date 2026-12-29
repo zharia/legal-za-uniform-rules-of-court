@@ -1,3 +1,14 @@
+## Rule 17 — defendant notice and combined-summons response sequence (29 December 2026)
+
+- [x] Added typed response alternatives: plea with or without reconvention, exception, and application to strike out.
+- [x] Modelled Rule 17(1)(a): where defendant disputes and wishes to defend, notice must be given within the time stated in the summons.
+- [x] Modelled Rule 17(1)(b): after notice, a combined summons requires a response within 20 court days; uses Rule 1's court-day engine, excludes the trigger day and includes the response day.
+- [x] Added executable 20-court-day acceptance and 21-court-day rejection examples.
+- [x] Updated Rule 17's specialist audit, matrix, declaration provenance and outstanding-boundary ledger; named declaration inventory is 3,638 across eight modules.
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52619224950](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52619224950).
+- [ ] Confirm Pages/provenance validation for the 3,638-declaration inventory.
+- **Rule 17 remains Partial.** The claimant/registrar/sheriff process in the 17(1) chapeau, address-distance calculation, registrar sequencing, field-level 17(4) negatives, source/version proof and independent review remain open.
+
 ## Rule 18 — exclusive signature-route correction (29 December 2026)
 
 - [x] Corrected `Rule18SignatureCompliant` so the joint advocate/attorney, sole right-of-appearance attorney and personal-party routes are mutually exclusive; the summons exception remains unchanged.
