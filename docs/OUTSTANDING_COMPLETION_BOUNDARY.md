@@ -1032,3 +1032,7 @@ Initial Lean validation exposed three failed match-reduction proofs in the versi
 ## Handover figures not reconciled to the live repository
 
 The prior handover's 720 source-unit / 394 accepted / 326 unresolved counts, 676-row generator input and 93-row ActRule crosswalk / 75 unmapped rows could not be located in the current repository tree or searchable repository text. They are not accepted as verified current inventory. The canonical project plan in this repository is M0–M9 followed by A1–A8; M0's current object index covers 91 Rule identifiers, 38 active forms, 123 amendment rows and nine Division indexes. M0 remains In progress. The handover figures remain an explicit reconciliation blocker until their exact artefacts can be identified; do not fabricate or backfill them from unrelated inventories.
+
+## 29 December 2026 — Rule 49A(1)(b) statutory dependency boundary
+
+Three declarations now preserve the express Criminal Procedure Act s 316(5)(b) condition as an opaque premise for the section 315(3) record route. No contents of that external Act were imported. The GN R.6975/2025 §9(b) deletion of Rule 49A(1)(c) is recorded as the reason the former Witwatersrand routing is historical-only from 30 January 2026. Commit 478ce20cb1a97efedc447a3833d73351b58c4607; provenance/count guard updated to 3,138; CI pending. The external statutory dependency remains an explicit unresolved limitation under the source boundary. Rule 49A remains Partial.
