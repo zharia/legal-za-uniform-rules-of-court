@@ -2986,12 +2986,19 @@ def ValidRule38AudiovisualLinkDefinition
 
 structure Rule39ClosingReplyLimit where
   bothCasesClosed : Prop
+  plaintiffOrAdvocateAddressesCourtFirst : Prop
+  defendantOrAdvocateAddressesCourtAfterPlaintiff : Prop
+  plaintiffReplyFollowsDefendantAddress : Prop
   plaintiffRepliesOnMatterArisingFromDefendantAddress : Prop
   numberOfPlaintiffReplyAdvocates : Nat
 
 def ValidRule39ClosingReplyLimit (r : Rule39ClosingReplyLimit) : Prop :=
-  r.plaintiffRepliesOnMatterArisingFromDefendantAddress →
-    (r.bothCasesClosed ∧ r.numberOfPlaintiffReplyAdvocates ≤ 1)
+  r.bothCasesClosed →
+    (r.plaintiffOrAdvocateAddressesCourtFirst ∧
+      r.defendantOrAdvocateAddressesCourtAfterPlaintiff ∧
+      (r.plaintiffReplyFollowsDefendantAddress →
+        (r.plaintiffRepliesOnMatterArisingFromDefendantAddress ∧
+          r.numberOfPlaintiffReplyAdvocates ≤ 1)))
 
 structure Rule39ThirdPartyEvidenceOrder where
   nonPlaintiffCounterclaimDefendantsPresent : Prop
@@ -3356,3 +3363,55 @@ example : ValidRule39RecordCertificationAndTranscript
 end SouthAfricanUniformRules
 
 
+
+
+/-! ## Rule 39(10) closing-address order and reply regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule39ClosingReplyLimit
+    ({ bothCasesClosed := True
+       plaintiffOrAdvocateAddressesCourtFirst := True
+       defendantOrAdvocateAddressesCourtAfterPlaintiff := True
+       plaintiffReplyFollowsDefendantAddress := False
+       plaintiffRepliesOnMatterArisingFromDefendantAddress := False
+       numberOfPlaintiffReplyAdvocates := 0 } : Rule39ClosingReplyLimit) := by
+  simp [ValidRule39ClosingReplyLimit]
+
+example : ValidRule39ClosingReplyLimit
+    ({ bothCasesClosed := True
+       plaintiffOrAdvocateAddressesCourtFirst := True
+       defendantOrAdvocateAddressesCourtAfterPlaintiff := True
+       plaintiffReplyFollowsDefendantAddress := True
+       plaintiffRepliesOnMatterArisingFromDefendantAddress := True
+       numberOfPlaintiffReplyAdvocates := 1 } : Rule39ClosingReplyLimit) := by
+  simp [ValidRule39ClosingReplyLimit]
+
+example : ¬ ValidRule39ClosingReplyLimit
+    ({ bothCasesClosed := True
+       plaintiffOrAdvocateAddressesCourtFirst := True
+       defendantOrAdvocateAddressesCourtAfterPlaintiff := False
+       plaintiffReplyFollowsDefendantAddress := False
+       plaintiffRepliesOnMatterArisingFromDefendantAddress := False
+       numberOfPlaintiffReplyAdvocates := 0 } : Rule39ClosingReplyLimit) := by
+  simp [ValidRule39ClosingReplyLimit]
+
+example : ¬ ValidRule39ClosingReplyLimit
+    ({ bothCasesClosed := True
+       plaintiffOrAdvocateAddressesCourtFirst := True
+       defendantOrAdvocateAddressesCourtAfterPlaintiff := True
+       plaintiffReplyFollowsDefendantAddress := True
+       plaintiffRepliesOnMatterArisingFromDefendantAddress := False
+       numberOfPlaintiffReplyAdvocates := 1 } : Rule39ClosingReplyLimit) := by
+  simp [ValidRule39ClosingReplyLimit]
+
+example : ¬ ValidRule39ClosingReplyLimit
+    ({ bothCasesClosed := True
+       plaintiffOrAdvocateAddressesCourtFirst := True
+       defendantOrAdvocateAddressesCourtAfterPlaintiff := True
+       plaintiffReplyFollowsDefendantAddress := True
+       plaintiffRepliesOnMatterArisingFromDefendantAddress := True
+       numberOfPlaintiffReplyAdvocates := 2 } : Rule39ClosingReplyLimit) := by
+  simp [ValidRule39ClosingReplyLimit]
+
+end SouthAfricanUniformRules
