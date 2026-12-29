@@ -362,3 +362,8 @@ The 91-row inventory is a work queue, not a completion certificate. Current disp
 ### Rule 49A(4) — attorney-specific record responsibility
 
 The supplied Rule 49A(4) text places responsibility on the appellant or attorney, but transfers it to the Director of Public Prosecutions where the appellant is not represented by an attorney. The current model had used the broader legalRepresentativeExists fact, which did not faithfully encode the source's attorney-specific trigger. Added appellantRepresentedByAttorney and made that the responsibility branch condition, independently of the representative-existence fact used for the notice route. Added positive and negative tests for both branches, including the case where a legal representative exists but the appellant is not represented by an attorney. Sole source: supplied Rule 49A(4) text in Uniform-Rules-of-Court.md; no external source introduced. Code commits 02ab67a09f5d2e2a84416d60d66e652476ebad31 and a7d44717da85b0bf5d283011b5678d268ec9d914; provenance refresh 625466336c818d567ddcf90aa7bec14c61f20b0b. Validation pending.
+
+
+### Rule 49A(1)(a) — represented and unrepresented notice regressions
+
+Added direct boundary tests for the current notice predicate: represented-appellant notice to both registrar and DPP; failure when either recipient is omitted; the unrepresented either-recipient route with residential/postal address and email where available; missing-address rejection; and the 10-day maximum. The tests use only the supplied Rule 49A source text and existing current-version note. Lean validation pending in run #52510326784 (commit f5bcca813a29d97480eac3a54fbbdcf278b8399e). The model remains partial pending remaining Rule 49A branch/version reconciliation and legal review.
