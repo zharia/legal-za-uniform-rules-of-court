@@ -11,6 +11,10 @@ Rule 5 now has a clause-specific model and audit in [RULE5_EDICTAL_CITATION_AUDI
 
 Rule 6 has a clause-by-clause audit in [RULE6_APPLICATIONS_AUDIT.md](RULE6_APPLICATIONS_AUDIT.md) and a new Lean tranche for urgent ex parte supplements, Rule 57/Master submission, affidavit strike-out and State-period scope. The Rule 6 model and boundary-witness build passed in run #52601702788; the 3,584-declaration provenance/Pages checks passed in run #52601938223. A later Rule 4 time-precision refinement is awaiting its integrated rerun. Material remaining work includes complete source-to-predicate mapping, allocation-trigger branch tests, service/deadline boundaries, deleted-subrule version handling and source/version proof. Rule 6 remains Partial. Only the supplied Rule 6 transcription and inline annotations are admitted.
 
+## Rule 7 power of attorney — current closure boundary
+
+Rule 7 has a clause-closure audit in [RULE7_POWER_OF_ATTORNEY_AUDIT.md](RULE7_POWER_OF_ATTORNEY_AUDIT.md). The Lean model's optional-dispute semantics, dispute consequence, postponement power, State Attorney exemption-aware appeal filing and filed-power execution conditions have been corrected; the integrated build passes. The transcription's “telegramended” phrase remains unresolved and the State Attorney Act is not imported. The 3,588-declaration provenance/Pages check remains pending. Rule 7 remains Partial.
+
 ## Formalisation-first execution boundary
 
 The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
