@@ -768,3 +768,8 @@ Rule 38 privilege protections are now distinct by subject: documents prohibit in
 
 
 Rule 38 return triggers are now method-specific: document return follows inspection/copying; thing return follows inspection/copying/photographing. The shared predicate was removed and thing-return positive/negative tests added. No declaration count change (3,018); provenance refreshed. Code commits `e52fd56fbddf69339c80b7b3bb075d4075c19848` and `73ae273c0f8a97dbedba420be6246ea0eadd3383`; validation pending.
+
+
+## Rule 39 trial procedure and record audit — 29 December 2026
+
+Rule 39 now distinguishes the liquidated-demand no-evidence default from a court order requiring evidence; limits the pleading-default bar to set-down and proved default; maps counterclaim/third-party roles; encodes opening-outline, absolution-address and one-advocate rights; preserves split-onus cross-examination, re-examination and later recall; and requires recorder oath, record certification/filing, transcript preparation/certification/filing and the deemed-correct default. Magistrates' court transfer now requires consent, written application through the registrar and jurisdiction. Costs penalties require undue prolongation by one of the specified forms of conduct. Source: `Uniform-Rules-of-Court.md:3430–3568`. No declaration count change (3,018); provenance refreshed. Lean validation pending.
