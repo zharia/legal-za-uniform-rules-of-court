@@ -10851,13 +10851,15 @@ structure Rule1BExhibitRecord where
   partiesAgreeOnTrialOrHearingExhibits : Prop
   exhibitsMarkedAndFiledOnSystem : Prop
   conventionalMethodRequired : Prop
+  exhibitsTenderedAtTrialOrHearing : Prop
   electronicallyMaintainableExhibits : Prop
   maintainedInElectronicCourtRecord : Prop
 
 def Rule1BExhibitRecordCompliant (e : Rule1BExhibitRecord) : Prop :=
   (e.partiesAgreeOnTrialOrHearingExhibits ∧ ¬ e.conventionalMethodRequired →
     e.exhibitsMarkedAndFiledOnSystem) ∧
-    (e.electronicallyMaintainableExhibits → e.maintainedInElectronicCourtRecord)
+    (e.exhibitsTenderedAtTrialOrHearing ∧ e.electronicallyMaintainableExhibits →
+      e.maintainedInElectronicCourtRecord)
 
 structure Rule1BExistingProceedingTransition where
   proceedingCommencedBeforeSystemOperational : Prop
@@ -14936,5 +14938,39 @@ example : ValidEJusticeFilingReceipt
        filedAfterRule3ClosingTime := False
        deemedFiledOnNextCourtDay := False } : EJusticeFilingReceipt) := by
   simp [ValidEJusticeFilingReceipt]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 1B(9)(b) tendered-electronic-exhibit scope regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule1BExhibitRecordCompliant
+    ({ partiesAgreeOnTrialOrHearingExhibits := False
+       exhibitsMarkedAndFiledOnSystem := False
+       conventionalMethodRequired := False
+       exhibitsTenderedAtTrialOrHearing := False
+       electronicallyMaintainableExhibits := True
+       maintainedInElectronicCourtRecord := False } : Rule1BExhibitRecord) := by
+  simp [Rule1BExhibitRecordCompliant]
+
+example : Rule1BExhibitRecordCompliant
+    ({ partiesAgreeOnTrialOrHearingExhibits := False
+       exhibitsMarkedAndFiledOnSystem := False
+       conventionalMethodRequired := False
+       exhibitsTenderedAtTrialOrHearing := True
+       electronicallyMaintainableExhibits := True
+       maintainedInElectronicCourtRecord := True } : Rule1BExhibitRecord) := by
+  simp [Rule1BExhibitRecordCompliant]
+
+example : ¬ Rule1BExhibitRecordCompliant
+    ({ partiesAgreeOnTrialOrHearingExhibits := False
+       exhibitsMarkedAndFiledOnSystem := False
+       conventionalMethodRequired := False
+       exhibitsTenderedAtTrialOrHearing := True
+       electronicallyMaintainableExhibits := True
+       maintainedInElectronicCourtRecord := False } : Rule1BExhibitRecord) := by
+  simp [Rule1BExhibitRecordCompliant]
 
 end SouthAfricanUniformRules
