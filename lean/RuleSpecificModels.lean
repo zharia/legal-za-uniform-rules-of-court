@@ -1784,10 +1784,12 @@ structure Rule30OrderCompliance where
   orderCompliedWith : Prop
   furtherStepTaken : Prop
   applicationForExtensionToComply : Prop
+  extensionApplicationIsOnlyFurtherStep : Prop
 
 def ValidRule30OrderCompliance (c : Rule30OrderCompliance) : Prop :=
   (c.courtOrderMade ∧ c.furtherStepTaken ∧ ¬ c.orderCompliedWith) →
-    c.applicationForExtensionToComply
+    (c.applicationForExtensionToComply ∧
+      c.extensionApplicationIsOnlyFurtherStep)
 
 theorem rule30_further_step_before_compliance_requires_extension_application
     (c : Rule30OrderCompliance)
@@ -1795,7 +1797,8 @@ theorem rule30_further_step_before_compliance_requires_extension_application
     (horder : c.courtOrderMade)
     (hstep : c.furtherStepTaken)
     (hunpaid : ¬ c.orderCompliedWith) :
-    c.applicationForExtensionToComply := h ⟨horder, hstep, hunpaid⟩
+    c.applicationForExtensionToComply ∧
+      c.extensionApplicationIsOnlyFurtherStep := h ⟨horder, hstep, hunpaid⟩
 
 def rule30ADefaultNoticeDeadlineSpecification : DeadlineSpecification :=
   { authority := { number := 30, subrule := some 1 }
@@ -1828,6 +1831,8 @@ structure Rule30ADefaultNotice where
   failureToComplyWithRuleRequestOrNotice : Prop
   failureToComplyWithCourtOrderOrDirection : Prop
   failureInRule37AJudicialCaseManagementProcess : Prop
+  noticeGivenByOtherParty : Prop
+  noticeDeliveredToDefaultingParty : Prop
   noticeOfIntentionToApplyDelivered : Prop
   noticeDeliveryDate : GregorianDate
   applicationDate : GregorianDate
@@ -1836,6 +1841,8 @@ def ValidRule30ADefaultNotice (n : Rule30ADefaultNotice) : Prop :=
   (n.failureToComplyWithRuleRequestOrNotice ∨
     n.failureToComplyWithCourtOrderOrDirection ∨
     n.failureInRule37AJudicialCaseManagementProcess) ∧
+  n.noticeGivenByOtherParty ∧
+  n.noticeDeliveredToDefaultingParty ∧
   n.noticeOfIntentionToApplyDelivered ∧
   Rule30ATenCourtDaysElapsed n.noticeDeliveryDate n.applicationDate = true
 
