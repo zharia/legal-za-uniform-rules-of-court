@@ -4610,3 +4610,24 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule30_set_aside_or_other_remedy_is_discretionary (L7982)
 
 **Proof boundary:** makes the 16 December–15 January Rule 26 exclusion explicit as a countable-day arithmetic invariant; records extension, condonation and rule nisi revival as discretionary court powers; records the notifying party's default liability for amendment costs subject to a contrary court direction and the discretionary nature of amendment leave; and expressly classifies Rule 30's set-aside/alternative remedial power as discretionary. Rule 26–30 models remain partial pending integration and adversarial timing/remedy coverage.
+
+### lean/RuleSpecificModels.lean — Rule 50 — prosecution, cross-appeal lapse and hearing allocation
+
+**Declarations:** 13  
+**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
+
+- structure Rule50AppealProsecutionAndCrossAppeal2026 (L19831)
+- def ValidRule50AppealProsecutionAndCrossAppeal2026 (L19842)
+- theorem rule50_appeal_not_prosecuted_within_sixty_days_lapses (L19866)
+- theorem rule50_prosecution_of_appeal_prosecutes_noted_cross_appeal (L19875)
+- theorem rule50_cross_appeal_lapses_after_twenty_days_without_hearing_application (L19884)
+- theorem rule50_timely_cross_appeal_hearing_application_preserves_cross_appeal (L19895)
+- structure Rule50HearingAllocationAndReciprocalSetDown2026 (L19903)
+- def ValidRule50HearingAllocationAndReciprocalSetDown2026 (L19917)
+- theorem rule50_registrar_must_wait_for_record_compliance_before_setdown (L19933)
+- theorem rule50_hearing_date_requires_forty_days_or_written_consent (L19940)
+- theorem rule50_setdown_notice_requires_twenty_days_to_parties_and_clerk (L19948)
+- theorem rule50_appeal_setdown_notice_also_sets_down_pending_cross_appeal (L19956)
+- theorem rule50_cross_appeal_setdown_notice_also_sets_down_pending_appeal (L19964)
+
+**Proof boundary:** adds the 60-day appeal prosecution/lapse condition; the automatic prosecution of a duly noted cross-appeal when the main appeal is prosecuted; the 20-day post-lapse cross-appeal hearing-date preservation route; the registrar's prohibition on assigning a hearing date before Rule 50(7)(a)–(c) compliance; the 40-day minimum hearing lead time subject to written consent of all parties; the 20-day written set-down notice to parties and originating clerk; and reciprocal set-down effect for a pending appeal/cross-appeal. This is a source-bounded extension, not completion of Rule 50: record-content/version branches, heads-of-argument edges, urgent directions, full historical amendment proof, integrated date tests and independent review remain open.
