@@ -1883,7 +1883,7 @@ A source-to-model comparison of GN R.7531/2026, GG 54757, p. 239, exposed a conf
 
 The same comparison identified that Rule 54(4) requires private-prosecution costs and charges to be handed to the sheriff **at the same time** as delivery. The field now encodes that temporal relationship (`privateProsecutionServiceCostsPaidToSheriffAtDelivery`), with a negative witness proving that payment not made at delivery fails. Two positive examples demonstrate independent notice/delivery actors for DPP and private-prosecution writ routes.
 
-The primary source is the already-listed GN R.7531/2026 source record in `docs/CURRENT_RULE_SOURCE_BASELINE.md`; no external authority was added. One new Lean inductive records the permitted Rule 54(3)–(4) actor class. The current declaration inventory is 3,019 across seven modules. Lean and provenance validation are pending.
+The primary source is the already-listed GN R.7531/2026 source record in `docs/CURRENT_RULE_SOURCE_BASELINE.md`; no external authority was added. One new Lean inductive records the permitted Rule 54(3)–(4) actor class. The current declaration inventory is 3,030 across seven modules. Lean and provenance validation are pending.
 
 
 ### 29 December 2026 — Rule 1B(4)/(7) oversized-document correction
@@ -2038,3 +2038,6 @@ The Rule 39(10) closing-address model now requires the plaintiff to address firs
 
 
 - [x] Rule 39's default, set-down, split-onus, trial-record, recorder-oath, transfer, costs, transcript-access and closing-address regressions now pass the seven-module Lean build in [run #52421688628](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52421688628), commit `5feb2512cf5e1b29978d55d6c44ce745df87e222`. The preceding failed runs exposed the derived `Inhabited` fixture not reducing definitionally and one theorem projection; replaced it with an explicit private fixture and corrected the projection. The 3,019-declaration provenance/guard check passed in [run #52421757902](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52421757902), commit `13023e9b7a1fc8dee314c4d503dfdda64e82956d`. Final boundary/site check is running.
+
+
+- [x] Rule 40's detailed 2022 indigent-application/practitioner lifecycle model and refined opponent/cost-distribution predicates add 11 named declarations (one structure, eight predicates, two private regression fixtures). The provenance inventory and guard now expect 3,030 declarations. Rule 40 source proof and Lean validation are pending.
