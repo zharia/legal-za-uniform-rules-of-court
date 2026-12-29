@@ -1,3 +1,18 @@
+## Rules 17–18 — source-bounded clause audits and model gap classification (29 December 2026)
+
+- [x] Re-read the complete Rule 17 text at `Uniform-Rules-of-Court.md:1560–1633`, including the amendment annotations printed there; admitted no authority outside the source documentation.
+- [x] Re-read the complete Rule 18 text at `Uniform-Rules-of-Court.md:1634–1720`, including the amendment annotations printed there; named external statutes/Rules remain opaque cross-references only.
+- [x] Added `docs/RULE17_SUMMONS_AUDIT.md`: clause-by-clause map of 17(1)–(4), existing Lean declarations, precise gaps, source limitations and acceptance tests.
+- [x] Added `docs/RULE18_PLEADING_AUDIT.md`: clause-by-clause map of 18(1)–(12), signature exclusivity defect, contract-field granularity, multiple-claimant birth-date coverage and Rule 18(12) exhaustiveness gaps.
+- [x] Reconciled Rules 17 and 18 in the master completion matrix; both remain Partial and the specialist audit documents are now the authoritative outstanding-work lists for these Rules.
+- [ ] Rule 17: formalise the summons/combined-summons procedural sequence, defendant's intention-to-defend trigger, and combined-summons 20-day response window; model the allowed response alternatives and test 20/21-day boundaries using only the repository's Rule 1 time-computation source.
+- [ ] Rule 17: add negative witnesses for wrong Form 9/Form 10, absent Form 10 particulars, each party/address/contact field, registrar sequencing, alternative-service election, written consent and all Rule 17(4) particulars.
+- [ ] Rule 18: replace the non-exclusive signature disjunction with mutually exclusive routes; decompose contract particulars; represent every claimant's birth date; prove every 18(1)–(11) breach reaches the irregular-step predicate.
+- [ ] Rule 18: add field-level positive/negative witnesses for title, numbering, material facts, denials, divorce relevance/grounds, damages quantum and each practicable injury-damages head.
+- [ ] Update `LEAN_MODEL_PROVENANCE.md` and exact declaration-count guard after Lean changes; run integrated Lean build, unfinished-proof/axiom guard and Pages/source consistency checks.
+- [ ] Complete source/version proof and independent review only from material included directly in the repository's Uniform Rules source documentation. The audits do not claim primary Gazette page-image verification.
+- **Disposition:** documentation and gap classification are complete for this tranche; legal formalisation of Rules 17 and 18 remains incomplete. No declaration-count or validation claim is made for these documentation-only commits.
+
 ## Rule 16 representation — Rule 16(2)(b) no-new-attorney trigger (29 December 2026)
 
 - [x] Added `docs/RULE16_REPRESENTATION_AUDIT.md` with clause-level closure for Rule 16(1)–(4), amendment annotations and source restrictions.
