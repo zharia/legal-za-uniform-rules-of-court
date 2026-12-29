@@ -5713,25 +5713,25 @@ structure Rule54ChangeOfTrialPlace2026 where
   applicationToChangePlaceOfTrial : Prop
   madeOnNotice : Prop
   madeByDPPOrAccused : Prop
-  courtMakesAppropriateOrder : Prop
+  courtMayMakeAppropriateOrder : Prop
 
 def ValidRule54ChangeOfTrialPlace2026
     (a : Rule54ChangeOfTrialPlace2026) : Prop :=
   a.applicationToChangePlaceOfTrial →
     (a.madeOnNotice ∧ a.madeByDPPOrAccused ∧
-      a.courtMakesAppropriateOrder)
+      a.courtMayMakeAppropriateOrder)
 
 
 
 structure Rule54CommittedForSentence2026 where
   personCommittedForSentenceUnderSection121 : Prop
   indictedBeforeHighCourt : Prop
-  broughtUpAtAnySittingForCriminalBusiness : Prop
+  courtMayBringUpAtAnyCriminalSitting : Prop
 
 def ValidRule54CommittedForSentence2026
     (s : Rule54CommittedForSentence2026) : Prop :=
   (s.personCommittedForSentenceUnderSection121 ∧ s.indictedBeforeHighCourt) →
-    s.broughtUpAtAnySittingForCriminalBusiness
+    s.courtMayBringUpAtAnyCriminalSitting
 
 structure Rule54UnpaidContemptFineWarrant2026 where
   courtImposedContemptFine : Prop
