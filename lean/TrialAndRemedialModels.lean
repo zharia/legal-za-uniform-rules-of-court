@@ -2130,17 +2130,34 @@ structure DocumentDestruction where
   matterWithdrawn : Prop
   yearsSinceLastDocumentFiled : Nat
   ArchivesActRequirementsObserved : Prop
+  documentsFiledInRegistrarOffice : Prop
+  documentsRelateToMatter : Prop
+  registrarAuthorisesDestruction : Prop
 
+/-- Rule 64 gives the registrar a power to authorise destruction only where
+    the matter is neither adjudicated nor withdrawn, three years have elapsed
+    since the last filing, the documents are held in the registrar's office
+    and relate to that matter, and the Archives Act is observed. -/
 def RegistrarMayDestroyDocuments (d : DocumentDestruction) : Prop :=
   ¬ d.matterAdjudicated ∧ ¬ d.matterWithdrawn ∧
   d.yearsSinceLastDocumentFiled ≥ 3 ∧
-  d.ArchivesActRequirementsObserved
+  d.ArchivesActRequirementsObserved ∧
+  d.documentsFiledInRegistrarOffice ∧ d.documentsRelateToMatter
+
+/-- Eligibility is not the same as the registrar's actual discretionary
+    authorisation. Destruction is authorised only when the power exists and
+    the registrar exercises it. -/
+def Rule64DestructionAuthorised (d : DocumentDestruction) : Prop :=
+  RegistrarMayDestroyDocuments d ∧ d.registrarAuthorisesDestruction
 
 example : RegistrarMayDestroyDocuments
     ({ matterAdjudicated := False
        matterWithdrawn := False
        yearsSinceLastDocumentFiled := 3
-       ArchivesActRequirementsObserved := True } : DocumentDestruction) := by
+       ArchivesActRequirementsObserved := True
+       documentsFiledInRegistrarOffice := True
+       documentsRelateToMatter := True
+       registrarAuthorisesDestruction := True } : DocumentDestruction) := by
   simp [RegistrarMayDestroyDocuments]
 
 example : ¬ RegistrarMayDestroyDocuments
@@ -2168,8 +2185,45 @@ example : ¬ RegistrarMayDestroyDocuments
     ({ matterAdjudicated := False
        matterWithdrawn := False
        yearsSinceLastDocumentFiled := 3
-       ArchivesActRequirementsObserved := False } : DocumentDestruction) := by
+       ArchivesActRequirementsObserved := False
+       documentsFiledInRegistrarOffice := True
+       documentsRelateToMatter := True
+       registrarAuthorisesDestruction := True } : DocumentDestruction) := by
   simp [RegistrarMayDestroyDocuments]
+
+example : ¬ RegistrarMayDestroyDocuments
+    ({ matterAdjudicated := False
+       matterWithdrawn := False
+       yearsSinceLastDocumentFiled := 3
+       ArchivesActRequirementsObserved := True
+       documentsFiledInRegistrarOffice := False
+       documentsRelateToMatter := True
+       registrarAuthorisesDestruction := True } : DocumentDestruction) := by
+  simp [RegistrarMayDestroyDocuments]
+
+example : ¬ RegistrarMayDestroyDocuments
+    ({ matterAdjudicated := False
+       matterWithdrawn := False
+       yearsSinceLastDocumentFiled := 3
+       ArchivesActRequirementsObserved := True
+       documentsFiledInRegistrarOffice := True
+       documentsRelateToMatter := False
+       registrarAuthorisesDestruction := True } : DocumentDestruction) := by
+  simp [RegistrarMayDestroyDocuments]
+
+theorem rule64_permission_does_not_compel_authorisation :
+    ∃ d : DocumentDestruction,
+      RegistrarMayDestroyDocuments d ∧ ¬ Rule64DestructionAuthorised d := by
+  refine ⟨{ matterAdjudicated := False
+            matterWithdrawn := False
+            yearsSinceLastDocumentFiled := 3
+            ArchivesActRequirementsObserved := True
+            documentsFiledInRegistrarOffice := True
+            documentsRelateToMatter := True
+            registrarAuthorisesDestruction := False }, ?_⟩
+  constructor
+  · simp [RegistrarMayDestroyDocuments]
+  · simp [Rule64DestructionAuthorised, RegistrarMayDestroyDocuments]
 
 /-! ## Rule 65 — commissioners -/
 
