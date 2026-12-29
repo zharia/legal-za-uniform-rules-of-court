@@ -3830,6 +3830,6 @@ example : ¬ ValidRule40OpponentChallenge
        applicationAtAnyStage := False
        seeksDismissalOrDebarringFromIndigentStatus := False
        courtMakesFitOrderIncludingCosts := True } : Rule40OpponentChallenge) := by
-  simp [ValidRule40OpponentChallenge]
+  simp [ValidRule40OpponentChallenge, Rule40OpponentMayChallenge]
 
 end SouthAfricanUniformRules
