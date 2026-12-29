@@ -7257,6 +7257,24 @@ theorem rule12_ineligible_person_cannot_receive_intervention_leave
     False :=
   hnotEligible (h hleave).1
 
+
+
+theorem rule12_application_outside_proceedings_precludes_eligibility
+    (a : Rule12InterventionApplication)
+    (hnotAtAnyStage : ¬ a.applicationAtAnyStage) :
+    ¬ Rule12InterventionEligible a := by
+  intro h
+  exact hnotAtAnyStage h.2.2
+
+theorem rule12_ineligible_person_cannot_receive_ancillary_orders
+    (a : Rule12InterventionApplication)
+    (hnotEligible : ¬ a.applicantEntitledToJoinAsPlaintiffOrLiableAsDefendant)
+    (h : Rule12AncillaryOrdersValid a)
+    (horder : Rule12AncillaryOrders a) :
+    False :=
+  hnotEligible (h horder).1
+
+
 /-! ## Rule 13 — third-party notice, pleadings and separation -/
 
 structure Rule13ThirdPartyProcedure where
