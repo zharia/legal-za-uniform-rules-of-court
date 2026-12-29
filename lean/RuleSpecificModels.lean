@@ -11018,7 +11018,8 @@ theorem rule59_cross_division_recognition_requires_scope_and_registrar_notificat
     t.deemedForAllDivisionsWithinAdmittedLanguagePairs ∧
       t.registrarNotifiesOtherDivisions ∧
       t.registrarFurnishesAddressToOtherRegistrars := by
-  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+  rcases h with ⟨_, _, _, _, _, hdeemed, hnotify, haddress, _, _, _⟩
+  exact ⟨hdeemed, hnotify, haddress⟩
 
 /-- Rule 59's certificate route is not satisfied by an unqualified examiner. -/
 example : ¬ Rule59AdmissionCompliant
