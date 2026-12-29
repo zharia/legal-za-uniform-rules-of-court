@@ -1,3 +1,11 @@
+## Rule 21 date-clock validation — 29 December 2026
+
+- [x] Request lead time is computed backwards from trial date using 20 Rule 1 court days; 20/19-day fixtures are included.
+- [x] Reply period is computed forwards from receipt using 10 Rule 1 court days; 10/11-day fixtures are included.
+- [x] Signature routes are mutually exclusive and the litigant-in-person exception is explicit.
+- [ ] Add continuous-calendar and holiday/month/year transition fixtures; add independent negative witnesses for each signature, remedy and cost route.
+- **Rule 21 remains Partial.**
+
 ## Rules 20–27 — latest closure update (29 December 2026)
 
 - [x] Rule 22(5): added a scoped irregular-step predicate for a delivered plea that fails Rule 22(2)–(3).
