@@ -159,7 +159,7 @@ The former Rule 54 in the 4 July 2025 base consolidation is superseded in full f
 
 - changes the initiating criminal-indictment writ issuer to the Director of Public Prosecutions, with a private-prosecution route through the prosecutor or legal representative;
 - updates the terminology and institutional references in the indictment and trial-notice provisions;
-- allocates criminal witness subpoena issue to the registrar's office, by the DPP or private party / legal representative;
+- allocates criminal witness subpoena issue to the registrar's office, by the DPP or private party / legal representative, for superior courts other than a Circuit Court (the express Circuit Court exception is retained);
 - requires the subpoena to correspond substantially with Form 16B;
 - specifies personal and qualified substitute-recipient service, and permits affixing to the outer/principal door where premises are kept closed to prevent service;
 - requires service as near as possible between 07:00 and 19:00;
