@@ -5593,6 +5593,7 @@ inductive Rule54AgreedCopyTransmission2026
 
 structure Rule54CriminalSubpoena2026 where
   issuer : Rule54SubpoenaIssuer2026
+  courtIsCircuitCourt : Prop
   issuedFromRegistrarOffice : Prop
   directedToSheriff : Prop
   deliveredToSheriffForService : Prop
@@ -5635,7 +5636,7 @@ def Rule54ServiceMethodConditions2026
 
 def ValidRule54CriminalSubpoena2026
     (s : Rule54CriminalSubpoena2026) : Prop :=
-  s.issuedFromRegistrarOffice ∧ s.directedToSheriff ∧
+  (s.courtIsCircuitCourt ∨ s.issuedFromRegistrarOffice) ∧ s.directedToSheriff ∧
   s.deliveredToSheriffForService ∧ s.sufficientCopiesForPersonsServed ∧
   (s.privateProsecution →
     ((s.issuer = .privateProsecutor ∨
@@ -16798,6 +16799,7 @@ namespace SouthAfricanUniformRules
 
 example : ValidRule54CriminalSubpoena2026
     ({ issuer := .directorOfPublicProsecutions
+       courtIsCircuitCourt := False
        issuedFromRegistrarOffice := True
        directedToSheriff := True
        deliveredToSheriffForService := True
@@ -16831,6 +16833,7 @@ example : ValidRule54CriminalSubpoena2026
 
 example : ¬ ValidRule54CriminalSubpoena2026
     ({ issuer := .directorOfPublicProsecutions
+       courtIsCircuitCourt := False
        issuedFromRegistrarOffice := True
        directedToSheriff := True
        deliveredToSheriffForService := True
@@ -17080,6 +17083,7 @@ namespace SouthAfricanUniformRules
 
 example : ¬ ValidRule54CriminalSubpoena2026
     ({ issuer := .directorOfPublicProsecutions
+       courtIsCircuitCourt := False
        issuedFromRegistrarOffice := True
        directedToSheriff := True
        deliveredToSheriffForService := True
@@ -17113,6 +17117,7 @@ example : ¬ ValidRule54CriminalSubpoena2026
 
 example : ¬ ValidRule54CriminalSubpoena2026
     ({ issuer := .directorOfPublicProsecutions
+       courtIsCircuitCourt := False
        issuedFromRegistrarOffice := True
        directedToSheriff := True
        deliveredToSheriffForService := True
@@ -21541,5 +21546,55 @@ example : ¬ Rule52CurrentRecordTransmissionCompliant
        recordsHeldByDivisionRegistrar := False
        circuitRecordRegistrarIsCustodianDivisionRegistrar := False } : Rule52SupremeCourtAppealCurrent2026) := by
   simp [Rule52CurrentRecordTransmissionCompliant]
+
+
+/-! ## Rule 54(5) Circuit Court exception to registrar-office issue route — GN R.7531/2026 -/
+
+namespace SouthAfricanUniformRules
+
+def rule54CircuitCourtSubpoenaFixture : Rule54CriminalSubpoena2026 :=
+  { issuer := .directorOfPublicProsecutions
+    courtIsCircuitCourt := True
+    issuedFromRegistrarOffice := False
+    directedToSheriff := True
+    deliveredToSheriffForService := True
+    sufficientCopiesForPersonsServed := True
+    privateProsecution := False
+    privateProsecutionCostsPaid := False
+    substantiallyCorrespondsWithForm16B := True
+    serviceMethod := .personal
+    substituteRecipientApparentlyAtLeast16 := False
+    substituteRecipientApparentlyResidesOrWorksThere := False
+    premisesKeptClosedToPreventService := False
+    serviceBetweenSevenAndNineteenWherePossible := True
+    witnessRequestsOriginal := False
+    originalExhibitedToWitness := False
+    returnOfServiceSpecifiesMethod := True
+    agreedCopyTransmission := none
+    witnessAgreedToCopyTransmission := False
+    agreedCopyTransmissionProofAttached := False
+    returnAndOriginalFiledInDocketOrWithRegistrar := True
+    requiredServiceCircumstancesRecorded := True
+    uniqueCourtReferenceAndCaseNumber := True
+    appearanceDateTimeCourtAddressAndCourtroom := True
+    section158InformationIncluded := True
+    DPPNameAndContactIncluded := True
+    nonComplianceConsequencesIncluded := True
+    courtAuthorisedAudiovisualTestimony := False
+    audiovisualLinkSentWhenAuthorised := False
+    audiovisualCoordinatorContactIncluded := False
+    proofOfLinkAndAnyResponseSubmitted := False }
+
+example : ValidRule54CriminalSubpoena2026 rule54CircuitCourtSubpoenaFixture := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026,
+    rule54CircuitCourtSubpoenaFixture]
+
+example : ¬ ValidRule54CriminalSubpoena2026
+    { rule54CircuitCourtSubpoenaFixture with courtIsCircuitCourt := False } := by
+  simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026,
+    rule54CircuitCourtSubpoenaFixture]
+
+end SouthAfricanUniformRules
+
 
 end SouthAfricanUniformRules
