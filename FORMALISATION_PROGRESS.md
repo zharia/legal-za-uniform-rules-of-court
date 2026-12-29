@@ -2376,3 +2376,7 @@ The first Lean attempt on commit da1454f1d1d2130d8caf34c840d33112ae96e46a failed
 ## 29 December 2026 — Rule 52 copy-fee fixture proof correction
 
 The first Lean run after adding the explicit poverty/free-copy predicate failed in two positive fixtures because `simp` did not unfold the nested `Rule52CurrentAppellantCopyFeeCompliant` definition. The fixtures already supplied the required fee-paid facts; the proof scripts now unfold both predicates explicitly. Correction commit: 9a86252b8938ecc32ce400ef93e0885c6b3ecabf. Revalidation is pending. No declarations changed; the exact inventory remains 3,162.
+
+## 29 December 2026 — Rule 52 provenance line refresh
+
+The Pages audit correctly detected that the Rule 52 current-model field additions had shifted downstream Rule 53 declaration locations by nine lines. Refreshed all **297** RuleSpecificModels provenance line references against the current source file in commit f330fb05f58a9f1b8bfea249390f89a3e7dee91f. No declaration names or counts changed; inventory remains 3,162. Pages revalidation is pending.
