@@ -3765,6 +3765,24 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule16_integrated_termination_preserves_notice_and_rule40 (L19984)
 **Proof boundary:** Models attorney appearance and service address, party termination, replacement attorney/self-representation address requirements, effective service address and preservation of prior valid service unless the court orders otherwise, attorney withdrawal notices, Rule 4A compliance when fax/e-mail is used, the former client's ten-day notification of a new address to the Registrar and all parties, and subsequent service-cost liability. Three additional theorems and negative boundary examples cover prior-service preservation, Rule 4A withdrawal communications and the ten-day address notification. Interactions with Rule 40 and all exceptional court directions remain open.
 - theorem rule16_no_further_attorney_requires_rule16_2b_address_particulars (L18633)
+### lean/RuleSpecificModels.lean — Rule 7 — current authority-to-act model
+**Declarations:** 13  
+**Rule/source references:** [Rule 7, source transcription lines 1019–1060](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1019-L1060).
+- structure Rule7AuthorityToAct (L18659)
+- def Rule7AuthorityDisputeCompliant (L18682)
+- def Rule7AuthorityAfterDisputeCompliant (L18688)
+- def Rule7AppealPowerCompliant (L18694)
+- def Rule7PowerExecutionCompliant (L18699)
+- def Rule7StateAttorneyExemption (L18705)
+- def Rule7AppealPowerWithStateAttorneyExemptionCompliant (L18711)
+- def CourtMayPostponeRule7HearingToEstablishAuthority (L18715)
+- theorem rule7_attorney_appeal_setdown_requires_filed_power (L18721)
+- theorem rule7_power_signed_for_party_requires_proof_of_signing_authority (L18728)
+- theorem rule7_no_authority_dispute_means_no_dispute_deadline_condition (L18736)
+- theorem rule7_dispute_requires_person_acting_for_party (L18745)
+- theorem rule7_state_attorney_exemption_satisfies_appeal_power_gate (L18752)
+**Proof boundary:** models the current Rule 7 authority challenge, dispute and post-dispute proof, appeal set-down and advocate-instruction power, power execution, State Attorney exemption, postponement discretion and actor-specific proof consequences. The separate CivilActionSequenceModels Rule 7 declarations remain a legacy parallel abstraction; no outside authority is used.
+
 ### lean/RuleSpecificModels.lean — Rule 19 — notice of intention to defend
 **Declarations:** 24  
 **Rule/source references:** [Rule 19, source transcription lines 1721–1783](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1721-L1783); [Rule 1 court-day definition, lines 310–357](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L310-L357).
