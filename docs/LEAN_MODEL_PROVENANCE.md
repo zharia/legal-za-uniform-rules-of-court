@@ -3940,7 +3940,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule14IntegratedProceeding (L14696)
 - def Rule14IntegratedProceedingCoherent (L14707)
 - def ValidRule14IntegratedProceeding (L14741)
-- theorem rule14_integrated_proceeding_preserves_component_obligations (L14762)
+- theorem rule14_integrated_proceeding_preserves_component_obligations (L14764)
 - theorem rule14_integrated_private_execution_requires_prior_entity_execution (L14788)
 - theorem rule14_private_execution_requires_completed_entity_execution_and_unpaid_balance (L14819)
 - theorem rule14_dissolution_continuation_requires_identified_persons (L14828)
