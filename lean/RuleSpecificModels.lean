@@ -8416,7 +8416,7 @@ def Rule25IssueJoinedAndPleadingsClosed (r : Rule25ReplicationSequence) : Prop :
   r.mereJoinderOfIssueOrBareDenialOnly →
     (r.issueJoined ∧ r.pleadingsClosed ∧ r.rule29BClosureConditionSatisfied)
 
-def Rule25JoinderOfIssueCompliant (r : Rule25ReplicationSequence) : Prop :=
+def Rule25ReplicationJoinderOfIssueCompliant (r : Rule25ReplicationSequence) : Prop :=
   r.joinderOfIssueUsed →
     r.everyMaterialAllegationNotSpecificallyDealtWithDenied
 
@@ -8445,7 +8445,7 @@ theorem rule25_further_pleadings_require_customary_designation
 
 theorem rule25_joinder_of_issue_operates_as_denial_of_unaddressed_material_facts
     (r : Rule25ReplicationSequence)
-    (h : Rule25JoinderOfIssueCompliant r)
+    (h : Rule25ReplicationJoinderOfIssueCompliant r)
     (hjoined : r.joinderOfIssueUsed) :
     r.everyMaterialAllegationNotSpecificallyDealtWithDenied :=
   h hjoined
