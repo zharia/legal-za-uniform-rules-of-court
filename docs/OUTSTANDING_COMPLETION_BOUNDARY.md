@@ -1609,3 +1609,14 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and source/provenance validation pending after model commit 7ce29c04122ab3542b09417424fbfa905241edb3. Exact declaration inventory is 3,294; Rule 68 provenance now records 22 declarations.
 - [ ] Rule 68 remains Partial. Item 5(c)–(e), items 6–17, detailed exceptions/calculations, amendment/version reconciliation and independent review remain open.
 - [ ] Sole source: Rule 68 tariff item 5(a)–(b) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
+
+
+## Rule 68 tariff item 5(c)(i)–(iii) — immovable-property execution notices — 29 December 2026
+
+- [x] Item 5(c)(i): R293,00 execution fee requires notice to the owner and registrar; where a non-owner occupies the property, notice to that occupier is also required.
+- [x] Item 5(c)(ii): R27,00 for a single lessee/occupier notice; R10,50 for each additional identical notice after the first.
+- [x] Item 5(c)(iii): R74,00 per half-hour or part for a valuation report.
+- [x] Added positive/negative tests for mandatory notice recipients, additional identical notices and valuation-report arithmetic.
+- [ ] Integrated Lean and source/provenance validation pending after model commit c60c2f5ad6d91bedfe6103fbf1f183b7feb8a30e. Exact declaration inventory is 3,297; Rule 68 provenance now records 25 declarations.
+- [ ] Rule 68 remains Partial. Item 5(c)(iv)–(xix), item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
+- [ ] Sole source: Rule 68 tariff item 5(c)(i)–(iii) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
