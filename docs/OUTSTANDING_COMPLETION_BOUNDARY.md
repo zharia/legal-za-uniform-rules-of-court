@@ -998,3 +998,11 @@ Rule 50 remains **Partial**. Open work includes full record-content and current/
 Eleven declarations extend the Rule 50 model to current e-Justice/offline record delivery, additional offline copies on registrar request for appeals heard by more than two judges, record completeness/index/certification/format, formal-document omissions subject to the merits exception, written party agreement for other non-merits portions, the court's power to call for the whole original record, and the point-of-law special-case route. Provenance and exact-count guard are updated to 3,120 declarations.
 
 Only Uniform-Rules-of-Court.md:5042–5165 and GN R.6975/2025 already recorded in the repository source documentation were used. No new source has been introduced. Rule 50 remains Partial pending CI, deeper negative/boundary tests, heads-of-argument/urgent-direction closure, historical source reconciliation and independent review.
+
+## 29 December 2026 — Rule 50 heads and urgent-direction checkpoint
+
+**Status: In progress; CI validation pending for commit 5259976af2dc2a58b68dd8b46022b73c2a3a0d10.**
+
+Eight declarations model the appellant's 15-day and respondent's 10-day heads/authorities deadlines, conditional three additional registrar copies for each party only when e-Justice is unavailable, and the Judge President's discretionary urgent-treatment direction with consultation and disposal time/manner requirements. Provenance and the exact-count guard are updated to 3,128 declarations.
+
+Only the supplied Rule 50 transcription and GN R.6975/2025 already included in the source documentation were used. No new source has been introduced. Rule 50 remains Partial pending CI, negative/boundary tests, historical source reconciliation and independent review.
