@@ -9735,7 +9735,11 @@ def Rule46ARespondentAndHearingCompliant (e : Rule46AResidentialExecution) : Pro
     e.registrarPlacesMatterOnRollForStatedHearingDate
 
 def Rule46ARespondentResponseCompliant (e : Rule46AResidentialExecution) : Prop :=
-  ((e.respondentElectsToOppose ∨ e.respondentElectsToOpposeAndMakeSubmissions) →
+  ¬ (e.respondentElectsToOppose ∧ e.respondentElectsToOpposeAndMakeSubmissions) ∧
+    ¬ (e.respondentElectsToOppose ∧ e.respondentElectsToMakeSubmissionsWithoutOpposition) ∧
+    ¬ (e.respondentElectsToOpposeAndMakeSubmissions ∧
+      e.respondentElectsToMakeSubmissionsWithoutOpposition) ∧
+    ((e.respondentElectsToOppose ∨ e.respondentElectsToOpposeAndMakeSubmissions) →
     (e.respondentAdmitsOrDeniesFoundingAllegations ∧
       e.respondentStatesOppositionReasonsAndGrounds ∧
       e.respondentOppositionOrSubmissionsInAffidavit)) ∧
