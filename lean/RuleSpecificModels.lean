@@ -18904,10 +18904,12 @@ example : countRule19NoticeDays (rule19ExampleCalendarWindow 15) = 11 := by
 
 example : Rule19OrdinaryNoticeWithinTenDays
     (rule19ExampleCalendarWindow 14) := by
+  unfold Rule19OrdinaryNoticeWithinTenDays
   decide
 
 example : ¬ Rule19OrdinaryNoticeWithinTenDays
     (rule19ExampleCalendarWindow 15) := by
+  unfold Rule19OrdinaryNoticeWithinTenDays
   decide
 
 example : Rule19VacationDay
