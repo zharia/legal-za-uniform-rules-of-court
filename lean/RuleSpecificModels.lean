@@ -13673,8 +13673,39 @@ structural integration layer; it does not purport to exhaust every Rule 8
 exception or replace the clause-indexed source register.
 -/
 
+/-- Rule 8(1): the summons must call for payment of the amount claimed or,
+failing payment, appearance to admit or deny liability. -/
+structure Rule8SummonsCall where
+  paymentOfClaimedAmountCalledFor : Prop
+  appearanceRequiredIfPaymentNotMade : Prop
+  appearanceToAdmitOrDenyLiabilityCalledFor : Prop
+
+def ValidRule8SummonsCall (s : Rule8SummonsCall) : Prop :=
+  s.paymentOfClaimedAmountCalledFor ∧
+  s.appearanceRequiredIfPaymentNotMade ∧
+  s.appearanceToAdmitOrDenyLiabilityCalledFor
+
+/-- The appearance alternatives are represented by the Rule's own categories.
+    The attorney constructor records the Rule's stated right-of-appearance
+    cross-reference without importing that Act's substantive provisions. -/
+inductive Rule8AppearanceCapacity
+  | defendantPersonally
+  | counsel
+  | attorneyWithRightOfAppearanceUnderSection4Subsection2
+  deriving DecidableEq, Repr
+
+structure Rule8DefendantAppearance where
+  capacity : Rule8AppearanceCapacity
+  appearsOnNamedSummonsDay : Prop
+  admitsOrDeniesLiability : Prop
+
+def ValidRule8DefendantAppearance (a : Rule8DefendantAppearance) : Prop :=
+  a.appearsOnNamedSummonsDay ∧ a.admitsOrDeniesLiability
+
 structure Rule8IntegratedCase where
   summons : ProvisionalSentenceSummons
+  summonsCall : Rule8SummonsCall
+  defendantAppearance : Rule8DefendantAppearance
   issuance : Rule8IssuanceAndDocuments
   setDown : Rule8PlaintiffSetDown
   defendantResponse : Rule8DefendantResponse
@@ -13698,6 +13729,10 @@ def Rule8IntegratedCaseCoherent (c : Rule8IntegratedCase) : Prop :=
       c.issuance.documentsServedWithSummons) ∧
   c.summons.setDownBeforeNoonOnCourtDayButOne =
     c.setDown.setDownBeforeNoonOnCourtDayButOne ∧
+  c.defendantResponse.defendantAppearsPersonallyOrThroughQualifiedLegalRepresentative =
+    c.defendantAppearance.appearsOnNamedSummonsDay ∧
+  c.defendantResponse.defendantAdmitsOrDeniesLiability =
+    c.defendantAppearance.admitsOrDeniesLiability ∧
   c.defendantResponse.defendantDeliversDisputeAffidavit =
     c.defence.affidavitDelivered ∧
   c.defendantResponse.affidavitDeliveredByNoonOnCourtDayButOneBeforeAppearance =
@@ -13744,7 +13779,9 @@ def ValidRule8IntegratedCase (c : Rule8IntegratedCase) : Prop :=
   ValidRule8RestitutionSecurityDemand c.restitutionSecurity ∧
   ValidRule8PrincipalCasePleadingSequence c.principalSequence ∧
   ValidPrincipalCaseEntry c.principalEntry ∧
-  Rule8IntegratedCaseCoherent c
+  Rule8IntegratedCaseCoherent c ∧
+  ValidRule8SummonsCall c.summonsCall ∧
+  ValidRule8DefendantAppearance c.defendantAppearance
 
 theorem rule8_integrated_case_preserves_all_component_obligations
     (c : Rule8IntegratedCase)
@@ -13760,14 +13797,16 @@ theorem rule8_integrated_case_preserves_all_component_obligations
     ValidRule8RestitutionSecurityDemand c.restitutionSecurity ∧
     ValidRule8PrincipalCasePleadingSequence c.principalSequence ∧
     ValidPrincipalCaseEntry c.principalEntry ∧
-    Rule8IntegratedCaseCoherent c := h
+    Rule8IntegratedCaseCoherent c ∧
+    ValidRule8SummonsCall c.summonsCall ∧
+    ValidRule8DefendantAppearance c.defendantAppearance := h
 
 theorem rule8_integrated_case_uses_one_principal_case_gateway
     (c : Rule8IntegratedCase)
     (h : ValidRule8IntegratedCase c) :
     MayEnterPrincipalCase c.principalEntry =
       MayEnterRule8PrincipalCase c.principalGateway := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hcoherent⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hcoherent, _, _⟩
   rcases hcoherent with
     ⟨_, _, _, _, _, _, _, _, _, _, hgrantEntry, _, hwishesEntry,
       hroute, _, _, _, _, _⟩
