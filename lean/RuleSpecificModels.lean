@@ -24757,6 +24757,70 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     rule70SectionEBillDrawingFeeHundredthsOfCent,
     rule70SectionETaxationAttendanceFeeHundredthsOfCent]
 
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      thirdPartyDraftedBill := True
+      requiredBillCertificateAccompaniesBill := True
+      attorneyProperlyPerusedAndFoundBillCorrect := True
+      billDescriptionsConsistentWithNecessaryWorkTimeAndFigures := True } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant, rule70AttorneyTariffSpecialFixture]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      thirdPartyDraftedBill := True
+      requiredBillCertificateAccompaniesBill := True
+      attorneyProperlyPerusedAndFoundBillCorrect := False
+      billDescriptionsConsistentWithNecessaryWorkTimeAndFigures := True } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant, rule70AttorneyTariffSpecialFixture]
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      taxingOfficerRefusesToTaxBill := True
+      thirdPartyDraftedBill := True
+      requiredBillCertificateAccompaniesBill := False
+      attorneyProperlyPerusedAndFoundBillCorrect := True
+      billDescriptionsConsistentWithNecessaryWorkTimeAndFigures := True } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant, rule70AttorneyTariffSpecialFixture]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      taxingOfficerRefusesToTaxBill := True
+      thirdPartyDraftedBill := False } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant, rule70AttorneyTariffSpecialFixture]
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      remunerationUnderItemsOneAndTwoDenied := True
+      partyAndPartyBill := True
+      workNotDoneCharged := True
+      taxedOffItemCount := 21
+      totalBillItemCountIncludingExpenses := 100
+      taxedOffAmountCents := 0
+      totalBillAmountIncludingExpensesCents := 100000 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant, rule70AttorneyTariffSpecialFixture]
+
+example : Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      remunerationUnderItemsOneAndTwoDenied := True
+      partyAndPartyBill := True
+      attorneyClientWorkChargedInPartyAndPartyBill := True
+      taxedOffItemCount := 0
+      totalBillItemCountIncludingExpenses := 100
+      taxedOffAmountCents := 20001
+      totalBillAmountIncludingExpensesCents := 100000 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant, rule70AttorneyTariffSpecialFixture]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      remunerationUnderItemsOneAndTwoDenied := True
+      partyAndPartyBill := True
+      workNotDoneCharged := True
+      taxedOffItemCount := 0
+      totalBillItemCountIncludingExpenses := 100
+      taxedOffAmountCents := 20000
+      totalBillAmountIncludingExpensesCents := 100000 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant, rule70AttorneyTariffSpecialFixture]
+
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
       billDrawingFeeClaimed := True
