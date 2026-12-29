@@ -2962,7 +2962,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_dissolution_does_not_terminate_proceedings (L7694)
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
-**Declarations:** 64  
+**Declarations:** 66  
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 - def rule20DeclarationDeadlineSpecification (L7706)
 - def Rule20DeclarationDateTimely (L7710)
@@ -2970,6 +2970,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule20DeclarationRequired (L7731)
 - def Rule20DeclarationCompliant (L7736)
 - theorem rule20_declaration_due_within_fifteen_days (L7744)
+- theorem rule20_combined_summons_excludes_declaration_duty (L7751)
+- theorem rule20_declaration_must_state_claim_nature_legal_conclusions_and_relief (L7758)
 - structure Rule21FurtherParticulars (L7750)
 - def Rule21RequestPermitted (L7767)
 - def Rule21ReplyCompliant (L7771)
