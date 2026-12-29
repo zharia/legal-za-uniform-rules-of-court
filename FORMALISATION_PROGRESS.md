@@ -3475,3 +3475,20 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest commits.
 - **Rule 23 remains Partial.** Date arithmetic is executable; legal/factual characterisation and exhaustive adversarial proof remain open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 24 — claim in reconvention: delivery, title and Rule 30 route — 30 December 2026
+
+- [x] Re-inspected Rule 24(1)–(5) at `Uniform-Rules-of-Court.md:1911–1940`; only the inline GNR 2164/GNR 2642 annotations and internal Rule 18(2)/Rule 30 references were used.
+- [x] Tightened later delivery: plaintiff agreement is distinct from refusal followed by court permission; a bare court permission no longer substitutes for the refusal condition.
+- [x] Added separate-document/clear-heading and no-repeated-party-description conditions.
+- [x] Added additional title and all-further-pleadings title, with the Rule 18(2) proviso retained as an opaque internal exception.
+- [x] Added Rule 24(5) irregular-step to other-party Rule 30 route and theorems for delivery, document form, joinder leave/entitlement/terms and title.
+- [x] Added `docs/RULE24_RECONVENTION_AUDIT.md`, updated the matrix and reconciled the eight-module provenance ledger to **3,728 declarations**.
+- [ ] Add independent positive/negative witnesses for all four joinder modes, each delivery branch, title/format conditions and conditional counterclaim.
+- [ ] Integrate Rule 30's actual notice/cure/application requirements through the existing Rule 30 model, without external sources.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest commits.
+- **Rule 24 remains Partial.** The main operative gateways are explicit; independent countermodels and complete source/version proof remain outstanding.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
