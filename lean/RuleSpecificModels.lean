@@ -7017,7 +7017,10 @@ structure Rule18PleadingFacts where
   denialAnswersSubstance : Prop
   contractReliedUpon : Prop
   contractWritten : Prop
-  contractConclusionTimePlaceAndPartiesStated : Prop
+  contractNatureStated : Prop
+  contractConclusionTimeStated : Prop
+  contractConclusionPlaceStated : Prop
+  contractConclusionPartiesStated : Prop
   trueCopyOfWrittenContractAnnexed : Prop
   impliedTermReliedUpon : Prop
   impliedTermInferenceCircumstancesStated : Prop
@@ -7043,7 +7046,7 @@ structure Rule18PleadingFacts where
   disfigurementParticularised : Prop
   deathOfAnotherDamagesClaim : Prop
   deceasedDateOfBirthStated : Prop
-  claimantDateOfBirthStated : Prop
+  allClaimantsDateOfBirthStated : Prop
 
 def Rule18SignatureCompliant (p : Rule18PleadingFacts) : Prop :=
   ¬ p.combinedSummonsOrOtherPleading ∨
@@ -7070,7 +7073,8 @@ def Rule18GeneralPleadingCompliant (p : Rule18PleadingFacts) : Prop :=
 
 def Rule18ContractParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
   p.contractReliedUpon →
-    (p.contractConclusionTimePlaceAndPartiesStated ∧
+    (p.contractNatureStated ∧ p.contractConclusionTimeStated ∧
+      p.contractConclusionPlaceStated ∧ p.contractConclusionPartiesStated ∧
       (p.contractWritten → p.trueCopyOfWrittenContractAnnexed))
 
 def Rule18DivorceParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
@@ -7090,7 +7094,7 @@ def Rule18DamagesParticularsCompliant (p : Rule18PleadingFacts) : Prop :=
         (p.amenitiesDisabilityParticularsPracticable → p.amenitiesDisabilityParticularised) ∧
         (p.disfigurementParticularsPracticable → p.disfigurementParticularised))) ∧
     (p.deathOfAnotherDamagesClaim →
-      (p.deceasedDateOfBirthStated ∧ p.claimantDateOfBirthStated))
+      (p.deceasedDateOfBirthStated ∧ p.allClaimantsDateOfBirthStated))
 
 def Rule18ImpliedTermCircumstancesRequired : Prop := False
 
@@ -7108,7 +7112,8 @@ theorem rule18_contract_reliance_requires_conclusion_particulars
     (p : Rule18PleadingFacts)
     (h : Rule18ContractParticularsCompliant p)
     (hc : p.contractReliedUpon) :
-    p.contractConclusionTimePlaceAndPartiesStated := (h hc).1
+    p.contractNatureStated ∧ p.contractConclusionTimeStated ∧
+      p.contractConclusionPlaceStated ∧ p.contractConclusionPartiesStated := (h hc).1
 
 theorem rule18_written_contract_requires_copy
     (p : Rule18PleadingFacts)
@@ -7133,7 +7138,7 @@ theorem rule18_death_claim_requires_birth_dates
     (p : Rule18PleadingFacts)
     (h : Rule18DamagesParticularsCompliant p)
     (hd : p.deathOfAnotherDamagesClaim) :
-    p.deceasedDateOfBirthStated ∧ p.claimantDateOfBirthStated := (h.2.2) hd
+    p.deceasedDateOfBirthStated ∧ p.allClaimantsDateOfBirthStated := (h.2.2) hd
 
 theorem rule18_noncompliance_entitles_opponent_to_rule30_route
     (p : Rule18PleadingFacts)
@@ -7161,7 +7166,10 @@ example : ¬ Rule18SignatureCompliant
       denialAnswersSubstance := False
       contractReliedUpon := False
       contractWritten := False
-      contractConclusionTimePlaceAndPartiesStated := False
+      contractNatureStated := False
+      contractConclusionTimeStated := False
+      contractConclusionPlaceStated := False
+      contractConclusionPartiesStated := False
       trueCopyOfWrittenContractAnnexed := False
       impliedTermReliedUpon := False
       impliedTermInferenceCircumstancesStated := False
@@ -7187,7 +7195,7 @@ example : ¬ Rule18SignatureCompliant
       disfigurementParticularised := False
       deathOfAnotherDamagesClaim := False
       deceasedDateOfBirthStated := False
-      claimantDateOfBirthStated := False } := by
+      allClaimantsDateOfBirthStated := False } := by
   simp [Rule18SignatureCompliant]
 
 example : Rule18SignatureCompliant
@@ -7206,7 +7214,10 @@ example : Rule18SignatureCompliant
       denialAnswersSubstance := False
       contractReliedUpon := False
       contractWritten := False
-      contractConclusionTimePlaceAndPartiesStated := False
+      contractNatureStated := False
+      contractConclusionTimeStated := False
+      contractConclusionPlaceStated := False
+      contractConclusionPartiesStated := False
       trueCopyOfWrittenContractAnnexed := False
       impliedTermReliedUpon := False
       impliedTermInferenceCircumstancesStated := False
@@ -7232,7 +7243,7 @@ example : Rule18SignatureCompliant
       disfigurementParticularised := False
       deathOfAnotherDamagesClaim := False
       deceasedDateOfBirthStated := False
-      claimantDateOfBirthStated := False } := by
+      allClaimantsDateOfBirthStated := False } := by
   simp [Rule18SignatureCompliant]
 
 
