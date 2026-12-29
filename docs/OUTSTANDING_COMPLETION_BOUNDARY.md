@@ -799,3 +799,8 @@ Rule 40(1)–(5) now has a detailed eligibility, continuation, referral, practit
 
 
 Rule 40's expanded formalisation passed Lean in [run #52423096451](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52423096451). The 3,030-declaration provenance check passed in [run #52422972116](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52422972116); the count guard is updated. The initial duplicate provenance rows were corrected by restoring the prior section structure and reconciling declarations. Remaining source documentation Pages checks are in progress.
+
+
+## Rule 41 withdrawal, abandonment and settlement — 29 December 2026
+
+Withdrawal notice is now required in every case; consent or leave applies only after set-down. Costs undertakings have court-order effect, taxation is on request, and absent an undertaking the other party may apply on notice for costs. Abandonment effect is subject to the abandonment and costs provisions apply mutatis mutandis. Settlement judgment requires a written/signed unperformed settlement, proceedings not withdrawn, five days' notice and the court's discretionary power. Source: `Uniform-Rules-of-Court.md:3660–3694`. Inventory remains 3,030; provenance refreshed. Lean validation pending.
