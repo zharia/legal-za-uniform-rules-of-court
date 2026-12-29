@@ -39,3 +39,10 @@ Rule 8(1), (5), (6), (7), (10) and (11) carry inline amendment annotations in th
 7. Independent source-to-model review.
 
 **Status: Partial.** The model is broad and integrated, but these gates remain open.
+
+
+## Executable model update — 29 December 2026
+
+The legacy Rule 8(7) predicate in `lean/RuleSpecificModels.lean` has been corrected. `Rule8CourtMayHearOralEvidence` now expresses the permission gateway (signature/authenticity or agent-authority issue), while `Rule8CourtExercisesOralEvidencePower` separately records actual exercise. The theorem `rule8_legacy_evidence_permission_does_not_require_exercise` witnesses the distinction. The integrated Rule 8(7) model already classifies the power as discretionary.
+
+The provenance inventory has been refreshed to 3,611 declarations, including the three previously unindexed Rule 14 integrated proceedings theorems. The Rule 14 integrated validity predicate was also repaired to include its entity-kind invariant explicitly. Integrated Lean and Pages validation are pending for these changes.
