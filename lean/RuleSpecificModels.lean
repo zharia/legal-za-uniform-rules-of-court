@@ -9454,6 +9454,7 @@ structure Rule30IrregularProceedingRemedy where
   applicationOnNoticeToAllParties : Prop
   particularsOfIrregularitySpecified : Prop
   challengeDates : Rule30ChallengeDates
+  courtHearingOccurred : Prop
   courtFindsStepIrregularOrImproper : Prop
   courtSetsAsideWholeOrPart : Prop
   remedyScopeAppliesToAllOrSomeParties : Prop
@@ -9473,10 +9474,10 @@ def Rule30ApplicationAdmissible (r : Rule30IrregularProceedingRemedy) : Prop :=
 
 def Rule30CourtRemedy (r : Rule30IrregularProceedingRemedy) : Prop :=
   (r.courtSetsAsideWholeOrPart →
-    (r.courtFindsStepIrregularOrImproper ∧
+    (r.courtHearingOccurred ∧ r.courtFindsStepIrregularOrImproper ∧
       r.remedyScopeAppliesToAllOrSomeParties)) ∧
   (r.courtGrantsLeaveToAmendOrOtherOrder →
-    r.courtFindsStepIrregularOrImproper)
+    (r.courtHearingOccurred ∧ r.courtFindsStepIrregularOrImproper))
 
 def Rule30FurtherStepProhibited (r : Rule30IrregularProceedingRemedy) : Prop :=
   r.courtOrderNotYetCompliedWith →
@@ -9494,6 +9495,21 @@ theorem rule30_application_requires_step_taken_by_another_party
     (h : Rule30ApplicationAdmissible r) :
     r.stepTakenByAnotherParty :=
   h.2.1
+
+theorem rule30_set_aside_requires_hearing_finding_and_defined_scope
+    (r : Rule30IrregularProceedingRemedy)
+    (h : Rule30CourtRemedy r)
+    (hsetAside : r.courtSetsAsideWholeOrPart) :
+    r.courtHearingOccurred ∧ r.courtFindsStepIrregularOrImproper ∧
+      r.remedyScopeAppliesToAllOrSomeParties :=
+  h.1 hsetAside
+
+theorem rule30_other_order_requires_hearing_and_finding
+    (r : Rule30IrregularProceedingRemedy)
+    (h : Rule30CourtRemedy r)
+    (horder : r.courtGrantsLeaveToAmendOrOtherOrder) :
+    r.courtHearingOccurred ∧ r.courtFindsStepIrregularOrImproper :=
+  h.2 horder
 
 theorem rule30_only_extension_application_may_be_taken_before_order_compliance
     (r : Rule30IrregularProceedingRemedy)
