@@ -13522,8 +13522,9 @@ def Rule39TrialRecordCompliant (t : Rule39TrialProcedure) : Prop :=
     (t.recordingOfficerEmployed → t.stenographerOrRecorderTakesOath)
 
 def Rule39TranscriptAccessCompliant (t : Rule39TrialProcedure) : Prop :=
-  t.partyAppliesForTranscriptionThroughRegistrar →
-    (t.transcriptionOrderedByJudge ∧ t.partyPaysPrescribedTranscriptFees)
+  (t.partyAppliesForTranscriptionThroughRegistrar ∧
+    t.transcriptionOrderedByJudge) →
+      t.partyPaysPrescribedTranscriptFees
 
 def Rule39TransferAndCostsCompliant (t : Rule39TrialProcedure) : Prop :=
   (t.partiesConsentToTransferToMagistratesCourtBeforeTrial →
@@ -15943,5 +15944,27 @@ example : ¬ Rule39TransferAndCostsCompliant
        successfulPartyUndulyProlongsProceedings := False
        unnecessaryWitnessesCalled := True } : Rule39TrialProcedure) := by
   simp [Rule39TransferAndCostsCompliant, instInhabitedRule39TrialProcedure]
+
+
+example : Rule39TranscriptAccessCompliant
+    ({ (default : Rule39TrialProcedure) with
+       partyAppliesForTranscriptionThroughRegistrar := True
+       transcriptionOrderedByJudge := False
+       partyPaysPrescribedTranscriptFees := False } : Rule39TrialProcedure) := by
+  simp [Rule39TranscriptAccessCompliant, instInhabitedRule39TrialProcedure]
+
+example : ¬ Rule39TranscriptAccessCompliant
+    ({ (default : Rule39TrialProcedure) with
+       partyAppliesForTranscriptionThroughRegistrar := True
+       transcriptionOrderedByJudge := True
+       partyPaysPrescribedTranscriptFees := False } : Rule39TrialProcedure) := by
+  simp [Rule39TranscriptAccessCompliant, instInhabitedRule39TrialProcedure]
+
+example : Rule39TranscriptAccessCompliant
+    ({ (default : Rule39TrialProcedure) with
+       partyAppliesForTranscriptionThroughRegistrar := True
+       transcriptionOrderedByJudge := True
+       partyPaysPrescribedTranscriptFees := True } : Rule39TrialProcedure) := by
+  simp [Rule39TranscriptAccessCompliant, instInhabitedRule39TrialProcedure]
 
 end SouthAfricanUniformRules
