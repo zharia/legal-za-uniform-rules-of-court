@@ -19668,4 +19668,29 @@ example : ¬ Rule49ACurrentRecordAndFeeCompliant
       appellantReceivesElectronicRecordCopy := True } := by
   simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
 
+
+/-! ## Rule 49A(4) — attorney-specific record responsibility -/
+
+example : Rule49ACurrentRecordResponsibility rule49AWrittenArgumentFixture := by
+  simp [Rule49ACurrentRecordResponsibility, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentRecordResponsibility
+    { rule49AWrittenArgumentFixture with
+      appellantLegalRepresentativeEnsuresRecordAndExhibits := False } := by
+  simp [Rule49ACurrentRecordResponsibility, rule49AWrittenArgumentFixture]
+
+example : Rule49ACurrentRecordResponsibility
+    { rule49AWrittenArgumentFixture with
+      appellantRepresentedByAttorney := False
+      appellantLegalRepresentativeEnsuresRecordAndExhibits := False
+      dppEnsuresRecordAndExhibitsIfAppellantUnrepresented := True } := by
+  simp [Rule49ACurrentRecordResponsibility, rule49AWrittenArgumentFixture]
+
+example : ¬ Rule49ACurrentRecordResponsibility
+    { rule49AWrittenArgumentFixture with
+      appellantRepresentedByAttorney := False
+      appellantLegalRepresentativeEnsuresRecordAndExhibits := True
+      dppEnsuresRecordAndExhibitsIfAppellantUnrepresented := False } := by
+  simp [Rule49ACurrentRecordResponsibility, rule49AWrittenArgumentFixture]
+
 end SouthAfricanUniformRules
