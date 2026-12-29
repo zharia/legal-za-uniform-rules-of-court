@@ -1454,7 +1454,7 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [x] Added a membership predicate and a theorem establishing that every Schedule constructor occurs in the source-extracted preserved-entry list.
 - [x] The repeal trigger now tests absence of an enumerated Schedule entry; a preserved entry is no longer represented by an ungrounded boolean.
 - [x] The Schedule catalogue remains 40 source rows and is proved duplicate-free.
-- [ ] Integrated Lean validation for the Option-backed Schedule exception and exhaustive membership theorem is running in [run #52555448185](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52555448185), commit a4ac2663ff190cd70a83c009772cb8a35eb48d52. The preceding attempt failed because the proof did not unfold list membership; the proof has been corrected to simplify against the explicit list.
+- [x] Integrated Lean validation for the Option-backed Schedule exception and exhaustive membership theorem passed in [run #52555448185](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52555448185), commit a4ac2663ff190cd70a83c009772cb8a35eb48d52. The preceding attempt failed because the proof did not unfold list membership; the proof was corrected to simplify against the explicit list.
 - [ ] Rule 71 remains Partial pending primary-source proof of every historical Schedule entry and its amendments, plus independent legal review. The typed Schedule catalogue is a transcription index, not a reconstruction of the historical rules.
 - [ ] No source beyond Rule 71 and its appended Schedule in Uniform-Rules-of-Court.md has been added.
 
