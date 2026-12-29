@@ -7356,6 +7356,7 @@ structure Rule14EntityProceedingFacts where
   executionAgainstPrivatePartnerAssetsOnlyAfterEntityAssets : Prop
   partnershipDissolvedAfterRelevantDate : Prop
   firmDiscontinuedAfterRelevantDate : Prop
+  personsAllegedByPlaintiffOrStatedByEntityAsPartnersOrProprietor : Prop
   proceedingsContinueAgainstAllegedPartnersOrProprietorIndividually : Prop
   associationConstitutionAndOfficeBearerListRequested : Prop
   associationCurrentConstitutionTrueCopyDelivered : Prop
@@ -7396,7 +7397,8 @@ def Rule14PartnerExecutionSequence (p : Rule14EntityProceedingFacts) : Prop :=
 
 def Rule14DissolutionContinuation (p : Rule14EntityProceedingFacts) : Prop :=
   (p.partnershipDissolvedAfterRelevantDate ∨ p.firmDiscontinuedAfterRelevantDate) →
-    p.proceedingsContinueAgainstAllegedPartnersOrProprietorIndividually
+    (p.personsAllegedByPlaintiffOrStatedByEntityAsPartnersOrProprietor ∧
+      p.proceedingsContinueAgainstAllegedPartnersOrProprietorIndividually)
 
 theorem rule14_partner_particulars_due_within_ten_days
     (p : Rule14EntityProceedingFacts)
@@ -14535,6 +14537,8 @@ structure Rule14ExecutionAfterEntityAssets where
   executionAgainstPrivateAssetsOfPerson : Prop
   personHeldPartnerOrEstoppedFromDenyingStatus : Prop
   privateExecutionTreatedAsJudgmentAgainstThatPerson : Prop
+  entityAssetExecutionCompleted : Prop
+  amountRemainsUnpaidAfterEntityAssetExecution : Prop
 
 def Rule14ExecutionAfterEntityAssetsValid
     (e : Rule14ExecutionAfterEntityAssets) : Prop :=
@@ -14608,7 +14612,7 @@ theorem rule14_association_particulars_due_within_ten_days
     a.defendantCompliesWithinTenDays := (h hrequest).2.1
 
 structure Rule14Rule21CrossReference where
-  partnershipOrFirmParticularsCircumstances : Prop
+  partnershipOrFirmSubruleFiveParagraphAOrBParticularsCircumstances : Prop
   associationParticularsCircumstances : Prop
   Rule21SubruleFourAppliedMutatisMutandis : Prop
 
@@ -14725,6 +14729,8 @@ def Rule14IntegratedProceedingCoherent
 def ValidRule14IntegratedProceeding
     (p : Rule14IntegratedProceeding) : Prop :=
   Rule14EntityMaySueOrBeSued p.core ∧
+    (p.core.partnershipOrFirm =
+      (p.core.entity = .partnership ∨ p.core.entity = .firm)) ∧
   Rule14PartnerParticularsCompliant p.core ∧
   Rule14PartnerNamingCompliant p.core ∧
   Rule14DeemedPartyCompliant p.core ∧
@@ -14763,7 +14769,9 @@ theorem rule14_integrated_proceeding_preserves_component_obligations
     Rule14DissolutionContinuation p.core ∧
     Rule14DissolutionContinuationForAssociationMemberValid
       p.associationContinuation ∧
-    Rule14IntegratedProceedingCoherent p := h
+    Rule14IntegratedProceedingCoherent p ∧
+    (p.core.partnershipOrFirm =
+      (p.core.entity = .partnership ∨ p.core.entity = .firm)) := h
 
 theorem rule14_integrated_private_execution_requires_prior_entity_execution
     (p : Rule14IntegratedProceeding)
@@ -14772,7 +14780,7 @@ theorem rule14_integrated_private_execution_requires_prior_entity_execution
     p.execution.executionFirstAgainstPartnershipAssets ∧
       p.execution.personHeldPartnerOrEstoppedFromDenyingStatus := by
   rcases h with
-    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, _, _⟩
   have hresult :=
     rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       p.execution hexecution hprivate
@@ -14784,7 +14792,7 @@ example (p : Rule14IntegratedProceeding)
     (hnoEntityExecution : ¬ p.core.executionFirstAgainstEntityAssets) :
     False := by
   rcases h with
-    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, hcoherent⟩
+    ⟨_, _, _, _, _, _, _, _, _, _, hexecution, _, _, _, _, hcoherent, _⟩
   have hfirst :=
     (rule14_private_execution_requires_prior_entity_execution_and_partner_or_estoppel_status
       p.execution hexecution hprivate).1
@@ -14793,6 +14801,33 @@ example (p : Rule14IntegratedProceeding)
   exact hnoEntityExecution hcore
 
 
+
+
+
+theorem rule14_private_execution_requires_completed_entity_execution_and_unpaid_balance
+    (e : Rule14ExecutionAfterEntityAssets)
+    (h : Rule14ExecutionAfterEntityAssetsValid e)
+    (hprivate : e.executionAgainstPrivateAssetsOfPerson) :
+    e.entityAssetExecutionCompleted ∧
+      e.amountRemainsUnpaidAfterEntityAssetExecution := by
+  rcases h hprivate with ⟨_, _, _, hcompleted, hunpaid, _, _⟩
+  exact ⟨hcompleted, hunpaid⟩
+
+theorem rule14_dissolution_continuation_requires_identified_persons
+    (p : Rule14EntityProceedingFacts)
+    (h : Rule14DissolutionContinuation p)
+    (hdissolved : p.partnershipDissolvedAfterRelevantDate ∨
+      p.firmDiscontinuedAfterRelevantDate) :
+    p.personsAllegedByPlaintiffOrStatedByEntityAsPartnersOrProprietor :=
+  (h hdissolved).1
+
+theorem rule14_entity_kind_matches_partnership_or_firm_flag
+    (p : Rule14IntegratedProceeding)
+    (h : ValidRule14IntegratedProceeding p) :
+    p.core.partnershipOrFirm =
+      (p.core.entity = .partnership ∨ p.core.entity = .firm) := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hkind⟩
+  exact hkind
 
 /-! Rule 68 tariff items 1 and 2: source-exact amount and exception tests. -/
 
