@@ -33,12 +33,14 @@
 
 ## Rule 30 — Irregular proceedings (source lines 2076–2113)
 
-- Rule 30(1): a party to the cause may apply to set aside an irregular step taken by another party; the canonical remedy record now distinguishes applicant standing from the other-party step requirement.
-- Rule 30(2): application on notice to all parties with particulars; applicant must not have taken a further step with knowledge; written notice to remove cause within 10 court days of awareness; opponent receives 10 court days; application within 15 court days after that period expires. All three periods are now date-computed.
-- Rule 30(3): actual setting-aside or other relief requires a hearing and a finding of irregularity; set-aside scope may be whole or part and may apply to all or some parties; the court's remedial power is discretionary. Dedicated theorems now extract the hearing, finding and scope conditions.
-- Rule 30(4): no further step until compliance with the court order, except an application for extension; both the canonical remedy predicate and supplementary order-compliance predicate now require the extension application to be the only further step.
+- Rule 30(1): a party to the cause may apply to set aside an irregular step taken by another party; standing and the other-party step are separately required.
+- Rule 30(2): application on notice to all parties with particulars; applicant must not have taken a further step with knowledge; written notice to remove cause within 10 court days of awareness; opponent receives 10 court days; application within 15 court days after expiry of the cure period. All three sequential periods are date-computed.
+- Rule 30(3): a remedy follows only after a hearing and a finding that the step is irregular or improper; set-aside scope is represented as whole/part and all/some parties; court power is discretionary.
+- Rule 30(4): no further step until compliance with the court order, except an application for extension; the extension application must be the only further step taken before compliance.
 - Rule 30(5): source marks the subrule repealed; no operative duty is modelled.
-- Outstanding: 10/11, 15/16 and sequential-period tests; applicant-step, party-standing, other-party-step, scope and remedy alternatives; extension-only exception countermodels; order-compliance counterexamples; independent review of the exact sequential date arithmetic.
+- Executable witnesses accept the last day of the 15-day application window and reject the next day; reject late notice; reject application on the cure-period expiry date; accept application on the following day; reject invalid dates.
+- Negative witnesses reject missing other-party step, applicant standing, all-party notice, particulars, hearing, irregularity finding, and a non-exclusive extension application.
+- Outstanding: full 10/11-day and 15/16-day boundary matrix for every sequence; explicit no-knowing-step and remedy-scope countermodels; broader calendar continuity; source/version proof.
 
 ## Rule 30A — Non-compliance with Rules and Court Orders (source lines 2114–2134)
 
@@ -87,3 +89,12 @@ Executable fixtures cover the objection expiry, the unopposed amendment period c
 The first two automatic closure routes now expose their constituent requirements rather than compressing them into supplied propositions. This permits the Lean model to distinguish a missing element from the overall closure outcome. Negative examples cover each constituent, the filing requirement for written agreement, the application and court-order gates, the registrar's notification duty, the applicant's all-party notice, and invalid date handling.
 
 **Remaining:** integrated confirmation of the 10/11-day notice boundary; positive record fixtures for each closure route; month-end, cross-year, leap-year and public-holiday fixtures; and Gazette page-image/historical-version proof.
+
+
+### Rule 30 hearing and remedy refinement — 30 December 2026
+
+Rule 30(3) now expressly requires a hearing before the court may set aside the step or grant leave/other relief. A set-aside additionally requires a finding of irregularity/impropriety and an explicit whole/part, all/some-party scope. The court's remedy power remains discretionary. The model includes positive and negative hearing/finding witnesses.
+
+Rule 30(4) now treats the extension application as the sole permitted further step before compliance with the court order. The negative countermodel rejects an extension application accompanied by another further step.
+
+**Remaining:** 10/11 and 15/16 sequential boundary matrices, explicit no-knowing-step and scope countermodels, broader calendar fixtures, and Gazette page-image/historical-version proof.
