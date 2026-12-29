@@ -14204,7 +14204,7 @@ structure Rule37AConferenceNotice where
   registrarIssuesElectronicNotice : Prop
   noticeSentToRule17Or19Addresses : Prop
   dateTimeAndPlaceSpecified : Prop
-  conferenceMethodSpecified : Prop
+  conferenceMethod : Option Rule37AConferenceMethod2026
   caseManagementJudgeIdentifiedIfAvailable : Prop
   preTrialMeetingRequired : Prop
   courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore : Prop
@@ -14214,7 +14214,7 @@ def ValidRule37AConferenceNotice (n : Rule37AConferenceNotice) : Prop :=
   (n.designatedDefendedAction ∧ n.pleadingsClosed ∧ n.partyAppliesForTrialDate →
     (n.registrarIssuesElectronicNotice ∧
       n.noticeSentToRule17Or19Addresses ∧ n.dateTimeAndPlaceSpecified ∧
-      n.conferenceMethodSpecified ∧ n.caseManagementJudgeIdentifiedIfAvailable ∧
+      n.conferenceMethod.isSome ∧ n.caseManagementJudgeIdentifiedIfAvailable ∧
       n.preTrialMeetingRequired)) ∧
   (n.preTrialMeetingRequired →
     (n.courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore ∧
@@ -15239,7 +15239,7 @@ example : ValidRule37AConferenceNotice
        registrarIssuesElectronicNotice := True
        noticeSentToRule17Or19Addresses := True
        dateTimeAndPlaceSpecified := True
-       conferenceMethodSpecified := True
+       conferenceMethod := some .conventional
        caseManagementJudgeIdentifiedIfAvailable := True
        preTrialMeetingRequired := True
        courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore := True
@@ -15253,7 +15253,7 @@ example : ¬ ValidRule37AConferenceNotice
        registrarIssuesElectronicNotice := True
        noticeSentToRule17Or19Addresses := True
        dateTimeAndPlaceSpecified := True
-       conferenceMethodSpecified := False
+       conferenceMethod := none
        caseManagementJudgeIdentifiedIfAvailable := True
        preTrialMeetingRequired := True
        courtFileOrderedSecuredPaginatedAndIndexedAtLeastTwoDaysBefore := True
