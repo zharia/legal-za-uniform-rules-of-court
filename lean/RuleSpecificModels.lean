@@ -9617,6 +9617,7 @@ structure Rule46AResidentialExecution where
   marketValuationApplicable : Prop
   supportingMarketAndMunicipalValuationsFiled : Prop
   municipalValuationApplicable : Prop
+  otherRelevantFactorsApplicable : Prop
   otherRelevantFactorDocumentsFiled : Prop
   courtCallsForOtherNecessaryDocuments : Prop
   otherNecessaryDocumentsFiled : Prop
@@ -9625,10 +9626,8 @@ structure Rule46AResidentialExecution where
   leviesAmountsApplicable : Prop
   mortgageRatesAndLeviesAmountsFiled : Prop
   courtConsidersReservePrice : Prop
-  reservePriceFactorsConsidered : Prop
   reservePriceNotAchieved : Prop
   sheriffReportsToCourtWithinFiveDaysOfAuction : Prop
-  reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid : Prop
   courtReconsidersHowExecutionProceeds : Prop
   courtMayOrderHighestBidSale : Prop
   courtMayPostponeApplicationOnTerms : Prop
@@ -9705,6 +9704,7 @@ def Rule46AEvidenceCompliant (e : Rule46AResidentialExecution) : Prop :=
     ((e.mortgageAmountsApplicable ∨ e.ratesAmountsApplicable ∨
       e.leviesAmountsApplicable) →
         e.mortgageRatesAndLeviesAmountsFiled) ∧
+    (e.otherRelevantFactorsApplicable → e.otherRelevantFactorDocumentsFiled) ∧
     (e.courtCallsForOtherNecessaryDocuments → e.otherNecessaryDocumentsFiled)
 
 def Rule46AReservePriceAndAuctionReview (e : Rule46AResidentialExecution) : Prop :=
@@ -9731,9 +9731,8 @@ def Rule46ACourtPowers (e : Rule46AResidentialExecution) : Prop :=
   e.courtMayOrderConditionsOfSale ∧
     e.courtMayOrderMunicipalityToFurnishRates ∧
     e.courtMayOrderBodyCorporateToFurnishLevies ∧
-    (e.goodCauseForCondonation →
-      (e.courtMayCondoneMissingRule46ADocument ∧
-        e.courtMayCondoneLateRespondentAffidavit)) ∧
+    e.courtMayCondoneMissingRule46ADocument ∧
+    e.courtMayCondoneLateRespondentAffidavit ∧
     e.courtMayPostponeApplicationOnTerms ∧
     e.courtMayRefuseApplicationIfNoMerit ∧
     e.courtMayMakeCostsOrderIncludingPunitiveForDelay ∧
@@ -9748,7 +9747,9 @@ theorem rule46a_primary_residence_execution_requires_court_order_and_alternative
       e.courtConsidersAlternativeMeansOfSatisfyingDebt ∧
       e.courtOrdersExecutionAgainstProperty ∧
       e.registrarWritIssuedOnlyAfterCourtOrder :=
-  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+  by
+    rcases h with ⟨hresidential, hdetermines, halt, _, horder, hwrit⟩
+    exact ⟨hresidential, hdetermines, halt, horder, hwrit⟩
 
 theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
     (e : Rule46AResidentialExecution)
@@ -9757,7 +9758,9 @@ theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
     e.sheriffReportsToCourtWithinFiveDaysOfAuction ∧
       e.reportContainsAuctionDateTimePlaceAndBiddersAndHighestBid ∧
       e.courtReconsidersHowExecutionProceeds :=
-  (h.2.2 hnotachieved)
+  by
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hunachieved⟩
+    exact hunachieved hnotachieved
 
 
 
