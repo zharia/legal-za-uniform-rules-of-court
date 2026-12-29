@@ -7988,12 +7988,22 @@ theorem rule23_strike_out_requires_prejudice
     (h : Rule23StrikeOutCompliant e) :
     e.prejudiceIfMatterNotStruck := h.2.2.2.2.2
 
+def Rule23StrikeOutNormativeForce : NormativeForce := .discretionary
+
+theorem rule23_strike_out_power_is_discretionary :
+    Rule23StrikeOutNormativeForce = .discretionary := rfl
+
 inductive Rule24JoinderMode where
   | jointly
   | severally
   | separately
   | alternatively
   deriving DecidableEq, Repr
+
+def Rule24JoinderLeaveNormativeForce : NormativeForce := .discretionary
+
+theorem rule24_joining_other_persons_leave_is_discretionary :
+    Rule24JoinderLeaveNormativeForce = .discretionary := rfl
 
 structure Rule24ReconventionClaim where
   defendantCounterclaims : Prop
