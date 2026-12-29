@@ -1911,3 +1911,8 @@ The Rule 1B(9)(b) predicate previously required every electronically maintainabl
 
 
 - [x] Rule 1B(9)(b) exhibit-retention scope passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52415621416](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415621416), commit `1e97e3a49e756ef53a10347a9d99843ce972a8f0`. The Rule 1B source/register consistency check passed in [run #52415672525](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415672525), commit `128f0212e7fdb963373bd89b1097e59a73113b3f`; remaining matrix/boundary browser checks are queued or running.
+
+
+### 29 December 2026 — Rule 54 Form 16B contact/proof boundary tests
+
+Added two further negative regressions against GN R.7531/2026: a subpoena cannot satisfy Rule 54 merely by substantially corresponding with Form 16B if it omits the DPP name/contact particulars expressly required by Rule 54(8)(d)(v); and where the court authorises audiovisual testimony, the subpoena is not valid if proof of the link and any response is omitted. These tests preserve the documented Rule-to-Form discrepancy rather than silently changing the promulgated form. The working transcription in `forms/FORM_16B_CRIMINAL_SUBPOENA.md` remains unchanged. No named declarations added; inventory remains 3,018. Code commit `1b0d87e4e6a358438503c2195fdbe2f0ba9d406c`; Lean validation pending.
