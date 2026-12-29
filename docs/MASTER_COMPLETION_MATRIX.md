@@ -367,3 +367,8 @@ The supplied Rule 49A(4) text places responsibility on the appellant or attorney
 ### Rule 49A(1)(a) — represented and unrepresented notice regressions
 
 Added direct boundary tests for the current notice predicate: represented-appellant notice to both registrar and DPP; failure when either recipient is omitted; the unrepresented either-recipient route with residential/postal address and email where available; missing-address rejection; and the 10-day maximum. The tests use only the supplied Rule 49A source text and existing current-version note. Lean validation pending in run #52510326784 (commit f5bcca813a29d97480eac3a54fbbdcf278b8399e). The model remains partial pending remaining Rule 49A branch/version reconciliation and legal review.
+
+
+### Rule 49A(1)(b), (3) — record and set-down regressions
+
+Added further positive/negative boundary coverage for the section 315(3) record route and the registrar's set-down duty: the record/fee predicate is inapplicable outside that route; it rejects omission of registrar preparation or State supply within the route; set-down requires both assignment of a hearing date and written notice to the DPP and appellant/representative. These tests use only the supplied Rule 49A text and the current-version summary already documented in the repository. Lean validation pending in run #52510507100 (commit 25be1145498762fc8410799935de1bfadb0b44eb). Rule 49A remains Partial pending full version reconciliation and review.
