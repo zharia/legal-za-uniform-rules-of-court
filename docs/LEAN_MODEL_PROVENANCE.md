@@ -3404,7 +3404,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 **Proof boundary:** captures declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Complete Rule 21 costs, Rule 22 deemed admissions/postponement, Rule 23 set-down, Rule 24 alternatives and Rule 25 pleading closure require further refinement.
 ### lean/RuleSpecificModels.lean — Rules 26–30 — barring, condonation, amendment, closure and irregularity
-**Declarations:** 47  
+**Declarations:** 57  
 **Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130).
 - def Rule26FiveCourtDaysElapsed (L8658)
 - structure Rule26BarFacts (L8701)
@@ -3428,6 +3428,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule27_rule_nisi_revival_power_is_discretionary (L8795)
 - theorem rule27_extension_or_abridgement_requires_notice_and_good_cause (L8798)
 - theorem rule27_extension_may_be_granted_after_expiry_on_good_cause (L8803)
+- def Rule27PartyAgreementTimeReliefCompliant (L8759)
+- def Rule27TimeReliefRouteCompliant (L8762)
+- def Rule27TimeReliefOrderCompliant (L8765)
+- theorem rule27_court_extension_order_requires_notice_and_good_cause (L8768)
+- def Rule27TimeReliefNormativeForce (L8775)
+- theorem rule27_court_time_relief_power_is_discretionary (L8777)
+- theorem rule27_revival_requires_discharge_by_applicant_default (L8820)
+- theorem rule27_no_reservice_direction_requires_revival (L8827)
+- theorem rule27_party_agreement_is_an_independent_time_relief_route (L8834)
+- theorem rule27_expiry_recall_requires_extension_order (L8839)
 - def Rule28WithinExpiry (L8809)
 - structure Rule28AmendmentProcedure (L8815)
 - def Rule28NoticeCompliant (L8848)
