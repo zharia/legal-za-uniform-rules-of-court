@@ -1,3 +1,13 @@
+## Rule 16 representation — Rule 16(2)(b) no-new-attorney trigger (29 December 2026)
+
+- [x] Added `docs/RULE16_REPRESENTATION_AUDIT.md` with clause-level closure for Rule 16(1)–(4), amendment annotations and source restrictions.
+- [x] Corrected the Rule 16(2)(b) address gateway: the 25-km service address and available electronic/postal/fax particulars are required when the party does not appoint a further attorney, not merely when a separate `partyActsInPerson` flag is set.
+- [x] Added a theorem and negative regression for the no-new-attorney trigger.
+- [x] Added the new theorem to declaration-level provenance; the exact-count guard now targets 3,629 declarations across eight modules.
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed in [run #52616353022](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52616353022), commit `a345bcf9e3aa7b8ce6061df5553b20029e3e1cc1`.
+- [ ] 3,629-declaration Pages/source consistency validation is pending.
+- **Rule 16 remains Partial.** Full 25-km and 10-day boundary witnesses, Rule 40 interaction, withdrawal-cost alternatives, source/version proof and independent review remain open.
+
 ## Rule 15 change of parties — conditional document-bundle correction (29 December 2026)
 
 - [x] Added `docs/RULE15_CHANGE_OF_PARTIES_AUDIT.md` with the Rule 15(1)–(4) clause-closure and source-proof register.
