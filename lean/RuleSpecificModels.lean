@@ -24774,7 +24774,7 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
       billDescriptionsConsistentWithNecessaryWorkTimeAndFigures := True } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant, rule70AttorneyTariffSpecialFixture]
 
-example : Rule70AttorneyTariffSpecialConditionsCompliant
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
       taxingOfficerRefusesToTaxBill := True
       thirdPartyDraftedBill := True
