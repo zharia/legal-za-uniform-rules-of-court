@@ -5802,8 +5802,8 @@ def ValidRule41AMediationElectionNotice2025
       n.defendantOrRespondentStatesAgreementOrOpposition ∧
       n.defendantNoticeSubstantiallyForm27 ∧
       n.defendantNoticeReasonsClearlyAndConciselyStated ∧
-      n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar) ∧
-  (n.courtDispensesWithNoticeRequirements → n.urgentApplication)
+      n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar)) ∧
+    (n.courtDispensesWithNoticeRequirements → n.urgentApplication)
 
 
 
@@ -15230,22 +15230,24 @@ def rule41AMediationNoticeDefault : Rule41AMediationElectionNotice2025 :=
 theorem rule41a_mediation_after_trial_start_requires_leave
     (m : Rule41AMediationProcess2025)
     (h : Rule41AMediationCommencementCompliant m)
+    (hagreed : m.partiesAgreeToMediate)
     (hstarted : m.trialOrOpposedApplicationAlreadyCommenced) :
     m.leaveOfCourtObtained :=
-  (h.1 hstarted)
+  (h hagreed).2.1 hstarted
 
 theorem rule41a_willing_parties_may_mediate_despite_other_party_refusal
     (m : Rule41AMediationProcess2025)
     (h : Rule41AMediationMultiplePartyAndIssueCompliant m)
     (hmultiple : m.multiplePartiesSomeDeclineMediation) :
     m.willingPartiesProceedDespiteOtherRefusal :=
-  (h.1 hmultiple)
+  (h.1 hmultiple).1
 
 theorem rule41a_joint_minute_must_be_filed_with_registrar
     (m : Rule41AMediationProcess2025)
-    (h : Rule41AMediationCompletionAndMinuteCompliant m) :
+    (h : Rule41AMediationCompletionAndMinuteCompliant m)
+    (hconcluded : m.mediationActuallyConcluded) :
     m.jointMinuteFiledWithRegistrar :=
-  h.2.2.2.2.2.2
+  (h.1 hconcluded).2.2.2.2
 
 
 
@@ -15256,8 +15258,8 @@ theorem rule41a_plaintiff_notice_requires_form27_and_concise_reasons
     (hnoturgentdispense : ¬ n.courtDispensesWithNoticeRequirements) :
     n.plaintiffNoticeSubstantiallyForm27 ∧
       n.plaintiffNoticeReasonsClearlyAndConciselyStated := by
-  have hn := h.1 ⟨hnew, hnoturgentdispense⟩
-  exact ⟨hn.2.2.1, hn.2.2.2⟩
+  have hn := h ⟨hnew, hnoturgentdispense⟩
+  exact ⟨hn.2.2.2.1, hn.2.2.2.2⟩
 
 theorem rule41a_defendant_notice_requires_form27_and_concise_reasons
     (n : Rule41AMediationElectionNotice2025)
@@ -15266,7 +15268,7 @@ theorem rule41a_defendant_notice_requires_form27_and_concise_reasons
     n.defendantNoticeSubstantiallyForm27 ∧
       n.defendantNoticeReasonsClearlyAndConciselyStated := by
   have hn := h.2.1 hnoturgentdispense
-  exact ⟨hn.2.2.1, hn.2.2.2⟩
+  exact ⟨hn.2.2.2.1, hn.2.2.2.2⟩
 
 
 
