@@ -748,3 +748,6 @@ Rule 38 witness subpoenas now require registrar issue and 1–4 named witnesses;
 
 
 Rule 38 subpoena issuance/count, Form 16A production and return, and commission-record alternatives/mandatory return all passed Lean in runs #52419075749 and #52419045593. The 683-row provenance refresh passed in #52419104319. Source documentation Pages checks are still running.
+
+
+Rule 38 privilege handling now requires the registrar not to permit inspection/copying/photographing when privilege is claimed, in both document and thing production routes. Positive/negative regressions added. No declaration count change (3,018); provenance refreshed. Code commit `c9b9768ccd48a987da2fea7bdc0d1d9ff8349434`; validation pending.
