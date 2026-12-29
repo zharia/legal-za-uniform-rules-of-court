@@ -3690,7 +3690,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 46A — residential immovable property
 
-**Declarations:** 12  
+**Declarations:** 28
 **Rule/source references:** [Rule 46A, current transcription lines 4491–4689](../Uniform-Rules-of-Court.md#L4491-L4689).
 
 - def Rule46AttachmentCompliant (L9540)
@@ -3704,7 +3704,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule46a_primary_residence_execution_requires_court_order_and_alternatives (L9987)
 - theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration (L9999)
 
-**Proof boundary:** models primary-residence judicial oversight, alternative means, Form 2A application/service, respondent affidavit and hearing timetable, valuation/encumbrance evidence, reserve-price factors and post-auction sheriff report. Full affected-party evidence, judicial discretion and post-auction remedies remain open.
+- structure Rule46AApplicantNoticeContent (L18758)
+- def Rule46AApplicantNoticeContentCompliant (L18768)
+- structure Rule46AAdditionalServiceDirection (L18811)
+- def Rule46AAdditionalServiceDirectionCompliant (L18817)
+- structure Rule46AHighestBidSaleAfterReserveFailure (L18844)
+- def Rule46AHighestBidSaleAfterReserveFailureCompliant (L18852)
+- structure Rule46AConditionsOfSaleDirection (L18896)
+- def Rule46AConditionsOfSaleDirectionCompliant (L18902)
+**Proof boundary:** models primary-residence identification, alternative means and court-order-before-writ gate; Form 2A, affected-party notice and personal service/authorised alternative; notice content including hearing date, appearance and 10-day affidavit instructions, applicant/respondent address and email/postal/fax requirements; respondent opposition/submission alternatives and affidavit contents; set-down timing; supporting valuation/encumbrance documents and court-called documents; court powers and good-cause condonation; reserve-price factors, five-day sheriff report, mandatory reconsideration and conditional highest-bid sale; additional-party service direction and court-initiated/affected-party conditions-of-sale power. Rule 46A remains partial pending full clause-level adversarial tests, integration with Rule 46(5)(a) entities and execution-sale procedure, source-version proof and independent review.
 
 - def Rule46ARespondentResponseCompliant (L9921)
 - def Rule46ACondonationPermitted (L9969)
