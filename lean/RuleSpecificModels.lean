@@ -18749,3 +18749,141 @@ example : ¬ Rule45GarnisheeShowCauseRightCompliant
   simp [Rule45GarnisheeShowCauseRightCompliant]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 46A(3)(b), (4)(a) and (8)(a), (9)(e) — notice and discretionary sale powers -/
+
+namespace SouthAfricanUniformRules
+
+structure Rule46AApplicantNoticeContent where
+  hearingDateStated : Prop
+  everyRespondentInformedOfHearingAttendance : Prop
+  everyRespondentInformedOfTenDayAffidavitRequirementIfOpposingOrSubmitting : Prop
+  applicantPhysicalAddressWithin25Km : Prop
+  applicantEmailAvailable : Prop
+  applicantEmailAddressProvided : Prop
+  applicantPostalOrFacsimileAddressAvailable : Prop
+  applicantPostalOrFacsimileAddressProvided : Prop
+
+def Rule46AApplicantNoticeContentCompliant
+    (n : Rule46AApplicantNoticeContent) : Prop :=
+  n.hearingDateStated ∧
+    n.everyRespondentInformedOfHearingAttendance ∧
+    n.everyRespondentInformedOfTenDayAffidavitRequirementIfOpposingOrSubmitting ∧
+    n.applicantPhysicalAddressWithin25Km ∧
+    (n.applicantEmailAvailable → n.applicantEmailAddressProvided) ∧
+    (n.applicantPostalOrFacsimileAddressAvailable →
+      n.applicantPostalOrFacsimileAddressProvided)
+
+example : Rule46AApplicantNoticeContentCompliant
+    ({ hearingDateStated := True
+       everyRespondentInformedOfHearingAttendance := True
+       everyRespondentInformedOfTenDayAffidavitRequirementIfOpposingOrSubmitting := True
+       applicantPhysicalAddressWithin25Km := True
+       applicantEmailAvailable := True
+       applicantEmailAddressProvided := True
+       applicantPostalOrFacsimileAddressAvailable := False
+       applicantPostalOrFacsimileAddressProvided := False } : Rule46AApplicantNoticeContent) := by
+  simp [Rule46AApplicantNoticeContentCompliant]
+
+example : ¬ Rule46AApplicantNoticeContentCompliant
+    ({ hearingDateStated := True
+       everyRespondentInformedOfHearingAttendance := True
+       everyRespondentInformedOfTenDayAffidavitRequirementIfOpposingOrSubmitting := False
+       applicantPhysicalAddressWithin25Km := True
+       applicantEmailAvailable := False
+       applicantEmailAddressProvided := False
+       applicantPostalOrFacsimileAddressAvailable := False
+       applicantPostalOrFacsimileAddressProvided := False } : Rule46AApplicantNoticeContent) := by
+  simp [Rule46AApplicantNoticeContentCompliant]
+
+example : ¬ Rule46AApplicantNoticeContentCompliant
+    ({ hearingDateStated := True
+       everyRespondentInformedOfHearingAttendance := True
+       everyRespondentInformedOfTenDayAffidavitRequirementIfOpposingOrSubmitting := True
+       applicantPhysicalAddressWithin25Km := True
+       applicantEmailAvailable := True
+       applicantEmailAddressProvided := False
+       applicantPostalOrFacsimileAddressAvailable := False
+       applicantPostalOrFacsimileAddressProvided := False } : Rule46AApplicantNoticeContent) := by
+  simp [Rule46AApplicantNoticeContentCompliant]
+
+structure Rule46AAdditionalServiceDirection where
+  courtConsidersAdditionalPartyNecessary : Prop
+  courtMayOrderServiceOnAdditionalParty : Prop
+  courtActuallyOrdersAdditionalService : Prop
+  additionalPartyServed : Prop
+
+def Rule46AAdditionalServiceDirectionCompliant
+    (s : Rule46AAdditionalServiceDirection) : Prop :=
+  (s.courtConsidersAdditionalPartyNecessary →
+    s.courtMayOrderServiceOnAdditionalParty) ∧
+  (s.courtActuallyOrdersAdditionalService → s.additionalPartyServed)
+
+example : Rule46AAdditionalServiceDirectionCompliant
+    ({ courtConsidersAdditionalPartyNecessary := True
+       courtMayOrderServiceOnAdditionalParty := True
+       courtActuallyOrdersAdditionalService := True
+       additionalPartyServed := True } : Rule46AAdditionalServiceDirection) := by
+  simp [Rule46AAdditionalServiceDirectionCompliant]
+
+example : ¬ Rule46AAdditionalServiceDirectionCompliant
+    ({ courtConsidersAdditionalPartyNecessary := True
+       courtMayOrderServiceOnAdditionalParty := False
+       courtActuallyOrdersAdditionalService := False
+       additionalPartyServed := False } : Rule46AAdditionalServiceDirection) := by
+  simp [Rule46AAdditionalServiceDirectionCompliant]
+
+example : ¬ Rule46AAdditionalServiceDirectionCompliant
+    ({ courtConsidersAdditionalPartyNecessary := False
+       courtMayOrderServiceOnAdditionalParty := False
+       courtActuallyOrdersAdditionalService := True
+       additionalPartyServed := False } : Rule46AAdditionalServiceDirection) := by
+  simp [Rule46AAdditionalServiceDirectionCompliant]
+
+structure Rule46AHighestBidSaleAfterReserveFailure where
+  reservePriceNotAchieved : Prop
+  sheriffReportFiledWithinFiveDays : Prop
+  courtReconsidersHowExecutionShouldProceed : Prop
+  courtOrdersSaleToHighestBidder : Prop
+  courtConsidersSheriffReportFactors : Prop
+  courtConsidersAnyOtherRelevantFactor : Prop
+
+def Rule46AHighestBidSaleAfterReserveFailureCompliant
+    (s : Rule46AHighestBidSaleAfterReserveFailure) : Prop :=
+  (s.reservePriceNotAchieved →
+    (s.sheriffReportFiledWithinFiveDays ∧
+      s.courtReconsidersHowExecutionShouldProceed)) ∧
+  (s.courtOrdersSaleToHighestBidder →
+    (s.reservePriceNotAchieved ∧
+      s.courtConsidersSheriffReportFactors ∧
+      s.courtConsidersAnyOtherRelevantFactor))
+
+example : Rule46AHighestBidSaleAfterReserveFailureCompliant
+    ({ reservePriceNotAchieved := True
+       sheriffReportFiledWithinFiveDays := True
+       courtReconsidersHowExecutionShouldProceed := True
+       courtOrdersSaleToHighestBidder := True
+       courtConsidersSheriffReportFactors := True
+       courtConsidersAnyOtherRelevantFactor := True } : Rule46AHighestBidSaleAfterReserveFailure) := by
+  simp [Rule46AHighestBidSaleAfterReserveFailureCompliant]
+
+example : ¬ Rule46AHighestBidSaleAfterReserveFailureCompliant
+    ({ reservePriceNotAchieved := True
+       sheriffReportFiledWithinFiveDays := False
+       courtReconsidersHowExecutionShouldProceed := True
+       courtOrdersSaleToHighestBidder := False
+       courtConsidersSheriffReportFactors := False
+       courtConsidersAnyOtherRelevantFactor := False } : Rule46AHighestBidSaleAfterReserveFailure) := by
+  simp [Rule46AHighestBidSaleAfterReserveFailureCompliant]
+
+example : ¬ Rule46AHighestBidSaleAfterReserveFailureCompliant
+    ({ reservePriceNotAchieved := True
+       sheriffReportFiledWithinFiveDays := True
+       courtReconsidersHowExecutionShouldProceed := True
+       courtOrdersSaleToHighestBidder := True
+       courtConsidersSheriffReportFactors := False
+       courtConsidersAnyOtherRelevantFactor := True } : Rule46AHighestBidSaleAfterReserveFailure) := by
+  simp [Rule46AHighestBidSaleAfterReserveFailureCompliant]
+
+end SouthAfricanUniformRules
