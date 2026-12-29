@@ -21,14 +21,15 @@
 
 ## Rule 29 — Close of pleadings and notice of set down of trials (source lines 2050–2075)
 
-- Rule 29(1)(a): closure by joining issue without new matter and without further pleading; theorem `rule29_joinder_without_new_matter_and_without_further_pleading_closes_pleadings` now proves this route.
-- Rule 29(1)(b): closure when last day for replication/subsequent pleading expires without filing; theorem `rule29_expired_unfiled_replication_or_subsequent_pleading_closes_pleadings` now proves this route.
-- Rule 29(1)(c): written closure agreement must be filed with registrar; theorem `rule29_filed_written_agreement_closes_pleadings` proves the filed-agreement route.
-- Rule 29(1)(d): where parties cannot agree, a party applies and the court declares pleadings closed; theorem `rule29_disagreement_application_and_court_order_close_pleadings` proves the court-order route.
-- Rule 29(2)(a): registrar informs all parties of allocated trial dates; theorem `rule29_registrar_must_inform_all_parties_of_allocated_trial_dates` extracts the duty.
-- Rule 29(2)(b): party who applied for the trial date delivers notice to all other parties within 10 court days after registrar notification; the date clock is executable and theorem `rule29_trial_notice_must_be_delivered_to_all_parties_within_ten_days` extracts the timing and recipient condition.
-- Rule 28(5) now has direct theorem witnesses that no written objection plus expiry deems consent, and that an unexpired objection period cannot yet deem consent.
-- Outstanding: negative countermodels for each closure route, written-agreement filing failure, 10/11-day notice boundary, and date/calendar continuity.
+- Rule 29(1)(a): closure requires joined issue, no new matter and no further pleading; these are now three separately represented conditions.
+- Rule 29(1)(b): closure requires the last day allowed for a replication/subsequent pleading to have elapsed and the pleading not to have been filed; these are now separate conditions.
+- Rule 29(1)(c): written closure agreement must be filed with registrar.
+- Rule 29(1)(d): where parties cannot agree, a party applies and the court declares pleadings closed.
+- Rule 29(2)(a): registrar informs all parties of allocated trial dates.
+- Rule 29(2)(b): party who applied for the trial date delivers notice to all other parties within 10 court days after registrar notification; the date clock is executable.
+- Existing positive theorems prove each of the four closure routes and the trial-notice duties.
+- New negative witnesses reject closure where any one of the joined-issue conditions is absent; the last day has elapsed but the pleading was filed; the written agreement was not filed; or the disagreement route lacks the application or court declaration. Further witnesses reject registrar failure, applicant failure to notify and invalid trial-notice dates.
+- Outstanding: integrated 10/11-day boundary confirmation, positive fixture coverage for each closure route, and broader calendar continuity.
 
 ## Rule 30 — Irregular proceedings (source lines 2076–2113)
 
@@ -79,3 +80,10 @@ The model now makes these additional consequences explicit:
 - consequential adjustment remains optional, and Rules 23/30 remain opaque cross-references.
 
 Executable fixtures cover the objection expiry, the unopposed amendment period chained from that expiry, and the final-day/next-day boundaries. Remaining work includes invalid-date fixture, per-field negative witnesses, court-directed page/timing/costs alternatives, 15/16-day and broader calendar fixtures, and source-version proof.
+
+
+### Rule 29 clause-level refinement — 30 December 2026
+
+The first two automatic closure routes now expose their constituent requirements rather than compressing them into supplied propositions. This permits the Lean model to distinguish a missing element from the overall closure outcome. Negative examples cover each constituent, the filing requirement for written agreement, the application and court-order gates, the registrar's notification duty, the applicant's all-party notice, and invalid date handling.
+
+**Remaining:** integrated confirmation of the 10/11-day notice boundary; positive record fixtures for each closure route; month-end, cross-year, leap-year and public-holiday fixtures; and Gazette page-image/historical-version proof.
