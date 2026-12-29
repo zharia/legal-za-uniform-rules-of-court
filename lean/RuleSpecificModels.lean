@@ -8114,20 +8114,33 @@ theorem rule22_other_order_requires_either_party_application
     p.eitherPartyAppliesForOtherOrder :=
   h horder
 
+def Rule23WithinCourtDays
+    (subrule amount : Nat) (triggerDate completionDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays
+      (ruleCourtDayDeadlineSpecification 23 subrule amount "Rule 23 prescribed period")
+      triggerDate completionDate with
+  | some countedDays => decide (countedDays ≤ amount)
+  | none => false
+
 structure Rule23ExceptionOrStrikeOut where
   pleadingVagueOrEmbarrassing : Prop
   pleadingLacksNecessaryAverments : Prop
   pleadingContainsScandalousVexatiousOrIrrelevantMatter : Prop
   withinPeriodForSubsequentPleading : Prop
-  noticeOfVaguenessDeliveredWithinTenDays : Prop
-  opportunityToRemoveWithinFifteenDays : Prop
+  pleadingReceiptDate : GregorianDate
+  vaguenessNoticeDeliveryDate : GregorianDate
+  vaguenessReplyDueDate : GregorianDate
+  vaguenessReplyReceiptDate : GregorianDate
+  exceptionDelivered : Prop
+  exceptionDeliveryDate : GregorianDate
+  exceptionSetDownDate : GregorianDate
   replyToVaguenessNoticeReceived : Prop
-  exceptionDeliveredWithinTenDaysAfterReply : Prop
-  exceptionDeliveredWithinFifteenDaysAfterReplyDue : Prop
-  exceptionSetDownWithinFifteenDays : Prop
-  strikeOutNoticeDeliveredWithinTenDays : Prop
-  opportunityToRemoveWithinFifteenDaysOfNotice : Prop
-  strikeOutSetDownWithinFiveDaysAfterRule6ReplyOrExpiry : Prop
+  strikeOutApplicationMade : Prop
+  strikeOutNoticeDeliveryDate : GregorianDate
+  strikeOutRemovalDeadlineDate : GregorianDate
+  rule6ReplyOrExpiryTriggerDate : GregorianDate
+  strikeOutSetDownDate : GregorianDate
+  noPleadingOverRequired : Prop
   prejudiceIfMatterNotStruck : Prop
   groundsClearlyAndConciselyStated : Prop
 
@@ -8136,44 +8149,83 @@ def Rule23ExceptionGround (e : Rule23ExceptionOrStrikeOut) : Prop :=
 
 def Rule23VaguenessNoticeCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.pleadingVagueOrEmbarrassing →
-    (e.noticeOfVaguenessDeliveredWithinTenDays ∧
-      e.opportunityToRemoveWithinFifteenDays)
+    (Rule23WithinCourtDays 1 10 e.pleadingReceiptDate e.vaguenessNoticeDeliveryDate = true ∧
+      Rule23WithinCourtDays 1 15 e.vaguenessNoticeDeliveryDate e.vaguenessReplyDueDate = true)
 
 def Rule23ExceptionTimingCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
-  (e.replyToVaguenessNoticeReceived →
-    e.exceptionDeliveredWithinTenDaysAfterReply) ∧
+  e.exceptionDelivered ∧
+    ((e.replyToVaguenessNoticeReceived →
+      Rule23WithinCourtDays 1 10 e.vaguenessReplyReceiptDate e.exceptionDeliveryDate = true) ∧
     (¬ e.replyToVaguenessNoticeReceived →
-      e.exceptionDeliveredWithinFifteenDaysAfterReplyDue)
+      Rule23WithinCourtDays 1 15 e.vaguenessReplyDueDate e.exceptionDeliveryDate = true))
 
 def Rule23ExceptionCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   Rule23ExceptionGround e ∧ e.withinPeriodForSubsequentPleading ∧
-    Rule23ExceptionTimingCompliant e ∧ e.exceptionSetDownWithinFifteenDays ∧
+    Rule23ExceptionTimingCompliant e ∧
+    Rule23WithinCourtDays 1 15 e.exceptionDeliveryDate e.exceptionSetDownDate = true ∧
     e.groundsClearlyAndConciselyStated
 
 def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
     e.withinPeriodForSubsequentPleading ∧
-    e.strikeOutNoticeDeliveredWithinTenDays ∧
-    e.opportunityToRemoveWithinFifteenDaysOfNotice ∧
-    e.strikeOutSetDownWithinFiveDaysAfterRule6ReplyOrExpiry ∧
+    Rule23WithinCourtDays 2 10 e.pleadingReceiptDate e.strikeOutNoticeDeliveryDate = true ∧
+    Rule23WithinCourtDays 2 15 e.strikeOutNoticeDeliveryDate e.strikeOutRemovalDeadlineDate = true ∧
+    Rule23WithinCourtDays 2 5 e.rule6ReplyOrExpiryTriggerDate e.strikeOutSetDownDate = true ∧
     e.prejudiceIfMatterNotStruck
+
+def Rule23PleadingOverNotRequired (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  (e.exceptionDelivered ∨ e.strikeOutApplicationMade) → e.noPleadingOverRequired
 
 theorem rule23_vague_exception_requires_prior_opportunity
     (e : Rule23ExceptionOrStrikeOut)
     (h : Rule23VaguenessNoticeCompliant e)
     (hvague : e.pleadingVagueOrEmbarrassing) :
-    e.noticeOfVaguenessDeliveredWithinTenDays ∧
-      e.opportunityToRemoveWithinFifteenDays := h hvague
+    Rule23WithinCourtDays 1 10 e.pleadingReceiptDate e.vaguenessNoticeDeliveryDate = true ∧
+      Rule23WithinCourtDays 1 15 e.vaguenessNoticeDeliveryDate e.vaguenessReplyDueDate = true :=
+  h hvague
+
+theorem rule23_exception_setdown_requires_fifteen_day_window
+    (e : Rule23ExceptionOrStrikeOut)
+    (h : Rule23ExceptionCompliant e) :
+    Rule23WithinCourtDays 1 15 e.exceptionDeliveryDate e.exceptionSetDownDate = true :=
+  h.2.2.2.1
 
 theorem rule23_strike_out_requires_prejudice
     (e : Rule23ExceptionOrStrikeOut)
     (h : Rule23StrikeOutCompliant e) :
     e.prejudiceIfMatterNotStruck := h.2.2.2.2.2
 
+theorem rule23_no_pleading_over_after_exception_or_strikeout
+    (e : Rule23ExceptionOrStrikeOut)
+    (h : Rule23PleadingOverNotRequired e)
+    (hexceptionOrApplication : e.exceptionDelivered ∨ e.strikeOutApplicationMade) :
+    e.noPleadingOverRequired :=
+  h hexceptionOrApplication
+
 def Rule23StrikeOutNormativeForce : NormativeForce := .discretionary
 
 theorem rule23_strike_out_power_is_discretionary :
     Rule23StrikeOutNormativeForce = .discretionary := rfl
+
+example : Rule23WithinCourtDays 1 10
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 15 } = true := by
+  native_decide
+
+example : Rule23WithinCourtDays 1 10
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 16 } = false := by
+  native_decide
+
+example : Rule23WithinCourtDays 2 5
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 8 } = true := by
+  native_decide
+
+example : Rule23WithinCourtDays 2 5
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 9 } = false := by
+  native_decide
 
 inductive Rule24JoinderMode where
   | jointly
