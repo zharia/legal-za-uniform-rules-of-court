@@ -734,3 +734,6 @@ The extension route now requires an applicant who is a party, has received the r
 
 
 Rule 37B's 30-day written archive notice is now expressly directed to all parties; a negative regression rejects archiving where that notice has not been given to all parties. No declaration count change (3,018). Code commit `b5e588f2b2cea6d4bac10e9ee68366d5569c3a2a`; validation pending.
+
+
+Rule 37A's statement-consideration precondition and notice/mode/dispensation regressions passed Lean in [run #52418217693](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52418217693), commit `f60f69bcd17bca3d26c6e791a0135d63f1643d95`; the preceding failure was a missing fixture field, corrected before the passing run. Rule 37B's extension eligibility, in-chambers order, archive hold and trigger edge cases passed in [run #52418333791](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52418333791), commit `645c4e06bf6e35cc5bf4a1ccd0e770573f3a12dc`. The all-parties notice refinement remains pending validation.
