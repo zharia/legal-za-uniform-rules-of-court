@@ -1040,3 +1040,7 @@ Three declarations now preserve the express Criminal Procedure Act s 316(5)(b) c
 ## 29 December 2026 — Rule 51 current-version implementation checkpoint
 
 Eleven declarations extend Rule 51's current-version model across set-down actor/day, record responsibility, both-party arguments, conditional four-copy offline filing, section 309C(9) notice recipients and shorter-period agreement, e-Justice/email delivery and incarcerated hard-copy service. Code commit fd1837fc191cdf0c28816a31fdb6feeff10508af; provenance index commit 72d206382784e0b6a5112b2bc11ce2fbbc2f5a36. The exact inventory is expected to be 3,149 declarations. Lean and Pages validation are pending. Rule 51 remains Partial.
+
+## 29 December 2026 — Rule 51 provenance de-duplication
+
+Removed a redundant Rule 51 provenance block after the exact checker identified duplicate entries already present in the current-appellate/Rule 53 module groups. Existing Rule 51 declaration rows remain indexed. Commit d6b668b42aedc6d85e9659731c59ba06abf0b67e; inventory remains 3,149; Pages revalidation pending.
