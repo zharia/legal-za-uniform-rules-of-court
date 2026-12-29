@@ -9474,7 +9474,24 @@ def Rule30FurtherStepProhibited (r : Rule30IrregularProceedingRemedy) : Prop :=
 theorem rule30_irregular_step_application_requires_no_knowing_step_and_notice_sequence
     (r : Rule30IrregularProceedingRemedy)
     (h : Rule30ApplicationAdmissible r) :
-    ValidRule30ChallengeDates r.challengeDates = true := h.2.2.2.2
+    ValidRule30ChallengeDates r.challengeDates = true := h.2.2.2.2.2
+
+theorem rule30_application_requires_step_taken_by_another_party
+    (r : Rule30IrregularProceedingRemedy)
+    (h : Rule30ApplicationAdmissible r) :
+    r.stepTakenByAnotherParty :=
+  h.2.1
+
+theorem rule30_only_extension_application_may_be_taken_before_order_compliance
+    (r : Rule30IrregularProceedingRemedy)
+    (h : Rule30FurtherStepProhibited r)
+    (horder : r.courtOrderNotYetCompliedWith)
+    (hstep : r.furtherStepTakenBeforeCompliance) :
+    r.applicationForExtensionToComply ∧
+      r.extensionApplicationIsOnlyFurtherStep := by
+  rcases h horder with hnone | hextension
+  · exact False.elim (hstep hnone)
+  · exact hextension
 
 
 /-! ## Rules 26–30 — recess counting, discretion and amendment costs -/
