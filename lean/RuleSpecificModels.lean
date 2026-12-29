@@ -13346,9 +13346,7 @@ structure Rule50MagistratesAppealCurrent2026 where
   crossAppealSetDownNoticeDelivered : Prop
   appealSetDownEffective : Prop
   crossAppealSetDownEffective : Prop
-  eJusticeOperational : Prop
-  oneRecordCopyFiledAndServed : Prop
-  twoRecordCopiesFiledWhenEJusticeUnavailable : Prop
+  twoRecordCopiesFiledWithRegistrar : Prop
   appealHeardByMoreThanTwoJudges : Prop
   registrarRequestsAdditionalCopies : Prop
   additionalCopiesProvided : Prop
@@ -13361,9 +13359,11 @@ structure Rule50MagistratesAppealCurrent2026 where
   formalDocumentsAffectMerits : Prop
   formalDocumentsOmittedAndListed : Prop
   formalDocumentsOmittedDespiteAffectingMerits : Prop
+  nonMeritsExhibitsOrRecordPortionsOmitted : Prop
   writtenConsentForNonMeritsExhibitsOrRecordPortions : Prop
   omissionAgreementSignedAndFiledWithIncompleteRecord : Prop
   courtMayRequireCompleteOriginalRecord : Prop
+  specialCaseSubmitted : Prop
   specialCaseExclusivelyPointOfLaw : Prop
   partiesAgreeSpecialCase : Prop
   onlyNecessaryRecordPortionsSubmitted : Prop
@@ -13413,11 +13413,9 @@ def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Pro
       (a.judgePresidentConsultsParties ∧ a.urgentDisposalTimeAndMannerDirected)))
 
 def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
-  (a.eJusticeOperational → a.oneRecordCopyFiledAndServed) ∧
-    (¬ a.eJusticeOperational →
-      (a.twoRecordCopiesFiledWhenEJusticeUnavailable ∧
-        ((a.appealHeardByMoreThanTwoJudges ∧ a.registrarRequestsAdditionalCopies) →
-          a.additionalCopiesProvided))) ∧
+  a.twoRecordCopiesFiledWithRegistrar ∧
+    ((a.appealHeardByMoreThanTwoJudges ∧ a.registrarRequestsAdditionalCopies) →
+      a.additionalCopiesProvided) ∧
     a.recordCompleteAndIndexed ∧ a.recordCertifiedByFilerOrPreparer ∧
     a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.recordOnFoolscapOrA4Paper ∧
     a.everyTenthLineNumbered ∧
@@ -13428,10 +13426,12 @@ def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop
       a.formalDocumentsOmittedAndListed) ∧
     ¬ a.formalDocumentsOmittedDespiteAffectingMerits ∧
     a.courtMayRequireCompleteOriginalRecord ∧
-    (a.writtenConsentForNonMeritsExhibitsOrRecordPortions →
-      a.omissionAgreementSignedAndFiledWithIncompleteRecord) ∧
-    (a.specialCaseExclusivelyPointOfLaw →
-      (a.partiesAgreeSpecialCase ∧ a.onlyNecessaryRecordPortionsSubmitted))
+    (a.nonMeritsExhibitsOrRecordPortionsOmitted →
+      (a.writtenConsentForNonMeritsExhibitsOrRecordPortions ∧
+        a.omissionAgreementSignedAndFiledWithIncompleteRecord)) ∧
+    (a.specialCaseSubmitted →
+      (a.specialCaseExclusivelyPointOfLaw ∧ a.partiesAgreeSpecialCase ∧
+        a.onlyNecessaryRecordPortionsSubmitted))
 
 def Rule50CurrentHeadsCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
   a.appellantHeadsAtLeastFifteenDaysBeforeHearing ∧
@@ -13448,12 +13448,11 @@ theorem rule50_current_application_deems_appeal_prosecuted
     a.appealDeemedDulyProsecuted :=
   (h hnoted).2 happlication
 
-theorem rule50_current_ejustice_record_is_filed_and_served_once
+theorem rule50_current_record_requires_two_registrar_copies
     (a : Rule50MagistratesAppealCurrent2026)
-    (h : Rule50CurrentRecordCompliant a)
-    (hejustice : a.eJusticeOperational) :
-    a.oneRecordCopyFiledAndServed :=
-  h.1 hejustice
+    (h : Rule50CurrentRecordCompliant a) :
+    a.twoRecordCopiesFiledWithRegistrar :=
+  h.1
 
 structure Rule51CriminalAppealCurrent2026 where
   eJusticeOperationalAndAppellantHasAccess : Prop
