@@ -18550,3 +18550,115 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 45(2), (8) and (12)(f) — source-specific execution edge models -/
+
+namespace SouthAfricanUniformRules
+
+structure Rule45UntaxedCostsException where
+  costsAwardedToJudgmentCreditor : Prop
+  specifiedCostsIncludedInWrit : Prop
+  costsNotYetTaxed : Prop
+  dueTaxationThereafter : Prop
+  originalAllocatedBillLodgedWithSheriffBeforeSale : Prop
+  untaxedCostsExcludedFromAccountAndDistributionPlan : Prop
+
+def Rule45UntaxedCostsExceptionCompliant
+    (c : Rule45UntaxedCostsException) : Prop :=
+  c.specifiedCostsIncludedInWrit →
+    (c.costsAwardedToJudgmentCreditor ∧
+      (c.costsNotYetTaxed → c.dueTaxationThereafter) ∧
+      (c.costsNotYetTaxed ∧
+        ¬ c.originalAllocatedBillLodgedWithSheriffBeforeSale →
+          c.untaxedCostsExcludedFromAccountAndDistributionPlan))
+
+example : Rule45UntaxedCostsExceptionCompliant
+    ({ costsAwardedToJudgmentCreditor := True
+       specifiedCostsIncludedInWrit := True
+       costsNotYetTaxed := True
+       dueTaxationThereafter := True
+       originalAllocatedBillLodgedWithSheriffBeforeSale := False
+       untaxedCostsExcludedFromAccountAndDistributionPlan := True } : Rule45UntaxedCostsException) := by
+  simp [Rule45UntaxedCostsExceptionCompliant]
+
+example : ¬ Rule45UntaxedCostsExceptionCompliant
+    ({ costsAwardedToJudgmentCreditor := False
+       specifiedCostsIncludedInWrit := True
+       costsNotYetTaxed := True
+       dueTaxationThereafter := True
+       originalAllocatedBillLodgedWithSheriffBeforeSale := True
+       untaxedCostsExcludedFromAccountAndDistributionPlan := False } : Rule45UntaxedCostsException) := by
+  simp [Rule45UntaxedCostsExceptionCompliant]
+
+example : ¬ Rule45UntaxedCostsExceptionCompliant
+    ({ costsAwardedToJudgmentCreditor := True
+       specifiedCostsIncludedInWrit := True
+       costsNotYetTaxed := True
+       dueTaxationThereafter := False
+       originalAllocatedBillLodgedWithSheriffBeforeSale := False
+       untaxedCostsExcludedFromAccountAndDistributionPlan := True } : Rule45UntaxedCostsException) := by
+  simp [Rule45UntaxedCostsExceptionCompliant]
+
+structure Rule45GarnisheeDisproportionateCostChoice where
+  expectedApplicationAndOrderCosts : Nat
+  amountExpectedToBeRecovered : Nat
+  sheriffConsidersProceedingsLikelyToCostMoreThanRecovery : Prop
+  sheriffMaySellAttachedDebtByAuction : Prop
+  sheriffMayCedeAttachedDebtAtNominalValue : Prop
+  judgmentCreditorConsentsToCession : Prop
+
+def Rule45GarnisheeDisproportionateCostChoiceCompliant
+    (g : Rule45GarnisheeDisproportionateCostChoice) : Prop :=
+  (g.sheriffConsidersProceedingsLikelyToCostMoreThanRecovery →
+    g.amountExpectedToBeRecovered < g.expectedApplicationAndOrderCosts) ∧
+  (g.sheriffMayCedeAttachedDebtAtNominalValue →
+    g.judgmentCreditorConsentsToCession)
+
+example : Rule45GarnisheeDisproportionateCostChoiceCompliant
+    ({ expectedApplicationAndOrderCosts := 500
+       amountExpectedToBeRecovered := 200
+       sheriffConsidersProceedingsLikelyToCostMoreThanRecovery := True
+       sheriffMaySellAttachedDebtByAuction := True
+       sheriffMayCedeAttachedDebtAtNominalValue := False
+       judgmentCreditorConsentsToCession := False } : Rule45GarnisheeDisproportionateCostChoice) := by
+  simp [Rule45GarnisheeDisproportionateCostChoiceCompliant]
+
+example : ¬ Rule45GarnisheeDisproportionateCostChoiceCompliant
+    ({ expectedApplicationAndOrderCosts := 100
+       amountExpectedToBeRecovered := 500
+       sheriffConsidersProceedingsLikelyToCostMoreThanRecovery := True
+       sheriffMaySellAttachedDebtByAuction := True
+       sheriffMayCedeAttachedDebtAtNominalValue := False
+       judgmentCreditorConsentsToCession := False } : Rule45GarnisheeDisproportionateCostChoice) := by
+  simp [Rule45GarnisheeDisproportionateCostChoiceCompliant]
+
+example : ¬ Rule45GarnisheeDisproportionateCostChoiceCompliant
+    ({ expectedApplicationAndOrderCosts := 100
+       amountExpectedToBeRecovered := 500
+       sheriffConsidersProceedingsLikelyToCostMoreThanRecovery := False
+       sheriffMaySellAttachedDebtByAuction := False
+       sheriffMayCedeAttachedDebtAtNominalValue := True
+       judgmentCreditorConsentsToCession := False } : Rule45GarnisheeDisproportionateCostChoice) := by
+  simp [Rule45GarnisheeDisproportionateCostChoiceCompliant]
+
+structure Rule45IncorporealPriorApplication where
+  incorporealPropertyAvailableForAttachment : Prop
+  priorCourtApplicationRequired : Prop
+
+def Rule45IncorporealAttachmentMayProceedWithoutPriorApplication
+    (a : Rule45IncorporealPriorApplication) : Prop :=
+  a.incorporealPropertyAvailableForAttachment →
+    ¬ a.priorCourtApplicationRequired
+
+example : Rule45IncorporealAttachmentMayProceedWithoutPriorApplication
+    ({ incorporealPropertyAvailableForAttachment := True
+       priorCourtApplicationRequired := False } : Rule45IncorporealPriorApplication) := by
+  simp [Rule45IncorporealAttachmentMayProceedWithoutPriorApplication]
+
+example : ¬ Rule45IncorporealAttachmentMayProceedWithoutPriorApplication
+    ({ incorporealPropertyAvailableForAttachment := True
+       priorCourtApplicationRequired := True } : Rule45IncorporealPriorApplication) := by
+  simp [Rule45IncorporealAttachmentMayProceedWithoutPriorApplication]
+
+end SouthAfricanUniformRules
