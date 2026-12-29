@@ -947,3 +947,8 @@ The supplied Rule 49A(2)(a)–(c) text imposes written-argument duties on behalf
 
 
 Rule 49A(2) now separately models appellant and DPP argument deadlines, record/authority references and authority lists; offline filing requires four copies simultaneously. Lean passed in run #52508863971. Provenance now includes the new fixture declaration; current inventory 3,093. Pages validation is pending.
+
+
+### Rule 49A(1)(b) — fee or final poverty determination
+
+The current Rule 49A record-and-fee predicate had compressed two legally distinct routes into one boolean ("fee paid or registrar finds unable to pay"). That admitted an under-specified poverty route without separately requiring the registrar's decision to furnish copies without a fee and the finality expressly recorded in the repository's Rule 49A source documentation. Replaced it with an explicit disjunction: prescribed fee paid; or registrar considers the appellant too poor, decides to furnish without fee, and that decision is final. Added positive tests for each route and negative tests for a non-final poverty decision and for neither route being satisfied. The section 315(3) full-court applicability gate remains. Source set is restricted to the Rule 49A(1)(b) text and existing current-version note already in the repository; no new source introduced. Code commits e366d4359c499c33981d3b48d073c10d53e084d3, 08f18f003f053d860b9f97cd0d979c4456c7e9dd and 5da755ffee3e6653ad6ca9375bfa4e69c7b34e68; provenance refresh d31ffe782f1ae74fb9c083d1b336b7748fbd555a. Lean and Pages validation pending.
