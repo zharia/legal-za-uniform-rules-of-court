@@ -926,3 +926,6 @@ Rule 49(6)(a) now separately requires an actually noted cross-appeal before the 
 ## Rules 46–49 latest validation
 
 Rule 46 passed Lean for inspection, sale venue, conditions amendments, transfer effect and distribution-plan inspection. Rule 47/47A and Rule 48 regression matrices passed Lean. Rule 49's respondent cross-appeal fallback passed Lean. The current inventory is 3,090 declarations; final provenance validation after correcting the Rule 49 module assignment is running as Pages #52506083823.
+
+
+Rule 49A(1)(b) record-copy and fee/poverty obligations are now gated to section 315(3) full-court appeals; appellant copy requests require either prescribed-fee payment or a final registrar poverty decision authorising free supply. Two declarations are provenance-indexed. Sole sources: `Uniform-Rules-of-Court.md:4986–5041` and the already documented GN R.6975 current-version summary in `CURRENT_RULE_SOURCE_BASELINE.md`. Rule 49A remains partial.
