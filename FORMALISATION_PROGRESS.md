@@ -2,7 +2,7 @@
 
 **Audit date:** 29 December 2026  
 **Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. Rules 49A, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have received targeted current/historical version work; each remains Partial.  
-**Lean inventory:** 3,269 declarations across seven source modules, with the exact-count guard and Rule 64 declaration provenance updated in commits `5a8d61a` and `d0d19b1`. The Rule 64 code change is awaiting its own seven-module Lean build and Pages/provenance validation; earlier passing runs do not validate this commit. This is an implementation inventory, not a measure of legal completeness.
+**Lean inventory:** 3,273 declarations across seven source modules. The current Rule 70 and Rule 71 increments pass the integrated Lean build (Rule 70: run #52553496809 and #52553683139; Rule 71: run #52554071811). The 3,273 exact-count guard and refreshed source provenance are committed; final Pages/provenance validation is queued. This is an implementation inventory, not a measure of legal completeness.
 **Outstanding closure:** M0 source/commencement inventory; clause-by-clause semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
 
 ---
@@ -2746,3 +2746,16 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [ ] Lean validation for the integrated compliance predicate and new negative regressions is pending in the runs triggered by commits 255cfeda927ff7a8b9490fa27a685b26d08ce66f and a89faa41d63cb0074467a36659c21e5ea3f7fa83.
 - [ ] Rule 70 remains Partial. Complete item-by-item amendment proof, source-image verification, remaining tariff exceptions, cross-rule consistency and independent legal review remain outstanding.
 - [ ] The only legal source basis is Rule 70 and its appended tariff in Uniform-Rules-of-Court.md, together with GN R.6753/2025 facts already present in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md. No new authority has been added.
+
+
+## Rule 71 — separate statutory repeal routes and complete Schedule row inventory — 29 December 2026
+
+- [x] Replaced the compressed single statutory-origin boolean with the two separate source routes: rules made under a law repealed by section 46 of the Act; and rules made under section 43(2)(a), as substituted by section 11 of the Supreme Court Amendment Act, 1963.
+- [x] Kept the provincial/local division proceedings scope and the appended-Schedule exception as separate conditions.
+- [x] Added positive and negative regression cases for each statutory route, the Schedule exception, rules outside the provincial/local division scope, rules outside both statutory-origin routes, and failure to mark an in-scope unsaved rule as repealed.
+- [x] Enumerated all 40 preserved Schedule rows printed in the supplied source across Transvaal, Orange Free State, Cape Province, Natal, Eastern Cape and Griqualand West. Grouped ranges remain single source rows; no historical rule text or missing dates/notices have been inferred.
+- [x] Added exact row-count and uniqueness theorems for the 40-entry catalogue.
+- [x] Updated Rule 71 source provenance and the exact seven-module Lean declaration inventory to 3,273.
+- [x] Integrated Lean build passed in [run #52554071811](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52554071811), commit 4e41a554c9f14d332ee1409729ae09b9afdd4b45.
+- [ ] Rule 71 remains **Partial**: instrument-by-instrument proof of the historic Schedule entries, reconciliation of the Schedule's 1966/1991 amendments and the 2023 substitution, and independent legal review remain outstanding.
+- [ ] Source boundary: Rule 71 and its appended Schedule in Uniform-Rules-of-Court.md and the amendment annotations already present there. No external authority or new source has been introduced.
