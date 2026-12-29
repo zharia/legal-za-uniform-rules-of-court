@@ -1,13 +1,13 @@
 # Lean model declaration provenance inventory
 **Generated:** 29 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 3331 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 3333 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 280 |
-| lean/RuleSpecificModels.lean | 2069 |
+| lean/RuleSpecificModels.lean | 2071 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
@@ -3621,7 +3621,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule53_current_applicant_must_return_record_portions_by_permitted_channel (L16937)
 **Proof boundary:** models service of the review notice, 15-day dispatch of the record and reasons, applicant notification, registrar's e-Justice/email/hard-copy access routes, applicant's delivery of relevant record portions, and conditional transcription-cost allocation only where costs are incurred. Positive and negative branch proofs cover each registrar-to-applicant access route, charge and e-Justice failure, and each applicant-to-registrar return route. Full interactions with access permissions, service and all exceptions remain open.
 ### lean/RuleSpecificModels.lean — Rule 3A — semantic procedure model
-**Declarations:** 11  
+**Declarations:** 13  
 **Rule/source references:** [Rule 3A, source transcription lines 401–460](../Uniform-Rules-of-Court.md#L401-L460).
 - structure Rule3AAdvocateAdmission (L17019)
 - def Rule3AInitialApplicationCompliant (L17041)
@@ -3633,8 +3633,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule3a_prior_attorney_certificate_must_meet_six_week_deadline (L17085)
 - theorem rule3a_bar_or_society_service_must_meet_six_week_deadline (L17093)
 - theorem rule3a_identity_verification_affidavit_requires_qualified_examiner (L17100)
-- theorem rule3a_supplemental_service_excludes_initial_bundle (L17107)
+- theorem rule3a_supplemental_service_excludes_paragraph_b_and_ba_material (L17107)
 **Proof boundary:** Models the six-week notice, application bundle and identity/disciplinary affidavits, identity verification, prior-attorney fit-and-proper certificate, service on the Bar/Society secretary, supplemental-document service and admission oath. The entire historical amendment chain and any later Legal Practice Act interaction require review.
+- theorem rule3a_applicant_affidavit_must_meet_six_week_deadline (L17097)
+- theorem rule3a_identity_verification_affidavit_must_meet_six_week_deadline (L17104)
 ### lean/RuleSpecificModels.lean — Rule 16A — semantic procedure model
 **Declarations:** 8  
 **Rule/source references:** [Rule 16A, source transcription lines 1500–1543](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1500-L1543).
