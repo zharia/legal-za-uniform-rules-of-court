@@ -56,3 +56,8 @@ The existing Rule 7 model has been corrected in `lean/RuleSpecificModels.lean`:
 The corrected Rule 7 model passed the integrated Lean build and unfinished-proof/axiom guard in [run #52602638603](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52602638603). The expanded provenance inventory now includes the four new declarations; final 3,588-declaration Pages/provenance validation is pending.
 
 **Still unresolved:** the supplied Rule 7(5)(a) transcription contains the literal phrase “telegramended”. No correction or legal meaning is inferred. The State Attorney Act, 1957 is recorded only as a reference identity; its provisions are not imported.
+
+
+### Additional actor and instruction refinement — 29 December 2026
+
+The dispute gateway now also requires that the challenged person is acting for a party. The State Attorney exemption's written-instruction branch now expressly preserves instruction by or on behalf of the State Attorney or deputy. The ambiguous “telegramended” wording remains unresolved and is not treated as a verified telegram route. The updated model passed the integrated Lean build in [run #52603636569](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52603636569). The 3,594-declaration provenance/Pages validation remains pending.
