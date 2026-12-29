@@ -18762,7 +18762,7 @@ structure Rule19NoticeToDefend where
   ordinaryCivilDefendant : Prop
   stateOrExecutiveOfficeDefendant : Prop
   ordinaryNoticeWithinTenDaysExcludingVacation : Prop
-  stateNoticeAtLeastTwentyDays : Prop
+  stateNoticePeriodCourtDays : Nat
   courtAuthorisesShorterStatePeriod : Prop
   fullResidentialOrBusinessAddressProvided : Prop
   postalAddressProvided : Prop
@@ -18770,9 +18770,14 @@ structure Rule19NoticeToDefend where
   registrarAddressNotPostOfficeBoxOrPosteRestante : Prop
   emailAddressProvidedIfAvailable : Prop
   facsimileAddressProvidedIfAvailable : Prop
+  defendantElectsAlternativeService : Prop
   preferredAlternativeServiceMethodSpecified : Prop
+  defendantRequestsFaxOrEmailConsentInWriting : Prop
   plaintiffConsentsInWritingToEmailOrFax : Prop
+  plaintiffRefusesOrFailsToConsent : Prop
+  defendantAppliesToCourtForConsent : Prop
   courtGrantsAlternativeServiceConsent : Prop
+  courtConsentTermsJustAndAppropriate : Prop
   noticeOfIntentionToDefendDelivered : Prop
   defendantObjectsToJurisdictionOrIrregularity : Prop
   jurisdictionOrIrregularityObjectionPreserved : Prop
@@ -18786,7 +18791,7 @@ def Rule19OrdinaryNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
 
 def Rule19StateNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
   n.summonsServed ∧ n.stateOrExecutiveOfficeDefendant →
-    (n.stateNoticeAtLeastTwentyDays ∨ n.courtAuthorisesShorterStatePeriod)
+    (20 ≤ n.stateNoticePeriodCourtDays ∨ n.courtAuthorisesShorterStatePeriod)
 
 def Rule19ServiceAddressCompliant (n : Rule19NoticeToDefend) : Prop :=
   n.fullResidentialOrBusinessAddressProvided ∧ n.postalAddressProvided ∧
@@ -18795,8 +18800,34 @@ def Rule19ServiceAddressCompliant (n : Rule19NoticeToDefend) : Prop :=
     n.emailAddressProvidedIfAvailable ∧ n.facsimileAddressProvidedIfAvailable
 
 def Rule19AlternativeServiceCompliant (n : Rule19NoticeToDefend) : Prop :=
-  n.preferredAlternativeServiceMethodSpecified →
-    (n.plaintiffConsentsInWritingToEmailOrFax ∨ n.courtGrantsAlternativeServiceConsent)
+  n.defendantElectsAlternativeService →
+    n.preferredAlternativeServiceMethodSpecified
+
+def Rule19WrittenFaxEmailConsentCompliant (n : Rule19NoticeToDefend) : Prop :=
+  n.defendantRequestsFaxOrEmailConsentInWriting →
+    (n.plaintiffConsentsInWritingToEmailOrFax ∨ n.plaintiffRefusesOrFailsToConsent)
+
+def Rule19CourtMayGrantAlternativeServiceConsent (n : Rule19NoticeToDefend) : Prop :=
+  n.defendantRequestsFaxOrEmailConsentInWriting ∧
+    n.plaintiffRefusesOrFailsToConsent ∧ n.defendantAppliesToCourtForConsent
+
+def Rule19CourtConsentOrderCompliant (n : Rule19NoticeToDefend) : Prop :=
+  n.courtGrantsAlternativeServiceConsent →
+    (Rule19CourtMayGrantAlternativeServiceConsent n ∧
+      n.courtConsentTermsJustAndAppropriate)
+
+def Rule19CourtConsentNormativeForce : NormativeForce := .discretionary
+
+theorem rule19_court_consent_power_is_discretionary :
+    Rule19CourtConsentNormativeForce = .discretionary := rfl
+
+theorem rule19_court_grant_requires_request_refusal_application_and_just_terms
+    (n : Rule19NoticeToDefend)
+    (h : Rule19CourtConsentOrderCompliant n)
+    (hgrant : n.courtGrantsAlternativeServiceConsent) :
+    Rule19CourtMayGrantAlternativeServiceConsent n ∧
+      n.courtConsentTermsJustAndAppropriate :=
+  h hgrant
 
 def Rule19LateNoticeAndCosts (n : Rule19NoticeToDefend) : Prop :=
   n.lateNoticeDeliveredBeforeDefaultJudgment →
@@ -18809,7 +18840,7 @@ theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens
     (hsummons : n.summonsServed)
     (hstate : n.stateOrExecutiveOfficeDefendant)
     (hnocourtshortening : ¬ n.courtAuthorisesShorterStatePeriod) :
-    n.stateNoticeAtLeastTwentyDays := by
+    20 ≤ n.stateNoticePeriodCourtDays := by
   rcases h ⟨hsummons, hstate⟩ with hdays | hshort
   · exact hdays
   · exact False.elim (hnocourtshortening hshort)
