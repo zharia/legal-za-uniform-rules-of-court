@@ -3749,7 +3749,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** models the 15-day notice after allocatur and delivery to the taxing master, item-level notice contents and factual-challenge grounds, 20-day stated case supplied to each party and fact-finding record, R100 aggregate threshold/consent, optional 15/20/10-day submission/report sequence, new-ground scope, four judicial powers, further-information circulation and optional party submissions, and discretionary review costs. Historical amendment verification, Rule 70 interaction, case-law and practitioner review remain open.
 ### lean/RuleSpecificModels.lean — Rule 45 — execution and attachment
 
-**Declarations:** 47  
+**Declarations:** 53
 **Rule/source references:** [Rule 45, current transcription lines 3928–4177](../Uniform-Rules-of-Court.md#L3928); [GN R.5560/2024, GG 51627, official Department of Justice Gazette PDF, English pp.19–22](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf); clause crosswalk: [GN_R5560_2024_RULE45_RECONCILIATION.md](GN_R5560_2024_RULE45_RECONCILIATION.md).
 
 - structure Rule45ExecutionWrit (L10254)
@@ -3800,7 +3800,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule45_writ_distribution_preserves_prior_hypothec (L10650)
 - theorem rule45_sheriff_may_not_purchase_at_execution_sale (L10657)
 
-**Proof boundary:** models writ/costs alternatives and distribution exclusion; sheriff location, satisfaction demand, property-pointing/search sequence, immediate inventory, third-party indemnity and personal-demand notice; sheriff return; Form 19 security/custody; ordinary/perishable sale split and separate 15-day notice; incorporeal, pledged/leased/conditional-sale interest and lien attachment; garnishee attachment, receipt, default, show-cause, contested/uncontested powers, court-cost discretion and alternative debt disposal; distribution, prior hypothec, separate 10-day notice, certificates, surplus/taxation, third-party real rights and sheriff non-purchase. Rule 45 remains partial: unchanged subrules, Rule 46/58 interactions, the immediate-perishable/15-day-notice tension, case-law boundaries and independent practitioner review remain open.
+- structure Rule45UntaxedCostsException (L18559)
+- def Rule45UntaxedCostsExceptionCompliant (L18567)
+- structure Rule45GarnisheeDisproportionateCostChoice (L18603)
+- def Rule45GarnisheeDisproportionateCostChoiceCompliant (L18611)
+- structure Rule45IncorporealPriorApplication (L18645)
+- def Rule45IncorporealAttachmentMayProceedWithoutPriorApplication (L18649)
+**Proof boundary:** models writ/costs alternatives and distribution exclusion, including the separately specified untaxed-cost exception (costs already awarded, specified, subject to later taxation and excluded from account/plan where untaxed and the allocated bill was not lodged before sale); sheriff location, satisfaction demand, property-pointing/search sequence, inventory, third-party indemnity and personal-demand notice; sheriff return; Form 19 security/custody; ordinary/perishable sale split and separate inter-sheriff notice periods; incorporeal, pledged/leased/conditional-sale interest and lien attachment, including the no-prior-court-application route; garnishee attachment, receipt, default, show-cause, contested/uncontested powers, court-cost discretion and disproportionate-cost comparison/alternative powers; distribution, prior hypothec, certificates, surplus/taxation, third-party real rights and sheriff non-purchase. Rule 45 remains partial: unchanged subrules, Rule 46/58 interactions, complete source-version proof, exception edge cases and independent practitioner review remain open. The consolidated source itself marks Rule 45(12)(h)–(k) repealed; no omitted tariff or repealed text is reconstructed.
 
 ### lean/RuleSpecificModels.lean — Rule 45A — suspension of orders
 
