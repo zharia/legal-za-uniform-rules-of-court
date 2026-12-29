@@ -24080,12 +24080,18 @@ structure Rule70AttorneyTariffSpecialConditions where
   sectionDUpliftClaimed : Prop
   rule67A4aCostsOrderExists : Prop
   sectionDUpliftAllowedAtTaxation : Prop
+  sectionDUpliftPercent : Nat
   billDrawingFeeClaimed : Prop
-  billHasBeenTaxed : Prop
+  billDrawn : Prop
+  necessaryBillCopiesMade : Prop
+  settlementAttended : Prop
+  billHasBeenTaxed : Bool
   billDrawingPercentage : Nat
   billDrawingBaseIsAllowedTaxedFees : Prop
   billDrawingBaseIsChargedFeesWhenUntaxed : Prop
   taxationAttendanceFeeClaimed : Prop
+  arrangingAndAttendingTaxation : Prop
+  obtainingConsentToTaxation : Prop
   taxationFirstBracketRatePercent : Nat
   taxationSecondBracketRatePercent : Nat
   taxationBalanceRatePercent : Nat
@@ -24122,6 +24128,8 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
   (t.conveyanceFeeClaimed → t.conveyanceNecessaryAndReasonable) ∧
   (t.necessaryTelephoneCallClaimed →
     (t.telephoneCallWasNecessary ∧
+      t.telephoneCallMinutes > 0 ∧
+      (t.telephoneCallByAttorney ≠ t.telephoneCallByCandidateAttorney) ∧
       ((t.telephoneCallByAttorney ∧
           t.telephoneTimeChargeCents =
             rule70FiveMinuteUnits t.telephoneCallMinutes * 14000) ∨
@@ -24137,14 +24145,18 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
     (t.courtOrderedWitnessPreparationFee ∨
       t.allInterestedPartiesConsentedToWitnessPreparationFee)) ∧
   (t.sectionDUpliftClaimed →
-    (t.rule67A4aCostsOrderExists ∧ t.sectionDUpliftAllowedAtTaxation)) ∧
+    (t.rule67A4aCostsOrderExists ∧ t.sectionDUpliftAllowedAtTaxation ∧
+      t.sectionDUpliftPercent = 15)) ∧
   (t.billDrawingFeeClaimed →
-    (t.billDrawingPercentage = 11 ∧
+    (t.billDrawn ∧ t.necessaryBillCopiesMade ∧ t.settlementAttended ∧
+      t.billDrawingPercentage = 11 ∧
       (if t.billHasBeenTaxed then
         t.billDrawingBaseIsAllowedTaxedFees
       else t.billDrawingBaseIsChargedFeesWhenUntaxed))) ∧
   (t.taxationAttendanceFeeClaimed →
-    (t.taxationFirstBracketRatePercent = 11 ∧
+    (t.itemOneFeeClaimed ∧ t.arrangingAndAttendingTaxation ∧
+      t.obtainingConsentToTaxation ∧
+      t.taxationFirstBracketRatePercent = 11 ∧
       t.taxationSecondBracketRatePercent = 6 ∧
       t.taxationBalanceRatePercent = 3 ∧
       t.taxationFirstBracketCapCents = 1000000 ∧
