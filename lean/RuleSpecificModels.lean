@@ -8739,7 +8739,7 @@ theorem rule41_post_setdown_withdrawal_requires_consent_or_leave
     (h : Rule41WithdrawalPermitted w)
     (hsetdown : w.matterSetDown) :
     w.consentOfAllParties ∨ w.leaveOfCourt := by
-  rcases h.1 with hbefore | hconsent | hleave
+  rcases h.2.2 with hbefore | hconsent | hleave
   · exact False.elim (hbefore hsetdown)
   · exact Or.inl hconsent
   · exact Or.inr hleave
