@@ -8506,58 +8506,98 @@ theorem rule27_extension_may_be_granted_after_expiry_on_good_cause
     a.applicationAfterOriginalExpiry ∧ a.goodCauseShown :=
   ⟨h.2, h.1.2.2⟩
 
+def Rule28WithinCourtDays
+    (subrule amount : Nat) (triggerDate completionDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays
+      (ruleCourtDayDeadlineSpecification 28 subrule amount "Rule 28 prescribed period")
+      triggerDate completionDate with
+  | some countedDays => decide (countedDays ≤ amount)
+  | none => false
+
 structure Rule28AmendmentProcedure where
+  documentIsSwornStatement : Prop
   noticeToAllOtherParties : Prop
   particularsOfAmendmentFurnished : Prop
   objectionPeriodTenDays : Prop
-  writtenObjectionDeliveredWithinTenDays : Prop
+  noticeStatesObjectionConsequence : Prop
+  noticeDeliveryDate : GregorianDate
+  writtenObjectionDelivered : Prop
+  objectionDeliveryDate : GregorianDate
   objectionGroundsClearlyStated : Prop
   partyWishesToProceedAfterObjection : Prop
-  applicationForLeaveWithinTenDaysAfterObjection : Prop
+  leaveApplicationDate : GregorianDate
   noObjectionDelivered : Prop
-  amendmentEffectedWithinTenDaysAfterObjectionPeriod : Prop
+  objectionPeriodExpired : Prop
+  objectionPeriodExpiryDate : GregorianDate
+  amendmentEffectedDate : GregorianDate
   courtAuthorisedAmendment : Prop
-  amendmentEffectedWithinTenDaysOfAuthorisation : Prop
+  courtAuthorisationDate : GregorianDate
+  courtAmendmentEffectedDate : GregorianDate
   amendedPagesDelivered : Prop
-  consequentialAdjustmentWithinFifteenDays : Prop
   partyAffectedByAmendment : Prop
+  consequentialAdjustmentDate : GregorianDate
+  courtDeterminesOtherAdjustmentPeriod : Prop
+  consequentialAdjustmentWithinCourtDeterminedPeriod : Prop
   costsOccasionedByAmendmentPaidByNotifyingParty : Prop
   courtGrantsLeaveBeforeJudgment : Prop
+  judgmentNotYetGiven : Prop
+  courtTermsForLeaveComplied : Prop
 
 def Rule28NoticeCompliant (a : Rule28AmendmentProcedure) : Prop :=
-  a.noticeToAllOtherParties ∧ a.particularsOfAmendmentFurnished ∧
-    a.objectionPeriodTenDays
+  ¬ a.documentIsSwornStatement ∧
+    a.noticeToAllOtherParties ∧ a.particularsOfAmendmentFurnished ∧
+    a.objectionPeriodTenDays ∧ a.noticeStatesObjectionConsequence
 
 def Rule28ObjectionCompliant (a : Rule28AmendmentProcedure) : Prop :=
-  a.writtenObjectionDeliveredWithinTenDays →
-    (a.objectionGroundsClearlyStated ∧
+  a.writtenObjectionDelivered →
+    (Rule28WithinCourtDays 2 10 a.noticeDeliveryDate a.objectionDeliveryDate = true ∧
+      a.objectionGroundsClearlyStated ∧
       (a.partyWishesToProceedAfterObjection →
-        a.applicationForLeaveWithinTenDaysAfterObjection))
+        Rule28WithinCourtDays 4 10 a.objectionDeliveryDate a.leaveApplicationDate = true))
 
 def Rule28UnopposedAmendmentPermitted (a : Rule28AmendmentProcedure) : Prop :=
-  a.noObjectionDelivered →
-    a.amendmentEffectedWithinTenDaysAfterObjectionPeriod
+  (a.noObjectionDelivered ∧ a.objectionPeriodExpired) →
+    Rule28WithinCourtDays 5 10 a.objectionPeriodExpiryDate a.amendmentEffectedDate = true
 
 def Rule28CourtAuthorisedAmendmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.courtAuthorisedAmendment →
-    (a.amendmentEffectedWithinTenDaysOfAuthorisation ∧
+    (Rule28WithinCourtDays 6 10 a.courtAuthorisationDate a.courtAmendmentEffectedDate = true ∧
       a.amendedPagesDelivered)
 
 def Rule28ConsequentialAdjustmentCompliant (a : Rule28AmendmentProcedure) : Prop :=
   a.partyAffectedByAmendment →
-    a.consequentialAdjustmentWithinFifteenDays
+    (a.courtDeterminesOtherAdjustmentPeriod →
+      a.consequentialAdjustmentWithinCourtDeterminedPeriod) ∧
+    (¬ a.courtDeterminesOtherAdjustmentPeriod →
+      Rule28WithinCourtDays 8 15 a.amendmentEffectedDate a.consequentialAdjustmentDate = true)
+
+def Rule28GeneralLeaveCompliant (a : Rule28AmendmentProcedure) : Prop :=
+  a.courtGrantsLeaveBeforeJudgment →
+    (a.judgmentNotYetGiven ∧ a.courtTermsForLeaveComplied)
 
 theorem rule28_notice_requires_particulars_and_ten_day_objection_period
     (a : Rule28AmendmentProcedure)
     (h : Rule28NoticeCompliant a) :
-    a.noticeToAllOtherParties ∧ a.particularsOfAmendmentFurnished ∧
-      a.objectionPeriodTenDays := h
+    ¬ a.documentIsSwornStatement ∧ a.noticeToAllOtherParties ∧
+      a.particularsOfAmendmentFurnished ∧ a.objectionPeriodTenDays ∧
+      a.noticeStatesObjectionConsequence := h
 
 theorem rule28_no_objection_allows_unopposed_amendment_within_ten_days
     (a : Rule28AmendmentProcedure)
     (h : Rule28UnopposedAmendmentPermitted a)
-    (hno : a.noObjectionDelivered) :
-    a.amendmentEffectedWithinTenDaysAfterObjectionPeriod := h hno
+    (hno : a.noObjectionDelivered ∧ a.objectionPeriodExpired) :
+    Rule28WithinCourtDays 5 10 a.objectionPeriodExpiryDate a.amendmentEffectedDate = true :=
+  h hno
+
+example : Rule28WithinCourtDays 2 10
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 16 } = true := by
+  native_decide
+
+example : Rule28WithinCourtDays 2 10
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
 
 structure Rule29PleadingsClosureFacts where
   partiesJoinedIssueWithoutNewMatter : Prop
