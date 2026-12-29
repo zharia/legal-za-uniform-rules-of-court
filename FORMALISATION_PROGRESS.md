@@ -2834,3 +2834,15 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 
 
 - [x] The corrected Rule 70 item 3(b) refusal-discretion and “excessively high” ground regressions passed the integrated seven-module Lean build and unfinished-proof/axiom guard in [run #52559358256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52559358256), commit `046aa162dca015514f4d1f227848724271e3a8c6`. This includes the positive refusal outcome for a defective third-party bill certificate, the negative refusal outcome where the certificate is complete, the independent excessive-fee ground, and rejection where the 20% threshold is met without a source-listed ground. The exact provenance register has also been reconciled to the Rule 68 theorem's current name; the Pages rerun is pending.
+
+
+## Rule 67 — quantity-exact current registrar fee claims — 29 December 2026
+
+- [x] Extended the canonical Rule 67 model in TrialAndRemedialModels.lean rather than creating a duplicate model in RuleSpecificModels.lean.
+- [x] The fee-item type now distinguishes the registrar's certificate on a certified copy (R2.00 each) from a photocopy of an A4-size page or part thereof of a registrar-made court order (R2.20 per page or part).
+- [x] Added a typed fee claim with a positive unit count and exact amount equality; added positive tests for three certificates and four A4 page/part units, and negative tests for an undercharge and a zero-unit claim.
+- [x] Existing Rule 67(a) repealed and Rule 67(c)(ii) omitted positions remain excluded from the operative fee type; no fee is invented for either.
+- [x] Updated exact declaration inventory from 3,275 to 3,277 and indexed the two new declarations in the provenance ledger. Source line references refreshed for the affected Lean modules.
+- [ ] Integrated Lean and Pages/provenance validation pending after code commit 88bc278709e702daf48c95df706e31760a94fea0, provenance commit b19e49fd3284e27fbc42ff5b759cf6f83445b8ce, and count-guard commit 078931b0c4013a1c3eddd0512e16a042476672ad.
+- [ ] Rule 67 remains Partial pending source-image proof for its historical substitutions, complete amendment-chain reconciliation, interactions with actual registrar fee claims, and independent legal review.
+- [ ] Sole legal source: Rule 67 and its printed amendment annotations in Uniform-Rules-of-Court.md, lines 5953 onward. No external source has been introduced.
