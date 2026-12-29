@@ -2943,10 +2943,12 @@ structure Rule38CommissionRecord where
 
 def ValidRule38CommissionRecord (r : Rule38CommissionRecord) : Prop :=
   r.evidenceRecordedAsInCourt ∧
-  (r.transcriptOrMechanicalRecordCertifiedByTranscriber →
-    r.recordCertifiedByCommissioner) ∧
-  (r.commissionerReturnsRecordToRegistrar →
-    (r.certificateAccompaniesRecord ∧ r.recordBecomesPartOfCaseRecord))
+  (r.narrativeFormUsed ∨
+    (r.transcriptOrMechanicalRecordCertifiedByTranscriber ∧
+      r.recordCertifiedByCommissioner)) ∧
+  r.commissionerReturnsRecordToRegistrar ∧
+  r.certificateAccompaniesRecord ∧
+  r.recordBecomesPartOfCaseRecord
 
 structure Rule38AudiovisualOrder where
   applicationOnNotice : Prop
@@ -3158,5 +3160,52 @@ def ValidRule40CostsDistribution (c : Rule40CostsDistribution) : Prop :=
       (c.costsReceivedInWholeOrPart →
         (c.sheriffServiceAndExecutionChargesPaidFirst ∧
           c.attorneyAndAdvocateTaxedFeesPaidNext ∧ c.proRataIfInsufficientFunds)))
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 38(7)–(8) commission record and return regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule38CommissionRecord
+    ({ evidenceRecordedAsInCourt := True
+       transcriptOrMechanicalRecordCertifiedByTranscriber := False
+       recordCertifiedByCommissioner := False
+       narrativeFormUsed := True
+       commissionerReturnsRecordToRegistrar := True
+       certificateAccompaniesRecord := True
+       recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
+  simp [ValidRule38CommissionRecord]
+
+example : ValidRule38CommissionRecord
+    ({ evidenceRecordedAsInCourt := True
+       transcriptOrMechanicalRecordCertifiedByTranscriber := True
+       recordCertifiedByCommissioner := True
+       narrativeFormUsed := False
+       commissionerReturnsRecordToRegistrar := True
+       certificateAccompaniesRecord := True
+       recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
+  simp [ValidRule38CommissionRecord]
+
+example : ¬ ValidRule38CommissionRecord
+    ({ evidenceRecordedAsInCourt := True
+       transcriptOrMechanicalRecordCertifiedByTranscriber := False
+       recordCertifiedByCommissioner := True
+       narrativeFormUsed := False
+       commissionerReturnsRecordToRegistrar := True
+       certificateAccompaniesRecord := True
+       recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
+  simp [ValidRule38CommissionRecord]
+
+example : ¬ ValidRule38CommissionRecord
+    ({ evidenceRecordedAsInCourt := True
+       transcriptOrMechanicalRecordCertifiedByTranscriber := True
+       recordCertifiedByCommissioner := True
+       narrativeFormUsed := False
+       commissionerReturnsRecordToRegistrar := False
+       certificateAccompaniesRecord := True
+       recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
+  simp [ValidRule38CommissionRecord]
 
 end SouthAfricanUniformRules
