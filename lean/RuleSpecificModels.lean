@@ -11376,33 +11376,94 @@ theorem rule52_pre2026_abbreviated_record_requires_appellant_and_state_agreement
 
 /-! ## Rules 55–58 — circuit criminal process, curatorship and interpleader -/
 
+inductive Rule55SummonsIssuer
+  | provincialDivisionRegistrar
+  | circuitCourtRegistrar
+  | magistratesCourtClerkOfDistrict
+  | clerkToJudgeInCircuitCourt
+  deriving DecidableEq, Repr
+
 structure Rule55CircuitCourtProcess where
   processSummonsAccusedOrWitness : Prop
-  processIssuedByAuthorisedRegistrarOrClerk : Prop
-  attorneyGeneralWitnessProcessNeedNotBeEndorsed : Prop
-  arrestAndBailProcess : Prop
-  arrestProcessIssuedByMagistrateOrJudge : Prop
+  summonsIssuer : Rule55SummonsIssuer
+  circuitRegistrarAtPlaceOfSitting : Prop
+  processForAttorneyGeneralOrDeputyAsWitness : Prop
+  processMayBeIssuedRegardlessOfCourtDateAppointment : Prop
   processDatedOnIssue : Prop
   processSignedByIssuingOfficer : Prop
   processEndorsedByPersonSuingItOut : Prop
   processDirectedToSheriff : Prop
+  arrestAndBailProcess : Prop
+  arrestProcessIssuedByMagistrateOrJudge : Prop
+  circuitCourtClosed : Prop
   circuitRegistrarTransmitsExecutionWarrantList : Prop
-  provincialRegistrarHasCircuitRecords : Prop
-  provincialDivisionExecutionProcessIssued : Prop
+  executionProcessRequiredAfterRecordsDeposited : Prop
+  circuitRecordsDepositedWithProvincialRegistrar : Prop
+  provincialDivisionMayIssueExecutionProcessToParty : Prop
   unpaidContemptFine : Prop
   fineParticularsAndWarrantDeliveredToSheriff : Prop
+  circuitCourtClosedInCircuitTown : Prop
   circuitRegistrarReturnsFineRegisterToProvincialRegistrar : Prop
+  fineReturnTransmittedImmediatelyOnClosing : Prop
+  fineReturnCoversAllFinesDuringSitting : Prop
+  fineReturnIncludesPartyNames : Prop
+  fineReturnIncludesFineAmounts : Prop
+  fineReturnIncludesDateImposed : Prop
+  fineReturnIncludesDateWarrantDelivered : Prop
+  fineReturnIncludesRemissionExtent : Prop
+  fineReturnIncludesPaidWithoutWarrantStatus : Prop
+  circuitDistrictComprisesMultipleMagisterialDistricts : Prop
+  eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict : Prop
+
+def Rule55SummonsIssuerAuthorised (p : Rule55CircuitCourtProcess) : Prop :=
+  match p.summonsIssuer with
+  | .provincialDivisionRegistrar => True
+  | .circuitCourtRegistrar => True
+  | .magistratesCourtClerkOfDistrict => ¬ p.circuitRegistrarAtPlaceOfSitting
+  | .clerkToJudgeInCircuitCourt => ¬ p.circuitRegistrarAtPlaceOfSitting
 
 def Rule55SummonsProcessCompliant (p : Rule55CircuitCourtProcess) : Prop :=
-  p.processSummonsAccusedOrWitness ∧ p.processIssuedByAuthorisedRegistrarOrClerk ∧
-    p.processDatedOnIssue ∧ p.processSignedByIssuingOfficer ∧
-    p.processEndorsedByPersonSuingItOut ∧ p.processDirectedToSheriff
+  p.processSummonsAccusedOrWitness ∧
+    Rule55SummonsIssuerAuthorised p ∧
+    p.processMayBeIssuedRegardlessOfCourtDateAppointment ∧
+    p.processDatedOnIssue ∧
+    p.processSignedByIssuingOfficer ∧
+    (p.processForAttorneyGeneralOrDeputyAsWitness ∨
+      p.processEndorsedByPersonSuingItOut) ∧
+    p.processDirectedToSheriff
 
 def Rule55ArrestProcessCompliant (p : Rule55CircuitCourtProcess) : Prop :=
   p.arrestAndBailProcess → p.arrestProcessIssuedByMagistrateOrJudge
 
+def Rule55WarrantListTransmissionCompliant
+    (p : Rule55CircuitCourtProcess) : Prop :=
+  p.circuitCourtClosed → p.circuitRegistrarTransmitsExecutionWarrantList
+
+def Rule55ProvincialExecutionProcessMayIssue
+    (p : Rule55CircuitCourtProcess) : Prop :=
+  p.executionProcessRequiredAfterRecordsDeposited →
+    (p.circuitRecordsDepositedWithProvincialRegistrar ∧
+      p.provincialDivisionMayIssueExecutionProcessToParty)
+
 def Rule55UnpaidFineExecutionCompliant (p : Rule55CircuitCourtProcess) : Prop :=
   p.unpaidContemptFine → p.fineParticularsAndWarrantDeliveredToSheriff
+
+def Rule55FineReturnCompliant (p : Rule55CircuitCourtProcess) : Prop :=
+  p.circuitCourtClosedInCircuitTown →
+    (p.circuitRegistrarReturnsFineRegisterToProvincialRegistrar ∧
+      p.fineReturnTransmittedImmediatelyOnClosing ∧
+      p.fineReturnCoversAllFinesDuringSitting ∧
+      p.fineReturnIncludesPartyNames ∧
+      p.fineReturnIncludesFineAmounts ∧
+      p.fineReturnIncludesDateImposed ∧
+      p.fineReturnIncludesDateWarrantDelivered ∧
+      p.fineReturnIncludesRemissionExtent ∧
+      p.fineReturnIncludesPaidWithoutWarrantStatus)
+
+def Rule55MultiDistrictClerkDutiesCompliant
+    (p : Rule55CircuitCourtProcess) : Prop :=
+  p.circuitDistrictComprisesMultipleMagisterialDistricts →
+    p.eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict
 
 structure Rule56CriminalServiceAndEvidence where
   processOrDocumentUnderRule54Or55 : Prop
