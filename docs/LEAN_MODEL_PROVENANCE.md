@@ -2,7 +2,7 @@
 
 **Generated:** 19 December 2026  
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the seven Lean modules included in the formalisation build.
-**Inventory size:** 3037 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 3036 declarations across 192 module/section groups; 182 groups have explicit Rule/Gazette/document source links.
 
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 
@@ -11,13 +11,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | Module | Declaration count |
 |---|---:|
 | lean/ProceduralFramework.lean | 273 |
-| lean/RuleSpecificModels.lean | 1806 |
+| lean/RuleSpecificModels.lean | 1805 |
 | lean/CivilActionSequenceModels.lean | 94 |
 | lean/TrialAndRemedialModels.lean | 376 |
 | lean/CriminalAndTariffModels.lean | 194 |
 | lean/ScheduleFormCatalogue.lean | 188 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **3037** |
+| **Total** | **3036** |
 
 ## Declaration-by-declaration inventory
 
@@ -3956,7 +3956,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 1B — e-Justice system requirements
 
-**Declarations:** 32  
+**Declarations:** 31  
 **Rule/source references:** [GN R.6975/2025, GG 53897, 24 December 2025, Rules 1A and 1B; effective 30 January 2026](https://www.gov.za/sites/default/files/gcis_document/202512/53897rg11922gon6975.pdf).
 
 - structure Rule1BSystemScope (L11523)
