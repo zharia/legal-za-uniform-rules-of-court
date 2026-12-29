@@ -3663,3 +3663,21 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance on the same final commit.
 - **Rules 30 and 30A remain Partial.** Their key actor, hearing and exception semantics are now explicit; full adversarial and source-version proof remains open.
 - **Source restriction:** no legal source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 30 — irregular proceedings and remedy sequence — 30 December 2026
+
+- [x] Re-inspected `Uniform-Rules-of-Court.md:2076–2113`; only Rule 30, Rule 1 and inline amendment/repeal annotations in the supplied transcription were admitted.
+- [x] Preserved the three sequential court-day periods: 10 days from awareness to written notice; 10 days for the opponent to cure; 15 days after expiry of the cure period for the application.
+- [x] Required the irregular step to be taken by another party and the applicant to be a party to the cause; retained notice to all parties, particulars and no-knowing-further-step conditions.
+- [x] Added a hearing prerequisite for Rule 30(3) remedies, together with the irregularity finding and set-aside scope.
+- [x] Made the Rule 30(4) extension application the only permitted further step before compliance with the court order.
+- [x] Added positive/negative remedy and extension-only witnesses; date tests reject application on the cure expiry date and invalid dates, and accept the next day.
+- [x] Updated the combined audit and master matrix; reconciled the eight-module provenance inventory to **3,773 declarations**.
+- [ ] Add full 10/11-day and 15/16-day boundary matrices for each sequential clock, including cure expiry and post-expiry application.
+- [ ] Add explicit negative witnesses for applicant's knowing further step and remedy scope alternatives; broaden cross-year, month-end, leap-year and holiday fixtures.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance after the latest Rule 30 commits.
+- **Rule 30 remains Partial.** The standing, sequence, hearing, remedy and extension-only rules are explicit; exhaustive boundaries and source-version proof remain open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
