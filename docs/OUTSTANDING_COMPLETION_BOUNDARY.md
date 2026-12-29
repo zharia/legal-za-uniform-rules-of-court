@@ -1068,3 +1068,7 @@ The first Lean run failed because three Rule 52 record fixtures omitted newly re
 ## 29 December 2026 — Rule 52 copy-fee fixture proof correction
 
 Lean identified two positive fixtures that did not unfold the nested Rule52CurrentAppellantCopyFeeCompliant predicate. Their facts already satisfy the fee-paid route; the simp set now unfolds both predicates. Commit 9a86252b8938ecc32ce400ef93e0885c6b3ecabf; revalidation pending; declaration inventory unchanged at 3,162.
+
+## 29 December 2026 — Rule 52 downstream provenance correction
+
+The exact source checker identified Rule 53 line references shifted by Rule 52's added fields/fixtures. Refreshed 297 RuleSpecificModels declaration line references against the current source. Commit f330fb05f58a9f1b8bfea249390f89a3e7dee91f; no declaration count change; inventory remains 3,162. Pages revalidation pending.
