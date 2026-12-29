@@ -16653,4 +16653,81 @@ example : ¬ Rule41SettlementJudgmentApplication
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
+
+example : ¬ Rule41WithdrawalPermitted
+    ({ proceedingsInstitutedByApplicant := True
+       matterSetDown := False
+       consentOfAllParties := False
+       leaveOfCourt := False
+       noticeOfWithdrawalDelivered := False
+       consentToPayCostsInNotice := False
+       consentToPayCostsHasEffectOfCourtOrder := False
+       otherPartyRequestsTaxation := False
+       costsTaxedOnRequest := False
+       otherPartyMayApplyForCostsOnNotice := True } : Rule41WithdrawalFacts) := by
+  simp [Rule41WithdrawalPermitted]
+
+example : ¬ Rule41WithdrawalCostsEffect
+    ({ proceedingsInstitutedByApplicant := True
+       matterSetDown := False
+       consentOfAllParties := False
+       leaveOfCourt := False
+       noticeOfWithdrawalDelivered := True
+       consentToPayCostsInNotice := True
+       consentToPayCostsHasEffectOfCourtOrder := False
+       otherPartyRequestsTaxation := True
+       costsTaxedOnRequest := True
+       otherPartyMayApplyForCostsOnNotice := False } : Rule41WithdrawalFacts) := by
+  simp [Rule41WithdrawalCostsEffect]
+
+example : ¬ Rule41WithdrawalCostsEffect
+    ({ proceedingsInstitutedByApplicant := True
+       matterSetDown := False
+       consentOfAllParties := False
+       leaveOfCourt := False
+       noticeOfWithdrawalDelivered := True
+       consentToPayCostsInNotice := True
+       consentToPayCostsHasEffectOfCourtOrder := True
+       otherPartyRequestsTaxation := True
+       costsTaxedOnRequest := False
+       otherPartyMayApplyForCostsOnNotice := False } : Rule41WithdrawalFacts) := by
+  simp [Rule41WithdrawalCostsEffect]
+
+example : ¬ Rule41WithdrawalCostsEffect
+    ({ proceedingsInstitutedByApplicant := True
+       matterSetDown := False
+       consentOfAllParties := False
+       leaveOfCourt := False
+       noticeOfWithdrawalDelivered := True
+       consentToPayCostsInNotice := False
+       consentToPayCostsHasEffectOfCourtOrder := False
+       otherPartyRequestsTaxation := False
+       costsTaxedOnRequest := False
+       otherPartyMayApplyForCostsOnNotice := False } : Rule41WithdrawalFacts) := by
+  simp [Rule41WithdrawalCostsEffect]
+
+example : ¬ Rule41AbandonmentCompliant
+    ({ decisionOrJudgmentInPartyFavour := True
+       abandonmentWholeOrPart := True
+       noticeOfAbandonmentDelivered := True
+       decisionOrJudgmentHasEffectSubjectToAbandonment := True
+       costsRulesApplyMutatisMutandis := True
+       abandonmentConsentToPayCostsInNotice := True
+       abandonmentConsentToPayCostsHasEffectOfCourtOrder := False
+       otherPartyRequestsTaxation := False
+       abandonmentCostsTaxedOnRequest := False
+       otherPartyMayApplyForCostsOnNotice := False } : Rule41AbandonmentFacts) := by
+  simp [Rule41AbandonmentCompliant]
+
+example : ¬ Rule41SettlementJudgmentApplication
+    ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
+       proceedingsWithdrawn := False
+       settlementReducedToWritingAndSigned := True
+       settlementNotCarriedOut := True
+       partyAppliesForJudgmentInTermsOfSettlement := True
+       atLeastFiveDaysNoticeToAllInterestedParties := False
+       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+  simp [Rule41SettlementJudgmentApplication]
+
 end SouthAfricanUniformRules
