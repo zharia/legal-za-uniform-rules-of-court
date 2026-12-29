@@ -23,9 +23,9 @@
 - [x] Rule 22: connected the 20-day plea/exception clock to Rule 1 dates and selected the correct trigger for ordinary vs combined summons; added plea/exception alternatives and tests for 20/21 court days; content requirements apply only when a plea is delivered.
 - [x] Rule 26: integrated the five-court-day barring notice with the inclusive 16 December–15 January exclusion and added 5/6-day examples.
 - [x] Rule 27: separated availability of post-expiry extension, consequence adjustment, condonation and rule nisi revival; court powers are represented as discretionary, not mandatory.
-- [x] Reconciled the declaration provenance inventory to 3,673 named declarations across eight modules.
+- [x] Reconciled the declaration provenance inventory to 3,683 named declarations across eight modules.
 - [ ] Confirm the corrected Lean build after the legacy Rule 21 theorem projection fix and Pages/source consistency after the latest provenance/documentation updates.
-- [ ] Complete date-based Rule 21/23/25 clocks; Rule 22(5) and Rule 24(5) irregular-step consequences; Rule 24 joinder modes/terms; Rule 26 underlying-deadline calendar integration; and clause-level negative/countermodel tests.
+- [ ] Complete date-based Rule 23/25 clocks; integrate Rule 26's seasonal calendar into all underlying pleading deadlines; add clause-level negative/countermodel tests and finish source/version proof.
 - **Rules 20–27 remain Partial.** See docs/RULE20_27_PLEADING_SEQUENCE_AUDIT.md for the complete clause-level outstanding register.
 
 ## Rule 19 — validation completed (29 December 2026)
