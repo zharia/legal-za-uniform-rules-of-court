@@ -15,9 +15,9 @@
 | 28(5) | No objection plus expiry deems consent; unopposed amendment effected within 10 court days after objection period expiry | Add explicit consent theorem tests and 10/11-day effect boundary |
 | 28(6) | Court-authorised amendment effected within 10 court days after authorisation unless court directs otherwise | Add 10/11-day and court-override negative witnesses |
 | 28(7) | Each relevant page delivered in amended form unless court directs otherwise | Add page-by-page completeness and court-direction alternatives |
-| 28(8) | Affected party may adjust within 15 court days or court-determined period; Rule 23/30 steps remain available as internal cross-references | Add 15/16-day and court-determined-period witnesses; preserve Rule 23/30 as opaque cross-references |
-| 28(9) | Notifying party bears costs occasioned unless court directs otherwise | Add costs/override counterexamples |
-| 28(10) | Court leave before judgment on court-imposed terms; leave power classified discretionary | Add before/after-judgment and terms boundary tests |
+| 28(8) | Affected party may, but need not, make consequential adjustment within 15 court days or court-determined period; Rule 23/30 steps remain available as opaque cross-references | Optionality is now explicit; Rule 23/30 route availability is separately represented. Add 15/16-day and cross-reference negative witnesses. |
+| 28(9) | Notifying party is liable for costs occasioned unless court directs otherwise | `Rule28CostsLiabilityCompliant` models default liability and compliance with a court costs direction; theorem witnesses both branches. Add further cost-scope counterexamples. |
+| 28(10) | Court may grant leave at any stage before judgment on such terms as to costs or other matters as it deems fit | `Rule28GeneralLeaveCompliant` retains the pre-judgment and terms conditions; discretionary normative force is now explicit. Add before/after-judgment and terms boundary tests |
 
 ## Rule 29 — Close of pleadings and notice of set down of trials (source lines 2050–2075)
 
@@ -52,3 +52,14 @@
 4. Only amendment annotations printed in Uniform-Rules-of-Court.md are admitted. Primary Gazette page-image proof and full historical/current version reconciliation remain open.
 
 **Acceptance status:** Rules 28, 29, 30 and 30A remain **Partial**. Date-computation is now present for the principal statutory periods; clause-level negatives, boundary witnesses and source/version proof remain incomplete.
+
+
+### Rule 28 refinement — 30 December 2026
+
+The canonical model now treats a consequential adjustment as optional: the 15-day/court-determined-period condition applies only where the affected party elects to make the adjustment. The Rule 23 and Rule 30 references are retained as opaque availability predicates, not imported procedure.
+
+Rule 28(9) now has a separate costs predicate: notifying-party liability is the default; where the court directs otherwise, compliance with that direction is represented. Rule 28(10) now has an explicit discretionary normative-force declaration.
+
+Additional executable date fixtures cover the 10-day leave-application period after objection, the 10-day unopposed-amendment period after objection-period expiry, the 10-day court-authorised amendment period, and the 15-day consequential-adjustment period. Each has an accepted final day and rejected following day.
+
+**Remaining:** field-level negatives for notice, objection grounds, objection timing, page completeness, optional adjustment, costs and court overrides; broader calendar/holiday fixtures; and Gazette page-image/historical-version proof.
