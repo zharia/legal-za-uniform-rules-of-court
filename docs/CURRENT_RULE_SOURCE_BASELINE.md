@@ -304,3 +304,6 @@ Rule 62(4) was explicitly checked against the supplied transcription and is now 
 
 
 Rule 63 source-to-model refinement: subrules (2)/(2A) deemed-sufficient authentication routes are separated from subrule (4)'s discretionary actual-signature acceptance. No-seal certification and the source's Swaziland/two-witness magistrates-court power-of-attorney exception are expressly represented. Source restricted to `Uniform-Rules-of-Court.md:5846–5915`.
+
+
+Rules 64/64A are now modelled directly from `Uniform-Rules-of-Court.md:5916–5930`: Rule 64's discretionary authorisation is separated from eligibility, and Rule 64A's mandatory transfer is limited to criminal minutes of evidence and proceedings 30 years after disposal. No external source added.
