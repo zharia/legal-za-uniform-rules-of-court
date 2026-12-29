@@ -2939,6 +2939,8 @@ structure Rule38CommissionRecord where
   narrativeFormUsed : Prop
   commissionerReturnsRecordToRegistrar : Prop
   certificateAccompaniesRecord : Prop
+  certificateSignedByCommissioner : Prop
+  certificateStatesRecordOfEvidenceGivenBeforeCommissioner : Prop
   recordBecomesPartOfCaseRecord : Prop
 
 def ValidRule38CommissionRecord (r : Rule38CommissionRecord) : Prop :=
@@ -2948,6 +2950,8 @@ def ValidRule38CommissionRecord (r : Rule38CommissionRecord) : Prop :=
       r.recordCertifiedByCommissioner)) ∧
   r.commissionerReturnsRecordToRegistrar ∧
   r.certificateAccompaniesRecord ∧
+  r.certificateSignedByCommissioner ∧
+  r.certificateStatesRecordOfEvidenceGivenBeforeCommissioner ∧
   r.recordBecomesPartOfCaseRecord
 
 structure Rule38AudiovisualOrder where
@@ -3175,6 +3179,8 @@ example : ValidRule38CommissionRecord
        narrativeFormUsed := True
        commissionerReturnsRecordToRegistrar := True
        certificateAccompaniesRecord := True
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
        recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
   simp [ValidRule38CommissionRecord]
 
@@ -3185,6 +3191,8 @@ example : ValidRule38CommissionRecord
        narrativeFormUsed := False
        commissionerReturnsRecordToRegistrar := True
        certificateAccompaniesRecord := True
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
        recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
   simp [ValidRule38CommissionRecord]
 
@@ -3195,6 +3203,8 @@ example : ¬ ValidRule38CommissionRecord
        narrativeFormUsed := False
        commissionerReturnsRecordToRegistrar := True
        certificateAccompaniesRecord := True
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
        recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
   simp [ValidRule38CommissionRecord]
 
@@ -3205,6 +3215,33 @@ example : ¬ ValidRule38CommissionRecord
        narrativeFormUsed := False
        commissionerReturnsRecordToRegistrar := False
        certificateAccompaniesRecord := True
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
+       recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
+  simp [ValidRule38CommissionRecord]
+
+
+example : ¬ ValidRule38CommissionRecord
+    ({ evidenceRecordedAsInCourt := True
+       transcriptOrMechanicalRecordCertifiedByTranscriber := False
+       recordCertifiedByCommissioner := False
+       narrativeFormUsed := True
+       commissionerReturnsRecordToRegistrar := True
+       certificateAccompaniesRecord := True
+       certificateSignedByCommissioner := False
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
+       recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
+  simp [ValidRule38CommissionRecord]
+
+example : ¬ ValidRule38CommissionRecord
+    ({ evidenceRecordedAsInCourt := True
+       transcriptOrMechanicalRecordCertifiedByTranscriber := False
+       recordCertifiedByCommissioner := False
+       narrativeFormUsed := True
+       commissionerReturnsRecordToRegistrar := True
+       certificateAccompaniesRecord := True
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := False
        recordBecomesPartOfCaseRecord := True } : Rule38CommissionRecord) := by
   simp [ValidRule38CommissionRecord]
 
