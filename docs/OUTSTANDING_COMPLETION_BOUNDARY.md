@@ -1551,3 +1551,8 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 - [ ] Integrated Lean and Pages/provenance validation pending after code commit `e9d2799917569103722624694fd174805d916e89`, theorem correction `7f4628f36de1e99329d775b6de226a2454802c06`, provenance `675ee34da7d01e06c5cc6d139f3cd22a287a7baa`, and exact-count guard `596a735e770eb8ed7b9955fa4faeec505cc9d148`.
 - [ ] Rule 67A remains Partial: full insertion-instrument/page-image proof is not present in the allowed source documentation; complete Rules 69/70 cross-tariff reconciliation, remaining Rule 67A(4) combinations and independent review remain open.
 - [ ] Sole source: Rule 67A(1)–(6) and the insertion annotation reproduced in `Uniform-Rules-of-Court.md`, lines 5979–6038. No external authority added.
+
+
+### Rule 67A(1)(c) — section 34 advocate qualification and work classification
+
+The section 34(2)(a)(ii) exception is now represented with two independent source conditions: the advocate must fall within the described section 34 category, and the particular work must be work ordinarily performed by an attorney. Only then does the claimed fee route to Rule 70. Added positive and negative regressions, including a negative case where the advocate qualifies but the work does not. Sole source remains Rule 67A(1)(c) and its reproduced section 34 cross-reference in `Uniform-Rules-of-Court.md`; no external source was added. Lean validation is pending in run #52566629936 after code commit `583a674b99abc3f703efbdb2fcf74bda513bb2b2`; provenance line refresh is `26c741e5c996a3f69251dd64f9d507866275edf9`.
