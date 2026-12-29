@@ -2372,3 +2372,7 @@ Added a four-declaration supplement in commit 6d59b887732ff01aeaef6a933b6e98b255
 ## 29 December 2026 — Rule 52 fixture correction and provenance validation
 
 The first Lean attempt on commit da1454f1d1d2130d8caf34c840d33112ae96e46a failed because three existing Rule 52 record fixtures had not initialised the newly added `abbreviatedRecordUsed`, `questionArisesAsToInabilityToPay` and `appellantReceivesCopiesWithoutFee` fields. Commit 3114d06bbc621f94c86f94a36118b166f3a25cc9 completed those fixtures and added positive/negative abbreviated-record and poverty/free-copy boundary tests. Exact provenance, source consistency and Pages checks passed in [run #52519079492](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519079492). The corrected Lean build is pending in [run #52519279027](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519279027). The exact inventory remains **3,162 declarations**. Rule 52 remains Partial.
+
+## 29 December 2026 — Rule 52 copy-fee fixture proof correction
+
+The first Lean run after adding the explicit poverty/free-copy predicate failed in two positive fixtures because `simp` did not unfold the nested `Rule52CurrentAppellantCopyFeeCompliant` definition. The fixtures already supplied the required fee-paid facts; the proof scripts now unfold both predicates explicitly. Correction commit: 9a86252b8938ecc32ce400ef93e0885c6b3ecabf. Revalidation is pending. No declarations changed; the exact inventory remains 3,162.
