@@ -6623,8 +6623,18 @@ structure Rule8SetDownAndDefence where
 def Rule8SetDownCompliant (d : Rule8SetDownAndDefence) : Prop :=
   d.setDownBeforeNoonOnCourtDayBeforeHearing
 
+/-- Rule 8(7) grants permission when authenticity or authority is in issue;
+    it does not compel the court to exercise that permission. -/
 def Rule8CourtMayHearOralEvidence (d : Rule8SetDownAndDefence) : Prop :=
-  d.signatureOrAgentAuthorityInDispute → d.courtElectsToHearOralEvidence
+  d.signatureOrAgentAuthorityInDispute
+
+def Rule8CourtExercisesOralEvidencePower (d : Rule8SetDownAndDefence) : Prop :=
+  d.signatureOrAgentAuthorityInDispute ∧ d.courtElectsToHearOralEvidence
+
+theorem rule8_legacy_evidence_permission_does_not_require_exercise
+    (d : Rule8SetDownAndDefence)
+    (h : Rule8CourtMayHearOralEvidence d) :
+    d.signatureOrAgentAuthorityInDispute := h
 
 def Rule8ValidDisputeAffidavit (d : Rule8SetDownAndDefence) : Prop :=
   d.disputeAffidavitDeliveredByNoonOnCourtDayBefore ∧
