@@ -19825,8 +19825,9 @@ example : (True → True ∧ True ∧ True ∧ True) := by
 
 These predicates supplement the Rule 50(4) current-version application model above.
 They are limited to the supplied Rule 50 text and the already documented GN R.6975/2025
-overlay. Elapsed values below are calendar-day counts unless the source-specific
-deadline specification expressly supplies a court-day calculation. -/
+overlay. Every period expressed in days is counted in court days under the supplied
+Rule 1 definition, unless the context indicates otherwise. The numeric fields below
+represent elapsed court days; they do not perform date-calendar arithmetic. -/
 
 structure Rule50AppealProsecutionAndCrossAppeal2026 where
   appealNoted : Prop
@@ -19993,5 +19994,156 @@ example (s : Rule50HearingAllocationAndReciprocalSetDown2026)
   rule50_hearing_date_requires_forty_days_or_written_consent s h ha
 
 
+
+
+/-! Rule 50 boundary regressions: 60-day prosecution, 20-day cross-appeal
+    preservation, 40-day hearing lead time, written consent and 20-day notice. -/
+
+example : ValidRule50AppealProsecutionAndCrossAppeal2026
+    { appealNoted := True
+      daysFromNotingToProsecution := 60
+      appealProsecuted := True
+      appealLapsed := False
+      crossAppealNoted := True
+      crossAppealProsecuted := True
+      daysAfterAppealLapseToCrossAppealApplication := 0
+      crossAppealHearingDateApplicationMade := False
+      crossAppealLapsed := False } := by
+  simp [ValidRule50AppealProsecutionAndCrossAppeal2026]
+
+example : ValidRule50AppealProsecutionAndCrossAppeal2026
+    { appealNoted := True
+      daysFromNotingToProsecution := 61
+      appealProsecuted := False
+      appealLapsed := True
+      crossAppealNoted := False
+      crossAppealProsecuted := False
+      daysAfterAppealLapseToCrossAppealApplication := 0
+      crossAppealHearingDateApplicationMade := False
+      crossAppealLapsed := False } := by
+  simp [ValidRule50AppealProsecutionAndCrossAppeal2026]
+
+example : ValidRule50AppealProsecutionAndCrossAppeal2026
+    { appealNoted := True
+      daysFromNotingToProsecution := 61
+      appealProsecuted := False
+      appealLapsed := True
+      crossAppealNoted := True
+      crossAppealProsecuted := False
+      daysAfterAppealLapseToCrossAppealApplication := 20
+      crossAppealHearingDateApplicationMade := True
+      crossAppealLapsed := False } := by
+  simp [ValidRule50AppealProsecutionAndCrossAppeal2026]
+
+example : ValidRule50AppealProsecutionAndCrossAppeal2026
+    { appealNoted := True
+      daysFromNotingToProsecution := 61
+      appealProsecuted := False
+      appealLapsed := True
+      crossAppealNoted := True
+      crossAppealProsecuted := False
+      daysAfterAppealLapseToCrossAppealApplication := 21
+      crossAppealHearingDateApplicationMade := False
+      crossAppealLapsed := True } := by
+  simp [ValidRule50AppealProsecutionAndCrossAppeal2026]
+
+example : ¬ ValidRule50AppealProsecutionAndCrossAppeal2026
+    { appealNoted := True
+      daysFromNotingToProsecution := 61
+      appealProsecuted := True
+      appealLapsed := False
+      crossAppealNoted := False
+      crossAppealProsecuted := False
+      daysAfterAppealLapseToCrossAppealApplication := 0
+      crossAppealHearingDateApplicationMade := False
+      crossAppealLapsed := False } := by
+  simp [ValidRule50AppealProsecutionAndCrossAppeal2026]
+
+example : ¬ ValidRule50AppealProsecutionAndCrossAppeal2026
+    { appealNoted := True
+      daysFromNotingToProsecution := 61
+      appealProsecuted := False
+      appealLapsed := True
+      crossAppealNoted := True
+      crossAppealProsecuted := False
+      daysAfterAppealLapseToCrossAppealApplication := 21
+      crossAppealHearingDateApplicationMade := True
+      crossAppealLapsed := False } := by
+  simp [ValidRule50AppealProsecutionAndCrossAppeal2026]
+
+example : ValidRule50HearingAllocationAndReciprocalSetDown2026
+    { applicationReceived := True
+      ruleSevenSubruleSevenAtoCComplied := True
+      registrarAssignsHearingDate := True
+      daysFromApplicationReceiptToHearing := 40
+      allPartiesConsentToEarlierDate := False
+      earlierDateConsentInWriting := False
+      writtenNoticeToPartiesAndOriginatingClerk := True
+      daysWrittenNoticeBeforeHearing := 20
+      appealPending := True
+      crossAppealPending := True
+      appealSetDownNoticeGiven := True
+      crossAppealSetDownNoticeGiven := True } := by
+  simp [ValidRule50HearingAllocationAndReciprocalSetDown2026]
+
+example : ValidRule50HearingAllocationAndReciprocalSetDown2026
+    { applicationReceived := True
+      ruleSevenSubruleSevenAtoCComplied := True
+      registrarAssignsHearingDate := True
+      daysFromApplicationReceiptToHearing := 39
+      allPartiesConsentToEarlierDate := True
+      earlierDateConsentInWriting := True
+      writtenNoticeToPartiesAndOriginatingClerk := True
+      daysWrittenNoticeBeforeHearing := 20
+      appealPending := True
+      crossAppealPending := False
+      appealSetDownNoticeGiven := True
+      crossAppealSetDownNoticeGiven := False } := by
+  simp [ValidRule50HearingAllocationAndReciprocalSetDown2026]
+
+example : ¬ ValidRule50HearingAllocationAndReciprocalSetDown2026
+    { applicationReceived := True
+      ruleSevenSubruleSevenAtoCComplied := True
+      registrarAssignsHearingDate := True
+      daysFromApplicationReceiptToHearing := 39
+      allPartiesConsentToEarlierDate := False
+      earlierDateConsentInWriting := False
+      writtenNoticeToPartiesAndOriginatingClerk := True
+      daysWrittenNoticeBeforeHearing := 20
+      appealPending := False
+      crossAppealPending := False
+      appealSetDownNoticeGiven := False
+      crossAppealSetDownNoticeGiven := False } := by
+  simp [ValidRule50HearingAllocationAndReciprocalSetDown2026]
+
+example : ¬ ValidRule50HearingAllocationAndReciprocalSetDown2026
+    { applicationReceived := True
+      ruleSevenSubruleSevenAtoCComplied := True
+      registrarAssignsHearingDate := True
+      daysFromApplicationReceiptToHearing := 40
+      allPartiesConsentToEarlierDate := False
+      earlierDateConsentInWriting := False
+      writtenNoticeToPartiesAndOriginatingClerk := False
+      daysWrittenNoticeBeforeHearing := 19
+      appealPending := False
+      crossAppealPending := False
+      appealSetDownNoticeGiven := False
+      crossAppealSetDownNoticeGiven := False } := by
+  simp [ValidRule50HearingAllocationAndReciprocalSetDown2026]
+
+example : ¬ ValidRule50HearingAllocationAndReciprocalSetDown2026
+    { applicationReceived := True
+      ruleSevenSubruleSevenAtoCComplied := False
+      registrarAssignsHearingDate := True
+      daysFromApplicationReceiptToHearing := 40
+      allPartiesConsentToEarlierDate := False
+      earlierDateConsentInWriting := False
+      writtenNoticeToPartiesAndOriginatingClerk := True
+      daysWrittenNoticeBeforeHearing := 20
+      appealPending := False
+      crossAppealPending := False
+      appealSetDownNoticeGiven := False
+      crossAppealSetDownNoticeGiven := False } := by
+  simp [ValidRule50HearingAllocationAndReciprocalSetDown2026]
 
 end SouthAfricanUniformRules
