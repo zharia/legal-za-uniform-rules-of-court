@@ -14865,6 +14865,118 @@ example : Rule68Item4PostageClaimCompliant
       officialFrankingStampApplied := True } := by
   simp [Rule68Item4PostageClaimCompliant]
 
+
+/-! ## Rule 68 tariff item 5(a) — arrest, custody conveyance and attachment -/
+
+inductive Rule68Item5aChargeKind where
+  | personalArrest
+  | subsequentCustodyConveyance
+  | attachment
+  | attachmentWithdrawalOrSuspension
+  deriving DecidableEq, Repr
+
+structure Rule68Item5aFeeClaim where
+  kind : Rule68Item5aChargeKind
+  personsArrested : Nat
+  subsequentCustodyHoursOrParts : Nat
+  attachmentsMade : Nat
+  attachmentsWithdrawnOrSuspended : Nat
+  amountCents : Nat
+
+def Rule68Item5aFeeClaimCompliant (c : Rule68Item5aFeeClaim) : Prop :=
+  match c.kind with
+  | .personalArrest =>
+      c.personsArrested > 0 ∧ c.amountCents = c.personsArrested * 12400
+  | .subsequentCustodyConveyance =>
+      c.subsequentCustodyHoursOrParts > 0 ∧
+        c.amountCents = c.subsequentCustodyHoursOrParts * 14800
+  | .attachment =>
+      c.attachmentsMade > 0 ∧ c.amountCents = c.attachmentsMade * 12400
+  | .attachmentWithdrawalOrSuspension =>
+      c.attachmentsWithdrawnOrSuspended > 0 ∧
+        c.attachmentsWithdrawnOrSuspended ≤ c.attachmentsMade ∧
+        c.amountCents = c.attachmentsWithdrawnOrSuspended * 3500
+
+/-! ## Rule 68 tariff item 5(b) — ejectment time and expenses -/
+
+structure Rule68Item5bEjectmentFeeClaim where
+  additionalHalfHourOrPartUnits : Nat
+  reasonableNecessaryExpensesCents : Nat
+  expensesAreReasonableAndNecessary : Prop
+  amountCents : Nat
+
+def Rule68Item5bEjectmentFeeClaimCompliant
+    (c : Rule68Item5bEjectmentFeeClaim) : Prop :=
+  (c.reasonableNecessaryExpensesCents = 0 ∨
+    c.expensesAreReasonableAndNecessary) ∧
+    c.amountCents =
+      34200 + c.additionalHalfHourOrPartUnits * 15800 +
+        c.reasonableNecessaryExpensesCents
+
+example : Rule68Item5aFeeClaimCompliant
+    { kind := .personalArrest, personsArrested := 2,
+      subsequentCustodyHoursOrParts := 0, attachmentsMade := 0,
+      attachmentsWithdrawnOrSuspended := 0, amountCents := 24800 } := by
+  simp [Rule68Item5aFeeClaimCompliant]
+
+example : ¬ Rule68Item5aFeeClaimCompliant
+    { kind := .personalArrest, personsArrested := 2,
+      subsequentCustodyHoursOrParts := 0, attachmentsMade := 0,
+      attachmentsWithdrawnOrSuspended := 0, amountCents := 24700 } := by
+  simp [Rule68Item5aFeeClaimCompliant]
+
+example : Rule68Item5aFeeClaimCompliant
+    { kind := .subsequentCustodyConveyance, personsArrested := 0,
+      subsequentCustodyHoursOrParts := 2, attachmentsMade := 0,
+      attachmentsWithdrawnOrSuspended := 0, amountCents := 29600 } := by
+  simp [Rule68Item5aFeeClaimCompliant]
+
+example : Rule68Item5aFeeClaimCompliant
+    { kind := .attachment, personsArrested := 0,
+      subsequentCustodyHoursOrParts := 0, attachmentsMade := 3,
+      attachmentsWithdrawnOrSuspended := 0, amountCents := 37200 } := by
+  simp [Rule68Item5aFeeClaimCompliant]
+
+example : Rule68Item5aFeeClaimCompliant
+    { kind := .attachmentWithdrawalOrSuspension, personsArrested := 0,
+      subsequentCustodyHoursOrParts := 0, attachmentsMade := 2,
+      attachmentsWithdrawnOrSuspended := 1, amountCents := 3500 } := by
+  simp [Rule68Item5aFeeClaimCompliant]
+
+example : ¬ Rule68Item5aFeeClaimCompliant
+    { kind := .attachmentWithdrawalOrSuspension, personsArrested := 0,
+      subsequentCustodyHoursOrParts := 0, attachmentsMade := 0,
+      attachmentsWithdrawnOrSuspended := 1, amountCents := 3500 } := by
+  simp [Rule68Item5aFeeClaimCompliant]
+
+example : Rule68Item5bEjectmentFeeClaimCompliant
+    { additionalHalfHourOrPartUnits := 0,
+      reasonableNecessaryExpensesCents := 0,
+      expensesAreReasonableAndNecessary := False,
+      amountCents := 34200 } := by
+  simp [Rule68Item5bEjectmentFeeClaimCompliant]
+
+example : Rule68Item5bEjectmentFeeClaimCompliant
+    { additionalHalfHourOrPartUnits := 2,
+      reasonableNecessaryExpensesCents := 5000,
+      expensesAreReasonableAndNecessary := True,
+      amountCents := 70800 } := by
+  simp [Rule68Item5bEjectmentFeeClaimCompliant]
+
+example : ¬ Rule68Item5bEjectmentFeeClaimCompliant
+    { additionalHalfHourOrPartUnits := 2,
+      reasonableNecessaryExpensesCents := 5000,
+      expensesAreReasonableAndNecessary := False,
+      amountCents := 70800 } := by
+  simp [Rule68Item5bEjectmentFeeClaimCompliant]
+
+example : ¬ Rule68Item5bEjectmentFeeClaimCompliant
+    { additionalHalfHourOrPartUnits := 2,
+      reasonableNecessaryExpensesCents := 5000,
+      expensesAreReasonableAndNecessary := True,
+      amountCents := 70000 } := by
+  simp [Rule68Item5bEjectmentFeeClaimCompliant]
+
 end SouthAfricanUniformRules
 
 
