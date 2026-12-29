@@ -2164,21 +2164,30 @@ example : ¬ RegistrarMayDestroyDocuments
     ({ matterAdjudicated := False
        matterWithdrawn := False
        yearsSinceLastDocumentFiled := 2
-       ArchivesActRequirementsObserved := True } : DocumentDestruction) := by
+       ArchivesActRequirementsObserved := True
+       documentsFiledInRegistrarOffice := True
+       documentsRelateToMatter := True
+       registrarAuthorisesDestruction := True } : DocumentDestruction) := by
   simp [RegistrarMayDestroyDocuments]
 
 example : ¬ RegistrarMayDestroyDocuments
     ({ matterAdjudicated := True
        matterWithdrawn := False
        yearsSinceLastDocumentFiled := 3
-       ArchivesActRequirementsObserved := True } : DocumentDestruction) := by
+       ArchivesActRequirementsObserved := True
+       documentsFiledInRegistrarOffice := True
+       documentsRelateToMatter := True
+       registrarAuthorisesDestruction := True } : DocumentDestruction) := by
   simp [RegistrarMayDestroyDocuments]
 
 example : ¬ RegistrarMayDestroyDocuments
     ({ matterAdjudicated := False
        matterWithdrawn := True
        yearsSinceLastDocumentFiled := 3
-       ArchivesActRequirementsObserved := True } : DocumentDestruction) := by
+       ArchivesActRequirementsObserved := True
+       documentsFiledInRegistrarOffice := True
+       documentsRelateToMatter := True
+       registrarAuthorisesDestruction := True } : DocumentDestruction) := by
   simp [RegistrarMayDestroyDocuments]
 
 example : ¬ RegistrarMayDestroyDocuments
