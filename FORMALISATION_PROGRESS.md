@@ -3084,3 +3084,11 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Add positive, negative and boundary witnesses; update declaration-to-source provenance and exact-count checks.
 - [ ] Run Lean build, unfinished-proof/axiom guard and Pages/source consistency checks; record the exact successful run.
 - **Rule 4 remains Partial.** No source outside the repository's documented Uniform Rules source corpus was used.
+
+
+### Rule 4 audit-document validation — 29 December 2026
+
+- [x] Confirmed GitHub Pages/site checks passed for the Rule 4 Lean-fidelity audit update in [run #1903](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52596887121), commit `a0819daa5b93299124e6c078c39b419a949c8bda`.
+- [ ] The subsequent outstanding-boundary update is under validation in [run #1904](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52596934962), commit `4e2246cd664c6fc6371513f543665c7085920495`; its result has not yet been confirmed.
+- [ ] The next implementation increment remains executable Rule 4 clause coverage, beginning with the domestic fidelity defects and then the distinct foreign-service and incoming-request pathways. Documentation validation is not a substitute for the Lean implementation or source proof.
+- **Scope restriction reaffirmed:** only the Uniform Rules text and source documents already directly recorded in the repository's Uniform Rules source documentation may support the work. An express reference to an external law may be represented as a dependency, but its contents must not be imported unless that instrument is already in the documented corpus.
