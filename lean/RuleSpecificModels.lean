@@ -13934,6 +13934,8 @@ structure Rule51CriminalAppealCurrent2026 where
   eJusticeOperationalForNotice : Prop
   noticeSentThroughEJustice : Prop
   noticeSentToEmailAddress : Prop
+  noticeHandDeliveredToBothRecipients : Prop
+  proofOfReceiptIndicatedOnRegistrarCopy : Prop
   appellantIncarcerated : Prop
   noticeDeliveredToCorrectionalCentreHead : Prop
   correctionalCentreHeadHandsHardCopyToAppellant : Prop
@@ -13990,13 +13992,18 @@ def Rule51CurrentSection309CNoticeCompliant
       a.section309CNoticeSubstantiallyForm25 ∧
       (a.noticeDeliveredToAppellantOrRepresentative ∧
         a.noticeDeliveredToDppOrDesignatedPerson) ∧
+      (a.noticeHandDeliveredToBothRecipients →
+        a.proofOfReceiptIndicatedOnRegistrarCopy) ∧
+      (a.noticeSentThroughEJustice →
+        (a.eJusticeOperationalForNotice ∧
+          a.eJusticeOperationalAndAppellantHasAccess)) ∧
       (a.noticeSentToEmailAddress →
         a.appellantOrRepresentativeProvidedEmail) ∧
       (a.eJusticeOperationalForNotice →
-        (a.noticeSentThroughEJustice ∨ a.noticeSentToEmailAddress)) ∧
+        (a.noticeSentThroughEJustice ∨ a.noticeSentToEmailAddress ∨
+          a.noticeHandDeliveredToBothRecipients)) ∧
       (¬ a.eJusticeOperationalForNotice →
-        (a.appellantOrRepresentativeProvidedEmail ∧
-          a.noticeSentToEmailAddress)) ∧
+        (a.noticeSentToEmailAddress ∨ a.noticeHandDeliveredToBothRecipients)) ∧
       (a.appellantIncarcerated →
         (a.noticeDeliveredToCorrectionalCentreHead ∧
           a.correctionalCentreHeadHandsHardCopyToAppellant)))
@@ -14053,7 +14060,7 @@ theorem rule51_current_section309c_notice_requires_both_recipients
     (hrequired : a.section309CNoticeRequired) :
     a.noticeDeliveredToAppellantOrRepresentative ∧
       a.noticeDeliveredToDppOrDesignatedPerson := by
-  rcases h hrequired with ⟨_, _, hRecipients, _, _, _, _⟩
+  rcases h hrequired with ⟨_, _, hRecipients, _, _, _, _, _, _⟩
   exact hRecipients
 
 theorem rule51_current_shorter_section309c_notice_requires_both_agreements
@@ -14063,7 +14070,7 @@ theorem rule51_current_shorter_section309c_notice_requires_both_agreements
     (hshort : ¬ a.daysNoticeBeforeSection309CHearing ≥ 10) :
     a.shorterNoticePeriodAgreedByAppellantOrRepresentative ∧
       a.shorterNoticePeriodAgreedByDppOrDesignatedPerson := by
-  rcases h hrequired with ⟨htiming, _, _, _, _, _, _⟩
+  rcases h hrequired with ⟨htiming, _, _, _, _, _, _, _, _⟩
   rcases htiming with hten | hagreed
   · exact False.elim (hshort hten)
   · exact hagreed
@@ -14092,7 +14099,7 @@ theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
     (hincarcerated : a.appellantIncarcerated) :
     a.noticeDeliveredToCorrectionalCentreHead ∧
       a.correctionalCentreHeadHandsHardCopyToAppellant := by
-  rcases h hrequired with ⟨_, _, _, _, _, _, hincarceratedNotice⟩
+  rcases h hrequired with ⟨_, _, _, _, _, _, _, _, hincarceratedNotice⟩
   exact hincarceratedNotice hincarcerated
 
 structure Rule52SupremeCourtAppealCurrent2026 where
@@ -21036,6 +21043,8 @@ def rule51CurrentCompliantFixture : Rule51CriminalAppealCurrent2026 :=
     eJusticeOperationalForNotice := True
     noticeSentThroughEJustice := True
     noticeSentToEmailAddress := False
+    noticeHandDeliveredToBothRecipients := False
+    proofOfReceiptIndicatedOnRegistrarCopy := False
     appellantIncarcerated := False
     noticeDeliveredToCorrectionalCentreHead := False
     correctionalCentreHeadHandsHardCopyToAppellant := False }
@@ -21167,5 +21176,54 @@ example : ¬ Rule51CurrentIntegratedCompliant
     Rule51CurrentRecordResponsibilityCompliant, Rule51CurrentWrittenArgumentCompliant,
     Rule51CurrentNoticeServiceCompliant, Rule51CurrentSection309CNoticeCompliant,
     rule51CurrentCompliantFixture]
+
+
+theorem rule51_current_section309c_notice_requires_ten_days_or_both_agreements
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentSection309CNoticeCompliant a)
+    (hrequired : a.section309CNoticeRequired) :
+    a.daysNoticeBeforeSection309CHearing ≥ 10 ∨
+      (a.shorterNoticePeriodAgreedByAppellantOrRepresentative ∧
+        a.shorterNoticePeriodAgreedByDppOrDesignatedPerson) := by
+  rcases h hrequired with ⟨htiming, _, _, _, _, _, _, _, _⟩
+  exact htiming
+
+theorem rule51_current_section309c_hand_delivery_requires_registrar_receipt_proof
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentSection309CNoticeCompliant a)
+    (hrequired : a.section309CNoticeRequired)
+    (hHandDelivered : a.noticeHandDeliveredToBothRecipients) :
+    a.proofOfReceiptIndicatedOnRegistrarCopy := by
+  rcases h hrequired with ⟨_, _, _, hHandProof, _, _, _, _, _⟩
+  exact (hHandProof hHandDelivered)
+
+example : Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalForNotice := False
+      noticeSentThroughEJustice := False
+      noticeSentToEmailAddress := False
+      appellantOrRepresentativeProvidedEmail := False
+      noticeHandDeliveredToBothRecipients := True
+      proofOfReceiptIndicatedOnRegistrarCopy := True } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalForNotice := False
+      noticeSentThroughEJustice := False
+      noticeSentToEmailAddress := False
+      appellantOrRepresentativeProvidedEmail := False
+      noticeHandDeliveredToBothRecipients := True
+      proofOfReceiptIndicatedOnRegistrarCopy := False } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      daysNoticeBeforeSection309CHearing := 9
+      shorterNoticePeriodAgreedByAppellantOrRepresentative := True
+      shorterNoticePeriodAgreedByDppOrDesignatedPerson := True } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+
 
 end SouthAfricanUniformRules
