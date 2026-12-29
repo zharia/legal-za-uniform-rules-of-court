@@ -3352,3 +3352,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Reconcile Rule 16 historical/current amendments only against instruments already included in the repository's Uniform Rules source documentation; obtain primary-page proof only from that corpus or mark the relevant version unresolved.
 - [ ] Refresh provenance/count guards and run integrated Lean, unfinished-proof/axiom, Pages/source consistency and browser checks after implementation.
 - **Rule 16 remains Partial.** Documentation now states the exact gap between encoded implications and demonstrated legal/time/distance boundary completeness.
+
+
+
+## Rule 19 — notice of intention to defend: executable clock and consent-gateway increment — 30 December 2026
+
+- [x] Inspected the Rule 19 source transcription at `Uniform-Rules-of-Court.md:1721–1783` and the Rule 1 court-day/time-computation provisions at `:310–357`. The express section 24 reference remains opaque; no external Act or authority was imported.
+- [x] Added an ordered calendar-day input and executable count of countable court days, excluding the summons-service day and the inclusive 16 December–15 January vacation; added 10/11 court-day, vacation-boundary and seasonal exclusion regression examples.
+- [x] Replaced the State defendant's boolean 20-day assertion with a numeric court-day allowance and explicit court-shortening alternative; the theorem now derives the 20-day floor when no shortening order exists.
+- [x] Refined the alternative-service route: defendant election and preferred method; written request for fax/e-mail consent; plaintiff consent or refusal/failure; defendant court application; discretionary court grant on just/appropriate terms.
+- [x] Added personal-service override logic and a theorem rejecting appointed-address service where personal service is required; constrained non-waiver to a notice plus an existing right to object.
+- [x] Added `docs/RULE19_NOTICE_TO_DEFEND_AUDIT.md`, updated the Rule 19 master matrix row and indexed the 24 canonical declarations in `docs/LEAN_MODEL_PROVENANCE.md`.
+- [x] Reconciled provenance inventory against all eight Lean modules: exact declaration inventory now records **3,673 declarations**. Removed duplicated provenance rows and one stale declaration row; updated source line numbers and the exact-count guard.
+- [x] Identified and removed four duplicate Rule 27 normative declarations that caused Lean name collisions in an earlier CI run. The unique Rule 27 extension declaration remains.
+- [ ] Calendar input still trusts the supplied weekday/holiday sequence; it does not derive Gregorian date continuity or public-holiday identity. Add a validated calendar construction layer before claiming complete date arithmetic.
+- [ ] The State/executive defendant class is still a supplied proposition; 25-km distance and the exact measurement convention remain uncomputed; field-specific negative witnesses for all Rule 19(3)(a) particulars and Rule 19(5) temporal boundaries remain outstanding.
+- [ ] Complete Gazette/page-image/version proof only from instruments already directly recorded in the repository's Uniform Rules source documentation. The Act named in Rule 19(1), Rule 4A and other cross-references remain opaque unless their text is itself in the documented corpus.
+- [ ] Run and record the final Lean build, unfinished-proof/axiom guard, Pages source consistency and browser acceptance checks after the latest provenance reconciliation.
+- **Rule 19 remains Partial.** The clock is executable over a supplied ordered calendar; it is not yet a self-validating civil-calendar engine or exhaustive clause proof.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
