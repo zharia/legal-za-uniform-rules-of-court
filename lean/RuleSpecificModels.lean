@@ -12192,9 +12192,9 @@ example : Rule58CourtPowersAndStay
 
 example : ¬ Rule58CourtPowersAndStay
     { rule58InterpleaderFixture with
-      claimantDeliversParticulars := True
-      claimantAppearsToSupportClaim := True
-      courtMayAdjudicateClaimAfterEvidence := False } := by
+      claimantDeliversParticulars := False
+      claimantAppearsToSupportClaim := False
+      courtMayAdjudicateClaimAfterEvidence := True } := by
   simp [Rule58CourtPowersAndStay, rule58InterpleaderFixture]
 
 example : ¬ Rule58CourtPowersAndStay
@@ -12220,6 +12220,57 @@ example : Rule58CourtPowersAndStay
       otherPartyToActionAppliesForDifferentStayOrder := True
       courtOrdersOtherwiseOnApplication := True } := by
   simp [Rule58CourtPowersAndStay, rule58InterpleaderFixture]
+
+example : ¬ Rule58ClaimantServiceDetailsCompliant
+    { rule58InterpleaderFixture with
+      serviceAcceptedAtClaimantPhysicalAddress := False } := by
+  simp [Rule58ClaimantServiceDetailsCompliant, rule58InterpleaderFixture]
+
+example : ¬ Rule58ClaimantServiceDetailsCompliant
+    { rule58InterpleaderFixture with
+      claimantEmailAddressAvailable := True
+      serviceAcceptedAtClaimantEmailAddress := False } := by
+  simp [Rule58ClaimantServiceDetailsCompliant, rule58InterpleaderFixture]
+
+example : Rule58ClaimantServiceDetailsCompliant
+    { rule58InterpleaderFixture with
+      claimantEmailAddressAvailable := False
+      claimantEmailAddressSpecified := False
+      serviceAcceptedAtClaimantEmailAddress := False } := by
+  simp [Rule58ClaimantServiceDetailsCompliant, rule58InterpleaderFixture]
+
+example : ¬ Rule58SubjectMatterSecured
+    { rule58InterpleaderFixture with
+      claimsRelateToMoney := True
+      moneyPaidToRegistrar := True
+      registrarHoldsMoneyUntilClaimsDecided := False } := by
+  simp [Rule58SubjectMatterSecured, rule58InterpleaderFixture]
+
+example : ¬ Rule58NoticeAndAffidavitCompliant
+    { rule58InterpleaderFixture with
+      applicantAffidavitDeliveredWithInterpleaderNotice := False } := by
+  simp [Rule58NoticeAndAffidavitCompliant, rule58InterpleaderFixture]
+
+example : Rule58ClaimantDefaultRemedy
+    { rule58InterpleaderFixture with
+      claimantDeliversParticulars := False
+      claimantDeliversParticularsInTime := True
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
+  simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
+
+example : ¬ Rule58ClaimantDefaultRemedy
+    { rule58InterpleaderFixture with
+      claimantNoticeAndAffidavitDulyDelivered := False
+      claimantDeliversParticularsInTime := False
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
+  simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
+
+example : ¬ Rule58CourtPowersAndStay
+    { rule58InterpleaderFixture with
+      actionAlreadyCommencedInRespectOfSubjectMatter := False
+      courtMayJoinClaimantAsDefendantInExistingAction := True } := by
+  simp [Rule58CourtPowersAndStay, rule58InterpleaderFixture]
+
 
 
 
