@@ -3925,9 +3925,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 - structure Rule63ForeignDocumentAuthentication (L11399)
 - def Rule63RecognisedAuthenticationRoute (L11418)
+- def Rule63CourtOrPublicOfficeAcceptancePower (L11429)
 - def Rule63AuthenticationSufficient (L11433)
 - def Rule63MagistratesPowerOfAttorneyExemption (L11440)
 - theorem rule63_hague_apostille_is_a_sufficient_authentication_route (L11445)
+- theorem rule63_actual_signature_acceptance_is_discretionary (L11474)
 - structure Rule64RecordsRetention (L11499)
 - def Rule64CivilFileDestructionPermitted (L11509)
 - def Rule64ACriminalRecordTransferDue (L11514)
