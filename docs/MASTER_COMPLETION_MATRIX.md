@@ -504,3 +504,14 @@ Added further positive/negative boundary coverage for the section 315(3) record 
 - [ ] Integrated Lean validation is running in [run #52554806266](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52554806266) and [run #52554866428](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52554866428). The latter covers the Rule 70 E1 base equality and mismatch regressions.
 - [ ] Rule 70 remains Partial; full tariff item/version proof and independent legal review remain outstanding.
 - [ ] Source boundary remains Rule 70 and its appended tariff in Uniform-Rules-of-Court.md, with GN R.6753/2025 facts only as already recorded in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md.
+
+
+## Rule 70 — Section E minimum-fee enforcement and regression repair — 29 December 2026
+
+- [x] Kept the Section E item 1 and item 2 percentage calculations exact in hundredths of a cent, and enforced the GN R.6753/2025 minimum fee of R350.00 separately for each of items 1 and 2 in the final claimed-amount fields.
+- [x] Added a current-version positive regression showing both items meet the R350.00 minimum when their percentage bases are zero, and a negative regression rejecting an item 1 claim one cent below the minimum.
+- [x] Corrected the Lean regression proofs to unfold the two exact percentage functions as well as the versioned minimum; earlier CI failures exposed stale test field names and incomplete simplification, not a source ambiguity. The stale field names have been removed from the current source.
+- [x] Refreshed RuleSpecificModels declaration provenance; exact seven-module inventory remains 3,275 declarations. No new declaration was introduced by the regression correction.
+- [ ] Integrated Lean build for the corrected minimum-fee regressions is running after commit 5aaa95421999446f3400c9ded69d4cf94f771b18; provenance refresh is commit eb0fc9b2bf23c647dc7c0737dea1ff06a2308e8d.
+- [ ] Rule 70 remains Partial. Outstanding: exhaustive item-by-item review of the full GN R.6753/2025 tariff against its Gazette page images; exact source/version mapping for every item and exception; all remaining negative/boundary tests; cross-rule fee interactions; and independent South African procedural-law review.
+- [ ] Source boundary: Section E items 1–3 in Uniform-Rules-of-Court.md and the GN R.6753/2025 tariff facts already recorded in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md. No source has been added beyond the repository's existing source documentation.
