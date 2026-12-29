@@ -669,3 +669,8 @@ Added negative Lean witnesses proving that (1) substantial correspondence with F
 ## Form 16B source/transcription distinctions — 29 December 2026
 
 Expanded the Form 16B discrepancy note without changing the working transcription or adding any missing DPP/coordinator fields. Explicitly documented the form's unqualified audiovisual paragraph versus Rule 54's authorisation trigger; the affixing option's omission of the Rule's closed-premises qualifier; the return section's prior-attempt fields versus the absence of a prior-attempt precondition in Rule 54(6)(b); and agreed electronic-copy transmission as supplemental rather than an alternative Rule 54 service method. Editorial controls in the Markdown working aid are now expressly distinguished from the Gazette's printed wording. Source: GN R.7531/2026, GG 54757, pp. 243–246. Documentation commit `82c8a9a6c8332eace2ca8c7874c6b3adf1af8746`.
+
+
+## Rule 1B(7) per-segment size invariant — 29 December 2026
+
+Tightened the standalone oversized-document segmentation predicate to require not merely division, but that every segment comply with the e-Justice system maximum. Added positive, negative and non-trigger regressions. This closes the weaker duplicate path left after the Rule 1B(4)/(7) PDF predicate correction. Source: GN R.6975/2025, GG 53897, p. 26. No declaration count change (3,018); provenance offsets refreshed. Validation pending.
