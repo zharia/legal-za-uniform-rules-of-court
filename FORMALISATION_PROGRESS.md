@@ -4,7 +4,9 @@
 - [x] Replaced `docs/RULE8_PROVISIONAL_SENTENCE_AUDIT.md` with a clause-by-clause requirements and acceptance register.
 - [x] Corrected the legacy Rule 8(7) predicate: the court's ability to hear oral evidence is a permission when authenticity/authority is in issue; actual exercise is represented separately.
 - [x] Refreshed the eight-module declaration inventory and exact-count guard to 3,611 declarations, including five declarations previously absent from the inventory (two Rule 8 and three Rule 14).
-- [ ] Integrated Lean and Pages/provenance validation for commits `8f293a7417c10c473c98445f19f20028fce1ccd0` and `6cb573290bdb0144af760c4563c031f4f2c3ad31` is pending.
+- [x] Integrated Lean build and unfinished-proof/axiom guard passed for Rule 14 invariant repair in [run #52612063211](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52612063211), commit `8f293a7417c10c473c98445f19f20028fce1ccd0`.
+- [x] The 3,611-declaration provenance/source consistency and Pages checks passed in [run #52612110782](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52612110782), commit `6cb573290bdb0144af760c4563c031f4f2c3ad31`.
+- [ ] Complete Rule 14's negative/boundary witnesses and source/version proof.
 - **Rule 8 remains Partial.** Boundary tests for each of the 11 subrules, duplicate legacy/canonical model consolidation, amendment/version proof and independent review remain open.
 
 ## Rule 14 entity proceedings — execution and identity refinements (29 December 2026)
