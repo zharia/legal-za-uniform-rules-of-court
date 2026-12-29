@@ -2316,3 +2316,7 @@ Commit 5259976af2dc2a58b68dd8b46022b73c2a3a0d10 adds eight declarations. The mod
 **Source boundary:** supplied Rule 50 text at Uniform-Rules-of-Court.md:5042–5165 and the GN R.6975/2025 overlay already included in the repository's source documentation. No source introduced.
 
 The exact declaration guard and provenance index are updated to **3,128 declarations**. Lean and Pages validation are pending for this latest addition. Rule 50 remains Partial pending validation, integrated deadline/copy-count negative tests, complete current/historical amendment reconciliation, remaining source proof and independent legal review.
+
+## 29 December 2026 — Rule 50 semantic precision correction
+
+A source-fidelity review identified two over-strong encodings in the latest Rule 50 extension. The heads-of-argument model had treated the absence of an e-Justice copy requirement as a prohibition on voluntarily lodging additional copies, and required exactly three copies offline. It now imposes the source-supported minimum of three additional copies when e-Justice is unavailable and imposes no prohibition on additional copies when it is operational. The formal-document omission model now also requires non-merits formal documents to be omitted, while retaining the express exception for documents affecting the appeal merits. Added the corresponding theorem and refreshed provenance. Commit: ab751cc0c188ffad089b6a52249e4dd10e5fae76. The exact declaration count is now 3,129. Lean and Pages validation are pending. This correction does not close Rule 50.
