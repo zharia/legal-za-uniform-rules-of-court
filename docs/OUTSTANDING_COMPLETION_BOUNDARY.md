@@ -990,3 +990,11 @@ The sole legal text used is Uniform-Rules-of-Court.md:5042–5165, read with the
 The provenance index and exact-count guard have been updated to **3,108 declarations**. The new Lean build, unfinished-proof/axiom guard, exact provenance check and Pages validation have not yet been observed; this checkpoint must not be represented as validated until the relevant workflows pass on the exact commits.
 
 Rule 50 remains **Partial**. Open work includes full record-content and current/historical copy-route reconciliation, heads-of-argument deadlines and copies, urgent directions, exception and boundary tests, amendment/version proof and independent practitioner review.
+
+## 29 December 2026 — Rule 50 record delivery and omission checkpoint
+
+**Status: In progress; CI validation pending for commit acf9f235745847ffd05a4e712a76d0f4c0256c41.**
+
+Eleven declarations extend the Rule 50 model to current e-Justice/offline record delivery, additional offline copies on registrar request for appeals heard by more than two judges, record completeness/index/certification/format, formal-document omissions subject to the merits exception, written party agreement for other non-merits portions, the court's power to call for the whole original record, and the point-of-law special-case route. Provenance and exact-count guard are updated to 3,120 declarations.
+
+Only Uniform-Rules-of-Court.md:5042–5165 and GN R.6975/2025 already recorded in the repository source documentation were used. No new source has been introduced. Rule 50 remains Partial pending CI, deeper negative/boundary tests, heads-of-argument/urgent-direction closure, historical source reconciliation and independent review.
