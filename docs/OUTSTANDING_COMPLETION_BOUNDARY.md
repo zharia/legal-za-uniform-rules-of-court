@@ -653,3 +653,6 @@ Rule 1B(4)/(7) oversized-PDF segmentation passed Lean build and unfinished-proof
 ## Rule 1B(9)(b) electronic exhibit retention scope — 29 December 2026
 
 The model now requires electronic court-record retention only where an exhibit is both tendered at a trial/hearing and capable of electronic maintenance. It no longer imposes retention on electronically maintainable material that has not been tendered. Three regression examples cover the trigger, non-trigger and failure. Source: GN R.6975/2025, GG 53897, p. 27. No declaration count change (3,018); provenance offsets refreshed. Validation pending.
+
+
+Rule 1B(13) receipt-model consolidation passed Lean and unfinished-proof checks in [run #52415465229](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415465229), commit `7aceb035f6cfd2ae1b3fab251ee769731e4c8b1c`. Pages source/provenance checks passed for the receipt cleanup and subsequent source/register/matrix updates in runs #52415483983, #52415505376, #52415509781 and #52415516549. Rule 1B(9)(b) exhibit-scope tests are now pending validation.
