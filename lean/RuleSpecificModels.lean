@@ -9924,9 +9924,10 @@ def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
     w.sheriffDemandsSatisfaction ∧
     (¬ w.executionSatisfiedOnDemand →
       (w.sheriffDemandsMovablePropertyBePointedOut ∧
-        (w.debtorPointsOutSufficientMovables ∨ w.sheriffSearchesIfNoPropertyPointedOut) ∧
+        (¬ w.debtorPointsOutSufficientMovables →
+          w.sheriffSearchesIfNoPropertyPointedOut) ∧
         w.propertyInventoried)) ∧
-    (¬ w.satisfactionDemandedFromDebtorPersonally →
+    (¬ w.executionSatisfiedOnDemand ∧ ¬ w.satisfactionDemandedFromDebtorPersonally →
       (w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered))
 
 /-- The Rule 45(3)(ii) trigger is whether satisfaction was demanded from the
