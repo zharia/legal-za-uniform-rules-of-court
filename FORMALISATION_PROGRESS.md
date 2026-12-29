@@ -1,3 +1,11 @@
+## Rule 12 intervention — eligibility and notice boundary witnesses (29 December 2026)
+
+- [x] Re-read the complete Rule 12 text in `Uniform-Rules-of-Court.md:1225–1230`; no external source used.
+- [x] Added `docs/RULE12_INTERVENTION_AUDIT.md` with clause-level disposition and outstanding gates.
+- [x] Added negative Lean theorems showing missing notice precludes eligibility and an ineligible person cannot receive intervention leave.
+- [ ] Integrated Lean build, provenance and Pages validation pending.
+- **Rule 12 remains Partial** pending complete negative witnesses for the any-stage condition, full source/version proof and independent review.
+
 ## Rule 11 consolidation — negative and convenience witnesses (29 December 2026)
 
 - [x] Audited Rule 11 main paragraph and clauses (a)–(c) in `Uniform-Rules-of-Court.md:1209–1224`; no outside source used.
