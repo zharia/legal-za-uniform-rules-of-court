@@ -7772,13 +7772,18 @@ def Rule21ReplyCompliant (p : Rule21FurtherParticulars) : Prop :=
   p.requestDelivered →
     (p.replyDeliveredWithinTenDays ∧
       (p.partyLitigatesInPerson ∨
-        ((p.requestSignedByAdvocateAndAttorney ∨
-          p.requestSignedByQualifyingAttorneyAlone) ∧
-          (p.replySignedByAdvocateAndAttorney ∨
-            p.replySignedByQualifyingAttorneyAlone))))
+        (((p.requestSignedByAdvocateAndAttorney ∧
+            ¬ p.requestSignedByQualifyingAttorneyAlone) ∨
+          (p.requestSignedByQualifyingAttorneyAlone ∧
+            ¬ p.requestSignedByAdvocateAndAttorney)) ∧
+          (¬ p.replyDeliveredWithinTenDays ∨
+            (p.replySignedByAdvocateAndAttorney ∧
+              ¬ p.replySignedByQualifyingAttorneyAlone) ∨
+            (p.replySignedByQualifyingAttorneyAlone ∧
+              ¬ p.replySignedByAdvocateAndAttorney)))))
 
 def Rule21CourtApplicationAvailable (p : Rule21FurtherParticulars) : Prop :=
-  p.requestedPartyFailedOrInsufficientlyReplied → p.partyAppliesForCourtOrder
+  p.requestedPartyFailedOrInsufficientlyReplied
 
 def Rule21CourtOrderCompliant (p : Rule21FurtherParticulars) : Prop :=
   p.courtOrdersDeliveryOrDismissalOrStrikeOut →
@@ -7811,6 +7816,26 @@ def Rule22PleaDateTimely
       triggerDate pleaOrExceptionDate with
   | some countedDays => countedDays ≤ 20
   | none => False
+
+example : Rule20DeclarationDateTimely
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 22 } := by
+  native_decide
+
+example : ¬ Rule20DeclarationDateTimely
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 23 } := by
+  native_decide
+
+example : Rule22PleaDateTimely
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 3, day := 1 } := by
+  native_decide
+
+example : ¬ Rule22PleaDateTimely
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 3, day := 2 } := by
+  native_decide
 
 structure Rule22PleaFacts where
   defendantDeliveredNoticeToDefend : Prop
