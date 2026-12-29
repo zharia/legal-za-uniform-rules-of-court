@@ -674,3 +674,6 @@ Expanded the Form 16B discrepancy note without changing the working transcriptio
 ## Rule 1B(7) per-segment size invariant — 29 December 2026
 
 Tightened the standalone oversized-document segmentation predicate to require not merely division, but that every segment comply with the e-Justice system maximum. Added positive, negative and non-trigger regressions. This closes the weaker duplicate path left after the Rule 1B(4)/(7) PDF predicate correction. Source: GN R.6975/2025, GG 53897, p. 26. No declaration count change (3,018); provenance offsets refreshed. Validation pending.
+
+
+Rule 54 Form 16B contact/proof boundary regressions passed Lean and unfinished-proof checks in [run #52415845066](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415845066), commit `1b0d87e4e6a358438503c2195fdbe2f0ba9d406c`. The expanded Form 16B source/transcription distinction note passed Pages in [run #52415918209](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415918209), and source/register checks passed in [run #52415954913](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52415954913). Rule 1B(7)'s separate per-segment-size regression remains under validation.
