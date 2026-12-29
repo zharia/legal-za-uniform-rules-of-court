@@ -11276,32 +11276,41 @@ theorem rule50_pre2026_appeal_lapses_if_not_prosecuted_within_sixty_days
 structure Rule51MagistratesCriminalAppealPre2026 where
   convictedPersonAppealsConvictionSentenceOrOrder : Prop
   prosecutorAppealsDismissalOrOtherDecision : Prop
-  dppOrRegistrarSetsDown : Prop
+  directorOfPublicProsecutionsSetsDown : Prop
+  registrarSetsDown : Prop
   noticeGivenToAppellantOrLegalRepresentative : Prop
+  hearingDayAppointedByJudgePresident : Prop
   registeredPostToLastFurnishedAddress : Prop
+  appellantRepresentedByLegalRepresentative : Prop
   appellantOrRepresentativeEnsuresRecordBeforeCourt : Prop
   unrepresentedAppellantDppEnsuresRecordBeforeCourt : Prop
   writtenArgumentWithinRegistrarTime : Prop
   writtenArgumentReferencesRecordAndAuthorities : Prop
   fourArgumentCopiesFiled : Prop
   daysNoticeBeforeSection309CHearing : Nat
-  shorterNoticeAgreedByAllRequiredParticipants : Prop
+  shorterNoticeAgreedByAppellantOrRepresentative : Prop
+  shorterNoticeAgreedByDppOrDesignatedPerson : Prop
   noticeSubstantiallyForm25 : Prop
   receiptRecordedOrRegisteredPostUsed : Prop
 
 def Rule51Pre2026CriminalAppealSetDownCompliant (a : Rule51MagistratesCriminalAppealPre2026) : Prop :=
   (a.convictedPersonAppealsConvictionSentenceOrOrder ∨
     a.prosecutorAppealsDismissalOrOtherDecision) ∧
-    a.dppOrRegistrarSetsDown ∧ a.noticeGivenToAppellantOrLegalRepresentative
+    (a.directorOfPublicProsecutionsSetsDown ∨ a.registrarSetsDown) ∧
+    a.noticeGivenToAppellantOrLegalRepresentative ∧
+    a.hearingDayAppointedByJudgePresident
 
 def Rule51Pre2026RecordResponsibilityCompliant (a : Rule51MagistratesCriminalAppealPre2026) : Prop :=
-  a.appellantOrRepresentativeEnsuresRecordBeforeCourt ∨
-    a.unrepresentedAppellantDppEnsuresRecordBeforeCourt
+  (a.appellantRepresentedByLegalRepresentative →
+    a.appellantOrRepresentativeEnsuresRecordBeforeCourt) ∧
+  (¬ a.appellantRepresentedByLegalRepresentative →
+    a.unrepresentedAppellantDppEnsuresRecordBeforeCourt)
 
 def Rule51Pre2026Section309CNoticeCompliant (a : Rule51MagistratesCriminalAppealPre2026) : Prop :=
   a.noticeSubstantiallyForm25 ∧ a.receiptRecordedOrRegisteredPostUsed ∧
     (a.daysNoticeBeforeSection309CHearing ≥ 10 ∨
-      a.shorterNoticeAgreedByAllRequiredParticipants)
+      (a.shorterNoticeAgreedByAppellantOrRepresentative ∧
+        a.shorterNoticeAgreedByDppOrDesignatedPerson))
 
 theorem rule51_pre2026_section309c_notice_requires_ten_days_or_agreement
     (a : Rule51MagistratesCriminalAppealPre2026)
@@ -11311,6 +11320,25 @@ theorem rule51_pre2026_section309c_notice_requires_ten_days_or_agreement
   rcases h.2.2 with htime | hagreed
   · exact htime
   · exact False.elim (hnoAgreement hagreed)
+
+theorem rule51_pre2026_setdown_requires_judge_president_day_and_notice
+    (a : Rule51MagistratesCriminalAppealPre2026)
+    (h : Rule51Pre2026CriminalAppealSetDownCompliant a) :
+    (a.convictedPersonAppealsConvictionSentenceOrOrder ∨
+      a.prosecutorAppealsDismissalOrOtherDecision) ∧
+    (a.directorOfPublicProsecutionsSetsDown ∨ a.registrarSetsDown) ∧
+    a.noticeGivenToAppellantOrLegalRepresentative ∧
+    a.hearingDayAppointedByJudgePresident :=
+  h
+
+theorem rule51_pre2026_record_responsibility_is_representation_sensitive
+    (a : Rule51MagistratesCriminalAppealPre2026)
+    (h : Rule51Pre2026RecordResponsibilityCompliant a) :
+    (a.appellantRepresentedByLegalRepresentative →
+      a.appellantOrRepresentativeEnsuresRecordBeforeCourt) ∧
+    (¬ a.appellantRepresentedByLegalRepresentative →
+      a.unrepresentedAppellantDppEnsuresRecordBeforeCourt) :=
+  h
 
 structure Rule52SupremeCourtAppealRecordPre2026 where
   appealOrReservedQuestionUnderSections316To319 : Prop
@@ -14036,6 +14064,23 @@ theorem rule51_current_shorter_section309c_notice_requires_both_agreements
   rcases htiming with hten | hagreed
   · exact False.elim (hshort hten)
   · exact hagreed
+
+def Rule51CurrentIntegratedCompliant (a : Rule51CriminalAppealCurrent2026) : Prop :=
+  Rule51CurrentSetDownCompliant a ∧
+  Rule51CurrentRecordResponsibilityCompliant a ∧
+  Rule51CurrentWrittenArgumentCompliant a ∧
+  Rule51CurrentNoticeServiceCompliant a ∧
+  Rule51CurrentSection309CNoticeCompliant a
+
+theorem rule51_current_integrated_case_requires_all_rule_51_compliance_dimensions
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentIntegratedCompliant a) :
+    Rule51CurrentSetDownCompliant a ∧
+    Rule51CurrentRecordResponsibilityCompliant a ∧
+    Rule51CurrentWrittenArgumentCompliant a ∧
+    Rule51CurrentNoticeServiceCompliant a ∧
+    Rule51CurrentSection309CNoticeCompliant a :=
+  h
 
 theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
     (a : Rule51CriminalAppealCurrent2026)
@@ -21104,5 +21149,20 @@ example : ¬ Rule51CurrentSection309CNoticeCompliant
       correctionalCentreHeadHandsHardCopyToAppellant := False } := by
   simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
 
+
+
+example : Rule51CurrentIntegratedCompliant rule51CurrentCompliantFixture := by
+  simp [Rule51CurrentIntegratedCompliant, Rule51CurrentSetDownCompliant,
+    Rule51CurrentRecordResponsibilityCompliant, Rule51CurrentWrittenArgumentCompliant,
+    Rule51CurrentNoticeServiceCompliant, Rule51CurrentSection309CNoticeCompliant,
+    rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentIntegratedCompliant
+    { rule51CurrentCompliantFixture with
+      noticeDeliveredToDppOrDesignatedPerson := False } := by
+  simp [Rule51CurrentIntegratedCompliant, Rule51CurrentSetDownCompliant,
+    Rule51CurrentRecordResponsibilityCompliant, Rule51CurrentWrittenArgumentCompliant,
+    Rule51CurrentNoticeServiceCompliant, Rule51CurrentSection309CNoticeCompliant,
+    rule51CurrentCompliantFixture]
 
 end SouthAfricanUniformRules
