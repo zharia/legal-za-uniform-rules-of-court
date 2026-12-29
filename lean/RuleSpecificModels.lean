@@ -12826,6 +12826,8 @@ structure Rule67ACostsAwardAndTaxation where
   advocateFeesClaimed : Prop
   advocateFeesUnderRule69 : Prop
   section34AdvocateOrdinaryAttorneyWorkClaimed : Prop
+  advocateFallsWithinSection34_2_a_ii : Prop
+  workOrdinarilyPerformedByAttorney : Prop
   advocateOrdinaryAttorneyWorkUnderRule70 : Prop
   costsFactorsCourtMayConsider : List Rule67ACostsFactor
   costsOrderScaleSpecified : Option Rule67AScale
@@ -12852,7 +12854,9 @@ def Rule67ACostsTariffCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
       c.appearingAttorneyFeesUnderRules69And70WhereApplicable)) ∧
   (c.advocateFeesClaimed → c.advocateFeesUnderRule69) ∧
   (c.section34AdvocateOrdinaryAttorneyWorkClaimed →
-    c.advocateOrdinaryAttorneyWorkUnderRule70) ∧
+    (c.advocateFallsWithinSection34_2_a_ii ∧
+      c.workOrdinarilyPerformedByAttorney ∧
+      c.advocateOrdinaryAttorneyWorkUnderRule70)) ∧
   (c.partyPartyBillSubmittedForTaxation →
     (c.partyPartyFeesTaxedUnderRules69And70 ∧
       c.taxationByTaxingMasterUnderRules69And70)) ∧
@@ -12902,6 +12906,8 @@ def rule67ACostsFixture : Rule67ACostsAwardAndTaxation where
   advocateFeesClaimed := False
   advocateFeesUnderRule69 := False
   section34AdvocateOrdinaryAttorneyWorkClaimed := False
+  advocateFallsWithinSection34_2_a_ii := False
+  workOrdinarilyPerformedByAttorney := False
   advocateOrdinaryAttorneyWorkUnderRule70 := False
   costsFactorsCourtMayConsider := []
   costsOrderScaleSpecified := none
@@ -12959,6 +12965,26 @@ example : ¬ Rule67ACostsTariffCompliant
     { rule67ACostsFixture with
       partyPartyFeesOrDisbursementsIncludedInBill := True
       courtHasAwardedCosts := False } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      section34AdvocateOrdinaryAttorneyWorkClaimed := True
+      advocateFallsWithinSection34_2_a_ii := True
+      workOrdinarilyPerformedByAttorney := True
+      advocateOrdinaryAttorneyWorkUnderRule70 := True } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      section34AdvocateOrdinaryAttorneyWorkClaimed := True
+      advocateFallsWithinSection34_2_a_ii := True
+      workOrdinarilyPerformedByAttorney := False
+      advocateOrdinaryAttorneyWorkUnderRule70 := True } := by
   simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
 
 example : ¬ Rule67ACostsTariffCompliant
