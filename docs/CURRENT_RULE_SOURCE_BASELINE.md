@@ -61,7 +61,7 @@ Rule 1B(3) is now modelled separately from the general service-channel rule: doc
 
 The Rule 6(12)(c) amendment says a person against whom an order was granted in that person's absence in an urgent application **may** by notice set down the matter for reconsideration. The model now has an express invocation predicate; it does not compel reconsideration merely because an ex parte urgent order exists. A negative regression establishes that no notice/set-down is required where the person does not invoke the route.
 
-The Rule 37A model now records the case-management judge's ability under subrule (9)(b)(i) to dispense with appearance by one or all parties, separately from the judge's choice of conventional or e-Justice conference method. The dispensation remains discretionary rather than a universal requirement.
+The Rule 37A model now records the case-management judge's ability under subrule (9)(b)(i) to dispense with appearance by one or all parties, separately from the judge's choice of conventional or e-Justice conference method. The dispensation remains discretionary rather than a universal requirement. The Rule 37A(7)(a)(ii) notice predicate now separately requires the notice itself to state whether the conference will be held using the conventional method or the e-Justice system.
 
 ## Rule 49(7) and (10) appeal-record proof — GN R.6975/2025
 
