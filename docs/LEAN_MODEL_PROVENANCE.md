@@ -3361,9 +3361,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule52Pre2026RecordTransmissionCompliant (L11612)
 - theorem rule52_pre2026_abbreviated_record_requires_appellant_and_state_agreement (L11622)
 **Proof boundary:** This is explicitly a pre-2026 baseline and must not be used as the current procedure. It captures earlier appeal lifecycle, deadlines, record and heads requirements. The separate current-2026 group below supersedes its operative deadlines, record-copy counts, electronic filing and appeal routes where GN R.6975/2025 changed them.
-### lean/RuleSpecificModels.lean — Rules 55–58 — circuit process, curatorship and interpleader
-**Declarations:** 40
-**Rule/source references:** [Rules 55–58, Uniform Rules of Court, source transcription lines 5387–5734](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5387-L5734).
+### lean/RuleSpecificModels.lean — Rules 55–57A — circuit process and curatorship
+**Declarations:** 30
+**Rule/source references:** [Rules 55–57A, Uniform Rules of Court, source transcription lines 5387–5647](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5387-L5647).
 - structure Rule55CircuitCourtProcess (L11640)
 - def Rule55SummonsProcessCompliant (L11685)
 - def Rule55ArrestProcessCompliant (L11693)
@@ -3388,22 +3388,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule57APOCAApplication (L12073)
 - def Rule57APOCAApplicationCompliant (L12089)
 - def Rule57AInterlocutoryApplicationCompliant (L12098)
-- structure Rule58Interpleader (L12101)
-- def Rule58InterpleaderNoticePower (L12153)
-- def Rule58ExecutionInterpleaderRolesCompliant (L12158)
-- def Rule58ClaimantServiceDetailsCompliant (L12190)
-- def Rule58SubjectMatterSecured (L12164)
-- def Rule58NoticeAndAffidavitCompliant (L12177)
-- def Rule58ClaimantDefaultRemedy (L12199)
-- def Rule58CourtPowersAndStay (L12207)
-- theorem rule58_claimant_particulars_minimum_period_is_fifteen_days (L12225)
-- theorem rule58_execution_interpleader_treats_sheriff_as_applicant (L12234)
 - def rule57CuratorshipFixture (L11880)
 - theorem rule57_available_medical_evidence_requires_two_recent_reports (L11855)
 - def Rule57ReleaseCourtPowersAvailable (L11845)
 - theorem rule57_release_requires_at_least_fifteen_days_notice_to_curator_and_master (L11867)
 - theorem rule57_release_master_reports_without_delay_and_comments_to_court (L11873)
-**Proof boundary:** Partial models for Rule 55 Circuit Court process, Rule 56 optional police service and Rule 39 evidence cross-application, Rule 57 initial curatorship applications and qualified witness/medical evidence, the consultation safeguard before withholding information from the patient, numeric 15-day release notice, prompt Master report/comment and the listed discretionary release-hearing powers, Rule 57A POCA curator applications, and Rule 58 interpleader notice power, execution-dispute roles, conditional security by subject matter, claimant 25-kilometre/email service particulars, discretionary default bar and court remedies, and defendant-issued notice stay. Rule 57 subrules (4), (8)–(11), (14)–(15) and other remaining procedural safeguards remain open; subrule (13)'s curator bonis extension now has an explicit necessary-changes predicate and theorem.
+**Proof boundary:** Partial models for Rule 55 Circuit Court process, Rule 56 optional police service and Rule 39 evidence cross-application, Rule 57 initial curatorship applications and qualified witness/medical evidence, the consultation safeguard before withholding information from the patient, numeric 15-day release notice, prompt Master report/comment and the listed discretionary release-hearing powers, and Rule 57A POCA curator applications. Rule 57 subrules (4), (8)–(11), (14)–(15) and other remaining procedural safeguards remain open; subrule (13)'s curator bonis extension now has an explicit necessary-changes predicate and theorem.
 ### lean/RuleSpecificModels.lean — Rules 63–67A — authentication, archives, commissioners and costs
 **Declarations:** 26  
 **Rule/source references:** [Rules 63–67A, Uniform Rules of Court, source transcription lines 5846–6054](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5846-L6054).
