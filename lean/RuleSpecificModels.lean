@@ -24453,6 +24453,37 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
+      billDrawingFeeClaimed := True
+      billDrawn := True
+      necessaryBillCopiesMade := True
+      settlementAttended := True
+      billHasBeenTaxed := true
+      billDrawingPercentage := 11
+      billDrawingBaseIsAllowedTaxedFees := True
+      billDrawingFeeBaseAmountCents := 100000
+      billDrawingFeeAmountHundredthsOfCent := 1100001 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70SectionEBillDrawingFeeHundredthsOfCent]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
+      taxationAttendanceFeeClaimed := True
+      itemOneFeeClaimed := True
+      arrangingAndAttendingTaxation := True
+      obtainingConsentToTaxation := True
+      taxationFirstBracketRatePercent := 11
+      taxationSecondBracketRatePercent := 6
+      taxationBalanceRatePercent := 3
+      taxationFirstBracketCapCents := 1000000
+      taxationSecondBracketCapCents := 1000000
+      totalAmountOfBillCents := 3000000
+      taxationAttendanceFeeAmountHundredthsOfCent := 19999999
+      itemOneFeeAmountCents := 32200 } := by
+  simp [Rule70AttorneyTariffSpecialConditionsCompliant,
+    rule70AttorneyTariffSpecialFixture, rule70SectionETaxationAttendanceFeeHundredthsOfCent]
+
+example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
+    { rule70AttorneyTariffSpecialFixture with
       remunerationUnderItemsOneAndTwoDenied := True
       partyAndPartyBill := True
       excessiveFeesCharged := True
