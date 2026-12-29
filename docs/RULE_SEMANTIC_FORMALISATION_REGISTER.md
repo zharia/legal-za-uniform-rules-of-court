@@ -154,3 +154,8 @@ Primary source: [GN R.1343/2019, official Department of Justice Gazette PDF, GG 
 ## Acceptance gate
 
 This register is an exhaustive **inventory of the 91 identifiers**, not a declaration that all 91 have been semantically formalised. A Rule can be promoted to `complete` only when every clause-level record satisfies the contract above, all relevant primary-source versions are reconciled, all positive/negative/boundary tests pass, and an independent South African procedural-law reviewer signs off. Until then, its status remains partial or source-incomplete.
+
+
+### Rule 49A(4) — attorney-specific record responsibility
+
+The supplied Rule 49A(4) text places responsibility on the appellant or attorney, but transfers it to the Director of Public Prosecutions where the appellant is not represented by an attorney. The current model had used the broader legalRepresentativeExists fact, which did not faithfully encode the source's attorney-specific trigger. Added appellantRepresentedByAttorney and made that the responsibility branch condition, independently of the representative-existence fact used for the notice route. Added positive and negative tests for both branches, including the case where a legal representative exists but the appellant is not represented by an attorney. Sole source: supplied Rule 49A(4) text in Uniform-Rules-of-Court.md; no external source introduced. Code commits 02ab67a09f5d2e2a84416d60d66e652476ebad31 and a7d44717da85b0bf5d283011b5678d268ec9d914; provenance refresh 625466336c818d567ddcf90aa7bec14c61f20b0b. Validation pending.
