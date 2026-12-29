@@ -51,4 +51,4 @@ The Lean model now requires:
 - continuation after dissolution/discontinuance to identify the persons alleged by the plaintiff or stated by the entity as partners/proprietor; and
 - the Rule 21(4) cross-reference trigger to be limited to Rule 14(5)(a)/(b) or Rule 14(9).
 
-The integrated build is pending. The added predicates are not a substitute for the remaining source-to-predicate and version audit.
+The integrated Lean build and unfinished-proof/axiom guard passed in [run #52612063211](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52612063211). The 3,611-declaration provenance/source consistency and Pages checks passed in [run #52612110782](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52612110782). The added predicates are not a substitute for the remaining source-to-predicate and version audit.
