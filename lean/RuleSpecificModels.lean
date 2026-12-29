@@ -21226,4 +21226,92 @@ example : Rule51CurrentSection309CNoticeCompliant
 
 
 
+
+/-! ## Rule 52(1)(c) — abbreviated section 319 record and Supreme Court call-up
+
+The amended section 319 route permits an abbreviated record only by agreement of
+the appellant and the State, and the Supreme Court of Appeal may nevertheless
+require the whole record. This supplement makes the whole-record consequence
+explicit without changing the existing six-copy sections 316/318 route. -/
+
+structure Rule52Section319AbbreviationAndWholeRecord2026 where
+  appellantAndStateAgreeToAbbreviatedRecord : Prop
+  abbreviatedRecordContainsOnlyAgreedSufficientParts : Prop
+  abbreviatedRecordCopyCertified : Prop
+  supremeCourtHasPowerToRequireWholeRecord : Prop
+  supremeCourtCallsForWholeRecord : Prop
+  wholeRecordTransmitted : Prop
+
+def ValidRule52Section319AbbreviationAndWholeRecord2026
+    (r : Rule52Section319AbbreviationAndWholeRecord2026) : Prop :=
+  r.supremeCourtHasPowerToRequireWholeRecord ∧
+  (r.appellantAndStateAgreeToAbbreviatedRecord →
+    (r.abbreviatedRecordContainsOnlyAgreedSufficientParts ∧
+      r.abbreviatedRecordCopyCertified)) ∧
+  (¬ r.appellantAndStateAgreeToAbbreviatedRecord →
+    r.wholeRecordTransmitted) ∧
+  (r.supremeCourtCallsForWholeRecord →
+    r.wholeRecordTransmitted)
+
+theorem rule52_section319_without_agreed_abbreviation_transmits_whole_record
+    (r : Rule52Section319AbbreviationAndWholeRecord2026)
+    (h : ValidRule52Section319AbbreviationAndWholeRecord2026 r)
+    (hNoAgreement : ¬ r.appellantAndStateAgreeToAbbreviatedRecord) :
+    r.wholeRecordTransmitted :=
+  h.2.2.1 hNoAgreement
+
+theorem rule52_supreme_court_call_for_whole_section319_record_must_be_satisfied
+    (r : Rule52Section319AbbreviationAndWholeRecord2026)
+    (h : ValidRule52Section319AbbreviationAndWholeRecord2026 r)
+    (hCalls : r.supremeCourtCallsForWholeRecord) :
+    r.wholeRecordTransmitted :=
+  h.2.2.2 hCalls
+
+example : ValidRule52Section319AbbreviationAndWholeRecord2026
+    { appellantAndStateAgreeToAbbreviatedRecord := True
+      abbreviatedRecordContainsOnlyAgreedSufficientParts := True
+      abbreviatedRecordCopyCertified := True
+      supremeCourtHasPowerToRequireWholeRecord := True
+      supremeCourtCallsForWholeRecord := False
+      wholeRecordTransmitted := False } := by
+  simp [ValidRule52Section319AbbreviationAndWholeRecord2026]
+
+example : ValidRule52Section319AbbreviationAndWholeRecord2026
+    { appellantAndStateAgreeToAbbreviatedRecord := False
+      abbreviatedRecordContainsOnlyAgreedSufficientParts := False
+      abbreviatedRecordCopyCertified := False
+      supremeCourtHasPowerToRequireWholeRecord := True
+      supremeCourtCallsForWholeRecord := False
+      wholeRecordTransmitted := True } := by
+  simp [ValidRule52Section319AbbreviationAndWholeRecord2026]
+
+example : ¬ ValidRule52Section319AbbreviationAndWholeRecord2026
+    { appellantAndStateAgreeToAbbreviatedRecord := False
+      abbreviatedRecordContainsOnlyAgreedSufficientParts := False
+      abbreviatedRecordCopyCertified := False
+      supremeCourtHasPowerToRequireWholeRecord := True
+      supremeCourtCallsForWholeRecord := False
+      wholeRecordTransmitted := False } := by
+  simp [ValidRule52Section319AbbreviationAndWholeRecord2026]
+
+example : ValidRule52Section319AbbreviationAndWholeRecord2026
+    { appellantAndStateAgreeToAbbreviatedRecord := True
+      abbreviatedRecordContainsOnlyAgreedSufficientParts := True
+      abbreviatedRecordCopyCertified := True
+      supremeCourtHasPowerToRequireWholeRecord := True
+      supremeCourtCallsForWholeRecord := True
+      wholeRecordTransmitted := True } := by
+  simp [ValidRule52Section319AbbreviationAndWholeRecord2026]
+
+example : ¬ ValidRule52Section319AbbreviationAndWholeRecord2026
+    { appellantAndStateAgreeToAbbreviatedRecord := True
+      abbreviatedRecordContainsOnlyAgreedSufficientParts := True
+      abbreviatedRecordCopyCertified := True
+      supremeCourtHasPowerToRequireWholeRecord := True
+      supremeCourtCallsForWholeRecord := True
+      wholeRecordTransmitted := False } := by
+  simp [ValidRule52Section319AbbreviationAndWholeRecord2026]
+
+
+
 end SouthAfricanUniformRules
