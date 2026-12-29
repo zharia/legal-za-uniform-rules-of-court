@@ -26,7 +26,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 9 | Repealed | 1128 | Repeal tombstone and instrument/date recorded; page proof and historical pre-repeal text remain unresolved |
 | 10 | Joinder of parties and causes of action | 1135 | Corrected “any one or more” plaintiff gateway, typed joinder modes and explicit cost consequences; Lean build passes; provenance/Pages validation pending |
 | 10A | Joinder of provincial or national executive authorities and service on Rules Board for | 1192 | Partial model |
-| 11 | Consolidation of actions | 1209 | Rule 11 consolidation model plus notice/convenience negative and positive witnesses; build and provenance pending |
+| 11 | Consolidation of actions | 1209 | Rule 11 consolidation model plus notice/convenience negative and positive witnesses; Lean build passes; provenance/Pages validation pending |
 | 12 | Intervention of persons as plaintiffs or defendants | 1225 | Expanded partial Rule12 intervention model |
 | 13 | Third party procedure | 1233 | Expanded partial Rule13 third-party procedure model |
 | 14 | Proceedings by and against partnerships, firms and associations | 1306 | Expanded partial Rule14 entity proceedings model |
