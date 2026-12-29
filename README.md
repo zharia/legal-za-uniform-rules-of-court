@@ -86,7 +86,7 @@ A successful proof establishes a property of the encoded model. It does not, by 
 | `docs/LOCAL_DIRECTIVE_NORTH_WEST_2026.md` | Source-backed North West 2026 directive digest, rule crosswalk and deadline catalogue; selected Lean model passed full build #50409987403 |
 | `docs/INDEPENDENT_LEGAL_REVIEW_PACK.md` | Scope, method and sign-off pack for independent South African procedural-law review |
 | `docs/DEPLOYED_SITE_HUMAN_ACCEPTANCE.md` | Manual website visual, keyboard, screen-reader and accessibility acceptance matrix |
-| `docs/LEAN_MODEL_PROVENANCE.md` | Declaration-by-declaration inventory and first-pass source crosswalk for all 3,207 Lean declarations |
+| `docs/LEAN_MODEL_PROVENANCE.md` | Declaration-by-declaration inventory and first-pass source crosswalk for all 3,280 Lean declarations |
 | `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md` | Rule 49 clause-by-clause current-version reconciliation, amendment/deletion boundary and formalisation acceptance gates |
 | `docs/RULE48_TAXATION_REVIEW_RECONCILIATION.md` | Rule 48 clause-by-clause semantic crosswalk and remaining review boundary |
 | `docs/FORM_RULE_TRACEABILITY.md` | Explicit Rule-reference and controlling-version crosswalk for all 38 active Schedule forms; CI verified 38 entries in #50412030749 |
@@ -148,7 +148,7 @@ Coverage is **partial**, not exhaustive. The outstanding work and exact disposit
 
 Contributions should identify the precise Rule and subrule, cite the supplied source location, preserve mandatory/optional/discretionary distinctions, and include meaningful Lean propositions. Do not mark a provision complete merely because it has a catalogue entry or compiles.
 
-**Current formalisation inventory:** 3,277 Lean declarations across the seven formalisation modules. This measures encoded declarations, not certified legal completeness. The semantic register, master matrix and provenance inventory identify each Rule's current status and remaining work.
+**Current formalisation inventory:** 3,280 Lean declarations across the seven formalisation modules. This measures encoded declarations, not certified legal completeness. The semantic register, master matrix and provenance inventory identify each Rule's current status and remaining work.
 
 
 The Rules 20–25 models were extended with declaration receipt, further-particulars cost review, reconvention postponement/judgment, no-pleading-over, additional-title and joinder-of-issue consequences. These are partial formal models, not a completeness certification.
