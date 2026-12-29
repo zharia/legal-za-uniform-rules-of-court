@@ -13396,6 +13396,14 @@ structure Rule39TrialProcedure where
   plaintiffAppears : Prop
   defendantAppears : Prop
   plaintiffBearsBurdenOfProof : Prop
+  defendantBearsBurdenOfProof : Prop
+  plaintiffMayBrieflyOutlineFactsWhenBurdenOnPlaintiff : Prop
+  defendantMayBrieflyOutlineFactsWhenBurdenOnDefendant : Prop
+  absolutionNotAppliedOrRefused : Prop
+  defendantCaseNotClosed : Prop
+  defendantMayBrieflyOutlineFactsAfterPlaintiffCase : Prop
+  partyRepresented : Prop
+  onlyOneAdvocateExaminesEachWitnessForEachParty : Prop
   debtOrLiquidatedDemand : Prop
   courtOrdersEvidenceOnLiquidatedDemand : Prop
   evidenceTenderedForLiquidatedDemand : Prop
@@ -13443,6 +13451,7 @@ structure Rule39TrialProcedure where
   recordingOfficerEmployed : Prop
   stenographerOrRecorderTakesOath : Prop
   courtVariesTrialProcedureByOrder : Prop
+  judgeMayConferWithAdvocatesOnAddressFormAndDuration : Prop
   partiesConsentToTransferToMagistratesCourtBeforeTrial : Prop
   writtenTransferApplicationMade : Prop
   transferApplicationThroughRegistrar : Prop
@@ -13457,6 +13466,12 @@ structure Rule39TrialProcedure where
 def Rule39PlaintiffDefaultRemedy (t : Rule39TrialProcedure) : Prop :=
   (t.claimInReconventionOrThirdPartyClaim →
     (t.claimantTreatedAsPlaintiff ∧ t.defendantToClaimTreatedAsDefendant)) ∧
+  (t.plaintiffBearsBurdenOfProof →
+    t.plaintiffMayBrieflyOutlineFactsWhenBurdenOnPlaintiff) ∧
+  (t.defendantBearsBurdenOfProof →
+    t.defendantMayBrieflyOutlineFactsWhenBurdenOnDefendant) ∧
+  (t.absolutionNotAppliedOrRefused ∧ t.defendantCaseNotClosed →
+    t.defendantMayBrieflyOutlineFactsAfterPlaintiffCase) ∧
   (t.trialCalled ∧ t.plaintiffAppears ∧ ¬ t.defendantAppears →
     (t.plaintiffBearsBurdenOfProof →
       (t.plaintiffDischargesBurden → t.judgmentGivenForProvedClaim)) ∧
@@ -13473,6 +13488,9 @@ def Rule39DefendantDefaultRestriction (t : Rule39TrialProcedure) : Prop :=
 def Rule39PlaintiffAbsentRemedyCurrent (t : Rule39TrialProcedure) : Prop :=
   (t.claimInReconventionOrThirdPartyClaim →
     (t.claimantTreatedAsPlaintiff ∧ t.defendantToClaimTreatedAsDefendant)) ∧
+  (t.defendantAppliesForAbsolutionAtCloseOfPlaintiffCase →
+    (t.defendantAddressesForAbsolution ∧ t.plaintiffRepliesOnAbsolution ∧
+      t.defendantRepliesOnMattersArising)) ∧
   (t.trialCalled ∧ t.defendantAppearsAndPlaintiffAbsent →
     (t.absolutionFromInstanceWithCosts ∨
       (t.defendantLeadsEvidenceForFinalJudgment ∧
@@ -13492,6 +13510,7 @@ def Rule39TrialRecordCompliant (t : Rule39TrialProcedure) : Prop :=
   t.recordIncludesJudgmentsEvidenceObjectionsAndProceedings ∧
     t.recordIncludesInspectionAndDemonstrations ∧
     t.recordKeptByCourtApprovedMeans ∧
+    (t.partyRepresented → t.onlyOneAdvocateExaminesEachWitnessForEachParty) ∧
     (t.shorthandOrMechanicalRecordMade →
       t.shorthandOrMechanicalRecordCertifiedAndFiled) ∧
     ((t.transcriptionOrderedByJudge ∨ t.partyAppealingRequiresTranscript) →
