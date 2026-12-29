@@ -3478,6 +3478,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule30_only_extension_application_may_be_taken_before_order_compliance (L9485)
 - theorem rule30_set_aside_requires_hearing_finding_and_defined_scope (L9499)
 - theorem rule30_other_order_requires_hearing_and_finding (L9507)
+- def rule30RemedyFixture (L9526)
 **Proof boundary:** models automatic bar for replication/subsequent pleadings and the five-court-day notice route with the 16 December–15 January exclusion integrated into the calendar count; Rule 27 extension/abridgement after expiry, good cause, discretionary consequence adjustment, condonation and rule nisi revival; Rule 28 amendment notice, objection and unopposed/court-authorised routes; Rule 29 pleadings closure and trial notice; and Rule 30 irregular-step gateways and remedies. Remaining work: integrate the same seasonal calendar into every affected pleading deadline, expand Rule 27 order/terms and all court discretion, and add field-level negative/countermodel evidence.
 
 - theorem rule27_party_agreement_excludes_rule27_one_court_route (L8765)
