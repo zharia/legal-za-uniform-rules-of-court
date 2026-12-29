@@ -6804,8 +6804,7 @@ theorem rule17_court_ordered_alternative_exchange_requires_application_and_just_
     (h : Rule17ElectronicExchangePermitted e)
     (hdefended : e.actionDefended)
     (hrequest : e.plaintiffRequestedWrittenConsent)
-    (hnoConsent : ¬ e.defendantGaveWrittenConsent)
-    (hrefused : e.defendantRefusedOrFailedConsent) :
+    (hnoConsent : ¬ e.defendantGaveWrittenConsent) :
     e.plaintiffAppliesToCourtForConsent ∧
       e.courtGrantsConsentOnApplication ∧
       e.courtSetsJustAndAppropriateTerms := by
@@ -8739,7 +8738,8 @@ theorem rule41_post_setdown_withdrawal_requires_consent_or_leave
     (h : Rule41WithdrawalPermitted w)
     (hsetdown : w.matterSetDown) :
     w.consentOfAllParties ∨ w.leaveOfCourt := by
-  rcases h.2.2 with hbefore | hconsent | hleave
+  rcases h with ⟨_, _, hgate⟩
+  rcases hgate with hbefore | hconsent | hleave
   · exact False.elim (hbefore hsetdown)
   · exact Or.inl hconsent
   · exact Or.inr hleave
