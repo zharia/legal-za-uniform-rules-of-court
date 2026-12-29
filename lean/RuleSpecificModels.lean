@@ -14771,6 +14771,8 @@ theorem rule14_integrated_proceeding_preserves_component_obligations
       p.associationContinuation ∧
     Rule14IntegratedProceedingCoherent p ∧
     (p.core.partnershipOrFirm =
+      (p.core.entity = .partnership ∨ p.core.entity = .firm)) ∧
+    (p.core.partnershipOrFirm =
       (p.core.entity = .partnership ∨ p.core.entity = .firm)) := h
 
 theorem rule14_integrated_private_execution_requires_prior_entity_execution
@@ -14827,7 +14829,7 @@ theorem rule14_entity_kind_matches_partnership_or_firm_flag
     p.core.partnershipOrFirm =
       (p.core.entity = .partnership ∨ p.core.entity = .firm) := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hkind⟩
-  exact hkind
+  exact hkind.2
 
 /-! Rule 68 tariff items 1 and 2: source-exact amount and exception tests. -/
 
