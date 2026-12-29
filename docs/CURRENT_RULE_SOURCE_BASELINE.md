@@ -298,3 +298,6 @@ No source beyond the Uniform Rules transcription and GN R.6975/2025 already dire
 ## Rules 59–61 — source-to-model audit boundary
 
 The Rule 59–61 model refinement uses only the supplied transcription at `Uniform-Rules-of-Court.md:5735–5810`. Its printed amendment annotations are retained as annotations, not treated as independently verified Gazette-page evidence. No external case law, commentary, Gazette page, website or other source has been added to this rule-by-rule source proofing pass.
+
+
+Rule 62(4) was explicitly checked against the supplied transcription and is now modelled as a five-day-before-hearing applicant/plaintiff duty to collate, consecutively number and secure the documents, and prepare/deliver a complete index. This source-only refinement does not rely on external material.
