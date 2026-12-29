@@ -731,3 +731,6 @@ A pending application or granted extension now suspends archiving only when the 
 ## Rule 37B applicant eligibility and in-chambers order — 29 December 2026
 
 The extension route now requires an applicant who is a party, has received the registrar's archive notice, has taken none of the Rule 37B(1) steps, and seeks time to render the matter ready. A granted extension order must be made by a judge in chambers and include the mandatory terms, timetable, trial-setdown date and Rule 37A referral. Costs remain discretionary. Positive/negative application and order regressions added. Source: `Uniform-Rules-of-Court.md`, Rule 37B(2)–(5). No declaration count change (3,018); provenance refreshed. Validation pending.
+
+
+Rule 37B's 30-day written archive notice is now expressly directed to all parties; a negative regression rejects archiving where that notice has not been given to all parties. No declaration count change (3,018). Code commit `b5e588f2b2cea6d4bac10e9ee68366d5569c3a2a`; validation pending.
