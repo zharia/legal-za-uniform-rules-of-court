@@ -1064,3 +1064,7 @@ Four declarations now formalise the full-record default absent appellant/State a
 ## 29 December 2026 — Rule 52 fixture and validation correction
 
 The first Lean run failed because three Rule 52 record fixtures omitted newly required fields. Commit 3114d06bbc621f94c86f94a36118b166f3a25cc completes those fields and adds positive/negative abbreviated-record and poverty/free-copy tests. Exact provenance and Pages checks passed [#52519079492](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52519079492); corrected Lean run #52519279027 is pending. Inventory remains 3,162 declarations. Rule 52 remains Partial.
+
+## 29 December 2026 — Rule 52 copy-fee fixture proof correction
+
+Lean identified two positive fixtures that did not unfold the nested Rule52CurrentAppellantCopyFeeCompliant predicate. Their facts already satisfy the fee-paid route; the simp set now unfolds both predicates. Commit 9a86252b8938ecc32ce400ef93e0885c6b3ecabf; revalidation pending; declaration inventory unchanged at 3,162.
