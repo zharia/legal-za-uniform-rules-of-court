@@ -1,3 +1,11 @@
+## Rule 11 consolidation — negative and convenience witnesses (29 December 2026)
+
+- [x] Audited Rule 11 main paragraph and clauses (a)–(c) in `Uniform-Rules-of-Court.md:1209–1224`; no outside source used.
+- [x] Added `docs/RULE11_CONSOLIDATION_AUDIT.md` with clause closure and source boundary.
+- [x] Added Lean theorems showing missing notice precludes consolidation, an actual order requires convenience, and no order is permitted without convenience.
+- [ ] Integrated Lean build, exact provenance update and Pages validation pending.
+- **Rule 11 remains Partial** pending the full negative/positive test matrix, source/version proof and independent review.
+
 ## Rule 10 joinder and costs — source fidelity correction (29 December 2026)
 
 - [x] Re-read Rule 10(1)–(5) in `Uniform-Rules-of-Court.md:1135–1191`; no external source used.
