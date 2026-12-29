@@ -21,14 +21,14 @@
 
 ## Rule 29 — Close of pleadings and notice of set down of trials (source lines 2050–2075)
 
-- Rule 29(1)(a): closure by joining issue without new matter and without further pleading.
-- Rule 29(1)(b): closure when last day for replication/subsequent pleading expires without filing.
-- Rule 29(1)(c): written closure agreement must be filed with registrar.
-- Rule 29(1)(d): where parties cannot agree, a party applies and the court declares pleadings closed.
-- Rule 29(2)(a): registrar informs all parties of allocated trial dates.
-- Rule 29(2)(b): party who applied for the trial date delivers notice to all other parties within 10 court days after registrar notification; the date clock is executable.
+- Rule 29(1)(a): closure by joining issue without new matter and without further pleading; theorem `rule29_joinder_without_new_matter_and_without_further_pleading_closes_pleadings` now proves this route.
+- Rule 29(1)(b): closure when last day for replication/subsequent pleading expires without filing; theorem `rule29_expired_unfiled_replication_or_subsequent_pleading_closes_pleadings` now proves this route.
+- Rule 29(1)(c): written closure agreement must be filed with registrar; theorem `rule29_filed_written_agreement_closes_pleadings` proves the filed-agreement route.
+- Rule 29(1)(d): where parties cannot agree, a party applies and the court declares pleadings closed; theorem `rule29_disagreement_application_and_court_order_close_pleadings` proves the court-order route.
+- Rule 29(2)(a): registrar informs all parties of allocated trial dates; theorem `rule29_registrar_must_inform_all_parties_of_allocated_trial_dates` extracts the duty.
+- Rule 29(2)(b): party who applied for the trial date delivers notice to all other parties within 10 court days after registrar notification; the date clock is executable and theorem `rule29_trial_notice_must_be_delivered_to_all_parties_within_ten_days` extracts the timing and recipient condition.
 - Rule 28(5) now has direct theorem witnesses that no written objection plus expiry deems consent, and that an unexpired objection period cannot yet deem consent.
-- Outstanding: independent witnesses for all four closure routes, written-agreement filing failure, 10/11-day notice boundary, and date/calendar continuity.
+- Outstanding: negative countermodels for each closure route, written-agreement filing failure, 10/11-day notice boundary, and date/calendar continuity.
 
 ## Rule 30 — Irregular proceedings (source lines 2076–2113)
 
