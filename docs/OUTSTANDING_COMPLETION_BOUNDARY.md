@@ -713,3 +713,8 @@ The notice model now requires the registrar's notice to state whether the case-m
 
 
 The Rule 37A conference notice now carries an optional typed mode value, requiring a specified conventional or e-Justice method when the notice is required. Positive/negative tests also demonstrate that the judge may or may not exercise the appearance-dispensation discretion; neither choice is made universally mandatory. Code commit `929a1749754430cc6628bd699e36d526b68e9b5e`; validation pending.
+
+
+## Rule 37A(9)(b) statement-consideration precondition — 29 December 2026
+
+A judge's exercise of the appearance-dispensation power is now conditional on consideration of the complete statement of issues required by Rule 37A(9)(a). The power remains discretionary; no dispensation is required simply because the judge may grant one. Added a negative test for dispensing without considering the statement. Source: GN R.6975/2025, GG 53897, p. 29. No declaration count change (3,018); provenance refreshed. Validation pending.
