@@ -32,12 +32,12 @@
 
 ## Rule 30 — Irregular proceedings (source lines 2076–2113)
 
-- Rule 30(1): a party to the cause may apply to set aside another party's irregular step.
+- Rule 30(1): a party to the cause may apply to set aside an irregular step taken by another party; the canonical remedy record now distinguishes the applicant's standing from the other-party step requirement.
 - Rule 30(2): application on notice to all parties with particulars; applicant must not have taken a further step with knowledge; written notice to remove cause within 10 court days of awareness; opponent receives 10 court days; application within 15 court days after that period expires. All three periods are now date-computed.
 - Rule 30(3): actual setting-aside or other relief requires a finding of irregularity; scope may be all or some parties; court remedial power is discretionary.
-- Rule 30(4): no further step until compliance with the court order, except an extension application.
+- Rule 30(4): no further step until compliance with the court order, except an application for extension; the predicate now requires that the extension application be the only further step taken before compliance.
 - Rule 30(5): source marks the subrule repealed; no operative duty is modelled.
-- Outstanding: 10/11, 15/16 and sequential-period tests; applicant-step, party-standing, scope and remedy alternatives; order-compliance/extension counterexamples; independent review of the exact sequential date arithmetic.
+- Outstanding: 10/11, 15/16 and sequential-period tests; applicant-step, party-standing, other-party-step, scope and remedy alternatives; extension-only exception countermodels; order-compliance counterexamples; independent review of the exact sequential date arithmetic.
 
 ## Rule 30A — Non-compliance with Rules and Court Orders (source lines 2114–2134)
 
