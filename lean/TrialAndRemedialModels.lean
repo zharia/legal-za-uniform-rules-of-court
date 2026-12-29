@@ -3039,8 +3039,9 @@ def ValidRule39RecordCertificationAndTranscript
   (r.shorthandOrMechanicalRecordMade →
     (r.personTakingRecordCertifiesCorrectness ∧ r.recordFiledWithRegistrar)) ∧
   (r.transcriptionRequiredByCourtJudgeOrAppealingParty →
-    (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
-      r.transcriptFiledWithRegistrar ∧ r.shorthandOrMechanicalRecordAlsoFiled)) ∧
+    (r.shorthandOrMechanicalRecordMade ∧ r.transcriptPrepared ∧
+      r.transcriberCertifiesTranscript ∧ r.transcriptFiledWithRegistrar ∧
+      r.shorthandOrMechanicalRecordAlsoFiled)) ∧
   ((r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
       ¬ r.courtOrdersTranscriptIncorrectOrOtherwise) →
     r.transcriptDeemedCorrect) ∧
@@ -3048,10 +3049,11 @@ def ValidRule39RecordCertificationAndTranscript
     (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
       ¬ r.courtOrdersTranscriptIncorrectOrOtherwise)) ∧
   (r.partyAppliesInWritingThroughRegistrarToJudge →
-    (r.judgeOrdersTranscriptionOnPartyApplication →
-      (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
-        r.transcriptFiledWithRegistrar ∧
-        r.transcriptCopySuppliedOnPaymentOfPrescribedFees)))
+    (r.shorthandOrMechanicalRecordMade ∧
+      (r.judgeOrdersTranscriptionOnPartyApplication →
+        (r.transcriptPrepared ∧ r.transcriberCertifiesTranscript ∧
+          r.transcriptFiledWithRegistrar ∧
+          r.transcriptCopySuppliedOnPaymentOfPrescribedFees))))
 
 
 /-! ## Rule 40 — supplementary indigent-litigant procedure and cost allocation -/
@@ -3250,3 +3252,107 @@ example : ¬ ValidRule38CommissionRecord
   simp [ValidRule38CommissionRecord]
 
 end SouthAfricanUniformRules
+
+/-! ## Rule 39(18)–(19) transcript certification and deemed-correct regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule39RecordCertificationAndTranscript
+    ({ shorthandOrMechanicalRecordMade := True
+       personTakingRecordCertifiesCorrectness := True
+       recordFiledWithRegistrar := True
+       transcriptionRequiredByCourtJudgeOrAppealingParty := False
+       transcriptPrepared := False
+       transcriberCertifiesTranscript := False
+       transcriptFiledWithRegistrar := False
+       shorthandOrMechanicalRecordAlsoFiled := False
+       transcriptDeemedCorrect := False
+       courtOrdersTranscriptIncorrectOrOtherwise := False
+       partyAppliesInWritingThroughRegistrarToJudge := False
+       judgeOrdersTranscriptionOnPartyApplication := False
+       transcriptCopySuppliedOnPaymentOfPrescribedFees := False } : Rule39RecordCertificationAndTranscript) := by
+  simp [ValidRule39RecordCertificationAndTranscript]
+
+example : ¬ ValidRule39RecordCertificationAndTranscript
+    ({ shorthandOrMechanicalRecordMade := True
+       personTakingRecordCertifiesCorrectness := False
+       recordFiledWithRegistrar := True
+       transcriptionRequiredByCourtJudgeOrAppealingParty := False
+       transcriptPrepared := False
+       transcriberCertifiesTranscript := False
+       transcriptFiledWithRegistrar := False
+       shorthandOrMechanicalRecordAlsoFiled := False
+       transcriptDeemedCorrect := False
+       courtOrdersTranscriptIncorrectOrOtherwise := False
+       partyAppliesInWritingThroughRegistrarToJudge := False
+       judgeOrdersTranscriptionOnPartyApplication := False
+       transcriptCopySuppliedOnPaymentOfPrescribedFees := False } : Rule39RecordCertificationAndTranscript) := by
+  simp [ValidRule39RecordCertificationAndTranscript]
+
+example : ValidRule39RecordCertificationAndTranscript
+    ({ shorthandOrMechanicalRecordMade := True
+       personTakingRecordCertifiesCorrectness := True
+       recordFiledWithRegistrar := True
+       transcriptionRequiredByCourtJudgeOrAppealingParty := True
+       transcriptPrepared := True
+       transcriberCertifiesTranscript := True
+       transcriptFiledWithRegistrar := True
+       shorthandOrMechanicalRecordAlsoFiled := True
+       transcriptDeemedCorrect := True
+       courtOrdersTranscriptIncorrectOrOtherwise := False
+       partyAppliesInWritingThroughRegistrarToJudge := False
+       judgeOrdersTranscriptionOnPartyApplication := False
+       transcriptCopySuppliedOnPaymentOfPrescribedFees := False } : Rule39RecordCertificationAndTranscript) := by
+  simp [ValidRule39RecordCertificationAndTranscript]
+
+example : ¬ ValidRule39RecordCertificationAndTranscript
+    ({ shorthandOrMechanicalRecordMade := True
+       personTakingRecordCertifiesCorrectness := True
+       recordFiledWithRegistrar := True
+       transcriptionRequiredByCourtJudgeOrAppealingParty := True
+       transcriptPrepared := True
+       transcriberCertifiesTranscript := True
+       transcriptFiledWithRegistrar := True
+       shorthandOrMechanicalRecordAlsoFiled := True
+       transcriptDeemedCorrect := False
+       courtOrdersTranscriptIncorrectOrOtherwise := False
+       partyAppliesInWritingThroughRegistrarToJudge := False
+       judgeOrdersTranscriptionOnPartyApplication := False
+       transcriptCopySuppliedOnPaymentOfPrescribedFees := False } : Rule39RecordCertificationAndTranscript) := by
+  simp [ValidRule39RecordCertificationAndTranscript]
+
+example : ValidRule39RecordCertificationAndTranscript
+    ({ shorthandOrMechanicalRecordMade := True
+       personTakingRecordCertifiesCorrectness := True
+       recordFiledWithRegistrar := True
+       transcriptionRequiredByCourtJudgeOrAppealingParty := True
+       transcriptPrepared := True
+       transcriberCertifiesTranscript := True
+       transcriptFiledWithRegistrar := True
+       shorthandOrMechanicalRecordAlsoFiled := True
+       transcriptDeemedCorrect := False
+       courtOrdersTranscriptIncorrectOrOtherwise := True
+       partyAppliesInWritingThroughRegistrarToJudge := False
+       judgeOrdersTranscriptionOnPartyApplication := False
+       transcriptCopySuppliedOnPaymentOfPrescribedFees := False } : Rule39RecordCertificationAndTranscript) := by
+  simp [ValidRule39RecordCertificationAndTranscript]
+
+example : ValidRule39RecordCertificationAndTranscript
+    ({ shorthandOrMechanicalRecordMade := True
+       personTakingRecordCertifiesCorrectness := True
+       recordFiledWithRegistrar := True
+       transcriptionRequiredByCourtJudgeOrAppealingParty := False
+       transcriptPrepared := False
+       transcriberCertifiesTranscript := False
+       transcriptFiledWithRegistrar := False
+       shorthandOrMechanicalRecordAlsoFiled := False
+       transcriptDeemedCorrect := False
+       courtOrdersTranscriptIncorrectOrOtherwise := False
+       partyAppliesInWritingThroughRegistrarToJudge := True
+       judgeOrdersTranscriptionOnPartyApplication := False
+       transcriptCopySuppliedOnPaymentOfPrescribedFees := False } : Rule39RecordCertificationAndTranscript) := by
+  simp [ValidRule39RecordCertificationAndTranscript]
+
+end SouthAfricanUniformRules
+
+
