@@ -7742,8 +7742,12 @@ structure Rule21FurtherParticulars where
   requestDelivered : Prop
   replyDeliveredWithinTenDays : Prop
   partyLitigatesInPerson : Prop
-  requestAndReplyProperlySigned : Prop
+  requestSignedByAdvocateAndAttorney : Prop
+  requestSignedByQualifyingAttorneyAlone : Prop
+  replySignedByAdvocateAndAttorney : Prop
+  replySignedByQualifyingAttorneyAlone : Prop
   requestedPartyFailedOrInsufficientlyReplied : Prop
+  partyAppliesForCourtOrder : Prop
   courtOrdersDeliveryOrDismissalOrStrikeOut : Prop
   requestUnnecessary : Prop
   courtDisallowsUnnecessaryCosts : Prop
@@ -7755,11 +7759,23 @@ def Rule21RequestPermitted (p : Rule21FurtherParticulars) : Prop :=
 def Rule21ReplyCompliant (p : Rule21FurtherParticulars) : Prop :=
   p.requestDelivered →
     (p.replyDeliveredWithinTenDays ∧
-      (p.partyLitigatesInPerson ∨ p.requestAndReplyProperlySigned))
+      (p.partyLitigatesInPerson ∨
+        ((p.requestSignedByAdvocateAndAttorney ∨
+          p.requestSignedByQualifyingAttorneyAlone) ∧
+          (p.replySignedByAdvocateAndAttorney ∨
+            p.replySignedByQualifyingAttorneyAlone))))
 
 def Rule21CourtApplicationAvailable (p : Rule21FurtherParticulars) : Prop :=
-  p.requestedPartyFailedOrInsufficientlyReplied →
-    p.courtOrdersDeliveryOrDismissalOrStrikeOut
+  p.requestedPartyFailedOrInsufficientlyReplied → p.partyAppliesForCourtOrder
+
+def Rule21CourtOrderCompliant (p : Rule21FurtherParticulars) : Prop :=
+  p.courtOrdersDeliveryOrDismissalOrStrikeOut →
+    (p.requestedPartyFailedOrInsufficientlyReplied ∧ p.partyAppliesForCourtOrder)
+
+def Rule21CourtOrderNormativeForce : NormativeForce := .discretionary
+
+theorem rule21_court_remedy_is_discretionary :
+    Rule21CourtOrderNormativeForce = .discretionary := rfl
 
 theorem rule21_further_particulars_are_limited_to_strict_trial_necessity
     (p : Rule21FurtherParticulars)
