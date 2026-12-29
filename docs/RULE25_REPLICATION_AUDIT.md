@@ -1,0 +1,48 @@
+# Rule 25 — Replication and plea in reconvention: clause-by-clause formalisation and source-proof audit
+
+**Status:** Partial — the 15-day initial response, 10-day reconvention replication and 10-day further-pleading clocks now use the shared Gregorian court-day engine. Bare-joinder, issue-joined/closed, denial effect, Rule 22 dependency and customary designation are represented. Full branch and countermodel evidence remains open.  
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 25, lines 1941–1969, and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
+
+## Source boundary
+
+Rule 25(1) carries inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule 25(4) and (5) carry inline substitutions by GNR 2164 and GNR 2642. The references to Rule 22 and Rule 29(b) are internal cross-references to the supplied Uniform Rules transcription. Their contents are not imported from outside the documented corpus.
+
+## Clause register
+
+| Provision | Source requirement | Canonical model | Closure assessment |
+|---|---|---|---|
+| 25(1) | Within 15 days after service of plea, where necessary, deliver replication and plea to any claim in reconvention; plea to reconvention must comply with Rule 22 | `Rule25InitialResponseCompliant` | 15-court-day Gregorian deadline; replication and reconvention plea necessity are separate; Rule 22 compliance is explicit. |
+| 25(2) | No replication or subsequent pleading is necessary where it would be mere joinder of issue or bare denial; issue deemed joined and pleadings closed under Rule 29(b) | `Rule25BareJoinderNeedsNoReplication`, `Rule25IssueJoinedAndPleadingsClosed` | No-necessity effect, issue joined and closure condition are explicit; Rule 29(b) remains an internal supplied proposition. |
+| 25(3) | Where joinder of issue is used, it denies every material allegation not specifically dealt with | `Rule25JoinderOfIssueCompliant` | Explicit conditional denial consequence. |
+| 25(4) | Plaintiff in reconvention may deliver replication in reconvention within 10 days after plea in reconvention, subject to (2) | `Rule25FurtherPleadingCompliant` | Optional replication, when delivered, is limited to 10 court days; bare-joinder exception remains separate. |
+| 25(5) | Further pleadings may be delivered within 10 days after previous pleading by opposite party and must use customary designation | `Rule25FurtherPleadingCompliant` | Deadline and customary-name condition are explicit. |
+
+## Executable evidence
+
+- Initial response: fifteenth court day after plea service is accepted; sixteenth is rejected.
+- Reconvention replication: 10-court-day period is executable.
+- Further pleading: 10-court-day limit is executable.
+- Bare joinder/bare denial makes replication, further pleading and reconvention replication unnecessary.
+- If joinder of issue is used, all material allegations not specifically dealt with are treated as denied.
+- A plea to a claim in reconvention must be delivered where required and must comply with the Rule 22 predicate.
+- A further pleading must use its customary designation.
+
+## Semantic cautions and remaining closure work
+
+1. The model distinguishes necessary pleadings from optional pleadings and applies a deadline to each pleading actually delivered. It does not infer necessity from the content of a real pleading.
+2. The Rule 29(b) closure condition is supplied as an internal cross-reference; the separate Rule 29 model contains its own closure sequence.
+3. Rule 22 compliance is a supplied predicate from the canonical Rule 22 model; Rule 25 does not duplicate the substantive plea rules.
+4. The shared calendar engine uses Rule 1 court days and the repository's public-holiday data. Its source completeness and every calendar edge case remain outstanding.
+5. Inline amendment annotations do not establish original Gazette page-image proof or a complete historical version chain.
+
+## Acceptance evidence still required
+
+- [ ] Add separate 15/16-day, 10/11-day and invalid-date witnesses for each Rule 25 trigger.
+- [ ] Add negative witnesses for missing necessary replication, missing plea to reconvention, failure of Rule 22 compliance, missing customary designation and each bare-joinder exception.
+- [ ] Add explicit tests linking Rule 25(2) closure to the supplied Rule 29(b) closure predicate.
+- [ ] Add per-allegation joinder-of-issue witnesses for dealt-with and undealt-with material allegations.
+- [ ] Add month-end, cross-year, leap-year and public-holiday fixtures; verify holiday inputs only against source material directly indexed in the repository documentation.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+
+**Source-proof disposition:** Rule 25 and Rule 1 transcriptions and inline annotations have been reviewed. Rule 25 remains **Partial** pending the listed adversarial, calendar and version-proof work.
