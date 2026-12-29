@@ -11523,6 +11523,8 @@ structure Rule57CuratorshipApplication where
   courtMayRequireApplicantPatientAndOtherPersonsToAttendAndGiveEvidenceOrInformation : Prop
   courtMakesFinalCapacityAndCuratorOrderOrDismisses : Prop
   separateCuratorsForPersonAndProperty : Prop
+  curatorBonisApplicationDueToMentalOrPhysicalDisability : Prop
+  subrulesOneToElevenAppliedMutatisMutandisSubjectToCourtDirection : Prop
   daysNoticeToCuratorAndMasterBeforeReleaseApplication : Nat
   masterReportsWithoutDelayOnReleaseApplication : Prop
   masterCommentsOnReleaseApplicationForCourt : Prop
@@ -11572,6 +11574,19 @@ def Rule57ReleaseApplicationCompliant (a : Rule57CuratorshipApplication) : Prop 
   a.daysNoticeToCuratorAndMasterBeforeReleaseApplication ≥ 15 ∧
     a.masterReportsWithoutDelayOnReleaseApplication ∧
     a.masterCommentsOnReleaseApplicationForCourt
+
+
+def Rule57CuratorBonisExtensionCompliant (a : Rule57CuratorshipApplication) : Prop :=
+  a.curatorBonisApplicationDueToMentalOrPhysicalDisability →
+    a.subrulesOneToElevenAppliedMutatisMutandisSubjectToCourtDirection
+
+theorem rule57_subrule13_applies_subrules_one_to_eleven_mutatis_mutandis
+    (a : Rule57CuratorshipApplication)
+    (h : Rule57CuratorBonisExtensionCompliant a)
+    (hApplication : a.curatorBonisApplicationDueToMentalOrPhysicalDisability) :
+    a.subrulesOneToElevenAppliedMutatisMutandisSubjectToCourtDirection :=
+  h hApplication
+
 
 def Rule57ReleaseCourtPowersAvailable (a : Rule57CuratorshipApplication) : Prop :=
   a.courtMayDeclareApplicantNoLongerOfUnsoundMindAndCapable ∧
@@ -22184,6 +22199,28 @@ example : ¬ Rule57ReleaseCourtPowersAvailable
       courtMayPostponeIndefinitely := True
       courtMayMakeCostsOrOtherOrder := False } := by
   simp [Rule57ReleaseCourtPowersAvailable, rule57CuratorshipFixture]
+
+
+/-! Rule 57(13): curator bonis applications for mental or physical disability
+    carry subrules (1)–(11) mutatis mutandis, subject to court direction. -/
+
+example : Rule57CuratorBonisExtensionCompliant
+    { rule57CuratorshipFixture with
+      curatorBonisApplicationDueToMentalOrPhysicalDisability := True
+      subrulesOneToElevenAppliedMutatisMutandisSubjectToCourtDirection := True } := by
+  simp [Rule57CuratorBonisExtensionCompliant]
+
+example : ¬ Rule57CuratorBonisExtensionCompliant
+    { rule57CuratorshipFixture with
+      curatorBonisApplicationDueToMentalOrPhysicalDisability := True
+      subrulesOneToElevenAppliedMutatisMutandisSubjectToCourtDirection := False } := by
+  simp [Rule57CuratorBonisExtensionCompliant]
+
+example : Rule57CuratorBonisExtensionCompliant
+    { rule57CuratorshipFixture with
+      curatorBonisApplicationDueToMentalOrPhysicalDisability := False
+      subrulesOneToElevenAppliedMutatisMutandisSubjectToCourtDirection := False } := by
+  simp [Rule57CuratorBonisExtensionCompliant]
 
 
 end SouthAfricanUniformRules
