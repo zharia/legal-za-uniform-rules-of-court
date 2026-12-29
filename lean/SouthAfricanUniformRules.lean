@@ -360,7 +360,7 @@ structure ServiceEvent where
   isCivilProcessOrAct : Bool
   isWarrantOfArrest : Bool
   courtAuthorisedSundayService : Bool
-  circumstancesPreventedPreferredServiceHours : Prop
+  serviceAsNearAsPossibleToPreferredHours : Prop
   initiatingApplicationDocument : Prop
   personAlreadyRepresentedByAttorneyOfRecord : Prop
   contentsExplained : Prop
@@ -370,7 +370,7 @@ structure ServiceEvent where
 
 def ValidServiceEvent (s : ServiceEvent) : Prop :=
   ((7 ≤ s.hour ∧ s.hour < 19) ∨
-    s.circumstancesPreventedPreferredServiceHours) ∧
+    s.serviceAsNearAsPossibleToPreferredHours) ∧
   (s.isSunday = false ∨ s.isCivilProcessOrAct = false ∨
     s.isWarrantOfArrest = true ∨ s.courtAuthorisedSundayService = true) ∧
   (s.agent = .initiatingPartyThroughAttorneyOfRecord →
@@ -981,10 +981,7 @@ inductive Rule4DisabilityRepresentative
 
 inductive Rule4PersonalRecipient
   | personServed
-  | guardian
-  | tutor
-  | curator
-  | likeRepresentative
+  | representative (capacity : Rule4DisabilityRepresentative)
   deriving DecidableEq, Repr
 
 def Rule4PersonalRecipientValid
@@ -1133,9 +1130,10 @@ def WithinRule4PreferredWindow (t : Rule4ServiceTime) : Prop :=
   7 ≤ t.hour ∧ t.hour < 19 ∧ t.minute < 60
 
 def ValidRule4ServiceTime (t : Rule4ServiceTime) : Prop :=
-  (WithinRule4PreferredWindow t) ∨
-  (¬ WithinRule4PreferredWindow t ∧
-    t.asNearAsPossibleToPreferredWindow)
+  t.hour < 24 ∧ t.minute < 60 ∧
+  ((WithinRule4PreferredWindow t) ∨
+    (¬ WithinRule4PreferredWindow t ∧
+      t.asNearAsPossibleToPreferredWindow))
 
 inductive Rule4ExplanationProofInstrument
   | returnOfService
@@ -1146,11 +1144,16 @@ inductive Rule4ExplanationProofInstrument
 structure Rule4ExplanationEvidence where
   natureAndContentsExplained : Prop
   instrument : Rule4ExplanationProofInstrument
-  explanationRecordedInSelectedInstrument : Prop
+  recordedInReturn : Prop
+  recordedInAffidavit : Prop
+  recordedOnSignedReceipt : Prop
 
 def ValidRule4ExplanationEvidence (e : Rule4ExplanationEvidence) : Prop :=
   e.natureAndContentsExplained ∧
-  e.explanationRecordedInSelectedInstrument
+  (match e.instrument with
+   | .returnOfService => e.recordedInReturn
+   | .affidavit => e.recordedInAffidavit
+   | .signedReceipt => e.recordedOnSignedReceipt)
 
 inductive Rule4ProofFilingTrigger
   | matterSetDown
@@ -1173,7 +1176,7 @@ theorem each_rule4_filing_trigger_is_independently_represented
 
 inductive Rule4ForeignCertifier
   | headSouthAfricanMission
-  | missionPublicServiceOfficer
+  | missionOrTradeOfficePublicServiceOfficer
   | foreignDiplomaticOrConsularOfficerActingForRepublic
   | foreignCountryDiplomaticOrConsularOfficerInRepublic
   | foreignJusticeDepartmentHeadOrDelegate
@@ -1439,11 +1442,40 @@ structure Rule4IncomingProofAttestation where
 
 def ValidRule4IncomingProofAttestation
     (e : Rule4IncomingProofAttestation) : Prop :=
+  (e.serviceBySheriffOrSheriff ∨ e.serviceByJudgeAppointedPerson) ∧
+  ¬ (e.serviceBySheriffOrSheriff ∧ e.serviceByJudgeAppointedPerson) ∧
   e.affidavitMadeBeforeOfficer ∧
   (e.serviceBySheriffOrSheriff →
     e.sheriffCertificateAndSealWhenSheriffServed) ∧
   (e.serviceByJudgeAppointedPerson →
     e.registrarCertificateAndSealWhenJudgeAppointedPersonServed)
+
+
+
+
+theorem rule4_personal_service_to_minor_via_guardian :
+    Rule4PersonalRecipientValid (some .minor) (.representative .guardian) := by
+  simp [Rule4PersonalRecipientValid]
+
+theorem rule4_personal_service_to_person_under_disability_via_tutor :
+    Rule4PersonalRecipientValid (some .otherLegalDisability) (.representative .tutor) := by
+  simp [Rule4PersonalRecipientValid]
+
+theorem rule4_personal_service_via_curator :
+    Rule4PersonalRecipientValid (some .otherLegalDisability) (.representative .curator) := by
+  simp [Rule4PersonalRecipientValid]
+
+theorem rule4_personal_service_via_like_representative :
+    Rule4PersonalRecipientValid (some .otherLegalDisability) (.representative .likeRepresentative) := by
+  simp [Rule4PersonalRecipientValid]
+
+theorem rule4_preferred_service_window_includes_0700 :
+    WithinRule4PreferredWindow ⟨7, 0, True⟩ := by
+  simp [WithinRule4PreferredWindow]
+
+theorem rule4_preferred_service_window_excludes_1900 :
+    ¬ WithinRule4PreferredWindow ⟨19, 0, True⟩ := by
+  simp [WithinRule4PreferredWindow]
 
 
 end SouthAfricanUniformRules
