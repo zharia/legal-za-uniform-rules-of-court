@@ -1604,4 +1604,143 @@ theorem rule5_hearing_request_for_other_document_needs_no_filed_papers
   exact hvalid.1.1
 
 
+
+/-!
+## Rule 6 — clause-specific urgent ex parte, Master and affidavit safeguards
+
+These refinements preserve the exact conditional routes in Rule 6(4), (9)–(10)
+and (15). Rule 57 and trust references remain cross-reference identities;
+no substantive external instrument content is imported.
+-/
+
+structure Rule6UrgentExParteSupplement where
+  exParteApplicationIsUrgent : Prop
+  urgencyBasisAndReliedOnLawSetOut : Prop
+
+def ValidRule6UrgentExParteSupplement
+    (e : Rule6UrgentExParteSupplement) : Prop :=
+  e.exParteApplicationIsUrgent →
+    e.urgencyBasisAndReliedOnLawSetOut
+
+def CourtMayHearUrgentExParteApplicationInChambers
+    (e : Rule6UrgentExParteSupplement) : Prop :=
+  e.exParteApplicationIsUrgent
+
+def Rule6SubruleTwelveMayApplyToUrgentExParteApplication
+    (e : Rule6UrgentExParteSupplement) : Prop :=
+  e.exParteApplicationIsUrgent
+
+theorem rule6_urgent_ex_parte_requires_basis_and_relied_on_law
+    (e : Rule6UrgentExParteSupplement)
+    (h : ValidRule6UrgentExParteSupplement e)
+    (hu : e.exParteApplicationIsUrgent) :
+    e.urgencyBasisAndReliedOnLawSetOut :=
+  h hu
+
+inductive Rule6MasterSubmissionKind
+  | deceasedEstate
+  | allegedProdigal
+  | personUnderLegalDisability
+  | proposedCurator
+  | trustAdministratorOrTrusteeUnderDeedOrContract
+  | testamentaryTrustAdministratorOrTrustee
+  deriving DecidableEq, Repr
+
+structure Rule6MasterSubmission where
+  kind : Rule6MasterSubmissionKind
+  applicationUnderRule57 : Prop
+  Rule57OtherwiseRequiresMasterSubmission : Prop
+  applicationCopySubmittedToMasterBeforeRegistrarFiling : Prop
+  curatorOrOtherPersonSuggestedForAppointment : Prop
+  suggestedPersonSubmittedToMasterForReport : Prop
+
+def Rule6MasterSubmissionRequired (e : Rule6MasterSubmission) : Prop :=
+  ¬ e.applicationUnderRule57 ∨
+    e.Rule57OtherwiseRequiresMasterSubmission
+
+def ValidRule6MasterSubmission (e : Rule6MasterSubmission) : Prop :=
+  (Rule6MasterSubmissionRequired e →
+    e.applicationCopySubmittedToMasterBeforeRegistrarFiling) ∧
+  ((Rule6MasterSubmissionRequired e ∧
+      e.curatorOrOtherPersonSuggestedForAppointment) →
+    e.suggestedPersonSubmittedToMasterForReport)
+
+theorem rule6_master_submission_required_for_alleged_prodigal
+    (e : Rule6MasterSubmission)
+    (hnot57 : ¬ e.applicationUnderRule57) :
+    Rule6MasterSubmissionRequired e :=
+  Or.inl hnot57
+
+theorem rule6_rule57_master_exception_applies_only_when_rule57_does_not_require
+    (e : Rule6MasterSubmission)
+    (h57 : e.applicationUnderRule57)
+    (hnototherwise : ¬ e.Rule57OtherwiseRequiresMasterSubmission) :
+    ¬ Rule6MasterSubmissionRequired e := by
+  intro h
+  rcases h with hnot57 | hotherwise
+  · exact hnot57 h57
+  · exact hnototherwise hotherwise
+
+inductive Rule6AffidavitMatterClass
+  | scandalous
+  | vexatious
+  | irrelevant
+  deriving DecidableEq, Repr
+
+structure Rule6AffidavitStrikeOutDisposition where
+  applicationMade : Prop
+  matterClass : Rule6AffidavitMatterClass
+  applicantWouldBePrejudicedIfNotStruckOut : Prop
+  courtOrdersStrikeOut : Prop
+  courtOrdersCosts : Prop
+  costsOnAttorneyAndClientScale : Prop
+
+def CourtMayStrikeOutRule6AffidavitMatter
+    (e : Rule6AffidavitStrikeOutDisposition) : Prop :=
+  e.applicationMade ∧
+    e.applicantWouldBePrejudicedIfNotStruckOut
+
+def CourtMayMakeRule6AffidavitStrikeOutCostsOrder
+    (e : Rule6AffidavitStrikeOutDisposition) : Prop :=
+  e.courtOrdersStrikeOut
+
+def ValidRule6AffidavitStrikeOutDisposition
+    (e : Rule6AffidavitStrikeOutDisposition) : Prop :=
+  (e.courtOrdersStrikeOut →
+    CourtMayStrikeOutRule6AffidavitMatter e) ∧
+  (e.costsOnAttorneyAndClientScale → e.courtOrdersCosts) ∧
+  (e.courtOrdersCosts → e.courtOrdersStrikeOut)
+
+theorem rule6_affidavit_strike_out_requires_application_and_prejudice
+    (e : Rule6AffidavitStrikeOutDisposition)
+    (h : ValidRule6AffidavitStrikeOutDisposition e)
+    (horder : e.courtOrdersStrikeOut) :
+    e.applicationMade ∧
+      e.applicantWouldBePrejudicedIfNotStruckOut :=
+  h.1 horder
+
+structure Rule6StateServicePeriod where
+  appliesToStateOrNamedOfficialInOfficialCapacity : Prop
+  periodIsForRule6SubruleFiveParagraphBOrRuleNisiReturn : Prop
+  daysAfterService : Nat
+  courtSpeciallyAuthorisesShorterPeriod : Prop
+
+def ValidRule6StateServicePeriod (e : Rule6StateServicePeriod) : Prop :=
+  (e.appliesToStateOrNamedOfficialInOfficialCapacity ∧
+      e.periodIsForRule6SubruleFiveParagraphBOrRuleNisiReturn) →
+    (e.daysAfterService ≥ 15 ∨
+      e.courtSpeciallyAuthorisesShorterPeriod)
+
+theorem rule6_state_service_period_has_fifteen_day_default
+    (e : Rule6StateServicePeriod)
+    (h : ValidRule6StateServicePeriod e)
+    (hscope : e.appliesToStateOrNamedOfficialInOfficialCapacity ∧
+      e.periodIsForRule6SubruleFiveParagraphBOrRuleNisiReturn)
+    (hnoShorter : ¬ e.courtSpeciallyAuthorisesShorterPeriod) :
+    e.daysAfterService ≥ 15 := by
+  rcases h hscope with hdays | hshorter
+  · exact hdays
+  · exact False.elim (hnoShorter hshorter)
+
+
 end SouthAfricanUniformRules
