@@ -1965,3 +1965,8 @@ The Rule 37A conference notice predicate omitted the amended requirement that th
 
 
 - [x] The Rule 37A notice mode is represented as an optional typed `Rule37AConferenceMethod2026` value (rather than a bare boolean), so the notice must specify one of the two Gazette modes. Additional regressions confirm that both conventional and e-Justice conferences are valid with or without an exercised appearance dispensation, while failure to determine a method is invalid. Code commit `929a1749754430cc6628bd699e36d526b68e9b5e`; Lean validation pending.
+
+
+### 29 December 2026 — Rule 37A(9)(b) statement-consideration precondition
+
+The amended Rule 37A(9)(b) authorises the case-management judge to dispense with appearance only upon considering the statement of issues referred to in paragraph (a). The 2026 conference model previously recorded whether appearance had been dispensed with but did not encode that express precondition. Added `completeStatementOfIssuesConsidered` and made it a condition only when the judge exercises the dispensation power. The judge remains free not to dispense; the statement-consideration field is not required merely because the power exists. Added a negative regression for dispensation without consideration. Source: GN R.6975/2025, GG 53897, p. 29, already in the source baseline. No named declarations added; inventory remains 3,018. Code commit `84275f0a9ff8142f4981aa6b3644019ccf11a3a7`; provenance refreshed in `d1923ebc53f8791342dde9213a4e86f8d30fe163`. Validation pending.
