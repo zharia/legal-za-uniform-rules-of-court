@@ -13558,9 +13558,8 @@ theorem rule50_current_application_deems_appeal_prosecuted
     a.appealDeemedDulyProsecuted :=
   by
     rcases h with ⟨_, _, _, _, hnotedRule⟩
-    rcases hnotedRule hnoted with ⟨_, _, happlicationOrigin, happlicationRoute, _, _, _⟩
-    have happellantOrRespondent := happlicationOrigin happlication
-    exact (happlicationRoute happellantOrRespondent).1
+    rcases hnotedRule hnoted with ⟨_, _, _, _, happlicationRoute, _, _, _⟩
+    exact (happlicationRoute happlication).1
 
 theorem rule50_current_record_has_2026_ejustice_or_conventional_copy_route
     (a : Rule50MagistratesAppealCurrent2026)
@@ -17178,7 +17177,7 @@ example : Rule39PlaintiffDefaultRemedy
        debtOrLiquidatedDemand := True
        evidenceTenderedForLiquidatedDemand := True
        courtOrdersEvidenceOnLiquidatedDemand := False } : Rule39TrialProcedure) := by
-  simp [Rule39PlaintiffDefaultRemedy]
+  simp [Rule39PlaintiffDefaultRemedy, rule39TrialProcedureDefault]
 
 example : ¬ Rule39PlaintiffDefaultRemedy
     ({ rule39TrialProcedureDefault with
