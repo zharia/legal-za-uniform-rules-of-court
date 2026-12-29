@@ -3953,7 +3953,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rules 55–58 — circuit process, curatorship and interpleader
 
-**Declarations:** 37  
+**Declarations:** 39  
 **Rule/source references:** [Rules 55–58, Uniform Rules of Court, source transcription lines 5387–5734](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5387-L5734).
 
 - structure Rule55CircuitCourtProcess (L11386)
@@ -3973,6 +3973,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule57CuratorshipApplication (L11490)
 - def Rule57InitialApplicationCompliant (L11540)
 - def Rule57SupportingEvidenceCompliant (L11547)
+- def Rule57CuratorBonisExtensionCompliant (L11579)
+- theorem rule57_subrule13_applies_subrules_one_to_eleven_mutatis_mutandis (L11583)
 - def Rule57CuratorAndMasterReportsCompliant (L11563)
 - def Rule57ReleaseApplicationCompliant (L11573)
 - structure Rule57APOCAApplication (L11819)
@@ -3994,7 +3996,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule57ReleaseCourtPowersAvailable (L11591)
 - theorem rule57_release_requires_at_least_fifteen_days_notice_to_curator_and_master (L11613)
 - theorem rule57_release_master_reports_without_delay_and_comments_to_court (L11619)
-**Proof boundary:** Partial models for Rule 55 Circuit Court process, Rule 56 optional police service and Rule 39 evidence cross-application, Rule 57 initial curatorship applications and qualified witness/medical evidence, the consultation safeguard before withholding information from the patient, numeric 15-day release notice, prompt Master report/comment and the listed discretionary release-hearing powers, Rule 57A POCA curator applications, and Rule 58 interpleader notice power, execution-dispute roles, conditional security by subject matter, claimant 25-kilometre/email service particulars, discretionary default bar and court remedies, and defendant-issued notice stay. Rule 57 subrules (4), (8)–(11), (13)–(15) and other remaining procedural safeguards remain open.
+**Proof boundary:** Partial models for Rule 55 Circuit Court process, Rule 56 optional police service and Rule 39 evidence cross-application, Rule 57 initial curatorship applications and qualified witness/medical evidence, the consultation safeguard before withholding information from the patient, numeric 15-day release notice, prompt Master report/comment and the listed discretionary release-hearing powers, Rule 57A POCA curator applications, and Rule 58 interpleader notice power, execution-dispute roles, conditional security by subject matter, claimant 25-kilometre/email service particulars, discretionary default bar and court remedies, and defendant-issued notice stay. Rule 57 subrules (4), (8)–(11), (14)–(15) and other remaining procedural safeguards remain open; subrule (13)'s curator bonis extension now has an explicit necessary-changes predicate and theorem.
 
 ### lean/RuleSpecificModels.lean — Rules 63–67A — authentication, archives, commissioners and costs
 
