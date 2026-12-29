@@ -16208,6 +16208,130 @@ example : ¬ Rule69ReservationFeeCompliant
 
 
 
+/-! ## Rule 70(3B)–(4) — taxation inspection, opposition and hearing notice -/
+
+structure Rule70TaxationNoticeProcedure where
+  taxationToBeEnrolled : Prop
+  partyAwardedOrderForCosts : Prop
+  noticeSubstantiallyFollowsForm26 : Prop
+  inspectionOpportunityAtStatedTime : Prop
+  inspectionWindowCourtDays : Nat
+  inspectionByPriorArrangement : Prop
+  inspectionDuringNormalBusinessHours : Prop
+  inspectionAvailableOnOneOrMoreDays : Prop
+  oppositionNoticeDelivered : Prop
+  courtDaysAfterInspectionWindowToOpposition : Nat
+  oppositionIdentifiesObjectedItems : Prop
+  oppositionBrieflySummarisesReasons : Prop
+  taxingMasterProceedsWithTaxation : Prop
+  liablePartyReceivedDueRule70_3BNotice : Prop
+  hearingNoticeCourtDays : Nat
+  hearingNoticeStatesDateTimeAndPlace : Prop
+  hearingNoticeStatesRightToBePresent : Prop
+  writtenConsentToTaxationInAbsence : Prop
+  failedToGiveNoticeOfIntentionToOppose : Prop
+  writOrPostWritBill : Prop
+  partyGaveNoticeToOppose : Prop
+  partyAppearsAtTaxation : Prop
+  taxingMasterProceedsInAbsence : Prop
+
+def Rule70TaxationNoticeProcedureCompliant
+    (t : Rule70TaxationNoticeProcedure) : Prop :=
+  (t.taxationToBeEnrolled →
+    (t.partyAwardedOrderForCosts ∧
+      t.noticeSubstantiallyFollowsForm26 ∧
+      t.inspectionOpportunityAtStatedTime ∧
+      t.inspectionWindowCourtDays = 10 ∧
+      t.inspectionByPriorArrangement ∧
+      t.inspectionDuringNormalBusinessHours ∧
+      t.inspectionAvailableOnOneOrMoreDays)) ∧
+  (t.oppositionNoticeDelivered →
+    (t.courtDaysAfterInspectionWindowToOpposition ≤ 10 ∧
+      t.oppositionIdentifiesObjectedItems ∧
+      t.oppositionBrieflySummarisesReasons)) ∧
+  (t.taxingMasterProceedsWithTaxation →
+    (t.liablePartyReceivedDueRule70_3BNotice ∧
+      (t.writtenConsentToTaxationInAbsence ∨
+        t.failedToGiveNoticeOfIntentionToOppose ∨
+        t.writOrPostWritBill ∨
+        (t.hearingNoticeCourtDays ≥ 10 ∧
+          t.hearingNoticeStatesDateTimeAndPlace ∧
+          t.hearingNoticeStatesRightToBePresent)))) ∧
+  (t.taxingMasterProceedsInAbsence →
+    (t.partyGaveNoticeToOppose ∧ ¬ t.partyAppearsAtTaxation))
+
+theorem rule70_taxation_requires_due_notice_and_ten_day_hearing_notice_unless_exception
+    (t : Rule70TaxationNoticeProcedure)
+    (h : Rule70TaxationNoticeProcedureCompliant t)
+    (hproceeds : t.taxingMasterProceedsWithTaxation) :
+    t.liablePartyReceivedDueRule70_3BNotice ∧
+      (t.writtenConsentToTaxationInAbsence ∨
+        t.failedToGiveNoticeOfIntentionToOppose ∨
+        t.writOrPostWritBill ∨
+        (t.hearingNoticeCourtDays ≥ 10 ∧
+          t.hearingNoticeStatesDateTimeAndPlace ∧
+          t.hearingNoticeStatesRightToBePresent)) :=
+  (h.2.2.1) hproceeds
+
+def rule70TaxationNoticeFixture : Rule70TaxationNoticeProcedure :=
+  { taxationToBeEnrolled := True
+    partyAwardedOrderForCosts := True
+    noticeSubstantiallyFollowsForm26 := True
+    inspectionOpportunityAtStatedTime := True
+    inspectionWindowCourtDays := 10
+    inspectionByPriorArrangement := True
+    inspectionDuringNormalBusinessHours := True
+    inspectionAvailableOnOneOrMoreDays := True
+    oppositionNoticeDelivered := True
+    courtDaysAfterInspectionWindowToOpposition := 10
+    oppositionIdentifiesObjectedItems := True
+    oppositionBrieflySummarisesReasons := True
+    taxingMasterProceedsWithTaxation := True
+    liablePartyReceivedDueRule70_3BNotice := True
+    hearingNoticeCourtDays := 10
+    hearingNoticeStatesDateTimeAndPlace := True
+    hearingNoticeStatesRightToBePresent := True
+    writtenConsentToTaxationInAbsence := False
+    failedToGiveNoticeOfIntentionToOppose := False
+    writOrPostWritBill := False
+    partyGaveNoticeToOppose := True
+    partyAppearsAtTaxation := True
+    taxingMasterProceedsInAbsence := False }
+
+example : Rule70TaxationNoticeProcedureCompliant rule70TaxationNoticeFixture := by
+  simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
+
+example : ¬ Rule70TaxationNoticeProcedureCompliant
+    { rule70TaxationNoticeFixture with inspectionWindowCourtDays := 9 } := by
+  simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
+
+example : ¬ Rule70TaxationNoticeProcedureCompliant
+    { rule70TaxationNoticeFixture with
+      oppositionNoticeDelivered := True
+      courtDaysAfterInspectionWindowToOpposition := 11 } := by
+  simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
+
+example : Rule70TaxationNoticeProcedureCompliant
+    { rule70TaxationNoticeFixture with
+      hearingNoticeCourtDays := 0
+      hearingNoticeStatesDateTimeAndPlace := False
+      hearingNoticeStatesRightToBePresent := False
+      writtenConsentToTaxationInAbsence := True } := by
+  simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
+
+example : ¬ Rule70TaxationNoticeProcedureCompliant
+    { rule70TaxationNoticeFixture with
+      liablePartyReceivedDueRule70_3BNotice := False
+      writtenConsentToTaxationInAbsence := True } := by
+  simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
+
+example : ¬ Rule70TaxationNoticeProcedureCompliant
+    { rule70TaxationNoticeFixture with
+      partyAppearsAtTaxation := False
+      taxingMasterProceedsInAbsence := True
+      partyGaveNoticeToOppose := False } := by
+  simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
+
 /-! ## Rule 16 — representation, termination and withdrawal of attorneys -/
 
 structure Rule16RepresentationStatus where
