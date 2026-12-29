@@ -37,7 +37,7 @@ The Lean model had incorrectly required conventional service whenever one party 
 
 The existing Rule 1B implementation now has source-linked predicates for:
 - registered-user duties and the service desk assistance categories in subrule (16);
-- PDF upload constraints, hard-copy retention, oversized-file segmentation, non-text image resolution and non-PDF attachment handling under subrules (4), (6)–(8);
+- PDF upload constraints, hard-copy retention, oversized-file segmentation, non-text image resolution and non-PDF attachment handling under subrules (4), (6)–(8); the Rule 1B PDF predicate now accepts an oversized original only when it is divided into compliant segments and every segment meets the system limit, rather than incorrectly requiring the original to fit the limit.
 - hyperlink source/citation restrictions under subrule (5);
 - conventional fallback and registrar upload when technical failure prevents e-filing under subrule (12), with Rule 27 relief only where prescribed time limits are missed;
 - the filing/deemed-service event when the e-Justice system generates a notification under subrule (13);
