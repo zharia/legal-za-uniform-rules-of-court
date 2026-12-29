@@ -439,6 +439,7 @@ def ValidRule37BArchiveTrigger (a : Rule37BArchiveTrigger) : Prop :=
 
 structure Rule37BExtensionApplication where
   registrarArchiveNoticeReceived : Prop
+  applicantIsPartyToCase : Prop
   applicantHasNotTakenStepsInRule37BSubrule1 : Prop
   applicationToJudgeInChambers : Prop
   extensionTimeRequestedToRenderMatterReady : Prop
@@ -447,11 +448,13 @@ def ValidRule37BExtensionApplication
     (a : Rule37BExtensionApplication) : Prop :=
   a.applicationToJudgeInChambers →
     (a.registrarArchiveNoticeReceived ∧
+      a.applicantIsPartyToCase ∧
       a.applicantHasNotTakenStepsInRule37BSubrule1 ∧
       a.extensionTimeRequestedToRenderMatterReady)
 
 structure Rule37BExtensionOrder where
   judgeGrantsExtension : Prop
+  judgeActsInChambers : Prop
   termsAndConditionsForFurtherConductSet : Prop
   costsOrderMadeIfAppropriate : Prop
   timetableIncorporated : Prop
@@ -461,7 +464,8 @@ structure Rule37BExtensionOrder where
 
 def ValidRule37BExtensionOrder (o : Rule37BExtensionOrder) : Prop :=
   o.judgeGrantsExtension →
-    (o.termsAndConditionsForFurtherConductSet ∧
+    (o.judgeActsInChambers ∧
+      o.termsAndConditionsForFurtherConductSet ∧
       o.timetableIncorporated ∧
       o.writtenTrialSetDownApplicationDateSpecified ∧
       o.registrarRefersMatterToCaseManagementJudge ∧
@@ -549,6 +553,64 @@ example : ¬ ValidRule37BArchiveTrigger
        grantedOrderMeetsRule37B3To5 := True
        registrarRemovesFileFromPendingRecordAndArchives := False } : Rule37BArchiveTrigger) := by
   simp [ValidRule37BArchiveTrigger]
+
+
+example : ValidRule37BExtensionApplication
+    ({ registrarArchiveNoticeReceived := True
+       applicantIsPartyToCase := True
+       applicantHasNotTakenStepsInRule37BSubrule1 := True
+       applicationToJudgeInChambers := True
+       extensionTimeRequestedToRenderMatterReady := True } : Rule37BExtensionApplication) := by
+  simp [ValidRule37BExtensionApplication]
+
+example : ¬ ValidRule37BExtensionApplication
+    ({ registrarArchiveNoticeReceived := True
+       applicantIsPartyToCase := False
+       applicantHasNotTakenStepsInRule37BSubrule1 := True
+       applicationToJudgeInChambers := True
+       extensionTimeRequestedToRenderMatterReady := True } : Rule37BExtensionApplication) := by
+  simp [ValidRule37BExtensionApplication]
+
+example : ¬ ValidRule37BExtensionApplication
+    ({ registrarArchiveNoticeReceived := False
+       applicantIsPartyToCase := True
+       applicantHasNotTakenStepsInRule37BSubrule1 := True
+       applicationToJudgeInChambers := True
+       extensionTimeRequestedToRenderMatterReady := True } : Rule37BExtensionApplication) := by
+  simp [ValidRule37BExtensionApplication]
+
+example : ValidRule37BExtensionOrder
+    ({ judgeGrantsExtension := True
+       judgeActsInChambers := True
+       termsAndConditionsForFurtherConductSet := True
+       costsOrderMadeIfAppropriate := False
+       timetableIncorporated := True
+       writtenTrialSetDownApplicationDateSpecified := True
+       registrarRefersMatterToCaseManagementJudge := True
+       Rule37AAppliesMutatisMutandis := True } : Rule37BExtensionOrder) := by
+  simp [ValidRule37BExtensionOrder]
+
+example : ¬ ValidRule37BExtensionOrder
+    ({ judgeGrantsExtension := True
+       judgeActsInChambers := False
+       termsAndConditionsForFurtherConductSet := True
+       costsOrderMadeIfAppropriate := False
+       timetableIncorporated := True
+       writtenTrialSetDownApplicationDateSpecified := True
+       registrarRefersMatterToCaseManagementJudge := True
+       Rule37AAppliesMutatisMutandis := True } : Rule37BExtensionOrder) := by
+  simp [ValidRule37BExtensionOrder]
+
+example : ValidRule37BExtensionOrder
+    ({ judgeGrantsExtension := False
+       judgeActsInChambers := False
+       termsAndConditionsForFurtherConductSet := False
+       costsOrderMadeIfAppropriate := False
+       timetableIncorporated := False
+       writtenTrialSetDownApplicationDateSpecified := False
+       registrarRefersMatterToCaseManagementJudge := False
+       Rule37AAppliesMutatisMutandis := False } : Rule37BExtensionOrder) := by
+  simp [ValidRule37BExtensionOrder]
 
 end SouthAfricanUniformRules
 
