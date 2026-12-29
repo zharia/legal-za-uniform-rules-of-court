@@ -64,3 +64,18 @@ Rule 28(9) now has a separate costs predicate: notifying-party liability is the 
 Additional executable date fixtures cover the 10-day leave-application period after objection, the 10-day unopposed-amendment period after objection-period expiry, the 10-day court-authorised amendment period, and the 15-day consequential-adjustment period. Each has an accepted final day and rejected following day.
 
 **Remaining:** field-level negatives for notice, objection grounds, objection timing, page completeness, optional adjustment, costs and court overrides; broader calendar/holiday fixtures; and Gazette page-image/historical-version proof.
+
+
+### Rule 28 closure refinements — 30 December 2026
+
+The Rule 28(5) consent trigger is now based on **no valid objection delivered within the objection period**, not merely the absence of any written objection. The model separates (i) a written objection, (ii) a valid objection delivered within the 10-day period with clear and concise grounds, and (iii) expiry of the objection period. Consent is not deemed before expiry. An invalid date cannot satisfy the expiry predicate.
+
+The 10-day unopposed-amendment period is chained from the computed expiry of the original objection period. It is not calculated from an independently supplied expiry date. Rule 28(4) also requires an application for leave to be lodged within 10 days where the party wishes to proceed after a valid objection.
+
+The model now makes these additional consequences explicit:
+- an amendment to a sworn statement requires the general leave route;
+- where an amendment is effected, each relevant amended page must be delivered unless the court directs otherwise;
+- the notifying party's costs liability is the default under subrule (9), subject to compliance with a court-directed alternative;
+- consequential adjustment remains optional, and Rules 23/30 remain opaque cross-references.
+
+Executable fixtures cover the objection expiry, the unopposed amendment period chained from that expiry, and the final-day/next-day boundaries. Remaining work includes invalid-date fixture, per-field negative witnesses, court-directed page/timing/costs alternatives, 15/16-day and broader calendar fixtures, and source-version proof.
