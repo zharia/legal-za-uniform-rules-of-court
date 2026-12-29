@@ -9285,6 +9285,49 @@ def Rule29WrittenAgreementClosureCompliant
   p.writtenAgreementThatPleadingsClosed →
     p.writtenAgreementFiledWithRegistrar
 
+theorem rule29_joinder_without_new_matter_and_without_further_pleading_closes_pleadings
+    (p : Rule29PleadingsClosureFacts)
+    (hjoined : p.partiesJoinedIssueWithoutNewMatter)
+    (hnofurther : p.noFurtherPleadingDeliveredAfterJoinder) :
+    Rule29PleadingsClosed p :=
+  Or.inl ⟨hjoined, hnofurther⟩
+
+theorem rule29_expired_unfiled_replication_or_subsequent_pleading_closes_pleadings
+    (p : Rule29PleadingsClosureFacts)
+    (hexpired : p.lastDayForFurtherPleadingElapsedWithoutFiling) :
+    Rule29PleadingsClosed p :=
+  Or.inr (Or.inl hexpired)
+
+theorem rule29_filed_written_agreement_closes_pleadings
+    (p : Rule29PleadingsClosureFacts)
+    (hwritten : p.writtenAgreementThatPleadingsClosed)
+    (hfiled : p.writtenAgreementFiledWithRegistrar) :
+    Rule29PleadingsClosed p :=
+  Or.inr (Or.inr (Or.inl ⟨hwritten, hfiled⟩))
+
+theorem rule29_disagreement_application_and_court_order_close_pleadings
+    (p : Rule29PleadingsClosureFacts)
+    (hunable : p.partiesUnableToAgreeOnClosure)
+    (happlication : p.partyAppliesForClosureOrder)
+    (hcourt : p.courtDeclaresPleadingsClosed) :
+    Rule29PleadingsClosed p :=
+  Or.inr (Or.inr (Or.inr ⟨hunable, happlication, hcourt⟩))
+
+theorem rule29_registrar_must_inform_all_parties_of_allocated_trial_dates
+    (p : Rule29PleadingsClosureFacts)
+    (h : Rule29TrialNoticeCompliant p)
+    (hallocated : p.trialDateAllocatedByRegistrar) :
+    p.registrarInformsAllParties :=
+  (h hallocated).1
+
+theorem rule29_trial_notice_must_be_delivered_to_all_parties_within_ten_days
+    (p : Rule29PleadingsClosureFacts)
+    (h : Rule29TrialNoticeCompliant p)
+    (hallocated : p.trialDateAllocatedByRegistrar)
+    (hparty : p.partyAppliedForTrialDate) :
+    p.applicantDeliversTrialSetDownNoticeToAllParties :=
+  (h hallocated).2 hparty |>.2
+
 theorem rule29_written_closure_agreement_must_be_filed
     (p : Rule29PleadingsClosureFacts)
     (h : Rule29WrittenAgreementClosureCompliant p)
