@@ -3404,7 +3404,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 **Proof boundary:** captures declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Complete Rule 21 costs, Rule 22 deemed admissions/postponement, Rule 23 set-down, Rule 24 alternatives and Rule 25 pleading closure require further refinement.
 ### lean/RuleSpecificModels.lean — Rules 26–30 — barring, condonation, amendment, closure and irregularity
-**Declarations:** 72  
+**Declarations:** 73  
 **Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130).
 - def Rule26FiveCourtDaysElapsed (L8658)
 - structure Rule26BarFacts (L8701)
@@ -3443,6 +3443,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule28_costs_fall_on_notifying_party_unless_court_directs_otherwise (L9110)
 - theorem rule28_court_costs_override_requires_compliance_with_direction (L9117)
 - theorem rule28_affected_party_retains_rule23_and_rule30_routes (L9124)
+- def rule28UnopposedAmendmentExpiryFromNotice (L2640)
 - def Rule28WithinExpiry (L8950)
 - structure Rule28AmendmentProcedure (L8956)
 - def Rule28NoticeCompliant (L8995)
