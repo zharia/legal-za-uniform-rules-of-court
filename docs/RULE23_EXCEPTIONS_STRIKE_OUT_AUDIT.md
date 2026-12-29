@@ -1,7 +1,7 @@
 # Rule 23 — Exceptions and applications to strike out: clause-by-clause formalisation and source-proof audit
 
 **Status:** Partial — the Rule 23(1) and (2) time windows now use executable Gregorian court-day calculations; prejudice, grounds, subsequent-pleading-period, and no-pleading-over conditions are represented. Full branch and countermodel coverage remains open.  
-**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 23, lines 1868–1910, and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 23, lines 1868–1910, Rule 1, lines 310–357, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only amendment annotations printed in the supplied transcriptions. No other legal authority is admitted.
 
 ## Source boundary
 
@@ -23,13 +23,14 @@ Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2
 - Ten-court-day notice boundary: the tenth countable court day is accepted; the eleventh is rejected.
 - Five-court-day strike-out set-down boundary: the fifth countable court day is accepted; the sixth is rejected.
 - Exception timing selects the 10-day reply-received branch or the 15-day reply-due branch.
+- Only the exception-delivery period inherits Rule 26's 16 December–15 January exclusion; notice, removal-opportunity and set-down periods remain ordinary Rule 1 periods because they are not pleading-delivery deadlines.
 - Exception set-down is limited to 15 court days after exception delivery.
 - Strike-out compliance requires the pleading category, subsequent-pleading period, notice/removal windows, Rule 6(5)(f) trigger window and prejudice.
 - The no-pleading-over predicate applies after either an exception or strike-out application.
 
 ## Semantic cautions and remaining closure work
 
-1. All periods use the Rule 1 court-day definition through the shared Gregorian calendar. Public-holiday input provenance and all month/year edge cases require broader verification.
+1. All periods use the Rule 1 court-day definition through the shared Gregorian calendar. The exception-delivery clock additionally applies Rule 26's inclusive seasonal exclusion; non-pleading notice, removal and set-down periods do not. Public-holiday input provenance and all month/year edge cases require broader verification.
 2. The Rule 6(5)(f) affidavit/expiry trigger is supplied as a date. The model does not duplicate Rule 6's procedural sequence inside Rule 23.
 3. The “period allowed for filing any subsequent pleading” is represented as a supplied proposition because its length depends on the preceding pleading route; no generic period is invented.
 4. The model records grounds and prejudice as propositions; it does not decide whether a real pleading is vague, embarrassing, scandalous, vexatious, irrelevant, or prejudicial.
