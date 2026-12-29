@@ -1323,18 +1323,20 @@ structure WrittenSettlementEnforcement where
   settlementNotCarriedOut : Prop
   proceedingsNotWithdrawn : Prop
   atLeastFiveDaysNotice : Prop
+  allInterestedPartiesNotified : Prop
 
 def MayApplyForSettlementJudgment
     (s : WrittenSettlementEnforcement) : Prop :=
   s.settlementReducedToWriting ∧ s.signedByPartiesOrRepresentatives ∧
   s.settlementNotCarriedOut ∧ s.proceedingsNotWithdrawn ∧
-  s.atLeastFiveDaysNotice
+  s.atLeastFiveDaysNotice ∧ s.allInterestedPartiesNotified
 
 
 /- Rule 41(1)(b)–(c): taxation of consented costs and application for costs where no consent is included. -/
 structure WithdrawalCosts where
   costsConsentIncludedInWithdrawalNotice : Prop
   costsConsentHasEffectOfCourtOrder : Prop
+  otherPartyRequestsTaxation : Prop
   taxingMasterTaxesCostsOnOtherPartyRequest : Prop
   noCostsConsentIncluded : Prop
   otherPartyAppliesOnNoticeForCosts : Prop
@@ -1342,24 +1344,24 @@ structure WithdrawalCosts where
 def ValidWithdrawalCosts (c : WithdrawalCosts) : Prop :=
   (c.costsConsentIncludedInWithdrawalNotice →
     c.costsConsentHasEffectOfCourtOrder) ∧
-  (c.costsConsentIncludedInWithdrawalNotice →
+  (c.costsConsentIncludedInWithdrawalNotice ∧ c.otherPartyRequestsTaxation →
     c.taxingMasterTaxesCostsOnOtherPartyRequest) ∧
-  (c.noCostsConsentIncluded →
-    c.otherPartyAppliesOnNoticeForCosts)
+  (c.otherPartyAppliesOnNoticeForCosts →
+    c.noCostsConsentIncluded)
 
 /- Rule 41(2): abandonment of a favourable decision or judgment, in whole or part, by notice. -/
 structure AbandonmentOfJudgment where
   partyHasFavourableDecisionOrJudgment : Prop
   abandonmentInWholeOrPart : Prop
   noticeOfAbandonmentDelivered : Prop
-  abandonedPartCeasesToHaveEffect : Prop
+  judgmentHasEffectSubjectToAbandonment : Prop
   costsConsequencesApplyMutatisMutandis : Prop
 
 def ValidAbandonmentOfJudgment (a : AbandonmentOfJudgment) : Prop :=
   a.abandonmentInWholeOrPart →
     (a.partyHasFavourableDecisionOrJudgment ∧
       a.noticeOfAbandonmentDelivered ∧
-      a.abandonedPartCeasesToHaveEffect ∧
+      a.judgmentHasEffectSubjectToAbandonment ∧
       a.costsConsequencesApplyMutatisMutandis)
 
 /- Rule 41(3): immediate registrar notification of settlement, postponement or withdrawal agreement. -/
@@ -3831,5 +3833,98 @@ example : ¬ ValidRule40OpponentChallenge
        seeksDismissalOrDebarringFromIndigentStatus := False
        courtMakesFitOrderIncludingCosts := True } : Rule40OpponentChallenge) := by
   simp [ValidRule40OpponentChallenge, Rule40OpponentMayChallenge]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 41(1)–(4) withdrawal, costs and settlement edge regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidWithdrawal
+    ({ matterSetDown := False
+       partiesConsent := False
+       courtLeaveGranted := False
+       noticeOfWithdrawalDelivered := True
+       consentToCostsIncluded := False } : WithdrawalOfProceedings) := by
+  simp [ValidWithdrawal]
+
+example : ¬ ValidWithdrawal
+    ({ matterSetDown := True
+       partiesConsent := False
+       courtLeaveGranted := False
+       noticeOfWithdrawalDelivered := True
+       consentToCostsIncluded := False } : WithdrawalOfProceedings) := by
+  simp [ValidWithdrawal]
+
+example : ValidWithdrawalCosts
+    ({ costsConsentIncludedInWithdrawalNotice := True
+       costsConsentHasEffectOfCourtOrder := True
+       otherPartyRequestsTaxation := False
+       taxingMasterTaxesCostsOnOtherPartyRequest := False
+       noCostsConsentIncluded := False
+       otherPartyAppliesOnNoticeForCosts := False } : WithdrawalCosts) := by
+  simp [ValidWithdrawalCosts]
+
+example : ValidWithdrawalCosts
+    ({ costsConsentIncludedInWithdrawalNotice := False
+       costsConsentHasEffectOfCourtOrder := False
+       otherPartyRequestsTaxation := False
+       taxingMasterTaxesCostsOnOtherPartyRequest := False
+       noCostsConsentIncluded := True
+       otherPartyAppliesOnNoticeForCosts := False } : WithdrawalCosts) := by
+  simp [ValidWithdrawalCosts]
+
+example : ¬ ValidWithdrawalCosts
+    ({ costsConsentIncludedInWithdrawalNotice := True
+       costsConsentHasEffectOfCourtOrder := True
+       otherPartyRequestsTaxation := True
+       taxingMasterTaxesCostsOnOtherPartyRequest := False
+       noCostsConsentIncluded := False
+       otherPartyAppliesOnNoticeForCosts := False } : WithdrawalCosts) := by
+  simp [ValidWithdrawalCosts]
+
+example : ¬ ValidWithdrawalCosts
+    ({ costsConsentIncludedInWithdrawalNotice := True
+       costsConsentHasEffectOfCourtOrder := True
+       otherPartyRequestsTaxation := False
+       taxingMasterTaxesCostsOnOtherPartyRequest := False
+       noCostsConsentIncluded := False
+       otherPartyAppliesOnNoticeForCosts := True } : WithdrawalCosts) := by
+  simp [ValidWithdrawalCosts]
+
+example : ValidAbandonmentOfJudgment
+    ({ partyHasFavourableDecisionOrJudgment := True
+       abandonmentInWholeOrPart := True
+       noticeOfAbandonmentDelivered := True
+       judgmentHasEffectSubjectToAbandonment := True
+       costsConsequencesApplyMutatisMutandis := True } : AbandonmentOfJudgment) := by
+  simp [ValidAbandonmentOfJudgment]
+
+example : ¬ ValidAbandonmentOfJudgment
+    ({ partyHasFavourableDecisionOrJudgment := True
+       abandonmentInWholeOrPart := True
+       noticeOfAbandonmentDelivered := True
+       judgmentHasEffectSubjectToAbandonment := False
+       costsConsequencesApplyMutatisMutandis := True } : AbandonmentOfJudgment) := by
+  simp [ValidAbandonmentOfJudgment]
+
+example : MayApplyForSettlementJudgment
+    ({ settlementReducedToWriting := True
+       signedByPartiesOrRepresentatives := True
+       settlementNotCarriedOut := True
+       proceedingsNotWithdrawn := True
+       atLeastFiveDaysNotice := True
+       allInterestedPartiesNotified := True } : WrittenSettlementEnforcement) := by
+  simp [MayApplyForSettlementJudgment]
+
+example : ¬ MayApplyForSettlementJudgment
+    ({ settlementReducedToWriting := True
+       signedByPartiesOrRepresentatives := True
+       settlementNotCarriedOut := True
+       proceedingsNotWithdrawn := True
+       atLeastFiveDaysNotice := True
+       allInterestedPartiesNotified := False } : WrittenSettlementEnforcement) := by
+  simp [MayApplyForSettlementJudgment]
 
 end SouthAfricanUniformRules
