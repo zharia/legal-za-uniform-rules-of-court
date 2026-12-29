@@ -8,7 +8,7 @@
 
 | Subrule | Formalisation now present | Outstanding work |
 |---|---|---|
-| 28(1) | Amendment limited to documents other than sworn statements; notice to all other parties and particulars | Add negative witnesses for sworn-statement exclusion, omitted recipients and incomplete particulars |
+| 28(1) | Amendment limited to documents filed in connection with proceedings, other than sworn statements; notice to all other parties and particulars | Add negative witnesses for unfiled document, sworn-statement exclusion, omitted recipients and incomplete particulars |
 | 28(2) | Notice states that absent written objection within 10 court days amendment will be effected; objection clock date-computed | Add 10/11-day and notice-content negative witnesses |
 | 28(3) | Objection grounds must be clear and concise | Add separate clarity and concision counterexamples |
 | 28(4) | Objection within 10 court days; if notifier wishes to proceed, leave application within 10 court days after objection | Add second 10/11-day boundary and no-application/late-application tests |
@@ -27,6 +27,7 @@
 - Rule 29(1)(d): where parties cannot agree, a party applies and the court declares pleadings closed.
 - Rule 29(2)(a): registrar informs all parties of allocated trial dates.
 - Rule 29(2)(b): party who applied for the trial date delivers notice to all other parties within 10 court days after registrar notification; the date clock is executable.
+- Rule 28(5) now has direct theorem witnesses that no written objection plus expiry deems consent, and that an unexpired objection period cannot yet deem consent.
 - Outstanding: independent witnesses for all four closure routes, written-agreement filing failure, 10/11-day notice boundary, and date/calendar continuity.
 
 ## Rule 30 — Irregular proceedings (source lines 2076–2113)
