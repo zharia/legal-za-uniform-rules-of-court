@@ -2497,19 +2497,77 @@ structure Rule64ACriminalArchiveScope where
   thirtyYearsElapsedAfterDisposal : Prop
   transferToArchivesDepotUnderArchivesActSection5 : Prop
 
-def Rule64ACriminalArchiveTransferCompliant
+/-- The mandatory transfer trigger is confined to minutes of evidence or
+    proceedings in a criminal case, after disposal, once 30 years have elapsed. -/
+def Rule64ATransferRequired
     (r : Rule64ACriminalArchiveScope) : Prop :=
   r.recordIsMinuteOfEvidenceOrProceedingsInCriminalCase ∧
-    (r.criminalProceedingsDisposed ∧ r.thirtyYearsElapsedAfterDisposal →
-      r.transferToArchivesDepotUnderArchivesActSection5)
+    r.criminalProceedingsDisposed ∧ r.thirtyYearsElapsedAfterDisposal
+
+/-- Compliance requires transfer whenever the complete statutory trigger is met.
+    Records outside the defined class, undisposed cases, and periods under 30
+    years do not activate this Rule 64A duty. -/
+def Rule64ACriminalArchiveTransferCompliant
+    (r : Rule64ACriminalArchiveScope) : Prop :=
+  Rule64ATransferRequired r →
+    r.transferToArchivesDepotUnderArchivesActSection5
 
 theorem rule64a_criminal_minutes_transfer_after_thirty_years
     (r : Rule64ACriminalArchiveScope)
     (h : Rule64ACriminalArchiveTransferCompliant r)
+    (hscope : r.recordIsMinuteOfEvidenceOrProceedingsInCriminalCase)
     (hdisposed : r.criminalProceedingsDisposed)
     (h30 : r.thirtyYearsElapsedAfterDisposal) :
     r.transferToArchivesDepotUnderArchivesActSection5 :=
-  h.2 ⟨hdisposed, h30⟩
+  h ⟨hscope, hdisposed, h30⟩
+
+example : Rule64ATransferRequired
+    ({ recordIsMinuteOfEvidenceOrProceedingsInCriminalCase := True
+       criminalProceedingsDisposed := True
+       thirtyYearsElapsedAfterDisposal := True
+       transferToArchivesDepotUnderArchivesActSection5 := False } :
+       Rule64ACriminalArchiveScope) := by
+  simp [Rule64ATransferRequired]
+
+example : ¬ Rule64ATransferRequired
+    ({ recordIsMinuteOfEvidenceOrProceedingsInCriminalCase := True
+       criminalProceedingsDisposed := True
+       thirtyYearsElapsedAfterDisposal := False
+       transferToArchivesDepotUnderArchivesActSection5 := False } :
+       Rule64ACriminalArchiveScope) := by
+  simp [Rule64ATransferRequired]
+
+example : ¬ Rule64ATransferRequired
+    ({ recordIsMinuteOfEvidenceOrProceedingsInCriminalCase := False
+       criminalProceedingsDisposed := True
+       thirtyYearsElapsedAfterDisposal := True
+       transferToArchivesDepotUnderArchivesActSection5 := False } :
+       Rule64ACriminalArchiveScope) := by
+  simp [Rule64ATransferRequired]
+
+example : ¬ Rule64ATransferRequired
+    ({ recordIsMinuteOfEvidenceOrProceedingsInCriminalCase := True
+       criminalProceedingsDisposed := False
+       thirtyYearsElapsedAfterDisposal := True
+       transferToArchivesDepotUnderArchivesActSection5 := False } :
+       Rule64ACriminalArchiveScope) := by
+  simp [Rule64ATransferRequired]
+
+example : Rule64ACriminalArchiveTransferCompliant
+    ({ recordIsMinuteOfEvidenceOrProceedingsInCriminalCase := True
+       criminalProceedingsDisposed := True
+       thirtyYearsElapsedAfterDisposal := False
+       transferToArchivesDepotUnderArchivesActSection5 := False } :
+       Rule64ACriminalArchiveScope) := by
+  simp [Rule64ACriminalArchiveTransferCompliant, Rule64ATransferRequired]
+
+example : ¬ Rule64ACriminalArchiveTransferCompliant
+    ({ recordIsMinuteOfEvidenceOrProceedingsInCriminalCase := True
+       criminalProceedingsDisposed := True
+       thirtyYearsElapsedAfterDisposal := True
+       transferToArchivesDepotUnderArchivesActSection5 := False } :
+       Rule64ACriminalArchiveScope) := by
+  simp [Rule64ACriminalArchiveTransferCompliant, Rule64ATransferRequired]
 
 structure Rule66WritPrescriptionStatus where
   writIssuedForJudgment : Prop
@@ -2569,17 +2627,6 @@ structure LegalAidSecurityPosition where
 
 def ExemptFromOpposingPartySecurity (s : LegalAidSecurityPosition) : Prop :=
   s.legalAidByStatutoryBoard ∧ ¬ s.courtDirectsSecurityDespiteLegalAid
-
-/-! ## Rule 64A — archival transfer of criminal records -/
-
-structure CriminalRecordArchivalTransfer where
-  criminalProceedingsDisposed : Prop
-  yearsAfterDisposal : Nat
-  transferredToArchivesDepot : Prop
-
-def RequiredCriminalRecordTransfer (r : CriminalRecordArchivalTransfer) : Prop :=
-  r.criminalProceedingsDisposed ∧ r.yearsAfterDisposal ≥ 30 →
-    r.transferredToArchivesDepot
 
 /-! ## Rule 71 — repeal and scheduled preservation -/
 
