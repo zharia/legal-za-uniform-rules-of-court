@@ -863,3 +863,8 @@ The Rule 39 audit corrected the discretionary onus ruling, split-onus sequence a
 
 
 Rule 39 source-bound corrections passed Lean in [run #52433462766](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52433462766). The 266-reference provenance refresh passed in Pages run #52433576900. Rule 39 remains partial pending the remaining edge cases and full audit of all subrules; the model is not certified complete.
+
+
+## Rule 40 indigent-litigant lifecycle and costs waterfall — 29 December 2026
+
+Corrected the mandatory registrar referral, advocate nomination/acting chain, discretionary replacement nomination, roster-rotation qualification, practitioner gratuitous duty and judge-leave restriction, opponent's application right, and optional fee inclusion with sheriff-first/taxed-practitioner/pro-rata payment order. Added the full Rule 40(2) three-document gate for fee-free process. Sole source: `Uniform-Rules-of-Court.md:3569–3659`. Validation pending.
