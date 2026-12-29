@@ -4737,7 +4737,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 54(5) — Circuit Court registrar-office exception
 
 **Declarations:** 1  
-**Rule/source references:** GN R.7531/2026, GG 54757, Rule 54(5), as recorded in the repository's current Rule 54 source baseline.
+**Rule/source references:** [repository Rule 54 primary-source proof note](CURRENT_RULE_SOURCE_BASELINE.md#rule-54-primary-source-proof-note), recording GN R.7531/2026, GG 54757, Rule 54(5).
 
 - def rule54CircuitCourtSubpoenaFixture (L21555)
 
