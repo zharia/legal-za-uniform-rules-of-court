@@ -3797,8 +3797,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule7_state_attorney_exemption_satisfies_appeal_power_gate (L18752)
 - theorem rule7_dispute_requires_person_acting_for_party (L18745)
 ### lean/RuleSpecificModels.lean — Rule 19 — notice of intention to defend
-**Declarations:** 16  
+**Declarations:** 22  
 **Rule/source references:** [Rule 19, source transcription lines 1721–1783](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1721-L1783); [Rule 1 court-day definition, lines 310–357](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L310-L357).
+- structure Rule19CalendarDay (L18758)
+- def Rule19VacationDay (L18765)
+- def Rule19CountableCourtDay (L18769)
+- def countRule19NoticeDays (L18775)
+- def Rule19OrdinaryNoticeWithinTenDays (L18778)
+- def rule19ExampleCalendarWindow (L18781)
 - structure Rule19NoticeToDefend (L18790)
 - def Rule19OrdinaryNoticeCompliant (L18819)
 - def Rule19StateNoticeCompliant (L18824)
