@@ -2005,3 +2005,6 @@ The Rule 38 witness subpoena predicate omitted issue from the registrar's office
 
 
 - [x] Rule 38 document and thing production predicates now enforce the registrar's mandatory protection when privilege is claimed: inspection/copying/photographing must not be permitted. The privilege route no longer merely bypasses the 10-day production steps without recording the registrar's duty. Added positive document-privilege and negative thing-privilege regressions. No named declarations added; inventory remains 3,018. Code commit `c9b9768ccd48a987da2fea7bdc0d1d9ff8349434`; provenance refreshed in `488a8c5c50a2de99a8a7b182987b41b21a1864b8`. Validation pending.
+
+
+- [x] Rule 38 privilege handling passed Lean in [run #52419350766](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419350766), commit `c9b9768ccd48a987da2fea7bdc0d1d9ff8349434`. The refreshed 659-row RuleSpecificModels provenance check passed in [run #52419373346](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419373346), commit `488a8c5c50a2de99a8a7b182987b41b21a1864b8`; the source baseline, semantic register, matrix and boundary checks are running.
