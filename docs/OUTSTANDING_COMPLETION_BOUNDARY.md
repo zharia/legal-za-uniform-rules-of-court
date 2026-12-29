@@ -688,3 +688,6 @@ Rule 1B(7)'s per-segment size invariant passed Lean in [run #52416015522](https:
 
 
 The Rule 1B(6) hard-copy predicate also enforces consistency between the scanned/uploaded state and e-Justice filing state, with a negative test for contradiction. Required hard copies must be uploaded; uploaded copies trigger party custody/production and court-file requirements. No new declaration; inventory remains 3,018. Code commit `ea655d12606d082734181cf06f06bb32ee107e42`; provenance refreshed. Validation pending.
+
+
+Rule 1B(6)(a)–(d) hard-copy duty separation passed Lean and unfinished-proof checks in [run #52416196611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416196611), commit `d33c760d462f75c6d5bf3c8a93ebf4e08b7851fe`. Provenance, source baseline and semantic register Pages checks passed in runs #52416214980, #52416238809 and #52416245680. The subsequent scanned/uploaded-state equivalence invariant remains under validation.
