@@ -5461,9 +5461,21 @@ inductive Rule54IndictmentIssuer2026
   | privateProsecutorLegalRepresentative
   deriving DecidableEq, Repr
 
+/-- Rule 54(3)–(4) separately authorises the DPP, another prosecutor, or that
+    prosecutor's legal representative to endorse the trial notice and deliver
+    the writ, indictment and notice to the sheriff. This actor is not identical
+    by definition to the Rule 54(1) writ issuer. -/
+inductive Rule54NoticeAndDeliveryActor2026
+  | directorOfPublicProsecutions
+  | otherProsecutor
+  | otherProsecutorLegalRepresentative
+  deriving DecidableEq, Repr
+
 structure Rule54IndictmentProcess2026 where
   indictmentPresented : Prop
-  issuer : Rule54IndictmentIssuer2026
+  writIssuer : Rule54IndictmentIssuer2026
+  trialNoticeIssuer : Rule54NoticeAndDeliveryActor2026
+  sheriffDeliveryIssuer : Rule54NoticeAndDeliveryActor2026
   writIssued : Prop
   writDirectedToSheriff : Prop
   noticeOfTrialEndorsedOrAnnexed : Prop
@@ -5482,11 +5494,11 @@ def ValidRule54IndictmentProcess2026
       p.writIndictmentAndNoticeDeliveredToSheriff ∧
       p.copiesForEachAccused ∧
       (p.privateProsecution →
-        ((p.issuer = .privateProsecutor ∨
-          p.issuer = .privateProsecutorLegalRepresentative) ∧
+        ((p.writIssuer = .privateProsecutor ∨
+          p.writIssuer = .privateProsecutorLegalRepresentative) ∧
           p.privateProsecutionServiceCostsPaidToSheriff)) ∧
       (¬ p.privateProsecution →
-        p.issuer = .directorOfPublicProsecutions))
+        p.writIssuer = .directorOfPublicProsecutions))
 
 inductive Rule54SubpoenaIssuer2026
   | directorOfPublicProsecutions
@@ -14742,5 +14754,42 @@ example : ¬ ValidRule54CriminalSubpoena2026
        audiovisualCoordinatorContactIncluded := False
        proofOfLinkAndAnyResponseSubmitted := True } : Rule54CriminalSubpoena2026) := by
   simp [ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 54(1), (3)–(4) distinct prosecutorial actors — GN R.7531/2026 -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidRule54IndictmentProcess2026
+    ({ indictmentPresented := True
+       writIssuer := .directorOfPublicProsecutions
+       trialNoticeIssuer := .otherProsecutor
+       sheriffDeliveryIssuer := .otherProsecutorLegalRepresentative
+       writIssued := True
+       writDirectedToSheriff := True
+       noticeOfTrialEndorsedOrAnnexed := True
+       noticeSpecifiesCourtSessionAndTime := True
+       writIndictmentAndNoticeDeliveredToSheriff := True
+       copiesForEachAccused := True
+       privateProsecution := False
+       privateProsecutionServiceCostsPaidToSheriff := False } : Rule54IndictmentProcess2026) := by
+  simp [ValidRule54IndictmentProcess2026]
+
+example : ValidRule54IndictmentProcess2026
+    ({ indictmentPresented := True
+       writIssuer := .privateProsecutor
+       trialNoticeIssuer := .otherProsecutor
+       sheriffDeliveryIssuer := .directorOfPublicProsecutions
+       writIssued := True
+       writDirectedToSheriff := True
+       noticeOfTrialEndorsedOrAnnexed := True
+       noticeSpecifiesCourtSessionAndTime := True
+       writIndictmentAndNoticeDeliveredToSheriff := True
+       copiesForEachAccused := True
+       privateProsecution := True
+       privateProsecutionServiceCostsPaidToSheriff := True } : Rule54IndictmentProcess2026) := by
+  simp [ValidRule54IndictmentProcess2026]
 
 end SouthAfricanUniformRules
