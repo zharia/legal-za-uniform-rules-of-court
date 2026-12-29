@@ -20,7 +20,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 4 | Service | 461 | Existing model plus clause-specific Rule 4 service, proof, foreign-route and incoming-request structures; Lean validation and provenance reconciliation pending |
 | 4A | Delivery of documents and notices | 739 | Partial model |
 | 5 | Edictal citation | 766 | Clause-specific Rule5(1)–(3) application and hearing-route model; build, adversarial tests and provenance pending |
-| 6 | Applications | 792 | Partial model |
+| 6 | Applications | 792 | Existing broad model plus clause-specific urgent ex parte, Master/Rule 57, strike-out and State-period refinements; validation pending |
 | 7 | Power of attorney | 1019 | Partial power-of-attorney authority and appeal filing model |
 | 8 | Provisional sentence | 1061 | Partial Rule8 provisional sentence model |
 | 9 | Repealed | 1128 | Repealed by GN 992, G. 35932, effective 1 January 2013 |
