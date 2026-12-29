@@ -12793,6 +12793,56 @@ theorem rule66_writ_requires_no_renewal_before_full_satisfaction
     ¬ w.judgmentSatisfiedInFull ∧ w.executionConsistentWithPrescriptionAct :=
   ⟨h.2.1, h.2.2⟩
 
+/-! ## Rule 67 — current registrar certificate and order-copy fees -/
+
+inductive Rule67CurrentFeeItem where
+  | registrarCertificateOnCertifiedCopy
+  | registrarOrderCopyA4PageOrPart
+  deriving DecidableEq, Repr
+
+def rule67CurrentFeePerUnitCents : Rule67CurrentFeeItem → Nat
+  | .registrarCertificateOnCertifiedCopy => 200
+  | .registrarOrderCopyA4PageOrPart => 220
+
+structure Rule67CurrentFeeClaim where
+  item : Rule67CurrentFeeItem
+  units : Nat
+  amountCents : Nat
+
+def Rule67CurrentFeeClaimCompliant (claim : Rule67CurrentFeeClaim) : Prop :=
+  claim.units > 0 ∧
+    claim.amountCents = claim.units * rule67CurrentFeePerUnitCents claim.item
+
+theorem rule67_current_fee_rates_are_source_exact :
+    rule67CurrentFeePerUnitCents .registrarCertificateOnCertifiedCopy = 200 ∧
+    rule67CurrentFeePerUnitCents .registrarOrderCopyA4PageOrPart = 220 := by
+  decide
+
+example : Rule67CurrentFeeClaimCompliant
+    { item := .registrarCertificateOnCertifiedCopy
+      units := 3
+      amountCents := 600 } := by
+  decide
+
+example : Rule67CurrentFeeClaimCompliant
+    { item := .registrarOrderCopyA4PageOrPart
+      units := 4
+      amountCents := 880 } := by
+  decide
+
+example : ¬ Rule67CurrentFeeClaimCompliant
+    { item := .registrarOrderCopyA4PageOrPart
+      units := 2
+      amountCents := 439 } := by
+  decide
+
+example : ¬ Rule67CurrentFeeClaimCompliant
+    { item := .registrarCertificateOnCertifiedCopy
+      units := 0
+      amountCents := 0 } := by
+  decide
+
+
 structure Rule67ACostsAwardAndTaxation where
   courtHasAwardedCosts : Prop
   partyPartyFeesTaxedUnderRules69And70 : Prop
