@@ -15917,6 +15917,7 @@ structure Rule69AdvocateTariffApplication where
   scaleBSelected : Prop
   scaleCSelected : Prop
   scaleQuarterHourFeeCents : Nat
+  trialAppearanceDayFee : Prop
   unopposedApplicationAppearance : Prop
   minimumOneHourCharged : Prop
   opposedApplicationFirstDayFee : Prop
@@ -15952,7 +15953,10 @@ def Rule69ScaleFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
         a.scaleQuarterHourFeeCents = 112500))
 
 def Rule69AppearanceFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
-  (a.unopposedApplicationAppearance → a.minimumOneHourCharged) ∧
+  (a.trialAppearanceDayFee →
+      a.trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearance) ∧
+    (a.unopposedApplicationAppearance →
+      (a.minimumOneHourCharged ∧ a.workChargedByQuarterHour)) ∧
     (a.opposedApplicationFirstDayFee →
       a.trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearance) ∧
     (a.subsequentOpposedDaysChargedByQuarterHour → a.workChargedByQuarterHour) ∧
@@ -15986,6 +15990,17 @@ theorem rule69_multiple_appearing_practitioners_require_court_authorisation
     a.courtAuthorisesMultiplePractitioners :=
   (h hmultiple).1
 
+theorem rule69_item_three_work_requires_quarter_hour
+    (a : Rule69AdvocateTariffApplication)
+    (h : Rule69AppearanceFeeCompliant a)
+    (hwork : a.preparationBeforeHearing ∨
+      a.preTrialOrCaseManagementConference ∨
+      a.draftingOrSettingAffidavitsPleadingsHeadsOrOtherNecessaryDocuments ∨
+      a.necessaryConsultation ∨ a.necessaryPerusal ∨
+      a.inspectionInLocoInSituOrOtherwise) :
+    a.workChargedByQuarterHour :=
+  h.2.2.2.2 hwork
+
 theorem rule69_claimed_reservation_fee_requires_charge_and_within_seven_days
     (a : Rule69AdvocateTariffApplication)
     (h : Rule69ReservationFeeCompliant a)
@@ -16010,6 +16025,7 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     scaleBSelected := False
     scaleCSelected := False
     scaleQuarterHourFeeCents := 0
+    trialAppearanceDayFee := False
     unopposedApplicationAppearance := False
     minimumOneHourCharged := False
     opposedApplicationFirstDayFee := False
@@ -16029,6 +16045,25 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     courtDaysBeforeSetDown := 0
     reservationFeeCents := 0
     firstDayFeeCents := 0 }
+
+example : Rule69AppearanceFeeCompliant
+    { rule69ReservationFeeFixture with
+      trialAppearanceDayFee := True
+      trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearance := True } := by
+  simp [Rule69AppearanceFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69AppearanceFeeCompliant
+    { rule69ReservationFeeFixture with
+      trialAppearanceDayFee := True
+      trialAppearanceDayFeeIncludesPreparationConsultationAndSameDayAppearance := False } := by
+  simp [Rule69AppearanceFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69AppearanceFeeCompliant
+    { rule69ReservationFeeFixture with
+      unopposedApplicationAppearance := True
+      minimumOneHourCharged := True
+      workChargedByQuarterHour := False } := by
+  simp [Rule69AppearanceFeeCompliant, rule69ReservationFeeFixture]
 
 example : Rule69AppearanceFeeCompliant
     { rule69ReservationFeeFixture with
