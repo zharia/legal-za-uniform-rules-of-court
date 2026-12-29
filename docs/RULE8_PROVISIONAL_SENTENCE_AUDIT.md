@@ -1,57 +1,41 @@
 # Rule 8 — provisional sentence: clause-closure and source-proof audit
 
 **Audit date:** 29 December 2026  
-**Controlling text:** `Uniform-Rules-of-Court.md`, “Rule 8 — Provisional sentence” (lines 1061–1127).  
-**Source boundary:** this audit uses only the Rule 8 transcription and inline amendment annotations in the supplied Uniform Rules source document. The Right of Appearance in Courts Act, 1995 and Rule 17 are retained as references named by Rule 8; no substantive contents of those instruments are imported.
+**Controlling source:** `Uniform-Rules-of-Court.md`, Rule 8(1)–(11), lines 1061–1127.  
+**Source restriction:** only the Rule 8 transcription and its inline amendment annotations in that document are used. The Right of Appearance in Courts Act and Rule 17 are represented as named cross-references only; their contents are not imported.
 
-## Disposition
+## Clause-by-clause register
 
-**Status: Partial.** Rule 8 has extensive clause-level predicates and an integrated `Rule8IntegratedCase` model. It covers the Form 3 summons, registrar issuance, Rule 17 cross-reference, founding documents, set-down, defendant response, admission, signature evidence, judicial discretion, refusal, security, principal-case entry and finality. The principal residual risk is model duplication: several early Rule8-specific structures overlap with the later canonical integrated model. The audit requires one authoritative semantic path and explicit source-to-predicate coverage.
-
-## Clause-by-clause closure register
-
-| Clause | Source requirements | Current model / closure work |
+| Clause | Source requirement | Model status / remaining proof |
 |---|---|---|
-| 8(1) | Where law permits provisional sentence, Form 3-like summons calls for payment or appearance to admit/deny liability; appearance date at least 10 days after service; defendant may appear personally, by counsel or by an attorney with the stated right of appearance | Existing `ProvisionalSentenceSummons` and `Rule8DefendantResponse` model eligibility, Form 3, 10-day interval and qualified appearance. Explicitly model the summons' pay-or-appear alternatives and preserve the Right of Appearance Act as a named cross-reference only. |
-| 8(2) | Summons issued by registrar; Rule 17(3) and (4) apply mutatis mutandis | Existing issuance and integrated coherence predicates. Verify both Rule 17 subrules remain separate and do not import their contents beyond the Rule 17 source material already documented. |
-| 8(3) | Copies of all documents founding the claim annexed and served with summons | Existing copy/annex/service predicates. Ensure “all” is represented without an unstated document-count limit. |
-| 8(4) | Plaintiff sets down before noon on court day but one preceding hearing | Existing plaintiff set-down predicate; add exact noon/court-day boundary witnesses if not already present. |
-| 8(5) | Defendant appears to admit/deny; may deliver affidavit setting out grounds disputing liability by noon on court day but one before appearance; plaintiff receives reasonable opportunity to reply | Existing defendant response and defence predicates. Preserve the discretionary “may” and the separate reply-opportunity condition. |
-| 8(6) | Court may give final judgment if liability admitted at hearing or prior admission filed with registrar, signed by defendant and witnessed by attorney acting for defendant and not opposite party, or otherwise verified by affidavit | Existing admission model has both routes and the witness/affidavit alternative; verify prior admission is actually filed and signed. Court power remains discretionary. |
-| 8(7) | Court may hear oral evidence on authenticity of defendant/agent signature or authority of agent | Existing signature-evidence and oral-evidence discretion models; ensure issue and election are distinct and not mandatory. |
-| 8(8) | If provisional sentence refused, court may order plea within stated time and make just costs order; ordinary pleading/trial rules thereafter apply mutatis mutandis | Existing refusal model; preserve discretionary plea/costs orders and the Rule-text cross-reference. |
-| 8(9) | On demand, plaintiff furnishes security de restituendo satisfactory to registrar against payment of amount due under judgment | Existing security-demand model; test demand, payment and registrar satisfaction as separate conditions. |
-| 8(10) | Entry into principal case only after judgment amount and taxed costs paid, or plaintiff fails to furnish due security under (9) on demand | Existing principal-case gateway explicitly separates payment from security-default route; ensure security failure cannot be inferred without demand. |
-| 8(11) | Entitled defendant wishing to enter principal case gives notice within two months of provisional sentence; summons deemed combined summons; plea within 10 days thereafter; failure of notice or plea makes sentence ipso facto final and security lapses | Existing principal-case sequence model and integrated coherence predicates; verify both deadline boundaries and finality/security-lapse consequences. |
+| 8(1) | Form 3 summons; call to pay or otherwise appear personally/counsel/qualified attorney; appearance day at least 10 days after service; admit or deny liability | Existing models cover Form 3, eligibility, ten-day period, payment/appearance call and appearance capacity. Integrate call/appearance with summons and prove conditional appearance route. |
+| 8(2) | Registrar issues summons; Rule 17(3) and (4) apply mutatis mutandis | Existing issuance model records both. Rule 17 remains a cross-reference; do not import its content. |
+| 8(3) | Copies of all claim-founding documents annexed and served with summons | Existing issuance and integrated coherence model; add negative witnesses for each omitted document/annexure/service condition. |
+| 8(4) | Plaintiff sets down before noon on the court day but one preceding hearing | Existing set-down model; prove noon boundary and preceding-court-day semantics without substituting calendar-day arithmetic. |
+| 8(5) | Defendant may appear in stated capacities, admit/deny, and may deliver a grounds affidavit by noon on the court day but one preceding appearance; plaintiff receives reasonable reply opportunity | Existing response and integrated models; affidavit remains optional and reply opportunity conditional on delivery. Add boundary/negative tests. |
+| 8(6) | Final judgment may follow admission at hearing, or prior registrar-filed signed admission witnessed by defendant's attorney not acting for opposite party, or if not so witnessed, verified by affidavit | Existing admission model; add branch tests rejecting unwitnessed and unaffidavited admission and opposing-party attorney witness. |
+| 8(7) | Court may hear oral evidence on authenticity of defendant/agent signature or authority of agent | Canonical model correctly treats this as discretionary. A legacy predicate incorrectly makes election a compliance requirement whenever an issue exists; correction recorded below. |
+| 8(8) | If provisional sentence refused, court may order plea within stated time and may make just costs order; subsequent pleading/trial rules apply mutatis mutandis | Existing refusal model captures discretionary plea/costs and stated time. Add permission/conditionality tests; preserve cross-reference identity only. |
+| 8(9) | On defendant's demand, plaintiff furnishes security de restituendo satisfactory to registrar against payment under judgment | Existing security-demand model; add negative test absent demand and ensure registrar satisfaction is explicit. |
+| 8(10) | Entry into principal case only after payment of judgment and taxed costs, or plaintiff's failure on demand to furnish security | Existing gateway and integrated case; verify both branches and reject partial payment/security not demanded. |
+| 8(11) | Entitled and wishing defendant gives notice within two months; summons becomes combined summons; plea within 10 days thereafter; failure of either makes provisional sentence ipso facto final and plaintiff security lapses | Existing sequence model; add exact boundary and independent default-branch tests, and ensure only an entitled/wishing defendant enters. |
 
-## Canonical-model and duplication audit
+## Specific semantic correction
 
-The source contains multiple generations of Rule 8 declarations. The integrated model uses `ProvisionalSentenceSummons`, `Rule8IssuanceAndDocuments`, `Rule8PlaintiffSetDown`, `Rule8DefendantResponse`, `ProvisionalSentenceDefence`, `ProvisionalSentenceAdmission`, `ProvisionalSentenceSignatureEvidence`, `ProvisionalSentenceRefusal`, `Rule8RestitutionSecurityDemand`, `Rule8PrincipalCaseGateway`, `Rule8PrincipalCasePleadingSequence` and `PrincipalCaseEntry`. Earlier declarations such as `Rule8ProvisionalSentenceSummons`, `Rule8SetDownAndDefence`, `Rule8AdmissionForFinalJudgment` and `Rule8RefusalAndSecurity` overlap these components. They must either be explicitly classified as legacy/non-canonical or consolidated without losing any source-backed semantics. No result may rely on conflicting duplicate predicates.
+The legacy `Rule8CourtMayHearOralEvidence` predicate required the court to elect to hear evidence whenever signature or authority was disputed. That converts a permission into a duty. It has been changed to represent the source's permission gateway; the separate canonical `MayHearRule8OralEvidence` records the court's election where it exercises that power.
 
-## Source/version proof
+## Source/version proof boundary
 
-The Rule 8 transcription contains amendment annotations for subrules (1), (5), (6), (7), (10) and (11). These identify instrument references and effective dates but do not, by themselves, prove Gazette page wording or historical versions. Reconcile only against the repository's documented Uniform Rules source records. The Right of Appearance in Courts Act and Rule 17 are named cross-references; their substantive contents are not imported from outside the documented corpus.
+Rule 8(1), (5), (6), (7), (10) and (11) carry inline amendment annotations in the supplied transcription. Those annotations identify instruments and dates but do not themselves establish Gazette page text or complete historical versions. No outside Gazette, Act, case, commentary or web source has been added. The Right of Appearance in Courts Act and Rule 17 remain opaque named cross-references.
 
 ## Acceptance gates
 
-1. One canonical integrated Rule 8 semantic model; duplicate/legacy declarations explicitly classified or consolidated.
-2. Complete subrule-to-predicate mapping for 8(1)–(11), including the discretionary powers and all conditional gateways.
-3. Positive, negative and boundary witnesses for 10 days, noon set-down/affidavit deadlines, admission witness/affidavit routes, security demand, payment, two-month notice, 10-day plea and ipso facto finality.
-4. Exact declaration-to-clause provenance and version qualification.
-5. Integrated Lean build, unfinished-proof/axiom guard, provenance guard and Pages/source checks.
-6. Rule 8 remains **Partial** until every gate is evidenced.
+1. Integrated summons-call and appearance semantics.
+2. Correct discretionary semantics for Rule 8(7).
+3. Positive, negative and boundary witnesses for temporal, filing, admission, security and principal-case branches.
+4. Clause-to-predicate provenance for Rules 8(1)–(11).
+5. Amendment/version proof limited to the repository's documented corpus.
+6. Integrated Lean build, unfinished-proof/axiom guard, provenance and Pages checks.
+7. Independent source-to-model review.
 
-## Outstanding tasks
-
-- Add the explicit summons pay-or-appear alternative and separate appearance capacities.
-- Audit and classify overlapping legacy structures; ensure the integrated case is the only authoritative Rule 8 aggregate.
-- Add precise boundary witnesses for all deadlines and the security/entry/finality alternatives.
-- Verify coherence between admission, refusal, oral-evidence, security and principal-case components.
-- Complete source-page/version proof and independent review using only the documented source corpus.
-
-
-## Executable refinement — 29 December 2026
-
-A new canonical integrated component now explicitly models the Rule 8(1) summons call for payment of the claimed amount or, failing payment, appearance to acknowledge or contest liability. The defendant appearance route is typed as personal appearance, counsel, or an attorney with the right of appearance specified by the Rule's statutory cross-reference. The new components are included in `Rule8IntegratedCase`, and coherence links the typed appearance to the response model.
-
-The initial build was blocked by the repository's proof-placeholder grep matching the ordinary word “admit” in a new comment. The comment was rephrased; the corrected integrated Lean build and unfinished-proof/axiom guard passed in [run #52604293787](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52604293787), commit `b544b85495b4dc9863095ca72e3dce0c3d4849d1`. The 3,594-declaration provenance/Pages check passed in [run #52604783062](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52604783062). The Right of Appearance in Courts Act is not imported. Earlier parallel Rule 8 declarations remain classified as legacy/overlapping until consolidation is completed.
+**Status: Partial.** The model is broad and integrated, but these gates remain open.
