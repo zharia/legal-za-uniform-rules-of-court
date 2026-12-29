@@ -43,6 +43,10 @@ Rule 12's existing model covers eligibility, notice to all parties, application 
 
 Rule 13 has a clause-level audit in [RULE13_THIRD_PARTY_PROCEDURE_AUDIT.md](RULE13_THIRD_PARTY_PROCEDURE_AUDIT.md). The model now distinguishes the third-party pleadings bundle from copies without pleadings, requires immediate issuer notification, preserves unraised-ground rights, and uses the source's generic pleading/summonses cross-reference. The integrated build and provenance validation are pending. Rule 13 remains Partial pending complete branch tests and source/version proof.
 
+## Rule 14 entity proceedings — current closure boundary
+
+Rule 14 has a clause-level audit in [RULE14_ENTITY_PROCEEDINGS_AUDIT.md](RULE14_ENTITY_PROCEEDINGS_AUDIT.md). The model now enforces entity-kind consistency, completed execution against entity assets and an unpaid balance before private execution, identified persons in dissolution/discontinuance continuation, and the precise Rule 21(4) cross-reference scope. The integrated build and provenance validation are pending. Rule 14 remains Partial.
+
 ## Formalisation-first execution boundary
 
 The programme's golden path is completion of the executable formalisation. M0 is a minimum viable scope/source baseline, not a requirement to exhaustively fact-check every historical Gazette statement before Lean implementation can advance. Modelling proceeds against the available controlling working text; uncertainty is isolated to the affected predicate or version and expressed explicitly. Historical instrument reconstruction, local-circuit completeness and page-image audits remain bounded supporting tasks and later independent-audit work. They do not hold unrelated Rules hostage.
