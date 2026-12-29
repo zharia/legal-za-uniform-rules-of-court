@@ -685,3 +685,6 @@ The hard-copy model now separates (a) scan/upload when a hard copy is required f
 
 
 Rule 1B(7)'s per-segment size invariant passed Lean in [run #52416015522](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52416015522), commit `ce5e8ccb8ef651a5aaea65a58b330bfe7d1ab87c`. Provenance/source consistency and the subsequent source baseline, semantic register, matrix and boundary Pages checks all passed in runs #52416032362, #52416050524, #52416057099, #52416063559 and #52416077191. Rule 1B(6) hard-copy trigger separation remains under validation.
+
+
+The Rule 1B(6) hard-copy predicate also enforces consistency between the scanned/uploaded state and e-Justice filing state, with a negative test for contradiction. Required hard copies must be uploaded; uploaded copies trigger party custody/production and court-file requirements. No new declaration; inventory remains 3,018. Code commit `ea655d12606d082734181cf06f06bb32ee107e42`; provenance refreshed. Validation pending.
