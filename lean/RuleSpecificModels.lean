@@ -9251,9 +9251,11 @@ def Rule29TrialNoticeDateTimely
   | none => false
 
 structure Rule29PleadingsClosureFacts where
-  partiesJoinedIssueWithoutNewMatter : Prop
+  partiesJoinedIssue : Prop
+  noNewMatterAlleged : Prop
   noFurtherPleadingDeliveredAfterJoinder : Prop
-  lastDayForFurtherPleadingElapsedWithoutFiling : Prop
+  lastDayAllowedForFurtherPleadingHasElapsed : Prop
+  furtherPleadingNotFiled : Prop
   writtenAgreementThatPleadingsClosed : Prop
   writtenAgreementFiledWithRegistrar : Prop
   partiesUnableToAgreeOnClosure : Prop
@@ -9267,8 +9269,9 @@ structure Rule29PleadingsClosureFacts where
   applicantDeliversTrialSetDownNoticeToAllParties : Prop
 
 def Rule29PleadingsClosed (p : Rule29PleadingsClosureFacts) : Prop :=
-  (p.partiesJoinedIssueWithoutNewMatter ∧ p.noFurtherPleadingDeliveredAfterJoinder) ∨
-    p.lastDayForFurtherPleadingElapsedWithoutFiling ∨
+  (p.partiesJoinedIssue ∧ p.noNewMatterAlleged ∧
+      p.noFurtherPleadingDeliveredAfterJoinder) ∨
+    (p.lastDayAllowedForFurtherPleadingHasElapsed ∧ p.furtherPleadingNotFiled) ∨
     (p.writtenAgreementThatPleadingsClosed ∧ p.writtenAgreementFiledWithRegistrar) ∨
     (p.partiesUnableToAgreeOnClosure ∧ p.partyAppliesForClosureOrder ∧
       p.courtDeclaresPleadingsClosed)
@@ -9287,16 +9290,18 @@ def Rule29WrittenAgreementClosureCompliant
 
 theorem rule29_joinder_without_new_matter_and_without_further_pleading_closes_pleadings
     (p : Rule29PleadingsClosureFacts)
-    (hjoined : p.partiesJoinedIssueWithoutNewMatter)
+    (hjoined : p.partiesJoinedIssue)
+    (hnoNewMatter : p.noNewMatterAlleged)
     (hnofurther : p.noFurtherPleadingDeliveredAfterJoinder) :
     Rule29PleadingsClosed p :=
-  Or.inl ⟨hjoined, hnofurther⟩
+  Or.inl ⟨hjoined, hnoNewMatter, hnofurther⟩
 
 theorem rule29_expired_unfiled_replication_or_subsequent_pleading_closes_pleadings
     (p : Rule29PleadingsClosureFacts)
-    (hexpired : p.lastDayForFurtherPleadingElapsedWithoutFiling) :
+    (hexpired : p.lastDayAllowedForFurtherPleadingHasElapsed)
+    (hnotfiled : p.furtherPleadingNotFiled) :
     Rule29PleadingsClosed p :=
-  Or.inr (Or.inl hexpired)
+  Or.inr (Or.inl ⟨hexpired, hnotfiled⟩)
 
 theorem rule29_filed_written_agreement_closes_pleadings
     (p : Rule29PleadingsClosureFacts)
@@ -9350,6 +9355,83 @@ example : Rule29TrialNoticeDateTimely
 example : Rule29TrialNoticeDateTimely
     { year := 2026, month := 2, day := 2 }
     { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
+
+def rule29PleadingsOpenFixture : Rule29PleadingsClosureFacts :=
+  { partiesJoinedIssue := False
+    noNewMatterAlleged := False
+    noFurtherPleadingDeliveredAfterJoinder := False
+    lastDayAllowedForFurtherPleadingHasElapsed := False
+    furtherPleadingNotFiled := False
+    writtenAgreementThatPleadingsClosed := False
+    writtenAgreementFiledWithRegistrar := False
+    partiesUnableToAgreeOnClosure := False
+    partyAppliesForClosureOrder := False
+    courtDeclaresPleadingsClosed := False
+    trialDateAllocatedByRegistrar := False
+    registrarInformsAllParties := False
+    partyAppliedForTrialDate := False
+    registrarNotificationDate := { year := 2026, month := 2, day := 2 }
+    trialSetDownNoticeDeliveryDate := { year := 2026, month := 2, day := 2 }
+    applicantDeliversTrialSetDownNoticeToAllParties := False }
+
+example : ¬ Rule29PleadingsClosed
+    { rule29PleadingsOpenFixture with
+      partiesJoinedIssue := True
+      noNewMatterAlleged := True
+      noFurtherPleadingDeliveredAfterJoinder := False } := by
+  simp [Rule29PleadingsClosed, rule29PleadingsOpenFixture]
+
+example : ¬ Rule29PleadingsClosed
+    { rule29PleadingsOpenFixture with
+      partiesJoinedIssue := True
+      noNewMatterAlleged := False
+      noFurtherPleadingDeliveredAfterJoinder := True } := by
+  simp [Rule29PleadingsClosed, rule29PleadingsOpenFixture]
+
+example : ¬ Rule29PleadingsClosed
+    { rule29PleadingsOpenFixture with
+      lastDayAllowedForFurtherPleadingHasElapsed := True
+      furtherPleadingNotFiled := False } := by
+  simp [Rule29PleadingsClosed, rule29PleadingsOpenFixture]
+
+example : ¬ Rule29PleadingsClosed
+    { rule29PleadingsOpenFixture with
+      writtenAgreementThatPleadingsClosed := True
+      writtenAgreementFiledWithRegistrar := False } := by
+  simp [Rule29PleadingsClosed, rule29PleadingsOpenFixture]
+
+example : ¬ Rule29PleadingsClosed
+    { rule29PleadingsOpenFixture with
+      partiesUnableToAgreeOnClosure := True
+      partyAppliesForClosureOrder := True
+      courtDeclaresPleadingsClosed := False } := by
+  simp [Rule29PleadingsClosed, rule29PleadingsOpenFixture]
+
+example : ¬ Rule29PleadingsClosed
+    { rule29PleadingsOpenFixture with
+      partiesUnableToAgreeOnClosure := True
+      partyAppliesForClosureOrder := False
+      courtDeclaresPleadingsClosed := True } := by
+  simp [Rule29PleadingsClosed, rule29PleadingsOpenFixture]
+
+example : ¬ Rule29TrialNoticeCompliant
+    { rule29PleadingsOpenFixture with
+      trialDateAllocatedByRegistrar := True
+      registrarInformsAllParties := False } := by
+  simp [Rule29TrialNoticeCompliant, rule29PleadingsOpenFixture]
+
+example : ¬ Rule29TrialNoticeCompliant
+    { rule29PleadingsOpenFixture with
+      trialDateAllocatedByRegistrar := True
+      registrarInformsAllParties := True
+      partyAppliedForTrialDate := True
+      applicantDeliversTrialSetDownNoticeToAllParties := False } := by
+  simp [Rule29TrialNoticeCompliant, rule29PleadingsOpenFixture]
+
+example : Rule29TrialNoticeDateTimely
+    { year := 2026, month := 2, day := 30 }
+    { year := 2026, month := 3, day := 2 } = false := by
   native_decide
 
 structure Rule30IrregularProceedingRemedy where
