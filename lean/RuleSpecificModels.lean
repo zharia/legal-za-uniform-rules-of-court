@@ -19564,20 +19564,41 @@ example (r : Rule15ReviewApplicationAndOrders)
 
 
 
-theorem rule15_application_bundle_not_required_for_trial_only_change
+theorem rule15_application_bundle_requirement_is_conditional
     (p : Rule15PartyChange)
-    (h : Rule15ValidAdditionOrSubstitution p)
-    (htrial : p.trialMatter)
-    (hnotApplication : ¬ p.applicationProceedings)
-    (hnotRepresented : ¬ p.joinedPartyAlreadyRepresentedAndAttorneyHasCopies) :
-    p.trialPleadingsCopiesSupplied ∧
-      (p.applicationProceedingsCopiesSupplied → p.applicationProceedings) := by
-  have htrialCopies := h.2.2.2.2.2.2.2
-  have hnotices := htrialCopies.2
-  have htrialRequired := hnotices.2 htrial
-  have happRequired := hnotices.1
-  exact ⟨htrialRequired hnotRepresented,
-    fun happ => False.elim (hnotApplication (by assumption))⟩
+    (h : Rule15ValidAdditionOrSubstitution p) :
+    p.applicationProceedings ∧
+      ¬ p.joinedPartyAlreadyRepresentedAndAttorneyHasCopies →
+        p.applicationProceedingsCopiesSupplied := by
+  rcases h with ⟨_, _, _, _, _, _, happ, _⟩
+  exact happ
+
+theorem rule15_trial_bundle_requirement_is_conditional
+    (p : Rule15PartyChange)
+    (h : Rule15ValidAdditionOrSubstitution p) :
+    p.trialMatter ∧
+      ¬ p.joinedPartyAlreadyRepresentedAndAttorneyHasCopies →
+        p.trialPleadingsCopiesSupplied := by
+  rcases h with ⟨_, _, _, _, _, _, _, htrial⟩
+  exact htrial
+
+example :
+    Rule15ValidAdditionOrSubstitution
+      { causeExtinguished := False
+        deathMarriageOrStatusChange := True
+        furtherPersonNecessaryOrProper := True
+        noticeToFurtherPerson := True
+        noticeToEveryOtherParty := True
+        noticeToRegistrar := True
+        opposedHearingHasCommenced := False
+        courtLeaveAfterCommencement := False
+        sheriffServedJoinedParty := True
+        applicationProceedings := False
+        trialMatter := True
+        applicationProceedingsCopiesSupplied := False
+        trialPleadingsCopiesSupplied := True
+        joinedPartyAlreadyRepresentedAndAttorneyHasCopies := False } := by
+  simp [Rule15ValidAdditionOrSubstitution]
 
 theorem rule15_review_application_is_valid_on_twentieth_day
     (r : Rule15ReviewApplicationAndOrders)
