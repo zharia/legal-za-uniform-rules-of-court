@@ -860,3 +860,6 @@ Rules 64/64A source-proof refinement: the registrar's power to authorise destruc
 ## Rule 39 trial sequence and record corrections — 29 December 2026
 
 The Rule 39 audit corrected the discretionary onus ruling, split-onus sequence and third-party evidence ordering; made the specific-recording obligation conditional on a court direction; added court-selected recording means and recorder officer/oath status; narrowed judgment after defendant non-appearance to the burden actually discharged; and required undue prolongation by the successful party for a costs penalty. The defendant's reply on an absolution application is constrained to matters arising. Provenance refreshed. Sole source: `Uniform-Rules-of-Court.md:3430–3568`. Validation pending.
+
+
+Rule 39 source-bound corrections passed Lean in [run #52433462766](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52433462766). The 266-reference provenance refresh passed in Pages run #52433576900. Rule 39 remains partial pending the remaining edge cases and full audit of all subrules; the model is not certified complete.
