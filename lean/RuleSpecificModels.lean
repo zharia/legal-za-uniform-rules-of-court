@@ -9523,6 +9523,86 @@ theorem rule30_only_extension_application_may_be_taken_before_order_compliance
   · exact hextension
 
 
+def rule30RemedyFixture : Rule30IrregularProceedingRemedy :=
+  { irregularOrImproperStepTaken := True
+    stepTakenByAnotherParty := True
+    applicantIsPartyToCause := True
+    applicationOnNoticeToAllParties := True
+    particularsOfIrregularitySpecified := True
+    challengeDates :=
+      { applicantTookKnowingFurtherStep := false
+        writtenNoticeDelivered := true
+        applicationDelivered := true
+        knowledgeDate := { year := 2026, month := 3, day := 20 }
+        noticeDate := { year := 2026, month := 4, day := 7 }
+        applicationDate := { year := 2026, month := 5, day := 14 } }
+    courtHearingOccurred := False
+    courtFindsStepIrregularOrImproper := False
+    courtSetsAsideWholeOrPart := False
+    remedyScopeAppliesToAllOrSomeParties := False
+    courtGrantsLeaveToAmendOrOtherOrder := False
+    courtOrderNotYetCompliedWith := False
+    furtherStepTakenBeforeCompliance := False
+    applicationForExtensionToComply := False
+    extensionApplicationIsOnlyFurtherStep := False }
+
+example : Rule30CourtRemedy
+    { rule30RemedyFixture with
+      courtSetsAsideWholeOrPart := True
+      courtHearingOccurred := True
+      courtFindsStepIrregularOrImproper := True
+      remedyScopeAppliesToAllOrSomeParties := True } := by
+  simp [Rule30CourtRemedy, rule30RemedyFixture]
+
+example : ¬ Rule30CourtRemedy
+    { rule30RemedyFixture with
+      courtSetsAsideWholeOrPart := True
+      courtHearingOccurred := False
+      courtFindsStepIrregularOrImproper := True
+      remedyScopeAppliesToAllOrSomeParties := True } := by
+  simp [Rule30CourtRemedy, rule30RemedyFixture]
+
+example : Rule30CourtRemedy
+    { rule30RemedyFixture with
+      courtGrantsLeaveToAmendOrOtherOrder := True
+      courtHearingOccurred := True
+      courtFindsStepIrregularOrImproper := True } := by
+  simp [Rule30CourtRemedy, rule30RemedyFixture]
+
+example : ¬ Rule30CourtRemedy
+    { rule30RemedyFixture with
+      courtGrantsLeaveToAmendOrOtherOrder := True
+      courtHearingOccurred := True
+      courtFindsStepIrregularOrImproper := False } := by
+  simp [Rule30CourtRemedy, rule30RemedyFixture]
+
+example : ¬ ValidRule30ChallengeDates
+    { applicantTookKnowingFurtherStep := false
+      writtenNoticeDelivered := true
+      applicationDelivered := true
+      knowledgeDate := { year := 2026, month := 3, day := 20 }
+      noticeDate := { year := 2026, month := 4, day := 7 }
+      applicationDate := { year := 2026, month := 4, day := 21 } } := by
+  native_decide
+
+example : ValidRule30ChallengeDates
+    { applicantTookKnowingFurtherStep := false
+      writtenNoticeDelivered := true
+      applicationDelivered := true
+      knowledgeDate := { year := 2026, month := 3, day := 20 }
+      noticeDate := { year := 2026, month := 4, day := 7 }
+      applicationDate := { year := 2026, month := 4, day := 22 } } = true := by
+  native_decide
+
+example : ¬ ValidRule30ChallengeDates
+    { applicantTookKnowingFurtherStep := false
+      writtenNoticeDelivered := true
+      applicationDelivered := true
+      knowledgeDate := { year := 2026, month := 3, day := 20 }
+      noticeDate := { year := 2026, month := 4, day := 7 }
+      applicationDate := { year := 2026, month := 2, day := 30 } } := by
+  native_decide
+
 /-! ## Rules 26–30 — recess counting, discretion and amendment costs -/
 
 structure Rule26PleadingRecessClock where
