@@ -14121,6 +14121,46 @@ example (s : Rule10SeparateTrialApplication)
   (rule10_separate_trial_order_requires_party_application_and_scope s h horder).1
 
 
+
+
+theorem rule10_successful_defendant_excess_recovery_requires_joint_several_order_and_overpayment
+    (c : Rule10CostsPowers)
+    (h : Rule10CostsOrdersAuthorised c)
+    (hclaim : c.defendantMayRecoverExcessFromOtherUnsuccessfulDefendants) :
+    c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally ∧
+      c.defendantPaysMoreThanProRataShare :=
+  h.2.2.2.1 hclaim
+
+theorem rule10_successful_defendant_shortfall_requires_inability_to_recover
+    (c : Rule10CostsPowers)
+    (h : Rule10CostsOrdersAuthorised c)
+    (horder : c.courtOrdersPlaintiffToPayUnrecoveredShortfall) :
+    c.successfulDefendantCannotRecoverWholeCostsFromUnsuccessfulDefendants :=
+  (h.2.2.2.2.1 horder).2.2
+
+theorem rule10_plaintiff_cost_joint_several_order_preserves_one_payer_discharge
+    (c : Rule10CostsPowers)
+    (h : Rule10CostsOrdersAuthorised c)
+    (horder : c.courtOrdersDefendantsJointlyAndSeverallyToPayPlaintiffCosts) :
+    c.onePayingUnsuccessfulDefendantAbsolvesOthersFromPlaintiffCosts :=
+  (h.2.2.2.2.2.1 horder).2
+
+theorem rule10_plaintiff_cost_excess_recovery_requires_overpayment
+    (c : Rule10CostsPowers)
+    (h : Rule10CostsOrdersAuthorised c)
+    (hclaim : c.defendantMayRecoverProRataExcessFromOtherUnsuccessfulDefendants) :
+    c.defendantPaysMoreThanProRataPlaintiffCosts :=
+  (h.2.2.2.2.2.2 hclaim).2
+
+example (c : Rule10CostsPowers)
+    (h : Rule10CostsOrdersAuthorised c)
+    (horder : c.courtOrdersPlaintiffToPayUnrecoveredShortfall)
+    (hrecoverable : ¬ c.successfulDefendantCannotRecoverWholeCostsFromUnsuccessfulDefendants) :
+    False := by
+  exact hrecoverable
+    (rule10_successful_defendant_shortfall_requires_inability_to_recover c h horder)
+
+
 /-! Rule 11 boundary checks: consolidation requires convenience, while the
 further-procedure power remains optional after a consolidation order. -/
 
