@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 19 December 2026 (current Lean provenance guard specifies 3,017 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
+**Audit date:** 29 December 2026 (current Lean provenance guard specifies 3,172 declarations across seven source modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)  
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Formalisation-first execution boundary
@@ -1111,3 +1111,6 @@ Lean identified a missing explicit non-Circuit-Court applicability value in the 
 ## 29 December 2026 — Rule 54 discretionary powers and core regressions
 
 Section 121 sentence listing is now represented as a permissive court power; section 149 venue change is an application on notice by/for DPP or accused, with the court's discretion to make an order, not an automatic order outcome. Thirteen positive/negative tests cover indictment roles/costs, sentence listing, venue-change application, unpaid contempt fine execution, original production, agreed copy transmission and Circuit Court exception. Code commits 87b3d2f49eb66a880b556c518b8091e5e0655b53 and 01deaeb48dba0da7353f0e92f288f4eeefd9f04f; provenance refresh a09b37d2a0003fed2d545bade3c0a8f6729200a. CI pending; inventory unchanged at 3,169.
+
+
+- [x] Rule 53(3)(c) now conditions the applicant-borne / costs-in-the-cause consequences on transcription costs actually being incurred. Four executable examples cover no costs, compliant incurred costs, and each missing allocation. The 3,172-declaration seven-module Lean build passed [run #52521737359](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52521737359); exact provenance and Pages/source checks passed [run #52521908067](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52521908067). The next Rule 54 amendment-model increment is in validation runs [#52521946089](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52521946089) and [#52521952172](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52521952172).
