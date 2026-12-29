@@ -19607,7 +19607,8 @@ theorem rule15_review_application_is_valid_on_twentieth_day
     (hday : r.daysAfterService = 20) :
     Rule15ReviewApplicationValid r := by
   intro _
-  exact ⟨hparty, hnotice, le_of_eq hday⟩
+  refine ⟨hparty, hnotice, ?_⟩
+  omega
 
 
 
