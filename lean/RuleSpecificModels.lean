@@ -11487,66 +11487,6 @@ def Rule56PoliceServicePermitted (s : Rule56CriminalServiceAndEvidence) : Prop :
 def Rule56Rule39EvidenceProvisionsApply (s : Rule56CriminalServiceAndEvidence) : Prop :=
   s.criminalProceeding → s.appliesRule39Subrules16To19And21
 
-/-! Rule 56: police service is an optional route, not a mandatory mode; the
-    Rule 39 evidentiary provisions apply to criminal proceedings. -/
-
-example : Rule56PoliceServicePermitted
-    { processOrDocumentUnderRule54Or55 := False
-      policeOfficerServiceSelected := False
-      servedBySection329PoliceOfficer := False
-      criminalProceeding := False
-      appliesRule39Subrules16To19And21 := False } := by
-  simp [Rule56PoliceServicePermitted]
-
-example : Rule56PoliceServicePermitted
-    { processOrDocumentUnderRule54Or55 := True
-      policeOfficerServiceSelected := True
-      servedBySection329PoliceOfficer := True
-      criminalProceeding := False
-      appliesRule39Subrules16To19And21 := False } := by
-  simp [Rule56PoliceServicePermitted]
-
-example : ¬ Rule56PoliceServicePermitted
-    { processOrDocumentUnderRule54Or55 := False
-      policeOfficerServiceSelected := True
-      servedBySection329PoliceOfficer := True
-      criminalProceeding := False
-      appliesRule39Subrules16To19And21 := False } := by
-  simp [Rule56PoliceServicePermitted]
-
-example : ¬ Rule56PoliceServicePermitted
-    { processOrDocumentUnderRule54Or55 := True
-      policeOfficerServiceSelected := True
-      servedBySection329PoliceOfficer := False
-      criminalProceeding := False
-      appliesRule39Subrules16To19And21 := False } := by
-  simp [Rule56PoliceServicePermitted]
-
-example : Rule56Rule39EvidenceProvisionsApply
-    { processOrDocumentUnderRule54Or55 := False
-      policeOfficerServiceSelected := False
-      servedBySection329PoliceOfficer := False
-      criminalProceeding := False
-      appliesRule39Subrules16To19And21 := False } := by
-  simp [Rule56Rule39EvidenceProvisionsApply]
-
-example : Rule56Rule39EvidenceProvisionsApply
-    { processOrDocumentUnderRule54Or55 := False
-      policeOfficerServiceSelected := False
-      servedBySection329PoliceOfficer := False
-      criminalProceeding := True
-      appliesRule39Subrules16To19And21 := True } := by
-  simp [Rule56Rule39EvidenceProvisionsApply]
-
-example : ¬ Rule56Rule39EvidenceProvisionsApply
-    { processOrDocumentUnderRule54Or55 := False
-      policeOfficerServiceSelected := False
-      servedBySection329PoliceOfficer := False
-      criminalProceeding := True
-      appliesRule39Subrules16To19And21 := False } := by
-  simp [Rule56Rule39EvidenceProvisionsApply]
-
-
 structure Rule57CuratorshipApplication where
   exParteInitialApplication : Prop
   seeksCuratorAdLitemFirst : Prop
@@ -21826,6 +21766,67 @@ example : ¬ ValidRule54CriminalSubpoena2026
     rule54CircuitCourtSubpoenaFixture]
 
 end SouthAfricanUniformRules
+
+
+
+/-! Rule 56: police service is an optional route, not a mandatory mode; the
+    Rule 39 evidentiary provisions apply to criminal proceedings. -/
+
+example : Rule56PoliceServicePermitted
+    { processOrDocumentUnderRule54Or55 := False
+      policeOfficerServiceSelected := False
+      servedBySection329PoliceOfficer := False
+      criminalProceeding := False
+      appliesRule39Subrules16To19And21 := False } := by
+  simp [Rule56PoliceServicePermitted]
+
+example : Rule56PoliceServicePermitted
+    { processOrDocumentUnderRule54Or55 := True
+      policeOfficerServiceSelected := True
+      servedBySection329PoliceOfficer := True
+      criminalProceeding := False
+      appliesRule39Subrules16To19And21 := False } := by
+  simp [Rule56PoliceServicePermitted]
+
+example : ¬ Rule56PoliceServicePermitted
+    { processOrDocumentUnderRule54Or55 := False
+      policeOfficerServiceSelected := True
+      servedBySection329PoliceOfficer := True
+      criminalProceeding := False
+      appliesRule39Subrules16To19And21 := False } := by
+  simp [Rule56PoliceServicePermitted]
+
+example : ¬ Rule56PoliceServicePermitted
+    { processOrDocumentUnderRule54Or55 := True
+      policeOfficerServiceSelected := True
+      servedBySection329PoliceOfficer := False
+      criminalProceeding := False
+      appliesRule39Subrules16To19And21 := False } := by
+  simp [Rule56PoliceServicePermitted]
+
+example : Rule56Rule39EvidenceProvisionsApply
+    { processOrDocumentUnderRule54Or55 := False
+      policeOfficerServiceSelected := False
+      servedBySection329PoliceOfficer := False
+      criminalProceeding := False
+      appliesRule39Subrules16To19And21 := False } := by
+  simp [Rule56Rule39EvidenceProvisionsApply]
+
+example : Rule56Rule39EvidenceProvisionsApply
+    { processOrDocumentUnderRule54Or55 := False
+      policeOfficerServiceSelected := False
+      servedBySection329PoliceOfficer := False
+      criminalProceeding := True
+      appliesRule39Subrules16To19And21 := True } := by
+  simp [Rule56Rule39EvidenceProvisionsApply]
+
+example : ¬ Rule56Rule39EvidenceProvisionsApply
+    { processOrDocumentUnderRule54Or55 := False
+      policeOfficerServiceSelected := False
+      servedBySection329PoliceOfficer := False
+      criminalProceeding := True
+      appliesRule39Subrules16To19And21 := False } := by
+  simp [Rule56Rule39EvidenceProvisionsApply]
 
 
 end SouthAfricanUniformRules
