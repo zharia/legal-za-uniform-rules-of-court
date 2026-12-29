@@ -13691,12 +13691,14 @@ structure Rule50MagistratesAppealCurrent2026 where
   appealHasLapsed : Prop
   crossAppealSetDownApplicationWithinTwentyDaysAfterLapse : Prop
   crossAppealDeemedLapsed : Prop
-  appellantAppliesWithinFortyDays : Prop
+  appellantAppliesForSetDown : Prop
+  daysFromNotingToAppellantSetDownApplication : Nat
   noticeToAllOtherParties : Prop
   representativePhysicalAndEmailAddressProvided : Prop
   unrepresentedResidentialAndPostalAddressProvided : Prop
   unrepresentedEmailProvidedIfAvailable : Prop
-  respondentAppliesBeforeSixtyDayExpiry : Prop
+  respondentAppliesForSetDown : Prop
+  daysFromNotingToRespondentSetDownApplication : Nat
   applicationByOrForAppellantOrRespondentReceived : Prop
   appealDeemedDulyProsecuted : Prop
   registrarAssignsHearingDate : Prop
@@ -13749,16 +13751,22 @@ def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Pro
     (a.crossAppealSetDownApplicationWithinTwentyDaysAfterLapse ∨
       a.crossAppealDeemedLapsed)) ∧
   (a.appealNoted →
-    ((a.appellantAppliesWithinFortyDays →
-      (a.noticeToAllOtherParties ∧
+    ((a.appellantAppliesForSetDown →
+      (a.daysFromNotingToAppellantSetDownApplication ≤ 40 ∧
+        a.noticeToAllOtherParties ∧
         (a.representativePhysicalAndEmailAddressProvided ∨
           (a.unrepresentedResidentialAndPostalAddressProvided ∧
             a.unrepresentedEmailProvidedIfAvailable)))) ∧
-      (a.respondentAppliesBeforeSixtyDayExpiry →
-        ¬ a.appellantAppliesWithinFortyDays) ∧
+      (a.respondentAppliesForSetDown →
+        (a.daysFromNotingToRespondentSetDownApplication < 60 ∧
+          ¬ a.appellantAppliesForSetDown ∧
+          a.noticeToAllOtherParties ∧
+          (a.representativePhysicalAndEmailAddressProvided ∨
+            (a.unrepresentedResidentialAndPostalAddressProvided ∧
+              a.unrepresentedEmailProvidedIfAvailable)))) ∧
       (a.applicationByOrForAppellantOrRespondentReceived →
-        (a.appellantAppliesWithinFortyDays ∨ a.respondentAppliesBeforeSixtyDayExpiry)) ∧
-      ((a.appellantAppliesWithinFortyDays ∨ a.respondentAppliesBeforeSixtyDayExpiry) →
+        (a.appellantAppliesForSetDown ∨ a.respondentAppliesForSetDown)) ∧
+      ((a.appellantAppliesForSetDown ∨ a.respondentAppliesForSetDown) →
         a.applicationByOrForAppellantOrRespondentReceived) ∧
     (a.applicationByOrForAppellantOrRespondentReceived →
       (a.appealDeemedDulyProsecuted ∧
