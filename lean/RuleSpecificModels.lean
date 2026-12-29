@@ -8166,7 +8166,8 @@ def Rule23ExceptionCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
     e.groundsClearlyAndConciselyStated
 
 def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
-  e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
+  e.strikeOutApplicationMade ∧
+    e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
     e.withinPeriodForSubsequentPleading ∧
     Rule23WithinCourtDays 2 10 e.pleadingReceiptDate e.strikeOutNoticeDeliveryDate = true ∧
     Rule23WithinCourtDays 2 15 e.strikeOutNoticeDeliveryDate e.strikeOutRemovalDeadlineDate = true ∧
@@ -8189,6 +8190,11 @@ theorem rule23_exception_setdown_requires_fifteen_day_window
     (h : Rule23ExceptionCompliant e) :
     Rule23WithinCourtDays 1 15 e.exceptionDeliveryDate e.exceptionSetDownDate = true :=
   h.2.2.2.1
+
+theorem rule23_strike_out_requires_application
+    (e : Rule23ExceptionOrStrikeOut)
+    (h : Rule23StrikeOutCompliant e) :
+    e.strikeOutApplicationMade := h.1
 
 theorem rule23_strike_out_requires_prejudice
     (e : Rule23ExceptionOrStrikeOut)
