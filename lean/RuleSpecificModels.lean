@@ -24343,9 +24343,9 @@ structure Rule70AttorneyTariffSpecialConditions where
   totalBillAmountIncludingExpensesCents : Nat
   remunerationUnderItemsOneAndTwoDenied : Prop
   itemOneFeeClaimed : Prop
-  itemOneFeeAmountCents : Nat
+  itemOneFeeAmountHundredthsOfCent : Nat
   itemTwoFeeClaimed : Prop
-  itemTwoFeeAmountCents : Nat
+  itemTwoFeeAmountHundredthsOfCent : Nat
 
 def Rule70AttorneyTariffSpecialConditionsCompliant
     (t : Rule70AttorneyTariffSpecialConditions) : Prop :=
@@ -24392,8 +24392,11 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
           t.billDrawingFeeBaseAmountCents = t.attorneyFeesAsChargedInBillCents)) ∧
       t.billDrawingFeeAmountHundredthsOfCent =
         rule70SectionEBillDrawingFeeHundredthsOfCent t.billDrawingFeeBaseAmountCents)) ∧
+  (t.billDrawingFeeClaimed ↔ t.itemOneFeeClaimed) ∧
+  (t.taxationAttendanceFeeClaimed ↔ t.itemTwoFeeClaimed) ∧
   (t.taxationAttendanceFeeClaimed →
-    (t.itemOneFeeClaimed ∧ t.arrangingAndAttendingTaxation ∧
+    (t.itemOneFeeClaimed ∧ t.itemTwoFeeClaimed ∧
+      t.arrangingAndAttendingTaxation ∧
       t.obtainingConsentToTaxation ∧
       t.taxationFirstBracketRatePercent = 11 ∧
       t.taxationSecondBracketRatePercent = 6 ∧
@@ -24420,8 +24423,14 @@ def Rule70AttorneyTariffSpecialConditionsCompliant
           t.totalBillItemCountIncludingExpenses * 20 ∨
         t.taxedOffAmountCents * 100 >
           t.totalBillAmountIncludingExpensesCents * 20))) ∧
-  (t.itemOneFeeClaimed → t.itemOneFeeAmountCents ≥ rule70MinimumBillFeeCents t.tariffVersion) ∧
-  (t.itemTwoFeeClaimed → t.itemTwoFeeAmountCents ≥ rule70MinimumBillFeeCents t.tariffVersion)
+  (t.itemOneFeeClaimed →
+    t.itemOneFeeAmountHundredthsOfCent =
+      max (rule70MinimumBillFeeCents t.tariffVersion * 100)
+        (rule70SectionEBillDrawingFeeHundredthsOfCent t.billDrawingFeeBaseAmountCents)) ∧
+  (t.itemTwoFeeClaimed →
+    t.itemTwoFeeAmountHundredthsOfCent =
+      max (rule70MinimumBillFeeCents t.tariffVersion * 100)
+        (rule70SectionETaxationAttendanceFeeHundredthsOfCent t.totalAmountOfBillCents))
 
 theorem rule70_five_minute_or_part_units_round_up :
     rule70FiveMinuteUnits 0 = 0 ∧
@@ -24500,9 +24509,9 @@ def rule70AttorneyTariffSpecialFixture : Rule70AttorneyTariffSpecialConditions :
     totalBillAmountIncludingExpensesCents := 0
     remunerationUnderItemsOneAndTwoDenied := False
     itemOneFeeClaimed := False
-    itemOneFeeAmountCents := 0
+    itemOneFeeAmountHundredthsOfCent := 0
     itemTwoFeeClaimed := False
-    itemTwoFeeAmountCents := 0 }
+    itemTwoFeeAmountHundredthsOfCent := 0 }
 
 example : Rule70AttorneyTariffSpecialConditionsCompliant
     rule70AttorneyTariffSpecialFixture := by
