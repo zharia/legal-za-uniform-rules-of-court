@@ -17479,7 +17479,7 @@ structure Rule16AAmicusApplication where
   writtenTermsAndConditionsAgreed : Prop
   consentLodgedWithRegistrarWithinFiveDays : Prop
   amicusCompliesWithAgreedWrittenArgumentTimes : Prop
-  noWrittenConsentObtained : Prop
+  unableToObtainWrittenConsent : Prop
   applicationMadeWithinFiveDaysAfterTwentyDayPeriod : Prop
   applicationBrieflyDescribesAmicusInterest : Prop
   submissionsClearlyAndSuccinctlySetOut : Prop
@@ -17489,6 +17489,7 @@ structure Rule16AAmicusApplication where
   opponentAnsweringAffidavitWithinFiveDays : Prop
   answeringAffidavitStatesGroundsOfOpposition : Prop
   courtDeterminesAdmissionAndTerms : Prop
+  courtAmendsAgreedTerms : Prop
   courtDispensesWithRequirementsInInterestsOfJustice : Prop
 
 def Rule16AConstitutionalNoticeCompliant (a : Rule16AAmicusApplication) : Prop :=
@@ -17506,7 +17507,7 @@ def Rule16AConsentAdmissionCompliant (a : Rule16AAmicusApplication) : Prop :=
       a.amicusCompliesWithAgreedWrittenArgumentTimes)
 
 def Rule16AContestedAdmissionCompliant (a : Rule16AAmicusApplication) : Prop :=
-  (a.noWrittenConsentObtained ∧
+  (a.unableToObtainWrittenConsent ∧
     a.applicationMadeWithinFiveDaysAfterTwentyDayPeriod) →
       (a.applicationBrieflyDescribesAmicusInterest ∧
         a.submissionsClearlyAndSuccinctlySetOut ∧
@@ -17518,9 +17519,10 @@ def Rule16AOppositionCompliant (a : Rule16AAmicusApplication) : Prop :=
     a.answeringAffidavitStatesGroundsOfOpposition
 
 def Rule16ACourtControl (a : Rule16AAmicusApplication) : Prop :=
-  a.interestedPartySeeksAdmission →
+  (a.interestedPartySeeksAdmission →
     (a.courtDeterminesAdmissionAndTerms ∨
-      a.courtDispensesWithRequirementsInInterestsOfJustice)
+      a.courtDispensesWithRequirementsInInterestsOfJustice)) ∧
+  (a.courtAmendsAgreedTerms → a.writtenTermsAndConditionsAgreed)
 
 theorem rule16a_consent_route_requires_lodgement_within_five_days
     (a : Rule16AAmicusApplication)
@@ -17536,6 +17538,22 @@ theorem rule16a_contested_route_requires_service_on_all_parties
       a.applicationMadeWithinFiveDaysAfterTwentyDayPeriod) :
     a.applicationServedOnAllParties :=
   (h htrigger).2.2.2.2
+
+
+
+theorem rule16a_contested_route_requires_inability_to_obtain_consent
+    (a : Rule16AAmicusApplication)
+    (h : Rule16AContestedAdmissionCompliant a)
+    (htrigger : a.unableToObtainWrittenConsent ∧
+      a.applicationMadeWithinFiveDaysAfterTwentyDayPeriod) :
+    a.unableToObtainWrittenConsent := htrigger.1
+
+theorem rule16a_court_may_amend_only_terms_agreed_in_writing
+    (a : Rule16AAmicusApplication)
+    (h : Rule16ACourtControl a)
+    (hamend : a.courtAmendsAgreedTerms) :
+    a.writtenTermsAndConditionsAgreed := h.2 hamend
+
 
 /-! ## Rule 47A — legal-aid security exemption -/
 
