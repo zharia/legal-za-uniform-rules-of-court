@@ -2035,3 +2035,6 @@ The Rule 39(10) closing-address model now requires the plaintiff to address firs
 
 
 - [x] Added one private `Rule39TrialProcedure` fixture definition so the Rule 39 regression examples reduce deterministically without relying on an opaque derived default. The provenance inventory now explicitly includes it and the guard script expects 3,019 declarations. Code commit `5feb2512cf5e1b29978d55d6c44ce745df87e222`; provenance updated in `92bcc2b296eaa7a19c1261b1c8c7fbb5f16417fd`; guard updated in `13023e9b7a1fc8dee314c4d503dfdda64e82956d`. Lean validation pending.
+
+
+- [x] Rule 39's default, set-down, split-onus, trial-record, recorder-oath, transfer, costs, transcript-access and closing-address regressions now pass the seven-module Lean build in [run #52421688628](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52421688628), commit `5feb2512cf5e1b29978d55d6c44ce745df87e222`. The preceding failed runs exposed the derived `Inhabited` fixture not reducing definitionally and one theorem projection; replaced it with an explicit private fixture and corrected the projection. The 3,019-declaration provenance/guard check passed in [run #52421757902](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52421757902), commit `13023e9b7a1fc8dee314c4d503dfdda64e82956d`. Final boundary/site check is running.
