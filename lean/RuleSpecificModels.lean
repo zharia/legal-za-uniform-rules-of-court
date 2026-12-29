@@ -24759,8 +24759,18 @@ example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
 
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
+      billDrawingFeeClaimed := True
+      billDrawn := True
+      necessaryBillCopiesMade := True
+      settlementAttended := True
+      billHasBeenTaxed := true
+      billDrawingPercentage := 11
+      billDrawingBaseIsAllowedTaxedFees := True
+      billDrawingFeeBaseAmountCents := 0
+      attorneyFeesAllowedOnTaxationCents := 0
+      billDrawingFeeAmountHundredthsOfCent := 0
       itemOneFeeClaimed := True
-      itemOneFeeAmountCents := 32199 } := by
+      itemOneFeeAmountHundredthsOfCent := 3219900 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70FiveMinuteUnits,
     rule70AttorneyTariffFixedRateCents, rule70AttorneyTariffRateCents,
@@ -24896,10 +24906,30 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
       taxingOfficerConsidersTravelOrWaitingFairAndReasonable := True
       travelOrWaitingByAttorney := True
       travelOrWaitingRatePerQuarterHourCents := 44000
+      billDrawingFeeClaimed := True
+      billDrawn := True
+      necessaryBillCopiesMade := True
+      settlementAttended := True
+      billHasBeenTaxed := true
+      billDrawingPercentage := 11
+      billDrawingBaseIsAllowedTaxedFees := True
+      billDrawingFeeBaseAmountCents := 0
+      attorneyFeesAllowedOnTaxationCents := 0
+      billDrawingFeeAmountHundredthsOfCent := 0
       itemOneFeeClaimed := True
-      itemOneFeeAmountCents := 35000
+      itemOneFeeAmountHundredthsOfCent := 3500000
+      taxationAttendanceFeeClaimed := True
       itemTwoFeeClaimed := True
-      itemTwoFeeAmountCents := 35000 } := by
+      arrangingAndAttendingTaxation := True
+      obtainingConsentToTaxation := True
+      taxationFirstBracketRatePercent := 11
+      taxationSecondBracketRatePercent := 6
+      taxationBalanceRatePercent := 3
+      taxationFirstBracketCapCents := 1000000
+      taxationSecondBracketCapCents := 1000000
+      totalAmountOfBillCents := 0
+      taxationAttendanceFeeAmountHundredthsOfCent := 0
+      itemTwoFeeAmountHundredthsOfCent := 3500000 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70AttorneyTariffFixedRateCents,
     rule70AttorneyTariffRateCents,
@@ -24934,8 +24964,18 @@ example : Rule70AttorneyTariffSpecialConditionsCompliant
 example : ¬ Rule70AttorneyTariffSpecialConditionsCompliant
     { rule70AttorneyTariffSpecialFixture with
       tariffVersion := .November2025GN6753
+      billDrawingFeeClaimed := True
+      billDrawn := True
+      necessaryBillCopiesMade := True
+      settlementAttended := True
+      billHasBeenTaxed := true
+      billDrawingPercentage := 11
+      billDrawingBaseIsAllowedTaxedFees := True
+      billDrawingFeeBaseAmountCents := 0
+      attorneyFeesAllowedOnTaxationCents := 0
+      billDrawingFeeAmountHundredthsOfCent := 0
       itemOneFeeClaimed := True
-      itemOneFeeAmountCents := 34999 } := by
+      itemOneFeeAmountHundredthsOfCent := 3499900 } := by
   simp [Rule70AttorneyTariffSpecialConditionsCompliant,
     rule70AttorneyTariffSpecialFixture, rule70MinimumBillFeeCents]
 
