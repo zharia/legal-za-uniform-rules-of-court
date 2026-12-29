@@ -10873,6 +10873,8 @@ def Rule1BExistingProceedingCompliant (p : Rule1BExistingProceedingTransition) :
     (¬ p.partiesAgreeToUseSystem ∧ ¬ p.presidingJudgeDirectsSystemUse →
       p.continuesConventionallyToCompletion)
 
+/-- Rule 1B(11)–(12) timing and outage routes. The notification/deemed-event
+    semantics in subrule (13) are modelled separately by EJusticeFilingReceipt. -/
 structure Rule1BFilingTimeAndOutage where
   filingOrLodgingRequired : Prop
   deliveredWithinOrdinaryRuleTime : Prop
@@ -10883,14 +10885,11 @@ structure Rule1BFilingTimeAndOutage where
   registrarUploadsAfterConventionalFiling : Prop
   deadlineMissedDueToTechnicalProblem : Prop
   Rule27ReliefRouteAvailable : Prop
-  systemGeneratesDeliveryNotification : Prop
-  filingDeemedAtNotification : Prop
 
 def Rule1BTimeAndFilingCompliant (f : Rule1BFilingTimeAndOutage) : Prop :=
   f.filingOrLodgingRequired →
     (f.deliveredWithinOrdinaryRuleTime ∧
-      (f.filedAfterRule3ClosingTime → f.deemedFiledNextCourtDay) ∧
-      (f.systemGeneratesDeliveryNotification → f.filingDeemedAtNotification))
+      (f.filedAfterRule3ClosingTime → f.deemedFiledNextCourtDay))
 
 def Rule1BOutageFallbackCompliant (f : Rule1BFilingTimeAndOutage) : Prop :=
   f.systemTechnicalProblemOnDay →
@@ -14906,5 +14905,36 @@ example : ¬ Rule1BPDFDocumentCompliant
        filedConventionallyOrAsCourtDirects := False
        exhibitListUploadedToSystem := False } : Rule1BPDFUpload) := by
   simp [Rule1BPDFDocumentCompliant]
+
+end SouthAfricanUniformRules
+
+
+/-! ## Rule 1B(13) filing/deemed-delivery event regressions — GN R.6975/2025 -/
+
+namespace SouthAfricanUniformRules
+
+example : ValidEJusticeFilingReceipt
+    ({ deliveryOrFilingOccurred := True
+       systemGeneratedNotification := True
+       deemedDeliveryOrFiling := True
+       filedAfterRule3ClosingTime := False
+       deemedFiledOnNextCourtDay := False } : EJusticeFilingReceipt) := by
+  simp [ValidEJusticeFilingReceipt]
+
+example : ¬ ValidEJusticeFilingReceipt
+    ({ deliveryOrFilingOccurred := True
+       systemGeneratedNotification := False
+       deemedDeliveryOrFiling := True
+       filedAfterRule3ClosingTime := False
+       deemedFiledOnNextCourtDay := False } : EJusticeFilingReceipt) := by
+  simp [ValidEJusticeFilingReceipt]
+
+example : ValidEJusticeFilingReceipt
+    ({ deliveryOrFilingOccurred := False
+       systemGeneratedNotification := False
+       deemedDeliveryOrFiling := False
+       filedAfterRule3ClosingTime := False
+       deemedFiledOnNextCourtDay := False } : EJusticeFilingReceipt) := by
+  simp [ValidEJusticeFilingReceipt]
 
 end SouthAfricanUniformRules
