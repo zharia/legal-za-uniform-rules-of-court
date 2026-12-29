@@ -396,16 +396,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule53_reply_affidavit_accepts_tenth_court_day (L5336)
 - theorem rule53_reply_affidavit_rejects_eleventh_court_day (L5341)
 ### lean/RuleSpecificModels.lean — Rule 3A — admission of advocates
-**Declarations:** 11  
+**Declarations:** 3  
 **Rule/source references:** [Rule 3A, source line 401](../Uniform-Rules-of-Court.md#L401)
 - structure AdvocateAdmissionApplication (L18)
 - def ValidAdvocateAdmissionApplication (L25)
 - theorem advocate_admission_requires_six_weeks_notice (L33)
-- theorem rule3a_initial_bundle_must_meet_six_week_deadline (L17078)
-- theorem rule3a_prior_attorney_certificate_must_meet_six_week_deadline (L17085)
-- theorem rule3a_bar_or_society_service_must_meet_six_week_deadline (L17093)
-- theorem rule3a_identity_verification_affidavit_requires_qualified_examiner (L17100)
-- theorem rule3a_supplemental_service_excludes_initial_bundle (L17107)
 ### lean/RuleSpecificModels.lean — Rule 7 — authority to act
 **Declarations:** 14  
 **Rule/source references:** [Rule 7, source line 1019](../Uniform-Rules-of-Court.md#L1019)
@@ -3626,14 +3621,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule53_current_applicant_must_return_record_portions_by_permitted_channel (L16937)
 **Proof boundary:** models service of the review notice, 15-day dispatch of the record and reasons, applicant notification, registrar's e-Justice/email/hard-copy access routes, applicant's delivery of relevant record portions, and conditional transcription-cost allocation only where costs are incurred. Positive and negative branch proofs cover each registrar-to-applicant access route, charge and e-Justice failure, and each applicant-to-registrar return route. Full interactions with access permissions, service and all exceptions remain open.
 ### lean/RuleSpecificModels.lean — Rule 3A — semantic procedure model
-**Declarations:** 6  
-**Rule/source references:** [Rule 3A, source transcription lines 401–450](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L401-L450).
+**Declarations:** 11  
+**Rule/source references:** [Rule 3A, source transcription lines 401–460](../Uniform-Rules-of-Court.md#L401-L460).
 - structure Rule3AAdvocateAdmission (L17019)
 - def Rule3AInitialApplicationCompliant (L17041)
 - def Rule3ASupplementalDocumentsCompliant (L17054)
 - def Rule3AOathCompliant (L17059)
 - theorem rule3a_prior_attorney_must_supply_fit_and_proper_certificate (L17063)
 - theorem rule3a_admission_requires_oath_or_affirmation (L17071)
+- theorem rule3a_initial_bundle_must_meet_six_week_deadline (L17078)
+- theorem rule3a_prior_attorney_certificate_must_meet_six_week_deadline (L17085)
+- theorem rule3a_bar_or_society_service_must_meet_six_week_deadline (L17093)
+- theorem rule3a_identity_verification_affidavit_requires_qualified_examiner (L17100)
+- theorem rule3a_supplemental_service_excludes_initial_bundle (L17107)
 **Proof boundary:** Models the six-week notice, application bundle and identity/disciplinary affidavits, identity verification, prior-attorney fit-and-proper certificate, service on the Bar/Society secretary, supplemental-document service and admission oath. The entire historical amendment chain and any later Legal Practice Act interaction require review.
 ### lean/RuleSpecificModels.lean — Rule 16A — semantic procedure model
 **Declarations:** 8  
