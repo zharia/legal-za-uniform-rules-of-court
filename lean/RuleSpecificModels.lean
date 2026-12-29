@@ -13355,6 +13355,7 @@ structure Rule50MagistratesAppealCurrent2026 where
   recordCompleteAndIndexed : Prop
   recordCertifiedByFilerOrPreparer : Prop
   recordDoubleSpacedAndSequentiallyPaginated : Prop
+  recordOnFoolscapOrA4Paper : Prop
   everyTenthLineNumbered : Prop
   twoCertifiedRecordCopiesServedOnEachOtherPartyAtLeastFifteenDaysBeforeHearing : Prop
   formalDocumentsAffectMerits : Prop
@@ -13376,7 +13377,9 @@ structure Rule50MagistratesAppealCurrent2026 where
   urgentDisposalTimeAndMannerDirected : Prop
 
 def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
-  (¬ a.appealProsecutedWithinSixtyDays →
+  (a.appealNoted ∧ ¬ a.appealProsecutedWithinSixtyDays →
+    a.appealDeemedLapsedIfNotProsecutedWithinSixtyDays) ∧
+  (a.appealHasLapsed →
     a.appealDeemedLapsedIfNotProsecutedWithinSixtyDays) ∧
   (a.crossAppealDulyNoted ∧ a.appealProsecutedWithinSixtyDays →
     a.crossAppealDeemedProsecutedWithAppeal) ∧
@@ -13389,8 +13392,10 @@ def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Pro
         (a.representativePhysicalAndEmailAddressProvided ∨
           (a.unrepresentedResidentialAndPostalAddressProvided ∧
             a.unrepresentedEmailProvidedIfAvailable)))) ∧
-      (¬ a.appellantAppliesWithinFortyDays →
-        a.respondentAppliesBeforeSixtyDayExpiry)) ∧
+      (a.respondentAppliesBeforeSixtyDayExpiry →
+        ¬ a.appellantAppliesWithinFortyDays) ∧
+      ((a.appellantAppliesWithinFortyDays ∨ a.respondentAppliesBeforeSixtyDayExpiry) →
+        a.applicationByOrForAppellantOrRespondentReceived) ∧
     (a.applicationByOrForAppellantOrRespondentReceived →
       (a.appealDeemedDulyProsecuted ∧
         a.registrarAssignsHearingDate ∧
@@ -13398,14 +13403,14 @@ def Rule50CurrentSetDownCompliant (a : Rule50MagistratesAppealCurrent2026) : Pro
           a.allPartiesConsentInWritingToEarlierDate) ∧
         a.subrule7RequirementsCompliedBeforeDateAssigned ∧
         a.partiesAndClerkGivenTwentyDaysWrittenNotice)) ∧
-  (a.appealSetDownNoticeDelivered →
-    (a.appealSetDownEffective ∧
-      (a.crossAppealDulyNoted → a.crossAppealSetDownEffective))) ∧
-  (a.crossAppealSetDownNoticeDelivered →
-    (a.crossAppealSetDownEffective ∧
-      a.appealSetDownEffective)) ∧
-  (a.judgePresidentDirectsUrgentAppeal →
-    (a.judgePresidentConsultsParties ∧ a.urgentDisposalTimeAndMannerDirected))
+    (a.appealSetDownNoticeDelivered →
+      (a.appealSetDownEffective ∧
+        (a.crossAppealDulyNoted → a.crossAppealSetDownEffective))) ∧
+    (a.crossAppealSetDownNoticeDelivered →
+      (a.crossAppealSetDownEffective ∧
+        a.appealSetDownEffective)) ∧
+    (a.judgePresidentDirectsUrgentAppeal →
+      (a.judgePresidentConsultsParties ∧ a.urgentDisposalTimeAndMannerDirected)))
 
 def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop :=
   (a.eJusticeOperational → a.oneRecordCopyFiledAndServed) ∧
@@ -13414,12 +13419,15 @@ def Rule50CurrentRecordCompliant (a : Rule50MagistratesAppealCurrent2026) : Prop
         ((a.appealHeardByMoreThanTwoJudges ∧ a.registrarRequestsAdditionalCopies) →
           a.additionalCopiesProvided))) ∧
     a.recordCompleteAndIndexed ∧ a.recordCertifiedByFilerOrPreparer ∧
-    a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.everyTenthLineNumbered ∧
+    a.recordDoubleSpacedAndSequentiallyPaginated ∧ a.recordOnFoolscapOrA4Paper ∧
+    a.everyTenthLineNumbered ∧
     a.twoCertifiedRecordCopiesServedOnEachOtherPartyAtLeastFifteenDaysBeforeHearing ∧
     (a.formalDocumentsAffectMerits →
       ¬ a.formalDocumentsOmittedAndListed) ∧
+    (¬ a.formalDocumentsAffectMerits →
+      a.formalDocumentsOmittedAndListed) ∧
     ¬ a.formalDocumentsOmittedDespiteAffectingMerits ∧
-    (a.formalDocumentsOmittedAndListed → a.recordCompleteAndIndexed) ∧
+    a.courtMayRequireCompleteOriginalRecord ∧
     (a.writtenConsentForNonMeritsExhibitsOrRecordPortions →
       a.omissionAgreementSignedAndFiledWithIncompleteRecord) ∧
     (a.specialCaseExclusivelyPointOfLaw →
