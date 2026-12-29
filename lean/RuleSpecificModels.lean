@@ -13865,24 +13865,73 @@ theorem rule50_current_record_has_2026_ejustice_or_conventional_copy_route
   exact ⟨h.1, fun hoffline => (h.2.1 hoffline).1⟩
 
 structure Rule51CriminalAppealCurrent2026 where
+  convictedPersonAppealsConvictionSentenceOrOrder : Prop
+  prosecutorAppealsDismissalOrOtherDecision : Prop
+  directorOfPublicProsecutionsSetsDown : Prop
+  registrarSetsDown : Prop
+  noticeGivenToAppellantOrLegalRepresentative : Prop
+  hearingDayAppointedByJudgePresident : Prop
+  appellantRepresentedByLegalRepresentative : Prop
+  appellantOrLegalRepresentativeEnsuresRecordBeforeCourt : Prop
+  directorOfPublicProsecutionsEnsuresRecordBeforeCourt : Prop
+  appellantWrittenArgumentWithinRegistrarTime : Prop
+  dppWrittenArgumentWithinRegistrarTime : Prop
+  appellantArgumentReferencesRecordAndAuthorities : Prop
+  dppArgumentReferencesRecordAndAuthorities : Prop
+  appellantListOfAuthoritiesIncluded : Prop
+  dppListOfAuthoritiesIncluded : Prop
+  eJusticeOperationalForArgument : Prop
+  argumentsFiledThroughEJustice : Prop
+  fourCopiesFiledSimultaneouslyIfEJusticeNotOperational : Prop
   eJusticeOperationalAndAppellantHasAccess : Prop
   noticeServedThroughEJustice : Prop
   appellantOrRepresentativeProvidedEmail : Prop
   noticeServedByEmail : Prop
   noticeServedBySheriffOrStateAuthorisedPerson : Prop
   addressForServiceProvided : Prop
+  addressAppearsOnNoticeOfAppeal : Prop
+  addressLaterFurnishedToRegistrarInWriting : Prop
   noOtherMeansAvailable : Prop
   registeredPostUsed : Prop
   section309CNoticeRequired : Prop
   section309CNoticeAtLeastTenDaysBeforeHearing : Prop
-  shorterNoticePeriodAgreedByAppellantAndDirectorOfPublicProsecutions : Prop
+  shorterNoticePeriodAgreedByAppellantOrRepresentative : Prop
+  shorterNoticePeriodAgreedByDppOrDesignatedPerson : Prop
   section309CNoticeSubstantiallyForm25 : Prop
+  noticeDeliveredToAppellantOrRepresentative : Prop
+  noticeDeliveredToDppOrDesignatedPerson : Prop
   eJusticeOperationalForNotice : Prop
   noticeSentThroughEJustice : Prop
   noticeSentToEmailAddress : Prop
   appellantIncarcerated : Prop
   noticeDeliveredToCorrectionalCentreHead : Prop
   correctionalCentreHeadHandsHardCopyToAppellant : Prop
+
+def Rule51CurrentSetDownCompliant (a : Rule51CriminalAppealCurrent2026) : Prop :=
+  (a.convictedPersonAppealsConvictionSentenceOrOrder ∨
+    a.prosecutorAppealsDismissalOrOtherDecision) ∧
+  (a.directorOfPublicProsecutionsSetsDown ∨ a.registrarSetsDown) ∧
+  a.noticeGivenToAppellantOrLegalRepresentative ∧
+  a.hearingDayAppointedByJudgePresident
+
+def Rule51CurrentRecordResponsibilityCompliant
+    (a : Rule51CriminalAppealCurrent2026) : Prop :=
+  (a.appellantRepresentedByLegalRepresentative →
+    a.appellantOrLegalRepresentativeEnsuresRecordBeforeCourt) ∧
+  (¬ a.appellantRepresentedByLegalRepresentative →
+    a.directorOfPublicProsecutionsEnsuresRecordBeforeCourt)
+
+def Rule51CurrentWrittenArgumentCompliant
+    (a : Rule51CriminalAppealCurrent2026) : Prop :=
+  a.appellantWrittenArgumentWithinRegistrarTime ∧
+  a.dppWrittenArgumentWithinRegistrarTime ∧
+  a.appellantArgumentReferencesRecordAndAuthorities ∧
+  a.dppArgumentReferencesRecordAndAuthorities ∧
+  a.appellantListOfAuthoritiesIncluded ∧
+  a.dppListOfAuthoritiesIncluded ∧
+  (a.eJusticeOperationalForArgument → a.argumentsFiledThroughEJustice) ∧
+  (¬ a.eJusticeOperationalForArgument →
+    a.fourCopiesFiledSimultaneouslyIfEJusticeNotOperational)
 
 def Rule51CurrentNoticeServiceCompliant (a : Rule51CriminalAppealCurrent2026) : Prop :=
   (a.noticeServedThroughEJustice →
@@ -13891,8 +13940,13 @@ def Rule51CurrentNoticeServiceCompliant (a : Rule51CriminalAppealCurrent2026) : 
   (a.noticeServedBySheriffOrStateAuthorisedPerson →
     a.addressForServiceProvided) ∧
   (a.registeredPostUsed →
-    (a.noOtherMeansAvailable ∧ a.addressForServiceProvided)) ∧
-  (a.noOtherMeansAvailable → a.registeredPostUsed) ∧
+    (a.noOtherMeansAvailable ∧
+      (a.addressAppearsOnNoticeOfAppeal ∨
+        a.addressLaterFurnishedToRegistrarInWriting))) ∧
+  (a.noOtherMeansAvailable →
+    (¬ a.noticeServedThroughEJustice ∧
+      ¬ a.noticeServedByEmail ∧
+      ¬ a.noticeServedBySheriffOrStateAuthorisedPerson)) ∧
   (a.noticeServedThroughEJustice ∨ a.noticeServedByEmail ∨
     a.noticeServedBySheriffOrStateAuthorisedPerson ∨ a.registeredPostUsed)
 
@@ -13900,8 +13954,13 @@ def Rule51CurrentSection309CNoticeCompliant
     (a : Rule51CriminalAppealCurrent2026) : Prop :=
   a.section309CNoticeRequired →
     ((a.section309CNoticeAtLeastTenDaysBeforeHearing ∨
-        a.shorterNoticePeriodAgreedByAppellantAndDirectorOfPublicProsecutions) ∧
+        (a.shorterNoticePeriodAgreedByAppellantOrRepresentative ∧
+          a.shorterNoticePeriodAgreedByDppOrDesignatedPerson)) ∧
       a.section309CNoticeSubstantiallyForm25 ∧
+      (a.noticeDeliveredToAppellantOrRepresentative ∧
+        a.noticeDeliveredToDppOrDesignatedPerson) ∧
+      (a.noticeSentToEmailAddress →
+        a.appellantOrRepresentativeProvidedEmail) ∧
       (a.eJusticeOperationalForNotice →
         (a.noticeSentThroughEJustice ∨ a.noticeSentToEmailAddress)) ∧
       (¬ a.eJusticeOperationalForNotice →
@@ -13911,6 +13970,52 @@ def Rule51CurrentSection309CNoticeCompliant
         (a.noticeDeliveredToCorrectionalCentreHead ∧
           a.correctionalCentreHeadHandsHardCopyToAppellant)))
 
+theorem rule51_current_setdown_requires_eligible_appeal_actor_notice_and_judge_president_day
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentSetDownCompliant a) :
+    (a.convictedPersonAppealsConvictionSentenceOrOrder ∨
+      a.prosecutorAppealsDismissalOrOtherDecision) ∧
+    (a.directorOfPublicProsecutionsSetsDown ∨ a.registrarSetsDown) ∧
+    a.noticeGivenToAppellantOrLegalRepresentative ∧
+    a.hearingDayAppointedByJudgePresident :=
+  h
+
+theorem rule51_current_record_responsibility_follows_representation_status
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentRecordResponsibilityCompliant a) :
+    (a.appellantRepresentedByLegalRepresentative →
+      a.appellantOrLegalRepresentativeEnsuresRecordBeforeCourt) ∧
+    (¬ a.appellantRepresentedByLegalRepresentative →
+      a.directorOfPublicProsecutionsEnsuresRecordBeforeCourt) :=
+  h
+
+theorem rule51_current_written_arguments_require_both_parties_and_mutatis_mutandis_content
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentWrittenArgumentCompliant a) :
+    a.appellantWrittenArgumentWithinRegistrarTime ∧
+    a.dppWrittenArgumentWithinRegistrarTime ∧
+    a.appellantArgumentReferencesRecordAndAuthorities ∧
+    a.dppArgumentReferencesRecordAndAuthorities ∧
+    a.appellantListOfAuthoritiesIncluded ∧
+    a.dppListOfAuthoritiesIncluded :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+theorem rule51_current_offline_written_arguments_require_four_simultaneous_copies
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentWrittenArgumentCompliant a)
+    (hoffline : ¬ a.eJusticeOperationalForArgument) :
+    a.fourCopiesFiledSimultaneouslyIfEJusticeNotOperational :=
+  h.2.2.2.2.2.2.2 hoffline
+
+theorem rule51_registered_post_requires_no_other_means_and_rule51_address
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentNoticeServiceCompliant a)
+    (hpost : a.registeredPostUsed) :
+    a.noOtherMeansAvailable ∧
+      (a.addressAppearsOnNoticeOfAppeal ∨
+        a.addressLaterFurnishedToRegistrarInWriting) :=
+  h.2.2.1 hpost
+
 theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
     (a : Rule51CriminalAppealCurrent2026)
     (h : Rule51CurrentSection309CNoticeCompliant a)
@@ -13918,7 +14023,7 @@ theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
     (hincarcerated : a.appellantIncarcerated) :
     a.noticeDeliveredToCorrectionalCentreHead ∧
       a.correctionalCentreHeadHandsHardCopyToAppellant := by
-  rcases h hrequired with ⟨_, _, _, _, hincarceratedNotice⟩
+  rcases h hrequired with ⟨_, _, _, _, _, _, hincarceratedNotice⟩
   exact hincarceratedNotice hincarcerated
 
 structure Rule52SupremeCourtAppealCurrent2026 where
