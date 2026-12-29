@@ -1,9 +1,11 @@
 # Formalisation progress
 
 **Audit date:** 29 December 2026  
-**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. Rule 50 has received a new source-bounded current/historical modelling and regression batch; Rule 50 remains Partial.  
-**Lean inventory:** 3,129 declarations across seven source modules. The exact declaration provenance check and legal-source consistency/browser Pages check passed in [run #52516270021](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52516270021); the seven-module Lean build and unfinished-proof/axiom guard passed in [run #52516223274](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52516223274). This count is an implementation inventory, not a measure of legal completeness.  
-**Outstanding closure:** clause-by-clause semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
+**Rule coverage:** 91/91 canonical Rule identifiers have at least one typed semantic/procedural model recorded in `docs/RULE_SEMANTIC_FORMALISATION_REGISTER.md`. This is model presence, not completion: no Rule is currently certified as exhaustively formalised. Rules 49A, 50 and 51 have received targeted current/historical version work; each remains Partial.  
+**Lean inventory:** 3,155 declarations across seven source modules. The seven-module Lean build and unfinished-proof/axiom guard passed in [run #52518069136](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52518069136); exact declaration provenance, source consistency and Pages/browser checks passed in [run #52518390270](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52518390270). This is an implementation inventory, not a measure of legal completeness.  
+**Outstanding closure:** M0 source/commencement inventory; clause-by-clause semantics and exceptions; primary Gazette page-image and amendment-chain proof; complete forms audit; local-division directives/calendars; comprehensive negative/boundary tests; independent practitioner review; dated current-law release.
+
+---
 
 ---
 
