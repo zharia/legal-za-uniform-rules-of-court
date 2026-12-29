@@ -11932,7 +11932,8 @@ def Rule57AInterlocutoryApplicationCompliant (a : Rule57APOCAApplication) : Prop
   a.interlocutoryOrderNeeded → a.interlocutoryApplicationOnRule6_11Notice
 
 structure Rule58Interpleader where
-  applicantExposedToTwoOrMoreAdverseClaims : Prop
+  applicantUnderLiabilityOrExpectsToBeSued : Prop
+  twoOrMoreClaimantsMakeAdverseClaimsInRespectOfLiability : Prop
   applicantMayDeliverInterpleaderNotice : Prop
   interpleaderNoticeDelivered : Prop
   propertyAttachedInExecution : Prop
@@ -11942,7 +11943,9 @@ structure Rule58Interpleader where
   claimsRelateToDeliverableThing : Prop
   claimsRelateToImmovableProperty : Prop
   moneyPaidToRegistrar : Prop
-  deliverableThingTenderedOrSecured : Prop
+  deliverableThingTenderedToRegistrar : Prop
+  registrarDirectsStepsToSecureDeliverableThing : Prop
+  applicantTakesRegistrarDirectedStepsToSecureThing : Prop
   immovableTitleDeedsAvailable : Prop
   immovableTitleDeedsLodgedIfAvailable : Prop
   undertakingToSignTransferDocuments : Prop
@@ -11952,6 +11955,7 @@ structure Rule58Interpleader where
   applicantAffidavitClaimsNoInterestBeyondCosts : Prop
   applicantAffidavitDeniesCollusion : Prop
   applicantUndertakesToAbideByCourtDirections : Prop
+  claimantNoticeAndAffidavitDulyDelivered : Prop
   claimantDeliversParticulars : Prop
   claimantDeliversParticularsInTime : Prop
   claimantAppearsToSupportClaim : Prop
@@ -11967,10 +11971,12 @@ structure Rule58Interpleader where
   courtMayMakeCostsAndExpensesOrder : Prop
   interpleaderNoticeIssuedByDefendant : Prop
   actionStayedPendingInterpleader : Prop
+  otherPartyToActionAppliesForDifferentStayOrder : Prop
   courtOrdersOtherwiseOnApplication : Prop
 
 def Rule58InterpleaderNoticePower (i : Rule58Interpleader) : Prop :=
-  i.applicantExposedToTwoOrMoreAdverseClaims →
+  (i.applicantUnderLiabilityOrExpectsToBeSued ∧
+    i.twoOrMoreClaimantsMakeAdverseClaimsInRespectOfLiability) →
     i.applicantMayDeliverInterpleaderNotice
 
 def Rule58ExecutionInterpleaderRolesCompliant
@@ -11982,7 +11988,10 @@ def Rule58ExecutionInterpleaderRolesCompliant
 def Rule58SubjectMatterSecured (i : Rule58Interpleader) : Prop :=
   i.interpleaderNoticeDelivered →
     ((i.claimsRelateToMoney → i.moneyPaidToRegistrar) ∧
-      (i.claimsRelateToDeliverableThing → i.deliverableThingTenderedOrSecured) ∧
+      (i.claimsRelateToDeliverableThing →
+        (i.deliverableThingTenderedToRegistrar ∨
+          (i.registrarDirectsStepsToSecureDeliverableThing ∧
+            i.applicantTakesRegistrarDirectedStepsToSecureThing))) ∧
       (i.claimsRelateToImmovableProperty →
         ((i.immovableTitleDeedsAvailable →
             i.immovableTitleDeedsLodgedIfAvailable) ∧
@@ -12005,18 +12014,21 @@ def Rule58ClaimantServiceDetailsCompliant (i : Rule58Interpleader) : Prop :=
         i.claimantEmailAddressSpecified))
 
 def Rule58ClaimantDefaultRemedy (i : Rule58Interpleader) : Prop :=
-  (i.interpleaderNoticeDelivered ∧
+  (i.claimantNoticeAndAffidavitDulyDelivered ∧
     (¬ i.claimantDeliversParticularsInTime ∨
-      ¬ i.claimantAppearsToSupportClaim)) →
+      (i.claimantDeliversParticulars ∧
+        ¬ i.claimantAppearsToSupportClaim))) →
         i.courtMayBarClaimantForDefault
 
 def Rule58CourtPowersAndStay (i : Rule58Interpleader) : Prop :=
-  (i.interpleaderNoticeDelivered →
+  ((i.claimantDeliversParticulars ∧ i.claimantAppearsToSupportClaim) →
     (i.courtMayAdjudicateClaimAfterEvidence ∧
       i.courtMayJoinClaimantAsDefendant ∧
       i.courtMayStateSpecialCase ∧
       i.courtMayDismissIfImproper ∧
       i.courtMayMakeCostsAndExpensesOrder)) ∧
+  (i.courtOrdersOtherwiseOnApplication →
+    i.otherPartyToActionAppliesForDifferentStayOrder) ∧
   (i.interpleaderNoticeIssuedByDefendant →
     (i.actionStayedPendingInterpleader ∨
       i.courtOrdersOtherwiseOnApplication))
