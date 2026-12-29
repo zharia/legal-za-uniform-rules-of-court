@@ -1,0 +1,48 @@
+# Rule 27 — Extension of time, removal of bar and condonation: clause-by-clause formalisation audit
+
+**Status:** Partial — agreement and court-application routes are separated; court relief is scoped to a time limit prescribed by the Rules or an order; good-cause, post-expiry, expiry-consequence, condonation and rule nisi revival gateways are represented. Exhaustive term/order alternatives and cross-rule integration remain open.  
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 27, lines 1984–2005, including only the inline amendment annotations printed in that transcription. No other legal authority is admitted.
+
+## Source boundary
+
+Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 February 1966. Rule 27(4) records the inline insertion by GNR 2164 and GNR 2642, with the stated effective dates. Rule 27(1)–(4) are modelled only from the supplied Rule 27 transcription. Rule 26 is referenced only where the surrounding model describes the consequence of a pleading bar; no outside source is used.
+
+## Clause register
+
+| Provision | Source requirement | Canonical model | Closure assessment |
+|---|---|---|---|
+| 27(1) | In absence of party agreement, court may on application on notice and good cause extend or abridge time prescribed by Rules or court order, on terms it considers appropriate | `Rule27PartyAgreementTimeReliefCompliant`, `Rule27TimeReliefPermitted`, `Rule27TimeReliefOrderCompliant` | Agreement is an independent route. Court route requires absence of agreement, covered time-limit source, notice and good cause. Court power is marked discretionary. The terms on which a particular order is made remain a supplied judicial outcome. |
+| 27(2) | Extension may be granted after expiry; court may recall, vary or cancel expiry consequences | `Rule27LateExtensionPermitted`, `Rule27ExpiryConsequencesAdjustmentAvailable`, `Rule27ExpiryConsequencesAdjustmentCompliant` | Post-expiry application and extension order are both required before expiry consequences can be adjusted. Recall/variation/cancellation is discretionary. |
+| 27(3) | Court may condone any non-compliance on good cause shown | `Rule27CondonationPermitted`, `Rule27CondonationOrderCompliant` | Non-compliance and good cause are explicit prerequisites; court power is discretionary. |
+| 27(4) | After rule nisi discharged by applicant's default of appearance, court or judge may revive it and direct that revived rule need not be served again | `Rule27RuleNisiRevivalPermitted`, `Rule27RuleNisiRevivalOrderCompliant` | Revival requires prior discharge by applicant default. A no-reservice direction is conditional on revival. Power is discretionary. |
+
+## Theorem evidence
+
+- A court extension/abridgement order requires absence of party agreement, a covered time-limit source, notice and good cause.
+- A party-agreement route is distinct from the court application route.
+- A late extension is permitted after original expiry when the ordinary court-relief gateway is met.
+- Expiry-consequence recall, variation or cancellation requires a late extension route and a court extension/abridgement order.
+- Condonation requires non-compliance and good cause.
+- Revival requires discharge of the rule nisi by the applicant's default of appearance.
+- A direction that the revived rule need not be served again requires revival.
+
+## Semantic cautions and remaining closure work
+
+1. The model does not decide whether good cause exists; it records the required proposition.
+2. The agreement route records that the parties agree to time relief. The precise agreement's content, validity and any dispute about it are not adjudicated by this model.
+3. The court's chosen terms under Rule 27(1), and the precise form of recall, variation or cancellation under (2), remain judicial-outcome inputs rather than invented mandatory terms.
+4. The Rule 27(2) expiry adjustment is conditioned on a late extension/abridgement order. Whether a particular consequence is recallable, variable or cancellable remains for the court's order.
+5. Rule 27(3) does not prescribe an application-notice gateway in its text; the model therefore does not import Rule 27(1)'s notice condition into condonation.
+6. Rule 27(4) is limited to a rule nisi discharged by default of appearance by the applicant. The model does not infer other grounds for revival.
+7. Inline amendment annotations do not establish Gazette page-image proof or a complete historical text chain.
+
+## Acceptance evidence still required
+
+- [ ] Add positive and negative witnesses for party agreement versus court application; missing scope, notice or good cause; pre-expiry/post-expiry; each expiry-consequence remedy; condonation; revival and no-reservice.
+- [ ] Add a cross-rule test showing how a Rule 26 bar can be addressed through the Rule 27 extension/condonation routes without treating either as automatic.
+- [ ] Add independent tests for time limits fixed by the Rules, a court order, and an order extending/abridging time, using only in-repository Rule text.
+- [ ] Add explicit tests for the optional terms and distinct recall/variation/cancellation outcomes without treating any as mandatory.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Run the full Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance suite after the latest Rule 27 changes.
+
+**Source-proof disposition:** Rule 27's supplied transcription and its inline amendment annotations have been reviewed. Rule 27 remains **Partial** pending adversarial witnesses, cross-rule integration and source-version proof.
