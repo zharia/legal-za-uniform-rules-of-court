@@ -1642,3 +1642,16 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and source/provenance validation pending after model commit 8fe3a2eb2d6538937599d4711cc76e9ea4b02e78. Exact declaration inventory is 3,303; Rule 68 provenance now records 31 declarations.
 - [ ] Rule 68 remains Partial. Item 5(c)(xiii)–(xix), item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
 - [ ] Sole source: Rule 68 tariff item 5(c)(ix)–(xii) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
+
+
+## Rule 68 tariff item 5(c)(xiii)–(xiv) — auction services and immovable-sale commission — 29 December 2026
+
+- [x] Item 5(c)(xiii)(aa)–(cc): R148,00 each for considering original conditions, further/amended conditions and settling conditions of sale.
+- [x] Item 5(c)(xiii)(dd): R445,00 for all necessary attendances prescribed by law in relation to auctions.
+- [x] Item 5(c)(xiii)(ee): R293,00 for conducting the auction, but not where commission under item (xiv) is claimed.
+- [x] Item 5(c)(xiv): exact tier calculation uses 6% on first R100,000, 3.5% on next R300,000 and 1.5% on the balance; floor R3,000, cap R40,000. Calculation uses ten-thousandths of a cent to preserve exact percentage results without imposing an unprovided rounding rule.
+- [x] Commission must include sheriff bank charges and expenses of paying proceeds into trust, and is payable by the purchaser; commission and the separate auction-conducting fee cannot both be claimed.
+- [x] Added positive/negative tests for fee categories, minimum, percentage tier, maximum, payer, inclusive expenses and no-double-charge rule.
+- [ ] Integrated Lean and source/provenance validation pending after model commit 557f4f46bb2b2cfdce001e4d7a33b65aea0da80e and tactic correction 25be3a0a4dcf37224e0a81490ab3f56d16101029. Exact declaration inventory is 3,308; Rule 68 provenance now records 36 declarations.
+- [ ] Rule 68 remains Partial. Item 5(c)(xv)–(xix), item 5(d)–(e), items 6–17, amendment/version reconciliation and independent review remain open.
+- [ ] Sole source: Rule 68 tariff item 5(c)(xiii)–(xiv) in Uniform-Rules-of-Court.md, lines 6039–6360. No external source or authority has been added.
