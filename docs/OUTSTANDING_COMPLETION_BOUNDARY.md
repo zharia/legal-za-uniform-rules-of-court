@@ -740,3 +740,8 @@ Rule 37A's statement-consideration precondition and notice/mode/dispensation reg
 
 
 Rule 37B's all-parties archive notice passed Lean in [run #52418411839](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52418411839), commit `b5e588f2b2cea6d4bac10e9ee68366d5569c3a2a`. Pages found stale source-line references in the TrialAndRemedialModels provenance after Rule 37B regression examples shifted later declarations; 303 offsets were regenerated in `5bbb8363f99f588f8202c726832e03cff4cf9a00`. The refreshed provenance check is pending.
+
+
+## Rule 38 subpoena and commission-record corrections — 29 December 2026
+
+Rule 38 witness subpoenas now require registrar issue and 1–4 named witnesses; document and thing production both require Form 16A and trial production particulars; both require return after inspection/copying/photographing. Commission records now permit narrative recording or a transcript/mechanical record certified by both transcriber and commissioner, and require the commissioner to return the record with certificate for inclusion in the case record. Positive/negative regressions added. Source: `Uniform-Rules-of-Court.md:3257–3383`. No declaration count change (3,018); provenance refreshed. Validation pending.
