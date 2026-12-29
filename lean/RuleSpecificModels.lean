@@ -23920,4 +23920,133 @@ theorem rule70_act_after_1993_tariff_change_uses_r974_tariff_only :
       { year := 1993, month := 7, day := 2 } = .R974_1993TariffOnly := by decide
 
 
+/-! ## Rule 70 appended attorney tariff — fixed-rate item catalogue -/
+
+inductive Rule70AttorneyTariffUnit where
+  | quarterHourOrPart
+  | page
+  | A4Page
+  | fiveMinutesOrPart
+  | warrant
+  | reissue
+  deriving DecidableEq, Repr
+
+inductive Rule70AttorneyTariffFixedItem where
+  | A1Attorney | A1Candidate
+  | A2Attorney | A2Candidate
+  | A3Attorney
+  | A4Attorney | A4Candidate
+  | A5Attorney | A5Candidate
+  | A6Attorney | A6Candidate
+  | A7Attorney | A7Candidate
+  | A8Attorney | A8Candidate
+  | A9Attorney | A9Candidate
+  | B1
+  | B2
+  | B3
+  | C1
+  | C2Attorney | C2Candidate
+  | D1
+  | D2Attorney | D2Candidate
+  | D7
+  | F1
+  | F2
+  deriving DecidableEq, Repr
+
+def rule70AttorneyTariffFixedRateCents
+    (item : Rule70AttorneyTariffFixedItem) : Nat :=
+  match item with
+  | .A1Attorney | .A2Attorney | .A3Attorney | .A4Attorney |
+    .A5Attorney | .A6Attorney | .A7Attorney | .A8Attorney |
+    .A9Attorney | .C2Attorney | .D2Attorney => 41700
+  | .A1Candidate | .A2Candidate | .A4Candidate | .A5Candidate |
+    .A6Candidate | .A7Candidate | .A8Candidate | .A9Candidate |
+    .C2Candidate | .D2Candidate => 13000
+  | .B1 | .B3 => 16800
+  | .B2 => 41700
+  | .C1 => 8400
+  | .D1 => 700
+  | .D7 => 200
+  | .F1 => 82800
+  | .F2 => 20800
+
+def rule70AttorneyTariffFixedUnit
+    (item : Rule70AttorneyTariffFixedItem) : Rule70AttorneyTariffUnit :=
+  match item with
+  | .A1Attorney | .A1Candidate | .A2Attorney | .A2Candidate |
+    .A3Attorney | .A4Attorney | .A4Candidate | .A5Attorney |
+    .A5Candidate | .A6Attorney | .A6Candidate | .A7Attorney |
+    .A7Candidate | .A8Attorney | .A8Candidate | .A9Attorney |
+    .A9Candidate | .C2Attorney | .C2Candidate | .D2Attorney |
+    .D2Candidate => .quarterHourOrPart
+  | .B1 | .B2 | .B3 | .C1 | .D7 => .page
+  | .D1 => .A4Page
+  | .F1 => .warrant
+  | .F2 => .reissue
+
+theorem rule70_attorney_tariff_fixed_rates_are_source_exact :
+    (rule70AttorneyTariffFixedRateCents .A1Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A1Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .A2Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A2Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .A3Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A4Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A4Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .A5Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A5Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .A6Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A6Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .A7Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A7Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .A8Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A8Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .A9Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .A9Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .B1 = 16800) ∧
+    (rule70AttorneyTariffFixedRateCents .B2 = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .B3 = 16800) ∧
+    (rule70AttorneyTariffFixedRateCents .C1 = 8400) ∧
+    (rule70AttorneyTariffFixedRateCents .C2Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .C2Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .D1 = 700) ∧
+    (rule70AttorneyTariffFixedRateCents .D2Attorney = 41700) ∧
+    (rule70AttorneyTariffFixedRateCents .D2Candidate = 13000) ∧
+    (rule70AttorneyTariffFixedRateCents .D7 = 200) ∧
+    (rule70AttorneyTariffFixedRateCents .F1 = 82800) ∧
+    (rule70AttorneyTariffFixedRateCents .F2 = 20800) := by
+  decide
+
+theorem rule70_attorney_tariff_fixed_units_are_source_exact :
+    (rule70AttorneyTariffFixedUnit .A1Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A1Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A2Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A2Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A3Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A4Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A4Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A5Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A5Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A6Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A6Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A7Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A7Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A8Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A8Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A9Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .A9Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .B1 = .page) ∧
+    (rule70AttorneyTariffFixedUnit .B2 = .page) ∧
+    (rule70AttorneyTariffFixedUnit .B3 = .page) ∧
+    (rule70AttorneyTariffFixedUnit .C1 = .page) ∧
+    (rule70AttorneyTariffFixedUnit .C2Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .C2Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .D1 = .A4Page) ∧
+    (rule70AttorneyTariffFixedUnit .D2Attorney = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .D2Candidate = .quarterHourOrPart) ∧
+    (rule70AttorneyTariffFixedUnit .D7 = .page) ∧
+    (rule70AttorneyTariffFixedUnit .F1 = .warrant) ∧
+    (rule70AttorneyTariffFixedUnit .F2 = .reissue) := by
+  decide
+
+
 end SouthAfricanUniformRules
