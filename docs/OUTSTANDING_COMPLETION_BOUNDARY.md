@@ -1533,3 +1533,6 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 - [ ] Integrated Lean and Pages/provenance validation pending after code commit 88bc278709e702daf48c95df706e31760a94fea0, provenance commit b19e49fd3284e27fbc42ff5b759cf6f83445b8ce, and count-guard commit 078931b0c4013a1c3eddd0512e16a042476672ad.
 - [ ] Rule 67 remains Partial pending source-image proof for its historical substitutions, complete amendment-chain reconciliation, interactions with actual registrar fee claims, and independent legal review.
 - [ ] Sole legal source: Rule 67 and its printed amendment annotations in Uniform-Rules-of-Court.md, lines 5953 onward. No external source has been introduced.
+
+
+- [x] Rule 67's quantity-exact registrar fee claims passed the integrated seven-module Lean build and unfinished-proof/axiom guard in [run #52561332891](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52561332891), commit `b1b633f2b11105c9d1d57eab392e3245691edd8a`. The exact seven-module inventory is 3,277 declarations; the provenance inventory and count guard agree. The README's displayed count was also refreshed to 3,277 in commit `b08696c7f3a6e12bbb80378c52ceafb5e6e04a9d`.
