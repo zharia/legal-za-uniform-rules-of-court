@@ -1421,3 +1421,15 @@ The Rule 69(8)(1)(a) trial appearance condition is now separately triggered and 
 - [ ] Final Pages/source/provenance check for the 3,269-declaration update; a previous Pages run failed only because the new provenance group lacked a Markdown source link. That link has since been corrected; the rerun is pending.
 - [ ] Rule 70 remains Partial. Still outstanding: independent source-image review of the complete GN R.6753/2025 tariff, exact amendment/version reconciliation for every item, further negative and boundary tests, integrated cross-rule tariff checks and independent legal review.
 - [ ] No source outside the existing source documentation in this repository was added. The Rule 70 calculations rely on Section E of Uniform-Rules-of-Court.md and the already-recorded GN R.6753/2025 source facts in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md.
+
+
+## Rule 70 — Section E fee calculations integrated into compliance predicate — 29 December 2026
+
+- [x] Extended the Rule 70 tariff condition record to carry the Section E item 1 attorney-fee base and claimed fee amount, and the Section E item 2 total bill amount and claimed taxation-attendance fee amount.
+- [x] The integrated compliance predicate now rejects an item 1 amount unless it equals exactly 11% of the correct base (taxed fees allowed or untaxed fees charged, selected by the source condition).
+- [x] The integrated compliance predicate now rejects an item 2 amount unless it equals the exact progressive 11% / 6% / 3% calculation over the first R10,000, next R10,000 and remaining balance.
+- [x] Added negative regressions for an item 1 amount one hundredth of a cent above the calculated value and an item 2 amount one hundredth of a cent below the calculated value.
+- [x] Refreshed all RuleSpecificModels provenance line references. The seven-module declaration inventory remains 3,269; the exact-count guard remains 3,269.
+- [ ] Lean validation for the integrated compliance predicate and new negative regressions is pending in the runs triggered by commits 255cfeda927ff7a8b9490fa27a685b26d08ce66f and a89faa41d63cb0074467a36659c21e5ea3f7fa83.
+- [ ] Rule 70 remains Partial. Complete item-by-item amendment proof, source-image verification, remaining tariff exceptions, cross-rule consistency and independent legal review remain outstanding.
+- [ ] The only legal source basis is Rule 70 and its appended tariff in Uniform-Rules-of-Court.md, together with GN R.6753/2025 facts already present in AMENDMENT_REGISTER.md and docs/CURRENT_RULE_SOURCE_BASELINE.md. No new authority has been added.
