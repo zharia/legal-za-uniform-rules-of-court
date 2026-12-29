@@ -1052,3 +1052,7 @@ The source preserves Rule 51(5)(b)(i) hand-delivery to both recipients with proo
 ## 29 December 2026 — Rule 51 integrated and historical compliance gates
 
 The current Rule 51 model now has an integrated predicate spanning set-down, record responsibility, written arguments, general notice service and section 309C notice. The pre-2026 baseline has explicit set-down and representation-sensitive record-responsibility theorems. Code commits 6fee0c5e7517c9765f3808639d6892cc14bd1983 and 9de3217009af59a3e8af46a1fd350d2a92442ba5; provenance commit 242c734bfea52c7a673060699704d8b81422d715; exact-count guard 3,155 in e2765ce49e577f3054b1995862ff676e29f57ac2. Latest hand-delivery correction is still awaiting CI. Rule 51 remains Partial.
+
+## 29 December 2026 — Rule 51 validation disposition
+
+The Rule 51 current/historical model, including the hand-delivery/proof-of-receipt alternative, numeric 10-day notice and shorter-agreement route, passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52518069136](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52518069136). Exact declaration provenance, legal-source consistency and Pages/browser checks passed in [run #52518390270](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52518390270). Current inventory: 3,155 declarations. Rule 51 remains Partial pending full amendment-chain, exceptions, historical branch and independent review.
