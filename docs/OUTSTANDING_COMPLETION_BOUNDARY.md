@@ -873,3 +873,6 @@ Corrected the mandatory registrar referral, advocate nomination/acting chain, di
 ## Rule 41 withdrawal, abandonment and settlement corrections — 29 December 2026
 
 Corrected permissive costs application and request-based taxation, court-order effect of a costs undertaking, the legal effect of partial abandonment, and the requirement to notify all interested parties at least five days before a settlement-judgment application. Added boundary regressions. Sole source: `Uniform-Rules-of-Court.md:3660–3694`. Validation pending.
+
+
+Rule 42 remains partial. Its source proof and Lean predicate/tests are limited to the direct source text in `Uniform-Rules-of-Court.md:3835–3855`; no external source was added. Outstanding: source-image and full amendment-chain proof within the supplied source documentation, complete adversarial tests, and independent procedural-law review.
