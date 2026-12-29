@@ -7785,10 +7785,10 @@ example :
   native_decide
 
 def rule21RequestLeadTimeSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 21 2 20
+  ruleCourtDayDeadlineSpecification 21 2 20 "date of trial"
 
 def rule21ReplyDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 21 2 10
+  ruleCourtDayDeadlineSpecification 21 2 10 "date request received"
 
 def Rule21RequestDateTimely
     (requestDate trialDate : GregorianDate) : Bool :=
