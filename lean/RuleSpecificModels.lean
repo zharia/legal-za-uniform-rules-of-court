@@ -7154,6 +7154,39 @@ theorem rule11_no_consolidation_order_without_convenience
   intro horder
   exact hnotConvenient (rule11_consolidation_order_requires_judicial_convenience a h horder)
 
+
+
+theorem rule11_no_separate_actions_precludes_consolidation
+    (a : Rule11ConsolidationApplication)
+    (hnoSeparate : ¬ a.separateActionsInstituted) :
+    ¬ Rule11ValidConsolidation a := by
+  intro h
+  exact hnoSeparate h.1
+
+theorem rule11_nonparty_cannot_apply_for_consolidation
+    (a : Rule11ConsolidationApplication)
+    (hnotParty : ¬ a.applicantIsPartyToActions) :
+    ¬ Rule11ValidConsolidation a := by
+  intro h
+  exact hnotParty h.2.1
+
+theorem rule11_further_procedure_order_requires_consolidation
+    (a : Rule11ConsolidationApplication)
+    (h : Rule11FurtherProcedureDirectionValid a)
+    (hnoConsolidation : ¬ a.courtOrdersConsolidation) :
+    ¬ a.courtDirectsFurtherProcedure := by
+  intro hdirection
+  exact hnoConsolidation (h hdirection)
+
+theorem rule11_single_judgment_requires_consolidation_order
+    (a : Rule11ConsolidationApplication)
+    (h : Rule11SingleJudgmentValid a)
+    (hnoConsolidation : ¬ a.courtOrdersConsolidation) :
+    ¬ a.courtGivesOneJudgmentDisposingAllDisputes := by
+  intro hjudgment
+  exact hnoConsolidation (h hjudgment)
+
+
 /-! ## Rule 12 — intervention at any stage on notice -/
 
 structure Rule12InterventionApplication where
