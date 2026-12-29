@@ -1875,3 +1875,12 @@ The Rule 1B(17) service predicate now also enforces that the two registration-st
 
 - [x] The Rule 1B registration-state equivalence invariant and contradictory-state negative witness passed the seven-module Lean build and unfinished-proof/axiom guard in [run #52414599307](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52414599307), commit `0c7317581062a5c02c0e2bb02f6dc4e8990a0cdc`.
 - [x] Pages validation exposed stale RuleSpecificModels provenance line references after the two-line Rule 1B refinement. Regenerated the affected module's declaration line references (374 rows) in commit `6df0547e1a90eaf4f05f08cea43781df279c7518`; the declaration inventory remains 3,017. The provenance/site check is rerunning against the refreshed ledger.
+
+
+### 29 December 2026 — Rule 54 indictment actor and costs-timing correction
+
+A source-to-model comparison of GN R.7531/2026, GG 54757, p. 239, exposed a conflation in the indictment process model. Rule 54(1) governs who sues out the writ; Rules 54(3)–(4) separately permit the DPP, another prosecutor or that prosecutor's legal representative to endorse the trial notice and deliver the process to the sheriff. The former single `issuer` field incorrectly restricted the latter roles to the writ-issuer branch. The model now separates `writIssuer`, `trialNoticeIssuer` and `sheriffDeliveryIssuer`.
+
+The same comparison identified that Rule 54(4) requires private-prosecution costs and charges to be handed to the sheriff **at the same time** as delivery. The field now encodes that temporal relationship (`privateProsecutionServiceCostsPaidToSheriffAtDelivery`), with a negative witness proving that payment not made at delivery fails. Two positive examples demonstrate independent notice/delivery actors for DPP and private-prosecution writ routes.
+
+The primary source is the already-listed GN R.7531/2026 source record in `docs/CURRENT_RULE_SOURCE_BASELINE.md`; no external authority was added. One new Lean inductive records the permitted Rule 54(3)–(4) actor class. The current declaration inventory is 3,018 across seven modules. Lean and provenance validation are pending.
