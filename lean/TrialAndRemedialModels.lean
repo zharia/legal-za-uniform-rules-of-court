@@ -414,7 +414,7 @@ structure Rule37BArchiveTrigger where
   monthsSinceSummonsIssued : Nat
   writtenApplicationForTrialSetDownMade : Prop
   matterReadyForReferralToRule37ACaseManagement : Prop
-  registrarGivesWrittenNotice : Prop
+  registrarGivesAllPartiesWrittenNotice : Prop
   daysOfNotice : Nat
   extensionApplicationPending : Prop
   pendingApplicationMeetsRule37B2 : Prop
@@ -426,7 +426,7 @@ def ValidRule37BArchiveTrigger (a : Rule37BArchiveTrigger) : Prop :=
   (a.monthsSinceSummonsIssued ≥ 24 ∧
       (¬ a.writtenApplicationForTrialSetDownMade ∨
         ¬ a.matterReadyForReferralToRule37ACaseManagement)) →
-    (a.registrarGivesWrittenNotice ∧ a.daysOfNotice ≥ 30 ∧
+    (a.registrarGivesAllPartiesWrittenNotice ∧ a.daysOfNotice ≥ 30 ∧
       ¬ (a.extensionApplicationPending ∧ a.extensionGranted) ∧
       (a.extensionApplicationPending →
         (a.pendingApplicationMeetsRule37B2 ∧
@@ -480,7 +480,7 @@ example : ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := False
        matterReadyForReferralToRule37ACaseManagement := True
-       registrarGivesWrittenNotice := True
+       registrarGivesAllPartiesWrittenNotice := True
        daysOfNotice := 30
        extensionApplicationPending := True
        pendingApplicationMeetsRule37B2 := True
@@ -493,7 +493,7 @@ example : ¬ ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := False
        matterReadyForReferralToRule37ACaseManagement := True
-       registrarGivesWrittenNotice := True
+       registrarGivesAllPartiesWrittenNotice := True
        daysOfNotice := 30
        extensionApplicationPending := True
        pendingApplicationMeetsRule37B2 := False
@@ -506,7 +506,7 @@ example : ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := False
        matterReadyForReferralToRule37ACaseManagement := True
-       registrarGivesWrittenNotice := True
+       registrarGivesAllPartiesWrittenNotice := True
        daysOfNotice := 30
        extensionApplicationPending := False
        pendingApplicationMeetsRule37B2 := False
@@ -519,7 +519,7 @@ example : ¬ ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := False
        matterReadyForReferralToRule37ACaseManagement := True
-       registrarGivesWrittenNotice := True
+       registrarGivesAllPartiesWrittenNotice := True
        daysOfNotice := 30
        extensionApplicationPending := False
        pendingApplicationMeetsRule37B2 := False
@@ -532,7 +532,7 @@ example : ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := False
        matterReadyForReferralToRule37ACaseManagement := True
-       registrarGivesWrittenNotice := True
+       registrarGivesAllPartiesWrittenNotice := True
        daysOfNotice := 30
        extensionApplicationPending := False
        pendingApplicationMeetsRule37B2 := False
@@ -545,7 +545,7 @@ example : ¬ ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := False
        matterReadyForReferralToRule37ACaseManagement := True
-       registrarGivesWrittenNotice := True
+       registrarGivesAllPartiesWrittenNotice := True
        daysOfNotice := 30
        extensionApplicationPending := True
        pendingApplicationMeetsRule37B2 := True
@@ -617,7 +617,7 @@ example : ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := True
        matterReadyForReferralToRule37ACaseManagement := False
-       registrarGivesWrittenNotice := True
+       registrarGivesAllPartiesWrittenNotice := True
        daysOfNotice := 30
        extensionApplicationPending := False
        pendingApplicationMeetsRule37B2 := False
@@ -630,7 +630,7 @@ example : ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 23
        writtenApplicationForTrialSetDownMade := False
        matterReadyForReferralToRule37ACaseManagement := False
-       registrarGivesWrittenNotice := False
+       registrarGivesAllPartiesWrittenNotice := False
        daysOfNotice := 0
        extensionApplicationPending := False
        pendingApplicationMeetsRule37B2 := False
@@ -643,7 +643,7 @@ example : ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := True
        matterReadyForReferralToRule37ACaseManagement := True
-       registrarGivesWrittenNotice := False
+       registrarGivesAllPartiesWrittenNotice := False
        daysOfNotice := 0
        extensionApplicationPending := False
        pendingApplicationMeetsRule37B2 := False
@@ -656,7 +656,7 @@ example : ¬ ValidRule37BArchiveTrigger
     ({ monthsSinceSummonsIssued := 24
        writtenApplicationForTrialSetDownMade := False
        matterReadyForReferralToRule37ACaseManagement := True
-       registrarGivesWrittenNotice := True
+       registrarGivesAllPartiesWrittenNotice := True
        daysOfNotice := 29
        extensionApplicationPending := False
        pendingApplicationMeetsRule37B2 := False
@@ -691,6 +691,20 @@ example : ¬ ValidRule37BExtensionOrder
        registrarRefersMatterToCaseManagementJudge := True
        Rule37AAppliesMutatisMutandis := True } : Rule37BExtensionOrder) := by
   simp [ValidRule37BExtensionOrder]
+
+
+example : ¬ ValidRule37BArchiveTrigger
+    ({ monthsSinceSummonsIssued := 24
+       writtenApplicationForTrialSetDownMade := False
+       matterReadyForReferralToRule37ACaseManagement := True
+       registrarGivesAllPartiesWrittenNotice := False
+       daysOfNotice := 30
+       extensionApplicationPending := False
+       pendingApplicationMeetsRule37B2 := False
+       extensionGranted := False
+       grantedOrderMeetsRule37B3To5 := False
+       registrarRemovesFileFromPendingRecordAndArchives := True } : Rule37BArchiveTrigger) := by
+  simp [ValidRule37BArchiveTrigger]
 
 end SouthAfricanUniformRules
 
