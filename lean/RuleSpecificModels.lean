@@ -13983,7 +13983,8 @@ theorem rule10_joined_plaintiff_costs_order_requires_failure_and_joinder_costs
     (c : Rule10CostsPowers)
     (h : Rule10CostsOrdersAuthorised c)
     (horder : c.courtOrdersJoinedPlaintiffToPayJoinderCosts) :
-    c.unsuccessfulJoinedPlaintiff ∧ c.costsOccasionedByJoining := h.1 horder
+    c.unsuccessfulJoinedPlaintiff ∧ c.costsOccasionedByJoining ∧
+      c.otherPartyReceivesJoinderCosts := h.1 horder
 
 
 
@@ -13998,7 +13999,7 @@ theorem rule10_joint_several_defendant_cost_order_preserves_one_payer_discharge
     (h : Rule10CostsOrdersAuthorised c)
     (horder : c.courtOrdersUnsuccessfulDefendantsJointlyAndSeverally) :
     c.onePayingUnsuccessfulDefendantAbsolvesOthersFromSuccessfulDefendantCosts :=
-  (h.2.2.2).1 horder |>.2.2
+  (h.2.2.1 horder).2.2
 
 structure Rule10SeparateTrialApplication where
   applicationByParty : Prop
