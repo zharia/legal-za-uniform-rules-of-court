@@ -9436,6 +9436,7 @@ example : Rule29TrialNoticeDateTimely
 
 structure Rule30IrregularProceedingRemedy where
   irregularOrImproperStepTaken : Prop
+  stepTakenByAnotherParty : Prop
   applicantIsPartyToCause : Prop
   applicationOnNoticeToAllParties : Prop
   particularsOfIrregularitySpecified : Prop
@@ -9447,9 +9448,11 @@ structure Rule30IrregularProceedingRemedy where
   courtOrderNotYetCompliedWith : Prop
   furtherStepTakenBeforeCompliance : Prop
   applicationForExtensionToComply : Prop
+  extensionApplicationIsOnlyFurtherStep : Prop
 
 def Rule30ApplicationAdmissible (r : Rule30IrregularProceedingRemedy) : Prop :=
   r.irregularOrImproperStepTaken ∧
+    r.stepTakenByAnotherParty ∧
     r.applicantIsPartyToCause ∧
     r.applicationOnNoticeToAllParties ∧
     r.particularsOfIrregularitySpecified ∧
@@ -9465,7 +9468,8 @@ def Rule30CourtRemedy (r : Rule30IrregularProceedingRemedy) : Prop :=
 def Rule30FurtherStepProhibited (r : Rule30IrregularProceedingRemedy) : Prop :=
   r.courtOrderNotYetCompliedWith →
     (¬ r.furtherStepTakenBeforeCompliance ∨
-      r.applicationForExtensionToComply)
+      (r.applicationForExtensionToComply ∧
+        r.extensionApplicationIsOnlyFurtherStep))
 
 theorem rule30_irregular_step_application_requires_no_knowing_step_and_notice_sequence
     (r : Rule30IrregularProceedingRemedy)
