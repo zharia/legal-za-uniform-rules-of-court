@@ -347,3 +347,13 @@ Specialist source registers now include `HIGH_COURT_SEAT_REGISTER.md`, `CIRCUIT_
 - [Amendment chronology](AMENDMENT_CHRONOLOGY.md)
 - [Amendment impact map](AMENDMENT_IMPACT_MAP.md)
 - [Local Division directive inventory](LOCAL_DIVISION_DIRECTIVES.md)
+
+
+
+## Rule-by-Rule completion gate — 29 December 2026
+
+The 91-row inventory is a work queue, not a completion certificate. Current disposition remains **90 Partial, 1 Repealed, 0 Complete**. Each Rule row must be promoted only after the exact clause-level source-to-model mapping, positive/negative/boundary tests, current-version reconciliation within the repository's documented source set, cross-rule checks, exact Lean provenance and independent legal review are complete. Generic statements such as “model exists” or “Lean passes” do not satisfy this gate.
+
+**Strict source restriction:** this continuation introduces no source outside the material already included directly in the repository's Uniform Rules source documentation. The consolidated transcription and the source documentation already maintained in this repository are the permitted evidence set. Where that set does not establish a fact, record a source gap; do not supplement it from external case law, statutes, commentary, Gazette material, websites, directives or other sources. Preserve source ellipses and transcription discrepancies without reconstruction.
+
+**Execution order:** complete the current Rule 49A branches and Rule 49 reconciliation; then work sequentially through each remaining Rule identifier and every active Schedule form. For each unit, update the Lean model, provenance, semantic register, matrix and progress ledger in the same work batch. Current declaration inventory: 3,092; Rule 49A Lean validation passed in run #52506427087; provenance refresh commit 7915d7e8a357fba19bed01dd01b79002033588dc is undergoing Pages validation in run #52508393758.
