@@ -3644,3 +3644,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance after the latest Rule 29 commits.
 - **Rule 29 remains Partial.** Closure conditions are now granular and adversarial negatives are present; positive route and source-version evidence remain open.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rules 30 and 30A — irregular proceedings and default notice — 30 December 2026
+
+- [x] Rechecked Rule 30(1)–(5) at `Uniform-Rules-of-Court.md:2076–2113` and Rule 30A(1)–(2) at `:2114–2134`; the repealed Rule 30(5) remains non-operative.
+- [x] Rule 30 now expressly requires the irregular step to have been taken by another party; applicant standing remains separate.
+- [x] Rule 30(3) now models the hearing, finding of irregularity/impropriety and all/some-party whole/part scope for set-aside relief; dedicated theorems extract the hearing/finding/scope and other-order gateway.
+- [x] Rule 30(4) now restricts the exception to a court-order compliance stay to an extension application as the only further step; both the principal and supplementary predicates align.
+- [x] Rule 30A notice now expressly requires it to be given by another party and delivered to the defaulting party; theorem extracts both requirements.
+- [x] Reconciled eight-module provenance to **3,773 declarations** and refreshed exact declaration-count guard.
+- [ ] Add Rule 30 10/11, 10/11, 15/16 sequential boundary and invalid-date tests; negative witnesses for applicant step, standing, other-party step, hearing, irregularity finding and scope.
+- [ ] Add Rule 30(4) negative case where a non-extension further step accompanies an extension application.
+- [ ] Add Rule 30A actor/recipient negative cases, 10/9-day boundary, cured/continuing-default and compliance/strike-out/other-order alternatives.
+- [ ] Confirm Rule 30A default notice actor/recipient and timing against all permitted source versions and annotations in the repository only.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance on the same final commit.
+- **Rules 30 and 30A remain Partial.** Their key actor, hearing and exception semantics are now explicit; full adversarial and source-version proof remains open.
+- **Source restriction:** no legal source outside the repository's directly documented Uniform Rules source corpus was used.
