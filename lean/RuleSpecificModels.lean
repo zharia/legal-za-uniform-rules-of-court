@@ -7407,12 +7407,6 @@ theorem rule13_service_makes_third_party_a_party
   h.1 hserved
 
 
-theorem rule13_separation_application_must_be_by_joined_party
-    (s : Rule13SeparationApplication)
-    (h : Rule13SeparationApplicationValid s)
-    (horder : s.courtOrdersSeparation) :
-    s.applicationByJoinedParty := (h.1 horder).2.1
-
 
 /-! ## Rule 14 — proceedings by and against non-corporate entities -/
 
@@ -14435,6 +14429,12 @@ theorem rule13_separate_hearing_order_requires_binding_condition
     (hhearing : s.courtOrdersSeparateHearingOfIssue) :
     s.courtOrdersSeparation ∧
       s.decisionOnOtherActionIssuesBindsApplicant := h.2 hhearing
+
+theorem rule13_separation_application_must_be_by_joined_party
+    (s : Rule13SeparationApplication)
+    (h : Rule13SeparationApplicationValid s)
+    (horder : s.courtOrdersSeparation) :
+    s.applicationByJoinedParty := (h.1 horder).2.1
 
 example (r : Rule13ThirdPartyPleadingRights)
     (h : Rule13ThirdPartyPleadingRightsValid r)
