@@ -13462,7 +13462,80 @@ structure Rule39TrialProcedure where
   excessiveExaminationOrCrossExamination : Prop
   overElaborationInArgument : Prop
   courtPenalisesSuccessfulPartyInCosts : Prop
-deriving Inhabited
+
+private def rule39TrialProcedureDefault : Rule39TrialProcedure := {
+  trialCalled := False,
+  plaintiffAppears := False,
+  defendantAppears := False,
+  plaintiffBearsBurdenOfProof := False,
+  defendantBearsBurdenOfProof := False,
+  plaintiffMayBrieflyOutlineFactsWhenBurdenOnPlaintiff := False,
+  defendantMayBrieflyOutlineFactsWhenBurdenOnDefendant := False,
+  absolutionNotAppliedOrRefused := False,
+  defendantCaseNotClosed := False,
+  defendantMayBrieflyOutlineFactsAfterPlaintiffCase := False,
+  partyRepresented := False,
+  onlyOneAdvocateExaminesEachWitnessForEachParty := False,
+  debtOrLiquidatedDemand := False,
+  courtOrdersEvidenceOnLiquidatedDemand := False,
+  evidenceTenderedForLiquidatedDemand := False,
+  plaintiffDischargesBurden := False,
+  judgmentGivenForProvedClaim := False,
+  defendantBarredByPleadingDefault := False,
+  caseSetDownForHearing := False,
+  defaultDulyProved := False,
+  courtAllowsDefaultingDefendantInInterestsOfJustice := False,
+  defendantAppearsAndPlaintiffAbsent := False,
+  defendantLeadsEvidenceForFinalJudgment := False,
+  defendantSatisfiesCourtForFinalJudgment := False,
+  absolutionFromInstanceWithCosts := False,
+  claimInReconventionOrThirdPartyClaim := False,
+  claimantTreatedAsPlaintiff := False,
+  defendantToClaimTreatedAsDefendant := False,
+  defendantAppliesForAbsolutionAtCloseOfPlaintiffCase := False,
+  defendantAddressesForAbsolution := False,
+  plaintiffRepliesOnAbsolution := False,
+  defendantRepliesOnMattersArising := False,
+  onusRulingRequestedAtOpening := False,
+  courtRulesOnOnus := False,
+  courtLaterAltersOnusRulingToPreventInjustice := False,
+  splitOnusAcrossIssues := False,
+  plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := False,
+  defendantLeadsEvidenceOnDefendantOnusIssues := False,
+  plaintiffMayLeadRebuttalEvidence := False,
+  plaintiffAlreadyLedEvidenceOnDefendantOnusIssue := False,
+  plaintiffMayCrossExamineDefendantWitnesses := False,
+  plaintiffMayReexamineAfterCrossExamination := False,
+  plaintiffMayRecallWitnessAtLaterStage := False,
+  recordIncludesJudgmentsEvidenceObjectionsAndProceedings := False,
+  recordIncludesInspectionAndDemonstrations := False,
+  recordKeptByCourtApprovedMeans := False,
+  shorthandOrMechanicalRecordMade := False,
+  shorthandOrMechanicalRecordCertifiedAndFiled := False,
+  transcriptPrepared := False,
+  transcriptCertifiedByTranscriber := False,
+  transcriptAndUnderlyingRecordFiledWithRegistrar := False,
+  partyAppealingRequiresTranscript := False,
+  certifiedTranscriptDeemedCorrectUnlessCourtOrdersOtherwise := False,
+  partyAppliesForTranscriptionThroughRegistrar := False,
+  transcriptionOrderedByJudge := False,
+  partyPaysPrescribedTranscriptFees := False,
+  recordingOfficerEmployed := False,
+  stenographerOrRecorderTakesOath := False,
+  courtVariesTrialProcedureByOrder := False,
+  judgeMayConferWithAdvocatesOnAddressFormAndDuration := False,
+  partiesConsentToTransferToMagistratesCourtBeforeTrial := False,
+  writtenTransferApplicationMade := False,
+  transferApplicationThroughRegistrar := False,
+  matterWithinMagistratesCourtJurisdiction := False,
+  courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty := False,
+  successfulPartyUndulyProlongsProceedings := False,
+  unnecessaryWitnessesCalled := False,
+  excessiveExaminationOrCrossExamination := False,
+  overElaborationInArgument := False,
+  courtPenalisesSuccessfulPartyInCosts := False
+}
+
 
 def Rule39PlaintiffDefaultRemedy (t : Rule39TrialProcedure) : Prop :=
   (t.claimInReconventionOrThirdPartyClaim →
@@ -15836,45 +15909,45 @@ end SouthAfricanUniformRules
 namespace SouthAfricanUniformRules
 
 example : Rule39PlaintiffDefaultRemedy
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        trialCalled := True
        plaintiffAppears := True
        defendantAppears := False
        debtOrLiquidatedDemand := True
        evidenceTenderedForLiquidatedDemand := True
        courtOrdersEvidenceOnLiquidatedDemand := False } : Rule39TrialProcedure) := by
-  simp [Rule39PlaintiffDefaultRemedy, instInhabitedRule39TrialProcedure]
+  simp [Rule39PlaintiffDefaultRemedy, rule39TrialProcedureDefault]
 
 example : ¬ Rule39PlaintiffDefaultRemedy
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        trialCalled := True
        plaintiffAppears := True
        defendantAppears := False
        debtOrLiquidatedDemand := True
        evidenceTenderedForLiquidatedDemand := False
        courtOrdersEvidenceOnLiquidatedDemand := True } : Rule39TrialProcedure) := by
-  simp [Rule39PlaintiffDefaultRemedy, instInhabitedRule39TrialProcedure]
+  simp [Rule39PlaintiffDefaultRemedy, rule39TrialProcedureDefault]
 
 example : Rule39DefendantDefaultRestriction
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        defendantBarredByPleadingDefault := True
        caseSetDownForHearing := False
        defaultDulyProved := True
        defendantAppears := True
        courtAllowsDefaultingDefendantInInterestsOfJustice := False } : Rule39TrialProcedure) := by
-  simp [Rule39DefendantDefaultRestriction, instInhabitedRule39TrialProcedure]
+  simp [Rule39DefendantDefaultRestriction, rule39TrialProcedureDefault]
 
 example : ¬ Rule39DefendantDefaultRestriction
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        defendantBarredByPleadingDefault := True
        caseSetDownForHearing := True
        defaultDulyProved := True
        defendantAppears := True
        courtAllowsDefaultingDefendantInInterestsOfJustice := False } : Rule39TrialProcedure) := by
-  simp [Rule39DefendantDefaultRestriction, instInhabitedRule39TrialProcedure]
+  simp [Rule39DefendantDefaultRestriction, rule39TrialProcedureDefault]
 
 example : Rule39SplitOnusCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        splitOnusAcrossIssues := True
        plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
        defendantLeadsEvidenceOnDefendantOnusIssues := True
@@ -15885,7 +15958,7 @@ example : Rule39SplitOnusCompliant
   simp [Rule39SplitOnusCompliant]
 
 example : ¬ Rule39SplitOnusCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        splitOnusAcrossIssues := True
        plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
        defendantLeadsEvidenceOnDefendantOnusIssues := True
@@ -15896,7 +15969,7 @@ example : ¬ Rule39SplitOnusCompliant
   simp [Rule39SplitOnusCompliant]
 
 example : Rule39TrialRecordCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        recordIncludesJudgmentsEvidenceObjectionsAndProceedings := True
        recordIncludesInspectionAndDemonstrations := True
        recordKeptByCourtApprovedMeans := True
@@ -15904,10 +15977,10 @@ example : Rule39TrialRecordCompliant
        onlyOneAdvocateExaminesEachWitnessForEachParty := True
        recordingOfficerEmployed := True
        stenographerOrRecorderTakesOath := True } : Rule39TrialProcedure) := by
-  simp [Rule39TrialRecordCompliant, instInhabitedRule39TrialProcedure]
+  simp [Rule39TrialRecordCompliant, rule39TrialProcedureDefault]
 
 example : ¬ Rule39TrialRecordCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        recordIncludesJudgmentsEvidenceObjectionsAndProceedings := True
        recordIncludesInspectionAndDemonstrations := True
        recordKeptByCourtApprovedMeans := True
@@ -15915,10 +15988,10 @@ example : ¬ Rule39TrialRecordCompliant
        onlyOneAdvocateExaminesEachWitnessForEachParty := True
        recordingOfficerEmployed := True
        stenographerOrRecorderTakesOath := False } : Rule39TrialProcedure) := by
-  simp [Rule39TrialRecordCompliant, instInhabitedRule39TrialProcedure]
+  simp [Rule39TrialRecordCompliant, rule39TrialProcedureDefault]
 
 example : Rule39TransferAndCostsCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        partiesConsentToTransferToMagistratesCourtBeforeTrial := True
        writtenTransferApplicationMade := True
        transferApplicationThroughRegistrar := True
@@ -15927,44 +16000,44 @@ example : Rule39TransferAndCostsCompliant
        courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty := True
        successfulPartyUndulyProlongsProceedings := True
        unnecessaryWitnessesCalled := True } : Rule39TrialProcedure) := by
-  simp [Rule39TransferAndCostsCompliant, instInhabitedRule39TrialProcedure]
+  simp [Rule39TransferAndCostsCompliant, rule39TrialProcedureDefault]
 
 example : ¬ Rule39TransferAndCostsCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        partiesConsentToTransferToMagistratesCourtBeforeTrial := True
        writtenTransferApplicationMade := False
        transferApplicationThroughRegistrar := True
        matterWithinMagistratesCourtJurisdiction := True } : Rule39TrialProcedure) := by
-  simp [Rule39TransferAndCostsCompliant, instInhabitedRule39TrialProcedure]
+  simp [Rule39TransferAndCostsCompliant, rule39TrialProcedureDefault]
 
 example : ¬ Rule39TransferAndCostsCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        courtPenalisesSuccessfulPartyInCosts := True
        courtHasPowerToPenaliseUnnecessarilyProlongedSuccessfulParty := True
        successfulPartyUndulyProlongsProceedings := False
        unnecessaryWitnessesCalled := True } : Rule39TrialProcedure) := by
-  simp [Rule39TransferAndCostsCompliant, instInhabitedRule39TrialProcedure]
+  simp [Rule39TransferAndCostsCompliant, rule39TrialProcedureDefault]
 
 
 example : Rule39TranscriptAccessCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        partyAppliesForTranscriptionThroughRegistrar := True
        transcriptionOrderedByJudge := False
        partyPaysPrescribedTranscriptFees := False } : Rule39TrialProcedure) := by
-  simp [Rule39TranscriptAccessCompliant, instInhabitedRule39TrialProcedure]
+  simp [Rule39TranscriptAccessCompliant, rule39TrialProcedureDefault]
 
 example : ¬ Rule39TranscriptAccessCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        partyAppliesForTranscriptionThroughRegistrar := True
        transcriptionOrderedByJudge := True
        partyPaysPrescribedTranscriptFees := False } : Rule39TrialProcedure) := by
-  simp [Rule39TranscriptAccessCompliant, instInhabitedRule39TrialProcedure]
+  simp [Rule39TranscriptAccessCompliant, rule39TrialProcedureDefault]
 
 example : Rule39TranscriptAccessCompliant
-    ({ (default : Rule39TrialProcedure) with
+    ({ rule39TrialProcedureDefault with
        partyAppliesForTranscriptionThroughRegistrar := True
        transcriptionOrderedByJudge := True
        partyPaysPrescribedTranscriptFees := True } : Rule39TrialProcedure) := by
-  simp [Rule39TranscriptAccessCompliant, instInhabitedRule39TrialProcedure]
+  simp [Rule39TranscriptAccessCompliant, rule39TrialProcedureDefault]
 
 end SouthAfricanUniformRules
