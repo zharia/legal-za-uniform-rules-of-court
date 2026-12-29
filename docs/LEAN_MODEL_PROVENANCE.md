@@ -3628,7 +3628,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule3a_bar_or_society_service_must_meet_six_week_deadline (L17087)
 - theorem rule3a_identity_verification_affidavit_requires_qualified_examiner (L17094)
 - theorem rule3a_supplemental_service_excludes_paragraph_b_and_ba_material (L17101)
-**Proof boundary:** Models the six-week notice, application bundle and identity/disciplinary affidavits, identity verification, prior-attorney fit-and-proper certificate, service on the Bar/Society secretary, supplemental-document service and admission oath. The entire historical amendment chain and any later Legal Practice Act interaction require review.
+**Proof boundary:** Models the six-week notice, application bundle and identity/disciplinary affidavits, identity verification, prior-attorney fit-and-proper certificate, service on the Bar/Society secretary, supplemental-document service and admission oath. The printed amendment/version chain requires further source proof. No external statutory dependency is imported; any dependency outside the permitted source documentation remains unresolved.
 - theorem rule3a_applicant_affidavit_must_meet_six_week_deadline (L17073)
 - theorem rule3a_identity_verification_affidavit_must_meet_six_week_deadline (L17080)
 ### lean/RuleSpecificModels.lean — Rule 16A — semantic procedure model
