@@ -3492,3 +3492,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest commits.
 - **Rule 24 remains Partial.** The main operative gateways are explicit; independent countermodels and complete source/version proof remain outstanding.
 - **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 25 — replication and further pleadings: executable deadlines and issue-joinder effects — 30 December 2026
+
+- [x] Re-inspected Rule 25(1)–(5) at `Uniform-Rules-of-Court.md:1941–1969` and Rule 1 court-day definition at `:310–357`; only the inline amendment annotations and internal Rule 22/Rule 29(b) cross-references were used.
+- [x] Replaced supplied day counts with Gregorian court-day calculations: 15 days after plea service; 10 days after plea in reconvention; 10 days after the previous opposing pleading.
+- [x] Added 15/16-day and 10-day deadline regression fixtures.
+- [x] Separated necessary replication, necessary plea to reconvention and optional later pleadings; the plea to reconvention is explicitly required to satisfy Rule 22.
+- [x] Added Rule 25(2) bare-joinder/no-necessity and Rule 29(b) closure condition; added Rule 25(3) denial effect for material allegations not specifically dealt with; added customary designation for further pleadings.
+- [x] Added `docs/RULE25_REPLICATION_AUDIT.md`, updated the matrix and reconciled the eight-module provenance ledger to **3,732 declarations**.
+- [ ] Add separate 15/16-day, 10/11-day and invalid-date tests for each trigger; broaden month-end, cross-year, leap-year and holiday cases.
+- [ ] Add negative witnesses for necessary replication, plea to reconvention, Rule 22 compliance, customary designation, bare-joinder and Rule 29(b) closure.
+- [ ] Add per-allegation tests for issue-joinder denial and explicit linkage to Rule 29(b) closure.
+- [ ] Verify shared holiday inputs only against source material directly indexed in the repository source documentation.
+- [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
+- [ ] Confirm integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance after the latest Rule 25 commits.
+- **Rule 25 remains Partial.** The operative deadlines and pleading effects are now explicit; exhaustive adversarial and source-version proof remains open.
+- **Scope rule:** no source outside the repository's directly documented Uniform Rules source corpus was used.
