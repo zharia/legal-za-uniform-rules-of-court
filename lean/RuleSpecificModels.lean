@@ -8354,50 +8354,121 @@ theorem rule24_irregular_claim_entitles_other_party_to_rule30_route
     r.otherPartyMayActUnderRule30 :=
   h hirregular
 
+def Rule25WithinCourtDays
+    (subrule amount : Nat) (triggerDate deliveryDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays
+      (ruleCourtDayDeadlineSpecification 25 subrule amount "Rule 25 prescribed period")
+      triggerDate deliveryDate with
+  | some countedDays => decide (countedDays ≤ amount)
+  | none => false
+
 structure Rule25ReplicationSequence where
   pleaServed : Prop
-  daysAfterPlea : Nat
+  pleaServiceDate : GregorianDate
+  initialResponseDeliveryDate : GregorianDate
   replicationNecessary : Prop
   replicationDelivered : Prop
   pleaInReconventionExists : Prop
+  pleaToReconventionNecessary : Prop
   pleaToReconventionDelivered : Prop
+  pleaToReconventionCompliesWithRule22 : Prop
+  pleaInReconventionDeliveryDate : GregorianDate
   replicationInReconventionNecessary : Prop
   replicationInReconventionDelivered : Prop
-  daysAfterPleaInReconvention : Nat
+  replicationInReconventionDeliveryDate : GregorianDate
+  furtherPleadingNecessary : Prop
   furtherPleadingDelivered : Prop
-  daysAfterOpposingPleading : Nat
+  opposingPleadingDeliveryDate : GregorianDate
+  furtherPleadingDeliveryDate : GregorianDate
+  furtherPleadingDesignatedByCustomaryName : Prop
   mereJoinderOfIssueOrBareDenialOnly : Prop
+  issueJoined : Prop
+  pleadingsClosed : Prop
+  rule29BClosureConditionSatisfied : Prop
+  joinderOfIssueUsed : Prop
+  everyMaterialAllegationNotSpecificallyDealtWithDenied : Prop
 
 def Rule25InitialResponseCompliant (r : Rule25ReplicationSequence) : Prop :=
   r.pleaServed →
-    (r.daysAfterPlea ≤ 15 ∧
-      (¬ r.replicationNecessary ∨ r.replicationDelivered) ∧
-      (¬ r.pleaInReconventionExists ∨ r.pleaToReconventionDelivered))
+    ((¬ r.replicationNecessary ∨ r.replicationDelivered) ∧
+      (¬ r.pleaToReconventionNecessary ∨
+        (r.pleaInReconventionExists ∧ r.pleaToReconventionDelivered ∧
+          r.pleaToReconventionCompliesWithRule22)) ∧
+      ((r.replicationDelivered ∨ r.pleaToReconventionDelivered) →
+        Rule25WithinCourtDays 1 15 r.pleaServiceDate r.initialResponseDeliveryDate = true))
 
 def Rule25FurtherPleadingCompliant (r : Rule25ReplicationSequence) : Prop :=
-  (r.pleaInReconventionExists →
-    (r.daysAfterPleaInReconvention ≤ 10 ∧
-      (¬ r.replicationInReconventionNecessary ∨
-        r.replicationInReconventionDelivered))) ∧
-    (r.furtherPleadingDelivered → r.daysAfterOpposingPleading ≤ 10)
+  (r.replicationInReconventionDelivered →
+    (r.pleaInReconventionExists ∧
+      Rule25WithinCourtDays 4 10 r.pleaInReconventionDeliveryDate
+        r.replicationInReconventionDeliveryDate = true)) ∧
+    (r.furtherPleadingDelivered →
+      (Rule25WithinCourtDays 5 10 r.opposingPleadingDeliveryDate
+        r.furtherPleadingDeliveryDate = true ∧
+        r.furtherPleadingDesignatedByCustomaryName))
 
 def Rule25BareJoinderNeedsNoReplication (r : Rule25ReplicationSequence) : Prop :=
-  r.mereJoinderOfIssueOrBareDenialOnly → ¬ r.replicationNecessary
+  r.mereJoinderOfIssueOrBareDenialOnly →
+    (¬ r.replicationNecessary ∧ ¬ r.furtherPleadingNecessary ∧
+      ¬ r.replicationInReconventionNecessary)
 
 def Rule25IssueJoinedAndPleadingsClosed (r : Rule25ReplicationSequence) : Prop :=
-  r.mereJoinderOfIssueOrBareDenialOnly
+  r.mereJoinderOfIssueOrBareDenialOnly →
+    (r.issueJoined ∧ r.pleadingsClosed ∧ r.rule29BClosureConditionSatisfied)
+
+def Rule25JoinderOfIssueCompliant (r : Rule25ReplicationSequence) : Prop :=
+  r.joinderOfIssueUsed →
+    r.everyMaterialAllegationNotSpecificallyDealtWithDenied
 
 theorem rule25_bare_joinder_does_not_require_replication
     (r : Rule25ReplicationSequence)
     (h : Rule25BareJoinderNeedsNoReplication r)
     (hbare : r.mereJoinderOfIssueOrBareDenialOnly) :
-    ¬ r.replicationNecessary := h hbare
+    ¬ r.replicationNecessary ∧ ¬ r.furtherPleadingNecessary ∧
+      ¬ r.replicationInReconventionNecessary :=
+  h hbare
 
 theorem rule25_replication_or_plea_in_reconvention_due_within_fifteen_days
     (r : Rule25ReplicationSequence)
     (h : Rule25InitialResponseCompliant r)
-    (hp : r.pleaServed) :
-    r.daysAfterPlea ≤ 15 := (h hp).1
+    (hp : r.pleaServed)
+    (hreplicationOrPlea : r.replicationDelivered ∨ r.pleaToReconventionDelivered) :
+    Rule25WithinCourtDays 1 15 r.pleaServiceDate r.initialResponseDeliveryDate = true :=
+  (h hp).2.2 hreplicationOrPlea
+
+theorem rule25_further_pleadings_require_customary_designation
+    (r : Rule25ReplicationSequence)
+    (h : Rule25FurtherPleadingCompliant r)
+    (hfurther : r.furtherPleadingDelivered) :
+    r.furtherPleadingDesignatedByCustomaryName :=
+  (h.2 hfurther).2
+
+theorem rule25_joinder_of_issue_operates_as_denial_of_unaddressed_material_facts
+    (r : Rule25ReplicationSequence)
+    (h : Rule25JoinderOfIssueCompliant r)
+    (hjoined : r.joinderOfIssueUsed) :
+    r.everyMaterialAllegationNotSpecificallyDealtWithDenied :=
+  h hjoined
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 22 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 23 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 4 10
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 15 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 5 10
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 16 } = false := by
+  native_decide
 
 
 /-! ## Rules 20–25 — supplementary clause-level consequences -/
