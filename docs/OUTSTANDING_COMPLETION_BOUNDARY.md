@@ -796,3 +796,6 @@ Added a detailed Rule 40(1)–(5) application/practitioner lifecycle model and r
 ## Rule 40 detailed formalisation — 29 December 2026
 
 Rule 40(1)–(5) now has a detailed eligibility, continuation, referral, practitioner appointment/replacement, financial qualification, fee-free process, indigent-heading, roster and practitioner-conduct model. Rule 40(6) opponent applications are modelled as on-notice procedures with discretionary outcomes; Rule 40(7) costs priority is sheriff first, then taxed practitioner fees, pro rata only when insufficient. The older coarse practitioner-control predicate now requires judicial leave only when withdrawal/settlement/compromise occurs. Source: `Uniform-Rules-of-Court.md:3569–3659`. Inventory 3,030; provenance and guard updated. Lean validation pending.
+
+
+Rule 40's expanded formalisation passed Lean in [run #52423096451](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52423096451). The 3,030-declaration provenance check passed in [run #52422972116](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52422972116); the count guard is updated. The initial duplicate provenance rows were corrected by restoring the prior section structure and reconciling declarations. Remaining source documentation Pages checks are in progress.
