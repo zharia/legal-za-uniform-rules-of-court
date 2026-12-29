@@ -783,3 +783,6 @@ Closing addresses now follow plaintiff then defendant after both cases close; an
 ### 29 December 2026 — Rule 39 deterministic regression fixture
 
 One private `Rule39TrialProcedure` fixture definition was added to support deterministic record-update tests; the provenance inventory now includes it and the guard script expects 3,019 declarations across seven modules. Code commit `5feb2512cf5e1b29978d55d6c44ce745df87e222`; provenance `92bcc2b296eaa7a19c1261b1c8c7fbb5f16417fd`; guard `13023e9b7a1fc8dee314c4d503dfdda64e82956d`. Validation pending.
+
+
+Rule 39's trial procedure and record regressions passed Lean in [run #52421688628](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52421688628). Earlier failures were due to the derived default fixture not reducing and a theorem projection; an explicit private fixture and corrected projection resolved them. The 3,019-declaration provenance/guard check passed in [run #52421757902](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52421757902). Final Pages boundary check remains in progress.
