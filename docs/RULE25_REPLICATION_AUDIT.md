@@ -1,7 +1,7 @@
 # Rule 25 — Replication and plea in reconvention: clause-by-clause formalisation and source-proof audit
 
 **Status:** Partial — the 15-day initial response, 10-day reconvention replication and 10-day further-pleading clocks now use the shared Gregorian court-day engine. Bare-joinder, issue-joined/closed, denial effect, Rule 22 dependency and customary designation are represented. Full branch and countermodel evidence remains open.  
-**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 25, lines 1941–1969, and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 25, lines 1941–1969, Rule 1, lines 310–357, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only amendment annotations printed in those source transcriptions. No other legal authority is admitted.
 
 ## Source boundary
 
@@ -20,6 +20,7 @@ Rule 25(1) carries inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 ## Executable evidence
 
 - Initial response: fifteenth court day after plea service is accepted; sixteenth is rejected.
+- All Rule 25 pleading-delivery clocks apply Rule 26's inclusive 16 December–15 January exclusion; a 10 December 2026 trigger pauses over the vacation and resumes after 15 January.
 - Reconvention replication: 10-court-day period is executable.
 - Further pleading: 10-court-day limit is executable.
 - Bare joinder/bare denial makes replication, further pleading and reconvention replication unnecessary.
@@ -32,7 +33,7 @@ Rule 25(1) carries inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 1. The model distinguishes necessary pleadings from optional pleadings and applies a deadline to each pleading actually delivered. It does not infer necessity from the content of a real pleading.
 2. The Rule 29(b) closure condition is supplied as an internal cross-reference; the separate Rule 29 model contains its own closure sequence.
 3. Rule 22 compliance is a supplied predicate from the canonical Rule 22 model; Rule 25 does not duplicate the substantive plea rules.
-4. The shared calendar engine uses Rule 1 court days and the repository's public-holiday data. Its source completeness and every calendar edge case remain outstanding.
+4. The shared calendar engine uses Rule 1 court days, Rule 26's inclusive seasonal exclusion and the repository's public-holiday data. Its source completeness and every calendar edge case remain outstanding.
 5. Inline amendment annotations do not establish original Gazette page-image proof or a complete historical version chain.
 
 ## Acceptance evidence still required
