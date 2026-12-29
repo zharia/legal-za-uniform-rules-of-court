@@ -4725,3 +4725,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule52_supreme_court_call_for_whole_section319_record_must_be_satisfied (L21310)
 
 **Proof boundary:** models the full-record default where appellant and State have not agreed to an abbreviated record; the agreement, sufficiency and certification conditions for an abbreviated record; the Supreme Court of Appeal's retained power to call for the whole record; and the obligation to transmit the whole record when that power is exercised. The existing six-copy sections 316/318 route is unchanged. Positive and negative branch witnesses are executable. Rule 52 remains Partial pending full historical source/version proof, all copy/fee exceptions and independent review.
+
+### lean/RuleSpecificModels.lean — Rule 54(5) — Circuit Court registrar-office exception
+
+**Declarations:** 1  
+**Rule/source references:** GN R.7531/2026, GG 54757, Rule 54(5), as recorded in the repository's current Rule 54 source baseline.
+
+- def rule54CircuitCourtSubpoenaFixture (L21555)
+
+**Proof boundary:** demonstrates that the registrar-office issue requirement is conditional on the subpoena being for a court other than a Circuit Court. A non-Circuit Court route with no registrar-office issue is rejected; the Circuit Court route remains admissible without that condition. Rule 54 remains Partial.
