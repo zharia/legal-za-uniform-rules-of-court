@@ -1922,3 +1922,11 @@ The Rule 27 model distinguishes party agreement from the court route (absence of
 Rule 27 now distinguishes party agreement from a court application on notice and good cause, constrains court relief to Rules/court-order time limits, permits post-expiry extension, and gates expiry-consequence adjustment on a late extension order. Condonation requires non-compliance and good cause. Revival of a rule nisi requires discharge by the applicant's default; no-reservice direction requires revival.
 
 **Still open:** full negative/positive witnesses, integration with Rule 26 bar states, distinct time-limit source tests, optional judicial terms and remedy outcomes, and Gazette page-image/historical-version proof. Rule 27 remains Partial. Only the supplied Rule 27 transcription and its inline annotations are admitted.
+
+
+
+## Rule 27 — current formalisation boundary (30 December 2026)
+
+The Rule 27(1) model now treats party agreement as excluding the court route, not as an independently modelled Rule 27 court order. The court route requires a covered time limit, notice and good cause. Rule 27(2) expiry-consequence adjustment remains tied to a late extension order; Rule 27(3) condonation remains distinct and requires non-compliance plus good cause; Rule 27(4) revival remains tied to applicant-default discharge, with no-reservice dependent on revival. Negative witnesses now cover agreement, out-of-scope time, missing notice, missing good cause and no non-compliance for condonation.
+
+**Still open:** independent expiry-remedy and rule nisi countermodels, Rule 26 bar integration, three time-limit source variants, Gazette page-image/historical-version proof and final integrated validation. Rule 27 remains Partial.
