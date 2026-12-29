@@ -8682,6 +8682,22 @@ example : Rule26FiveCourtDaysElapsed
     { year := 2027, month := 1, day := 20 } = true := by
   native_decide
 
+example : isRule26SeasonalExclusionDate
+    { year := 2026, month := 12, day := 16 } = true := by
+  native_decide
+
+example : isRule26SeasonalExclusionDate
+    { year := 2027, month := 1, day := 15 } = true := by
+  native_decide
+
+example : isRule26SeasonalExclusionDate
+    { year := 2026, month := 12, day := 15 } = false := by
+  native_decide
+
+example : isRule26SeasonalExclusionDate
+    { year := 2027, month := 1, day := 16 } = false := by
+  native_decide
+
 structure Rule26BarFacts where
   pleadingIsReplicationOrSubsequent : Prop
   replicationOrSubsequentDeadlineExpired : Prop
