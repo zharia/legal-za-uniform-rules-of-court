@@ -3944,6 +3944,25 @@ theorem rule49_appeal_heads_require_three_additional_copies_without_ejustice
       h.respondentThreeAdditionalCopiesFiledIfNoEJustice :=
   valid.2.2.2.2 hOffline
 
+
+/-! Rule 49(1)(d)–(e): registrar set-down and hearing judge substitution. -/
+structure Rule49LeaveApplicationSetDown2026 where
+  leaveApplicationUnderRule49Subrule1BMade : Prop
+  registrarArrangesHearingDate : Prop
+  registrarGivesWrittenNoticeToParties : Prop
+  judgeWhoPresidedAtTrialAvailable : Prop
+  applicationHeardByTrialJudge : Prop
+  applicationHeardByAnotherJudgeOfSameDivision : Prop
+
+def ValidRule49LeaveApplicationSetDown2026
+    (s : Rule49LeaveApplicationSetDown2026) : Prop :=
+  s.leaveApplicationUnderRule49Subrule1BMade →
+    (s.registrarArrangesHearingDate ∧
+      s.registrarGivesWrittenNoticeToParties ∧
+      (s.judgeWhoPresidedAtTrialAvailable → s.applicationHeardByTrialJudge) ∧
+      (¬ s.judgeWhoPresidedAtTrialAvailable →
+        s.applicationHeardByAnotherJudgeOfSameDivision))
+
 /-! Rule 49(2)–(4): notice of appeal and cross-appeal deadlines/content.
 Rule 49(3)–(4) primary source: GN R.472/2013, GG 36638, pp. 11–12.
 Rule 49(2) text is present in the supplied consolidation with an amendment
@@ -13106,13 +13125,20 @@ structure Rule49CivilAppealCurrent2026 where
   noticeOfAppealWithinTwentyDays : Prop
   crossAppealNoticeWithinTenDays : Prop
   appellantSetDownApplicationWithinSixtyDays : Prop
+  appellantWrittenSetDownApplicationToRegistrarOfHearingDivision : Prop
   appellantLegalRepresentativePhysicalAndEmailAddressProvided : Prop
   unrepresentedAppellantResidentialAddressProvided : Prop
   unrepresentedAppellantEmailProvidedIfAvailable : Prop
   everyOtherPartyNameAndAddressProvided : Prop
   respondentSetDownApplicationWithinTenDaysAfterSixty : Prop
+  respondentWrittenSetDownApplicationToRegistrarOfHearingDivision : Prop
+  respondentLegalRepresentativePhysicalAndEmailAddressProvided : Prop
+  unrepresentedRespondentResidentialAddressProvided : Prop
+  unrepresentedRespondentEmailProvidedIfAvailable : Prop
+  respondentEveryOtherPartyNameAndAddressProvided : Prop
   noPartyAppliesForSetDown : Prop
   appealDeemedLapsed : Prop
+  crossAppealDeemedLapsed : Prop
   applicationToConfirmLapseAvailable : Prop
   respondentWastedCostsApplicationAvailable : Prop
   eJusticeOperationalAtAppealDivision : Prop
@@ -13141,16 +13167,23 @@ def Rule49CurrentLeaveApplicationCompliant (a : Rule49CivilAppealCurrent2026) : 
 
 def Rule49CurrentSetDownCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
   (a.appellantSetDownApplicationWithinSixtyDays →
-    ((a.appellantLegalRepresentativePhysicalAndEmailAddressProvided ∨
-      (a.unrepresentedAppellantResidentialAddressProvided ∧
-        a.unrepresentedAppellantEmailProvidedIfAvailable)) ∧
+    (a.appellantWrittenSetDownApplicationToRegistrarOfHearingDivision ∧
+      (a.appellantLegalRepresentativePhysicalAndEmailAddressProvided ∨
+        (a.unrepresentedAppellantResidentialAddressProvided ∧
+          a.unrepresentedAppellantEmailProvidedIfAvailable)) ∧
       a.everyOtherPartyNameAndAddressProvided)) ∧
   (a.respondentSetDownApplicationWithinTenDaysAfterSixty →
-    ¬ a.appellantSetDownApplicationWithinSixtyDays)
+    (¬ a.appellantSetDownApplicationWithinSixtyDays ∧
+      a.respondentWrittenSetDownApplicationToRegistrarOfHearingDivision ∧
+      (a.respondentLegalRepresentativePhysicalAndEmailAddressProvided ∨
+        (a.unrepresentedRespondentResidentialAddressProvided ∧
+          a.unrepresentedRespondentEmailProvidedIfAvailable)) ∧
+      a.respondentEveryOtherPartyNameAndAddressProvided))
 
 def Rule49CurrentLapseCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
   a.noPartyAppliesForSetDown →
-    (a.appealDeemedLapsed ∧ a.applicationToConfirmLapseAvailable ∧
+    (a.appealDeemedLapsed ∧ a.crossAppealDeemedLapsed ∧
+      a.applicationToConfirmLapseAvailable ∧
       a.respondentWastedCostsApplicationAvailable)
 
 def Rule49CurrentRecordDeliveryCompliant (a : Rule49CivilAppealCurrent2026) : Prop :=
