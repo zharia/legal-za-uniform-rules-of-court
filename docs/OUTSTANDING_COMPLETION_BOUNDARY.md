@@ -786,3 +786,8 @@ One private `Rule39TrialProcedure` fixture definition was added to support deter
 
 
 Rule 39's trial procedure and record regressions passed Lean in [run #52421688628](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52421688628). Earlier failures were due to the derived default fixture not reducing and a theorem projection; an explicit private fixture and corrected projection resolved them. The 3,019-declaration provenance/guard check passed in [run #52421757902](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52421757902). Final Pages boundary check remains in progress.
+
+
+### 29 December 2026 — Rule 40 model expansion
+
+Added a detailed Rule 40(1)–(5) application/practitioner lifecycle model and refined Rule 40(6)–(7) opponent/cost predicates. Declaration inventory is now 3,030 across seven modules; provenance and guard updated. Source proof and Lean validation pending.
