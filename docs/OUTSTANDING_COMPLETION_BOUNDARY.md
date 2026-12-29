@@ -904,3 +904,6 @@ Rule 46(4)(a) now expressly constrains entry to ascertain improvements and their
 
 
 Rule 46 now separately models the good-cause sale-venue exception and Rule 46(8)(d) linkage, written amendments to conditions of sale delivered to the sheriff at least 25 days before sale, transfer's as-if-owner legal effect, and distribution-plan notice/inspection at both offices. Eight declarations are provenance-indexed. Sole source: `Uniform-Rules-of-Court.md:4187–4490`. Lean and Pages validation pending.
+
+
+Rule 46(4)(a) sheriff-entry/locksmith refinement passed Lean in run #52503595350. The full declaration inventory reconciled to 3,086 and passed Pages/provenance validation in run #52504130534. The further Rule 46 venue, written-condition-amendment, transfer-effect and plan-inspection models are awaiting the next Lean/Pages cycle.
