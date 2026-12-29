@@ -1720,3 +1720,12 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Integrated Lean and exact provenance validation pending. Seven declarations added; target inventory 3,326 across seven modules.
 - [ ] Rule 1 remains Partial pending full current/historical definition overlay reconciliation, downstream use of each definition across all Rules, remaining exceptions and independent review.
 - [ ] Sole source for this batch: Rule 1, Uniform-Rules-of-Court.md, lines 310–357. No new source introduced.
+
+
+## Rule 3A — current disposition after six-week and identity refinement
+
+**Status: Partial.** The Lean model now represents each subrule (1) step as subject to the six-week chapeau, including the application bundle, conditional prior-attorney certificate and service on the Bar/Society secretary. It also constrains the identity-verification affidavit to an attorney or commissioner of oaths and confines subrule (3) forthwith service to qualifying supplemental material outside the initial bundle. Evidence is in `lean/RuleSpecificModels.lean`, the Rule 3A semantic-register row and the 29 December 2026 progress entry.
+
+**Source boundary:** Rule 3A and its printed amendment annotations in `Uniform-Rules-of-Court.md:401–460` only. No external statute, case law or commentary is used to support the model.
+
+**Acceptance still open:** integrated Lean/provenance/Pages validation; exact six-week date arithmetic; full source/version proof of the printed amendment chain; remaining exception and negative/boundary tests; independent South African procedural-law review. The Rule is not complete.
