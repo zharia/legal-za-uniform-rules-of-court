@@ -16467,6 +16467,30 @@ def rule70TaxingMasterDiscretionFixture :
 
 example : Rule70TaxingMasterDiscretionAndMisconductCompliant
     { rule70TaxingMasterDiscretionFixture with
+      misbehaviourAtTaxation := True
+      taxationAdjournedForJudgeDirections := True
+      referredToJudgeInChambersForTaxationDirections := True } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      misbehaviourAtTaxation := True
+      taxationAdjournedForJudgeDirections := True
+      referredToJudgeInChambersForTaxationDirections := False } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : ¬ Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
+      wastedCostsGranted := True
+      failureToAppearOrWithdrawalOfBillByTaxingPartyOrAttorney := True
+      appropriateFactsAndCircumstancesConsideredForWastedCosts := False } := by
+  simp [Rule70TaxingMasterDiscretionAndMisconductCompliant,
+    rule70TaxingMasterDiscretionFixture]
+
+example : Rule70TaxingMasterDiscretionAndMisconductCompliant
+    { rule70TaxingMasterDiscretionFixture with
       taxingMasterDepartsFromTariff := True
       caseIsExtraordinaryOrExceptional := True
       strictTariffAdherenceWouldBeInequitable := True
