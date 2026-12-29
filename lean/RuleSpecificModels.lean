@@ -8548,6 +8548,8 @@ structure Rule38CommissionEvidence where
   evidenceRecordedAsInCourt : Prop
   narrativeFormUsed : Prop
   recordCertifiedByCommissionerAndTranscriber : Prop
+  certificateSignedByCommissioner : Prop
+  certificateStatesRecordOfEvidenceGivenBeforeCommissioner : Prop
   recordReturnedToRegistrarWithCertificate : Prop
 
 def Rule38CommissionOrderPermitted (c : Rule38CommissionEvidence) : Prop :=
@@ -8558,6 +8560,8 @@ def Rule38CommissionRecordCompliant (c : Rule38CommissionEvidence) : Prop :=
   c.evidenceRecordedAsInCourt ∧
     c.commissionerRecordsObjectionsButDoesNotRuleAdmissibility ∧
     (c.narrativeFormUsed ∨ c.recordCertifiedByCommissionerAndTranscriber) ∧
+    c.certificateSignedByCommissioner ∧
+    c.certificateStatesRecordOfEvidenceGivenBeforeCommissioner ∧
     c.recordReturnedToRegistrarWithCertificate
 
 structure Rule38AudiovisualEvidence where
@@ -15520,6 +15524,8 @@ example : Rule38CommissionRecordCompliant
        evidenceRecordedAsInCourt := True
        narrativeFormUsed := True
        recordCertifiedByCommissionerAndTranscriber := False
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
        recordReturnedToRegistrarWithCertificate := True } : Rule38CommissionEvidence) := by
   simp [Rule38CommissionRecordCompliant]
 
@@ -15533,6 +15539,8 @@ example : Rule38CommissionRecordCompliant
        evidenceRecordedAsInCourt := True
        narrativeFormUsed := False
        recordCertifiedByCommissionerAndTranscriber := True
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
        recordReturnedToRegistrarWithCertificate := True } : Rule38CommissionEvidence) := by
   simp [Rule38CommissionRecordCompliant]
 
@@ -15546,6 +15554,8 @@ example : ¬ Rule38CommissionRecordCompliant
        evidenceRecordedAsInCourt := True
        narrativeFormUsed := False
        recordCertifiedByCommissionerAndTranscriber := False
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
        recordReturnedToRegistrarWithCertificate := True } : Rule38CommissionEvidence) := by
   simp [Rule38CommissionRecordCompliant]
 
@@ -15559,6 +15569,8 @@ example : ¬ Rule38CommissionRecordCompliant
        evidenceRecordedAsInCourt := True
        narrativeFormUsed := True
        recordCertifiedByCommissionerAndTranscriber := False
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
        recordReturnedToRegistrarWithCertificate := False } : Rule38CommissionEvidence) := by
   simp [Rule38CommissionRecordCompliant]
 
@@ -15606,5 +15618,36 @@ example : ¬ Rule38ThingProductionCompliant
        inspectionAndCopyingOrPhotographingCompleted := False
        producedDocumentOrThingReturnedAfterInspection := False } : Rule38WitnessSubpoena) := by
   simp [Rule38ThingProductionCompliant]
+
+
+example : ¬ Rule38CommissionRecordCompliant
+    ({ applicationOnNotice := True
+       courtFindsConvenientOrNecessaryForJustice := True
+       courtOrdersCommission := True
+       commissionerExaminesWitnessOrally := True
+       partiesMayCrossExamineAndReExamine := True
+       commissionerRecordsObjectionsButDoesNotRuleAdmissibility := True
+       evidenceRecordedAsInCourt := True
+       narrativeFormUsed := True
+       recordCertifiedByCommissionerAndTranscriber := False
+       certificateSignedByCommissioner := False
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := True
+       recordReturnedToRegistrarWithCertificate := True } : Rule38CommissionEvidence) := by
+  simp [Rule38CommissionRecordCompliant]
+
+example : ¬ Rule38CommissionRecordCompliant
+    ({ applicationOnNotice := True
+       courtFindsConvenientOrNecessaryForJustice := True
+       courtOrdersCommission := True
+       commissionerExaminesWitnessOrally := True
+       partiesMayCrossExamineAndReExamine := True
+       commissionerRecordsObjectionsButDoesNotRuleAdmissibility := True
+       evidenceRecordedAsInCourt := True
+       narrativeFormUsed := True
+       recordCertifiedByCommissionerAndTranscriber := False
+       certificateSignedByCommissioner := True
+       certificateStatesRecordOfEvidenceGivenBeforeCommissioner := False
+       recordReturnedToRegistrarWithCertificate := True } : Rule38CommissionEvidence) := by
+  simp [Rule38CommissionRecordCompliant]
 
 end SouthAfricanUniformRules
