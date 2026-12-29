@@ -11284,7 +11284,7 @@ structure Rule51MagistratesCriminalAppealPre2026 where
   writtenArgumentWithinRegistrarTime : Prop
   writtenArgumentReferencesRecordAndAuthorities : Prop
   fourArgumentCopiesFiled : Prop
-  section309CNoticeAtLeastTenDaysBeforeHearing : Prop
+  daysNoticeBeforeSection309CHearing : Nat
   shorterNoticeAgreedByAllRequiredParticipants : Prop
   noticeSubstantiallyForm25 : Prop
   receiptRecordedOrRegisteredPostUsed : Prop
@@ -11300,7 +11300,7 @@ def Rule51Pre2026RecordResponsibilityCompliant (a : Rule51MagistratesCriminalApp
 
 def Rule51Pre2026Section309CNoticeCompliant (a : Rule51MagistratesCriminalAppealPre2026) : Prop :=
   a.noticeSubstantiallyForm25 ∧ a.receiptRecordedOrRegisteredPostUsed ∧
-    (a.section309CNoticeAtLeastTenDaysBeforeHearing ∨
+    (a.daysNoticeBeforeSection309CHearing ≥ 10 ∨
       a.shorterNoticeAgreedByAllRequiredParticipants)
 
 theorem rule51_pre2026_section309c_notice_requires_ten_days_or_agreement
@@ -14015,6 +14015,27 @@ theorem rule51_registered_post_requires_no_other_means_and_rule51_address
       (a.addressAppearsOnNoticeOfAppeal ∨
         a.addressLaterFurnishedToRegistrarInWriting) :=
   h.2.2.2.1 hpost
+
+theorem rule51_current_section309c_notice_requires_both_recipients
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentSection309CNoticeCompliant a)
+    (hrequired : a.section309CNoticeRequired) :
+    a.noticeDeliveredToAppellantOrRepresentative ∧
+      a.noticeDeliveredToDppOrDesignatedPerson := by
+  rcases h hrequired with ⟨_, _, hRecipients, _, _, _, _⟩
+  exact hRecipients
+
+theorem rule51_current_shorter_section309c_notice_requires_both_agreements
+    (a : Rule51CriminalAppealCurrent2026)
+    (h : Rule51CurrentSection309CNoticeCompliant a)
+    (hrequired : a.section309CNoticeRequired)
+    (hshort : ¬ a.daysNoticeBeforeSection309CHearing ≥ 10) :
+    a.shorterNoticePeriodAgreedByAppellantOrRepresentative ∧
+      a.shorterNoticePeriodAgreedByDppOrDesignatedPerson := by
+  rcases h hrequired with ⟨htiming, _, _, _, _, _, _⟩
+  rcases htiming with hten | hagreed
+  · exact False.elim (hshort hten)
+  · exact hagreed
 
 theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
     (a : Rule51CriminalAppealCurrent2026)
@@ -20923,6 +20944,165 @@ example : ValidRule49ASection3165bRecordGate2026
   simp [ValidRule49ASection3165bRecordGate2026,
     Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
 
+
+
+
+/-! Rule 51 current-version fixture and positive/negative branch regressions. -/
+
+def rule51CurrentCompliantFixture : Rule51CriminalAppealCurrent2026 :=
+  { convictedPersonAppealsConvictionSentenceOrOrder := True
+    prosecutorAppealsDismissalOrOtherDecision := False
+    directorOfPublicProsecutionsSetsDown := True
+    registrarSetsDown := False
+    noticeGivenToAppellantOrLegalRepresentative := True
+    hearingDayAppointedByJudgePresident := True
+    appellantRepresentedByLegalRepresentative := True
+    appellantOrLegalRepresentativeEnsuresRecordBeforeCourt := True
+    directorOfPublicProsecutionsEnsuresRecordBeforeCourt := False
+    appellantWrittenArgumentWithinRegistrarTime := True
+    dppWrittenArgumentWithinRegistrarTime := True
+    appellantArgumentReferencesRecordAndAuthorities := True
+    dppArgumentReferencesRecordAndAuthorities := True
+    appellantListOfAuthoritiesIncluded := True
+    dppListOfAuthoritiesIncluded := True
+    eJusticeOperationalForArgument := True
+    argumentsFiledThroughEJustice := True
+    fourCopiesFiledSimultaneouslyIfEJusticeNotOperational := False
+    eJusticeOperationalAndAppellantHasAccess := True
+    noticeServedThroughEJustice := True
+    appellantOrRepresentativeProvidedEmail := False
+    noticeServedByEmail := False
+    noticeServedBySheriffOrStateAuthorisedPerson := False
+    addressForServiceProvided := False
+    addressAppearsOnNoticeOfAppeal := False
+    addressLaterFurnishedToRegistrarInWriting := False
+    noOtherMeansAvailable := False
+    registeredPostUsed := False
+    section309CNoticeRequired := True
+    daysNoticeBeforeSection309CHearing := 10
+    shorterNoticePeriodAgreedByAppellantOrRepresentative := False
+    shorterNoticePeriodAgreedByDppOrDesignatedPerson := False
+    section309CNoticeSubstantiallyForm25 := True
+    noticeDeliveredToAppellantOrRepresentative := True
+    noticeDeliveredToDppOrDesignatedPerson := True
+    eJusticeOperationalForNotice := True
+    noticeSentThroughEJustice := True
+    noticeSentToEmailAddress := False
+    appellantIncarcerated := False
+    noticeDeliveredToCorrectionalCentreHead := False
+    correctionalCentreHeadHandsHardCopyToAppellant := False }
+
+example : Rule51CurrentSetDownCompliant rule51CurrentCompliantFixture := by
+  simp [Rule51CurrentSetDownCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentSetDownCompliant
+    { rule51CurrentCompliantFixture with
+      hearingDayAppointedByJudgePresident := False } := by
+  simp [Rule51CurrentSetDownCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentRecordResponsibilityCompliant rule51CurrentCompliantFixture := by
+  simp [Rule51CurrentRecordResponsibilityCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentRecordResponsibilityCompliant
+    { rule51CurrentCompliantFixture with
+      appellantOrLegalRepresentativeEnsuresRecordBeforeCourt := False } := by
+  simp [Rule51CurrentRecordResponsibilityCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentRecordResponsibilityCompliant
+    { rule51CurrentCompliantFixture with
+      appellantRepresentedByLegalRepresentative := False
+      appellantOrLegalRepresentativeEnsuresRecordBeforeCourt := False
+      directorOfPublicProsecutionsEnsuresRecordBeforeCourt := True } := by
+  simp [Rule51CurrentRecordResponsibilityCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentWrittenArgumentCompliant rule51CurrentCompliantFixture := by
+  simp [Rule51CurrentWrittenArgumentCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentWrittenArgumentCompliant
+    { rule51CurrentCompliantFixture with
+      dppWrittenArgumentWithinRegistrarTime := False } := by
+  simp [Rule51CurrentWrittenArgumentCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentWrittenArgumentCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalForArgument := False
+      argumentsFiledThroughEJustice := False
+      fourCopiesFiledSimultaneouslyIfEJusticeNotOperational := True } := by
+  simp [Rule51CurrentWrittenArgumentCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentWrittenArgumentCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalForArgument := False
+      argumentsFiledThroughEJustice := False
+      fourCopiesFiledSimultaneouslyIfEJusticeNotOperational := False } := by
+  simp [Rule51CurrentWrittenArgumentCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentNoticeServiceCompliant rule51CurrentCompliantFixture := by
+  simp [Rule51CurrentNoticeServiceCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentNoticeServiceCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalAndAppellantHasAccess := False
+      noticeServedThroughEJustice := False
+      noOtherMeansAvailable := True
+      registeredPostUsed := True
+      addressAppearsOnNoticeOfAppeal := True } := by
+  simp [Rule51CurrentNoticeServiceCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentNoticeServiceCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalAndAppellantHasAccess := False
+      noticeServedThroughEJustice := False
+      noOtherMeansAvailable := False
+      registeredPostUsed := True
+      addressAppearsOnNoticeOfAppeal := True } := by
+  simp [Rule51CurrentNoticeServiceCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentNoticeServiceCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalAndAppellantHasAccess := False
+      noticeServedThroughEJustice := False
+      noOtherMeansAvailable := True
+      registeredPostUsed := True
+      addressAppearsOnNoticeOfAppeal := False
+      addressLaterFurnishedToRegistrarInWriting := False } := by
+  simp [Rule51CurrentNoticeServiceCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentSection309CNoticeCompliant rule51CurrentCompliantFixture := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      daysNoticeBeforeSection309CHearing := 9
+      shorterNoticePeriodAgreedByAppellantOrRepresentative := True
+      shorterNoticePeriodAgreedByDppOrDesignatedPerson := True } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      daysNoticeBeforeSection309CHearing := 9
+      shorterNoticePeriodAgreedByAppellantOrRepresentative := True
+      shorterNoticePeriodAgreedByDppOrDesignatedPerson := False } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      noticeDeliveredToDppOrDesignatedPerson := False } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      appellantIncarcerated := True
+      noticeDeliveredToCorrectionalCentreHead := True
+      correctionalCentreHeadHandsHardCopyToAppellant := True } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      appellantIncarcerated := True
+      noticeDeliveredToCorrectionalCentreHead := True
+      correctionalCentreHeadHandsHardCopyToAppellant := False } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
 
 
 end SouthAfricanUniformRules
