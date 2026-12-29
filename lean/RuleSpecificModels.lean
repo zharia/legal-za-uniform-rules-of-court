@@ -5595,7 +5595,9 @@ theorem rule54_indictment_workflow_requires_writ_notice_delivery_and_copies
       p.noticeSpecifiesCourtSessionAndTime ∧
       p.writIndictmentAndNoticeDeliveredToSheriff ∧
       p.copiesForEachAccused :=
-  (h hp).1.1.1.1.1.1.1
+  by
+    rcases h hp with ⟨hw, hd, hn, hs, hdelivery, hcopies, _, _⟩
+    exact ⟨hw, hd, hn, hs, hdelivery, hcopies⟩.1
 
 inductive Rule54SubpoenaIssuer2026
   | directorOfPublicProsecutions
