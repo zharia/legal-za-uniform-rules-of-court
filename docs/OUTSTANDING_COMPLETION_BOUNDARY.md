@@ -632,3 +632,8 @@ Rule 1B registration-state consistency passed the seven-module Lean build and un
 ## Rule 54(1), (3)–(4) actor and delivery-timing correction — 29 December 2026
 
 The primary-source comparison at GN R.7531/2026, GG 54757, p. 239, showed that the former Rule 54 indictment model conflated the Rule 54(1) writ issuer with the actors separately authorised by Rules 54(3)–(4) to endorse the trial notice and deliver the writ/indictment/notice to the sheriff. These roles are now separate typed fields. The same correction makes the private-prosecution costs condition expressly contemporaneous with delivery; a negative Lean witness rejects payment not made at delivery. Two positive examples cover non-private and private prosecution routes with independently selected notice/delivery actors. One new inductive was added; provenance count is now 3,018. Source remains the already-documented GN R.7531/2026 only. Validation pending. Rule 54 remains Partial pending full clause/exception audit and Form 16B alignment review.
+
+
+## Rule 1B(4)/(7) oversized-PDF segmentation — 29 December 2026
+
+The Rule 1B(4) PDF model was over-restrictive: it required the original upload to fit the system maximum, despite Rule 1B(7)'s express route for oversized documents divided into compliant segments. Corrected the predicate to accept either an in-limit document or an oversized document whose separate segments each meet the system limit; contradictory size-state facts and missing segmentation are rejected. Added three regression examples. Source is the already-documented GN R.6975/2025, GG 53897, pp. 24–26. No named declarations added; inventory remains 3,018. Provenance line references refreshed. Lean and Pages validation pending.
