@@ -23660,4 +23660,202 @@ example : Rule57CuratorBonisExtensionCompliant
   simp [Rule57CuratorBonisExtensionCompliant]
 
 
+/-! ## Rule 70(1)–(3A), (6)–(9) — taxation scope, indemnity, copying and page rules -/
+
+structure Rule70ScopeIndemnityAndCopying where
+  billPresentedForTaxation : Prop
+  attorneyRenderedServicesInAttorneyCapacity : Prop
+  servicesConnectedWithLitigiousWork : Prop
+  anotherOfficerEmpoweredToTaxCosts : Prop
+  tariffAppliesSubjectToRule70_5 : Prop
+  mandateAcceptedBeforeRelevantPromulgation : Prop
+  workDoneOrToBeDonePursuantToEarlierMandate : Prop
+  priorTaxationProvisionsContinueToApply : Prop
+  taxingMasterCallsForBooksDocumentsPapersOrAccounts : Prop
+  requestedMaterialNecessaryInTaxingMastersOpinion : Prop
+  requestedMaterialEnablesProperDetermination : Prop
+  costsClaimedAsReasonablyIncurredInRelationToClaimOrDefence : Prop
+  costsAppearNecessaryOrProperForJusticeOrDefendingRights : Prop
+  costsIncurredOrIncreasedThroughOverCaution : Prop
+  costsIncurredOrIncreasedThroughNegligence : Prop
+  costsIncurredOrIncreasedThroughMistake : Prop
+  specialAdvocateFeeClaimedAgainstOpposingParty : Prop
+  specialWitnessOrOtherPersonChargesClaimedAgainstOpposingParty : Prop
+  otherUnusualExpensesClaimedAgainstOpposingParty : Prop
+  costsAllowedAgainstPartyWhoIncurredThem : Prop
+  vatIsChargeableOnItem : Prop
+  vatAddedToItem : Prop
+  unnecessaryDuplicationInAdvocateBrief : Prop
+  copyingFeeForUnnecessaryDuplicationAllowed : Prop
+  copyingDocumentReasonablyRequiredForProceedings : Prop
+  discretionaryPartyAndPartyCopyingFeeAllowed : Prop
+  copyingFeeCouldReasonablyBeReducedByPrintedForms : Prop
+  copyingFeeDisallowedToExtentOfReasonableReduction : Prop
+  moreThanOneAttorneyNecessarilyEngaged : Prop
+  eachAttorneyRemuneratedForWorkNecessarilyDone : Prop
+  pageIsFirstScheduleForm : Prop
+  pageWordCount : Nat
+  figuresCountedAsWords : Nat
+  deriving DecidableEq
+
+def Rule70ScopeIndemnityAndCopyingCompliant
+    (r : Rule70ScopeIndemnityAndCopying) : Prop :=
+  (r.billPresentedForTaxation →
+    (r.attorneyRenderedServicesInAttorneyCapacity ∧
+      r.servicesConnectedWithLitigiousWork ∧
+      ¬ r.anotherOfficerEmpoweredToTaxCosts ∧
+      r.tariffAppliesSubjectToRule70_5)) ∧
+  (r.mandateAcceptedBeforeRelevantPromulgation ∧
+      r.workDoneOrToBeDonePursuantToEarlierMandate →
+    r.priorTaxationProvisionsContinueToApply) ∧
+  (r.taxingMasterCallsForBooksDocumentsPapersOrAccounts →
+    (r.requestedMaterialNecessaryInTaxingMastersOpinion ∧
+      r.requestedMaterialEnablesProperDetermination)) ∧
+  (r.costsClaimedAsReasonablyIncurredInRelationToClaimOrDefence →
+    r.costsAppearNecessaryOrProperForJusticeOrDefendingRights) ∧
+  ((r.costsIncurredOrIncreasedThroughOverCaution ∨
+      r.costsIncurredOrIncreasedThroughNegligence ∨
+      r.costsIncurredOrIncreasedThroughMistake ∨
+      r.specialAdvocateFeeClaimedAgainstOpposingParty ∨
+      r.specialWitnessOrOtherPersonChargesClaimedAgainstOpposingParty ∨
+      r.otherUnusualExpensesClaimedAgainstOpposingParty) →
+    ¬ r.costsAllowedAgainstPartyWhoIncurredThem) ∧
+  (r.vatAddedToItem → r.vatIsChargeableOnItem) ∧
+  (r.unnecessaryDuplicationInAdvocateBrief →
+    ¬ r.copyingFeeForUnnecessaryDuplicationAllowed) ∧
+  (r.discretionaryPartyAndPartyCopyingFeeAllowed →
+    r.copyingDocumentReasonablyRequiredForProceedings) ∧
+  (r.copyingFeeCouldReasonablyBeReducedByPrintedForms →
+    r.copyingFeeDisallowedToExtentOfReasonableReduction) ∧
+  (r.moreThanOneAttorneyNecessarilyEngaged →
+    r.eachAttorneyRemuneratedForWorkNecessarilyDone) ∧
+  (¬ r.pageIsFirstScheduleForm →
+    (r.pageWordCount ≥ 250 ∧ r.figuresCountedAsWords ≥ 0))
+
+def rule70ScopeCopyingFixture : Rule70ScopeIndemnityAndCopying :=
+  { billPresentedForTaxation := True
+    attorneyRenderedServicesInAttorneyCapacity := True
+    servicesConnectedWithLitigiousWork := True
+    anotherOfficerEmpoweredToTaxCosts := False
+    tariffAppliesSubjectToRule70_5 := True
+    mandateAcceptedBeforeRelevantPromulgation := False
+    workDoneOrToBeDonePursuantToEarlierMandate := False
+    priorTaxationProvisionsContinueToApply := False
+    taxingMasterCallsForBooksDocumentsPapersOrAccounts := False
+    requestedMaterialNecessaryInTaxingMastersOpinion := False
+    requestedMaterialEnablesProperDetermination := False
+    costsClaimedAsReasonablyIncurredInRelationToClaimOrDefence := True
+    costsAppearNecessaryOrProperForJusticeOrDefendingRights := True
+    costsIncurredOrIncreasedThroughOverCaution := False
+    costsIncurredOrIncreasedThroughNegligence := False
+    costsIncurredOrIncreasedThroughMistake := False
+    specialAdvocateFeeClaimedAgainstOpposingParty := False
+    specialWitnessOrOtherPersonChargesClaimedAgainstOpposingParty := False
+    otherUnusualExpensesClaimedAgainstOpposingParty := False
+    costsAllowedAgainstPartyWhoIncurredThem := False
+    vatIsChargeableOnItem := False
+    vatAddedToItem := False
+    unnecessaryDuplicationInAdvocateBrief := False
+    copyingFeeForUnnecessaryDuplicationAllowed := False
+    copyingDocumentReasonablyRequiredForProceedings := False
+    discretionaryPartyAndPartyCopyingFeeAllowed := False
+    copyingFeeCouldReasonablyBeReducedByPrintedForms := False
+    copyingFeeDisallowedToExtentOfReasonableReduction := False
+    moreThanOneAttorneyNecessarilyEngaged := False
+    eachAttorneyRemuneratedForWorkNecessarilyDone := False
+    pageIsFirstScheduleForm := False
+    pageWordCount := 250
+    figuresCountedAsWords := 0 }
+
+theorem rule70_taxing_master_scope_excludes_other_empowered_officer
+    (r : Rule70ScopeIndemnityAndCopying)
+    (h : Rule70ScopeIndemnityAndCopyingCompliant r)
+    (hb : r.billPresentedForTaxation) :
+    r.attorneyRenderedServicesInAttorneyCapacity ∧
+      r.servicesConnectedWithLitigiousWork ∧
+      ¬ r.anotherOfficerEmpoweredToTaxCosts ∧
+      r.tariffAppliesSubjectToRule70_5 := h.1 hb
+
+theorem rule70_earlier_mandate_preserves_prior_taxation_provisions
+    (r : Rule70ScopeIndemnityAndCopying)
+    (h : Rule70ScopeIndemnityAndCopyingCompliant r)
+    (hm : r.mandateAcceptedBeforeRelevantPromulgation)
+    (hw : r.workDoneOrToBeDonePursuantToEarlierMandate) :
+    r.priorTaxationProvisionsContinueToApply := h.2.1 ⟨hm, hw⟩
+
+theorem rule70_requested_taxation_material_must_be_necessary
+    (r : Rule70ScopeIndemnityAndCopying)
+    (h : Rule70ScopeIndemnityAndCopyingCompliant r)
+    (hc : r.taxingMasterCallsForBooksDocumentsPapersOrAccounts) :
+    r.requestedMaterialNecessaryInTaxingMastersOpinion ∧
+      r.requestedMaterialEnablesProperDetermination := h.2.2.1 hc
+
+theorem rule70_vat_addition_requires_chargeability
+    (r : Rule70ScopeIndemnityAndCopying)
+    (h : Rule70ScopeIndemnityAndCopyingCompliant r)
+    (hv : r.vatAddedToItem) :
+    r.vatIsChargeableOnItem := h.2.2.2.2.2.1 hv
+
+example : Rule70ScopeIndemnityAndCopyingCompliant rule70ScopeCopyingFixture := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with anotherOfficerEmpoweredToTaxCosts := True } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      mandateAcceptedBeforeRelevantPromulgation := True
+      workDoneOrToBeDonePursuantToEarlierMandate := True
+      priorTaxationProvisionsContinueToApply := False } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      taxingMasterCallsForBooksDocumentsPapersOrAccounts := True
+      requestedMaterialNecessaryInTaxingMastersOpinion := False
+      requestedMaterialEnablesProperDetermination := True } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      costsIncurredOrIncreasedThroughNegligence := True
+      costsAllowedAgainstPartyWhoIncurredThem := True } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with vatAddedToItem := True } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      unnecessaryDuplicationInAdvocateBrief := True
+      copyingFeeForUnnecessaryDuplicationAllowed := True } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      copyingDocumentReasonablyRequiredForProceedings := False
+      discretionaryPartyAndPartyCopyingFeeAllowed := True } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      copyingFeeCouldReasonablyBeReducedByPrintedForms := True
+      copyingFeeDisallowedToExtentOfReasonableReduction := False } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      moreThanOneAttorneyNecessarilyEngaged := True
+      eachAttorneyRemuneratedForWorkNecessarilyDone := False } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      pageIsFirstScheduleForm := False
+      pageWordCount := 249 } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+
 end SouthAfricanUniformRules
