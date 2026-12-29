@@ -2002,3 +2002,6 @@ The Rule 38 witness subpoena predicate omitted issue from the registrar's office
 
 
 - [x] Rule 38 subpoena and production predicates passed Lean in [run #52419075749](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419075749), commit `dda0065672cdb7ad92e0e803ce762b21f3e34428`. Rule 38 commission-record narrative/transcript and mandatory-return predicates passed in [run #52419045593](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419045593), commit `85c0afcb358bb46eb6756f31db9ef6c30064785f`. The 683-row provenance refresh passed in [run #52419104319](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52419104319); source baseline, semantic register, matrix and boundary Pages checks are running.
+
+
+- [x] Rule 38 document and thing production predicates now enforce the registrar's mandatory protection when privilege is claimed: inspection/copying/photographing must not be permitted. The privilege route no longer merely bypasses the 10-day production steps without recording the registrar's duty. Added positive document-privilege and negative thing-privilege regressions. No named declarations added; inventory remains 3,018. Code commit `c9b9768ccd48a987da2fea7bdc0d1d9ff8349434`; provenance refreshed in `488a8c5c50a2de99a8a7b182987b41b21a1864b8`. Validation pending.
