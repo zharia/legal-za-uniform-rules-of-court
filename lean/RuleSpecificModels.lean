@@ -15437,7 +15437,8 @@ def Rule63RecognisedAuthenticationRoute (d : Rule63ForeignDocumentAuthentication
     signatory's actual signature. It is not a mandatory acceptance rule. -/
 def Rule63CourtOrPublicOfficeAcceptancePower
     (d : Rule63ForeignDocumentAuthentication) : Prop :=
-  Rule63DocumentDefinitionCompliant d ∧ d.courtOrPublicOfficeSatisfiedActuallySigned
+  Rule63DocumentDefinitionCompliant d ∧ d.executedOutsideRepublic ∧
+    d.foreignDocumentForUseInRepublic ∧ d.courtOrPublicOfficeSatisfiedActuallySigned
 
 def Rule63AuthenticationSufficient (d : Rule63ForeignDocumentAuthentication) : Prop :=
   Rule63DocumentDefinitionCompliant d ∧
@@ -15524,8 +15525,8 @@ theorem rule63_actual_signature_acceptance_is_discretionary :
   refine ⟨
     { documentKind := .otherWriting
       purportsMadeBeforeSection8Officer := False
-      executedOutsideRepublic := False
-      foreignDocumentForUseInRepublic := False
+      executedOutsideRepublic := True
+      foreignDocumentForUseInRepublic := True
       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
       authenticatedByRecognisedUkConsularOfficer := False
       authenticatedByForeignGovernmentAuthority := False
@@ -15660,6 +15661,52 @@ example : ¬ Rule63AuthenticationSufficient
        dulySignedAndAttestedByTwoCompetentWitnesses := False } :
        Rule63ForeignDocumentAuthentication) := by
   simp [Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant]
+
+example : ¬ Rule63AuthenticationSufficient
+    ({ documentKind := .affidavit
+       purportsMadeBeforeSection8Officer := True
+       executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := True
+       authenticationAtForeignPlace := False
+       authenticatorSignsAuthentication := False
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := False
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := False
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant]
+
+example : ¬ Rule63CourtOrPublicOfficeAcceptancePower
+    ({ documentKind := .otherWriting
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := False
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := False
+       authenticatorSignsAuthentication := False
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := False
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := True
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63CourtOrPublicOfficeAcceptancePower, Rule63DocumentDefinitionCompliant]
 
 structure Rule64RecordsRetention where
   matterNotAdjudicated : Prop
