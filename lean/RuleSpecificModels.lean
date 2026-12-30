@@ -10136,7 +10136,7 @@ theorem rule34_late_acceptance_requires_written_consent_or_court_order_and_fair_
     (haccepted : o.accepted)
     (hlate : 15 < o.daysFromReceiptOfNoticeToAcceptance) :
     o.lateAcceptanceWrittenConsentOrCourtOrder ∧ o.lateAcceptanceConditionsFair := by
-  rcases h with ⟨_, _, _, _, _, haccept, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, haccept, _, _, _, _, _, _, _, _⟩
   rcases haccept haccepted with htimely | hconsent
   · omega
   · exact hconsent
@@ -10148,7 +10148,7 @@ theorem rule34_without_prejudice_offer_is_not_disclosed_before_judgment
     (hbefore : ¬ o.judgmentGiven) :
     ¬ o.offerDisclosedBeforeJudgment ∧
       ¬ o.registrarFileContainsWithoutPrejudiceReference := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hconfidential, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hconfidential, _, _, _⟩
   exact hconfidential ⟨hwithout, hbefore⟩
 
 /-! ## Rule 34A — interim payments in personal-injury and death claims -/
