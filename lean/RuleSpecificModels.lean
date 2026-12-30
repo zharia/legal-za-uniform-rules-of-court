@@ -10126,8 +10126,9 @@ theorem rule34_notice_requires_all_parties_and_costs_disclosure
     (h : Rule34ComprehensiveSafeguardsCompliant o) :
     o.noticeGivenToAllParties ∧
       o.noticeStatesAllOrPartCostsOfferAndConditions ∧
-      o.noticeStatesClaimAndCostsOrClaimOnly :=
-  ⟨h.1, h.2.2.1, h.2.2.2.1⟩
+      o.noticeStatesClaimAndCostsOrClaimOnly := by
+  rcases h with ⟨hall, _, hcosts, hscope, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hall, hcosts, hscope⟩
 
 theorem rule34_late_acceptance_requires_written_consent_or_court_order_and_fair_conditions
     (o : Rule34ComprehensiveSafeguards)
@@ -10135,7 +10136,8 @@ theorem rule34_late_acceptance_requires_written_consent_or_court_order_and_fair_
     (haccepted : o.accepted)
     (hlate : 15 < o.daysFromReceiptOfNoticeToAcceptance) :
     o.lateAcceptanceWrittenConsentOrCourtOrder ∧ o.lateAcceptanceConditionsFair := by
-  rcases h.2.2.2.2.2 haccepted with htimely | hconsent
+  rcases h with ⟨_, _, _, _, _, haccept, _, _, _, _, _, _, _, _⟩
+  rcases haccept haccepted with htimely | hconsent
   · omega
   · exact hconsent
 
@@ -10145,8 +10147,9 @@ theorem rule34_without_prejudice_offer_is_not_disclosed_before_judgment
     (hwithout : o.withoutPrejudice)
     (hbefore : ¬ o.judgmentGiven) :
     ¬ o.offerDisclosedBeforeJudgment ∧
-      ¬ o.registrarFileContainsWithoutPrejudiceReference :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2 ⟨hwithout, hbefore⟩
+      ¬ o.registrarFileContainsWithoutPrejudiceReference := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hconfidential, _, _, _⟩
+  exact hconfidential ⟨hwithout, hbefore⟩
 
 /-! ## Rule 34A — interim payments in personal-injury and death claims -/
 
