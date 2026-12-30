@@ -1,6 +1,6 @@
 > **Execution mandate:** formalisation proceeds in integrated multi-Rule batches. One-Rule-at-a-time delivery is expressly prohibited. See [repository instructions](AGENTS.md) and the [current progress checkpoint](FORMALISATION_PROGRESS.md).
 >
-> **Latest validated Lean head (30 December 2026):** aec6f1560c652c5473a5b1de8a33b1615bd4456c; [integrated Lean build and unfinished-proof guard passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52666080242). Rules remain Partial; the declaration provenance inventory requires refresh after the latest additions. This is not a project-completion claim.
+> **Latest validated Lean head (30 December 2026):** 216c9d325e6452543d8ff0107dc95cb9e1cce32e; [integrated Lean build and unfinished-proof guard passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52673607794). Integrated executable additions cover Rules 19, 21–30A and 33–36, alongside prior work. Rules remain Partial; source fidelity, amendment/version proof, exhaustive boundary testing, provenance reconciliation and independent legal review remain outstanding. This is not a project-completion claim.
 
 # M0 canonical completion matrix
 
