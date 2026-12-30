@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 30 December 2026 (current provenance inventory specifies 3,835 declarations across eight Lean modules (335 provenance groups); all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
+**Audit date:** 30 December 2026 (current provenance inventory specifies 3,843 declarations across eight Lean modules (335 provenance groups); all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Rule 4 service — current clause-closure boundary (29 December 2026)\n\nThe full Rule 4(1)–(15) source transcription has been decomposed into a clause-by-clause acceptance register in [RULE4_SERVICE_COMPLETION_AUDIT.md](RULE4_SERVICE_COMPLETION_AUDIT.md). The Lean model is now clause-specific across the domestic modes, foreign-service authorisation and certificates, Rule 4(5) translation/transmission, Rule 4(6A) delivery/filing triggers, Rule 4(8) authentication exception, Rule 4(9) State-service cross-reference, Rule 4(10) judicial discretion, and the incoming foreign-request/Form J workflow in Rule 4(11)–(15). A first clause-specific Lean tranche is now committed: domestic recipient/building/return distinctions, qualitative time proximity, proof-instrument and filing-trigger structures, foreign service/proof routes, incoming request copy counts and Form J return dependencies. Its integrated Lean build passes in run #52598770484; the expanded 3,548-declaration provenance inventory is committed and its final Pages validation remains pending; the Rule remains Partial. Only the source text and inline amendment annotations already present in `Uniform-Rules-of-Court.md` are admitted; foreign-law and State-service statute contents are not imported.\n\n## Rule 5 edictal citation — current closure boundary
@@ -2045,3 +2045,10 @@ Rule 38 now distinguishes court-set affidavit terms, commission timing/depositio
 ## Rule 38 — audiovisual order proof (30 December 2026)
 
 The Rule 38(9) model now has theorem-level extraction of the court-order and directions requirements. **Still open:** negative witnesses and full source/version proof; Rule 38 remains Partial.
+
+
+## Rule 40 — current formalisation boundary (30 December 2026)
+
+Rule 40 now explicitly separates applicant eligibility from registrar referral, represents replacement-practitioner discretion and signed gratuitous representation, and models opponent challenge and the sheriff-first costs distribution.
+
+**Still open:** adversarial field-level witnesses, pro-rata costs cases, discretion and permitted-source amendment/version proof. Rule 40 remains Partial.
