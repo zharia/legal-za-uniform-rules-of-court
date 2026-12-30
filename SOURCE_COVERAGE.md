@@ -55,12 +55,12 @@ conversion and are linked to their Gazette source in the amendment register.
 | 34A | Interim payments | 2491 | Partial Rule34A interim-payment model |
 | 35 | Discovery, inspection and production of documents | 2556 | Partial model |
 | 36 | Inspections, examinations and expert testimony | 2725 | Partial Rule36 examination and expert evidence model |
-| 37 | Pre-trial conference | 2907 | Expanded partial model: discovery after trial notice, conference timetable/minutes, judicial conference, costs/fees, deviation and pre-trial direction amendment |
+| 37 | Pre-trial conference | 2907 | Expanded partial model: discovery after trial notice, conference timetable/minutes, judicial conference, costs/fees, deviation and pre-trial direction amendment; positive/negative witnesses now test that a direction is amended only before commencement of trial |
 | 37A | Judicial case management | 3021 | Expanded partial lifecycle: designation, registrar compliance, trial-readiness certification, conference agenda/minutes, judicial outcomes, records, judge separation and costs |
 | 37B | Administrative archiving | 3220 | Refined partial model: 24-month trigger, 30-day notice, extension bar, mandatory archive absent extension, judge timetable and Rule 37A referral |
-| 38 | Procuring evidence for trial | 3257 | Expanded partial model: witness/document/thing subpoenas, production/inspection, affidavit evidence, commissions, commissioner records and audiovisual link |
+| 38 | Procuring evidence for trial | 3257 | Expanded partial model: witness/document/thing subpoenas, production/inspection, affidavit evidence, commissions, commissioner records and audiovisual link; positive/negative witnesses test that the commissioner records but does not determine admissibility objections, and that both premises are specified in an audiovisual order |
 | 38A | Referral of particular matters for investigation by referee | 3384 | Referee-specific model: written party consent, referee identity/expertise/rates, issues/materials/powers, court approval, report and remuneration; distinct from Rule 38 commissions |
-| 39 | Trial | 3430 | Extended partial trial sequence, record and transcript model |
+| 39 | Trial | 3430 | Extended partial trial sequence, record and transcript model; positive/negative witnesses test plaintiff reply scope and the one-advocate limit |
 | 40 | Legal assistance to indigent persons | 3569 | Extended partial opponent remedy and costs distribution model |
 | 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Partial model of all four subrules; adversarial positive/negative witnesses added for withdrawal alternatives, costs, abandonment, immediate registrar notice and settlement enforcement; see progress ledger |
 | 41A | Mediation as a dispute resolution mechanism | 3695 | Partial current 2025 mediation lifecycle model; adversarial positive/negative witnesses added for commencement, leave, good-cause extension, multiple parties/issues, confidentiality, completion minute and settlement/fees; GN R.6230/2025 |
