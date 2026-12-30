@@ -24215,6 +24215,8 @@ example : ¬ Rule40OpponentApplicationCompliant
 example : Rule40FreeProcessAndControl
     ({ naturalPerson := True
        doesNotQualifyForLegalAid := True
+       applicationMadeToRegistrar := True
+       registrarRefersToAttorneyAndAdvocateIfEligible := True
        seeksToBringOrDefendOrContinueProceedings := True
        continuationApplication := False
        changedCircumstancesExplained := False
@@ -24227,6 +24229,9 @@ example : Rule40FreeProcessAndControl
        attorneyInquiresIntoMeansAndMerits := True
        attorneySatisfiedMayProperlyAssist := True
        registrarNominatesWillingAdvocate := True
+       practitionerBecomesUnableToAct := False
+       registrarMayNominateReplacementPractitioner := False
+       signedStatementOfGratuitousRepresentationFiled := True
        advocateAndAttorneyActGratuitously := True
        certificateOfProbabilisCausaFiled := True
        processAndDocumentsAcceptedWithoutOfficeFees := True
@@ -24234,6 +24239,7 @@ example : Rule40FreeProcessAndControl
        registrarMaintainsPractitionerRosterAndRotation := True
        practitionerWithdrawsSettlesOrCompromises := False
        judgeLeaveForPractitionerToWithdrawSettleOrCompromise := False
+       judgeMayGiveDirectionsForSubstitutePractitioner := False
        opponentMayApplyToDismissOrDebar := True
        applicationMadeToRegistrar := True
        registrarRefersToAttorneyAndAdvocateIfEligible := True
@@ -24246,6 +24252,8 @@ example : Rule40FreeProcessAndControl
 example : ¬ Rule40FreeProcessAndControl
     ({ naturalPerson := True
        doesNotQualifyForLegalAid := True
+       applicationMadeToRegistrar := True
+       registrarRefersToAttorneyAndAdvocateIfEligible := True
        seeksToBringOrDefendOrContinueProceedings := True
        continuationApplication := False
        changedCircumstancesExplained := False
@@ -24258,6 +24266,9 @@ example : ¬ Rule40FreeProcessAndControl
        attorneyInquiresIntoMeansAndMerits := True
        attorneySatisfiedMayProperlyAssist := True
        registrarNominatesWillingAdvocate := True
+       practitionerBecomesUnableToAct := False
+       registrarMayNominateReplacementPractitioner := False
+       signedStatementOfGratuitousRepresentationFiled := True
        advocateAndAttorneyActGratuitously := True
        certificateOfProbabilisCausaFiled := True
        processAndDocumentsAcceptedWithoutOfficeFees := True
@@ -24265,6 +24276,7 @@ example : ¬ Rule40FreeProcessAndControl
        registrarMaintainsPractitionerRosterAndRotation := True
        practitionerWithdrawsSettlesOrCompromises := True
        judgeLeaveForPractitionerToWithdrawSettleOrCompromise := False
+       judgeMayGiveDirectionsForSubstitutePractitioner := False
        opponentMayApplyToDismissOrDebar := True
        applicationMadeToRegistrar := True
        registrarRefersToAttorneyAndAdvocateIfEligible := True
