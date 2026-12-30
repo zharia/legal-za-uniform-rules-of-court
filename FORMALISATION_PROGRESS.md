@@ -3892,3 +3892,14 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Complete independent source/version review and human legal review.
 - **Rule 41A remains Partial.** The new tests cover key lifecycle branches but do not establish all deadlines, role/recipient conditions or amendment fidelity.
 - **Source boundary:** only Rule 41A in the supplied consolidation and its already documented GN R.6230/2025 overlay were used.
+
+
+## Rule 43 — exact service-address distance boundaries — 30 December 2026
+
+- [x] Re-read Rule 43(2)(b) and Rule 43(3)(b) in the supplied consolidation at `Uniform-Rules-of-Court.md:3856–3914`; no external authority was used.
+- [x] Added a numeric metre-based predicate for the applicant's 25km service address and the respondent's 15km address.
+- [x] Added inclusive-boundary witnesses at exactly 25,000m and 15,000m, plus negative witnesses at 25,001m and 15,001m.
+- [x] Indexed the model in `LEAN_MODEL_PROVENANCE.md`, the semantic register, source coverage and README.
+- [ ] Await and inspect Lean and Pages/source-consistency CI for the exact commits.
+- [ ] Continue Rule 43 with precise deadline boundaries, applicant/respondent notice exceptions, default-bar and registrar-hearing transitions, and the judicial remedy limits.
+- **Rule 43 remains Partial.** The address-distance limits are now numerically executable; other subrule and source-version gaps remain.
