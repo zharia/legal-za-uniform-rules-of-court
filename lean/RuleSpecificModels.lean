@@ -10582,11 +10582,9 @@ theorem rule37_defendant_notice_is_fallback_after_plaintiff_default
     (p : Rule37PreTrialSequence)
     (h : Rule37ConferenceNoticeCompliant p)
     (hnotmanaged : ¬ p.judicialCaseManagementApplies)
-    (hplaintiffdefault : p.plaintiffFailedToGiveNoticeWithinTenDays) :
+    (hnoPlaintiffNotice : ¬ p.plaintiffConferenceNoticeWithinTenDays) :
     p.defendantConferenceNoticeWithinThirtyDaysAfterPlaintiffPeriod :=
-  ((h hnotmanaged).1.resolve_left (by
-    intro hplaintiff
-    exact hplaintiffdefault hplaintiff)).2
+  ((h hnotmanaged).1.resolve_left hnoPlaintiffNotice).2
 
 theorem rule37_disagreement_on_conference_arrangements_goes_to_registrar
     (p : Rule37PreTrialSequence)
