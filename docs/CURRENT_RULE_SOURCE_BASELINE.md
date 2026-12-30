@@ -6,6 +6,9 @@
 
 ## Admissible-source boundary for Rule-by-Rule formalisation
 
+See [UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md](UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md) for the source-disposition ledger and outstanding reconciliation tasks.
+
+
 The formalisation and its source-proof claims are closed to the source corpus already included directly in this repository's Uniform Rules source documentation. Use the supplied `Uniform-Rules-of-Court.md` text and only those source instruments, Gazette overlays and source records already enumerated in the repository's Uniform Rules source documentation. Do not add case law, practitioner commentary, external legislation, secondary consolidations, search results or other outside material as premises, supporting authority, validation evidence or completion criteria. An express cross-reference to an instrument not present in that corpus may be represented as an opaque dependency; its contents and legal effects must remain unresolved rather than being imported. A missing source blocks only the affected proposition/version and must not halt unrelated formalisation.
 
 ## Source hierarchy
