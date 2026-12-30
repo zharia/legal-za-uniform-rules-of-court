@@ -11434,6 +11434,63 @@ theorem rule44_divorce_process_requires_personal_service_or_leave
 
 
 
+
+/-! ## Rule 44 personal-service and continuation regressions -/
+
+example : Rule44ServiceCompliant
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := True
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := False
+       proceedingsPostponed := False
+       evidenceAlreadyGiven := False } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ServiceCompliant]
+
+example : Rule44ServiceCompliant
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := False
+       courtAuthorisesOtherThanPersonalService := True
+       undefendedDivorceOrNullityClaim := False
+       proceedingsPostponed := False
+       evidenceAlreadyGiven := False } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ServiceCompliant]
+
+example : ¬ Rule44ServiceCompliant
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := False
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := False
+       proceedingsPostponed := False
+       evidenceAlreadyGiven := False } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ServiceCompliant]
+
+example : Rule44ContinuationEligible
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := True
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := True
+       proceedingsPostponed := True
+       evidenceAlreadyGiven := True } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ContinuationEligible]
+
+example : ¬ Rule44ContinuationEligible
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := True
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := False
+       proceedingsPostponed := True
+       evidenceAlreadyGiven := True } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ContinuationEligible]
+
+example : ¬ Rule44ContinuationEligible
+    ({ divorceOrNullityProcess := True
+       personalServiceEffected := True
+       courtAuthorisesOtherThanPersonalService := False
+       undefendedDivorceOrNullityClaim := True
+       proceedingsPostponed := False
+       evidenceAlreadyGiven := False } : Rule44DivorceServiceAndContinuation) := by
+  simp [Rule44ContinuationEligible]
+
 /-! ## Rule 43(2)–(6) service, hearing notice and variation regressions -/
 
 namespace SouthAfricanUniformRules
