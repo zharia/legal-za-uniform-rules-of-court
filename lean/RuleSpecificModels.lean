@@ -31203,7 +31203,7 @@ theorem rule13_integrated_separation_order_requires_application_by_joined_party
     (h : Rule13IntegratedSeparationOrderCompliant s)
     (horder : s.courtOrdersSeparation) :
     s.joinedByThirdPartyNotice ∧ s.applicationForSeparationByJoinedParty :=
-  (h horder).1
+  ⟨(h horder).1, (h horder).2.1⟩
 
 /-! Rule 14: member/servant/agent liability in association proceedings,
     continuation after association-related status changes, and the express
@@ -31702,6 +31702,237 @@ theorem rule18_noncompliance_is_irregular_step_and_engages_rule30
     (hbreach : p.nonComplianceWithRule18) :
     p.pleadingIsIrregularStep ∧ p.oppositePartyMayProceedUnderRule30 :=
   h hbreach
+
+
+
+
+/-!
+## Integrated completion batch: Rules 31–32
+
+These additions make the rescission routes under Rule 31 and the evidential,
+partial-judgment and costs consequences under Rule 32 explicit. They are
+derived from the supplied Uniform Rules text only.
+-/
+
+/-! Rule 31: distinct consent-based and payment-based rescission routes,
+    hearing periods, and registrar decision powers. -/
+
+structure Rule31ConsentBasedRescissionFacts where
+  personAffectedByDefaultJudgment : Prop
+  plaintiffConsentsInWritingToRescission : Prop
+  Form2BUsed : Prop
+  applicationMadeToCourt : Prop
+  courtRescindsJudgment : Prop
+
+def Rule31ConsentBasedRescissionApplication
+    (r : Rule31ConsentBasedRescissionFacts) : Prop :=
+  r.personAffectedByDefaultJudgment ∧
+    r.plaintiffConsentsInWritingToRescission ∧
+    r.Form2BUsed ∧ r.applicationMadeToCourt
+
+def Rule31ConsentBasedRescissionOrderCompliant
+    (r : Rule31ConsentBasedRescissionFacts) : Prop :=
+  r.courtRescindsJudgment →
+    Rule31ConsentBasedRescissionApplication r
+
+theorem rule31_form2b_rescission_requires_written_plaintiff_consent
+    (r : Rule31ConsentBasedRescissionFacts)
+    (h : Rule31ConsentBasedRescissionApplication r) :
+    r.plaintiffConsentsInWritingToRescission :=
+  h.2.1
+
+theorem rule31_consent_rescission_order_requires_application
+    (r : Rule31ConsentBasedRescissionFacts)
+    (h : Rule31ConsentBasedRescissionOrderCompliant r)
+    (horder : r.courtRescindsJudgment) :
+    Rule31ConsentBasedRescissionApplication r :=
+  h horder
+
+structure Rule31PaidRescissionHearingFacts where
+  paidRescissionApplicationServedOnJudgmentCreditor : Prop
+  courtDayNoticeBeforeHearing : Nat
+  proofOfServiceAccompaniesApplication : Prop
+  hearingBeforeJudgeInChambers : Prop
+  applicationSetDownForHearing : Prop
+
+def Rule31PaidRescissionHearingCompliant
+    (r : Rule31PaidRescissionHearingFacts) : Prop :=
+  r.paidRescissionApplicationServedOnJudgmentCreditor ∧
+    r.courtDayNoticeBeforeHearing ≥ 10 ∧
+    r.proofOfServiceAccompaniesApplication ∧
+    (r.hearingBeforeJudgeInChambers →
+      r.applicationSetDownForHearing)
+
+theorem rule31_paid_rescission_hearing_requires_ten_court_days_notice
+    (r : Rule31PaidRescissionHearingFacts)
+    (h : Rule31PaidRescissionHearingCompliant r) :
+    r.courtDayNoticeBeforeHearing ≥ 10 :=
+  h.2.1
+
+inductive Rule31RegistrarPermittedAction
+  | grantAsRequested
+  | grantPartOrAmendedTerms
+  | refuseWholeOrPart
+  | postponeOnJustTerms
+  | requestOrReceiveSubmissions
+  | requireOpenCourtHearing
+  deriving DecidableEq, Repr
+
+structure Rule31RegistrarDecisionFacts where
+  everyClaimDebtOrLiquidatedDemand : Prop
+  defendantInDefaultOfNoticeOrPlea : Prop
+  writtenApplicationFiledWithRegistrar : Prop
+  defaultIsFailureToPlead : Prop
+  defendantGivenAtLeastFiveDaysNoticeOfDefaultApplication : Prop
+  applicationSeeksResidentialPropertySpeciallyExecutableOrder : Prop
+  registrarRefersResidentialExecutionApplicationToCourt : Prop
+  registrarAction : Rule31RegistrarPermittedAction
+  registrarRecordsJudgmentOrDirection : Prop
+
+def Rule31RegistrarDecisionCompliant
+    (r : Rule31RegistrarDecisionFacts) : Prop :=
+  r.everyClaimDebtOrLiquidatedDemand ∧
+    r.defendantInDefaultOfNoticeOrPlea ∧
+    r.writtenApplicationFiledWithRegistrar ∧
+    (r.defaultIsFailureToPlead →
+      r.defendantGivenAtLeastFiveDaysNoticeOfDefaultApplication) ∧
+    (r.applicationSeeksResidentialPropertySpeciallyExecutableOrder →
+      r.registrarRefersResidentialExecutionApplicationToCourt) ∧
+    r.registrarRecordsJudgmentOrDirection
+
+theorem rule31_registrar_must_refer_residential_execution_to_court
+    (r : Rule31RegistrarDecisionFacts)
+    (h : Rule31RegistrarDecisionCompliant r)
+    (hresidential : r.applicationSeeksResidentialPropertySpeciallyExecutableOrder) :
+    r.registrarRefersResidentialExecutionApplicationToCourt :=
+  (h.2.2.2.2.1 hresidential)
+
+theorem rule31_registrar_default_judgment_requires_written_application
+    (r : Rule31RegistrarDecisionFacts)
+    (h : Rule31RegistrarDecisionCompliant r) :
+    r.writtenApplicationFiledWithRegistrar :=
+  h.2.2.1
+
+/-! Rule 32: eligible-claim classification, evidence restrictions, the
+    mandatory leave-to-defend consequences and discretionary costs powers. -/
+
+def Rule32ClaimClassificationCompliant
+    (a : Rule32SummaryJudgmentApplication) : Prop :=
+  (a.liquidDocumentClaim ↔ a.eligibleClaim = .liquidDocument)
+
+def Rule32IntegratedApplicationCompliant
+    (a : Rule32SummaryJudgmentApplication) : Prop :=
+  Rule32ApplicationCompliant a ∧ Rule32ClaimClassificationCompliant a
+
+theorem rule32_liquid_document_copy_required_only_for_liquid_document_claim
+    (a : Rule32SummaryJudgmentApplication)
+    (h : Rule32ClaimClassificationCompliant a)
+    (hliquid : a.liquidDocumentClaim) :
+    a.eligibleClaim = .liquidDocument :=
+  h.mp hliquid
+
+structure Rule32EvidenceRestrictionsFacts where
+  plaintiffAdducesEvidenceOutsideRule32TwoAffidavit : Prop
+  eitherPartyCrossExaminesAffidavitOrOralWitness : Prop
+  courtQuestionsOralWitnessToElucidateMatter : Prop
+
+def Rule32EvidenceRestrictionsCompliant
+    (e : Rule32EvidenceRestrictionsFacts) : Prop :=
+  ¬ e.plaintiffAdducesEvidenceOutsideRule32TwoAffidavit ∧
+    ¬ e.eitherPartyCrossExaminesAffidavitOrOralWitness
+
+theorem rule32_plaintiff_evidence_is_confined_to_summary_judgment_affidavit
+    (e : Rule32EvidenceRestrictionsFacts)
+    (h : Rule32EvidenceRestrictionsCompliant e) :
+    ¬ e.plaintiffAdducesEvidenceOutsideRule32TwoAffidavit :=
+  h.1
+
+theorem rule32_cross_examination_is_not_permitted_on_rule32_evidence
+    (e : Rule32EvidenceRestrictionsFacts)
+    (h : Rule32EvidenceRestrictionsCompliant e) :
+    ¬ e.eitherPartyCrossExaminesAffidavitOrOralWitness :=
+  h.2
+
+structure Rule32HearingOutcomeFacts where
+  defendantEstablishedSecurityOrBonaFideDefence : Prop
+  courtGrantsLeaveToDefend : Prop
+  actionProceedsAsIfNoSummaryJudgmentApplication : Prop
+  summaryJudgmentEntered : Prop
+  multipleDefendantsWithDifferentEntitlement : Prop
+  leaveGrantedToEntitledDefendant : Prop
+  judgmentAgainstDefendantNotEntitled : Prop
+  defendantEntitledToDefendPartOfClaim : Prop
+  leaveGrantedForPartOfClaim : Prop
+  judgmentEnteredForBalance : Prop
+  balancePaidToPlaintiff : Prop
+  leaveGrantedUnconditionallyOrOnTerms : Prop
+
+def Rule32HearingOutcomeCompliant
+    (o : Rule32HearingOutcomeFacts) : Prop :=
+  (o.defendantEstablishedSecurityOrBonaFideDefence →
+    (o.courtGrantsLeaveToDefend ∧
+      o.actionProceedsAsIfNoSummaryJudgmentApplication)) ∧
+  (o.summaryJudgmentEntered →
+    ¬ o.defendantEstablishedSecurityOrBonaFideDefence) ∧
+  (o.multipleDefendantsWithDifferentEntitlement →
+    (o.leaveGrantedToEntitledDefendant ∧
+      o.judgmentAgainstDefendantNotEntitled)) ∧
+  (o.defendantEntitledToDefendPartOfClaim →
+    (o.leaveGrantedForPartOfClaim ∧
+      (o.judgmentEnteredForBalance → o.balancePaidToPlaintiff))) ∧
+  (o.courtGrantsLeaveToDefend →
+    o.leaveGrantedUnconditionallyOrOnTerms)
+
+theorem rule32_security_or_bona_fide_defence_requires_leave_and_continuation
+    (o : Rule32HearingOutcomeFacts)
+    (h : Rule32HearingOutcomeCompliant o)
+    (hdefence : o.defendantEstablishedSecurityOrBonaFideDefence) :
+    o.courtGrantsLeaveToDefend ∧
+      o.actionProceedsAsIfNoSummaryJudgmentApplication :=
+  h.1 hdefence
+
+theorem rule32_partial_defence_requires_leave_for_part
+    (o : Rule32HearingOutcomeFacts)
+    (h : Rule32HearingOutcomeCompliant o)
+    (hpartial : o.defendantEntitledToDefendPartOfClaim) :
+    o.leaveGrantedForPartOfClaim :=
+  (h.2.2.2.1 hpartial).1
+
+structure Rule32CostsFacts where
+  summaryJudgmentApplicationMadeOutsideEligibleClaimTerms : Prop
+  plaintiffKnewDefenceEntitledDefendantToLeave : Prop
+  courtStaysActionUntilPlaintiffPaysDefendantCosts : Prop
+  thoseCostsTaxedAttorneyAndClient : Prop
+  summaryJudgmentRefused : Prop
+  plaintiffSubstantiallySucceedsAtTrial : Prop
+  courtFindsDefenceUnreasonable : Prop
+  plaintiffCostsTaxedAttorneyAndClientAfterTrial : Prop
+
+def Rule32CostsOrderCompliant (c : Rule32CostsFacts) : Prop :=
+  (c.courtStaysActionUntilPlaintiffPaysDefendantCosts →
+    (c.summaryJudgmentApplicationMadeOutsideEligibleClaimTerms ∨
+      c.plaintiffKnewDefenceEntitledDefendantToLeave)) ∧
+  (c.plaintiffCostsTaxedAttorneyAndClientAfterTrial →
+    (c.summaryJudgmentRefused ∧
+      c.plaintiffSubstantiallySucceedsAtTrial ∧
+      c.courtFindsDefenceUnreasonable))
+
+theorem rule32_stay_for_defendant_costs_requires_improper_application_or_known_defence
+    (c : Rule32CostsFacts)
+    (h : Rule32CostsOrderCompliant c)
+    (hstay : c.courtStaysActionUntilPlaintiffPaysDefendantCosts) :
+    c.summaryJudgmentApplicationMadeOutsideEligibleClaimTerms ∨
+      c.plaintiffKnewDefenceEntitledDefendantToLeave :=
+  h.1 hstay
+
+theorem rule32_attorney_client_costs_after_trial_require_unreasonable_defence
+    (c : Rule32CostsFacts)
+    (h : Rule32CostsOrderCompliant c)
+    (hcosts : c.plaintiffCostsTaxedAttorneyAndClientAfterTrial) :
+    c.summaryJudgmentRefused ∧
+      c.plaintiffSubstantiallySucceedsAtTrial ∧
+      c.courtFindsDefenceUnreasonable :=
+  h.2 hcosts
 
 
 end SouthAfricanUniformRules
