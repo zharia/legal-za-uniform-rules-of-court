@@ -15523,8 +15523,8 @@ theorem rule63_actual_signature_acceptance_is_discretionary :
       ¬ Rule63AuthenticationSufficient d := by
   refine ⟨
     { documentKind := .otherWriting
-       purportsMadeBeforeSection8Officer := False
-       executedOutsideRepublic := False
+      purportsMadeBeforeSection8Officer := False
+      executedOutsideRepublic := False
       foreignDocumentForUseInRepublic := False
       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
       authenticatedByRecognisedUkConsularOfficer := False
@@ -15542,7 +15542,7 @@ theorem rule63_actual_signature_acceptance_is_discretionary :
       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
       dulySignedAndAttestedByTwoCompetentWitnesses := False }, ?_⟩
   simp [Rule63CourtOrPublicOfficeAcceptancePower, Rule63AuthenticationSufficient,
-    Rule63RecognisedAuthenticationRoute]
+    Rule63RecognisedAuthenticationRoute, Rule63DocumentDefinitionCompliant]
 
 /-- Ordinary included document classes are not subject to the section 8
     affidavit/declaration exclusion. -/
