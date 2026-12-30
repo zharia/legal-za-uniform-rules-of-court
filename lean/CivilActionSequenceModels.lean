@@ -1480,4 +1480,72 @@ theorem rule36_plan_not_admitted_within_ten_days_needs_proof_or_permission
   · exact False.elim (hnotadmitted hadmit)
   · exact hpermission
 
+
+/-! ### Rule 30A: notice and ten-day opportunity to cure non-compliance -/
+
+structure Rule30ANonCompliance where
+  failureToComplyWithRuleOrRequestOrOrder : Prop
+  noticeOfIntentionToApplyDelivered : Prop
+  daysAfterNotice : Nat
+  defaultRemainsUnremedied : Prop
+  applicationOnNotice : Prop
+  courtMakesOrder : Prop
+
+def Rule30AApplicationCompliant (n : Rule30ANonCompliance) : Prop :=
+  n.applicationOnNotice →
+    (n.failureToComplyWithRuleOrRequestOrOrder ∧
+      n.noticeOfIntentionToApplyDelivered ∧ n.daysAfterNotice ≥ 10 ∧
+      n.defaultRemainsUnremedied)
+
+theorem rule30A_application_requires_notice_and_lapsed_ten_day_cure_period
+    (n : Rule30ANonCompliance)
+    (h : Rule30AApplicationCompliant n)
+    (happly : n.applicationOnNotice) :
+    n.noticeOfIntentionToApplyDelivered ∧ n.daysAfterNotice ≥ 10 ∧
+      n.defaultRemainsUnremedied := by
+  have hv := h happly
+  exact ⟨hv.2.1, hv.2.2.1, hv.2.2.2⟩
+
+/-! ### Rule 33: special cases and separation of questions -/
+
+structure Rule33SpecialCase where
+  proceedingsInstituted : Prop
+  partiesAgreeInWritingToFacts : Prop
+  statementSetsOutQuestionsOfLawAndContentions : Prop
+  necessaryDocumentsAnnexed : Prop
+  statementProperlySigned : Prop
+  hearingSetDown : Prop
+
+def Rule33SpecialCaseCompliant (s : Rule33SpecialCase) : Prop :=
+  s.hearingSetDown →
+    (s.proceedingsInstituted ∧ s.partiesAgreeInWritingToFacts ∧
+      s.statementSetsOutQuestionsOfLawAndContentions ∧
+      s.necessaryDocumentsAnnexed ∧ s.statementProperlySigned)
+
+theorem rule33_special_case_requires_agreed_facts_and_particularised_legal_questions
+    (s : Rule33SpecialCase)
+    (h : Rule33SpecialCaseCompliant s)
+    (hsetdown : s.hearingSetDown) :
+    s.partiesAgreeInWritingToFacts ∧
+      s.statementSetsOutQuestionsOfLawAndContentions ∧
+      s.necessaryDocumentsAnnexed :=
+  ⟨(h hsetdown).2.1, (h hsetdown).2.2.1, (h hsetdown).2.2.2.1⟩
+
+structure Rule33SeparateQuestion where
+  questionOfLawOrFactIdentified : Prop
+  convenientlySeparable : Prop
+  courtOrdersSeparateDetermination : Prop
+  furtherProceedingsStayedPendingDecision : Prop
+
+def Rule33SeparateQuestionCompliant (q : Rule33SeparateQuestion) : Prop :=
+  q.courtOrdersSeparateDetermination →
+    (q.questionOfLawOrFactIdentified ∧ q.convenientlySeparable)
+
+theorem rule33_separate_determination_requires_conveniently_separable_question
+    (q : Rule33SeparateQuestion)
+    (h : Rule33SeparateQuestionCompliant q)
+    (hordered : q.courtOrdersSeparateDetermination) :
+    q.questionOfLawOrFactIdentified ∧ q.convenientlySeparable :=
+  h hordered
+
 end SouthAfricanUniformRules
