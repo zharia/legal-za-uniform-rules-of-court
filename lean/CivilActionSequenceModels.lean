@@ -991,7 +991,7 @@ def Rule26IsBarred (b : Rule26PleadingBarFacts) : Prop :=
     b.pleadingStillNotDelivered ∧ ¬ b.furtherPeriodAgreed)
 
 theorem rule26_non_replication_notice_route_establishes_bar
-    (b : Rule26AutomaticBar)
+    (b : Rule26PleadingBarFacts)
     (hrep : b.replicationOrSubsequentPleading = false)
     (hexpired : b.timeForPleadingExpired)
     (hnotice : b.noticeToDeliverServed)
