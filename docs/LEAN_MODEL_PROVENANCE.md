@@ -4956,3 +4956,29 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule6_fifteen_day_state_period_satisfies_default (L1778)
 - theorem rule6_twenty_three_hour_return_day_notice_is_insufficient (L1787)
 - theorem rule4_invalid_service_clock_time_rejected (L1800)
+
+### lean/RuleSpecificModels.lean — Rule 32 and current declaration reconciliation
+
+**Declarations:** 6
+
+- theorem rule32_application_includes_associated_interest_and_costs_if_claimed (L9869)
+- theorem rule32_evidence_limits_prohibit_cross_examination (L9876)
+- theorem rule32_leave_terms_are_unconditional_or_court_imposed (L9883)
+- theorem rule32_cost_stay_or_attorney_client_order_requires_statutory_ground (L9891)
+- theorem rule32_post_trial_attorney_client_costs_require_refusal_success_and_unreasonable_defence (L9903)
+- theorem rule32_bona_fide_defence_requires_full_particulars_by_permitted_evidence_route (L9915)
+
+### lean/CivilActionSequenceModels.lean — Rule 32 and current declaration reconciliation
+
+**Declarations:** 10
+
+- structure Rule32SummaryJudgmentOutcome (L503)
+- def Rule32LeaveToDefendOutcomeCompliant (L509)
+- def Rule32SummaryJudgmentPowerAvailable (L514)
+- theorem rule32_established_defence_requires_leave_and_action_to_proceed (L518)
+- theorem rule32_no_established_defence_allows_summary_judgment_power (L526)
+- structure Rule32SplitDefendantDisposition (L533)
+- def Rule32SplitDispositionCompliant (L544)
+- theorem rule32_mixed_defendant_disposition_requires_both_orders (L554)
+- theorem rule32_part_claim_disposition_preserves_paid_balance (L561)
+- def Rule32CostsOrderCompliant (L602)
