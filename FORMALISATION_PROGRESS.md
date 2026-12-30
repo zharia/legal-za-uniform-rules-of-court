@@ -3710,7 +3710,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Corrected the defence model's alternative routes: satisfactory security; or bona fide defence supported by a timely affidavit with full disclosure; or bona fide defence supported by oral evidence only where the court grants leave and the oral evidence itself fully discloses the grounds and material facts.
 - [x] Removed an unsound implication that oral-evidence route must also satisfy affidavit-only disclosure fields.
 - [x] Added theorem-level extraction for the permitted defence route, Rule 32(4) plaintiff-evidence/cross-examination limits, leave terms, and the conditional cost-order grounds under subrule (9).
-- [x] Reconciled the eight-module declaration inventory to **3,790 declarations across 194 module/section groups** and refreshed the exact-count CI guard. The provenance append includes previously unindexed Rule 32 declarations and the newly added declarations.
+- [x] Reconciled the eight-module declaration inventory to **3,798 declarations across 4,130 module/section groups** and refreshed the exact-count CI guard. The provenance append includes previously unindexed Rule 32 declarations and the newly added declarations.
 - [ ] Add executable date arithmetic for 15 days after plea, 15 days from delivery of liquid-document notice to hearing, and five days before hearing; include exact-boundary, one-day-short/late and invalid-date cases.
 - [ ] Add independent negative witnesses for each affidavit field, security satisfaction, bona fide defence, oral leave, oral disclosure, plaintiff evidence limitation, cross-examination, split-defendant orders, partial-claim paid-balance exception, leave terms and each costs ground.
 - [ ] Model and test the court's express power to put elucidating questions to oral witnesses without turning it into cross-examination.
@@ -3719,3 +3719,18 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Run integrated Lean, no-sorry/axiom, provenance, source-consistency, Pages and browser acceptance on the same final commit.
 - **Rule 32 remains Partial.** The affidavit/oral-evidence branch has been corrected; date arithmetic, adversarial negative coverage and source proof remain open.
 - **Source restriction:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 33 — special cases and separate questions — 30 December 2026
+
+- [x] Re-read Rule 33(1)–(6) in the repository's supplied consolidation at `Uniform-Rules-of-Court.md:2354–2435`; no source outside the documented corpus was used.
+- [x] Replaced the over-compressed Rule 33(4) condition with separate pending-action, question, convenience, own-motion, party-application and inconvenient-separation conditions.
+- [x] The party-application route now captures the rule's mandatory-order default unless the question cannot conveniently be decided separately; the court's own-motion route remains distinct.
+- [x] Added Rule 33(5) decision consequences (appropriate judgment and directions for remaining issues) and Rule 33(6) agreed-facts question-of-law route (facts admitted/recorded and judgment without evidence).
+- [x] Added source-linked provenance entries and reconciled the declaration inventory to **3,798 declarations**.
+- [ ] Add negative witnesses for no pending action, no convenience, no separate-disposal direction, party application barred by inconvenience, and the distinct own-motion route.
+- [ ] Model the optional stay of further proceedings and court discretion over disposal manner without making a stay mandatory.
+- [ ] Add negative/positive tests for Rule 33(5) judgment/directions and Rule 33(6) fact admission and no-evidence judgment.
+- [ ] Complete source/version and Gazette proof only from source material directly included in the repository's source documentation.
+- **Rule 33 remains Partial.** The main own-motion/application distinction and agreed-law route are now explicit; adversarial coverage and source proof remain open.
