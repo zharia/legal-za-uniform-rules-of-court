@@ -4352,3 +4352,135 @@ example : ¬ MayApplyForSettlementJudgment
   simp [MayApplyForSettlementJudgment]
 
 end SouthAfricanUniformRules
+
+
+/-! ## Rule 41 adversarial withdrawal, abandonment, notice and settlement regressions -/
+
+namespace SouthAfricanUniformRules
+
+-- Withdrawal before set-down needs notice, but not party consent or leave.
+example : ValidWithdrawal
+    ({ matterSetDown := False
+       partiesConsent := False
+       courtLeaveGranted := False
+       noticeOfWithdrawalDelivered := True
+       consentToCostsIncluded := False } : WithdrawalOfProceedings) := by
+  simp [ValidWithdrawal]
+
+-- After set-down, either consent or leave is independently sufficient.
+example : ValidWithdrawal
+    ({ matterSetDown := True
+       partiesConsent := True
+       courtLeaveGranted := False
+       noticeOfWithdrawalDelivered := True
+       consentToCostsIncluded := False } : WithdrawalOfProceedings) := by
+  simp [ValidWithdrawal]
+
+example : ValidWithdrawal
+    ({ matterSetDown := True
+       partiesConsent := False
+       courtLeaveGranted := True
+       noticeOfWithdrawalDelivered := True
+       consentToCostsIncluded := False } : WithdrawalOfProceedings) := by
+  simp [ValidWithdrawal]
+
+-- Neither consent nor leave permits withdrawal without delivery of notice.
+example : ¬ ValidWithdrawal
+    ({ matterSetDown := False
+       partiesConsent := False
+       courtLeaveGranted := False
+       noticeOfWithdrawalDelivered := False
+       consentToCostsIncluded := False } : WithdrawalOfProceedings) := by
+  simp [ValidWithdrawal]
+
+-- Costs consent has order effect; taxation is triggered by the other party's request.
+example : ValidWithdrawalCosts
+    ({ costsConsentIncludedInWithdrawalNotice := True
+       costsConsentHasEffectOfCourtOrder := True
+       otherPartyRequestsTaxation := False
+       taxingMasterTaxesCostsOnOtherPartyRequest := False
+       noCostsConsentIncluded := False
+       otherPartyAppliesOnNoticeForCosts := False } : WithdrawalCosts) := by
+  simp [ValidWithdrawalCosts]
+
+example : ¬ ValidWithdrawalCosts
+    ({ costsConsentIncludedInWithdrawalNotice := True
+       costsConsentHasEffectOfCourtOrder := False
+       otherPartyRequestsTaxation := False
+       taxingMasterTaxesCostsOnOtherPartyRequest := False
+       noCostsConsentIncluded := False
+       otherPartyAppliesOnNoticeForCosts := False } : WithdrawalCosts) := by
+  simp [ValidWithdrawalCosts]
+
+-- An on-notice costs application is available only where the notice contains no costs consent.
+example : ¬ ValidWithdrawalCosts
+    ({ costsConsentIncludedInWithdrawalNotice := True
+       costsConsentHasEffectOfCourtOrder := True
+       otherPartyRequestsTaxation := False
+       taxingMasterTaxesCostsOnOtherPartyRequest := False
+       noCostsConsentIncluded := False
+       otherPartyAppliesOnNoticeForCosts := True } : WithdrawalCosts) := by
+  simp [ValidWithdrawalCosts]
+
+-- Whole or partial abandonment is available to the successful party by delivered notice.
+example : ValidAbandonmentOfJudgment
+    ({ partyHasFavourableDecisionOrJudgment := True
+       abandonmentInWholeOrPart := True
+       noticeOfAbandonmentDelivered := True
+       judgmentHasEffectSubjectToAbandonment := True
+       costsConsequencesApplyMutatisMutandis := True } : AbandonmentOfJudgment) := by
+  simp [ValidAbandonmentOfJudgment]
+
+example : ¬ ValidAbandonmentOfJudgment
+    ({ partyHasFavourableDecisionOrJudgment := True
+       abandonmentInWholeOrPart := True
+       noticeOfAbandonmentDelivered := False
+       judgmentHasEffectSubjectToAbandonment := True
+       costsConsequencesApplyMutatisMutandis := True } : AbandonmentOfJudgment) := by
+  simp [ValidAbandonmentOfJudgment]
+
+-- Rule 41(3) is conditional on a settlement/postponement/withdrawal agreement being reached.
+example : ValidSettlementOrPostponementNotice
+    ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True } : SettlementOrPostponementNotice) := by
+  simp [ValidSettlementOrPostponementNotice]
+
+example : ¬ ValidSettlementOrPostponementNotice
+    ({ settlementOrAgreementToPostponeOrWithdrawReached := True
+       plaintiffOrApplicantAttorneyInformsRegistrarImmediately := False } : SettlementOrPostponementNotice) := by
+  simp [ValidSettlementOrPostponementNotice]
+
+example : ValidSettlementOrPostponementNotice
+    ({ settlementOrAgreementToPostponeOrWithdrawReached := False
+       plaintiffOrApplicantAttorneyInformsRegistrarImmediately := False } : SettlementOrPostponementNotice) := by
+  simp [ValidSettlementOrPostponementNotice]
+
+-- Settlement enforcement requires every independent gateway, including notice to all interested parties.
+example : ¬ MayApplyForSettlementJudgment
+    ({ settlementReducedToWriting := True
+       signedByPartiesOrRepresentatives := True
+       settlementNotCarriedOut := True
+       proceedingsNotWithdrawn := True
+       atLeastFiveDaysNotice := True
+       allInterestedPartiesNotified := False } : WrittenSettlementEnforcement) := by
+  simp [MayApplyForSettlementJudgment]
+
+example : ¬ MayApplyForSettlementJudgment
+    ({ settlementReducedToWriting := True
+       signedByPartiesOrRepresentatives := True
+       settlementNotCarriedOut := True
+       proceedingsNotWithdrawn := False
+       atLeastFiveDaysNotice := True
+       allInterestedPartiesNotified := True } : WrittenSettlementEnforcement) := by
+  simp [MayApplyForSettlementJudgment]
+
+example : ¬ MayApplyForSettlementJudgment
+    ({ settlementReducedToWriting := True
+       signedByPartiesOrRepresentatives := True
+       settlementNotCarriedOut := True
+       proceedingsNotWithdrawn := True
+       atLeastFiveDaysNotice := False
+       allInterestedPartiesNotified := True } : WrittenSettlementEnforcement) := by
+  simp [MayApplyForSettlementJudgment]
+
+end SouthAfricanUniformRules
