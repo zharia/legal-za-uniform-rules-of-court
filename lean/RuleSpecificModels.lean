@@ -13193,6 +13193,165 @@ theorem rule45_sheriff_may_not_purchase_at_execution_sale
     (h : Rule45ThirdPartyRightsCompliant r) :
     ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := h.2.2
 
+
+/-! ## Rule 45(8)–(11) incorporeal attachment and distribution regressions -/
+
+namespace SouthAfricanUniformRules
+
+example : Rule45IncorporealAttachmentComplete
+    ({ assetIsLeaseOrMoneySecurity := True
+       noticeToRelevantObligorAndCounterparty := True
+       sheriffTakesInstrumentIntoPossession := True
+       registeredRight := True
+       noticeToRegistrarOfDeeds := True
+       assetIsOtherIncorporealRight := False
+       noticeToAllInterestedParties := False
+       titleDocumentTakenOrDiligentSearchCertificate := False
+       immovableIncorporealRight := False
+       noticeToRelevantDeedsRegistry := False
+       warrantExhibitedBeforeEntryAndInventory := False
+       sheriffMayEnterAndInventoryValueIncorporealRight := False } : Rule45IncorporealAttachment) := by
+  simp [Rule45IncorporealAttachmentComplete]
+
+example : ¬ Rule45IncorporealAttachmentComplete
+    ({ assetIsLeaseOrMoneySecurity := True
+       noticeToRelevantObligorAndCounterparty := True
+       sheriffTakesInstrumentIntoPossession := True
+       registeredRight := True
+       noticeToRegistrarOfDeeds := False
+       assetIsOtherIncorporealRight := False
+       noticeToAllInterestedParties := False
+       titleDocumentTakenOrDiligentSearchCertificate := False
+       immovableIncorporealRight := False
+       noticeToRelevantDeedsRegistry := False
+       warrantExhibitedBeforeEntryAndInventory := False
+       sheriffMayEnterAndInventoryValueIncorporealRight := False } : Rule45IncorporealAttachment) := by
+  simp [Rule45IncorporealAttachmentComplete]
+
+example : Rule45IncorporealAttachmentComplete
+    ({ assetIsLeaseOrMoneySecurity := False
+       noticeToRelevantObligorAndCounterparty := False
+       sheriffTakesInstrumentIntoPossession := False
+       registeredRight := False
+       noticeToRegistrarOfDeeds := False
+       assetIsOtherIncorporealRight := True
+       noticeToAllInterestedParties := True
+       titleDocumentTakenOrDiligentSearchCertificate := True
+       immovableIncorporealRight := True
+       noticeToRelevantDeedsRegistry := True
+       warrantExhibitedBeforeEntryAndInventory := True
+       sheriffMayEnterAndInventoryValueIncorporealRight := True } : Rule45IncorporealAttachment) := by
+  simp [Rule45IncorporealAttachmentComplete]
+
+example : ¬ Rule45IncorporealAttachmentComplete
+    ({ assetIsLeaseOrMoneySecurity := False
+       noticeToRelevantObligorAndCounterparty := False
+       sheriffTakesInstrumentIntoPossession := False
+       registeredRight := False
+       noticeToRegistrarOfDeeds := False
+       assetIsOtherIncorporealRight := True
+       noticeToAllInterestedParties := True
+       titleDocumentTakenOrDiligentSearchCertificate := True
+       immovableIncorporealRight := True
+       noticeToRelevantDeedsRegistry := False
+       warrantExhibitedBeforeEntryAndInventory := True
+       sheriffMayEnterAndInventoryValueIncorporealRight := True } : Rule45IncorporealAttachment) := by
+  simp [Rule45IncorporealAttachmentComplete]
+
+example : Rule45ThirdPartyInterestAttachmentComplete
+    ({ debtorHasInterestInPledgedLeasedOrConditionalSaleProperty := True
+       noticeWithWarrantServedOnExecutionDebtor := True
+       noticeWithWarrantServedOnThirdPerson := True
+       originalWarrantExhibitedToRelevantThirdPerson := True
+       sheriffMayEnterAndInventoryValueDebtorInterest := True } : Rule45ThirdPartyInterestAttachment) := by
+  simp [Rule45ThirdPartyInterestAttachmentComplete]
+
+example : ¬ Rule45ThirdPartyInterestAttachmentComplete
+    ({ debtorHasInterestInPledgedLeasedOrConditionalSaleProperty := True
+       noticeWithWarrantServedOnExecutionDebtor := True
+       noticeWithWarrantServedOnThirdPerson := False
+       originalWarrantExhibitedToRelevantThirdPerson := True
+       sheriffMayEnterAndInventoryValueDebtorInterest := True } : Rule45ThirdPartyInterestAttachment) := by
+  simp [Rule45ThirdPartyInterestAttachmentComplete]
+
+example : Rule45ThirdPartyInterestInspectionPower
+    ({ debtorHasInterestInPledgedLeasedOrConditionalSaleProperty := True
+       noticeWithWarrantServedOnExecutionDebtor := True
+       noticeWithWarrantServedOnThirdPerson := True
+       originalWarrantExhibitedToRelevantThirdPerson := True
+       sheriffMayEnterAndInventoryValueDebtorInterest := True } : Rule45ThirdPartyInterestAttachment) := by
+  simp [Rule45ThirdPartyInterestInspectionPower]
+
+example : ¬ Rule45ThirdPartyInterestInspectionPower
+    ({ debtorHasInterestInPledgedLeasedOrConditionalSaleProperty := True
+       noticeWithWarrantServedOnExecutionDebtor := True
+       noticeWithWarrantServedOnThirdPerson := True
+       originalWarrantExhibitedToRelevantThirdPerson := True
+       sheriffMayEnterAndInventoryValueDebtorInterest := False } : Rule45ThirdPartyInterestAttachment) := by
+  simp [Rule45ThirdPartyInterestInspectionPower]
+
+example : Rule45IncorporealInspectionPower
+    ({ assetIsLeaseOrMoneySecurity := False
+       noticeToRelevantObligorAndCounterparty := False
+       sheriffTakesInstrumentIntoPossession := False
+       registeredRight := False
+       noticeToRegistrarOfDeeds := False
+       assetIsOtherIncorporealRight := True
+       noticeToAllInterestedParties := True
+       titleDocumentTakenOrDiligentSearchCertificate := True
+       immovableIncorporealRight := True
+       noticeToRelevantDeedsRegistry := True
+       warrantExhibitedBeforeEntryAndInventory := True
+       sheriffMayEnterAndInventoryValueIncorporealRight := True } : Rule45IncorporealAttachment) := by
+  simp [Rule45IncorporealInspectionPower]
+
+example : Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       priorHypothecExists := True
+       priorHypothecPreserved := True } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
+example : ¬ Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       priorHypothecExists := True
+       priorHypothecPreserved := False } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
+example : Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       writsLodgedWithSheriffBySaleDay := True
+       writsRankProRataSubjectToRule46Preference := True } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
+example : ¬ Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       writsLodgedWithSheriffBySaleDay := True
+       writsRankProRataSubjectToRule46Preference := False } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
+example : ¬ Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       otherSheriffsSentSaleNoticeAtLeastTenDaysBefore := False } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
+example : Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       debtorAppliesForTaxation := True
+       sheriffAccountCostsLiableToTaxationOnDebtorApplication := True
+       costsDisallowedOnTaxation := True
+       disallowedCostsRefunded := True } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
+example : ¬ Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       debtorAppliesForTaxation := True
+       sheriffAccountCostsLiableToTaxationOnDebtorApplication := True
+       costsDisallowedOnTaxation := True
+       disallowedCostsRefunded := False } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
+end SouthAfricanUniformRules
+
 /-! ## Rule 45(2)–(7) costs, satisfaction sequence and auction regressions -/
 
 namespace SouthAfricanUniformRules
