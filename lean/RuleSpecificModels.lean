@@ -10448,7 +10448,7 @@ theorem rule36_property_inspection_availability_is_capped_at_ten_days
     (h : Rule36PropertyInspectionCompliant p)
     (hrequired : p.inspectionOrExaminationRequired) :
     p.availabilityPeriodDays ≤ 10 :=
-  (h.1 hrequired).2.2.2.2
+  (h.1 hrequired).2.2.2
 
 structure Rule36MedicalReportDuty where
   examinationConducted : Prop
