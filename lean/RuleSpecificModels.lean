@@ -12242,6 +12242,86 @@ structure Rule46AResidentialExecution where
   sheriffReportContainsOtherRelevantFactors : Prop
   courtMustOrderHowExecutionProceedsAfterReconsideration : Prop
 
+def rule46AResidentialExecutionDefault : Rule46AResidentialExecution :=
+  { residentialImmovableProperty := False
+      courtDeterminesWhetherPrimaryResidence := False
+      propertyIsPrimaryResidence := False
+      courtConsidersAlternativeMeansOfSatisfyingDebt := False
+      allRelevantFactorsConsidered := False
+      executionAgainstPrimaryResidenceWarranted := False
+      courtOrdersExecutionAgainstProperty := False
+      registrarWritIssuedOnlyAfterCourtOrder := False
+      applicationSubstantiallyInForm2A := False
+      noticeToJudgmentDebtorAndAllAffectedParties := False
+      affidavitSetsOutReasonsAndGrounds := False
+      sheriffPersonallyServesJudgmentDebtor := False
+      courtAuthorisesAlternativeService := False
+      hearingDateStated := False
+      respondentsInformedToAppearOnHearingDate := False
+      respondentsGivenTenDaysToFileAffidavit := False
+      applicantAddressWithin25Km := False
+      applicantPostalOrFacsimileAddressAvailable := False
+      applicantPostalOrFacsimileAddressWhereAvailable := False
+      applicantEmailAvailable := False
+      applicantEmailProvidedIfAvailable := False
+      respondentAddressWithin25Km := False
+      respondentEmailAvailable := False
+      respondentEmailProvidedIfAvailable := False
+      respondentPostalOrFacsimileAddressAvailable := False
+      respondentPostalOrFacsimileAddressWhereAvailable := False
+      respondentElectsToOppose := False
+      respondentElectsToOpposeAndMakeSubmissions := False
+      respondentElectsToMakeSubmissionsWithoutOpposition := False
+      respondentAdmitsOrDeniesFoundingAllegations := False
+      respondentStatesOppositionReasonsAndGrounds := False
+      respondentOppositionOrSubmissionsInAffidavit := False
+      registrarPlacesMatterOnRollForStatedHearingDate := False
+      hearingAtLeastFiveDaysAfterReplyPeriodExpires := False
+      marketValuationApplicable := False
+      supportingMarketAndMunicipalValuationsFiled := False
+      municipalValuationApplicable := False
+      otherRelevantFactorsApplicable := False
+      otherRelevantFactorDocumentsFiled := False
+      courtCallsForOtherNecessaryDocuments := False
+      otherNecessaryDocumentsFiled := False
+      mortgageAmountsApplicable := False
+      ratesAmountsApplicable := False
+      leviesAmountsApplicable := False
+      mortgageRatesAndLeviesAmountsFiled := False
+      courtConsidersReservePrice := False
+      reservePriceNotAchieved := False
+      sheriffReportsToCourtWithinFiveDaysOfAuction := False
+      courtReconsidersHowExecutionProceeds := False
+      courtMayOrderHighestBidSale := False
+      courtMayPostponeApplicationOnTerms := False
+      courtMayRefuseApplicationIfNoMerit := False
+      courtMayMakeCostsOrderIncludingPunitiveForDelay := False
+      courtMayMakeOtherAppropriateOrder := False
+      courtMayOrderConditionsOfSale := False
+      courtMayOrderMunicipalityToFurnishRates := False
+      courtMayOrderBodyCorporateToFurnishLevies := False
+      goodCauseForCondonation := False
+      courtCondonesMissingRule46ADocument := False
+      courtCondonesLateRespondentAffidavit := False
+      courtMayCondoneMissingRule46ADocument := False
+      courtMayCondoneLateRespondentAffidavit := False
+      noOtherSatisfactoryMeansOfSatisfyingDebt := False
+      courtMaySetReservePrice := False
+      marketValueConsideredForReservePrice := False
+      ratesAndLeviesConsideredForReservePrice := False
+      registeredMortgageAmountsConsideredForReservePrice := False
+      equityBetweenReserveAndMarketValueConsidered := False
+      judgmentDebtReductionConsidered := False
+      occupationAndOccupantsCircumstancesConsidered := False
+      likelihoodReserveNotAchievedAndNoSaleConsidered := False
+      prejudiceIfReserveNotAchievedConsidered := False
+      otherProtectiveFactorsConsidered := False
+      sheriffReportContainsAuctionDateTimeAndPlace := False
+      sheriffReportContainsParticipantNamesIdentityNumbersAndContacts := False
+      sheriffReportContainsHighestBidOrOffer := False
+      sheriffReportContainsOtherRelevantFactors := False
+      courtMustOrderHowExecutionProceedsAfterReconsideration := False }
+
 def Rule46AApplicationCompliant (e : Rule46AResidentialExecution) : Prop :=
   e.residentialImmovableProperty ∧
     e.applicationSubstantiallyInForm2A ∧
@@ -25658,6 +25738,118 @@ example : ¬ Rule46AConditionsOfSaleDirectionCompliant
 
 end SouthAfricanUniformRules
 
+
+
+/-! ## Rule 46A primary-residence, reserve-price and condonation regressions -/
+
+example : Rule46APrimaryResidenceOrderPermitted
+    ({ rule46AResidentialExecutionDefault with
+       residentialImmovableProperty := True
+       courtDeterminesWhetherPrimaryResidence := True
+       propertyIsPrimaryResidence := True
+       courtConsidersAlternativeMeansOfSatisfyingDebt := True
+       noOtherSatisfactoryMeansOfSatisfyingDebt := True
+       allRelevantFactorsConsidered := True
+       executionAgainstPrimaryResidenceWarranted := True
+       courtOrdersExecutionAgainstProperty := True
+       registrarWritIssuedOnlyAfterCourtOrder := True } : Rule46AResidentialExecution) := by
+  simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
+
+example : ¬ Rule46APrimaryResidenceOrderPermitted
+    ({ rule46AResidentialExecutionDefault with
+       residentialImmovableProperty := True
+       courtDeterminesWhetherPrimaryResidence := True
+       propertyIsPrimaryResidence := True
+       courtConsidersAlternativeMeansOfSatisfyingDebt := True
+       noOtherSatisfactoryMeansOfSatisfyingDebt := False
+       allRelevantFactorsConsidered := True
+       executionAgainstPrimaryResidenceWarranted := True
+       courtOrdersExecutionAgainstProperty := True
+       registrarWritIssuedOnlyAfterCourtOrder := True } : Rule46AResidentialExecution) := by
+  simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
+
+example : Rule46APrimaryResidenceOrderPermitted
+    ({ rule46AResidentialExecutionDefault with
+       residentialImmovableProperty := True
+       courtDeterminesWhetherPrimaryResidence := True
+       propertyIsPrimaryResidence := False
+       courtConsidersAlternativeMeansOfSatisfyingDebt := True
+       courtOrdersExecutionAgainstProperty := True
+       registrarWritIssuedOnlyAfterCourtOrder := True } : Rule46AResidentialExecution) := by
+  simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
+
+example : ¬ Rule46APrimaryResidenceOrderPermitted
+    ({ rule46AResidentialExecutionDefault with
+       residentialImmovableProperty := True
+       courtDeterminesWhetherPrimaryResidence := True
+       propertyIsPrimaryResidence := False
+       courtConsidersAlternativeMeansOfSatisfyingDebt := True
+       courtOrdersExecutionAgainstProperty := True
+       registrarWritIssuedOnlyAfterCourtOrder := False } : Rule46AResidentialExecution) := by
+  simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
+
+example : Rule46AReservePriceAndAuctionReview
+    ({ rule46AResidentialExecutionDefault with
+       courtConsidersReservePrice := True
+       courtMaySetReservePrice := True
+       marketValueConsideredForReservePrice := True
+       ratesAndLeviesConsideredForReservePrice := True
+       registeredMortgageAmountsConsideredForReservePrice := True
+       equityBetweenReserveAndMarketValueConsidered := True
+       judgmentDebtReductionConsidered := True
+       occupationAndOccupantsCircumstancesConsidered := True
+       likelihoodReserveNotAchievedAndNoSaleConsidered := True
+       prejudiceIfReserveNotAchievedConsidered := True
+       otherProtectiveFactorsConsidered := True } : Rule46AResidentialExecution) := by
+  simp [Rule46AReservePriceAndAuctionReview, rule46AResidentialExecutionDefault]
+
+example : ¬ Rule46AReservePriceAndAuctionReview
+    ({ rule46AResidentialExecutionDefault with
+       courtConsidersReservePrice := True
+       courtMaySetReservePrice := True
+       marketValueConsideredForReservePrice := True
+       ratesAndLeviesConsideredForReservePrice := True
+       registeredMortgageAmountsConsideredForReservePrice := False
+       equityBetweenReserveAndMarketValueConsidered := True
+       judgmentDebtReductionConsidered := True
+       occupationAndOccupantsCircumstancesConsidered := True
+       likelihoodReserveNotAchievedAndNoSaleConsidered := True
+       prejudiceIfReserveNotAchievedConsidered := True
+       otherProtectiveFactorsConsidered := True } : Rule46AResidentialExecution) := by
+  simp [Rule46AReservePriceAndAuctionReview, rule46AResidentialExecutionDefault]
+
+example : ¬ Rule46AReservePriceAndAuctionReview
+    ({ rule46AResidentialExecutionDefault with
+       courtConsidersReservePrice := True
+       courtMaySetReservePrice := True
+       marketValueConsideredForReservePrice := True
+       ratesAndLeviesConsideredForReservePrice := True
+       registeredMortgageAmountsConsideredForReservePrice := True
+       equityBetweenReserveAndMarketValueConsidered := True
+       judgmentDebtReductionConsidered := True
+       occupationAndOccupantsCircumstancesConsidered := True
+       likelihoodReserveNotAchievedAndNoSaleConsidered := True
+       prejudiceIfReserveNotAchievedConsidered := True
+       otherProtectiveFactorsConsidered := True
+       reservePriceNotAchieved := True
+       sheriffReportsToCourtWithinFiveDaysOfAuction := False
+       courtReconsidersHowExecutionProceeds := True
+       courtMustOrderHowExecutionProceedsAfterReconsideration := True } : Rule46AResidentialExecution) := by
+  simp [Rule46AReservePriceAndAuctionReview, rule46AResidentialExecutionDefault]
+
+example : Rule46ACondonationPermitted
+    ({ rule46AResidentialExecutionDefault with
+       goodCauseForCondonation := True
+       courtCondonesMissingRule46ADocument := True
+       courtMayCondoneMissingRule46ADocument := True } : Rule46AResidentialExecution) := by
+  simp [Rule46ACondonationPermitted, rule46AResidentialExecutionDefault]
+
+example : ¬ Rule46ACondonationPermitted
+    ({ rule46AResidentialExecutionDefault with
+       goodCauseForCondonation := False
+       courtCondonesLateRespondentAffidavit := True
+       courtMayCondoneLateRespondentAffidavit := True } : Rule46AResidentialExecution) := by
+  simp [Rule46ACondonationPermitted, rule46AResidentialExecutionDefault]
 
 /-! ## Rule 46(4)(a) — sheriff entry to inspect improvements and locksmith limit -/
 
