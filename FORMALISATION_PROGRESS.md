@@ -1,12 +1,13 @@
 # Integrated multi-Rule execution checkpoint — 30 December 2026
 
-**Latest validated Lean head:** `5e183896f0db0af71318f681b35c1f6858f04889`; [full Lean build and unfinished-proof guard passed in run #52677864102](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52677864102).  
+**Latest validated Lean head:** `18a8f7f79a593f3b27cbff628953f41e702cdcd2`; [full Lean build and unfinished-proof guard passed in run #52678286417](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52678286417).  
 **Validated implementation head:** `5e183896f0db0af71318f681b35c1f6858f04889`; run #52677864102 passed. The first attempt (#52677296069) failed because examples preceded their model declarations; the second (#52677633032) failed because an over-broad namespace rewrite corrupted theorem identifiers. Both failures were inspected and corrected before the successful run. The provenance inventory was then regenerated for 318 affected declaration line references; Pages/provenance checks are tracked separately.
 
 ## Integrated implementation tranche
 
 - **Rules 34–36:** latest validated commit `a967853f2d3fa42e5b1545102205968cbf2f1461` adds positive, negative and boundary fixtures for Rule 34 offer acceptance/enforcement and Rule 34A interim payments/discontinuance; Rule 35 discovery notice timing and prerequisites; and Rule 36 medical-notice, objection, expert-notice and joint-minute deadlines.
 - **Rules 37–39:** implementation commit `56a18094ed26454349626f644668014062d645e2` adds nine executable positive/negative regression fixtures: Rule 37 pre-trial direction amendment before commencement of trial; Rule 38 commission objections remain for the trial court rather than the commissioner, and audiovisual orders require both premises to be specified; Rule 39 plaintiff reply is confined to matters arising from the defendant's address and one advocate. The corrected Lean run #52677864102 passed; earlier failed attempts are retained above as failure history, not success evidence.
+- **Rules 42–44:** validated implementation commit `18a8f7f79a593f3b27cbff628953f41e702cdcd2` adds eight positive/negative fixtures for Rule 42 affected-party notice and limited correction of ambiguity/error/omission; Rule 43 variation on material change/cost-contribution inadequacy using the same Rule 43 procedure; and Rule 44 personal service or court-authorised alternative service. [Lean run #52678286417 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52678286417).
 - These are integrated multi-Rule changes in the existing canonical models. No new legal source was introduced: the fixtures are constrained by the corresponding Rule text in `Uniform-Rules-of-Court.md`.
 
 ## Source-boundary enforcement
