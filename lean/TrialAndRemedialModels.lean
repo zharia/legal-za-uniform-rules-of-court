@@ -709,76 +709,76 @@ example : ¬ ValidRule37BArchiveTrigger
 
 /-! ## Rules 37–39 — integrated procedural boundary regressions -/
 
-example : ValidRule37PreTrialDirectionAmendment
+example : Valid_root.Rule37PreTrialDirectionAmendment
     ({ directionMadeBeforeCommencementOfTrial := True
-       directionAmended := True } : Rule37PreTrialDirectionAmendment) := by
-  simp [ValidRule37PreTrialDirectionAmendment]
+       directionAmended := True } : _root.Rule37PreTrialDirectionAmendment) := by
+  simp [Valid_root.Rule37PreTrialDirectionAmendment]
 
-example : ¬ ValidRule37PreTrialDirectionAmendment
+example : ¬ Valid_root.Rule37PreTrialDirectionAmendment
     ({ directionMadeBeforeCommencementOfTrial := False
-       directionAmended := True } : Rule37PreTrialDirectionAmendment) := by
-  simp [ValidRule37PreTrialDirectionAmendment]
+       directionAmended := True } : _root.Rule37PreTrialDirectionAmendment) := by
+  simp [Valid_root.Rule37PreTrialDirectionAmendment]
 
-example : ValidRule38CommissionObjection
+example : Valid_root.Rule38CommissionObjection
     ({ objectionToAdmissibilityRaised := True
        commissionerRecordsObjection := True
        commissionerDoesNotDecideAdmissibility := True
-       trialCourtDeterminesObjection := True } : Rule38CommissionObjection) := by
-  simp [ValidRule38CommissionObjection]
+       trialCourtDeterminesObjection := True } : _root.Rule38CommissionObjection) := by
+  simp [Valid_root.Rule38CommissionObjection]
 
-example : ¬ ValidRule38CommissionObjection
+example : ¬ Valid_root.Rule38CommissionObjection
     ({ objectionToAdmissibilityRaised := True
        commissionerRecordsObjection := True
        commissionerDoesNotDecideAdmissibility := False
-       trialCourtDeterminesObjection := True } : Rule38CommissionObjection) := by
-  simp [ValidRule38CommissionObjection]
+       trialCourtDeterminesObjection := True } : _root.Rule38CommissionObjection) := by
+  simp [Valid_root.Rule38CommissionObjection]
 
-example : ValidRule38AudiovisualOrder
+example : Valid_root.Rule38AudiovisualOrder
     ({ applicationOnNotice := True
        courtFindsConvenienceOrInterestsOfJustice := True
        draftOrderSupplied := True
        witnessIdentified := True
        premisesFromWhichEvidenceGivenSpecified := True
        premisesToWhichEvidenceTransmittedSpecified := True
-       courtGivesTakingAndRecordingDirections := True } : Rule38AudiovisualOrder) := by
-  simp [ValidRule38AudiovisualOrder]
+       courtGivesTakingAndRecordingDirections := True } : _root.Rule38AudiovisualOrder) := by
+  simp [Valid_root.Rule38AudiovisualOrder]
 
-example : ¬ ValidRule38AudiovisualOrder
+example : ¬ Valid_root.Rule38AudiovisualOrder
     ({ applicationOnNotice := True
        courtFindsConvenienceOrInterestsOfJustice := True
        draftOrderSupplied := True
        witnessIdentified := True
        premisesFromWhichEvidenceGivenSpecified := True
        premisesToWhichEvidenceTransmittedSpecified := False
-       courtGivesTakingAndRecordingDirections := True } : Rule38AudiovisualOrder) := by
-  simp [ValidRule38AudiovisualOrder]
+       courtGivesTakingAndRecordingDirections := True } : _root.Rule38AudiovisualOrder) := by
+  simp [Valid_root.Rule38AudiovisualOrder]
 
-example : ValidRule39ClosingReplyLimit
+example : Valid_root.Rule39ClosingReplyLimit
     ({ bothCasesClosed := True
        plaintiffOrAdvocateAddressesCourtFirst := True
        defendantOrAdvocateAddressesCourtAfterPlaintiff := True
        plaintiffReplyFollowsDefendantAddress := True
        plaintiffRepliesOnMatterArisingFromDefendantAddress := True
-       numberOfPlaintiffReplyAdvocates := 1 } : Rule39ClosingReplyLimit) := by
-  simp [ValidRule39ClosingReplyLimit]
+       numberOfPlaintiffReplyAdvocates := 1 } : _root.Rule39ClosingReplyLimit) := by
+  simp [Valid_root.Rule39ClosingReplyLimit]
 
-example : ¬ ValidRule39ClosingReplyLimit
+example : ¬ Valid_root.Rule39ClosingReplyLimit
     ({ bothCasesClosed := True
        plaintiffOrAdvocateAddressesCourtFirst := True
        defendantOrAdvocateAddressesCourtAfterPlaintiff := True
        plaintiffReplyFollowsDefendantAddress := True
        plaintiffRepliesOnMatterArisingFromDefendantAddress := False
-       numberOfPlaintiffReplyAdvocates := 1 } : Rule39ClosingReplyLimit) := by
-  simp [ValidRule39ClosingReplyLimit]
+       numberOfPlaintiffReplyAdvocates := 1 } : _root.Rule39ClosingReplyLimit) := by
+  simp [Valid_root.Rule39ClosingReplyLimit]
 
-example : ¬ ValidRule39ClosingReplyLimit
+example : ¬ Valid_root.Rule39ClosingReplyLimit
     ({ bothCasesClosed := True
        plaintiffOrAdvocateAddressesCourtFirst := True
        defendantOrAdvocateAddressesCourtAfterPlaintiff := True
        plaintiffReplyFollowsDefendantAddress := True
        plaintiffRepliesOnMatterArisingFromDefendantAddress := True
-       numberOfPlaintiffReplyAdvocates := 2 } : Rule39ClosingReplyLimit) := by
-  simp [ValidRule39ClosingReplyLimit]
+       numberOfPlaintiffReplyAdvocates := 2 } : _root.Rule39ClosingReplyLimit) := by
+  simp [Valid_root.Rule39ClosingReplyLimit]
 
 end SouthAfricanUniformRules
 
