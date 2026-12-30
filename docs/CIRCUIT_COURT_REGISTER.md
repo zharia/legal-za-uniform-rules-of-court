@@ -39,7 +39,7 @@ The following two Division-level leads are now identified from reported judgment
 
 **Case sources:**
 - [*Kamupungu and Madubela v Road Accident Fund* (2023) ZAECGHC 24, PDF, paras 9–11](https://media.lawlibrary.org.za/media/judgment/261729/source_file/kamupungu-v-road-accidend-fund-madubela-v-road-accident-fund-2023-zaecghc-24-24-march-2023.pdf#page=10).
-- [*Davids v S* (2022) ZAWCHC 146, paras 31–33](https://www.saflii.org/za/cases/ZAWCHC/2022/146.html).
+- Excluded from the Rule-by-Rule source corpus: any case-law proposition about circuit-court jurisdiction remains unresolved unless established by the Uniform Rules text or source material already included directly in the repository's Uniform Rules source documentation.
 
 ## Free State primary Gazette and calendar evidence
 
@@ -82,7 +82,7 @@ Three separate instruments must not be conflated:
 2. **GN 955**, Gazette 41090, 1 September 2017: Chief Justice's separate section 8(3) practice directive regulating the enrolment and hearing of Mpumalanga matters at the circuit courts. It is procedural/administrative, not the section 7 boundary notice.
 3. **GN 615**, Gazette 42420, 26 April 2019, effective 1 May 2019: Ministerial section 6(3) notice establishing the separate Mpumalanga Division and determining its territorial jurisdiction. This ended the interim arrangement in which Gauteng also functioned as Mpumalanga; it did not, on the evidence located so far, expressly repeal Notice 1 of 2017.
 
-In *Frank Mhlongo and Others v Tryphinah Mokoena NO and Others* [2022] ZASCA 78, the Supreme Court of Appeal held that the Judge President could not use clause 1.5 of the 1 September 2017 notice to oust Gauteng's statutory jurisdiction before the separate Mpumalanga Division commenced on 1 May 2019. The Court declared clause 1.5 null and void ab initio. It did **not** declare the whole Notice 1 of 2017 or its circuit-district schedules invalid. It also held that the Gauteng and circuit courts had concurrent jurisdiction during the interim period. See [the SCA judgment](https://www3.saflii.org/za/cases/ZASCA/2022/78.html), especially paragraphs 7–14 and the order.
+Case-law-derived conclusions about the historical jurisdictional effect of circuit-district notices are not admitted as Rule-formalisation premises. The permitted Uniform Rules source documentation does not, by itself, settle any proposition that depends on those judgments; retain such questions as unresolved rather than importing external judgments.
 
 The post-1 May 2019 status of Notice 1 of 2017 must be assessed on the basis that it is a section 7 notice for the Mpumalanga Division, not a device to remove Gauteng jurisdiction. The 2026 seat designation of Mbombela as main seat and Middelburg as local seat is a separate section 6(3) classification; it does not, without an express later section 7 instrument, prove that the circuit-district notice was withdrawn. No subsequent amending or withdrawing section 7 notice has yet been located in this audit. Accordingly, record the 2017 circuit districts as **primary-source established; subsequent amendment/withdrawal search and current operational calendar still open**, rather than as unverified historical leads.
 
@@ -133,7 +133,7 @@ Each district must have a separate record with these fields before it can be rep
 
 ## Supreme Court of Appeal control on circuit jurisdiction — Mhlongo v Mokoena
 
-The circuit-district inventory must be read with the Supreme Court of Appeal's binding explanation in [Frank Mhlongo and Others v Tryphinah Mokoena NO and Others [2022] ZASCA 78, especially paragraphs 9–16](https://www3.saflii.org/za/cases/ZASCA/2022/78.html). The Court distinguishes three powers which must not be collapsed:
+The circuit-district inventory must not rely on case-law explanations that are outside the permitted source corpus. Any distinction not established by the Rules source documentation remains unresolved:
 
 1. Under section 6(3), the Minister determines the territorial area of a Division by Gazette notice.
 2. Under section 7(1), the Judge President may establish circuit districts within that Division's area and alter their boundaries by Gazette notice.
