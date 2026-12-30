@@ -30,7 +30,7 @@
 ## Validation discipline
 - **Rule 68A/70 test repair:** initial Rule 68A fixtures failed Lean parsing because the local `let`/record-update form was invalid; a shared typed fixture replaced that syntax. The corrected implementation passed run #52680757944. The new fixture was added to provenance and the live declaration inventory reconciled to 4,066 (RuleSpecificModels: 2,419); the first provenance check failure on commit 7bf was caused by the stale pre-refresh count and passed after the inventory refresh.
 
-The latest successful Lean run is #52676619641 on `a967853`. Earlier Pages/source/browser checks passed on prior commits, but the provenance line references for all affected TrialAndRemedial declarations were regenerated; the subsequent Pages/provenance checks are tracked separately. Intermediate failures remain recorded and are not represented as successful validation.
+The latest successful Lean run is #52676619641 on `a967853`. Earlier Pages/source/browser checks passed on prior commits, but the provenance line references for all affected TrialAndRemedial declarations were regenerated; the latest Pages/provenance check passed in run #52681240244 on commit `3979163`. Earlier Pages/provenance checks for the source-boundary, matrix and milestone-plan updates also passed. Intermediate failures remain recorded and are not represented as successful validation.
 
 ---
 
