@@ -3,6 +3,8 @@
 **Research cut-off:** 19 December 2026  
 **Purpose:** establish the official Judiciary source locations for division-specific practice directions that may supplement the Uniform Rules. This inventory is a source-discovery register, not a complete transcription or legal interpretation of each direction.
 
+**Rule-formalisation exclusion:** this is a separate administrative/local-practice discovery register. Local Division directives, practice manuals, calendars and judgments are not sources for the meaning of national Uniform Rules and must not be used as Rule predicates, theorem premises, source-proof evidence or completion criteria unless a specific item is already included directly in the repository's Uniform Rules source documentation. See [UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md](UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md).
+
 ## Official Judiciary indexes
 
 | Division | Official directive index | Latest/current material identified in this research pass | Status |
