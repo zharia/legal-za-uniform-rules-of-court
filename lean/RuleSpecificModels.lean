@@ -31908,7 +31908,7 @@ structure Rule32CostsFacts where
   courtFindsDefenceUnreasonable : Prop
   plaintiffCostsTaxedAttorneyAndClientAfterTrial : Prop
 
-def Rule32CostsOrderCompliant (c : Rule32CostsFacts) : Prop :=
+def Rule32IntegratedCostsOrderCompliant (c : Rule32CostsFacts) : Prop :=
   (c.courtStaysActionUntilPlaintiffPaysDefendantCosts →
     (c.summaryJudgmentApplicationMadeOutsideEligibleClaimTerms ∨
       c.plaintiffKnewDefenceEntitledDefendantToLeave)) ∧
@@ -31919,7 +31919,7 @@ def Rule32CostsOrderCompliant (c : Rule32CostsFacts) : Prop :=
 
 theorem rule32_stay_for_defendant_costs_requires_improper_application_or_known_defence
     (c : Rule32CostsFacts)
-    (h : Rule32CostsOrderCompliant c)
+    (h : Rule32IntegratedCostsOrderCompliant c)
     (hstay : c.courtStaysActionUntilPlaintiffPaysDefendantCosts) :
     c.summaryJudgmentApplicationMadeOutsideEligibleClaimTerms ∨
       c.plaintiffKnewDefenceEntitledDefendantToLeave :=
@@ -31927,7 +31927,7 @@ theorem rule32_stay_for_defendant_costs_requires_improper_application_or_known_d
 
 theorem rule32_attorney_client_costs_after_trial_require_unreasonable_defence
     (c : Rule32CostsFacts)
-    (h : Rule32CostsOrderCompliant c)
+    (h : Rule32IntegratedCostsOrderCompliant c)
     (hcosts : c.plaintiffCostsTaxedAttorneyAndClientAfterTrial) :
     c.summaryJudgmentRefused ∧
       c.plaintiffSubstantiallySucceedsAtTrial ∧
@@ -31982,20 +31982,25 @@ def Rule37BAdministrativeArchivingTrigger
     (¬ Rule37BWrittenSetDownApplicationWithin24Months a ∨
       ¬ a.matterReadyForReferralToRule37AAfter24Months)
 
+def Rule37BNoticePeriodExpiredByArchiveDate
+    (a : Rule37BAdministrativeArchivingFacts) : Prop :=
+  match rule37BRegistrarNoticeExpiry a.registrarNoticeDate with
+  | some expiryDate =>
+      gregorianDateOnOrBefore expiryDate a.registrarArchiveDate = true
+  | none => False
+
 def Rule37BRegistrarNoticeCompliant
     (a : Rule37BAdministrativeArchivingFacts) : Prop :=
   Rule37BAdministrativeArchivingTrigger a →
     (a.registrarGivesWrittenNoticeToAllParties ∧
-      Rule37BRegistrarNoticeExpiry a.registrarNoticeDate =
-        some a.registrarArchiveDate)
+      Rule37BNoticePeriodExpiredByArchiveDate a)
 
 def Rule37BArchiveCompliant
     (a : Rule37BAdministrativeArchivingFacts) : Prop :=
   (a.fileRemovedFromAdministrativeRecord ∧ a.courtFileArchived) →
     (Rule37BAdministrativeArchivingTrigger a ∧
       a.registrarGivesWrittenNoticeToAllParties ∧
-      Rule37BRegistrarNoticeExpiry a.registrarNoticeDate =
-        some a.registrarArchiveDate ∧
+      Rule37BNoticePeriodExpiredByArchiveDate a ∧
       ¬ a.judgeGrantsExtension)
 
 def Rule37BExtensionApplicationPermitted
@@ -32026,8 +32031,7 @@ theorem rule37b_registrar_notice_must_be_written_and_precede_archiving
     (h : Rule37BRegistrarNoticeCompliant a)
     (htrigger : Rule37BAdministrativeArchivingTrigger a) :
     a.registrarGivesWrittenNoticeToAllParties ∧
-      Rule37BRegistrarNoticeExpiry a.registrarNoticeDate =
-        some a.registrarArchiveDate :=
+      Rule37BNoticePeriodExpiredByArchiveDate a :=
   h htrigger
 
 theorem rule37b_extension_requires_notice_and_no_prior_step
