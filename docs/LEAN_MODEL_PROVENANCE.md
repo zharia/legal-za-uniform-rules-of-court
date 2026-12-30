@@ -8,8 +8,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 |---|---:|
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
-| lean/RuleSpecificModels.lean | 2312 |
-| lean/CivilActionSequenceModels.lean | 115 |
+| lean/RuleSpecificModels.lean | 2418 |
+| lean/CivilActionSequenceModels.lean | 221 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
 | lean/ScheduleFormCatalogue.lean | 195 |
@@ -5136,3 +5136,319 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** separates applicant eligibility from registrar referral, captures opponent's any-time on-notice challenge, and records sheriff-first then taxed practitioner-fee distribution.
 
 **Declarations:** 2
+
+### lean/RuleSpecificModels.lean — Rule 10 integrated additions
+**Declarations:** 11  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 10 text and inline amendment annotations.
+- inductive Rule10ReliefMode (L30951)
+- structure Rule10IntegratedJoinderFacts (L30958)
+- def Rule10PlaintiffJoinderCompliant (L30974)
+- def Rule10DefendantJoinderCompliant (L30980)
+- def Rule10SeparateTrialPowerProperlyInvoked (L30984)
+- theorem rule10_plaintiff_joinder_requires_individual_entitlement_and_common_question (L30989)
+- theorem rule10_integrated_defendant_joinder_requires_common_question (L30998)
+- theorem rule10_separate_trial_order_requires_party_application (L31005)
+- structure Rule10JoinedProceedingDisposition (L31013)
+- def Rule10DispositionWithinExpressPowers (L31030)
+- theorem rule10_joined_plaintiff_costs_order_is_limited_to_costs_caused_by_joinder (L31049)
+
+### lean/RuleSpecificModels.lean — Rule 11 integrated additions
+**Declarations:** 5  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 11 text and inline amendment annotations.
+- structure Rule11ConsolidationFacts (L31059)
+- def Rule11ConsolidationGateway (L31070)
+- def Rule11ConsolidationConsequences (L31074)
+- theorem rule11_consolidation_requires_application_notice_and_convenience (L31079)
+- theorem rule11_consolidation_order_makes_actions_proceed_as_one (L31086)
+
+### lean/RuleSpecificModels.lean — Rule 12 integrated additions
+**Declarations:** 6  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 12 text and inline amendment annotations.
+- structure Rule12InterventionFacts (L31097)
+- def Rule12InterventionGateway (L31107)
+- def Rule12InterventionOrderValid (L31112)
+- theorem rule12_intervention_requires_one_of_the_two_standing_bases (L31115)
+- theorem rule12_intervention_requires_notice_to_all_parties (L31122)
+- theorem rule12_leave_order_requires_intervention_application (L31128)
+
+### lean/RuleSpecificModels.lean — Rule 13 integrated additions
+**Declarations:** 8  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 13 text and inline amendment annotations.
+- structure Rule13PleadingRightsFacts (L31138)
+- def Rule13PleadingRightsCompliant (L31151)
+- def Rule13FurtherPleadingRolesCompliant (L31160)
+- theorem rule13_third_party_pleading_preserves_defence_and_contestation_rights (L31167)
+- theorem rule13_reconvention_is_confined_to_issuer_unless_rule24_applies (L31175)
+- structure Rule13IntegratedSeparationOfThirdPartyIssues (L31187)
+- def Rule13IntegratedSeparationOrderCompliant (L31194)
+- theorem rule13_integrated_separation_order_requires_application_by_joined_party (L31201)
+
+### lean/RuleSpecificModels.lean — Rule 14 integrated additions
+**Declarations:** 7  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 14 text and inline amendment annotations.
+- structure Rule14AssociationMemberExtensionFacts (L31212)
+- def Rule14AssociationMemberExtensionCompliant (L31227)
+- def Rule14AssociationContinuationCompliant (L31239)
+- def Rule14Rule21CrossReferenceCompliant (L31244)
+- theorem rule14_association_member_liability_requires_form8_and_party_status (L31249)
+- theorem rule14_disputed_association_member_status_may_be_determined_in_limine (L31260)
+- theorem rule14_association_subrule12_carries_rule21_4_procedure (L31271)
+
+### lean/RuleSpecificModels.lean — Rule 16 integrated additions
+**Declarations:** 16  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 16 text and inline amendment annotations.
+- structure Rule16RepresentationAndWithdrawalFacts (L31317)
+- def Rule16RepresentationCompliant (L31346)
+- def Rule16PartyTerminationCompliant (L31352)
+- def Rule16ServiceAddressEffectCompliant (L31364)
+- def Rule16AttorneyWithdrawalCompliant (L31371)
+- theorem rule16_withdrawal_requires_forthwith_notice_and_ten_day_address_period (L31384)
+- theorem rule16_no_replacement_attorney_requires_local_service_address (L31394)
+- structure Rule16AAmicusComprehensiveFacts (L31405)
+- def Rule16AExtendedConstitutionalNoticeCompliant (L31434)
+- def Rule16AExtendedConsentAdmissionCompliant (L31443)
+- def Rule16AWithoutConsentApplicationCompliant (L31450)
+- def Rule16AExtendedOppositionCompliant (L31460)
+- def Rule16ACourtAdmissionOutcomeValid (L31466)
+- theorem rule16a_constitutional_issue_requires_contemporaneous_notice (L31471)
+- theorem rule16a_application_without_consent_requires_service_on_all_parties (L31479)
+- theorem rule16a_opposition_requires_five_day_answering_affidavit (L31486)
+
+### lean/RuleSpecificModels.lean — Rule 17 integrated additions
+**Declarations:** 4  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 17 text and inline amendment annotations.
+- inductive Rule17ClaimKind (L31496)
+- structure Rule17SummonsComprehensiveFacts (L31501)
+- def Rule17SummonsCompliant (L31542)
+- theorem rule17_combined_summons_response_period_is_twenty_days (L31582)
+
+### lean/RuleSpecificModels.lean — Rule 18 integrated additions
+**Declarations:** 7  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 18 text and inline amendment annotations.
+- structure Rule18PleadingComprehensiveFacts (L31595)
+- def Rule18ExtendedSignatureCompliant (L31638)
+- def Rule18PleadingContentCompliant (L31644)
+- def Rule18NonComplianceConsequence (L31676)
+- theorem rule18_contract_pleading_requires_written_copy_when_written (L31681)
+- theorem rule18_personal_injury_damages_require_particularised_injury_and_disability (L31690)
+- theorem rule18_noncompliance_is_irregular_step_and_engages_rule30 (L31699)
+
+### lean/RuleSpecificModels.lean — Rule 31 integrated additions
+**Declarations:** 13  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 31 text and inline amendment annotations.
+- structure Rule31ConsentBasedRescissionFacts (L31720)
+- def Rule31ConsentBasedRescissionApplication (L31727)
+- def Rule31ConsentBasedRescissionOrderCompliant (L31733)
+- theorem rule31_form2b_rescission_requires_written_plaintiff_consent (L31738)
+- theorem rule31_consent_rescission_order_requires_application (L31744)
+- structure Rule31PaidRescissionHearingFacts (L31751)
+- def Rule31PaidRescissionHearingCompliant (L31758)
+- theorem rule31_paid_rescission_hearing_requires_ten_court_days_notice (L31766)
+- inductive Rule31RegistrarPermittedAction (L31772)
+- structure Rule31RegistrarDecisionFacts (L31781)
+- def Rule31RegistrarDecisionCompliant (L31792)
+- theorem rule31_registrar_must_refer_residential_execution_to_court (L31803)
+- theorem rule31_registrar_default_judgment_requires_written_application (L31810)
+
+### lean/RuleSpecificModels.lean — Rule 32 integrated additions
+**Declarations:** 15  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 32 text and inline amendment annotations.
+- def Rule32ClaimClassificationCompliant (L31819)
+- def Rule32IntegratedApplicationCompliant (L31823)
+- theorem rule32_liquid_document_copy_required_only_for_liquid_document_claim (L31827)
+- structure Rule32EvidenceRestrictionsFacts (L31834)
+- def Rule32EvidenceRestrictionsCompliant (L31839)
+- theorem rule32_plaintiff_evidence_is_confined_to_summary_judgment_affidavit (L31844)
+- theorem rule32_cross_examination_is_not_permitted_on_rule32_evidence (L31850)
+- structure Rule32HearingOutcomeFacts (L31856)
+- def Rule32HearingOutcomeCompliant (L31870)
+- theorem rule32_security_or_bona_fide_defence_requires_leave_and_continuation (L31886)
+- theorem rule32_partial_defence_requires_leave_for_part (L31894)
+- structure Rule32CostsFacts (L31901)
+- def Rule32IntegratedCostsOrderCompliant (L31911)
+- theorem rule32_stay_for_defendant_costs_requires_improper_application_or_known_defence (L31920)
+- theorem rule32_attorney_client_costs_after_trial_require_unreasonable_defence (L31928)
+
+### lean/RuleSpecificModels.lean — Rule 37 integrated additions
+**Declarations:** 14  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 37 text and inline amendment annotations.
+- structure Rule37BAdministrativeArchivingFacts (L31945)
+- def Rule37B24MonthPeriodExpired (L31965)
+- def Rule37BWrittenSetDownApplicationWithin24Months (L31971)
+- def Rule37BAdministrativeArchivingTrigger (L31979)
+- def Rule37BNoticePeriodExpiredByArchiveDate (L31985)
+- def Rule37BRegistrarNoticeCompliant (L31992)
+- def Rule37BArchiveCompliant (L31998)
+- def Rule37BExtensionApplicationPermitted (L32006)
+- def Rule37BExtensionOrderCompliant (L32012)
+- theorem rule37b_archiving_requires_one_of_the_two_24_month_failures (L32022)
+- theorem rule37b_registrar_notice_must_be_written_and_precede_archiving (L32029)
+- theorem rule37b_extension_requires_notice_and_no_prior_step (L32037)
+- theorem rule37b_extension_order_requires_timetable_and_trial_setdown_deadline (L32045)
+- theorem rule37b_extension_grant_requires_rule37a_referral (L32053)
+
+### lean/CivilActionSequenceModels.lean — Rule 19 integrated additions
+**Declarations:** 4  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 19 text and inline amendment annotations.
+- structure Rule19LateNotice (L783)
+- def ValidRule19LateNotice (L790)
+- theorem rule19_late_notice_before_judgment_remains_permitted (L796)
+- theorem rule19_late_notice_after_default_judgment_not_within_rule19_5_window (L806)
+
+### lean/CivilActionSequenceModels.lean — Rule 21 integrated additions
+**Declarations:** 4  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 21 text and inline amendment annotations.
+- structure Rule21PermittedRequest (L815)
+- def ValidRule21PermittedRequest (L826)
+- theorem rule21_request_requires_close_necessity_and_twenty_day_lead (L833)
+- theorem rule21_non_personal_litigant_requires_both_signatures (L841)
+
+### lean/CivilActionSequenceModels.lean — Rule 22 integrated additions
+**Declarations:** 6  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 22 text and inline amendment annotations.
+- structure Rule22PleaDeadline (L854)
+- def ValidRule22PleaDeadline (L861)
+- theorem rule22_plea_or_exception_due_within_twenty_days (L866)
+- structure Rule22UnaddressedAllegation (L874)
+- def Rule22AllegationTreatment (L879)
+- theorem rule22_material_allegation_neither_admitted_nor_denied_is_deemed_admitted (L883)
+
+### lean/CivilActionSequenceModels.lean — Rule 23 integrated additions
+**Declarations:** 4  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 23 text and inline amendment annotations.
+- structure Rule23StrikeOut (L894)
+- def ValidRule23StrikeOut (L902)
+- theorem rule23_sequence_strike_out_requires_prejudice (L908)
+- theorem rule23_sequence_no_prejudice_precludes_grant_in_compliant_model (L915)
+
+### lean/CivilActionSequenceModels.lean — Rule 24 integrated additions
+**Declarations:** 3  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 24 text and inline amendment annotations.
+- structure Rule24AdditionalPersonCounterclaim (L925)
+- def ValidRule24AdditionalPersonCounterclaim (L930)
+- theorem rule24_other_person_counterclaim_requires_leave_and_compliance (L935)
+
+### lean/CivilActionSequenceModels.lean — Rule 25 integrated additions
+**Declarations:** 6  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 25 text and inline amendment annotations.
+- structure Rule25ReplicationInReconvention (L944)
+- def ValidRule25ReplicationInReconvention (L949)
+- theorem rule25_replication_in_reconvention_has_ten_day_limit (L954)
+- structure Rule25FurtherPleading (L961)
+- def ValidRule25FurtherPleading (L966)
+- theorem rule25_further_pleading_uses_ten_day_period (L970)
+
+### lean/CivilActionSequenceModels.lean — Rule 26 integrated additions
+**Declarations:** 3  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 26 text and inline amendment annotations.
+- structure Rule26PleadingBarFacts (L979)
+- def Rule26IsBarred (L987)
+- theorem rule26_non_replication_notice_route_establishes_bar (L993)
+
+### lean/CivilActionSequenceModels.lean — Rule 27 integrated additions
+**Declarations:** 6  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 27 text and inline amendment annotations.
+- structure Rule27PostExpiryRelief (L1006)
+- def ValidRule27PostExpiryRelief (L1014)
+- theorem rule27_extension_can_be_ordered_after_expiry_only_on_stated_conditions (L1019)
+- structure Rule27Revival (L1027)
+- def ValidRule27Revival (L1032)
+- theorem rule27_revival_requires_prior_default_discharge (L1036)
+
+### lean/CivilActionSequenceModels.lean — Rule 28 integrated additions
+**Declarations:** 9  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 28 text and inline amendment annotations.
+- structure Rule28UnopposedAmendment (L1045)
+- def ValidRule28UnopposedAmendment (L1051)
+- theorem rule28_no_timely_objection_allows_effectuation_within_following_ten_days (L1056)
+- structure Rule28OpposedAmendment (L1065)
+- def ValidRule28OpposedAmendment (L1070)
+- theorem rule28_opposed_amendment_requires_grounded_objection_and_prompt_application (L1074)
+- structure Rule28ConsequentialAdjustment (L1081)
+- def ValidRule28ConsequentialAdjustment (L1087)
+- theorem rule28_consequential_adjustment_has_fifteen_day_or_court_period (L1093)
+
+### lean/CivilActionSequenceModels.lean — Rule 29 integrated additions
+**Declarations:** 4  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 29 text and inline amendment annotations.
+- inductive Rule29ClosureGround (L1102)
+- structure Rule29TrialAllocationNotice (L1109)
+- def ValidRule29TrialAllocationNotice (L1114)
+- theorem rule29_applicant_notice_due_within_ten_days_of_allocation_notification (L1119)
+
+### lean/CivilActionSequenceModels.lean — Rule 34 integrated additions
+**Declarations:** 18  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 34 text and inline amendment annotations.
+- structure Rule34OfferAcceptance (L1137)
+- def Rule34AcceptanceInTime (L1144)
+- theorem rule34_acceptance_after_fifteen_days_requires_consent_or_order (L1150)
+- structure Rule34Enforcement (L1162)
+- def Rule34EnforcementAvailable (L1169)
+- theorem rule34_enforcement_requires_default_and_five_day_notice (L1174)
+- structure Rule34WithoutPrejudiceDisclosure (L1183)
+- def Rule34DisclosurePermitted (L1188)
+- theorem rule34_without_prejudice_offer_not_disclosed_before_judgment (L1192)
+- structure Rule34OfferCostsReconsideration (L1203)
+- def Rule34OfferCostsReconsiderationCompliant (L1209)
+- theorem rule34_ignorant_costs_judgment_reconsidered_on_timely_written_notice (L1213)
+- structure Rule34AInterimPayment (L1223)
+- def Rule34AInterimPaymentEligible (L1235)
+- theorem rule34A_interim_payment_requires_liability_basis_and_means (L1242)
+- structure Rule34ADiscontinuance (L1252)
+- def Rule34ADiscontinuanceCompliant (L1257)
+- theorem rule34A_discontinuance_after_interim_payment_requires_court_consent (L1261)
+
+### lean/CivilActionSequenceModels.lean — Rule 35 integrated additions
+**Declarations:** 12  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 35 text and inline amendment annotations.
+- structure Rule35DiscoveryNotice (L1273)
+- def Rule35DiscoveryNoticeCompliant (L1279)
+- theorem rule35_discovery_before_close_requires_judicial_leave (L1284)
+- structure Rule35InspectionWindowNotice (L1294)
+- def Rule35InspectionCompliant (L1300)
+- theorem rule35_inspection_time_and_inspection_each_have_five_day_limits (L1304)
+- structure Rule35UndisclosedDocument (L1311)
+- def Rule35UndisclosedDocumentUseCompliant (L1318)
+- theorem rule35_defaulting_party_needs_leave_to_use_undisclosed_document (L1324)
+- structure Rule35DocumentAdmission (L1335)
+- def Rule35DocumentAdmissionEffect (L1341)
+- theorem rule35_non_admission_after_ten_day_notice_allows_production_without_further_proof (L1346)
+
+### lean/CivilActionSequenceModels.lean — Rule 36 integrated additions
+**Declarations:** 18  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 36 text and inline amendment annotations.
+- structure Rule36DetailedMedicalExaminationNotice (L1357)
+- def Rule36DetailedMedicalNoticeCompliant (L1364)
+- theorem rule36_medical_notice_requires_fifteen_day_lead_and_expenses (L1370)
+- structure Rule36MedicalObjection (L1377)
+- def Rule36MedicalObjectionCompliant (L1383)
+- theorem rule36_medical_objection_has_five_day_period (L1387)
+- structure Rule36MedicalReport (L1394)
+- def Rule36MedicalReportCompliant (L1402)
+- theorem rule36_report_due_within_two_months_unless_alternative_directed (L1408)
+- structure Rule36ExpertEvidenceNotice (L1415)
+- def Rule36ExpertEvidenceCompliant (L1426)
+- theorem rule36_plaintiff_expert_notice_and_summary_deadlines (L1436)
+- structure Rule36JointExpertMinute (L1449)
+- def Rule36JointExpertMinuteDeadlineCompliant (L1454)
+- theorem rule36_joint_expert_minute_due_within_twenty_days (L1458)
+- structure Rule36PlanAdmission (L1465)
+- def Rule36PlanAdmissionEffect (L1471)
+- theorem rule36_plan_not_admitted_within_ten_days_needs_proof_or_permission (L1476)
+
+### lean/CivilActionSequenceModels.lean — Rule 30 integrated additions
+**Declarations:** 3  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 30 text and inline amendment annotations.
+- structure Rule30ANonCompliance (L1489)
+- def Rule30AApplicationCompliant (L1497)
+- theorem rule30A_application_requires_notice_and_lapsed_ten_day_cure_period (L1503)
+
+### lean/CivilActionSequenceModels.lean — Rule 33 integrated additions
+**Declarations:** 6  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 33 text and inline amendment annotations.
+- structure Rule33AgreedSpecialCase (L1514)
+- def Rule33AgreedSpecialCaseCompliant (L1522)
+- theorem rule33_special_case_requires_agreed_facts_and_particularised_legal_questions (L1528)
+- structure Rule33SeverableQuestion (L1537)
+- def Rule33SeverableQuestionCompliant (L1543)
+- theorem rule33_separate_determination_requires_conveniently_separable_question (L1547)
