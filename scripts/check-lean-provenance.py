@@ -67,7 +67,12 @@ for key in expected:
             )
 
 total = sum(len(lines) for lines in expected.values())
-assert total == 3849, f"expected 3849 Lean declarations, got {total}"
+size_line = next((line for line in inventory if line.startswith("**Inventory size:**")), None)
+if size_line is None:
+    raise SystemExit("provenance inventory is missing its declared inventory size")
+size_match = re.search(r"\*\*Inventory size:\*\* (\d+) declarations", size_line)
+if size_match is None or int(size_match.group(1)) != total:
+    raise SystemExit(f"declared provenance inventory size does not match Lean tree: declared={size_match.group(1) if size_match else 'missing'}, actual={total}")
 print(
     f"Lean provenance inventory passed: {total} declarations across {len(modules)} modules; "
     "declaration kinds/names/counts exact."
