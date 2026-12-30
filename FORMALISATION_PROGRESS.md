@@ -1,12 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 30 December 2026
 
 **Latest validated Lean head:** `a967853f2d3fa42e5b1545102205968cbf2f1461`; [full Lean build and unfinished-proof guard passed in run #52676619641](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52676619641).  
-**Current implementation head:** `56a18094ed26454349626f644668014062d645e2`; [Lean run #52677296069](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52677296069) was queued/in progress when this entry was written. Do not treat it as passed until completed.
+**Current implementation head:** `5e183896f0db0af71318f681b35c1f6858f04889`; [Lean run #52677864102](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52677864102) was in progress when this entry was updated. The first attempt (#52677296069) failed because the examples were inserted before their model declarations; the second attempt (#52677633032) failed because an over-broad namespace rewrite corrupted theorem identifiers. Both failures were inspected and corrected; the current attempt moves the fixtures after the relevant declarations and removes the erroneous prefixes. No success is claimed until #52677864102 completes.
 
 ## Integrated implementation tranche
 
 - **Rules 34–36:** latest validated commit `a967853f2d3fa42e5b1545102205968cbf2f1461` adds positive, negative and boundary fixtures for Rule 34 offer acceptance/enforcement and Rule 34A interim payments/discontinuance; Rule 35 discovery notice timing and prerequisites; and Rule 36 medical-notice, objection, expert-notice and joint-minute deadlines.
-- **Rules 37–39:** implementation commit `56a18094ed26454349626f644668014062d645e2` adds nine executable positive/negative regression fixtures: Rule 37 pre-trial direction amendment before commencement of trial; Rule 38 commission objections remain for the trial court rather than the commissioner, and audiovisual orders require both premises to be specified; Rule 39 plaintiff reply is confined to matters arising from the defendant's address and one advocate. The Lean run is pending at this checkpoint.
+- **Rules 37–39:** implementation commit `56a18094ed26454349626f644668014062d645e2` adds nine executable positive/negative regression fixtures: Rule 37 pre-trial direction amendment before commencement of trial; Rule 38 commission objections remain for the trial court rather than the commissioner, and audiovisual orders require both premises to be specified; Rule 39 plaintiff reply is confined to matters arising from the defendant's address and one advocate. The corrected Lean run #52677864102 is pending; earlier failed attempts are retained above as failure history, not success evidence.
 - These are integrated multi-Rule changes in the existing canonical models. No new legal source was introduced: the fixtures are constrained by the corresponding Rule text in `Uniform-Rules-of-Court.md`.
 
 ## Source-boundary enforcement
@@ -23,7 +23,7 @@
 
 ## Validation discipline
 
-The latest successful Lean run is #52676619641 on `a967853`. Earlier Pages/source/browser checks passed on prior commits, but no Pages/provenance/browser pass is claimed for `56a1809` at this checkpoint. Intermediate failures remain recorded and are not represented as successful validation.
+The latest successful Lean run is #52676619641 on `a967853`. Earlier Pages/source/browser checks passed on prior commits, but the provenance line references for all affected TrialAndRemedial declarations were regenerated; Pages/provenance checks for the newest documentation commits are still running. Intermediate failures remain recorded and are not represented as successful validation.
 
 ---
 
