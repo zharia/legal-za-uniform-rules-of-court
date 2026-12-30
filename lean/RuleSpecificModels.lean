@@ -25771,7 +25771,7 @@ example : ¬ Rule46APrimaryResidenceOrderPermitted
        executionAgainstPrimaryResidenceWarranted := True
        courtOrdersExecutionAgainstProperty := True
        registrarWritIssuedOnlyAfterCourtOrder := True } : Rule46AResidentialExecution) := by
-  simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
+  simp [Rule46APrimaryResidenceOrderPermitted]
 
 example : Rule46APrimaryResidenceOrderPermitted
     ({ rule46AResidentialExecutionDefault with
