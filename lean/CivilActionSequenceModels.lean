@@ -1342,14 +1342,14 @@ def Rule35DocumentAdmissionEffect (a : Rule35DocumentAdmission) : Prop :=
     ¬ a.recipientAdmitsExecutionAndAuthenticity) →
       a.noticeGiverMayProduceWithoutFurtherProof
 
-theorem rule35_non_admission_after_ten_day_notice_is_a_distinct_proof_route
+theorem rule35_non_admission_after_ten_day_notice_allows_production_without_further_proof
     (a : Rule35DocumentAdmission)
+    (h : Rule35DocumentAdmissionEffect a)
     (hnotice : a.admissionNoticeDelivered)
     (hperiod : a.daysToAdmit = 10)
     (hnotadmitted : ¬ a.recipientAdmitsExecutionAndAuthenticity) :
-    a.admissionNoticeDelivered ∧ a.daysToAdmit ≤ 10 ∧
-      ¬ a.recipientAdmitsExecutionAndAuthenticity :=
-  ⟨hnotice, by omega, hnotadmitted⟩
+    a.noticeGiverMayProduceWithoutFurtherProof :=
+  h ⟨hnotice, by omega, hnotadmitted⟩
 
 /-! ### Rule 36: medical examinations, reports and expert evidence -/
 
