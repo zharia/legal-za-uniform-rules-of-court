@@ -9847,15 +9847,18 @@ structure Rule32DefenceToSummaryJudgment where
   affidavitDisclosesMaterialFacts : Prop
   courtGrantsLeaveToGiveOralEvidence : Prop
   defendantOrWitnessCanSwearPositively : Prop
+  oralEvidenceDisclosesNatureAndGrounds : Prop
+  oralEvidenceDisclosesMaterialFacts : Prop
 
 def Rule32DefenceEstablished (d : Rule32DefenceToSummaryJudgment) : Prop :=
   d.defendantGivesSecurityToCourtSatisfaction ∨
-    (d.bonaFideDefence ∧
-      (d.defenceAffidavitDeliveredFiveDaysBeforeHearing ∨
-        d.courtGrantsLeaveToGiveOralEvidence) ∧
-      d.defendantOrWitnessCanSwearPositively ∧
-      d.affidavitDisclosesNatureAndGrounds ∧
-      d.affidavitDisclosesMaterialFacts)
+    (d.bonaFideDefence ∧ d.defendantOrWitnessCanSwearPositively ∧
+      ((d.defenceAffidavitDeliveredFiveDaysBeforeHearing ∧
+          d.affidavitDisclosesNatureAndGrounds ∧
+          d.affidavitDisclosesMaterialFacts) ∨
+        (d.courtGrantsLeaveToGiveOralEvidence ∧
+          d.oralEvidenceDisclosesNatureAndGrounds ∧
+          d.oralEvidenceDisclosesMaterialFacts)))
 
 theorem rule32_summary_judgment_requires_prior_plea_and_timely_affidavit
     (a : Rule32SummaryJudgmentApplication)
@@ -9870,15 +9873,59 @@ theorem rule32_application_includes_associated_interest_and_costs_if_claimed
     a.associatedInterestAndCostsIncluded :=
   (h.2.2.2.2.2.2.1) hclaim
 
-theorem rule32_bona_fide_defence_requires_full_particulars
+theorem rule32_evidence_limits_prohibit_cross_examination
+    (e : Rule32EvidenceLimits)
+    (h : ValidRule32EvidenceLimits e) :
+    e.plaintiffEvidenceConfinedToRule32Affidavit ∧
+      e.crossExaminationProhibited :=
+  h
+
+theorem rule32_leave_terms_are_unconditional_or_court_imposed
+    (t : Rule32LeaveTerms)
+    (h : ValidRule32LeaveTerms t)
+    (hleave : t.leaveGranted) :
+    t.unconditional = true ∨ t.securityCondition ∨
+      t.pleadingTimeCondition ∨ t.otherCourtTerms :=
+  h hleave
+
+theorem rule32_cost_stay_or_attorney_client_order_requires_statutory_ground
+    (c : Rule32Costs)
+    (h : Rule32CostsOrderCompliant c)
+    (horder : c.order = .stayUntilPlaintiffPaysDefendantCosts ∨
+      c.order = .attorneyAndClientCostsAgainstPlaintiff) :
+    Rule32PlaintiffAbuseCostGround c := by
+  cases c.order with
+  | ordinaryDiscretionaryCosts => cases horder
+  | stayUntilPlaintiffPaysDefendantCosts => exact h
+  | attorneyAndClientCostsAgainstPlaintiff => exact h
+  | attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence => cases horder
+
+theorem rule32_post_trial_attorney_client_costs_require_refusal_success_and_unreasonable_defence
+    (c : Rule32Costs)
+    (h : Rule32CostsOrderCompliant c)
+    (horder : c.order = .attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence) :
+    c.summaryJudgmentRefused ∧ c.plaintiffLaterSubstantiallySucceeds ∧
+      c.defenceFoundUnreasonable := by
+  cases c.order with
+  | ordinaryDiscretionaryCosts => cases horder
+  | stayUntilPlaintiffPaysDefendantCosts => cases horder
+  | attorneyAndClientCostsAgainstPlaintiff => cases horder
+  | attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence => exact h
+
+theorem rule32_bona_fide_defence_requires_full_particulars_by_permitted_evidence_route
     (d : Rule32DefenceToSummaryJudgment)
     (h : Rule32DefenceEstablished d)
     (hnotsecurity : ¬ d.defendantGivesSecurityToCourtSatisfaction) :
-    d.bonaFideDefence ∧ d.affidavitDisclosesNatureAndGrounds ∧
-      d.affidavitDisclosesMaterialFacts := by
+    d.bonaFideDefence ∧ d.defendantOrWitnessCanSwearPositively ∧
+      ((d.defenceAffidavitDeliveredFiveDaysBeforeHearing ∧
+          d.affidavitDisclosesNatureAndGrounds ∧
+          d.affidavitDisclosesMaterialFacts) ∨
+        (d.courtGrantsLeaveToGiveOralEvidence ∧
+          d.oralEvidenceDisclosesNatureAndGrounds ∧
+          d.oralEvidenceDisclosesMaterialFacts)) := by
   rcases h with hsecurity | hdefence
   · exact False.elim (hnotsecurity hsecurity)
-  · exact ⟨hdefence.1, hdefence.2.2.2.1, hdefence.2.2.2.2⟩
+  · exact hdefence
 
 /-! ## Rule 33 — special cases and separate questions -/
 
