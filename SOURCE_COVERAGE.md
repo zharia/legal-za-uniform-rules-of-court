@@ -62,7 +62,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 38A | Referral of particular matters for investigation by referee | 3384 | Referee-specific model: written party consent, referee identity/expertise/rates, issues/materials/powers, court approval, report and remuneration; distinct from Rule 38 commissions |
 | 39 | Trial | 3430 | Extended partial trial sequence, record and transcript model |
 | 40 | Legal assistance to indigent persons | 3569 | Extended partial opponent remedy and costs distribution model |
-| 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Partial Rule41 withdrawal and settlement model |
+| 41 | Withdrawal, settlement, discontinuance, postponement and abandonment | 3660 | Partial model of all four subrules; adversarial positive/negative witnesses added for withdrawal alternatives, costs, abandonment, immediate registrar notice and settlement enforcement; see progress ledger |
 | 41A | Mediation as a dispute resolution mechanism | 3695 | Partial current 2025 mediation lifecycle model; GN R.6230/2025 |
 | 42 | Variation and rescission of orders | 3835 | Partial Rule42 variation/rescission model |
 | 43 | Interim relief in matrimonial matters | 3856 | Partial Rule43 matrimonial interim relief model |
