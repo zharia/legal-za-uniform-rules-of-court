@@ -10366,6 +10366,22 @@ def Rule36ObjectionCompliant (o : Rule36MedicalExaminationObjection) : Prop :=
 def Rule36SilenceMeansAgreement (o : Rule36MedicalExaminationObjection) : Prop :=
   o.noObjectionDeliveredWithinFiveDays → o.deemedAgreementToNoticeTerms
 
+theorem rule36_place_date_or_time_objection_requires_alternative
+    (o : Rule36MedicalExaminationObjection)
+    (h : Rule36ObjectionCompliant o)
+    (hdelivered : o.objectionDelivered)
+    (hplace : o.objectionToPlaceDateOrTime) :
+    o.alternativePlaceDateOrTimeProvidedIfRelevant :=
+  (h hdelivered).2.2.1 hplace
+
+theorem rule36_expense_objection_requires_increased_amount_particulars
+    (o : Rule36MedicalExaminationObjection)
+    (h : Rule36ObjectionCompliant o)
+    (hdelivered : o.objectionDelivered)
+    (hexpenses : o.objectionToExpenses) :
+    o.increasedExpensesParticularisedIfRelevant :=
+  (h hdelivered).2.2.2 hexpenses
+
 def Rule36DisputeMayGoToJudge (o : Rule36MedicalExaminationObjection) : Prop :=
   o.applicantSeeksJudicialDetermination → o.judgeDeterminesConditions
 
@@ -10455,6 +10471,13 @@ def Rule36ReportCompliant (r : Rule36MedicalReportDuty) : Prop :=
 
 def Rule36MedicalRecordsCompliant (r : Rule36MedicalReportDuty) : Prop :=
   r.medicalRecordsRequested → r.medicalRecordsProvidedWithinTenDaysIfAble
+
+theorem rule36_report_must_be_written_and_contain_results_and_opinions
+    (r : Rule36MedicalReportDuty)
+    (h : Rule36ReportCompliant r)
+    (hconducted : r.examinationConducted) :
+    r.reportInWritingAndStatesResultsAndRelevantOpinions :=
+  (h hconducted).1
 
 structure Rule36ExpertNoticeAndSummary where
   plaintiffIntendsToCallExpert : Prop
