@@ -15485,7 +15485,7 @@ example : ¬ Rule63AuthenticationSufficient
        courtOrPublicOfficeSatisfiedActuallySigned := False
        lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
        dulySignedAndAttestedByTwoCompetentWitnesses := False } : Rule63ForeignDocumentAuthentication) := by
-  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute, Rule63DocumentDefinitionCompliant]
 
 /-- Rule 63(2A) is an overriding route: a qualifying Convention
     authentication does not additionally inherit Rule 63(2)'s place,
@@ -15513,7 +15513,7 @@ example : Rule63AuthenticationSufficient
        lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
        dulySignedAndAttestedByTwoCompetentWitnesses := False } :
        Rule63ForeignDocumentAuthentication) := by
-  simp [Rule63AuthenticationSufficient]
+  simp [Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant]
 
 /-- Rule 63(4) supplies a discretionary alternative; its availability does
     not make acceptance automatic. -/
