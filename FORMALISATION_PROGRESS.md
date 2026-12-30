@@ -3938,7 +3938,8 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added positive/negative good-cause condonation witnesses for missing Rule 46A documents and late respondent affidavits.
 - [x] Updated the semantic register, README, source coverage and provenance inventory; declaration inventory now **3,848 declarations**.
 - [x] Integrated Lean build passed for the corrected Rule 46A regression commit `57918bb0ac4eebaf182f0c89c8d566c2af7b3af3` ([run 52657780591](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52657780591)); Pages/source-provenance checks passed on the same fixture/namespace baseline in [run 52657597250](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52657597250). The final unused-simp-argument cleanup also passed in [run 52657874868](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52657874868).
-- [ ] Complete response/service-role edge cases, full Rule 46(5)(a) entity integration, sale/eviction/transfer cross-rule proof, and source/version reconciliation from the repository's documented sources only.
+- [x] Completed Rule 46(5)(a) actor-specific notice predicates and positive/negative witnesses for preferent creditors, rated-property local authorities, sectional-title body corporates, sheriff-impossibility and notified-creditor failure routes.
+- [ ] Complete response/service-role edge cases, Rule 46A sale/eviction/transfer cross-rule proof, and source/version reconciliation from the repository's documented sources only.
 - **Rule 46A remains Partial.** The central primary-residence and reserve-price judicial safeguards now have adversarial witnesses; the remaining procedural integration and source proof are open.
 
 
@@ -3950,3 +3951,14 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Updated Rule 45 semantic register, README, source coverage and declaration line references. No new named declarations; inventory remains **3,848**.
 - [ ] Inspect the integrated Lean build and Pages/source consistency for this tranche.
 - [ ] Complete Rule 46/58 cross-rule proof and remaining amendment/version reconciliation from the repository's documented source material only.
+
+
+## Rule 46(5)(a) — preferent-creditor notice actors and reserve-price gateway — 30 December 2026
+
+- [x] Re-read Rule 46(5)(a)–(b) directly in the supplied consolidation at `Uniform-Rules-of-Court.md:4240–4260`.
+- [x] Added a 73-field neutral Rule 46 immovable-execution fixture and seven positive/negative witnesses.
+- [x] Tested the conditional notice recipients separately: preferent creditors; local authority where the property is rated; body corporate where the property is sectional title.
+- [x] Tested both statutory alternatives: proof of a reasonable reserve price or written no-reserve agreement within ten days; or the sheriff's satisfaction that notification is impossible / that a notified preferent creditor failed to stipulate or agree within the notice period.
+- [x] Updated Rule 46 semantic register, README, source coverage, provenance and exact declaration-count guard; inventory now **3,849 declarations**.
+- [ ] Inspect Lean and Pages/source-consistency CI for the new fixture and witnesses.
+- **Rule 46 remains Partial.** Rule 46(5)(a) actor/condition branches now have direct witnesses; GN R.3397/2023 page proof, detailed distribution arithmetic, Rule 46A sale-order integration and independent review remain open.
