@@ -3845,3 +3845,19 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added a theorem extracting the requirement for an actual court order and directions governing the taking and recording of audiovisual evidence under Rule 38(9).
 - [x] Reconciled the declaration inventory to **3,835 declarations across 343 provenance groups**.
 - [ ] Add negative witnesses for missing court order, draft order fields, real-time audio/video and directions; finish all Rule 38 deadline/privilege/commission tests.
+
+
+## Rule 41 — adversarial withdrawal and settlement regression tranche — 30 December 2026
+
+- [x] Re-read Rule 41(1)–(4) in the repository's supplied consolidation at `Uniform-Rules-of-Court.md:3660–3694`; no source outside the repository's directly documented Uniform Rules corpus was used.
+- [x] Added independent positive witnesses for withdrawal before set-down and the two separate post-set-down gateways (party consent and court leave).
+- [x] Added a negative witness showing that delivery of a withdrawal notice remains required even before set-down.
+- [x] Added costs witnesses for the court-order effect of a costs undertaking, request-triggered taxation, and the exclusion of a costs application where consent was included.
+- [x] Added whole/partial abandonment positive and missing-notice negative witnesses.
+- [x] Added Rule 41(3) positive, negative and no-trigger witnesses for immediate registrar notification.
+- [x] Added independent settlement-enforcement negatives for proceedings already withdrawn, insufficient notice, and failure to notify all interested parties.
+- [x] Committed the regression tranche to `main` in commit `a24f779ec8911d3a38004c1e27a0d2a0d908922d`.
+- [ ] Await and inspect the integrated Lean and Pages/source-consistency workflow runs for this exact commit.
+- [ ] Expand Rule 41's semantic audit to postponement and discontinuance edge cases, confirm the complete amendment chain from the repository's admitted source records, and obtain independent legal review.
+- **Rule 41 remains Partial.** The new tests improve the branch evidence but do not establish complete source/version fidelity or exhaust every legal effect.
+- **Source boundary:** no external case law, commentary, legislation, or web-search source was introduced.
