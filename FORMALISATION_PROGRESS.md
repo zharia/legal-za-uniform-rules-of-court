@@ -3857,7 +3857,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added Rule 41(3) positive, negative and no-trigger witnesses for immediate registrar notification.
 - [x] Added independent settlement-enforcement negatives for proceedings already withdrawn, insufficient notice, and failure to notify all interested parties.
 - [x] Committed the regression tranche to `main` in commit `a24f779ec8911d3a38004c1e27a0d2a0d908922d`.
-- [ ] Await and inspect the integrated Lean and Pages/source-consistency workflow runs for this exact commit.
+- [x] Lean build passed in [run 52653315004](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52653315004); subsequent Pages/source-consistency checks passed in [run 52657199066](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52657199066).
 - [ ] Expand Rule 41's semantic audit to postponement and discontinuance edge cases, confirm the complete amendment chain from the repository's admitted source records, and obtain independent legal review.
 - **Rule 41 remains Partial.** The new tests improve the branch evidence but do not establish complete source/version fidelity or exhaust every legal effect.
 - **Source boundary:** no external case law, commentary, legislation, or web-search source was introduced.
@@ -3900,7 +3900,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added a numeric metre-based predicate for the applicant's 25km service address and the respondent's 15km address.
 - [x] Added inclusive-boundary witnesses at exactly 25,000m and 15,000m, plus negative witnesses at 25,001m and 15,001m.
 - [x] Indexed the model in `LEAN_MODEL_PROVENANCE.md`, the semantic register, source coverage and README.
-- [ ] Await and inspect Lean and Pages/source-consistency CI for the exact commits.
+- [x] Lean build passed in [run 52655728345](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52655728345); Pages/source-consistency checks passed in [run 52656429566](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52656429566).
 - [ ] Continue Rule 43 with precise deadline boundaries, applicant/respondent notice exceptions, default-bar and registrar-hearing transitions, and the judicial remedy limits.
 - **Rule 43 remains Partial.** The address-distance limits are now numerically executable; other subrule and source-version gaps remain.
 
@@ -3912,7 +3912,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added a negative witness where neither personal service nor court authorisation exists.
 - [x] Added a continuation witness for an undefended postponed divorce/nullity claim even though evidence has already been given, and separate negatives for defended and non-postponed claims.
 - [x] Committed the regression tranche to `main` in commit `42afa3a6110828c3bb0ee40006d03ffd5b3253b2`.
-- [ ] Inspect the integrated Lean build for the Rule 44 regression tranche and Rule 43 distance-boundary tranche.
+- [x] Integrated Lean build for both the Rule 43 distance and Rule 44 service/continuation witnesses passed in [run 52655728345](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52655728345); Pages/source checks passed in [run 52656429566](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52656429566).
 - [ ] Complete the source amendment chain and any source-image proof strictly from the repository's documented source material; obtain independent legal review.
 - **Rule 44 remains Partial.** The two operative subrules now have direct positive/negative witnesses; source/version proof remains open.
 
@@ -3949,7 +3949,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added third-party pledged/leased/conditional-sale interest notice witnesses, separately proving the original-warrant inspection power is not an additional attachment prerequisite.
 - [x] Added distribution witnesses for prior-hypothec preservation, pro-rata ranking of writs lodged by sale day subject to Rule 46 preference, mandatory 10-day inter-sheriff notice, taxation on debtor application and refund of costs disallowed on taxation.
 - [x] Updated Rule 45 semantic register, README, source coverage and declaration line references. No new named declarations; inventory remains **3,848**.
-- [ ] Inspect the integrated Lean build and Pages/source consistency for this tranche.
+- [x] Lean build passed in [run 52658861731](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52658861731); Pages/source-consistency checks passed in [run 52658921323](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52658921323).
 - [ ] Complete Rule 46/58 cross-rule proof and remaining amendment/version reconciliation from the repository's documented source material only.
 
 
@@ -3960,5 +3960,5 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Tested the conditional notice recipients separately: preferent creditors; local authority where the property is rated; body corporate where the property is sectional title.
 - [x] Tested both statutory alternatives: proof of a reasonable reserve price or written no-reserve agreement within ten days; or the sheriff's satisfaction that notification is impossible / that a notified preferent creditor failed to stipulate or agree within the notice period.
 - [x] Updated Rule 46 semantic register, README, source coverage, provenance and exact declaration-count guard; inventory now **3,849 declarations**.
-- [ ] Inspect Lean and Pages/source-consistency CI for the new fixture and witnesses.
+- [x] Lean build passed in [run 52659300263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52659300263); Pages/provenance checks passed in [run 52659493315](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52659493315). The final source-coverage check is running in [run 52659500650](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52659500650).
 - **Rule 46 remains Partial.** Rule 46(5)(a) actor/condition branches now have direct witnesses; GN R.3397/2023 page proof, detailed distribution arithmetic, Rule 46A sale-order integration and independent review remain open.
