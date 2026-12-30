@@ -1720,4 +1720,178 @@ example : ¬ Rule36PlanAdmissionEffect
        courtMayOrderCostsOfProofAgainstRecipient := False } : Rule36PlanAdmission) := by
   simp [Rule36PlanAdmissionEffect]
 
+
+/-! ## Rules 34–36 procedural boundary fixtures -/
+
+example : Rule34AcceptanceInTime
+    ({ offerNoticeReceived := True
+       accepted := True
+       daysAfterReceipt := 15
+       writtenConsentAfterFifteenDays := False
+       courtOrderAfterFifteenDays := False } : Rule34OfferAcceptance) := by
+  simp [Rule34AcceptanceInTime]
+
+example : ¬ Rule34AcceptanceInTime
+    ({ offerNoticeReceived := True
+       accepted := True
+       daysAfterReceipt := 16
+       writtenConsentAfterFifteenDays := False
+       courtOrderAfterFifteenDays := False } : Rule34OfferAcceptance) := by
+  simp [Rule34AcceptanceInTime]
+
+example : Rule34AcceptanceInTime
+    ({ offerNoticeReceived := True
+       accepted := True
+       daysAfterReceipt := 16
+       writtenConsentAfterFifteenDays := True
+       courtOrderAfterFifteenDays := False } : Rule34OfferAcceptance) := by
+  simp [Rule34AcceptanceInTime]
+
+example : Rule34EnforcementAvailable
+    ({ acceptanceNoticeDelivered := True
+       paymentOrPerformanceNotMade := True
+       daysAfterAcceptanceNotice := 10
+       fiveDayWrittenNoticeGiven := True
+       applicationForJudgment := True } : Rule34Enforcement) := by
+  simp [Rule34EnforcementAvailable]
+
+example : ¬ Rule34EnforcementAvailable
+    ({ acceptanceNoticeDelivered := True
+       paymentOrPerformanceNotMade := True
+       daysAfterAcceptanceNotice := 10
+       fiveDayWrittenNoticeGiven := False
+       applicationForJudgment := True } : Rule34Enforcement) := by
+  simp [Rule34EnforcementAvailable]
+
+example : Rule34AInterimPaymentEligible
+    ({ personalInjuryOrDeathDamages := True
+       noticeToDefendPeriodExpired := True
+       affidavitStatesAmountAndGrounds := True
+       documentaryProofAccompaniesAffidavit := True
+       writtenAdmissionOfLiability := True
+       judgmentForDamagesToBeDetermined := False
+       defendantInsuredOrHasMeans := True
+       courtConsidersPaymentJust := True
+       amountOrdered := 80
+       reasonableProportionOfLikelyRecovery := 100 } : Rule34AInterimPayment) := by
+  simp [Rule34AInterimPaymentEligible]
+
+example : ¬ Rule34AInterimPaymentEligible
+    ({ personalInjuryOrDeathDamages := True
+       noticeToDefendPeriodExpired := True
+       affidavitStatesAmountAndGrounds := True
+       documentaryProofAccompaniesAffidavit := True
+       writtenAdmissionOfLiability := True
+       judgmentForDamagesToBeDetermined := False
+       defendantInsuredOrHasMeans := False
+       courtConsidersPaymentJust := True
+       amountOrdered := 80
+       reasonableProportionOfLikelyRecovery := 100 } : Rule34AInterimPayment) := by
+  simp [Rule34AInterimPaymentEligible]
+
+example : ¬ Rule34ADiscontinuanceCompliant
+    ({ interimPaymentOrOrderExists := True
+       courtConsentsToDiscontinuance := False
+       actionDiscontinuedOrClaimWithdrawn := True } : Rule34ADiscontinuance) := by
+  simp [Rule34ADiscontinuanceCompliant]
+
+example : Rule35DiscoveryNoticeCompliant
+    ({ pleadingsClosed := True
+       judgeGrantsLeaveBeforeClose := False
+       noticeDelivered := True
+       daysForDiscovery := 20 } : Rule35DiscoveryNotice) := by
+  simp [Rule35DiscoveryNoticeCompliant]
+
+example : ¬ Rule35DiscoveryNoticeCompliant
+    ({ pleadingsClosed := True
+       judgeGrantsLeaveBeforeClose := False
+       noticeDelivered := True
+       daysForDiscovery := 21 } : Rule35DiscoveryNotice) := by
+  simp [Rule35DiscoveryNoticeCompliant]
+
+example : ¬ Rule35DiscoveryNoticeCompliant
+    ({ pleadingsClosed := False
+       judgeGrantsLeaveBeforeClose := False
+       noticeDelivered := True
+       daysForDiscovery := 20 } : Rule35DiscoveryNotice) := by
+  simp [Rule35DiscoveryNoticeCompliant]
+
+example : Rule36DetailedMedicalNoticeCompliant
+    ({ examinationNoticeDelivered := True
+       specifiesNaturePersonPlaceDateAndTime := True
+       dateAtLeastFifteenDaysAfterNotice := True
+       advisesOwnMedicalAdviserMayAttend := True
+       reasonableExpensesTendered := True } : Rule36DetailedMedicalExaminationNotice) := by
+  simp [Rule36DetailedMedicalNoticeCompliant]
+
+example : ¬ Rule36DetailedMedicalNoticeCompliant
+    ({ examinationNoticeDelivered := True
+       specifiesNaturePersonPlaceDateAndTime := True
+       dateAtLeastFifteenDaysAfterNotice := False
+       advisesOwnMedicalAdviserMayAttend := True
+       reasonableExpensesTendered := True } : Rule36DetailedMedicalExaminationNotice) := by
+  simp [Rule36DetailedMedicalNoticeCompliant]
+
+example : Rule36MedicalObjectionCompliant
+    ({ noticeReceived := True
+       objectionDelivered := True
+       daysAfterNotice := 5
+       groundsAndNatureStated := True } : Rule36MedicalObjection) := by
+  simp [Rule36MedicalObjectionCompliant]
+
+example : ¬ Rule36MedicalObjectionCompliant
+    ({ noticeReceived := True
+       objectionDelivered := True
+       daysAfterNotice := 6
+       groundsAndNatureStated := True } : Rule36MedicalObjection) := by
+  simp [Rule36MedicalObjectionCompliant]
+
+example : Rule36ExpertEvidenceCompliant
+    ({ pleadingsClosed := True
+       plaintiffCallsExpert := True
+       defendantCallsExpert := False
+       daysToNoticeAfterClose := 30
+       noticeDelivered := True
+       daysToSummaryAfterClose := 90
+       summaryDelivered := True
+       beforeFirstCaseManagementConferenceOrDirected := True
+       courtLeaveOrAllPartyConsent := False } : Rule36ExpertEvidenceNotice) := by
+  simp [Rule36ExpertEvidenceCompliant]
+
+example : ¬ Rule36ExpertEvidenceCompliant
+    ({ pleadingsClosed := True
+       plaintiffCallsExpert := True
+       defendantCallsExpert := False
+       daysToNoticeAfterClose := 31
+       noticeDelivered := True
+       daysToSummaryAfterClose := 90
+       summaryDelivered := True
+       beforeFirstCaseManagementConferenceOrDirected := True
+       courtLeaveOrAllPartyConsent := False } : Rule36ExpertEvidenceNotice) := by
+  simp [Rule36ExpertEvidenceCompliant]
+
+example : Rule36ExpertEvidenceCompliant
+    ({ pleadingsClosed := True
+       plaintiffCallsExpert := False
+       defendantCallsExpert := True
+       daysToNoticeAfterClose := 60
+       noticeDelivered := True
+       daysToSummaryAfterClose := 120
+       summaryDelivered := True
+       beforeFirstCaseManagementConferenceOrDirected := True
+       courtLeaveOrAllPartyConsent := False } : Rule36ExpertEvidenceNotice) := by
+  simp [Rule36ExpertEvidenceCompliant]
+
+example : Rule36JointExpertMinuteDeadlineCompliant
+    ({ reportsOfSameExpertiseFiled := True
+       jointMinuteFiled := True
+       daysAfterLastReport := 20 } : Rule36JointExpertMinute) := by
+  simp [Rule36JointExpertMinuteDeadlineCompliant]
+
+example : ¬ Rule36JointExpertMinuteDeadlineCompliant
+    ({ reportsOfSameExpertiseFiled := True
+       jointMinuteFiled := True
+       daysAfterLastReport := 21 } : Rule36JointExpertMinute) := by
+  simp [Rule36JointExpertMinuteDeadlineCompliant]
+
 end SouthAfricanUniformRules
