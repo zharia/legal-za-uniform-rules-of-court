@@ -572,7 +572,7 @@ theorem rule3_judge_direction_requires_registrar_acceptance
     (hh : Rule3RegistrarOfficeHoursCompliant h)
     (hjudge : h.judgeDirectsAcceptance) :
     h.registrarAcceptsWhenDirectedByJudge :=
-  hh.2.2 hjudge
+  (hh.2.2 hjudge).2
 
 /-- A judge's mandatory-acceptance direction in Rule 3 is confined to the
     specified process/document acceptance function; it is not a general
