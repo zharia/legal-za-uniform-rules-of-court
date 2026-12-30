@@ -11878,6 +11878,83 @@ structure Rule46ImmovableExecution where
   objectionReviewWithinTenDaysAfterInspectionPeriod : Prop
   sheriffPaysOutOnlyAfterPlanFinalAndTransferCertificate : Prop
 
+def rule46ImmovableExecutionDefault : Rule46ImmovableExecution :=
+  {
+    returnOfMovableProcessShowsInsufficientMovables := False
+    propertyDeclaredSpeciallyExecutableByCourt := False
+    registrarGrantedJudgmentUnderRule31Subrule5 := False
+    writIssued := False
+    writHasFullPropertyDescriptionDistrictAndPhysicalAddress := False
+    writHasTitleDeedNumber := False
+    writHasErfOrSectionalTitleUnitNumber := False
+    propertyHasExclusiveUseArea := False
+    writHasExclusiveUseAreaIdentifier := False
+    sheriffOfPropertyDistrictAttaches := False
+    writSubstantiallyInForm20 := False
+    noticeSubstantiallyInForm20A := False
+    noticeServedOnOwnerAndRegistrar := False
+    ownerNoticeServedAccordingToRule4 := False
+    registrarNoticeServedAccordingToRule4 := False
+    registrarNoticeByRegisteredPrepaidLetterAndPosted := False
+    propertyOccupiedByPersonOtherThanOwner := False
+    occupierOtherThanOwnerServed := False
+    occupierNoticeServedAccordingToRule4 := False
+    noticeDrawsAttentionToRule46Subrule8a3 := False
+    saleSubjectToRule46AAndAnyCourtOrder := False
+    propertySubjectToPreferentClaim := False
+    preferentCreditorsNotified := False
+    propertyRated := False
+    localAuthorityNotifiedIfRated := False
+    propertySectionalTitle := False
+    bodyCorporateNotifiedIfSectionalTitle := False
+    noticeCallsForReservePriceOrWrittenNoReserveAgreement := False
+    reasonableReservePriceStipulatedWithinTenDays := False
+    writtenAgreementToSaleWithoutReserveWithinTenDays := False
+    proofOfStipulationOrAgreementProvidedToSheriff := False
+    sheriffSatisfiedNotificationImpossible := False
+    sheriffSatisfiedNotifiedPreferentCreditorFailedToStipulateOrAgree := False
+    saleAtLeastFortyFiveDaysAfterAttachmentNotice := False
+    specialLeaveOfMagistrateForEarlierSale := False
+    allOtherSheriffsInformedForthwithOfSaleDayAndPlace := False
+    electronicPlatformAuctionUsed := False
+    electronicAuctionSimultaneousWithPhysicalAuction := False
+    electronicAuctionMayRunSimultaneouslyWithPhysicalAuction := False
+    auctionCompliesWithConsumerProtectionAct := False
+    saleNoticeContainsDescriptionImprovementsDistrictAddressTimePlaceAndInspection := False
+    executionCreditorSuppliesCopiesOfSaleNoticeAsSheriffRequires := False
+    saleNoticePublishedInGazetteAndLocalNewspaperFiveToFifteenDaysBeforeSale := False
+    executionCreditorProvidesPhotocopiesOfPublishedNoticesToSheriff := False
+    saleNoticeSentToKnownMortgageesAndOtherExecutionCreditorsTenDaysBeforeSale := False
+    saleNoticeSentToAllOtherSheriffsTenDaysBeforeSale := False
+    saleNoticeAffixedAtMagistrateOrIssuingCourtAndSalePlaceTenDaysBeforeSale := False
+    conditionsOfSalePreparedThirtyFiveDaysBeforeSale := False
+    conditionsOfSaleSubstantiallyForm21AndSubmittedToSheriff := False
+    courtOrderedAdditionalConditionsExist := False
+    courtOrderedConditionsIncludedInSaleConditions := False
+    interestedPartyMayAmendConditionsTwentyFiveDaysBeforeSale := False
+    sheriffSettlesConditionsTwentyDaysBeforeSale := False
+    saleAndConditionsComplyWithApplicableAuctionLawIncludingConsumerProtectionAct := False
+    executionCreditorSuppliesThreeCopiesOfConditionsToSheriff := False
+    conditionsAvailableForInspectionFifteenDaysBeforeSale := False
+    sheriffFurnishesConditionsCopyToOtherSheriffsForthwith := False
+    conditionsServedOnDebtorFifteenDaysBeforeSale := False
+    interestedPartyAppliesForConditionsModification := False
+    modificationApplicationMadeNotLessThanTenDaysBeforeSale := False
+    modificationRouteSubjectToRule46AAndAnyCourtOrder := False
+    modificationApplicationOnTwentyFourHoursNoticeToKnownAffectedParties := False
+    magistrateHasPowerToModifyConditionsAndOrderCosts := False
+    sheriffTransfersToPurchaserAgainstPaymentAndPerformance := False
+    sheriffMayDoActsNecessaryToRegisterTransfer := False
+    publicAuctionConducted := False
+    propertySoldToHighestBidder := False
+    purchaseMoneyHeldInSheriffTrustUntilTransfer := False
+    distributionPlanWithinTenDaysAfterTransfer := False
+    planOpenForInspectionFifteenDays := False
+    objectionNotifiedBeforeInspectionPeriodExpires := False
+    objectionReviewWithinTenDaysAfterInspectionPeriod := False
+    sheriffPaysOutOnlyAfterPlanFinalAndTransferCertificate := False
+  }
+
 def Rule46WritMayIssue (e : Rule46ImmovableExecution) : Prop :=
   e.returnOfMovableProcessShowsInsufficientMovables ∨
     e.propertyDeclaredSpeciallyExecutableByCourt ∨
@@ -26014,6 +26091,87 @@ example : ¬ Rule46ACondonationPermitted
        courtCondonesLateRespondentAffidavit := True
        courtMayCondoneLateRespondentAffidavit := True } : Rule46AResidentialExecution) := by
   simp [Rule46ACondonationPermitted, rule46AResidentialExecutionDefault]
+
+
+example : Rule46PreferentSaleGate
+    ({ rule46ImmovableExecutionDefault with
+       saleSubjectToRule46AAndAnyCourtOrder := True
+       propertySubjectToPreferentClaim := False } : Rule46ImmovableExecution) := by
+  simp [Rule46PreferentSaleGate, rule46ImmovableExecutionDefault]
+
+example : Rule46PreferentSaleGate
+    ({ rule46ImmovableExecutionDefault with
+       saleSubjectToRule46AAndAnyCourtOrder := True
+       propertySubjectToPreferentClaim := True
+       preferentCreditorsNotified := True
+       propertyRated := True
+       localAuthorityNotifiedIfRated := True
+       propertySectionalTitle := True
+       bodyCorporateNotifiedIfSectionalTitle := True
+       noticeCallsForReservePriceOrWrittenNoReserveAgreement := True
+       reasonableReservePriceStipulatedWithinTenDays := True
+       proofOfStipulationOrAgreementProvidedToSheriff := True } : Rule46ImmovableExecution) := by
+  simp [Rule46PreferentSaleGate, rule46ImmovableExecutionDefault]
+
+example : ¬ Rule46PreferentSaleGate
+    ({ rule46ImmovableExecutionDefault with
+       saleSubjectToRule46AAndAnyCourtOrder := True
+       propertySubjectToPreferentClaim := True
+       preferentCreditorsNotified := True
+       propertyRated := True
+       localAuthorityNotifiedIfRated := False
+       propertySectionalTitle := True
+       bodyCorporateNotifiedIfSectionalTitle := True
+       noticeCallsForReservePriceOrWrittenNoReserveAgreement := True
+       reasonableReservePriceStipulatedWithinTenDays := True
+       proofOfStipulationOrAgreementProvidedToSheriff := True } : Rule46ImmovableExecution) := by
+  simp [Rule46PreferentSaleGate, rule46ImmovableExecutionDefault]
+
+example : ¬ Rule46PreferentSaleGate
+    ({ rule46ImmovableExecutionDefault with
+       saleSubjectToRule46AAndAnyCourtOrder := True
+       propertySubjectToPreferentClaim := True
+       preferentCreditorsNotified := True
+       propertyRated := False
+       propertySectionalTitle := True
+       bodyCorporateNotifiedIfSectionalTitle := False
+       noticeCallsForReservePriceOrWrittenNoReserveAgreement := True
+       reasonableReservePriceStipulatedWithinTenDays := True
+       proofOfStipulationOrAgreementProvidedToSheriff := True } : Rule46ImmovableExecution) := by
+  simp [Rule46PreferentSaleGate, rule46ImmovableExecutionDefault]
+
+example : Rule46PreferentSaleGate
+    ({ rule46ImmovableExecutionDefault with
+       saleSubjectToRule46AAndAnyCourtOrder := True
+       propertySubjectToPreferentClaim := True
+       sheriffSatisfiedNotificationImpossible := True } : Rule46ImmovableExecution) := by
+  simp [Rule46PreferentSaleGate, rule46ImmovableExecutionDefault]
+
+example : Rule46PreferentSaleGate
+    ({ rule46ImmovableExecutionDefault with
+       saleSubjectToRule46AAndAnyCourtOrder := True
+       propertySubjectToPreferentClaim := True
+       preferentCreditorsNotified := True
+       propertyRated := True
+       localAuthorityNotifiedIfRated := True
+       propertySectionalTitle := True
+       bodyCorporateNotifiedIfSectionalTitle := True
+       noticeCallsForReservePriceOrWrittenNoReserveAgreement := True
+       sheriffSatisfiedNotifiedPreferentCreditorFailedToStipulateOrAgree := True } : Rule46ImmovableExecution) := by
+  simp [Rule46PreferentSaleGate, rule46ImmovableExecutionDefault]
+
+example : ¬ Rule46PreferentSaleGate
+    ({ rule46ImmovableExecutionDefault with
+       saleSubjectToRule46AAndAnyCourtOrder := True
+       propertySubjectToPreferentClaim := True
+       preferentCreditorsNotified := True
+       propertyRated := True
+       localAuthorityNotifiedIfRated := True
+       propertySectionalTitle := True
+       bodyCorporateNotifiedIfSectionalTitle := True
+       noticeCallsForReservePriceOrWrittenNoReserveAgreement := False
+       sheriffSatisfiedNotifiedPreferentCreditorFailedToStipulateOrAgree := True } : Rule46ImmovableExecution) := by
+  simp [Rule46PreferentSaleGate, rule46ImmovableExecutionDefault]
 
 end SouthAfricanUniformRules
 
