@@ -10881,7 +10881,7 @@ structure Rule40IndigentApplication where
   registrarMaintainsPractitionerRosterAndRotation : Prop
   practitionerWithdrawsSettlesOrCompromises : Prop
   judgeLeaveForPractitionerToWithdrawSettleOrCompromise : Prop
-  judgeGivesDirectionsForSubstitutePractitionerIfNeeded : Prop
+  judgeMayGiveDirectionsForSubstitutePractitioner : Prop
   opponentMayApplyToDismissOrDebar : Prop
 
 def Rule40ApplicationEligible (a : Rule40IndigentApplication) : Prop :=
@@ -10892,6 +10892,14 @@ def Rule40RegistrarReferralCompliant (a : Rule40IndigentApplication) : Prop :=
   a.applicationMadeToRegistrar →
     (Rule40ApplicationEligible a →
       a.registrarRefersToAttorneyAndAdvocateIfEligible)
+
+theorem rule40_registrar_refers_eligible_indigent_applicant
+    (a : Rule40IndigentApplication)
+    (h : Rule40RegistrarReferralCompliant a)
+    (happly : a.applicationMadeToRegistrar)
+    (heligible : Rule40ApplicationEligible a) :
+    a.registrarRefersToAttorneyAndAdvocateIfEligible :=
+  h happly heligible
 
 def Rule40ContinuationApplicationCompliant (a : Rule40IndigentApplication) : Prop :=
   a.continuationApplication →
@@ -10913,8 +10921,7 @@ def Rule40FreeProcessAndControl (a : Rule40IndigentApplication) : Prop :=
     a.pleadingsAndProcessHeadedIndigent ∧
     a.registrarMaintainsPractitionerRosterAndRotation ∧
     (a.practitionerWithdrawsSettlesOrCompromises →
-      (a.judgeLeaveForPractitionerToWithdrawSettleOrCompromise ∧
-        a.judgeGivesDirectionsForSubstitutePractitionerIfNeeded))
+      a.judgeLeaveForPractitionerToWithdrawSettleOrCompromise)
 
 theorem rule40_indigent_status_requires_natural_person_and_no_legal_aid
     (a : Rule40IndigentApplication)
