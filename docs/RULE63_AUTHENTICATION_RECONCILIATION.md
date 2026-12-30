@@ -8,14 +8,14 @@
 
 | Rule text | Model representation | Disposition / open boundary |
 |---|---|---|
-| 63(1), definition of “document” | `Rule63ForeignDocumentAuthentication` is the operative fact record. | The definition's complete document-category taxonomy and its exclusion for specified affidavits/declarations are not yet represented as a typed document-kind model. The excluded category depends on an expressly named external Act; its contents remain opaque. |
-| 63(1), definition of “authentication” | Authentication is represented as verification-route facts. | The supplied definition is verification of a signature. The model does not yet distinguish the signature on the underlying document from every signature used in the authentication certificate in a fully typed record. |
+| 63(1), definition of “document” | `Rule63DocumentKind` enumerates deed, contract, power of attorney, affidavit, solemn/attested declaration and other writing; `Rule63DocumentDefinitionCompliant` excludes affidavits and solemn/attested declarations purporting to have been made before a section 8 officer. | The officer's statutory description remains opaque because the referenced Act is not imported. The phrase “unless inconsistent with the context” remains a source-interpretation boundary. |
+| 63(1), definition of “authentication” | Authentication is represented as verification-route facts; the document's own kind and the authenticator's separate signature are distinct fields. | The source's signature-verification definition is represented at the rule level; certificate substructure and source-specific proof remain open. |
 | 63(2)(a)–(f) | `Rule63RecognisedAuthenticationRoute` and `Rule63AuthenticationSufficient`. | The six listed routes are represented separately: South African diplomatic/consular official; specified UK consular official; foreign-government authority; certified foreign-authorised person; listed foreign notary; and commissioned SADF officer for a document executed by a person on active service. Route identity is modelled at the level of the Rule's listed categories, not foreign-law subtests. |
 | 63(2), place, signature and seal | `authenticationAtForeignPlace`, `authenticatorSignsAuthentication`, and the seal/no-seal alternatives. | The ordinary subrule (2) route requires authentication at the foreign place, the authenticator's signature, and either the official seal or the prescribed no-seal certificate. |
-| 63(2A) | `apostilleFromHagueConventionState` is a distinct alternative in `Rule63AuthenticationSufficient`. | The route is treated as overriding the ordinary subrule (2) place/signature/seal conditions, consistently with “Notwithstanding anything in this rule”. The single proposition is opaque and records only that the document is authenticated in accordance with the Convention and emanates from a Convention-party country. No Convention procedure or country-status research is imported. |
+| 63(2A) | `apostilleFromHagueConventionState` is a distinct alternative in `Rule63AuthenticationSufficient`. | The route overrides the ordinary subrule (2) place/signature/seal conditions, but it remains subject to the Rule 63(1) definition of “document”. The single proposition is opaque and records Convention-compliant authentication and Convention-party origin; no Convention procedure or country-status research is imported. |
 | 63(3) | `authenticatorHasNoOfficialSeal` and `noSealFactCertifiedUnderSignature`. | Where the authenticator has no seal of office, the absence must be certified under that person's signature. This is a condition of the ordinary subrule (2) route, not an extra condition imposed on subrule (2A). |
-| 63(4) | `Rule63CourtOrPublicOfficeAcceptancePower` and `Rule63DiscretionaryActualSignatureAcceptanceCompliant`. | A court or public office may accept a document shown to its satisfaction to have been actually signed by the purported signatory. This is a discretionary alternative, not a mandatory acceptance rule and not a new ordinary authentication route. |
-| 63(5) | `Rule63MagistratesPowerOfAttorneyExemption` and `Rule63ForeignDocumentExceptionsCompliant`. | The special route is confined to a power of attorney executed in Lesotho, Botswana or Swaziland for authority in magistrates' court proceedings in the Republic; it must appear duly signed and the signature attested by two competent witnesses. The source's country wording is retained; no modernisation or foreign-law inference is made. |
+| 63(4) | `Rule63CourtOrPublicOfficeAcceptancePower`. | The discretionary actual-signature acceptance power is scoped to a Rule 63 document executed outside the Republic for use within it. It is not a mandatory acceptance rule or a new ordinary authentication route. |
+| 63(5) | `Rule63MagistratesPowerOfAttorneyExemption`. | The special route requires a document typed as a power of attorney, executed in Lesotho, Botswana or Swaziland for authority in magistrates' court proceedings in the Republic, duly signed and attested by two competent witnesses. The source's country wording is retained; no modernisation or foreign-law inference is made. |
 
 ## Regression evidence
 
@@ -26,11 +26,11 @@ The integrated Lean batch adds positive and negative examples for:
 - the Rule 63(5) power-of-attorney exception with and without the two-witness condition; and
 - the Rule 63(2A) Convention route without importing the ordinary place, authenticator-signature or seal conditions.
 
-The last witness protects the corrected override semantics. The earlier implementation incorrectly conjoined the ordinary subrule (2) formalities with the subrule (2A) route. That defect has been corrected.
+The new witnesses protect the corrected override semantics, type the Rule 63(1) document definition and prevent the subrule (2A) and subrule (4) routes from bypassing the definition/scope boundaries. The earlier implementation incorrectly conjoined ordinary subrule (2) formalities with subrule (2A); that defect has been corrected.
 
 ## Remaining work
 
-- Type the Rule 63(1) document definition and exclusion without importing the referenced Act.
+- Complete the source/context interpretation of the “unless inconsistent with the context” qualification and the opaque section 8 officer reference without importing the referenced Act.
 - Separate the underlying document signature from the authenticator's signature in the ordinary route.
 - Reconcile each listed category and the historic country wording against only the Gazette/source records already directly included in the repository's Uniform Rules source documentation.
 - Add any further boundary witnesses justified by the supplied text, especially around the relationship between subrules (2), (2A), (3), (4) and (5).
