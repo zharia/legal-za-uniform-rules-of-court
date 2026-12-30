@@ -30934,4 +30934,370 @@ example : ¬ Rule68RemainingTariffItemsCompliant
       mandatorPaysUrgentOrAfterHoursFee := True } := by
   simp [Rule68RemainingTariffItemsCompliant, rule68RemainingTariffItemsFixture]
 
+
+
+/-!
+## Integrated completion batch: Rules 10–14
+
+These additions close semantic gaps left by the earlier outline-level models.
+They are grounded solely in the corresponding text of
+`Uniform-Rules-of-Court.md`. Discretionary powers are represented as powers,
+not as mandatory outcomes.
+-/
+
+/-! Rule 10: plaintiff and defendant joinder, multiple causes, costs and
+    separation of trials. -/
+
+inductive Rule10ReliefMode
+  | jointly
+  | jointlyAndSeverally
+  | separately
+  | alternatively
+  deriving DecidableEq, Repr
+
+structure Rule10JoinderFacts where
+  plaintiffJoinderInvoked : Prop
+  everyPlaintiffHasAClaim : Prop
+  eachPlaintiffIndividuallyEntitledAgainstSameDefendantSet : Prop
+  plaintiffReliefMode : Rule10ReliefMode
+  plaintiffClaimsDependOnSubstantiallySameQuestion : Prop
+  conditionalOnAnotherPlaintiffsClaimFailing : Prop
+  severalCausesJoinedByPlaintiff : Prop
+  defendantJoinderInvoked : Prop
+  defendantQuestionDependsOnSubstantiallySameQuestion : Prop
+  defendantReliefMode : Rule10ReliefMode
+  joinedCausesOrParties : Prop
+  partyAppliesForSeparateTrials : Prop
+  applicationMadeAtAnyTime : Prop
+  courtOrdersSeparateTrials : Prop
+
+def Rule10PlaintiffJoinderCompliant (j : Rule10JoinderFacts) : Prop :=
+  j.plaintiffJoinderInvoked →
+    (j.everyPlaintiffHasAClaim ∧
+      j.eachPlaintiffIndividuallyEntitledAgainstSameDefendantSet ∧
+      j.plaintiffClaimsDependOnSubstantiallySameQuestion)
+
+def Rule10DefendantJoinderCompliant (j : Rule10JoinderFacts) : Prop :=
+  j.defendantJoinderInvoked →
+    j.defendantQuestionDependsOnSubstantiallySameQuestion
+
+def Rule10SeparateTrialPowerProperlyInvoked (j : Rule10JoinderFacts) : Prop :=
+  j.courtOrdersSeparateTrials →
+    (j.joinedCausesOrParties ∧ j.partyAppliesForSeparateTrials ∧
+      j.applicationMadeAtAnyTime)
+
+theorem rule10_plaintiff_joinder_requires_individual_entitlement_and_common_question
+    (j : Rule10JoinderFacts)
+    (h : Rule10PlaintiffJoinderCompliant j)
+    (hinvoked : j.plaintiffJoinderInvoked) :
+    j.everyPlaintiffHasAClaim ∧
+      j.eachPlaintiffIndividuallyEntitledAgainstSameDefendantSet ∧
+      j.plaintiffClaimsDependOnSubstantiallySameQuestion :=
+  h hinvoked
+
+theorem rule10_defendant_joinder_requires_common_question
+    (j : Rule10JoinderFacts)
+    (h : Rule10DefendantJoinderCompliant j)
+    (hinvoked : j.defendantJoinderInvoked) :
+    j.defendantQuestionDependsOnSubstantiallySameQuestion :=
+  h hinvoked
+
+theorem rule10_separate_trial_order_requires_party_application
+    (j : Rule10JoinderFacts)
+    (h : Rule10SeparateTrialPowerProperlyInvoked j)
+    (horder : j.courtOrdersSeparateTrials) :
+    j.joinedCausesOrParties ∧ j.partyAppliesForSeparateTrials ∧
+      j.applicationMadeAtAnyTime :=
+  h horder
+
+structure Rule10JoinedProceedingDisposition where
+  trialConcluded : Prop
+  partyEntitledToJudgment : Prop
+  courtGrantsJudgmentToEntitledParty : Prop
+  partyNotEntitledToJudgment : Prop
+  courtGrantsAbsolutionFromInstance : Prop
+  costsOrderMade : Prop
+  unsuccessfulPlaintiffJoinedInAction : Prop
+  costsOccasionedByThatJoinder : Prop
+  courtOrdersThatPlaintiffToPayThoseCosts : Prop
+  successfulDefendant : Prop
+  unsuccessfulDefendantsJointlyAndSeverallyOrderedToPay : Prop
+  contributionForExcessOverProRataShare : Prop
+  plaintiffLiableForUnrecoveredSuccessfulDefendantCosts : Prop
+  multipleDefendantsAgainstWhomPlaintiffSucceeds : Prop
+  thoseDefendantsJointlyAndSeverallyOrderedToPayPlaintiffCosts : Prop
+
+def Rule10DispositionWithinExpressPowers
+    (d : Rule10JoinedProceedingDisposition) : Prop :=
+  (d.courtGrantsJudgmentToEntitledParty →
+    (d.trialConcluded ∧ d.partyEntitledToJudgment)) ∧
+  (d.courtGrantsAbsolutionFromInstance →
+    (d.trialConcluded ∧ d.partyNotEntitledToJudgment)) ∧
+  (d.courtOrdersThatPlaintiffToPayThoseCosts →
+    (d.costsOrderMade ∧ d.unsuccessfulPlaintiffJoinedInAction ∧
+      d.costsOccasionedByThatJoinder)) ∧
+  (d.unsuccessfulDefendantsJointlyAndSeverallyOrderedToPay →
+    (d.costsOrderMade ∧ d.successfulDefendant)) ∧
+  (d.contributionForExcessOverProRataShare →
+    d.unsuccessfulDefendantsJointlyAndSeverallyOrderedToPay) ∧
+  (d.plaintiffLiableForUnrecoveredSuccessfulDefendantCosts →
+    (d.successfulDefendant ∧ d.unsuccessfulDefendantsJointlyAndSeverallyOrderedToPay)) ∧
+  (d.multipleDefendantsAgainstWhomPlaintiffSucceeds ∧
+      d.thoseDefendantsJointlyAndSeverallyOrderedToPayPlaintiffCosts →
+    d.costsOrderMade)
+
+theorem rule10_joined_plaintiff_costs_order_is_limited_to_costs_caused_by_joinder
+    (d : Rule10JoinedProceedingDisposition)
+    (h : Rule10DispositionWithinExpressPowers d)
+    (horder : d.courtOrdersThatPlaintiffToPayThoseCosts) :
+    d.unsuccessfulPlaintiffJoinedInAction ∧ d.costsOccasionedByThatJoinder :=
+  (h.2.2.1 horder).2
+
+/-! Rule 11: consolidation gateway and the procedural consequences of an
+    order. -/
+
+structure Rule11ConsolidationFacts where
+  separateActionsInstituted : Prop
+  applicationByPartyToThoseActions : Prop
+  noticeToAllInterestedParties : Prop
+  courtConsidersConsolidationConvenient : Prop
+  courtOrdersConsolidation : Prop
+  consolidatedActionsProceedAsOneAction : Prop
+  Rule10AppliesMutatisMutandis : Prop
+  courtMakesFurtherProcedureOrder : Prop
+  courtGivesOneJudgmentDisposingOfAllDisputes : Prop
+
+def Rule11ConsolidationGateway (c : Rule11ConsolidationFacts) : Prop :=
+  c.separateActionsInstituted ∧ c.applicationByPartyToThoseActions ∧
+    c.noticeToAllInterestedParties ∧ c.courtConsidersConsolidationConvenient
+
+def Rule11ConsolidationConsequences (c : Rule11ConsolidationFacts) : Prop :=
+  c.courtOrdersConsolidation →
+    (c.consolidatedActionsProceedAsOneAction ∧
+      c.Rule10AppliesMutatisMutandis)
+
+theorem rule11_consolidation_requires_application_notice_and_convenience
+    (c : Rule11ConsolidationFacts)
+    (h : Rule11ConsolidationGateway c) :
+    c.separateActionsInstituted ∧ c.applicationByPartyToThoseActions ∧
+      c.noticeToAllInterestedParties ∧ c.courtConsidersConsolidationConvenient :=
+  h
+
+theorem rule11_consolidation_order_makes_actions_proceed_as_one
+    (c : Rule11ConsolidationFacts)
+    (h : Rule11ConsolidationConsequences c)
+    (horder : c.courtOrdersConsolidation) :
+    c.consolidatedActionsProceedAsOneAction ∧
+      c.Rule10AppliesMutatisMutandis :=
+  h horder
+
+/-! Rule 12: intervention eligibility, notice, timing, leave and the court's
+    ancillary procedural powers. -/
+
+structure Rule12InterventionFacts where
+  personEntitledToJoinAsPlaintiff : Prop
+  personLiableToBeJoinedAsDefendant : Prop
+  noticeToAllParties : Prop
+  applicationAtAnyStage : Prop
+  applicationForLeave : Prop
+  courtGrantsLeave : Prop
+  courtMakesCostsOrder : Prop
+  courtGivesFurtherProcedureDirections : Prop
+
+def Rule12InterventionGateway (i : Rule12InterventionFacts) : Prop :=
+  (i.personEntitledToJoinAsPlaintiff ∨
+    i.personLiableToBeJoinedAsDefendant) ∧
+    i.noticeToAllParties ∧ i.applicationAtAnyStage ∧ i.applicationForLeave
+
+def Rule12InterventionOrderValid (i : Rule12InterventionFacts) : Prop :=
+  i.courtGrantsLeave → i.applicationForLeave
+
+theorem rule12_intervention_requires_one_of_the_two_standing_bases
+    (i : Rule12InterventionFacts)
+    (h : Rule12InterventionGateway i) :
+    i.personEntitledToJoinAsPlaintiff ∨
+      i.personLiableToBeJoinedAsDefendant :=
+  h.1
+
+theorem rule12_intervention_requires_notice_to_all_parties
+    (i : Rule12InterventionFacts)
+    (h : Rule12InterventionGateway i) :
+    i.noticeToAllParties :=
+  h.2.1
+
+theorem rule12_leave_order_requires_intervention_application
+    (i : Rule12InterventionFacts)
+    (h : Rule12InterventionOrderValid i)
+    (hleave : i.courtGrantsLeave) :
+    i.applicationForLeave :=
+  h hleave
+
+/-! Rule 13: pleading rights, limits on reconvention, allocation of pleading
+    roles and separation of third-party issues. -/
+
+structure Rule13PleadingRightsFacts where
+  thirdPartyHasBeenServed : Prop
+  thirdPartyPleadingOrExceptionDelivered : Prop
+  thirdPartyMayPleadOrExceptAsDefendant : Prop
+  thirdPartyMayContestIssuingPartyLiabilityOnAnyGround : Prop
+  thirdPartyClaimsByReconvention : Prop
+  reconventionIsAgainstIssuingParty : Prop
+  Rule24AuthorisesReconventionAgainstAnotherPerson : Prop
+  issuerTreatedAsPlaintiffOnThirdPartyClaim : Prop
+  thirdPartyTreatedAsDefendantOnThirdPartyClaim : Prop
+  thirdPartyTreatedAsDefendantOnOriginalPlaintiffClaim : Prop
+  originalPlaintiffPleadsAgainstThirdPartyAsProvidedByRules : Prop
+
+def Rule13PleadingRightsCompliant (p : Rule13PleadingRightsFacts) : Prop :=
+  p.thirdPartyPleadingOrExceptionDelivered →
+    (p.thirdPartyHasBeenServed ∧
+      p.thirdPartyMayPleadOrExceptAsDefendant ∧
+      p.thirdPartyMayContestIssuingPartyLiabilityOnAnyGround ∧
+      (p.thirdPartyClaimsByReconvention →
+        (p.reconventionIsAgainstIssuingParty ∨
+          p.Rule24AuthorisesReconventionAgainstAnotherPerson)))
+
+def Rule13FurtherPleadingRolesCompliant (p : Rule13PleadingRightsFacts) : Prop :=
+  p.thirdPartyPleadingOrExceptionDelivered →
+    (p.issuerTreatedAsPlaintiffOnThirdPartyClaim ∧
+      p.thirdPartyTreatedAsDefendantOnThirdPartyClaim ∧
+      p.thirdPartyTreatedAsDefendantOnOriginalPlaintiffClaim ∧
+      p.originalPlaintiffPleadsAgainstThirdPartyAsProvidedByRules)
+
+theorem rule13_third_party_pleading_preserves_defence_and_contestation_rights
+    (p : Rule13PleadingRightsFacts)
+    (h : Rule13PleadingRightsCompliant p)
+    (hpleading : p.thirdPartyPleadingOrExceptionDelivered) :
+    p.thirdPartyMayPleadOrExceptAsDefendant ∧
+      p.thirdPartyMayContestIssuingPartyLiabilityOnAnyGround :=
+  ⟨(h hpleading).2.1, (h hpleading).2.2.1⟩
+
+theorem rule13_reconvention_is_confined_to_issuer_unless_rule24_applies
+    (p : Rule13PleadingRightsFacts)
+    (h : Rule13PleadingRightsCompliant p)
+    (hpleading : p.thirdPartyPleadingOrExceptionDelivered)
+    (hreconvention : p.thirdPartyClaimsByReconvention)
+    (hrule24 : ¬ p.Rule24AuthorisesReconventionAgainstAnotherPerson) :
+    p.reconventionIsAgainstIssuingParty := by
+  have hlimit := (h hpleading).2.2.2 hreconvention
+  rcases hlimit with hissuer | h24
+  · exact hissuer
+  · exact False.elim (hrule24 h24)
+
+structure Rule13SeparationOfThirdPartyIssues where
+  joinedByThirdPartyNotice : Prop
+  applicationForSeparationByJoinedParty : Prop
+  courtOrdersSeparation : Prop
+  orderMakesDecisionOnOtherIssueBindingOnApplicant : Prop
+  otherIssueDecisionExists : Prop
+
+def Rule13SeparationOrderCompliant (s : Rule13SeparationOfThirdPartyIssues) : Prop :=
+  s.courtOrdersSeparation →
+    (s.joinedByThirdPartyNotice ∧
+      s.applicationForSeparationByJoinedParty ∧
+      (s.orderMakesDecisionOnOtherIssueBindingOnApplicant →
+        s.otherIssueDecisionExists))
+
+theorem rule13_separation_order_requires_application_by_joined_party
+    (s : Rule13SeparationOfThirdPartyIssues)
+    (h : Rule13SeparationOrderCompliant s)
+    (horder : s.courtOrdersSeparation) :
+    s.joinedByThirdPartyNotice ∧ s.applicationForSeparationByJoinedParty :=
+  (h horder).1
+
+/-! Rule 14: member/servant/agent liability in association proceedings,
+    continuation after association-related status changes, and the express
+    Rule 21(4) cross-reference. -/
+
+structure Rule14AssociationMemberExtensionFacts where
+  associationIsDefendant : Prop
+  plaintiffAllegesMemberServantOrAgentLiableForAssociationDebt : Prop
+  associationIsPlaintiff : Prop
+  defendantAllegesMemberServantOrAgentLiableForCosts : Prop
+  personIdentifiedAsMemberServantOrAgent : Prop
+  Form8NoticeDeliveredToPerson : Prop
+  personDeemedPartyWithDefendantRights : Prop
+  statusAverredInPleadingsOrAffidavits : Prop
+  statusOrEstoppelDisputed : Prop
+  courtDeterminesStatusInLimine : Prop
+  associationDissolvedAfterRelevantDate : Prop
+  proceedingsContinueAgainstPersonAllegedUnderSubrule10A : Prop
+  Rule21Subrule4AppliedMutatisMutandis : Prop
+
+def Rule14AssociationMemberExtensionCompliant
+    (a : Rule14AssociationMemberExtensionFacts) : Prop :=
+  ((a.associationIsDefendant ∧
+      a.plaintiffAllegesMemberServantOrAgentLiableForAssociationDebt) ∨
+    (a.associationIsPlaintiff ∧
+      a.defendantAllegesMemberServantOrAgentLiableForCosts)) →
+    (a.personIdentifiedAsMemberServantOrAgent ∧
+      a.Form8NoticeDeliveredToPerson ∧
+      a.personDeemedPartyWithDefendantRights ∧
+      a.statusAverredInPleadingsOrAffidavits ∧
+      (a.statusOrEstoppelDisputed → a.courtDeterminesStatusInLimine))
+
+def Rule14AssociationContinuationCompliant
+    (a : Rule14AssociationMemberExtensionFacts) : Prop :=
+  a.associationDissolvedAfterRelevantDate →
+    a.proceedingsContinueAgainstPersonAllegedUnderSubrule10A
+
+def Rule14Rule21CrossReferenceCompliant
+    (a : Rule14AssociationMemberExtensionFacts) : Prop :=
+  Rule14AssociationMemberExtensionCompliant a →
+    a.Rule21Subrule4AppliedMutatisMutandis
+
+theorem rule14_association_member_liability_requires_form8_and_party_status
+    (a : Rule14AssociationMemberExtensionFacts)
+    (h : Rule14AssociationMemberExtensionCompliant a)
+    (htrigger : (a.associationIsDefendant ∧
+      a.plaintiffAllegesMemberServantOrAgentLiableForAssociationDebt) ∨
+      (a.associationIsPlaintiff ∧
+      a.defendantAllegesMemberServantOrAgentLiableForCosts)) :
+    a.Form8NoticeDeliveredToPerson ∧
+      a.personDeemedPartyWithDefendantRights :=
+  ⟨(h htrigger).2.1, (h htrigger).2.2.1⟩
+
+theorem rule14_disputed_association_member_status_may_be_determined_in_limine
+    (a : Rule14AssociationMemberExtensionFacts)
+    (h : Rule14AssociationMemberExtensionCompliant a)
+    (htrigger : (a.associationIsDefendant ∧
+      a.plaintiffAllegesMemberServantOrAgentLiableForAssociationDebt) ∨
+      (a.associationIsPlaintiff ∧
+      a.defendantAllegesMemberServantOrAgentLiableForCosts))
+    (hdisputed : a.statusOrEstoppelDisputed) :
+    a.courtDeterminesStatusInLimine :=
+  (h htrigger).2.2.2.2 hdisputed
+
+theorem rule14_association_subrule12_carries_rule21_4_procedure
+    (a : Rule14AssociationMemberExtensionFacts)
+    (h : Rule14Rule21CrossReferenceCompliant a)
+    (hcoverage : Rule14AssociationMemberExtensionCompliant a) :
+    a.Rule21Subrule4AppliedMutatisMutandis :=
+  h hcoverage
+
+/-! Batch-level negative checks: the Rule 10–14 gateways are not satisfied by
+    the absence of their source-defined prerequisites. -/
+
+example (j : Rule10JoinderFacts)
+    (h : ¬ j.eachPlaintiffIndividuallyEntitledAgainstSameDefendantSet)
+    (hinvoked : j.plaintiffJoinderInvoked)
+    (hc : Rule10PlaintiffJoinderCompliant j) :
+    False :=
+  h (hc hinvoked).2.1
+
+example (c : Rule11ConsolidationFacts)
+    (h : ¬ c.noticeToAllInterestedParties)
+    (hc : Rule11ConsolidationGateway c) :
+    False :=
+  h hc.2.2.1
+
+example (i : Rule12InterventionFacts)
+    (hnotEntitled : ¬ i.personEntitledToJoinAsPlaintiff)
+    (hnotLiable : ¬ i.personLiableToBeJoinedAsDefendant)
+    (hi : Rule12InterventionGateway i) :
+    False := by
+  rcases hi with hbase | hbase
+  · exact hnotEntitled hbase
+  · exact hnotLiable hbase
+
 end SouthAfricanUniformRules
