@@ -10045,6 +10045,108 @@ theorem rule34_default_enforcement_requires_five_day_notice
 
 
 
+/-! ## Rule 34 — notice, acceptance, enforcement and costs safeguards -/
+
+structure Rule34ComprehensiveSafeguards where
+  noticeGivenToAllParties : Prop
+  noticeStatesUnconditionalOrWithoutPrejudice : Prop
+  noticeStatesAllOrPartCostsOfferAndConditions : Prop
+  noticeStatesClaimAndCostsOrClaimOnly : Prop
+  costsDisclaimerMade : Prop
+  reasonsForCostsDisclaimerGiven : Prop
+  actionSetDownOnCostsAlone : Prop
+  accepted : Prop
+  daysFromReceiptOfNoticeToAcceptance : Nat
+  lateAcceptanceWrittenConsentOrCourtOrder : Prop
+  lateAcceptanceConditionsFair : Prop
+  registrarSatisfiedAcceptanceRequirements : Prop
+  registrarHandsOverPowerOfAttorney : Prop
+  failureToPayOrPerformWithinTenDaysAfterAcceptanceNotice : Prop
+  fiveDaysWrittenEnforcementNotice : Prop
+  applicationThroughRegistrarToJudge : Prop
+  applicationIncludesCosts : Prop
+  alternativeNoticeAddressUsed : Prop
+  alternativeAddressNotPostOfficeBoxOrPosteRestante : Prop
+  alternativeAddressWithinTwentyFiveKilometresOfRegistrar : Prop
+  emailAddressAvailable : Prop
+  emailAddressProvided : Prop
+  noticeDeliveredAtEitherPermittedAddress : Prop
+  acceptedOfferNotInSatisfactionOfClaimAndCosts : Prop
+  fiveDaysNoticeBeforeCostsOnlyApplication : Prop
+  costsOnlyApplicationMade : Prop
+  withoutPrejudice : Prop
+  judgmentGiven : Prop
+  offerDisclosedBeforeJudgment : Prop
+  registrarFileContainsWithoutPrejudiceReference : Prop
+  offerBroughtToCourtAfterJudgmentForCosts : Prop
+  costsJudgmentGivenInIgnoranceOfOffer : Prop
+  writtenNoticeToRegistrarWithinFiveDaysOfCostsJudgment : Prop
+  costsQuestionReconsidered : Prop
+  courtCostsDiscretionPreserved : Prop
+  improperDisclosureToJudgeOrCourt : Prop
+  adverseCostsEvenIfDiscloserSuccessful : Prop
+  motionOrReconventionOrRule13Relief : Prop
+
+def Rule34ComprehensiveSafeguardsCompliant
+    (o : Rule34ComprehensiveSafeguards) : Prop :=
+  o.noticeGivenToAllParties ∧
+  o.noticeStatesUnconditionalOrWithoutPrejudice ∧
+  o.noticeStatesAllOrPartCostsOfferAndConditions ∧
+  o.noticeStatesClaimAndCostsOrClaimOnly ∧
+  (o.costsDisclaimerMade →
+    (o.reasonsForCostsDisclaimerGiven ∧ o.actionSetDownOnCostsAlone)) ∧
+  (o.accepted →
+    (o.daysFromReceiptOfNoticeToAcceptance ≤ 15 ∨
+      (o.lateAcceptanceWrittenConsentOrCourtOrder ∧ o.lateAcceptanceConditionsFair))) ∧
+  (o.registrarSatisfiedAcceptanceRequirements → o.registrarHandsOverPowerOfAttorney) ∧
+  (o.failureToPayOrPerformWithinTenDaysAfterAcceptanceNotice →
+    (o.fiveDaysWrittenEnforcementNotice ∧ o.applicationThroughRegistrarToJudge ∧
+      o.applicationIncludesCosts)) ∧
+  (o.alternativeNoticeAddressUsed →
+    (o.alternativeAddressNotPostOfficeBoxOrPosteRestante ∧
+      o.alternativeAddressWithinTwentyFiveKilometresOfRegistrar ∧
+      (¬ o.emailAddressAvailable ∨ o.emailAddressProvided) ∧
+      o.noticeDeliveredAtEitherPermittedAddress)) ∧
+  (o.acceptedOfferNotInSatisfactionOfClaimAndCosts →
+    (o.fiveDaysNoticeBeforeCostsOnlyApplication → o.costsOnlyApplicationMade)) ∧
+  (o.withoutPrejudice ∧ ¬ o.judgmentGiven →
+    (¬ o.offerDisclosedBeforeJudgment ∧
+      ¬ o.registrarFileContainsWithoutPrejudiceReference)) ∧
+  (o.offerBroughtToCourtAfterJudgmentForCosts →
+    (o.judgmentGiven ∧ o.withoutPrejudice)) ∧
+  (o.costsJudgmentGivenInIgnoranceOfOffer ∧
+    o.writtenNoticeToRegistrarWithinFiveDaysOfCostsJudgment →
+      (o.costsQuestionReconsidered ∧ o.courtCostsDiscretionPreserved)) ∧
+  (o.improperDisclosureToJudgeOrCourt →
+    o.adverseCostsEvenIfDiscloserSuccessful)
+
+theorem rule34_notice_requires_all_parties_and_costs_disclosure
+    (o : Rule34ComprehensiveSafeguards)
+    (h : Rule34ComprehensiveSafeguardsCompliant o) :
+    o.noticeGivenToAllParties ∧
+      o.noticeStatesAllOrPartCostsOfferAndConditions ∧
+      o.noticeStatesClaimAndCostsOrClaimOnly :=
+  ⟨h.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem rule34_late_acceptance_requires_written_consent_or_court_order_and_fair_conditions
+    (o : Rule34ComprehensiveSafeguards)
+    (h : Rule34ComprehensiveSafeguardsCompliant o)
+    (haccepted : o.accepted)
+    (hlate : 15 < o.daysFromReceiptOfNoticeToAcceptance) :
+    o.lateAcceptanceWrittenConsentOrCourtOrder ∧ o.lateAcceptanceConditionsFair := by
+  rcases h.2.2.2.2.2 haccepted with htimely | hconsent
+  · omega
+  · exact hconsent
+
+theorem rule34_without_prejudice_offer_is_not_disclosed_before_judgment
+    (o : Rule34ComprehensiveSafeguards)
+    (h : Rule34ComprehensiveSafeguardsCompliant o)
+    (hwithout : o.withoutPrejudice)
+    (hbefore : ¬ o.judgmentGiven) :
+    ¬ o.offerDisclosedBeforeJudgment ∧
+      ¬ o.registrarFileContainsWithoutPrejudiceReference :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2.2 ⟨hwithout, hbefore⟩
+
 /-! ## Rule 34A — interim payments in personal-injury and death claims -/
 
 structure Rule34AInterimPaymentFacts where
