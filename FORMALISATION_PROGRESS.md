@@ -4054,3 +4054,18 @@ Substantive Lean refinement committed directly to `main`. The Rule 3 compliance 
 
 The Rule remains Partial. This change does not resolve exact time-boundary conventions, historic amendment/source-page proof, or all exceptions. No Rule status was promoted. The provenance declaration inventory is unchanged because only an existing predicate was refined and anonymous `example` witnesses were added; the CI build and guards must still verify this.
 
+
+
+## Integrated Rules 63–65 regression tranche and Rule 66 duplicate-model removal — 30 December 2026
+
+- [x] Re-read Rule 63(1)–(5), Rule 64, Rule 64A, Rule 65 and Rule 66 directly in `Uniform-Rules-of-Court.md:5846–5952`. No source outside the supplied Rules transcription and the repository's already documented Uniform Rules source corpus was used.
+- [x] Added six Rule 63 positive/negative regression witnesses: ordinary recognised route with a compliant no-seal certificate; no-seal route without the certificate; no recognised route; Rule 63(5) two-witness exception with and without its required witness condition; and the Rule 63(2A) overriding Convention route without ordinary subrule (2) place/signature/seal conditions.
+- [x] Corrected a substantive Rule 63 semantic defect. The earlier predicate incorrectly conjoined subrule (2)'s ordinary authentication formalities with subrule (2A). The new disjunction respects the express “Notwithstanding anything in this rule” wording. The Convention authentication and Convention-party origin remain one opaque proposition; no Convention procedures or country-status material has been imported.
+- [x] Added Rule 64 positive/negative witnesses separating the registrar's three-year destruction power from actual authorisation; added a Rule 64A negative witness for the criminal-record class/disposal/30-year trigger; and added Rule 65 positive/negative witnesses for the residence prohibition and compliant cross-Division commissioner route.
+- [x] Removed the weaker duplicate Rule 66 writ model from `RuleSpecificModels.lean`. The canonical `Rule66WritPrescriptionStatus` model remains in `TrialAndRemedialModels.lean`, with the uninterpreted `prescriptionActSection11aIIAllowsExecution` proposition. No Prescription Act test or contents have been imported.
+- [x] Added [`docs/RULE63_AUTHENTICATION_RECONCILIATION.md`](docs/RULE63_AUTHENTICATION_RECONCILIATION.md), mapping each Rule 63 subrule to its model and identifying definition/source gaps.
+- [x] Updated the semantic register, master matrix and source coverage for Rules 63–66. The Lean declaration inventory is now 4,063 after removal of the three duplicate Rule 66 declarations; no Rule or milestone was promoted to Complete.
+- [x] The first two Lean attempts (#52683477922 and #52683554840) failed because the initial Rule 66 test block referred to an identifier not available in the test module. The job logs were inspected; the tests were corrected to use the canonical imported model, then the duplicate weaker model was removed. The final Lean build and unfinished-proof guard passed on `a6417098c6c9a2b2ab8124b040297054a36fd48c` in [run #52684227033](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52684227033).
+- [ ] Regenerate/validate the full declaration line-reference inventory and run the Pages/source-consistency checks against the latest documentation commit.
+- [ ] Complete remaining Rule 63 document-definition typing and source-version proof; exact calendar handling and external opaque dependencies for Rules 64–66 remain open.
+- **Disposition:** Rules 63–66 remain Partial. This is a validated integrated regression tranche and one semantic correction, not completion of M0–M9 or A1–A8.
