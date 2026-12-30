@@ -70,7 +70,7 @@ They have different subrule locations and scopes. The Lean model now has separat
 - Check Rule 45(8)(a) party mapping for each type of lease/security and the registration trigger.
 - Review the interaction between Rule 45(8)(b), liens under (9), third-party real rights under (10), and interpleader under Rule 58.
 - Model custody and sale exceptions in greater depth, including execution-creditor directions, perishables, and any applicable Rule 58 requirements.
-- Review garnishee disputes, third-party interests, costs, cession and withdrawal remedies against case law and practice.
+- Review garnishee disputes, third-party interests, costs, cession and withdrawal remedies only against the Rule 45 text and source material already included directly in the repository's Uniform Rules source documentation; do not import case law or practice commentary.
 - Complete independent practitioner review and retain Rule 45 as **Partial** until then.
 
 ## 7. Source references
