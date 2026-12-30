@@ -3775,7 +3775,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Made the Form 11 discovery affidavit explicitly sworn, in addition to the 20-day/court-ordered period and separate held/objected/formerly-held schedules.
 - [x] Corrected the Form 15 pleading-reference notice to distinguish the three statutory response routes: inspection/copy; written objection with grounds within 10 days; or sworn non-possession statement within 10 days with known whereabouts.
 - [x] Added theorem-level checks for sworn Form 11 and existence of a defined Form 15 response route.
-- [x] Reconciled provenance to **3,822 declarations across 339 module/section groups**.
+- [x] Reconciled provenance to **3,825 declarations across 340 module/section groups**.
 - [ ] Add negative witnesses for missing relevance, possession/control, copies/tapes, oath, each affidavit schedule, privilege exclusions and the bundle description rule.
 - [ ] Add exact-day and late-day fixtures for 20-day discovery, 10-day further-discovery/Form 15 responses, 5-day Form 13/14 inspection, 15-day trial particulars and 10-day admission.
 - [ ] Test non-disclosure consequences, court leave, court-ordered production, compliance/dismissal/strike-out discretion, and third-party/RAF/cessionary routes.
@@ -3791,7 +3791,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added a distinct second-and-final medical examination gateway, requiring a prior examination and that further examination be necessary or desirable for full information.
 - [x] Added the death-damages claimant examination route where the claimant's health is alleged relevant and an examination is requested.
 - [x] Added a property inspection/examination model with relevant condition, notice at any stage, possession/control or reliance, a maximum 10-day availability period, and prejudice/judge-dispute conditions.
-- [x] Reconciled provenance to **3,822 declarations across 339 module/section groups**.
+- [x] Reconciled provenance to **3,825 declarations across 340 module/section groups**.
 - [ ] Add exact-day tests for 15-day examination notice, five-day objections, 10-day medical records/property availability, two-month reports, five-day report notice and expert disclosure periods.
 - [ ] Add expense calculations and caps for immobility, attendant, actual lost remuneration and witness-scale expenses; preserve costs-in-cause unless court directs otherwise.
 - [ ] Add negative witnesses for each medical notice field, objection ground/alternative, deemed agreement, judge application, records inability, second/final exam and death-claimant trigger.
@@ -3799,3 +3799,11 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Inspect and formalise Rule 36(9) onward from the permitted source text; current targeted model coverage must not be mistaken for complete Rule 36 coverage.
 - [ ] Complete expert notice/report and joint expert deadline boundary tests and permitted-corpus source/version proof.
 - **Rule 36 remains Partial.** Further examination, death-claimant and property inspection branches are now explicit; remaining subrules, adversarial tests and source proof remain open.
+
+
+## Rule 36 — objection and report precision — 30 December 2026
+
+- [x] Corrected Rule 36(3) objection handling so alternative place/date/time particulars are required only for objections on those grounds, and increased expense particulars only for expense objections.
+- [x] Made the written report and statement of examination results/relevant opinions explicit in Rule 36(8), with theorem-level extraction.
+- [x] Added the corresponding provenance entries; inventory now **3,825 declarations across 340 module/section groups**.
+- [ ] Add independent negative witnesses for each objection category, report content and deadline boundary; complete the outstanding Rule 36 source/version proof.
