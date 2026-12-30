@@ -4958,6 +4958,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 32 and current declaration reconciliation
 
+**Rule/source references:** [Rule 32, supplied source lines 2252–2353](../Uniform-Rules-of-Court.md#L2252-L2353).
+
 **Declarations:** 6
 
 - theorem rule32_application_includes_associated_interest_and_costs_if_claimed (L9869)
@@ -4967,6 +4969,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule32_post_trial_attorney_client_costs_require_refusal_success_and_unreasonable_defence (L9903)
 
 ### lean/CivilActionSequenceModels.lean — Rule 32 and current declaration reconciliation
+
+**Rule/source references:** [Rule 32, supplied source lines 2252–2353](../Uniform-Rules-of-Court.md#L2252-L2353).
 
 **Declarations:** 10
 
