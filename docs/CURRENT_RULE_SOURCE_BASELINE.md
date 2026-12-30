@@ -311,7 +311,7 @@ The Rule 59–61 model refinement uses only the supplied transcription at `Unifo
 Rule 62(4) was explicitly checked against the supplied transcription and is now modelled as a five-day-before-hearing applicant/plaintiff duty to collate, consecutively number and secure the documents, and prepare/deliver a complete index. This source-only refinement does not rely on external material.
 
 
-Rule 63 source-to-model refinement: subrules (2)/(2A) deemed-sufficient authentication routes are separated from subrule (4)'s discretionary actual-signature acceptance. No-seal certification and the source's Swaziland/two-witness magistrates-court power-of-attorney exception are expressly represented. Source restricted to `Uniform-Rules-of-Court.md:5846–5915`.
+Rule 63 source-to-model refinement: Rule 63(1)'s document-kind taxonomy is typed, including the exclusion for affidavits and solemn/attested declarations purporting to have been made before a section 8 officer; the Act's officer definition remains opaque. Subrules (2)/(2A) deemed-sufficient routes are separated, and the Convention route does not bypass the Rule 63(1) definition. Subrule (4)'s discretionary actual-signature acceptance is restricted to documents executed outside the Republic for use within it. No-seal certification and the source's Swaziland/two-witness magistrates-court power-of-attorney exception are expressly represented. Source restricted to `Uniform-Rules-of-Court.md:5846–5915`.
 
 
 Rules 64/64A are now modelled directly from `Uniform-Rules-of-Court.md:5916–5930`: Rule 64's discretionary authorisation is separated from eligibility, and Rule 64A's mandatory transfer is limited to criminal minutes of evidence and proceedings 30 years after disposal. No external source added.
