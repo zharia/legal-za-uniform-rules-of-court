@@ -20142,7 +20142,8 @@ example (a : Rule3AAdvocateAdmission)
     (h : ¬ a.verifierAffidavitStatesApplicantMatchesIdentityDocument) :
     ¬ Rule3AInitialApplicationCompliant a := by
   intro hCompliant
-  exact h (hCompliant.2.2.2.2.2.2.2.2.2.2.1)
+  rcases hCompliant with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hMatches, _, _, _, _, _, _, _⟩
+  exact h hMatches
 
 example (a : Rule3AAdvocateAdmission)
     (h : ¬ a.oathUndertakesFaithfulnessToRepublic)
