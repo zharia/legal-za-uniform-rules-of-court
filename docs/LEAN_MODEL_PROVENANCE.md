@@ -1884,6 +1884,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule66WritPrescriptionStatus (L2635)
 - def Rule66ExecutionWithoutRenewalPermitted (L2640)
 - theorem rule66_unsatisfied_judgment_writ_remains_executable_without_renewal (L2645)
+**Proof boundary:** the Rule 66 model treats the express Prescription Act s 11(a)(ii) reference as the uninterpreted proposition `prescriptionActSection11aIIAllowsExecution`. No Prescription Act text, limitation period, interruption rule or case-law interpretation is imported. The referenced Act's substantive test remains unresolved unless its text is already included directly in the permitted Uniform Rules source documentation.
 ### lean/TrialAndRemedialModels.lean — Rule 67A — costs
 **Declarations:** 2  
 **Rule/source references:** [Rule 67A, source line 5979](../Uniform-Rules-of-Court.md#L5979)
