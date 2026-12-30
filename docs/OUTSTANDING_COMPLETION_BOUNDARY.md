@@ -1,6 +1,6 @@
 # Current execution checkpoint and binding instructions — 30 December 2026
 
-**Latest validated Lean head:** `514eb78304ea684f068614766bab5af1d89908ee`; [full Lean build and unfinished-proof guard passed in run #52679340196](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52679340196). This is a successful implementation check, not a legal-completeness finding.
+**Latest validated Lean head:** `924329a9498252999d770d8083fd3f3bf9f28824`; [full Lean build and unfinished-proof guard passed in run #52680757944](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52680757944). This is a successful implementation check, not a legal-completeness finding.
 
 **Latest completed Pages/provenance check:** [run #52679637803](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52679637803) passed for commit `1419e684e33491d2215bcd2b2b28b79bd3c7c8d9`. Subsequent documentation commits are undergoing Pages checks; do not treat a queued or running check as passed.
 
