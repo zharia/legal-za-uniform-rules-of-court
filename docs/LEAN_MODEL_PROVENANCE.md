@@ -5008,7 +5008,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 34 comprehensive safeguards
 
-**Rule/source references:** [Rule 34, supplied source lines 2397–2477](../Uniform-Rules-of-Court.md#L2397-L2477).
+**Rule/source references:** [Rule 34, supplied source lines 2398–2490](../Uniform-Rules-of-Court.md#L2397-L2477).
 
 **Proof boundary:** covers the notice content, acceptance, enforcement, alternate notice-address, without-prejudice, costs and disclosure-sanction conditions directly stated in Rule 34.
 
@@ -5017,5 +5017,5 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule34ComprehensiveSafeguards (L10050)
 - def Rule34ComprehensiveSafeguardsCompliant (L10090)
 - theorem rule34_notice_requires_all_parties_and_costs_disclosure (L10124)
-- theorem rule34_late_acceptance_requires_written_consent_or_court_order_and_fair_conditions (L10132)
-- theorem rule34_without_prejudice_offer_is_not_disclosed_before_judgment (L10142)
+- theorem rule34_late_acceptance_requires_written_consent_or_court_order_and_fair_conditions (L10133)
+- theorem rule34_without_prejudice_offer_is_not_disclosed_before_judgment (L10144)
