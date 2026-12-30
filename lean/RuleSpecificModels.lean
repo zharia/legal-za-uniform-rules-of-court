@@ -10874,7 +10874,10 @@ structure Rule40IndigentApplication where
   attorneyInquiresIntoMeansAndMerits : Prop
   attorneySatisfiedMayProperlyAssist : Prop
   registrarNominatesWillingAdvocate : Prop
+  practitionerBecomesUnableToAct : Prop
+  registrarMayNominateReplacementPractitioner : Prop
   advocateAndAttorneyActGratuitously : Prop
+  signedStatementOfGratuitousRepresentationFiled : Prop
   certificateOfProbabilisCausaFiled : Prop
   processAndDocumentsAcceptedWithoutOfficeFees : Prop
   pleadingsAndProcessHeadedIndigent : Prop
@@ -10913,7 +10916,11 @@ def Rule40FinancialQualificationCompliant (a : Rule40IndigentApplication) : Prop
 
 def Rule40PractitionerAppointmentCompliant (a : Rule40IndigentApplication) : Prop :=
   a.attorneyInquiresIntoMeansAndMerits ∧ a.attorneySatisfiedMayProperlyAssist ∧
-    a.registrarNominatesWillingAdvocate ∧ a.advocateAndAttorneyActGratuitously ∧
+    a.registrarNominatesWillingAdvocate ∧
+    (a.practitionerBecomesUnableToAct →
+      a.registrarMayNominateReplacementPractitioner) ∧
+    a.advocateAndAttorneyActGratuitously ∧
+    a.signedStatementOfGratuitousRepresentationFiled ∧
     a.certificateOfProbabilisCausaFiled
 
 def Rule40FreeProcessAndControl (a : Rule40IndigentApplication) : Prop :=
@@ -10937,6 +10944,7 @@ theorem rule40_continuation_requires_changed_circumstances_and_notice
 
 structure Rule40OpponentChallenge where
   indigentProcessUsed : Prop
+  opponentMayApplyAtAnyTime : Prop
   opponentAppliesOnNotice : Prop
   courtDismissesClaimOrDefence : Prop
   courtDebarsContinuationAsIndigent : Prop
@@ -10945,7 +10953,8 @@ structure Rule40OpponentChallenge where
 def Rule40OpponentChallengeCompliant (c : Rule40OpponentChallenge) : Prop :=
   (c.courtDismissesClaimOrDefence ∨ c.courtDebarsContinuationAsIndigent ∨
     c.courtMakesCostsOrder) →
-      (c.indigentProcessUsed ∧ c.opponentAppliesOnNotice)
+      (c.indigentProcessUsed ∧ c.opponentMayApplyAtAnyTime ∧
+        c.opponentAppliesOnNotice)
 
 theorem rule40_opponent_remedy_requires_application_on_notice
     (c : Rule40OpponentChallenge)
