@@ -13001,67 +13001,67 @@ example : Rule45GarnisheePartDisputeRemedy
        garnisheeDisputesPartOnly := True
        admittedPart := True
        courtMayOrderExecutionForAdmittedPart := True } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheePartDisputeRemedy, rule45GarnisheeDefault]
+  simp [Rule45GarnisheePartDisputeRemedy]
 
 example : ¬ Rule45GarnisheePartDisputeRemedy
     ({ rule45GarnisheeDefault with
        garnisheeDisputesPartOnly := True
        admittedPart := True
        courtMayOrderExecutionForAdmittedPart := False } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheePartDisputeRemedy, rule45GarnisheeDefault]
+  simp [Rule45GarnisheePartDisputeRemedy]
 
 example : Rule45GarnisheeNoAdmissionRemedy
     ({ rule45GarnisheeDefault with
        garnisheeDisputesPartOnly := True
        noPartAdmitted := True
        courtMayOrderIssueTriedOrOtherJustOrder := True } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeNoAdmissionRemedy, rule45GarnisheeDefault]
+  simp [Rule45GarnisheeNoAdmissionRemedy]
 
 example : Rule45GarnisheeCostsWithinCourtDiscretion
     ({ rule45GarnisheeDefault with
        courtRetainsDiscretionOverApplicationAndRelatedCosts := True } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeCostsWithinCourtDiscretion, rule45GarnisheeDefault]
+  simp [Rule45GarnisheeCostsWithinCourtDiscretion]
 
 example : Rule45GarnisheeAlternativeDispositionPower
     ({ rule45GarnisheeDefault with
        sheriffConsidersProceedingsDisproportionate := True
        sheriffMaySellDebtByAuction := True } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeAlternativeDispositionPower, rule45GarnisheeDefault]
+  simp [Rule45GarnisheeAlternativeDispositionPower]
 
 example : Rule45GarnisheeAlternativeDispositionPower
     ({ rule45GarnisheeDefault with
        sheriffConsidersProceedingsDisproportionate := True
        sheriffMayCedeDebtAtNominalValue := True
        judgmentCreditorConsentsToCession := True } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeAlternativeDispositionPower, rule45GarnisheeDefault]
+  simp [Rule45GarnisheeAlternativeDispositionPower]
 
 example : ¬ Rule45GarnisheeAlternativeDispositionPower
     ({ rule45GarnisheeDefault with
        sheriffConsidersProceedingsDisproportionate := True
        sheriffMayCedeDebtAtNominalValue := True
        judgmentCreditorConsentsToCession := False } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeAlternativeDispositionPower, rule45GarnisheeDefault]
+  simp [Rule45GarnisheeAlternativeDispositionPower]
 
 example : Rule45GarnisheeSafeguards
     ({ rule45GarnisheeDefault with
        thirdPartyCessionPreferenceOrRetentionPreserved := True
        writAndIncidentalCostsPaid := True
        writWithdrawn := True } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeSafeguards, rule45GarnisheeDefault]
+  simp [Rule45GarnisheeSafeguards]
 
 example : ¬ Rule45GarnisheeSafeguards
     ({ rule45GarnisheeDefault with
        thirdPartyCessionPreferenceOrRetentionPreserved := False
        writAndIncidentalCostsPaid := True
        writWithdrawn := True } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeSafeguards, rule45GarnisheeDefault]
+  simp [Rule45GarnisheeSafeguards]
 
 example : ¬ Rule45GarnisheeSafeguards
     ({ rule45GarnisheeDefault with
        thirdPartyCessionPreferenceOrRetentionPreserved := True
        writAndIncidentalCostsPaid := True
        writWithdrawn := False } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeSafeguards, rule45GarnisheeDefault]
+  simp [Rule45GarnisheeSafeguards]
 
 /-! ## Rule 45 — security undertakings, custody, distribution and third-party rights -/
 
@@ -25744,6 +25744,9 @@ end SouthAfricanUniformRules
 
 /-! ## Rule 46A primary-residence, reserve-price and condonation regressions -/
 
+namespace SouthAfricanUniformRules
+
+
 example : Rule46APrimaryResidenceOrderPermitted
     ({ rule46AResidentialExecutionDefault with
        residentialImmovableProperty := True
@@ -25852,6 +25855,8 @@ example : ¬ Rule46ACondonationPermitted
        courtCondonesLateRespondentAffidavit := True
        courtMayCondoneLateRespondentAffidavit := True } : Rule46AResidentialExecution) := by
   simp [Rule46ACondonationPermitted, rule46AResidentialExecutionDefault]
+
+end SouthAfricanUniformRules
 
 /-! ## Rule 46(4)(a) — sheriff entry to inspect improvements and locksmith limit -/
 
