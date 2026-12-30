@@ -717,7 +717,9 @@ example : ¬ ValidRule37BArchiveTrigger
    at the foreign place, signed by the authenticator, and sealed or supported
    by the prescribed no-seal certificate. -/
 example : Rule63AuthenticationSufficient
-    ({ executedOutsideRepublic := True
+    ({ documentKind := .otherWriting
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := True
        foreignDocumentForUseInRepublic := True
        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := True
        authenticatedByRecognisedUkConsularOfficer := False
@@ -738,7 +740,9 @@ example : Rule63AuthenticationSufficient
   simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
 
 example : ¬ Rule63AuthenticationSufficient
-    ({ executedOutsideRepublic := True
+    ({ documentKind := .otherWriting
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := True
        foreignDocumentForUseInRepublic := True
        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := True
        authenticatedByRecognisedUkConsularOfficer := False
@@ -759,7 +763,9 @@ example : ¬ Rule63AuthenticationSufficient
   simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
 
 example : ¬ Rule63AuthenticationSufficient
-    ({ executedOutsideRepublic := True
+    ({ documentKind := .otherWriting
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := True
        foreignDocumentForUseInRepublic := True
        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
        authenticatedByRecognisedUkConsularOfficer := False
@@ -780,7 +786,9 @@ example : ¬ Rule63AuthenticationSufficient
   simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
 
 example : Rule63MagistratesPowerOfAttorneyExemption
-    ({ executedOutsideRepublic := True
+    ({ documentKind := .powerOfAttorney
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := True
        foreignDocumentForUseInRepublic := True
        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
        authenticatedByRecognisedUkConsularOfficer := False
@@ -801,7 +809,9 @@ example : Rule63MagistratesPowerOfAttorneyExemption
   simp [Rule63MagistratesPowerOfAttorneyExemption]
 
 example : ¬ Rule63MagistratesPowerOfAttorneyExemption
-    ({ executedOutsideRepublic := True
+    ({ documentKind := .powerOfAttorney
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := True
        foreignDocumentForUseInRepublic := True
        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
        authenticatedByRecognisedUkConsularOfficer := False
@@ -820,6 +830,52 @@ example : ¬ Rule63MagistratesPowerOfAttorneyExemption
        dulySignedAndAttestedByTwoCompetentWitnesses := False } :
        Rule63ForeignDocumentAuthentication) := by
   simp [Rule63MagistratesPowerOfAttorneyExemption]
+
+example : ¬ Rule63MagistratesPowerOfAttorneyExemption
+    ({ documentKind := .otherWriting
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := False
+       authenticatorSignsAuthentication := False
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := False
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := False
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := True
+       dulySignedAndAttestedByTwoCompetentWitnesses := True } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63MagistratesPowerOfAttorneyExemption]
+
+example : ¬ Rule63CourtOrPublicOfficeAcceptancePower
+    ({ documentKind := .affidavit
+       purportsMadeBeforeSection8Officer := True
+       executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := False
+       authenticatorSignsAuthentication := False
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := False
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := True
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63CourtOrPublicOfficeAcceptancePower, Rule63DocumentDefinitionCompliant]
 
 /- Rule 64: the three-year threshold and the undisposed/non-withdrawn
    conditions confer a power; they do not compel its exercise. -/
