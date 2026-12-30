@@ -535,7 +535,9 @@ def Rule3RegistrarOfficeHoursCompliant
         h.within0900To1300 ∨ h.within1400To1500) ∧
   (h.registrarAcceptsOutsideOrdinaryHours →
     (h.exceptionalCircumstances ∨ h.judgeDirectsAcceptance)) ∧
-  (h.judgeDirectsAcceptance → h.registrarAcceptsWhenDirectedByJudge)
+  (h.judgeDirectsAcceptance →
+    (h.task ≠ .ordinaryOfficeBusiness ∧
+      h.registrarAcceptsWhenDirectedByJudge))
 
 theorem rule2_term_notice_requires_gazette_and_registrar_board_copy
     (n : Rule2TermNotice)
@@ -571,6 +573,29 @@ theorem rule3_judge_direction_requires_registrar_acceptance
     (hjudge : h.judgeDirectsAcceptance) :
     h.registrarAcceptsWhenDirectedByJudge :=
   hh.2.2 hjudge
+
+/-- A judge's mandatory-acceptance direction in Rule 3 is confined to the
+    specified process/document acceptance function; it is not a general
+    direction to keep every category of registrar office business open. -/
+example (h : Rule3RegistrarOfficeHours)
+    (hh : Rule3RegistrarOfficeHoursCompliant h)
+    (hjudge : h.judgeDirectsAcceptance)
+    (hordinary : h.task = .ordinaryOfficeBusiness) : False := by
+  exact (hh.2.2 hjudge).1 hordinary
+
+/-- The directed-acceptance route remains available for issuing process or
+    filing documents, including outside ordinary office hours. -/
+example : Rule3RegistrarOfficeHoursCompliant
+    { task := .issueProcessOrFileOtherDocument
+      saturdaySundayOrPublicHoliday := False
+      within0900To1300 := True
+      within1400To1600 := False
+      within1400To1500 := True
+      registrarAcceptsOutsideOrdinaryHours := True
+      exceptionalCircumstances := False
+      judgeDirectsAcceptance := True
+      registrarAcceptsWhenDirectedByJudge := True } := by
+  simp [Rule3RegistrarOfficeHoursCompliant]
 
 def Rule1CourtDayRequirement (t : TimeRequirement) : Prop :=
   t.unit = .courtDays ∨ t.unit = .clearCourtDays
