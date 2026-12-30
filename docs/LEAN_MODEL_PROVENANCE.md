@@ -3759,7 +3759,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule45GarnisheeAlternativeDispositionPower (L12935)
 - def Rule45GarnisheeSafeguards (L12940)
 - def rule45GarnisheeDefault (L12946)
-- def rule45MovableDistributionDefault (L13540)
+- def rule45MovableDistributionDefault (L13382)
 - theorem rule45_garnishee_attachment_requires_creditor_request_and_notice (L12975)
 - theorem rule45_garnishee_default_requires_sheriff_notification (L12981)
 - theorem rule45_garnishee_no_dispute_or_nonappearance_enables_execution_power (L12988)
