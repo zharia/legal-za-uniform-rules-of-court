@@ -1364,17 +1364,17 @@ theorem rule35_silence_after_ten_day_notice_allows_production_without_further_pr
     (hnotice : a.admissionNoticeDelivered)
     (hperiod : a.daysAfterNotice = 10)
     (hresponse : a.response = .noResponseWithinTenDays) :
-    a.noticeGiverMayProduceWithoutFurtherProof := by
+    a.daysAfterNotice = 10 ∧ a.noticeGiverMayProduceWithoutFurtherProof := by
   have h' := h hnotice
   simp [Rule35DocumentAdmissionEffect, hresponse] at h'
-  exact h'.2
+  exact ⟨hperiod, h'.2⟩
 
 theorem rule35_express_non_admission_requires_proof_but_preserves_costs_discretion
     (a : Rule35DocumentAdmission)
     (h : Rule35DocumentAdmissionEffect a)
     (hnotice : a.admissionNoticeDelivered)
     (hresponse : a.response = .expresslyNotAdmitted) :
-    a.documentMustBeProvedAtHearing ∧
+    a.daysAfterNotice ≤ 10 ∧ a.documentMustBeProvedAtHearing ∧
       a.courtMayOrderCostsOfProofAgainstRecipient := by
   have h' := h hnotice
   simp [Rule35DocumentAdmissionEffect, hresponse] at h'
@@ -1525,21 +1525,21 @@ theorem rule36_plan_silence_after_ten_day_notice_admits_on_mere_production
     (h : Rule36PlanAdmissionEffect p)
     (hnotice : p.noticeDelivered)
     (hresponse : p.response = .noResponseWithinTenDays) :
-    p.admissibleOnMereProduction := by
+    10 ≤ p.daysAfterNoticeToAdmit ∧ p.admissibleOnMereProduction := by
   have h' := h hnotice
   simp [Rule36PlanAdmissionEffect, hresponse] at h'
-  exact h'.2.2.2.2
+  exact h'.2.2.2
 
 theorem rule36_express_non_admission_allows_proof_and_discretionary_costs
     (p : Rule36PlanAdmission)
     (h : Rule36PlanAdmissionEffect p)
     (hnotice : p.noticeDelivered)
     (hresponse : p.response = .expresslyNotAdmitted) :
-    p.mayBeProvedAtHearing ∧
+    p.daysAfterNoticeToAdmit ≤ 10 ∧ p.mayBeProvedAtHearing ∧
       p.courtMayOrderCostsOfProofAgainstRecipient := by
   have h' := h hnotice
   simp [Rule36PlanAdmissionEffect, hresponse] at h'
-  exact h'.2.2.2.2
+  exact h'.2.2.2
 
 
 /-! ### Rule 30A: notice and ten-day opportunity to cure non-compliance -/
