@@ -3652,20 +3652,20 @@ def ValidRule40PractitionerWithdrawal
     (w.seeksToWithdrawSettleCompromiseOrDiscontinueAssistance ∧
       w.judgeGrantsLeave))
 
-structure Rule40OpponentChallenge where
+structure Rule40LegacyOpponentChallenge where
   opponentOfIndigentLitigant : Prop
   applicationOnNotice : Prop
   applicationAtAnyStage : Prop
   seeksDismissalOrDebarringFromIndigentStatus : Prop
   courtMakesFitOrderIncludingCosts : Prop
 
-def Rule40OpponentMayChallenge (c : Rule40OpponentChallenge) : Prop :=
+def Rule40LegacyOpponentMayChallenge (c : Rule40LegacyOpponentChallenge) : Prop :=
   c.opponentOfIndigentLitigant ∧ c.applicationOnNotice ∧
   c.applicationAtAnyStage ∧ c.seeksDismissalOrDebarringFromIndigentStatus
 
-def ValidRule40OpponentChallenge (c : Rule40OpponentChallenge) : Prop :=
+def ValidRule40LegacyOpponentChallenge (c : Rule40LegacyOpponentChallenge) : Prop :=
   c.courtMakesFitOrderIncludingCosts →
-    Rule40OpponentMayChallenge c
+    Rule40LegacyOpponentMayChallenge c
 
 structure Rule40GratuitousRepresentationStatement where
   attorneyAndAdvocateSignStatement : Prop
@@ -3713,7 +3713,7 @@ def ValidRule40IndigentRecordHeading (h : Rule40IndigentRecordHeading) : Prop :=
   h.pleadingsHeadedAsIndigent ∧ h.processHeadedAsIndigent ∧
   h.documentsHeadedAsIndigent
 
-structure Rule40CostsDistribution where
+structure Rule40LegacyCostsDistribution where
   indigentLitigantAwardedCosts : Prop
   attorneyIncludesOrdinaryFeesAndDisbursementsInBill : Prop
   costsReceivedInWholeOrPart : Prop
@@ -3722,11 +3722,11 @@ structure Rule40CostsDistribution where
   fundsInsufficientForFullPractitionerFees : Prop
   proRataIfInsufficientFunds : Prop
 
-def Rule40AttorneyMayIncludeOrdinaryFeesAndDisbursements
-    (c : Rule40CostsDistribution) : Prop :=
+def Rule40LegacyAttorneyMayIncludeOrdinaryFeesAndDisbursements
+    (c : Rule40LegacyCostsDistribution) : Prop :=
   c.indigentLitigantAwardedCosts
 
-def ValidRule40CostsDistribution (c : Rule40CostsDistribution) : Prop :=
+def ValidRule40LegacyCostsDistribution (c : Rule40LegacyCostsDistribution) : Prop :=
   (c.attorneyIncludesOrdinaryFeesAndDisbursementsInBill →
     c.indigentLitigantAwardedCosts) ∧
   (c.indigentLitigantAwardedCosts ∧ c.costsReceivedInWholeOrPart →
@@ -4103,35 +4103,35 @@ example : ¬ ValidRule40RosterRotation
        referralsMadeAsFarAsPossibleInRotation := False } : Rule40RosterRotation) := by
   simp [ValidRule40RosterRotation]
 
-example : ValidRule40CostsDistribution
+example : ValidRule40LegacyCostsDistribution
     ({ indigentLitigantAwardedCosts := True
        attorneyIncludesOrdinaryFeesAndDisbursementsInBill := False
        costsReceivedInWholeOrPart := True
        sheriffServiceAndExecutionChargesPaidFirst := True
        attorneyAndAdvocateTaxedFeesPaidNext := True
        fundsInsufficientForFullPractitionerFees := False
-       proRataIfInsufficientFunds := False } : Rule40CostsDistribution) := by
-  simp [ValidRule40CostsDistribution]
+       proRataIfInsufficientFunds := False } : Rule40LegacyCostsDistribution) := by
+  simp [ValidRule40LegacyCostsDistribution]
 
-example : ¬ ValidRule40CostsDistribution
+example : ¬ ValidRule40LegacyCostsDistribution
     ({ indigentLitigantAwardedCosts := True
        attorneyIncludesOrdinaryFeesAndDisbursementsInBill := False
        costsReceivedInWholeOrPart := True
        sheriffServiceAndExecutionChargesPaidFirst := False
        attorneyAndAdvocateTaxedFeesPaidNext := True
        fundsInsufficientForFullPractitionerFees := False
-       proRataIfInsufficientFunds := False } : Rule40CostsDistribution) := by
-  simp [ValidRule40CostsDistribution]
+       proRataIfInsufficientFunds := False } : Rule40LegacyCostsDistribution) := by
+  simp [ValidRule40LegacyCostsDistribution]
 
-example : ¬ ValidRule40CostsDistribution
+example : ¬ ValidRule40LegacyCostsDistribution
     ({ indigentLitigantAwardedCosts := True
        attorneyIncludesOrdinaryFeesAndDisbursementsInBill := False
        costsReceivedInWholeOrPart := False
        sheriffServiceAndExecutionChargesPaidFirst := False
        attorneyAndAdvocateTaxedFeesPaidNext := False
        fundsInsufficientForFullPractitionerFees := True
-       proRataIfInsufficientFunds := False } : Rule40CostsDistribution) := by
-  simp [ValidRule40CostsDistribution]
+       proRataIfInsufficientFunds := False } : Rule40LegacyCostsDistribution) := by
+  simp [ValidRule40LegacyCostsDistribution]
 
 end SouthAfricanUniformRules
 
@@ -4242,21 +4242,21 @@ example : ¬ ValidRule40PractitionerWithdrawal
        judgeDirectsSubstitutePractitioner := False } : Rule40PractitionerWithdrawal) := by
   simp [ValidRule40PractitionerWithdrawal]
 
-example : ValidRule40OpponentChallenge
+example : ValidRule40LegacyOpponentChallenge
     ({ opponentOfIndigentLitigant := True
        applicationOnNotice := True
        applicationAtAnyStage := True
        seeksDismissalOrDebarringFromIndigentStatus := True
-       courtMakesFitOrderIncludingCosts := False } : Rule40OpponentChallenge) := by
-  simp [ValidRule40OpponentChallenge]
+       courtMakesFitOrderIncludingCosts := False } : Rule40LegacyOpponentChallenge) := by
+  simp [ValidRule40LegacyOpponentChallenge]
 
-example : ¬ ValidRule40OpponentChallenge
+example : ¬ ValidRule40LegacyOpponentChallenge
     ({ opponentOfIndigentLitigant := False
        applicationOnNotice := False
        applicationAtAnyStage := False
        seeksDismissalOrDebarringFromIndigentStatus := False
-       courtMakesFitOrderIncludingCosts := True } : Rule40OpponentChallenge) := by
-  simp [ValidRule40OpponentChallenge, Rule40OpponentMayChallenge]
+       courtMakesFitOrderIncludingCosts := True } : Rule40LegacyOpponentChallenge) := by
+  simp [ValidRule40LegacyOpponentChallenge, Rule40LegacyOpponentMayChallenge]
 
 end SouthAfricanUniformRules
 
