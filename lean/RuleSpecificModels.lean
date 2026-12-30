@@ -10219,6 +10219,79 @@ theorem rule34a_withdrawal_requires_court_consent
 
 
 
+/-! ## Rule 34A — further applications, quantitative cap and final adjustment -/
+
+structure Rule34AFurtherApplication where
+  previousApplicationGrantedOrRefused : Prop
+  furtherApplicationMade : Prop
+  goodCauseShown : Prop
+
+def Rule34AFurtherApplicationPermitted (a : Rule34AFurtherApplication) : Prop :=
+  a.furtherApplicationMade →
+    (a.previousApplicationGrantedOrRefused ∧ a.goodCauseShown)
+
+theorem rule34a_further_application_requires_good_cause
+    (a : Rule34AFurtherApplication)
+    (h : Rule34AFurtherApplicationPermitted a)
+    (hfurther : a.furtherApplicationMade) :
+    a.goodCauseShown :=
+  (h hfurther).2
+
+structure Rule34AQuantifiedPayment where
+  interimPaymentOrdered : Prop
+  likelyRecoverableDamages : Nat
+  reasonableProportionCap : Nat
+  interimPaymentAmount : Nat
+  contributoryNegligenceConsidered : Prop
+  setoffConsidered : Prop
+  counterclaimConsidered : Prop
+  courtConsidersAmountJust : Prop
+
+def Rule34AQuantifiedPaymentCompliant (p : Rule34AQuantifiedPayment) : Prop :=
+  p.interimPaymentOrdered →
+    (p.courtConsidersAmountJust ∧
+      p.contributoryNegligenceConsidered ∧ p.setoffConsidered ∧
+      p.counterclaimConsidered ∧
+      p.interimPaymentAmount ≤ p.reasonableProportionCap ∧
+      p.reasonableProportionCap ≤ p.likelyRecoverableDamages)
+
+theorem rule34a_interim_payment_must_not_exceed_reasonable_proportion_cap
+    (p : Rule34AQuantifiedPayment)
+    (h : Rule34AQuantifiedPaymentCompliant p)
+    (hordered : p.interimPaymentOrdered) :
+    p.interimPaymentAmount ≤ p.reasonableProportionCap ∧
+      p.reasonableProportionCap ≤ p.likelyRecoverableDamages :=
+  (h hordered).2.2.2.2
+
+structure Rule34AFinalAdjustment where
+  interimPaymentOrderedOrMade : Prop
+  courtMakesFinalOrInterlocutoryAdjustmentOrder : Prop
+  plaintiffRepaysAllOrPart : Prop
+  paymentVariedOrDischarged : Prop
+  anotherDefendantPaysContributionOrIndemnity : Prop
+  recoveryRelatesToClaimOrRemedy : Prop
+  paymentPaidInFullToPlaintiff : Prop
+  courtOrdersDifferentPaymentTreatment : Prop
+  furtherProcedureOrEarlyTrialDirected : Prop
+  claimInReconvention : Prop
+
+def Rule34AFinalAdjustmentCompliant (a : Rule34AFinalAdjustment) : Prop :=
+  (a.plaintiffRepaysAllOrPart ∨ a.paymentVariedOrDischarged ∨
+    a.anotherDefendantPaysContributionOrIndemnity →
+      (a.interimPaymentOrderedOrMade ∧
+        a.courtMakesFinalOrInterlocutoryAdjustmentOrder)) ∧
+  (a.anotherDefendantPaysContributionOrIndemnity →
+    a.recoveryRelatesToClaimOrRemedy) ∧
+  (a.paymentPaidInFullToPlaintiff ∨ a.courtOrdersDifferentPaymentTreatment)
+
+theorem rule34a_adjustment_requires_prior_payment_or_order_and_court_order
+    (a : Rule34AFinalAdjustment)
+    (h : Rule34AFinalAdjustmentCompliant a)
+    (hadjustment : a.plaintiffRepaysAllOrPart ∨
+      a.paymentVariedOrDischarged ∨ a.anotherDefendantPaysContributionOrIndemnity) :
+    a.interimPaymentOrderedOrMade ∧ a.courtMakesFinalOrInterlocutoryAdjustmentOrder :=
+  h.1 hadjustment
+
 /-! ## Rule 36 — medical/property examination and expert evidence -/
 
 structure Rule36MedicalExaminationNotice where
