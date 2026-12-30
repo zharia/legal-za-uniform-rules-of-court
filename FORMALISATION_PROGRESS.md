@@ -1,5 +1,34 @@
 # Integrated multi-Rule execution checkpoint — 30 December 2026
 
+**Latest validated Lean head:** `a967853f2d3fa42e5b1545102205968cbf2f1461`; [full Lean build and unfinished-proof guard passed in run #52676619641](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52676619641).  
+**Current implementation head:** `56a18094ed26454349626f644668014062d645e2`; [Lean run #52677296069](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52677296069) was queued/in progress when this entry was written. Do not treat it as passed until completed.
+
+## Integrated implementation tranche
+
+- **Rules 34–36:** latest validated commit `a967853f2d3fa42e5b1545102205968cbf2f1461` adds positive, negative and boundary fixtures for Rule 34 offer acceptance/enforcement and Rule 34A interim payments/discontinuance; Rule 35 discovery notice timing and prerequisites; and Rule 36 medical-notice, objection, expert-notice and joint-minute deadlines.
+- **Rules 37–39:** implementation commit `56a18094ed26454349626f644668014062d645e2` adds nine executable positive/negative regression fixtures: Rule 37 pre-trial direction amendment before commencement of trial; Rule 38 commission objections remain for the trial court rather than the commissioner, and audiovisual orders require both premises to be specified; Rule 39 plaintiff reply is confined to matters arising from the defendant's address and one advocate. The Lean run is pending at this checkpoint.
+- These are integrated multi-Rule changes in the existing canonical models. No new legal source was introduced: the fixtures are constrained by the corresponding Rule text in `Uniform-Rules-of-Court.md`.
+
+## Source-boundary enforcement
+
+- Rule 48's reconciliation previously retained case-law crosschecks as review leads. Those references have now been quarantined and removed from the Rule-by-Rule evidence narrative. Case law, commentary, external legislation and web-derived assertions are not admitted as premises, supporting authority, validation evidence or completion criteria unless already included directly in the repository's Uniform Rules source documentation.
+- The permitted corpus remains the supplied Uniform Rules transcription plus source instruments and amendment overlays already directly recorded in the repository's Uniform Rules source documentation. An unprovided express cross-reference is recorded only as an opaque dependency; its contents are not imported.
+
+## Live inventory and completion boundary
+
+- The live provenance inventory records **4,065 declarations across eight Lean modules and 372 module/section groups**, with 351 groups carrying explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
+- All Rule identifiers remain partial or repealed as applicable. No Rule or milestone is promoted to Complete by these regression batches.
+- M0–M4 remain in progress. M5–M9 remain outstanding. A1–A8 remain gated behind the frozen M9 candidate.
+- Outstanding: clause-by-clause source-to-predicate disposition for all 91 Rule identifiers; semantic and adversarial coverage of all branches; amendment/version and page-image proof within the admitted corpus; all 38 active forms and their schemas; all Division/seat source dispositions; integrated cross-Rule/ontology assurance; candidate freeze; then independent audit and practitioner review.
+
+## Validation discipline
+
+The latest successful Lean run is #52676619641 on `a967853`. Earlier Pages/source/browser checks passed on prior commits, but no Pages/provenance/browser pass is claimed for `56a1809` at this checkpoint. Intermediate failures remain recorded and are not represented as successful validation.
+
+---
+
+# Integrated multi-Rule execution checkpoint — 30 December 2026
+
 **Current validated Lean head:** f1f7ead1a65c3dcf7f84d852050aa3ab4a3a56c9.  
 **Validation:** [GitHub Actions run #52675733911](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52675733911) passed the unfinished-proof-placeholder guard and full Lean formalisation build.
 
