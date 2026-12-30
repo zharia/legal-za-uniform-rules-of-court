@@ -1366,7 +1366,7 @@ theorem rule35_silence_after_ten_day_notice_allows_production_without_further_pr
     (hresponse : a.response = .noResponseWithinTenDays) :
     a.daysAfterNotice = 10 ∧ a.noticeGiverMayProduceWithoutFurtherProof := by
   have h' := h hnotice
-  simp [Rule35DocumentAdmissionEffect, hresponse] at h'
+  simp [hresponse] at h'
   exact ⟨hperiod, h'.2⟩
 
 theorem rule35_express_non_admission_requires_proof_but_preserves_costs_discretion
@@ -1378,7 +1378,7 @@ theorem rule35_express_non_admission_requires_proof_but_preserves_costs_discreti
       a.courtMayOrderCostsOfProofAgainstRecipient := by
   have h' := h hnotice
   simp [Rule35DocumentAdmissionEffect, hresponse] at h'
-  exact h'.2
+  exact ⟨h'.1, h'.2.1, h'.2.2⟩
 
 /-! ### Rule 36: medical examinations, reports and expert evidence -/
 
@@ -1465,7 +1465,6 @@ theorem rule36_plaintiff_expert_notice_and_summary_deadlines
     (e : Rule36ExpertEvidenceNotice)
     (h : Rule36ExpertEvidenceCompliant e)
     (hnotice : e.noticeDelivered)
-    (hplaintiff : e.plaintiffCallsExpert)
     (hnotdefendant : ¬ e.defendantCallsExpert)
     (hnoleave : ¬ e.courtLeaveOrAllPartyConsent) :
     e.daysToNoticeAfterClose ≤ 30 ∧ e.daysToSummaryAfterClose ≤ 90 := by
@@ -1527,7 +1526,7 @@ theorem rule36_plan_silence_after_ten_day_notice_admits_on_mere_production
     (hresponse : p.response = .noResponseWithinTenDays) :
     10 ≤ p.daysAfterNoticeToAdmit ∧ p.admissibleOnMereProduction := by
   have h' := h hnotice
-  simp [Rule36PlanAdmissionEffect, hresponse] at h'
+  simp [hresponse] at h'
   exact h'.2.2.2
 
 theorem rule36_express_non_admission_allows_proof_and_discretionary_costs
