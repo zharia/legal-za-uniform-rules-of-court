@@ -9935,17 +9935,74 @@ def Rule33SpecialCaseCompliant (s : Rule33SpecialCase) : Prop :=
       (s.courtRequiresProofOfTruthForThatParty → s.proofOfTruthSupplied))
 
 structure Rule33SeparateQuestion where
+  actionPending : Prop
   questionOfLawOrFact : Prop
   convenientlyDecidedBeforeEvidenceOrSeparately : Prop
-  courtActsMeroMotuOrPartyApplies : Prop
+  courtActsMeroMotu : Prop
+  partyAppliesForSeparateDisposal : Prop
+  cannotConvenientlyBeDecidedSeparately : Prop
   separateDisposalDirected : Prop
   furtherProceedingsStayedUntilDecision : Prop
   partiesAgreeOnFactsForQuestionOfLaw : Prop
   courtGivesJudgmentWithoutEvidence : Prop
+  appropriateJudgmentGivenOnDecision : Prop
+  directionsGivenForRemainingIssues : Prop
 
 def Rule33SeparateQuestionPermitted (q : Rule33SeparateQuestion) : Prop :=
-  q.questionOfLawOrFact ∧ q.convenientlyDecidedBeforeEvidenceOrSeparately ∧
-    q.separateDisposalDirected
+  q.actionPending ∧ q.questionOfLawOrFact ∧
+    q.convenientlyDecidedBeforeEvidenceOrSeparately ∧
+    q.separateDisposalDirected ∧
+    (q.courtActsMeroMotu ∨
+      (q.partyAppliesForSeparateDisposal ∧
+        ¬ q.cannotConvenientlyBeDecidedSeparately))
+
+theorem rule33_party_application_requires_separate_disposal_unless_inconvenient
+    (q : Rule33SeparateQuestion)
+    (h : Rule33SeparateQuestionPermitted q)
+    (happlication : q.partyAppliesForSeparateDisposal)
+    (hnotcourt : ¬ q.courtActsMeroMotu) :
+    ¬ q.cannotConvenientlyBeDecidedSeparately :=
+  (h.2.2.2.2.resolve_left hnotcourt).2
+
+theorem rule33_separate_question_requires_pending_action_and_convenience
+    (q : Rule33SeparateQuestion)
+    (h : Rule33SeparateQuestionPermitted q) :
+    q.actionPending ∧ q.convenientlyDecidedBeforeEvidenceOrSeparately :=
+  ⟨h.1, h.2.2.1⟩
+
+structure Rule33DecisionConsequences where
+  questionDetermined : Prop
+  appropriateJudgmentGiven : Prop
+  directionsForRemainingIssuesGiven : Prop
+
+def Rule33DecisionConsequencesCompliant (d : Rule33DecisionConsequences) : Prop :=
+  d.questionDetermined →
+    (d.appropriateJudgmentGiven ∧ d.directionsForRemainingIssuesGiven)
+
+theorem rule33_decision_may_be_followed_by_judgment_and_remaining_issue_directions
+    (d : Rule33DecisionConsequences)
+    (h : Rule33DecisionConsequencesCompliant d)
+    (hdecided : d.questionDetermined) :
+    d.appropriateJudgmentGiven ∧ d.directionsForRemainingIssuesGiven :=
+  h hdecided
+
+structure Rule33AgreedLawQuestion where
+  questionIsOfLaw : Prop
+  partiesAgreeOnFacts : Prop
+  factsAdmittedAndRecordedAtTrial : Prop
+  judgmentGivenWithoutEvidence : Prop
+
+def Rule33AgreedLawQuestionCompliant (q : Rule33AgreedLawQuestion) : Prop :=
+  (q.questionIsOfLaw ∧ q.partiesAgreeOnFacts) →
+    (q.factsAdmittedAndRecordedAtTrial ∧ q.judgmentGivenWithoutEvidence)
+
+theorem rule33_agreed_facts_on_question_of_law_allow_judgment_without_evidence
+    (q : Rule33AgreedLawQuestion)
+    (h : Rule33AgreedLawQuestionCompliant q)
+    (hlaw : q.questionIsOfLaw)
+    (hfacts : q.partiesAgreeOnFacts) :
+    q.factsAdmittedAndRecordedAtTrial ∧ q.judgmentGivenWithoutEvidence :=
+  h ⟨hlaw, hfacts⟩
 
 theorem rule33_special_case_requires_agreed_facts_and_questions_of_law
     (s : Rule33SpecialCase)
