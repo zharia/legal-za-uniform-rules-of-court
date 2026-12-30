@@ -86,10 +86,10 @@ conversion and are linked to their Gazette source in the amendment register.
 | 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Partial curator/Master and medical evidence model |
 | 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Partial POCA curatorship application model |
 | 58 | Interpleader | 5648 | Partial interpleader model; new positive/negative witnesses cover money and deliverable-thing stake security, sheriff claimant substitution and claimant-bar service prerequisites |
-| 59 | Sworn translators | 5735 | Partial sworn translator model |
-| 60 | Translation of documents | 5776 | Partial document translation model |
-| 61 | Interpretation of evidence | 5793 | Partial interpretation and cost model |
-| 62 | Filing, preparation and inspection of documents | 5811 | Partial filing/bundle and inspection model |
+| 59 | Sworn translators | 5735 | Partial sworn translator model; positive/negative witnesses cover admission, recent six-month competency certificate or alternative proof, oath and registrar notification duties |
+| 60 | Translation of documents | 5776 | Partial document translation model; positive/negative witnesses cover sworn translation prima-facie effect and conditional alternative-translation admission |
+| 61 | Interpretation of evidence | 5793 | Partial interpretation and cost model; positive/negative witnesses cover competent interpreter and faithful oath when evidence is not understood |
+| 62 | Filing, preparation and inspection of documents | 5811 | Partial filing/bundle and inspection model; positive/negative witnesses cover five-day applicant/plaintiff bundle preparation and non-applicant scope |
 | 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Partial foreign document authentication model |
 | 64 | Destruction of documents | 5916 | Partial records retention model |
 | 64A | Transfer of criminal records to archives | 5922 | Partial 30-year criminal records archive-transfer model |
