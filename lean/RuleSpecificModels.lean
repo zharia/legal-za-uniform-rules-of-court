@@ -12859,6 +12859,37 @@ def Rule45GarnisheeSafeguards (g : Rule45GarnisheeAttachment) : Prop :=
   g.thirdPartyCessionPreferenceOrRetentionPreserved ∧
     (g.writAndIncidentalCostsPaid → g.writWithdrawn)
 
+
+/- Rule 45(12)(b)–(g): a neutral fixture for branch-specific garnishee tests. -/
+def rule45GarnisheeDefault : Rule45GarnisheeAttachment :=
+  { debtSubjectToAttachment := False
+    debtOwedOrAccruingToJudgmentDebtor := False
+    judgmentCreditorRequestsAttachment := False
+    sheriffServesGarnisheeNotice := False
+    garnisheeNoticeRequiresPaymentUpToWritAmount := False
+    garnisheePaysSheriff := False
+    sheriffGivesReceipt := False
+    receiptDischargesDebtProTanto := False
+    garnisheeRefusesOrNeglects := False
+    sheriffNotifiesJudgmentCreditorForthwith := False
+    creditorCallsGarnisheeToShowCause := False
+    garnisheeDoesNotDisputeDebt := False
+    garnisheeDoesNotAppear := False
+    courtMayOrderExecutionWithoutPriorWrit := False
+    garnisheeDisputesPartOnly := False
+    admittedPart := False
+    courtMayOrderExecutionForAdmittedPart := False
+    noPartAdmitted := False
+    courtMayOrderIssueTriedOrOtherJustOrder := False
+    thirdPartyCessionPreferenceOrRetentionPreserved := True
+    courtRetainsDiscretionOverApplicationAndRelatedCosts := True
+    sheriffConsidersProceedingsDisproportionate := False
+    sheriffMaySellDebtByAuction := False
+    sheriffMayCedeDebtAtNominalValue := False
+    judgmentCreditorConsentsToCession := False
+    writAndIncidentalCostsPaid := False
+    writWithdrawn := False }
+
 theorem rule45_garnishee_attachment_requires_creditor_request_and_notice
     (g : Rule45GarnisheeAttachment)
     (h : Rule45GarnisheeAttachmentPermitted g) :
@@ -12879,6 +12910,76 @@ theorem rule45_garnishee_no_dispute_or_nonappearance_enables_execution_power
     (hcondition : g.garnisheeDoesNotDisputeDebt ∨ g.garnisheeDoesNotAppear) :
     g.courtMayOrderExecutionWithoutPriorWrit :=
   h ⟨hshowCause, hcondition⟩
+
+
+/-! ## Rule 45(12)(c)–(g) garnishee dispute, cost and disposal regressions -/
+
+example : Rule45GarnisheePartDisputeRemedy
+    ({ rule45GarnisheeDefault with
+       garnisheeDisputesPartOnly := True
+       admittedPart := True
+       courtMayOrderExecutionForAdmittedPart := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheePartDisputeRemedy, rule45GarnisheeDefault]
+
+example : ¬ Rule45GarnisheePartDisputeRemedy
+    ({ rule45GarnisheeDefault with
+       garnisheeDisputesPartOnly := True
+       admittedPart := True
+       courtMayOrderExecutionForAdmittedPart := False } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheePartDisputeRemedy, rule45GarnisheeDefault]
+
+example : Rule45GarnisheeNoAdmissionRemedy
+    ({ rule45GarnisheeDefault with
+       garnisheeDisputesPartOnly := True
+       noPartAdmitted := True
+       courtMayOrderIssueTriedOrOtherJustOrder := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeNoAdmissionRemedy, rule45GarnisheeDefault]
+
+example : Rule45GarnisheeCostsWithinCourtDiscretion
+    ({ rule45GarnisheeDefault with
+       courtRetainsDiscretionOverApplicationAndRelatedCosts := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeCostsWithinCourtDiscretion, rule45GarnisheeDefault]
+
+example : Rule45GarnisheeAlternativeDispositionPower
+    ({ rule45GarnisheeDefault with
+       sheriffConsidersProceedingsDisproportionate := True
+       sheriffMaySellDebtByAuction := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeAlternativeDispositionPower, rule45GarnisheeDefault]
+
+example : Rule45GarnisheeAlternativeDispositionPower
+    ({ rule45GarnisheeDefault with
+       sheriffConsidersProceedingsDisproportionate := True
+       sheriffMayCedeDebtAtNominalValue := True
+       judgmentCreditorConsentsToCession := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeAlternativeDispositionPower, rule45GarnisheeDefault]
+
+example : ¬ Rule45GarnisheeAlternativeDispositionPower
+    ({ rule45GarnisheeDefault with
+       sheriffConsidersProceedingsDisproportionate := True
+       sheriffMayCedeDebtAtNominalValue := True
+       judgmentCreditorConsentsToCession := False } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeAlternativeDispositionPower, rule45GarnisheeDefault]
+
+example : Rule45GarnisheeSafeguards
+    ({ rule45GarnisheeDefault with
+       thirdPartyCessionPreferenceOrRetentionPreserved := True
+       writAndIncidentalCostsPaid := True
+       writWithdrawn := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeSafeguards, rule45GarnisheeDefault]
+
+example : ¬ Rule45GarnisheeSafeguards
+    ({ rule45GarnisheeDefault with
+       thirdPartyCessionPreferenceOrRetentionPreserved := False
+       writAndIncidentalCostsPaid := True
+       writWithdrawn := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeSafeguards, rule45GarnisheeDefault]
+
+example : ¬ Rule45GarnisheeSafeguards
+    ({ rule45GarnisheeDefault with
+       thirdPartyCessionPreferenceOrRetentionPreserved := True
+       writAndIncidentalCostsPaid := True
+       writWithdrawn := False } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeSafeguards, rule45GarnisheeDefault]
 
 /-! ## Rule 45 — security undertakings, custody, distribution and third-party rights -/
 
