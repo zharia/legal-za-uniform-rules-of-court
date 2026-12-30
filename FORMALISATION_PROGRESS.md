@@ -3775,7 +3775,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Made the Form 11 discovery affidavit explicitly sworn, in addition to the 20-day/court-ordered period and separate held/objected/formerly-held schedules.
 - [x] Corrected the Form 15 pleading-reference notice to distinguish the three statutory response routes: inspection/copy; written objection with grounds within 10 days; or sworn non-possession statement within 10 days with known whereabouts.
 - [x] Added theorem-level checks for sworn Form 11 and existence of a defined Form 15 response route.
-- [x] Reconciled provenance to **3,832 declarations across 341 module/section groups**.
+- [x] Reconciled provenance to **3,834 declarations across 342 module/section groups**.
 - [ ] Add negative witnesses for missing relevance, possession/control, copies/tapes, oath, each affidavit schedule, privilege exclusions and the bundle description rule.
 - [ ] Add exact-day and late-day fixtures for 20-day discovery, 10-day further-discovery/Form 15 responses, 5-day Form 13/14 inspection, 15-day trial particulars and 10-day admission.
 - [ ] Test non-disclosure consequences, court leave, court-ordered production, compliance/dismissal/strike-out discretion, and third-party/RAF/cessionary routes.
@@ -3791,7 +3791,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added a distinct second-and-final medical examination gateway, requiring a prior examination and that further examination be necessary or desirable for full information.
 - [x] Added the death-damages claimant examination route where the claimant's health is alleged relevant and an examination is requested.
 - [x] Added a property inspection/examination model with relevant condition, notice at any stage, possession/control or reliance, a maximum 10-day availability period, and prejudice/judge-dispute conditions.
-- [x] Reconciled provenance to **3,832 declarations across 341 module/section groups**.
+- [x] Reconciled provenance to **3,834 declarations across 342 module/section groups**.
 - [ ] Add exact-day tests for 15-day examination notice, five-day objections, 10-day medical records/property availability, two-month reports, five-day report notice and expert disclosure periods.
 - [ ] Add expense calculations and caps for immobility, attendant, actual lost remuneration and witness-scale expenses; preserve costs-in-cause unless court directs otherwise.
 - [ ] Add negative witnesses for each medical notice field, objection ground/alternative, deemed agreement, judge application, records inability, second/final exam and death-claimant trigger.
@@ -3805,7 +3805,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 
 - [x] Corrected Rule 36(3) objection handling so alternative place/date/time particulars are required only for objections on those grounds, and increased expense particulars only for expense objections.
 - [x] Made the written report and statement of examination results/relevant opinions explicit in Rule 36(8), with theorem-level extraction.
-- [x] Added the corresponding provenance entries; inventory now **3,832 declarations across 341 module/section groups**.
+- [x] Added the corresponding provenance entries; inventory now **3,834 declarations across 342 module/section groups**.
 - [ ] Add independent negative witnesses for each objection category, report content and deadline boundary; complete the outstanding Rule 36 source/version proof.
 
 
@@ -3817,10 +3817,24 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added an explicit Rule 37(6)(a)–(l) minutes-content checklist, including proof agreements, document copying/proof and Rule 38A referee issues.
 - [x] Added judge-conference safeguards for own-motion/party request, consent-based directions and condonation, confidentiality of settlement reactions, and signed minutes filed within five days or a longer judge-directed period.
 - [x] Corrected the advocate-fee exclusion to preserve the express Rule 37(8)(a) judge-conference exception.
-- [x] Reconciled provenance to **3,832 declarations across 341 module/section groups**.
+- [x] Reconciled provenance to **3,834 declarations across 342 module/section groups**.
 - [ ] Add exact 10/30/30/10/25/5/10-day boundary fixtures and invalid-date cases.
 - [ ] Add negative witnesses for every Rule 37(6) minutes item and the judge-conference consent/confidentiality/direction branches.
 - [ ] Model the full costs consideration as a court duty and the advocate-fee exception with adversarial tests.
 - [ ] Complete integration with Rule 37A, including the non-application of Rule 37 except where Rule 37A expressly provides.
 - [ ] Complete permitted-source Gazette/version proof and independent review.
 - **Rule 37 remains Partial.** Fallback, registrar referral, minutes content and judge-conference safeguards are more explicit; integrated Rule 37A coverage, adversarial tests and source proof remain open.
+
+
+
+## Rules 38 and 38A — procuring evidence and referee referrals — 30 December 2026
+
+- [x] Re-read the complete supplied Rule 38 and Rule 38A text at `Uniform-Rules-of-Court.md:3257–3429`; no external sources were used.
+- [x] Rule 38 commission model now distinguishes evidence taken before/during trial, court terms for use of deposition, the within-Republic commissioner subpoena route, and oral examination in the parties' presence with cross-examination/re-examination unless interrogatories are directed.
+- [x] Rule 38 affidavit evidence now expressly includes court-set terms and conditions; audiovisual evidence now requires a court order as well as the application, draft order, witness/premises particulars, real-time audio/video and court directions.
+- [x] Reconciled provenance to **3,834 declarations across 342 module/section groups**.
+- [x] Rechecked the existing Rule 38A model: it already covers written party consent and signature, referee identity/work address/expertise/rates, issues/materials/powers/timeframe, court confirmation, reasons/suitability, referee consent/availability/expertise and remuneration alternatives.
+- [ ] Add adversarial negative witnesses for privilege, document/thing production deadlines, commission oral/interrogatory routes, commissioner objections, transcript certification, audiovisual order fields and Rule 38A consent/application fields.
+- [ ] Add exact 10/5-day Rule 38 production/notice fixtures and Rule 38A remuneration/timeframe boundary tests.
+- [ ] Complete source-version proof from source material directly included in the repository documentation only.
+- **Rules 38 and 38A remain Partial.** Main evidence/commission/audiovisual and referee consent/application structures are represented; adversarial testing and source proof remain open.
