@@ -1332,25 +1332,51 @@ theorem rule35_defaulting_party_needs_leave_to_use_undisclosed_document
   · exact False.elim (hnotdefault ⟨hobliged, hnotdisclosed⟩)
   · exact hleave
 
+inductive Rule35AdmissionResponse
+  | admitted
+  | noResponseWithinTenDays
+  | expresslyNotAdmitted
+  deriving DecidableEq, Repr
+
 structure Rule35DocumentAdmission where
   admissionNoticeDelivered : Prop
-  daysToAdmit : Nat
-  recipientAdmitsExecutionAndAuthenticity : Prop
+  daysAfterNotice : Nat
+  response : Rule35AdmissionResponse
+  documentTreatedAsAdmitted : Prop
   noticeGiverMayProduceWithoutFurtherProof : Prop
+  documentMustBeProvedAtHearing : Prop
+  courtMayOrderCostsOfProofAgainstRecipient : Prop
 
 def Rule35DocumentAdmissionEffect (a : Rule35DocumentAdmission) : Prop :=
-  (a.admissionNoticeDelivered ∧ a.daysToAdmit ≤ 10 ∧
-    ¬ a.recipientAdmitsExecutionAndAuthenticity) →
-      a.noticeGiverMayProduceWithoutFurtherProof
+  a.admissionNoticeDelivered →
+    match a.response with
+    | .admitted =>
+        (a.daysAfterNotice ≤ 10 ∧ a.documentTreatedAsAdmitted)
+    | .noResponseWithinTenDays =>
+        (10 ≤ a.daysAfterNotice ∧ a.noticeGiverMayProduceWithoutFurtherProof)
+    | .expresslyNotAdmitted =>
+        (a.daysAfterNotice ≤ 10 ∧ a.documentMustBeProvedAtHearing ∧
+          a.courtMayOrderCostsOfProofAgainstRecipient)
 
-theorem rule35_non_admission_after_ten_day_notice_allows_production_without_further_proof
+theorem rule35_silence_after_ten_day_notice_allows_production_without_further_proof
     (a : Rule35DocumentAdmission)
     (h : Rule35DocumentAdmissionEffect a)
     (hnotice : a.admissionNoticeDelivered)
-    (hperiod : a.daysToAdmit = 10)
-    (hnotadmitted : ¬ a.recipientAdmitsExecutionAndAuthenticity) :
-    a.noticeGiverMayProduceWithoutFurtherProof :=
-  h ⟨hnotice, by omega, hnotadmitted⟩
+    (hperiod : a.daysAfterNotice = 10)
+    (hresponse : a.response = .noResponseWithinTenDays) :
+    a.noticeGiverMayProduceWithoutFurtherProof := by
+  rw [hresponse] at h
+  exact (h hnotice).2
+
+theorem rule35_express_non_admission_requires_proof_but_preserves_costs_discretion
+    (a : Rule35DocumentAdmission)
+    (h : Rule35DocumentAdmissionEffect a)
+    (hnotice : a.admissionNoticeDelivered)
+    (hresponse : a.response = .expresslyNotAdmitted) :
+    a.documentMustBeProvedAtHearing ∧
+      a.courtMayOrderCostsOfProofAgainstRecipient := by
+  rw [hresponse] at h
+  exact (h hnotice).2.2
 
 /-! ### Rule 36: medical examinations, reports and expert evidence -/
 
@@ -1462,26 +1488,54 @@ theorem rule36_joint_expert_minute_due_within_twenty_days
     m.daysAfterLastReport ≤ 20 :=
   (h hfiled).2
 
+inductive Rule36PlanResponse
+  | admitted
+  | noResponseWithinTenDays
+  | expresslyNotAdmitted
+  deriving DecidableEq, Repr
+
 structure Rule36PlanAdmission where
+  pleadingsClosed : Prop
+  daysAfterCloseToNotice : Nat
   noticeDelivered : Prop
+  inspectionOffered : Prop
   daysAfterNoticeToAdmit : Nat
-  recipientAdmits : Prop
-  partyHasCourtLeaveOrAllPartyConsent : Prop
+  response : Rule36PlanResponse
+  planTreatedAsAdmitted : Prop
+  admissibleOnMereProduction : Prop
+  mayBeProvedAtHearing : Prop
+  courtMayOrderCostsOfProofAgainstRecipient : Prop
 
 def Rule36PlanAdmissionEffect (p : Rule36PlanAdmission) : Prop :=
   p.noticeDelivered →
-    (p.daysAfterNoticeToAdmit ≤ 10 ∧
-      (p.recipientAdmits ∨ p.partyHasCourtLeaveOrAllPartyConsent))
+    (p.pleadingsClosed ∧ p.daysAfterCloseToNotice ≤ 60 ∧ p.inspectionOffered ∧
+      match p.response with
+      | .admitted =>
+          (p.daysAfterNoticeToAdmit ≤ 10 ∧ p.planTreatedAsAdmitted)
+      | .noResponseWithinTenDays =>
+          (10 ≤ p.daysAfterNoticeToAdmit ∧ p.admissibleOnMereProduction)
+      | .expresslyNotAdmitted =>
+          (p.daysAfterNoticeToAdmit ≤ 10 ∧ p.mayBeProvedAtHearing ∧
+            p.courtMayOrderCostsOfProofAgainstRecipient))
 
-theorem rule36_plan_not_admitted_within_ten_days_needs_proof_or_permission
+theorem rule36_plan_silence_after_ten_day_notice_admits_on_mere_production
     (p : Rule36PlanAdmission)
     (h : Rule36PlanAdmissionEffect p)
     (hnotice : p.noticeDelivered)
-    (hnotadmitted : ¬ p.recipientAdmits) :
-    p.partyHasCourtLeaveOrAllPartyConsent := by
-  rcases (h hnotice).2 with hadmit | hpermission
-  · exact False.elim (hnotadmitted hadmit)
-  · exact hpermission
+    (hresponse : p.response = .noResponseWithinTenDays) :
+    p.admissibleOnMereProduction := by
+  rw [hresponse] at h
+  exact (h hnotice).2.2.2.2
+
+theorem rule36_express_non_admission_allows_proof_and_discretionary_costs
+    (p : Rule36PlanAdmission)
+    (h : Rule36PlanAdmissionEffect p)
+    (hnotice : p.noticeDelivered)
+    (hresponse : p.response = .expresslyNotAdmitted) :
+    p.mayBeProvedAtHearing ∧
+      p.courtMayOrderCostsOfProofAgainstRecipient := by
+  rw [hresponse] at h
+  exact (h hnotice).2.2.2.2.2
 
 
 /-! ### Rule 30A: notice and ten-day opportunity to cure non-compliance -/
