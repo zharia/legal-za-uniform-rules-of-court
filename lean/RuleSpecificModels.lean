@@ -32074,6 +32074,7 @@ example :
 
 
 
+
 /-! ## Rules 68A and 70 — intermediary allowances and taxation-notice regressions -/
 
 def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
@@ -32102,39 +32103,45 @@ def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
     subsistenceAllowanceClaimed := False }
 
 example : Rule68AAppearanceFeeCompliant
-    ({ rule68ARegressionFixture with hoursOrPartAppearedInCourt := 9
-                                      dailyAppearanceFeeCents := 168000  }) := by
-  simp [Rule68AAppearanceFeeCompliant]
+    { rule68ARegressionFixture with
+      hoursOrPartAppearedInCourt := 9
+      dailyAppearanceFeeCents := 168000 } := by
+  simp [Rule68AAppearanceFeeCompliant, rule68ARegressionFixture]
 
 example : ¬ Rule68AAppearanceFeeCompliant
-    ({ rule68ARegressionFixture with hoursOrPartAppearedInCourt := 9
-                                      dailyAppearanceFeeCents := 189000  }) := by
-  simp [Rule68AAppearanceFeeCompliant]
+    { rule68ARegressionFixture with
+      hoursOrPartAppearedInCourt := 9
+      dailyAppearanceFeeCents := 189000 } := by
+  simp [Rule68AAppearanceFeeCompliant, rule68ARegressionFixture]
 
 example : Rule68ATransportAllowanceCompliant
-    ({ rule68ARegressionFixture with publicTransportUsed := True
-                                      leastExpensivePublicFareShortestRoute := True  }) := by
-  simp [Rule68ATransportAllowanceCompliant]
+    { rule68ARegressionFixture with
+      publicTransportUsed := True
+      leastExpensivePublicFareShortestRoute := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
 
 example : ¬ Rule68ATransportAllowanceCompliant
-    ({ rule68ARegressionFixture with privateTransportUsed := True
-                                      engineCapacityWithin1551To1750Maximum := True
-                                      publicServiceMileageAllowanceApplied := False  }) := by
-  simp [Rule68ATransportAllowanceCompliant]
+    { rule68ARegressionFixture with
+      privateTransportUsed := True
+      engineCapacityWithin1551To1750Maximum := True
+      publicServiceMileageAllowanceApplied := False } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
 
 example : Rule68ASubsistenceAllowanceCompliant
-    ({ rule68ARegressionFixture with absenceHours := 24
-                                      publicServiceSubsistenceRateApplied := True
-                                      subsistenceAllowanceClaimed := True
-                                      fullAbsencePeriodClaimed := True
-                                      twentyFourHoursAllowedPerSixHundredKmOrPart := True  }) := by
-  simp [Rule68ASubsistenceAllowanceCompliant]
+    { rule68ARegressionFixture with
+      absenceHours := 24
+      publicServiceSubsistenceRateApplied := True
+      subsistenceAllowanceClaimed := True
+      fullAbsencePeriodClaimed := True
+      twentyFourHoursAllowedPerSixHundredKmOrPart := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant, rule68ARegressionFixture]
 
 example : ¬ Rule68ASubsistenceAllowanceCompliant
-    ({ rule68ARegressionFixture with absenceHours := 23
-                                      reasonableActualSubsistenceExpenses := True
-                                      corroborativeSubsistenceDocumentsProvided := False  }) := by
-  simp [Rule68ASubsistenceAllowanceCompliant]
+    { rule68ARegressionFixture with
+      absenceHours := 23
+      reasonableActualSubsistenceExpenses := True
+      corroborativeSubsistenceDocumentsProvided := False } := by
+  simp [Rule68ASubsistenceAllowanceCompliant, rule68ARegressionFixture]
 
 example : Rule70TaxationNoticeProcedureCompliant rule70TaxationNoticeFixture := by
   simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
