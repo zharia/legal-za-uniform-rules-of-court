@@ -898,19 +898,21 @@ example : Rule65CommissionerEnrolmentCompliant
 
 /- Rule 66: the Prescription Act reference is an opaque proposition only;
    no external limitation test is encoded by these examples. -/
-example : Rule66ExecutionWithoutRenewalPermitted
+example : Rule66WritRemainsExecutable
     ({ writIssuedForJudgment := True
        judgmentSatisfiedInFull := False
-       prescriptionActSection11aIIAllowsExecution := True } :
-       Rule66WritPrescriptionStatus) := by
-  simp [Rule66ExecutionWithoutRenewalPermitted]
+       executionConsistentWithPrescriptionAct := True
+       writRenewed := False } :
+       Rule66WritDuration) := by
+  simp [Rule66WritRemainsExecutable]
 
-example : ¬ Rule66ExecutionWithoutRenewalPermitted
+example : ¬ Rule66WritRemainsExecutable
     ({ writIssuedForJudgment := True
        judgmentSatisfiedInFull := False
-       prescriptionActSection11aIIAllowsExecution := False } :
-       Rule66WritPrescriptionStatus) := by
-  simp [Rule66ExecutionWithoutRenewalPermitted]
+       executionConsistentWithPrescriptionAct := False
+       writRenewed := False } :
+       Rule66WritDuration) := by
+  simp [Rule66WritRemainsExecutable]
 
 end SouthAfricanUniformRules
 
