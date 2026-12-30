@@ -1,18 +1,21 @@
 # Current execution checkpoint and binding instructions — 30 December 2026
 
-**Latest validated Lean head:** `924329a9498252999d770d8083fd3f3bf9f28824`; [full Lean build and unfinished-proof guard passed in run #52680757944](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52680757944). This is a successful implementation check, not a legal-completeness finding.
+**Latest validated Lean head:** `8f08935a632e33d45e1adc50cd2a808706598cb9`; [full Lean build and unfinished-proof guard passed in run #52687729600](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52687729600). This is a successful implementation check, not a legal-completeness finding.
 
-**Latest completed Pages/provenance check:** [run #52679637803](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52679637803) passed for commit `1419e684e33491d2215bcd2b2b28b79bd3c7c8d9`. Subsequent documentation commits are undergoing Pages checks; do not treat a queued or running check as passed.
+**Latest completed Pages/source-consistency check:** [run #52688217700](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52688217700) passed for Rule 63 reconciliation commit `1d7beabba876ebfe0663f39cf6e11b68b0c959a7`; the exact provenance inventory passed in [run #52688016599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52688016599) for `5347ee2ee6ffde1d88ba0c960907cee1ca01c601`. Later progress-only changes do not alter the site source. Do not treat queued or running checks as passed.
 
-**Live provenance inventory:** 4,066 declarations across eight Lean modules and 372 module/section groups; 351 groups have explicit Rule/Gazette/document source links. The inventory is traceability metadata, not proof of legal completeness. TrialAndRemedial declaration line references were regenerated after moving the Rule 37–39 fixtures to follow their model declarations.
+**Live provenance inventory:** 4,067 declarations across eight Lean modules and 372 module/section groups; 351 groups have explicit Rule/Gazette/document source links. The inventory is traceability metadata, not proof of legal completeness. The exact inventory is regenerated from all eight Lean source modules after each declaration-bearing batch.
 
 ## Validated integrated implementation batches
 
-- **Rules 34–36:** positive, negative and boundary deadline/notice fixtures for offers, interim payments, discovery, medical examinations and expert evidence; validated in the preceding integrated run recorded in `FORMALISATION_PROGRESS.md`.
+- **Rules 34–36:** positive, negative and boundary deadline/notice fixtures for offers, interim payments, discovery, medical examinations and expert evidence; see the validated runs in `FORMALISATION_PROGRESS.md`.
 - **Rules 37–39:** nine positive/negative fixtures for pre-trial direction amendment, commissioner/admissibility and audiovisual-order conditions, and trial closing-reply limits; Lean run #52677864102 passed.
 - **Rules 42–44:** eight positive/negative fixtures for affected-party notice and limited correction, Rule 43 variation procedure, and matrimonial-process service; Lean run #52678286417 passed.
 - **Rules 47 and 58:** twelve positive/negative fixtures for security applications/registrar finality/increase conditions and interpleader stake/claimant prerequisites; Lean run #52678946564 passed.
-- **Rules 59–62:** eleven positive/negative fixtures for translator admission, translation routes, interpreter safeguards and hearing-bundle timing/scope; Lean run #52679340196 passed.
+- **Rules 53 and 57A:** thirteen Rule 53 procedure examples and nine Rule 57A application examples; Rule 57A(3)(e) particulars are now conditional on seeking discharge/variation/rescission; Lean runs #52685582263 and #52685870503 passed.
+- **Rules 59–62:** eleven positive/negative fixtures for translator admission, translation routes, interpreter safeguards and hearing-bundle timing/scope; see the validated runs in `FORMALISATION_PROGRESS.md`.
+- **Rules 63–66:** six original Rule 63 route/exception witnesses plus nine additional document-definition, scope and override witnesses; Rule 64/64A/65 boundaries expanded; duplicate weaker Rule 66 model removed; Lean runs #52684227033 and #52687729600 passed.
+- **Rules 68A and 70:** nine positive/negative fixtures for intermediary allowances and Rule 70 notice; validated in the preceding integrated run recorded in `FORMALISATION_PROGRESS.md`.
 
 All affected Rules remain **Partial**. No Rule is promoted to Complete by these regression batches.
 
