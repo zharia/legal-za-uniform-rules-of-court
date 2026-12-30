@@ -10364,6 +10364,68 @@ def Rule36SilenceMeansAgreement (o : Rule36MedicalExaminationObjection) : Prop :
 def Rule36DisputeMayGoToJudge (o : Rule36MedicalExaminationObjection) : Prop :=
   o.applicantSeeksJudicialDetermination → o.judgeDeterminesConditions
 
+structure Rule36SecondMedicalExamination where
+  firstExaminationConducted : Prop
+  furtherExaminationNecessaryOrDesirableForFullInformation : Prop
+  secondAndFinalExaminationRequired : Prop
+  examinationCompliesWithRule36NoticeAndExpenseConditions : Prop
+
+def Rule36SecondMedicalExaminationPermitted
+    (e : Rule36SecondMedicalExamination) : Prop :=
+  e.secondAndFinalExaminationRequired →
+    (e.firstExaminationConducted ∧
+      e.furtherExaminationNecessaryOrDesirableForFullInformation ∧
+      e.examinationCompliesWithRule36NoticeAndExpenseConditions)
+
+theorem rule36_second_medical_examination_is_final_and_requires_necessity
+    (e : Rule36SecondMedicalExamination)
+    (h : Rule36SecondMedicalExaminationPermitted e)
+    (hrequired : e.secondAndFinalExaminationRequired) :
+    e.firstExaminationConducted ∧
+      e.furtherExaminationNecessaryOrDesirableForFullInformation ∧
+      e.examinationCompliesWithRule36NoticeAndExpenseConditions :=
+  h hrequired
+
+structure Rule36DeathClaimantExamination where
+  claimantClaimsDamagesForDeathOfAnother : Prop
+  claimantHealthAllegedRelevantToDamages : Prop
+  examinationRequested : Prop
+  claimantUndergoesExaminationUnderRule36 : Prop
+
+def Rule36DeathClaimantExaminationRequired
+    (e : Rule36DeathClaimantExamination) : Prop :=
+  (e.claimantClaimsDamagesForDeathOfAnother ∧
+    e.claimantHealthAllegedRelevantToDamages ∧ e.examinationRequested) →
+      e.claimantUndergoesExaminationUnderRule36
+
+structure Rule36PropertyInspection where
+  propertyConditionMayBeRelevant : Prop
+  noticeGivenAtAnyStage : Prop
+  recipientReliesOnPropertyOrHasPossessionOrControl : Prop
+  inspectionOrExaminationRequired : Prop
+  fairSampleMayBeInspected : Prop
+  availabilityPeriodDays : Nat
+  natureOfExaminationSpecifiedOnRequest : Prop
+  examinationWouldMateriallyPrejudiceRecipient : Prop
+  disputeReferredToJudgeOnNotice : Prop
+  judgeMakesAppropriateOrder : Prop
+
+def Rule36PropertyInspectionCompliant (p : Rule36PropertyInspection) : Prop :=
+  (p.inspectionOrExaminationRequired →
+    (p.propertyConditionMayBeRelevant ∧ p.noticeGivenAtAnyStage ∧
+      p.recipientReliesOnPropertyOrHasPossessionOrControl ∧
+      p.availabilityPeriodDays ≤ 10)) ∧
+  (p.examinationWouldMateriallyPrejudiceRecipient →
+    (p.natureOfExaminationSpecifiedOnRequest ∧
+      (p.disputeReferredToJudgeOnNotice → p.judgeMakesAppropriateOrder)))
+
+theorem rule36_property_inspection_availability_is_capped_at_ten_days
+    (p : Rule36PropertyInspection)
+    (h : Rule36PropertyInspectionCompliant p)
+    (hrequired : p.inspectionOrExaminationRequired) :
+    p.availabilityPeriodDays ≤ 10 :=
+  (h.1 hrequired).2.2.2.2
+
 structure Rule36MedicalReportDuty where
   examinationConducted : Prop
   reportWithinTwoMonthsOrJudgeDirectedPeriod : Prop
