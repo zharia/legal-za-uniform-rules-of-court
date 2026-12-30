@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 30 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4061 declarations across 370 module/section groups; 349 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4065 declarations across 372 module/section groups; 351 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -9,7 +9,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
 | lean/RuleSpecificModels.lean | 2418 |
-| lean/CivilActionSequenceModels.lean | 221 |
+| lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
 | lean/ScheduleFormCatalogue.lean | 195 |
@@ -5410,45 +5410,59 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule35UndisclosedDocument (L1311)
 - def Rule35UndisclosedDocumentUseCompliant (L1318)
 - theorem rule35_defaulting_party_needs_leave_to_use_undisclosed_document (L1324)
-- structure Rule35DocumentAdmission (L1335)
-- def Rule35DocumentAdmissionEffect (L1341)
+- structure Rule35DocumentAdmission (L1341)
+- def Rule35DocumentAdmissionEffect (L1350)
 - theorem rule35_non_admission_after_ten_day_notice_allows_production_without_further_proof (L1346)
 
 ### lean/CivilActionSequenceModels.lean — Rule 36 integrated additions
 **Declarations:** 18  
 **Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 36 text and inline amendment annotations.
-- structure Rule36DetailedMedicalExaminationNotice (L1357)
-- def Rule36DetailedMedicalNoticeCompliant (L1364)
-- theorem rule36_medical_notice_requires_fifteen_day_lead_and_expenses (L1370)
-- structure Rule36MedicalObjection (L1377)
-- def Rule36MedicalObjectionCompliant (L1383)
-- theorem rule36_medical_objection_has_five_day_period (L1387)
-- structure Rule36MedicalReport (L1394)
-- def Rule36MedicalReportCompliant (L1402)
-- theorem rule36_report_due_within_two_months_unless_alternative_directed (L1408)
-- structure Rule36ExpertEvidenceNotice (L1415)
-- def Rule36ExpertEvidenceCompliant (L1426)
-- theorem rule36_plaintiff_expert_notice_and_summary_deadlines (L1436)
-- structure Rule36JointExpertMinute (L1449)
-- def Rule36JointExpertMinuteDeadlineCompliant (L1454)
-- theorem rule36_joint_expert_minute_due_within_twenty_days (L1458)
-- structure Rule36PlanAdmission (L1465)
-- def Rule36PlanAdmissionEffect (L1471)
+- structure Rule36DetailedMedicalExaminationNotice (L1385)
+- def Rule36DetailedMedicalNoticeCompliant (L1392)
+- theorem rule36_medical_notice_requires_fifteen_day_lead_and_expenses (L1398)
+- structure Rule36MedicalObjection (L1405)
+- def Rule36MedicalObjectionCompliant (L1411)
+- theorem rule36_medical_objection_has_five_day_period (L1415)
+- structure Rule36MedicalReport (L1422)
+- def Rule36MedicalReportCompliant (L1430)
+- theorem rule36_report_due_within_two_months_unless_alternative_directed (L1436)
+- structure Rule36ExpertEvidenceNotice (L1443)
+- def Rule36ExpertEvidenceCompliant (L1454)
+- theorem rule36_plaintiff_expert_notice_and_summary_deadlines (L1464)
+- structure Rule36JointExpertMinute (L1476)
+- def Rule36JointExpertMinuteDeadlineCompliant (L1481)
+- theorem rule36_joint_expert_minute_due_within_twenty_days (L1485)
+- structure Rule36PlanAdmission (L1498)
+- def Rule36PlanAdmissionEffect (L1510)
 - theorem rule36_plan_not_admitted_within_ten_days_needs_proof_or_permission (L1476)
 
 ### lean/CivilActionSequenceModels.lean — Rule 30 integrated additions
 **Declarations:** 3  
 **Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 30 text and inline amendment annotations.
-- structure Rule30ANonCompliance (L1489)
-- def Rule30AApplicationCompliant (L1497)
-- theorem rule30A_application_requires_notice_and_lapsed_ten_day_cure_period (L1503)
+- structure Rule30ANonCompliance (L1546)
+- def Rule30AApplicationCompliant (L1554)
+- theorem rule30A_application_requires_notice_and_lapsed_ten_day_cure_period (L1560)
 
 ### lean/CivilActionSequenceModels.lean — Rule 33 integrated additions
 **Declarations:** 6  
 **Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 33 text and inline amendment annotations.
-- structure Rule33AgreedSpecialCase (L1514)
-- def Rule33AgreedSpecialCaseCompliant (L1522)
-- theorem rule33_special_case_requires_agreed_facts_and_particularised_legal_questions (L1528)
-- structure Rule33SeverableQuestion (L1537)
-- def Rule33SeverableQuestionCompliant (L1543)
-- theorem rule33_separate_determination_requires_conveniently_separable_question (L1547)
+- structure Rule33AgreedSpecialCase (L1571)
+- def Rule33AgreedSpecialCaseCompliant (L1579)
+- theorem rule33_special_case_requires_agreed_facts_and_particularised_legal_questions (L1585)
+- structure Rule33SeverableQuestion (L1594)
+- def Rule33SeverableQuestionCompliant (L1600)
+- theorem rule33_separate_determination_requires_conveniently_separable_question (L1604)
+
+### lean/CivilActionSequenceModels.lean — Rule 35 admission-response refinements
+**Declarations:** 3  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 35 text and inline amendment annotations.
+- inductive Rule35AdmissionResponse (L1335)
+- theorem rule35_silence_after_ten_day_notice_allows_production_without_further_proof (L1361)
+- theorem rule35_express_non_admission_requires_proof_but_preserves_costs_discretion (L1372)
+
+### lean/CivilActionSequenceModels.lean — Rule 36 admission-response refinements
+**Declarations:** 3  
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 36 text and inline amendment annotations.
+- inductive Rule36PlanResponse (L1492)
+- theorem rule36_plan_silence_after_ten_day_notice_admits_on_mere_production (L1522)
+- theorem rule36_express_non_admission_allows_proof_and_discretionary_costs (L1532)
