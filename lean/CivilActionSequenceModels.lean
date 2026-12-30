@@ -1245,7 +1245,7 @@ theorem rule34A_interim_payment_requires_liability_basis_and_means
     (p.writtenAdmissionOfLiability ∨ p.judgmentForDamagesToBeDetermined) ∧
       p.defendantInsuredOrHasMeans ∧
       p.amountOrdered ≤ p.reasonableProportionOfLikelyRecovery :=
-  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
 structure Rule34ADiscontinuance where
   interimPaymentOrOrderExists : Prop
