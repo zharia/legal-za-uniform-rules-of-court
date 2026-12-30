@@ -66,7 +66,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 41A | Mediation as a dispute resolution mechanism | 3695 | Partial current 2025 mediation lifecycle model; adversarial positive/negative witnesses added for commencement, leave, good-cause extension, multiple parties/issues, confidentiality, completion minute and settlement/fees; GN R.6230/2025 |
 | 42 | Variation and rescission of orders | 3835 | Partial Rule42 variation/rescission model |
 | 43 | Interim relief in matrimonial matters | 3856 | Partial Rule43 matrimonial interim relief model; exact 25km/15km distance predicates and inclusive/over-boundary witnesses added |
-| 44 | Divorce actions and annulment of marriages | 3915 | Partial personal-service and postponed undefended-proceeding continuation-permission model |
+| 44 | Divorce actions and annulment of marriages | 3915 | Partial personal-service and postponed undefended-proceeding continuation-permission model; direct positive/negative witnesses added for both subrules |
 | 45 | Execution – General and movables | 3928 | Expanded partial Rule45 model; GN R.5560/2024 official Gazette pp.19–22 and English page images checked; full crosswalk in `docs/GN_R5560_2024_RULE45_RECONCILIATION.md` |
 | 45A | Suspension of orders by the court | 4178 | Partial Rule45A suspension model; GN R.1157/2020 |
 | 46 | Execution – Immovable property | 4187 | Expanded partial Rule46 model; GN R.5560/2024 official Gazette pp.22–23 and Form21 pp.24–25 image-checked; GN R.3397/2023 official PDF located for Rule46(1)(b); full crosswalk in `docs/GN_R5560_2024_RULE46_RECONCILIATION.md` |
