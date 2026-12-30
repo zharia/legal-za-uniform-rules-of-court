@@ -2052,3 +2052,19 @@ The Rule 38(9) model now has theorem-level extraction of the court-order and dir
 Rule 40 now explicitly separates applicant eligibility from registrar referral, represents replacement-practitioner discretion and signed gratuitous representation, and models opponent challenge and the sheriff-first costs distribution.
 
 **Still open:** adversarial field-level witnesses, pro-rata costs cases, discretion and permitted-source amendment/version proof. Rule 40 remains Partial.
+
+
+## Continuation audit — repository baseline, source-boundary and register reconciliation — 30 December 2026
+
+- [x] Re-read the live repository instructions, milestone plan, source baseline, source coverage index, amendment register, Rule semantic register, subrule inventory, Lean provenance inventory, progress ledger and outstanding-boundary ledger at the current `main` head.
+- [x] Confirmed the live `main` head is `72a7a24e0629568244f92001399d0ed22bacd631`; this matches the supplied checkpoint. No branch or pull request was created.
+- [x] Confirmed the formalisation programme is still in Phase I. M0–M4 remain in progress; M5–M9 remain outstanding. The independent A1–A8 audit has a formal entry gate: M9 candidate SHA must first be frozen. Do not describe the current work as having completed the independent audit.
+- [x] Reconciled the current provenance header against the live `docs/LEAN_MODEL_PROVENANCE.md`: 3,849 declarations across eight Lean modules and 344 module/section groups, of which 323 groups have explicit Rule/Gazette/document source links. The previous 3,843 / 335 figures in this boundary header were stale.
+- [x] Reaffirmed the controlling user-imposed source restriction: Rule formalisation may rely only on `Uniform-Rules-of-Court.md` and source material already included directly in the repository's Uniform Rules source documentation. An express external-instrument cross-reference may be recorded as a dependency, but its contents must not be imported unless that instrument is already in the documented source corpus.
+- [x] Identified a source-scope contamination risk in `docs/RULE48_TAXATION_REVIEW_RECONCILIATION.md`: its “Proof boundary and open work” section lists case-law authorities as review leads. Those authorities are not to be used as premises, validation sources or supporting authority for this Rule-by-Rule formalisation under the present source restriction. The Rule 48 model must be assessed only against the supplied Rule text and the directly documented Uniform Rules source materials. The existing case-law references are not treated as evidence of Rule 48 completion.
+- [x] Confirmed the current milestone sequencing remains M0–M9 first, then A1–A8 after candidate freeze. A source gap blocks only the affected proposition/version; it must not stall unrelated formalisation.
+- [ ] Reconcile every specialist Rule audit against the same source-boundary rule; identify and quarantine any non-admitted case law, commentary, external legislation, secondary consolidations or web-derived assertions from Rule formalisation evidence.
+- [ ] Complete M1–M4 clause-by-clause source-to-predicate closure and adversarial test coverage across all 91 Rule identifiers; all current “Partial” statuses remain unchanged.
+- [ ] Complete M5–M8: Schedules/forms, amendment history, Division/seat directives, integrated ontology and cross-rule assurance.
+- [ ] Complete M9 and freeze the initial candidate SHA before commencing A1–A8.
+- **Disposition:** no Rule or milestone is promoted to Complete by this audit. The audit is a register-integrity and source-boundary correction only; Lean was not built in this GitHub-API-only pass, so no new compilation claim is made.
