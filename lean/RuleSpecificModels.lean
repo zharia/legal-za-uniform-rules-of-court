@@ -20135,9 +20135,7 @@ example :
     ¬ (∃ elapsed,
       elapsedGregorianDays { year := 2026, month := 1, day := 2 }
         { year := 2026, month := 2, day := 12 } = some elapsed ∧ 42 ≤ elapsed) := by
-  norm_num [elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
-    gregorianDaysBeforeYear, gregorianDaysBeforeMonth, gregorianLeapYear,
-    gregorianDaysInMonth]
+  decide
 /-! ## Rule 16A — amicus curiae participation -/
 
 structure Rule16AAmicusApplication where
