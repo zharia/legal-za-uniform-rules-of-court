@@ -21627,6 +21627,9 @@ example : Rule41AMediationConfidentialityCompliant
 example : Rule41AMediationCompletionAndMinuteCompliant
     ({ rule41AMediationDefault with
        mediationActuallyConcluded := True
+       mediationConcludedWithinThirtyDays := True
+       mediationConcludedBeforeThirtyDays := True
+       suspensionLapsesAtActualOrDeemedCompletion := True
        completionNoticeGivenToRegistrarAndAllOtherParties := True
        jointMinuteByPartiesAndMediatorWithinFiveDays := True
        jointMinuteRecordsFullPartialOrFailedOutcome := True
@@ -21637,6 +21640,9 @@ example : Rule41AMediationCompletionAndMinuteCompliant
 example : ¬ Rule41AMediationCompletionAndMinuteCompliant
     ({ rule41AMediationDefault with
        mediationActuallyConcluded := True
+       mediationConcludedWithinThirtyDays := True
+       mediationConcludedBeforeThirtyDays := True
+       suspensionLapsesAtActualOrDeemedCompletion := True
        completionNoticeGivenToRegistrarAndAllOtherParties := True
        jointMinuteByPartiesAndMediatorWithinFiveDays := True
        jointMinuteRecordsFullPartialOrFailedOutcome := True
