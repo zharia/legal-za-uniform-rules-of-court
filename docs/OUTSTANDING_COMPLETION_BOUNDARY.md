@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 30 December 2026 (current provenance inventory specifies 3,776 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
+**Audit date:** 30 December 2026 (current provenance inventory specifies 3,791 declarations across eight Lean modules; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Rule 4 service — current clause-closure boundary (29 December 2026)\n\nThe full Rule 4(1)–(15) source transcription has been decomposed into a clause-by-clause acceptance register in [RULE4_SERVICE_COMPLETION_AUDIT.md](RULE4_SERVICE_COMPLETION_AUDIT.md). The Lean model is now clause-specific across the domestic modes, foreign-service authorisation and certificates, Rule 4(5) translation/transmission, Rule 4(6A) delivery/filing triggers, Rule 4(8) authentication exception, Rule 4(9) State-service cross-reference, Rule 4(10) judicial discretion, and the incoming foreign-request/Form J workflow in Rule 4(11)–(15). A first clause-specific Lean tranche is now committed: domestic recipient/building/return distinctions, qualitative time proximity, proof-instrument and filing-trigger structures, foreign service/proof routes, incoming request copy counts and Form J return dependencies. Its integrated Lean build passes in run #52598770484; the expanded 3,548-declaration provenance inventory is committed and its final Pages validation remains pending; the Rule remains Partial. Only the source text and inline amendment annotations already present in `Uniform-Rules-of-Court.md` are admitted; foreign-law and State-service statute contents are not imported.\n\n## Rule 5 edictal citation — current closure boundary
@@ -1976,3 +1976,11 @@ Rule 30 now models standing, the other-party step, all-party notice, particulars
 Rule 31 now requires an actual confession before the confession formalities can be used; the barred-declaration route in subrule (3) is explicit; and the registrar route distinguishes plea default from failure to deliver notice to defend so the five-day notice condition applies only to the former.
 
 **Still open:** registrar dispositions/costs and reconsideration; full consent/paid rescission and separate hearing/service clocks; broader 5/10/20-day boundaries and negative tests; Gazette page-image/historical-version proof. Rule 31 remains Partial.
+
+
+
+## Rule 32 — current formalisation boundary (30 December 2026)
+
+The defence route now distinguishes security, a timely affidavit with full disclosure, and court-authorised oral evidence with its own full-disclosure conditions. The earlier conflation of affidavit and oral evidence has been removed. Associated interest/costs, evidence limits, leave terms and conditional costs grounds are now explicit.
+
+**Still open:** executable 15-day and five-day clocks with boundary tests; adversarial negative cases for each branch; court questioning discretion; eligible-claim exhaustiveness; Gazette and historical-version proof from the repository's permitted source corpus only. Rule 32 remains Partial.
