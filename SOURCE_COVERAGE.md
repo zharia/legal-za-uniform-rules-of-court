@@ -90,11 +90,11 @@ conversion and are linked to their Gazette source in the amendment register.
 | 60 | Translation of documents | 5776 | Partial document translation model; positive/negative witnesses cover sworn translation prima-facie effect and conditional alternative-translation admission |
 | 61 | Interpretation of evidence | 5793 | Partial interpretation and cost model; positive/negative witnesses cover competent interpreter and faithful oath when evidence is not understood |
 | 62 | Filing, preparation and inspection of documents | 5811 | Partial filing/bundle and inspection model; positive/negative witnesses cover five-day applicant/plaintiff bundle preparation and non-applicant scope |
-| 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Partial foreign document authentication model |
-| 64 | Destruction of documents | 5916 | Partial records retention model |
-| 64A | Transfer of criminal records to archives | 5922 | Partial 30-year criminal records archive-transfer model |
-| 65 | Commissioners of the Court | 5931 | Partial foreign commissioner model |
-| 66 | Duration of writs of execution | 5944 | Partial writ duration model |
+| 63 | Authentication of documents executed outside the Republic for use within the | 5846 | Six new positive/negative regressions for ordinary routes, no-seal certification, the Rule 63(5) exception and the corrected overriding Rule 63(2A) route; source-to-model audit added; Rule 63 remains partial |
+| 64 | Destruction of documents | 5916 | New positive/negative witnesses distinguish the three-year eligibility power from actual registrar authorisation; Archives Act remains opaque |
+| 64A | Transfer of criminal records to archives | 5922 | Existing trigger/compliance model retained; new negative witness confirms the transfer duty's scope, disposal and 30-year conditions; Archives Act remains opaque |
+| 65 | Commissioners of the Court | 5931 | New positive/negative witnesses cover the non-resident appointment boundary and compliant foreign-commissioner route; historic transition proof remains open |
+| 66 | Duration of writs of execution | 5944 | Single canonical model retained with an opaque Prescription Act s 11(a)(ii) proposition; duplicate weaker model removed; existing positive/negative witnesses retained |
 | 67 | Tariff of court fees | 5953 | Partial model |
 | 67A | Costs | 5979 | Partial costs and scale model |
 | 68 | Tariff for sheriffs | 6039 | Partial sheriff tariff application and dispute model; full tariff item schedule remains open |
