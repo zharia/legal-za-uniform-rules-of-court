@@ -10093,8 +10093,8 @@ def Rule34ComprehensiveSafeguardsCompliant
   o.noticeStatesUnconditionalOrWithoutPrejudice ∧
   o.noticeStatesAllOrPartCostsOfferAndConditions ∧
   o.noticeStatesClaimAndCostsOrClaimOnly ∧
-  (o.costsDisclaimerMade →
-    (o.reasonsForCostsDisclaimerGiven ∧ o.actionSetDownOnCostsAlone)) ∧
+  (o.costsDisclaimerMade → o.reasonsForCostsDisclaimerGiven) ∧
+  (o.actionSetDownOnCostsAlone → o.costsDisclaimerMade) ∧
   (o.accepted →
     (o.daysFromReceiptOfNoticeToAcceptance ≤ 15 ∨
       (o.lateAcceptanceWrittenConsentOrCourtOrder ∧ o.lateAcceptanceConditionsFair))) ∧
@@ -10107,8 +10107,9 @@ def Rule34ComprehensiveSafeguardsCompliant
       o.alternativeAddressWithinTwentyFiveKilometresOfRegistrar ∧
       (¬ o.emailAddressAvailable ∨ o.emailAddressProvided) ∧
       o.noticeDeliveredAtEitherPermittedAddress)) ∧
-  (o.acceptedOfferNotInSatisfactionOfClaimAndCosts →
-    (o.fiveDaysNoticeBeforeCostsOnlyApplication → o.costsOnlyApplicationMade)) ∧
+  (o.costsOnlyApplicationMade →
+    (o.acceptedOfferNotInSatisfactionOfClaimAndCosts ∧
+      o.fiveDaysNoticeBeforeCostsOnlyApplication)) ∧
   (o.withoutPrejudice ∧ ¬ o.judgmentGiven →
     (¬ o.offerDisclosedBeforeJudgment ∧
       ¬ o.registrarFileContainsWithoutPrejudiceReference)) ∧
