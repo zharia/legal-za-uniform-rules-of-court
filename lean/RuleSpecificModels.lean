@@ -24240,13 +24240,7 @@ example : Rule40FreeProcessAndControl
        practitionerWithdrawsSettlesOrCompromises := False
        judgeLeaveForPractitionerToWithdrawSettleOrCompromise := False
        judgeMayGiveDirectionsForSubstitutePractitioner := False
-       opponentMayApplyToDismissOrDebar := True
-       applicationMadeToRegistrar := True
-       registrarRefersToAttorneyAndAdvocateIfEligible := True
-       practitionerBecomesUnableToAct := False
-       registrarMayNominateReplacementPractitioner := False
-       signedStatementOfGratuitousRepresentationFiled := True
-       judgeMayGiveDirectionsForSubstitutePractitioner := False } : Rule40IndigentApplication) := by
+       opponentMayApplyToDismissOrDebar := True } : Rule40IndigentApplication) := by
   simp [Rule40FreeProcessAndControl]
 
 example : ¬ Rule40FreeProcessAndControl
@@ -24277,13 +24271,7 @@ example : ¬ Rule40FreeProcessAndControl
        practitionerWithdrawsSettlesOrCompromises := True
        judgeLeaveForPractitionerToWithdrawSettleOrCompromise := False
        judgeMayGiveDirectionsForSubstitutePractitioner := False
-       opponentMayApplyToDismissOrDebar := True
-       applicationMadeToRegistrar := True
-       registrarRefersToAttorneyAndAdvocateIfEligible := True
-       practitionerBecomesUnableToAct := False
-       registrarMayNominateReplacementPractitioner := False
-       signedStatementOfGratuitousRepresentationFiled := True
-       judgeMayGiveDirectionsForSubstitutePractitioner := False } : Rule40IndigentApplication) := by
+       opponentMayApplyToDismissOrDebar := True } : Rule40IndigentApplication) := by
   simp [Rule40FreeProcessAndControl]
 
 end SouthAfricanUniformRules
