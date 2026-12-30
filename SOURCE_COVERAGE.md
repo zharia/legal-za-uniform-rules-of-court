@@ -79,12 +79,12 @@ conversion and are linked to their Gazette source in the amendment register.
 | 50 | Civil appeals from magistrates’ courts | 5042 | Current 2026 magistrates civil appeal model; record and set-down changes |
 | 51 | Criminal appeals from magistrates’ courts | 5166 | Current 2026 criminal notice-service and incarcerated appellant model |
 | 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Current 2026 SCA record transmission and fee/poverty model |
-| 53 | Reviews | 5255 | Current 2026 review record dispatch and electronic access model |
+| 53 | Reviews | 5255 | Current 2026 record dispatch/access model plus 13 new positive/negative procedure regressions for amendment, opposition, answering/replying affidavits, further affidavits and Rule 6 set-down delegation; source reconciliation documented |
 | 54 | Criminal proceedings – Provincial and local divisions | 5324 | Partial model |
 | 55 | Criminal proceedings – Circuit Court | 5387 | Partial Circuit Court process model |
 | 56 | Criminal proceedings – General | 5437 | Partial criminal police service and Rule 39 cross-application model |
 | 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Partial curator/Master and medical evidence model |
-| 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Partial POCA curatorship application model |
+| 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Conditional Rule 57A(3)(e) discharge/variation particulars gate; nine positive/negative application and interlocutory-notice regressions; POCA provisions remain opaque |
 | 58 | Interpleader | 5648 | Partial interpleader model; new positive/negative witnesses cover money and deliverable-thing stake security, sheriff claimant substitution and claimant-bar service prerequisites |
 | 59 | Sworn translators | 5735 | Partial sworn translator model; positive/negative witnesses cover admission, recent six-month competency certificate or alternative proof, oath and registrar notification duties |
 | 60 | Translation of documents | 5776 | Partial document translation model; positive/negative witnesses cover sworn translation prima-facie effect and conditional alternative-translation admission |
