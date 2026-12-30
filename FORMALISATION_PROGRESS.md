@@ -3700,3 +3700,22 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser acceptance on the same final commit.
 - **Rule 31 remains Partial.** The confession, barred-declaration and plea-default notice omissions have been corrected; registrar alternatives, rescission and source-version proof remain outstanding.
 - **Source restriction:** no source outside the repository's directly documented Uniform Rules source corpus was used.
+
+
+
+## Rule 32 — summary judgment — 30 December 2026
+
+- [x] Re-read the complete supplied Rule 32 text at `Uniform-Rules-of-Court.md:2252–2353`, including amendment annotations and repealed subrule (8A). No external legal source was consulted or added.
+- [x] Tightened the application model so interest/costs associated with an eligible claim are included when claimed.
+- [x] Corrected the defence model's alternative routes: satisfactory security; or bona fide defence supported by a timely affidavit with full disclosure; or bona fide defence supported by oral evidence only where the court grants leave and the oral evidence itself fully discloses the grounds and material facts.
+- [x] Removed an unsound implication that oral-evidence route must also satisfy affidavit-only disclosure fields.
+- [x] Added theorem-level extraction for the permitted defence route, Rule 32(4) plaintiff-evidence/cross-examination limits, leave terms, and the conditional cost-order grounds under subrule (9).
+- [x] Reconciled the eight-module declaration inventory to **3,791 declarations across 194 module/section groups** and refreshed the exact-count CI guard. The provenance append includes previously unindexed Rule 32 declarations and the newly added declarations.
+- [ ] Add executable date arithmetic for 15 days after plea, 15 days from delivery of liquid-document notice to hearing, and five days before hearing; include exact-boundary, one-day-short/late and invalid-date cases.
+- [ ] Add independent negative witnesses for each affidavit field, security satisfaction, bona fide defence, oral leave, oral disclosure, plaintiff evidence limitation, cross-examination, split-defendant orders, partial-claim paid-balance exception, leave terms and each costs ground.
+- [ ] Model and test the court's express power to put elucidating questions to oral witnesses without turning it into cross-examination.
+- [ ] Check Rule 32 claim eligibility exhaustively against the existing typed eligible-claim enumeration and the source's "only" restriction.
+- [ ] Complete source/version proof, including Gazette page-image verification and historical text, strictly from instruments and source material already included in this repository's source documentation.
+- [ ] Run integrated Lean, no-sorry/axiom, provenance, source-consistency, Pages and browser acceptance on the same final commit.
+- **Rule 32 remains Partial.** The affidavit/oral-evidence branch has been corrected; date arithmetic, adversarial negative coverage and source proof remain open.
+- **Source restriction:** no source outside the repository's directly documented Uniform Rules source corpus was used.
