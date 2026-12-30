@@ -3742,10 +3742,26 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Re-read Rule 34(1)–(14) in the supplied source at `Uniform-Rules-of-Court.md:2397–2477`, including the 2012/2023 amendment annotations. No external legal source was consulted.
 - [x] Added a comprehensive safeguard record covering notice to all parties; unconditional/without-prejudice status; all/part costs and claim scope; cost-disclaimer reasons; 15-day acceptance and authorised late acceptance; registrar handover of power of attorney; 10-day payment/performance default and five-day written enforcement notice; registrar-to-judge application and costs.
 - [x] Added alternative address conditions (not PO box/poste restante; within 25km of Registrar; email if available; delivery at a permitted address), costs-only application notice, without-prejudice confidentiality, post-judgment costs relevance, five-day written reconsideration notice, preserved court discretion and improper-disclosure costs sanction.
-- [x] Reconciled the eight Lean modules to **3,803 declarations across 336 provenance groups** and refreshed the exact declaration-count guard.
+- [x] Reconciled the eight Lean modules to **3,812 declarations across 337 provenance groups** and refreshed the exact declaration-count guard.
 - [ ] Correct permissive/discretionary wording and add negative witnesses for each condition, especially costs-only application, cost-disclaimer set-down, registrar handover and the court's costs discretion.
 - [ ] Add executable 15-day acceptance, 10-day performance and five-day enforcement/reconsideration date calculations with exact-boundary, late and invalid-date cases.
 - [ ] Add a complete Rule 34(14) mutatis-mutandis route for motion proceedings, counterclaims and Rule 13 third-party relief.
 - [ ] Verify 25km/address/email alternatives and each offeror/recipient category against the exact supplied subrules.
 - [ ] Complete amendment/version proof strictly from Gazette instruments already present in repository source documentation; do not import external sources.
 - **Rule 34 remains Partial.** Comprehensive conditions are now represented, but adversarial testing, date arithmetic and source/version proof remain open.
+
+
+
+## Rule 34A — interim payments — 30 December 2026
+
+- [x] Re-read Rule 34A(1)–(11) at `Uniform-Rules-of-Court.md:2491–2555`; only the repository's supplied source text and inline annotations were used.
+- [x] Added the good-cause gate for further interim-payment applications, whether the earlier application was granted or refused.
+- [x] Added a quantified ceiling: payment must not exceed a reasonable proportion cap, which itself cannot exceed likely recoverable damages; contributory negligence, set-off and counterclaim are explicitly represented.
+- [x] Added final adjustment routes for repayment, variation/discharge and contribution/indemnity from another defendant; scoped full payment to the plaintiff unless the court orders otherwise.
+- [x] Reconciled the eight Lean modules to **3,812 declarations across 337 provenance groups**.
+- [ ] Add executable arithmetic and adversarial boundary tests for the amount cap and repeat-application good-cause gate.
+- [ ] Distinguish discretionary judicial decisions from mandatory preconditions and add negative witnesses for missing insurance/means, liability/judgment gateway, no proof, premature disclosure and discontinuance without consent.
+- [ ] Test each repayment, variation, discharge and contribution/indemnity route separately, including recovery limits.
+- [ ] Formalise and test the Rule 34A(11) mutatis-mutandis application to claims in reconvention.
+- [ ] Complete source/version proof from instruments directly included in repository source documentation only.
+- **Rule 34A remains Partial.** Good cause, a quantified reasonable-proportion cap and adjustment alternatives are now explicit; discretion, adversarial tests and source/version proof remain open.
