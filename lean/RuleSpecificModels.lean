@@ -15417,10 +15417,16 @@ def Rule63CourtOrPublicOfficeAcceptancePower
 
 def Rule63AuthenticationSufficient (d : Rule63ForeignDocumentAuthentication) : Prop :=
   d.executedOutsideRepublic ∧ d.foreignDocumentForUseInRepublic ∧
-    Rule63RecognisedAuthenticationRoute d ∧
-    d.authenticationAtForeignPlace ∧ d.authenticatorSignsAuthentication ∧
-    (d.authenticatorSealAffixed ∨
-      (d.authenticatorHasNoOfficialSeal ∧ d.noSealFactCertifiedUnderSignature))
+    (d.apostilleFromHagueConventionState ∨
+      ((d.authenticatedBySouthAfricanDiplomaticOrConsularOfficer ∨
+        d.authenticatedByRecognisedUkConsularOfficer ∨
+        d.authenticatedByForeignGovernmentAuthority ∨
+        d.foreignAuthorisedAuthenticatorCertified ∨
+        d.authenticatedByRecognisedForeignNotary ∨
+        d.activeServiceAndSADFCommissionedOfficer) ∧
+        d.authenticationAtForeignPlace ∧ d.authenticatorSignsAuthentication ∧
+        (d.authenticatorSealAffixed ∨
+          (d.authenticatorHasNoOfficialSeal ∧ d.noSealFactCertifiedUnderSignature))))
 
 def Rule63MagistratesPowerOfAttorneyExemption
     (d : Rule63ForeignDocumentAuthentication) : Prop :=
@@ -15453,6 +15459,32 @@ example : ¬ Rule63AuthenticationSufficient
        lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
        dulySignedAndAttestedByTwoCompetentWitnesses := False } : Rule63ForeignDocumentAuthentication) := by
   simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+
+/-- Rule 63(2A) is an overriding route: a qualifying Convention
+    authentication does not additionally inherit Rule 63(2)'s place,
+    authenticator-signature or seal conditions. The single proposition
+    records both Convention-compliant authentication and Convention-party
+    origin; no Convention text is imported. -/
+example : Rule63AuthenticationSufficient
+    ({ executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := True
+       authenticationAtForeignPlace := False
+       authenticatorSignsAuthentication := False
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := False
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := False
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63AuthenticationSufficient]
 
 /-- Rule 63(4) supplies a discretionary alternative; its availability does
     not make acceptance automatic. -/
