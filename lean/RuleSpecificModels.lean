@@ -10860,6 +10860,8 @@ theorem rule38_commission_oral_evidence_requires_presence_and_cross_examination
 structure Rule40IndigentApplication where
   naturalPerson : Prop
   doesNotQualifyForLegalAid : Prop
+  applicationMadeToRegistrar : Prop
+  registrarRefersToAttorneyAndAdvocateIfEligible : Prop
   seeksToBringOrDefendOrContinueProceedings : Prop
   continuationApplication : Prop
   changedCircumstancesExplained : Prop
@@ -10879,11 +10881,13 @@ structure Rule40IndigentApplication where
   registrarMaintainsPractitionerRosterAndRotation : Prop
   practitionerWithdrawsSettlesOrCompromises : Prop
   judgeLeaveForPractitionerToWithdrawSettleOrCompromise : Prop
+  judgeGivesDirectionsForSubstitutePractitionerIfNeeded : Prop
   opponentMayApplyToDismissOrDebar : Prop
 
 def Rule40ApplicationEligible (a : Rule40IndigentApplication) : Prop :=
   a.naturalPerson ∧ a.doesNotQualifyForLegalAid ∧
-    a.seeksToBringOrDefendOrContinueProceedings
+    a.applicationMadeToRegistrar ∧ a.seeksToBringOrDefendOrContinueProceedings ∧
+    a.registrarRefersToAttorneyAndAdvocateIfEligible
 
 def Rule40ContinuationApplicationCompliant (a : Rule40IndigentApplication) : Prop :=
   a.continuationApplication →
@@ -10905,7 +10909,8 @@ def Rule40FreeProcessAndControl (a : Rule40IndigentApplication) : Prop :=
     a.pleadingsAndProcessHeadedIndigent ∧
     a.registrarMaintainsPractitionerRosterAndRotation ∧
     (a.practitionerWithdrawsSettlesOrCompromises →
-      a.judgeLeaveForPractitionerToWithdrawSettleOrCompromise)
+      (a.judgeLeaveForPractitionerToWithdrawSettleOrCompromise ∧
+        a.judgeGivesDirectionsForSubstitutePractitionerIfNeeded))
 
 theorem rule40_indigent_status_requires_natural_person_and_no_legal_aid
     (a : Rule40IndigentApplication)
@@ -10918,6 +10923,51 @@ theorem rule40_continuation_requires_changed_circumstances_and_notice
     (hc : a.continuationApplication) :
     a.changedCircumstancesExplained ∧ a.noticeToOppositeParty := by
   exact ⟨(h hc).1, (h hc).2.1⟩
+
+structure Rule40OpponentChallenge where
+  indigentProcessUsed : Prop
+  opponentAppliesOnNotice : Prop
+  courtDismissesClaimOrDefence : Prop
+  courtDebarsContinuationAsIndigent : Prop
+  courtMakesCostsOrder : Prop
+
+def Rule40OpponentChallengeCompliant (c : Rule40OpponentChallenge) : Prop :=
+  (c.courtDismissesClaimOrDefence ∨ c.courtDebarsContinuationAsIndigent ∨
+    c.courtMakesCostsOrder) →
+      (c.indigentProcessUsed ∧ c.opponentAppliesOnNotice)
+
+theorem rule40_opponent_remedy_requires_application_on_notice
+    (c : Rule40OpponentChallenge)
+    (h : Rule40OpponentChallengeCompliant c)
+    (horder : c.courtDismissesClaimOrDefence ∨
+      c.courtDebarsContinuationAsIndigent ∨ c.courtMakesCostsOrder) :
+    c.indigentProcessUsed ∧ c.opponentAppliesOnNotice :=
+  h horder
+
+structure Rule40CostsDistribution where
+  indigentLitigantAwardedCosts : Prop
+  attorneyIncludesOrdinaryFeesAndDisbursements : Prop
+  costsReceivedInWholeOrPart : Prop
+  sheriffProcessChargesPaidFirst : Prop
+  attorneyAndAdvocateTaxedFeesPaidSecond : Prop
+  attorneyAndAdvocatePaidProRataIfNecessary : Prop
+
+def Rule40CostsDistributionCompliant (c : Rule40CostsDistribution) : Prop :=
+  (c.indigentLitigantAwardedCosts →
+    c.attorneyIncludesOrdinaryFeesAndDisbursements) ∧
+  (c.costsReceivedInWholeOrPart →
+    (c.sheriffProcessChargesPaidFirst ∧
+      c.attorneyAndAdvocateTaxedFeesPaidSecond ∧
+      c.attorneyAndAdvocatePaidProRataIfNecessary))
+
+theorem rule40_costs_distribution_prioritises_sheriff_then_taxed_practitioner_fees
+    (c : Rule40CostsDistribution)
+    (h : Rule40CostsDistributionCompliant c)
+    (hreceived : c.costsReceivedInWholeOrPart) :
+    c.sheriffProcessChargesPaidFirst ∧
+      c.attorneyAndAdvocateTaxedFeesPaidSecond ∧
+      c.attorneyAndAdvocatePaidProRataIfNecessary :=
+  h.2 hreceived
 
 
 
