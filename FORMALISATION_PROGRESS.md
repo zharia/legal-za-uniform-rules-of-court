@@ -887,7 +887,7 @@ The source snapshot remains the 4 July 2025 consolidation with selected later ov
 
 ## 10. Further source audit — Forms and proposed amendments (18 December 2026)
 
-- [x] Confirmed that the 4 July 2025 SAFLII consolidation's Schedule pages contain form identifiers/titles and expressly direct readers to separate PDFs; they do not supply the complete printable form bodies.
+- [x] Confirmed that the supplied 4 July 2025 consolidation's Schedule pages contain form identifiers/titles and expressly direct readers to separate PDFs; they do not supply the complete printable form bodies.
 - [x] Located the Department of Justice High Court Uniform Rules forms index. It publishes 19 PDFs (First Schedule Forms 2, 2(A), 6, 7, 8, 11–15, 17, 19, 21; Second Schedule A, B, C, E, F, H) and lists Forms 22–24 as repealed. All 19 PDFs are now classified: 14 were superseded by GN R.3397/2023, Forms 2 and 2(A) by GN R.3/2016, Form 17 by GN R.1318/2018, Form 6 is repealed, and Form 21 matches GN R.5560/2024.
 - [x] Visually audited the English pages of GN R.3397/2023, GG 48571 (Gazette pages 69–92; internal form pages 21–44). It contains 15 First Schedule forms (1, 2A, 3, 7, 8, 11–16, 18–21) and 8 Second Schedule forms (A, B, C, E, F, H, I and J). The Gazette versions, not older DoJ portal copies, control for these forms.
 - [x] Confirmed that DoJ portal copies of Forms 2(A), 7, 17, A, B, C and E retain legacy Supreme Court wording/layout; Form 21 is a later 22 November 2024 version reflecting the subsequent execution-sale amendments. No unresolved portal-PDF currency classification remains; source and field semantics remain distinct from portal status.
