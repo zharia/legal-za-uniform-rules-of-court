@@ -15467,8 +15467,8 @@ theorem rule63_hague_apostille_is_a_sufficient_authentication_route
     under the authenticator's signature. -/
 example : ¬ Rule63AuthenticationSufficient
     ({ documentKind := .otherWriting
-      purportsMadeBeforeSection8Officer := False
-      executedOutsideRepublic := True
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := True
        foreignDocumentForUseInRepublic := True
        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := True
        authenticatedByRecognisedUkConsularOfficer := False
@@ -15494,8 +15494,8 @@ example : ¬ Rule63AuthenticationSufficient
     origin; no Convention text is imported. -/
 example : Rule63AuthenticationSufficient
     ({ documentKind := .otherWriting
-      purportsMadeBeforeSection8Officer := False
-      executedOutsideRepublic := True
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := True
        foreignDocumentForUseInRepublic := True
        authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
        authenticatedByRecognisedUkConsularOfficer := False
@@ -15523,8 +15523,8 @@ theorem rule63_actual_signature_acceptance_is_discretionary :
       ¬ Rule63AuthenticationSufficient d := by
   refine ⟨
     { documentKind := .otherWriting
-      purportsMadeBeforeSection8Officer := False
-      executedOutsideRepublic := False
+       purportsMadeBeforeSection8Officer := False
+       executedOutsideRepublic := False
       foreignDocumentForUseInRepublic := False
       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
       authenticatedByRecognisedUkConsularOfficer := False
