@@ -15008,6 +15008,7 @@ example : ¬ Rule57ReleaseApplicationCompliant
 structure Rule57APOCAApplication where
   applicationUnderPOCASections28_30_2Or47ReadWith42 : Prop
   appointmentVariationRescissionOrDischarge : Prop
+  applicationSeeksDischargeVariationOrRescission : Prop
   broughtUnderRule6AndFirstScheduleForms : Prop
   curatorAppointmentMayBeCombinedWithPreservationOrRestraintRelief : Prop
   interlocutoryOrderNeeded : Prop
@@ -15028,7 +15029,9 @@ def Rule57APOCAApplicationCompliant (a : Rule57APOCAApplication) : Prop :=
     a.statutoryProvisionIdentified ∧ a.groundsAndCuratorFunctionsParticularised ∧
     a.affectedPersonAndPropertyIdentified ∧
     a.curatorIdentityPowersAndDutiesParticularised ∧
-    a.dischargeVariationOrRescissionGroundsParticularised ∧ a.draftOrderAttached
+    (a.applicationSeeksDischargeVariationOrRescission →
+      a.dischargeVariationOrRescissionGroundsParticularised) ∧
+    a.draftOrderAttached
 
 def Rule57AInterlocutoryApplicationCompliant (a : Rule57APOCAApplication) : Prop :=
   a.interlocutoryOrderNeeded → a.interlocutoryApplicationOnRule6_11Notice
@@ -32340,6 +32343,7 @@ example : ¬ ValidRule53ReviewProcedure2026
 def rule57APOCAApplicationFixture : Rule57APOCAApplication where
   applicationUnderPOCASections28_30_2Or47ReadWith42 := True
   appointmentVariationRescissionOrDischarge := True
+  applicationSeeksDischargeVariationOrRescission := False
   broughtUnderRule6AndFirstScheduleForms := True
   curatorAppointmentMayBeCombinedWithPreservationOrRestraintRelief := False
   interlocutoryOrderNeeded := False
@@ -32348,7 +32352,7 @@ def rule57APOCAApplicationFixture : Rule57APOCAApplication where
   groundsAndCuratorFunctionsParticularised := True
   affectedPersonAndPropertyIdentified := True
   curatorIdentityPowersAndDutiesParticularised := True
-  dischargeVariationOrRescissionGroundsParticularised := True
+  dischargeVariationOrRescissionGroundsParticularised := False
   draftOrderAttached := True
   courtConfirmsOrVariesCuratorPowers := False
   courtMayDirectServiceJoinderOrFurtherEvidence := False
@@ -32386,5 +32390,22 @@ example : ¬ Rule57AInterlocutoryApplicationCompliant
       interlocutoryOrderNeeded := True
       interlocutoryApplicationOnRule6_11Notice := False } := by
   simp [Rule57AInterlocutoryApplicationCompliant, rule57APOCAApplicationFixture]
+
+
+/- Rule 57A(3)(e) is conditional: particulars supporting discharge,
+   variation or rescission are required only where that relief is sought.
+   An appointment-only application is not burdened with an irrelevant
+   pleading requirement. -/
+example : Rule57APOCAApplicationCompliant
+    { rule57APOCAApplicationFixture with
+      applicationSeeksDischargeVariationOrRescission := True
+      dischargeVariationOrRescissionGroundsParticularised := True } := by
+  simp [Rule57APOCAApplicationCompliant, rule57APOCAApplicationFixture]
+
+example : ¬ Rule57APOCAApplicationCompliant
+    { rule57APOCAApplicationFixture with
+      applicationSeeksDischargeVariationOrRescission := True
+      dischargeVariationOrRescissionGroundsParticularised := False } := by
+  simp [Rule57APOCAApplicationCompliant, rule57APOCAApplicationFixture]
 
 end SouthAfricanUniformRules
