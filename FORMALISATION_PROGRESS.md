@@ -381,7 +381,7 @@ The latest successful Lean run is #52676619641 on `a967853`. Earlier Pages/sourc
 - [x] Produced a declaration-to-clause crosswalk for all current and deleted Rule 49 provisions, identifying the existing dual-version declarations and historical-only paths. Remaining stale-predicate/version validation and adversarial testing stay open.
 - [ ] Add missing current-clause predicates and adversarial positive/negative/boundary tests, including the 49(1)(c) reasons-request route, 49(4) notice content, 49(7) e-Justice copy branch and 49(15) conditional copies.
 - [x] Kept the exact provenance inventory at 3,017 (no new declarations); updated the Rule 49 reconciliation crosswalk, completion matrix, README, website guidance and progress ledger. Pages checks and deployed Chromium verification passed in #1038/#1039 and deployment #35 attempt 2.
-- [ ] Extend positive/negative/boundary witnesses for omitted-record limits, special-case court override and remaining discretionary powers; visually inspect the relevant GN R.2642/1987 Gazette pages; complete practitioner-oriented case-law review and independent external practitioner review.
+- [ ] Extend positive/negative/boundary witnesses for omitted-record limits, special-case court override and remaining discretionary powers; visually inspect the relevant GN R.2642/1987 Gazette pages; complete source-only semantic review and independent practitioner review constrained to the permitted corpus.
 - **Status remains Partial.** Opening the milestone and recording existing declarations does not establish legal completeness.
 
 ## Repository SOP and milestone tracking — 19 December 2026
@@ -843,7 +843,7 @@ Form 16B has a 39-field Lean schema and Markdown working transcription. Working 
 ## 4. Formalisation discipline
 
 1. **Source fidelity:** encode the supplied consolidation, not an assumed later version. Any later legal update must be a separately recorded source revision.
-2. **No silent legal supplementation:** external statutes, case law and practice directions are outside the present source unless separately supplied and versioned.
+2. **No silent legal supplementation:** only sources already included directly in the repository's Uniform Rules source documentation may be used; no outside source is admitted by separate supply or web discovery.
 3. **Modal precision:** distinguish mandatory language, permissions, discretions, prohibitions and conditions.
 4. **Temporal precision:** do not treat every number of “days” as court days. The relevant rule controls the unit and exclusions.
 5. **No vacuous theorem inflation:** reflexivity, restatement of a definition, or a theorem whose assumptions already contain its conclusion is not meaningful progress.
@@ -1458,7 +1458,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added the Rule 45(8)(b) pledged/leased/conditional-sale interest route and Rule 45(9) lien notices with warrant; separated inspection powers from attachment completion.
 - [x] Expanded garnishee models for notice/payment, receipt discharge, sheriff's mandatory notification, non-dispute/non-appearance execution power, admitted-part/no-admission remedies, costs discretion and discretionary uneconomic-debt disposal.
 - [x] Added a detailed clause-by-clause source reconciliation at `docs/GN_R5560_2024_RULE45_RECONCILIATION.md`; updated ontology, semantic register, matrix, source coverage, impact map and provenance.
-- [ ] Remaining: verify unchanged subrules and pre-2024 amendment chain; resolve operational tension between immediate perishable sale and Rule 45(7)(c)'s 15-day other-sheriff notice; full Rule 46/58/case-law interaction; complete negative tests and independent practitioner review.
+- [ ] Remaining: verify unchanged subrules and pre-2024 amendment chain; resolve operational tension between immediate perishable sale and Rule 45(7)(c)'s 15-day other-sheriff notice; full Rule 46/58 source-text interaction; complete negative tests and independent practitioner review.
 
 ### Rules 49–67A — appellate, criminal, curatorship and evidentiary procedure — 19 December 2026
 
@@ -2096,7 +2096,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added a perishable-route boundary theorem showing that the ordinary public-auction and CPA conditions are not imposed by the model on the distinct Rule 45(7)(b) route. The 15-day (7)(c) notice still remains in the predicate for both routes; the operational interaction with an immediate sale is expressly left for legal review.
 - [x] Full seven-module Lean build and unfinished-proof/axiom guard passed in [#50526097324](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50526097324) (19 Lake jobs). Pages JavaScript/index/navigation/guide/static-asset/legal-source checks, exact 3,005-declaration provenance check and Chromium desktop/mobile browser acceptance passed in [#50526177927](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50526177927). The only Lean warning is the unrelated pre-existing unused `hrefused` binder at `RuleSpecificModels.lean:6772`.
 - [x] Updated the public Rule 45 guide to explain the ordinary/perishable sale distinction, separate 15-day and 10-day sheriff notices, CPA notice condition for electronic simultaneous auctions, and unresolved perishable-sale timing tension. Pages source/browser checks passed in [#50526440923](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50526440923); deployment and deployed Chromium verification passed in [#50526440906](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50526440906).
-- [ ] Rule 45 remains Partial: unchanged text, earlier amendment chain, Rule 46/58 integration, case-law boundaries, complete exception coverage and independent practitioner review remain open.
+- [ ] Rule 45 remains Partial: unchanged text, earlier amendment chain, Rule 46/58 integration, source-only interpretive boundaries, complete exception coverage and independent practitioner review remain open.
 
 ### Rule 46 — GN R.5560/2024 immovable-execution reconciliation — 19 December 2026
 
@@ -2124,7 +2124,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Added a focused semantic reconciliation at docs/RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md; split Rule47/Rule48 provenance groups and regenerated declaration line references. Inventory is 3,011 declarations across seven modules.
 - [x] Full seven-module Lean build and unfinished-proof/axiom guard passed in [#50528151712](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50528151712) (19 Lake jobs). The only warning remains the unrelated unused hrefused binder in RuleSpecificModels.
 - [x] Pages legal-consistency, exact 3,011-declaration provenance and Chromium desktop/mobile browser acceptance passed in [#50528588044](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50528588044).
-- [ ] Review reasonable-time and entitlement case law, costs, historical amendment chain, exceptions and independent practitioner review. Rule 47 remains Partial.
+- [ ] Resolve reasonable-time and entitlement interpretation from the permitted Rule text only, costs, historical amendment chain, exceptions and independent practitioner review. Rule 47 remains Partial.
 
 
 ### Rule 48 — review of taxation — 19 December 2026
@@ -2136,9 +2136,9 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 - [x] Separated the judge/court's discretionary costs order from its power to fix review costs as a sum.
 - [x] Made delivery of the review notice to the taxing master, stated-case supply to each party, and report supply to each party explicit.
 - [x] Added `docs/RULE48_TAXATION_REVIEW_RECONCILIATION.md`; refreshed Rule48 provenance and exact declaration inventory to 3,017 across seven modules.
-- [x] Inspected the GN R.849/2000 Gazette substitution pages; recorded the 25 September 2000 commencement, R100 threshold and earlier amendment references. Added case-law review leads without treating them as exhaustive precedent analysis.
+- [x] Inspected the GN R.849/2000 Gazette substitution pages; recorded the 25 September 2000 commencement, R100 threshold and earlier amendment references. Earlier case-law review leads were subsequently quarantined under the strict source boundary and are not used as evidence.
 - [x] Seven-module Lean build and unfinished-proof guard passed in [#50531817075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50531817075) (19 Lake jobs). Pages legal-source consistency, exact 3,017-declaration provenance and Chromium desktop/mobile acceptance passed in [#50532041138](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50532041138).
-- [ ] Remaining: primary Gazette page-image audit of the 1966/1967/1987 amendments and transitional/version effects of the 2000 substitution; Rule 70 interaction; reviewable-error and costs case law; deadline exceptions; adversarial negative/boundary tests and independent practitioner review. Rule 48 remains Partial.
+- [ ] Remaining: primary Gazette page-image audit of the 1966/1967/1987 amendments and transitional/version effects of the 2000 substitution; Rule 70 interaction; reviewable-error and costs questions not settled by the permitted source text; deadline exceptions; adversarial negative/boundary tests and independent practitioner review. Rule 48 remains Partial.
 
 - [x] Corrected a substantive Rule 49 semantic defect in `Rule49CurrentOmissionAndSpecialCaseCompliant`: the court's discretionary power to require the whole record was incorrectly encoded as a mandatory compliance condition. The predicate now preserves the power without forcing its exercise. Source commit `4f380d0e9f7ce0364131d28f3f05c3cd77c18b9a`; no declaration-count change.
 
@@ -2146,7 +2146,7 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 - [x] Strengthened Rule 49(7)(a)–(8) record predicates: the integrated current model now requires simultaneous record delivery with set-down, service on all other parties, clearly typed record, double spacing, consecutive pagination and every-tenth-line numbering. No new declarations; provenance remains 3,017. Source commit `1b0dcd4c8308b4c399f87349e3d589a195159962`.
 
-- [x] Completed an explicit declaration-to-clause crosswalk for Rule 49(1)–(18), including the 2026 deleted provisions and the separate 2015 repeal marker. Recorded exact existing model names, coverage disposition and remaining primary-source, coherence, adversarial-test, case-law and public-guide gaps in `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md`.
+- [x] Completed an explicit declaration-to-clause crosswalk for Rule 49(1)–(18), including the 2026 deleted provisions and the separate 2015 repeal marker. Recorded exact existing model names, coverage disposition and remaining primary-source, coherence, adversarial-test, source-only interpretation and public-guide gaps in `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md`.
 
 - [x] Seven-module Lean build and unfinished-proof/axiom guard passed after duplicate removal and Rule 49 predicate corrections in runs [#50535064712](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50535064712), [#50535181711](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50535181711), [#50535227986](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50535227986) and [#50535283324](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50535283324). These runs validate successive corrected Lean states; the latest record-model state compiled in #50535283324.
 - [x] Investigated Pages check [#50535326502](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50535326502): JavaScript, index, navigation, accessibility, public guide and static asset checks passed; provenance check found stale source line references caused by the new Rule 49 fields/predicate layout. Restored the original line offsets without changing declaration inventory or model semantics; rerun Pages provenance/browser validation remains pending.
@@ -2190,12 +2190,12 @@ GN R.2164/1987 has been primary-source verified and modelled: Gazette 10958, p. 
 
 - [x] Audited Rule 49(1)(b) against GN R.6975/2025: the post-judgment leave application must itself state its grounds; the 15-day period runs from the order unless reasons/full reasons are delivered later, in which case it runs from that later date. Corrected the model so the later-reasons route displaces, rather than merely supplements, the order-date route.
 - [x] Integrated Rule 49(1)(c) with Rule 27(3): where the court declares reasons will be furnished on application, the request is due within 10 days; a late request is not silently accepted but requires Rule 27 condonation. Added positive/negative Lean witnesses for late reasons after condonation, missing grounds, the wrong 15-day trigger, and an uncondoned late reasons request.
-- [x] Embedded the Rule 27(3) application-on-notice, good-cause and court-grant conditions in the Rule 49(1)(c) reasons-request predicate; added cross-rule boundary witnesses. Case-law lead: *M.W v C.W* (2462/2019) [2025] ZANCHC 34, especially paras [2]–[3], treats Rule 49(1)(c) non-compliance as requiring a Rule 27(3) condonation application before the later-reasons Rule 49(1)(b) period can be relied upon. Lean run #744 is pending.
+- [x] Historical case-law citation for the Rule 49(1)(c)/Rule 27(3) interaction quarantined and removed from the Rule 49 reconciliation. The modelled cross-Rule reading must be justified solely from the supplied Rule 49/Rule 27 text and directly documented source materials; otherwise it remains unresolved.
 
 - [x] Strengthened the late Rule 49(1)(c) request path so the embedded Rule 27 relief is not a bare Boolean: it must satisfy the existing Rule 27 model's application-on-notice, good-cause and court-grant conditions. The cross-rule witness now proves that a late request fails without all three. The corrected Rule 49 leave/reasons model and all five new boundary witnesses passed the seven-module Lean build and unfinished-proof guard in [run #749](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50538835157). The declaration inventory remains 3,017.
 
 
-- [x] Added a substantive Rule 49(9) practitioner authority: *Eye Site Gauteng Incorporated v Stanley & De Kock Optometrists Incorporated* [2012] ZAWCHC 103, paras [39]–[51]. The court distinguished the duty to exclude formal/immaterial material from the separate written-consent omission mechanism; rejected mere potential relevance as a basis to include documents; treated conscientious record curation as counsel's duty; and imposed personal attorney-and-own-client costs for unnecessary record preparation. This is a case-law lead and application note, not an exhaustive precedent review.
+- [x] Historical practitioner case-law citation concerning Rule 49(9) quarantined and removed from the Rule 49 reconciliation. No case-derived proposition or costs consequence is used in the formalisation.
 
 - [x] Further tightened Rule 49(1)(a)–(b): if leave is requested at the time of judgment/order, its grounds must be stated then; otherwise the later application must state its grounds and meet the correct 15-day trigger. Added a negative witness for an at-judgment request without grounds. This final refinement is in commit `4481d835ca9260f4c557418452ee436b19efb042`; its namespace correction is in `57972bf5b90b19272f564b793ae4fc7dfcda463`, and the corrected source and all Rule 49 witnesses passed the seven-module Lean build and unfinished-proof guard in [#751](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50539121933), so this last refinement is not yet marked validated.
 
