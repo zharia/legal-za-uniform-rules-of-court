@@ -10282,7 +10282,8 @@ def Rule34AFinalAdjustmentCompliant (a : Rule34AFinalAdjustment) : Prop :=
         a.courtMakesFinalOrInterlocutoryAdjustmentOrder)) ∧
   (a.anotherDefendantPaysContributionOrIndemnity →
     a.recoveryRelatesToClaimOrRemedy) ∧
-  (a.paymentPaidInFullToPlaintiff ∨ a.courtOrdersDifferentPaymentTreatment)
+  (a.interimPaymentOrderedOrMade →
+    (a.paymentPaidInFullToPlaintiff ∨ a.courtOrdersDifferentPaymentTreatment))
 
 theorem rule34a_adjustment_requires_prior_payment_or_order_and_court_order
     (a : Rule34AFinalAdjustment)
