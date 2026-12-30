@@ -58,6 +58,21 @@ For every work item:
 
 The current M0 specialist registers include `docs/HIGH_COURT_SEAT_REGISTER.md`, `docs/CIRCUIT_COURT_REGISTER.md` and `docs/OLDER_TARIFF_SOURCE_RECONCILIATION.md`. They distinguish seat identity from circuit-district status and historical instrument identity/date from proof of the instrument's operative impact.
 
+## Mandatory multi-Rule execution protocol
+
+The repository owner has expressly rejected one-Rule-at-a-time execution. This is a binding execution constraint, not a stylistic preference.
+
+- **Never make one Rule the unit of work, the unit of a response, or the stopping point.** Do not formalise one Rule, report it, and wait for another instruction before proceeding.
+- Work in **integrated multi-Rule batches**. Select a coherent range or shared procedural mechanism and advance several affected Rules together (for example, a connected pleading/deadline sequence, joinder/party procedure, trial evidence, remedies, or costs). Where the source and model permit, cover multiple Rules in the same implementation and validation cycle.
+- Continue into the next coherent batch after completing a batch. Do not stop merely because one Rule or one small patch is complete. Do not ask the owner to say “continue” when the standing instruction is to continue the project.
+- Keep the golden path on substantive Lean implementation and tests. An audit, inventory, README edit, progress entry, or declaration-count update is supporting work; none may be substituted for the implementation batch.
+- Each batch must change executable models and/or meaningful tests across multiple Rules, unless a specifically identified technical dependency genuinely prevents it. If such a dependency exists, record the exact blocker and continue with other unblocked Rules in the same batch.
+- Validate the integrated batch, repair failures, and rerun against the resulting main commit. Do not report a failed intermediate run as success. Do not claim the whole project is complete because a batch builds.
+- Preserve the user-imposed source boundary above. Do not use sources outside the material already included directly in Uniform-Rules-of-Court.md or the repository's existing Uniform Rules source documentation.
+- Update the chronological progress log and outstanding-boundary ledger with the actual multi-Rule work, exact commits, CI run and limitations. Keep all affected Rules Partial until their own evidence gates are met.
+
+This protocol supersedes any workflow interpretation that would serialize the project into one-Rule increments or allow administrative documentation to displace implementation.
+
 ## Definition of done
 
 Before closing a task:
