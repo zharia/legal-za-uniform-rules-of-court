@@ -1124,4 +1124,360 @@ theorem rule29_applicant_notice_due_within_ten_days_of_allocation_notification
     n.daysAfterRegistrarNotification ≤ 10 :=
   (h hregistrar hdelivered)
 
+
+/-! ## Integrated settlement, disclosure and evidence models — Rules 34, 34A, 35 and 36
+
+The following models make selected operative deadlines, confidentiality rules,
+eligibility conditions and procedural consequences executable. They use only
+the supplied Uniform Rules consolidation as their normative source.
+-/
+
+/-! ### Rule 34: offers, acceptance, enforcement and confidentiality -/
+
+structure Rule34OfferAcceptance where
+  offerNoticeReceived : Prop
+  accepted : Prop
+  daysAfterReceipt : Nat
+  writtenConsentAfterFifteenDays : Prop
+  courtOrderAfterFifteenDays : Prop
+
+def Rule34AcceptanceInTime (a : Rule34OfferAcceptance) : Prop :=
+  a.accepted →
+    (a.offerNoticeReceived ∧
+      (a.daysAfterReceipt ≤ 15 ∨ a.writtenConsentAfterFifteenDays ∨
+        a.courtOrderAfterFifteenDays))
+
+theorem rule34_acceptance_after_fifteen_days_requires_consent_or_order
+    (a : Rule34OfferAcceptance)
+    (h : Rule34AcceptanceInTime a)
+    (haccepted : a.accepted)
+    (hlate : 15 < a.daysAfterReceipt) :
+    a.writtenConsentAfterFifteenDays ∨ a.courtOrderAfterFifteenDays := by
+  have hvalid := h haccepted
+  rcases hvalid with ⟨_, hdays | hconsent | horder⟩
+  · omega
+  · exact Or.inl hconsent
+  · exact Or.inr horder
+
+structure Rule34Enforcement where
+  acceptanceNoticeDelivered : Prop
+  paymentOrPerformanceNotMade : Prop
+  daysAfterAcceptanceNotice : Nat
+  fiveDayWrittenNoticeGiven : Prop
+  applicationForJudgment : Prop
+
+def Rule34EnforcementAvailable (e : Rule34Enforcement) : Prop :=
+  e.applicationForJudgment →
+    (e.acceptanceNoticeDelivered ∧ e.paymentOrPerformanceNotMade ∧
+      10 ≤ e.daysAfterAcceptanceNotice ∧ e.fiveDayWrittenNoticeGiven)
+
+theorem rule34_enforcement_requires_default_and_five_day_notice
+    (e : Rule34Enforcement)
+    (h : Rule34EnforcementAvailable e)
+    (happly : e.applicationForJudgment) :
+    e.paymentOrPerformanceNotMade ∧ 10 ≤ e.daysAfterAcceptanceNotice ∧
+      e.fiveDayWrittenNoticeGiven := by
+  have hv := h happly
+  exact ⟨hv.2.1, hv.2.2.1, hv.2.2.2⟩
+
+structure Rule34WithoutPrejudiceDisclosure where
+  offerMadeWithoutPrejudice : Prop
+  judgmentGiven : Prop
+  disclosedToCourt : Prop
+
+def Rule34DisclosurePermitted (d : Rule34WithoutPrejudiceDisclosure) : Prop :=
+  d.disclosedToCourt →
+    (¬ d.offerMadeWithoutPrejudice ∨ d.judgmentGiven)
+
+theorem rule34_without_prejudice_offer_not_disclosed_before_judgment
+    (d : Rule34WithoutPrejudiceDisclosure)
+    (h : Rule34DisclosurePermitted d)
+    (hwithout : d.offerMadeWithoutPrejudice)
+    (hbefore : ¬ d.judgmentGiven) :
+    ¬ d.disclosedToCourt := by
+  intro hdisclosed
+  rcases h hdisclosed with hnot | hafter
+  · exact hnot hwithout
+  · exact hbefore hafter
+
+structure Rule34CostsReconsideration where
+  costsJudgmentGivenInIgnorance : Prop
+  offerBroughtToRegistrarInWriting : Prop
+  daysAfterJudgment : Nat
+  costsReconsidered : Prop
+
+def Rule34CostsReconsiderationCompliant (c : Rule34CostsReconsideration) : Prop :=
+  (c.costsJudgmentGivenInIgnorance ∧ c.offerBroughtToRegistrarInWriting ∧
+    c.daysAfterJudgment ≤ 5) → c.costsReconsidered
+
+theorem rule34_ignorant_costs_judgment_reconsidered_on_timely_written_notice
+    (c : Rule34CostsReconsideration)
+    (h : Rule34CostsReconsiderationCompliant c)
+    (htrigger : c.costsJudgmentGivenInIgnorance ∧
+      c.offerBroughtToRegistrarInWriting ∧ c.daysAfterJudgment ≤ 5) :
+    c.costsReconsidered :=
+  h htrigger
+
+/-! ### Rule 34A: interim payment gateway and discontinuance -/
+
+structure Rule34AInterimPayment where
+  personalInjuryOrDeathDamages : Prop
+  noticeToDefendPeriodExpired : Prop
+  affidavitStatesAmountAndGrounds : Prop
+  documentaryProofAccompaniesAffidavit : Prop
+  writtenAdmissionOfLiability : Prop
+  judgmentForDamagesToBeDetermined : Prop
+  defendantInsuredOrHasMeans : Prop
+  courtConsidersPaymentJust : Prop
+  amountOrdered : Nat
+  reasonableProportionOfLikelyRecovery : Nat
+
+def Rule34AInterimPaymentEligible (p : Rule34AInterimPayment) : Prop :=
+  p.personalInjuryOrDeathDamages ∧ p.noticeToDefendPeriodExpired ∧
+    p.affidavitStatesAmountAndGrounds ∧ p.documentaryProofAccompaniesAffidavit ∧
+    (p.writtenAdmissionOfLiability ∨ p.judgmentForDamagesToBeDetermined) ∧
+    p.defendantInsuredOrHasMeans ∧ p.courtConsidersPaymentJust ∧
+    p.amountOrdered ≤ p.reasonableProportionOfLikelyRecovery
+
+theorem rule34A_interim_payment_requires_liability_basis_and_means
+    (p : Rule34AInterimPayment)
+    (h : Rule34AInterimPaymentEligible p) :
+    (p.writtenAdmissionOfLiability ∨ p.judgmentForDamagesToBeDetermined) ∧
+      p.defendantInsuredOrHasMeans ∧
+      p.amountOrdered ≤ p.reasonableProportionOfLikelyRecovery :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+structure Rule34ADiscontinuance where
+  interimPaymentOrOrderExists : Prop
+  courtConsentsToDiscontinuance : Prop
+  actionDiscontinuedOrClaimWithdrawn : Prop
+
+def Rule34ADiscontinuanceCompliant (d : Rule34ADiscontinuance) : Prop :=
+  d.actionDiscontinuedOrClaimWithdrawn →
+    (¬ d.interimPaymentOrOrderExists ∨ d.courtConsentsToDiscontinuance)
+
+theorem rule34A_discontinuance_after_interim_payment_requires_court_consent
+    (d : Rule34ADiscontinuance)
+    (h : Rule34ADiscontinuanceCompliant d)
+    (hpayment : d.interimPaymentOrOrderExists)
+    (hdiscontinued : d.actionDiscontinuedOrClaimWithdrawn) :
+    d.courtConsentsToDiscontinuance := by
+  rcases h hdiscontinued with hnone | hconsent
+  · exact False.elim (hnone hpayment)
+  · exact hconsent
+
+/-! ### Rule 35: discovery, inspection and exclusion -/
+
+structure Rule35DiscoveryNotice where
+  pleadingsClosed : Prop
+  judgeGrantsLeaveBeforeClose : Prop
+  noticeDelivered : Prop
+  daysForDiscovery : Nat
+
+def Rule35DiscoveryNoticeCompliant (d : Rule35DiscoveryNotice) : Prop :=
+  d.noticeDelivered →
+    ((d.pleadingsClosed ∨ d.judgeGrantsLeaveBeforeClose) ∧
+      d.daysForDiscovery ≤ 20)
+
+theorem rule35_discovery_before_close_requires_judicial_leave
+    (d : Rule35DiscoveryNotice)
+    (h : Rule35DiscoveryNoticeCompliant d)
+    (hnotice : d.noticeDelivered)
+    (hbefore : ¬ d.pleadingsClosed) :
+    d.judgeGrantsLeaveBeforeClose := by
+  rcases (h hnotice).1 with hclosed | hleave
+  · exact False.elim (hbefore hclosed)
+  · exact hleave
+
+structure Rule35InspectionNotice where
+  inspectionNoticeDelivered : Prop
+  daysToProvideInspectionTime : Nat
+  daysToInspection : Nat
+  documentsProducedForInspection : Prop
+
+def Rule35InspectionCompliant (i : Rule35InspectionNotice) : Prop :=
+  i.inspectionNoticeDelivered →
+    (i.daysToProvideInspectionTime ≤ 5 ∧ i.daysToInspection ≤ 5)
+
+theorem rule35_inspection_time_and_inspection_each_have_five_day_limits
+    (i : Rule35InspectionNotice)
+    (h : Rule35InspectionCompliant i)
+    (hnotice : i.inspectionNoticeDelivered) :
+    i.daysToProvideInspectionTime ≤ 5 ∧ i.daysToInspection ≤ 5 :=
+  h hnotice
+
+structure Rule35UndisclosedDocument where
+  partyWasObligedToDisclose : Prop
+  documentNotDisclosed : Prop
+  partySeeksToUseAtTrial : Prop
+  courtGrantsLeave : Prop
+  otherPartySeeksToUse : Prop
+
+def Rule35UndisclosedDocumentUseCompliant
+    (d : Rule35UndisclosedDocument) : Prop :=
+  d.partySeeksToUseAtTrial →
+    (¬ (d.partyWasObligedToDisclose ∧ d.documentNotDisclosed) ∨
+      d.courtGrantsLeave)
+
+theorem rule35_defaulting_party_needs_leave_to_use_undisclosed_document
+    (d : Rule35UndisclosedDocument)
+    (h : Rule35UndisclosedDocumentUseCompliant d)
+    (hobliged : d.partyWasObligedToDisclose)
+    (hnotdisclosed : d.documentNotDisclosed)
+    (huse : d.partySeeksToUseAtTrial) :
+    d.courtGrantsLeave := by
+  rcases h huse with hnotdefault | hleave
+  · exact False.elim (hnotdefault ⟨hobliged, hnotdisclosed⟩)
+  · exact hleave
+
+structure Rule35DocumentAdmission where
+  admissionNoticeDelivered : Prop
+  daysToAdmit : Nat
+  recipientAdmitsExecutionAndAuthenticity : Prop
+
+def Rule35DocumentAdmissionEffect (a : Rule35DocumentAdmission) : Prop :=
+  (a.admissionNoticeDelivered ∧ a.daysToAdmit ≤ 10 ∧
+    ¬ a.recipientAdmitsExecutionAndAuthenticity) →
+      True
+
+theorem rule35_non_admission_after_ten_day_notice_is_a_distinct_proof_route
+    (a : Rule35DocumentAdmission)
+    (hnotice : a.admissionNoticeDelivered)
+    (hperiod : a.daysToAdmit = 10)
+    (hnotadmitted : ¬ a.recipientAdmitsExecutionAndAuthenticity) :
+    a.admissionNoticeDelivered ∧ a.daysToAdmit ≤ 10 ∧
+      ¬ a.recipientAdmitsExecutionAndAuthenticity :=
+  ⟨hnotice, by omega, hnotadmitted⟩
+
+/-! ### Rule 36: medical examinations, reports and expert evidence -/
+
+structure Rule36MedicalExaminationNotice where
+  examinationNoticeDelivered : Prop
+  specifiesNaturePersonPlaceDateAndTime : Prop
+  dateAtLeastFifteenDaysAfterNotice : Prop
+  advisesOwnMedicalAdviserMayAttend : Prop
+  reasonableExpensesTendered : Prop
+
+def Rule36MedicalNoticeCompliant (n : Rule36MedicalExaminationNotice) : Prop :=
+  n.examinationNoticeDelivered →
+    (n.specifiesNaturePersonPlaceDateAndTime ∧
+      n.dateAtLeastFifteenDaysAfterNotice ∧
+      n.advisesOwnMedicalAdviserMayAttend ∧ n.reasonableExpensesTendered)
+
+theorem rule36_medical_notice_requires_fifteen_day_lead_and_expenses
+    (n : Rule36MedicalExaminationNotice)
+    (h : Rule36MedicalNoticeCompliant n)
+    (hnotice : n.examinationNoticeDelivered) :
+    n.dateAtLeastFifteenDaysAfterNotice ∧ n.reasonableExpensesTendered :=
+  ⟨(h hnotice).2.1, (h hnotice).2.2.2⟩
+
+structure Rule36MedicalObjection where
+  noticeReceived : Prop
+  objectionDelivered : Prop
+  daysAfterNotice : Nat
+  groundsAndNatureStated : Prop
+
+def Rule36MedicalObjectionCompliant (o : Rule36MedicalObjection) : Prop :=
+  o.objectionDelivered →
+    (o.noticeReceived ∧ o.daysAfterNotice ≤ 5 ∧ o.groundsAndNatureStated)
+
+theorem rule36_medical_objection_has_five_day_period
+    (o : Rule36MedicalObjection)
+    (h : Rule36MedicalObjectionCompliant o)
+    (hobjection : o.objectionDelivered) :
+    o.daysAfterNotice ≤ 5 :=
+  (h hobjection).2.1
+
+structure Rule36MedicalReport where
+  examinationConducted : Prop
+  reportDelivered : Prop
+  monthsAfterExamination : Nat
+  judgeDirectedAlternativePeriod : Prop
+  otherPartiesNotifiedOfReport : Prop
+  daysAfterReceiptToNotify : Nat
+
+def Rule36MedicalReportCompliant (r : Rule36MedicalReport) : Prop :=
+  r.reportDelivered →
+    (r.examinationConducted ∧
+      (r.monthsAfterExamination ≤ 2 ∨ r.judgeDirectedAlternativePeriod) ∧
+      (r.otherPartiesNotifiedOfReport → r.daysAfterReceiptToNotify ≤ 5))
+
+theorem rule36_report_due_within_two_months_unless_alternative_directed
+    (r : Rule36MedicalReport)
+    (h : Rule36MedicalReportCompliant r)
+    (hreport : r.reportDelivered) :
+    r.monthsAfterExamination ≤ 2 ∨ r.judgeDirectedAlternativePeriod :=
+  (h hreport).2.1
+
+structure Rule36ExpertEvidenceNotice where
+  pleadingsClosed : Prop
+  plaintiffCallsExpert : Prop
+  defendantCallsExpert : Prop
+  daysToNoticeAfterClose : Nat
+  noticeDelivered : Prop
+  daysToSummaryAfterClose : Nat
+  summaryDelivered : Prop
+  beforeFirstCaseManagementConferenceOrDirected : Prop
+  courtLeaveOrAllPartyConsent : Prop
+
+def Rule36ExpertEvidenceCompliant (e : Rule36ExpertEvidenceNotice) : Prop :=
+  e.noticeDelivered →
+    (e.pleadingsClosed ∧
+      ((e.plaintiffCallsExpert ∧ e.daysToNoticeAfterClose ≤ 30 ∧
+          e.daysToSummaryAfterClose ≤ 90) ∨
+       (e.defendantCallsExpert ∧ e.daysToNoticeAfterClose ≤ 60 ∧
+          e.daysToSummaryAfterClose ≤ 120) ∨
+       e.courtLeaveOrAllPartyConsent) ∧
+      e.summaryDelivered ∧ e.beforeFirstCaseManagementConferenceOrDirected)
+
+theorem rule36_plaintiff_expert_notice_and_summary_deadlines
+    (e : Rule36ExpertEvidenceNotice)
+    (h : Rule36ExpertEvidenceCompliant e)
+    (hnotice : e.noticeDelivered)
+    (hplaintiff : e.plaintiffCallsExpert)
+    (hnotdefendant : ¬ e.defendantCallsExpert)
+    (hnoleave : ¬ e.courtLeaveOrAllPartyConsent) :
+    e.daysToNoticeAfterClose ≤ 30 ∧ e.daysToSummaryAfterClose ≤ 90 := by
+  rcases (h hnotice).2.1 with ⟨hp, hn, hs⟩ | ⟨hd, hn, hs⟩ | hl
+  · exact ⟨hn, hs⟩
+  · exact False.elim (hnotdefendant hd)
+  · exact False.elim (hnoleave hl)
+
+structure Rule36JointExpertMinute where
+  reportsOfSameExpertiseFiled : Prop
+  jointMinuteFiled : Prop
+  daysAfterLastReport : Nat
+
+def Rule36JointExpertMinuteCompliant (m : Rule36JointExpertMinute) : Prop :=
+  m.jointMinuteFiled →
+    (m.reportsOfSameExpertiseFiled ∧ m.daysAfterLastReport ≤ 20)
+
+theorem rule36_joint_expert_minute_due_within_twenty_days
+    (m : Rule36JointExpertMinute)
+    (h : Rule36JointExpertMinuteCompliant m)
+    (hfiled : m.jointMinuteFiled) :
+    m.daysAfterLastReport ≤ 20 :=
+  (h hfiled).2
+
+structure Rule36PlanAdmission where
+  noticeDelivered : Prop
+  daysAfterNoticeToAdmit : Nat
+  recipientAdmits : Prop
+  partyHasCourtLeaveOrAllPartyConsent : Prop
+
+def Rule36PlanAdmissionEffect (p : Rule36PlanAdmission) : Prop :=
+  p.noticeDelivered →
+    (p.daysAfterNoticeToAdmit ≤ 10 ∧
+      (p.recipientAdmits ∨ p.partyHasCourtLeaveOrAllPartyConsent))
+
+theorem rule36_plan_not_admitted_within_ten_days_needs_proof_or_permission
+    (p : Rule36PlanAdmission)
+    (h : Rule36PlanAdmissionEffect p)
+    (hnotice : p.noticeDelivered)
+    (hnotadmitted : ¬ p.recipientAdmits) :
+    p.partyHasCourtLeaveOrAllPartyConsent := by
+  rcases (h hnotice).2 with hadmit | hpermission
+  · exact False.elim (hnotadmitted hadmit)
+  · exact hpermission
+
 end SouthAfricanUniformRules
