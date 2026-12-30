@@ -3887,7 +3887,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added multiple-party continuation and multiple-issue litigation witnesses, including the negative refusal branch.
 - [x] Added confidentiality exception witnesses, completion/minute filing witnesses, and settlement/without-prejudice/mediator-fee witnesses.
 - [x] Committed the test tranche to `main` in commit `e0836977b4ac888f2e9d50535720f62b42314e3e`.
-- [ ] Inspect the integrated Lean build for this exact commit.
+- [x] Corrected the completion fixtures to satisfy the actual/deemed suspension-expiry branch; the integrated Lean build passed for the corrected Rule 41A test commit `e7ea3a682ea96b5b7d5c59921edcd4e7e5341234` ([run 52654954917](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52654954917)).
 - [ ] Add executable date-boundary tests for the 30-day completion, five-day extension notice and five-day joint minute; reconcile every notice and suspension route with Rule 37A and the exact 2025 amendment text.
 - [ ] Complete independent source/version review and human legal review.
 - **Rule 41A remains Partial.** The new tests cover key lifecycle branches but do not establish all deadlines, role/recipient conditions or amendment fidelity.
