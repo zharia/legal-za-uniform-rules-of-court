@@ -20078,7 +20078,7 @@ theorem rule3a_prior_attorney_certificate_must_meet_six_week_deadline
     ∃ elapsed, elapsedGregorianDays a.fitAndProperCertificateDeliveryDate
       a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hCertificate, _, _, _, _, _⟩
-  exact (hCertificate hPrior).2
+  exact (hCertificate hPrior).2.2.2
 
 theorem rule3a_applicant_affidavit_must_meet_six_week_deadline
     (a : Rule3AAdvocateAdmission)
