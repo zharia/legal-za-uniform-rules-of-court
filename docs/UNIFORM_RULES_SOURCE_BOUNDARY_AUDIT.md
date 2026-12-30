@@ -26,7 +26,7 @@ A Rule's express reference to an external enactment or instrument may be represe
 | `docs/RULE49_CIVIL_APPEALS_RECONCILIATION.md` | Case-law discussion and citations used to support Rule 49(1)(c)/Rule 27(3) interpretation | Removed as authority. The cross-Rule reading is marked as an interpretation that must stand on the supplied Rule text and directly documented source materials or remain unresolved. |
 | `docs/RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md` | Open task to review against case law and practice | Replaced with a source-only task. |
 | `docs/GN_R5560_2024_RULE45_RECONCILIATION.md` | Open task to review against case law and practice | Replaced with a source-only task. |
-| `docs/CIRCUIT_COURT_REGISTER.md` | Judgments used to support circuit-district jurisdiction propositions | Removed from the Rule source proof. The propositions not established by the permitted source documentation remain unresolved. |
+| `docs/CIRCUIT_COURT_REGISTER.md` | Judgments and local instruments used in a separate circuit-district discovery register | Retained only as separate administrative discovery material; excluded from Rule-by-Rule source proof. Any proposition not established by the permitted Uniform Rules source documentation remains unresolved. |
 | `docs/LOCAL_DIVISION_DIRECTIVES.md` | External judgment used as commencement confirmation | Removed; commencement remains unverified within the permitted source corpus. |
 
 ## Controls for subsequent work
