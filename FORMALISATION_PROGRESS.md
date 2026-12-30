@@ -3978,3 +3978,11 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Complete M5–M8: Schedules/forms, amendment history, Division/seat directives, integrated ontology and cross-rule assurance.
 - [ ] Complete M9 and freeze the initial candidate SHA before commencing A1–A8.
 - **Disposition:** no Rule or milestone is promoted to Complete by this audit. The audit is a register-integrity and source-boundary correction only; Lean was not built in this GitHub-API-only pass, so no new compilation claim is made.
+
+
+## Rule 3 — directed registrar acceptance scope (30 December 2026)
+
+Substantive Lean refinement committed directly to `main`. The Rule 3 compliance predicate previously allowed a judge-directed mandatory-acceptance route to apply to `ordinaryOfficeBusiness`, although the operative sentence concerns issuing process and accepting documents. The predicate now excludes general office business from that directed-acceptance route while retaining the mandatory acceptance consequence for the process/document task. Added an executable negative witness for general office business and a positive witness for directed acceptance of process/documents outside ordinary hours. The source used is exclusively `Uniform-Rules-of-Court.md`, Rule 3 (pinned source text in this repository).
+
+The Rule remains Partial. This change does not resolve exact time-boundary conventions, historic amendment/source-page proof, or all exceptions. No Rule status was promoted. The provenance declaration inventory is unchanged because only an existing predicate was refined and anonymous `example` witnesses were added; the CI build and guards must still verify this.
+
