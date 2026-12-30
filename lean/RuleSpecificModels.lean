@@ -10831,7 +10831,7 @@ theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination
     (hproduce : e.witnessCanBeProduced) :
     ¬ Rule38AffidavitEvidencePermitted e := by
   intro hpermitted
-  exact hpermitted.2.2 (And.intro hcross hproduce)
+  exact hpermitted.2.2.2 (And.intro hcross hproduce)
 
 theorem rule38_commission_within_republic_allows_witness_subpoena
     (c : Rule38CommissionEvidence)
