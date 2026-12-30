@@ -4963,14 +4963,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 6
 
 - theorem rule32_application_includes_associated_interest_and_costs_if_claimed (L9869)
-- theorem rule32_evidence_limits_prohibit_cross_examination (L9876)
-- theorem rule32_leave_terms_are_unconditional_or_court_imposed (L9883)
-- theorem rule32_cost_stay_or_attorney_client_order_requires_statutory_ground (L9891)
-- theorem rule32_post_trial_attorney_client_costs_require_refusal_success_and_unreasonable_defence (L9903)
 
 ### lean/CivilActionSequenceModels.lean — Rule 32 and current declaration reconciliation
 
 **Rule/source references:** [Rule 32, supplied source lines 2252–2353](../Uniform-Rules-of-Court.md#L2252-L2353).
+
+**Declarations:** 14
+
+- theorem rule32_evidence_limits_prohibit_cross_examination (L612)
+- theorem rule32_leave_terms_are_unconditional_or_court_imposed (L619)
+- theorem rule32_cost_stay_or_attorney_client_order_requires_statutory_ground (L627)
+- theorem rule32_post_trial_attorney_client_costs_require_refusal_success_and_unreasonable_defence (L639)
 
 **Declarations:** 10
 
