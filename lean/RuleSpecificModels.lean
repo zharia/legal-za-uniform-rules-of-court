@@ -10344,6 +10344,9 @@ structure Rule36MedicalExaminationObjection where
   daysAfterNoticeServed : Nat
   objectionDelivered : Prop
   objectionNatureAndGroundsSpecified : Prop
+  objectionToExaminationNatureOrExaminer : Prop
+  objectionToPlaceDateOrTime : Prop
+  objectionToExpenses : Prop
   alternativePlaceDateOrTimeProvidedIfRelevant : Prop
   increasedExpensesParticularisedIfRelevant : Prop
   noObjectionDeliveredWithinFiveDays : Prop
@@ -10355,8 +10358,10 @@ def Rule36ObjectionCompliant (o : Rule36MedicalExaminationObjection) : Prop :=
   o.objectionDelivered →
     (o.daysAfterNoticeServed ≤ 5 ∧
       o.objectionNatureAndGroundsSpecified ∧
-      o.alternativePlaceDateOrTimeProvidedIfRelevant ∧
-      o.increasedExpensesParticularisedIfRelevant)
+      (o.objectionToPlaceDateOrTime →
+        o.alternativePlaceDateOrTimeProvidedIfRelevant) ∧
+      (o.objectionToExpenses →
+        o.increasedExpensesParticularisedIfRelevant))
 
 def Rule36SilenceMeansAgreement (o : Rule36MedicalExaminationObjection) : Prop :=
   o.noObjectionDeliveredWithinFiveDays → o.deemedAgreementToNoticeTerms
@@ -10407,6 +10412,7 @@ structure Rule36PropertyInspection where
   availabilityPeriodDays : Nat
   natureOfExaminationSpecifiedOnRequest : Prop
   examinationWouldMateriallyPrejudiceRecipient : Prop
+  recipientRefusesBecauseMaterialPrejudice : Prop
   disputeReferredToJudgeOnNotice : Prop
   judgeMakesAppropriateOrder : Prop
 
@@ -10415,6 +10421,8 @@ def Rule36PropertyInspectionCompliant (p : Rule36PropertyInspection) : Prop :=
     (p.propertyConditionMayBeRelevant ∧ p.noticeGivenAtAnyStage ∧
       p.recipientReliesOnPropertyOrHasPossessionOrControl ∧
       p.availabilityPeriodDays ≤ 10)) ∧
+  (p.recipientRefusesBecauseMaterialPrejudice →
+    p.examinationWouldMateriallyPrejudiceRecipient) ∧
   (p.examinationWouldMateriallyPrejudiceRecipient →
     (p.natureOfExaminationSpecifiedOnRequest ∧
       (p.disputeReferredToJudgeOnNotice → p.judgeMakesAppropriateOrder)))
@@ -10428,6 +10436,7 @@ theorem rule36_property_inspection_availability_is_capped_at_ten_days
 
 structure Rule36MedicalReportDuty where
   examinationConducted : Prop
+  reportInWritingAndStatesResultsAndRelevantOpinions : Prop
   reportWithinTwoMonthsOrJudgeDirectedPeriod : Prop
   partiesInformedWithinFiveDaysOfReceipt : Prop
   completeCopyFurnishedImmediatelyOnRequest : Prop
@@ -10438,7 +10447,8 @@ structure Rule36MedicalReportDuty where
 
 def Rule36ReportCompliant (r : Rule36MedicalReportDuty) : Prop :=
   r.examinationConducted →
-    (r.reportWithinTwoMonthsOrJudgeDirectedPeriod ∧
+    (r.reportInWritingAndStatesResultsAndRelevantOpinions ∧
+      r.reportWithinTwoMonthsOrJudgeDirectedPeriod ∧
       r.partiesInformedWithinFiveDaysOfReceipt ∧
       r.examinationExpenseBorneByPartyCausingIt ∧
       r.expenseFormsPartOfCosts)
