@@ -31191,7 +31191,7 @@ structure Rule13IntegratedSeparationOfThirdPartyIssues where
   orderMakesDecisionOnOtherIssueBindingOnApplicant : Prop
   otherIssueDecisionExists : Prop
 
-def Rule13SeparationOrderCompliant (s : Rule13IntegratedSeparationOfThirdPartyIssues) : Prop :=
+def Rule13IntegratedSeparationOrderCompliant (s : Rule13IntegratedSeparationOfThirdPartyIssues) : Prop :=
   s.courtOrdersSeparation →
     (s.joinedByThirdPartyNotice ∧
       s.applicationForSeparationByJoinedParty ∧
@@ -31200,7 +31200,7 @@ def Rule13SeparationOrderCompliant (s : Rule13IntegratedSeparationOfThirdPartyIs
 
 theorem rule13_integrated_separation_order_requires_application_by_joined_party
     (s : Rule13IntegratedSeparationOfThirdPartyIssues)
-    (h : Rule13SeparationOrderCompliant s)
+    (h : Rule13IntegratedSeparationOrderCompliant s)
     (horder : s.courtOrdersSeparation) :
     s.joinedByThirdPartyNotice ∧ s.applicationForSeparationByJoinedParty :=
   (h horder).1
