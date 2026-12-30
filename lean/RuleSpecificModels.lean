@@ -10886,8 +10886,12 @@ structure Rule40IndigentApplication where
 
 def Rule40ApplicationEligible (a : Rule40IndigentApplication) : Prop :=
   a.naturalPerson ∧ a.doesNotQualifyForLegalAid ∧
-    a.applicationMadeToRegistrar ∧ a.seeksToBringOrDefendOrContinueProceedings ∧
-    a.registrarRefersToAttorneyAndAdvocateIfEligible
+    a.seeksToBringOrDefendOrContinueProceedings
+
+def Rule40RegistrarReferralCompliant (a : Rule40IndigentApplication) : Prop :=
+  a.applicationMadeToRegistrar →
+    (Rule40ApplicationEligible a →
+      a.registrarRefersToAttorneyAndAdvocateIfEligible)
 
 def Rule40ContinuationApplicationCompliant (a : Rule40IndigentApplication) : Prop :=
   a.continuationApplication →
