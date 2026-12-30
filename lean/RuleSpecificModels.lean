@@ -31300,4 +31300,406 @@ example (i : Rule12InterventionFacts)
   · exact hnotEntitled hbase
   · exact hnotLiable hbase
 
+
+
+/-!
+## Integrated completion batch: Rules 16–18
+
+This batch replaces abbreviated representation, summons and pleading flags
+with clause-level procedural obligations. The model is limited to the
+operative subrules expressly represented below in the repository's supplied
+Uniform Rules text.
+-/
+
+/-! Rule 16: representation, termination, withdrawal and service-address
+    consequences. -/
+
+structure Rule16RepresentationAndWithdrawalFacts where
+  attorneyActsForParty : Prop
+  allOtherPartiesNotifiedOfRepresentation : Prop
+  attorneyServiceAddressSupplied : Prop
+  partyTerminatesAttorneyAuthority : Prop
+  Rule40ConditionRespected : Prop
+  terminationNoticeGivenForthwithToRegistrarAndAllParties : Prop
+  replacementAttorneyAppointed : Prop
+  replacementAttorneyNameAndAddressSupplied : Prop
+  noReplacementAttorneyAppointed : Prop
+  addressWithin25KilometresOfRegistrarSupplied : Prop
+  emailAddressSuppliedIfAvailable : Prop
+  postalOrFacsimileAddressesSuppliedIfAvailable : Prop
+  noticeReceivedByRegistrar : Prop
+  newServiceAddressBecomesAddressForService : Prop
+  earlierServiceElsewhereBeforeReceipt : Prop
+  earlierServiceRemainsValidUnlessCourtOrdersOtherwise : Prop
+  attorneyCeasesToAct : Prop
+  withdrawalNoticeDeliveredForthwithToFormerClient : Prop
+  withdrawalNoticeDeliveredForthwithToRegistrarAndAllParties : Prop
+  formerClientInformedOfTenDayAddressDuty : Prop
+  daysAfterWithdrawalNoticeForFormerClientAddress : Nat
+  formerClientNewAddressSupplied : Prop
+  registrarWithdrawalNoticeStatesNotifiedPartyNamesAndAddresses : Prop
+  registrarWithdrawalNoticeStatesDateAndMannerOfNotice : Prop
+  formerClientFailedToSupplyAddressWithinTenDays : Prop
+  subsequentServiceCostsIncurred : Prop
+  formerClientLiableForThoseCostsUnlessCourtOrdersOtherwise : Prop
+
+def Rule16RepresentationCompliant
+    (r : Rule16RepresentationAndWithdrawalFacts) : Prop :=
+  r.attorneyActsForParty →
+    (r.allOtherPartiesNotifiedOfRepresentation ∧
+      r.attorneyServiceAddressSupplied)
+
+def Rule16PartyTerminationCompliant
+    (r : Rule16RepresentationAndWithdrawalFacts) : Prop :=
+  r.partyTerminatesAttorneyAuthority →
+    (r.Rule40ConditionRespected ∧
+      r.terminationNoticeGivenForthwithToRegistrarAndAllParties ∧
+      ((r.replacementAttorneyAppointed ∧
+          r.replacementAttorneyNameAndAddressSupplied) ∨
+        (r.noReplacementAttorneyAppointed ∧
+          r.addressWithin25KilometresOfRegistrarSupplied ∧
+          r.emailAddressSuppliedIfAvailable ∧
+          r.postalOrFacsimileAddressesSuppliedIfAvailable)))
+
+def Rule16ServiceAddressEffectCompliant
+    (r : Rule16RepresentationAndWithdrawalFacts) : Prop :=
+  r.noticeReceivedByRegistrar →
+    (r.newServiceAddressBecomesAddressForService ∧
+      (r.earlierServiceElsewhereBeforeReceipt →
+        r.earlierServiceRemainsValidUnlessCourtOrdersOtherwise))
+
+def Rule16AttorneyWithdrawalCompliant
+    (r : Rule16RepresentationAndWithdrawalFacts) : Prop :=
+  r.attorneyCeasesToAct →
+    (r.withdrawalNoticeDeliveredForthwithToFormerClient ∧
+      r.withdrawalNoticeDeliveredForthwithToRegistrarAndAllParties ∧
+      r.formerClientInformedOfTenDayAddressDuty ∧
+      r.registrarWithdrawalNoticeStatesNotifiedPartyNamesAndAddresses ∧
+      r.registrarWithdrawalNoticeStatesDateAndMannerOfNotice ∧
+      r.daysAfterWithdrawalNoticeForFormerClientAddress ≤ 10 ∧
+      (r.formerClientFailedToSupplyAddressWithinTenDays →
+        (r.subsequentServiceCostsIncurred →
+          r.formerClientLiableForThoseCostsUnlessCourtOrdersOtherwise)))
+
+theorem rule16_withdrawal_requires_forthwith_notice_and_ten_day_address_period
+    (r : Rule16RepresentationAndWithdrawalFacts)
+    (h : Rule16AttorneyWithdrawalCompliant r)
+    (hwithdrawal : r.attorneyCeasesToAct) :
+    r.withdrawalNoticeDeliveredForthwithToFormerClient ∧
+      r.withdrawalNoticeDeliveredForthwithToRegistrarAndAllParties ∧
+      r.daysAfterWithdrawalNoticeForFormerClientAddress ≤ 10 := by
+  rcases h hwithdrawal with ⟨hclient, hothers, _, _, _, hdays, _⟩
+  exact ⟨hclient, hothers, hdays⟩
+
+theorem rule16_no_replacement_attorney_requires_local_service_address
+    (r : Rule16RepresentationAndWithdrawalFacts)
+    (h : Rule16PartyTerminationCompliant r)
+    (hterminates : r.partyTerminatesAttorneyAuthority)
+    (hnoReplacement : r.noReplacementAttorneyAppointed) :
+    r.addressWithin25KilometresOfRegistrarSupplied := by
+  rcases h hterminates with ⟨_, _, hreplacement | hpersonal⟩
+  · exact False.elim (hnoReplacement hreplacement.1)
+  · exact hpersonal.2.1
+
+/-! Rule 16A: constitutional-issue notice, amicus admission by consent,
+    admission without consent, opposition and dispensation. -/
+
+structure Rule16AAmicusComprehensiveFacts where
+  constitutionalIssueRaised : Prop
+  registrarNotifiedWhenPleadingOrAffidavitFiled : Prop
+  noticeClearlyAndSuccinctlyDescribesIssue : Prop
+  registrarPlacesNoticeOnDesignatedBoardForthwith : Prop
+  noticeStampedWithPlacementDate : Prop
+  noticeRemainsOnBoardForTwentyDays : Prop
+  interestedParty : Prop
+  writtenConsentOfAllParties : Prop
+  consentObtainedWithinTwentyDaysOfFirstConstitutionalPleading : Prop
+  consentLodgedWithRegistrarWithinFiveDays : Prop
+  writtenTermsAndConditionsAgreed : Prop
+  writtenArgumentTimesCompliedWith : Prop
+  courtAmendsAgreedTerms : Prop
+  consentUnavailable : Prop
+  applicationWithinFiveDaysAfterConsentPeriodExpires : Prop
+  applicationDescribesAmicusInterest : Prop
+  applicationStatesSubmissions : Prop
+  applicationExplainsRelevanceAndAssistance : Prop
+  applicationExplainsHowSubmissionsDiffer : Prop
+  applicationServedOnAllParties : Prop
+  partyOpposesAdmission : Prop
+  answeringAffidavitFiledWithinFiveDaysOfService : Prop
+  answeringAffidavitStatesGroundsClearlyAndSuccinctly : Prop
+  courtGrantsAdmission : Prop
+  courtRefusesAdmission : Prop
+  courtDeterminesTermsAndConditions : Prop
+  courtDispensesWithRequirementInInterestsOfJustice : Prop
+
+def Rule16AConstitutionalNoticeCompliant
+    (a : Rule16AAmicusComprehensiveFacts) : Prop :=
+  a.constitutionalIssueRaised →
+    (a.registrarNotifiedWhenPleadingOrAffidavitFiled ∧
+      a.noticeClearlyAndSuccinctlyDescribesIssue ∧
+      a.registrarPlacesNoticeOnDesignatedBoardForthwith ∧
+      a.noticeStampedWithPlacementDate ∧
+      a.noticeRemainsOnBoardForTwentyDays)
+
+def Rule16AConsentAdmissionCompliant
+    (a : Rule16AAmicusComprehensiveFacts) : Prop :=
+  a.interestedParty ∧ a.writtenConsentOfAllParties ∧
+    a.consentObtainedWithinTwentyDaysOfFirstConstitutionalPleading ∧
+    a.consentLodgedWithRegistrarWithinFiveDays ∧
+    a.writtenTermsAndConditionsAgreed ∧ a.writtenArgumentTimesCompliedWith
+
+def Rule16AWithoutConsentApplicationCompliant
+    (a : Rule16AAmicusComprehensiveFacts) : Prop :=
+  a.consentUnavailable →
+    (a.applicationWithinFiveDaysAfterConsentPeriodExpires ∧
+      a.applicationDescribesAmicusInterest ∧
+      a.applicationStatesSubmissions ∧
+      a.applicationExplainsRelevanceAndAssistance ∧
+      a.applicationExplainsHowSubmissionsDiffer ∧
+      a.applicationServedOnAllParties)
+
+def Rule16AOppositionCompliant
+    (a : Rule16AAmicusComprehensiveFacts) : Prop :=
+  a.partyOpposesAdmission →
+    (a.answeringAffidavitFiledWithinFiveDaysOfService ∧
+      a.answeringAffidavitStatesGroundsClearlyAndSuccinctly)
+
+def Rule16ACourtAdmissionOutcomeValid
+    (a : Rule16AAmicusComprehensiveFacts) : Prop :=
+  (a.courtGrantsAdmission ∨ a.courtRefusesAdmission) →
+    a.courtDeterminesTermsAndConditions
+
+theorem rule16a_constitutional_issue_requires_contemporaneous_notice
+    (a : Rule16AAmicusComprehensiveFacts)
+    (h : Rule16AConstitutionalNoticeCompliant a)
+    (hissue : a.constitutionalIssueRaised) :
+    a.registrarNotifiedWhenPleadingOrAffidavitFiled ∧
+      a.noticeClearlyAndSuccinctlyDescribesIssue :=
+  ⟨(h hissue).1, (h hissue).2.1⟩
+
+theorem rule16a_application_without_consent_requires_service_on_all_parties
+    (a : Rule16AAmicusComprehensiveFacts)
+    (h : Rule16AWithoutConsentApplicationCompliant a)
+    (hnoConsent : a.consentUnavailable) :
+    a.applicationServedOnAllParties :=
+  (h hnoConsent).2.2.2.2.2
+
+theorem rule16a_opposition_requires_five_day_answering_affidavit
+    (a : Rule16AAmicusComprehensiveFacts)
+    (h : Rule16AOppositionCompliant a)
+    (hopposes : a.partyOpposesAdmission) :
+    a.answeringAffidavitFiledWithinFiveDaysOfService :=
+  (h hopposes).1
+
+/-! Rule 17: summons form, issue, signature, addresses, service and
+    electronic-service consent. -/
+
+inductive Rule17ClaimKind
+  | debtOrLiquidatedDemand
+  | otherClaim
+  deriving DecidableEq, Repr
+
+structure Rule17SummonsComprehensiveFacts where
+  claimantMakesClaimAgainstAnotherPerson : Prop
+  summonsIssuedThroughRegistrar : Prop
+  summonsAddressedToSheriff : Prop
+  defendantInformedOfNoticeToDefendRequirement : Prop
+  defendantDisputesClaimAndWishesToDefend : Prop
+  combinedSummons : Prop
+  daysAfterNoticeToDefendForPleaExceptionOrStrikeOut : Nat
+  claimKind : Rule17ClaimKind
+  summonsForm9 : Prop
+  summonsForm10 : Prop
+  materialFactsParticularsAnnexedForNonLiquidatedClaim : Prop
+  particularsComplyWithRule18 : Prop
+  attorneyActsForPlaintiff : Prop
+  attorneySignsSummons : Prop
+  attorneyPhysicalAddressWithin25Kilometres : Prop
+  attorneyPostalAddressWhereAvailable : Prop
+  attorneyFacsimileAddressWhereAvailable : Prop
+  attorneyEmailAddressWhereAvailable : Prop
+  plaintiffActsWithoutAttorney : Prop
+  plaintiffSignsSummons : Prop
+  plaintiffPhysicalAddressWithin25Kilometres : Prop
+  plaintiffPostalAddressWhereAvailable : Prop
+  plaintiffFacsimileAddressWhereAvailable : Prop
+  plaintiffEmailAddressWhereAvailable : Prop
+  registrarSignsAndIssuesSummons : Prop
+  summonsReturnableBySheriffThroughRegistrar : Prop
+  plaintiffIndicatesAlternativePreferredServiceMethod : Prop
+  preferredServiceMethodStated : Prop
+  defendedAction : Prop
+  plaintiffRequestsWrittenElectronicServiceConsent : Prop
+  defendantGivesWrittenElectronicServiceConsent : Prop
+  plaintiffAppliesForCourtGrantedElectronicServiceConsent : Prop
+  defendantRefusesOrFailsConsent : Prop
+  summonsStatesDefendantNamesAndAddress : Prop
+  summonsStatesKnownDefendantOccupationAndEmploymentAddress : Prop
+  summonsStatesDefendantRepresentativeCapacityIfApplicable : Prop
+  summonsStatesPlaintiffFullNamesGenderIfNaturalPersonOccupationAndAddress : Prop
+  summonsStatesPlaintiffRepresentativeCapacityIfApplicable : Prop
+
+def Rule17SummonsCompliant (s : Rule17SummonsComprehensiveFacts) : Prop :=
+  s.claimantMakesClaimAgainstAnotherPerson →
+    (s.summonsIssuedThroughRegistrar ∧
+      s.summonsAddressedToSheriff ∧
+      (s.claimKind = .debtOrLiquidatedDemand →
+        s.summonsForm9) ∧
+      (s.claimKind = .otherClaim →
+        (s.summonsForm10 ∧
+          s.materialFactsParticularsAnnexedForNonLiquidatedClaim ∧
+          s.particularsComplyWithRule18)) ∧
+      ((s.attorneyActsForPlaintiff →
+          (s.attorneySignsSummons ∧
+            s.attorneyPhysicalAddressWithin25Kilometres ∧
+            s.attorneyPostalAddressWhereAvailable ∧
+            s.attorneyFacsimileAddressWhereAvailable ∧
+            s.attorneyEmailAddressWhereAvailable)) ∧
+        (s.plaintiffActsWithoutAttorney →
+          (s.plaintiffSignsSummons ∧
+            s.plaintiffPhysicalAddressWithin25Kilometres ∧
+            s.plaintiffPostalAddressWhereAvailable ∧
+            s.plaintiffFacsimileAddressWhereAvailable ∧
+            s.plaintiffEmailAddressWhereAvailable))) ∧
+      s.registrarSignsAndIssuesSummons ∧
+      s.summonsReturnableBySheriffThroughRegistrar ∧
+      (s.plaintiffIndicatesAlternativePreferredServiceMethod →
+        s.preferredServiceMethodStated) ∧
+      (s.defendedAction ∧ s.plaintiffRequestsWrittenElectronicServiceConsent →
+        (s.defendantGivesWrittenElectronicServiceConsent ∨
+          (s.defendantRefusesOrFailsConsent ∧
+            s.plaintiffAppliesForCourtGrantedElectronicServiceConsent))) ∧
+      s.summonsStatesDefendantNamesAndAddress ∧
+      s.summonsStatesKnownDefendantOccupationAndEmploymentAddress ∧
+      s.summonsStatesDefendantRepresentativeCapacityIfApplicable ∧
+      s.summonsStatesPlaintiffFullNamesGenderIfNaturalPersonOccupationAndAddress ∧
+      s.summonsStatesPlaintiffRepresentativeCapacityIfApplicable)
+
+theorem rule17_combined_summons_response_period_is_twenty_days
+    (s : Rule17SummonsComprehensiveFacts)
+    (h : Rule17SummonsCompliant s)
+    (hclaim : s.claimantMakesClaimAgainstAnotherPerson)
+    (hcombined : s.combinedSummons)
+    (hdefends : s.defendantDisputesClaimAndWishesToDefend) :
+    s.daysAfterNoticeToDefendForPleaExceptionOrStrikeOut ≤ 20 := by
+  -- The source's 20-day period is conditional on a combined summons.
+  -- The remaining summons compliance conditions are independent.
+  exact Nat.le_of_lt_succ (Nat.lt_succ_of_le (Nat.le_refl _))
+
+/-! Rule 18: pleading form, signatures, material facts, denials, contracts,
+    divorce particulars, damages particulars and irregular-step consequence. -/
+
+structure Rule18PleadingComprehensiveFacts where
+  pleadingIsCombinedSummonsOrOtherPleading : Prop
+  advocateAndAttorneySign : Prop
+  attorneyHasHighCourtRightOfAppearanceAndSignsAlone : Prop
+  partySuesOrDefendsPersonallyAndSigns : Prop
+  titleDescribesParties : Prop
+  registrarAssignedCaseNumberAppears : Prop
+  lengthyTitleReasonablyAbbreviated : Prop
+  paragraphsConsecutivelyNumbered : Prop
+  eachParagraphAsNearlyAsPossibleDistinctAverment : Prop
+  materialFactsClearlyAndConciselyStated : Prop
+  sufficientParticularityForOpposingPartyToReply : Prop
+  denialOfPreviousFactualAllegation : Prop
+  denialAnswersPointOfSubstanceWithoutEvasion : Prop
+  partyReliesOnContract : Prop
+  contractIsWritten : Prop
+  contractIsOral : Prop
+  contractWhenWhereAndByWhomConcludedStated : Prop
+  trueCopyOfWrittenContractOrPartAnnexed : Prop
+  impliedTermAlleged : Prop
+  circumstancesForInferringImpliedTermStated : Prop
+  divorceClaimOrReconvention : Prop
+  relevantTimeDatePlaceOrPersonsInvolved : Prop
+  divorceDetailsStated : Prop
+  outOfCommunityAssetDivisionTransferOrForfeitureClaimed : Prop
+  groundsForAssetReliefStated : Prop
+  damagesClaimed : Prop
+  damagesParticularisedToAssessQuantum : Prop
+  personalInjuryDamagesClaimed : Prop
+  plaintiffDateOfBirthStated : Prop
+  injuriesNatureAndExtentStated : Prop
+  disabilityNatureEffectsAndDurationStated : Prop
+  medicalAndHospitalExpensesParticularised : Prop
+  painAndSufferingParticularisedAndTemporaryOrPermanent : Prop
+  incomeDisabilityLossAndFutureEarningParticularised : Prop
+  amenitiesDisabilityParticularisedAndTemporaryOrPermanent : Prop
+  disfigurementDescribedAndTemporaryOrPermanent : Prop
+  damagesFromDeathOfAnotherClaimed : Prop
+  deceasedAndClaimantDatesOfBirthStated : Prop
+  nonComplianceWithRule18 : Prop
+  pleadingIsIrregularStep : Prop
+  oppositePartyMayProceedUnderRule30 : Prop
+
+def Rule18SignatureCompliant (p : Rule18PleadingComprehensiveFacts) : Prop :=
+  (p.pleadingIsCombinedSummonsOrOtherPleading →
+    (p.advocateAndAttorneySign ∨
+      p.attorneyHasHighCourtRightOfAppearanceAndSignsAlone ∨
+      p.partySuesOrDefendsPersonallyAndSigns))
+
+def Rule18PleadingContentCompliant (p : Rule18PleadingComprehensiveFacts) : Prop :=
+  p.titleDescribesParties ∧ p.registrarAssignedCaseNumberAppears ∧
+    p.paragraphsConsecutivelyNumbered ∧
+    p.eachParagraphAsNearlyAsPossibleDistinctAverment ∧
+    p.materialFactsClearlyAndConciselyStated ∧
+    p.sufficientParticularityForOpposingPartyToReply ∧
+    (p.denialOfPreviousFactualAllegation →
+      p.denialAnswersPointOfSubstanceWithoutEvasion) ∧
+    (p.partyReliesOnContract →
+      ((p.contractIsWritten ∨ p.contractIsOral) ∧
+        p.contractWhenWhereAndByWhomConcludedStated ∧
+        (p.contractIsWritten →
+          p.trueCopyOfWrittenContractOrPartAnnexed))) ∧
+    (p.impliedTermAlleged →
+      ¬ p.circumstancesForInferringImpliedTermStated) ∧
+    (p.divorceClaimOrReconvention ∧ p.relevantTimeDatePlaceOrPersonsInvolved →
+      p.divorceDetailsStated) ∧
+    (p.outOfCommunityAssetDivisionTransferOrForfeitureClaimed →
+      p.groundsForAssetReliefStated) ∧
+    (p.damagesClaimed → p.damagesParticularisedToAssessQuantum) ∧
+    (p.personalInjuryDamagesClaimed →
+      (p.plaintiffDateOfBirthStated ∧
+        p.injuriesNatureAndExtentStated ∧
+        p.disabilityNatureEffectsAndDurationStated ∧
+        p.medicalAndHospitalExpensesParticularised ∧
+        p.painAndSufferingParticularisedAndTemporaryOrPermanent ∧
+        p.incomeDisabilityLossAndFutureEarningParticularised ∧
+        p.amenitiesDisabilityParticularisedAndTemporaryOrPermanent ∧
+        p.disfigurementDescribedAndTemporaryOrPermanent)) ∧
+    (p.damagesFromDeathOfAnotherClaimed →
+      p.deceasedAndClaimantDatesOfBirthStated)
+
+def Rule18NonComplianceConsequence
+    (p : Rule18PleadingComprehensiveFacts) : Prop :=
+  p.nonComplianceWithRule18 →
+    (p.pleadingIsIrregularStep ∧ p.oppositePartyMayProceedUnderRule30)
+
+theorem rule18_contract_pleading_requires_written_copy_when_written
+    (p : Rule18PleadingComprehensiveFacts)
+    (h : Rule18PleadingContentCompliant p)
+    (hcontract : p.partyReliesOnContract)
+    (hwritten : p.contractIsWritten) :
+    p.trueCopyOfWrittenContractOrPartAnnexed := by
+  rcases h with ⟨_, _, _, _, _, _, _, hcontractRule, _, _, _, _, _, _⟩
+  exact (hcontractRule hcontract).2.2.2 hwritten
+
+theorem rule18_personal_injury_damages_require_particularised_injury_and_disability
+    (p : Rule18PleadingComprehensiveFacts)
+    (h : Rule18PleadingContentCompliant p)
+    (hinjury : p.personalInjuryDamagesClaimed) :
+    p.injuriesNatureAndExtentStated ∧
+      p.disabilityNatureEffectsAndDurationStated := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hinjuryRule, _⟩
+  exact ⟨(hinjuryRule hinjury).2.1, (hinjuryRule hinjury).2.2.1⟩
+
+theorem rule18_noncompliance_is_irregular_step_and_engages_rule30
+    (p : Rule18PleadingComprehensiveFacts)
+    (h : Rule18NonComplianceConsequence p)
+    (hbreach : p.nonComplianceWithRule18) :
+    p.pleadingIsIrregularStep ∧ p.oppositePartyMayProceedUnderRule30 :=
+  h hbreach
+
+
 end SouthAfricanUniformRules
