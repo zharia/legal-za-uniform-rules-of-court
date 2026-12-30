@@ -896,23 +896,9 @@ example : Rule65CommissionerEnrolmentCompliant
        Rule65ForeignCommissioner) := by
   simp [Rule65CommissionerEnrolmentCompliant]
 
-/- Rule 66: the Prescription Act reference is an opaque proposition only;
-   no external limitation test is encoded by these examples. -/
-example : Rule66WritRemainsExecutable
-    ({ writIssuedForJudgment := True
-       judgmentSatisfiedInFull := False
-       executionConsistentWithPrescriptionAct := True
-       writRenewed := False } :
-       Rule66WritDuration) := by
-  simp [Rule66WritRemainsExecutable]
-
-example : ¬ Rule66WritRemainsExecutable
-    ({ writIssuedForJudgment := True
-       judgmentSatisfiedInFull := False
-       executionConsistentWithPrescriptionAct := False
-       writRenewed := False } :
-       Rule66WritDuration) := by
-  simp [Rule66WritRemainsExecutable]
+/- Rule 66's existing canonical positive/negative witnesses remain in
+   the later Rule 66 model block. Its Prescription Act proposition is
+   deliberately opaque; no external limitation test is encoded here. -/
 
 end SouthAfricanUniformRules
 
