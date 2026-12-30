@@ -31935,4 +31935,137 @@ theorem rule32_attorney_client_costs_after_trial_require_unreasonable_defence
   h.2 hcosts
 
 
+
+
+/-! ## Rule 37B — administrative archiving and judicial extension -/
+
+/-- The two independent triggers for administrative archiving after the
+    24-month period: no written trial-set-down application within that period,
+    or lack of readiness for referral to Rule 37A case management after it. -/
+structure Rule37BAdministrativeArchivingFacts where
+  summonsIssueDate : GregorianDate
+  assessmentDate : GregorianDate
+  writtenTrialSetDownApplicationDate : Option GregorianDate
+  matterReadyForReferralToRule37AAfter24Months : Prop
+  registrarGivesWrittenNoticeToAllParties : Prop
+  registrarNoticeDate : GregorianDate
+  registrarArchiveDate : GregorianDate
+  fileRemovedFromAdministrativeRecord : Prop
+  courtFileArchived : Prop
+  extensionApplicationMadeInChambers : Prop
+  applicantReceivedRegistrarNotice : Prop
+  applicantHasTakenStepsReferredToInSubruleOne : Prop
+  judgeGrantsExtension : Prop
+  extensionTermsAndConditionsSet : Prop
+  furtherConductTimetableIncluded : Prop
+  writtenTrialSetDownApplicationDeadlineIncluded : Prop
+  registrarRefersMatterToCaseManagementJudge : Prop
+  Rule37AAppliesMutatisMutandis : Prop
+
+def Rule37B24MonthPeriodExpired
+    (a : Rule37BAdministrativeArchivingFacts) : Prop :=
+  match rule37BSetDownExpiry a.summonsIssueDate with
+  | some expiryDate => gregorianDateOnOrBefore expiryDate a.assessmentDate = true
+  | none => False
+
+def Rule37BWrittenSetDownApplicationWithin24Months
+    (a : Rule37BAdministrativeArchivingFacts) : Prop :=
+  match rule37BSetDownExpiry a.summonsIssueDate,
+      a.writtenTrialSetDownApplicationDate with
+  | some expiryDate, some applicationDate =>
+      gregorianDateOnOrBefore applicationDate expiryDate = true
+  | _, _ => False
+
+def Rule37BAdministrativeArchivingTrigger
+    (a : Rule37BAdministrativeArchivingFacts) : Prop :=
+  Rule37B24MonthPeriodExpired a ∧
+    (¬ Rule37BWrittenSetDownApplicationWithin24Months a ∨
+      ¬ a.matterReadyForReferralToRule37AAfter24Months)
+
+def Rule37BRegistrarNoticeCompliant
+    (a : Rule37BAdministrativeArchivingFacts) : Prop :=
+  Rule37BAdministrativeArchivingTrigger a →
+    (a.registrarGivesWrittenNoticeToAllParties ∧
+      Rule37BRegistrarNoticeExpiry a.registrarNoticeDate =
+        some a.registrarArchiveDate)
+
+def Rule37BArchiveCompliant
+    (a : Rule37BAdministrativeArchivingFacts) : Prop :=
+  (a.fileRemovedFromAdministrativeRecord ∧ a.courtFileArchived) →
+    (Rule37BAdministrativeArchivingTrigger a ∧
+      a.registrarGivesWrittenNoticeToAllParties ∧
+      Rule37BRegistrarNoticeExpiry a.registrarNoticeDate =
+        some a.registrarArchiveDate ∧
+      ¬ a.judgeGrantsExtension)
+
+def Rule37BExtensionApplicationPermitted
+    (a : Rule37BAdministrativeArchivingFacts) : Prop :=
+  a.extensionApplicationMadeInChambers →
+    (a.applicantReceivedRegistrarNotice ∧
+      ¬ a.applicantHasTakenStepsReferredToInSubruleOne)
+
+def Rule37BExtensionOrderCompliant
+    (a : Rule37BAdministrativeArchivingFacts) : Prop :=
+  a.judgeGrantsExtension →
+    (a.extensionApplicationMadeInChambers ∧
+      a.extensionTermsAndConditionsSet ∧
+      a.furtherConductTimetableIncluded ∧
+      a.writtenTrialSetDownApplicationDeadlineIncluded ∧
+      a.registrarRefersMatterToCaseManagementJudge ∧
+      a.Rule37AAppliesMutatisMutandis)
+
+theorem rule37b_archiving_requires_one_of_the_two_24_month_failures
+    (a : Rule37BAdministrativeArchivingFacts)
+    (h : Rule37BAdministrativeArchivingTrigger a) :
+    ¬ Rule37BWrittenSetDownApplicationWithin24Months a ∨
+      ¬ a.matterReadyForReferralToRule37AAfter24Months :=
+  h.2
+
+theorem rule37b_registrar_notice_must_be_written_and_precede_archiving
+    (a : Rule37BAdministrativeArchivingFacts)
+    (h : Rule37BRegistrarNoticeCompliant a)
+    (htrigger : Rule37BAdministrativeArchivingTrigger a) :
+    a.registrarGivesWrittenNoticeToAllParties ∧
+      Rule37BRegistrarNoticeExpiry a.registrarNoticeDate =
+        some a.registrarArchiveDate :=
+  h htrigger
+
+theorem rule37b_extension_requires_notice_and_no_prior_step
+    (a : Rule37BAdministrativeArchivingFacts)
+    (h : Rule37BExtensionApplicationPermitted a)
+    (happlication : a.extensionApplicationMadeInChambers) :
+    a.applicantReceivedRegistrarNotice ∧
+      ¬ a.applicantHasTakenStepsReferredToInSubruleOne :=
+  h happlication
+
+theorem rule37b_extension_order_requires_timetable_and_trial_setdown_deadline
+    (a : Rule37BAdministrativeArchivingFacts)
+    (h : Rule37BExtensionOrderCompliant a)
+    (hgrant : a.judgeGrantsExtension) :
+    a.furtherConductTimetableIncluded ∧
+      a.writtenTrialSetDownApplicationDeadlineIncluded :=
+  ⟨(h hgrant).2.2.1, (h hgrant).2.2.2.1⟩
+
+theorem rule37b_extension_grant_requires_rule37a_referral
+    (a : Rule37BAdministrativeArchivingFacts)
+    (h : Rule37BExtensionOrderCompliant a)
+    (hgrant : a.judgeGrantsExtension) :
+    a.registrarRefersMatterToCaseManagementJudge ∧
+      a.Rule37AAppliesMutatisMutandis :=
+  ⟨(h hgrant).2.2.2.2.1, (h hgrant).2.2.2.2.2⟩
+
+/-- Exactly 24 calendar months after issue is the first expiry boundary. -/
+example :
+    rule37BSetDownExpiry { year := 2026, month := 3, day := 20 } =
+      some { year := 2028, month := 3, day := 20 } := by
+  native_decide
+
+/-- The 30-day registrar notice period is counted as 30 court days under the
+    general time-computation rule. -/
+example :
+    rule37BRegistrarNoticeExpiry { year := 2028, month := 3, day := 20 } =
+      some { year := 2028, month := 5, day := 8 } := by
+  native_decide
+
+
 end SouthAfricanUniformRules
