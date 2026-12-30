@@ -20053,7 +20053,7 @@ theorem rule3a_prior_attorney_must_supply_fit_and_proper_certificate
     (h : Rule3AInitialApplicationCompliant a)
     (hprior : a.previouslyAdmittedOrPractisedAsAttorney) :
     a.lawSocietyFitAndProperCertificateDelivered := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hCertificate, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hCertificate, _, _, _, _, _⟩
   exact (hCertificate hprior).1
 
 theorem rule3a_admission_requires_oath_or_affirmation
@@ -20068,7 +20068,7 @@ theorem rule3a_initial_bundle_must_meet_six_week_deadline
     (h : Rule3AInitialApplicationCompliant a) :
     ∃ elapsed, elapsedGregorianDays a.supportingDocumentsDeliveryDate
       a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
-  rcases h with ⟨_, _, _, hDeadline, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, hDeadline, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hDeadline
 
 theorem rule3a_prior_attorney_certificate_must_meet_six_week_deadline
@@ -20085,7 +20085,7 @@ theorem rule3a_applicant_affidavit_must_meet_six_week_deadline
     (h : Rule3AInitialApplicationCompliant a) :
     ∃ elapsed, elapsedGregorianDays a.applicantAffidavitDeliveryDate
       a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
-  rcases h with ⟨_, _, _, _, _, hDeadline, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hDeadline, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hDeadline
 
 theorem rule3a_identity_verification_affidavit_must_meet_six_week_deadline
@@ -20093,7 +20093,7 @@ theorem rule3a_identity_verification_affidavit_must_meet_six_week_deadline
     (h : Rule3AInitialApplicationCompliant a) :
     ∃ elapsed, elapsedGregorianDays a.identityVerificationAffidavitDeliveryDate
       a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hDeadline, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hDeadline, _, _, _, _, _, _⟩
   exact hDeadline
 
 theorem rule3a_bar_or_society_service_must_meet_six_week_deadline
@@ -20101,14 +20101,14 @@ theorem rule3a_bar_or_society_service_must_meet_six_week_deadline
     (h : Rule3AInitialApplicationCompliant a) :
     ∃ elapsed, elapsedGregorianDays a.supportingPapersServiceDate
       a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hDeadline⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hDeadline⟩
   exact hDeadline
 
 theorem rule3a_identity_verification_affidavit_requires_qualified_examiner
     (a : Rule3AAdvocateAdmission)
     (h : Rule3AInitialApplicationCompliant a) :
     a.identityVerifierIsAttorneyOrCommissioner := by
-  rcases h with ⟨_, _, _, _, _, _, _, hQualified, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hQualified, _, _, _, _, _, _, _, _, _, _⟩
   exact hQualified
 
 theorem rule3a_supplemental_service_excludes_paragraph_b_and_ba_material
