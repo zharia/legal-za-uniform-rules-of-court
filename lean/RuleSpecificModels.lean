@@ -238,12 +238,18 @@ structure DiscoveryDemand where
   actionProceeding : Prop
   writtenNotice : Prop
   afterCloseOfPleadingsOrLeave : Prop
+  documentsRelateToMatterInQuestion : Prop
+  documentsInPossessionOrControlOfRecipientOrAgent : Prop
+  includesCopiesAndTapeRecordings : Prop
   daysToDiscovery : Nat
   discoveryOnOath : Prop
 
 def ValidDiscoveryDemand (d : DiscoveryDemand) : Prop :=
   d.actionProceeding ∧ d.writtenNotice ∧
-  d.afterCloseOfPleadingsOrLeave ∧ d.daysToDiscovery ≤ 20 ∧
+  d.afterCloseOfPleadingsOrLeave ∧
+  d.documentsRelateToMatterInQuestion ∧
+  d.documentsInPossessionOrControlOfRecipientOrAgent ∧
+  d.includesCopiesAndTapeRecordings ∧ d.daysToDiscovery ≤ 20 ∧
   d.discoveryOnOath
 
 theorem discovery_demand_has_twenty_day_response_period
@@ -253,6 +259,7 @@ theorem discovery_demand_has_twenty_day_response_period
 
 structure Rule35DiscoveryAffidavit where
   deliveredWithinTwentyDaysOrCourtOrderedTime : Prop
+  madeOnOath : Prop
   substantiallyInForm11 : Prop
   inPossessionOrAgentDocumentsSeparatelyScheduled : Prop
   documentsObjectedToSeparatelyScheduled : Prop
@@ -265,7 +272,7 @@ structure Rule35DiscoveryAffidavit where
 
 def ValidRule35DiscoveryAffidavit (a : Rule35DiscoveryAffidavit) : Prop :=
   a.deliveredWithinTwentyDaysOrCourtOrderedTime ∧
-  a.substantiallyInForm11 ∧
+  a.madeOnOath ∧ a.substantiallyInForm11 ∧
   a.inPossessionOrAgentDocumentsSeparatelyScheduled ∧
   a.documentsObjectedToSeparatelyScheduled ∧
   a.formerPossessionDocumentsSeparatelyScheduled ∧
@@ -414,7 +421,9 @@ structure Rule35PleadingReferenceNotice where
   documentReferencedInPleadingsOrAffidavits : Prop
   inspectionRequested : Prop
   inspectionAndCopyPermitted : Prop
+  objectionStatementRequested : Prop
   objectionWithinTenDaysWithGrounds : Prop
+  noPossessionStatementRequested : Prop
   affidavitOfNoPossessionWithinTenDays : Prop
   whereaboutsKnown : Prop
   whereaboutsStatedIfKnown : Prop
@@ -426,9 +435,13 @@ def ValidRule35PleadingReferenceNotice
     (n : Rule35PleadingReferenceNotice) : Prop :=
   n.deliveredBeforeHearing ∧ n.substantiallyInForm15 ∧
   n.documentReferencedInPleadingsOrAffidavits ∧
+  (n.inspectionRequested ∨ n.objectionStatementRequested ∨
+    n.noPossessionStatementRequested) ∧
   (n.inspectionRequested → n.inspectionAndCopyPermitted) ∧
-  (n.affidavitOfNoPossessionWithinTenDays →
-    (n.whereaboutsKnown → n.whereaboutsStatedIfKnown)) ∧
+  (n.objectionStatementRequested → n.objectionWithinTenDaysWithGrounds) ∧
+  (n.noPossessionStatementRequested →
+    (n.affidavitOfNoPossessionWithinTenDays ∧
+      (n.whereaboutsKnown → n.whereaboutsStatedIfKnown))) ∧
   (n.defaultingPartyUsesDocument → n.courtLeaveGranted)
 
 structure Rule35ApplicationDiscovery where
