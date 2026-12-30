@@ -3903,3 +3903,15 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Await and inspect Lean and Pages/source-consistency CI for the exact commits.
 - [ ] Continue Rule 43 with precise deadline boundaries, applicant/respondent notice exceptions, default-bar and registrar-hearing transitions, and the judicial remedy limits.
 - **Rule 43 remains Partial.** The address-distance limits are now numerically executable; other subrule and source-version gaps remain.
+
+
+## Rule 44 — personal service and continuation regression tranche — 30 December 2026
+
+- [x] Re-read Rule 44(1)–(2) in the supplied consolidation at `Uniform-Rules-of-Court.md:3915–3927`; no outside source was used.
+- [x] Added positive witnesses for personal service and the court-authorised alternative service route.
+- [x] Added a negative witness where neither personal service nor court authorisation exists.
+- [x] Added a continuation witness for an undefended postponed divorce/nullity claim even though evidence has already been given, and separate negatives for defended and non-postponed claims.
+- [x] Committed the regression tranche to `main` in commit `42afa3a6110828c3bb0ee40006d03ffd5b3253b2`.
+- [ ] Inspect the integrated Lean build for the Rule 44 regression tranche and Rule 43 distance-boundary tranche.
+- [ ] Complete the source amendment chain and any source-image proof strictly from the repository's documented source material; obtain independent legal review.
+- **Rule 44 remains Partial.** The two operative subrules now have direct positive/negative witnesses; source/version proof remains open.
