@@ -10818,6 +10818,12 @@ def Rule38AudiovisualOrderCompliant (a : Rule38AudiovisualEvidence) : Prop :=
     a.realTimeAudioAndVisualCommunication ∧ a.courtOrderGranted ∧
     a.courtGivesRecordingAndTakingDirections
 
+theorem rule38_audiovisual_evidence_requires_court_order_and_directions
+    (a : Rule38AudiovisualEvidence)
+    (h : Rule38AudiovisualOrderCompliant a) :
+    a.courtOrderGranted ∧ a.courtGivesRecordingAndTakingDirections :=
+  ⟨h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
 theorem rule38_subpoena_may_name_no_more_than_four_witnesses
     (s : Rule38WitnessSubpoena)
     (h : Rule38WitnessSubpoenaCompliant s) :
