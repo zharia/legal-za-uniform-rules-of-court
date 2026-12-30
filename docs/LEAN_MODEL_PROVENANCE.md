@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 30 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4065 declarations across 372 module/section groups; 351 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4063 declarations across 372 module/section groups; 351 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -9,7 +9,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
 | lean/RuleSpecificModels.lean | 2418 |
-| lean/CivilActionSequenceModels.lean | 225 |
+| lean/CivilActionSequenceModels.lean | 223 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
 | lean/ScheduleFormCatalogue.lean | 195 |
@@ -5412,7 +5412,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule35_defaulting_party_needs_leave_to_use_undisclosed_document (L1324)
 - structure Rule35DocumentAdmission (L1341)
 - def Rule35DocumentAdmissionEffect (L1350)
-- theorem rule35_non_admission_after_ten_day_notice_allows_production_without_further_proof (L1346)
 
 ### lean/CivilActionSequenceModels.lean — Rule 36 integrated additions
 **Declarations:** 18  
@@ -5434,7 +5433,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule36_joint_expert_minute_due_within_twenty_days (L1485)
 - structure Rule36PlanAdmission (L1498)
 - def Rule36PlanAdmissionEffect (L1510)
-- theorem rule36_plan_not_admitted_within_ten_days_needs_proof_or_permission (L1476)
 
 ### lean/CivilActionSequenceModels.lean — Rule 30 integrated additions
 **Declarations:** 3  
@@ -5454,14 +5452,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule33_separate_determination_requires_conveniently_separable_question (L1604)
 
 ### lean/CivilActionSequenceModels.lean — Rule 35 admission-response refinements
-**Declarations:** 3  
+**Declarations:** 2  
 **Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 35 text and inline amendment annotations.
 - inductive Rule35AdmissionResponse (L1335)
 - theorem rule35_silence_after_ten_day_notice_allows_production_without_further_proof (L1361)
 - theorem rule35_express_non_admission_requires_proof_but_preserves_costs_discretion (L1372)
 
 ### lean/CivilActionSequenceModels.lean — Rule 36 admission-response refinements
-**Declarations:** 3  
+**Declarations:** 2  
 **Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 36 text and inline amendment annotations.
 - inductive Rule36PlanResponse (L1492)
 - theorem rule36_plan_silence_after_ten_day_notice_admits_on_mere_production (L1522)
