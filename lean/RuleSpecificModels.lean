@@ -13040,7 +13040,7 @@ example : ¬ Rule45GarnisheeAlternativeDispositionPower
        sheriffConsidersProceedingsDisproportionate := True
        sheriffMayCedeDebtAtNominalValue := True
        judgmentCreditorConsentsToCession := False } : Rule45GarnisheeAttachment) := by
-  simp [Rule45GarnisheeAlternativeDispositionPower]
+  simp [Rule45GarnisheeAlternativeDispositionPower, rule45GarnisheeDefault]
 
 example : Rule45GarnisheeSafeguards
     ({ rule45GarnisheeDefault with
@@ -25758,7 +25758,7 @@ example : Rule46APrimaryResidenceOrderPermitted
        executionAgainstPrimaryResidenceWarranted := True
        courtOrdersExecutionAgainstProperty := True
        registrarWritIssuedOnlyAfterCourtOrder := True } : Rule46AResidentialExecution) := by
-  simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
+  simp [Rule46APrimaryResidenceOrderPermitted]
 
 example : ¬ Rule46APrimaryResidenceOrderPermitted
     ({ rule46AResidentialExecutionDefault with
