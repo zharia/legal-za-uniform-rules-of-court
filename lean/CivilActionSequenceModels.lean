@@ -609,6 +609,42 @@ def Rule32CostsOrderCompliant (c : Rule32Costs) : Prop :=
   | .attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence =>
       Rule32PlaintiffPostTrialCostGround c
 
+theorem rule32_evidence_limits_prohibit_cross_examination
+    (e : Rule32EvidenceLimits)
+    (h : ValidRule32EvidenceLimits e) :
+    e.plaintiffEvidenceConfinedToRule32Affidavit ∧
+      e.crossExaminationProhibited :=
+  h
+
+theorem rule32_leave_terms_are_unconditional_or_court_imposed
+    (t : Rule32LeaveTerms)
+    (h : ValidRule32LeaveTerms t)
+    (hleave : t.leaveGranted) :
+    t.unconditional = true ∨ t.securityCondition ∨
+      t.pleadingTimeCondition ∨ t.otherCourtTerms :=
+  h hleave
+
+theorem rule32_cost_stay_or_attorney_client_order_requires_statutory_ground
+    (c : Rule32Costs)
+    (h : Rule32CostsOrderCompliant c)
+    (horder : c.order = .stayUntilPlaintiffPaysDefendantCosts ∨
+      c.order = .attorneyAndClientCostsAgainstPlaintiff) :
+    Rule32PlaintiffAbuseCostGround c := by
+  rcases horder with hstay | hattorney
+  · rw [Rule32CostsOrderCompliant, hstay] at h
+    exact h
+  · rw [Rule32CostsOrderCompliant, hattorney] at h
+    exact h
+
+theorem rule32_post_trial_attorney_client_costs_require_refusal_success_and_unreasonable_defence
+    (c : Rule32Costs)
+    (h : Rule32CostsOrderCompliant c)
+    (horder : c.order = .attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence) :
+    c.summaryJudgmentRefused ∧ c.plaintiffLaterSubstantiallySucceeds ∧
+      c.defenceFoundUnreasonable := by
+  rw [Rule32CostsOrderCompliant, horder] at h
+  exact h
+
 inductive Rule32Subrule8AStatus
   | repealedWithEffectFrom1July2019
   deriving DecidableEq, Repr
