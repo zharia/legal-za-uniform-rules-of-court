@@ -10751,18 +10751,27 @@ structure Rule38AffidavitEvidence where
   evidenceOrdinarilyOral : Prop
   sufficientReasonForAffidavit : Prop
   courtOrdersAffidavitEvidence : Prop
+  courtSetsTermsAndConditions : Prop
   anotherPartyReasonablyRequiresCrossExamination : Prop
   witnessCanBeProduced : Prop
 
 def Rule38AffidavitEvidencePermitted (e : Rule38AffidavitEvidence) : Prop :=
   e.sufficientReasonForAffidavit ∧ e.courtOrdersAffidavitEvidence ∧
+    e.courtSetsTermsAndConditions ∧
     ¬ (e.anotherPartyReasonablyRequiresCrossExamination ∧ e.witnessCanBeProduced)
 
 structure Rule38CommissionEvidence where
   applicationOnNotice : Prop
   courtFindsConvenientOrNecessaryForJustice : Prop
   courtOrdersCommission : Prop
+  evidenceTakenBeforeOrDuringTrial : Prop
+  depositionUseSubjectToCourtTerms : Prop
+  courtMayRequirePriorCloseOfPleadingsDiscoveryOrParticulars : Prop
+  commissionerWithinRepublic : Prop
+  witnessSubpoenaedToCommissionerAsAtTrial : Prop
+  examinationByInterrogatoriesAndCrossInterrogatories : Prop
   commissionerExaminesWitnessOrally : Prop
+  oralExaminationInPresenceOfPartiesAndRepresentatives : Prop
   partiesMayCrossExamineAndReExamine : Prop
   commissionerRecordsObjectionsButDoesNotRuleAdmissibility : Prop
   evidenceRecordedAsInCourt : Prop
@@ -10774,7 +10783,14 @@ structure Rule38CommissionEvidence where
 
 def Rule38CommissionOrderPermitted (c : Rule38CommissionEvidence) : Prop :=
   c.applicationOnNotice ∧ c.courtFindsConvenientOrNecessaryForJustice ∧
-    c.courtOrdersCommission
+    c.courtOrdersCommission ∧ c.evidenceTakenBeforeOrDuringTrial ∧
+    c.depositionUseSubjectToCourtTerms ∧
+    (c.commissionerWithinRepublic →
+      c.witnessSubpoenaedToCommissionerAsAtTrial) ∧
+    (¬ c.examinationByInterrogatoriesAndCrossInterrogatories →
+      (c.commissionerExaminesWitnessOrally ∧
+        c.oralExaminationInPresenceOfPartiesAndRepresentatives ∧
+        c.partiesMayCrossExamineAndReExamine))
 
 def Rule38CommissionRecordCompliant (c : Rule38CommissionEvidence) : Prop :=
   c.evidenceRecordedAsInCourt ∧
@@ -10791,6 +10807,7 @@ structure Rule38AudiovisualEvidence where
   witnessIdentitySpecified : Prop
   witnessPremisesAddressSpecified : Prop
   receivingCourtPremisesAddressSpecified : Prop
+  courtOrderGranted : Prop
   realTimeAudioAndVisualCommunication : Prop
   courtGivesRecordingAndTakingDirections : Prop
 
@@ -10798,7 +10815,8 @@ def Rule38AudiovisualOrderCompliant (a : Rule38AudiovisualEvidence) : Prop :=
   a.applicationOnNotice ∧ a.convenientOrInInterestsOfJustice ∧
     a.draftOrderAttached ∧ a.witnessIdentitySpecified ∧
     a.witnessPremisesAddressSpecified ∧ a.receivingCourtPremisesAddressSpecified ∧
-    a.realTimeAudioAndVisualCommunication ∧ a.courtGivesRecordingAndTakingDirections
+    a.realTimeAudioAndVisualCommunication ∧ a.courtOrderGranted ∧
+    a.courtGivesRecordingAndTakingDirections
 
 theorem rule38_subpoena_may_name_no_more_than_four_witnesses
     (s : Rule38WitnessSubpoena)
@@ -10814,6 +10832,22 @@ theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination
     ¬ Rule38AffidavitEvidencePermitted e := by
   intro hpermitted
   exact hpermitted.2.2 (And.intro hcross hproduce)
+
+theorem rule38_commission_within_republic_allows_witness_subpoena
+    (c : Rule38CommissionEvidence)
+    (h : Rule38CommissionOrderPermitted c)
+    (hwithin : c.commissionerWithinRepublic) :
+    c.witnessSubpoenaedToCommissionerAsAtTrial :=
+  (h.2.2.2.2.2.1) hwithin
+
+theorem rule38_commission_oral_evidence_requires_presence_and_cross_examination
+    (c : Rule38CommissionEvidence)
+    (h : Rule38CommissionOrderPermitted c)
+    (hnotinterrogatories : ¬ c.examinationByInterrogatoriesAndCrossInterrogatories) :
+    c.commissionerExaminesWitnessOrally ∧
+      c.oralExaminationInPresenceOfPartiesAndRepresentatives ∧
+      c.partiesMayCrossExamineAndReExamine :=
+  (h.2.2.2.2.2.2 hnotinterrogatories)
 
 /-! ## Rule 40 — legal assistance to indigent litigants -/
 
