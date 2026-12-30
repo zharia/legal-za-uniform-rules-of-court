@@ -21,7 +21,7 @@
 
 ## Live inventory and completion boundary
 
-- The live provenance inventory records **4,065 declarations across eight Lean modules and 372 module/section groups**, with 351 groups carrying explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
+- The live provenance inventory records **4,066 declarations across eight Lean modules and 372 module/section groups**, with 351 groups carrying explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 - All Rule identifiers remain partial or repealed as applicable. No Rule or milestone is promoted to Complete by these regression batches.
 - M0–M4 remain in progress. M5–M9 remain outstanding. A1–A8 remain gated behind the frozen M9 candidate.
 - Outstanding: clause-by-clause source-to-predicate disposition for all 91 Rule identifiers; semantic and adversarial coverage of all branches; amendment/version and page-image proof within the admitted corpus; all 38 active forms and their schemas; all Division/seat source dispositions; integrated cross-Rule/ontology assurance; candidate freeze; then independent audit and practitioner review.
@@ -51,7 +51,7 @@ The latest successful Lean run is #52676619641 on `a967853`. Earlier Pages/sourc
 
 - The latest Lean build passed on commit f1f7ead1a65c3dcf7f84d852050aa3ab4a3a56c9.
 - The public-site, provenance, legal-source consistency and browser-acceptance checks passed in run #52674648723.
-- The live-tree provenance reconciliation now finds **4065 declarations** across the eight Lean modules; the previous 3,849-entry inventory was stale and has been replaced with the reconciled inventory.
+- The live-tree provenance reconciliation now finds **4066 declarations** across the eight Lean modules; the Rule 68A regression fixture adds one declaration; the previous 3,849-entry inventory was stale and has been replaced with the reconciled inventory.
 
 ## Completion boundary
 
@@ -4025,7 +4025,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added a 73-field neutral Rule 46 immovable-execution fixture and seven positive/negative witnesses.
 - [x] Tested the conditional notice recipients separately: preferent creditors; local authority where the property is rated; body corporate where the property is sectional title.
 - [x] Tested both statutory alternatives: proof of a reasonable reserve price or written no-reserve agreement within ten days; or the sheriff's satisfaction that notification is impossible / that a notified preferent creditor failed to stipulate or agree within the notice period.
-- [x] Updated Rule 46 semantic register, README, source coverage, provenance and exact declaration-count guard; inventory now **3,849 declarations**.
+- [x] Updated Rule 46 semantic register, README, source coverage, provenance and exact declaration-count guard; inventory at that historical checkpoint **3,849 declarations** (superseded by the current 4,066-declaration inventory).
 - [x] Lean build passed in [run 52659300263](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52659300263); Pages/provenance checks passed in [run 52659493315](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52659493315). The final source-coverage check is running in [run 52659500650](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52659500650).
 - **Rule 46 remains Partial.** Rule 46(5)(a) actor/condition branches now have direct witnesses; GN R.3397/2023 page proof, detailed distribution arithmetic, Rule 46A sale-order integration and independent review remain open.
 
@@ -4035,7 +4035,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Re-read the live repository instructions, milestone plan, source baseline, source coverage index, amendment register, Rule semantic register, subrule inventory, Lean provenance inventory, progress ledger and outstanding-boundary ledger at the current `main` head.
 - [x] Confirmed the live `main` head is `72a7a24e0629568244f92001399d0ed22bacd631`; this matches the supplied checkpoint. No branch or pull request was created.
 - [x] Confirmed the formalisation programme is still in Phase I. M0–M4 remain in progress; M5–M9 remain outstanding. The independent A1–A8 audit has a formal entry gate: M9 candidate SHA must first be frozen. Do not describe the current work as having completed the independent audit.
-- [x] Reconciled the current provenance header against the live `docs/LEAN_MODEL_PROVENANCE.md`: 3,849 declarations across eight Lean modules and 344 module/section groups, of which 323 groups have explicit Rule/Gazette/document source links. The previous 3,843 / 335 figures in this boundary header were stale.
+- [x] Reconciled the current provenance header against the live `docs/LEAN_MODEL_PROVENANCE.md`: 3,849 declarations across eight Lean modules and 344 module/section groups at that historical checkpoint (superseded by the current 4,066 / 372 inventory), of which 323 groups have explicit Rule/Gazette/document source links. The previous 3,843 / 335 figures in this boundary header were stale.
 - [x] Reaffirmed the controlling user-imposed source restriction: Rule formalisation may rely only on `Uniform-Rules-of-Court.md` and source material already included directly in the repository's Uniform Rules source documentation. An express external-instrument cross-reference may be recorded as a dependency, but its contents must not be imported unless that instrument is already in the documented source corpus.
 - [x] Identified a source-scope contamination risk in `docs/RULE48_TAXATION_REVIEW_RECONCILIATION.md`: its “Proof boundary and open work” section lists case-law authorities as review leads. Those authorities are not to be used as premises, validation sources or supporting authority for this Rule-by-Rule formalisation under the present source restriction. The Rule 48 model must be assessed only against the supplied Rule text and the directly documented Uniform Rules source materials. The existing case-law references are not treated as evidence of Rule 48 completion.
 - [x] Confirmed the current milestone sequencing remains M0–M9 first, then A1–A8 after candidate freeze. A source gap blocks only the affected proposition/version; it must not stall unrelated formalisation.
