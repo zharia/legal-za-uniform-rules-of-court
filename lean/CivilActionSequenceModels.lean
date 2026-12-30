@@ -1376,7 +1376,7 @@ theorem rule35_express_non_admission_requires_proof_but_preserves_costs_discreti
     a.documentMustBeProvedAtHearing ∧
       a.courtMayOrderCostsOfProofAgainstRecipient := by
   rw [hresponse] at h
-  exact (h hnotice).2.2
+  exact (h hnotice).2
 
 /-! ### Rule 36: medical examinations, reports and expert evidence -/
 
@@ -1535,7 +1535,7 @@ theorem rule36_express_non_admission_allows_proof_and_discretionary_costs
     p.mayBeProvedAtHearing ∧
       p.courtMayOrderCostsOfProofAgainstRecipient := by
   rw [hresponse] at h
-  exact (h hnotice).2.2.2.2.2
+  exact (h hnotice).2.2.2.2
 
 
 /-! ### Rule 30A: notice and ten-day opportunity to cure non-compliance -/
