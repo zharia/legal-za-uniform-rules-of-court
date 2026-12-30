@@ -28,6 +28,7 @@
 - Outstanding: clause-by-clause source-to-predicate disposition for all 91 Rule identifiers; semantic and adversarial coverage of all branches; amendment/version and page-image proof within the admitted corpus; all 38 active forms and their schemas; all Division/seat source dispositions; integrated cross-Rule/ontology assurance; candidate freeze; then independent audit and practitioner review.
 
 ## Validation discipline
+- **Rule 68A/70 test repair:** initial Rule 68A fixtures failed Lean parsing because the local `let`/record-update form was invalid; a shared typed fixture replaced that syntax. The corrected implementation passed run #52680757944. The new fixture was added to provenance and the live declaration inventory reconciled to 4,066 (RuleSpecificModels: 2,419); the first provenance check failure on commit 7bf was caused by the stale pre-refresh count and passed after the inventory refresh.
 
 The latest successful Lean run is #52676619641 on `a967853`. Earlier Pages/source/browser checks passed on prior commits, but the provenance line references for all affected TrialAndRemedial declarations were regenerated; the subsequent Pages/provenance checks are tracked separately. Intermediate failures remain recorded and are not represented as successful validation.
 
