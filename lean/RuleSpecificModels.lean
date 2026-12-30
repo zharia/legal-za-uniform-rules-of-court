@@ -11362,22 +11362,22 @@ def Rule43ServiceAddressDistancesCompliant
 example : Rule43ServiceAddressDistancesCompliant
     ({ applicantAddressDistanceMetres := 25000
        respondentAddressDistanceMetres := 15000 } : Rule43ServiceAddressDistances) := by
-  norm_num [Rule43ServiceAddressDistancesCompliant]
+  simp [Rule43ServiceAddressDistancesCompliant]
 
 example : ¬ Rule43ServiceAddressDistancesCompliant
     ({ applicantAddressDistanceMetres := 25001
        respondentAddressDistanceMetres := 15000 } : Rule43ServiceAddressDistances) := by
-  norm_num [Rule43ServiceAddressDistancesCompliant]
+  simp [Rule43ServiceAddressDistancesCompliant]
 
 example : ¬ Rule43ServiceAddressDistancesCompliant
     ({ applicantAddressDistanceMetres := 25000
        respondentAddressDistanceMetres := 15001 } : Rule43ServiceAddressDistances) := by
-  norm_num [Rule43ServiceAddressDistancesCompliant]
+  simp [Rule43ServiceAddressDistancesCompliant]
 
 example : Rule43ServiceAddressDistancesCompliant
     ({ applicantAddressDistanceMetres := 24999
        respondentAddressDistanceMetres := 14999 } : Rule43ServiceAddressDistances) := by
-  norm_num [Rule43ServiceAddressDistancesCompliant]
+  simp [Rule43ServiceAddressDistancesCompliant]
 
 structure Rule44DivorceServiceAndContinuation where
   divorceOrNullityProcess : Prop
