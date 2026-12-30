@@ -10961,7 +10961,8 @@ theorem rule40_opponent_remedy_requires_application_on_notice
     (h : Rule40OpponentChallengeCompliant c)
     (horder : c.courtDismissesClaimOrDefence ∨
       c.courtDebarsContinuationAsIndigent ∨ c.courtMakesCostsOrder) :
-    c.indigentProcessUsed ∧ c.opponentAppliesOnNotice :=
+    c.indigentProcessUsed ∧ c.opponentMayApplyAtAnyTime ∧
+      c.opponentAppliesOnNotice :=
   h horder
 
 structure Rule40CostsDistribution where
