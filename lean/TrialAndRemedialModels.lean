@@ -737,7 +737,7 @@ example : Rule63AuthenticationSufficient
        lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
        dulySignedAndAttestedByTwoCompetentWitnesses := False } :
        Rule63ForeignDocumentAuthentication) := by
-  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute, Rule63DocumentDefinitionCompliant]
 
 example : ¬ Rule63AuthenticationSufficient
     ({ documentKind := .otherWriting
@@ -760,7 +760,7 @@ example : ¬ Rule63AuthenticationSufficient
        lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
        dulySignedAndAttestedByTwoCompetentWitnesses := False } :
        Rule63ForeignDocumentAuthentication) := by
-  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute, Rule63DocumentDefinitionCompliant]
 
 example : ¬ Rule63AuthenticationSufficient
     ({ documentKind := .otherWriting
@@ -783,7 +783,7 @@ example : ¬ Rule63AuthenticationSufficient
        lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
        dulySignedAndAttestedByTwoCompetentWitnesses := False } :
        Rule63ForeignDocumentAuthentication) := by
-  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute, Rule63DocumentDefinitionCompliant]
 
 example : Rule63MagistratesPowerOfAttorneyExemption
     ({ documentKind := .powerOfAttorney
