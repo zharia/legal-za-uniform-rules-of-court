@@ -3,6 +3,8 @@
 **Research cut-off:** 19 December 2026  
 **Status:** Inventory framework established; no Division's complete circuit-district Gazette chain is yet certified.
 
+**Rule-formalisation exclusion:** this is a separate administrative discovery register. Its statutes, judgments, Gazette notices, Judiciary indexes and sitting-calendar materials are not part of the permitted source corpus for national Uniform Rules semantics unless an item is already included directly in the repository's Uniform Rules source documentation. Do not cite or import any proposition from this register into a Rule predicate, theorem, source-proof claim or completion decision. The source boundary is governed by [UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md](UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md).
+
 ## Legal character and authority
 
 A circuit court is not a main or local seat and is not a separate Division. Section 7(1) of the Superior Courts Act 10 of 2013 empowers the Judge President of a Division, by notice in the Gazette, to establish circuit districts within that Division and alter their boundaries by like notice. Section 7(2) requires a court in each circuit district at least twice a year, at times and places determined by the Judge President, presided over by a judge of that Division. The circuit district's legal boundary and the sitting venue/date are distinct data.
