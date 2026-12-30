@@ -11348,6 +11348,37 @@ example : ¬ Rule43DispositiveOrderCompliant
   simp [Rule43DispositiveOrderCompliant]
 
 
+
+/- Rule 43(2)(b) and 43(3)(b): exact service-address distance limits. -/
+structure Rule43ServiceAddressDistances where
+  applicantAddressDistanceMetres : Nat
+  respondentAddressDistanceMetres : Nat
+
+def Rule43ServiceAddressDistancesCompliant
+    (d : Rule43ServiceAddressDistances) : Prop :=
+  d.applicantAddressDistanceMetres ≤ 25000 ∧
+    d.respondentAddressDistanceMetres ≤ 15000
+
+example : Rule43ServiceAddressDistancesCompliant
+    ({ applicantAddressDistanceMetres := 25000
+       respondentAddressDistanceMetres := 15000 } : Rule43ServiceAddressDistances) := by
+  decide
+
+example : ¬ Rule43ServiceAddressDistancesCompliant
+    ({ applicantAddressDistanceMetres := 25001
+       respondentAddressDistanceMetres := 15000 } : Rule43ServiceAddressDistances) := by
+  decide
+
+example : ¬ Rule43ServiceAddressDistancesCompliant
+    ({ applicantAddressDistanceMetres := 25000
+       respondentAddressDistanceMetres := 15001 } : Rule43ServiceAddressDistances) := by
+  decide
+
+example : Rule43ServiceAddressDistancesCompliant
+    ({ applicantAddressDistanceMetres := 24999
+       respondentAddressDistanceMetres := 14999 } : Rule43ServiceAddressDistances) := by
+  decide
+
 structure Rule44DivorceServiceAndContinuation where
   divorceOrNullityProcess : Prop
   personalServiceEffected : Prop
