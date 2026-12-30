@@ -4624,4 +4624,140 @@ example : ¬ ValidMatrimonialProcessService
        courtAuthorisedAlternativeService := False } : MatrimonialProcessService) := by
   simp [ValidMatrimonialProcessService]
 
+
+
+/-! ## Rules 47 and 58 — security and interpleader boundary regressions -/
+
+example : Rule47RegistrarAmountDecisionCompliant
+    ({ onlyAmountOfSecurityContested := True
+       registrarDeterminesAmountToBeGiven := True
+       registrarDecisionFinal := True } : Rule47RegistrarAmountDecision) := by
+  simp [Rule47RegistrarAmountDecisionCompliant]
+
+example : ¬ Rule47RegistrarAmountDecisionCompliant
+    ({ onlyAmountOfSecurityContested := True
+       registrarDeterminesAmountToBeGiven := True
+       registrarDecisionFinal := False } : Rule47RegistrarAmountDecision) := by
+  simp [Rule47RegistrarAmountDecisionCompliant]
+
+example : Rule47SecurityApplicationAndRemedyCompliant
+    ({ liabilityToGiveSecurityContested := True
+       securityNotFurnishedWithinTenDays := False
+       applicationMadeOnNotice := True
+       courtOrdersSecurity := True
+       courtOrdersStayUntilCompliance := True
+       securityNotGivenWithinReasonableTime := False
+       courtDismissesProceedings := False
+       courtStrikesOutDefaultingPartyPleadings := False
+       courtMakesOtherJustOrder := False } : Rule47SecurityApplicationAndRemedy) := by
+  simp [Rule47SecurityApplicationAndRemedyCompliant]
+
+example : ¬ Rule47SecurityApplicationAndRemedyCompliant
+    ({ liabilityToGiveSecurityContested := True
+       securityNotFurnishedWithinTenDays := False
+       applicationMadeOnNotice := False
+       courtOrdersSecurity := False
+       courtOrdersStayUntilCompliance := False
+       securityNotGivenWithinReasonableTime := False
+       courtDismissesProceedings := False
+       courtStrikesOutDefaultingPartyPleadings := False
+       courtMakesOtherJustOrder := False } : Rule47SecurityApplicationAndRemedy) := by
+  simp [Rule47SecurityApplicationAndRemedyCompliant]
+
+example : Rule47SecurityFormAndIncreaseCompliant
+    ({ courtOtherwiseDirectsFormAmountOrManner := False
+       partiesOtherwiseAgreeFormAmountOrManner := False
+       registrarDirectsFormAmountAndManner := True
+       originalSecurityNoLongerSufficient := True
+       applicationByPartyBenefitedBySecurity := True
+       interestedPartiesGivenNotice := True
+       registrarIncreasesSecurityAmount := True
+       registrarIncreaseDecisionFinal := True } : Rule47SecurityFormAndIncrease) := by
+  simp [Rule47SecurityFormAndIncreaseCompliant]
+
+example : ¬ Rule47SecurityFormAndIncreaseCompliant
+    ({ courtOtherwiseDirectsFormAmountOrManner := False
+       partiesOtherwiseAgreeFormAmountOrManner := False
+       registrarDirectsFormAmountAndManner := True
+       originalSecurityNoLongerSufficient := True
+       applicationByPartyBenefitedBySecurity := True
+       interestedPartiesGivenNotice := False
+       registrarIncreasesSecurityAmount := True
+       registrarIncreaseDecisionFinal := True } : Rule47SecurityFormAndIncrease) := by
+  simp [Rule47SecurityFormAndIncreaseCompliant]
+
+example : Rule58StakeSecurityCompliant
+    ({ subjectMatter := .money
+       moneyPaidToRegistrarUntilClaimsDecided := True
+       thingTenderedToRegistrar := False
+       registrarDirectsOtherStepsToSecureThing := False
+       thingSecuredAsRegistrarDirects := False
+       immovableTitleDeedsAvailableToApplicant := False
+       availableTitleDeedsDeliveredToRegistrar := False
+       undertakingToSignTransferDocumentsGiven := False
+       sheriffActsAsApplicantForExecutionAttachment := False
+       executionCreditorActsAsClaimant := False } : Rule58StakeSecurity) := by
+  simp [Rule58StakeSecurityCompliant]
+
+example : ¬ Rule58StakeSecurityCompliant
+    ({ subjectMatter := .money
+       moneyPaidToRegistrarUntilClaimsDecided := False
+       thingTenderedToRegistrar := False
+       registrarDirectsOtherStepsToSecureThing := False
+       thingSecuredAsRegistrarDirects := False
+       immovableTitleDeedsAvailableToApplicant := False
+       availableTitleDeedsDeliveredToRegistrar := False
+       undertakingToSignTransferDocumentsGiven := False
+       sheriffActsAsApplicantForExecutionAttachment := False
+       executionCreditorActsAsClaimant := False } : Rule58StakeSecurity) := by
+  simp [Rule58StakeSecurityCompliant]
+
+example : Rule58StakeSecurityCompliant
+    ({ subjectMatter := .deliverableThing
+       moneyPaidToRegistrarUntilClaimsDecided := False
+       thingTenderedToRegistrar := False
+       registrarDirectsOtherStepsToSecureThing := True
+       thingSecuredAsRegistrarDirects := True
+       immovableTitleDeedsAvailableToApplicant := False
+       availableTitleDeedsDeliveredToRegistrar := False
+       undertakingToSignTransferDocumentsGiven := False
+       sheriffActsAsApplicantForExecutionAttachment := True
+       executionCreditorActsAsClaimant := True } : Rule58StakeSecurity) := by
+  simp [Rule58StakeSecurityCompliant]
+
+example : ¬ Rule58StakeSecurityCompliant
+    ({ subjectMatter := .deliverableThing
+       moneyPaidToRegistrarUntilClaimsDecided := False
+       thingTenderedToRegistrar := True
+       registrarDirectsOtherStepsToSecureThing := False
+       thingSecuredAsRegistrarDirects := False
+       immovableTitleDeedsAvailableToApplicant := False
+       availableTitleDeedsDeliveredToRegistrar := False
+       undertakingToSignTransferDocumentsGiven := False
+       sheriffActsAsApplicantForExecutionAttachment := True
+       executionCreditorActsAsClaimant := False } : Rule58StakeSecurity) := by
+  simp [Rule58StakeSecurityCompliant]
+
+example : Rule58ClaimantResponseCompliant
+    ({ claimantServedWithNoticeAndAffidavit := True
+       particularsDeliveredWithinNoticePeriod := False
+       claimantAppearsToSupportClaim := False
+       claimantAddressWithin25KmSpecified := False
+       claimantEmailAvailable := False
+       claimantEmailSpecifiedIfAvailable := False
+       claimantFailsToDeliverParticulars := True
+       courtDeclaresClaimantAndDerivativeClaimantsBarred := True } : Rule58ClaimantResponse) := by
+  simp [Rule58ClaimantResponseCompliant]
+
+example : ¬ Rule58ClaimantResponseCompliant
+    ({ claimantServedWithNoticeAndAffidavit := False
+       particularsDeliveredWithinNoticePeriod := False
+       claimantAppearsToSupportClaim := False
+       claimantAddressWithin25KmSpecified := False
+       claimantEmailAvailable := False
+       claimantEmailSpecifiedIfAvailable := False
+       claimantFailsToDeliverParticulars := True
+       courtDeclaresClaimantAndDerivativeClaimantsBarred := True } : Rule58ClaimantResponse) := by
+  simp [Rule58ClaimantResponseCompliant]
+
 end SouthAfricanUniformRules
