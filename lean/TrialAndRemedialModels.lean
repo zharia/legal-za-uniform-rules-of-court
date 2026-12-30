@@ -4760,4 +4760,145 @@ example : ¬ Rule58ClaimantResponseCompliant
        courtDeclaresClaimantAndDerivativeClaimantsBarred := True } : Rule58ClaimantResponse) := by
   simp [Rule58ClaimantResponseCompliant]
 
+
+
+/-! ## Rules 59–62 — translator, interpreter and hearing-document regressions -/
+
+example : Rule59AdmissionAndRegistrationCompliant
+    ({ translatorAdmittedAndEnrolled := True
+       specifiedLanguagePairsWithinRule := True
+       writtenCompetencyCertificateAfterExamination := True
+       writtenCertificateNoOlderThanSixMonths := True
+       competencyOtherwiseProvedToCourt := False
+       oathOrAffirmationBeforeAdmittingJudge := True
+       oathSubscribesFaithfulAndCorrectTranslation := True
+       judgeEndorsesFactAndDateAndSignsOath := True
+       translatorDeemedForAllHighCourtDivisions := True
+       admittingRegistrarNotifiesOtherRegistrars := True
+       translatorAddressFurnishedToOtherRegistrars := True } : Rule59TranslatorAdmissionAndRegistration) := by
+  simp [Rule59AdmissionAndRegistrationCompliant]
+
+example : ¬ Rule59AdmissionAndRegistrationCompliant
+    ({ translatorAdmittedAndEnrolled := True
+       specifiedLanguagePairsWithinRule := True
+       writtenCompetencyCertificateAfterExamination := True
+       writtenCertificateNoOlderThanSixMonths := False
+       competencyOtherwiseProvedToCourt := False
+       oathOrAffirmationBeforeAdmittingJudge := True
+       oathSubscribesFaithfulAndCorrectTranslation := True
+       judgeEndorsesFactAndDateAndSignsOath := True
+       translatorDeemedForAllHighCourtDivisions := True
+       admittingRegistrarNotifiesOtherRegistrars := True
+       translatorAddressFurnishedToOtherRegistrars := True } : Rule59TranslatorAdmissionAndRegistration) := by
+  simp [Rule59AdmissionAndRegistrationCompliant]
+
+example : Rule60CertifiedTranslationEffectCompliant
+    ({ swornTranslatorCertifiesTranslationCorrect := True
+       swornTranslationProducedInProceedings := True
+       translationPrimaFacieCorrect := True
+       translationAdmissibleOnProduction := True
+       noSwornTranslatorAvailable := False
+       interestsOfJusticeException := False
+       alternativeTranslatorCompetentToCourtsSatisfaction := False
+       alternativeTranslationCertifiedCorrect := False
+       courtAdmitsAlternativeTranslation := False } : Rule60CertifiedTranslationEffect) := by
+  simp [Rule60CertifiedTranslationEffectCompliant]
+
+example : ¬ Rule60CertifiedTranslationEffectCompliant
+    ({ swornTranslatorCertifiesTranslationCorrect := False
+       swornTranslationProducedInProceedings := True
+       translationPrimaFacieCorrect := True
+       translationAdmissibleOnProduction := True
+       noSwornTranslatorAvailable := False
+       interestsOfJusticeException := False
+       alternativeTranslatorCompetentToCourtsSatisfaction := False
+       alternativeTranslationCertifiedCorrect := False
+       courtAdmitsAlternativeTranslation := False } : Rule60CertifiedTranslationEffect) := by
+  simp [Rule60CertifiedTranslationEffectCompliant]
+
+example : Rule60CertifiedTranslationEffectCompliant
+    ({ swornTranslatorCertifiesTranslationCorrect := False
+       swornTranslationProducedInProceedings := False
+       translationPrimaFacieCorrect := False
+       translationAdmissibleOnProduction := False
+       noSwornTranslatorAvailable := True
+       interestsOfJusticeException := False
+       alternativeTranslatorCompetentToCourtsSatisfaction := True
+       alternativeTranslationCertifiedCorrect := True
+       courtAdmitsAlternativeTranslation := True } : Rule60CertifiedTranslationEffect) := by
+  simp [Rule60CertifiedTranslationEffectCompliant]
+
+example : ¬ Rule60CertifiedTranslationEffectCompliant
+    ({ swornTranslatorCertifiesTranslationCorrect := False
+       swornTranslationProducedInProceedings := False
+       translationPrimaFacieCorrect := False
+       translationAdmissibleOnProduction := False
+       noSwornTranslatorAvailable := False
+       interestsOfJusticeException := False
+       alternativeTranslatorCompetentToCourtsSatisfaction := True
+       alternativeTranslationCertifiedCorrect := True
+       courtAdmitsAlternativeTranslation := True } : Rule60CertifiedTranslationEffect) := by
+  simp [Rule60CertifiedTranslationEffectCompliant]
+
+example : Rule61InterpreterAndCostsCompliant
+    ({ evidenceNotSufficientlyUnderstood := True
+       interpreterCompetent := True
+       interpreterSwornToInterpretFaithfully := True
+       courtElectsToTestInterpreter := True
+       partyRequestsCompetenceInquiryOnReasonableGrounds := True
+       courtConsidersInquiryExpedient := False
+       courtSatisfiedAsToCompetenceAndIntegrity := True
+       competenceAndIntegrityTestedByEvidenceOrOtherwise := True
+       interpretationServiceEmployed := False
+       officialLanguageEvidence := False
+       partyRepresentativeRequiresInterpretation := False
+       courtOrdersDifferentCostsAllocation := False
+       interpretationCostsAreCostsInCause := False
+       interpretationCostsBorneByRequestingParty := False } : Rule61InterpreterSafeguardsAndCosts) := by
+  simp [Rule61InterpreterAndCostsCompliant]
+
+example : ¬ Rule61InterpreterAndCostsCompliant
+    ({ evidenceNotSufficientlyUnderstood := True
+       interpreterCompetent := True
+       interpreterSwornToInterpretFaithfully := False
+       courtElectsToTestInterpreter := False
+       partyRequestsCompetenceInquiryOnReasonableGrounds := False
+       courtConsidersInquiryExpedient := False
+       courtSatisfiedAsToCompetenceAndIntegrity := False
+       competenceAndIntegrityTestedByEvidenceOrOtherwise := False
+       interpretationServiceEmployed := False
+       officialLanguageEvidence := False
+       partyRepresentativeRequiresInterpretation := False
+       courtOrdersDifferentCostsAllocation := False
+       interpretationCostsAreCostsInCause := False
+       interpretationCostsBorneByRequestingParty := False } : Rule61InterpreterSafeguardsAndCosts) := by
+  simp [Rule61InterpreterAndCostsCompliant]
+
+example : ValidHearingBundle
+    ({ applicantOrPlaintiff := True
+       daysBeforeHearing := 5
+       pagesCollatedAndConsecutivelyNumbered := True
+       pagesSuitablySecured := True
+       completeIndexDelivered := True
+       A4PermanentInkOneSided := True } : HearingBundlePreparation) := by
+  simp [ValidHearingBundle]
+
+example : ¬ ValidHearingBundle
+    ({ applicantOrPlaintiff := True
+       daysBeforeHearing := 4
+       pagesCollatedAndConsecutivelyNumbered := True
+       pagesSuitablySecured := True
+       completeIndexDelivered := True
+       A4PermanentInkOneSided := True } : HearingBundlePreparation) := by
+  simp [ValidHearingBundle]
+
+example : ValidHearingBundle
+    ({ applicantOrPlaintiff := False
+       daysBeforeHearing := 0
+       pagesCollatedAndConsecutivelyNumbered := False
+       pagesSuitablySecured := False
+       completeIndexDelivered := False
+       A4PermanentInkOneSided := True } : HearingBundlePreparation) := by
+  simp [ValidHearingBundle]
+
 end SouthAfricanUniformRules
