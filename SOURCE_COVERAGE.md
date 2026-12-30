@@ -98,9 +98,9 @@ conversion and are linked to their Gazette source in the amendment register.
 | 67 | Tariff of court fees | 5953 | Partial model |
 | 67A | Costs | 5979 | Partial costs and scale model |
 | 68 | Tariff for sheriffs | 6039 | Partial sheriff tariff application and dispute model; full tariff item schedule remains open |
-| 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial intermediary fee/transport/subsistence tariff model; GN R.6230/2025 |
+| 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial intermediary fee/transport/subsistence tariff model; new positive/negative witnesses cover daily appearance cap, transport mode conditions and the 24-hour subsistence/documentation boundary; GN R.6230/2025 |
 | 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Partial legal-practitioner tariff and reservation-fee model |
-| 70 | Taxation and tariff of fees of attorneys | 6524 | Partial model |
+| 70 | Taxation and tariff of fees of attorneys | 6524 | Partial model; new positive/negative witnesses confirm due Rule 70(3B) notice remains mandatory even for writ/post-writ bills |
 | 71 | Repeal of Rules | 6943 | Partial repeal scope and appended Schedule saving model |
 
 ## First Schedule forms
