@@ -2181,7 +2181,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure UrgentSheriffInstruction (L849)
 - def ValidUrgentSheriffInstruction (L856)
 ### lean/CriminalAndTariffModels.lean — Rule 68A — intermediary fees in non-criminal proceedings
-**Declarations:** 6  
+**Declarations:** 7  
 **Rule/source references:** [Rule 68A, source line 6361](../Uniform-Rules-of-Court.md#L6361); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 - structure IntermediaryCourtFee (L863)
 - def ValidIntermediaryCourtFee (L869)
@@ -4190,9 +4190,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule68AAppearanceFeeCompliant (L20319)
 - def Rule68ATransportAllowanceCompliant (L20324)
 - def Rule68ASubsistenceAllowanceCompliant (L20335)
+- def rule68ARegressionFixture (L32079)
 - theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_hour_capped_daily (L20345)
 - theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents (L20351)
-**Proof boundary:** Models R210/hour with R1,680/day cap, least-cost public transport, private transport ceiling, proven parking/tolls, closest residence/business point, subsistence at/over and under 24 hours, full absence period, 600km increments and meal/accommodation exclusion. Annual Public Service rate changes remain an external data dependency.
+**Proof boundary:** Models R210/hour with R1,680/day cap, least-cost public transport, private transport ceiling, proven parking/tolls, closest residence/business point, subsistence at/over and under 24 hours, full absence period, 600km increments and meal/accommodation exclusion. Annual Public Service rate changes remain unresolved unless the relevant rate source is already included directly in the permitted Uniform Rules source documentation. Nine new positive/negative regression fixtures test the 9-hour daily appearance cap, least-cost public transport, private-transport mileage conditions, the 24-hour subsistence boundary, and the supporting-document requirement for shorter absences.
 ### lean/RuleSpecificModels.lean — Rule 69 — semantic procedure model
 **Declarations:** 9  
 **Rule/source references:** [Rule 69, source transcription lines 6436–6523](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6436-L6523); GN R.4477/2024, effective 12 April 2024.
