@@ -13259,6 +13259,73 @@ example : ¬ Rule45MovableSaleCompliant
 end SouthAfricanUniformRules
 
 
+
+/-! ## Rule 45(7) and (11): auction and electronic-notice compliance regressions -/
+
+example : Rule45MovableSaleCompliant
+    ({ propertyAttached := True
+       saleSubjectToRule58 := True
+       saleByPublicAuctionWherePracticable := True
+       highestBidder := True
+       dueAdvertisementByExecutionCreditor := True
+       atLeastFifteenDaysFromSeizure := True
+       perishables := False
+       debtorConsentsToImmediateSale := False
+       creditorIndemnifiesSheriff := False
+       perishableSaleImmediately := False
+       perishableSaleConductedInExpedientManner := False
+       sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := True
+       auctionCompliesWithConsumerProtectionAct := True
+       electronicPlatformUsedSimultaneouslyWithPhysicalAuction := False } : Rule45MovableSale) := by
+  simp [Rule45MovableSaleCompliant]
+
+example : ¬ Rule45MovableSaleCompliant
+    ({ propertyAttached := True
+       saleSubjectToRule58 := True
+       saleByPublicAuctionWherePracticable := True
+       highestBidder := True
+       dueAdvertisementByExecutionCreditor := True
+       atLeastFifteenDaysFromSeizure := True
+       perishables := False
+       debtorConsentsToImmediateSale := False
+       creditorIndemnifiesSheriff := False
+       perishableSaleImmediately := False
+       perishableSaleConductedInExpedientManner := False
+       sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := True
+       auctionCompliesWithConsumerProtectionAct := False
+       electronicPlatformUsedSimultaneouslyWithPhysicalAuction := False } : Rule45MovableSale) := by
+  simp [Rule45MovableSaleCompliant]
+
+def rule45MovableDistributionDefault : Rule45MovableDistribution :=
+  { writsLodgedWithSheriffBySaleDay := False
+    priorHypothecExists := False
+    priorHypothecPreserved := False
+    writsRankProRataSubjectToRule46Preference := False
+    otherSheriffsSentSaleNoticeAtLeastTenDaysBefore := True
+    electronicAuctionUsedSimultaneouslyWithPhysicalAuction := False
+    electronicSaleNoticeCompliesWithConsumerProtectionAct := False
+    anotherSheriffPresentsAttachmentRankingCertificate := False
+    certificatesOfOtherAttachmentsAndCreditorRankingAccepted := False
+    surplusRemains := False
+    surplusPaidToJudgmentDebtor := False
+    writtenAccountOfCostsAndChargesDelivered := True
+    sheriffAccountCostsLiableToTaxationOnDebtorApplication := False
+    debtorAppliesForTaxation := False
+    costsDisallowedOnTaxation := False
+    disallowedCostsRefunded := False }
+
+example : Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       electronicAuctionUsedSimultaneouslyWithPhysicalAuction := True
+       electronicSaleNoticeCompliesWithConsumerProtectionAct := True } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
+example : ¬ Rule45MovableDistributionCompliant
+    ({ rule45MovableDistributionDefault with
+       electronicAuctionUsedSimultaneouslyWithPhysicalAuction := True
+       electronicSaleNoticeCompliesWithConsumerProtectionAct := False } : Rule45MovableDistribution) := by
+  simp [Rule45MovableDistributionCompliant, rule45MovableDistributionDefault]
+
 structure Rule45ASuspension where
   applicationMade : Prop
   courtOrdersSuspension : Prop
