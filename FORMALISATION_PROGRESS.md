@@ -1,24 +1,32 @@
 # Integrated multi-Rule execution checkpoint — 30 December 2026
 
-**Current repository head before this documentation update:** aec6f1560c652c5473a5b1de8a33b1615bd4456c.
+**Current validated Lean head:** 216c9d325e6452543d8ff0107dc95cb9e1cce32e.  
+**Validation:** [GitHub Actions run #52673607794](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52673607794) passed the unfinished-proof-placeholder guard and full Lean formalisation build.
 
-This checkpoint records substantive work performed as integrated batches. The work was not restricted to a single Rule per batch:
+## Substantive integrated batches
 
-- **Rules 10–14:** joinder, consolidation, intervention, third-party procedure and entity proceedings were advanced together in commit 8a5aedbf2140cd5344be1b9d3e91d512d69931a2.
-- **Rules 16–18:** representation, amicus procedure, summons and pleading models were advanced together in commit c855665afea20067d18e5886df73759b13ac3a72. Follow-up commits repaired integrated declaration-name collisions and theorem projections: 9fbef3024bd99a5a44a3a5d07840e00efd0df1d0, 8e85ba0621e8cdb7a87ced35264fbc9905b5926d, 701d69adc48058ed109e712596dd94dfb3cbf29c and 61099a031a9e47bc86b03d723ab85c24843a07a4.
-- **Rules 31–32:** rescission and registrar default-judgment routes under Rule 31, plus summary-judgment claim classification, evidence limits, hearing outcomes, partial leave and costs consequences under Rule 32, were added together in commit 25fe97116a70f8dd5a677154a61de17f0cf1621b. The integrated build exposed a declaration-name collision; the costs predicate was disambiguated in 9bc532c152a8adcd49709725416bfd6db97cc8c0.
-- **Rule 37B:** administrative archiving triggers, written registrar notice, the 30-court-day notice period, archive conditions, chambers extension prerequisites, judicial extension terms, timetable and Rule 37A referral were added in db4ff2964462a8381ac005137008a7822460cee1. A semantic correction separated notice expiry from the actual archive date in 9bc532c152a8adcd49709725416bfd6db97cc8c0; the model was then connected to the executable Gregorian/court-day functions in aec6f1560c652c5473a5b1de8a33b1615bd4456c.
+- **Rules 10–14:** joinder, consolidation, intervention, third-party procedure and entity proceedings; commit 8a5aedbf2140cd5344be1b9d3e91d512d69931a2 and subsequent Rule-specific refinements.
+- **Rules 16–18:** representation, amicus procedure, summons and pleading models; commit c855665afea20067d18e5886df73759b13ac3a72 and follow-up proof repairs.
+- **Rules 19 and 21–29:** late notice, trial-preparation requests, plea/exception timing, deemed admissions, strike-out prejudice, additional-person counterclaims, further pleadings, barring, post-expiry relief, amendments and trial-allocation notice; corrected implementation is in CivilActionSequenceModels.lean at commit 216c9d325e6452543d8ff0107dc95cb9e1cce32e.
+- **Rules 30A and 33:** non-compliance cure notice and special-case/separate-question procedures.
+- **Rules 31–32:** rescission and registrar default-judgment routes; summary-judgment claim classification, evidence limits, hearing outcomes, partial leave and costs consequences; commits 25fe97116a70f8dd5a677154a61de17f0cf1621b and 9bc532c152a8adcd49709725416bfd6db97cc8c0.
+- **Rules 34–36:** settlement offers and acceptance/enforcement, interim payments, discovery/inspection, medical examinations, expert evidence and related deadlines; commits 8d270db373f0bb3080766facf312e3a3ffecf01c through 216c9d325e6452543d8ff0107dc95cb9e1cce32e.
+- **Rule 37B:** administrative archiving triggers, written notice, court-day notice period, archive conditions, chambers extension prerequisites, timetable and Rule 37A referral; commits db4ff2964462a8381ac005137008a7822460cee1, aec6f1560c652c5473a5b1de8a33b1615bd4456c and follow-up validation.
 
-**Integrated validation:** GitHub Actions run [#52666080242](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52666080242), for head aec6f1560c652c5473a5b1de8a33b1615bd4456c, completed successfully. Its build job passed the declared Lean toolchain setup, Lake package resolution, unfinished-proof-placeholder guard and Lean formalisation build. Earlier intermediate runs failed; those failures were inspected and corrected before this successful run. This is evidence of compilation and the configured proof-placeholder guard only, **not** legal completeness or completion of the full project.
+## Validation and correction record
 
-**Current limits and next work:**
+- The latest Lean build passed on commit 216c9d325e6452543d8ff0107dc95cb9e1cce32e.
+- Earlier builds exposed real errors: an undecidable Prop-valued conditional, name collisions with existing Rule 23/26/33/35/36 models, a stale Rule 26 type reference and a Rule 34 name collision. Each was diagnosed from CI logs and corrected before the successful build.
+- Live-tree reconciliation finds **4061 declarations** across the eight Lean modules. The prior 3,849-entry inventory was stale; 212 declaration rows were not recorded. The inventory and checker are being refreshed against the live Lean tree.
 
-- Rules 10–14, 16–18, 31–32 and 37B remain **Partial**. The new integrated predicates are not a basis for promoting any Rule to Complete.
-- The current docs/LEAN_MODEL_PROVENANCE.md inventory (3,849 declarations / 344 groups / 323 source-linked groups) predates the latest additions and must be regenerated/reconciled against the live Lean tree. Do not present 3,849 as the current declaration total.
-- The successful run above did not establish a fresh provenance/Pages consistency pass, Gazette page-image verification, full amendment/version reconciliation, exhaustive positive/negative/boundary testing, or independent South African practitioner review.
-- Continue with the next **multi-Rule** implementation batch. Prioritise coherent outstanding work across the Rules, not one Rule per turn. Apply the source boundary in AGENTS.md without exception. Keep source gaps local to the affected proposition and continue with unrelated unblocked work.
+## Completion boundary
 
-**Disposition:** substantive multi-Rule implementation and a successful integrated Lean build are recorded; project completion is not claimed.
+- Rules remain **Partial**. Compilation is not proof of legal completeness, clause-level source fidelity or exhaustive negative/boundary coverage.
+- The source constraint remains absolute: use only the Uniform Rules transcription and source documentation already included in this repository. Do not import external cases, commentary, legislation or other materials as premises or validation.
+- Outstanding work includes clause-by-clause source-to-predicate traceability, field-specific countermodels and boundary tests, amendment/version reconciliation, Gazette/page-image verification where repository evidence exists, all remaining Rule and Schedule gaps, provenance/Pages consistency and independent South African practitioner review.
+- Continue in integrated multi-Rule batches; do not revert to one-Rule-at-a-time delivery. Do not substitute documentation for executable implementation and tests. Work directly on main; no branches or pull requests.
+
+**Disposition:** substantive integrated implementation and a successful Lean build are recorded. Full project completion is not claimed.
 
 ---
 
