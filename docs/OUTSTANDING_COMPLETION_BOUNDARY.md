@@ -1,28 +1,30 @@
 # Current execution checkpoint and binding instructions — 30 December 2026
 
-**Latest Lean-validated source head:** aec6f1560c652c5473a5b1de8a33b1615bd4456c. GitHub Actions [run #52666080242](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52666080242) passed the Lean build and unfinished-proof-placeholder guard. The run does not establish legal completeness.
+**Latest validated Lean head:** `514eb78304ea684f068614766bab5af1d89908ee`; [full Lean build and unfinished-proof guard passed in run #52679340196](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52679340196). This is a successful implementation check, not a legal-completeness finding.
 
-**Mandatory execution shape:** the owner has expressly prohibited one-Rule-at-a-time work. The project must proceed in integrated batches covering several related Rules per implementation/validation cycle. Never stop after formalising one Rule, never make a single Rule the response boundary, and never wait for the owner to repeat “continue”. Continue into the next coherent multi-Rule batch. Documentation and audit work must support, not replace, executable Lean implementation and meaningful tests. This requirement is now stated in repository-wide AGENTS.md.
+**Latest completed Pages/provenance check:** [run #52679637803](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52679637803) passed for commit `1419e684e33491d2215bcd2b2b28b79bd3c7c8d9`. Subsequent documentation commits are undergoing Pages checks; do not treat a queued or running check as passed.
 
-## Substantive work captured at the validated head
+**Live provenance inventory:** 4,065 declarations across eight Lean modules and 372 module/section groups; 351 groups have explicit Rule/Gazette/document source links. The inventory is traceability metadata, not proof of legal completeness. TrialAndRemedial declaration line references were regenerated after moving the Rule 37–39 fixtures to follow their model declarations.
 
-- Rules 10–14: integrated party-procedure work covering joinder, consolidation, intervention, third-party procedure and entity proceedings.
-- Rules 16–18: integrated representation, amicus, summons and pleading work, followed by repairs to declaration-name collisions and theorem projections.
-- Rules 31–32: integrated rescission/default-judgment and summary-judgment models, including claim classification, evidential limits, hearing consequences, partial leave and costs.
-- Rule 37B: administrative archiving, registrar notice, the notice-period expiry condition, chambers extension and referral to Rule 37A, connected to executable Gregorian/court-day functions.
+## Validated integrated implementation batches
 
-The changes and exact commits are recorded chronologically in FORMALISATION_PROGRESS.md. Intermediate CI failures were not treated as successes; the corrected integrated head passed run #52666080242.
+- **Rules 34–36:** positive, negative and boundary deadline/notice fixtures for offers, interim payments, discovery, medical examinations and expert evidence; validated in the preceding integrated run recorded in `FORMALISATION_PROGRESS.md`.
+- **Rules 37–39:** nine positive/negative fixtures for pre-trial direction amendment, commissioner/admissibility and audiovisual-order conditions, and trial closing-reply limits; Lean run #52677864102 passed.
+- **Rules 42–44:** eight positive/negative fixtures for affected-party notice and limited correction, Rule 43 variation procedure, and matrimonial-process service; Lean run #52678286417 passed.
+- **Rules 47 and 58:** twelve positive/negative fixtures for security applications/registrar finality/increase conditions and interpleader stake/claimant prerequisites; Lean run #52678946564 passed.
+- **Rules 59–62:** eleven positive/negative fixtures for translator admission, translation routes, interpreter safeguards and hearing-bundle timing/scope; Lean run #52679340196 passed.
 
-## Evidence limitations and outstanding work
+All affected Rules remain **Partial**. No Rule is promoted to Complete by these regression batches.
 
-- All Rules listed above remain **Partial**. No Rule is promoted to Complete by the new models or successful build.
-- docs/LEAN_MODEL_PROVENANCE.md still records the prior 3,849-declaration inventory. That figure is stale after the recent Lean additions. Regenerate the declaration/provenance inventory and exact-count guard from the live tree; do not repeat 3,849 as a current total.
-- No fresh provenance/Pages source-consistency result is claimed for the validated head.
-- Complete source-to-predicate traceability, field-specific positive/negative/countermodel and deadline-boundary tests, amendment/version reconciliation, permitted-source verification and independent review remain outstanding across the project.
-- Source restriction remains absolute: use only Uniform-Rules-of-Court.md and the repository's existing source documentation for the Uniform Rules. External cases, commentary, legislation, search results or other materials may not be imported as premises or validation evidence unless already included directly in that documentation. An external cross-reference may remain an opaque dependency.
-- A source gap blocks only the proposition/version it affects. Continue other unblocked Rules in the same integrated batch.
+## Binding execution and source constraints
 
-**Next action:** proceed with a broad, coherent multi-Rule Lean implementation tranche, update the affected matrix/audit/provenance entries, run the integrated build and configured guards, repair any failures, and record the exact validated commit. Do not revert to serial one-Rule delivery.
+- The owner has prohibited one-Rule-at-a-time execution. Work must proceed in integrated multi-Rule batches, and the next batch must begin without waiting for another instruction.
+- Executable Lean models and meaningful positive/negative/boundary tests are the golden path. Documentation supports implementation; it does not replace it.
+- The source corpus is restricted to material already included directly in the repository's Uniform Rules source documentation. See [UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md](UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md). Do not introduce or rely on outside judgments, commentary, legislation, directives, search results or other sources. Missing material remains an explicit source gap.
+- A source gap blocks only the affected proposition/version. Continue unrelated Rules in the same batch.
+- M0–M4 remain in progress; M5–M9 remain outstanding. A1–A8 remain gated until the initial candidate is frozen. See [COMPLETION_MILESTONE_PLAN.md](COMPLETION_MILESTONE_PLAN.md).
+
+**Next action:** continue with the next coherent multi-Rule Lean implementation batch, update its semantic/source registers, run the integrated build and configured guards, repair any failures, and record the exact validated commit. Do not stop after one Rule or one small patch.
 
 ---
 
