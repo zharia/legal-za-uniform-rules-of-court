@@ -3940,3 +3940,13 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Integrated Lean build passed for the corrected Rule 46A regression commit `57918bb0ac4eebaf182f0c89c8d566c2af7b3af3` ([run 52657780591](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52657780591)); Pages/source-provenance checks passed on the same fixture/namespace baseline in [run 52657597250](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52657597250). The final unused-simp-argument cleanup also passed in [run 52657874868](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52657874868).
 - [ ] Complete response/service-role edge cases, full Rule 46(5)(a) entity integration, sale/eviction/transfer cross-rule proof, and source/version reconciliation from the repository's documented sources only.
 - **Rule 46A remains Partial.** The central primary-residence and reserve-price judicial safeguards now have adversarial witnesses; the remaining procedural integration and source proof are open.
+
+
+## Rule 45(8)–(11) — incorporeal attachment and distribution regressions — 30 December 2026
+
+- [x] Added direct positive/negative witnesses for lease/money-security attachment, registered-right Registrar of Deeds notice, other incorporeal rights, title-document/diligent-search requirement and immovable-rights Deeds Registry notice.
+- [x] Added third-party pledged/leased/conditional-sale interest notice witnesses, separately proving the original-warrant inspection power is not an additional attachment prerequisite.
+- [x] Added distribution witnesses for prior-hypothec preservation, pro-rata ranking of writs lodged by sale day subject to Rule 46 preference, mandatory 10-day inter-sheriff notice, taxation on debtor application and refund of costs disallowed on taxation.
+- [x] Updated Rule 45 semantic register, README, source coverage and declaration line references. No new named declarations; inventory remains **3,848**.
+- [ ] Inspect the integrated Lean build and Pages/source consistency for this tranche.
+- [ ] Complete Rule 46/58 cross-rule proof and remaining amendment/version reconciliation from the repository's documented source material only.
