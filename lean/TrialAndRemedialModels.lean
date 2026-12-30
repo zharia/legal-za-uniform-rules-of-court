@@ -4558,4 +4558,70 @@ example : ¬ ValidRule39ClosingReplyLimit
   simp [ValidRule39ClosingReplyLimit]
 
 
+
+
+/-! ## Rules 42–44 — variation, interim relief and matrimonial-service regressions -/
+
+example : ValidRule42Application
+    ({ ground := .ambiguityOrPatentErrorOrOmission
+       affectedPartyApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := True
+       variationLimitedToAmbiguityErrorOrOmission := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42Application) := by
+  simp [ValidRule42Application]
+
+example : ¬ ValidRule42Application
+    ({ ground := .ambiguityOrPatentErrorOrOmission
+       affectedPartyApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := False
+       variationLimitedToAmbiguityErrorOrOmission := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42Application) := by
+  simp [ValidRule42Application]
+
+example : ¬ ValidRule42Application
+    ({ ground := .ambiguityOrPatentErrorOrOmission
+       affectedPartyApplies := True
+       courtActsMeroMotu := False
+       applicationNoticeToAllAffectedInterests := True
+       variationLimitedToAmbiguityErrorOrOmission := False
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42Application) := by
+  simp [ValidRule42Application]
+
+example : ¬ ValidRule42Application
+    ({ ground := .commonMistake
+       affectedPartyApplies := False
+       courtActsMeroMotu := True
+       applicationNoticeToAllAffectedInterests := False
+       variationLimitedToAmbiguityErrorOrOmission := False
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42Application) := by
+  simp [ValidRule42Application]
+
+example : ValidRule43VariationApplication
+    ({ materialChangeInCircumstancesOfEitherPartyOrChild := True
+       contributionTowardsCostsProvesInadequate := False
+       sameRule43ProcedureFollowed := True
+       courtVariesEarlierInterimDecision := True } : Rule43VariationApplication) := by
+  simp [ValidRule43VariationApplication]
+
+example : ¬ ValidRule43VariationApplication
+    ({ materialChangeInCircumstancesOfEitherPartyOrChild := True
+       contributionTowardsCostsProvesInadequate := False
+       sameRule43ProcedureFollowed := False
+       courtVariesEarlierInterimDecision := True } : Rule43VariationApplication) := by
+  simp [ValidRule43VariationApplication]
+
+example : ValidMatrimonialProcessService
+    ({ divorceOrNullityProcess := True
+       personalService := True
+       courtAuthorisedAlternativeService := False } : MatrimonialProcessService) := by
+  simp [ValidMatrimonialProcessService]
+
+example : ¬ ValidMatrimonialProcessService
+    ({ divorceOrNullityProcess := True
+       personalService := False
+       courtAuthorisedAlternativeService := False } : MatrimonialProcessService) := by
+  simp [ValidMatrimonialProcessService]
+
 end SouthAfricanUniformRules
