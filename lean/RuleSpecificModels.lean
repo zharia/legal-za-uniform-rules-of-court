@@ -10547,7 +10547,10 @@ structure Rule37PreTrialSequence where
   swornRule35CompliantDiscoveryWithinFifteenDays : Prop
   judicialCaseManagementApplies : Prop
   plaintiffConferenceNoticeWithinTenDays : Prop
+  plaintiffFailedToGiveNoticeWithinTenDays : Prop
   defendantConferenceNoticeWithinThirtyDaysAfterPlaintiffPeriod : Prop
+  partiesAgreeConferenceDateTimePlace : Prop
+  disagreementSubmittedToRegistrarForDecision : Prop
   conferenceHeldAtLeastThirtyDaysBeforeTrial : Prop
   admissionsEnquiriesAndTrialPreparationListWithinTenDaysBeforeConference : Prop
   minutesPreparedAndSignedByAllParties : Prop
@@ -10558,6 +10561,7 @@ structure Rule37PreTrialSequence where
   partyFailedToAttendOrPromoteEffectiveDisposal : Prop
   courtConsidersSpecialCostsOrder : Prop
   advocateFeeClaimedForConferenceMoreThanTenDaysBeforeHearing : Prop
+  attendanceInTermsOfJudgeConferenceSubrule8A : Prop
   advocateFeeAllowedPartyAndParty : Prop
   judgeOrdersDeviationFromTimeLimits : Prop
   preTrialDirectionAmendedBeforeTrial : Prop
@@ -10569,7 +10573,10 @@ def Rule37DiscoveryAfterTrialNoticeCompliant (p : Rule37PreTrialSequence) : Prop
 def Rule37ConferenceNoticeCompliant (p : Rule37PreTrialSequence) : Prop :=
   ¬ p.judicialCaseManagementApplies →
     (p.plaintiffConferenceNoticeWithinTenDays ∨
-      p.defendantConferenceNoticeWithinThirtyDaysAfterPlaintiffPeriod)
+      (p.plaintiffFailedToGiveNoticeWithinTenDays ∧
+        p.defendantConferenceNoticeWithinThirtyDaysAfterPlaintiffPeriod)) ∧
+    (p.partiesAgreeConferenceDateTimePlace ∨
+      p.disagreementSubmittedToRegistrarForDecision)
 
 def Rule37ConferencePreparationCompliant (p : Rule37PreTrialSequence) : Prop :=
   p.conferenceHeldAtLeastThirtyDaysBeforeTrial ∧
@@ -10585,8 +10592,9 @@ def Rule37JudicialConferenceCompliant (p : Rule37PreTrialSequence) : Prop :=
 def Rule37CostsAndDeviationPowers (p : Rule37PreTrialSequence) : Prop :=
   (p.partyFailedToAttendOrPromoteEffectiveDisposal →
     p.courtConsidersSpecialCostsOrder) ∧
-  (p.advocateFeeClaimedForConferenceMoreThanTenDaysBeforeHearing →
-    ¬ p.advocateFeeAllowedPartyAndParty)
+  (p.advocateFeeClaimedForConferenceMoreThanTenDaysBeforeHearing ∧
+    ¬ p.attendanceInTermsOfJudgeConferenceSubrule8A →
+      ¬ p.advocateFeeAllowedPartyAndParty)
 
 theorem rule37_discovery_due_within_fifteen_days_after_trial_notice
     (p : Rule37PreTrialSequence)
@@ -10600,6 +10608,70 @@ theorem rule37_minutes_must_be_filed_twenty_five_days_before_trial
     (p : Rule37PreTrialSequence)
     (h : Rule37ConferencePreparationCompliant p) :
     p.minutesFiledAtLeastTwentyFiveDaysBeforeTrial := h.2.2.2.2
+
+structure Rule37PreTrialMinutesContent where
+  conferenceDatePlaceDurationAndAttendees : Prop
+  nonComplianceAndPrejudiceParticularised : Prop
+  settlementProposalRequestedAndReactionRecorded : Prop
+  mediationArbitrationOrThirdPartyReferralAndBasisRecorded : Prop
+  transferToAnotherCourtConsidered : Prop
+  Rule33SeparateIssuesIdentified : Prop
+  admissionsByEachPartyRecorded : Prop
+  dutyToBeginOrOnusDisputeRecorded : Prop
+  Rule38AffidavitProofAgreementRecorded : Prop
+  documentCopyingAndPreparationResponsibilityAllocated : Prop
+  documentsAdmissibleWithoutFurtherProofIdentified : Prop
+  Rule38ARefereeIssuesAndDisagreementsRecorded : Prop
+  minutesSignedByOrForEveryParty : Prop
+
+def Rule37PreTrialMinutesContentCompliant
+    (m : Rule37PreTrialMinutesContent) : Prop :=
+  m.conferenceDatePlaceDurationAndAttendees ∧
+  m.nonComplianceAndPrejudiceParticularised ∧
+  m.settlementProposalRequestedAndReactionRecorded ∧
+  m.mediationArbitrationOrThirdPartyReferralAndBasisRecorded ∧
+  m.transferToAnotherCourtConsidered ∧
+  m.Rule33SeparateIssuesIdentified ∧
+  m.admissionsByEachPartyRecorded ∧
+  m.dutyToBeginOrOnusDisputeRecorded ∧
+  m.Rule38AffidavitProofAgreementRecorded ∧
+  m.documentCopyingAndPreparationResponsibilityAllocated ∧
+  m.documentsAdmissibleWithoutFurtherProofIdentified ∧
+  m.Rule38ARefereeIssuesAndDisagreementsRecorded ∧
+  m.minutesSignedByOrForEveryParty
+
+theorem rule37_minutes_require_referee_and_document_proof_record
+    (m : Rule37PreTrialMinutesContent)
+    (h : Rule37PreTrialMinutesContentCompliant m) :
+    m.documentsAdmissibleWithoutFurtherProofIdentified ∧
+      m.Rule38ARefereeIssuesAndDisagreementsRecorded :=
+  ⟨h.2.2.2.2.2.2.2.2.2.2.2, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
+
+structure Rule37JudgeConferenceSafeguards where
+  judgeDeemsConferenceAdvisable : Prop
+  partyRequestsConference : Prop
+  judgeCallsOfOwnAccord : Prop
+  partyDirectedToAttendPersonally : Prop
+  partyConsentToJudgeDirection : Prop
+  judgeDirectionGivenWithoutFormalApplication : Prop
+  judgeDirectionPromotesEffectiveConclusion : Prop
+  condonationMayBeGranted : Prop
+  settlementReactionDisclosedToJudge : Prop
+  judgeAndAllPartiesConsentToDisclosure : Prop
+  judgeConferenceMinutesPreparedByPlaintiffUnlessJudgeOtherwiseDetermines : Prop
+  judgeConferenceMinutesSignedAndFiledWithinFiveDaysOrLongerPeriod : Prop
+
+def Rule37JudgeConferenceSafeguardsCompliant
+    (c : Rule37JudgeConferenceSafeguards) : Prop :=
+  (c.partyRequestsConference ∨ c.judgeCallsOfOwnAccord) →
+    c.judgeDeemsConferenceAdvisable ∧
+      (c.judgeDirectionGivenWithoutFormalApplication →
+        (c.partyConsentToJudgeDirection ∧
+          c.judgeDirectionPromotesEffectiveConclusion)) ∧
+      (c.settlementReactionDisclosedToJudge →
+        c.judgeAndAllPartiesConsentToDisclosure) ∧
+      (c.judgeConferenceMinutesPreparedByPlaintiffUnlessJudgeOtherwiseDetermines →
+        c.judgeConferenceMinutesSignedAndFiledWithinFiveDaysOrLongerPeriod)
 
 
 
