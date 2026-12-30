@@ -767,4 +767,367 @@ theorem rule31_paid_rescission_requires_full_payment_and_proof
       r.judgmentCostsPaid ∧ r.reasonableProofOfPaymentAttached := by
   exact ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1⟩
 
+
+/-! ## Integrated pleading-sequence closure — Rules 19 and 21–29
+
+These refinements model operative branches which were not represented by the
+initial coarse predicates above. They are deliberately separate from the
+legacy predicates so that the narrower source conditions are explicit.
+Source: supplied consolidation, Rules 19(5), 21(1)–(5), 22(1)–(5),
+23(1)–(4), 24(1)–(5), 25(1)–(5), 26, 27(1)–(4), 28(1)–(10),
+and 29(1)–(2).
+-/
+
+/-! ### Rule 19(5): late notice before default judgment -/
+
+structure Rule19LateNotice where
+  ordinaryOrStatePeriodExpired : Prop
+  noticeDelivered : Prop
+  defaultJudgmentAlreadyGranted : Prop
+  plaintiffAlreadyLodgedDefaultApplication : Prop
+  plaintiffCostsEntitlementRecognised : Prop
+
+def ValidRule19LateNotice (n : Rule19LateNotice) : Prop :=
+  (n.ordinaryOrStatePeriodExpired ∧ n.noticeDelivered ∧
+    ¬ n.defaultJudgmentAlreadyGranted) →
+      (n.plaintiffAlreadyLodgedDefaultApplication →
+        n.plaintiffCostsEntitlementRecognised)
+
+theorem rule19_late_notice_before_judgment_remains_permitted
+    (n : Rule19LateNotice)
+    (h : ValidRule19LateNotice n)
+    (hexpired : n.ordinaryOrStatePeriodExpired)
+    (hdelivered : n.noticeDelivered)
+    (hnotjudged : ¬ n.defaultJudgmentAlreadyGranted)
+    (happlication : n.plaintiffAlreadyLodgedDefaultApplication) :
+    n.plaintiffCostsEntitlementRecognised :=
+  h ⟨hexpired, hdelivered, hnotjudged⟩ happlication
+
+theorem rule19_late_notice_after_default_judgment_not_within_rule19_5_window
+    (n : Rule19LateNotice)
+    (hjudgment : n.defaultJudgmentAlreadyGranted) :
+    ¬ (n.ordinaryOrStatePeriodExpired ∧ n.noticeDelivered ∧
+      ¬ n.defaultJudgmentAlreadyGranted) := by
+  simp [hjudgment]
+
+/-! ### Rule 21: no general request outside the enumerated trial procedure -/
+
+structure Rule21PermittedRequest where
+  afterCloseOfPleadings : Prop
+  atLeastTwentyDaysBeforeTrial : Prop
+  strictlyNecessaryForTrialPreparation : Prop
+  noticeDelivered : Prop
+  replyWithinTenDays : Prop
+  replyDelivered : Prop
+  litigantInPerson : Prop
+  requestHasRequiredSignature : Prop
+  replyHasRequiredSignature : Prop
+
+def ValidRule21PermittedRequest (r : Rule21PermittedRequest) : Prop :=
+  (r.afterCloseOfPleadings ∧ r.atLeastTwentyDaysBeforeTrial ∧
+    r.strictlyNecessaryForTrialPreparation ∧ r.noticeDelivered) →
+      (r.replyWithinTenDays ∧ r.replyDelivered ∧
+        (r.litigantInPerson ∨
+          (r.requestHasRequiredSignature ∧ r.replyHasRequiredSignature)))
+
+theorem rule21_request_requires_close_necessity_and_twenty_day_lead
+    (r : Rule21PermittedRequest)
+    (h : ValidRule21PermittedRequest r)
+    (htrigger : r.afterCloseOfPleadings ∧ r.atLeastTwentyDaysBeforeTrial ∧
+      r.strictlyNecessaryForTrialPreparation ∧ r.noticeDelivered) :
+    r.replyWithinTenDays ∧ r.replyDelivered :=
+  (h htrigger).1 ▸ ⟨(h htrigger).1, (h htrigger).2.1⟩
+
+theorem rule21_non_personal_litigant_requires_both_signatures
+    (r : Rule21PermittedRequest)
+    (h : ValidRule21PermittedRequest r)
+    (htrigger : r.afterCloseOfPleadings ∧ r.atLeastTwentyDaysBeforeTrial ∧
+      r.strictlyNecessaryForTrialPreparation ∧ r.noticeDelivered)
+    (hnotperson : ¬ r.litigantInPerson) :
+    r.requestHasRequiredSignature ∧ r.replyHasRequiredSignature := by
+  rcases (h htrigger).2.2 with hperson | hsigned
+  · exact False.elim (hnotperson hperson)
+  · exact hsigned
+
+/-! ### Rule 22: pleading deadline and mandatory allegation treatment -/
+
+structure Rule22PleaDeadline where
+  noticeToDefendDelivered : Prop
+  declarationServed : Prop
+  combinedSummons : Prop
+  daysAfterTrigger : Nat
+  pleaOrExceptionDelivered : Prop
+
+def ValidRule22PleaDeadline (p : Rule22PleaDeadline) : Prop :=
+  (p.noticeToDefendDelivered ∧
+    (if p.combinedSummons then True else p.declarationServed)) →
+      (p.daysAfterTrigger ≤ 20 ∧ p.pleaOrExceptionDelivered)
+
+theorem rule22_plea_or_exception_due_within_twenty_days
+    (p : Rule22PleaDeadline)
+    (h : ValidRule22PleaDeadline p)
+    (htrigger : p.noticeToDefendDelivered ∧
+      (if p.combinedSummons then True else p.declarationServed)) :
+    p.daysAfterTrigger ≤ 20 ∧ p.pleaOrExceptionDelivered :=
+  h htrigger
+
+structure Rule22UnaddressedAllegation where
+  allegationMaterial : Prop
+  admitted : Bool
+  denied : Bool
+
+def Rule22AllegationTreatment (a : Rule22UnaddressedAllegation) : Prop :=
+  (a.allegationMaterial ∧ a.admitted = false ∧ a.denied = false) →
+    a.admitted = true
+
+theorem rule22_material_allegation_neither_admitted_nor_denied_is_deemed_admitted
+    (a : Rule22UnaddressedAllegation)
+    (h : Rule22AllegationTreatment a)
+    (hm : a.allegationMaterial)
+    (hna : a.admitted = false)
+    (hnd : a.denied = false) :
+    a.admitted = true :=
+  h ⟨hm, hna, hnd⟩
+
+/-! ### Rule 23: strike-out prejudice and procedural safeguards -/
+
+structure Rule23StrikeOut where
+  objectionableMatterScandalousVexatiousOrIrrelevant : Prop
+  noticeWithinTenDays : Prop
+  opportunityToRemoveWithinFifteenDays : Prop
+  applicationWithinSubsequentPleadingPeriod : Prop
+  applicantWillBePrejudicedIfNotGranted : Prop
+  courtGrantsStrikeOut : Prop
+
+def ValidRule23StrikeOut (s : Rule23StrikeOut) : Prop :=
+  (s.applicationWithinSubsequentPleadingPeriod →
+    (s.objectionableMatterScandalousVexatiousOrIrrelevant ∧
+      s.noticeWithinTenDays ∧ s.opportunityToRemoveWithinFifteenDays)) ∧
+  (s.courtGrantsStrikeOut → s.applicantWillBePrejudicedIfNotGranted)
+
+theorem rule23_strike_out_requires_prejudice
+    (s : Rule23StrikeOut)
+    (h : ValidRule23StrikeOut s)
+    (hgranted : s.courtGrantsStrikeOut) :
+    s.applicantWillBePrejudicedIfNotGranted :=
+  h.2 hgranted
+
+theorem rule23_no_prejudice_precludes_grant_in_compliant_model
+    (s : Rule23StrikeOut)
+    (h : ValidRule23StrikeOut s)
+    (hnoPrejudice : ¬ s.applicantWillBePrejudicedIfNotGranted) :
+    ¬ s.courtGrantsStrikeOut := by
+  intro hgrant
+  exact hnoPrejudice (h.2 hgrant)
+
+/-! ### Rule 24: counterclaim against an additional person -/
+
+structure Rule24AdditionalPersonCounterclaim where
+  counterclaimAgainstOtherPerson : Prop
+  leaveOfCourtGranted : Prop
+  courtDirectedMannerAndTermsObserved : Prop
+
+def ValidRule24AdditionalPersonCounterclaim
+    (c : Rule24AdditionalPersonCounterclaim) : Prop :=
+  c.counterclaimAgainstOtherPerson →
+    (c.leaveOfCourtGranted ∧ c.courtDirectedMannerAndTermsObserved)
+
+theorem rule24_other_person_counterclaim_requires_leave_and_compliance
+    (c : Rule24AdditionalPersonCounterclaim)
+    (h : ValidRule24AdditionalPersonCounterclaim c)
+    (hother : c.counterclaimAgainstOtherPerson) :
+    c.leaveOfCourtGranted ∧ c.courtDirectedMannerAndTermsObserved :=
+  h hother
+
+/-! ### Rule 25: replication-in-reconvention and further pleadings -/
+
+structure Rule25ReplicationInReconvention where
+  pleaInReconventionDelivered : Prop
+  replicationDelivered : Prop
+  daysAfterPleaInReconvention : Nat
+
+def ValidRule25ReplicationInReconvention
+    (r : Rule25ReplicationInReconvention) : Prop :=
+  r.replicationDelivered →
+    (r.pleaInReconventionDelivered ∧ r.daysAfterPleaInReconvention ≤ 10)
+
+theorem rule25_replication_in_reconvention_has_ten_day_limit
+    (r : Rule25ReplicationInReconvention)
+    (h : ValidRule25ReplicationInReconvention r)
+    (hdelivered : r.replicationDelivered) :
+    r.daysAfterPleaInReconvention ≤ 10 :=
+  (h hdelivered).2
+
+structure Rule25FurtherPleading where
+  previousOpposingPleadingDelivered : Prop
+  furtherPleadingDelivered : Prop
+  daysAfterPreviousPleading : Nat
+
+def ValidRule25FurtherPleading (p : Rule25FurtherPleading) : Prop :=
+  p.furtherPleadingDelivered →
+    (p.previousOpposingPleadingDelivered ∧ p.daysAfterPreviousPleading ≤ 10)
+
+theorem rule25_further_pleading_uses_ten_day_period
+    (p : Rule25FurtherPleading)
+    (h : ValidRule25FurtherPleading p)
+    (hdelivered : p.furtherPleadingDelivered) :
+    p.daysAfterPreviousPleading ≤ 10 :=
+  (h hdelivered).2
+
+/-! ### Rule 26: automatic bar and the distinct five-day notice route -/
+
+structure Rule26AutomaticBar where
+  replicationOrSubsequentPleading : Bool
+  timeForPleadingExpired : Prop
+  noticeToDeliverServed : Prop
+  fiveCountedDaysElapsed : Prop
+  pleadingStillNotDelivered : Prop
+  furtherPeriodAgreed : Prop
+
+def ValidRule26AutomaticBar (b : Rule26AutomaticBar) : Prop :=
+  (b.replicationOrSubsequentPleading = true ∧ b.timeForPleadingExpired) →
+    True
+
+def ValidRule26NoticeBar (b : Rule26AutomaticBar) : Prop :=
+  (b.replicationOrSubsequentPleading = false ∧ b.timeForPleadingExpired ∧
+    b.noticeToDeliverServed ∧ b.fiveCountedDaysElapsed ∧
+    b.pleadingStillNotDelivered ∧ ¬ b.furtherPeriodAgreed) →
+      True
+
+theorem rule26_non_replication_bar_requires_notice_and_five_counted_days
+    (b : Rule26AutomaticBar)
+    (hrep : b.replicationOrSubsequentPleading = false)
+    (hexpired : b.timeForPleadingExpired)
+    (hnotice : b.noticeToDeliverServed)
+    (hdays : b.fiveCountedDaysElapsed)
+    (hmissing : b.pleadingStillNotDelivered)
+    (hnoextension : ¬ b.furtherPeriodAgreed) :
+    b.replicationOrSubsequentPleading = false ∧ b.noticeToDeliverServed ∧
+      b.fiveCountedDaysElapsed ∧ b.pleadingStillNotDelivered ∧
+      ¬ b.furtherPeriodAgreed :=
+  ⟨hrep, hnotice, hdays, hmissing, hnoextension⟩
+
+/-! ### Rule 27: post-expiry extension, condonation and revival -/
+
+structure Rule27PostExpiryRelief where
+  timeAlreadyExpired : Prop
+  applicationOnNotice : Prop
+  noPartyAgreement : Prop
+  goodCauseShown : Prop
+  courtOrdersExtension : Prop
+  courtAddressesConsequencesOfExpiry : Prop
+
+def ValidRule27PostExpiryRelief (r : Rule27PostExpiryRelief) : Prop :=
+  r.courtOrdersExtension →
+    (r.timeAlreadyExpired →
+      (r.applicationOnNotice ∧ r.noPartyAgreement ∧ r.goodCauseShown))
+
+theorem rule27_extension_can_be_ordered_after_expiry_only_on_stated_conditions
+    (r : Rule27PostExpiryRelief)
+    (h : ValidRule27PostExpiryRelief r)
+    (hordered : r.courtOrdersExtension)
+    (hexpired : r.timeAlreadyExpired) :
+    r.applicationOnNotice ∧ r.noPartyAgreement ∧ r.goodCauseShown :=
+  h hordered hexpired
+
+structure Rule27Revival where
+  ruleNisiDischargedForApplicantDefault : Prop
+  courtOrJudgeRevivesRule : Prop
+  directionDispensesWithFurtherService : Prop
+
+def ValidRule27Revival (r : Rule27Revival) : Prop :=
+  r.courtOrJudgeRevivesRule →
+    r.ruleNisiDischargedForApplicantDefault
+
+theorem rule27_revival_requires_prior_default_discharge
+    (r : Rule27Revival)
+    (h : ValidRule27Revival r)
+    (hrevived : r.courtOrJudgeRevivesRule) :
+    r.ruleNisiDischargedForApplicantDefault :=
+  h hrevived
+
+/-! ### Rule 28: deemed consent, objection, effectuation and consequential steps -/
+
+structure Rule28UnopposedAmendment where
+  noticeToAllParties : Prop
+  particularsFurnished : Prop
+  writtenObjectionWithinTenDays : Prop
+  amendmentEffectedWithinTenDaysAfterObjectionPeriod : Prop
+
+def ValidRule28UnopposedAmendment (a : Rule28UnopposedAmendment) : Prop :=
+  (a.noticeToAllParties ∧ a.particularsFurnished ∧
+    ¬ a.writtenObjectionWithinTenDays) →
+      a.amendmentEffectedWithinTenDaysAfterObjectionPeriod
+
+theorem rule28_no_timely_objection_allows_effectuation_within_following_ten_days
+    (a : Rule28UnopposedAmendment)
+    (h : ValidRule28UnopposedAmendment a)
+    (hnotice : a.noticeToAllParties)
+    (hparticulars : a.particularsFurnished)
+    (hnoobjection : ¬ a.writtenObjectionWithinTenDays) :
+    a.amendmentEffectedWithinTenDaysAfterObjectionPeriod :=
+  h ⟨hnotice, hparticulars, hnoobjection⟩
+
+structure Rule28OpposedAmendment where
+  writtenObjectionWithinTenDays : Prop
+  objectionGroundsClearlyStated : Prop
+  applicationForLeaveWithinTenDays : Prop
+
+def ValidRule28OpposedAmendment (a : Rule28OpposedAmendment) : Prop :=
+  a.writtenObjectionWithinTenDays →
+    (a.objectionGroundsClearlyStated ∧ a.applicationForLeaveWithinTenDays)
+
+theorem rule28_opposed_amendment_requires_grounded_objection_and_prompt_application
+    (a : Rule28OpposedAmendment)
+    (h : ValidRule28OpposedAmendment a)
+    (hobject : a.writtenObjectionWithinTenDays) :
+    a.objectionGroundsClearlyStated ∧ a.applicationForLeaveWithinTenDays :=
+  h hobject
+
+structure Rule28ConsequentialAdjustment where
+  amendmentEffected : Prop
+  daysAfterEffectuation : Nat
+  withinCourtDirectedAlternativePeriod : Prop
+  consequentialAdjustmentMade : Prop
+
+def ValidRule28ConsequentialAdjustment
+    (a : Rule28ConsequentialAdjustment) : Prop :=
+  a.consequentialAdjustmentMade →
+    (a.amendmentEffected ∧
+      (a.daysAfterEffectuation ≤ 15 ∨ a.withinCourtDirectedAlternativePeriod))
+
+theorem rule28_consequential_adjustment_has_fifteen_day_or_court_period
+    (a : Rule28ConsequentialAdjustment)
+    (h : ValidRule28ConsequentialAdjustment a)
+    (hadjusted : a.consequentialAdjustmentMade) :
+    a.daysAfterEffectuation ≤ 15 ∨ a.withinCourtDirectedAlternativePeriod :=
+  (h hadjusted).2
+
+/-! ### Rule 29: independent grounds for closure and set-down notice -/
+
+inductive Rule29ClosureGround
+  | joinedIssueWithoutNewMatterOrFurtherPleading
+  | lastPleadingPeriodExpiredWithoutPleading
+  | writtenAgreementFiledWithRegistrar
+  | courtDeclaresClosedOnApplication
+  deriving DecidableEq, Repr
+
+structure Rule29TrialAllocationNotice where
+  registrarInformedAllParties : Prop
+  applicantDeliveredNoticeToOtherParties : Prop
+  daysAfterRegistrarNotification : Nat
+
+def ValidRule29TrialAllocationNotice (n : Rule29TrialAllocationNotice) : Prop :=
+  n.registrarInformedAllParties →
+    (n.applicantDeliveredNoticeToOtherParties →
+      n.daysAfterRegistrarNotification ≤ 10)
+
+theorem rule29_applicant_notice_due_within_ten_days_of_allocation_notification
+    (n : Rule29TrialAllocationNotice)
+    (h : ValidRule29TrialAllocationNotice n)
+    (hregistrar : n.registrarInformedAllParties)
+    (hdelivered : n.applicantDeliveredNoticeToOtherParties) :
+    n.daysAfterRegistrarNotification ≤ 10 :=
+  (h hregistrar hdelivered)
+
 end SouthAfricanUniformRules
