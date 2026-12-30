@@ -14789,14 +14789,19 @@ def Rule57ReleaseCourtPowersAvailable (a : Rule57CuratorshipApplication) : Prop 
 
 /- Rule 57(4): dispensation requires cause shown and a reason. -/
 structure Rule57HearingDispensation where
+  courtAppointsSuggestedOrOtherSuitablePersonAsCuratorAdLitem : Prop
+  courtDismissesApplication : Prop
+  courtMakesFurtherOrOtherOrder : Prop
   courtDispensesWithAnyRuleRequirement : Prop
   causeShownForDispensation : Prop
   urgencySpecialCircumstancesOrOtherReason : Prop
 
 def Rule57HearingDispensationCompliant
     (d : Rule57HearingDispensation) : Prop :=
-  d.courtDispensesWithAnyRuleRequirement →
-    (d.causeShownForDispensation ∧ d.urgencySpecialCircumstancesOrOtherReason)
+  (d.courtAppointsSuggestedOrOtherSuitablePersonAsCuratorAdLitem ∨
+    d.courtDismissesApplication ∨ d.courtMakesFurtherOrOtherOrder) ∧
+  (d.courtDispensesWithAnyRuleRequirement →
+    (d.causeShownForDispensation ∧ d.urgencySpecialCircumstancesOrOtherReason))
 
 /- Rule 57(8): report receipt and notice precede set-down; patient notice
    follows only if the curator considers it advisable. -/
@@ -14804,13 +14809,19 @@ structure Rule57FinalHearingSetDown where
   masterReportReceivedByApplicant : Prop
   applicantPlacesMatterOnRoll : Prop
   noticeGivenToCuratorAdLitem : Prop
+  matterSetDownOnSamePapers : Prop
+  orderSoughtDeclaresPatientUnsoundAndIncapable : Prop
+  orderSoughtAppointsSuggestedCuratorToPersonPropertyOrBoth : Prop
   curatorConsidersInformingPatientAdvisable : Prop
   curatorInformsPatient : Prop
 
 def Rule57FinalHearingSetDownCompliant
     (s : Rule57FinalHearingSetDown) : Prop :=
   (s.applicantPlacesMatterOnRoll →
-    (s.masterReportReceivedByApplicant ∧ s.noticeGivenToCuratorAdLitem)) ∧
+    (s.masterReportReceivedByApplicant ∧ s.noticeGivenToCuratorAdLitem ∧
+      s.matterSetDownOnSamePapers ∧
+      s.orderSoughtDeclaresPatientUnsoundAndIncapable ∧
+      s.orderSoughtAppointsSuggestedCuratorToPersonPropertyOrBoth)) ∧
   (s.curatorConsidersInformingPatientAdvisable → s.curatorInformsPatient)
 
 /- Rule 57(9): only attendance/information actually required by the court
@@ -14882,6 +14893,7 @@ structure Rule57ReleaseNoticeAndMasterReport where
   noticeServedOnCurator : Prop
   noticeServedOnMaster : Prop
   daysNoticeToCuratorAndMaster : Nat
+  masterConsidersApplicationAndAvailableInformation : Prop
   masterReportsWithoutDelay : Prop
   masterCommentsForCourt : Prop
 
@@ -14891,6 +14903,7 @@ def Rule57ReleaseNoticeAndMasterReportCompliant
     r.patientSeeksDeclarationOfCapacityOrReleaseFromCuratorship ∧
     r.noticeServedOnCurator ∧ r.noticeServedOnMaster ∧
     r.daysNoticeToCuratorAndMaster ≥ 15 ∧
+    r.masterConsidersApplicationAndAvailableInformation ∧
     r.masterReportsWithoutDelay ∧ r.masterCommentsForCourt
 
 
@@ -32712,6 +32725,9 @@ example : ¬ Rule57APOCAApplicationCompliant
 /-! ## Rule 57(4), (8)–(11), (14)–(15) — hearing and release safeguards -/
 
 def rule57HearingDispensationFixture : Rule57HearingDispensation where
+  courtAppointsSuggestedOrOtherSuitablePersonAsCuratorAdLitem := False
+  courtDismissesApplication := True
+  courtMakesFurtherOrOtherOrder := False
   courtDispensesWithAnyRuleRequirement := False
   causeShownForDispensation := False
   urgencySpecialCircumstancesOrOtherReason := False
@@ -32721,6 +32737,7 @@ example : Rule57HearingDispensationCompliant rule57HearingDispensationFixture :=
 
 example : Rule57HearingDispensationCompliant
     { rule57HearingDispensationFixture with
+      courtAppointsSuggestedOrOtherSuitablePersonAsCuratorAdLitem := True
       courtDispensesWithAnyRuleRequirement := True
       causeShownForDispensation := True
       urgencySpecialCircumstancesOrOtherReason := True } := by
@@ -32744,6 +32761,9 @@ def rule57FinalHearingSetDownFixture : Rule57FinalHearingSetDown where
   masterReportReceivedByApplicant := False
   applicantPlacesMatterOnRoll := False
   noticeGivenToCuratorAdLitem := False
+  matterSetDownOnSamePapers := False
+  orderSoughtDeclaresPatientUnsoundAndIncapable := False
+  orderSoughtAppointsSuggestedCuratorToPersonPropertyOrBoth := False
   curatorConsidersInformingPatientAdvisable := False
   curatorInformsPatient := False
 
@@ -32751,20 +32771,29 @@ example : Rule57FinalHearingSetDownCompliant
     { rule57FinalHearingSetDownFixture with
       masterReportReceivedByApplicant := True
       applicantPlacesMatterOnRoll := True
-      noticeGivenToCuratorAdLitem := True } := by
+      noticeGivenToCuratorAdLitem := True
+      matterSetDownOnSamePapers := True
+      orderSoughtDeclaresPatientUnsoundAndIncapable := True
+      orderSoughtAppointsSuggestedCuratorToPersonPropertyOrBoth := True } := by
   simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
 
 example : ¬ Rule57FinalHearingSetDownCompliant
     { rule57FinalHearingSetDownFixture with
       applicantPlacesMatterOnRoll := True
-      noticeGivenToCuratorAdLitem := True } := by
+      noticeGivenToCuratorAdLitem := True
+      matterSetDownOnSamePapers := True
+      orderSoughtDeclaresPatientUnsoundAndIncapable := True
+      orderSoughtAppointsSuggestedCuratorToPersonPropertyOrBoth := True } := by
   simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
 
 example : ¬ Rule57FinalHearingSetDownCompliant
     { rule57FinalHearingSetDownFixture with
       masterReportReceivedByApplicant := True
       applicantPlacesMatterOnRoll := True
-      noticeGivenToCuratorAdLitem := False } := by
+      noticeGivenToCuratorAdLitem := False
+      matterSetDownOnSamePapers := True
+      orderSoughtDeclaresPatientUnsoundAndIncapable := True
+      orderSoughtAppointsSuggestedCuratorToPersonPropertyOrBoth := True } := by
   simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
 
 example : Rule57FinalHearingSetDownCompliant
@@ -32892,6 +32921,7 @@ def rule57ReleaseNoticeAndMasterReportFixture : Rule57ReleaseNoticeAndMasterRepo
   noticeServedOnCurator := True
   noticeServedOnMaster := True
   daysNoticeToCuratorAndMaster := 15
+  masterConsidersApplicationAndAvailableInformation := True
   masterReportsWithoutDelay := True
   masterCommentsForCourt := True
 
@@ -32929,4 +32959,35 @@ example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
       masterCommentsForCourt := False } := by
   simp [Rule57ReleaseNoticeAndMasterReportCompliant,
     rule57ReleaseNoticeAndMasterReportFixture]
+example : ¬ Rule57HearingDispensationCompliant
+    { rule57HearingDispensationFixture with
+      courtDismissesApplication := False } := by
+  simp [Rule57HearingDispensationCompliant, rule57HearingDispensationFixture]
+
+example : ¬ Rule57FinalHearingSetDownCompliant
+    { rule57FinalHearingSetDownFixture with
+      masterReportReceivedByApplicant := True
+      applicantPlacesMatterOnRoll := True
+      noticeGivenToCuratorAdLitem := True
+      matterSetDownOnSamePapers := False
+      orderSoughtDeclaresPatientUnsoundAndIncapable := True
+      orderSoughtAppointsSuggestedCuratorToPersonPropertyOrBoth := True } := by
+  simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
+
+example : ¬ Rule57FinalHearingSetDownCompliant
+    { rule57FinalHearingSetDownFixture with
+      masterReportReceivedByApplicant := True
+      applicantPlacesMatterOnRoll := True
+      noticeGivenToCuratorAdLitem := True
+      matterSetDownOnSamePapers := True
+      orderSoughtDeclaresPatientUnsoundAndIncapable := True
+      orderSoughtAppointsSuggestedCuratorToPersonPropertyOrBoth := False } := by
+  simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
+
+example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
+    { rule57ReleaseNoticeAndMasterReportFixture with
+      masterConsidersApplicationAndAvailableInformation := False } := by
+  simp [Rule57ReleaseNoticeAndMasterReportCompliant,
+    rule57ReleaseNoticeAndMasterReportFixture]
+
 end SouthAfricanUniformRules
