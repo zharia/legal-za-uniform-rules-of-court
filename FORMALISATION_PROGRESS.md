@@ -1,32 +1,32 @@
 # Integrated multi-Rule execution checkpoint — 30 December 2026
 
-**Current validated Lean head:** 216c9d325e6452543d8ff0107dc95cb9e1cce32e.  
-**Validation:** [GitHub Actions run #52673607794](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52673607794) passed the unfinished-proof-placeholder guard and full Lean formalisation build.
+**Current validated Lean head:** f1f7ead1a65c3dcf7f84d852050aa3ab4a3a56c9.  
+**Validation:** [GitHub Actions run #52675733911](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52675733911) passed the unfinished-proof-placeholder guard and full Lean formalisation build.
 
 ## Substantive integrated batches
 
 - **Rules 10–14:** joinder, consolidation, intervention, third-party procedure and entity proceedings; commit 8a5aedbf2140cd5344be1b9d3e91d512d69931a2 and subsequent Rule-specific refinements.
 - **Rules 16–18:** representation, amicus procedure, summons and pleading models; commit c855665afea20067d18e5886df73759b13ac3a72 and follow-up proof repairs.
-- **Rules 19 and 21–29:** late notice, trial-preparation requests, plea/exception timing, deemed admissions, strike-out prejudice, additional-person counterclaims, further pleadings, barring, post-expiry relief, amendments and trial-allocation notice; corrected implementation is in CivilActionSequenceModels.lean at commit 216c9d325e6452543d8ff0107dc95cb9e1cce32e.
+- **Rules 19 and 21–29:** late notice, trial-preparation requests, plea/exception timing, deemed admissions, strike-out prejudice, additional-person counterclaims, further pleadings, barring, post-expiry relief, amendments and trial-allocation notice; corrected implementation is in CivilActionSequenceModels.lean.
 - **Rules 30A and 33:** non-compliance cure notice and special-case/separate-question procedures.
-- **Rules 31–32:** rescission and registrar default-judgment routes; summary-judgment claim classification, evidence limits, hearing outcomes, partial leave and costs consequences; commits 25fe97116a70f8dd5a677154a61de17f0cf1621b and 9bc532c152a8adcd49709725416bfd6db97cc8c0.
-- **Rules 34–36:** settlement offers and acceptance/enforcement, interim payments, discovery/inspection, medical examinations, expert evidence and related deadlines; commits 8d270db373f0bb3080766facf312e3a3ffecf01c through 216c9d325e6452543d8ff0107dc95cb9e1cce32e.
-- **Rule 37B:** administrative archiving triggers, written notice, court-day notice period, archive conditions, chambers extension prerequisites, timetable and Rule 37A referral; commits db4ff2964462a8381ac005137008a7822460cee1, aec6f1560c652c5473a5b1de8a33b1615bd4456c and follow-up validation.
+- **Rules 31–32:** rescission and registrar default-judgment routes; summary-judgment claim classification, evidence limits, hearing outcomes, partial leave and costs consequences.
+- **Rules 34–36:** settlement offers and acceptance/enforcement, interim payments, discovery/inspection, medical examinations, expert evidence and related deadlines. Rule 35 and Rule 36 now distinguish admission, silence through the response period and express non-admission, with separate evidential and costs consequences. Regression fixtures cover positive, negative and deadline-boundary cases.
+- **Rule 37B:** administrative archiving triggers, written notice, court-day notice period, archive conditions, chambers extension prerequisites, timetable and Rule 37A referral.
 
 ## Validation and correction record
 
-- The latest Lean build passed on commit 216c9d325e6452543d8ff0107dc95cb9e1cce32e.
-- Earlier builds exposed real errors: an undecidable Prop-valued conditional, name collisions with existing Rule 23/26/33/35/36 models, a stale Rule 26 type reference and a Rule 34 name collision. Each was diagnosed from CI logs and corrected before the successful build.
-- Live-tree reconciliation finds **4061 declarations** across the eight Lean modules. The prior 3,849-entry inventory was stale; 212 declaration rows were not recorded. The inventory and checker are being refreshed against the live Lean tree.
+- The latest Lean build passed on commit f1f7ead1a65c3dcf7f84d852050aa3ab4a3a56c9.
+- The public-site, provenance, legal-source consistency and browser-acceptance checks passed in run #52674648723.
+- The live-tree provenance reconciliation now finds **4065 declarations** across the eight Lean modules; the previous 3,849-entry inventory was stale and has been replaced with the reconciled inventory.
 
 ## Completion boundary
 
 - Rules remain **Partial**. Compilation is not proof of legal completeness, clause-level source fidelity or exhaustive negative/boundary coverage.
 - The source constraint remains absolute: use only the Uniform Rules transcription and source documentation already included in this repository. Do not import external cases, commentary, legislation or other materials as premises or validation.
-- Outstanding work includes clause-by-clause source-to-predicate traceability, field-specific countermodels and boundary tests, amendment/version reconciliation, Gazette/page-image verification where repository evidence exists, all remaining Rule and Schedule gaps, provenance/Pages consistency and independent South African practitioner review.
+- Outstanding work includes clause-by-clause source-to-predicate traceability, field-specific countermodels and boundary tests across all Rules, amendment/version reconciliation, Gazette/page-image verification where repository evidence exists, all remaining Rule and Schedule gaps, provenance/Pages consistency and independent South African practitioner review.
 - Continue in integrated multi-Rule batches; do not revert to one-Rule-at-a-time delivery. Do not substitute documentation for executable implementation and tests. Work directly on main; no branches or pull requests.
 
-**Disposition:** substantive integrated implementation and a successful Lean build are recorded. Full project completion is not claimed.
+**Disposition:** substantial integrated implementation and successful Lean and Pages validation are recorded. Full project completion is not claimed.
 
 ---
 
