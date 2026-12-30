@@ -19972,20 +19972,20 @@ example : ¬ Rule53CurrentApplicantRecordPortionsCompliant
 structure Rule3AAdvocateAdmission where
   applicationHearingDate : GregorianDate
   writtenNoticeToRegistrar : Prop
-  noticeGivenAtLeastSixWeeksBeforeHearing : Prop
+  noticeToRegistrarDeliveryDate : GregorianDate
   supportingDocumentsOriginalAndCopyDelivered : Prop
-  supportingDocumentsDeliveredAtLeastSixWeeksBeforeHearing : Prop
+  supportingDocumentsDeliveryDate : GregorianDate
   applicantIdentityAndDisciplineAffidavitDelivered : Prop
-  applicantIdentityAndDisciplineAffidavitDeliveredAtLeastSixWeeksBeforeHearing : Prop
+  applicantAffidavitDeliveryDate : GregorianDate
   identityDocumentExamined : Prop
   identityVerifierIsAttorneyOrCommissioner : Prop
   attorneyOrCommissionerIdentityVerificationAffidavit : Prop
-  identityVerificationAffidavitDeliveredAtLeastSixWeeksBeforeHearing : Prop
+  identityVerificationAffidavitDeliveryDate : GregorianDate
   previouslyAdmittedOrPractisedAsAttorney : Prop
   lawSocietyFitAndProperCertificateDelivered : Prop
-  fitAndProperCertificateDeliveredAtLeastSixWeeksBeforeHearing : Prop
+  fitAndProperCertificateDeliveryDate : GregorianDate
   supportingPapersServedOnBarOrSocietySecretary : Prop
-  supportingPapersServedAtLeastSixWeeksBeforeHearing : Prop
+  supportingPapersServiceDate : GregorianDate
   supplementalDocumentsDeliveredBeforeHearing : Prop
   supplementalDocumentsAreNotTheDocumentsOrAffidavitInParagraphsBAndBA : Prop
   supplementalCopiesServedForthwith : Prop
@@ -19993,20 +19993,29 @@ structure Rule3AAdvocateAdmission where
   oathOrAffirmationTakenBeforeRegistrar : Prop
   oathSubscribedByApplicant : Prop
 
+/-- Six weeks is represented as 42 elapsed calendar days. Invalid dates and
+    deliveries on/after the hearing date do not satisfy the requirement. -/
 def Rule3AInitialApplicationCompliant (a : Rule3AAdvocateAdmission) : Prop :=
-  a.writtenNoticeToRegistrar ∧ a.noticeGivenAtLeastSixWeeksBeforeHearing ∧
+  a.writtenNoticeToRegistrar ∧
+    (∃ elapsed, elapsedGregorianDays a.noticeToRegistrarDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed) ∧
     a.supportingDocumentsOriginalAndCopyDelivered ∧
-    a.supportingDocumentsDeliveredAtLeastSixWeeksBeforeHearing ∧
+    (∃ elapsed, elapsedGregorianDays a.supportingDocumentsDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed) ∧
     a.applicantIdentityAndDisciplineAffidavitDelivered ∧
-    a.applicantIdentityAndDisciplineAffidavitDeliveredAtLeastSixWeeksBeforeHearing ∧
+    (∃ elapsed, elapsedGregorianDays a.applicantAffidavitDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed) ∧
     a.identityDocumentExamined ∧ a.identityVerifierIsAttorneyOrCommissioner ∧
     a.attorneyOrCommissionerIdentityVerificationAffidavit ∧
-    a.identityVerificationAffidavitDeliveredAtLeastSixWeeksBeforeHearing ∧
+    (∃ elapsed, elapsedGregorianDays a.identityVerificationAffidavitDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed) ∧
     (a.previouslyAdmittedOrPractisedAsAttorney →
       (a.lawSocietyFitAndProperCertificateDelivered ∧
-        a.fitAndProperCertificateDeliveredAtLeastSixWeeksBeforeHearing)) ∧
+        ∃ elapsed, elapsedGregorianDays a.fitAndProperCertificateDeliveryDate
+          a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed)) ∧
     a.supportingPapersServedOnBarOrSocietySecretary ∧
-    a.supportingPapersServedAtLeastSixWeeksBeforeHearing
+    (∃ elapsed, elapsedGregorianDays a.supportingPapersServiceDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed)
 
 def Rule3ASupplementalDocumentsCompliant (a : Rule3AAdvocateAdmission) : Prop :=
   (a.supplementalDocumentsDeliveredBeforeHearing ∧
@@ -20035,36 +20044,41 @@ theorem rule3a_admission_requires_oath_or_affirmation
 theorem rule3a_initial_bundle_must_meet_six_week_deadline
     (a : Rule3AAdvocateAdmission)
     (h : Rule3AInitialApplicationCompliant a) :
-    a.supportingDocumentsDeliveredAtLeastSixWeeksBeforeHearing := by
-  rcases h with ⟨_, _, _, hDeadline, _, _, _, _, _, _, _⟩
+    ∃ elapsed, elapsedGregorianDays a.supportingDocumentsDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
+  rcases h with ⟨_, _, _, hDeadline, _, _, _, _, _, _, _, _, _⟩
   exact hDeadline
 
 theorem rule3a_prior_attorney_certificate_must_meet_six_week_deadline
     (a : Rule3AAdvocateAdmission)
     (h : Rule3AInitialApplicationCompliant a)
     (hPrior : a.previouslyAdmittedOrPractisedAsAttorney) :
-    a.fitAndProperCertificateDeliveredAtLeastSixWeeksBeforeHearing := by
+    ∃ elapsed, elapsedGregorianDays a.fitAndProperCertificateDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hCertificate, _, _⟩
   exact (hCertificate hPrior).2
 
 theorem rule3a_applicant_affidavit_must_meet_six_week_deadline
     (a : Rule3AAdvocateAdmission)
     (h : Rule3AInitialApplicationCompliant a) :
-    a.applicantIdentityAndDisciplineAffidavitDeliveredAtLeastSixWeeksBeforeHearing := by
+    ∃ elapsed, elapsedGregorianDays a.applicantAffidavitDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
   rcases h with ⟨_, _, _, _, _, hDeadline, _, _, _, _, _, _, _⟩
   exact hDeadline
 
 theorem rule3a_identity_verification_affidavit_must_meet_six_week_deadline
     (a : Rule3AAdvocateAdmission)
     (h : Rule3AInitialApplicationCompliant a) :
-    a.identityVerificationAffidavitDeliveredAtLeastSixWeeksBeforeHearing := by
+    ∃ elapsed, elapsedGregorianDays a.identityVerificationAffidavitDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, hDeadline, _, _, _⟩
   exact hDeadline
 
 theorem rule3a_bar_or_society_service_must_meet_six_week_deadline
     (a : Rule3AAdvocateAdmission)
     (h : Rule3AInitialApplicationCompliant a) :
-    a.supportingPapersServedAtLeastSixWeeksBeforeHearing := by
+    ∃ elapsed, elapsedGregorianDays a.supportingPapersServiceDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hDeadline⟩
   exact hDeadline
 
@@ -20084,7 +20098,8 @@ theorem rule3a_supplemental_service_excludes_paragraph_b_and_ba_material
   h ⟨hSupplemental, hOutside⟩
 
 example (a : Rule3AAdvocateAdmission)
-    (h : ¬ a.supportingDocumentsDeliveredAtLeastSixWeeksBeforeHearing) :
+    (h : ¬ (∃ elapsed, elapsedGregorianDays a.supportingDocumentsDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed)) :
     ¬ Rule3AInitialApplicationCompliant a := by
   intro hCompliant
   exact h (rule3a_initial_bundle_must_meet_six_week_deadline a hCompliant)
@@ -20096,17 +20111,33 @@ example (a : Rule3AAdvocateAdmission)
   exact h (rule3a_identity_verification_affidavit_requires_qualified_examiner a hCompliant)
 
 example (a : Rule3AAdvocateAdmission)
-    (h : ¬ a.applicantIdentityAndDisciplineAffidavitDeliveredAtLeastSixWeeksBeforeHearing) :
+    (h : ¬ (∃ elapsed, elapsedGregorianDays a.applicantAffidavitDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed)) :
     ¬ Rule3AInitialApplicationCompliant a := by
   intro hCompliant
   exact h (rule3a_applicant_affidavit_must_meet_six_week_deadline a hCompliant)
 
 example (a : Rule3AAdvocateAdmission)
-    (h : ¬ a.identityVerificationAffidavitDeliveredAtLeastSixWeeksBeforeHearing) :
+    (h : ¬ (∃ elapsed, elapsedGregorianDays a.identityVerificationAffidavitDeliveryDate
+      a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed)) :
     ¬ Rule3AInitialApplicationCompliant a := by
   intro hCompliant
   exact h (rule3a_identity_verification_affidavit_must_meet_six_week_deadline a hCompliant)
 
+/-- The six-week threshold is inclusive at exactly 42 elapsed calendar days. -/
+example :
+    elapsedGregorianDays { year := 2026, month := 1, day := 1 }
+      { year := 2026, month := 2, day := 12 } = some 42 := by
+  decide
+
+/-- A delivery only 41 elapsed calendar days before the hearing is insufficient. -/
+example :
+    ¬ (∃ elapsed,
+      elapsedGregorianDays { year := 2026, month := 1, day := 2 }
+        { year := 2026, month := 2, day := 12 } = some elapsed ∧ 42 ≤ elapsed) := by
+  norm_num [elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
+    gregorianDaysBeforeYear, gregorianDaysBeforeMonth, gregorianLeapYear,
+    gregorianDaysInMonth]
 /-! ## Rule 16A — amicus curiae participation -/
 
 structure Rule16AAmicusApplication where
