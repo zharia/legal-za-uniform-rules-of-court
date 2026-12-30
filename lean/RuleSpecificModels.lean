@@ -19977,14 +19977,23 @@ structure Rule3AAdvocateAdmission where
   supportingDocumentsDeliveryDate : GregorianDate
   applicantIdentityAndDisciplineAffidavitDelivered : Prop
   applicantAffidavitDeliveryDate : GregorianDate
+  applicantAffidavitStatesIdentityNumber : Prop
+  applicantAffidavitStatesStrikingOffOrSuspensionHistory : Prop
   identityDocumentExamined : Prop
   identityVerifierIsAttorneyOrCommissioner : Prop
   attorneyOrCommissionerIdentityVerificationAffidavit : Prop
+  verifierAffidavitStatesIdentityDocumentWasExamined : Prop
+  verifierAffidavitStatesApplicantMatchesIdentityDocument : Prop
   identityVerificationAffidavitDeliveryDate : GregorianDate
   previouslyAdmittedOrPractisedAsAttorney : Prop
   lawSocietyFitAndProperCertificateDelivered : Prop
   fitAndProperCertificateDeliveryDate : GregorianDate
+  certificateFromProvincialLawSocietyOfPriorAdmissionOrPractice : Prop
+  certificateStatesFitAndProperOpinion : Prop
   supportingPapersServedOnBarOrSocietySecretary : Prop
+  serviceIncludesNoticeCopy : Prop
+  serviceIncludesParagraphBCopies : Prop
+  serviceIncludesParagraphBACertificateCopy : Prop
   supportingPapersServiceDate : GregorianDate
   supplementalDocumentsDeliveredBeforeHearing : Prop
   supplementalDocumentsAreNotTheDocumentsOrAffidavitInParagraphsBAndBA : Prop
@@ -19992,6 +20001,8 @@ structure Rule3AAdvocateAdmission where
   admittedAndAuthorisedToEnrol : Prop
   oathOrAffirmationTakenBeforeRegistrar : Prop
   oathSubscribedByApplicant : Prop
+  oathUndertakesTruthfulAndHonestAdvocatePractice : Prop
+  oathUndertakesFaithfulnessToRepublic : Prop
 
 /-- Six weeks is represented as 42 elapsed calendar days. Invalid dates and
     deliveries on/after the hearing date do not satisfy the requirement. -/
@@ -20005,15 +20016,24 @@ def Rule3AInitialApplicationCompliant (a : Rule3AAdvocateAdmission) : Prop :=
     a.applicantIdentityAndDisciplineAffidavitDelivered ∧
     (∃ elapsed, elapsedGregorianDays a.applicantAffidavitDeliveryDate
       a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed) ∧
+    a.applicantAffidavitStatesIdentityNumber ∧
+    a.applicantAffidavitStatesStrikingOffOrSuspensionHistory ∧
     a.identityDocumentExamined ∧ a.identityVerifierIsAttorneyOrCommissioner ∧
     a.attorneyOrCommissionerIdentityVerificationAffidavit ∧
+    a.verifierAffidavitStatesIdentityDocumentWasExamined ∧
+    a.verifierAffidavitStatesApplicantMatchesIdentityDocument ∧
     (∃ elapsed, elapsedGregorianDays a.identityVerificationAffidavitDeliveryDate
       a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed) ∧
     (a.previouslyAdmittedOrPractisedAsAttorney →
       (a.lawSocietyFitAndProperCertificateDelivered ∧
+        a.certificateFromProvincialLawSocietyOfPriorAdmissionOrPractice ∧
+        a.certificateStatesFitAndProperOpinion ∧
         ∃ elapsed, elapsedGregorianDays a.fitAndProperCertificateDeliveryDate
           a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed)) ∧
     a.supportingPapersServedOnBarOrSocietySecretary ∧
+    a.serviceIncludesNoticeCopy ∧ a.serviceIncludesParagraphBCopies ∧
+    (a.previouslyAdmittedOrPractisedAsAttorney →
+      a.serviceIncludesParagraphBACertificateCopy) ∧
     (∃ elapsed, elapsedGregorianDays a.supportingPapersServiceDate
       a.applicationHearingDate = some elapsed ∧ 42 ≤ elapsed)
 
@@ -20024,7 +20044,9 @@ def Rule3ASupplementalDocumentsCompliant (a : Rule3AAdvocateAdmission) : Prop :=
 
 def Rule3AOathCompliant (a : Rule3AAdvocateAdmission) : Prop :=
   a.admittedAndAuthorisedToEnrol →
-    (a.oathOrAffirmationTakenBeforeRegistrar ∧ a.oathSubscribedByApplicant)
+    (a.oathOrAffirmationTakenBeforeRegistrar ∧ a.oathSubscribedByApplicant ∧
+      a.oathUndertakesTruthfulAndHonestAdvocatePractice ∧
+      a.oathUndertakesFaithfulnessToRepublic)
 
 theorem rule3a_prior_attorney_must_supply_fit_and_proper_certificate
     (a : Rule3AAdvocateAdmission)
@@ -20109,6 +20131,24 @@ example (a : Rule3AAdvocateAdmission)
     ¬ Rule3AInitialApplicationCompliant a := by
   intro hCompliant
   exact h (rule3a_identity_verification_affidavit_requires_qualified_examiner a hCompliant)
+
+example (a : Rule3AAdvocateAdmission)
+    (h : ¬ a.applicantAffidavitStatesIdentityNumber) :
+    ¬ Rule3AInitialApplicationCompliant a := by
+  intro hCompliant
+  exact h (hCompliant.2.2.2.2.2.2.1)
+
+example (a : Rule3AAdvocateAdmission)
+    (h : ¬ a.verifierAffidavitStatesApplicantMatchesIdentityDocument) :
+    ¬ Rule3AInitialApplicationCompliant a := by
+  intro hCompliant
+  exact h (hCompliant.2.2.2.2.2.2.2.2.2.2.1)
+
+example (a : Rule3AAdvocateAdmission)
+    (h : ¬ a.oathUndertakesFaithfulnessToRepublic)
+    (hadmitted : a.admittedAndAuthorisedToEnrol)
+    (hoath : Rule3AOathCompliant a) : False := by
+  exact h (hoath hadmitted).2.2.2
 
 example (a : Rule3AAdvocateAdmission)
     (h : ¬ (∃ elapsed, elapsedGregorianDays a.applicantAffidavitDeliveryDate
