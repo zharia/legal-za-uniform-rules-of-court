@@ -1245,6 +1245,7 @@ theorem rule34A_interim_payment_requires_liability_basis_and_means
     (p.writtenAdmissionOfLiability ∨ p.judgmentForDamagesToBeDetermined) ∧
       p.defendantInsuredOrHasMeans ∧
       p.amountOrdered ≤ p.reasonableProportionOfLikelyRecovery := by
+  simp only [Rule34AInterimPaymentEligible] at h
   rcases h with ⟨_, _, _, _, hbasis, hmeans, _, hcap⟩
   exact ⟨hbasis, hmeans, hcap⟩
 
@@ -1290,18 +1291,18 @@ theorem rule35_discovery_before_close_requires_judicial_leave
   · exact False.elim (hbefore hclosed)
   · exact hleave
 
-structure Rule35InspectionNotice where
+structure Rule35InspectionWindowNotice where
   inspectionNoticeDelivered : Prop
   daysToProvideInspectionTime : Nat
   daysToInspection : Nat
   documentsProducedForInspection : Prop
 
-def Rule35InspectionCompliant (i : Rule35InspectionNotice) : Prop :=
+def Rule35InspectionCompliant (i : Rule35InspectionWindowNotice) : Prop :=
   i.inspectionNoticeDelivered →
     (i.daysToProvideInspectionTime ≤ 5 ∧ i.daysToInspection ≤ 5)
 
 theorem rule35_inspection_time_and_inspection_each_have_five_day_limits
-    (i : Rule35InspectionNotice)
+    (i : Rule35InspectionWindowNotice)
     (h : Rule35InspectionCompliant i)
     (hnotice : i.inspectionNoticeDelivered) :
     i.daysToProvideInspectionTime ≤ 5 ∧ i.daysToInspection ≤ 5 :=
@@ -1353,22 +1354,22 @@ theorem rule35_non_admission_after_ten_day_notice_allows_production_without_furt
 
 /-! ### Rule 36: medical examinations, reports and expert evidence -/
 
-structure Rule36MedicalExaminationNotice where
+structure Rule36DetailedMedicalExaminationNotice where
   examinationNoticeDelivered : Prop
   specifiesNaturePersonPlaceDateAndTime : Prop
   dateAtLeastFifteenDaysAfterNotice : Prop
   advisesOwnMedicalAdviserMayAttend : Prop
   reasonableExpensesTendered : Prop
 
-def Rule36MedicalNoticeCompliant (n : Rule36MedicalExaminationNotice) : Prop :=
+def Rule36DetailedMedicalNoticeCompliant (n : Rule36DetailedMedicalExaminationNotice) : Prop :=
   n.examinationNoticeDelivered →
     (n.specifiesNaturePersonPlaceDateAndTime ∧
       n.dateAtLeastFifteenDaysAfterNotice ∧
       n.advisesOwnMedicalAdviserMayAttend ∧ n.reasonableExpensesTendered)
 
 theorem rule36_medical_notice_requires_fifteen_day_lead_and_expenses
-    (n : Rule36MedicalExaminationNotice)
-    (h : Rule36MedicalNoticeCompliant n)
+    (n : Rule36DetailedMedicalExaminationNotice)
+    (h : Rule36DetailedMedicalNoticeCompliant n)
     (hnotice : n.examinationNoticeDelivered) :
     n.dateAtLeastFifteenDaysAfterNotice ∧ n.reasonableExpensesTendered :=
   ⟨(h hnotice).2.1, (h hnotice).2.2.2⟩
@@ -1450,13 +1451,13 @@ structure Rule36JointExpertMinute where
   jointMinuteFiled : Prop
   daysAfterLastReport : Nat
 
-def Rule36JointExpertMinuteCompliant (m : Rule36JointExpertMinute) : Prop :=
+def Rule36JointExpertMinuteDeadlineCompliant (m : Rule36JointExpertMinute) : Prop :=
   m.jointMinuteFiled →
     (m.reportsOfSameExpertiseFiled ∧ m.daysAfterLastReport ≤ 20)
 
 theorem rule36_joint_expert_minute_due_within_twenty_days
     (m : Rule36JointExpertMinute)
-    (h : Rule36JointExpertMinuteCompliant m)
+    (h : Rule36JointExpertMinuteDeadlineCompliant m)
     (hfiled : m.jointMinuteFiled) :
     m.daysAfterLastReport ≤ 20 :=
   (h hfiled).2
@@ -1510,7 +1511,7 @@ theorem rule30A_application_requires_notice_and_lapsed_ten_day_cure_period
 
 /-! ### Rule 33: special cases and separation of questions -/
 
-structure Rule33SpecialCase where
+structure Rule33AgreedSpecialCase where
   proceedingsInstituted : Prop
   partiesAgreeInWritingToFacts : Prop
   statementSetsOutQuestionsOfLawAndContentions : Prop
@@ -1518,34 +1519,34 @@ structure Rule33SpecialCase where
   statementProperlySigned : Prop
   hearingSetDown : Prop
 
-def Rule33SpecialCaseCompliant (s : Rule33SpecialCase) : Prop :=
+def Rule33AgreedSpecialCaseCompliant (s : Rule33AgreedSpecialCase) : Prop :=
   s.hearingSetDown →
     (s.proceedingsInstituted ∧ s.partiesAgreeInWritingToFacts ∧
       s.statementSetsOutQuestionsOfLawAndContentions ∧
       s.necessaryDocumentsAnnexed ∧ s.statementProperlySigned)
 
 theorem rule33_special_case_requires_agreed_facts_and_particularised_legal_questions
-    (s : Rule33SpecialCase)
-    (h : Rule33SpecialCaseCompliant s)
+    (s : Rule33AgreedSpecialCase)
+    (h : Rule33AgreedSpecialCaseCompliant s)
     (hsetdown : s.hearingSetDown) :
     s.partiesAgreeInWritingToFacts ∧
       s.statementSetsOutQuestionsOfLawAndContentions ∧
       s.necessaryDocumentsAnnexed :=
   ⟨(h hsetdown).2.1, (h hsetdown).2.2.1, (h hsetdown).2.2.2.1⟩
 
-structure Rule33SeparateQuestion where
+structure Rule33SeverableQuestion where
   questionOfLawOrFactIdentified : Prop
   convenientlySeparable : Prop
   courtOrdersSeparateDetermination : Prop
   furtherProceedingsStayedPendingDecision : Prop
 
-def Rule33SeparateQuestionCompliant (q : Rule33SeparateQuestion) : Prop :=
+def Rule33SeverableQuestionCompliant (q : Rule33SeverableQuestion) : Prop :=
   q.courtOrdersSeparateDetermination →
     (q.questionOfLawOrFactIdentified ∧ q.convenientlySeparable)
 
 theorem rule33_separate_determination_requires_conveniently_separable_question
-    (q : Rule33SeparateQuestion)
-    (h : Rule33SeparateQuestionCompliant q)
+    (q : Rule33SeverableQuestion)
+    (h : Rule33SeverableQuestionCompliant q)
     (hordered : q.courtOrdersSeparateDetermination) :
     q.questionOfLawOrFactIdentified ∧ q.convenientlySeparable :=
   h hordered
