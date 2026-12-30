@@ -707,6 +707,211 @@ example : ¬ ValidRule37BArchiveTrigger
   simp [ValidRule37BArchiveTrigger]
 
 
+
+/-! ## Rules 63–66 — authentication, retention, commissioners and writ duration
+    Adversarial regression batch. External enactments named by these Rules
+    remain opaque dependencies; these witnesses assert only the supplied
+    Rule text's own conditions. -/
+
+/- Rule 63(2)–(3): a recognised route is still required to be authenticated
+   at the foreign place, signed by the authenticator, and sealed or supported
+   by the prescribed no-seal certificate. -/
+example : Rule63AuthenticationSufficient
+    ({ executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := True
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := True
+       authenticatorSignsAuthentication := True
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := True
+       noSealFactCertifiedUnderSignature := True
+       courtOrPublicOfficeSatisfiedActuallySigned := False
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+
+example : ¬ Rule63AuthenticationSufficient
+    ({ executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := True
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := True
+       authenticatorSignsAuthentication := True
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := True
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := False
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+
+example : ¬ Rule63AuthenticationSufficient
+    ({ executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := True
+       authenticatorSignsAuthentication := True
+       authenticatorSealAffixed := True
+       authenticatorHasNoOfficialSeal := False
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := True
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63AuthenticationSufficient, Rule63RecognisedAuthenticationRoute]
+
+example : Rule63MagistratesPowerOfAttorneyExemption
+    ({ executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := False
+       authenticatorSignsAuthentication := False
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := False
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := False
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := True
+       dulySignedAndAttestedByTwoCompetentWitnesses := True } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63MagistratesPowerOfAttorneyExemption]
+
+example : ¬ Rule63MagistratesPowerOfAttorneyExemption
+    ({ executedOutsideRepublic := True
+       foreignDocumentForUseInRepublic := True
+       authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+       authenticatedByRecognisedUkConsularOfficer := False
+       authenticatedByForeignGovernmentAuthority := False
+       foreignAuthorisedAuthenticatorCertified := False
+       authenticatedByRecognisedForeignNotary := False
+       activeServiceAndSADFCommissionedOfficer := False
+       apostilleFromHagueConventionState := False
+       authenticationAtForeignPlace := False
+       authenticatorSignsAuthentication := False
+       authenticatorSealAffixed := False
+       authenticatorHasNoOfficialSeal := False
+       noSealFactCertifiedUnderSignature := False
+       courtOrPublicOfficeSatisfiedActuallySigned := False
+       lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := True
+       dulySignedAndAttestedByTwoCompetentWitnesses := False } :
+       Rule63ForeignDocumentAuthentication) := by
+  simp [Rule63MagistratesPowerOfAttorneyExemption]
+
+/- Rule 64: the three-year threshold and the undisposed/non-withdrawn
+   conditions confer a power; they do not compel its exercise. -/
+example : Rule64CivilFileDestructionPermitted
+    ({ matterNotAdjudicated := True
+       matterNotWithdrawn := True
+       threeYearsSinceLastFiledDocument := True
+       registrarAuthorisesDestruction := False
+       destructionSubjectToArchivesAct := True
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := False
+       criminalCaseDisposed := False
+       thirtyYearsSinceDisposal := False
+       criminalEvidenceRecordTransferredToArchivesDepot := False } :
+       Rule64RecordsRetention) := by
+  simp [Rule64CivilFileDestructionPermitted, Rule64CivilFileDestructionPower]
+
+example : ¬ Rule64CivilFileDestructionPermitted
+    ({ matterNotAdjudicated := True
+       matterNotWithdrawn := True
+       threeYearsSinceLastFiledDocument := False
+       registrarAuthorisesDestruction := True
+       destructionSubjectToArchivesAct := True
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := False
+       criminalCaseDisposed := False
+       thirtyYearsSinceDisposal := False
+       criminalEvidenceRecordTransferredToArchivesDepot := False } :
+       Rule64RecordsRetention) := by
+  simp [Rule64CivilFileDestructionPermitted, Rule64CivilFileDestructionPower]
+
+example : ¬ Rule64CivilFileDestructionAuthorised
+    ({ matterNotAdjudicated := True
+       matterNotWithdrawn := True
+       threeYearsSinceLastFiledDocument := True
+       registrarAuthorisesDestruction := False
+       destructionSubjectToArchivesAct := True
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := False
+       criminalCaseDisposed := False
+       thirtyYearsSinceDisposal := False
+       criminalEvidenceRecordTransferredToArchivesDepot := False } :
+       Rule64RecordsRetention) := by
+  simp [Rule64CivilFileDestructionAuthorised, Rule64CivilFileDestructionPower]
+
+/- Rule 64A: transfer is mandatory only for the defined criminal-record
+   class after disposal and thirty years; the Archives Act remains opaque. -/
+example : ¬ Rule64ACriminalRecordTransferDue
+    ({ matterNotAdjudicated := False
+       matterNotWithdrawn := False
+       threeYearsSinceLastFiledDocument := False
+       registrarAuthorisesDestruction := False
+       destructionSubjectToArchivesAct := False
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := True
+       criminalCaseDisposed := True
+       thirtyYearsSinceDisposal := True
+       criminalEvidenceRecordTransferredToArchivesDepot := False } :
+       Rule64RecordsRetention) := by
+  simp [Rule64ACriminalRecordTransferDue]
+
+/- Rule 65: appointment, cross-Division status and registrar circulation
+   are linked, while the prohibition on appointing a Republic resident is
+   retained as a separate negative boundary. -/
+example : ¬ Rule65CommissionerEnrolmentCompliant
+    ({ appointedByDivisionForAffidavitsOutsideRepublic := True
+       entitledToEnrolmentInOtherDivisions := True
+       registrarsExchangeNamesAndAddresses := True
+       commissionerResidesWithinRepublic := True } :
+       Rule65ForeignCommissioner) := by
+  simp [Rule65CommissionerEnrolmentCompliant]
+
+example : Rule65CommissionerEnrolmentCompliant
+    ({ appointedByDivisionForAffidavitsOutsideRepublic := True
+       entitledToEnrolmentInOtherDivisions := True
+       registrarsExchangeNamesAndAddresses := True
+       commissionerResidesWithinRepublic := False } :
+       Rule65ForeignCommissioner) := by
+  simp [Rule65CommissionerEnrolmentCompliant]
+
+/- Rule 66: the Prescription Act reference is an opaque proposition only;
+   no external limitation test is encoded by these examples. -/
+example : Rule66ExecutionWithoutRenewalPermitted
+    ({ writIssuedForJudgment := True
+       judgmentSatisfiedInFull := False
+       prescriptionActSection11aIIAllowsExecution := True } :
+       Rule66WritPrescriptionStatus) := by
+  simp [Rule66ExecutionWithoutRenewalPermitted]
+
+example : ¬ Rule66ExecutionWithoutRenewalPermitted
+    ({ writIssuedForJudgment := True
+       judgmentSatisfiedInFull := False
+       prescriptionActSection11aIIAllowsExecution := False } :
+       Rule66WritPrescriptionStatus) := by
+  simp [Rule66ExecutionWithoutRenewalPermitted]
+
 end SouthAfricanUniformRules
 
 
