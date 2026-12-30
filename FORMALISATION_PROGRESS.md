@@ -4083,3 +4083,16 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [ ] Regenerate exact declaration line references and rerun provenance/source-consistency/Pages/browser checks against the latest documentation commit.
 - [ ] Continue full clause-level source proof and exception/discretion testing for Rules 53 and 57A; neither Rule is Complete.
 - **Disposition:** both Rules remain Partial. This tranche is a tested expansion and one conditional-semantics correction, not completion of M0–M9 or A1–A8.
+
+
+## Rule 63(1) document taxonomy and scoped discretionary acceptance — 30 December 2026
+
+- [x] Added `Rule63DocumentKind` for deeds, contracts, powers of attorney, affidavits, solemn/attested declarations and other writings.
+- [x] Added `Rule63DocumentDefinitionCompliant`: affidavits and solemn/attested declarations purporting to have been made before a section 8 officer are excluded from the Rule's document definition. The officer's statutory description remains opaque; no Justices of the Peace and Commissioners of Oaths Act text was imported.
+- [x] Integrated the definition gate into ordinary authentication and the Rule 63(4) discretionary actual-signature acceptance power. The latter is also scoped to documents executed outside the Republic for use within it.
+- [x] Kept Rule 63(2A)'s overriding effect limited to ordinary authentication formalities: it does not bypass the Rule 63(1) definition exclusion. Added a negative apostille/excluded-affidavit interaction witness.
+- [x] Restricted the Rule 63(5) exception to a document typed as a power of attorney as well as the source's two-competent-witness condition.
+- [x] Added nine additional positive/negative witnesses across document taxonomy, section 8 exclusion, Rule 63(2A), Rule 63(4) scope and Rule 63(5) document type.
+- [x] The initial attempts exposed record-field indentation and an omitted simp unfolding for the new definition predicate. Both were corrected; the final integrated Lean build and unfinished-proof guard passed on `8f08935a632e33d45e1adc50cd2a808706598cb9` in [run #52687729600](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52687729600).
+- [ ] Regenerate exact provenance for the two new declarations and run Pages/provenance/source-consistency checks on the documentation update.
+- **Disposition:** Rule 63 remains Partial. The Rule 63(1) document classes are now typed, but section 8 officer identity, context exceptions, Convention content/status and complete source/version proof remain open.
