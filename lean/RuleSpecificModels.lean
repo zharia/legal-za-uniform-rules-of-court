@@ -256,18 +256,6 @@ theorem discovery_demand_has_twenty_day_response_period
     (d : DiscoveryDemand) (h : ValidDiscoveryDemand d) :
     d.daysToDiscovery ≤ 20 := h.2.2.2.2.2.2.1
 
-theorem rule35_discovery_affidavit_must_be_sworn_and_form11
-    (a : Rule35DiscoveryAffidavit)
-    (h : ValidRule35DiscoveryAffidavit a) :
-    a.madeOnOath ∧ a.substantiallyInForm11 := ⟨h.2.1, h.2.2.1⟩
-
-theorem rule35_pleading_reference_notice_requires_a_defined_response_route
-    (n : Rule35PleadingReferenceNotice)
-    (h : ValidRule35PleadingReferenceNotice n) :
-    n.inspectionRequested ∨ n.objectionStatementRequested ∨
-      n.noPossessionStatementRequested :=
-  h.2.2.2.1
-
 
 structure Rule35DiscoveryAffidavit where
   deliveredWithinTwentyDaysOrCourtOrderedTime : Prop
@@ -455,6 +443,18 @@ def ValidRule35PleadingReferenceNotice
     (n.affidavitOfNoPossessionWithinTenDays ∧
       (n.whereaboutsKnown → n.whereaboutsStatedIfKnown))) ∧
   (n.defaultingPartyUsesDocument → n.courtLeaveGranted)
+
+theorem rule35_discovery_affidavit_must_be_sworn_and_form11
+    (a : Rule35DiscoveryAffidavit)
+    (h : ValidRule35DiscoveryAffidavit a) :
+    a.madeOnOath ∧ a.substantiallyInForm11 := ⟨h.2.1, h.2.2.1⟩
+
+theorem rule35_pleading_reference_notice_requires_a_defined_response_route
+    (n : Rule35PleadingReferenceNotice)
+    (h : ValidRule35PleadingReferenceNotice n) :
+    n.inspectionRequested ∨ n.objectionStatementRequested ∨
+      n.noPossessionStatementRequested :=
+  h.2.2.2.1
 
 structure Rule35ApplicationDiscovery where
   discoveryAppliedToApplication : Prop
