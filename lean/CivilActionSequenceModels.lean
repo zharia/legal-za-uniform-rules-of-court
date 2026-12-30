@@ -836,7 +836,7 @@ theorem rule21_request_requires_close_necessity_and_twenty_day_lead
     (htrigger : r.afterCloseOfPleadings ∧ r.atLeastTwentyDaysBeforeTrial ∧
       r.strictlyNecessaryForTrialPreparation ∧ r.noticeDelivered) :
     r.replyWithinTenDays ∧ r.replyDelivered :=
-  (h htrigger).1 ▸ ⟨(h htrigger).1, (h htrigger).2.1⟩
+  ⟨(h htrigger).1, (h htrigger).2.1⟩
 
 theorem rule21_non_personal_litigant_requires_both_signatures
     (r : Rule21PermittedRequest)
@@ -984,17 +984,13 @@ structure Rule26AutomaticBar where
   pleadingStillNotDelivered : Prop
   furtherPeriodAgreed : Prop
 
-def ValidRule26AutomaticBar (b : Rule26AutomaticBar) : Prop :=
-  (b.replicationOrSubsequentPleading = true ∧ b.timeForPleadingExpired) →
-    True
-
-def ValidRule26NoticeBar (b : Rule26AutomaticBar) : Prop :=
+def Rule26IsBarred (b : Rule26AutomaticBar) : Prop :=
+  (b.replicationOrSubsequentPleading = true ∧ b.timeForPleadingExpired) ∨
   (b.replicationOrSubsequentPleading = false ∧ b.timeForPleadingExpired ∧
     b.noticeToDeliverServed ∧ b.fiveCountedDaysElapsed ∧
-    b.pleadingStillNotDelivered ∧ ¬ b.furtherPeriodAgreed) →
-      True
+    b.pleadingStillNotDelivered ∧ ¬ b.furtherPeriodAgreed)
 
-theorem rule26_non_replication_bar_requires_notice_and_five_counted_days
+theorem rule26_non_replication_notice_route_establishes_bar
     (b : Rule26AutomaticBar)
     (hrep : b.replicationOrSubsequentPleading = false)
     (hexpired : b.timeForPleadingExpired)
@@ -1002,10 +998,8 @@ theorem rule26_non_replication_bar_requires_notice_and_five_counted_days
     (hdays : b.fiveCountedDaysElapsed)
     (hmissing : b.pleadingStillNotDelivered)
     (hnoextension : ¬ b.furtherPeriodAgreed) :
-    b.replicationOrSubsequentPleading = false ∧ b.noticeToDeliverServed ∧
-      b.fiveCountedDaysElapsed ∧ b.pleadingStillNotDelivered ∧
-      ¬ b.furtherPeriodAgreed :=
-  ⟨hrep, hnotice, hdays, hmissing, hnoextension⟩
+    Rule26IsBarred b :=
+  Or.inr ⟨hrep, hexpired, hnotice, hdays, hmissing, hnoextension⟩
 
 /-! ### Rule 27: post-expiry extension, condonation and revival -/
 
