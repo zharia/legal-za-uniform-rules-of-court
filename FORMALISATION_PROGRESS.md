@@ -3915,3 +3915,15 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Inspect the integrated Lean build for the Rule 44 regression tranche and Rule 43 distance-boundary tranche.
 - [ ] Complete the source amendment chain and any source-image proof strictly from the repository's documented source material; obtain independent legal review.
 - **Rule 44 remains Partial.** The two operative subrules now have direct positive/negative witnesses; source/version proof remains open.
+
+
+## Rule 45 — garnishee and sale-condition adversarial tranche — 30 December 2026
+
+- [x] Re-read the directly supplied Rule 45(7), 45(11) and 45(12)(b)–(g) text at `Uniform-Rules-of-Court.md:3928–4177`; no outside legal authority was introduced.
+- [x] Added a reusable neutral garnishee fixture and positive/negative witnesses for partial admission, no-admission trial/other-just-order route, court costs discretion, disproportionate-cost auction or cession, creditor-consent condition, preservation of third-party cession/preference/retention and writ withdrawal after payment.
+- [x] Added ordinary movable-sale witnesses for the Consumer Protection Act condition and electronic-auction distribution witnesses requiring compliant electronic sale notice.
+- [x] Updated the Rule 45 semantic register, source coverage, README and provenance inventory; declaration inventory now **3,847 declarations**.
+- [ ] Inspect the integrated Lean build and Pages/provenance checks for this exact tranche.
+- [ ] Continue the Rule 45(8) incorporeal attachment alternatives and Rule 45(11) ranking/distribution edge cases; complete Rule 46/58 cross-rule proofs and unchanged-text/version proof.
+- **Rule 45 remains Partial.** The new tests strengthen the garnishee and auction branches but do not close the cross-rule, amendment-chain or independent-review requirements.
+- **Source boundary:** only the repository's supplied Rule 45 consolidation and its directly documented GN R.5560/2024 Gazette crosswalk were used.
