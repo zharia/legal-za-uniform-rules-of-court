@@ -34,7 +34,7 @@
 
 - Verify the historical amendment chain and exact Gazette clauses for Rule 47 and Rule 47A.
 - Add fuller treatment of the court's discretion under Rule 47(4), what constitutes a reasonable time, and the interaction with stays, pleadings and existing procedural orders.
-- Review costs consequences and the registrar's increase decision against case law and practice.
+- Review costs consequences and the registrar's increase decision only against Rule 47 text and source material already included directly in the repository's Uniform Rules source documentation; any remaining uncertainty stays unresolved.
 - Add more negative/boundary witnesses and obtain independent practitioner review.
 
 This model is procedural, not substantive: it does not determine when a party is legally entitled to security, which categories of litigant may be exempt, or what amount is reasonable in a particular case.
