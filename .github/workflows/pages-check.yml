@@ -139,6 +139,8 @@ jobs:
           grep -F 'id="menu-search-empty"' index.html
           grep -F 'id="situation-select"' index.html
 
+      - name: Verify Lean declaration provenance
+        run: python scripts/check-lean-provenance.py
       - name: Verify legal source and coverage consistency
         run: python scripts/check-legal-coverage.py
       - name: Install Playwright browser test dependency
