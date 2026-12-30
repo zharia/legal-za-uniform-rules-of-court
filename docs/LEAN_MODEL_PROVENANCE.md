@@ -3727,7 +3727,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule48TaxationDefault (L25836)
 **Proof boundary:** models the 15-day notice after allocatur and delivery to the taxing master, item-level notice contents and factual-challenge grounds, 20-day stated case supplied to each party and fact-finding record, R100 aggregate threshold/consent, optional 15/20/10-day submission/report sequence, new-ground scope, four judicial powers, further-information circulation and optional party submissions, and discretionary review costs. An integrated false-state fixture and positive/negative regression matrix exercises notice, R100, optional submissions, new-ground limits, further information and judicial/cost powers. Historical amendment verification, Rule 70 interaction, case-law and practitioner review remain open.
 ### lean/RuleSpecificModels.lean — Rule 45 — execution and attachment
-**Declarations:** 60  
+**Declarations:** 61  
 **Rule/source references:** [Rule 45, current transcription lines 3928–4177](../Uniform-Rules-of-Court.md#L3928); [GN R.5560/2024, GG 51627, official Department of Justice Gazette PDF, English pp.19–22](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf); clause crosswalk: [GN_R5560_2024_RULE45_RECONCILIATION.md](GN_R5560_2024_RULE45_RECONCILIATION.md).
 - structure Rule45ExecutionWrit (L12605)
 - def Rule45WritIssueCompliant (L12635)
@@ -3758,6 +3758,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule45GarnisheeAlternativeDispositionPower (L12853)
 - def Rule45GarnisheeSafeguards (L12858)
 - def rule45GarnisheeDefault (L12864)
+- def rule45MovableDistributionDefault (L13160)
 - theorem rule45_garnishee_attachment_requires_creditor_request_and_notice (L12862)
 - theorem rule45_garnishee_default_requires_sheriff_notification (L12868)
 - theorem rule45_garnishee_no_dispute_or_nonappearance_enables_execution_power (L12875)
