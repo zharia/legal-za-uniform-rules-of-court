@@ -3669,10 +3669,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule46PlanInspectionNoticeCompliant (L25829)
 **Proof boundary:** models the writ gateway, identifiers, attachment/service, sheriff inspection/locksmith threshold, preferent-creditor/reserve-price gate, 45-day sale/special leave, sheriff notices, sale notice content/publication, CPA auction, Form 21 staged conditions, written further/amended conditions to sheriff at least 25 days before sale, conditions modification, sale venue/first-attaching sheriff/good-cause route subject to Rule 46(8)(d), purchaser default/loss report/eviction, transfer against payment and performance with sheriff acts legally effective as if owner, and distribution-plan preparation/notice/inspection at both sheriff and registrar offices with the written-concurrence alternative. Rule 46 remains partial pending full Rule 46A integration, unchanged subrules, detailed preference arithmetic, remaining sale and remedy exceptions, source-version proof and independent review.
 ### lean/RuleSpecificModels.lean — Rule 46A — residential immovable property
-**Declarations:** 20  
+**Declarations:** 21  
 **Rule/source references:** [Rule 46A, current transcription lines 4491–4689](../Uniform-Rules-of-Court.md#L4491-L4689).
 - def Rule46AttachmentCompliant (L11891)
 - structure Rule46AResidentialExecution (L12165)
+- def rule46AResidentialExecutionDefault (L12245)
 - def Rule46AApplicationCompliant (L12245)
 - def Rule46APrimaryResidenceOrderPermitted (L12253)
 - def Rule46ARespondentAndHearingCompliant (L12263)
