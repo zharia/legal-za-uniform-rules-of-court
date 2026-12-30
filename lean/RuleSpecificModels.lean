@@ -7126,7 +7126,7 @@ structure Rule18PleadingFacts where
   deceasedDateOfBirthStated : Prop
   allClaimantsDateOfBirthStated : Prop
 
-def Rule18ComprehensiveSignatureCompliant (p : Rule18PleadingFacts) : Prop :=
+def Rule18SignatureCompliant (p : Rule18PleadingFacts) : Prop :=
   ¬ p.combinedSummonsOrOtherPleading ∨
     (p.signedByAdvocateAndAttorney ∧
       ¬ p.signedByRightOfAppearanceAttorney ∧
@@ -7139,7 +7139,7 @@ def Rule18ComprehensiveSignatureCompliant (p : Rule18PleadingFacts) : Prop :=
       ¬ p.signedByRightOfAppearanceAttorney)
 
 def Rule18GeneralPleadingCompliant (p : Rule18PleadingFacts) : Prop :=
-  Rule18ComprehensiveSignatureCompliant p ∧
+  Rule18SignatureCompliant p ∧
     p.actionTitleAndRegistrarNumberAtHead ∧
     (p.abbreviationReasonablyPossibleForLengthyTitle →
       p.titleAbbreviatedWhereReasonablyPossible) ∧
@@ -7230,7 +7230,7 @@ theorem rule18_noncompliance_entitles_opponent_to_rule30_route
 
 -- A qualifying right-of-appearance attorney uses the exclusive sole-attorney
 -- signature route; a joint signature must not satisfy that route.
-example : ¬ Rule18ComprehensiveSignatureCompliant
+example : ¬ Rule18SignatureCompliant
     { combinedSummonsOrOtherPleading := True
       signedByAdvocateAndAttorney := True
       signedByRightOfAppearanceAttorney := True
@@ -7276,9 +7276,9 @@ example : ¬ Rule18ComprehensiveSignatureCompliant
       deathOfAnotherDamagesClaim := False
       deceasedDateOfBirthStated := False
       allClaimantsDateOfBirthStated := False } := by
-  simp [Rule18ComprehensiveSignatureCompliant]
+  simp [Rule18SignatureCompliant]
 
-example : Rule18ComprehensiveSignatureCompliant
+example : Rule18SignatureCompliant
     { combinedSummonsOrOtherPleading := True
       signedByAdvocateAndAttorney := False
       signedByRightOfAppearanceAttorney := True
@@ -7324,7 +7324,7 @@ example : Rule18ComprehensiveSignatureCompliant
       deathOfAnotherDamagesClaim := False
       deceasedDateOfBirthStated := False
       allClaimantsDateOfBirthStated := False } := by
-  simp [Rule18ComprehensiveSignatureCompliant]
+  simp [Rule18SignatureCompliant]
 
 
 
@@ -20204,14 +20204,14 @@ structure Rule16AAmicusApplication where
   courtAmendsAgreedTerms : Prop
   courtDispensesWithRequirementsInInterestsOfJustice : Prop
 
-def Rule16AComprehensiveConstitutionalNoticeCompliant (a : Rule16AAmicusApplication) : Prop :=
+def Rule16AConstitutionalNoticeCompliant (a : Rule16AAmicusApplication) : Prop :=
   a.constitutionalIssueRaised →
     (a.noticeGivenToRegistrarWhenPleadingOrAffidavitFiled ∧
       a.noticeClearlyAndSuccinctlyDescribesIssue ∧
       a.registrarPlacesNoticeOnDesignatedBoard ∧ a.noticeStampedWithPostingDate ∧
       a.noticeRemainsPostedForTwentyDays)
 
-def Rule16AComprehensiveConsentAdmissionCompliant (a : Rule16AAmicusApplication) : Prop :=
+def Rule16AConsentAdmissionCompliant (a : Rule16AAmicusApplication) : Prop :=
   a.interestedPartySeeksAdmission →
     (a.writtenConsentOfAllPartiesObtainedWithinTwentyDays ∧
       a.writtenTermsAndConditionsAgreed ∧
@@ -20226,7 +20226,7 @@ def Rule16AContestedAdmissionCompliant (a : Rule16AAmicusApplication) : Prop :=
         a.submissionsRelevantAndLikelyToAssistCourt ∧
         a.submissionsDifferentFromOtherParties ∧ a.applicationServedOnAllParties)
 
-def Rule16AComprehensiveOppositionCompliant (a : Rule16AAmicusApplication) : Prop :=
+def Rule16AOppositionCompliant (a : Rule16AAmicusApplication) : Prop :=
   a.opponentAnsweringAffidavitWithinFiveDays →
     a.answeringAffidavitStatesGroundsOfOpposition
 
@@ -20238,7 +20238,7 @@ def Rule16ACourtControl (a : Rule16AAmicusApplication) : Prop :=
 
 theorem rule16a_consent_route_requires_lodgement_within_five_days
     (a : Rule16AAmicusApplication)
-    (h : Rule16AComprehensiveConsentAdmissionCompliant a)
+    (h : Rule16AConsentAdmissionCompliant a)
     (hseeks : a.interestedPartySeeksAdmission) :
     a.consentLodgedWithRegistrarWithinFiveDays :=
   (h hseeks).2.2.1
@@ -31397,7 +31397,7 @@ theorem rule16_no_replacement_attorney_requires_local_service_address
     (hterminates : r.partyTerminatesAttorneyAuthority)
     (hnoReplacement : r.noReplacementAttorneyAppointed) :
     r.addressWithin25KilometresOfRegistrarSupplied := by
-  exact ((h hterminates).2.2 hnoReplacement).1
+  exact ((h hterminates).2.2.2 hnoReplacement).1
 
 /-! Rule 16A: constitutional-issue notice, amicus admission by consent,
     admission without consent, opposition and dispensation. -/
@@ -31431,7 +31431,7 @@ structure Rule16AAmicusComprehensiveFacts where
   courtDeterminesTermsAndConditions : Prop
   courtDispensesWithRequirementInInterestsOfJustice : Prop
 
-def Rule16AComprehensiveConstitutionalNoticeCompliant
+def Rule16AExtendedConstitutionalNoticeCompliant
     (a : Rule16AAmicusComprehensiveFacts) : Prop :=
   a.constitutionalIssueRaised →
     (a.registrarNotifiedWhenPleadingOrAffidavitFiled ∧
@@ -31440,7 +31440,7 @@ def Rule16AComprehensiveConstitutionalNoticeCompliant
       a.noticeStampedWithPlacementDate ∧
       a.noticeRemainsOnBoardForTwentyDays)
 
-def Rule16AComprehensiveConsentAdmissionCompliant
+def Rule16AExtendedConsentAdmissionCompliant
     (a : Rule16AAmicusComprehensiveFacts) : Prop :=
   a.interestedParty ∧ a.writtenConsentOfAllParties ∧
     a.consentObtainedWithinTwentyDaysOfFirstConstitutionalPleading ∧
@@ -31457,7 +31457,7 @@ def Rule16AWithoutConsentApplicationCompliant
       a.applicationExplainsHowSubmissionsDiffer ∧
       a.applicationServedOnAllParties)
 
-def Rule16AComprehensiveOppositionCompliant
+def Rule16AExtendedOppositionCompliant
     (a : Rule16AAmicusComprehensiveFacts) : Prop :=
   a.partyOpposesAdmission →
     (a.answeringAffidavitFiledWithinFiveDaysOfService ∧
@@ -31470,7 +31470,7 @@ def Rule16ACourtAdmissionOutcomeValid
 
 theorem rule16a_constitutional_issue_requires_contemporaneous_notice
     (a : Rule16AAmicusComprehensiveFacts)
-    (h : Rule16AComprehensiveConstitutionalNoticeCompliant a)
+    (h : Rule16AExtendedConstitutionalNoticeCompliant a)
     (hissue : a.constitutionalIssueRaised) :
     a.registrarNotifiedWhenPleadingOrAffidavitFiled ∧
       a.noticeClearlyAndSuccinctlyDescribesIssue :=
@@ -31485,7 +31485,7 @@ theorem rule16a_application_without_consent_requires_service_on_all_parties
 
 theorem rule16a_opposition_requires_five_day_answering_affidavit
     (a : Rule16AAmicusComprehensiveFacts)
-    (h : Rule16AComprehensiveOppositionCompliant a)
+    (h : Rule16AExtendedOppositionCompliant a)
     (hopposes : a.partyOpposesAdmission) :
     a.answeringAffidavitFiledWithinFiveDaysOfService :=
   (h hopposes).1
@@ -31635,7 +31635,7 @@ structure Rule18PleadingComprehensiveFacts where
   pleadingIsIrregularStep : Prop
   oppositePartyMayProceedUnderRule30 : Prop
 
-def Rule18ComprehensiveSignatureCompliant (p : Rule18PleadingComprehensiveFacts) : Prop :=
+def Rule18ExtendedSignatureCompliant (p : Rule18PleadingComprehensiveFacts) : Prop :=
   (p.pleadingIsCombinedSummonsOrOtherPleading →
     (p.advocateAndAttorneySign ∨
       p.attorneyHasHighCourtRightOfAppearanceAndSignsAlone ∨
