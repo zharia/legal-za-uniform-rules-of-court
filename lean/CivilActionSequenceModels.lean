@@ -1200,19 +1200,19 @@ theorem rule34_without_prejudice_offer_not_disclosed_before_judgment
   · exact hnot hwithout
   · exact hbefore hafter
 
-structure Rule34CostsReconsideration where
+structure Rule34OfferCostsReconsideration where
   costsJudgmentGivenInIgnorance : Prop
   offerBroughtToRegistrarInWriting : Prop
   daysAfterJudgment : Nat
   costsReconsidered : Prop
 
-def Rule34CostsReconsiderationCompliant (c : Rule34CostsReconsideration) : Prop :=
+def Rule34OfferCostsReconsiderationCompliant (c : Rule34OfferCostsReconsideration) : Prop :=
   (c.costsJudgmentGivenInIgnorance ∧ c.offerBroughtToRegistrarInWriting ∧
     c.daysAfterJudgment ≤ 5) → c.costsReconsidered
 
 theorem rule34_ignorant_costs_judgment_reconsidered_on_timely_written_notice
-    (c : Rule34CostsReconsideration)
-    (h : Rule34CostsReconsiderationCompliant c)
+    (c : Rule34OfferCostsReconsideration)
+    (h : Rule34OfferCostsReconsiderationCompliant c)
     (htrigger : c.costsJudgmentGivenInIgnorance ∧
       c.offerBroughtToRegistrarInWriting ∧ c.daysAfterJudgment ≤ 5) :
     c.costsReconsidered :=
