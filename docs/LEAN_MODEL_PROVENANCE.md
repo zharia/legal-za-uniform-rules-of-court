@@ -3601,7 +3601,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule41_settlement_or_postponement_must_be_reported_to_registrar (L11077)
 **Proof boundary:** models withdrawal before/after set-down, consent/leave, notice, costs consent/application, abandonment and written settlement enforcement on five days' notice. Postponement and discontinuance edge cases remain incomplete.
 ### lean/RuleSpecificModels.lean — Rules 42–44 — rescission, matrimonial interim relief and divorce actions
-**Declarations:** 28  
+**Declarations:** 30  
 **Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 - structure Rule42RescissionVariation (L11087)
 - def Rule42GroundForRelief (L11098)
@@ -3620,6 +3620,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule43HearingCompliant (L11281)
 - def Rule43CourtDiscretionAvailable (L11289)
 - def Rule43VariationPermitted (L11295)
+- structure Rule43ServiceAddressDistances (L11353)
+- def Rule43ServiceAddressDistancesCompliant (L11357)
 - theorem rule43_respondent_reply_due_within_ten_days (L11301)
 - theorem rule43_material_change_allows_variation (L11306)
 - theorem rule43_6_variation_requires_material_change_or_inadequate_contribution (L11314)
