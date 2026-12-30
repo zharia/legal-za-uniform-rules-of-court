@@ -4,6 +4,10 @@
 **Current-law effective cut-off established in this register:** 3 July 2026  
 **Scope:** Rules regulating proceedings of the Provincial and Local Divisions of the High Court of South Africa.
 
+## Admissible-source boundary for Rule-by-Rule formalisation
+
+The formalisation and its source-proof claims are closed to the source corpus already included directly in this repository's Uniform Rules source documentation. Use the supplied `Uniform-Rules-of-Court.md` text and only those source instruments, Gazette overlays and source records already enumerated in the repository's Uniform Rules source documentation. Do not add case law, practitioner commentary, external legislation, secondary consolidations, search results or other outside material as premises, supporting authority, validation evidence or completion criteria. An express cross-reference to an instrument not present in that corpus may be represented as an opaque dependency; its contents and legal effects must remain unresolved rather than being imported. A missing source blocks only the affected proposition/version and must not halt unrelated formalisation.
+
 ## Source hierarchy
 
 1. The promulgated Government Gazette is the controlling primary source for the text of an amendment, its commencement clause and its replacement/insertion instructions.
