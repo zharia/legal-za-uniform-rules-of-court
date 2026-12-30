@@ -12,6 +12,8 @@
 
 ## Source-boundary enforcement
 
+- The corpus-wide disposition tracker is `docs/UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md`. It records the Rule 45, 47, 48 and 49 corrections, the circuit-court/local-directive exclusions, and the remaining full-repository scan.
+
 - Rule 48's reconciliation previously retained case-law crosschecks as review leads. Those references have now been quarantined and removed from the Rule-by-Rule evidence narrative. Case law, commentary, external legislation and web-derived assertions are not admitted as premises, supporting authority, validation evidence or completion criteria unless already included directly in the repository's Uniform Rules source documentation.
 - The permitted corpus remains the supplied Uniform Rules transcription plus source instruments and amendment overlays already directly recorded in the repository's Uniform Rules source documentation. An unprovided express cross-reference is recorded only as an opaque dependency; its contents are not imported.
 
