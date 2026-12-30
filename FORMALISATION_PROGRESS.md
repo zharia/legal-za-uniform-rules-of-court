@@ -3775,10 +3775,27 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Made the Form 11 discovery affidavit explicitly sworn, in addition to the 20-day/court-ordered period and separate held/objected/formerly-held schedules.
 - [x] Corrected the Form 15 pleading-reference notice to distinguish the three statutory response routes: inspection/copy; written objection with grounds within 10 days; or sworn non-possession statement within 10 days with known whereabouts.
 - [x] Added theorem-level checks for sworn Form 11 and existence of a defined Form 15 response route.
-- [x] Reconciled provenance to **3,814 declarations across 338 module/section groups**.
+- [x] Reconciled provenance to **3,822 declarations across 339 module/section groups**.
 - [ ] Add negative witnesses for missing relevance, possession/control, copies/tapes, oath, each affidavit schedule, privilege exclusions and the bundle description rule.
 - [ ] Add exact-day and late-day fixtures for 20-day discovery, 10-day further-discovery/Form 15 responses, 5-day Form 13/14 inspection, 15-day trial particulars and 10-day admission.
 - [ ] Test non-disclosure consequences, court leave, court-ordered production, compliance/dismissal/strike-out discretion, and third-party/RAF/cessionary routes.
 - [ ] Add adversarial tests for each of the three Form 15 responses and for post-appearance pleading inspection.
 - [ ] Complete source/version and amendment proof only from Gazette instruments and source material already included in the repository source documentation.
 - **Rule 35 remains Partial.** Core subrules 1–15 are represented; adversarial boundary coverage and independent source proof remain open.
+
+
+
+## Rule 36 — inspections, examinations and expert testimony — 30 December 2026
+
+- [x] Re-read Rule 36(1)–(8) and the visible continuation at `Uniform-Rules-of-Court.md:2725–2850`; no external source was consulted.
+- [x] Added a distinct second-and-final medical examination gateway, requiring a prior examination and that further examination be necessary or desirable for full information.
+- [x] Added the death-damages claimant examination route where the claimant's health is alleged relevant and an examination is requested.
+- [x] Added a property inspection/examination model with relevant condition, notice at any stage, possession/control or reliance, a maximum 10-day availability period, and prejudice/judge-dispute conditions.
+- [x] Reconciled provenance to **3,822 declarations across 339 module/section groups**.
+- [ ] Add exact-day tests for 15-day examination notice, five-day objections, 10-day medical records/property availability, two-month reports, five-day report notice and expert disclosure periods.
+- [ ] Add expense calculations and caps for immobility, attendant, actual lost remuneration and witness-scale expenses; preserve costs-in-cause unless court directs otherwise.
+- [ ] Add negative witnesses for each medical notice field, objection ground/alternative, deemed agreement, judge application, records inability, second/final exam and death-claimant trigger.
+- [ ] Model property material-prejudice refusal and judge's full range of appropriate orders.
+- [ ] Inspect and formalise Rule 36(9) onward from the permitted source text; current targeted model coverage must not be mistaken for complete Rule 36 coverage.
+- [ ] Complete expert notice/report and joint expert deadline boundary tests and permitted-corpus source/version proof.
+- **Rule 36 remains Partial.** Further examination, death-claimant and property inspection branches are now explicit; remaining subrules, adversarial tests and source proof remain open.
