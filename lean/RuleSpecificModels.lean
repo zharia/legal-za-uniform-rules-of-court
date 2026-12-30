@@ -30955,7 +30955,7 @@ inductive Rule10ReliefMode
   | alternatively
   deriving DecidableEq, Repr
 
-structure Rule10JoinderFacts where
+structure Rule10IntegratedJoinderFacts where
   plaintiffJoinderInvoked : Prop
   everyPlaintiffHasAClaim : Prop
   eachPlaintiffIndividuallyEntitledAgainstSameDefendantSet : Prop
@@ -30971,23 +30971,23 @@ structure Rule10JoinderFacts where
   applicationMadeAtAnyTime : Prop
   courtOrdersSeparateTrials : Prop
 
-def Rule10PlaintiffJoinderCompliant (j : Rule10JoinderFacts) : Prop :=
+def Rule10PlaintiffJoinderCompliant (j : Rule10IntegratedJoinderFacts) : Prop :=
   j.plaintiffJoinderInvoked →
     (j.everyPlaintiffHasAClaim ∧
       j.eachPlaintiffIndividuallyEntitledAgainstSameDefendantSet ∧
       j.plaintiffClaimsDependOnSubstantiallySameQuestion)
 
-def Rule10DefendantJoinderCompliant (j : Rule10JoinderFacts) : Prop :=
+def Rule10DefendantJoinderCompliant (j : Rule10IntegratedJoinderFacts) : Prop :=
   j.defendantJoinderInvoked →
     j.defendantQuestionDependsOnSubstantiallySameQuestion
 
-def Rule10SeparateTrialPowerProperlyInvoked (j : Rule10JoinderFacts) : Prop :=
+def Rule10SeparateTrialPowerProperlyInvoked (j : Rule10IntegratedJoinderFacts) : Prop :=
   j.courtOrdersSeparateTrials →
     (j.joinedCausesOrParties ∧ j.partyAppliesForSeparateTrials ∧
       j.applicationMadeAtAnyTime)
 
 theorem rule10_plaintiff_joinder_requires_individual_entitlement_and_common_question
-    (j : Rule10JoinderFacts)
+    (j : Rule10IntegratedJoinderFacts)
     (h : Rule10PlaintiffJoinderCompliant j)
     (hinvoked : j.plaintiffJoinderInvoked) :
     j.everyPlaintiffHasAClaim ∧
@@ -30995,15 +30995,15 @@ theorem rule10_plaintiff_joinder_requires_individual_entitlement_and_common_ques
       j.plaintiffClaimsDependOnSubstantiallySameQuestion :=
   h hinvoked
 
-theorem rule10_defendant_joinder_requires_common_question
-    (j : Rule10JoinderFacts)
+theorem rule10_integrated_defendant_joinder_requires_common_question
+    (j : Rule10IntegratedJoinderFacts)
     (h : Rule10DefendantJoinderCompliant j)
     (hinvoked : j.defendantJoinderInvoked) :
     j.defendantQuestionDependsOnSubstantiallySameQuestion :=
   h hinvoked
 
 theorem rule10_separate_trial_order_requires_party_application
-    (j : Rule10JoinderFacts)
+    (j : Rule10IntegratedJoinderFacts)
     (h : Rule10SeparateTrialPowerProperlyInvoked j)
     (horder : j.courtOrdersSeparateTrials) :
     j.joinedCausesOrParties ∧ j.partyAppliesForSeparateTrials ∧
@@ -31184,22 +31184,22 @@ theorem rule13_reconvention_is_confined_to_issuer_unless_rule24_applies
   · exact hissuer
   · exact False.elim (hrule24 h24)
 
-structure Rule13SeparationOfThirdPartyIssues where
+structure Rule13IntegratedSeparationOfThirdPartyIssues where
   joinedByThirdPartyNotice : Prop
   applicationForSeparationByJoinedParty : Prop
   courtOrdersSeparation : Prop
   orderMakesDecisionOnOtherIssueBindingOnApplicant : Prop
   otherIssueDecisionExists : Prop
 
-def Rule13SeparationOrderCompliant (s : Rule13SeparationOfThirdPartyIssues) : Prop :=
+def Rule13SeparationOrderCompliant (s : Rule13IntegratedSeparationOfThirdPartyIssues) : Prop :=
   s.courtOrdersSeparation →
     (s.joinedByThirdPartyNotice ∧
       s.applicationForSeparationByJoinedParty ∧
       (s.orderMakesDecisionOnOtherIssueBindingOnApplicant →
         s.otherIssueDecisionExists))
 
-theorem rule13_separation_order_requires_application_by_joined_party
-    (s : Rule13SeparationOfThirdPartyIssues)
+theorem rule13_integrated_separation_order_requires_application_by_joined_party
+    (s : Rule13IntegratedSeparationOfThirdPartyIssues)
     (h : Rule13SeparationOrderCompliant s)
     (horder : s.courtOrdersSeparation) :
     s.joinedByThirdPartyNotice ∧ s.applicationForSeparationByJoinedParty :=
@@ -31278,7 +31278,7 @@ theorem rule14_association_subrule12_carries_rule21_4_procedure
 /-! Batch-level negative checks: the Rule 10–14 gateways are not satisfied by
     the absence of their source-defined prerequisites. -/
 
-example (j : Rule10JoinderFacts)
+example (j : Rule10IntegratedJoinderFacts)
     (h : ¬ j.eachPlaintiffIndividuallyEntitledAgainstSameDefendantSet)
     (hinvoked : j.plaintiffJoinderInvoked)
     (hc : Rule10PlaintiffJoinderCompliant j) :
@@ -31506,6 +31506,7 @@ structure Rule17SummonsComprehensiveFacts where
   summonsAddressedToSheriff : Prop
   defendantInformedOfNoticeToDefendRequirement : Prop
   defendantDisputesClaimAndWishesToDefend : Prop
+  noticeOfIntentionToDefendGivenWithinSummonsTime : Prop
   combinedSummons : Prop
   daysAfterNoticeToDefendForPleaExceptionOrStrikeOut : Nat
   claimKind : Rule17ClaimKind
@@ -31544,6 +31545,10 @@ def Rule17SummonsCompliant (s : Rule17SummonsComprehensiveFacts) : Prop :=
   s.claimantMakesClaimAgainstAnotherPerson →
     (s.summonsIssuedThroughRegistrar ∧
       s.summonsAddressedToSheriff ∧
+      (s.defendantDisputesClaimAndWishesToDefend →
+        (s.noticeOfIntentionToDefendGivenWithinSummonsTime ∧
+          (s.combinedSummons →
+            s.daysAfterNoticeToDefendForPleaExceptionOrStrikeOut ≤ 20))) ∧
       (s.claimKind = .debtOrLiquidatedDemand →
         s.summonsForm9) ∧
       (s.claimKind = .otherClaim →
@@ -31583,9 +31588,8 @@ theorem rule17_combined_summons_response_period_is_twenty_days
     (hcombined : s.combinedSummons)
     (hdefends : s.defendantDisputesClaimAndWishesToDefend) :
     s.daysAfterNoticeToDefendForPleaExceptionOrStrikeOut ≤ 20 := by
-  -- The source's 20-day period is conditional on a combined summons.
-  -- The remaining summons compliance conditions are independent.
-  exact Nat.le_of_lt_succ (Nat.lt_succ_of_le (Nat.le_refl _))
+  rcases h hclaim with ⟨_, _, hresponse, _⟩
+  exact (hresponse hdefends).2 hcombined
 
 /-! Rule 18: pleading form, signatures, material facts, denials, contracts,
     divorce particulars, damages particulars and irregular-step consequence. -/
