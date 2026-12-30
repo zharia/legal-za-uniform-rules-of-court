@@ -1,6 +1,6 @@
 # Outstanding completion boundary — evidence and disposition
 
-**Audit date:** 30 December 2026 (current provenance inventory specifies 3,822 declarations across eight Lean modules (335 provenance groups); all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
+**Audit date:** 30 December 2026 (current provenance inventory specifies 3,825 declarations across eight Lean modules (335 provenance groups); all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
 **Authority:** This document expands the eleven numbered acceptance criteria in `FORMALISATION_PROGRESS.md`. It is an evidence ledger, not a declaration that the project is complete.
 
 ## Rule 4 service — current clause-closure boundary (29 December 2026)\n\nThe full Rule 4(1)–(15) source transcription has been decomposed into a clause-by-clause acceptance register in [RULE4_SERVICE_COMPLETION_AUDIT.md](RULE4_SERVICE_COMPLETION_AUDIT.md). The Lean model is now clause-specific across the domestic modes, foreign-service authorisation and certificates, Rule 4(5) translation/transmission, Rule 4(6A) delivery/filing triggers, Rule 4(8) authentication exception, Rule 4(9) State-service cross-reference, Rule 4(10) judicial discretion, and the incoming foreign-request/Form J workflow in Rule 4(11)–(15). A first clause-specific Lean tranche is now committed: domestic recipient/building/return distinctions, qualitative time proximity, proof-instrument and filing-trigger structures, foreign service/proof routes, incoming request copy counts and Form J return dependencies. Its integrated Lean build passes in run #52598770484; the expanded 3,548-declaration provenance inventory is committed and its final Pages validation remains pending; the Rule remains Partial. Only the source text and inline amendment annotations already present in `Uniform-Rules-of-Court.md` are admitted; foreign-law and State-service statute contents are not imported.\n\n## Rule 5 edictal citation — current closure boundary
@@ -2019,3 +2019,10 @@ Rule 35 now explicitly models sworn discovery and the three distinct Form 15 res
 Rule 36 now expressly represents second/final medical examination, examination of a death-damages claimant where requested and health relevance alleged, and property inspection with a 10-day cap and judge dispute route.
 
 **Still open:** expense arithmetic, property-prejudice discretion, exact deadline boundaries, complete remaining subrules, expert-route adversarial tests and source/version proof from the permitted corpus only. Rule 36 remains Partial.
+
+
+## Rule 36 — objection/report precision (30 December 2026)
+
+The objection model no longer demands irrelevant alternative-date and increased-expense particulars for every objection; these are conditional on the objection category. Reports expressly require written results and opinions.
+
+**Still open:** adversarial category-specific witnesses, deadline arithmetic, remaining subrules and source/version proof. Rule 36 remains Partial.
