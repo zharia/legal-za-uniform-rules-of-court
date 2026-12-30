@@ -10578,6 +10578,24 @@ def Rule37ConferenceNoticeCompliant (p : Rule37PreTrialSequence) : Prop :=
     (p.partiesAgreeConferenceDateTimePlace ∨
       p.disagreementSubmittedToRegistrarForDecision)
 
+theorem rule37_defendant_notice_is_fallback_after_plaintiff_default
+    (p : Rule37PreTrialSequence)
+    (h : Rule37ConferenceNoticeCompliant p)
+    (hnotmanaged : ¬ p.judicialCaseManagementApplies)
+    (hplaintiffdefault : p.plaintiffFailedToGiveNoticeWithinTenDays) :
+    p.defendantConferenceNoticeWithinThirtyDaysAfterPlaintiffPeriod :=
+  ((h hnotmanaged).1.resolve_left (by
+    intro hplaintiff
+    exact hplaintiffdefault hplaintiff)).2
+
+theorem rule37_disagreement_on_conference_arrangements_goes_to_registrar
+    (p : Rule37PreTrialSequence)
+    (h : Rule37ConferenceNoticeCompliant p)
+    (hnotmanaged : ¬ p.judicialCaseManagementApplies)
+    (hdisagree : ¬ p.partiesAgreeConferenceDateTimePlace) :
+    p.disagreementSubmittedToRegistrarForDecision :=
+  (h hnotmanaged).2.resolve_left hdisagree
+
 def Rule37ConferencePreparationCompliant (p : Rule37PreTrialSequence) : Prop :=
   p.conferenceHeldAtLeastThirtyDaysBeforeTrial ∧
     p.admissionsEnquiriesAndTrialPreparationListWithinTenDaysBeforeConference ∧
@@ -10644,8 +10662,9 @@ theorem rule37_minutes_require_referee_and_document_proof_record
     (m : Rule37PreTrialMinutesContent)
     (h : Rule37PreTrialMinutesContentCompliant m) :
     m.documentsAdmissibleWithoutFurtherProofIdentified ∧
-      m.Rule38ARefereeIssuesAndDisagreementsRecorded :=
-  ⟨h.2.2.2.2.2.2.2.2.2.2.2, h.2.2.2.2.2.2.2.2.2.2.2.2⟩
+      m.Rule38ARefereeIssuesAndDisagreementsRecorded := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hdocuments, hreferee, _⟩
+  exact ⟨hdocuments, hreferee⟩
 
 structure Rule37JudgeConferenceSafeguards where
   judgeDeemsConferenceAdvisable : Prop
