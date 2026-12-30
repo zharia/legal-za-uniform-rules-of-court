@@ -3742,7 +3742,7 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Re-read Rule 34(1)–(14) in the supplied source at `Uniform-Rules-of-Court.md:2397–2477`, including the 2012/2023 amendment annotations. No external legal source was consulted.
 - [x] Added a comprehensive safeguard record covering notice to all parties; unconditional/without-prejudice status; all/part costs and claim scope; cost-disclaimer reasons; 15-day acceptance and authorised late acceptance; registrar handover of power of attorney; 10-day payment/performance default and five-day written enforcement notice; registrar-to-judge application and costs.
 - [x] Added alternative address conditions (not PO box/poste restante; within 25km of Registrar; email if available; delivery at a permitted address), costs-only application notice, without-prejudice confidentiality, post-judgment costs relevance, five-day written reconsideration notice, preserved court discretion and improper-disclosure costs sanction.
-- [x] Reconciled the eight Lean modules to **3,812 declarations across 337 provenance groups** and refreshed the exact declaration-count guard.
+- [x] Reconciled the eight Lean modules to **3,814 declarations across 338 provenance groups** and refreshed the exact declaration-count guard.
 - [ ] Correct permissive/discretionary wording and add negative witnesses for each condition, especially costs-only application, cost-disclaimer set-down, registrar handover and the court's costs discretion.
 - [ ] Add executable 15-day acceptance, 10-day performance and five-day enforcement/reconsideration date calculations with exact-boundary, late and invalid-date cases.
 - [ ] Add a complete Rule 34(14) mutatis-mutandis route for motion proceedings, counterclaims and Rule 13 third-party relief.
@@ -3758,10 +3758,27 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [x] Added the good-cause gate for further interim-payment applications, whether the earlier application was granted or refused.
 - [x] Added a quantified ceiling: payment must not exceed a reasonable proportion cap, which itself cannot exceed likely recoverable damages; contributory negligence, set-off and counterclaim are explicitly represented.
 - [x] Added final adjustment routes for repayment, variation/discharge and contribution/indemnity from another defendant; scoped full payment to the plaintiff unless the court orders otherwise.
-- [x] Reconciled the eight Lean modules to **3,812 declarations across 337 provenance groups**.
+- [x] Reconciled the eight Lean modules to **3,814 declarations across 338 provenance groups**.
 - [ ] Add executable arithmetic and adversarial boundary tests for the amount cap and repeat-application good-cause gate.
 - [ ] Distinguish discretionary judicial decisions from mandatory preconditions and add negative witnesses for missing insurance/means, liability/judgment gateway, no proof, premature disclosure and discontinuance without consent.
 - [ ] Test each repayment, variation, discharge and contribution/indemnity route separately, including recovery limits.
 - [ ] Formalise and test the Rule 34A(11) mutatis-mutandis application to claims in reconvention.
 - [ ] Complete source/version proof from instruments directly included in repository source documentation only.
 - **Rule 34A remains Partial.** Good cause, a quantified reasonable-proportion cap and adjustment alternatives are now explicit; discretion, adversarial tests and source/version proof remain open.
+
+
+
+## Rule 35 — discovery, inspection and production — 30 December 2026
+
+- [x] Re-read Rule 35(1)–(15) against the supplied source at `Uniform-Rules-of-Court.md:2556–2724`; no external authority was used.
+- [x] Tightened the initial discovery-demand model to require relevance to a matter in question, possession/control and coverage of copies and tape recordings.
+- [x] Made the Form 11 discovery affidavit explicitly sworn, in addition to the 20-day/court-ordered period and separate held/objected/formerly-held schedules.
+- [x] Corrected the Form 15 pleading-reference notice to distinguish the three statutory response routes: inspection/copy; written objection with grounds within 10 days; or sworn non-possession statement within 10 days with known whereabouts.
+- [x] Added theorem-level checks for sworn Form 11 and existence of a defined Form 15 response route.
+- [x] Reconciled provenance to **3,814 declarations across 338 module/section groups**.
+- [ ] Add negative witnesses for missing relevance, possession/control, copies/tapes, oath, each affidavit schedule, privilege exclusions and the bundle description rule.
+- [ ] Add exact-day and late-day fixtures for 20-day discovery, 10-day further-discovery/Form 15 responses, 5-day Form 13/14 inspection, 15-day trial particulars and 10-day admission.
+- [ ] Test non-disclosure consequences, court leave, court-ordered production, compliance/dismissal/strike-out discretion, and third-party/RAF/cessionary routes.
+- [ ] Add adversarial tests for each of the three Form 15 responses and for post-appearance pleading inspection.
+- [ ] Complete source/version and amendment proof only from Gazette instruments and source material already included in the repository source documentation.
+- **Rule 35 remains Partial.** Core subrules 1–15 are represented; adversarial boundary coverage and independent source proof remain open.
