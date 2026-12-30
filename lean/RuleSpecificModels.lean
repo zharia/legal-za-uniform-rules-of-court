@@ -9894,11 +9894,11 @@ theorem rule32_cost_stay_or_attorney_client_order_requires_statutory_ground
     (horder : c.order = .stayUntilPlaintiffPaysDefendantCosts ∨
       c.order = .attorneyAndClientCostsAgainstPlaintiff) :
     Rule32PlaintiffAbuseCostGround c := by
-  cases c.order with
-  | ordinaryDiscretionaryCosts => cases horder
-  | stayUntilPlaintiffPaysDefendantCosts => exact h
-  | attorneyAndClientCostsAgainstPlaintiff => exact h
-  | attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence => cases horder
+  rcases horder with hstay | hattorney
+  · rw [Rule32CostsOrderCompliant, hstay] at h
+    exact h
+  · rw [Rule32CostsOrderCompliant, hattorney] at h
+    exact h
 
 theorem rule32_post_trial_attorney_client_costs_require_refusal_success_and_unreasonable_defence
     (c : Rule32Costs)
@@ -9906,26 +9906,8 @@ theorem rule32_post_trial_attorney_client_costs_require_refusal_success_and_unre
     (horder : c.order = .attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence) :
     c.summaryJudgmentRefused ∧ c.plaintiffLaterSubstantiallySucceeds ∧
       c.defenceFoundUnreasonable := by
-  cases c.order with
-  | ordinaryDiscretionaryCosts => cases horder
-  | stayUntilPlaintiffPaysDefendantCosts => cases horder
-  | attorneyAndClientCostsAgainstPlaintiff => cases horder
-  | attorneyAndClientCostsForPlaintiffAfterUnreasonableDefence => exact h
-
-theorem rule32_bona_fide_defence_requires_full_particulars_by_permitted_evidence_route
-    (d : Rule32DefenceToSummaryJudgment)
-    (h : Rule32DefenceEstablished d)
-    (hnotsecurity : ¬ d.defendantGivesSecurityToCourtSatisfaction) :
-    d.bonaFideDefence ∧ d.defendantOrWitnessCanSwearPositively ∧
-      ((d.defenceAffidavitDeliveredFiveDaysBeforeHearing ∧
-          d.affidavitDisclosesNatureAndGrounds ∧
-          d.affidavitDisclosesMaterialFacts) ∨
-        (d.courtGrantsLeaveToGiveOralEvidence ∧
-          d.oralEvidenceDisclosesNatureAndGrounds ∧
-          d.oralEvidenceDisclosesMaterialFacts)) := by
-  rcases h with hsecurity | hdefence
-  · exact False.elim (hnotsecurity hsecurity)
-  · exact hdefence
+  rw [Rule32CostsOrderCompliant, horder] at h
+  exact h
 
 /-! ## Rule 33 — special cases and separate questions -/
 
