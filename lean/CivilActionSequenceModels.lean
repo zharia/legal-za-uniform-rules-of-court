@@ -1244,8 +1244,9 @@ theorem rule34A_interim_payment_requires_liability_basis_and_means
     (h : Rule34AInterimPaymentEligible p) :
     (p.writtenAdmissionOfLiability ∨ p.judgmentForDamagesToBeDetermined) ∧
       p.defendantInsuredOrHasMeans ∧
-      p.amountOrdered ≤ p.reasonableProportionOfLikelyRecovery :=
-  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+      p.amountOrdered ≤ p.reasonableProportionOfLikelyRecovery := by
+  rcases h with ⟨_, _, _, _, hbasis, hmeans, _, hcap⟩
+  exact ⟨hbasis, hmeans, hcap⟩
 
 structure Rule34ADiscontinuance where
   interimPaymentOrOrderExists : Prop
@@ -1334,11 +1335,12 @@ structure Rule35DocumentAdmission where
   admissionNoticeDelivered : Prop
   daysToAdmit : Nat
   recipientAdmitsExecutionAndAuthenticity : Prop
+  noticeGiverMayProduceWithoutFurtherProof : Prop
 
 def Rule35DocumentAdmissionEffect (a : Rule35DocumentAdmission) : Prop :=
   (a.admissionNoticeDelivered ∧ a.daysToAdmit ≤ 10 ∧
     ¬ a.recipientAdmitsExecutionAndAuthenticity) →
-      True
+      a.noticeGiverMayProduceWithoutFurtherProof
 
 theorem rule35_non_admission_after_ten_day_notice_is_a_distinct_proof_route
     (a : Rule35DocumentAdmission)
