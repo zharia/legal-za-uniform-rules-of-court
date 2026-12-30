@@ -3927,3 +3927,16 @@ The section 34(2)(a)(ii) exception is now represented with two independent sourc
 - [ ] Continue the Rule 45(8) incorporeal attachment alternatives and Rule 45(11) ranking/distribution edge cases; complete Rule 46/58 cross-rule proofs and unchanged-text/version proof.
 - **Rule 45 remains Partial.** The new tests strengthen the garnishee and auction branches but do not close the cross-rule, amendment-chain or independent-review requirements.
 - **Source boundary:** only the repository's supplied Rule 45 consolidation and its directly documented GN R.5560/2024 Gazette crosswalk were used.
+
+
+## Rule 46A — primary-residence and reserve-price adversarial tranche — 30 December 2026
+
+- [x] Re-read Rule 46A(1)–(9) in the repository's supplied consolidation at `Uniform-Rules-of-Court.md:4491–4689`; no source outside the documented Uniform Rules corpus was introduced.
+- [x] Added a complete neutral fixture for the 78-field residential-execution record.
+- [x] Added positive/negative witnesses for the primary-residence no-other-satisfactory-means gate, non-primary-residence distinction, and registrar writ only after court order.
+- [x] Added reserve-price review witnesses requiring all enumerated factors, including mortgage amounts; added a negative witness for a missing factor and for an unachieved reserve without the required sheriff report.
+- [x] Added positive/negative good-cause condonation witnesses for missing Rule 46A documents and late respondent affidavits.
+- [x] Updated the semantic register, README, source coverage and provenance inventory; declaration inventory now **3,848 declarations**.
+- [ ] Inspect Lean and Pages/provenance CI for this exact tranche.
+- [ ] Complete response/service-role edge cases, full Rule 46(5)(a) entity integration, sale/eviction/transfer cross-rule proof, and source/version reconciliation from the repository's documented sources only.
+- **Rule 46A remains Partial.** The central primary-residence and reserve-price judicial safeguards now have adversarial witnesses; the remaining procedural integration and source proof are open.
