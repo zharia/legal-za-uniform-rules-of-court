@@ -71,7 +71,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 45A | Suspension of orders by the court | 4178 | Partial Rule45A suspension model; GN R.1157/2020 |
 | 46 | Execution – Immovable property | 4187 | Expanded partial Rule46 model; Rule46(5)(a) actor-specific preferent-creditor, rated local authority and sectional-title body-corporate gates now have positive/negative witnesses; GN R.5560/2024 official Gazette pp.22–23 and Form21 pp.24–25 image-checked; GN R.3397/2023 official PDF located for Rule46(1)(b); full crosswalk in `docs/GN_R5560_2024_RULE46_RECONCILIATION.md` |
 | 46A | Execution against residential immovable property | 4491 | Partial Rule46A safeguards model; adversarial primary-residence, reserve-price and condonation witnesses added |
-| 47 | Security for costs | 4690 | Corrected partial Rule47 security model; Rule47A exemption remains separate; clause crosswalk in docs/RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md |
+| 47 | Security for costs | 4690 | Corrected partial Rule47 security model; new positive/negative witnesses cover registrar amount-finality, on-notice application/stay and security-increase prerequisites; Rule47A exemption remains separate; clause crosswalk in docs/RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md |
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial legal-aid security exemption model |
 | 48 | Review of taxation | 4723 | Expanded partial Rule48 taxation review model |
 | 49 | Civil appeals from the High Court | 4796 | Current 2026 model plus explicitly historical pre-2026 baseline; GN R.7532/2026 security model |
@@ -85,7 +85,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 56 | Criminal proceedings – General | 5437 | Partial criminal police service and Rule 39 cross-application model |
 | 57 | Appointment of Curators in Respect of Persons under Disability and Release from | 5447 | Partial curator/Master and medical evidence model |
 | 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Partial POCA curatorship application model |
-| 58 | Interpleader | 5648 | Partial interpleader model |
+| 58 | Interpleader | 5648 | Partial interpleader model; new positive/negative witnesses cover money and deliverable-thing stake security, sheriff claimant substitution and claimant-bar service prerequisites |
 | 59 | Sworn translators | 5735 | Partial sworn translator model |
 | 60 | Translation of documents | 5776 | Partial document translation model |
 | 61 | Interpretation of evidence | 5793 | Partial interpretation and cost model |
