@@ -29,6 +29,36 @@ A Rule's express reference to an external enactment or instrument may be represe
 | `docs/CIRCUIT_COURT_REGISTER.md` | Judgments and local instruments used in a separate circuit-district discovery register | Retained only as separate administrative discovery material; excluded from Rule-by-Rule source proof. Any proposition not established by the permitted Uniform Rules source documentation remains unresolved. |
 | `docs/LOCAL_DIVISION_DIRECTIVES.md` | External judgment used as commencement confirmation | Removed; commencement remains unverified within the permitted source corpus. |
 
+## Express statutory cross-references in the supplied Rules text
+
+The following are **cross-references appearing in the supplied `Uniform-Rules-of-Court.md` text**, not permission to import the contents of the named Acts. Unless the referenced Act text is itself included directly in the permitted Uniform Rules source documentation, its legal content remains opaque. A Rule model may record the reference or use an uninterpreted Boolean/dependency token; it must not encode external statutory tests or assert their effect.
+
+| Supplied-text location | Expressly named instrument/reference | Permitted treatment |
+|---|---|---|
+| Source lines 148–149 | Rules Board for Courts of Law Act 107 of 1985 | Name/reference only; no Act contents imported. |
+| Source lines 234, 5588–5610 | Prevention of Organised Crime Act 121 of 1998 | Opaque statutory dependency. |
+| Source lines 287, 4990–4996, 5194–5225, 5335, 5380, 5440 | Criminal Procedure Act 51 of 1977 | Opaque statutory dependency; no criminal-procedure tests imported. |
+| Source lines 314, 330, 361, 385, 687, 3149, 3387, 3415, 6365, 6945–6948 | Superior Courts Act 10 of 2013 | Name and express section cross-reference only; no external Act content imported. |
+| Source lines 319, 325, 5990–5991, 6758 | Legal Practice Act 28 of 2014 | Opaque dependency; the Rule 70 cross-reference must not be expanded using outside Act text. |
+| Source lines 340–341 | Administration of Estates Act 66 of 1965 | Definition/reference only. |
+| Source lines 350–352 | Sheriffs Act 90 of 1986 | Definition/reference only. |
+| Source line 1054 | State Attorney Act 56 of 1957 | Opaque statutory dependency. |
+| Source lines 1067, 1084, 1638, 1812 | Right of Appearance in Courts Act 62 of 1995 | Opaque statutory dependency. |
+| Source line 1516 | Constitution of the Republic of South Africa, 1996 | Express constitutional reference only; no external constitutional interpretation imported. |
+| Source lines 756, 2714–2715 | Electronic Communications and Transactions Act 25 of 2002 | Opaque dependency; electronic-message content is not imported from the Act. |
+| Source line 2138 | Divorce Act 70 of 1979 | Opaque statutory dependency. |
+| Source lines 2599–2607 | Road Accident Fund Act 56 of 1996 | Opaque statutory dependency. |
+| Source lines 4009, 4101, 4287, 4348, 6192 | Consumer Protection Act 68 of 2008 | Opaque statutory dependency. |
+| Source line 4449 | Insolvency Act 24 of 1936 | Opaque statutory dependency. |
+| Source lines 4967–4969 | Patents Act 57 of 1978 and Trade Marks Act 62 of 1963 | Opaque statutory dependencies. |
+| Source line 5854 | Justices of the Peace and Commissioners of Oaths Act 16 of 1963 | Opaque statutory dependency. |
+| Source line 5888 | Defence Act 44 of 1957 | Opaque statutory dependency. |
+| Source lines 5919, 5926 | Archives Act 6 of 1962 | Opaque statutory dependency. |
+| Source line 5947 | Prescription Act 68 of 1969, s 11(a)(ii) (Rule 66) | The Rule 66 model uses an opaque `prescriptionActSection11aIIAllowsExecution` proposition. Do not model the Act's test without its text in the permitted corpus. |
+| Source lines 6946–6948 | Supreme Court Amendment Act 85 of 1963 | Historical statutory reference only; no repeal/savings content beyond the supplied Rule 71 text is imported. |
+
+This is an initial cross-reference inventory from the supplied Rule transcription. It does not certify that every cross-reference has been mapped to a Rule predicate. The complete source-to-model disposition remains outstanding.
+
 ## Controls for subsequent work
 
 1. Before adding a source link, verify that the source is already present in the repository's Uniform Rules source documentation. A source appearing in an unrelated workstream document is not sufficient.
