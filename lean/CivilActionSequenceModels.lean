@@ -854,7 +854,7 @@ theorem rule21_non_personal_litigant_requires_both_signatures
 structure Rule22PleaDeadline where
   noticeToDefendDelivered : Prop
   declarationServed : Prop
-  combinedSummons : Prop
+  combinedSummons : Bool
   daysAfterTrigger : Nat
   pleaOrExceptionDelivered : Prop
 
@@ -905,14 +905,14 @@ def ValidRule23StrikeOut (s : Rule23StrikeOut) : Prop :=
       s.noticeWithinTenDays ∧ s.opportunityToRemoveWithinFifteenDays)) ∧
   (s.courtGrantsStrikeOut → s.applicantWillBePrejudicedIfNotGranted)
 
-theorem rule23_strike_out_requires_prejudice
+theorem rule23_sequence_strike_out_requires_prejudice
     (s : Rule23StrikeOut)
     (h : ValidRule23StrikeOut s)
     (hgranted : s.courtGrantsStrikeOut) :
     s.applicantWillBePrejudicedIfNotGranted :=
   h.2 hgranted
 
-theorem rule23_no_prejudice_precludes_grant_in_compliant_model
+theorem rule23_sequence_no_prejudice_precludes_grant_in_compliant_model
     (s : Rule23StrikeOut)
     (h : ValidRule23StrikeOut s)
     (hnoPrejudice : ¬ s.applicantWillBePrejudicedIfNotGranted) :
@@ -976,7 +976,7 @@ theorem rule25_further_pleading_uses_ten_day_period
 
 /-! ### Rule 26: automatic bar and the distinct five-day notice route -/
 
-structure Rule26AutomaticBar where
+structure Rule26PleadingBarFacts where
   replicationOrSubsequentPleading : Bool
   timeForPleadingExpired : Prop
   noticeToDeliverServed : Prop
@@ -984,7 +984,7 @@ structure Rule26AutomaticBar where
   pleadingStillNotDelivered : Prop
   furtherPeriodAgreed : Prop
 
-def Rule26IsBarred (b : Rule26AutomaticBar) : Prop :=
+def Rule26IsBarred (b : Rule26PleadingBarFacts) : Prop :=
   (b.replicationOrSubsequentPleading = true ∧ b.timeForPleadingExpired) ∨
   (b.replicationOrSubsequentPleading = false ∧ b.timeForPleadingExpired ∧
     b.noticeToDeliverServed ∧ b.fiveCountedDaysElapsed ∧
