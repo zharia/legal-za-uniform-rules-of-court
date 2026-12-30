@@ -32076,177 +32076,64 @@ example :
 
 /-! ## Rules 68A and 70 — intermediary allowances and taxation-notice regressions -/
 
+def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
+  { intermediaryNotFullTimeStateEmployee := True
+    intermediaryAppointedUnderSection37A1 := True
+    hoursOrPartAppearedInCourt := 0
+    dailyAppearanceFeeCents := 0
+    publicTransportUsed := False
+    leastExpensivePublicFareShortestRoute := False
+    privateTransportUsed := False
+    publicServiceMileageAllowanceApplied := False
+    engineCapacityWithin1551To1750Maximum := False
+    parkingOrTollClaimed := False
+    satisfactoryProofOfParkingOrToll := False
+    reasonableActualParkingOrTollExpense := False
+    residenceAndBusinessAtDifferentLocations := False
+    closerLocationUsedOrCourtDirectedAlternative := False
+    absenceHours := 0
+    publicServiceSubsistenceRateApplied := False
+    reasonableActualSubsistenceExpenses := False
+    corroborativeSubsistenceDocumentsProvided := False
+    fullAbsencePeriodClaimed := False
+    travelDistanceKilometres := 0
+    twentyFourHoursAllowedPerSixHundredKmOrPart := False
+    fareIncludesMealsAndAccommodation := False
+    subsistenceAllowanceClaimed := False }
+
 example : Rule68AAppearanceFeeCompliant
-    (let base : Rule68AIntermediaryAllowance :=
-      { intermediaryNotFullTimeStateEmployee := True
-        intermediaryAppointedUnderSection37A1 := True
-        hoursOrPartAppearedInCourt := 0
-        dailyAppearanceFeeCents := 0
-        publicTransportUsed := False
-        leastExpensivePublicFareShortestRoute := False
-        privateTransportUsed := False
-        publicServiceMileageAllowanceApplied := False
-        engineCapacityWithin1551To1750Maximum := False
-        parkingOrTollClaimed := False
-        satisfactoryProofOfParkingOrToll := False
-        reasonableActualParkingOrTollExpense := False
-        residenceAndBusinessAtDifferentLocations := False
-        closerLocationUsedOrCourtDirectedAlternative := False
-        absenceHours := 0
-        publicServiceSubsistenceRateApplied := False
-        reasonableActualSubsistenceExpenses := False
-        corroborativeSubsistenceDocumentsProvided := False
-        fullAbsencePeriodClaimed := False
-        travelDistanceKilometres := 0
-        twentyFourHoursAllowedPerSixHundredKmOrPart := False
-        fareIncludesMealsAndAccommodation := False
-        subsistenceAllowanceClaimed := False }; { base with hoursOrPartAppearedInCourt := 9
-                                      dailyAppearanceFeeCents := 168000 }) := by
+    ({ rule68ARegressionFixture with hoursOrPartAppearedInCourt := 9
+                                      dailyAppearanceFeeCents := 168000  }) := by
   simp [Rule68AAppearanceFeeCompliant]
 
 example : ¬ Rule68AAppearanceFeeCompliant
-    (let base : Rule68AIntermediaryAllowance :=
-      { intermediaryNotFullTimeStateEmployee := True
-        intermediaryAppointedUnderSection37A1 := True
-        hoursOrPartAppearedInCourt := 0
-        dailyAppearanceFeeCents := 0
-        publicTransportUsed := False
-        leastExpensivePublicFareShortestRoute := False
-        privateTransportUsed := False
-        publicServiceMileageAllowanceApplied := False
-        engineCapacityWithin1551To1750Maximum := False
-        parkingOrTollClaimed := False
-        satisfactoryProofOfParkingOrToll := False
-        reasonableActualParkingOrTollExpense := False
-        residenceAndBusinessAtDifferentLocations := False
-        closerLocationUsedOrCourtDirectedAlternative := False
-        absenceHours := 0
-        publicServiceSubsistenceRateApplied := False
-        reasonableActualSubsistenceExpenses := False
-        corroborativeSubsistenceDocumentsProvided := False
-        fullAbsencePeriodClaimed := False
-        travelDistanceKilometres := 0
-        twentyFourHoursAllowedPerSixHundredKmOrPart := False
-        fareIncludesMealsAndAccommodation := False
-        subsistenceAllowanceClaimed := False }; { base with hoursOrPartAppearedInCourt := 9
-                                      dailyAppearanceFeeCents := 189000 }) := by
+    ({ rule68ARegressionFixture with hoursOrPartAppearedInCourt := 9
+                                      dailyAppearanceFeeCents := 189000  }) := by
   simp [Rule68AAppearanceFeeCompliant]
 
 example : Rule68ATransportAllowanceCompliant
-    (let base : Rule68AIntermediaryAllowance :=
-      { intermediaryNotFullTimeStateEmployee := True
-        intermediaryAppointedUnderSection37A1 := True
-        hoursOrPartAppearedInCourt := 0
-        dailyAppearanceFeeCents := 0
-        publicTransportUsed := False
-        leastExpensivePublicFareShortestRoute := False
-        privateTransportUsed := False
-        publicServiceMileageAllowanceApplied := False
-        engineCapacityWithin1551To1750Maximum := False
-        parkingOrTollClaimed := False
-        satisfactoryProofOfParkingOrToll := False
-        reasonableActualParkingOrTollExpense := False
-        residenceAndBusinessAtDifferentLocations := False
-        closerLocationUsedOrCourtDirectedAlternative := False
-        absenceHours := 0
-        publicServiceSubsistenceRateApplied := False
-        reasonableActualSubsistenceExpenses := False
-        corroborativeSubsistenceDocumentsProvided := False
-        fullAbsencePeriodClaimed := False
-        travelDistanceKilometres := 0
-        twentyFourHoursAllowedPerSixHundredKmOrPart := False
-        fareIncludesMealsAndAccommodation := False
-        subsistenceAllowanceClaimed := False }; { base with publicTransportUsed := True
-                                      leastExpensivePublicFareShortestRoute := True }) := by
+    ({ rule68ARegressionFixture with publicTransportUsed := True
+                                      leastExpensivePublicFareShortestRoute := True  }) := by
   simp [Rule68ATransportAllowanceCompliant]
 
 example : ¬ Rule68ATransportAllowanceCompliant
-    (let base : Rule68AIntermediaryAllowance :=
-      { intermediaryNotFullTimeStateEmployee := True
-        intermediaryAppointedUnderSection37A1 := True
-        hoursOrPartAppearedInCourt := 0
-        dailyAppearanceFeeCents := 0
-        publicTransportUsed := False
-        leastExpensivePublicFareShortestRoute := False
-        privateTransportUsed := False
-        publicServiceMileageAllowanceApplied := False
-        engineCapacityWithin1551To1750Maximum := False
-        parkingOrTollClaimed := False
-        satisfactoryProofOfParkingOrToll := False
-        reasonableActualParkingOrTollExpense := False
-        residenceAndBusinessAtDifferentLocations := False
-        closerLocationUsedOrCourtDirectedAlternative := False
-        absenceHours := 0
-        publicServiceSubsistenceRateApplied := False
-        reasonableActualSubsistenceExpenses := False
-        corroborativeSubsistenceDocumentsProvided := False
-        fullAbsencePeriodClaimed := False
-        travelDistanceKilometres := 0
-        twentyFourHoursAllowedPerSixHundredKmOrPart := False
-        fareIncludesMealsAndAccommodation := False
-        subsistenceAllowanceClaimed := False }; { base with privateTransportUsed := True
+    ({ rule68ARegressionFixture with privateTransportUsed := True
                                       engineCapacityWithin1551To1750Maximum := True
-                                      publicServiceMileageAllowanceApplied := False }) := by
+                                      publicServiceMileageAllowanceApplied := False  }) := by
   simp [Rule68ATransportAllowanceCompliant]
 
 example : Rule68ASubsistenceAllowanceCompliant
-    (let base : Rule68AIntermediaryAllowance :=
-      { intermediaryNotFullTimeStateEmployee := True
-        intermediaryAppointedUnderSection37A1 := True
-        hoursOrPartAppearedInCourt := 0
-        dailyAppearanceFeeCents := 0
-        publicTransportUsed := False
-        leastExpensivePublicFareShortestRoute := False
-        privateTransportUsed := False
-        publicServiceMileageAllowanceApplied := False
-        engineCapacityWithin1551To1750Maximum := False
-        parkingOrTollClaimed := False
-        satisfactoryProofOfParkingOrToll := False
-        reasonableActualParkingOrTollExpense := False
-        residenceAndBusinessAtDifferentLocations := False
-        closerLocationUsedOrCourtDirectedAlternative := False
-        absenceHours := 0
-        publicServiceSubsistenceRateApplied := False
-        reasonableActualSubsistenceExpenses := False
-        corroborativeSubsistenceDocumentsProvided := False
-        fullAbsencePeriodClaimed := False
-        travelDistanceKilometres := 0
-        twentyFourHoursAllowedPerSixHundredKmOrPart := False
-        fareIncludesMealsAndAccommodation := False
-        subsistenceAllowanceClaimed := False }; { base with absenceHours := 24
+    ({ rule68ARegressionFixture with absenceHours := 24
                                       publicServiceSubsistenceRateApplied := True
                                       subsistenceAllowanceClaimed := True
                                       fullAbsencePeriodClaimed := True
-                                      twentyFourHoursAllowedPerSixHundredKmOrPart := True }) := by
+                                      twentyFourHoursAllowedPerSixHundredKmOrPart := True  }) := by
   simp [Rule68ASubsistenceAllowanceCompliant]
 
 example : ¬ Rule68ASubsistenceAllowanceCompliant
-    (let base : Rule68AIntermediaryAllowance :=
-      { intermediaryNotFullTimeStateEmployee := True
-        intermediaryAppointedUnderSection37A1 := True
-        hoursOrPartAppearedInCourt := 0
-        dailyAppearanceFeeCents := 0
-        publicTransportUsed := False
-        leastExpensivePublicFareShortestRoute := False
-        privateTransportUsed := False
-        publicServiceMileageAllowanceApplied := False
-        engineCapacityWithin1551To1750Maximum := False
-        parkingOrTollClaimed := False
-        satisfactoryProofOfParkingOrToll := False
-        reasonableActualParkingOrTollExpense := False
-        residenceAndBusinessAtDifferentLocations := False
-        closerLocationUsedOrCourtDirectedAlternative := False
-        absenceHours := 0
-        publicServiceSubsistenceRateApplied := False
-        reasonableActualSubsistenceExpenses := False
-        corroborativeSubsistenceDocumentsProvided := False
-        fullAbsencePeriodClaimed := False
-        travelDistanceKilometres := 0
-        twentyFourHoursAllowedPerSixHundredKmOrPart := False
-        fareIncludesMealsAndAccommodation := False
-        subsistenceAllowanceClaimed := False }; { base with absenceHours := 23
+    ({ rule68ARegressionFixture with absenceHours := 23
                                       reasonableActualSubsistenceExpenses := True
-                                      corroborativeSubsistenceDocumentsProvided := False }) := by
+                                      corroborativeSubsistenceDocumentsProvided := False  }) := by
   simp [Rule68ASubsistenceAllowanceCompliant]
 
 example : Rule70TaxationNoticeProcedureCompliant rule70TaxationNoticeFixture := by
