@@ -15595,21 +15595,8 @@ theorem rule65_foreign_commissioner_must_not_reside_in_republic
     (h : Rule65CommissionerEnrolmentCompliant c) :
     ¬ c.commissionerResidesWithinRepublic := h.2.2.2
 
-structure Rule66WritDuration where
-  writIssuedForJudgment : Prop
-  judgmentSatisfiedInFull : Prop
-  executionConsistentWithPrescriptionAct : Prop
-  writRenewed : Prop
-
-def Rule66WritRemainsExecutable (w : Rule66WritDuration) : Prop :=
-  w.writIssuedForJudgment ∧ ¬ w.judgmentSatisfiedInFull ∧
-    w.executionConsistentWithPrescriptionAct
-
-theorem rule66_writ_requires_no_renewal_before_full_satisfaction
-    (w : Rule66WritDuration)
-    (h : Rule66WritRemainsExecutable w) :
-    ¬ w.judgmentSatisfiedInFull ∧ w.executionConsistentWithPrescriptionAct :=
-  ⟨h.2.1, h.2.2⟩
+/- Rule 66's single canonical model and its opaque Prescription Act gate
+   are defined and tested in TrialAndRemedialModels.lean. -/
 
 inductive Rule67AScale where
   | A
