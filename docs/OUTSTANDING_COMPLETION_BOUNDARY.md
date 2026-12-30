@@ -1,3 +1,31 @@
+# Current execution checkpoint and binding instructions — 30 December 2026
+
+**Latest Lean-validated source head:** aec6f1560c652c5473a5b1de8a33b1615bd4456c. GitHub Actions [run #52666080242](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52666080242) passed the Lean build and unfinished-proof-placeholder guard. The run does not establish legal completeness.
+
+**Mandatory execution shape:** the owner has expressly prohibited one-Rule-at-a-time work. The project must proceed in integrated batches covering several related Rules per implementation/validation cycle. Never stop after formalising one Rule, never make a single Rule the response boundary, and never wait for the owner to repeat “continue”. Continue into the next coherent multi-Rule batch. Documentation and audit work must support, not replace, executable Lean implementation and meaningful tests. This requirement is now stated in repository-wide AGENTS.md.
+
+## Substantive work captured at the validated head
+
+- Rules 10–14: integrated party-procedure work covering joinder, consolidation, intervention, third-party procedure and entity proceedings.
+- Rules 16–18: integrated representation, amicus, summons and pleading work, followed by repairs to declaration-name collisions and theorem projections.
+- Rules 31–32: integrated rescission/default-judgment and summary-judgment models, including claim classification, evidential limits, hearing consequences, partial leave and costs.
+- Rule 37B: administrative archiving, registrar notice, the notice-period expiry condition, chambers extension and referral to Rule 37A, connected to executable Gregorian/court-day functions.
+
+The changes and exact commits are recorded chronologically in FORMALISATION_PROGRESS.md. Intermediate CI failures were not treated as successes; the corrected integrated head passed run #52666080242.
+
+## Evidence limitations and outstanding work
+
+- All Rules listed above remain **Partial**. No Rule is promoted to Complete by the new models or successful build.
+- docs/LEAN_MODEL_PROVENANCE.md still records the prior 3,849-declaration inventory. That figure is stale after the recent Lean additions. Regenerate the declaration/provenance inventory and exact-count guard from the live tree; do not repeat 3,849 as a current total.
+- No fresh provenance/Pages source-consistency result is claimed for the validated head.
+- Complete source-to-predicate traceability, field-specific positive/negative/countermodel and deadline-boundary tests, amendment/version reconciliation, permitted-source verification and independent review remain outstanding across the project.
+- Source restriction remains absolute: use only Uniform-Rules-of-Court.md and the repository's existing source documentation for the Uniform Rules. External cases, commentary, legislation, search results or other materials may not be imported as premises or validation evidence unless already included directly in that documentation. An external cross-reference may remain an opaque dependency.
+- A source gap blocks only the proposition/version it affects. Continue other unblocked Rules in the same integrated batch.
+
+**Next action:** proceed with a broad, coherent multi-Rule Lean implementation tranche, update the affected matrix/audit/provenance entries, run the integrated build and configured guards, repair any failures, and record the exact validated commit. Do not revert to serial one-Rule delivery.
+
+---
+
 # Outstanding completion boundary — evidence and disposition
 
 **Audit date:** 30 December 2026 (live provenance inventory: 3,849 declarations across eight Lean modules and 344 module/section groups; 323 groups have explicit Rule/Gazette/document source links; all 91 Rule identifiers have at least one targeted model; exhaustive semantic completion remains open)
