@@ -70,7 +70,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 45 | Execution – General and movables | 3928 | Expanded partial Rule45 model; garnishee dispute/cost/disposal and sale/CPA edge witnesses added; GN R.5560/2024 official Gazette pp.19–22 and English page images checked; full crosswalk in `docs/GN_R5560_2024_RULE45_RECONCILIATION.md` |
 | 45A | Suspension of orders by the court | 4178 | Partial Rule45A suspension model; GN R.1157/2020 |
 | 46 | Execution – Immovable property | 4187 | Expanded partial Rule46 model; GN R.5560/2024 official Gazette pp.22–23 and Form21 pp.24–25 image-checked; GN R.3397/2023 official PDF located for Rule46(1)(b); full crosswalk in `docs/GN_R5560_2024_RULE46_RECONCILIATION.md` |
-| 46A | Execution against residential immovable property | 4491 | Partial Rule46A residential execution safeguards model |
+| 46A | Execution against residential immovable property | 4491 | Partial Rule46A safeguards model; adversarial primary-residence, reserve-price and condonation witnesses added |
 | 47 | Security for costs | 4690 | Corrected partial Rule47 security model; Rule47A exemption remains separate; clause crosswalk in docs/RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md |
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial legal-aid security exemption model |
 | 48 | Review of taxation | 4723 | Expanded partial Rule48 taxation review model |
