@@ -1,9 +1,9 @@
 # Completion milestone plan: full Rules, Schedules and independent audit
 
-**Baseline:** 19 December 2026  
+**Baseline:** 30 December 2026  
 **Scope:** all 91 canonical Rule identifiers (including lettered Rules), all Schedules and active/historical forms, the 1965–2026 amendment history, all nine High Court Divisions and applicable seats, ontology, Lean models, public guide and release evidence.
 
-This plan separates the **initial completion work** from a later, comprehensive audit of **everything already in the repository and everything completed during the initial phase**. The audit starts only after the initial completion candidate is frozen. It is not satisfied by rerunning CI or reviewing only recent commits.
+This plan separates the **initial completion work** from a later, comprehensive audit of **everything already in the repository and everything completed during the initial phase**. The audit starts only after the initial completion candidate is frozen. It is not satisfied by rerunning CI or reviewing only recent commits. All phases are subject to `docs/UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md`: only source materials already included directly in the repository's Uniform Rules source documentation may support Rule semantics or source proof. Do not retrieve, cite or rely on outside judgments, commentary, legislation, directives or web material to fill a gap; record the gap and proceed with unaffected Rules.
 
 ## Completion principles
 
@@ -22,7 +22,7 @@ This plan separates the **initial completion work** from a later, comprehensive 
 
 **Deliverables:** [canonical completion matrix](MASTER_COMPLETION_MATRIX.md); [High Court seat register](HIGH_COURT_SEAT_REGISTER.md); [section 7 circuit-court register](CIRCUIT_COURT_REGISTER.md); [older tariff source reconciliation](OLDER_TARIFF_SOURCE_RECONCILIATION.md); source-gap register; stable Rule/form/instrument/Division inventory; baseline SHA. The matrix is the object-level index; specialist registers remain evidence records.
 
-**Exit:** every in-scope object has a stable inventory identity and working-source/model/test disposition; known seats and circuit leads are classified without conflation; material source/version blockers are visible; live tree and evidence links are reconciled and a baseline SHA is frozen. Exhaustive instrument-impact proof, circuit Gazette research and page-image audits are not M0 gates: they remain scoped work in M6/M7 and the later independent audit.
+**Exit:** every in-scope Rule, form and amendment record has a stable identity and working-source/model/test disposition; material source/version blockers within the permitted source corpus are visible; live tree and evidence links are reconciled and a baseline SHA is frozen. Seat and circuit registers remain separate administrative inventories and are not authority for national Rule semantics. Exhaustive instrument-impact proof, circuit Gazette research and page-image audits are not M0 gates: they remain scoped work in M6/M7 and the later independent audit.
 
 ## Formalisation-first execution rule
 
@@ -54,25 +54,25 @@ Cover every remaining Rule and lettered provision, including curatorship, interp
 
 ## M5 — All Schedules and forms
 
-Cover every First and Second Schedule provision, all 38 active forms, historical versions, notices, certificates and tariffs. Compare every active form line-by-line with primary Gazette page images, including footnotes and layout-sensitive fields. Complete schemas (types, requiredness, conditionality, allowed values and cross-field validation), exhaustive governing-Rule links and historical version selection.
+Cover every First and Second Schedule provision and all 38 active forms using only form/source materials already included directly in the repository's Uniform Rules source documentation. Compare every available form image/text within that corpus, including footnotes and layout-sensitive fields. Complete schemas (types, requiredness, conditionality, allowed values and cross-field validation), governing-Rule links and historical version selection. If the controlling form or source image is absent from the permitted corpus, record a gap; do not retrieve an outside substitute.
 
 **Exit:** 38/38 active forms have documented primary-source comparison and complete schema/traceability disposition; any legal discrepancy has a named disposition and cannot be concealed by an inventory count.
 
 ## M6 — Amendment and historical-law reconstruction
 
-Verify every chronology instrument against primary Gazette evidence. Prioritise the five older tariff instruments still supported only by secondary-source attribution. Record notice/publication date separately from commencement; map every impact to exact subrules, paragraphs, forms and tariff items. Reconstruct substitutions, insertions, deletions, savings, transitional provisions and historical text selection. Add source-to-model fidelity regressions.
+Reconcile every chronology entry and Rule-level impact only against source instruments already included directly in the repository's Uniform Rules source documentation. Do not fetch additional Gazette copies or use secondary-source attribution to prove an operative effect. Prioritise source gaps, including older tariff instruments whose exact impact is not established by the permitted corpus. Record publication separately from commencement where documented; map supported impacts to exact subrules, paragraphs, forms and tariff items. Preserve unknown substitutions, savings, transitions and historical text as unresolved. Add source-to-model fidelity regressions only for supported claims.
 
 **Exit:** every instrument has a source-backed impact/date disposition. No historical version is offered for dates the repository cannot substantiate.
 
 ## M7 — Division directives and local calendars
 
-Cover all nine Divisions and applicable seats: practice directions/manuals, subsidiary notices, circulars, local forms, Court Online rollout, sitting/recess calendars and deadline conventions. Retrieve and page-check current texts, compare replacements with prior directions, record scope/seat/case class/commencement, and model only evidenced local overrides. Close the known Western Cape comparison, Gauteng subsidiary, Northern Cape, North West and other inventory gaps.
+This is a separate administrative workstream, not a source authority for national Uniform Rules semantics. Do not use local Division directives, judgments, practice notes or calendars to fill or interpret a Rule. For the present Rule-by-Rule completion, record any local dependency as out-of-scope or opaque unless the relevant source is already included directly in the permitted Uniform Rules source documentation. Local-source collection remains separate and cannot block unaffected national Rule formalisation.
 
 **Exit:** every Division and in-scope seat has an explicit current-source disposition; absence of a located source is recorded as a gap, not as proof no local direction exists.
 
 ## M8 — Integrated ontology and cross-system assurance
 
-Reconcile actors, concepts, events, documents, remedies, deadlines and state transitions across all Rules, forms, amendments and local directives. Complete Rule-to-Rule, Rule-to-form, Rule-to-directive and source-to-predicate traceability. Find orphaned/duplicated concepts, stale labels, contradictions and missing links. Add positive/negative cross-Rule, service, filing, deadline, discretion, version and seat-selection tests. Ensure public procedural journeys reflect the source model without erasing exceptions.
+Reconcile actors, concepts, events, documents, remedies, deadlines and state transitions across all Rules and the forms/amendments already in the permitted source corpus. Complete Rule-to-Rule, Rule-to-form and source-to-predicate traceability. Do not use local directives or outside sources as Rule premises. Find orphaned/duplicated concepts, stale labels, contradictions and missing links. Add positive/negative cross-Rule, service, filing, deadline, discretion and version tests. Ensure public procedural journeys reflect the source model without erasing exceptions.
 
 **Exit:** every concept/reference has a disposition; no unexplained orphan or contradictory operative model remains.
 
@@ -88,7 +88,7 @@ Bring README, public guide, source notes, technical docs, formalisation register
 
 ## A1 — Independent primary-source and version audit
 
-Re-open every operative Rule, Schedule, form, amendment and local directive. Independently verify text, page images, publication/commencement, supersession, savings, transition and historical version selection.
+Re-open every operative Rule, Schedule, form and amendment record. Independently reconcile text, page images, publication/commencement, supersession, savings, transition and historical version selection using only the source corpus already included directly in the repository's Uniform Rules source documentation. No outside source may be introduced during the audit.
 
 **Pass:** no unsupported operative text/date/source claim; every conflict or unavailable source is explicit.
 
@@ -112,7 +112,7 @@ Independently compare active and historical forms to source images; verify schem
 
 ## A5 — Local procedure and calendar audit
 
-Independently verify Division/seat scope, directive currency, precedence, Court Online dates, calendars and deadline adjustments. Test date, seat, case type and event selection, including overlaps/conflicts with national Rules.
+This is outside the national Rule source-proof boundary. Do not import local directives or judgments into the Rule audit. Any separate local-procedure audit must be explicitly segregated and cannot alter Rule semantics or source-completion status.
 
 **Pass:** no local rule is applied outside its scope or omitted where an authoritative source establishes applicability.
 
@@ -124,7 +124,7 @@ Inspect every public page, navigation path, Rule/form page, search, procedural j
 
 ## A7 — Independent South African practitioner review
 
-Provide the frozen evidence pack to a suitably qualified independent High Court practitioner and relevant specialists. Obtain written review of interpretation, legal hierarchy, local practice and usability. Record each finding, severity, affected artefact, disposition and correction evidence.
+Provide the frozen evidence pack to a suitably qualified independent High Court practitioner. The reviewer is bound by the same source restriction and may use only materials already included directly in the repository's Uniform Rules source documentation. No case law, commentary, outside legislation, directives or web research may be introduced as premises or validation evidence. Record each finding, severity, affected artefact, disposition and correction evidence.
 
 **Pass:** all findings are closed or accepted with documented reasons; any unresolved material finding blocks release. Reviewer identity/qualifications/date are recorded with consent.
 
