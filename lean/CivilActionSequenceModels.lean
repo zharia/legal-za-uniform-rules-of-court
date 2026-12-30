@@ -1608,4 +1608,116 @@ theorem rule33_separate_determination_requires_conveniently_separable_question
     q.questionOfLawOrFactIdentified ∧ q.convenientlySeparable :=
   h hordered
 
+
+/-! ## Rule 35/36 admission-response regression fixtures
+
+These fixtures keep the legally distinct outcomes separate: admission,
+silence through the response period, and express non-admission.
+-/
+
+example : Rule35DocumentAdmissionEffect
+    ({ admissionNoticeDelivered := True
+       daysAfterNotice := 10
+       response := .noResponseWithinTenDays
+       documentTreatedAsAdmitted := False
+       noticeGiverMayProduceWithoutFurtherProof := True
+       documentMustBeProvedAtHearing := False
+       courtMayOrderCostsOfProofAgainstRecipient := False } : Rule35DocumentAdmission) := by
+  simp [Rule35DocumentAdmissionEffect]
+
+example : ¬ Rule35DocumentAdmissionEffect
+    ({ admissionNoticeDelivered := True
+       daysAfterNotice := 9
+       response := .noResponseWithinTenDays
+       documentTreatedAsAdmitted := False
+       noticeGiverMayProduceWithoutFurtherProof := True
+       documentMustBeProvedAtHearing := False
+       courtMayOrderCostsOfProofAgainstRecipient := False } : Rule35DocumentAdmission) := by
+  simp [Rule35DocumentAdmissionEffect]
+
+example : Rule35DocumentAdmissionEffect
+    ({ admissionNoticeDelivered := True
+       daysAfterNotice := 10
+       response := .expresslyNotAdmitted
+       documentTreatedAsAdmitted := False
+       noticeGiverMayProduceWithoutFurtherProof := False
+       documentMustBeProvedAtHearing := True
+       courtMayOrderCostsOfProofAgainstRecipient := True } : Rule35DocumentAdmission) := by
+  simp [Rule35DocumentAdmissionEffect]
+
+example : ¬ Rule35DocumentAdmissionEffect
+    ({ admissionNoticeDelivered := True
+       daysAfterNotice := 10
+       response := .expresslyNotAdmitted
+       documentTreatedAsAdmitted := False
+       noticeGiverMayProduceWithoutFurtherProof := True
+       documentMustBeProvedAtHearing := False
+       courtMayOrderCostsOfProofAgainstRecipient := False } : Rule35DocumentAdmission) := by
+  simp [Rule35DocumentAdmissionEffect]
+
+example : Rule36PlanAdmissionEffect
+    ({ pleadingsClosed := True
+       daysAfterCloseToNotice := 60
+       noticeDelivered := True
+       inspectionOffered := True
+       daysAfterNoticeToAdmit := 10
+       response := .noResponseWithinTenDays
+       planTreatedAsAdmitted := False
+       admissibleOnMereProduction := True
+       mayBeProvedAtHearing := False
+       courtMayOrderCostsOfProofAgainstRecipient := False } : Rule36PlanAdmission) := by
+  simp [Rule36PlanAdmissionEffect]
+
+example : ¬ Rule36PlanAdmissionEffect
+    ({ pleadingsClosed := True
+       daysAfterCloseToNotice := 61
+       noticeDelivered := True
+       inspectionOffered := True
+       daysAfterNoticeToAdmit := 10
+       response := .noResponseWithinTenDays
+       planTreatedAsAdmitted := False
+       admissibleOnMereProduction := True
+       mayBeProvedAtHearing := False
+       courtMayOrderCostsOfProofAgainstRecipient := False } : Rule36PlanAdmission) := by
+  simp [Rule36PlanAdmissionEffect]
+
+example : ¬ Rule36PlanAdmissionEffect
+    ({ pleadingsClosed := True
+       daysAfterCloseToNotice := 60
+       noticeDelivered := True
+       inspectionOffered := True
+       daysAfterNoticeToAdmit := 9
+       response := .noResponseWithinTenDays
+       planTreatedAsAdmitted := False
+       admissibleOnMereProduction := True
+       mayBeProvedAtHearing := False
+       courtMayOrderCostsOfProofAgainstRecipient := False } : Rule36PlanAdmission) := by
+  simp [Rule36PlanAdmissionEffect]
+
+example : Rule36PlanAdmissionEffect
+    ({ pleadingsClosed := True
+       daysAfterCloseToNotice := 60
+       noticeDelivered := True
+       inspectionOffered := True
+       daysAfterNoticeToAdmit := 10
+       response := .expresslyNotAdmitted
+       planTreatedAsAdmitted := False
+       admissibleOnMereProduction := False
+       mayBeProvedAtHearing := True
+       courtMayOrderCostsOfProofAgainstRecipient := True } : Rule36PlanAdmission) := by
+  simp [Rule36PlanAdmissionEffect]
+
+example : ¬ Rule36PlanAdmissionEffect
+    ({ pleadingsClosed := True
+       daysAfterCloseToNotice := 60
+       noticeDelivered := True
+       inspectionOffered := True
+       daysAfterNoticeToAdmit := 10
+       response := .expresslyNotAdmitted
+       planTreatedAsAdmitted := False
+       admissibleOnMereProduction := True
+       mayBeProvedAtHearing := False
+       courtMayOrderCostsOfProofAgainstRecipient := False } : Rule36PlanAdmission) := by
+  simp [Rule36PlanAdmissionEffect]
+
 end SouthAfricanUniformRules
