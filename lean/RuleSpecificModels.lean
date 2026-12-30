@@ -32176,4 +32176,215 @@ example : ¬ Rule70TaxationNoticeProcedureCompliant
       writOrPostWritBill := True } := by
   simp [Rule70TaxationNoticeProcedureCompliant, rule70TaxationNoticeFixture]
 
+
+/-! ## Rules 53 and 57A — integrated procedure regression tranche
+    All propositions are grounded in the supplied Rules text and the
+    GN R.6975/2025 Rule 53 overlay already documented in this repository.
+    The POCA provisions referenced by Rule 57A remain opaque dependencies. -/
+
+def rule53ReviewProcedureFixture : Rule53ReviewProcedure2026 where
+  decisionOrProceedingsIdentified := True
+  supportingAffidavitSetsOutGroundsFactsAndCircumstances := True
+  registrarMadeRecordAvailable := False
+  applicantAmendsNoticeOrSupportingAffidavit := False
+  daysFromRecordAvailabilityToAmendment := 0
+  amendmentNoticeAndAccompanyingAffidavitDelivered := False
+  opponentDesiresToOppose := False
+  oppositionNoticeTrigger := .originalNotice
+  daysFromOppositionTriggerReceiptToOppositionNotice := 0
+  oppositionNoticeDeliveredToApplicant := False
+  opponentAppointedPhysicalAddressWithin25Km := False
+  opponentEmailAddressAvailable := False
+  opponentAppointedEmailAddressWhenAvailable := False
+  opponentPostalOrFaxAddressAvailable := False
+  opponentStatedPostalOrFaxAddressWhenAvailable := False
+  opponentDesiresToDeliverAnsweringAffidavit := False
+  daysFromExpiryOfSubrule4WindowToAnsweringAffidavit := 0
+  answeringAffidavitDelivered := False
+  answeringAffidavitServedOnApplicant := False
+  applicantDeliversReplyingAffidavit := False
+  daysFromAnsweringAffidavitServiceToReply := 0
+  courtPermitsFurtherAffidavits := False
+  furtherAffidavitDelivered := False
+  reviewProceedingsSetDown := False
+  rule6SetDownProcedureAppliedMutatisMutandis := False
+  rule6SetDownProcedure :=
+    { route := .unopposedApplication
+      unopposedSetDownNoticeBeforeNoonOnCourtDayButOneBeforeHearing := False
+      applicantAppliedForAllocationWithinFiveDays := False
+      applicantFailedToApplyWithinApplicableWindow := False
+      respondentAppliedImmediatelyAfterExpiry := False
+      registrarAllocatedHearingDate := False
+      writtenNoticeOfAllocatedDateGivenToOppositePartyWithinFiveDays := False }
+
+example : ValidRule53ReviewProcedure2026 rule53ReviewProcedureFixture := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      applicantAmendsNoticeOrSupportingAffidavit := True
+      registrarMadeRecordAvailable := True
+      daysFromRecordAvailabilityToAmendment := 10
+      amendmentNoticeAndAccompanyingAffidavitDelivered := True } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ¬ ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      applicantAmendsNoticeOrSupportingAffidavit := True
+      registrarMadeRecordAvailable := True
+      daysFromRecordAvailabilityToAmendment := 11
+      amendmentNoticeAndAccompanyingAffidavitDelivered := True } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      opponentDesiresToOppose := True
+      oppositionNoticeTrigger := .amendedNotice
+      daysFromOppositionTriggerReceiptToOppositionNotice := 15
+      oppositionNoticeDeliveredToApplicant := True
+      opponentAppointedPhysicalAddressWithin25Km := True
+      opponentEmailAddressAvailable := True
+      opponentAppointedEmailAddressWhenAvailable := True
+      opponentPostalOrFaxAddressAvailable := True
+      opponentStatedPostalOrFaxAddressWhenAvailable := True } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ¬ ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      opponentDesiresToOppose := True
+      daysFromOppositionTriggerReceiptToOppositionNotice := 15
+      oppositionNoticeDeliveredToApplicant := True
+      opponentAppointedPhysicalAddressWithin25Km := True
+      opponentEmailAddressAvailable := True
+      opponentAppointedEmailAddressWhenAvailable := False } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      opponentDesiresToOppose := True
+      daysFromOppositionTriggerReceiptToOppositionNotice := 15
+      oppositionNoticeDeliveredToApplicant := True
+      opponentAppointedPhysicalAddressWithin25Km := True
+      opponentDesiresToDeliverAnsweringAffidavit := True
+      daysFromExpiryOfSubrule4WindowToAnsweringAffidavit := 30
+      answeringAffidavitDelivered := True } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ¬ ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      opponentDesiresToOppose := True
+      daysFromOppositionTriggerReceiptToOppositionNotice := 15
+      oppositionNoticeDeliveredToApplicant := True
+      opponentAppointedPhysicalAddressWithin25Km := True
+      opponentDesiresToDeliverAnsweringAffidavit := True
+      daysFromExpiryOfSubrule4WindowToAnsweringAffidavit := 31
+      answeringAffidavitDelivered := True } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      applicantDeliversReplyingAffidavit := True
+      answeringAffidavitServedOnApplicant := True
+      daysFromAnsweringAffidavitServiceToReply := 10 } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ¬ ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      applicantDeliversReplyingAffidavit := True
+      answeringAffidavitServedOnApplicant := True
+      daysFromAnsweringAffidavitServiceToReply := 11 } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      courtPermitsFurtherAffidavits := True
+      furtherAffidavitDelivered := True } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ¬ ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      furtherAffidavitDelivered := True
+      courtPermitsFurtherAffidavits := False } := by
+  simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
+
+example : ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      reviewProceedingsSetDown := True
+      rule6SetDownProcedureAppliedMutatisMutandis := True
+      rule6SetDownProcedure :=
+        { route := .unopposedApplication
+          unopposedSetDownNoticeBeforeNoonOnCourtDayButOneBeforeHearing := True
+          applicantAppliedForAllocationWithinFiveDays := False
+          applicantFailedToApplyWithinApplicableWindow := False
+          respondentAppliedImmediatelyAfterExpiry := False
+          registrarAllocatedHearingDate := True
+          writtenNoticeOfAllocatedDateGivenToOppositePartyWithinFiveDays := True } } := by
+  simp [ValidRule53ReviewProcedure2026, ValidRule6SetDownProcedure2026,
+    rule53ReviewProcedureFixture]
+
+example : ¬ ValidRule53ReviewProcedure2026
+    { rule53ReviewProcedureFixture with
+      reviewProceedingsSetDown := True
+      rule6SetDownProcedureAppliedMutatisMutandis := True
+      rule6SetDownProcedure :=
+        { route := .unopposedApplication
+          unopposedSetDownNoticeBeforeNoonOnCourtDayButOneBeforeHearing := False
+          applicantAppliedForAllocationWithinFiveDays := False
+          applicantFailedToApplyWithinApplicableWindow := False
+          respondentAppliedImmediatelyAfterExpiry := False
+          registrarAllocatedHearingDate := False
+          writtenNoticeOfAllocatedDateGivenToOppositePartyWithinFiveDays := False } } := by
+  simp [ValidRule53ReviewProcedure2026, ValidRule6SetDownProcedure2026,
+    rule53ReviewProcedureFixture]
+
+def rule57APOCAApplicationFixture : Rule57APOCAApplication where
+  applicationUnderPOCASections28_30_2Or47ReadWith42 := True
+  appointmentVariationRescissionOrDischarge := True
+  broughtUnderRule6AndFirstScheduleForms := True
+  curatorAppointmentMayBeCombinedWithPreservationOrRestraintRelief := False
+  interlocutoryOrderNeeded := False
+  interlocutoryApplicationOnRule6_11Notice := False
+  statutoryProvisionIdentified := True
+  groundsAndCuratorFunctionsParticularised := True
+  affectedPersonAndPropertyIdentified := True
+  curatorIdentityPowersAndDutiesParticularised := True
+  dischargeVariationOrRescissionGroundsParticularised := True
+  draftOrderAttached := True
+  courtConfirmsOrVariesCuratorPowers := False
+  courtMayDirectServiceJoinderOrFurtherEvidence := False
+
+example : Rule57APOCAApplicationCompliant rule57APOCAApplicationFixture := by
+  simp [Rule57APOCAApplicationCompliant, rule57APOCAApplicationFixture]
+
+example : Rule57AInterlocutoryApplicationCompliant
+    rule57APOCAApplicationFixture := by
+  simp [Rule57AInterlocutoryApplicationCompliant, rule57APOCAApplicationFixture]
+
+example : Rule57APOCAApplicationCompliant
+    { rule57APOCAApplicationFixture with
+      curatorAppointmentMayBeCombinedWithPreservationOrRestraintRelief := False } := by
+  simp [Rule57APOCAApplicationCompliant, rule57APOCAApplicationFixture]
+
+example : ¬ Rule57APOCAApplicationCompliant
+    { rule57APOCAApplicationFixture with
+      statutoryProvisionIdentified := False } := by
+  simp [Rule57APOCAApplicationCompliant, rule57APOCAApplicationFixture]
+
+example : ¬ Rule57APOCAApplicationCompliant
+    { rule57APOCAApplicationFixture with
+      draftOrderAttached := False } := by
+  simp [Rule57APOCAApplicationCompliant, rule57APOCAApplicationFixture]
+
+example : Rule57AInterlocutoryApplicationCompliant
+    { rule57APOCAApplicationFixture with
+      interlocutoryOrderNeeded := True
+      interlocutoryApplicationOnRule6_11Notice := True } := by
+  simp [Rule57AInterlocutoryApplicationCompliant, rule57APOCAApplicationFixture]
+
+example : ¬ Rule57AInterlocutoryApplicationCompliant
+    { rule57APOCAApplicationFixture with
+      interlocutoryOrderNeeded := True
+      interlocutoryApplicationOnRule6_11Notice := False } := by
+  simp [Rule57AInterlocutoryApplicationCompliant, rule57APOCAApplicationFixture]
+
 end SouthAfricanUniformRules
