@@ -3567,7 +3567,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination (L10834)
 **Proof boundary:** captures Form 16 witness subpoenas, four-person limit, sheriff service, Form 16A production, ten-day production/whereabouts, five-day party notification, privilege routes, oral/affidavit evidence cross-examination restriction, commissions and audiovisual-link requirements. All procedural conditions for commission records and evidence handling remain partial.
 ### lean/RuleSpecificModels.lean — Rule 40 — legal assistance to indigent litigants
-**Declarations:** 8  
+**Declarations:** 14  
 **Rule/source references:** [Rule 40, Uniform Rules of Court, source transcription lines 3569–3659](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3569-L3659).
 - structure Rule40IndigentApplication (L10860)
 - def Rule40ApplicationEligible (L10884)
@@ -3577,7 +3577,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule40FreeProcessAndControl (L10903)
 - theorem rule40_indigent_status_requires_natural_person_and_no_legal_aid (L10910)
 - theorem rule40_continuation_requires_changed_circumstances_and_notice (L10915)
-**Proof boundary:** captures natural-person/no-legal-aid eligibility, continuing-application changed-circumstance and notice route, financial affidavit/property threshold, practitioner means/merits inquiry, gratuitous representation, certificate of probabilis causa, free process, indigent-document heading, roster/rotation and judge-leave control. Court review, opponent remedies, costs distribution and all edge cases remain incomplete.
+- structure Rule40OpponentChallenge (L10938)
+- def Rule40OpponentChallengeCompliant (L10945)
+- theorem rule40_opponent_remedy_requires_application_on_notice (L10950)
+- structure Rule40CostsDistribution (L10958)
+- def Rule40CostsDistributionCompliant (L10966)
+- theorem rule40_costs_distribution_prioritises_sheriff_then_taxed_practitioner_fees (L10974)
+**Proof boundary:** captures natural-person/no-legal-aid eligibility, continuing-application changed-circumstance and notice route, financial affidavit/property threshold, practitioner means/merits inquiry, gratuitous representation, certificate of probabilis causa, free process, indigent-document heading, roster/rotation and judge-leave control. Opponent remedies are now explicitly represented as an on-notice challenge with court-discretion outcome; costs distribution now captures optional inclusion of fees/disbursements, sheriff-first priority, taxed practitioner fees next and pro-rata allocation where necessary. Detailed adversarial conditions, remaining costs edge cases and complete source/version review remain open.
 ### lean/RuleSpecificModels.lean — Rule 41 — withdrawal, abandonment and settlement
 **Declarations:** 10  
 **Rule/source references:** [Rule 41, Uniform Rules of Court, source transcription lines 3660–3694](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3660-L3694).
