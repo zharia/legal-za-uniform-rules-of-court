@@ -14787,6 +14787,113 @@ def Rule57ReleaseCourtPowersAvailable (a : Rule57CuratorshipApplication) : Prop 
     a.courtMayPostponeIndefinitely ∧
     a.courtMayMakeCostsOrOtherOrder
 
+/- Rule 57(4): dispensation requires cause shown and a reason. -/
+structure Rule57HearingDispensation where
+  courtDispensesWithAnyRuleRequirement : Prop
+  causeShownForDispensation : Prop
+  urgencySpecialCircumstancesOrOtherReason : Prop
+
+def Rule57HearingDispensationCompliant
+    (d : Rule57HearingDispensation) : Prop :=
+  d.courtDispensesWithAnyRuleRequirement →
+    (d.causeShownForDispensation ∧ d.urgencySpecialCircumstancesOrOtherReason)
+
+/- Rule 57(8): report receipt and notice precede set-down; patient notice
+   follows only if the curator considers it advisable. -/
+structure Rule57FinalHearingSetDown where
+  masterReportReceivedByApplicant : Prop
+  applicantPlacesMatterOnRoll : Prop
+  noticeGivenToCuratorAdLitem : Prop
+  curatorConsidersInformingPatientAdvisable : Prop
+  curatorInformsPatient : Prop
+
+def Rule57FinalHearingSetDownCompliant
+    (s : Rule57FinalHearingSetDown) : Prop :=
+  (s.applicantPlacesMatterOnRoll →
+    (s.masterReportReceivedByApplicant ∧ s.noticeGivenToCuratorAdLitem)) ∧
+  (s.curatorConsidersInformingPatientAdvisable → s.curatorInformsPatient)
+
+/- Rule 57(9): only attendance/information actually required by the court
+   activates the corresponding compliance duty. -/
+structure Rule57HearingAttendance where
+  courtRequiresApplicantAttendanceOrInformation : Prop
+  applicantAttendsOrProvidesInformation : Prop
+  courtRequiresPatientAttendanceOrInformation : Prop
+  patientAttendsOrProvidesInformation : Prop
+  courtRequiresOtherPersonsAttendanceOrInformation : Prop
+  otherPersonsAttendOrProvideInformation : Prop
+
+def Rule57HearingAttendanceCompliant
+    (h : Rule57HearingAttendance) : Prop :=
+  (h.courtRequiresApplicantAttendanceOrInformation →
+    h.applicantAttendsOrProvidesInformation) ∧
+  (h.courtRequiresPatientAttendanceOrInformation →
+    h.patientAttendsOrProvidesInformation) ∧
+  (h.courtRequiresOtherPersonsAttendanceOrInformation →
+    h.otherPersonsAttendOrProvideInformation)
+
+/- Rule 57(10): the court considers the application and both reports,
+   considers further evidence if adduced, and charges costs to assets only
+   where it deems that fit. -/
+structure Rule57FinalOrder where
+  applicationConsidered : Prop
+  curatorAdLitemReportConsidered : Prop
+  masterReportConsidered : Prop
+  furtherInformationOrEvidenceAdduced : Prop
+  furtherInformationOrEvidenceConsidered : Prop
+  courtDirectsServiceOfApplicationOnPatient : Prop
+  courtDeclaresPatientUnsoundAndIncapable : Prop
+  courtAppointsSuitableCuratorToPersonPropertyOrBoth : Prop
+  courtDismissesApplication : Prop
+  courtMakesOtherFitOrder : Prop
+  courtOrdersCostsFromPatientAssets : Prop
+  courtDeemsCostsFromPatientAssetsFit : Prop
+
+def Rule57FinalOrderCompliant (o : Rule57FinalOrder) : Prop :=
+  o.applicationConsidered ∧ o.curatorAdLitemReportConsidered ∧
+    o.masterReportConsidered ∧
+    (o.furtherInformationOrEvidenceAdduced →
+      o.furtherInformationOrEvidenceConsidered) ∧
+    (o.courtOrdersCostsFromPatientAssets →
+      o.courtDeemsCostsFromPatientAssetsFit) ∧
+    (o.courtDirectsServiceOfApplicationOnPatient ∨
+      o.courtDeclaresPatientUnsoundAndIncapable ∨
+      o.courtAppointsSuitableCuratorToPersonPropertyOrBoth ∨
+      o.courtDismissesApplication ∨ o.courtMakesOtherFitOrder)
+
+/- Rule 57(11): each separate appointment must independently satisfy the
+   Rule's requirements. -/
+structure Rule57SeparateCuratorAppointments where
+  separateCuratorsAppointedToPersonAndProperty : Prop
+  personCuratorRequirementsComplied : Prop
+  propertyCuratorRequirementsComplied : Prop
+
+def Rule57SeparateCuratorAppointmentsCompliant
+    (a : Rule57SeparateCuratorAppointments) : Prop :=
+  a.separateCuratorsAppointedToPersonAndProperty →
+    (a.personCuratorRequirementsComplied ∧
+      a.propertyCuratorRequirementsComplied)
+
+/- Rule 57(14)–(15): notice to both curator and Master, at least 15 days;
+   the Master reports without delay and comments for the court. -/
+structure Rule57ReleaseNoticeAndMasterReport where
+  patientPreviouslyDeclaredUnsoundAndCuratorAppointed : Prop
+  patientSeeksDeclarationOfCapacityOrReleaseFromCuratorship : Prop
+  noticeServedOnCurator : Prop
+  noticeServedOnMaster : Prop
+  daysNoticeToCuratorAndMaster : Nat
+  masterReportsWithoutDelay : Prop
+  masterCommentsForCourt : Prop
+
+def Rule57ReleaseNoticeAndMasterReportCompliant
+    (r : Rule57ReleaseNoticeAndMasterReport) : Prop :=
+  r.patientPreviouslyDeclaredUnsoundAndCuratorAppointed ∧
+    r.patientSeeksDeclarationOfCapacityOrReleaseFromCuratorship ∧
+    r.noticeServedOnCurator ∧ r.noticeServedOnMaster ∧
+    r.daysNoticeToCuratorAndMaster ≥ 15 ∧
+    r.masterReportsWithoutDelay ∧ r.masterCommentsForCourt
+
+
 theorem rule57_available_medical_evidence_requires_two_recent_reports
     (a : Rule57CuratorshipApplication)
     (h : Rule57SupportingEvidenceCompliant a)
@@ -32600,4 +32707,226 @@ example : ¬ Rule57APOCAApplicationCompliant
       dischargeVariationOrRescissionGroundsParticularised := False } := by
   simp [Rule57APOCAApplicationCompliant, rule57APOCAApplicationFixture]
 
+
+
+/-! ## Rule 57(4), (8)–(11), (14)–(15) — hearing and release safeguards -/
+
+def rule57HearingDispensationFixture : Rule57HearingDispensation where
+  courtDispensesWithAnyRuleRequirement := False
+  causeShownForDispensation := False
+  urgencySpecialCircumstancesOrOtherReason := False
+
+example : Rule57HearingDispensationCompliant rule57HearingDispensationFixture := by
+  simp [Rule57HearingDispensationCompliant, rule57HearingDispensationFixture]
+
+example : Rule57HearingDispensationCompliant
+    { rule57HearingDispensationFixture with
+      courtDispensesWithAnyRuleRequirement := True
+      causeShownForDispensation := True
+      urgencySpecialCircumstancesOrOtherReason := True } := by
+  simp [Rule57HearingDispensationCompliant, rule57HearingDispensationFixture]
+
+example : ¬ Rule57HearingDispensationCompliant
+    { rule57HearingDispensationFixture with
+      courtDispensesWithAnyRuleRequirement := True
+      causeShownForDispensation := False
+      urgencySpecialCircumstancesOrOtherReason := True } := by
+  simp [Rule57HearingDispensationCompliant, rule57HearingDispensationFixture]
+
+example : ¬ Rule57HearingDispensationCompliant
+    { rule57HearingDispensationFixture with
+      courtDispensesWithAnyRuleRequirement := True
+      causeShownForDispensation := True
+      urgencySpecialCircumstancesOrOtherReason := False } := by
+  simp [Rule57HearingDispensationCompliant, rule57HearingDispensationFixture]
+
+def rule57FinalHearingSetDownFixture : Rule57FinalHearingSetDown where
+  masterReportReceivedByApplicant := False
+  applicantPlacesMatterOnRoll := False
+  noticeGivenToCuratorAdLitem := False
+  curatorConsidersInformingPatientAdvisable := False
+  curatorInformsPatient := False
+
+example : Rule57FinalHearingSetDownCompliant
+    { rule57FinalHearingSetDownFixture with
+      masterReportReceivedByApplicant := True
+      applicantPlacesMatterOnRoll := True
+      noticeGivenToCuratorAdLitem := True } := by
+  simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
+
+example : ¬ Rule57FinalHearingSetDownCompliant
+    { rule57FinalHearingSetDownFixture with
+      applicantPlacesMatterOnRoll := True
+      noticeGivenToCuratorAdLitem := True } := by
+  simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
+
+example : ¬ Rule57FinalHearingSetDownCompliant
+    { rule57FinalHearingSetDownFixture with
+      masterReportReceivedByApplicant := True
+      applicantPlacesMatterOnRoll := True
+      noticeGivenToCuratorAdLitem := False } := by
+  simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
+
+example : Rule57FinalHearingSetDownCompliant
+    { rule57FinalHearingSetDownFixture with
+      curatorConsidersInformingPatientAdvisable := False
+      curatorInformsPatient := False } := by
+  simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
+
+example : ¬ Rule57FinalHearingSetDownCompliant
+    { rule57FinalHearingSetDownFixture with
+      curatorConsidersInformingPatientAdvisable := True
+      curatorInformsPatient := False } := by
+  simp [Rule57FinalHearingSetDownCompliant, rule57FinalHearingSetDownFixture]
+
+def rule57HearingAttendanceFixture : Rule57HearingAttendance where
+  courtRequiresApplicantAttendanceOrInformation := False
+  applicantAttendsOrProvidesInformation := False
+  courtRequiresPatientAttendanceOrInformation := False
+  patientAttendsOrProvidesInformation := False
+  courtRequiresOtherPersonsAttendanceOrInformation := False
+  otherPersonsAttendOrProvideInformation := False
+
+example : Rule57HearingAttendanceCompliant rule57HearingAttendanceFixture := by
+  simp [Rule57HearingAttendanceCompliant, rule57HearingAttendanceFixture]
+
+example : Rule57HearingAttendanceCompliant
+    { rule57HearingAttendanceFixture with
+      courtRequiresApplicantAttendanceOrInformation := True
+      applicantAttendsOrProvidesInformation := True
+      courtRequiresPatientAttendanceOrInformation := True
+      patientAttendsOrProvidesInformation := True
+      courtRequiresOtherPersonsAttendanceOrInformation := True
+      otherPersonsAttendOrProvideInformation := True } := by
+  simp [Rule57HearingAttendanceCompliant, rule57HearingAttendanceFixture]
+
+example : ¬ Rule57HearingAttendanceCompliant
+    { rule57HearingAttendanceFixture with
+      courtRequiresApplicantAttendanceOrInformation := True
+      applicantAttendsOrProvidesInformation := False } := by
+  simp [Rule57HearingAttendanceCompliant, rule57HearingAttendanceFixture]
+
+example : ¬ Rule57HearingAttendanceCompliant
+    { rule57HearingAttendanceFixture with
+      courtRequiresPatientAttendanceOrInformation := True
+      patientAttendsOrProvidesInformation := False } := by
+  simp [Rule57HearingAttendanceCompliant, rule57HearingAttendanceFixture]
+
+def rule57FinalOrderFixture : Rule57FinalOrder where
+  applicationConsidered := True
+  curatorAdLitemReportConsidered := True
+  masterReportConsidered := True
+  furtherInformationOrEvidenceAdduced := False
+  furtherInformationOrEvidenceConsidered := False
+  courtDirectsServiceOfApplicationOnPatient := False
+  courtDeclaresPatientUnsoundAndIncapable := True
+  courtAppointsSuitableCuratorToPersonPropertyOrBoth := True
+  courtDismissesApplication := False
+  courtMakesOtherFitOrder := False
+  courtOrdersCostsFromPatientAssets := False
+  courtDeemsCostsFromPatientAssetsFit := False
+
+example : Rule57FinalOrderCompliant rule57FinalOrderFixture := by
+  simp [Rule57FinalOrderCompliant, rule57FinalOrderFixture]
+
+example : ¬ Rule57FinalOrderCompliant
+    { rule57FinalOrderFixture with masterReportConsidered := False } := by
+  simp [Rule57FinalOrderCompliant, rule57FinalOrderFixture]
+
+example : ¬ Rule57FinalOrderCompliant
+    { rule57FinalOrderFixture with
+      furtherInformationOrEvidenceAdduced := True
+      furtherInformationOrEvidenceConsidered := False } := by
+  simp [Rule57FinalOrderCompliant, rule57FinalOrderFixture]
+
+example : ¬ Rule57FinalOrderCompliant
+    { rule57FinalOrderFixture with
+      courtOrdersCostsFromPatientAssets := True
+      courtDeemsCostsFromPatientAssetsFit := False } := by
+  simp [Rule57FinalOrderCompliant, rule57FinalOrderFixture]
+
+example : Rule57FinalOrderCompliant
+    { rule57FinalOrderFixture with
+      courtDeclaresPatientUnsoundAndIncapable := False
+      courtAppointsSuitableCuratorToPersonPropertyOrBoth := False
+      courtDismissesApplication := True } := by
+  simp [Rule57FinalOrderCompliant, rule57FinalOrderFixture]
+
+def rule57SeparateCuratorAppointmentsFixture : Rule57SeparateCuratorAppointments where
+  separateCuratorsAppointedToPersonAndProperty := False
+  personCuratorRequirementsComplied := False
+  propertyCuratorRequirementsComplied := False
+
+example : Rule57SeparateCuratorAppointmentsCompliant
+    rule57SeparateCuratorAppointmentsFixture := by
+  simp [Rule57SeparateCuratorAppointmentsCompliant,
+    rule57SeparateCuratorAppointmentsFixture]
+
+example : Rule57SeparateCuratorAppointmentsCompliant
+    { rule57SeparateCuratorAppointmentsFixture with
+      separateCuratorsAppointedToPersonAndProperty := True
+      personCuratorRequirementsComplied := True
+      propertyCuratorRequirementsComplied := True } := by
+  simp [Rule57SeparateCuratorAppointmentsCompliant,
+    rule57SeparateCuratorAppointmentsFixture]
+
+example : ¬ Rule57SeparateCuratorAppointmentsCompliant
+    { rule57SeparateCuratorAppointmentsFixture with
+      separateCuratorsAppointedToPersonAndProperty := True
+      personCuratorRequirementsComplied := False
+      propertyCuratorRequirementsComplied := True } := by
+  simp [Rule57SeparateCuratorAppointmentsCompliant,
+    rule57SeparateCuratorAppointmentsFixture]
+
+example : ¬ Rule57SeparateCuratorAppointmentsCompliant
+    { rule57SeparateCuratorAppointmentsFixture with
+      separateCuratorsAppointedToPersonAndProperty := True
+      personCuratorRequirementsComplied := True
+      propertyCuratorRequirementsComplied := False } := by
+  simp [Rule57SeparateCuratorAppointmentsCompliant,
+    rule57SeparateCuratorAppointmentsFixture]
+
+def rule57ReleaseNoticeAndMasterReportFixture : Rule57ReleaseNoticeAndMasterReport where
+  patientPreviouslyDeclaredUnsoundAndCuratorAppointed := True
+  patientSeeksDeclarationOfCapacityOrReleaseFromCuratorship := True
+  noticeServedOnCurator := True
+  noticeServedOnMaster := True
+  daysNoticeToCuratorAndMaster := 15
+  masterReportsWithoutDelay := True
+  masterCommentsForCourt := True
+
+example : Rule57ReleaseNoticeAndMasterReportCompliant
+    rule57ReleaseNoticeAndMasterReportFixture := by
+  simp [Rule57ReleaseNoticeAndMasterReportCompliant,
+    rule57ReleaseNoticeAndMasterReportFixture]
+
+example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
+    { rule57ReleaseNoticeAndMasterReportFixture with
+      daysNoticeToCuratorAndMaster := 14 } := by
+  simp [Rule57ReleaseNoticeAndMasterReportCompliant,
+    rule57ReleaseNoticeAndMasterReportFixture]
+
+example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
+    { rule57ReleaseNoticeAndMasterReportFixture with
+      noticeServedOnCurator := False } := by
+  simp [Rule57ReleaseNoticeAndMasterReportCompliant,
+    rule57ReleaseNoticeAndMasterReportFixture]
+
+example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
+    { rule57ReleaseNoticeAndMasterReportFixture with
+      noticeServedOnMaster := False } := by
+  simp [Rule57ReleaseNoticeAndMasterReportCompliant,
+    rule57ReleaseNoticeAndMasterReportFixture]
+
+example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
+    { rule57ReleaseNoticeAndMasterReportFixture with
+      masterReportsWithoutDelay := False } := by
+  simp [Rule57ReleaseNoticeAndMasterReportCompliant,
+    rule57ReleaseNoticeAndMasterReportFixture]
+
+example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
+    { rule57ReleaseNoticeAndMasterReportFixture with
+      masterCommentsForCourt := False } := by
+  simp [Rule57ReleaseNoticeAndMasterReportCompliant,
+    rule57ReleaseNoticeAndMasterReportFixture]
 end SouthAfricanUniformRules
