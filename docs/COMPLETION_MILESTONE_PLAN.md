@@ -58,6 +58,9 @@ Cover every remaining Rule and lettered provision, including curatorship, interp
 
 ## M5 — All Schedules and forms
 
+**1 January 2027 — Rule 54/Form 16B typed contact supplement:** a typed companion record now validates actual DPP name/contact details and conditional audiovisual-coordinator name/contact details, composed with the 39-field Form 16B alignment and Rule 54 link/proof predicates. Seven positive/negative checks cover missing required contact values and the authorised/non-authorised audiovisual branches. The promulgated form is unchanged; legal acceptance of a supplement or need for formal Rules Board correction remains open. Code commit `7495c75059919f356754aa102e456c937c440cb7`; validation status is tracked in `FORMALISATION_PROGRESS.md`.
+
+
 **1 January 2027 — Form 17/26 typed schema tranche:** added 22 Lean declarations for typed requiredness and selected conditional fields in Forms 17 and 26. Form 17 validates actual reply dates against the Rule 43 ten-court-day resolver and preserves the no-defence route; Form 26 validates the case/party/notice-giver, taxing-master and inspection particulars, attached bill, both printed ten-day periods, attorney/recipient, signature and valid date. Positive/negative tests cover missing fields, invalid dates, wrong periods and a late reply. Final code commit `4bfa0ba23ac806721c08f0450a9e8bca4e8ee050`; the full Lean build passed in [run #1528](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053209913), and exact provenance/legal-coverage/site/browser validation passed in [Pages run #3097](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053275652). Free-text legal sufficiency and exhaustive form/Rule relationships remain open; M5 remains Partial.
 
 

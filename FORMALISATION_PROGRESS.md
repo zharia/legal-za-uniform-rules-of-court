@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Rule 54 / Form 16B typed contact supplement batch
+
+Added 12 Lean declarations for a typed companion record containing the Director of Public Prosecutions' name/contact details and, when audiovisual testimony is authorised, the audiovisual coordinator's name/contact details. The new compositional predicate joins this typed record to the existing 39-field Form 16B alignment and Rule 54 subpoena/link/proof predicates. Seven positive/negative tests cover complete contact data, missing DPP name/contact, missing coordinator name/contact when required, the authorised audiovisual route, and the no-coordinator branch when audiovisual testimony is not authorised.
+
+The Gazette Form 16B remains unchanged. This is a typed companion-record validation only; it does not establish that a supplement is procedurally sufficient or resolve the need for formal Rules Board correction/legal interpretation. The substantive Rule 54(8)(d)(iv)–(v) discrepancy remains open. Code commit: `7495c75059919f356754aa102e456c937c440cb7`. Lean run #1531 and Pages/provenance run #3102 were in progress when this checkpoint was written; validation remains pending.
+
+
 ## 1 January 2027 — Form 17 and Form 26 typed schema tranche
 
 Added 22 Lean declarations to `lean/ScheduleFormCatalogue.lean`:

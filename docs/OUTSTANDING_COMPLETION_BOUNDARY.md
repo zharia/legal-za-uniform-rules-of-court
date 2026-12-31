@@ -1,5 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
+## 1 January 2027 — Rule 54 / Form 16B typed contact supplement batch
+
+Commit `7495c75059919f356754aa102e456c937c440cb7` adds a separate typed companion contact record and seven positive/negative checks. It requires DPP name/contact values always and audiovisual-coordinator name/contact values when the court authorises audiovisual testimony. The Gazette Form 16B is not modified. This does not determine whether the supplement is legally sufficient or whether formal correction is required. Lean run #1531 and Pages/provenance run #3102 were pending at this checkpoint.
+
+
 ## 1 January 2027 — Form 17 and Form 26 typed schema tranche
 
 Commit `c5cfe5355a93302f4bf195418715e0f3e8268479` adds 22 declarations for typed Form 17 and Form 26 fields. Form 17 validates actual reply dates against the Rule 43 deadline resolver and preserves the no-defence branch; Form 26 validates required case/party/inspection/taxation particulars, bill attachment, printed periods, signature and date. Positive/negative tests cover missing fields, invalid dates, wrong periods and a late reply. The typed Form 17/26 tranche required proof refactoring after CI identified a duplicate shared-date helper and excessive evaluation of the full schema/deadline expression. The final eight-module Lean build passed in [run #1528](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053209913); exact provenance/legal-coverage/site/browser checks passed in [Pages run #3097](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053275652).

@@ -216,3 +216,8 @@ The earlier statement that Form D's body was verified against a Department-hoste
 ### 1 January 2027 — Form D secondary-source text cross-check
 
 Located the exact one-page SAFLII reproduction already identified in the working transcription: `https://www.saflii.org/images/uniformrules/59_1959_supreme_court_2_second_schedule_form_d.pdf`. Its extracted PDF text was compared with the Form D working text; the material fields and wording agree. The PDF page-image endpoint returned an inaccessible-page error, so no visual comparison is claimed. This does not promote the SAFLII reproduction to primary authority, establish current operational suitability, or close the remaining 1/38 image-proof item.
+
+
+### 1 January 2027 — Typed Rule 54/Form 16B contact supplement
+
+A separate typed companion record now checks actual non-empty DPP name/contact particulars and, when audiovisual testimony is authorised, coordinator name/contact particulars. It composes with the existing 39-field Form 16B alignment predicate and Rule 54 audiovisual link/proof requirements. This strengthens data validation without altering the Gazette form. It does not resolve whether a separate supplement is legally sufficient or whether formal Rules Board correction is required; the Rule 54(8)(d)(iv)–(v) mismatch remains open.

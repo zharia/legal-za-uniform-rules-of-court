@@ -237,6 +237,12 @@ The following distinctions are recorded against the same promulgated Form 16B in
 The official Gazette remains controlling for the printed form. This transcription remains a structured working aid, not a facsimile. All distinctions above are based solely on GN R.7531/2026, GG 54757, pp. 243–246.
 
 
+### Typed contact-supplement model — separate from the promulgated form
+
+The Lean model now includes a separate `Rule54Form16BContactSupplement2026` record. It requires a non-empty DPP name and contact details in every case, and non-empty audiovisual-coordinator name/contact details when audiovisual testimony is authorised. The typed alignment predicate composes this record with the existing Form 16B/Rule 54 alignment and audiovisual-link/proof requirements.
+
+This is an executable data-completeness check for a companion record only. It does not insert fields into Form 16B, establish that a separate attachment is procedurally sufficient, or close the Rules Board/legal-interpretation issue. The Gazette form remains unchanged.
+
 ## Full primary Gazette page-image comparison — 1 January 2027
 
 All five English Gazette page images for GN R.7531/2026, GG 54757, pp. 242–246, were inspected against this working transcription:
