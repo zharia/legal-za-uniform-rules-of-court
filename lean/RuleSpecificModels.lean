@@ -25328,6 +25328,7 @@ def ValidRule37APreTrialAgenda (a : Rule37APreTrialAgenda) : Prop :=
 
 structure Rule37AConferenceJudgeEngagement where
   settlementOnAllOrSomeIssuesExplored : Prop
+  voluntaryMediationIsAppropriate : Prop
   voluntaryMediationConsideredIfAppropriate : Prop
   witnessNumbersAndRepetitionAddressed : Prop
   issuesToBeTriedIdentifiedAndRecorded : Prop
@@ -25335,6 +25336,8 @@ structure Rule37AConferenceJudgeEngagement where
 def ValidRule37AConferenceJudgeEngagement
     (j : Rule37AConferenceJudgeEngagement) : Prop :=
   j.settlementOnAllOrSomeIssuesExplored ∧
+  (j.voluntaryMediationIsAppropriate →
+    j.voluntaryMediationConsideredIfAppropriate) ∧
   j.witnessNumbersAndRepetitionAddressed ∧
   j.issuesToBeTriedIdentifiedAndRecorded
 
@@ -36288,5 +36291,71 @@ example : ¬ Rule36SingleJointExpertEffortCompliant
       expertsInSameAreaOfExpertise := False
       jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
   simp [Rule36SingleJointExpertEffortCompliant]
+
+
+/-! Rule 37A(11)(a) makes the mediation enquiry conditional on mediation
+    being appropriate; settlement exploration remains a separate duty. -/
+
+example : ValidRule37AConferenceJudgeEngagement
+    { settlementOnAllOrSomeIssuesExplored := True
+      voluntaryMediationIsAppropriate := False
+      voluntaryMediationConsideredIfAppropriate := False
+      witnessNumbersAndRepetitionAddressed := True
+      issuesToBeTriedIdentifiedAndRecorded := True } := by
+  simp [ValidRule37AConferenceJudgeEngagement]
+
+example : ValidRule37AConferenceJudgeEngagement
+    { settlementOnAllOrSomeIssuesExplored := True
+      voluntaryMediationIsAppropriate := True
+      voluntaryMediationConsideredIfAppropriate := True
+      witnessNumbersAndRepetitionAddressed := True
+      issuesToBeTriedIdentifiedAndRecorded := True } := by
+  simp [ValidRule37AConferenceJudgeEngagement]
+
+example : ¬ ValidRule37AConferenceJudgeEngagement
+    { settlementOnAllOrSomeIssuesExplored := True
+      voluntaryMediationIsAppropriate := True
+      voluntaryMediationConsideredIfAppropriate := False
+      witnessNumbersAndRepetitionAddressed := True
+      issuesToBeTriedIdentifiedAndRecorded := True } := by
+  simp [ValidRule37AConferenceJudgeEngagement]
+
+example : ¬ ValidRule37AConferenceJudgeEngagement
+    { settlementOnAllOrSomeIssuesExplored := False
+      voluntaryMediationIsAppropriate := False
+      voluntaryMediationConsideredIfAppropriate := False
+      witnessNumbersAndRepetitionAddressed := True
+      issuesToBeTriedIdentifiedAndRecorded := True } := by
+  simp [ValidRule37AConferenceJudgeEngagement]
+
+/-! Rule 37A(15): the case-management judge and trial judge are distinct
+    unless the parties agree in writing that they may be the same person. -/
+
+structure Rule37AJudgeSeparation where
+  caseManagementJudgeId : Nat
+  trialJudgeId : Nat
+  partiesAgreeInWritingToSameJudge : Prop
+
+def Rule37AJudgeSeparationCompliant (j : Rule37AJudgeSeparation) : Prop :=
+  j.caseManagementJudgeId ≠ j.trialJudgeId ∨
+    j.partiesAgreeInWritingToSameJudge
+
+example : Rule37AJudgeSeparationCompliant
+    { caseManagementJudgeId := 12
+      trialJudgeId := 13
+      partiesAgreeInWritingToSameJudge := False } := by
+  simp [Rule37AJudgeSeparationCompliant]
+
+example : Rule37AJudgeSeparationCompliant
+    { caseManagementJudgeId := 12
+      trialJudgeId := 12
+      partiesAgreeInWritingToSameJudge := True } := by
+  simp [Rule37AJudgeSeparationCompliant]
+
+example : ¬ Rule37AJudgeSeparationCompliant
+    { caseManagementJudgeId := 12
+      trialJudgeId := 12
+      partiesAgreeInWritingToSameJudge := False } := by
+  simp [Rule37AJudgeSeparationCompliant]
 
 end SouthAfricanUniformRules
