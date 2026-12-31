@@ -1,9 +1,9 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
-**Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
-**Current validated implementation head:** `51614c1e70c7461da04573e87d51071b527f95f9`; [full Lean build and unfinished-proof guard passed in run #52959381276](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52959381276). This includes Rule 25's initial response, plea-to-reconvention, further-pleading, bare-joinder, Rule 29(b) closure and per-allegation joinder regressions.
-**Latest validated provenance/site head:** `91d69ec949cbea837d2a300b905934de20f961b2`; Pages/provenance/source/browser run #52959232144 passed for 4,108 declarations. The Rule 25 fixture batch adds two named definitions and shifts subsequent source lines; the inventory is regenerated to 4,110 declarations in `015ef6b093c1d0d1b8f5734fb8212024353c4df6`; fresh Pages validation is pending.
-**Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
+**Latest validated Lean code head:** `6c58668a6dc8c3dca4a2380035cf5d5774990656`; [full Lean build and unfinished-proof/axiom guard passed in run #52971922796](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52971922796). This includes Rule 23's mandatory notice delivery and Rule 6(5)(f) trigger derivation across all three affidavit branches.
+**Current implementation candidate:** `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; additional Rule 23 witnesses cover the alternative non-vague ground without a vagueness notice and the Rule 6 year-end trigger. Lean run #52972268793 is in progress; no pass is claimed yet.
+**Latest completed provenance/site validation:** run #52972029073 passed for the 4,113-declaration inventory at `0a2694d052d851af5abc1ca08e4f3eccc9b68530`. The new Rule 23 anonymous witnesses shift later declaration line positions; a fresh exact line-map regeneration and Pages check are pending.
+**Live declaration inventory:** 4,113 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability metadata, not legal completeness evidence.
 
 ## Integrated implementation tranche
 
