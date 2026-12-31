@@ -27,11 +27,11 @@ Implementation commit `381ea76ca3b9ac246136bf1410cf6f8d06466983` adds nine decla
 Form 17 and Form 26 remain Partial. Their typed fields, date resolvers, Rule 43/Rule 70 workflow bridges and Rule 27(3) late-response condonation routes are now implemented; full field schemas, form-specific Rule 27(1)/(2) extension/expiry-consequence routes, court-variation routes, exhaustive governing-Rule traceability, source/version proof and independent review remain. The Form D source/image gap and Form 16B Rule 54 discrepancy remain separate blockers.
 
 
-**Latest validated Lean code head:** 337fcd1e0e2c950230004937c1942d98bf4ae725; the full eight-module build and unfinished-proof/axiom guard passed in [run #1543](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231780). This includes the Form 17/Rule 43 and Form 26/Rule 70 workflows, Form 17/Form 26 Rule 27(3) condonation bridges, the Rule 26 automatic-bar/Rule 27(2)/(3) remedial bridge, and the integrated Form 21 auction-to-registration composition.
+**Latest validated Lean code head:** 138064e271b1cfad4d3880b7a878d839f5eacdc1; the full eight-module build and unfinished-proof/axiom guard passed in [run #1545](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53058027735). This includes the Form 17/Rule 43 and Form 26/Rule 70 workflows, Form 17/Form 26 Rule 27(3) condonation bridges, the Rule 26 automatic-bar/Rule 27(2)/(3) remedial bridge, and Form 21's integrated auction-to-registration workflow plus Rule 46(11) chronology/evidence-reference audit.
 
-**Latest completed Pages/source-consistency check:** [run #3144 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231767), including the 4,580-declaration inventory, exact line provenance, source/coverage consistency and browser acceptance checks.
+**Latest completed Pages/source-consistency check:** [run #3161 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53058339989), including the 4,602-declaration inventory, exact line provenance, source/coverage consistency and browser acceptance checks.
 
-**Live declaration inventory:** 4,580 declarations across eight Lean modules and 403 module/section groups, all 403 source-linked. This is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4,602 declarations across eight Lean modules and 404 module/section groups, all 404 source-linked. This is traceability metadata, not proof of legal completeness.
 
 
 
