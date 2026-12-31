@@ -24755,6 +24755,46 @@ structure Rule41AMediationProcess2025 where
   settlementRule41AppliesMutatisMutandis : Prop
   mediatorFeesSharedEquallyUnlessAgreedOtherwise : Prop
 
+/-! Rule 41A(3)(b): only a Judge, a Rule 37A Case Management Judge,
+    or the court may issue the direction to consider mediation, and the
+    direction is available only before judgment. -/
+
+inductive Rule41AMediationDirectionActor
+  | judge
+  | caseManagementJudge
+  | court
+  deriving DecidableEq, Repr
+
+structure Rule41AMediationJudicialDirection where
+  authority : Rule41AMediationDirectionActor
+  beforeJudgment : Prop
+
+def Rule41AMediationJudicialDirectionPermitted
+    (d : Rule41AMediationJudicialDirection) : Prop :=
+  d.beforeJudgment
+
+theorem rule41a_judicial_direction_requires_prejudgment
+    (d : Rule41AMediationJudicialDirection)
+    (h : Rule41AMediationJudicialDirectionPermitted d) :
+    d.beforeJudgment := h
+
+example : Rule41AMediationJudicialDirectionPermitted
+    { authority := .judge, beforeJudgment := True } := by
+  simp [Rule41AMediationJudicialDirectionPermitted]
+
+example : Rule41AMediationJudicialDirectionPermitted
+    { authority := .caseManagementJudge, beforeJudgment := True } := by
+  simp [Rule41AMediationJudicialDirectionPermitted]
+
+example : Rule41AMediationJudicialDirectionPermitted
+    { authority := .court, beforeJudgment := True } := by
+  simp [Rule41AMediationJudicialDirectionPermitted]
+
+example : ¬ Rule41AMediationJudicialDirectionPermitted
+    { authority := .caseManagementJudge, beforeJudgment := False } := by
+  simp [Rule41AMediationJudicialDirectionPermitted]
+
+
 def Rule41AMediationReferralPermitted (m : Rule41AMediationProcess2025) : Prop :=
   m.partiesAgreeToMediate → ¬ m.judgmentAlreadyGiven
 
