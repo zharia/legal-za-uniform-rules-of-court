@@ -21139,6 +21139,78 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     reservationFeeCents := 0
     firstDayFeeCents := 0 }
 
+/-! ## Cross-rule assurance — Rule 67A(4) and Rule 69 multiple-practitioner fees
+
+    Rule 67A(4) governs what the costs order may allow; Rule 69 governs
+    whether additional appearing-practitioner fees may be included and
+    requires court authorisation and the court-directed scale. This bridge
+    prevents the two individually valid models from admitting inconsistent
+    costs-order and tariff states. -/
+
+def Rule67A69MultiplePractitionerFeesCompliant
+    (c : Rule67ACostsAwardAndTaxation)
+    (a : Rule69AdvocateTariffApplication) : Prop :=
+  Rule67ACostsTariffCompliant c ∧
+    Rule69MultiplePractitionerFeesCompliant a ∧
+    (c.multiplePractitionerFeesAllowed ↔
+      a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill)
+
+theorem rule67a69_multiple_practitioner_fee_claim_requires_rule69_court_authorisation
+    (c : Rule67ACostsAwardAndTaxation)
+    (a : Rule69AdvocateTariffApplication)
+    (h : Rule67A69MultiplePractitionerFeesCompliant c a)
+    (hmultiple : a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill) :
+    a.courtAuthorisesMultiplePractitioners :=
+  (h.2.1 hmultiple).1
+
+theorem rule67a69_multiple_practitioner_bill_requires_cost_order_indication
+    (c : Rule67ACostsAwardAndTaxation)
+    (a : Rule69AdvocateTariffApplication)
+    (h : Rule67A69MultiplePractitionerFeesCompliant c a)
+    (hmultiple : a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill) :
+    c.multiplePractitionerFeesAllowed :=
+  (h.2.2).2.mpr hmultiple
+
+example : Rule67A69MultiplePractitionerFeesCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B }
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True } := by
+  simp [Rule67A69MultiplePractitionerFeesCompliant,
+    Rule67ACostsTariffCompliant, Rule69MultiplePractitionerFeesCompliant,
+    rule67ACostsFixture, rule69ReservationFeeFixture]
+
+example : ¬ Rule67A69MultiplePractitionerFeesCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B }
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := False
+      additionalPractitionerFeesOnCourtDirectedScale := True } := by
+  simp [Rule67A69MultiplePractitionerFeesCompliant,
+    Rule67ACostsTariffCompliant, Rule69MultiplePractitionerFeesCompliant,
+    rule67ACostsFixture, rule69ReservationFeeFixture]
+
+example : ¬ Rule67A69MultiplePractitionerFeesCompliant
+    rule67ACostsFixture
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True } := by
+  simp [Rule67A69MultiplePractitionerFeesCompliant,
+    Rule67ACostsTariffCompliant, Rule69MultiplePractitionerFeesCompliant,
+    rule67ACostsFixture, rule69ReservationFeeFixture]
+
 example : Rule69MultiplePractitionerFeesCompliant rule69ReservationFeeFixture := by
   simp [Rule69MultiplePractitionerFeesCompliant, rule69ReservationFeeFixture]
 
