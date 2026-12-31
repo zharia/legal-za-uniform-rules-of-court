@@ -925,7 +925,6 @@ example : ¬ Rule64CivilFileDestructionPermitted
     ({ matterNotAdjudicated := True
        matterNotWithdrawn := True
        documentsFiledInRegistrarOfficeRelatingToMatter := False
-       documentsFiledInRegistrarOfficeRelatingToMatter := False
        threeYearsSinceLastFiledDocument := True
        registrarAuthorisesDestruction := True
        destructionSubjectToArchivesAct := True
