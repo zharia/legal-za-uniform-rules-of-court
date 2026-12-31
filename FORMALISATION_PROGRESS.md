@@ -1,8 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
-**Latest validated Lean code head:** `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; [full Lean build and unfinished-proof/axiom guard passed in run #52972268793](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52972268793). Rule 23's Rule 6(5)(f) three-branch trigger, mandatory notice delivery, no-notice alternative ground and year-end trigger regression all compile and pass.
-**Latest completed provenance/site validation:** run #52972029073 passed for 4,113 declarations at `0a2694d052d851af5abc1ca08e4f3eccc9b68530`. The additional anonymous Rule 23 witnesses shifted later source lines; the exact 4,113-entry provenance map was regenerated in `23829480748366a48c58a0a5f11df52ddbdf08ca`; Pages/provenance/source/browser run #52972591118 is in progress.
-**Live declaration inventory:** 4,113 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
+**Latest validated Lean code head:** `d485dd2ad8842d1567b92ef80318e40997d35b69`; [full Lean build and unfinished-proof/axiom guard passed in run #52981372798](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52981372798). This includes the Rule 25–26 cross-rule proof repair and the Rule 26–29 integrated deadline, extension, amendment and closure regression batch.
+**Latest completed provenance/site validation:** run #52972591118 passed for 4,113 declarations. The Rule 26–29 batch added 15 named declarations and shifted source lines; the exact 4,128-entry provenance map was regenerated in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`. Fresh Pages/provenance/source/browser validation is in progress.
+**Live declaration inventory:** 4,128 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
 
 
 ## Integrated implementation tranche
@@ -4244,3 +4244,11 @@ The month-end, leap-year, public-holiday and invalid-date fixture batch passed i
 ## Rule 26–29 integrated implementation batch — 31 December 2026
 
 The batch expands Rule 26 notice-bar and Rule 29 trial-notice boundary coverage, adds positive Rule 27 ordinary/late extension, expiry-consequence recall, condonation and rule-nisi revival witnesses, and introduces a reusable Rule 28 amendment fixture with positive and negative checks across notice, objection, leave, court authorisation, page delivery, consequential adjustment, cross-references, costs and general leave. Rule 25–26 cross-rule proof repair passed in Lean run #52980511364 for `9e23611fb60e45c963db15d88d870604373496f8`. The larger Rule 27–29 batch is in commits `351e81e5ce28dccb89f55ed8f0c255bd92e79820` and `3083a13fdcf025b4fd00cc03af5397de8d1e358f`; integrated validation is pending. The Rule 28 seasonal-exclusion interpretation and source/version proof remain open; no Rule status is promoted.
+
+
+## Rule 26–29 validation checkpoint — 31 December 2026
+
+- Rule 25–26 cross-rule bridge proof repair passed run #52980511364.
+- Rule 27–29 implementation batch passed run #52981372798. A first attempted Rule 28 negative consequential-adjustment fixture was corrected: the negative date must fall after the 15-court-day period measured from the actual amendment-effected date, not before that date. The corrected March 25 fixture is validated.
+- Provenance is reconciled to 4,128 named declarations across eight modules in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`; fresh Pages/source/browser validation pending.
+- Rule 28 seasonal-exclusion scope, source/version proof, and remaining negative/combined objection cases remain open. No Rule is promoted to Complete.
