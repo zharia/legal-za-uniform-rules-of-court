@@ -4754,3 +4754,14 @@ Added named Rule 35 date resolvers for the 15-court-day trial-document-particula
 For a trial/hearing on 30 June 2026, the Rule 35 latest dates resolve to 8 June (15 court days) and 23 June (five court days). Rule 37 discovery notice received on 2 April 2026 resolves to 28 April 2026. The full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1473](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53029182184), commit `6a7b59b9997bf3b061c6d1cff59aed325790d444`. The four new Rule 35 declarations were added to the exact provenance inventory; the 4,451-declaration, eight-module provenance/site check passed in [Pages run #2918](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53029256233), commit `00793c9e84c089c5b5b4203026a8b82b20786210`.
 
 These additions close the selected Rule 35/37 date-calculation gaps only. The Rule 35/36 semantic, privilege, costs, discretion, amendment and source-version gates remain open; Rules 35–37 remain Partial.
+
+
+## M2 — Rules 34 and 34A adversarial safeguards — 31 December 2026
+
+Added a reusable valid Rule 34 offer/notice fixture and positive/negative witnesses for the 15-day acceptance boundary, authorised late acceptance, the 25 km/non-PO-box/email alternative-address conditions, without-prejudice confidentiality before judgment, and the five-day written enforcement notice following non-performance. Rule 34A witnesses cover a quantified interim payment within its reasonable-proportion cap, rejection above the cap, rejection of a further application without good cause, and rejection of a contribution adjustment unrelated to the claim/remedy.
+
+The batch exposed a substantive overconstraint in Rule 34A: the confidentiality predicate required non-disclosure even where no interim-payment order existed, and the withdrawal predicate required court consent even where neither payment nor order existed. The source text limits those requirements to the statutory triggers. Added an explicit `interimPaymentMade` fact, conditioned non-disclosure on an order, and conditioned withdrawal consent on an interim payment or order. Added theorems proving both trigger boundaries. The full Lean build passed in [run #1475](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53030182930), commit `d3863139da6b58e11a17c7b20b17bb62163e30db`.
+
+The one-fixture provenance update and exact 4,454-declaration inventory passed in [Pages run #2923](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53030356256), commit `54964735616c0219a930052dcf5e3e3b078be754`.
+
+Rules 34 and 34A remain Partial: exact date arithmetic for the 15/10/5-day Rule 34 periods, full discretion/remedy analysis, all Rule 34A adjustment pathways, amendment/source-version proof and independent review remain open.
