@@ -8811,6 +8811,57 @@ def rule23StrikeOutFixture : Rule23ExceptionOrStrikeOut :=
     pleadingContainsScandalousVexatiousOrIrrelevantMatter := True
     strikeOutApplicationMade := True }
 
+/-! Rule 23(2) cross-rule trigger fixtures. The Rule 6 deadline functions
+    supply the expiry dates; the Rule 23 model may not accept an arbitrary
+    five-day set-down trigger. -/
+
+def rule23NoAnsweringAffidavitTriggerFixture : Rule23ExceptionOrStrikeOut :=
+  { rule23StrikeOutFixture with
+    rule6OppositionNoticeDate := { year := 2027, month := 2, day := 15 }
+    rule6AnsweringAffidavitDelivered := False
+    rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 8 }
+    strikeOutSetDownDate := { year := 2027, month := 3, day := 15 } }
+
+def rule23NoReplyingAffidavitTriggerFixture : Rule23ExceptionOrStrikeOut :=
+  { rule23StrikeOutFixture with
+    rule6AnsweringAffidavitDelivered := True
+    rule6AnsweringAffidavitServiceDate := { year := 2027, month := 1, day := 15 }
+    rule6ReplyingAffidavitDelivered := False
+    rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 1, day := 29 } }
+
+example : Rule6ReplyOrExpiryTriggerCompliant rule23StrikeOutFixture := by
+  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture]
+
+example : Rule6ReplyOrExpiryTriggerCompliant
+    rule23NoAnsweringAffidavitTriggerFixture := by
+  native_decide
+
+example : Rule6ReplyOrExpiryTriggerCompliant
+    rule23NoReplyingAffidavitTriggerFixture := by
+  native_decide
+
+example : ¬ Rule6ReplyOrExpiryTriggerCompliant
+    { rule23NoAnsweringAffidavitTriggerFixture with
+      rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 9 } } := by
+  native_decide
+
+example : ¬ Rule6ReplyOrExpiryTriggerCompliant
+    { rule23NoReplyingAffidavitTriggerFixture with
+      rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 1, day := 28 } } := by
+  native_decide
+
+example : Rule23StrikeOutCompliant rule23NoAnsweringAffidavitTriggerFixture := by
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
+    Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23NoAnsweringAffidavitTriggerFixture with
+      strikeOutSetDownDate := { year := 2027, month := 3, day := 16 } } := by
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
+    Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
 example : Rule23VaguenessNoticeCompliant rule23ExceptionFixture := by
   simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
 
@@ -8818,6 +8869,13 @@ example : Rule23ExceptionCompliant rule23ExceptionFixture := by
   simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
     Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
     Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule23ExceptionCompliant
+    { rule23ExceptionFixture with vaguenessNoticeDelivered := False } := by
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant,
+    Rule23PleadingWithinCourtDays, Rule23WithinCourtDays,
+    rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule23VaguenessNoticeCompliant
     { rule23ExceptionFixture with
@@ -8875,6 +8933,11 @@ example : ¬ Rule23PleadingOverNotRequired
 example : Rule23StrikeOutCompliant rule23StrikeOutFixture := by
   simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
     rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23StrikeOutFixture with strikeOutNoticeDelivered := False } := by
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
+    Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with prejudiceIfMatterNotStruck := False } := by
