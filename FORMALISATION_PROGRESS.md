@@ -1,5 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
+> **Active deadline and execution plan:** complete a repository-backed candidate within the next 24 hours. The canonical work sequence, definition of done, validation gates and deliverables are in [docs/ONE_DAY_COMPLETION_PLAN.md](docs/ONE_DAY_COMPLETION_PLAN.md). The previous multi-month estimate is superseded. Work remains batched across Rule families; declaration counts do not establish completion.
+
+
 **Latest validated Lean code head:** `deada1af0f27f9bf8fa119ca0d91b043b9dae657`; [full Lean build and unfinished-proof/axiom guard passed in run #52999413845](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52999413845). This includes the Rule 41A(8)(e) → Rule 41(4) settlement-enforcement bridge and positive/negative cross-rule tests.
 **Latest completed provenance/site validation:** the 4,134-entry declaration inventory and exact line map were updated in `68ebb80b6c5ae2d99c30eec667e61f3be38a6def`; Pages/provenance/source/browser validation is running in #52999699667.
 **Live declaration inventory:** 4,134 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
