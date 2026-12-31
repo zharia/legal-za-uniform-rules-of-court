@@ -16028,6 +16028,7 @@ example : ¬ Rule63CourtOrPublicOfficeAcceptancePower
 structure Rule64RecordsRetention where
   matterNotAdjudicated : Prop
   matterNotWithdrawn : Prop
+  documentsFiledInRegistrarOfficeRelatingToMatter : Prop
   threeYearsSinceLastFiledDocument : Prop
   registrarAuthorisesDestruction : Prop
   destructionSubjectToArchivesAct : Prop
@@ -16041,6 +16042,7 @@ structure Rule64RecordsRetention where
     neither adjudicated nor withdrawn and the Archives Act is respected. -/
 def Rule64CivilFileDestructionPower (r : Rule64RecordsRetention) : Prop :=
   r.matterNotAdjudicated ∧ r.matterNotWithdrawn ∧
+    r.documentsFiledInRegistrarOfficeRelatingToMatter ∧
     r.threeYearsSinceLastFiledDocument ∧ r.destructionSubjectToArchivesAct
 
 def Rule64CivilFileDestructionPermitted (r : Rule64RecordsRetention) : Prop :=
@@ -16060,7 +16062,9 @@ theorem rule64_destruction_requires_three_years_and_undisposed_matter
     (r : Rule64RecordsRetention)
     (h : Rule64CivilFileDestructionPermitted r) :
     r.threeYearsSinceLastFiledDocument ∧ r.matterNotAdjudicated ∧ r.matterNotWithdrawn :=
-  ⟨h.2.2.1, h.1, h.2.1⟩
+  by
+    rcases h with ⟨hUndisposed, hNotWithdrawn, hDocuments, hThreeYears, hArchives⟩
+    exact ⟨hThreeYears, hUndisposed, hNotWithdrawn⟩
 
 /-- Three years and the other source conditions confer a discretionary
     power; they do not compel the registrar to authorise destruction. -/
@@ -16071,6 +16075,7 @@ theorem rule64_destruction_power_does_not_compel_authorisation :
   refine ⟨
     { matterNotAdjudicated := True
       matterNotWithdrawn := True
+      documentsFiledInRegistrarOfficeRelatingToMatter := True
       threeYearsSinceLastFiledDocument := True
       registrarAuthorisesDestruction := False
       destructionSubjectToArchivesAct := True
