@@ -50,7 +50,7 @@ GN R.7531 supplies the complete Form 16B text in the Gazette itself. The reposit
 
 The Form 25 primary-source dependency is closed. Remaining form work is:
 
-- Complete full field-by-field page-image proof for the 9 active forms still open. 29 of 38 are now visually compared, including Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
+- Complete full field-by-field page-image proof for the 7 active forms still open. 31 of 38 are now visually compared, including Forms 20A and 21A (GN R.1272/2017, Gazette pp. 39–42), Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
 - Complete field-level schemas, conditional validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 
 The Department portal copies of Forms 2, 2(A) and 17 are now positively identified as legacy versions. Form D's operative body is sourced from the Department-hosted original Rules PDF and is not an outstanding source dependency.
@@ -133,7 +133,7 @@ The current Form 21 was separately checked against GN R.5560/2024, GG 51627, pp.
 
 The image check also confirmed that current First Schedule Form 2A (Rule 46A) requires the respondent's affidavit within **10 days** of service. The code already models 10 days; the schema matrix's earlier 15-day label was a documentation error and has been corrected. The 15-day period belongs to First Schedule Form 2(A), the separate notice-of-motion form under GN R.3/2016.
 
-**Current proof count (1 January 2027):** 29 of 38 active forms have full field-by-field page-image comparison recorded. The 9 remaining are First Schedule Forms 2, 2(A), 17, 20A, 21A, 26, 27 and 16B, plus Second Schedule Form D. Form 16B has targeted rather than full comparison; its Rule 54 contact-field discrepancy remains open. This is field-level visual proof, not a character-by-character collation.
+**Current proof count (1 January 2027):** 31 of 38 active forms have full field-by-field page-image comparison recorded. The 7 remaining are First Schedule Forms 2, 2(A), 17, 26 and 27, plus Form 16B and Second Schedule Form D. Form 16B has targeted rather than full comparison; its Rule 54 contact-field discrepancy remains open. This is field-level visual proof, not a character-by-character collation.
 
 
 ## Form 21 workflow-model reconciliation — 31 December 2026
@@ -180,3 +180,8 @@ The 2021 GN R.1603/2021 page images have now been checked for First Schedule For
 
 
 Form 16A was visually reconciled against GN R.4477/2024, Gazette pp. 45–46 (PDF viewer pp. 6–7). The comparison covers the four witness slots and identification particulars; 10-day production/whereabouts instruction; privilege exception and five-day privilege-notice requirement; non-compliance sanction; return after inspection/copying/photography; date, Registrar and issuing-party signature. The transcription aligns with the primary page images and the existing 10-day/five-day Lean model.
+
+
+### 1 January 2027 — Forms 20A and 21A primary page-image comparison
+
+The English pages of GN R.1272/2017, GG 41257, were inspected against the working transcriptions. Form 20A was compared across Gazette pp. 39–40, including the court/case/party/recipient fields, attachment notice, warrant and amount language, Rule 46(8)(a)(iii) extract, conditions-of-sale responsibility, date and sheriff signature. Form 21A was compared across pp. 40–42, including the sheriff/purchaser and execution-party roles, property and auction particulars, cancellation request, attached sheriff report, signature, area/address and service-recipient blocks. No transcription discrepancy was identified. The Gazette commencement clause on p. 42 confirms operation on 22 December 2017. Both forms advance to visually compared status; their schemas and legal workflows remain partial. Primary source: GN R.1272/2017, GG 41257, pp. 39–42; official Department of Justice Gazette PDF: https://www.justice.gov.za/legislation/notices/2017/20171117-gg41257_rg10779_gon1272-RBmc.pdf.
