@@ -47,3 +47,8 @@ Rule 25(1) carries inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
 
 **Source-proof disposition:** Rule 25 and Rule 1 transcriptions and inline annotations have been reviewed. Rule 25 remains **Partial** pending the listed adversarial, calendar and version-proof work.
+
+
+## Per-allegation joinder-of-issue model — 31 December 2026
+
+Added `Rule25MaterialAllegationTreatment` and a detailed list predicate. Each material allegation marked as not specifically dealt with must be denied by the joinder of issue; an allegation specifically dealt with is not burdened by that default-denial condition. The detailed predicate is paired with the existing aggregate Rule 25 joinder predicate, and positive, negative and no-joinder cases are executable. The implementation passed the full Lean build in run #52955648817. Rule 25 remains Partial pending further trigger/necessity and source/version evidence.
