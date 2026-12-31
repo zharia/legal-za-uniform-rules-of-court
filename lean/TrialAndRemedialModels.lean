@@ -92,10 +92,11 @@ structure Rule33SpecialCaseHearing where
   factsAndDocumentsTreatedAsIfProvedAtTrial : Prop
 
 def ValidRule33SpecialCaseHearing (h : Rule33SpecialCaseHearing) : Prop :=
-  h.necessaryDocumentsAnnexed →
-    (h.partiesAndCourtMayReferToWholeDocuments ∧
-      h.courtMayDrawFactOrLawInferences ∧
-      h.factsAndDocumentsTreatedAsIfProvedAtTrial)
+  (h.partiesAndCourtMayReferToWholeDocuments →
+    h.necessaryDocumentsAnnexed) ∧
+  (h.courtMayDrawFactOrLawInferences →
+    (h.necessaryDocumentsAnnexed ∧
+      h.factsAndDocumentsTreatedAsIfProvedAtTrial))
 
 structure Rule33SeparateIssueOrder where
   pendingAction : Prop
@@ -5226,5 +5227,37 @@ example : ValidHearingBundle
        completeIndexDelivered := False
        A4PermanentInkOneSided := True } : HearingBundlePreparation) := by
   simp [ValidHearingBundle]
+
+
+/-! Rule 33(3): document reference and inference are optional powers, not
+    cumulative consequences compelled merely because documents are annexed. -/
+
+example : ValidRule33SpecialCaseHearing
+    { partiesAndCourtMayReferToWholeDocuments := False
+      necessaryDocumentsAnnexed := True
+      courtMayDrawFactOrLawInferences := False
+      factsAndDocumentsTreatedAsIfProvedAtTrial := False } := by
+  simp [ValidRule33SpecialCaseHearing]
+
+example : ValidRule33SpecialCaseHearing
+    { partiesAndCourtMayReferToWholeDocuments := True
+      necessaryDocumentsAnnexed := True
+      courtMayDrawFactOrLawInferences := True
+      factsAndDocumentsTreatedAsIfProvedAtTrial := True } := by
+  simp [ValidRule33SpecialCaseHearing]
+
+example : ¬ ValidRule33SpecialCaseHearing
+    { partiesAndCourtMayReferToWholeDocuments := True
+      necessaryDocumentsAnnexed := False
+      courtMayDrawFactOrLawInferences := False
+      factsAndDocumentsTreatedAsIfProvedAtTrial := False } := by
+  simp [ValidRule33SpecialCaseHearing]
+
+example : ¬ ValidRule33SpecialCaseHearing
+    { partiesAndCourtMayReferToWholeDocuments := False
+      necessaryDocumentsAnnexed := True
+      courtMayDrawFactOrLawInferences := True
+      factsAndDocumentsTreatedAsIfProvedAtTrial := False } := by
+  simp [ValidRule33SpecialCaseHearing]
 
 end SouthAfricanUniformRules
