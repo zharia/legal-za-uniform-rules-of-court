@@ -67,6 +67,8 @@ Cover every First and Second Schedule provision and all 38 active forms using on
 
 Reconcile every chronology entry and Rule-level impact only against source instruments already included directly in the repository's Uniform Rules source documentation. Do not fetch additional Gazette copies or use secondary-source attribution to prove an operative effect. Prioritise source gaps, including older tariff instruments whose exact impact is not established by the permitted corpus. Record publication separately from commencement where documented; map supported impacts to exact subrules, paragraphs, forms and tariff items. Preserve unknown substitutions, savings, transitions and historical text as unresolved. Add source-to-model fidelity regressions only for supported claims.
 
+**31 December 2026 batch update:** reconciled two stale impact-map source labels with primary-source evidence already recorded in the register: GN R.1546/1978 now records the Rule 70(1) “100”/“50” substitution (Gazette 6120 p. 14), and GN R.2164/1987 records the Rule 70(10) 35% uplift and 2 November 1987 commencement (Gazette 10958 p. 34). The five older tariff source gaps remain unchanged; GN R.773/R.775 1982 page-image/transcription and GN R.3553/1969 original-Gazette gaps also remain open. This is evidence-register reconciliation, not M6 closure.
+
 **Exit:** every instrument has a source-backed impact/date disposition. No historical version is offered for dates the repository cannot substantiate.
 
 ## M7 — Division directives and local calendars
