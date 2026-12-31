@@ -12457,32 +12457,34 @@ theorem rule34a_interim_payment_must_not_exceed_reasonable_proportion_cap
 
 structure Rule34AFinalAdjustment where
   interimPaymentOrderedOrMade : Prop
-  courtMakesFinalOrInterlocutoryAdjustmentOrder : Prop
+  courtMakesAdjustmentOrder : Prop
+  adjustmentAtFinalOrder : Prop
+  adjustmentWhenGrantingDiscontinuanceLeave : Prop
+  adjustmentOnApplicationByAnyPartyAtAnyStage : Prop
   plaintiffRepaysAllOrPart : Prop
   paymentVariedOrDischarged : Prop
   anotherDefendantPaysContributionOrIndemnity : Prop
   recoveryRelatesToClaimOrRemedy : Prop
-  paymentPaidInFullToPlaintiff : Prop
-  courtOrdersDifferentPaymentTreatment : Prop
-  furtherProcedureOrEarlyTrialDirected : Prop
-  claimInReconvention : Prop
 
 def Rule34AFinalAdjustmentCompliant (a : Rule34AFinalAdjustment) : Prop :=
   (a.plaintiffRepaysAllOrPart ∨ a.paymentVariedOrDischarged ∨
     a.anotherDefendantPaysContributionOrIndemnity →
-      (a.interimPaymentOrderedOrMade ∧
-        a.courtMakesFinalOrInterlocutoryAdjustmentOrder)) ∧
+      (a.interimPaymentOrderedOrMade ∧ a.courtMakesAdjustmentOrder ∧
+        (a.adjustmentAtFinalOrder ∨
+          a.adjustmentWhenGrantingDiscontinuanceLeave ∨
+          a.adjustmentOnApplicationByAnyPartyAtAnyStage))) ∧
   (a.anotherDefendantPaysContributionOrIndemnity →
-    a.recoveryRelatesToClaimOrRemedy) ∧
-  (a.interimPaymentOrderedOrMade →
-    (a.paymentPaidInFullToPlaintiff ∨ a.courtOrdersDifferentPaymentTreatment))
+    a.recoveryRelatesToClaimOrRemedy)
 
 theorem rule34a_adjustment_requires_prior_payment_or_order_and_court_order
     (a : Rule34AFinalAdjustment)
     (h : Rule34AFinalAdjustmentCompliant a)
     (hadjustment : a.plaintiffRepaysAllOrPart ∨
       a.paymentVariedOrDischarged ∨ a.anotherDefendantPaysContributionOrIndemnity) :
-    a.interimPaymentOrderedOrMade ∧ a.courtMakesFinalOrInterlocutoryAdjustmentOrder :=
+    a.interimPaymentOrderedOrMade ∧ a.courtMakesAdjustmentOrder ∧
+      (a.adjustmentAtFinalOrder ∨
+        a.adjustmentWhenGrantingDiscontinuanceLeave ∨
+        a.adjustmentOnApplicationByAnyPartyAtAnyStage) :=
   h.1 hadjustment
 
 /-! ## Rule 36 — medical/property examination and expert evidence -/
@@ -37094,28 +37096,26 @@ example : ¬ Rule34AQuantifiedPaymentCompliant
 
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
-      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False
-      paymentPaidInFullToPlaintiff := True
-      courtOrdersDifferentPaymentTreatment := False
-      furtherProcedureOrEarlyTrialDirected := False
-      claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 example : ¬ Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
-      courtMakesFinalOrInterlocutoryAdjustmentOrder := False
+      courtMakesAdjustmentOrder := False
+      adjustmentAtFinalOrder := False
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False
-      paymentPaidInFullToPlaintiff := True
-      courtOrdersDifferentPaymentTreatment := False
-      furtherProcedureOrEarlyTrialDirected := False
-      claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 
@@ -37998,15 +37998,14 @@ example : ¬ Rule34AFurtherApplicationPermitted
 
 example : ¬ Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
-      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
       plaintiffRepaysAllOrPart := False
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := True
       recoveryRelatesToClaimOrRemedy := False
-      paymentPaidInFullToPlaintiff := True
-      courtOrdersDifferentPaymentTreatment := False
-      furtherProcedureOrEarlyTrialDirected := False
-      claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 
@@ -38126,15 +38125,14 @@ example : ¬ Rule34AConfidentialityAndWithdrawal
 
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
-      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False
-      paymentPaidInFullToPlaintiff := True
-      courtOrdersDifferentPaymentTreatment := False
-      furtherProcedureOrEarlyTrialDirected := False
-      claimInReconvention := True } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 
@@ -38143,7 +38141,6 @@ example : Rule34AFinalAdjustmentCompliant
 
 def rule34AInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
   { claimForPersonalInjuryOrDeathDamages := True
-    claimInReconvention := False
     noticeToDefendPeriodExpired := True
     interimPaymentApplicationMade := True
     claimForMedicalCostsOrLossOfIncome := True
@@ -38158,7 +38155,6 @@ def rule34AInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
     defendantHasMeans := True
     courtOrdersInterimPayment := True
     paymentPaidInFullUnlessCourtOrdersOtherwise := True
-    courtOrdersDifferentPaymentTreatment := False
     courtDirectsFurtherProcedureOrEarlyTrial := False
     interimPaymentMade := True
     interimPaymentNotDisclosedBeforeQuantumDetermined := True
@@ -38203,54 +38199,50 @@ example : ¬ Rule34AConfidentialityAndWithdrawal
 
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
-      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False
-      paymentPaidInFullToPlaintiff := True
-      courtOrdersDifferentPaymentTreatment := False
-      furtherProcedureOrEarlyTrialDirected := False
-      claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
-      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
       plaintiffRepaysAllOrPart := False
       paymentVariedOrDischarged := True
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False
-      paymentPaidInFullToPlaintiff := True
-      courtOrdersDifferentPaymentTreatment := False
-      furtherProcedureOrEarlyTrialDirected := False
-      claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
-      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
       plaintiffRepaysAllOrPart := False
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := True
       recoveryRelatesToClaimOrRemedy := True
-      paymentPaidInFullToPlaintiff := True
-      courtOrdersDifferentPaymentTreatment := False
-      furtherProcedureOrEarlyTrialDirected := False
-      claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 example : ¬ Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := False
-      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False
-      paymentPaidInFullToPlaintiff := True
-      courtOrdersDifferentPaymentTreatment := False
-      furtherProcedureOrEarlyTrialDirected := False
-      claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 
@@ -38441,5 +38433,57 @@ example : ¬ Rule34AReconventionApplicationPermitted
       Rule34AInterimPaymentFacts) := by
   simp [Rule34AReconventionApplicationPermitted,
     Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
+
+
+/-! Rule 34A(10): the court's adjustment power has three distinct procedural
+    occasions; it is not conditioned on prior full disbursement. -/
+
+example : Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := False
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := True
+      plaintiffRepaysAllOrPart := True
+      paymentVariedOrDischarged := False
+      anotherDefendantPaysContributionOrIndemnity := False
+      recoveryRelatesToClaimOrRemedy := False } := by
+  simp [Rule34AFinalAdjustmentCompliant]
+
+example : Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := False
+      adjustmentWhenGrantingDiscontinuanceLeave := True
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
+      plaintiffRepaysAllOrPart := False
+      paymentVariedOrDischarged := True
+      anotherDefendantPaysContributionOrIndemnity := False
+      recoveryRelatesToClaimOrRemedy := False } := by
+  simp [Rule34AFinalAdjustmentCompliant]
+
+example : ¬ Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := False
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
+      plaintiffRepaysAllOrPart := True
+      paymentVariedOrDischarged := False
+      anotherDefendantPaysContributionOrIndemnity := False
+      recoveryRelatesToClaimOrRemedy := False } := by
+  simp [Rule34AFinalAdjustmentCompliant]
+
+example : ¬ Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesAdjustmentOrder := True
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
+      plaintiffRepaysAllOrPart := False
+      paymentVariedOrDischarged := False
+      anotherDefendantPaysContributionOrIndemnity := True
+      recoveryRelatesToClaimOrRemedy := False } := by
+  simp [Rule34AFinalAdjustmentCompliant]
 
 end SouthAfricanUniformRules
