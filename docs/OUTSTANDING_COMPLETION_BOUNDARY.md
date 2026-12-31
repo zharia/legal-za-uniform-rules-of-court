@@ -2266,3 +2266,12 @@ Six date-level examples now exercise Rule 36's 15-court-day medical-examination 
 The initial `decide` evaluations exhausted Lean's deterministic heartbeat limit. Replacing them with `native_decide` resolved the evaluation issue; the full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1468](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53027388580), commit `88f8ae45b3fa376f63d1942a758993402cdf57c8`.
 
 **Remaining boundary:** these selected clocks do not close all Rule 36/37 timing. Expert notice/summary, medical-record/report, joint-minute, plan/photo, discovery-after-trial-notice, party-preparation-list, minute-filing and backward conference cut-offs still need dedicated boundary fixtures and source/version reconciliation. Both Rules remain **Partial**.
+
+
+## M2 — Rule 36/37 date resolver and backward-cut-off update — 31 December 2026
+
+The existing Rule 36 medical-examination earliest-date resolver is now exercised by a date-level example. Rule 37 gains a named 25-court-day backward resolver for the minute-filing cut-off. Four additional regressions verify the Rule 36 medical-examination date and Rule 37's conference, preparation-list and minute latest dates across the April/June 2026 calendar.
+
+The first code attempt duplicated the existing Rule 36 resolver; Lean caught the duplicate declaration. The redundant definition was removed and the existing function reused. The corrected full Lean build passed in [run #1470](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028056422). The provenance inventory now records 4,447 declarations across eight modules and 391 module/section groups; provenance/site validation passed in [Pages run #2911](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028131910).
+
+**Remaining boundary:** exact deadlines not yet covered include Rule 36 medical records/reports, expert notice/summary, joint expert minute and plan/photo admission, and Rule 37 discovery after trial notice plus other minute/conference interactions. Complete source/version, discretion, remedy and independent review gates remain open. Rules 36–37 remain **Partial**.
