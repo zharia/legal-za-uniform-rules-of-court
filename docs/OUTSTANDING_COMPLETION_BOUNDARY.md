@@ -1,10 +1,13 @@
-# Current execution checkpoint and binding instructions — 30 December 2026
+# Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `8f08935a632e33d45e1adc50cd2a808706598cb9`; [full Lean build and unfinished-proof guard passed in run #52687729600](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52687729600). This is a successful implementation check, not a legal-completeness finding.
+**Latest validated Lean head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663). This is an implementation check, not a legal-completeness finding.
 
-**Latest completed Pages/source-consistency check:** [run #52688217700](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52688217700) passed for Rule 63 reconciliation commit `1d7beabba876ebfe0663f39cf6e11b68b0c959a7`; the exact provenance inventory passed in [run #52688016599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52688016599) for `5347ee2ee6ffde1d88ba0c960907cee1ca01c601`. Later progress-only changes do not alter the site source. Do not treat queued or running checks as passed.
+**Current implementation head:** `cbc933b4c0c52c3abf3effb0c82e5cbe64f9f8db`; the Rule 67A–69 bridge is narrowed from equivalence to implication and now tests a costs-order allowance that is not ultimately used in the bill. Its Lean workflow [run #52953406238](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52953406238) is in progress. Do not treat it as passed until the exact run completes successfully.
 
-**Live provenance inventory:** 4,067 declarations across eight Lean modules and 372 module/section groups; 351 groups have explicit Rule/Gazette/document source links. The inventory is traceability metadata, not proof of legal completeness. The exact inventory is regenerated from all eight Lean source modules after each declaration-bearing batch.
+**Latest completed Pages/source-consistency check:** [run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737) passed for documentation/source head `e13896814efed6d56dd9086c51c1e51bc92cb48a`. A new Pages check for the updated Rule 67A crosswalk is queued in [run #52953443130](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52953443130). The new implementation appends an example and does not alter existing named declaration line positions; the Pages/provenance run remains the authoritative check.
+
+**Live declaration inventory:** the latest validated inventory is 4,089 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. The new anonymous regression example is not a named declaration under the provenance check's declaration grammar. This inventory is traceability metadata, not proof of legal completeness.
+
 
 ## Validated integrated implementation batches
 
