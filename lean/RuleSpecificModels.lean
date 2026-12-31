@@ -12283,6 +12283,7 @@ structure Rule34AInterimPaymentFacts where
   noticeToDefendPeriodExpired : Prop
   interimPaymentApplicationMade : Prop
   claimForMedicalCostsOrLossOfIncome : Prop
+  medicalCostsOrLossOfIncomeAriseFromPhysicalDisabilityOrDeath : Prop
   affidavitStatesAmountAndGrounds : Prop
   documentaryProofOrCertifiedCopiesAttached : Prop
   defendantAdmittedLiabilityInWriting : Prop
@@ -12307,7 +12308,8 @@ def Rule34AApplicationPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
   a.claimForPersonalInjuryOrDeathDamages ∧
     a.noticeToDefendPeriodExpired ∧
     a.interimPaymentApplicationMade ∧
-    a.claimForMedicalCostsOrLossOfIncome
+    a.claimForMedicalCostsOrLossOfIncome ∧
+    a.medicalCostsOrLossOfIncomeAriseFromPhysicalDisabilityOrDeath
 
 def Rule34AApplicationEvidenceCompliant (a : Rule34AInterimPaymentFacts) : Prop :=
   a.affidavitStatesAmountAndGrounds ∧
@@ -12367,7 +12369,7 @@ theorem rule34a_application_requires_medical_costs_or_loss_of_income
     (a : Rule34AInterimPaymentFacts)
     (h : Rule34AApplicationPermitted a) :
     a.claimForMedicalCostsOrLossOfIncome :=
-  h.2.2.2
+  h.2.2.2.1
 
 def Rule34AReconventionApplicationPermitted
     (a : Rule34AInterimPaymentFacts) : Prop :=
@@ -38502,6 +38504,22 @@ example : ¬ Rule34AConfidentialityAndWithdrawal
       Rule34AInterimPaymentFacts) := by
   simp [Rule34AConfidentialityAndWithdrawal,
     rule34aInterimPaymentEligibleFixture]
+
+
+/-! Rule 34A(1): the medical-cost/loss-of-income head must arise from
+    physical disability or death, not merely coexist with an eligible action. -/
+
+theorem rule34a_application_requires_medical_cost_or_income_loss_nexus
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AApplicationPermitted a) :
+    a.medicalCostsOrLossOfIncomeAriseFromPhysicalDisabilityOrDeath :=
+  h.2.2.2.2
+
+example : ¬ Rule34AApplicationPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       medicalCostsOrLossOfIncomeAriseFromPhysicalDisabilityOrDeath := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AApplicationPermitted, rule34aInterimPaymentEligibleFixture]
 
 /-! Rule 34A(1), (2), (4) and (5): the order route is not detached from
     the qualifying application, affidavit particulars or supporting proof. -/
