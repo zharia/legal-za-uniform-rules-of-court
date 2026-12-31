@@ -439,7 +439,7 @@ Address for service:
 3. Form 2C includes the prescribed supporting affidavit appearing after the notice portion in GN R.61/2019. It is part of the Gazette form text and must not be omitted from a full transcription.
 4. Form 9 and Form 10 are the 2021 substituted forms. Form 10 is the prescribed combined summons form; the Gazette's annexure layout is represented textually rather than as a facsimile.
 5. Form 16A is the 2024 substituted version, not the earlier 2018 version.
-6. This document does not transcribe Forms 20A, 21A, 25, 26, 27 or Second Schedule Form D. Their bodies remain separate source tasks.
+6. Forms 20A, 21A, 25, 26, 27 and Second Schedule Form D have since been transcribed below. Forms 20A, 21A, 25, 26 and 27 have Gazette-derived bodies; Form D remains a SAFLII-reproduction working text pending authoritative body/current-use verification and full page-image proof.
 
 
 ## Form 20A — Notice of attachment in execution
