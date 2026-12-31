@@ -33401,8 +33401,6 @@ example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
   simp [Rule57ReleaseNoticeAndMasterReportCompliant,
     rule57ReleaseNoticeAndMasterReportFixture]
 
-end SouthAfricanUniformRules
-
 
 /-- Rule 67A(4)(b) permits a costs order to authorise multiple-practitioner
     fees before the bill is drawn. The later bill need not in fact include
@@ -33419,3 +33417,5 @@ example : Rule67A69MultiplePractitionerFeesCompliant
   simp [Rule67A69MultiplePractitionerFeesCompliant,
     Rule67ACostsTariffCompliant, Rule69MultiplePractitionerFeesCompliant,
     rule67ACostsFixture, rule69ReservationFeeFixture]
+
+end SouthAfricanUniformRules
