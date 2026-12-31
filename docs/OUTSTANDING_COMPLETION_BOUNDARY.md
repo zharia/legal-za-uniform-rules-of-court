@@ -1,10 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; full Lean build and unfinished-proof/axiom guard passed in [run #52972268793](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52972268793). Rule 23's integrated Rule 6(5)(f) trigger, mandatory notice delivery, alternative exception ground and cross-year Rule 6 expiry witnesses are validated.
+**Latest validated Lean head:** `d485dd2ad8842d1567b92ef80318e40997d35b69`; full Lean build and unfinished-proof/axiom guard passed in [run #52981372798](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52981372798). This includes Rule 25–26 bridge repair and the integrated Rule 26–29 test batch.
 
-**Latest completed Pages/source-consistency check:** run #52972029073 passed for 4,113 declarations. The later anonymous Rule 23 witnesses shifted source lines; the exact line map was regenerated in `23829480748366a48c58a0a5f11df52ddbdf08ca`. Fresh Pages/provenance/source/browser run #52972591118 is in progress.
+**Latest completed Pages/source-consistency check:** run #52972591118 passed for 4,113 declarations. The Rule 26–29 batch added 15 named declarations; provenance was regenerated to 4,128 entries in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`. Fresh Pages/provenance/source/browser validation is pending.
 
-**Live declaration inventory:** 4,113 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4,128 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
 
 
@@ -2108,3 +2108,8 @@ Rule 40 now explicitly separates applicant eligibility from registrar referral, 
 ## Rule 26–29 integrated implementation checkpoint — 31 December 2026
 
 The Rule 25–26 cross-rule proof repair passed full Lean build and unfinished-proof/axiom guard in run #52980511364. The subsequent Rule 27–29 batch is committed in `351e81e5ce28dccb89f55ed8f0c255bd92e79820` and `3083a13fdcf025b4fd00cc03af5397de8d1e358f`; its integrated build and refreshed provenance/site validation are pending. Rule 28's seasonal-exclusion scope remains an explicit interpretive/source-boundary issue.
+
+
+## Rule 26–29 implementation validation — 31 December 2026
+
+Rule 25–26 cross-rule proof repair passed full Lean build #52980511364. The subsequent Rule 27–29 integrated batch passed full Lean build and unfinished-proof/axiom guard #52981372798. Provenance is reconciled to 4,128 declarations in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`; fresh Pages/source/browser check pending. Rule 28 seasonal-scope and source/version work remain open; all affected Rules remain Partial.
