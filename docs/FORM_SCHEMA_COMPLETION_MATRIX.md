@@ -15,9 +15,9 @@
 
 | Schedule | Form | Controlling source/version | Field inventory | Executable validation currently recorded | Source-image / comparison status |
 |---|---|---|---|---|---|
-| First | 1 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; 17 slots; no conditional validation predicate recorded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 1 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | New edictal-citation predicate checks defendant/unknown-whereabouts particulars, summons claims, variable publication period, default warning and service address. | Heading/sequence image pass only; full field-by-field comparison open. |
 | First | 2A | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Conditional service-address channels and 25 km boundary; 15-day answering-affidavit period. | Heading/sequence image pass only; full field-by-field comparison open. |
-| First | 3 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; 27 slots; no conditional validation predicate recorded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 3 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | New provisional-sentence summons predicate checks amount/interest/cause/instrument, payment demand, hearing/affidavit directions, security and sheriff return. | Heading/sequence image pass only; full field-by-field comparison open. |
 | First | 7 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | New third-party notice predicate checks annexed grounds, variable notice period, service-address exclusion and printed 20-day plea period. | Heading/sequence image pass only; full field-by-field comparison open. |
 | First | 8 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | New alleged-partner notice predicate checks partnership period, 10-day notice, filing/service, address exclusion and consequences. | Heading/sequence image pass only; full field-by-field comparison open. |
 | First | 11 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | New affidavit predicate checks both First Schedule parts, Second Schedule accounting, conditional objection grounds and former-document particulars, no-other-documents statement and oath. | Heading/sequence image pass only; full field-by-field comparison open. |
