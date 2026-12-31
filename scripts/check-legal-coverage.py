@@ -323,6 +323,7 @@ for theorem in (
     "form17_typed_schema_rejects_missing_applicant_identity",
     "form17_typed_schema_rejects_empty_orders_sought",
     "form17_typed_schema_rejects_reply_after_rule43_deadline",
+    "form17_typed_schema_rejects_reply_before_service_date",
     "form17_typed_schema_rejects_missing_reply_service_address",
     "form17_typed_schema_accepts_no_defence_without_reply_fields",
     "form17_typed_schema_rejects_invalid_applicant_signature_date",
