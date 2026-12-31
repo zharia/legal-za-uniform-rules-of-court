@@ -305,11 +305,9 @@ for theorem in (
     "rule70_year_end_exclusion_does_not_include_15_december_or_16_january",
     "form26_inspection_expiry_applies_rule1_and_rule70_exclusions",
     "form26_opposition_expiry_is_ten_court_days_after_inspection_expiry",
-    "Form17Rule43IntegratedWorkflowCompliant",
     "form17_rule43_integrated_defended_route_resolves_service_deadline",
     "form17_rule43_integrated_rejects_incorrect_resolved_deadline",
     "form17_rule43_integrated_no_defence_route_has_no_reply_deadline_duty",
-    "Form26Rule70IntegratedWorkflowCompliant",
     "form26_rule70_integrated_accepts_opposed_taxation_route",
     "form26_rule70_integrated_rejects_unopposed_taxation_before_both_windows_expire",
     "form26_rule70_integrated_rejects_unexcepted_seasonal_taxation",
@@ -451,6 +449,9 @@ for theorem in (
     "second_schedule_form_d_rejects_missing_group_areas_status",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
+
+for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant"):
+    assert f"def {declaration}" in schedule_forms, f"missing integrated Schedule form predicate: {declaration}"
 
 form_traceability = (root / "docs/FORM_RULE_TRACEABILITY.md").read_text()
 form_rows = [
