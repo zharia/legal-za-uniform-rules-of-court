@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4530 declarations across 399 module/section groups; 399 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4552 declarations across 400 module/section groups; 400 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 548 |
+| lean/ScheduleFormCatalogue.lean | 570 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
 | **Total** | **4511** |
 ## Declaration-by-declaration inventory
@@ -6117,3 +6117,34 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_auction_to_registration_rejects_transfer_after_cancelled_unreauctioned_sale (L4748)
 - theorem form21_auction_to_registration_accepts_transfer_after_reauction (L4761)
 - theorem form21_auction_to_registration_accepts_conditional_occupation_and_eviction (L4774)
+
+
+### lean/ScheduleFormCatalogue.lean — Form 17 and Form 26 typed field schemas
+
+**Declarations:** 22  
+**Rule/source references:** [Rule 43 and Form 17](../Uniform-Rules-of-Court.md#L3856-L3914); [Rule 70(3B)–(4) and Form 26](../Uniform-Rules-of-Court.md#L6524-L6700); Gazette form sources GN R.1318/2018 and GN R.107/2020, recorded in [the form source audit](../forms/FORM_SOURCE_AUDIT.md).
+
+**Proof boundary:** adds typed text/date/requiredness checks to the existing Form 17 and Form 26 Boolean/workflow models. Form 17 validates division and party names, at least one non-empty order, annexed statement, applicant signature/date, and the defended reply's filing, date, Rule 6(5)(b) address, service, admissions/denials and concise defence. The actual reply date is checked against the Rule 43 deadline resolver. The no-defence route leaves reply fields optional. Form 26 validates case/party/party-giving-notice, taxing-master place, inspection address/hours, attached bill, the two printed ten-day periods, attorney/recipient particulars, signature and valid date. Free-text legal sufficiency and complete production schemas remain outside this predicate.
+
+- def gregorianDateOnOrBefore (L4807)
+- def form17ReplyOnOrBeforeDeadline (L4814)
+- structure Form17TypedNoticeSchema2026 (L4820)
+- def ValidForm17TypedNoticeSchema2026 (L4838)
+- def form17TypedNoticeCompleteFixture (L4863)
+- theorem form17_typed_schema_accepts_complete_defended_notice (L4880)
+- theorem form17_typed_schema_rejects_missing_applicant_identity (L4884)
+- theorem form17_typed_schema_rejects_empty_orders_sought (L4888)
+- theorem form17_typed_schema_rejects_reply_after_rule43_deadline (L4892)
+- theorem form17_typed_schema_rejects_missing_reply_service_address (L4898)
+- theorem form17_typed_schema_accepts_no_defence_without_reply_fields (L4902)
+- theorem form17_typed_schema_rejects_invalid_applicant_signature_date (L4914)
+- structure Form26TypedNoticeSchema2026 (L4920)
+- def ValidForm26TypedNoticeSchema2026 (L4940)
+- def form26TypedNoticeCompleteFixture (L4962)
+- theorem form26_typed_schema_accepts_complete_taxation_notice (L4981)
+- theorem form26_typed_schema_rejects_missing_case_number (L4984)
+- theorem form26_typed_schema_rejects_missing_bill_of_costs (L4988)
+- theorem form26_typed_schema_rejects_wrong_inspection_period (L4992)
+- theorem form26_typed_schema_rejects_wrong_opposition_period (L4996)
+- theorem form26_typed_schema_rejects_missing_inspection_address (L5000)
+- theorem form26_typed_schema_rejects_invalid_signed_date (L5004)

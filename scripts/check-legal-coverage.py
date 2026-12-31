@@ -319,6 +319,20 @@ for theorem in (
     "form21_auction_to_registration_rejects_transfer_after_cancelled_unreauctioned_sale",
     "form21_auction_to_registration_accepts_transfer_after_reauction",
     "form21_auction_to_registration_accepts_conditional_occupation_and_eviction",
+    "form17_typed_schema_accepts_complete_defended_notice",
+    "form17_typed_schema_rejects_missing_applicant_identity",
+    "form17_typed_schema_rejects_empty_orders_sought",
+    "form17_typed_schema_rejects_reply_after_rule43_deadline",
+    "form17_typed_schema_rejects_missing_reply_service_address",
+    "form17_typed_schema_accepts_no_defence_without_reply_fields",
+    "form17_typed_schema_rejects_invalid_applicant_signature_date",
+    "form26_typed_schema_accepts_complete_taxation_notice",
+    "form26_typed_schema_rejects_missing_case_number",
+    "form26_typed_schema_rejects_missing_bill_of_costs",
+    "form26_typed_schema_rejects_wrong_inspection_period",
+    "form26_typed_schema_rejects_wrong_opposition_period",
+    "form26_typed_schema_rejects_missing_inspection_address",
+    "form26_typed_schema_rejects_invalid_signed_date",
     "form16B_field_catalogue_has_thirty_nine_entries",
     "form16B_field_catalogue_has_no_duplicate_fields",
     "form25_field_catalogue_has_twenty_entries",
@@ -457,9 +471,11 @@ for theorem in (
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
-for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "ValidForm21AuctionToRegistrationWorkflow2024"):
+for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "gregorianDateOnOrBefore", "form17ReplyOnOrBeforeDeadline"):
     assert f"def {declaration}" in schedule_forms, f"missing integrated Schedule form predicate: {declaration}"
 assert "structure Form21AuctionToRegistrationWorkflow2024" in schedule_forms, "missing integrated Form 21 workflow record"
+assert "structure Form17TypedNoticeSchema2026" in schedule_forms, "missing typed Form 17 schema"
+assert "structure Form26TypedNoticeSchema2026" in schedule_forms, "missing typed Form 26 schema"
 
 form_traceability = (root / "docs/FORM_RULE_TRACEABILITY.md").read_text()
 form_rows = [
