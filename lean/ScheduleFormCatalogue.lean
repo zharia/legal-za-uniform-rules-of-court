@@ -5017,4 +5017,110 @@ theorem form26_typed_schema_rejects_invalid_signed_date :
         dateSigned := some { year := 2026, month := 2, day := 30 } } = false := by decide
 
 
+
+/-! ## Rule 54 / Form 16B — typed supplementary contact record
+
+The Gazette Form 16B is preserved unchanged. Rule 54(8)(d)(iv)–(v) requires
+contact particulars not expressly labelled on that form, so this separate
+companion record captures the DPP contact in every case and the audiovisual
+coordinator contact when the court authorises remote testimony. This models
+the required information; it does not claim that a supplemental record has
+been formally approved as a replacement or amendment to Form 16B.
+Source: GN R.7531/2026, GG 54757, substituted Rule 54(8)(d)(iv)–(v).
+-/
+
+structure Rule54Form16BContactSupplement2026 where
+  dppName : String
+  dppContactDetails : String
+  audiovisualCoordinatorName : Option String
+  audiovisualCoordinatorContactDetails : Option String
+  deriving DecidableEq, Repr
+
+def ValidRule54Form16BContactSupplement2026
+    (a : Rule54Form16BContactSupplement2026)
+    (audiovisualRequired : Bool) : Bool :=
+  decide (0 < a.dppName.length) &&
+  decide (0 < a.dppContactDetails.length) &&
+  (!audiovisualRequired ||
+    ((match a.audiovisualCoordinatorName with
+      | some name => decide (0 < name.length)
+      | none => false) &&
+     (match a.audiovisualCoordinatorContactDetails with
+      | some details => decide (0 < details.length)
+      | none => false)))
+
+def Rule54Form16BTypedContactAlignmentCompliant
+    (alignment : Rule54Form16BAlignment2026)
+    (supplement : Rule54Form16BContactSupplement2026) : Prop :=
+  ValidRule54Form16BAlignment2026 alignment ∧
+  ValidRule54Form16BContactSupplement2026 supplement
+    alignment.subpoena.courtAuthorisedAudiovisualTestimony = true
+
+def rule54Form16BContactSupplementCompleteFixture :
+    Rule54Form16BContactSupplement2026 :=
+  { dppName := "Director of Public Prosecutions"
+    dppContactDetails := "DPP office telephone and email"
+    audiovisualCoordinatorName := some "Audiovisual Coordinator"
+    audiovisualCoordinatorContactDetails := some "Coordinator telephone and email" }
+
+def rule54Form16BAlignmentAudiovisualFixture :
+    Rule54Form16BAlignment2026 :=
+  { rule54Form16BAlignmentFixture with
+    subpoena := { rule54Form16BAlignmentFixture.subpoena with
+      courtAuthorisedAudiovisualTestimony := True
+      audiovisualLinkSentWhenAuthorised := True
+      audiovisualCoordinatorContactIncluded := True
+      proofOfLinkAndAnyResponseSubmitted := True }
+    audiovisualCoordinatorContactSupplementProvided := True }
+
+theorem rule54_form16b_typed_contact_alignment_accepts_complete_supplement :
+    Rule54Form16BTypedContactAlignmentCompliant
+      rule54Form16BAlignmentFixture
+      rule54Form16BContactSupplementCompleteFixture := by
+  simp [Rule54Form16BTypedContactAlignmentCompliant,
+    ValidRule54Form16BContactSupplement2026,
+    rule54Form16BAlignmentFixture,
+    rule54Form16BContactSupplementCompleteFixture,
+    ValidRule54Form16BAlignment2026,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+theorem rule54_form16b_typed_contact_rejects_missing_dpp_name :
+    ValidRule54Form16BContactSupplement2026
+      { rule54Form16BContactSupplementCompleteFixture with dppName := "" }
+      false = false := by decide
+
+theorem rule54_form16b_typed_contact_rejects_missing_dpp_contact :
+    ValidRule54Form16BContactSupplement2026
+      { rule54Form16BContactSupplementCompleteFixture with
+        dppContactDetails := "" } false = false := by decide
+
+theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_name :
+    ValidRule54Form16BContactSupplement2026
+      { rule54Form16BContactSupplementCompleteFixture with
+        audiovisualCoordinatorName := none } true = false := by decide
+
+theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_contact :
+    ValidRule54Form16BContactSupplement2026
+      { rule54Form16BContactSupplementCompleteFixture with
+        audiovisualCoordinatorContactDetails := none } true = false := by decide
+
+theorem rule54_form16b_typed_contact_accepts_authorised_audiovisual_route :
+    Rule54Form16BTypedContactAlignmentCompliant
+      rule54Form16BAlignmentAudiovisualFixture
+      rule54Form16BContactSupplementCompleteFixture := by
+  simp [Rule54Form16BTypedContactAlignmentCompliant,
+    ValidRule54Form16BContactSupplement2026,
+    rule54Form16BAlignmentAudiovisualFixture,
+    rule54Form16BAlignmentFixture,
+    rule54Form16BContactSupplementCompleteFixture,
+    ValidRule54Form16BAlignment2026,
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026]
+
+theorem rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised :
+    ValidRule54Form16BContactSupplement2026
+      { rule54Form16BContactSupplementCompleteFixture with
+        audiovisualCoordinatorName := none
+        audiovisualCoordinatorContactDetails := none } false = true := by decide
+
+
 end SouthAfricanUniformRules
