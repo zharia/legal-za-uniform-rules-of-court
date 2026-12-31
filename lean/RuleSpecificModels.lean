@@ -8445,6 +8445,122 @@ def Rule22UnansweredAllegationsDeemedAdmitted (p : Rule22PleaFacts) : Prop :=
 def Rule22Rule30ActionAvailable (p : Rule22PleaFacts) : Prop :=
   Rule22NonComplianceIsIrregularStep p → p.otherPartyMayActUnderRule30
 
+/-! Per-allegation Rule 22 semantics. The source requires a disposition for
+    each material allegation, makes an unaddressed allegation a deemed admission,
+    requires the extent of any non-admission, and requires a necessary explanation
+    or qualification of a denial. The supplied completeness proposition records
+    that the response list covers the material allegations in the pleading. -/
+
+inductive Rule22AllegationDisposition where
+  | admitted
+  | denied
+  | confessedAndAvoided
+  | notAdmitted
+  | omitted
+  deriving DecidableEq, Repr
+
+structure Rule22AllegationResponse where
+  disposition : Rule22AllegationDisposition
+  extentOfNonAdmissionSpecified : Prop
+  explanationOrQualificationNecessary : Prop
+  explanationOrQualificationStated : Prop
+
+def Rule22AllegationResponseCompliant (r : Rule22AllegationResponse) : Prop :=
+  (r.disposition = .notAdmitted → r.extentOfNonAdmissionSpecified) ∧
+    (r.disposition = .denied ∧ r.explanationOrQualificationNecessary →
+      r.explanationOrQualificationStated)
+
+def Rule22AllegationDeemedAdmitted (r : Rule22AllegationResponse) : Prop :=
+  r.disposition = .omitted
+
+def Rule22DetailedPleaAllegationsCompliant
+    (responses : List Rule22AllegationResponse)
+    (allMaterialAllegationsRepresented : Prop) : Prop :=
+  allMaterialAllegationsRepresented ∧
+    ∀ response ∈ responses, Rule22AllegationResponseCompliant response
+
+theorem rule22_detailed_plea_requires_each_material_allegation_to_be_represented
+    (responses : List Rule22AllegationResponse)
+    (hall : allMaterialAllegationsRepresented : Prop)
+    (h : Rule22DetailedPleaAllegationsCompliant responses allMaterialAllegationsRepresented) :
+    allMaterialAllegationsRepresented :=
+  h.1
+
+theorem rule22_detailed_allegation_response_is_compliant
+    (responses : List Rule22AllegationResponse)
+    (allMaterialAllegationsRepresented : Prop)
+    (h : Rule22DetailedPleaAllegationsCompliant responses allMaterialAllegationsRepresented)
+    (response : Rule22AllegationResponse)
+    (hresponse : response ∈ responses) :
+    Rule22AllegationResponseCompliant response :=
+  h.2 response hresponse
+
+example : Rule22AllegationResponseCompliant
+    { disposition := .admitted
+      extentOfNonAdmissionSpecified := False
+      explanationOrQualificationNecessary := False
+      explanationOrQualificationStated := False } := by
+  simp [Rule22AllegationResponseCompliant]
+
+example : Rule22AllegationResponseCompliant
+    { disposition := .denied
+      extentOfNonAdmissionSpecified := False
+      explanationOrQualificationNecessary := True
+      explanationOrQualificationStated := True } := by
+  simp [Rule22AllegationResponseCompliant]
+
+example : ¬ Rule22AllegationResponseCompliant
+    { disposition := .denied
+      extentOfNonAdmissionSpecified := False
+      explanationOrQualificationNecessary := True
+      explanationOrQualificationStated := False } := by
+  simp [Rule22AllegationResponseCompliant]
+
+example : Rule22AllegationResponseCompliant
+    { disposition := .notAdmitted
+      extentOfNonAdmissionSpecified := True
+      explanationOrQualificationNecessary := False
+      explanationOrQualificationStated := False } := by
+  simp [Rule22AllegationResponseCompliant]
+
+example : ¬ Rule22AllegationResponseCompliant
+    { disposition := .notAdmitted
+      extentOfNonAdmissionSpecified := False
+      explanationOrQualificationNecessary := False
+      explanationOrQualificationStated := False } := by
+  simp [Rule22AllegationResponseCompliant]
+
+example : Rule22AllegationDeemedAdmitted
+    { disposition := .omitted
+      extentOfNonAdmissionSpecified := False
+      explanationOrQualificationNecessary := False
+      explanationOrQualificationStated := False } := by
+  rfl
+
+example : Rule22DetailedPleaAllegationsCompliant
+    [{ disposition := .admitted
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .denied
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := True
+       explanationOrQualificationStated := True },
+     { disposition := .confessedAndAvoided
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .notAdmitted
+       extentOfNonAdmissionSpecified := True
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .omitted
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False }]
+    True := by
+  simp [Rule22DetailedPleaAllegationsCompliant, Rule22AllegationResponseCompliant]
+
 theorem rule22_irregular_plea_entitles_other_party_to_rule30_route
     (p : Rule22PleaFacts)
     (h : Rule22Rule30ActionAvailable p)
@@ -8835,6 +8951,59 @@ def Rule25IssueJoinedAndPleadingsClosed (r : Rule25ReplicationSequence) : Prop :
 def Rule25ReplicationJoinderOfIssueCompliant (r : Rule25ReplicationSequence) : Prop :=
   r.joinderOfIssueUsed →
     r.everyMaterialAllegationNotSpecificallyDealtWithDenied
+
+/-! Per-allegation Rule 25(3) effect. A material allegation specifically
+    dealt with is outside the deemed-denial rule; each material allegation not
+    specifically dealt with must be denied by the joinder of issue. -/
+
+structure Rule25MaterialAllegationTreatment where
+  specificallyDealtWith : Bool
+  deniedByJoinderOfIssue : Bool
+
+def Rule25DetailedJoinderOfIssueCompliant
+    (joinderOfIssueUsed : Prop)
+    (allMaterialAllegationsRepresented : Prop)
+    (treatments : List Rule25MaterialAllegationTreatment) : Prop :=
+  joinderOfIssueUsed →
+    (allMaterialAllegationsRepresented ∧
+      ∀ treatment ∈ treatments,
+        treatment.specificallyDealtWith = true ∨
+          treatment.deniedByJoinderOfIssue = true)
+
+def Rule25DetailedReplicationJoinderCompliant
+    (r : Rule25ReplicationSequence)
+    (allMaterialAllegationsRepresented : Prop)
+    (treatments : List Rule25MaterialAllegationTreatment) : Prop :=
+  Rule25ReplicationJoinderOfIssueCompliant r ∧
+    Rule25DetailedJoinderOfIssueCompliant r.joinderOfIssueUsed
+      allMaterialAllegationsRepresented treatments
+
+theorem rule25_joinder_of_issue_requires_each_unaddressed_allegation_to_be_denied
+    (joinderOfIssueUsed allMaterialAllegationsRepresented : Prop)
+    (treatments : List Rule25MaterialAllegationTreatment)
+    (h : Rule25DetailedJoinderOfIssueCompliant joinderOfIssueUsed
+      allMaterialAllegationsRepresented treatments)
+    (hused : joinderOfIssueUsed)
+    (treatment : Rule25MaterialAllegationTreatment)
+    (htreatment : treatment ∈ treatments)
+    (hnotDealt : treatment.specificallyDealtWith = false) :
+    treatment.deniedByJoinderOfIssue = true := by
+  rcases (h hused).2 treatment htreatment with hdealt | hdenied
+  · cases treatment.specificallyDealtWith <;> simp_all
+  · exact hdenied
+
+example : Rule25DetailedJoinderOfIssueCompliant True True
+    [{ specificallyDealtWith := true, deniedByJoinderOfIssue := false },
+     { specificallyDealtWith := false, deniedByJoinderOfIssue := true }] := by
+  simp [Rule25DetailedJoinderOfIssueCompliant]
+
+example : ¬ Rule25DetailedJoinderOfIssueCompliant True True
+    [{ specificallyDealtWith := false, deniedByJoinderOfIssue := false }] := by
+  simp [Rule25DetailedJoinderOfIssueCompliant]
+
+example : Rule25DetailedJoinderOfIssueCompliant False False
+    [{ specificallyDealtWith := false, deniedByJoinderOfIssue := false }] := by
+  simp [Rule25DetailedJoinderOfIssueCompliant]
 
 theorem rule25_bare_joinder_does_not_require_replication
     (r : Rule25ReplicationSequence)
