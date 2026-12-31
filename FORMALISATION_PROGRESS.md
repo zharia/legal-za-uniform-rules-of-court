@@ -4589,3 +4589,19 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 ## M5 — reconciliation of Form 21 image-proof checkpoint — 31 December 2026
 
 The later source-audit pass completed full field-by-field visual comparison of current Form 21 against GN R.5560/2024, GG 51627, pp. 24–26. This supersedes the earlier note that only page-level inspection was recorded. The current proof count is 21/38 active forms, with 17 open. Form 21 remains Partial because its executable schema and workflow coverage are selective, not because its Gazette image comparison is outstanding.
+
+
+## M5 — Form 21 conditions 1–14 document checklist — 31 December 2026
+
+- Expanded `Form21CurrentSaleConditions2024` with document-presence fields spanning conditions 1–14, the heading, sale certificate and purchaser undertaking.
+- Added 12 positive/negative or conditional regressions for missing Rule 46/bid-dispute/solvency/default/commission/title/liability conditions, conditional occupational rent, purchaser-delay interest and insurance requirements.
+- Full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1450](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53016536176), code commit `3c13b2c799a135d7137dc69846c11a3c703cdc6c`.
+- This is a document-presence checklist, not a fully typed or event-driven procedural model. Clause 8(c), the sheriff's conveyancer-replacement power in clause 14, itemised/conditional 9(b) costs, and actual typed amounts/dates/rates remain open. Preserve judicial and sheriff discretion; a Boolean that says a condition is printed does not prove the process was performed.
+- Updated the Form 21 schema matrix and M5 plan to reflect the new implementation. Full field-by-field visual comparison remains recorded for current Form 21 (GN R.5560/2024, pp. 24–26).
+
+## CI repair — active form image-proof guard — 31 December 2026
+
+- Pages runs #2780–#2788 exposed a documentation/guard mismatch: the three unresolved GN R.3397 forms used the abbreviation “p. 75”, while the new CI assertion requires the literal “page 75”. The matrix now spells out “printed page 75 (PDF page index 26)” for Forms 8, 11 and 12.
+- The latest run #2788 passed the 4,372-declaration provenance check but still failed the Form 8 page-75 assertion before this correction. Earlier run #2787 also caught a transient 12-declaration provenance mismatch while the Form 21 code/provenance update was being reconciled; the latest provenance check is green.
+- Corrected the provenance module totals: seven module rows summed to 4,266; the omitted `LocalDivisionDirectiveModels.lean` contributes 106, bringing the eight-module total to 4,372. The acceptance boundary now reports the same live count.
+- A fresh Pages run is required to verify the guard correction and all documentation changes; no success is claimed until it passes.
