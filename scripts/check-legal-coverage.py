@@ -322,6 +322,14 @@ for theorem in (
     "form21a_cancellation_notice_rejects_missing_sheriff_report",
     "form21a_cancellation_notice_rejects_missing_sale_date",
     "form21a_cancellation_notice_rejects_missing_purchaser_service_details",
+    "form21_current_2024_accepts_permitted_deposit_and_filled_guarantee_period",
+    "form21_current_2024_rejects_deposit_other_than_ten_percent",
+    "form21_current_2024_rejects_superseded_bank_guaranteed_cheque_only_method",
+    "form21_current_2024_requires_principal_disclosure_for_representative",
+    "form21_current_2024_accepts_disclosed_representative_principal",
+    "form21_current_2024_rejects_unfilled_guarantee_period",
+    "form21_current_2024_requires_ten_day_conveyancer_charge_period",
+    "form21_current_2024_rejects_minimum_bid_below_one_thousand_rands",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
