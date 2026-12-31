@@ -2,9 +2,9 @@
 
 **Latest validated Lean head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663). This is an implementation check, not a legal-completeness finding.
 
-**Current validated implementation head:** `b5d747bced656cbe431cfa1a84405348e548a97d`; the complete Rule 24 joinder-mode and delivery/format/particulars negative batch passed full Lean build and unfinished-proof guard in [run #52957473175](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52957473175).
+**Current validated implementation head:** `b8015c7f45cc42773ef09b88d402d74e94303e7d`; the integrated Rule 23 exception/strike-out branch suite passed full Lean build and unfinished-proof guard in [run #52958628819](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52958628819).
 
-**Latest completed Pages/source-consistency check:** run #52957385141 passed for 4,106 declarations. The later Rule 24 anonymous regression examples shifted downstream declaration line positions; the 4,106-entry provenance map has been regenerated in `ca9cdf013fe405ae48fd1cad62d78dad852a701b`. Fresh Pages/provenance/source/browser run [#52957647472](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52957647472) is in progress. The intervening failures were stale-line-map checks and are superseded by this regeneration.
+**Latest completed Pages/source-consistency check:** run #52958573914 passed for 4,108 declarations. The later Rule 23 anonymous regression suite shifted downstream declaration line positions; the 4,108-entry provenance map has been regenerated in `7a61d275c2217d5fd88e641648830b738e6cd283`. Fresh Pages/provenance/source/browser validation is pending.
 
 **Live declaration inventory:** the latest validated inventory is 4,089 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. The new anonymous regression example is not a named declaration under the provenance check's declaration grammar. This inventory is traceability metadata, not proof of legal completeness.
 
