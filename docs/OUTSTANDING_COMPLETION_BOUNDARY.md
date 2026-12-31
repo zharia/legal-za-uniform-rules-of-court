@@ -2113,3 +2113,8 @@ The Rule 25–26 cross-rule proof repair passed full Lean build and unfinished-p
 ## Rule 26–29 implementation validation — 31 December 2026
 
 Rule 25–26 cross-rule proof repair passed full Lean build #52980511364. The subsequent Rule 27–29 integrated batch passed full Lean build and unfinished-proof/axiom guard #52981372798. Provenance is reconciled to 4,128 declarations in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`; fresh Pages/source/browser check pending. Rule 28 seasonal-scope and source/version work remain open; all affected Rules remain Partial.
+
+
+## Rules 30–32 regression checkpoint — 31 December 2026
+
+The integrated Rule 30–32 test batch is committed in `39fd36ef856a82172309012572a848cefcfc8a08`; full Lean build pending. It adds no named declarations, so the provenance inventory remains 4,128. Rule statuses remain Partial.
