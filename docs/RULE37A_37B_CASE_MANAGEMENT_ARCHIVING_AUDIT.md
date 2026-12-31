@@ -1,0 +1,24 @@
+# Rules 37A–37B — judicial case management and administrative archiving audit
+
+**Audit date:** 31 December 2026  
+**Source boundary:** supplied Uniform Rules transcription, Rules 37A and 37B. The models use no external cases, commentary or legislation.
+
+## Rule 37A coverage
+
+The existing model represents the post-notice-of-intention-to-defend management trigger; designated categories and other proceedings selected by the Judge President; primary party/representative responsibility; registrar compliance letters and referral after non-adherence; trial-readiness certification and its Rule 35 / Rule 36(9) gates; discovery directions; electronic registrar notice and address routing; pre-trial meeting and two-day file/minute delivery; conference minutes and binding timetables; statement of disputed and undisputed issues; agenda matters; judicial engagement; available conference outcomes; excluded settlement material; the record placed before the trial judge; and the trial judge's entitlement to have regard to that record.
+
+Two semantic refinements were made in the latest batch:
+- Rule 37A(11)(a): settlement exploration remains a duty, while the enquiry about voluntary mediation is conditional on mediation being appropriate. The former model exposed the conditional field but did not enforce it.
+- Rule 37A(15): a new judge-separation predicate requires distinct case-management and trial judges unless the parties agree in writing that the same judge may perform both roles.
+
+The regression batch contains four positive/negative mediation cases and three judge-separation cases.
+
+## Rule 37B coverage
+
+The existing model uses calendar-month arithmetic for the 24-month trigger and the Rule 1 court-day engine for the 30-court-day written notice period. It distinguishes the two independent archiving triggers (no written trial-set-down application within 24 months, or the matter not ready for Rule 37A referral after that period), the registrar's notice and archive conditions, an extension application in chambers by a notified party who has not taken the specified steps, the terms/timetable/trial-set-down deadline required in an extension order, and referral to a Rule 37A case-management judge after extension.
+
+The Rule 37B 24-month boundary and 30-court-day notice boundary already have executable calendar witnesses. The model remains subject to broader negative and source/version audit; no Rule is promoted to Complete.
+
+## Validation and remaining work
+
+Rule 35–36 and Rule 37A refinements are committed in `54030e72f7a666a3564d6d4fc6b8b8dbfb3095c3`; the preceding Rule 35–36 implementation and regression batch is in `fc48b32aeed7bb0e88837cfc7b4ab54514dd74aa`. Integrated Lean validation is pending. Remaining Rule 37A/37B work includes broader adversarial combinations across the registrar, conference, certification, extension and archive pathways, invalid-date and public-holiday boundaries for all relevant clocks, and source/version reconciliation. This audit does not assert legal completeness.
