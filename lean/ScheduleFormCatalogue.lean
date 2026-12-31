@@ -4017,7 +4017,7 @@ def rule70YearEndExcludedDatesForYear (year : Nat) : List GregorianDate :=
   ((List.range 15).map (fun dayOffset =>
     ({ year := year, month := 1, day := dayOffset + 1 } : GregorianDate))) ++
   ((List.range 16).map (fun dayOffset =>
-    ({ year := year, month := 12, day := dayOffset + 16 } : GregorianDate))
+    ({ year := year, month := 12, day := dayOffset + 16 } : GregorianDate)))
 
 def rule70YearEndExcludedDates (startYear endYear : Nat) : List GregorianDate :=
   if endYear < startYear then []
