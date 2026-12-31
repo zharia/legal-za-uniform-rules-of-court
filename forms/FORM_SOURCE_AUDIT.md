@@ -15,7 +15,9 @@ The supplied 4 July 2025 SAFLII consolidation includes the Schedule's form ident
 
 2. **Department of Justice High Court forms index.** The Department publishes a limited set of PDF eForms at [High Court Uniform Rules forms](https://www.justice.gov.za/forms/form_hcur.htm). The current index exposes 19 forms: First Schedule Forms 2, 2(A), 6, 7, 8, 11–15, 17, 19 and 21, plus Second Schedule Forms A, B, C, E, F and H. It also lists Forms 22–24 as repealed. It does not publish all active forms or all Second Schedule instruments.
 
-3. **Secondary consolidation.** The [SAFLII/UWC consolidation](https://www.uwc.ac.za/files/files/Uniform-Rules-of-Court-F.pdf) is useful for rule text and form titles, but it also states that the printable forms are separate PDFs. It is not a substitute for the Gazette where a form has been substituted.
+3. **Consolidated Rules text (Department-hosted).** The Department-hosted [4 July 2025 consolidated Rules PDF](https://www.justice.gov.za/legislation/rules/Uniform-Rules-of-Court-GG999-GNR48-19650112-SAFLII.pdf) is an official Department-hosted access point for the consolidation, but the document itself is a consolidation rather than the original Gazette facsimile. It expressly states that forms are supplied as separate PDFs. Its Second Schedule records Form D's identifier and title but omits the body; it therefore supports an identifier/title and printed amendment-history cross-check only, not body transcription or page-image proof.
+
+4. **Secondary consolidation and reproduction.** The [SAFLII/UWC consolidation](https://www.uwc.ac.za/files/files/Uniform-Rules-of-Court-F.pdf) is useful for rule text and form titles, but it also states that the printable forms are separate PDFs. The [one-page SAFLII Form D reproduction](https://www.saflii.org/images/uniformrules/59_1959_supreme_court_2_second_schedule_form_d.pdf) supplies the current working text transcription only; its screenshot/page-image endpoint was unavailable during this audit. Neither is a substitute for the Gazette where a form has been substituted.
 
 ## GN R.3397/2023 — primary form text now located
 
@@ -221,3 +223,8 @@ Located the exact one-page SAFLII reproduction already identified in the working
 ### 1 January 2027 — Typed Rule 54/Form 16B contact supplement
 
 A separate typed companion record now checks actual non-empty DPP name/contact particulars and, when audiovisual testimony is authorised, coordinator name/contact particulars. It composes with the existing 39-field Form 16B alignment predicate and Rule 54 audiovisual link/proof requirements. This strengthens data validation without altering the Gazette form. It does not resolve whether a separate supplement is legally sufficient or whether formal Rules Board correction is required; the Rule 54(8)(d)(iv)–(v) mismatch remains open.
+
+
+### 1 January 2027 — Department-hosted consolidation source pinpoint
+
+The exact Department-hosted 4 July 2025 consolidation URL was independently retrieved and its Schedule section checked. It is the consolidated text that says “FOR FORMS PLEASE SEE PDFs”; the Second Schedule records Form D's title but not its body. This improves the provenance trail for the title/amendment-history check, but does not change the body evidence grade: the working transcription remains secondary-source-only, the page-image comparison remains unavailable, and Form D remains the sole 37/38 image-proof exception. No current-use assurance is inferred from the absence of a substitution annotation in that consolidation.
