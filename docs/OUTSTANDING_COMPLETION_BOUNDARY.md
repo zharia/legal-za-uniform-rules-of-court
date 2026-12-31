@@ -1,10 +1,11 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** c2fe2e9bcf852d656b77e664d019e89d33b54e6d; full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1505](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53035826059). This includes the Rule 33 optional document/inference-power correction and the Rule 34A procedure-direction and no-pleading safeguards. The subsequent Rule 34A integrated application/evidence/order gate is committed as 465901d23df245452ae3ae3cb71f80808137b4f8; Lean run #1506 is pending.
+**Latest validated Lean head:** 936cb3c7a7834bb7626168ce17f554efbd48808a; the full eight-module build and unfinished-proof/axiom guard passed in [run #1508](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53038622618). This includes Form 21 conditions 4 and 5(a)–(c): bid-dispute re-auction, sheriff selling mistakes, suspected bidder inability to pay, refusal/provisional acceptance, and re-auction after refusal. A follow-up naming refinement makes the immediate timing in condition 5(c) explicit; run #1509 is pending.
 
-**Latest completed Pages/source-consistency check:** [run #2935 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53036702303), including exact eight-module declaration provenance, source/coverage consistency and browser acceptance checks.
+**Latest completed Pages/source-consistency check:** [run #2940 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53038245842), including exact eight-module declaration provenance, source/coverage consistency and browser acceptance checks. The expanded 4,485-declaration inventory and new Form 21 source crosswalk are under validation in run #2946.
 
-**Live declaration inventory at the latest completed provenance build:** 4,467 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness. The pending Rule 34A integration adds one predicate and four regression witnesses; refresh this inventory after the integrated Lean run.
+**Live declaration inventory at the latest regenerated provenance:** 4,485 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness.
+
 
 
 ## Current Rule 41 validation batch
@@ -2318,3 +2319,14 @@ An initial implementation duplicated existing resolvers and displaced the canoni
 - **Rule 34A(7)–(9):** court-directed further procedure/early trial is conditional on an application; an interim-payment order must not be pleaded and must not be disclosed before quantum is determined. The corrected witnesses passed in Lean run #1505.
 - **Rule 34A(1), (2), (4)–(5):** new Rule34AOrderFullyPermitted composes the qualifying injury/death claim, expiry of the notice-to-defend period, application, Rule 34A(2) affidavit particulars and documentary proof, and the independent liability/judgment, justness, reasonable-proportion and insurance/means requirements. Four witnesses cover the valid route and missing application, affidavit particulars or documentary proof. Code commit 465901d23df245452ae3ae3cb71f80808137b4f8; integrated Lean run #1506 pending at checkpoint time.
 - Documentation updated in the Rule semantic register and M2 milestone plan. Rules 33 and 34A remain **Partial**; this batch does not close their source/amendment proof, remaining discretion, complete interaction tests or independent review.
+
+
+## Form 21 — conditions 4 and 5(a)–(c) bid and sheriff safeguards (31 December 2026)
+
+- Added a separate typed event model rather than folding optional powers into the printed-condition checklist.
+- Condition 4: a bid dispute may lead to re-auction, but the model does not compel re-auction merely because a dispute exists.
+- Condition 5(a): a sheriff's selling mistake cannot be treated as binding; rectification remains optional and requires an actual mistake.
+- Condition 5(b): refusal or provisional acceptance is gated by the sheriff's suspicion that the bidder cannot pay the deposit or balance; the alternatives cannot both occur. Provisional satisfaction is tied to a provisional acceptance.
+- Condition 5(c): a re-auction after refusal is gated by refusal under the suspicion pathway; the field now explicitly records that the re-auction is immediate.
+- Fourteen positive/negative examples cover optionality and invalid event combinations. Full Lean run #1508 passed before the immediate-field naming refinement; #1509 is pending. The provenance refresh records 17 new declarations and exact line mappings; Pages/source validation #2946 is pending.
+- Form 21 remains Partial. This tranche does not close the commission blank in condition 9(a), the fully typed title/insurance/transfer/occupation terms, the integrated sale-to-transfer workflow, or M5's full 38-form/source-proof exit gate.
