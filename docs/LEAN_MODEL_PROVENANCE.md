@@ -6208,7 +6208,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ScheduleFormCatalogue.lean — Form 21 Rule 46(11) chronology and evidence-reference audit
 
 **Declarations:** 22  
-**Rule/source references:** [Rule 46(11)](../Uniform-Rules-of-Court.md#L5730-L5775) and the current Form 21 source record [GN R.5560/2024](../forms/FORM_21_CURRENT_2024.md).
+**Rule/source references:** [Rule 46(11)](../Uniform-Rules-of-Court.md#L4379-L4394) and the current Form 21 source record [GN R.5560/2024](../forms/FORM_21_CURRENT_2024.md).
 
 **Proof boundary:** adds typed event kinds and records with Gregorian dates and evidence-reference strings. The cancellation route requires the sheriff report and purchaser notice to precede judicial cancellation, re-auction to follow cancellation, and transfer after re-auction. The evidence-reference audit is deliberately separate from legal chronology: an empty reference fails the audit-quality predicate but does not by itself invalidate the legal workflow. Fixture references are illustrative, not real document identifiers. The model does not authenticate evidence, identify actors, or model the full chronology of bid-dispute/refusal re-auctions.
 
