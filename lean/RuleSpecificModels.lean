@@ -38158,7 +38158,7 @@ example : Rule34AFinalAdjustmentCompliant
 
 /-! Rule 34A insurance/means alternatives and final-adjustment branches. -/
 
-def rule34AInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
+def rule34aInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
   { claimForPersonalInjuryOrDeathDamages := True
     claimInReconvention := False
     noticeToDefendPeriodExpired := True
@@ -38185,39 +38185,39 @@ def rule34AInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
     courtOrdersRepaymentVariationDischargeOrContribution := False }
 
 example : Rule34AInterimPaymentOrderPermitted
-    rule34AInterimPaymentEligibleFixture := by
-  simp [Rule34AInterimPaymentOrderPermitted, rule34AInterimPaymentEligibleFixture]
+    rule34aInterimPaymentEligibleFixture := by
+  simp [Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
 
 example : Rule34AInterimPaymentOrderPermitted
-    ({ rule34AInterimPaymentEligibleFixture with
+    ({ rule34aInterimPaymentEligibleFixture with
        defendantInsured := True
        defendantHasMeans := False } : Rule34AInterimPaymentFacts) := by
-  simp [Rule34AInterimPaymentOrderPermitted, rule34AInterimPaymentEligibleFixture]
+  simp [Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
 
 example : ¬ Rule34AInterimPaymentOrderPermitted
-    ({ rule34AInterimPaymentEligibleFixture with
+    ({ rule34aInterimPaymentEligibleFixture with
        defendantInsured := False
        defendantHasMeans := False } : Rule34AInterimPaymentFacts) := by
-  simp [Rule34AInterimPaymentOrderPermitted, rule34AInterimPaymentEligibleFixture]
+  simp [Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
 
 example : Rule34AConfidentialityAndWithdrawal
-    ({ rule34AInterimPaymentEligibleFixture with
+    ({ rule34aInterimPaymentEligibleFixture with
        courtOrdersInterimPayment := False
        interimPaymentMade := False
        interimPaymentNotDisclosedBeforeQuantumDetermined := False
        actionDiscontinuedOrClaimWithdrawn := True
        courtConsentToDiscontinueOrWithdraw := False } :
       Rule34AInterimPaymentFacts) := by
-  simp [Rule34AConfidentialityAndWithdrawal, rule34AInterimPaymentEligibleFixture]
+  simp [Rule34AConfidentialityAndWithdrawal, rule34aInterimPaymentEligibleFixture]
 
 example : ¬ Rule34AConfidentialityAndWithdrawal
-    ({ rule34AInterimPaymentEligibleFixture with
+    ({ rule34aInterimPaymentEligibleFixture with
        courtOrdersInterimPayment := False
        interimPaymentMade := True
        actionDiscontinuedOrClaimWithdrawn := True
        courtConsentToDiscontinueOrWithdraw := False } :
       Rule34AInterimPaymentFacts) := by
-  simp [Rule34AConfidentialityAndWithdrawal, rule34AInterimPaymentEligibleFixture]
+  simp [Rule34AConfidentialityAndWithdrawal, rule34aInterimPaymentEligibleFixture]
 
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
