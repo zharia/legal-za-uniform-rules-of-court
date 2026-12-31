@@ -8,6 +8,10 @@
 
 
 
+## M5 form-source verification — 1 January 2027
+
+Forms 2B and 2C have now received full field-by-field comparison against the English page images in GN R.61/2019, GG 42186: Form 2B, pp. 18–19; Form 2C and its prescribed supporting affidavit, pp. 20–25. The comparison found no transcription discrepancy. The source audit and form matrix record the evidence. The visual-proof queue is now **29/38 complete, 9 remaining**: First Schedule Forms 2, 2(A), 17, 20A, 21A, 26, 27 and 16B; Second Schedule Form D. This closes only the image-comparison subtask for Forms 2B/2C; their full schemas, Rule/workflow assurance and M5 exit criteria remain open. No Lean validation is claimed for this source-only batch.
+
 ## Current Rule 41 validation batch
 
 - Rule 41(4) now has a typed five-court-day notice timeline using the shared Rule 1 deadline engine. Its regression set includes Christmas/New Year, insufficient notice, failure to serve all interested parties and invalid-date cases.
