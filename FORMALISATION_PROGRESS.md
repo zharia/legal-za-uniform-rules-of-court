@@ -4668,3 +4668,12 @@ The later source-audit pass completed full field-by-field visual comparison of c
 - Added ten declarations, including seven positive/negative witnesses, and registered them in the provenance inventory.
 - The model does not calculate the deadline from the service date, determine substantive sufficiency of the defence, or model an extension/condonation. Form 17 remains short of full schema/workflow and page-image proof.
 - Lean and Pages validation are pending.
+
+
+## M5 — First Schedule Form 26 sequential taxation windows — 31 December 2026
+
+- Added an executable event-sequence model for the substituted Form 26 timing: ten days for inspection, then a separate ten-day opposition window beginning only after the inspection period expires.
+- Opposition requires a timely notice, identification of the items objected to and brief reasons. The unopposed route permits submission to the taxing master without further notice only after both windows have expired.
+- Added nine declarations, including six positive/negative state regressions, and registered them in the provenance inventory.
+- The model does not resolve calendar-day versus court-day computation, service-date arithmetic, weekend extensions or judicial relief. It tests sequence and conditions, not a calculated deadline.
+- M5 remains Partial; primary page-image proof for Form 26 and independent legal review remain open. Lean and Pages validation are pending.
