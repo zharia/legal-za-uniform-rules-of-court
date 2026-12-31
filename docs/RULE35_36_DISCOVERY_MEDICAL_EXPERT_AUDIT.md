@@ -7,7 +7,7 @@
 
 The existing models represent the initial discovery demand and 20-day period; discovery on oath in Form 11; separate schedules for documents in possession, validly objected to, and formerly held; bundle-description conventions; omitted witness statements, privileged communications and pleadings/notices; further discovery and sworn non-possession/location statements; Road Accident Fund/vehicle-owner/driver/insurer/employer and cedent routes using Form 12; Form 13/Form 14 inspection procedure and five-day windows; exclusion of undisclosed material absent leave; court-ordered compliance and dismissal/strike-out consequences; trial-document particulars; admission notices and the silence/express-refusal distinction; production of originals; court-ordered production under oath; Form 15 pleading-reference routes; application discovery; pleading-stage inspection; and Rule 35/38 document definitions.
 
-The regression batch adds positive/negative examples for the discovery affidavit, further-discovery non-possession/location route, Form 13/14 inspection, continuing default after court order, trial-document particulars, original-document production, Form 15 reference notices and pleading-stage inspection.
+The regression batch adds positive/negative examples for the discovery affidavit, further-discovery non-possession/location route, Form 13/14 inspection, continuing default after court order, trial-document particulars, original-document production, Form 15 reference notices and pleading-stage inspection. The latest refinement makes the Rule 35(3) response explicitly sworn and due within ten days even when whereabouts are unknown; if whereabouts are known, they must additionally be stated. Rule 35(5) now has separate Form 12 branches for an RAF-party action, a section 21 vehicle action and a plaintiff suing as cessionary against the cedent.
 
 ## Rule 36 coverage and semantic corrections
 
@@ -32,3 +32,6 @@ Remaining work includes exhaustive clause-by-clause negative witnesses for every
 ## 31 December 2026 — Rule 35/36 semantic refinement batch
 
 The canonical Rule 35 discovery scope field has been renamed to express the inclusive "whether or not" reach of subrule (1), rather than implying that every discovery demand must concern a matter outside the relationship between the two parties. Rule 36(9) now vacuously passes where neither party intends to call an expert, and permits the express leave/consent exception instead of requiring ordinary notice and summary conditions. The expert deadline theorem now explicitly assumes the exception is absent. Rule 36(9A)'s joint-minute deadline now follows the shared-area-of-expertise trigger; the single-joint-expert endeavour is independently represented. Six positive/negative regression examples cover these semantic boundaries. Code commits: `ada5f62dfac4a2b9ec1139f8d49691705af2f4a1` and `04a3e9ba0dbe019c2c440240a3203ae30eeaa3a8`. Lean validation pending.
+
+
+The Rule 35(3) and 35(5) extension is in `fb8d0093d3ceb3f140940c1f0cf1644438c32b25`, with four non-possession witnesses and four special-route witnesses. Lean validation pending.
