@@ -4491,3 +4491,12 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Encoded the current cash/EFT 10% deposit, R1,000 minimum bid, representative-principal disclosure, approved financial-institution guarantee with a completed positive period, and the 10-day conveyancer-request payment period for municipal/levy/transfer amounts.
 - The guarantee period remains a user-completed blank. The positive test uses one day only as a witness, not as a prescribed legal period.
 - Added eight positive/negative theorems, provenance entries and CI theorem-presence guards. Remaining Form 21 conditions still need separate validation; this is not full form completion.
+
+
+## M5 — Second Schedule writs, bonds and certificates — 31 December 2026
+
+- Added document-completion predicates for Second Schedule Forms A, B, C, E, F, H, I and J.
+- Form A covers provisional-sentence movable execution; Form B the specially executable immovable writ; Form C the *de restituendo* bond and two-month appearance condition; Form E ejectment; Form F contempt commitment; Form H attachment *ad fundandam jurisdictionem*; Form I registrar authentication with conditional Commissioner-for-Oaths wording; and Form J the certificate of service of foreign process.
+- Added 18 positive/negative theorems and corresponding provenance and CI guards. Second Schedule Form D remains field-inventory only.
+- The models check the printed documents; they do not decide jurisdictional predicates, contempt validity, foreign-service validity or the merits of provisional sentence.
+- Full Lean and Pages validation are pending.
