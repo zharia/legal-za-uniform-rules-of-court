@@ -1,20 +1,20 @@
 # Rule 23 — Exceptions and applications to strike out: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — the Rule 23(1) and (2) time windows now use executable Gregorian court-day calculations; prejudice, grounds, subsequent-pleading-period, and no-pleading-over conditions are represented. Full branch and countermodel coverage remains open.  
-**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 23, lines 1868–1910, Rule 1, lines 310–357, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only amendment annotations printed in the supplied transcriptions. No other legal authority is admitted.
+**Status:** Partial — Rule 23(1) and (2) use executable Gregorian court-day calculations; the vague-pleading notice is now a mandatory part of integrated exception compliance, and the Rule 23(2) five-day set-down trigger is derived from the Rule 6(5)(f) affidavit sequence rather than accepted as an arbitrary date. Full source-version and cross-rule verification remains open.  
+**Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 1, lines 310–357, Rule 6(5)(d)–(f), lines 900–930, Rule 23, lines 1868–1910, Rule 26, lines 1970–1983 (for the pleading-only seasonal exclusion), and only amendment annotations printed in the supplied transcriptions. No other legal authority is admitted.
 
 ## Source boundary
 
-Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2642, GNR 1262 and GNR 1343. Rule 23(2) carries the inline substitution annotation for GNR 1343. Only those annotations are used. The reference to Rule 6(5)(f) is an internal cross-reference to the supplied Uniform Rules transcription; this audit treats the answering/reply affidavit trigger date as an input and does not import external material.
+Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2642, GNR 1262 and GNR 1343. Rule 23(2) carries the inline substitution annotation for GNR 1343. Only those annotations are used. The Rule 23(2) reference to Rule 6(5)(f) is now represented through the repository's own Rule 6 deadline functions. No external legal material is imported.
 
 ## Clause register
 
 | Provision | Source requirement | Canonical model | Closure assessment |
 |---|---|---|---|
 | 23(1) | Exception for vague/embarrassing pleading or lack of necessary averments, within subsequent-pleading period; set down within 15 days after delivery | `Rule23ExceptionGround`, `Rule23ExceptionCompliant`, `Rule23WithinCourtDays` | Exception ground, subsequent-pleading period, 15-day set-down clock and clear/concise grounds are represented. |
-| 23(1)(a) | For vague/embarrassing exception, notice within 10 days of receipt; allow 15 days from notice to remove complaint | `Rule23VaguenessNoticeCompliant` | Both periods now use Gregorian court-day calculations. |
+| 23(1)(a) | For vague/embarrassing exception, notice within 10 days of receipt; allow 15 days from notice to remove complaint | `Rule23VaguenessNoticeCompliant` | Both periods now use Gregorian court-day calculations, and the integrated exception predicate requires proof that the notice was delivered. |
 | 23(1)(b) | Exception within 10 days after reply received, or 15 days after reply is due | `Rule23ExceptionTimingCompliant` | The received-reply and no-reply-by-due-date branches are distinct and date-computed. |
-| 23(2) | Strike out scandalous/vexatious/irrelevant matter within subsequent-pleading period; set down within five days after Rule 6(5)(f) trigger; give 10-day notice and 15-day opportunity to remove; applicant must show prejudice | `Rule23StrikeOutCompliant` | All three clock segments are date-computed; Rule 6(5)(f) trigger remains an explicit input; prejudice is mandatory. |
+| 23(2) | Strike out scandalous/vexatious/irrelevant matter within subsequent-pleading period; set down within five days after Rule 6(5)(f) trigger; give 10-day notice and 15-day opportunity to remove; applicant must show prejudice | `Rule23StrikeOutCompliant`, `Rule6ReplyOrExpiryTriggerCompliant` | The notice/removal/set-down clocks are date-computed; the trigger must equal (i) the Rule 6 answering-affidavit deadline if no answer is delivered, (ii) actual replying-affidavit delivery if delivered, or (iii) the Rule 6 replying-affidavit deadline if no reply is delivered; prejudice and delivery of the strike-out notice are mandatory. |
 | 23(3) | Exception grounds must be clearly and concisely stated | `Rule23ExceptionCompliant` | Explicit. |
 | 23(4) | No plea, replication or other pleading over is necessary after an exception or strike-out application | `Rule23PleadingOverNotRequired` | Trigger and consequence are explicit. |
 
@@ -25,13 +25,13 @@ Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2
 - Exception timing selects the 10-day reply-received branch or the 15-day reply-due branch.
 - Only the exception-delivery period inherits Rule 26's 16 December–15 January exclusion; notice, removal-opportunity and set-down periods remain ordinary Rule 1 periods because they are not pleading-delivery deadlines.
 - Exception set-down is limited to 15 court days after exception delivery.
-- Strike-out compliance requires the pleading category, subsequent-pleading period, notice/removal windows, Rule 6(5)(f) trigger window and prejudice.
+- Strike-out compliance requires the pleading category, subsequent-pleading period, proof of notice delivery, notice/removal windows, a Rule 6(5)(f) trigger derived from the answering/replying affidavit sequence, the five-court-day set-down window and prejudice.
 - The no-pleading-over predicate applies after either an exception or strike-out application.
 
 ## Semantic cautions and remaining closure work
 
 1. All periods use the Rule 1 court-day definition through the shared Gregorian calendar. The exception-delivery clock additionally applies Rule 26's inclusive seasonal exclusion; non-pleading notice, removal and set-down periods do not. Public-holiday input provenance and all month/year edge cases require broader verification.
-2. The Rule 6(5)(f) affidavit/expiry trigger is supplied as a date. The model does not duplicate Rule 6's procedural sequence inside Rule 23.
+2. The Rule 6(5)(f) trigger is now cross-checked against the Rule 6 deadline functions. The no-answer branch uses `rule6AnsweringAffidavitExpiry`; the answer-plus-reply branch uses the actual replying-affidavit delivery date; the answer-without-reply branch uses `rule6ReplyingAffidavitExpiry`. The latter functions apply Rule 6's 21 December–7 January exclusion.
 3. The “period allowed for filing any subsequent pleading” is represented as a supplied proposition because its length depends on the preceding pleading route; no generic period is invented.
 4. The model records grounds and prejudice as propositions; it does not decide whether a real pleading is vague, embarrassing, scandalous, vexatious, irrelevant, or prejudicial.
 5. Rule 23(1)(b)'s “reply is due” date is an explicit input constrained by the 15-day removal window. The model does not infer whether a particular reply is legally due on a given day beyond that encoded condition.
@@ -70,3 +70,8 @@ Added month-end boundary pairs for 10- and 15-court-day ordinary periods, leap-y
 
 
 **Remaining Rule 23 closure:** explicit Rule 6(5)(f) trigger reconciliation and source-version proof remain open. The Rule 23 date suite now covers month-end, cross-year, leap-year, public-holiday and invalid-date cases for both ordinary and pleading-delivery clocks.
+
+
+## Rule 6(5)(f) trigger and mandatory notice integration — 31 December 2026
+
+The Rule 23(2) five-court-day clock no longer trusts an unconstrained trigger date. `Rule6ReplyOrExpiryTriggerCompliant` checks three mutually exclusive procedural routes: no answering affidavit (use the Rule 6 answering-affidavit expiry), answering affidavit plus replying affidavit (use the actual reply delivery date), or answering affidavit without reply (use the Rule 6 replying-affidavit expiry). The Rule 6 expiry functions supply the seasonal exclusion. Regression fixtures cover all three routes and reject dates that do not match the relevant Rule 6 event. The strike-out predicate now also requires delivery of the 10-day notice. Separately, `Rule23ExceptionCompliant` now includes `Rule23VaguenessNoticeCompliant`, and the vague-pleading route requires actual notice delivery; a negative integrated witness rejects a vague exception without that notice. Source basis: Rule 1 definition of court day (lines 332–334), Rule 6(5)(d)–(f) (lines 900–930), and Rule 23(1)–(4) (lines 1870–1908). Lean validation pending for commit `81bd63de1493337996bac14a1197932b8a95f62c` (run #52971434150).
