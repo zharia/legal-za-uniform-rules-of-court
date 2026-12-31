@@ -6207,84 +6207,6 @@ example : ¬ ValidRule41AMediationElectionNotice2025
   simp [ValidRule41AMediationElectionNotice2025]
 
 
-/-! Rule 41A(3)–(9): referral, suspension, participation, confidentiality,
-    completion, settlement and fee branch witnesses. -/
-
-example : Rule41AMediationReferralPermitted
-    { rule41AMediationDefault with
-      partiesAgreeToMediate := True
-      judgmentAlreadyGiven := False } := by
-  simp [Rule41AMediationReferralPermitted, rule41AMediationDefault]
-
-example : ¬ Rule41AMediationReferralPermitted
-    { rule41AMediationDefault with
-      partiesAgreeToMediate := True
-      judgmentAlreadyGiven := True } := by
-  simp [Rule41AMediationReferralPermitted, rule41AMediationDefault]
-
-example : Rule41AMediationCommencementCompliant
-    { rule41AMediationDefault with
-      partiesAgreeToMediate := True
-      trialOrOpposedApplicationAlreadyCommenced := True
-      leaveOfCourtObtained := True
-      jointSignedElectionMinuteDelivered := True
-      agreementToMediateEnteredBeforeCommencement := True } := by
-  simp [Rule41AMediationCommencementCompliant, rule41AMediationDefault]
-
-example : ¬ Rule41AMediationCommencementCompliant
-    { rule41AMediationDefault with
-      partiesAgreeToMediate := True
-      trialOrOpposedApplicationAlreadyCommenced := True
-      leaveOfCourtObtained := False
-      jointSignedElectionMinuteDelivered := True
-      agreementToMediateEnteredBeforeCommencement := True } := by
-  simp [Rule41AMediationCommencementCompliant, rule41AMediationDefault]
-
-example : Rule41AMediationMultiplePartyAndIssueCompliant
-    { rule41AMediationDefault with
-      multiplePartiesSomeDeclineMediation := True
-      willingPartiesProceedDespiteOtherRefusal := True
-      timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := True
-      multipleIssuesSomeReferredSomeRemainLitigation := True
-      unresolvedIssuesProceedToLitigation := True } := by
-  simp [Rule41AMediationMultiplePartyAndIssueCompliant, rule41AMediationDefault]
-
-example : ¬ Rule41AMediationMultiplePartyAndIssueCompliant
-    { rule41AMediationDefault with
-      multiplePartiesSomeDeclineMediation := True
-      willingPartiesProceedDespiteOtherRefusal := False
-      timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := True } := by
-  simp [Rule41AMediationMultiplePartyAndIssueCompliant, rule41AMediationDefault]
-
-example : Rule41AMediationConfidentialityCompliant
-    { rule41AMediationDefault with
-      communicationsConfidentialAndInadmissible := True
-      legalOrDiscoveryOrPartyAgreementExceptionApplies := False
-      communicationsDisclosedOrAdmittedInEvidence := False } := by
-  simp [Rule41AMediationConfidentialityCompliant, rule41AMediationDefault]
-
-example : ¬ Rule41AMediationConfidentialityCompliant
-    { rule41AMediationDefault with
-      communicationsConfidentialAndInadmissible := False
-      legalOrDiscoveryOrPartyAgreementExceptionApplies := False
-      communicationsDisclosedOrAdmittedInEvidence := False } := by
-  simp [Rule41AMediationConfidentialityCompliant, rule41AMediationDefault]
-
-example : Rule41AMediationSettlementAndFeesCompliant
-    { rule41AMediationDefault with
-      withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
-      settlementReached := True
-      settlementRule41AppliesMutatisMutandis := True
-      mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } := by
-  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
-
-example : ¬ Rule41AMediationSettlementAndFeesCompliant
-    { rule41AMediationDefault with
-      withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
-      mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } := by
-  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
-
-
 /-! ## Rule 3 — registrar office hours, restricted filing windows and exceptions
 
 Source: Uniform Rules of Court, Rule 3 (4 July 2025 consolidation),
@@ -24823,6 +24745,83 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := False
        mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } : Rule41AMediationProcess2025) := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
+/-! Rule 41A(3)–(9): referral, suspension, participation, confidentiality,
+    completion, settlement and fee branch witnesses. -/
+
+example : Rule41AMediationReferralPermitted
+    { rule41AMediationDefault with
+      partiesAgreeToMediate := True
+      judgmentAlreadyGiven := False } := by
+  simp [Rule41AMediationReferralPermitted, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationReferralPermitted
+    { rule41AMediationDefault with
+      partiesAgreeToMediate := True
+      judgmentAlreadyGiven := True } := by
+  simp [Rule41AMediationReferralPermitted, rule41AMediationDefault]
+
+example : Rule41AMediationCommencementCompliant
+    { rule41AMediationDefault with
+      partiesAgreeToMediate := True
+      trialOrOpposedApplicationAlreadyCommenced := True
+      leaveOfCourtObtained := True
+      jointSignedElectionMinuteDelivered := True
+      agreementToMediateEnteredBeforeCommencement := True } := by
+  simp [Rule41AMediationCommencementCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationCommencementCompliant
+    { rule41AMediationDefault with
+      partiesAgreeToMediate := True
+      trialOrOpposedApplicationAlreadyCommenced := True
+      leaveOfCourtObtained := False
+      jointSignedElectionMinuteDelivered := True
+      agreementToMediateEnteredBeforeCommencement := True } := by
+  simp [Rule41AMediationCommencementCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationMultiplePartyAndIssueCompliant
+    { rule41AMediationDefault with
+      multiplePartiesSomeDeclineMediation := True
+      willingPartiesProceedDespiteOtherRefusal := True
+      timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := True
+      multipleIssuesSomeReferredSomeRemainLitigation := True
+      unresolvedIssuesProceedToLitigation := True } := by
+  simp [Rule41AMediationMultiplePartyAndIssueCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationMultiplePartyAndIssueCompliant
+    { rule41AMediationDefault with
+      multiplePartiesSomeDeclineMediation := True
+      willingPartiesProceedDespiteOtherRefusal := False
+      timeLimitsSuspendedForEveryPartyFromMinuteToConclusionByElectingParties := True } := by
+  simp [Rule41AMediationMultiplePartyAndIssueCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationConfidentialityCompliant
+    { rule41AMediationDefault with
+      communicationsConfidentialAndInadmissible := True
+      legalOrDiscoveryOrPartyAgreementExceptionApplies := False
+      communicationsDisclosedOrAdmittedInEvidence := False } := by
+  simp [Rule41AMediationConfidentialityCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationConfidentialityCompliant
+    { rule41AMediationDefault with
+      communicationsConfidentialAndInadmissible := False
+      legalOrDiscoveryOrPartyAgreementExceptionApplies := False
+      communicationsDisclosedOrAdmittedInEvidence := False } := by
+  simp [Rule41AMediationConfidentialityCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationSettlementAndFeesCompliant
+    { rule41AMediationDefault with
+      withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+      settlementReached := True
+      settlementRule41AppliesMutatisMutandis := True
+      mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationSettlementAndFeesCompliant
+    { rule41AMediationDefault with
+      withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
+      mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 /-! ## Rule 9 — repealed-rule status and source-proof boundary -/
