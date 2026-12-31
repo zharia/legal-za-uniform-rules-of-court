@@ -2,7 +2,7 @@
 
 ## 1 January 2027 — Form 17 and Form 26 typed schema tranche
 
-Commit `c5cfe5355a93302f4bf195418715e0f3e8268479` adds 22 declarations for typed Form 17 and Form 26 fields. Form 17 validates actual reply dates against the Rule 43 deadline resolver and preserves the no-defence branch; Form 26 validates required case/party/inspection/taxation particulars, bill attachment, printed periods, signature and date. Positive/negative tests cover missing fields, invalid dates, wrong periods and a late reply. Lean run #1523 and Pages/provenance run #3085 were queued at this checkpoint; do not mark validated until both pass.
+Commit `c5cfe5355a93302f4bf195418715e0f3e8268479` adds 22 declarations for typed Form 17 and Form 26 fields. Form 17 validates actual reply dates against the Rule 43 deadline resolver and preserves the no-defence branch; Form 26 validates required case/party/inspection/taxation particulars, bill attachment, printed periods, signature and date. Positive/negative tests cover missing fields, invalid dates, wrong periods and a late reply. The typed Form 17/26 tranche required proof refactoring after CI identified a duplicate shared-date helper and excessive evaluation of the full schema/deadline expression. The final eight-module Lean build passed in [run #1528](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053209913); exact provenance/legal-coverage/site/browser checks passed in [Pages run #3097](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053275652).
 
 
 ## 1 January 2027 — Form 21 auction-to-registration integration batch

@@ -6,10 +6,10 @@ Added 22 Lean declarations to `lean/ScheduleFormCatalogue.lean`:
 
 - **Form 17:** typed division/party/order particulars; annexed applicant statement; valid applicant signature date; conditional respondent reply fields; actual reply date checked against the Rule 43 service-date deadline resolver; no-defence route does not require reply fields.
 - **Form 26:** typed division/case/party/notice-giver, taxing-master place, inspection address and hours, attached bill, exact ten-day inspection and subsequent ten-day opposition periods, attorney/recipient particulars, signature and valid date.
-- Positive/negative regressions cover complete notices, missing identity/order/case/bill/address, invalid dates, wrong periods, a reply beyond the Rule 43 deadline, and the no-defence branch.
+- Positive/negative regressions cover complete notices, missing identity/order/case/bill/address, invalid dates, wrong periods, replies both before service and after the Rule 43 deadline, and the no-defence branch.
 - These schemas validate required presence and selected types/conditions; they do not parse the legal sufficiency of free-text orders, defences or objections, and do not complete all governing-Rule relationships.
 
-Implementation commit: `c5cfe5355a93302f4bf195418715e0f3e8268479`. Lean run #1523 and Pages/provenance run #3085 were queued at this checkpoint. The declaration inventory and legal-coverage guard have been updated; validation remains pending.
+Implementation evolved through proof corrections: an initial duplicate declaration was removed in favour of the shared Gregorian date comparator; expensive whole-predicate date evaluation was isolated into a direct Rule 43 date-boundary proof, and the typed field schema was separated from that deadline proposition while the complete defended-notice theorem composes both. Lean runs #1523–#1527 exposed the duplicate helper, stale source mapping and proof-evaluation issues; the corrected full eight-module build passed in [run #1528](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053209913). Pages runs #3085–#3096 exposed and drove correction of the exact provenance line map; the final provenance, legal-coverage, site and browser checks passed in [run #3097](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053275652).
 
 **Disposition:** Forms 17 and 26 remain Partial; M5 remains Partial.
 
@@ -56,9 +56,9 @@ Completed full page-image comparison of First Schedule Forms 2B and 2C against t
 > **Active deadline and execution plan:** complete a repository-backed candidate within the next 24 hours. The canonical work sequence, definition of done, validation gates and deliverables are in [docs/ONE_DAY_COMPLETION_PLAN.md](docs/ONE_DAY_COMPLETION_PLAN.md). The previous multi-month estimate is superseded. Work remains batched across Rule families; declaration counts do not establish completion.
 
 
-**Latest validated Lean code head:** `b81e887b51babde5cdad1c356cbddd2bfa68d415`; [full eight-module Lean build and unfinished-proof/axiom guard passed in run #1522](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53051128720). This includes the Form 17/Rule 43 and Form 26/Rule 70 integrated workflows, plus the Form 21 auction-to-registration composition across seven existing sale, event, financial and transfer models.
-**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #3083](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53051453585), with the 4,530-declaration inventory, exact line provenance, legal-source/coverage consistency and browser acceptance.
-**Live declaration inventory:** 4,530 declarations across eight Lean modules and 399 module/section groups, all 399 source-linked. This is traceability metadata, not legal completeness evidence.
+**Latest validated Lean code head:** `4bfa0ba23ac806721c08f0450a9e8bca4e8ee050`; [full eight-module Lean build and unfinished-proof/axiom guard passed in run #1528](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053209913). This includes the Form 17/Rule 43 and Form 26/Rule 70 integrated workflows, typed Form 17/26 schemas and reply-date boundary tests, and the Form 21 auction-to-registration composition across seven existing sale, event, financial and transfer models.
+**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #3097](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053275652), with the 4,552-declaration inventory, exact line provenance, legal-source/coverage consistency and browser acceptance.
+**Live declaration inventory:** 4,552 declarations across eight Lean modules and 400 module/section groups, all 400 source-linked. This is traceability metadata, not legal completeness evidence.
 
 
 ## Integrated implementation tranche
