@@ -4262,3 +4262,8 @@ Added executable witnesses across Rule 30 application admissibility and the no-k
 ## Rules 30–32 validation — 31 December 2026
 
 The Rules 30/30A, 31 and 32 regression batch passed full Lean build and unfinished-proof/axiom guard in run #52982614936. The Rule 30 challenge fixture now uses 13 May 2026 as the final day of the represented application window; 14 May is correctly outside the 15-court-day limit. The batch adds no named declarations. The provenance line map was refreshed in `c9b4db491ee4579677904b00b21c19edf477d77d`; fresh Pages/source/browser validation pending.
+
+
+## Rule 31–32 cross-model validation — 31 December 2026
+
+The follow-up Rule 31–32 cross-model assurance suite passed run #52983175196 for `1dbf34147d72749f586d0e90977de7bd3bb7710a`. It closes the gap between the first predicate-level tests and integrated Form 2B/Form 2C rescission, registrar decision, liquid-document classification, evidence restrictions, partial defence and costs consequences. Rules 31–32 remain Partial pending the audit's remaining source, calendar and clause-closure items.
