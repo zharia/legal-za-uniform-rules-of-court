@@ -9891,6 +9891,26 @@ example : isRule26SeasonalExclusionDate
     { year := 2027, month := 1, day := 16 } = false := by
   native_decide
 
+example : Rule26FiveCourtDaysElapsed
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 8 } = false := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsed
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 9 } = true := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsed
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 19 } = false := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsed
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 20 } = true := by
+  native_decide
+
 structure Rule26BarFacts where
   pleadingIsReplicationOrSubsequent : Prop
   replicationOrSubsequentDeadlineExpired : Prop
@@ -10833,6 +10853,21 @@ structure Rule29PleadingsClosureFacts where
   trialSetDownNoticeDeliveryDate : GregorianDate
   applicantDeliversTrialSetDownNoticeToAllParties : Prop
 
+example : Rule29TrialNoticeDateTimely
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 16 } = true := by
+  native_decide
+
+example : Rule29TrialNoticeDateTimely
+    { year := 2026, month := 2, day := 2 }
+    { year := 2026, month := 2, day := 17 } = false := by
+  native_decide
+
+example : Rule29TrialNoticeDateTimely
+    { year := 2026, month := 2, day := 30 }
+    { year := 2026, month := 3, day := 20 } = false := by
+  native_decide
+
 def Rule29PleadingsClosed (p : Rule29PleadingsClosureFacts) : Prop :=
   (p.partiesJoinedIssue ∧ p.noNewMatterAlleged ∧
       p.noFurtherPleadingDeliveredAfterJoinder) ∨
@@ -10847,6 +10882,64 @@ def Rule29TrialNoticeCompliant (p : Rule29PleadingsClosureFacts) : Prop :=
       (p.partyAppliedForTrialDate →
         (Rule29TrialNoticeDateTimely p.registrarNotificationDate p.trialSetDownNoticeDeliveryDate = true ∧
           p.applicantDeliversTrialSetDownNoticeToAllParties)))
+
+example : Rule29TrialNoticeCompliant
+    { partiesJoinedIssue := False
+      noNewMatterAlleged := False
+      noFurtherPleadingDeliveredAfterJoinder := False
+      lastDayAllowedForFurtherPleadingHasElapsed := False
+      furtherPleadingNotFiled := False
+      writtenAgreementThatPleadingsClosed := False
+      writtenAgreementFiledWithRegistrar := False
+      partiesUnableToAgreeOnClosure := False
+      partyAppliesForClosureOrder := False
+      courtDeclaresPleadingsClosed := False
+      trialDateAllocatedByRegistrar := True
+      registrarInformsAllParties := True
+      partyAppliedForTrialDate := False
+      registrarNotificationDate := { year := 2026, month := 2, day := 2 }
+      trialSetDownNoticeDeliveryDate := { year := 2026, month := 2, day := 17 }
+      applicantDeliversTrialSetDownNoticeToAllParties := False } := by
+  simp [Rule29TrialNoticeCompliant]
+
+example : ¬ Rule29TrialNoticeCompliant
+    { partiesJoinedIssue := False
+      noNewMatterAlleged := False
+      noFurtherPleadingDeliveredAfterJoinder := False
+      lastDayAllowedForFurtherPleadingHasElapsed := False
+      furtherPleadingNotFiled := False
+      writtenAgreementThatPleadingsClosed := False
+      writtenAgreementFiledWithRegistrar := False
+      partiesUnableToAgreeOnClosure := False
+      partyAppliesForClosureOrder := False
+      courtDeclaresPleadingsClosed := False
+      trialDateAllocatedByRegistrar := True
+      registrarInformsAllParties := False
+      partyAppliedForTrialDate := False
+      registrarNotificationDate := { year := 2026, month := 2, day := 2 }
+      trialSetDownNoticeDeliveryDate := { year := 2026, month := 2, day := 16 }
+      applicantDeliversTrialSetDownNoticeToAllParties := True } := by
+  simp [Rule29TrialNoticeCompliant]
+
+example : ¬ Rule29TrialNoticeCompliant
+    { partiesJoinedIssue := False
+      noNewMatterAlleged := False
+      noFurtherPleadingDeliveredAfterJoinder := False
+      lastDayAllowedForFurtherPleadingHasElapsed := False
+      furtherPleadingNotFiled := False
+      writtenAgreementThatPleadingsClosed := False
+      writtenAgreementFiledWithRegistrar := False
+      partiesUnableToAgreeOnClosure := False
+      partyAppliesForClosureOrder := False
+      courtDeclaresPleadingsClosed := False
+      trialDateAllocatedByRegistrar := True
+      registrarInformsAllParties := True
+      partyAppliedForTrialDate := True
+      registrarNotificationDate := { year := 2026, month := 2, day := 2 }
+      trialSetDownNoticeDeliveryDate := { year := 2026, month := 2, day := 17 }
+      applicantDeliversTrialSetDownNoticeToAllParties := True } := by
+  simp [Rule29TrialNoticeCompliant, Rule29TrialNoticeDateTimely]
+  <;> native_decide
 
 def Rule29WrittenAgreementClosureCompliant
     (p : Rule29PleadingsClosureFacts) : Prop :=
