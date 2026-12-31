@@ -14,6 +14,12 @@
 - The initial run #1427 failed because the service flag was a Prop-valued field and Lean could not synthesize Decidable for executable fixtures. The field was changed to Bool in commit `f57af750351f84582ef0d7eb93b98d669150bbb5`; corrected integrated run #1428 is pending.
 - Rule 41 remains Partial. No completion status is promoted before the corrected run and remaining source/semantic gates are closed.
 
+## Rules 41 and 43 — court-day timeline batch (validation pending)
+
+- Rule 41(4): typed five-court-day settlement notice timeline; executable Bool predicate and fixtures cover holiday/year boundary, insufficient notice, all-interested-parties service and invalid date.
+- Rule 43(3)(a)/(4): typed 10-court-day reply and hearing-notice timelines; tests cover exact/short periods, respondent default exception and applicant notice.
+- Initial CI exposed non-decidable Prop-valued compound predicates. The predicates were converted to executable Bool checks; Rule 43 reuses the existing canonical deadline specifications. Code head for this batch: `c7b6fcf7a6d66465e5f05d114372ebef3b7d4de7`. Lean runs #1429–#1431 are pending; do not treat this batch as validated yet.
+
 ## Validated integrated implementation batches
 
 - **Rules 34–36:** positive, negative and boundary deadline/notice fixtures for offers, interim payments, discovery, medical examinations and expert evidence; see the validated runs in `FORMALISATION_PROGRESS.md`.
