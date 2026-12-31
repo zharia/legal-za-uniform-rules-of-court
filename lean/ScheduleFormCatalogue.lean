@@ -5426,41 +5426,46 @@ def form21CancelledReauctionedWorkflowFixture :
         purchaserGivenWrittenLossNotice := false
         judgeGrantsLossRecoveryJudgment := false } }
 
+def form21SheriffReportEventFixture : Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .sheriffReportFiled
+    eventDate := { year := 2026, month := 12, day := 1 }
+    evidenceReference := "fixture:sheriff-report" }
+
+def form21PurchaserNoticeEventFixture : Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .purchaserNoticeServed
+    eventDate := { year := 2026, month := 12, day := 2 }
+    evidenceReference := "fixture:purchaser-notice" }
+
+def form21JudgeCancellationEventFixture : Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .judgeCancellationOrder
+    eventDate := { year := 2026, month := 12, day := 3 }
+    evidenceReference := "fixture:cancellation-order" }
+
+def form21PropertyReauctionEventFixture : Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .propertyReauctioned
+    eventDate := { year := 2026, month := 12, day := 4 }
+    evidenceReference := "fixture:reauction-record" }
+
+def form21TransferRegisteredEventFixture : Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .transferRegistered
+    eventDate := { year := 2026, month := 12, day := 5 }
+    evidenceReference := "fixture:transfer-record" }
+
 def form21CancelledReauctionEventRecordsFixture :
     List Form21AuctionToRegistrationEventRecord2024 :=
-  [ { event := .sheriffReportFiled
-      eventDate := { year := 2026, month := 12, day := 1 }
-      evidenceReference := "fixture:sheriff-report" }
-    , { event := .purchaserNoticeServed
-        eventDate := { year := 2026, month := 12, day := 2 }
-        evidenceReference := "fixture:purchaser-notice" }
-    , { event := .judgeCancellationOrder
-        eventDate := { year := 2026, month := 12, day := 3 }
-        evidenceReference := "fixture:cancellation-order" }
-    , { event := .propertyReauctioned
-        eventDate := { year := 2026, month := 12, day := 4 }
-        evidenceReference := "fixture:reauction-record" }
-    , { event := .transferRegistered
-        eventDate := { year := 2026, month := 12, day := 5 }
-        evidenceReference := "fixture:transfer-record" } ]
+  [ form21SheriffReportEventFixture
+    , form21PurchaserNoticeEventFixture
+    , form21JudgeCancellationEventFixture
+    , form21PropertyReauctionEventFixture
+    , form21TransferRegisteredEventFixture ]
 
 def form21CancelledReauctionMissingEvidenceFixture :
     List Form21AuctionToRegistrationEventRecord2024 :=
-  [ { event := .sheriffReportFiled
-      eventDate := { year := 2026, month := 12, day := 1 }
-      evidenceReference := "" }
-    , { event := .purchaserNoticeServed
-        eventDate := { year := 2026, month := 12, day := 2 }
-        evidenceReference := "fixture:purchaser-notice" }
-    , { event := .judgeCancellationOrder
-        eventDate := { year := 2026, month := 12, day := 3 }
-        evidenceReference := "fixture:cancellation-order" }
-    , { event := .propertyReauctioned
-        eventDate := { year := 2026, month := 12, day := 4 }
-        evidenceReference := "fixture:reauction-record" }
-    , { event := .transferRegistered
-        eventDate := { year := 2026, month := 12, day := 5 }
-        evidenceReference := "fixture:transfer-record" } ]
+  [ { form21SheriffReportEventFixture with evidenceReference := "" }
+    , form21PurchaserNoticeEventFixture
+    , form21JudgeCancellationEventFixture
+    , form21PropertyReauctionEventFixture
+    , form21TransferRegisteredEventFixture ]
 
 theorem form21_auction_to_registration_accepts_chronology_and_evidence_log :
     Form21AuctionToRegistrationAuditComplete
@@ -5470,29 +5475,29 @@ theorem form21_auction_to_registration_accepts_chronology_and_evidence_log :
 theorem form21_auction_to_registration_rejects_notice_after_cancellation :
     ValidForm21AuctionToRegistrationChronology2024
       form21CancelledReauctionedWorkflowFixture
-      [form21CancelledReauctionEventRecordsFixture[0]!,
-       form21CancelledReauctionEventRecordsFixture[2]!,
-       form21CancelledReauctionEventRecordsFixture[1]!,
-       form21CancelledReauctionEventRecordsFixture[3]!,
-       form21CancelledReauctionEventRecordsFixture[4]!] = false := by decide
+      [form21SheriffReportEventFixture,
+       form21JudgeCancellationEventFixture,
+       form21PurchaserNoticeEventFixture,
+       form21PropertyReauctionEventFixture,
+       form21TransferRegisteredEventFixture] = false := by decide
 
 theorem form21_auction_to_registration_rejects_reauction_before_cancellation :
     ValidForm21AuctionToRegistrationChronology2024
       form21CancelledReauctionedWorkflowFixture
-      [form21CancelledReauctionEventRecordsFixture[0]!,
-       form21CancelledReauctionEventRecordsFixture[1]!,
-       form21CancelledReauctionEventRecordsFixture[3]!,
-       form21CancelledReauctionEventRecordsFixture[2]!,
-       form21CancelledReauctionEventRecordsFixture[4]!] = false := by decide
+      [form21SheriffReportEventFixture,
+       form21PurchaserNoticeEventFixture,
+       form21PropertyReauctionEventFixture,
+       form21JudgeCancellationEventFixture,
+       form21TransferRegisteredEventFixture] = false := by decide
 
 theorem form21_auction_to_registration_rejects_transfer_before_reauction :
     ValidForm21AuctionToRegistrationChronology2024
       form21CancelledReauctionedWorkflowFixture
-      [form21CancelledReauctionEventRecordsFixture[0]!,
-       form21CancelledReauctionEventRecordsFixture[1]!,
-       form21CancelledReauctionEventRecordsFixture[2]!,
-       form21CancelledReauctionEventRecordsFixture[4]!,
-       form21CancelledReauctionEventRecordsFixture[3]!] = false := by decide
+      [form21SheriffReportEventFixture,
+       form21PurchaserNoticeEventFixture,
+       form21JudgeCancellationEventFixture,
+       form21TransferRegisteredEventFixture,
+       form21PropertyReauctionEventFixture] = false := by decide
 
 theorem form21_auction_to_registration_evidence_audit_rejects_missing_reference :
     Form21AuctionEventEvidenceAuditComplete
