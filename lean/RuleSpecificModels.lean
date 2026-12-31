@@ -12257,6 +12257,7 @@ def rule34CostsReconsiderationNoticeExpiry (costsJudgmentDate : GregorianDate) :
 
 structure Rule34AInterimPaymentFacts where
   claimForPersonalInjuryOrDeathDamages : Prop
+  claimInReconvention : Prop
   noticeToDefendPeriodExpired : Prop
   interimPaymentApplicationMade : Prop
   claimForMedicalCostsOrLossOfIncome : Prop
@@ -12278,10 +12279,10 @@ structure Rule34AInterimPaymentFacts where
   courtOrdersRepaymentVariationDischargeOrContribution : Prop
 
 def Rule34AApplicationPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
-  a.claimForPersonalInjuryOrDeathDamages ∧
+  (a.claimForPersonalInjuryOrDeathDamages ∨ a.claimInReconvention) ∧
     a.noticeToDefendPeriodExpired ∧
     a.interimPaymentApplicationMade ∧
-    a.claimForMedicalCostsOrLossOfIncome
+    (a.claimInReconvention ∨ a.claimForMedicalCostsOrLossOfIncome)
 
 def Rule34AApplicationEvidenceCompliant (a : Rule34AInterimPaymentFacts) : Prop :=
   a.affidavitStatesAmountAndGrounds ∧
@@ -12309,6 +12310,22 @@ theorem rule34a_application_requires_expiry_of_notice_to_defend_period
     (a : Rule34AInterimPaymentFacts)
     (h : Rule34AApplicationPermitted a) :
     a.noticeToDefendPeriodExpired := h.2.1
+
+theorem rule34a_application_permits_mutatis_mutandis_reconvention
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AApplicationPermitted a)
+    (hreconvention : a.claimInReconvention) :
+    a.claimForPersonalInjuryOrDeathDamages ∨ a.claimInReconvention :=
+  h.1
+
+theorem rule34a_original_claim_requires_medical_costs_or_loss_of_income
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AApplicationPermitted a)
+    (horiginal : a.claimForPersonalInjuryOrDeathDamages)
+    (hnotreconvention : ¬ a.claimInReconvention) :
+    a.claimForMedicalCostsOrLossOfIncome := by
+  rcases h with ⟨_, _, _, hkind⟩
+  exact hkind.elim (False.elim ∘ hnotreconvention) id
 
 theorem rule34a_order_requires_liability_admission_or_judgment_and_means
     (a : Rule34AInterimPaymentFacts)
@@ -37957,5 +37974,89 @@ example : rule34CostsReconsiderationNoticeExpiry
     { year := 2026, month := 4, day := 2 } =
       some { year := 2026, month := 4, day := 13 } := by
   native_decide
+
+
+/-! Rule 34A mutatis-mutandis and application-gateway regressions. -/
+
+def rule34aReconventionApplicationFixture : Rule34AInterimPaymentFacts :=
+  { claimForPersonalInjuryOrDeathDamages := False
+    claimInReconvention := True
+    noticeToDefendPeriodExpired := True
+    interimPaymentApplicationMade := True
+    claimForMedicalCostsOrLossOfIncome := False
+    affidavitStatesAmountAndGrounds := True
+    documentaryProofOrCertifiedCopiesAttached := True
+    defendantAdmittedLiabilityInWriting := True
+    plaintiffHasJudgmentForDamagesToBeDetermined := False
+    courtConsidersInterimPaymentJust := True
+    amountIsReasonableProportionOfLikelyDamages := True
+    contributoryNegligenceSetoffAndCounterclaimConsidered := True
+    defendantInsuredOrHasMeans := True
+    courtOrdersInterimPayment := True
+    paymentPaidInFullUnlessCourtOrdersOtherwise := True
+    courtDirectsFurtherProcedureOrEarlyTrial := False
+    interimPaymentMade := True
+    interimPaymentNotDisclosedBeforeQuantumDetermined := True
+    courtConsentToDiscontinueOrWithdraw := True
+    actionDiscontinuedOrClaimWithdrawn := False
+    courtOrdersRepaymentVariationDischargeOrContribution := False }
+
+example : Rule34AApplicationPermitted rule34aReconventionApplicationFixture := by
+  simp [Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
+
+example : Rule34AApplicationEvidenceCompliant
+    rule34aReconventionApplicationFixture := by
+  simp [Rule34AApplicationEvidenceCompliant, rule34aReconventionApplicationFixture]
+
+example : Rule34AInterimPaymentOrderPermitted
+    rule34aReconventionApplicationFixture := by
+  simp [Rule34AInterimPaymentOrderPermitted, rule34aReconventionApplicationFixture]
+
+example : ¬ Rule34AApplicationPermitted
+    ({ rule34aReconventionApplicationFixture with
+       claimInReconvention := False
+       claimForPersonalInjuryOrDeathDamages := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
+
+example : ¬ Rule34AApplicationPermitted
+    ({ rule34aReconventionApplicationFixture with
+       noticeToDefendPeriodExpired := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
+
+example : ¬ Rule34AApplicationEvidenceCompliant
+    ({ rule34aReconventionApplicationFixture with
+       documentaryProofOrCertifiedCopiesAttached := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AApplicationEvidenceCompliant, rule34aReconventionApplicationFixture]
+
+example : Rule34AConfidentialityAndWithdrawal
+    ({ rule34aReconventionApplicationFixture with
+       actionDiscontinuedOrClaimWithdrawn := True
+       courtConsentToDiscontinueOrWithdraw := True } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AConfidentialityAndWithdrawal, rule34aReconventionApplicationFixture]
+
+example : ¬ Rule34AConfidentialityAndWithdrawal
+    ({ rule34aReconventionApplicationFixture with
+       actionDiscontinuedOrClaimWithdrawn := True
+       courtConsentToDiscontinueOrWithdraw := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AConfidentialityAndWithdrawal, rule34aReconventionApplicationFixture]
+
+example : Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      plaintiffRepaysAllOrPart := True
+      paymentVariedOrDischarged := False
+      anotherDefendantPaysContributionOrIndemnity := False
+      recoveryRelatesToClaimOrRemedy := False
+      paymentPaidInFullToPlaintiff := True
+      courtOrdersDifferentPaymentTreatment := False
+      furtherProcedureOrEarlyTrialDirected := False
+      claimInReconvention := True } := by
+  simp [Rule34AFinalAdjustmentCompliant]
+
 
 end SouthAfricanUniformRules
