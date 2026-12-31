@@ -2284,3 +2284,12 @@ Twelve date-level regressions now exercise the existing Rule 35 discovery/furthe
 The first CI attempt exposed four incorrect expected dates, not a model defect: the hand calculation omitted the observed Monday 10 August 2026 holiday after National Women's Day fell on Sunday 9 August. The expected dates were corrected against the repository's statutory holiday engine. The full Lean build passed in [run #1472](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028790094).
 
 **Remaining boundary:** Rule 35's 15-day-before-trial particulars and five-day-before-hearing original-document notice still need backward date fixtures. Rule 36's full objection, expense, property-prejudice and judicial-variation outcomes remain incomplete. Both Rules remain **Partial**.
+
+
+## M2 — Rule 35 backward dates and Rule 37(1) discovery date — 31 December 2026
+
+Rule 35 now has named backward resolvers and date fixtures for the 15-court-day trial-document-particulars response and five-court-day original-document production notice. Rule 37(1)'s 15-court-day discovery-after-trial-notice resolver also has a date fixture. The examples resolve a 30 June 2026 trial/hearing to 8 June and 23 June respectively, and a 2 April 2026 trial-date notice to 28 April for Rule 37 discovery.
+
+Lean validation passed in [run #1473](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53029182184). The four new Rule 35 declarations were reconciled in the provenance inventory; the exact 4,451-declaration/site check passed in [Pages run #2918](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53029256233).
+
+**Remaining boundary:** these date resolvers do not close the Rule 35/36 clause semantics, privilege and exception handling, discretionary relief, costs, amendment/version proof or independent review. Rules 35–37 remain **Partial**.
