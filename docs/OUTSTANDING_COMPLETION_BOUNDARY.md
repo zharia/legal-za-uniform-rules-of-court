@@ -1,5 +1,12 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
+## 1 January 2027 — Form 17/26 integrated workflow batch
+
+Implementation commit `381ea76ca3b9ac246136bf1410cf6f8d06466983` adds nine declarations to `lean/ScheduleFormCatalogue.lean`. The Form 17 bridge ties the conditional defended-reply route to the Rule 43 ten-court-day deadline resolver and explicitly preserves the no-defence route. The Form 26 bridge composes the sequential Form 26 periods with Rule 70(3B)–(4) notice requirements and the Rule 70(3C) seasonal set-down exception. Positive/negative fixtures cover a valid opposed route, premature unopposed taxation, an unexcepted seasonal date and written consent in the seasonal period. The first Pages run #3073 stopped at the expected stale-provenance gate; Lean run #1520 was still in progress when this checkpoint was written. The exact provenance inventory and legal-coverage assertions are being updated. **Do not treat this batch as validated until both CI workflows pass on the resulting main commit.**
+
+Form 17 and Form 26 remain Partial. Remaining work includes full field schemas, extension/condonation and court-variation routes, exhaustive governing-Rule traceability, source/version proof and independent review. The Form D source/image gap and Form 16B Rule 54 discrepancy remain separate blockers.
+
+
 **Latest validated Lean head:** 56ade3757d579710798fc385cae85bd5af736cd4; the full eight-module build and unfinished-proof/axiom guard passed in [run #1517](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53040677683). This includes Rule 34A's injury/death causal nexus and complete application/evidence/order gate, plus Form 21 conditions 4–5 and 10–13 event/typed-term safeguards.
 
 **Latest completed Pages/source-consistency check:** [run #2964 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53040677719), including the 4,511-declaration inventory, exact line provenance, source/coverage consistency and browser acceptance checks.

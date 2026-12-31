@@ -1,5 +1,17 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Form 17/26 integrated workflow batch
+
+Added two compositional Lean predicates and seven positive/negative regression theorems in `lean/ScheduleFormCatalogue.lean` (nine declarations total):
+
+- **Form 17 / Rule 43:** the defended-reply route now composes the conditional form predicate with the Rule 43 ten-court-day deadline resolver from the service date. A positive date fixture resolves service on 10 December 2026 to 28 December 2026; an incorrect resolved date is rejected. The no-defence route is tested without imposing a reply-deadline duty.
+- **Form 26 / Rule 70:** the Form 26 sequential inspection/opposition workflow is composed with Rule 70(3B)–(4) taxing-master notice requirements and the Rule 70(3C) seasonal set-down exception. Regressions cover an opposed route, rejection of unopposed taxation before both windows expire, rejection of unexcepted seasonal set-down, and the written-consent seasonal exception.
+- No new legal source was introduced. The model uses the repository's supplied Rule transcription and the already recorded Gazette sources GN R.1318/2018 and GN R.107/2020. It does not decide extension/condonation, parse document contents, or complete all form schemas.
+- Code commit: `381ea76ca3b9ac246136bf1410cf6f8d06466983`. The first Pages run #3073 correctly failed at the provenance gate because the nine new declarations had not yet been added to the exact inventory. The integrated Lean build #1520 was running at this checkpoint; no success is claimed until the run completes. Provenance and legal-coverage registers are being reconciled in the same batch.
+
+**Disposition:** Form 17 and Form 26 remain Partial; M5 remains Partial. This closes a specific cross-form/Rule workflow gap, not the complete-schema, source-image, amendment-history or independent-review gates.
+
+
 ## M5 form-source evidence batch — 1 January 2027
 
 **Form D provenance correction:** the earlier claim that its operative body had been checked against a Department-hosted original Rules PDF was too strong. The Department-linked 4 July 2025 consolidation explicitly says that forms are supplied separately and lists only Form D's title; the working transcription is from a SAFLII-hosted form reproduction. Corrected the source audit, additional-form transcription, Rule traceability, source coverage, amendment register, schema/master matrices, README and outstanding boundary. Located the exact one-page SAFLII Form D PDF and cross-checked its extracted text against the working transcription; the material wording agrees. Its page-image endpoint is inaccessible, so no image proof is claimed. Form D remains the only open page-image comparison and its authoritative body/current-use status is unresolved. The 37/38 count is unchanged. The reconciled matrix and legal-coverage assertions passed in Pages run [#3071](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53048951573), including declaration provenance, legal-source consistency and browser acceptance. The Form D URL/provenance refinements are included in that run. An intermediate Pages run #3058 caught a stale Lean declaration line after a comment-only expansion; the comments were compressed to preserve the line map, and the corrected Lean build passed in #1519.

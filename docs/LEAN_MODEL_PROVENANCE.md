@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4511 declarations across 397 module/section groups; 397 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4520 declarations across 398 module/section groups; 398 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 529 |
+| lean/ScheduleFormCatalogue.lean | 538 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
 | **Total** | **4511** |
 ## Declaration-by-declaration inventory
@@ -6080,3 +6080,21 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule34a_order_must_not_be_pleaded (L12400)
 - def rule34aReconventionApplicationFixture (L38060)
 - def rule34aInterimPaymentEligibleFixture (L38161)
+
+
+### lean/ScheduleFormCatalogue.lean — Form 17/26 integrated Rule workflow checks
+
+**Declarations:** 9  
+**Rule/source references:** [Rule 43 and Form 17](../Uniform-Rules-of-Court.md#L3856-L3914); [Rule 70(3B)–(4) and Form 26](../Uniform-Rules-of-Court.md#L6524-L6700); Gazette form sources GN R.1318/2018 and GN R.107/2020, recorded in [the form source audit](../forms/FORM_SOURCE_AUDIT.md).
+
+**Proof boundary:** composes the Form 17 conditional reply schema with the Rule 43 service-date resolver, preserving the no-defence/no-reply route. Composes Form 26's sequential inspection/opposition workflow with Rule 70 taxing-master notice requirements and the Rule 70(3C) seasonal set-down exceptions. The checks do not model extension/condonation, parse filed document text, or certify complete form schemas.
+
+- def Form17Rule43IntegratedWorkflowCompliant (L4480)
+- theorem form17_rule43_integrated_defended_route_resolves_service_deadline (L4488)
+- theorem form17_rule43_integrated_rejects_incorrect_resolved_deadline (L4499)
+- theorem form17_rule43_integrated_no_defence_route_has_no_reply_deadline_duty (L4510)
+- def Form26Rule70IntegratedWorkflowCompliant (L4529)
+- theorem form26_rule70_integrated_accepts_opposed_taxation_route (L4548)
+- theorem form26_rule70_integrated_rejects_unopposed_taxation_before_both_windows_expire (L4564)
+- theorem form26_rule70_integrated_rejects_unexcepted_seasonal_taxation (L4588)
+- theorem form26_rule70_integrated_accepts_written_absence_consent_in_season (L4604)
