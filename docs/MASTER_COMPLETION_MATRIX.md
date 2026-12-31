@@ -594,6 +594,7 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 - The 123-instrument chronology remains mapped to Rule level; five older tariff attributions (GN R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985) remain secondary-source only pending primary Gazette text. GN R.810/1986 is no longer in that unresolved group.
 - The 2023 GN R.3397 impact list is mapped, but the Rule 46(1)(b) amendment-page image check and broader subrule/form-version reconciliation remain open.
 - GN R.1546/1978's Gazette 6120 p. 14 check verifies the Rule 70(1) “100”/“50” substitution. The separate Rule 70(11) 50%→100% uplift attribution remains secondary-consolidation evidence only pending operative-clause proof and reconciliation with GN R.3553/1969.
+- Rule 70(10)'s historical model now distinguishes the unverified 13 September 1985–1 November 1987 interval (GN R.2094/1985 gap) from the verified 2 November 1987–9 March 1989 35% uplift excluding Section I (GN R.2164/1987 clauses 42 and 43(2)).
 - M6 remains **Partial**. The Gazette remains controlling; no missing historical tariff wording is inferred.
 
 ### Validation evidence
