@@ -9301,6 +9301,58 @@ def Rule26AutomaticBar (b : Rule26BarFacts) : Prop :=
       (b.agreedFurtherPeriod ∧ b.agreedFurtherPeriodExpired)) ∧
     ¬ b.pleadingDeliveredWithinNoticePeriodOrAgreement)
 
+theorem rule26_agreed_further_period_bar_requires_expiry_and_late_delivery
+    (b : Rule26BarFacts)
+    (h : Rule26AutomaticBar b)
+    (hnotReplication : ¬ b.pleadingIsReplicationOrSubsequent)
+    (hagreed : b.agreedFurtherPeriod) :
+    b.agreedFurtherPeriodExpired ∧
+      ¬ b.pleadingDeliveredWithinNoticePeriodOrAgreement := by
+  rcases h with hreplication | ⟨_, hnotReplication', _, hroute, hlate⟩
+  · exact False.elim (hnotReplication hreplication.1)
+  · rcases hroute with ⟨hnoAgreement, _⟩ | ⟨hagreed', hexpired⟩
+    · exact False.elim (hnoAgreement hagreed)
+    · exact ⟨hexpired, hlate⟩
+
+example : Rule26AutomaticBar
+    { pleadingIsReplicationOrSubsequent := False
+      replicationOrSubsequentDeadlineExpired := False
+      replicationOrSubsequentDeliveredInTime := False
+      otherPleadingDeadlineExpired := True
+      barNoticeServed := True
+      barNoticeDate := { year := 2027, month := 2, day := 1 }
+      barAssessmentDate := { year := 2027, month := 2, day := 1 }
+      agreedFurtherPeriod := True
+      agreedFurtherPeriodExpired := True
+      pleadingDeliveredWithinNoticePeriodOrAgreement := False } := by
+  simp [Rule26AutomaticBar]
+
+example : ¬ Rule26AutomaticBar
+    { pleadingIsReplicationOrSubsequent := False
+      replicationOrSubsequentDeadlineExpired := False
+      replicationOrSubsequentDeliveredInTime := False
+      otherPleadingDeadlineExpired := True
+      barNoticeServed := True
+      barNoticeDate := { year := 2027, month := 2, day := 1 }
+      barAssessmentDate := { year := 2027, month := 2, day := 1 }
+      agreedFurtherPeriod := True
+      agreedFurtherPeriodExpired := False
+      pleadingDeliveredWithinNoticePeriodOrAgreement := False } := by
+  simp [Rule26AutomaticBar]
+
+example : ¬ Rule26AutomaticBar
+    { pleadingIsReplicationOrSubsequent := False
+      replicationOrSubsequentDeadlineExpired := False
+      replicationOrSubsequentDeliveredInTime := False
+      otherPleadingDeadlineExpired := True
+      barNoticeServed := True
+      barNoticeDate := { year := 2027, month := 2, day := 1 }
+      barAssessmentDate := { year := 2027, month := 2, day := 1 }
+      agreedFurtherPeriod := True
+      agreedFurtherPeriodExpired := True
+      pleadingDeliveredWithinNoticePeriodOrAgreement := True } := by
+  simp [Rule26AutomaticBar]
+
 theorem rule26_replication_or_subsequent_pleading_is_ipso_facto_barred
     (b : Rule26BarFacts)
     (hkind : b.pleadingIsReplicationOrSubsequent)
