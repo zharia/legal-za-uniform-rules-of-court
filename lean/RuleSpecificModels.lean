@@ -2755,6 +2755,24 @@ def rule35AdditionalDocumentResponseExpiry (noticeDate : GregorianDate) :
   resolveSouthAfricanDeadlineExpiry rule35AdditionalDocumentResponseDeadlineSpecification
     noticeDate 30 .nextCourtDay 10
 
+def rule35TrialDocumentParticularsDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 35 8 15
+    "date of trial"
+
+def rule35TrialDocumentParticularsLatestDate (trialDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule35TrialDocumentParticularsDeadlineSpecification
+    trialDate 40
+
+def rule35OriginalDocumentProductionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 35 10 5
+    "date of hearing"
+
+def rule35OriginalDocumentProductionLatestDate (hearingDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule35OriginalDocumentProductionDeadlineSpecification
+    hearingDate 30
+
 def rule43RespondentReplyDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 43 3 10
     "date respondent receives the Rule 43 application"
@@ -37721,6 +37739,24 @@ example : rule36PlanAdmissionExpiry
 example : rule36ExaminationReportExpiry
     { year := 2026, month := 4, day := 2 } =
       some { year := 2026, month := 6, day := 2 } := by
+  native_decide
+
+
+/-! Rule 35 backward cut-offs and Rule 37(1) post-trial-notice discovery. -/
+
+example : rule35TrialDocumentParticularsLatestDate
+    { year := 2026, month := 6, day := 30 } =
+      some { year := 2026, month := 6, day := 8 } := by
+  native_decide
+
+example : rule35OriginalDocumentProductionLatestDate
+    { year := 2026, month := 6, day := 30 } =
+      some { year := 2026, month := 6, day := 23 } := by
+  native_decide
+
+example : rule37DiscoveryAfterTrialNoticeExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 28 } := by
   native_decide
 
 end SouthAfricanUniformRules
