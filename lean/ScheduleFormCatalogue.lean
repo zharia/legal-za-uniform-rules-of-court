@@ -1877,4 +1877,142 @@ def form26OppositionPeriodAfterInspectionDays : Nat := 10
 theorem form26_opposition_period_after_inspection_is_ten_days :
     form26OppositionPeriodAfterInspectionDays = 10 := rfl
 
+
+/-! ## Rescission application document-completion checks — GN R.61/2019
+
+These predicates check only the fields and documentary statements printed in
+First Schedule Forms 2B and 2C. They do not decide statutory eligibility,
+interpret section 23A, or replace the governing Rule/court's decision. -/
+
+structure Form2BCompletion2026 where
+  respondentWrittenConsentAttached : Bool
+  proofOfServiceOnRespondentOrAttorney : Bool
+  costsClaimed : Bool
+  applicationOpposed : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm2BCompletion2026 (a : Form2BCompletion2026) : Bool :=
+  a.respondentWrittenConsentAttached &&
+  a.proofOfServiceOnRespondentOrAttorney &&
+  (!a.costsClaimed || a.applicationOpposed)
+
+def form2BCompleteFixture : Form2BCompletion2026 :=
+  { respondentWrittenConsentAttached := true
+    proofOfServiceOnRespondentOrAttorney := true
+    costsClaimed := true
+    applicationOpposed := true }
+
+theorem form2b_completion_accepts_consent_service_and_opposed_costs :
+    ValidForm2BCompletion2026 form2BCompleteFixture = true := by decide
+
+theorem form2b_completion_rejects_missing_written_consent :
+    ValidForm2BCompletion2026
+      { form2BCompleteFixture with respondentWrittenConsentAttached := false } = false := by decide
+
+theorem form2b_completion_rejects_missing_service_proof :
+    ValidForm2BCompletion2026
+      { form2BCompleteFixture with proofOfServiceOnRespondentOrAttorney := false } = false := by decide
+
+theorem form2b_completion_rejects_costs_when_not_opposed :
+    ValidForm2BCompletion2026
+      { form2BCompleteFixture with applicationOpposed := false } = false := by decide
+
+inductive Form2CApplicantCapacity
+  | judgmentDebtor
+  | affectedPerson
+  deriving DecidableEq, Repr
+
+structure Form2CCompletion2026 where
+  applicantCapacity : Form2CApplicantCapacity
+  affectedPersonReasonsProvided : Bool
+  respondentIsJudgmentCreditor : Bool
+  personalKnowledgeAndTruthConfirmed : Bool
+  section23A2ReferenceIncluded : Bool
+  defaultJudgmentDetailsCompleted : Bool
+  annexureAOrderOrCreditReportAttached : Bool
+  judgmentDebtInterestAndCostsPaid : Bool
+  annexureBProofOfPaymentAttached : Bool
+  respondentConsentNotObtained : Bool
+  reasonsForNoConsentProvided : Bool
+  noCostsRequested : Bool
+  costsClaimed : Bool
+  costsReasonsProvided : Bool
+  affidavitSwornOrAffirmed : Bool
+  commissionerDetailsCompleted : Bool
+  proofOfServiceOnRespondentOrAttorney : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm2CCompletion2026 (a : Form2CCompletion2026) : Bool :=
+  (a.applicantCapacity == .judgmentDebtor ||
+    (a.applicantCapacity == .affectedPerson && a.affectedPersonReasonsProvided)) &&
+  a.respondentIsJudgmentCreditor &&
+  a.personalKnowledgeAndTruthConfirmed &&
+  a.section23A2ReferenceIncluded &&
+  a.defaultJudgmentDetailsCompleted &&
+  a.annexureAOrderOrCreditReportAttached &&
+  a.judgmentDebtInterestAndCostsPaid &&
+  a.annexureBProofOfPaymentAttached &&
+  a.respondentConsentNotObtained &&
+  a.reasonsForNoConsentProvided &&
+  (a.noCostsRequested != a.costsClaimed) &&
+  (!a.costsClaimed || a.costsReasonsProvided) &&
+  a.affidavitSwornOrAffirmed &&
+  a.commissionerDetailsCompleted &&
+  a.proofOfServiceOnRespondentOrAttorney
+
+def form2CCompleteFixture : Form2CCompletion2026 :=
+  { applicantCapacity := .judgmentDebtor
+    affectedPersonReasonsProvided := false
+    respondentIsJudgmentCreditor := true
+    personalKnowledgeAndTruthConfirmed := true
+    section23A2ReferenceIncluded := true
+    defaultJudgmentDetailsCompleted := true
+    annexureAOrderOrCreditReportAttached := true
+    judgmentDebtInterestAndCostsPaid := true
+    annexureBProofOfPaymentAttached := true
+    respondentConsentNotObtained := true
+    reasonsForNoConsentProvided := true
+    noCostsRequested := true
+    costsClaimed := false
+    costsReasonsProvided := false
+    affidavitSwornOrAffirmed := true
+    commissionerDetailsCompleted := true
+    proofOfServiceOnRespondentOrAttorney := true }
+
+theorem form2c_completion_accepts_judgment_debtor_route :
+    ValidForm2CCompletion2026 form2CCompleteFixture = true := by decide
+
+theorem form2c_completion_accepts_affected_person_with_reasons :
+    ValidForm2CCompletion2026
+      { form2CCompleteFixture with
+        applicantCapacity := .affectedPerson
+        affectedPersonReasonsProvided := true } = true := by decide
+
+theorem form2c_completion_rejects_affected_person_without_reasons :
+    ValidForm2CCompletion2026
+      { form2CCompleteFixture with applicantCapacity := .affectedPerson } = false := by decide
+
+theorem form2c_completion_rejects_missing_payment_proof :
+    ValidForm2CCompletion2026
+      { form2CCompleteFixture with annexureBProofOfPaymentAttached := false } = false := by decide
+
+theorem form2c_completion_rejects_missing_no_consent_reasons :
+    ValidForm2CCompletion2026
+      { form2CCompleteFixture with reasonsForNoConsentProvided := false } = false := by decide
+
+theorem form2c_completion_rejects_both_costs_alternatives :
+    ValidForm2CCompletion2026
+      { form2CCompleteFixture with costsClaimed := true } = false := by decide
+
+theorem form2c_completion_accepts_costs_with_reasons :
+    ValidForm2CCompletion2026
+      { form2CCompleteFixture with
+        noCostsRequested := false
+        costsClaimed := true
+        costsReasonsProvided := true } = true := by decide
+
+theorem form2c_completion_rejects_uncommissioned_affidavit :
+    ValidForm2CCompletion2026
+      { form2CCompleteFixture with commissionerDetailsCompleted := false } = false := by decide
+
 end SouthAfricanUniformRules
