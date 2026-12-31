@@ -8286,6 +8286,27 @@ example :
       { year := 2028, month := 3, day := 13 } = false := by
   native_decide
 
+/-! Rule 21 periods are not pleading-delivery periods and therefore do not
+    inherit Rule 26's 16 December–15 January exclusion. -/
+
+example :
+    Rule21RequestDateTimely
+      { year := 2026, month := 12, day := 31 }
+      { year := 2027, month := 1, day := 29 } = true := by
+  native_decide
+
+example :
+    Rule21RequestDateTimely
+      { year := 2027, month := 1, day := 4 }
+      { year := 2027, month := 1, day := 29 } = false := by
+  native_decide
+
+example :
+    Rule21ReplyDateTimely
+      { year := 2026, month := 12, day := 10 }
+      { year := 2027, month := 1, day := 4 } = false := by
+  native_decide
+
 def rule22PleaDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 22 1 20
     "date declaration is served, or date notice of intention to defend is delivered for a combined summons"
@@ -8608,6 +8629,29 @@ example : Rule23PleadingWithinCourtDays 1 10
 example : Rule23PleadingWithinCourtDays 1 10
     { year := 2026, month := 12, day := 10 }
     { year := 2027, month := 1, day := 27 } = false := by
+  native_decide
+
+/-! Rule 23 distinguishes ordinary notice/set-down clocks from the
+    exception-delivery clock, which is a pleading period under Rule 26. -/
+
+example : Rule23WithinCourtDays 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 5 } = true := by
+  native_decide
+
+example : Rule23WithinCourtDays 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 6 } = false := by
+  native_decide
+
+example : Rule23PleadingWithinCourtDays 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 2 } = true := by
+  native_decide
+
+example : Rule23PleadingWithinCourtDays 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 3 } = false := by
   native_decide
 
 inductive Rule24JoinderMode where
