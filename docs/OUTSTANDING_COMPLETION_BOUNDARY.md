@@ -2293,3 +2293,12 @@ Rule 35 now has named backward resolvers and date fixtures for the 15-court-day 
 Lean validation passed in [run #1473](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53029182184). The four new Rule 35 declarations were reconciled in the provenance inventory; the exact 4,451-declaration/site check passed in [Pages run #2918](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53029256233).
 
 **Remaining boundary:** these date resolvers do not close the Rule 35/36 clause semantics, privilege and exception handling, discretionary relief, costs, amendment/version proof or independent review. Rules 35–37 remain **Partial**.
+
+
+## M2 — Rule 34 and 34A adversarial and trigger-boundary update — 31 December 2026
+
+Rule 34 now has positive/negative witnesses for 15-day acceptance, authorised late acceptance, alternative address constraints, pre-judgment confidentiality and five-day enforcement notice. Rule 34A has adversarial witnesses for the quantified payment cap, good cause and contribution/indemnity adjustment scope.
+
+A substantive Rule 34A overconstraint was corrected: confidentiality under subrule (8) now applies only where an interim-payment order exists; the subrule (9) consent requirement for discontinuance/withdrawal applies only where an interim payment or order has been made. The model now distinguishes an actual interim payment from an order and proves the trigger boundaries. Lean validation passed in [run #1475](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53030182930); provenance/site validation passed in [run #2923](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53030356256).
+
+**Remaining boundary:** Rule 34's exact 15/10/5-day date resolvers, all costs and discretion branches, Rule 34(14) application variants, and Rule 34A's complete adjustment pathways and date/source proof remain open. Both Rules remain **Partial**.
