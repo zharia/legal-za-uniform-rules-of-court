@@ -1,11 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `8dd56efdcef751724e61a0dc65973b29b96bb7ee`; full Lean build and unfinished-proof/axiom guard passed in [run #53003688753](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003688753). This includes the Rule 41A–Rule 41 bridge, Rule 41/43 court-day timelines, and Rule 49(1)(c) reasons-request optionality correction.
+**Latest validated Lean head:** c2fe2e9bcf852d656b77e664d019e89d33b54e6d; full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1505](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53035826059). This includes the Rule 33 optional document/inference-power correction and the Rule 34A procedure-direction and no-pleading safeguards. The subsequent Rule 34A integrated application/evidence/order gate is committed as 465901d23df245452ae3ae3cb71f80808137b4f8; Lean run #1506 is pending.
 
-**Latest completed Pages/source-consistency check:** [run #53004031693 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,151-declaration inventory.
+**Latest completed Pages/source-consistency check:** [run #2935 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53036702303), including exact eight-module declaration provenance, source/coverage consistency and browser acceptance checks.
 
-**Live declaration inventory:** 4431 declarations across eight Lean modules and 388 module/section groups, with 388 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
-
+**Live declaration inventory at the latest completed provenance build:** 4,467 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness. The pending Rule 34A integration adds one predicate and four regression witnesses; refresh this inventory after the integrated Lean run.
 
 
 ## Current Rule 41 validation batch
@@ -2311,3 +2310,11 @@ Rule 34 now has date-level regressions for the 15-court-day acceptance period, t
 An initial implementation duplicated existing resolvers and displaced the canonical performance resolver from its proof use. The duplicate definitions were removed and the original resolver restored. The corrected full Lean build passed in [run #1478](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53031282864); exact provenance/site checks passed in [run #2928](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53031351262).
 
 **Remaining boundary:** Rule 34 still needs full costs/discretion and Rule 34(14) application-variant coverage. Rule 34A still needs remaining means/discretion and final-adjustment pathways. Both Rules remain **Partial**.
+
+
+## Rules 33 and 34A — semantic correction batch (31 December 2026)
+
+- **Rule 33(3):** removed a duplicate hearing model and retained one canonical structure. Document reference and inference are optional powers; the predicate now requires necessary annexures only when either power is exercised, and trial-equivalent proof treatment only when an inference is drawn. Positive/negative examples cover non-exercise, compliant exercise, missing annexures and missing trial-equivalent proof. Lean run #1505 passed.
+- **Rule 34A(7)–(9):** court-directed further procedure/early trial is conditional on an application; an interim-payment order must not be pleaded and must not be disclosed before quantum is determined. The corrected witnesses passed in Lean run #1505.
+- **Rule 34A(1), (2), (4)–(5):** new Rule34AOrderFullyPermitted composes the qualifying injury/death claim, expiry of the notice-to-defend period, application, Rule 34A(2) affidavit particulars and documentary proof, and the independent liability/judgment, justness, reasonable-proportion and insurance/means requirements. Four witnesses cover the valid route and missing application, affidavit particulars or documentary proof. Code commit 465901d23df245452ae3ae3cb71f80808137b4f8; integrated Lean run #1506 pending at checkpoint time.
+- Documentation updated in the Rule semantic register and M2 milestone plan. Rules 33 and 34A remain **Partial**; this batch does not close their source/amendment proof, remaining discretion, complete interaction tests or independent review.
