@@ -8777,20 +8777,22 @@ def rule23StrikeOutFixture : Rule23ExceptionOrStrikeOut :=
     strikeOutApplicationMade := True }
 
 example : Rule23VaguenessNoticeCompliant rule23ExceptionFixture := by
-  native_decide
+  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture]
 
 example : Rule23ExceptionCompliant rule23ExceptionFixture := by
-  native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
+    Rule23WithinCourtDays, rule23ExceptionFixture]
 
 example : ¬ Rule23VaguenessNoticeCompliant
     { rule23ExceptionFixture with
       vaguenessNoticeDeliveryDate := { year := 2027, month := 2, day := 16 } } := by
-  native_decide
+  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture]
 
 example : ¬ Rule23VaguenessNoticeCompliant
     { rule23ExceptionFixture with
       vaguenessReplyDueDate := { year := 2027, month := 3, day := 9 } } := by
-  native_decide
+  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture]
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
@@ -8808,19 +8810,25 @@ example : ¬ Rule23ExceptionCompliant
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       exceptionDeliveryDate := { year := 2027, month := 3, day := 24 } } := by
-  native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
+    Rule23WithinCourtDays, rule23ExceptionFixture]
 
 example : Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       replyToVaguenessNoticeReceived := False
       exceptionDeliveryDate := { year := 2027, month := 4, day := 1 }
       exceptionSetDownDate := { year := 2027, month := 4, day := 22 } } := by
-  native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
+    Rule23WithinCourtDays, rule23ExceptionFixture]
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       exceptionSetDownDate := { year := 2027, month := 4, day := 16 } } := by
-  native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
+    Rule23WithinCourtDays, rule23ExceptionFixture]
 
 example : Rule23PleadingOverNotRequired rule23ExceptionFixture := by
   simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture]
@@ -8830,11 +8838,13 @@ example : ¬ Rule23PleadingOverNotRequired
   simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture]
 
 example : Rule23StrikeOutCompliant rule23StrikeOutFixture := by
-  native_decide
+  simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
+    rule23StrikeOutFixture, rule23ExceptionFixture]
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with prejudiceIfMatterNotStruck := False } := by
-  native_decide
+  simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
+    rule23StrikeOutFixture, rule23ExceptionFixture]
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with strikeOutApplicationMade := False } := by
@@ -8843,17 +8853,20 @@ example : ¬ Rule23StrikeOutCompliant
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutNoticeDeliveryDate := { year := 2027, month := 2, day := 16 } } := by
-  native_decide
+  simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
+    rule23StrikeOutFixture, rule23ExceptionFixture]
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutRemovalDeadlineDate := { year := 2027, month := 3, day := 9 } } := by
-  native_decide
+  simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
+    rule23StrikeOutFixture, rule23ExceptionFixture]
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutSetDownDate := { year := 2027, month := 3, day := 16 } } := by
-  native_decide
+  simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
+    rule23StrikeOutFixture, rule23ExceptionFixture]
 
 example : Rule23WithinCourtDays 1 10
     { year := 2027, month := 2, day := 1 }
