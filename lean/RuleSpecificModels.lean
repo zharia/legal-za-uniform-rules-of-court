@@ -8856,6 +8856,112 @@ def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
       (r.otherPersonsEntitledToSueDefendantAndPlaintiff ∧
         r.courtLeaveToJoinOtherPersons ∧ r.courtTermsForJoinderComplied))
 
+def rule24ReconventionFixture : Rule24ReconventionClaim where
+  defendantCounterclaims := True
+  claimMaterialFactsComplyWithRules18And20 := True
+  deliveredWithPlea := True
+  plaintiffAgreesToLaterDelivery := False
+  plaintiffRefusesLaterDelivery := False
+  courtAllowsLaterDelivery := False
+  separatelyDocumentedOrClearlyHeaded := True
+  partyNamesOrDescriptionsNotRepeated := True
+  courtLeaveToJoinOtherPersons := True
+  otherPersonsEntitledToSueDefendantAndPlaintiff := True
+  joinderMode := .jointly
+  courtTermsForJoinderComplied := True
+  otherPersonsJoinedWithPlaintiff := True
+  pleaHasAdditionalTitleCorrespondingToAction := True
+  allFurtherPleadingsCarryAdditionalTitle := True
+  rule18_2ProvisoApplies := False
+  conditionalOnConventionClaimOrDefenceFailing := False
+  otherPartyMayActUnderRule30 := True
+
+example : Rule24ReconventionCompliant rule24ReconventionFixture := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : Rule24ReconventionCompliant
+    { rule24ReconventionFixture with joinderMode := .jointly } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : Rule24ReconventionCompliant
+    { rule24ReconventionFixture with joinderMode := .severally } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : Rule24ReconventionCompliant
+    { rule24ReconventionFixture with joinderMode := .separately } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : Rule24ReconventionCompliant
+    { rule24ReconventionFixture with joinderMode := .alternatively } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : ¬ Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      otherPersonsEntitledToSueDefendantAndPlaintiff := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : ¬ Rule24ReconventionCompliant
+    { rule24ReconventionFixture with courtLeaveToJoinOtherPersons := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : ¬ Rule24ReconventionCompliant
+    { rule24ReconventionFixture with courtTermsForJoinderComplied := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : ¬ Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      pleaHasAdditionalTitleCorrespondingToAction := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : ¬ Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      allFurtherPleadingsCarryAdditionalTitle := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      rule18_2ProvisoApplies := True
+      pleaHasAdditionalTitleCorrespondingToAction := False
+      allFurtherPleadingsCarryAdditionalTitle := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      deliveredWithPlea := False
+      plaintiffAgreesToLaterDelivery := True
+      plaintiffRefusesLaterDelivery := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      deliveredWithPlea := False
+      plaintiffAgreesToLaterDelivery := False
+      plaintiffRefusesLaterDelivery := True
+      courtAllowsLaterDelivery := True } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
+example : ¬ Rule24ReconventionCompliant
+    { rule24ReconventionFixture with
+      deliveredWithPlea := False
+      plaintiffAgreesToLaterDelivery := False
+      plaintiffRefusesLaterDelivery := True
+      courtAllowsLaterDelivery := False } := by
+  simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
+    Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
+
 def Rule24NonComplianceIsIrregularStep (r : Rule24ReconventionClaim) : Prop :=
   r.defendantCounterclaims ∧ ¬ Rule24ReconventionCompliant r
 
