@@ -618,3 +618,8 @@ M0–M4 and M7–M8 retain their existing Partial/In-progress dispositions. M9 r
 - The code increments passed the full eight-module Lean build and unfinished-proof/axiom guard: [#1456](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53021008618), [#1457](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53021484774), [#1458](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022157123) and [#1459](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022507745).
 - The 4,431-declaration provenance, legal-coverage, site and browser checks passed in [Pages run #2861](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022640436).
 - M5 remains **Partial**. 17 active forms remain without full field-by-field page-image proof; Form 16B's Rule 54 contact-field discrepancy remains unresolved; other forms still need full typed schemas/workflows; independent legal review is not complete.
+
+
+### Form 26 date-resolution correction — 31 December 2026
+
+The Form 26 workflow now has a date resolver, not merely an event-order predicate. It applies Rule 1's default court-day unit and Rule 70(3B)(b)'s inclusive 16 December–15 January exclusion to both periods, alongside weekends and public holidays. The tested example resolves 10 December 2026 receipt to 26 January 2027 inspection expiry and 9 February 2027 opposition expiry. The form crosswalk now maps Form 26 to Rule 70(3B), while Form 27 remains mapped to Rule 41A. Court-ordered variation and condonation remain open. Latest Lean validation is pending.
