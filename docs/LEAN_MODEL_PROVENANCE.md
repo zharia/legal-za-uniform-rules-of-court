@@ -1,14 +1,14 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4451 declarations across 392 module/section groups; 392 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4452 declarations across 393 module/section groups; 393 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
 |---|---:|
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
-| lean/RuleSpecificModels.lean | 2510 |
+| lean/RuleSpecificModels.lean | 2511 |
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
@@ -5974,3 +5974,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule35TrialDocumentParticularsLatestDate (L2762)
 - def rule35OriginalDocumentProductionDeadlineSpecification (L2767)
 - def rule35OriginalDocumentProductionLatestDate (L2771)
+
+### lean/RuleSpecificModels.lean — Rule 34 and Rule 34A adversarial fixture
+
+**Declarations:** 1  
+**Rule/source references:** [Rule 34 and Rule 34A, supplied source lines 2398–2555](../Uniform-Rules-of-Court.md#L2398-L2555).
+
+**Proof boundary:** supplies a baseline compliant Rule 34 notice/acceptance fixture for negative and conditional witnesses covering the 15-day acceptance boundary, alternative-address conditions, without-prejudice confidentiality and enforcement notice. The same regression batch tests Rule 34A's quantified payment cap, good-cause requirement for further applications and final contribution-adjustment scope.
+
+- def rule34ComprehensiveValidFixture (L37771)
