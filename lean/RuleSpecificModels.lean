@@ -8193,6 +8193,18 @@ theorem rule21_court_order_requires_failure_and_application
 example : ¬ Rule21SignatureRouteCompliant False False False := by
   simp [Rule21SignatureRouteCompliant]
 
+example : Rule21SignatureRouteCompliant True False False := by
+  simp [Rule21SignatureRouteCompliant]
+
+example : Rule21SignatureRouteCompliant False True False := by
+  simp [Rule21SignatureRouteCompliant]
+
+example : Rule21SignatureRouteCompliant False False True := by
+  simp [Rule21SignatureRouteCompliant]
+
+example : ¬ Rule21SignatureRouteCompliant False True True := by
+  simp [Rule21SignatureRouteCompliant]
+
 def Rule21CostsReviewCompliant (p : Rule21FurtherParticulars) : Prop :=
   (p.trialConcluded ∧ p.requestOrReplyUnnecessary) →
     p.courtDisallowsUnnecessaryCosts
