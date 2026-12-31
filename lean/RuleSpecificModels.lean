@@ -14036,6 +14036,124 @@ example : ¬ Rule43VariationPermitted
 
 
 
+
+/-! ## Cross-rule adversarial regression batch: Rules 35–37
+
+These witnesses target conditional branches and mandatory conference-record
+fields already represented by the source-specific predicates. They do not
+replace the remaining source/version and full-clause audits.
+-/
+
+/- Rule 35: the Form 11 affidavit must be sworn and preserve the distinct
+   possession, objection and former-possession schedules. -/
+example : ValidRule35DiscoveryAffidavit
+    { deliveredWithinTwentyDaysOrCourtOrderedTime := True
+      madeOnOath := True
+      substantiallyInForm11 := True
+      inPossessionOrAgentDocumentsSeparatelyScheduled := True
+      documentsObjectedToSeparatelyScheduled := True
+      formerPossessionDocumentsSeparatelyScheduled := True
+      bundleDocumentsInitialledAndConsecutivelyNumbered := True
+      bundleDescriptionSpecifiesNature := True
+      witnessStatementsOmitted := True
+      attorneyClientAndAttorneyAdvocateCommunicationsOmitted := True
+      pleadingsAffidavitsAndNoticesInActionOmitted := True } := by
+  simp [ValidRule35DiscoveryAffidavit]
+
+example : ¬ ValidRule35DiscoveryAffidavit
+    { deliveredWithinTwentyDaysOrCourtOrderedTime := True
+      madeOnOath := False
+      substantiallyInForm11 := True
+      inPossessionOrAgentDocumentsSeparatelyScheduled := True
+      documentsObjectedToSeparatelyScheduled := True
+      formerPossessionDocumentsSeparatelyScheduled := True
+      bundleDocumentsInitialledAndConsecutivelyNumbered := True
+      bundleDescriptionSpecifiesNature := True
+      witnessStatementsOmitted := True
+      attorneyClientAndAttorneyAdvocateCommunicationsOmitted := True
+      pleadingsAffidavitsAndNoticesInActionOmitted := True } := by
+  simp [ValidRule35DiscoveryAffidavit]
+
+/- Rule 36: alternative particulars are required only for the corresponding
+   objection ground; expense objections cannot be supported by a substitute
+   date/place. -/
+example : ValidMedicalExaminationObjection
+    { objectionDeliveredWithinFiveDays := True
+      natureOrGroundsStated := True
+      objectionToNatureOrExaminer := False
+      objectionToPlaceDateOrTime := True
+      objectionToExpenses := False
+      alternativeDateTimeOrPlaceFurnishedIfRelevant := True
+      increasedExpenseParticularsFurnishedIfRelevant := False
+      noObjectionDeliveredWithinFiveDays := False
+      deemedAgreementToNoticeTerms := False
+      applicantRegardsObjectionAsUnfounded := False
+      applicationToJudgeOnNotice := False } := by
+  simp [ValidMedicalExaminationObjection]
+
+example : ¬ ValidMedicalExaminationObjection
+    { objectionDeliveredWithinFiveDays := True
+      natureOrGroundsStated := True
+      objectionToNatureOrExaminer := False
+      objectionToPlaceDateOrTime := False
+      objectionToExpenses := True
+      alternativeDateTimeOrPlaceFurnishedIfRelevant := False
+      increasedExpenseParticularsFurnishedIfRelevant := False
+      noObjectionDeliveredWithinFiveDays := False
+      deemedAgreementToNoticeTerms := False
+      applicantRegardsObjectionAsUnfounded := False
+      applicationToJudgeOnNotice := False } := by
+  simp [ValidMedicalExaminationObjection]
+
+/- Rule 37: the minute is a cumulative checklist; judicial disclosure of a
+   settlement reaction remains consent-gated. -/
+example : ValidPreTrialConferenceMinutesContent
+    { conferenceDatePlaceDurationAndAttendeesRecorded := True
+      nonComplianceAndPrejudiceRecordedIfAlleged := True
+      settlementProposalAndReactionRecorded := True
+      mediationArbitrationOrThirdPartyReferralAndBasisRecorded := True
+      transferToAnotherCourtConsidered := True
+      separateRule33Subrule4IssuesIdentified := True
+      admissionsRecorded := True
+      dutyToBeginOrOnusDisputeRecorded := True
+      Rule38Subrule2AffidavitEvidenceAgreementRecorded := True
+      documentCopyingAndPreparationResponsibilityRecorded := True
+      documentsAdmissibleWithoutFurtherProofAndExtractsRecorded := True
+      Rule38ARefereeReferralOrDisputedIssuesRecorded := True
+      minutesSignedByOrForEveryParty := True
+      minutesFiledAtLeastTwentyFiveDaysBeforeTrial := True } := by
+  simp [ValidPreTrialConferenceMinutesContent]
+
+example : ¬ ValidPreTrialConferenceMinutesContent
+    { conferenceDatePlaceDurationAndAttendeesRecorded := True
+      nonComplianceAndPrejudiceRecordedIfAlleged := True
+      settlementProposalAndReactionRecorded := True
+      mediationArbitrationOrThirdPartyReferralAndBasisRecorded := True
+      transferToAnotherCourtConsidered := True
+      separateRule33Subrule4IssuesIdentified := True
+      admissionsRecorded := True
+      dutyToBeginOrOnusDisputeRecorded := True
+      Rule38Subrule2AffidavitEvidenceAgreementRecorded := True
+      documentCopyingAndPreparationResponsibilityRecorded := True
+      documentsAdmissibleWithoutFurtherProofAndExtractsRecorded := True
+      Rule38ARefereeReferralOrDisputedIssuesRecorded := True
+      minutesSignedByOrForEveryParty := False
+      minutesFiledAtLeastTwentyFiveDaysBeforeTrial := True } := by
+  simp [ValidPreTrialConferenceMinutesContent]
+
+example : ¬ ValidJudicialPreTrialConference
+    { judgeCallsConferenceAtRequestOrOwnAccord := True
+      conferenceHeldBeforeJudgeInChambers := True
+      judgeRequiresPersonalAvailability := False
+      partiesPersonallyAvailableIfRequired := False
+      settlementReactionDisclosedToJudge := True
+      judgeAndAllPartiesConsentToDisclosure := False
+      directionGivenToPromoteEffectiveConclusion := False
+      partiesConsentToDirection := False
+      plaintiffPreparesMinutesUnlessJudgeDeterminesOtherwise := False
+      minutesSignedAndFiledWithinFiveDaysOrLongerDirectedPeriod := False } := by
+  simp [ValidJudicialPreTrialConference]
+
 end SouthAfricanUniformRules
 
 
