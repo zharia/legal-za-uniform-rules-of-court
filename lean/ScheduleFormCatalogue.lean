@@ -5179,6 +5179,7 @@ theorem form17_rule43_late_reply_requires_and_accepts_rule27_condonation :
         replyFiledWithinTenDays := false }
       rule27FormDeadlineCondonationGrantedFixture := by
   simp [Form17Rule43LateReplyCondonationRouteCompliant,
+    form17Rule43NoticeCompleteFixture,
     rule27FormDeadlineCondonationGrantedFixture,
     Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
 
@@ -5188,6 +5189,7 @@ theorem form17_rule43_late_reply_without_good_cause_is_not_condoned :
         replyFiledWithinTenDays := false }
       rule27FormDeadlineCondonationWithoutGoodCauseFixture := by
   simp [Form17Rule43LateReplyCondonationRouteCompliant,
+    form17Rule43NoticeCompleteFixture,
     rule27FormDeadlineCondonationWithoutGoodCauseFixture,
     rule27FormDeadlineCondonationGrantedFixture,
     Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
@@ -5198,6 +5200,7 @@ theorem form26_rule70_late_opposition_requires_and_accepts_rule27_condonation :
         oppositionFiledWithinWindow := false }
       rule27FormDeadlineCondonationGrantedFixture := by
   simp [Form26Rule70LateOppositionCondonationRouteCompliant,
+    form26TaxationNoticeWorkflowCompleteFixture,
     rule27FormDeadlineCondonationGrantedFixture,
     Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
 
@@ -5207,6 +5210,7 @@ theorem form26_rule70_late_opposition_without_good_cause_is_not_condoned :
         oppositionFiledWithinWindow := false }
       rule27FormDeadlineCondonationWithoutGoodCauseFixture := by
   simp [Form26Rule70LateOppositionCondonationRouteCompliant,
+    form26TaxationNoticeWorkflowCompleteFixture,
     rule27FormDeadlineCondonationWithoutGoodCauseFixture,
     rule27FormDeadlineCondonationGrantedFixture,
     Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
