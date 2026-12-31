@@ -4372,3 +4372,8 @@ Added a typed authority domain for Rule 41A(3)(b): Judge, Rule 37A Case Manageme
 ## Rule 41A judicial-direction authority validation — 31 December 2026
 
 The typed authority model for Judge, Rule 37A Case Management Judge and court, with a pre-judgment gate, passed full Lean build and unfinished-proof/axiom guard in run #53000989164. Pages/provenance/source/browser checks passed in run #53001041079. The declaration inventory is 4,138 across eight modules.
+
+
+## Rule 41(4) five-court-day notice timeline — 31 December 2026
+
+Added a typed Rule 41(4) notice timeline using the shared Rule 1 court-day deadline engine. The date fixtures cover a Christmas/public-holiday and year-boundary transition, an insufficient notice period, failure to serve all interested parties, and an invalid Gregorian date. The first Lean run (#1427, commit `f474c3b`) exposed a decidability defect: the service-to-all-parties field was represented as an arbitrary proposition, preventing executable evaluation of the regression fixtures. Corrected the field to a Boolean fact and made the compliance predicate test it explicitly; the correction is commit `f57af750351f84582ef0d7eb93b98d669150bbb5`. The corrected integrated Lean run #1428 is pending; do not treat the timeline as validated until it passes. No legal source or declaration count was changed. Rule 41 remains Partial; postponement/discontinuance, full amendment chain, remaining cross-rule and independent-review work remain open.
