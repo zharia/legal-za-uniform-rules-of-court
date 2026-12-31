@@ -4483,3 +4483,11 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Added Form 21A completion checks for the sheriff/purchaser and execution parties, property/sale date, cancellation and further-sale relief, attached sheriff report, and registrar/purchaser service details.
 - Added seven positive/negative theorems, provenance records and CI theorem-presence guards. Full Lean and Pages validation are pending.
 - The next form tranche is the current Form 21 sale conditions and remaining Second Schedule writ/certificate forms.
+
+
+## M5 — current Form 21 sale conditions — 31 December 2026
+
+- Added a version-specific Form 21 predicate tied to GN R.5560/2024 (effective 27 December 2024), not the superseded 2023 text.
+- Encoded the current cash/EFT 10% deposit, R1,000 minimum bid, representative-principal disclosure, approved financial-institution guarantee with a completed positive period, and the 10-day conveyancer-request payment period for municipal/levy/transfer amounts.
+- The guarantee period remains a user-completed blank. The positive test uses one day only as a witness, not as a prescribed legal period.
+- Added eight positive/negative theorems, provenance entries and CI theorem-presence guards. Remaining Form 21 conditions still need separate validation; this is not full form completion.
