@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4285 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4327 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 329 |
+| lean/ScheduleFormCatalogue.lean | 371 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5737,3 +5737,51 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_current_2024_requires_ten_day_conveyancer_charge_period (L2836)
 - theorem form21_current_2024_rejects_minimum_bid_below_one_thousand_rands (L2841)
 **Proof boundary:** models selected current-form conditions: cash/EFT deposit of 10% on sale day; minimum bid of R1,000; disclosure of principal for representative purchasers; a completed positive guarantee period with approved financial-institution guarantee; and the printed 10-day period for municipal/levy/transfer amounts after conveyancer request. The positive fixture uses one day only as an arbitrary witness to a completed blank; the Gazette does not prescribe a one-day guarantee period. Other Form 21 conditions remain outside this predicate and must not be inferred complete.
+
+
+### lean/ScheduleFormCatalogue.lean — Second Schedule Forms A, B, C, E, F, H, I and J — writ/bond/certificate completion checks
+**Declarations:** 42  
+**Rule/source references:** [GN R.3397/2023 Second Schedule Forms A, B, C, E, F, H, I and J working transcription](../forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md), Gazette pp. 85–92.
+- structure SecondScheduleFormACompletion2026 (L2853)
+- def ValidSecondScheduleFormACompletion2026 (L2864)
+- def secondScheduleFormACompleteFixture (L2874)
+- theorem second_schedule_form_a_accepts_complete_provisional_sentence_writ (L2884)
+- theorem second_schedule_form_a_rejects_missing_restitution_security_condition (L2887)
+- structure SecondScheduleFormBCompletion2026 (L2892)
+- def ValidSecondScheduleFormBCompletion2026 (L2903)
+- def secondScheduleFormBCompleteFixture (L2913)
+- theorem second_schedule_form_b_accepts_complete_immovable_writ (L2923)
+- theorem second_schedule_form_b_rejects_missing_special_executable_order (L2926)
+- structure SecondScheduleFormCDeRestituendoBond2026 (L2931)
+- def ValidSecondScheduleFormCDeRestituendoBond2026 (L2941)
+- def secondScheduleFormCCompleteFixture (L2951)
+- theorem second_schedule_form_c_accepts_two_month_appearance_condition (L2960)
+- theorem second_schedule_form_c_rejects_wrong_appearance_period (L2963)
+- theorem second_schedule_form_c_rejects_missing_reversal_condition (L2967)
+- structure SecondScheduleFormEjectmentWrit2026 (L2972)
+- def ValidSecondScheduleFormEjectmentWrit2026 (L2981)
+- def secondScheduleFormEjectmentCompleteFixture (L2989)
+- theorem second_schedule_form_e_accepts_complete_ejectment_writ (L2997)
+- theorem second_schedule_form_e_rejects_missing_premises (L3000)
+- structure SecondScheduleFormFContemptCommitment2026 (L3004)
+- def ValidSecondScheduleFormFContemptCommitment2026 (L3014)
+- def secondScheduleFormFCompleteFixture (L3024)
+- theorem second_schedule_form_f_accepts_complete_commitment_writ (L3033)
+- theorem second_schedule_form_f_rejects_missing_contempt_omission (L3036)
+- structure SecondScheduleFormHAttachmentJurisdiction2026 (L3041)
+- def ValidSecondScheduleFormHAttachmentJurisdiction2026 (L3051)
+- def secondScheduleFormHCompleteFixture (L3061)
+- theorem second_schedule_form_h_accepts_attachment_writ (L3070)
+- theorem second_schedule_form_h_rejects_missing_writ_warning (L3073)
+- structure SecondScheduleFormIAuthentication2026 (L3078)
+- def ValidSecondScheduleFormIAuthentication2026 (L3088)
+- def secondScheduleFormICompleteFixture (L3098)
+- theorem second_schedule_form_i_accepts_authentication_certificate (L3107)
+- theorem second_schedule_form_i_requires_commissioner_clause_when_applicable (L3110)
+- theorem second_schedule_form_i_accepts_commissioner_clause_when_applicable (L3115)
+- structure SecondScheduleFormJForeignServiceCertificate2026 (L3121)
+- def ValidSecondScheduleFormJForeignServiceCertificate2026 (L3130)
+- def secondScheduleFormJCompleteFixture (L3139)
+- theorem second_schedule_form_j_accepts_complete_foreign_service_certificate (L3147)
+- theorem second_schedule_form_j_rejects_missing_proof_of_service (L3150)
+**Proof boundary:** Form A checks the provisional-sentence movable writ, amounts, costs and restitution-security condition. Form B checks the specially executable immovable property, sentence/date, amounts/costs and restitution-security condition. Form C checks the *de restituendo* bond and the printed two-month appearance condition. Form E checks the ejectment order, parties, premises and peaceable-entry direction. Form F checks the contempt order/decree, omission particulars, detention period, certified writ and prison-custody directions. Form H checks the attachment-for-jurisdiction writ, property/respondent/cause details and the warning that an order alone is insufficient without a writ. Form I checks the registrar's authentication certificate and conditionally includes the Commissioner-for-Oaths clause. Form J checks the foreign-service request, process, proof/verification, division-practice certification and taxing-officer cost certification. No merits or jurisdictional precondition is decided. Second Schedule Form D remains at field-inventory level.
