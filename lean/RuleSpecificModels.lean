@@ -8845,6 +8845,14 @@ example : Rule6ReplyOrExpiryTriggerCompliant
     rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture,
     rule23ExceptionFixture] <;> native_decide
 
+example : Rule6ReplyOrExpiryTriggerCompliant
+    { rule23NoAnsweringAffidavitTriggerFixture with
+      rule6OppositionNoticeDate := { year := 2026, month := 12, day := 18 }
+      rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 1, day := 28 } } := by
+  simp [Rule6ReplyOrExpiryTriggerCompliant,
+    rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture,
+    rule23ExceptionFixture] <;> native_decide
+
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 9 } } := by
@@ -8990,6 +8998,16 @@ example : Rule23ExceptionCompliant
   simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
     Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
     Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+
+example : Rule23ExceptionCompliant
+    { rule23ExceptionFixture with
+      pleadingVagueOrEmbarrassing := False
+      pleadingLacksNecessaryAverments := True
+      vaguenessNoticeDelivered := False } := by
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant,
+    Rule23PleadingWithinCourtDays, Rule23WithinCourtDays,
+    rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with groundsClearlyAndConciselyStated := False } := by
