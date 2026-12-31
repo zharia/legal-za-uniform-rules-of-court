@@ -598,9 +598,10 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 ### Validation evidence
 
 - The expanded eight-module Lean build and unfinished-proof/axiom guard passed in [run #1449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013685446), code commit \`0de34250b0168e0851787397fa4687bf3bb3750c\`.
-- The 4,372-declaration provenance inventory passed the provenance guard in [Pages run #2788](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53016804954), but that run failed the new Form 8 page-75 wording assertion. The matrix now uses the required explicit phrase for Forms 8, 11 and 12; a fresh Pages validation is pending.
-- 
-- The expanded Form 21 document-presence checklist passed the full eight-module Lean build and unfinished-proof/axiom guard in [Lean run #1450](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53016536176), commit `3c13b2c799a135d7137dc69846c11a3c703cdc6c`.
+- The 4,379-declaration provenance inventory and legal/site guards passed in [Pages run #2797](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018153664) after the Form 21 follow-on declarations were indexed.
+- The current 4,383-declaration provenance inventory passed in [Pages run #2804](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018685598) after the Form D conditional-encumbrance declarations were indexed. Later documentation-only commits are undergoing Pages validation.
+- Form 21's document-presence checklist and follow-on conditions passed the full eight-module Lean build and unfinished-proof/axiom guard in [Lean runs #1450 and #1451](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018008261), commits `3c13b2c799a135d7137dc69846c11a3c703cdc6c` and `33b9ff149ac2d17cd6b1aefa0d5eb75a9a8f93fe`.
+- Form D's conditional encumbrance model passed the full eight-module Lean build and unfinished-proof/axiom guard in [Lean run #1452](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018566564), commit `47a1b4d9b79ac0b1edc2be80953bb8c371dc1d1a`.
 - The declaration count is evidence of formalised artefacts, not a proxy for legal completeness.
 
 M0–M4 and M7–M8 retain their existing Partial/In-progress dispositions. M9 remains Not started; A1–A8 remain blocked until the candidate and independent audit gates are met.
