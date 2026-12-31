@@ -1,3 +1,5 @@
+> **Completion deadline:** the active target is a 24-hour completion candidate, not a multi-month programme. Follow the [one-day completion plan](docs/ONE_DAY_COMPLETION_PLAN.md); it defines the evidence gates, batched execution sequence and honest treatment of source-blocked and independent-review items.
+>
 > **Execution mandate:** formalisation proceeds in integrated multi-Rule batches. One-Rule-at-a-time delivery is expressly prohibited. See [repository instructions](AGENTS.md) and the [current progress checkpoint](FORMALISATION_PROGRESS.md).
 >
 > **Latest validated Lean head (31 December 2026):** `2472bf93edbfa72cab0b1a2b115d9965d2cf3a76`; [integrated Lean build and unfinished-proof/axiom guard passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52983788596). This includes Rules 25–34A cross-rule and adversarial regressions, including the corrected Rule 33 mixed-representation signature conditions. Provenance inventory: 4,128 declarations; latest Pages/source/browser validation passed in run #52983012793.
