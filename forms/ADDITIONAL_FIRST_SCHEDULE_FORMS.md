@@ -697,7 +697,7 @@ To: The Registrar of the Court
 
 ## Second Schedule Form D — Certificate of ownership and encumbrances: sale in execution of immovable property
 
-**Working-text source:** SAFLII-hosted reproduction of Second Schedule Form D. The Department-linked 4 July 2025 Rules consolidation lists the Form D title but states “FOR FORMS PLEASE SEE PDFs” and does not reproduce the operative body. The reviewed Schedule amendment history contains no Form D substitution annotation, but that alone does not establish the form's present-day suitability or complete current status. The source is not a primary Gazette body source; the form's age and terminology are retained pending authoritative source verification.
+**Working-text source:** [SAFLII one-page Form D PDF](https://www.saflii.org/images/uniformrules/59_1959_supreme_court_2_second_schedule_form_d.pdf). The Department-linked 4 July 2025 Rules consolidation lists the Form D title but states “FOR FORMS PLEASE SEE PDFs” and does not reproduce the operative body. The reviewed Schedule amendment history contains no Form D substitution annotation, but that alone does not establish the form's present-day suitability or complete current status. The PDF's extracted text has been cross-checked against this working transcription and agrees on the material fields and wording. Its page-image endpoint could not be retrieved, so full visual comparison remains open. The source is not a primary Gazette body source; the form's age and terminology are retained pending authoritative source verification.
 
 **SALE IN EXECUTION** ..............................................................................
 
