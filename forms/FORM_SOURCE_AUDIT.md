@@ -111,3 +111,8 @@ The body-location/transcription gap is closed at working-text level. Source auth
 ## Form 16B — Rule 54(8)(d) source-to-form discrepancy (19 December 2026)
 
 The Gazette's substituted Rule 54(8)(d)(iv)–(v) requires (respectively) contact details of the person with whom a witness arranges authorised audiovisual testimony, and the name/contact details of the Director of Public Prosecutions. The promulgated Form 16B contains State Advocate and Court Manager contact fields but no expressly labelled DPP or audiovisual-coordinator/Registrar contact field. The transcription preserves the official form and does not add unpromulgated fields. The discrepancy is open for independent legal interpretation and possible Rules Board correction. The Rule 54 model separately requires both Rule-specified contact categories.
+
+
+## Form schema evidence matrix — 31 December 2026
+
+A per-form status ledger is now maintained in [docs/FORM_SCHEMA_COMPLETION_MATRIX.md](../docs/FORM_SCHEMA_COMPLETION_MATRIX.md). It separates the 38 field-slot inventories from executable conditional validation and source-image proof. The matrix records that the catalogue is complete at identifier/slot-inventory level, while full typed/requiredness/cross-field schemas remain partial; Form 25 has full primary Gazette page comparison, Form 16B has targeted comparison with a recorded Rule 54 discrepancy, and full page-image proof remains open for the other 36 active forms. This is not a promotion of M5 to complete.
