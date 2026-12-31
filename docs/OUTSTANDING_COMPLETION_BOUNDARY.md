@@ -1,10 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `08bdd4881ef3757a909c55f495efe80547cae254`; full Lean build and unfinished-proof/axiom guard passed in [run #52993883006](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52993883006). The Rule 37A sanctions, Rule 40 eligibility/continuation/financial boundary and Rule 41A notice/urgent-dispensation batch passed in [Lean run #52996576855](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52996576855). The expanded Rule 41A lifecycle suite passed Lean run #52997129987 and Pages/provenance/source/browser run #52997176751. The Rule 40(6)–(7) opponent-challenge and costs-distribution regression batch passed Lean run #52997508127. The 4,132-entry provenance line map was regenerated in `47cf5af1fc0f1b33027e21ba8d09a3299969ead3`; fresh Pages/source/browser validation is pending.
+**Latest validated Lean head:** `deada1af0f27f9bf8fa119ca0d91b043b9dae657`; full Lean build and unfinished-proof/axiom guard passed in [run #52999413845](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52999413845). This includes the Rule 41A–Rule 41 settlement-enforcement bridge.
 
 **Latest completed Pages/source-consistency check:** [run #52994423227 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52994423227), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,132-declaration inventory. Fresh Pages validation for the latest regression commits is pending.
 
-**Live declaration inventory:** 4,132 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4134 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
 
 
@@ -2148,3 +2148,6 @@ Rule 37B now has an additional calendar-boundary batch for month-end, leap-day a
 
 
 Rule 41(1)–(4) now has an additional regression batch for pre-/post-set-down withdrawal, consent/leave gates, costs consequences, abandonment, immediate registrar notification and judgment on an unperformed written settlement after five days' notice. Lean run #52998485477 passed; Pages/provenance/source/browser run #52998545029 passed against the 4,132-entry inventory. Provenance line map refreshed in `07e481abb34064a48f3a541f424d468de663fc5c`.
+
+
+The Rule 41A(8)(e) to Rule 41(4) cross-rule bridge is Lean-validated in run #52999413845. It is deliberately scoped to an actual application for judgment on an unperformed mediation settlement and does not require enforcement proceedings for every mediated settlement. The named declaration inventory is now 4134; the refreshed provenance/site check is running in #52999699667.
