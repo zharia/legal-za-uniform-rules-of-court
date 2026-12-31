@@ -348,6 +348,20 @@ for theorem in (
     "second_schedule_form_i_accepts_commissioner_clause_when_applicable",
     "second_schedule_form_j_accepts_complete_foreign_service_certificate",
     "second_schedule_form_j_rejects_missing_proof_of_service",
+    "form1_edictal_citation_accepts_populated_publication_period",
+    "form1_edictal_citation_rejects_unstated_publication_period",
+    "form1_edictal_citation_rejects_missing_unknown_whereabouts_statement",
+    "form3_provisional_sentence_summons_accepts_complete_claim_and_hearing",
+    "form3_provisional_sentence_summons_rejects_missing_supporting_instrument",
+    "form3_provisional_sentence_summons_rejects_missing_restitution_security_right",
+    "form7_third_party_notice_accepts_populated_periods",
+    "form7_third_party_notice_rejects_missing_annexed_grounds",
+    "form7_third_party_notice_rejects_non_twenty_day_plea_period",
+    "form7_third_party_notice_rejects_invalid_service_address",
+    "form8_alleged_partner_notice_accepts_ten_day_period",
+    "form8_alleged_partner_notice_rejects_wrong_notice_period",
+    "form8_alleged_partner_notice_rejects_invalid_service_address",
+    "form8_alleged_partner_notice_rejects_missing_consequence_warning",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
