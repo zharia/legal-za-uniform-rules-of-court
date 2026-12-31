@@ -2226,6 +2226,7 @@ structure Form11DiscoveryAffidavitCompletion2026 where
   objectionExists : Bool
   objectionGroundsAndVerificationCompleted : Bool
   secondScheduleFormerDocumentsAccountedFor : Bool
+  formerDocumentsExist : Bool
   formerDocumentsLastPossessionDateCompleted : Bool
   formerDocumentsDispositionAndCustodianCompleted : Bool
   noOtherRelevantDocumentsStatementCompleted : Bool
@@ -2238,7 +2239,8 @@ def ValidForm11DiscoveryAffidavitCompletion2026
   a.firstSchedulePartOneAccountedFor &&
   a.firstSchedulePartTwoAccountedFor &&
   (!a.objectionExists || a.objectionGroundsAndVerificationCompleted) &&
-  ( !a.secondScheduleFormerDocumentsAccountedFor ||
+  a.secondScheduleFormerDocumentsAccountedFor &&
+  (!a.formerDocumentsExist ||
     (a.formerDocumentsLastPossessionDateCompleted &&
       a.formerDocumentsDispositionAndCustodianCompleted)) &&
   a.noOtherRelevantDocumentsStatementCompleted &&
@@ -2251,6 +2253,7 @@ def form11DiscoveryAffidavitCompleteFixture : Form11DiscoveryAffidavitCompletion
     objectionExists := true
     objectionGroundsAndVerificationCompleted := true
     secondScheduleFormerDocumentsAccountedFor := true
+    formerDocumentsExist := true
     formerDocumentsLastPossessionDateCompleted := true
     formerDocumentsDispositionAndCustodianCompleted := true
     noOtherRelevantDocumentsStatementCompleted := true
@@ -2270,6 +2273,18 @@ theorem form11_discovery_affidavit_allows_no_objection_without_grounds :
       { form11DiscoveryAffidavitCompleteFixture with
         objectionExists := false
         objectionGroundsAndVerificationCompleted := false } = true := by decide
+
+theorem form11_discovery_affidavit_allows_no_former_documents_when_second_schedule_is_accounted_for :
+    ValidForm11DiscoveryAffidavitCompletion2026
+      { form11DiscoveryAffidavitCompleteFixture with
+        formerDocumentsExist := false
+        formerDocumentsLastPossessionDateCompleted := false
+        formerDocumentsDispositionAndCustodianCompleted := false } = true := by decide
+
+theorem form11_discovery_affidavit_rejects_missing_second_schedule_account :
+    ValidForm11DiscoveryAffidavitCompletion2026
+      { form11DiscoveryAffidavitCompleteFixture with
+        secondScheduleFormerDocumentsAccountedFor := false } = false := by decide
 
 theorem form11_discovery_affidavit_rejects_former_documents_without_disposition :
     ValidForm11DiscoveryAffidavitCompletion2026
