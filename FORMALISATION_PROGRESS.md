@@ -4658,3 +4658,13 @@ The later source-audit pass completed full field-by-field visual comparison of c
 - Rounding boundary: the model deliberately does not assert an exact integer-cent equation between deposit and purchase price; the Gazette gives the 10% rate but no rounding convention. It also does not invent a sheriff-commission formula for the printed blank.
 - M5 remains Partial. The new model advances typed field coverage, but does not establish factual correctness of user-entered amounts or close the remaining 17 form image comparisons, Form 16B discrepancy, end-to-end auction/transfer process or independent review.
 - Lean and Pages validation for the typed-field tranche are pending.
+
+
+## M5 — First Schedule Form 17 Rule 43 workflow — 31 December 2026
+
+- Replaced the prior deadline-constant-only treatment with a typed-structure/Boolean-completion predicate for Form 17's notice and the respondent's conditional reply.
+- The model requires the parties, orders sought, annexed applicant statement, printed ten-day period and applicant/attorney particulars. If the respondent intends to defend, it additionally requires filing with the Registrar within ten days, a Rule 6(5)(b) service address, service of the reply on the applicant/attorney, admissions/denials and a concise defence.
+- Added a distinct no-defence branch: it does not require a reply where the respondent does not intend to defend.
+- Added ten declarations, including seven positive/negative witnesses, and registered them in the provenance inventory.
+- The model does not calculate the deadline from the service date, determine substantive sufficiency of the defence, or model an extension/condonation. Form 17 remains short of full schema/workflow and page-image proof.
+- Lean and Pages validation are pending.
