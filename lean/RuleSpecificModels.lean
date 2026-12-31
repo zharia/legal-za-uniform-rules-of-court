@@ -2962,6 +2962,15 @@ def rule37PretrialDocumentsLatestDate (conferenceDate : GregorianDate) :
   resolveSouthAfricanDeadlineStart rule37PretrialDocumentsLatestDateSpecification
     conferenceDate 30
 
+def rule37MinutesLatestDateSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 37 7 25
+    "date of trial"
+
+def rule37MinutesLatestDate (trialDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineStart rule37MinutesLatestDateSpecification
+    trialDate 60
+
 def rule38WitnessDocumentLodgementDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 38 1 10
     "date subpoena requiring document production is received"
@@ -3364,6 +3373,15 @@ def rule36ExaminationObjectionExpiry (noticeDate : GregorianDate) :
     Option GregorianDate :=
   resolveSouthAfricanDeadlineExpiry rule36ExaminationObjectionDeadlineSpecification
     noticeDate 20 .nextCourtDay 5
+
+def rule36MedicalExaminationNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 36 2 15
+    "date the medical examination notice is delivered"
+
+def rule36MedicalExaminationEarliestDate (noticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule36MedicalExaminationNoticeDeadlineSpecification
+    noticeDate 40 .nextCourtDay 10
 
 def rule36MedicalRecordsDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 36 4 10
@@ -37619,6 +37637,30 @@ example :
         triggerDescription := "Rule 37 defendant fallback conference notice" }
       { year := 2026, month := 4, day := 20 }
       { year := 2026, month := 6, day := 2 } = some false := by
+  native_decide
+
+
+/-! Rule 36/37 backward and minimum-period date resolvers. The expected dates
+    cross the Easter/April public holidays and the June Youth Day holiday. -/
+
+example : rule36MedicalExaminationEarliestDate
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 28 } := by
+  native_decide
+
+example : rule37ConferenceLatestDate
+    { year := 2026, month := 6, day := 30 } =
+      some { year := 2026, month := 5, day := 18 } := by
+  native_decide
+
+example : rule37PretrialDocumentsLatestDate
+    { year := 2026, month := 5, day := 18 } =
+      some { year := 2026, month := 5, day := 4 } := by
+  native_decide
+
+example : rule37MinutesLatestDate
+    { year := 2026, month := 6, day := 30 } =
+      some { year := 2026, month := 5, day := 25 } := by
   native_decide
 
 end SouthAfricanUniformRules
