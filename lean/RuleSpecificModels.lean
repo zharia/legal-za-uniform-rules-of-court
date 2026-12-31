@@ -8928,6 +8928,59 @@ example : Rule23WithinCourtDays 2 5
     { year := 2027, month := 2, day := 9 } = false := by
   native_decide
 
+/-! Month-end, leap-year and invalid-date coverage for the shared Rule 23
+    ordinary and pleading-delivery clocks. -/
+
+example : Rule23WithinCourtDays 1 10
+    { year := 2027, month := 1, day := 25 }
+    { year := 2027, month := 2, day := 8 } = true := by
+  native_decide
+
+example : Rule23WithinCourtDays 1 10
+    { year := 2027, month := 1, day := 25 }
+    { year := 2027, month := 2, day := 9 } = false := by
+  native_decide
+
+example : Rule23WithinCourtDays 1 15
+    { year := 2027, month := 1, day := 25 }
+    { year := 2027, month := 2, day := 15 } = true := by
+  native_decide
+
+example : Rule23WithinCourtDays 1 15
+    { year := 2027, month := 1, day := 25 }
+    { year := 2027, month := 2, day := 16 } = false := by
+  native_decide
+
+example : Rule23WithinCourtDays 1 10
+    { year := 2028, month := 2, day := 18 }
+    { year := 2028, month := 3, day := 3 } = true := by
+  native_decide
+
+example : Rule23WithinCourtDays 1 10
+    { year := 2028, month := 2, day := 18 }
+    { year := 2028, month := 3, day := 6 } = false := by
+  native_decide
+
+example : Rule23PleadingWithinCourtDays 1 15
+    { year := 2028, month := 2, day := 1 }
+    { year := 2028, month := 2, day := 22 } = true := by
+  native_decide
+
+example : Rule23PleadingWithinCourtDays 1 15
+    { year := 2028, month := 2, day := 1 }
+    { year := 2028, month := 2, day := 23 } = false := by
+  native_decide
+
+example : Rule23WithinCourtDays 1 10
+    { year := 2027, month := 2, day := 29 }
+    { year := 2027, month := 3, day := 15 } = false := by
+  native_decide
+
+example : Rule23PleadingWithinCourtDays 1 15
+    { year := 2028, month := 2, day := 1 }
+    { year := 2028, month := 2, day := 30 } = false := by
+  native_decide
+
 example : Rule23PleadingWithinCourtDays 1 10
     { year := 2026, month := 12, day := 10 }
     { year := 2027, month := 1, day := 26 } = true := by
