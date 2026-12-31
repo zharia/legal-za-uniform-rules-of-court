@@ -4637,3 +4637,14 @@ The later source-audit pass completed full field-by-field visual comparison of c
 - Replaced the overbroad “1985–1989 unknown” theorems with an unknown early-period assertion and two verified later-period assertions. The specific 2 November 1987 commencement is preserved.
 - Updated the Rule 70 model, provenance index and older-tariff reconciliation register. The primary-source gap for GN R.2094/1985 remains open; the 1987 Gazette proof is not being used to infer the 1985–1987 interval.
 - Lean validation is running in [run #1455](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53020566505); provenance validation is queued in [Pages run #2826](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53020792857).
+
+
+## M5 — Form 21 default, possession and conveyancer workflows — 31 December 2026
+
+- Added separate executable event models for the judicial remedies in current Form 21 condition 8(a)–(b), the purchaser-in-possession eviction route in 8(c), and the sheriff's conveyancer-replacement power in condition 14.
+- The default/remedy model rejects judicial cancellation without purchaser default, the sheriff's written report and due notice; rejects re-auction without cancellation; and rejects a loss-recovery judgment without an aggrieved creditor's application, sheriff's written report and written notice to the purchaser.
+- The eviction model requires purchaser possession and notice to affected parties before the sheriff applies; a judge's order cannot exist without the application. It permits no application where the purchaser is not in possession.
+- The conveyancer model preserves the sheriff's discretion but rejects replacement where the execution creditor did not appoint the original conveyancer or where the original conveyancer is both timeous and satisfactory.
+- Added 19 declarations: three structures, three predicates/fixtures and 13 positive/negative regression theorems. Provenance inventory updated to 4,403 declarations across eight modules.
+- **M5 remains Partial.** These additions close discrete workflow gaps, not the remaining typed monetary/rate fields, complete end-to-end auction/transfer workflow, 17 outstanding form image comparisons, Form 16B discrepancy or independent legal review.
+- Lean build and Pages/provenance validation for this batch are pending; no success is claimed until both runs finish.
