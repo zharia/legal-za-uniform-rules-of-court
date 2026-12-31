@@ -8479,6 +8479,37 @@ def Rule22DetailedPleaAllegationsCompliant
   allMaterialAllegationsRepresented ∧
     ∀ response ∈ responses, Rule22AllegationResponseCompliant response
 
+def Rule22DetailedPleaContentCompliant
+    (p : Rule22PleaFacts)
+    (responses : List Rule22AllegationResponse)
+    (allMaterialAllegationsRepresented : Prop) : Prop :=
+  Rule22PleaContentCompliant p ∧
+    Rule22DetailedPleaAllegationsCompliant responses allMaterialAllegationsRepresented
+
+def Rule22DetailedNonComplianceIsIrregularStep
+    (p : Rule22PleaFacts)
+    (responses : List Rule22AllegationResponse)
+    (allMaterialAllegationsRepresented : Prop) : Prop :=
+  p.pleaDelivered ∧
+    ¬ Rule22DetailedPleaContentCompliant p responses allMaterialAllegationsRepresented
+
+def Rule22DetailedRule30ActionAvailable
+    (p : Rule22PleaFacts)
+    (responses : List Rule22AllegationResponse)
+    (allMaterialAllegationsRepresented : Prop) : Prop :=
+  Rule22DetailedNonComplianceIsIrregularStep p responses
+    allMaterialAllegationsRepresented → p.otherPartyMayActUnderRule30
+
+theorem rule22_detailed_irregular_plea_entitles_other_party_to_rule30_route
+    (p : Rule22PleaFacts)
+    (responses : List Rule22AllegationResponse)
+    (allMaterialAllegationsRepresented : Prop)
+    (h : Rule22DetailedRule30ActionAvailable p responses allMaterialAllegationsRepresented)
+    (hirregular : Rule22DetailedNonComplianceIsIrregularStep p responses
+      allMaterialAllegationsRepresented) :
+    p.otherPartyMayActUnderRule30 :=
+  h hirregular
+
 theorem rule22_detailed_plea_requires_each_material_allegation_to_be_represented
     (responses : List Rule22AllegationResponse)
     (allMaterialAllegationsRepresented : Prop)
