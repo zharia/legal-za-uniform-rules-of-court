@@ -20,7 +20,7 @@ The two previously flagged records now have distinct dispositions:
 - **GN R.3553, Gazette 2543:** there is no date contradiction. The notice date/publication date is 17 October 1969; the commencement/effective date is 1 November 1969. The official later Gazette preamble identifies the former and the supplied chronology identifies the latter. The original Gazette 2543 text itself remains to be retrieved and page-proofed; do not conflate those two date fields.
 
 These are source-reconciliation tasks, not corrections to the Rules' operative text. See the official later Gazette preamble at https://www.gov.za/sites/default/files/gcis_document/201409/33689981.pdf and the supplied consolidation's source list. No date or notice number has been guessed.
- An annotation-derived impact index is now available in [AMENDMENT_IMPACT_MAP.md](AMENDMENT_IMPACT_MAP.md): it maps 107 instruments from source annotations and five later Gazette overlays, while ten older instruments remain explicitly unmapped pending primary-Gazette review. It is not an independently certified legal consolidation.
+ An annotation-derived impact index is now available in [AMENDMENT_IMPACT_MAP.md](AMENDMENT_IMPACT_MAP.md): it maps 107 instruments from the supplied source annotations, five later Gazette overlays, and the ten older source-gap instruments at Rule level using consolidated amendment-history annotations. Five of those older mappings still require primary Gazette verification; no instrument is currently without a Rule-level mapping. This is not an independently certified legal consolidation.
 
 ## Chronology
 
