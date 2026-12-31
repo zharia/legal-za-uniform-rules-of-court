@@ -607,3 +607,13 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 - The declaration count is evidence of formalised artefacts, not a proxy for legal completeness.
 
 M0–M4 and M7–M8 retain their existing Partial/In-progress dispositions. M9 remains Not started; A1–A8 remain blocked until the candidate and independent audit gates are met.
+
+
+### M5 — Form 21, Form 17 and Form 26 workflow increments — 31 December 2026
+
+- Form 21 now has three distinct layers: the existing conditions 1–14 document-presence checklist; executable event models for conditions 8(a)–(c) and 14; and typed financial fields for purchase price, deposit, municipal charges, association levies, transfer costs, occupational rental, purchaser-delay interest and the variable guarantee period. The models preserve judicial/sheriff discretion and do not invent a commission formula or deposit rounding convention.
+- Form 17 now has a conditional Rule 43 reply model: ten-day filing, Rule 6(5)(b) address, service on the applicant/attorney, admissions/denials and concise defence apply when the respondent intends to defend; the no-defence route does not demand a reply.
+- Form 26 now models the ten-day inspection window followed by a separate ten-day opposition window, with listed objection items/reasons and an unopposed taxation route only after both windows expire.
+- The code increments passed the full eight-module Lean build and unfinished-proof/axiom guard: [#1456](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53021008618), [#1457](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53021484774), [#1458](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022157123) and [#1459](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022507745).
+- The 4,431-declaration provenance, legal-coverage, site and browser checks passed in [Pages run #2861](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022640436).
+- M5 remains **Partial**. 17 active forms remain without full field-by-field page-image proof; Form 16B's Rule 54 contact-field discrepancy remains unresolved; other forms still need full typed schemas/workflows; independent legal review is not complete.
