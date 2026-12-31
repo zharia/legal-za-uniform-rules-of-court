@@ -5511,4 +5511,123 @@ theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidenc
       form21CancelledReauctionMissingEvidenceFixture = false := by decide
 
 
+/-! ## Form 17/Form 26 — Rule 27(1)–(2) late-extension routes
+
+These form-specific bridges distinguish an actual post-expiry extension/
+abridgement order from both a bare application and Rule 27(3) condonation.
+A late reply/opposition is admitted by this route only where the court grants
+the extension, the Rule 27(1) gateway is satisfied, and expiry consequences
+are actually recalled/varied/cancelled under Rule 27(2).
+-/
+
+def rule27FormDeadlineExtensionWithoutGoodCauseFixture :
+    Rule27ExtensionApplication :=
+  { rule26BarRule27LateExtensionFixture with goodCauseShown := False }
+
+def Form17Rule43LateReplyExtensionRouteCompliant
+    (form : Form17Rule43NoticeCompletion2026)
+    (relief : Rule27ExtensionApplication) : Prop :=
+  (form.respondentIntendsToDefend &&
+    form.replyFiledWithRegistrar &&
+    !form.replyFiledWithinTenDays) →
+    (relief.courtGrantsExtensionOrAbridgement ∧
+      relief.applicationAfterOriginalExpiry ∧
+      Rule27TimeReliefOrderCompliant relief ∧
+      Rule27ExpiryConsequencesAdjustmentCompliant relief)
+
+def Form26Rule70LateOppositionExtensionRouteCompliant
+    (form : Form26TaxationNoticeWorkflow2026)
+    (relief : Rule27ExtensionApplication) : Prop :=
+  (form.noticeOfIntentionToOpposeFiled &&
+    !form.oppositionFiledWithinWindow) →
+    (relief.courtGrantsExtensionOrAbridgement ∧
+      relief.applicationAfterOriginalExpiry ∧
+      Rule27TimeReliefOrderCompliant relief ∧
+      Rule27ExpiryConsequencesAdjustmentCompliant relief)
+
+theorem form17_rule43_late_reply_accepts_rule27_late_extension_order :
+    Form17Rule43LateReplyExtensionRouteCompliant
+      { form17Rule43NoticeCompleteFixture with
+        replyFiledWithinTenDays := false }
+      rule26BarRule27LateExtensionFixture := by
+  simp [Form17Rule43LateReplyExtensionRouteCompliant,
+    form17Rule43NoticeCompleteFixture,
+    rule26BarRule27LateExtensionFixture,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted]
+
+theorem form26_rule70_late_opposition_accepts_rule27_late_extension_order :
+    Form26Rule70LateOppositionExtensionRouteCompliant
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        oppositionFiledWithinWindow := false }
+      rule26BarRule27LateExtensionFixture := by
+  simp [Form26Rule70LateOppositionExtensionRouteCompliant,
+    form26TaxationNoticeWorkflowCompleteFixture,
+    rule26BarRule27LateExtensionFixture,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted]
+
+theorem form17_rule43_late_reply_rejects_extension_application_without_order :
+    ¬ Form17Rule43LateReplyExtensionRouteCompliant
+      { form17Rule43NoticeCompleteFixture with
+        replyFiledWithinTenDays := false }
+      rule26BarRule27ApplicationOnlyFixture := by
+  simp [Form17Rule43LateReplyExtensionRouteCompliant,
+    form17Rule43NoticeCompleteFixture,
+    rule26BarRule27ApplicationOnlyFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted]
+
+theorem form26_rule70_late_opposition_rejects_extension_application_without_order :
+    ¬ Form26Rule70LateOppositionExtensionRouteCompliant
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        oppositionFiledWithinWindow := false }
+      rule26BarRule27ApplicationOnlyFixture := by
+  simp [Form26Rule70LateOppositionExtensionRouteCompliant,
+    form26TaxationNoticeWorkflowCompleteFixture,
+    rule26BarRule27ApplicationOnlyFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted]
+
+theorem form17_rule43_late_reply_rejects_extension_without_good_cause :
+    ¬ Form17Rule43LateReplyExtensionRouteCompliant
+      { form17Rule43NoticeCompleteFixture with
+        replyFiledWithinTenDays := false }
+      rule27FormDeadlineExtensionWithoutGoodCauseFixture := by
+  simp [Form17Rule43LateReplyExtensionRouteCompliant,
+    form17Rule43NoticeCompleteFixture,
+    rule27FormDeadlineExtensionWithoutGoodCauseFixture,
+    rule26BarRule27LateExtensionFixture,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted]
+
+theorem form26_rule70_late_opposition_rejects_extension_without_good_cause :
+    ¬ Form26Rule70LateOppositionExtensionRouteCompliant
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        oppositionFiledWithinWindow := false }
+      rule27FormDeadlineExtensionWithoutGoodCauseFixture := by
+  simp [Form26Rule70LateOppositionExtensionRouteCompliant,
+    form26TaxationNoticeWorkflowCompleteFixture,
+    rule27FormDeadlineExtensionWithoutGoodCauseFixture,
+    rule26BarRule27LateExtensionFixture,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted]
+
+
 end SouthAfricanUniformRules
