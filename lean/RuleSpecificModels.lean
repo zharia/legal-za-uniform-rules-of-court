@@ -34466,36 +34466,23 @@ def rule37BRegressionFixture : Rule37BAdministrativeArchivingFacts where
   Rule37AAppliesMutatisMutandis := False
 
 example : Rule37BAdministrativeArchivingTrigger rule37BRegressionFixture := by
-  simp [Rule37BAdministrativeArchivingTrigger,
-    Rule37B24MonthPeriodExpired, Rule37BWrittenSetDownApplicationWithin24Months,
-    rule37BRegressionFixture, rule37BSetDownExpiry] <;> native_decide
+  native_decide
 
 example : Rule37BRegistrarNoticeCompliant rule37BRegressionFixture := by
-  simp [Rule37BRegistrarNoticeCompliant, Rule37BAdministrativeArchivingTrigger,
-    Rule37B24MonthPeriodExpired, Rule37BWrittenSetDownApplicationWithin24Months,
-    Rule37BNoticePeriodExpiredByArchiveDate, rule37BRegressionFixture,
-    rule37BSetDownExpiry, rule37BRegistrarNoticeExpiry] <;> native_decide
+  native_decide
 
 example : Rule37BArchiveCompliant rule37BRegressionFixture := by
-  simp [Rule37BArchiveCompliant, Rule37BAdministrativeArchivingTrigger,
-    Rule37B24MonthPeriodExpired, Rule37BWrittenSetDownApplicationWithin24Months,
-    Rule37BNoticePeriodExpiredByArchiveDate, rule37BRegressionFixture,
-    rule37BSetDownExpiry, rule37BRegistrarNoticeExpiry] <;> native_decide
+  native_decide
 
 example : ¬ Rule37BAdministrativeArchivingTrigger
     { rule37BRegressionFixture with
       writtenTrialSetDownApplicationDate := some { year := 2028, month := 3, day := 20 } } := by
-  simp [Rule37BAdministrativeArchivingTrigger,
-    Rule37B24MonthPeriodExpired, Rule37BWrittenSetDownApplicationWithin24Months,
-    rule37BRegressionFixture, rule37BSetDownExpiry] <;> native_decide
+  native_decide
 
 example : ¬ Rule37BArchiveCompliant
     { rule37BRegressionFixture with
       registrarArchiveDate := { year := 2028, month := 5, day := 7 } } := by
-  simp [Rule37BArchiveCompliant, Rule37BAdministrativeArchivingTrigger,
-    Rule37B24MonthPeriodExpired, Rule37BWrittenSetDownApplicationWithin24Months,
-    Rule37BNoticePeriodExpiredByArchiveDate, rule37BRegressionFixture,
-    rule37BSetDownExpiry, rule37BRegistrarNoticeExpiry] <;> native_decide
+  native_decide
 
 example : Rule37BExtensionApplicationPermitted
     { rule37BRegressionFixture with
