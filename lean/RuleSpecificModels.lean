@@ -13411,6 +13411,92 @@ def Rule43HearingCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
     a.applicantGivenTenDaysHearingNotice ∧
     (a.respondentInDefault ∨ a.respondentGivenTenDaysHearingNotice)
 
+/-! Rule 43(3)(a) and (4): both ten-day periods use Rule 1's default
+    court-day unit. The respondent's hearing notice is dispensed with only
+    when the respondent is in default; notice to the applicant remains due. -/
+
+def rule43RespondentReplyDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 43 3 10
+    "date respondent receives the Rule 43 application"
+
+def rule43HearingNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 43 4 10
+    "date notice of the Rule 43 summary hearing is served"
+
+structure Rule43RespondentReplyTimeline where
+  applicationReceivedDate : GregorianDate
+  replyDeliveredDate : GregorianDate
+
+def Rule43RespondentReplyTimelineCompliant
+    (t : Rule43RespondentReplyTimeline) : Prop :=
+  southAfricanDeadlineSatisfiedBetween rule43RespondentReplyDeadlineSpecification
+    t.applicationReceivedDate t.replyDeliveredDate = some true
+
+structure Rule43HearingNoticeTimeline where
+  applicantNoticeServedDate : GregorianDate
+  hearingDate : GregorianDate
+  applicantNoticeServed : Bool
+  respondentInDefault : Bool
+  respondentNoticeServedDate : GregorianDate
+  respondentNoticeServed : Bool
+
+def Rule43HearingNoticeTimelineCompliant
+    (t : Rule43HearingNoticeTimeline) : Prop :=
+  t.applicantNoticeServed = true ∧
+    southAfricanDeadlineSatisfiedBetween rule43HearingNoticeDeadlineSpecification
+      t.applicantNoticeServedDate t.hearingDate = some true ∧
+    (t.respondentInDefault = true ∨
+      (t.respondentNoticeServed = true ∧
+        southAfricanDeadlineSatisfiedBetween rule43HearingNoticeDeadlineSpecification
+          t.respondentNoticeServedDate t.hearingDate = some true))
+
+example : Rule43RespondentReplyTimelineCompliant
+    { applicationReceivedDate := { year := 2026, month := 9, day := 1 }
+      replyDeliveredDate := { year := 2026, month := 9, day := 15 } } := by
+  native_decide
+
+example : ¬ Rule43RespondentReplyTimelineCompliant
+    { applicationReceivedDate := { year := 2026, month := 9, day := 1 }
+      replyDeliveredDate := { year := 2026, month := 9, day := 14 } } := by
+  native_decide
+
+example : Rule43HearingNoticeTimelineCompliant
+    { applicantNoticeServedDate := { year := 2026, month := 9, day := 1 }
+      hearingDate := { year := 2026, month := 9, day := 15 }
+      applicantNoticeServed := true
+      respondentInDefault := false
+      respondentNoticeServedDate := { year := 2026, month := 9, day := 1 }
+      respondentNoticeServed := true } := by
+  native_decide
+
+example : ¬ Rule43HearingNoticeTimelineCompliant
+    { applicantNoticeServedDate := { year := 2026, month := 9, day := 1 }
+      hearingDate := { year := 2026, month := 9, day := 14 }
+      applicantNoticeServed := true
+      respondentInDefault := false
+      respondentNoticeServedDate := { year := 2026, month := 9, day := 1 }
+      respondentNoticeServed := true } := by
+  native_decide
+
+example : Rule43HearingNoticeTimelineCompliant
+    { applicantNoticeServedDate := { year := 2026, month := 9, day := 1 }
+      hearingDate := { year := 2026, month := 9, day := 15 }
+      applicantNoticeServed := true
+      respondentInDefault := true
+      respondentNoticeServedDate := { year := 2026, month := 9, day := 14 }
+      respondentNoticeServed := false } := by
+  native_decide
+
+example : ¬ Rule43HearingNoticeTimelineCompliant
+    { applicantNoticeServedDate := { year := 2026, month := 9, day := 1 }
+      hearingDate := { year := 2026, month := 9, day := 15 }
+      applicantNoticeServed := false
+      respondentInDefault := true
+      respondentNoticeServedDate := { year := 2026, month := 9, day := 1 }
+      respondentNoticeServed := false } := by
+  native_decide
+
+
 /-- Rule 43(5) and (6) confer judicial powers; they do not compel the court
 to hear evidence, grant relief, or vary an earlier decision in every case. -/
 def Rule43CourtDiscretionAvailable (a : Rule43MatrimonialInterimRelief) : Prop :=
