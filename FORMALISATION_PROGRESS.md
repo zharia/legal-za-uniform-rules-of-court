@@ -4452,3 +4452,15 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Form 2(A) checks the applicant/respondent, relief and supporting affidavit or required petition, both Rule 6(5)(b) address requirements, opposition deadline, the printed 15-day answering-affidavit period, unopposed hearing details and respondent/registrar service particulars.
 - The model names Form 2(A) distinctly from Form 2A (the Rule 46A application). Added eight positive/negative regression theorems, provenance entries and CI theorem-presence guards.
 - Next tranche: discovery/subpoena forms. Complete schemas and page-image proof remain outstanding.
+
+
+## M5 — discovery forms batch: Forms 11–15 — 31 December 2026
+
+- Added document-completion predicates for Forms 11–15 from the GN R.3397/2023 transcriptions.
+- Form 11 distinguishes objections and former-document disclosures; it requires a reason/verification only when an objection exists and date/disposition details only when former documents exist, while still requiring the Second Schedule to be accounted for.
+- Form 12 checks the printed 15-day response period, document categories, present/former possession and current-custodian instructions, and the compelling-order/costs warning.
+- Form 13 checks the printed five-day production period, affidavit reference, document description, inspection instruction and attorney/address details.
+- Form 14 enforces the two printed alternatives as mutually exclusive: inspection offer with place/hours/days, or objection with grounds.
+- Form 15 checks the pleading/affidavit reference, document description, issuing party and attorney/addressee details.
+- Added 22 positive/negative theorems, provenance entries and CI theorem-presence guards. Full Lean and Pages validation are pending.
+- Next batch: subpoena and execution/writ forms; full source-image proof and full type/conditional schemas remain open.
