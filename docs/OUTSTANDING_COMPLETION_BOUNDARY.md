@@ -1,10 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** 1573e8ba1f521fb273d952444d29e3151111a356; full eight-module build and unfinished-proof/axiom guard passed in [run #1512](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53039233821). This includes the Form 21 conditions 4 and 5(a)–(c) safeguards and the Rule 34A causal-nexus refinement: claimed medical costs/loss of income must arise from physical disability or death. The intermediate Rule 34A runs #1510 and #1511 exposed projection/fixture defects; both were corrected before #1512 passed.
+**Latest validated Lean head:** 56ade3757d579710798fc385cae85bd5af736cd4; the full eight-module build and unfinished-proof/axiom guard passed in [run #1517](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53040677683). This includes Rule 34A's injury/death causal nexus and complete application/evidence/order gate, plus Form 21 conditions 4–5 and 10–13 event/typed-term safeguards.
 
-**Latest completed Pages/source-consistency check:** [run #2951 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53039442953), including exact declaration provenance, source/coverage consistency and browser acceptance checks.
+**Latest completed Pages/source-consistency check:** [run #2964 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53040677719), including the 4,511-declaration inventory, exact line provenance, source/coverage consistency and browser acceptance checks.
 
-**Live declaration inventory:** 4,486 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4,511 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness.
 
 
 
@@ -2339,3 +2339,14 @@ An initial implementation duplicated existing resolvers and displaced the canoni
 - Rule34AOrderFullyPermitted composes the application, Rule 34A(2) affidavit particulars and documentary proof, and the independent subrule (4)–(5) liability/judgment, justness, proportionate-amount and insurance/means gates. Four additional regression witnesses reject missing application, affidavit particulars or supporting proof.
 - Intermediate Lean failures were resolved: first, theorem projections were corrected for the added conjunct; second, both fixture records were populated with the new causal-nexus field. Integrated Lean run #1512 passed; provenance and Pages/source validation run #2951 passed.
 - Rule 34A remains Partial. Source/amendment proof, the Rule 6 interaction, full means/discretion factors, complete final-adjustment paths and independent review remain open.
+
+
+## Form 21 — conditions 10–13 occupation, transfer, insurance and title safeguards (31 December 2026)
+
+- Added a typed Gregorian occupation commencement date, required with the occupational rental amount where the purchaser is already in possession; invalid dates are rejected.
+- Condition 10(a) gates possession on signed conditions, deposit payment and balance security; condition 10(c) allocates risk/profit on possession; condition 10(d)'s no-personal/vacant-occupation warranty is explicitly acknowledged.
+- Condition 11(a) gates transfer on condition 9 and either full purchase-price payment or compliance with conditions 7 and 9.
+- Condition 12 models the sheriff's discretionary improvements-insurance demand, a positive full-value amount, purchaser proof and policy continuity through registration of transfer, and optional sheriff insurance after purchaser failure at the purchaser's cost.
+- Condition 13 requires a title-deed/diagram or sectional-plan basis, servitudes/conditions of establishment and the no-deficiency disclaimer.
+- The new workflow/schema tranche and positive/negative witnesses passed in Lean run #1517. The 4,511-declaration provenance, exact line map and Pages/source checks passed in run #2964.
+- This remains partial: no independent improvement valuation, full title-reference/encumbrance schema, Rule 46/46A interaction model, commission formula for condition 9(a), or integrated auction-to-registration state machine has been established. Form 21 and M5 remain Partial.
