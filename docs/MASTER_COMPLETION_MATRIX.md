@@ -627,4 +627,4 @@ The Form 26 workflow now has a date resolver, not merely an event-order predicat
 
 ### Form 26 Rule 70(3B) date-resolver validation
 
-The Rule 1 court-day and Rule 70(3B)(b) year-end-exclusion resolver passed the eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The 10 December 2026 → 26 January 2027 inspection and 26 January → 9 February 2027 opposition examples are kernel-checked. The latest provenance/site validation after line-map correction is pending.
+The Rule 1 court-day and Rule 70(3B)(b) year-end-exclusion resolver passed the eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The 10 December 2026 → 26 January 2027 inspection and 26 January → 9 February 2027 opposition examples are kernel-checked. The final provenance, legal-coverage, site and browser validation after line-map correction passed in [Pages run #2895](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53025085475).
