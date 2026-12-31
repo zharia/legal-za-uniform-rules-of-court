@@ -24324,12 +24324,18 @@ example : ¬ Rule40IndigentEligibilityCompliant
 
 example : Rule40ContinuationApplicationCompliant2022
     { rule40IndigentProcessDefault with
-      seeksToContinue := False } := by
+      seeksContinuationOfExistingActionOrDefence := True
+      continuationAlterationInCircumstancesSetOut := True
+      continuationNoticeToOppositePartyGiven := True
+      oppositePartyObjectsToContinuationApplication := True
+      formalCourtApplicationMadeAfterProperNotice := True } := by
   simp [Rule40ContinuationApplicationCompliant2022, rule40IndigentProcessDefault]
 
-example : Rule40ContinuationApplicationCompliant2022
+example : ¬ Rule40ContinuationApplicationCompliant2022
     { rule40IndigentProcessDefault with
-      seeksToContinue := False } := by
+      seeksContinuationOfExistingActionOrDefence := True
+      continuationAlterationInCircumstancesSetOut := True
+      continuationNoticeToOppositePartyGiven := False } := by
   simp [Rule40ContinuationApplicationCompliant2022, rule40IndigentProcessDefault]
 
 /-! Financial eligibility is strictly below R640,000 and separately requires
