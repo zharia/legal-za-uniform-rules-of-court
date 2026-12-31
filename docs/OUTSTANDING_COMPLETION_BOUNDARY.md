@@ -27,9 +27,9 @@ Implementation commit `381ea76ca3b9ac246136bf1410cf6f8d06466983` adds nine decla
 Form 17 and Form 26 remain Partial. Remaining work includes full field schemas, extension/condonation and court-variation routes, exhaustive governing-Rule traceability, source/version proof and independent review. The Form D source/image gap and Form 16B Rule 54 discrepancy remain separate blockers.
 
 
-**Latest validated Lean head:** 56ade3757d579710798fc385cae85bd5af736cd4; the full eight-module build and unfinished-proof/axiom guard passed in [run #1517](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53040677683). This includes Rule 34A's injury/death causal nexus and complete application/evidence/order gate, plus Form 21 conditions 4–5 and 10–13 event/typed-term safeguards.
+**Latest validated Lean code head:** 337fcd1e0e2c950230004937c1942d98bf4ae725; the full eight-module build and unfinished-proof/axiom guard passed in [run #1543](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231780). This includes the Form 17/Rule 43 and Form 26/Rule 70 workflows, Form 17/Form 26 Rule 27(3) condonation bridges, the Rule 26 automatic-bar/Rule 27(2)/(3) remedial bridge, and the integrated Form 21 auction-to-registration composition.
 
-**Latest completed Pages/source-consistency check:** [run #2964 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53040677719), including the 4,511-declaration inventory, exact line provenance, source/coverage consistency and browser acceptance checks.
+**Latest completed Pages/source-consistency check:** [run #3144 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231767), including the 4,580-declaration inventory, exact line provenance, source/coverage consistency and browser acceptance checks.
 
 **Live declaration inventory:** 4,511 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness.
 
