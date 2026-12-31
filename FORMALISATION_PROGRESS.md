@@ -4324,3 +4324,8 @@ Added positive/negative witnesses for withdrawal before set-down without consent
 ## Rule 41 validation — 31 December 2026
 
 The Rule 41(1)–(4) withdrawal, abandonment, registrar notification and settlement-enforcement regression batch passed full Lean build and unfinished-proof guard in run #52998485477. The refreshed 4,132-entry provenance map passed Pages/provenance/source/browser validation in run #52998545029. Rule 41 remains Partial: postponement/discontinuance edge cases, full amendment chain, deeper date-boundary and cross-rule tests, and independent legal review remain outstanding.
+
+
+## Rule 41A–Rule 41 settlement enforcement bridge — 31 December 2026
+
+Added a scoped cross-rule predicate for Rule 41A(8)(e) and Rule 41(4). When a mediation settlement is reached, the Rule 41A model must record that Rule 41 applies mutatis mutandis and the Rule 41 settlement state must identify the settlement. Where a party actually applies for judgment on an unperformed mediation settlement, the Rule 41(4) written/signed settlement, non-withdrawal, non-performance, five-day notice and court-discretion premises are enforced. The bridge does not require every mediation settlement to generate an enforcement application. Positive and negative examples plus a theorem extracting the five-day notice condition are included. Implementation commit `629510bdd87ceddcbefce32166b011d8a0812985`; Lean validation pending. The new named declaration requires provenance inventory regeneration.
