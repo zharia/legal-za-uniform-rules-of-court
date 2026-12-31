@@ -122,4 +122,4 @@ GN R.5560/2024 substituted Form 21 with effect from 27 December 2024. In particu
 
 - The Gazette's amendment typography is represented in plain Markdown; square brackets identify the deleted phrase in condition 7(a), followed by the inserted electronic-funds-transfer wording.
 - The blank sheriff commission calculation and guarantee delivery period are in the source and have not been invented.
-- This transcription should be checked against the source PDF page images before operational deployment.
+- `docs/AMENDMENT_IMPACT_MAP.md` records GN R.5560/2024 Gazette pp. 24–25 as visually image-checked. That is page-level visual inspection, not proof that every transcribed field, clause, signature block and acknowledgement has been independently compared line by line. The latter remains open in `FORM_SOURCE_AUDIT.md` and `docs/FORM_SCHEMA_COMPLETION_MATRIX.md`; do not treat this working transcription as a certified facsimile or operational template.
