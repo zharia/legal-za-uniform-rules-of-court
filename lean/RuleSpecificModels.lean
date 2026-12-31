@@ -8758,7 +8758,7 @@ def rule23ExceptionFixture : Rule23ExceptionOrStrikeOut where
   vaguenessReplyDueDate := { year := 2027, month := 3, day := 8 }
   vaguenessReplyReceiptDate := { year := 2027, month := 3, day := 8 }
   exceptionDelivered := True
-  exceptionDeliveryDate := { year := 2027, month := 3, day := 22 }
+  exceptionDeliveryDate := { year := 2027, month := 3, day := 23 }
   exceptionSetDownDate := { year := 2027, month := 4, day := 15 }
   replyToVaguenessNoticeReceived := True
   strikeOutApplicationMade := False
@@ -8807,14 +8807,14 @@ example : ¬ Rule23ExceptionCompliant
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
-      exceptionDeliveryDate := { year := 2027, month := 3, day := 23 } } := by
+      exceptionDeliveryDate := { year := 2027, month := 3, day := 24 } } := by
   native_decide
 
 example : Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       replyToVaguenessNoticeReceived := False
-      exceptionDeliveryDate := { year := 2027, month := 3, day := 31 }
-      exceptionSetDownDate := { year := 2027, month := 4, day := 21 } } := by
+      exceptionDeliveryDate := { year := 2027, month := 4, day := 1 }
+      exceptionSetDownDate := { year := 2027, month := 4, day := 22 } } := by
   native_decide
 
 example : ¬ Rule23ExceptionCompliant
