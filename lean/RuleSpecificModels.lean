@@ -37569,7 +37569,7 @@ example :
         triggerDescription := "Rule 36 medical examination notice" }
       { year := 2026, month := 4, day := 2 } 40 .none 0 =
         some { year := 2026, month := 4, day := 28 } := by
-  decide
+  native_decide
 
 example :
     southAfricanDeadlineSatisfiedBetween
@@ -37579,7 +37579,7 @@ example :
         triggerDescription := "Rule 36 medical examination notice" }
       { year := 2026, month := 4, day := 2 }
       { year := 2026, month := 4, day := 27 } = some false := by
-  decide
+  native_decide
 
 example :
     resolveSouthAfricanDeadlineExpiry
@@ -37589,7 +37589,7 @@ example :
         triggerDescription := "Rule 36 medical examination objection" }
       { year := 2026, month := 4, day := 2 } 30 .none 0 =
         some { year := 2026, month := 4, day := 13 } := by
-  decide
+  native_decide
 
 example :
     resolveSouthAfricanDeadlineExpiry
@@ -37599,7 +37599,7 @@ example :
         triggerDescription := "Rule 37 plaintiff conference notice" }
       { year := 2026, month := 4, day := 2 } 30 .none 0 =
         some { year := 2026, month := 4, day := 20 } := by
-  decide
+  native_decide
 
 example :
     resolveSouthAfricanDeadlineExpiry
@@ -37609,7 +37609,7 @@ example :
         triggerDescription := "Rule 37 defendant fallback conference notice" }
       { year := 2026, month := 4, day := 20 } 50 .none 0 =
         some { year := 2026, month := 6, day := 3 } := by
-  decide
+  native_decide
 
 example :
     southAfricanDeadlineSatisfiedBetween
@@ -37619,6 +37619,6 @@ example :
         triggerDescription := "Rule 37 defendant fallback conference notice" }
       { year := 2026, month := 4, day := 20 }
       { year := 2026, month := 6, day := 2 } = some false := by
-  decide
+  native_decide
 
 end SouthAfricanUniformRules
