@@ -37655,4 +37655,72 @@ example : rule37MinutesLatestDate
       some { year := 2026, month := 5, day := 25 } := by
   native_decide
 
+
+/-! ## Rule 35–36 remaining deadline boundary regressions
+
+The existing named resolvers are exercised against the shared South African
+court-day calendar. The April–September examples include Easter, Freedom Day,
+Workers' Day, Youth Day, the observed Women's Day holiday and Heritage Day.
+-/
+
+example : rule35DiscoveryExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 5, day := 6 } := by
+  native_decide
+
+example : rule35AdditionalDocumentResponseExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 20 } := by
+  native_decide
+
+example : rule36MedicalRecordsExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 20 } := by
+  native_decide
+
+example : rule36ReportExistenceNoticeExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 13 } := by
+  native_decide
+
+example : rule36JointExpertMinuteExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 5, day := 6 } := by
+  native_decide
+
+example : rule36PlaintiffExpertNoticeExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 5, day := 20 } := by
+  native_decide
+
+example : rule36DefendantExpertNoticeExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 7, day := 1 } := by
+  native_decide
+
+example : rule36PlaintiffExpertSummaryExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 8, day := 12 } := by
+  native_decide
+
+example : rule36DefendantExpertSummaryExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 9, day := 23 } := by
+  native_decide
+
+example : rule36PlanNoticeExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 7, day := 1 } := by
+  native_decide
+
+example : rule36PlanAdmissionExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 20 } := by
+  native_decide
+
+example : rule36ExaminationReportExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 6, day := 2 } := by
+  native_decide
+
 end SouthAfricanUniformRules
