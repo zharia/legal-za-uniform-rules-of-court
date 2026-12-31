@@ -3919,4 +3919,90 @@ theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_t
         replyConciseDefenceSetOut := false } = true := by decide
 
 
+
+/-! ## First Schedule Form 26 — sequential inspection and taxation-opposition windows
+
+GN R.107/2020 substituted the opposition period so that it runs for ten days
+after expiry of the ten-day inspection period, not concurrently from receipt
+of the notice. This event model preserves that sequence without asserting a
+calendar-day calculation or a weekend/holiday adjustment. -/
+
+structure Form26TaxationNoticeWorkflow2026 where
+  billInspectionPeriodDays : Nat
+  oppositionPeriodAfterInspectionDays : Nat
+  inspectionPeriodExpired : Bool
+  oppositionWindowOpenedAfterInspection : Bool
+  noticeOfIntentionToOpposeFiled : Bool
+  oppositionFiledWithinWindow : Bool
+  opposedItemsListed : Bool
+  briefObjectionReasonsIncluded : Bool
+  oppositionPeriodExpired : Bool
+  billSubmittedForTaxationWithoutFurtherNotice : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm26TaxationNoticeWorkflow2026
+    (a : Form26TaxationNoticeWorkflow2026) : Bool :=
+  decide (a.billInspectionPeriodDays = 10) &&
+  decide (a.oppositionPeriodAfterInspectionDays = 10) &&
+  (!a.oppositionWindowOpenedAfterInspection || a.inspectionPeriodExpired) &&
+  (!a.noticeOfIntentionToOpposeFiled ||
+    (a.oppositionWindowOpenedAfterInspection &&
+      a.oppositionFiledWithinWindow &&
+      a.opposedItemsListed &&
+      a.briefObjectionReasonsIncluded)) &&
+  (!a.billSubmittedForTaxationWithoutFurtherNotice ||
+    (a.inspectionPeriodExpired && a.oppositionPeriodExpired &&
+      !a.noticeOfIntentionToOpposeFiled))
+
+def form26TaxationNoticeWorkflowCompleteFixture : Form26TaxationNoticeWorkflow2026 :=
+  { billInspectionPeriodDays := 10
+    oppositionPeriodAfterInspectionDays := 10
+    inspectionPeriodExpired := true
+    oppositionWindowOpenedAfterInspection := true
+    noticeOfIntentionToOpposeFiled := true
+    oppositionFiledWithinWindow := true
+    opposedItemsListed := true
+    briefObjectionReasonsIncluded := true
+    oppositionPeriodExpired := false
+    billSubmittedForTaxationWithoutFurtherNotice := false }
+
+theorem form26_taxation_workflow_accepts_opposition_after_inspection :
+    ValidForm26TaxationNoticeWorkflow2026
+      form26TaxationNoticeWorkflowCompleteFixture = true := by decide
+
+theorem form26_taxation_workflow_rejects_opposition_window_before_inspection_expiry :
+    ValidForm26TaxationNoticeWorkflow2026
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        inspectionPeriodExpired := false } = false := by decide
+
+theorem form26_taxation_workflow_rejects_opposition_without_items :
+    ValidForm26TaxationNoticeWorkflow2026
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        opposedItemsListed := false } = false := by decide
+
+theorem form26_taxation_workflow_rejects_opposition_without_reasons :
+    ValidForm26TaxationNoticeWorkflow2026
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        briefObjectionReasonsIncluded := false } = false := by decide
+
+theorem form26_taxation_workflow_accepts_pending_opposition_window :
+    ValidForm26TaxationNoticeWorkflow2026
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        noticeOfIntentionToOpposeFiled := false
+        oppositionFiledWithinWindow := false
+        opposedItemsListed := false
+        briefObjectionReasonsIncluded := false
+        oppositionPeriodExpired := false } = true := by decide
+
+theorem form26_taxation_workflow_allows_taxation_after_expired_unopposed_window :
+    ValidForm26TaxationNoticeWorkflow2026
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        noticeOfIntentionToOpposeFiled := false
+        oppositionFiledWithinWindow := false
+        opposedItemsListed := false
+        briefObjectionReasonsIncluded := false
+        oppositionPeriodExpired := true
+        billSubmittedForTaxationWithoutFurtherNotice := true } = true := by decide
+
+
 end SouthAfricanUniformRules
