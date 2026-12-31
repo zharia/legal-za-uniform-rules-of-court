@@ -4525,3 +4525,11 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - The updated provenance, source consistency, public-guide and browser checks passed in [Pages run #2736](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013174756).
 - The declaration inventory now records 4,353 declarations across eight Lean modules, including 397 declarations in \`ScheduleFormCatalogue.lean\`.
 - The matrix now records selected document-completion predicates across the First Schedule and eight Second Schedule forms; Forms 16B and 25 have dedicated field-level models. Second Schedule Form D remains at field-inventory level because its full text is not included in the permitted transcription corpus. Several other forms still have only limited selected constraints, and none of these increments constitutes a complete schema.
+
+
+## M5 — Second Schedule Form D — 31 December 2026
+
+- Added a document-completion predicate for the certificate of ownership and encumbrances in sale in execution.
+- It checks the sale/case, Registrar of Deeds/province, registered owner and farm, district/extent, deed number/date, encumbrances-or-none statement, Group Areas status, search fee and registrar date/signature.
+- Added four positive/negative theorems, provenance and CI theorem-presence guard.
+- The source is a historical form transcription cross-checked against the Department-hosted original Rules PDF. This predicate does not establish present-day currency or replace a current deeds-office search.
