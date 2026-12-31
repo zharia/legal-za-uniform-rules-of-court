@@ -2215,3 +2215,8 @@ The impact map's instrument rows now agree with its existing primary-source evid
 ### GN R.1546/1978 — distinct Rule 70 effects
 
 The Gazette 6120 p. 14 check verifies the Rule 70(1) “100”/“50” substitution. It does not establish the separate annotated-consolidation attribution that GN R.1546 changed Rule 70(11)'s general uplift from 50% to 100%. The latter remains secondary-source only until the operative clause is verified against the Gazette and reconciled with GN R.3553/1969. Keep the two effects separate in the historical model.
+
+
+### Rule 70(10) — verified 1987–1989 interval
+
+The historical model now represents 13 September 1985–1 November 1987 as unknown pending GN R.2094/1985, but 2 November 1987–9 March 1989 as a 35% uplift excluding Section I under GN R.2164/1987 clauses 42 and 43(2). The earlier blanket unknown interval has been narrowed; the R.2094 source gap remains open.
