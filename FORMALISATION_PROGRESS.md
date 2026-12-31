@@ -4414,3 +4414,13 @@ The first post-ordering build (#1435) exposed four parser errors in nested Rule 
 ## Milestone status reconciliation — 31 December 2026
 
 Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evidence already present in the repository. M5 (forms), M6 (amendments), M7 (Division/seat material) and M8 (ontology/integrated assurance) are now Partial rather than Not started: substantive inventories, transcriptions, source mappings and formalisation work exist, but their exit gates remain open. M0–M4 remain In progress; M9 has not been frozen; A1–A8 remain blocked behind the M9 candidate. This is a status correction, not a promotion of any milestone to Complete.
+
+
+## M5 — 38-form schema/evidence matrix — 31 December 2026
+
+- Added \`docs/FORM_SCHEMA_COMPLETION_MATRIX.md\`, a per-identifier ledger for all 38 active forms (29 First Schedule; 9 Second Schedule).
+- The matrix distinguishes field-slot inventory from full schema validation. All 38 identifiers have typed field-slot catalogues; conditional/data-type/allowed-value/cross-field validation is selective, not complete.
+- Recorded existing validation coverage precisely: Forms 2A, 8, 12, 13, 16A, 17, 20A, 21, 26 and 27; dedicated field-level models for Forms 16B and 25; slot-count/uniqueness theorems for Forms 1 and 3.
+- Recorded source-proof status without overstating it: Form 25 has full primary Gazette page comparison; Form 16B has targeted comparison and a Rule 54(8)(d)(iv)–(v) discrepancy; the other 36 active forms lack a completed full field-by-field page-image audit.
+- Updated \`forms/FORM_SOURCE_AUDIT.md\`, \`docs/FORM_RULE_TRACEABILITY.md\` and \`docs/COMPLETION_MILESTONE_PLAN.md\` to point to the matrix. M5 remains Partial.
+- Next M5 batch: summons/notices (Forms 2, 2(A), 2B, 2C, 9, 10 and 17), then discovery/subpoena forms, execution/writ forms, and Second Schedule forms. The source-boundary restriction remains in force.
