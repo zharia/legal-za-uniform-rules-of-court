@@ -4605,3 +4605,18 @@ The later source-audit pass completed full field-by-field visual comparison of c
 - The latest run #2788 passed the 4,372-declaration provenance check but still failed the Form 8 page-75 assertion before this correction. Earlier run #2787 also caught a transient 12-declaration provenance mismatch while the Form 21 code/provenance update was being reconciled; the latest provenance check is green.
 - Corrected the provenance module totals: seven module rows summed to 4,266; the omitted `LocalDivisionDirectiveModels.lean` contributes 106, bringing the eight-module total to 4,372. The acceptance boundary now reports the same live count.
 - A fresh Pages run is required to verify the guard correction and all documentation changes; no success is claimed until it passes.
+
+
+## M5 — Form 21 remaining condition fields — 31 December 2026
+
+- Added explicit conditional checklist fields for the Rule 46(14)(c) purchaser-in-possession eviction application/affected-party notice route (Form 21 condition 8(c)); separately represented municipal amounts, conditionally applicable body-corporate/association levies and transfer costs under 9(b); and added the sheriff's conveyancer-replacement condition under clause 14.
+- Added seven positive/negative or conditional regressions, including the two branches for purchaser possession and the applicability/non-applicability of body-corporate or association levies.
+- Full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1451](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018008261), commit `33b9ff149ac2d17cd6b1aefa0d5eb75a9a8f93fe`.
+- Updated the 8-module provenance inventory with all seven declarations; the provenance and site checks passed in [Pages run #2797](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018153664). The checklist remains Boolean/presence-oriented; actual notice/application/order state transitions and typed amounts/dates/rates remain open.
+
+## M5 — Form D conditional encumbrance accounting — 31 December 2026
+
+- Refined the historical Second Schedule Form D predicate. It now distinguishes (a) encumbrances that require particulars and (b) no encumbrances, which requires an express none statement. The four new theorems cover both positive branches and reject missing details/omitted none statements.
+- The complete eight-module Lean build and unfinished-proof/axiom guard passed in [run #1452](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018566564), commit `47a1b4d9b79ac0b1edc2be80953bb8c371dc1d1a`.
+- Added all four declarations to the provenance inventory; [Pages run #2804](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018685598) passed the provenance and site checks.
+- Form D remains a historical source transcription. Its present legal currency and suitability for current deeds-office use remain unverified; this predicate does not replace a current deeds-office search.
