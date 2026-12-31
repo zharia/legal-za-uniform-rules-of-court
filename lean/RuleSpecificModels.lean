@@ -10110,10 +10110,10 @@ example : Rule26AutomaticBar rule26BarFactsFromRule25Fixture := by
   apply rule26_rule25_clock_bar_enters_rule26_ipso_facto_branch
     rule26Rule25BarFixture rule26BarFactsFromRule25Fixture
   · simp [Rule26Rule25AutomaticBar, Rule26Rule25DeadlineElapsed,
-      Rule25CourtDaysElapsed, rule26Rule25BarFixture]
+      Rule25CourtDaysElapsed, rule26Rule25BarFixture] <;> native_decide
   · simp [rule26BarFactsFromRule25Fixture]
   · simp [rule26BarFactsFromRule25Fixture, Rule26Rule25DeadlineElapsed,
-      Rule25CourtDaysElapsed, rule26Rule25BarFixture]
+      Rule25CourtDaysElapsed, rule26Rule25BarFixture] <;> native_decide
   · simp [rule26BarFactsFromRule25Fixture, rule26Rule25BarFixture]
 
 structure Rule27ExtensionApplication where
