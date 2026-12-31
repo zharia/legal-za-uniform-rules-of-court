@@ -2213,4 +2213,231 @@ theorem form2a_respondent_notice_rejects_missing_unopposed_hearing_details :
     ValidForm2ARespondentNoticeCompletion2026
       { form2ARespondentNoticeCompleteFixture with unopposedHearingDateAndTimeCompleted := false } = false := by decide
 
+
+/-! ## Discovery forms 11–15 — document-completion checks
+
+These predicates validate only the content and alternatives printed in the
+GN R.3397/2023 forms. They do not determine the underlying discovery right,
+objection merits, or a court's remedial discretion. -/
+
+structure Form11DiscoveryAffidavitCompletion2026 where
+  firstSchedulePartOneAccountedFor : Bool
+  firstSchedulePartTwoAccountedFor : Bool
+  objectionExists : Bool
+  objectionGroundsAndVerificationCompleted : Bool
+  secondScheduleFormerDocumentsAccountedFor : Bool
+  formerDocumentsLastPossessionDateCompleted : Bool
+  formerDocumentsDispositionAndCustodianCompleted : Bool
+  noOtherRelevantDocumentsStatementCompleted : Bool
+  deponentSignatureCompleted : Bool
+  oathOrAffirmationCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm11DiscoveryAffidavitCompletion2026
+    (a : Form11DiscoveryAffidavitCompletion2026) : Bool :=
+  a.firstSchedulePartOneAccountedFor &&
+  a.firstSchedulePartTwoAccountedFor &&
+  (!a.objectionExists || a.objectionGroundsAndVerificationCompleted) &&
+  ( !a.secondScheduleFormerDocumentsAccountedFor ||
+    (a.formerDocumentsLastPossessionDateCompleted &&
+      a.formerDocumentsDispositionAndCustodianCompleted)) &&
+  a.noOtherRelevantDocumentsStatementCompleted &&
+  a.deponentSignatureCompleted &&
+  a.oathOrAffirmationCompleted
+
+def form11DiscoveryAffidavitCompleteFixture : Form11DiscoveryAffidavitCompletion2026 :=
+  { firstSchedulePartOneAccountedFor := true
+    firstSchedulePartTwoAccountedFor := true
+    objectionExists := true
+    objectionGroundsAndVerificationCompleted := true
+    secondScheduleFormerDocumentsAccountedFor := true
+    formerDocumentsLastPossessionDateCompleted := true
+    formerDocumentsDispositionAndCustodianCompleted := true
+    noOtherRelevantDocumentsStatementCompleted := true
+    deponentSignatureCompleted := true
+    oathOrAffirmationCompleted := true }
+
+theorem form11_discovery_affidavit_accepts_completed_schedules :
+    ValidForm11DiscoveryAffidavitCompletion2026 form11DiscoveryAffidavitCompleteFixture = true := by decide
+
+theorem form11_discovery_affidavit_rejects_unexplained_objection :
+    ValidForm11DiscoveryAffidavitCompletion2026
+      { form11DiscoveryAffidavitCompleteFixture with
+        objectionGroundsAndVerificationCompleted := false } = false := by decide
+
+theorem form11_discovery_affidavit_allows_no_objection_without_grounds :
+    ValidForm11DiscoveryAffidavitCompletion2026
+      { form11DiscoveryAffidavitCompleteFixture with
+        objectionExists := false
+        objectionGroundsAndVerificationCompleted := false } = true := by decide
+
+theorem form11_discovery_affidavit_rejects_former_documents_without_disposition :
+    ValidForm11DiscoveryAffidavitCompletion2026
+      { form11DiscoveryAffidavitCompleteFixture with
+        formerDocumentsDispositionAndCustodianCompleted := false } = false := by decide
+
+theorem form11_discovery_affidavit_rejects_unsworn_affidavit :
+    ValidForm11DiscoveryAffidavitCompletion2026
+      { form11DiscoveryAffidavitCompleteFixture with oathOrAffirmationCompleted := false } = false := by decide
+
+structure Form12Rule35NoticeCompletion2026 where
+  requestedDocumentCategoriesIdentified : Bool
+  deliveryAddressCompleted : Bool
+  presentPossessionDetailsRequired : Bool
+  formerPossessionAndCurrentCustodianDetailsRequired : Bool
+  responsePeriodDays : Nat
+  compellingOrderAndCostsWarningIncluded : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm12Rule35NoticeCompletion2026 (a : Form12Rule35NoticeCompletion2026) : Bool :=
+  a.requestedDocumentCategoriesIdentified &&
+  a.deliveryAddressCompleted &&
+  a.presentPossessionDetailsRequired &&
+  a.formerPossessionAndCurrentCustodianDetailsRequired &&
+  decide (a.responsePeriodDays = 15) &&
+  a.compellingOrderAndCostsWarningIncluded
+
+def form12Rule35NoticeCompleteFixture : Form12Rule35NoticeCompletion2026 :=
+  { requestedDocumentCategoriesIdentified := true
+    deliveryAddressCompleted := true
+    presentPossessionDetailsRequired := true
+    formerPossessionAndCurrentCustodianDetailsRequired := true
+    responsePeriodDays := 15
+    compellingOrderAndCostsWarningIncluded := true }
+
+theorem form12_rule35_notice_accepts_fifteen_day_notice :
+    ValidForm12Rule35NoticeCompletion2026 form12Rule35NoticeCompleteFixture = true := by decide
+
+theorem form12_rule35_notice_rejects_wrong_response_period :
+    ValidForm12Rule35NoticeCompletion2026
+      { form12Rule35NoticeCompleteFixture with responsePeriodDays := 14 } = false := by decide
+
+theorem form12_rule35_notice_rejects_missing_custodian_instruction :
+    ValidForm12Rule35NoticeCompletion2026
+      { form12Rule35NoticeCompleteFixture with
+        formerPossessionAndCurrentCustodianDetailsRequired := false } = false := by decide
+
+theorem form12_rule35_notice_rejects_missing_compelling_order_warning :
+    ValidForm12Rule35NoticeCompletion2026
+      { form12Rule35NoticeCompleteFixture with
+        compellingOrderAndCostsWarningIncluded := false } = false := by decide
+
+structure Form13NoticeToProduceCompletion2026 where
+  affidavitDateIdentified : Bool
+  documentsDescribed : Bool
+  inspectionInstructionIncluded : Bool
+  fiveDayProductionPeriod : Nat
+  issuingAttorneyAndAddressCompleted : Bool
+  recipientAttorneyAndAddressCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm13NoticeToProduceCompletion2026 (a : Form13NoticeToProduceCompletion2026) : Bool :=
+  a.affidavitDateIdentified &&
+  a.documentsDescribed &&
+  a.inspectionInstructionIncluded &&
+  decide (a.fiveDayProductionPeriod = 5) &&
+  a.issuingAttorneyAndAddressCompleted &&
+  a.recipientAttorneyAndAddressCompleted
+
+def form13NoticeToProduceCompleteFixture : Form13NoticeToProduceCompletion2026 :=
+  { affidavitDateIdentified := true
+    documentsDescribed := true
+    inspectionInstructionIncluded := true
+    fiveDayProductionPeriod := 5
+    issuingAttorneyAndAddressCompleted := true
+    recipientAttorneyAndAddressCompleted := true }
+
+theorem form13_notice_to_produce_accepts_five_day_period :
+    ValidForm13NoticeToProduceCompletion2026 form13NoticeToProduceCompleteFixture = true := by decide
+
+theorem form13_notice_to_produce_rejects_wrong_period :
+    ValidForm13NoticeToProduceCompletion2026
+      { form13NoticeToProduceCompleteFixture with fiveDayProductionPeriod := 6 } = false := by decide
+
+theorem form13_notice_to_produce_rejects_undisclosed_documents :
+    ValidForm13NoticeToProduceCompletion2026
+      { form13NoticeToProduceCompleteFixture with documentsDescribed := false } = false := by decide
+
+structure Form14InspectionOrObjectionCompletion2026 where
+  inspectionOffered : Bool
+  objectionRaised : Bool
+  inspectionPlaceHoursAndDaysCompleted : Bool
+  objectionGroundsCompleted : Bool
+  attorneyAndRecipientDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm14InspectionOrObjectionCompletion2026
+    (a : Form14InspectionOrObjectionCompletion2026) : Bool :=
+  (a.inspectionOffered != a.objectionRaised) &&
+  (!a.inspectionOffered || a.inspectionPlaceHoursAndDaysCompleted) &&
+  (!a.objectionRaised || a.objectionGroundsCompleted) &&
+  a.attorneyAndRecipientDetailsCompleted
+
+def form14InspectionOfferCompleteFixture : Form14InspectionOrObjectionCompletion2026 :=
+  { inspectionOffered := true
+    objectionRaised := false
+    inspectionPlaceHoursAndDaysCompleted := true
+    objectionGroundsCompleted := false
+    attorneyAndRecipientDetailsCompleted := true }
+
+theorem form14_inspection_notice_accepts_inspection_alternative :
+    ValidForm14InspectionOrObjectionCompletion2026 form14InspectionOfferCompleteFixture = true := by decide
+
+theorem form14_inspection_notice_accepts_objection_with_grounds :
+    ValidForm14InspectionOrObjectionCompletion2026
+      { form14InspectionOfferCompleteFixture with
+        inspectionOffered := false
+        objectionRaised := true
+        inspectionPlaceHoursAndDaysCompleted := false
+        objectionGroundsCompleted := true } = true := by decide
+
+theorem form14_inspection_notice_rejects_both_alternatives :
+    ValidForm14InspectionOrObjectionCompletion2026
+      { form14InspectionOfferCompleteFixture with objectionRaised := true } = false := by decide
+
+theorem form14_inspection_notice_rejects_objection_without_grounds :
+    ValidForm14InspectionOrObjectionCompletion2026
+      { form14InspectionOfferCompleteFixture with
+        inspectionOffered := false
+        objectionRaised := true
+        inspectionPlaceHoursAndDaysCompleted := false
+        objectionGroundsCompleted := false } = false := by decide
+
+theorem form14_inspection_notice_rejects_offer_without_place_hours_days :
+    ValidForm14InspectionOrObjectionCompletion2026
+      { form14InspectionOfferCompleteFixture with
+        inspectionPlaceHoursAndDaysCompleted := false } = false := by decide
+
+structure Form15PleadingDocumentNoticeCompletion2026 where
+  pleadingOrAffidavitReferenceSpecified : Bool
+  documentsDescribed : Bool
+  issuingPartyIdentified : Bool
+  attorneyAndAddresseeDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm15PleadingDocumentNoticeCompletion2026
+    (a : Form15PleadingDocumentNoticeCompletion2026) : Bool :=
+  a.pleadingOrAffidavitReferenceSpecified &&
+  a.documentsDescribed &&
+  a.issuingPartyIdentified &&
+  a.attorneyAndAddresseeDetailsCompleted
+
+def form15PleadingDocumentNoticeCompleteFixture : Form15PleadingDocumentNoticeCompletion2026 :=
+  { pleadingOrAffidavitReferenceSpecified := true
+    documentsDescribed := true
+    issuingPartyIdentified := true
+    attorneyAndAddresseeDetailsCompleted := true }
+
+theorem form15_pleading_document_notice_accepts_described_documents :
+    ValidForm15PleadingDocumentNoticeCompletion2026 form15PleadingDocumentNoticeCompleteFixture = true := by decide
+
+theorem form15_pleading_document_notice_rejects_missing_source_document :
+    ValidForm15PleadingDocumentNoticeCompletion2026
+      { form15PleadingDocumentNoticeCompleteFixture with
+        pleadingOrAffidavitReferenceSpecified := false } = false := by decide
+
+theorem form15_pleading_document_notice_rejects_undisclosed_documents :
+    ValidForm15PleadingDocumentNoticeCompletion2026
+      { form15PleadingDocumentNoticeCompleteFixture with documentsDescribed := false } = false := by decide
+
 end SouthAfricanUniformRules
