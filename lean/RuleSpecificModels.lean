@@ -12321,6 +12321,13 @@ def Rule34AInterimPaymentOrderPermitted (a : Rule34AInterimPaymentFacts) : Prop 
     a.contributoryNegligenceSetoffAndCounterclaimConsidered ∧
     (a.defendantInsured ∨ a.defendantHasMeans)
 
+/-- An order requires the qualifying application, its Rule 34A(2) affidavit
+and documentary support, and the independent subrule (4)–(5) merits gates. -/
+def Rule34AOrderFullyPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
+  Rule34AApplicationPermitted a ∧
+    Rule34AApplicationEvidenceCompliant a ∧
+    Rule34AInterimPaymentOrderPermitted a
+
 def Rule34APaymentDisbursementCompliant
     (a : Rule34AInterimPaymentFacts) : Prop :=
   a.courtOrdersInterimPayment →
@@ -12412,6 +12419,40 @@ theorem rule34a_no_payment_or_order_does_not_impose_special_withdrawal_consent
   simp [Rule34AConfidentialityAndWithdrawal, hnoPayment, hnoOrder]
 
 
+
+
+/-! Rule 34A(1), (2), (4) and (5): the order route is not detached from
+    the qualifying application, affidavit particulars or supporting proof. -/
+
+example : Rule34AOrderFullyPermitted
+    rule34aInterimPaymentEligibleFixture := by
+  simp [Rule34AOrderFullyPermitted, Rule34AApplicationPermitted,
+    Rule34AApplicationEvidenceCompliant, Rule34AInterimPaymentOrderPermitted,
+    rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AOrderFullyPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       interimPaymentApplicationMade := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AOrderFullyPermitted, Rule34AApplicationPermitted,
+    Rule34AApplicationEvidenceCompliant, Rule34AInterimPaymentOrderPermitted,
+    rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AOrderFullyPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       affidavitStatesAmountAndGrounds := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AOrderFullyPermitted, Rule34AApplicationPermitted,
+    Rule34AApplicationEvidenceCompliant, Rule34AInterimPaymentOrderPermitted,
+    rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AOrderFullyPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       documentaryProofOrCertifiedCopiesAttached := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AOrderFullyPermitted, Rule34AApplicationPermitted,
+    Rule34AApplicationEvidenceCompliant, Rule34AInterimPaymentOrderPermitted,
+    rule34aInterimPaymentEligibleFixture]
 
 /-! ## Rule 34A — further applications, quantitative cap and final adjustment -/
 
