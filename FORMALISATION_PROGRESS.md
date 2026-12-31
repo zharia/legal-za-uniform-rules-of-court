@@ -4314,3 +4314,8 @@ Added 24-month deadline examples for a month-end summons date, a leap-day summon
 ## Public site inventory correction — 31 December 2026
 
 Corrected the public landing-page statistic from seven to eight Lean modules, matching the actual eight-module formalisation build and provenance inventory. Change `d6725fc5e5a96ca692eeec65a2a6a8ab827a0614`; Pages acceptance and deployment checks are in progress.
+
+
+## Rule 41 withdrawal, abandonment and settlement batch — 31 December 2026
+
+Added positive/negative witnesses for withdrawal before set-down without consent, withdrawal after set-down with leave, rejection of post-set-down withdrawal without consent or leave, the costs-consent effect and taxation consequence, abandonment with the required notice and mutatis mutandis costs route, immediate registrar notification duty, and judgment on an unperformed written/signed settlement after at least five days' notice. Implementation commit `4fd5f6466230b858663ae5b582ea985b19f7b742`; Lean validation pending. Provenance refreshed to 4,132 declarations in `07e481abb34064a48f3a541f424d468de663fc5c`.
