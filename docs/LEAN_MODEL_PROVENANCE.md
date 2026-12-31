@@ -8,7 +8,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 |---|---:|
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
-| lean/RuleSpecificModels.lean | 2420 |
+| lean/RuleSpecificModels.lean | 2438 |
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
