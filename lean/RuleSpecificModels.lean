@@ -8980,6 +8980,16 @@ example : Rule26FiveCourtDaysElapsed
   native_decide
 
 example : Rule26FiveCourtDaysElapsed
+    { year := 2028, month := 2, day := 25 }
+    { year := 2028, month := 3, day := 3 } = false := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsed
+    { year := 2028, month := 2, day := 25 }
+    { year := 2028, month := 3, day := 6 } = true := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsed
     { year := 2026, month := 12, day := 10 }
     { year := 2027, month := 1, day := 19 } = false := by
   native_decide
