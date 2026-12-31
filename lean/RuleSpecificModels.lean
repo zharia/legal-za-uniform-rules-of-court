@@ -10073,7 +10073,12 @@ example : Rule25CourtDaysElapsed 1 15
 
 example : Rule25CourtDaysElapsed 1 15
     { year := 2026, month := 12, day := 10 }
-    { year := 2027, month := 2, day := 2 } = true := by
+    { year := 2027, month := 2, day := 2 } = false := by
+  native_decide
+
+example : Rule25CourtDaysElapsed 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 3 } = true := by
   native_decide
 
 example : Rule26Rule25AutomaticBar rule26Rule25BarFixture := by
