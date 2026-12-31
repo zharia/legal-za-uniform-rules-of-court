@@ -623,3 +623,8 @@ M0–M4 and M7–M8 retain their existing Partial/In-progress dispositions. M9 r
 ### Form 26 date-resolution correction — 31 December 2026
 
 The Form 26 workflow now has a date resolver, not merely an event-order predicate. It applies Rule 1's default court-day unit and Rule 70(3B)(b)'s inclusive 16 December–15 January exclusion to both periods, alongside weekends and public holidays. The tested example resolves 10 December 2026 receipt to 26 January 2027 inspection expiry and 9 February 2027 opposition expiry. The form crosswalk now maps Form 26 to Rule 70(3B), while Form 27 remains mapped to Rule 41A. Court-ordered variation and condonation remain open. Latest Lean validation is pending.
+
+
+### Form 26 Rule 70(3B) date-resolver validation
+
+The Rule 1 court-day and Rule 70(3B)(b) year-end-exclusion resolver passed the eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The 10 December 2026 → 26 January 2027 inspection and 26 January → 9 February 2027 opposition examples are kernel-checked. The latest provenance/site validation after line-map correction is pending.
