@@ -142,6 +142,13 @@ proof_open = [line for line in form_matrix.splitlines()
               if re.match(r"^\|\s*(First|Second)\s*\|", line)
               and line not in proof_complete]
 assert len(proof_open) == 1, f"expected 1 active form still awaiting full page-image proof, got {len(proof_open)}"
+assert proof_open[0].startswith("| Second | D |"), (
+    f"Second Schedule Form D must be the sole open page-image proof item, got {proof_open[0]}"
+)
+form_16b_proof = next(line for line in proof_complete if line.startswith("| First | 16B |"))
+assert "Rule 54 contact-field discrepancy remains open" in form_16b_proof, (
+    "Form 16B page-image completion must not erase its separate Rule 54 discrepancy"
+)
 for form in ("2B", "2C", "8", "9", "10", "11", "12", "16A", "20A", "21A", "26", "27", "2", "2(A)", "17", "16B"):
     assert any(re.match(rf"^\|\s*First\s*\|\s*{form}\s*\|", line)
                and "Full field-by-field visual comparison completed" in line
