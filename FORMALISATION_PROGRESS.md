@@ -1,5 +1,16 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Form 21 auction-to-registration integration batch
+
+Added a single compositional workflow over seven existing Form 21 models: current sale conditions; bid/sheriff safeguards; purchaser-default remedies; possession/eviction; conveyancer replacement; typed financial/occupation terms; and transfer/insurance/title terms. The new predicate enforces cross-record consistency for the deposit percentage, guarantee period, purchaser-possession state, conveyancer appointment, sale signature, deposit payment, insurance demand, servitudes/title terms and no-deficiency disclaimer. It also rejects direct transfer after cancellation unless the property has been reauctioned.
+
+Seven positive/negative regressions cover the complete path, mismatched deposit percentage, mismatched guarantee period, inconsistent possession state, transfer after cancellation without reauction, transfer after reauction, and conditional occupation/eviction. The condition 9(a) commission field remains a completion flag only; no formula or amount has been invented.
+
+Implementation commit: `b81e887b51babde5cdad1c356cbddd2bfa68d415`. Lean run #1522 and Pages/provenance run #3079 were running when this entry was prepared. The exact declaration inventory and legal-coverage assertions are being updated; do not treat this tranche as validated until both checks pass.
+
+**Disposition:** Form 21 remains Partial. The integrated workflow closes the previously separate-model composition gap, not the blank commission formula, full field schema, source/version reconciliation or independent-review gates.
+
+
 ## 1 January 2027 — Form 17/26 integrated workflow batch
 
 Added two compositional Lean predicates and seven positive/negative regression theorems in `lean/ScheduleFormCatalogue.lean` (nine declarations total):

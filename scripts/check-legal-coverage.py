@@ -312,6 +312,13 @@ for theorem in (
     "form26_rule70_integrated_rejects_unopposed_taxation_before_both_windows_expire",
     "form26_rule70_integrated_rejects_unexcepted_seasonal_taxation",
     "form26_rule70_integrated_accepts_written_absence_consent_in_season",
+    "form21_auction_to_registration_accepts_complete_workflow",
+    "form21_auction_to_registration_rejects_deposit_percentage_mismatch",
+    "form21_auction_to_registration_rejects_guarantee_period_mismatch",
+    "form21_auction_to_registration_rejects_possession_state_mismatch",
+    "form21_auction_to_registration_rejects_transfer_after_cancelled_unreauctioned_sale",
+    "form21_auction_to_registration_accepts_transfer_after_reauction",
+    "form21_auction_to_registration_accepts_conditional_occupation_and_eviction",
     "form16B_field_catalogue_has_thirty_nine_entries",
     "form16B_field_catalogue_has_no_duplicate_fields",
     "form25_field_catalogue_has_twenty_entries",
@@ -450,8 +457,9 @@ for theorem in (
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
-for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant"):
+for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "ValidForm21AuctionToRegistrationWorkflow2024"):
     assert f"def {declaration}" in schedule_forms, f"missing integrated Schedule form predicate: {declaration}"
+assert "structure Form21AuctionToRegistrationWorkflow2024" in schedule_forms, "missing integrated Form 21 workflow record"
 
 form_traceability = (root / "docs/FORM_RULE_TRACEABILITY.md").read_text()
 form_rows = [
