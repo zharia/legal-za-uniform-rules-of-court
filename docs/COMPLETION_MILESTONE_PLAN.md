@@ -206,4 +206,4 @@ This corrects the earlier milestone note that date computation was open. Court-o
 
 ## Form 26 Rule 70(3B) date-resolver verification
 
-The Rule 1/Rule 70(3B)(b) date resolver passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The 10 December 2026 receipt and sequential expiry examples are kernel-checked. The final provenance/site rerun after line-map correction is pending.
+The Rule 1/Rule 70(3B)(b) date resolver passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The 10 December 2026 receipt and sequential expiry examples are kernel-checked. The final provenance, legal-coverage, site and browser rerun after line-map correction passed in [Pages run #2895](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53025085475).
