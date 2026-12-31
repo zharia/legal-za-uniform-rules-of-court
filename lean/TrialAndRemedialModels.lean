@@ -933,6 +933,61 @@ example : ¬ Rule64ACriminalRecordTransferDue
        Rule64RecordsRetention) := by
   simp [Rule64ACriminalRecordTransferDue]
 
+/-- Rule 64A positive boundary: only the defined criminal evidence
+    record, after disposal and the full thirty-year period, activates the
+    transfer duty. The Archives Act remains an opaque dependency. -/
+example : Rule64ACriminalRecordTransferDue
+    ({ matterNotAdjudicated := False
+       matterNotWithdrawn := False
+       threeYearsSinceLastFiledDocument := False
+       registrarAuthorisesDestruction := False
+       destructionSubjectToArchivesAct := False
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := True
+       criminalCaseDisposed := True
+       thirtyYearsSinceDisposal := True
+       criminalEvidenceRecordTransferredToArchivesDepot := True } :
+       Rule64RecordsRetention) := by
+  simp [Rule64ACriminalRecordTransferDue]
+
+example : Rule64ACriminalRecordTransferDue
+    ({ matterNotAdjudicated := False
+       matterNotWithdrawn := False
+       threeYearsSinceLastFiledDocument := False
+       registrarAuthorisesDestruction := False
+       destructionSubjectToArchivesAct := False
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := False
+       criminalCaseDisposed := True
+       thirtyYearsSinceDisposal := True
+       criminalEvidenceRecordTransferredToArchivesDepot := False } :
+       Rule64RecordsRetention) := by
+  simp [Rule64ACriminalRecordTransferDue]
+
+example : Rule64ACriminalRecordTransferDue
+    ({ matterNotAdjudicated := False
+       matterNotWithdrawn := False
+       threeYearsSinceLastFiledDocument := False
+       registrarAuthorisesDestruction := False
+       destructionSubjectToArchivesAct := False
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := True
+       criminalCaseDisposed := False
+       thirtyYearsSinceDisposal := True
+       criminalEvidenceRecordTransferredToArchivesDepot := False } :
+       Rule64RecordsRetention) := by
+  simp [Rule64ACriminalRecordTransferDue]
+
+example : Rule64ACriminalRecordTransferDue
+    ({ matterNotAdjudicated := False
+       matterNotWithdrawn := False
+       threeYearsSinceLastFiledDocument := False
+       registrarAuthorisesDestruction := False
+       destructionSubjectToArchivesAct := False
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := True
+       criminalCaseDisposed := True
+       thirtyYearsSinceDisposal := False
+       criminalEvidenceRecordTransferredToArchivesDepot := False } :
+       Rule64RecordsRetention) := by
+  simp [Rule64ACriminalRecordTransferDue]
+
 /- Rule 65: appointment, cross-Division status and registrar circulation
    are linked, while the prohibition on appointing a Republic resident is
    retained as a separate negative boundary. -/
