@@ -4060,17 +4060,15 @@ theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january :
       (rule70YearEndExcludedDates 2026 2027).contains
         { year := 2027, month := 1, day := 16 } = false := by decide
 
-set_option maxHeartbeats 0 in
 theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions :
     resolveForm26Rule70Deadline form26InspectionDeadlineSpec
       { year := 2026, month := 12, day := 10 } =
-      some { year := 2027, month := 1, day := 26 } := by decide
+      some { year := 2027, month := 1, day := 26 } := by native_decide
 
-set_option maxHeartbeats 0 in
 theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry :
     resolveForm26Rule70Deadline form26OppositionDeadlineSpec
       { year := 2027, month := 1, day := 26 } =
-      some { year := 2027, month := 2, day := 9 } := by decide
+      some { year := 2027, month := 2, day := 9 } := by native_decide
 
 
 end SouthAfricanUniformRules
