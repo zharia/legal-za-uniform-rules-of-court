@@ -19586,6 +19586,7 @@ structure Rule49ACriminalAppealCurrent2026 where
   unrepresentedEmailProvidedIfAvailable : Prop
   registrarPreparesElectronicRecordCopy : Prop
   stateReceivesElectronicRecordCopy : Prop
+  appellantRequestsRecordCopy : Prop
   appellantPaysPrescribedFee : Prop
   registrarConsidersAppellantTooPoor : Prop
   registrarDecidesToFurnishWithoutFee : Prop
@@ -19619,15 +19620,25 @@ def Rule49ACurrentAddressNoticeCompliant
         a.unrepresentedResidentialAndPostalAddressProvided ∧
         a.unrepresentedEmailProvidedIfAvailable)))
 
+/-- Rule 49A(1)(b): the registrar prepares the record and supplies the
+    State with its required copies. The appellant's own copies are a
+    request-triggered route; payment is required unless the registrar,
+    having formed the poverty opinion, makes a final discretionary decision
+    to furnish them without fee. -/
 def Rule49ACurrentRecordAndFeeCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
-  a.appealUnderSection3153ToFullCourt →
-    (a.registrarPreparesElectronicRecordCopy ∧ a.stateReceivesElectronicRecordCopy ∧
+  (a.appealUnderSection3153ToFullCourt →
+    (a.registrarPreparesElectronicRecordCopy ∧ a.stateReceivesElectronicRecordCopy)) ∧
+  (a.appellantRequestsRecordCopy →
+    (a.appellantReceivesElectronicRecordCopy ∧
       (a.appellantPaysPrescribedFee ∨
         (a.registrarConsidersAppellantTooPoor ∧
           a.registrarDecidesToFurnishWithoutFee ∧
-          a.registrarPovertyDecisionIsFinal)) ∧
-      a.appellantReceivesElectronicRecordCopy)
+          a.registrarPovertyDecisionIsFinal)))) ∧
+  (a.appellantReceivesElectronicRecordCopy → a.appellantRequestsRecordCopy) ∧
+  (a.registrarDecidesToFurnishWithoutFee →
+    (a.appellantRequestsRecordCopy ∧ a.appellantReceivesElectronicRecordCopy ∧
+      a.registrarConsidersAppellantTooPoor ∧ a.registrarPovertyDecisionIsFinal))
 
 def Rule49ACurrentWrittenArgumentCompliant
     (a : Rule49ACriminalAppealCurrent2026) : Prop :=
@@ -27401,6 +27412,7 @@ def rule49AWrittenArgumentFixture : Rule49ACriminalAppealCurrent2026 :=
     unrepresentedEmailProvidedIfAvailable := False
     registrarPreparesElectronicRecordCopy := False
     stateReceivesElectronicRecordCopy := False
+    appellantRequestsRecordCopy := False
     appellantPaysPrescribedFee := False
     registrarConsidersAppellantTooPoor := False
     registrarDecidesToFurnishWithoutFee := False
@@ -27453,6 +27465,7 @@ example : Rule49ACurrentRecordAndFeeCompliant
       appealUnderSection3153ToFullCourt := True
       registrarPreparesElectronicRecordCopy := True
       stateReceivesElectronicRecordCopy := True
+      appellantRequestsRecordCopy := True
       appellantPaysPrescribedFee := True
       registrarConsidersAppellantTooPoor := False
       registrarDecidesToFurnishWithoutFee := False
@@ -27465,6 +27478,7 @@ example : Rule49ACurrentRecordAndFeeCompliant
       appealUnderSection3153ToFullCourt := True
       registrarPreparesElectronicRecordCopy := True
       stateReceivesElectronicRecordCopy := True
+      appellantRequestsRecordCopy := True
       appellantPaysPrescribedFee := False
       registrarConsidersAppellantTooPoor := True
       registrarDecidesToFurnishWithoutFee := True
@@ -27477,6 +27491,7 @@ example : ¬ Rule49ACurrentRecordAndFeeCompliant
       appealUnderSection3153ToFullCourt := True
       registrarPreparesElectronicRecordCopy := True
       stateReceivesElectronicRecordCopy := True
+      appellantRequestsRecordCopy := True
       appellantPaysPrescribedFee := False
       registrarConsidersAppellantTooPoor := True
       registrarDecidesToFurnishWithoutFee := True
@@ -27489,6 +27504,7 @@ example : ¬ Rule49ACurrentRecordAndFeeCompliant
       appealUnderSection3153ToFullCourt := True
       registrarPreparesElectronicRecordCopy := True
       stateReceivesElectronicRecordCopy := True
+      appellantRequestsRecordCopy := True
       appellantPaysPrescribedFee := False
       registrarConsidersAppellantTooPoor := False
       registrarDecidesToFurnishWithoutFee := False
@@ -27496,6 +27512,19 @@ example : ¬ Rule49ACurrentRecordAndFeeCompliant
       appellantReceivesElectronicRecordCopy := True } := by
   simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
 
+
+example : Rule49ACurrentRecordAndFeeCompliant
+    { rule49AWrittenArgumentFixture with
+      appealUnderSection3153ToFullCourt := True
+      registrarPreparesElectronicRecordCopy := True
+      stateReceivesElectronicRecordCopy := True
+      appellantRequestsRecordCopy := False
+      appellantPaysPrescribedFee := False
+      registrarConsidersAppellantTooPoor := False
+      registrarDecidesToFurnishWithoutFee := False
+      registrarPovertyDecisionIsFinal := False
+      appellantReceivesElectronicRecordCopy := False } := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
 
 /-! ## Rule 49A(4) — attorney-specific record responsibility -/
 
