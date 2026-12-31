@@ -181,3 +181,10 @@ This advances the M5 executable-schema/workflow subtask only. It does not close 
 Added a typed integer-cent schema for Form 21's purchase price, deposit, municipal charges, association levies, transfer costs and conditional occupational rental, with basis-point annual delay interest and a populated guarantee-period input. Regression theorems cover the conditional fields and a valid zero municipal balance. The model preserves the source's blank guarantee period as a variable and does not invent either a rounding convention or the blank sheriff-commission formula.
 
 This advances typed field coverage but does not close M5 or establish the correctness of user-entered amounts. Full form-image proof, remaining typed schemas/workflows and independent legal review remain exit requirements.
+
+
+## M5 batch — First Schedule Form 17 Rule 43 workflow — 31 December 2026
+
+Replaced the deadline-only constant with a conditional Form 17 notice/reply predicate. It distinguishes the applicant's notice and supporting statement from the respondent's reply duties, which apply only when the respondent intends to defend. The model checks the ten-day period, Registrar filing, Rule 6(5)(b) address, service on the applicant/attorney, admissions/denials and concise defence; it also tests the no-defence route.
+
+The ten-day interval is not calculated from a service date, and extension/condonation and substantive defence sufficiency remain open. Form 17 still requires primary page-image proof and independent legal review. M5 remains Partial.
