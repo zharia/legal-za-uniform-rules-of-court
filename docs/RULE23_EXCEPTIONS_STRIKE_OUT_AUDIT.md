@@ -53,3 +53,9 @@ Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2
 ## Cross-year clock separation — 31 December 2026
 
 Added cross-year boundary witnesses distinguishing Rule 23's ordinary notice/set-down clock from its exception-delivery pleading clock. The ordinary 15-court-day period runs through the December/January holidays without Rule 26's seasonal pause; the exception-delivery 15-court-day period pauses from 16 December through 15 January and resumes thereafter. The positive/negative boundary pairs passed in full Lean run #52955329253.
+
+## Structured exception and strike-out regression suite — 31 December 2026
+
+Added reusable Rule 23 exception and strike-out fixtures. The exception suite covers the vague/embarrassing notice route, 10-day notice boundary, 15-day opportunity-to-remove boundary, reply-received 10-day exception window, no-reply 15-day exception window, subsequent-pleading-period condition, exception grounds, clear statement of grounds, 15-day set-down boundary, and no-pleading-over consequence. The strike-out suite covers the application requirement, scandalous/vexatious/irrelevant ground, 10-day notice, 15-day removal opportunity, Rule 6(5)(f) five-day set-down window, and prejudice condition, with negative witnesses for each principal failure route.
+
+The fixtures use February–April 2027 dates and the repository's South African court-day/public-holiday engine, including Good Friday and Easter Monday where the set-down periods cross them. The complete integrated Lean build is pending run #52957823074; no validation claim is made until it passes.
