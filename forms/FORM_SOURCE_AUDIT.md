@@ -133,7 +133,7 @@ The current Form 21 was separately checked against GN R.5560/2024, GG 51627, pp.
 
 The image check also confirmed that current First Schedule Form 2A (Rule 46A) requires the respondent's affidavit within **10 days** of service. The code already models 10 days; the schema matrix's earlier 15-day label was a documentation error and has been corrected. The 15-day period belongs to First Schedule Form 2(A), the separate notice-of-motion form under GN R.3/2016.
 
-**Current proof count (1 January 2027):** 31 of 38 active forms have full field-by-field page-image comparison recorded. The 7 remaining are First Schedule Forms 2, 2(A), 17, 26 and 27, plus Form 16B and Second Schedule Form D. Form 16B has targeted rather than full comparison; its Rule 54 contact-field discrepancy remains open. This is field-level visual proof, not a character-by-character collation.
+**Current proof count (1 January 2027):** 36 of 38 active forms have full field-by-field page-image comparison recorded. The 2 remaining are First Schedule Form 16B and Second Schedule Form D. Form 16B has targeted rather than full comparison; its Rule 54 contact-field discrepancy remains open. This is field-level visual proof, not a character-by-character collation.
 
 
 ## Form 21 workflow-model reconciliation — 31 December 2026
