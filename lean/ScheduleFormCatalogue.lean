@@ -2122,4 +2122,95 @@ theorem form10_combined_summons_completion_rejects_invalid_service_address :
       { form10CombinedSummonsCompleteFixture with
         defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante := false } = false := by decide
 
+
+/-! ## Current notice-of-motion document checks — GN R.3/2016
+
+These are First Schedule Form 2 and Form 2(A), not Form 2A (the Rule 46A
+execution application). The checks follow the operative Gazette transcriptions. -/
+
+structure Form2RegistrarNoticeCompletion2026 where
+  divisionAndApplicantIdentified : Bool
+  hearingDateCompleted : Bool
+  atLeastOneOrderTermCompleted : Bool
+  supportingAffidavitAttached : Bool
+  dateAndApplicantAttorneyCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm2RegistrarNoticeCompletion2026
+    (a : Form2RegistrarNoticeCompletion2026) : Bool :=
+  a.divisionAndApplicantIdentified &&
+  a.hearingDateCompleted &&
+  a.atLeastOneOrderTermCompleted &&
+  a.supportingAffidavitAttached &&
+  a.dateAndApplicantAttorneyCompleted
+
+def form2RegistrarNoticeCompleteFixture : Form2RegistrarNoticeCompletion2026 :=
+  { divisionAndApplicantIdentified := true
+    hearingDateCompleted := true
+    atLeastOneOrderTermCompleted := true
+    supportingAffidavitAttached := true
+    dateAndApplicantAttorneyCompleted := true }
+
+theorem form2_registrar_notice_accepts_complete_application_notice :
+    ValidForm2RegistrarNoticeCompletion2026 form2RegistrarNoticeCompleteFixture = true := by decide
+
+theorem form2_registrar_notice_rejects_missing_order_terms :
+    ValidForm2RegistrarNoticeCompletion2026
+      { form2RegistrarNoticeCompleteFixture with atLeastOneOrderTermCompleted := false } = false := by decide
+
+theorem form2_registrar_notice_rejects_missing_supporting_affidavit :
+    ValidForm2RegistrarNoticeCompletion2026
+      { form2RegistrarNoticeCompleteFixture with supportingAffidavitAttached := false } = false := by decide
+
+structure Form2ARespondentNoticeCompletion2026 where
+  divisionApplicantAndRespondentIdentified : Bool
+  reliefAndSupportingAffidavitOrRequiredPetitionCompleted : Bool
+  applicantRule6AddressCompleted : Bool
+  oppositionNoticeDeadlineCompleted : Bool
+  answeringAffidavitPeriodDays : Nat
+  opponentRule6AddressRequiredInNotice : Bool
+  unopposedHearingDateAndTimeCompleted : Bool
+  respondentAndRegistrarServiceDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm2ARespondentNoticeCompletion2026
+    (a : Form2ARespondentNoticeCompletion2026) : Bool :=
+  a.divisionApplicantAndRespondentIdentified &&
+  a.reliefAndSupportingAffidavitOrRequiredPetitionCompleted &&
+  a.applicantRule6AddressCompleted &&
+  a.oppositionNoticeDeadlineCompleted &&
+  decide (a.answeringAffidavitPeriodDays = 15) &&
+  a.opponentRule6AddressRequiredInNotice &&
+  a.unopposedHearingDateAndTimeCompleted &&
+  a.respondentAndRegistrarServiceDetailsCompleted
+
+def form2ARespondentNoticeCompleteFixture : Form2ARespondentNoticeCompletion2026 :=
+  { divisionApplicantAndRespondentIdentified := true
+    reliefAndSupportingAffidavitOrRequiredPetitionCompleted := true
+    applicantRule6AddressCompleted := true
+    oppositionNoticeDeadlineCompleted := true
+    answeringAffidavitPeriodDays := 15
+    opponentRule6AddressRequiredInNotice := true
+    unopposedHearingDateAndTimeCompleted := true
+    respondentAndRegistrarServiceDetailsCompleted := true }
+
+theorem form2a_respondent_notice_accepts_fifteen_day_response_period :
+    ValidForm2ARespondentNoticeCompletion2026 form2ARespondentNoticeCompleteFixture = true := by decide
+
+theorem form2a_respondent_notice_rejects_wrong_answering_affidavit_period :
+    ValidForm2ARespondentNoticeCompletion2026
+      { form2ARespondentNoticeCompleteFixture with answeringAffidavitPeriodDays := 14 } = false := by decide
+
+theorem form2a_respondent_notice_rejects_missing_applicant_service_address :
+    ValidForm2ARespondentNoticeCompletion2026
+      { form2ARespondentNoticeCompleteFixture with applicantRule6AddressCompleted := false } = false := by decide
+
+theorem form2a_respondent_notice_rejects_missing_opposition_service_address :
+    ValidForm2ARespondentNoticeCompletion2026
+      { form2ARespondentNoticeCompleteFixture with opponentRule6AddressRequiredInNotice := false } = false := by decide
+
+theorem form2a_respondent_notice_rejects_missing_unopposed_hearing_details :
+    ValidForm2ARespondentNoticeCompletion2026
+      { form2ARespondentNoticeCompleteFixture with unopposedHearingDateAndTimeCompleted := false } = false := by decide
+
 end SouthAfricanUniformRules
