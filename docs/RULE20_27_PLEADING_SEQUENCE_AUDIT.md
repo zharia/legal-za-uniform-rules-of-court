@@ -83,3 +83,13 @@
 4. Only amendment annotations printed in the source transcription are admitted. Primary Gazette page-image proof and complete historical/current version reconciliation remain open.
 
 **Acceptance status:** Rules 20–27 remain **Partial**. The existing canonical models are materially developed but still require the outstanding date, negative-test and source-proof work above.
+
+
+## Rule 26–29 integrated deadline and discretionary-relief batch — 31 December 2026
+
+- Rule 26: added positive/negative five-court-day notice-bar boundaries, including the inclusive 16 December–15 January exclusion, alongside the existing Rule 25 ipso facto bridge.
+- Rule 27: added positive fixtures for ordinary extension/abridgement, post-expiry recall of expiry consequences, condonation and rule-nisi revival/no-reservice; a negative witness prevents no-reservice direction absent revival. Existing negative gateway tests remain.
+- Rule 28: added a reusable amendment fixture and positive/negative witnesses across notice, objection, leave, court-authorised timing, page delivery, consequential adjustment, Rule 23/30 steps, costs and general leave.
+- Rule 29: added 10-court-day trial set-down notice boundary and conditionality witnesses, including registrar notification to all parties and the applicant's separate notice duty when the applicant applied for the trial date.
+- Source scope: the batch is grounded in the Rule 26–29 transcription at lines 1970–2073; Rule 28's seasonal-pause question remains explicitly open. No external legal material was introduced.
+- Implementation commits `351e81e5ce28dccb89f55ed8f0c255bd92e79820` and `3083a13fdcf025b4fd00cc03af5397de8d1e358f`; Lean and source/provenance validation pending.
