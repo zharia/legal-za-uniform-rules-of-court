@@ -853,6 +853,95 @@ theorem mediation_notice_is_not_filed_with_registrar
     (m : MediationNotice) (h : ValidMediationNotice m) :
     m.notFiledWithRegistrar := h.2.2
 
+/-! Rule 41A(1)–(2) definition and legacy notice-route regression coverage:
+    mediation remains voluntary and agreement-based, the mediator impartial
+    and independent, and urgent dispensation does not waive without-prejudice
+    or non-filing status. -/
+
+example : ValidRule41AMediationDefinition
+    { disputeIsSubjectMatterOrAspectOfLitigation := True
+      mediationEnteredByAgreement := True
+      mediationIsVoluntary := True
+      mediatorIsImpartial := True
+      mediatorIsIndependent := True
+      mediatorFacilitatesDiscussionAndNegotiation := True
+      mediatorAssistsResolutionOrIssueIdentificationOrCompromiseOrOptionsOrPriorities := True } := by
+  simp [ValidRule41AMediationDefinition]
+
+example : ¬ ValidRule41AMediationDefinition
+    { disputeIsSubjectMatterOrAspectOfLitigation := True
+      mediationEnteredByAgreement := True
+      mediationIsVoluntary := True
+      mediatorIsImpartial := False
+      mediatorIsIndependent := True
+      mediatorFacilitatesDiscussionAndNegotiation := True
+      mediatorAssistsResolutionOrIssueIdentificationOrCompromiseOrOptionsOrPriorities := True } := by
+  simp [ValidRule41AMediationDefinition]
+
+example : ValidMediationNotice
+    { urgentApplication := True
+      courtDispensesWithNoticeCompliance := True
+      initiatingPartyServedWithInitiatingProcess := False
+      initiatingPartyPosition := .agrees
+      initiatingNoticeSubstantiallyInForm27 := False
+      initiatingPartyReasonsGiven := False
+      respondingPartyNoticeDeliveredByNoticeToDefendOrOpposeOrBeforePleaOrAnswer := False
+      respondingPartyPosition := .opposes
+      respondingNoticeServedOnEachInitiatingPartyOrAttorney := False
+      respondingNoticeSubstantiallyInForm27 := False
+      respondingPartyReasonsGiven := False
+      noticeWithoutPrejudice := True
+      notFiledWithRegistrar := True } := by
+  simp [ValidMediationNotice]
+
+example : ¬ ValidMediationNotice
+    { urgentApplication := True
+      courtDispensesWithNoticeCompliance := True
+      initiatingPartyServedWithInitiatingProcess := False
+      initiatingPartyPosition := .agrees
+      initiatingNoticeSubstantiallyInForm27 := False
+      initiatingPartyReasonsGiven := False
+      respondingPartyNoticeDeliveredByNoticeToDefendOrOpposeOrBeforePleaOrAnswer := False
+      respondingPartyPosition := .opposes
+      respondingNoticeServedOnEachInitiatingPartyOrAttorney := False
+      respondingNoticeSubstantiallyInForm27 := False
+      respondingPartyReasonsGiven := False
+      noticeWithoutPrejudice := False
+      notFiledWithRegistrar := True } := by
+  simp [ValidMediationNotice]
+
+example : ValidMediationNotice
+    { urgentApplication := False
+      courtDispensesWithNoticeCompliance := False
+      initiatingPartyServedWithInitiatingProcess := True
+      initiatingPartyPosition := .agrees
+      initiatingNoticeSubstantiallyInForm27 := True
+      initiatingPartyReasonsGiven := True
+      respondingPartyNoticeDeliveredByNoticeToDefendOrOpposeOrBeforePleaOrAnswer := True
+      respondingPartyPosition := .opposes
+      respondingNoticeServedOnEachInitiatingPartyOrAttorney := True
+      respondingNoticeSubstantiallyInForm27 := True
+      respondingPartyReasonsGiven := True
+      noticeWithoutPrejudice := True
+      notFiledWithRegistrar := True } := by
+  simp [ValidMediationNotice]
+
+example : ¬ ValidMediationNotice
+    { urgentApplication := False
+      courtDispensesWithNoticeCompliance := False
+      initiatingPartyServedWithInitiatingProcess := True
+      initiatingPartyPosition := .agrees
+      initiatingNoticeSubstantiallyInForm27 := True
+      initiatingPartyReasonsGiven := True
+      respondingPartyNoticeDeliveredByNoticeToDefendOrOpposeOrBeforePleaOrAnswer := False
+      respondingPartyPosition := .opposes
+      respondingNoticeServedOnEachInitiatingPartyOrAttorney := True
+      respondingNoticeSubstantiallyInForm27 := True
+      respondingPartyReasonsGiven := True
+      noticeWithoutPrejudice := True
+      notFiledWithRegistrar := True } := by
+  simp [ValidMediationNotice]
+
 /- Rule 41A(3): consensual referral before judgment, leave after commencement, and judicial direction to consider mediation. -/
 structure MediationReferral where
   partiesAgree : Prop
