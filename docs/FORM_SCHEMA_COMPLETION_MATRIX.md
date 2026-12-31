@@ -133,3 +133,8 @@ The deadline-only constant has been supplemented by a conditional notice/reply m
 ## 31 December 2026 — Form 26 sequential taxation workflow
 
 The event model now distinguishes the inspection window from the subsequent opposition window. It requires the ten-day inspection period to expire before the ten-day opposition period opens; a filed opposition must identify the challenged bill items and briefly state the reasons. If no opposition is filed, the bill may proceed to taxation without further notice only after both periods have expired. Six positive/negative regressions exercise the sequence and the unopposed route. No calendar-day/court-day or service-date computation is asserted; those remain open. Form 26 remains Partial pending primary page-image proof and independent legal review.
+
+
+## Form 26 date-resolved Rule 70(3B) deadline correction — 31 December 2026
+
+The earlier Form 26 workflow note that calendar/court-day calculation remained open is superseded. The model now uses Rule 1's default court-day unit for both unqualified ten-day periods and applies Rule 70(3B)(b)'s inclusive 16 December–15 January exclusion to each period. It also excludes weekends and South African public holidays. A receipt on 10 December 2026 resolves to an inspection expiry of 26 January 2027; the next ten-court-day opposition period expires on 9 February 2027. Court-ordered variation and condonation remain open; primary page-image proof remains open. The date-resolution Lean build is pending.
