@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4468 declarations across 397 module/section groups; 397 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4485 declarations across 397 module/section groups; 397 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 487 |
+| lean/ScheduleFormCatalogue.lean | 504 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
 | **Total** | **4431** |
 ## Declaration-by-declaration inventory
@@ -5805,167 +5805,167 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/ScheduleFormCatalogue.lean — Second Schedule Forms A, B, C, E, F, H, I and J — writ/bond/certificate completion checks
 **Declarations:** 42  
 **Rule/source references:** [GN R.3397/2023 Second Schedule Forms A, B, C, E, F, H, I and J working transcription](../forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md), Gazette pp. 85–92.
-- structure SecondScheduleFormACompletion2026 (L3165)
-- def ValidSecondScheduleFormACompletion2026 (L3176)
-- def secondScheduleFormACompleteFixture (L3186)
-- theorem second_schedule_form_a_accepts_complete_provisional_sentence_writ (L3196)
-- theorem second_schedule_form_a_rejects_missing_restitution_security_condition (L3199)
-- structure SecondScheduleFormBCompletion2026 (L3204)
-- def ValidSecondScheduleFormBCompletion2026 (L3215)
-- def secondScheduleFormBCompleteFixture (L3225)
-- theorem second_schedule_form_b_accepts_complete_immovable_writ (L3235)
-- theorem second_schedule_form_b_rejects_missing_special_executable_order (L3238)
-- structure SecondScheduleFormCDeRestituendoBond2026 (L3243)
-- def ValidSecondScheduleFormCDeRestituendoBond2026 (L3253)
-- def secondScheduleFormCCompleteFixture (L3263)
-- theorem second_schedule_form_c_accepts_two_month_appearance_condition (L3272)
-- theorem second_schedule_form_c_rejects_wrong_appearance_period (L3275)
-- theorem second_schedule_form_c_rejects_missing_reversal_condition (L3279)
-- structure SecondScheduleFormEjectmentWrit2026 (L3284)
-- def ValidSecondScheduleFormEjectmentWrit2026 (L3293)
-- def secondScheduleFormEjectmentCompleteFixture (L3301)
-- theorem second_schedule_form_e_accepts_complete_ejectment_writ (L3309)
-- theorem second_schedule_form_e_rejects_missing_premises (L3312)
-- structure SecondScheduleFormFContemptCommitment2026 (L3316)
-- def ValidSecondScheduleFormFContemptCommitment2026 (L3326)
-- def secondScheduleFormFCompleteFixture (L3336)
-- theorem second_schedule_form_f_accepts_complete_commitment_writ (L3345)
-- theorem second_schedule_form_f_rejects_missing_contempt_omission (L3348)
-- structure SecondScheduleFormHAttachmentJurisdiction2026 (L3353)
-- def ValidSecondScheduleFormHAttachmentJurisdiction2026 (L3363)
-- def secondScheduleFormHCompleteFixture (L3373)
-- theorem second_schedule_form_h_accepts_attachment_writ (L3382)
-- theorem second_schedule_form_h_rejects_missing_writ_warning (L3385)
-- structure SecondScheduleFormIAuthentication2026 (L3390)
-- def ValidSecondScheduleFormIAuthentication2026 (L3400)
-- def secondScheduleFormICompleteFixture (L3410)
-- theorem second_schedule_form_i_accepts_authentication_certificate (L3419)
-- theorem second_schedule_form_i_requires_commissioner_clause_when_applicable (L3422)
-- theorem second_schedule_form_i_accepts_commissioner_clause_when_applicable (L3427)
-- structure SecondScheduleFormJForeignServiceCertificate2026 (L3433)
-- def ValidSecondScheduleFormJForeignServiceCertificate2026 (L3442)
-- def secondScheduleFormJCompleteFixture (L3451)
-- theorem second_schedule_form_j_accepts_complete_foreign_service_certificate (L3459)
-- theorem second_schedule_form_j_rejects_missing_proof_of_service (L3462)
+- structure SecondScheduleFormACompletion2026 (L3290)
+- def ValidSecondScheduleFormACompletion2026 (L3301)
+- def secondScheduleFormACompleteFixture (L3311)
+- theorem second_schedule_form_a_accepts_complete_provisional_sentence_writ (L3321)
+- theorem second_schedule_form_a_rejects_missing_restitution_security_condition (L3324)
+- structure SecondScheduleFormBCompletion2026 (L3329)
+- def ValidSecondScheduleFormBCompletion2026 (L3340)
+- def secondScheduleFormBCompleteFixture (L3350)
+- theorem second_schedule_form_b_accepts_complete_immovable_writ (L3360)
+- theorem second_schedule_form_b_rejects_missing_special_executable_order (L3363)
+- structure SecondScheduleFormCDeRestituendoBond2026 (L3368)
+- def ValidSecondScheduleFormCDeRestituendoBond2026 (L3378)
+- def secondScheduleFormCCompleteFixture (L3388)
+- theorem second_schedule_form_c_accepts_two_month_appearance_condition (L3397)
+- theorem second_schedule_form_c_rejects_wrong_appearance_period (L3400)
+- theorem second_schedule_form_c_rejects_missing_reversal_condition (L3404)
+- structure SecondScheduleFormEjectmentWrit2026 (L3409)
+- def ValidSecondScheduleFormEjectmentWrit2026 (L3418)
+- def secondScheduleFormEjectmentCompleteFixture (L3426)
+- theorem second_schedule_form_e_accepts_complete_ejectment_writ (L3434)
+- theorem second_schedule_form_e_rejects_missing_premises (L3437)
+- structure SecondScheduleFormFContemptCommitment2026 (L3441)
+- def ValidSecondScheduleFormFContemptCommitment2026 (L3451)
+- def secondScheduleFormFCompleteFixture (L3461)
+- theorem second_schedule_form_f_accepts_complete_commitment_writ (L3470)
+- theorem second_schedule_form_f_rejects_missing_contempt_omission (L3473)
+- structure SecondScheduleFormHAttachmentJurisdiction2026 (L3478)
+- def ValidSecondScheduleFormHAttachmentJurisdiction2026 (L3488)
+- def secondScheduleFormHCompleteFixture (L3498)
+- theorem second_schedule_form_h_accepts_attachment_writ (L3507)
+- theorem second_schedule_form_h_rejects_missing_writ_warning (L3510)
+- structure SecondScheduleFormIAuthentication2026 (L3515)
+- def ValidSecondScheduleFormIAuthentication2026 (L3525)
+- def secondScheduleFormICompleteFixture (L3535)
+- theorem second_schedule_form_i_accepts_authentication_certificate (L3544)
+- theorem second_schedule_form_i_requires_commissioner_clause_when_applicable (L3547)
+- theorem second_schedule_form_i_accepts_commissioner_clause_when_applicable (L3552)
+- structure SecondScheduleFormJForeignServiceCertificate2026 (L3558)
+- def ValidSecondScheduleFormJForeignServiceCertificate2026 (L3567)
+- def secondScheduleFormJCompleteFixture (L3576)
+- theorem second_schedule_form_j_accepts_complete_foreign_service_certificate (L3584)
+- theorem second_schedule_form_j_rejects_missing_proof_of_service (L3587)
 **Proof boundary:** Form A checks the provisional-sentence movable writ, amounts, costs and restitution-security condition. Form B checks the specially executable immovable property, sentence/date, amounts/costs and restitution-security condition. Form C checks the *de restituendo* bond and the printed two-month appearance condition. Form E checks the ejectment order, parties, premises and peaceable-entry direction. Form F checks the contempt order/decree, omission particulars, detention period, certified writ and prison-custody directions. Form H checks the attachment-for-jurisdiction writ, property/respondent/cause details and the warning that an order alone is insufficient without a writ. Form I checks the registrar's authentication certificate and conditionally includes the Commissioner-for-Oaths clause. Form J checks the foreign-service request, process, proof/verification, division-practice certification and taxing-officer cost certification. No merits or jurisdictional precondition is decided. Second Schedule Form D remains at field-inventory level.
 
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Forms 1, 3, 7 and 8 — civil process completion checks
 **Declarations:** 26  
 **Rule/source references:** [GN R.3397/2023 First Schedule Forms 1, 3, 7 and 8 working transcription](../forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md), Gazette pp. 68–74.
-- structure Form1EdictalCitationCompletion2026 (L3474)
-- def ValidForm1EdictalCitationCompletion2026 (L3484)
-- def form1EdictalCitationCompleteFixture (L3493)
-- theorem form1_edictal_citation_accepts_populated_publication_period (L3502)
-- theorem form1_edictal_citation_rejects_unstated_publication_period (L3505)
-- theorem form1_edictal_citation_rejects_missing_unknown_whereabouts_statement (L3509)
-- structure Form3ProvisionalSentenceSummonsCompletion2026 (L3514)
-- def ValidForm3ProvisionalSentenceSummonsCompletion2026 (L3527)
-- def form3ProvisionalSentenceSummonsCompleteFixture (L3540)
-- theorem form3_provisional_sentence_summons_accepts_complete_claim_and_hearing (L3552)
-- theorem form3_provisional_sentence_summons_rejects_missing_supporting_instrument (L3556)
-- theorem form3_provisional_sentence_summons_rejects_missing_restitution_security_right (L3561)
-- structure Form7ThirdPartyNoticeCompletion2026 (L3566)
-- def ValidForm7ThirdPartyNoticeCompletion2026 (L3577)
-- def form7ThirdPartyNoticeCompleteFixture (L3587)
-- theorem form7_third_party_notice_accepts_populated_periods (L3597)
-- theorem form7_third_party_notice_rejects_missing_annexed_grounds (L3600)
-- theorem form7_third_party_notice_rejects_non_twenty_day_plea_period (L3605)
-- theorem form7_third_party_notice_rejects_invalid_service_address (L3609)
-- structure Form8AllegedPartnerNoticeCompletion2026 (L3614)
-- def ValidForm8AllegedPartnerNoticeCompletion2026 (L3625)
-- def form8AllegedPartnerNoticeCompleteFixture (L3636)
-- theorem form8_alleged_partner_notice_accepts_ten_day_period (L3646)
-- theorem form8_alleged_partner_notice_rejects_wrong_notice_period (L3649)
-- theorem form8_alleged_partner_notice_rejects_invalid_service_address (L3653)
-- theorem form8_alleged_partner_notice_rejects_missing_consequence_warning (L3658)
+- structure Form1EdictalCitationCompletion2026 (L3599)
+- def ValidForm1EdictalCitationCompletion2026 (L3609)
+- def form1EdictalCitationCompleteFixture (L3618)
+- theorem form1_edictal_citation_accepts_populated_publication_period (L3627)
+- theorem form1_edictal_citation_rejects_unstated_publication_period (L3630)
+- theorem form1_edictal_citation_rejects_missing_unknown_whereabouts_statement (L3634)
+- structure Form3ProvisionalSentenceSummonsCompletion2026 (L3639)
+- def ValidForm3ProvisionalSentenceSummonsCompletion2026 (L3652)
+- def form3ProvisionalSentenceSummonsCompleteFixture (L3665)
+- theorem form3_provisional_sentence_summons_accepts_complete_claim_and_hearing (L3677)
+- theorem form3_provisional_sentence_summons_rejects_missing_supporting_instrument (L3681)
+- theorem form3_provisional_sentence_summons_rejects_missing_restitution_security_right (L3686)
+- structure Form7ThirdPartyNoticeCompletion2026 (L3691)
+- def ValidForm7ThirdPartyNoticeCompletion2026 (L3702)
+- def form7ThirdPartyNoticeCompleteFixture (L3712)
+- theorem form7_third_party_notice_accepts_populated_periods (L3722)
+- theorem form7_third_party_notice_rejects_missing_annexed_grounds (L3725)
+- theorem form7_third_party_notice_rejects_non_twenty_day_plea_period (L3730)
+- theorem form7_third_party_notice_rejects_invalid_service_address (L3734)
+- structure Form8AllegedPartnerNoticeCompletion2026 (L3739)
+- def ValidForm8AllegedPartnerNoticeCompletion2026 (L3750)
+- def form8AllegedPartnerNoticeCompleteFixture (L3761)
+- theorem form8_alleged_partner_notice_accepts_ten_day_period (L3771)
+- theorem form8_alleged_partner_notice_rejects_wrong_notice_period (L3774)
+- theorem form8_alleged_partner_notice_rejects_invalid_service_address (L3778)
+- theorem form8_alleged_partner_notice_rejects_missing_consequence_warning (L3783)
 **Proof boundary:** Form 1 checks edictal-citation identity/unknown-whereabouts wording, summons claims, variable publication period, warning and service address. Form 3 checks provisional-sentence claim/interest/supporting instrument, immediate payment, hearing and affidavit/defence instructions, signature/agent-authority challenge, provisional-sentence warning, restitution security and sheriff return. Form 7 checks the third-party grounds/annexure, variable notice-to-defend period, excluded postal service address and printed 20-day plea period. Form 8 checks alleged partnership period, 10-day notice, filing/service, service address and stated consequences. These are document-completion checks, not a model of edictal-citation authorisation or the substantive provisional-sentence/third-party/partnership liability tests.
 
 
 ### lean/ScheduleFormCatalogue.lean — Second Schedule Form D — ownership and encumbrances certificate
 **Declarations:** 10  
 **Rule/source references:** [Second Schedule Form D transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) and the Department-hosted original Rules PDF cross-check recorded in [FORM_SOURCE_AUDIT.md](../forms/FORM_SOURCE_AUDIT.md).
-- structure SecondScheduleFormDOwnershipCertificate2026 (L3671)
-- def ValidSecondScheduleFormDOwnershipCertificate2026 (L3685)
-- def secondScheduleFormDOwnershipCertificateCompleteFixture (L3698)
-- theorem second_schedule_form_d_accepts_complete_ownership_certificate (L3711)
-- theorem second_schedule_form_d_rejects_missing_encumbrance_account (L3715)
-- theorem second_schedule_form_d_rejects_missing_deed_registration_details (L3738)
-- theorem second_schedule_form_d_rejects_missing_group_areas_status (L3743)
+- structure SecondScheduleFormDOwnershipCertificate2026 (L3796)
+- def ValidSecondScheduleFormDOwnershipCertificate2026 (L3810)
+- def secondScheduleFormDOwnershipCertificateCompleteFixture (L3823)
+- theorem second_schedule_form_d_accepts_complete_ownership_certificate (L3836)
+- theorem second_schedule_form_d_rejects_missing_encumbrance_account (L3840)
+- theorem second_schedule_form_d_rejects_missing_deed_registration_details (L3863)
+- theorem second_schedule_form_d_rejects_missing_group_areas_status (L3868)
 **Proof boundary:** checks the sale/case identity, registrar/province, registered owner and farm, district/extent, deed number/date, encumbrances-or-none statement, Group Areas status, search fee and registrar date/signature. The encumbrance clause is conditional: where encumbrances exist, their details must be recorded; where none exist, the form's standard “no encumbrances save and except the following” wording permits an empty exception list. Three additional positive/negative theorems test both branches without adding a separate “None” field not expressly required by the transcription. The historical source and current suitability are not independently established by this predicate; no current deeds-office search is modelled.
 
-- theorem second_schedule_form_d_requires_details_when_encumbrances_exist (L3726)
-- theorem second_schedule_form_d_accepts_listed_encumbrances (L3732)
-- theorem second_schedule_form_d_accepts_no_encumbrances_without_separate_list (L3720)
+- theorem second_schedule_form_d_requires_details_when_encumbrances_exist (L3851)
+- theorem second_schedule_form_d_accepts_listed_encumbrances (L3857)
+- theorem second_schedule_form_d_accepts_no_encumbrances_without_separate_list (L3845)
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 21 — typed financial and conditional amount schema
 **Declarations:** 9  
 **Rule/source references:** [Current Form 21 transcription](../forms/FORM_21_CURRENT_2024.md) — GN R.5560/2024, GG 51627, effective 27 December 2024.
-- structure Form21TypedFinancialTerms2024 (L3757)
-- def ValidForm21TypedFinancialTerms2024 (L3772)
-- def form21TypedFinancialTermsCompleteFixture (L3787)
-- theorem form21_typed_financial_terms_accepts_completed_conditional_amounts (L3801)
-- theorem form21_typed_financial_terms_accepts_zero_municipal_balance (L3805)
-- theorem form21_typed_financial_terms_requires_applicable_association_levy_amount (L3810)
-- theorem form21_typed_financial_terms_requires_rental_if_already_in_possession (L3816)
-- theorem form21_typed_financial_terms_requires_interest_if_purchaser_delays_transfer (L3822)
-- theorem form21_typed_financial_terms_rejects_zero_guarantee_period (L3828)
+- structure Form21TypedFinancialTerms2024 (L3882)
+- def ValidForm21TypedFinancialTerms2024 (L3897)
+- def form21TypedFinancialTermsCompleteFixture (L3912)
+- theorem form21_typed_financial_terms_accepts_completed_conditional_amounts (L3926)
+- theorem form21_typed_financial_terms_accepts_zero_municipal_balance (L3930)
+- theorem form21_typed_financial_terms_requires_applicable_association_levy_amount (L3935)
+- theorem form21_typed_financial_terms_requires_rental_if_already_in_possession (L3941)
+- theorem form21_typed_financial_terms_requires_interest_if_purchaser_delays_transfer (L3947)
+- theorem form21_typed_financial_terms_rejects_zero_guarantee_period (L3953)
 **Proof boundary:** amounts are represented in integer cents, the deposit percentage is explicitly ten, the blank guarantee period is a positive user-supplied value, and municipal/transfer costs are typed amounts. Association levies, occupational rental and purchaser-delay interest are conditional fields. Zero municipal balance is valid when no amount is due. The model does not impose an unstated rounding rule linking deposit cents to ten per cent of purchase-price cents, does not calculate the sheriff's commission from the source blank, and does not establish that the input amounts are factually correct.
 
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 17 — Rule 43 notice and conditional respondent reply
 **Declarations:** 10  
 **Rule/source references:** [Current Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
-- structure Form17Rule43NoticeCompletion2026 (L3842)
-- def ValidForm17Rule43NoticeCompletion2026 (L3857)
-- def form17Rule43NoticeCompleteFixture (L3871)
-- theorem form17_rule43_notice_accepts_complete_notice_and_reply (L3885)
-- theorem form17_rule43_notice_rejects_wrong_ten_day_period (L3888)
-- theorem form17_rule43_reply_requires_filing_when_respondent_intends_to_defend (L3892)
-- theorem form17_rule43_reply_requires_rule6_service_address (L3896)
-- theorem form17_rule43_reply_requires_service_on_applicant_or_attorney (L3900)
-- theorem form17_rule43_reply_requires_admissions_denials_and_concise_defence (L3905)
-- theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_to_defend (L3910)
+- structure Form17Rule43NoticeCompletion2026 (L3967)
+- def ValidForm17Rule43NoticeCompletion2026 (L3982)
+- def form17Rule43NoticeCompleteFixture (L3996)
+- theorem form17_rule43_notice_accepts_complete_notice_and_reply (L4010)
+- theorem form17_rule43_notice_rejects_wrong_ten_day_period (L4013)
+- theorem form17_rule43_reply_requires_filing_when_respondent_intends_to_defend (L4017)
+- theorem form17_rule43_reply_requires_rule6_service_address (L4021)
+- theorem form17_rule43_reply_requires_service_on_applicant_or_attorney (L4025)
+- theorem form17_rule43_reply_requires_admissions_denials_and_concise_defence (L4030)
+- theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_to_defend (L4035)
 **Proof boundary:** validates the notice's parties, orders sought, annexed applicant statement, printed ten-day period and date/attorney details. Where the respondent intends to defend, it requires a reply filed with the Registrar within ten days, a Rule 6(5)(b) service address, service on the applicant/attorney, admissions/denials and a concise defence. The no-defence branch does not demand a reply. The predicate does not calculate the deadline from a service date, determine whether a reply is legally sufficient on its merits, or model an extension/condonation.
 
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 26 — sequential inspection and taxation-opposition windows
 **Declarations:** 9  
 **Rule/source references:** [Form 26 transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) — GN R.107/2020, GG 43000, Gazette pp. 35–36, effective 9 March 2020.
-- structure Form26TaxationNoticeWorkflow2026 (L3930)
-- def ValidForm26TaxationNoticeWorkflow2026 (L3943)
-- def form26TaxationNoticeWorkflowCompleteFixture (L3957)
-- theorem form26_taxation_workflow_accepts_opposition_after_inspection (L3969)
-- theorem form26_taxation_workflow_rejects_opposition_window_before_inspection_expiry (L3973)
-- theorem form26_taxation_workflow_rejects_opposition_without_items (L3978)
-- theorem form26_taxation_workflow_rejects_opposition_without_reasons (L3983)
-- theorem form26_taxation_workflow_accepts_pending_opposition_window (L3988)
-- theorem form26_taxation_workflow_allows_taxation_after_expired_unopposed_window (L3997)
+- structure Form26TaxationNoticeWorkflow2026 (L4055)
+- def ValidForm26TaxationNoticeWorkflow2026 (L4068)
+- def form26TaxationNoticeWorkflowCompleteFixture (L4082)
+- theorem form26_taxation_workflow_accepts_opposition_after_inspection (L4094)
+- theorem form26_taxation_workflow_rejects_opposition_window_before_inspection_expiry (L4098)
+- theorem form26_taxation_workflow_rejects_opposition_without_items (L4103)
+- theorem form26_taxation_workflow_rejects_opposition_without_reasons (L4108)
+- theorem form26_taxation_workflow_accepts_pending_opposition_window (L4113)
+- theorem form26_taxation_workflow_allows_taxation_after_expired_unopposed_window (L4122)
 **Proof boundary:** enforces the ten-day inspection period followed by a distinct ten-day opposition period, requires the opposition window to open only after inspection expiry, and checks the listed objections and brief reasons where opposition is filed. It allows the unopposed bill to proceed for taxation without further notice only after both windows have expired. The model expresses event order, not date arithmetic; it does not decide calendar-day/court-day counting, weekend extensions, service-date calculation or judicial relief.
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 26 — Rule 1 and Rule 70(3B) date-resolved periods
 **Declarations:** 10  
 **Rule/source references:** Rule 1 and Rule 70(3B) in the supplied Rules transcription; GN R.107/2020, GG 43000, effective 9 March 2020; [Form 26 transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md).
-- def rule70YearEndExcludedDatesForYear (L4016)
-- def rule70YearEndExcludedDates (L4022)
-- def form26InspectionDeadlineSpec (L4028)
-- def form26OppositionDeadlineSpec (L4038)
-- def resolveForm26Rule70Deadline (L4042)
-- theorem form26_unqualified_days_use_rule1_court_days (L4047)
-- theorem rule70_year_end_exclusion_includes_16_december_and_15_january (L4051)
-- theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january (L4057)
-- theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4063)
-- theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4068)
+- def rule70YearEndExcludedDatesForYear (L4141)
+- def rule70YearEndExcludedDates (L4147)
+- def form26InspectionDeadlineSpec (L4153)
+- def form26OppositionDeadlineSpec (L4163)
+- def resolveForm26Rule70Deadline (L4167)
+- theorem form26_unqualified_days_use_rule1_court_days (L4172)
+- theorem rule70_year_end_exclusion_includes_16_december_and_15_january (L4176)
+- theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january (L4182)
+- theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4188)
+- theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4193)
 **Proof boundary:** resolves the two ten-day periods using Rule 1's default court-day unit, excluding weekends/public holidays and Rule 70(3B)(b)'s 16 December–15 January period. The regression example with notice received on 10 December 2026 resolves inspection expiry to 26 January 2027 and opposition expiry to 9 February 2027. The resolver uses a bounded one-year exclusion-date set and does not model any case-specific variation or condonation.
 
 ### lean/ScheduleFormCatalogue.lean — Form 17 — Rule 43 reply deadline resolved under Rule 1
 **Declarations:** 4  
 **Rule/source references:** Rule 1 and Rule 43 in the supplied Rules transcription; [Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
-- def form17ReplyDeadlineSpec (L4081)
-- def resolveForm17ReplyDeadline (L4091)
-- theorem form17_unqualified_reply_days_use_rule1_court_days (L4096)
-- theorem form17_reply_deadline_from_10_december_2026_is_28_december_2026 (L4100)
+- def form17ReplyDeadlineSpec (L4206)
+- def resolveForm17ReplyDeadline (L4216)
+- theorem form17_unqualified_reply_days_use_rule1_court_days (L4221)
+- theorem form17_reply_deadline_from_10_december_2026_is_28_december_2026 (L4225)
 **Proof boundary:** selects Rule 1's default court-day unit for the unqualified ten-day reply period and resolves the example receipt date using the South African weekend/public-holiday calendar. It does not model case-specific judicial variation, condonation or whether the reply is substantively adequate.
 
 ### lean/RuleSpecificModels.lean — Rule 37 minute-filing deadline resolver
