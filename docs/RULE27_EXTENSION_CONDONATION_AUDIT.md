@@ -1,6 +1,6 @@
 # Rule 27 — Extension of time, removal of bar and condonation: clause-by-clause formalisation audit
 
-**Status:** Partial — agreement and court-application routes are separated; court relief is scoped to a time limit prescribed by the Rules or an order; good-cause, post-expiry, expiry-consequence, condonation and rule nisi revival gateways are represented. Form 17 late replies and Form 26 late opposition now have explicit Rule 27(3) bridges; integration with Rule 26 automatic-bar state and exhaustive term/order alternatives remain open.  
+**Status:** Partial — agreement and court-application routes are separated; court relief is scoped to a time limit prescribed by the Rules or an order; good-cause, post-expiry, expiry-consequence, condonation and rule nisi revival gateways are represented. Form 17 late replies and Form 26 late opposition now have explicit Rule 27(3) bridges; the Rule 26 automatic-bar state now has an explicit Rule 27(2)/(3) relief bridge; exhaustive term/order alternatives and further adversarial cases remain open.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 27, lines 1984–2005, including only the inline amendment annotations printed in that transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -40,7 +40,7 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 
 - [ ] Add positive and negative witnesses for party agreement excluding the court route versus a valid court application; missing scope, notice or good cause; pre-expiry/post-expiry; each expiry-consequence remedy; condonation; revival and no-reservice.
 - [x] Add Form 17 late-reply and Form 26 late-opposition bridges to Rule 27(3), with positive good-cause/court-condonation and negative no-good-cause witnesses. The positive fixture confirms that Rule 27(3) does not import Rule 27(1)'s notice gateway.
-- [ ] Add a cross-rule test showing how a Rule 26 bar can be addressed through the Rule 27 extension/condonation routes without treating either as automatic.
+- [x] Add a cross-rule test showing how a Rule 26 bar can be addressed through the Rule 27 extension/condonation routes without treating either as automatic: late extension plus an expiry-consequence order, or actual good-cause condonation; an application alone does not lift the bar.
 - [ ] Add independent tests for time limits fixed by the Rules, a court order, and an order extending/abridging time, using only in-repository Rule text.
 - [ ] Add explicit tests for the optional terms and distinct recall/variation/cancellation outcomes without treating any as mandatory.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
@@ -52,3 +52,8 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 ## Form 17/Form 26 late-response integration — 1 January 2027
 
 The new bridge predicates Form17Rule43LateReplyCondonationRouteCompliant and Form26Rule70LateOppositionCondonationRouteCompliant connect the form-specific late-response states to Rule27CondonationOrderCompliant. Both require the non-compliance to be identified, actual court condonation and good cause. The positive Rule 27(3) fixture sets noticeOfApplication to False to guard against incorrectly importing Rule 27(1)'s notice gateway into Rule 27(3). Four regression theorems cover the Form 17 and Form 26 positive/negative cases. The Rule 26 automatic-bar state remains a distinct, outstanding integration target.
+
+
+## Rule 26 automatic-bar integration — 1 January 2027
+
+The new Rule26BarRule27ReliefCompliant and Rule26BarLiftedByRule27Relief predicates compose Rule26AutomaticBar with the existing Rule 27 order predicates. A bar is treated as relieved only when the Rule 27(2) route has a compliant post-expiry extension and actual expiry-consequence order, or the Rule 27(3) route has an actual condonation order supported by non-compliance and good cause. Four regressions accept both valid remedial routes and reject (a) an application without an order and (b) condonation without good cause. The model does not treat an application as a bar-lifting event and does not decide judicial discretion.
