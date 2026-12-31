@@ -46,3 +46,6 @@ The current batch is in lean/RuleSpecificModels.lean and passed full Lean build 
 **Status:** Rules 31–32 remain Partial. Lean compilation establishes consistency of the encoded propositions, not completeness of the legal model or independent legal correctness.
 
 **Validation:** Rule 31–32 regression suite passed run #52982614936. The remaining work listed above is still open; no completeness claim is made.
+
+
+The follow-up suite also exercises the Form 2B consent route separately from the Form 2C paid route, 10/9 court-day hearing notice, the full registrar decision gate, Rule 32 liquid-document claim classification, evidence restrictions, partial-defence hearing consequences and both costs/stay branches.
