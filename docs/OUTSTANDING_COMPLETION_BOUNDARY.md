@@ -2103,3 +2103,8 @@ Rule 40 now explicitly separates applicant eligibility from registrar referral, 
 - [ ] Complete M5–M8: Schedules/forms, amendment history, Division/seat directives, integrated ontology and cross-rule assurance.
 - [ ] Complete M9 and freeze the initial candidate SHA before commencing A1–A8.
 - **Disposition:** no Rule or milestone is promoted to Complete by this audit. The audit is a register-integrity and source-boundary correction only; Lean was not built in this GitHub-API-only pass, so no new compilation claim is made.
+
+
+## Rule 26–29 integrated implementation checkpoint — 31 December 2026
+
+The Rule 25–26 cross-rule proof repair passed full Lean build and unfinished-proof/axiom guard in run #52980511364. The subsequent Rule 27–29 batch is committed in `351e81e5ce28dccb89f55ed8f0c255bd92e79820` and `3083a13fdcf025b4fd00cc03af5397de8d1e358f`; its integrated build and refreshed provenance/site validation are pending. Rule 28's seasonal-exclusion scope remains an explicit interpretive/source-boundary issue.
