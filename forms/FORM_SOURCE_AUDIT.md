@@ -50,7 +50,7 @@ GN R.7531 supplies the complete Form 16B text in the Gazette itself. The reposit
 
 The Form 25 primary-source dependency is closed. Remaining form work is:
 
-- Complete full field-by-field page-image proof for the 2 active forms still open. 36 of 38 are now visually compared, including Forms 2, 2(A) and 17 (GN R.3/2016, Gazette pp. 31–33; GN R.1318/2018, pp. 37–38), Forms 26 and 27 (GN R.107/2020, Gazette pp. 35–37), Forms 20A and 21A (GN R.1272/2017, Gazette pp. 39–42), Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
+- Complete full field-by-field page-image proof for the sole active form still open: Second Schedule Form D. 37 of 38 are visually compared, including Forms 2, 2(A) and 17 (GN R.3/2016, Gazette pp. 31–33; GN R.1318/2018, pp. 37–38), Forms 26 and 27 (GN R.107/2020, Gazette pp. 35–37), Forms 20A and 21A (GN R.1272/2017, Gazette pp. 39–42), Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Form 16B (GN R.7531/2026, pp. 242–246), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
 - Complete field-level schemas, conditional validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 
 The Department portal copies of Forms 2, 2(A) and 17 are now positively identified as legacy versions. Form D's working body is transcribed from the SAFLII-hosted reproduction; the Department-linked consolidation does not reproduce the body, so authoritative body/current-use verification remains outstanding.
