@@ -2126,3 +2126,8 @@ The integrated Rules 30/30A, 31 and 32 regression suite passed run #52982614936.
 
 
 **Rule 31–32 follow-up:** the Form 2B/Form 2C, registrar, Rule 32 claim-classification, evidence, partial-defence and costs cross-model tests passed Lean run #52983175196. Remaining closure items are recorded in docs/RULE31_32_DEFAULT_AND_SUMMARY_JUDGMENT_AUDIT.md; no status promotion.
+
+
+## Rule 33–34A follow-up checkpoint — 31 December 2026
+
+Initial Rule 33/34A regression suite passed #52983373067. Rule 33(2)(a) was then tightened to require the correct signature route for both represented and personally represented parties in mixed cases; the corrected build is pending. No Rule status promotion.
