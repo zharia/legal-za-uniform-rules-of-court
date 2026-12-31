@@ -4,8 +4,8 @@
 
 
 **Latest validated Lean code head:** `deada1af0f27f9bf8fa119ca0d91b043b9dae657`; [full Lean build and unfinished-proof/axiom guard passed in run #52999413845](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52999413845). This includes the Rule 41A(8)(e) → Rule 41(4) settlement-enforcement bridge and positive/negative cross-rule tests.
-**Latest completed provenance/site validation:** the 4,146-entry declaration inventory and exact line map were updated in `e373a8123ee3a9cb3e93d55d45a1c9c7f29c5e23`; [Pages/provenance/source/browser validation passed in run #53002451251](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53002451251).
-**Live declaration inventory:** 4,146 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
+**Latest completed provenance/site validation:** the 4,151-entry declaration inventory and exact line map were updated in `9223bf6ee9c300a32a772316ae45281d6e034d01`; [Pages/provenance/source/browser validation passed in run #53003725100](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100).
+**Live declaration inventory:** 4,151 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
 
 
 ## Integrated implementation tranche
@@ -4408,4 +4408,4 @@ The first build of the new date-level reasons-request model failed because it wa
 
 ## Rule 49 reasons-request fixture syntax repair — 31 December 2026
 
-The first post-ordering build (#1435) exposed four parser errors in nested Rule 27 condonation fixture records: multiple nested field assignments were not separated explicitly. Rewrote the nested record literals with explicit field separators; no predicate or legal premise changed. Repair commit: 8dd56efdcef751724e61a0dc65973b29b96bb7ee. Regenerated the exact provenance line map at 4,151 declarations in commit 9223bf6ee9c300a32a772316ae45281d6e034d01. Corrected Lean run #1436 and Pages/provenance run #2679 are pending. The previous failed runs remain recorded; no validation pass is claimed until both gates succeed.
+The first post-ordering build (#1435) exposed four parser errors in nested Rule 27 condonation fixture records: multiple nested field assignments were not separated explicitly. Rewrote the nested record literals with explicit field separators; no predicate or legal premise changed. Repair commit: 8dd56efdcef751724e61a0dc65973b29b96bb7ee. Regenerated the exact provenance line map at 4,151 declarations in commit 9223bf6ee9c300a32a772316ae45281d6e034d01. Corrected Lean run #1436 passed in [run #53003688753](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003688753); Pages/provenance/source/browser validation passed in [run #53003725100](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100). The earlier failures remain recorded as failure history.
