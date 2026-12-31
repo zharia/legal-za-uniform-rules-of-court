@@ -8240,6 +8240,34 @@ example :
       { year := 2026, month := 2, day := 17 } = false := by
   native_decide
 
+/-! Calendar-edge regressions for Rules 20–22. These exercise leap-day
+    arithmetic and distinguish the general Rule 1 court-day clock from
+    Rule 26's pleading-only seasonal exclusion. -/
+
+example :
+    Rule21RequestDateTimely
+      { year := 2028, month := 2, day := 1 }
+      { year := 2028, month := 3, day := 1 } = true := by
+  native_decide
+
+example :
+    Rule21RequestDateTimely
+      { year := 2028, month := 2, day := 2 }
+      { year := 2028, month := 3, day := 1 } = false := by
+  native_decide
+
+example :
+    Rule21ReplyDateTimely
+      { year := 2028, month := 2, day := 25 }
+      { year := 2028, month := 3, day := 10 } = true := by
+  native_decide
+
+example :
+    Rule21ReplyDateTimely
+      { year := 2028, month := 2, day := 25 }
+      { year := 2028, month := 3, day := 13 } = false := by
+  native_decide
+
 def rule22PleaDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 22 1 20
     "date declaration is served, or date notice of intention to defend is delivered for a combined summons"
@@ -8262,6 +8290,16 @@ example : Rule20DeclarationDateTimely
     { year := 2027, month := 2, day := 23 } = false := by
   native_decide
 
+example : Rule20DeclarationDateTimely
+    { year := 2028, month := 2, day := 1 }
+    { year := 2028, month := 2, day := 22 } = true := by
+  native_decide
+
+example : Rule20DeclarationDateTimely
+    { year := 2028, month := 2, day := 1 }
+    { year := 2028, month := 2, day := 23 } = false := by
+  native_decide
+
 example : Rule22PleaDateTimely
     { year := 2027, month := 2, day := 1 }
     { year := 2027, month := 3, day := 1 } = true := by
@@ -8280,6 +8318,16 @@ example : Rule22PleaDateTimely
 example : Rule22PleaDateTimely
     { year := 2026, month := 12, day := 10 }
     { year := 2027, month := 2, day := 10 } = false := by
+  native_decide
+
+example : Rule22PleaDateTimely
+    { year := 2028, month := 2, day := 1 }
+    { year := 2028, month := 2, day := 29 } = true := by
+  native_decide
+
+example : Rule22PleaDateTimely
+    { year := 2028, month := 2, day := 1 }
+    { year := 2028, month := 3, day := 1 } = false := by
   native_decide
 
 structure Rule22PleaFacts where
