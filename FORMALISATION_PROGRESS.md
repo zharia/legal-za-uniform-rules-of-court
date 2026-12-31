@@ -4146,5 +4146,14 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [x] Added the omitted Constitution identifier, Act 108 of 1996, to the audit table.
 - [x] Added a deterministic guard to scripts/check-legal-coverage.py comparing the Act-number set in the supplied Rules text with the audit table; the check includes a negative fixture proving that an omitted identifier is detected.
 - [x] The check is limited to citation identity/coverage. It does not import or interpret the contents of any external Act.
-- [ ] Run the legal-coverage and Pages/browser checks against the updated checker and audit.
+- [x] The legal-coverage, source-boundary, provenance, static-site and browser-acceptance checks passed after the checker/audit update in [Pages run #52951630241](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52951630241).
 - **Disposition:** M1 source inventory control strengthened; clause-to-predicate dispositions and semantic/source proof remain open.
+
+
+## Rule 67A(4) — costs-order scope for urgency and multiple practitioners — 31 December 2026
+
+- [x] Corrected the Rule 67A(4) compliance predicate so that an urgency indication or multiple-practitioner fee allowance cannot exist independently of an actual costs award. The source says a *cost order* may, upon application, indicate these matters; the former predicate checked the application and practitioner conditions but omitted the costs-order prerequisite.
+- [x] Added two negative Lean witnesses: an application to indicate urgent portions without an awarded costs order is insufficient; and an application for multiple-practitioner fees, with multiple eligible practitioners and a scale selected, is still insufficient absent the costs order.
+- [x] Updated the positive combined Rule 67A(4) witness to include the underlying costs award. No other tariff route or Rule 67A(2) discretionary factor was converted into a mandatory condition.
+- [ ] Integrated Lean validation is pending for commit `82f993c38e8704ca2776ff6a2669ff2068485e62`; provenance and Pages checks must follow if declaration inventory or documentation changes.
+- **Disposition:** Rule 67A remains Partial. This closes one identified scope overreach, not the full Rule 67A source/version and cross-tariff audit. Source: supplied `Uniform-Rules-of-Court.md`, Rule 67A(4), lines 5979–6038.
