@@ -25009,6 +25009,77 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
+/-! Rule 41A(8)(e) → Rule 41(4) cross-rule bridge. This is deliberately
+    scoped to a party's application for judgment on an unperformed mediation
+    settlement; it does not assert that every mediation settlement needs an
+    enforcement application. -/
+
+def Rule41AMediationSettlementRule41Bridge
+    (m : Rule41AMediationProcess2025)
+    (s : Rule41SettlementPerformance) : Prop :=
+  (m.settlementReached →
+    (m.settlementRule41AppliesMutatisMutandis ∧ s.settlementReached)) ∧
+  (m.settlementReached ∧ s.partyAppliesForJudgmentInTermsOfSettlement →
+    Rule41SettlementJudgmentApplication s)
+
+theorem rule41a_mediation_settlement_enforcement_uses_rule41_four_day_notice
+    (m : Rule41AMediationProcess2025)
+    (s : Rule41SettlementPerformance)
+    (h : Rule41AMediationSettlementRule41Bridge m s)
+    (hmediationSettlement : m.settlementReached)
+    (happlication : s.partyAppliesForJudgmentInTermsOfSettlement) :
+    s.atLeastFiveDaysNoticeToAllInterestedParties :=
+  (h.2 ⟨hmediationSettlement, happlication⟩).2.2.2.2.1
+
+example : Rule41AMediationSettlementRule41Bridge
+    { rule41AMediationDefault with
+      settlementReached := True
+      settlementRule41AppliesMutatisMutandis := True }
+    { settlementOrAgreementToPostponeOrWithdrawReached := True
+      plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
+      proceedingsWithdrawn := False
+      settlementReached := True
+      settlementReducedToWritingAndSigned := True
+      settlementNotCarriedOut := True
+      partyAppliesForJudgmentInTermsOfSettlement := True
+      atLeastFiveDaysNoticeToAllInterestedParties := True
+      courtMayGrantJudgmentInTermsOfSettlement := True } := by
+  simp [Rule41AMediationSettlementRule41Bridge,
+    Rule41SettlementJudgmentApplication, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationSettlementRule41Bridge
+    { rule41AMediationDefault with
+      settlementReached := True
+      settlementRule41AppliesMutatisMutandis := False }
+    { settlementOrAgreementToPostponeOrWithdrawReached := True
+      plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
+      proceedingsWithdrawn := False
+      settlementReached := True
+      settlementReducedToWritingAndSigned := True
+      settlementNotCarriedOut := True
+      partyAppliesForJudgmentInTermsOfSettlement := False
+      atLeastFiveDaysNoticeToAllInterestedParties := False
+      courtMayGrantJudgmentInTermsOfSettlement := False } := by
+  simp [Rule41AMediationSettlementRule41Bridge,
+    Rule41SettlementJudgmentApplication, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationSettlementRule41Bridge
+    { rule41AMediationDefault with
+      settlementReached := True
+      settlementRule41AppliesMutatisMutandis := True }
+    { settlementOrAgreementToPostponeOrWithdrawReached := True
+      plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
+      proceedingsWithdrawn := False
+      settlementReached := True
+      settlementReducedToWritingAndSigned := True
+      settlementNotCarriedOut := True
+      partyAppliesForJudgmentInTermsOfSettlement := True
+      atLeastFiveDaysNoticeToAllInterestedParties := False
+      courtMayGrantJudgmentInTermsOfSettlement := True } := by
+  simp [Rule41AMediationSettlementRule41Bridge,
+    Rule41SettlementJudgmentApplication, rule41AMediationDefault]
+
+
 /-! ## Rule 9 — repealed-rule status and source-proof boundary -/
 
 structure Rule9RepealStatusEvidence where
