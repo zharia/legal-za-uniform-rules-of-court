@@ -2145,3 +2145,6 @@ The expanded Rule 41A lifecycle suite covers referral, leave after commencement,
 
 
 Rule 37B now has an additional calendar-boundary batch for month-end, leap-day and invalid-date cases on the 24-month set-down period and invalid dates on the 30-court-day registrar notice period. The 4,132-entry provenance map has been refreshed in `a49c633e9ba07c5b868e11b2a8ac82fc0059683e`; Lean and Pages validation pending.
+
+
+Rule 41(1)–(4) now has an additional regression batch for pre-/post-set-down withdrawal, consent/leave gates, costs consequences, abandonment, immediate registrar notification and judgment on an unperformed written settlement after five days' notice. Lean and fresh Pages/provenance checks are pending. Provenance line map refreshed in `07e481abb34064a48f3a541f424d468de663fc5c`.
