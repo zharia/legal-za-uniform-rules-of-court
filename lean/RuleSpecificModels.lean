@@ -24167,7 +24167,66 @@ theorem rule40_sheriff_charges_have_first_priority_in_indigent_costs
     r.sheriffServiceAndExecutionChargesPaidFirst :=
   (h ⟨hawarded, hreceived⟩).1
 
+/-! Rule 40(6)–(7): opponent challenge and proceeds-of-costs distribution. -/
 
+example : Rule40OpponentApplicationCompliant
+    { rule40OpponentRemedyAndCostsDefault with
+      personProceedingAsIndigent := True
+      opponentAppliesOnNotice := True
+      applicationSeeksDismissalOrDebarment := True
+      courtConsidersApplication := True
+      courtFindsApplicationWellFounded := True
+      courtMayMakeAnyOrderIncludingCosts := True } := by
+  simp [Rule40OpponentApplicationCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : ¬ Rule40OpponentApplicationCompliant
+    { rule40OpponentRemedyAndCostsDefault with
+      personProceedingAsIndigent := True
+      opponentAppliesOnNotice := True
+      applicationSeeksDismissalOrDebarment := True
+      courtConsidersApplication := False } := by
+  simp [Rule40OpponentApplicationCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : Rule40IndigentCostsDistributionCompliant
+    { rule40OpponentRemedyAndCostsDefault with
+      indigentLitigantAwardedCosts := True
+      costsReceivedInWholeOrPart := True
+      sheriffServiceAndExecutionChargesPaidFirst := True
+      fundsRemainAfterSheriffCharges := True
+      sufficientFundsForFullPractitionerFees := True
+      attorneyIncludesOrdinaryFeesAndDisbursementsInBill := True
+      attorneyFeesAllowedOnTaxationPaid := True
+      advocateFeesAllowedOnTaxationPaid := True } := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : ¬ Rule40IndigentCostsDistributionCompliant
+    { rule40OpponentRemedyAndCostsDefault with
+      indigentLitigantAwardedCosts := True
+      costsReceivedInWholeOrPart := True
+      sheriffServiceAndExecutionChargesPaidFirst := False } := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : Rule40IndigentCostsDistributionCompliant
+    { rule40OpponentRemedyAndCostsDefault with
+      indigentLitigantAwardedCosts := True
+      costsReceivedInWholeOrPart := True
+      sheriffServiceAndExecutionChargesPaidFirst := True
+      fundsRemainAfterSheriffCharges := True
+      sufficientFundsForFullPractitionerFees := False
+      attorneyIncludesOrdinaryFeesAndDisbursementsInBill := True
+      practitionerFeesPaidProRataIfInsufficient := True } := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
+
+example : ¬ Rule40IndigentCostsDistributionCompliant
+    { rule40OpponentRemedyAndCostsDefault with
+      indigentLitigantAwardedCosts := True
+      costsReceivedInWholeOrPart := True
+      sheriffServiceAndExecutionChargesPaidFirst := True
+      fundsRemainAfterSheriffCharges := True
+      sufficientFundsForFullPractitionerFees := False
+      attorneyIncludesOrdinaryFeesAndDisbursementsInBill := True
+      practitionerFeesPaidProRataIfInsufficient := False } := by
+  simp [Rule40IndigentCostsDistributionCompliant, rule40OpponentRemedyAndCostsDefault]
 
 
 /-! ## Rule 40(1)–(5) indigent application and practitioner process -/
