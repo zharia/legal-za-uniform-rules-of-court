@@ -1,7 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
-**Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663). This includes the Rule 67A–69 multiple-practitioner cross-rule assurance.
-**Latest validated provenance/site head:** `e13896814efed6d56dd9086c51c1e51bc92cb48a`; [provenance, source consistency and browser acceptance passed in run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737). The latest documentation-only Rule 67A–69 reconciliation and progress updates have separate Pages checks running.
+**Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
+**Current implementation head:** `cbc933b4c0c52c3abf3effb0c82e5cbe64f9f8db` changes the Rule 67A–69 cross-rule relation from equivalence to implication and adds an unused-allowance positive witness. Its Lean workflow is queued; it is not yet validated.
+**Latest validated provenance/site head:** `e13896814efed6d56dd9086c51c1e51bc92cb48a`; [provenance, source consistency and browser acceptance passed in run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737). The new implementation requires provenance regeneration and a fresh Pages/source/browser run after Lean validation.
 **Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
 ## Integrated implementation tranche
@@ -4169,3 +4170,16 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [x] The first integrated build exposed an invalid projection in the second bridge theorem. The proof was corrected to use the `Iff.mpr` direction directly; the corrected full Lean build and unfinished-proof guard passed on commit `cd9c15c4efebd3a725a1a76598e5580efd598b68` in [run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
 - [x] Added the Rule 67A clause-to-model crosswalk at `docs/RULE67A_COSTS_RECONCILIATION.md`. Regenerated exact provenance for 4,089 declarations across eight Lean modules; provenance, legal source consistency and browser acceptance passed in [run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737). The subsequent README/register/matrix/progress documentation refresh is undergoing its own Pages checks.
 - **Disposition:** Rules 67A and 69 remain Partial. The bridge closes one cross-rule consistency gap; it does not complete their full tariff, amendment/version or independent review audits.
+
+
+## Rule 67A–69 cross-rule directionality correction — 31 December 2026
+
+- [x] Re-examined the bridge against the supplied Rule 67A(4)(b) and Rule 69 text. Rule 67A permits a costs order to indicate an allowance for multiple-practitioner fees; Rule 69 imposes additional conditions when a bill actually includes more than one appearing practitioner.
+- [x] Corrected `Rule67A69MultiplePractitionerFeesCompliant` from a biconditional to the source-supported implication: a multiple-practitioner bill requires the corresponding Rule 67A costs-order indication. The reverse implication was too strong because an authorised allowance need not ultimately be used in the bill.
+- [x] Updated the bridge theorem to derive the costs-order indication from the bill-side multiple-practitioner fact.
+- [x] Added a positive regression witness in which the costs order validly authorises multiple-practitioner fees but the eventual bill includes no multiple-practitioner claim.
+- [x] Updated `docs/RULE67A_COSTS_RECONCILIATION.md` to explain the one-way dependency and the unused-allowance state.
+- [ ] Integrated Lean build and unfinished-proof guard for implementation commit `cbc933b4c0c52c3abf3effb0c82e5cbe64f9f8db` are queued; inspect the result and repair any failure before treating this batch as validated.
+- [ ] Regenerate exact declaration provenance and run source-consistency, legal-coverage, Pages and browser checks against the final implementation/documentation heads.
+- **Disposition:** Rules 67A and 69 remain Partial. The correction narrows an over-strong cross-rule constraint; it does not complete their clause, tariff, amendment/version or independent review audits.
+
