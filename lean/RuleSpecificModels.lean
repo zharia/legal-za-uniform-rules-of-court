@@ -11969,7 +11969,9 @@ structure Rule33SpecialCase where
   questionsOfLawAndContentionsSetOut : Prop
   necessaryDocumentsAnnexed : Prop
   consecutiveParagraphs : Prop
+  representedPartiesExist : Prop
   representedPartiesHaveAdvocateAndAttorneySignatures : Prop
+  personallyRepresentedPartiesExist : Prop
   personallyRepresentedPartiesSign : Prop
   setDownForTrialOrOpposedApplication : Prop
   minorOrPersonUnderDisabilityParty : Prop
@@ -11980,8 +11982,10 @@ def Rule33SpecialCaseCompliant (s : Rule33SpecialCase) : Prop :=
   s.proceedingsInstituted ∧ s.partiesAgreeInWritingToSpecialCase ∧
     s.factsAgreedAndSetOut ∧ s.questionsOfLawAndContentionsSetOut ∧
     s.necessaryDocumentsAnnexed ∧ s.consecutiveParagraphs ∧
-    s.representedPartiesHaveAdvocateAndAttorneySignatures ∧
-    s.personallyRepresentedPartiesSign ∧
+    (s.representedPartiesExist →
+      s.representedPartiesHaveAdvocateAndAttorneySignatures) ∧
+    (s.personallyRepresentedPartiesExist →
+      s.personallyRepresentedPartiesSign) ∧
     s.setDownForTrialOrOpposedApplication ∧
     (s.minorOrPersonUnderDisabilityParty →
       (s.courtRequiresProofOfTruthForThatParty → s.proofOfTruthSupplied))
@@ -36848,7 +36852,9 @@ example : Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := True
       consecutiveParagraphs := True
+      representedPartiesExist := True
       representedPartiesHaveAdvocateAndAttorneySignatures := True
+      personallyRepresentedPartiesExist := True
       personallyRepresentedPartiesSign := True
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := False
@@ -36863,7 +36869,9 @@ example : Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := True
       consecutiveParagraphs := True
+      representedPartiesExist := True
       representedPartiesHaveAdvocateAndAttorneySignatures := True
+      personallyRepresentedPartiesExist := True
       personallyRepresentedPartiesSign := True
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := True
@@ -36878,7 +36886,9 @@ example : ¬ Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := True
       consecutiveParagraphs := True
+      representedPartiesExist := False
       representedPartiesHaveAdvocateAndAttorneySignatures := False
+      personallyRepresentedPartiesExist := True
       personallyRepresentedPartiesSign := True
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := False
@@ -36893,7 +36903,9 @@ example : ¬ Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := True
       consecutiveParagraphs := True
+      representedPartiesExist := True
       representedPartiesHaveAdvocateAndAttorneySignatures := True
+      personallyRepresentedPartiesExist := False
       personallyRepresentedPartiesSign := False
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := False
@@ -36908,7 +36920,9 @@ example : ¬ Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := False
       consecutiveParagraphs := True
+      representedPartiesExist := True
       representedPartiesHaveAdvocateAndAttorneySignatures := True
+      personallyRepresentedPartiesExist := True
       personallyRepresentedPartiesSign := True
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := False
@@ -36923,7 +36937,9 @@ example : ¬ Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := True
       consecutiveParagraphs := True
+      representedPartiesExist := True
       representedPartiesHaveAdvocateAndAttorneySignatures := True
+      personallyRepresentedPartiesExist := True
       personallyRepresentedPartiesSign := True
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := True
@@ -38173,5 +38189,60 @@ example : ¬ Rule34AFinalAdjustmentCompliant
       claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
+
+
+/-! Rule 33(2)(a): signature requirements are representation-dependent,
+    not cumulative for every party. -/
+
+example : Rule33SpecialCaseCompliant
+    { proceedingsInstituted := True
+      partiesAgreeInWritingToSpecialCase := True
+      factsAgreedAndSetOut := True
+      questionsOfLawAndContentionsSetOut := True
+      necessaryDocumentsAnnexed := True
+      consecutiveParagraphs := True
+      representedPartiesExist := True
+      representedPartiesHaveAdvocateAndAttorneySignatures := True
+      personallyRepresentedPartiesExist := False
+      personallyRepresentedPartiesSign := False
+      setDownForTrialOrOpposedApplication := True
+      minorOrPersonUnderDisabilityParty := False
+      courtRequiresProofOfTruthForThatParty := False
+      proofOfTruthSupplied := False } := by
+  simp [Rule33SpecialCaseCompliant]
+
+example : Rule33SpecialCaseCompliant
+    { proceedingsInstituted := True
+      partiesAgreeInWritingToSpecialCase := True
+      factsAgreedAndSetOut := True
+      questionsOfLawAndContentionsSetOut := True
+      necessaryDocumentsAnnexed := True
+      consecutiveParagraphs := True
+      representedPartiesExist := False
+      representedPartiesHaveAdvocateAndAttorneySignatures := False
+      personallyRepresentedPartiesExist := True
+      personallyRepresentedPartiesSign := True
+      setDownForTrialOrOpposedApplication := True
+      minorOrPersonUnderDisabilityParty := False
+      courtRequiresProofOfTruthForThatParty := False
+      proofOfTruthSupplied := False } := by
+  simp [Rule33SpecialCaseCompliant]
+
+example : ¬ Rule33SpecialCaseCompliant
+    { proceedingsInstituted := True
+      partiesAgreeInWritingToSpecialCase := True
+      factsAgreedAndSetOut := True
+      questionsOfLawAndContentionsSetOut := True
+      necessaryDocumentsAnnexed := True
+      consecutiveParagraphs := True
+      representedPartiesExist := True
+      representedPartiesHaveAdvocateAndAttorneySignatures := False
+      personallyRepresentedPartiesExist := False
+      personallyRepresentedPartiesSign := False
+      setDownForTrialOrOpposedApplication := True
+      minorOrPersonUnderDisabilityParty := False
+      courtRequiresProofOfTruthForThatParty := False
+      proofOfTruthSupplied := False } := by
+  simp [Rule33SpecialCaseCompliant]
 
 end SouthAfricanUniformRules
