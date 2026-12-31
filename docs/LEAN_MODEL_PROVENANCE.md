@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4382 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4384 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -11,10 +11,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/RuleSpecificModels.lean | 2504 |
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
-| lean/CriminalAndTariffModels.lean | 196 |
+| lean/CriminalAndTariffModels.lean | 198 |
 | lean/ScheduleFormCatalogue.lean | 426 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4382** |
+| **Total** | **4384** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -2304,7 +2304,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem sheriff_travel_distance_rounds_up_to_next_kilometre (L1354)
 - theorem sheriff_travel_exact_kilometres_are_not_rounded_twice (L1358)
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff entries reproduced in the supplied consolidation
-**Declarations:** 45  
+**Declarations:** 47  
 **Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02)
 - inductive Rule70TariffSection (L1370)
 - inductive Rule70TariffUnit (L1374)
@@ -2324,41 +2324,41 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule70WastedCosts (L1505)
 - structure Rule70TaxationMisbehaviour (L1512)
 - def ValidRule70TaxationMisbehaviour (L1519)
-- inductive Rule70HistoricalTariffRegime (L1538)
+- inductive Rule70HistoricalTariffRegime (L1537)
 - def rule70HistoricalIncreasePercent (L1547)
-- def rule70SectionIExcludedFromHistoricalIncrease (L1559)
-- def rule70Uses1993Tariff (L1568)
-- theorem rule70_1993_tariff_replaces_legacy_percentage_regimes (L1571)
-- theorem rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent (L1574)
-- theorem rule70_1985_to_1989_increase_rate_is_unverified (L1577)
-- theorem rule70_1985_to_1989_section_i_exclusion_is_unverified (L1580)
-- theorem rule70_section_i_exclusion_applies_to_initial_1984_uplift (L1583)
-- theorem rule70_no_legacy_increase_before_september_1984 (L1586)
-- theorem rule70_legacy_increase_after_1989_is_seventy_percent (L1589)
-- theorem rule70_legacy_increase_after_1991_is_one_hundred_percent (L1592)
-- def rule70BillDrawingPercentage (L1596)
-- def rule70TaxationFirstTierPercentage (L1598)
-- def rule70TaxationSecondTierPercentage (L1599)
-- def rule70TaxationBalancePercentage (L1600)
-- def rule70TaxationFirstThresholdCents (L1601)
-- def rule70TaxationSecondThresholdCents (L1602)
-- def rule70Rule67ACostOrderIncreasePercentage (L1604)
-- theorem rule70_bill_drawing_percentage_is_eleven (L1606)
-- theorem rule70_taxation_tiers_are_eleven_six_three (L1609)
-- theorem rule70_taxation_tiers_each_cover_ten_thousand_rand (L1614)
-- theorem rule70_tariff_catalogue_has_twenty_eight_entries (L1618)
-- theorem rule70_tariff_catalogue_has_no_unresolved_source_omissions (L1621)
-- def rule70SectionAComplexitySensitiveItems (L1625)
-- structure Rule70DiscretionaryFeeAssessment (L1628)
-- def ValidRule70DiscretionaryFeeAssessment (L1636)
+- def rule70SectionIExcludedFromHistoricalIncrease (L1560)
+- def rule70Uses1993Tariff (L1570)
+- theorem rule70_1993_tariff_replaces_legacy_percentage_regimes (L1573)
+- theorem rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent (L1576)
+- theorem rule70_section_i_exclusion_applies_to_initial_1984_uplift (L1591)
+- theorem rule70_no_legacy_increase_before_september_1984 (L1594)
+- theorem rule70_legacy_increase_after_1989_is_seventy_percent (L1597)
+- theorem rule70_legacy_increase_after_1991_is_one_hundred_percent (L1600)
+- def rule70BillDrawingPercentage (L1604)
+- def rule70TaxationFirstTierPercentage (L1606)
+- def rule70TaxationSecondTierPercentage (L1607)
+- def rule70TaxationBalancePercentage (L1608)
+- def rule70TaxationFirstThresholdCents (L1609)
+- def rule70TaxationSecondThresholdCents (L1610)
+- def rule70Rule67ACostOrderIncreasePercentage (L1612)
+- theorem rule70_bill_drawing_percentage_is_eleven (L1614)
+- theorem rule70_taxation_tiers_are_eleven_six_three (L1617)
+- theorem rule70_taxation_tiers_each_cover_ten_thousand_rand (L1622)
+- theorem rule70_tariff_catalogue_has_twenty_eight_entries (L1626)
+- theorem rule70_tariff_catalogue_has_no_unresolved_source_omissions (L1629)
+- def rule70SectionAComplexitySensitiveItems (L1633)
+- structure Rule70DiscretionaryFeeAssessment (L1636)
+- def ValidRule70DiscretionaryFeeAssessment (L1644)
+- theorem rule70_november_1987_to_march_1989_increase_rate_is_thirty_five_percent (L1585)
+- theorem rule70_november_1987_to_march_1989_section_i_is_excluded (L1588)
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
 **Declarations:** 5  
 **Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02); [GN R.1157/2020, GG 43856, D4 deletion](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
-- def updateRule70TariffEntry2025 (L1653)
-- def rule70TariffCatalogueEffective2025 (L1684)
-- theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1687)
-- theorem rule70_section_d_item4_is_a_deleted_historical_entry (L1697)
-- theorem rule70_section_d_item4_is_not_source_omission (L1702)
+- def updateRule70TariffEntry2025 (L1661)
+- def rule70TariffCatalogueEffective2025 (L1692)
+- theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1695)
+- theorem rule70_section_d_item4_is_a_deleted_historical_entry (L1705)
+- theorem rule70_section_d_item4_is_not_source_omission (L1710)
 ### lean/ScheduleFormCatalogue.lean — Module-level
 **Declarations:** 20  
 **Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
@@ -2750,9 +2750,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 68 — GN R.810/1986 historical rate amendment
 **Declarations:** 3  
 **Rule/source references:** [GN R.810/1986, GG 10212, p. 4](https://media.lawlibrary.org.za/media/legislation/280622/source_file/5e8008b6c618c4ae/rules-regulating-the-conduct-of-the-proceedings-of-the-several-provincial-and-local-divisions-of-the-high-court-of-south-africa-amendment.pdf)
-- structure HistoricalRule68TariffAmendment (L1715)
-- def gnR8101986Rule68Item3a (L1724)
-- theorem gn_r810_1986_rule68_item3a_rate_substitution (L1732)
+- structure HistoricalRule68TariffAmendment (L1723)
+- def gnR8101986Rule68Item3a (L1732)
+- theorem gn_r810_1986_rule68_item3a_rate_substitution (L1740)
 ## Historical Rule 70(10) percentage amendment — GN R.2164/1987
 - **Model:** `gnR21641987Rule70Subrule10` and theorem `gn_r2164_1987_rule70_10_is_35_percent_excluding_section_i` in `lean/CriminalAndTariffModels.lean`.
 - **Primary source:** Government Gazette 10958, 2 October 1987, p. 34, clauses 42 and 43(2). [Gazette reproduction](https://www.lac.org.na/laws/GGsa/rsagg10958.pdf).
@@ -2761,9 +2761,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/CriminalAndTariffModels.lean — Rule 70(10) — GN R.2164/1987 historical percentage amendment
 **Declarations:** 3  
 **Rule/source references:** [GN R.2164/1987, GG 10958, p. 34, clauses 42 and 43(2)](https://www.lac.org.na/laws/GGsa/rsagg10958.pdf)
-- structure HistoricalRule70PercentageAmendment (L1747)
-- def gnR21641987Rule70Subrule10 (L1755)
-- theorem gn_r2164_1987_rule70_10_is_35_percent_excluding_section_i (L1762)
+- structure HistoricalRule70PercentageAmendment (L1755)
+- def gnR21641987Rule70Subrule10 (L1763)
+- theorem gn_r2164_1987_rule70_10_is_35_percent_excluding_section_i (L1770)
 ### lean/RuleSpecificModels.lean — Rule 2 — sittings, term boundaries and recess
 **Declarations:** 31  
 **Rule/source references:** [GN R.1343/2019, GG 42773, 18 October 2019, Rule 2(1)–(5), pp. 30–31; commencement date 22 November 2019 per consolidated amendment annotation](https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf)
