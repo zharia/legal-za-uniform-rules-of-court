@@ -21169,7 +21169,7 @@ theorem rule67a69_multiple_practitioner_bill_requires_cost_order_indication
     (h : Rule67A69MultiplePractitionerFeesCompliant c a)
     (hmultiple : a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill) :
     c.multiplePractitionerFeesAllowed :=
-  (h.2.2).2.mpr hmultiple
+  h.2.2.mpr hmultiple
 
 example : Rule67A69MultiplePractitionerFeesCompliant
     { rule67ACostsFixture with
