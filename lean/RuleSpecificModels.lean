@@ -35916,7 +35916,8 @@ example : ValidRule35OriginalDocumentProduction
   simp [ValidRule35OriginalDocumentProduction]
 
 example : ¬ ValidRule35OriginalDocumentProduction
-    { originalNonPrivilegedDocumentInPossession := True
+    { productionDemandedAtHearing := True
+      originalNonPrivilegedDocumentInPossession := True
       noticeGivenAtLeastFiveDaysBeforeHearing := False
       courtAllowsNoticeDuringHearing := False
       originalProducedInCourt := True
