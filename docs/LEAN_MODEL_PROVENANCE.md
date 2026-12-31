@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4151 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4169 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 195 |
+| lean/ScheduleFormCatalogue.lean | 213 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5563,3 +5563,28 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - inductive Rule36PlanResponse (L1492)
 - theorem rule36_plan_silence_after_ten_day_notice_admits_on_mere_production (L1522)
 - theorem rule36_express_non_admission_allows_proof_and_discretionary_costs (L1532)
+
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Forms 2B and 2C — rescission-document completion checks
+**Declarations:** 18  
+**Rule/source references:** [Forms 2B and 2C, GN R.61/2019 working transcription and source record](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) — Rule 31(6)(a) and Rule 31(6)(b) form headings and printed document requirements.
+- structure Form2BCompletion2026 (L1887)
+- def ValidForm2BCompletion2026 (L1894)
+- def form2BCompleteFixture (L1899)
+- theorem form2b_completion_accepts_consent_service_and_opposed_costs (L1905)
+- theorem form2b_completion_rejects_missing_written_consent (L1908)
+- theorem form2b_completion_rejects_missing_service_proof (L1912)
+- theorem form2b_completion_rejects_costs_when_not_opposed (L1916)
+- inductive Form2CApplicantCapacity (L1920)
+- structure Form2CCompletion2026 (L1925)
+- def ValidForm2CCompletion2026 (L1945)
+- def form2CCompleteFixture (L1963)
+- theorem form2c_completion_accepts_judgment_debtor_route (L1982)
+- theorem form2c_completion_accepts_affected_person_with_reasons (L1985)
+- theorem form2c_completion_rejects_affected_person_without_reasons (L1991)
+- theorem form2c_completion_rejects_missing_payment_proof (L1995)
+- theorem form2c_completion_rejects_missing_no_consent_reasons (L1999)
+- theorem form2c_completion_rejects_both_costs_alternatives (L2003)
+- theorem form2c_completion_accepts_costs_with_reasons (L2007)
+- theorem form2c_completion_rejects_uncommissioned_affidavit (L2014)
+**Proof boundary:** checks only the prescribed form's document-completion statements: respondent written consent and proof of service for Form 2B; the alternative applicant-capacity route, affected-person reasons, judgment/annexure/payment facts, reasons for absent consent, mutually exclusive costs alternatives, sworn/affirmed affidavit, commissioner details and service proof for Form 2C. It does not interpret section 23A, establish statutory entitlement, or replace judicial discretion. The Act remains an opaque dependency under the source-boundary rule.
