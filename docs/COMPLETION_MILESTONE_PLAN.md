@@ -138,17 +138,17 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 
 # Tracking table
 
-| Order | Milestone | Scope | Initial status |
+| Order | Milestone | Scope | Current status |
 |---:|---|---|---|
 | 0 | M0 | Inventory and source ledger | In progress |
 | 1 | M1 | Rules 1–18 | In progress |
 | 2 | M2 | Rules 19–37 | In progress |
 | 3 | M3 | Rules 38–54 | In progress |
 | 4 | M4 | Rules 55–71 | In progress |
-| 5 | M5 | Schedules and all forms | Not started |
-| 6 | M6 | Amendments and historical versions | Not started |
-| 7 | M7 | All Divisions and local calendars | Not started |
-| 8 | M8 | Ontology and integrated assurance | Not started |
+| 5 | M5 | Schedules and all forms | Partial |
+| 6 | M6 | Amendments and historical versions | Partial |
+| 7 | M7 | All Divisions and local calendars | Partial |
+| 8 | M8 | Ontology and integrated assurance | Partial |
 | 9 | M9 | Initial completion candidate | Not started |
 | 10 | A1 | Independent source/version audit | Blocked until M9 |
 | 11 | A2 | Independent audit of all Rules | Blocked until M9 |
