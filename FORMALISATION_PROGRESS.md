@@ -9,9 +9,9 @@ Completed full page-image comparison of First Schedule Forms 2B and 2C against t
 > **Active deadline and execution plan:** complete a repository-backed candidate within the next 24 hours. The canonical work sequence, definition of done, validation gates and deliverables are in [docs/ONE_DAY_COMPLETION_PLAN.md](docs/ONE_DAY_COMPLETION_PLAN.md). The previous multi-month estimate is superseded. Work remains batched across Rule families; declaration counts do not establish completion.
 
 
-**Latest validated Lean code head:** `deada1af0f27f9bf8fa119ca0d91b043b9dae657`; [full Lean build and unfinished-proof/axiom guard passed in run #52999413845](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52999413845). This includes the Rule 41A(8)(e) → Rule 41(4) settlement-enforcement bridge and positive/negative cross-rule tests.
-**Latest completed provenance/site validation:** the 4,151-entry declaration inventory and exact line map were updated in `9223bf6ee9c300a32a772316ae45281d6e034d01`; [Pages/provenance/source/browser validation passed in run #53003725100](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100).
-**Live declaration inventory:** 4,151 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
+**Latest validated Lean code head:** `56ade3757d579710798fc385cae85bd5af736cd4`; [full eight-module Lean build and unfinished-proof/axiom guard passed in run #1517](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53040677683). This includes the Rule 34A causal-nexus/application/evidence/order gate and the Form 21 conditions 4–5 and 10–13 event/typed-term safeguards.
+**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #2964](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53040677719), with the 4,511-declaration inventory and exact line provenance.
+**Live declaration inventory:** 4,511 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not legal completeness evidence.
 
 
 ## Integrated implementation tranche
