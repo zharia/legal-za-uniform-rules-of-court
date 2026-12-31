@@ -235,3 +235,18 @@ The following distinctions are recorded against the same promulgated Form 16B in
 4. **Agreed electronic copy:** the reverse-side return includes e-mail and cellphone transmission of a scanned copy where the witness agrees, with delivery receipt or screenshot. This is represented as an additional agreed-copy transmission record; it is not substituted for the service methods expressly stated in Rule 54(6) and Rule 54(8)(a)(i).
 
 The official Gazette remains controlling for the printed form. This transcription remains a structured working aid, not a facsimile. All distinctions above are based solely on GN R.7531/2026, GG 54757, pp. 243–246.
+
+
+## Full primary Gazette page-image comparison — 1 January 2027
+
+All five English Gazette page images for GN R.7531/2026, GG 54757, pp. 242–246, were inspected against this working transcription:
+
+- **p. 242:** insertion heading, form title, court/division/case/venue/room/trial date/time/address/URN/police/CAS fields; sheriff command and all three printed service methods; witness appearance and reporting duties.
+- **p. 243:** accused/offence/witness/age/guardian/address/phone/e-mail fields; attendance clause; court-authorised audiovisual clause and Registrar arrangement; section 158 explanation; State Advocate and Court Manager fields.
+- **p. 244:** Court Manager e-mail continuation; production particulars; witness fees; changes to address/contact details and investigating-officer fields; section 183 warning and consequences of non-attendance.
+- **p. 245:** explanation/receipt response, time/date/place, authorised officer and recipient signature/name/capacity/contact fields; reverse-side statutory-text direction; official return-of-service block for personal, substituted and affixed service; prior-attempt details; agreed e-mail copy and receipt.
+- **p. 246:** agreed cellphone copy and screenshot, audiovisual-link dispatch description and attached proof/response; commencement on 3 July 2026.
+
+The page-image comparison confirms the full printed form structure and all material field groups in the working transcription. The transcription remains explicitly an accessible structured aid, not a facsimile. The checkbox treatment of the audiovisual branch and the added service-method qualifier are identified above as editorial aids/clarifications drawn from Rule 54, not Gazette wording. No editorial aid is represented as printed text.
+
+**Page-image proof status: complete.** This does not close the substantive Rule 54(8)(d)(iv)–(v) mismatch: the form prints State Advocate and Court Manager contacts but no expressly labelled audiovisual coordinator/Registrar contact field or DPP name/contact field. The exact Rule requirement remains independently enforced by the model, and the promulgated form is preserved without silent amendment. Legal interpretation/formal Rules Board correction remains an explicit open item.
