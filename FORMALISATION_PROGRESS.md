@@ -83,7 +83,7 @@ Completed full page-image comparison of First Schedule Forms 2B and 2C against t
 
 
 **Latest validated Lean code head:** `138064e271b1cfad4d3880b7a878d839f5eacdc1`; [full eight-module Lean build and unfinished-proof/axiom guard passed in run #1545](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53058027735). This includes the Form 17/Rule 43 and Form 26/Rule 70 workflows, Form 17/Form 26 Rule 27(3) condonation bridges, the Rule 26 automatic-bar/Rule 27(2)/(3) remedial bridge, and Form 21's seven-model auction-to-registration composition plus Rule 46(11) typed chronology/evidence-reference audit.
-**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #3161](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53058339989), with the 4,602-declaration inventory, exact line provenance, legal-source/coverage consistency and browser acceptance.
+**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #3163](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53058466988), with the 4,602-declaration inventory, exact line provenance, legal-source/coverage consistency and browser acceptance.
 **Live declaration inventory:** 4,602 declarations across eight Lean modules and 404 module/section groups, all 404 source-linked. This is traceability metadata, not legal completeness evidence.
 
 
