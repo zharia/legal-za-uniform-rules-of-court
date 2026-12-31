@@ -4648,3 +4648,13 @@ The later source-audit pass completed full field-by-field visual comparison of c
 - Added 19 declarations: three structures, three predicates/fixtures and 13 positive/negative regression theorems. Provenance inventory updated to 4,403 declarations across eight modules.
 - **M5 remains Partial.** These additions close discrete workflow gaps, not the remaining typed monetary/rate fields, complete end-to-end auction/transfer workflow, 17 outstanding form image comparisons, Form 16B discrepancy or independent legal review.
 - Lean build and Pages/provenance validation for this batch are pending; no success is claimed until both runs finish.
+
+
+## M5 — Form 21 typed financial fields — 31 December 2026
+
+- Added a typed financial-term structure using integer cents for purchase price, deposit, municipal charges, transfer costs and conditional amounts; basis points for annual delay interest; and an explicit positive day count for the source's blank guarantee period.
+- Enforced the printed 10% deposit percentage, populated municipal/transfer amounts, and conditional association levies, occupational rental and purchaser-delay interest. A zero municipal balance is accepted as a valid recorded amount.
+- Added six positive/negative theorems. Provenance now includes the nine declarations for this typed schema and records the 4,412-declaration inventory.
+- Rounding boundary: the model deliberately does not assert an exact integer-cent equation between deposit and purchase price; the Gazette gives the 10% rate but no rounding convention. It also does not invent a sheriff-commission formula for the printed blank.
+- M5 remains Partial. The new model advances typed field coverage, but does not establish factual correctness of user-entered amounts or close the remaining 17 form image comparisons, Form 16B discrepancy, end-to-end auction/transfer process or independent review.
+- Lean and Pages validation for the typed-field tranche are pending.
