@@ -8,6 +8,12 @@
 
 
 
+## Current Rule 41 validation batch
+
+- Rule 41(4) now has a typed five-court-day notice timeline using the shared Rule 1 deadline engine. Its regression set includes Christmas/New Year, insufficient notice, failure to serve all interested parties and invalid-date cases.
+- The initial run #1427 failed because the service flag was a Prop-valued field and Lean could not synthesize Decidable for executable fixtures. The field was changed to Bool in commit `f57af750351f84582ef0d7eb93b98d669150bbb5`; corrected integrated run #1428 is pending.
+- Rule 41 remains Partial. No completion status is promoted before the corrected run and remaining source/semantic gates are closed.
+
 ## Validated integrated implementation batches
 
 - **Rules 34–36:** positive, negative and boundary deadline/notice fixtures for offers, interim payments, discovery, medical examinations and expert evidence; see the validated runs in `FORMALISATION_PROGRESS.md`.
