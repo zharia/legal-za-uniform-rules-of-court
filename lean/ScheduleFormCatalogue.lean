@@ -3155,6 +3155,131 @@ theorem form21_conveyancer_replacement_not_mandatory_when_performance_satisfacto
         sheriffAppointsReplacement := false } = true := by decide
 
 
+
+/-! ## Form 21 — bid disputes, sheriff mistakes and bidder solvency
+
+Conditions 4 and 5 preserve discretion: a bid dispute may lead to a fresh
+auction; a sheriff's selling mistake is not binding but may be rectified;
+suspected inability to pay permits refusal or provisional acceptance pending
+satisfaction of the sheriff; and a refused bid may lead to immediate re-auction.
+The model does not turn any permissive remedy into an automatic duty. -/
+
+structure Form21BidAndSheriffSafeguards2024 where
+  bidDisputeArises : Bool
+  propertyReauctionedAfterBidDispute : Bool
+  sheriffMistakeInSelling : Bool
+  mistakeTreatedAsBinding : Bool
+  mistakeRectified : Bool
+  sheriffSuspectsBidderUnableToPayDepositOrBalance : Bool
+  sheriffRefusesBid : Bool
+  sheriffProvisionallyAcceptsBid : Bool
+  bidderSatisfiesAbilityToPayDepositAndBalance : Bool
+  propertyReauctionedAfterRefusal : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm21BidAndSheriffSafeguards2024
+    (a : Form21BidAndSheriffSafeguards2024) : Bool :=
+  (!a.propertyReauctionedAfterBidDispute || a.bidDisputeArises) &&
+  (!a.mistakeTreatedAsBinding || !a.sheriffMistakeInSelling) &&
+  (!a.mistakeRectified || a.sheriffMistakeInSelling) &&
+  (!(a.sheriffRefusesBid || a.sheriffProvisionallyAcceptsBid) ||
+    a.sheriffSuspectsBidderUnableToPayDepositOrBalance) &&
+  !(a.sheriffRefusesBid && a.sheriffProvisionallyAcceptsBid) &&
+  (!a.bidderSatisfiesAbilityToPayDepositAndBalance ||
+    a.sheriffProvisionallyAcceptsBid) &&
+  (!a.propertyReauctionedAfterRefusal || a.sheriffRefusesBid)
+
+def form21BidAndSheriffSafeguardsNeutralFixture :
+    Form21BidAndSheriffSafeguards2024 :=
+  { bidDisputeArises := false
+    propertyReauctionedAfterBidDispute := false
+    sheriffMistakeInSelling := false
+    mistakeTreatedAsBinding := false
+    mistakeRectified := false
+    sheriffSuspectsBidderUnableToPayDepositOrBalance := false
+    sheriffRefusesBid := false
+    sheriffProvisionallyAcceptsBid := false
+    bidderSatisfiesAbilityToPayDepositAndBalance := false
+    propertyReauctionedAfterRefusal := false }
+
+theorem form21_bid_and_sheriff_safeguards_accepts_no_dispute_or_mistake :
+    ValidForm21BidAndSheriffSafeguards2024
+      form21BidAndSheriffSafeguardsNeutralFixture = true := by decide
+
+theorem form21_bid_dispute_does_not_compel_reauction :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        bidDisputeArises := true } = true := by decide
+
+theorem form21_bid_dispute_allows_reauction :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        bidDisputeArises := true
+        propertyReauctionedAfterBidDispute := true } = true := by decide
+
+theorem form21_reauction_after_bid_dispute_requires_dispute :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        propertyReauctionedAfterBidDispute := true } = false := by decide
+
+theorem form21_sheriff_mistake_is_not_binding :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        sheriffMistakeInSelling := true
+        mistakeTreatedAsBinding := true } = false := by decide
+
+theorem form21_sheriff_mistake_may_be_rectified :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        sheriffMistakeInSelling := true
+        mistakeRectified := true } = true := by decide
+
+theorem form21_rectification_requires_sheriff_mistake :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        mistakeRectified := true } = false := by decide
+
+theorem form21_sheriff_may_provisionally_accept_suspect_bid :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        sheriffSuspectsBidderUnableToPayDepositOrBalance := true
+        sheriffProvisionallyAcceptsBid := true } = true := by decide
+
+theorem form21_provisional_acceptance_requires_sheriff_suspicion :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        sheriffProvisionallyAcceptsBid := true } = false := by decide
+
+theorem form21_refusal_requires_sheriff_suspicion :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        sheriffRefusesBid := true } = false := by decide
+
+theorem form21_sheriff_may_refuse_suspect_bid_and_reauction :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        sheriffSuspectsBidderUnableToPayDepositOrBalance := true
+        sheriffRefusesBid := true
+        propertyReauctionedAfterRefusal := true } = true := by decide
+
+theorem form21_refused_bid_may_not_be_both_refused_and_provisionally_accepted :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        sheriffSuspectsBidderUnableToPayDepositOrBalance := true
+        sheriffRefusesBid := true
+        sheriffProvisionallyAcceptsBid := true } = false := by decide
+
+theorem form21_provisional_satisfaction_requires_provisional_acceptance :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        bidderSatisfiesAbilityToPayDepositAndBalance := true } = false := by decide
+
+theorem form21_reauction_after_refusal_requires_refusal :
+    ValidForm21BidAndSheriffSafeguards2024
+      { form21BidAndSheriffSafeguardsNeutralFixture with
+        propertyReauctionedAfterRefusal := true } = false := by decide
+
+
 /-! ## Second Schedule instrument completion checks
 
 These checks concern the printed contents of the historical Second Schedule
