@@ -5233,9 +5233,19 @@ def rule26BarRule27LateExtensionFixture : Rule27ExtensionApplication :=
     courtCondonesNonCompliance := False }
 
 def rule26BarRule27ApplicationOnlyFixture : Rule27ExtensionApplication :=
-  { rule27FormDeadlineCondonationGrantedFixture with
+  { partiesAgreeToTimeRelief := False
+    timeLimitWithinRuleOrCourtOrderScope := True
     noticeOfApplication := True
-    courtCondonesNonCompliance := False }
+    goodCauseShown := True
+    applicationAfterOriginalExpiry := True
+    courtGrantsExtensionOrAbridgement := False
+    courtRecallsExpiryConsequences := False
+    courtVariesOrCancelsExpiryConsequences := False
+    nonComplianceToBeCondoned := True
+    courtCondonesNonCompliance := False
+    ruleNisiDischargedByApplicantDefault := False
+    courtOrJudgeRevivesRuleNisi := False
+    courtOrJudgeDirectsRuleNeedNotBeServedAgain := False }
 
 def Rule26BarRule27ReliefCompliant
     (barFacts : Rule26BarFacts)
