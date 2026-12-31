@@ -1,12 +1,11 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `6c58668a6dc8c3dca4a2380035cf5d5774990656`; full Lean build and unfinished-proof/axiom guard passed in [run #52971922796](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52971922796). This includes Rule 23's integrated Rule 6(5)(f) affidavit-trigger model, mandatory notice delivery and negative regression cases.
+**Latest validated Lean head:** `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; full Lean build and unfinished-proof/axiom guard passed in [run #52972268793](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52972268793). Rule 23's integrated Rule 6(5)(f) trigger, mandatory notice delivery, alternative exception ground and cross-year Rule 6 expiry witnesses are validated.
 
-**Current implementation candidate:** `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; additional witnesses cover the non-vague exception route without a vagueness notice and the Rule 6 year-end expiry branch. Lean run #52972268793 is in progress.
-
-**Latest completed Pages/source-consistency check:** run #52972029073 passed for 4,113 declarations. The new anonymous Rule 23 witnesses shift later source lines; provenance line-map regeneration and a fresh Pages check are pending.
+**Latest completed Pages/source-consistency check:** run #52972029073 passed for 4,113 declarations. The later anonymous Rule 23 witnesses shifted source lines; the exact line map was regenerated in `23829480748366a48c58a0a5f11df52ddbdf08ca`. Fresh Pages/provenance/source/browser run #52972591118 is in progress.
 
 **Live declaration inventory:** 4,113 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
+
 
 
 ## Validated integrated implementation batches
