@@ -5079,28 +5079,28 @@ theorem rule54_form16b_typed_contact_alignment_accepts_complete_supplement :
     rule54Form16BAlignmentFixture,
     rule54Form16BContactSupplementCompleteFixture,
     ValidRule54Form16BAlignment2026,
-    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026] <;> norm_num
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026] <;> decide
 
 theorem rule54_form16b_typed_contact_rejects_missing_dpp_name :
-    ValidRule54Form16BContactSupplement2026
+    ¬ ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with dppName := "" }
       False := by
   simp [ValidRule54Form16BContactSupplement2026]
 
 theorem rule54_form16b_typed_contact_rejects_missing_dpp_contact :
-    ValidRule54Form16BContactSupplement2026
+    ¬ ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
         dppContactDetails := "" } False := by
   simp [ValidRule54Form16BContactSupplement2026]
 
 theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_name :
-    ValidRule54Form16BContactSupplement2026
+    ¬ ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
         audiovisualCoordinatorName := none } True := by
   simp [ValidRule54Form16BContactSupplement2026]
 
 theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_contact :
-    ValidRule54Form16BContactSupplement2026
+    ¬ ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
         audiovisualCoordinatorContactDetails := none } True := by
   simp [ValidRule54Form16BContactSupplement2026]
@@ -5115,14 +5115,14 @@ theorem rule54_form16b_typed_contact_accepts_authorised_audiovisual_route :
     rule54Form16BAlignmentFixture,
     rule54Form16BContactSupplementCompleteFixture,
     ValidRule54Form16BAlignment2026,
-    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026] <;> norm_num
+    ValidRule54CriminalSubpoena2026, Rule54ServiceMethodConditions2026] <;> decide
 
 theorem rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
         audiovisualCoordinatorName := none
         audiovisualCoordinatorContactDetails := none } False := by
-  simp [ValidRule54Form16BContactSupplement2026]
+  simp [ValidRule54Form16BContactSupplement2026] <;> decide
 
 
 end SouthAfricanUniformRules
