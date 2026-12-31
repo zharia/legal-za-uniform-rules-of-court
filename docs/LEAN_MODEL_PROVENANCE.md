@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4353 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4360 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 397 |
+| lean/ScheduleFormCatalogue.lean | 404 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5817,3 +5817,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form8_alleged_partner_notice_rejects_invalid_service_address (L3341)
 - theorem form8_alleged_partner_notice_rejects_missing_consequence_warning (L3346)
 **Proof boundary:** Form 1 checks edictal-citation identity/unknown-whereabouts wording, summons claims, variable publication period, warning and service address. Form 3 checks provisional-sentence claim/interest/supporting instrument, immediate payment, hearing and affidavit/defence instructions, signature/agent-authority challenge, provisional-sentence warning, restitution security and sheriff return. Form 7 checks the third-party grounds/annexure, variable notice-to-defend period, excluded postal service address and printed 20-day plea period. Form 8 checks alleged partnership period, 10-day notice, filing/service, service address and stated consequences. These are document-completion checks, not a model of edictal-citation authorisation or the substantive provisional-sentence/third-party/partnership liability tests.
+
+
+### lean/ScheduleFormCatalogue.lean — Second Schedule Form D — ownership and encumbrances certificate
+**Declarations:** 7  
+**Rule/source references:** [Second Schedule Form D transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) and the Department-hosted original Rules PDF cross-check recorded in [FORM_SOURCE_AUDIT.md](../forms/FORM_SOURCE_AUDIT.md).
+- structure SecondScheduleFormDOwnershipCertificate2026 (L3359)
+- def ValidSecondScheduleFormDOwnershipCertificate2026 (L3371)
+- def secondScheduleFormDOwnershipCertificateCompleteFixture (L3383)
+- theorem second_schedule_form_d_accepts_complete_ownership_certificate (L3394)
+- theorem second_schedule_form_d_rejects_missing_encumbrance_account (L3398)
+- theorem second_schedule_form_d_rejects_missing_deed_registration_details (L3403)
+- theorem second_schedule_form_d_rejects_missing_group_areas_status (L3408)
+**Proof boundary:** checks the sale/case identity, registrar/province, registered owner and farm, district/extent, deed number/date, encumbrances-or-none statement, Group Areas status, search fee and registrar date/signature. The historical source and current suitability are not independently established by this predicate; no current deeds-office search is modelled.
