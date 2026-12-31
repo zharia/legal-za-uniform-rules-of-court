@@ -1,8 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
 **Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
-**Current validated implementation head:** `b0308182faf64fa2fadea5c73b597bcbfcde94b8`; [full Lean build and unfinished-proof guard passed in run #52957116555](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52957116555). This includes the Rule 67A–69 correction; Rules 20–26 deadline and pleading refinements; per-allegation Rules 22/25; Rule 26 agreed-period bar; and Rule 24's four joinder modes/prerequisite regressions.
-**Latest validated provenance/site head:** `a9573fe4d0bce00ded1eeabc2acf19e61a58cf01`; Pages/provenance/source/browser run #52957385141 passed for 4,106 declarations across eight modules. Current implementation commit `b5d747bced656cbe431cfa1a84405348e548a97d` adds further anonymous Rule 24 negative witnesses; its Lean run #52957473175 is in progress. The anonymous examples do not change the 4,106 declaration inventory.
+**Current validated implementation head:** `b5d747bced656cbe431cfa1a84405348e548a97d`; [full Lean build and unfinished-proof guard passed in run #52957473175](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52957473175). This includes the Rule 24 four-mode joinder model and expanded negative witnesses for delivery, Rule 18/20 particulars, document form and party descriptions.
+**Latest validated provenance/site head:** `a9573fe4d0bce00ded1eeabc2acf19e61a58cf01`; Pages run #52957385141 passed for 4,106 declarations. The Rule 24 anonymous regression batch shifted later declaration line numbers, so the full 4,106-entry map was regenerated in `ca9cdf013fe405ae48fd1cad62d78dad852a701b`; fresh Pages/provenance/source/browser run #52957647472 is in progress.
 **Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
 ## Integrated implementation tranche
@@ -4213,3 +4213,8 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - Added a reusable compliant Rule 24 fixture and positive witnesses for all four subrule (2) modes. The constructor name now matches the source phrase `jointlyAndSeverally` rather than the narrower `severally`.
 - Added negative witnesses for missing entitlement, leave, court terms, title and further-pleading title; positive witness for the Rule 18(2) proviso; and delivery-route witnesses for plaintiff agreement, court permission after refusal, and refusal without permission. This first batch passed run #52957116555.
 - Follow-up negatives cover no delivery route, missing Rules 18/20 particulars, defective document heading/separate-document form, repeated party descriptions and the optional conditional counterclaim. These are committed in `b5d747bced656cbe431cfa1a84405348e548a97d`; full Lean validation is pending run #52957473175.
+
+
+## Rule 24 regression closure update — 31 December 2026
+
+The follow-up Rule 24 negatives now pass in run #52957473175: no delivery route; missing Rules 18/20 material-fact compliance; defective separate-document/heading form; repeated party descriptions; and optional conditional counterclaim. The full set also covers the four permitted joinder modes, entitlement, leave, court terms, additional title, Rule 18(2) proviso, and later delivery by agreement or court permission. Rule 24 remains Partial pending Rule 30 integration review, source/version proof and independent audit. The provenance line map has been regenerated to 4,106 declarations; Pages validation is running as #52957647472.
