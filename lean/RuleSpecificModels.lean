@@ -13415,13 +13415,8 @@ def Rule43HearingCompliant (a : Rule43MatrimonialInterimRelief) : Prop :=
     court-day unit. The respondent's hearing notice is dispensed with only
     when the respondent is in default; notice to the applicant remains due. -/
 
-def rule43RespondentReplyDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 43 3 10
-    "date respondent receives the Rule 43 application"
-
-def rule43HearingNoticeDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 43 4 10
-    "date notice of the Rule 43 summary hearing is served"
+/- The timeline predicates reuse the canonical Rule 43 deadline specifications
+   and expiry/lead-time functions declared in the shared deadline section. -/
 
 structure Rule43RespondentReplyTimeline where
   applicationReceivedDate : GregorianDate
@@ -13443,11 +13438,11 @@ structure Rule43HearingNoticeTimeline where
 def Rule43HearingNoticeTimelineCompliant
     (t : Rule43HearingNoticeTimeline) : Bool :=
   t.applicantNoticeServed &&
-    (southAfricanDeadlineSatisfiedBetween rule43HearingNoticeDeadlineSpecification
+    (southAfricanDeadlineSatisfiedBetween rule43HearingNoticeLeadTimeSpecification
       t.applicantNoticeServedDate t.hearingDate == some true) &&
     (t.respondentInDefault ||
       (t.respondentNoticeServed &&
-        (southAfricanDeadlineSatisfiedBetween rule43HearingNoticeDeadlineSpecification
+        (southAfricanDeadlineSatisfiedBetween rule43HearingNoticeLeadTimeSpecification
           t.respondentNoticeServedDate t.hearingDate == some true)))
 
 example : Rule43RespondentReplyTimelineCompliant
