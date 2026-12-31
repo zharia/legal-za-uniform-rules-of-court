@@ -12303,6 +12303,7 @@ structure Rule34AInterimPaymentFacts where
   defendantHasMeans : Prop
   courtOrdersInterimPayment : Prop
   paymentPaidInFullUnlessCourtOrdersOtherwise : Prop
+  courtOrdersDifferentPaymentTreatment : Prop
   courtDirectsFurtherProcedureOrEarlyTrial : Prop
   interimPaymentMade : Prop
   interimPaymentNotDisclosedBeforeQuantumDetermined : Prop
@@ -12326,7 +12327,9 @@ def Rule34AInterimPaymentOrderPermitted (a : Rule34AInterimPaymentFacts) : Prop 
     a.courtConsidersInterimPaymentJust ∧
     a.amountIsReasonableProportionOfLikelyDamages ∧
     a.contributoryNegligenceSetoffAndCounterclaimConsidered ∧
-    (a.defendantInsured ∨ a.defendantHasMeans)
+    (a.defendantInsured ∨ a.defendantHasMeans) ∧
+    (a.paymentPaidInFullUnlessCourtOrdersOtherwise ∨
+      a.courtOrdersDifferentPaymentTreatment)
 
 def Rule34AConfidentialityAndWithdrawal (a : Rule34AInterimPaymentFacts) : Prop :=
   (a.courtOrdersInterimPayment →
@@ -38370,5 +38373,23 @@ example : ¬ Rule33AgreedLawQuestionCompliant
       factsAdmittedAndRecordedAtTrial := False
       judgmentGivenWithoutEvidence := True } := by
   simp [Rule33AgreedLawQuestionCompliant]
+
+
+/-! Rule 34A(6): full payment is the default; a different treatment must
+    derive from an express court order. -/
+
+example : Rule34AInterimPaymentOrderPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       paymentPaidInFullUnlessCourtOrdersOtherwise := False
+       courtOrdersDifferentPaymentTreatment := True } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AInterimPaymentOrderPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       paymentPaidInFullUnlessCourtOrdersOtherwise := False
+       courtOrdersDifferentPaymentTreatment := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
 
 end SouthAfricanUniformRules
