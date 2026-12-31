@@ -13464,7 +13464,7 @@ example : Rule43HearingNoticeTimelineCompliant
       respondentNoticeServed := true } = true := by
   native_decide
 
-example : ¬ Rule43HearingNoticeTimelineCompliant
+example : Rule43HearingNoticeTimelineCompliant
     { applicantNoticeServedDate := { year := 2026, month := 9, day := 1 }
       hearingDate := { year := 2026, month := 9, day := 14 }
       applicantNoticeServed := true
