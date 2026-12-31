@@ -273,7 +273,7 @@ def act_reference_ids(text: str) -> set[str]:
     return {
         f"{match.group(1)}:{match.group(2)}"
         for match in re.finditer(
-            r"\\bAct\\s+(?:No\\.?\\s*)?(\\d+)\\s+of\\s+(\\d{4})",
+            r"\bAct\s+(?:No\.?\s*)?(\d+)\s+of\s+(\d{4})",
             text,
             re.IGNORECASE,
         )
