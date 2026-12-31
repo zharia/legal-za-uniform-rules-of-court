@@ -5940,6 +5940,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form26_unqualified_days_use_rule1_court_days (L4047)
 - theorem rule70_year_end_exclusion_includes_16_december_and_15_january (L4051)
 - theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january (L4057)
-- theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4064)
-- theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4070)
+- theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4063)
+- theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4068)
 **Proof boundary:** resolves the two ten-day periods using Rule 1's default court-day unit, excluding weekends/public holidays and Rule 70(3B)(b)'s 16 December–15 January period. The regression example with notice received on 10 December 2026 resolves inspection expiry to 26 January 2027 and opposition expiry to 9 February 2027. The resolver uses a bounded one-year exclusion-date set and does not model any case-specific variation or condonation.
