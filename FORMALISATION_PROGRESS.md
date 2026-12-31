@@ -1,6 +1,6 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
-**Latest validated Lean code head:** `d485dd2ad8842d1567b92ef80318e40997d35b69`; [full Lean build and unfinished-proof/axiom guard passed in run #52981372798](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52981372798). This includes the Rule 25–26 cross-rule proof repair and the Rule 26–29 integrated deadline, extension, amendment and closure regression batch.
+**Latest validated Lean code head:** `b6af9f00a57ea86d5faa66442e7d9009f9b46511`; [full Lean build and unfinished-proof/axiom guard passed in run #52982614936](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52982614936). This includes the Rule 25–26 bridge repair, Rule 26–29 integrated batch, and Rule 30/30A plus Rule 31/32 regression suite.
 **Latest completed provenance/site validation:** run #52972591118 passed for 4,113 declarations. The Rule 26–29 batch added 15 named declarations and shifted source lines; the exact 4,128-entry provenance map was regenerated in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`. Fresh Pages/provenance/source/browser validation is in progress.
 **Live declaration inventory:** 4,128 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
 
@@ -4257,3 +4257,8 @@ The batch expands Rule 26 notice-bar and Rule 29 trial-notice boundary coverage,
 ## Rules 30–32 integrated regression batch — 31 December 2026
 
 Added executable witnesses across Rule 30 application admissibility and the no-knowing-step gate, Rule 30(4)'s restricted further-step exception, Rule 30A's three independent default sources, ten-day cure period, unremedied-default requirement and court-remedy alternatives, Rule 31 confession/default/registrar/rescission routes, and Rule 32 summary-judgment eligibility, affidavit, liquid-document and defence routes. The implementation is committed in `39fd36ef856a82172309012572a848cefcfc8a08`; Lean validation is pending. The provenance inventory remains 4,128 named declarations because the batch adds anonymous examples only.
+
+
+## Rules 30–32 validation — 31 December 2026
+
+The Rules 30/30A, 31 and 32 regression batch passed full Lean build and unfinished-proof/axiom guard in run #52982614936. The Rule 30 challenge fixture now uses 13 May 2026 as the final day of the represented application window; 14 May is correctly outside the 15-court-day limit. The batch adds no named declarations. The provenance line map was refreshed in `c9b4db491ee4579677904b00b21c19edf477d77d`; fresh Pages/source/browser validation pending.
