@@ -4550,3 +4550,11 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Reconciled the amendment chronology's status wording: the ten older source-gap instruments are mapped at Rule level; five still lack primary Gazette verification; the chronology is no longer described as having ten unmapped instruments. The impact map distinguishes the five unresolved primary-source gaps from Gazette-checked older tariff instruments.
 - Added the Form D document-completion predicate and retained its historical-currency qualification. The Form D source note remains explicit: the predicate does not establish that this old form is suitable for current use.
 - The eight-module Lean build remains green at [run #1449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013685446). Pages/provenance/site checks for the amendment-map reconciliation passed in [run #2758](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53015428978); later documentation-only updates are running separately.
+
+
+## M5 — Form 21 source-proof status reconciliation — 31 December 2026
+
+- Resolved a documentation inconsistency: the amendment impact map records GN R.5560/2024 Gazette pp. 24–25 as visually image-checked, while the Form 21 source-audit checklist still marked all image inspection as outstanding.
+- The source audit and working transcription now distinguish page-level visual inspection from independent line-by-line field/clause/signature/acknowledgement proof. The latter remains open; no facsimile or full proofreading claim is made.
+- The schema matrix and M5 milestone plan use the same distinction. Form 21 remains Partial for schema coverage and source transcription proof.
+- Documentation-only changes; no Lean declarations changed. The pages checks for the earlier Form 21 clause-map and matrix changes passed in #2754, #2757 and #2759. Validation of the latest source-proof reconciliation commits is pending in #2762–#2765.
