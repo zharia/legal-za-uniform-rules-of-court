@@ -1,8 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
 **Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
-**Current implementation head:** `7bd8d90823fbdfed9ff03b81b89a712a5f4555e2` moves the Rule 67A–69 unused-allowance regression inside the `SouthAfricanUniformRules` namespace after the preceding build exposed an out-of-namespace placement error. The semantic correction itself remains at `cbc933b4c0c52c3abf3effb0c82e5cbe64f9f8db`; the corrected Lean workflow #52953821527 is queued and not yet validated.
-**Latest validated provenance/site head:** `e13896814efed6d56dd9086c51c1e51bc92cb48a`; [provenance, source consistency and browser acceptance passed in run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737). The new implementation requires provenance regeneration and a fresh Pages/source/browser run after Lean validation.
+**Current validated implementation head:** `c92acac5f3346f222cef9759c0d84fb652090622`; [full Lean build and unfinished-proof guard passed in run #52954577349](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52954577349). This includes the Rule 67A–69 one-way bridge/unused-allowance regression and the batched Rules 20–22/26 calendar and Rule 21 signature-route regressions.
+**Latest validated provenance/site head:** `e13896814efed6d56dd9086c51c1e51bc92cb48a`; run #52952472737 passed. The declaration line map has since been regenerated in commit `71c66417286171a506072756562b7b63124bf130` (4,089 declarations across eight modules); fresh Pages/provenance/source/browser check #52954907395 is queued, so this regenerated inventory is not yet validated.
 **Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
 ## Integrated implementation tranche
@@ -4189,3 +4189,11 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 
 - The first Lean run for the one-way bridge correction (#52953406238) failed because the newly added unused-allowance `example` had been appended after `end SouthAfricanUniformRules`; the models and fixture names were therefore out of scope. This was a placement/namespace defect, not a counterexample to the corrected implication.
 - Moved the regression example into the existing namespace in commit `7bd8d90823fbdfed9ff03b81b89a712a5f4555e2`. Corrected full Lean build is queued as run #52953821527. No pass is claimed until it completes.
+
+
+## Rules 20–22 and 26 integrated calendar tranche — 31 December 2026
+
+- Added leap-year deadline boundary fixtures for Rules 20 and 22, Rule 21's backward 20-court-day request window and forward 10-court-day reply window, and Rule 26's five/six-court-day bar-notice threshold spanning 29 February 2028.
+- Added Rule 21 positive witnesses for each permitted signature route (litigant in person, joint advocate/attorney, qualifying attorney alone) and a negative witness rejecting simultaneous joint/sole routes.
+- The first Rule 21 leap-year backward-boundary expectation was reversed. The compiler exposed it; the fixture was corrected to match the existing engine convention (trial date excluded, request date included). The corrected complete build, including signature regressions, passed in run #52954577349 on `c92acac5f3346f222cef9759c0d84fb652090622`.
+- The anonymous examples do not change the 4,089 named-declaration inventory. Provenance line references were regenerated in `71c66417286171a506072756562b7b63124bf130`; fresh Pages validation remains queued as #52954907395.
