@@ -4690,3 +4690,16 @@ Added a date resolver that applies the Rule 1 court-day calendar, public holiday
 ## Form 26 Rule 70(3B) date resolver — verification result
 
 The corrected date resolver compiled in the full eight-module Lean build and passed the unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083), commit 436603f32542ed72872c4b746f58491b8cf51dfd. The two date examples, Rule 1 court-day selection and year-end exclusion boundary regressions are therefore kernel-checked. The exact provenance line map was corrected after Pages validation identified two stale line references; provenance, legal-coverage, site and browser validation passed in [Pages run #2895](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53025085475), commit 0d721dee7c45d417ba73e206c5ba292a05764425.
+
+
+## M2 — Rules 35–37 adversarial regression batch — 31 December 2026
+
+Added six executable positive/negative witnesses to the existing Rule 35–37 models:
+
+- **Rule 35:** a compliant Form 11 discovery affidavit is accepted; an affidavit not made on oath is rejected.
+- **Rule 36:** a place/date/time objection is accepted when its corresponding alternative particulars are supplied and no expense objection is raised; an expense objection without increased-expense particulars is rejected.
+- **Rule 37:** the complete pre-trial minutes checklist is accepted; omission of the parties' signatures is rejected; disclosure of a settlement reaction to the judge without the judge's and all parties' consent is rejected.
+
+The full Lean build and unfinished-proof/axiom guard passed in [run #1466](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53026633277), commit `c8315948e14dba7bd75cb37a876682210c4d787a`.
+
+This batch closes only these regression cases. Rules 35, 36 and 37 remain Partial: complete clause/source-version reconciliation, all remaining exceptions and discretionary outcomes, exact date arithmetic and independent review remain open. Next implementation batch: deepen the linked Rule 35–37 procedural transitions and deadline boundaries, then continue into the next unblocked Rule group rather than treating this test increment as a milestone exit.
