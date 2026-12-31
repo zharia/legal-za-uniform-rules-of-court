@@ -2842,4 +2842,314 @@ theorem form21_current_2024_rejects_minimum_bid_below_one_thousand_rands :
     ValidForm21CurrentSaleConditions2024
       { form21CurrentSaleConditionsCompleteFixture with minimumAcceptedBidRands := 999 } = false := by decide
 
+
+/-! ## Second Schedule instrument completion checks
+
+These checks concern the printed contents of the historical Second Schedule
+writs, bonds and certificates transcribed in GN R.3397/2023. They do not
+validate jurisdictional prerequisites, the merits of provisional sentence,
+or the legal effect of an order or foreign service. -/
+
+structure SecondScheduleFormACompletion2026 where
+  debtorIdentityAndAddressCompleted : Bool
+  sheriffDistrictCompleted : Bool
+  provisionalJudgmentDateAndReferenceCompleted : Bool
+  principalAmountInterestAndTaxedCostsCompleted : Bool
+  restitutionSecurityAllowanceIncluded : Bool
+  paymentConditionalOnSufficientSecurityIncluded : Bool
+  writReturnInstructionIncluded : Bool
+  registrarAndAttorneyDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormACompletion2026 (a : SecondScheduleFormACompletion2026) : Bool :=
+  a.debtorIdentityAndAddressCompleted &&
+  a.sheriffDistrictCompleted &&
+  a.provisionalJudgmentDateAndReferenceCompleted &&
+  a.principalAmountInterestAndTaxedCostsCompleted &&
+  a.restitutionSecurityAllowanceIncluded &&
+  a.paymentConditionalOnSufficientSecurityIncluded &&
+  a.writReturnInstructionIncluded &&
+  a.registrarAndAttorneyDetailsCompleted
+
+def secondScheduleFormACompleteFixture : SecondScheduleFormACompletion2026 :=
+  { debtorIdentityAndAddressCompleted := true
+    sheriffDistrictCompleted := true
+    provisionalJudgmentDateAndReferenceCompleted := true
+    principalAmountInterestAndTaxedCostsCompleted := true
+    restitutionSecurityAllowanceIncluded := true
+    paymentConditionalOnSufficientSecurityIncluded := true
+    writReturnInstructionIncluded := true
+    registrarAndAttorneyDetailsCompleted := true }
+
+theorem second_schedule_form_a_accepts_complete_provisional_sentence_writ :
+    ValidSecondScheduleFormACompletion2026 secondScheduleFormACompleteFixture = true := by decide
+
+theorem second_schedule_form_a_rejects_missing_restitution_security_condition :
+    ValidSecondScheduleFormACompletion2026
+      { secondScheduleFormACompleteFixture with
+        paymentConditionalOnSufficientSecurityIncluded := false } = false := by decide
+
+structure SecondScheduleFormBCompletion2026 where
+  immovablePropertyDescriptionCompleted : Bool
+  specialExecutableOrderAndDateCompleted : Bool
+  sheriffDistrictCompleted : Bool
+  principalAmountInterestAndCostsCompleted : Bool
+  restitutionSecurityAllowanceIncluded : Bool
+  paymentConditionalOnSufficientSecurityIncluded : Bool
+  writReturnInstructionIncluded : Bool
+  registrarAndAttorneyDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormBCompletion2026 (a : SecondScheduleFormBCompletion2026) : Bool :=
+  a.immovablePropertyDescriptionCompleted &&
+  a.specialExecutableOrderAndDateCompleted &&
+  a.sheriffDistrictCompleted &&
+  a.principalAmountInterestAndCostsCompleted &&
+  a.restitutionSecurityAllowanceIncluded &&
+  a.paymentConditionalOnSufficientSecurityIncluded &&
+  a.writReturnInstructionIncluded &&
+  a.registrarAndAttorneyDetailsCompleted
+
+def secondScheduleFormBCompleteFixture : SecondScheduleFormBCompletion2026 :=
+  { immovablePropertyDescriptionCompleted := true
+    specialExecutableOrderAndDateCompleted := true
+    sheriffDistrictCompleted := true
+    principalAmountInterestAndCostsCompleted := true
+    restitutionSecurityAllowanceIncluded := true
+    paymentConditionalOnSufficientSecurityIncluded := true
+    writReturnInstructionIncluded := true
+    registrarAndAttorneyDetailsCompleted := true }
+
+theorem second_schedule_form_b_accepts_complete_immovable_writ :
+    ValidSecondScheduleFormBCompletion2026 secondScheduleFormBCompleteFixture = true := by decide
+
+theorem second_schedule_form_b_rejects_missing_special_executable_order :
+    ValidSecondScheduleFormBCompletion2026
+      { secondScheduleFormBCompleteFixture with
+        specialExecutableOrderAndDateCompleted := false } = false := by decide
+
+structure SecondScheduleFormCDeRestituendoBond2026 where
+  provisionalJudgmentAndLevyDetailsCompleted : Bool
+  amountSecuredForRestitutionCompleted : Bool
+  principalSuretyAndDefendantIdentified : Bool
+  reversalRestitutionConditionIncluded : Bool
+  nullityOnConfirmationOrNoAppearanceConditionIncluded : Bool
+  appearanceDeadlineMonths : Nat
+  bondDateAndWitnessesCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormCDeRestituendoBond2026
+    (a : SecondScheduleFormCDeRestituendoBond2026) : Bool :=
+  a.provisionalJudgmentAndLevyDetailsCompleted &&
+  a.amountSecuredForRestitutionCompleted &&
+  a.principalSuretyAndDefendantIdentified &&
+  a.reversalRestitutionConditionIncluded &&
+  a.nullityOnConfirmationOrNoAppearanceConditionIncluded &&
+  decide (a.appearanceDeadlineMonths = 2) &&
+  a.bondDateAndWitnessesCompleted
+
+def secondScheduleFormCCompleteFixture : SecondScheduleFormCDeRestituendoBond2026 :=
+  { provisionalJudgmentAndLevyDetailsCompleted := true
+    amountSecuredForRestitutionCompleted := true
+    principalSuretyAndDefendantIdentified := true
+    reversalRestitutionConditionIncluded := true
+    nullityOnConfirmationOrNoAppearanceConditionIncluded := true
+    appearanceDeadlineMonths := 2
+    bondDateAndWitnessesCompleted := true }
+
+theorem second_schedule_form_c_accepts_two_month_appearance_condition :
+    ValidSecondScheduleFormCDeRestituendoBond2026 secondScheduleFormCCompleteFixture = true := by decide
+
+theorem second_schedule_form_c_rejects_wrong_appearance_period :
+    ValidSecondScheduleFormCDeRestituendoBond2026
+      { secondScheduleFormCCompleteFixture with appearanceDeadlineMonths := 3 } = false := by decide
+
+theorem second_schedule_form_c_rejects_missing_reversal_condition :
+    ValidSecondScheduleFormCDeRestituendoBond2026
+      { secondScheduleFormCCompleteFixture with
+        reversalRestitutionConditionIncluded := false } = false := by decide
+
+structure SecondScheduleFormEjectmentWrit2026 where
+  orderCourtAndDateCompleted : Bool
+  plaintiffAndDefendantIdentityAndAddressesCompleted : Bool
+  premisesDescriptionCompleted : Bool
+  ejectmentOfDefendantAndPersonsClaimingThroughIncluded : Bool
+  peaceableEntryDirectionIncluded : Bool
+  dateRegistrarAndAttorneyDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormEjectmentWrit2026 (a : SecondScheduleFormEjectmentWrit2026) : Bool :=
+  a.orderCourtAndDateCompleted &&
+  a.plaintiffAndDefendantIdentityAndAddressesCompleted &&
+  a.premisesDescriptionCompleted &&
+  a.ejectmentOfDefendantAndPersonsClaimingThroughIncluded &&
+  a.peaceableEntryDirectionIncluded &&
+  a.dateRegistrarAndAttorneyDetailsCompleted
+
+def secondScheduleFormEjectmentCompleteFixture : SecondScheduleFormEjectmentWrit2026 :=
+  { orderCourtAndDateCompleted := true
+    plaintiffAndDefendantIdentityAndAddressesCompleted := true
+    premisesDescriptionCompleted := true
+    ejectmentOfDefendantAndPersonsClaimingThroughIncluded := true
+    peaceableEntryDirectionIncluded := true
+    dateRegistrarAndAttorneyDetailsCompleted := true }
+
+theorem second_schedule_form_e_accepts_complete_ejectment_writ :
+    ValidSecondScheduleFormEjectmentWrit2026 secondScheduleFormEjectmentCompleteFixture = true := by decide
+
+theorem second_schedule_form_e_rejects_missing_premises :
+    ValidSecondScheduleFormEjectmentWrit2026
+      { secondScheduleFormEjectmentCompleteFixture with premisesDescriptionCompleted := false } = false := by decide
+
+structure SecondScheduleFormFContemptCommitment2026 where
+  underlyingOrderAndDateCompleted : Bool
+  contemptDecreeAndOmissionParticularsCompleted : Bool
+  respondentIdentityAndProvinceCompleted : Bool
+  detentionPeriodCompleted : Bool
+  certifiedWritAndPrisonCustodyInstructionsIncluded : Bool
+  returnWritInstructionIncluded : Bool
+  registrarAndAttorneyDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormFContemptCommitment2026
+    (a : SecondScheduleFormFContemptCommitment2026) : Bool :=
+  a.underlyingOrderAndDateCompleted &&
+  a.contemptDecreeAndOmissionParticularsCompleted &&
+  a.respondentIdentityAndProvinceCompleted &&
+  a.detentionPeriodCompleted &&
+  a.certifiedWritAndPrisonCustodyInstructionsIncluded &&
+  a.returnWritInstructionIncluded &&
+  a.registrarAndAttorneyDetailsCompleted
+
+def secondScheduleFormFCompleteFixture : SecondScheduleFormFContemptCommitment2026 :=
+  { underlyingOrderAndDateCompleted := true
+    contemptDecreeAndOmissionParticularsCompleted := true
+    respondentIdentityAndProvinceCompleted := true
+    detentionPeriodCompleted := true
+    certifiedWritAndPrisonCustodyInstructionsIncluded := true
+    returnWritInstructionIncluded := true
+    registrarAndAttorneyDetailsCompleted := true }
+
+theorem second_schedule_form_f_accepts_complete_commitment_writ :
+    ValidSecondScheduleFormFContemptCommitment2026 secondScheduleFormFCompleteFixture = true := by decide
+
+theorem second_schedule_form_f_rejects_missing_contempt_omission :
+    ValidSecondScheduleFormFContemptCommitment2026
+      { secondScheduleFormFCompleteFixture with
+        contemptDecreeAndOmissionParticularsCompleted := false } = false := by decide
+
+structure SecondScheduleFormHAttachmentJurisdiction2026 where
+  courtOrderAndDateCompleted : Bool
+  propertyAndCurrentLocationCompleted : Bool
+  respondentIdentityAndAddressCompleted : Bool
+  causeOfActionCompleted : Bool
+  attachmentForJurisdictionDirectionIncluded : Bool
+  writReturnInstructionIncluded : Bool
+  warningThatOrderAloneIsInsufficientIncluded : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormHAttachmentJurisdiction2026
+    (a : SecondScheduleFormHAttachmentJurisdiction2026) : Bool :=
+  a.courtOrderAndDateCompleted &&
+  a.propertyAndCurrentLocationCompleted &&
+  a.respondentIdentityAndAddressCompleted &&
+  a.causeOfActionCompleted &&
+  a.attachmentForJurisdictionDirectionIncluded &&
+  a.writReturnInstructionIncluded &&
+  a.warningThatOrderAloneIsInsufficientIncluded
+
+def secondScheduleFormHCompleteFixture : SecondScheduleFormHAttachmentJurisdiction2026 :=
+  { courtOrderAndDateCompleted := true
+    propertyAndCurrentLocationCompleted := true
+    respondentIdentityAndAddressCompleted := true
+    causeOfActionCompleted := true
+    attachmentForJurisdictionDirectionIncluded := true
+    writReturnInstructionIncluded := true
+    warningThatOrderAloneIsInsufficientIncluded := true }
+
+theorem second_schedule_form_h_accepts_attachment_writ :
+    ValidSecondScheduleFormHAttachmentJurisdiction2026 secondScheduleFormHCompleteFixture = true := by decide
+
+theorem second_schedule_form_h_rejects_missing_writ_warning :
+    ValidSecondScheduleFormHAttachmentJurisdiction2026
+      { secondScheduleFormHCompleteFixture with
+        warningThatOrderAloneIsInsufficientIncluded := false } = false := by decide
+
+structure SecondScheduleFormIAuthentication2026 where
+  registrarIdentityAndDivisionCompleted : Bool
+  notaryOrAttorneyIdentityCompleted : Bool
+  annexedDocumentMarkedA : Bool
+  professionalStatusAndSignatureCertified : Bool
+  datePlaceSealAndRegistrarSignatureCompleted : Bool
+  commissionerForOathsQualificationApplies : Bool
+  commissionerForOathsClauseIncludedWhenApplicable : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormIAuthentication2026
+    (a : SecondScheduleFormIAuthentication2026) : Bool :=
+  a.registrarIdentityAndDivisionCompleted &&
+  a.notaryOrAttorneyIdentityCompleted &&
+  a.annexedDocumentMarkedA &&
+  a.professionalStatusAndSignatureCertified &&
+  a.datePlaceSealAndRegistrarSignatureCompleted &&
+  (!a.commissionerForOathsQualificationApplies ||
+    a.commissionerForOathsClauseIncludedWhenApplicable)
+
+def secondScheduleFormICompleteFixture : SecondScheduleFormIAuthentication2026 :=
+  { registrarIdentityAndDivisionCompleted := true
+    notaryOrAttorneyIdentityCompleted := true
+    annexedDocumentMarkedA := true
+    professionalStatusAndSignatureCertified := true
+    datePlaceSealAndRegistrarSignatureCompleted := true
+    commissionerForOathsQualificationApplies := false
+    commissionerForOathsClauseIncludedWhenApplicable := false }
+
+theorem second_schedule_form_i_accepts_authentication_certificate :
+    ValidSecondScheduleFormIAuthentication2026 secondScheduleFormICompleteFixture = true := by decide
+
+theorem second_schedule_form_i_requires_commissioner_clause_when_applicable :
+    ValidSecondScheduleFormIAuthentication2026
+      { secondScheduleFormICompleteFixture with
+        commissionerForOathsQualificationApplies := true } = false := by decide
+
+theorem second_schedule_form_i_accepts_commissioner_clause_when_applicable :
+    ValidSecondScheduleFormIAuthentication2026
+      { secondScheduleFormICompleteFixture with
+        commissionerForOathsQualificationApplies := true
+        commissionerForOathsClauseIncludedWhenApplicable := true } = true := by decide
+
+structure SecondScheduleFormJForeignServiceCertificate2026 where
+  originalRequestAndOriginatingAuthorityIdentified : Bool
+  originatingProcessAttached : Bool
+  proofOfServiceAndVerificationCertificateAttached : Bool
+  complianceWithDivisionPracticeCertified : Bool
+  taxingOfficerCertifiedServiceCostCompleted : Bool
+  registrarDatePlaceSealAndSignatureCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormJForeignServiceCertificate2026
+    (a : SecondScheduleFormJForeignServiceCertificate2026) : Bool :=
+  a.originalRequestAndOriginatingAuthorityIdentified &&
+  a.originatingProcessAttached &&
+  a.proofOfServiceAndVerificationCertificateAttached &&
+  a.complianceWithDivisionPracticeCertified &&
+  a.taxingOfficerCertifiedServiceCostCompleted &&
+  a.registrarDatePlaceSealAndSignatureCompleted
+
+def secondScheduleFormJCompleteFixture : SecondScheduleFormJForeignServiceCertificate2026 :=
+  { originalRequestAndOriginatingAuthorityIdentified := true
+    originatingProcessAttached := true
+    proofOfServiceAndVerificationCertificateAttached := true
+    complianceWithDivisionPracticeCertified := true
+    taxingOfficerCertifiedServiceCostCompleted := true
+    registrarDatePlaceSealAndSignatureCompleted := true }
+
+theorem second_schedule_form_j_accepts_complete_foreign_service_certificate :
+    ValidSecondScheduleFormJForeignServiceCertificate2026 secondScheduleFormJCompleteFixture = true := by decide
+
+theorem second_schedule_form_j_rejects_missing_proof_of_service :
+    ValidSecondScheduleFormJForeignServiceCertificate2026
+      { secondScheduleFormJCompleteFixture with
+        proofOfServiceAndVerificationCertificateAttached := false } = false := by decide
+
 end SouthAfricanUniformRules
