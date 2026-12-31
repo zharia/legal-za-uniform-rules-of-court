@@ -195,3 +195,10 @@ The ten-day interval is not calculated from a service date, and extension/condon
 Added an event-sequence model for the substituted Form 26: ten days to inspect the bill, followed by a separate ten-day period to oppose after inspection expires. An opposition must identify the challenged items and briefly state reasons; an unopposed bill may proceed without further notice only after both periods expire.
 
 The model does not resolve service-date arithmetic, calendar-day/court-day treatment, weekend extensions or judicial relief. Full primary page-image proof and independent review remain outstanding. The eight-module Lean build passed in [run #1459](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022507745); Pages provenance/site checks passed in [run #2860](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022618769). M5 remains Partial.
+
+
+## M5/M4 correction — Form 26 Rule 70(3B) date resolution — 31 December 2026
+
+The Form 26 model now uses Rule 1's default court-day unit for unqualified "days" and Rule 70(3B)(b)'s express 16 December–15 January exclusion for both the inspection and opposition periods. The explicit Rule 70 year-end date set is combined with the South African court-day/public-holiday calendar. Regression examples resolve a 10 December 2026 notice to an inspection expiry of 26 January 2027 and a subsequent opposition expiry of 9 February 2027. The Form 26 crosswalk now identifies Rule 70(3B); Form 27 remains associated with Rule 41A.
+
+This corrects the earlier milestone note that date computation was open. Court-ordered variation and condonation remain outside this model. The new Lean build is pending.
