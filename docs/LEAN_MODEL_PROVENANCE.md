@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4261 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4274 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 305 |
+| lean/ScheduleFormCatalogue.lean | 318 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5701,3 +5701,22 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form20_immovable_attachment_writ_rejects_missing_prior_writ_return (L2627)
 - theorem form20_immovable_attachment_writ_rejects_missing_property_description (L2632)
 **Proof boundary:** Form 16 checks witness, appearance, production/privilege instructions and the printed non-attendance warning. Form 18 checks the debtor, district, judgment amount/interest/costs, attachment/public-auction direction and payment/return instructions. Form 19 checks the writ/attached goods, debtor/surety, undertaking to preserve and produce the goods, estimated value, execution and conditional assignment/witness details. Form 20 checks the prior movable-writ return, judgment/costs, property description, sheriff district and Rule 45 proceeds direction. These are document-completion checks only; they do not certify the underlying writ, privilege claim, execution prerequisites or sale.
+
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Forms 20A and 21A — immovable-execution notices
+**Declarations:** 13  
+**Rule/source references:** [Forms 20A and 21A, GN R.1272/2017 working transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) — Gazette pp. 39–42; Form 20A reproduces Rule 46(8)(a)(iii), and Form 21A identifies Rule 46(11)(a).
+- structure Form20ANoticeOfAttachmentCompletion2026 (L2644)
+- def ValidForm20ANoticeOfAttachmentCompletion2026 (L2655)
+- def form20ANoticeOfAttachmentCompleteFixture (L2666)
+- theorem form20a_notice_accepts_complete_attachment_notice (L2676)
+- theorem form20a_notice_rejects_missing_inventory (L2679)
+- theorem form20a_notice_rejects_missing_twenty_five_day_rule_notice (L2683)
+- structure Form21ACancellationNoticeCompletion2026 (L2688)
+- def ValidForm21ACancellationNoticeCompletion2026 (L2701)
+- def form21ACancellationNoticeCompleteFixture (L2714)
+- theorem form21a_cancellation_notice_accepts_report_and_requested_relief (L2726)
+- theorem form21a_cancellation_notice_rejects_missing_sheriff_report (L2729)
+- theorem form21a_cancellation_notice_rejects_missing_sale_date (L2733)
+- theorem form21a_cancellation_notice_rejects_missing_purchaser_service_details (L2737)
+**Proof boundary:** Form 20A checks parties, sheriff recipient, attached inventory, warrant/attachment statement, amount/costs, the printed 25-day further-conditions notice, execution-creditor preparation statement and sheriff signature/date. Form 21A checks the parties, property and auction date, judge-in-chambers cancellation/further-sale relief, attached sheriff report, sheriff particulars, and registrar/purchaser service details. These are form-completion checks; no conclusion is drawn that Rule 46 attachment or cancellation prerequisites are met.
