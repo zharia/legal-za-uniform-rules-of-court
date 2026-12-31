@@ -2447,36 +2447,28 @@ example : ValidRule49ReasonsRequest2026
     { courtDeclaredReasonsFurnishedOnApplication := True
       applicationForReasonsDelivered := False
       daysFromOrderToReasonsRequest := 99
-      rule27Condonation := { applicationOnNotice := False
-        goodCauseShown := False
-        courtGrantsRelief := False } } := by
+      rule27Condonation := { applicationOnNotice := False, goodCauseShown := False, courtGrantsRelief := False } } := by
   simp [ValidRule49ReasonsRequest2026]
 
 example : ValidRule49ReasonsRequest2026
     { courtDeclaredReasonsFurnishedOnApplication := True
       applicationForReasonsDelivered := True
       daysFromOrderToReasonsRequest := 10
-      rule27Condonation := { applicationOnNotice := False
-        goodCauseShown := False
-        courtGrantsRelief := False } } := by
+      rule27Condonation := { applicationOnNotice := False, goodCauseShown := False, courtGrantsRelief := False } } := by
   simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
 
 example : ¬ ValidRule49ReasonsRequest2026
     { courtDeclaredReasonsFurnishedOnApplication := True
       applicationForReasonsDelivered := True
       daysFromOrderToReasonsRequest := 11
-      rule27Condonation := { applicationOnNotice := False
-        goodCauseShown := False
-        courtGrantsRelief := False } } := by
+      rule27Condonation := { applicationOnNotice := False, goodCauseShown := False, courtGrantsRelief := False } } := by
   simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
 
 example : ValidRule49ReasonsRequest2026
     { courtDeclaredReasonsFurnishedOnApplication := True
       applicationForReasonsDelivered := True
       daysFromOrderToReasonsRequest := 11
-      rule27Condonation := { applicationOnNotice := True
-        goodCauseShown := True
-        courtGrantsRelief := True } } := by
+      rule27Condonation := { applicationOnNotice := True, goodCauseShown := True, courtGrantsRelief := True } } := by
   simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
 
 theorem rule49_reasons_request_deadline_is_ten_court_days :
