@@ -3593,7 +3593,8 @@ theorem second_schedule_form_d_requires_details_when_encumbrances_exist :
 theorem second_schedule_form_d_accepts_listed_encumbrances :
     ValidSecondScheduleFormDOwnershipCertificate2026
       { secondScheduleFormDOwnershipCertificateCompleteFixture with
-
+        encumbrancesExist := true
+        encumbranceDetailsCompleted := true } = true := by decide
 
 theorem second_schedule_form_d_rejects_missing_deed_registration_details :
     ValidSecondScheduleFormDOwnershipCertificate2026
