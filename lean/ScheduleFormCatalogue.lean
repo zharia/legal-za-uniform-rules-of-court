@@ -3745,4 +3745,90 @@ theorem second_schedule_form_d_rejects_missing_group_areas_status :
       { secondScheduleFormDOwnershipCertificateCompleteFixture with
         groupAreasStatusCompleted := false } = false := by decide
 
+
+/-! ## Form 21 — typed financial and conditional amount fields
+
+Amounts are represented in integer cents; percentage/rate fields use explicit
+integer units. The source leaves the guarantee-delivery period blank, so the
+model requires a populated positive value but does not prescribe one. It does
+not impose a rounding rule for calculating ten per cent of the purchase price:
+the Gazette does not state one. -/
+
+structure Form21TypedFinancialTerms2024 where
+  purchasePriceCents : Nat
+  depositPaidCents : Nat
+  depositPercentage : Nat
+  guaranteeDeliveryPeriodDays : Nat
+  municipalChargesCents : Option Nat
+  bodyCorporateOrAssociationLeviesApplicable : Bool
+  bodyCorporateOrAssociationLeviesCents : Option Nat
+  transferCostsCents : Nat
+  purchaserAlreadyInPossession : Bool
+  occupationalRentalCentsPerMonth : Option Nat
+  transferDelayedByPurchaser : Bool
+  delayInterestBasisPointsPerAnnum : Option Nat
+  deriving DecidableEq, Repr
+
+def ValidForm21TypedFinancialTerms2024
+    (a : Form21TypedFinancialTerms2024) : Bool :=
+  decide (0 < a.purchasePriceCents) &&
+  decide (0 < a.depositPaidCents) &&
+  decide (a.depositPercentage = 10) &&
+  decide (0 < a.guaranteeDeliveryPeriodDays) &&
+  a.municipalChargesCents.isSome &&
+  (!a.bodyCorporateOrAssociationLeviesApplicable ||
+    a.bodyCorporateOrAssociationLeviesCents.isSome) &&
+  decide (0 < a.transferCostsCents) &&
+  (!a.purchaserAlreadyInPossession ||
+    a.occupationalRentalCentsPerMonth.isSome) &&
+  (!a.transferDelayedByPurchaser ||
+    a.delayInterestBasisPointsPerAnnum.isSome)
+
+def form21TypedFinancialTermsCompleteFixture : Form21TypedFinancialTerms2024 :=
+  { purchasePriceCents := 10000000
+    depositPaidCents := 1000000
+    depositPercentage := 10
+    guaranteeDeliveryPeriodDays := 14
+    municipalChargesCents := some 0
+    bodyCorporateOrAssociationLeviesApplicable := false
+    bodyCorporateOrAssociationLeviesCents := none
+    transferCostsCents := 250000
+    purchaserAlreadyInPossession := false
+    occupationalRentalCentsPerMonth := none
+    transferDelayedByPurchaser := false
+    delayInterestBasisPointsPerAnnum := none }
+
+theorem form21_typed_financial_terms_accepts_completed_conditional_amounts :
+    ValidForm21TypedFinancialTerms2024
+      form21TypedFinancialTermsCompleteFixture = true := by decide
+
+theorem form21_typed_financial_terms_accepts_zero_municipal_balance :
+    ValidForm21TypedFinancialTerms2024
+      { form21TypedFinancialTermsCompleteFixture with
+        municipalChargesCents := some 0 } = true := by decide
+
+theorem form21_typed_financial_terms_requires_applicable_association_levy_amount :
+    ValidForm21TypedFinancialTerms2024
+      { form21TypedFinancialTermsCompleteFixture with
+        bodyCorporateOrAssociationLeviesApplicable := true
+        bodyCorporateOrAssociationLeviesCents := none } = false := by decide
+
+theorem form21_typed_financial_terms_requires_rental_if_already_in_possession :
+    ValidForm21TypedFinancialTerms2024
+      { form21TypedFinancialTermsCompleteFixture with
+        purchaserAlreadyInPossession := true
+        occupationalRentalCentsPerMonth := none } = false := by decide
+
+theorem form21_typed_financial_terms_requires_interest_if_purchaser_delays_transfer :
+    ValidForm21TypedFinancialTerms2024
+      { form21TypedFinancialTermsCompleteFixture with
+        transferDelayedByPurchaser := true
+        delayInterestBasisPointsPerAnnum := none } = false := by decide
+
+theorem form21_typed_financial_terms_rejects_zero_guarantee_period :
+    ValidForm21TypedFinancialTerms2024
+      { form21TypedFinancialTermsCompleteFixture with
+        guaranteeDeliveryPeriodDays := 0 } = false := by decide
+
+
 end SouthAfricanUniformRules
