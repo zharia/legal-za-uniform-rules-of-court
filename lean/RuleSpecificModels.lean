@@ -12032,15 +12032,22 @@ structure Rule33DecisionConsequences where
   directionsForRemainingIssuesGiven : Prop
 
 def Rule33DecisionConsequencesCompliant (d : Rule33DecisionConsequences) : Prop :=
-  d.questionDetermined →
-    (d.appropriateJudgmentGiven ∧ d.directionsForRemainingIssuesGiven)
+  (d.appropriateJudgmentGiven → d.questionDetermined) ∧
+    (d.directionsForRemainingIssuesGiven → d.questionDetermined)
 
-theorem rule33_decision_may_be_followed_by_judgment_and_remaining_issue_directions
+theorem rule33_appropriate_judgment_requires_decided_question
     (d : Rule33DecisionConsequences)
     (h : Rule33DecisionConsequencesCompliant d)
-    (hdecided : d.questionDetermined) :
-    d.appropriateJudgmentGiven ∧ d.directionsForRemainingIssuesGiven :=
-  h hdecided
+    (hjudgment : d.appropriateJudgmentGiven) :
+    d.questionDetermined :=
+  h.1 hjudgment
+
+theorem rule33_remaining_issue_directions_require_decided_question
+    (d : Rule33DecisionConsequences)
+    (h : Rule33DecisionConsequencesCompliant d)
+    (hdirections : d.directionsForRemainingIssuesGiven) :
+    d.questionDetermined :=
+  h.2 hdirections
 
 structure Rule33AgreedLawQuestion where
   questionIsOfLaw : Prop
@@ -12048,17 +12055,37 @@ structure Rule33AgreedLawQuestion where
   factsAdmittedAndRecordedAtTrial : Prop
   judgmentGivenWithoutEvidence : Prop
 
-def Rule33AgreedLawQuestionCompliant (q : Rule33AgreedLawQuestion) : Prop :=
-  (q.questionIsOfLaw ∧ q.partiesAgreeOnFacts) →
-    (q.factsAdmittedAndRecordedAtTrial ∧ q.judgmentGivenWithoutEvidence)
+structure Rule33SpecialCaseHearing where
+  hearingUnderRule33 : Prop
+  courtOrPartiesReferToWholeContentsOfAnnexedDocuments : Prop
+  courtDrawsInferenceFromFactsOrDocuments : Prop
+  inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial : Prop
 
-theorem rule33_agreed_facts_on_question_of_law_allow_judgment_without_evidence
+def Rule33SpecialCaseHearingCompliant (h : Rule33SpecialCaseHearing) : Prop :=
+  h.courtDrawsInferenceFromFactsOrDocuments →
+    h.inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial
+
+def Rule33AgreedLawQuestionCompliant (q : Rule33AgreedLawQuestion) : Prop :=
+  (q.factsAdmittedAndRecordedAtTrial →
+    (q.questionIsOfLaw ∧ q.partiesAgreeOnFacts)) ∧
+  (q.judgmentGivenWithoutEvidence →
+    (q.questionIsOfLaw ∧ q.partiesAgreeOnFacts ∧
+      q.factsAdmittedAndRecordedAtTrial))
+
+theorem rule33_facts_admitted_at_trial_require_agreed_question_of_law
     (q : Rule33AgreedLawQuestion)
     (h : Rule33AgreedLawQuestionCompliant q)
-    (hlaw : q.questionIsOfLaw)
-    (hfacts : q.partiesAgreeOnFacts) :
-    q.factsAdmittedAndRecordedAtTrial ∧ q.judgmentGivenWithoutEvidence :=
-  h ⟨hlaw, hfacts⟩
+    (hadmitted : q.factsAdmittedAndRecordedAtTrial) :
+    q.questionIsOfLaw ∧ q.partiesAgreeOnFacts :=
+  h.1 hadmitted
+
+theorem rule33_judgment_without_evidence_requires_agreed_facts_admitted_at_trial
+    (q : Rule33AgreedLawQuestion)
+    (h : Rule33AgreedLawQuestionCompliant q)
+    (hjudgment : q.judgmentGivenWithoutEvidence) :
+    q.questionIsOfLaw ∧ q.partiesAgreeOnFacts ∧
+      q.factsAdmittedAndRecordedAtTrial :=
+  h.2 hjudgment
 
 theorem rule33_special_case_requires_agreed_facts_and_questions_of_law
     (s : Rule33SpecialCase)
@@ -38258,5 +38285,90 @@ example : ¬ Rule33SpecialCaseCompliant
       courtRequiresProofOfTruthForThatParty := False
       proofOfTruthSupplied := False } := by
   simp [Rule33SpecialCaseCompliant]
+
+
+/-! Rule 33(3), (5) and (6): discretionary consequences remain optional.
+    The model constrains the legal basis only when the court exercises a
+    particular power; it does not compel every permitted consequence. -/
+
+example : Rule33SpecialCaseHearingCompliant
+    { hearingUnderRule33 := True
+      courtOrPartiesReferToWholeContentsOfAnnexedDocuments := False
+      courtDrawsInferenceFromFactsOrDocuments := False
+      inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := False } := by
+  simp [Rule33SpecialCaseHearingCompliant]
+
+example : Rule33SpecialCaseHearingCompliant
+    { hearingUnderRule33 := True
+      courtOrPartiesReferToWholeContentsOfAnnexedDocuments := True
+      courtDrawsInferenceFromFactsOrDocuments := True
+      inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := True } := by
+  simp [Rule33SpecialCaseHearingCompliant]
+
+example : ¬ Rule33SpecialCaseHearingCompliant
+    { hearingUnderRule33 := True
+      courtOrPartiesReferToWholeContentsOfAnnexedDocuments := True
+      courtDrawsInferenceFromFactsOrDocuments := True
+      inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := False } := by
+  simp [Rule33SpecialCaseHearingCompliant]
+
+example : Rule33DecisionConsequencesCompliant
+    { questionDetermined := True
+      appropriateJudgmentGiven := False
+      directionsForRemainingIssuesGiven := False } := by
+  simp [Rule33DecisionConsequencesCompliant]
+
+example : Rule33DecisionConsequencesCompliant
+    { questionDetermined := True
+      appropriateJudgmentGiven := True
+      directionsForRemainingIssuesGiven := False } := by
+  simp [Rule33DecisionConsequencesCompliant]
+
+example : Rule33DecisionConsequencesCompliant
+    { questionDetermined := True
+      appropriateJudgmentGiven := False
+      directionsForRemainingIssuesGiven := True } := by
+  simp [Rule33DecisionConsequencesCompliant]
+
+example : ¬ Rule33DecisionConsequencesCompliant
+    { questionDetermined := False
+      appropriateJudgmentGiven := True
+      directionsForRemainingIssuesGiven := False } := by
+  simp [Rule33DecisionConsequencesCompliant]
+
+example : Rule33AgreedLawQuestionCompliant
+    { questionIsOfLaw := True
+      partiesAgreeOnFacts := True
+      factsAdmittedAndRecordedAtTrial := False
+      judgmentGivenWithoutEvidence := False } := by
+  simp [Rule33AgreedLawQuestionCompliant]
+
+example : Rule33AgreedLawQuestionCompliant
+    { questionIsOfLaw := True
+      partiesAgreeOnFacts := True
+      factsAdmittedAndRecordedAtTrial := True
+      judgmentGivenWithoutEvidence := False } := by
+  simp [Rule33AgreedLawQuestionCompliant]
+
+example : Rule33AgreedLawQuestionCompliant
+    { questionIsOfLaw := True
+      partiesAgreeOnFacts := True
+      factsAdmittedAndRecordedAtTrial := True
+      judgmentGivenWithoutEvidence := True } := by
+  simp [Rule33AgreedLawQuestionCompliant]
+
+example : ¬ Rule33AgreedLawQuestionCompliant
+    { questionIsOfLaw := True
+      partiesAgreeOnFacts := False
+      factsAdmittedAndRecordedAtTrial := True
+      judgmentGivenWithoutEvidence := False } := by
+  simp [Rule33AgreedLawQuestionCompliant]
+
+example : ¬ Rule33AgreedLawQuestionCompliant
+    { questionIsOfLaw := True
+      partiesAgreeOnFacts := True
+      factsAdmittedAndRecordedAtTrial := False
+      judgmentGivenWithoutEvidence := True } := by
+  simp [Rule33AgreedLawQuestionCompliant]
 
 end SouthAfricanUniformRules
