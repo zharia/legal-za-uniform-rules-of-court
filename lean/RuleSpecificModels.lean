@@ -13457,6 +13457,386 @@ example : ¬ Rule43VariationPermitted
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
   simp [Rule43VariationPermitted]
 
+/-! Integrated adversarial regression batch for Rules 30, 30A, 31 and 32.
+    These witnesses exercise the existing canonical predicates rather than
+    introducing parallel models. -/
+
+example : Rule30ApplicationAdmissible rule30RemedyFixture := by
+  simp [Rule30ApplicationAdmissible, rule30RemedyFixture,
+    ValidRule30ChallengeDates]
+
+example : ¬ Rule30ApplicationAdmissible
+    { rule30RemedyFixture with
+      challengeDates := { rule30RemedyFixture.challengeDates with
+        applicantTookKnowingFurtherStep := true } } := by
+  simp [Rule30ApplicationAdmissible, rule30RemedyFixture,
+    ValidRule30ChallengeDates]
+
+example : Rule30FurtherStepProhibited
+    { rule30RemedyFixture with
+      courtOrderNotYetCompliedWith := True
+      furtherStepTakenBeforeCompliance := True
+      applicationForExtensionToComply := True
+      extensionApplicationIsOnlyFurtherStep := True } := by
+  simp [Rule30FurtherStepProhibited, rule30RemedyFixture]
+
+example : ¬ Rule30FurtherStepProhibited
+    { rule30RemedyFixture with
+      courtOrderNotYetCompliedWith := True
+      furtherStepTakenBeforeCompliance := True
+      applicationForExtensionToComply := False
+      extensionApplicationIsOnlyFurtherStep := False } := by
+  simp [Rule30FurtherStepProhibited, rule30RemedyFixture]
+
+example : Rule30ANoticeAndApplicationPermitted
+    { defaultUnderRulesOrRequestOrNotice := True
+      defaultUnderCourtOrderOrDirection := False
+      defaultInRule37AJudicialCaseManagement := False
+      otherPartyDeliversNoticeOfIntendedApplication := True
+      tenDaysAfterDeliveryElapsed := True
+      defaultRemainsUnremedied := True
+      applicationOnNoticeToCourt := True
+      courtOrdersCompliance := True
+      courtStrikesClaimOrDefence := False
+      courtMakesOtherFitOrder := False } := by
+  simp [Rule30ANoticeAndApplicationPermitted, Rule30AQualifyingDefault]
+
+example : Rule30ANoticeAndApplicationPermitted
+    { defaultUnderRulesOrRequestOrNotice := False
+      defaultUnderCourtOrderOrDirection := True
+      defaultInRule37AJudicialCaseManagement := False
+      otherPartyDeliversNoticeOfIntendedApplication := True
+      tenDaysAfterDeliveryElapsed := True
+      defaultRemainsUnremedied := True
+      applicationOnNoticeToCourt := True
+      courtOrdersCompliance := False
+      courtStrikesClaimOrDefence := True
+      courtMakesOtherFitOrder := False } := by
+  simp [Rule30ANoticeAndApplicationPermitted, Rule30AQualifyingDefault]
+
+example : Rule30ANoticeAndApplicationPermitted
+    { defaultUnderRulesOrRequestOrNotice := False
+      defaultUnderCourtOrderOrDirection := False
+      defaultInRule37AJudicialCaseManagement := True
+      otherPartyDeliversNoticeOfIntendedApplication := True
+      tenDaysAfterDeliveryElapsed := True
+      defaultRemainsUnremedied := True
+      applicationOnNoticeToCourt := True
+      courtOrdersCompliance := False
+      courtStrikesClaimOrDefence := False
+      courtMakesOtherFitOrder := True } := by
+  simp [Rule30ANoticeAndApplicationPermitted, Rule30AQualifyingDefault]
+
+example : ¬ Rule30ANoticeAndApplicationPermitted
+    { defaultUnderRulesOrRequestOrNotice := True
+      defaultUnderCourtOrderOrDirection := False
+      defaultInRule37AJudicialCaseManagement := False
+      otherPartyDeliversNoticeOfIntendedApplication := True
+      tenDaysAfterDeliveryElapsed := False
+      defaultRemainsUnremedied := True
+      applicationOnNoticeToCourt := True
+      courtOrdersCompliance := True
+      courtStrikesClaimOrDefence := False
+      courtMakesOtherFitOrder := False } := by
+  simp [Rule30ANoticeAndApplicationPermitted, Rule30AQualifyingDefault]
+
+example : ¬ Rule30ANoticeAndApplicationPermitted
+    { defaultUnderRulesOrRequestOrNotice := True
+      defaultUnderCourtOrderOrDirection := False
+      defaultInRule37AJudicialCaseManagement := False
+      otherPartyDeliversNoticeOfIntendedApplication := True
+      tenDaysAfterDeliveryElapsed := True
+      defaultRemainsUnremedied := False
+      applicationOnNoticeToCourt := True
+      courtOrdersCompliance := True
+      courtStrikesClaimOrDefence := False
+      courtMakesOtherFitOrder := False } := by
+  simp [Rule30ANoticeAndApplicationPermitted, Rule30AQualifyingDefault]
+
+example : Rule30ACourtRemedies
+    { defaultUnderRulesOrRequestOrNotice := True
+      defaultUnderCourtOrderOrDirection := False
+      defaultInRule37AJudicialCaseManagement := False
+      otherPartyDeliversNoticeOfIntendedApplication := True
+      tenDaysAfterDeliveryElapsed := True
+      defaultRemainsUnremedied := True
+      applicationOnNoticeToCourt := True
+      courtOrdersCompliance := False
+      courtStrikesClaimOrDefence := True
+      courtMakesOtherFitOrder := False } := by
+  simp [Rule30ACourtRemedies]
+
+example : Rule31ConfessionPermitted
+    { claimIsDivorceOrNullityRelief := False
+      defendantConfessesWholeOrPart := True
+      defendantPersonallySignsConfession := True
+      witnessedByDefendantAttorneyNotPlaintiffAttorney := True
+      alternativelyVerifiedByAffidavit := False
+      confessionFurnishedToPlaintiff := True
+      writtenApplicationThroughRegistrarToJudge := True } := by
+  simp [Rule31ConfessionPermitted]
+
+example : Rule31ConfessionPermitted
+    { claimIsDivorceOrNullityRelief := False
+      defendantConfessesWholeOrPart := True
+      defendantPersonallySignsConfession := True
+      witnessedByDefendantAttorneyNotPlaintiffAttorney := False
+      alternativelyVerifiedByAffidavit := True
+      confessionFurnishedToPlaintiff := True
+      writtenApplicationThroughRegistrarToJudge := True } := by
+  simp [Rule31ConfessionPermitted]
+
+example : ¬ Rule31ConfessionPermitted
+    { claimIsDivorceOrNullityRelief := True
+      defendantConfessesWholeOrPart := True
+      defendantPersonallySignsConfession := True
+      witnessedByDefendantAttorneyNotPlaintiffAttorney := True
+      alternativelyVerifiedByAffidavit := False
+      confessionFurnishedToPlaintiff := True
+      writtenApplicationThroughRegistrarToJudge := True } := by
+  simp [Rule31ConfessionPermitted]
+
+example : Rule31ConfessionJudgmentApplication
+    { claimIsDivorceOrNullityRelief := False
+      defendantConfessesWholeOrPart := True
+      defendantPersonallySignsConfession := True
+      witnessedByDefendantAttorneyNotPlaintiffAttorney := True
+      alternativelyVerifiedByAffidavit := False
+      confessionFurnishedToPlaintiff := True
+      writtenApplicationThroughRegistrarToJudge := True } := by
+  simp [Rule31ConfessionJudgmentApplication]
+
+example : Rule31NonLiquidatedDefaultRoute
+    { claimIsNotDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      plaintiffSetsDownForDefaultJudgment := True
+      evidenceHeard := True
+      courtGrantsJudgmentOrOtherOrder := True
+      noticeOfHearingAtLeastFiveDays := True
+      defendantDefaultedInNoticeOfIntentionToDefend := False
+      daysAfterKnowledgeOfJudgment := 20
+      rescissionApplicationOnNoticeToPlaintiff := True
+      goodCauseShown := True
+      courtRescindsJudgment := True } := by
+  simp [Rule31NonLiquidatedDefaultRoute]
+
+example : Rule31DefaultHearingNoticeCompliant
+    { claimIsNotDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      plaintiffSetsDownForDefaultJudgment := True
+      evidenceHeard := True
+      courtGrantsJudgmentOrOtherOrder := True
+      noticeOfHearingAtLeastFiveDays := False
+      defendantDefaultedInNoticeOfIntentionToDefend := True
+      daysAfterKnowledgeOfJudgment := 20
+      rescissionApplicationOnNoticeToPlaintiff := True
+      goodCauseShown := True
+      courtRescindsJudgment := True } := by
+  simp [Rule31DefaultHearingNoticeCompliant]
+
+example : ¬ Rule31DefaultHearingNoticeCompliant
+    { claimIsNotDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      plaintiffSetsDownForDefaultJudgment := True
+      evidenceHeard := True
+      courtGrantsJudgmentOrOtherOrder := True
+      noticeOfHearingAtLeastFiveDays := False
+      defendantDefaultedInNoticeOfIntentionToDefend := False
+      daysAfterKnowledgeOfJudgment := 20
+      rescissionApplicationOnNoticeToPlaintiff := True
+      goodCauseShown := True
+      courtRescindsJudgment := True } := by
+  simp [Rule31DefaultHearingNoticeCompliant]
+
+example : Rule31RescissionWithinTwentyDays
+    { claimIsNotDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      plaintiffSetsDownForDefaultJudgment := True
+      evidenceHeard := True
+      courtGrantsJudgmentOrOtherOrder := True
+      noticeOfHearingAtLeastFiveDays := True
+      defendantDefaultedInNoticeOfIntentionToDefend := False
+      daysAfterKnowledgeOfJudgment := 20
+      rescissionApplicationOnNoticeToPlaintiff := True
+      goodCauseShown := True
+      courtRescindsJudgment := True } := by
+  simp [Rule31RescissionWithinTwentyDays]
+
+example : ¬ Rule31RescissionWithinTwentyDays
+    { claimIsNotDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      plaintiffSetsDownForDefaultJudgment := True
+      evidenceHeard := True
+      courtGrantsJudgmentOrOtherOrder := True
+      noticeOfHearingAtLeastFiveDays := True
+      defendantDefaultedInNoticeOfIntentionToDefend := False
+      daysAfterKnowledgeOfJudgment := 21
+      rescissionApplicationOnNoticeToPlaintiff := True
+      goodCauseShown := True
+      courtRescindsJudgment := True } := by
+  simp [Rule31RescissionWithinTwentyDays]
+
+example : Rule31RegistrarRouteCompliant
+    { everyClaimIsDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      defendantDefaultedInPlea := True
+      writtenApplicationFiledWithRegistrar := True
+      pleaDefaultNoticeAtLeastFiveDays := True
+      residentialPropertySpeciallyExecutable := True
+      registrarRefersResidentialExecutionToCourt := True
+      registrarRecordsJudgmentOrDirection := True
+      registrarGrantsOrRefusesOrPostponesOrRequestsSubmissions := True
+      daysAfterKnowledgeOfRegistrarDecision := 20
+      partyAppliesForReconsideration := True
+      reconsiderationSetDownWithinTwentyDays := True } := by
+  simp [Rule31RegistrarRouteCompliant]
+
+example : ¬ Rule31RegistrarRouteCompliant
+    { everyClaimIsDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      defendantDefaultedInPlea := True
+      writtenApplicationFiledWithRegistrar := True
+      pleaDefaultNoticeAtLeastFiveDays := True
+      residentialPropertySpeciallyExecutable := True
+      registrarRefersResidentialExecutionToCourt := False
+      registrarRecordsJudgmentOrDirection := True
+      registrarGrantsOrRefusesOrPostponesOrRequestsSubmissions := True
+      daysAfterKnowledgeOfRegistrarDecision := 20
+      partyAppliesForReconsideration := True
+      reconsiderationSetDownWithinTwentyDays := True } := by
+  simp [Rule31RegistrarRouteCompliant]
+
+example : Rule31PaidRescissionCompliant
+    { judgmentDebtPaid := True
+      judgmentInterestPaid := True
+      judgmentCostsPaid := True
+      Form2CUsed := True
+      reasonableProofOfPaymentAttached := True
+      servedOnJudgmentCreditor := True
+      daysNoticeExcludingWeekendsAndPublicHolidays := 10
+      proofOfServiceAccompaniesApplication := True } := by
+  simp [Rule31PaidRescissionCompliant]
+
+example : ¬ Rule31PaidRescissionCompliant
+    { judgmentDebtPaid := True
+      judgmentInterestPaid := True
+      judgmentCostsPaid := True
+      Form2CUsed := True
+      reasonableProofOfPaymentAttached := True
+      servedOnJudgmentCreditor := True
+      daysNoticeExcludingWeekendsAndPublicHolidays := 9
+      proofOfServiceAccompaniesApplication := True } := by
+  simp [Rule31PaidRescissionCompliant]
+
+example : Rule32ApplicationCompliant
+    { defendantHasDeliveredPlea := True
+      eligibleClaim := .liquidDocument
+      noticeAndAffidavitWithinFifteenDaysOfPlea := True
+      deponentCanSwearPositivelyToFacts := True
+      causeOfActionAndAmountVerified := True
+      pointOfLawAndSupportingFactsIdentified := True
+      explainsWhyDefenceRaisesNoIssueForTrial := True
+      interestOrCostsClaimed := True
+      associatedInterestAndCostsIncluded := True
+      liquidDocumentClaim := True
+      liquidDocumentCopyAnnexed := True
+      hearingAtLeastFifteenDaysAfterNotice := True } := by
+  simp [Rule32ApplicationCompliant]
+
+example : ¬ Rule32ApplicationCompliant
+    { defendantHasDeliveredPlea := False
+      eligibleClaim := .liquidatedMoneyAmount
+      noticeAndAffidavitWithinFifteenDaysOfPlea := True
+      deponentCanSwearPositivelyToFacts := True
+      causeOfActionAndAmountVerified := True
+      pointOfLawAndSupportingFactsIdentified := True
+      explainsWhyDefenceRaisesNoIssueForTrial := True
+      interestOrCostsClaimed := False
+      associatedInterestAndCostsIncluded := False
+      liquidDocumentClaim := False
+      liquidDocumentCopyAnnexed := False
+      hearingAtLeastFifteenDaysAfterNotice := False } := by
+  simp [Rule32ApplicationCompliant]
+
+example : ¬ Rule32ApplicationCompliant
+    { defendantHasDeliveredPlea := True
+      eligibleClaim := .liquidDocument
+      noticeAndAffidavitWithinFifteenDaysOfPlea := True
+      deponentCanSwearPositivelyToFacts := True
+      causeOfActionAndAmountVerified := True
+      pointOfLawAndSupportingFactsIdentified := True
+      explainsWhyDefenceRaisesNoIssueForTrial := True
+      interestOrCostsClaimed := True
+      associatedInterestAndCostsIncluded := False
+      liquidDocumentClaim := True
+      liquidDocumentCopyAnnexed := True
+      hearingAtLeastFifteenDaysAfterNotice := True } := by
+  simp [Rule32ApplicationCompliant]
+
+example : ¬ Rule32ApplicationCompliant
+    { defendantHasDeliveredPlea := True
+      eligibleClaim := .liquidDocument
+      noticeAndAffidavitWithinFifteenDaysOfPlea := True
+      deponentCanSwearPositivelyToFacts := True
+      causeOfActionAndAmountVerified := True
+      pointOfLawAndSupportingFactsIdentified := True
+      explainsWhyDefenceRaisesNoIssueForTrial := True
+      interestOrCostsClaimed := False
+      associatedInterestAndCostsIncluded := False
+      liquidDocumentClaim := True
+      liquidDocumentCopyAnnexed := False
+      hearingAtLeastFifteenDaysAfterNotice := True } := by
+  simp [Rule32ApplicationCompliant]
+
+example : Rule32DefenceEstablished
+    { defendantGivesSecurityToCourtSatisfaction := True
+      bonaFideDefence := False
+      defenceAffidavitDeliveredFiveDaysBeforeHearing := False
+      affidavitDisclosesNatureAndGrounds := False
+      affidavitDisclosesMaterialFacts := False
+      courtGrantsLeaveToGiveOralEvidence := False
+      defendantOrWitnessCanSwearPositively := False
+      oralEvidenceDisclosesNatureAndGrounds := False
+      oralEvidenceDisclosesMaterialFacts := False } := by
+  simp [Rule32DefenceEstablished]
+
+example : Rule32DefenceEstablished
+    { defendantGivesSecurityToCourtSatisfaction := False
+      bonaFideDefence := True
+      defenceAffidavitDeliveredFiveDaysBeforeHearing := True
+      affidavitDisclosesNatureAndGrounds := True
+      affidavitDisclosesMaterialFacts := True
+      courtGrantsLeaveToGiveOralEvidence := False
+      defendantOrWitnessCanSwearPositively := True
+      oralEvidenceDisclosesNatureAndGrounds := False
+      oralEvidenceDisclosesMaterialFacts := False } := by
+  simp [Rule32DefenceEstablished]
+
+example : Rule32DefenceEstablished
+    { defendantGivesSecurityToCourtSatisfaction := False
+      bonaFideDefence := True
+      defenceAffidavitDeliveredFiveDaysBeforeHearing := False
+      affidavitDisclosesNatureAndGrounds := False
+      affidavitDisclosesMaterialFacts := False
+      courtGrantsLeaveToGiveOralEvidence := True
+      defendantOrWitnessCanSwearPositively := True
+      oralEvidenceDisclosesNatureAndGrounds := True
+      oralEvidenceDisclosesMaterialFacts := True } := by
+  simp [Rule32DefenceEstablished]
+
+example : ¬ Rule32DefenceEstablished
+    { defendantGivesSecurityToCourtSatisfaction := False
+      bonaFideDefence := True
+      defenceAffidavitDeliveredFiveDaysBeforeHearing := False
+      affidavitDisclosesNatureAndGrounds := True
+      affidavitDisclosesMaterialFacts := True
+      courtGrantsLeaveToGiveOralEvidence := False
+      defendantOrWitnessCanSwearPositively := True
+      oralEvidenceDisclosesNatureAndGrounds := False
+      oralEvidenceDisclosesMaterialFacts := False } := by
+  simp [Rule32DefenceEstablished]
+
+
 end SouthAfricanUniformRules
 
 
