@@ -4267,3 +4267,8 @@ The Rules 30/30A, 31 and 32 regression batch passed full Lean build and unfinish
 ## Rule 31–32 cross-model validation — 31 December 2026
 
 The follow-up Rule 31–32 cross-model assurance suite passed run #52983175196 for `1dbf34147d72749f586d0e90977de7bd3bb7710a`. It closes the gap between the first predicate-level tests and integrated Form 2B/Form 2C rescission, registrar decision, liquid-document classification, evidence restrictions, partial defence and costs consequences. Rules 31–32 remain Partial pending the audit's remaining source, calendar and clause-closure items.
+
+
+## Rule 33–34A validation and signature correction — 31 December 2026
+
+The initial Rule 33/34A positive/negative batch passed Lean run #52983373067. Review identified a mixed-representation weakness in Rule 33(2)(a): the old disjunction between representative signatures and personal-party signatures could accept one missing category. The model now represents the two per-party obligations independently and requires both, with separate negative witnesses. The correction is committed in `413c7b2c6495a1b761e0ceaf1d2394db30fdadca` and `2472bf93edbfa72cab0b1a2b115d9965d2cf3a76`; integrated validation pending.
