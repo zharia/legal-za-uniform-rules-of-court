@@ -8868,6 +8868,46 @@ example : ¬ Rule23StrikeOutCompliant
   simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
     rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
+example : Rule23ExceptionCompliant
+    { rule23ExceptionFixture with
+      pleadingVagueOrEmbarrassing := False
+      pleadingLacksNecessaryAverments := True } := by
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
+    Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule23ExceptionCompliant
+    { rule23ExceptionFixture with groundsClearlyAndConciselyStated := False } := by
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
+    Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule23ExceptionCompliant
+    { rule23ExceptionFixture with
+      replyToVaguenessNoticeReceived := False
+      exceptionDeliveryDate := { year := 2027, month := 4, day := 2 } } := by
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
+    Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+
+example : Rule23PleadingOverNotRequired
+    { rule23StrikeOutFixture with
+      exceptionDelivered := False
+      noPleadingOverRequired := True } := by
+  simp [Rule23PleadingOverNotRequired, rule23StrikeOutFixture,
+    rule23ExceptionFixture]
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23StrikeOutFixture with
+      pleadingContainsScandalousVexatiousOrIrrelevantMatter := False } := by
+  simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23StrikeOutFixture with withinPeriodForSubsequentPleading := False } := by
+  simp [Rule23StrikeOutCompliant, Rule23WithinCourtDays,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
 example : Rule23WithinCourtDays 1 10
     { year := 2027, month := 2, day := 1 }
     { year := 2027, month := 2, day := 15 } = true := by
