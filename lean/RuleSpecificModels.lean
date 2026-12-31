@@ -12376,7 +12376,7 @@ theorem rule34a_reconvention_application_applies_mutatis_mutandis
     (h : Rule34AReconventionApplicationPermitted a) :
     a.claimInReconvention ∧ a.claimForPersonalInjuryOrDeathDamages ∧
       a.claimForMedicalCostsOrLossOfIncome :=
-  ⟨h.1, h.2.1, h.2.2.2.2⟩
+  ⟨h.1, h.2.1, h.2.2.2⟩
 
 theorem rule34a_order_requires_liability_admission_or_judgment_and_means
     (a : Rule34AInterimPaymentFacts)
