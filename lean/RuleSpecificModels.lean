@@ -12180,10 +12180,12 @@ structure Rule36MedicalReportDuty where
   reportInWritingAndStatesResultsAndRelevantOpinions : Prop
   reportWithinTwoMonthsOrJudgeDirectedPeriod : Prop
   partiesInformedWithinFiveDaysOfReceipt : Prop
+  otherPartyRequestsCompleteCopy : Prop
   completeCopyFurnishedImmediatelyOnRequest : Prop
   examinationExpenseBorneByPartyCausingIt : Prop
   expenseFormsPartOfCosts : Prop
   medicalRecordsRequested : Prop
+  ableToProvideMedicalRecords : Prop
   medicalRecordsProvidedWithinTenDaysIfAble : Prop
 
 def Rule36ReportCompliant (r : Rule36MedicalReportDuty) : Prop :=
@@ -12191,11 +12193,14 @@ def Rule36ReportCompliant (r : Rule36MedicalReportDuty) : Prop :=
     (r.reportInWritingAndStatesResultsAndRelevantOpinions ∧
       r.reportWithinTwoMonthsOrJudgeDirectedPeriod ∧
       r.partiesInformedWithinFiveDaysOfReceipt ∧
+      (r.otherPartyRequestsCompleteCopy →
+        r.completeCopyFurnishedImmediatelyOnRequest) ∧
       r.examinationExpenseBorneByPartyCausingIt ∧
       r.expenseFormsPartOfCosts)
 
 def Rule36MedicalRecordsCompliant (r : Rule36MedicalReportDuty) : Prop :=
-  r.medicalRecordsRequested → r.medicalRecordsProvidedWithinTenDaysIfAble
+  (r.medicalRecordsRequested ∧ r.ableToProvideMedicalRecords) →
+    r.medicalRecordsProvidedWithinTenDaysIfAble
 
 theorem rule36_report_must_be_written_and_contain_results_and_opinions
     (r : Rule36MedicalReportDuty)
@@ -12244,8 +12249,14 @@ structure Rule36PlanOrPhotographAdmissionSequence where
 
 def Rule36PlanOrPhotographAdmissionEffect
     (p : Rule36PlanOrPhotographAdmissionSequence) : Prop :=
-  p.recipientFailedToAdmitWithinTenDays →
-    p.documentReceivableOnProductionWithoutFurtherProof
+  (p.intentionToTenderPlanDiagramModelOrPhotograph →
+    (p.noticeWithinSixtyDaysAfterCloseOfPleadings ∧
+      p.inspectionOffered ∧ p.admissionRequiredWithinTenDays)) ∧
+  (p.recipientFailedToAdmitWithinTenDays →
+    (p.intentionToTenderPlanDiagramModelOrPhotograph ∧
+      p.noticeWithinSixtyDaysAfterCloseOfPleadings ∧
+      p.inspectionOffered ∧ p.admissionRequiredWithinTenDays ∧
+      p.documentReceivableOnProductionWithoutFurtherProof))
 
 theorem rule36_medical_exam_requires_fifteen_day_notice_and_adviser_right
     (n : Rule36MedicalExaminationNotice)
