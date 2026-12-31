@@ -100,6 +100,33 @@ assert "32208518rg9081.pdf" in forms
 assert "Form 25 is now image-checked" in source_audit
 assert len(form_ids) == 46
 
+
+# The form evidence matrix is a release-gate artefact: require each active
+# Schedule identifier exactly once and preserve the 29/9 Schedule split.
+form_matrix = (root / "docs/FORM_SCHEMA_COMPLETION_MATRIX.md").read_text()
+matrix_rows = [
+    (match.group(1), match.group(2).strip())
+    for line in form_matrix.splitlines()
+    if (match := re.match(r"^\|\s*(First|Second)\s*\|\s*([^|]+?)\s*\|", line))
+]
+expected_matrix_forms = {
+    ("First", form) for form in (
+        "1", "2", "2(A)", "2A", "2B", "2C", "3", "7", "8", "9", "10",
+        "11", "12", "13", "14", "15", "16", "16A", "16B", "17", "18",
+        "19", "20", "20A", "21", "21A", "25", "26", "27"
+    )
+} | {
+    ("Second", form) for form in ("A", "B", "C", "D", "E", "F", "H", "I", "J")
+}
+assert len(matrix_rows) == 38, f"expected 38 active form evidence rows, got {len(matrix_rows)}"
+assert len(set(matrix_rows)) == 38, "duplicate Schedule form evidence row"
+assert set(matrix_rows) == expected_matrix_forms, (
+    f"Schedule form evidence matrix mismatch: missing={sorted(expected_matrix_forms-set(matrix_rows))}, "
+    f"extra={sorted(set(matrix_rows)-expected_matrix_forms)}"
+)
+assert sum(schedule == "First" for schedule, _ in matrix_rows) == 29
+assert sum(schedule == "Second" for schedule, _ in matrix_rows) == 9
+
 print(
     "Legal consistency audit passed: 91 Rule identities, 123 mapped amendment rows, "
     "11 boundary criteria, nine Division directive indexes, and the primary-sourced "
