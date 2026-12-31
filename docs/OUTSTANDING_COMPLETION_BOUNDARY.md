@@ -2150,7 +2150,10 @@ Rule 37B now has an additional calendar-boundary batch for month-end, leap-day a
 Rule 41(1)–(4) now has an additional regression batch for pre-/post-set-down withdrawal, consent/leave gates, costs consequences, abandonment, immediate registrar notification and judgment on an unperformed written settlement after five days' notice. Lean run #52998485477 passed; Pages/provenance/source/browser run #52998545029 passed against the 4,132-entry inventory. Provenance line map refreshed in `07e481abb34064a48f3a541f424d468de663fc5c`.
 
 
-The Rule 41A(8)(e) to Rule 41(4) cross-rule bridge is Lean-validated in run #52999413845. It is deliberately scoped to an actual application for judgment on an unperformed mediation settlement and does not require enforcement proceedings for every mediated settlement. The named declaration inventory is now 4134; the refreshed provenance/site check is running in #52999699667.
+The Rule 41A(8)(e) to Rule 41(4) cross-rule bridge is Lean-validated in run #52999932639; Pages/provenance/source/browser validation passed in run #53000003941. It is deliberately scoped to an actual application for judgment on an unperformed mediation settlement and does not require enforcement proceedings for every mediated settlement. The named declaration inventory is now 4134; the refreshed provenance/site check is running in #52999699667.
 
 
 Rule 41A now has additional definition-level tests for voluntary agreement, mediator impartiality and independence, and ordinary/urgent notice routes. The urgent dispensation is expressly tested not to waive without-prejudice or non-filing status. The 4,134-entry provenance map is refreshed in `3ff9ff6fc60020ba9d6b7e71cbdf7a6f7bd73398`; Lean and Pages validation pending.
+
+
+A further Rule 41A date batch adds cross-year public-holiday, Christmas/New Year, leap-day, month-end and invalid-date tests for its 30-court-day and 5-court-day clocks. Implementation commit `fdce2db4f2c0567845d773b22a844934c9e01a62`; Lean and fresh Pages validation pending. Provenance line references refreshed in `03818eb5411c2fc1f2359a105970155cba12f8e3`.
