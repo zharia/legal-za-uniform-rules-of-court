@@ -4421,7 +4421,7 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Added \`docs/FORM_SCHEMA_COMPLETION_MATRIX.md\`, a per-identifier ledger for all 38 active forms (29 First Schedule; 9 Second Schedule).
 - The matrix distinguishes field-slot inventory from full schema validation. All 38 identifiers have typed field-slot catalogues; conditional/data-type/allowed-value/cross-field validation is selective, not complete.
 - Recorded existing validation coverage precisely: Forms 2A, 8, 12, 13, 16A, 17, 20A, 21, 26 and 27; dedicated field-level models for Forms 16B and 25; slot-count/uniqueness theorems for Forms 1 and 3.
-- Recorded source-proof status without overstating it: Form 25 has full primary Gazette page comparison; Form 16B has targeted comparison and a Rule 54(8)(d)(iv)–(v) discrepancy; the other 36 active forms lack a completed full field-by-field page-image audit.
+- Recorded source-proof status without overstating it: Form 25 has full primary Gazette page comparison; Form 16B has targeted comparison and a Rule 54(8)(d)(iv)–(v) discrepancy; the other 37 active forms lack a completed full field-by-field page-image audit.
 - Updated \`forms/FORM_SOURCE_AUDIT.md\`, \`docs/FORM_RULE_TRACEABILITY.md\` and \`docs/COMPLETION_MILESTONE_PLAN.md\` to point to the matrix. M5 remains Partial.
 - Next M5 batch: summons/notices (Forms 2, 2(A), 2B, 2C, 9, 10 and 17), then discovery/subpoena forms, execution/writ forms, and Second Schedule forms. The source-boundary restriction remains in force.
 
@@ -4507,7 +4507,7 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - The cumulative form-model code through the Second Schedule batch is validated by [Lean run #1447](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53012213181): full build and unfinished-proof/axiom guard passed at commit \`c1a237e7e40df598bc1a8a01ac2abe1acb2dfe9b\`.
 - The declaration provenance, source consistency, public-guide and browser checks passed in [Pages run #2729](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53012409393).
 - The provenance inventory now records 4,327 declarations across eight Lean modules; \`lean/ScheduleFormCatalogue.lean\` contains 371 declarations.
-- Documentation and the per-form matrix have been refreshed. M5 remains Partial: field-slot presence is not full schema completion; Form 25 alone has full primary Gazette page comparison, Form 16B's targeted discrepancy remains open, and the other 36 active forms lack full field-by-field page-image proof.
+- Documentation and the per-form matrix have been refreshed. M5 remains Partial: field-slot presence is not full schema completion; Form 25 alone has full primary Gazette page comparison, Form 16B's targeted discrepancy remains open, and the other 37 active forms lack full field-by-field page-image proof.
 
 
 ## M5 — civil process forms batch: Forms 1, 3, 7 and 8 — 31 December 2026
@@ -4524,7 +4524,7 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - The expanded First and Second Schedule document-completion code passed the full Lean build and unfinished-proof/axiom guard in [run #1448](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53012882050), commit \`c0da158fffdefb4369e15524d6c7efe5652eec31\`.
 - The updated provenance, source consistency, public-guide and browser checks passed in [Pages run #2736](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013174756).
 - The declaration inventory now records 4,353 declarations across eight Lean modules, including 397 declarations in \`ScheduleFormCatalogue.lean\`.
-- The matrix now records selected document-completion predicates across the First Schedule and eight Second Schedule forms; Forms 16B and 25 have dedicated field-level models. Second Schedule Form D remains at field-inventory level because its full text is not included in the permitted transcription corpus. Several other forms still have only limited selected constraints, and none of these increments constitutes a complete schema.
+- The matrix now records selected document-completion predicates across the First Schedule and eight Second Schedule forms; Forms 16B and 25 have dedicated field-level models. Second Schedule Form D now has a document-completion predicate, but its historical currency remains unverified. Several other forms still have only limited selected constraints, and none of these increments constitutes a complete schema.
 
 
 ## M5 — Second Schedule Form D — 31 December 2026
