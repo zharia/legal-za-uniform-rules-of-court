@@ -4872,10 +4872,15 @@ def form17TypedNoticeCompleteFixture : Form17TypedNoticeSchema2026 :=
 
 theorem form17_typed_schema_accepts_complete_defended_notice :
     ValidForm17TypedNoticeSchema2026 form17TypedNoticeCompleteFixture = true := by
-  simp [ValidForm17TypedNoticeSchema2026, form17TypedNoticeCompleteFixture,
-    form17ReplyOnOrBeforeDeadline,
-    form17_reply_deadline_from_10_december_2026_is_28_december_2026,
-    gregorianDateOnOrBefore]
+  have hreplyDate :
+      form17ReplyOnOrBeforeDeadline
+        { year := 2026, month := 12, day := 10 }
+        { year := 2026, month := 12, day := 28 } = true := by
+    unfold form17ReplyOnOrBeforeDeadline
+    rw [form17_reply_deadline_from_10_december_2026_is_28_december_2026]
+    native_decide
+  simp [ValidForm17TypedNoticeSchema2026,
+    form17TypedNoticeCompleteFixture, hreplyDate]
 
 theorem form17_typed_schema_rejects_missing_applicant_identity :
     ValidForm17TypedNoticeSchema2026
@@ -4889,10 +4894,15 @@ theorem form17_typed_schema_rejects_reply_after_rule43_deadline :
     ValidForm17TypedNoticeSchema2026
       { form17TypedNoticeCompleteFixture with
         replyDate := some { year := 2026, month := 12, day := 29 } } = false := by
-  simp [ValidForm17TypedNoticeSchema2026, form17TypedNoticeCompleteFixture,
-    form17ReplyOnOrBeforeDeadline,
-    form17_reply_deadline_from_10_december_2026_is_28_december_2026,
-    gregorianDateOnOrBefore]
+  have hreplyDate :
+      form17ReplyOnOrBeforeDeadline
+        { year := 2026, month := 12, day := 10 }
+        { year := 2026, month := 12, day := 29 } = false := by
+    unfold form17ReplyOnOrBeforeDeadline
+    rw [form17_reply_deadline_from_10_december_2026_is_28_december_2026]
+    native_decide
+  simp [ValidForm17TypedNoticeSchema2026,
+    form17TypedNoticeCompleteFixture, hreplyDate]
 
 theorem form17_typed_schema_rejects_missing_reply_service_address :
     ValidForm17TypedNoticeSchema2026
