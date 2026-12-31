@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4360 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4372 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 404 |
+| lean/ScheduleFormCatalogue.lean | 416 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5723,7 +5723,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 21 — current sale conditions, GN R.5560/2024
-**Declarations:** 11  
+**Declarations:** 23  
 **Rule/source references:** [Current Form 21 transcription](../forms/FORM_21_CURRENT_2024.md) — GN R.5560/2024, GG 51627, effective 27 December 2024.
 - structure Form21CurrentSaleConditions2024 (L2749)
 - def ValidForm21CurrentSaleConditions2024 (L2770)
@@ -5736,7 +5736,21 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_current_2024_rejects_unfilled_guarantee_period (L2832)
 - theorem form21_current_2024_requires_ten_day_conveyancer_charge_period (L2836)
 - theorem form21_current_2024_rejects_minimum_bid_below_one_thousand_rands (L2841)
-**Proof boundary:** models selected current-form conditions: cash/EFT deposit of 10% on sale day; minimum bid of R1,000; disclosure of principal for representative purchasers; a completed positive guarantee period with approved financial-institution guarantee; and the printed 10-day period for municipal/levy/transfer amounts after conveyancer request. The positive fixture uses one day only as an arbitrary witness to a completed blank; the Gazette does not prescribe a one-day guarantee period. Other Form 21 conditions remain outside this predicate and must not be inferred complete.
+**Proof boundary:** the predicate now checks document completion across all 14 printed conditions: Rule 46 sale basis; venue/reserve/highest bidder; rand/minimum bid; disputed-bid reauction; sheriff mistake/bidder-solvency powers; purchaser signature/representative; deposit and balance guarantee; default/cancellation/loss recovery; commission and 10-day conveyancer-request charges; possession/occupational rent/risk/warranty; transfer and delay interest; insurance; title/diagram/servitudes/no-deficiency; and conveyancer appointment. Exact numeric and conditional tests are implemented for the specified periods, deposit, minimum bid, representative, possession, delay and insurance branches. Several conditions are presence booleans rather than full monetary, rate, discretion or execution models. The positive fixture uses one day only as an arbitrary witness to a completed blank; the Gazette does not prescribe a one-day guarantee period.
+
+- theorem form21_current_2024_rejects_missing_rule46_sale_condition (L2900)
+- theorem form21_current_2024_rejects_missing_bid_dispute_retender_condition (L2904)
+- theorem form21_current_2024_rejects_missing_sheriff_bidder_solvency_condition (L2909)
+- theorem form21_current_2024_rejects_missing_purchaser_default_cancellation_process (L2914)
+- theorem form21_current_2024_rejects_missing_default_loss_recovery_condition (L2919)
+- theorem form21_current_2024_rejects_missing_sheriff_commission_calculation (L2924)
+- theorem form21_current_2024_requires_occupational_rental_if_purchaser_already_in_possession (L2929)
+- theorem form21_current_2024_accepts_no_occupational_rental_if_not_in_possession (L2934)
+- theorem form21_current_2024_requires_delay_interest_if_transfer_delayed_by_purchaser (L2940)
+- theorem form21_current_2024_requires_insurance_terms_when_sheriff_demands (L2945)
+- theorem form21_current_2024_rejects_missing_title_deed_servitude_terms (L2950)
+- theorem form21_current_2024_rejects_missing_no_deficiency_condition (L2955)
+
 
 
 ### lean/ScheduleFormCatalogue.lean — Second Schedule Forms A, B, C, E, F, H, I and J — writ/bond/certificate completion checks
