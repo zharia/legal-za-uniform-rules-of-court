@@ -272,6 +272,14 @@ for theorem in (
     "form10_combined_summons_completion_rejects_non_twenty_day_pleading_period",
     "form10_combined_summons_completion_rejects_missing_particulars",
     "form10_combined_summons_completion_rejects_invalid_service_address",
+    "form2_registrar_notice_accepts_complete_application_notice",
+    "form2_registrar_notice_rejects_missing_order_terms",
+    "form2_registrar_notice_rejects_missing_supporting_affidavit",
+    "form2a_respondent_notice_accepts_fifteen_day_response_period",
+    "form2a_respondent_notice_rejects_wrong_answering_affidavit_period",
+    "form2a_respondent_notice_rejects_missing_applicant_service_address",
+    "form2a_respondent_notice_rejects_missing_opposition_service_address",
+    "form2a_respondent_notice_rejects_missing_unopposed_hearing_details",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
