@@ -2739,4 +2739,107 @@ theorem form21a_cancellation_notice_rejects_missing_purchaser_service_details :
       { form21ACancellationNoticeCompleteFixture with
         registrarAndPurchaserServiceDetailsCompleted := false } = false := by decide
 
+
+/-! ## Current First Schedule Form 21 — GN R.5560/2024
+
+This model checks selected current-form fields and printed numerical terms.
+The guarantee-delivery period remains a positive input because the Gazette
+leaves it blank; no number is inferred. -/
+
+structure Form21CurrentSaleConditions2024 where
+  propertyAndAuctionDateCompleted : Bool
+  sheriffAndAuctionVenueCompleted : Bool
+  reservePriceAlternativeCompleted : Bool
+  randCurrencyAndMinimumBidCompleted : Bool
+  minimumAcceptedBidRands : Nat
+  purchaserIdentityAndSignatureCompleted : Bool
+  representativeCapacity : Bool
+  principalDisclosedWhenRepresentative : Bool
+  depositPaidOnSaleDay : Bool
+  depositPercentage : Nat
+  depositMethodIsCashOrElectronicTransfer : Bool
+  guaranteeDeliveryPeriodDays : Nat
+  financialInstitutionGuaranteeApproved : Bool
+  conveyancerChargePaymentPeriodDays : Nat
+  municipalLeviesAndTransferCostsIncluded : Bool
+  purchaserUndertakingCompleted : Bool
+  sheriffSaleCertificateCompleted : Bool
+  transferConveyancerAppointmentCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm21CurrentSaleConditions2024
+    (a : Form21CurrentSaleConditions2024) : Bool :=
+  a.propertyAndAuctionDateCompleted &&
+  a.sheriffAndAuctionVenueCompleted &&
+  a.reservePriceAlternativeCompleted &&
+  a.randCurrencyAndMinimumBidCompleted &&
+  decide (1000 ≤ a.minimumAcceptedBidRands) &&
+  a.purchaserIdentityAndSignatureCompleted &&
+  (!a.representativeCapacity || a.principalDisclosedWhenRepresentative) &&
+  a.depositPaidOnSaleDay &&
+  decide (a.depositPercentage = 10) &&
+  a.depositMethodIsCashOrElectronicTransfer &&
+  decide (0 < a.guaranteeDeliveryPeriodDays) &&
+  a.financialInstitutionGuaranteeApproved &&
+  decide (a.conveyancerChargePaymentPeriodDays = 10) &&
+  a.municipalLeviesAndTransferCostsIncluded &&
+  a.purchaserUndertakingCompleted &&
+  a.sheriffSaleCertificateCompleted &&
+  a.transferConveyancerAppointmentCompleted
+
+def form21CurrentSaleConditionsCompleteFixture : Form21CurrentSaleConditions2024 :=
+  { propertyAndAuctionDateCompleted := true
+    sheriffAndAuctionVenueCompleted := true
+    reservePriceAlternativeCompleted := true
+    randCurrencyAndMinimumBidCompleted := true
+    minimumAcceptedBidRands := 1000
+    purchaserIdentityAndSignatureCompleted := true
+    representativeCapacity := false
+    principalDisclosedWhenRepresentative := false
+    depositPaidOnSaleDay := true
+    depositPercentage := 10
+    depositMethodIsCashOrElectronicTransfer := true
+    guaranteeDeliveryPeriodDays := 30
+    financialInstitutionGuaranteeApproved := true
+    conveyancerChargePaymentPeriodDays := 10
+    municipalLeviesAndTransferCostsIncluded := true
+    purchaserUndertakingCompleted := true
+    sheriffSaleCertificateCompleted := true
+    transferConveyancerAppointmentCompleted := true }
+
+theorem form21_current_2024_accepts_permitted_deposit_and_filled_guarantee_period :
+    ValidForm21CurrentSaleConditions2024 form21CurrentSaleConditionsCompleteFixture = true := by decide
+
+theorem form21_current_2024_rejects_deposit_other_than_ten_percent :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with depositPercentage := 9 } = false := by decide
+
+theorem form21_current_2024_rejects_superseded_bank_guaranteed_cheque_only_method :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        depositMethodIsCashOrElectronicTransfer := false } = false := by decide
+
+theorem form21_current_2024_requires_principal_disclosure_for_representative :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with representativeCapacity := true } = false := by decide
+
+theorem form21_current_2024_accepts_disclosed_representative_principal :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        representativeCapacity := true
+        principalDisclosedWhenRepresentative := true } = true := by decide
+
+theorem form21_current_2024_rejects_unfilled_guarantee_period :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with guaranteeDeliveryPeriodDays := 0 } = false := by decide
+
+theorem form21_current_2024_requires_ten_day_conveyancer_charge_period :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        conveyancerChargePaymentPeriodDays := 9 } = false := by decide
+
+theorem form21_current_2024_rejects_minimum_bid_below_one_thousand_rands :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with minimumAcceptedBidRands := 999 } = false := by decide
+
 end SouthAfricanUniformRules
