@@ -52,7 +52,7 @@
 | First | 27 | GN R.107/2020, effective 9 March 2020; Rule 41A mediation notice | Yes | Reasons plus identified-party/case predicates. | Full primary-source page-image proof open. |
 | Second | D | Department-hosted original Rules PDF, Second Schedule Form D | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Body checked against Department-hosted original Rules PDF; not a complete page-image audit. |
 | First | 16B | GN R.7531/2026, GG 54757, effective 3 July 2026 | Yes | 39-field catalogue; Rule 54 alignment predicate; DPP and conditional audiovisual-contact supplements remain an identified source/form discrepancy. | Targeted comparison with GN R.7531/2026; discrepancy recorded; not a complete visual proof. |
-| First | 21 | GN R.5560/2024, GG 51627, effective 27 December 2024 | Yes | 10% purchaser-deposit constant; remaining sale-condition validation open. | Full primary-source page-image proof open. |
+| First | 21 | GN R.5560/2024, GG 51627, effective 27 December 2024 | Yes | New current-form predicate checks 10% cash/EFT deposit, R1,000 minimum bid, representative-principal disclosure, a completed guarantee period and approved guarantee, and the printed 10-day conveyancer payment period. Other sale conditions remain open. | Full primary-source page-image proof open. |
 
 ## Batch conclusions
 
