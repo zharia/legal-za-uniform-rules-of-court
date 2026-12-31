@@ -104,3 +104,16 @@ The current Form 21 transcription in `forms/FORM_21_CURRENT_2024.md` is the work
 - **Legal modality discipline:** preserve all permissive powers, judicial roles, notice prerequisites and application/report sequences. A Boolean asserting that a printed condition is present does not prove the underlying legal process has been performed.
 - **Source proof:** full field-by-field visual comparison of current Form 21 is recorded against GN R.5560/2024, GG 51627, pp. 24–26, as documented in `forms/FORM_SOURCE_AUDIT.md`. The Markdown working text is not a facsimile or certified operational template.
 - **M5 remains Partial.** The next Form 21 implementation slice is typed fields and executable state transitions for the discretionary/judicial routes, the Rule 46(14)(c) recovery gateway, possession/eviction and conveyancer replacement, plus end-to-end workflows. Full form schemas remain open.
+
+
+## 31 December 2026 — Form 21 judicial and sheriff workflow tranche
+
+The Form 21 model now separates printed-condition completion from three event/workflow predicates:
+
+| Workflow | Enforced prerequisites | Deliberately not inferred |
+|---|---|---|
+| Condition 8(a)–(b): cancellation, re-auction and loss recovery | Cancellation requires purchaser default, sheriff's written report and due notice; re-auction requires cancellation; loss-recovery judgment requires purchaser default, an aggrieved creditor's application, sheriff's written report and written notice to the purchaser. | Cancellation, re-auction and loss recovery remain judicial/discretionary outcomes, not automatic consequences of default. |
+| Condition 8(c): possession/eviction | Sheriff's application requires purchaser already in possession and notice to affected parties; an eviction order requires an application. | No eviction is inferred merely from possession; the sheriff's application remains permissive and the judge's decision remains separate. |
+| Condition 14: conveyancer replacement | Replacement requires an execution-creditor-appointed conveyancer and a failure to proceed timeously or satisfactorily. | The sheriff is entitled, not compelled, to replace the conveyancer. |
+
+Thirteen positive/negative regression theorems cover these routes. The 19 new declarations are listed under the Form 21 group in `LEAN_MODEL_PROVENANCE.md`. The pre-existing Form 21 field checklist remains partly Boolean/presence-oriented; monetary amounts, currency, interest rates, dates, guarantee and conveyancing events, and full sale-to-transfer state progression remain outstanding. **Form 21 remains Partial.**
