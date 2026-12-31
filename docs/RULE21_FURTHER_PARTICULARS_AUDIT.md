@@ -46,3 +46,10 @@ Rule 21(2) and (3) contain inline substitution annotations for GNR 3397 (effecti
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
 
 **Source-proof disposition:** the Rule 21 transcription and inline amendment annotations have been reviewed. Rule 21 remains **Partial** pending the listed adversarial, calendar, legacy-reconciliation and version-proof work.
+
+
+## Batched calendar and signature regressions — 31 December 2026
+
+The shared deadline tranche now adds Rule 21 forward/backward leap-year boundary fixtures (including 29 February 2028), exact 10/11-day reply limits, and separate positive witnesses for the litigant-in-person, joint advocate/attorney, and qualifying-attorney-alone routes, plus a negative witness rejecting simultaneous signature routes. The same batch extends Rules 20 and 22 with leap-year deadline boundaries and Rule 26 with a five/six-court-day boundary spanning leap day. These are executable regressions against the existing Gregorian court-day engine; they do not import additional legal sources or treat Rule 26's seasonal pleading exclusion as a general deadline rule.
+
+**Validation:** pending corrected integrated Lean run. The first run exposed one incorrectly oriented Rule 21 backward-boundary expectation; the request date was corrected against the engine's established convention (trial date excluded, request date included). The correction and signature-route additions are committed on main; do not treat this tranche as validated until the full build passes.
