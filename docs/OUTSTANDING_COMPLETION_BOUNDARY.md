@@ -2275,3 +2275,12 @@ The existing Rule 36 medical-examination earliest-date resolver is now exercised
 The first code attempt duplicated the existing Rule 36 resolver; Lean caught the duplicate declaration. The redundant definition was removed and the existing function reused. The corrected full Lean build passed in [run #1470](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028056422). The provenance inventory now records 4,447 declarations across eight modules and 391 module/section groups; provenance/site validation passed in [Pages run #2911](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028131910).
 
 **Remaining boundary:** exact deadlines not yet covered include Rule 36 medical records/reports, expert notice/summary, joint expert minute and plan/photo admission, and Rule 37 discovery after trial notice plus other minute/conference interactions. Complete source/version, discretion, remedy and independent review gates remain open. Rules 36–37 remain **Partial**.
+
+
+## M2 — Rule 35–36 discovery and expert-evidence deadlines — 31 December 2026
+
+Twelve date-level regressions now exercise the existing Rule 35 discovery/further-document resolvers and Rule 36 medical-record, report-notification, joint-expert, plaintiff/defendant expert notice/summary, plan/photo and examination-report resolvers. The precise tested dates are recorded in `FORMALISATION_PROGRESS.md`.
+
+The first CI attempt exposed four incorrect expected dates, not a model defect: the hand calculation omitted the observed Monday 10 August 2026 holiday after National Women's Day fell on Sunday 9 August. The expected dates were corrected against the repository's statutory holiday engine. The full Lean build passed in [run #1472](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028790094).
+
+**Remaining boundary:** Rule 35's 15-day-before-trial particulars and five-day-before-hearing original-document notice still need backward date fixtures. Rule 36's full objection, expense, property-prejudice and judicial-variation outcomes remain incomplete. Both Rules remain **Partial**.
