@@ -4005,4 +4005,68 @@ theorem form26_taxation_workflow_allows_taxation_after_expired_unopposed_window 
         billSubmittedForTaxationWithoutFurtherNotice := true } = true := by decide
 
 
+
+/-! ## Form 26 — Rule 70(3B) date-resolved periods
+
+Rule 70(3B)(b) excludes 16 December through 15 January, inclusive, from both
+the inspection and opposition periods. The form's unqualified "days" use
+Rule 1's default court-day unit. This resolver therefore combines the
+Rule 1 court-day calendar with the Rule 70 year-end exclusion dates. -/
+
+def rule70YearEndExcludedDates (startYear endYear : Nat) : List GregorianDate :=
+  if endYear < startYear then []
+  else
+    (List.range (endYear - startYear + 1)).flatMap (fun offset =>
+      let year := startYear + offset
+      (List.range 15).map (fun dayOffset =>
+        { year := year, month := 1, day := dayOffset + 1 } : GregorianDate) ++
+      (List.range 16).map (fun dayOffset =>
+        { year := year, month := 12, day := dayOffset + 16 } : GregorianDate))
+
+def form26InspectionDeadlineSpec : DeadlineSpecification :=
+  { authority := { number := 70 }
+    requirement := { amount := 10, unit := rule1DefaultDayUnit, startsAfterTrigger := true }
+    triggerDescription := "receipt of Form 26 notice"
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def form26OppositionDeadlineSpec : DeadlineSpecification :=
+  { form26InspectionDeadlineSpec with
+    triggerDescription := "expiry of the Form 26 inspection period" }
+
+def resolveForm26Rule70Deadline (spec : DeadlineSpecification)
+    (triggerDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry spec triggerDate 120 .nextCourtDay 10
+    (rule70YearEndExcludedDates triggerDate.year (triggerDate.year + 1))
+
+theorem form26_unqualified_days_use_rule1_court_days :
+    form26InspectionDeadlineSpec.requirement.unit = .courtDays := by
+  rfl
+
+theorem rule70_year_end_exclusion_includes_16_december_and_15_january :
+    (rule70YearEndExcludedDates 2026 2027).contains
+        { year := 2026, month := 12, day := 16 } &&
+      (rule70YearEndExcludedDates 2026 2027).contains
+        { year := 2027, month := 1, day := 15 } = true := by decide
+
+theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january :
+    (rule70YearEndExcludedDates 2026 2027).contains
+        { year := 2026, month := 12, day := 15 } ||
+      (rule70YearEndExcludedDates 2026 2027).contains
+        { year := 2027, month := 1, day := 16 } = false := by decide
+
+theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions :
+    resolveForm26Rule70Deadline form26InspectionDeadlineSpec
+      { year := 2026, month := 12, day := 10 } =
+      some { year := 2027, month := 1, day := 26 } := by decide
+
+theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry :
+    resolveForm26Rule70Deadline form26OppositionDeadlineSpec
+      { year := 2027, month := 1, day := 26 } =
+      some { year := 2027, month := 2, day := 9 } := by decide
+
+
 end SouthAfricanUniformRules
