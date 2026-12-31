@@ -617,7 +617,7 @@ M0–M4 and M7–M8 retain their existing Partial/In-progress dispositions. M9 r
 - Form 26 now models the ten-day inspection window followed by a separate ten-day opposition window, with listed objection items/reasons and an unopposed taxation route only after both windows expire.
 - The code increments passed the full eight-module Lean build and unfinished-proof/axiom guard: [#1456](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53021008618), [#1457](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53021484774), [#1458](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022157123) and [#1459](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022507745).
 - The 4,431-declaration provenance, legal-coverage, site and browser checks passed in [Pages run #2861](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022640436).
-- M5 remains **Partial**. 17 active forms remain without full field-by-field page-image proof; Form 16B's Rule 54 contact-field discrepancy remains unresolved; other forms still need full typed schemas/workflows; independent legal review is not complete.
+- M5 remains **Partial**. 16 active forms remain without full field-by-field page-image proof; Form 16B's Rule 54 contact-field discrepancy remains unresolved; other forms still need full typed schemas/workflows; independent legal review is not complete.
 
 
 ### Form 26 date-resolution correction — 31 December 2026
@@ -628,3 +628,10 @@ The Form 26 workflow now has a date resolver, not merely an event-order predicat
 ### Form 26 Rule 70(3B) date-resolver validation
 
 The Rule 1 court-day and Rule 70(3B)(b) year-end-exclusion resolver passed the eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The 10 December 2026 → 26 January 2027 inspection and 26 January → 9 February 2027 opposition examples are kernel-checked. The final provenance, legal-coverage, site and browser validation after line-map correction passed in [Pages run #2895](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53025085475).
+
+
+## M5 — Forms 11 and 12 primary Gazette image reconciliation — 31 December 2026
+
+The previously unavailable Gazette image for printed page 75 is now readable. Form 11 was compared across printed pp. 74–75 (PDF viewer pp. 25–26), and Form 12 across printed pp. 75–76 (PDF viewer pp. 26–27). The comparison covers every operative field and instruction in each form, including Form 11's two First Schedule parts, Second Schedule, conditional objection particulars, former-document chronology/custodian, no-other-documents statement and oath/signature; and Form 12's addressee, 15-day response, four document categories, possession/custodian particulars, compelling-order/costs warning and attorney/address block. Existing Form 11/12 Lean predicates and transcriptions agree with the rendered Gazette pages. forms/FORM_SOURCE_AUDIT.md and docs/FORM_SCHEMA_COMPLETION_MATRIX.md now record the completed proof.
+
+This closes the specific Form 11/12 primary page-image blocker; it does not certify independent practitioner review or close M5. The form matrix now has 16 of 38 active form rows without full field-by-field image proof (previously reported as 17). Form 8 remains separately open, along with the other listed forms and the Form 16B source/form discrepancy.
