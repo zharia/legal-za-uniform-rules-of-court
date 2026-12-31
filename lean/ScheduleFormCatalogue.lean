@@ -2015,4 +2015,111 @@ theorem form2c_completion_rejects_uncommissioned_affidavit :
     ValidForm2CCompletion2026
       { form2CCompleteFixture with commissionerDetailsCompleted := false } = false := by decide
 
+
+/-! ## Summons document-completion checks — GN R.1603/2021
+
+These checks enforce only the content and procedural warnings printed in
+First Schedule Forms 9 and 10. The variable notice-to-defend period is kept as
+an input; the model does not substitute an assumed value for the blank. -/
+
+structure Form9SummonsCompletion2026 where
+  partyIdentityAndAddressDetailsCompleted : Bool
+  causeOfActionConciseAndCompleted : Bool
+  noticeToDefendDays : Nat
+  registrarOfficeAddressCompleted : Bool
+  defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante : Bool
+  defaultJudgmentWarningIncluded : Bool
+  sheriffServiceAndReturnInstructionIncluded : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm9SummonsCompletion2026 (a : Form9SummonsCompletion2026) : Bool :=
+  a.partyIdentityAndAddressDetailsCompleted &&
+  a.causeOfActionConciseAndCompleted &&
+  decide (0 < a.noticeToDefendDays) &&
+  a.registrarOfficeAddressCompleted &&
+  a.defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante &&
+  a.defaultJudgmentWarningIncluded &&
+  a.sheriffServiceAndReturnInstructionIncluded
+
+def form9SummonsCompleteFixture : Form9SummonsCompletion2026 :=
+  { partyIdentityAndAddressDetailsCompleted := true
+    causeOfActionConciseAndCompleted := true
+    noticeToDefendDays := 10
+    registrarOfficeAddressCompleted := true
+    defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante := true
+    defaultJudgmentWarningIncluded := true
+    sheriffServiceAndReturnInstructionIncluded := true }
+
+theorem form9_summons_completion_accepts_populated_notice :
+    ValidForm9SummonsCompletion2026 form9SummonsCompleteFixture = true := by decide
+
+theorem form9_summons_completion_rejects_blank_notice_period :
+    ValidForm9SummonsCompletion2026
+      { form9SummonsCompleteFixture with noticeToDefendDays := 0 } = false := by decide
+
+theorem form9_summons_completion_rejects_post_office_box_service_address :
+    ValidForm9SummonsCompletion2026
+      { form9SummonsCompleteFixture with
+        defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante := false } = false := by decide
+
+theorem form9_summons_completion_rejects_missing_cause_of_action :
+    ValidForm9SummonsCompletion2026
+      { form9SummonsCompleteFixture with causeOfActionConciseAndCompleted := false } = false := by decide
+
+structure Form10CombinedSummonsCompletion2026 where
+  partyIdentityAndAddressDetailsCompleted : Bool
+  reliefAndGroundsCompletedInParticulars : Bool
+  particularsOfClaimAnnexed : Bool
+  noticeToDefendDays : Nat
+  pleaExceptionStrikeOutOrCounterclaimPeriodDays : Nat
+  registrarOfficeAddressCompleted : Bool
+  defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante : Bool
+  defaultJudgmentWarningsForBothDefaultRoutesIncluded : Bool
+  sheriffServiceAndReturnInstructionIncluded : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm10CombinedSummonsCompletion2026
+    (a : Form10CombinedSummonsCompletion2026) : Bool :=
+  a.partyIdentityAndAddressDetailsCompleted &&
+  a.reliefAndGroundsCompletedInParticulars &&
+  a.particularsOfClaimAnnexed &&
+  decide (0 < a.noticeToDefendDays) &&
+  decide (a.pleaExceptionStrikeOutOrCounterclaimPeriodDays = 20) &&
+  a.registrarOfficeAddressCompleted &&
+  a.defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante &&
+  a.defaultJudgmentWarningsForBothDefaultRoutesIncluded &&
+  a.sheriffServiceAndReturnInstructionIncluded
+
+def form10CombinedSummonsCompleteFixture : Form10CombinedSummonsCompletion2026 :=
+  { partyIdentityAndAddressDetailsCompleted := true
+    reliefAndGroundsCompletedInParticulars := true
+    particularsOfClaimAnnexed := true
+    noticeToDefendDays := 10
+    pleaExceptionStrikeOutOrCounterclaimPeriodDays := 20
+    registrarOfficeAddressCompleted := true
+    defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante := true
+    defaultJudgmentWarningsForBothDefaultRoutesIncluded := true
+    sheriffServiceAndReturnInstructionIncluded := true }
+
+theorem form10_combined_summons_completion_accepts_source_periods :
+    ValidForm10CombinedSummonsCompletion2026 form10CombinedSummonsCompleteFixture = true := by decide
+
+theorem form10_combined_summons_completion_rejects_blank_notice_period :
+    ValidForm10CombinedSummonsCompletion2026
+      { form10CombinedSummonsCompleteFixture with noticeToDefendDays := 0 } = false := by decide
+
+theorem form10_combined_summons_completion_rejects_non_twenty_day_pleading_period :
+    ValidForm10CombinedSummonsCompletion2026
+      { form10CombinedSummonsCompleteFixture with
+        pleaExceptionStrikeOutOrCounterclaimPeriodDays := 19 } = false := by decide
+
+theorem form10_combined_summons_completion_rejects_missing_particulars :
+    ValidForm10CombinedSummonsCompletion2026
+      { form10CombinedSummonsCompleteFixture with particularsOfClaimAnnexed := false } = false := by decide
+
+theorem form10_combined_summons_completion_rejects_invalid_service_address :
+    ValidForm10CombinedSummonsCompletion2026
+      { form10CombinedSummonsCompleteFixture with
+        defendantServiceAddressIsNeitherPostOfficeBoxNorPosteRestante := false } = false := by decide
+
 end SouthAfricanUniformRules
