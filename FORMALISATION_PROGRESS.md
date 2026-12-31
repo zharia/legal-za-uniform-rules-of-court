@@ -4308,4 +4308,9 @@ The opponent challenge and costs-distribution regression suite passed the full L
 
 ## Rule 37B calendar closure follow-up — 31 December 2026
 
-Added 24-month deadline examples for a month-end summons date, a leap-day summons date (with month-end clamping at expiry), and invalid Gregorian trigger dates. Invalid dates are rejected for both the 24-month set-down expiry and the registrar notice expiry. The 30-court-day notice fixture remains in place. Implementation commit `7ea3917d9e923e5556b5a48892c54c4ba2fbfe8b`; Lean validation and fresh Pages/provenance checks pending. Provenance was regenerated to 4,132 declarations with exact line references in `a49c633e9ba07c5b868e11b2a8ac82fc0059683e`.
+Added 24-month deadline examples for a month-end summons date, a leap-day summons date (with month-end clamping at expiry), and invalid Gregorian trigger dates. Invalid dates are rejected for both the 24-month set-down expiry and the registrar notice expiry. The 30-court-day notice fixture remains in place. Implementation commit `7ea3917d9e923e5556b5a48892c54c4ba2fbfe8b` passed full Lean build and unfinished-proof guard in run #52997975217. Pages/provenance/source/browser validation passed in run #52998015029 for the regenerated 4,132-entry map; the subsequent public-site module-count correction is undergoing Pages checks in run #52998187432. Provenance was regenerated to 4,132 declarations with exact line references in `a49c633e9ba07c5b868e11b2a8ac82fc0059683e`.
+
+
+## Public site inventory correction — 31 December 2026
+
+Corrected the public landing-page statistic from seven to eight Lean modules, matching the actual eight-module formalisation build and provenance inventory. Change `d6725fc5e5a96ca692eeec65a2a6a8ab827a0614`; Pages acceptance and deployment checks are in progress.
