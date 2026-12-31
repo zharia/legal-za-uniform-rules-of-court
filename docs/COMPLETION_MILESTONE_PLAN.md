@@ -167,3 +167,10 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 **Status discipline:** use Not started, In progress, Partial, Blocked (with reason), or Complete. Mark Complete only when the exit gate is evidenced by committed artefacts and passing checks. Do not use declaration counts or percentages as proxies for legal completeness.
 
 **Existing evidence records:** this plan sequences the criteria in [OUTSTANDING_COMPLETION_BOUNDARY.md](OUTSTANDING_COMPLETION_BOUNDARY.md), per-Rule dispositions in [RULE_SEMANTIC_FORMALISATION_REGISTER.md](RULE_SEMANTIC_FORMALISATION_REGISTER.md), [AMENDMENT_IMPACT_MAP.md](AMENDMENT_IMPACT_MAP.md), [FORM_RULE_TRACEABILITY.md](FORM_RULE_TRACEABILITY.md), [LOCAL_DIVISION_DIRECTIVES.md](LOCAL_DIVISION_DIRECTIVES.md) and [DEPLOYED_SITE_HUMAN_ACCEPTANCE.md](DEPLOYED_SITE_HUMAN_ACCEPTANCE.md). Those records remain the evidence; this plan defines sequence and exit gates.
+
+
+## M5 batch — Form 21 discretionary workflows — 31 December 2026
+
+Added separate Lean event models for the Form 21 condition 8(a)–(c) and condition 14 workflows. The models preserve the distinctions between a sheriff's report, notice to the purchaser/affected parties, a creditor's application, judicial cancellation or eviction, optional re-auction and the sheriff's permissive conveyancer-replacement power. Positive/negative regressions reject missing prerequisites and prevent those discretionary steps from being encoded as automatic consequences.
+
+This advances the M5 executable-schema/workflow subtask only. It does not close M5: 17 active forms still lack full page-image comparison; Form 16B retains its Rule 54 contact-field discrepancy; the full typed schemas and complete end-to-end workflows remain open; independent legal review is outstanding. The milestone remains **Partial** pending all its exit criteria.
