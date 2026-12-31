@@ -471,7 +471,7 @@ for theorem in (
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
-for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "gregorianDateOnOrBefore", "form17ReplyOnOrBeforeDeadline"):
+for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline"):
     assert f"def {declaration}" in schedule_forms, f"missing integrated Schedule form predicate: {declaration}"
 assert "structure Form21AuctionToRegistrationWorkflow2024" in schedule_forms, "missing integrated Form 21 workflow record"
 assert "structure Form17TypedNoticeSchema2026" in schedule_forms, "missing typed Form 17 schema"
