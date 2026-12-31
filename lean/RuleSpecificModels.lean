@@ -35307,4 +35307,162 @@ example : ¬ Rule32DefenceEstablished
   simp [Rule32DefenceEstablished]
 
 
+
+/-! Rule 31–32 cross-model assurance: rescission form routes, registrar
+    discretion boundaries, eligible-claim typing, evidence limits, partial
+    defence outcomes and the two costs consequences. -/
+
+example : Rule31ConsentBasedRescissionApplication
+    { personAffectedByDefaultJudgment := True
+      plaintiffConsentsInWritingToRescission := True
+      Form2BUsed := True
+      applicationMadeToCourt := True
+      courtRescindsJudgment := True } := by
+  simp [Rule31ConsentBasedRescissionApplication]
+
+example : ¬ Rule31ConsentBasedRescissionApplication
+    { personAffectedByDefaultJudgment := True
+      plaintiffConsentsInWritingToRescission := False
+      Form2BUsed := True
+      applicationMadeToCourt := True
+      courtRescindsJudgment := True } := by
+  simp [Rule31ConsentBasedRescissionApplication]
+
+example : Rule31PaidRescissionHearingCompliant
+    { paidRescissionApplicationServedOnJudgmentCreditor := True
+      courtDayNoticeBeforeHearing := 10
+      proofOfServiceAccompaniesApplication := True
+      hearingBeforeJudgeInChambers := True
+      applicationSetDownForHearing := True } := by
+  simp [Rule31PaidRescissionHearingCompliant]
+
+example : ¬ Rule31PaidRescissionHearingCompliant
+    { paidRescissionApplicationServedOnJudgmentCreditor := True
+      courtDayNoticeBeforeHearing := 9
+      proofOfServiceAccompaniesApplication := True
+      hearingBeforeJudgeInChambers := True
+      applicationSetDownForHearing := True } := by
+  simp [Rule31PaidRescissionHearingCompliant]
+
+example : Rule31RegistrarDecisionCompliant
+    { everyClaimDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      writtenApplicationFiledWithRegistrar := True
+      defaultIsFailureToPlead := True
+      defendantGivenAtLeastFiveDaysNoticeOfDefaultApplication := True
+      applicationSeeksResidentialPropertySpeciallyExecutableOrder := True
+      registrarRefersResidentialExecutionApplicationToCourt := True
+      registrarAction := .requireOpenCourtHearing
+      registrarRecordsJudgmentOrDirection := True } := by
+  simp [Rule31RegistrarDecisionCompliant]
+
+example : ¬ Rule31RegistrarDecisionCompliant
+    { everyClaimDebtOrLiquidatedDemand := True
+      defendantInDefaultOfNoticeOrPlea := True
+      writtenApplicationFiledWithRegistrar := True
+      defaultIsFailureToPlead := True
+      defendantGivenAtLeastFiveDaysNoticeOfDefaultApplication := False
+      applicationSeeksResidentialPropertySpeciallyExecutableOrder := True
+      registrarRefersResidentialExecutionApplicationToCourt := False
+      registrarAction := .grantAsRequested
+      registrarRecordsJudgmentOrDirection := True } := by
+  simp [Rule31RegistrarDecisionCompliant]
+
+example : Rule32IntegratedApplicationCompliant
+    { defendantHasDeliveredPlea := True
+      eligibleClaim := .liquidDocument
+      noticeAndAffidavitWithinFifteenDaysOfPlea := True
+      deponentCanSwearPositivelyToFacts := True
+      causeOfActionAndAmountVerified := True
+      pointOfLawAndSupportingFactsIdentified := True
+      explainsWhyDefenceRaisesNoIssueForTrial := True
+      interestOrCostsClaimed := False
+      associatedInterestAndCostsIncluded := False
+      liquidDocumentClaim := True
+      liquidDocumentCopyAnnexed := True
+      hearingAtLeastFifteenDaysAfterNotice := True } := by
+  simp [Rule32IntegratedApplicationCompliant,
+    Rule32ApplicationCompliant, Rule32ClaimClassificationCompliant]
+
+example : ¬ Rule32IntegratedApplicationCompliant
+    { defendantHasDeliveredPlea := True
+      eligibleClaim := .ejectment
+      noticeAndAffidavitWithinFifteenDaysOfPlea := True
+      deponentCanSwearPositivelyToFacts := True
+      causeOfActionAndAmountVerified := True
+      pointOfLawAndSupportingFactsIdentified := True
+      explainsWhyDefenceRaisesNoIssueForTrial := True
+      interestOrCostsClaimed := False
+      associatedInterestAndCostsIncluded := False
+      liquidDocumentClaim := True
+      liquidDocumentCopyAnnexed := True
+      hearingAtLeastFifteenDaysAfterNotice := True } := by
+  simp [Rule32IntegratedApplicationCompliant,
+    Rule32ApplicationCompliant, Rule32ClaimClassificationCompliant]
+
+example : Rule32EvidenceRestrictionsCompliant
+    { plaintiffAdducesEvidenceOutsideRule32TwoAffidavit := False
+      eitherPartyCrossExaminesAffidavitOrOralWitness := False
+      courtQuestionsOralWitnessToElucidateMatter := True } := by
+  simp [Rule32EvidenceRestrictionsCompliant]
+
+example : ¬ Rule32EvidenceRestrictionsCompliant
+    { plaintiffAdducesEvidenceOutsideRule32TwoAffidavit := True
+      eitherPartyCrossExaminesAffidavitOrOralWitness := False
+      courtQuestionsOralWitnessToElucidateMatter := True } := by
+  simp [Rule32EvidenceRestrictionsCompliant]
+
+example : Rule32HearingOutcomeCompliant
+    { defendantEstablishedSecurityOrBonaFideDefence := True
+      courtGrantsLeaveToDefend := True
+      actionProceedsAsIfNoSummaryJudgmentApplication := True
+      summaryJudgmentEntered := False
+      multipleDefendantsWithDifferentEntitlement := True
+      leaveGrantedToEntitledDefendant := True
+      judgmentAgainstDefendantNotEntitled := True
+      defendantEntitledToDefendPartOfClaim := True
+      leaveGrantedForPartOfClaim := True
+      judgmentEnteredForBalance := False
+      balancePaidToPlaintiff := False
+      leaveGrantedUnconditionallyOrOnTerms := True } := by
+  simp [Rule32HearingOutcomeCompliant]
+
+example : ¬ Rule32HearingOutcomeCompliant
+    { defendantEstablishedSecurityOrBonaFideDefence := True
+      courtGrantsLeaveToDefend := False
+      actionProceedsAsIfNoSummaryJudgmentApplication := False
+      summaryJudgmentEntered := False
+      multipleDefendantsWithDifferentEntitlement := False
+      leaveGrantedToEntitledDefendant := False
+      judgmentAgainstDefendantNotEntitled := False
+      defendantEntitledToDefendPartOfClaim := False
+      leaveGrantedForPartOfClaim := False
+      judgmentEnteredForBalance := False
+      balancePaidToPlaintiff := False
+      leaveGrantedUnconditionallyOrOnTerms := False } := by
+  simp [Rule32HearingOutcomeCompliant]
+
+example : Rule32IntegratedCostsOrderCompliant
+    { summaryJudgmentApplicationMadeOutsideEligibleClaimTerms := False
+      plaintiffKnewDefenceEntitledDefendantToLeave := True
+      courtStaysActionUntilPlaintiffPaysDefendantCosts := True
+      thoseCostsTaxedAttorneyAndClient := True
+      summaryJudgmentRefused := True
+      plaintiffSubstantiallySucceedsAtTrial := True
+      courtFindsDefenceUnreasonable := True
+      plaintiffCostsTaxedAttorneyAndClientAfterTrial := True } := by
+  simp [Rule32IntegratedCostsOrderCompliant]
+
+example : ¬ Rule32IntegratedCostsOrderCompliant
+    { summaryJudgmentApplicationMadeOutsideEligibleClaimTerms := False
+      plaintiffKnewDefenceEntitledDefendantToLeave := True
+      courtStaysActionUntilPlaintiffPaysDefendantCosts := True
+      thoseCostsTaxedAttorneyAndClient := True
+      summaryJudgmentRefused := True
+      plaintiffSubstantiallySucceedsAtTrial := True
+      courtFindsDefenceUnreasonable := False
+      plaintiffCostsTaxedAttorneyAndClientAfterTrial := True } := by
+  simp [Rule32IntegratedCostsOrderCompliant]
+
+
 end SouthAfricanUniformRules
