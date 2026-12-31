@@ -1,5 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
+## 1 January 2027 — Form 17 and Form 26 typed schema tranche
+
+Commit `c5cfe5355a93302f4bf195418715e0f3e8268479` adds 22 declarations for typed Form 17 and Form 26 fields. Form 17 validates actual reply dates against the Rule 43 deadline resolver and preserves the no-defence branch; Form 26 validates required case/party/inspection/taxation particulars, bill attachment, printed periods, signature and date. Positive/negative tests cover missing fields, invalid dates, wrong periods and a late reply. Lean run #1523 and Pages/provenance run #3085 were queued at this checkpoint; do not mark validated until both pass.
+
+
 ## 1 January 2027 — Form 21 auction-to-registration integration batch
 
 Commit `b81e887b51babde5cdad1c356cbddd2bfa68d415` adds a compositional Form 21 workflow across the sale-condition, bid/sheriff, purchaser-default, possession/eviction, conveyancer-replacement, typed financial/occupation and transfer/insurance/title models. It enforces cross-record consistency and tests the valid sale, mismatched deposit/guarantee/possession data, cancellation without reauction, transfer after reauction and conditional occupation/eviction. The blank condition 9(a) commission formula remains unresolved; the completion flag does not purport to supply it. The full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1522](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53051128720). Exact provenance, legal-coverage, site and browser validation passed in [Pages run #3083](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53051453585). Intermediate Pages run #3079 caught the missing new declaration inventory; the provenance register was reconciled and the duplicate group removed before #3083 passed.

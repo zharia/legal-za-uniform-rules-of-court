@@ -1,5 +1,19 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Form 17 and Form 26 typed schema tranche
+
+Added 22 Lean declarations to `lean/ScheduleFormCatalogue.lean`:
+
+- **Form 17:** typed division/party/order particulars; annexed applicant statement; valid applicant signature date; conditional respondent reply fields; actual reply date checked against the Rule 43 service-date deadline resolver; no-defence route does not require reply fields.
+- **Form 26:** typed division/case/party/notice-giver, taxing-master place, inspection address and hours, attached bill, exact ten-day inspection and subsequent ten-day opposition periods, attorney/recipient particulars, signature and valid date.
+- Positive/negative regressions cover complete notices, missing identity/order/case/bill/address, invalid dates, wrong periods, a reply beyond the Rule 43 deadline, and the no-defence branch.
+- These schemas validate required presence and selected types/conditions; they do not parse the legal sufficiency of free-text orders, defences or objections, and do not complete all governing-Rule relationships.
+
+Implementation commit: `c5cfe5355a93302f4bf195418715e0f3e8268479`. Lean run #1523 and Pages/provenance run #3085 were queued at this checkpoint. The declaration inventory and legal-coverage guard have been updated; validation remains pending.
+
+**Disposition:** Forms 17 and 26 remain Partial; M5 remains Partial.
+
+
 ## 1 January 2027 — Form 21 auction-to-registration integration batch
 
 Added a single compositional workflow over seven existing Form 21 models: current sale conditions; bid/sheriff safeguards; purchaser-default remedies; possession/eviction; conveyancer replacement; typed financial/occupation terms; and transfer/insurance/title terms. The new predicate enforces cross-record consistency for the deposit percentage, guarantee period, purchaser-possession state, conveyancer appointment, sale signature, deposit payment, insurance demand, servitudes/title terms and no-deficiency disclaimer. It also rejects direct transfer after cancellation unless the property has been reauctioned.
