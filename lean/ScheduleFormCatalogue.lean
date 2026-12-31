@@ -4015,7 +4015,7 @@ structure Form21TransferInsuranceTitleTerms2024 where
   improvementsFullValueCents : Option Nat
   purchaserInsuresImprovements : Bool
   proofOfInsuranceGivenToSheriff : Bool
-  insurancePolicyKeptInForceUntilTransfer : Bool
+  insurancePolicyKeptInForceUntilTransferRegistered : Bool
   purchaserFailedToInsureAsDemanded : Bool
   sheriffEffectsInsurance : Bool
   insuranceCostChargedToPurchaser : Bool
@@ -4041,7 +4041,7 @@ def ValidForm21TransferInsuranceTitleTerms2024
   (!a.purchaserInsuresImprovements ||
     (a.sheriffDemandsImprovementsInsurance &&
       a.proofOfInsuranceGivenToSheriff &&
-      a.insurancePolicyKeptInForceUntilTransfer)) &&
+      a.insurancePolicyKeptInForceUntilTransferRegistered)) &&
   (!a.sheriffEffectsInsurance ||
     (a.sheriffDemandsImprovementsInsurance &&
       a.purchaserFailedToInsureAsDemanded &&
@@ -4067,7 +4067,7 @@ def form21TransferInsuranceTitleTermsCompleteFixture :
     improvementsFullValueCents := none
     purchaserInsuresImprovements := false
     proofOfInsuranceGivenToSheriff := false
-    insurancePolicyKeptInForceUntilTransfer := false
+    insurancePolicyKeptInForceUntilTransferRegistered := false
     purchaserFailedToInsureAsDemanded := false
     sheriffEffectsInsurance := false
     insuranceCostChargedToPurchaser := false
@@ -4142,7 +4142,7 @@ theorem form21_purchaser_insurance_requires_proof_and_continuity :
         improvementsFullValueCents := some 100000
         purchaserInsuresImprovements := true
         proofOfInsuranceGivenToSheriff := false
-        insurancePolicyKeptInForceUntilTransfer := true } = false := by decide
+        insurancePolicyKeptInForceUntilTransferRegistered := true } = false := by decide
 
 theorem form21_purchaser_insurance_accepts_proof_and_continuity :
     ValidForm21TransferInsuranceTitleTerms2024
@@ -4151,7 +4151,7 @@ theorem form21_purchaser_insurance_accepts_proof_and_continuity :
         improvementsFullValueCents := some 100000
         purchaserInsuresImprovements := true
         proofOfInsuranceGivenToSheriff := true
-        insurancePolicyKeptInForceUntilTransfer := true } = true := by decide
+        insurancePolicyKeptInForceUntilTransferRegistered := true } = true := by decide
 
 theorem form21_sheriff_may_insure_after_purchaser_failure :
     ValidForm21TransferInsuranceTitleTerms2024
