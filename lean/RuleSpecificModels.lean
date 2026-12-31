@@ -12239,6 +12239,47 @@ theorem rule34_without_prejudice_offer_is_not_disclosed_before_judgment
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hconfidential, _, _, _⟩
   exact hconfidential ⟨hwithout, hbefore⟩
 
+
+/-! Rule 34 date resolvers: acceptance, performance, enforcement notice and
+    post-judgment costs reconsideration. All unqualified day periods use
+    Rule 1's court-day default. -/
+
+def rule34AcceptanceDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 6 15
+    "date notice of offer or tender is received"
+
+def rule34AcceptanceExpiry (noticeReceivedDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34AcceptanceDeadlineSpecification
+    noticeReceivedDate 35 .nextCourtDay 10
+
+def rule34PerformanceDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 7 10
+    "date notice of acceptance of offer or tender is delivered"
+
+def rule34PerformanceExpiry (acceptanceNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34PerformanceDeadlineSpecification
+    acceptanceNoticeDate 30 .nextCourtDay 10
+
+def rule34EnforcementNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 7 5
+    "date five-day written enforcement notice is delivered"
+
+def rule34EnforcementApplicationEarliestDate (enforcementNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34EnforcementNoticeDeadlineSpecification
+    enforcementNoticeDate 20 .nextCourtDay 10
+
+def rule34CostsReconsiderationDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 12 5
+    "date costs judgment is given"
+
+def rule34CostsReconsiderationNoticeExpiry (costsJudgmentDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34CostsReconsiderationDeadlineSpecification
+    costsJudgmentDate 20 .nextCourtDay 10
+
 /-! ## Rule 34A — interim payments in personal-injury and death claims -/
 
 structure Rule34AInterimPaymentFacts where
@@ -37914,5 +37955,34 @@ example : ¬ Rule34AFinalAdjustmentCompliant
       claimInReconvention := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
+
+
+/-! Rule 34 date-level deadline regressions. -/
+
+example : rule34AcceptanceExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 28 } := by
+  native_decide
+
+example : southAfricanDeadlineSatisfiedBetween
+    rule34AcceptanceDeadlineSpecification
+    { year := 2026, month := 4, day := 2 }
+    { year := 2026, month := 4, day := 27 } = some false := by
+  native_decide
+
+example : rule34PerformanceExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 20 } := by
+  native_decide
+
+example : rule34EnforcementApplicationEarliestDate
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 13 } := by
+  native_decide
+
+example : rule34CostsReconsiderationNoticeExpiry
+    { year := 2026, month := 4, day := 2 } =
+      some { year := 2026, month := 4, day := 13 } := by
+  native_decide
 
 end SouthAfricanUniformRules
