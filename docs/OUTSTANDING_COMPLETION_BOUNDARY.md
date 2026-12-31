@@ -1,10 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** 936cb3c7a7834bb7626168ce17f554efbd48808a; the full eight-module build and unfinished-proof/axiom guard passed in [run #1508](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53038622618). This includes Form 21 conditions 4 and 5(a)–(c): bid-dispute re-auction, sheriff selling mistakes, suspected bidder inability to pay, refusal/provisional acceptance, and re-auction after refusal. A follow-up naming refinement makes the immediate timing in condition 5(c) explicit; run #1509 is pending.
+**Latest validated Lean head:** 1573e8ba1f521fb273d952444d29e3151111a356; full eight-module build and unfinished-proof/axiom guard passed in [run #1512](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53039233821). This includes the Form 21 conditions 4 and 5(a)–(c) safeguards and the Rule 34A causal-nexus refinement: claimed medical costs/loss of income must arise from physical disability or death. The intermediate Rule 34A runs #1510 and #1511 exposed projection/fixture defects; both were corrected before #1512 passed.
 
-**Latest completed Pages/source-consistency check:** [run #2940 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53038245842), including exact eight-module declaration provenance, source/coverage consistency and browser acceptance checks. The expanded 4,485-declaration inventory and new Form 21 source crosswalk are under validation in run #2946.
+**Latest completed Pages/source-consistency check:** [run #2951 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53039442953), including exact declaration provenance, source/coverage consistency and browser acceptance checks.
 
-**Live declaration inventory at the latest regenerated provenance:** 4,485 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4,486 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness.
 
 
 
@@ -2330,3 +2330,12 @@ An initial implementation duplicated existing resolvers and displaced the canoni
 - Condition 5(c): a re-auction after refusal is gated by refusal under the suspicion pathway; the field now explicitly records that the re-auction is immediate.
 - Fourteen positive/negative examples cover optionality and invalid event combinations. Full Lean run #1508 passed before the immediate-field naming refinement; #1509 is pending. The provenance refresh records 17 new declarations and exact line mappings; Pages/source validation #2946 is pending.
 - Form 21 remains Partial. This tranche does not close the commission blank in condition 9(a), the fully typed title/insurance/transfer/occupation terms, the integrated sale-to-transfer workflow, or M5's full 38-form/source-proof exit gate.
+
+
+## Rule 34A — injury/death causal nexus and complete order gateway (31 December 2026)
+
+- Rule 34A(1) now requires that medical costs or loss of income arise from physical disability or death, in addition to an eligible personal-injury/death damages claim, expiry of the notice-to-defend period, and an application.
+- The new positive/negative theorem proves the nexus requirement; a regression rejects an otherwise eligible application where the causal link is absent.
+- Rule34AOrderFullyPermitted composes the application, Rule 34A(2) affidavit particulars and documentary proof, and the independent subrule (4)–(5) liability/judgment, justness, proportionate-amount and insurance/means gates. Four additional regression witnesses reject missing application, affidavit particulars or supporting proof.
+- Intermediate Lean failures were resolved: first, theorem projections were corrected for the added conjunct; second, both fixture records were populated with the new causal-nexus field. Integrated Lean run #1512 passed; provenance and Pages/source validation run #2951 passed.
+- Rule 34A remains Partial. Source/amendment proof, the Rule 6 interaction, full means/discretion factors, complete final-adjustment paths and independent review remain open.
