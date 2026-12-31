@@ -38517,13 +38517,16 @@ example : ¬ Rule34AFinalAdjustmentCompliant
     neither pleaded nor disclosed before quantum is determined. -/
 
 example : Rule34AFurtherProcedureDirectionPermitted
-    rule34aInterimPaymentEligibleFixture := by
+    ({ rule34aInterimPaymentEligibleFixture with
+       courtDirectsFurtherProcedureOrEarlyTrial := True } :
+      Rule34AInterimPaymentFacts) := by
   simp [Rule34AFurtherProcedureDirectionPermitted,
     rule34aInterimPaymentEligibleFixture]
 
 example : ¬ Rule34AFurtherProcedureDirectionPermitted
     ({ rule34aInterimPaymentEligibleFixture with
-       interimPaymentApplicationMade := False } :
+       interimPaymentApplicationMade := False
+       courtDirectsFurtherProcedureOrEarlyTrial := True } :
       Rule34AInterimPaymentFacts) := by
   simp [Rule34AFurtherProcedureDirectionPermitted,
     rule34aInterimPaymentEligibleFixture]
