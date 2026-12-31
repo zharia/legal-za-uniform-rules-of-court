@@ -12357,16 +12357,20 @@ theorem rule34a_application_permits_mutatis_mutandis_reconvention
 theorem rule34a_original_claim_requires_medical_costs_or_loss_of_income
     (a : Rule34AInterimPaymentFacts)
     (h : Rule34AApplicationPermitted a)
-    (horiginal : a.claimForPersonalInjuryOrDeathDamages) :
-    a.claimForMedicalCostsOrLossOfIncome :=
-  h.2.2.2
+    (horiginal : a.claimForPersonalInjuryOrDeathDamages)
+    (hnotreconvention : ¬ a.claimInReconvention) :
+    a.claimForMedicalCostsOrLossOfIncome := by
+  rcases h.2.2.2 with hreconvention | hmedical
+  · exact False.elim (hnotreconvention hreconvention)
+  · exact hmedical
 
 theorem rule34a_order_requires_liability_admission_or_judgment_and_means
     (a : Rule34AInterimPaymentFacts)
     (h : Rule34AInterimPaymentOrderPermitted a) :
     (a.defendantAdmittedLiabilityInWriting ∨
       a.plaintiffHasJudgmentForDamagesToBeDetermined) ∧
-      (a.defendantInsured ∨ a.defendantHasMeans) := ⟨h.1, h.2.2.2.2⟩
+      (a.defendantInsured ∨ a.defendantHasMeans) :=
+  ⟨h.1, h.2.2.2.2.1⟩
 
 theorem rule34a_order_requires_non_disclosure_until_quantum_is_determined
     (a : Rule34AInterimPaymentFacts)
