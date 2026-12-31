@@ -6,7 +6,7 @@ Added a single compositional workflow over seven existing Form 21 models: curren
 
 Seven positive/negative regressions cover the complete path, mismatched deposit percentage, mismatched guarantee period, inconsistent possession state, transfer after cancellation without reauction, transfer after reauction, and conditional occupation/eviction. The condition 9(a) commission field remains a completion flag only; no formula or amount has been invented.
 
-Implementation commit: `b81e887b51babde5cdad1c356cbddd2bfa68d415`. Lean run #1522 and Pages/provenance run #3079 were running when this entry was prepared. The exact declaration inventory and legal-coverage assertions are being updated; do not treat this tranche as validated until both checks pass.
+Implementation commit: `b81e887b51babde5cdad1c356cbddd2bfa68d415`. The full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1522](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53051128720). The exact provenance, legal-coverage, site and browser checks passed in [Pages run #3083](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53051453585). An intermediate Pages run #3079 correctly exposed the not-yet-updated provenance inventory; the exact inventory was added and the duplicate group introduced during that reconciliation was removed before the successful #3083 run.
 
 **Disposition:** Form 21 remains Partial. The integrated workflow closes the previously separate-model composition gap, not the blank commission formula, full field schema, source/version reconciliation or independent-review gates.
 
@@ -42,9 +42,9 @@ Completed full page-image comparison of First Schedule Forms 2B and 2C against t
 > **Active deadline and execution plan:** complete a repository-backed candidate within the next 24 hours. The canonical work sequence, definition of done, validation gates and deliverables are in [docs/ONE_DAY_COMPLETION_PLAN.md](docs/ONE_DAY_COMPLETION_PLAN.md). The previous multi-month estimate is superseded. Work remains batched across Rule families; declaration counts do not establish completion.
 
 
-**Latest validated Lean code head:** `ee7da9dbe43ae94ccdf0ea17332e90c17abb7b55`; [full eight-module Lean build and unfinished-proof/axiom guard passed in run #1521](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53050687593). This includes the Form 17/Rule 43 defended-reply/service-date bridge and Form 26/Rule 70 sequential-taxation, notice and seasonal-set-down integration.
-**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #3077](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53050782571), with the 4,520-declaration inventory, exact line provenance, legal-source/coverage consistency and browser acceptance.
-**Live declaration inventory:** 4,520 declarations across eight Lean modules and 398 module/section groups, all 398 source-linked. This is traceability metadata, not legal completeness evidence.
+**Latest validated Lean code head:** `b81e887b51babde5cdad1c356cbddd2bfa68d415`; [full eight-module Lean build and unfinished-proof/axiom guard passed in run #1522](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53051128720). This includes the Form 17/Rule 43 and Form 26/Rule 70 integrated workflows, plus the Form 21 auction-to-registration composition across seven existing sale, event, financial and transfer models.
+**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #3083](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53051453585), with the 4,530-declaration inventory, exact line provenance, legal-source/coverage consistency and browser acceptance.
+**Live declaration inventory:** 4,530 declarations across eight Lean modules and 399 module/section groups, all 399 source-linked. This is traceability metadata, not legal completeness evidence.
 
 
 ## Integrated implementation tranche
