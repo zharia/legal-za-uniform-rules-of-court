@@ -96,7 +96,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 65 | Commissioners of the Court | 5931 | New positive/negative witnesses cover the non-resident appointment boundary and compliant foreign-commissioner route; historic transition proof remains open |
 | 66 | Duration of writs of execution | 5944 | Single canonical model retained with an opaque Prescription Act s 11(a)(ii) proposition; duplicate weaker model removed; existing positive/negative witnesses retained |
 | 67 | Tariff of court fees | 5953 | Partial model |
-| 67A | Costs | 5979 | Partial costs and scale model; Rule 67A(4) urgency and multiple-practitioner indications are constrained to an application in an existing costs order |
+| 67A | Costs | 5979 | Partial costs and scale model; Rule 67A(4) urgency and multiple-practitioner indications are constrained to an application in an existing costs order; Rule 67A–69 bridge links costs-order allowance to Rule 69 court authorisation |
 | 68 | Tariff for sheriffs | 6039 | Partial sheriff tariff application and dispute model; full tariff item schedule remains open |
 | 68A | Tariff of fees and allowances for intermediaries in proceedings other than criminal | 6361 | Partial intermediary fee/transport/subsistence tariff model; new positive/negative witnesses cover daily appearance cap, transport mode conditions and the 24-hour subsistence/documentation boundary; GN R.6230/2025 |
 | 69 | Tariff of fees for legal practitioners who appear in the Superior Courts | 6436 | Partial legal-practitioner tariff and reservation-fee model |
