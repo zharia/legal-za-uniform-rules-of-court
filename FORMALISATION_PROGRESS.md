@@ -4533,3 +4533,12 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - It checks the sale/case, Registrar of Deeds/province, registered owner and farm, district/extent, deed number/date, encumbrances-or-none statement, Group Areas status, search fee and registrar date/signature.
 - Added four positive/negative theorems, provenance and CI theorem-presence guard.
 - The source is a historical form transcription cross-checked against the Department-hosted original Rules PDF. This predicate does not establish present-day currency or replace a current deeds-office search.
+
+
+## M5 — Form 21 full-clause reconciliation — 31 December 2026
+
+- Reconciled the complete 2024 Form 21 transcription (conditions 1–14, heading, sale certificate and purchaser undertaking) against the existing `Form21CurrentSaleConditions2024` predicate.
+- Recorded each clause's existing executable coverage and unimplemented schema/workflow obligations in [FORM_SCHEMA_COMPLETION_MATRIX.md](docs/FORM_SCHEMA_COMPLETION_MATRIX.md).
+- The reconciliation confirms that the existing predicate is selective: in particular it does not yet model the sheriff's bid discretion and re-auction routes, purchaser-default/judicial remedies, possession/occupation, transfer alternatives, insurance, title qualifications or conveyancer replacement.
+- No Lean declarations were added in this documentation batch; no new Lean validation is claimed. The latest existing integrated Lean evidence remains run #1449 and the latest existing Pages evidence remains run #2750, both preceding this batch.
+- M5 remains **Partial**. The current Form 21 transcription expressly remains unverified by full primary Gazette page-image comparison. Next implementation batch is clauses 4–5 and 8, preserving the distinction between permissive powers and mandatory duties, then clauses 9–14.
