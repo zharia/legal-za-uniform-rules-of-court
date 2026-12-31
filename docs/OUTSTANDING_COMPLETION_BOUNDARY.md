@@ -2183,3 +2183,8 @@ Rule 41A(3)(b) now has a typed directing-authority model limited to Judge, Rule 
 ## M5 — active-form schema/evidence ledger — 31 December 2026
 
 Added [the 38-form schema and evidence matrix](FORM_SCHEMA_COMPLETION_MATRIX.md). It reconciles field-slot catalogue presence, selective executable validation and source-image proof for every active form. This closes the absence of a single per-form evidence dashboard, not the underlying M5 acceptance criteria. Full schemas and full primary-image proofreading remain open; Form 16B's Rule 54 field discrepancy remains expressly unresolved. M5 stays Partial.
+
+
+## M5 — summons/rescission document checks — 31 December 2026
+
+Forms 2B, 2C, 9 and 10 now have additional source-derived document-completion predicates and positive/negative Lean theorems. Forms 9/10 retain the variable notice-to-defend period and enforce the printed 20-day subsequent pleading period in Form 10. The code batches passed full Lean CI (#1437 and #1438). The provenance size/module count were corrected after Pages CI exposed a one-declaration count error; the latest Pages rerun is pending. This is targeted form validation, not complete schemas or M5 closure.
