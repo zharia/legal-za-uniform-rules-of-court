@@ -144,7 +144,7 @@ assert any(re.match(r"^\|\s*First\s*\|\s*8\s*\|", line)
            for line in proof_open), "Form 8 must remain open until its full page span is visually reconciled"
 for form in ("11", "12"):
     assert any(re.match(rf"^\|\s*First\s*\|\s*{form}\s*\|", line)
-               and "Full field-by-field image comparison completed" in line
+               and "Full field-by-field visual comparison completed" in line
                for line in proof_complete), f"Form {form} Gazette image proof must be recorded"
 
 print(
