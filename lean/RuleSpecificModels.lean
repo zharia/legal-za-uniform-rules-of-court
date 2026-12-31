@@ -28604,6 +28604,7 @@ example : ValidRule49ASection3165bRecordGate2026
         appealUnderSection3153ToFullCourt := True
         registrarPreparesElectronicRecordCopy := True
         stateReceivesElectronicRecordCopy := True
+        appellantRequestsRecordCopy := True
         appellantPaysPrescribedFee := True
         registrarConsidersAppellantTooPoor := False
         registrarDecidesToFurnishWithoutFee := False
@@ -28618,6 +28619,7 @@ example : ¬ ValidRule49ASection3165bRecordGate2026
         appealUnderSection3153ToFullCourt := True
         registrarPreparesElectronicRecordCopy := True
         stateReceivesElectronicRecordCopy := True
+        appellantRequestsRecordCopy := True
         appellantPaysPrescribedFee := True
         registrarConsidersAppellantTooPoor := False
         registrarDecidesToFurnishWithoutFee := False
