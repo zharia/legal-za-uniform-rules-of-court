@@ -1,6 +1,6 @@
 # Rule 27 — Extension of time, removal of bar and condonation: clause-by-clause formalisation audit
 
-**Status:** Partial — agreement and court-application routes are separated; court relief is scoped to a time limit prescribed by the Rules or an order; good-cause, post-expiry, expiry-consequence, condonation and rule nisi revival gateways are represented. Exhaustive term/order alternatives and cross-rule integration remain open.  
+**Status:** Partial — agreement and court-application routes are separated; court relief is scoped to a time limit prescribed by the Rules or an order; good-cause, post-expiry, expiry-consequence, condonation and rule nisi revival gateways are represented. Form 17 late replies and Form 26 late opposition now have explicit Rule 27(3) bridges; integration with Rule 26 automatic-bar state and exhaustive term/order alternatives remain open.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 27, lines 1984–2005, including only the inline amendment annotations printed in that transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -39,6 +39,7 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 ## Acceptance evidence still required
 
 - [ ] Add positive and negative witnesses for party agreement excluding the court route versus a valid court application; missing scope, notice or good cause; pre-expiry/post-expiry; each expiry-consequence remedy; condonation; revival and no-reservice.
+- [x] Add Form 17 late-reply and Form 26 late-opposition bridges to Rule 27(3), with positive good-cause/court-condonation and negative no-good-cause witnesses. The positive fixture confirms that Rule 27(3) does not import Rule 27(1)'s notice gateway.
 - [ ] Add a cross-rule test showing how a Rule 26 bar can be addressed through the Rule 27 extension/condonation routes without treating either as automatic.
 - [ ] Add independent tests for time limits fixed by the Rules, a court order, and an order extending/abridging time, using only in-repository Rule text.
 - [ ] Add explicit tests for the optional terms and distinct recall/variation/cancellation outcomes without treating any as mandatory.
@@ -46,3 +47,8 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 - [ ] Run the full Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance suite after the latest Rule 27 changes.
 
 **Source-proof disposition:** Rule 27's supplied transcription and its inline amendment annotations have been reviewed. Rule 27 remains **Partial** pending adversarial witnesses, cross-rule integration and source-version proof.
+
+
+## Form 17/Form 26 late-response integration — 1 January 2027
+
+The new bridge predicates Form17Rule43LateReplyCondonationRouteCompliant and Form26Rule70LateOppositionCondonationRouteCompliant connect the form-specific late-response states to Rule27CondonationOrderCompliant. Both require the non-compliance to be identified, actual court condonation and good cause. The positive Rule 27(3) fixture sets noticeOfApplication to False to guard against incorrectly importing Rule 27(1)'s notice gateway into Rule 27(3). Four regression theorems cover the Form 17 and Form 26 positive/negative cases. The Rule 26 automatic-bar state remains a distinct, outstanding integration target.
