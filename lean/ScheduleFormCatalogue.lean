@@ -3016,6 +3016,145 @@ theorem form21_current_2024_rejects_missing_no_deficiency_condition :
         sheriffNoDeficiencyLiabilityIncluded := false } = false := by decide
 
 
+
+/-! ## Form 21 — executable default, eviction and conveyancer workflows
+
+The preceding Form21CurrentSaleConditions2024 predicate checks that the prescribed
+conditions are present and that selected scalar requirements are populated. These
+separate event models preserve the permissive/judicial modality in conditions
+8(a)–(c) and 14; they do not infer that an event occurred merely because a clause
+appears in the printed conditions. -/
+
+structure Form21DefaultRemedyWorkflow2024 where
+  purchaserDefaultOccurred : Bool
+  sheriffWrittenReportFiled : Bool
+  purchaserGivenDueNotice : Bool
+  judgeCancelsSale : Bool
+  propertyReauctioned : Bool
+  aggrievedCreditorApplied : Bool
+  purchaserGivenWrittenLossNotice : Bool
+  judgeGrantsLossRecoveryJudgment : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm21DefaultRemedyWorkflow2024
+    (a : Form21DefaultRemedyWorkflow2024) : Bool :=
+  (!a.judgeCancelsSale ||
+    (a.purchaserDefaultOccurred && a.sheriffWrittenReportFiled &&
+      a.purchaserGivenDueNotice)) &&
+  (!a.propertyReauctioned || a.judgeCancelsSale) &&
+  (!a.judgeGrantsLossRecoveryJudgment ||
+    (a.purchaserDefaultOccurred && a.aggrievedCreditorApplied &&
+      a.sheriffWrittenReportFiled && a.purchaserGivenWrittenLossNotice))
+
+def form21DefaultRemedyWorkflowCompleteFixture : Form21DefaultRemedyWorkflow2024 :=
+  { purchaserDefaultOccurred := true
+    sheriffWrittenReportFiled := true
+    purchaserGivenDueNotice := true
+    judgeCancelsSale := true
+    propertyReauctioned := true
+    aggrievedCreditorApplied := true
+    purchaserGivenWrittenLossNotice := true
+    judgeGrantsLossRecoveryJudgment := true }
+
+theorem form21_default_workflow_accepts_notice_report_and_judicial_remedies :
+    ValidForm21DefaultRemedyWorkflow2024
+      form21DefaultRemedyWorkflowCompleteFixture = true := by decide
+
+theorem form21_default_workflow_rejects_cancellation_without_due_notice :
+    ValidForm21DefaultRemedyWorkflow2024
+      { form21DefaultRemedyWorkflowCompleteFixture with
+        purchaserGivenDueNotice := false } = false := by decide
+
+theorem form21_default_workflow_rejects_cancellation_without_sheriff_report :
+    ValidForm21DefaultRemedyWorkflow2024
+      { form21DefaultRemedyWorkflowCompleteFixture with
+        sheriffWrittenReportFiled := false } = false := by decide
+
+theorem form21_default_workflow_rejects_reauction_without_cancellation :
+    ValidForm21DefaultRemedyWorkflow2024
+      { form21DefaultRemedyWorkflowCompleteFixture with
+        judgeCancelsSale := false } = false := by decide
+
+theorem form21_default_workflow_rejects_loss_judgment_without_aggrieved_creditor_application :
+    ValidForm21DefaultRemedyWorkflow2024
+      { form21DefaultRemedyWorkflowCompleteFixture with
+        aggrievedCreditorApplied := false } = false := by decide
+
+theorem form21_default_workflow_rejects_loss_judgment_without_written_notice :
+    ValidForm21DefaultRemedyWorkflow2024
+      { form21DefaultRemedyWorkflowCompleteFixture with
+        purchaserGivenWrittenLossNotice := false } = false := by decide
+
+structure Form21PossessionEvictionWorkflow2024 where
+  purchaserAlreadyInPossession : Bool
+  sheriffAppliesForEviction : Bool
+  affectedPartiesGivenNotice : Bool
+  judgeGrantsEvictionOrder : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm21PossessionEvictionWorkflow2024
+    (a : Form21PossessionEvictionWorkflow2024) : Bool :=
+  (!a.sheriffAppliesForEviction ||
+    (a.purchaserAlreadyInPossession && a.affectedPartiesGivenNotice)) &&
+  (!a.judgeGrantsEvictionOrder || a.sheriffAppliesForEviction)
+
+theorem form21_eviction_workflow_rejects_application_without_possession :
+    ValidForm21PossessionEvictionWorkflow2024
+      { purchaserAlreadyInPossession := false
+        sheriffAppliesForEviction := true
+        affectedPartiesGivenNotice := true
+        judgeGrantsEvictionOrder := false } = false := by decide
+
+theorem form21_eviction_workflow_rejects_application_without_affected_party_notice :
+    ValidForm21PossessionEvictionWorkflow2024
+      { purchaserAlreadyInPossession := true
+        sheriffAppliesForEviction := true
+        affectedPartiesGivenNotice := false
+        judgeGrantsEvictionOrder := false } = false := by decide
+
+theorem form21_eviction_workflow_accepts_not_applying_when_not_in_possession :
+    ValidForm21PossessionEvictionWorkflow2024
+      { purchaserAlreadyInPossession := false
+        sheriffAppliesForEviction := false
+        affectedPartiesGivenNotice := false
+        judgeGrantsEvictionOrder := false } = true := by decide
+
+structure Form21ConveyancerReplacementWorkflow2024 where
+  executionCreditorAppointedConveyancer : Bool
+  appointedConveyancerProceedsTimeously : Bool
+  appointedConveyancerProceedsSatisfactorily : Bool
+  sheriffAppointsReplacement : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm21ConveyancerReplacementWorkflow2024
+    (a : Form21ConveyancerReplacementWorkflow2024) : Bool :=
+  (!a.sheriffAppointsReplacement ||
+    (a.executionCreditorAppointedConveyancer &&
+      (!a.appointedConveyancerProceedsTimeously ||
+        !a.appointedConveyancerProceedsSatisfactorily)))
+
+theorem form21_conveyancer_replacement_requires_original_appointment :
+    ValidForm21ConveyancerReplacementWorkflow2024
+      { executionCreditorAppointedConveyancer := false
+        appointedConveyancerProceedsTimeously := false
+        appointedConveyancerProceedsSatisfactorily := false
+        sheriffAppointsReplacement := true } = false := by decide
+
+theorem form21_conveyancer_replacement_requires_timeous_or_satisfactory_failure :
+    ValidForm21ConveyancerReplacementWorkflow2024
+      { executionCreditorAppointedConveyancer := true
+        appointedConveyancerProceedsTimeously := true
+        appointedConveyancerProceedsSatisfactorily := true
+        sheriffAppointsReplacement := true } = false := by decide
+
+theorem form21_conveyancer_replacement_not_mandatory_when_performance_satisfactory :
+    ValidForm21ConveyancerReplacementWorkflow2024
+      { executionCreditorAppointedConveyancer := true
+        appointedConveyancerProceedsTimeously := true
+        appointedConveyancerProceedsSatisfactorily := true
+        sheriffAppointsReplacement := false } = true := by decide
+
+
 /-! ## Second Schedule instrument completion checks
 
 These checks concern the printed contents of the historical Second Schedule
