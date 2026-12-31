@@ -4328,7 +4328,7 @@ The Rule 41(1)–(4) withdrawal, abandonment, registrar notification and settlem
 
 ## Rule 41A–Rule 41 settlement enforcement bridge — 31 December 2026
 
-Added a scoped cross-rule predicate for Rule 41A(8)(e) and Rule 41(4). When a mediation settlement is reached, the Rule 41A model must record that Rule 41 applies mutatis mutandis and the Rule 41 settlement state must identify the settlement. Where a party actually applies for judgment on an unperformed mediation settlement, the Rule 41(4) written/signed settlement, non-withdrawal, non-performance, five-day notice and court-discretion premises are enforced. The bridge does not require every mediation settlement to generate an enforcement application. Positive and negative examples plus a theorem extracting the five-day notice condition are included. Implementation commit `629510bdd87ceddcbefce32166b011d8a0812985`; Lean validation pending. The new named declaration requires provenance inventory regeneration.
+Added a scoped cross-rule predicate for Rule 41A(8)(e) and Rule 41(4). When a mediation settlement is reached, the Rule 41A model must record that Rule 41 applies mutatis mutandis and the Rule 41 settlement state must identify the settlement. Where a party actually applies for judgment on an unperformed mediation settlement, the Rule 41(4) written/signed settlement, non-withdrawal, non-performance, five-day notice and court-discretion premises are enforced. The bridge does not require every mediation settlement to generate an enforcement application. Positive and negative examples plus a theorem extracting the five-day notice condition are included. Implementation commit `629510bdd87ceddcbefce32166b011d8a0812985` passed full Lean build and unfinished-proof/axiom guard in run #52999932639. Pages/provenance/source/browser validation passed in run #53000003941. The new bridge and theorem increase the inventory to 4,134 declarations. The new named declaration requires provenance inventory regeneration.
 
 
 ## Rule 41A–Rule 41 bridge proof correction — 31 December 2026
@@ -4344,3 +4344,8 @@ The cross-rule bridge and theorem passed full Lean build and unfinished-proof/ax
 ## Rule 41A mediator-definition and notice-route coverage — 31 December 2026
 
 Added positive/negative witnesses for the Rule 41A(1) definition: voluntary agreement-based mediation, impartiality and independence of the mediator, and facilitation/assistance functions. Added ordinary Form 27 notice and urgent dispensation witnesses, including a negative case proving urgency does not waive the without-prejudice/non-filing status, plus a negative responding-party notice deadline case. Implementation commit `30da39c6e3e207df813660a06528638461d975de`; Lean validation pending. Provenance line references regenerated to 4,134 declarations in `3ff9ff6fc60020ba9d6b7e71cbdf7a6f7bd73398`.
+
+
+## Rule 41A deadline boundary tranche — 31 December 2026
+
+Added six date regressions for the 30-court-day mediation completion period and 5-court-day joint-minute/extension-notice periods: cross-year public-holiday counting, Christmas/New Year transition, leap-day start, month-end start and invalid Gregorian dates. Implementation commit `fdce2db4f2c0567845d773b22a844934c9e01a62`; integrated Lean validation pending. Exact 4,134-entry provenance lines refreshed in `03818eb5411c2fc1f2359a105970155cba12f8e3`.
