@@ -8746,13 +8746,13 @@ theorem rule23_vague_exception_requires_prior_opportunity
     (hvague : e.pleadingVagueOrEmbarrassing) :
     Rule23WithinCourtDays 1 10 e.pleadingReceiptDate e.vaguenessNoticeDeliveryDate = true ∧
       Rule23WithinCourtDays 1 15 e.vaguenessNoticeDeliveryDate e.vaguenessReplyDueDate = true :=
-  h hvague
+  (h hvague).2.1
 
 theorem rule23_exception_setdown_requires_fifteen_day_window
     (e : Rule23ExceptionOrStrikeOut)
     (h : Rule23ExceptionCompliant e) :
     Rule23WithinCourtDays 1 15 e.exceptionDeliveryDate e.exceptionSetDownDate = true :=
-  h.2.2.2.1
+  h.2.2.2.2.1
 
 theorem rule23_strike_out_requires_application
     (e : Rule23ExceptionOrStrikeOut)
@@ -8762,7 +8762,7 @@ theorem rule23_strike_out_requires_application
 theorem rule23_strike_out_requires_prejudice
     (e : Rule23ExceptionOrStrikeOut)
     (h : Rule23StrikeOutCompliant e) :
-    e.prejudiceIfMatterNotStruck := h.2.2.2.2.2.2
+    e.prejudiceIfMatterNotStruck := h.2.2.2.2.2.2.2.2
 
 theorem rule23_no_pleading_over_after_exception_or_strikeout
     (e : Rule23ExceptionOrStrikeOut)
