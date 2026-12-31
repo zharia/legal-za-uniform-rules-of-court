@@ -50,7 +50,7 @@ GN R.7531 supplies the complete Form 16B text in the Gazette itself. The reposit
 
 The Form 25 primary-source dependency is closed. Remaining form work is:
 
-- Complete full field-by-field page-image proof for the 5 active forms still open. 33 of 38 are now visually compared, including Forms 26 and 27 (GN R.107/2020, Gazette pp. 35–37), Forms 20A and 21A (GN R.1272/2017, Gazette pp. 39–42), Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
+- Complete full field-by-field page-image proof for the 2 active forms still open. 36 of 38 are now visually compared, including Forms 2, 2(A) and 17 (GN R.3/2016, Gazette pp. 31–33; GN R.1318/2018, pp. 37–38), Forms 26 and 27 (GN R.107/2020, Gazette pp. 35–37), Forms 20A and 21A (GN R.1272/2017, Gazette pp. 39–42), Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
 - Complete field-level schemas, conditional validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 
 The Department portal copies of Forms 2, 2(A) and 17 are now positively identified as legacy versions. Form D's operative body is sourced from the Department-hosted original Rules PDF and is not an outstanding source dependency.
@@ -190,3 +190,10 @@ The English pages of GN R.1272/2017, GG 41257, were inspected against the workin
 ### 1 January 2027 — Forms 26 and 27 primary page-image comparison
 
 The English pages of GN R.107/2020, GG 43000, were inspected against the working transcriptions. Form 26 was compared across Gazette pp. 35–36, including the court/case/party fields, bill-submission particulars, ten-day inspection period, subsequent ten-day opposition period, itemised objections/reasons, default route, date and attorney/address/service blocks. Form 27 was compared across pp. 36–37, including the court/case/party fields, agreement/opposition alternatives, reasons, date, party/attorney signature alternatives, address and Registrar recipient. No transcription discrepancy was identified. The Gazette's commencement provision on p. 37 confirms operation on 9 March 2020. Both forms advance to visually compared status; their schemas and legal workflows remain partial. Primary source: GN R.107/2020, GG 43000, pp. 35–37; official Gazette PDF: https://www.gov.za/sites/default/files/gcis_document/202002/43000rg11038gon107.pdf.
+
+
+### 1 January 2027 — Forms 2, 2(A) and 17 primary page-image comparison
+
+The English pages of GN R.3/2016, GG 39715, were inspected against the working transcriptions: Form 2, Gazette pp. 31–32; Form 2(A), pp. 32–33. The comparison checked the notice headings, party/court fields, relief placeholders, affidavit references, dates/signatures, Rule 6(5)(b) address wording, opposition/answering-affidavit sequence, hearing particulars and service recipients. The Gazette redline marks the obsolete “[SUPREME]” reference as a deletion; the transcription correctly presents “HIGH COURT”. Form 2(a) remains distinct from Form 2A (the Rule 46A form substituted in 2023).
+
+Form 17 was compared against GN R.1318/2018, GG 42064, pp. 37–38, including the Rule 43 title, applicant/respondent, relief spaces, annexed statement, ten-day reply, service address, automatic bar, admissions/denials and applicant/attorney block. The bracketed Supreme Court wording is deleted under the Gazette's explanatory note. No transcription discrepancy was identified. Both instruments' commencement dates (22 March 2016 and 10 January 2019 respectively) remain recorded. All three forms advance to visually compared status; their schemas and legal workflows remain partial. Primary sources are the Gazette PDFs already identified in `FORM_2_2A_17_CURRENT.md`.
