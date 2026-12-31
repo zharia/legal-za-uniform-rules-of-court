@@ -49,3 +49,10 @@ Rule 22(1) records inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
 
 **Source-proof disposition:** Rule 22 and Rule 1 transcriptions and their inline annotations have been reviewed. Rule 22 remains **Partial** pending the listed adversarial, allegation-level, calendar and version-proof work.
+
+
+## Per-allegation response model — 31 December 2026
+
+Added a typed allegation disposition model covering admitted, denied, confessed-and-avoided, not admitted, and omitted allegations. A non-admission requires its extent to be specified; a denial requires a necessary explanation or qualification to be stated; an omitted allegation is represented as deemed admitted. A list-level completeness proposition records that every material allegation from the originating pleading is represented, rather than pretending the model can infer the summons' allegations. Positive and negative witnesses cover these branches, including the mixed-list case. The core per-allegation layer passed in Lean run #52955648817.
+
+The follow-up implementation connects the detailed list-level compliance predicate to the Rule 22(5) irregular-step consequence and the other party's Rule 30 route. That integration is committed in `7bd4b75f5ecefe333a19d4807b9934ba36911c08` and passed the full Lean build in run #52956145864. Rule 22 remains Partial pending further clause-level negative evidence and source/version proof.
