@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Form 17/Form 26 Rule 27(3) condonation bridge batch
+
+Added eight Lean declarations to lean/ScheduleFormCatalogue.lean: two Rule 27 condonation fixtures, two form-specific late-response bridge predicates, and four positive/negative regressions. A late Form 17 respondent reply and a late Form 26 taxation opposition are not treated as automatically cured; each requires actual Rule 27(3) condonation, identified non-compliance and good cause. The positive fixture intentionally has no application notice, reflecting that Rule 27(3) does not state Rule 27(1)'s notice gateway. Negative witnesses reject purported condonation without good cause.
+
+Implementation commit: 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720. Full Lean, provenance, legal-coverage, Pages and browser validation is pending on the resulting main head. The separate Rule 26 automatic-bar integration remains open; these are Form 17/Form 26 late-response routes only. M5 and Rule 27 remain Partial.
+
+
 ## 1 January 2027 — Rule 54 / Form 16B typed contact supplement batch
 
 Added 12 Lean declarations for a typed companion record containing the Director of Public Prosecutions' name/contact details and, when audiovisual testimony is authorised, the audiovisual coordinator's name/contact details. The new compositional predicate joins this typed record to the existing 39-field Form 16B alignment and Rule 54 subpoena/link/proof predicates. Seven positive/negative tests cover complete contact data, missing DPP name/contact, missing coordinator name/contact when required, the authorised audiovisual route, and the no-coordinator branch when audiovisual testimony is not authorised.
