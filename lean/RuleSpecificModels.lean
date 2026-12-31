@@ -12062,8 +12062,11 @@ structure Rule33SpecialCaseHearing where
   inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial : Prop
 
 def Rule33SpecialCaseHearingCompliant (h : Rule33SpecialCaseHearing) : Prop :=
-  h.courtDrawsInferenceFromFactsOrDocuments →
-    h.inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial
+  (h.courtOrPartiesReferToWholeContentsOfAnnexedDocuments →
+    h.hearingUnderRule33) ∧
+  (h.courtDrawsInferenceFromFactsOrDocuments →
+    (h.hearingUnderRule33 ∧
+      h.inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial))
 
 def Rule33AgreedLawQuestionCompliant (q : Rule33AgreedLawQuestion) : Prop :=
   (q.factsAdmittedAndRecordedAtTrial →
@@ -38303,6 +38306,13 @@ example : ¬ Rule33SpecialCaseCompliant
 example : Rule33SpecialCaseHearingCompliant
     { hearingUnderRule33 := True
       courtOrPartiesReferToWholeContentsOfAnnexedDocuments := False
+      courtDrawsInferenceFromFactsOrDocuments := False
+      inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := False } := by
+  simp [Rule33SpecialCaseHearingCompliant]
+
+example : ¬ Rule33SpecialCaseHearingCompliant
+    { hearingUnderRule33 := False
+      courtOrPartiesReferToWholeContentsOfAnnexedDocuments := True
       courtDrawsInferenceFromFactsOrDocuments := False
       inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := False } := by
   simp [Rule33SpecialCaseHearingCompliant]
