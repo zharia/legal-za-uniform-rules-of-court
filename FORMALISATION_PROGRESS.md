@@ -4434,3 +4434,12 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Added nine positive/negative regression theorems, including blank periods, invalid service addresses, missing particulars and incorrect 20-day period. The notice-to-defend period remains variable rather than being guessed.
 - Updated the per-form schema matrix, Lean provenance inventory and CI theorem-presence guard. These predicates validate document completion only; they do not certify the whole Rules 17–20 workflow.
 - Next M5 tranche: finish Forms 2, 2(A), 2B, 2C and 17, then discovery/subpoena and execution/writ families.
+
+
+## M5 — rescission and summons form batch — 31 December 2026
+
+- Forms 2B and 2C now have document-completion predicates: Form 2B enforces the printed respondent-consent and service-proof requirements and limits its costs request to an opposed application; Form 2C distinguishes applicant capacity, requires affected-person reasons on that route, checks the judgment and payment annexures, reasons for absent consent, the mutually exclusive costs alternatives, and affidavit commissioning.
+- Forms 9 and 10 now have document-completion predicates. Form 9 keeps the notice-to-defend period variable but requires it to be populated; Form 10 also enforces the printed 20-day subsequent pleading period. Both check the printed service-address exclusion, default warning(s), and sheriff return instructions.
+- The predicates are document-completion checks, not statutory eligibility determinations or a complete model of the surrounding procedural Rules. Statutory text remains opaque where not included in the permitted source corpus.
+- The full Lean build and unfinished-proof/axiom guard passed for the Form 2B/2C code commit in [run #1437](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53009556549). The Form 9/10 code commit passed in [run #1438](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53009983533). Pages provenance checks exposed stale declaration totals; the inventory and module total were corrected to 4,185 / 229 and a fresh Pages run is pending.
+- Next: Forms 2 and 2(A), then discovery/subpoena forms. Full image proof and complete type/requiredness schemas remain open.
