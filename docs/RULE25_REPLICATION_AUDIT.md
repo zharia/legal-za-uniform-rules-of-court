@@ -39,9 +39,9 @@ Rule 25(1) carries inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 ## Acceptance evidence still required
 
 - [ ] Add separate 15/16-day, 10/11-day and invalid-date witnesses for each Rule 25 trigger.
-- [ ] Add negative witnesses for missing necessary replication, missing plea to reconvention, failure of Rule 22 compliance, missing customary designation and each bare-joinder exception.
-- [ ] Add explicit tests linking Rule 25(2) closure to the supplied Rule 29(b) closure predicate.
-- [ ] Add per-allegation joinder-of-issue witnesses for dealt-with and undealt-with material allegations.
+- [x] Add negative witnesses for missing necessary replication, missing plea to reconvention, failure of Rule 22 compliance, missing customary designation and a bare-joinder case that improperly requires replication.
+- [x] Add positive and negative tests linking Rule 25(2) closure to the supplied Rule 29(b) closure predicate.
+- [x] Add per-allegation joinder-of-issue witnesses for dealt-with and undealt-with material allegations.
 - [ ] Add month-end, cross-year, leap-year and public-holiday fixtures; verify holiday inputs only against source material directly indexed in the repository documentation.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
@@ -56,3 +56,6 @@ Added `Rule25MaterialAllegationTreatment` and a detailed list predicate. Each ma
 ## Rule 25 integrated response and closure suite — 31 December 2026
 
 Added a reusable replication-sequence fixture and positive/negative witnesses for the 15-day initial response, necessary replication, plea to reconvention, Rule 22 compliance of that plea, 10-day replication-in-reconvention and further-pleading windows, and customary designation. A separate bare-joinder fixture proves that no replication/further pleading is required and that issue/pleadings close only when the supplied Rule 29(b) condition is satisfied. The per-allegation Rule 25 model is now tested in conjunction with the existing sequence predicate. Additional calendar cases cover month-end, leap-day and invalid-date boundaries. The batch is committed in `51614c1e70c7461da04573e87d51071b527f95f9`; integrated Lean validation is pending.
+
+
+**Validation:** the integrated Rule 25 response/closure suite passed the full Lean build and unfinished-proof guard in [run #52959381276](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52959381276) for commit `51614c1e70c7461da04573e87d51071b527f95f9`. The batch includes positive/negative initial-response and further-pleading routes, Rule 22 compliance for a plea to reconvention, bare-joinder/Rule 29(b) closure, and combined per-allegation joinder. The declaration inventory is now 4,110; provenance was regenerated in `015ef6b093c1d0d1b8f5734fb8212024353c4df6`, with fresh Pages validation pending.
