@@ -37103,6 +37103,7 @@ example : Rule34AFinalAdjustmentCompliant
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
+      } := by
       recoveryRelatesToClaimOrRemedy := False
   simp [Rule34AFinalAdjustmentCompliant]
 
@@ -37115,6 +37116,7 @@ example : ¬ Rule34AFinalAdjustmentCompliant
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
+      } := by
       recoveryRelatesToClaimOrRemedy := False
   simp [Rule34AFinalAdjustmentCompliant]
 
@@ -38005,6 +38007,7 @@ example : ¬ Rule34AFinalAdjustmentCompliant
       plaintiffRepaysAllOrPart := False
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := True
+      } := by
       recoveryRelatesToClaimOrRemedy := False
   simp [Rule34AFinalAdjustmentCompliant]
 
@@ -38132,6 +38135,7 @@ example : Rule34AFinalAdjustmentCompliant
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
+      } := by
       recoveryRelatesToClaimOrRemedy := False
   simp [Rule34AFinalAdjustmentCompliant]
 
@@ -38206,6 +38210,7 @@ example : Rule34AFinalAdjustmentCompliant
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
+      } := by
       recoveryRelatesToClaimOrRemedy := False
   simp [Rule34AFinalAdjustmentCompliant]
 
@@ -38218,6 +38223,7 @@ example : Rule34AFinalAdjustmentCompliant
       plaintiffRepaysAllOrPart := False
       paymentVariedOrDischarged := True
       anotherDefendantPaysContributionOrIndemnity := False
+      } := by
       recoveryRelatesToClaimOrRemedy := False
   simp [Rule34AFinalAdjustmentCompliant]
 
@@ -38230,6 +38236,7 @@ example : Rule34AFinalAdjustmentCompliant
       plaintiffRepaysAllOrPart := False
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := True
+      } := by
       recoveryRelatesToClaimOrRemedy := True
   simp [Rule34AFinalAdjustmentCompliant]
 
@@ -38242,6 +38249,7 @@ example : ¬ Rule34AFinalAdjustmentCompliant
       plaintiffRepaysAllOrPart := True
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
+      } := by
       recoveryRelatesToClaimOrRemedy := False
   simp [Rule34AFinalAdjustmentCompliant]
 
