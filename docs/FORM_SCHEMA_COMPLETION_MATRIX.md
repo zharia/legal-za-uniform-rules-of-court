@@ -117,3 +117,10 @@ The Form 21 model now separates printed-condition completion from three event/wo
 | Condition 14: conveyancer replacement | Replacement requires an execution-creditor-appointed conveyancer and a failure to proceed timeously or satisfactorily. | The sheriff is entitled, not compelled, to replace the conveyancer. |
 
 Thirteen positive/negative regression theorems cover these routes. The 19 new declarations are listed under the Form 21 group in `LEAN_MODEL_PROVENANCE.md`. The pre-existing Form 21 field checklist remains partly Boolean/presence-oriented; monetary amounts, currency, interest rates, dates, guarantee and conveyancing events, and full sale-to-transfer state progression remain outstanding. **Form 21 remains Partial.**
+
+
+## 31 December 2026 — Form 21 typed financial terms
+
+A typed `Form21TypedFinancialTerms2024` schema now represents purchase price, deposit, municipal charges, association levies, transfer costs, occupational rental, purchaser-delay interest and the guarantee-delivery period. Monetary values are integer cents and the annual interest input is basis points. The predicate requires the 10% deposit rate, a populated positive guarantee period, recorded municipal and transfer amounts, and the conditional association/rental/interest fields. A zero municipal balance is accepted.
+
+Six regression theorems cover the complete fixture, zero municipal balance, missing applicable association levies, missing occupational rental, missing delay interest and a zero guarantee period. No unsupported rounding equation is imposed between deposit cents and purchase-price cents, and no commission calculation is invented for the blank in condition 9(a). The typed model does not validate that entered amounts are true or independently determine the amounts due. **Form 21 remains Partial.**
