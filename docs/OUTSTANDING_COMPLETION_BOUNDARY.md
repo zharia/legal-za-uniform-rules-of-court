@@ -2142,3 +2142,6 @@ Rule 37A adverse-cost sanctions, Rule 40 indigent eligibility/continuation/finan
 
 
 The expanded Rule 41A lifecycle suite covers referral, leave after commencement, joint-minute prerequisites, multi-party and multi-issue pathways, confidentiality, without-prejudice settlement handling and mediator fees. Its initial test placement failed declaration ordering; it has been relocated after the Rule 41A model definitions. The provenance line map is refreshed to 4,132 declarations in `4f4442d2ee99ac05e1dab37a11ffcc93823ab90f`.
+
+
+Rule 37B now has an additional calendar-boundary batch for month-end, leap-day and invalid-date cases on the 24-month set-down period and invalid dates on the 30-court-day registrar notice period. The 4,132-entry provenance map has been refreshed in `a49c633e9ba07c5b868e11b2a8ac82fc0059683e`; Lean and Pages validation pending.
