@@ -4745,3 +4745,12 @@ Added twelve date-level regressions against the existing named deadline resolver
 The first CI run (#1471) rejected four expected dates. Inspection of the repository's actual statutory holiday implementation showed that 9 August 2026 is Sunday and 10 August is the observed public holiday; the original hand-calculated fixtures had omitted that observed Monday. The expected dates were corrected to the dates produced by the repository's holiday model. The full eight-module Lean build and unfinished-proof/axiom guard then passed in [run #1472](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028790094), commit `a2cd584d514e6fa6eac90b39fb3a64b986641885`.
 
 This closes selected Rule 35/36 date examples, not all subrules or source/version proof. Rule 35's trial-particulars and original-document notice cut-offs, Rule 36's remaining exceptions/expenses/property-dispute routes, and the complete clause-level audit remain open.
+
+
+## M2 — Rule 35 backward cut-offs and Rule 37 post-trial-notice discovery — 31 December 2026
+
+Added named Rule 35 date resolvers for the 15-court-day trial-document-particulars response cut-off and the five-court-day original-document production notice cut-off. Added date regressions for both backward periods and for Rule 37(1)'s 15-court-day discovery-after-trial-notice period.
+
+For a trial/hearing on 30 June 2026, the Rule 35 latest dates resolve to 8 June (15 court days) and 23 June (five court days). Rule 37 discovery notice received on 2 April 2026 resolves to 28 April 2026. The full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1473](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53029182184), commit `6a7b59b9997bf3b061c6d1cff59aed325790d444`. The four new Rule 35 declarations were added to the exact provenance inventory; the 4,451-declaration, eight-module provenance/site check passed in [Pages run #2918](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53029256233), commit `00793c9e84c089c5b5b4203026a8b82b20786210`.
+
+These additions close the selected Rule 35/37 date-calculation gaps only. The Rule 35/36 semantic, privilege, costs, discretion, amendment and source-version gates remain open; Rules 35–37 remain Partial.
