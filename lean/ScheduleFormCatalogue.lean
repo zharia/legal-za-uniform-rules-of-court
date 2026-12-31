@@ -3174,7 +3174,7 @@ structure Form21BidAndSheriffSafeguards2024 where
   sheriffRefusesBid : Bool
   sheriffProvisionallyAcceptsBid : Bool
   bidderSatisfiesAbilityToPayDepositAndBalance : Bool
-  propertyReauctionedAfterRefusal : Bool
+  propertyImmediatelyReauctionedAfterRefusal : Bool
   deriving DecidableEq, Repr
 
 def ValidForm21BidAndSheriffSafeguards2024
@@ -3187,7 +3187,7 @@ def ValidForm21BidAndSheriffSafeguards2024
   !(a.sheriffRefusesBid && a.sheriffProvisionallyAcceptsBid) &&
   (!a.bidderSatisfiesAbilityToPayDepositAndBalance ||
     a.sheriffProvisionallyAcceptsBid) &&
-  (!a.propertyReauctionedAfterRefusal || a.sheriffRefusesBid)
+  (!a.propertyImmediatelyReauctionedAfterRefusal || a.sheriffRefusesBid)
 
 def form21BidAndSheriffSafeguardsNeutralFixture :
     Form21BidAndSheriffSafeguards2024 :=
@@ -3200,7 +3200,7 @@ def form21BidAndSheriffSafeguardsNeutralFixture :
     sheriffRefusesBid := false
     sheriffProvisionallyAcceptsBid := false
     bidderSatisfiesAbilityToPayDepositAndBalance := false
-    propertyReauctionedAfterRefusal := false }
+    propertyImmediatelyReauctionedAfterRefusal := false }
 
 theorem form21_bid_and_sheriff_safeguards_accepts_no_dispute_or_mistake :
     ValidForm21BidAndSheriffSafeguards2024
@@ -3260,7 +3260,7 @@ theorem form21_sheriff_may_refuse_suspect_bid_and_reauction :
       { form21BidAndSheriffSafeguardsNeutralFixture with
         sheriffSuspectsBidderUnableToPayDepositOrBalance := true
         sheriffRefusesBid := true
-        propertyReauctionedAfterRefusal := true } = true := by decide
+        propertyImmediatelyReauctionedAfterRefusal := true } = true := by decide
 
 theorem form21_refused_bid_may_not_be_both_refused_and_provisionally_accepted :
     ValidForm21BidAndSheriffSafeguards2024
@@ -3277,7 +3277,7 @@ theorem form21_provisional_satisfaction_requires_provisional_acceptance :
 theorem form21_reauction_after_refusal_requires_refusal :
     ValidForm21BidAndSheriffSafeguards2024
       { form21BidAndSheriffSafeguardsNeutralFixture with
-        propertyReauctionedAfterRefusal := true } = false := by decide
+        propertyImmediatelyReauctionedAfterRefusal := true } = false := by decide
 
 
 /-! ## Second Schedule instrument completion checks
