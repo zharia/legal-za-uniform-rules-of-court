@@ -4128,3 +4128,13 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [x] Regenerated exact declaration line references for the 4,085-declaration inventory; Pages provenance/source checks passed in [run #52948437028](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52948437028).
 - [x] The full Lean build and unfinished-proof guard passed after correcting the missing/duplicate fixture fields in [run #52948620710](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52948620710).
 - **Disposition:** Rule 64 remains Partial. Archives Act content, exact anniversary computation and source/version proof remain open.
+
+
+## Rule 49A — section 315(3) scope boundary for appellant record copies — 31 December 2026
+
+- [x] Corrected both Rule 49A current-version record-copy predicates so that an appellant copy request is valid only in an appeal under section 315(3) to the full court.
+- [x] Added a negative witness rejecting an appellant record-copy request outside the section 315(3) full-court route.
+- [x] Updated the existing section 316(5)(b) gate witnesses and record-applicability tests to declare their copy request explicitly; otherwise those tests would fail for an unrelated omitted request condition.
+- [x] The integrated Lean build and unfinished-proof guard passed in [run #52950031714](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52950031714).
+- [ ] Verify exact provenance/source consistency and Pages/browser checks after the new scope witness.
+- **Disposition:** Rule 49A remains Partial. This closes the model's request-scope overreach but not the complete source/version and statutory interaction audit.
