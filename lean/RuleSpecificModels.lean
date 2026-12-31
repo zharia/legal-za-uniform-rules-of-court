@@ -2230,18 +2230,119 @@ structure Rule49ReasonsRequest2026 where
 def ValidRule49ReasonsRequest2026
     (r : Rule49ReasonsRequest2026) : Prop :=
   r.courtDeclaredReasonsFurnishedOnApplication →
-    (r.applicationForReasonsDelivered ∧
+    (r.applicationForReasonsDelivered →
       (r.daysFromOrderToReasonsRequest ≤ 10 ∨
         ValidExtensionOrCondonation r.rule27Condonation))
 
 theorem rule49_reasons_request_requires_ten_day_compliance_or_rule27_condonation
     (r : Rule49ReasonsRequest2026)
     (h : ValidRule49ReasonsRequest2026 r)
-    (hDeclared : r.courtDeclaredReasonsFurnishedOnApplication) :
-    r.applicationForReasonsDelivered ∧
-      (r.daysFromOrderToReasonsRequest ≤ 10 ∨
-        ValidExtensionOrCondonation r.rule27Condonation) :=
-  h hDeclared
+    (hDeclared : r.courtDeclaredReasonsFurnishedOnApplication)
+    (hRequested : r.applicationForReasonsDelivered) :
+    r.daysFromOrderToReasonsRequest ≤ 10 ∨
+      ValidExtensionOrCondonation r.rule27Condonation :=
+  h hDeclared hRequested
+
+/-! Rule 49(1)(c): a party is not compelled to request reasons. If the court
+    declares that reasons will be furnished on application and a party elects
+    to request them, the request is due within ten Rule 1 court days after the
+    order, subject to Rule 27(3) condonation. -/
+
+def rule49ReasonsRequestDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 1 10
+    "date of order declaring reasons will be furnished on application"
+
+def rule49ReasonsRequestExpiry (orderDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule49ReasonsRequestDeadlineSpecification
+    orderDate 40 .nextCourtDay 15
+
+structure Rule49ReasonsRequestDateTimeline where
+  courtDeclaredReasonsFurnishedOnApplication : Bool
+  applicationForReasonsDelivered : Bool
+  orderDate : GregorianDate
+  requestDate : GregorianDate
+  rule27CondonationGranted : Bool
+  deriving DecidableEq, Repr
+
+def ValidRule49ReasonsRequestDateTimeline
+    (r : Rule49ReasonsRequestDateTimeline) : Bool :=
+  if !r.courtDeclaredReasonsFurnishedOnApplication ||
+      !r.applicationForReasonsDelivered then true
+  else if !gregorianDateOnOrBefore r.orderDate r.requestDate then false
+  else if r.rule27CondonationGranted then true
+  else
+    match rule49ReasonsRequestExpiry r.orderDate with
+    | none => false
+    | some deadline => gregorianDateOnOrBefore r.requestDate deadline
+
+example : ValidRule49ReasonsRequest2026
+    { courtDeclaredReasonsFurnishedOnApplication := True
+      applicationForReasonsDelivered := False
+      daysFromOrderToReasonsRequest := 99
+      rule27Condonation := { applicationOnNotice := False
+        goodCauseShown := False courtGrantsRelief := False } } := by
+  simp [ValidRule49ReasonsRequest2026]
+
+example : ValidRule49ReasonsRequest2026
+    { courtDeclaredReasonsFurnishedOnApplication := True
+      applicationForReasonsDelivered := True
+      daysFromOrderToReasonsRequest := 10
+      rule27Condonation := { applicationOnNotice := False
+        goodCauseShown := False courtGrantsRelief := False } } := by
+  simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
+
+example : ¬ ValidRule49ReasonsRequest2026
+    { courtDeclaredReasonsFurnishedOnApplication := True
+      applicationForReasonsDelivered := True
+      daysFromOrderToReasonsRequest := 11
+      rule27Condonation := { applicationOnNotice := False
+        goodCauseShown := False courtGrantsRelief := False } } := by
+  simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
+
+example : ValidRule49ReasonsRequest2026
+    { courtDeclaredReasonsFurnishedOnApplication := True
+      applicationForReasonsDelivered := True
+      daysFromOrderToReasonsRequest := 11
+      rule27Condonation := { applicationOnNotice := True
+        goodCauseShown := True courtGrantsRelief := True } } := by
+  simp [ValidRule49ReasonsRequest2026, ValidExtensionOrCondonation]
+
+theorem rule49_reasons_request_deadline_is_ten_court_days :
+    rule49ReasonsRequestExpiry { year := 2026, month := 9, day := 1 } =
+      some { year := 2026, month := 9, day := 15 } := by
+  native_decide
+
+example : ValidRule49ReasonsRequestDateTimeline
+    { courtDeclaredReasonsFurnishedOnApplication := true
+      applicationForReasonsDelivered := false
+      orderDate := { year := 2026, month := 9, day := 1 }
+      requestDate := { year := 2026, month := 9, day := 30 }
+      rule27CondonationGranted := false } = true := by
+  native_decide
+
+example : ValidRule49ReasonsRequestDateTimeline
+    { courtDeclaredReasonsFurnishedOnApplication := true
+      applicationForReasonsDelivered := true
+      orderDate := { year := 2026, month := 9, day := 1 }
+      requestDate := { year := 2026, month := 9, day := 15 }
+      rule27CondonationGranted := false } = true := by
+  native_decide
+
+example : ValidRule49ReasonsRequestDateTimeline
+    { courtDeclaredReasonsFurnishedOnApplication := true
+      applicationForReasonsDelivered := true
+      orderDate := { year := 2026, month := 9, day := 1 }
+      requestDate := { year := 2026, month := 9, day := 16 }
+      rule27CondonationGranted := false } = false := by
+  native_decide
+
+example : ValidRule49ReasonsRequestDateTimeline
+    { courtDeclaredReasonsFurnishedOnApplication := true
+      applicationForReasonsDelivered := true
+      orderDate := { year := 2026, month := 9, day := 1 }
+      requestDate := { year := 2026, month := 9, day := 16 }
+      rule27CondonationGranted := true } = true := by
+  native_decide
 
 
 
