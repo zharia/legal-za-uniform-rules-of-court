@@ -98,3 +98,12 @@ Rule 30(3) now expressly requires a hearing before the court may set aside the s
 Rule 30(4) now treats the extension application as the sole permitted further step before compliance with the court order. The negative countermodel rejects an extension application accompanied by another further step.
 
 **Remaining:** 10/11 and 15/16 sequential boundary matrices, explicit no-knowing-step and scope countermodels, broader calendar fixtures, and Gazette page-image/historical-version proof.
+
+
+### Rule 30A integrated notice-and-remedy refinement — 31 December 2026
+
+The canonical Rule 30A compliance-notice model now has executable positive witnesses for each independent default source: Rules/requests/notices, court orders/directions, and Rule 37A judicial case management. Negative witnesses reject an unelapsed ten-day period and a default that has been remedied. The court-remedy alternatives are exercised for compliance, striking out, and other fit orders. The Rule 30 challenge model now has positive application admissibility, a negative knowing-further-step case, and positive/negative Rule 30(4) limits on further steps while an order remains uncomplied with.
+
+### Rules 31–32 integrated procedural regressions — 31 December 2026
+
+The Rule 31 test batch covers both confession verification alternatives, the divorce/nullity exclusion, written application through the registrar, non-liquidated default judgment, the Rule 31(4) notice exception for a defendant who defaulted in notice of intention to defend, the 20-day rescission boundary, registrar referral for residential property specially executable, and paid-judgment rescission with the ten-clear-day service condition. Rule 32 tests the eligible-claim application prerequisites, affidavit particulars, associated interest/costs, liquid-document annexure, and both defence routes: security, or a bona fide defence established by affidavit or permitted oral evidence. Negative witnesses exercise missing prerequisites and incomplete defence evidence. Integrated Lean validation is pending.
