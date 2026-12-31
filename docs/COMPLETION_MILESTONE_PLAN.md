@@ -58,6 +58,8 @@ Cover every remaining Rule and lettered provision, including curatorship, interp
 
 ## M5 — All Schedules and forms
 
+**1 January 2027 — Form 16B source-image batch:** completed full five-page comparison of Form 16B against GN R.7531/2026, GG 54757, pp. 242–246. The working transcription's editorial checkbox/qualifier adaptations are expressly distinguished from Gazette wording. The source audit and form matrix now record full image proof; the queue moves from 36/38 to 37/38, leaving only Second Schedule Form D. The Rule 54(8)(d)(iv)–(v) DPP/audiovisual-coordinator contact-field discrepancy remains an independent legal issue and release blocker. This is a source-evidence increment only; no Lean run is applicable or claimed.
+
 **1 January 2027 — Forms 2, 2(A) and 17 source-image batch:** completed field-by-field comparison of Forms 2 and 2(A) against GN R.3/2016, GG 39715, pp. 31–33, and Form 17 against GN R.1318/2018, GG 42064, pp. 37–38. The source audit and form matrix now record all three as visually compared; no transcription discrepancy was identified. The Gazette redline deletion of the obsolete Supreme Court reference was preserved correctly. The queue moves from 33/38 to 36/38, leaving only Form 16B and Second Schedule Form D. This is a source-evidence increment only; schema, workflow, Rule crosswalk and overall M5 exit criteria remain Partial. No Lean run is applicable or claimed.
 
 **1 January 2027 — Forms 26 and 27 source-image batch:** completed field-by-field comparison of Form 26 against GN R.107/2020, GG 43000, pp. 35–36, and Form 27 against pp. 36–37. The source audit and form matrix now record both as visually compared; no transcription discrepancy was identified, and p. 37 confirms commencement on 9 March 2020. The queue moves from 31/38 to 33/38, leaving five forms: First Schedule Forms 2, 2(A), 17 and 16B, and Second Schedule Form D. This is a source-evidence increment only; schema, workflow, Rule crosswalk and overall M5 exit criteria remain Partial. No Lean run is applicable or claimed.
@@ -188,7 +190,7 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 
 Added separate Lean event models for the Form 21 condition 8(a)–(c) and condition 14 workflows. The models preserve the distinctions between a sheriff's report, notice to the purchaser/affected parties, a creditor's application, judicial cancellation or eviction, optional re-auction and the sheriff's permissive conveyancer-replacement power. Positive/negative regressions reject missing prerequisites and prevent those discretionary steps from being encoded as automatic consequences.
 
-This advances the M5 executable-schema/workflow subtask only. It does not close M5: two active forms still lack full page-image comparison; Form 16B retains its Rule 54 contact-field discrepancy; the full typed schemas and complete end-to-end workflows remain open; independent legal review is outstanding. The milestone remains **Partial** pending all its exit criteria.
+This advances the M5 executable-schema/workflow subtask only. It does not close M5: one active form still lacks full page-image comparison; Form 16B retains its Rule 54 contact-field discrepancy; the full typed schemas and complete end-to-end workflows remain open; independent legal review is outstanding. The milestone remains **Partial** pending all its exit criteria.
 
 
 ## M5 batch — Form 21 typed financial terms — 31 December 2026
