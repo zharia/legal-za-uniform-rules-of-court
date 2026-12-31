@@ -2246,3 +2246,14 @@ The earlier boundary statement that Form 26 still lacked date-resolved deadline 
 ## Form 26 Rule 70(3B) deadline validation — 31 December 2026
 
 The date resolver now passes the eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The example inspection and opposition expiries, Rule 1 court-day unit and Rule 70(3B)(b) year-end exclusion are kernel-checked. The provenance line-map correction passed final provenance, legal-coverage, site and browser validation in [Pages run #2895](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53025085475). The remaining Form 26 limitations are primary page-image proof, independent legal review, and any case-specific variation/condonation.
+
+
+## M2 — Rules 35–37 adversarial regression update — 31 December 2026
+
+**Evidence:** six positive/negative Lean witnesses added in commit `c8315948e14dba7bd75cb37a876682210c4d787a`; full Lean build and unfinished-proof/axiom guard passed in [run #1466](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53026633277).
+
+- Rule 35: Form 11 discovery affidavit accepts a complete sworn affidavit and rejects the missing-oath case.
+- Rule 36: conditional objection particulars are tested by ground; a place/date/time objection with its alternative particulars is valid, while an expense objection without increased-expense particulars is invalid.
+- Rule 37: the cumulative minutes checklist accepts the complete record and rejects missing party signatures; judicial disclosure of settlement reaction without consent is invalid.
+
+**Disposition:** these tests strengthen represented predicates; they do not close the Rule clauses, source/version chain, date computation, remedies, or independent review. Rules 35–37 remain **Partial**. No milestone is advanced to Complete.
