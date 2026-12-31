@@ -4475,3 +4475,11 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Form 20 checks the prior movable-writ return, judgment/costs, immovable property description, sheriff district and Rule 45 proceeds direction.
 - Added 13 positive/negative theorems, provenance records and CI theorem-presence guards. Full Lean and Pages validation are pending.
 - Next: Forms 20A/21/21A and remaining writ/Second Schedule forms. Full schemas and source-image proof remain open.
+
+
+## M5 — immovable-execution notice batch: Forms 20A and 21A — 31 December 2026
+
+- Added Form 20A completion checks for execution parties, sheriff, attached inventory, warrant/attachment statement, amount/costs, the printed 25-day further-conditions notice and sheriff execution.
+- Added Form 21A completion checks for the sheriff/purchaser and execution parties, property/sale date, cancellation and further-sale relief, attached sheriff report, and registrar/purchaser service details.
+- Added seven positive/negative theorems, provenance records and CI theorem-presence guards. Full Lean and Pages validation are pending.
+- The next form tranche is the current Form 21 sale conditions and remaining Second Schedule writ/certificate forms.
