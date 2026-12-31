@@ -2178,3 +2178,8 @@ A further Rule 41A date batch adds cross-year public-holiday, Christmas/New Year
 
 
 Rule 41A(3)(b) now has a typed directing-authority model limited to Judge, Rule 37A Case Management Judge and the court, with a before-judgment gate and positive/negative witnesses. The provenance inventory has increased to 4138 declarations in `f8366826a93f3eace267a4f4691ddaf2a68bfa66`; Lean and Pages validation pending.
+
+
+## M5 — active-form schema/evidence ledger — 31 December 2026
+
+Added [the 38-form schema and evidence matrix](FORM_SCHEMA_COMPLETION_MATRIX.md). It reconciles field-slot catalogue presence, selective executable validation and source-image proof for every active form. This closes the absence of a single per-form evidence dashboard, not the underlying M5 acceptance criteria. Full schemas and full primary-image proofreading remain open; Form 16B's Rule 54 field discrepancy remains expressly unresolved. M5 stays Partial.
