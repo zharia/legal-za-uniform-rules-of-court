@@ -35539,8 +35539,8 @@ example : ¬ Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := False
       consecutiveParagraphs := True
-      signedByAdvocateAndAttorneyForEachParty := True
-      personallyRepresentedPartySigns := False
+      representedPartiesHaveAdvocateAndAttorneySignatures := True
+      personallyRepresentedPartiesSign := True
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := False
       courtRequiresProofOfTruthForThatParty := False
@@ -35554,8 +35554,8 @@ example : ¬ Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := True
       consecutiveParagraphs := True
-      signedByAdvocateAndAttorneyForEachParty := True
-      personallyRepresentedPartySigns := False
+      representedPartiesHaveAdvocateAndAttorneySignatures := True
+      personallyRepresentedPartiesSign := True
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := True
       courtRequiresProofOfTruthForThatParty := True
