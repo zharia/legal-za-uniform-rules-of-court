@@ -3587,6 +3587,27 @@ theorem rule37b_registrar_notice_period_is_30_court_days :
     rule37BRegistrarNoticeExpiry { year := 2028, month := 3, day := 20 } =
       some { year := 2028, month := 5, day := 8 } := by native_decide
 
+/-! Rule 37B calendar-month boundary coverage: month-end clamping,
+    leap-day anniversaries and invalid Gregorian trigger dates. -/
+
+example : rule37BSetDownExpiry
+    { year := 2026, month := 1, day := 31 } =
+      some { year := 2028, month := 1, day := 31 } := by
+  native_decide
+
+example : rule37BSetDownExpiry
+    { year := 2028, month := 2, day := 29 } =
+      some { year := 2030, month := 2, day := 28 } := by
+  native_decide
+
+example : rule37BSetDownExpiry
+    { year := 2027, month := 2, day := 29 } = none := by
+  native_decide
+
+example : rule37BRegistrarNoticeExpiry
+    { year := 2027, month := 2, day := 29 } = none := by
+  native_decide
+
 def rule49AppellantSetDownDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 49 6 60
     "date notice of appeal is delivered"
