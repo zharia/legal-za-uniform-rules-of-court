@@ -90,7 +90,8 @@ The eight additional forms have working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS
 - [x] Compared the Gazette substitution with the Department's Form 21 eForm dated 22 November 2024; the portal PDF reflects the substituted form.
 - [x] Added a current working transcription in `FORM_21_CURRENT_2024.md`; retained the 2023 text in the GN R.3397 transcription as historical source text.
 - [x] Updated the Lean portal-currency record to distinguish the current Gazette-backed Form 21 from unresolved portal copies.
-- [ ] Independently proofread the current Form 21 transcription against the Gazette page images.
+- [x] Recorded Gazette pp. 24–25 as visually image-checked in `docs/AMENDMENT_IMPACT_MAP.md` (GN R.5560/2024). This confirms page-level visual inspection, not a completed line-by-line transcription/field proof.
+- [ ] Independently proofread every Form 21 field, clause, signature block and acknowledgement against the Gazette page images and reconcile any transcription discrepancy.
 
 Form 21 is no longer a source/currency gap. No active Schedule form body remains without a working transcription; Form 25's primary-source qualification is closed; the three portal copies are now identified as legacy, and Form D's authoritative body source is verified.
 
