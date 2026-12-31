@@ -45,8 +45,8 @@
 | First | 10 | GN R.1603/2021, effective 1 February 2022 | Yes | New Form 10 predicate checks annexed particulars, party particulars, positive variable notice period, exact printed 20-day pleading period, address exclusion, both default warnings and sheriff return instructions. | Full primary-source page-image proof open. |
 | First | 16A | GN R.4477/2024, effective 12 April 2024 | Yes | 10-day production and 5-day privilege-notice periods. | Full primary-source page-image proof open. |
 | First | 17 | GN R.1318/2018, effective 10 January 2019 | Yes | 10-day Rule 43 reply-period constant. | Full primary-source page-image proof open. |
-| First | 20A | GN R.1272/2017, effective 22 December 2017 | Yes | 25-day amended-sale-conditions minimum. | Full primary-source page-image proof open. |
-| First | 21A | GN R.1272/2017, effective 22 December 2017 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Full primary-source page-image proof open. |
+| First | 20A | GN R.1272/2017, effective 22 December 2017 | Yes | New notice predicate checks parties, sheriff, attached inventory, warrant/amount/costs, printed 25-day further-conditions notice and signature. | Full primary-source page-image proof open. |
+| First | 21A | GN R.1272/2017, effective 22 December 2017 | Yes | New cancellation notice predicate checks sheriff/purchaser and execution parties, property/sale date, judicial relief, attached sheriff report and service details. | Full primary-source page-image proof open. |
 | First | 25 | GN R.518/2009, GG 32208, pp. 64–65, effective 15 June 2009 | Yes | 20-field catalogue; three alternative application types; uniqueness checks. | Full primary Gazette page comparison completed (GN R.518/2009, pp. 64–65). |
 | First | 26 | GN R.107/2020, effective 9 March 2020; Rule 41A mediation election | Yes | 10-day bill-inspection and 10-day post-inspection opposition periods. | Full primary-source page-image proof open. |
 | First | 27 | GN R.107/2020, effective 9 March 2020; Rule 41A mediation notice | Yes | Reasons plus identified-party/case predicates. | Full primary-source page-image proof open. |
