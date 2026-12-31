@@ -1,0 +1,70 @@
+# Active Schedule form schema and evidence matrix
+
+**Checkpoint:** 31 December 2026  
+**Scope:** the 38 active Schedule form identifiers (29 First Schedule; 9 Second Schedule).  
+**Purpose:** distinguish field-slot inventory, executable validation, source-image proof and legal relationship work. This matrix is an implementation ledger, not a certification that a form is legally complete or safe to use as a production template.
+
+## Status interpretation
+
+- **Typed field-slot inventory:** Lean has a named field catalogue for the form. This proves that the current catalogue has enumerated slots; it does not prove the transcription is complete or that every slot has the correct type/requiredness.
+- **Executable validation:** only the specific conditions listed are currently represented. Do not generalise them to full validation.
+- **Source proof:** a transcription or portal PDF is not equivalent to full primary page-image proof. The source audit records the controlling instrument and the limits of each comparison.
+- **Governing Rule:** the explicit-reference crosswalk records references appearing in the form; absence of an express reference is not evidence that no Rule governs the form.
+
+## Per-form status
+
+| Schedule | Form | Controlling source/version | Field inventory | Executable validation currently recorded | Source-image / comparison status |
+|---|---|---|---|---|---|
+| First | 1 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; 17 slots; no conditional validation predicate recorded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 2A | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Conditional service-address channels and 25 km boundary; 15-day answering-affidavit period. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 3 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; 27 slots; no conditional validation predicate recorded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 7 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 8 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | 10-day notice-period constant; further conditional validation open. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 11 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 12 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | 15-day Rule 35(5) production-period constant; further conditional validation open. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 13 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | 5-day notice-to-produce period; further conditional validation open. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 14 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 15 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 16 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 18 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 19 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 20 | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| Second | A | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| Second | B | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| Second | C | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| Second | E | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| Second | F | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| Second | H | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| Second | I | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| Second | J | GN R.3397/2023, GG 48571, effective 19 June 2023 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Heading/sequence image pass only; full field-by-field comparison open. |
+| First | 2 | GN R.3/2016, effective 22 March 2016 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Full primary-source page-image proof open. |
+| First | 2(A) | GN R.3/2016, effective 22 March 2016 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Full primary-source page-image proof open. |
+| First | 2B | GN R.61/2019, effective 11 March 2019 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Full primary-source page-image proof open. |
+| First | 2C | GN R.61/2019, effective 11 March 2019 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Full primary-source page-image proof open. |
+| First | 9 | GN R.1603/2021, effective 1 February 2022 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Full primary-source page-image proof open. |
+| First | 10 | GN R.1603/2021, effective 1 February 2022 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Full primary-source page-image proof open. |
+| First | 16A | GN R.4477/2024, effective 12 April 2024 | Yes | 10-day production and 5-day privilege-notice periods. | Full primary-source page-image proof open. |
+| First | 17 | GN R.1318/2018, effective 10 January 2019 | Yes | 10-day Rule 43 reply-period constant. | Full primary-source page-image proof open. |
+| First | 20A | GN R.1272/2017, effective 22 December 2017 | Yes | 25-day amended-sale-conditions minimum. | Full primary-source page-image proof open. |
+| First | 21A | GN R.1272/2017, effective 22 December 2017 | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Full primary-source page-image proof open. |
+| First | 25 | GN R.518/2009, GG 32208, pp. 64–65, effective 15 June 2009 | Yes | 20-field catalogue; three alternative application types; uniqueness checks. | Full primary Gazette page comparison completed (GN R.518/2009, pp. 64–65). |
+| First | 26 | GN R.107/2020, effective 9 March 2020; Rule 41A mediation election | Yes | 10-day bill-inspection and 10-day post-inspection opposition periods. | Full primary-source page-image proof open. |
+| First | 27 | GN R.107/2020, effective 9 March 2020; Rule 41A mediation notice | Yes | Reasons plus identified-party/case predicates. | Full primary-source page-image proof open. |
+| Second | D | Department-hosted original Rules PDF, Second Schedule Form D | Yes | Field slots only; conditional requiredness, data types and cross-field validation not yet encoded. | Body checked against Department-hosted original Rules PDF; not a complete page-image audit. |
+| First | 16B | GN R.7531/2026, GG 54757, effective 3 July 2026 | Yes | 39-field catalogue; Rule 54 alignment predicate; DPP and conditional audiovisual-contact supplements remain an identified source/form discrepancy. | Targeted comparison with GN R.7531/2026; discrepancy recorded; not a complete visual proof. |
+| First | 21 | GN R.5560/2024, GG 51627, effective 27 December 2024 | Yes | 10% purchaser-deposit constant; remaining sale-condition validation open. | Full primary-source page-image proof open. |
+
+## Batch conclusions
+
+1. All 38 active identifiers have typed field-slot inventories in `lean/ScheduleFormCatalogue.lean`; the source audit and CI guard enforce catalogue/theorem presence. This is a field-inventory milestone only.
+2. Executable validation is selective: Forms 2A, 8, 12, 13, 16A, 17, 20A, 21, 26 and 27 have selected procedural constraints; Forms 16B and 25 have dedicated field-level models. Forms 1 and 3 have explicit slot-count/uniqueness theorems. Other forms remain at slot-inventory level.
+3. Form 25 is the only active form with a recorded full primary Gazette page comparison. Form 16B has a targeted Gazette comparison that exposed a Rule 54(8)(d)(iv)–(v) field discrepancy. The other 36 active forms do not have a completed full field-by-field page-image audit.
+4. No schema in this matrix claims complete data types, conditional requiredness, allowed values, cross-field constraints, signatures/authority validation, or end-to-end workflow validation unless the specific predicate is named above.
+5. The next M5 batch is to complete source-backed schema constraints in cohesive form families, beginning with summons/notices (Forms 2, 2(A), 2B, 2C, 9, 10 and 17), then discovery/subpoena forms, then execution/writ forms, then Second Schedule certificates/writs. Source-image gaps remain bounded by the repository's source-boundary rule; no outside substitute is to be introduced.
+
+## Related evidence
+
+- [Form source audit](../forms/FORM_SOURCE_AUDIT.md)
+- [Explicit Rule-reference crosswalk](FORM_RULE_TRACEABILITY.md)
+- [Lean form catalogue](../lean/ScheduleFormCatalogue.lean)
+- [Completion boundary](OUTSTANDING_COMPLETION_BOUNDARY.md)
