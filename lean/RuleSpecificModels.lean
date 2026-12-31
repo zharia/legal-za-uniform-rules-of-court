@@ -12330,7 +12330,11 @@ def Rule34AInterimPaymentOrderPermitted (a : Rule34AInterimPaymentFacts) : Prop 
     a.courtConsidersInterimPaymentJust ∧
     a.amountIsReasonableProportionOfLikelyDamages ∧
     a.contributoryNegligenceSetoffAndCounterclaimConsidered ∧
-    (a.defendantInsured ∨ a.defendantHasMeans) ∧
+    (a.defendantInsured ∨ a.defendantHasMeans)
+
+def Rule34APaymentDisbursementCompliant
+    (a : Rule34AInterimPaymentFacts) : Prop :=
+  a.courtOrdersInterimPayment →
     (a.paymentPaidInFullUnlessCourtOrdersOtherwise ∨
       a.courtOrdersDifferentPaymentTreatment)
 
@@ -38397,15 +38401,22 @@ example : ¬ Rule33AgreedLawQuestionCompliant
 example : Rule34AInterimPaymentOrderPermitted
     ({ rule34aInterimPaymentEligibleFixture with
        paymentPaidInFullUnlessCourtOrdersOtherwise := False
-       courtOrdersDifferentPaymentTreatment := True } :
+       courtOrdersDifferentPaymentTreatment := False } :
       Rule34AInterimPaymentFacts) := by
   simp [Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
 
-example : ¬ Rule34AInterimPaymentOrderPermitted
+example : Rule34APaymentDisbursementCompliant
+    ({ rule34aInterimPaymentEligibleFixture with
+       paymentPaidInFullUnlessCourtOrdersOtherwise := False
+       courtOrdersDifferentPaymentTreatment := True } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34APaymentDisbursementCompliant, rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34APaymentDisbursementCompliant
     ({ rule34aInterimPaymentEligibleFixture with
        paymentPaidInFullUnlessCourtOrdersOtherwise := False
        courtOrdersDifferentPaymentTreatment := False } :
       Rule34AInterimPaymentFacts) := by
-  simp [Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
+  simp [Rule34APaymentDisbursementCompliant, rule34aInterimPaymentEligibleFixture]
 
 end SouthAfricanUniformRules
