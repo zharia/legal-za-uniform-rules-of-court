@@ -4508,3 +4508,12 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - The declaration provenance, source consistency, public-guide and browser checks passed in [Pages run #2729](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53012409393).
 - The provenance inventory now records 4,327 declarations across eight Lean modules; \`lean/ScheduleFormCatalogue.lean\` contains 371 declarations.
 - Documentation and the per-form matrix have been refreshed. M5 remains Partial: field-slot presence is not full schema completion; Form 25 alone has full primary Gazette page comparison, Form 16B's targeted discrepancy remains open, and the other 36 active forms lack full field-by-field page-image proof.
+
+
+## M5 — civil process forms batch: Forms 1, 3, 7 and 8 — 31 December 2026
+
+- Added Form 1 edictal-citation completion checks while retaining the publication-response period as a variable input.
+- Added Form 3 provisional-sentence summons checks for the claim/instrument, immediate payment demand, hearing and affidavit/defence instructions, signature/agent-authority challenge, restitution-security notice and sheriff return.
+- Added Form 7 third-party notice checks for annexed grounds, variable notice period, valid service-address type and the printed 20-day plea period.
+- Added Form 8 alleged-partner notice checks for the partnership period, 10-day notice, filing/service, address type and consequence warning.
+- Added 14 positive/negative theorems, provenance entries and CI theorem-presence guards. Full Lean and Pages validation are pending.
