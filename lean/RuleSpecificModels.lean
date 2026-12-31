@@ -392,6 +392,7 @@ def ValidRule35DocumentAdmissionNotice
         n.costsOfProofMayBeOrderedAgainstNonAdmitter))
 
 structure Rule35OriginalDocumentProduction where
+  productionDemandedAtHearing : Prop
   originalNonPrivilegedDocumentInPossession : Prop
   noticeGivenAtLeastFiveDaysBeforeHearing : Prop
   courtAllowsNoticeDuringHearing : Prop
@@ -400,10 +401,11 @@ structure Rule35OriginalDocumentProduction where
 
 def ValidRule35OriginalDocumentProduction
     (n : Rule35OriginalDocumentProduction) : Prop :=
-  (n.originalNonPrivilegedDocumentInPossession ∧
+  n.productionDemandedAtHearing →
+    (n.originalNonPrivilegedDocumentInPossession ∧
       (n.noticeGivenAtLeastFiveDaysBeforeHearing ∨
-        n.courtAllowsNoticeDuringHearing)) →
-    (n.originalProducedInCourt ∧ n.documentHandedInWithoutCallingWitness)
+        n.courtAllowsNoticeDuringHearing) ∧
+      n.originalProducedInCourt ∧ n.documentHandedInWithoutCallingWitness)
 
 structure Rule35CourtOrderedProduction where
   courtOrdersProductionUnderOath : Prop
@@ -35905,7 +35907,8 @@ example : ¬ ValidRule35TrialDocumentParticulars
   simp [ValidRule35TrialDocumentParticulars]
 
 example : ValidRule35OriginalDocumentProduction
-    { originalNonPrivilegedDocumentInPossession := True
+    { productionDemandedAtHearing := True
+      originalNonPrivilegedDocumentInPossession := True
       noticeGivenAtLeastFiveDaysBeforeHearing := False
       courtAllowsNoticeDuringHearing := True
       originalProducedInCourt := True
