@@ -4792,4 +4792,219 @@ theorem form21_auction_to_registration_accepts_conditional_occupation_and_evicti
             judgeGrantsEvictionOrder := true } } = true := by decide
 
 
+
+/-! ## Form 17 and Form 26 — typed field schemas
+
+These schemas supplement the earlier Boolean completion/workflow predicates.
+They validate required text, dates, alternatives and fixed printed periods.
+They do not attempt to parse the legal sufficiency of free-text pleadings or
+objections. Form 17's defended reply is checked against the Rule 43 deadline
+resolver; the no-defence branch does not acquire a reply requirement.
+Sources: GN R.1318/2018, GG 42064, pp. 37–38; GN R.107/2020,
+GG 43000, pp. 35–36.
+-/
+
+def gregorianDateOnOrBefore (left right : GregorianDate) : Bool :=
+  if left.year < right.year then true
+  else if left.year > right.year then false
+  else if left.month < right.month then true
+  else if left.month > right.month then false
+  else decide (left.day ≤ right.day)
+
+def form17ReplyOnOrBeforeDeadline
+    (serviceDate replyDate : GregorianDate) : Bool :=
+  match resolveForm17ReplyDeadline serviceDate with
+  | some deadline => gregorianDateOnOrBefore replyDate deadline
+  | none => false
+
+structure Form17TypedNoticeSchema2026 where
+  divisionName : String
+  applicantName : String
+  respondentName : String
+  ordersSought : List String
+  applicantStatementAnnexed : Bool
+  applicantSignatureDate : Option GregorianDate
+  applicantOrAttorneyName : String
+  serviceDate : GregorianDate
+  respondentIntendsToDefend : Bool
+  replyFiledWithRegistrar : Bool
+  replyDate : Option GregorianDate
+  replyAddressForService : String
+  replyServedOnApplicantOrAttorney : Bool
+  replyAdmitsOrDeniesAllegations : Bool
+  conciseDefence : String
+  deriving DecidableEq, Repr
+
+def ValidForm17TypedNoticeSchema2026
+    (a : Form17TypedNoticeSchema2026) : Bool :=
+  decide (0 < a.divisionName.length) &&
+  decide (0 < a.applicantName.length) &&
+  decide (0 < a.respondentName.length) &&
+  decide (0 < a.ordersSought.length) &&
+  a.ordersSought.all (fun order => decide (0 < order.length)) &&
+  a.applicantStatementAnnexed &&
+  (match a.applicantSignatureDate with
+   | some date => validGregorianDate date
+   | none => false) &&
+  decide (0 < a.applicantOrAttorneyName.length) &&
+  validGregorianDate a.serviceDate &&
+  (!a.respondentIntendsToDefend ||
+    (a.replyFiledWithRegistrar &&
+      (match a.replyDate with
+       | some date =>
+           validGregorianDate date &&
+             form17ReplyOnOrBeforeDeadline a.serviceDate date
+       | none => false) &&
+      decide (0 < a.replyAddressForService.length) &&
+      a.replyServedOnApplicantOrAttorney &&
+      a.replyAdmitsOrDeniesAllegations &&
+      decide (0 < a.conciseDefence.length)))
+
+def form17TypedNoticeCompleteFixture : Form17TypedNoticeSchema2026 :=
+  { divisionName := "Gauteng Division, Pretoria"
+    applicantName := "Applicant A"
+    respondentName := "Respondent B"
+    ordersSought := ["Interim maintenance", "Contribution towards costs"]
+    applicantStatementAnnexed := true
+    applicantSignatureDate := some { year := 2026, month := 12, day := 10 }
+    applicantOrAttorneyName := "Attorney C"
+    serviceDate := { year := 2026, month := 12, day := 10 }
+    respondentIntendsToDefend := true
+    replyFiledWithRegistrar := true
+    replyDate := some { year := 2026, month := 12, day := 28 }
+    replyAddressForService := "Rule 6(5)(b) address"
+    replyServedOnApplicantOrAttorney := true
+    replyAdmitsOrDeniesAllegations := true
+    conciseDefence := "Concise defence particulars" }
+
+theorem form17_typed_schema_accepts_complete_defended_notice :
+    ValidForm17TypedNoticeSchema2026 form17TypedNoticeCompleteFixture = true := by
+  native_decide
+
+theorem form17_typed_schema_rejects_missing_applicant_identity :
+    ValidForm17TypedNoticeSchema2026
+      { form17TypedNoticeCompleteFixture with applicantName := "" } = false := by decide
+
+theorem form17_typed_schema_rejects_empty_orders_sought :
+    ValidForm17TypedNoticeSchema2026
+      { form17TypedNoticeCompleteFixture with ordersSought := [] } = false := by decide
+
+theorem form17_typed_schema_rejects_reply_after_rule43_deadline :
+    ValidForm17TypedNoticeSchema2026
+      { form17TypedNoticeCompleteFixture with
+        replyDate := some { year := 2026, month := 12, day := 29 } } = false := by
+  native_decide
+
+theorem form17_typed_schema_rejects_missing_reply_service_address :
+    ValidForm17TypedNoticeSchema2026
+      { form17TypedNoticeCompleteFixture with replyAddressForService := "" } = false := by decide
+
+theorem form17_typed_schema_accepts_no_defence_without_reply_fields :
+    ValidForm17TypedNoticeSchema2026
+      { form17TypedNoticeCompleteFixture with
+        respondentIntendsToDefend := false
+        replyFiledWithRegistrar := false
+        replyDate := none
+        replyAddressForService := ""
+        replyServedOnApplicantOrAttorney := false
+        replyAdmitsOrDeniesAllegations := false
+        conciseDefence := "" } = true := by
+  native_decide
+
+theorem form17_typed_schema_rejects_invalid_applicant_signature_date :
+    ValidForm17TypedNoticeSchema2026
+      { form17TypedNoticeCompleteFixture with
+        applicantSignatureDate := some { year := 2026, month := 2, day := 30 } } = false := by decide
+
+
+structure Form26TypedNoticeSchema2026 where
+  divisionName : String
+  caseNumber : String
+  plaintiffOrApplicantName : String
+  defendantOrRespondentName : String
+  partyGivingNotice : String
+  taxingMasterPlace : String
+  inspectionAddress : String
+  inspectionBusinessHours : String
+  billOfCostsAttached : Bool
+  inspectionPeriodDays : Nat
+  oppositionPeriodAfterInspectionDays : Nat
+  attorneyName : String
+  attorneyAddress : String
+  recipientAttorneyName : String
+  recipientAttorneyAddress : String
+  attorneySignaturePresent : Bool
+  dateSigned : Option GregorianDate
+  deriving DecidableEq, Repr
+
+def ValidForm26TypedNoticeSchema2026
+    (a : Form26TypedNoticeSchema2026) : Bool :=
+  decide (0 < a.divisionName.length) &&
+  decide (0 < a.caseNumber.length) &&
+  decide (0 < a.plaintiffOrApplicantName.length) &&
+  decide (0 < a.defendantOrRespondentName.length) &&
+  decide (0 < a.partyGivingNotice.length) &&
+  decide (0 < a.taxingMasterPlace.length) &&
+  decide (0 < a.inspectionAddress.length) &&
+  decide (0 < a.inspectionBusinessHours.length) &&
+  a.billOfCostsAttached &&
+  decide (a.inspectionPeriodDays = 10) &&
+  decide (a.oppositionPeriodAfterInspectionDays = 10) &&
+  decide (0 < a.attorneyName.length) &&
+  decide (0 < a.attorneyAddress.length) &&
+  decide (0 < a.recipientAttorneyName.length) &&
+  decide (0 < a.recipientAttorneyAddress.length) &&
+  a.attorneySignaturePresent &&
+  (match a.dateSigned with
+   | some date => validGregorianDate date
+   | none => false)
+
+def form26TypedNoticeCompleteFixture : Form26TypedNoticeSchema2026 :=
+  { divisionName := "Gauteng Division, Johannesburg"
+    caseNumber := "12345/2026"
+    plaintiffOrApplicantName := "Party A"
+    defendantOrRespondentName := "Party B"
+    partyGivingNotice := "Party A"
+    taxingMasterPlace := "Johannesburg"
+    inspectionAddress := "Attorney offices, Johannesburg"
+    inspectionBusinessHours := "09:00–13:00 and 14:00–16:00"
+    billOfCostsAttached := true
+    inspectionPeriodDays := 10
+    oppositionPeriodAfterInspectionDays := 10
+    attorneyName := "Attorney C"
+    attorneyAddress := "Attorney address"
+    recipientAttorneyName := "Attorney D"
+    recipientAttorneyAddress := "Recipient address"
+    attorneySignaturePresent := true
+    dateSigned := some { year := 2026, month := 12, day := 10 } }
+
+theorem form26_typed_schema_accepts_complete_taxation_notice :
+    ValidForm26TypedNoticeSchema2026 form26TypedNoticeCompleteFixture = true := by decide
+
+theorem form26_typed_schema_rejects_missing_case_number :
+    ValidForm26TypedNoticeSchema2026
+      { form26TypedNoticeCompleteFixture with caseNumber := "" } = false := by decide
+
+theorem form26_typed_schema_rejects_missing_bill_of_costs :
+    ValidForm26TypedNoticeSchema2026
+      { form26TypedNoticeCompleteFixture with billOfCostsAttached := false } = false := by decide
+
+theorem form26_typed_schema_rejects_wrong_inspection_period :
+    ValidForm26TypedNoticeSchema2026
+      { form26TypedNoticeCompleteFixture with inspectionPeriodDays := 20 } = false := by decide
+
+theorem form26_typed_schema_rejects_wrong_opposition_period :
+    ValidForm26TypedNoticeSchema2026
+      { form26TypedNoticeCompleteFixture with oppositionPeriodAfterInspectionDays := 20 } = false := by decide
+
+theorem form26_typed_schema_rejects_missing_inspection_address :
+    ValidForm26TypedNoticeSchema2026
+      { form26TypedNoticeCompleteFixture with inspectionAddress := "" } = false := by decide
+
+theorem form26_typed_schema_rejects_invalid_signed_date :
+    ValidForm26TypedNoticeSchema2026
+      { form26TypedNoticeCompleteFixture with
+        dateSigned := some { year := 2026, month := 2, day := 30 } } = false := by decide
+
+
 end SouthAfricanUniformRules
