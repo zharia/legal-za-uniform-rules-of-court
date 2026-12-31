@@ -12257,6 +12257,7 @@ structure Rule34AInterimPaymentFacts where
   courtOrdersInterimPayment : Prop
   paymentPaidInFullUnlessCourtOrdersOtherwise : Prop
   courtDirectsFurtherProcedureOrEarlyTrial : Prop
+  interimPaymentMade : Prop
   interimPaymentNotDisclosedBeforeQuantumDetermined : Prop
   courtConsentToDiscontinueOrWithdraw : Prop
   actionDiscontinuedOrClaimWithdrawn : Prop
@@ -12281,8 +12282,11 @@ def Rule34AInterimPaymentOrderPermitted (a : Rule34AInterimPaymentFacts) : Prop 
     a.defendantInsuredOrHasMeans
 
 def Rule34AConfidentialityAndWithdrawal (a : Rule34AInterimPaymentFacts) : Prop :=
-  a.interimPaymentNotDisclosedBeforeQuantumDetermined ∧
-    (a.actionDiscontinuedOrClaimWithdrawn → a.courtConsentToDiscontinueOrWithdraw)
+  (a.courtOrdersInterimPayment →
+    a.interimPaymentNotDisclosedBeforeQuantumDetermined) ∧
+  ((a.interimPaymentMade ∨ a.courtOrdersInterimPayment) ∧
+    a.actionDiscontinuedOrClaimWithdrawn →
+      a.courtConsentToDiscontinueOrWithdraw)
 
 def Rule34AFinalAdjustmentPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
   a.courtOrdersRepaymentVariationDischargeOrContribution
@@ -12299,11 +12303,28 @@ theorem rule34a_order_requires_liability_admission_or_judgment_and_means
       a.plaintiffHasJudgmentForDamagesToBeDetermined) ∧
       a.defendantInsuredOrHasMeans := ⟨h.1, h.2.2.2.2⟩
 
-theorem rule34a_withdrawal_requires_court_consent
+theorem rule34a_order_requires_non_disclosure_until_quantum_is_determined
     (a : Rule34AInterimPaymentFacts)
     (h : Rule34AConfidentialityAndWithdrawal a)
+    (horder : a.courtOrdersInterimPayment) :
+    a.interimPaymentNotDisclosedBeforeQuantumDetermined :=
+  h.1 horder
+
+theorem rule34a_withdrawal_requires_court_consent_after_payment_or_order
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AConfidentialityAndWithdrawal a)
+    (hpaymentOrOrder : a.interimPaymentMade ∨ a.courtOrdersInterimPayment)
     (hw : a.actionDiscontinuedOrClaimWithdrawn) :
-    a.courtConsentToDiscontinueOrWithdraw := h.2 hw
+    a.courtConsentToDiscontinueOrWithdraw :=
+  h.2 ⟨hpaymentOrOrder, hw⟩
+
+theorem rule34a_no_payment_or_order_does_not_impose_special_withdrawal_consent
+    (a : Rule34AInterimPaymentFacts)
+    (hnoPayment : ¬ a.interimPaymentMade)
+    (hnoOrder : ¬ a.courtOrdersInterimPayment)
+    (hw : a.actionDiscontinuedOrClaimWithdrawn) :
+    Rule34AConfidentialityAndWithdrawal a := by
+  simp [Rule34AConfidentialityAndWithdrawal, hnoPayment, hnoOrder]
 
 
 
