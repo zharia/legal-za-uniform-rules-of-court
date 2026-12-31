@@ -1,6 +1,6 @@
 # Rule 26 — Failure to deliver pleadings: barring and seasonal exclusion audit
 
-**Status:** Partial — the five-court-day notice period is executable, including the inclusive 16 December–15 January exclusion; the bar routes are distinguished. Underlying deadlines and agreed-period expiry remain supplied inputs, although the affected pleading deadlines are separately computed in the relevant rule models.  
+**Status:** Partial — the five-court-day notice period is executable, including the inclusive 16 December–15 January exclusion; the bar routes are distinguished; Rule 27(2)/(3) now provides a tested remedial bridge that does not treat an application alone as lifting a bar. Underlying deadlines and agreed-period expiry remain supplied inputs, although the affected pleading deadlines are separately computed in the relevant rule models.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 26, lines 1970–1983, and Rule 1, lines 310–357, including only the substitution annotation printed in the supplied transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -48,3 +48,9 @@ Rule 26 is recorded as substituted by GNR 2164 (G. 10958, effective 2 October 19
 ## Agreed further-period bar route — 31 December 2026
 
 The Rule 26 agreed-further-period route is being strengthened with an explicit theorem and positive/negative witnesses: where the other-pleading notice route relies on an agreed further period, the bar requires that period to have expired and that the pleading was not delivered within it. The expiry itself remains a supplied proposition because the Rule does not prescribe a uniform duration. Implementation commit `9a7a364141ec0cb8a1342ed36968af59016a741a` passed the full Lean build and unfinished-proof guard in run #52956345593. The theorem and positive/negative agreed-period witnesses are validated; Rule 26 remains Partial pending cross-rule reconciliation and source/version proof.
+
+## Rule 27 relief from an existing Rule 26 bar — 1 January 2027
+
+A new compositional model joins Rule26AutomaticBar to Rule 27's distinct remedial orders. The late-extension route requires the Rule 27(1) covered-time-limit/notice/good-cause gateway, an application after expiry, an extension/abridgement grant, and an actual recall/variation/cancellation of expiry consequences under Rule 27(2). The condonation route requires identified non-compliance, good cause and an actual Rule 27(3) court condonation. Four positive/negative regressions prove both valid routes and reject an application without an order and condonation without good cause. The model deliberately does not infer that filing an application itself removes the bar.
+
+The eight new declarations and source lines are recorded in the Lean provenance inventory. Full Lean, provenance, legal-coverage, Pages and browser validation remains pending on the current implementation commit.
