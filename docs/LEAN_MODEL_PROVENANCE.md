@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4564 declarations across 401 module/section groups; 401 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4572 declarations across 402 module/section groups; 402 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,9 +12,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 582 |
+| lean/ScheduleFormCatalogue.lean | 590 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4511** |
+| **Total** | **4572** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -6169,3 +6169,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_contact (L5102)
 - theorem rule54_form16b_typed_contact_accepts_authorised_audiovisual_route (L5108)
 - theorem rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised (L5120)
+
+
+### lean/ScheduleFormCatalogue.lean — Form 17/26 Rule 27(3) late-response condonation bridges
+
+**Declarations:** 8  
+**Rule/source references:** [Rule 27(3)](../Uniform-Rules-of-Court.md#L1984-L2005), [Rule 43/Form 17](../Uniform-Rules-of-Court.md#L3856-L3914), and [Rule 70/Form 26](../Uniform-Rules-of-Court.md#L6524-L6700).
+
+**Proof boundary:** the Form 17 bridge identifies a filed reply outside the ten-court-day period; the Form 26 bridge identifies a notice of opposition filed outside its opposition window. Each route requires actual Rule 27(3) condonation, identified non-compliance and good cause. The positive fixture deliberately sets noticeOfApplication to False: Rule 27(3)'s text does not import the Rule 27(1) notice-of-application condition. The negative fixtures reject a purported condonation without good cause. These bridges do not guarantee condonation, decide good cause, or integrate Rule 27 relief with the automatic Rule 26 bar state.
+
+- def rule27FormDeadlineCondonationGrantedFixture (L5138)
+- def rule27FormDeadlineCondonationWithoutGoodCauseFixture (L5153)
+- def Form17Rule43LateReplyCondonationRouteCompliant (L5157)
+- def Form26Rule70LateOppositionCondonationRouteCompliant (L5167)
+- theorem form17_rule43_late_reply_requires_and_accepts_rule27_condonation (L5176)
+- theorem form17_rule43_late_reply_without_good_cause_is_not_condoned (L5185)
+- theorem form26_rule70_late_opposition_requires_and_accepts_rule27_condonation (L5195)
+- theorem form26_rule70_late_opposition_without_good_cause_is_not_condoned (L5204)
