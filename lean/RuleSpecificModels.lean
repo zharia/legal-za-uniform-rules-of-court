@@ -8253,6 +8253,12 @@ example :
 example :
     Rule21RequestDateTimely
       { year := 2028, month := 2, day := 2 }
+      { year := 2028, month := 3, day := 1 } = true := by
+  native_decide
+
+example :
+    Rule21RequestDateTimely
+      { year := 2028, month := 2, day := 3 }
       { year := 2028, month := 3, day := 1 } = false := by
   native_decide
 
