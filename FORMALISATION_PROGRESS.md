@@ -1,8 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
 **Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
-**Current validated implementation head:** `d4b6aa1406d535d698f973d0078f88cffebb2aa7`; [full Lean build and unfinished-proof guard passed in run #52958999188](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52958999188). Rule 23 now has structured exception/strike-out branches plus month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for ordinary and pleading-delivery clocks.
-**Latest validated provenance/site head:** `e4b3e6d26c367e7257df3bf48becabed64bee376`; Pages/provenance/source/browser run #52958573914 passed for 4,108 declarations. The Rule 23 calendar follow-up shifted later declaration lines; the 4,108-entry map has been regenerated in `91d69ec949cbea837d2a300b905934de20f961b2`; fresh Pages/provenance/source/browser validation is pending.
+**Current validated implementation head:** `51614c1e70c7461da04573e87d51071b527f95f9`; [full Lean build and unfinished-proof guard passed in run #52959381276](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52959381276). This includes Rule 25's initial response, plea-to-reconvention, further-pleading, bare-joinder, Rule 29(b) closure and per-allegation joinder regressions.
+**Latest validated provenance/site head:** `91d69ec949cbea837d2a300b905934de20f961b2`; Pages/provenance/source/browser run #52959232144 passed for 4,108 declarations. The Rule 25 fixture batch adds two named definitions and shifts subsequent source lines; the inventory is regenerated to 4,110 declarations in `015ef6b093c1d0d1b8f5734fb8212024353c4df6`; fresh Pages validation is pending.
 **Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
 ## Integrated implementation tranche
@@ -4231,3 +4231,11 @@ The follow-up Rule 24 negatives now pass in run #52957473175: no delivery route;
 ## Rule 23 calendar closure — 31 December 2026
 
 The month-end, leap-year, public-holiday and invalid-date fixture batch passed in Lean run #52958999188. Rule 23 ordinary and pleading-delivery clocks now have positive/negative boundaries at 10/11 and 15/16 days across month/year boundaries and leap day; invalid Gregorian inputs are rejected. The explicit Rule 6(5)(f) trigger reconciliation and source/version proof remain outstanding. Provenance was regenerated to 4,108 declarations in `91d69ec949cbea837d2a300b905934de20f961b2`; fresh Pages validation pending.
+
+
+## Rule 25 response and closure tranche — 31 December 2026
+
+- Added a full replication-sequence fixture and executable positive/negative witnesses for necessary replication, plea to reconvention, Rule 22 compliance, 15-day initial response, 10-day replication-in-reconvention, 10-day further pleading and customary designation.
+- Added bare-joinder witnesses proving that no replication/further pleading is required and that the Rule 29(b) closure condition is required; the negative case rejects closure when that condition is absent.
+- Paired the existing aggregate joinder-of-issue predicate with the per-allegation treatment model and tested dealt-with versus undealt-with allegations.
+- Added month-end, leap-year and invalid-date deadline cases; cross-year Rule 26 seasonal-pause cases were already present. Full build passed #52959381276. Provenance now records 4,110 declarations in `015ef6b093c1d0d1b8f5734fb8212024353c4df6`; Pages check pending.
