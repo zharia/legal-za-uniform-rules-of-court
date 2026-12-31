@@ -1,6 +1,6 @@
 # Rule 27 — Extension of time, removal of bar and condonation: clause-by-clause formalisation audit
 
-**Status:** Partial — agreement and court-application routes are separated; court relief is scoped to a time limit prescribed by the Rules or an order; good-cause, post-expiry, expiry-consequence, condonation and rule nisi revival gateways are represented. Form 17 late replies and Form 26 late opposition now have explicit Rule 27(3) bridges; the Rule 26 automatic-bar state now has an explicit Rule 27(2)/(3) relief bridge; exhaustive term/order alternatives and further adversarial cases remain open.  
+**Status:** Partial — agreement and court-application routes are separated; court relief is scoped to a time limit prescribed by the Rules or an order; good-cause, post-expiry, expiry-consequence, condonation and rule nisi revival gateways are represented. Form 17 late replies and Form 26 late opposition now have explicit Rule 27(3) condonation bridges and Rule 27(1)–(2) late-extension/expiry-consequence bridges; the Rule 26 automatic-bar state now has an explicit Rule 27(2)/(3) relief bridge; exhaustive term/order alternatives and further adversarial cases remain open.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 27, lines 1984–2005, including only the inline amendment annotations printed in that transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -40,6 +40,7 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 
 - [ ] Add positive and negative witnesses for party agreement excluding the court route versus a valid court application; missing scope, notice or good cause; pre-expiry/post-expiry; each expiry-consequence remedy; condonation; revival and no-reservice.
 - [x] Add Form 17 late-reply and Form 26 late-opposition bridges to Rule 27(3), with positive good-cause/court-condonation and negative no-good-cause witnesses. The positive fixture confirms that Rule 27(3) does not import Rule 27(1)'s notice gateway.
+- [x] Add Form 17 and Form 26 late-extension bridges under Rule 27(1)–(2), with positive actual-order routes and negative application-only/no-good-cause witnesses.
 - [x] Add a cross-rule test showing how a Rule 26 bar can be addressed through the Rule 27 extension/condonation routes without treating either as automatic: late extension plus an expiry-consequence order, or actual good-cause condonation; an application alone does not lift the bar.
 - [ ] Add independent tests for time limits fixed by the Rules, a court order, and an order extending/abridging time, using only in-repository Rule text.
 - [ ] Add explicit tests for the optional terms and distinct recall/variation/cancellation outcomes without treating any as mandatory.
@@ -57,3 +58,8 @@ The new bridge predicates Form17Rule43LateReplyCondonationRouteCompliant and For
 ## Rule 26 automatic-bar integration — 1 January 2027
 
 The new Rule26BarRule27ReliefCompliant and Rule26BarLiftedByRule27Relief predicates compose Rule26AutomaticBar with the existing Rule 27 order predicates. A bar is treated as relieved only when the Rule 27(2) route has a compliant post-expiry extension and actual expiry-consequence order, or the Rule 27(3) route has an actual condonation order supported by non-compliance and good cause. Four regressions accept both valid remedial routes and reject (a) an application without an order and (b) condonation without good cause. The model does not treat an application as a bar-lifting event and does not decide judicial discretion.
+
+
+## Form 17/Form 26 Rule 27(1)–(2) late-extension integration — 1 January 2027
+
+The new predicates Form17Rule43LateReplyExtensionRouteCompliant and Form26Rule70LateOppositionExtensionRouteCompliant require an actual extension/abridgement grant, application after expiry, Rule 27(1)'s covered-time-limit/notice/good-cause gateway and a compliant Rule 27(2) expiry-consequence order. Six regressions cover both positive routes and reject application without order and order without good cause for each form. These are distinct from the Rule 27(3) condonation predicates.
