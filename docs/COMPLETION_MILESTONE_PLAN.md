@@ -58,6 +58,9 @@ Cover every remaining Rule and lettered provision, including curatorship, interp
 
 ## M5 — All Schedules and forms
 
+**1 January 2027 — Form 17/Form 26 Rule 27(3) condonation bridge:** eight Lean declarations add late-reply and late-opposition routes. Both require identified non-compliance, actual court condonation and good cause; the positive fixture deliberately omits application notice to preserve the distinction between Rule 27(3) condonation and Rule 27(1) extension/abridgement. Positive/negative regressions cover Form 17 and Form 26. Implementation commit 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720; validation pending. Rule 26 automatic-bar integration remains open; M5 remains Partial.
+
+
 **1 January 2027 — Rule 54/Form 16B typed contact supplement:** a typed companion record now validates actual DPP name/contact details and conditional audiovisual-coordinator name/contact details, composed with the 39-field Form 16B alignment and Rule 54 link/proof predicates. Seven positive/negative checks cover missing required contact values and the authorised/non-authorised audiovisual branches. The promulgated form is unchanged; legal acceptance of a supplement or need for formal Rules Board correction remains open. Code commit `7495c75059919f356754aa102e456c937c440cb7`; validation status is tracked in `FORMALISATION_PROGRESS.md`.
 
 
