@@ -4766,6 +4766,25 @@ example : ¬ ValidRule49ACriminalRecord2026
        Rule49ACriminalRecord2026) := by
   simp [ValidRule49ACriminalRecord2026]
 
+example : ¬ ValidRule49ACriminalRecord2026
+    ({ appealToFullCourtUnderSection315Subsection3 := False
+       registrarPreparesElectronicRecord := False
+       stateReceivesElectronicRecord := False
+       appellantRequestsRecordCopies := True
+       appellantOrRepresentativeReceivesRecord := True
+       prescribedFeePaid := True
+       registrarConsidersAppellantTooPoor := False
+       registrarExercisesFeeWaiver := False
+       recordProvidedWithoutFee := False
+       writtenArgumentFiledSimultaneously := True
+       eJusticeOperational := True
+       fourHardCopiesFiledIfNoEJustice := False
+       appellantRepresentedByAttorney := True
+       representedAppellantLegalRepresentativeResponsibleForRecord := True
+       unrepresentedAppellantDPPResponsibleForRecord := False } :
+       Rule49ACriminalRecord2026) := by
+  simp [ValidRule49ACriminalRecord2026]
+
 structure Rule50AppealSetDown2026 where
   appealNoted : Prop
   appellantApplies : Prop
