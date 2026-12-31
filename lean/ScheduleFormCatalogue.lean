@@ -5300,14 +5300,14 @@ theorem rule26_bar_rule27_application_alone_does_not_lift_bar :
       rule26BarFactsFromRule25Fixture
       rule26BarRule27ApplicationOnlyFixture := by
   intro h
-  rcases h.2 with hrecall | hrest
-  · simp [rule26BarRule27ApplicationOnlyFixture,
-      rule27FormDeadlineCondonationGrantedFixture] at hrecall
-  · rcases hrest with hvariation | hcondonation
-    · simp [rule26BarRule27ApplicationOnlyFixture,
-        rule27FormDeadlineCondonationGrantedFixture] at hvariation
-    · simp [rule26BarRule27ApplicationOnlyFixture,
-        rule27FormDeadlineCondonationGrantedFixture] at hcondonation
+  change Rule26BarRule27ReliefCompliant
+      rule26BarFactsFromRule25Fixture
+      rule26BarRule27ApplicationOnlyFixture ∧
+    (rule26BarRule27ApplicationOnlyFixture.courtRecallsExpiryConsequences ∨
+      rule26BarRule27ApplicationOnlyFixture.courtVariesOrCancelsExpiryConsequences ∨
+      rule26BarRule27ApplicationOnlyFixture.courtCondonesNonCompliance) at h
+  rcases h with ⟨_, hrelief⟩
+  simp [rule26BarRule27ApplicationOnlyFixture] at hrelief
 
 theorem rule26_bar_rule27_condonation_without_good_cause_does_not_lift_bar :
     ¬ Rule26BarLiftedByRule27Relief
