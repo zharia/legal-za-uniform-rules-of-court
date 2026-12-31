@@ -4500,3 +4500,11 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Added 18 positive/negative theorems and corresponding provenance and CI guards. Second Schedule Form D remains field-inventory only.
 - The models check the printed documents; they do not decide jurisdictional predicates, contempt validity, foreign-service validity or the merits of provisional sentence.
 - Full Lean and Pages validation are pending.
+
+
+## Validation checkpoint — cumulative form batches — 31 December 2026
+
+- The cumulative form-model code through the Second Schedule batch is validated by [Lean run #1447](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53012213181): full build and unfinished-proof/axiom guard passed at commit \`c1a237e7e40df598bc1a8a01ac2abe1acb2dfe9b\`.
+- The declaration provenance, source consistency, public-guide and browser checks passed in [Pages run #2729](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53012409393).
+- The provenance inventory now records 4,327 declarations across eight Lean modules; \`lean/ScheduleFormCatalogue.lean\` contains 371 declarations.
+- Documentation and the per-form matrix have been refreshed. M5 remains Partial: field-slot presence is not full schema completion; Form 25 alone has full primary Gazette page comparison, Form 16B's targeted discrepancy remains open, and the other 36 active forms lack full field-by-field page-image proof.
