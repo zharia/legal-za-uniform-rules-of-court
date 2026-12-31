@@ -2455,4 +2455,183 @@ theorem form15_pleading_document_notice_rejects_undisclosed_documents :
     ValidForm15PleadingDocumentNoticeCompletion2026
       { form15PleadingDocumentNoticeCompleteFixture with documentsDescribed := false } = false := by decide
 
+
+/-! ## Subpoena and execution-document checks — First Schedule Forms 16, 18–20
+
+These predicates check the printed document contents in GN R.3397/2023.
+They do not adjudicate privilege, the validity of the underlying order/writ,
+or the legal sufficiency of execution. -/
+
+structure Form16CivilSubpoenaCompletion2026 where
+  witnessIdentityAndAddressDetailsCompleted : Bool
+  appearanceDateTimeAndCourtCompleted : Bool
+  testifyingPartyAndClaimSummaryCompleted : Bool
+  productionItemsOrNoProductionMarked : Bool
+  privilegeAndPreHearingNoticeInstructionIncluded : Bool
+  nonAttendancePenaltyWarningIncluded : Bool
+  registrarAndIssuingPartyDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm16CivilSubpoenaCompletion2026 (a : Form16CivilSubpoenaCompletion2026) : Bool :=
+  a.witnessIdentityAndAddressDetailsCompleted &&
+  a.appearanceDateTimeAndCourtCompleted &&
+  a.testifyingPartyAndClaimSummaryCompleted &&
+  a.productionItemsOrNoProductionMarked &&
+  a.privilegeAndPreHearingNoticeInstructionIncluded &&
+  a.nonAttendancePenaltyWarningIncluded &&
+  a.registrarAndIssuingPartyDetailsCompleted
+
+def form16CivilSubpoenaCompleteFixture : Form16CivilSubpoenaCompletion2026 :=
+  { witnessIdentityAndAddressDetailsCompleted := true
+    appearanceDateTimeAndCourtCompleted := true
+    testifyingPartyAndClaimSummaryCompleted := true
+    productionItemsOrNoProductionMarked := true
+    privilegeAndPreHearingNoticeInstructionIncluded := true
+    nonAttendancePenaltyWarningIncluded := true
+    registrarAndIssuingPartyDetailsCompleted := true }
+
+theorem form16_civil_subpoena_accepts_complete_witness_process :
+    ValidForm16CivilSubpoenaCompletion2026 form16CivilSubpoenaCompleteFixture = true := by decide
+
+theorem form16_civil_subpoena_rejects_missing_privilege_instruction :
+    ValidForm16CivilSubpoenaCompletion2026
+      { form16CivilSubpoenaCompleteFixture with
+        privilegeAndPreHearingNoticeInstructionIncluded := false } = false := by decide
+
+theorem form16_civil_subpoena_rejects_missing_nonattendance_warning :
+    ValidForm16CivilSubpoenaCompletion2026
+      { form16CivilSubpoenaCompleteFixture with
+        nonAttendancePenaltyWarningIncluded := false } = false := by decide
+
+structure Form18MovableExecutionWritCompletion2026 where
+  debtorIdentityAndAddressCompleted : Bool
+  sheriffDistrictCompleted : Bool
+  judgmentAmountAndInterestTermsCompleted : Bool
+  taxedCostsAndJudgmentDateCompleted : Bool
+  movableAttachmentAndPublicAuctionDirectionIncluded : Bool
+  paymentAndReturnDirectionsIncluded : Bool
+  registrarAndAttorneyDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm18MovableExecutionWritCompletion2026 (a : Form18MovableExecutionWritCompletion2026) : Bool :=
+  a.debtorIdentityAndAddressCompleted &&
+  a.sheriffDistrictCompleted &&
+  a.judgmentAmountAndInterestTermsCompleted &&
+  a.taxedCostsAndJudgmentDateCompleted &&
+  a.movableAttachmentAndPublicAuctionDirectionIncluded &&
+  a.paymentAndReturnDirectionsIncluded &&
+  a.registrarAndAttorneyDetailsCompleted
+
+def form18MovableExecutionWritCompleteFixture : Form18MovableExecutionWritCompletion2026 :=
+  { debtorIdentityAndAddressCompleted := true
+    sheriffDistrictCompleted := true
+    judgmentAmountAndInterestTermsCompleted := true
+    taxedCostsAndJudgmentDateCompleted := true
+    movableAttachmentAndPublicAuctionDirectionIncluded := true
+    paymentAndReturnDirectionsIncluded := true
+    registrarAndAttorneyDetailsCompleted := true }
+
+theorem form18_movable_execution_writ_accepts_complete_warrant :
+    ValidForm18MovableExecutionWritCompletion2026 form18MovableExecutionWritCompleteFixture = true := by decide
+
+theorem form18_movable_execution_writ_rejects_missing_judgment_amount :
+    ValidForm18MovableExecutionWritCompletion2026
+      { form18MovableExecutionWritCompleteFixture with
+        judgmentAmountAndInterestTermsCompleted := false } = false := by decide
+
+theorem form18_movable_execution_writ_rejects_missing_public_auction_direction :
+    ValidForm18MovableExecutionWritCompletion2026
+      { form18MovableExecutionWritCompleteFixture with
+        movableAttachmentAndPublicAuctionDirectionIncluded := false } = false := by decide
+
+structure Form19MovableSecurityBondCompletion2026 where
+  writAndAttachmentDetailsCompleted : Bool
+  attachedArticlesIdentified : Bool
+  judgmentDebtorAndSuretyIdentified : Bool
+  suretyOccupationAndEstimatedValueCompleted : Bool
+  preserveAndProduceGoodsUndertakingIncluded : Bool
+  saleOrDemandDateCompleted : Bool
+  judgmentDebtorSuretyAndSheriffExecutionCompleted : Bool
+  assignmentOccurs : Bool
+  assignmentAndWitnessDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm19MovableSecurityBondCompletion2026 (a : Form19MovableSecurityBondCompletion2026) : Bool :=
+  a.writAndAttachmentDetailsCompleted &&
+  a.attachedArticlesIdentified &&
+  a.judgmentDebtorAndSuretyIdentified &&
+  a.suretyOccupationAndEstimatedValueCompleted &&
+  a.preserveAndProduceGoodsUndertakingIncluded &&
+  a.saleOrDemandDateCompleted &&
+  a.judgmentDebtorSuretyAndSheriffExecutionCompleted &&
+  (!a.assignmentOccurs || a.assignmentAndWitnessDetailsCompleted)
+
+def form19MovableSecurityBondCompleteFixture : Form19MovableSecurityBondCompletion2026 :=
+  { writAndAttachmentDetailsCompleted := true
+    attachedArticlesIdentified := true
+    judgmentDebtorAndSuretyIdentified := true
+    suretyOccupationAndEstimatedValueCompleted := true
+    preserveAndProduceGoodsUndertakingIncluded := true
+    saleOrDemandDateCompleted := true
+    judgmentDebtorSuretyAndSheriffExecutionCompleted := true
+    assignmentOccurs := false
+    assignmentAndWitnessDetailsCompleted := false }
+
+theorem form19_security_bond_accepts_unassigned_bond :
+    ValidForm19MovableSecurityBondCompletion2026 form19MovableSecurityBondCompleteFixture = true := by decide
+
+theorem form19_security_bond_requires_assignment_witnesses_when_assigned :
+    ValidForm19MovableSecurityBondCompletion2026
+      { form19MovableSecurityBondCompleteFixture with assignmentOccurs := true } = false := by decide
+
+theorem form19_security_bond_accepts_completed_assignment :
+    ValidForm19MovableSecurityBondCompletion2026
+      { form19MovableSecurityBondCompleteFixture with
+        assignmentOccurs := true
+        assignmentAndWitnessDetailsCompleted := true } = true := by decide
+
+theorem form19_security_bond_rejects_missing_preservation_undertaking :
+    ValidForm19MovableSecurityBondCompletion2026
+      { form19MovableSecurityBondCompleteFixture with
+        preserveAndProduceGoodsUndertakingIncluded := false } = false := by decide
+
+structure Form20ImmovableAttachmentWritCompletion2026 where
+  priorMovablesWritReturnRecited : Bool
+  judgmentDebtAndCostsCompleted : Bool
+  sheriffDistrictCompleted : Bool
+  immovablePropertyDescriptionCompleted : Bool
+  Rule45ProceedsDirectionIncluded : Bool
+  dateRegistrarAndAttorneyDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm20ImmovableAttachmentWritCompletion2026
+    (a : Form20ImmovableAttachmentWritCompletion2026) : Bool :=
+  a.priorMovablesWritReturnRecited &&
+  a.judgmentDebtAndCostsCompleted &&
+  a.sheriffDistrictCompleted &&
+  a.immovablePropertyDescriptionCompleted &&
+  a.Rule45ProceedsDirectionIncluded &&
+  a.dateRegistrarAndAttorneyDetailsCompleted
+
+def form20ImmovableAttachmentWritCompleteFixture : Form20ImmovableAttachmentWritCompletion2026 :=
+  { priorMovablesWritReturnRecited := true
+    judgmentDebtAndCostsCompleted := true
+    sheriffDistrictCompleted := true
+    immovablePropertyDescriptionCompleted := true
+    Rule45ProceedsDirectionIncluded := true
+    dateRegistrarAndAttorneyDetailsCompleted := true }
+
+theorem form20_immovable_attachment_writ_accepts_complete_warrant :
+    ValidForm20ImmovableAttachmentWritCompletion2026 form20ImmovableAttachmentWritCompleteFixture = true := by decide
+
+theorem form20_immovable_attachment_writ_rejects_missing_prior_writ_return :
+    ValidForm20ImmovableAttachmentWritCompletion2026
+      { form20ImmovableAttachmentWritCompleteFixture with
+        priorMovablesWritReturnRecited := false } = false := by decide
+
+theorem form20_immovable_attachment_writ_rejects_missing_property_description :
+    ValidForm20ImmovableAttachmentWritCompletion2026
+      { form20ImmovableAttachmentWritCompleteFixture with
+        immovablePropertyDescriptionCompleted := false } = false := by decide
+
 end SouthAfricanUniformRules
