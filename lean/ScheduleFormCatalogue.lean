@@ -4148,7 +4148,7 @@ theorem form21_purchaser_insurance_accepts_proof_and_continuity :
     ValidForm21TransferInsuranceTitleTerms2024
       { form21TransferInsuranceTitleTermsCompleteFixture with
         sheriffDemandsImprovementsInsurance := true
-        improvementsFullValueSpecified := true
+        improvementsFullValueCents := some 100000
         purchaserInsuresImprovements := true
         proofOfInsuranceGivenToSheriff := true
         insurancePolicyKeptInForceUntilTransfer := true } = true := by decide
@@ -4157,7 +4157,7 @@ theorem form21_sheriff_may_insure_after_purchaser_failure :
     ValidForm21TransferInsuranceTitleTerms2024
       { form21TransferInsuranceTitleTermsCompleteFixture with
         sheriffDemandsImprovementsInsurance := true
-        improvementsFullValueSpecified := true
+        improvementsFullValueCents := some 100000
         purchaserFailedToInsureAsDemanded := true
         sheriffEffectsInsurance := true
         insuranceCostChargedToPurchaser := true } = true := by decide
@@ -4166,7 +4166,7 @@ theorem form21_sheriff_insurance_requires_purchaser_failure :
     ValidForm21TransferInsuranceTitleTerms2024
       { form21TransferInsuranceTitleTermsCompleteFixture with
         sheriffDemandsImprovementsInsurance := true
-        improvementsFullValueSpecified := true
+        improvementsFullValueCents := some 100000
         sheriffEffectsInsurance := true
         insuranceCostChargedToPurchaser := true } = false := by decide
 
@@ -4174,7 +4174,7 @@ theorem form21_insurance_cost_is_for_purchaser_when_sheriff_insures :
     ValidForm21TransferInsuranceTitleTerms2024
       { form21TransferInsuranceTitleTermsCompleteFixture with
         sheriffDemandsImprovementsInsurance := true
-        improvementsFullValueSpecified := true
+        improvementsFullValueCents := some 100000
         purchaserFailedToInsureAsDemanded := true
         sheriffEffectsInsurance := true
         insuranceCostChargedToPurchaser := true } = true := by decide
