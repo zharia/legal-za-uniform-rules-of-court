@@ -2131,3 +2131,6 @@ The integrated Rules 30/30A, 31 and 32 regression suite passed run #52982614936.
 ## Rule 33–34A follow-up checkpoint — 31 December 2026
 
 Initial Rule 33/34A regression suite passed #52983373067. Rule 33(2)(a) was then tightened to require the correct signature route for both represented and personally represented parties in mixed cases; the corrected build is pending. No Rule status promotion.
+
+
+**Rule 33 correction validation:** the corrected per-party signature obligations for mixed representation passed full Lean build in run #52983788596. All Rule 33/34A status remains Partial pending remaining source/version and exhaustive clause gates.
