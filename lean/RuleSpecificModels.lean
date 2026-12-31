@@ -37553,4 +37553,72 @@ example : ¬ Rule37ADeBonisPropriisCostsCompliant
   simp [Rule37ADeBonisPropriisCostsCompliant]
 
 
+
+/-! ## Rule 36–37 court-day deadline regressions
+
+These cases use Rule 1's default court-day unit and the shared South African
+public-holiday calendar. The trigger day is excluded. They test the medical
+notice/objection periods and the Rule 37 plaintiff/defendant notice sequence.
+-/
+
+example :
+    resolveSouthAfricanDeadlineExpiry
+      { exampleRule19Deadline with
+        authority := { number := 36, subrule := some 1 }
+        requirement := { amount := 15, unit := .courtDays, startsAfterTrigger := true }
+        triggerDescription := "Rule 36 medical examination notice" }
+      { year := 2026, month := 4, day := 2 } 40 .none 0 =
+        some { year := 2026, month := 4, day := 28 } := by
+  decide
+
+example :
+    southAfricanDeadlineSatisfiedBetween
+      { exampleRule19Deadline with
+        authority := { number := 36, subrule := some 1 }
+        requirement := { amount := 15, unit := .courtDays, startsAfterTrigger := true }
+        triggerDescription := "Rule 36 medical examination notice" }
+      { year := 2026, month := 4, day := 2 }
+      { year := 2026, month := 4, day := 27 } = some false := by
+  decide
+
+example :
+    resolveSouthAfricanDeadlineExpiry
+      { exampleRule19Deadline with
+        authority := { number := 36, subrule := some 2 }
+        requirement := { amount := 5, unit := .courtDays, startsAfterTrigger := true }
+        triggerDescription := "Rule 36 medical examination objection" }
+      { year := 2026, month := 4, day := 2 } 30 .none 0 =
+        some { year := 2026, month := 4, day := 13 } := by
+  decide
+
+example :
+    resolveSouthAfricanDeadlineExpiry
+      { exampleRule19Deadline with
+        authority := { number := 37, subrule := some 2 }
+        requirement := { amount := 10, unit := .courtDays, startsAfterTrigger := true }
+        triggerDescription := "Rule 37 plaintiff conference notice" }
+      { year := 2026, month := 4, day := 2 } 30 .none 0 =
+        some { year := 2026, month := 4, day := 20 } := by
+  decide
+
+example :
+    resolveSouthAfricanDeadlineExpiry
+      { exampleRule19Deadline with
+        authority := { number := 37, subrule := some 2 }
+        requirement := { amount := 30, unit := .courtDays, startsAfterTrigger := true }
+        triggerDescription := "Rule 37 defendant fallback conference notice" }
+      { year := 2026, month := 4, day := 20 } 50 .none 0 =
+        some { year := 2026, month := 6, day := 3 } := by
+  decide
+
+example :
+    southAfricanDeadlineSatisfiedBetween
+      { exampleRule19Deadline with
+        authority := { number := 37, subrule := some 2 }
+        requirement := { amount := 30, unit := .courtDays, startsAfterTrigger := true }
+        triggerDescription := "Rule 37 defendant fallback conference notice" }
+      { year := 2026, month := 4, day := 20 }
+      { year := 2026, month := 6, day := 2 } = some false := by
+  decide
+
 end SouthAfricanUniformRules
