@@ -264,3 +264,39 @@ assert sum(line.startswith("| First |") for line in form_rows) == 29
 assert sum(line.startswith("| Second |") for line in form_rows) == 9
 assert any("| 16B |" in line for line in form_rows)
 assert any("| 21 |" in line and "GN R.5560/2024" in line for line in form_rows)
+
+# Source-boundary Act-reference identity guard. This verifies that every Act
+# number cited in the supplied Rules transcription has an explicit row in
+# the repository's permitted-source inventory. It does not validate the
+# content or interpretation of any referenced Act.
+def act_reference_ids(text: str) -> set[str]:
+    return {
+        f"{match.group(1)}:{match.group(2)}"
+        for match in re.finditer(
+            r"\\bAct\\s+(?:No\\.?\\s*)?(\\d+)\\s+of\\s+(\\d{4})",
+            text,
+            re.IGNORECASE,
+        )
+    }
+
+
+def missing_act_references(source: str, inventory: str) -> set[str]:
+    return act_reference_ids(source) - act_reference_ids(inventory)
+
+
+uniform_rules_source = (root / "Uniform-Rules-of-Court.md").read_text()
+source_boundary_audit = (root / "docs/UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md").read_text()
+inventory_table = source_boundary_audit.split("| named instrument/reference", 1)[1].split(
+    "This is an initial cross-reference inventory", 1
+)[0]
+source_act_ids = act_reference_ids(uniform_rules_source)
+inventory_act_ids = act_reference_ids(inventory_table)
+assert source_act_ids == inventory_act_ids, (
+    f"Act-reference inventory mismatch: missing={sorted(source_act_ids-inventory_act_ids)}, "
+    f"extra={sorted(inventory_act_ids-source_act_ids)}"
+)
+assert missing_act_references("Rule cites Act 999 of 2099.", "") == {"999:2099"}, (
+    "Act-reference guard negative fixture did not detect an omitted source identifier"
+)
+print(f"Source-boundary Act-reference identity check passed: {len(source_act_ids)} distinct Act numbers.")
+
