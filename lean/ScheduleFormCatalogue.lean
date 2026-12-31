@@ -4619,4 +4619,177 @@ theorem form26_rule70_integrated_accepts_written_absence_consent_in_season :
 
 
 
+
+/-! ## Form 21 — integrated auction-to-registration workflow
+
+This composition joins the independently checked sale-condition catalogue,
+bid/sheriff safeguards, purchaser-default remedies, possession/eviction,
+conveyancer replacement, typed financial terms and transfer/insurance/title
+conditions. Cross-field equalities prevent the same sale from carrying
+conflicting deposit, guarantee, possession, conveyancer, insurance or title
+facts across those records.
+
+The commission-completion flag remains only a form-field completion marker:
+the blank commission formula in condition 9(a) is not supplied or inferred.
+-/
+
+structure Form21AuctionToRegistrationWorkflow2024 where
+  saleConditions : Form21CurrentSaleConditions2024
+  bidAndSheriff : Form21BidAndSheriffSafeguards2024
+  defaultRemedy : Form21DefaultRemedyWorkflow2024
+  possessionEviction : Form21PossessionEvictionWorkflow2024
+  conveyancerReplacement : Form21ConveyancerReplacementWorkflow2024
+  financialTerms : Form21TypedFinancialTerms2024
+  transferTerms : Form21TransferInsuranceTitleTerms2024
+  deriving DecidableEq, Repr
+
+def ValidForm21AuctionToRegistrationWorkflow2024
+    (w : Form21AuctionToRegistrationWorkflow2024) : Bool :=
+  ValidForm21CurrentSaleConditions2024 w.saleConditions &&
+  ValidForm21BidAndSheriffSafeguards2024 w.bidAndSheriff &&
+  ValidForm21DefaultRemedyWorkflow2024 w.defaultRemedy &&
+  ValidForm21PossessionEvictionWorkflow2024 w.possessionEviction &&
+  ValidForm21ConveyancerReplacementWorkflow2024 w.conveyancerReplacement &&
+  ValidForm21TypedFinancialTerms2024 w.financialTerms &&
+  ValidForm21TransferInsuranceTitleTerms2024 w.transferTerms &&
+  decide (w.financialTerms.depositPercentage = w.saleConditions.depositPercentage) &&
+  decide (w.financialTerms.guaranteeDeliveryPeriodDays =
+    w.saleConditions.guaranteeDeliveryPeriodDays) &&
+  decide (w.financialTerms.purchaserAlreadyInPossession =
+    w.saleConditions.purchaserAlreadyInPossession) &&
+  decide (w.possessionEviction.purchaserAlreadyInPossession =
+    w.saleConditions.purchaserAlreadyInPossession) &&
+  decide (w.conveyancerReplacement.executionCreditorAppointedConveyancer =
+    w.saleConditions.transferConveyancerAppointmentCompleted) &&
+  decide (w.transferTerms.conditionsOfSaleSigned =
+    w.saleConditions.purchaserIdentityAndSignatureCompleted) &&
+  decide (w.transferTerms.depositPaid = w.saleConditions.depositPaidOnSaleDay) &&
+  decide (w.transferTerms.sheriffDemandsImprovementsInsurance =
+    w.saleConditions.sheriffDemandsInsurance) &&
+  decide (w.transferTerms.servitudesAndEstablishmentConditionsIncluded =
+    w.saleConditions.titleDeedPlanServitudesAndEstablishmentTermsIncluded) &&
+  decide (w.transferTerms.noDeficiencyLiabilityDisclaimerIncluded =
+    w.saleConditions.sheriffNoDeficiencyLiabilityIncluded) &&
+  (!w.defaultRemedy.purchaserDefaultOccurred ||
+    (w.saleConditions.purchaserDefaultJudgeCancellationAndNoticeProcessIncluded &&
+      w.saleConditions.purchaserDefaultLossRecoveryConditionIncluded)) &&
+  (!w.possessionEviction.sheriffAppliesForEviction ||
+    w.saleConditions.purchaserPossessionEvictionApplicationAndAffectedPartyNoticeIncluded) &&
+  (!w.transferTerms.transferPassed ||
+    w.saleConditions.transferOnFullPaymentAndConditionComplianceIncluded) &&
+  (!w.transferTerms.sheriffDemandsImprovementsInsurance ||
+    (w.saleConditions.sheriffDemandsInsurance &&
+      w.saleConditions.insuranceAtFullValueAndProofPolicyIncluded)) &&
+  (!w.transferTerms.sheriffEffectsInsurance ||
+    w.saleConditions.insuranceFailureSheriffPowerIncluded) &&
+  (!w.bidAndSheriff.propertyReauctionedAfterBidDispute ||
+    w.saleConditions.auctionDisputeRetenderConditionIncluded) &&
+  (!w.bidAndSheriff.sheriffMistakeInSelling ||
+    w.saleConditions.sheriffMistakeCorrectionAndBidderSolvencyConditionsIncluded) &&
+  (!w.conveyancerReplacement.sheriffAppointsReplacement ||
+    w.saleConditions.sheriffConveyancerReplacementPowerIncluded) &&
+  (!w.defaultRemedy.judgeCancelsSale ||
+    w.defaultRemedy.propertyReauctioned || !w.transferTerms.transferPassed)
+
+def form21AuctionToRegistrationCompleteFixture :
+    Form21AuctionToRegistrationWorkflow2024 :=
+  { saleConditions := { form21CurrentSaleConditionsCompleteFixture with
+      guaranteeDeliveryPeriodDays := 14 }
+    bidAndSheriff := form21BidAndSheriffSafeguardsNeutralFixture
+    defaultRemedy :=
+      { purchaserDefaultOccurred := false
+        sheriffWrittenReportFiled := false
+        purchaserGivenDueNotice := false
+        judgeCancelsSale := false
+        propertyReauctioned := false
+        aggrievedCreditorApplied := false
+        purchaserGivenWrittenLossNotice := false
+        judgeGrantsLossRecoveryJudgment := false }
+    possessionEviction :=
+      { purchaserAlreadyInPossession := false
+        sheriffAppliesForEviction := false
+        affectedPartiesGivenNotice := false
+        judgeGrantsEvictionOrder := false }
+    conveyancerReplacement :=
+      { executionCreditorAppointedConveyancer := true
+        appointedConveyancerProceedsTimeously := true
+        appointedConveyancerProceedsSatisfactorily := true
+        sheriffAppointsReplacement := false }
+    financialTerms := form21TypedFinancialTermsCompleteFixture
+    transferTerms := form21TransferInsuranceTitleTermsCompleteFixture }
+
+theorem form21_auction_to_registration_accepts_complete_workflow :
+    ValidForm21AuctionToRegistrationWorkflow2024
+      form21AuctionToRegistrationCompleteFixture = true := by decide
+
+theorem form21_auction_to_registration_rejects_deposit_percentage_mismatch :
+    ValidForm21AuctionToRegistrationWorkflow2024
+      { form21AuctionToRegistrationCompleteFixture with
+        financialTerms :=
+          { form21TypedFinancialTermsCompleteFixture with
+            depositPercentage := 9 } } = false := by decide
+
+theorem form21_auction_to_registration_rejects_guarantee_period_mismatch :
+    ValidForm21AuctionToRegistrationWorkflow2024
+      { form21AuctionToRegistrationCompleteFixture with
+        financialTerms :=
+          { form21TypedFinancialTermsCompleteFixture with
+            guaranteeDeliveryPeriodDays := 13 } } = false := by decide
+
+theorem form21_auction_to_registration_rejects_possession_state_mismatch :
+    ValidForm21AuctionToRegistrationWorkflow2024
+      { form21AuctionToRegistrationCompleteFixture with
+        possessionEviction :=
+          { purchaserAlreadyInPossession := true
+            sheriffAppliesForEviction := false
+            affectedPartiesGivenNotice := false
+            judgeGrantsEvictionOrder := false } } = false := by decide
+
+theorem form21_auction_to_registration_rejects_transfer_after_cancelled_unreauctioned_sale :
+    ValidForm21AuctionToRegistrationWorkflow2024
+      { form21AuctionToRegistrationCompleteFixture with
+        defaultRemedy :=
+          { purchaserDefaultOccurred := true
+            sheriffWrittenReportFiled := true
+            purchaserGivenDueNotice := true
+            judgeCancelsSale := true
+            propertyReauctioned := false
+            aggrievedCreditorApplied := false
+            purchaserGivenWrittenLossNotice := false
+            judgeGrantsLossRecoveryJudgment := false } } = false := by decide
+
+theorem form21_auction_to_registration_accepts_transfer_after_reauction :
+    ValidForm21AuctionToRegistrationWorkflow2024
+      { form21AuctionToRegistrationCompleteFixture with
+        defaultRemedy :=
+          { purchaserDefaultOccurred := true
+            sheriffWrittenReportFiled := true
+            purchaserGivenDueNotice := true
+            judgeCancelsSale := true
+            propertyReauctioned := true
+            aggrievedCreditorApplied := false
+            purchaserGivenWrittenLossNotice := false
+            judgeGrantsLossRecoveryJudgment := false } } = true := by decide
+
+theorem form21_auction_to_registration_accepts_conditional_occupation_and_eviction :
+    ValidForm21AuctionToRegistrationWorkflow2024
+      { form21AuctionToRegistrationCompleteFixture with
+        saleConditions :=
+          { form21CurrentSaleConditionsCompleteFixture with
+            guaranteeDeliveryPeriodDays := 14
+            purchaserAlreadyInPossession := true
+            occupationalRentalTermsCompleted := true }
+        financialTerms :=
+          { form21TypedFinancialTermsCompleteFixture with
+            purchaserAlreadyInPossession := true
+            occupationalRentalCentsPerMonth := some 25000
+            occupationStartDate := some
+              ({ year := 2026, month := 12, day := 31 } : GregorianDate) }
+        possessionEviction :=
+          { purchaserAlreadyInPossession := true
+            sheriffAppliesForEviction := true
+            affectedPartiesGivenNotice := true
+            judgeGrantsEvictionOrder := true } } = true := by decide
+
+
 end SouthAfricanUniformRules
