@@ -1,9 +1,9 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
-**Latest validated Lean code head:** `6c58668a6dc8c3dca4a2380035cf5d5774990656`; [full Lean build and unfinished-proof/axiom guard passed in run #52971922796](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52971922796). This includes Rule 23's mandatory notice delivery and Rule 6(5)(f) trigger derivation across all three affidavit branches.
-**Current implementation candidate:** `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; additional Rule 23 witnesses cover the alternative non-vague ground without a vagueness notice and the Rule 6 year-end trigger. Lean run #52972268793 is in progress; no pass is claimed yet.
-**Latest completed provenance/site validation:** run #52972029073 passed for the 4,113-declaration inventory at `0a2694d052d851af5abc1ca08e4f3eccc9b68530`. The new Rule 23 anonymous witnesses shift later declaration line positions; a fresh exact line-map regeneration and Pages check are pending.
-**Live declaration inventory:** 4,113 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability metadata, not legal completeness evidence.
+**Latest validated Lean code head:** `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; [full Lean build and unfinished-proof/axiom guard passed in run #52972268793](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52972268793). Rule 23's Rule 6(5)(f) three-branch trigger, mandatory notice delivery, no-notice alternative ground and year-end trigger regression all compile and pass.
+**Latest completed provenance/site validation:** run #52972029073 passed for 4,113 declarations at `0a2694d052d851af5abc1ca08e4f3eccc9b68530`. The additional anonymous Rule 23 witnesses shifted later source lines; the exact 4,113-entry provenance map was regenerated in `23829480748366a48c58a0a5f11df52ddbdf08ca`; Pages/provenance/source/browser run #52972591118 is in progress.
+**Live declaration inventory:** 4,113 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
+
 
 ## Integrated implementation tranche
 
