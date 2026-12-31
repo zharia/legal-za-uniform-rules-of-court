@@ -3,7 +3,7 @@
 **Research cut-off:** 18 December 2026  
 **Purpose:** Source-linked working transcriptions of First Schedule forms not contained in the 23-form GN R.3397/2023 set. These are transcriptions, not facsimiles or certification of current legal status.
 
-**Version note (18 December 2026):** The Forms 2, 2(A) and 17 transcribed below reproduce legacy Department-portal PDFs and are retained for comparison only. The operative Gazette-derived working texts are in [FORM_2_2A_17_CURRENT.md](FORM_2_2A_17_CURRENT.md): Forms 2 and 2(A) from GN R.3/2016 (effective 22 March 2016), and Form 17 from GN R.1318/2018 (effective 10 January 2019). Do not use the portal copies as current templates. Form D is cross-checked against the Department-hosted original Rules PDF; its source history is recorded in [FORM_SOURCE_AUDIT.md](FORM_SOURCE_AUDIT.md).
+**Version note (18 December 2026):** The Forms 2, 2(A) and 17 transcribed below reproduce legacy Department-portal PDFs and are retained for comparison only. The operative Gazette-derived working texts are in [FORM_2_2A_17_CURRENT.md](FORM_2_2A_17_CURRENT.md): Forms 2 and 2(A) from GN R.3/2016 (effective 22 March 2016), and Form 17 from GN R.1318/2018 (effective 10 January 2019). Do not use the portal copies as current templates. Form D's working body is transcribed from a SAFLII-hosted reproduction. The Department-linked 4 July 2025 Rules consolidation lists the Form D title but expressly directs readers to separate form PDFs and does not reproduce the body. Authoritative body/current-use verification remains open; see [FORM_SOURCE_AUDIT.md](FORM_SOURCE_AUDIT.md).
 
 ## Form 2 — Notice of motion (to registrar)
 
@@ -697,7 +697,7 @@ To: The Registrar of the Court
 
 ## Second Schedule Form D — Certificate of ownership and encumbrances: sale in execution of immovable property
 
-**Source:** SAFLII-hosted reproduction of the original Second Schedule Form D. The form appears in the 1965 Rules and no substitution is recorded in the Schedule amendment history reviewed in this pass. The source is not a Gazette reprint of a later amendment; the form's age and terminology are retained.
+**Working-text source:** SAFLII-hosted reproduction of Second Schedule Form D. The Department-linked 4 July 2025 Rules consolidation lists the Form D title but states “FOR FORMS PLEASE SEE PDFs” and does not reproduce the operative body. The reviewed Schedule amendment history contains no Form D substitution annotation, but that alone does not establish the form's present-day suitability or complete current status. The source is not a primary Gazette body source; the form's age and terminology are retained pending authoritative source verification.
 
 **SALE IN EXECUTION** ..............................................................................
 
@@ -727,5 +727,5 @@ Registrar of Deeds
 1. Forms 20A and 21A are transcribed from GN R.1272/2017, the Gazette which inserted them.
 2. Form 25 is now transcribed and image-checked against GN R.518/2009, GG 32208, Gazette pp. 64–65. The primary Gazette scan corrected the form heading to section 309C(9) and the acknowledgement heading to section 309C(9).
 3. Forms 26 and 27 are transcribed from GN R.107/2020, which expressly substituted Form 26 and inserted Form 27; commencement is 9 March 2020.
-4. Form D is transcribed from the SAFLII-hosted form reproduction. Its current status should be confirmed against an authoritative current source before operational use.
+4. Form D is transcribed from a SAFLII-hosted form reproduction. The Department-linked 4 July 2025 consolidation confirms the identifier/title but not the body. Its authoritative body and current status must be confirmed before operational use.
 5. These six transcriptions complete text availability for the 14 active forms outside the GN R.3397/2023 substitution set. They do not certify the legal currency of the three Department-portal forms (2, 2(A), 17) or of Form D, and they are not facsimiles.
