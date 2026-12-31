@@ -4018,10 +4018,10 @@ def rule70YearEndExcludedDates (startYear endYear : Nat) : List GregorianDate :=
   else
     (List.range (endYear - startYear + 1)).flatMap (fun offset =>
       let year := startYear + offset
-      (List.range 15).map (fun dayOffset =>
-        { year := year, month := 1, day := dayOffset + 1 } : GregorianDate) ++
-      (List.range 16).map (fun dayOffset =>
-        { year := year, month := 12, day := dayOffset + 16 } : GregorianDate))
+      ((List.range 15).map (fun dayOffset =>
+        ({ year := year, month := 1, day := dayOffset + 1 } : GregorianDate))) ++
+      ((List.range 16).map (fun dayOffset =>
+        ({ year := year, month := 12, day := dayOffset + 16 } : GregorianDate)))
 
 def form26InspectionDeadlineSpec : DeadlineSpecification :=
   { authority := { number := 70 }
