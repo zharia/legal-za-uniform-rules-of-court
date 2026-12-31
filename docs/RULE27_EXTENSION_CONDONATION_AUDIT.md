@@ -44,9 +44,9 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 - [ ] Add independent tests for time limits fixed by the Rules, a court order, and an order extending/abridging time, using only in-repository Rule text.
 - [ ] Add explicit tests for the optional terms and distinct recall/variation/cancellation outcomes without treating any as mandatory.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
-- [ ] Run the full Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance suite after the latest Rule 27 changes.
+- [x] Run the full Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance suite after the latest Rule 27 changes: Lean #1543 and Pages #3144 passed on implementation code commit 337fcd1e0e2c950230004937c1942d98bf4ae725.
 
-**Source-proof disposition:** Rule 27's supplied transcription and its inline amendment annotations have been reviewed. Rule 27 remains **Partial** pending adversarial witnesses, cross-rule integration and source-version proof.
+**Source-proof disposition:** Rule 27's supplied transcription and its inline amendment annotations have been reviewed. Rule 27 remains **Partial** pending remaining adversarial term/order witnesses and source-version proof; the Form 17/Form 26 and Rule 26 bar integrations are now validated.
 
 
 ## Form 17/Form 26 late-response integration — 1 January 2027
