@@ -587,3 +587,6 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 
 
 - [x] Rule 67's quantity-exact registrar fee claims passed the integrated seven-module Lean build and unfinished-proof/axiom guard in [run #52561332891](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52561332891), commit `b1b633f2b11105c9d1d57eab392e3245691edd8a`. The exact seven-module inventory is 3,277 declarations; the provenance inventory and count guard agree. The README's displayed count was also refreshed to 3,277 in commit `b08696c7f3a6e12bbb80378c52ceafb5e6e04a9d`.
+
+
+**Form-source checkpoint (31 December 2026):** field-by-field visual comparison is now recorded for 21 of 38 active forms. The remaining 17 are identified in the [form schema/evidence matrix](docs/FORM_SCHEMA_COMPLETION_MATRIX.md). The Gazette image check corrected a documentation error: Rule 46A Form 2A has a 10-day respondent-affidavit period; the separate Form 2(A) notice-of-motion form has 15 days.
