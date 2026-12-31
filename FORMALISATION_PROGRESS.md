@@ -1,7 +1,8 @@
-# Integrated multi-Rule execution checkpoint — 30 December 2026
+# Integrated multi-Rule execution checkpoint — 31 December 2026
 
-**Latest validated Lean head:** `924329a9498252999d770d8083fd3f3bf9f28824`; [full Lean build and unfinished-proof guard passed in run #52680757944](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52680757944).  
-**Validated implementation head:** `5e183896f0db0af71318f681b35c1f6858f04889`; run #52677864102 passed. The first attempt (#52677296069) failed because examples preceded their model declarations; the second (#52677633032) failed because an over-broad namespace rewrite corrupted theorem identifiers. Both failures were inspected and corrected before the successful run. The provenance inventory was then regenerated for 318 affected declaration line references; Pages/provenance checks are tracked separately.
+**Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663). This includes the Rule 67A–69 multiple-practitioner cross-rule assurance.
+**Latest validated provenance/site head:** `e13896814efed6d56dd9086c51c1e51bc92cb48a`; [provenance, source consistency and browser acceptance passed in run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737). The latest documentation-only Rule 67A–69 reconciliation and progress updates have separate Pages checks running.
+**Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
 ## Integrated implementation tranche
 
@@ -22,7 +23,7 @@
 
 ## Live inventory and completion boundary
 
-- The live provenance inventory records **4,066 declarations across eight Lean modules and 372 module/section groups**, with 351 groups carrying explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
+- The live provenance inventory records **4,089 declarations across eight Lean modules and 373 module/section groups**, with 352 groups carrying explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 - All Rule identifiers remain partial or repealed as applicable. No Rule or milestone is promoted to Complete by these regression batches.
 - M0–M4 remain in progress. M5–M9 remain outstanding. A1–A8 remain gated behind the frozen M9 candidate.
 - Outstanding: clause-by-clause source-to-predicate disposition for all 91 Rule identifiers; semantic and adversarial coverage of all branches; amendment/version and page-image proof within the admitted corpus; all 38 active forms and their schemas; all Division/seat source dispositions; integrated cross-Rule/ontology assurance; candidate freeze; then independent audit and practitioner review.
