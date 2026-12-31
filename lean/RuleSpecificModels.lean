@@ -2917,6 +2917,15 @@ def rule34OfferAcceptanceExpiry (noticeReceiptDate : GregorianDate) :
   resolveSouthAfricanDeadlineExpiry rule34OfferAcceptanceDeadlineSpecification
     noticeReceiptDate 40 .nextCourtDay 10
 
+def rule34PerformanceDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 34 7 10
+    "date notice of acceptance of offer or tender is delivered"
+
+def rule34PerformanceExpiry (acceptanceNoticeDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule34PerformanceDeadlineSpecification
+    acceptanceNoticeDate 30 .nextCourtDay 10
+
 def rule34JudgmentApplicationNoticeSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 34 7 5
     "date written notice of intended judgment application is delivered"
@@ -12234,15 +12243,6 @@ theorem rule34_without_prejudice_offer_is_not_disclosed_before_judgment
 /-! Rule 34 date resolvers: acceptance, performance, enforcement notice and
     post-judgment costs reconsideration. All unqualified day periods use
     Rule 1's court-day default. -/
-
-def rule34PerformanceDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 34 7 10
-    "date notice of acceptance of offer or tender is delivered"
-
-def rule34PerformanceExpiry (acceptanceNoticeDate : GregorianDate) :
-    Option GregorianDate :=
-  resolveSouthAfricanDeadlineExpiry rule34PerformanceDeadlineSpecification
-    acceptanceNoticeDate 30 .nextCourtDay 10
 
 def rule34CostsReconsiderationDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 34 12 5
