@@ -4138,3 +4138,13 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [x] The integrated Lean build and unfinished-proof guard passed in [run #52950031714](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52950031714).
 - [ ] Verify exact provenance/source consistency and Pages/browser checks after the new scope witness.
 - **Disposition:** Rule 49A remains Partial. This closes the model's request-scope overreach but not the complete source/version and statutory interaction audit.
+
+
+## M1 source-boundary inventory — Act-reference identity guard — 31 December 2026
+
+- [x] Scanned the supplied Uniform-Rules-of-Court.md transcription for Act-number citations and reconciled the complete set of 22 distinct identifiers against docs/UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md.
+- [x] Added the omitted Constitution identifier, Act 108 of 1996, to the audit table.
+- [x] Added a deterministic guard to scripts/check-legal-coverage.py comparing the Act-number set in the supplied Rules text with the audit table; the check includes a negative fixture proving that an omitted identifier is detected.
+- [x] The check is limited to citation identity/coverage. It does not import or interpret the contents of any external Act.
+- [ ] Run the legal-coverage and Pages/browser checks against the updated checker and audit.
+- **Disposition:** M1 source inventory control strengthened; clause-to-predicate dispositions and semantic/source proof remain open.
