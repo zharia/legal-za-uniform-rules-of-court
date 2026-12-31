@@ -156,7 +156,7 @@ The calendar engine was extended with calendar-month/year arithmetic and explici
 
 ## Latest executable verification — 31 December 2026
 
-The full eight-module Lean build and unfinished-proof/axiom guard passed in [GitHub Actions #1449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013685446), commit `0de34250b0168e0851787397fa4687bf3bb3750c`. The provenance inventory records 4,360 declarations across eight Lean modules, including the expanded Schedule form completion predicates. This code update does not alter the 123-instrument chronology or resolve the five older tariff primary-source gaps. Pages/provenance/source/browser validation is tracked separately in the current progress ledger.
+The full eight-module Lean build and unfinished-proof/axiom guard passed in [GitHub Actions #1450](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53016536176), commit `3c13b2c799a135d7137dc69846c11a3c703cdc6c`. The provenance inventory records 4,372 declarations across eight Lean modules, including 416 declarations in `ScheduleFormCatalogue.lean` and the full Form 21 conditions 1–14 document-completion checklist. This code update does not alter the 123-instrument chronology or resolve the five older tariff primary-source gaps. Pages/provenance/source/browser validation is tracked separately in the current progress ledger.
 
 
 
