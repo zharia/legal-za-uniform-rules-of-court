@@ -286,7 +286,7 @@ def missing_act_references(source: str, inventory: str) -> set[str]:
 
 uniform_rules_source = (root / "Uniform-Rules-of-Court.md").read_text()
 source_boundary_audit = (root / "docs/UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md").read_text()
-inventory_table = source_boundary_audit.split("| named instrument/reference", 1)[1].split(
+inventory_table = source_boundary_audit.split("| Source lines | Expressly named instrument/reference |", 1)[1].split(
     "This is an initial cross-reference inventory", 1
 )[0]
 source_act_ids = act_reference_ids(uniform_rules_source)
