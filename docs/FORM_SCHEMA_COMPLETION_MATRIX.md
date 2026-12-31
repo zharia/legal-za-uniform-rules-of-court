@@ -57,10 +57,10 @@
 ## Batch conclusions
 
 1. All 38 active identifiers have typed field-slot inventories in `lean/ScheduleFormCatalogue.lean`; the source audit and CI guard enforce catalogue/theorem presence. This is a field-inventory milestone only.
-2. Executable validation is selective: Forms 2A, 2B, 2C, 8, 9, 10, 12, 13, 16A, 17, 20A, 21, 26 and 27 have selected document/procedural constraints; Forms 16B and 25 have dedicated field-level models. Forms 1 and 3 have explicit slot-count/uniqueness theorems. Other forms remain at slot-inventory level. Second Schedule Form D is still slot-inventory only.
+2. Executable document/procedural checks now exist for First Schedule Forms 1, 2, 2(A), 2A, 2B, 2C, 3, 7–16, 18–21, 20A, 21A, 26 and 27, and Second Schedule Forms A, B, C, E, F, H, I and J. The scope of each predicate is stated in its row; none is a blanket claim of complete validation. Second Schedule Form D is still slot-inventory only.
 3. Form 25 is the only active form with a recorded full primary Gazette page comparison. Form 16B has a targeted Gazette comparison that exposed a Rule 54(8)(d)(iv)–(v) field discrepancy. The other 36 active forms do not have a completed full field-by-field page-image audit.
 4. No schema in this matrix claims complete data types, conditional requiredness, allowed values, cross-field constraints, signatures/authority validation, or end-to-end workflow validation unless the specific predicate is named above.
-5. The next M5 batch is to complete source-backed schema constraints in cohesive form families, beginning with Forms 2, 2(A), 2B, 2C and 17; Forms 9 and 10 now have document-completion predicates. Thereafter proceed to discovery/subpoena forms, execution/writ forms, and Second Schedule certificates/writs. Source-image gaps remain bounded by the repository's source-boundary rule; no outside substitute is to be introduced.
+5. Remaining M5 work is to expand the partial predicates into full typed/requiredness/cross-field schemas, complete the omitted Form 21 conditions, and resolve the Form D source/body boundary. The full page-image proof gap remains separate and must not be conflated with schema implementation. Source-image gaps remain bounded by the repository's source-boundary rule; no outside substitute is to be introduced.
 
 ## Related evidence
 
