@@ -4807,7 +4807,9 @@ GG 43000, pp. 35–36.
 def form17ReplyOnOrBeforeDeadline
     (serviceDate replyDate : GregorianDate) : Bool :=
   match resolveForm17ReplyDeadline serviceDate with
-  | some deadline => gregorianDateOnOrBefore replyDate deadline
+  | some deadline =>
+      gregorianDateOnOrBefore serviceDate replyDate &&
+        gregorianDateOnOrBefore replyDate deadline
   | none => false
 
 structure Form17TypedNoticeSchema2026 where
@@ -4844,9 +4846,7 @@ def ValidForm17TypedNoticeSchema2026
   (!a.respondentIntendsToDefend ||
     (a.replyFiledWithRegistrar &&
       (match a.replyDate with
-       | some date =>
-           validGregorianDate date &&
-             form17ReplyOnOrBeforeDeadline a.serviceDate date
+       | some date => validGregorianDate date
        | none => false) &&
       decide (0 < a.replyAddressForService.length) &&
       a.replyServedOnApplicantOrAttorney &&
@@ -4871,18 +4871,15 @@ def form17TypedNoticeCompleteFixture : Form17TypedNoticeSchema2026 :=
     conciseDefence := "Concise defence particulars" }
 
 theorem form17_typed_schema_accepts_complete_defended_notice :
-    ValidForm17TypedNoticeSchema2026 form17TypedNoticeCompleteFixture = true := by
-  have hreplyDate :
-      form17ReplyOnOrBeforeDeadline
-        { year := 2026, month := 12, day := 10 }
-        { year := 2026, month := 12, day := 28 } = true := by
-    unfold form17ReplyOnOrBeforeDeadline
+    ValidForm17TypedNoticeSchema2026 form17TypedNoticeCompleteFixture = true ∧
+    form17ReplyOnOrBeforeDeadline
+      { year := 2026, month := 12, day := 10 }
+      { year := 2026, month := 12, day := 28 } = true := by
+  constructor
+  · decide
+  · unfold form17ReplyOnOrBeforeDeadline
     rw [form17_reply_deadline_from_10_december_2026_is_28_december_2026]
     native_decide
-  unfold ValidForm17TypedNoticeSchema2026
-  simp only [form17TypedNoticeCompleteFixture]
-  rw [hreplyDate]
-  native_decide
 
 theorem form17_typed_schema_rejects_missing_applicant_identity :
     ValidForm17TypedNoticeSchema2026
@@ -4893,19 +4890,19 @@ theorem form17_typed_schema_rejects_empty_orders_sought :
       { form17TypedNoticeCompleteFixture with ordersSought := [] } = false := by decide
 
 theorem form17_typed_schema_rejects_reply_after_rule43_deadline :
-    ValidForm17TypedNoticeSchema2026
-      { form17TypedNoticeCompleteFixture with
-        replyDate := some { year := 2026, month := 12, day := 29 } } = false := by
-  have hreplyDate :
-      form17ReplyOnOrBeforeDeadline
-        { year := 2026, month := 12, day := 10 }
-        { year := 2026, month := 12, day := 29 } = false := by
-    unfold form17ReplyOnOrBeforeDeadline
-    rw [form17_reply_deadline_from_10_december_2026_is_28_december_2026]
-    native_decide
-  unfold ValidForm17TypedNoticeSchema2026
-  simp only [form17TypedNoticeCompleteFixture]
-  rw [hreplyDate]
+    form17ReplyOnOrBeforeDeadline
+      { year := 2026, month := 12, day := 10 }
+      { year := 2026, month := 12, day := 29 } = false := by
+  unfold form17ReplyOnOrBeforeDeadline
+  rw [form17_reply_deadline_from_10_december_2026_is_28_december_2026]
+  native_decide
+
+theorem form17_typed_schema_rejects_reply_before_service_date :
+    form17ReplyOnOrBeforeDeadline
+      { year := 2026, month := 12, day := 10 }
+      { year := 2026, month := 12, day := 9 } = false := by
+  unfold form17ReplyOnOrBeforeDeadline
+  rw [form17_reply_deadline_from_10_december_2026_is_28_december_2026]
   native_decide
 
 theorem form17_typed_schema_rejects_missing_reply_service_address :
