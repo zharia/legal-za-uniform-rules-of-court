@@ -5216,4 +5216,102 @@ theorem form26_rule70_late_opposition_without_good_cause_is_not_condoned :
     Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
 
 
+/-! ## Rule 26 automatic-bar relief through Rule 27
+
+A Rule 26 bar is not removed merely because a party applies for relief.
+This bridge requires an actual Rule 27(2) expiry-consequence order following
+a compliant late extension, or an actual Rule 27(3) condonation order
+supported by good cause. It keeps the two remedial routes distinct.
+-/
+
+def rule26BarRule27LateExtensionFixture : Rule27ExtensionApplication :=
+  { rule27FormDeadlineCondonationGrantedFixture with
+    noticeOfApplication := True
+    courtGrantsExtensionOrAbridgement := True
+    courtRecallsExpiryConsequences := True
+    nonComplianceToBeCondoned := False
+    courtCondonesNonCompliance := False }
+
+def rule26BarRule27ApplicationOnlyFixture : Rule27ExtensionApplication :=
+  { rule27FormDeadlineCondonationGrantedFixture with
+    noticeOfApplication := True
+    courtCondonesNonCompliance := False }
+
+def Rule26BarRule27ReliefCompliant
+    (barFacts : Rule26BarFacts)
+    (relief : Rule27ExtensionApplication) : Prop :=
+  Rule26AutomaticBar barFacts ∧
+  (relief.courtGrantsExtensionOrAbridgement →
+    Rule27TimeReliefOrderCompliant relief) ∧
+  ((relief.courtRecallsExpiryConsequences ∨
+      relief.courtVariesOrCancelsExpiryConsequences) →
+    Rule27ExpiryConsequencesAdjustmentCompliant relief) ∧
+  (relief.courtCondonesNonCompliance →
+    Rule27CondonationOrderCompliant relief)
+
+def Rule26BarLiftedByRule27Relief
+    (barFacts : Rule26BarFacts)
+    (relief : Rule27ExtensionApplication) : Prop :=
+  Rule26BarRule27ReliefCompliant barFacts relief ∧
+  (relief.courtRecallsExpiryConsequences ∨
+    relief.courtVariesOrCancelsExpiryConsequences ∨
+    relief.courtCondonesNonCompliance)
+
+theorem rule26_bar_rule27_late_extension_and_expiry_order_lift_bar :
+    Rule26BarLiftedByRule27Relief
+      rule26BarFactsFromRule25Fixture
+      rule26BarRule27LateExtensionFixture := by
+  simp [Rule26BarLiftedByRule27Relief,
+    Rule26BarRule27ReliefCompliant,
+    Rule26AutomaticBar, rule26BarFactsFromRule25Fixture,
+    rule26BarRule27LateExtensionFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted,
+    Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+theorem rule26_bar_rule27_condonation_order_lifts_bar :
+    Rule26BarLiftedByRule27Relief
+      rule26BarFactsFromRule25Fixture
+      rule27FormDeadlineCondonationGrantedFixture := by
+  simp [Rule26BarLiftedByRule27Relief,
+    Rule26BarRule27ReliefCompliant,
+    Rule26AutomaticBar, rule26BarFactsFromRule25Fixture,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted,
+    Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+theorem rule26_bar_rule27_application_alone_does_not_lift_bar :
+    ¬ Rule26BarLiftedByRule27Relief
+      rule26BarFactsFromRule25Fixture
+      rule26BarRule27ApplicationOnlyFixture := by
+  simp [Rule26BarLiftedByRule27Relief,
+    Rule26BarRule27ReliefCompliant,
+    Rule26AutomaticBar, rule26BarFactsFromRule25Fixture,
+    rule26BarRule27ApplicationOnlyFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted,
+    Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+theorem rule26_bar_rule27_condonation_without_good_cause_does_not_lift_bar :
+    ¬ Rule26BarLiftedByRule27Relief
+      rule26BarFactsFromRule25Fixture
+      rule27FormDeadlineCondonationWithoutGoodCauseFixture := by
+  simp [Rule26BarLiftedByRule27Relief,
+    Rule26BarRule27ReliefCompliant,
+    Rule26AutomaticBar, rule26BarFactsFromRule25Fixture,
+    rule27FormDeadlineCondonationWithoutGoodCauseFixture,
+    Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
+    Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted,
+    Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+
 end SouthAfricanUniformRules
