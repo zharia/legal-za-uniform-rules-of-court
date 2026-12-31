@@ -5763,12 +5763,26 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_current_2024_rejects_missing_transfer_costs (L2998)
 - theorem form21_current_2024_rejects_missing_sheriff_conveyancer_replacement_condition (L3003)
 ### lean/ScheduleFormCatalogue.lean — Form 21 — executable default, eviction and conveyancer workflows
-**Declarations:** 22  
+**Declarations:** 36  
 **Rule/source references:** [GN R.5560/2024, GG 51627, Form 21 conditions 4, 5(a)–(c), 8(a)–(c) and 14](../forms/FORM_21_CURRENT_2024.md); [Rule 46, source transcription](../Uniform-Rules-of-Court.md#L5000)
 **Proof boundary:** event predicates preserve the distinction between printed conditions and events actually occurring. Conditions 4 and 5 now encode the optional re-auction after a bid dispute, non-binding effect and optional rectification of a sheriff's selling mistake, the suspicion threshold for refusing/provisionally accepting a bid, and the optional re-auction after refusal. Conditions 8(a)–(c) retain the default/report/notice, creditor-application and eviction-notice prerequisites; condition 14 retains the appointment and performance-failure gate for sheriff replacement. These are executable prerequisites, not predictions that a judge or sheriff will exercise a discretionary power.
 - structure Form21BidAndSheriffSafeguards2024 (L3167)
 - def ValidForm21BidAndSheriffSafeguards2024 (L3180)
 - def form21BidAndSheriffSafeguardsNeutralFixture (L3192)
+- theorem form21_bid_and_sheriff_safeguards_accepts_no_dispute_or_mistake (L3205)
+- theorem form21_bid_dispute_does_not_compel_reauction (L3209)
+- theorem form21_bid_dispute_allows_reauction (L3214)
+- theorem form21_reauction_after_bid_dispute_requires_dispute (L3220)
+- theorem form21_sheriff_mistake_is_not_binding (L3225)
+- theorem form21_sheriff_mistake_may_be_rectified (L3231)
+- theorem form21_rectification_requires_sheriff_mistake (L3237)
+- theorem form21_sheriff_may_provisionally_accept_suspect_bid (L3242)
+- theorem form21_provisional_acceptance_requires_sheriff_suspicion (L3248)
+- theorem form21_refusal_requires_sheriff_suspicion (L3253)
+- theorem form21_sheriff_may_refuse_suspect_bid_and_reauction (L3258)
+- theorem form21_refused_bid_may_not_be_both_refused_and_provisionally_accepted (L3265)
+- theorem form21_provisional_satisfaction_requires_provisional_acceptance (L3272)
+- theorem form21_reauction_after_refusal_requires_refusal (L3277)
 - structure Form21DefaultRemedyWorkflow2024 (L3028)
 - def ValidForm21DefaultRemedyWorkflow2024 (L3039)
 - def form21DefaultRemedyWorkflowCompleteFixture (L3049)
