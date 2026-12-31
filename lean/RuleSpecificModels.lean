@@ -25146,24 +25146,34 @@ def MayUseRule35UndisclosedDocumentAsOtherParty
   u.documentWasNotDisclosed ∧ u.documentUsedAtTrial
 
 structure Rule35RAFSection21Discovery where
-  actionConcernsVehicleUnderRoadAccidentFundActSection21 : Prop
+  fundIsPartyByVirtueOfRoadAccidentFundAct : Prop
+  actionConcernsSection21Vehicle : Prop
+  plaintiffSuesAsCessionary : Prop
   discoverySoughtFromDriverOwnerInsurerOrEmployer : Prop
+  discoverySoughtFromCedent : Prop
   noticeInForm12 : Prop
 
 def ValidRule35RAFSection21Discovery
     (d : Rule35RAFSection21Discovery) : Prop :=
-  d.actionConcernsVehicleUnderRoadAccidentFundActSection21 ∧
-  d.discoverySoughtFromDriverOwnerInsurerOrEmployer ∧ d.noticeInForm12
+  d.noticeInForm12 ∧
+    ((d.fundIsPartyByVirtueOfRoadAccidentFundAct ∧
+        d.discoverySoughtFromDriverOwnerInsurerOrEmployer) ∨
+      (d.actionConcernsSection21Vehicle ∧
+        d.discoverySoughtFromDriverOwnerInsurerOrEmployer) ∨
+      (d.plaintiffSuesAsCessionary ∧ d.discoverySoughtFromCedent))
 
 structure Rule35FormerPossessionLocation where
   documentNoLongerInPossession : Prop
+  responseWithinTenDays : Prop
+  nonPossessionStatedOnOath : Prop
   whereaboutsKnown : Prop
   whereaboutsStatedOnOath : Prop
 
 def ValidRule35FormerPossessionLocation
     (d : Rule35FormerPossessionLocation) : Prop :=
-  d.documentNoLongerInPossession ∧
-  (d.whereaboutsKnown → d.whereaboutsStatedOnOath)
+  d.documentNoLongerInPossession →
+    (d.responseWithinTenDays ∧ d.nonPossessionStatedOnOath ∧
+      (d.whereaboutsKnown → d.whereaboutsStatedOnOath))
 
 structure Rule35CourtProductionDisposition where
   courtOrderedProductionUnderOath : Prop
@@ -25174,6 +25184,81 @@ def ValidRule35CourtProductionDisposition
     (d : Rule35CourtProductionDisposition) : Prop :=
   d.courtOrderedProductionUnderOath →
     (d.documentProduced ∧ d.courtDealsWithProducedDocumentAsAppropriate)
+
+
+/-! Rule 35(3) requires the ten-day sworn non-possession response even when
+    whereabouts are unknown; known whereabouts must additionally be stated. -/
+
+example : ValidRule35FormerPossessionLocation
+    { documentNoLongerInPossession := True
+      responseWithinTenDays := True
+      nonPossessionStatedOnOath := True
+      whereaboutsKnown := False
+      whereaboutsStatedOnOath := False } := by
+  simp [ValidRule35FormerPossessionLocation]
+
+example : ¬ ValidRule35FormerPossessionLocation
+    { documentNoLongerInPossession := True
+      responseWithinTenDays := False
+      nonPossessionStatedOnOath := True
+      whereaboutsKnown := False
+      whereaboutsStatedOnOath := False } := by
+  simp [ValidRule35FormerPossessionLocation]
+
+example : ¬ ValidRule35FormerPossessionLocation
+    { documentNoLongerInPossession := True
+      responseWithinTenDays := True
+      nonPossessionStatedOnOath := False
+      whereaboutsKnown := True
+      whereaboutsStatedOnOath := True } := by
+  simp [ValidRule35FormerPossessionLocation]
+
+example : ¬ ValidRule35FormerPossessionLocation
+    { documentNoLongerInPossession := True
+      responseWithinTenDays := True
+      nonPossessionStatedOnOath := True
+      whereaboutsKnown := True
+      whereaboutsStatedOnOath := False } := by
+  simp [ValidRule35FormerPossessionLocation]
+
+/-! Rule 35(5) has three distinct Form 12 routes: RAF-party actions,
+    section 21 vehicle actions, and cessionary claims against the cedent. -/
+
+example : ValidRule35RAFSection21Discovery
+    { fundIsPartyByVirtueOfRoadAccidentFundAct := True
+      actionConcernsSection21Vehicle := False
+      plaintiffSuesAsCessionary := False
+      discoverySoughtFromDriverOwnerInsurerOrEmployer := True
+      discoverySoughtFromCedent := False
+      noticeInForm12 := True } := by
+  simp [ValidRule35RAFSection21Discovery]
+
+example : ValidRule35RAFSection21Discovery
+    { fundIsPartyByVirtueOfRoadAccidentFundAct := False
+      actionConcernsSection21Vehicle := True
+      plaintiffSuesAsCessionary := False
+      discoverySoughtFromDriverOwnerInsurerOrEmployer := True
+      discoverySoughtFromCedent := False
+      noticeInForm12 := True } := by
+  simp [ValidRule35RAFSection21Discovery]
+
+example : ValidRule35RAFSection21Discovery
+    { fundIsPartyByVirtueOfRoadAccidentFundAct := False
+      actionConcernsSection21Vehicle := False
+      plaintiffSuesAsCessionary := True
+      discoverySoughtFromDriverOwnerInsurerOrEmployer := False
+      discoverySoughtFromCedent := True
+      noticeInForm12 := True } := by
+  simp [ValidRule35RAFSection21Discovery]
+
+example : ¬ ValidRule35RAFSection21Discovery
+    { fundIsPartyByVirtueOfRoadAccidentFundAct := False
+      actionConcernsSection21Vehicle := False
+      plaintiffSuesAsCessionary := True
+      discoverySoughtFromDriverOwnerInsurerOrEmployer := False
+      discoverySoughtFromCedent := True
+      noticeInForm12 := False } := by
+  simp [ValidRule35RAFSection21Discovery]
 
 
 /-! ## Rule 36 — supplementary medical-expense, expert and exhibit boundaries -/
