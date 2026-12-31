@@ -12284,10 +12284,10 @@ structure Rule34AInterimPaymentFacts where
   courtOrdersRepaymentVariationDischargeOrContribution : Prop
 
 def Rule34AApplicationPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
-  (a.claimForPersonalInjuryOrDeathDamages ∨ a.claimInReconvention) ∧
+  a.claimForPersonalInjuryOrDeathDamages ∧
     a.noticeToDefendPeriodExpired ∧
     a.interimPaymentApplicationMade ∧
-    (a.claimInReconvention ∨ a.claimForMedicalCostsOrLossOfIncome)
+    a.claimForMedicalCostsOrLossOfIncome
 
 def Rule34AApplicationEvidenceCompliant (a : Rule34AInterimPaymentFacts) : Prop :=
   a.affidavitStatesAmountAndGrounds ∧
@@ -12320,17 +12320,16 @@ theorem rule34a_application_permits_mutatis_mutandis_reconvention
     (a : Rule34AInterimPaymentFacts)
     (h : Rule34AApplicationPermitted a)
     (hreconvention : a.claimInReconvention) :
-    a.claimForPersonalInjuryOrDeathDamages ∨ a.claimInReconvention :=
-  h.1
+    a.claimInReconvention ∧ a.claimForPersonalInjuryOrDeathDamages ∧
+      a.claimForMedicalCostsOrLossOfIncome :=
+  ⟨hreconvention, h.1, h.2.2.2⟩
 
 theorem rule34a_original_claim_requires_medical_costs_or_loss_of_income
     (a : Rule34AInterimPaymentFacts)
     (h : Rule34AApplicationPermitted a)
-    (horiginal : a.claimForPersonalInjuryOrDeathDamages)
-    (hnotreconvention : ¬ a.claimInReconvention) :
-    a.claimForMedicalCostsOrLossOfIncome := by
-  rcases h with ⟨_, _, _, hkind⟩
-  exact hkind.elim (False.elim ∘ hnotreconvention) id
+    (horiginal : a.claimForPersonalInjuryOrDeathDamages) :
+    a.claimForMedicalCostsOrLossOfIncome :=
+  h.2.2.2
 
 theorem rule34a_order_requires_liability_admission_or_judgment_and_means
     (a : Rule34AInterimPaymentFacts)
@@ -37996,11 +37995,11 @@ example : rule34CostsReconsiderationNoticeExpiry
 /-! Rule 34A mutatis-mutandis and application-gateway regressions. -/
 
 def rule34aReconventionApplicationFixture : Rule34AInterimPaymentFacts :=
-  { claimForPersonalInjuryOrDeathDamages := False
+  { claimForPersonalInjuryOrDeathDamages := True
     claimInReconvention := True
     noticeToDefendPeriodExpired := True
     interimPaymentApplicationMade := True
-    claimForMedicalCostsOrLossOfIncome := False
+    claimForMedicalCostsOrLossOfIncome := True
     affidavitStatesAmountAndGrounds := True
     documentaryProofOrCertifiedCopiesAttached := True
     defendantAdmittedLiabilityInWriting := True
@@ -38040,6 +38039,19 @@ example : ¬ Rule34AApplicationPermitted
 example : ¬ Rule34AApplicationPermitted
     ({ rule34aReconventionApplicationFixture with
        noticeToDefendPeriodExpired := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
+
+
+example : ¬ Rule34AApplicationPermitted
+    ({ rule34aReconventionApplicationFixture with
+       claimForPersonalInjuryOrDeathDamages := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
+
+example : ¬ Rule34AApplicationPermitted
+    ({ rule34aReconventionApplicationFixture with
+       claimForMedicalCostsOrLossOfIncome := False } :
       Rule34AInterimPaymentFacts) := by
   simp [Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
 
