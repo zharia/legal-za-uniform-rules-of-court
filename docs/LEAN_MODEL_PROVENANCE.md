@@ -1,14 +1,14 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4467 declarations across 397 module/section groups; 397 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4468 declarations across 397 module/section groups; 397 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
 |---|---:|
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
-| lean/RuleSpecificModels.lean | 2526 |
+| lean/RuleSpecificModels.lean | 2527 |
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
@@ -6017,17 +6017,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 34A reconvention and procedural safeguards
 
-**Declarations:** 9  
+**Declarations:** 10  
 **Rule/source references:** [Rule 34A(1)–(11), supplied source lines 2491–2555](../Uniform-Rules-of-Court.md#L2491-L2555).
 
 **Proof boundary:** a reconvention route retains the same personal-injury/death and medical-cost/loss-of-income eligibility limits. Insurance and means are distinct alternatives. Payment disbursement is separate from order eligibility; the full-payment default, procedure-direction gateway, no-pleading/non-disclosure rule, withdrawal consent and all three final-adjustment occasions are modelled independently.
 
-- theorem rule34a_application_permits_mutatis_mutandis_reconvention (L12351)
-- theorem rule34a_application_requires_medical_costs_or_loss_of_income (L12359)
-- def Rule34AReconventionApplicationPermitted (L12365)
-- theorem rule34a_reconvention_application_applies_mutatis_mutandis (L12369)
-- def Rule34APaymentDisbursementCompliant (L12324)
-- def Rule34AFurtherProcedureDirectionPermitted (L12330)
-- theorem rule34a_order_must_not_be_pleaded (L12391)
-- def rule34aReconventionApplicationFixture (L38049)
-- def rule34aInterimPaymentEligibleFixture (L38149)
+- theorem rule34a_application_permits_mutatis_mutandis_reconvention (L12358)
+- theorem rule34a_application_requires_medical_costs_or_loss_of_income (L12366)
+- def Rule34AReconventionApplicationPermitted (L12372)
+- theorem rule34a_reconvention_application_applies_mutatis_mutandis (L12376)
+- def Rule34AOrderFullyPermitted (L12326)
+- def Rule34APaymentDisbursementCompliant (L12331)
+- def Rule34AFurtherProcedureDirectionPermitted (L12337)
+- theorem rule34a_order_must_not_be_pleaded (L12398)
+- def rule34aReconventionApplicationFixture (L38058)
+- def rule34aInterimPaymentEligibleFixture (L38158)
