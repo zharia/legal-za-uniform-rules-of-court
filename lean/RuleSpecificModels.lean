@@ -4574,7 +4574,8 @@ def ValidRule49ACriminalRecord2026
     (r.registrarConsidersAppellantTooPoor ∧ r.recordProvidedWithoutFee)) ∧
   (r.recordProvidedWithoutFee → r.registrarExercisesFeeWaiver) ∧
   (r.appellantRequestsRecordCopies →
-    (r.appellantOrRepresentativeReceivesRecord ∧
+    (r.appealToFullCourtUnderSection315Subsection3 ∧
+      r.appellantOrRepresentativeReceivesRecord ∧
       (r.prescribedFeePaid ∨ r.registrarExercisesFeeWaiver))) ∧
   (r.appellantOrRepresentativeReceivesRecord → r.appellantRequestsRecordCopies) ∧
   (r.writtenArgumentFiledSimultaneously ∧
@@ -19630,7 +19631,8 @@ def Rule49ACurrentRecordAndFeeCompliant
   (a.appealUnderSection3153ToFullCourt →
     (a.registrarPreparesElectronicRecordCopy ∧ a.stateReceivesElectronicRecordCopy)) ∧
   (a.appellantRequestsRecordCopy →
-    (a.appellantReceivesElectronicRecordCopy ∧
+    (a.appealUnderSection3153ToFullCourt ∧
+      a.appellantReceivesElectronicRecordCopy ∧
       (a.appellantPaysPrescribedFee ∨
         (a.registrarConsidersAppellantTooPoor ∧
           a.registrarDecidesToFurnishWithoutFee ∧
@@ -27512,6 +27514,14 @@ example : ¬ Rule49ACurrentRecordAndFeeCompliant
       appellantReceivesElectronicRecordCopy := True } := by
   simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
 
+
+example : ¬ Rule49ACurrentRecordAndFeeCompliant
+    { rule49AWrittenArgumentFixture with
+      appealUnderSection3153ToFullCourt := False
+      appellantRequestsRecordCopy := True
+      appellantPaysPrescribedFee := True
+      appellantReceivesElectronicRecordCopy := True } := by
+  simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
 
 example : Rule49ACurrentRecordAndFeeCompliant
     { rule49AWrittenArgumentFixture with
