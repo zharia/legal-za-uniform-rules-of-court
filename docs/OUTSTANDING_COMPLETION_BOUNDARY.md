@@ -1,6 +1,6 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `08bdd4881ef3757a909c55f495efe80547cae254`; full Lean build and unfinished-proof/axiom guard passed in [run #52993883006](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52993883006). The newer Rule 37A/40/41A regression batch is committed in `7adc7b5f9fcc4f118057665d9075067293eac17c`; validation pending.
+**Latest validated Lean head:** `08bdd4881ef3757a909c55f495efe80547cae254`; full Lean build and unfinished-proof/axiom guard passed in [run #52993883006](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52993883006). The Rule 37A sanctions, Rule 40 eligibility/continuation/financial boundary and Rule 41A notice/urgent-dispensation batch passed in [Lean run #52996576855](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52996576855). The expanded Rule 41A lifecycle suite is committed in `f0dca110101d9e6d2585a4f2cd0a8e4797760d43`; corrected Lean and Pages checks are pending.
 
 **Latest completed Pages/source-consistency check:** [run #52994423227 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52994423227), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,132-declaration inventory. Fresh Pages validation for the latest regression commits is pending.
 
@@ -2139,3 +2139,6 @@ Initial Rule 33/34A regression suite passed #52983373067. Rule 33(2)(a) was then
 ## Latest grouped implementation queue
 
 Rule 37A adverse-cost sanctions, Rule 40 indigent eligibility/continuation/financial threshold, and Rule 41A Form 27 notice/urgent dispensation have been expanded in one integrated regression batch. Positive and negative Lean examples are committed; the integrated build is pending. Continue with Rules 37B/40/41A cross-model and remaining deadline/source-boundary cases, then move to the next coherent multi-Rule group. Do not promote any Rule to Complete on compilation alone.
+
+
+The expanded Rule 41A lifecycle suite covers referral, leave after commencement, joint-minute prerequisites, multi-party and multi-issue pathways, confidentiality, without-prejudice settlement handling and mediator fees. Its initial test placement failed declaration ordering; it has been relocated after the Rule 41A model definitions. The provenance line map is refreshed to 4,132 declarations in `4f4442d2ee99ac05e1dab37a11ffcc93823ab90f`.
