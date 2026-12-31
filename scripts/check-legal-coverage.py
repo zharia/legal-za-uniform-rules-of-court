@@ -133,13 +133,13 @@ proof_complete = [
     and ("Full field-by-field visual comparison completed" in line
          or "Full primary Gazette page comparison completed" in line)
 ]
-assert len(proof_complete) == 22, (
-    f"expected 22 active forms with full field-by-field page-image proof, got {len(proof_complete)}"
+assert len(proof_complete) == 23, (
+    f"expected 23 active forms with full field-by-field page-image proof, got {len(proof_complete)}"
 )
 proof_open = [line for line in form_matrix.splitlines()
               if re.match(r"^\|\s*(First|Second)\s*\|", line)
               and line not in proof_complete]
-assert len(proof_open) == 16, f"expected 16 active forms still awaiting full page-image proof, got {len(proof_open)}"
+assert len(proof_open) == 15, f"expected 15 active forms still awaiting full page-image proof, got {len(proof_open)}"
 assert any(re.match(r"^\|\s*First\s*\|\s*8\s*\|", line)
            for line in proof_open), "Form 8 must remain open until its full page span is visually reconciled"
 for form in ("11", "12"):
