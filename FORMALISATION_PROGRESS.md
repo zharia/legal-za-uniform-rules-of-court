@@ -4359,3 +4359,8 @@ Calendar review identified that 16 December (Day of Reconciliation) must be excl
 ## Rule 41A calendar batch validation — 31 December 2026
 
 The Rule 41A deadline-boundary suite passed in Lean run #53000520444. The initial cross-year expected date (14 January 2027) was one court day early because 16 December (Day of Reconciliation) was not excluded in the hand calculation. It was corrected to 15 January 2027 in commit `c667b89d13fd90b4ab9c4f040b68b5d1ac6674e7`; the full suite now passes. The other cases validate the 5-court-day period across Christmas/New Year, a leap-day start, a month-end start, and invalid Gregorian dates. Provenance remains 4,134 declarations, with refreshed line references in `03818eb5411c2fc1f2359a105970155cba12f8e3`; Pages/source/browser validation passed in #53000308068.
+
+
+## Rule 41A judicial-direction authority typing — 31 December 2026
+
+Added a typed authority domain for Rule 41A(3)(b): Judge, Rule 37A Case Management Judge, or the court. A direction is permitted only before judgment. Positive witnesses exercise all three authorised actors; a negative witness rejects a post-judgment direction. This closes the prior ambiguity in the generic `judgeOrCaseManagementJudgeDirectsConsideration` flag without importing external Rule 37A content. Implementation commit `d957c7277f9c6f0ff713a2553fcb7f2e01e44cb4`; Lean validation pending. Provenance now records 4,138 declarations in `f8366826a93f3eace267a4f4691ddaf2a68bfa66`.
