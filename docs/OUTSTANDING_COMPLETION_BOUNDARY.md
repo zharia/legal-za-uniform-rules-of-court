@@ -2123,3 +2123,6 @@ The integrated Rule 30–32 test batch is committed in `39fd36ef856a821723090125
 ## Rules 30–32 validation — 31 December 2026
 
 The integrated Rules 30/30A, 31 and 32 regression suite passed run #52982614936. Provenance line references were refreshed in `c9b4db491ee4579677904b00b21c19edf477d77d`; fresh Pages/source/browser validation pending. Rules remain Partial.
+
+
+**Rule 31–32 follow-up:** the Form 2B/Form 2C, registrar, Rule 32 claim-classification, evidence, partial-defence and costs cross-model tests passed Lean run #52983175196. Remaining closure items are recorded in docs/RULE31_32_DEFAULT_AND_SUMMARY_JUDGMENT_AUDIT.md; no status promotion.
