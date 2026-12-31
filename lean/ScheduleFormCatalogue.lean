@@ -3831,4 +3831,92 @@ theorem form21_typed_financial_terms_rejects_zero_guarantee_period :
         guaranteeDeliveryPeriodDays := 0 } = false := by decide
 
 
+
+/-! ## First Schedule Form 17 — Rule 43 notice and conditional respondent reply
+
+The model distinguishes the always-present notice/annexure particulars from the
+reply duties that arise only where the respondent intends to defend. The
+ten-day period is reproduced as stated in the form; this predicate does not
+calculate service dates or decide an extension. -/
+
+structure Form17Rule43NoticeCompletion2026 where
+  divisionAndPartiesIdentified : Bool
+  applicantOrdersSoughtCompleted : Bool
+  applicantStatementAnnexed : Bool
+  tenDayReplyPeriodPrinted : Nat
+  respondentIntendsToDefend : Bool
+  replyFiledWithRegistrar : Bool
+  replyFiledWithinTenDays : Bool
+  rule6ServiceAddressProvided : Bool
+  replyCopyServedOnApplicantOrAttorney : Bool
+  replyAdmitsOrDeniesAllegations : Bool
+  replyConciseDefenceSetOut : Bool
+  dateApplicantAndAttorneyDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm17Rule43NoticeCompletion2026
+    (a : Form17Rule43NoticeCompletion2026) : Bool :=
+  a.divisionAndPartiesIdentified &&
+  a.applicantOrdersSoughtCompleted &&
+  a.applicantStatementAnnexed &&
+  decide (a.tenDayReplyPeriodPrinted = 10) &&
+  (!a.respondentIntendsToDefend ||
+    (a.replyFiledWithRegistrar && a.replyFiledWithinTenDays &&
+      a.rule6ServiceAddressProvided &&
+      a.replyCopyServedOnApplicantOrAttorney &&
+      a.replyAdmitsOrDeniesAllegations &&
+      a.replyConciseDefenceSetOut)) &&
+  a.dateApplicantAndAttorneyDetailsCompleted
+
+def form17Rule43NoticeCompleteFixture : Form17Rule43NoticeCompletion2026 :=
+  { divisionAndPartiesIdentified := true
+    applicantOrdersSoughtCompleted := true
+    applicantStatementAnnexed := true
+    tenDayReplyPeriodPrinted := 10
+    respondentIntendsToDefend := true
+    replyFiledWithRegistrar := true
+    replyFiledWithinTenDays := true
+    rule6ServiceAddressProvided := true
+    replyCopyServedOnApplicantOrAttorney := true
+    replyAdmitsOrDeniesAllegations := true
+    replyConciseDefenceSetOut := true
+    dateApplicantAndAttorneyDetailsCompleted := true }
+
+theorem form17_rule43_notice_accepts_complete_notice_and_reply :
+    ValidForm17Rule43NoticeCompletion2026 form17Rule43NoticeCompleteFixture = true := by decide
+
+theorem form17_rule43_notice_rejects_wrong_ten_day_period :
+    ValidForm17Rule43NoticeCompletion2026
+      { form17Rule43NoticeCompleteFixture with tenDayReplyPeriodPrinted := 11 } = false := by decide
+
+theorem form17_rule43_reply_requires_filing_when_respondent_intends_to_defend :
+    ValidForm17Rule43NoticeCompletion2026
+      { form17Rule43NoticeCompleteFixture with replyFiledWithRegistrar := false } = false := by decide
+
+theorem form17_rule43_reply_requires_rule6_service_address :
+    ValidForm17Rule43NoticeCompletion2026
+      { form17Rule43NoticeCompleteFixture with rule6ServiceAddressProvided := false } = false := by decide
+
+theorem form17_rule43_reply_requires_service_on_applicant_or_attorney :
+    ValidForm17Rule43NoticeCompletion2026
+      { form17Rule43NoticeCompleteFixture with
+        replyCopyServedOnApplicantOrAttorney := false } = false := by decide
+
+theorem form17_rule43_reply_requires_admissions_denials_and_concise_defence :
+    ValidForm17Rule43NoticeCompletion2026
+      { form17Rule43NoticeCompleteFixture with
+        replyAdmitsOrDeniesAllegations := false } = false := by decide
+
+theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_to_defend :
+    ValidForm17Rule43NoticeCompletion2026
+      { form17Rule43NoticeCompleteFixture with
+        respondentIntendsToDefend := false
+        replyFiledWithRegistrar := false
+        replyFiledWithinTenDays := false
+        rule6ServiceAddressProvided := false
+        replyCopyServedOnApplicantOrAttorney := false
+        replyAdmitsOrDeniesAllegations := false
+        replyConciseDefenceSetOut := false } = true := by decide
+
+
 end SouthAfricanUniformRules
