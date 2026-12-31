@@ -2799,7 +2799,7 @@ def form21CurrentSaleConditionsCompleteFixture : Form21CurrentSaleConditions2024
     depositPaidOnSaleDay := true
     depositPercentage := 10
     depositMethodIsCashOrElectronicTransfer := true
-    guaranteeDeliveryPeriodDays := 30
+    guaranteeDeliveryPeriodDays := 1
     financialInstitutionGuaranteeApproved := true
     conveyancerChargePaymentPeriodDays := 10
     municipalLeviesAndTransferCostsIncluded := true
