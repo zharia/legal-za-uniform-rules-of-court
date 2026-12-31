@@ -251,6 +251,18 @@ for theorem in (
     "form25_application_types_have_no_duplicates",
     "form27_mediation_notice_requires_reasons",
     "form27_mediation_notice_requires_identified_party_and_case",
+    "form2b_completion_accepts_consent_service_and_opposed_costs",
+    "form2b_completion_rejects_missing_written_consent",
+    "form2b_completion_rejects_missing_service_proof",
+    "form2b_completion_rejects_costs_when_not_opposed",
+    "form2c_completion_accepts_judgment_debtor_route",
+    "form2c_completion_accepts_affected_person_with_reasons",
+    "form2c_completion_rejects_affected_person_without_reasons",
+    "form2c_completion_rejects_missing_payment_proof",
+    "form2c_completion_rejects_missing_no_consent_reasons",
+    "form2c_completion_rejects_both_costs_alternatives",
+    "form2c_completion_accepts_costs_with_reasons",
+    "form2c_completion_rejects_uncommissioned_affidavit",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
