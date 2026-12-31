@@ -12361,15 +12361,22 @@ theorem rule34a_application_permits_mutatis_mutandis_reconvention
       a.claimForMedicalCostsOrLossOfIncome :=
   ⟨hreconvention, h.1, h.2.2.2⟩
 
-theorem rule34a_original_claim_requires_medical_costs_or_loss_of_income
+theorem rule34a_application_requires_medical_costs_or_loss_of_income
     (a : Rule34AInterimPaymentFacts)
-    (h : Rule34AApplicationPermitted a)
-    (horiginal : a.claimForPersonalInjuryOrDeathDamages)
-    (hnotreconvention : ¬ a.claimInReconvention) :
-    a.claimForMedicalCostsOrLossOfIncome := by
-  rcases h.2.2.2 with hreconvention | hmedical
-  · exact False.elim (hnotreconvention hreconvention)
-  · exact hmedical
+    (h : Rule34AApplicationPermitted a) :
+    a.claimForMedicalCostsOrLossOfIncome :=
+  h.2.2.2
+
+def Rule34AReconventionApplicationPermitted
+    (a : Rule34AInterimPaymentFacts) : Prop :=
+  a.claimInReconvention ∧ Rule34AApplicationPermitted a
+
+theorem rule34a_reconvention_application_applies_mutatis_mutandis
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AReconventionApplicationPermitted a) :
+    a.claimInReconvention ∧ a.claimForPersonalInjuryOrDeathDamages ∧
+      a.claimForMedicalCostsOrLossOfIncome :=
+  ⟨h.1, h.2.1, h.2.2.2.2⟩
 
 theorem rule34a_order_requires_liability_admission_or_judgment_and_means
     (a : Rule34AInterimPaymentFacts)
@@ -12377,7 +12384,7 @@ theorem rule34a_order_requires_liability_admission_or_judgment_and_means
     (a.defendantAdmittedLiabilityInWriting ∨
       a.plaintiffHasJudgmentForDamagesToBeDetermined) ∧
       (a.defendantInsured ∨ a.defendantHasMeans) :=
-  ⟨h.1, h.2.2.2.2.1⟩
+  ⟨h.1, h.2.2.2.2⟩
 
 theorem rule34a_order_requires_non_disclosure_until_quantum_is_determined
     (a : Rule34AInterimPaymentFacts)
@@ -38418,5 +38425,21 @@ example : ¬ Rule34APaymentDisbursementCompliant
        courtOrdersDifferentPaymentTreatment := False } :
       Rule34AInterimPaymentFacts) := by
   simp [Rule34APaymentDisbursementCompliant, rule34aInterimPaymentEligibleFixture]
+
+
+/-! Rule 34A(11): a claim in reconvention uses the same substantive
+    personal-injury/death and medical-cost/loss-of-income eligibility tests. -/
+
+example : Rule34AReconventionApplicationPermitted
+    rule34aReconventionApplicationFixture := by
+  simp [Rule34AReconventionApplicationPermitted,
+    Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
+
+example : ¬ Rule34AReconventionApplicationPermitted
+    ({ rule34aReconventionApplicationFixture with
+       claimForMedicalCostsOrLossOfIncome := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AReconventionApplicationPermitted,
+    Rule34AApplicationPermitted, rule34aReconventionApplicationFixture]
 
 end SouthAfricanUniformRules
