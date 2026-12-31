@@ -13482,144 +13482,6 @@ example : ¬ Rule43VariationPermitted
   simp [Rule43VariationPermitted]
 
 
-/-! Rule 35 scope includes matters whether or not they arise between the
-    demanding and disclosing parties; a particular demand need not concern
-    a third-party issue. -/
-
-example : ValidRule35DiscoveryScope
-    { actionProceeding := True
-      writtenNotice := True
-      pleadingsClosedOrJudgeGrantedLeave := True
-      documentsOrTapeRecordings := True
-      relatesToAnyMatterInQuestion := True
-      scopeIncludesMattersWhetherOrNotArisingBetweenDemandingAndDisclosingParties := True
-      inPossessionOrControlNowOrPreviously := True
-      responseWithinTwentyDaysOrCourtOrderedTime := True } := by
-  simp [ValidRule35DiscoveryScope]
-
-example : ¬ ValidRule35DiscoveryScope
-    { actionProceeding := True
-      writtenNotice := True
-      pleadingsClosedOrJudgeGrantedLeave := True
-      documentsOrTapeRecordings := True
-      relatesToAnyMatterInQuestion := True
-      scopeIncludesMattersWhetherOrNotArisingBetweenDemandingAndDisclosingParties := False
-      inPossessionOrControlNowOrPreviously := True
-      responseWithinTwentyDaysOrCourtOrderedTime := True } := by
-  simp [ValidRule35DiscoveryScope]
-
-/-! Rule 36(9): no disclosure package is required where no party intends to
-    call an expert; leave/consent is an express alternative to the ordinary
-    notice, summary and first-conference conditions. -/
-
-example : Rule36ExpertDisclosureCompliant
-    { plaintiffIntendsToCallExpert := False
-      defendantIntendsToCallExpert := False
-      plaintiffNoticeWithinThirtyDaysAfterClose := False
-      defendantNoticeWithinSixtyDaysAfterClose := False
-      plaintiffSummaryWithinNinetyDaysAfterClose := False
-      defendantSummaryWithinOneHundredTwentyDaysAfterClose := False
-      expertNoticeAndSummaryBeforeFirstCaseManagementConference := False
-      summaryCompiledByExpert := False
-      summaryInExpertsOwnWords := False
-      summaryForAssistanceOfCourt := False
-      summaryStatementOfTruth := False
-      courtLeaveOrAllPartiesConsent := False
-      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
-      expertsInSameAreaOfExpertise := False
-      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
-  simp [Rule36ExpertDisclosureCompliant]
-
-example : Rule36ExpertDisclosureCompliant
-    { plaintiffIntendsToCallExpert := True
-      defendantIntendsToCallExpert := False
-      plaintiffNoticeWithinThirtyDaysAfterClose := False
-      defendantNoticeWithinSixtyDaysAfterClose := False
-      plaintiffSummaryWithinNinetyDaysAfterClose := False
-      defendantSummaryWithinOneHundredTwentyDaysAfterClose := False
-      expertNoticeAndSummaryBeforeFirstCaseManagementConference := False
-      summaryCompiledByExpert := False
-      summaryInExpertsOwnWords := False
-      summaryForAssistanceOfCourt := False
-      summaryStatementOfTruth := False
-      courtLeaveOrAllPartiesConsent := True
-      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
-      expertsInSameAreaOfExpertise := False
-      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
-  simp [Rule36ExpertDisclosureCompliant]
-
-example : ¬ Rule36ExpertDisclosureCompliant
-    { plaintiffIntendsToCallExpert := True
-      defendantIntendsToCallExpert := False
-      plaintiffNoticeWithinThirtyDaysAfterClose := False
-      defendantNoticeWithinSixtyDaysAfterClose := True
-      plaintiffSummaryWithinNinetyDaysAfterClose := True
-      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
-      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
-      summaryCompiledByExpert := True
-      summaryInExpertsOwnWords := True
-      summaryForAssistanceOfCourt := True
-      summaryStatementOfTruth := True
-      courtLeaveOrAllPartiesConsent := False
-      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
-      expertsInSameAreaOfExpertise := False
-      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
-  simp [Rule36ExpertDisclosureCompliant]
-
-example : Rule36JointExpertMinuteCompliant
-    { plaintiffIntendsToCallExpert := True
-      defendantIntendsToCallExpert := True
-      plaintiffNoticeWithinThirtyDaysAfterClose := True
-      defendantNoticeWithinSixtyDaysAfterClose := True
-      plaintiffSummaryWithinNinetyDaysAfterClose := True
-      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
-      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
-      summaryCompiledByExpert := True
-      summaryInExpertsOwnWords := True
-      summaryForAssistanceOfCourt := True
-      summaryStatementOfTruth := True
-      courtLeaveOrAllPartiesConsent := False
-      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
-      expertsInSameAreaOfExpertise := True
-      jointMinuteWithinTwentyDaysAfterLastExpertReport := True } := by
-  simp [Rule36JointExpertMinuteCompliant]
-
-example : ¬ Rule36JointExpertMinuteCompliant
-    { plaintiffIntendsToCallExpert := True
-      defendantIntendsToCallExpert := True
-      plaintiffNoticeWithinThirtyDaysAfterClose := True
-      defendantNoticeWithinSixtyDaysAfterClose := True
-      plaintiffSummaryWithinNinetyDaysAfterClose := True
-      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
-      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
-      summaryCompiledByExpert := True
-      summaryInExpertsOwnWords := True
-      summaryForAssistanceOfCourt := True
-      summaryStatementOfTruth := True
-      courtLeaveOrAllPartiesConsent := False
-      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
-      expertsInSameAreaOfExpertise := True
-      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
-  simp [Rule36JointExpertMinuteCompliant]
-
-example : ¬ Rule36SingleJointExpertEffortCompliant
-    { plaintiffIntendsToCallExpert := True
-      defendantIntendsToCallExpert := False
-      plaintiffNoticeWithinThirtyDaysAfterClose := True
-      defendantNoticeWithinSixtyDaysAfterClose := True
-      plaintiffSummaryWithinNinetyDaysAfterClose := True
-      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
-      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
-      summaryCompiledByExpert := True
-      summaryInExpertsOwnWords := True
-      summaryForAssistanceOfCourt := True
-      summaryStatementOfTruth := True
-      courtLeaveOrAllPartiesConsent := False
-      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := False
-      expertsInSameAreaOfExpertise := False
-      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
-  simp [Rule36SingleJointExpertEffortCompliant]
-
 
 end SouthAfricanUniformRules
 
@@ -36278,9 +36140,149 @@ example : ¬ Rule36ExpertDisclosureCompliant
       summaryInExpertsOwnWords := True
       summaryForAssistanceOfCourt := True
       summaryStatementOfTruth := True
-      singleJointExpertConsidered := True
+      courtLeaveOrAllPartiesConsent := False
+      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
+      expertsInSameAreaOfExpertise := True
       jointMinuteWithinTwentyDaysAfterLastExpertReport := True } := by
   simp [Rule36ExpertDisclosureCompliant]
 
+
+/-! Rule 35 scope includes matters whether or not they arise between the
+    demanding and disclosing parties; a particular demand need not concern
+    a third-party issue. -/
+
+example : ValidRule35DiscoveryScope
+    { actionProceeding := True
+      writtenNotice := True
+      pleadingsClosedOrJudgeGrantedLeave := True
+      documentsOrTapeRecordings := True
+      relatesToAnyMatterInQuestion := True
+      scopeIncludesMattersWhetherOrNotArisingBetweenDemandingAndDisclosingParties := True
+      inPossessionOrControlNowOrPreviously := True
+      responseWithinTwentyDaysOrCourtOrderedTime := True } := by
+  simp [ValidRule35DiscoveryScope]
+
+example : ¬ ValidRule35DiscoveryScope
+    { actionProceeding := True
+      writtenNotice := True
+      pleadingsClosedOrJudgeGrantedLeave := True
+      documentsOrTapeRecordings := True
+      relatesToAnyMatterInQuestion := True
+      scopeIncludesMattersWhetherOrNotArisingBetweenDemandingAndDisclosingParties := False
+      inPossessionOrControlNowOrPreviously := True
+      responseWithinTwentyDaysOrCourtOrderedTime := True } := by
+  simp [ValidRule35DiscoveryScope]
+
+/-! Rule 36(9): no disclosure package is required where no party intends to
+    call an expert; leave/consent is an express alternative to the ordinary
+    notice, summary and first-conference conditions. -/
+
+example : Rule36ExpertDisclosureCompliant
+    { plaintiffIntendsToCallExpert := False
+      defendantIntendsToCallExpert := False
+      plaintiffNoticeWithinThirtyDaysAfterClose := False
+      defendantNoticeWithinSixtyDaysAfterClose := False
+      plaintiffSummaryWithinNinetyDaysAfterClose := False
+      defendantSummaryWithinOneHundredTwentyDaysAfterClose := False
+      expertNoticeAndSummaryBeforeFirstCaseManagementConference := False
+      summaryCompiledByExpert := False
+      summaryInExpertsOwnWords := False
+      summaryForAssistanceOfCourt := False
+      summaryStatementOfTruth := False
+      courtLeaveOrAllPartiesConsent := False
+      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
+      expertsInSameAreaOfExpertise := False
+      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
+  simp [Rule36ExpertDisclosureCompliant]
+
+example : Rule36ExpertDisclosureCompliant
+    { plaintiffIntendsToCallExpert := True
+      defendantIntendsToCallExpert := False
+      plaintiffNoticeWithinThirtyDaysAfterClose := False
+      defendantNoticeWithinSixtyDaysAfterClose := False
+      plaintiffSummaryWithinNinetyDaysAfterClose := False
+      defendantSummaryWithinOneHundredTwentyDaysAfterClose := False
+      expertNoticeAndSummaryBeforeFirstCaseManagementConference := False
+      summaryCompiledByExpert := False
+      summaryInExpertsOwnWords := False
+      summaryForAssistanceOfCourt := False
+      summaryStatementOfTruth := False
+      courtLeaveOrAllPartiesConsent := True
+      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
+      expertsInSameAreaOfExpertise := False
+      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
+  simp [Rule36ExpertDisclosureCompliant]
+
+example : ¬ Rule36ExpertDisclosureCompliant
+    { plaintiffIntendsToCallExpert := True
+      defendantIntendsToCallExpert := False
+      plaintiffNoticeWithinThirtyDaysAfterClose := False
+      defendantNoticeWithinSixtyDaysAfterClose := True
+      plaintiffSummaryWithinNinetyDaysAfterClose := True
+      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
+      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
+      summaryCompiledByExpert := True
+      summaryInExpertsOwnWords := True
+      summaryForAssistanceOfCourt := True
+      summaryStatementOfTruth := True
+      courtLeaveOrAllPartiesConsent := False
+      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
+      expertsInSameAreaOfExpertise := False
+      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
+  simp [Rule36ExpertDisclosureCompliant]
+
+example : Rule36JointExpertMinuteCompliant
+    { plaintiffIntendsToCallExpert := True
+      defendantIntendsToCallExpert := True
+      plaintiffNoticeWithinThirtyDaysAfterClose := True
+      defendantNoticeWithinSixtyDaysAfterClose := True
+      plaintiffSummaryWithinNinetyDaysAfterClose := True
+      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
+      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
+      summaryCompiledByExpert := True
+      summaryInExpertsOwnWords := True
+      summaryForAssistanceOfCourt := True
+      summaryStatementOfTruth := True
+      courtLeaveOrAllPartiesConsent := False
+      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
+      expertsInSameAreaOfExpertise := True
+      jointMinuteWithinTwentyDaysAfterLastExpertReport := True } := by
+  simp [Rule36JointExpertMinuteCompliant]
+
+example : ¬ Rule36JointExpertMinuteCompliant
+    { plaintiffIntendsToCallExpert := True
+      defendantIntendsToCallExpert := True
+      plaintiffNoticeWithinThirtyDaysAfterClose := True
+      defendantNoticeWithinSixtyDaysAfterClose := True
+      plaintiffSummaryWithinNinetyDaysAfterClose := True
+      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
+      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
+      summaryCompiledByExpert := True
+      summaryInExpertsOwnWords := True
+      summaryForAssistanceOfCourt := True
+      summaryStatementOfTruth := True
+      courtLeaveOrAllPartiesConsent := False
+      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := True
+      expertsInSameAreaOfExpertise := True
+      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
+  simp [Rule36JointExpertMinuteCompliant]
+
+example : ¬ Rule36SingleJointExpertEffortCompliant
+    { plaintiffIntendsToCallExpert := True
+      defendantIntendsToCallExpert := False
+      plaintiffNoticeWithinThirtyDaysAfterClose := True
+      defendantNoticeWithinSixtyDaysAfterClose := True
+      plaintiffSummaryWithinNinetyDaysAfterClose := True
+      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
+      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
+      summaryCompiledByExpert := True
+      summaryInExpertsOwnWords := True
+      summaryForAssistanceOfCourt := True
+      summaryStatementOfTruth := True
+      courtLeaveOrAllPartiesConsent := False
+      partiesEndeavouredAsFarAsPossibleToAppointSingleJointExpert := False
+      expertsInSameAreaOfExpertise := False
+      jointMinuteWithinTwentyDaysAfterLastExpertReport := False } := by
+  simp [Rule36SingleJointExpertEffortCompliant]
 
 end SouthAfricanUniformRules
