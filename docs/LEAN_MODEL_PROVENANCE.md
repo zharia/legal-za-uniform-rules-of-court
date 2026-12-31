@@ -6002,28 +6002,41 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule34CostsReconsiderationDeadlineSpecification (L12281)
 - def rule34CostsReconsiderationNoticeExpiry (L12285)
 
-### lean/RuleSpecificModels.lean — Rule 33 hearing, signatures and decision consequences
+### lean/RuleSpecificModels.lean — Rule 33 signatures and discretionary consequences
 
-**Declarations:** 6  
-**Rule/source references:** [Rule 33(2)–(4), supplied source lines 2354–2435](../Uniform-Rules-of-Court.md#L2354-L2435).
+**Declarations:** 4  
+**Rule/source references:** [Rule 33(2), (4)–(6), supplied source lines 2354–2435](../Uniform-Rules-of-Court.md#L2354-L2435).
 
-**Proof boundary:** special-case signatures are conditional on whether parties are represented or personally appearing; the hearing and judgment/directions predicates preserve the decided-question trigger and the agreed-facts route without evidence.
+**Proof boundary:** signature duties are conditional on whether parties are represented or personally appearing. Judgment and directions under subrule (5) remain independent discretionary consequences; subrule (6) does not compel admission of agreed facts or judgment without evidence, but constrains either choice when exercised.
 
 - theorem rule33_appropriate_judgment_requires_decided_question (L12038)
 - theorem rule33_remaining_issue_directions_require_decided_question (L12045)
-- structure Rule33SpecialCaseHearing (L12058)
-- def Rule33SpecialCaseHearingCompliant (L12064)
 - theorem rule33_facts_admitted_at_trial_require_agreed_question_of_law (L12078)
 - theorem rule33_judgment_without_evidence_requires_agreed_facts_admitted_at_trial (L12085)
 
-### lean/RuleSpecificModels.lean — Rule 34A reconvention and eligibility pathways
+### lean/TrialAndRemedialModels.lean — Rule 33(3) document and inference powers
 
-**Declarations:** 4  
-**Rule/source references:** [Rule 34A(1), (4)–(5), (11), supplied source lines 2491–2555](../Uniform-Rules-of-Court.md#L2491-L2555).
+**Declarations:** 2  
+**Rule/source references:** [Rule 33(3), supplied source lines 2354–2435](../Uniform-Rules-of-Court.md#L2354-L2435).
 
-**Proof boundary:** the mutatis-mutandis reconvention route retains the same personal-injury/death and medical-cost/loss-of-income claim limits. Insurance and means are represented as distinct alternatives; negative witnesses reject a counterclaim that does not meet the source-defined claim category.
+**Proof boundary:** reference to annexed documents and drawing factual/legal inferences are optional powers. If exercised, the necessary documents must be annexed and any inference is treated as if the facts and documents were proved at trial; annexure alone does not compel either power.
+
+- structure Rule33SpecialCaseHearing (L88)
+- def ValidRule33SpecialCaseHearing (L94)
+
+### lean/RuleSpecificModels.lean — Rule 34A reconvention and procedural safeguards
+
+**Declarations:** 9  
+**Rule/source references:** [Rule 34A(1)–(11), supplied source lines 2491–2555](../Uniform-Rules-of-Court.md#L2491-L2555).
+
+**Proof boundary:** a reconvention route retains the same personal-injury/death and medical-cost/loss-of-income eligibility limits. Insurance and means are distinct alternatives. Payment disbursement is separate from order eligibility; the full-payment default, procedure-direction gateway, no-pleading/non-disclosure rule, withdrawal consent and all three final-adjustment occasions are modelled independently.
 
 - theorem rule34a_application_permits_mutatis_mutandis_reconvention (L12352)
-- theorem rule34a_original_claim_requires_medical_costs_or_loss_of_income (L12360)
+- theorem rule34a_application_requires_medical_costs_or_loss_of_income (L12364)
+- def Rule34AReconventionApplicationPermitted (L12370)
+- theorem rule34a_reconvention_application_applies_mutatis_mutandis (L12374)
+- def Rule34APaymentDisbursementCompliant (L12324)
+- def Rule34AFurtherProcedureDirectionPermitted (L12330)
+- theorem rule34a_order_must_not_be_pleaded (L12391)
 - def rule34aReconventionApplicationFixture (L38034)
-- def rule34AInterimPaymentEligibleFixture (L38133)
+- def rule34aInterimPaymentEligibleFixture (L38133)
