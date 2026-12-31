@@ -4570,7 +4570,8 @@ def ValidRule49ACriminalRecord2026
   (r.appealToFullCourtUnderSection315Subsection3 →
     (r.registrarPreparesElectronicRecord ∧ r.stateReceivesElectronicRecord ∧
       r.appellantOrRepresentativeReceivesRecord)) ∧
-  (r.registrarExercisesFeeWaiver → r.registrarConsidersAppellantTooPoor) ∧
+  (r.registrarExercisesFeeWaiver →
+    (r.registrarConsidersAppellantTooPoor ∧ r.recordProvidedWithoutFee)) ∧
   (r.recordProvidedWithoutFee → r.registrarExercisesFeeWaiver) ∧
   (r.appellantOrRepresentativeReceivesRecord →
     (r.prescribedFeePaid ∨ r.registrarExercisesFeeWaiver)) ∧
@@ -4680,6 +4681,24 @@ example : ¬ ValidRule49ACriminalRecord2026
        appellantRepresentedByAttorney := True
        representedAppellantLegalRepresentativeResponsibleForRecord := True
        unrepresentedAppellantDPPResponsibleForRecord := False } :
+       Rule49ACriminalRecord2026) := by
+  simp [ValidRule49ACriminalRecord2026]
+
+example : ¬ ValidRule49ACriminalRecord2026
+    ({ appealToFullCourtUnderSection315Subsection3 := False
+       registrarPreparesElectronicRecord := False
+       stateReceivesElectronicRecord := False
+       appellantOrRepresentativeReceivesRecord := False
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := True
+       registrarExercisesFeeWaiver := True
+       recordProvidedWithoutFee := False
+       writtenArgumentFiledSimultaneously := True
+       eJusticeOperational := True
+       fourHardCopiesFiledIfNoEJustice := False
+       appellantRepresentedByAttorney := False
+       representedAppellantLegalRepresentativeResponsibleForRecord := False
+       unrepresentedAppellantDPPResponsibleForRecord := True } :
        Rule49ACriminalRecord2026) := by
   simp [ValidRule49ACriminalRecord2026]
 
