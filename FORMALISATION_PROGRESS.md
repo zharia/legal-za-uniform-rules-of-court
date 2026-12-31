@@ -4339,3 +4339,8 @@ The first bridge build exposed a Lean proof-shape issue: the Rule 41(4) applicat
 ## Rule 41A–Rule 41 settlement enforcement bridge validation — 31 December 2026
 
 The cross-rule bridge and theorem passed full Lean build and unfinished-proof/axiom guard in run #52999413845. The theorem extracts Rule 41(4)'s five-day notice requirement only when a party actually applies for judgment on an unperformed mediation settlement; the bridge does not force an enforcement application for every mediation settlement. The implementation adds one definition and one theorem, bringing the named declaration inventory to 4,134. Provenance includes both declarations and their exact source lines; the first Pages attempt exposed a machine-readable count formatting issue (comma-separated `4,134` was not parsed), now corrected to `4134`. Fresh Pages/source/browser validation is running in #52999699667.
+
+
+## Rule 41A mediator-definition and notice-route coverage — 31 December 2026
+
+Added positive/negative witnesses for the Rule 41A(1) definition: voluntary agreement-based mediation, impartiality and independence of the mediator, and facilitation/assistance functions. Added ordinary Form 27 notice and urgent dispensation witnesses, including a negative case proving urgency does not waive the without-prejudice/non-filing status, plus a negative responding-party notice deadline case. Implementation commit `30da39c6e3e207df813660a06528638461d975de`; Lean validation pending. Provenance line references regenerated to 4,134 declarations in `3ff9ff6fc60020ba9d6b7e71cbdf7a6f7bd73398`.
