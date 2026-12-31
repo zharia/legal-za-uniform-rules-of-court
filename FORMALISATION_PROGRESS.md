@@ -4421,7 +4421,7 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Added \`docs/FORM_SCHEMA_COMPLETION_MATRIX.md\`, a per-identifier ledger for all 38 active forms (29 First Schedule; 9 Second Schedule).
 - The matrix distinguishes field-slot inventory from full schema validation. All 38 identifiers have typed field-slot catalogues; conditional/data-type/allowed-value/cross-field validation is selective, not complete.
 - Recorded existing validation coverage precisely: Forms 2A, 8, 12, 13, 16A, 17, 20A, 21, 26 and 27; dedicated field-level models for Forms 16B and 25; slot-count/uniqueness theorems for Forms 1 and 3.
-- Recorded source-proof status without overstating it: Form 25 has full primary Gazette page comparison; Form 16B has targeted comparison and a Rule 54(8)(d)(iv)–(v) discrepancy; 17 active forms lack a completed full field-by-field page-image audit.
+- Recorded source-proof status without overstating it: 21 active forms have full field-by-field visual comparison recorded; 17 remain open (Forms 8, 11 and 12 due to unrenderable Gazette p. 75, plus 14 forms from other instruments). Form 16B has targeted comparison and a Rule 54(8)(d)(iv)–(v) discrepancy.
 - Updated \`forms/FORM_SOURCE_AUDIT.md\`, \`docs/FORM_RULE_TRACEABILITY.md\` and \`docs/COMPLETION_MILESTONE_PLAN.md\` to point to the matrix. M5 remains Partial.
 - Next M5 batch: summons/notices (Forms 2, 2(A), 2B, 2C, 9, 10 and 17), then discovery/subpoena forms, execution/writ forms, and Second Schedule forms. The source-boundary restriction remains in force.
 
@@ -4541,7 +4541,7 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Recorded each clause's existing executable coverage and unimplemented schema/workflow obligations in [FORM_SCHEMA_COMPLETION_MATRIX.md](docs/FORM_SCHEMA_COMPLETION_MATRIX.md).
 - The reconciliation confirms that the existing predicate is selective: in particular it does not yet model the sheriff's bid discretion and re-auction routes, purchaser-default/judicial remedies, possession/occupation, transfer alternatives, insurance, title qualifications or conveyancer replacement.
 - No Lean declarations were added in this documentation batch; no new Lean validation is claimed. The latest existing integrated Lean evidence remains run #1449 and the latest existing Pages evidence remains run #2750, both preceding this batch.
-- M5 remains **Partial**. The current Form 21 transcription expressly remains unverified by full primary Gazette page-image comparison. Next implementation batch is clauses 4–5 and 8, preserving the distinction between permissive powers and mandatory duties, then clauses 9–14.
+- M5 remains **Partial**. Current Form 21 now has full field-by-field visual comparison recorded against GN R.5560/2024, GG 51627, pp. 24–26. Its schema remains selective; clauses 4–5 and 8, then 9–14, remain implementation targets. Preserve the distinction between permissive powers and mandatory duties.
 
 
 ## CI and source-ledger integrity refinements — 31 December 2026
@@ -4584,3 +4584,8 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Added conditional branches for purchaser already in possession (occupational rental), transfer delay caused by purchaser (interest rate), and sheriff-demanded insurance (full-value cover/proof). Existing exact checks remain for 10% cash/EFT deposit, R1,000 minimum bid, positive guarantee period, and 10-day conveyancer-request payment period.
 - Added 12 positive/negative regression theorems and extended the provenance/CI theorem-presence guard. Several conditions remain presence booleans rather than complete monetary, rate, discretion or sale-workflow models.
 - Full Lean and Pages validation are pending.
+
+
+## M5 — reconciliation of Form 21 image-proof checkpoint — 31 December 2026
+
+The later source-audit pass completed full field-by-field visual comparison of current Form 21 against GN R.5560/2024, GG 51627, pp. 24–26. This supersedes the earlier note that only page-level inspection was recorded. The current proof count is 21/38 active forms, with 17 open. Form 21 remains Partial because its executable schema and workflow coverage are selective, not because its Gazette image comparison is outstanding.
