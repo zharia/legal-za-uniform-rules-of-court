@@ -23,12 +23,9 @@
 
 ## Cross-rule assurance
 
-The integrated predicate `Rule67A69MultiplePractitionerFeesCompliant` ties the costs-order allowance in Rule 67A(4)(b) to the multiple-practitioner bill route in Rule 69. It rejects both inconsistent states:
+The integrated predicate `Rule67A69MultiplePractitionerFeesCompliant` ties a multiple-practitioner bill under Rule 69 to the costs-order allowance in Rule 67A(4)(b). The dependency is deliberately **one-way**: where the bill includes more than one appearing practitioner, the costs order must indicate that the fees are allowed, and Rule 69 court authorisation and the directed scale must also be present.
 
-1. the costs order purports to allow multiple-practitioner fees while the Rule 69 bill lacks the required court authorisation or court-directed scale; and
-2. the bill includes more than one appearing practitioner while the Rule 67A costs order does not indicate that those fees are allowed.
-
-Positive and negative witnesses exercise both directions of this relationship. This bridge is a model-level consistency condition; it does not imply that a court must grant the application.
+A costs order may nevertheless make the Rule 67A(4)(b) allowance before the bill is drawn, and the eventual bill need not use that allowance. The model therefore does not reject an otherwise valid costs order merely because the bill ultimately includes only one practitioner. Positive and negative witnesses cover both the claimed and unused-allowance states. This bridge is a model-level consistency condition; it does not imply that a court must grant the application.
 
 ## Regression and validation evidence
 
@@ -36,7 +33,8 @@ Positive and negative witnesses exercise both directions of this relationship. T
 - Rule 67A(4) costs-order prerequisite correction: commit `82f993c38e8704ca2776ff6a2669ff2068485e62`; integrated Lean build passed in [run #52951783839](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52951783839).
 - Exact provenance regeneration: 4,086 declarations across 373 module/section groups.
 - Provenance, legal source consistency, static-site and browser acceptance passed in [Pages run #52951913932](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52951913932).
-- The Rule 67A–69 cross-rule bridge was added in commit `cd9c15c4efebd3a725a1a76598e5580efd598b68`; its full Lean build passed in [run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663), and regenerated provenance/source/browser checks passed in [run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737).
+- The initial Rule 67A–69 cross-rule bridge was added in commit `cd9c15c4efebd3a725a1a76598e5580efd598b68`; its full Lean build passed in [run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663), and regenerated provenance/source/browser checks passed in [run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737).
+- The follow-up correction at `cbc933b4c0c52c3abf3effb0c82e5cbe64f9f8db` changes the bridge from equivalence to implication and adds a positive regression witness for an authorised costs-order allowance that is not ultimately used in the bill. The integrated Lean run is queued; no validation claim is made yet.
 
 ## Outstanding work
 
