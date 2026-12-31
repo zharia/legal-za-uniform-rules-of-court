@@ -158,3 +158,10 @@ This is a transcription-to-model semantic pass, not a primary page-image compari
 The Form 26 transcription records the amended ten-day inspection period after receipt and the separate ten-day opposition period after expiry of inspection. The Lean workflow model now preserves this sequential trigger and the form's requirement that a notice of opposition list the disputed bill items and briefly state reasons. It also distinguishes a pending opposition window from the unopposed route in which the bill proceeds without further notice after both windows expire.
 
 This is a semantic transcription-to-model reconciliation, not primary page-image proof. No calendar or service-date computation is claimed; the full page-image comparison remains open.
+
+
+## Form 26 — Rule 70(3B) deadline and year-end exclusion reconciliation — 31 December 2026
+
+The Form 26 source mapping is now explicit: the notice is governed by Rule 70(3B), not Rule 41A (which governs Form 27's mediation-position notice). Rule 70(3B)(b) expressly excludes 16 December through 15 January, inclusive, from both the inspection and opposition periods. Because the form expresses both periods as unqualified "days", the model selects Rule 1's default court-day unit. The date resolver also excludes South African weekends and public holidays.
+
+The regression dates are 10 December 2026 receipt → 26 January 2027 inspection expiry → 9 February 2027 opposition expiry. This is a rule-specific source-to-model date calculation; court-ordered variation and condonation remain outside the predicate. The Lean build is pending.
