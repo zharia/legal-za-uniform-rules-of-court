@@ -28,6 +28,8 @@ Forms 2, 2(A) and 17 have now received full field-by-field comparison against th
 
 Form 16B has now received full five-page field-by-field comparison against GN R.7531/2026, GG 54757, pp. 242–246. The complete printed front and reverse-side return-of-service sections were checked. The transcription's editorial checkbox/qualifier adaptations are explicitly distinguished from Gazette wording. The page-image proof queue is now **37/38 complete, 1 remaining**: Second Schedule Form D. Form 16B's Rule 54(8)(d)(iv)–(v) missing DPP/audiovisual-coordinator contact-field discrepancy remains a separate open legal issue; it is not treated as resolved by completing the image comparison. No Lean validation is claimed for this source-only batch.
 
+**CI reconciliation — 1 January 2027:** Pages run [#3040](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53047757927) executed at intermediate commit `c3d7a60` after the legal-coverage assertion had advanced to 37/38 but before the Form 16B matrix row was updated to the completed page-image status. The assertion therefore observed 36 rather than 37. The Form 16B matrix row is now explicitly recorded as full field-by-field visual comparison complete, while its Rule 54 discrepancy remains open. The matrix count and CI assertions both now resolve to 37/38 complete and one remaining. A new Pages run is required against the reconciled `main` state; #3040 is not treated as validation of that final state.
+
 ## Current Rule 41 validation batch
 
 - Rule 41(4) now has a typed five-court-day notice timeline using the shared Rule 1 deadline engine. Its regression set includes Christmas/New Year, insufficient notice, failure to serve all interested parties and invalid-date cases.
