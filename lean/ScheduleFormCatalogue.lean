@@ -5089,17 +5089,17 @@ theorem rule54_form16b_typed_contact_rejects_missing_dpp_name :
 theorem rule54_form16b_typed_contact_rejects_missing_dpp_contact :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
-        dppContactDetails := "" } false = false := by decide
+        dppContactDetails := "" } False := by decide
 
 theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_name :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
-        audiovisualCoordinatorName := none } true = false := by decide
+        audiovisualCoordinatorName := none } True := by decide
 
 theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_contact :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
-        audiovisualCoordinatorContactDetails := none } true = false := by decide
+        audiovisualCoordinatorContactDetails := none } True := by decide
 
 theorem rule54_form16b_typed_contact_accepts_authorised_audiovisual_route :
     Rule54Form16BTypedContactAlignmentCompliant
