@@ -4404,3 +4404,8 @@ Review of the existing predicate against the supplied Rule text found an over-st
 ## Rule 49(1)(c) — declaration-order correction — 31 December 2026
 
 The first build of the new date-level reasons-request model failed because it was inserted before the shared Rule 1 court-day specification and Gregorian date comparison helpers. Moved the model and its fixtures after those shared helpers; no duplicated deadline engine or local date-comparison implementation was introduced. The correction is commit aa1d88698a71e2971af92878fd2f6bc9d3d11a45. Regenerated the full declaration provenance line map and count after the move: 4,151 declarations, with RuleSpecificModels at 2,504; commit 3b1f33dac37f7d39b08c2fa3020701b070433103. The corrected Lean build #1434 and Pages provenance/source/browser check #2675 are pending. The earlier #1433 failure is retained as failure history.
+
+
+## Rule 49 reasons-request fixture syntax repair — 31 December 2026
+
+The first post-ordering build (#1435) exposed four parser errors in nested Rule 27 condonation fixture records: multiple nested field assignments were not separated explicitly. Rewrote the nested record literals with explicit field separators; no predicate or legal premise changed. Repair commit: 8dd56efdcef751724e61a0dc65973b29b96bb7ee. Regenerated the exact provenance line map at 4,151 declarations in commit 9223bf6ee9c300a32a772316ae45281d6e034d01. Corrected Lean run #1436 and Pages/provenance run #2679 are pending. The previous failed runs remain recorded; no validation pass is claimed until both gates succeed.
