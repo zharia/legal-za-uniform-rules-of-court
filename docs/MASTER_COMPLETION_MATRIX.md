@@ -574,3 +574,30 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 
 
 - [x] Rule 67's quantity-exact registrar fee claims passed the integrated seven-module Lean build and unfinished-proof/axiom guard in [run #52561332891](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52561332891), commit `b1b633f2b11105c9d1d57eab392e3245691edd8a`. The exact seven-module inventory is 3,277 declarations; the provenance inventory and count guard agree. The README's displayed count was also refreshed to 3,277 in commit `b08696c7f3a6e12bbb80378c52ceafb5e6e04a9d`.
+
+
+---
+
+## 31 December 2026 — consolidated implementation checkpoint
+
+### M5 — Schedule forms
+
+- All 38 active Schedule identifiers have typed field-slot inventories.
+- Source-derived document-completion predicates now cover First Schedule Forms 1, 2, 2(A), 2A, 2B, 2C, 3, 7–16, 18–21, 20A, 21A, 26 and 27, and Second Schedule Forms A, B, C, D, E, F, H, I and J. Dedicated field-level models also exist for Forms 16B and 25.
+- These are deliberately scoped predicates, not complete schemas. Data types, requiredness, allowed values, cross-field consistency and end-to-end workflow coverage remain incomplete for many forms.
+- Form 25 is the only active form with a recorded full primary Gazette page-image comparison. Form 16B has a targeted Gazette comparison and an unresolved Rule 54(8)(d)(iv)–(v) field discrepancy. The other 37 active forms lack completed full field-by-field page-image proof.
+- M5 remains **Partial**. See [the 38-form schema/evidence matrix](FORM_SCHEMA_COMPLETION_MATRIX.md) and [form source audit](../forms/FORM_SOURCE_AUDIT.md).
+
+### M6 — amendments and historical versions
+
+- The 123-instrument chronology remains mapped to Rule level; five older tariff attributions (GN R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985) remain secondary-source only pending primary Gazette text. GN R.810/1986 is no longer in that unresolved group.
+- The 2023 GN R.3397 impact list is mapped, but the Rule 46(1)(b) amendment-page image check and broader subrule/form-version reconciliation remain open.
+- M6 remains **Partial**. The Gazette remains controlling; no missing historical tariff wording is inferred.
+
+### Validation evidence
+
+- The expanded eight-module Lean build and unfinished-proof/axiom guard passed in [run #1449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013685446), code commit \`0de34250b0168e0851787397fa4687bf3bb3750c\`.
+- The 4,360-declaration provenance inventory and source/public-guide/browser checks passed in [Pages run #2750](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53014172567).
+- The declaration count is evidence of formalised artefacts, not a proxy for legal completeness.
+
+M0–M4 and M7–M8 retain their existing Partial/In-progress dispositions. M9 remains Not started; A1–A8 remain blocked until the candidate and independent audit gates are met.
