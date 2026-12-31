@@ -2210,3 +2210,8 @@ The later source-audit pass records full field-by-field visual comparison of cur
 ## M6 — verified amendment-row corrections — 31 December 2026
 
 The impact map's instrument rows now agree with its existing primary-source evidence for GN R.1546/1978 (Rule 70(1), Gazette 6120 p. 14) and GN R.2164/1987 (Rule 70(10), Gazette 10958 p. 34; commencement 2 November 1987). The five older tariff source gaps remain unchanged. GN R.773/R.775 1982 operative-page proof and the original GN R.3553/1969 Gazette remain separate open source limitations. No amendment chain is promoted to Complete by this correction.
+
+
+### GN R.1546/1978 — distinct Rule 70 effects
+
+The Gazette 6120 p. 14 check verifies the Rule 70(1) “100”/“50” substitution. It does not establish the separate annotated-consolidation attribution that GN R.1546 changed Rule 70(11)'s general uplift from 50% to 100%. The latter remains secondary-source only until the operative clause is verified against the Gazette and reconciled with GN R.3553/1969. Keep the two effects separate in the historical model.
