@@ -11,7 +11,7 @@ Two semantic refinements were made in the latest batch:
 - Rule 37A(11)(a): settlement exploration remains a duty, while the enquiry about voluntary mediation is conditional on mediation being appropriate. The former model exposed the conditional field but did not enforce it.
 - Rule 37A(15): a new judge-separation predicate requires distinct case-management and trial judges unless the parties agree in writing that the same judge may perform both roles.
 
-The regression batch contains four positive/negative mediation cases, three judge-separation cases, and four sanction witnesses. The sanction predicates now distinguish the discretionary adverse-costs power for non-compliance from the stricter factual basis for a de bonis propriis order: the relevant person's conduct must have unreasonably frustrated the case-management objectives.
+The regression batch contains four positive/negative mediation cases, three judge-separation cases, and four sanction witnesses. The sanction predicates distinguish the discretionary adverse-costs power for non-compliance from the stricter factual basis for a de bonis propriis order: the relevant person's conduct must have unreasonably frustrated the case-management objectives. New witnesses cover the permitted penalty trigger, rejection of an adverse-costs order without the non-compliance premise, and both positive and negative de bonis propriis conditions.
 
 ## Rule 37B coverage
 
@@ -22,3 +22,10 @@ The Rule 37B 24-month boundary and 30-court-day notice boundary already have exe
 ## Validation and remaining work
 
 Rule 35–36 implementation is committed in `fc48b32aeed7bb0e88837cfc7b4ab54514dd74aa` and passed full Lean validation in run #52990843807. Rule 37A mediation and judge-separation regressions are committed in `c2c580d6c7b9a3b3a56c5864a0608d92bb89cfec`; the Rule 37B integrated sequence batch is committed in `f7b4344c2ef573215fa30883f771ddded057c598`; the Rule 37A costs-sanction constraints are committed in `d699275295fc8b9649f4e8d76f7a314f827c3505`. Integrated validation is pending. Remaining Rule 37A/37B work includes broader adversarial combinations across the registrar, conference, certification, extension and archive pathways, invalid-date and public-holiday boundaries for all relevant clocks, and source/version reconciliation. This audit does not assert legal completeness.
+
+
+## Rule 40 and Rule 41A integrated regression expansion — 31 December 2026
+
+The Rule 40 model now has executable witnesses for natural-person/non-legal-aid eligibility, continuation of existing proceedings with changed circumstances and notice, formal court application after opposition, the strict below-R640,000 non-exempt property boundary, and the separate inability-to-provide-the-threshold-from-earnings condition. A further batch tests attorney inquiry and referral to an advocate, gratuitous service, replacement practitioner nomination, and the requirement for judicial leave before practitioners withdraw, settle, compromise or discontinue.
+
+Rule 41A tests now cover ordinary Form 27 notice service/reasons and the urgent-application dispensation, including rejection of non-urgent dispensation; pre-judgment referral and leave after trial/opposed hearing commencement; joint minute/agreement preconditions; willing-party mediation despite another party's refusal; unresolved issues returning to litigation; confidentiality and its express exceptions; without-prejudice offers; settlement treatment and mediator fee allocation. The initial implementation commit `8c888634e8c38d84f0ed9f2ff4884edfc3a85533` contained two invalid Rule 40 fixture field names; that failed build was corrected in `7adc7b5f9fcc4f118057665d9075067293eac17c`. The wider branch suite is in `5e3f7b4762b77edaffe0ff19aba75736d89fb40b`. Lean runs #52996576855 and #52996730750 were in progress at the time of this update; no pass is claimed until both complete.
