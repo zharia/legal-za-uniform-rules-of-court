@@ -12055,18 +12055,6 @@ structure Rule33AgreedLawQuestion where
   factsAdmittedAndRecordedAtTrial : Prop
   judgmentGivenWithoutEvidence : Prop
 
-structure Rule33SpecialCaseHearing where
-  hearingUnderRule33 : Prop
-  courtOrPartiesReferToWholeContentsOfAnnexedDocuments : Prop
-  courtDrawsInferenceFromFactsOrDocuments : Prop
-  inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial : Prop
-
-def Rule33SpecialCaseHearingCompliant (h : Rule33SpecialCaseHearing) : Prop :=
-  (h.courtOrPartiesReferToWholeContentsOfAnnexedDocuments →
-    h.hearingUnderRule33) ∧
-  (h.courtDrawsInferenceFromFactsOrDocuments →
-    (h.hearingUnderRule33 ∧
-      h.inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial))
 
 def Rule33AgreedLawQuestionCompliant (q : Rule33AgreedLawQuestion) : Prop :=
   (q.factsAdmittedAndRecordedAtTrial →
@@ -38327,38 +38315,6 @@ example : ¬ Rule33SpecialCaseCompliant
       proofOfTruthSupplied := False } := by
   simp [Rule33SpecialCaseCompliant]
 
-
-/-! Rule 33(3), (5) and (6): discretionary consequences remain optional.
-    The model constrains the legal basis only when the court exercises a
-    particular power; it does not compel every permitted consequence. -/
-
-example : Rule33SpecialCaseHearingCompliant
-    { hearingUnderRule33 := True
-      courtOrPartiesReferToWholeContentsOfAnnexedDocuments := False
-      courtDrawsInferenceFromFactsOrDocuments := False
-      inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := False } := by
-  simp [Rule33SpecialCaseHearingCompliant]
-
-example : ¬ Rule33SpecialCaseHearingCompliant
-    { hearingUnderRule33 := False
-      courtOrPartiesReferToWholeContentsOfAnnexedDocuments := True
-      courtDrawsInferenceFromFactsOrDocuments := False
-      inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := False } := by
-  simp [Rule33SpecialCaseHearingCompliant]
-
-example : Rule33SpecialCaseHearingCompliant
-    { hearingUnderRule33 := True
-      courtOrPartiesReferToWholeContentsOfAnnexedDocuments := True
-      courtDrawsInferenceFromFactsOrDocuments := True
-      inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := True } := by
-  simp [Rule33SpecialCaseHearingCompliant]
-
-example : ¬ Rule33SpecialCaseHearingCompliant
-    { hearingUnderRule33 := True
-      courtOrPartiesReferToWholeContentsOfAnnexedDocuments := True
-      courtDrawsInferenceFromFactsOrDocuments := True
-      inferenceDrawnAsIfFactsAndDocumentsProvedAtTrial := False } := by
-  simp [Rule33SpecialCaseHearingCompliant]
 
 example : Rule33DecisionConsequencesCompliant
     { questionDetermined := True
