@@ -15801,6 +15801,60 @@ theorem rule63_hague_apostille_is_a_sufficient_authentication_route
     (h : d.apostilleFromHagueConventionState) :
     Rule63RecognisedAuthenticationRoute d := Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
 
+def rule63OrdinaryAuthenticationFixture : Rule63ForeignDocumentAuthentication :=
+  { documentKind := .otherWriting
+    purportsMadeBeforeSection8Officer := False
+    executedOutsideRepublic := True
+    foreignDocumentForUseInRepublic := True
+    authenticatedBySouthAfricanDiplomaticOrConsularOfficer := False
+    authenticatedByRecognisedUkConsularOfficer := False
+    authenticatedByForeignGovernmentAuthority := False
+    foreignAuthorisedAuthenticatorCertified := False
+    authenticatedByRecognisedForeignNotary := False
+    activeServiceAndSADFCommissionedOfficer := False
+    apostilleFromHagueConventionState := False
+    authenticationAtForeignPlace := True
+    authenticatorSignsAuthentication := True
+    authenticatorSealAffixed := True
+    authenticatorHasNoOfficialSeal := False
+    noSealFactCertifiedUnderSignature := False
+    courtOrPublicOfficeSatisfiedActuallySigned := False
+    lesothoBotswanaSwazilandMagistratesCourtPowerOfAttorney := False
+    dulySignedAndAttestedByTwoCompetentWitnesses := False }
+
+/- Each ordinary Rule 63(2) authenticator class is independently
+   reachable; the shared fixture keeps the foreign-place, signature and
+   seal formalities constant while varying only the authorised actor. -/
+example : Rule63AuthenticationSufficient
+    { rule63OrdinaryAuthenticationFixture with
+      authenticatedByRecognisedUkConsularOfficer := True } := by
+  simp [Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
+    Rule63RecognisedAuthenticationRoute, rule63OrdinaryAuthenticationFixture]
+
+example : Rule63AuthenticationSufficient
+    { rule63OrdinaryAuthenticationFixture with
+      authenticatedByForeignGovernmentAuthority := True } := by
+  simp [Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
+    Rule63RecognisedAuthenticationRoute, rule63OrdinaryAuthenticationFixture]
+
+example : Rule63AuthenticationSufficient
+    { rule63OrdinaryAuthenticationFixture with
+      foreignAuthorisedAuthenticatorCertified := True } := by
+  simp [Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
+    Rule63RecognisedAuthenticationRoute, rule63OrdinaryAuthenticationFixture]
+
+example : Rule63AuthenticationSufficient
+    { rule63OrdinaryAuthenticationFixture with
+      authenticatedByRecognisedForeignNotary := True } := by
+  simp [Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
+    Rule63RecognisedAuthenticationRoute, rule63OrdinaryAuthenticationFixture]
+
+example : Rule63AuthenticationSufficient
+    { rule63OrdinaryAuthenticationFixture with
+      activeServiceAndSADFCommissionedOfficer := True } := by
+  simp [Rule63AuthenticationSufficient, Rule63DocumentDefinitionCompliant,
+    Rule63RecognisedAuthenticationRoute, rule63OrdinaryAuthenticationFixture]
+
 /-- A no-seal authenticator must certify the absence of an official seal
     under the authenticator's signature. -/
 example : ¬ Rule63AuthenticationSufficient
