@@ -12925,6 +12925,111 @@ theorem rule41_settlement_or_postponement_must_be_reported_to_registrar
     (hreached : s.settlementOrAgreementToPostponeOrWithdrawReached) :
     s.plaintiffOrApplicantAttorneyInformsRegistrarImmediately := h hreached
 
+/-! Rule 41(1)–(4) positive and negative witnesses for withdrawal, abandonment,
+    immediate registrar notification and judgment on an unperformed settlement. -/
+
+example : Rule41WithdrawalPermitted
+    { proceedingsInstitutedByApplicant := True
+      matterSetDown := False
+      consentOfAllParties := False
+      leaveOfCourt := False
+      noticeOfWithdrawalDelivered := True
+      consentToPayCostsInNotice := False
+      consentToPayCostsHasEffectOfCourtOrder := False
+      otherPartyRequestsTaxation := False
+      costsTaxedOnRequest := False
+      otherPartyMayApplyForCostsOnNotice := True } := by
+  simp [Rule41WithdrawalPermitted]
+
+example : Rule41WithdrawalPermitted
+    { proceedingsInstitutedByApplicant := True
+      matterSetDown := True
+      consentOfAllParties := False
+      leaveOfCourt := True
+      noticeOfWithdrawalDelivered := True
+      consentToPayCostsInNotice := False
+      consentToPayCostsHasEffectOfCourtOrder := False
+      otherPartyRequestsTaxation := False
+      costsTaxedOnRequest := False
+      otherPartyMayApplyForCostsOnNotice := True } := by
+  simp [Rule41WithdrawalPermitted]
+
+example : ¬ Rule41WithdrawalPermitted
+    { proceedingsInstitutedByApplicant := True
+      matterSetDown := True
+      consentOfAllParties := False
+      leaveOfCourt := False
+      noticeOfWithdrawalDelivered := True
+      consentToPayCostsInNotice := False
+      consentToPayCostsHasEffectOfCourtOrder := False
+      otherPartyRequestsTaxation := False
+      costsTaxedOnRequest := False
+      otherPartyMayApplyForCostsOnNotice := True } := by
+  simp [Rule41WithdrawalPermitted]
+
+example : ¬ Rule41WithdrawalCostsEffect
+    { proceedingsInstitutedByApplicant := True
+      matterSetDown := False
+      consentOfAllParties := False
+      leaveOfCourt := False
+      noticeOfWithdrawalDelivered := True
+      consentToPayCostsInNotice := True
+      consentToPayCostsHasEffectOfCourtOrder := False
+      otherPartyRequestsTaxation := True
+      costsTaxedOnRequest := False
+      otherPartyMayApplyForCostsOnNotice := False } := by
+  simp [Rule41WithdrawalCostsEffect]
+
+example : Rule41AbandonmentCompliant
+    { decisionOrJudgmentInPartyFavour := True
+      abandonmentWholeOrPart := True
+      noticeOfAbandonmentDelivered := True
+      decisionOrJudgmentHasEffectSubjectToAbandonment := True
+      costsRulesApplyMutatisMutandis := True
+      abandonmentConsentToPayCostsInNotice := False
+      abandonmentConsentToPayCostsHasEffectOfCourtOrder := False
+      otherPartyRequestsTaxation := False
+      abandonmentCostsTaxedOnRequest := False
+      otherPartyMayApplyForCostsOnNotice := True } := by
+  simp [Rule41AbandonmentCompliant]
+
+example : ¬ Rule41AbandonmentCompliant
+    { decisionOrJudgmentInPartyFavour := True
+      abandonmentWholeOrPart := True
+      noticeOfAbandonmentDelivered := False
+      decisionOrJudgmentHasEffectSubjectToAbandonment := True
+      costsRulesApplyMutatisMutandis := True
+      abandonmentConsentToPayCostsInNotice := False
+      abandonmentConsentToPayCostsHasEffectOfCourtOrder := False
+      otherPartyRequestsTaxation := False
+      abandonmentCostsTaxedOnRequest := False
+      otherPartyMayApplyForCostsOnNotice := True } := by
+  simp [Rule41AbandonmentCompliant]
+
+example : Rule41SettlementJudgmentApplication
+    { settlementOrAgreementToPostponeOrWithdrawReached := True
+      plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
+      proceedingsWithdrawn := False
+      settlementReached := True
+      settlementReducedToWritingAndSigned := True
+      settlementNotCarriedOut := True
+      partyAppliesForJudgmentInTermsOfSettlement := True
+      atLeastFiveDaysNoticeToAllInterestedParties := True
+      courtMayGrantJudgmentInTermsOfSettlement := True } := by
+  simp [Rule41SettlementJudgmentApplication]
+
+example : ¬ Rule41SettlementJudgmentApplication
+    { settlementOrAgreementToPostponeOrWithdrawReached := True
+      plaintiffOrApplicantAttorneyInformsRegistrarImmediately := True
+      proceedingsWithdrawn := False
+      settlementReached := True
+      settlementReducedToWritingAndSigned := True
+      settlementNotCarriedOut := True
+      partyAppliesForJudgmentInTermsOfSettlement := True
+      atLeastFiveDaysNoticeToAllInterestedParties := False
+      courtMayGrantJudgmentInTermsOfSettlement := True } := by
+  simp [Rule41SettlementJudgmentApplication]
+
 
 
 /-! ## Rules 42–44 — rescission/variation, matrimonial interim relief and divorce service -/
