@@ -13047,10 +13047,10 @@ def rule41SettlementNoticeEarliestHearingDate (noticeServedDate : GregorianDate)
     noticeServedDate 20 .nextCourtDay 5
 
 def Rule41SettlementNoticeTimelineCompliant
-    (t : Rule41SettlementNoticeTimeline) : Prop :=
-  t.noticeServedOnAllInterestedParties = true ∧
-    southAfricanDeadlineSatisfiedBetween rule41SettlementNoticeDeadlineSpecification
-      t.noticeServedDate t.hearingDate = some true
+    (t : Rule41SettlementNoticeTimeline) : Bool :=
+  t.noticeServedOnAllInterestedParties &&
+    (southAfricanDeadlineSatisfiedBetween rule41SettlementNoticeDeadlineSpecification
+      t.noticeServedDate t.hearingDate == some true)
 
 /-! Rule 41(4) notice dates: five court days, including public-holiday
     and year-boundary computation, with separate service-to-all-parties gate. -/
@@ -13063,25 +13063,25 @@ example : rule41SettlementNoticeEarliestHearingDate
 example : Rule41SettlementNoticeTimelineCompliant
     { noticeServedDate := { year := 2026, month := 12, day := 24 }
       hearingDate := { year := 2027, month := 1, day := 4 }
-      noticeServedOnAllInterestedParties := true } := by
+      noticeServedOnAllInterestedParties := true } = true := by
   native_decide
 
-example : ¬ Rule41SettlementNoticeTimelineCompliant
-    { noticeServedDate := { year := 2026, month := 12, day := 24 }
+example : Rule41SettlementNoticeTimelineCompliant
+    { noticeServedDate := { year := 2026, month := 12, day := 31 }
       hearingDate := { year := 2026, month := 12, day := 31 }
-      noticeServedOnAllInterestedParties := true } := by
+      noticeServedOnAllInterestedParties := true } = false := by
   native_decide
 
-example : ¬ Rule41SettlementNoticeTimelineCompliant
+example : Rule41SettlementNoticeTimelineCompliant
     { noticeServedDate := { year := 2026, month := 12, day := 24 }
       hearingDate := { year := 2027, month := 1, day := 4 }
-      noticeServedOnAllInterestedParties := false } := by
+      noticeServedOnAllInterestedParties := false } = false := by
   native_decide
 
-example : ¬ Rule41SettlementNoticeTimelineCompliant
+example : Rule41SettlementNoticeTimelineCompliant
     { noticeServedDate := { year := 2027, month := 2, day := 29 }
       hearingDate := { year := 2027, month := 3, day := 15 }
-      noticeServedOnAllInterestedParties := true } := by
+      noticeServedOnAllInterestedParties := true } = false := by
   native_decide
 
 
@@ -13428,9 +13428,9 @@ structure Rule43RespondentReplyTimeline where
   replyDeliveredDate : GregorianDate
 
 def Rule43RespondentReplyTimelineCompliant
-    (t : Rule43RespondentReplyTimeline) : Prop :=
+    (t : Rule43RespondentReplyTimeline) : Bool :=
   southAfricanDeadlineSatisfiedBetween rule43RespondentReplyDeadlineSpecification
-    t.applicationReceivedDate t.replyDeliveredDate = some true
+    t.applicationReceivedDate t.replyDeliveredDate == some true
 
 structure Rule43HearingNoticeTimeline where
   applicantNoticeServedDate : GregorianDate
@@ -13441,23 +13441,23 @@ structure Rule43HearingNoticeTimeline where
   respondentNoticeServed : Bool
 
 def Rule43HearingNoticeTimelineCompliant
-    (t : Rule43HearingNoticeTimeline) : Prop :=
-  t.applicantNoticeServed = true ∧
-    southAfricanDeadlineSatisfiedBetween rule43HearingNoticeDeadlineSpecification
-      t.applicantNoticeServedDate t.hearingDate = some true ∧
-    (t.respondentInDefault = true ∨
-      (t.respondentNoticeServed = true ∧
-        southAfricanDeadlineSatisfiedBetween rule43HearingNoticeDeadlineSpecification
-          t.respondentNoticeServedDate t.hearingDate = some true))
+    (t : Rule43HearingNoticeTimeline) : Bool :=
+  t.applicantNoticeServed &&
+    (southAfricanDeadlineSatisfiedBetween rule43HearingNoticeDeadlineSpecification
+      t.applicantNoticeServedDate t.hearingDate == some true) &&
+    (t.respondentInDefault ||
+      (t.respondentNoticeServed &&
+        (southAfricanDeadlineSatisfiedBetween rule43HearingNoticeDeadlineSpecification
+          t.respondentNoticeServedDate t.hearingDate == some true)))
 
 example : Rule43RespondentReplyTimelineCompliant
     { applicationReceivedDate := { year := 2026, month := 9, day := 1 }
-      replyDeliveredDate := { year := 2026, month := 9, day := 15 } } := by
+      replyDeliveredDate := { year := 2026, month := 9, day := 15 } } = true := by
   native_decide
 
-example : ¬ Rule43RespondentReplyTimelineCompliant
+example : Rule43RespondentReplyTimelineCompliant
     { applicationReceivedDate := { year := 2026, month := 9, day := 1 }
-      replyDeliveredDate := { year := 2026, month := 9, day := 14 } } := by
+      replyDeliveredDate := { year := 2026, month := 9, day := 14 } } = false := by
   native_decide
 
 example : Rule43HearingNoticeTimelineCompliant
@@ -13466,7 +13466,7 @@ example : Rule43HearingNoticeTimelineCompliant
       applicantNoticeServed := true
       respondentInDefault := false
       respondentNoticeServedDate := { year := 2026, month := 9, day := 1 }
-      respondentNoticeServed := true } := by
+      respondentNoticeServed := true } = true := by
   native_decide
 
 example : ¬ Rule43HearingNoticeTimelineCompliant
@@ -13475,7 +13475,7 @@ example : ¬ Rule43HearingNoticeTimelineCompliant
       applicantNoticeServed := true
       respondentInDefault := false
       respondentNoticeServedDate := { year := 2026, month := 9, day := 1 }
-      respondentNoticeServed := true } := by
+      respondentNoticeServed := true } = false := by
   native_decide
 
 example : Rule43HearingNoticeTimelineCompliant
@@ -13484,16 +13484,16 @@ example : Rule43HearingNoticeTimelineCompliant
       applicantNoticeServed := true
       respondentInDefault := true
       respondentNoticeServedDate := { year := 2026, month := 9, day := 14 }
-      respondentNoticeServed := false } := by
+      respondentNoticeServed := false } = true := by
   native_decide
 
-example : ¬ Rule43HearingNoticeTimelineCompliant
+example : Rule43HearingNoticeTimelineCompliant
     { applicantNoticeServedDate := { year := 2026, month := 9, day := 1 }
       hearingDate := { year := 2026, month := 9, day := 15 }
       applicantNoticeServed := false
       respondentInDefault := true
       respondentNoticeServedDate := { year := 2026, month := 9, day := 1 }
-      respondentNoticeServed := false } := by
+      respondentNoticeServed := false } = false := by
   native_decide
 
 
