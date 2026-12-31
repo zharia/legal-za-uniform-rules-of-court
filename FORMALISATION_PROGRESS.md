@@ -4628,3 +4628,12 @@ The later source-audit pass completed full field-by-field visual comparison of c
 - A cross-register audit identified two distinct Rule 70 attributions that must not be conflated. Gazette 6120 p. 14 supports the verified Rule 70(1) substitution of “100” for “50”. The annotated-consolidation history separately attributes the Rule 70(11) general uplift transition from 50% to 100% to GN R.1546/1978.
 - Updated the impact map and older-tariff reconciliation register to state explicitly that the Rule 70(11) effect is still secondary-consolidation evidence only; the Rule 70(1) page-image check does not prove the separate Rule 70(11) clause.
 - The R.3553/1969–R.1546/1978 Rule 70(11) historical interval and exact operative clause remain open pending primary-source reconciliation. No percentage transition is promoted to proved law on the strength of the separate Rule 70(1) check.
+
+
+## M6 — Rule 70(10) historical interval refinement — 31 December 2026
+
+- Reconciled the existing Rule 70 historical-rate model with the primary-source finding already recorded for GN R.2164/1987, GG 10958, p. 34, clauses 42 and 43(2).
+- Split the formerly undifferentiated 13 September 1985–9 March 1989 unknown interval: 13 September 1985–1 November 1987 remains unknown pending GN R.2094/1985; 2 November 1987–9 March 1989 is now modelled as a 35% uplift excluding Section I.
+- Replaced the overbroad “1985–1989 unknown” theorems with an unknown early-period assertion and two verified later-period assertions. The specific 2 November 1987 commencement is preserved.
+- Updated the Rule 70 model, provenance index and older-tariff reconciliation register. The primary-source gap for GN R.2094/1985 remains open; the 1987 Gazette proof is not being used to infer the 1985–1987 interval.
+- Lean validation is running in [run #1455](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53020566505); provenance validation is queued in [Pages run #2826](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53020792857).
