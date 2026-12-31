@@ -1,10 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `d485dd2ad8842d1567b92ef80318e40997d35b69`; full Lean build and unfinished-proof/axiom guard passed in [run #52981372798](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52981372798). This includes Rule 25–26 bridge repair and the integrated Rule 26–29 test batch.
+**Latest validated Lean head:** `08bdd4881ef3757a909c55f495efe80547cae254`; full Lean build and unfinished-proof/axiom guard passed in [run #52993883006](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52993883006). The newer Rule 37A/40/41A regression batch is committed in `7adc7b5f9fcc4f118057665d9075067293eac17c`; validation pending.
 
-**Latest completed Pages/source-consistency check:** run #52972591118 passed for 4,113 declarations. The Rule 26–29 batch added 15 named declarations; provenance was regenerated to 4,128 entries in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`. Fresh Pages/provenance/source/browser validation is pending.
+**Latest completed Pages/source-consistency check:** [run #52994423227 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52994423227), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,132-declaration inventory. Fresh Pages validation for the latest regression commits is pending.
 
-**Live declaration inventory:** 4,128 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4,132 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
 
 
@@ -2134,3 +2134,8 @@ Initial Rule 33/34A regression suite passed #52983373067. Rule 33(2)(a) was then
 
 
 **Rule 33 correction validation:** the corrected per-party signature obligations for mixed representation passed full Lean build in run #52983788596. All Rule 33/34A status remains Partial pending remaining source/version and exhaustive clause gates.
+
+
+## Latest grouped implementation queue
+
+Rule 37A adverse-cost sanctions, Rule 40 indigent eligibility/continuation/financial threshold, and Rule 41A Form 27 notice/urgent dispensation have been expanded in one integrated regression batch. Positive and negative Lean examples are committed; the integrated build is pending. Continue with Rules 37B/40/41A cross-model and remaining deadline/source-boundary cases, then move to the next coherent multi-Rule group. Do not promote any Rule to Complete on compilation alone.
