@@ -36,7 +36,7 @@ Positive and negative witnesses exercise both directions of this relationship. T
 - Rule 67A(4) costs-order prerequisite correction: commit `82f993c38e8704ca2776ff6a2669ff2068485e62`; integrated Lean build passed in [run #52951783839](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52951783839).
 - Exact provenance regeneration: 4,086 declarations across 373 module/section groups.
 - Provenance, legal source consistency, static-site and browser acceptance passed in [Pages run #52951913932](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52951913932).
-- The Rule 67A–69 cross-rule bridge is a later increment; its Lean build and provenance regeneration are tracked separately in the current progress ledger.
+- The Rule 67A–69 cross-rule bridge was added in commit `cd9c15c4efebd3a725a1a76598e5580efd598b68`; its full Lean build passed in [run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663), and regenerated provenance/source/browser checks passed in [run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737).
 
 ## Outstanding work
 
