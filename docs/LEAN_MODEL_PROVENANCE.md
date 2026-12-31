@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4580 declarations across 403 module/section groups; 403 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4602 declarations across 404 module/section groups; 404 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,9 +12,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 598 |
+| lean/ScheduleFormCatalogue.lean | 620 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4580** |
+| **Total** | **4602** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -6203,3 +6203,34 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule26_bar_rule27_condonation_order_lifts_bar (L5284)
 - theorem rule26_bar_rule27_application_alone_does_not_lift_bar (L5298)
 - theorem rule26_bar_rule27_condonation_without_good_cause_does_not_lift_bar (L5312)
+
+
+### lean/ScheduleFormCatalogue.lean — Form 21 Rule 46(11) chronology and evidence-reference audit
+
+**Declarations:** 22  
+**Rule/source references:** [Rule 46(11)](../Uniform-Rules-of-Court.md#L5730-L5775) and the current Form 21 source record [GN R.5560/2024](../forms/FORM_21_CURRENT_2024.md).
+
+**Proof boundary:** adds typed event kinds and records with Gregorian dates and evidence-reference strings. The cancellation route requires the sheriff report and purchaser notice to precede judicial cancellation, re-auction to follow cancellation, and transfer after re-auction. The evidence-reference audit is deliberately separate from legal chronology: an empty reference fails the audit-quality predicate but does not by itself invalidate the legal workflow. Fixture references are illustrative, not real document identifiers. The model does not authenticate evidence, identify actors, or model the full chronology of bid-dispute/refusal re-auctions.
+
+- inductive Form21AuctionToRegistrationEvent2024 (L5337)
+- structure Form21AuctionToRegistrationEventRecord2024 (L5345)
+- def Form21GregorianDateBefore (L5351)
+- def Form21FindAuctionEventRecord (L5359)
+- def Form21AuctionEventOccursBefore (L5369)
+- def Form21AuctionEventEvidenceAuditComplete (L5382)
+- def ValidForm21AuctionToRegistrationChronology2024 (L5390)
+- def Form21AuctionToRegistrationAuditComplete (L5410)
+- def form21CancelledReauctionedWorkflowFixture (L5416)
+- def form21SheriffReportEventFixture (L5429)
+- def form21PurchaserNoticeEventFixture (L5434)
+- def form21JudgeCancellationEventFixture (L5439)
+- def form21PropertyReauctionEventFixture (L5444)
+- def form21TransferRegisteredEventFixture (L5449)
+- def form21CancelledReauctionEventRecordsFixture (L5454)
+- def form21CancelledReauctionMissingEvidenceFixture (L5462)
+- theorem form21_auction_to_registration_accepts_chronology_and_evidence_log (L5470)
+- theorem form21_auction_to_registration_rejects_notice_after_cancellation (L5475)
+- theorem form21_auction_to_registration_rejects_reauction_before_cancellation (L5484)
+- theorem form21_auction_to_registration_rejects_transfer_before_reauction (L5493)
+- theorem form21_auction_to_registration_evidence_audit_rejects_missing_reference (L5502)
+- theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidence_audit (L5506)
