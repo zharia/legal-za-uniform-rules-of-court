@@ -4522,7 +4522,7 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 ## Validation checkpoint — expanded Schedule coverage — 31 December 2026
 
 - The expanded First and Second Schedule document-completion code passed the full Lean build and unfinished-proof/axiom guard in [run #1448](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53012882050), commit \`c0da158fffdefb4369e15524d6c7efe5652eec31\`.
-- The updated provenance, source consistency, public-guide and browser checks passed in [Pages run #2736](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013174756).
+- The updated provenance, source consistency, public-guide and browser checks passed in [Pages run #2750](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53014172567).
 - The declaration inventory now records 4,353 declarations across eight Lean modules, including 397 declarations in \`ScheduleFormCatalogue.lean\`.
 - The matrix now records selected document-completion predicates across the First Schedule and eight Second Schedule forms; Forms 16B and 25 have dedicated field-level models. Second Schedule Form D now has a document-completion predicate, but its historical currency remains unverified. Several other forms still have only limited selected constraints, and none of these increments constitutes a complete schema.
 
