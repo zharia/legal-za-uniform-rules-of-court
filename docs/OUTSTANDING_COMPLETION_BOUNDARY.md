@@ -2302,3 +2302,12 @@ Rule 34 now has positive/negative witnesses for 15-day acceptance, authorised la
 A substantive Rule 34A overconstraint was corrected: confidentiality under subrule (8) now applies only where an interim-payment order exists; the subrule (9) consent requirement for discontinuance/withdrawal applies only where an interim payment or order has been made. The model now distinguishes an actual interim payment from an order and proves the trigger boundaries. Lean validation passed in [run #1475](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53030182930); provenance/site validation passed in [run #2923](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53030356256).
 
 **Remaining boundary:** Rule 34's exact 15/10/5-day date resolvers, all costs and discretion branches, Rule 34(14) application variants, and Rule 34A's complete adjustment pathways and date/source proof remain open. Both Rules remain **Partial**.
+
+
+## M2 — Rule 34 date-level boundary update — 31 December 2026
+
+Rule 34 now has date-level regressions for the 15-court-day acceptance period, ten-court-day performance period, five-court-day enforcement notice and five-court-day post-costs-judgment reconsideration notice. The 15-day test also rejects a date one court day short across the April 2026 public-holiday interval. The costs-reconsideration date resolver is new; the existing acceptance/performance/enforcement resolvers were reused.
+
+An initial implementation duplicated existing resolvers and displaced the canonical performance resolver from its proof use. The duplicate definitions were removed and the original resolver restored. The corrected full Lean build passed in [run #1478](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53031282864); exact provenance/site checks passed in [run #2928](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53031351262).
+
+**Remaining boundary:** Rule 34 still needs full costs/discretion and Rule 34(14) application-variant coverage. Rule 34A still needs remaining means/discretion and final-adjustment pathways. Both Rules remain **Partial**.
