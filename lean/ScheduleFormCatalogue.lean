@@ -5316,7 +5316,7 @@ theorem rule26_bar_rule27_condonation_without_good_cause_does_not_lift_bar :
   simp [Rule26BarLiftedByRule27Relief,
     Rule26BarRule27ReliefCompliant,
     Rule26AutomaticBar, rule26BarFactsFromRule25Fixture,
-    rule27FormDeadlineCondonationWithoutGoodCauseFixture,
+    rule27FormDeadlineCondonationWithoutGoodCauseFixture, rule27FormDeadlineCondonationGrantedFixture,
     Rule27TimeReliefOrderCompliant, Rule27TimeReliefPermitted,
     Rule27ExpiryConsequencesAdjustmentCompliant,
     Rule27ExpiryConsequencesAdjustmentAvailable,
