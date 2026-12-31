@@ -13028,6 +13028,63 @@ def Rule41SettlementJudgmentApplication (s : Rule41SettlementPerformance) : Prop
       s.atLeastFiveDaysNoticeToAllInterestedParties ∧
       s.courtMayGrantJudgmentInTermsOfSettlement)
 
+/-! Rule 41(4): the five-day notice period is computed through Rule 1's
+    default unqualified-day unit (court days), with service on all interested
+    parties represented separately from the elapsed-time calculation. -/
+
+structure Rule41SettlementNoticeTimeline where
+  noticeServedDate : GregorianDate
+  hearingDate : GregorianDate
+  noticeServedOnAllInterestedParties : Prop
+
+def rule41SettlementNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 41 4 5
+    "date notice of application for judgment on settlement is served"
+
+def rule41SettlementNoticeEarliestHearingDate (noticeServedDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry rule41SettlementNoticeDeadlineSpecification
+    noticeServedDate 20 .nextCourtDay 5
+
+def Rule41SettlementNoticeTimelineCompliant
+    (t : Rule41SettlementNoticeTimeline) : Prop :=
+  t.noticeServedOnAllInterestedParties ∧
+    southAfricanDeadlineSatisfiedBetween rule41SettlementNoticeDeadlineSpecification
+      t.noticeServedDate t.hearingDate = some true
+
+/-! Rule 41(4) notice dates: five court days, including public-holiday
+    and year-boundary computation, with separate service-to-all-parties gate. -/
+
+example : rule41SettlementNoticeEarliestHearingDate
+    { year := 2026, month := 12, day := 24 } =
+      some { year := 2027, month := 1, day := 4 } := by
+  native_decide
+
+example : Rule41SettlementNoticeTimelineCompliant
+    { noticeServedDate := { year := 2026, month := 12, day := 24 }
+      hearingDate := { year := 2027, month := 1, day := 4 }
+      noticeServedOnAllInterestedParties := True } := by
+  native_decide
+
+example : ¬ Rule41SettlementNoticeTimelineCompliant
+    { noticeServedDate := { year := 2026, month := 12, day := 24 }
+      hearingDate := { year := 2026, month := 12, day := 31 }
+      noticeServedOnAllInterestedParties := True } := by
+  native_decide
+
+example : ¬ Rule41SettlementNoticeTimelineCompliant
+    { noticeServedDate := { year := 2026, month := 12, day := 24 }
+      hearingDate := { year := 2027, month := 1, day := 4 }
+      noticeServedOnAllInterestedParties := False } := by
+  native_decide
+
+example : ¬ Rule41SettlementNoticeTimelineCompliant
+    { noticeServedDate := { year := 2027, month := 2, day := 29 }
+      hearingDate := { year := 2027, month := 3, day := 15 }
+      noticeServedOnAllInterestedParties := True } := by
+  native_decide
+
+
 theorem rule41_post_setdown_withdrawal_requires_consent_or_leave
     (w : Rule41WithdrawalFacts)
     (h : Rule41WithdrawalPermitted w)
