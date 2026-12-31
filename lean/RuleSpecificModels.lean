@@ -10729,7 +10729,7 @@ example : ¬ Rule28AmendedPagesDeliveryCompliant
 
 example : ¬ Rule28ConsequentialAdjustmentCompliant
     { rule28AmendmentFixture with
-      consequentialAdjustmentDate := { year := 2026, month := 2, day := 24 } } := by
+      consequentialAdjustmentDate := { year := 2026, month := 3, day := 25 } } := by
   simp [Rule28ConsequentialAdjustmentCompliant, Rule28WithinExpiry,
     rule28AmendmentFixture] <;> native_decide
 
