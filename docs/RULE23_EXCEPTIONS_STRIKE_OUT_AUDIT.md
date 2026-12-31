@@ -62,3 +62,8 @@ The fixtures use February–April 2027 dates and the repository's South African 
 
 
 **Remaining calendar closure:** month-end, leap-year and invalid-date fixtures are still outstanding for the individual Rule 23 clocks. The current suite does cover the cross-year seasonal/ordinary distinction and the 2027 South African public-holiday boundaries. The Rule 6(5)(f) trigger remains an explicit input and must be reconciled against the repository's Rule 6 model; no external sequence has been imported.
+
+
+## Rule 23 calendar closure follow-up — 31 December 2026
+
+Added month-end boundary pairs for 10- and 15-court-day ordinary periods, leap-year boundary pairs spanning 29 February 2028 for ordinary and pleading-delivery clocks, and invalid Gregorian-date rejection cases. These close the previously recorded Rule 23 month-end/leap-year/invalid-date gap if the integrated build passes. Implementation commit `d4b6aa1406d535d698f973d0078f88cffebb2aa7` is awaiting Lean run #52958999188.
