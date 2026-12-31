@@ -151,3 +151,10 @@ No rounding convention is inferred for the ten per cent deposit calculation, and
 The working transcription in FORM_2_2A_17_CURRENT.md has been reconciled with the Lean model. The model now treats the respondent's ten-day reply as conditional on an intention to defend and checks the filing, Rule 6(5)(b) service address, service of a copy on the applicant/attorney, admissions/denials and concise defence. It preserves the no-defence branch and does not demand a reply where the respondent does not intend to defend.
 
 This is a transcription-to-model semantic pass, not a primary page-image comparison. The deadline is not yet date-resolved from service, and no extension/condonation or merits determination is made. Full page-image proof remains open.
+
+
+## Form 26 inspection/opposition sequence — 31 December 2026
+
+The Form 26 transcription records the amended ten-day inspection period after receipt and the separate ten-day opposition period after expiry of inspection. The Lean workflow model now preserves this sequential trigger and the form's requirement that a notice of opposition list the disputed bill items and briefly state reasons. It also distinguishes a pending opposition window from the unopposed route in which the bill proceeds without further notice after both windows expire.
+
+This is a semantic transcription-to-model reconciliation, not primary page-image proof. No calendar or service-date computation is claimed; the full page-image comparison remains open.
