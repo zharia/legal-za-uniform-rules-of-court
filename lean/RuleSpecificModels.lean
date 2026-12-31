@@ -9984,6 +9984,111 @@ theorem rule26_other_pleading_requires_notice_before_bar
   · exact False.elim (hnotrep hrep.1)
   · exact hotherRoute.2.2.1
 
+/-! Rule 26's ipso facto bar is driven by the Rule 25 clock for
+    replications and subsequent pleadings. The clock kind determines the
+    applicable Rule 25 period; the 16 December–15 January exclusion is applied
+    because Rule 26 expressly excludes it for pleading-delivery periods. -/
+
+inductive Rule25PleadingDeadlineKind
+  | subrule1ReplicationOrPleaInReconvention
+  | subrule4ReplicationInReconvention
+  | subrule5FurtherPleading
+  deriving DecidableEq, Repr
+
+def Rule25CourtDaysElapsed
+    (subrule amount : Nat) (triggerDate assessmentDate : GregorianDate) : Prop :=
+  match countSouthAfricanDeadlineDays
+      (ruleCourtDayDeadlineSpecification 25 subrule amount "Rule 25 pleading deadline")
+      triggerDate assessmentDate
+      (rule26SeasonalExclusionDatesBetween triggerDate assessmentDate) with
+  | some countedDays => countedDays > amount
+  | none => False
+
+def Rule26Rule25DeadlineElapsed
+    (kind : Rule25PleadingDeadlineKind)
+    (triggerDate assessmentDate : GregorianDate) : Prop :=
+  match kind with
+  | .subrule1ReplicationOrPleaInReconvention =>
+      Rule25CourtDaysElapsed 1 15 triggerDate assessmentDate
+  | .subrule4ReplicationInReconvention =>
+      Rule25CourtDaysElapsed 4 10 triggerDate assessmentDate
+  | .subrule5FurtherPleading =>
+      Rule25CourtDaysElapsed 5 10 triggerDate assessmentDate
+
+structure Rule26Rule25BarSequence where
+  kind : Rule25PleadingDeadlineKind
+  pleadingNecessary : Prop
+  pleadingDelivered : Prop
+  triggerDate : GregorianDate
+  assessmentDate : GregorianDate
+
+def Rule26Rule25AutomaticBar (s : Rule26Rule25BarSequence) : Prop :=
+  s.pleadingNecessary ∧
+    Rule26Rule25DeadlineElapsed s.kind s.triggerDate s.assessmentDate ∧
+    ¬ s.pleadingDelivered
+
+theorem rule26_rule25_clock_bar_enters_rule26_ipso_facto_branch
+    (s : Rule26Rule25BarSequence)
+    (b : Rule26BarFacts)
+    (hbar : Rule26Rule25AutomaticBar s)
+    (hkind : b.pleadingIsReplicationOrSubsequent)
+    (hdeadline : b.replicationOrSubsequentDeadlineExpired =
+      Rule26Rule25DeadlineElapsed s.kind s.triggerDate s.assessmentDate)
+    (hdelivery : b.replicationOrSubsequentDeliveredInTime = s.pleadingDelivered) :
+    Rule26AutomaticBar b := by
+  apply Or.inl
+  exact ⟨hkind, hdeadline.symm ▸ hbar.2.1, hdelivery.symm ▸ hbar.2.2⟩
+
+def rule26Rule25BarFixture : Rule26Rule25BarSequence where
+  kind := .subrule1ReplicationOrPleaInReconvention
+  pleadingNecessary := True
+  pleadingDelivered := False
+  triggerDate := { year := 2027, month := 2, day := 1 }
+  assessmentDate := { year := 2027, month := 2, day := 23 }
+
+example : ¬ Rule25CourtDaysElapsed 1 15
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 22 } := by
+  native_decide
+
+example : Rule25CourtDaysElapsed 1 15
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 23 } := by
+  native_decide
+
+example : ¬ Rule25CourtDaysElapsed 4 10
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 15 } := by
+  native_decide
+
+example : Rule25CourtDaysElapsed 4 10
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 16 } := by
+  native_decide
+
+example : ¬ Rule25CourtDaysElapsed 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 1 } := by
+  native_decide
+
+example : Rule25CourtDaysElapsed 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 2 } := by
+  native_decide
+
+example : Rule26Rule25AutomaticBar rule26Rule25BarFixture := by
+  simp [Rule26Rule25AutomaticBar, Rule26Rule25DeadlineElapsed,
+    Rule25CourtDaysElapsed, rule26Rule25BarFixture] <;> native_decide
+
+example : ¬ Rule26Rule25AutomaticBar
+    { rule26Rule25BarFixture with pleadingNecessary := False } := by
+  simp [Rule26Rule25AutomaticBar, rule26Rule25BarFixture]
+
+example : ¬ Rule26Rule25AutomaticBar
+    { rule26Rule25BarFixture with pleadingDelivered := True } := by
+  simp [Rule26Rule25AutomaticBar, Rule26Rule25DeadlineElapsed,
+    Rule25CourtDaysElapsed, rule26Rule25BarFixture] <;> native_decide
+
 structure Rule27ExtensionApplication where
   partiesAgreeToTimeRelief : Prop
   timeLimitWithinRuleOrCourtOrderScope : Prop
@@ -10528,6 +10633,81 @@ def Rule29WrittenAgreementClosureCompliant
     (p : Rule29PleadingsClosureFacts) : Prop :=
   p.writtenAgreementThatPleadingsClosed →
     p.writtenAgreementFiledWithRegistrar
+
+/-- The Rule 26 automatic bar and Rule 29(1)(b) closure share the same
+    Rule 25 deadline and non-delivery event. This bridge prevents their
+    independent fact flags from drifting apart. -/
+def Rule29Rule25BarClosureCompliant
+    (p : Rule29PleadingsClosureFacts)
+    (s : Rule26Rule25BarSequence) : Prop :=
+  Rule26Rule25AutomaticBar s →
+    (p.lastDayAllowedForFurtherPleadingHasElapsed ∧ p.furtherPleadingNotFiled)
+
+theorem rule29_rule25_automatic_bar_closes_pleadings
+    (p : Rule29PleadingsClosureFacts)
+    (s : Rule26Rule25BarSequence)
+    (h : Rule29Rule25BarClosureCompliant p s)
+    (hbar : Rule26Rule25AutomaticBar s) :
+    Rule29PleadingsClosed p := by
+  exact rule29_expired_unfiled_replication_or_subsequent_pleading_closes_pleadings
+    p (h hbar).1 (h hbar).2
+
+/-- Rule 25(2)'s bare-joinder route closes pleadings through the actual
+    Rule 29(1)(a) conditions, not through an opaque closure flag. -/
+def Rule25Rule29BareJoinderCompliant
+    (r : Rule25ReplicationSequence)
+    (p : Rule29PleadingsClosureFacts) : Prop :=
+  r.mereJoinderOfIssueOrBareDenialOnly →
+    (r.issueJoined = p.partiesJoinedIssue ∧
+      p.noNewMatterAlleged ∧ p.noFurtherPleadingDeliveredAfterJoinder)
+
+theorem rule25_rule29_bare_joinder_closes_pleadings
+    (r : Rule25ReplicationSequence)
+    (p : Rule29PleadingsClosureFacts)
+    (h : Rule25Rule29BareJoinderCompliant r p)
+    (hbare : r.mereJoinderOfIssueOrBareDenialOnly)
+    (hjoined : r.issueJoined) :
+    Rule29PleadingsClosed p := by
+  rcases h hbare with ⟨hjoinedMatches, hnoNewMatter, hnoFurtherPleading⟩
+  exact rule29_joinder_without_new_matter_and_without_further_pleading_closes_pleadings
+    p (hjoinedMatches ▸ hjoined) hnoNewMatter hnoFurtherPleading
+
+def rule29BareJoinderClosureFixture : Rule29PleadingsClosureFacts where
+  partiesJoinedIssue := True
+  noNewMatterAlleged := True
+  noFurtherPleadingDeliveredAfterJoinder := True
+  lastDayAllowedForFurtherPleadingHasElapsed := False
+  furtherPleadingNotFiled := False
+  writtenAgreementThatPleadingsClosed := False
+  writtenAgreementFiledWithRegistrar := False
+  partiesUnableToAgreeOnClosure := False
+  partyAppliesForClosureOrder := False
+  courtDeclaresPleadingsClosed := False
+  trialDateAllocatedByRegistrar := False
+  registrarInformsAllParties := False
+  partyAppliedForTrialDate := False
+  registrarNotificationDate := { year := 2027, month := 2, day := 1 }
+  trialSetDownNoticeDeliveryDate := { year := 2027, month := 2, day := 1 }
+  applicantDeliversTrialSetDownNoticeToAllParties := False
+
+example : Rule25Rule29BareJoinderCompliant
+    rule25BareJoinderFixture rule29BareJoinderClosureFixture := by
+  simp [Rule25Rule29BareJoinderCompliant, rule25BareJoinderFixture,
+    rule25ReplicationFixture, rule29BareJoinderClosureFixture]
+
+example : Rule29PleadingsClosed rule29BareJoinderClosureFixture := by
+  apply rule25_rule29_bare_joinder_closes_pleadings
+    rule25BareJoinderFixture rule29BareJoinderClosureFixture
+  · simp [Rule25Rule29BareJoinderCompliant, rule25BareJoinderFixture,
+      rule25ReplicationFixture, rule29BareJoinderClosureFixture]
+  · simp [rule25BareJoinderFixture, rule25ReplicationFixture]
+  · simp [rule25BareJoinderFixture, rule25ReplicationFixture]
+
+example : ¬ Rule25Rule29BareJoinderCompliant
+    rule25BareJoinderFixture
+    { rule29BareJoinderClosureFixture with noNewMatterAlleged := False } := by
+  simp [Rule25Rule29BareJoinderCompliant, rule25BareJoinderFixture,
+    rule25ReplicationFixture, rule29BareJoinderClosureFixture]
 
 theorem rule29_joinder_without_new_matter_and_without_further_pleading_closes_pleadings
     (p : Rule29PleadingsClosureFacts)
