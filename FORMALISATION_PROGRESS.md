@@ -4542,3 +4542,11 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - The reconciliation confirms that the existing predicate is selective: in particular it does not yet model the sheriff's bid discretion and re-auction routes, purchaser-default/judicial remedies, possession/occupation, transfer alternatives, insurance, title qualifications or conveyancer replacement.
 - No Lean declarations were added in this documentation batch; no new Lean validation is claimed. The latest existing integrated Lean evidence remains run #1449 and the latest existing Pages evidence remains run #2750, both preceding this batch.
 - M5 remains **Partial**. The current Form 21 transcription expressly remains unverified by full primary Gazette page-image comparison. Next implementation batch is clauses 4–5 and 8, preserving the distinction between permissive powers and mandatory duties, then clauses 9–14.
+
+
+## CI and source-ledger integrity refinements — 31 December 2026
+
+- Extended \`scripts/check-legal-coverage.py\` to compare \`docs/FORM_SCHEMA_COMPLETION_MATRIX.md\` against the exact 38 active Schedule identifiers, reject duplicate/missing rows, and enforce the 29 First Schedule / 9 Second Schedule split. This passed in [Pages run #2755](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53015328714).
+- Reconciled the amendment chronology's status wording: the ten older source-gap instruments are mapped at Rule level; five still lack primary Gazette verification; the chronology is no longer described as having ten unmapped instruments. The impact map distinguishes the five unresolved primary-source gaps from Gazette-checked older tariff instruments.
+- Added the Form D document-completion predicate and retained its historical-currency qualification. The Form D source note remains explicit: the predicate does not establish that this old form is suitable for current use.
+- The eight-module Lean build remains green at [run #1449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013685446). Pages/provenance/site checks for the amendment-map reconciliation passed in [run #2758](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53015428978); later documentation-only updates are running separately.
