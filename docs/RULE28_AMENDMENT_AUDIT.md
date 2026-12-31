@@ -41,8 +41,8 @@ The source transcription records Rule 28 amendment history: GNR 235 (G. 1375, ef
 
 ## Acceptance evidence still required
 
-- [ ] Add negative witnesses for sworn-statement notice route, non-filed documents, missing notice/particulars, defective/late objection, missing leave application, late unopposed effect, late court-authorised effect, missing amended pages, late consequential adjustment and costs override non-compliance.
-- [ ] Add explicit test proving valid timely objection prevents deemed consent; test late/defective objection permits consent after expiry.
+- [x] Add negative witnesses for the sworn-statement notice route, defective objection grounds, late court-authorised effect, missing amended pages, late consequential adjustment, missing Rule 23/30 cross-reference availability, default costs and post-judgment general leave. Non-filed documents, missing notice/particulars, missing leave application and costs-override non-compliance remain to be added.
+- [x] Add positive objection-compliance and negative defective-grounds witnesses; existing date fixtures test the objection expiry boundary. An explicit proposition-level test of timely valid objection against deemed consent and late/defective objection after expiry remains open.
 - [ ] Resolve Rule 26 seasonal-exclusion interaction for Rule 28(5)–(7) only from the Rule 26 and Rule 28 texts in the repository source documentation; do not infer a blanket pause.
 - [ ] Add cross-year, month-end, leap-year, public-holiday and invalid-date fixtures for 10/15-day periods.
 - [ ] Verify shared holiday inputs only against source material directly indexed in the repository source documentation.
@@ -50,3 +50,8 @@ The source transcription records Rule 28 amendment history: GNR 235 (G. 1375, ef
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
 
 **Source-proof disposition:** Rule 28, Rule 1 and Rule 26 transcriptions and the inline amendment annotations have been reviewed. Rule 28 remains **Partial** pending the listed adversarial, seasonal-scope and source/version proof.
+
+
+## Integrated Rule 27–29 regression batch — 31 December 2026
+
+Added a named Rule 28 amendment fixture with positive witnesses for notice, timely objection and leave application, court-authorised amendment, amended-page delivery, consequential adjustment, Rule 23/30 route preservation, default costs and general leave. Negative witnesses cover sworn-statement notice, defective grounds, late court-authorised amendment, missing pages, late consequential adjustment, missing Rule 30 step, unpaid default costs and post-judgment leave. The suite also adds Rule 27 positive route witnesses for ordinary extension, post-expiry recall, condonation and rule-nisi revival, and Rule 26/29 clock boundaries. Implementation commits: `351e81e5ce28dccb89f55ed8f0c255bd92e79820` and `3083a13fdcf025b4fd00cc03af5397de8d1e358f`; integrated Lean validation pending.
