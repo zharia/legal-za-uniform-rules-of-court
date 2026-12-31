@@ -1,4 +1,9 @@
-# Current execution checkpoint and binding instructions — 31 December 2026
+# Current execution checkpoint and binding instructions — 1 January 2027
+
+## 1 January 2027 — Form 17/Form 26 Rule 27(3) condonation bridge batch
+
+Implementation commit 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720 adds eight declarations. Form 17 late replies and Form 26 late opposition notices are connected to the Rule 27(3) condonation gateway. The route requires an actual court condonation, identified non-compliance and good cause; a late response is not treated as automatically cured. The positive fixture intentionally omits an application notice because Rule 27(3) does not import Rule 27(1)'s notice requirement. Negative fixtures reject condonation without good cause. Validation is pending. This does not integrate Rule 27 with Rule 26's automatic-bar state; Rule 27 and M5 remain Partial.
+
 
 ## 1 January 2027 — Rule 54 / Form 16B typed contact supplement batch
 
