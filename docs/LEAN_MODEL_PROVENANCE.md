@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4384 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4403 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -5727,7 +5727,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 21 — current sale conditions, GN R.5560/2024
-**Declarations:** 30  
+**Declarations:** 49  
 **Rule/source references:** [Current Form 21 transcription](../forms/FORM_21_CURRENT_2024.md) — GN R.5560/2024, GG 51627, effective 27 December 2024.
 - structure Form21CurrentSaleConditions2024 (L2749)
 - def ValidForm21CurrentSaleConditions2024 (L2795)
@@ -5740,7 +5740,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_current_2024_rejects_unfilled_guarantee_period (L2903)
 - theorem form21_current_2024_requires_ten_day_conveyancer_charge_period (L2907)
 - theorem form21_current_2024_rejects_minimum_bid_below_one_thousand_rands (L2912)
-**Proof boundary:** the predicate now checks document completion across all 14 printed conditions: Rule 46 sale basis; venue/reserve/highest bidder; rand/minimum bid; disputed-bid reauction; sheriff mistake/bidder-solvency powers; purchaser signature/representative; deposit and balance guarantee; default/cancellation/loss recovery; commission and 10-day conveyancer-request charges; possession/occupational rent/risk/warranty; transfer and delay interest; insurance; title/diagram/servitudes/no-deficiency; and conveyancer appointment. Exact numeric and conditional tests are implemented for the specified periods, deposit, minimum bid, representative, possession, delay and insurance branches. The follow-on checklist also requires the purchaser-in-possession eviction application/affected-party notice under 8(c), separate municipal amounts, conditionally applicable body-corporate/association levies and transfer costs under 9(b), and the sheriff's conveyancer-replacement condition under 14. Seven further positive/negative or conditional theorems test those additions. Several conditions remain presence booleans rather than full monetary, rate, discretion or execution models. The positive fixture uses one day only as an arbitrary witness to a completed blank; the Gazette does not prescribe a one-day guarantee period.
+**Proof boundary:** the predicate now checks document completion across all 14 printed conditions: Rule 46 sale basis; venue/reserve/highest bidder; rand/minimum bid; disputed-bid reauction; sheriff mistake/bidder-solvency powers; purchaser signature/representative; deposit and balance guarantee; default/cancellation/loss recovery; commission and 10-day conveyancer-request charges; possession/occupational rent/risk/warranty; transfer and delay interest; insurance; title/diagram/servitudes/no-deficiency; and conveyancer appointment. Exact numeric and conditional tests are implemented for the specified periods, deposit, minimum bid, representative, possession, delay and insurance branches. The follow-on checklist also requires the purchaser-in-possession eviction application/affected-party notice under 8(c), separate municipal amounts, conditionally applicable body-corporate/association levies and transfer costs under 9(b), and the sheriff's conveyancer-replacement condition under 14. Seven further positive/negative or conditional theorems test those additions. Several conditions remain presence booleans rather than full monetary, rate, discretion or execution models. The positive fixture uses one day only as an arbitrary witness to a completed blank; the Gazette does not prescribe a one-day guarantee period. Separate executable workflow predicates now enforce the prerequisites for judicial cancellation/re-auction and loss-recovery judgment under 8(a)–(b), notice and possession prerequisites for the sheriff's discretionary eviction application under 8(c), and the performance-failure trigger for sheriff replacement of the execution creditor's conveyancer under 14. These event predicates do not turn any permissive power into an automatic duty.
 
 - theorem form21_current_2024_rejects_missing_rule46_sale_condition (L2917)
 - theorem form21_current_2024_rejects_missing_bid_dispute_retender_condition (L2921)
@@ -5764,6 +5764,25 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_current_2024_accepts_no_body_corporate_levy_when_not_applicable (L2992)
 - theorem form21_current_2024_rejects_missing_transfer_costs (L2998)
 - theorem form21_current_2024_rejects_missing_sheriff_conveyancer_replacement_condition (L3003)
+- structure Form21DefaultRemedyWorkflow2024 (L3028)
+- def ValidForm21DefaultRemedyWorkflow2024 (L3039)
+- def form21DefaultRemedyWorkflowCompleteFixture (L3049)
+- theorem form21_default_workflow_accepts_notice_report_and_judicial_remedies (L3059)
+- theorem form21_default_workflow_rejects_cancellation_without_due_notice (L3063)
+- theorem form21_default_workflow_rejects_cancellation_without_sheriff_report (L3068)
+- theorem form21_default_workflow_rejects_reauction_without_cancellation (L3073)
+- theorem form21_default_workflow_rejects_loss_judgment_without_aggrieved_creditor_application (L3078)
+- theorem form21_default_workflow_rejects_loss_judgment_without_written_notice (L3083)
+- structure Form21PossessionEvictionWorkflow2024 (L3088)
+- def ValidForm21PossessionEvictionWorkflow2024 (L3095)
+- theorem form21_eviction_workflow_rejects_application_without_possession (L3101)
+- theorem form21_eviction_workflow_rejects_application_without_affected_party_notice (L3108)
+- theorem form21_eviction_workflow_accepts_not_applying_when_not_in_possession (L3115)
+- structure Form21ConveyancerReplacementWorkflow2024 (L3122)
+- def ValidForm21ConveyancerReplacementWorkflow2024 (L3129)
+- theorem form21_conveyancer_replacement_requires_original_appointment (L3136)
+- theorem form21_conveyancer_replacement_requires_timeous_or_satisfactory_failure (L3143)
+- theorem form21_conveyancer_replacement_not_mandatory_when_performance_satisfactory (L3150)
 ### lean/ScheduleFormCatalogue.lean — Second Schedule Forms A, B, C, E, F, H, I and J — writ/bond/certificate completion checks
 **Declarations:** 42  
 **Rule/source references:** [GN R.3397/2023 Second Schedule Forms A, B, C, E, F, H, I and J working transcription](../forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md), Gazette pp. 85–92.
