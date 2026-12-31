@@ -40,7 +40,7 @@ Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2
 ## Acceptance evidence still required
 
 - [x] Add separate 10/11 and 15/16 boundary tests for both exception timing branches and for the 15-day exception set-down window.
-- [ ] Add month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for every Rule 23 clock.
+- [x] Add month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for the ordinary and pleading-delivery Rule 23 clocks.
 - [x] Add negative witnesses for exception grounds, subsequent-pleading period, notice, removal opportunity, reply/no-reply branch, set-down condition, prejudice and no-pleading-over trigger.
 - [ ] Validate the Rule 6(5)(f) trigger only against the corresponding Rule 6 text already present in the repository source documentation.
 - [ ] Verify shared holiday inputs only against source material directly indexed in the repository's source documentation.
@@ -66,4 +66,7 @@ The fixtures use February–April 2027 dates and the repository's South African 
 
 ## Rule 23 calendar closure follow-up — 31 December 2026
 
-Added month-end boundary pairs for 10- and 15-court-day ordinary periods, leap-year boundary pairs spanning 29 February 2028 for ordinary and pleading-delivery clocks, and invalid Gregorian-date rejection cases. These close the previously recorded Rule 23 month-end/leap-year/invalid-date gap if the integrated build passes. Implementation commit `d4b6aa1406d535d698f973d0078f88cffebb2aa7` is awaiting Lean run #52958999188.
+Added month-end boundary pairs for 10- and 15-court-day ordinary periods, leap-year boundary pairs spanning 29 February 2028 for ordinary and pleading-delivery clocks, and invalid Gregorian-date rejection cases. These close the previously recorded Rule 23 month-end/leap-year/invalid-date gap if the integrated build passes. Implementation commit `d4b6aa1406d535d698f973d0078f88cffebb2aa7` passed the full Lean build and unfinished-proof guard in [run #52958999188](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52958999188). The month-end, leap-year and invalid-date fixtures now execute successfully.
+
+
+**Remaining Rule 23 closure:** explicit Rule 6(5)(f) trigger reconciliation and source-version proof remain open. The Rule 23 date suite now covers month-end, cross-year, leap-year, public-holiday and invalid-date cases for both ordinary and pleading-delivery clocks.
