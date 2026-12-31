@@ -1,12 +1,12 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663). This is an implementation check, not a legal-completeness finding.
+**Latest validated Lean head:** `6c58668a6dc8c3dca4a2380035cf5d5774990656`; full Lean build and unfinished-proof/axiom guard passed in [run #52971922796](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52971922796). This includes Rule 23's integrated Rule 6(5)(f) affidavit-trigger model, mandatory notice delivery and negative regression cases.
 
-**Current validated implementation head:** `51614c1e70c7461da04573e87d51071b527f95f9`; the Rule 25 initial response, plea-to-reconvention, further-pleading, bare-joinder/Rule 29(b) closure and per-allegation suite passed full Lean build and unfinished-proof guard in [run #52959381276](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52959381276).
+**Current implementation candidate:** `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; additional witnesses cover the non-vague exception route without a vagueness notice and the Rule 6 year-end expiry branch. Lean run #52972268793 is in progress.
 
-**Latest completed Pages/source-consistency check:** run #52959232144 passed for 4,108 declarations. The Rule 25 fixture batch adds two named declarations; provenance was regenerated to 4,110 entries in `015ef6b093c1d0d1b8f5734fb8212024353c4df6`. Fresh Pages/provenance/source/browser validation is pending.
+**Latest completed Pages/source-consistency check:** run #52972029073 passed for 4,113 declarations. The new anonymous Rule 23 witnesses shift later source lines; provenance line-map regeneration and a fresh Pages check are pending.
 
-**Live declaration inventory:** the latest validated inventory is 4,089 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. The new anonymous regression example is not a named declaration under the provenance check's declaration grammar. This inventory is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4,113 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
 
 ## Validated integrated implementation batches
