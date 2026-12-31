@@ -312,10 +312,6 @@ for theorem in (
     "form26_rule70_integrated_rejects_unopposed_taxation_before_both_windows_expire",
     "form26_rule70_integrated_rejects_unexcepted_seasonal_taxation",
     "form26_rule70_integrated_accepts_written_absence_consent_in_season",
-    "rule27FormDeadlineCondonationGrantedFixture",
-    "rule27FormDeadlineCondonationWithoutGoodCauseFixture",
-    "Form17Rule43LateReplyCondonationRouteCompliant",
-    "Form26Rule70LateOppositionCondonationRouteCompliant",
     "form17_rule43_late_reply_requires_and_accepts_rule27_condonation",
     "form17_rule43_late_reply_without_good_cause_is_not_condoned",
     "form26_rule70_late_opposition_requires_and_accepts_rule27_condonation",
@@ -487,7 +483,7 @@ for theorem in (
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
-for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline", "ValidRule54Form16BContactSupplement2026", "Rule54Form16BTypedContactAlignmentCompliant"):
+for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "rule27FormDeadlineCondonationGrantedFixture", "rule27FormDeadlineCondonationWithoutGoodCauseFixture", "Form17Rule43LateReplyCondonationRouteCompliant", "Form26Rule70LateOppositionCondonationRouteCompliant", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline", "ValidRule54Form16BContactSupplement2026", "Rule54Form16BTypedContactAlignmentCompliant"):
     assert f"def {declaration}" in schedule_forms, f"missing integrated Schedule form predicate: {declaration}"
 assert "structure Form21AuctionToRegistrationWorkflow2024" in schedule_forms, "missing integrated Form 21 workflow record"
 assert "structure Form17TypedNoticeSchema2026" in schedule_forms, "missing typed Form 17 schema"
