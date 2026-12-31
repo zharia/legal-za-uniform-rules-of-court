@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4327 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4353 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 371 |
+| lean/ScheduleFormCatalogue.lean | 397 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5785,3 +5785,35 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem second_schedule_form_j_accepts_complete_foreign_service_certificate (L3147)
 - theorem second_schedule_form_j_rejects_missing_proof_of_service (L3150)
 **Proof boundary:** Form A checks the provisional-sentence movable writ, amounts, costs and restitution-security condition. Form B checks the specially executable immovable property, sentence/date, amounts/costs and restitution-security condition. Form C checks the *de restituendo* bond and the printed two-month appearance condition. Form E checks the ejectment order, parties, premises and peaceable-entry direction. Form F checks the contempt order/decree, omission particulars, detention period, certified writ and prison-custody directions. Form H checks the attachment-for-jurisdiction writ, property/respondent/cause details and the warning that an order alone is insufficient without a writ. Form I checks the registrar's authentication certificate and conditionally includes the Commissioner-for-Oaths clause. Form J checks the foreign-service request, process, proof/verification, division-practice certification and taxing-officer cost certification. No merits or jurisdictional precondition is decided. Second Schedule Form D remains at field-inventory level.
+
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Forms 1, 3, 7 and 8 — civil process completion checks
+**Declarations:** 26  
+**Rule/source references:** [GN R.3397/2023 First Schedule Forms 1, 3, 7 and 8 working transcription](../forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md), Gazette pp. 68–74.
+- structure Form1EdictalCitationCompletion2026 (L3162)
+- def ValidForm1EdictalCitationCompletion2026 (L3172)
+- def form1EdictalCitationCompleteFixture (L3181)
+- theorem form1_edictal_citation_accepts_populated_publication_period (L3190)
+- theorem form1_edictal_citation_rejects_unstated_publication_period (L3193)
+- theorem form1_edictal_citation_rejects_missing_unknown_whereabouts_statement (L3197)
+- structure Form3ProvisionalSentenceSummonsCompletion2026 (L3202)
+- def ValidForm3ProvisionalSentenceSummonsCompletion2026 (L3215)
+- def form3ProvisionalSentenceSummonsCompleteFixture (L3228)
+- theorem form3_provisional_sentence_summons_accepts_complete_claim_and_hearing (L3240)
+- theorem form3_provisional_sentence_summons_rejects_missing_supporting_instrument (L3244)
+- theorem form3_provisional_sentence_summons_rejects_missing_restitution_security_right (L3249)
+- structure Form7ThirdPartyNoticeCompletion2026 (L3254)
+- def ValidForm7ThirdPartyNoticeCompletion2026 (L3265)
+- def form7ThirdPartyNoticeCompleteFixture (L3275)
+- theorem form7_third_party_notice_accepts_populated_periods (L3285)
+- theorem form7_third_party_notice_rejects_missing_annexed_grounds (L3288)
+- theorem form7_third_party_notice_rejects_non_twenty_day_plea_period (L3293)
+- theorem form7_third_party_notice_rejects_invalid_service_address (L3297)
+- structure Form8AllegedPartnerNoticeCompletion2026 (L3302)
+- def ValidForm8AllegedPartnerNoticeCompletion2026 (L3313)
+- def form8AllegedPartnerNoticeCompleteFixture (L3324)
+- theorem form8_alleged_partner_notice_accepts_ten_day_period (L3334)
+- theorem form8_alleged_partner_notice_rejects_wrong_notice_period (L3337)
+- theorem form8_alleged_partner_notice_rejects_invalid_service_address (L3341)
+- theorem form8_alleged_partner_notice_rejects_missing_consequence_warning (L3346)
+**Proof boundary:** Form 1 checks edictal-citation identity/unknown-whereabouts wording, summons claims, variable publication period, warning and service address. Form 3 checks provisional-sentence claim/interest/supporting instrument, immediate payment, hearing and affidavit/defence instructions, signature/agent-authority challenge, provisional-sentence warning, restitution security and sheriff return. Form 7 checks the third-party grounds/annexure, variable notice-to-defend period, excluded postal service address and printed 20-day plea period. Form 8 checks alleged partnership period, 10-day notice, filing/service, service address and stated consequences. These are document-completion checks, not a model of edictal-citation authorisation or the substantive provisional-sentence/third-party/partnership liability tests.
