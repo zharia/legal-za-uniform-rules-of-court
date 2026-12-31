@@ -33,4 +33,4 @@ Rule 41A tests now cover ordinary Form 27 notice service/reasons and the urgent-
 
 ## Rule 37B calendar follow-up — 31 December 2026
 
-The 24-month summons-to-set-down clock now has positive month-end and leap-day expiry witnesses, with the leap-day anniversary clamped to the last day of February in the non-leap expiry year. Invalid Gregorian dates are rejected by both the 24-month and registrar-notice expiry functions. The existing 30-court-day notice boundary remains tested. Batch commit `7ea3917d9e923e5556b5a48892c54c4ba2fbfe8b`; Lean and fresh Pages validation pending.
+The 24-month summons-to-set-down clock now has positive month-end and leap-day expiry witnesses, with the leap-day anniversary clamped to the last day of February in the non-leap expiry year. Invalid Gregorian dates are rejected by both the 24-month and registrar-notice expiry functions. The existing 30-court-day notice boundary remains tested. Batch commit `7ea3917d9e923e5556b5a48892c54c4ba2fbfe8b` passed Lean run #52997975217. Pages/provenance/source/browser run #52998015029 passed for the refreshed 4,132-entry line map.
