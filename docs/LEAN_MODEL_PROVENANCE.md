@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4422 declarations across 386 module/section groups; 386 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4431 declarations across 386 module/section groups; 386 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -5912,3 +5912,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form17_rule43_reply_requires_admissions_denials_and_concise_defence (L3905)
 - theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_to_defend (L3910)
 **Proof boundary:** validates the notice's parties, orders sought, annexed applicant statement, printed ten-day period and date/attorney details. Where the respondent intends to defend, it requires a reply filed with the Registrar within ten days, a Rule 6(5)(b) service address, service on the applicant/attorney, admissions/denials and a concise defence. The no-defence branch does not demand a reply. The predicate does not calculate the deadline from a service date, determine whether a reply is legally sufficient on its merits, or model an extension/condonation.
+
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Form 26 — sequential inspection and taxation-opposition windows
+**Declarations:** 9  
+**Rule/source references:** [Form 26 transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) — GN R.107/2020, GG 43000, Gazette pp. 35–36, effective 9 March 2020.
+- structure Form26TaxationNoticeWorkflow2026 (L3930)
+- def ValidForm26TaxationNoticeWorkflow2026 (L3943)
+- def form26TaxationNoticeWorkflowCompleteFixture (L3957)
+- theorem form26_taxation_workflow_accepts_opposition_after_inspection (L3969)
+- theorem form26_taxation_workflow_rejects_opposition_window_before_inspection_expiry (L3973)
+- theorem form26_taxation_workflow_rejects_opposition_without_items (L3978)
+- theorem form26_taxation_workflow_rejects_opposition_without_reasons (L3983)
+- theorem form26_taxation_workflow_accepts_pending_opposition_window (L3988)
+- theorem form26_taxation_workflow_allows_taxation_after_expired_unopposed_window (L3997)
+**Proof boundary:** enforces the ten-day inspection period followed by a distinct ten-day opposition period, requires the opposition window to open only after inspection expiry, and checks the listed objections and brief reasons where opposition is filed. It allows the unopposed bill to proceed for taxation without further notice only after both windows have expired. The model expresses event order, not date arithmetic; it does not decide calendar-day/court-day counting, weekend extensions, service-date calculation or judicial relief.
