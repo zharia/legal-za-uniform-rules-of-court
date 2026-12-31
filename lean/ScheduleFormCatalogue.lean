@@ -4490,22 +4490,21 @@ theorem form17_rule43_integrated_defended_route_resolves_service_deadline :
       form17Rule43NoticeCompleteFixture
       { year := 2026, month := 12, day := 10 }
       (some { year := 2026, month := 12, day := 28 }) := by
-  simp [Form17Rule43IntegratedWorkflowCompliant,
-    ValidForm17Rule43NoticeCompletion2026,
-    form17Rule43NoticeCompleteFixture, resolveForm17ReplyDeadline,
-    form17ReplyDeadlineSpec, rule1DefaultDayUnit,
-    resolveSouthAfricanDeadlineExpiry]
+  constructor
+  · simp [ValidForm17Rule43NoticeCompletion2026,
+      form17Rule43NoticeCompleteFixture]
+  · intro _
+    exact form17_reply_deadline_from_10_december_2026_is_28_december_2026
 
 theorem form17_rule43_integrated_rejects_incorrect_resolved_deadline :
     ¬ Form17Rule43IntegratedWorkflowCompliant
       form17Rule43NoticeCompleteFixture
       { year := 2026, month := 12, day := 10 }
       (some { year := 2026, month := 12, day := 29 }) := by
-  simp [Form17Rule43IntegratedWorkflowCompliant,
-    ValidForm17Rule43NoticeCompletion2026,
-    form17Rule43NoticeCompleteFixture, resolveForm17ReplyDeadline,
-    form17ReplyDeadlineSpec, rule1DefaultDayUnit,
-    resolveSouthAfricanDeadlineExpiry]
+  intro h
+  have hdeadline := h.2 (by simp [form17Rule43NoticeCompleteFixture])
+  rw [form17_reply_deadline_from_10_december_2026_is_28_december_2026] at hdeadline
+  simp at hdeadline
 
 theorem form17_rule43_integrated_no_defence_route_has_no_reply_deadline_duty :
     Form17Rule43IntegratedWorkflowCompliant
