@@ -4118,3 +4118,13 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [x] The full Lean build and unfinished-proof guard passed on commit `8bc68bf3996740d3ae09b7e636803bf45553a2ec` in [run #52947163038](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52947163038).
 - [ ] Refresh Pages/browser/source checks against the latest code and progress entry.
 - **Disposition:** Rule 64A remains Partial. Archives Act content, custody mechanics, exact time computation and source/version proof remain open.
+
+
+## Rule 64 — registrar-filed document scope — 31 December 2026
+
+- [x] Corrected the destruction-power predicate to include the express source condition that the documents are filed in the registrar's office and relate to the qualifying matter.
+- [x] Added a negative witness showing that the three-year, undisposed, unwithdrawn and Archives Act conditions do not confer the power where no qualifying registrar-filed documents are present.
+- [x] Updated all Rule 64 and Rule 64A fixtures to make the newly explicit document-scope field visible; the Rule 64A criminal-record transfer trigger remains independent of Rule 64 civil-file destruction.
+- [x] Regenerated exact declaration line references for the 4,085-declaration inventory; Pages provenance/source checks passed in [run #52948437028](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52948437028).
+- [ ] Confirm the full Lean build and unfinished-proof guard for the Rule 64 scope correction; the first two attempts failed from missing/duplicate fixture fields and have been corrected.
+- **Disposition:** Rule 64 remains Partial. Archives Act content, exact anniversary computation and source/version proof remain open.
