@@ -2,6 +2,8 @@
 
 ## M5 form-source evidence batch — 1 January 2027
 
+**Second batch — Forms 20A and 21A:** completed full page-image comparison against GN R.1272/2017, GG 41257. Form 20A: pp. 39–40. Form 21A: pp. 40–42. Checked the form headings, parties, warrant/attachment particulars, Rule 46(8)(a)(iii) extract, cancellation request, attached sheriff report, signature and service blocks. No transcription discrepancy was identified; p. 42 confirms commencement on 22 December 2017. Updated the source audit, per-form matrix, outstanding boundary, milestone plan, master matrix, README and CI legal-coverage assertion. Coverage advances from 29/38 to 31/38; seven remain (Forms 2, 2(A), 17, 26, 27, 16B and Second Schedule Form D). This is a source-evidence batch only, not a Lean implementation or validation claim.
+
 Completed full page-image comparison of First Schedule Forms 2B and 2C against the primary English Gazette pages in GN R.61/2019, GG 42186. Form 2B: pp. 18–19. Form 2C and its prescribed supporting affidavit: pp. 20–25. Compared headings, party/case fields, operative notices and relief, annexures, alternative applicant routes, payment evidence, costs alternatives, signature/oath and commissioner blocks. No transcription discrepancy was identified. Updated `forms/FORM_SOURCE_AUDIT.md`, `docs/FORM_SCHEMA_COMPLETION_MATRIX.md`, `docs/OUTSTANDING_COMPLETION_BOUNDARY.md` and `docs/COMPLETION_MILESTONE_PLAN.md` in this batch. Visual source-proof coverage advances from 27/38 to 29/38; nine remain (Forms 2, 2(A), 17, 20A, 21A, 26, 27, 16B and Second Schedule Form D). This is not a Lean implementation or validation claim; schemas, procedural workflows, Rule cross-reconciliation and M5 remain Partial.
 
 # Integrated multi-Rule execution checkpoint — 31 December 2026
