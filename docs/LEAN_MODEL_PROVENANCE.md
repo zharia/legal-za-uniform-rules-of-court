@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4199 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4236 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 243 |
+| lean/ScheduleFormCatalogue.lean | 280 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5627,3 +5627,46 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form2a_respondent_notice_rejects_missing_opposition_service_address (L2208)
 - theorem form2a_respondent_notice_rejects_missing_unopposed_hearing_details (L2212)
 **Proof boundary:** Form 2 checks division/applicant, hearing date, at least one order term, supporting affidavit and applicant/attorney dating. Form 2(A) checks party identity, relief and supporting affidavit or required petition, both Rule 6(5)(b) address slots, opposition deadline, the printed 15-day answering-affidavit period, unopposed hearing details, and respondent/registrar service details. These are form-completion predicates only; no general application procedure or service validity theorem is claimed.
+
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Forms 11–15 — discovery-document completion checks
+**Declarations:** 37  
+**Rule/source references:** [GN R.3397/2023 Forms 11–15 working transcription](../forms/GN_R3397_2023_FORMS_TRANSCRIPTION.md) — Gazette pp. 74–78 and the printed Rule 35(5) reference in Form 12.
+- structure Form11DiscoveryAffidavitCompletion2026 (L2223)
+- def ValidForm11DiscoveryAffidavitCompletion2026 (L2237)
+- def form11DiscoveryAffidavitCompleteFixture (L2250)
+- theorem form11_discovery_affidavit_accepts_completed_schedules (L2263)
+- theorem form11_discovery_affidavit_rejects_unexplained_objection (L2266)
+- theorem form11_discovery_affidavit_allows_no_objection_without_grounds (L2271)
+- theorem form11_discovery_affidavit_allows_no_former_documents_when_second_schedule_is_accounted_for (L2277)
+- theorem form11_discovery_affidavit_rejects_missing_second_schedule_account (L2284)
+- theorem form11_discovery_affidavit_rejects_former_documents_without_disposition (L2289)
+- theorem form11_discovery_affidavit_rejects_unsworn_affidavit (L2294)
+- structure Form12Rule35NoticeCompletion2026 (L2298)
+- def ValidForm12Rule35NoticeCompletion2026 (L2307)
+- def form12Rule35NoticeCompleteFixture (L2315)
+- theorem form12_rule35_notice_accepts_fifteen_day_notice (L2323)
+- theorem form12_rule35_notice_rejects_wrong_response_period (L2326)
+- theorem form12_rule35_notice_rejects_missing_custodian_instruction (L2330)
+- theorem form12_rule35_notice_rejects_missing_compelling_order_warning (L2335)
+- structure Form13NoticeToProduceCompletion2026 (L2340)
+- def ValidForm13NoticeToProduceCompletion2026 (L2349)
+- def form13NoticeToProduceCompleteFixture (L2357)
+- theorem form13_notice_to_produce_accepts_five_day_period (L2365)
+- theorem form13_notice_to_produce_rejects_wrong_period (L2368)
+- theorem form13_notice_to_produce_rejects_undisclosed_documents (L2372)
+- structure Form14InspectionOrObjectionCompletion2026 (L2376)
+- def ValidForm14InspectionOrObjectionCompletion2026 (L2384)
+- def form14InspectionOfferCompleteFixture (L2391)
+- theorem form14_inspection_notice_accepts_inspection_alternative (L2398)
+- theorem form14_inspection_notice_accepts_objection_with_grounds (L2401)
+- theorem form14_inspection_notice_rejects_both_alternatives (L2409)
+- theorem form14_inspection_notice_rejects_objection_without_grounds (L2413)
+- theorem form14_inspection_notice_rejects_offer_without_place_hours_days (L2421)
+- structure Form15PleadingDocumentNoticeCompletion2026 (L2426)
+- def ValidForm15PleadingDocumentNoticeCompletion2026 (L2433)
+- def form15PleadingDocumentNoticeCompleteFixture (L2440)
+- theorem form15_pleading_document_notice_accepts_described_documents (L2446)
+- theorem form15_pleading_document_notice_rejects_missing_source_document (L2449)
+- theorem form15_pleading_document_notice_rejects_undisclosed_documents (L2454)
+**Proof boundary:** Form 11 accounts for both parts of the First Schedule and the Second Schedule, conditionally requires verified objection grounds and former-document date/disposition details, and requires the no-other-documents statement and oath/affirmation. Form 12 checks the printed 15-day response period, document categories, present/former possession details and compelling-order/costs warning. Form 13 checks the printed five-day production period and the affidavit/document/attorney particulars. Form 14 enforces exactly one of inspection offered or objection raised, with the corresponding place/hours/days or objection grounds. Form 15 checks the pleading/affidavit reference, document description and party/attorney details. These are document-completion predicates, not merits rulings or a complete Rule 35 model.
