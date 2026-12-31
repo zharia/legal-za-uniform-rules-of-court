@@ -35465,4 +35465,195 @@ example : ¬ Rule32IntegratedCostsOrderCompliant
   simp [Rule32IntegratedCostsOrderCompliant]
 
 
+
+/-! Rule 33 and Rule 34A integrated route witnesses. The tests distinguish
+    agreed special cases, disability proof, party-initiated/mero motu
+    separation, further interim-payment applications, proportional caps and
+    final adjustment orders. -/
+
+example : Rule33SpecialCaseCompliant
+    { proceedingsInstituted := True
+      partiesAgreeInWritingToSpecialCase := True
+      factsAgreedAndSetOut := True
+      questionsOfLawAndContentionsSetOut := True
+      necessaryDocumentsAnnexed := True
+      consecutiveParagraphs := True
+      signedByAdvocateAndAttorneyForEachParty := True
+      personallyRepresentedPartySigns := False
+      setDownForTrialOrOpposedApplication := True
+      minorOrPersonUnderDisabilityParty := False
+      courtRequiresProofOfTruthForThatParty := False
+      proofOfTruthSupplied := False } := by
+  simp [Rule33SpecialCaseCompliant]
+
+example : Rule33SpecialCaseCompliant
+    { proceedingsInstituted := True
+      partiesAgreeInWritingToSpecialCase := True
+      factsAgreedAndSetOut := True
+      questionsOfLawAndContentionsSetOut := True
+      necessaryDocumentsAnnexed := True
+      consecutiveParagraphs := True
+      signedByAdvocateAndAttorneyForEachParty := False
+      personallyRepresentedPartySigns := True
+      setDownForTrialOrOpposedApplication := True
+      minorOrPersonUnderDisabilityParty := True
+      courtRequiresProofOfTruthForThatParty := True
+      proofOfTruthSupplied := True } := by
+  simp [Rule33SpecialCaseCompliant]
+
+example : ¬ Rule33SpecialCaseCompliant
+    { proceedingsInstituted := True
+      partiesAgreeInWritingToSpecialCase := True
+      factsAgreedAndSetOut := True
+      questionsOfLawAndContentionsSetOut := True
+      necessaryDocumentsAnnexed := False
+      consecutiveParagraphs := True
+      signedByAdvocateAndAttorneyForEachParty := True
+      personallyRepresentedPartySigns := False
+      setDownForTrialOrOpposedApplication := True
+      minorOrPersonUnderDisabilityParty := False
+      courtRequiresProofOfTruthForThatParty := False
+      proofOfTruthSupplied := False } := by
+  simp [Rule33SpecialCaseCompliant]
+
+example : ¬ Rule33SpecialCaseCompliant
+    { proceedingsInstituted := True
+      partiesAgreeInWritingToSpecialCase := True
+      factsAgreedAndSetOut := True
+      questionsOfLawAndContentionsSetOut := True
+      necessaryDocumentsAnnexed := True
+      consecutiveParagraphs := True
+      signedByAdvocateAndAttorneyForEachParty := True
+      personallyRepresentedPartySigns := False
+      setDownForTrialOrOpposedApplication := True
+      minorOrPersonUnderDisabilityParty := True
+      courtRequiresProofOfTruthForThatParty := True
+      proofOfTruthSupplied := False } := by
+  simp [Rule33SpecialCaseCompliant]
+
+example : Rule33SeparateQuestionPermitted
+    { actionPending := True
+      questionOfLawOrFact := True
+      convenientlyDecidedBeforeEvidenceOrSeparately := True
+      courtActsMeroMotu := False
+      partyAppliesForSeparateDisposal := True
+      cannotConvenientlyBeDecidedSeparately := False
+      separateDisposalDirected := True
+      furtherProceedingsStayedUntilDecision := True
+      partiesAgreeOnFactsForQuestionOfLaw := False
+      courtGivesJudgmentWithoutEvidence := False
+      appropriateJudgmentGivenOnDecision := True
+      directionsGivenForRemainingIssues := True } := by
+  simp [Rule33SeparateQuestionPermitted]
+
+example : Rule33SeparateQuestionPermitted
+    { actionPending := True
+      questionOfLawOrFact := True
+      convenientlyDecidedBeforeEvidenceOrSeparately := True
+      courtActsMeroMotu := True
+      partyAppliesForSeparateDisposal := False
+      cannotConvenientlyBeDecidedSeparately := False
+      separateDisposalDirected := True
+      furtherProceedingsStayedUntilDecision := True
+      partiesAgreeOnFactsForQuestionOfLaw := False
+      courtGivesJudgmentWithoutEvidence := False
+      appropriateJudgmentGivenOnDecision := True
+      directionsGivenForRemainingIssues := True } := by
+  simp [Rule33SeparateQuestionPermitted]
+
+example : ¬ Rule33SeparateQuestionPermitted
+    { actionPending := True
+      questionOfLawOrFact := True
+      convenientlyDecidedBeforeEvidenceOrSeparately := True
+      courtActsMeroMotu := False
+      partyAppliesForSeparateDisposal := True
+      cannotConvenientlyBeDecidedSeparately := True
+      separateDisposalDirected := True
+      furtherProceedingsStayedUntilDecision := True
+      partiesAgreeOnFactsForQuestionOfLaw := False
+      courtGivesJudgmentWithoutEvidence := False
+      appropriateJudgmentGivenOnDecision := True
+      directionsGivenForRemainingIssues := True } := by
+  simp [Rule33SeparateQuestionPermitted]
+
+example : Rule33DecisionConsequencesCompliant
+    { questionDetermined := True
+      appropriateJudgmentGiven := True
+      directionsForRemainingIssuesGiven := True } := by
+  simp [Rule33DecisionConsequencesCompliant]
+
+example : ¬ Rule33DecisionConsequencesCompliant
+    { questionDetermined := True
+      appropriateJudgmentGiven := True
+      directionsForRemainingIssuesGiven := False } := by
+  simp [Rule33DecisionConsequencesCompliant]
+
+example : Rule33AgreedLawQuestionCompliant
+    { questionIsOfLaw := True
+      partiesAgreeOnFacts := True
+      factsAdmittedAndRecordedAtTrial := True
+      judgmentGivenWithoutEvidence := True } := by
+  simp [Rule33AgreedLawQuestionCompliant]
+
+example : Rule34AFurtherApplicationPermitted
+    { previousApplicationGrantedOrRefused := True
+      furtherApplicationMade := True
+      goodCauseShown := True } := by
+  simp [Rule34AFurtherApplicationPermitted]
+
+example : ¬ Rule34AFurtherApplicationPermitted
+    { previousApplicationGrantedOrRefused := True
+      furtherApplicationMade := True
+      goodCauseShown := False } := by
+  simp [Rule34AFurtherApplicationPermitted]
+
+example : Rule34AQuantifiedPaymentCompliant
+    { interimPaymentOrdered := True
+      likelyRecoverableDamages := 100000
+      reasonableProportionCap := 40000
+      interimPaymentAmount := 35000
+      contributoryNegligenceConsidered := True
+      setoffConsidered := True
+      counterclaimConsidered := True
+      courtConsidersAmountJust := True } := by
+  simp [Rule34AQuantifiedPaymentCompliant]
+
+example : ¬ Rule34AQuantifiedPaymentCompliant
+    { interimPaymentOrdered := True
+      likelyRecoverableDamages := 100000
+      reasonableProportionCap := 40000
+      interimPaymentAmount := 40001
+      contributoryNegligenceConsidered := True
+      setoffConsidered := True
+      counterclaimConsidered := True
+      courtConsidersAmountJust := True } := by
+  simp [Rule34AQuantifiedPaymentCompliant]
+
+example : Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      plaintiffRepaysAllOrPart := True
+      paymentVariedOrDischarged := False
+      anotherDefendantPaysContributionOrIndemnity := False
+      recoveryRelatesToClaimOrRemedy := False
+      paymentPaidInFullToPlaintiff := True
+      courtOrdersDifferentPaymentTreatment := False
+      furtherProcedureOrEarlyTrialDirected := False
+      claimInReconvention := False } := by
+  simp [Rule34AFinalAdjustmentCompliant]
+
+example : ¬ Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesFinalOrInterlocutoryAdjustmentOrder := False
+      plaintiffRepaysAllOrPart := True
+      paymentVariedOrDischarged := False
+      anotherDefendantPaysContributionOrIndemnity := False
+      recoveryRelatesToClaimOrRemedy := False
+      paymentPaidInFullToPlaintiff := True
+      courtOrdersDifferentPaymentTreatment := False
+      furtherProcedureOrEarlyTrialDirected := False
+      claimInReconvention := False } := by
+  simp [Rule34AFinalAdjustmentCompliant]
+
+
 end SouthAfricanUniformRules
