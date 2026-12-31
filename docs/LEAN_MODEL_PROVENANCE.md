@@ -1626,6 +1626,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/TrialAndRemedialModels.lean — Rule 33 — special cases and separation of issues
 **Declarations:** 23  
 **Rule/source references:** [Rule 33, source line 2354](../Uniform-Rules-of-Court.md#L2354)
+**Proof boundary:** special-case hearing references and factual/legal inferences are optional powers. If exercised, necessary documents must be annexed and any inference is treated as if the facts and documents were proved at trial; annexure alone does not compel either power.
 - structure SpecialCaseStatement (L16)
 - def ValidSpecialCase (L24)
 - structure SeparateIssueOrder (L29)
@@ -6013,16 +6014,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule33_remaining_issue_directions_require_decided_question (L12045)
 - theorem rule33_facts_admitted_at_trial_require_agreed_question_of_law (L12078)
 - theorem rule33_judgment_without_evidence_requires_agreed_facts_admitted_at_trial (L12085)
-
-### lean/TrialAndRemedialModels.lean — Rule 33(3) document and inference powers
-
-**Declarations:** 2  
-**Rule/source references:** [Rule 33(3), supplied source lines 2354–2435](../Uniform-Rules-of-Court.md#L2354-L2435).
-
-**Proof boundary:** reference to annexed documents and drawing factual/legal inferences are optional powers. If exercised, the necessary documents must be annexed and any inference is treated as if the facts and documents were proved at trial; annexure alone does not compel either power.
-
-- structure Rule33SpecialCaseHearing (L88)
-- def ValidRule33SpecialCaseHearing (L94)
 
 ### lean/RuleSpecificModels.lean — Rule 34A reconvention and procedural safeguards
 
