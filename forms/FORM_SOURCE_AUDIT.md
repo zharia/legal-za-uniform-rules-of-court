@@ -50,10 +50,14 @@ GN R.7531 supplies the complete Form 16B text in the Gazette itself. The reposit
 
 The Form 25 primary-source dependency is closed. Remaining form work is:
 
-- Complete full field-by-field page-image proof for the 11 active forms still open. 27 of 38 are now visually compared, including Forms 8, 9, 10, 11, 12 and 16A, the 19 other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
+- Complete full field-by-field page-image proof for the 9 active forms still open. 29 of 38 are now visually compared, including Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
 - Complete field-level schemas, conditional validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 
 The Department portal copies of Forms 2, 2(A) and 17 are now positively identified as legacy versions. Form D's operative body is sourced from the Department-hosted original Rules PDF and is not an outstanding source dependency.
+
+### 1 January 2027 — Forms 2B and 2C primary page-image comparison
+
+The English pages of GN R.61/2019, GG 42186, were inspected against the working transcriptions. Form 2B was compared across Gazette pp. 18–19, including its heading, Rule 31(6)(a) title, court/case/party blocks, rescission relief, conditional opposed-application costs, respondent-consent annexure, date/signature, service recipients and proof-of-service note. Form 2C was compared across Gazette pp. 20–21; its prescribed supporting affidavit was compared across pp. 22–25, including the alternative judgment-debtor/affected-person identity routes, affidavit particulars, judgment and payment evidence, conditional reasons/costs alternatives, prayer, deponent signature and commissioner-of-oaths block. No transcription discrepancy was identified in this comparison. Both forms advance to visually compared status; their schemas and legal workflows remain partial. Source: GN R.61/2019, GG 42186, pp. 18–25 (official Gazette PDF already identified in the repository's form transcription).
 
 ## Operational rule
 
