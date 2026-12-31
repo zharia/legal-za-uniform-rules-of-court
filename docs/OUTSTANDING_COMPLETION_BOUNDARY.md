@@ -4,7 +4,7 @@
 
 **Latest completed Pages/source-consistency check:** [run #53004031693 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,151-declaration inventory.
 
-**Live declaration inventory:** 4384 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4412 declarations across eight Lean modules and 386 module/section groups, with 386 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
 
 
@@ -2199,7 +2199,7 @@ This does **not** close M5. All 38 active forms have field-slot inventories, but
 
 ## M5 — Form 21 clause-level gap confirmed — 31 December 2026
 
-The Form 21 schema matrix now maps conditions 1–14, the heading, execution certificate and purchaser undertaking. Lean has a Boolean document-presence checklist spanning those conditions, with conditional checks for occupation rent, purchaser-delay interest and insurance. It is not yet a typed, event-driven workflow model: new conditional presence fields now cover clause 8(c), the sheriff's conveyancer-replacement condition in clause 14, and separate municipal/conditional levy/transfer-cost fields under 9(b). Their actual amounts/dates/rates, request-triggered calculations, judicial/sheriff discretion and state transitions remain open. Full field-by-field visual comparison of current Form 21 is recorded against GN R.5560/2024, GG 51627, pp. 24–26. See [FORM_SCHEMA_COMPLETION_MATRIX.md](FORM_SCHEMA_COMPLETION_MATRIX.md). M5 remains **Partial**; the image-proof gate is met for Form 21, while schema and workflow gates remain open.
+The Form 21 schema matrix now records three separate formalisation layers: a document-presence checklist for conditions 1–14 (19 regressions), event workflows for cancellation/re-auction/loss recovery, possession/eviction and conveyancer replacement (12 regressions), and a typed financial-terms schema (six regressions). Full field-by-field visual comparison is recorded against GN R.5560/2024, GG 51627, pp. 24–26. Remaining work includes event semantics for conditions 4–5, the blank commission in 9(a), fully typed title/insurance/transfer/occupation terms, exact dates/currency and an integrated sale-to-transfer workflow. Form 21 remains **Partial**; image proof is met but semantic and end-to-end schema gates remain open.
 
 
 ### Form 21 source-proof distinction — 31 December 2026
