@@ -1,20 +1,19 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4142 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4146 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
 |---|---:|
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
-| lean/RuleSpecificModels.lean | 2495 |
+| lean/RuleSpecificModels.lean | 2499 |
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
 | lean/ScheduleFormCatalogue.lean | 195 |
-| **Total** | **4142** |
-| **Total** | **4134** |
+| **Total** | **4146** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -3642,7 +3641,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule40_costs_distribution_prioritises_sheriff_then_taxed_practitioner_fees (L12949)
 **Proof boundary:** captures natural-person/no-legal-aid eligibility, registrar referral on application and eligibility, continuing-application changed-circumstance and notice route, financial affidavit/property threshold, practitioner means/merits inquiry, gratuitous representation, certificate of probabilis causa, free process, indigent-document heading, roster/rotation and judge-leave control. Opponent remedies are explicitly represented as an on-notice challenge with a discretionary court outcome; costs distribution captures optional inclusion of fees/disbursements, sheriff-first priority, taxed practitioner fees next and pro-rata allocation where necessary. Detailed adversarial conditions, remaining costs edge cases and complete source/version review remain open.
 ### lean/RuleSpecificModels.lean — Rule 41 — withdrawal, abandonment and settlement
-**Declarations:** 12
+**Declarations:** 14
 **Rule/source references:** [Rule 41, Uniform Rules of Court, source transcription lines 3660–3694](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3660-L3694).
 - structure Rule41WithdrawalFacts (L12962)
 - def Rule41WithdrawalPermitted (L12974)
@@ -3660,7 +3659,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule41_settlement_or_postponement_must_be_reported_to_registrar (L13099)
 **Proof boundary:** models withdrawal before/after set-down, consent/leave, notice, costs consent/application, abandonment and written settlement enforcement on five days' notice. Postponement and discontinuance edge cases remain incomplete.
 ### lean/RuleSpecificModels.lean — Rules 42–44 — rescission, matrimonial interim relief and divorce actions
-**Declarations:** 30  
+**Declarations:** 34  
 **Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 - structure Rule42RescissionVariation (L13214)
 - def Rule42GroundForRelief (L13225)
@@ -3672,6 +3671,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule43DispositiveOrder (L13451)
 - def Rule43DispositiveOrderCompliant (L13456)
 - structure Rule43MatrimonialInterimRelief (L13352)
+- structure Rule43RespondentReplyTimeline (L13421)
+- def Rule43RespondentReplyTimelineCompliant (L13425)
+- structure Rule43HearingNoticeTimeline (L13430)
+- def Rule43HearingNoticeTimelineCompliant (L13438)
 - def Rule43ReliefWithinScope (L13385)
 - def Rule43ApplicationCompliant (L13391)
 - def Rule43RespondentReplyCompliant (L13401)
