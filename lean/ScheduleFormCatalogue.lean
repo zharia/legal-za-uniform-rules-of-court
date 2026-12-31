@@ -3538,7 +3538,6 @@ structure SecondScheduleFormDOwnershipCertificate2026 where
   encumbrancesOrExpressNoneStatementCompleted : Bool
   encumbrancesExist : Bool
   encumbranceDetailsCompleted : Bool
-  expressNoEncumbrancesStatementIncluded : Bool
   groupAreasStatusCompleted : Bool
   searchFeeCompleted : Bool
   dateAndRegistrarSignatureCompleted : Bool
@@ -3552,8 +3551,7 @@ def ValidSecondScheduleFormDOwnershipCertificate2026
   a.districtAndExtentCompleted &&
   a.deedOfTransferNumberAndRegistrationDateCompleted &&
   a.encumbrancesOrExpressNoneStatementCompleted &&
-  ((a.encumbrancesExist && a.encumbranceDetailsCompleted) ||
-    (!a.encumbrancesExist && a.expressNoEncumbrancesStatementIncluded)) &&
+  (!a.encumbrancesExist || a.encumbranceDetailsCompleted) &&
   a.groupAreasStatusCompleted &&
   a.searchFeeCompleted &&
   a.dateAndRegistrarSignatureCompleted
@@ -3567,7 +3565,6 @@ def secondScheduleFormDOwnershipCertificateCompleteFixture : SecondScheduleFormD
     encumbrancesOrExpressNoneStatementCompleted := true
     encumbrancesExist := false
     encumbranceDetailsCompleted := false
-    expressNoEncumbrancesStatementIncluded := true
     groupAreasStatusCompleted := true
     searchFeeCompleted := true
     dateAndRegistrarSignatureCompleted := true }
@@ -3581,33 +3578,22 @@ theorem second_schedule_form_d_rejects_missing_encumbrance_account :
       { secondScheduleFormDOwnershipCertificateCompleteFixture with
         encumbrancesOrExpressNoneStatementCompleted := false } = false := by decide
 
-theorem second_schedule_form_d_accepts_express_no_encumbrances_statement :
+theorem second_schedule_form_d_accepts_no_encumbrances_without_separate_list :
     ValidSecondScheduleFormDOwnershipCertificate2026
       { secondScheduleFormDOwnershipCertificateCompleteFixture with
         encumbrancesExist := false
-        encumbranceDetailsCompleted := false
-        expressNoEncumbrancesStatementIncluded := true } = true := by decide
+        encumbranceDetailsCompleted := false } = true := by decide
 
 theorem second_schedule_form_d_requires_details_when_encumbrances_exist :
     ValidSecondScheduleFormDOwnershipCertificate2026
       { secondScheduleFormDOwnershipCertificateCompleteFixture with
         encumbrancesExist := true
-        encumbranceDetailsCompleted := false
-        expressNoEncumbrancesStatementIncluded := false } = false := by decide
+        encumbranceDetailsCompleted := false } = false := by decide
 
 theorem second_schedule_form_d_accepts_listed_encumbrances :
     ValidSecondScheduleFormDOwnershipCertificate2026
       { secondScheduleFormDOwnershipCertificateCompleteFixture with
-        encumbrancesExist := true
-        encumbranceDetailsCompleted := true
-        expressNoEncumbrancesStatementIncluded := false } = true := by decide
 
-theorem second_schedule_form_d_rejects_encumbrances_without_account_or_none_statement :
-    ValidSecondScheduleFormDOwnershipCertificate2026
-      { secondScheduleFormDOwnershipCertificateCompleteFixture with
-        encumbrancesExist := false
-        encumbranceDetailsCompleted := false
-        expressNoEncumbrancesStatementIncluded := false } = false := by decide
 
 theorem second_schedule_form_d_rejects_missing_deed_registration_details :
     ValidSecondScheduleFormDOwnershipCertificate2026
