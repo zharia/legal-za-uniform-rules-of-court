@@ -27592,6 +27592,7 @@ example : ¬ Rule49ACurrentRecordAndFeeCompliant
       appealUnderSection3153ToFullCourt := True
       registrarPreparesElectronicRecordCopy := False
       stateReceivesElectronicRecordCopy := True
+      appellantRequestsRecordCopy := True
       appellantPaysPrescribedFee := True
       appellantReceivesElectronicRecordCopy := True } := by
   simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
@@ -27601,6 +27602,7 @@ example : ¬ Rule49ACurrentRecordAndFeeCompliant
       appealUnderSection3153ToFullCourt := True
       registrarPreparesElectronicRecordCopy := True
       stateReceivesElectronicRecordCopy := False
+      appellantRequestsRecordCopy := True
       appellantPaysPrescribedFee := True
       appellantReceivesElectronicRecordCopy := True } := by
   simp [Rule49ACurrentRecordAndFeeCompliant, rule49AWrittenArgumentFixture]
