@@ -12275,13 +12275,17 @@ theorem rule36_medical_exam_requires_fifteen_day_notice_and_adviser_right
 theorem rule36_expert_notice_deadlines_differ_by_party
     (e : Rule36ExpertNoticeAndSummary)
     (h : Rule36ExpertDisclosureCompliant e)
+    (hnoexception : ¬ e.courtLeaveOrAllPartiesConsent)
     (hp : e.plaintiffIntendsToCallExpert)
     (hd : e.defendantIntendsToCallExpert) :
     (e.plaintiffNoticeWithinThirtyDaysAfterClose ∧
       e.plaintiffSummaryWithinNinetyDaysAfterClose) ∧
     (e.defendantNoticeWithinSixtyDaysAfterClose ∧
-      e.defendantSummaryWithinOneHundredTwentyDaysAfterClose) :=
-  ⟨(h.1 hp), (h.2.1 hd)⟩
+      e.defendantSummaryWithinOneHundredTwentyDaysAfterClose) := by
+  have hnormal := h (Or.inl hp)
+  rcases hnormal with hleave | hrequirements
+  · exact False.elim (hnoexception hleave)
+  · exact ⟨hrequirements.1 hp, hrequirements.2.1 hd⟩
 
 /-! ## Rule 37 — pre-trial conference and trial preparation -/
 
