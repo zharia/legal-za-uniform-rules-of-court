@@ -12310,6 +12310,7 @@ structure Rule34AInterimPaymentFacts where
   courtDirectsFurtherProcedureOrEarlyTrial : Prop
   interimPaymentMade : Prop
   interimPaymentNotDisclosedBeforeQuantumDetermined : Prop
+  interimPaymentOrderNotPleaded : Prop
   courtConsentToDiscontinueOrWithdraw : Prop
   actionDiscontinuedOrClaimWithdrawn : Prop
   courtOrdersRepaymentVariationDischargeOrContribution : Prop
@@ -12338,9 +12339,15 @@ def Rule34APaymentDisbursementCompliant
     (a.paymentPaidInFullUnlessCourtOrdersOtherwise ∨
       a.courtOrdersDifferentPaymentTreatment)
 
+def Rule34AFurtherProcedureDirectionPermitted
+    (a : Rule34AInterimPaymentFacts) : Prop :=
+  a.courtDirectsFurtherProcedureOrEarlyTrial →
+    a.interimPaymentApplicationMade
+
 def Rule34AConfidentialityAndWithdrawal (a : Rule34AInterimPaymentFacts) : Prop :=
   (a.courtOrdersInterimPayment →
-    a.interimPaymentNotDisclosedBeforeQuantumDetermined) ∧
+    (a.interimPaymentOrderNotPleaded ∧
+      a.interimPaymentNotDisclosedBeforeQuantumDetermined)) ∧
   ((a.interimPaymentMade ∨ a.courtOrdersInterimPayment) ∧
     a.actionDiscontinuedOrClaimWithdrawn →
       a.courtConsentToDiscontinueOrWithdraw)
@@ -12391,7 +12398,14 @@ theorem rule34a_order_requires_non_disclosure_until_quantum_is_determined
     (h : Rule34AConfidentialityAndWithdrawal a)
     (horder : a.courtOrdersInterimPayment) :
     a.interimPaymentNotDisclosedBeforeQuantumDetermined :=
-  h.1 horder
+  (h.1 horder).2
+
+theorem rule34a_order_must_not_be_pleaded
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AConfidentialityAndWithdrawal a)
+    (horder : a.courtOrdersInterimPayment) :
+    a.interimPaymentOrderNotPleaded :=
+  (h.1 horder).1
 
 theorem rule34a_withdrawal_requires_court_consent_after_payment_or_order
     (a : Rule34AInterimPaymentFacts)
@@ -38065,6 +38079,7 @@ def rule34aReconventionApplicationFixture : Rule34AInterimPaymentFacts :=
     courtDirectsFurtherProcedureOrEarlyTrial := False
     interimPaymentMade := True
     interimPaymentNotDisclosedBeforeQuantumDetermined := True
+    interimPaymentOrderNotPleaded := True
     courtConsentToDiscontinueOrWithdraw := True
     actionDiscontinuedOrClaimWithdrawn := False
     courtOrdersRepaymentVariationDischargeOrContribution := False }
@@ -38164,6 +38179,7 @@ def rule34AInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
     courtDirectsFurtherProcedureOrEarlyTrial := False
     interimPaymentMade := True
     interimPaymentNotDisclosedBeforeQuantumDetermined := True
+    interimPaymentOrderNotPleaded := True
     courtConsentToDiscontinueOrWithdraw := False
     actionDiscontinuedOrClaimWithdrawn := False
     courtOrdersRepaymentVariationDischargeOrContribution := False }
@@ -38495,5 +38511,28 @@ example : ¬ Rule34AFinalAdjustmentCompliant
       anotherDefendantPaysContributionOrIndemnity := True
       recoveryRelatesToClaimOrRemedy := False } := by
   simp [Rule34AFinalAdjustmentCompliant]
+
+
+/-! Rule 34A(7) and (8): directions require an application; an order is
+    neither pleaded nor disclosed before quantum is determined. -/
+
+example : Rule34AFurtherProcedureDirectionPermitted
+    rule34aInterimPaymentEligibleFixture := by
+  simp [Rule34AFurtherProcedureDirectionPermitted,
+    rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AFurtherProcedureDirectionPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       interimPaymentApplicationMade := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AFurtherProcedureDirectionPermitted,
+    rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AConfidentialityAndWithdrawal
+    ({ rule34aInterimPaymentEligibleFixture with
+       interimPaymentOrderNotPleaded := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AConfidentialityAndWithdrawal,
+    rule34aInterimPaymentEligibleFixture]
 
 end SouthAfricanUniformRules
