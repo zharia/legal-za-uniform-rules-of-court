@@ -1,8 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
-**Latest validated Lean code head:** `b6af9f00a57ea86d5faa66442e7d9009f9b46511`; [full Lean build and unfinished-proof/axiom guard passed in run #52982614936](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52982614936). This includes the Rule 25–26 bridge repair, Rule 26–29 integrated batch, and Rule 30/30A plus Rule 31/32 regression suite.
-**Latest completed provenance/site validation:** run #52972591118 passed for 4,113 declarations. The Rule 26–29 batch added 15 named declarations and shifted source lines; the exact 4,128-entry provenance map was regenerated in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`. Fresh Pages/provenance/source/browser validation is in progress.
-**Live declaration inventory:** 4,128 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
+**Latest validated Lean code head:** `08bdd4881ef3757a909c55f495efe80547cae254`; [full Lean build and unfinished-proof/axiom guard passed in run #52993883006](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52993883006). This includes the Rule 37B calendar simplification and preceding integrated Rules 25–37B work. The newer Rule 37A sanctions and Rule 40/41A regression batch is committed in `7adc7b5f9fcc4f118057665d9075067293eac17c`; its Lean validation is pending.
+**Latest completed provenance/site validation:** [Pages, provenance, legal-source/coverage and browser acceptance checks passed in run #52994423227](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52994423227) for the 4,132-declaration inventory at `cfdd76c539fbc363e8688c6d72f2e5d818767062`. The subsequent Rule 37A/40/41A regression batch adds anonymous examples only; the named-declaration inventory remains 4,132. A fresh Pages run for the newest code/docs commits is pending.
+**Live declaration inventory:** 4,132 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document source links. This is traceability metadata, not legal completeness evidence.
 
 
 ## Integrated implementation tranche
@@ -4277,3 +4277,15 @@ The initial Rule 33/34A positive/negative batch passed Lean run #52983373067. Re
 ## Rule 33 signature correction validation — 31 December 2026
 
 The mixed-representation signature correction passed Lean run #52983788596. The intermediate failed commit was due to two stale fixture field names, not a semantic/proof failure; both were migrated before the successful build. The Rule 33 special-case predicate now separately requires signatures for represented parties and personally represented parties. Rule 33/34A remain Partial.
+
+
+## Rule 37A, Rule 40 and Rule 41A integrated regression batch — 31 December 2026
+
+- Added Rule 37A(12)(h)/(16) positive and negative witnesses distinguishing general adverse-cost exposure for non-compliance from de bonis propriis costs, which require conduct unreasonably frustrating case-management objectives.
+- Added Rule 40(1)–(2) eligibility, continuation-notice/formal-objection, and strict R640,000 financial-property boundary witnesses. The financial route separately requires a full affidavit, inability to provide the threshold from earnings within a reasonable time, gratuitous practitioner statements, the advocate's certificate, and registrar fee/process treatment.
+- Added Rule 41A(2) ordinary Form 27 notice and urgent dispensation routes, with negative witnesses for omitted service/Form 27 and non-urgent dispensation.
+- Implementation commits: `8c888634e8c38d84f0ed9f2ff4884edfc3a85533` and corrective fixture commit `7adc7b5f9fcc4f118057665d9075067293eac17c`. Full Lean build pending. No Rule status is promoted.
+
+## Pages/provenance recovery — 31 December 2026
+
+The Pages run #52994100637 failed at declaration provenance because the live source contained two Rule 37A definitions absent from the then-current inventory. Both definitions are now present in the 4,132-entry provenance file. The subsequent full Pages/source/browser run #52994423227 passed, including the provenance check. This is the current validated publication check; the newest Rule 37A/40/41A anonymous examples do not change declaration counts.
