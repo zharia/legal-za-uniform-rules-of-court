@@ -4,14 +4,14 @@
 
 Added eight Lean declarations in ScheduleFormCatalogue.lean. The new bridge joins an existing Rule 26 automatic-bar fact to the two distinct Rule 27 routes: (1) a post-expiry extension/abridgement with an actual expiry-consequence recall/variation/cancellation order, and (2) an actual Rule 27(3) condonation order supported by identified non-compliance and good cause. Four regressions prove both valid relief routes and reject an application without an order and condonation without good cause. The model does not invent an automatic bar-removal effect or decide judicial discretion.
 
-Implementation commit: 88f4be7022be99174691558b20e13feb0b0b7b8b. Full Lean and Pages validation is pending. Rule 26 and Rule 27 remain Partial for their other open source/version, agreed-period, adversarial and practitioner-review gates.
+Implementation code commit: 337fcd1e0e2c950230004937c1942d98bf4ae725. Full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1543](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231780); provenance, legal-source consistency and browser acceptance passed in [Pages run #3144](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231767). Rule 26 and Rule 27 remain Partial for their other open source/version, agreed-period, adversarial and practitioner-review gates.
 
 
 ## 1 January 2027 — Form 17/Form 26 Rule 27(3) condonation bridge batch
 
 Added eight Lean declarations to lean/ScheduleFormCatalogue.lean: two Rule 27 condonation fixtures, two form-specific late-response bridge predicates, and four positive/negative regressions. A late Form 17 respondent reply and a late Form 26 taxation opposition are not treated as automatically cured; each requires actual Rule 27(3) condonation, identified non-compliance and good cause. The positive fixture intentionally has no application notice, reflecting that Rule 27(3) does not state Rule 27(1)'s notice gateway. Negative witnesses reject purported condonation without good cause.
 
-Implementation commit: 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720. Full Lean, provenance, legal-coverage, Pages and browser validation is pending on the resulting main head. The separate Rule 26 automatic-bar integration remains open; these are Form 17/Form 26 late-response routes only. M5 and Rule 27 remain Partial.
+Implementation commit: 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720. The separate Form 17/Form 26 Rule 27(3) bridge passed Lean #1537 and Pages #3126; the broader Rule 26 automatic-bar bridge passed Lean #1543 and Pages #3144. The separate Rule 26 automatic-bar integration remains open; these are Form 17/Form 26 late-response routes only. M5 and Rule 27 remain Partial.
 
 
 ## 1 January 2027 — Rule 54 / Form 16B typed contact supplement batch
