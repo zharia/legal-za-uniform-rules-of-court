@@ -47,6 +47,8 @@
 
 ## Field-schema status
 
+The per-form schema and evidence ledger is now available in [FORM_SCHEMA_COMPLETION_MATRIX.md](FORM_SCHEMA_COMPLETION_MATRIX.md). It identifies the exact existing validation predicates and the remaining source-image/schema limits for each active identifier.
+
 Typed field inventories are now implemented for Forms 1, 2A and 3 from GN R.3397/2023, alongside the existing Form 16B, Form 25 and Form 27 models. Form 2A's 10-day response period and conditional service-address channels are represented. These are selected schemas, not full Schedule validation.
 
 ## Source/version controls
