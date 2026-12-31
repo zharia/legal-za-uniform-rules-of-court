@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4602 declarations across 404 module/section groups; 404 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4611 declarations across 405 module/section groups; 405 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,9 +12,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 620 |
+| lean/ScheduleFormCatalogue.lean | 629 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4602** |
+| **Total** | **4611** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -6234,3 +6234,21 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_auction_to_registration_rejects_transfer_before_reauction (L5493)
 - theorem form21_auction_to_registration_evidence_audit_rejects_missing_reference (L5502)
 - theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidence_audit (L5506)
+
+
+### lean/ScheduleFormCatalogue.lean — Form 17/Form 26 Rule 27(1)–(2) late-extension routes
+
+**Declarations:** 9  
+**Rule/source references:** [Rule 27(1)–(2)](../Uniform-Rules-of-Court.md#L1984-L2005), [Rule 43/Form 17](../Uniform-Rules-of-Court.md#L3856-L3914), and [Rule 70/Form 26](../Uniform-Rules-of-Court.md#L6524-L6700).
+
+**Proof boundary:** a late Form 17 reply or Form 26 opposition is admitted by this route only with an actual court extension/abridgement grant, the Rule 27(1) covered-time-limit/notice/good-cause gateway, an application after expiry, and a compliant Rule 27(2) expiry-consequence order. Separate negative witnesses reject an application without an order and an order without good cause. This is distinct from the Rule 27(3) condonation route; it does not decide judicial discretion or complete all form schemas.
+
+- def rule27FormDeadlineExtensionWithoutGoodCauseFixture (L5523)
+- def Form17Rule43LateReplyExtensionRouteCompliant (L5527)
+- def Form26Rule70LateOppositionExtensionRouteCompliant (L5538)
+- theorem form17_rule43_late_reply_accepts_rule27_late_extension_order (L5548)
+- theorem form26_rule70_late_opposition_accepts_rule27_late_extension_order (L5562)
+- theorem form17_rule43_late_reply_rejects_extension_application_without_order (L5576)
+- theorem form26_rule70_late_opposition_rejects_extension_application_without_order (L5589)
+- theorem form17_rule43_late_reply_rejects_extension_without_good_cause (L5602)
+- theorem form26_rule70_late_opposition_rejects_extension_without_good_cause (L5617)
