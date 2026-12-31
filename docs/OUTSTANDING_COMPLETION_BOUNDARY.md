@@ -2205,3 +2205,8 @@ The Form 21 schema matrix now maps every condition (1–14), the heading, execut
 ### Form 21 source-proof distinction — 31 December 2026
 
 The repository's amendment impact map records Gazette pp. 24–25 as visually image-checked. The earlier Form 21 checklist did not distinguish that page-level inspection from independent line-by-line transcription proof. The source audit and form transcription now make the distinction explicit: visual page inspection is recorded; field/clause/signature/acknowledgement comparison remains open. This does not close the source-proof gate or change Form 21's Partial status.
+
+
+## M6 — verified amendment-row corrections — 31 December 2026
+
+The impact map's instrument rows now agree with its existing primary-source evidence for GN R.1546/1978 (Rule 70(1), Gazette 6120 p. 14) and GN R.2164/1987 (Rule 70(10), Gazette 10958 p. 34; commencement 2 November 1987). The five older tariff source gaps remain unchanged. GN R.773/R.775 1982 operative-page proof and the original GN R.3553/1969 Gazette remain separate open source limitations. No amendment chain is promoted to Complete by this correction.
