@@ -4726,3 +4726,22 @@ Extended the operative date layer rather than leaving the 15-day medical-examina
 The first implementation attempt duplicated an existing Rule 36 resolver and was rejected by Lean as an already-declared name. The duplicate was removed; the existing resolver is reused. The corrected full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1470](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028056422), commit `454896ffc72d3fd368e1cf62803bb0e4eb31d1bd`. The exact 4,447-declaration, eight-module provenance and site checks passed in [Pages run #2911](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028131910), provenance commit `20a32f13b8d02fface684118c8a90b639d44c9f3`.
 
 Remaining Rule 36/37 clocks and all other M2 clause/source gates remain open. Neither Rule nor M2 is Complete.
+
+
+## M2 — Rule 35–36 discovery and expert-evidence date suite — 31 December 2026
+
+Added twelve date-level regressions against the existing named deadline resolvers:
+
+- Rule 35 discovery response: 20 court days, 2 April → 6 May 2026.
+- Rule 35 further-document response: 10 court days, 2 April → 20 April 2026.
+- Rule 36 medical records: 10 court days, 2 April → 20 April 2026.
+- Rule 36 examination-report existence notice: five court days, 2 April → 13 April 2026.
+- Rule 36 joint expert minute: 20 court days, 2 April → 6 May 2026.
+- Rule 36 plaintiff/defendant expert notices: 30/60 court days, 2 April → 20 May / 2 July 2026.
+- Rule 36 plaintiff/defendant expert summaries: 90/120 court days, 2 April → 14 August / 28 September 2026.
+- Rule 36 plan/photo notice and admission: 60/10 court days, 2 April → 2 July / 20 April 2026.
+- Rule 36 medical/property examination report: two months, 2 April → 2 June 2026.
+
+The first CI run (#1471) rejected four expected dates. Inspection of the repository's actual statutory holiday implementation showed that 9 August 2026 is Sunday and 10 August is the observed public holiday; the original hand-calculated fixtures had omitted that observed Monday. The expected dates were corrected to the dates produced by the repository's holiday model. The full eight-module Lean build and unfinished-proof/axiom guard then passed in [run #1472](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028790094), commit `a2cd584d514e6fa6eac90b39fb3a64b986641885`.
+
+This closes selected Rule 35/36 date examples, not all subrules or source/version proof. Rule 35's trial-particulars and original-document notice cut-offs, Rule 36's remaining exceptions/expenses/property-dispute routes, and the complete clause-level audit remain open.
