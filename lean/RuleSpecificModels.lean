@@ -10094,6 +10094,28 @@ example : ¬ Rule26Rule25AutomaticBar
   simp [Rule26Rule25AutomaticBar, Rule26Rule25DeadlineElapsed,
     Rule25CourtDaysElapsed, rule26Rule25BarFixture] <;> native_decide
 
+def rule26BarFactsFromRule25Fixture : Rule26BarFacts where
+  pleadingIsReplicationOrSubsequent := True
+  replicationOrSubsequentDeadlineExpired := True
+  replicationOrSubsequentDeliveredInTime := False
+  otherPleadingDeadlineExpired := False
+  barNoticeServed := False
+  barNoticeDate := { year := 2027, month := 2, day := 1 }
+  barAssessmentDate := { year := 2027, month := 2, day := 23 }
+  agreedFurtherPeriod := False
+  agreedFurtherPeriodExpired := False
+  pleadingDeliveredWithinNoticePeriodOrAgreement := False
+
+example : Rule26AutomaticBar rule26BarFactsFromRule25Fixture := by
+  apply rule26_rule25_clock_bar_enters_rule26_ipso_facto_branch
+    rule26Rule25BarFixture rule26BarFactsFromRule25Fixture
+  · simp [Rule26Rule25AutomaticBar, Rule26Rule25DeadlineElapsed,
+      Rule25CourtDaysElapsed, rule26Rule25BarFixture]
+  · simp [rule26BarFactsFromRule25Fixture]
+  · simp [rule26BarFactsFromRule25Fixture, Rule26Rule25DeadlineElapsed,
+      Rule25CourtDaysElapsed, rule26Rule25BarFixture]
+  · simp [rule26BarFactsFromRule25Fixture, rule26Rule25BarFixture]
+
 structure Rule27ExtensionApplication where
   partiesAgreeToTimeRelief : Prop
   timeLimitWithinRuleOrCourtOrderScope : Prop
@@ -10692,6 +10714,37 @@ def rule29BareJoinderClosureFixture : Rule29PleadingsClosureFacts where
   registrarNotificationDate := { year := 2027, month := 2, day := 1 }
   trialSetDownNoticeDeliveryDate := { year := 2027, month := 2, day := 1 }
   applicantDeliversTrialSetDownNoticeToAllParties := False
+
+def rule29Rule25BarClosureFixture : Rule29PleadingsClosureFacts where
+  partiesJoinedIssue := False
+  noNewMatterAlleged := False
+  noFurtherPleadingDeliveredAfterJoinder := False
+  lastDayAllowedForFurtherPleadingHasElapsed := True
+  furtherPleadingNotFiled := True
+  writtenAgreementThatPleadingsClosed := False
+  writtenAgreementFiledWithRegistrar := False
+  partiesUnableToAgreeOnClosure := False
+  partyAppliesForClosureOrder := False
+  courtDeclaresPleadingsClosed := False
+  trialDateAllocatedByRegistrar := False
+  registrarInformsAllParties := False
+  partyAppliedForTrialDate := False
+  registrarNotificationDate := { year := 2027, month := 2, day := 1 }
+  trialSetDownNoticeDeliveryDate := { year := 2027, month := 2, day := 1 }
+  applicantDeliversTrialSetDownNoticeToAllParties := False
+
+example : Rule29Rule25BarClosureCompliant
+    rule29Rule25BarClosureFixture rule26Rule25BarFixture := by
+  intro hbar
+  simp [rule29Rule25BarClosureFixture]
+
+example : Rule29PleadingsClosed rule29Rule25BarClosureFixture := by
+  apply rule29_rule25_automatic_bar_closes_pleadings
+    rule29Rule25BarClosureFixture rule26Rule25BarFixture
+  · intro hbar
+    simp [rule29Rule25BarClosureFixture]
+  · simp [Rule26Rule25AutomaticBar, Rule26Rule25DeadlineElapsed,
+      Rule25CourtDaysElapsed, rule26Rule25BarFixture] <;> native_decide
 
 example : Rule25Rule29BareJoinderCompliant
     rule25BareJoinderFixture rule29BareJoinderClosureFixture := by
