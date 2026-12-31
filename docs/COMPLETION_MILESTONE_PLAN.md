@@ -202,3 +202,8 @@ The model does not resolve service-date arithmetic, calendar-day/court-day treat
 The Form 26 model now uses Rule 1's default court-day unit for unqualified "days" and Rule 70(3B)(b)'s express 16 December–15 January exclusion for both the inspection and opposition periods. The explicit Rule 70 year-end date set is combined with the South African court-day/public-holiday calendar. Regression examples resolve a 10 December 2026 notice to an inspection expiry of 26 January 2027 and a subsequent opposition expiry of 9 February 2027. The Form 26 crosswalk now identifies Rule 70(3B); Form 27 remains associated with Rule 41A.
 
 This corrects the earlier milestone note that date computation was open. Court-ordered variation and condonation remain outside this model. The new Lean build is pending.
+
+
+## Form 26 Rule 70(3B) date-resolver verification
+
+The Rule 1/Rule 70(3B)(b) date resolver passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The 10 December 2026 receipt and sequential expiry examples are kernel-checked. The final provenance/site rerun after line-map correction is pending.
