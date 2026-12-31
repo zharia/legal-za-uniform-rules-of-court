@@ -3374,14 +3374,6 @@ def rule36ExaminationObjectionExpiry (noticeDate : GregorianDate) :
   resolveSouthAfricanDeadlineExpiry rule36ExaminationObjectionDeadlineSpecification
     noticeDate 20 .nextCourtDay 5
 
-def rule36MedicalExaminationNoticeDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 36 2 15
-    "date the medical examination notice is delivered"
-
-def rule36MedicalExaminationEarliestDate (noticeDate : GregorianDate) :
-    Option GregorianDate :=
-  resolveSouthAfricanDeadlineExpiry rule36MedicalExaminationNoticeDeadlineSpecification
-    noticeDate 40 .nextCourtDay 10
 
 def rule36MedicalRecordsDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 36 4 10
