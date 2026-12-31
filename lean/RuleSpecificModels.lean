@@ -8748,6 +8748,113 @@ def Rule23StrikeOutNormativeForce : NormativeForce := .discretionary
 theorem rule23_strike_out_power_is_discretionary :
     Rule23StrikeOutNormativeForce = .discretionary := rfl
 
+def rule23ExceptionFixture : Rule23ExceptionOrStrikeOut where
+  pleadingVagueOrEmbarrassing := True
+  pleadingLacksNecessaryAverments := False
+  pleadingContainsScandalousVexatiousOrIrrelevantMatter := False
+  withinPeriodForSubsequentPleading := True
+  pleadingReceiptDate := { year := 2027, month := 2, day := 1 }
+  vaguenessNoticeDeliveryDate := { year := 2027, month := 2, day := 15 }
+  vaguenessReplyDueDate := { year := 2027, month := 3, day := 8 }
+  vaguenessReplyReceiptDate := { year := 2027, month := 3, day := 8 }
+  exceptionDelivered := True
+  exceptionDeliveryDate := { year := 2027, month := 3, day := 22 }
+  exceptionSetDownDate := { year := 2027, month := 4, day := 15 }
+  replyToVaguenessNoticeReceived := True
+  strikeOutApplicationMade := False
+  strikeOutNoticeDeliveryDate := { year := 2027, month := 2, day := 15 }
+  strikeOutRemovalDeadlineDate := { year := 2027, month := 3, day := 8 }
+  rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 8 }
+  strikeOutSetDownDate := { year := 2027, month := 3, day := 15 }
+  noPleadingOverRequired := True
+  prejudiceIfMatterNotStruck := True
+  groundsClearlyAndConciselyStated := True
+
+def rule23StrikeOutFixture : Rule23ExceptionOrStrikeOut :=
+  { rule23ExceptionFixture with
+    pleadingVagueOrEmbarrassing := False
+    pleadingContainsScandalousVexatiousOrIrrelevantMatter := True
+    strikeOutApplicationMade := True }
+
+example : Rule23VaguenessNoticeCompliant rule23ExceptionFixture := by
+  native_decide
+
+example : Rule23ExceptionCompliant rule23ExceptionFixture := by
+  native_decide
+
+example : ¬ Rule23VaguenessNoticeCompliant
+    { rule23ExceptionFixture with
+      vaguenessNoticeDeliveryDate := { year := 2027, month := 2, day := 16 } } := by
+  native_decide
+
+example : ¬ Rule23VaguenessNoticeCompliant
+    { rule23ExceptionFixture with
+      vaguenessReplyDueDate := { year := 2027, month := 3, day := 9 } } := by
+  native_decide
+
+example : ¬ Rule23ExceptionCompliant
+    { rule23ExceptionFixture with
+      pleadingVagueOrEmbarrassing := False
+      pleadingLacksNecessaryAverments := False } := by
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, rule23ExceptionFixture]
+
+example : ¬ Rule23ExceptionCompliant
+    { rule23ExceptionFixture with
+      withinPeriodForSubsequentPleading := False } := by
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
+    Rule23ExceptionTimingCompliant, rule23ExceptionFixture]
+
+example : ¬ Rule23ExceptionCompliant
+    { rule23ExceptionFixture with
+      exceptionDeliveryDate := { year := 2027, month := 3, day := 23 } } := by
+  native_decide
+
+example : Rule23ExceptionCompliant
+    { rule23ExceptionFixture with
+      replyToVaguenessNoticeReceived := False
+      exceptionDeliveryDate := { year := 2027, month := 3, day := 31 }
+      exceptionSetDownDate := { year := 2027, month := 4, day := 21 } } := by
+  native_decide
+
+example : ¬ Rule23ExceptionCompliant
+    { rule23ExceptionFixture with
+      exceptionSetDownDate := { year := 2027, month := 4, day := 16 } } := by
+  native_decide
+
+example : Rule23PleadingOverNotRequired rule23ExceptionFixture := by
+  simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture]
+
+example : ¬ Rule23PleadingOverNotRequired
+    { rule23ExceptionFixture with noPleadingOverRequired := False } := by
+  simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture]
+
+example : Rule23StrikeOutCompliant rule23StrikeOutFixture := by
+  native_decide
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23StrikeOutFixture with prejudiceIfMatterNotStruck := False } := by
+  native_decide
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23StrikeOutFixture with strikeOutApplicationMade := False } := by
+  simp [Rule23StrikeOutCompliant, rule23StrikeOutFixture]
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23StrikeOutFixture with
+      strikeOutNoticeDeliveryDate := { year := 2027, month := 2, day := 16 } } := by
+  native_decide
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23StrikeOutFixture with
+      strikeOutRemovalDeadlineDate := { year := 2027, month := 3, day := 9 } } := by
+  native_decide
+
+example : ¬ Rule23StrikeOutCompliant
+    { rule23StrikeOutFixture with
+      strikeOutSetDownDate := { year := 2027, month := 3, day := 16 } } := by
+  native_decide
+
 example : Rule23WithinCourtDays 1 10
     { year := 2027, month := 2, day := 1 }
     { year := 2027, month := 2, day := 15 } = true := by
