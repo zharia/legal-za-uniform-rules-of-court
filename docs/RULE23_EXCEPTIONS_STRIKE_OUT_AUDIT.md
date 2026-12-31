@@ -42,10 +42,10 @@ Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2
 - [x] Add separate 10/11 and 15/16 boundary tests for both exception timing branches and for the 15-day exception set-down window.
 - [x] Add month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for the ordinary and pleading-delivery Rule 23 clocks.
 - [x] Add negative witnesses for exception grounds, subsequent-pleading period, notice, removal opportunity, reply/no-reply branch, set-down condition, prejudice and no-pleading-over trigger.
-- [ ] Validate the Rule 6(5)(f) trigger only against the corresponding Rule 6 text already present in the repository source documentation.
+- [x] Validate the Rule 6(5)(f) trigger against the corresponding Rule 6 text and existing Rule 6 expiry functions in the repository source documentation.
 - [ ] Verify shared holiday inputs only against source material directly indexed in the repository's source documentation.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
-- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+- [ ] Complete the latest integrated Lean run for the additional cross-year and alternative-ground witnesses; regenerate exact provenance line references and pass Pages/source-consistency/browser checks for the latest code head.
 
 **Source-proof disposition:** Rule 23 and Rule 1 transcriptions and their inline annotations have been reviewed. Rule 23 remains **Partial** pending the listed adversarial, calendar and version-proof work.
 
@@ -75,3 +75,6 @@ Added month-end boundary pairs for 10- and 15-court-day ordinary periods, leap-y
 ## Rule 6(5)(f) trigger and mandatory notice integration — 31 December 2026
 
 The Rule 23(2) five-court-day clock no longer trusts an unconstrained trigger date. `Rule6ReplyOrExpiryTriggerCompliant` checks three mutually exclusive procedural routes: no answering affidavit (use the Rule 6 answering-affidavit expiry), answering affidavit plus replying affidavit (use the actual reply delivery date), or answering affidavit without reply (use the Rule 6 replying-affidavit expiry). The Rule 6 expiry functions supply the seasonal exclusion. Regression fixtures cover all three routes and reject dates that do not match the relevant Rule 6 event. The strike-out predicate now also requires delivery of the 10-day notice. Separately, `Rule23ExceptionCompliant` now includes `Rule23VaguenessNoticeCompliant`, and the vague-pleading route requires actual notice delivery; a negative integrated witness rejects a vague exception without that notice. Source basis: Rule 1 definition of court day (lines 332–334), Rule 6(5)(d)–(f) (lines 900–930), and Rule 23(1)–(4) (lines 1870–1908). Lean validation pending for commit `81bd63de1493337996bac14a1197932b8a95f62c` (run #52971434150).
+
+
+**Latest integrated validation:** the Rule 6 trigger derivation, mandatory notice delivery and integrated exception prerequisite passed Lean run #52971922796 on commit `6c58668a6dc8c3dca4a2380035cf5d5774990656`. The additional non-vague/no-notice and cross-year Rule 6 trigger witnesses are in candidate commit `a0a0cf85c27caba3c91268903015c160fc6c4cbe`; run #52972268793 is in progress.
