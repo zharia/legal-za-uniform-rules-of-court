@@ -362,6 +362,10 @@ for theorem in (
     "form8_alleged_partner_notice_rejects_wrong_notice_period",
     "form8_alleged_partner_notice_rejects_invalid_service_address",
     "form8_alleged_partner_notice_rejects_missing_consequence_warning",
+    "second_schedule_form_d_accepts_complete_ownership_certificate",
+    "second_schedule_form_d_rejects_missing_encumbrance_account",
+    "second_schedule_form_d_rejects_missing_deed_registration_details",
+    "second_schedule_form_d_rejects_missing_group_areas_status",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
