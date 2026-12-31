@@ -43,3 +43,8 @@ Rule 26 is recorded as substituted by GNR 2164 (G. 10958, effective 2 October 19
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
 
 **Source-proof disposition:** Rule 26 and Rule 1 transcriptions and the inline substitution annotation have been reviewed. Rule 26 remains **Partial** pending the listed cross-rule, agreement and source/version proof.
+
+
+## Agreed further-period bar route — 31 December 2026
+
+The Rule 26 agreed-further-period route is being strengthened with an explicit theorem and positive/negative witnesses: where the other-pleading notice route relies on an agreed further period, the bar requires that period to have expired and that the pleading was not delivered within it. The expiry itself remains a supplied proposition because the Rule does not prescribe a uniform duration. Implementation commit `9a7a364141ec0cb8a1342ed36968af59016a741a` is awaiting full Lean run #52956345593; no validation claim is made until that run passes.
