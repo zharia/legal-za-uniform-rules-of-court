@@ -36331,31 +36331,19 @@ example : ¬ ValidRule37AConferenceJudgeEngagement
 /-! Rule 37A(15): the case-management judge and trial judge are distinct
     unless the parties agree in writing that they may be the same person. -/
 
-structure Rule37AJudgeSeparation where
-  caseManagementJudgeId : Nat
-  trialJudgeId : Nat
-  partiesAgreeInWritingToSameJudge : Prop
-
-def Rule37AJudgeSeparationCompliant (j : Rule37AJudgeSeparation) : Prop :=
-  j.caseManagementJudgeId ≠ j.trialJudgeId ∨
-    j.partiesAgreeInWritingToSameJudge
-
-example : Rule37AJudgeSeparationCompliant
-    { caseManagementJudgeId := 12
-      trialJudgeId := 13
+example : ValidRule37AJudgeSeparation
+    { caseManagementJudgeIsTrialJudge := False
       partiesAgreeInWritingToSameJudge := False } := by
-  simp [Rule37AJudgeSeparationCompliant]
+  simp [ValidRule37AJudgeSeparation]
 
-example : Rule37AJudgeSeparationCompliant
-    { caseManagementJudgeId := 12
-      trialJudgeId := 12
+example : ValidRule37AJudgeSeparation
+    { caseManagementJudgeIsTrialJudge := True
       partiesAgreeInWritingToSameJudge := True } := by
-  simp [Rule37AJudgeSeparationCompliant]
+  simp [ValidRule37AJudgeSeparation]
 
-example : ¬ Rule37AJudgeSeparationCompliant
-    { caseManagementJudgeId := 12
-      trialJudgeId := 12
+example : ¬ ValidRule37AJudgeSeparation
+    { caseManagementJudgeIsTrialJudge := True
       partiesAgreeInWritingToSameJudge := False } := by
-  simp [Rule37AJudgeSeparationCompliant]
+  simp [ValidRule37AJudgeSeparation]
 
 end SouthAfricanUniformRules
