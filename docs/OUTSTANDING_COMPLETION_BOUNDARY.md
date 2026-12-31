@@ -45,7 +45,7 @@ All affected Rules remain **Partial**. No Rule is promoted to Complete by these 
 - Executable Lean models and meaningful positive/negative/boundary tests are the golden path. Documentation supports implementation; it does not replace it.
 - The source corpus is restricted to material already included directly in the repository's Uniform Rules source documentation. See [UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md](UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md). Do not introduce or rely on outside judgments, commentary, legislation, directives, search results or other sources. Missing material remains an explicit source gap.
 - A source gap blocks only the affected proposition/version. Continue unrelated Rules in the same batch.
-- M0–M4 remain in progress; M5–M9 remain outstanding. A1–A8 remain gated until the initial candidate is frozen. See [COMPLETION_MILESTONE_PLAN.md](COMPLETION_MILESTONE_PLAN.md).
+- M0–M4 remain In progress; M5–M8 are Partial (substantive work exists but their exit gates remain open); M9 is Not started. A1–A8 remain Blocked until the M9 candidate is frozen. See [COMPLETION_MILESTONE_PLAN.md](COMPLETION_MILESTONE_PLAN.md).
 
 **Next action:** continue with the next coherent multi-Rule Lean implementation batch, update its semantic/source registers, run the integrated build and configured guards, repair any failures, and record the exact validated commit. Do not stop after one Rule or one small patch.
 
