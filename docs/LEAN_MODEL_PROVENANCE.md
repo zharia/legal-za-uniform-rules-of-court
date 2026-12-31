@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4572 declarations across 402 module/section groups; 402 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4580 declarations across 403 module/section groups; 403 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,9 +12,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 590 |
+| lean/ScheduleFormCatalogue.lean | 598 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4572** |
+| **Total** | **4580** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -6186,3 +6186,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form17_rule43_late_reply_without_good_cause_is_not_condoned (L5186)
 - theorem form26_rule70_late_opposition_requires_and_accepts_rule27_condonation (L5197)
 - theorem form26_rule70_late_opposition_without_good_cause_is_not_condoned (L5207)
+
+
+### lean/ScheduleFormCatalogue.lean — Rule 26 automatic bar / Rule 27 relief integration
+
+**Declarations:** 8  
+**Rule/source references:** [Rule 26](../Uniform-Rules-of-Court.md#L1970-L1983), [Rule 27](../Uniform-Rules-of-Court.md#L1984-L2005), and the existing Rule 25 deadline-to-Rule 26 bar bridge in RuleSpecificModels.
+
+**Proof boundary:** the bridge requires an existing Rule 26 bar and a compliant Rule 27 remedy. The Rule 27(2) route requires a late extension/abridgement order and an actual recall/variation/cancellation of expiry consequences; the Rule 27(3) route requires actual condonation, identified non-compliance and good cause. The negative witnesses show that an application alone does not lift the bar and that condonation without good cause is invalid. It does not invent an independent automatic removal mechanism or decide the court's discretion.
+
+- def rule26BarRule27LateExtensionFixture (L5227)
+- def rule26BarRule27ApplicationOnlyFixture (L5235)
+- def Rule26BarRule27ReliefCompliant (L5240)
+- def Rule26BarLiftedByRule27Relief (L5252)
+- theorem rule26_bar_rule27_late_extension_and_expiry_order_lift_bar (L5260)
+- theorem rule26_bar_rule27_condonation_order_lifts_bar (L5274)
+- theorem rule26_bar_rule27_application_alone_does_not_lift_bar (L5288)
+- theorem rule26_bar_rule27_condonation_without_good_cause_does_not_lift_bar (L5302)
