@@ -4443,3 +4443,12 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - The predicates are document-completion checks, not statutory eligibility determinations or a complete model of the surrounding procedural Rules. Statutory text remains opaque where not included in the permitted source corpus.
 - The full Lean build and unfinished-proof/axiom guard passed for the Form 2B/2C code commit in [run #1437](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53009556549). The Form 9/10 code commit passed in [run #1438](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53009983533). Pages provenance checks exposed stale declaration totals; the inventory and module total were corrected to 4,185 / 229 and a fresh Pages run is pending.
 - Next: Forms 2 and 2(A), then discovery/subpoena forms. Full image proof and complete type/requiredness schemas remain open.
+
+
+## M5 — notice-of-motion forms batch: Forms 2 and 2(A) — 31 December 2026
+
+- Added document-completion predicates for current Forms 2 and 2(A) from GN R.3/2016.
+- Form 2 checks division/applicant, hearing date, at least one order term, supporting affidavit and attorney/date details.
+- Form 2(A) checks the applicant/respondent, relief and supporting affidavit or required petition, both Rule 6(5)(b) address requirements, opposition deadline, the printed 15-day answering-affidavit period, unopposed hearing details and respondent/registrar service particulars.
+- The model names Form 2(A) distinctly from Form 2A (the Rule 46A application). Added eight positive/negative regression theorems, provenance entries and CI theorem-presence guards.
+- Next tranche: discovery/subpoena forms. Complete schemas and page-image proof remain outstanding.
