@@ -4685,3 +4685,8 @@ The later source-audit pass completed full field-by-field visual comparison of c
 A source-to-model review found that the earlier Form 26 event model stopped at sequencing and did not yet resolve the periods. The supplied Rules transcription establishes two further controlling facts: Rule 1's default unit for an unqualified period expressed in days is court days; Rule 70(3B)(b) excludes 16 December through 15 January, inclusive, from both the inspection and opposition periods. The Form 26 crosswalk was also corrected: Form 26 is the Rule 70(3B) taxation notice; Form 27 is the Rule 41A mediation notice.
 
 Added a date resolver that applies the Rule 1 court-day calendar, public holidays and the Rule 70 year-end exclusion. Regression examples assert that notice received on 10 December 2026 expires for inspection on 26 January 2027, and the subsequent opposition period expires on 9 February 2027. The model remains bounded to a one-year exclusion-date set and does not model court-ordered variation or condonation. **Lean validation is pending; no pass is claimed yet.**
+
+
+## Form 26 Rule 70(3B) date resolver — verification result
+
+The corrected date resolver compiled in the full eight-module Lean build and passed the unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083), commit 436603f32542ed72872c4b746f58491b8cf51dfd. The two date examples, Rule 1 court-day selection and year-end exclusion boundary regressions are therefore kernel-checked. The exact provenance line map was corrected after Pages validation identified two stale line references; the final Pages/provenance rerun is pending.
