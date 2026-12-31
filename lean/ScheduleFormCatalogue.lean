@@ -5324,4 +5324,186 @@ theorem rule26_bar_rule27_condonation_without_good_cause_does_not_lift_bar :
     Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
 
 
+/-! ## Form 21 — typed chronology and evidence-reference audit
+
+The Rule 46(11) cancellation route is chronology-sensitive: the sheriff's
+report and due notice to the purchaser precede judicial cancellation; a
+re-auction follows cancellation; and transfer after cancellation follows
+the re-auction. The event records below carry typed dates and evidence
+references. Evidence-reference completeness is a separate audit-quality
+predicate, not an additional legal precondition.
+-/
+
+inductive Form21AuctionToRegistrationEvent2024 where
+  | sheriffReportFiled
+  | purchaserNoticeServed
+  | judgeCancellationOrder
+  | propertyReauctioned
+  | transferRegistered
+  deriving DecidableEq, Repr
+
+structure Form21AuctionToRegistrationEventRecord2024 where
+  event : Form21AuctionToRegistrationEvent2024
+  eventDate : GregorianDate
+  evidenceReference : String
+  deriving DecidableEq, Repr
+
+def Form21GregorianDateBefore
+    (earlier later : GregorianDate) : Bool :=
+  decide (earlier.year < later.year) ||
+    (decide (earlier.year = later.year) &&
+      (decide (earlier.month < later.month) ||
+        (decide (earlier.month = later.month) &&
+          decide (earlier.day < later.day))))
+
+def Form21FindAuctionEventRecord
+    (records : List Form21AuctionToRegistrationEventRecord2024)
+    (target : Form21AuctionToRegistrationEvent2024) :
+    Option Form21AuctionToRegistrationEventRecord2024 :=
+  match records with
+  | [] => none
+  | record :: rest =>
+      if record.event = target then some record
+      else Form21FindAuctionEventRecord rest target
+
+def Form21AuctionEventOccursBefore
+    (records : List Form21AuctionToRegistrationEventRecord2024)
+    (first second : Form21AuctionToRegistrationEvent2024) : Bool :=
+  match records with
+  | [] => false
+  | record :: rest =>
+      if record.event = first then
+        match Form21FindAuctionEventRecord rest second with
+        | none => false
+        | some later => Form21GregorianDateBefore record.eventDate later.eventDate
+      else if record.event = second then false
+      else Form21AuctionEventOccursBefore rest first second
+
+def Form21AuctionEventEvidenceAuditComplete
+    (records : List Form21AuctionToRegistrationEventRecord2024) : Bool :=
+  match records with
+  | [] => true
+  | record :: rest =>
+      decide (record.evidenceReference.length > 0) &&
+        Form21AuctionEventEvidenceAuditComplete rest
+
+def ValidForm21AuctionToRegistrationChronology2024
+    (workflow : Form21AuctionToRegistrationWorkflow2024)
+    (records : List Form21AuctionToRegistrationEventRecord2024) : Bool :=
+  ValidForm21AuctionToRegistrationWorkflow2024 workflow &&
+  (!workflow.defaultRemedy.judgeCancelsSale ||
+    (Form21AuctionEventOccursBefore records
+      .sheriffReportFiled .judgeCancellationOrder &&
+     Form21AuctionEventOccursBefore records
+      .purchaserNoticeServed .judgeCancellationOrder)) &&
+  (!workflow.defaultRemedy.judgeCancelsSale ||
+    !workflow.defaultRemedy.propertyReauctioned ||
+    Form21AuctionEventOccursBefore records
+      .judgeCancellationOrder .propertyReauctioned) &&
+  (!workflow.defaultRemedy.judgeCancelsSale ||
+    !workflow.transferTerms.transferPassed ||
+    (Form21AuctionEventOccursBefore records
+      .judgeCancellationOrder .propertyReauctioned &&
+     Form21AuctionEventOccursBefore records
+      .propertyReauctioned .transferRegistered))
+
+def Form21AuctionToRegistrationAuditComplete
+    (workflow : Form21AuctionToRegistrationWorkflow2024)
+    (records : List Form21AuctionToRegistrationEventRecord2024) : Bool :=
+  ValidForm21AuctionToRegistrationChronology2024 workflow records &&
+    Form21AuctionEventEvidenceAuditComplete records
+
+def form21CancelledReauctionedWorkflowFixture :
+    Form21AuctionToRegistrationWorkflow2024 :=
+  { form21AuctionToRegistrationCompleteFixture with
+    defaultRemedy :=
+      { purchaserDefaultOccurred := true
+        sheriffWrittenReportFiled := true
+        purchaserGivenDueNotice := true
+        judgeCancelsSale := true
+        propertyReauctioned := true
+        aggrievedCreditorApplied := false
+        purchaserGivenWrittenLossNotice := false
+        judgeGrantsLossRecoveryJudgment := false } }
+
+def form21CancelledReauctionEventRecordsFixture :
+    List Form21AuctionToRegistrationEventRecord2024 :=
+  [ { event := .sheriffReportFiled
+      eventDate := { year := 2026, month := 12, day := 1 }
+      evidenceReference := "fixture:sheriff-report" }
+    , { event := .purchaserNoticeServed
+        eventDate := { year := 2026, month := 12, day := 2 }
+        evidenceReference := "fixture:purchaser-notice" }
+    , { event := .judgeCancellationOrder
+        eventDate := { year := 2026, month := 12, day := 3 }
+        evidenceReference := "fixture:cancellation-order" }
+    , { event := .propertyReauctioned
+        eventDate := { year := 2026, month := 12, day := 4 }
+        evidenceReference := "fixture:reauction-record" }
+    , { event := .transferRegistered
+        eventDate := { year := 2026, month := 12, day := 5 }
+        evidenceReference := "fixture:transfer-record" } ]
+
+def form21CancelledReauctionMissingEvidenceFixture :
+    List Form21AuctionToRegistrationEventRecord2024 :=
+  [ { event := .sheriffReportFiled
+      eventDate := { year := 2026, month := 12, day := 1 }
+      evidenceReference := "" }
+    , { event := .purchaserNoticeServed
+        eventDate := { year := 2026, month := 12, day := 2 }
+        evidenceReference := "fixture:purchaser-notice" }
+    , { event := .judgeCancellationOrder
+        eventDate := { year := 2026, month := 12, day := 3 }
+        evidenceReference := "fixture:cancellation-order" }
+    , { event := .propertyReauctioned
+        eventDate := { year := 2026, month := 12, day := 4 }
+        evidenceReference := "fixture:reauction-record" }
+    , { event := .transferRegistered
+        eventDate := { year := 2026, month := 12, day := 5 }
+        evidenceReference := "fixture:transfer-record" } ]
+
+theorem form21_auction_to_registration_accepts_chronology_and_evidence_log :
+    Form21AuctionToRegistrationAuditComplete
+      form21CancelledReauctionedWorkflowFixture
+      form21CancelledReauctionEventRecordsFixture = true := by decide
+
+theorem form21_auction_to_registration_rejects_notice_after_cancellation :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21CancelledReauctionedWorkflowFixture
+      [form21CancelledReauctionEventRecordsFixture[0]!,
+       form21CancelledReauctionEventRecordsFixture[2]!,
+       form21CancelledReauctionEventRecordsFixture[1]!,
+       form21CancelledReauctionEventRecordsFixture[3]!,
+       form21CancelledReauctionEventRecordsFixture[4]!] = false := by decide
+
+theorem form21_auction_to_registration_rejects_reauction_before_cancellation :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21CancelledReauctionedWorkflowFixture
+      [form21CancelledReauctionEventRecordsFixture[0]!,
+       form21CancelledReauctionEventRecordsFixture[1]!,
+       form21CancelledReauctionEventRecordsFixture[3]!,
+       form21CancelledReauctionEventRecordsFixture[2]!,
+       form21CancelledReauctionEventRecordsFixture[4]!] = false := by decide
+
+theorem form21_auction_to_registration_rejects_transfer_before_reauction :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21CancelledReauctionedWorkflowFixture
+      [form21CancelledReauctionEventRecordsFixture[0]!,
+       form21CancelledReauctionEventRecordsFixture[1]!,
+       form21CancelledReauctionEventRecordsFixture[2]!,
+       form21CancelledReauctionEventRecordsFixture[4]!,
+       form21CancelledReauctionEventRecordsFixture[3]!] = false := by decide
+
+theorem form21_auction_to_registration_evidence_audit_rejects_missing_reference :
+    Form21AuctionEventEvidenceAuditComplete
+      form21CancelledReauctionMissingEvidenceFixture = false := by decide
+
+theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidence_audit :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21CancelledReauctionedWorkflowFixture
+      form21CancelledReauctionMissingEvidenceFixture = true ∧
+    Form21AuctionEventEvidenceAuditComplete
+      form21CancelledReauctionMissingEvidenceFixture = false := by decide
+
+
 end SouthAfricanUniformRules
