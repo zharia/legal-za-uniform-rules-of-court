@@ -4558,3 +4558,12 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - The source audit and working transcription now distinguish page-level visual inspection from independent line-by-line field/clause/signature/acknowledgement proof. The latter remains open; no facsimile or full proofreading claim is made.
 - The schema matrix and M5 milestone plan use the same distinction. Form 21 remains Partial for schema coverage and source transcription proof.
 - Documentation-only changes; no Lean declarations changed. The pages checks for the earlier Form 21 clause-map and matrix changes passed in #2754, #2757 and #2759. Validation of the latest source-proof reconciliation commits is pending in #2762–#2765.
+
+
+## M6 — amendment-impact status reconciliation — 31 December 2026
+
+- Audited the instrument rows against the existing primary-source findings already recorded in the amendment map's source notes.
+- Corrected GN R.1546/1978: the row now records the verified Rule 70(1) substitution of “100” for “50” from Gazette 6120, 28 July 1978, p. 14, rather than leaving it labelled as AfricanLII-only.
+- Corrected GN R.2164/1987: the row now records Gazette 10958, 2 October 1987, p. 34, clause 42 (Rule 70(10), 35% uplift excluding Section I) and clause 43(2) commencement on 2 November 1987, rather than the stale generic source-annotation label.
+- The five older tariff source gaps remain GN R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985. The separate GN R.773/R.775 1982 page-image/transcription gap and GN R.3553/1969 original-Gazette gap remain explicit; no gap has been closed by a later recital.
+- Documentation-only correction; no Lean code changed. Pages validation is pending for the latest source-row commit and subsequent progress updates.
