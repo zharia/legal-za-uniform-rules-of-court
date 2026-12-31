@@ -48,3 +48,8 @@ Rule 23(1) carries inline amendment/substitution annotations for GNR 2164, GNR 2
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
 
 **Source-proof disposition:** Rule 23 and Rule 1 transcriptions and their inline annotations have been reviewed. Rule 23 remains **Partial** pending the listed adversarial, calendar and version-proof work.
+
+
+## Cross-year clock separation — 31 December 2026
+
+Added cross-year boundary witnesses distinguishing Rule 23's ordinary notice/set-down clock from its exception-delivery pleading clock. The ordinary 15-court-day period runs through the December/January holidays without Rule 26's seasonal pause; the exception-delivery 15-court-day period pauses from 16 December through 15 January and resumes thereafter. The positive/negative boundary pairs passed in full Lean run #52955329253.
