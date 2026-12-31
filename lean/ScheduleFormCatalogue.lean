@@ -2634,4 +2634,109 @@ theorem form20_immovable_attachment_writ_rejects_missing_property_description :
       { form20ImmovableAttachmentWritCompleteFixture with
         immovablePropertyDescriptionCompleted := false } = false := by decide
 
+
+/-! ## Immovable-execution notice forms 20A and 21A
+
+These predicates check the printed notice and supporting-document fields in
+GN R.1272/2017. They do not determine whether the underlying Rule 46
+preconditions for attachment or cancellation have been satisfied. -/
+
+structure Form20ANoticeOfAttachmentCompletion2026 where
+  executionCreditorAndJudgmentDebtorIdentified : Bool
+  sheriffRecipientIdentified : Bool
+  attachedInventoryPresent : Bool
+  warrantAndJudicialAttachmentStatementCompleted : Bool
+  amountAndCostsCompleted : Bool
+  rule46EightAThreeTwentyFiveDayNoticeIncluded : Bool
+  executionCreditorConditionsPreparationStatementIncluded : Bool
+  dateAndSheriffSignatureCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm20ANoticeOfAttachmentCompletion2026
+    (a : Form20ANoticeOfAttachmentCompletion2026) : Bool :=
+  a.executionCreditorAndJudgmentDebtorIdentified &&
+  a.sheriffRecipientIdentified &&
+  a.attachedInventoryPresent &&
+  a.warrantAndJudicialAttachmentStatementCompleted &&
+  a.amountAndCostsCompleted &&
+  a.rule46EightAThreeTwentyFiveDayNoticeIncluded &&
+  a.executionCreditorConditionsPreparationStatementIncluded &&
+  a.dateAndSheriffSignatureCompleted
+
+def form20ANoticeOfAttachmentCompleteFixture : Form20ANoticeOfAttachmentCompletion2026 :=
+  { executionCreditorAndJudgmentDebtorIdentified := true
+    sheriffRecipientIdentified := true
+    attachedInventoryPresent := true
+    warrantAndJudicialAttachmentStatementCompleted := true
+    amountAndCostsCompleted := true
+    rule46EightAThreeTwentyFiveDayNoticeIncluded := true
+    executionCreditorConditionsPreparationStatementIncluded := true
+    dateAndSheriffSignatureCompleted := true }
+
+theorem form20a_notice_accepts_complete_attachment_notice :
+    ValidForm20ANoticeOfAttachmentCompletion2026 form20ANoticeOfAttachmentCompleteFixture = true := by decide
+
+theorem form20a_notice_rejects_missing_inventory :
+    ValidForm20ANoticeOfAttachmentCompletion2026
+      { form20ANoticeOfAttachmentCompleteFixture with attachedInventoryPresent := false } = false := by decide
+
+theorem form20a_notice_rejects_missing_twenty_five_day_rule_notice :
+    ValidForm20ANoticeOfAttachmentCompletion2026
+      { form20ANoticeOfAttachmentCompleteFixture with
+        rule46EightAThreeTwentyFiveDayNoticeIncluded := false } = false := by decide
+
+structure Form21ACancellationNoticeCompletion2026 where
+  divisionAndCaseNumberCompleted : Bool
+  sheriffApplicantAndPurchaserIdentified : Bool
+  executionCreditorAndJudgmentDebtorIdentified : Bool
+  propertyDescriptionCompleted : Bool
+  publicAuctionSaleDateCompleted : Bool
+  judgeInChambersCancellationRequestIncluded : Bool
+  furtherSaleAuthorisationRequested : Bool
+  sheriffReportAttached : Bool
+  dateSheriffAreaAndAddressCompleted : Bool
+  registrarAndPurchaserServiceDetailsCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm21ACancellationNoticeCompletion2026
+    (a : Form21ACancellationNoticeCompletion2026) : Bool :=
+  a.divisionAndCaseNumberCompleted &&
+  a.sheriffApplicantAndPurchaserIdentified &&
+  a.executionCreditorAndJudgmentDebtorIdentified &&
+  a.propertyDescriptionCompleted &&
+  a.publicAuctionSaleDateCompleted &&
+  a.judgeInChambersCancellationRequestIncluded &&
+  a.furtherSaleAuthorisationRequested &&
+  a.sheriffReportAttached &&
+  a.dateSheriffAreaAndAddressCompleted &&
+  a.registrarAndPurchaserServiceDetailsCompleted
+
+def form21ACancellationNoticeCompleteFixture : Form21ACancellationNoticeCompletion2026 :=
+  { divisionAndCaseNumberCompleted := true
+    sheriffApplicantAndPurchaserIdentified := true
+    executionCreditorAndJudgmentDebtorIdentified := true
+    propertyDescriptionCompleted := true
+    publicAuctionSaleDateCompleted := true
+    judgeInChambersCancellationRequestIncluded := true
+    furtherSaleAuthorisationRequested := true
+    sheriffReportAttached := true
+    dateSheriffAreaAndAddressCompleted := true
+    registrarAndPurchaserServiceDetailsCompleted := true }
+
+theorem form21a_cancellation_notice_accepts_report_and_requested_relief :
+    ValidForm21ACancellationNoticeCompletion2026 form21ACancellationNoticeCompleteFixture = true := by decide
+
+theorem form21a_cancellation_notice_rejects_missing_sheriff_report :
+    ValidForm21ACancellationNoticeCompletion2026
+      { form21ACancellationNoticeCompleteFixture with sheriffReportAttached := false } = false := by decide
+
+theorem form21a_cancellation_notice_rejects_missing_sale_date :
+    ValidForm21ACancellationNoticeCompletion2026
+      { form21ACancellationNoticeCompleteFixture with publicAuctionSaleDateCompleted := false } = false := by decide
+
+theorem form21a_cancellation_notice_rejects_missing_purchaser_service_details :
+    ValidForm21ACancellationNoticeCompletion2026
+      { form21ACancellationNoticeCompleteFixture with
+        registrarAndPurchaserServiceDetailsCompleted := false } = false := by decide
+
 end SouthAfricanUniformRules
