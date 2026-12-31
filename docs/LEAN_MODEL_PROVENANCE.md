@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4431 declarations across 388 module/section groups; 388 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4440 declarations across 388 module/section groups; 388 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -5927,3 +5927,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form26_taxation_workflow_accepts_pending_opposition_window (L3988)
 - theorem form26_taxation_workflow_allows_taxation_after_expired_unopposed_window (L3997)
 **Proof boundary:** enforces the ten-day inspection period followed by a distinct ten-day opposition period, requires the opposition window to open only after inspection expiry, and checks the listed objections and brief reasons where opposition is filed. It allows the unopposed bill to proceed for taxation without further notice only after both windows have expired. The model expresses event order, not date arithmetic; it does not decide calendar-day/court-day counting, weekend extensions, service-date calculation or judicial relief.
+
+
+### lean/ScheduleFormCatalogue.lean — Form 26 — Rule 1 and Rule 70(3B) date-resolved periods
+**Declarations:** 9  
+**Rule/source references:** Rule 1 and Rule 70(3B) in the supplied Rules transcription; GN R.107/2020, GG 43000, effective 9 March 2020; [Form 26 transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md).
+- def rule70YearEndExcludedDates (L4016)
+- def form26InspectionDeadlineSpec (L4026)
+- def form26OppositionDeadlineSpec (L4036)
+- def resolveForm26Rule70Deadline (L4040)
+- theorem form26_unqualified_days_use_rule1_court_days (L4045)
+- theorem rule70_year_end_exclusion_includes_16_december_and_15_january (L4049)
+- theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january (L4055)
+- theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4061)
+- theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4066)
+**Proof boundary:** resolves the two ten-day periods using Rule 1's default court-day unit, excluding weekends/public holidays and Rule 70(3B)(b)'s 16 December–15 January period. The regression example with notice received on 10 December 2026 resolves inspection expiry to 26 January 2027 and opposition expiry to 9 February 2027. The resolver uses a bounded one-year exclusion-date set and does not model any case-specific variation or condonation.
