@@ -16256,9 +16256,11 @@ def Rule67ACostsTariffCompliant (c : Rule67ACostsAwardAndTaxation) : Prop :=
   (c.partyPartyBillSubmittedForTaxation →
     (c.partyPartyFeesTaxedUnderRules69And70 ∧
       c.taxationByTaxingMasterUnderRules69And70)) ∧
-  (c.urgentPortionsIndicated → c.applicationByAnyPartyForUrgentPortions) ∧
+  (c.urgentPortionsIndicated →
+    (c.courtHasAwardedCosts ∧ c.applicationByAnyPartyForUrgentPortions)) ∧
   (c.multiplePractitionerFeesAllowed →
-    (c.applicationByAnyPartyForMultiplePractitionerFees ∧
+    (c.courtHasAwardedCosts ∧
+      c.applicationByAnyPartyForMultiplePractitionerFees ∧
       c.moreThanOneEligiblePractitionerAppears ∧
       c.multiplePractitionerFeesScaleSpecified.isSome)) ∧
   (c.taxingMasterMayConsiderLpcGuidelines → c.tariffItemRequiresDiscretion)
@@ -16392,6 +16394,7 @@ example : ¬ Rule67ACostsTariffCompliant
 
 example : Rule67ACostsTariffCompliant
     { rule67ACostsFixture with
+      courtHasAwardedCosts := True
       urgentPortionsIndicated := True
       applicationByAnyPartyForUrgentPortions := True
       multiplePractitionerFeesAllowed := True
@@ -16400,6 +16403,24 @@ example : Rule67ACostsTariffCompliant
       multiplePractitionerFeesScaleSpecified := some .B
       tariffItemRequiresDiscretion := True
       taxingMasterMayConsiderLpcGuidelines := True } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+/-- Rule 67A(4) can only add urgency particulars to an existing
+    costs order; an application alone is not a costs order. -/
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      urgentPortionsIndicated := True
+      applicationByAnyPartyForUrgentPortions := True } := by
+  simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
+
+/-- The multiple-practitioner route is likewise an indication in a costs
+    order and cannot be detached from the underlying award. -/
+example : ¬ Rule67ACostsTariffCompliant
+    { rule67ACostsFixture with
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B } := by
   simp [Rule67ACostsTariffCompliant, rule67ACostsFixture]
 
 example : ¬ Rule67ACostsTariffCompliant
