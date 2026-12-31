@@ -107,7 +107,7 @@ Form 21 is no longer a source/currency gap. No active Schedule form body remains
 - [x] Transcribed First Schedule Form 25 and independently checked it against the primary GN R.518/2009 Gazette scan, pp. 64–65. Corrected the section 309C(9) heading and acknowledgement.
 - [x] Verified the Second Schedule Form D body against the Department of Justice-hosted original Rules PDF (Second Schedule, Form D). The latest AfricanLII consolidation dated 3 July 2026 continues to list Form D without a substitution annotation; retain the official source PDF as the body authority and the consolidation only as a current-version cross-check.
 - [x] Completed working text availability for all 14 active Schedule forms outside the 23-form GN R.3397/2023 set.
-- [ ] Complete page-image proof for the remaining 7 active forms: Forms 2, 2(A), 17, 26, 27, 16B and Second Schedule Form D. Form 16B has targeted comparison only and its Rule 54 field discrepancy remains unresolved.
+- [ ] Complete page-image proof for the remaining 1 active form: Second Schedule Form D. Form 16B now has full page-image comparison recorded; its separate Rule 54 contact-field discrepancy remains unresolved.
 - [ ] Build field-level form schemas and rule-to-form relationships in Lean; current proofs establish identifiers and transcription availability, not form semantics.
 
 The body-location/transcription gap is closed at working-text level. Source authority, currency, visual fidelity, field-level modelling and legal validation remain distinct open workstreams.
@@ -120,7 +120,7 @@ The Gazette's substituted Rule 54(8)(d)(iv)–(v) requires (respectively) contac
 
 ## Form schema evidence matrix — 31 December 2026
 
-A per-form status ledger is now maintained in [docs/FORM_SCHEMA_COMPLETION_MATRIX.md](../docs/FORM_SCHEMA_COMPLETION_MATRIX.md). It separates the 38 field-slot inventories from executable conditional validation and source-image proof. The matrix records that the catalogue is complete at identifier/slot-inventory level, while full typed/requiredness/cross-field schemas remain partial; Form 25 has full primary Gazette page comparison, Form 16B has targeted comparison with a recorded Rule 54 discrepancy, and full field-by-field page-image proof remains open for the other 7 active forms. This is not a promotion of M5 to complete.
+A per-form status ledger is now maintained in [docs/FORM_SCHEMA_COMPLETION_MATRIX.md](../docs/FORM_SCHEMA_COMPLETION_MATRIX.md). It separates the 38 field-slot inventories from executable conditional validation and source-image proof. The matrix records that the catalogue is complete at identifier/slot-inventory level, while full typed/requiredness/cross-field schemas remain partial; Form 25 has full primary Gazette page comparison, Form 16B has full page-image comparison with a recorded Rule 54 discrepancy, and full field-by-field page-image proof remains open only for Second Schedule Form D. This is not a promotion of M5 to complete.
 
 
 ## Primary Gazette page-image verification batch — 31 December 2026
@@ -133,7 +133,7 @@ The current Form 21 was separately checked against GN R.5560/2024, GG 51627, pp.
 
 The image check also confirmed that current First Schedule Form 2A (Rule 46A) requires the respondent's affidavit within **10 days** of service. The code already models 10 days; the schema matrix's earlier 15-day label was a documentation error and has been corrected. The 15-day period belongs to First Schedule Form 2(A), the separate notice-of-motion form under GN R.3/2016.
 
-**Current proof count (1 January 2027):** 36 of 38 active forms have full field-by-field page-image comparison recorded. The 2 remaining are First Schedule Form 16B and Second Schedule Form D. Form 16B has targeted rather than full comparison; its Rule 54 contact-field discrepancy remains open. This is field-level visual proof, not a character-by-character collation.
+**Current proof count (1 January 2027):** 37 of 38 active forms have full field-by-field page-image comparison recorded. The sole remaining form is Second Schedule Form D. Form 16B's page-image comparison is complete, but its Rule 54 contact-field discrepancy remains open as a separate legal issue. This is field-level visual proof, not a character-by-character collation.
 
 
 ## Form 21 workflow-model reconciliation — 31 December 2026
@@ -197,3 +197,8 @@ The English pages of GN R.107/2020, GG 43000, were inspected against the working
 The English pages of GN R.3/2016, GG 39715, were inspected against the working transcriptions: Form 2, Gazette pp. 31–32; Form 2(A), pp. 32–33. The comparison checked the notice headings, party/court fields, relief placeholders, affidavit references, dates/signatures, Rule 6(5)(b) address wording, opposition/answering-affidavit sequence, hearing particulars and service recipients. The Gazette redline marks the obsolete “[SUPREME]” reference as a deletion; the transcription correctly presents “HIGH COURT”. Form 2(a) remains distinct from Form 2A (the Rule 46A form substituted in 2023).
 
 Form 17 was compared against GN R.1318/2018, GG 42064, pp. 37–38, including the Rule 43 title, applicant/respondent, relief spaces, annexed statement, ten-day reply, service address, automatic bar, admissions/denials and applicant/attorney block. The bracketed Supreme Court wording is deleted under the Gazette's explanatory note. No transcription discrepancy was identified. Both instruments' commencement dates (22 March 2016 and 10 January 2019 respectively) remain recorded. All three forms advance to visually compared status; their schemas and legal workflows remain partial. Primary sources are the Gazette PDFs already identified in `FORM_2_2A_17_CURRENT.md`.
+
+
+### 1 January 2027 — Form 16B complete page-image comparison
+
+The official English page images of GN R.7531/2026, GG 54757, pp. 242–246, were inspected in full against `FORM_16B_CRIMINAL_SUBPOENA.md`. All five pages and the complete front/back form structure are now checked. The working transcription's editorial checkbox treatment and Rule-derived service qualifier are explicitly distinguished from the printed Gazette wording; no silent correction to the promulgated form was made. The page-image proof queue advances to 37/38, leaving only Second Schedule Form D. Form 16B's separate Rule 54(8)(d)(iv)–(v) missing-contact-field discrepancy remains open for legal interpretation/formal correction. This is not a legal-compliance clearance.
