@@ -4567,3 +4567,11 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Corrected GN R.2164/1987: the row now records Gazette 10958, 2 October 1987, p. 34, clause 42 (Rule 70(10), 35% uplift excluding Section I) and clause 43(2) commencement on 2 November 1987, rather than the stale generic source-annotation label.
 - The five older tariff source gaps remain GN R.639/1975, R.2527/1980, R.500/1982, R.1077/1983 and R.2094/1985. The separate GN R.773/R.775 1982 page-image/transcription gap and GN R.3553/1969 original-Gazette gap remain explicit; no gap has been closed by a later recital.
 - Documentation-only correction; no Lean code changed. Pages validation is pending for the latest source-row commit and subsequent progress updates.
+
+
+## Primary-source image audit checkpoint — 31 December 2026
+
+- Inspected the official GN R.3397/2023 Gazette form pages (pp. 69–92) and completed field-by-field visual comparison for 19 active form bodies. Forms 8, 11 and 12 remain open because printed page 75 (PDF page index 26) could not be rendered.
+- Inspected current Form 21 against GN R.5560/2024, GG 51627, pp. 24–26. Confirmed the 10% cash/EFT deposit (bank-guaranteed-cheque wording struck out), R1,000 minimum bid, representative-principal disclosure and 10-day conveyancer-request payment period.
+- Together with the previously completed Form 25 comparison, 21 of 38 active forms now have full field-by-field visual comparison recorded; 17 remain open. Form 16B is targeted only, with the Rule 54 contact-field discrepancy unresolved.
+- Confirmed from the GN R.3397/2023 image that Rule 46A Form 2A uses a 10-day respondent-affidavit deadline. The Lean predicate already used 10 days; the matrix's prior 15-day label was corrected. Form 2(A) under GN R.3/2016 remains the separate 15-day notice-of-motion form.
