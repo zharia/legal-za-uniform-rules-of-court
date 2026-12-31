@@ -127,6 +127,25 @@ assert set(matrix_rows) == expected_matrix_forms, (
 assert sum(schedule == "First" for schedule, _ in matrix_rows) == 29
 assert sum(schedule == "Second" for schedule, _ in matrix_rows) == 9
 
+proof_complete = [
+    line for line in form_matrix.splitlines()
+    if re.match(r"^\|\s*(First|Second)\s*\|", line)
+    and ("Full field-by-field visual comparison completed" in line
+         or "Full primary Gazette page comparison completed" in line)
+]
+assert len(proof_complete) == 21, (
+    f"expected 21 active forms with full field-by-field page-image proof, got {len(proof_complete)}"
+)
+proof_open = [line for line in form_matrix.splitlines()
+              if re.match(r"^\|\s*(First|Second)\s*\|", line)
+              and line not in proof_complete]
+assert len(proof_open) == 17, f"expected 17 active forms still awaiting full page-image proof, got {len(proof_open)}"
+for form in ("8", "11", "12"):
+    assert any(re.match(rf"^\|\s*First\s*\|\s*{form}\s*\|", line)
+               and "page 75" in line for line in proof_open), (
+        f"Form {form} page-75 image-proof limitation must remain explicit"
+    )
+
 print(
     "Legal consistency audit passed: 91 Rule identities, 123 mapped amendment rows, "
     "11 boundary criteria, nine Division directive indexes, and the primary-sourced "
