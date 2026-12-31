@@ -24,7 +24,7 @@
 
 - Source-text review found the existing model over-constrained parties by requiring a reasons request whenever the court declared that reasons would be furnished on application. The rule regulates the time limit if a party applies; it does not compel the application.
 - Corrected the predicate and theorem to make the ten-court-day limit conditional on an actual request; added date-based positive/negative fixtures for no request, day 10, day 11 and Rule 27(3) condonation.
-- Code commit: `4cf3f6a3e9855ddeb88336304df5f67d487e1b67`. The first build failed because the date model preceded shared helpers; moved it after the helpers in `aa1d88698a71e2971af92878fd2f6bc9d3d11a45`. Provenance regenerated to 4,151 declarations in `3b1f33dac37f7d39b08c2fa3020701b070433103`. Lean #1434 and Pages #2675 are pending. Rule 49 remains Partial.
+- Code commit: `4cf3f6a3e9855ddeb88336304df5f67d487e1b67`. The first build failed because the date model preceded shared helpers; moved it after the helpers in `aa1d88698a71e2971af92878fd2f6bc9d3d11a45`. Provenance regenerated to 4,151 declarations in `3b1f33dac37f7d39b08c2fa3020701b070433103`. A second build exposed nested record syntax errors in the Rule 27 condonation fixtures; fixed with explicit field separators in `8dd56efdcef751724e61a0dc65973b29b96bb7ee`. Provenance refreshed to 4,151 declarations in `9223bf6ee9c300a32a772316ae45281d6e034d01`. Corrected Lean #1436 and Pages #2679 are pending. Rule 49 remains Partial.
 
 ## Validated integrated implementation batches
 
