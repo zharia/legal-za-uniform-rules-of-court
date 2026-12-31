@@ -8663,6 +8663,7 @@ structure Rule23ExceptionOrStrikeOut where
   pleadingContainsScandalousVexatiousOrIrrelevantMatter : Prop
   withinPeriodForSubsequentPleading : Prop
   pleadingReceiptDate : GregorianDate
+  vaguenessNoticeDelivered : Prop
   vaguenessNoticeDeliveryDate : GregorianDate
   vaguenessReplyDueDate : GregorianDate
   vaguenessReplyReceiptDate : GregorianDate
@@ -8671,8 +8672,14 @@ structure Rule23ExceptionOrStrikeOut where
   exceptionSetDownDate : GregorianDate
   replyToVaguenessNoticeReceived : Prop
   strikeOutApplicationMade : Prop
+  strikeOutNoticeDelivered : Prop
   strikeOutNoticeDeliveryDate : GregorianDate
   strikeOutRemovalDeadlineDate : GregorianDate
+  rule6OppositionNoticeDate : GregorianDate
+  rule6AnsweringAffidavitDelivered : Prop
+  rule6AnsweringAffidavitServiceDate : GregorianDate
+  rule6ReplyingAffidavitDelivered : Prop
+  rule6ReplyingAffidavitDeliveryDate : GregorianDate
   rule6ReplyOrExpiryTriggerDate : GregorianDate
   strikeOutSetDownDate : GregorianDate
   noPleadingOverRequired : Prop
@@ -8684,7 +8691,8 @@ def Rule23ExceptionGround (e : Rule23ExceptionOrStrikeOut) : Prop :=
 
 def Rule23VaguenessNoticeCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.pleadingVagueOrEmbarrassing →
-    (Rule23WithinCourtDays 1 10 e.pleadingReceiptDate e.vaguenessNoticeDeliveryDate = true ∧
+    (e.vaguenessNoticeDelivered ∧
+      Rule23WithinCourtDays 1 10 e.pleadingReceiptDate e.vaguenessNoticeDeliveryDate = true ∧
       Rule23WithinCourtDays 1 15 e.vaguenessNoticeDeliveryDate e.vaguenessReplyDueDate = true)
 
 def Rule23ExceptionTimingCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
@@ -8696,16 +8704,36 @@ def Rule23ExceptionTimingCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
 
 def Rule23ExceptionCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   Rule23ExceptionGround e ∧ e.withinPeriodForSubsequentPleading ∧
+    Rule23VaguenessNoticeCompliant e ∧
     Rule23ExceptionTimingCompliant e ∧
     Rule23WithinCourtDays 1 15 e.exceptionDeliveryDate e.exceptionSetDownDate = true ∧
     e.groundsClearlyAndConciselyStated
+
+/-- The Rule 23(2) five-court-day set-down trigger is not a free-standing date.
+    It is derived from the Rule 6(5)(f) affidavit sequence: expiry of the
+    answering-affidavit period if no answering affidavit is delivered; actual
+    delivery of the replying affidavit if one is delivered; otherwise expiry
+    of the replying-affidavit period. Rule 6's seasonal exclusion is therefore
+    applied by the existing Rule 6 expiry functions. -/
+def Rule6ReplyOrExpiryTriggerCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  (e.rule6AnsweringAffidavitDelivered →
+    ((e.rule6ReplyingAffidavitDelivered →
+        e.rule6ReplyOrExpiryTriggerDate = e.rule6ReplyingAffidavitDeliveryDate) ∧
+      (¬ e.rule6ReplyingAffidavitDelivered →
+        rule6ReplyingAffidavitExpiry e.rule6AnsweringAffidavitServiceDate =
+          some e.rule6ReplyOrExpiryTriggerDate))) ∧
+  (¬ e.rule6AnsweringAffidavitDelivered →
+    rule6AnsweringAffidavitExpiry e.rule6OppositionNoticeDate =
+      some e.rule6ReplyOrExpiryTriggerDate)
 
 def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.strikeOutApplicationMade ∧
     e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
     e.withinPeriodForSubsequentPleading ∧
+    e.strikeOutNoticeDelivered ∧
     Rule23WithinCourtDays 2 10 e.pleadingReceiptDate e.strikeOutNoticeDeliveryDate = true ∧
     Rule23WithinCourtDays 2 15 e.strikeOutNoticeDeliveryDate e.strikeOutRemovalDeadlineDate = true ∧
+    Rule6ReplyOrExpiryTriggerCompliant e ∧
     Rule23WithinCourtDays 2 5 e.rule6ReplyOrExpiryTriggerDate e.strikeOutSetDownDate = true ∧
     e.prejudiceIfMatterNotStruck
 
@@ -8754,6 +8782,7 @@ def rule23ExceptionFixture : Rule23ExceptionOrStrikeOut where
   pleadingContainsScandalousVexatiousOrIrrelevantMatter := False
   withinPeriodForSubsequentPleading := True
   pleadingReceiptDate := { year := 2027, month := 2, day := 1 }
+  vaguenessNoticeDelivered := True
   vaguenessNoticeDeliveryDate := { year := 2027, month := 2, day := 15 }
   vaguenessReplyDueDate := { year := 2027, month := 3, day := 8 }
   vaguenessReplyReceiptDate := { year := 2027, month := 3, day := 8 }
@@ -8762,8 +8791,14 @@ def rule23ExceptionFixture : Rule23ExceptionOrStrikeOut where
   exceptionSetDownDate := { year := 2027, month := 4, day := 15 }
   replyToVaguenessNoticeReceived := True
   strikeOutApplicationMade := False
+  strikeOutNoticeDelivered := True
   strikeOutNoticeDeliveryDate := { year := 2027, month := 2, day := 15 }
   strikeOutRemovalDeadlineDate := { year := 2027, month := 3, day := 8 }
+  rule6OppositionNoticeDate := { year := 2027, month := 2, day := 1 }
+  rule6AnsweringAffidavitDelivered := True
+  rule6AnsweringAffidavitServiceDate := { year := 2027, month := 3, day := 1 }
+  rule6ReplyingAffidavitDelivered := True
+  rule6ReplyingAffidavitDeliveryDate := { year := 2027, month := 3, day := 8 }
   rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 8 }
   strikeOutSetDownDate := { year := 2027, month := 3, day := 15 }
   noPleadingOverRequired := True
