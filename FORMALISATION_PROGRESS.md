@@ -4096,3 +4096,15 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [x] The initial attempts exposed record-field indentation and an omitted simp unfolding for the new definition predicate. Both were corrected; the final integrated Lean build and unfinished-proof guard passed on `8f08935a632e33d45e1adc50cd2a808706598cb9` in [run #52687729600](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52687729600).
 - [x] Regenerated exact provenance from all eight Lean modules: 4,067 declarations, with the Rule 63 document-kind inductive and definition predicate added to the Rules 63–67A provenance group. Provenance validation passed in [run #52688016599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52688016599); the Rule 63 source-document and Pages/source-consistency checks passed in [run #52688217700](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52688217700).
 - **Disposition:** Rule 63 remains Partial. The Rule 63(1) document classes are now typed, but section 8 officer identity, context exceptions, Convention content/status and complete source/version proof remain open.
+
+
+## Rule 49A — fee-waiver discretion and representation-sensitive responsibility — 31 December 2026
+
+- [x] Reconciled the current GN R.6975/2025 Rule 49A(1)(b) record-copy route against the amendment material already included in the repository's source documentation.
+- [x] Corrected the fee model: appellant access to record copies requires payment of the prescribed fee or the registrar's actual discretionary no-fee decision after forming the opinion that the appellant is too poor. Poverty alone does not waive the fee; a waiver decision must result in no-fee provision.
+- [x] Corrected Rule 49A(4) responsibility: the legal representative is responsible where the appellant is represented by an attorney; the DPP is responsible where the appellant is unrepresented. The model no longer accepts an untyped disjunction that can assign both or neither actor.
+- [x] Added ten positive/negative witnesses across the 10-day notice boundary, represented/unrepresented notice channels, email-if-available condition, fee payment, poverty without waiver, waiver without the poverty opinion, no-fee provision following waiver, offline four-copy requirement and representation-specific record responsibility.
+- [x] The full Lean build and unfinished-proof guard passed on commit `43c951a96b9f00f3b9c722abbf3dc456f73924d7` in [run #52946107958](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52946107958).
+- [ ] Regenerate/validate exact provenance, source consistency, Pages/browser checks and deployed-site state against the updated model and documentation.
+- [ ] Continue source-boundary-limited proof of the remaining Rule 49A subrules, interactions and historical transitions; the Rule remains Partial.
+- **Disposition:** this closes two identified semantic defects and adds adversarial tests. It does not complete Rule 49A or the project milestones.
