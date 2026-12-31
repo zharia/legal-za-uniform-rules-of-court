@@ -1,8 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
 **Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
-**Current validated implementation head:** `9a7a364141ec0cb8a1342ed36968af59016a741a`; [full Lean build and unfinished-proof guard passed in run #52956345593](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52956345593). This includes the Rule 67A–69 one-way bridge/unused-allowance regression; the integrated Rules 20–22/26 calendar and Rule 21 signature/cross-year regressions; Rule 22 and Rule 25 per-allegation models; and the Rule 26 agreed-period bar theorem.
-**Latest validated provenance/site head:** `120c4843d3ac654c41346a437e57cef9f2a26b41`; Pages/provenance/source/browser run #52956064783 passed for 4,100 declarations. The latest inventory has since been regenerated to 4,105 declarations across eight modules in commit `af92452cfc0dd8e1c325f0aafcb1d0e4cd8e6823`; fresh Pages/provenance/source/browser run #52956793860 is queued and not yet validated.
+**Current validated implementation head:** `b0308182faf64fa2fadea5c73b597bcbfcde94b8`; [full Lean build and unfinished-proof guard passed in run #52957116555](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52957116555). This includes the Rule 67A–69 correction; Rules 20–26 deadline and pleading refinements; per-allegation Rules 22/25; Rule 26 agreed-period bar; and Rule 24's four joinder modes/prerequisite regressions.
+**Latest validated provenance/site head:** `a9573fe4d0bce00ded1eeabc2acf19e61a58cf01`; Pages/provenance/source/browser run #52957385141 passed for 4,106 declarations across eight modules. Current implementation commit `b5d747bced656cbe431cfa1a84405348e548a97d` adds further anonymous Rule 24 negative witnesses; its Lean run #52957473175 is in progress. The anonymous examples do not change the 4,106 declaration inventory.
 **Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
 ## Integrated implementation tranche
@@ -4206,3 +4206,10 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - Rule 26 now has an explicit theorem and positive/negative witnesses for the agreed-further-period route: the agreed period must expire and delivery must remain outstanding before the notice-first bar can arise. The agreed expiry date remains a supplied fact because the Rule specifies no uniform duration. Full build passed #52956345593.
 - Rule 21 cross-year tests establish that its request/reply clocks do not inherit Rule 26's pleading-only seasonal exclusion; Rule 23 tests distinguish ordinary notice/set-down periods from exception-delivery pleading periods. Both passed #52955329253.
 - The provenance inventory has been regenerated to 4,105 named declarations in `af92452cfc0dd8e1c325f0aafcb1d0e4cd8e6823`; the fresh Pages/source/browser check remains queued.
+
+
+## Rule 24 joinder and reconvention branch tranche — 31 December 2026
+
+- Added a reusable compliant Rule 24 fixture and positive witnesses for all four subrule (2) modes. The constructor name now matches the source phrase `jointlyAndSeverally` rather than the narrower `severally`.
+- Added negative witnesses for missing entitlement, leave, court terms, title and further-pleading title; positive witness for the Rule 18(2) proviso; and delivery-route witnesses for plaintiff agreement, court permission after refusal, and refusal without permission. This first batch passed run #52957116555.
+- Follow-up negatives cover no delivery route, missing Rules 18/20 particulars, defective document heading/separate-document form, repeated party descriptions and the optional conditional counterclaim. These are committed in `b5d747bced656cbe431cfa1a84405348e548a97d`; full Lean validation is pending run #52957473175.
