@@ -21152,8 +21152,8 @@ def Rule67A69MultiplePractitionerFeesCompliant
     (a : Rule69AdvocateTariffApplication) : Prop :=
   Rule67ACostsTariffCompliant c ∧
     Rule69MultiplePractitionerFeesCompliant a ∧
-    (c.multiplePractitionerFeesAllowed ↔
-      a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill)
+    (a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill →
+      c.multiplePractitionerFeesAllowed)
 
 theorem rule67a69_multiple_practitioner_fee_claim_requires_rule69_court_authorisation
     (c : Rule67ACostsAwardAndTaxation)
@@ -21169,7 +21169,7 @@ theorem rule67a69_multiple_practitioner_bill_requires_cost_order_indication
     (h : Rule67A69MultiplePractitionerFeesCompliant c a)
     (hmultiple : a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill) :
     c.multiplePractitionerFeesAllowed :=
-  h.2.2.mpr hmultiple
+  h.2.2 hmultiple
 
 example : Rule67A69MultiplePractitionerFeesCompliant
     { rule67ACostsFixture with
@@ -33402,3 +33402,20 @@ example : ¬ Rule57ReleaseNoticeAndMasterReportCompliant
     rule57ReleaseNoticeAndMasterReportFixture]
 
 end SouthAfricanUniformRules
+
+
+/-- Rule 67A(4)(b) permits a costs order to authorise multiple-practitioner
+    fees before the bill is drawn. The later bill need not in fact include
+    multiple practitioners; Rule 69's additional conditions apply only when
+    that claim is made. The cross-rule bridge is therefore one-way. -/
+example : Rule67A69MultiplePractitionerFeesCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B }
+    rule69ReservationFeeFixture := by
+  simp [Rule67A69MultiplePractitionerFeesCompliant,
+    Rule67ACostsTariffCompliant, Rule69MultiplePractitionerFeesCompliant,
+    rule67ACostsFixture, rule69ReservationFeeFixture]
