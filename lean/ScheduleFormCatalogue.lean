@@ -3152,4 +3152,200 @@ theorem second_schedule_form_j_rejects_missing_proof_of_service :
       { secondScheduleFormJCompleteFixture with
         proofOfServiceAndVerificationCertificateAttached := false } = false := by decide
 
+
+/-! ## Civil process forms 1, 3, 7 and 8 — GN R.3397/2023
+
+These predicates check the printed content of edictal citation, provisional
+sentence, third-party and alleged-partner forms. Variable notice periods are
+not replaced with guessed numbers. -/
+
+structure Form1EdictalCitationCompletion2026 where
+  defendantIdentityAndFormerAddressCompleted : Bool
+  presentWhereaboutsUnknownStatementIncluded : Bool
+  summonsAndClaimParticularsCompleted : Bool
+  publicationResponsePeriodDays : Nat
+  registrarAndPlaintiffAttorneyDetailsCompleted : Bool
+  defaultJudgmentWarningIncluded : Bool
+  addressForServiceCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm1EdictalCitationCompletion2026 (a : Form1EdictalCitationCompletion2026) : Bool :=
+  a.defendantIdentityAndFormerAddressCompleted &&
+  a.presentWhereaboutsUnknownStatementIncluded &&
+  a.summonsAndClaimParticularsCompleted &&
+  decide (0 < a.publicationResponsePeriodDays) &&
+  a.registrarAndPlaintiffAttorneyDetailsCompleted &&
+  a.defaultJudgmentWarningIncluded &&
+  a.addressForServiceCompleted
+
+def form1EdictalCitationCompleteFixture : Form1EdictalCitationCompletion2026 :=
+  { defendantIdentityAndFormerAddressCompleted := true
+    presentWhereaboutsUnknownStatementIncluded := true
+    summonsAndClaimParticularsCompleted := true
+    publicationResponsePeriodDays := 1
+    registrarAndPlaintiffAttorneyDetailsCompleted := true
+    defaultJudgmentWarningIncluded := true
+    addressForServiceCompleted := true }
+
+theorem form1_edictal_citation_accepts_populated_publication_period :
+    ValidForm1EdictalCitationCompletion2026 form1EdictalCitationCompleteFixture = true := by decide
+
+theorem form1_edictal_citation_rejects_unstated_publication_period :
+    ValidForm1EdictalCitationCompletion2026
+      { form1EdictalCitationCompleteFixture with publicationResponsePeriodDays := 0 } = false := by decide
+
+theorem form1_edictal_citation_rejects_missing_unknown_whereabouts_statement :
+    ValidForm1EdictalCitationCompletion2026
+      { form1EdictalCitationCompleteFixture with
+        presentWhereaboutsUnknownStatementIncluded := false } = false := by decide
+
+structure Form3ProvisionalSentenceSummonsCompletion2026 where
+  plaintiffAndDefendantDetailsCompleted : Bool
+  principalAmountInterestRateAndStartDateCompleted : Bool
+  causeOfActionAndSupportingInstrumentAnnexed : Bool
+  immediatePaymentDemandIncluded : Bool
+  hearingCourtDateAndTimeCompleted : Bool
+  affidavitDeadlineAndDefenceGroundInstructionsIncluded : Bool
+  signatureAndAgentAuthorityChallengeInstructionsIncluded : Bool
+  provisionalSentenceAndExecutionWarningIncluded : Bool
+  restitutionSecurityRightIncluded : Bool
+  sheriffServiceAndReturnInstructionIncluded : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm3ProvisionalSentenceSummonsCompletion2026
+    (a : Form3ProvisionalSentenceSummonsCompletion2026) : Bool :=
+  a.plaintiffAndDefendantDetailsCompleted &&
+  a.principalAmountInterestRateAndStartDateCompleted &&
+  a.causeOfActionAndSupportingInstrumentAnnexed &&
+  a.immediatePaymentDemandIncluded &&
+  a.hearingCourtDateAndTimeCompleted &&
+  a.affidavitDeadlineAndDefenceGroundInstructionsIncluded &&
+  a.signatureAndAgentAuthorityChallengeInstructionsIncluded &&
+  a.provisionalSentenceAndExecutionWarningIncluded &&
+  a.restitutionSecurityRightIncluded &&
+  a.sheriffServiceAndReturnInstructionIncluded
+
+def form3ProvisionalSentenceSummonsCompleteFixture : Form3ProvisionalSentenceSummonsCompletion2026 :=
+  { plaintiffAndDefendantDetailsCompleted := true
+    principalAmountInterestRateAndStartDateCompleted := true
+    causeOfActionAndSupportingInstrumentAnnexed := true
+    immediatePaymentDemandIncluded := true
+    hearingCourtDateAndTimeCompleted := true
+    affidavitDeadlineAndDefenceGroundInstructionsIncluded := true
+    signatureAndAgentAuthorityChallengeInstructionsIncluded := true
+    provisionalSentenceAndExecutionWarningIncluded := true
+    restitutionSecurityRightIncluded := true
+    sheriffServiceAndReturnInstructionIncluded := true }
+
+theorem form3_provisional_sentence_summons_accepts_complete_claim_and_hearing :
+    ValidForm3ProvisionalSentenceSummonsCompletion2026
+      form3ProvisionalSentenceSummonsCompleteFixture = true := by decide
+
+theorem form3_provisional_sentence_summons_rejects_missing_supporting_instrument :
+    ValidForm3ProvisionalSentenceSummonsCompletion2026
+      { form3ProvisionalSentenceSummonsCompleteFixture with
+        causeOfActionAndSupportingInstrumentAnnexed := false } = false := by decide
+
+theorem form3_provisional_sentence_summons_rejects_missing_restitution_security_right :
+    ValidForm3ProvisionalSentenceSummonsCompletion2026
+      { form3ProvisionalSentenceSummonsCompleteFixture with
+        restitutionSecurityRightIncluded := false } = false := by decide
+
+structure Form7ThirdPartyNoticeCompletion2026 where
+  plaintiffDefendantAndThirdPartyIdentified : Bool
+  summonsCopyServed : Bool
+  contributionIndemnityOrOtherGroundsAnnexed : Bool
+  noticeToDefendPeriodDays : Nat
+  writtenNoticeAndRegistrarFilingRequired : Bool
+  serviceAddressIsNeitherPostOfficeBoxNorPosteRestante : Bool
+  twentyDayPleaPeriodAfterNotice : Nat
+  pleaRoutesAndServiceDetailsIncluded : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm7ThirdPartyNoticeCompletion2026 (a : Form7ThirdPartyNoticeCompletion2026) : Bool :=
+  a.plaintiffDefendantAndThirdPartyIdentified &&
+  a.summonsCopyServed &&
+  a.contributionIndemnityOrOtherGroundsAnnexed &&
+  decide (0 < a.noticeToDefendPeriodDays) &&
+  a.writtenNoticeAndRegistrarFilingRequired &&
+  a.serviceAddressIsNeitherPostOfficeBoxNorPosteRestante &&
+  decide (a.twentyDayPleaPeriodAfterNotice = 20) &&
+  a.pleaRoutesAndServiceDetailsIncluded
+
+def form7ThirdPartyNoticeCompleteFixture : Form7ThirdPartyNoticeCompletion2026 :=
+  { plaintiffDefendantAndThirdPartyIdentified := true
+    summonsCopyServed := true
+    contributionIndemnityOrOtherGroundsAnnexed := true
+    noticeToDefendPeriodDays := 1
+    writtenNoticeAndRegistrarFilingRequired := true
+    serviceAddressIsNeitherPostOfficeBoxNorPosteRestante := true
+    twentyDayPleaPeriodAfterNotice := 20
+    pleaRoutesAndServiceDetailsIncluded := true }
+
+theorem form7_third_party_notice_accepts_populated_periods :
+    ValidForm7ThirdPartyNoticeCompletion2026 form7ThirdPartyNoticeCompleteFixture = true := by decide
+
+theorem form7_third_party_notice_rejects_missing_annexed_grounds :
+    ValidForm7ThirdPartyNoticeCompletion2026
+      { form7ThirdPartyNoticeCompleteFixture with
+        contributionIndemnityOrOtherGroundsAnnexed := false } = false := by decide
+
+theorem form7_third_party_notice_rejects_non_twenty_day_plea_period :
+    ValidForm7ThirdPartyNoticeCompletion2026
+      { form7ThirdPartyNoticeCompleteFixture with twentyDayPleaPeriodAfterNotice := 19 } = false := by decide
+
+theorem form7_third_party_notice_rejects_invalid_service_address :
+    ValidForm7ThirdPartyNoticeCompletion2026
+      { form7ThirdPartyNoticeCompleteFixture with
+        serviceAddressIsNeitherPostOfficeBoxNorPosteRestante := false } = false := by decide
+
+structure Form8AllegedPartnerNoticeCompletion2026 where
+  allegedPartnerAndPartnershipPeriodIdentified : Bool
+  underlyingActionAndClaimIdentified : Bool
+  tenDayNoticePeriod : Nat
+  filingAndServiceOnPlaintiffRequired : Bool
+  serviceAddressIsNeitherPostOfficeBoxNorPosteRestante : Bool
+  summonsCopyServiceOnNoticeIncluded : Bool
+  pleaAndIssuesToBeDisputedExplained : Bool
+  defaultAndExecutionConsequencesIncluded : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm8AllegedPartnerNoticeCompletion2026
+    (a : Form8AllegedPartnerNoticeCompletion2026) : Bool :=
+  a.allegedPartnerAndPartnershipPeriodIdentified &&
+  a.underlyingActionAndClaimIdentified &&
+  decide (a.tenDayNoticePeriod = 10) &&
+  a.filingAndServiceOnPlaintiffRequired &&
+  a.serviceAddressIsNeitherPostOfficeBoxNorPosteRestante &&
+  a.summonsCopyServiceOnNoticeIncluded &&
+  a.pleaAndIssuesToBeDisputedExplained &&
+  a.defaultAndExecutionConsequencesIncluded
+
+def form8AllegedPartnerNoticeCompleteFixture : Form8AllegedPartnerNoticeCompletion2026 :=
+  { allegedPartnerAndPartnershipPeriodIdentified := true
+    underlyingActionAndClaimIdentified := true
+    tenDayNoticePeriod := 10
+    filingAndServiceOnPlaintiffRequired := true
+    serviceAddressIsNeitherPostOfficeBoxNorPosteRestante := true
+    summonsCopyServiceOnNoticeIncluded := true
+    pleaAndIssuesToBeDisputedExplained := true
+    defaultAndExecutionConsequencesIncluded := true }
+
+theorem form8_alleged_partner_notice_accepts_ten_day_period :
+    ValidForm8AllegedPartnerNoticeCompletion2026 form8AllegedPartnerNoticeCompleteFixture = true := by decide
+
+theorem form8_alleged_partner_notice_rejects_wrong_notice_period :
+    ValidForm8AllegedPartnerNoticeCompletion2026
+      { form8AllegedPartnerNoticeCompleteFixture with tenDayNoticePeriod := 11 } = false := by decide
+
+theorem form8_alleged_partner_notice_rejects_invalid_service_address :
+    ValidForm8AllegedPartnerNoticeCompletion2026
+      { form8AllegedPartnerNoticeCompleteFixture with
+        serviceAddressIsNeitherPostOfficeBoxNorPosteRestante := false } = false := by decide
+
+theorem form8_alleged_partner_notice_rejects_missing_consequence_warning :
+    ValidForm8AllegedPartnerNoticeCompletion2026
+      { form8AllegedPartnerNoticeCompleteFixture with
+        defaultAndExecutionConsequencesIncluded := false } = false := by decide
+
 end SouthAfricanUniformRules
