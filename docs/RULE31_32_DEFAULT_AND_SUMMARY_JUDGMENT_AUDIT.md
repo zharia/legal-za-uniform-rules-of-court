@@ -31,7 +31,7 @@ The integrated regression batch adds positive witnesses for security, affidavit 
 
 ## Validation
 
-The current batch is in lean/RuleSpecificModels.lean and is awaiting integrated Lean build. No Rule status is promoted to Complete on the strength of these examples. The models remain partial until all subrules, exception routes, discretionary powers, form requirements, amendment/version boundaries and source provenance are reconciled.
+The current batch is in lean/RuleSpecificModels.lean and passed full Lean build and unfinished-proof/axiom guard in [run #52982614936](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52982614936). No Rule status is promoted to Complete on the strength of these examples. The models remain partial until all subrules, exception routes, discretionary powers, form requirements, amendment/version boundaries and source provenance are reconciled.
 
 ## Remaining closure work
 
@@ -44,3 +44,5 @@ The current batch is in lean/RuleSpecificModels.lean and is awaiting integrated 
 - Complete amendment/Gazette page-image proof only where the instruments are already included in the repository's documented source corpus.
 
 **Status:** Rules 31–32 remain Partial. Lean compilation establishes consistency of the encoded propositions, not completeness of the legal model or independent legal correctness.
+
+**Validation:** Rule 31–32 regression suite passed run #52982614936. The remaining work listed above is still open; no completeness claim is made.
