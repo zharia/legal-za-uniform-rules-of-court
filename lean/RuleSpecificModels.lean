@@ -35698,4 +35698,351 @@ example : ¬ Rule34AFinalAdjustmentCompliant
   simp [Rule34AFinalAdjustmentCompliant]
 
 
+
+/-! Rule 35–36 adversarial closure witnesses. The fixtures exercise disclosure
+    schedules, inspection, non-production consequences, trial particulars,
+    original documents, referenced documents, medical reports/copies, expert
+    timing, second examinations and property inspection. -/
+
+example : ValidRule35DiscoveryAffidavit
+    { deliveredWithinTwentyDaysOrCourtOrderedTime := True
+      madeOnOath := True
+      substantiallyInForm11 := True
+      inPossessionOrAgentDocumentsSeparatelyScheduled := True
+      documentsObjectedToSeparatelyScheduled := True
+      formerPossessionDocumentsSeparatelyScheduled := True
+      bundleDocumentsInitialledAndConsecutivelyNumbered := True
+      bundleDescriptionSpecifiesNature := True
+      witnessStatementsOmitted := True
+      attorneyClientAndAttorneyAdvocateCommunicationsOmitted := True
+      pleadingsAffidavitsAndNoticesInActionOmitted := True } := by
+  simp [ValidRule35DiscoveryAffidavit]
+
+example : ¬ ValidRule35DiscoveryAffidavit
+    { deliveredWithinTwentyDaysOrCourtOrderedTime := True
+      madeOnOath := True
+      substantiallyInForm11 := True
+      inPossessionOrAgentDocumentsSeparatelyScheduled := True
+      documentsObjectedToSeparatelyScheduled := True
+      formerPossessionDocumentsSeparatelyScheduled := True
+      bundleDocumentsInitialledAndConsecutivelyNumbered := True
+      bundleDescriptionSpecifiesNature := True
+      witnessStatementsOmitted := False
+      attorneyClientAndAttorneyAdvocateCommunicationsOmitted := True
+      pleadingsAffidavitsAndNoticesInActionOmitted := True } := by
+  simp [ValidRule35DiscoveryAffidavit]
+
+example : ValidRule35FurtherDiscoveryNotice
+    { believesAdditionalRelevantDocumentsExist := True
+      noticeDelivered := True
+      documentsAvailableForInspection := False
+      statesOnOathNotInPossessionWithinTenDays := True
+      whereaboutsKnown := True
+      whereaboutsStatedIfKnown := True } := by
+  simp [ValidRule35FurtherDiscoveryNotice]
+
+example : ¬ ValidRule35FurtherDiscoveryNotice
+    { believesAdditionalRelevantDocumentsExist := True
+      noticeDelivered := True
+      documentsAvailableForInspection := False
+      statesOnOathNotInPossessionWithinTenDays := True
+      whereaboutsKnown := True
+      whereaboutsStatedIfKnown := False } := by
+  simp [ValidRule35FurtherDiscoveryNotice]
+
+example : ValidRule35InspectionNotice
+    { noticeSubstantiallyInForm13 := True
+      recipientDeliversForm14WithinFiveDays := True
+      inspectionTimeWithinFiveDaysAfterForm14 := True
+      inspectionAtAttorneyOfficeOrConvenientPlace := True
+      bankersBooksAtUsualCustody := False
+      inspectionAllowedForFiveDaysDuringBusinessHours := True
+      copiesOrTranscriptionsPermitted := True
+      documentProducedForInspection := True
+      courtAllowsNonProductionOnGoodCause := False
+      documentUsedAtTrialByDefaultingParty := True } := by
+  simp [ValidRule35InspectionNotice]
+
+example : ¬ ValidRule35InspectionNotice
+    { noticeSubstantiallyInForm13 := True
+      recipientDeliversForm14WithinFiveDays := False
+      inspectionTimeWithinFiveDaysAfterForm14 := True
+      inspectionAtAttorneyOfficeOrConvenientPlace := True
+      bankersBooksAtUsualCustody := False
+      inspectionAllowedForFiveDaysDuringBusinessHours := True
+      copiesOrTranscriptionsPermitted := True
+      documentProducedForInspection := True
+      courtAllowsNonProductionOnGoodCause := False
+      documentUsedAtTrialByDefaultingParty := True } := by
+  simp [ValidRule35InspectionNotice]
+
+example : ValidRule35FailureToDiscover
+    { discoveryOrInspectionDefault := True
+      courtOrdersCompliance := True
+      defaultContinuesAfterCourtOrder := True
+      claimDismissed := True
+      defenceStruckOut := False } := by
+  simp [ValidRule35FailureToDiscover]
+
+example : ¬ ValidRule35FailureToDiscover
+    { discoveryOrInspectionDefault := True
+      courtOrdersCompliance := True
+      defaultContinuesAfterCourtOrder := False
+      claimDismissed := True
+      defenceStruckOut := False } := by
+  simp [ValidRule35FailureToDiscover]
+
+example : ValidRule35TrialDocumentParticulars
+    { noticeDeliveredAfterCloseOfPleadings := True
+      recipientRespondsNotLessThanFifteenDaysBeforeTrial := True
+      documentsInPossessionDatesPartiesAndNatureSpecified := True
+      documentsNotInPossessionIdentificationAndHolderAddressSpecified := False } := by
+  simp [ValidRule35TrialDocumentParticulars]
+
+example : ¬ ValidRule35TrialDocumentParticulars
+    { noticeDeliveredAfterCloseOfPleadings := True
+      recipientRespondsNotLessThanFifteenDaysBeforeTrial := False
+      documentsInPossessionDatesPartiesAndNatureSpecified := True
+      documentsNotInPossessionIdentificationAndHolderAddressSpecified := False } := by
+  simp [ValidRule35TrialDocumentParticulars]
+
+example : ValidRule35OriginalDocumentProduction
+    { originalNonPrivilegedDocumentInPossession := True
+      noticeGivenAtLeastFiveDaysBeforeHearing := False
+      courtAllowsNoticeDuringHearing := True
+      originalProducedInCourt := True
+      documentHandedInWithoutCallingWitness := True } := by
+  simp [ValidRule35OriginalDocumentProduction]
+
+example : ¬ ValidRule35OriginalDocumentProduction
+    { originalNonPrivilegedDocumentInPossession := True
+      noticeGivenAtLeastFiveDaysBeforeHearing := False
+      courtAllowsNoticeDuringHearing := False
+      originalProducedInCourt := True
+      documentHandedInWithoutCallingWitness := True } := by
+  simp [ValidRule35OriginalDocumentProduction]
+
+example : ValidRule35PleadingReferenceNotice
+    { deliveredBeforeHearing := True
+      substantiallyInForm15 := True
+      documentReferencedInPleadingsOrAffidavits := True
+      inspectionRequested := False
+      inspectionAndCopyPermitted := False
+      objectionStatementRequested := False
+      objectionWithinTenDaysWithGrounds := False
+      noPossessionStatementRequested := True
+      affidavitOfNoPossessionWithinTenDays := True
+      whereaboutsKnown := True
+      whereaboutsStatedIfKnown := True
+      defaultingPartyUsesDocument := False
+      courtLeaveGranted := False
+      otherPartyUsesDocument := False } := by
+  simp [ValidRule35PleadingReferenceNotice]
+
+example : ¬ ValidRule35PleadingReferenceNotice
+    { deliveredBeforeHearing := True
+      substantiallyInForm15 := True
+      documentReferencedInPleadingsOrAffidavits := True
+      inspectionRequested := False
+      inspectionAndCopyPermitted := False
+      objectionStatementRequested := False
+      objectionWithinTenDaysWithGrounds := False
+      noPossessionStatementRequested := True
+      affidavitOfNoPossessionWithinTenDays := True
+      whereaboutsKnown := True
+      whereaboutsStatedIfKnown := False
+      defaultingPartyUsesDocument := False
+      courtLeaveGranted := False
+      otherPartyUsesDocument := False } := by
+  simp [ValidRule35PleadingReferenceNotice]
+
+example : ValidRule35PleadingInspection
+    { appearanceToDefendEntered := True
+      documentRelevantToReasonablyAnticipatedIssue := True
+      documentClearlySpecified := True
+      documentInPossession := True
+      inspectionWithinFiveDays := True
+      objectionWithinTenDaysWithGrounds := False
+      documentNotInPossession := False
+      affidavitOfNoPossessionWithinTenDays := False
+      whereaboutsKnown := False
+      whereaboutsStatedIfKnown := False } := by
+  simp [ValidRule35PleadingInspection]
+
+example : ¬ ValidRule35PleadingInspection
+    { appearanceToDefendEntered := True
+      documentRelevantToReasonablyAnticipatedIssue := True
+      documentClearlySpecified := True
+      documentInPossession := False
+      inspectionWithinFiveDays := False
+      objectionWithinTenDaysWithGrounds := False
+      documentNotInPossession := True
+      affidavitOfNoPossessionWithinTenDays := True
+      whereaboutsKnown := True
+      whereaboutsStatedIfKnown := False } := by
+  simp [ValidRule35PleadingInspection]
+
+example : Rule36ReportCompliant
+    { examinationConducted := True
+      reportInWritingAndStatesResultsAndRelevantOpinions := True
+      reportWithinTwoMonthsOrJudgeDirectedPeriod := True
+      partiesInformedWithinFiveDaysOfReceipt := True
+      otherPartyRequestsCompleteCopy := True
+      completeCopyFurnishedImmediatelyOnRequest := True
+      examinationExpenseBorneByPartyCausingIt := True
+      expenseFormsPartOfCosts := True
+      medicalRecordsRequested := True
+      ableToProvideMedicalRecords := True
+      medicalRecordsProvidedWithinTenDaysIfAble := True } := by
+  simp [Rule36ReportCompliant]
+
+example : ¬ Rule36ReportCompliant
+    { examinationConducted := True
+      reportInWritingAndStatesResultsAndRelevantOpinions := True
+      reportWithinTwoMonthsOrJudgeDirectedPeriod := True
+      partiesInformedWithinFiveDaysOfReceipt := True
+      otherPartyRequestsCompleteCopy := True
+      completeCopyFurnishedImmediatelyOnRequest := False
+      examinationExpenseBorneByPartyCausingIt := True
+      expenseFormsPartOfCosts := True
+      medicalRecordsRequested := False
+      ableToProvideMedicalRecords := False
+      medicalRecordsProvidedWithinTenDaysIfAble := False } := by
+  simp [Rule36ReportCompliant]
+
+example : Rule36MedicalRecordsCompliant
+    { examinationConducted := False
+      reportInWritingAndStatesResultsAndRelevantOpinions := False
+      reportWithinTwoMonthsOrJudgeDirectedPeriod := False
+      partiesInformedWithinFiveDaysOfReceipt := False
+      otherPartyRequestsCompleteCopy := False
+      completeCopyFurnishedImmediatelyOnRequest := False
+      examinationExpenseBorneByPartyCausingIt := False
+      expenseFormsPartOfCosts := False
+      medicalRecordsRequested := True
+      ableToProvideMedicalRecords := False
+      medicalRecordsProvidedWithinTenDaysIfAble := False } := by
+  simp [Rule36MedicalRecordsCompliant]
+
+example : ¬ Rule36MedicalRecordsCompliant
+    { examinationConducted := False
+      reportInWritingAndStatesResultsAndRelevantOpinions := False
+      reportWithinTwoMonthsOrJudgeDirectedPeriod := False
+      partiesInformedWithinFiveDaysOfReceipt := False
+      otherPartyRequestsCompleteCopy := False
+      completeCopyFurnishedImmediatelyOnRequest := False
+      examinationExpenseBorneByPartyCausingIt := False
+      expenseFormsPartOfCosts := False
+      medicalRecordsRequested := True
+      ableToProvideMedicalRecords := True
+      medicalRecordsProvidedWithinTenDaysIfAble := False } := by
+  simp [Rule36MedicalRecordsCompliant]
+
+example : Rule36PlanOrPhotographAdmissionEffect
+    { intentionToTenderPlanDiagramModelOrPhotograph := True
+      noticeWithinSixtyDaysAfterCloseOfPleadings := True
+      inspectionOffered := True
+      admissionRequiredWithinTenDays := True
+      recipientFailedToAdmitWithinTenDays := True
+      documentReceivableOnProductionWithoutFurtherProof := True } := by
+  simp [Rule36PlanOrPhotographAdmissionEffect]
+
+example : ¬ Rule36PlanOrPhotographAdmissionEffect
+    { intentionToTenderPlanDiagramModelOrPhotograph := True
+      noticeWithinSixtyDaysAfterCloseOfPleadings := False
+      inspectionOffered := True
+      admissionRequiredWithinTenDays := True
+      recipientFailedToAdmitWithinTenDays := True
+      documentReceivableOnProductionWithoutFurtherProof := True } := by
+  simp [Rule36PlanOrPhotographAdmissionEffect]
+
+example : Rule36SecondMedicalExaminationPermitted
+    { firstExaminationConducted := True
+      furtherExaminationNecessaryOrDesirableForFullInformation := True
+      secondAndFinalExaminationRequired := True
+      examinationCompliesWithRule36NoticeAndExpenseConditions := True } := by
+  simp [Rule36SecondMedicalExaminationPermitted]
+
+example : ¬ Rule36SecondMedicalExaminationPermitted
+    { firstExaminationConducted := True
+      furtherExaminationNecessaryOrDesirableForFullInformation := False
+      secondAndFinalExaminationRequired := True
+      examinationCompliesWithRule36NoticeAndExpenseConditions := True } := by
+  simp [Rule36SecondMedicalExaminationPermitted]
+
+example : Rule36DeathClaimantExaminationRequired
+    { claimantClaimsDamagesForDeathOfAnother := True
+      claimantHealthAllegedRelevantToDamages := True
+      examinationRequested := True
+      claimantUndergoesExaminationUnderRule36 := True } := by
+  simp [Rule36DeathClaimantExaminationRequired]
+
+example : ¬ Rule36DeathClaimantExaminationRequired
+    { claimantClaimsDamagesForDeathOfAnother := True
+      claimantHealthAllegedRelevantToDamages := True
+      examinationRequested := True
+      claimantUndergoesExaminationUnderRule36 := False } := by
+  simp [Rule36DeathClaimantExaminationRequired]
+
+example : Rule36PropertyInspectionCompliant
+    { propertyConditionMayBeRelevant := True
+      noticeGivenAtAnyStage := True
+      recipientReliesOnPropertyOrHasPossessionOrControl := True
+      inspectionOrExaminationRequired := True
+      fairSampleMayBeInspected := True
+      availabilityPeriodDays := 10
+      natureOfExaminationSpecifiedOnRequest := True
+      examinationWouldMateriallyPrejudiceRecipient := True
+      recipientRefusesBecauseMaterialPrejudice := True
+      disputeReferredToJudgeOnNotice := True
+      judgeMakesAppropriateOrder := True } := by
+  simp [Rule36PropertyInspectionCompliant]
+
+example : ¬ Rule36PropertyInspectionCompliant
+    { propertyConditionMayBeRelevant := True
+      noticeGivenAtAnyStage := True
+      recipientReliesOnPropertyOrHasPossessionOrControl := True
+      inspectionOrExaminationRequired := True
+      fairSampleMayBeInspected := True
+      availabilityPeriodDays := 11
+      natureOfExaminationSpecifiedOnRequest := True
+      examinationWouldMateriallyPrejudiceRecipient := True
+      recipientRefusesBecauseMaterialPrejudice := True
+      disputeReferredToJudgeOnNotice := True
+      judgeMakesAppropriateOrder := True } := by
+  simp [Rule36PropertyInspectionCompliant]
+
+example : Rule36ExpertDisclosureCompliant
+    { plaintiffIntendsToCallExpert := True
+      defendantIntendsToCallExpert := True
+      plaintiffNoticeWithinThirtyDaysAfterClose := True
+      defendantNoticeWithinSixtyDaysAfterClose := True
+      plaintiffSummaryWithinNinetyDaysAfterClose := True
+      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
+      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
+      summaryCompiledByExpert := True
+      summaryInExpertsOwnWords := True
+      summaryForAssistanceOfCourt := True
+      summaryStatementOfTruth := True
+      singleJointExpertConsidered := True
+      jointMinuteWithinTwentyDaysAfterLastExpertReport := True } := by
+  simp [Rule36ExpertDisclosureCompliant]
+
+example : ¬ Rule36ExpertDisclosureCompliant
+    { plaintiffIntendsToCallExpert := True
+      defendantIntendsToCallExpert := True
+      plaintiffNoticeWithinThirtyDaysAfterClose := False
+      defendantNoticeWithinSixtyDaysAfterClose := True
+      plaintiffSummaryWithinNinetyDaysAfterClose := True
+      defendantSummaryWithinOneHundredTwentyDaysAfterClose := True
+      expertNoticeAndSummaryBeforeFirstCaseManagementConference := True
+      summaryCompiledByExpert := True
+      summaryInExpertsOwnWords := True
+      summaryForAssistanceOfCourt := True
+      summaryStatementOfTruth := True
+      singleJointExpertConsidered := True
+      jointMinuteWithinTwentyDaysAfterLastExpertReport := True } := by
+  simp [Rule36ExpertDisclosureCompliant]
+
+
 end SouthAfricanUniformRules
