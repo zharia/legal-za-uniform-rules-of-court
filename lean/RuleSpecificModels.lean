@@ -37695,22 +37695,22 @@ example : rule36PlaintiffExpertNoticeExpiry
 
 example : rule36DefendantExpertNoticeExpiry
     { year := 2026, month := 4, day := 2 } =
-      some { year := 2026, month := 7, day := 1 } := by
+      some { year := 2026, month := 7, day := 2 } := by
   native_decide
 
 example : rule36PlaintiffExpertSummaryExpiry
     { year := 2026, month := 4, day := 2 } =
-      some { year := 2026, month := 8, day := 12 } := by
+      some { year := 2026, month := 8, day := 14 } := by
   native_decide
 
 example : rule36DefendantExpertSummaryExpiry
     { year := 2026, month := 4, day := 2 } =
-      some { year := 2026, month := 9, day := 23 } := by
+      some { year := 2026, month := 9, day := 28 } := by
   native_decide
 
 example : rule36PlanNoticeExpiry
     { year := 2026, month := 4, day := 2 } =
-      some { year := 2026, month := 7, day := 1 } := by
+      some { year := 2026, month := 7, day := 2 } := by
   native_decide
 
 example : rule36PlanAdmissionExpiry
