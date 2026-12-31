@@ -4252,3 +4252,8 @@ The batch expands Rule 26 notice-bar and Rule 29 trial-notice boundary coverage,
 - Rule 27–29 implementation batch passed run #52981372798. A first attempted Rule 28 negative consequential-adjustment fixture was corrected: the negative date must fall after the 15-court-day period measured from the actual amendment-effected date, not before that date. The corrected March 25 fixture is validated.
 - Provenance is reconciled to 4,128 named declarations across eight modules in `29145b69fa2609e8eb70b3337f4db4ce7cf1d0ec`; fresh Pages/source/browser validation pending.
 - Rule 28 seasonal-exclusion scope, source/version proof, and remaining negative/combined objection cases remain open. No Rule is promoted to Complete.
+
+
+## Rules 30–32 integrated regression batch — 31 December 2026
+
+Added executable witnesses across Rule 30 application admissibility and the no-knowing-step gate, Rule 30(4)'s restricted further-step exception, Rule 30A's three independent default sources, ten-day cure period, unremedied-default requirement and court-remedy alternatives, Rule 31 confession/default/registrar/rescission routes, and Rule 32 summary-judgment eligibility, affidavit, liquid-document and defence routes. The implementation is committed in `39fd36ef856a82172309012572a848cefcfc8a08`; Lean validation is pending. The provenance inventory remains 4,128 named declarations because the batch adds anonymous examples only.
