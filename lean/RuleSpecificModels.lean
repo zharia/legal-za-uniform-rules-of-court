@@ -37759,4 +37759,139 @@ example : rule37DiscoveryAfterTrialNoticeExpiry
       some { year := 2026, month := 4, day := 28 } := by
   native_decide
 
+
+/-! ## Rule 34 / 34A adversarial regression batch
+
+The baseline offer fixture is valid only at the 15-day acceptance boundary.
+Variants below attack late acceptance, address requirements, confidentiality,
+enforcement notice, interim-payment amount caps, good cause and contribution
+adjustment scope.
+-/
+
+def rule34ComprehensiveValidFixture : Rule34ComprehensiveSafeguards :=
+  { noticeGivenToAllParties := True
+    noticeStatesUnconditionalOrWithoutPrejudice := True
+    noticeStatesAllOrPartCostsOfferAndConditions := True
+    noticeStatesClaimAndCostsOrClaimOnly := True
+    costsDisclaimerMade := False
+    reasonsForCostsDisclaimerGiven := False
+    actionSetDownOnCostsAlone := False
+    accepted := True
+    daysFromReceiptOfNoticeToAcceptance := 15
+    lateAcceptanceWrittenConsentOrCourtOrder := False
+    lateAcceptanceConditionsFair := False
+    registrarSatisfiedAcceptanceRequirements := False
+    registrarHandsOverPowerOfAttorney := False
+    failureToPayOrPerformWithinTenDaysAfterAcceptanceNotice := False
+    fiveDaysWrittenEnforcementNotice := False
+    applicationThroughRegistrarToJudge := False
+    applicationIncludesCosts := False
+    alternativeNoticeAddressUsed := False
+    alternativeAddressNotPostOfficeBoxOrPosteRestante := False
+    alternativeAddressWithinTwentyFiveKilometresOfRegistrar := False
+    emailAddressAvailable := False
+    emailAddressProvided := False
+    noticeDeliveredAtEitherPermittedAddress := False
+    acceptedOfferNotInSatisfactionOfClaimAndCosts := False
+    fiveDaysNoticeBeforeCostsOnlyApplication := False
+    costsOnlyApplicationMade := False
+    withoutPrejudice := True
+    judgmentGiven := False
+    offerDisclosedBeforeJudgment := False
+    registrarFileContainsWithoutPrejudiceReference := False
+    offerBroughtToCourtAfterJudgmentForCosts := False
+    costsJudgmentGivenInIgnoranceOfOffer := False
+    writtenNoticeToRegistrarWithinFiveDaysOfCostsJudgment := False
+    costsQuestionReconsidered := False
+    courtCostsDiscretionPreserved := False
+    improperDisclosureToJudgeOrCourt := False
+    adverseCostsEvenIfDiscloserSuccessful := False
+    motionOrReconventionOrRule13Relief := False }
+
+example : Rule34ComprehensiveSafeguardsCompliant
+    rule34ComprehensiveValidFixture := by
+  simp [Rule34ComprehensiveSafeguardsCompliant, rule34ComprehensiveValidFixture]
+
+example : ¬ Rule34ComprehensiveSafeguardsCompliant
+    ({ rule34ComprehensiveValidFixture with
+       daysFromReceiptOfNoticeToAcceptance := 16 } :
+      Rule34ComprehensiveSafeguards) := by
+  simp [Rule34ComprehensiveSafeguardsCompliant, rule34ComprehensiveValidFixture]
+
+example : Rule34ComprehensiveSafeguardsCompliant
+    ({ rule34ComprehensiveValidFixture with
+       daysFromReceiptOfNoticeToAcceptance := 16
+       lateAcceptanceWrittenConsentOrCourtOrder := True
+       lateAcceptanceConditionsFair := True } :
+      Rule34ComprehensiveSafeguards) := by
+  simp [Rule34ComprehensiveSafeguardsCompliant, rule34ComprehensiveValidFixture]
+
+example : ¬ Rule34ComprehensiveSafeguardsCompliant
+    ({ rule34ComprehensiveValidFixture with
+       alternativeNoticeAddressUsed := True
+       alternativeAddressNotPostOfficeBoxOrPosteRestante := True
+       alternativeAddressWithinTwentyFiveKilometresOfRegistrar := False
+       emailAddressAvailable := True
+       emailAddressProvided := False
+       noticeDeliveredAtEitherPermittedAddress := True } :
+      Rule34ComprehensiveSafeguards) := by
+  simp [Rule34ComprehensiveSafeguardsCompliant, rule34ComprehensiveValidFixture]
+
+example : ¬ Rule34ComprehensiveSafeguardsCompliant
+    ({ rule34ComprehensiveValidFixture with
+       offerDisclosedBeforeJudgment := True } :
+      Rule34ComprehensiveSafeguards) := by
+  simp [Rule34ComprehensiveSafeguardsCompliant, rule34ComprehensiveValidFixture]
+
+example : ¬ Rule34ComprehensiveSafeguardsCompliant
+    ({ rule34ComprehensiveValidFixture with
+       failureToPayOrPerformWithinTenDaysAfterAcceptanceNotice := True
+       fiveDaysWrittenEnforcementNotice := False
+       applicationThroughRegistrarToJudge := True
+       applicationIncludesCosts := True } :
+      Rule34ComprehensiveSafeguards) := by
+  simp [Rule34ComprehensiveSafeguardsCompliant, rule34ComprehensiveValidFixture]
+
+example : Rule34AQuantifiedPaymentCompliant
+    { interimPaymentOrdered := True
+      likelyRecoverableDamages := 100000
+      reasonableProportionCap := 60000
+      interimPaymentAmount := 55000
+      contributoryNegligenceConsidered := True
+      setoffConsidered := True
+      counterclaimConsidered := True
+      courtConsidersAmountJust := True } := by
+  simp [Rule34AQuantifiedPaymentCompliant]
+
+example : ¬ Rule34AQuantifiedPaymentCompliant
+    { interimPaymentOrdered := True
+      likelyRecoverableDamages := 100000
+      reasonableProportionCap := 60000
+      interimPaymentAmount := 60001
+      contributoryNegligenceConsidered := True
+      setoffConsidered := True
+      counterclaimConsidered := True
+      courtConsidersAmountJust := True } := by
+  simp [Rule34AQuantifiedPaymentCompliant]
+
+example : ¬ Rule34AFurtherApplicationPermitted
+    { previousApplicationGrantedOrRefused := True
+      furtherApplicationMade := True
+      goodCauseShown := False } := by
+  simp [Rule34AFurtherApplicationPermitted]
+
+example : ¬ Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesFinalOrInterlocutoryAdjustmentOrder := True
+      plaintiffRepaysAllOrPart := False
+      paymentVariedOrDischarged := False
+      anotherDefendantPaysContributionOrIndemnity := True
+      recoveryRelatesToClaimOrRemedy := False
+      paymentPaidInFullToPlaintiff := True
+      courtOrdersDifferentPaymentTreatment := False
+      furtherProcedureOrEarlyTrialDirected := False
+      claimInReconvention := False } := by
+  simp [Rule34AFinalAdjustmentCompliant]
+
+
 end SouthAfricanUniformRules
