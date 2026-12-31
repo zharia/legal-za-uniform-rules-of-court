@@ -4329,3 +4329,8 @@ The Rule 41(1)–(4) withdrawal, abandonment, registrar notification and settlem
 ## Rule 41A–Rule 41 settlement enforcement bridge — 31 December 2026
 
 Added a scoped cross-rule predicate for Rule 41A(8)(e) and Rule 41(4). When a mediation settlement is reached, the Rule 41A model must record that Rule 41 applies mutatis mutandis and the Rule 41 settlement state must identify the settlement. Where a party actually applies for judgment on an unperformed mediation settlement, the Rule 41(4) written/signed settlement, non-withdrawal, non-performance, five-day notice and court-discretion premises are enforced. The bridge does not require every mediation settlement to generate an enforcement application. Positive and negative examples plus a theorem extracting the five-day notice condition are included. Implementation commit `629510bdd87ceddcbefce32166b011d8a0812985`; Lean validation pending. The new named declaration requires provenance inventory regeneration.
+
+
+## Rule 41A–Rule 41 bridge proof correction — 31 December 2026
+
+The first bridge build exposed a Lean proof-shape issue: the Rule 41(4) application predicate is itself an implication, so the theorem had to apply the application premise a second time before projecting the five-day notice conjunct. The correction is committed in `deada1af0f27f9bf8fa119ca0d91b043b9dae657`; full Lean validation is pending. The 4,134-entry provenance inventory already includes both the bridge definition and theorem; the correction does not change declaration count or line positions.
