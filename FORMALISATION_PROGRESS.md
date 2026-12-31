@@ -4517,3 +4517,11 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Added Form 7 third-party notice checks for annexed grounds, variable notice period, valid service-address type and the printed 20-day plea period.
 - Added Form 8 alleged-partner notice checks for the partnership period, 10-day notice, filing/service, address type and consequence warning.
 - Added 14 positive/negative theorems, provenance entries and CI theorem-presence guards. Full Lean and Pages validation are pending.
+
+
+## Validation checkpoint — expanded Schedule coverage — 31 December 2026
+
+- The expanded First and Second Schedule document-completion code passed the full Lean build and unfinished-proof/axiom guard in [run #1448](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53012882050), commit \`c0da158fffdefb4369e15524d6c7efe5652eec31\`.
+- The updated provenance, source consistency, public-guide and browser checks passed in [Pages run #2736](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013174756).
+- The declaration inventory now records 4,353 declarations across eight Lean modules, including 397 declarations in \`ScheduleFormCatalogue.lean\`.
+- The matrix now records explicit document-completion predicates for all active forms except Second Schedule Form D, which remains at field-inventory level because its full text is not included in the permitted transcription corpus. This does not mean the other predicates are complete schemas.
