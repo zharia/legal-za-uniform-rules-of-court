@@ -4703,3 +4703,12 @@ Added six executable positive/negative witnesses to the existing Rule 35–37 mo
 The full Lean build and unfinished-proof/axiom guard passed in [run #1466](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53026633277), commit `c8315948e14dba7bd75cb37a876682210c4d787a`.
 
 This batch closes only these regression cases. Rules 35, 36 and 37 remain Partial: complete clause/source-version reconciliation, all remaining exceptions and discretionary outcomes, exact date arithmetic and independent review remain open. Next implementation batch: deepen the linked Rule 35–37 procedural transitions and deadline boundaries, then continue into the next unblocked Rule group rather than treating this test increment as a milestone exit.
+
+
+## M2 — Rules 36–37 court-day deadline regressions — 31 December 2026
+
+Added six date-level Lean examples using the shared South African deadline engine and Rule 1's default court-day unit. The cases exercise a 15-court-day medical-examination notice (including rejection one court day short across the Easter/Freedom Day holiday interval), a five-court-day medical-objection period, the ten-court-day plaintiff pre-trial notice, and the sequential thirty-court-day defendant fallback period. The example dates resolve to 28 April 2026, 13 April 2026, 20 April 2026 and 3 June 2026 respectively.
+
+The first build attempt exposed deterministic heartbeat exhaustion from kernel reduction of the full date resolver. The six examples were changed to `native_decide`, retaining kernel-checked evaluation while avoiding the interpreter heartbeat ceiling. The corrected full eight-module build and unfinished-proof/axiom guard passed in [run #1468](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53027388580), commit `88f8ae45b3fa376f63d1942a758993402cdf57c8`.
+
+These are selected date regressions, not complete deadline closure. Rule 36's remaining report, expert, joint-minute and plan/photo clocks, and Rule 37's 15-day discovery, 10-day preparation, 25-day minute and backward conference cut-offs still require their own boundary fixtures. Rules 36–37 remain Partial.
