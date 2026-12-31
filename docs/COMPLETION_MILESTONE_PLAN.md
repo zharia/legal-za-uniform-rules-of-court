@@ -58,6 +58,9 @@ Cover every remaining Rule and lettered provision, including curatorship, interp
 
 ## M5 — All Schedules and forms
 
+**1 January 2027 — Rule 26 bar / Rule 27 remedial integration:** eight declarations compose an existing Rule 26 automatic bar with the two distinct Rule 27 routes: late extension plus an actual expiry-consequence order, or actual Rule 27(3) condonation supported by non-compliance and good cause. Four regressions accept both valid routes and reject an application without an order and condonation without good cause. Implementation commit 88f4be7022be99174691558b20e13feb0b0b7b8b; full Lean and Pages validation pending. Rule 26 and Rule 27 remain Partial for remaining calendar, source/version, adversarial and independent-review gates.
+
+
 **1 January 2027 — Form 17/Form 26 Rule 27(3) condonation bridge:** eight Lean declarations add late-reply and late-opposition routes. Both require identified non-compliance, actual court condonation and good cause; the positive fixture deliberately omits application notice to preserve the distinction between Rule 27(3) condonation and Rule 27(1) extension/abridgement. Positive/negative regressions cover Form 17 and Form 26. Implementation commit 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720; validation pending. Rule 26 automatic-bar integration remains open; M5 remains Partial.
 
 
