@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4441 declarations across 388 module/section groups; 388 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4445 declarations across 388 module/section groups; 388 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -5943,3 +5943,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4063)
 - theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4068)
 **Proof boundary:** resolves the two ten-day periods using Rule 1's default court-day unit, excluding weekends/public holidays and Rule 70(3B)(b)'s 16 December–15 January period. The regression example with notice received on 10 December 2026 resolves inspection expiry to 26 January 2027 and opposition expiry to 9 February 2027. The resolver uses a bounded one-year exclusion-date set and does not model any case-specific variation or condonation.
+
+### lean/ScheduleFormCatalogue.lean — Form 17 — Rule 43 reply deadline resolved under Rule 1
+**Declarations:** 4  
+**Rule/source references:** Rule 1 and Rule 43 in the supplied Rules transcription; [Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
+- def form17ReplyDeadlineSpec (L4081)
+- def resolveForm17ReplyDeadline (L4091)
+- theorem form17_unqualified_reply_days_use_rule1_court_days (L4096)
+- theorem form17_reply_deadline_from_10_december_2026_is_28_december_2026 (L4100)
+**Proof boundary:** selects Rule 1's default court-day unit for the unqualified ten-day reply period and resolves the example receipt date using the South African weekend/public-holiday calendar. It does not model case-specific judicial variation, condonation or whether the reply is substantively adequate.
