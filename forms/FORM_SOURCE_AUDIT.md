@@ -137,3 +137,10 @@ The image check also confirmed that current First Schedule Form 2A (Rule 46A) re
 The current Form 21 Gazette image comparison remains complete for GN R.5560/2024, GG 51627, pp. 24–26. The executable model has now been extended beyond the printed-condition checklist to represent the conditional and discretionary event routes in conditions 8(a)–(c) and 14. In particular, cancellation and loss-recovery judgment are separate judicial outcomes; re-auction is not automatic; possession does not itself create an eviction order; and conveyancer replacement is available only on the stated performance-failure trigger. See [Form schema completion matrix](../docs/FORM_SCHEMA_COMPLETION_MATRIX.md) and [Lean provenance](../docs/LEAN_MODEL_PROVENANCE.md).
 
 This is a semantic/workflow increment, not a further source-image proof and not independent legal sign-off. The remaining field-schema, other-form image comparisons and Form 16B source/form discrepancy remain open.
+
+
+## Form 21 typed financial schema — 31 December 2026
+
+The Form 21 implementation now supplements the printed-condition checklist and discretionary workflow predicates with typed financial inputs: purchase price, deposit, municipal charges, association levies, transfer costs, occupational rental, purchaser-delay interest and the guarantee-delivery period. Amounts are integer cents; interest is represented in basis points. Conditional fields are required only when their corresponding source condition applies. A zero municipal balance is a valid recorded amount.
+
+No rounding convention is inferred for the ten per cent deposit calculation, and the source's blank sheriff-commission formula is not populated by conjecture. The schema is not a determination of the amount legally due or a substitute for verifying transaction data. See [Form schema completion matrix](../docs/FORM_SCHEMA_COMPLETION_MATRIX.md) and [Lean model provenance](../docs/LEAN_MODEL_PROVENANCE.md).
