@@ -133,14 +133,14 @@ proof_complete = [
     and ("Full field-by-field visual comparison completed" in line
          or "Full primary Gazette page comparison completed" in line)
 ]
-assert len(proof_complete) == 33, (
-    f"expected 33 active forms with full field-by-field page-image proof, got {len(proof_complete)}"
+assert len(proof_complete) == 36, (
+    f"expected 36 active forms with full field-by-field page-image proof, got {len(proof_complete)}"
 )
 proof_open = [line for line in form_matrix.splitlines()
               if re.match(r"^\|\s*(First|Second)\s*\|", line)
               and line not in proof_complete]
-assert len(proof_open) == 5, f"expected 5 active forms still awaiting full page-image proof, got {len(proof_open)}"
-for form in ("2B", "2C", "8", "9", "10", "11", "12", "16A", "20A", "21A", "26", "27"):
+assert len(proof_open) == 2, f"expected 2 active forms still awaiting full page-image proof, got {len(proof_open)}"
+for form in ("2B", "2C", "8", "9", "10", "11", "12", "16A", "20A", "21A", "26", "27", "2", "2(A)", "17"):
     assert any(re.match(rf"^\|\s*First\s*\|\s*{form}\s*\|", line)
                and "Full field-by-field visual comparison completed" in line
                for line in proof_complete), f"Form {form} Gazette image proof must be recorded"
