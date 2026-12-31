@@ -4616,7 +4616,8 @@ The later source-audit pass completed full field-by-field visual comparison of c
 
 ## M5 — Form D conditional encumbrance accounting — 31 December 2026
 
-- Refined the historical Second Schedule Form D predicate. It now distinguishes (a) encumbrances that require particulars and (b) no encumbrances, which requires an express none statement. The four new theorems cover both positive branches and reject missing details/omitted none statements.
-- The complete eight-module Lean build and unfinished-proof/axiom guard passed in [run #1452](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018566564), commit `47a1b4d9b79ac0b1edc2be80953bb8c371dc1d1a`.
-- Added all four declarations to the provenance inventory; [Pages run #2804](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018685598) passed the provenance and site checks.
+- Refined the historical Second Schedule Form D predicate. Where encumbrances exist, their particulars must be completed; where none exist, the form's standard “no encumbrances save and except the following” wording permits an empty exception list. Three theorems test the no-encumbrance branch, reject missing particulars when encumbrances exist, and accept listed encumbrances.
+- The initial four-theorem version was corrected because requiring a separate express “None” entry would add a requirement not stated in the transcription. The current model avoids that overconstraint.
+- The earlier eight-module Lean build passed in [run #1452](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018566564); the corrected model's final build is [run #1454](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53019545619) (pending at this checkpoint).
+- Updated the provenance inventory to the corrected three-theorem model; [Pages run #2813](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53019651278) passed provenance and site checks.
 - Form D remains a historical source transcription. Its present legal currency and suitability for current deeds-office use remain unverified; this predicate does not replace a current deeds-office search.
