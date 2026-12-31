@@ -52,3 +52,7 @@ Rule 25(1) carries inline substitutions by GNR 2021, GNR 2164 and GNR 2642. Rule
 ## Per-allegation joinder-of-issue model — 31 December 2026
 
 Added `Rule25MaterialAllegationTreatment` and a detailed list predicate. Each material allegation marked as not specifically dealt with must be denied by the joinder of issue; an allegation specifically dealt with is not burdened by that default-denial condition. The detailed predicate is paired with the existing aggregate Rule 25 joinder predicate, and positive, negative and no-joinder cases are executable. The implementation passed the full Lean build in run #52955648817. Rule 25 remains Partial pending further trigger/necessity and source/version evidence.
+
+## Rule 25 integrated response and closure suite — 31 December 2026
+
+Added a reusable replication-sequence fixture and positive/negative witnesses for the 15-day initial response, necessary replication, plea to reconvention, Rule 22 compliance of that plea, 10-day replication-in-reconvention and further-pleading windows, and customary designation. A separate bare-joinder fixture proves that no replication/further pleading is required and that issue/pleadings close only when the supplied Rule 29(b) condition is satisfied. The per-allegation Rule 25 model is now tested in conjunction with the existing sequence predicate. Additional calendar cases cover month-end, leap-day and invalid-date boundaries. The batch is committed in `51614c1e70c7461da04573e87d51071b527f95f9`; integrated Lean validation is pending.
