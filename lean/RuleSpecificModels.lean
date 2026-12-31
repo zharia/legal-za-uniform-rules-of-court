@@ -13035,7 +13035,7 @@ def Rule41SettlementJudgmentApplication (s : Rule41SettlementPerformance) : Prop
 structure Rule41SettlementNoticeTimeline where
   noticeServedDate : GregorianDate
   hearingDate : GregorianDate
-  noticeServedOnAllInterestedParties : Prop
+  noticeServedOnAllInterestedParties : Bool
 
 def rule41SettlementNoticeDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 41 4 5
@@ -13048,7 +13048,7 @@ def rule41SettlementNoticeEarliestHearingDate (noticeServedDate : GregorianDate)
 
 def Rule41SettlementNoticeTimelineCompliant
     (t : Rule41SettlementNoticeTimeline) : Prop :=
-  t.noticeServedOnAllInterestedParties ∧
+  t.noticeServedOnAllInterestedParties = true ∧
     southAfricanDeadlineSatisfiedBetween rule41SettlementNoticeDeadlineSpecification
       t.noticeServedDate t.hearingDate = some true
 
@@ -13063,25 +13063,25 @@ example : rule41SettlementNoticeEarliestHearingDate
 example : Rule41SettlementNoticeTimelineCompliant
     { noticeServedDate := { year := 2026, month := 12, day := 24 }
       hearingDate := { year := 2027, month := 1, day := 4 }
-      noticeServedOnAllInterestedParties := True } := by
+      noticeServedOnAllInterestedParties := true } := by
   native_decide
 
 example : ¬ Rule41SettlementNoticeTimelineCompliant
     { noticeServedDate := { year := 2026, month := 12, day := 24 }
       hearingDate := { year := 2026, month := 12, day := 31 }
-      noticeServedOnAllInterestedParties := True } := by
+      noticeServedOnAllInterestedParties := true } := by
   native_decide
 
 example : ¬ Rule41SettlementNoticeTimelineCompliant
     { noticeServedDate := { year := 2026, month := 12, day := 24 }
       hearingDate := { year := 2027, month := 1, day := 4 }
-      noticeServedOnAllInterestedParties := False } := by
+      noticeServedOnAllInterestedParties := false } := by
   native_decide
 
 example : ¬ Rule41SettlementNoticeTimelineCompliant
     { noticeServedDate := { year := 2027, month := 2, day := 29 }
       hearingDate := { year := 2027, month := 3, day := 15 }
-      noticeServedOnAllInterestedParties := True } := by
+      noticeServedOnAllInterestedParties := true } := by
   native_decide
 
 
