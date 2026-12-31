@@ -56,6 +56,9 @@ Cover every remaining Rule and lettered provision, including curatorship, interp
 
 ## M5 — All Schedules and forms
 
+**31 December 2026 batch update:** `docs/FORM_SCHEMA_COMPLETION_MATRIX.md` now records all 38 active forms individually, separating field-slot catalogue presence, existing executable constraints, and source-image proof. The field-slot inventory is present for all 38; this does not satisfy the complete-schema exit criterion. Selected conditional/procedural validation exists for Forms 2A, 8, 12, 13, 16A, 17, 20A, 21, 26 and 27, with dedicated models for Forms 16B and 25. Full field-by-field image proof is recorded only for Form 25; Form 16B has a targeted comparison and unresolved discrepancy. M5 remains Partial. The next implementation tranche is the summons/notice family, followed by discovery/subpoena, execution/writ and Second Schedule forms.
+
+
 Cover every First and Second Schedule provision and all 38 active forms using only form/source materials already included directly in the repository's Uniform Rules source documentation. Compare every available form image/text within that corpus, including footnotes and layout-sensitive fields. Complete schemas (types, requiredness, conditionality, allowed values and cross-field validation), governing-Rule links and historical version selection. If the controlling form or source image is absent from the permitted corpus, record a gap; do not retrieve an outside substitute.
 
 **Exit:** 38/38 active forms have documented primary-source comparison and complete schema/traceability disposition; any legal discrepancy has a named disposition and cannot be concealed by an inventory count.
