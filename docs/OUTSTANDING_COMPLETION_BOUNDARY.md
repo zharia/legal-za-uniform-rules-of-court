@@ -2151,3 +2151,6 @@ Rule 41(1)–(4) now has an additional regression batch for pre-/post-set-down w
 
 
 The Rule 41A(8)(e) to Rule 41(4) cross-rule bridge is Lean-validated in run #52999413845. It is deliberately scoped to an actual application for judgment on an unperformed mediation settlement and does not require enforcement proceedings for every mediated settlement. The named declaration inventory is now 4134; the refreshed provenance/site check is running in #52999699667.
+
+
+Rule 41A now has additional definition-level tests for voluntary agreement, mediator impartiality and independence, and ordinary/urgent notice routes. The urgent dispensation is expressly tested not to waive without-prejudice or non-filing status. The 4,134-entry provenance map is refreshed in `3ff9ff6fc60020ba9d6b7e71cbdf7a6f7bd73398`; Lean and Pages validation pending.
