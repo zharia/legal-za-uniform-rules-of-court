@@ -2200,3 +2200,8 @@ This does **not** close M5. All 38 active forms have field-slot inventories, but
 ## M5 — Form 21 clause-level gap confirmed — 31 December 2026
 
 The Form 21 schema matrix now maps every condition (1–14), the heading, execution certificate and purchaser undertaking to existing executable coverage and remaining schema/workflow work. The current Lean predicate covers selected auction/deposit/guarantee/payment fields only. It does not yet model the bid-dispute and sheriff discretion routes, purchaser-default judicial remedies, possession/occupation, transfer alternatives, insurance, title qualifications or conveyancer replacement. The 2024 transcription itself still lacks full primary Gazette page-image proof. See [FORM_SCHEMA_COMPLETION_MATRIX.md](FORM_SCHEMA_COMPLETION_MATRIX.md). This is a more precise gap register, not a completion claim. M5 remains **Partial**; implementation and primary-source comparison remain open.
+
+
+### Form 21 source-proof distinction — 31 December 2026
+
+The repository's amendment impact map records Gazette pp. 24–25 as visually image-checked. The earlier Form 21 checklist did not distinguish that page-level inspection from independent line-by-line transcription proof. The source audit and form transcription now make the distinction explicit: visual page inspection is recorded; field/clause/signature/acknowledgement comparison remains open. This does not close the source-proof gate or change Form 21's Partial status.
