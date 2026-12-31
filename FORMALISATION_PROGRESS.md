@@ -1,3 +1,9 @@
+# Integrated multi-Rule execution checkpoint — 1 January 2027
+
+## M5 form-source evidence batch — 1 January 2027
+
+Completed full page-image comparison of First Schedule Forms 2B and 2C against the primary English Gazette pages in GN R.61/2019, GG 42186. Form 2B: pp. 18–19. Form 2C and its prescribed supporting affidavit: pp. 20–25. Compared headings, party/case fields, operative notices and relief, annexures, alternative applicant routes, payment evidence, costs alternatives, signature/oath and commissioner blocks. No transcription discrepancy was identified. Updated `forms/FORM_SOURCE_AUDIT.md`, `docs/FORM_SCHEMA_COMPLETION_MATRIX.md`, `docs/OUTSTANDING_COMPLETION_BOUNDARY.md` and `docs/COMPLETION_MILESTONE_PLAN.md` in this batch. Visual source-proof coverage advances from 27/38 to 29/38; nine remain (Forms 2, 2(A), 17, 20A, 21A, 26, 27, 16B and Second Schedule Form D). This is not a Lean implementation or validation claim; schemas, procedural workflows, Rule cross-reconciliation and M5 remain Partial.
+
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
 > **Active deadline and execution plan:** complete a repository-backed candidate within the next 24 hours. The canonical work sequence, definition of done, validation gates and deliverables are in [docs/ONE_DAY_COMPLETION_PLAN.md](docs/ONE_DAY_COMPLETION_PLAN.md). The previous multi-month estimate is superseded. Work remains batched across Rule families; declaration counts do not establish completion.
