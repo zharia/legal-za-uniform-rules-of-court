@@ -16,6 +16,10 @@ Forms 2B and 2C have now received full field-by-field comparison against the Eng
 
 Forms 20A and 21A have now received full field-by-field comparison against the English Gazette page images in GN R.1272/2017, GG 41257: Form 20A, pp. 39–40; Form 21A, pp. 40–42. The comparison found no transcription discrepancy; p. 42 also confirms the 22 December 2017 commencement. The source audit, form matrix and master matrix record the evidence. The visual-proof queue is now **31/38 complete, 7 remaining**: First Schedule Forms 2, 2(A), 17, 26 and 27; First Schedule Form 16B; and Second Schedule Form D. This closes only the image-comparison subtask for Forms 20A/21A; their full schemas, Rule/workflow assurance and M5 exit criteria remain open. No Lean validation is claimed for this source-only batch.
 
+## M5 form-source verification — 1 January 2027 (third batch)
+
+Forms 26 and 27 have now received full field-by-field comparison against the English Gazette page images in GN R.107/2020, GG 43000: Form 26, pp. 35–36; Form 27, pp. 36–37. The comparison found no transcription discrepancy; p. 37 confirms commencement on 9 March 2020. The source audit, form matrix and master matrix record the evidence. The visual-proof queue is now **33/38 complete, 5 remaining**: First Schedule Forms 2, 2(A), 17 and 16B; Second Schedule Form D. This closes only the image-comparison subtask for Forms 26/27; their full schemas, Rule/workflow assurance and M5 exit criteria remain open. No Lean validation is claimed for this source-only batch.
+
 ## Current Rule 41 validation batch
 
 - Rule 41(4) now has a typed five-court-day notice timeline using the shared Rule 1 deadline engine. Its regression set includes Christmas/New Year, insufficient notice, failure to serve all interested parties and invalid-date cases.
@@ -2236,7 +2240,7 @@ Form 21 has been advanced with separate models for judicial cancellation/re-auct
 
 The eight-module Lean build and unfinished-proof/axiom guard passed in runs #1456–#1459. The provenance inventory, legal coverage, site and browser checks passed in Pages run #2861 at commit 440474615eddb0ab8055a3d8157b6db8dc4820f0. The current declaration inventory is 4,431 across eight Lean modules; this is an engineering inventory, not a legal-completeness metric.
 
-**Remaining M5 boundary:** seven active forms still lack full page-image comparison; Form 16B's Rule 54(8)(d)(iv)–(v) source/form discrepancy still requires legal disposition; Form 21 still lacks full condition 4–5 auction event semantics, a source-supported commission formula, and complete typed transfer/occupation/insurance workflows; Form 17 and Form 26 still lack date-resolved deadline calculation; the remaining forms need complete typed/conditional schemas and workflow coverage; independent practitioner review remains outstanding. M5 is Partial.
+**Remaining M5 boundary:** five active forms still lack full page-image comparison; Form 16B's Rule 54(8)(d)(iv)–(v) source/form discrepancy still requires legal disposition; Form 21 still lacks full condition 4–5 auction event semantics, a source-supported commission formula, and complete typed transfer/occupation/insurance workflows; Form 17 and Form 26 still lack date-resolved deadline calculation; the remaining forms need complete typed/conditional schemas and workflow coverage; independent practitioner review remains outstanding. M5 is Partial.
 
 
 ## M5 — Form 17 and Form 26 workflow boundaries — 31 December 2026
