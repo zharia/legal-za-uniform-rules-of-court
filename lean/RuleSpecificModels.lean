@@ -3547,6 +3547,37 @@ theorem rule41a_extension_notice_period_is_5_court_days :
     rule41AExtensionNoticeExpiry { year := 2026, month := 5, day := 7 } =
       some { year := 2026, month := 5, day := 14 } := by native_decide
 
+/-! Rule 41A 30-day and 5-day clocks: cross-year public-holiday,
+    month-end, leap-year and invalid-date regression boundaries. -/
+
+example : rule41AMediationCompletionExpiry
+    { year := 2026, month := 12, day := 1 } =
+      some { year := 2027, month := 1, day := 14 } := by
+  native_decide
+
+example : rule41AMediationJointMinuteExpiry
+    { year := 2026, month := 12, day := 24 } =
+      some { year := 2027, month := 1, day := 4 } := by
+  native_decide
+
+example : rule41AExtensionNoticeExpiry
+    { year := 2028, month := 2, day := 29 } =
+      some { year := 2028, month := 3, day := 7 } := by
+  native_decide
+
+example : rule41AMediationJointMinuteExpiry
+    { year := 2026, month := 1, day := 31 } =
+      some { year := 2026, month := 2, day := 6 } := by
+  native_decide
+
+example : rule41AMediationCompletionExpiry
+    { year := 2027, month := 2, day := 29 } = none := by
+  native_decide
+
+example : rule41AMediationJointMinuteExpiry
+    { year := 2028, month := 2, day := 30 } = none := by
+  native_decide
+
 theorem rule45_movable_sale_minimum_period_is_15_court_days :
     rule45MovableSaleEarliestDate { year := 2026, month := 3, day := 20 } =
       some { year := 2026, month := 4, day := 14 } := by native_decide
