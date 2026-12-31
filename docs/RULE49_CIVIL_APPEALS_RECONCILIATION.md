@@ -23,7 +23,7 @@ The effective date, not publication date, governs the version transition. Model 
 
 | Provision | Current legal effect to formalise / verify | Existing model or required work |
 |---|---|---|
-| 49(1)(a)–(e) | Leave may be requested when judgment/order is given; otherwise application with grounds within 15 days, alternatively 15 days after later reasons; court may extend for good cause; reasons-request within 10 days where the order stipulates that route; registrar sets down and notifies; hearing by trial/hearing judge or another judge of the division if unavailable. | Audit existing leave model against current (b)/(e), preserve the distinct 10-day reasons request, registrar notice and judge substitution. |
+| 49(1)(a)–(e) | Leave may be requested when judgment/order is given; otherwise application with grounds within 15 days, alternatively 15 days after later reasons; court may extend for good cause; reasons-request within 10 days where the order stipulates that route; registrar sets down and notifies; hearing by trial/hearing judge or another judge of the division if unavailable. | Audit existing leave model against current (b)/(e); preserve the distinct 10-court-day reasons-request limit, but do not compel a party to request reasons; retain registrar notice and judge substitution. |
 | 49(2) | Full-court notice within 20 days after leave, subject to good-cause longer period. | Verify delivery to every party and extension semantics. |
 | 49(3) | Cross-appeal within 10 days after notice of appeal, subject to good-cause extension; appeal provisions apply mutatis mutandis. | Verify cross-appeal dependency and inherited requirements. |
 | 49(4) | Appeal/cross-appeal notice identifies appealed portion and precise variation sought. | Add/verify content-completeness predicate and negative tests. |
@@ -210,3 +210,12 @@ The model's new witnesses include a late request supported by the Rule 27(3) app
 
 A prior draft contained a practitioner case-law discussion and an external case citation. That material is outside the permitted Uniform Rules source corpus and is excluded from this Rule-by-Rule formalisation. It must not be used to interpret Rule 49, support a predicate, validate a theorem, or determine completion. The Rule 49 model and this reconciliation are confined to the Rule 49 text and amendment instruments already included directly in the repository's Uniform Rules source documentation. Where those materials do not settle an issue, record the issue as unresolved rather than importing external authority.
 
+
+
+## Rule 49(1)(c) — optional reasons request and ten-court-day limit
+
+The supplied Rule 49(1)(c) text states that, where the court declares that reasons will be furnished on application, **such an application** must be delivered within 10 days after the order. It does not require a party to make an application. The previous Lean predicate incorrectly required an application whenever the court made that declaration. This over-strong condition has been removed: the ten-day condition is now conditional on an actual reasons request.
+
+The date-level model uses Rule 1's default court-day unit and tests: (i) no request is a valid state even when the court has made the declaration; (ii) an actual request on the tenth court day is valid; (iii) an eleventh-court-day request is invalid absent condonation; and (iv) a late request is accepted where Rule 27(3) condonation is recorded. The model does not treat condonation as automatic enlargement of the Rule 49 period.
+
+**Implementation:** `lean/RuleSpecificModels.lean`, `ValidRule49ReasonsRequest2026`, `Rule49ReasonsRequestDateTimeline` and associated regressions. Initial CI failures from declaration ordering and nested fixture syntax were repaired; the latest Lean run is pending. Provenance was regenerated in commit `663fd54d0746309e5ee71dcbf2d30c2934410a97` and the corresponding Pages run is pending.
