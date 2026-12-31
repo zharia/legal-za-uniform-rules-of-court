@@ -34,6 +34,10 @@ Form 16B has now received full five-page field-by-field comparison against GN R.
 
 The Department-linked 4 July 2025 Rules consolidation is not a body source for Second Schedule Form D. It expressly directs readers to separate form PDFs and supplies only the Form D title in the Schedule. The working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS.md` is from a SAFLII-hosted form reproduction. Earlier claims that the body was verified against a Department-hosted original Rules PDF are withdrawn. The amendment-history cross-check found no substitution annotation, but that does not establish current operational suitability. Form D remains the sole open page-image comparison and source/currency qualification; an admitted authoritative body source is still required. The page-image count remains 37/38, not 38/38.
 
+## Form D source-provenance correction — 1 January 2027
+
+The Department-linked 4 July 2025 Rules consolidation is not a body source for Second Schedule Form D. It expressly directs readers to separate form PDFs and supplies only the Form D title in the Schedule. The working text in `ADDITIONAL_FIRST_SCHEDULE_FORMS.md` is from a SAFLII-hosted form reproduction. Earlier claims that the body was verified against a Department-hosted original Rules PDF are withdrawn. The amendment-history cross-check found no substitution annotation, but that does not establish current operational suitability. Form D remains the sole open page-image comparison and source/currency qualification; an admitted authoritative body source is still required. The page-image count remains 37/38, not 38/38.
+
 ## Current Rule 41 validation batch
 
 - Rule 41(4) now has a typed five-court-day notice timeline using the shared Rule 1 deadline engine. Its regression set includes Christmas/New Year, insufficient notice, failure to serve all interested parties and invalid-date cases.
