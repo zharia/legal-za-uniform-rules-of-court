@@ -1,10 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `3e1317deee4dbfadd766ab1cb461fb64572e3614`; full Lean build and unfinished-proof/axiom guard passed in [run #53002389530](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53002389530). This includes the Rule 41A–Rule 41 bridge and new Rule 41/43 court-day timeline models.
+**Latest validated Lean head:** `8dd56efdcef751724e61a0dc65973b29b96bb7ee`; full Lean build and unfinished-proof/axiom guard passed in [run #53003688753](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003688753). This includes the Rule 41A–Rule 41 bridge, Rule 41/43 court-day timelines, and Rule 49(1)(c) reasons-request optionality correction.
 
-**Latest completed Pages/source-consistency check:** [run #53002451251 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53002451251), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,146-declaration inventory.
+**Latest completed Pages/source-consistency check:** [run #53003725100 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,151-declaration inventory.
 
-**Live declaration inventory:** 4146 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4151 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
 
 
@@ -24,7 +24,7 @@
 
 - Source-text review found the existing model over-constrained parties by requiring a reasons request whenever the court declared that reasons would be furnished on application. The rule regulates the time limit if a party applies; it does not compel the application.
 - Corrected the predicate and theorem to make the ten-court-day limit conditional on an actual request; added date-based positive/negative fixtures for no request, day 10, day 11 and Rule 27(3) condonation.
-- Code commit: `4cf3f6a3e9855ddeb88336304df5f67d487e1b67`. The first build failed because the date model preceded shared helpers; moved it after the helpers in `aa1d88698a71e2971af92878fd2f6bc9d3d11a45`. Provenance regenerated to 4,151 declarations in `3b1f33dac37f7d39b08c2fa3020701b070433103`. A second build exposed nested record syntax errors in the Rule 27 condonation fixtures; fixed with explicit field separators in `8dd56efdcef751724e61a0dc65973b29b96bb7ee`. Provenance refreshed to 4,151 declarations in `9223bf6ee9c300a32a772316ae45281d6e034d01`. Corrected Lean #1436 and Pages #2679 are pending. Rule 49 remains Partial.
+- Code commit: `4cf3f6a3e9855ddeb88336304df5f67d487e1b67`. The first build failed because the date model preceded shared helpers; moved it after the helpers in `aa1d88698a71e2971af92878fd2f6bc9d3d11a45`. Provenance regenerated to 4,151 declarations in `3b1f33dac37f7d39b08c2fa3020701b070433103`. A second build exposed nested record syntax errors in the Rule 27 condonation fixtures; fixed with explicit field separators in `8dd56efdcef751724e61a0dc65973b29b96bb7ee`. Provenance refreshed to 4,151 declarations in `9223bf6ee9c300a32a772316ae45281d6e034d01`. Corrected Lean #1436 and Pages #2679 both passed. Rule 49 remains Partial.
 
 ## Validated integrated implementation batches
 
