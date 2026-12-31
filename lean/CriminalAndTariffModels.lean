@@ -1526,19 +1526,19 @@ def ValidRule70TaxationMisbehaviour
         m.contemptProceedingsHeldByJudgeInChambersAtDirection)
 
 /- GN R.1996/1984 inserted a 10% uplift expressly excluding tariff Section I,
-   effective 7 September 1984. GN R.2094/1985 and GN R.2164/1987 subsequently
-   amended/substituted Rule 70(10); their exact primary Gazette texts have not
-   been obtained in this audit, so the rate/exclusion status from 13 September
-   1985 through 9 March 1989 is deliberately unknown rather than assumed to
-   remain 10%. GN R.210/1989 set a 70% uplift excluding Section I from
-   10 March 1989. GN R.2410/1991 set 100% from 1 November 1991, and GN R.974/1993
-   states that the 1993 tariff alone applies to acts after 1 July 1993.
-   GN R.1557/1996 deleted the Section I parenthetical effective 21 October 1996.
--/
+   effective 7 September 1984. GN R.2094/1985's exact Rule 70(10) effect remains
+   unverified, so the rate/exclusion status from 13 September 1985 through
+   1 November 1987 is unknown. GN R.2164/1987 clause 42 then substituted a
+   35% uplift excluding Section I, effective 2 November 1987. GN R.210/1989
+   replaced the regime with a 70% uplift excluding Section I from 10 March 1989.
+   GN R.2410/1991 set 100% from 1 November 1991, and GN R.974/1993 states that
+   the 1993 tariff alone applies to acts after 1 July 1993. GN R.1557/1996
+   deleted the Section I parenthetical effective 21 October 1996. -/
 inductive Rule70HistoricalTariffRegime
   | beforeSeptember1984
   | september1984ToSeptember1985
-  | september1985ToMarch1989
+  | september1985ToNovember1987
+  | november1987ToMarch1989
   | march1989ToOctober1991
   | november1991ToJune1993
   | fromJuly1993
@@ -1548,7 +1548,8 @@ def rule70HistoricalIncreasePercent :
     Rule70HistoricalTariffRegime → Option Nat
   | .beforeSeptember1984 => some 0
   | .september1984ToSeptember1985 => some 10
-  | .september1985ToMarch1989 => none
+  | .september1985ToNovember1987 => none
+  | .november1987ToMarch1989 => some 35
   | .march1989ToOctober1991 => some 70
   | .november1991ToJune1993 => some 100
   | .fromJuly1993 => some 0
@@ -1560,7 +1561,8 @@ def rule70SectionIExcludedFromHistoricalIncrease :
     Rule70HistoricalTariffRegime → Option Bool
   | .beforeSeptember1984 => some false
   | .september1984ToSeptember1985 => some true
-  | .september1985ToMarch1989 => none
+  | .september1985ToNovember1987 => none
+  | .november1987ToMarch1989 => some true
   | .march1989ToOctober1991 => some true
   | .november1991ToJune1993 => some true
   | .fromJuly1993 => some false
@@ -1574,11 +1576,17 @@ theorem rule70_1993_tariff_replaces_legacy_percentage_regimes :
 theorem rule70_legacy_increase_from_september_1984_to_september_1985_is_ten_percent :
     rule70HistoricalIncreasePercent .september1984ToSeptember1985 = some 10 := rfl
 
-theorem rule70_1985_to_1989_increase_rate_is_unverified :
-    rule70HistoricalIncreasePercent .september1985ToMarch1989 = none := rfl
+theorem rule70_1985_to_november_1987_increase_rate_is_unverified :
+    rule70HistoricalIncreasePercent .september1985ToNovember1987 = none := rfl
 
-theorem rule70_1985_to_1989_section_i_exclusion_is_unverified :
-    rule70SectionIExcludedFromHistoricalIncrease .september1985ToMarch1989 = none := rfl
+theorem rule70_1985_to_november_1987_section_i_exclusion_is_unverified :
+    rule70SectionIExcludedFromHistoricalIncrease .september1985ToNovember1987 = none := rfl
+
+theorem rule70_november_1987_to_march_1989_increase_rate_is_thirty_five_percent :
+    rule70HistoricalIncreasePercent .november1987ToMarch1989 = some 35 := rfl
+
+theorem rule70_november_1987_to_march_1989_section_i_is_excluded :
+    rule70SectionIExcludedFromHistoricalIncrease .november1987ToMarch1989 = some true := rfl
 
 theorem rule70_section_i_exclusion_applies_to_initial_1984_uplift :
     rule70SectionIExcludedFromHistoricalIncrease .september1984ToSeptember1985 = some true := rfl
