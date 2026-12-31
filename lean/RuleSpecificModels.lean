@@ -4549,24 +4549,175 @@ structure Rule49ACriminalRecord2026 where
   stateReceivesElectronicRecord : Prop
   appellantOrRepresentativeReceivesRecord : Prop
   prescribedFeePaid : Prop
-  appellantUnableToPay : Prop
+  registrarConsidersAppellantTooPoor : Prop
+  registrarExercisesFeeWaiver : Prop
   recordProvidedWithoutFee : Prop
   writtenArgumentFiledSimultaneously : Prop
   eJusticeOperational : Prop
   fourHardCopiesFiledIfNoEJustice : Prop
+  appellantRepresentedByAttorney : Prop
   representedAppellantLegalRepresentativeResponsibleForRecord : Prop
   unrepresentedAppellantDPPResponsibleForRecord : Prop
 
+/-- Current Rule 49A(1)(b), (2)(c) and (4). The statutory section 316(5)(b)
+    condition remains outside the model as an opaque dependency. A fee waiver
+    is discretionary: poverty alone neither waives the fee nor compels free
+    copies; the registrar must form the relevant opinion and exercise the
+    waiver. Record responsibility follows the represented/unrepresented
+    branch rather than an untyped disjunction. -/
 def ValidRule49ACriminalRecord2026
     (r : Rule49ACriminalRecord2026) : Prop :=
   (r.appealToFullCourtUnderSection315Subsection3 →
     (r.registrarPreparesElectronicRecord ∧ r.stateReceivesElectronicRecord ∧
       r.appellantOrRepresentativeReceivesRecord)) ∧
-  (r.appellantUnableToPay → r.recordProvidedWithoutFee) ∧
+  (r.registrarExercisesFeeWaiver → r.registrarConsidersAppellantTooPoor) ∧
+  (r.recordProvidedWithoutFee → r.registrarExercisesFeeWaiver) ∧
+  (r.appellantOrRepresentativeReceivesRecord →
+    (r.prescribedFeePaid ∨ r.registrarExercisesFeeWaiver)) ∧
   (r.writtenArgumentFiledSimultaneously ∧
     (r.eJusticeOperational ∨ r.fourHardCopiesFiledIfNoEJustice)) ∧
-  (r.representedAppellantLegalRepresentativeResponsibleForRecord ∨
+  (r.appellantRepresentedByAttorney →
+    r.representedAppellantLegalRepresentativeResponsibleForRecord) ∧
+  (¬ r.appellantRepresentedByAttorney →
     r.unrepresentedAppellantDPPResponsibleForRecord)
+
+/- Rule 49A adversarial current-version regression batch. The former
+   Witwatersrand routing is not reintroduced; statutory dependencies remain
+   opaque, and the Rule's fee waiver is modelled as discretionary. -/
+
+example : ValidRule49ACriminalAppealNotice2026
+    ({ leaveToAppealGranted := True
+       daysAfterLeave := 10
+       appellantLegallyRepresented := True
+       representativeElectronicallyNotifiesRegistrarAndDPP := True
+       representativePhysicalAndEmailAddressesProvided := True
+       unrepresentedAppellantElectronicallyOrConventionallyNotifies := False
+       fullResidentialAndPostalAddressesProvided := False
+       emailAddressProvidedIfAvailable := False } : Rule49ACriminalAppealNotice2026) := by
+  simp [ValidRule49ACriminalAppealNotice2026]
+
+example : ¬ ValidRule49ACriminalAppealNotice2026
+    ({ leaveToAppealGranted := True
+       daysAfterLeave := 11
+       appellantLegallyRepresented := True
+       representativeElectronicallyNotifiesRegistrarAndDPP := True
+       representativePhysicalAndEmailAddressesProvided := True
+       unrepresentedAppellantElectronicallyOrConventionallyNotifies := False
+       fullResidentialAndPostalAddressesProvided := False
+       emailAddressProvidedIfAvailable := False } : Rule49ACriminalAppealNotice2026) := by
+  simp [ValidRule49ACriminalAppealNotice2026]
+
+example : ValidRule49ACriminalAppealNotice2026
+    ({ leaveToAppealGranted := True
+       daysAfterLeave := 10
+       appellantLegallyRepresented := False
+       representativeElectronicallyNotifiesRegistrarAndDPP := False
+       representativePhysicalAndEmailAddressesProvided := False
+       unrepresentedAppellantElectronicallyOrConventionallyNotifies := True
+       fullResidentialAndPostalAddressesProvided := True
+       emailAddressProvidedIfAvailable := True } : Rule49ACriminalAppealNotice2026) := by
+  simp [ValidRule49ACriminalAppealNotice2026]
+
+example : ¬ ValidRule49ACriminalAppealNotice2026
+    ({ leaveToAppealGranted := True
+       daysAfterLeave := 10
+       appellantLegallyRepresented := False
+       representativeElectronicallyNotifiesRegistrarAndDPP := False
+       representativePhysicalAndEmailAddressesProvided := False
+       unrepresentedAppellantElectronicallyOrConventionallyNotifies := True
+       fullResidentialAndPostalAddressesProvided := True
+       emailAddressProvidedIfAvailable := False } : Rule49ACriminalAppealNotice2026) := by
+  simp [ValidRule49ACriminalAppealNotice2026]
+
+example : ValidRule49ACriminalRecord2026
+    ({ appealToFullCourtUnderSection315Subsection3 := True
+       registrarPreparesElectronicRecord := True
+       stateReceivesElectronicRecord := True
+       appellantOrRepresentativeReceivesRecord := True
+       prescribedFeePaid := True
+       registrarConsidersAppellantTooPoor := False
+       registrarExercisesFeeWaiver := False
+       recordProvidedWithoutFee := False
+       writtenArgumentFiledSimultaneously := True
+       eJusticeOperational := True
+       fourHardCopiesFiledIfNoEJustice := False
+       appellantRepresentedByAttorney := True
+       representedAppellantLegalRepresentativeResponsibleForRecord := True
+       unrepresentedAppellantDPPResponsibleForRecord := False } :
+       Rule49ACriminalRecord2026) := by
+  simp [ValidRule49ACriminalRecord2026]
+
+example : ¬ ValidRule49ACriminalRecord2026
+    ({ appealToFullCourtUnderSection315Subsection3 := True
+       registrarPreparesElectronicRecord := True
+       stateReceivesElectronicRecord := True
+       appellantOrRepresentativeReceivesRecord := True
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := True
+       registrarExercisesFeeWaiver := False
+       recordProvidedWithoutFee := False
+       writtenArgumentFiledSimultaneously := True
+       eJusticeOperational := True
+       fourHardCopiesFiledIfNoEJustice := False
+       appellantRepresentedByAttorney := True
+       representedAppellantLegalRepresentativeResponsibleForRecord := True
+       unrepresentedAppellantDPPResponsibleForRecord := False } :
+       Rule49ACriminalRecord2026) := by
+  simp [ValidRule49ACriminalRecord2026]
+
+example : ¬ ValidRule49ACriminalRecord2026
+    ({ appealToFullCourtUnderSection315Subsection3 := True
+       registrarPreparesElectronicRecord := True
+       stateReceivesElectronicRecord := True
+       appellantOrRepresentativeReceivesRecord := True
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := False
+       registrarExercisesFeeWaiver := True
+       recordProvidedWithoutFee := True
+       writtenArgumentFiledSimultaneously := True
+       eJusticeOperational := True
+       fourHardCopiesFiledIfNoEJustice := False
+       appellantRepresentedByAttorney := True
+       representedAppellantLegalRepresentativeResponsibleForRecord := True
+       unrepresentedAppellantDPPResponsibleForRecord := False } :
+       Rule49ACriminalRecord2026) := by
+  simp [ValidRule49ACriminalRecord2026]
+
+example : ValidRule49ACriminalRecord2026
+    ({ appealToFullCourtUnderSection315Subsection3 := False
+       registrarPreparesElectronicRecord := False
+       stateReceivesElectronicRecord := False
+       appellantOrRepresentativeReceivesRecord := False
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := False
+       registrarExercisesFeeWaiver := False
+       recordProvidedWithoutFee := False
+       writtenArgumentFiledSimultaneously := True
+       eJusticeOperational := False
+       fourHardCopiesFiledIfNoEJustice := True
+       appellantRepresentedByAttorney := False
+       representedAppellantLegalRepresentativeResponsibleForRecord := False
+       unrepresentedAppellantDPPResponsibleForRecord := True } :
+       Rule49ACriminalRecord2026) := by
+  simp [ValidRule49ACriminalRecord2026]
+
+example : ¬ ValidRule49ACriminalRecord2026
+    ({ appealToFullCourtUnderSection315Subsection3 := False
+       registrarPreparesElectronicRecord := False
+       stateReceivesElectronicRecord := False
+       appellantOrRepresentativeReceivesRecord := False
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := False
+       registrarExercisesFeeWaiver := False
+       recordProvidedWithoutFee := False
+       writtenArgumentFiledSimultaneously := True
+       eJusticeOperational := False
+       fourHardCopiesFiledIfNoEJustice := True
+       appellantRepresentedByAttorney := False
+       representedAppellantLegalRepresentativeResponsibleForRecord := True
+       unrepresentedAppellantDPPResponsibleForRecord := False } :
+       Rule49ACriminalRecord2026) := by
+  simp [ValidRule49ACriminalRecord2026]
 
 structure Rule50AppealSetDown2026 where
   appealNoted : Prop
