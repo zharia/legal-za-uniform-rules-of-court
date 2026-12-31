@@ -144,3 +144,10 @@ This is a semantic/workflow increment, not a further source-image proof and not 
 The Form 21 implementation now supplements the printed-condition checklist and discretionary workflow predicates with typed financial inputs: purchase price, deposit, municipal charges, association levies, transfer costs, occupational rental, purchaser-delay interest and the guarantee-delivery period. Amounts are integer cents; interest is represented in basis points. Conditional fields are required only when their corresponding source condition applies. A zero municipal balance is a valid recorded amount.
 
 No rounding convention is inferred for the ten per cent deposit calculation, and the source's blank sheriff-commission formula is not populated by conjecture. The schema is not a determination of the amount legally due or a substitute for verifying transaction data. See [Form schema completion matrix](../docs/FORM_SCHEMA_COMPLETION_MATRIX.md) and [Lean model provenance](../docs/LEAN_MODEL_PROVENANCE.md).
+
+
+## Form 17 Rule 43 reply semantics — 31 December 2026
+
+The working transcription in FORM_2_2A_17_CURRENT.md has been reconciled with the Lean model. The model now treats the respondent's ten-day reply as conditional on an intention to defend and checks the filing, Rule 6(5)(b) service address, service of a copy on the applicant/attorney, admissions/denials and concise defence. It preserves the no-defence branch and does not demand a reply where the respondent does not intend to defend.
+
+This is a transcription-to-model semantic pass, not a primary page-image comparison. The deadline is not yet date-resolved from service, and no extension/condonation or merits determination is made. Full page-image proof remains open.
