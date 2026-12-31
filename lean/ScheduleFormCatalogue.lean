@@ -4465,4 +4465,159 @@ theorem form17_reply_deadline_from_10_december_2026_is_28_december_2026 :
       some { year := 2026, month := 12, day := 28 } := by native_decide
 
 
+
+/-! ## Integrated Form 17 / Rule 43 and Form 26 / Rule 70 workflows
+
+These bridge predicates compose the already source-mapped form checks with
+their governing Rule procedure and the shared date resolvers. They do not
+replace the underlying Rule predicates or decide extensions/condonation.
+Sources: Rule 43 and Form 17 (GN R.1318/2018, GG 42064, pp. 37–38);
+Rule 70(3B)–(4) and Form 26 (GN R.107/2020, GG 43000, pp. 35–36).
+-/
+
+/-- A defended Form 17 reply must use the Rule 43 ten-court-day deadline
+resolved from service. The no-defence route does not acquire a reply duty. -/
+def Form17Rule43IntegratedWorkflowCompliant
+    (form : Form17Rule43NoticeCompletion2026)
+    (serviceDate : GregorianDate)
+    (resolvedReplyDeadline : Option GregorianDate) : Prop :=
+  ValidForm17Rule43NoticeCompletion2026 form = true ∧
+  (form.respondentIntendsToDefend →
+    resolveForm17ReplyDeadline serviceDate = resolvedReplyDeadline)
+
+theorem form17_rule43_integrated_defended_route_resolves_service_deadline :
+    Form17Rule43IntegratedWorkflowCompliant
+      form17Rule43NoticeCompleteFixture
+      { year := 2026, month := 12, day := 10 }
+      (some { year := 2026, month := 12, day := 28 }) := by
+  simp [Form17Rule43IntegratedWorkflowCompliant,
+    ValidForm17Rule43NoticeCompletion2026,
+    form17Rule43NoticeCompleteFixture, resolveForm17ReplyDeadline,
+    form17ReplyDeadlineSpec, rule1DefaultDayUnit,
+    resolveSouthAfricanDeadlineExpiry]
+
+theorem form17_rule43_integrated_rejects_incorrect_resolved_deadline :
+    ¬ Form17Rule43IntegratedWorkflowCompliant
+      form17Rule43NoticeCompleteFixture
+      { year := 2026, month := 12, day := 10 }
+      (some { year := 2026, month := 12, day := 29 }) := by
+  simp [Form17Rule43IntegratedWorkflowCompliant,
+    ValidForm17Rule43NoticeCompletion2026,
+    form17Rule43NoticeCompleteFixture, resolveForm17ReplyDeadline,
+    form17ReplyDeadlineSpec, rule1DefaultDayUnit,
+    resolveSouthAfricanDeadlineExpiry]
+
+theorem form17_rule43_integrated_no_defence_route_has_no_reply_deadline_duty :
+    Form17Rule43IntegratedWorkflowCompliant
+      { form17Rule43NoticeCompleteFixture with
+        respondentIntendsToDefend := false
+        replyFiledWithRegistrar := false
+        replyFiledWithinTenDays := false
+        rule6ServiceAddressProvided := false
+        replyCopyServedOnApplicantOrAttorney := false
+        replyAdmitsOrDeniesAllegations := false
+        replyConciseDefenceSetOut := false }
+      { year := 2026, month := 12, day := 10 }
+      none := by
+  simp [Form17Rule43IntegratedWorkflowCompliant,
+    ValidForm17Rule43NoticeCompletion2026,
+    form17Rule43NoticeCompleteFixture]
+
+/-- Form 26's sequential notice workflow, Rule 70's taxing-master notice
+requirements and Rule 70(3C)'s seasonal set-down restriction must agree on
+whether opposition was delivered and on the applicable seasonal exception. -/
+def Form26Rule70IntegratedWorkflowCompliant
+    (form : Form26TaxationNoticeWorkflow2026)
+    (procedure : Rule70TaxationNoticeProcedure)
+    (dateContext : Rule70TaxationDateContext) : Prop :=
+  ValidForm26TaxationNoticeWorkflow2026 form = true ∧
+  Rule70TaxationNoticeProcedureCompliant procedure ∧
+  (procedure.taxationToBeEnrolled →
+    procedure.noticeSubstantiallyFollowsForm26) ∧
+  (procedure.taxingMasterProceedsWithTaxation →
+    (form.noticeOfIntentionToOpposeFiled ||
+      (form.inspectionPeriodExpired && form.oppositionPeriodExpired))) ∧
+  (dateContext.noNoticeOfIntentionToOppose ↔
+    ¬ procedure.oppositionNoticeDelivered) ∧
+  (dateContext.writtenConsentToAbsence ↔
+    procedure.writtenConsentToTaxationInAbsence) ∧
+  (dateContext.writOrPostWritBill ↔ procedure.writOrPostWritBill) ∧
+  (procedure.taxationToBeEnrolled →
+    rule70TaxationDatePermitted dateContext = true)
+
+theorem form26_rule70_integrated_accepts_opposed_taxation_route :
+    Form26Rule70IntegratedWorkflowCompliant
+      form26TaxationNoticeWorkflowCompleteFixture
+      rule70TaxationNoticeFixture
+      { taxationDate := { year := 2026, month := 8, day := 31 }
+        objectionPeriodExpiredBeforeSeason := false
+        noNoticeOfIntentionToOppose := false
+        writtenConsentToAbsence := false
+        writOrPostWritBill := false } := by
+  simp [Form26Rule70IntegratedWorkflowCompliant,
+    ValidForm26TaxationNoticeWorkflow2026,
+    form26TaxationNoticeWorkflowCompleteFixture,
+    Rule70TaxationNoticeProcedureCompliant,
+    rule70TaxationNoticeFixture, rule70TaxationDatePermitted,
+    isRule26SeasonalExclusionDate]
+
+theorem form26_rule70_integrated_rejects_unopposed_taxation_before_both_windows_expire :
+    ¬ Form26Rule70IntegratedWorkflowCompliant
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        noticeOfIntentionToOpposeFiled := false
+        oppositionFiledWithinWindow := false
+        opposedItemsListed := false
+        briefObjectionReasonsIncluded := false
+        oppositionPeriodExpired := false
+        billSubmittedForTaxationWithoutFurtherNotice := false }
+      { rule70TaxationNoticeFixture with
+        oppositionNoticeDelivered := false
+        failedToGiveNoticeOfIntentionToOppose := true }
+      { taxationDate := { year := 2026, month := 8, day := 31 }
+        objectionPeriodExpiredBeforeSeason := false
+        noNoticeOfIntentionToOppose := true
+        writtenConsentToAbsence := false
+        writOrPostWritBill := false } := by
+  simp [Form26Rule70IntegratedWorkflowCompliant,
+    ValidForm26TaxationNoticeWorkflow2026,
+    form26TaxationNoticeWorkflowCompleteFixture,
+    Rule70TaxationNoticeProcedureCompliant,
+    rule70TaxationNoticeFixture, rule70TaxationDatePermitted,
+    isRule26SeasonalExclusionDate]
+
+theorem form26_rule70_integrated_rejects_unexcepted_seasonal_taxation :
+    ¬ Form26Rule70IntegratedWorkflowCompliant
+      form26TaxationNoticeWorkflowCompleteFixture
+      rule70TaxationNoticeFixture
+      { taxationDate := { year := 2026, month := 12, day := 21 }
+        objectionPeriodExpiredBeforeSeason := false
+        noNoticeOfIntentionToOppose := false
+        writtenConsentToAbsence := false
+        writOrPostWritBill := false } := by
+  simp [Form26Rule70IntegratedWorkflowCompliant,
+    ValidForm26TaxationNoticeWorkflow2026,
+    form26TaxationNoticeWorkflowCompleteFixture,
+    Rule70TaxationNoticeProcedureCompliant,
+    rule70TaxationNoticeFixture, rule70TaxationDatePermitted,
+    isRule26SeasonalExclusionDate]
+
+theorem form26_rule70_integrated_accepts_written_absence_consent_in_season :
+    Form26Rule70IntegratedWorkflowCompliant
+      form26TaxationNoticeWorkflowCompleteFixture
+      { rule70TaxationNoticeFixture with
+        writtenConsentToTaxationInAbsence := True }
+      { taxationDate := { year := 2026, month := 12, day := 21 }
+        objectionPeriodExpiredBeforeSeason := false
+        noNoticeOfIntentionToOppose := false
+        writtenConsentToAbsence := true
+        writOrPostWritBill := false } := by
+  simp [Form26Rule70IntegratedWorkflowCompliant,
+    ValidForm26TaxationNoticeWorkflow2026,
+    form26TaxationNoticeWorkflowCompleteFixture,
+    Rule70TaxationNoticeProcedureCompliant,
+    rule70TaxationNoticeFixture, rule70TaxationDatePermitted,
+    isRule26SeasonalExclusionDate]
+
+
+
 end SouthAfricanUniformRules
