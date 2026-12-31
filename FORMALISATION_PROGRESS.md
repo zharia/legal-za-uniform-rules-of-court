@@ -4712,3 +4712,17 @@ Added six date-level Lean examples using the shared South African deadline engin
 The first build attempt exposed deterministic heartbeat exhaustion from kernel reduction of the full date resolver. The six examples were changed to `native_decide`, retaining kernel-checked evaluation while avoiding the interpreter heartbeat ceiling. The corrected full eight-module build and unfinished-proof/axiom guard passed in [run #1468](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53027388580), commit `88f8ae45b3fa376f63d1942a758993402cdf57c8`.
 
 These are selected date regressions, not complete deadline closure. Rule 36's remaining report, expert, joint-minute and plan/photo clocks, and Rule 37's 15-day discovery, 10-day preparation, 25-day minute and backward conference cut-offs still require their own boundary fixtures. Rules 36–37 remain Partial.
+
+
+## M2 — Rule 36/37 named date resolvers and backward cut-offs — 31 December 2026
+
+Extended the operative date layer rather than leaving the 15-day medical-examination period as an inline test. The Rule 36 example now exercises the existing named medical-examination earliest-date resolver. Added a named Rule 37(7) 25-court-day backward resolver for the pre-trial minute filing cut-off. Four additional regressions verify:
+
+- Rule 36 medical examination earliest date: 2 April 2026 → 28 April 2026.
+- Rule 37 conference latest date: 30 June 2026 → 18 May 2026.
+- Rule 37 party preparation list latest date: 18 May 2026 → 4 May 2026.
+- Rule 37 minutes latest date: 30 June 2026 → 25 May 2026.
+
+The first implementation attempt duplicated an existing Rule 36 resolver and was rejected by Lean as an already-declared name. The duplicate was removed; the existing resolver is reused. The corrected full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1470](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028056422), commit `454896ffc72d3fd368e1cf62803bb0e4eb31d1bd`. The exact 4,447-declaration, eight-module provenance and site checks passed in [Pages run #2911](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53028131910), provenance commit `20a32f13b8d02fface684118c8a90b639d44c9f3`.
+
+Remaining Rule 36/37 clocks and all other M2 clause/source gates remain open. Neither Rule nor M2 is Complete.
