@@ -44,7 +44,7 @@ The following are **cross-references appearing in the supplied `Uniform-Rules-of
 | Source lines 350–352 | Sheriffs Act 90 of 1986 | Definition/reference only. |
 | Source line 1054 | State Attorney Act 56 of 1957 | Opaque statutory dependency. |
 | Source lines 1067, 1084, 1638, 1812 | Right of Appearance in Courts Act 62 of 1995 | Opaque statutory dependency. |
-| Source line 1516 | Constitution of the Republic of South Africa, 1996 | Express constitutional reference only; no external constitutional interpretation imported. |
+| Source line 1516 | Constitution of the Republic of South Africa, 1996 (Act 108 of 1996) | Express constitutional reference only; no external constitutional interpretation imported. |
 | Source lines 756, 2714–2715 | Electronic Communications and Transactions Act 25 of 2002 | Opaque dependency; electronic-message content is not imported from the Act. |
 | Source line 2138 | Divorce Act 70 of 1979 | Opaque statutory dependency. |
 | Source lines 2599–2607 | Road Accident Fund Act 56 of 1996 | Opaque statutory dependency. |
@@ -56,6 +56,8 @@ The following are **cross-references appearing in the supplied `Uniform-Rules-of
 | Source lines 5919, 5926 | Archives Act 6 of 1962 | Opaque statutory dependency. |
 | Source line 5947 | Prescription Act 68 of 1969, s 11(a)(ii) (Rule 66) | The Rule 66 model uses an opaque `prescriptionActSection11aIIAllowsExecution` proposition. Do not model the Act's test without its text in the permitted corpus. |
 | Source lines 6946–6948 | Supreme Court Amendment Act 85 of 1963 | Historical statutory reference only; no repeal/savings content beyond the supplied Rule 71 text is imported. |
+
+The inventory records all 22 distinct Act-number citations found in the supplied Rules transcription. The Pages legal-coverage check now compares the normalized Act-number set in the transcription with the identifiers in this table, so an omitted or invented Act-number reference fails validation. This is an identity/coverage control only: it does not import, interpret or certify the contents of any referenced Act.
 
 This is an initial cross-reference inventory from the supplied Rule transcription. It does not certify that every cross-reference has been mapped to a Rule predicate. The complete source-to-model disposition remains outstanding.
 
