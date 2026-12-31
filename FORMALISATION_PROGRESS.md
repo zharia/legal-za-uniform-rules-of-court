@@ -4304,3 +4304,8 @@ Added positive and negative witnesses for the opponent's on-notice challenge, th
 ## Rule 40(6)–(7) validation — 31 December 2026
 
 The opponent challenge and costs-distribution regression suite passed the full Lean build and unfinished-proof guard in run #52997508127. A provenance check initially failed because the new anonymous examples shifted 378 downstream source-line references; the 4,132-entry provenance map was regenerated in `47cf5af1fc0f1b33027e21ba8d09a3299969ead3`. Fresh Pages/source/browser validation is pending.
+
+
+## Rule 37B calendar closure follow-up — 31 December 2026
+
+Added 24-month deadline examples for a month-end summons date, a leap-day summons date (with month-end clamping at expiry), and invalid Gregorian trigger dates. Invalid dates are rejected for both the 24-month set-down expiry and the registrar notice expiry. The 30-court-day notice fixture remains in place. Implementation commit `7ea3917d9e923e5556b5a48892c54c4ba2fbfe8b`; Lean validation and fresh Pages/provenance checks pending. Provenance was regenerated to 4,132 declarations with exact line references in `a49c633e9ba07c5b868e11b2a8ac82fc0059683e`.
