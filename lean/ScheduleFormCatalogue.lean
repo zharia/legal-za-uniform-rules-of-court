@@ -4882,7 +4882,7 @@ theorem form17_typed_schema_accepts_complete_defended_notice :
   unfold ValidForm17TypedNoticeSchema2026
   simp only [form17TypedNoticeCompleteFixture]
   rw [hreplyDate]
-  decide
+  native_decide
 
 theorem form17_typed_schema_rejects_missing_applicant_identity :
     ValidForm17TypedNoticeSchema2026
@@ -4906,7 +4906,7 @@ theorem form17_typed_schema_rejects_reply_after_rule43_deadline :
   unfold ValidForm17TypedNoticeSchema2026
   simp only [form17TypedNoticeCompleteFixture]
   rw [hreplyDate]
-  decide
+  native_decide
 
 theorem form17_typed_schema_rejects_missing_reply_service_address :
     ValidForm17TypedNoticeSchema2026
