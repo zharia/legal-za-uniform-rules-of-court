@@ -2220,3 +2220,12 @@ The Gazette 6120 p. 14 check verifies the Rule 70(1) “100”/“50” substitu
 ### Rule 70(10) — verified 1987–1989 interval
 
 The historical model now represents 13 September 1985–1 November 1987 as unknown pending GN R.2094/1985, but 2 November 1987–9 March 1989 as a 35% uplift excluding Section I under GN R.2164/1987 clauses 42 and 43(2). The earlier blanket unknown interval has been narrowed; the R.2094 source gap remains open.
+
+
+## M5 — Form 21, Form 17 and Form 26 workflow batches — 31 December 2026
+
+Form 21 has been advanced with separate models for judicial cancellation/re-auction/loss recovery, purchaser-possession eviction and sheriff conveyancer replacement, plus typed financial inputs. Form 17 now distinguishes the ten-day respondent reply from the no-defence route. Form 26 now enforces the sequential ten-day inspection and ten-day opposition windows, with objection particulars and an unopposed taxation branch.
+
+The eight-module Lean build and unfinished-proof/axiom guard passed in runs #1456–#1459. The provenance inventory, legal coverage, site and browser checks passed in Pages run #2861 at commit 440474615eddb0ab8055a3d8157b6db8dc4820f0. The current declaration inventory is 4,431 across eight Lean modules; this is an engineering inventory, not a legal-completeness metric.
+
+**Remaining M5 boundary:** 17 active forms still lack full page-image comparison; Form 16B's Rule 54(8)(d)(iv)–(v) source/form discrepancy still requires legal disposition; Form 21 still lacks full condition 4–5 auction event semantics, a source-supported commission formula, and complete typed transfer/occupation/insurance workflows; Form 17 and Form 26 still lack date-resolved deadline calculation; the remaining forms need complete typed/conditional schemas and workflow coverage; independent practitioner review remains outstanding. M5 is Partial.
