@@ -188,3 +188,10 @@ This advances typed field coverage but does not close M5 or establish the correc
 Replaced the deadline-only constant with a conditional Form 17 notice/reply predicate. It distinguishes the applicant's notice and supporting statement from the respondent's reply duties, which apply only when the respondent intends to defend. The model checks the ten-day period, Registrar filing, Rule 6(5)(b) address, service on the applicant/attorney, admissions/denials and concise defence; it also tests the no-defence route.
 
 The ten-day interval is not calculated from a service date, and extension/condonation and substantive defence sufficiency remain open. Form 17 still requires primary page-image proof and independent legal review. M5 remains Partial.
+
+
+## M5 batch — First Schedule Form 26 taxation sequence — 31 December 2026
+
+Added an event-sequence model for the substituted Form 26: ten days to inspect the bill, followed by a separate ten-day period to oppose after inspection expires. An opposition must identify the challenged items and briefly state reasons; an unopposed bill may proceed without further notice only after both periods expire.
+
+The model does not resolve service-date arithmetic, calendar-day/court-day treatment, weekend extensions or judicial relief. Full primary page-image proof and independent review remain outstanding; M5 remains Partial.
