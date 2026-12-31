@@ -68,3 +68,40 @@
 - [Explicit Rule-reference crosswalk](FORM_RULE_TRACEABILITY.md)
 - [Lean form catalogue](../lean/ScheduleFormCatalogue.lean)
 - [Completion boundary](OUTSTANDING_COMPLETION_BOUNDARY.md)
+
+
+## 31 December 2026 — Form 21 clause-level schema reconciliation
+
+The current Form 21 transcription in `forms/FORM_21_CURRENT_2024.md` is the working text for GN R.5560/2024 (published 22 November 2024; effective 27 December 2024). The existing Lean structure `Form21CurrentSaleConditions2024` and predicate `ValidForm21CurrentSaleConditions2024` validate only a subset of the 14-condition form.
+
+| Clause | Source content | Existing executable coverage | Remaining schema / workflow work |
+|---|---|---|---|
+| Heading | Execution creditor, judgment debtor, property description, auction date | Property/date completion flag | Typed party identities, property legal description and date; completeness/ambiguity checks. |
+| 1 | Sale under Rule 46 and applicable law | None | Preserve Rule 46 link and opaque “other applicable law” dependency; import no external statutory tests. |
+| 2 | Sheriff, venue, reserve-price alternative | Sheriff/venue and reserve-price flags | Mutually exclusive reserve/no-reserve alternatives; typed sheriff and venue. |
+| 3 | Rands; no bid below R1,000 | Minimum-bid flag and R1,000 lower bound | Currency type; test exactly R1,000 and reject non-rand denomination. |
+| 4 | Disputed bid permits re-auction | None | Dispute event and permissive re-auction power; not an automatic outcome. |
+| 5(a) | Sheriff's sale mistake may be rectified and is not binding | None | Mistake/rectification event and permissive remedy. |
+| 5(b) | Sheriff may refuse or provisionally accept a bid where ability to pay is suspect | None | Suspicion trigger, refusal/provisional acceptance alternatives and satisfaction evidence; preserve discretion. |
+| 5(c) | On refusal under 5(b), property may immediately be re-auctioned | None | Link re-auction to this specified refusal route; negative test for unrelated refusal. |
+| 6(a)–(b) | Purchaser signs promptly on request; representative discloses principal | Signature and conditional principal disclosure | Request event and non-numeric “as soon as possible” duty; distinguish purchaser/principal. |
+| 7(a)–(b) | 10% cash/EFT deposit on sale day; balance against transfer secured by approved financial-institution guarantee within blank period | Deposit percentage/method/day; positive guarantee period; approval flag | Preserve source-completed variable period; model balance/transfer linkage and institution identity. |
+| 8(a) | Judge may cancel summarily on sheriff report after due notice; property may be re-auctioned | None | Purchaser breach, report, notice, judicial discretion, cancellation order and optional re-auction as separate states. |
+| 8(b) | Default loss recovery on eligible creditor application, written sheriff report, written notice and judge's judgment | None | Opaque Rule 46(14)(c) eligibility; distinct application/report/notice/judgment/loss. |
+| 8(c) | If purchaser possesses property, sheriff may apply on notice to affected parties for eviction order | None | Possession trigger, notice and application; eviction not automatic and requires an order. |
+| 9(a) | Commission payable immediately on demand; printed calculation field | None | Preserve blank calculation; amount/formula only if source-supported; demand/payment events. |
+| 9(b)(i)–(iii) | Municipal amounts, applicable levies and transfer costs within 10 days of conveyancer request | Ten-day period and aggregate inclusion flag | Separate conditional line items, applicability, amounts/currency and request-triggered due date. |
+| 10(a)–(d) | Possession prerequisites; optional occupational rent; risk/profit on occupation; no warranty of personal/vacant occupation | None | Signature+deposit+secured-balance conjunction; optional possession/rent; occupation event, risk/profit and no-warranty acknowledgement. |
+| 11(a)–(b) | Alternative transfer pathways; purchaser-delay interest | None | Two alternative transfer pathways; purchaser-caused delay and variable interest rate. |
+| 12(a)–(b) | Sheriff may require full-value insurance of improvements until transfer; may insure on purchaser default at purchaser's cost | None | Demand, full-value cover, proof/policy continuity, default and permissive sheriff procurement/cost. |
+| 13(a)–(b) | Title deed/diagram/sectional plan, servitudes/conditions; sheriff not liable for deficiency | None | Applicable title instrument/plan and encumbrance notice; do not add warranties. |
+| 14 | Execution creditor appoints conveyancer; sheriff may replace if not timeous/satisfactory | Appointment-completed flag | Creditor appointment, performance assessment and sheriff's discretionary replacement. |
+| Certificate/undertaking | Sheriff certifies sale date/price/purchaser; purchaser identity/address/district and undertaking | Certificate and undertaking flags | Typed fields; cross-check sale price, purchaser and property against auction record. |
+
+### Form 21 disposition
+
+- **Implemented:** selected sale particulars, minimum bid, purchaser signature, conditional principal disclosure, 10% cash/EFT deposit on sale day, positive source-filled guarantee period, guarantee approval, 10-day conveyancer-payment period, and selected municipal/levy/transfer, undertaking, certificate and conveyancer-appointment fields.
+- **Not implemented:** clauses 1, 4, 5(a)–(c), 8(a)–(c), 9(a), 10(a)–(d), 11(a)–(b), 12(a)–(b), 13(a)–(b), and detailed conditional/typed 9(b) line items. Clauses 2/3/6/7 are only partially represented.
+- Preserve all permissive powers, judicial roles, notice prerequisites and application/report sequences. Do not convert “may” into mandatory outcomes.
+- This reconciliation uses the repository transcription, not a new external source. The transcription itself records page-image proof as open; Form 21 is not page-image certified.
+- M5 remains **Partial**. This closes an inventory ambiguity only. It does not close implementation, source-image, Rule traceability or independent-review gates. Next implementation slice: conditions 4–5 and 8, then 9–14.
