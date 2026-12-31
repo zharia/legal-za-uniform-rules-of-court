@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Form 21 typed chronology and evidence-reference batch
+
+Added a typed event vocabulary and records carrying Gregorian dates and evidence-reference strings for the Rule 46(11) cancellation route. The chronology predicate requires the sheriff report and purchaser notice to precede judicial cancellation, re-auction to follow cancellation, and transfer after re-auction. A separate evidence-reference audit rejects empty references while explicitly remaining distinct from legal validity; the model does not claim to authenticate evidence or impose an additional legal precondition. Positive/negative regressions cover the valid chronology, notice after cancellation, re-auction before cancellation, transfer before re-auction, and missing evidence references. Implementation commit: d87831064f88f71303f4f8f90f435a35256bdd78 (followed by named-fixture correction 138064e271b1cfad4d3880b7a878d839f5eacdc1). Full Lean and Pages validation pending.
+
+
 ## 1 January 2027 — Rule 26 bar / Rule 27 remedial integration batch
 
 Added eight Lean declarations in ScheduleFormCatalogue.lean. The new bridge joins an existing Rule 26 automatic-bar fact to the two distinct Rule 27 routes: (1) a post-expiry extension/abridgement with an actual expiry-consequence recall/variation/cancellation order, and (2) an actual Rule 27(3) condonation order supported by identified non-compliance and good cause. Four regressions prove both valid relief routes and reject an application without an order and condonation without good cause. The model does not invent an automatic bar-removal effect or decide judicial discretion.
