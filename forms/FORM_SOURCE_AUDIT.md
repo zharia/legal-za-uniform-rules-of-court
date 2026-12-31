@@ -50,7 +50,7 @@ GN R.7531 supplies the complete Form 16B text in the Gazette itself. The reposit
 
 The Form 25 primary-source dependency is closed. Remaining form work is:
 
-- Complete full field-by-field page-image proof for the 7 active forms still open. 31 of 38 are now visually compared, including Forms 20A and 21A (GN R.1272/2017, Gazette pp. 39–42), Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
+- Complete full field-by-field page-image proof for the 5 active forms still open. 33 of 38 are now visually compared, including Forms 26 and 27 (GN R.107/2020, Gazette pp. 35–37), Forms 20A and 21A (GN R.1272/2017, Gazette pp. 39–42), Forms 2B and 2C (GN R.61/2019, Gazette pp. 18–25), Forms 8, 9, 10, 11, 12 and 16A, the other completed GN R.3397/2023 forms, current Form 21 from GN R.5560/2024 and Form 25.
 - Complete field-level schemas, conditional validation predicates and Rule-to-form traceability; identifier coverage is not form semantics.
 
 The Department portal copies of Forms 2, 2(A) and 17 are now positively identified as legacy versions. Form D's operative body is sourced from the Department-hosted original Rules PDF and is not an outstanding source dependency.
@@ -185,3 +185,8 @@ Form 16A was visually reconciled against GN R.4477/2024, Gazette pp. 45–46 (PD
 ### 1 January 2027 — Forms 20A and 21A primary page-image comparison
 
 The English pages of GN R.1272/2017, GG 41257, were inspected against the working transcriptions. Form 20A was compared across Gazette pp. 39–40, including the court/case/party/recipient fields, attachment notice, warrant and amount language, Rule 46(8)(a)(iii) extract, conditions-of-sale responsibility, date and sheriff signature. Form 21A was compared across pp. 40–42, including the sheriff/purchaser and execution-party roles, property and auction particulars, cancellation request, attached sheriff report, signature, area/address and service-recipient blocks. No transcription discrepancy was identified. The Gazette commencement clause on p. 42 confirms operation on 22 December 2017. Both forms advance to visually compared status; their schemas and legal workflows remain partial. Primary source: GN R.1272/2017, GG 41257, pp. 39–42; official Department of Justice Gazette PDF: https://www.justice.gov.za/legislation/notices/2017/20171117-gg41257_rg10779_gon1272-RBmc.pdf.
+
+
+### 1 January 2027 — Forms 26 and 27 primary page-image comparison
+
+The English pages of GN R.107/2020, GG 43000, were inspected against the working transcriptions. Form 26 was compared across Gazette pp. 35–36, including the court/case/party fields, bill-submission particulars, ten-day inspection period, subsequent ten-day opposition period, itemised objections/reasons, default route, date and attorney/address/service blocks. Form 27 was compared across pp. 36–37, including the court/case/party fields, agreement/opposition alternatives, reasons, date, party/attorney signature alternatives, address and Registrar recipient. No transcription discrepancy was identified. The Gazette's commencement provision on p. 37 confirms operation on 9 March 2020. Both forms advance to visually compared status; their schemas and legal workflows remain partial. Primary source: GN R.107/2020, GG 43000, pp. 35–37; official Gazette PDF: https://www.gov.za/sites/default/files/gcis_document/202002/43000rg11038gon107.pdf.
