@@ -182,7 +182,7 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 
 Added separate Lean event models for the Form 21 condition 8(a)–(c) and condition 14 workflows. The models preserve the distinctions between a sheriff's report, notice to the purchaser/affected parties, a creditor's application, judicial cancellation or eviction, optional re-auction and the sheriff's permissive conveyancer-replacement power. Positive/negative regressions reject missing prerequisites and prevent those discretionary steps from being encoded as automatic consequences.
 
-This advances the M5 executable-schema/workflow subtask only. It does not close M5: 11 active forms still lack full page-image comparison; Form 16B retains its Rule 54 contact-field discrepancy; the full typed schemas and complete end-to-end workflows remain open; independent legal review is outstanding. The milestone remains **Partial** pending all its exit criteria.
+This advances the M5 executable-schema/workflow subtask only. It does not close M5: nine active forms still lack full page-image comparison; Form 16B retains its Rule 54 contact-field discrepancy; the full typed schemas and complete end-to-end workflows remain open; independent legal review is outstanding. The milestone remains **Partial** pending all its exit criteria.
 
 
 ## M5 batch — Form 21 typed financial terms — 31 December 2026
