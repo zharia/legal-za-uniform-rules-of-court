@@ -9418,6 +9418,133 @@ theorem rule25_joinder_of_issue_operates_as_denial_of_unaddressed_material_facts
     r.everyMaterialAllegationNotSpecificallyDealtWithDenied :=
   h hjoined
 
+def rule25ReplicationFixture : Rule25ReplicationSequence where
+  pleaServed := True
+  pleaServiceDate := { year := 2027, month := 2, day := 1 }
+  initialResponseDeliveryDate := { year := 2027, month := 2, day := 22 }
+  replicationNecessary := True
+  replicationDelivered := True
+  pleaInReconventionExists := True
+  pleaToReconventionNecessary := True
+  pleaToReconventionDelivered := True
+  pleaToReconventionCompliesWithRule22 := True
+  pleaInReconventionDeliveryDate := { year := 2027, month := 2, day := 1 }
+  replicationInReconventionNecessary := True
+  replicationInReconventionDelivered := True
+  replicationInReconventionDeliveryDate := { year := 2027, month := 2, day := 15 }
+  furtherPleadingNecessary := True
+  furtherPleadingDelivered := True
+  opposingPleadingDeliveryDate := { year := 2027, month := 2, day := 1 }
+  furtherPleadingDeliveryDate := { year := 2027, month := 2, day := 15 }
+  furtherPleadingDesignatedByCustomaryName := True
+  mereJoinderOfIssueOrBareDenialOnly := False
+  issueJoined := True
+  pleadingsClosed := True
+  rule29BClosureConditionSatisfied := True
+  joinderOfIssueUsed := True
+  everyMaterialAllegationNotSpecificallyDealtWithDenied := True
+
+example : Rule25InitialResponseCompliant rule25ReplicationFixture := by
+  simp [Rule25InitialResponseCompliant, Rule25WithinCourtDays, rule25ReplicationFixture] <;> native_decide
+
+example : Rule25FurtherPleadingCompliant rule25ReplicationFixture := by
+  simp [Rule25FurtherPleadingCompliant, Rule25WithinCourtDays, rule25ReplicationFixture] <;> native_decide
+
+example : ¬ Rule25InitialResponseCompliant
+    { rule25ReplicationFixture with replicationDelivered := False } := by
+  simp [Rule25InitialResponseCompliant, Rule25WithinCourtDays, rule25ReplicationFixture] <;> native_decide
+
+example : ¬ Rule25InitialResponseCompliant
+    { rule25ReplicationFixture with pleaInReconventionExists := False } := by
+  simp [Rule25InitialResponseCompliant, Rule25WithinCourtDays, rule25ReplicationFixture] <;> native_decide
+
+example : ¬ Rule25InitialResponseCompliant
+    { rule25ReplicationFixture with pleaToReconventionCompliesWithRule22 := False } := by
+  simp [Rule25InitialResponseCompliant, Rule25WithinCourtDays, rule25ReplicationFixture] <;> native_decide
+
+example : ¬ Rule25InitialResponseCompliant
+    { rule25ReplicationFixture with
+      initialResponseDeliveryDate := { year := 2027, month := 2, day := 23 } } := by
+  simp [Rule25InitialResponseCompliant, Rule25WithinCourtDays, rule25ReplicationFixture] <;> native_decide
+
+example : ¬ Rule25FurtherPleadingCompliant
+    { rule25ReplicationFixture with furtherPleadingDesignatedByCustomaryName := False } := by
+  simp [Rule25FurtherPleadingCompliant, Rule25WithinCourtDays, rule25ReplicationFixture] <;> native_decide
+
+example : ¬ Rule25FurtherPleadingCompliant
+    { rule25ReplicationFixture with
+      furtherPleadingDeliveryDate := { year := 2027, month := 2, day := 16 } } := by
+  simp [Rule25FurtherPleadingCompliant, Rule25WithinCourtDays, rule25ReplicationFixture] <;> native_decide
+
+def rule25BareJoinderFixture : Rule25ReplicationSequence :=
+  { rule25ReplicationFixture with
+    replicationNecessary := False
+    replicationDelivered := False
+    pleaToReconventionNecessary := False
+    pleaToReconventionDelivered := False
+    replicationInReconventionNecessary := False
+    replicationInReconventionDelivered := False
+    furtherPleadingNecessary := False
+    furtherPleadingDelivered := False
+    mereJoinderOfIssueOrBareDenialOnly := True
+    issueJoined := True
+    pleadingsClosed := True
+    rule29BClosureConditionSatisfied := True }
+
+example : Rule25BareJoinderNeedsNoReplication rule25BareJoinderFixture := by
+  simp [Rule25BareJoinderNeedsNoReplication, rule25BareJoinderFixture]
+
+example : Rule25IssueJoinedAndPleadingsClosed rule25BareJoinderFixture := by
+  simp [Rule25IssueJoinedAndPleadingsClosed, rule25BareJoinderFixture]
+
+example : ¬ Rule25IssueJoinedAndPleadingsClosed
+    { rule25BareJoinderFixture with rule29BClosureConditionSatisfied := False } := by
+  simp [Rule25IssueJoinedAndPleadingsClosed, rule25BareJoinderFixture]
+
+example : ¬ Rule25BareJoinderNeedsNoReplication
+    { rule25BareJoinderFixture with replicationNecessary := True } := by
+  simp [Rule25BareJoinderNeedsNoReplication, rule25BareJoinderFixture]
+
+example : Rule25DetailedReplicationJoinderCompliant
+    rule25ReplicationFixture True
+    [{ specificallyDealtWith := True, deniedByJoinderOfIssue := False },
+     { specificallyDealtWith := False, deniedByJoinderOfIssue := True }] := by
+  simp [Rule25DetailedReplicationJoinderCompliant,
+    Rule25ReplicationJoinderOfIssueCompliant,
+    Rule25DetailedJoinderOfIssueCompliant, rule25ReplicationFixture]
+
+example : ¬ Rule25DetailedReplicationJoinderCompliant
+    rule25ReplicationFixture True
+    [{ specificallyDealtWith := False, deniedByJoinderOfIssue := False }] := by
+  simp [Rule25DetailedReplicationJoinderCompliant,
+    Rule25ReplicationJoinderOfIssueCompliant,
+    Rule25DetailedJoinderOfIssueCompliant, rule25ReplicationFixture]
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2027, month := 1, day := 25 }
+    { year := 2027, month := 2, day := 15 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2027, month := 1, day := 25 }
+    { year := 2027, month := 2, day := 16 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 4 10
+    { year := 2028, month := 2, day := 18 }
+    { year := 2028, month := 3, day := 3 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 4 10
+    { year := 2028, month := 2, day := 18 }
+    { year := 2028, month := 3, day := 6 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 5 10
+    { year := 2027, month := 2, day := 29 }
+    { year := 2027, month := 3, day := 15 } = false := by
+  native_decide
+
 example : Rule25WithinCourtDays 1 15
     { year := 2027, month := 2, day := 1 }
     { year := 2027, month := 2, day := 22 } = true := by
