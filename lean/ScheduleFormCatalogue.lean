@@ -5038,23 +5038,20 @@ structure Rule54Form16BContactSupplement2026 where
 
 def ValidRule54Form16BContactSupplement2026
     (a : Rule54Form16BContactSupplement2026)
-    (audiovisualRequired : Bool) : Bool :=
-  decide (0 < a.dppName.length) &&
-  decide (0 < a.dppContactDetails.length) &&
-  (!audiovisualRequired ||
-    ((match a.audiovisualCoordinatorName with
-      | some name => decide (0 < name.length)
-      | none => false) &&
-     (match a.audiovisualCoordinatorContactDetails with
-      | some details => decide (0 < details.length)
-      | none => false)))
+    (audiovisualRequired : Prop) : Prop :=
+  0 < a.dppName.length ∧
+  0 < a.dppContactDetails.length ∧
+  (audiovisualRequired →
+    match a.audiovisualCoordinatorName, a.audiovisualCoordinatorContactDetails with
+    | some name, some details => 0 < name.length ∧ 0 < details.length
+    | _, _ => False)
 
 def Rule54Form16BTypedContactAlignmentCompliant
     (alignment : Rule54Form16BAlignment2026)
     (supplement : Rule54Form16BContactSupplement2026) : Prop :=
   ValidRule54Form16BAlignment2026 alignment ∧
   ValidRule54Form16BContactSupplement2026 supplement
-    (decide alignment.subpoena.courtAuthorisedAudiovisualTestimony) = true
+    alignment.subpoena.courtAuthorisedAudiovisualTestimony
 
 def rule54Form16BContactSupplementCompleteFixture :
     Rule54Form16BContactSupplement2026 :=
@@ -5087,7 +5084,7 @@ theorem rule54_form16b_typed_contact_alignment_accepts_complete_supplement :
 theorem rule54_form16b_typed_contact_rejects_missing_dpp_name :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with dppName := "" }
-      false = false := by decide
+      False := by decide
 
 theorem rule54_form16b_typed_contact_rejects_missing_dpp_contact :
     ValidRule54Form16BContactSupplement2026
@@ -5120,7 +5117,7 @@ theorem rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
         audiovisualCoordinatorName := none
-        audiovisualCoordinatorContactDetails := none } false = true := by decide
+        audiovisualCoordinatorContactDetails := none } False := by decide
 
 
 end SouthAfricanUniformRules
