@@ -5897,3 +5897,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem second_schedule_form_d_requires_details_when_encumbrances_exist (L3726)
 - theorem second_schedule_form_d_accepts_listed_encumbrances (L3732)
 - theorem second_schedule_form_d_accepts_no_encumbrances_without_separate_list (L3720)
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Form 21 — typed financial and conditional amount schema
+**Declarations:** 9  
+**Rule/source references:** [Current Form 21 transcription](../forms/FORM_21_CURRENT_2024.md) — GN R.5560/2024, GG 51627, effective 27 December 2024.
+- structure Form21TypedFinancialTerms2024 (L3757)
+- def ValidForm21TypedFinancialTerms2024 (L3772)
+- def form21TypedFinancialTermsCompleteFixture (L3787)
+- theorem form21_typed_financial_terms_accepts_completed_conditional_amounts (L3801)
+- theorem form21_typed_financial_terms_accepts_zero_municipal_balance (L3805)
+- theorem form21_typed_financial_terms_requires_applicable_association_levy_amount (L3810)
+- theorem form21_typed_financial_terms_requires_rental_if_already_in_possession (L3816)
+- theorem form21_typed_financial_terms_requires_interest_if_purchaser_delays_transfer (L3822)
+- theorem form21_typed_financial_terms_rejects_zero_guarantee_period (L3828)
+**Proof boundary:** amounts are represented in integer cents, the deposit percentage is explicitly ten, the blank guarantee period is a positive user-supplied value, and municipal/transfer costs are typed amounts. Association levies, occupational rental and purchaser-delay interest are conditional fields. Zero municipal balance is valid when no amount is due. The model does not impose an unstated rounding rule linking deposit cents to ten per cent of purchase-price cents, does not calculate the sheriff's commission from the source blank, and does not establish that the input amounts are factually correct.
