@@ -10324,6 +10324,91 @@ example :
         courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
   simp [Rule27CondonationPermitted]
 
+/-! Positive Rule 27 route witnesses: ordinary extension, post-expiry
+    extension with recall/variation, condonation and rule-nisi revival. -/
+
+example : Rule27TimeReliefPermitted
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := False
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := False
+      courtVariesOrCancelsExpiryConsequences := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27TimeReliefPermitted]
+
+example : Rule27ExpiryConsequencesAdjustmentCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := True
+      courtGrantsExtensionOrAbridgement := True
+      courtRecallsExpiryConsequences := True
+      courtVariesOrCancelsExpiryConsequences := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27ExpiryConsequencesAdjustmentCompliant,
+    Rule27ExpiryConsequencesAdjustmentAvailable,
+    Rule27LateExtensionPermitted, Rule27TimeReliefPermitted]
+
+example : Rule27CondonationOrderCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := False
+      courtGrantsExtensionOrAbridgement := False
+      courtRecallsExpiryConsequences := False
+      courtVariesOrCancelsExpiryConsequences := False
+      nonComplianceToBeCondoned := True
+      courtCondonesNonCompliance := True
+      ruleNisiDischargedByApplicantDefault := False
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := False } := by
+  simp [Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+example : Rule27RuleNisiRevivalOrderCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := False
+      courtGrantsExtensionOrAbridgement := False
+      courtRecallsExpiryConsequences := False
+      courtVariesOrCancelsExpiryConsequences := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := True
+      courtOrJudgeRevivesRuleNisi := True
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := True } := by
+  simp [Rule27RuleNisiRevivalOrderCompliant]
+
+example : ¬ Rule27RuleNisiRevivalOrderCompliant
+    { partiesAgreeToTimeRelief := False
+      timeLimitWithinRuleOrCourtOrderScope := True
+      noticeOfApplication := True
+      goodCauseShown := True
+      applicationAfterOriginalExpiry := False
+      courtGrantsExtensionOrAbridgement := False
+      courtRecallsExpiryConsequences := False
+      courtVariesOrCancelsExpiryConsequences := False
+      nonComplianceToBeCondoned := False
+      courtCondonesNonCompliance := False
+      ruleNisiDischargedByApplicantDefault := True
+      courtOrJudgeRevivesRuleNisi := False
+      courtOrJudgeDirectsRuleNeedNotBeServedAgain := True } := by
+  simp [Rule27RuleNisiRevivalOrderCompliant]
+
 def Rule28WithinExpiry
     (expiryDate : Option GregorianDate) (completionDate : GregorianDate) : Bool :=
   match expiryDate with
@@ -10368,6 +10453,45 @@ structure Rule28AmendmentProcedure where
   courtGrantsGeneralLeave : Prop
   judgmentNotYetGiven : Prop
   courtTermsForLeaveComplied : Prop
+
+def rule28AmendmentFixture : Rule28AmendmentProcedure where
+  documentIsSwornStatement := False
+  documentFiledInProceedings := True
+  amendmentActuallyEffected := True
+  noticeToAllOtherParties := True
+  particularsOfAmendmentFurnished := True
+  objectionPeriodTenDays := True
+  noticeStatesObjectionConsequence := True
+  noticeDeliveryDate := { year := 2026, month := 2, day := 2 }
+  writtenObjectionDelivered := True
+  objectionDeliveryDate := { year := 2026, month := 2, day := 16 }
+  objectionGroundsClearlyAndConciselyStated := True
+  partyWishesToProceedAfterObjection := True
+  leaveApplicationLodged := True
+  leaveApplicationDate := { year := 2026, month := 3, day := 2 }
+  objectionPeriodAssessmentDate := { year := 2026, month := 2, day := 16 }
+  amendmentEffectedDate := { year := 2026, month := 3, day := 2 }
+  courtAuthorisedAmendment := True
+  courtAuthorisationDate := { year := 2026, month := 2, day := 2 }
+  courtAmendmentEffectedDate := { year := 2026, month := 2, day := 16 }
+  courtOtherwiseDirectsAuthorisedTiming := False
+  courtDirectedAuthorisedTimingComplied := False
+  allRelevantAmendedPagesDelivered := True
+  courtOtherwiseDirectsPageDelivery := False
+  courtDirectedPageDeliveryComplied := False
+  partyAffectedByAmendment := True
+  consequentialAdjustmentMade := True
+  consequentialAdjustmentDate := { year := 2026, month := 2, day := 23 }
+  courtDeterminesOtherAdjustmentPeriod := False
+  consequentialAdjustmentWithinCourtDeterminedPeriod := False
+  rule23StepAvailableUnderCrossReference := True
+  rule30StepAvailableUnderCrossReference := True
+  notifyingPartyLiableForCostsOccasioned := True
+  courtOtherwiseDirectsCosts := False
+  courtDirectedCostsTermsComplied := False
+  courtGrantsGeneralLeave := True
+  judgmentNotYetGiven := True
+  courtTermsForLeaveComplied := True
 
 def Rule28NoticeCompliant (a : Rule28AmendmentProcedure) : Prop :=
   ¬ a.documentIsSwornStatement ∧ a.documentFiledInProceedings ∧
@@ -10532,6 +10656,74 @@ theorem rule28_effected_amendment_requires_delivery_of_each_relevant_page
         a.courtDirectedPageDeliveryComplied) ∧
       (¬ a.courtOtherwiseDirectsPageDelivery → a.allRelevantAmendedPagesDelivered) :=
   h heffected
+
+example : Rule28NoticeCompliant rule28AmendmentFixture := by
+  simp [Rule28NoticeCompliant, rule28AmendmentFixture]
+
+example : Rule28ObjectionCompliant rule28AmendmentFixture := by
+  simp [Rule28ObjectionCompliant, Rule28WithinExpiry,
+    rule28AmendmentFixture] <;> native_decide
+
+example : Rule28CourtAuthorisedAmendmentCompliant rule28AmendmentFixture := by
+  simp [Rule28CourtAuthorisedAmendmentCompliant, Rule28WithinExpiry,
+    rule28AmendmentFixture] <;> native_decide
+
+example : Rule28AmendedPagesDeliveryCompliant rule28AmendmentFixture := by
+  simp [Rule28AmendedPagesDeliveryCompliant, rule28AmendmentFixture]
+
+example : Rule28ConsequentialAdjustmentCompliant rule28AmendmentFixture := by
+  simp [Rule28ConsequentialAdjustmentCompliant, Rule28WithinExpiry,
+    rule28AmendmentFixture] <;> native_decide
+
+example : Rule28Rule23AndRule30RoutesPreserved rule28AmendmentFixture := by
+  simp [Rule28Rule23AndRule30RoutesPreserved, rule28AmendmentFixture]
+
+example : Rule28CostsLiabilityCompliant rule28AmendmentFixture := by
+  simp [Rule28CostsLiabilityCompliant, rule28AmendmentFixture]
+
+example : Rule28GeneralLeaveCompliant rule28AmendmentFixture := by
+  simp [Rule28GeneralLeaveCompliant, rule28AmendmentFixture]
+
+example : Rule28SwornStatementAmendmentCompliant
+    { rule28AmendmentFixture with documentIsSwornStatement := True } := by
+  simp [Rule28SwornStatementAmendmentCompliant, rule28AmendmentFixture]
+
+example : ¬ Rule28NoticeCompliant
+    { rule28AmendmentFixture with documentIsSwornStatement := True } := by
+  simp [Rule28NoticeCompliant, rule28AmendmentFixture]
+
+example : ¬ Rule28ObjectionCompliant
+    { rule28AmendmentFixture with
+      objectionGroundsClearlyAndConciselyStated := False } := by
+  simp [Rule28ObjectionCompliant, rule28AmendmentFixture]
+
+example : ¬ Rule28CourtAuthorisedAmendmentCompliant
+    { rule28AmendmentFixture with
+      courtAmendmentEffectedDate := { year := 2026, month := 2, day := 17 } } := by
+  simp [Rule28CourtAuthorisedAmendmentCompliant, Rule28WithinExpiry,
+    rule28AmendmentFixture] <;> native_decide
+
+example : ¬ Rule28AmendedPagesDeliveryCompliant
+    { rule28AmendmentFixture with allRelevantAmendedPagesDelivered := False } := by
+  simp [Rule28AmendedPagesDeliveryCompliant, rule28AmendmentFixture]
+
+example : ¬ Rule28ConsequentialAdjustmentCompliant
+    { rule28AmendmentFixture with
+      consequentialAdjustmentDate := { year := 2026, month := 2, day := 24 } } := by
+  simp [Rule28ConsequentialAdjustmentCompliant, Rule28WithinExpiry,
+    rule28AmendmentFixture] <;> native_decide
+
+example : ¬ Rule28Rule23AndRule30RoutesPreserved
+    { rule28AmendmentFixture with rule30StepAvailableUnderCrossReference := False } := by
+  simp [Rule28Rule23AndRule30RoutesPreserved, rule28AmendmentFixture]
+
+example : ¬ Rule28CostsLiabilityCompliant
+    { rule28AmendmentFixture with notifyingPartyLiableForCostsOccasioned := False } := by
+  simp [Rule28CostsLiabilityCompliant, rule28AmendmentFixture]
+
+example : ¬ Rule28GeneralLeaveCompliant
+    { rule28AmendmentFixture with judgmentNotYetGiven := False } := by
+  simp [Rule28GeneralLeaveCompliant, rule28AmendmentFixture]
 
 example : Rule28WithinExpiry (rule28ObjectionExpiry { year := 2026, month := 2, day := 2 })
     { year := 2026, month := 2, day := 16 } = true := by
