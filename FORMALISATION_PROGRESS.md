@@ -4621,3 +4621,10 @@ The later source-audit pass completed full field-by-field visual comparison of c
 - The earlier eight-module Lean build passed in [run #1452](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53018566564); the corrected model's final build passed in [run #1454](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53019545619).
 - Updated the provenance inventory to the corrected three-theorem model; [Pages run #2813](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53019651278) passed provenance and site checks; subsequent documentation updates also passed through [run #2817](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53019766501).
 - Form D remains a historical source transcription. Its present legal currency and suitability for current deeds-office use remain unverified; this predicate does not replace a current deeds-office search.
+
+
+## M6 — GN R.1546/1978 impact separation — 31 December 2026
+
+- A cross-register audit identified two distinct Rule 70 attributions that must not be conflated. Gazette 6120 p. 14 supports the verified Rule 70(1) substitution of “100” for “50”. The annotated-consolidation history separately attributes the Rule 70(11) general uplift transition from 50% to 100% to GN R.1546/1978.
+- Updated the impact map and older-tariff reconciliation register to state explicitly that the Rule 70(11) effect is still secondary-consolidation evidence only; the Rule 70(1) page-image check does not prove the separate Rule 70(11) clause.
+- The R.3553/1969–R.1546/1978 Rule 70(11) historical interval and exact operative clause remain open pending primary-source reconciliation. No percentage transition is promoted to proved law on the strength of the separate Rule 70(1) check.
