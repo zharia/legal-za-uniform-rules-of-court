@@ -1448,8 +1448,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### Rules 53 and 57A — regression fixtures
 **Rule/source references:** [Rule 53 current overlay and procedure](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025); [Rule 57A supplied text](../Uniform-Rules-of-Court.md).
 **Declarations:** 2 shared regression fixtures.
-- def rule53ReviewProcedureFixture (L34630)
-- def rule57APOCAApplicationFixture (L34785)
+- def rule53ReviewProcedureFixture (L34617)
+- def rule57APOCAApplicationFixture (L34772)
 ### lean/RuleSpecificModels.lean — Rule 57 — curatorship, final hearings, attendance, orders and release
 **Declarations:** 18
 **Rule/source references:** [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447)
@@ -1465,12 +1465,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule57SeparateCuratorAppointmentsCompliant (L16634)
 - structure Rule57ReleaseNoticeAndMasterReport (L16642)
 - def Rule57ReleaseNoticeAndMasterReportCompliant (L16652)
-- def rule57HearingDispensationFixture (L34857)
-- def rule57FinalHearingSetDownFixture (L34890)
-- def rule57HearingAttendanceFixture (L34941)
-- def rule57FinalOrderFixture (L34974)
-- def rule57SeparateCuratorAppointmentsFixture (L35014)
-- def rule57ReleaseNoticeAndMasterReportFixture (L35048)
+- def rule57HearingDispensationFixture (L34844)
+- def rule57FinalHearingSetDownFixture (L34877)
+- def rule57HearingAttendanceFixture (L34928)
+- def rule57FinalOrderFixture (L34961)
+- def rule57SeparateCuratorAppointmentsFixture (L35001)
+- def rule57ReleaseNoticeAndMasterReportFixture (L35035)
 
 ### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
 **Declarations:** 6  
@@ -4243,7 +4243,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule68AAppearanceFeeCompliant (L22497)
 - def Rule68ATransportAllowanceCompliant (L22502)
 - def Rule68ASubsistenceAllowanceCompliant (L22513)
-- def rule68ARegressionFixture (L34544)
+- def rule68ARegressionFixture (L34531)
 - theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_hour_capped_daily (L22523)
 - theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents (L22529)
 **Proof boundary:** Models R210/hour with R1,680/day cap, least-cost public transport, private transport ceiling, proven parking/tolls, closest residence/business point, subsistence at/over and under 24 hours, full absence period, 600km increments and meal/accommodation exclusion. Annual Public Service rate changes remain unresolved unless the relevant rate source is already included directly in the permitted Uniform Rules source documentation. Nine new positive/negative regression fixtures test the 9-hour daily appearance cap, least-cost public transport, private-transport mileage conditions, the 24-hour subsistence boundary, and the supporting-document requirement for shorter absences.
