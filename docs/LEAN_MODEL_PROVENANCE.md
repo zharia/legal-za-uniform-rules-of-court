@@ -6117,3 +6117,22 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_auction_to_registration_rejects_transfer_after_cancelled_unreauctioned_sale (L4748)
 - theorem form21_auction_to_registration_accepts_transfer_after_reauction (L4761)
 - theorem form21_auction_to_registration_accepts_conditional_occupation_and_eviction (L4774)
+
+
+### lean/ScheduleFormCatalogue.lean — Form 21 integrated auction-to-registration workflow
+
+**Declarations:** 10  
+**Rule/source references:** [Rule 46 and current Form 21](../Uniform-Rules-of-Court.md#L4380-L4540); GN R.5560/2024, GG 51627, pp. 24–26, recorded in [the form source audit](../forms/FORM_SOURCE_AUDIT.md).
+
+**Proof boundary:** composes the current sale-condition checklist, bid/sheriff safeguards, purchaser-default remedies, possession/eviction, conveyancer replacement, typed financial/occupation terms and transfer/insurance/title safeguards. Cross-record equality checks align the deposit percentage, guarantee period, possession state, conveyancer appointment, signatures, deposit, insurance and title terms. A cancelled sale cannot proceed directly to transfer unless it is reauctioned. The commission-completion flag is only a field-presence marker; the Gazette's blank condition 9(a) formula remains unresolved and is not inferred.
+
+- structure Form21AuctionToRegistrationWorkflow2024 (L4636)
+- def ValidForm21AuctionToRegistrationWorkflow2024 (L4646)
+- def form21AuctionToRegistrationCompleteFixture (L4694)
+- theorem form21_auction_to_registration_accepts_complete_workflow (L4721)
+- theorem form21_auction_to_registration_rejects_deposit_percentage_mismatch (L4725)
+- theorem form21_auction_to_registration_rejects_guarantee_period_mismatch (L4732)
+- theorem form21_auction_to_registration_rejects_possession_state_mismatch (L4739)
+- theorem form21_auction_to_registration_rejects_transfer_after_cancelled_unreauctioned_sale (L4748)
+- theorem form21_auction_to_registration_accepts_transfer_after_reauction (L4761)
+- theorem form21_auction_to_registration_accepts_conditional_occupation_and_eviction (L4774)
