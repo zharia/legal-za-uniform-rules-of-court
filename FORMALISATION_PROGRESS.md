@@ -4366,4 +4366,9 @@ The Rule 41A deadline-boundary suite passed in Lean run #53000520444. The initia
 
 ## Rule 41A judicial-direction authority typing — 31 December 2026
 
-Added a typed authority domain for Rule 41A(3)(b): Judge, Rule 37A Case Management Judge, or the court. A direction is permitted only before judgment. Positive witnesses exercise all three authorised actors; a negative witness rejects a post-judgment direction. This closes the prior ambiguity in the generic `judgeOrCaseManagementJudgeDirectsConsideration` flag without importing external Rule 37A content. Implementation commit `d957c7277f9c6f0ff713a2553fcb7f2e01e44cb4`; Lean validation pending. Provenance now records 4,138 declarations in `f8366826a93f3eace267a4f4691ddaf2a68bfa66`.
+Added a typed authority domain for Rule 41A(3)(b): Judge, Rule 37A Case Management Judge, or the court. A direction is permitted only before judgment. Positive witnesses exercise all three authorised actors; a negative witness rejects a post-judgment direction. This closes the prior ambiguity in the generic `judgeOrCaseManagementJudgeDirectsConsideration` flag without importing external Rule 37A content. Implementation commit `d957c7277f9c6f0ff713a2553fcb7f2e01e44cb4` passed full Lean build and unfinished-proof/axiom guard in run #53000989164. Pages/provenance/source/browser validation passed in run #53001041079. Provenance now records 4,138 declarations in `f8366826a93f3eace267a4f4691ddaf2a68bfa66`.
+
+
+## Rule 41A judicial-direction authority validation — 31 December 2026
+
+The typed authority model for Judge, Rule 37A Case Management Judge and court, with a pre-judgment gate, passed full Lean build and unfinished-proof/axiom guard in run #53000989164. Pages/provenance/source/browser checks passed in run #53001041079. The declaration inventory is 4,138 across eight modules.
