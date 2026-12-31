@@ -8481,7 +8481,7 @@ def Rule22DetailedPleaAllegationsCompliant
 
 theorem rule22_detailed_plea_requires_each_material_allegation_to_be_represented
     (responses : List Rule22AllegationResponse)
-    (hall : allMaterialAllegationsRepresented : Prop)
+    (allMaterialAllegationsRepresented : Prop)
     (h : Rule22DetailedPleaAllegationsCompliant responses allMaterialAllegationsRepresented) :
     allMaterialAllegationsRepresented :=
   h.1
