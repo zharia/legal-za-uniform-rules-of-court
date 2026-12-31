@@ -93,3 +93,6 @@
 - Rule 29: added 10-court-day trial set-down notice boundary and conditionality witnesses, including registrar notification to all parties and the applicant's separate notice duty when the applicant applied for the trial date.
 - Source scope: the batch is grounded in the Rule 26–29 transcription at lines 1970–2073; Rule 28's seasonal-pause question remains explicitly open. No external legal material was introduced.
 - Implementation commits `351e81e5ce28dccb89f55ed8f0c255bd92e79820` and `3083a13fdcf025b4fd00cc03af5397de8d1e358f`; Lean and source/provenance validation pending.
+
+
+**Rule 27 positive-path validation:** ordinary extension/abridgement, post-expiry extension with recall of expiry consequences, condonation and rule-nisi revival/no-reservice now have executable positive witnesses. The integrated build passed in [run #52981372798](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52981372798). The existing negative gateway witnesses remain. Rule 27 remains Partial pending exhaustive clause reconciliation and independent review of the discretionary distinctions.
