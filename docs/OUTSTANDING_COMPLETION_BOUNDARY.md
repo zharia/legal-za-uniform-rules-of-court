@@ -1,10 +1,10 @@
 # Current execution checkpoint and binding instructions — 31 December 2026
 
-**Latest validated Lean head:** `deada1af0f27f9bf8fa119ca0d91b043b9dae657`; full Lean build and unfinished-proof/axiom guard passed in [run #52999413845](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52999413845). This includes the Rule 41A–Rule 41 settlement-enforcement bridge.
+**Latest validated Lean head:** `3e1317deee4dbfadd766ab1cb461fb64572e3614`; full Lean build and unfinished-proof/axiom guard passed in [run #53002389530](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53002389530). This includes the Rule 41A–Rule 41 bridge and new Rule 41/43 court-day timeline models.
 
-**Latest completed Pages/source-consistency check:** [run #52994423227 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52994423227), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,132-declaration inventory. Fresh Pages validation for the latest regression commits is pending.
+**Latest completed Pages/source-consistency check:** [run #53002451251 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53002451251), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,146-declaration inventory.
 
-**Live declaration inventory:** 4134 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4146 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
 
 
