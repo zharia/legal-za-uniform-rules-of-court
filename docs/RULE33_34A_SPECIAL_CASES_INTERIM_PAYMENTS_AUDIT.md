@@ -1,0 +1,26 @@
+# Rules 33 and 34A — special cases, separate questions and interim payments
+
+**Audit date:** 31 December 2026
+**Source boundary:** supplied Uniform Rules transcription, Rule 33 source lines 2354–2390 and Rule 34A source section in the same transcription. The model and tests use no external cases, commentary or legislation.
+
+## Rule 33 — special cases and separate questions
+
+Modelled routes:
+- Written agreement after proceedings have been instituted; agreed facts; legal questions and contentions; necessary documents; consecutive paragraphs; and the appropriate signature route (legal representatives or a personally represented party).
+- Where a minor or person under disability is a party, the court may require proof of the truth of the relevant statements; the model makes proof conditional on the court requiring it.
+- A pending action, question of law or fact, convenience of separate/pre-evidence determination, and a court direction are required. A party-initiated route is unavailable where separate determination cannot conveniently be made; the court's own-motion route is distinct.
+- The model records stay of further proceedings, appropriate judgment and directions for remaining issues, and the agreed-facts route for a question of law.
+
+New positive/negative examples cover both signature routes, missing annexures, disability-proof triggers, party and court-initiated separate disposal, inconvenience, judgment/directions and agreed-law facts.
+
+## Rule 34A — interim payments
+
+Existing models cover the personal-injury/death gateway, expiry of the notice-to-defend period, medical-cost/loss-of-income claim, supporting affidavit and documentary proof, written admission/judgment gateway, justness, reasonable proportion, contributory negligence/set-off/counterclaim, defendant means/insurance, confidentiality, withdrawal consent and final adjustment.
+
+New examples cover further applications only after an earlier application was granted or refused and on good cause, the quantified proportional cap, and the need for a court adjustment order before repayment/variation/discharge.
+
+## Validation and remaining work
+
+The new Rule 33/34A witnesses are committed in lean/RuleSpecificModels.lean. Integrated Lean validation is pending. Rule 33 and Rule 34A remain Partial; tests do not certify full clause closure.
+
+Remaining work includes exhaustive date/calendar boundaries where a period is specified, full source/version reconciliation and independent review of discretionary court powers. For Rule 34A, verify that each quantified cap and final adjustment route is tied to the precise source wording and that all conditions remain conditional where the Rule makes them discretionary.
