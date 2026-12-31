@@ -165,3 +165,8 @@ This is a semantic transcription-to-model reconciliation, not primary page-image
 The Form 26 source mapping is now explicit: the notice is governed by Rule 70(3B), not Rule 41A (which governs Form 27's mediation-position notice). Rule 70(3B)(b) expressly excludes 16 December through 15 January, inclusive, from both the inspection and opposition periods. Because the form expresses both periods as unqualified "days", the model selects Rule 1's default court-day unit. The date resolver also excludes South African weekends and public holidays.
 
 The regression dates are 10 December 2026 receipt → 26 January 2027 inspection expiry → 9 February 2027 opposition expiry. This is a rule-specific source-to-model date calculation; court-ordered variation and condonation remain outside the predicate. The Lean build is pending.
+
+
+## Form 26 date resolver — Lean verification
+
+The date-resolved Rule 70(3B) model passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The regression cases for the 16 December–15 January exclusion, Rule 1 court-day unit, 26 January 2027 inspection expiry and 9 February 2027 opposition expiry are kernel-checked. Final Pages/provenance validation after the line-map correction is pending.
