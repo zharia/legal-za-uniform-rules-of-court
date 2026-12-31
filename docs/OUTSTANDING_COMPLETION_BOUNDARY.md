@@ -2188,3 +2188,10 @@ Added [the 38-form schema and evidence matrix](FORM_SCHEMA_COMPLETION_MATRIX.md)
 ## M5 — summons/rescission document checks — 31 December 2026
 
 Forms 2B, 2C, 9 and 10 now have additional source-derived document-completion predicates and positive/negative Lean theorems. Forms 9/10 retain the variable notice-to-defend period and enforce the printed 20-day subsequent pleading period in Form 10. The code batches passed full Lean CI (#1437 and #1438). The provenance size/module count were corrected after Pages CI exposed a one-declaration count error; the latest Pages rerun is pending. This is targeted form validation, not complete schemas or M5 closure.
+
+
+## M5 — cumulative Schedule-form implementation update — 31 December 2026
+
+The form layer now has additional source-derived document-completion predicates across First Schedule Forms 2, 2(A), 2B, 2C, 9–16, 18–21, 20A and 21A, and Second Schedule Forms A, B, C, E, F, H, I and J. Positive and negative Lean theorems are registered in the CI theorem-presence guard, and declaration provenance is updated. The exact per-form scope and limitations are in [FORM_SCHEMA_COMPLETION_MATRIX.md](FORM_SCHEMA_COMPLETION_MATRIX.md).
+
+This does **not** close M5. All 38 active forms have field-slot inventories, but many lack complete types, conditional requiredness, allowed values and cross-field/workflow validation. Form 25 alone has recorded full primary Gazette page comparison; Form 16B has targeted comparison with the Rule 54 discrepancy still open; the other 36 active forms lack full field-by-field page-image proof. Second Schedule Form D and additional First Schedule forms still need source-backed validation. M5 remains Partial.
