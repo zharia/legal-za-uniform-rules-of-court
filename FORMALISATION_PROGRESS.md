@@ -4424,3 +4424,13 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Recorded source-proof status without overstating it: Form 25 has full primary Gazette page comparison; Form 16B has targeted comparison and a Rule 54(8)(d)(iv)–(v) discrepancy; the other 36 active forms lack a completed full field-by-field page-image audit.
 - Updated \`forms/FORM_SOURCE_AUDIT.md\`, \`docs/FORM_RULE_TRACEABILITY.md\` and \`docs/COMPLETION_MILESTONE_PLAN.md\` to point to the matrix. M5 remains Partial.
 - Next M5 batch: summons/notices (Forms 2, 2(A), 2B, 2C, 9, 10 and 17), then discovery/subpoena forms, execution/writ forms, and Second Schedule forms. The source-boundary restriction remains in force.
+
+
+## M5 — summons forms batch: Forms 9 and 10 — 31 December 2026
+
+- Added executable document-completion predicates for Forms 9 and 10 in \`lean/ScheduleFormCatalogue.lean\`.
+- Form 9 checks party particulars, concise cause of action, a populated but variable notice-to-defend period, registrar address, the printed Rule 19(3) exclusion of PO-box/\`poste restante\` service addresses, default warning, and sheriff service/return instructions.
+- Form 10 checks party particulars, relief/grounds and annexed particulars, the populated variable notice-to-defend period, the printed 20-day subsequent pleading period, address exclusion, both default-warning routes, and sheriff service/return instructions.
+- Added nine positive/negative regression theorems, including blank periods, invalid service addresses, missing particulars and incorrect 20-day period. The notice-to-defend period remains variable rather than being guessed.
+- Updated the per-form schema matrix, Lean provenance inventory and CI theorem-presence guard. These predicates validate document completion only; they do not certify the whole Rules 17–20 workflow.
+- Next M5 tranche: finish Forms 2, 2(A), 2B, 2C and 17, then discovery/subpoena and execution/writ families.
