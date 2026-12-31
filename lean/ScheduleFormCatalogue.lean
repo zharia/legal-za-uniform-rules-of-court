@@ -3890,6 +3890,7 @@ structure Form21TypedFinancialTerms2024 where
   transferCostsCents : Nat
   purchaserAlreadyInPossession : Bool
   occupationalRentalCentsPerMonth : Option Nat
+  occupationStartDate : Option GregorianDate
   transferDelayedByPurchaser : Bool
   delayInterestBasisPointsPerAnnum : Option Nat
   deriving DecidableEq, Repr
@@ -3905,7 +3906,10 @@ def ValidForm21TypedFinancialTerms2024
     a.bodyCorporateOrAssociationLeviesCents.isSome) &&
   decide (0 < a.transferCostsCents) &&
   (!a.purchaserAlreadyInPossession ||
-    a.occupationalRentalCentsPerMonth.isSome) &&
+    (a.occupationalRentalCentsPerMonth.isSome &&
+      (match a.occupationStartDate with
+       | some date => validGregorianDate date
+       | none => false))) &&
   (!a.transferDelayedByPurchaser ||
     a.delayInterestBasisPointsPerAnnum.isSome)
 
@@ -3920,6 +3924,7 @@ def form21TypedFinancialTermsCompleteFixture : Form21TypedFinancialTerms2024 :=
     transferCostsCents := 250000
     purchaserAlreadyInPossession := false
     occupationalRentalCentsPerMonth := none
+    occupationStartDate := none
     transferDelayedByPurchaser := false
     delayInterestBasisPointsPerAnnum := none }
 
@@ -3955,6 +3960,31 @@ theorem form21_typed_financial_terms_rejects_zero_guarantee_period :
       { form21TypedFinancialTermsCompleteFixture with
         guaranteeDeliveryPeriodDays := 0 } = false := by decide
 
+
+
+
+theorem form21_typed_financial_terms_accepts_occupation_rental_and_start_date :
+    ValidForm21TypedFinancialTerms2024
+      { form21TypedFinancialTermsCompleteFixture with
+        purchaserAlreadyInPossession := true
+        occupationalRentalCentsPerMonth := some 25000
+        occupationStartDate := some
+          ({ year := 2026, month := 12, day := 31 } : GregorianDate) } = true := by decide
+
+theorem form21_typed_financial_terms_requires_occupation_start_date :
+    ValidForm21TypedFinancialTerms2024
+      { form21TypedFinancialTermsCompleteFixture with
+        purchaserAlreadyInPossession := true
+        occupationalRentalCentsPerMonth := some 25000
+        occupationStartDate := none } = false := by decide
+
+theorem form21_typed_financial_terms_rejects_invalid_occupation_start_date :
+    ValidForm21TypedFinancialTerms2024
+      { form21TypedFinancialTermsCompleteFixture with
+        purchaserAlreadyInPossession := true
+        occupationalRentalCentsPerMonth := some 25000
+        occupationStartDate := some
+          ({ year := 2026, month := 2, day := 30 } : GregorianDate) } = false := by decide
 
 
 /-! ## First Schedule Form 17 — Rule 43 notice and conditional respondent reply
