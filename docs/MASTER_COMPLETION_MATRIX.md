@@ -584,7 +584,7 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 
 - All 38 active Schedule identifiers have typed field-slot inventories.
 - Source-derived document-completion predicates now cover First Schedule Forms 1, 2, 2(A), 2A, 2B, 2C, 3, 7–16, 18–21, 20A, 21A, 26 and 27, and Second Schedule Forms A, B, C, D, E, F, H, I and J. Dedicated field-level models also exist for Forms 16B and 25.
-- These are deliberately scoped predicates, not complete schemas. Data types, requiredness, allowed values, cross-field consistency and end-to-end workflow coverage remain incomplete for many forms.
+- These are deliberately scoped predicates, not complete schemas. Form 21 now has a Boolean document-presence checklist for conditions 1–14 plus 12 new positive/negative or conditional regressions; clause 8(c), clause 14 replacement discretion, itemised 9(b) costs and typed/event-driven workflow semantics remain open. Data types, requiredness, allowed values, cross-field consistency and end-to-end workflow coverage remain incomplete for many forms.
 - Full field-by-field visual comparison is recorded for 21 active forms: 19 from GN R.3397/2023, current Form 21 from GN R.5560/2024 and Form 25. Forms 8, 11 and 12 remain open because Gazette p. 75 was not renderable; 14 forms from other instruments also remain open. Form 16B has targeted comparison and an unresolved Rule 54(8)(d)(iv)–(v) discrepancy. 17 active forms therefore remain without full page-image proof.
 - M5 remains **Partial**. See [the 38-form schema/evidence matrix](FORM_SCHEMA_COMPLETION_MATRIX.md) and [form source audit](../forms/FORM_SOURCE_AUDIT.md).
 
@@ -597,7 +597,9 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 ### Validation evidence
 
 - The expanded eight-module Lean build and unfinished-proof/axiom guard passed in [run #1449](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53013685446), code commit \`0de34250b0168e0851787397fa4687bf3bb3750c\`.
-- The 4,360-declaration provenance inventory and source/public-guide/browser checks passed in [Pages run #2750](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53014172567).
+- The 4,372-declaration provenance inventory passed the provenance guard in [Pages run #2788](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53016804954), but that run failed the new Form 8 page-75 wording assertion. The matrix now uses the required explicit phrase for Forms 8, 11 and 12; a fresh Pages validation is pending.
+- 
+- The expanded Form 21 document-presence checklist passed the full eight-module Lean build and unfinished-proof/axiom guard in [Lean run #1450](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53016536176), commit `3c13b2c799a135d7137dc69846c11a3c703cdc6c`.
 - The declaration count is evidence of formalised artefacts, not a proxy for legal completeness.
 
 M0–M4 and M7–M8 retain their existing Partial/In-progress dispositions. M9 remains Not started; A1–A8 remain blocked until the candidate and independent audit gates are met.
