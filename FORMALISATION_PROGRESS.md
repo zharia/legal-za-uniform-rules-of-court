@@ -4464,3 +4464,14 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Form 15 checks the pleading/affidavit reference, document description, issuing party and attorney/addressee details.
 - Added 22 positive/negative theorems, provenance entries and CI theorem-presence guards. Full Lean and Pages validation are pending.
 - Next batch: subpoena and execution/writ forms; full source-image proof and full type/conditional schemas remain open.
+
+
+## M5 — subpoena and execution-form batch: Forms 16 and 18–20 — 31 December 2026
+
+- Added document-completion predicates for civil Form 16, movable execution Form 18, Rule 45(5) security bond Form 19, and immovable attachment Form 20.
+- Form 16 checks witness identity, appearance details, production/privilege instructions and the printed non-attendance warning.
+- Form 18 checks the debtor and sheriff district, judgment amount/interest/costs, attachment and public-auction direction, and payment/return instructions.
+- Form 19 models the debtor/surety undertaking and conditionally requires assignment/witness details only when assignment occurs.
+- Form 20 checks the prior movable-writ return, judgment/costs, immovable property description, sheriff district and Rule 45 proceeds direction.
+- Added 13 positive/negative theorems, provenance records and CI theorem-presence guards. Full Lean and Pages validation are pending.
+- Next: Forms 20A/21/21A and remaining writ/Second Schedule forms. Full schemas and source-image proof remain open.
