@@ -2765,6 +2765,25 @@ structure Form21CurrentSaleConditions2024 where
   purchaserUndertakingCompleted : Bool
   sheriffSaleCertificateCompleted : Bool
   transferConveyancerAppointmentCompleted : Bool
+  rule46SaleConditionIncluded : Bool
+  highestBidderConditionIncluded : Bool
+  auctionDisputeRetenderConditionIncluded : Bool
+  sheriffMistakeCorrectionAndBidderSolvencyConditionsIncluded : Bool
+  purchaserDefaultJudgeCancellationAndNoticeProcessIncluded : Bool
+  purchaserDefaultLossRecoveryConditionIncluded : Bool
+  sheriffCommissionCalculationCompleted : Bool
+  possessionAfterCondition7RequirementsIncluded : Bool
+  purchaserAlreadyInPossession : Bool
+  occupationalRentalTermsCompleted : Bool
+  purchaserRiskAndNoWarrantyConditionsIncluded : Bool
+  transferOnFullPaymentAndConditionComplianceIncluded : Bool
+  transferDelayedByPurchaser : Bool
+  delayInterestRateSpecified : Bool
+  sheriffDemandsInsurance : Bool
+  insuranceAtFullValueAndProofPolicyIncluded : Bool
+  insuranceFailureSheriffPowerIncluded : Bool
+  titleDeedPlanServitudesAndEstablishmentTermsIncluded : Bool
+  sheriffNoDeficiencyLiabilityIncluded : Bool
   deriving DecidableEq, Repr
 
 def ValidForm21CurrentSaleConditions2024
@@ -2785,7 +2804,23 @@ def ValidForm21CurrentSaleConditions2024
   a.municipalLeviesAndTransferCostsIncluded &&
   a.purchaserUndertakingCompleted &&
   a.sheriffSaleCertificateCompleted &&
-  a.transferConveyancerAppointmentCompleted
+  a.transferConveyancerAppointmentCompleted &&
+  a.rule46SaleConditionIncluded &&
+  a.highestBidderConditionIncluded &&
+  a.auctionDisputeRetenderConditionIncluded &&
+  a.sheriffMistakeCorrectionAndBidderSolvencyConditionsIncluded &&
+  a.purchaserDefaultJudgeCancellationAndNoticeProcessIncluded &&
+  a.purchaserDefaultLossRecoveryConditionIncluded &&
+  a.sheriffCommissionCalculationCompleted &&
+  a.possessionAfterCondition7RequirementsIncluded &&
+  (!a.purchaserAlreadyInPossession || a.occupationalRentalTermsCompleted) &&
+  a.purchaserRiskAndNoWarrantyConditionsIncluded &&
+  a.transferOnFullPaymentAndConditionComplianceIncluded &&
+  (!a.transferDelayedByPurchaser || a.delayInterestRateSpecified) &&
+  (!a.sheriffDemandsInsurance || a.insuranceAtFullValueAndProofPolicyIncluded) &&
+  a.insuranceFailureSheriffPowerIncluded &&
+  a.titleDeedPlanServitudesAndEstablishmentTermsIncluded &&
+  a.sheriffNoDeficiencyLiabilityIncluded
 
 def form21CurrentSaleConditionsCompleteFixture : Form21CurrentSaleConditions2024 :=
   { propertyAndAuctionDateCompleted := true
@@ -2805,7 +2840,26 @@ def form21CurrentSaleConditionsCompleteFixture : Form21CurrentSaleConditions2024
     municipalLeviesAndTransferCostsIncluded := true
     purchaserUndertakingCompleted := true
     sheriffSaleCertificateCompleted := true
-    transferConveyancerAppointmentCompleted := true }
+    transferConveyancerAppointmentCompleted := true
+    rule46SaleConditionIncluded := true
+    highestBidderConditionIncluded := true
+    auctionDisputeRetenderConditionIncluded := true
+    sheriffMistakeCorrectionAndBidderSolvencyConditionsIncluded := true
+    purchaserDefaultJudgeCancellationAndNoticeProcessIncluded := true
+    purchaserDefaultLossRecoveryConditionIncluded := true
+    sheriffCommissionCalculationCompleted := true
+    possessionAfterCondition7RequirementsIncluded := true
+    purchaserAlreadyInPossession := false
+    occupationalRentalTermsCompleted := false
+    purchaserRiskAndNoWarrantyConditionsIncluded := true
+    transferOnFullPaymentAndConditionComplianceIncluded := true
+    transferDelayedByPurchaser := false
+    delayInterestRateSpecified := false
+    sheriffDemandsInsurance := false
+    insuranceAtFullValueAndProofPolicyIncluded := false
+    insuranceFailureSheriffPowerIncluded := true
+    titleDeedPlanServitudesAndEstablishmentTermsIncluded := true
+    sheriffNoDeficiencyLiabilityIncluded := true }
 
 theorem form21_current_2024_accepts_permitted_deposit_and_filled_guarantee_period :
     ValidForm21CurrentSaleConditions2024 form21CurrentSaleConditionsCompleteFixture = true := by decide
@@ -2841,6 +2895,67 @@ theorem form21_current_2024_requires_ten_day_conveyancer_charge_period :
 theorem form21_current_2024_rejects_minimum_bid_below_one_thousand_rands :
     ValidForm21CurrentSaleConditions2024
       { form21CurrentSaleConditionsCompleteFixture with minimumAcceptedBidRands := 999 } = false := by decide
+
+
+theorem form21_current_2024_rejects_missing_rule46_sale_condition :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with rule46SaleConditionIncluded := false } = false := by decide
+
+theorem form21_current_2024_rejects_missing_bid_dispute_retender_condition :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        auctionDisputeRetenderConditionIncluded := false } = false := by decide
+
+theorem form21_current_2024_rejects_missing_sheriff_bidder_solvency_condition :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        sheriffMistakeCorrectionAndBidderSolvencyConditionsIncluded := false } = false := by decide
+
+theorem form21_current_2024_rejects_missing_purchaser_default_cancellation_process :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        purchaserDefaultJudgeCancellationAndNoticeProcessIncluded := false } = false := by decide
+
+theorem form21_current_2024_rejects_missing_default_loss_recovery_condition :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        purchaserDefaultLossRecoveryConditionIncluded := false } = false := by decide
+
+theorem form21_current_2024_rejects_missing_sheriff_commission_calculation :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        sheriffCommissionCalculationCompleted := false } = false := by decide
+
+theorem form21_current_2024_requires_occupational_rental_if_purchaser_already_in_possession :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        purchaserAlreadyInPossession := true } = false := by decide
+
+theorem form21_current_2024_accepts_no_occupational_rental_if_not_in_possession :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        purchaserAlreadyInPossession := false
+        occupationalRentalTermsCompleted := false } = true := by decide
+
+theorem form21_current_2024_requires_delay_interest_if_transfer_delayed_by_purchaser :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        transferDelayedByPurchaser := true } = false := by decide
+
+theorem form21_current_2024_requires_insurance_terms_when_sheriff_demands :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        sheriffDemandsInsurance := true } = false := by decide
+
+theorem form21_current_2024_rejects_missing_title_deed_servitude_terms :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        titleDeedPlanServitudesAndEstablishmentTermsIncluded := false } = false := by decide
+
+theorem form21_current_2024_rejects_missing_no_deficiency_condition :
+    ValidForm21CurrentSaleConditions2024
+      { form21CurrentSaleConditionsCompleteFixture with
+        sheriffNoDeficiencyLiabilityIncluded := false } = false := by decide
 
 
 /-! ## Second Schedule instrument completion checks
