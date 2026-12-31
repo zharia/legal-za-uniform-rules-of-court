@@ -4575,3 +4575,12 @@ Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evid
 - Inspected current Form 21 against GN R.5560/2024, GG 51627, pp. 24–26. Confirmed the 10% cash/EFT deposit (bank-guaranteed-cheque wording struck out), R1,000 minimum bid, representative-principal disclosure and 10-day conveyancer-request payment period.
 - Together with the previously completed Form 25 comparison, 21 of 38 active forms now have full field-by-field visual comparison recorded; 17 remain open. Form 16B is targeted only, with the Rule 54 contact-field discrepancy unresolved.
 - Confirmed from the GN R.3397/2023 image that Rule 46A Form 2A uses a 10-day respondent-affidavit deadline. The Lean predicate already used 10 days; the matrix's prior 15-day label was corrected. Form 2(A) under GN R.3/2016 remains the separate 15-day notice-of-motion form.
+
+
+## M5 — Form 21 conditions 1–14 completion batch — 31 December 2026
+
+- Expanded the current GN R.5560/2024 Form 21 predicate from selected deposit/payment fields to a document-completion checklist covering all 14 printed conditions.
+- Added explicit presence checks for Rule 46 sale basis, highest bidder/reserve, disputed-bid reauction, sheriff mistake/bidder-solvency powers, purchaser default/cancellation/loss recovery, sheriff commission, possession/occupational rent/risk/warranty, transfer/delay interest, insurance, title/servitudes/no-deficiency and conveyancer appointment.
+- Added conditional branches for purchaser already in possession (occupational rental), transfer delay caused by purchaser (interest rate), and sheriff-demanded insurance (full-value cover/proof). Existing exact checks remain for 10% cash/EFT deposit, R1,000 minimum bid, positive guarantee period, and 10-day conveyancer-request payment period.
+- Added 12 positive/negative regression theorems and extended the provenance/CI theorem-presence guard. Several conditions remain presence booleans rather than complete monetary, rate, discretion or sale-workflow models.
+- Full Lean and Pages validation are pending.
