@@ -4547,6 +4547,7 @@ structure Rule49ACriminalRecord2026 where
   appealToFullCourtUnderSection315Subsection3 : Prop
   registrarPreparesElectronicRecord : Prop
   stateReceivesElectronicRecord : Prop
+  appellantRequestsRecordCopies : Prop
   appellantOrRepresentativeReceivesRecord : Prop
   prescribedFeePaid : Prop
   registrarConsidersAppellantTooPoor : Prop
@@ -4568,13 +4569,14 @@ structure Rule49ACriminalRecord2026 where
 def ValidRule49ACriminalRecord2026
     (r : Rule49ACriminalRecord2026) : Prop :=
   (r.appealToFullCourtUnderSection315Subsection3 →
-    (r.registrarPreparesElectronicRecord ∧ r.stateReceivesElectronicRecord ∧
-      r.appellantOrRepresentativeReceivesRecord)) ∧
+    (r.registrarPreparesElectronicRecord ∧ r.stateReceivesElectronicRecord)) ∧
   (r.registrarExercisesFeeWaiver →
     (r.registrarConsidersAppellantTooPoor ∧ r.recordProvidedWithoutFee)) ∧
   (r.recordProvidedWithoutFee → r.registrarExercisesFeeWaiver) ∧
-  (r.appellantOrRepresentativeReceivesRecord →
-    (r.prescribedFeePaid ∨ r.registrarExercisesFeeWaiver)) ∧
+  (r.appellantRequestsRecordCopies →
+    (r.appellantOrRepresentativeReceivesRecord ∧
+      (r.prescribedFeePaid ∨ r.registrarExercisesFeeWaiver))) ∧
+  (r.appellantOrRepresentativeReceivesRecord → r.appellantRequestsRecordCopies) ∧
   (r.writtenArgumentFiledSimultaneously ∧
     (r.eJusticeOperational ∨ r.fourHardCopiesFiledIfNoEJustice)) ∧
   (r.appellantRepresentedByAttorney →
@@ -4634,6 +4636,7 @@ example : ValidRule49ACriminalRecord2026
     ({ appealToFullCourtUnderSection315Subsection3 := True
        registrarPreparesElectronicRecord := True
        stateReceivesElectronicRecord := True
+       appellantRequestsRecordCopies := True
        appellantOrRepresentativeReceivesRecord := True
        prescribedFeePaid := True
        registrarConsidersAppellantTooPoor := False
@@ -4652,6 +4655,7 @@ example : ¬ ValidRule49ACriminalRecord2026
     ({ appealToFullCourtUnderSection315Subsection3 := True
        registrarPreparesElectronicRecord := True
        stateReceivesElectronicRecord := True
+       appellantRequestsRecordCopies := True
        appellantOrRepresentativeReceivesRecord := True
        prescribedFeePaid := False
        registrarConsidersAppellantTooPoor := True
@@ -4670,6 +4674,7 @@ example : ¬ ValidRule49ACriminalRecord2026
     ({ appealToFullCourtUnderSection315Subsection3 := True
        registrarPreparesElectronicRecord := True
        stateReceivesElectronicRecord := True
+       appellantRequestsRecordCopies := True
        appellantOrRepresentativeReceivesRecord := True
        prescribedFeePaid := False
        registrarConsidersAppellantTooPoor := False
@@ -4684,10 +4689,30 @@ example : ¬ ValidRule49ACriminalRecord2026
        Rule49ACriminalRecord2026) := by
   simp [ValidRule49ACriminalRecord2026]
 
+example : ValidRule49ACriminalRecord2026
+    ({ appealToFullCourtUnderSection315Subsection3 := True
+       registrarPreparesElectronicRecord := True
+       stateReceivesElectronicRecord := True
+       appellantRequestsRecordCopies := False
+       appellantOrRepresentativeReceivesRecord := False
+       prescribedFeePaid := False
+       registrarConsidersAppellantTooPoor := False
+       registrarExercisesFeeWaiver := False
+       recordProvidedWithoutFee := False
+       writtenArgumentFiledSimultaneously := True
+       eJusticeOperational := True
+       fourHardCopiesFiledIfNoEJustice := False
+       appellantRepresentedByAttorney := False
+       representedAppellantLegalRepresentativeResponsibleForRecord := False
+       unrepresentedAppellantDPPResponsibleForRecord := True } :
+       Rule49ACriminalRecord2026) := by
+  simp [ValidRule49ACriminalRecord2026]
+
 example : ¬ ValidRule49ACriminalRecord2026
     ({ appealToFullCourtUnderSection315Subsection3 := False
        registrarPreparesElectronicRecord := False
        stateReceivesElectronicRecord := False
+       appellantRequestsRecordCopies := False
        appellantOrRepresentativeReceivesRecord := False
        prescribedFeePaid := False
        registrarConsidersAppellantTooPoor := True
@@ -4706,6 +4731,7 @@ example : ValidRule49ACriminalRecord2026
     ({ appealToFullCourtUnderSection315Subsection3 := False
        registrarPreparesElectronicRecord := False
        stateReceivesElectronicRecord := False
+       appellantRequestsRecordCopies := False
        appellantOrRepresentativeReceivesRecord := False
        prescribedFeePaid := False
        registrarConsidersAppellantTooPoor := False
@@ -4724,6 +4750,7 @@ example : ¬ ValidRule49ACriminalRecord2026
     ({ appealToFullCourtUnderSection315Subsection3 := False
        registrarPreparesElectronicRecord := False
        stateReceivesElectronicRecord := False
+       appellantRequestsRecordCopies := False
        appellantOrRepresentativeReceivesRecord := False
        prescribedFeePaid := False
        registrarConsidersAppellantTooPoor := False
