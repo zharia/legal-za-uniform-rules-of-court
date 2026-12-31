@@ -21,6 +21,10 @@ New examples cover further applications only after an earlier application was gr
 
 ## Validation and remaining work
 
-The new Rule 33/34A witnesses are committed in lean/RuleSpecificModels.lean. Integrated Lean validation is pending. Rule 33 and Rule 34A remain Partial; tests do not certify full clause closure.
+The new Rule 33/34A witnesses are committed in lean/RuleSpecificModels.lean. The initial Rule 33/34A regression batch passed full Lean build and unfinished-proof/axiom guard in [run #52983373067](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52983373067). A follow-up semantic correction to Rule 33 signatures is committed in `413c7b2c6495a1b761e0ceaf1d2394db30fdadca` and `2472bf93edbfa72cab0b1a2b115d9965d2cf3a76`; its integrated validation is pending. Rule 33 and Rule 34A remain Partial; tests do not certify full clause closure.
 
 Remaining work includes exhaustive date/calendar boundaries where a period is specified, full source/version reconciliation and independent review of discretionary court powers. For Rule 34A, verify that each quantified cap and final adjustment route is tied to the precise source wording and that all conditions remain conditional where the Rule makes them discretionary.
+
+### Rule 33 signature correction
+
+The initial model used a disjunction between represented-party signatures and personal signatures. That was too permissive for mixed representation: it could accept a special case where one category of party had not signed by the required route. The predicate now requires both obligations independently, with each category's proposition understood vacuously where no party falls in that category. Regression examples reject either missing category. This is a semantic tightening grounded in the per-party wording of Rule 33(2)(a).
