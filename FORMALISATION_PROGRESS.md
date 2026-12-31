@@ -4239,3 +4239,8 @@ The month-end, leap-year, public-holiday and invalid-date fixture batch passed i
 - Added bare-joinder witnesses proving that no replication/further pleading is required and that the Rule 29(b) closure condition is required; the negative case rejects closure when that condition is absent.
 - Paired the existing aggregate joinder-of-issue predicate with the per-allegation treatment model and tested dealt-with versus undealt-with allegations.
 - Added month-end, leap-year and invalid-date deadline cases; cross-year Rule 26 seasonal-pause cases were already present. Full build passed #52959381276. Provenance now records 4,110 declarations in `015ef6b093c1d0d1b8f5734fb8212024353c4df6`; Pages check pending.
+
+
+## Rule 26–29 integrated implementation batch — 31 December 2026
+
+The batch expands Rule 26 notice-bar and Rule 29 trial-notice boundary coverage, adds positive Rule 27 ordinary/late extension, expiry-consequence recall, condonation and rule-nisi revival witnesses, and introduces a reusable Rule 28 amendment fixture with positive and negative checks across notice, objection, leave, court authorisation, page delivery, consequential adjustment, cross-references, costs and general leave. Rule 25–26 cross-rule proof repair passed in Lean run #52980511364 for `9e23611fb60e45c963db15d88d870604373496f8`. The larger Rule 27–29 batch is in commits `351e81e5ce28dccb89f55ed8f0c255bd92e79820` and `3083a13fdcf025b4fd00cc03af5397de8d1e358f`; integrated validation is pending. The Rule 28 seasonal-exclusion interpretation and source/version proof remain open; no Rule status is promoted.
