@@ -25029,7 +25029,7 @@ theorem rule41a_mediation_settlement_enforcement_uses_rule41_four_day_notice
     (hmediationSettlement : m.settlementReached)
     (happlication : s.partyAppliesForJudgmentInTermsOfSettlement) :
     s.atLeastFiveDaysNoticeToAllInterestedParties :=
-  (h.2 ⟨hmediationSettlement, happlication⟩).2.2.2.2.1
+  (h.2 ⟨hmediationSettlement, happlication⟩ happlication).2.2.2.2.1
 
 example : Rule41AMediationSettlementRule41Bridge
     { rule41AMediationDefault with
