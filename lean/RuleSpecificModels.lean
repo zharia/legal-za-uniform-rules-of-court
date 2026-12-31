@@ -38025,11 +38025,11 @@ example : rule34CostsReconsiderationNoticeExpiry
 /-! Rule 34A mutatis-mutandis and application-gateway regressions. -/
 
 def rule34aReconventionApplicationFixture : Rule34AInterimPaymentFacts :=
-  { claimForPersonalInjuryOrDeathDamages := True
+  { claimForPersonalInjuryOrDeathDamages := False
     claimInReconvention := True
     noticeToDefendPeriodExpired := True
     interimPaymentApplicationMade := True
-    claimForMedicalCostsOrLossOfIncome := True
+    claimForMedicalCostsOrLossOfIncome := False
     affidavitStatesAmountAndGrounds := True
     documentaryProofOrCertifiedCopiesAttached := True
     defendantAdmittedLiabilityInWriting := True
@@ -38041,6 +38041,7 @@ def rule34aReconventionApplicationFixture : Rule34AInterimPaymentFacts :=
     defendantHasMeans := False
     courtOrdersInterimPayment := True
     paymentPaidInFullUnlessCourtOrdersOtherwise := True
+    courtOrdersDifferentPaymentTreatment := False
     courtDirectsFurtherProcedureOrEarlyTrial := False
     interimPaymentMade := True
     interimPaymentNotDisclosedBeforeQuantumDetermined := True
@@ -38139,6 +38140,7 @@ def rule34AInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
     defendantHasMeans := True
     courtOrdersInterimPayment := True
     paymentPaidInFullUnlessCourtOrdersOtherwise := True
+    courtOrdersDifferentPaymentTreatment := False
     courtDirectsFurtherProcedureOrEarlyTrial := False
     interimPaymentMade := True
     interimPaymentNotDisclosedBeforeQuantumDetermined := True
