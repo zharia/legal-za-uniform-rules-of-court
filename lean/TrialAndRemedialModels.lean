@@ -882,6 +882,7 @@ example : ¬ Rule63CourtOrPublicOfficeAcceptancePower
 example : Rule64CivilFileDestructionPermitted
     ({ matterNotAdjudicated := True
        matterNotWithdrawn := True
+       documentsFiledInRegistrarOfficeRelatingToMatter := True
        threeYearsSinceLastFiledDocument := True
        registrarAuthorisesDestruction := False
        destructionSubjectToArchivesAct := True
@@ -895,6 +896,7 @@ example : Rule64CivilFileDestructionPermitted
 example : ¬ Rule64CivilFileDestructionPermitted
     ({ matterNotAdjudicated := True
        matterNotWithdrawn := True
+       documentsFiledInRegistrarOfficeRelatingToMatter := True
        threeYearsSinceLastFiledDocument := False
        registrarAuthorisesDestruction := True
        destructionSubjectToArchivesAct := True
@@ -908,6 +910,7 @@ example : ¬ Rule64CivilFileDestructionPermitted
 example : ¬ Rule64CivilFileDestructionAuthorised
     ({ matterNotAdjudicated := True
        matterNotWithdrawn := True
+       documentsFiledInRegistrarOfficeRelatingToMatter := True
        threeYearsSinceLastFiledDocument := True
        registrarAuthorisesDestruction := False
        destructionSubjectToArchivesAct := True
@@ -918,11 +921,27 @@ example : ¬ Rule64CivilFileDestructionAuthorised
        Rule64RecordsRetention) := by
   simp [Rule64CivilFileDestructionAuthorised, Rule64CivilFileDestructionPower]
 
+example : ¬ Rule64CivilFileDestructionPermitted
+    ({ matterNotAdjudicated := True
+       matterNotWithdrawn := True
+       documentsFiledInRegistrarOfficeRelatingToMatter := False
+       documentsFiledInRegistrarOfficeRelatingToMatter := False
+       threeYearsSinceLastFiledDocument := True
+       registrarAuthorisesDestruction := True
+       destructionSubjectToArchivesAct := True
+       recordIsMinutesOfEvidenceOrProceedingsInCriminalCase := False
+       criminalCaseDisposed := False
+       thirtyYearsSinceDisposal := False
+       criminalEvidenceRecordTransferredToArchivesDepot := False } :
+       Rule64RecordsRetention) := by
+  simp [Rule64CivilFileDestructionPermitted, Rule64CivilFileDestructionPower]
+
 /- Rule 64A: transfer is mandatory only for the defined criminal-record
    class after disposal and thirty years; the Archives Act remains opaque. -/
 example : ¬ Rule64ACriminalRecordTransferDue
     ({ matterNotAdjudicated := False
        matterNotWithdrawn := False
+       documentsFiledInRegistrarOfficeRelatingToMatter := False
        threeYearsSinceLastFiledDocument := False
        registrarAuthorisesDestruction := False
        destructionSubjectToArchivesAct := False
@@ -939,6 +958,7 @@ example : ¬ Rule64ACriminalRecordTransferDue
 example : Rule64ACriminalRecordTransferDue
     ({ matterNotAdjudicated := False
        matterNotWithdrawn := False
+       documentsFiledInRegistrarOfficeRelatingToMatter := False
        threeYearsSinceLastFiledDocument := False
        registrarAuthorisesDestruction := False
        destructionSubjectToArchivesAct := False
@@ -952,6 +972,7 @@ example : Rule64ACriminalRecordTransferDue
 example : Rule64ACriminalRecordTransferDue
     ({ matterNotAdjudicated := False
        matterNotWithdrawn := False
+       documentsFiledInRegistrarOfficeRelatingToMatter := False
        threeYearsSinceLastFiledDocument := False
        registrarAuthorisesDestruction := False
        destructionSubjectToArchivesAct := False
@@ -965,6 +986,7 @@ example : Rule64ACriminalRecordTransferDue
 example : Rule64ACriminalRecordTransferDue
     ({ matterNotAdjudicated := False
        matterNotWithdrawn := False
+       documentsFiledInRegistrarOfficeRelatingToMatter := False
        threeYearsSinceLastFiledDocument := False
        registrarAuthorisesDestruction := False
        destructionSubjectToArchivesAct := False
@@ -978,6 +1000,7 @@ example : Rule64ACriminalRecordTransferDue
 example : Rule64ACriminalRecordTransferDue
     ({ matterNotAdjudicated := False
        matterNotWithdrawn := False
+       documentsFiledInRegistrarOfficeRelatingToMatter := False
        threeYearsSinceLastFiledDocument := False
        registrarAuthorisesDestruction := False
        destructionSubjectToArchivesAct := False
