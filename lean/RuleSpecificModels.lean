@@ -38458,7 +38458,6 @@ example : Rule34AFinalAdjustmentCompliant
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False } := by
-    } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 example : Rule34AFinalAdjustmentCompliant
@@ -38471,7 +38470,6 @@ example : Rule34AFinalAdjustmentCompliant
       paymentVariedOrDischarged := True
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False } := by
-    } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 example : ¬ Rule34AFinalAdjustmentCompliant
@@ -38484,7 +38482,6 @@ example : ¬ Rule34AFinalAdjustmentCompliant
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := False
       recoveryRelatesToClaimOrRemedy := False } := by
-    } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 example : ¬ Rule34AFinalAdjustmentCompliant
@@ -38497,7 +38494,6 @@ example : ¬ Rule34AFinalAdjustmentCompliant
       paymentVariedOrDischarged := False
       anotherDefendantPaysContributionOrIndemnity := True
       recoveryRelatesToClaimOrRemedy := False } := by
-    } := by
   simp [Rule34AFinalAdjustmentCompliant]
 
 end SouthAfricanUniformRules
