@@ -585,7 +585,7 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 - All 38 active Schedule identifiers have typed field-slot inventories.
 - Source-derived document-completion predicates now cover First Schedule Forms 1, 2, 2(A), 2A, 2B, 2C, 3, 7–16, 18–21, 20A, 21A, 26 and 27, and Second Schedule Forms A, B, C, D, E, F, H, I and J. Dedicated field-level models also exist for Forms 16B and 25.
 - These are deliberately scoped predicates, not complete schemas. Data types, requiredness, allowed values, cross-field consistency and end-to-end workflow coverage remain incomplete for many forms.
-- Form 25 is the only active form with a recorded full primary Gazette page-image comparison. Form 16B has a targeted Gazette comparison and an unresolved Rule 54(8)(d)(iv)–(v) field discrepancy. The other 37 active forms lack completed full field-by-field page-image proof.
+- Full field-by-field visual comparison is recorded for 21 active forms: 19 from GN R.3397/2023, current Form 21 from GN R.5560/2024 and Form 25. Forms 8, 11 and 12 remain open because Gazette p. 75 was not renderable; 14 forms from other instruments also remain open. Form 16B has targeted comparison and an unresolved Rule 54(8)(d)(iv)–(v) discrepancy. 17 active forms therefore remain without full page-image proof.
 - M5 remains **Partial**. See [the 38-form schema/evidence matrix](FORM_SCHEMA_COMPLETION_MATRIX.md) and [form source audit](../forms/FORM_SOURCE_AUDIT.md).
 
 ### M6 — amendments and historical versions
