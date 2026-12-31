@@ -4012,7 +4012,7 @@ structure Form21TransferInsuranceTitleTerms2024 where
   condition9Complied : Bool
   transferPassed : Bool
   sheriffDemandsImprovementsInsurance : Bool
-  improvementsFullValueSpecified : Bool
+  improvementsFullValueCents : Option Nat
   purchaserInsuresImprovements : Bool
   proofOfInsuranceGivenToSheriff : Bool
   insurancePolicyKeptInForceUntilTransfer : Bool
@@ -4035,7 +4035,9 @@ def ValidForm21TransferInsuranceTitleTerms2024
     (a.condition9Complied &&
       (a.wholePurchasePricePaid || a.condition7Complied))) &&
   (!a.sheriffDemandsImprovementsInsurance ||
-    a.improvementsFullValueSpecified) &&
+    (match a.improvementsFullValueCents with
+     | some value => decide (0 < value)
+     | none => false)) &&
   (!a.purchaserInsuresImprovements ||
     (a.sheriffDemandsImprovementsInsurance &&
       a.proofOfInsuranceGivenToSheriff &&
@@ -4062,7 +4064,7 @@ def form21TransferInsuranceTitleTermsCompleteFixture :
     condition9Complied := true
     transferPassed := true
     sheriffDemandsImprovementsInsurance := false
-    improvementsFullValueSpecified := false
+    improvementsFullValueCents := none
     purchaserInsuresImprovements := false
     proofOfInsuranceGivenToSheriff := false
     insurancePolicyKeptInForceUntilTransfer := false
@@ -4125,13 +4127,19 @@ theorem form21_sheriff_insurance_demand_requires_full_value :
     ValidForm21TransferInsuranceTitleTerms2024
       { form21TransferInsuranceTitleTermsCompleteFixture with
         sheriffDemandsImprovementsInsurance := true
-        improvementsFullValueSpecified := false } = false := by decide
+        improvementsFullValueCents := none } = false := by decide
+
+theorem form21_sheriff_insurance_demand_requires_positive_full_value :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        sheriffDemandsImprovementsInsurance := true
+        improvementsFullValueCents := some 0 } = false := by decide
 
 theorem form21_purchaser_insurance_requires_proof_and_continuity :
     ValidForm21TransferInsuranceTitleTerms2024
       { form21TransferInsuranceTitleTermsCompleteFixture with
         sheriffDemandsImprovementsInsurance := true
-        improvementsFullValueSpecified := true
+        improvementsFullValueCents := some 100000
         purchaserInsuresImprovements := true
         proofOfInsuranceGivenToSheriff := false
         insurancePolicyKeptInForceUntilTransfer := true } = false := by decide
