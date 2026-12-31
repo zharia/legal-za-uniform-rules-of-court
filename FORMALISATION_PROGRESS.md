@@ -1,8 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
 **Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
-**Current validated implementation head:** `b8015c7f45cc42773ef09b88d402d74e94303e7d`; [full Lean build and unfinished-proof guard passed in run #52958628819](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52958628819). This includes the Rule 23 exception/strike-out fixtures, alternative grounds, reply/no-reply timing branches, set-down boundaries, prejudice/application requirements and no-pleading-over consequences.
-**Latest validated provenance/site head:** `e4b3e6d26c367e7257df3bf48becabed64bee376`; Pages/provenance/source/browser run #52958573914 passed for 4,108 declarations. The Rule 23 anonymous regression additions shifted later source lines, so the 4,108-entry line map has been regenerated in `7a61d275c2217d5fd88e641648830b738e6cd283`; fresh Pages/provenance/source/browser validation is pending.
+**Current validated implementation head:** `d4b6aa1406d535d698f973d0078f88cffebb2aa7`; [full Lean build and unfinished-proof guard passed in run #52958999188](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52958999188). Rule 23 now has structured exception/strike-out branches plus month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for ordinary and pleading-delivery clocks.
+**Latest validated provenance/site head:** `e4b3e6d26c367e7257df3bf48becabed64bee376`; Pages/provenance/source/browser run #52958573914 passed for 4,108 declarations. The Rule 23 calendar follow-up shifted later declaration lines; the 4,108-entry map has been regenerated in `91d69ec949cbea837d2a300b905934de20f961b2`; fresh Pages/provenance/source/browser validation is pending.
 **Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
 ## Integrated implementation tranche
@@ -4226,3 +4226,8 @@ The follow-up Rule 24 negatives now pass in run #52957473175: no delivery route;
 - Corrected the boundary dates against the South African public-holiday calendar: Human Rights Day is observed on Monday 22 March 2027; Good Friday and Family Day are excluded. The 10th day after the reply-receipt trigger is 23 March; the 15th no-reply deadline is 1 April; the 15-day set-down boundary is tested at 15/16.
 - The full Rule 23 structured suite passed in runs #52958333805 and #52958628819. Month-end, leap-year and invalid-date fixtures for every Rule 23 clock remain open, as does explicit reconciliation of the Rule 6(5)(f) trigger.
 - Provenance regenerated to 4,108 declarations in `7a61d275c2217d5fd88e641648830b738e6cd283`; fresh Pages/source/browser validation pending.
+
+
+## Rule 23 calendar closure — 31 December 2026
+
+The month-end, leap-year, public-holiday and invalid-date fixture batch passed in Lean run #52958999188. Rule 23 ordinary and pleading-delivery clocks now have positive/negative boundaries at 10/11 and 15/16 days across month/year boundaries and leap day; invalid Gregorian inputs are rejected. The explicit Rule 6(5)(f) trigger reconciliation and source/version proof remain outstanding. Provenance was regenerated to 4,108 declarations in `91d69ec949cbea837d2a300b905934de20f961b2`; fresh Pages validation pending.
