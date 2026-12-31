@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4510 declarations across 397 module/section groups; 397 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4511 declarations across 397 module/section groups; 397 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,9 +12,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 528 |
+| lean/ScheduleFormCatalogue.lean | 529 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4510** |
+| **Total** | **4511** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -5917,84 +5917,85 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 21 — possession, transfer, insurance and title safeguards
-**Declarations:** 21  
+**Declarations:** 22  
 **Rule/source references:** [Current Form 21 conditions 10(a)–(d), 11(a), 12(a)–(b), 13(a)–(b)](../forms/FORM_21_CURRENT_2024.md) — GN R.5560/2024, GG 51627.
 - inductive Form21TitleDescriptionBasis2024 (L3998)
 - structure Form21TransferInsuranceTitleTerms2024 (L4003)
 - def ValidForm21TransferInsuranceTitleTerms2024 (L4027)
-- def form21TransferInsuranceTitleTermsCompleteFixture (L4052)
-- theorem form21_transfer_insurance_title_accepts_complete_terms (L4076)
-- theorem form21_possession_requires_signed_conditions (L4080)
-- theorem form21_possession_requires_deposit_and_balance_security (L4087)
-- theorem form21_possession_requires_balance_security (L4094)
-- theorem form21_possession_transfers_risk_and_profit_to_purchaser (L4101)
-- theorem form21_transfer_requires_condition9_compliance (L4107)
-- theorem form21_transfer_requires_full_payment_or_conditions7_and9 (L4112)
-- theorem form21_transfer_after_full_payment_uses_condition9_route (L4118)
-- theorem form21_sheriff_insurance_demand_requires_full_value (L4124)
-- theorem form21_purchaser_insurance_requires_proof_and_continuity (L4130)
-- theorem form21_purchaser_insurance_accepts_proof_and_continuity (L4139)
-- theorem form21_sheriff_may_insure_after_purchaser_failure (L4148)
-- theorem form21_sheriff_insurance_requires_purchaser_failure (L4157)
-- theorem form21_insurance_cost_is_for_purchaser_when_sheriff_insures (L4165)
-- theorem form21_title_terms_require_title_deed_or_sectional_plan_basis (L4174)
-- theorem form21_title_terms_require_servitudes_and_establishment_conditions (L4179)
-- theorem form21_title_terms_require_no_deficiency_disclaimer (L4184)
+- def form21TransferInsuranceTitleTermsCompleteFixture (L4054)
+- theorem form21_transfer_insurance_title_accepts_complete_terms (L4078)
+- theorem form21_possession_requires_signed_conditions (L4082)
+- theorem form21_possession_requires_deposit_and_balance_security (L4089)
+- theorem form21_possession_requires_balance_security (L4096)
+- theorem form21_possession_transfers_risk_and_profit_to_purchaser (L4103)
+- theorem form21_transfer_requires_condition9_compliance (L4109)
+- theorem form21_transfer_requires_full_payment_or_conditions7_and9 (L4114)
+- theorem form21_transfer_after_full_payment_uses_condition9_route (L4120)
+- theorem form21_sheriff_insurance_demand_requires_full_value (L4126)
+- theorem form21_sheriff_insurance_demand_requires_positive_full_value (L4132)
+- theorem form21_purchaser_insurance_requires_proof_and_continuity (L4138)
+- theorem form21_purchaser_insurance_accepts_proof_and_continuity (L4147)
+- theorem form21_sheriff_may_insure_after_purchaser_failure (L4156)
+- theorem form21_sheriff_insurance_requires_purchaser_failure (L4165)
+- theorem form21_insurance_cost_is_for_purchaser_when_sheriff_insures (L4173)
+- theorem form21_title_terms_require_title_deed_or_sectional_plan_basis (L4182)
+- theorem form21_title_terms_require_servitudes_and_establishment_conditions (L4187)
+- theorem form21_title_terms_require_no_deficiency_disclaimer (L4192)
 **Proof boundary:** condition 10(a) gates possession on signature, deposit and balance security; risk/profit shifts to the purchaser upon possession, while the no-personal/vacant-occupation warranty is expressly acknowledged. Condition 11(a) gates transfer on condition 9 and either full payment or compliance with conditions 7 and 9. Condition 12 models the sheriff's discretionary insurance demand, full-value basis, purchaser proof/policy-continuity duties and the sheriff's optional replacement insurance after purchaser failure at the purchaser's cost. Condition 13 requires a title-deed/diagram or sectional-plan basis, servitudes/establishment conditions and the no-deficiency disclaimer. These are event/document safeguards, not a title search, insurance valuation or determination of transfer readiness.
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 17 — Rule 43 notice and conditional respondent reply
 **Declarations:** 10  
 **Rule/source references:** [Current Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
-- structure Form17Rule43NoticeCompletion2026 (L4197)
-- def ValidForm17Rule43NoticeCompletion2026 (L4212)
-- def form17Rule43NoticeCompleteFixture (L4226)
-- theorem form17_rule43_notice_accepts_complete_notice_and_reply (L4240)
-- theorem form17_rule43_notice_rejects_wrong_ten_day_period (L4243)
-- theorem form17_rule43_reply_requires_filing_when_respondent_intends_to_defend (L4247)
-- theorem form17_rule43_reply_requires_rule6_service_address (L4251)
-- theorem form17_rule43_reply_requires_service_on_applicant_or_attorney (L4255)
-- theorem form17_rule43_reply_requires_admissions_denials_and_concise_defence (L4260)
-- theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_to_defend (L4265)
+- structure Form17Rule43NoticeCompletion2026 (L4205)
+- def ValidForm17Rule43NoticeCompletion2026 (L4220)
+- def form17Rule43NoticeCompleteFixture (L4234)
+- theorem form17_rule43_notice_accepts_complete_notice_and_reply (L4248)
+- theorem form17_rule43_notice_rejects_wrong_ten_day_period (L4251)
+- theorem form17_rule43_reply_requires_filing_when_respondent_intends_to_defend (L4255)
+- theorem form17_rule43_reply_requires_rule6_service_address (L4259)
+- theorem form17_rule43_reply_requires_service_on_applicant_or_attorney (L4263)
+- theorem form17_rule43_reply_requires_admissions_denials_and_concise_defence (L4268)
+- theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_to_defend (L4273)
 **Proof boundary:** validates the notice's parties, orders sought, annexed applicant statement, printed ten-day period and date/attorney details. Where the respondent intends to defend, it requires a reply filed with the Registrar within ten days, a Rule 6(5)(b) service address, service on the applicant/attorney, admissions/denials and a concise defence. The no-defence branch does not demand a reply. The predicate does not calculate the deadline from a service date, determine whether a reply is legally sufficient on its merits, or model an extension/condonation.
 
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 26 — sequential inspection and taxation-opposition windows
 **Declarations:** 9  
 **Rule/source references:** [Form 26 transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) — GN R.107/2020, GG 43000, Gazette pp. 35–36, effective 9 March 2020.
-- structure Form26TaxationNoticeWorkflow2026 (L4285)
-- def ValidForm26TaxationNoticeWorkflow2026 (L4298)
-- def form26TaxationNoticeWorkflowCompleteFixture (L4312)
-- theorem form26_taxation_workflow_accepts_opposition_after_inspection (L4324)
-- theorem form26_taxation_workflow_rejects_opposition_window_before_inspection_expiry (L4328)
-- theorem form26_taxation_workflow_rejects_opposition_without_items (L4333)
-- theorem form26_taxation_workflow_rejects_opposition_without_reasons (L4338)
-- theorem form26_taxation_workflow_accepts_pending_opposition_window (L4343)
-- theorem form26_taxation_workflow_allows_taxation_after_expired_unopposed_window (L4352)
+- structure Form26TaxationNoticeWorkflow2026 (L4293)
+- def ValidForm26TaxationNoticeWorkflow2026 (L4306)
+- def form26TaxationNoticeWorkflowCompleteFixture (L4320)
+- theorem form26_taxation_workflow_accepts_opposition_after_inspection (L4332)
+- theorem form26_taxation_workflow_rejects_opposition_window_before_inspection_expiry (L4336)
+- theorem form26_taxation_workflow_rejects_opposition_without_items (L4341)
+- theorem form26_taxation_workflow_rejects_opposition_without_reasons (L4346)
+- theorem form26_taxation_workflow_accepts_pending_opposition_window (L4351)
+- theorem form26_taxation_workflow_allows_taxation_after_expired_unopposed_window (L4360)
 **Proof boundary:** enforces the ten-day inspection period followed by a distinct ten-day opposition period, requires the opposition window to open only after inspection expiry, and checks the listed objections and brief reasons where opposition is filed. It allows the unopposed bill to proceed for taxation without further notice only after both windows have expired. The model expresses event order, not date arithmetic; it does not decide calendar-day/court-day counting, weekend extensions, service-date calculation or judicial relief.
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 26 — Rule 1 and Rule 70(3B) date-resolved periods
 **Declarations:** 10  
 **Rule/source references:** Rule 1 and Rule 70(3B) in the supplied Rules transcription; GN R.107/2020, GG 43000, effective 9 March 2020; [Form 26 transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md).
-- def rule70YearEndExcludedDatesForYear (L4371)
-- def rule70YearEndExcludedDates (L4377)
-- def form26InspectionDeadlineSpec (L4383)
-- def form26OppositionDeadlineSpec (L4393)
-- def resolveForm26Rule70Deadline (L4397)
-- theorem form26_unqualified_days_use_rule1_court_days (L4402)
-- theorem rule70_year_end_exclusion_includes_16_december_and_15_january (L4406)
-- theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january (L4412)
-- theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4418)
-- theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4423)
+- def rule70YearEndExcludedDatesForYear (L4379)
+- def rule70YearEndExcludedDates (L4385)
+- def form26InspectionDeadlineSpec (L4391)
+- def form26OppositionDeadlineSpec (L4401)
+- def resolveForm26Rule70Deadline (L4405)
+- theorem form26_unqualified_days_use_rule1_court_days (L4410)
+- theorem rule70_year_end_exclusion_includes_16_december_and_15_january (L4414)
+- theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january (L4420)
+- theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4426)
+- theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4431)
 **Proof boundary:** resolves the two ten-day periods using Rule 1's default court-day unit, excluding weekends/public holidays and Rule 70(3B)(b)'s 16 December–15 January period. The regression example with notice received on 10 December 2026 resolves inspection expiry to 26 January 2027 and opposition expiry to 9 February 2027. The resolver uses a bounded one-year exclusion-date set and does not model any case-specific variation or condonation.
 
 ### lean/ScheduleFormCatalogue.lean — Form 17 — Rule 43 reply deadline resolved under Rule 1
 **Declarations:** 4  
 **Rule/source references:** Rule 1 and Rule 43 in the supplied Rules transcription; [Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
-- def form17ReplyDeadlineSpec (L4436)
-- def resolveForm17ReplyDeadline (L4446)
-- theorem form17_unqualified_reply_days_use_rule1_court_days (L4451)
-- theorem form17_reply_deadline_from_10_december_2026_is_28_december_2026 (L4455)
+- def form17ReplyDeadlineSpec (L4444)
+- def resolveForm17ReplyDeadline (L4454)
+- theorem form17_unqualified_reply_days_use_rule1_court_days (L4459)
+- theorem form17_reply_deadline_from_10_december_2026_is_28_december_2026 (L4463)
 **Proof boundary:** selects Rule 1's default court-day unit for the unqualified ten-day reply period and resolves the example receipt date using the South African weekend/public-holiday calendar. It does not model case-specific judicial variation, condonation or whether the reply is substantively adequate.
 
 ### lean/RuleSpecificModels.lean — Rule 37 minute-filing deadline resolver
