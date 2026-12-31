@@ -173,3 +173,6 @@ The date-resolved Rule 70(3B) model passed the full eight-module Lean build and 
 
 
 The 2021 GN R.1603/2021 page images have now been checked for First Schedule Forms 9 and 10. Form 9 was compared against Gazette pp. 25–26 (PDF viewer pp. 6–7), including all parties/identity fields, concise cause-of-action field, variable notice-to-defend period, Rule 19(3) service address, default consequence, sheriff return instruction and registrar/attorney blocks. Form 10 was compared against pp. 26–27 (PDF viewer pp. 7–8), including the annexed particulars, variable notice period, separate 20-day pleading step, both default consequences, sheriff instruction, annexure and attorney/advocate blocks. The existing transcriptions and Lean completion predicates align with the visible primary source.
+
+
+Form 16A was visually reconciled against GN R.4477/2024, Gazette pp. 45–46 (PDF viewer pp. 6–7). The comparison covers the four witness slots and identification particulars; 10-day production/whereabouts instruction; privilege exception and five-day privilege-notice requirement; non-compliance sanction; return after inspection/copying/photography; date, Registrar and issuing-party signature. The transcription aligns with the primary page images and the existing 10-day/five-day Lean model.
