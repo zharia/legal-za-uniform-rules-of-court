@@ -75,7 +75,7 @@ conversion and are linked to their Gazette source in the amendment register.
 | 47A | Exemption from security for costs for specified legal-aid recipients | 4710 | Partial legal-aid security exemption model |
 | 48 | Review of taxation | 4723 | Expanded partial Rule48 taxation review model |
 | 49 | Civil appeals from the High Court | 4796 | Current 2026 model plus explicitly historical pre-2026 baseline; GN R.7532/2026 security model |
-| 49A | Criminal appeals to the full court | 4986 | Current 2026 criminal full-court electronic appeal model |
+| 49A | Criminal appeals to the full court | 4986 | Corrected current 2026 criminal full-court model: fee-free appellant record copies require both the registrar's poverty opinion and an actual discretionary waiver; record-responsibility actor is conditional on attorney representation; notice/fee/waiver/record-copy/representation branches have positive and negative regressions |
 | 50 | Civil appeals from magistrates’ courts | 5042 | Current 2026 magistrates civil appeal model; record and set-down changes |
 | 51 | Criminal appeals from magistrates’ courts | 5166 | Current 2026 criminal notice-service and incarcerated appellant model |
 | 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Current 2026 SCA record transmission and fee/poverty model |
