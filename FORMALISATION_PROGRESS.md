@@ -1,8 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
 **Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
-**Current validated implementation head:** `c92acac5f3346f222cef9759c0d84fb652090622`; [full Lean build and unfinished-proof guard passed in run #52954577349](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52954577349). This includes the Rule 67A–69 one-way bridge/unused-allowance regression and the batched Rules 20–22/26 calendar and Rule 21 signature-route regressions.
-**Latest validated provenance/site head:** `e13896814efed6d56dd9086c51c1e51bc92cb48a`; run #52952472737 passed. The declaration line map has since been regenerated in commit `71c66417286171a506072756562b7b63124bf130` (4,089 declarations across eight modules); fresh Pages/provenance/source/browser check #52954907395 is queued, so this regenerated inventory is not yet validated.
+**Current validated implementation head:** `9a7a364141ec0cb8a1342ed36968af59016a741a`; [full Lean build and unfinished-proof guard passed in run #52956345593](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52956345593). This includes the Rule 67A–69 one-way bridge/unused-allowance regression; the integrated Rules 20–22/26 calendar and Rule 21 signature/cross-year regressions; Rule 22 and Rule 25 per-allegation models; and the Rule 26 agreed-period bar theorem.
+**Latest validated provenance/site head:** `120c4843d3ac654c41346a437e57cef9f2a26b41`; Pages/provenance/source/browser run #52956064783 passed for 4,100 declarations. The latest inventory has since been regenerated to 4,105 declarations across eight modules in commit `af92452cfc0dd8e1c325f0aafcb1d0e4cd8e6823`; fresh Pages/provenance/source/browser run #52956793860 is queued and not yet validated.
 **Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
 ## Integrated implementation tranche
@@ -4197,3 +4197,12 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - Added Rule 21 positive witnesses for each permitted signature route (litigant in person, joint advocate/attorney, qualifying attorney alone) and a negative witness rejecting simultaneous joint/sole routes.
 - The first Rule 21 leap-year backward-boundary expectation was reversed. The compiler exposed it; the fixture was corrected to match the existing engine convention (trial date excluded, request date included). The corrected complete build, including signature regressions, passed in run #52954577349 on `c92acac5f3346f222cef9759c0d84fb652090622`.
 - The anonymous examples do not change the 4,089 named-declaration inventory. Provenance line references were regenerated in `71c66417286171a506072756562b7b63124bf130`; fresh Pages validation remains queued as #52954907395.
+
+
+## Integrated pleadings and costs-deadline tranche — 31 December 2026
+
+- Rule 22 now has typed per-allegation dispositions and conditions for extent of non-admission, necessary denial explanations, and deemed admissions. Its detailed list-level predicate is linked to the Rule 22(5) irregular-step and Rule 30 route. Core per-allegation build passed #52955648817; the consequence integration passed #52956145864; final combined build passed #52956345593.
+- Rule 25 now has per-allegation joinder-of-issue treatment: every material allegation not specifically dealt with must be denied, while dealt-with allegations are not forced into the default-denial route. Positive, negative and no-joinder cases passed #52955648817.
+- Rule 26 now has an explicit theorem and positive/negative witnesses for the agreed-further-period route: the agreed period must expire and delivery must remain outstanding before the notice-first bar can arise. The agreed expiry date remains a supplied fact because the Rule specifies no uniform duration. Full build passed #52956345593.
+- Rule 21 cross-year tests establish that its request/reply clocks do not inherit Rule 26's pleading-only seasonal exclusion; Rule 23 tests distinguish ordinary notice/set-down periods from exception-delivery pleading periods. Both passed #52955329253.
+- The provenance inventory has been regenerated to 4,105 named declarations in `af92452cfc0dd8e1c325f0aafcb1d0e4cd8e6823`; the fresh Pages/source/browser check remains queued.
