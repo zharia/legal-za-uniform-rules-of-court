@@ -4071,4 +4071,35 @@ theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry :
       some { year := 2027, month := 2, day := 9 } := by native_decide
 
 
+
+/-! ## Form 17 — Rule 43 reply deadline resolved under Rule 1
+
+The notice's unqualified ten-day reply period uses Rule 1's default court-day
+unit. The trigger is receipt/service of the Form 17 notice; weekends and
+South African public holidays are excluded by the shared deadline engine. -/
+
+def form17ReplyDeadlineSpec : DeadlineSpecification :=
+  { authority := { number := 43 }
+    requirement := { amount := 10, unit := rule1DefaultDayUnit, startsAfterTrigger := true }
+    triggerDescription := "receipt/service of Form 17 notice"
+    excludedDays := []
+    excludesPublicHolidays := true
+    firstDayExcluded := true
+    lastDayIncluded := true
+    courtMayVary := false }
+
+def resolveForm17ReplyDeadline (serviceDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry form17ReplyDeadlineSpec serviceDate
+    30 .nextCourtDay 10
+
+theorem form17_unqualified_reply_days_use_rule1_court_days :
+    form17ReplyDeadlineSpec.requirement.unit = .courtDays := by
+  rfl
+
+theorem form17_reply_deadline_from_10_december_2026_is_28_december_2026 :
+    resolveForm17ReplyDeadline { year := 2026, month := 12, day := 10 } =
+      some { year := 2026, month := 12, day := 28 } := by native_decide
+
+
 end SouthAfricanUniformRules
