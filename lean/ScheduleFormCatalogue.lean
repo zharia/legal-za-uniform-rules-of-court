@@ -4804,13 +4804,6 @@ Sources: GN R.1318/2018, GG 42064, pp. 37–38; GN R.107/2020,
 GG 43000, pp. 35–36.
 -/
 
-def gregorianDateOnOrBefore (left right : GregorianDate) : Bool :=
-  if left.year < right.year then true
-  else if left.year > right.year then false
-  else if left.month < right.month then true
-  else if left.month > right.month then false
-  else decide (left.day ≤ right.day)
-
 def form17ReplyOnOrBeforeDeadline
     (serviceDate replyDate : GregorianDate) : Bool :=
   match resolveForm17ReplyDeadline serviceDate with
@@ -4879,7 +4872,10 @@ def form17TypedNoticeCompleteFixture : Form17TypedNoticeSchema2026 :=
 
 theorem form17_typed_schema_accepts_complete_defended_notice :
     ValidForm17TypedNoticeSchema2026 form17TypedNoticeCompleteFixture = true := by
-  native_decide
+  simp [ValidForm17TypedNoticeSchema2026, form17TypedNoticeCompleteFixture,
+    form17ReplyOnOrBeforeDeadline,
+    form17_reply_deadline_from_10_december_2026_is_28_december_2026,
+    gregorianDateOnOrBefore]
 
 theorem form17_typed_schema_rejects_missing_applicant_identity :
     ValidForm17TypedNoticeSchema2026
@@ -4893,7 +4889,10 @@ theorem form17_typed_schema_rejects_reply_after_rule43_deadline :
     ValidForm17TypedNoticeSchema2026
       { form17TypedNoticeCompleteFixture with
         replyDate := some { year := 2026, month := 12, day := 29 } } = false := by
-  native_decide
+  simp [ValidForm17TypedNoticeSchema2026, form17TypedNoticeCompleteFixture,
+    form17ReplyOnOrBeforeDeadline,
+    form17_reply_deadline_from_10_december_2026_is_28_december_2026,
+    gregorianDateOnOrBefore]
 
 theorem form17_typed_schema_rejects_missing_reply_service_address :
     ValidForm17TypedNoticeSchema2026
