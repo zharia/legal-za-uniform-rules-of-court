@@ -4103,8 +4103,18 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [x] Reconciled the current GN R.6975/2025 Rule 49A(1)(b) record-copy route against the amendment material already included in the repository's source documentation.
 - [x] Corrected the fee model: appellant access to record copies requires payment of the prescribed fee or the registrar's actual discretionary no-fee decision after forming the opinion that the appellant is too poor. Poverty alone does not waive the fee; a waiver decision must result in no-fee provision.
 - [x] Corrected Rule 49A(4) responsibility: the legal representative is responsible where the appellant is represented by an attorney; the DPP is responsible where the appellant is unrepresented. The model no longer accepts an untyped disjunction that can assign both or neither actor.
-- [x] Added ten positive/negative witnesses across the 10-day notice boundary, represented/unrepresented notice channels, email-if-available condition, fee payment, poverty without waiver, waiver without the poverty opinion, no-fee provision following waiver, offline four-copy requirement and representation-specific record responsibility.
-- [x] The full Lean build and unfinished-proof guard passed on commit `43c951a96b9f00f3b9c722abbf3dc456f73924d7` in [run #52946107958](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52946107958).
-- [ ] Regenerate/validate exact provenance, source consistency, Pages/browser checks and deployed-site state against the updated model and documentation.
+- [x] Added eleven positive/negative witnesses across the 10-day notice boundary, represented/unrepresented notice channels, email-if-available condition, fee payment, poverty without waiver, waiver without the poverty opinion, no-fee provision following waiver, conditional record-copy request, offline four-copy requirement and representation-specific record responsibility.
+- [x] The fee-waiver/representation correction passed in [Lean run #52946107958](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52946107958); the request-scope refinement passed in [Lean run #52947417713](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52947417713).
+- [x] Regenerated the 4,085-declaration provenance line references after the request-scope refinement; the provenance and source-consistency checks passed in [Pages run #52946922877](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52946922877).
 - [ ] Continue source-boundary-limited proof of the remaining Rule 49A subrules, interactions and historical transitions; the Rule remains Partial.
 - **Disposition:** this closes two identified semantic defects and adds adversarial tests. It does not complete Rule 49A or the project milestones.
+
+
+## Rule 64A — complete trigger-boundary regression batch — 31 December 2026
+
+- [x] Added a positive witness where the defined criminal-record class, disposal and 30-year period are all present and transfer has occurred.
+- [x] Added three separate vacuity-boundary witnesses showing that no transfer duty is activated by a non-criminal record, an undisposed criminal case, or a case short of the 30-year threshold.
+- [x] Retained the negative compliance witness showing that failure to transfer when all three trigger conditions are present is non-compliant.
+- [x] The full Lean build and unfinished-proof guard passed on commit `8bc68bf3996740d3ae09b7e636803bf45553a2ec` in [run #52947163038](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52947163038).
+- [ ] Refresh Pages/browser/source checks against the latest code and progress entry.
+- **Disposition:** Rule 64A remains Partial. Archives Act content, custody mechanics, exact time computation and source/version proof remain open.
