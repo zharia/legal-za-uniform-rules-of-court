@@ -12,9 +12,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 426 |
+| lean/ScheduleFormCatalogue.lean | 445 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4384** |
+| **Total** | **4403** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -5764,25 +5764,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_current_2024_accepts_no_body_corporate_levy_when_not_applicable (L2992)
 - theorem form21_current_2024_rejects_missing_transfer_costs (L2998)
 - theorem form21_current_2024_rejects_missing_sheriff_conveyancer_replacement_condition (L3003)
-- structure Form21DefaultRemedyWorkflow2024 (L3028)
-- def ValidForm21DefaultRemedyWorkflow2024 (L3039)
-- def form21DefaultRemedyWorkflowCompleteFixture (L3049)
-- theorem form21_default_workflow_accepts_notice_report_and_judicial_remedies (L3059)
-- theorem form21_default_workflow_rejects_cancellation_without_due_notice (L3063)
-- theorem form21_default_workflow_rejects_cancellation_without_sheriff_report (L3068)
-- theorem form21_default_workflow_rejects_reauction_without_cancellation (L3073)
-- theorem form21_default_workflow_rejects_loss_judgment_without_aggrieved_creditor_application (L3078)
-- theorem form21_default_workflow_rejects_loss_judgment_without_written_notice (L3083)
-- structure Form21PossessionEvictionWorkflow2024 (L3088)
-- def ValidForm21PossessionEvictionWorkflow2024 (L3095)
-- theorem form21_eviction_workflow_rejects_application_without_possession (L3101)
-- theorem form21_eviction_workflow_rejects_application_without_affected_party_notice (L3108)
-- theorem form21_eviction_workflow_accepts_not_applying_when_not_in_possession (L3115)
-- structure Form21ConveyancerReplacementWorkflow2024 (L3122)
-- def ValidForm21ConveyancerReplacementWorkflow2024 (L3129)
-- theorem form21_conveyancer_replacement_requires_original_appointment (L3136)
-- theorem form21_conveyancer_replacement_requires_timeous_or_satisfactory_failure (L3143)
-- theorem form21_conveyancer_replacement_not_mandatory_when_performance_satisfactory (L3150)
+### lean/ScheduleFormCatalogue.lean — Form 21 — executable default, eviction and conveyancer workflows
+**Declarations:** 19  
+**Rule/source references:** [GN R.5560/2024, GG 51627, Form 21 conditions 8(a)–(c) and 14](../forms/FORM_21_CURRENT_2024.md); [Rule 46, source transcription](../Uniform-Rules-of-Court.md#L5000)
+**Proof boundary:** event predicates preserve the distinction between a printed condition and an event actually occurring. They require default/report/notice and the specified application/judicial steps for cancellation and loss recovery; require purchaser possession and affected-party notice for an eviction application; and permit sheriff replacement only after the execution creditor's appointment and a timeous/satisfactory-performance failure. These are executable prerequisites, not predictions that a judge or sheriff will exercise a discretionary power.
 - structure Form21DefaultRemedyWorkflow2024 (L3028)
 - def ValidForm21DefaultRemedyWorkflow2024 (L3039)
 - def form21DefaultRemedyWorkflowCompleteFixture (L3049)
