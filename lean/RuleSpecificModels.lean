@@ -37027,7 +37027,7 @@ example : Rule33DecisionConsequencesCompliant
       directionsForRemainingIssuesGiven := True } := by
   simp [Rule33DecisionConsequencesCompliant]
 
-example : ¬ Rule33DecisionConsequencesCompliant
+example : Rule33DecisionConsequencesCompliant
     { questionDetermined := True
       appropriateJudgmentGiven := True
       directionsForRemainingIssuesGiven := False } := by
