@@ -34474,23 +34474,39 @@ def rule37BRegressionFixture : Rule37BAdministrativeArchivingFacts where
   Rule37AAppliesMutatisMutandis := False
 
 example : Rule37BAdministrativeArchivingTrigger rule37BRegressionFixture := by
-  native_decide
+  simp [Rule37BAdministrativeArchivingTrigger, Rule37B24MonthPeriodExpired,
+    Rule37BWrittenSetDownApplicationWithin24Months, rule37BRegressionFixture,
+    rule37b_summons_setdown_period_is_24_calendar_months]
 
 example : Rule37BRegistrarNoticeCompliant rule37BRegressionFixture := by
-  native_decide
+  simp [Rule37BRegistrarNoticeCompliant, Rule37BAdministrativeArchivingTrigger,
+    Rule37B24MonthPeriodExpired, Rule37BWrittenSetDownApplicationWithin24Months,
+    Rule37BNoticePeriodExpiredByArchiveDate, rule37BRegressionFixture,
+    rule37b_summons_setdown_period_is_24_calendar_months,
+    rule37b_registrar_notice_period_is_30_court_days]
 
 example : Rule37BArchiveCompliant rule37BRegressionFixture := by
-  native_decide
+  simp [Rule37BArchiveCompliant, Rule37BAdministrativeArchivingTrigger,
+    Rule37B24MonthPeriodExpired, Rule37BWrittenSetDownApplicationWithin24Months,
+    Rule37BNoticePeriodExpiredByArchiveDate, rule37BRegressionFixture,
+    rule37b_summons_setdown_period_is_24_calendar_months,
+    rule37b_registrar_notice_period_is_30_court_days]
 
 example : ¬ Rule37BAdministrativeArchivingTrigger
     { rule37BRegressionFixture with
       writtenTrialSetDownApplicationDate := some { year := 2028, month := 3, day := 20 } } := by
-  native_decide
+  simp [Rule37BAdministrativeArchivingTrigger, Rule37B24MonthPeriodExpired,
+    Rule37BWrittenSetDownApplicationWithin24Months, rule37BRegressionFixture,
+    rule37b_summons_setdown_period_is_24_calendar_months]
 
 example : ¬ Rule37BArchiveCompliant
     { rule37BRegressionFixture with
       registrarArchiveDate := { year := 2028, month := 5, day := 7 } } := by
-  native_decide
+  simp [Rule37BArchiveCompliant, Rule37BAdministrativeArchivingTrigger,
+    Rule37B24MonthPeriodExpired, Rule37BWrittenSetDownApplicationWithin24Months,
+    Rule37BNoticePeriodExpiredByArchiveDate, rule37BRegressionFixture,
+    rule37b_summons_setdown_period_is_24_calendar_months,
+    rule37b_registrar_notice_period_is_30_court_days]
 
 example : Rule37BExtensionApplicationPermitted
     { rule37BRegressionFixture with
