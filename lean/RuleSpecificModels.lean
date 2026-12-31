@@ -9996,24 +9996,24 @@ inductive Rule25PleadingDeadlineKind
   deriving DecidableEq, Repr
 
 def Rule25CourtDaysElapsed
-    (subrule amount : Nat) (triggerDate assessmentDate : GregorianDate) : Prop :=
+    (subrule amount : Nat) (triggerDate assessmentDate : GregorianDate) : Bool :=
   match countSouthAfricanDeadlineDays
       (ruleCourtDayDeadlineSpecification 25 subrule amount "Rule 25 pleading deadline")
       triggerDate assessmentDate
       (rule26SeasonalExclusionDatesBetween triggerDate assessmentDate) with
-  | some countedDays => countedDays > amount
-  | none => False
+  | some countedDays => decide (countedDays > amount)
+  | none => false
 
 def Rule26Rule25DeadlineElapsed
     (kind : Rule25PleadingDeadlineKind)
     (triggerDate assessmentDate : GregorianDate) : Prop :=
   match kind with
   | .subrule1ReplicationOrPleaInReconvention =>
-      Rule25CourtDaysElapsed 1 15 triggerDate assessmentDate
+      Rule25CourtDaysElapsed 1 15 triggerDate assessmentDate = true
   | .subrule4ReplicationInReconvention =>
-      Rule25CourtDaysElapsed 4 10 triggerDate assessmentDate
+      Rule25CourtDaysElapsed 4 10 triggerDate assessmentDate = true
   | .subrule5FurtherPleading =>
-      Rule25CourtDaysElapsed 5 10 triggerDate assessmentDate
+      Rule25CourtDaysElapsed 5 10 triggerDate assessmentDate = true
 
 structure Rule26Rule25BarSequence where
   kind : Rule25PleadingDeadlineKind
@@ -10046,34 +10046,34 @@ def rule26Rule25BarFixture : Rule26Rule25BarSequence where
   triggerDate := { year := 2027, month := 2, day := 1 }
   assessmentDate := { year := 2027, month := 2, day := 23 }
 
-example : ¬ Rule25CourtDaysElapsed 1 15
+example : Rule25CourtDaysElapsed 1 15
     { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 22 } := by
+    { year := 2027, month := 2, day := 22 } = false := by
   native_decide
 
 example : Rule25CourtDaysElapsed 1 15
     { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 23 } := by
-  native_decide
-
-example : ¬ Rule25CourtDaysElapsed 4 10
-    { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 15 } := by
+    { year := 2027, month := 2, day := 23 } = true := by
   native_decide
 
 example : Rule25CourtDaysElapsed 4 10
     { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 16 } := by
+    { year := 2027, month := 2, day := 15 } = false := by
   native_decide
 
-example : ¬ Rule25CourtDaysElapsed 1 15
-    { year := 2026, month := 12, day := 10 }
-    { year := 2027, month := 2, day := 1 } := by
+example : Rule25CourtDaysElapsed 4 10
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 16 } = true := by
   native_decide
 
 example : Rule25CourtDaysElapsed 1 15
     { year := 2026, month := 12, day := 10 }
-    { year := 2027, month := 2, day := 2 } := by
+    { year := 2027, month := 2, day := 1 } = false := by
+  native_decide
+
+example : Rule25CourtDaysElapsed 1 15
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 2, day := 2 } = true := by
   native_decide
 
 example : Rule26Rule25AutomaticBar rule26Rule25BarFixture := by
@@ -10649,8 +10649,7 @@ theorem rule29_rule25_automatic_bar_closes_pleadings
     (h : Rule29Rule25BarClosureCompliant p s)
     (hbar : Rule26Rule25AutomaticBar s) :
     Rule29PleadingsClosed p := by
-  exact rule29_expired_unfiled_replication_or_subsequent_pleading_closes_pleadings
-    p (h hbar).1 (h hbar).2
+  exact Or.inr (Or.inl ⟨(h hbar).1, (h hbar).2⟩)
 
 /-- Rule 25(2)'s bare-joinder route closes pleadings through the actual
     Rule 29(1)(a) conditions, not through an opaque closure flag. -/
@@ -10669,8 +10668,7 @@ theorem rule25_rule29_bare_joinder_closes_pleadings
     (hjoined : r.issueJoined) :
     Rule29PleadingsClosed p := by
   rcases h hbare with ⟨hjoinedMatches, hnoNewMatter, hnoFurtherPleading⟩
-  exact rule29_joinder_without_new_matter_and_without_further_pleading_closes_pleadings
-    p (hjoinedMatches ▸ hjoined) hnoNewMatter hnoFurtherPleading
+  exact Or.inl ⟨hjoinedMatches ▸ hjoined, hnoNewMatter, hnoFurtherPleading⟩
 
 def rule29BareJoinderClosureFixture : Rule29PleadingsClosureFacts where
   partiesJoinedIssue := True
