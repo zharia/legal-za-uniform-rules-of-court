@@ -2,7 +2,7 @@
 
 **Latest validated Lean head:** `8dd56efdcef751724e61a0dc65973b29b96bb7ee`; full Lean build and unfinished-proof/axiom guard passed in [run #53003688753](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003688753). This includes the Rule 41A–Rule 41 bridge, Rule 41/43 court-day timelines, and Rule 49(1)(c) reasons-request optionality correction.
 
-**Latest completed Pages/source-consistency check:** [run #53003725100 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,151-declaration inventory.
+**Latest completed Pages/source-consistency check:** [run #53004031693 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,151-declaration inventory.
 
 **Live declaration inventory:** 4151 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
