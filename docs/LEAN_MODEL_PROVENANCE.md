@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4185 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4199 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 229 |
+| lean/ScheduleFormCatalogue.lean | 243 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5608,3 +5608,22 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form10_combined_summons_completion_rejects_missing_particulars (L2116)
 - theorem form10_combined_summons_completion_rejects_invalid_service_address (L2120)
 **Proof boundary:** validates completion of the form's party particulars, cause/relief statements, annexed particulars, positive variable notice-to-defend period, non-PO-box/non-*poste restante* service address, default warnings and sheriff service/return instructions. Form 10 additionally checks the printed 20-day pleading/exception/strike-out/counterclaim period. The variable notice period is deliberately not hard-coded. These are document checks, not a complete model of Rules 17–20 or a determination of whether service, default judgment or a pleading is legally effective.
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Forms 2 and 2(A) — notice-of-motion completion checks
+**Declarations:** 14  
+**Rule/source references:** [Current Forms 2 and 2(A), GN R.3/2016 working transcription](../forms/FORM_2_2A_17_CURRENT.md) — Gazette pp. 31–33 and printed Rule 6(5)(b) address cross-reference.
+- structure Form2RegistrarNoticeCompletion2026 (L2131)
+- def ValidForm2RegistrarNoticeCompletion2026 (L2139)
+- def form2RegistrarNoticeCompleteFixture (L2147)
+- theorem form2_registrar_notice_accepts_complete_application_notice (L2154)
+- theorem form2_registrar_notice_rejects_missing_order_terms (L2157)
+- theorem form2_registrar_notice_rejects_missing_supporting_affidavit (L2161)
+- structure Form2ARespondentNoticeCompletion2026 (L2165)
+- def ValidForm2ARespondentNoticeCompletion2026 (L2176)
+- def form2ARespondentNoticeCompleteFixture (L2187)
+- theorem form2a_respondent_notice_accepts_fifteen_day_response_period (L2197)
+- theorem form2a_respondent_notice_rejects_wrong_answering_affidavit_period (L2200)
+- theorem form2a_respondent_notice_rejects_missing_applicant_service_address (L2204)
+- theorem form2a_respondent_notice_rejects_missing_opposition_service_address (L2208)
+- theorem form2a_respondent_notice_rejects_missing_unopposed_hearing_details (L2212)
+**Proof boundary:** Form 2 checks division/applicant, hearing date, at least one order term, supporting affidavit and applicant/attorney dating. Form 2(A) checks party identity, relief and supporting affidavit or required petition, both Rule 6(5)(b) address slots, opposition deadline, the printed 15-day answering-affidavit period, unopposed hearing details, and respondent/registrar service details. These are form-completion predicates only; no general application procedure or service validity theorem is claimed.
