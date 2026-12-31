@@ -315,6 +315,13 @@ for theorem in (
     "form20_immovable_attachment_writ_accepts_complete_warrant",
     "form20_immovable_attachment_writ_rejects_missing_prior_writ_return",
     "form20_immovable_attachment_writ_rejects_missing_property_description",
+    "form20a_notice_accepts_complete_attachment_notice",
+    "form20a_notice_rejects_missing_inventory",
+    "form20a_notice_rejects_missing_twenty_five_day_rule_notice",
+    "form21a_cancellation_notice_accepts_report_and_requested_relief",
+    "form21a_cancellation_notice_rejects_missing_sheriff_report",
+    "form21a_cancellation_notice_rejects_missing_sale_date",
+    "form21a_cancellation_notice_rejects_missing_purchaser_service_details",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
