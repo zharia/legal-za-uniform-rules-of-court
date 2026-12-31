@@ -5038,10 +5038,10 @@ structure Rule54Form16BContactSupplement2026 where
 
 def ValidRule54Form16BContactSupplement2026
     (a : Rule54Form16BContactSupplement2026)
-    (audiovisualRequired : Bool) : Bool :=
+    (audiovisualRequired : Prop) : Bool :=
   decide (0 < a.dppName.length) &&
   decide (0 < a.dppContactDetails.length) &&
-  (!audiovisualRequired ||
+  (!(decide audiovisualRequired) ||
     ((match a.audiovisualCoordinatorName with
       | some name => decide (0 < name.length)
       | none => false) &&
@@ -5092,12 +5092,12 @@ theorem rule54_form16b_typed_contact_rejects_missing_dpp_name :
 theorem rule54_form16b_typed_contact_rejects_missing_dpp_contact :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
-        dppContactDetails := "" } false = false := by decide
+        dppContactDetails := "" } False = false := by decide
 
 theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_name :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
-        audiovisualCoordinatorName := none } true = false := by decide
+        audiovisualCoordinatorName := none } True = false := by decide
 
 theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_contact :
     ValidRule54Form16BContactSupplement2026
@@ -5120,7 +5120,7 @@ theorem rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised :
     ValidRule54Form16BContactSupplement2026
       { rule54Form16BContactSupplementCompleteFixture with
         audiovisualCoordinatorName := none
-        audiovisualCoordinatorContactDetails := none } false = true := by decide
+        audiovisualCoordinatorContactDetails := none } False = true := by decide
 
 
 end SouthAfricanUniformRules
