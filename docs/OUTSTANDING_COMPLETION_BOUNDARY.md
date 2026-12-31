@@ -2157,3 +2157,6 @@ Rule 41A now has additional definition-level tests for voluntary agreement, medi
 
 
 A further Rule 41A date batch adds cross-year public-holiday, Christmas/New Year, leap-day, month-end and invalid-date tests for its 30-court-day and 5-court-day clocks. Implementation commit `fdce2db4f2c0567845d773b22a844934c9e01a62`; Lean and fresh Pages validation pending. Provenance line references refreshed in `03818eb5411c2fc1f2359a105970155cba12f8e3`.
+
+
+Rule 41A(3)(b) now has a typed directing-authority model limited to Judge, Rule 37A Case Management Judge and the court, with a before-judgment gate and positive/negative witnesses. The provenance inventory has increased to 4138 declarations in `f8366826a93f3eace267a4f4691ddaf2a68bfa66`; Lean and Pages validation pending.
