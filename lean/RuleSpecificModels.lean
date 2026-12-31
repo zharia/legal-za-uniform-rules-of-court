@@ -38145,6 +38145,7 @@ example : Rule34AFinalAdjustmentCompliant
 
 def rule34AInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
   { claimForPersonalInjuryOrDeathDamages := True
+    claimInReconvention := False
     noticeToDefendPeriodExpired := True
     interimPaymentApplicationMade := True
     claimForMedicalCostsOrLossOfIncome := True
@@ -38159,6 +38160,7 @@ def rule34AInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
     defendantHasMeans := True
     courtOrdersInterimPayment := True
     paymentPaidInFullUnlessCourtOrdersOtherwise := True
+    courtOrdersDifferentPaymentTreatment := False
     courtDirectsFurtherProcedureOrEarlyTrial := False
     interimPaymentMade := True
     interimPaymentNotDisclosedBeforeQuantumDetermined := True
