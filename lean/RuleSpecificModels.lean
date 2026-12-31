@@ -8803,7 +8803,7 @@ example : Rule23PleadingWithinCourtDays 1 15
 
 inductive Rule24JoinderMode where
   | jointly
-  | severally
+  | jointlyAndSeverally
   | separately
   | alternatively
   deriving DecidableEq, Repr
@@ -8886,7 +8886,7 @@ example : Rule24ReconventionCompliant
     Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
 
 example : Rule24ReconventionCompliant
-    { rule24ReconventionFixture with joinderMode := .severally } := by
+    { rule24ReconventionFixture with joinderMode := .jointlyAndSeverally } := by
   simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
     Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
 
