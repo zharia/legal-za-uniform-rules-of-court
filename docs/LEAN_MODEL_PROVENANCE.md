@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4552 declarations across 400 module/section groups; 400 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4564 declarations across 401 module/section groups; 401 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 570 |
+| lean/ScheduleFormCatalogue.lean | 582 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
 | **Total** | **4511** |
 ## Declaration-by-declaration inventory
@@ -6148,3 +6148,24 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form26_typed_schema_rejects_wrong_opposition_period (L5006)
 - theorem form26_typed_schema_rejects_missing_inspection_address (L5010)
 - theorem form26_typed_schema_rejects_invalid_signed_date (L5014)
+
+
+### lean/ScheduleFormCatalogue.lean — Rule 54 / Form 16B typed contact supplement
+
+**Declarations:** 12  
+**Rule/source references:** [Rule 54(8)(d)(iv)–(v)](../Uniform-Rules-of-Court.md#L5324-L5386); [Form 16B source discrepancy](../forms/FORM_16B_CRIMINAL_SUBPOENA.md); GN R.7531/2026, GG 54757.
+
+**Proof boundary:** introduces a separate typed companion record for the DPP's name/contact details and, when audiovisual testimony is authorised, the coordinator's name/contact details. The compositional predicate requires the existing Form 16B/Rule 54 alignment model plus the typed supplement. Positive/negative checks cover missing DPP identity/contact, missing coordinator identity/contact when required, and the no-coordinator branch when audiovisual testimony is not authorised. This does not add fields to the promulgated form or establish formal acceptance of a supplemental document; the source/form discrepancy remains a legal interpretation/formal-correction gate.
+
+- structure Rule54Form16BContactSupplement2026 (L5032)
+- def ValidRule54Form16BContactSupplement2026 (L5039)
+- def Rule54Form16BTypedContactAlignmentCompliant (L5052)
+- def rule54Form16BContactSupplementCompleteFixture (L5059)
+- def rule54Form16BAlignmentAudiovisualFixture (L5066)
+- theorem rule54_form16b_typed_contact_alignment_accepts_complete_supplement (L5076)
+- theorem rule54_form16b_typed_contact_rejects_missing_dpp_name (L5087)
+- theorem rule54_form16b_typed_contact_rejects_missing_dpp_contact (L5092)
+- theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_name (L5097)
+- theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_contact (L5102)
+- theorem rule54_form16b_typed_contact_accepts_authorised_audiovisual_route (L5107)
+- theorem rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised (L5119)

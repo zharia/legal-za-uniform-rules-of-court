@@ -327,6 +327,13 @@ for theorem in (
     "form17_typed_schema_rejects_missing_reply_service_address",
     "form17_typed_schema_accepts_no_defence_without_reply_fields",
     "form17_typed_schema_rejects_invalid_applicant_signature_date",
+    "rule54_form16b_typed_contact_alignment_accepts_complete_supplement",
+    "rule54_form16b_typed_contact_rejects_missing_dpp_name",
+    "rule54_form16b_typed_contact_rejects_missing_dpp_contact",
+    "rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_name",
+    "rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_contact",
+    "rule54_form16b_typed_contact_accepts_authorised_audiovisual_route",
+    "rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised",
     "form26_typed_schema_accepts_complete_taxation_notice",
     "form26_typed_schema_rejects_missing_case_number",
     "form26_typed_schema_rejects_missing_bill_of_costs",
@@ -472,11 +479,12 @@ for theorem in (
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
-for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline"):
+for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline", "ValidRule54Form16BContactSupplement2026", "Rule54Form16BTypedContactAlignmentCompliant"):
     assert f"def {declaration}" in schedule_forms, f"missing integrated Schedule form predicate: {declaration}"
 assert "structure Form21AuctionToRegistrationWorkflow2024" in schedule_forms, "missing integrated Form 21 workflow record"
 assert "structure Form17TypedNoticeSchema2026" in schedule_forms, "missing typed Form 17 schema"
 assert "structure Form26TypedNoticeSchema2026" in schedule_forms, "missing typed Form 26 schema"
+assert "structure Rule54Form16BContactSupplement2026" in schedule_forms, "missing typed Rule 54/Form 16B contact supplement"
 
 form_traceability = (root / "docs/FORM_RULE_TRACEABILITY.md").read_text()
 form_rows = [
