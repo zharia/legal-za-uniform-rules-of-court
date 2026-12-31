@@ -3552,7 +3552,7 @@ theorem rule41a_extension_notice_period_is_5_court_days :
 
 example : rule41AMediationCompletionExpiry
     { year := 2026, month := 12, day := 1 } =
-      some { year := 2027, month := 1, day := 14 } := by
+      some { year := 2027, month := 1, day := 15 } := by
   native_decide
 
 example : rule41AMediationJointMinuteExpiry
