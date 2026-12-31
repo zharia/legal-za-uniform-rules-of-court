@@ -302,6 +302,19 @@ for theorem in (
     "form15_pleading_document_notice_accepts_described_documents",
     "form15_pleading_document_notice_rejects_missing_source_document",
     "form15_pleading_document_notice_rejects_undisclosed_documents",
+    "form16_civil_subpoena_accepts_complete_witness_process",
+    "form16_civil_subpoena_rejects_missing_privilege_instruction",
+    "form16_civil_subpoena_rejects_missing_nonattendance_warning",
+    "form18_movable_execution_writ_accepts_complete_warrant",
+    "form18_movable_execution_writ_rejects_missing_judgment_amount",
+    "form18_movable_execution_writ_rejects_missing_public_auction_direction",
+    "form19_security_bond_accepts_unassigned_bond",
+    "form19_security_bond_requires_assignment_witnesses_when_assigned",
+    "form19_security_bond_accepts_completed_assignment",
+    "form19_security_bond_rejects_missing_preservation_undertaking",
+    "form20_immovable_attachment_writ_accepts_complete_warrant",
+    "form20_immovable_attachment_writ_rejects_missing_prior_writ_return",
+    "form20_immovable_attachment_writ_rejects_missing_property_description",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
