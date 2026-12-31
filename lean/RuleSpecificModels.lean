@@ -25398,6 +25398,14 @@ structure Rule37AAdverseCosts where
 def Rule37AMayPenaliseNonCompliance (c : Rule37AAdverseCosts) : Prop :=
   c.partyFailsToAdhereToPrinciplesOrRequirements
 
+def Rule37AAdverseCostsOrderCompliant (c : Rule37AAdverseCosts) : Prop :=
+  c.adverseCostsPenaltyImposed →
+    c.partyFailsToAdhereToPrinciplesOrRequirements
+
+def Rule37ADeBonisPropriisCostsCompliant (c : Rule37AAdverseCosts) : Prop :=
+  c.costsDeBonisPropriisAgainstRepresentativeOrOtherPerson →
+    c.conductUnreasonablyFrustratesManagementObjectives
+
 
 end SouthAfricanUniformRules
 
@@ -36428,5 +36436,38 @@ example : ¬ ValidRule37AJudgeSeparation
     { caseManagementJudgeIsTrialJudge := True
       partiesAgreeInWritingToSameJudge := False } := by
   simp [ValidRule37AJudgeSeparation]
+
+/-! Rule 37A(12)(h) and (16): an adverse-costs sanction is tied to failure
+    to adhere to the rule, and a de bonis propriis order requires the
+    relevant person's unreasonable frustration of case-management objectives. -/
+
+example : Rule37AAdverseCostsOrderCompliant
+    { partyFailsToAdhereToPrinciplesOrRequirements := True
+      adverseCostsPenaltyImposed := True
+      costsDeBonisPropriisAgainstRepresentativeOrOtherPerson := False
+      conductUnreasonablyFrustratesManagementObjectives := False } := by
+  simp [Rule37AAdverseCostsOrderCompliant]
+
+example : ¬ Rule37AAdverseCostsOrderCompliant
+    { partyFailsToAdhereToPrinciplesOrRequirements := False
+      adverseCostsPenaltyImposed := True
+      costsDeBonisPropriisAgainstRepresentativeOrOtherPerson := False
+      conductUnreasonablyFrustratesManagementObjectives := False } := by
+  simp [Rule37AAdverseCostsOrderCompliant]
+
+example : Rule37ADeBonisPropriisCostsCompliant
+    { partyFailsToAdhereToPrinciplesOrRequirements := True
+      adverseCostsPenaltyImposed := True
+      costsDeBonisPropriisAgainstRepresentativeOrOtherPerson := True
+      conductUnreasonablyFrustratesManagementObjectives := True } := by
+  simp [Rule37ADeBonisPropriisCostsCompliant]
+
+example : ¬ Rule37ADeBonisPropriisCostsCompliant
+    { partyFailsToAdhereToPrinciplesOrRequirements := True
+      adverseCostsPenaltyImposed := True
+      costsDeBonisPropriisAgainstRepresentativeOrOtherPerson := True
+      conductUnreasonablyFrustratesManagementObjectives := False } := by
+  simp [Rule37ADeBonisPropriisCostsCompliant]
+
 
 end SouthAfricanUniformRules
