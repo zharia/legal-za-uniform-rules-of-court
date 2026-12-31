@@ -3348,4 +3348,66 @@ theorem form8_alleged_partner_notice_rejects_missing_consequence_warning :
       { form8AllegedPartnerNoticeCompleteFixture with
         defaultAndExecutionConsequencesIncluded := false } = false := by decide
 
+
+/-! ## Second Schedule Form D — certificate of ownership and encumbrances
+
+The body is transcribed from the historical form and cross-checked against
+the Department-hosted original Rules PDF. This is a document-completion
+predicate only; it does not establish that the old form remains suitable
+for present-day use or replace a current deeds-office search. -/
+
+structure SecondScheduleFormDOwnershipCertificate2026 where
+  saleInExecutionAndCaseIdentityCompleted : Bool
+  registrarOfDeedsAndProvinceCompleted : Bool
+  registeredOwnerAndFarmDescriptionCompleted : Bool
+  districtAndExtentCompleted : Bool
+  deedOfTransferNumberAndRegistrationDateCompleted : Bool
+  encumbrancesOrExpressNoneStatementCompleted : Bool
+  groupAreasStatusCompleted : Bool
+  searchFeeCompleted : Bool
+  dateAndRegistrarSignatureCompleted : Bool
+  deriving DecidableEq, Repr
+
+def ValidSecondScheduleFormDOwnershipCertificate2026
+    (a : SecondScheduleFormDOwnershipCertificate2026) : Bool :=
+  a.saleInExecutionAndCaseIdentityCompleted &&
+  a.registrarOfDeedsAndProvinceCompleted &&
+  a.registeredOwnerAndFarmDescriptionCompleted &&
+  a.districtAndExtentCompleted &&
+  a.deedOfTransferNumberAndRegistrationDateCompleted &&
+  a.encumbrancesOrExpressNoneStatementCompleted &&
+  a.groupAreasStatusCompleted &&
+  a.searchFeeCompleted &&
+  a.dateAndRegistrarSignatureCompleted
+
+def secondScheduleFormDOwnershipCertificateCompleteFixture : SecondScheduleFormDOwnershipCertificate2026 :=
+  { saleInExecutionAndCaseIdentityCompleted := true
+    registrarOfDeedsAndProvinceCompleted := true
+    registeredOwnerAndFarmDescriptionCompleted := true
+    districtAndExtentCompleted := true
+    deedOfTransferNumberAndRegistrationDateCompleted := true
+    encumbrancesOrExpressNoneStatementCompleted := true
+    groupAreasStatusCompleted := true
+    searchFeeCompleted := true
+    dateAndRegistrarSignatureCompleted := true }
+
+theorem second_schedule_form_d_accepts_complete_ownership_certificate :
+    ValidSecondScheduleFormDOwnershipCertificate2026
+      secondScheduleFormDOwnershipCertificateCompleteFixture = true := by decide
+
+theorem second_schedule_form_d_rejects_missing_encumbrance_account :
+    ValidSecondScheduleFormDOwnershipCertificate2026
+      { secondScheduleFormDOwnershipCertificateCompleteFixture with
+        encumbrancesOrExpressNoneStatementCompleted := false } = false := by decide
+
+theorem second_schedule_form_d_rejects_missing_deed_registration_details :
+    ValidSecondScheduleFormDOwnershipCertificate2026
+      { secondScheduleFormDOwnershipCertificateCompleteFixture with
+        deedOfTransferNumberAndRegistrationDateCompleted := false } = false := by decide
+
+theorem second_schedule_form_d_rejects_missing_group_areas_status :
+    ValidSecondScheduleFormDOwnershipCertificate2026
+      { secondScheduleFormDOwnershipCertificateCompleteFixture with
+        groupAreasStatusCompleted := false } = false := by decide
+
 end SouthAfricanUniformRules
