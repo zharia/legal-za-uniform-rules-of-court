@@ -130,3 +130,10 @@ The current Form 21 was separately checked against GN R.5560/2024, GG 51627, pp.
 The image check also confirmed that current First Schedule Form 2A (Rule 46A) requires the respondent's affidavit within **10 days** of service. The code already models 10 days; the schema matrix's earlier 15-day label was a documentation error and has been corrected. The 15-day period belongs to First Schedule Form 2(A), the separate notice-of-motion form under GN R.3/2016.
 
 **Current proof count:** 21 of 38 active forms have full field-by-field page-image comparison recorded (19 from GN R.3397/2023, current Form 21 from GN R.5560/2024, and the previously completed Form 25 comparison). The other 17 remain open: Forms 8, 11 and 12 because p. 75 was not renderable, and 14 forms from other instruments. Form 16B remains targeted rather than full; its Rule 54 contact-field discrepancy is still open. This is field-level visual proof, not a character-by-character collation.
+
+
+## Form 21 workflow-model reconciliation — 31 December 2026
+
+The current Form 21 Gazette image comparison remains complete for GN R.5560/2024, GG 51627, pp. 24–26. The executable model has now been extended beyond the printed-condition checklist to represent the conditional and discretionary event routes in conditions 8(a)–(c) and 14. In particular, cancellation and loss-recovery judgment are separate judicial outcomes; re-auction is not automatic; possession does not itself create an eviction order; and conveyancer replacement is available only on the stated performance-failure trigger. See [Form schema completion matrix](../docs/FORM_SCHEMA_COMPLETION_MATRIX.md) and [Lean provenance](../docs/LEAN_MODEL_PROVENANCE.md).
+
+This is a semantic/workflow increment, not a further source-image proof and not independent legal sign-off. The remaining field-schema, other-form image comparisons and Form 16B source/form discrepancy remain open.
