@@ -2917,15 +2917,6 @@ def rule34OfferAcceptanceExpiry (noticeReceiptDate : GregorianDate) :
   resolveSouthAfricanDeadlineExpiry rule34OfferAcceptanceDeadlineSpecification
     noticeReceiptDate 40 .nextCourtDay 10
 
-def rule34PerformanceDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 34 7 10
-    "date notice of acceptance of offer or tender is delivered"
-
-def rule34PerformanceExpiry (acceptanceNoticeDate : GregorianDate) :
-    Option GregorianDate :=
-  resolveSouthAfricanDeadlineExpiry rule34PerformanceDeadlineSpecification
-    acceptanceNoticeDate 30 .nextCourtDay 10
-
 def rule34JudgmentApplicationNoticeSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 34 7 5
     "date written notice of intended judgment application is delivered"
@@ -12244,15 +12235,6 @@ theorem rule34_without_prejudice_offer_is_not_disclosed_before_judgment
     post-judgment costs reconsideration. All unqualified day periods use
     Rule 1's court-day default. -/
 
-def rule34AcceptanceDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 34 6 15
-    "date notice of offer or tender is received"
-
-def rule34AcceptanceExpiry (noticeReceivedDate : GregorianDate) :
-    Option GregorianDate :=
-  resolveSouthAfricanDeadlineExpiry rule34AcceptanceDeadlineSpecification
-    noticeReceivedDate 35 .nextCourtDay 10
-
 def rule34PerformanceDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 34 7 10
     "date notice of acceptance of offer or tender is delivered"
@@ -12261,15 +12243,6 @@ def rule34PerformanceExpiry (acceptanceNoticeDate : GregorianDate) :
     Option GregorianDate :=
   resolveSouthAfricanDeadlineExpiry rule34PerformanceDeadlineSpecification
     acceptanceNoticeDate 30 .nextCourtDay 10
-
-def rule34EnforcementNoticeDeadlineSpecification : DeadlineSpecification :=
-  ruleCourtDayDeadlineSpecification 34 7 5
-    "date five-day written enforcement notice is delivered"
-
-def rule34EnforcementApplicationEarliestDate (enforcementNoticeDate : GregorianDate) :
-    Option GregorianDate :=
-  resolveSouthAfricanDeadlineExpiry rule34EnforcementNoticeDeadlineSpecification
-    enforcementNoticeDate 20 .nextCourtDay 10
 
 def rule34CostsReconsiderationDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 34 12 5
@@ -37959,13 +37932,13 @@ example : ¬ Rule34AFinalAdjustmentCompliant
 
 /-! Rule 34 date-level deadline regressions. -/
 
-example : rule34AcceptanceExpiry
+example : rule34OfferAcceptanceExpiry
     { year := 2026, month := 4, day := 2 } =
       some { year := 2026, month := 4, day := 28 } := by
   native_decide
 
 example : southAfricanDeadlineSatisfiedBetween
-    rule34AcceptanceDeadlineSpecification
+    rule34OfferAcceptanceDeadlineSpecification
     { year := 2026, month := 4, day := 2 }
     { year := 2026, month := 4, day := 27 } = some false := by
   native_decide
@@ -37975,7 +37948,7 @@ example : rule34PerformanceExpiry
       some { year := 2026, month := 4, day := 20 } := by
   native_decide
 
-example : rule34EnforcementApplicationEarliestDate
+example : rule34JudgmentApplicationEarliestDate
     { year := 2026, month := 4, day := 2 } =
       some { year := 2026, month := 4, day := 13 } := by
   native_decide
