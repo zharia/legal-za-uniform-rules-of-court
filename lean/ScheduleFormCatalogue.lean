@@ -5125,4 +5125,91 @@ theorem rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised :
   simp [ValidRule54Form16BContactSupplement2026] <;> decide
 
 
+/-! ## Rule 27(3) condonation bridges for Form 17 and Form 26
+
+Rule 27(3) permits the court to condone non-compliance with the Rules on
+good cause. These bridges are deliberately distinct from Rule 27(1)'s
+extension/abridgement application-on-notice gateway: the supplied text of
+subrule (3) does not impose that notice condition. A late reply or objection
+is not treated as automatically cured; the route requires an actual
+condonation order supported by good cause.
+-/
+
+def rule27FormDeadlineCondonationGrantedFixture : Rule27ExtensionApplication :=
+  { partiesAgreeToTimeRelief := False
+    timeLimitWithinRuleOrCourtOrderScope := True
+    noticeOfApplication := False
+    goodCauseShown := True
+    applicationAfterOriginalExpiry := True
+    courtGrantsExtensionOrAbridgement := False
+    courtRecallsExpiryConsequences := False
+    courtVariesOrCancelsExpiryConsequences := False
+    nonComplianceToBeCondoned := True
+    courtCondonesNonCompliance := True
+    ruleNisiDischargedByApplicantDefault := False
+    courtOrJudgeRevivesRuleNisi := False
+    courtOrJudgeDirectsRuleNeedNotBeServedAgain := False }
+
+def rule27FormDeadlineCondonationWithoutGoodCauseFixture : Rule27ExtensionApplication :=
+  { rule27FormDeadlineCondonationGrantedFixture with
+    goodCauseShown := False }
+
+def Form17Rule43LateReplyCondonationRouteCompliant
+    (form : Form17Rule43NoticeCompletion2026)
+    (relief : Rule27ExtensionApplication) : Prop :=
+  (form.respondentIntendsToDefend &&
+    form.replyFiledWithRegistrar &&
+    !form.replyFiledWithinTenDays) →
+    (relief.nonComplianceToBeCondoned ∧
+      relief.courtCondonesNonCompliance ∧
+      Rule27CondonationOrderCompliant relief)
+
+def Form26Rule70LateOppositionCondonationRouteCompliant
+    (form : Form26TaxationNoticeWorkflow2026)
+    (relief : Rule27ExtensionApplication) : Prop :=
+  (form.noticeOfIntentionToOpposeFiled &&
+    !form.oppositionFiledWithinWindow) →
+    (relief.nonComplianceToBeCondoned ∧
+      relief.courtCondonesNonCompliance ∧
+      Rule27CondonationOrderCompliant relief)
+
+theorem form17_rule43_late_reply_requires_and_accepts_rule27_condonation :
+    Form17Rule43LateReplyCondonationRouteCompliant
+      { form17Rule43NoticeCompleteFixture with
+        replyFiledWithinTenDays := false }
+      rule27FormDeadlineCondonationGrantedFixture := by
+  simp [Form17Rule43LateReplyCondonationRouteCompliant,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+theorem form17_rule43_late_reply_without_good_cause_is_not_condoned :
+    ¬ Form17Rule43LateReplyCondonationRouteCompliant
+      { form17Rule43NoticeCompleteFixture with
+        replyFiledWithinTenDays := false }
+      rule27FormDeadlineCondonationWithoutGoodCauseFixture := by
+  simp [Form17Rule43LateReplyCondonationRouteCompliant,
+    rule27FormDeadlineCondonationWithoutGoodCauseFixture,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+theorem form26_rule70_late_opposition_requires_and_accepts_rule27_condonation :
+    Form26Rule70LateOppositionCondonationRouteCompliant
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        oppositionFiledWithinWindow := false }
+      rule27FormDeadlineCondonationGrantedFixture := by
+  simp [Form26Rule70LateOppositionCondonationRouteCompliant,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+theorem form26_rule70_late_opposition_without_good_cause_is_not_condoned :
+    ¬ Form26Rule70LateOppositionCondonationRouteCompliant
+      { form26TaxationNoticeWorkflowCompleteFixture with
+        oppositionFiledWithinWindow := false }
+      rule27FormDeadlineCondonationWithoutGoodCauseFixture := by
+  simp [Form26Rule70LateOppositionCondonationRouteCompliant,
+    rule27FormDeadlineCondonationWithoutGoodCauseFixture,
+    rule27FormDeadlineCondonationGrantedFixture,
+    Rule27CondonationOrderCompliant, Rule27CondonationPermitted]
+
+
 end SouthAfricanUniformRules
