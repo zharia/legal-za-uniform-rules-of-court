@@ -117,3 +117,16 @@ The Gazette's substituted Rule 54(8)(d)(iv)–(v) requires (respectively) contac
 ## Form schema evidence matrix — 31 December 2026
 
 A per-form status ledger is now maintained in [docs/FORM_SCHEMA_COMPLETION_MATRIX.md](../docs/FORM_SCHEMA_COMPLETION_MATRIX.md). It separates the 38 field-slot inventories from executable conditional validation and source-image proof. The matrix records that the catalogue is complete at identifier/slot-inventory level, while full typed/requiredness/cross-field schemas remain partial; Form 25 has full primary Gazette page comparison, Form 16B has targeted comparison with a recorded Rule 54 discrepancy, and full field-by-field page-image proof remains open for the other 37 active forms. This is not a promotion of M5 to complete.
+
+
+## Primary Gazette page-image verification batch — 31 December 2026
+
+The official English PDF of GN R.3397/2023, GG 48571, pp. 69–92, was opened from the source URL already recorded in \`GN_R3397_2023_FORM_SOURCE_INDEX.md\`. A field-by-field visual comparison was completed for 19 active form bodies: First Schedule Forms 1, 2A, 3, 7, 13, 14, 15, 16, 18, 19 and 20; Second Schedule Forms A, B, C, E, F, H, I and J. The 2023 Form 21 is superseded and is not counted as an active-form proof.
+
+The Gazette's printed page 75 (PDF page index 26), which carries the continuation of Forms 8 and 11 and Form 12, repeatedly failed to render. Forms 8, 11 and 12 therefore remain open for full page-image comparison; their transcriptions and models are not promoted to source-proof complete on the strength of adjacent pages.
+
+The current Form 21 was separately checked against GN R.5560/2024, GG 51627, pp. 24–26, using the official PDF URL recorded in \`FORM_21_CURRENT_2024.md\`. The image confirms the 10% deposit by cash or electronic funds transfer (the bank-guaranteed-cheque wording is struck out), the R1,000 minimum bid, representative-principal disclosure and the 10-day conveyancer-request payment period. The guarantee-delivery period remains a blank to be completed in the conditions; the model correctly does not hard-code a prescribed number.
+
+The image check also confirmed that current First Schedule Form 2A (Rule 46A) requires the respondent's affidavit within **10 days** of service. The code already models 10 days; the schema matrix's earlier 15-day label was a documentation error and has been corrected. The 15-day period belongs to First Schedule Form 2(A), the separate notice-of-motion form under GN R.3/2016.
+
+**Current proof count:** 21 of 38 active forms have full field-by-field page-image comparison recorded (19 from GN R.3397/2023, current Form 21 from GN R.5560/2024, and the previously completed Form 25 comparison). The other 17 remain open: Forms 8, 11 and 12 because p. 75 was not renderable, and 14 forms from other instruments. Form 16B remains targeted rather than full; its Rule 54 contact-field discrepancy is still open. This is field-level visual proof, not a character-by-character collation.
