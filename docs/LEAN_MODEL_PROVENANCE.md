@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4274 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4285 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 318 |
+| lean/ScheduleFormCatalogue.lean | 329 |
 | **Total** | **4151** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
@@ -5720,3 +5720,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21a_cancellation_notice_rejects_missing_sale_date (L2733)
 - theorem form21a_cancellation_notice_rejects_missing_purchaser_service_details (L2737)
 **Proof boundary:** Form 20A checks parties, sheriff recipient, attached inventory, warrant/attachment statement, amount/costs, the printed 25-day further-conditions notice, execution-creditor preparation statement and sheriff signature/date. Form 21A checks the parties, property and auction date, judge-in-chambers cancellation/further-sale relief, attached sheriff report, sheriff particulars, and registrar/purchaser service details. These are form-completion checks; no conclusion is drawn that Rule 46 attachment or cancellation prerequisites are met.
+
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Form 21 — current sale conditions, GN R.5560/2024
+**Declarations:** 11  
+**Rule/source references:** [Current Form 21 transcription](../forms/FORM_21_CURRENT_2024.md) — GN R.5560/2024, GG 51627, effective 27 December 2024.
+- structure Form21CurrentSaleConditions2024 (L2749)
+- def ValidForm21CurrentSaleConditions2024 (L2770)
+- def form21CurrentSaleConditionsCompleteFixture (L2790)
+- theorem form21_current_2024_accepts_permitted_deposit_and_filled_guarantee_period (L2810)
+- theorem form21_current_2024_rejects_deposit_other_than_ten_percent (L2813)
+- theorem form21_current_2024_rejects_superseded_bank_guaranteed_cheque_only_method (L2817)
+- theorem form21_current_2024_requires_principal_disclosure_for_representative (L2822)
+- theorem form21_current_2024_accepts_disclosed_representative_principal (L2826)
+- theorem form21_current_2024_rejects_unfilled_guarantee_period (L2832)
+- theorem form21_current_2024_requires_ten_day_conveyancer_charge_period (L2836)
+- theorem form21_current_2024_rejects_minimum_bid_below_one_thousand_rands (L2841)
+**Proof boundary:** models selected current-form conditions: cash/EFT deposit of 10% on sale day; minimum bid of R1,000; disclosure of principal for representative purchasers; a completed positive guarantee period with approved financial-institution guarantee; and the printed 10-day period for municipal/levy/transfer amounts after conveyancer request. The positive fixture uses one day only as an arbitrary witness to a completed blank; the Gazette does not prescribe a one-day guarantee period. Other Form 21 conditions remain outside this predicate and must not be inferred complete.
