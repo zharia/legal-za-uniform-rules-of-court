@@ -327,6 +327,12 @@ for theorem in (
     "form21_auction_to_registration_rejects_transfer_after_cancelled_unreauctioned_sale",
     "form21_auction_to_registration_accepts_transfer_after_reauction",
     "form21_auction_to_registration_accepts_conditional_occupation_and_eviction",
+    "form21_auction_to_registration_accepts_chronology_and_evidence_log",
+    "form21_auction_to_registration_rejects_notice_after_cancellation",
+    "form21_auction_to_registration_rejects_reauction_before_cancellation",
+    "form21_auction_to_registration_rejects_transfer_before_reauction",
+    "form21_auction_to_registration_evidence_audit_rejects_missing_reference",
+    "form21_auction_to_registration_legal_chronology_is_separate_from_evidence_audit",
     "form17_typed_schema_accepts_complete_defended_notice",
     "form17_typed_schema_rejects_missing_applicant_identity",
     "form17_typed_schema_rejects_empty_orders_sought",
@@ -487,9 +493,11 @@ for theorem in (
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
-for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "rule27FormDeadlineCondonationGrantedFixture", "rule27FormDeadlineCondonationWithoutGoodCauseFixture", "Form17Rule43LateReplyCondonationRouteCompliant", "Form26Rule70LateOppositionCondonationRouteCompliant", "rule26BarRule27LateExtensionFixture", "rule26BarRule27ApplicationOnlyFixture", "Rule26BarRule27ReliefCompliant", "Rule26BarLiftedByRule27Relief", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline", "ValidRule54Form16BContactSupplement2026", "Rule54Form16BTypedContactAlignmentCompliant"):
+for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "rule27FormDeadlineCondonationGrantedFixture", "rule27FormDeadlineCondonationWithoutGoodCauseFixture", "Form17Rule43LateReplyCondonationRouteCompliant", "Form26Rule70LateOppositionCondonationRouteCompliant", "rule26BarRule27LateExtensionFixture", "rule26BarRule27ApplicationOnlyFixture", "Rule26BarRule27ReliefCompliant", "Rule26BarLiftedByRule27Relief", "Form21AuctionToRegistrationEvent2024", "Form21AuctionToRegistrationEventRecord2024", "Form21GregorianDateBefore", "Form21FindAuctionEventRecord", "Form21AuctionEventOccursBefore", "Form21AuctionEventEvidenceAuditComplete", "ValidForm21AuctionToRegistrationChronology2024", "Form21AuctionToRegistrationAuditComplete", "form21CancelledReauctionedWorkflowFixture", "form21SheriffReportEventFixture", "form21PurchaserNoticeEventFixture", "form21JudgeCancellationEventFixture", "form21PropertyReauctionEventFixture", "form21TransferRegisteredEventFixture", "form21CancelledReauctionEventRecordsFixture", "form21CancelledReauctionMissingEvidenceFixture", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline", "ValidRule54Form16BContactSupplement2026", "Rule54Form16BTypedContactAlignmentCompliant"):
     assert f"def {declaration}" in schedule_forms, f"missing integrated Schedule form predicate: {declaration}"
 assert "structure Form21AuctionToRegistrationWorkflow2024" in schedule_forms, "missing integrated Form 21 workflow record"
+assert "structure Form21AuctionToRegistrationEventRecord2024" in schedule_forms, "missing typed Form 21 event record"
+assert "def ValidForm21AuctionToRegistrationChronology2024" in schedule_forms, "missing Form 21 chronology predicate"
 assert "structure Form17TypedNoticeSchema2026" in schedule_forms, "missing typed Form 17 schema"
 assert "structure Form26TypedNoticeSchema2026" in schedule_forms, "missing typed Form 26 schema"
 assert "structure Rule54Form16BContactSupplement2026" in schedule_forms, "missing typed Rule 54/Form 16B contact supplement"
