@@ -2257,3 +2257,12 @@ The date resolver now passes the eight-module Lean build and unfinished-proof/ax
 - Rule 37: the cumulative minutes checklist accepts the complete record and rejects missing party signatures; judicial disclosure of settlement reaction without consent is invalid.
 
 **Disposition:** these tests strengthen represented predicates; they do not close the Rule clauses, source/version chain, date computation, remedies, or independent review. Rules 35–37 remain **Partial**. No milestone is advanced to Complete.
+
+
+## M2 — Rule 36–37 deadline boundary evidence — 31 December 2026
+
+Six date-level examples now exercise Rule 36's 15-court-day medical-examination notice and five-court-day objection, plus Rule 37's ten-court-day plaintiff notice and thirty-court-day defendant fallback after the plaintiff period expires. The Easter/April 2026 examples include Good Friday, Family Day and Freedom Day; a one-court-day-short Rule 36 notice is rejected. Exact expected expiries are recorded in `FORMALISATION_PROGRESS.md`.
+
+The initial `decide` evaluations exhausted Lean's deterministic heartbeat limit. Replacing them with `native_decide` resolved the evaluation issue; the full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1468](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53027388580), commit `88f8ae45b3fa376f63d1942a758993402cdf57c8`.
+
+**Remaining boundary:** these selected clocks do not close all Rule 36/37 timing. Expert notice/summary, medical-record/report, joint-minute, plan/photo, discovery-after-trial-notice, party-preparation-list, minute-filing and backward conference cut-offs still need dedicated boundary fixtures and source/version reconciliation. Both Rules remain **Partial**.
