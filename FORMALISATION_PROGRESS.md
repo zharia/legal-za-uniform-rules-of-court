@@ -4765,3 +4765,12 @@ The batch exposed a substantive overconstraint in Rule 34A: the confidentiality 
 The one-fixture provenance update and exact 4,454-declaration inventory passed in [Pages run #2923](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53030356256), commit `54964735616c0219a930052dcf5e3e3b078be754`.
 
 Rules 34 and 34A remain Partial: exact date arithmetic for the 15/10/5-day Rule 34 periods, full discretion/remedy analysis, all Rule 34A adjustment pathways, amendment/source-version proof and independent review remain open.
+
+
+## M2 — Rule 34 acceptance, performance and costs-notice dates — 31 December 2026
+
+Added date regressions for the existing Rule 34 acceptance, performance and enforcement-notice resolvers, plus a new five-court-day costs-reconsideration notice resolver under subrule (12). Tests verify 15 court days after receipt of an offer notice (2 April → 28 April 2026), rejection one court day short, ten court days after acceptance notice (2 April → 20 April), five court days after enforcement notice (2 April → 13 April), and five court days after a costs judgment (2 April → 13 April).
+
+The first implementation duplicated pre-existing acceptance/performance/enforcement resolvers; inspection identified the existing canonical functions. The redundant definitions were removed, the original performance resolver was restored before its existing theorem use, and only the missing Rule 34(12) date resolver was added. The corrected full eight-module Lean build passed in [run #1478](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53031282864), commit `2a5aac7bcab39cde1b9a3d1b4ba7f581782a9703`. Exact 4,456-declaration provenance and site checks passed in [Pages run #2928](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53031351262), provenance commit `cc80a811a25ddd2695699154a55086ebd17637c8`.
+
+Rule 34 remains Partial pending remaining costs/discretion and Rule 34(14) application variants, source/version proof and independent review. Rule 34A remains Partial pending remaining means/discretion and final-adjustment pathways, source/version proof and independent review.
