@@ -127,6 +127,8 @@ assert set(matrix_rows) == expected_matrix_forms, (
 assert sum(schedule == "First" for schedule, _ in matrix_rows) == 29
 assert sum(schedule == "Second" for schedule, _ in matrix_rows) == 9
 
+# Page-image proof is a separate evidence dimension from legal/schema closure:
+# Form 16B is visually checked in full while its Rule 54 contact-field mismatch remains open.
 proof_complete = [
     line for line in form_matrix.splitlines()
     if re.match(r"^\|\s*(First|Second)\s*\|", line)
