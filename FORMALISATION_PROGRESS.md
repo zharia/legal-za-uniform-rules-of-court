@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Rule 26 bar / Rule 27 remedial integration batch
+
+Added eight Lean declarations in ScheduleFormCatalogue.lean. The new bridge joins an existing Rule 26 automatic-bar fact to the two distinct Rule 27 routes: (1) a post-expiry extension/abridgement with an actual expiry-consequence recall/variation/cancellation order, and (2) an actual Rule 27(3) condonation order supported by identified non-compliance and good cause. Four regressions prove both valid relief routes and reject an application without an order and condonation without good cause. The model does not invent an automatic bar-removal effect or decide judicial discretion.
+
+Implementation commit: 88f4be7022be99174691558b20e13feb0b0b7b8b. Full Lean and Pages validation is pending. Rule 26 and Rule 27 remain Partial for their other open source/version, agreed-period, adversarial and practitioner-review gates.
+
+
 ## 1 January 2027 — Form 17/Form 26 Rule 27(3) condonation bridge batch
 
 Added eight Lean declarations to lean/ScheduleFormCatalogue.lean: two Rule 27 condonation fixtures, two form-specific late-response bridge predicates, and four positive/negative regressions. A late Form 17 respondent reply and a late Form 26 taxation opposition are not treated as automatically cured; each requires actual Rule 27(3) condonation, identified non-compliance and good cause. The positive fixture intentionally has no application notice, reflecting that Rule 27(3) does not state Rule 27(1)'s notice gateway. Negative witnesses reject purported condonation without good cause.
