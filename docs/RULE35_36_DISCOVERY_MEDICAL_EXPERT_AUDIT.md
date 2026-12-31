@@ -13,10 +13,13 @@ The regression batch adds positive/negative examples for the discovery affidavit
 
 The existing models cover medical-examination notice and expenses, five-day objections and alternatives, deemed agreement, judge determination of disputes, second/final examination, death-claimant examination, property inspection and ten-day availability, medical reports and records, expert notice/summary timing, joint expert minutes, and plan/photograph admission.
 
-Two gaps have been corrected in the canonical predicates:
+Four semantic corrections have now been made in the canonical predicates:
 - Rule 36(8)(b): a complete copy of a medical report must be furnished immediately when another party requests it. The model now has a request trigger and a conditional furnishing duty.
 - Rule 36(4): medical records are to be made available within ten days only insofar as the claimant is able to do so. The model now makes ability an explicit condition instead of imposing an unconditional duty.
 - Rule 36(10)(a): the plan/diagram/model/photograph route now requires the notice within 60 days after close of pleadings, an offer of inspection and a ten-day admission request before the failure-to-admit consequence can make the item receivable on mere production.
+- Rule 35(1): the discovery scope now represents the rule's inclusive reach to matters whether or not they arise between the demanding and disclosing parties. A particular demand need not concern a non-party issue; the old field name and mandatory interpretation obscured that distinction.
+- Rule 36(9): expert disclosure conditions are now conditional on a party intending to call an expert, with leave of court or consent of all parties represented as an express alternative. The previous predicate incorrectly imposed conference and expert-summary obligations even where no expert was to be called, and failed to model the statutory exception.
+- Rule 36(9A): the joint-minute deadline is triggered by experts being in the same area of expertise, not by whether a single joint expert was considered. The endeavour to appoint a single joint expert is represented as a separate party obligation.
 
 The new Rule 36 witnesses exercise copy-on-request, ability-conditioned medical records, the corrected plan/photograph gateway, second/final examination, death-claimant examination, property-inspection ten-day cap, and separate plaintiff/defendant expert disclosure periods even when both parties intend to call experts.
 
@@ -25,3 +28,7 @@ The new Rule 36 witnesses exercise copy-on-request, ability-conditioned medical 
 The Rule 35–36 batch is committed in lean/RuleSpecificModels.lean and is awaiting integrated Lean build. The Rule 36 semantic corrections are in the same batch. Rules 35–36 remain Partial.
 
 Remaining work includes exhaustive clause-by-clause negative witnesses for every Rule 35/36 route, complete Rule 35(5) RAF/cessionary route coverage, Rule 36 expense/treatment and single-joint-expert exceptions, all calendar boundary and invalid-date cases, source/version proof and independent review. No Rule is promoted to Complete.
+
+## 31 December 2026 — Rule 35/36 semantic refinement batch
+
+The canonical Rule 35 discovery scope field has been renamed to express the inclusive "whether or not" reach of subrule (1), rather than implying that every discovery demand must concern a matter outside the relationship between the two parties. Rule 36(9) now vacuously passes where neither party intends to call an expert, and permits the express leave/consent exception instead of requiring ordinary notice and summary conditions. The expert deadline theorem now explicitly assumes the exception is absent. Rule 36(9A)'s joint-minute deadline now follows the shared-area-of-expertise trigger; the single-joint-expert endeavour is independently represented. Six positive/negative regression examples cover these semantic boundaries. Code commits: `ada5f62dfac4a2b9ec1139f8d49691705af2f4a1` and `04a3e9ba0dbe019c2c440240a3203ae30eeaa3a8`. Lean validation pending.
