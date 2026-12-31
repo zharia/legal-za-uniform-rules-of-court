@@ -2,12 +2,12 @@
 
 ## 1 January 2027 — Form 17/Form 26 Rule 27(3) condonation bridge batch
 
-Implementation commit 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720 adds eight declarations. Form 17 late replies and Form 26 late opposition notices are connected to the Rule 27(3) condonation gateway. The route requires an actual court condonation, identified non-compliance and good cause; a late response is not treated as automatically cured. The positive fixture intentionally omits an application notice because Rule 27(3) does not import Rule 27(1)'s notice requirement. Negative fixtures reject condonation without good cause. Validation is pending. This does not integrate Rule 27 with Rule 26's automatic-bar state; Rule 27 and M5 remain Partial.
+Implementation commit 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720 adds eight declarations. Form 17 late replies and Form 26 late opposition notices are connected to the Rule 27(3) condonation gateway. The route requires an actual court condonation, identified non-compliance and good cause; a late response is not treated as automatically cured. The positive fixture intentionally omits an application notice because Rule 27(3) does not import Rule 27(1)'s notice requirement. Negative fixtures reject condonation without good cause. This batch passed Lean #1537 and Pages #3126. The separate Rule 26 automatic-bar state is now integrated with Rule 27(2)/(3) in the later eight-declaration batch, validated in Lean #1543 and Pages #3144. Rule 27 and M5 remain Partial for their remaining term/order, source/version and independent-review work.
 
 
 ## 1 January 2027 — Rule 54 / Form 16B typed contact supplement batch
 
-Commit `7495c75059919f356754aa102e456c937c440cb7` adds a separate typed companion contact record and seven positive/negative checks. It requires DPP name/contact values always and audiovisual-coordinator name/contact values when the court authorises audiovisual testimony. The Gazette Form 16B is not modified. This does not determine whether the supplement is legally sufficient or whether formal correction is required. Lean run #1531 and Pages/provenance run #3102 were pending at this checkpoint.
+Commit `7495c75059919f356754aa102e456c937c440cb7` adds a separate typed companion contact record and seven positive/negative checks. It requires DPP name/contact values always and audiovisual-coordinator name/contact values when the court authorises audiovisual testimony. The Gazette Form 16B is not modified. A later proof audit corrected the negative theorem statements to assert invalidity, not validity of missing-contact records. The corrected eight-module Lean build passed in #1535 and Pages/source-consistency/browser checks passed in #3123. This does not determine whether the supplement is legally sufficient or whether formal correction is required; the Rule 54 legal discrepancy remains open.
 
 
 ## 1 January 2027 — Form 17 and Form 26 typed schema tranche
@@ -24,14 +24,14 @@ Commit `b81e887b51babde5cdad1c356cbddd2bfa68d415` adds a compositional Form 21 w
 
 Implementation commit `381ea76ca3b9ac246136bf1410cf6f8d06466983` adds nine declarations to `lean/ScheduleFormCatalogue.lean`. The Form 17 bridge ties the conditional defended-reply route to the Rule 43 ten-court-day deadline resolver and explicitly preserves the no-defence route. The Form 26 bridge composes the sequential Form 26 periods with Rule 70(3B)–(4) notice requirements and the Rule 70(3C) seasonal set-down exception. Positive/negative fixtures cover a valid opposed route, premature unopposed taxation, an unexcepted seasonal date and written consent in the seasonal period. Lean run #1520 exposed two date proofs that attempted to unfold the shared resolver; these were rewritten to reuse the already-proved Rule 43 date theorem. Pages runs #3073–#3076 exposed stale provenance and declaration-kind coverage assertions; both were corrected. The final eight-module Lean build and unfinished-proof/axiom guard passed in [run #1521](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53050687593), and provenance/legal-coverage/site/browser checks passed in [Pages run #3077](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53050782571). **This batch is validated; the forms and M5 remain Partial.**
 
-Form 17 and Form 26 remain Partial. Remaining work includes full field schemas, extension/condonation and court-variation routes, exhaustive governing-Rule traceability, source/version proof and independent review. The Form D source/image gap and Form 16B Rule 54 discrepancy remain separate blockers.
+Form 17 and Form 26 remain Partial. Their typed fields, date resolvers, Rule 43/Rule 70 workflow bridges and Rule 27(3) late-response condonation routes are now implemented; full field schemas, form-specific Rule 27(1)/(2) extension/expiry-consequence routes, court-variation routes, exhaustive governing-Rule traceability, source/version proof and independent review remain. The Form D source/image gap and Form 16B Rule 54 discrepancy remain separate blockers.
 
 
 **Latest validated Lean code head:** 337fcd1e0e2c950230004937c1942d98bf4ae725; the full eight-module build and unfinished-proof/axiom guard passed in [run #1543](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231780). This includes the Form 17/Rule 43 and Form 26/Rule 70 workflows, Form 17/Form 26 Rule 27(3) condonation bridges, the Rule 26 automatic-bar/Rule 27(2)/(3) remedial bridge, and the integrated Form 21 auction-to-registration composition.
 
 **Latest completed Pages/source-consistency check:** [run #3144 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231767), including the 4,580-declaration inventory, exact line provenance, source/coverage consistency and browser acceptance checks.
 
-**Live declaration inventory:** 4,511 declarations across eight Lean modules and 397 module/section groups, all 397 source-linked. This is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4,580 declarations across eight Lean modules and 403 module/section groups, all 403 source-linked. This is traceability metadata, not proof of legal completeness.
 
 
 
