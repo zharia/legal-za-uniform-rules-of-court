@@ -4667,7 +4667,7 @@ The later source-audit pass completed full field-by-field visual comparison of c
 - Added a distinct no-defence branch: it does not require a reply where the respondent does not intend to defend.
 - Added ten declarations, including seven positive/negative witnesses, and registered them in the provenance inventory.
 - The model does not calculate the deadline from the service date, determine substantive sufficiency of the defence, or model an extension/condonation. Form 17 remains short of full schema/workflow and page-image proof.
-- Lean and Pages validation are pending.
+- The eight-module Lean build and unfinished-proof/axiom guard passed in [run #1458](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022157123). Provenance and site checks passed in [Pages run #2854](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022326716). Form 17 remains Partial because the source-image proof, service-date calculation, extension/condonation and substantive defence sufficiency remain open.
 
 
 ## M5 — First Schedule Form 26 sequential taxation windows — 31 December 2026
