@@ -995,10 +995,8 @@ theorem department_portal_audit_identifies_current_form_twenty_one_version :
 These 14 identifiers have working text transcriptions in
 forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md. Form 25 is now checked against the
 primary GN R.518/2009 Gazette scan (GG 32208, pp. 64–65); the form and
-acknowledgement headings were corrected to section 309C(9). Form D's working
-text is from a SAFLII-hosted form reproduction; the Department-linked 4 July
-2025 consolidation lists the title but omits the body. Authoritative body and
-current-use verification remain open. The portal copies of Forms
+acknowledgement headings were corrected to section 309C(9). Form D's working text is from a SAFLII-hosted reproduction;
+the Department-linked consolidation lists the title but omits the body. The portal copies of Forms
 2, 2(A) and 17 are legacy versions. This list records text availability only.
 -/
 
@@ -3791,10 +3789,9 @@ theorem form8_alleged_partner_notice_rejects_missing_consequence_warning :
 /-! ## Second Schedule Form D — certificate of ownership and encumbrances
 
 The body is transcribed from a SAFLII-hosted reproduction. The Department-linked
-4 July 2025 consolidation lists the Form D title but does not reproduce its body.
-Authoritative body/current-use verification remains open. This is a document-
-completion predicate only; it does not establish that the old form remains
-suitable for present-day use or replace a current deeds-office search. -/
+4 July 2025 consolidation lists the Form D title but omits its body. Authoritative
+body/current-use verification remains open. This is a document-completion
+predicate only; it does not establish current suitability or replace a current deeds-office search. -/
 
 structure SecondScheduleFormDOwnershipCertificate2026 where
   saleInExecutionAndCaseIdentityCompleted : Bool
