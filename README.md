@@ -590,3 +590,8 @@ A regression exposed a substantive contradiction in the first item 3 encoding: i
 
 
 **Form-source checkpoint (31 December 2026):** field-by-field visual comparison is now recorded for 21 of 38 active forms. The remaining 17 are identified in the [form schema/evidence matrix](docs/FORM_SCHEMA_COMPLETION_MATRIX.md). The Gazette image check corrected a documentation error: Rule 46A Form 2A has a 10-day respondent-affidavit period; the separate Form 2(A) notice-of-motion form has 15 days.
+
+
+## Current completion checkpoint — 31 December 2026
+
+The latest form implementation batches add executable workflows for Form 21's discretionary remedies and typed financial fields, Form 17's conditional Rule 43 reply, and Form 26's sequential inspection/opposition periods. Their eight-module Lean builds passed in runs [#1456](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53021008618)–[#1459](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022507745); provenance, legal coverage, site and browser checks passed in [Pages #2861](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53022640436). The provenance inventory is 4,431 declarations across eight modules. **M5 remains Partial:** 17 active forms still need full page-image comparison, Form 16B's Rule 54 contact-field discrepancy remains open, and full schemas/workflows plus independent legal review remain outstanding. See the [form evidence matrix](docs/FORM_SCHEMA_COMPLETION_MATRIX.md) and [completion boundary](docs/OUTSTANDING_COMPLETION_BOUNDARY.md).
