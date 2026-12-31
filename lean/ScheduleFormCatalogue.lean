@@ -3987,6 +3987,206 @@ theorem form21_typed_financial_terms_rejects_invalid_occupation_start_date :
           ({ year := 2026, month := 2, day := 30 } : GregorianDate) } = false := by decide
 
 
+
+/-! ## Form 21 — occupation, transfer, insurance and title event safeguards
+
+These conditions are distinct from the typed monetary schema. The predicates
+below model the prerequisites for possession/transfer and the conditional
+insurance route, while preserving the sheriff's discretionary power to insure.
+-/
+
+inductive Form21TitleDescriptionBasis2024
+  | titleDeedAndDiagram
+  | sectionalPlan
+  deriving DecidableEq, Repr
+
+structure Form21TransferInsuranceTitleTerms2024 where
+  purchaserTakesPossession : Bool
+  conditionsOfSaleSigned : Bool
+  depositPaid : Bool
+  balanceSecuredUnderCondition7b : Bool
+  riskAndProfitAllocatedToPurchaserOnPossession : Bool
+  noPersonalOrVacantOccupationWarrantyAcknowledged : Bool
+  wholePurchasePricePaid : Bool
+  condition7Complied : Bool
+  condition9Complied : Bool
+  transferPassed : Bool
+  sheriffDemandsImprovementsInsurance : Bool
+  improvementsFullValueSpecified : Bool
+  purchaserInsuresImprovements : Bool
+  proofOfInsuranceGivenToSheriff : Bool
+  insurancePolicyKeptInForceUntilTransfer : Bool
+  purchaserFailedToInsureAsDemanded : Bool
+  sheriffEffectsInsurance : Bool
+  insuranceCostChargedToPurchaser : Bool
+  titleDescriptionBasis : Option Form21TitleDescriptionBasis2024
+  servitudesAndEstablishmentConditionsIncluded : Bool
+  noDeficiencyLiabilityDisclaimerIncluded : Bool
+  deriving DecidableEq, Repr
+
+def ValidForm21TransferInsuranceTitleTerms2024
+    (a : Form21TransferInsuranceTitleTerms2024) : Bool :=
+  (!a.purchaserTakesPossession ||
+    (a.conditionsOfSaleSigned && a.depositPaid &&
+      a.balanceSecuredUnderCondition7b &&
+      a.riskAndProfitAllocatedToPurchaserOnPossession)) &&
+  a.noPersonalOrVacantOccupationWarrantyAcknowledged &&
+  (!a.transferPassed ||
+    (a.condition9Complied &&
+      (a.wholePurchasePricePaid || a.condition7Complied))) &&
+  (!a.sheriffDemandsImprovementsInsurance ||
+    a.improvementsFullValueSpecified) &&
+  (!a.purchaserInsuresImprovements ||
+    (a.sheriffDemandsImprovementsInsurance &&
+      a.proofOfInsuranceGivenToSheriff &&
+      a.insurancePolicyKeptInForceUntilTransfer)) &&
+  (!a.sheriffEffectsInsurance ||
+    (a.sheriffDemandsImprovementsInsurance &&
+      a.purchaserFailedToInsureAsDemanded &&
+      a.insuranceCostChargedToPurchaser)) &&
+  (!a.insuranceCostChargedToPurchaser || a.sheriffEffectsInsurance) &&
+  a.titleDescriptionBasis.isSome &&
+  a.servitudesAndEstablishmentConditionsIncluded &&
+  a.noDeficiencyLiabilityDisclaimerIncluded
+
+def form21TransferInsuranceTitleTermsCompleteFixture :
+    Form21TransferInsuranceTitleTerms2024 :=
+  { purchaserTakesPossession := false
+    conditionsOfSaleSigned := true
+    depositPaid := true
+    balanceSecuredUnderCondition7b := true
+    riskAndProfitAllocatedToPurchaserOnPossession := false
+    noPersonalOrVacantOccupationWarrantyAcknowledged := true
+    wholePurchasePricePaid := false
+    condition7Complied := true
+    condition9Complied := true
+    transferPassed := true
+    sheriffDemandsImprovementsInsurance := false
+    improvementsFullValueSpecified := false
+    purchaserInsuresImprovements := false
+    proofOfInsuranceGivenToSheriff := false
+    insurancePolicyKeptInForceUntilTransfer := false
+    purchaserFailedToInsureAsDemanded := false
+    sheriffEffectsInsurance := false
+    insuranceCostChargedToPurchaser := false
+    titleDescriptionBasis := some .titleDeedAndDiagram
+    servitudesAndEstablishmentConditionsIncluded := true
+    noDeficiencyLiabilityDisclaimerIncluded := true }
+
+theorem form21_transfer_insurance_title_accepts_complete_terms :
+    ValidForm21TransferInsuranceTitleTerms2024
+      form21TransferInsuranceTitleTermsCompleteFixture = true := by decide
+
+theorem form21_possession_requires_signed_conditions :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        purchaserTakesPossession := true
+        conditionsOfSaleSigned := false
+        riskAndProfitAllocatedToPurchaserOnPossession := true } = false := by decide
+
+theorem form21_possession_requires_deposit_and_balance_security :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        purchaserTakesPossession := true
+        depositPaid := false
+        riskAndProfitAllocatedToPurchaserOnPossession := true } = false := by decide
+
+theorem form21_possession_requires_balance_security :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        purchaserTakesPossession := true
+        balanceSecuredUnderCondition7b := false
+        riskAndProfitAllocatedToPurchaserOnPossession := true } = false := by decide
+
+theorem form21_possession_transfers_risk_and_profit_to_purchaser :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        purchaserTakesPossession := true
+        riskAndProfitAllocatedToPurchaserOnPossession := true } = true := by decide
+
+theorem form21_transfer_requires_condition9_compliance :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        condition9Complied := false } = false := by decide
+
+theorem form21_transfer_requires_full_payment_or_conditions7_and9 :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        wholePurchasePricePaid := false
+        condition7Complied := false } = false := by decide
+
+theorem form21_transfer_after_full_payment_uses_condition9_route :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        wholePurchasePricePaid := true
+        condition7Complied := false } = true := by decide
+
+theorem form21_sheriff_insurance_demand_requires_full_value :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        sheriffDemandsImprovementsInsurance := true
+        improvementsFullValueSpecified := false } = false := by decide
+
+theorem form21_purchaser_insurance_requires_proof_and_continuity :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        sheriffDemandsImprovementsInsurance := true
+        improvementsFullValueSpecified := true
+        purchaserInsuresImprovements := true
+        proofOfInsuranceGivenToSheriff := false
+        insurancePolicyKeptInForceUntilTransfer := true } = false := by decide
+
+theorem form21_purchaser_insurance_accepts_proof_and_continuity :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        sheriffDemandsImprovementsInsurance := true
+        improvementsFullValueSpecified := true
+        purchaserInsuresImprovements := true
+        proofOfInsuranceGivenToSheriff := true
+        insurancePolicyKeptInForceUntilTransfer := true } = true := by decide
+
+theorem form21_sheriff_may_insure_after_purchaser_failure :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        sheriffDemandsImprovementsInsurance := true
+        improvementsFullValueSpecified := true
+        purchaserFailedToInsureAsDemanded := true
+        sheriffEffectsInsurance := true
+        insuranceCostChargedToPurchaser := true } = true := by decide
+
+theorem form21_sheriff_insurance_requires_purchaser_failure :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        sheriffDemandsImprovementsInsurance := true
+        improvementsFullValueSpecified := true
+        sheriffEffectsInsurance := true
+        insuranceCostChargedToPurchaser := true } = false := by decide
+
+theorem form21_insurance_cost_is_for_purchaser_when_sheriff_insures :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        sheriffDemandsImprovementsInsurance := true
+        improvementsFullValueSpecified := true
+        purchaserFailedToInsureAsDemanded := true
+        sheriffEffectsInsurance := true
+        insuranceCostChargedToPurchaser := true } = true := by decide
+
+theorem form21_title_terms_require_title_deed_or_sectional_plan_basis :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        titleDescriptionBasis := none } = false := by decide
+
+theorem form21_title_terms_require_servitudes_and_establishment_conditions :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        servitudesAndEstablishmentConditionsIncluded := false } = false := by decide
+
+theorem form21_title_terms_require_no_deficiency_disclaimer :
+    ValidForm21TransferInsuranceTitleTerms2024
+      { form21TransferInsuranceTitleTermsCompleteFixture with
+        noDeficiencyLiabilityDisclaimerIncluded := false } = false := by decide
+
+
 /-! ## First Schedule Form 17 — Rule 43 notice and conditional respondent reply
 
 The model distinguishes the always-present notice/annexure particulars from the
