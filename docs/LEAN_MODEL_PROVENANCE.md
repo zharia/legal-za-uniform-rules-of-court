@@ -8,15 +8,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 |---|---:|
 | lean/SouthAfricanUniformRules.lean | 254 |
 | lean/ProceduralFramework.lean | 280 |
-| lean/RuleSpecificModels.lean | 2463 |
+| lean/RuleSpecificModels.lean | 2466 |
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
-| lean/RuleSpecificModels.lean | 2466 |
+| lean/CriminalAndTariffModels.lean | 196 |
 | lean/ScheduleFormCatalogue.lean | 195 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4110** |
-## Declaration-by-declaration inventory
 | **Total** | **4113** |
+## Declaration-by-declaration inventory
+### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
 **Rule/source references:** Cross-cutting framework or catalogue section; exact paragraph-level provenance remains open.
 - inductive RuleId (L16)
@@ -2993,7 +2993,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_dissolution_does_not_terminate_proceedings (L7989)
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
-**Declarations:** 128
+**Declarations:** 131
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 - def rule20DeclarationDeadlineSpecification (L8001)
 - def Rule20DeclarationDateTimely (L8005)
