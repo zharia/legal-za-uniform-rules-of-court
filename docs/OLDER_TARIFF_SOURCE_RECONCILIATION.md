@@ -21,6 +21,8 @@
 
 The original five notices must still be retrieved for impact proof.
 
+**Rule 70(10) interval refinement:** GN R.2164/1987 is no longer an unresolved primary-source interval. Its Gazette 10958 p. 34, clause 42, verifies a 35% uplift excluding Section I, effective 2 November 1987 under clause 43(2). The Rule 70 historical model now separates 13 September 1985–1 November 1987 (still unknown pending GN R.2094/1985) from 2 November 1987–9 March 1989 (verified 35%, Section I excluded). Do not describe the entire 1985–1989 interval as unknown.
+
 **Independent later recital:** [GN R.6753/2025, Government Gazette 53572, 24 October 2025](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf#page=1) and [GN R.5560/2024, Government Gazette 51627, 22 November 2024](https://justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf#page=1). These recitals corroborate the amendment-chain identities/dates but do not replace the five original instruments.
 
 ## GN R.3553/1969 — more detailed impact evidence, original Gazette still outstanding
