@@ -77,9 +77,9 @@ Completed full page-image comparison of First Schedule Forms 2B and 2C against t
 > **Active deadline and execution plan:** complete a repository-backed candidate within the next 24 hours. The canonical work sequence, definition of done, validation gates and deliverables are in [docs/ONE_DAY_COMPLETION_PLAN.md](docs/ONE_DAY_COMPLETION_PLAN.md). The previous multi-month estimate is superseded. Work remains batched across Rule families; declaration counts do not establish completion.
 
 
-**Latest validated Lean code head:** `4bfa0ba23ac806721c08f0450a9e8bca4e8ee050`; [full eight-module Lean build and unfinished-proof/axiom guard passed in run #1528](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053209913). This includes the Form 17/Rule 43 and Form 26/Rule 70 integrated workflows, typed Form 17/26 schemas and reply-date boundary tests, and the Form 21 auction-to-registration composition across seven existing sale, event, financial and transfer models.
-**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #3097](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53053275652), with the 4,552-declaration inventory, exact line provenance, legal-source/coverage consistency and browser acceptance.
-**Live declaration inventory:** 4,552 declarations across eight Lean modules and 400 module/section groups, all 400 source-linked. This is traceability metadata, not legal completeness evidence.
+**Latest validated Lean code head:** `337fcd1e0e2c950230004937c1942d98bf4ae725`; [full eight-module Lean build and unfinished-proof/axiom guard passed in run #1543](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231780). This includes the Form 17/Rule 43 and Form 26/Rule 70 workflows, Form 17/Form 26 Rule 27(3) condonation bridges, the Rule 26 automatic-bar/Rule 27(2)/(3) remedial bridge, and the Form 21 auction-to-registration composition across seven models.
+**Latest completed provenance/site validation:** [Pages/source-consistency/browser validation passed in run #3144](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53057231767), with the 4,580-declaration inventory, exact line provenance, legal-source/coverage consistency and browser acceptance.
+**Live declaration inventory:** 4,580 declarations across eight Lean modules and 403 module/section groups, all 403 source-linked. This is traceability metadata, not legal completeness evidence.
 
 
 ## Integrated implementation tranche
