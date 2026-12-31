@@ -4409,3 +4409,8 @@ The first build of the new date-level reasons-request model failed because it wa
 ## Rule 49 reasons-request fixture syntax repair — 31 December 2026
 
 The first post-ordering build (#1435) exposed four parser errors in nested Rule 27 condonation fixture records: multiple nested field assignments were not separated explicitly. Rewrote the nested record literals with explicit field separators; no predicate or legal premise changed. Repair commit: 8dd56efdcef751724e61a0dc65973b29b96bb7ee. Regenerated the exact provenance line map at 4,151 declarations in commit 9223bf6ee9c300a32a772316ae45281d6e034d01. Corrected Lean run #1436 passed in [run #53003688753](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003688753); Pages/provenance/source/browser validation passed in [run #53003725100](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100). The earlier failures remain recorded as failure history.
+
+
+## Milestone status reconciliation — 31 December 2026
+
+Reconciled the tracking table in docs/COMPLETION_MILESTONE_PLAN.md with the evidence already present in the repository. M5 (forms), M6 (amendments), M7 (Division/seat material) and M8 (ontology/integrated assurance) are now Partial rather than Not started: substantive inventories, transcriptions, source mappings and formalisation work exist, but their exit gates remain open. M0–M4 remain In progress; M9 has not been frozen; A1–A8 remain blocked behind the M9 candidate. This is a status correction, not a promotion of any milestone to Complete.
