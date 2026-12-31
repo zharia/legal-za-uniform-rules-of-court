@@ -2600,7 +2600,7 @@ structure Form20ImmovableAttachmentWritCompletion2026 where
   judgmentDebtAndCostsCompleted : Bool
   sheriffDistrictCompleted : Bool
   immovablePropertyDescriptionCompleted : Bool
-  Rule45ProceedsDirectionIncluded : Bool
+  rule45ProceedsDirectionIncluded : Bool
   dateRegistrarAndAttorneyDetailsCompleted : Bool
   deriving DecidableEq, Repr
 
@@ -2610,7 +2610,7 @@ def ValidForm20ImmovableAttachmentWritCompletion2026
   a.judgmentDebtAndCostsCompleted &&
   a.sheriffDistrictCompleted &&
   a.immovablePropertyDescriptionCompleted &&
-  a.Rule45ProceedsDirectionIncluded &&
+  a.rule45ProceedsDirectionIncluded &&
   a.dateRegistrarAndAttorneyDetailsCompleted
 
 def form20ImmovableAttachmentWritCompleteFixture : Form20ImmovableAttachmentWritCompletion2026 :=
@@ -2618,7 +2618,7 @@ def form20ImmovableAttachmentWritCompleteFixture : Form20ImmovableAttachmentWrit
     judgmentDebtAndCostsCompleted := true
     sheriffDistrictCompleted := true
     immovablePropertyDescriptionCompleted := true
-    Rule45ProceedsDirectionIncluded := true
+    rule45ProceedsDirectionIncluded := true
     dateRegistrarAndAttorneyDetailsCompleted := true }
 
 theorem form20_immovable_attachment_writ_accepts_complete_warrant :
