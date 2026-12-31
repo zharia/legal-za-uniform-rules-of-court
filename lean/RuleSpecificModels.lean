@@ -6131,6 +6131,80 @@ def ValidRule41AMediationElectionNotice2025
       n.noticesAreWithoutPrejudice ∧ n.noticesNotFiledWithRegistrar)) ∧
     (n.courtDispensesWithNoticeRequirements → n.urgentApplication)
 
+/-! Rule 41A(2): Form 27, service, reasons, without-prejudice status,
+    non-filing and the urgent-application dispensation are separate routes. -/
+
+example : ValidRule41AMediationElectionNotice2025
+    { newActionOrApplication := True
+      plaintiffOrApplicantNoticeServedWithInitiatingProcess := True
+      initiatingNoticeServedOnEachDefendantOrRespondent := True
+      plaintiffOrApplicantStatesAgreementOrOpposition := True
+      plaintiffNoticeSubstantiallyForm27 := True
+      plaintiffNoticeReasonsClearlyAndConciselyStated := True
+      defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit := True
+      defendantNoticeServedOnEachPlaintiffOrApplicantOrAttorney := True
+      defendantOrRespondentStatesAgreementOrOpposition := True
+      defendantNoticeSubstantiallyForm27 := True
+      defendantNoticeReasonsClearlyAndConciselyStated := True
+      urgentApplication := False
+      courtDispensesWithNoticeRequirements := False
+      noticesAreWithoutPrejudice := True
+      noticesNotFiledWithRegistrar := True } := by
+  simp [ValidRule41AMediationElectionNotice2025]
+
+example : ValidRule41AMediationElectionNotice2025
+    { newActionOrApplication := True
+      plaintiffOrApplicantNoticeServedWithInitiatingProcess := False
+      initiatingNoticeServedOnEachDefendantOrRespondent := False
+      plaintiffOrApplicantStatesAgreementOrOpposition := False
+      plaintiffNoticeSubstantiallyForm27 := False
+      plaintiffNoticeReasonsClearlyAndConciselyStated := False
+      defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit := False
+      defendantNoticeServedOnEachPlaintiffOrApplicantOrAttorney := False
+      defendantOrRespondentStatesAgreementOrOpposition := False
+      defendantNoticeSubstantiallyForm27 := False
+      defendantNoticeReasonsClearlyAndConciselyStated := False
+      urgentApplication := True
+      courtDispensesWithNoticeRequirements := True
+      noticesAreWithoutPrejudice := False
+      noticesNotFiledWithRegistrar := False } := by
+  simp [ValidRule41AMediationElectionNotice2025]
+
+example : ¬ ValidRule41AMediationElectionNotice2025
+    { newActionOrApplication := True
+      plaintiffOrApplicantNoticeServedWithInitiatingProcess := False
+      initiatingNoticeServedOnEachDefendantOrRespondent := True
+      plaintiffOrApplicantStatesAgreementOrOpposition := True
+      plaintiffNoticeSubstantiallyForm27 := False
+      plaintiffNoticeReasonsClearlyAndConciselyStated := True
+      defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit := True
+      defendantNoticeServedOnEachPlaintiffOrApplicantOrAttorney := True
+      defendantOrRespondentStatesAgreementOrOpposition := True
+      defendantNoticeSubstantiallyForm27 := True
+      defendantNoticeReasonsClearlyAndConciselyStated := True
+      urgentApplication := False
+      courtDispensesWithNoticeRequirements := False
+      noticesAreWithoutPrejudice := True
+      noticesNotFiledWithRegistrar := True } := by
+  simp [ValidRule41AMediationElectionNotice2025]
+
+example : ¬ ValidRule41AMediationElectionNotice2025
+    { newActionOrApplication := False
+      plaintiffOrApplicantNoticeServedWithInitiatingProcess := False
+      initiatingNoticeServedOnEachDefendantOrRespondent := False
+      plaintiffOrApplicantStatesAgreementOrOpposition := False
+      plaintiffNoticeSubstantiallyForm27 := False
+      plaintiffNoticeReasonsClearlyAndConciselyStated := False
+      defendantOrRespondentNoticeServedNoLaterThanPleaOrAnsweringAffidavit := False
+      defendantNoticeServedOnEachPlaintiffOrApplicantOrAttorney := False
+      defendantOrRespondentStatesAgreementOrOpposition := False
+      defendantNoticeSubstantiallyForm27 := False
+      defendantNoticeReasonsClearlyAndConciselyStated := False
+      urgentApplication := False
+      courtDispensesWithNoticeRequirements := True
+      noticesAreWithoutPrejudice := False
+      noticesNotFiledWithRegistrar := False } := by
+  simp [ValidRule41AMediationElectionNotice2025]
 
 
 /-! ## Rule 3 — registrar office hours, restricted filing windows and exceptions
@@ -24231,6 +24305,63 @@ def Rule40PractitionerConductCompliant
   (r.practitionersWithdrawSettleCompromiseOrDiscontinue →
     r.judgeGrantsLeaveForWithdrawalOrSettlementOrDiscontinuance)
 
+/-! Rule 40(1)–(2): integrated eligibility, continuation and financial-proof
+    boundary witnesses for the 8 July 2022 text. -/
+
+example : Rule40IndigentEligibilityCompliant
+    { rule40IndigentProcessDefault with
+      naturalPerson := True
+      seeksToBringOrDefendProceedings := True
+      doesNotQualifyForLegalAid := True } := by
+  simp [Rule40IndigentEligibilityCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40IndigentEligibilityCompliant
+    { rule40IndigentProcessDefault with
+      naturalPerson := True
+      seeksToBringOrDefendProceedings := True
+      doesNotQualifyForLegalAid := False } := by
+  simp [Rule40IndigentEligibilityCompliant, rule40IndigentProcessDefault]
+
+example : Rule40ContinuationApplicationCompliant2022
+    { rule40IndigentProcessDefault with
+      seeksToContinue := False } := by
+  simp [Rule40ContinuationApplicationCompliant2022, rule40IndigentProcessDefault]
+
+example : Rule40ContinuationApplicationCompliant2022
+    { rule40IndigentProcessDefault with
+      seeksToContinue := False } := by
+  simp [Rule40ContinuationApplicationCompliant2022, rule40IndigentProcessDefault]
+
+/-! Financial eligibility is strictly below R640,000 and separately requires
+    inability to provide that sum from earnings within a reasonable time. -/
+example : Rule40FinancialLodgementCompliant
+    { rule40IndigentProcessDefault with
+      proceedingsInstituted := True
+      affidavitLodgedWithRegistrar := True
+      affidavitSetsOutFullFinancialPosition := True
+      nonExemptPropertyValue := 639999
+      unableToProvideR640000FromEarningsWithinReasonableTime := True
+      attorneyAndAdvocateSignGratuitousStatement := True
+      practitionersActGratuitously := True
+      advocateIssuesProbabilisCausaCertificate := True
+      registrarIssuesProcessWithoutFee := True
+      registrarAcceptsDocumentsWithoutFee := True } := by
+  simp [Rule40FinancialLodgementCompliant, rule40IndigentProcessDefault]
+
+example : ¬ Rule40FinancialLodgementCompliant
+    { rule40IndigentProcessDefault with
+      proceedingsInstituted := True
+      affidavitLodgedWithRegistrar := True
+      affidavitSetsOutFullFinancialPosition := True
+      nonExemptPropertyValue := 640000
+      unableToProvideR640000FromEarningsWithinReasonableTime := True
+      attorneyAndAdvocateSignGratuitousStatement := True
+      practitionersActGratuitously := True
+      advocateIssuesProbabilisCausaCertificate := True
+      registrarIssuesProcessWithoutFee := True
+      registrarAcceptsDocumentsWithoutFee := True } := by
+  simp [Rule40FinancialLodgementCompliant, rule40IndigentProcessDefault]
+
 /-! ## Rule 41A — current mediation process after GN R.6230/2025 -/
 
 structure Rule41AMediationProcess2025 where
@@ -25405,6 +25536,36 @@ def Rule37AAdverseCostsOrderCompliant (c : Rule37AAdverseCosts) : Prop :=
 def Rule37ADeBonisPropriisCostsCompliant (c : Rule37AAdverseCosts) : Prop :=
   c.costsDeBonisPropriisAgainstRepresentativeOrOtherPerson →
     c.conductUnreasonablyFrustratesManagementObjectives
+
+/-! Rule 37A(12)(h) and (16): adverse-costs and de bonis propriis boundaries. -/
+
+example : Rule37AMayPenaliseNonCompliance
+    { partyFailsToAdhereToPrinciplesOrRequirements := True
+      adverseCostsPenaltyImposed := False
+      costsDeBonisPropriisAgainstRepresentativeOrOtherPerson := False
+      conductUnreasonablyFrustratesManagementObjectives := False } := by
+  simp [Rule37AMayPenaliseNonCompliance]
+
+example : ¬ Rule37AAdverseCostsOrderCompliant
+    { partyFailsToAdhereToPrinciplesOrRequirements := False
+      adverseCostsPenaltyImposed := True
+      costsDeBonisPropriisAgainstRepresentativeOrOtherPerson := False
+      conductUnreasonablyFrustratesManagementObjectives := False } := by
+  simp [Rule37AAdverseCostsOrderCompliant]
+
+example : Rule37ADeBonisPropriisCostsCompliant
+    { partyFailsToAdhereToPrinciplesOrRequirements := False
+      adverseCostsPenaltyImposed := False
+      costsDeBonisPropriisAgainstRepresentativeOrOtherPerson := True
+      conductUnreasonablyFrustratesManagementObjectives := True } := by
+  simp [Rule37ADeBonisPropriisCostsCompliant]
+
+example : ¬ Rule37ADeBonisPropriisCostsCompliant
+    { partyFailsToAdhereToPrinciplesOrRequirements := False
+      adverseCostsPenaltyImposed := False
+      costsDeBonisPropriisAgainstRepresentativeOrOtherPerson := True
+      conductUnreasonablyFrustratesManagementObjectives := False } := by
+  simp [Rule37ADeBonisPropriisCostsCompliant]
 
 
 end SouthAfricanUniformRules
