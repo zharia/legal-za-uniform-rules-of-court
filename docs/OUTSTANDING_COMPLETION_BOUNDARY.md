@@ -4,7 +4,7 @@
 
 **Latest completed Pages/source-consistency check:** [run #53004031693 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53003725100), including declaration provenance, legal-source/coverage consistency and browser acceptance checks, against the 4,151-declaration inventory.
 
-**Live declaration inventory:** 4383 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4382 declarations across eight Lean modules and 373 module/section groups, with 352 source-linked groups. This inventory is traceability metadata, not proof of legal completeness.
 
 
 
