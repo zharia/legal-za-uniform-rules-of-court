@@ -2241,3 +2241,8 @@ The eight-module Lean build and unfinished-proof/axiom guard passed in runs #145
 ## Form 26 deadline resolution — 31 December 2026
 
 The earlier boundary statement that Form 26 still lacked date-resolved deadline calculation is superseded. The current model applies Rule 1's default court-day unit to the unqualified ten-day periods and Rule 70(3B)(b)'s 16 December–15 January exclusion to both. The example receipt date 10 December 2026 resolves to inspection expiry 26 January 2027 and opposition expiry 9 February 2027. Weekend/public-holiday counting is delegated to the existing South African calendar engine. Court-ordered variation and condonation remain open. Lean verification of this latest change is pending.
+
+
+## Form 26 Rule 70(3B) deadline validation — 31 December 2026
+
+The date resolver now passes the eight-module Lean build and unfinished-proof/axiom guard in [run #1464](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53024642083). The example inspection and opposition expiries, Rule 1 court-day unit and Rule 70(3B)(b) year-end exclusion are kernel-checked. The provenance line-map correction has been committed; its final Pages validation is pending. The remaining Form 26 limitations are primary page-image proof, independent legal review, and any case-specific variation/condonation.
