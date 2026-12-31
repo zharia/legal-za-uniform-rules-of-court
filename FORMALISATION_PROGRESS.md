@@ -4272,3 +4272,8 @@ The follow-up Rule 31–32 cross-model assurance suite passed run #52983175196 f
 ## Rule 33–34A validation and signature correction — 31 December 2026
 
 The initial Rule 33/34A positive/negative batch passed Lean run #52983373067. Review identified a mixed-representation weakness in Rule 33(2)(a): the old disjunction between representative signatures and personal-party signatures could accept one missing category. The model now represents the two per-party obligations independently and requires both, with separate negative witnesses. The correction is committed in `413c7b2c6495a1b761e0ceaf1d2394db30fdadca` and `2472bf93edbfa72cab0b1a2b115d9965d2cf3a76`; integrated validation pending.
+
+
+## Rule 33 signature correction validation — 31 December 2026
+
+The mixed-representation signature correction passed Lean run #52983788596. The intermediate failed commit was due to two stale fixture field names, not a semantic/proof failure; both were migrated before the successful build. The Rule 33 special-case predicate now separately requires signatures for represented parties and personally represented parties. Rule 33/34A remain Partial.
