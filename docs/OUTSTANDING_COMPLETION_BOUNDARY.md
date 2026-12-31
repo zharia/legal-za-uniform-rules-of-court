@@ -2118,3 +2118,8 @@ Rule 25–26 cross-rule proof repair passed full Lean build #52980511364. The su
 ## Rules 30–32 regression checkpoint — 31 December 2026
 
 The integrated Rule 30–32 test batch is committed in `39fd36ef856a82172309012572a848cefcfc8a08`; full Lean build pending. It adds no named declarations, so the provenance inventory remains 4,128. Rule statuses remain Partial.
+
+
+## Rules 30–32 validation — 31 December 2026
+
+The integrated Rules 30/30A, 31 and 32 regression suite passed run #52982614936. Provenance line references were refreshed in `c9b4db491ee4579677904b00b21c19edf477d77d`; fresh Pages/source/browser validation pending. Rules remain Partial.
