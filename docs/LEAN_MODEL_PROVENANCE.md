@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4412 declarations across 386 module/section groups; 386 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4422 declarations across 386 module/section groups; 386 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -5896,3 +5896,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_typed_financial_terms_requires_interest_if_purchaser_delays_transfer (L3822)
 - theorem form21_typed_financial_terms_rejects_zero_guarantee_period (L3828)
 **Proof boundary:** amounts are represented in integer cents, the deposit percentage is explicitly ten, the blank guarantee period is a positive user-supplied value, and municipal/transfer costs are typed amounts. Association levies, occupational rental and purchaser-delay interest are conditional fields. Zero municipal balance is valid when no amount is due. The model does not impose an unstated rounding rule linking deposit cents to ten per cent of purchase-price cents, does not calculate the sheriff's commission from the source blank, and does not establish that the input amounts are factually correct.
+
+
+### lean/ScheduleFormCatalogue.lean — First Schedule Form 17 — Rule 43 notice and conditional respondent reply
+**Declarations:** 10  
+**Rule/source references:** [Current Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
+- structure Form17Rule43NoticeCompletion2026 (L3842)
+- def ValidForm17Rule43NoticeCompletion2026 (L3857)
+- def form17Rule43NoticeCompleteFixture (L3871)
+- theorem form17_rule43_notice_accepts_complete_notice_and_reply (L3885)
+- theorem form17_rule43_notice_rejects_wrong_ten_day_period (L3888)
+- theorem form17_rule43_reply_requires_filing_when_respondent_intends_to_defend (L3892)
+- theorem form17_rule43_reply_requires_rule6_service_address (L3896)
+- theorem form17_rule43_reply_requires_service_on_applicant_or_attorney (L3900)
+- theorem form17_rule43_reply_requires_admissions_denials_and_concise_defence (L3905)
+- theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_to_defend (L3910)
+**Proof boundary:** validates the notice's parties, orders sought, annexed applicant statement, printed ten-day period and date/attorney details. Where the respondent intends to defend, it requires a reply filed with the Registrar within ten days, a Rule 6(5)(b) service address, service on the applicant/attorney, admissions/denials and a concise defence. The no-defence branch does not demand a reply. The predicate does not calculate the deadline from a service date, determine whether a reply is legally sufficient on its merits, or model an extension/condonation.
