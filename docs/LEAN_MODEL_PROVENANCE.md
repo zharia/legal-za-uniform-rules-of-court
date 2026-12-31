@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 31 December 2026
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4383 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4382 declarations across 373 module/section groups; 352 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,9 +12,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 196 |
-| lean/ScheduleFormCatalogue.lean | 427 |
+| lean/ScheduleFormCatalogue.lean | 426 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4383** |
+| **Total** | **4382** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -5842,18 +5842,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 
 ### lean/ScheduleFormCatalogue.lean — Second Schedule Form D — ownership and encumbrances certificate
-**Declarations:** 11  
+**Declarations:** 10  
 **Rule/source references:** [Second Schedule Form D transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md) and the Department-hosted original Rules PDF cross-check recorded in [FORM_SOURCE_AUDIT.md](../forms/FORM_SOURCE_AUDIT.md).
 - structure SecondScheduleFormDOwnershipCertificate2026 (L3532)
-- def ValidSecondScheduleFormDOwnershipCertificate2026 (L3547)
-- def secondScheduleFormDOwnershipCertificateCompleteFixture (L3561)
-- theorem second_schedule_form_d_accepts_complete_ownership_certificate (L3575)
-- theorem second_schedule_form_d_rejects_missing_encumbrance_account (L3579)
-- theorem second_schedule_form_d_rejects_missing_deed_registration_details (L3612)
-- theorem second_schedule_form_d_rejects_missing_group_areas_status (L3617)
-**Proof boundary:** checks the sale/case identity, registrar/province, registered owner and farm, district/extent, deed number/date, encumbrances-or-none statement, Group Areas status, search fee and registrar date/signature. The encumbrance clause is conditional: where encumbrances exist, their details must be recorded; where none exist, an express no-encumbrances statement is required. Four additional positive/negative theorems test both branches. The historical source and current suitability are not independently established by this predicate; no current deeds-office search is modelled.
+- def ValidSecondScheduleFormDOwnershipCertificate2026 (L3546)
+- def secondScheduleFormDOwnershipCertificateCompleteFixture (L3559)
+- theorem second_schedule_form_d_accepts_complete_ownership_certificate (L3572)
+- theorem second_schedule_form_d_rejects_missing_encumbrance_account (L3576)
+- theorem second_schedule_form_d_rejects_missing_deed_registration_details (L3599)
+- theorem second_schedule_form_d_rejects_missing_group_areas_status (L3604)
+**Proof boundary:** checks the sale/case identity, registrar/province, registered owner and farm, district/extent, deed number/date, encumbrances-or-none statement, Group Areas status, search fee and registrar date/signature. The encumbrance clause is conditional: where encumbrances exist, their details must be recorded; where none exist, the form's standard “no encumbrances save and except the following” wording permits an empty exception list. Three additional positive/negative theorems test both branches without adding a separate “None” field not expressly required by the transcription. The historical source and current suitability are not independently established by this predicate; no current deeds-office search is modelled.
 
-- theorem second_schedule_form_d_accepts_express_no_encumbrances_statement (L3584)
-- theorem second_schedule_form_d_requires_details_when_encumbrances_exist (L3591)
-- theorem second_schedule_form_d_accepts_listed_encumbrances (L3598)
-- theorem second_schedule_form_d_rejects_encumbrances_without_account_or_none_statement (L3605)
+- theorem second_schedule_form_d_requires_details_when_encumbrances_exist (L3587)
+- theorem second_schedule_form_d_accepts_listed_encumbrances (L3593)
+- theorem second_schedule_form_d_accepts_no_encumbrances_without_separate_list (L3581)
