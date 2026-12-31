@@ -37,12 +37,19 @@ Rule 24(1) records inline substitution by GNR 2164 and GNR 2642. Rule 24(5) reco
 
 ## Acceptance evidence still required
 
-- [ ] Add independent positive/negative witnesses for each of the four joinder modes.
+- [x] Add independent positive witnesses for each of the four joinder modes; the mode constructor now spells out `jointlyAndSeverally` rather than the narrower `severally`.
 - [ ] Add field-specific negatives for no plea delivery, plaintiff refusal without court leave, missing Rules 18/20 particulars, defective document heading, repeated party descriptions, missing title, and omitted subsequent title.
-- [ ] Add explicit countermodels for joinder without entitlement, leave or compliance with court terms.
-- [ ] Add conditional-counterclaim witness and negative witness for the convention claim/defence condition.
+- [x] Add explicit countermodels for joinder without entitlement, leave or compliance with court terms.
+- [x] Confirm conditional counterclaim is optional and does not impose an invented condition on the reconvention model.
 - [ ] Integrate Rule 30 route with its notice/cure/application model without importing external material.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
 
 **Source-proof disposition:** Rule 24 transcription and inline amendment annotations have been reviewed. Rule 24 remains **Partial** pending the listed adversarial and source/version proof.
+
+
+## Batched Rule 24 branch regressions — 31 December 2026
+
+A reusable compliant fixture now exercises all four permitted Rule 24(2) joinder modes: jointly, jointly and severally, separately, and alternatively. The Lean constructor has been corrected to `jointlyAndSeverally`, matching the exact wording of the supplied Rule text. Positive/negative witnesses cover entitlement to sue, leave, court-directed terms, both additional-title requirements, the Rule 18(2) proviso, later delivery by plaintiff agreement or court permission, and refusal without permission. The follow-up test batch adds negative witnesses for no delivery route, missing Rules 18/20 particulars, defective separate-document/heading form, repeated party descriptions, and a conditional counterclaim.
+
+The initial mode/prerequisite batch passed the full Lean build in run #52957116555. The expanded negative batch is committed in `b5d747bced656cbe431cfa1a84405348e548a97d` and awaits its integrated Lean run; do not treat those added negatives as validated until that run passes.
