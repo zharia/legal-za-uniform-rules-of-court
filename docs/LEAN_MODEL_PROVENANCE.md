@@ -4583,6 +4583,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rule 25, source line 1941](../Uniform-Rules-of-Court.md#L1941)
 **Proof boundary:** supplements the existing Rule 20–25 models with the receipt condition that starts the Rule 20 declaration period; mandatory post-trial disallowance of unnecessary further-particulars costs and the separate discretion to award wasted costs; Rule 22 postponement and discretionary judgment on any non-extinguished portion where no other defence is raised; Rule 23's no-pleading-over consequence; Rule 24's continuing additional title after leave to join other persons; and Rule 25's effect of a general joinder of issue as a denial of material allegations not specifically addressed. These models remain partial pending exhaustive exceptions, integration and adversarial tests.
 ### lean/RuleSpecificModels.lean — Rules 26–30 — supplementary consequences
+**Rule/source references:** [Rules 26–30, source lines 1970–2111](../Uniform-Rules-of-Court.md#L1970).
 **Rule 26 — seasonal pleading-time exclusion. Declarations:** 12
 - inductive Rule25PleadingDeadlineKind (L10012)
 - def Rule25CourtDaysElapsed (L10018)
