@@ -36886,7 +36886,7 @@ example : ¬ Rule33SpecialCaseCompliant
       questionsOfLawAndContentionsSetOut := True
       necessaryDocumentsAnnexed := True
       consecutiveParagraphs := True
-      representedPartiesExist := False
+      representedPartiesExist := True
       representedPartiesHaveAdvocateAndAttorneySignatures := False
       personallyRepresentedPartiesExist := True
       personallyRepresentedPartiesSign := True
@@ -36905,7 +36905,7 @@ example : ¬ Rule33SpecialCaseCompliant
       consecutiveParagraphs := True
       representedPartiesExist := True
       representedPartiesHaveAdvocateAndAttorneySignatures := True
-      personallyRepresentedPartiesExist := False
+      personallyRepresentedPartiesExist := True
       personallyRepresentedPartiesSign := False
       setDownForTrialOrOpposedApplication := True
       minorOrPersonUnderDisabilityParty := False
