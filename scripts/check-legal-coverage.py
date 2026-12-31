@@ -263,6 +263,15 @@ for theorem in (
     "form2c_completion_rejects_both_costs_alternatives",
     "form2c_completion_accepts_costs_with_reasons",
     "form2c_completion_rejects_uncommissioned_affidavit",
+    "form9_summons_completion_accepts_populated_notice",
+    "form9_summons_completion_rejects_blank_notice_period",
+    "form9_summons_completion_rejects_post_office_box_service_address",
+    "form9_summons_completion_rejects_missing_cause_of_action",
+    "form10_combined_summons_completion_accepts_source_periods",
+    "form10_combined_summons_completion_rejects_blank_notice_period",
+    "form10_combined_summons_completion_rejects_non_twenty_day_pleading_period",
+    "form10_combined_summons_completion_rejects_missing_particulars",
+    "form10_combined_summons_completion_rejects_invalid_service_address",
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
