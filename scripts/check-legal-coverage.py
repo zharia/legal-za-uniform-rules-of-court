@@ -316,6 +316,10 @@ for theorem in (
     "form17_rule43_late_reply_without_good_cause_is_not_condoned",
     "form26_rule70_late_opposition_requires_and_accepts_rule27_condonation",
     "form26_rule70_late_opposition_without_good_cause_is_not_condoned",
+    "rule26_bar_rule27_late_extension_and_expiry_order_lift_bar",
+    "rule26_bar_rule27_condonation_order_lifts_bar",
+    "rule26_bar_rule27_application_alone_does_not_lift_bar",
+    "rule26_bar_rule27_condonation_without_good_cause_does_not_lift_bar",
     "form21_auction_to_registration_accepts_complete_workflow",
     "form21_auction_to_registration_rejects_deposit_percentage_mismatch",
     "form21_auction_to_registration_rejects_guarantee_period_mismatch",
@@ -483,7 +487,7 @@ for theorem in (
 ):
     assert f"theorem {theorem}" in schedule_forms, f"missing Schedule form schema theorem: {theorem}"
 
-for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "rule27FormDeadlineCondonationGrantedFixture", "rule27FormDeadlineCondonationWithoutGoodCauseFixture", "Form17Rule43LateReplyCondonationRouteCompliant", "Form26Rule70LateOppositionCondonationRouteCompliant", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline", "ValidRule54Form16BContactSupplement2026", "Rule54Form16BTypedContactAlignmentCompliant"):
+for declaration in ("Form17Rule43IntegratedWorkflowCompliant", "Form26Rule70IntegratedWorkflowCompliant", "rule27FormDeadlineCondonationGrantedFixture", "rule27FormDeadlineCondonationWithoutGoodCauseFixture", "Form17Rule43LateReplyCondonationRouteCompliant", "Form26Rule70LateOppositionCondonationRouteCompliant", "rule26BarRule27LateExtensionFixture", "rule26BarRule27ApplicationOnlyFixture", "Rule26BarRule27ReliefCompliant", "Rule26BarLiftedByRule27Relief", "ValidForm21AuctionToRegistrationWorkflow2024", "ValidForm17TypedNoticeSchema2026", "ValidForm26TypedNoticeSchema2026", "form17ReplyOnOrBeforeDeadline", "ValidRule54Form16BContactSupplement2026", "Rule54Form16BTypedContactAlignmentCompliant"):
     assert f"def {declaration}" in schedule_forms, f"missing integrated Schedule form predicate: {declaration}"
 assert "structure Form21AuctionToRegistrationWorkflow2024" in schedule_forms, "missing integrated Form 21 workflow record"
 assert "structure Form17TypedNoticeSchema2026" in schedule_forms, "missing typed Form 17 schema"
