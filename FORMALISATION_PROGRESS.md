@@ -1,7 +1,7 @@
 # Integrated multi-Rule execution checkpoint — 31 December 2026
 
 **Latest validated Lean code head:** `cd9c15c4efebd3a725a1a76598e5580efd598b68`; [full Lean build and unfinished-proof guard passed in run #52952317663](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952317663).
-**Current implementation head:** `cbc933b4c0c52c3abf3effb0c82e5cbe64f9f8db` changes the Rule 67A–69 cross-rule relation from equivalence to implication and adds an unused-allowance positive witness. Its Lean workflow is queued; it is not yet validated.
+**Current implementation head:** `7bd8d90823fbdfed9ff03b81b89a712a5f4555e2` moves the Rule 67A–69 unused-allowance regression inside the `SouthAfricanUniformRules` namespace after the preceding build exposed an out-of-namespace placement error. The semantic correction itself remains at `cbc933b4c0c52c3abf3effb0c82e5cbe64f9f8db`; the corrected Lean workflow #52953821527 is queued and not yet validated.
 **Latest validated provenance/site head:** `e13896814efed6d56dd9086c51c1e51bc92cb48a`; [provenance, source consistency and browser acceptance passed in run #52952472737](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52952472737). The new implementation requires provenance regeneration and a fresh Pages/source/browser run after Lean validation.
 **Live declaration inventory:** 4,089 declarations across eight Lean modules and 373 module/section groups; 352 groups carry explicit Rule/Gazette/document links. This is traceability inventory, not legal completeness evidence.
 
@@ -4183,3 +4183,9 @@ The Rule remains Partial. This change does not resolve exact time-boundary conve
 - [ ] Regenerate exact declaration provenance and run source-consistency, legal-coverage, Pages and browser checks against the final implementation/documentation heads.
 - **Disposition:** Rules 67A and 69 remain Partial. The correction narrows an over-strong cross-rule constraint; it does not complete their clause, tariff, amendment/version or independent review audits.
 
+
+
+## Rule 67A–69 CI repair — 31 December 2026
+
+- The first Lean run for the one-way bridge correction (#52953406238) failed because the newly added unused-allowance `example` had been appended after `end SouthAfricanUniformRules`; the models and fixture names were therefore out of scope. This was a placement/namespace defect, not a counterexample to the corrected implication.
+- Moved the regression example into the existing namespace in commit `7bd8d90823fbdfed9ff03b81b89a712a5f4555e2`. Corrected full Lean build is queued as run #52953821527. No pass is claimed until it completes.
