@@ -30,6 +30,8 @@ The golden path is a complete, executable formalisation of the Rules, not an exh
 
 ## M1 — Foundational Rules (Rules 1–18)
 
+The source-boundary Act-reference identity guard in scripts/check-legal-coverage.py enforces that every Act-number citation appearing in the supplied Rules transcription is represented in docs/UNIFORM_RULES_SOURCE_BOUNDARY_AUDIT.md. It checks identifier coverage only; referenced Acts remain opaque unless their text is directly included in the permitted source documentation.
+
 Includes Rules 1, 1A, 1B and all inserted/lettered provisions. Verify operative text and amendments; formalise definitions, court days, time computation, sittings/recesses, registrar hours, issue/service, appearance, representation, notices and foundational applications. Trace definitions into downstream Rules. Add positive, negative and boundary tests.
 
 **Exit:** clause-by-clause source map and disposition for every provision; exceptions and discretionary powers distinguished; unresolved clauses visibly block completion.
