@@ -9361,9 +9361,22 @@ example : Rule22PleaDue
       pleaOrExceptionDate := { year := 2027, month := 2, day := 22 } } := by
   simp [Rule22PleaDue, Rule22PleaDateTimely, rule22PleaContentFixture] <;> native_decide
 
+example : Rule22PleaDue
+    { rule22PleaContentFixture with
+      pleaOrExceptionDate := { year := 2027, month := 3, day := 1 } } := by
+  simp [Rule22PleaDue, Rule22PleaDateTimely, rule22PleaContentFixture] <;> native_decide
+
 example : ¬ Rule22PleaDue
     { rule22PleaContentFixture with
-      pleaOrExceptionDate := { year := 2027, month := 2, day := 23 } } := by
+      pleaOrExceptionDate := { year := 2027, month := 3, day := 2 } } := by
+  simp [Rule22PleaDue, Rule22PleaDateTimely, rule22PleaContentFixture] <;> native_decide
+
+example : Rule22PleaDue
+    { rule22PleaContentFixture with
+      combinedSummons := true
+      declarationServiceDate := { year := 2027, month := 1, day := 4 }
+      noticeOfIntentionDate := { year := 2027, month := 2, day := 1 }
+      pleaOrExceptionDate := { year := 2027, month := 3, day := 1 } } := by
   simp [Rule22PleaDue, Rule22PleaDateTimely, rule22PleaContentFixture] <;> native_decide
 
 example : ¬ Rule22PleaDue
@@ -9371,7 +9384,7 @@ example : ¬ Rule22PleaDue
       combinedSummons := true
       declarationServiceDate := { year := 2027, month := 1, day := 4 }
       noticeOfIntentionDate := { year := 2027, month := 2, day := 1 }
-      pleaOrExceptionDate := { year := 2027, month := 2, day := 23 } } := by
+      pleaOrExceptionDate := { year := 2027, month := 3, day := 2 } } := by
   simp [Rule22PleaDue, Rule22PleaDateTimely, rule22PleaContentFixture] <;> native_decide
 
 example : Rule22PleaDue
@@ -9401,7 +9414,7 @@ example : Rule22PleaDue
       pleaDelivered := false
       exceptionDelivered := false
       applicationToStrikeOutDelivered := false } := by
-  simp [Rule22PleaDue, Rule22PleaDateTimely, rule22PleaContentFixture]
+  simp [Rule22PleaDue]
 
 example : Rule22PleaContentCompliant rule22PleaContentFixture := by
   simp [Rule22PleaContentCompliant, rule22PleaContentFixture]
