@@ -20,6 +20,12 @@ Added direct Rule 25(5) ten/eleven-court-day boundary tests. Lean #1705 passed; 
 
 Code commit: 24624eee74d892e25225f6dec78e4ff2386642f1. Provenance refresh: b7ac72a3b97135a51604361e2c715df04d0f87cc.
 
+## 2 January 2027 — Rule 41A/Rule 26 mediated bar composition
+
+The date-aware Rule 41A suspension modifier is now composed with the Rule 26 underlying pleading deadline and five-court-day notice stage in Rule26MediatedBarSequence. It uses a party-specific, evidence-backed list of fully suspended dates, validates the interval and date-list completeness, and returns no result rather than infer expiry from incomplete evidence. The model deliberately does not invent how a part-day mediation conclusion is converted into a full suspended calendar day.
+
+Implementation commit: 4700927978187e71eb6673dcc79d531b4b9aa992. Provenance commit: 657be6c2720050d9a1c48afb3bfe28837dab4f3e. Rule 41A modifier Lean #1706 passed; mediated-bar Lean #1707 remains pending. Pages #3260 passed provenance validation. The batch will be marked validated only after #1707 passes.
+
 ## Latest validated code and documentation state — 2 January 2027
 
 - **Code head:** c93c4f489a3d7579b41bcfd0a59bc21545bc9c76.
