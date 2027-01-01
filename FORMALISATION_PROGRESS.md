@@ -38,6 +38,10 @@ Added direct mediation-adjusted boundary pairs for all three Rule 25 automatic-b
 
 The Rule19NoticeToDefend model now carries a date-linked mediated calendar and party-specific Rule41AMediationClockSuspension. Ordinary notice compliance switches to the mediation-adjusted 10-day clock when suspension applies. State default-judgment timing separately checks that the actual allowed notice period (20 days or court-authorised shorter period) has elapsed under the adjusted clock. Regressions cover ordinary 10/11 days, State 20/21 days, authorised shorter State periods and incomplete suspension evidence. Code commit 6760218b081aac867dfcbc5ddfdc6c39ef0204ed; provenance commit b08e1acb3e66bf0ab18997bf1b1f99b042a294c5. Lean #1713 and Pages validation are pending.
 
+## 2 January 2027 — Rule 19 validation expansion
+
+The Rule 19 implementation was further expanded in commit 4ba0ee3bb2b5ff0ae876e17ce91674362008d9c6: mediated notice calendar entries now require valid Gregorian dates and consecutive, non-duplicated sequence; State defendant categories are explicit with official-capacity gating for the listed offices; address evidence checks required fields and conditional e-mail/fax availability; late-notice event validation requires expiry, pre-default-judgment delivery and the costs trigger. Provenance refresh d81564d70346c6c0e216075d05ce2114dd2761b9 indexes 4,946 declarations. Lean #1714 and Pages validation are pending; Pages #3291–#3292 exposed the missing provenance rows and are not counted as passes.
+
 ## Latest validated code and documentation state — 2 January 2027 (current)
 
 - **Code head:** a1ddc815c59a16d0e894f42d532d8cd18397800d.
