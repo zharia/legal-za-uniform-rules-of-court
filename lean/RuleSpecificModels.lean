@@ -18892,23 +18892,25 @@ example : ¬ Rule45ThirdPartyRightsCompliant
       sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := True } := by
   simp [Rule45ThirdPartyRightsCompliant]
 
+def rule45MovableSaleValidFixture : Rule45MovableSale :=
+  { propertyAttached := True
+    saleSubjectToRule58 := True
+    saleByPublicAuctionWherePracticable := True
+    highestBidder := True
+    dueAdvertisementByExecutionCreditor := True
+    atLeastFifteenDaysFromSeizure := True
+    perishables := False
+    debtorConsentsToImmediateSale := False
+    creditorIndemnifiesSheriff := False
+    perishableSaleImmediately := False
+    perishableSaleConductedInExpedientManner := False
+    sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := True
+    auctionCompliesWithConsumerProtectionAct := True
+    electronicPlatformUsedSimultaneouslyWithPhysicalAuction := False }
+
 def rule45SaleProtectionDefault : Rule45SaleProtectionFacts :=
   { saleOccurs := False
-    sale :=
-      { propertyAttached := False
-        saleSubjectToRule58 := False
-        saleByPublicAuctionWherePracticable := False
-        highestBidder := False
-        dueAdvertisementByExecutionCreditor := False
-        atLeastFifteenDaysFromSeizure := False
-        perishables := False
-        debtorConsentsToImmediateSale := False
-        creditorIndemnifiesSheriff := False
-        perishableSaleImmediately := False
-        perishableSaleConductedInExpedientManner := False
-        sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := False
-        auctionCompliesWithConsumerProtectionAct := False
-        electronicPlatformUsedSimultaneouslyWithPhysicalAuction := False }
+    sale := rule45MovableSaleValidFixture
     thirdPartyRights :=
       { propertySubjectToLien := False
         lienAttachmentCompliantWithRule45_8b := False
@@ -18920,6 +18922,28 @@ def rule45SaleProtectionDefault : Rule45SaleProtectionFacts :=
 example : Rule45SaleProtectionCompliant rule45SaleProtectionDefault := by
   simp [Rule45SaleProtectionCompliant, rule45SaleProtectionDefault]
 
+example : Rule45SaleProtectionCompliant
+    { rule45SaleProtectionDefault with
+      saleOccurs := True
+      thirdPartyRights :=
+        { rule45SaleProtectionDefault.thirdPartyRights with
+          thirdPartyRealRightAffectsProperty := True
+          saleRemainsSubjectToThirdPartyRight := True } } := by
+  simp [Rule45SaleProtectionCompliant, Rule45MovableSaleCompliant,
+    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault,
+    rule45MovableSaleValidFixture]
+
+example : Rule45SaleProtectionCompliant
+    { rule45SaleProtectionDefault with
+      saleOccurs := True
+      thirdPartyRights :=
+        { rule45SaleProtectionDefault.thirdPartyRights with
+          propertySubjectToLien := True
+          lienAttachmentCompliantWithRule45_8b := True } } := by
+  simp [Rule45SaleProtectionCompliant, Rule45MovableSaleCompliant,
+    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault,
+    rule45MovableSaleValidFixture]
+
 example : ¬ Rule45SaleProtectionCompliant
     { rule45SaleProtectionDefault with
       saleOccurs := True
@@ -18928,7 +18952,8 @@ example : ¬ Rule45SaleProtectionCompliant
           propertySubjectToLien := True
           lienAttachmentCompliantWithRule45_8b := False } } := by
   simp [Rule45SaleProtectionCompliant, Rule45MovableSaleCompliant,
-    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault]
+    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault,
+    rule45MovableSaleValidFixture]
 
 example : ¬ Rule45SaleProtectionCompliant
     { rule45SaleProtectionDefault with
@@ -18939,8 +18964,18 @@ example : ¬ Rule45SaleProtectionCompliant
           thirdPartyAgreesToSaleFreeOfRight := False
           saleRemainsSubjectToThirdPartyRight := False } } := by
   simp [Rule45SaleProtectionCompliant, Rule45MovableSaleCompliant,
-    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault]
+    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault,
+    rule45MovableSaleValidFixture]
 
+example : ¬ Rule45SaleProtectionCompliant
+    { rule45SaleProtectionDefault with
+      saleOccurs := True
+      thirdPartyRights :=
+        { rule45SaleProtectionDefault.thirdPartyRights with
+          sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := True } } := by
+  simp [Rule45SaleProtectionCompliant, Rule45MovableSaleCompliant,
+    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault,
+    rule45MovableSaleValidFixture]
 
 
 
