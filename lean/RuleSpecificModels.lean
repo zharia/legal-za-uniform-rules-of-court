@@ -27782,7 +27782,7 @@ example : ¬ Rule40FinancialLodgementCompliant
 structure Rule41AMediationProcess2025 where
   partiesAgreeToMediate : Prop
   judgmentAlreadyGiven : Prop
-  judgeOrCaseManagementJudgeDirectsConsideration : Prop
+  authorisedJudicialActorDirectsConsideration : Prop
   trialOrOpposedApplicationAlreadyCommenced : Prop
   leaveOfCourtObtained : Prop
   jointSignedElectionMinuteDelivered : Prop
@@ -27862,7 +27862,7 @@ def Rule41AMediationReferralPermitted (m : Rule41AMediationProcess2025) : Prop :
 
 def Rule41AMediationConsiderationMayBeDirected
     (m : Rule41AMediationProcess2025) : Prop :=
-  m.judgeOrCaseManagementJudgeDirectsConsideration →
+  m.authorisedJudicialActorDirectsConsideration →
     ¬ m.judgmentAlreadyGiven
 
 def Rule41AMediationCommencementCompliant (m : Rule41AMediationProcess2025) : Prop :=
@@ -27927,13 +27927,57 @@ def Rule41AMediationSettlementAndFeesCompliant
     m.mediatorFeesSharedEquallyUnlessAgreedOtherwise
 
 
+/-! The current mediation model is an integrated contract. Judicial direction
+    is actor-typed and available only before judgment, but it does not itself
+    compel the parties to agree to mediate. The ordinary and urgent notice
+    routes are separately modelled above. -/
+
+structure Rule41AMediationContract2025 where
+  process : Rule41AMediationProcess2025
+  directionActor : Rule41AMediationDirectionActor
+
+def Rule41AMediationContractCompliant
+    (c : Rule41AMediationContract2025) : Prop :=
+  (c.process.authorisedJudicialActorDirectsConsideration →
+    Rule41AMediationJudicialDirectionPermitted
+      { authority := c.directionActor
+        beforeJudgment := ¬ c.process.judgmentAlreadyGiven }) ∧
+  Rule41AMediationReferralPermitted c.process ∧
+  Rule41AMediationConsiderationMayBeDirected c.process ∧
+  Rule41AMediationCommencementCompliant c.process ∧
+  Rule41AMediationSuspensionAndDurationCompliant c.process ∧
+  Rule41AMediationMultiplePartyAndIssueCompliant c.process ∧
+  Rule41AMediationConfidentialityCompliant c.process ∧
+  Rule41AMediationCompletionAndMinuteCompliant c.process ∧
+  Rule41AMediationSettlementAndFeesCompliant c.process
+
+theorem rule41a_contract_binds_directed_consideration_to_authorised_actor_and_prejudgment
+    (c : Rule41AMediationContract2025)
+    (h : Rule41AMediationContractCompliant c)
+    (hdirection : c.process.authorisedJudicialActorDirectsConsideration) :
+    Rule41AMediationJudicialDirectionPermitted
+      { authority := c.directionActor
+        beforeJudgment := ¬ c.process.judgmentAlreadyGiven } :=
+  h.1 hdirection
+
+theorem rule41a_integrated_contract_preserves_voluntary_referral
+    (c : Rule41AMediationContract2025)
+    (h : Rule41AMediationContractCompliant c)
+    (hnoagreement : ¬ c.process.partiesAgreeToMediate)
+    (hdirection : c.process.authorisedJudicialActorDirectsConsideration) :
+    c.process.authorisedJudicialActorDirectsConsideration ∧
+      ¬ c.process.partiesAgreeToMediate :=
+  ⟨hdirection, hnoagreement⟩
+
+
+
 
 /-! ## Rule 41A regression fixtures for timing, participation and suspension -/
 
 def rule41AMediationDefault : Rule41AMediationProcess2025 :=
   { partiesAgreeToMediate := False
     judgmentAlreadyGiven := False
-    judgeOrCaseManagementJudgeDirectsConsideration := False
+    authorisedJudicialActorDirectsConsideration := False
     trialOrOpposedApplicationAlreadyCommenced := False
     leaveOfCourtObtained := False
     jointSignedElectionMinuteDelivered := False
@@ -27967,6 +28011,72 @@ def rule41AMediationDefault : Rule41AMediationProcess2025 :=
     settlementReached := False
     settlementRule41AppliesMutatisMutandis := False
     mediatorFeesSharedEquallyUnlessAgreedOtherwise := False }
+
+def rule41AMediationIntegratedNoReferralFixture : Rule41AMediationContract2025 :=
+  { process := { rule41AMediationDefault with
+      communicationsConfidentialAndInadmissible := True
+      suspensionLapsesAtActualOrDeemedCompletion := True
+      withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+      mediatorFeesSharedEquallyUnlessAgreedOtherwise := True }
+    directionActor := .court }
+
+example : Rule41AMediationContractCompliant
+    rule41AMediationIntegratedNoReferralFixture := by
+  simp [Rule41AMediationContractCompliant,
+    Rule41AMediationReferralPermitted,
+    Rule41AMediationConsiderationMayBeDirected,
+    Rule41AMediationCommencementCompliant,
+    Rule41AMediationSuspensionAndDurationCompliant,
+    Rule41AMediationMultiplePartyAndIssueCompliant,
+    Rule41AMediationConfidentialityCompliant,
+    Rule41AMediationCompletionAndMinuteCompliant,
+    Rule41AMediationSettlementAndFeesCompliant,
+    Rule41AMediationJudicialDirectionPermitted,
+    rule41AMediationIntegratedNoReferralFixture,
+    rule41AMediationDefault]
+
+def rule41AMediationDirectedConsiderationNoAgreementFixture :
+    Rule41AMediationContract2025 :=
+  { process := { rule41AMediationIntegratedNoReferralFixture.process with
+      authorisedJudicialActorDirectsConsideration := True }
+    directionActor := .caseManagementJudge }
+
+example : Rule41AMediationContractCompliant
+    rule41AMediationDirectedConsiderationNoAgreementFixture := by
+  simp [Rule41AMediationContractCompliant,
+    Rule41AMediationReferralPermitted,
+    Rule41AMediationConsiderationMayBeDirected,
+    Rule41AMediationCommencementCompliant,
+    Rule41AMediationSuspensionAndDurationCompliant,
+    Rule41AMediationMultiplePartyAndIssueCompliant,
+    Rule41AMediationConfidentialityCompliant,
+    Rule41AMediationCompletionAndMinuteCompliant,
+    Rule41AMediationSettlementAndFeesCompliant,
+    Rule41AMediationJudicialDirectionPermitted,
+    rule41AMediationDirectedConsiderationNoAgreementFixture,
+    rule41AMediationIntegratedNoReferralFixture,
+    rule41AMediationDefault]
+
+example : ¬ Rule41AMediationContractCompliant
+    { rule41AMediationDirectedConsiderationNoAgreementFixture with
+      process :=
+        { rule41AMediationDirectedConsiderationNoAgreementFixture.process with
+          judgmentAlreadyGiven := True } } := by
+  simp [Rule41AMediationContractCompliant,
+    Rule41AMediationReferralPermitted,
+    Rule41AMediationConsiderationMayBeDirected,
+    Rule41AMediationCommencementCompliant,
+    Rule41AMediationSuspensionAndDurationCompliant,
+    Rule41AMediationMultiplePartyAndIssueCompliant,
+    Rule41AMediationConfidentialityCompliant,
+    Rule41AMediationCompletionAndMinuteCompliant,
+    Rule41AMediationSettlementAndFeesCompliant,
+    Rule41AMediationJudicialDirectionPermitted,
+    rule41AMediationDirectedConsiderationNoAgreementFixture,
+    rule41AMediationIntegratedNoReferralFixture,
+    rule41AMediationDefault]
+
+
 
 def rule41AMediationNoticeDefault : Rule41AMediationElectionNotice2025 :=
   { newActionOrApplication := False
@@ -31661,7 +31771,7 @@ example : ¬ ValidRule41AMediationDefinition
 example : Rule41AMediationReferralPermitted
     ({ partiesAgreeToMediate := True
        judgmentAlreadyGiven := False
-       judgeOrCaseManagementJudgeDirectsConsideration := False
+       authorisedJudicialActorDirectsConsideration := False
        trialOrOpposedApplicationAlreadyCommenced := False
        leaveOfCourtObtained := False
        jointSignedElectionMinuteDelivered := False
@@ -31700,7 +31810,7 @@ example : Rule41AMediationReferralPermitted
 example : ¬ Rule41AMediationReferralPermitted
     ({ partiesAgreeToMediate := True
        judgmentAlreadyGiven := True
-       judgeOrCaseManagementJudgeDirectsConsideration := False
+       authorisedJudicialActorDirectsConsideration := False
        trialOrOpposedApplicationAlreadyCommenced := False
        leaveOfCourtObtained := False
        jointSignedElectionMinuteDelivered := False
