@@ -1,6 +1,6 @@
 # Rules 20–27 — pleading sequence: rule-by-rule formalisation and source-proof audit
 
-**Status:** Partial. Canonical models exist for all eight Rules in RuleSpecificModels.lean; Rule 20 and Rule 22 now use Rule 1 date-based court-day clocks, Rule 21 signature/remedy/cost routes are explicit, and Rule 26's five-day notice clock now integrates the seasonal exclusion. Remaining work is chiefly clause-specific negative evidence, date-engine integration for all other periods, and source/version proof.
+**Status:** Partial. Canonical models exist for all eight Rules in RuleSpecificModels.lean. This batch corrects Rule 22's conditional response obligations and separates its deemed-admission consequence, corrects Rule 24's claimant-entitlement actor and permissive treatment of repeated party descriptions, and adds date-derived Rule 26 expiry inputs for selected Rule 20, Rule 22 and Rule 23 exception periods. Rule 20/22/23-exception/25 pleading-delivery clocks use the Rule 26 seasonal exclusion. These changes remain subject to a passing Lean build on the current head. Remaining work includes further adversarial/calendar cases, complete source/version reconciliation and wider M2 cross-rule closure.
 
 **Permitted sources only:** Uniform-Rules-of-Court.md, Rules 20–27, lines 1784–2004, and Rule 1, lines 310–357. The Rules' own internal cross-references are retained as opaque unless their operative text is directly present in that same source documentation. No outside authority is admitted.
 
@@ -26,8 +26,8 @@
 | Clause | Formalisation now present | Outstanding work |
 |---|---|---|
 | 22(1) | Trigger-specific 20-court-day date clock: declaration service for ordinary summons, notice delivery for combined summons; plea or exception required; strike-out application only accompanies exception | Add negative tests for missing trigger/response, and explicit plea-with-reconvention vs plea-without-reconvention and exception with/without strike-out fixtures |
-| 22(2) | Material facts answered by admission, denial or confession-and-avoidance; unadmitted facts and extent identified; defence facts concise | Add one negative witness per missing answer/defence field and ensure qualification is not conflated with admission |
-| 22(3) | Unanswered allegations deemed admitted; necessary explanation/qualification of denial represented | Add per-allegation rather than aggregate witness cases; distinguish stated “not admitted” from silence using the source's exact wording |
+| 22(2) | Plea-content predicate now treats material-fact response as either admission/denial/confession-and-avoidance or identification of facts not admitted; extent is required only where facts are not admitted; defendant's material facts must be clear/concise; a necessary explanation/qualification is conditional | Add per-allegation adversarial witnesses for each permitted disposition and ensure the audit's disposition ledger is not misread as a duty to answer an allegation whose omission has the Rule 22(3) deeming effect |
+| 22(3) | An omission is separately represented as triggering the deemed-admission consequence; this consequence is no longer a precondition for a content-compliant plea; explanation/qualification is required only when necessary | Continue per-allegation witnesses distinguishing an express non-admission, an omitted allegation and a necessary explanation/qualification; reconcile the detailed and aggregate ledgers |
 | 22(4) | Postponement of judgment on extinguishable portion where requested, unless court orders otherwise; discretionary judgment on non-extinguished part | Add witnesses for extinguishable/non-extinguishable portions, other defence, court override and no-request branch |
 | 22(5) | Failure of a delivered plea to comply with Rule 22(2)–(3) is explicitly represented as an irregular step | Add negative witnesses for each failure and retain Rule 30 as an opaque internal cross-reference |
 
@@ -46,27 +46,25 @@
 
 | Clause | Formalisation now present | Outstanding work |
 |---|---|---|
-| 24(1) | Counterclaim with plea; later delivery by plaintiff agreement or court leave; Rules 18/20 material-fact dependency; separate document or headed portion | Add negative tests for each alternative delivery/form requirement and ensure no repetition of party names is not treated as mandatory |
-| 24(2) | Entitlement, court leave, four joinder modes (jointly, severally, separately, alternatively), court-term compliance and discretionary leave are explicit | Add independent witnesses for each mode, missing entitlement/leave/terms, and alternative court-term outcomes |
+| 24(1) | Counterclaim with plea; later delivery by plaintiff agreement or, on refusal, court permission; Rules 18/20 particulars; separate document or headed portion. The model no longer treats repetition of party names/descriptions as prohibited: the source says they need not be repeated | Add further negative tests for each alternative delivery/form requirement and confirm the optional repetition field has no effect on legal compliance |
+| 24(2) | Defendant's entitlement to take action against the plaintiff and other person(s) is now the correctly attributed gateway; court leave, four permitted joinder modes, court-term compliance and discretionary leave are explicit | Add further countermodels for missing defendant entitlement/leave/terms and varied court-imposed terms; preserve all four expressly permitted modes |
 | 24(3) | Corresponding additional title and continuing title through later pleadings | Add title mismatch and omitted-later-title witnesses; retain Rule 18(2) proviso as an internal cross-reference |
 | 24(4) | Conditional counterclaim if claim/defence in convention fails | Add both failure triggers and non-trigger counterexamples |
 | 24(5) | Failure to comply with an operative reconvention is explicitly represented as an irregular step | Add negative witnesses for each subrule and retain Rule 30 as an opaque internal cross-reference |
 
 ## Rule 25 — Replication and plea in reconvention (source lines 1941–1969)
 
-- Initial replication and plea in reconvention are modelled within 15 days after plea service; Rule 22 compliance dependency is represented.
-- Plaintiff-in-reconvention replication and further pleadings use 10-day periods.
-- Mere joinder of issue/bare denial does not require replication; issue is deemed joined and pleadings closed; remaining allegations operate as denial.
+- Initial replication and plea in reconvention are date-computed within 15 court days after plea service; the Rule 22 compliance dependency is represented.
+- Plaintiff-in-reconvention replication and further pleadings use date-computed 10-court-day periods; all three periods use Rule 26's inclusive seasonal exclusion.
+- Mere joinder of issue/bare denial does not require replication; issue is deemed joined and pleadings are closed subject to the Rule 29(b) condition; each material allegation not specifically dealt with is treated as denied.
 - Customary pleading designation is represented.
-- Outstanding: convert the 15/10-day facts to date-computed Rule 1 deadlines; add positive/negative boundary fixtures for each trigger, necessity and Rule 22 dependency.
-
+- Outstanding: add further positive/negative boundary fixtures for each trigger, necessity and Rule 22/Rule 29(b) dependency, including invalid dates and calendar/year-end crossings.
 ## Rule 26 — Barring (source lines 1970–1983)
 
-- Replication/subsequent pleadings are automatically barred when their deadline expires and they were not delivered in time.
-- Other pleadings use a notice route; the five-court-day period is now computed from notice to assessment date using Rule 1 and the inclusive 16 December–15 January seasonal exclusion.
-- An agreed further period is distinguished from its expiry; timely delivery within the notice/agreed period prevents barring.
-- Outstanding: integrate the same seasonal calendar into every underlying pleading deadline (not merely the five-day notice); add 5/6-day, vacation-crossing, agreed-period-expiry and timely-delivery witnesses.
-
+- Replication/subsequent pleadings are automatically barred when a Rule 25 deadline expires and they were not delivered in time; the Rule 25(1), (4) and (5) periods are date-computed.
+- The other-pleading notice route now derives the original expiry date for the selected Rule 20 declaration, Rule 22 plea/exception, and Rule 23 exception-after-reply/reply-due periods rather than accepting an arbitrary expired-deadline Boolean. Those periods use the same 16 December–15 January exclusion; the subsequent five-court-day notice period also uses it.
+- An agreed further period is distinguished from its expiry; timely delivery within the notice/agreed period prevents barring. Positive and negative witnesses cover the selected deadline types, a notice served before deadline expiry, notice absence, timely delivery, an unexpired agreed further period and the five-day assessment boundary.
+- Outstanding: audit the entire Rules corpus to determine every other pleading-delivery period covered by Rule 26, add seasonal-crossing/holiday cases for each applicable route, and test all agreed-period expiry and invalid-date boundaries. The enum is deliberately limited to currently source-mapped periods; it is not asserted to be an exhaustive list.
 ## Rule 27 — Extension, removal of bar, condonation and rule nisi revival (source lines 1984–2004)
 
 - Extension/abridgement gateway requires no party agreement, application notice and good cause; late extension additionally requires application after original expiry.
@@ -78,11 +76,11 @@
 ## Cross-rule and source-proof constraints
 
 1. All references to Rules 1, 6, 18, 20, 22, 29 and 30 are internal cross-references. Do not import their contents from outside the repository's source documentation.
-2. Rule 1 court-day calculations must be used wherever the Rules specify an unqualified number of days. Rule 26's inclusive 16 December–15 January exclusion applies to the time allowed for delivery of any pleading.
+2. Rule 1 court-day calculations must be used wherever the Rules specify an unqualified number of days. Rule 26's inclusive 16 December–15 January exclusion applies to the time allowed for delivery of any pleading; the current date-derived Rule 26 wrapper covers selected Rules 20, 22 and 23 periods, not yet every possible pleading period.
 3. Rule 30 and any statute named only by cross-reference remain opaque unless their operative text is directly included in Uniform-Rules-of-Court.md.
 4. Only amendment annotations printed in the source transcription are admitted. Primary Gazette page-image proof and complete historical/current version reconciliation remain open.
 
-**Acceptance status:** Rules 20–27 remain **Partial**. The existing canonical models are materially developed but still require the outstanding date, negative-test and source-proof work above.
+**Acceptance status:** Rules 20–27 remain **Partial**. The code batch is committed but has not yet passed the Lean build on the current head. Even after compilation, the listed calendar/adversarial/source-version gaps and the wider Rule 26 pleading-period inventory must close before any Rule is promoted.
 
 
 ## Rule 26–29 integrated deadline and discretionary-relief batch — 31 December 2026
