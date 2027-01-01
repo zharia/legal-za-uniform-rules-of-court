@@ -8482,6 +8482,20 @@ example : Rule20DeclarationCompliant
   simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
     Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
 
+example : Rule20DeclarationCompliant
+    { rule20DeclarationFixture with
+      severalDistinctClaimsFoundedOnSeparateAndDistinctFacts := True
+      separateDistinctClaimsAndFacts := True } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+example : Rule20DeclarationCompliant
+    { rule20DeclarationFixture with
+      severalDistinctClaimsFoundedOnSeparateAndDistinctFacts := False
+      separateDistinctClaimsAndFacts := True } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
 
 example :
     Rule20DeclarationDateTimely
