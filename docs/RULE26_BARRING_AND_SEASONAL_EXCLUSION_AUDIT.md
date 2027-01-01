@@ -60,7 +60,7 @@ The inventory below is limited to the supplied Uniform Rules transcription. “P
 - [x] Reconcile source-defined pleading-delivery clocks in Rules 8 and 20–26; distinguish Rule 21 further particulars, Rule 23 notices/set-down and Rule 41A mediation periods from pleading delivery.
 - [x] Verify the shared Rule 1 court-day and Rule 26 seasonal-exclusion functions against the supplied source transcription; the Rule 41A suspension dates are now composed through the mediated clock model.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
-- [x] Integrated Lean #1706 passed the Rule 41A date modifier; Lean #1707 is the mediated-bar composition gate and Pages #3260 passed the 4,919-declaration provenance.
+- [ ] Final mediated-bar validation: Lean #1706 passed the Rule 41A date modifier; Lean #1707 exposed the fixture forward reference; corrected code is under Lean #1709. Pages #3267 passed the refreshed 4,922-declaration provenance.
 
 **Source-proof disposition:** Rule 26 and Rule 1 transcriptions and the inline substitution annotation have been reviewed. Rule 26 remains **Partial** pending the listed cross-rule, agreement and source/version proof.
 
