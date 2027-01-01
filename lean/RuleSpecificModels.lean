@@ -33012,6 +33012,7 @@ example : ¬ ValidRule41AMediationDefinition
 
 example : Rule41AMediationReferralPermitted
     ({ partiesAgreeToMediate := True
+       mediationActuallyCommenced := False
        judgmentAlreadyGiven := False
        authorisedJudicialActorDirectsConsideration := False
        trialOrOpposedApplicationAlreadyCommenced := False
@@ -33053,6 +33054,7 @@ example : Rule41AMediationReferralPermitted
 
 example : ¬ Rule41AMediationReferralPermitted
     ({ partiesAgreeToMediate := True
+       mediationActuallyCommenced := False
        judgmentAlreadyGiven := True
        authorisedJudicialActorDirectsConsideration := False
        trialOrOpposedApplicationAlreadyCommenced := False
