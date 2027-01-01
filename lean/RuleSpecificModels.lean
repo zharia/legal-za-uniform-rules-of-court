@@ -43928,6 +43928,7 @@ structure Rule53ReviewDateTimeline2026 where
 
 def Rule53ReviewDateTimelineCompliant2026
     (t : Rule53ReviewDateTimeline2026) : Bool :=
+  gregorianDateStrictlyAfter t.recordDispatched t.noticeOfMotionReceived &&
   ValidRule53RecordDispatchDates
     { noticeOfMotionReceived := t.noticeOfMotionReceived
       recordDispatched := t.recordDispatched
@@ -43938,6 +43939,7 @@ def Rule53ReviewDateTimelineCompliant2026
     match t.applicantAmendmentDate with
     | some amendmentDate =>
         t.amendmentNoticeAndAffidavitDelivered &&
+        gregorianDateStrictlyAfter amendmentDate t.recordMadeAvailableToApplicant &&
         rule53DeadlineSatisfied rule53ApplicantAmendmentDeadlineSpecification
           t.recordMadeAvailableToApplicant amendmentDate 30 15
     | none => false
@@ -43948,15 +43950,17 @@ def Rule53ReviewDateTimelineCompliant2026
     match t.oppositionNoticeTrigger,
         t.oppositionTriggerReceiptDate, t.oppositionNoticeDate with
     | some .originalNotice, some triggerDate, some oppositionDate =>
-        gregorianDateOnOrBefore t.noticeOfMotionReceived triggerDate &&
+        gregorianDateStrictlyAfter triggerDate t.noticeOfMotionReceived &&
           rule53DeadlineSatisfied rule53OppositionNoticeDeadlineSpecification
-            triggerDate oppositionDate 30 15
+            triggerDate oppositionDate 30 15 &&
+          gregorianDateStrictlyAfter oppositionDate triggerDate
     | some .amendedNotice, some triggerDate, some oppositionDate =>
         (match t.applicantAmendmentDate with
           | some amendmentDate =>
-              gregorianDateOnOrBefore amendmentDate triggerDate &&
+              gregorianDateStrictlyAfter triggerDate amendmentDate &&
                 rule53DeadlineSatisfied rule53OppositionNoticeDeadlineSpecification
-                  triggerDate oppositionDate 30 15
+                  triggerDate oppositionDate 30 15 &&
+                gregorianDateStrictlyAfter oppositionDate triggerDate
           | none => false)
     | _, _, _ => false
   else
@@ -43975,7 +43979,7 @@ def Rule53ReviewDateTimelineCompliant2026
           match rule53ApplicantAmendmentExpiry
               t.recordMadeAvailableToApplicant with
           | some amendmentWindowExpiry =>
-              gregorianDateOnOrBefore amendmentWindowExpiry answerDate &&
+              gregorianDateStrictlyAfter answerDate amendmentWindowExpiry &&
                 rule53DeadlineSatisfied rule53OppositionAffidavitDeadlineSpecification
                   amendmentWindowExpiry answerDate 45 15 &&
                 gregorianDateOnOrBefore answerDate servedDate
@@ -43990,6 +43994,7 @@ def Rule53ReviewDateTimelineCompliant2026
     match t.answeringAffidavitServedDate, t.replyAffidavitDate with
     | some servedDate, some replyDate =>
         t.opponentDesiresToDeliverAnsweringAffidavit &&
+          gregorianDateStrictlyAfter replyDate servedDate &&
           rule53DeadlineSatisfied rule53ReplyAffidavitDeadlineSpecification
             servedDate replyDate 30 15
     | _, _ => false
