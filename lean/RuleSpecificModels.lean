@@ -15701,17 +15701,116 @@ structure Rule41SettlementPerformance where
   partyAppliesForJudgmentInTermsOfSettlement : Prop
   atLeastFiveDaysNoticeToAllInterestedParties : Prop
   courtMayGrantJudgmentInTermsOfSettlement : Prop
+  courtGrantsJudgmentInTermsOfSettlement : Prop
 
 def Rule41SettlementNotificationDuty (s : Rule41SettlementPerformance) : Prop :=
   s.settlementOrAgreementToPostponeOrWithdrawReached →
     s.plaintiffOrApplicantAttorneyInformsRegistrarImmediately
 
+/-- Eligibility to apply does not presuppose that the court grants judgment. -/
 def Rule41SettlementJudgmentApplication (s : Rule41SettlementPerformance) : Prop :=
   s.partyAppliesForJudgmentInTermsOfSettlement →
     (s.settlementReached ∧ ¬ s.proceedingsWithdrawn ∧
       s.settlementReducedToWritingAndSigned ∧ s.settlementNotCarriedOut ∧
-      s.atLeastFiveDaysNoticeToAllInterestedParties ∧
+      s.atLeastFiveDaysNoticeToAllInterestedParties)
+
+/-- An actual judgment requires an eligible application and the court's
+    discretionary power to grant it. The application does not compel the
+    court to exercise that power. -/
+def Rule41SettlementJudgmentOrderCompliant
+    (s : Rule41SettlementPerformance) : Prop :=
+  s.courtGrantsJudgmentInTermsOfSettlement →
+    (s.partyAppliesForJudgmentInTermsOfSettlement ∧
+      Rule41SettlementJudgmentApplication s ∧
       s.courtMayGrantJudgmentInTermsOfSettlement)
+
+theorem rule41_settlement_judgment_requires_eligible_application
+    (s : Rule41SettlementPerformance)
+    (h : Rule41SettlementJudgmentOrderCompliant s)
+    (hgranted : s.courtGrantsJudgmentInTermsOfSettlement) :
+    s.partyAppliesForJudgmentInTermsOfSettlement ∧
+      Rule41SettlementJudgmentApplication s ∧
+      s.courtMayGrantJudgmentInTermsOfSettlement :=
+  h hgranted
+
+
+
+/-! Rule 41(4): eligibility to apply and discretionary judgment are distinct. -/
+
+example : Rule41SettlementJudgmentApplication
+    ({ rule41SettlementDefault with
+       settlementReached := True
+       proceedingsWithdrawn := False
+       settlementReducedToWritingAndSigned := True
+       settlementNotCarriedOut := True
+       partyAppliesForJudgmentInTermsOfSettlement := True
+       atLeastFiveDaysNoticeToAllInterestedParties := True
+       courtMayGrantJudgmentInTermsOfSettlement := False
+       courtGrantsJudgmentInTermsOfSettlement := False } : Rule41SettlementPerformance) := by
+  simp [Rule41SettlementJudgmentApplication, rule41SettlementDefault]
+
+example : Rule41SettlementJudgmentOrderCompliant
+    ({ rule41SettlementDefault with
+       settlementReached := True
+       proceedingsWithdrawn := False
+       settlementReducedToWritingAndSigned := True
+       settlementNotCarriedOut := True
+       partyAppliesForJudgmentInTermsOfSettlement := True
+       atLeastFiveDaysNoticeToAllInterestedParties := True
+       courtMayGrantJudgmentInTermsOfSettlement := True
+       courtGrantsJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+  simp [Rule41SettlementJudgmentOrderCompliant,
+    Rule41SettlementJudgmentApplication, rule41SettlementDefault]
+
+example : ¬ Rule41SettlementJudgmentOrderCompliant
+    ({ rule41SettlementDefault with
+       settlementReached := True
+       proceedingsWithdrawn := False
+       settlementReducedToWritingAndSigned := True
+       settlementNotCarriedOut := True
+       partyAppliesForJudgmentInTermsOfSettlement := False
+       atLeastFiveDaysNoticeToAllInterestedParties := True
+       courtMayGrantJudgmentInTermsOfSettlement := True
+       courtGrantsJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+  simp [Rule41SettlementJudgmentOrderCompliant,
+    Rule41SettlementJudgmentApplication, rule41SettlementDefault]
+
+example : ¬ Rule41SettlementJudgmentOrderCompliant
+    ({ rule41SettlementDefault with
+       settlementReached := True
+       proceedingsWithdrawn := False
+       settlementReducedToWritingAndSigned := True
+       settlementNotCarriedOut := True
+       partyAppliesForJudgmentInTermsOfSettlement := True
+       atLeastFiveDaysNoticeToAllInterestedParties := True
+       courtMayGrantJudgmentInTermsOfSettlement := False
+       courtGrantsJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+  simp [Rule41SettlementJudgmentOrderCompliant,
+    Rule41SettlementJudgmentApplication, rule41SettlementDefault]
+
+/-! Rule 42(2) and (3): an application may be pending before subrule (3)
+    notice is satisfied, but no proposed order is issuable yet. -/
+
+example : Rule42ApplicationRouteCompliant
+    ({ rule42Default with
+       partyAffectedApplies := True
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := True
+       affectedPartyAbsentWhenOrderSoughtOrGranted := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
+  simp [Rule42ApplicationRouteCompliant, Rule42GroundForRelief,
+    rule42Default]
+
+example : ¬ Rule42OrderIssuable
+    ({ rule42Default with
+       partyAffectedApplies := True
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := True
+       affectedPartyAbsentWhenOrderSoughtOrGranted := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
+  simp [Rule42OrderIssuable, Rule42ApplicationRouteCompliant,
+    Rule42ProposedOrderNoticeCompliant, Rule42GroundForRelief,
+    rule42Default]
 
 /-! Rule 41(4): the five-day notice period is computed through Rule 1's
     default unqualified-day unit (court days), with service on all interested
@@ -15878,6 +15977,7 @@ example : Rule41SettlementJudgmentApplication
       partyAppliesForJudgmentInTermsOfSettlement := True
       atLeastFiveDaysNoticeToAllInterestedParties := True
       courtMayGrantJudgmentInTermsOfSettlement := True } := by
+      courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41SettlementJudgmentApplication]
 
 example : ¬ Rule41SettlementJudgmentApplication
@@ -15890,6 +15990,7 @@ example : ¬ Rule41SettlementJudgmentApplication
       partyAppliesForJudgmentInTermsOfSettlement := True
       atLeastFiveDaysNoticeToAllInterestedParties := False
       courtMayGrantJudgmentInTermsOfSettlement := True } := by
+      courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41SettlementJudgmentApplication]
 
 
@@ -15914,13 +16015,28 @@ def Rule42GroundForRelief (r : Rule42RescissionVariation) : Prop :=
       r.variationLimitedToAmbiguityErrorOrOmission) ∨
     r.orderResultOfCommonMistake
 
-/-- Rule 42(2) governs an application by an affected party; Rule 42(3)
-applies to every order, including one initiated mero motu. -/
-def Rule42ApplicationAndNoticeCompliant (r : Rule42RescissionVariation) : Prop :=
+/-- Rule 42(2) application route: the court may act on an affected-party
+    application (with notice of that application) or mero motu, but a valid
+    ground in subrule (1) is required in either case. -/
+def Rule42ApplicationRouteCompliant (r : Rule42RescissionVariation) : Prop :=
   (r.partyAffectedApplies ∨ r.courtActsMeroMotu) ∧
     (r.partyAffectedApplies → r.applicationNoticeToAllAffectedInterests) ∧
-    Rule42GroundForRelief r ∧
-    r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder
+    Rule42GroundForRelief r
+
+/-- Rule 42(3) is a separate condition precedent to any proposed order,
+    including an order initiated mero motu. -/
+def Rule42ProposedOrderNoticeCompliant
+    (r : Rule42RescissionVariation) : Prop :=
+  r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder
+
+def Rule42OrderIssuable (r : Rule42RescissionVariation) : Prop :=
+  Rule42ApplicationRouteCompliant r ∧
+    Rule42ProposedOrderNoticeCompliant r
+
+/-- Compatibility aggregate: this is the complete route to an order, not
+    merely an eligible pending application. -/
+def Rule42ApplicationAndNoticeCompliant (r : Rule42RescissionVariation) : Prop :=
+  Rule42OrderIssuable r
 
 theorem rule42_ambiguous_order_variation_limited_to_error
     (r : Rule42RescissionVariation)
@@ -15932,12 +16048,12 @@ theorem rule42_party_application_requires_notice_to_affected_interests
     (r : Rule42RescissionVariation)
     (h : Rule42ApplicationAndNoticeCompliant r)
     (happ : r.partyAffectedApplies) :
-    r.applicationNoticeToAllAffectedInterests := h.2.1 happ
+    r.applicationNoticeToAllAffectedInterests := h.1.2.1 happ
 
 theorem rule42_mero_motu_order_still_requires_notice_of_proposed_order
     (r : Rule42RescissionVariation)
     (h : Rule42ApplicationAndNoticeCompliant r) :
-    r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := h.2.2.2
+    r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := h.2
 
 theorem rule42_mero_motu_route_does_not_require_party_application_notice
     (r : Rule42RescissionVariation)
@@ -15946,7 +16062,7 @@ theorem rule42_mero_motu_route_does_not_require_party_application_notice
     (hground : Rule42GroundForRelief r)
     (hcourt : r.courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder) :
     Rule42ApplicationAndNoticeCompliant r := by
-  exact ⟨Or.inr hmero, (fun happ => False.elim (hnot happ)), hground, hcourt⟩
+  exact ⟨⟨Or.inr hmero, (fun happ => False.elim (hnot happ)), hground⟩, hcourt⟩
 
 /-! ## Rule 42(1)–(3) ground and notice boundary regressions -/
 
@@ -28703,6 +28819,7 @@ example : Rule41AMediationSettlementRule41Bridge
       partyAppliesForJudgmentInTermsOfSettlement := True
       atLeastFiveDaysNoticeToAllInterestedParties := True
       courtMayGrantJudgmentInTermsOfSettlement := True } := by
+      courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41AMediationSettlementRule41Bridge,
     Rule41SettlementJudgmentApplication, rule41AMediationDefault]
 
@@ -28719,6 +28836,7 @@ example : ¬ Rule41AMediationSettlementRule41Bridge
       partyAppliesForJudgmentInTermsOfSettlement := False
       atLeastFiveDaysNoticeToAllInterestedParties := False
       courtMayGrantJudgmentInTermsOfSettlement := False } := by
+      courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41AMediationSettlementRule41Bridge,
     Rule41SettlementJudgmentApplication, rule41AMediationDefault]
 
@@ -28735,6 +28853,7 @@ example : ¬ Rule41AMediationSettlementRule41Bridge
       partyAppliesForJudgmentInTermsOfSettlement := True
       atLeastFiveDaysNoticeToAllInterestedParties := False
       courtMayGrantJudgmentInTermsOfSettlement := True } := by
+      courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41AMediationSettlementRule41Bridge,
     Rule41SettlementJudgmentApplication, rule41AMediationDefault]
 
@@ -31788,6 +31907,7 @@ example : Rule41SettlementJudgmentApplication
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+       courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41SettlementJudgmentApplication]
 
 example : ¬ Rule41SettlementJudgmentApplication
@@ -31800,6 +31920,7 @@ example : ¬ Rule41SettlementJudgmentApplication
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+       courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41SettlementJudgmentApplication]
 
 example : ¬ Rule41SettlementJudgmentApplication
@@ -31812,6 +31933,7 @@ example : ¬ Rule41SettlementJudgmentApplication
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+       courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41SettlementJudgmentApplication]
 
 
@@ -31890,6 +32012,7 @@ example : ¬ Rule41SettlementJudgmentApplication
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := False
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+       courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41SettlementJudgmentApplication]
 
 
@@ -31903,6 +32026,7 @@ example : ¬ Rule41SettlementJudgmentApplication
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+       courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41SettlementJudgmentApplication]
 
 
@@ -31929,6 +32053,7 @@ example : ¬ Rule41SettlementJudgmentApplication
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
        courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
+       courtGrantsJudgmentInTermsOfSettlement := False
   simp [Rule41SettlementJudgmentApplication]
 
 
