@@ -9571,9 +9571,20 @@ def Rule6OppositionDeadlineCompliant
     (rule6NoticeToOpposeExpiry s.noticeOfMotionServiceDate)
     s.oppositionNoticeDeadlineDate = true
 
+/-- Rule 6(5)(b)(iii) requires the notice to state a hearing day at least
+    ten court days after service. This is distinct from the response deadline;
+    unlike the opposition/affidavit clock, the hearing notice uses the ordinary
+    court-day calendar without the 21 December–7 January exclusion. -/
+def Rule6HearingDateCompliant
+    (s : Rule6SetDownSequence2027) : Prop :=
+  Rule6DateNotBeforeMinimum
+    (rule6MinimumHearingDate s.noticeOfMotionServiceDate)
+    s.hearingDate = true
+
 def Rule6OppositionNoticeCompliant
     (s : Rule6SetDownSequence2027) : Prop :=
-  s.oppositionNoticeDelivered ∧
+  Rule6HearingDateCompliant s ∧
+    s.oppositionNoticeDelivered ∧
     Rule6OppositionDeadlineCompliant s ∧
     gregorianDateOnOrBefore s.noticeOfMotionServiceDate
       s.oppositionNoticeDate = true ∧
@@ -9842,9 +9853,31 @@ example : rule6SetDownApplicationExpiry
     some { year := 2027, month := 4, day := 12 } := by
   native_decide
 
+example : rule6MinimumHearingDate
+    { year := 2027, month := 3, day := 9 } =
+    some { year := 2027, month := 3, day := 24 } := by
+  native_decide
+
+example : ¬ Rule6HearingDateCompliant
+    { rule6SetDownSequenceBase2027 with
+      hearingDate := { year := 2027, month := 3, day := 23 } } := by
+  native_decide
+
+example : ¬ Rule6SetDownSequenceCompliant
+    { rule6NoAnsweringAffidavitSetDownFixture2027 with
+      hearingDate := { year := 2027, month := 3, day := 23 } } := by
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+    Rule6HearingDateCompliant, Rule6OppositionDeadlineCompliant,
+    Rule6SetDownTriggerDate, Rule6SetDownAllocationApplicationCompliant,
+    Rule6AllocationApplicationWithinFiveDays,
+    Rule6RegistrarAllocatedDateNoticeCompliant,
+    Rule6AffidavitDeliveryWithinDeadline,
+    rule6NoAnsweringAffidavitSetDownFixture2027,
+    rule6SetDownSequenceBase2027] <;> native_decide
+
 example : Rule6SetDownSequenceCompliant
     rule6NoAnsweringAffidavitSetDownFixture2027 := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9855,7 +9888,7 @@ example : Rule6SetDownSequenceCompliant
 
 example : Rule6SetDownSequenceCompliant
     rule6QuestionOfLawSetDownFixture2027 := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9866,7 +9899,7 @@ example : Rule6SetDownSequenceCompliant
 
 example : Rule6SetDownSequenceCompliant
     rule6AnsweringAndReplyingSetDownFixture2027 := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9877,7 +9910,7 @@ example : Rule6SetDownSequenceCompliant
 
 example : Rule6SetDownSequenceCompliant
     rule6AnsweringWithoutReplySetDownFixture2027 := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9896,7 +9929,7 @@ example : Rule6SetDownSequenceCompliant
 
 example : Rule6SetDownSequenceCompliant
     rule6RespondentFallbackSetDownFixture2027 := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9908,7 +9941,7 @@ example : Rule6SetDownSequenceCompliant
 example : ¬ Rule6SetDownSequenceCompliant
     { rule6NoAnsweringAffidavitSetDownFixture2027 with
       setDownTriggerDate := { year := 2027, month := 4, day := 6 } } := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9920,7 +9953,7 @@ example : ¬ Rule6SetDownSequenceCompliant
 example : ¬ Rule6SetDownSequenceCompliant
     { rule6QuestionOfLawSetDownFixture2027 with
       answeringAffidavitDelivered := true } := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9932,7 +9965,7 @@ example : ¬ Rule6SetDownSequenceCompliant
 example : ¬ Rule6SetDownSequenceCompliant
     { rule6AnsweringAndReplyingSetDownFixture2027 with
       replyingAffidavitDeliveryDate := { year := 2027, month := 4, day := 6 } } := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9944,7 +9977,7 @@ example : ¬ Rule6SetDownSequenceCompliant
 example : ¬ Rule6SetDownSequenceCompliant
     { rule6NoAnsweringAffidavitSetDownFixture2027 with
       allocationApplicationDate := { year := 2027, month := 4, day := 13 } } := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9956,7 +9989,7 @@ example : ¬ Rule6SetDownSequenceCompliant
 example : ¬ Rule6SetDownSequenceCompliant
     { rule6RespondentFallbackSetDownFixture2027 with
       allocationApplicationDate := { year := 2027, month := 4, day := 13 } } := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
@@ -9968,7 +10001,7 @@ example : ¬ Rule6SetDownSequenceCompliant
 example : ¬ Rule6SetDownSequenceCompliant
     { rule6NoAnsweringAffidavitSetDownFixture2027 with
       writtenNoticeDate := { year := 2027, month := 4, day := 21 } } := by
-  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
+  simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant, Rule6HearingDateCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
     Rule6AllocationApplicationWithinFiveDays,
