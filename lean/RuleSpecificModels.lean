@@ -43781,8 +43781,8 @@ structure Rule49RecordDeliveryTimingFacts2026 where
   writtenAgreementAllowsLateRecord : Prop
   affidavitExplainsLateRecord : Prop
   affidavitStatesCondonationWillBeSoughtAtHearing : Prop
-  recordCopiesFiledAfterAcceptance : Prop
-  recordCopiesServedAfterAcceptance : Prop
+  recordCopiesFiledWithinFortyDays : Prop
+  recordCopiesServedWithinFortyDays : Prop
   elapsedCourtDaysSinceRegistrarAcceptedApplication : Nat
   otherPartyAppliesForOrderThatHearingApplicationLapsed : Prop
   courtOrdersHearingApplicationLapsed : Prop
@@ -43801,14 +43801,14 @@ def Rule49RecordDeliveryTimingCompliant2026
   (r.otherPartyAppliesForOrderThatHearingApplicationLapsed →
     (r.hearingDateApplicationAcceptedByRegistrar ∧
       r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
-      (¬ r.recordCopiesFiledAfterAcceptance ∨
-        ¬ r.recordCopiesServedAfterAcceptance))) ∧
+      (¬ r.recordCopiesFiledWithinFortyDays ∨
+        ¬ r.recordCopiesServedWithinFortyDays))) ∧
   (r.courtOrdersHearingApplicationLapsed →
     (r.otherPartyAppliesForOrderThatHearingApplicationLapsed ∧
       r.hearingDateApplicationAcceptedByRegistrar ∧
       r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
-      (¬ r.recordCopiesFiledAfterAcceptance ∨
-        ¬ r.recordCopiesServedAfterAcceptance)))
+      (¬ r.recordCopiesFiledWithinFortyDays ∨
+        ¬ r.recordCopiesServedWithinFortyDays)))
 
 theorem rule49_accepted_application_requires_record_or_permitted_late_record_route
     (r : Rule49RecordDeliveryTimingFacts2026)
@@ -43831,8 +43831,8 @@ theorem rule49_record_application_lapse_order_requires_other_party_application_a
     r.otherPartyAppliesForOrderThatHearingApplicationLapsed ∧
       r.hearingDateApplicationAcceptedByRegistrar ∧
       r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
-      (¬ r.recordCopiesFiledAfterAcceptance ∨
-        ¬ r.recordCopiesServedAfterAcceptance) :=
+      (¬ r.recordCopiesFiledWithinFortyDays ∨
+        ¬ r.recordCopiesServedWithinFortyDays) :=
   h.2.2 horder
 
 def rule49RecordDeliveryTimingValidFixture2026 : Rule49RecordDeliveryTimingFacts2026 :=
@@ -43844,8 +43844,8 @@ def rule49RecordDeliveryTimingValidFixture2026 : Rule49RecordDeliveryTimingFacts
     writtenAgreementAllowsLateRecord := True
     affidavitExplainsLateRecord := False
     affidavitStatesCondonationWillBeSoughtAtHearing := False
-    recordCopiesFiledAfterAcceptance := False
-    recordCopiesServedAfterAcceptance := False
+    recordCopiesFiledWithinFortyDays := False
+    recordCopiesServedWithinFortyDays := False
     elapsedCourtDaysSinceRegistrarAcceptedApplication := 41
     otherPartyAppliesForOrderThatHearingApplicationLapsed := True
     courtOrdersHearingApplicationLapsed := True }
@@ -43864,8 +43864,8 @@ example : Rule49RecordDeliveryTimingCompliant2026
       recordCopiesReadyAtApplication := True
       threeCopiesFiledAtApplication := True
       twoCopiesServedAtApplication := True
-      recordCopiesFiledAfterAcceptance := True
-      recordCopiesServedAfterAcceptance := True
+      recordCopiesFiledWithinFortyDays := True
+      recordCopiesServedWithinFortyDays := True
       elapsedCourtDaysSinceRegistrarAcceptedApplication := 1
       otherPartyAppliesForOrderThatHearingApplicationLapsed := False
       courtOrdersHearingApplicationLapsed := False } := by
