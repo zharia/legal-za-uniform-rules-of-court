@@ -27345,6 +27345,7 @@ structure Rule68AIntermediaryAllowance where
   intermediaryAppointedUnderSection37A1 : Prop
   hoursOrPartAppearedInCourt : Nat
   dailyAppearanceFeeCents : Nat
+  journeyActuallyAndNecessarilyTaken : Prop
   publicTransportUsed : Prop
   leastExpensivePublicFareShortestRoute : Prop
   privateTransportUsed : Prop
@@ -27355,13 +27356,14 @@ structure Rule68AIntermediaryAllowance where
   reasonableActualParkingOrTollExpense : Prop
   residenceAndBusinessAtDifferentLocations : Prop
   closerLocationUsedOrCourtDirectedAlternative : Prop
+  absentForIntermediaryService : Prop
+  actualResidenceAbsenceHours : Nat
   absenceHours : Nat
   publicServiceSubsistenceRateApplied : Prop
   reasonableActualSubsistenceExpenses : Prop
   corroborativeSubsistenceDocumentsProvided : Prop
   fullAbsencePeriodClaimed : Prop
   travelDistanceKilometres : Nat
-  twentyFourHoursAllowedPerSixHundredKmOrPart : Prop
   fareIncludesMealsAndAccommodation : Prop
   subsistenceAllowanceClaimed : Prop
 
@@ -27371,25 +27373,40 @@ def Rule68AAppearanceFeeCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
       min (a.hoursOrPartAppearedInCourt * 21000) 168000
 
 def Rule68ATransportAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
+  (a.publicTransportUsed ∨ a.privateTransportUsed →
+    (a.journeyActuallyAndNecessarilyTaken ∧
+      ¬ (a.publicTransportUsed ∧ a.privateTransportUsed))) ∧
   (a.publicTransportUsed → a.leastExpensivePublicFareShortestRoute) ∧
-    (a.privateTransportUsed →
-      (a.publicServiceMileageAllowanceApplied ∧
-        a.engineCapacityWithin1551To1750Maximum)) ∧
-    (a.parkingOrTollClaimed →
-      (a.satisfactoryProofOfParkingOrToll ∧
-        a.reasonableActualParkingOrTollExpense)) ∧
-    (a.residenceAndBusinessAtDifferentLocations →
-      a.closerLocationUsedOrCourtDirectedAlternative)
+  (a.privateTransportUsed →
+    (a.publicServiceMileageAllowanceApplied ∧
+      a.engineCapacityWithin1551To1750Maximum)) ∧
+  (a.parkingOrTollClaimed →
+    (a.journeyActuallyAndNecessarilyTaken ∧
+      a.satisfactoryProofOfParkingOrToll ∧
+      a.reasonableActualParkingOrTollExpense)) ∧
+  (a.residenceAndBusinessAtDifferentLocations ∧
+      (a.publicTransportUsed ∨ a.privateTransportUsed) →
+    a.closerLocationUsedOrCourtDirectedAlternative)
+
+/-- Rule 68A(3)(c): 24 hours are allowed for every 600 kilometres
+    or part thereof travelled. The amount is a ceiling division, not a free
+    caller-supplied assertion. -/
+def Rule68ATravelAbsenceAllowanceHours
+    (a : Rule68AIntermediaryAllowance) : Nat :=
+  ((a.travelDistanceKilometres + 599) / 600) * 24
 
 def Rule68ASubsistenceAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
-  (a.absenceHours ≥ 24 → a.publicServiceSubsistenceRateApplied) ∧
-    (a.absenceHours < 24 →
-      (a.reasonableActualSubsistenceExpenses ∧
-        a.corroborativeSubsistenceDocumentsProvided)) ∧
-    (a.subsistenceAllowanceClaimed →
-      (a.fullAbsencePeriodClaimed ∧
-        a.twentyFourHoursAllowedPerSixHundredKmOrPart ∧
-        ¬ a.fareIncludesMealsAndAccommodation))
+  a.subsistenceAllowanceClaimed →
+    (a.absentForIntermediaryService ∧
+      a.fullAbsencePeriodClaimed ∧
+      a.absenceHours =
+        a.actualResidenceAbsenceHours + Rule68ATravelAbsenceAllowanceHours a ∧
+      (if a.absenceHours ≥ 24 then
+        a.publicServiceSubsistenceRateApplied
+      else
+        (a.reasonableActualSubsistenceExpenses ∧
+          a.corroborativeSubsistenceDocumentsProvided)) ∧
+      ¬ a.fareIncludesMealsAndAccommodation)
 
 theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_hour_capped_daily
     (a : Rule68AIntermediaryAllowance)
@@ -27400,10 +27417,42 @@ theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_hour_capped_daily
 theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents
     (a : Rule68AIntermediaryAllowance)
     (h : Rule68ASubsistenceAllowanceCompliant a)
+    (hclaimed : a.subsistenceAllowanceClaimed)
     (hshort : a.absenceHours < 24) :
     a.reasonableActualSubsistenceExpenses ∧
-      a.corroborativeSubsistenceDocumentsProvided :=
-  (h.2.1 hshort)
+      a.corroborativeSubsistenceDocumentsProvided := by
+  rcases h hclaimed with ⟨_, _, _, hcosts, _⟩
+  simpa [hshort] using hcosts
+
+example : Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      absentForIntermediaryService := True
+      actualResidenceAbsenceHours := 23
+      absenceHours := 23
+      reasonableActualSubsistenceExpenses := True
+      corroborativeSubsistenceDocumentsProvided := True
+      fullAbsencePeriodClaimed := True
+      subsistenceAllowanceClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : ¬ Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      journeyActuallyAndNecessarilyTaken := True
+      publicTransportUsed := True
+      privateTransportUsed := True
+      leastExpensivePublicFareShortestRoute := True
+      publicServiceMileageAllowanceApplied := True
+      engineCapacityWithin1551To1750Maximum := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+example : ¬ Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      journeyActuallyAndNecessarilyTaken := False
+      parkingOrTollClaimed := True
+      satisfactoryProofOfParkingOrToll := True
+      reasonableActualParkingOrTollExpense := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
 
 /-! ## Rule 69 — Superior Courts legal-practitioner fee tariff -/
 
@@ -27433,7 +27482,7 @@ structure Rule69AdvocateTariffApplication where
   reservationCancellationChargeApplied : Prop
   trialOrOpposedApplication : Prop
   settledWithdrawnOrPostponedAtInstanceOfAnyParty : Prop
-  courtDaysBeforeSetDown : Nat
+  calendarDaysBeforeSetDown : Nat
   reservationFeeCents : Nat
   firstDayFeeCents : Nat
 
@@ -27465,22 +27514,72 @@ def Rule69AppearanceFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
       a.necessaryConsultation ∨ a.necessaryPerusal ∨
       a.inspectionInLocoInSituOrOtherwise) → a.workChargedByQuarterHour)
 
-/-- Reservation fees are permissive, not automatic. A claimed fee is
-    constrained to a trial/opposed application cancelled, settled or postponed
-    at a party's instance, where a cancellation-reservation charge was levied.
-    The amount must not exceed the applicable cap: a full first-day fee for
-    cancellation on set-down day or within two days; two-thirds for three to
-    seven days. No fee is claimable more than seven court days before set-down. -/
+/- Reservation fees are permissive, not automatic. A claimed fee is
+   constrained to a trial/opposed application cancelled, settled or postponed
+   at a party's instance, where a cancellation-reservation charge was levied.
+   The amount must not exceed the applicable cap: a full first-day fee for
+   cancellation on set-down day or within two days; two-thirds for three to
+   seven days. No fee is claimable more than seven calendar days before set-down. -/
 def Rule69ReservationFeeCompliant (a : Rule69AdvocateTariffApplication) : Prop :=
   a.reservationFeeClaimed →
     (a.reservationCancellationChargeApplied ∧
       a.trialOrOpposedApplication ∧
       a.settledWithdrawnOrPostponedAtInstanceOfAnyParty ∧
-      ((a.courtDaysBeforeSetDown ≤ 2 ∧
+      ((a.calendarDaysBeforeSetDown ≤ 2 ∧
           a.reservationFeeCents ≤ a.firstDayFeeCents) ∨
-        (3 ≤ a.courtDaysBeforeSetDown ∧
-          a.courtDaysBeforeSetDown ≤ 7 ∧
+        (3 ≤ a.calendarDaysBeforeSetDown ∧
+          a.calendarDaysBeforeSetDown ≤ 7 ∧
           3 * a.reservationFeeCents ≤ 2 * a.firstDayFeeCents)))
+/- Rule 69(8), tariff item 4 uses ordinary calendar days, not Rule 1 court
+   days. The date resolver makes the calendar-day count explicit. -/
+structure Rule69ReservationDateTimeline where
+  cancellationDate : GregorianDate
+  setDownDate : GregorianDate
+
+def Rule69ReservationCalendarDays
+    (t : Rule69ReservationDateTimeline) : Option Nat :=
+  elapsedGregorianDays t.cancellationDate t.setDownDate
+
+def Rule69ReservationDateConsistent
+    (a : Rule69AdvocateTariffApplication)
+    (t : Rule69ReservationDateTimeline) : Prop :=
+  Rule69ReservationCalendarDays t = some a.calendarDaysBeforeSetDown
+
+def Rule69CalendarReservationFeeCompliant
+    (a : Rule69AdvocateTariffApplication)
+    (t : Rule69ReservationDateTimeline) : Prop :=
+  Rule69ReservationFeeCompliant a ∧
+    (a.reservationFeeClaimed → Rule69ReservationDateConsistent a t)
+
+theorem rule69_reservation_claim_uses_calendar_day_difference
+    (a : Rule69AdvocateTariffApplication)
+    (t : Rule69ReservationDateTimeline)
+    (h : Rule69CalendarReservationFeeCompliant a t)
+    (hclaimed : a.reservationFeeClaimed) :
+    Rule69ReservationCalendarDays t = some a.calendarDaysBeforeSetDown :=
+  h.2 hclaimed
+
+/- A tariff application must satisfy every applicable Rule69 branch. If
+   additional practitioners are included, their directed-scale fee must
+   actually be claimed under one of the three defined scales. -/
+def Rule69TariffApplicationCompliant
+    (a : Rule69AdvocateTariffApplication) : Prop :=
+  Rule69MultiplePractitionerFeesCompliant a ∧
+    Rule69ScaleFeeCompliant a ∧
+    Rule69AppearanceFeeCompliant a ∧
+    Rule69ReservationFeeCompliant a ∧
+    (a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill →
+      a.scaleFeeClaimed)
+
+theorem rule69_multiple_practitioners_require_a_claimed_scale_fee
+    (a : Rule69AdvocateTariffApplication)
+    (h : Rule69TariffApplicationCompliant a)
+    (hmultiple : a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill) :
+    a.scaleFeeClaimed :=
+  h.2.2.2.2 hmultiple
+
+
+
 
 theorem rule69_multiple_appearing_practitioners_require_court_authorisation
     (a : Rule69AdvocateTariffApplication)
@@ -27507,10 +27606,10 @@ theorem rule69_claimed_reservation_fee_requires_charge_and_within_seven_days
     a.reservationCancellationChargeApplied ∧
       a.trialOrOpposedApplication ∧
       a.settledWithdrawnOrPostponedAtInstanceOfAnyParty ∧
-      ((a.courtDaysBeforeSetDown ≤ 2 ∧
+      ((a.calendarDaysBeforeSetDown ≤ 2 ∧
           a.reservationFeeCents ≤ a.firstDayFeeCents) ∨
-        (3 ≤ a.courtDaysBeforeSetDown ∧
-          a.courtDaysBeforeSetDown ≤ 7 ∧
+        (3 ≤ a.calendarDaysBeforeSetDown ∧
+          a.calendarDaysBeforeSetDown ≤ 7 ∧
           3 * a.reservationFeeCents ≤ 2 * a.firstDayFeeCents)) :=
   h hclaimed
 
@@ -27541,7 +27640,7 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     reservationCancellationChargeApplied := False
     trialOrOpposedApplication := False
     settledWithdrawnOrPostponedAtInstanceOfAnyParty := False
-    courtDaysBeforeSetDown := 0
+    calendarDaysBeforeSetDown := 0
     reservationFeeCents := 0
     firstDayFeeCents := 0 }
 
@@ -27560,6 +27659,34 @@ def Rule67A69MultiplePractitionerFeesCompliant
     Rule69MultiplePractitionerFeesCompliant a ∧
     (a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill →
       c.multiplePractitionerFeesAllowed)
+
+/-- Cross-rule scale identity: the scale ordered for multiple practitioners
+    under Rule67A must be the same Scale A/B/C selected and priced under Rule69. -/
+def Rule67A69SelectedScaleCompliant
+    (c : Rule67ACostsAwardAndTaxation)
+    (a : Rule69AdvocateTariffApplication) : Prop :=
+  Rule67A69MultiplePractitionerFeesCompliant c a ∧
+    Rule69ScaleFeeCompliant a ∧
+    (a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill →
+      (a.scaleFeeClaimed ∧
+        match c.multiplePractitionerFeesScaleSpecified with
+        | some .A => a.scaleASelected
+        | some .B => a.scaleBSelected
+        | some .C => a.scaleCSelected
+        | none => False))
+
+theorem rule67a69_additional_practitioner_fee_must_use_the_ordered_scale
+    (c : Rule67ACostsAwardAndTaxation)
+    (a : Rule69AdvocateTariffApplication)
+    (h : Rule67A69SelectedScaleCompliant c a)
+    (hmultiple : a.moreThanOneAppearingPractitionerIncludedInPartyPartyBill) :
+    a.scaleFeeClaimed ∧
+      (match c.multiplePractitionerFeesScaleSpecified with
+      | some .A => a.scaleASelected
+      | some .B => a.scaleBSelected
+      | some .C => a.scaleCSelected
+      | none => False) :=
+  h.2.2 hmultiple
 
 theorem rule67a69_multiple_practitioner_fee_claim_requires_rule69_court_authorisation
     (c : Rule67ACostsAwardAndTaxation)
@@ -27616,6 +27743,56 @@ example : ¬ Rule67A69MultiplePractitionerFeesCompliant
   simp [Rule67A69MultiplePractitionerFeesCompliant,
     Rule67ACostsTariffCompliant, Rule69MultiplePractitionerFeesCompliant,
     rule67ACostsFixture, rule69ReservationFeeFixture]
+
+example : Rule69TariffApplicationCompliant rule69ReservationFeeFixture := by
+  simp [Rule69TariffApplicationCompliant, Rule69MultiplePractitionerFeesCompliant,
+    Rule69ScaleFeeCompliant, Rule69AppearanceFeeCompliant,
+    Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
+
+example : ¬ Rule69TariffApplicationCompliant
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True } := by
+  simp [Rule69TariffApplicationCompliant, Rule69MultiplePractitionerFeesCompliant,
+    Rule69ScaleFeeCompliant, Rule69AppearanceFeeCompliant,
+    Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
+
+example : Rule67A69SelectedScaleCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B }
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True
+      scaleFeeClaimed := True
+      scaleBSelected := True
+      scaleQuarterHourFeeCents := 75000 } := by
+  simp [Rule67A69SelectedScaleCompliant, Rule67A69MultiplePractitionerFeesCompliant,
+    Rule67ACostsTariffCompliant, Rule69MultiplePractitionerFeesCompliant,
+    Rule69ScaleFeeCompliant, rule67ACostsFixture, rule69ReservationFeeFixture]
+
+example : ¬ Rule67A69SelectedScaleCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B }
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True
+      scaleFeeClaimed := True
+      scaleASelected := True
+      scaleQuarterHourFeeCents := 37500 } := by
+  simp [Rule67A69SelectedScaleCompliant, Rule67A69MultiplePractitionerFeesCompliant,
+    Rule67ACostsTariffCompliant, Rule69MultiplePractitionerFeesCompliant,
+    Rule69ScaleFeeCompliant, rule67ACostsFixture, rule69ReservationFeeFixture]
 
 example : Rule69MultiplePractitionerFeesCompliant rule69ReservationFeeFixture := by
   simp [Rule69MultiplePractitionerFeesCompliant, rule69ReservationFeeFixture]
@@ -27719,13 +27896,98 @@ example : ¬ Rule69ScaleFeeCompliant
       scaleQuarterHourFeeCents := 37500 } := by
   simp [Rule69ScaleFeeCompliant, rule69ReservationFeeFixture]
 
+example : Rule69ReservationCalendarDays
+    { cancellationDate := { year := 2027, month := 1, day := 1 }
+      setDownDate := { year := 2027, month := 1, day := 3 } } = some 2 := by
+  decide
+
+example : Rule69ReservationCalendarDays
+    { cancellationDate := { year := 2027, month := 1, day := 1 }
+      setDownDate := { year := 2027, month := 1, day := 4 } } = some 3 := by
+  decide
+
+example : Rule69ReservationCalendarDays
+    { cancellationDate := { year := 2027, month := 1, day := 1 }
+      setDownDate := { year := 2027, month := 1, day := 8 } } = some 7 := by
+  decide
+
+example : Rule69ReservationCalendarDays
+    { cancellationDate := { year := 2027, month := 1, day := 1 }
+      setDownDate := { year := 2027, month := 1, day := 9 } } = some 8 := by
+  decide
+
+example : Rule69ReservationCalendarDays
+    { cancellationDate := { year := 2027, month := 1, day := 4 }
+      setDownDate := { year := 2027, month := 1, day := 1 } } = none := by
+  decide
+
+example : ¬ Rule69CalendarReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := True
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
+      calendarDaysBeforeSetDown := 2
+      reservationFeeCents := 1000
+      firstDayFeeCents := 1000 }
+    { cancellationDate := { year := 2027, month := 1, day := 1 }
+      setDownDate := { year := 2027, month := 1, day := 4 } } := by
+  simp [Rule69CalendarReservationFeeCompliant, Rule69ReservationDateConsistent,
+    Rule69ReservationCalendarDays, Rule69ReservationFeeCompliant,
+    rule69ReservationFeeFixture]
+
+example : Rule69CalendarReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := True
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
+      calendarDaysBeforeSetDown := 3
+      reservationFeeCents := 666
+      firstDayFeeCents := 1000 }
+    { cancellationDate := { year := 2027, month := 1, day := 1 }
+      setDownDate := { year := 2027, month := 1, day := 4 } } := by
+  simp [Rule69CalendarReservationFeeCompliant, Rule69ReservationDateConsistent,
+    Rule69ReservationCalendarDays, Rule69ReservationFeeCompliant,
+    rule69ReservationFeeFixture]
+
+example : Rule69CalendarReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := True
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
+      calendarDaysBeforeSetDown := 2
+      reservationFeeCents := 1000
+      firstDayFeeCents := 1000 }
+    { cancellationDate := { year := 2027, month := 1, day := 1 }
+      setDownDate := { year := 2027, month := 1, day := 3 } } := by
+  simp [Rule69CalendarReservationFeeCompliant, Rule69ReservationDateConsistent,
+    Rule69ReservationCalendarDays, Rule69ReservationFeeCompliant,
+    rule69ReservationFeeFixture]
+
+example : ¬ Rule69CalendarReservationFeeCompliant
+    { rule69ReservationFeeFixture with
+      reservationFeeClaimed := True
+      reservationCancellationChargeApplied := True
+      trialOrOpposedApplication := True
+      settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
+      calendarDaysBeforeSetDown := 2
+      reservationFeeCents := 1000
+      firstDayFeeCents := 1000 }
+    { cancellationDate := { year := 2027, month := 1, day := 1 }
+      setDownDate := { year := 2027, month := 1, day := 4 } } := by
+  simp [Rule69CalendarReservationFeeCompliant, Rule69ReservationDateConsistent,
+    Rule69ReservationCalendarDays, Rule69ReservationFeeCompliant,
+    rule69ReservationFeeFixture]
+
 example : Rule69ReservationFeeCompliant
     { rule69ReservationFeeFixture with
       reservationFeeClaimed := True
       reservationCancellationChargeApplied := True
       trialOrOpposedApplication := True
       settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
-      courtDaysBeforeSetDown := 2
+      calendarDaysBeforeSetDown := 2
       reservationFeeCents := 1000
       firstDayFeeCents := 1000 } := by
   simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
@@ -27736,7 +27998,7 @@ example : Rule69ReservationFeeCompliant
       reservationCancellationChargeApplied := True
       trialOrOpposedApplication := True
       settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
-      courtDaysBeforeSetDown := 7
+      calendarDaysBeforeSetDown := 7
       reservationFeeCents := 666
       firstDayFeeCents := 1000 } := by
   simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
@@ -27750,7 +28012,7 @@ example : ¬ Rule69ReservationFeeCompliant
       reservationCancellationChargeApplied := True
       trialOrOpposedApplication := True
       settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
-      courtDaysBeforeSetDown := 8
+      calendarDaysBeforeSetDown := 8
       reservationFeeCents := 1000
       firstDayFeeCents := 1000 } := by
   simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
@@ -27761,7 +28023,7 @@ example : ¬ Rule69ReservationFeeCompliant
       reservationCancellationChargeApplied := False
       trialOrOpposedApplication := True
       settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
-      courtDaysBeforeSetDown := 2
+      calendarDaysBeforeSetDown := 2
       reservationFeeCents := 1000
       firstDayFeeCents := 1000 } := by
   simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
@@ -27772,7 +28034,7 @@ example : ¬ Rule69ReservationFeeCompliant
       reservationCancellationChargeApplied := True
       trialOrOpposedApplication := True
       settledWithdrawnOrPostponedAtInstanceOfAnyParty := False
-      courtDaysBeforeSetDown := 2
+      calendarDaysBeforeSetDown := 2
       reservationFeeCents := 1000
       firstDayFeeCents := 1000 } := by
   simp [Rule69ReservationFeeCompliant, rule69ReservationFeeFixture]
@@ -40656,6 +40918,7 @@ def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
     intermediaryAppointedUnderSection37A1 := True
     hoursOrPartAppearedInCourt := 0
     dailyAppearanceFeeCents := 0
+    journeyActuallyAndNecessarilyTaken := False
     publicTransportUsed := False
     leastExpensivePublicFareShortestRoute := False
     privateTransportUsed := False
@@ -40666,13 +40929,14 @@ def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
     reasonableActualParkingOrTollExpense := False
     residenceAndBusinessAtDifferentLocations := False
     closerLocationUsedOrCourtDirectedAlternative := False
+    absentForIntermediaryService := False
+    actualResidenceAbsenceHours := 0
     absenceHours := 0
     publicServiceSubsistenceRateApplied := False
     reasonableActualSubsistenceExpenses := False
     corroborativeSubsistenceDocumentsProvided := False
     fullAbsencePeriodClaimed := False
     travelDistanceKilometres := 0
-    twentyFourHoursAllowedPerSixHundredKmOrPart := False
     fareIncludesMealsAndAccommodation := False
     subsistenceAllowanceClaimed := False }
 
@@ -40688,14 +40952,30 @@ example : ¬ Rule68AAppearanceFeeCompliant
       dailyAppearanceFeeCents := 189000 } := by
   simp [Rule68AAppearanceFeeCompliant, rule68ARegressionFixture]
 
+example : ¬ Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      publicTransportUsed := True
+      journeyActuallyAndNecessarilyTaken := False
+      leastExpensivePublicFareShortestRoute := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
 example : Rule68ATransportAllowanceCompliant
     { rule68ARegressionFixture with
+      publicTransportUsed := True
+      journeyActuallyAndNecessarilyTaken := True
+      leastExpensivePublicFareShortestRoute := True } := by
+  simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
+
+example : Rule68ATransportAllowanceCompliant
+    { rule68ARegressionFixture with
+      journeyActuallyAndNecessarilyTaken := True
       publicTransportUsed := True
       leastExpensivePublicFareShortestRoute := True } := by
   simp [Rule68ATransportAllowanceCompliant, rule68ARegressionFixture]
 
 example : ¬ Rule68ATransportAllowanceCompliant
     { rule68ARegressionFixture with
+      journeyActuallyAndNecessarilyTaken := True
       privateTransportUsed := True
       engineCapacityWithin1551To1750Maximum := True
       publicServiceMileageAllowanceApplied := False } := by
@@ -40703,16 +40983,81 @@ example : ¬ Rule68ATransportAllowanceCompliant
 
 example : Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := False
+      absenceHours := 23
+      reasonableActualSubsistenceExpenses := False
+      corroborativeSubsistenceDocumentsProvided := False } := by
+  simp [Rule68ASubsistenceAllowanceCompliant, rule68ARegressionFixture]
+
+example : Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      actualResidenceAbsenceHours := 0
+      travelDistanceKilometres := 601
+      absenceHours := 48
+      publicServiceSubsistenceRateApplied := True
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : ¬ Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := True
+      actualResidenceAbsenceHours := 0
+      travelDistanceKilometres := 601
+      absenceHours := 24
+      publicServiceSubsistenceRateApplied := True
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : ¬ Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      subsistenceAllowanceClaimed := True
+      absentForIntermediaryService := False
+      actualResidenceAbsenceHours := 24
+      absenceHours := 24
+      publicServiceSubsistenceRateApplied := True
+      fullAbsencePeriodClaimed := True } := by
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
+
+example : Rule68ATravelAbsenceAllowanceHours
+    { rule68ARegressionFixture with travelDistanceKilometres := 0 } = 0 := by
+  decide
+
+example : Rule68ATravelAbsenceAllowanceHours
+    { rule68ARegressionFixture with travelDistanceKilometres := 1 } = 24 := by
+  decide
+
+example : Rule68ATravelAbsenceAllowanceHours
+    { rule68ARegressionFixture with travelDistanceKilometres := 600 } = 24 := by
+  decide
+
+example : Rule68ATravelAbsenceAllowanceHours
+    { rule68ARegressionFixture with travelDistanceKilometres := 601 } = 48 := by
+  decide
+
+example : Rule68ASubsistenceAllowanceCompliant
+    { rule68ARegressionFixture with
+      absentForIntermediaryService := True
+      actualResidenceAbsenceHours := 24
       absenceHours := 24
       publicServiceSubsistenceRateApplied := True
       subsistenceAllowanceClaimed := True
       fullAbsencePeriodClaimed := True
-      twentyFourHoursAllowedPerSixHundredKmOrPart := True } := by
+      travelDistanceKilometres := 0 } := by
   simp [Rule68ASubsistenceAllowanceCompliant, rule68ARegressionFixture]
 
 example : ¬ Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
+      absentForIntermediaryService := True
+      subsistenceAllowanceClaimed := True
+      actualResidenceAbsenceHours := 23
       absenceHours := 23
+      fullAbsencePeriodClaimed := True
       reasonableActualSubsistenceExpenses := True
       corroborativeSubsistenceDocumentsProvided := False } := by
   simp [Rule68ASubsistenceAllowanceCompliant, rule68ARegressionFixture]
