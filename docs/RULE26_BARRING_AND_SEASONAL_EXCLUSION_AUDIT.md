@@ -38,7 +38,7 @@ The inventory below is limited to the supplied Uniform Rules transcription. “P
 
 
 
-**Rule 25 automatic-bar mediation route:** Rule26MediatedRule25DeadlineElapsed now applies the same party-specific Rule 41A suspended-date set to all three Rule 25 delivery clocks (15 days under subrule (1), 10 under (4), 10 under (5)). Rule26MediatedRule25AutomaticBar preserves the distinct ipso facto route: the pleading must be necessary, the Rule 25 deadline must be expired under the mediation-adjusted clock, and the pleading must remain undelivered. It does not add the Rule 26 five-day notice requirement to this route. Boundary tests cover Rule 25(5) at ten and eleven counted days while a three-day mediation suspension is active.
+**Rule 25 automatic-bar mediation route:** Rule26MediatedRule25DeadlineElapsed now applies the same party-specific Rule 41A suspended-date set to all three Rule 25 delivery clocks (15 days under subrule (1), 10 under (4), 10 under (5)). Rule26MediatedRule25AutomaticBar preserves the distinct ipso facto route: the pleading must be necessary, the Rule 25 deadline must be expired under the mediation-adjusted clock, and the pleading must remain undelivered. It does not add the Rule 26 five-day notice requirement to this route. Boundary tests cover Rule 25(1) at fifteen/sixteen days, Rule 25(4) at ten/eleven days and Rule 25(5) at ten/eleven days while a three-day mediation suspension is active; the delivered-pleading negative witness is tested after expiry.
 ## Executable evidence
 
 - Five-day bar-notice period: five countable court days elapsed is not yet barred; six is.
@@ -65,7 +65,7 @@ The inventory below is limited to the supplied Uniform Rules transcription. “P
 - [x] Verify the shared Rule 1 court-day and Rule 26 seasonal-exclusion functions against the supplied source transcription; the Rule 41A suspension dates are now composed through the mediated clock model.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [x] Rule 26 notice-first mediated bar: Lean #1709 and Pages #3269–#3271 passed.
-- [ ] Rule 25 automatic-bar mediation extension: code and provenance are committed; Lean #1710 and Pages #3276 are pending.
+- [ ] Rule 25 automatic-bar mediation extension: code and provenance are committed; Lean #1710 passed the initial Rule 25(5) mediated-bar model. The expanded Rule 25(1)/(4)/(5) boundary batch is code commit a1ddc815c59a16d0e894f42d532d8cd18397800d with provenance refresh 9343bfb6cba38d3047cdddbd6cb48c859e5bdefd; Lean #1711 and the refreshed Pages run are pending.
 
 **Source-proof disposition:** Rule 26 and Rule 1 transcriptions and the inline substitution annotation have been reviewed. Rule 26 remains **Partial** pending the listed cross-rule, agreement and source/version proof.
 
