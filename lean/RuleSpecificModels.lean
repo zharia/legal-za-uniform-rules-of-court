@@ -9384,7 +9384,7 @@ example : Rule6OppositionNoticeTimingCompliant rule23StrikeOutFixture := by
 
 example : ¬ Rule6OppositionNoticeTimingCompliant
     { rule23StrikeOutFixture with
-      rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 22 } } := by
+      rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 21 } } := by
   simp [Rule6OppositionNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
     rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
