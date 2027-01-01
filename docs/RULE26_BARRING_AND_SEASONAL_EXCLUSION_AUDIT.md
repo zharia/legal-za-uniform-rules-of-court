@@ -34,14 +34,14 @@ The inventory below is limited to the supplied Uniform Rules transcription. “P
 
 **Explicit non-pleading periods:** Rule 21(2)'s 20-day pre-trial request lead and 10-day further-particulars response are not pleading-delivery periods. Rule 23(1)(a)/(2)(a) notice and cure periods, Rule 23(2) strike-out set-down, and Rule 41A mediation completion/notice periods are not new pleading-delivery deadlines. Rule 41A(4)(c)/(5)(b), however, suspends prescribed pleading-delivery time limits for the relevant party/parties from the signed mediation minute to conclusion; it is a clock modifier, not an additional deadline.
 
-**Cross-rule limitation:** the current Rule 26/Rule 20/22/23/25 date engines apply the Rule 26 seasonal exclusion. They do not yet add the Rule 41A mediation suspension interval to the underlying deadline or five-day Rule 26 notice calculation. The date/time boundary of mediation conclusion must not be invented; the integration increment must preserve that source limitation explicitly.
+**Rule 41A cross-rule clock integration:** Rule41AMediationClockSuspension records whether the suspension applies to this party, the signed-minute and mediation-completion dates, the complete list of fully suspended calendar dates, and whether that list is complete. The validity guard rejects reversed date windows, dates outside the stated interval and incomplete date sets; the deadline resolver returns none rather than asserting expiry when the evidence set is incomplete. Rule26PleadingDeadlineExceededWithMediation combines the Rule 26 seasonal exclusions with the party-specific Rule 41A suspended dates. Rule26FiveCourtDaysElapsedWithMediation applies that combined clock to the five-day bar notice. Rule26MediatedBarSequence composes the underlying pleading deadline, notice service, paused five-day notice period and late-delivery condition. The exact full-day suspension list is an evidence input: the source states suspension to the time of conclusion but does not prescribe an intra-day counting convention, so none is invented.
 
 ## Executable evidence
 
 - Five-day bar-notice period: five countable court days elapsed is not yet barred; six is.
 - Seasonal period: 16 December and 15 January are excluded; 15 December and 16 January are not.
 - Seasonal crossing: a notice delivered 10 December 2026 has five countable days by 19 January 2027 and six by 20 January 2027.
-- Rule 20, Rule 22, Rule 23 exception delivery and all three Rule 25 pleading clocks pass the Rule 26 seasonal-exclusion list to the shared deadline engine. Rule 25(5) now has its own 10/11-court-day boundary pair.
+- Rule 20, Rule 22, Rule 23 exception delivery and all three Rule 25 pleading clocks pass the Rule 26 seasonal-exclusion list to the shared deadline engine. Rule 25(5) has its own 10/11-court-day boundary pair. The mediated Rule 26 bar sequence tests a three-day suspension, paused notice expiry, resumed expiry, a non-participating party, incomplete/invalid suspension dates and an underlying deadline paused before notice.
 - Theorem witnesses distinguish the ipso facto bar for replication/subsequent pleadings from the notice-first route for other pleadings.
 
 ## Semantic cautions and remaining closure work
@@ -54,13 +54,13 @@ The inventory below is limited to the supplied Uniform Rules transcription. “P
 
 ## Acceptance evidence still required
 
-- [ ] Add complete mediation-date suspension composition from Rule 41A(4)(c)/(5)(b) to the Rule 26 five-day notice and underlying pleading clocks; preserve the unknown intra-day conclusion boundary as an explicit limitation.
+- [x] Compose Rule 41A(4)(c)/(5)(b) date suspensions with the Rule 26 five-day notice and underlying pleading clock; preserve the unknown intra-day conclusion boundary as an explicit evidence input.
 - [x] Add positive/negative underlying-deadline and timely/late-delivery witnesses for the Rule 25 automatic-bar route and the non-Rule-25 notice-first route.
 - [x] Add agreed-further-period positive/negative witnesses; the expiry fact remains explicit because Rule 26 prescribes no uniform agreed duration.
 - [x] Reconcile source-defined pleading-delivery clocks in Rules 8 and 20–26; distinguish Rule 21 further particulars, Rule 23 notices/set-down and Rule 41A mediation periods from pleading delivery.
-- [x] Verify the shared Rule 1 court-day and Rule 26 seasonal-exclusion functions against the supplied source transcription; the Rule 41A suspension interval remains a separate cross-rule modifier.
+- [x] Verify the shared Rule 1 court-day and Rule 26 seasonal-exclusion functions against the supplied source transcription; the Rule 41A suspension dates are now composed through the mediated clock model.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
-- [x] Integrated Lean #1705 and Pages #3256 passed the current Rule 25(5) boundary and refreshed provenance; rerun after the Rule 41A integration.
+- [x] Integrated Lean #1706 passed the Rule 41A date modifier; Lean #1707 is the mediated-bar composition gate and Pages #3260 passed the 4,919-declaration provenance.
 
 **Source-proof disposition:** Rule 26 and Rule 1 transcriptions and the inline substitution annotation have been reviewed. Rule 26 remains **Partial** pending the listed cross-rule, agreement and source/version proof.
 
@@ -87,3 +87,10 @@ The full eight-module Lean build and unfinished-proof/axiom guard passed in [run
 ## Rule 25(5) subsequent pleading boundary — 2 January 2027
 
 Added separate positive/negative tests for the Rule 25(5) ten-court-day subsequent-pleading clock: ten counted days is not yet expired; eleven is. This closes a missing direct boundary pair for the third Rule 25 deadline kind. Full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1705](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53213762123); the refreshed 4,915-declaration provenance passed in [Pages run #3256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53213837854).
+
+
+## Rule 41A mediation suspension composed with Rule 26 — 2 January 2027
+
+Added a date-aware suspension record and composed it with the Rule 26 generic pleading clock and five-court-day notice clock. The complete list of fully suspended dates is party-specific and evidence-backed; an incomplete list or reversed/out-of-window dates makes the calculation return no result rather than silently treating the clock as expired. The mediated bar sequence requires the underlying pleading deadline to have expired, notice to have been served, the mediation-adjusted five-day notice period to have expired, and the pleading to remain undelivered. Regressions cover a three-day pause and resumption, a non-participating party, incomplete/invalid date sets, and mediation during the underlying Rule 20 declaration period.
+
+Implementation commit: 4700927978187e71eb6673dcc79d531b4b9aa992. Provenance commit: 657be6c2720050d9a1c48afb3bfe28837dab4f3e. Lean run #1707 is pending; this batch is not counted as validated until it passes.
