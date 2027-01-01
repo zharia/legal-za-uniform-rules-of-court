@@ -10411,49 +10411,49 @@ def rule23LateOppositionNoticeFixture : Rule23ExceptionOrStrikeOut :=
 
 example : ¬ Rule6OppositionNoticeTimely
     rule23LateOppositionNoticeFixture := by
-  simp [Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant]
+  simp [Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6NoOppositionSetDownCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline]
 
 example : Rule6NoOppositionSetDownCompliant
     rule23LateOppositionNoticeFixture := by
-  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate] <;> native_decide
+  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : Rule23StrikeOutCompliant
     rule23LateOppositionNoticeFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule23WithinCourtDays, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule23WithinCourtDays, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : ¬ Rule6NoOppositionSetDownCompliant
     { rule23UnopposedStrikeOutAcceptanceFixture with
       rule6NoticeOfOppositionDelivered := True
       rule6OppositionNoticeDate := { year := 2027, month := 3, day := 24 } } := by
-  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate] <;> native_decide
+  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture] <;> native_decide
 
 example : ¬ Rule6NoOppositionSetDownCompliant
     { rule23UnopposedStrikeOutAcceptanceFixture with
       rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 23 } } := by
-  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate] <;> native_decide
+  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, validGregorianDate, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture] <;> native_decide
 
 example : Rule6NoOppositionSetDownCompliant
     rule23UnopposedStrikeOutAcceptanceFixture := by
-  simp [Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture] <;> native_decide
 
 example : Rule23StrikeOutCompliant
     rule23UnopposedStrikeOutAcceptanceFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23UnopposedStrikeOutAcceptanceFixture with
       strikeOutUnopposedHearingDate := { year := 2027, month := 3, day := 23 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23UnopposedStrikeOutAcceptanceFixture with
       rule6UnopposedRegistrarNoticeHour := 12 } := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23UnopposedStrikeOutAcceptanceFixture with
       rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 3, day := 29 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6DeadlineDateMeetsMinimum, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture] <;> native_decide
 
 
 
@@ -10479,15 +10479,15 @@ def rule23NoReplyingAffidavitTriggerFixture : Rule23ExceptionOrStrikeOut :=
     strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 12 } }
 
 example : Rule6ReplyOrExpiryTriggerCompliant rule23StrikeOutFixture := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule6ReplyOrExpiryTriggerCompliant
     rule23NoAnsweringAffidavitTriggerFixture := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule6ReplyOrExpiryTriggerCompliant
     rule23NoReplyingAffidavitTriggerFixture := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule6ReplyOrExpiryTriggerCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
@@ -10495,45 +10495,45 @@ example : Rule6ReplyOrExpiryTriggerCompliant
       rule6OppositionNoticeDeadlineDate := { year := 2027, month := 1, day := 21 }
       rule6OppositionNoticeDate := { year := 2026, month := 12, day := 18 }
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 1, day := 28 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 9 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23NoReplyingAffidavitTriggerFixture with
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 1, day := 28 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule23StrikeOutCompliant rule23NoAnsweringAffidavitTriggerFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
       strikeOutAllocationApplicationDate := { year := 2027, month := 3, day := 16 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutApplicationDate := { year := 2027, month := 3, day := 8 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       rule6OppositionNoticeDate := { year := 2027, month := 3, day := 8 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23StrikeOutFixture with
       rule6AnsweringAffidavitServiceDate := { year := 2027, month := 3, day := 9 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23StrikeOutFixture with
       rule6ReplyingAffidavitDeliveryDate := { year := 2027, month := 3, day := 16 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 def rule23QuestionOfLawNoticeTriggerFixture : Rule23ExceptionOrStrikeOut :=
   { rule23NoAnsweringAffidavitTriggerFixture with
@@ -10554,183 +10554,157 @@ example : Rule6DeadlineDateMeetsMinimum
 example : ¬ Rule6QuestionOfLawNoticeTimingCompliant
     { rule23QuestionOfLawNoticeTriggerFixture with
       rule6AnsweringAffidavitDelivered := True } := by
-  simp [Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule6OppositionNoticeTimingCompliant rule23StrikeOutFixture := by
-  simp [Rule6OppositionNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6OppositionNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6QuestionOfLawNoticeTimingCompliant, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule6OppositionNoticeTimingCompliant
     { rule23StrikeOutFixture with
       rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 21 } } := by
-  simp [Rule6OppositionNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6OppositionNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6QuestionOfLawNoticeTimingCompliant, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule6OppositionNoticeTimingCompliant
     { rule23StrikeOutFixture with
       rule6OppositionNoticeDate := { year := 2027, month := 3, day := 25 } } := by
-  simp [Rule6OppositionNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6OppositionNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6QuestionOfLawNoticeTimingCompliant, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule6ReplyOrExpiryTriggerCompliant
     rule23QuestionOfLawNoticeTriggerFixture := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule23StrikeOutCompliant
     rule23QuestionOfLawNoticeTriggerFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23QuestionOfLawNoticeTriggerFixture with
       rule6QuestionOfLawNoticeDeliveryDate := { year := 2027, month := 4, day := 6 }
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 4, day := 6 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule23VaguenessNoticeCompliant rule23ExceptionFixture := by
-  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : Rule23ExceptionCompliant rule23ExceptionFixture := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant,
-    Rule23PleadingWithinCourtDays, Rule23WithinCourtDays,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with vaguenessNoticeDelivered := False } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant,
-    Rule23PleadingWithinCourtDays, Rule23WithinCourtDays,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : ¬ Rule23VaguenessNoticeCompliant
     { rule23ExceptionFixture with
       vaguenessNoticeDeliveryDate := { year := 2027, month := 2, day := 16 } } := by
-  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : ¬ Rule23VaguenessNoticeCompliant
     { rule23ExceptionFixture with
       vaguenessReplyDueDate := { year := 2027, month := 3, day := 9 } } := by
-  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       pleadingVagueOrEmbarrassing := False
       pleadingLacksNecessaryAverments := False } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       withinPeriodForSubsequentPleading := False } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, rule23ExceptionFixture]
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture]
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       exceptionDeliveryDate := { year := 2027, month := 3, day := 24 } } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant,
-    Rule23PleadingWithinCourtDays, Rule23WithinCourtDays,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       replyToVaguenessNoticeReceived := False
       exceptionDeliveryDate := { year := 2027, month := 4, day := 1 }
       exceptionSetDownDate := { year := 2027, month := 4, day := 22 } } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
-    Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       exceptionSetDownDate := { year := 2027, month := 4, day := 16 } } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
-    Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : Rule23PleadingOverNotRequired rule23ExceptionFixture := by
-  simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture]
+  simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture]
 
 example : ¬ Rule23PleadingOverNotRequired
     { rule23ExceptionFixture with noPleadingOverRequired := False } := by
-  simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture]
+  simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture]
 
 example : Rule23StrikeOutCompliant rule23StrikeOutFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with strikeOutNoticeDelivered := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with prejudiceIfMatterNotStruck := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with strikeOutApplicationMade := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant]
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23ExceptionFixture]
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutNoticeDeliveryDate := { year := 2027, month := 2, day := 16 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutRemovalDeadlineDate := { year := 2027, month := 3, day := 9 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutAllocationApplicationDate := { year := 2027, month := 3, day := 16 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       pleadingVagueOrEmbarrassing := False
       pleadingLacksNecessaryAverments := True } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
-    Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       pleadingVagueOrEmbarrassing := False
       pleadingLacksNecessaryAverments := True
       vaguenessNoticeDelivered := False } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant,
-    Rule23PleadingWithinCourtDays, Rule23WithinCourtDays,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with groundsClearlyAndConciselyStated := False } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
-    Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : ¬ Rule23ExceptionCompliant
     { rule23ExceptionFixture with
       replyToVaguenessNoticeReceived := False
       exceptionDeliveryDate := { year := 2027, month := 4, day := 2 } } := by
-  simp [Rule23ExceptionCompliant, Rule23ExceptionGround,
-    Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays,
-    Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23ExceptionCompliant, Rule23ExceptionGround, Rule23VaguenessNoticeCompliant, Rule23ExceptionTimingCompliant, Rule23PleadingWithinCourtDays, Rule23WithinCourtDays, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture] <;> native_decide
 
 example : Rule23PleadingOverNotRequired
     { rule23StrikeOutFixture with
       exceptionDelivered := False
       noPleadingOverRequired := True } := by
-  simp [Rule23PleadingOverNotRequired, rule23StrikeOutFixture,
-    rule23ExceptionFixture]
+  simp [Rule23PleadingOverNotRequired, rule23StrikeOutFixture, rule23ExceptionFixture, gregorianOrdinal, gregorianDateOnOrBefore, Rule23WithinCourtDays, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, Rule6OppositionNoticeTimely, Rule6NoOppositionSetDownCompliant, Rule6UnopposedRegistrarNoticeTimingCompliant, Rule6DateNotBeforeMinimum, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture]
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       pleadingContainsScandalousVexatiousOrIrrelevantMatter := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with withinPeriodForSubsequentPleading := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry, Rule6OppositionNoticeTimely, gregorianDateOnOrBefore, gregorianOrdinal, validGregorianDate, Rule6UnopposedRegistrarNoticeTimingCompliant, countSouthAfricanDeadlineDays, ruleCourtDayDeadlineSpecification, rule1DefaultDayUnit, rule23LateOppositionNoticeFixture, rule23UnopposedStrikeOutAcceptanceFixture] <;> native_decide
 
 example : Rule23WithinCourtDays 1 10
     { year := 2027, month := 2, day := 1 }
