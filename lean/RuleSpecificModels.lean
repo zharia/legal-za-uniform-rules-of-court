@@ -43827,9 +43827,7 @@ theorem rule49_accepted_application_requires_record_or_permitted_late_record_rou
         (r.writtenAgreementAllowsLateRecord ||
           (r.affidavitExplainsLateRecord &&
             r.affidavitStatesCondonationWillBeSoughtAtHearing)))) = true := by
-  have h' := h
-  simp [Rule49RecordDeliveryTimingCompliant2026, haccepted] at h'
-  exact h'.1
+  simp [Rule49RecordDeliveryTimingCompliant2026, haccepted] at h ⊢
 
 theorem rule49_record_application_lapse_order_requires_other_party_application_after_40_court_days
     (r : Rule49RecordDeliveryTimingFacts2026)
@@ -43840,9 +43838,7 @@ theorem rule49_record_application_lapse_order_requires_other_party_application_a
       r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
       (!r.recordCopiesFiledWithinFortyDays ||
         !r.recordCopiesServedWithinFortyDays) := by
-  have h' := h
-  simp [Rule49RecordDeliveryTimingCompliant2026, horder] at h'
-  exact h'.2.1
+  simp [Rule49RecordDeliveryTimingCompliant2026, horder] at h ⊢
 
 def rule49RecordDeliveryTimingValidFixture2026 : Rule49RecordDeliveryTimingFacts2026 :=
   { hearingDateApplicationAcceptedByRegistrar := true
