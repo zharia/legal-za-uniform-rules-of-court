@@ -9879,9 +9879,9 @@ example : rule6MinimumHearingDate
     some { year := 2027, month := 3, day := 24 } := by
   native_decide
 
-example : ¬ Rule6HearingDateCompliant
-    { rule6SetDownSequenceBase2027 with
-      hearingDate := { year := 2027, month := 3, day := 23 } } := by
+example : Rule6DateNotBeforeMinimum
+    (rule6MinimumHearingDate { year := 2027, month := 3, day := 9 })
+    { year := 2027, month := 3, day := 23 } = false := by
   native_decide
 
 example : ¬ Rule6SetDownSequenceCompliant
