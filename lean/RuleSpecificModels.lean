@@ -8967,8 +8967,7 @@ structure Rule22PleaFacts where
   anyMaterialFactsNotAdmitted : Prop
   unadmittedFactsIdentifiedAndExtentSpecified : Prop
   defendantMaterialFactsClearlyAndConciselyStated : Prop
-  everyMaterialAllegationHasRecordedDisposition : Prop
-  materialAllegationsOmittedFromPlea : Prop
+  factualAllegationsOmittedFromPlea : Prop
   factsNotAdmittedOrDeniedDeemedAdmitted : Prop
   explanationOrQualificationOfDenialNecessary : Prop
   necessaryExplanationOrQualificationOfDenialStated : Prop
@@ -8993,8 +8992,7 @@ def Rule22PleaDue (p : Rule22PleaFacts) : Prop :=
 
 def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
   p.pleaDelivered →
-    (p.everyMaterialAllegationHasRecordedDisposition ∧
-      (p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∨
+    ((p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∨
         p.anyMaterialFactsNotAdmitted) ∧
       (¬ p.anyMaterialFactsNotAdmitted ∨
         p.unadmittedFactsIdentifiedAndExtentSpecified) ∧
@@ -9031,13 +9029,13 @@ theorem rule22_court_override_power_is_discretionary :
 /-- The deeming rule is a consequence of omission, not an additional
     statement the plea must contain to be procedurally compliant. -/
 def Rule22UnansweredAllegationsDeemedAdmitted (p : Rule22PleaFacts) : Prop :=
-  p.materialAllegationsOmittedFromPlea →
+  p.factualAllegationsOmittedFromPlea →
     p.factsNotAdmittedOrDeniedDeemedAdmitted
 
-theorem rule22_omitted_material_allegations_are_deemed_admitted
+theorem rule22_omitted_factual_allegations_are_deemed_admitted
     (p : Rule22PleaFacts)
     (h : Rule22UnansweredAllegationsDeemedAdmitted p)
-    (homitted : p.materialAllegationsOmittedFromPlea) :
+    (homitted : p.factualAllegationsOmittedFromPlea) :
     p.factsNotAdmittedOrDeniedDeemedAdmitted :=
   h homitted
 
@@ -9055,8 +9053,7 @@ def rule22PleaContentFixture : Rule22PleaFacts where
   anyMaterialFactsNotAdmitted := False
   unadmittedFactsIdentifiedAndExtentSpecified := False
   defendantMaterialFactsClearlyAndConciselyStated := True
-  everyMaterialAllegationHasRecordedDisposition := True
-  materialAllegationsOmittedFromPlea := False
+  factualAllegationsOmittedFromPlea := False
   factsNotAdmittedOrDeniedDeemedAdmitted := False
   explanationOrQualificationOfDenialNecessary := False
   necessaryExplanationOrQualificationOfDenialStated := False
@@ -9094,24 +9091,24 @@ example : ¬ Rule22PleaContentCompliant
 
 example : Rule22UnansweredAllegationsDeemedAdmitted
     { rule22PleaContentFixture with
-      materialAllegationsOmittedFromPlea := True
+      factualAllegationsOmittedFromPlea := True
       factsNotAdmittedOrDeniedDeemedAdmitted := True } := by
   simp [Rule22UnansweredAllegationsDeemedAdmitted, rule22PleaContentFixture]
 
 example : ¬ Rule22UnansweredAllegationsDeemedAdmitted
     { rule22PleaContentFixture with
-      materialAllegationsOmittedFromPlea := True
+      factualAllegationsOmittedFromPlea := True
       factsNotAdmittedOrDeniedDeemedAdmitted := False } := by
   simp [Rule22UnansweredAllegationsDeemedAdmitted, rule22PleaContentFixture]
 
 def Rule22Rule30ActionAvailable (p : Rule22PleaFacts) : Prop :=
   Rule22NonComplianceIsIrregularStep p → p.otherPartyMayActUnderRule30
 
-/-! Per-allegation Rule 22 semantics. The source requires a disposition for
-    each material allegation, makes an unaddressed allegation a deemed admission,
-    requires the extent of any non-admission, and requires a necessary explanation
-    or qualification of a denial. The supplied completeness proposition records
-    that the response list covers the material allegations in the pleading. -/
+/-! Per-allegation Rule 22 semantics. Rule 22(2) governs the answer to
+    material facts; Rule 22(3) deems every factual allegation omitted from the
+    plea to be admitted. The response and allegation inventories are evidence
+    records. Their completeness is kept separate from legal compliance, so an
+    incomplete audit record is not misclassified as an irregular pleading. -/
 
 inductive Rule22AllegationDisposition where
   | admitted
@@ -9135,58 +9132,54 @@ def Rule22AllegationResponseCompliant (r : Rule22AllegationResponse) : Prop :=
 def Rule22AllegationDeemedAdmitted (r : Rule22AllegationResponse) : Prop :=
   r.disposition = .omitted
 
-def Rule22DetailedPleaAllegationsCompliant
-    (responses : List Rule22AllegationResponse)
-    (allMaterialAllegationsRepresented : Prop) : Prop :=
-  allMaterialAllegationsRepresented ∧
-    ∀ response ∈ responses, Rule22AllegationResponseCompliant response
+def Rule22DetailedPleaResponsesCompliant
+    (responses : List Rule22AllegationResponse) : Prop :=
+  ∀ response ∈ responses, Rule22AllegationResponseCompliant response
+
+structure Rule22PleaAuditEvidence where
+  responses : List Rule22AllegationResponse
+  allMaterialFactResponsesAccountedFor : Prop
+  allFactualAllegationsRepresented : Prop
+
+def Rule22PleaEvidenceComplete (e : Rule22PleaAuditEvidence) : Prop :=
+  e.allMaterialFactResponsesAccountedFor ∧ e.allFactualAllegationsRepresented
 
 def Rule22DetailedPleaContentCompliant
-    (p : Rule22PleaFacts)
-    (responses : List Rule22AllegationResponse)
-    (allMaterialAllegationsRepresented : Prop) : Prop :=
-  Rule22PleaContentCompliant p ∧
-    Rule22DetailedPleaAllegationsCompliant responses allMaterialAllegationsRepresented
+    (p : Rule22PleaFacts) (e : Rule22PleaAuditEvidence) : Prop :=
+  Rule22PleaContentCompliant p ∧ Rule22DetailedPleaResponsesCompliant e.responses
+
+def Rule22DetailedPleaAuditComplete
+    (p : Rule22PleaFacts) (e : Rule22PleaAuditEvidence) : Prop :=
+  Rule22DetailedPleaContentCompliant p e ∧ Rule22PleaEvidenceComplete e
 
 def Rule22DetailedNonComplianceIsIrregularStep
-    (p : Rule22PleaFacts)
-    (responses : List Rule22AllegationResponse)
-    (allMaterialAllegationsRepresented : Prop) : Prop :=
-  p.pleaDelivered ∧
-    ¬ Rule22DetailedPleaContentCompliant p responses allMaterialAllegationsRepresented
+    (p : Rule22PleaFacts) (e : Rule22PleaAuditEvidence) : Prop :=
+  p.pleaDelivered ∧ ¬ Rule22DetailedPleaContentCompliant p e
 
 def Rule22DetailedRule30ActionAvailable
-    (p : Rule22PleaFacts)
-    (responses : List Rule22AllegationResponse)
-    (allMaterialAllegationsRepresented : Prop) : Prop :=
-  Rule22DetailedNonComplianceIsIrregularStep p responses
-    allMaterialAllegationsRepresented → p.otherPartyMayActUnderRule30
+    (p : Rule22PleaFacts) (e : Rule22PleaAuditEvidence) : Prop :=
+  Rule22DetailedNonComplianceIsIrregularStep p e → p.otherPartyMayActUnderRule30
 
 theorem rule22_detailed_irregular_plea_entitles_other_party_to_rule30_route
-    (p : Rule22PleaFacts)
-    (responses : List Rule22AllegationResponse)
-    (allMaterialAllegationsRepresented : Prop)
-    (h : Rule22DetailedRule30ActionAvailable p responses allMaterialAllegationsRepresented)
-    (hirregular : Rule22DetailedNonComplianceIsIrregularStep p responses
-      allMaterialAllegationsRepresented) :
+    (p : Rule22PleaFacts) (e : Rule22PleaAuditEvidence)
+    (h : Rule22DetailedRule30ActionAvailable p e)
+    (hirregular : Rule22DetailedNonComplianceIsIrregularStep p e) :
     p.otherPartyMayActUnderRule30 :=
   h hirregular
 
-theorem rule22_detailed_plea_requires_each_material_allegation_to_be_represented
-    (responses : List Rule22AllegationResponse)
-    (allMaterialAllegationsRepresented : Prop)
-    (h : Rule22DetailedPleaAllegationsCompliant responses allMaterialAllegationsRepresented) :
-    allMaterialAllegationsRepresented :=
-  h.1
+theorem rule22_detailed_evidence_requires_every_factual_allegation_to_be_represented
+    (e : Rule22PleaAuditEvidence)
+    (h : Rule22PleaEvidenceComplete e) :
+    e.allFactualAllegationsRepresented :=
+  h.2
 
 theorem rule22_detailed_allegation_response_is_compliant
-    (responses : List Rule22AllegationResponse)
-    (allMaterialAllegationsRepresented : Prop)
-    (h : Rule22DetailedPleaAllegationsCompliant responses allMaterialAllegationsRepresented)
+    (e : Rule22PleaAuditEvidence)
+    (h : Rule22DetailedPleaResponsesCompliant e.responses)
     (response : Rule22AllegationResponse)
-    (hresponse : response ∈ responses) :
+    (hresponse : response ∈ e.responses) :
     Rule22AllegationResponseCompliant response :=
-  h.2 response hresponse
+  h response hresponse
 
 example : Rule22AllegationResponseCompliant
     { disposition := .admitted
@@ -9230,8 +9223,81 @@ example : Rule22AllegationDeemedAdmitted
       explanationOrQualificationStated := False } := by
   rfl
 
-example : Rule22DetailedPleaAllegationsCompliant
+def rule22PleaAuditEvidenceFixture : Rule22PleaAuditEvidence where
+  responses :=
     [{ disposition := .admitted
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .denied
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := True
+       explanationOrQualificationStated := True },
+     { disposition := .confessedAndAvoided
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .notAdmitted
+       extentOfNonAdmissionSpecified := True
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .omitted
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False }]
+  allMaterialFactResponsesAccountedFor := True
+  allFactualAllegationsRepresented := True
+
+example : Rule22DetailedPleaResponsesCompliant
+    rule22PleaAuditEvidenceFixture.responses := by
+  simp [Rule22DetailedPleaResponsesCompliant, Rule22AllegationResponseCompliant,
+    rule22PleaAuditEvidenceFixture]
+
+example : Rule22PleaEvidenceComplete rule22PleaAuditEvidenceFixture := by
+  simp [Rule22PleaEvidenceComplete, rule22PleaAuditEvidenceFixture]
+
+example : Rule22DetailedPleaContentCompliant
+    rule22PleaContentFixture rule22PleaAuditEvidenceFixture := by
+  simp [Rule22DetailedPleaContentCompliant, Rule22DetailedPleaResponsesCompliant,
+    Rule22PleaContentCompliant, Rule22AllegationResponseCompliant,
+    rule22PleaContentFixture, rule22PleaAuditEvidenceFixture]
+
+example : ¬ Rule22DetailedPleaAuditComplete
+    rule22PleaContentFixture
+    { rule22PleaAuditEvidenceFixture with
+      allFactualAllegationsRepresented := False } := by
+  simp [Rule22DetailedPleaAuditComplete, Rule22DetailedPleaContentCompliant,
+    Rule22DetailedPleaResponsesCompliant, Rule22PleaEvidenceComplete,
+    Rule22PleaContentCompliant, Rule22AllegationResponseCompliant,
+    rule22PleaContentFixture, rule22PleaAuditEvidenceFixture]
+
+example : Rule22PleaContentCompliant
+    { rule22PleaContentFixture with
+      materialFactsAdmittedOrDeniedOrConfessedAndAvoided := True } := by
+  simp [Rule22PleaContentCompliant, rule22PleaContentFixture]
+
+example : Rule22DetailedPleaResponsesCompliant
+    [{ disposition := .admitted
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .denied
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := True
+       explanationOrQualificationStated := True },
+     { disposition := .confessedAndAvoided
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .notAdmitted
+       extentOfNonAdmissionSpecified := True
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False },
+     { disposition := .omitted
+       extentOfNonAdmissionSpecified := False
+       explanationOrQualificationNecessary := False
+       explanationOrQualificationStated := False }] := by
+  simp [Rule22DetailedPleaResponsesCompliant, Rule22AllegationResponseCompliant]
        extentOfNonAdmissionSpecified := False
        explanationOrQualificationNecessary := False
        explanationOrQualificationStated := False },
@@ -9265,14 +9331,14 @@ theorem rule22_plea_requires_material_facts_and_responses
     (p : Rule22PleaFacts)
     (h : Rule22PleaContentCompliant p)
     (hplea : p.pleaDelivered) :
-    p.everyMaterialAllegationHasRecordedDisposition ∧
-      (p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∨
-        p.anyMaterialFactsNotAdmitted) ∧
+    (p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∨
+      p.anyMaterialFactsNotAdmitted) ∧
       (¬ p.anyMaterialFactsNotAdmitted ∨
         p.unadmittedFactsIdentifiedAndExtentSpecified) ∧
-      p.defendantMaterialFactsClearlyAndConciselyStated := by
-  have hc := h hplea
-  exact ⟨hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1⟩
+      p.defendantMaterialFactsClearlyAndConciselyStated ∧
+      (p.explanationOrQualificationOfDenialNecessary →
+        p.necessaryExplanationOrQualificationOfDenialStated) :=
+  h hplea
 
 theorem rule22_default_postponement_follows_when_reconvention_would_extinguish_claim
     (p : Rule22PleaFacts)
