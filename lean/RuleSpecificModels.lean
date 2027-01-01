@@ -41520,7 +41520,8 @@ def Rule40PractitionerNominationCompliant
       n.attorneyRequestedAdvocateNomination)) ∧
   (n.advocateNominated →
     (n.attorneyRequestedAdvocateNomination ∧
-      n.nominatedAdvocateWilling ∧ n.nominatedAdvocateAble)) ∧
+      n.nominatedAdvocateWilling ∧ n.nominatedAdvocateAble ∧
+      n.nominatedAdvocateActs)) ∧
   (n.nominatedAdvocateActs →
     (n.advocateNominated ∧ n.nominatedAdvocateWilling ∧
       n.nominatedAdvocateAble)) ∧
@@ -41530,11 +41531,26 @@ def Rule40PractitionerNominationCompliant
     (n.originalPractitionerUnableToAct ∧
       n.replacementNominationRequested ∧
       n.replacementPractitionerWilling ∧
-      n.replacementPractitionerAble)) ∧
+      n.replacementPractitionerAble ∧
+      n.replacementPractitionerActs)) ∧
   (n.replacementPractitionerActs →
     (n.registrarNominatesReplacement ∧
       n.replacementPractitionerWilling ∧
       n.replacementPractitionerAble))
+
+theorem rule40_nominated_advocate_must_act
+    (n : Rule40PractitionerNominationFacts)
+    (h : Rule40PractitionerNominationCompliant n)
+    (hnominated : n.advocateNominated) :
+    n.nominatedAdvocateActs :=
+  (h.2.1 hnominated).2.2.2
+
+theorem rule40_nominated_replacement_practitioner_must_act
+    (n : Rule40PractitionerNominationFacts)
+    (h : Rule40PractitionerNominationCompliant n)
+    (hnominated : n.registrarNominatesReplacement) :
+    n.replacementPractitionerActs :=
+  (h.2.2.2.2.1 hnominated).2.2.2.2
 
 theorem rule40_attorney_satisfaction_triggers_request_to_registrar
     (n : Rule40PractitionerNominationFacts)
@@ -41575,6 +41591,22 @@ example : Rule40PractitionerNominationCompliant rule40NominationValidFixture := 
 example : ¬ Rule40PractitionerNominationCompliant
     { rule40NominationValidFixture with
       attorneyRequestedAdvocateNomination := False } := by
+  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
+
+
+example : ¬ Rule40PractitionerNominationCompliant
+    { rule40NominationValidFixture with
+      nominatedAdvocateActs := False } := by
+  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
+
+example : ¬ Rule40PractitionerNominationCompliant
+    { rule40NominationValidFixture with
+      originalPractitionerUnableToAct := True
+      replacementNominationRequested := True
+      registrarNominatesReplacement := True
+      replacementPractitionerWilling := True
+      replacementPractitionerAble := True
+      replacementPractitionerActs := False } := by
   simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
 
 example : ¬ Rule40PractitionerNominationCompliant
@@ -41728,27 +41760,27 @@ def Rule40PractitionerConductCompliant
       c.judgeLeaveGranted))
 
 example : Rule40PractitionerConductCompliant
-    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
+    ({ practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
       judgeLeaveGranted := True
-      judgeGivesDirectionsForSubstitutePractitioner := False } := by
+      judgeGivesDirectionsForSubstitutePractitioner := False } : Rule40PractitionerConductFacts) := by
   simp [Rule40PractitionerConductCompliant]
 
 example : ¬ Rule40PractitionerConductCompliant
-    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
+    ({ practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
       judgeLeaveGranted := False
-      judgeGivesDirectionsForSubstitutePractitioner := False } := by
+      judgeGivesDirectionsForSubstitutePractitioner := False } : Rule40PractitionerConductFacts) := by
   simp [Rule40PractitionerConductCompliant]
 
 example : Rule40PractitionerConductCompliant
-    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := False
+    ({ practitionerWithdrawsSettlesCompromisesOrDiscontinues := False
       judgeLeaveGranted := False
-      judgeGivesDirectionsForSubstitutePractitioner := False } := by
+      judgeGivesDirectionsForSubstitutePractitioner := False } : Rule40PractitionerConductFacts) := by
   simp [Rule40PractitionerConductCompliant]
 
 example : Rule40PractitionerConductCompliant
-    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
+    ({ practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
       judgeLeaveGranted := True
-      judgeGivesDirectionsForSubstitutePractitioner := True } := by
+      judgeGivesDirectionsForSubstitutePractitioner := True } : Rule40PractitionerConductFacts) := by
   simp [Rule40PractitionerConductCompliant]
 
 structure Rule40CostsAllowanceFacts where
