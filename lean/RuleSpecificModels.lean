@@ -28135,7 +28135,7 @@ def Rule41AMediationCalendarCompliant
               (gregorianDateOnOrBefore orderDate extendedDeadline &&
                 gregorianDateOnOrBefore
                   t.mediationConclusionOrDeemedCompletionDate extendedDeadline) = true
-          | _, _ => false)
+          | _, _ => False)
     | false =>
         t.extensionOrderDate = none ∧
           t.extensionNoticeServedDate = none ∧
