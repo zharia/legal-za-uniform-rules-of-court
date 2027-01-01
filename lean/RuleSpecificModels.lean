@@ -9542,11 +9542,11 @@ structure Rule6SetDownSequence2027 where
   oppositionNoticeDeadlineDate : GregorianDate
   oppositionNoticeDelivered : Prop
   oppositionNoticeDate : GregorianDate
-  questionOfLawNoticeDelivered : Prop
+  questionOfLawNoticeDelivered : Bool
   questionOfLawNoticeDeliveryDate : GregorianDate
-  answeringAffidavitDelivered : Prop
+  answeringAffidavitDelivered : Bool
   answeringAffidavitServiceDate : GregorianDate
-  replyingAffidavitDelivered : Prop
+  replyingAffidavitDelivered : Bool
   replyingAffidavitDeliveryDate : GregorianDate
   setDownTriggerDate : GregorianDate
   applicantAppliedWithinApplicableWindow : Prop
@@ -9626,7 +9626,7 @@ def rule6RespondentSetDownFallbackDate
   | none => none
   | some expiryDate =>
       resolveSouthAfricanDeadlineExpiry
-        (rule6CourtDayDeadlineSpecification 6 5 1
+        (rule6CourtDayDeadlineSpecification 5 1
           "first court day immediately following expiry of applicant's allocation window")
         expiryDate 10 .nextCourtDay 5
 
@@ -9671,7 +9671,7 @@ def Rule6UnopposedRegistrarNoticeCompliant
     gregorianDateStrictlyAfter s.oppositionNoticeDeadlineDate
       s.unopposedRegistrarNoticeDate = true &&
     (match countSouthAfricanDeadlineDays
-      (ruleCourtDayDeadlineSpecification 6 5 1
+      (ruleCourtDayDeadlineSpecification 5 1
         "registrar notice before noon on court day immediately preceding hearing")
       s.unopposedRegistrarNoticeDate s.hearingDate [] with
     | some countedDays => decide (countedDays = 1)
@@ -9685,26 +9685,26 @@ def Rule6SetDownSequenceCompliant
       (¬ (s.oppositionNoticeDelivered ∧
         gregorianDateOnOrBefore s.oppositionNoticeDate
           s.oppositionNoticeDeadlineDate = true)) ∧
-      ¬ s.questionOfLawNoticeDelivered ∧
-      ¬ s.answeringAffidavitDelivered ∧
-      ¬ s.replyingAffidavitDelivered ∧
+      s.questionOfLawNoticeDelivered = false ∧
+      s.answeringAffidavitDelivered = false ∧
+      s.replyingAffidavitDelivered = false ∧
       Rule6DateNotBeforeMinimum
         (rule6MinimumHearingDate s.noticeOfMotionServiceDate)
         s.hearingDate = true ∧
       Rule6UnopposedRegistrarNoticeCompliant s = true
   | .noAnsweringAffidavitOrQuestionOfLawNotice =>
       Rule6OppositionNoticeCompliant s ∧
-      ¬ s.questionOfLawNoticeDelivered ∧
-      ¬ s.answeringAffidavitDelivered ∧
-      ¬ s.replyingAffidavitDelivered ∧
+      s.questionOfLawNoticeDelivered = false ∧
+      s.answeringAffidavitDelivered = false ∧
+      s.replyingAffidavitDelivered = false ∧
       Rule6SetDownTriggerDate s = some s.setDownTriggerDate ∧
       Rule6SetDownAllocationApplicationCompliant s s.setDownTriggerDate ∧
       Rule6RegistrarAllocatedDateNoticeCompliant s
   | .questionOfLawNotice =>
       Rule6OppositionNoticeCompliant s ∧
-      s.questionOfLawNoticeDelivered ∧
-      ¬ s.answeringAffidavitDelivered ∧
-      ¬ s.replyingAffidavitDelivered ∧
+      s.questionOfLawNoticeDelivered = true ∧
+      s.answeringAffidavitDelivered = false ∧
+      s.replyingAffidavitDelivered = false ∧
       gregorianDateOnOrBefore s.oppositionNoticeDate
         s.questionOfLawNoticeDeliveryDate = true ∧
       Rule6AffidavitDeliveryWithinDeadline
@@ -9715,9 +9715,9 @@ def Rule6SetDownSequenceCompliant
       Rule6RegistrarAllocatedDateNoticeCompliant s
   | .answeringAffidavitAndReply =>
       Rule6OppositionNoticeCompliant s ∧
-      ¬ s.questionOfLawNoticeDelivered ∧
-      s.answeringAffidavitDelivered ∧
-      s.replyingAffidavitDelivered ∧
+      s.questionOfLawNoticeDelivered = false ∧
+      s.answeringAffidavitDelivered = true ∧
+      s.replyingAffidavitDelivered = true ∧
       gregorianDateOnOrBefore s.oppositionNoticeDate
         s.answeringAffidavitServiceDate = true ∧
       Rule6AffidavitDeliveryWithinDeadline
@@ -9733,9 +9733,9 @@ def Rule6SetDownSequenceCompliant
       Rule6RegistrarAllocatedDateNoticeCompliant s
   | .answeringAffidavitWithoutReply =>
       Rule6OppositionNoticeCompliant s ∧
-      ¬ s.questionOfLawNoticeDelivered ∧
-      s.answeringAffidavitDelivered ∧
-      ¬ s.replyingAffidavitDelivered ∧
+      s.questionOfLawNoticeDelivered = false ∧
+      s.answeringAffidavitDelivered = true ∧
+      s.replyingAffidavitDelivered = false ∧
       gregorianDateOnOrBefore s.oppositionNoticeDate
         s.answeringAffidavitServiceDate = true ∧
       Rule6AffidavitDeliveryWithinDeadline
@@ -9751,11 +9751,11 @@ def rule6SetDownSequenceBase2027 : Rule6SetDownSequence2027 where
   oppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 24 }
   oppositionNoticeDelivered := True
   oppositionNoticeDate := { year := 2027, month := 3, day := 10 }
-  questionOfLawNoticeDelivered := False
+  questionOfLawNoticeDelivered := false
   questionOfLawNoticeDeliveryDate := { year := 2027, month := 3, day := 17 }
-  answeringAffidavitDelivered := False
+  answeringAffidavitDelivered := false
   answeringAffidavitServiceDate := { year := 2027, month := 3, day := 17 }
-  replyingAffidavitDelivered := False
+  replyingAffidavitDelivered := false
   replyingAffidavitDeliveryDate := { year := 2027, month := 3, day := 24 }
   setDownTriggerDate := { year := 2027, month := 4, day := 5 }
   applicantAppliedWithinApplicableWindow := True
@@ -9780,7 +9780,7 @@ def rule6NoAnsweringAffidavitSetDownFixture2027 : Rule6SetDownSequence2027 :=
 def rule6QuestionOfLawSetDownFixture2027 : Rule6SetDownSequence2027 :=
   { rule6SetDownSequenceBase2027 with
     route := .questionOfLawNotice
-    questionOfLawNoticeDelivered := True
+    questionOfLawNoticeDelivered := true
     setDownTriggerDate := { year := 2027, month := 3, day := 17 }
     allocationApplicationDate := { year := 2027, month := 3, day := 25 }
     registrarNotificationDate := { year := 2027, month := 3, day := 30 }
@@ -9789,8 +9789,8 @@ def rule6QuestionOfLawSetDownFixture2027 : Rule6SetDownSequence2027 :=
 def rule6AnsweringAndReplyingSetDownFixture2027 : Rule6SetDownSequence2027 :=
   { rule6SetDownSequenceBase2027 with
     route := .answeringAffidavitAndReply
-    answeringAffidavitDelivered := True
-    replyingAffidavitDelivered := True
+    answeringAffidavitDelivered := true
+    replyingAffidavitDelivered := true
     setDownTriggerDate := { year := 2027, month := 3, day := 24 }
     allocationApplicationDate := { year := 2027, month := 4, day := 2 }
     registrarNotificationDate := { year := 2027, month := 4, day := 5 }
@@ -9799,17 +9799,17 @@ def rule6AnsweringAndReplyingSetDownFixture2027 : Rule6SetDownSequence2027 :=
 def rule6AnsweringWithoutReplySetDownFixture2027 : Rule6SetDownSequence2027 :=
   { rule6SetDownSequenceBase2027 with
     route := .answeringAffidavitWithoutReply
-    answeringAffidavitDelivered := True
-    replyingAffidavitDelivered := False
+    answeringAffidavitDelivered := true
+    replyingAffidavitDelivered := false
     setDownTriggerDate := { year := 2027, month := 4, day := 5 } }
 
 def rule6UnopposedSetDownFixture2027 : Rule6SetDownSequence2027 :=
   { rule6SetDownSequenceBase2027 with
     route := .unopposedApplication
     oppositionNoticeDelivered := False
-    questionOfLawNoticeDelivered := False
-    answeringAffidavitDelivered := False
-    replyingAffidavitDelivered := False
+    questionOfLawNoticeDelivered := false
+    answeringAffidavitDelivered := false
+    replyingAffidavitDelivered := false
     applicantAppliedWithinApplicableWindow := False
     applicantFailedToApplyWithinApplicableWindow := False
     respondentAppliedImmediatelyUponExpiry := False
@@ -9895,7 +9895,7 @@ example : Rule6SetDownSequenceCompliant
   simp [Rule6SetDownSequenceCompliant, Rule6OppositionDeadlineCompliant,
     Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
     Rule6UnopposedRegistrarNoticeCompliant,
-    Rule6SetDownSequenceBase2027,
+    rule6SetDownSequenceBase2027,
     rule6UnopposedSetDownFixture2027] <;> native_decide
 
 example : Rule6SetDownSequenceCompliant
@@ -9923,7 +9923,7 @@ example : ¬ Rule6SetDownSequenceCompliant
 
 example : ¬ Rule6SetDownSequenceCompliant
     { rule6QuestionOfLawSetDownFixture2027 with
-      answeringAffidavitDelivered := True } := by
+      answeringAffidavitDelivered := true } := by
   simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
@@ -9987,7 +9987,7 @@ example : ¬ Rule6SetDownSequenceCompliant
   simp [Rule6SetDownSequenceCompliant, Rule6OppositionDeadlineCompliant,
     Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
     Rule6UnopposedRegistrarNoticeCompliant,
-    Rule6SetDownSequenceBase2027,
+    rule6SetDownSequenceBase2027,
     rule6UnopposedSetDownFixture2027] <;> native_decide
 
 def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
@@ -37048,7 +37048,7 @@ def rule53ReviewProcedureFixture : Rule53ReviewProcedure2026 where
   opponentStatedPostalOrFaxAddressWhenAvailable := False
   opponentDesiresToDeliverAnsweringAffidavit := False
   daysFromExpiryOfSubrule4WindowToAnsweringAffidavit := 0
-  answeringAffidavitDelivered := False
+  answeringAffidavitDelivered := false
   answeringAffidavitServedOnApplicant := False
   applicantDeliversReplyingAffidavit := False
   daysFromAnsweringAffidavitServiceToReply := 0
@@ -37115,7 +37115,7 @@ example : ValidRule53ReviewProcedure2026
       opponentAppointedPhysicalAddressWithin25Km := True
       opponentDesiresToDeliverAnsweringAffidavit := True
       daysFromExpiryOfSubrule4WindowToAnsweringAffidavit := 30
-      answeringAffidavitDelivered := True } := by
+      answeringAffidavitDelivered := true } := by
   simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
 
 example : ¬ ValidRule53ReviewProcedure2026
@@ -37126,7 +37126,7 @@ example : ¬ ValidRule53ReviewProcedure2026
       opponentAppointedPhysicalAddressWithin25Km := True
       opponentDesiresToDeliverAnsweringAffidavit := True
       daysFromExpiryOfSubrule4WindowToAnsweringAffidavit := 31
-      answeringAffidavitDelivered := True } := by
+      answeringAffidavitDelivered := true } := by
   simp [ValidRule53ReviewProcedure2026, rule53ReviewProcedureFixture]
 
 example : ValidRule53ReviewProcedure2026
