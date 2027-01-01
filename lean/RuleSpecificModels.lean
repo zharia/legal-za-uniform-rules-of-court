@@ -27940,7 +27940,13 @@ example : ¬ Rule69CourtDayReservationFeeCompliant
     { cancellationDate := { year := 2027, month := 1, day := 7 }
       setDownDate := { year := 2027, month := 1, day := 12 }
       additionalDeclaredHolidays := [] } := by
-  native_decide
+  have hcount : Rule69ReservationCourtDays
+      { cancellationDate := { year := 2027, month := 1, day := 7 }
+        setDownDate := { year := 2027, month := 1, day := 12 }
+        additionalDeclaredHolidays := [] } = some 3 := by
+    native_decide
+  simp [Rule69CourtDayReservationFeeCompliant, Rule69ReservationDateConsistent,
+    Rule69ReservationFeeCompliant, rule69ReservationFeeFixture, hcount]
 
 example : Rule69CourtDayReservationFeeCompliant
     { rule69ReservationFeeFixture with
@@ -27954,7 +27960,13 @@ example : Rule69CourtDayReservationFeeCompliant
     { cancellationDate := { year := 2027, month := 1, day := 7 }
       setDownDate := { year := 2027, month := 1, day := 12 }
       additionalDeclaredHolidays := [] } := by
-  native_decide
+  have hcount : Rule69ReservationCourtDays
+      { cancellationDate := { year := 2027, month := 1, day := 7 }
+        setDownDate := { year := 2027, month := 1, day := 12 }
+        additionalDeclaredHolidays := [] } = some 3 := by
+    native_decide
+  simp [Rule69CourtDayReservationFeeCompliant, Rule69ReservationDateConsistent,
+    Rule69ReservationFeeCompliant, rule69ReservationFeeFixture, hcount]
 
 example : Rule69CourtDayReservationFeeCompliant
     { rule69ReservationFeeFixture with
@@ -27968,7 +27980,13 @@ example : Rule69CourtDayReservationFeeCompliant
     { cancellationDate := { year := 2027, month := 1, day := 8 }
       setDownDate := { year := 2027, month := 1, day := 12 }
       additionalDeclaredHolidays := [] } := by
-  native_decide
+  have hcount : Rule69ReservationCourtDays
+      { cancellationDate := { year := 2027, month := 1, day := 8 }
+        setDownDate := { year := 2027, month := 1, day := 12 }
+        additionalDeclaredHolidays := [] } = some 2 := by
+    native_decide
+  simp [Rule69CourtDayReservationFeeCompliant, Rule69ReservationDateConsistent,
+    Rule69ReservationFeeCompliant, rule69ReservationFeeFixture, hcount]
 
 example : ¬ Rule69CourtDayReservationFeeCompliant
     { rule69ReservationFeeFixture with
@@ -27982,7 +28000,13 @@ example : ¬ Rule69CourtDayReservationFeeCompliant
     { cancellationDate := { year := 2027, month := 1, day := 7 }
       setDownDate := { year := 2027, month := 1, day := 12 }
       additionalDeclaredHolidays := [] } := by
-  native_decide
+  have hcount : Rule69ReservationCourtDays
+      { cancellationDate := { year := 2027, month := 1, day := 7 }
+        setDownDate := { year := 2027, month := 1, day := 12 }
+        additionalDeclaredHolidays := [] } = some 3 := by
+    native_decide
+  simp [Rule69CourtDayReservationFeeCompliant, Rule69ReservationDateConsistent,
+    Rule69ReservationFeeCompliant, rule69ReservationFeeFixture, hcount]
 
 example : Rule69ReservationFeeCompliant
     { rule69ReservationFeeFixture with
