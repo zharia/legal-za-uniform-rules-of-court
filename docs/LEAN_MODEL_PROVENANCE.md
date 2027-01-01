@@ -4439,7 +4439,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule69QuarterHourUnitsForMinutes (L27692)
 - def Rule69QuarterHourChargeCompliant (L27695)
 - theorem rule69_unopposed_application_charge_has_one_hour_minimum (L27701)
-**Proof boundary:** Models one-practitioner default, court-authorised additional practitioners and court-directed scales, A/B/C quarter-hour rates, appearance and minimum-hour treatment, and reservation-fee windows. The full tariff line-item catalogue and every fee exception remain open.
+**Proof boundary:** Models one-practitioner default, court-authorised additional practitioners and court-directed scales, A/B/C quarter-hour rates, appearance and minimum-hour treatment, and reservation-fee windows. Typed charge records round positive elapsed minutes upward to 15-minute units and enforce the unopposed one-hour minimum as at least four units; boundary and underclaim regressions cover the minute conversion. No monetary rate is invented for Rule 69(8)(3). Rule 69(3)–(6) remain ellipses in the supplied transcription, and the full tariff source/version and exception audit remain open.
 ### lean/RuleSpecificModels.lean — Rule 70(3B)–(4) — taxation inspection and hearing notice
 **Rule/source references:** [Rule 70(3B)–(4), supplied source text](../Uniform-Rules-of-Court.md#L6524); [Rule 1 court-day definition, same supplied source](../Uniform-Rules-of-Court.md#L1).
 **Declarations:** 6
