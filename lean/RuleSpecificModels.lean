@@ -43960,117 +43960,112 @@ example : Rule49NoticeDateContractCompliant
     followed the former Rule 49(7)(d) is not part of this current contract. -/
 
 structure Rule49CurrentRecordAcceptance2026 where
-  hearingDateApplicationAcceptedByRegistrar : Prop
-  eJusticeOperationalAtAppealDivision : Prop
-  recordCopiesReadyAtApplication : Prop
-  recordDeliveredThroughEJusticeAtApplication : Prop
-  threeCopiesFiledAtApplicationWhenEJusticeUnavailable : Prop
-  twoCopiesServedAtApplicationWhenEJusticeUnavailable : Prop
-  registrarAcceptsApplicationWithoutRecordCopies : Prop
-  writtenAgreementAllowsLateRecord : Prop
-  affidavitExplainsLateRecord : Prop
-  affidavitStatesCondonationWillBeSoughtAtHearing : Prop
+  hearingDateApplicationAcceptedByRegistrar : Bool
+  eJusticeOperationalAtAppealDivision : Bool
+  recordCopiesReadyAtApplication : Bool
+  recordDeliveredThroughEJusticeAtApplication : Bool
+  threeCopiesFiledAtApplicationWhenEJusticeUnavailable : Bool
+  twoCopiesServedAtApplicationWhenEJusticeUnavailable : Bool
+  registrarAcceptsApplicationWithoutRecordCopies : Bool
+  writtenAgreementAllowsLateRecord : Bool
+  affidavitExplainsLateRecord : Bool
+  affidavitStatesCondonationWillBeSoughtAtHearing : Bool
+  deriving DecidableEq, Repr
+
+def Rule49CurrentRecordAcceptanceRouteCompliant2026
+    (r : Rule49CurrentRecordAcceptance2026) : Bool :=
+  if r.recordCopiesReadyAtApplication then
+    if r.eJusticeOperationalAtAppealDivision then
+      r.recordDeliveredThroughEJusticeAtApplication
+    else
+      r.threeCopiesFiledAtApplicationWhenEJusticeUnavailable &&
+        r.twoCopiesServedAtApplicationWhenEJusticeUnavailable
+  else
+    r.registrarAcceptsApplicationWithoutRecordCopies &&
+      (r.writtenAgreementAllowsLateRecord ||
+        (r.affidavitExplainsLateRecord &&
+          r.affidavitStatesCondonationWillBeSoughtAtHearing))
 
 def Rule49CurrentRecordAcceptanceCompliant2026
-    (r : Rule49CurrentRecordAcceptance2026) : Prop :=
-  r.hearingDateApplicationAcceptedByRegistrar →
-    (if r.recordCopiesReadyAtApplication then
-      (if r.eJusticeOperationalAtAppealDivision then
-        r.recordDeliveredThroughEJusticeAtApplication
-      else
-        (r.threeCopiesFiledAtApplicationWhenEJusticeUnavailable ∧
-          r.twoCopiesServedAtApplicationWhenEJusticeUnavailable))
-    else
-      (r.registrarAcceptsApplicationWithoutRecordCopies ∧
-        (r.writtenAgreementAllowsLateRecord ∨
-          (r.affidavitExplainsLateRecord ∧
-            r.affidavitStatesCondonationWillBeSoughtAtHearing))))
+    (r : Rule49CurrentRecordAcceptance2026) : Bool :=
+  !r.hearingDateApplicationAcceptedByRegistrar ||
+    Rule49CurrentRecordAcceptanceRouteCompliant2026 r
 
 theorem rule49_current_record_acceptance_requires_current_ejustice_or_paper_route
     (r : Rule49CurrentRecordAcceptance2026)
-    (h : Rule49CurrentRecordAcceptanceCompliant2026 r)
-    (haccepted : r.hearingDateApplicationAcceptedByRegistrar) :
-    (if r.recordCopiesReadyAtApplication then
-      (if r.eJusticeOperationalAtAppealDivision then
-        r.recordDeliveredThroughEJusticeAtApplication
-      else
-        (r.threeCopiesFiledAtApplicationWhenEJusticeUnavailable ∧
-          r.twoCopiesServedAtApplicationWhenEJusticeUnavailable))
-    else
-      (r.registrarAcceptsApplicationWithoutRecordCopies ∧
-        (r.writtenAgreementAllowsLateRecord ∨
-          (r.affidavitExplainsLateRecord ∧
-            r.affidavitStatesCondonationWillBeSoughtAtHearing)))) :=
-  h haccepted
+    (h : Rule49CurrentRecordAcceptanceCompliant2026 r = true)
+    (haccepted : r.hearingDateApplicationAcceptedByRegistrar = true) :
+    Rule49CurrentRecordAcceptanceRouteCompliant2026 r = true := by
+  simp [Rule49CurrentRecordAcceptanceCompliant2026, haccepted] at h
+  exact h
 
 def rule49CurrentRecordAcceptanceEJusticeFixture2026 :
     Rule49CurrentRecordAcceptance2026 :=
-  { hearingDateApplicationAcceptedByRegistrar := True
-    eJusticeOperationalAtAppealDivision := True
-    recordCopiesReadyAtApplication := True
-    recordDeliveredThroughEJusticeAtApplication := True
-    threeCopiesFiledAtApplicationWhenEJusticeUnavailable := False
-    twoCopiesServedAtApplicationWhenEJusticeUnavailable := False
-    registrarAcceptsApplicationWithoutRecordCopies := False
-    writtenAgreementAllowsLateRecord := False
-    affidavitExplainsLateRecord := False
-    affidavitStatesCondonationWillBeSoughtAtHearing := False }
+  { hearingDateApplicationAcceptedByRegistrar := true
+    eJusticeOperationalAtAppealDivision := true
+    recordCopiesReadyAtApplication := true
+    recordDeliveredThroughEJusticeAtApplication := true
+    threeCopiesFiledAtApplicationWhenEJusticeUnavailable := false
+    twoCopiesServedAtApplicationWhenEJusticeUnavailable := false
+    registrarAcceptsApplicationWithoutRecordCopies := false
+    writtenAgreementAllowsLateRecord := false
+    affidavitExplainsLateRecord := false
+    affidavitStatesCondonationWillBeSoughtAtHearing := false }
 
 def rule49CurrentRecordAcceptanceOfflineFixture2026 :
     Rule49CurrentRecordAcceptance2026 :=
   { rule49CurrentRecordAcceptanceEJusticeFixture2026 with
-    eJusticeOperationalAtAppealDivision := False
-    recordDeliveredThroughEJusticeAtApplication := False
-    threeCopiesFiledAtApplicationWhenEJusticeUnavailable := True
-    twoCopiesServedAtApplicationWhenEJusticeUnavailable := True }
+    eJusticeOperationalAtAppealDivision := false
+    recordDeliveredThroughEJusticeAtApplication := false
+    threeCopiesFiledAtApplicationWhenEJusticeUnavailable := true
+    twoCopiesServedAtApplicationWhenEJusticeUnavailable := true }
 
-example : Rule49CurrentRecordAcceptanceCompliant2026
-    rule49CurrentRecordAcceptanceEJusticeFixture2026 := by
-  simp [Rule49CurrentRecordAcceptanceCompliant2026,
-    rule49CurrentRecordAcceptanceEJusticeFixture2026]
+example :
+    Rule49CurrentRecordAcceptanceCompliant2026
+      rule49CurrentRecordAcceptanceEJusticeFixture2026 = true := by
+  native_decide
 
-example : Rule49CurrentRecordAcceptanceCompliant2026
-    rule49CurrentRecordAcceptanceOfflineFixture2026 := by
-  simp [Rule49CurrentRecordAcceptanceCompliant2026,
-    rule49CurrentRecordAcceptanceOfflineFixture2026,
-    rule49CurrentRecordAcceptanceEJusticeFixture2026]
+example :
+    Rule49CurrentRecordAcceptanceCompliant2026
+      rule49CurrentRecordAcceptanceOfflineFixture2026 = true := by
+  native_decide
 
-example : Rule49CurrentRecordAcceptanceCompliant2026
-    { rule49CurrentRecordAcceptanceEJusticeFixture2026 with
-      recordCopiesReadyAtApplication := False
-      recordDeliveredThroughEJusticeAtApplication := False
-      registrarAcceptsApplicationWithoutRecordCopies := True
-      writtenAgreementAllowsLateRecord := True } := by
-  simp [Rule49CurrentRecordAcceptanceCompliant2026,
-    rule49CurrentRecordAcceptanceEJusticeFixture2026]
+example :
+    Rule49CurrentRecordAcceptanceCompliant2026
+      { rule49CurrentRecordAcceptanceEJusticeFixture2026 with
+        recordCopiesReadyAtApplication := false
+        recordDeliveredThroughEJusticeAtApplication := false
+        registrarAcceptsApplicationWithoutRecordCopies := true
+        writtenAgreementAllowsLateRecord := true } = true := by
+  native_decide
 
-example : Rule49CurrentRecordAcceptanceCompliant2026
-    { rule49CurrentRecordAcceptanceEJusticeFixture2026 with
-      recordCopiesReadyAtApplication := False
-      recordDeliveredThroughEJusticeAtApplication := False
-      registrarAcceptsApplicationWithoutRecordCopies := True
-      affidavitExplainsLateRecord := True
-      affidavitStatesCondonationWillBeSoughtAtHearing := True } := by
-  simp [Rule49CurrentRecordAcceptanceCompliant2026,
-    rule49CurrentRecordAcceptanceEJusticeFixture2026]
+example :
+    Rule49CurrentRecordAcceptanceCompliant2026
+      { rule49CurrentRecordAcceptanceEJusticeFixture2026 with
+        recordCopiesReadyAtApplication := false
+        recordDeliveredThroughEJusticeAtApplication := false
+        registrarAcceptsApplicationWithoutRecordCopies := true
+        affidavitExplainsLateRecord := true
+        affidavitStatesCondonationWillBeSoughtAtHearing := true } = true := by
+  native_decide
 
-example : ¬ Rule49CurrentRecordAcceptanceCompliant2026
-    { rule49CurrentRecordAcceptanceOfflineFixture2026 with
-      twoCopiesServedAtApplicationWhenEJusticeUnavailable := False } := by
-  simp [Rule49CurrentRecordAcceptanceCompliant2026,
-    rule49CurrentRecordAcceptanceOfflineFixture2026,
-    rule49CurrentRecordAcceptanceEJusticeFixture2026]
+example :
+    Rule49CurrentRecordAcceptanceCompliant2026
+      { rule49CurrentRecordAcceptanceOfflineFixture2026 with
+        twoCopiesServedAtApplicationWhenEJusticeUnavailable := false } = false := by
+  native_decide
 
-example : ¬ Rule49CurrentRecordAcceptanceCompliant2026
-    { rule49CurrentRecordAcceptanceEJusticeFixture2026 with
-      recordCopiesReadyAtApplication := False
-      recordDeliveredThroughEJusticeAtApplication := False
-      registrarAcceptsApplicationWithoutRecordCopies := True
-      writtenAgreementAllowsLateRecord := False
-      affidavitExplainsLateRecord := False
-      affidavitStatesCondonationWillBeSoughtAtHearing := False } := by
-  simp [Rule49CurrentRecordAcceptanceCompliant2026,
-    rule49CurrentRecordAcceptanceEJusticeFixture2026]
+example :
+    Rule49CurrentRecordAcceptanceCompliant2026
+      { rule49CurrentRecordAcceptanceEJusticeFixture2026 with
+        recordCopiesReadyAtApplication := false
+        recordDeliveredThroughEJusticeAtApplication := false
+        registrarAcceptsApplicationWithoutRecordCopies := true
+        writtenAgreementAllowsLateRecord := false
+        affidavitExplainsLateRecord := false
+        affidavitStatesCondonationWillBeSoughtAtHearing := false } = false := by
+  native_decide
+
 
 /-! Historical Rule 49(7)(c)–(d) record-acceptance/lapse mechanics, applicable
     only before 30 January 2026. GN R.6975/2025 (GG 53897), effective

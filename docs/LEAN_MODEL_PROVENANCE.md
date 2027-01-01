@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4877 declarations across 420 module/section groups; 419 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4878 declarations across 420 module/section groups; 419 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -6576,15 +6576,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/RuleSpecificModels.lean — Rule 49(2)–(3), (7)(a) — notice dates and current record acceptance
 **Rule/source references:** [Rule 49(2)–(3) and current Rule 49(7)(a), supplied source lines 4796–4985](../Uniform-Rules-of-Court.md#L4796-L4985); [GN R.6975/2025 current-version/deletion overlay](../CURRENT_RULE_SOURCE_BASELINE.md).
-**Rule/source references:** [Rule 49(2)–(3), (7)(a), supplied current source and amendment overlay at `Uniform-Rules-of-Court.md:4796–4985` and `docs/CURRENT_RULE_SOURCE_BASELINE.md`]
-**Declarations:** 7
+**Declarations:** 8
 - def Rule49NoticeDateAndSemanticContractCompliant (L43887)
 - theorem rule49_cross_appeal_date_presence_matches_notice_semantics (L43894)
 - structure Rule49CurrentRecordAcceptance2026 (L43962)
-- def Rule49CurrentRecordAcceptanceCompliant2026 (L43974)
-- theorem rule49_current_record_acceptance_requires_current_ejustice_or_paper_route (L43989)
-- def rule49CurrentRecordAcceptanceEJusticeFixture2026 (L44006)
-- def rule49CurrentRecordAcceptanceOfflineFixture2026 (L44019)
+- def Rule49CurrentRecordAcceptanceCompliant2026 (L43989)
+- def Rule49CurrentRecordAcceptanceRouteCompliant2026 (L43975)
+- theorem rule49_current_record_acceptance_requires_current_ejustice_or_paper_route (L43994)
+- def rule49CurrentRecordAcceptanceEJusticeFixture2026 (L44002)
+- def rule49CurrentRecordAcceptanceOfflineFixture2026 (L44015)
 
 **Proof boundary:** The date contract binds the 20-court-day notice of appeal and the 10-court-day cross-appeal notice to their distinct trigger dates and requires the optional cross-appeal date to be present exactly when that route is used. Current Rule 49(7)(a) record acceptance distinguishes e-Justice delivery, the three-filed/two-served offline route, and the registrar's late-acceptance route supported by written agreement or the prescribed affidavit/condonation indication. No 40-court-day lapse consequence is included in this current contract.
 
@@ -6592,18 +6592,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Former Rule 49(7)(c)–(d), supplied Rule 49 source text lines 4796–4985](../Uniform-Rules-of-Court.md#L4796-L4985); [GN R.6975/2025 deletion effective 30 January 2026](../CURRENT_RULE_SOURCE_BASELINE.md).
 **Rule/source references:** Former Rule 49(7)(c)–(d), deleted by GN R.6975/2025, GG 53897, effective 30 January 2026; disposition recorded in `docs/CURRENT_RULE_SOURCE_BASELINE.md`.
 **Declarations:** 12
-- structure Rule49Pre30Jan2026RecordDeliveryTimingFacts (L44081)
-- def Rule49Pre30Jan2026RecordDeliveryTimingCompliant (L44096)
-- theorem rule49_pre30jan2026_accepted_application_requires_record_or_permitted_late_record_route (L44123)
-- theorem rule49_pre30jan2026_record_application_lapse_order_requires_other_party_application_after_40_court_days (L44149)
-- def rule49Pre30Jan2026RecordDeliveryTimingValidFixture (L44165)
-- def rule49Pre30Jan2026RecordLapseDeadlineSpecification (L44450)
-- def rule49Pre30Jan2026RecordLapseDeadlineExpiry (L44454)
-- structure Rule49Pre30Jan2026RecordLapseDateTimeline (L44459)
-- def Rule49Pre30Jan2026RecordLapseDateTimelineCompliant (L44468)
-- def rule49Pre30Jan2026RecordLapseValidFixture (L44509)
-- structure Rule49Pre30Jan2026RecordDeliveryIntegratedTimeline (L44581)
-- def Rule49Pre30Jan2026RecordDeliveryIntegratedTimelineCompliant (L44585)
+- structure Rule49Pre30Jan2026RecordDeliveryTimingFacts (L44076)
+- def Rule49Pre30Jan2026RecordDeliveryTimingCompliant (L44091)
+- theorem rule49_pre30jan2026_accepted_application_requires_record_or_permitted_late_record_route (L44118)
+- theorem rule49_pre30jan2026_record_application_lapse_order_requires_other_party_application_after_40_court_days (L44144)
+- def rule49Pre30Jan2026RecordDeliveryTimingValidFixture (L44160)
+- def rule49Pre30Jan2026RecordLapseDeadlineSpecification (L44445)
+- def rule49Pre30Jan2026RecordLapseDeadlineExpiry (L44449)
+- structure Rule49Pre30Jan2026RecordLapseDateTimeline (L44454)
+- def Rule49Pre30Jan2026RecordLapseDateTimelineCompliant (L44463)
+- def rule49Pre30Jan2026RecordLapseValidFixture (L44504)
+- structure Rule49Pre30Jan2026RecordDeliveryIntegratedTimeline (L44576)
+- def Rule49Pre30Jan2026RecordDeliveryIntegratedTimelineCompliant (L44580)
 
 **Proof boundary:** The historical model retains the former 40-court-day record-filing/service period and other-party application for a lapse order, joined to actual Gregorian dates. It is available for historical/version analysis only and is not composed into `Rule49CivilAppealCurrent2026` or the current Rule 49(7)(a) acceptance contract. No historical state is treated as an active obligation after the 30 January 2026 deletion.
 
@@ -6611,22 +6611,22 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 ### lean/RuleSpecificModels.lean — Rule 53(1)–(6) — integrated review date timeline
 **Rule/source references:** [Rule 53, supplied source lines 5256–5323](../Uniform-Rules-of-Court.md#L5256-L5323) with Rule 1 court-day computation
 **Declarations:** 3
-- structure Rule53ReviewDateTimeline2026 (L44253)
-- def Rule53ReviewDateTimelineCompliant2026 (L44271)
-- def rule53ReviewDateTimelineValidFixture2026 (L44346)
+- structure Rule53ReviewDateTimeline2026 (L44248)
+- def Rule53ReviewDateTimelineCompliant2026 (L44266)
+- def rule53ReviewDateTimelineValidFixture2026 (L44341)
 
 **Proof boundary:** The date contract joins record dispatch/availability, amendment, original or amended opposition notice, answering affidavit and reply affidavit to their separate triggers and Rule 1 periods. Lower bounds prevent events from predating receipt/availability and same-day receipt/service is permitted where the source allows it. Existing positive/negative examples exercise core timely and late routes; year/holiday, remaining service and amended-notice combinations remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 50(5), (7), (9) — hearing preparation date timeline
 **Rule/source references:** [Rule 50, supplied source lines 5043–5165](../Uniform-Rules-of-Court.md#L5043-L5165) and Rule 1 court-day computation
 **Declarations:** 8
-- def rule50HearingLeadDeadlineSpecification (L44716)
-- def rule50SetDownNoticeDeadlineSpecification (L44720)
-- def rule50RecordServiceLeadDeadlineSpecification (L44724)
-- def rule50AppellantHeadsLeadDeadlineSpecification (L44728)
-- def rule50RespondentHeadsLeadDeadlineSpecification (L44732)
-- def rule50CourtDayMinimumLeadSatisfied (L44736)
-- structure Rule50HearingDateTimeline2026 (L44743)
-- def Rule50HearingDateTimelineCompliant2026 (L44754)
+- def rule50HearingLeadDeadlineSpecification (L44711)
+- def rule50SetDownNoticeDeadlineSpecification (L44715)
+- def rule50RecordServiceLeadDeadlineSpecification (L44719)
+- def rule50AppellantHeadsLeadDeadlineSpecification (L44723)
+- def rule50RespondentHeadsLeadDeadlineSpecification (L44727)
+- def rule50CourtDayMinimumLeadSatisfied (L44731)
+- structure Rule50HearingDateTimeline2026 (L44738)
+- def Rule50HearingDateTimelineCompliant2026 (L44749)
 
 **Proof boundary:** The timeline binds simultaneous registrar record lodging, a 40-court-day hearing lead unless all parties consent in writing to an earlier date, 20-court-day set-down notice, 15-court-day certified-record service, appellant heads and 10-court-day respondent heads. Eight regression examples exercise the exact no-consent limits, the written-consent alternative, one-day-late notice/service/heads, and failure to lodge the record at the hearing-date application.
