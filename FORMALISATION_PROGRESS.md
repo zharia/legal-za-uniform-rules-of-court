@@ -1,5 +1,11 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 69 quarter-hour tariff arithmetic
+
+Added a typed charge-kind vocabulary and a typed quarter-hour charge record for subsequent opposed-application days, unopposed applications and each of the six Rule 69(8)(3) work categories. The calculator rounds any positive number of elapsed minutes upward to complete 15-minute units. Unopposed applications apply the tariff's one-hour minimum as at least four units, without inventing a monetary rate for item 3. Regressions cover 1, 15, 16, 30, 31, 60 and 61 minutes, correct and underclaimed units, and the unopposed minimum. Four declarations were added to the Rule 69 semantic group; provenance is refreshed to 4,914 declarations.
+
+Implementation commit: 8e0e529de495ed398b6ec721a9000da138bd7d77. Provenance commit: 6994866e05d6a50a60f856998283bbfbdf7ec09e. Lean run #1702 and Pages run #3245 are the acceptance gates; validation is pending at this checkpoint. Rule 69 and M4 remain open for omitted source subrules (3)–(6), historical amendment proof and independent review.
+
 ## Latest validated batch — Rules 69–70 and milestone baseline
 
 - **Code head:** 914bb71f101d7dbb2520f3195585f140285af9b5 on main.
