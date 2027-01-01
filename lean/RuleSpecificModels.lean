@@ -37497,7 +37497,8 @@ def Rule32HearingOutcomeCompliant
       o.judgmentAgainstDefendantNotEntitled)) ∧
   (o.defendantEntitledToDefendPartOfClaim →
     (o.leaveGrantedForPartOfClaim ∧
-      (o.balancePaidToPlaintiff ∨ o.judgmentEnteredForBalance))) ∧
+      ((o.balancePaidToPlaintiff ∧ ¬ o.judgmentEnteredForBalance) ∨
+        (¬ o.balancePaidToPlaintiff ∧ o.judgmentEnteredForBalance)))) ∧
   (o.courtGrantsLeaveToDefend →
     o.leaveGrantedUnconditionallyOrOnTerms)
 
@@ -40687,7 +40688,8 @@ theorem rule32_partial_defence_requires_leave_and_balance_disposition
     (h : Rule32HearingOutcomeCompliant o)
     (hpartial : o.defendantEntitledToDefendPartOfClaim) :
     o.leaveGrantedForPartOfClaim ∧
-      (o.balancePaidToPlaintiff ∨ o.judgmentEnteredForBalance) :=
+      ((o.balancePaidToPlaintiff ∧ ¬ o.judgmentEnteredForBalance) ∨
+        (¬ o.balancePaidToPlaintiff ∧ o.judgmentEnteredForBalance)) :=
   (h.2.2.2.1 hpartial)
 
 theorem rule32_mixed_and_partial_defence_requires_both_orders
@@ -40698,7 +40700,8 @@ theorem rule32_mixed_and_partial_defence_requires_both_orders
     (o.leaveGrantedToEntitledDefendant ∧
       o.judgmentAgainstDefendantNotEntitled) ∧
     (o.leaveGrantedForPartOfClaim ∧
-      (o.balancePaidToPlaintiff ∨ o.judgmentEnteredForBalance)) :=
+      ((o.balancePaidToPlaintiff ∧ ¬ o.judgmentEnteredForBalance) ∨
+        (¬ o.balancePaidToPlaintiff ∧ o.judgmentEnteredForBalance))) :=
   ⟨h.2.2.1 hmixed, h.2.2.2.1 hpartial⟩
 
 theorem rule32_attorney_client_costs_require_stay_and_rule32_9a_ground
@@ -40824,6 +40827,34 @@ example : ¬ Rule32IntegratedCostsOrderCompliant
       courtFindsDefenceUnreasonable := False
       plaintiffCostsTaxedAttorneyAndClientAfterTrial := False } := by
   simp [Rule32IntegratedCostsOrderCompliant]
+
+
+
+theorem rule32_paid_balance_precludes_duplicate_balance_judgment
+    (o : Rule32HearingOutcomeFacts)
+    (h : Rule32HearingOutcomeCompliant o)
+    (hpartial : o.defendantEntitledToDefendPartOfClaim)
+    (hpaid : o.balancePaidToPlaintiff) :
+    ¬ o.judgmentEnteredForBalance := by
+  have hdisposition := (h.2.2.2.1 hpartial).2
+  rcases hdisposition with hpaidOnly | hjudgmentOnly
+  · exact hpaidOnly.2
+  · exact (hjudgmentOnly.1 hpaid).elim
+
+example : ¬ Rule32HearingOutcomeCompliant
+    { defendantEstablishedSecurityOrBonaFideDefence := False
+      courtGrantsLeaveToDefend := False
+      actionProceedsAsIfNoSummaryJudgmentApplication := False
+      summaryJudgmentEntered := False
+      multipleDefendantsWithDifferentEntitlement := False
+      leaveGrantedToEntitledDefendant := False
+      judgmentAgainstDefendantNotEntitled := False
+      defendantEntitledToDefendPartOfClaim := True
+      leaveGrantedForPartOfClaim := True
+      judgmentEnteredForBalance := True
+      balancePaidToPlaintiff := True
+      leaveGrantedUnconditionallyOrOnTerms := False } := by
+  simp [Rule32HearingOutcomeCompliant]
 
 
 end SouthAfricanUniformRules
