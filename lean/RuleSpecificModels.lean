@@ -8400,6 +8400,85 @@ theorem rule20_declaration_must_state_claim_nature_legal_conclusions_and_relief
   rcases h hrequired with ⟨_, hdelivered, hnature, hlegal, hrelief, hseparate⟩
   exact ⟨hdelivered, hnature, hlegal, hrelief, hseparate⟩
 
+def rule20DeclarationFixture : Rule20DeclarationDuty where
+  claimIsDebtOrLiquidatedDemand := True
+  defendantDeliveredNoticeToDefend := True
+  summonsIsCombined := False
+  plaintiffReceivedNotice := True
+  receiptDate := { year := 2026, month := 2, day := 2 }
+  declarationDeliveryDate := { year := 2026, month := 2, day := 23 }
+  declarationDelivered := True
+  natureOfClaimStated := True
+  legalConclusionsStated := True
+  reliefPrayedFor := True
+  severalDistinctClaimsFoundedOnSeparateAndDistinctFacts := False
+  separateDistinctClaimsAndFacts := False
+
+example : Rule20DeclarationRequired rule20DeclarationFixture := by
+  simp [Rule20DeclarationRequired, rule20DeclarationFixture]
+
+example : Rule20DeclarationCompliant rule20DeclarationFixture := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+example : ¬ Rule20DeclarationRequired
+    { rule20DeclarationFixture with claimIsDebtOrLiquidatedDemand := False } := by
+  simp [Rule20DeclarationRequired, rule20DeclarationFixture]
+
+example : ¬ Rule20DeclarationRequired
+    { rule20DeclarationFixture with defendantDeliveredNoticeToDefend := False } := by
+  simp [Rule20DeclarationRequired, rule20DeclarationFixture]
+
+example : ¬ Rule20DeclarationRequired
+    { rule20DeclarationFixture with plaintiffReceivedNotice := False } := by
+  simp [Rule20DeclarationRequired, rule20DeclarationFixture]
+
+example : Rule20DeclarationCompliant
+    { rule20DeclarationFixture with summonsIsCombined := True } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    rule20DeclarationFixture]
+
+example : ¬ Rule20DeclarationCompliant
+    { rule20DeclarationFixture with declarationDelivered := False } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+example : ¬ Rule20DeclarationCompliant
+    { rule20DeclarationFixture with natureOfClaimStated := False } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+example : ¬ Rule20DeclarationCompliant
+    { rule20DeclarationFixture with legalConclusionsStated := False } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+example : ¬ Rule20DeclarationCompliant
+    { rule20DeclarationFixture with reliefPrayedFor := False } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+example : ¬ Rule20DeclarationCompliant
+    { rule20DeclarationFixture with
+      declarationDeliveryDate := { year := 2026, month := 2, day := 24 } } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+example : ¬ Rule20DeclarationCompliant
+    { rule20DeclarationFixture with
+      severalDistinctClaimsFoundedOnSeparateAndDistinctFacts := True
+      separateDistinctClaimsAndFacts := False } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+example : Rule20DeclarationCompliant
+    { rule20DeclarationFixture with
+      severalDistinctClaimsFoundedOnSeparateAndDistinctFacts := False
+      separateDistinctClaimsAndFacts := False } := by
+  simp [Rule20DeclarationCompliant, Rule20DeclarationRequired,
+    Rule20DeclarationDateTimely, rule20DeclarationFixture] <;> native_decide
+
+
 example :
     Rule20DeclarationDateTimely
       { year := 2026, month := 2, day := 2 }
@@ -8553,6 +8632,19 @@ def Rule21WastedCostsOrderCompliant (p : Rule21FurtherParticulars) : Prop :=
       p.wastedCostsPayableByEitherParty ∧
       p.wastedCostsBasisAttorneyClientOrOtherwise)
 
+/-- End-to-end Rule 21 gate. It composes the permitted request, mandatory
+    response, both parties' signature routes, discretionary remedies and
+    mandatory/discretionary costs consequences without turning court powers
+    into duties to exercise them. -/
+def Rule21ProcedureCompliant (p : Rule21FurtherParticulars) : Prop :=
+  (p.replyDelivered → p.requestDelivered) ∧
+  (p.requestDelivered → Rule21RequestPermitted p) ∧
+  Rule21SignatureCompliant p ∧
+  Rule21ReplyCompliant p ∧
+  Rule21CourtOrderCompliant p ∧
+  Rule21CostsReviewCompliant p ∧
+  Rule21WastedCostsOrderCompliant p
+
 def Rule21WastedCostsNormativeForce : NormativeForce := .discretionary
 
 theorem rule21_wasted_costs_power_is_discretionary :
@@ -8644,6 +8736,160 @@ example :
       { year := 2026, month := 12, day := 10 }
       { year := 2027, month := 1, day := 4 } = false := by
   native_decide
+
+def rule21FurtherParticularsFixture : Rule21FurtherParticulars where
+  pleadingsClosed := True
+  requestDate := { year := 2026, month := 2, day := 2 }
+  trialDate := { year := 2026, month := 3, day := 2 }
+  requestReceiptDate := { year := 2026, month := 2, day := 2 }
+  replyDeliveryDate := { year := 2026, month := 2, day := 16 }
+  strictlyNecessaryForTrialPreparation := True
+  requestDelivered := True
+  replyDelivered := True
+  requestingPartyLitigatesInPerson := False
+  replyingPartyLitigatesInPerson := False
+  requestSignedByAdvocateAndAttorney := True
+  requestSignedByQualifyingAttorneyAlone := False
+  replySignedByAdvocateAndAttorney := True
+  replySignedByQualifyingAttorneyAlone := False
+  requestedPartyFailedOrInsufficientlyReplied := False
+  partyAppliesForCourtOrder := False
+  courtOrdersDeliveryOrDismissalOrStrikeOut := False
+  trialConcluded := False
+  requestOrReplyUnnecessary := False
+  courtDisallowsUnnecessaryCosts := False
+  courtOrdersWastedCosts := False
+  wastedCostsPayableByEitherParty := False
+  wastedCostsBasisAttorneyClientOrOtherwise := False
+
+example : Rule21ProcedureCompliant rule21FurtherParticularsFixture := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with pleadingsClosed := False } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      requestDate := { year := 2026, month := 2, day := 3 } } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      strictlyNecessaryForTrialPreparation := False } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      requestSignedByAdvocateAndAttorney := False
+      requestSignedByQualifyingAttorneyAlone := False } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      replyDeliveryDate := { year := 2026, month := 2, day := 17 } } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      requestDelivered := False } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture]
+
+example : Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      requestedPartyFailedOrInsufficientlyReplied := True
+      partyAppliesForCourtOrder := True
+      courtOrdersDeliveryOrDismissalOrStrikeOut := True } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      requestedPartyFailedOrInsufficientlyReplied := False
+      partyAppliesForCourtOrder := True
+      courtOrdersDeliveryOrDismissalOrStrikeOut := True } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      trialConcluded := True
+      requestOrReplyUnnecessary := True
+      courtDisallowsUnnecessaryCosts := True
+      courtOrdersWastedCosts := True
+      wastedCostsPayableByEitherParty := True
+      wastedCostsBasisAttorneyClientOrOtherwise := True } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      trialConcluded := True
+      requestOrReplyUnnecessary := True
+      courtDisallowsUnnecessaryCosts := False } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : ¬ Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      courtOrdersWastedCosts := True } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
 
 def rule22PleaDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 22 1 20
