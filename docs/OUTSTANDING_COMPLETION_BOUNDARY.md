@@ -1,5 +1,31 @@
 # Current execution checkpoint and binding instructions — 1 January 2027
 
+## Latest validated integrated state — 1 January 2027
+
+- **Code head:** `111d06ec60127affa21e2797ab2ed7ac0477d4f9` on `main`.
+- **Lean and guard:** the integrated eight-module Lean build and unfinished-proof/axiom guard passed in [run #1599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53115318796), for that exact code head.
+- **Integrated Rule batch:** Rule 6(5)(c) timely-opposition semantics feed the Rule 23 no-opposition route; Rule 8(11) composes the inclusive Rule 26 seasonal pleading exclusion; Rule 26 has the court-ordered Rule 8(8) plea route; Rule 21 legacy definitions delegate to the canonical date-based model with further application/costs countermodels; Rule 20 has distinct-claim and non-trigger witnesses.
+- **Provenance:** exact inventory: 4,692 declarations in eight Lean modules, 406 module/section groups, 405 with explicit Rule/Gazette/document links. Regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`. These counts establish inventory metadata, not legal completeness.
+- **Documentation reconciliation:** Rule 6, Rule 21, Rule 23, Rules 20–27, Rule 26, semantic register and master matrix have subsequent updates. The consolidated Pages/source-consistency/browser pipeline has **not yet been evidenced as passing against the refreshed documentation head**. Do not infer that the Lean run covers those later documentation commits.
+- **Disposition:** no Rule or milestone is promoted to Complete by this batch. Rules 6, 8 and 20–27 remain Partial.
+
+## Outstanding gates — current
+
+1. **M1–M4 semantic/source completion:** complete clause-to-predicate reconciliation across every operative subrule, paragraph, proviso, exception, discretion, remedy, actor, trigger and cross-reference; add adversarial and boundary witnesses where coverage is incomplete. The Rule 26 pleading-deadline inventory is not exhaustive.
+2. **Source/version proof:** reconcile amendments, commencement, supersession and effective text using only the admitted repository source corpus. Keep unavailable external statutory dependencies opaque. Record unresolved Gazette/source gaps rather than infer their contents.
+3. **M5 forms:** 37/38 active forms have recorded page-image comparison; Second Schedule Form D remains unresolved. Its authoritative body/current-use status and page-image proof are not established. The Rule 54(8)(d)(iv)–(v)/Form 16B contact-field discrepancy remains unresolved notwithstanding the completed Form 16B image comparison. Form 21 condition 9(a)'s commission formula is blank in the source and must not be invented. Full typed schemas and end-to-end Rule/form assurance remain incomplete.
+4. **M0/M6/M7 evidence:** finish permitted-corpus source reconciliation, the five older tariff impact proofs, the remaining amendment/version mappings and administrative Division/seat/directive inventories to their stated scope. Do not use local directives or external sources to support national Rule semantics.
+5. **Validation:** run the consolidated Pages provenance, legal-source consistency and browser acceptance pipeline against the final documentation/code head; fix every failure and verify the exact successful commit. Lean success alone is insufficient.
+6. **Independent audit and review:** after the M9 completion-candidate SHA is frozen, execute A1–A8 against the entire repository, not merely recent commits. Independent South African practitioner review and manual accessibility review require actual reviewers; they cannot be self-certified.
+
+## Execution constraint
+
+Continue in integrated multi-Rule batches on `main`; do not create branches or pull requests. Prioritise executable model/test work over administrative edits. A blocked source or review item must not stop unrelated Rules. Maintain the progress log, matrix, specialist evidence registers and this boundary ledger together. Never describe the repository as legally complete while the above gates remain open.
+
+---
+
+# Current execution checkpoint and binding instructions — 1 January 2027
+
 ## 1 January 2027 — Rules 22, 24 and 26 pleading correction batch
 
 - **Code:** commits `68afb462dab68b678deb44f7eba71d85a2308233`, `a885c89425b2e8b702b3ea9c8a69bdba06a57a60` and `07a636d94411a93fead3108a462542bbe3b6c785` on `main`.
