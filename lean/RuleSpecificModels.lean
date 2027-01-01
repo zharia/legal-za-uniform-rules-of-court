@@ -43440,90 +43440,280 @@ example : ¬ Rule38AReferralDecisionCompliant
 
 
 
-/-! Rule 48(6)(b): the optional submissions on further information have
-    their own ten-court-day date calculation. This route is conditional on
-    both a judicial request for further information and the parties' election
-    to make submissions; the timetable does not make submissions mandatory. -/
+/-! ## Rule 48 — complete optional and triggered deadline sequence
+
+Rule 1 supplies the default court-day convention for the unqualified periods.
+The existing 15/20/15/20/10-day specifications are used directly; this
+extension binds them into a single receipt-triggered timeline and adds the
+Rule 48(6)(b) further-information response period. -/
 
 def rule48FurtherInformationSubmissionDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 48 6 10
-    "date party receives further information supplied to judge"
+    "party receipt of further information supplied by taxing master"
 
-def rule48FurtherInformationSubmissionExpiry
-    (furtherInformationReceiptDate : GregorianDate) :
-    Option GregorianDate :=
-  resolveSouthAfricanDeadlineExpiry
-    rule48FurtherInformationSubmissionDeadlineSpecification
-    furtherInformationReceiptDate 30 .nextCourtDay 10
+def rule48DeadlineWindowSatisfied
+    (spec : DeadlineSpecification)
+    (triggerDate actionDate : GregorianDate) : Bool :=
+  match resolveSouthAfricanDeadlineExpiry spec triggerDate 100 .nextCourtDay 15 with
+  | some expiryDate =>
+      gregorianDateStrictlyAfter triggerDate actionDate &&
+        gregorianDateOnOrBefore actionDate expiryDate
+  | none => false
 
-def rule48FurtherInformationSubmissionWithinTenCourtDays
-    (furtherInformationReceiptDate submissionDate : GregorianDate) : Bool :=
-  match gregorianOrdinal furtherInformationReceiptDate,
-      gregorianOrdinal submissionDate,
-      rule48FurtherInformationSubmissionExpiry furtherInformationReceiptDate with
-  | some receivedOrdinal, some submissionOrdinal, some expiryDate =>
-      match gregorianOrdinal expiryDate with
-      | some expiryOrdinal =>
-          decide (receivedOrdinal < submissionOrdinal ∧
-            submissionOrdinal ≤ expiryOrdinal)
-      | none => false
-  | _, _, _ => false
+structure Rule48DeadlineTimeline where
+  allocaturDate : GregorianDate
+  reviewNoticeDeliveredDate : GregorianDate
+  statedCaseSuppliedToEachPartyDate : GregorianDate
+  partiesReceivedStatedCaseDate : GregorianDate
+  writtenSubmissionsDeliveredToTaxingMasterDate : Option GregorianDate
+  reportSuppliedToEachPartyDate : Option GregorianDate
+  partiesReceivedReportDate : Option GregorianDate
+  furtherSubmissionsOnReportDate : Option GregorianDate
+  judgeRequestsFurtherInformation : Bool
+  furtherInformationRequestDate : Option GregorianDate
+  furtherInformationSuppliedToJudgeDate : Option GregorianDate
+  furtherInformationSuppliedToPartiesDate : Option GregorianDate
+  partiesReceivedFurtherInformationDate : Option GregorianDate
+  submissionsOnFurtherInformationDate : Option GregorianDate
+  deriving DecidableEq, Repr
 
-structure Rule48FurtherInformationCalendarFacts where
-  judgeRequestsFurtherInformation : Prop
-  partiesElectToMakeSubmissionsOnFurtherInformation : Prop
-  furtherInformationReceiptDate : GregorianDate
-  submissionsDeliveryDate : GregorianDate
+def Rule48DeadlineTimelineCompliant (t : Rule48DeadlineTimeline) : Bool :=
+  rule48DeadlineWindowSatisfied rule48TaxationReviewNoticeDeadlineSpecification
+      t.allocaturDate t.reviewNoticeDeliveredDate &&
+    rule48DeadlineWindowSatisfied rule48StatedCaseSupplyDeadlineSpecification
+      t.reviewNoticeDeliveredDate t.statedCaseSuppliedToEachPartyDate &&
+    gregorianDateOnOrBefore t.statedCaseSuppliedToEachPartyDate
+      t.partiesReceivedStatedCaseDate &&
+    (match t.writtenSubmissionsDeliveredToTaxingMasterDate,
+        t.reportSuppliedToEachPartyDate, t.partiesReceivedReportDate with
+      | none, none, none =>
+          match t.furtherSubmissionsOnReportDate with
+          | none => true
+          | some _ => false
+      | some submissionsDate, some reportDate, some reportReceiptDate =>
+          rule48DeadlineWindowSatisfied rule48PartySubmissionsDeadlineSpecification
+            t.partiesReceivedStatedCaseDate submissionsDate &&
+          rule48DeadlineWindowSatisfied rule48TaxingMasterReportDeadlineSpecification
+            submissionsDate reportDate &&
+          gregorianDateOnOrBefore reportDate reportReceiptDate &&
+          (match t.furtherSubmissionsOnReportDate with
+            | none => true
+            | some furtherDate =>
+                rule48DeadlineWindowSatisfied rule48FurtherSubmissionsDeadlineSpecification
+                  reportReceiptDate furtherDate)
+      | _, _, _ => false) &&
+    (if t.judgeRequestsFurtherInformation then
+      match t.furtherInformationRequestDate,
+          t.furtherInformationSuppliedToJudgeDate,
+          t.furtherInformationSuppliedToPartiesDate,
+          t.partiesReceivedFurtherInformationDate with
+      | some requestDate, some judgeSupplyDate, some partySupplyDate,
+          some partyReceiptDate =>
+          gregorianDateOnOrBefore requestDate judgeSupplyDate &&
+          gregorianDateOnOrBefore requestDate partySupplyDate &&
+          gregorianDateOnOrBefore partySupplyDate partyReceiptDate &&
+          (match t.submissionsOnFurtherInformationDate with
+            | none => true
+            | some submissionDate =>
+                rule48DeadlineWindowSatisfied
+                  rule48FurtherInformationSubmissionDeadlineSpecification
+                  partyReceiptDate submissionDate)
+      | _, _, _, _ => false
+    else
+      t.furtherInformationRequestDate = none &&
+      t.furtherInformationSuppliedToJudgeDate = none &&
+      t.furtherInformationSuppliedToPartiesDate = none &&
+      t.partiesReceivedFurtherInformationDate = none &&
+      t.submissionsOnFurtherInformationDate = none)
 
-def Rule48FurtherInformationCalendarCompliant
-    (f : Rule48FurtherInformationCalendarFacts) : Prop :=
-  (f.judgeRequestsFurtherInformation →
-    (f.partiesElectToMakeSubmissionsOnFurtherInformation →
-      rule48FurtherInformationSubmissionWithinTenCourtDays
-        f.furtherInformationReceiptDate f.submissionsDeliveryDate = true))
+def rule48DeadlineTimelineValidFixture : Rule48DeadlineTimeline :=
+  { allocaturDate := { year := 2026, month := 2, day := 2 }
+    reviewNoticeDeliveredDate := { year := 2026, month := 2, day := 23 }
+    statedCaseSuppliedToEachPartyDate := { year := 2026, month := 3, day := 23 }
+    partiesReceivedStatedCaseDate := { year := 2026, month := 3, day := 23 }
+    writtenSubmissionsDeliveredToTaxingMasterDate := none
+    reportSuppliedToEachPartyDate := none
+    partiesReceivedReportDate := none
+    furtherSubmissionsOnReportDate := none
+    judgeRequestsFurtherInformation := false
+    furtherInformationRequestDate := none
+    furtherInformationSuppliedToJudgeDate := none
+    furtherInformationSuppliedToPartiesDate := none
+    partiesReceivedFurtherInformationDate := none
+    submissionsOnFurtherInformationDate := none }
 
-theorem rule48_optional_further_information_submissions_use_ten_court_day_window
-    (f : Rule48FurtherInformationCalendarFacts)
-    (h : Rule48FurtherInformationCalendarCompliant f)
-    (hrequested : f.judgeRequestsFurtherInformation)
-    (helect : f.partiesElectToMakeSubmissionsOnFurtherInformation) :
-    rule48FurtherInformationSubmissionWithinTenCourtDays
-      f.furtherInformationReceiptDate f.submissionsDeliveryDate = true :=
-  h hrequested helect
-
-example : Rule48FurtherInformationCalendarCompliant
-    { judgeRequestsFurtherInformation := True
-      partiesElectToMakeSubmissionsOnFurtherInformation := True
-      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
-      submissionsDeliveryDate := { year := 2026, month := 7, day := 3 } } := by
+example : Rule48DeadlineTimelineCompliant
+    rule48DeadlineTimelineValidFixture = true := by
   native_decide
 
-example : ¬ Rule48FurtherInformationCalendarCompliant
-    { judgeRequestsFurtherInformation := True
-      partiesElectToMakeSubmissionsOnFurtherInformation := True
-      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
-      submissionsDeliveryDate := { year := 2026, month := 7, day := 6 } } := by
+example : Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      writtenSubmissionsDeliveredToTaxingMasterDate :=
+        some { year := 2026, month := 4, day := 15 }
+      reportSuppliedToEachPartyDate :=
+        some { year := 2026, month := 5, day := 15 }
+      partiesReceivedReportDate :=
+        some { year := 2026, month := 5, day := 15 }
+      furtherSubmissionsOnReportDate :=
+        some { year := 2026, month := 5, day := 29 } } = true := by
   native_decide
 
-example : ¬ Rule48FurtherInformationCalendarCompliant
-    { judgeRequestsFurtherInformation := True
-      partiesElectToMakeSubmissionsOnFurtherInformation := True
-      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
-      submissionsDeliveryDate := { year := 2026, month := 6, day := 19 } } := by
+example : Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      judgeRequestsFurtherInformation := true
+      furtherInformationRequestDate :=
+        some { year := 2026, month := 6, day := 1 }
+      furtherInformationSuppliedToJudgeDate :=
+        some { year := 2026, month := 6, day := 1 }
+      furtherInformationSuppliedToPartiesDate :=
+        some { year := 2026, month := 6, day := 1 }
+      partiesReceivedFurtherInformationDate :=
+        some { year := 2026, month := 6, day := 1 }
+      submissionsOnFurtherInformationDate :=
+        some { year := 2026, month := 6, day := 15 } } = true := by
   native_decide
 
-example : Rule48FurtherInformationCalendarCompliant
-    { judgeRequestsFurtherInformation := True
-      partiesElectToMakeSubmissionsOnFurtherInformation := False
-      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
-      submissionsDeliveryDate := { year := 2026, month := 7, day := 6 } } := by
+example : ¬ Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      reviewNoticeDeliveredDate := { year := 2026, month := 2, day := 24 } } := by
   native_decide
 
-example : Rule48FurtherInformationCalendarCompliant
-    { judgeRequestsFurtherInformation := False
-      partiesElectToMakeSubmissionsOnFurtherInformation := True
-      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
-      submissionsDeliveryDate := { year := 2026, month := 7, day := 6 } } := by
+example : ¬ Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      statedCaseSuppliedToEachPartyDate := { year := 2026, month := 3, day := 24 }
+      partiesReceivedStatedCaseDate := { year := 2026, month := 3, day := 24 } } := by
+  native_decide
+
+example : ¬ Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      writtenSubmissionsDeliveredToTaxingMasterDate :=
+        some { year := 2026, month := 4, day := 16 }
+      reportSuppliedToEachPartyDate :=
+        some { year := 2026, month := 5, day := 18 }
+      partiesReceivedReportDate :=
+        some { year := 2026, month := 5, day := 18 } } := by
+  native_decide
+
+example : ¬ Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      writtenSubmissionsDeliveredToTaxingMasterDate :=
+        some { year := 2026, month := 4, day := 15 }
+      reportSuppliedToEachPartyDate :=
+        some { year := 2026, month := 5, day := 18 }
+      partiesReceivedReportDate :=
+        some { year := 2026, month := 5, day := 18 } } := by
+  native_decide
+
+example : ¬ Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      writtenSubmissionsDeliveredToTaxingMasterDate :=
+        some { year := 2026, month := 4, day := 15 }
+      reportSuppliedToEachPartyDate :=
+        some { year := 2026, month := 5, day := 15 }
+      partiesReceivedReportDate :=
+        some { year := 2026, month := 5, day := 15 }
+      furtherSubmissionsOnReportDate :=
+        some { year := 2026, month := 6, day := 1 } } := by
+  native_decide
+
+example : ¬ Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      judgeRequestsFurtherInformation := true
+      furtherInformationRequestDate :=
+        some { year := 2026, month := 6, day := 1 }
+      furtherInformationSuppliedToJudgeDate :=
+        some { year := 2026, month := 6, day := 1 }
+      furtherInformationSuppliedToPartiesDate :=
+        some { year := 2026, month := 6, day := 1 }
+      partiesReceivedFurtherInformationDate :=
+        some { year := 2026, month := 6, day := 1 }
+      submissionsOnFurtherInformationDate :=
+        some { year := 2026, month := 6, day := 17 } } := by
+  native_decide
+
+example : ¬ Rule48DeadlineTimelineCompliant
+    { rule48DeadlineTimelineValidFixture with
+      furtherInformationSuppliedToPartiesDate :=
+        some { year := 2026, month := 6, day := 1 } } := by
+  native_decide
+
+/-! Rule 49(2)–(3): bind the statutory 20-day appeal notice and 10-day
+    cross-appeal notice facts to Rule 1 calendar dates. -/
+
+def rule49AppealNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 2 20
+    "date upon which leave to appeal was granted"
+
+def rule49CrossAppealNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 3 10
+    "delivery of notice of appeal"
+
+structure Rule49NoticeDateTimeline2026 where
+  leaveGrantedDate : GregorianDate
+  noticeOfAppealDate : GregorianDate
+  crossAppealNoticeDate : Option GregorianDate
+  deriving DecidableEq, Repr
+
+def Rule49NoticeDateContractCompliant
+    (n : Rule49NoticeOfAppealAndCrossAppeal2026)
+    (d : Rule49NoticeDateTimeline2026) : Bool :=
+  (countSouthAfricanDeadlineDays rule49AppealNoticeDeadlineSpecification
+    d.leaveGrantedDate d.noticeOfAppealDate =
+      some n.daysFromLeaveToNoticeOfAppeal) &&
+  (match n.crossAppealNoticeDelivered, d.crossAppealNoticeDate with
+    | false, none => true
+    | true, some crossDate =>
+        countSouthAfricanDeadlineDays rule49CrossAppealNoticeDeadlineSpecification
+          d.noticeOfAppealDate crossDate =
+            some n.daysFromNoticeOfAppealToCrossAppeal
+    | _, _ => false) &&
+  decide (ValidRule49NoticeOfAppealAndCrossAppeal2026 n)
+
+def rule49NoticeAndCrossAppealValidFixture : Rule49NoticeOfAppealAndCrossAppeal2026 :=
+  { leaveToAppealToFullCourtGranted := True
+    daysFromLeaveToNoticeOfAppeal := 20
+    goodCauseExtensionForNoticeOfAppeal := False
+    noticeOfAppealDeliveredToAllParties := True
+    crossAppealNoticeDelivered := True
+    daysFromNoticeOfAppealToCrossAppeal := 10
+    goodCauseExtensionForCrossAppeal := False
+    crossAppealUsesAppealProcedureMutatisMutandis := True
+    noticeOfAppealIdentifiesPartJudgmentOrOrder := True
+    noticeOfAppealIdentifiesVariationSought := True
+    crossAppealIdentifiesPartJudgmentOrOrder := True
+    crossAppealIdentifiesVariationSought := True }
+
+example : Rule49NoticeDateContractCompliant
+    rule49NoticeAndCrossAppealValidFixture
+    { leaveGrantedDate := { year := 2026, month := 2, day := 2 }
+      noticeOfAppealDate := { year := 2026, month := 3, day := 2 }
+      crossAppealNoticeDate := some { year := 2026, month := 3, day := 16 } } = true := by
+  native_decide
+
+example : ¬ Rule49NoticeDateContractCompliant
+    rule49NoticeAndCrossAppealValidFixture
+    { leaveGrantedDate := { year := 2026, month := 2, day := 2 }
+      noticeOfAppealDate := { year := 2026, month := 3, day := 2 }
+      crossAppealNoticeDate := some { year := 2026, month := 3, day := 17 } } := by
+  native_decide
+
+example : ¬ Rule49NoticeDateContractCompliant
+    { rule49NoticeAndCrossAppealValidFixture with
+      daysFromLeaveToNoticeOfAppeal := 20 }
+    { leaveGrantedDate := { year := 2026, month := 2, day := 2 }
+      noticeOfAppealDate := { year := 2026, month := 3, day := 3 }
+      crossAppealNoticeDate := some { year := 2026, month := 3, day := 17 } } := by
+  native_decide
+
+example : Rule49NoticeDateContractCompliant
+    { rule49NoticeAndCrossAppealValidFixture with
+      daysFromLeaveToNoticeOfAppeal := 21
+      goodCauseExtensionForNoticeOfAppeal := True
+      crossAppealNoticeDelivered := False
+      daysFromNoticeOfAppealToCrossAppeal := 0 }
+    { leaveGrantedDate := { year := 2026, month := 2, day := 2 }
+      noticeOfAppealDate := { year := 2026, month := 3, day := 3 }
+      crossAppealNoticeDate := none } := by
   native_decide
 
 end SouthAfricanUniformRules
