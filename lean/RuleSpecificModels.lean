@@ -17549,7 +17549,10 @@ structure Rule47SecurityForCosts where
   liabilityToGiveSecurityContested : Prop
   securityNotFurnishedWithinTenDaysOfDemandOrDecision : Prop
   otherPartyMayApplyOnNoticeForSecurityAndStay : Prop
+  otherPartyActuallyAppliesOnNoticeForSecurityAndStay : Prop
   courtMayOrderSecurityAndStayUntilCompliedWith : Prop
+  courtActuallyOrdersSecurityAndStay : Prop
+  proceedingsActuallyStayedUntilOrderCompliedWith : Prop
   securityNotGivenWithinReasonableTime : Prop
   courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder : Prop
   registrarDirectsFormAmountAndManner : Prop
@@ -17572,8 +17575,25 @@ def Rule47DemandCompliant (s : Rule47SecurityForCosts) : Prop :=
 def Rule47CourtApplicationAvailable (s : Rule47SecurityForCosts) : Prop :=
   (s.liabilityToGiveSecurityContested ∨
     s.securityNotFurnishedWithinTenDaysOfDemandOrDecision) →
-    (s.otherPartyMayApplyOnNoticeForSecurityAndStay ∧
-      s.courtMayOrderSecurityAndStayUntilCompliedWith)
+    s.otherPartyMayApplyOnNoticeForSecurityAndStay
+
+/-- Availability of an on-notice application is distinct from the party
+    exercising it. An actual application is valid only after either statutory
+    trigger in subrule (3) and under the notice route. -/
+def Rule47ActualApplicationCompliant (s : Rule47SecurityForCosts) : Prop :=
+  s.otherPartyActuallyAppliesOnNoticeForSecurityAndStay →
+    ((s.liabilityToGiveSecurityContested ∨
+      s.securityNotFurnishedWithinTenDaysOfDemandOrDecision) ∧
+      s.otherPartyMayApplyOnNoticeForSecurityAndStay)
+
+/-- The court's statutory power is distinct from an order actually made.
+    An actual stay/security order must arise from an eligible application and
+    must record the stay lasting until compliance. -/
+def Rule47ActualOrderCompliant (s : Rule47SecurityForCosts) : Prop :=
+  s.courtActuallyOrdersSecurityAndStay →
+    (s.otherPartyActuallyAppliesOnNoticeForSecurityAndStay ∧
+      s.courtMayOrderSecurityAndStayUntilCompliedWith ∧
+      s.proceedingsActuallyStayedUntilOrderCompliedWith)
 
 /-- Rule 47(4) gives the court a discretionary default-remedy power only after
     security has not been given within a reasonable time. -/
@@ -17581,9 +17601,11 @@ def Rule47CourtDefaultRemedyAvailable (s : Rule47SecurityForCosts) : Prop :=
   s.securityNotGivenWithinReasonableTime →
     s.courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder
 
+/-- Registrar direction is the default form/amount/manner. It is displaced
+    when the court otherwise directs or the parties otherwise agree. -/
 def Rule47SecurityFormCompliant (s : Rule47SecurityForCosts) : Prop :=
-  (s.courtOtherwiseDirectsFormAmountOrManner ∨
-    s.partiesOtherwiseAgreeOnFormAmountOrManner) ∨
+  (¬ s.courtOtherwiseDirectsFormAmountOrManner ∧
+    ¬ s.partiesOtherwiseAgreeOnFormAmountOrManner) →
       s.registrarDirectsFormAmountAndManner
 
 def Rule47RegistrarAmountDecisionFinal (s : Rule47SecurityForCosts) : Prop :=
@@ -17605,14 +17627,31 @@ theorem rule47_security_demand_requires_grounds_and_amount
     s.groundsForSecurityStated ∧ s.amountDemandedStated :=
   ⟨h.2.2.2.1, h.2.2.2.2⟩
 
-theorem rule47_security_application_is_optional_not_an_automatic_stay
+theorem rule47_security_application_is_available_but_not_automatic
     (s : Rule47SecurityForCosts)
     (h : Rule47CourtApplicationAvailable s)
     (htrigger : s.liabilityToGiveSecurityContested ∨
       s.securityNotFurnishedWithinTenDaysOfDemandOrDecision) :
-    s.otherPartyMayApplyOnNoticeForSecurityAndStay ∧
-      s.courtMayOrderSecurityAndStayUntilCompliedWith :=
+    s.otherPartyMayApplyOnNoticeForSecurityAndStay :=
   h htrigger
+
+theorem rule47_actual_application_requires_trigger_and_available_notice_route
+    (s : Rule47SecurityForCosts)
+    (h : Rule47ActualApplicationCompliant s)
+    (happly : s.otherPartyActuallyAppliesOnNoticeForSecurityAndStay) :
+    (s.liabilityToGiveSecurityContested ∨
+      s.securityNotFurnishedWithinTenDaysOfDemandOrDecision) ∧
+      s.otherPartyMayApplyOnNoticeForSecurityAndStay :=
+  h happly
+
+theorem rule47_actual_order_requires_application_power_and_stay_until_compliance
+    (s : Rule47SecurityForCosts)
+    (h : Rule47ActualOrderCompliant s)
+    (horder : s.courtActuallyOrdersSecurityAndStay) :
+    s.otherPartyActuallyAppliesOnNoticeForSecurityAndStay ∧
+      s.courtMayOrderSecurityAndStayUntilCompliedWith ∧
+      s.proceedingsActuallyStayedUntilOrderCompliedWith :=
+  h horder
 
 theorem rule47_default_remedy_is_discretionary_after_reasonable_time
     (s : Rule47SecurityForCosts)
@@ -33045,6 +33084,37 @@ example : Rule47CourtApplicationAvailable
        courtMayOrderSecurityAndStayUntilCompliedWith := True } : Rule47SecurityForCosts) := by
   simp [Rule47CourtApplicationAvailable, rule47SecurityDefault]
 
+example : Rule47ActualApplicationCompliant
+    ({ rule47SecurityDefault with
+       liabilityToGiveSecurityContested := True
+       otherPartyMayApplyOnNoticeForSecurityAndStay := True
+       otherPartyActuallyAppliesOnNoticeForSecurityAndStay := True } : Rule47SecurityForCosts) := by
+  simp [Rule47ActualApplicationCompliant, rule47SecurityDefault]
+
+example : ¬ Rule47ActualApplicationCompliant
+    ({ rule47SecurityDefault with
+       otherPartyMayApplyOnNoticeForSecurityAndStay := True
+       otherPartyActuallyAppliesOnNoticeForSecurityAndStay := True } : Rule47SecurityForCosts) := by
+  simp [Rule47ActualApplicationCompliant, rule47SecurityDefault]
+
+example : Rule47ActualOrderCompliant
+    ({ rule47SecurityDefault with
+       liabilityToGiveSecurityContested := True
+       otherPartyMayApplyOnNoticeForSecurityAndStay := True
+       otherPartyActuallyAppliesOnNoticeForSecurityAndStay := True
+       courtMayOrderSecurityAndStayUntilCompliedWith := True
+       courtActuallyOrdersSecurityAndStay := True
+       proceedingsActuallyStayedUntilOrderCompliedWith := True } : Rule47SecurityForCosts) := by
+  simp [Rule47ActualOrderCompliant, rule47SecurityDefault]
+
+example : ¬ Rule47ActualOrderCompliant
+    ({ rule47SecurityDefault with
+       courtMayOrderSecurityAndStayUntilCompliedWith := True
+       courtActuallyOrdersSecurityAndStay := True
+       proceedingsActuallyStayedUntilOrderCompliedWith := True } : Rule47SecurityForCosts) := by
+  simp [Rule47ActualOrderCompliant, rule47SecurityDefault]
+
+
 example : Rule47CourtApplicationAvailable rule47SecurityDefault := by
   simp [Rule47CourtApplicationAvailable, rule47SecurityDefault]
 
@@ -33076,6 +33146,24 @@ example : Rule47SecurityFormCompliant
     ({ rule47SecurityDefault with
        partiesOtherwiseAgreeOnFormAmountOrManner := True } : Rule47SecurityForCosts) := by
   simp [Rule47SecurityFormCompliant, rule47SecurityDefault]
+
+example : Rule47SecurityFormCompliant
+    ({ rule47SecurityDefault with
+       courtOtherwiseDirectsFormAmountOrManner := True
+       registrarDirectsFormAmountAndManner := False } : Rule47SecurityForCosts) := by
+  simp [Rule47SecurityFormCompliant, rule47SecurityDefault]
+
+example : Rule47SecurityFormCompliant
+    ({ rule47SecurityDefault with
+       partiesOtherwiseAgreeOnFormAmountOrManner := True
+       registrarDirectsFormAmountAndManner := False } : Rule47SecurityForCosts) := by
+  simp [Rule47SecurityFormCompliant, rule47SecurityDefault]
+
+example : ¬ Rule47SecurityFormCompliant
+    ({ rule47SecurityDefault with
+       registrarDirectsFormAmountAndManner := False } : Rule47SecurityForCosts) := by
+  simp [Rule47SecurityFormCompliant, rule47SecurityDefault]
+
 
 example : Rule47RegistrarIncreaseAvailable
     ({ rule47SecurityDefault with
