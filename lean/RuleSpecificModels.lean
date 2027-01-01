@@ -27514,8 +27514,12 @@ def Rule69ReservationCourtDays
     (t : Rule69ReservationDateTimeline) : Option Nat := do
   let entries ← southAfricanDatedCalendar
     t.cancellationDate t.setDownDate t.additionalDeclaredHolidays
-  let afterCancellation := entries.drop 1
-  pure ((afterCancellation.filter
+  -- The tariff measures court days *before* set-down. Exclude both
+  -- the cancellation date (the trigger) and the set-down date (the endpoint).
+  -- This differs from a deadline-expiry calculation, where the expiry day
+  -- itself is included.
+  let interveningDates := (entries.drop 1).take (entries.length - 2)
+  pure ((interveningDates.filter
     (fun entry => isCourtDayBool entry.classification)).length)
 
 def Rule69ReservationDateConsistent
@@ -27536,6 +27540,33 @@ theorem rule69_reservation_claim_uses_rule1_court_day_difference
     (hclaimed : a.reservationFeeClaimed) :
     Rule69ReservationCourtDays t = some a.courtDaysBeforeSetDown :=
   h.2 hclaimed
+
+/- Rule69(4) counts court days before the set-down date, not including
+   either endpoint. These regressions distinguish an elapsed deadline from
+   the tariff's "days before" interval. -/
+example : Rule69ReservationCourtDays
+    { cancellationDate := { year := 2026, month := 3, day := 2 }
+      setDownDate := { year := 2026, month := 3, day := 2 }
+      additionalDeclaredHolidays := [] } = some 0 := by
+  native_decide
+
+example : Rule69ReservationCourtDays
+    { cancellationDate := { year := 2026, month := 3, day := 2 }
+      setDownDate := { year := 2026, month := 3, day := 3 }
+      additionalDeclaredHolidays := [] } = some 0 := by
+  native_decide
+
+example : Rule69ReservationCourtDays
+    { cancellationDate := { year := 2026, month := 3, day := 2 }
+      setDownDate := { year := 2026, month := 3, day := 5 }
+      additionalDeclaredHolidays := [] } = some 2 := by
+  native_decide
+
+example : Rule69ReservationCourtDays
+    { cancellationDate := { year := 2026, month := 3, day := 6 }
+      setDownDate := { year := 2026, month := 3, day := 9 }
+      additionalDeclaredHolidays := [] } = some 0 := by
+  native_decide
 
 /- A tariff application must satisfy every applicable Rule69 branch. If
    additional practitioners are included, their directed-scale fee must
