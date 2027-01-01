@@ -5071,3 +5071,8 @@ The refreshed provenance has been checked against all eight Lean modules: **4,87
 - Rule55 correction code passed full Lean run #1682; the Rule56 integrated code head is awaiting full eight-module Lean run #1683. The updated Pages provenance/source/browser pipeline will run after committing the corresponding inventory and audit updates.
 
 Rules55–56 remain **Partial**; this batch closes the component-linking gap, not Gazette/version and independent-review requirements.
+
+
+## Rule 56 integrated validation record — 1 January 2027
+
+The integrated Rule56 criminal-service/evidence-extension contract at code head 4e816f7cf53bb464921b9b59fcc5d8f8f471672b passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1683](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53199878217). The complete documentation/provenance update at head fd7c4837538725062343f4d06fd76296d63f08c9 passed Pages [run #3229](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53200162090), including the source, provenance and browser gates. The all-module provenance inventory reconciles exactly at 4,884 occurrences / 4,882 unique keys / 420 groups / 419 source-linked groups. Rules55–56 remain Partial for source/version proof and independent review.

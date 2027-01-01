@@ -2523,3 +2523,8 @@ Code head 120cf21ffbefa31bd66e8174f5d3f71e163cf52c corrected a substantive scope
 ## Rule 56 integrated criminal-service and evidence-extension contract — 1 January 2027
 
 Code head 4e816f7cf53bb464921b9b59fcc5d8f8f471672b integrates the Rule56 optional section329 service route with the Rule39 criminal evidence extension record. Selected police service now also requires criminal-proceeding scope, an eligible Rule54/55 process/document and a qualified officer. Rule56(2)'s exact five subrules (Rule39(16)–(19),(21)) are joined by equivalence to the shared extension record; mismatches are rejected. Six declarations and positive/negative examples are added. Provenance count is 4,884 occurrences / 4,882 unique keys / 420 groups / 419 source-linked, exactly reconciled to eight modules. Full Lean run #1683 and refreshed Pages/source/browser validation are pending. Rule56 remains Partial.
+
+
+## Rule56 integrated validation — 1 January 2027
+
+Code head 4e816f7cf53bb464921b9b59fcc5d8f8f471672b passed full eight-module Lean build run #1683. Documentation/provenance head fd7c4837538725062343f4d06fd76296d63f08c9 passed Pages run #3229, including browser acceptance. Exact provenance: 4,884 occurrences, 4,882 unique keys, 420 groups, 419 source-linked. Rules55–56 remain Partial; source/version and independent South African practitioner review remain outstanding.
