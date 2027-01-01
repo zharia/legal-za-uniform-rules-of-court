@@ -1,20 +1,21 @@
 # Current execution checkpoint and binding instructions — 1 January 2027
 
-## Latest validated integrated state — 1 January 2027
+## Latest validated integrated state — 2 January 2027
 
-- **Code head:** `614db8b72dac08047bb1601b889721fd3a92090c` on `main`.
-- **Lean and guard:** the integrated eight-module Lean build and unfinished-proof/axiom guard passed in [run #1623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53152340188), for that exact code head.
-- **Integrated Rule batch:** Rule 6(5)(c) timely-opposition semantics feed the Rule 23 no-opposition route; Rule 8(11) composes the inclusive Rule 26 seasonal pleading exclusion; Rule 26 has the court-ordered Rule 8(8) plea route; Rule 21 legacy definitions delegate to the canonical date-based model with further application/costs countermodels; Rule 20 has distinct-claim and non-trigger witnesses.
-- **Provenance:** exact inventory: 4,765 declarations in eight Lean modules, 412 module/section groups, 411 with explicit Rule/Gazette/document links. The current documentation batch restores two previously omitted Rule 22 theorem entries and records the Rule 31–33, Rule 34(14), Rule 35–36, Rule 34A, Rule 37, Rule 38A and Rule 40 declarations. Regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`. These counts establish inventory metadata, not legal completeness.
-- **Documentation reconciliation:** Rule 6, Rule 21, Rule 23, Rules 20–27, Rule 26, semantic register and master matrix have subsequent updates. Pages run #3215 failed at the provenance gate because the new Rule 34 block shifted the pre-existing Rule 34A declaration line numbers; all 401 TrialAndRemedialModels provenance line entries have now been regenerated against the current code. The full Pages/source-consistency/browser pipeline must be rerun against this corrected documentation head. Do not infer that the Lean run covers those later documentation commits.
-- **Disposition:** no Rule or milestone is promoted to Complete by this batch. Rules 6, 8 and 20–27 remain Partial.
+- **Code baseline SHA:** 914bb71f101d7dbb2520f3195585f140285af9b5 on main.
+- **Lean and guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1701](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53211608394).
+- **Pages/provenance/source/browser:** [run #3241](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53211594769) passed. The exact declaration inventory is 4,910 declarations across all eight Lean modules.
+- **Rule 69:** endpoint-exclusive reservation-fee calendar corrected; all linked integrated witnesses now agree with the computed intervening court-day count. 7 January–12 January 2027 = two court days; 8 January–12 January = one.
+- **Rule 70:** inclusive 15/16 January seasonal boundary regressions remain in the integrated model.
+- **M0:** **Complete — 7/7 exit deliverables (100%)**. The baseline includes 91 Rule identifiers, 38 active forms, 123 amendment instruments, nine Divisions and 16 main/local seats, with material source gaps allocated to later milestones. Frozen code baseline SHA is the one above.
+- **Quantitative progress:** the authoritative numerator/denominator dashboard is in [COMPLETION_MILESTONE_PLAN.md](COMPLETION_MILESTONE_PLAN.md). Rule/form/instrument/Division units count as complete only when their entire milestone acceptance gate is met. Partial implementation and declaration counts are separate indicators, not completion proxies.
 
 ## Outstanding gates — current
 
 1. **M1–M4 semantic/source completion:** complete clause-to-predicate reconciliation across every operative subrule, paragraph, proviso, exception, discretion, remedy, actor, trigger and cross-reference; add adversarial and boundary witnesses where coverage is incomplete. The Rule 26 pleading-deadline inventory is not exhaustive.
 2. **Source/version proof:** reconcile amendments, commencement, supersession and effective text using only the admitted repository source corpus. Keep unavailable external statutory dependencies opaque. Record unresolved Gazette/source gaps rather than infer their contents.
 3. **M5 forms:** 37/38 active forms have recorded page-image comparison; Second Schedule Form D remains unresolved. Its authoritative body/current-use status and page-image proof are not established. The Rule 54(8)(d)(iv)–(v)/Form 16B contact-field discrepancy remains unresolved notwithstanding the completed Form 16B image comparison. Form 21 condition 9(a)'s commission formula is blank in the source and must not be invented. Full typed schemas and end-to-end Rule/form assurance remain incomplete.
-4. **M0/M6/M7 evidence:** finish permitted-corpus source reconciliation, the five older tariff impact proofs, the remaining amendment/version mappings and administrative Division/seat/directive inventories to their stated scope. Do not use local directives or external sources to support national Rule semantics.
+4. **M6/M7 evidence:** finish permitted-corpus historical source reconciliation, the five older tariff impact proofs, remaining amendment/version mappings, circuit-district Gazette chains and administrative Division/seat/directive inventories. M0 is closed; do not reopen its baseline for work assigned to M6 or M7. Do not use local directives or external sources to support national Rule semantics.
 5. **Validation:** run the consolidated Pages provenance, legal-source consistency and browser acceptance pipeline against the final documentation/code head; fix every failure and verify the exact successful commit. Lean success alone is insufficient.
 6. **Independent audit and review:** after the M9 completion-candidate SHA is frozen, execute A1–A8 against the entire repository, not merely recent commits. Independent South African practitioner review and manual accessibility review require actual reviewers; they cannot be self-certified.
 
