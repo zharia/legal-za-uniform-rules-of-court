@@ -16101,6 +16101,17 @@ def Rule42ApplicationAndNoticeCompliant (r : Rule42RescissionVariation) : Prop :
     discretionary decision are separate states. A compliant route does not
     compel rescission or variation. -/
 
+def rule42JudicialDecisionValidRoute : Rule42RescissionVariation :=
+  { partyAffectedApplies := True
+    courtActsMeroMotu := False
+    applicationNoticeToAllAffectedInterests := True
+    orderErroneouslySoughtOrGrantedInAbsence := False
+    affectedPartyAbsentWhenOrderSoughtOrGranted := False
+    orderAmbiguousOrPatentErrorOrOmission := False
+    variationLimitedToAmbiguityErrorOrOmission := False
+    orderResultOfCommonMistake := True
+    courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True }
+
 structure Rule42JudicialDecision where
   route : Rule42RescissionVariation
   courtActuallyRescindsOrVaries : Prop
@@ -16116,30 +16127,19 @@ theorem rule42_actual_order_requires_ground_and_both_notice_stages
   h horder
 
 example : Rule42JudicialDecisionCompliant
-    { route := { rule42Default with
-        partyAffectedApplies := True
-        applicationNoticeToAllAffectedInterests := True
-        orderResultOfCommonMistake := True
-        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True }
+    { route := rule42JudicialDecisionValidRoute
       courtActuallyRescindsOrVaries := False } := by
   simp [Rule42JudicialDecisionCompliant]
 
 example : Rule42JudicialDecisionCompliant
-    { route := { rule42Default with
-        partyAffectedApplies := True
-        applicationNoticeToAllAffectedInterests := True
-        orderResultOfCommonMistake := True
-        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True }
+    { route := rule42JudicialDecisionValidRoute
       courtActuallyRescindsOrVaries := True } := by
   simp [Rule42JudicialDecisionCompliant, Rule42OrderIssuable,
     Rule42ApplicationRouteCompliant, Rule42ProposedOrderNoticeCompliant,
     Rule42GroundForRelief]
 
 example : ¬ Rule42JudicialDecisionCompliant
-    { route := { rule42Default with
-        partyAffectedApplies := True
-        applicationNoticeToAllAffectedInterests := True
-        orderResultOfCommonMistake := True
+    { route := { rule42JudicialDecisionValidRoute with
         courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False }
       courtActuallyRescindsOrVaries := True } := by
   simp [Rule42JudicialDecisionCompliant, Rule42OrderIssuable,
@@ -28552,21 +28552,6 @@ def Rule41AMediationContractWithCalendarCompliant
 
 theorem rule41a_unextended_mediation_must_conclude_within_thirty_court_days
     (t : Rule41AMediationCalendarFacts)
-    (h : Rule41AMediationCalendarCompliant t)
-    (hextension : t.extensionGrantedForGoodCause = false) :
-    Rule41AMediationConclusionWithinThirtyDays t = true := by
-  rcases h with ⟨_, _, _, hroute⟩
-  simp [hextension] at hroute
-  exact hroute.2.2.2
-
-theorem rule41a_outcome_minute_must_be_filed_within_five_court_days
-    (t : Rule41AMediationCalendarFacts)
-    (h : Rule41AMediationCalendarCompliant t) :
-    Rule41AMediationOutcomeMinuteWithinFiveDays t = true :=
-  h.1
-
-theorem rule41a_unextended_mediation_must_conclude_within_thirty_court_days
-    (t : Rule41AMediationCalendarFacts)
     (h : Rule41AMediationCalendarCompliant t = true)
     (hextension : t.extensionGrantedForGoodCause = false) :
     Rule41AMediationConclusionWithinThirtyDays t = true := by
@@ -29079,14 +29064,16 @@ def Rule41AMediationSettlementRule41Bridge
   (m.settlementReached ∧ s.partyAppliesForJudgmentInTermsOfSettlement →
     Rule41SettlementJudgmentApplication s)
 
-theorem rule41a_mediation_settlement_enforcement_uses_rule41_four_day_notice
+theorem rule41a_mediation_settlement_enforcement_uses_rule41_five_day_notice
     (m : Rule41AMediationProcess2025)
     (s : Rule41SettlementPerformance)
     (h : Rule41AMediationSettlementRule41Bridge m s)
     (hmediationSettlement : m.settlementReached)
     (happlication : s.partyAppliesForJudgmentInTermsOfSettlement) :
-    s.atLeastFiveDaysNoticeToAllInterestedParties :=
-  (h.2 ⟨hmediationSettlement, happlication⟩ happlication).2.2.2.2.1
+    s.atLeastFiveDaysNoticeToAllInterestedParties := by
+  have happlicable := h.2 ⟨hmediationSettlement, happlication⟩
+  have hsettlement := happlicable happlication
+  exact hsettlement.2.2.2.2.1
 
 example : Rule41AMediationSettlementRule41Bridge
     { rule41AMediationDefault with
