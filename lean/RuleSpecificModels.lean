@@ -29501,7 +29501,7 @@ def rule19MediatedNoticeFixture : Rule19NoticeToDefend where
 
 
 example : Rule19OrdinaryNoticeCompliant rule19MediatedNoticeFixture := by
-  simp [Rule19OrdinaryNoticeCompliant,
+  simp [rule19MediatedNoticeFixture, Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
     countRule19NoticeDaysWithMediation,
     Rule19MediatedCalendarSequenceValid,
@@ -29515,7 +29515,7 @@ example : Rule19OrdinaryNoticeCompliant rule19MediatedNoticeFixture := by
 example : ¬ Rule19OrdinaryNoticeCompliant
     { rule19MediatedNoticeFixture with
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 18 } := by
-  simp [Rule19OrdinaryNoticeCompliant,
+  simp [rule19MediatedNoticeFixture, Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
     countRule19NoticeDaysWithMediation,
     Rule19MediatedCalendarSequenceValid,
@@ -29531,7 +29531,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       ordinaryCivilDefendant := False
       stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } := by
-  simp [Rule19StateDefaultJudgmentTimingCompliant,
+  simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
     countRule19NoticeDaysWithMediation,
     Rule19MediatedCalendarSequenceValid,
@@ -29547,7 +29547,7 @@ example : ¬ Rule19StateDefaultJudgmentTimingCompliant
       ordinaryCivilDefendant := False
       stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } := by
-  simp [Rule19StateDefaultJudgmentTimingCompliant,
+  simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
     countRule19NoticeDaysWithMediation,
     Rule19MediatedCalendarSequenceValid,
@@ -29565,7 +29565,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       stateNoticePeriodCourtDays := 10
       courtAuthorisesShorterStatePeriod := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } := by
-  simp [Rule19StateDefaultJudgmentTimingCompliant,
+  simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
     countRule19NoticeDaysWithMediation,
     Rule19MediatedCalendarSequenceValid,
@@ -29584,7 +29584,7 @@ example : ¬ Rule19OrdinaryNoticeCompliant
         mediationCompletionDate := { year := 2027, month := 2, day := 5 }
         fullySuspendedDates := [{ year := 2027, month := 2, day := 3 }]
         fullDateSetIsComplete := False } } := by
-  simp [Rule19OrdinaryNoticeCompliant,
+  simp [rule19MediatedNoticeFixture, Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
     countRule19NoticeDaysWithMediation,
     Rule19MediatedCalendarSequenceValid,
