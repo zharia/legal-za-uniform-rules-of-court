@@ -58,6 +58,9 @@ Cover every remaining Rule and lettered provision, including curatorship, interp
 
 ## M5 — All Schedules and forms
 
+**1 January 2027 — Form 21 bid-dispute/sheriff-refusal chronology:** the typed Rule 46(11) event sequence now also covers bid-dispute-triggered re-auction and immediate re-auction after sheriff refusal, with transfer ordered after each re-auction where transfer is recorded. Four positive/negative regressions cover both routes. Implementation commit 180c420f234a7febeafc65631211c7649aab109b; full Lean and Pages validation pending. Event authentication, actor provenance, calendar-date validity and full event-lifecycle coverage remain open.
+
+
 **1 January 2027 — Form 17/Form 26 Rule 27(1)–(2) late-extension routes:** nine declarations add separate form-specific late-extension predicates, a no-good-cause fixture and six positive/negative regressions. The route requires a court extension/abridgement grant, application after expiry, the Rule 27(1) notice/good-cause gateway and a Rule 27(2) expiry-consequence order. This is distinct from the Rule 27(3) condonation path. Implementation code commit c7f817ae93a683d70b47df5ad98398b899f410cc; Lean #1546 and Pages #3174 passed.
 
 
