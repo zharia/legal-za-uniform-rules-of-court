@@ -1336,7 +1336,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule52ReservedQuestionRecord2026 (L5294)
 - structure Rule53ReviewRecordAccess2026 (L5322)
 - def ValidRule53ReviewRecordAccess2026 (L5347)
-- def rule53RecordDispatchDeadlineSpecification (L5594)
+- def rule53RecordDispatchDeadlineSpecification (L5576)
 - def rule53RecordDispatchExpiry (L5580)
 - structure Rule53RecordDispatchDates (L5584)
 - def ValidRule53RecordDispatchDates (L5591)
