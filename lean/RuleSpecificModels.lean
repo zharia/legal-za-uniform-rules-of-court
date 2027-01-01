@@ -5297,23 +5297,26 @@ inductive Rule51ServiceChannel2026
   | eJustice
   | email
   | sheriffOrAuthorisedStateServer
-  | registeredPostAsLastResort
+  | registeredPost
   deriving DecidableEq, Repr
 
 structure Rule51NoticeService2026 where
   channel : Rule51ServiceChannel2026
   eJusticeOperationalAndAccessible : Prop
   emailAddressProvided : Prop
-  otherMeansAvailable : Prop
+  addressAppearsOnNoticeOrLaterFurnishedToRegistrar : Prop
   noticeServed : Prop
 
+/-- Rule 51(2) expressly permits registered post notwithstanding contrary
+    rules. Its prescribed address is required; exhaustion of other channels
+    is not a precondition. -/
 def ValidRule51NoticeService2026 (s : Rule51NoticeService2026) : Prop :=
   s.noticeServed ∧
     (match s.channel with
     | .eJustice => s.eJusticeOperationalAndAccessible
     | .email => s.emailAddressProvided
     | .sheriffOrAuthorisedStateServer => True
-    | .registeredPostAsLastResort => ¬ s.otherMeansAvailable)
+    | .registeredPost => s.addressAppearsOnNoticeOrLaterFurnishedToRegistrar)
 
 
 structure Rule51IncarceratedAppellantNotice2026 where
@@ -25672,6 +25675,7 @@ structure Rule51CriminalAppealCurrent2026 where
   eJusticeOperationalForNotice : Prop
   noticeSentThroughEJustice : Prop
   noticeSentToEmailAddress : Prop
+  noticeSentByRegisteredPost : Prop
   noticeHandDeliveredToBothRecipients : Prop
   proofOfReceiptIndicatedOnRegistrarCopy : Prop
   appellantIncarcerated : Prop
@@ -25711,9 +25715,8 @@ def Rule51CurrentNoticeServiceCompliant (a : Rule51CriminalAppealCurrent2026) : 
   (a.noticeServedBySheriffOrStateAuthorisedPerson →
     a.addressForServiceProvided) ∧
   (a.registeredPostUsed →
-    (a.noOtherMeansAvailable ∧
-      (a.addressAppearsOnNoticeOfAppeal ∨
-        a.addressLaterFurnishedToRegistrarInWriting))) ∧
+    (a.addressAppearsOnNoticeOfAppeal ∨
+      a.addressLaterFurnishedToRegistrarInWriting)) ∧
   (a.noOtherMeansAvailable →
     (¬ a.noticeServedThroughEJustice ∧
       ¬ a.noticeServedByEmail ∧
@@ -25737,11 +25740,16 @@ def Rule51CurrentSection309CNoticeCompliant
           a.eJusticeOperationalAndAppellantHasAccess)) ∧
       (a.noticeSentToEmailAddress →
         a.appellantOrRepresentativeProvidedEmail) ∧
+      (a.noticeSentByRegisteredPost →
+        (a.addressAppearsOnNoticeOfAppeal ∨
+          a.addressLaterFurnishedToRegistrarInWriting)) ∧
       (a.eJusticeOperationalForNotice →
         (a.noticeSentThroughEJustice ∨ a.noticeSentToEmailAddress ∨
+          a.noticeSentByRegisteredPost ∨
           a.noticeHandDeliveredToBothRecipients)) ∧
       (¬ a.eJusticeOperationalForNotice →
-        (a.noticeSentToEmailAddress ∨ a.noticeHandDeliveredToBothRecipients)) ∧
+        (a.noticeSentToEmailAddress ∨ a.noticeSentByRegisteredPost ∨
+          a.noticeHandDeliveredToBothRecipients)) ∧
       (a.appellantIncarcerated →
         (a.noticeDeliveredToCorrectionalCentreHead ∧
           a.correctionalCentreHeadHandsHardCopyToAppellant)))
@@ -25783,13 +25791,12 @@ theorem rule51_current_offline_written_arguments_require_four_simultaneous_copie
     a.fourCopiesFiledSimultaneouslyIfEJusticeNotOperational :=
   h.2.2.2.2.2.2.2 hoffline
 
-theorem rule51_registered_post_requires_no_other_means_and_rule51_address
+theorem rule51_registered_post_is_expressly_permitted_with_prescribed_address
     (a : Rule51CriminalAppealCurrent2026)
     (h : Rule51CurrentNoticeServiceCompliant a)
     (hpost : a.registeredPostUsed) :
-    a.noOtherMeansAvailable ∧
-      (a.addressAppearsOnNoticeOfAppeal ∨
-        a.addressLaterFurnishedToRegistrarInWriting) :=
+    a.addressAppearsOnNoticeOfAppeal ∨
+      a.addressLaterFurnishedToRegistrarInWriting :=
   h.2.2.2.1 hpost
 
 theorem rule51_current_section309c_notice_requires_both_recipients
@@ -35813,6 +35820,7 @@ def rule51CurrentCompliantFixture : Rule51CriminalAppealCurrent2026 :=
     eJusticeOperationalForNotice := True
     noticeSentThroughEJustice := True
     noticeSentToEmailAddress := False
+    noticeSentByRegisteredPost := False
     noticeHandDeliveredToBothRecipients := False
     proofOfReceiptIndicatedOnRegistrarCopy := False
     appellantIncarcerated := False
@@ -35876,7 +35884,7 @@ example : Rule51CurrentNoticeServiceCompliant
       addressAppearsOnNoticeOfAppeal := True } := by
   simp [Rule51CurrentNoticeServiceCompliant, rule51CurrentCompliantFixture]
 
-example : ¬ Rule51CurrentNoticeServiceCompliant
+example : Rule51CurrentNoticeServiceCompliant
     { rule51CurrentCompliantFixture with
       eJusticeOperationalAndAppellantHasAccess := False
       noticeServedThroughEJustice := False
@@ -35894,6 +35902,27 @@ example : ¬ Rule51CurrentNoticeServiceCompliant
       addressAppearsOnNoticeOfAppeal := False
       addressLaterFurnishedToRegistrarInWriting := False } := by
   simp [Rule51CurrentNoticeServiceCompliant, rule51CurrentCompliantFixture]
+
+example : Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalForNotice := False
+      noticeSentThroughEJustice := False
+      noticeSentToEmailAddress := False
+      noticeSentByRegisteredPost := True
+      noticeHandDeliveredToBothRecipients := False
+      addressAppearsOnNoticeOfAppeal := True } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
+
+example : ¬ Rule51CurrentSection309CNoticeCompliant
+    { rule51CurrentCompliantFixture with
+      eJusticeOperationalForNotice := False
+      noticeSentThroughEJustice := False
+      noticeSentToEmailAddress := False
+      noticeSentByRegisteredPost := True
+      noticeHandDeliveredToBothRecipients := False
+      addressAppearsOnNoticeOfAppeal := False
+      addressLaterFurnishedToRegistrarInWriting := False } := by
+  simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
 
 example : Rule51CurrentSection309CNoticeCompliant rule51CurrentCompliantFixture := by
   simp [Rule51CurrentSection309CNoticeCompliant, rule51CurrentCompliantFixture]
@@ -43862,5 +43891,14 @@ example : Rule49RecordDeliveryTimingCompliant2026
   simp [Rule49RecordDeliveryTimingCompliant2026,
     rule49RecordDeliveryTimingValidFixture2026]
 
+
+
+#eval rule48TaxationReviewNoticeExpiry { year := 2026, month := 2, day := 2 }
+#eval rule48StatedCaseSupplyExpiry { year := 2026, month := 2, day := 23 }
+#eval rule48PartySubmissionsExpiry { year := 2026, month := 3, day := 24 }
+#eval rule48TaxingMasterReportExpiry { year := 2026, month := 4, day := 16 }
+#eval rule48FurtherSubmissionsExpiry { year := 2026, month := 5, day := 15 }
+#eval resolveSouthAfricanDeadlineExpiry rule48FurtherInformationSubmissionDeadlineSpecification
+  { year := 2026, month := 6, day := 1 } 100 .nextCourtDay 15
 
 end SouthAfricanUniformRules
