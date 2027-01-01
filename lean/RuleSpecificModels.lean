@@ -15042,7 +15042,7 @@ structure Rule37PreTrialSequence where
   partyFailedToAttendOrPromoteEffectiveDisposal : Prop
   courtConsidersSpecialCostsOrder : Prop
   advocateFeeClaimedForConferenceMoreThanTenDaysBeforeHearing : Prop
-  attendanceInTermsOfJudgeConferenceSubrule8A : Prop
+  attendanceInTermsOfJudgeConferenceSubrule8a : Prop
   advocateFeeAllowedPartyAndParty : Prop
   judgeOrdersDeviationFromTimeLimits : Prop
   preTrialDirectionAmendedBeforeTrial : Prop
@@ -15090,7 +15090,7 @@ def Rule37CostsAndDeviationPowers (p : Rule37PreTrialSequence) : Prop :=
   (p.partyFailedToAttendOrPromoteEffectiveDisposal →
     p.courtConsidersSpecialCostsOrder) ∧
   (p.advocateFeeClaimedForConferenceMoreThanTenDaysBeforeHearing ∧
-    ¬ p.attendanceInTermsOfJudgeConferenceSubrule8A →
+    ¬ p.attendanceInTermsOfJudgeConferenceSubrule8a →
       ¬ p.advocateFeeAllowedPartyAndParty)
 
 theorem rule37_discovery_due_within_fifteen_days_after_trial_notice
@@ -15150,10 +15150,12 @@ structure Rule37JudgeConferenceSafeguards where
   partyRequestsConference : Prop
   judgeCallsOfOwnAccord : Prop
   partyDirectedToAttendPersonally : Prop
+  partyMadeAvailablePersonally : Prop
   partyConsentToJudgeDirection : Prop
   judgeDirectionGivenWithoutFormalApplication : Prop
+  judgeDirectionGivenAtConferenceOrAfterwards : Prop
   judgeDirectionPromotesEffectiveConclusion : Prop
-  condonationMayBeGranted : Prop
+  condonationGranted : Prop
   settlementReactionDisclosedToJudge : Prop
   judgeAndAllPartiesConsentToDisclosure : Prop
   judgeConferenceMinutesPreparedByPlaintiffUnlessJudgeOtherwiseDetermines : Prop
@@ -15161,15 +15163,96 @@ structure Rule37JudgeConferenceSafeguards where
 
 def Rule37JudgeConferenceSafeguardsCompliant
     (c : Rule37JudgeConferenceSafeguards) : Prop :=
-  (c.partyRequestsConference ∨ c.judgeCallsOfOwnAccord) →
-    c.judgeDeemsConferenceAdvisable ∧
-      (c.judgeDirectionGivenWithoutFormalApplication →
-        (c.partyConsentToJudgeDirection ∧
-          c.judgeDirectionPromotesEffectiveConclusion)) ∧
-      (c.settlementReactionDisclosedToJudge →
-        c.judgeAndAllPartiesConsentToDisclosure) ∧
-      (c.judgeConferenceMinutesPreparedByPlaintiffUnlessJudgeOtherwiseDetermines →
-        c.judgeConferenceMinutesSignedAndFiledWithinFiveDaysOrLongerPeriod)
+  ((c.partyRequestsConference ∨ c.judgeCallsOfOwnAccord) →
+    c.judgeDeemsConferenceAdvisable) ∧
+  (c.partyDirectedToAttendPersonally → c.partyMadeAvailablePersonally) ∧
+  (c.judgeDirectionGivenWithoutFormalApplication →
+    (c.partyConsentToJudgeDirection ∧
+      c.judgeDirectionGivenAtConferenceOrAfterwards ∧
+      c.judgeDirectionPromotesEffectiveConclusion)) ∧
+  (c.condonationGranted →
+    (c.judgeDirectionGivenWithoutFormalApplication ∧
+      c.partyConsentToJudgeDirection ∧
+      c.judgeDirectionGivenAtConferenceOrAfterwards ∧
+      c.judgeDirectionPromotesEffectiveConclusion)) ∧
+  (c.settlementReactionDisclosedToJudge →
+    c.judgeAndAllPartiesConsentToDisclosure) ∧
+  (c.judgeConferenceMinutesPreparedByPlaintiffUnlessJudgeOtherwiseDetermines →
+    c.judgeConferenceMinutesSignedAndFiledWithinFiveDaysOrLongerPeriod)
+
+
+
+
+/-! Rule 37(8)(a)–(d): conference attendance, direction, condonation and
+    settlement-reaction confidentiality are independent conditional gates. -/
+
+def rule37JudgeConferenceValidFixture : Rule37JudgeConferenceSafeguards :=
+  { judgeDeemsConferenceAdvisable := True
+    partyRequestsConference := True
+    judgeCallsOfOwnAccord := False
+    partyDirectedToAttendPersonally := False
+    partyMadeAvailablePersonally := False
+    partyConsentToJudgeDirection := True
+    judgeDirectionGivenWithoutFormalApplication := False
+    judgeDirectionGivenAtConferenceOrAfterwards := False
+    judgeDirectionPromotesEffectiveConclusion := False
+    condonationGranted := False
+    settlementReactionDisclosedToJudge := False
+    judgeAndAllPartiesConsentToDisclosure := False
+    judgeConferenceMinutesPreparedByPlaintiffUnlessJudgeOtherwiseDetermines := False
+    judgeConferenceMinutesSignedAndFiledWithinFiveDaysOrLongerPeriod := False }
+
+example : Rule37JudgeConferenceSafeguardsCompliant
+    rule37JudgeConferenceValidFixture := by
+  simp [Rule37JudgeConferenceSafeguardsCompliant,
+    rule37JudgeConferenceValidFixture]
+
+example : ¬ Rule37JudgeConferenceSafeguardsCompliant
+    { rule37JudgeConferenceValidFixture with
+      partyDirectedToAttendPersonally := True
+      partyMadeAvailablePersonally := False } := by
+  simp [Rule37JudgeConferenceSafeguardsCompliant,
+    rule37JudgeConferenceValidFixture]
+
+example : ¬ Rule37JudgeConferenceSafeguardsCompliant
+    { rule37JudgeConferenceValidFixture with
+      condonationGranted := True
+      judgeDirectionGivenWithoutFormalApplication := True
+      judgeDirectionGivenAtConferenceOrAfterwards := True
+      partyConsentToJudgeDirection := False
+      judgeDirectionPromotesEffectiveConclusion := True } := by
+  simp [Rule37JudgeConferenceSafeguardsCompliant,
+    rule37JudgeConferenceValidFixture]
+
+example : ¬ Rule37JudgeConferenceSafeguardsCompliant
+    { rule37JudgeConferenceValidFixture with
+      settlementReactionDisclosedToJudge := True
+      judgeAndAllPartiesConsentToDisclosure := False } := by
+  simp [Rule37JudgeConferenceSafeguardsCompliant,
+    rule37JudgeConferenceValidFixture]
+
+example : ¬ Rule37JudgeConferenceSafeguardsCompliant
+    { rule37JudgeConferenceValidFixture with
+      partyRequestsConference := False
+      settlementReactionDisclosedToJudge := True
+      judgeAndAllPartiesConsentToDisclosure := False } := by
+  simp [Rule37JudgeConferenceSafeguardsCompliant,
+    rule37JudgeConferenceValidFixture]
+
+example : Rule37JudgeConferenceSafeguardsCompliant
+    { rule37JudgeConferenceValidFixture with
+      partyDirectedToAttendPersonally := True
+      partyMadeAvailablePersonally := True
+      condonationGranted := True
+      judgeDirectionGivenWithoutFormalApplication := True
+      judgeDirectionGivenAtConferenceOrAfterwards := True
+      judgeDirectionPromotesEffectiveConclusion := True
+      settlementReactionDisclosedToJudge := True
+      judgeAndAllPartiesConsentToDisclosure := True
+      judgeConferenceMinutesPreparedByPlaintiffUnlessJudgeOtherwiseDetermines := True
+      judgeConferenceMinutesSignedAndFiledWithinFiveDaysOrLongerPeriod := True } := by
+  simp [Rule37JudgeConferenceSafeguardsCompliant,
+    rule37JudgeConferenceValidFixture]
 
 
 /-! Rule 37(10)–(11): judicial deviation and pre-trial direction amendment. -/
