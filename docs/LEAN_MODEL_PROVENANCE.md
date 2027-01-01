@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4623 declarations across 405 module/section groups; 405 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4626 declarations across 405 module/section groups; 405 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,7 +12,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 641 |
+| lean/ScheduleFormCatalogue.lean | 644 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
 | **Total** | **4623** |
 ## Declaration-by-declaration inventory
@@ -6092,12 +6092,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Form17Rule43IntegratedWorkflowCompliant (L4480)
 - theorem form17_rule43_integrated_defended_route_resolves_service_deadline (L4488)
 - theorem form17_rule43_integrated_rejects_incorrect_resolved_deadline (L4499)
-- theorem form17_rule43_integrated_no_defence_route_has_no_reply_deadline_duty (L4510)
-- def Form26Rule70IntegratedWorkflowCompliant (L4529)
-- theorem form26_rule70_integrated_accepts_opposed_taxation_route (L4548)
-- theorem form26_rule70_integrated_rejects_unopposed_taxation_before_both_windows_expire (L4564)
-- theorem form26_rule70_integrated_rejects_unexcepted_seasonal_taxation (L4588)
-- theorem form26_rule70_integrated_accepts_written_absence_consent_in_season (L4604)
+- theorem form17_rule43_integrated_no_defence_route_has_no_reply_deadline_duty (L4509)
+- def Form26Rule70IntegratedWorkflowCompliant (L4528)
+- theorem form26_rule70_integrated_accepts_opposed_taxation_route (L4547)
+- theorem form26_rule70_integrated_rejects_unopposed_taxation_before_both_windows_expire (L4563)
+- theorem form26_rule70_integrated_rejects_unexcepted_seasonal_taxation (L4587)
+- theorem form26_rule70_integrated_accepts_written_absence_consent_in_season (L4603)
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 21 integrated auction-to-registration workflow
@@ -6207,10 +6207,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/ScheduleFormCatalogue.lean — Form 21 Rule 46(11) chronology and evidence-reference audit
 
-**Declarations:** 34  
+**Declarations:** 37  
 **Rule/source references:** [Rule 46(11)](../Uniform-Rules-of-Court.md#L4379-L4394) and the current Form 21 source record [GN R.5560/2024](../forms/FORM_21_CURRENT_2024.md).
 
-**Proof boundary:** adds typed event kinds and records with Gregorian dates and evidence-reference strings. The cancellation route requires the sheriff report and purchaser notice to precede judicial cancellation, re-auction to follow cancellation, and transfer after re-auction. The evidence-reference audit is deliberately separate from legal chronology: an empty reference fails the audit-quality predicate but does not by itself invalidate the legal workflow. Fixture references are illustrative, not real document identifiers. Event dates are compared lexicographically by year/month/day; this tranche does not validate calendar-date validity. Bid-dispute and sheriff-refusal re-auction paths are also ordered by their typed events; the model does not authenticate evidence, identify actors, validate calendar dates, or model the full event lifecycle.
+**Proof boundary:** adds typed event kinds and records with Gregorian dates and evidence-reference strings. The cancellation route requires the sheriff report and purchaser notice to precede judicial cancellation, re-auction to follow cancellation, and transfer after re-auction. The evidence-reference audit is deliberately separate from legal chronology: an empty reference fails the audit-quality predicate but does not by itself invalidate the legal workflow. Fixture references are illustrative, not real document identifiers. Event dates are compared lexicographically by year/month/day and every recorded event date must now pass the shared Gregorian calendar-validity predicate. A negative regression rejects 30 February 2026. Bid-dispute and sheriff-refusal re-auction paths are also ordered by their typed events; the model does not authenticate evidence, identify actors, or model the full event lifecycle.
 
 - inductive Form21AuctionToRegistrationEvent2024 (L5337)
 - structure Form21AuctionToRegistrationEventRecord2024 (L5349)
@@ -6219,36 +6219,36 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Form21AuctionEventOccursBefore (L5373)
 - def Form21AuctionEventEvidenceAuditComplete (L5386)
 - def Form21AuctionEventDatesValid (L5397)
-- def ValidForm21AuctionToRegistrationChronology2024 (L5394)
-- def Form21AuctionToRegistrationAuditComplete (L5428)
-- def form21CancelledReauctionedWorkflowFixture (L5434)
-- def form21SheriffReportEventFixture (L5447)
-- def form21PurchaserNoticeEventFixture (L5452)
-- def form21JudgeCancellationEventFixture (L5457)
-- def form21PropertyReauctionEventFixture (L5462)
-- def form21TransferRegisteredEventFixture (L5467)
-- def form21CancelledReauctionEventRecordsFixture (L5472)
-- def form21CancelledReauctionMissingEvidenceFixture (L5480)
+- def ValidForm21AuctionToRegistrationChronology2024 (L5405)
+- def Form21AuctionToRegistrationAuditComplete (L5440)
+- def form21CancelledReauctionedWorkflowFixture (L5446)
+- def form21SheriffReportEventFixture (L5459)
+- def form21PurchaserNoticeEventFixture (L5464)
+- def form21JudgeCancellationEventFixture (L5469)
+- def form21PropertyReauctionEventFixture (L5474)
+- def form21TransferRegisteredEventFixture (L5479)
+- def form21CancelledReauctionEventRecordsFixture (L5484)
+- def form21CancelledReauctionMissingEvidenceFixture (L5492)
 - def form21CancelledReauctionInvalidCalendarDateFixture (L5500)
-- theorem form21_auction_to_registration_accepts_chronology_and_evidence_log (L5488)
-- theorem form21_auction_to_registration_rejects_notice_after_cancellation (L5493)
-- theorem form21_auction_to_registration_rejects_reauction_before_cancellation (L5502)
-- theorem form21_auction_to_registration_rejects_transfer_before_reauction (L5511)
-- theorem form21_auction_to_registration_evidence_audit_rejects_missing_reference (L5520)
-- theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidence_audit (L5524)
+- theorem form21_auction_to_registration_accepts_chronology_and_evidence_log (L5509)
+- theorem form21_auction_to_registration_rejects_notice_after_cancellation (L5514)
+- theorem form21_auction_to_registration_rejects_reauction_before_cancellation (L5523)
+- theorem form21_auction_to_registration_rejects_transfer_before_reauction (L5532)
+- theorem form21_auction_to_registration_evidence_audit_rejects_missing_reference (L5541)
+- theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidence_audit (L5545)
 - theorem form21_auction_to_registration_rejects_invalid_calendar_date (L5552)
-- def form21BidDisputeReauctionedWorkflowFixture (L5651)
-- def form21SheriffRefusalReauctionedWorkflowFixture (L5659)
-- def form21BidDisputeEventFixture (L5668)
-- def form21BidDisputeReauctionEventFixture (L5673)
-- def form21SheriffRefusalEventFixture (L5678)
-- def form21ImmediateReauctionAfterRefusalEventFixture (L5683)
-- def form21BidDisputeReauctionEventRecordsFixture (L5689)
-- def form21SheriffRefusalReauctionEventRecordsFixture (L5695)
-- theorem form21_auction_to_registration_accepts_bid_dispute_reauction_chronology (L5701)
-- theorem form21_auction_to_registration_rejects_reauction_before_bid_dispute (L5706)
-- theorem form21_auction_to_registration_accepts_sheriff_refusal_reauction_chronology (L5713)
-- theorem form21_auction_to_registration_rejects_reauction_before_sheriff_refusal (L5718)
+- def form21BidDisputeReauctionedWorkflowFixture (L5677)
+- def form21SheriffRefusalReauctionedWorkflowFixture (L5685)
+- def form21BidDisputeEventFixture (L5694)
+- def form21BidDisputeReauctionEventFixture (L5699)
+- def form21SheriffRefusalEventFixture (L5704)
+- def form21ImmediateReauctionAfterRefusalEventFixture (L5709)
+- def form21BidDisputeReauctionEventRecordsFixture (L5715)
+- def form21SheriffRefusalReauctionEventRecordsFixture (L5721)
+- theorem form21_auction_to_registration_accepts_bid_dispute_reauction_chronology (L5727)
+- theorem form21_auction_to_registration_rejects_reauction_before_bid_dispute (L5732)
+- theorem form21_auction_to_registration_accepts_sheriff_refusal_reauction_chronology (L5739)
+- theorem form21_auction_to_registration_rejects_reauction_before_sheriff_refusal (L5744)
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 17/Form 26 Rule 27(1)–(2) late-extension routes
@@ -6258,12 +6258,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 **Proof boundary:** a late Form 17 reply or Form 26 opposition is admitted by this route only with an actual court extension/abridgement grant, the Rule 27(1) covered-time-limit/notice/good-cause gateway, an application after expiry, and a compliant Rule 27(2) expiry-consequence order. Separate negative witnesses reject an application without an order and an order without good cause. This is distinct from the Rule 27(3) condonation route; it does not decide judicial discretion or complete all form schemas.
 
-- def rule27FormDeadlineExtensionWithoutGoodCauseFixture (L5541)
-- def Form17Rule43LateReplyExtensionRouteCompliant (L5545)
-- def Form26Rule70LateOppositionExtensionRouteCompliant (L5556)
-- theorem form17_rule43_late_reply_accepts_rule27_late_extension_order (L5566)
-- theorem form26_rule70_late_opposition_accepts_rule27_late_extension_order (L5580)
-- theorem form17_rule43_late_reply_rejects_extension_application_without_order (L5594)
-- theorem form26_rule70_late_opposition_rejects_extension_application_without_order (L5607)
-- theorem form17_rule43_late_reply_rejects_extension_without_good_cause (L5620)
-- theorem form26_rule70_late_opposition_rejects_extension_without_good_cause (L5635)
+- def rule27FormDeadlineExtensionWithoutGoodCauseFixture (L5567)
+- def Form17Rule43LateReplyExtensionRouteCompliant (L5571)
+- def Form26Rule70LateOppositionExtensionRouteCompliant (L5582)
+- theorem form17_rule43_late_reply_accepts_rule27_late_extension_order (L5592)
+- theorem form26_rule70_late_opposition_accepts_rule27_late_extension_order (L5606)
+- theorem form17_rule43_late_reply_rejects_extension_application_without_order (L5620)
+- theorem form26_rule70_late_opposition_rejects_extension_application_without_order (L5633)
+- theorem form17_rule43_late_reply_rejects_extension_without_good_cause (L5646)
+- theorem form26_rule70_late_opposition_rejects_extension_without_good_cause (L5661)
