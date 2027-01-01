@@ -62,7 +62,7 @@ New declarations: 11. Provenance total: 4,946 declarations across eight modules.
 - [x] Add field-level service-address evidence and available-only fax/e-mail conditions; 25 km remains a supplied measurement fact, not a computed distance.
 - [ ] Defendant written request before plaintiff's written consent; refusal/failure before defendant's court application; judicial grant and just/appropriate terms remain discretionary.
 - [x] Model non-waiver as preservation of an existing right to object when notice to defend is delivered.
-- [ ] Add negative fixtures for no notice, no right to object and separate jurisdiction/irregularity rights.
+- [x] Add separate typed jurisdiction and irregularity/impropriety preservation evidence; positive/negative tests verify that each existing right is preserved independently. Legacy no-notice/no-right implications remain represented by the original guarded predicate.
 - [x] Add late-notice event validation: expiry required, default judgment must not already have been granted, and costs require a prior default application.
 - [ ] Refresh provenance/count guard; run integrated Lean, unfinished-proof/axiom and Pages/source/browser checks for the concurrent Rule 19 validation batch.
 - [ ] Independent source/version review against the repository's permitted transcription and printed amendment annotations.
