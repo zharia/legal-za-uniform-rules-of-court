@@ -18,10 +18,12 @@ A positive witness exercises the AG/deputy witness route while retaining general
 
 ## Rule 56 — general criminal proceedings
 
-The existing Rule56 model keeps police-officer service optional. Where selected, the process/document must be one governed by Rule54 or Rule55 and the server must be a police officer within section329. Rule56(2) enumerates exactly Rule39 subrules (16)–(19) and (21) for criminal proceedings.
+The Rule56 model keeps police-officer service optional. Where selected, the proceeding must be criminal, the process/document must be one governed by Rule54 or Rule55 and the server must be a police officer within section329. Rule56(2) enumerates exactly Rule39 subrules (16)–(19) and (21) for criminal proceedings.
 
-**Remaining Rule56 work:** add a direct cross-model contract joining the RuleSpecific criminal-application flag to the CriminalAndTariff extension record; confirm the five-subrule set stays exact; audit conditional criminal application of each included Rule39 provision; Gazette/current-version proof and independent review.
+A new integrated contract in CriminalAndTariffModels joins RuleSpecificModels' criminal-scope and Rule39-application flags to the shared CriminalRule39Extension record. The paired criminal-proceeding flags and applied-extension flags must agree. Positive cases cover criminal proceedings with police service not selected and a valid selected police-service route. Negative cases reject selected police service outside criminal-proceeding scope and mismatched Rule39-extension flags.
+
+**Remaining Rule56 work:** confirm the five-subrule set stays exact under the admitted current source; audit conditional criminal application of each included Rule39 provision; Gazette/current-version proof and independent review.
 
 ## Validation boundary
 
-The endorsement correction is in code head 120cf21ffbefa31bd66e8174f5d3f71e163cf52c. Full eight-module Lean build passed in run #1682 (https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53199059287). The recalculated all-module provenance is committed with this audit/matrix update. Pages run #3227 failed at the stale provenance entry before the refresh; the new Pages/source/browser pipeline must pass on the resulting documentation head. Rules55–56 remain Partial.
+The endorsement correction is in code head 120cf21ffbefa31bd66e8174f5d3f71e163cf52c. Full eight-module Lean build passed in run #1682 (https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53199059287). The recalculated all-module provenance is committed with this audit/matrix update. Pages run #3227 failed at the stale Rule55 line entry before the refresh; the refreshed provenance now includes the exact Rule55 declaration lines and six Rule56 integration declarations. The next Pages/source/browser run must pass on the resulting documentation head. Rule55 correction Lean #1682 passed; Rule56 Lean #1683 is pending. Rules55–56 remain Partial.

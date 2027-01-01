@@ -5057,3 +5057,17 @@ The refreshed provenance has been checked against all eight Lean modules: **4,87
 - Eight Rule55 subrules remain separately represented. Rule56's police-service route remains optional, and its criminal cross-application remains limited to Rule39 subrules (16)–(19) and (21).
 - Full eight-module Lean build passed in run #1682 (https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53199059287). Pages run #3227 failed only on the stale Rule55 declaration line map: Rule55SummonsProcessCompliant is now source line 20513 rather than inventory line 20508. The exact eight-module provenance refresh is committed in this documentation tranche; Pages provenance/source/browser validation must pass against the refreshed head.
 - No new Lean declarations were added by this semantic correction; inventory stays at 4,878 occurrences / 4,876 unique keys / 420 groups / 419 source-linked groups. Rule55 and Rule56 remain Partial pending Rule56 integrated wrapper, full source/version and independent review.
+
+
+## Rule 56 integrated criminal-service and evidence-extension contract — 1 January 2027
+
+**Code head:** 4e816f7cf53bb464921b9b59fcc5d8f8f471672b.
+
+- Police-officer service is still optional; when selected, the record must concern a criminal proceeding, involve a process/document under Rule54 or Rule55, and use a section329-qualified police officer.
+- The Rule56(2) criminal application flag is now explicitly joined to the shared CriminalRule39Extension record. The criminal-proceeding flags and the Rule39-extension-applied flags must agree on both sides.
+- The five-subrule enum/list remains exactly Rule39(16)–(19) and (21); the integrated contract does not add or subtract any Rule39 subrule.
+- Added six declarations in CriminalAndTariffModels and positive/negative examples for the criminal no-police-service route, valid police service, non-criminal selected police service, and mismatched extension flags.
+- Provenance is refreshed against all eight Lean modules: **4,884 declaration occurrences / 4,882 unique keys / 420 groups / 419 source-linked groups**, no missing/extra names or stale line references.
+- Rule55 correction code passed full Lean run #1682; the Rule56 integrated code head is awaiting full eight-module Lean run #1683. The updated Pages provenance/source/browser pipeline will run after committing the corresponding inventory and audit updates.
+
+Rules55–56 remain **Partial**; this batch closes the component-linking gap, not Gazette/version and independent-review requirements.
