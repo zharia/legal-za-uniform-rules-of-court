@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4611 declarations across 405 module/section groups; 405 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4623 declarations across 405 module/section groups; 405 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -12,9 +12,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 | lean/CivilActionSequenceModels.lean | 225 |
 | lean/TrialAndRemedialModels.lean | 391 |
 | lean/CriminalAndTariffModels.lean | 198 |
-| lean/ScheduleFormCatalogue.lean | 629 |
+| lean/ScheduleFormCatalogue.lean | 641 |
 | lean/LocalDivisionDirectiveModels.lean | 106 |
-| **Total** | **4611** |
+| **Total** | **4623** |
 ## Declaration-by-declaration inventory
 ### lean/ProceduralFramework.lean — Complete rule identifier catalogue
 **Declarations:** 11  
@@ -6207,33 +6207,45 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 ### lean/ScheduleFormCatalogue.lean — Form 21 Rule 46(11) chronology and evidence-reference audit
 
-**Declarations:** 22  
+**Declarations:** 34  
 **Rule/source references:** [Rule 46(11)](../Uniform-Rules-of-Court.md#L4379-L4394) and the current Form 21 source record [GN R.5560/2024](../forms/FORM_21_CURRENT_2024.md).
 
-**Proof boundary:** adds typed event kinds and records with Gregorian dates and evidence-reference strings. The cancellation route requires the sheriff report and purchaser notice to precede judicial cancellation, re-auction to follow cancellation, and transfer after re-auction. The evidence-reference audit is deliberately separate from legal chronology: an empty reference fails the audit-quality predicate but does not by itself invalidate the legal workflow. Fixture references are illustrative, not real document identifiers. Event dates are compared lexicographically by year/month/day; this tranche does not validate calendar-date validity. The model does not authenticate evidence, identify actors, or model the full chronology of bid-dispute/refusal re-auctions.
+**Proof boundary:** adds typed event kinds and records with Gregorian dates and evidence-reference strings. The cancellation route requires the sheriff report and purchaser notice to precede judicial cancellation, re-auction to follow cancellation, and transfer after re-auction. The evidence-reference audit is deliberately separate from legal chronology: an empty reference fails the audit-quality predicate but does not by itself invalidate the legal workflow. Fixture references are illustrative, not real document identifiers. Event dates are compared lexicographically by year/month/day; this tranche does not validate calendar-date validity. Bid-dispute and sheriff-refusal re-auction paths are also ordered by their typed events; the model does not authenticate evidence, identify actors, validate calendar dates, or model the full event lifecycle.
 
 - inductive Form21AuctionToRegistrationEvent2024 (L5337)
-- structure Form21AuctionToRegistrationEventRecord2024 (L5345)
-- def Form21GregorianDateBefore (L5351)
-- def Form21FindAuctionEventRecord (L5359)
-- def Form21AuctionEventOccursBefore (L5369)
-- def Form21AuctionEventEvidenceAuditComplete (L5382)
-- def ValidForm21AuctionToRegistrationChronology2024 (L5390)
-- def Form21AuctionToRegistrationAuditComplete (L5410)
-- def form21CancelledReauctionedWorkflowFixture (L5416)
-- def form21SheriffReportEventFixture (L5429)
-- def form21PurchaserNoticeEventFixture (L5434)
-- def form21JudgeCancellationEventFixture (L5439)
-- def form21PropertyReauctionEventFixture (L5444)
-- def form21TransferRegisteredEventFixture (L5449)
-- def form21CancelledReauctionEventRecordsFixture (L5454)
-- def form21CancelledReauctionMissingEvidenceFixture (L5462)
-- theorem form21_auction_to_registration_accepts_chronology_and_evidence_log (L5470)
-- theorem form21_auction_to_registration_rejects_notice_after_cancellation (L5475)
-- theorem form21_auction_to_registration_rejects_reauction_before_cancellation (L5484)
-- theorem form21_auction_to_registration_rejects_transfer_before_reauction (L5493)
-- theorem form21_auction_to_registration_evidence_audit_rejects_missing_reference (L5502)
-- theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidence_audit (L5506)
+- structure Form21AuctionToRegistrationEventRecord2024 (L5349)
+- def Form21GregorianDateBefore (L5355)
+- def Form21FindAuctionEventRecord (L5363)
+- def Form21AuctionEventOccursBefore (L5373)
+- def Form21AuctionEventEvidenceAuditComplete (L5386)
+- def ValidForm21AuctionToRegistrationChronology2024 (L5394)
+- def Form21AuctionToRegistrationAuditComplete (L5428)
+- def form21CancelledReauctionedWorkflowFixture (L5434)
+- def form21SheriffReportEventFixture (L5447)
+- def form21PurchaserNoticeEventFixture (L5452)
+- def form21JudgeCancellationEventFixture (L5457)
+- def form21PropertyReauctionEventFixture (L5462)
+- def form21TransferRegisteredEventFixture (L5467)
+- def form21CancelledReauctionEventRecordsFixture (L5472)
+- def form21CancelledReauctionMissingEvidenceFixture (L5480)
+- theorem form21_auction_to_registration_accepts_chronology_and_evidence_log (L5488)
+- theorem form21_auction_to_registration_rejects_notice_after_cancellation (L5493)
+- theorem form21_auction_to_registration_rejects_reauction_before_cancellation (L5502)
+- theorem form21_auction_to_registration_rejects_transfer_before_reauction (L5511)
+- theorem form21_auction_to_registration_evidence_audit_rejects_missing_reference (L5520)
+- theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidence_audit (L5524)
+- def form21BidDisputeReauctionedWorkflowFixture (L5651)
+- def form21SheriffRefusalReauctionedWorkflowFixture (L5659)
+- def form21BidDisputeEventFixture (L5668)
+- def form21BidDisputeReauctionEventFixture (L5673)
+- def form21SheriffRefusalEventFixture (L5678)
+- def form21ImmediateReauctionAfterRefusalEventFixture (L5683)
+- def form21BidDisputeReauctionEventRecordsFixture (L5689)
+- def form21SheriffRefusalReauctionEventRecordsFixture (L5695)
+- theorem form21_auction_to_registration_accepts_bid_dispute_reauction_chronology (L5701)
+- theorem form21_auction_to_registration_rejects_reauction_before_bid_dispute (L5706)
+- theorem form21_auction_to_registration_accepts_sheriff_refusal_reauction_chronology (L5713)
+- theorem form21_auction_to_registration_rejects_reauction_before_sheriff_refusal (L5718)
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 17/Form 26 Rule 27(1)–(2) late-extension routes
