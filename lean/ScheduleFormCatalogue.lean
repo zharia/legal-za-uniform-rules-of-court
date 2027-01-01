@@ -5391,10 +5391,22 @@ def Form21AuctionEventEvidenceAuditComplete
       decide (record.evidenceReference.length > 0) &&
         Form21AuctionEventEvidenceAuditComplete rest
 
+/-- Every event date in the chronology must be a real Gregorian calendar date.
+This is a data-integrity condition, separate from event ordering and evidence
+reference completeness. -/
+def Form21AuctionEventDatesValid
+    (records : List Form21AuctionToRegistrationEventRecord2024) : Bool :=
+  match records with
+  | [] => true
+  | record :: rest =>
+      validGregorianDate record.eventDate &&
+        Form21AuctionEventDatesValid rest
+
 def ValidForm21AuctionToRegistrationChronology2024
     (workflow : Form21AuctionToRegistrationWorkflow2024)
     (records : List Form21AuctionToRegistrationEventRecord2024) : Bool :=
   ValidForm21AuctionToRegistrationWorkflow2024 workflow &&
+  Form21AuctionEventDatesValid records &&
   (!workflow.defaultRemedy.judgeCancelsSale ||
     (Form21AuctionEventOccursBefore records
       .sheriffReportFiled .judgeCancellationOrder &&
@@ -5485,6 +5497,15 @@ def form21CancelledReauctionMissingEvidenceFixture :
     , form21PropertyReauctionEventFixture
     , form21TransferRegisteredEventFixture ]
 
+def form21CancelledReauctionInvalidCalendarDateFixture :
+    List Form21AuctionToRegistrationEventRecord2024 :=
+  [ { form21SheriffReportEventFixture with
+      eventDate := { year := 2026, month := 2, day := 30 } }
+    , form21PurchaserNoticeEventFixture
+    , form21JudgeCancellationEventFixture
+    , form21PropertyReauctionEventFixture
+    , form21TransferRegisteredEventFixture ]
+
 theorem form21_auction_to_registration_accepts_chronology_and_evidence_log :
     Form21AuctionToRegistrationAuditComplete
       form21CancelledReauctionedWorkflowFixture
@@ -5527,6 +5548,11 @@ theorem form21_auction_to_registration_legal_chronology_is_separate_from_evidenc
       form21CancelledReauctionMissingEvidenceFixture = true ∧
     Form21AuctionEventEvidenceAuditComplete
       form21CancelledReauctionMissingEvidenceFixture = false := by decide
+
+theorem form21_auction_to_registration_rejects_invalid_calendar_date :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21CancelledReauctionedWorkflowFixture
+      form21CancelledReauctionInvalidCalendarDateFixture = false := by decide
 
 
 /-! ## Form 17/Form 26 — Rule 27(1)–(2) late-extension routes
