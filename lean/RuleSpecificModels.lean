@@ -14425,6 +14425,19 @@ def Rule34AOrderFullyPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
     Rule34AApplicationEvidenceCompliant a ∧
     Rule34AInterimPaymentOrderPermitted a
 
+/-- A court order is valid only when the full application/evidence/merits
+    gate is satisfied. The implication preserves the court's discretion not
+    to order payment even where an application and its merits are sufficient. -/
+def Rule34AOrderDecisionCompliant (a : Rule34AInterimPaymentFacts) : Prop :=
+  a.courtOrdersInterimPayment → Rule34AOrderFullyPermitted a
+
+theorem rule34a_actual_order_requires_full_application_evidence_and_merits
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AOrderDecisionCompliant a)
+    (horder : a.courtOrdersInterimPayment) :
+    Rule34AOrderFullyPermitted a :=
+  h horder
+
 def Rule34APaymentDisbursementCompliant
     (a : Rule34AInterimPaymentFacts) : Prop :=
   a.courtOrdersInterimPayment →
@@ -14444,8 +14457,20 @@ def Rule34AConfidentialityAndWithdrawal (a : Rule34AInterimPaymentFacts) : Prop 
     a.actionDiscontinuedOrClaimWithdrawn →
       a.courtConsentToDiscontinueOrWithdraw)
 
+/-- A final-adjustment order under Rule 34A(10) is available only if an
+    interim-payment order has been made or an interim payment has in fact been
+    made. The timing and justness alternatives are refined by
+    Rule34AFinalAdjustmentCompliant below. -/
 def Rule34AFinalAdjustmentPermitted (a : Rule34AInterimPaymentFacts) : Prop :=
-  a.courtOrdersRepaymentVariationDischargeOrContribution
+  a.courtOrdersRepaymentVariationDischargeOrContribution →
+    (a.courtOrdersInterimPayment ∨ a.interimPaymentMade)
+
+theorem rule34a_final_adjustment_requires_payment_or_interim_payment_order
+    (a : Rule34AInterimPaymentFacts)
+    (h : Rule34AFinalAdjustmentPermitted a)
+    (hadjustment : a.courtOrdersRepaymentVariationDischargeOrContribution) :
+    a.courtOrdersInterimPayment ∨ a.interimPaymentMade :=
+  h hadjustment
 
 theorem rule34a_application_requires_expiry_of_notice_to_defend_period
     (a : Rule34AInterimPaymentFacts)
@@ -14563,9 +14588,38 @@ theorem rule34a_interim_payment_must_not_exceed_reasonable_proportion_cap
       p.reasonableProportionCap ≤ p.likelyRecoverableDamages :=
   (h hordered).2.2.2.2
 
+
+/-- Join the Rule 34A application/order evidence model to its quantified
+    payment cap, preventing a numerically compliant amount from floating free
+    of the qualifying application and order. -/
+structure Rule34ACompositeOrderFacts where
+  applicationAndOrder : Rule34AInterimPaymentFacts
+  quantifiedPayment : Rule34AQuantifiedPayment
+
+def Rule34ACompositeOrderCompliant (f : Rule34ACompositeOrderFacts) : Prop :=
+  Rule34AOrderDecisionCompliant f.applicationAndOrder ∧
+  (f.applicationAndOrder.courtOrdersInterimPayment ↔
+    f.quantifiedPayment.interimPaymentOrdered) ∧
+  Rule34AQuantifiedPaymentCompliant f.quantifiedPayment
+
+theorem rule34a_composite_order_enforces_qualifying_application_and_quantified_cap
+    (f : Rule34ACompositeOrderFacts)
+    (h : Rule34ACompositeOrderCompliant f)
+    (horder : f.applicationAndOrder.courtOrdersInterimPayment) :
+    f.quantifiedPayment.interimPaymentAmount ≤
+        f.quantifiedPayment.reasonableProportionCap ∧
+      f.quantifiedPayment.reasonableProportionCap ≤
+        f.quantifiedPayment.likelyRecoverableDamages := by
+  have hquant : f.quantifiedPayment.interimPaymentOrdered :=
+    h.2.1.mp horder
+  exact (h.2.2 hquant).2.2.2.2
+
+
+
 structure Rule34AFinalAdjustment where
   interimPaymentOrderedOrMade : Prop
   courtMakesAdjustmentOrder : Prop
+  courtConsidersAdjustmentJust : Prop
   adjustmentAtFinalOrder : Prop
   adjustmentWhenGrantingDiscontinuanceLeave : Prop
   adjustmentOnApplicationByAnyPartyAtAnyStage : Prop
@@ -14575,25 +14629,36 @@ structure Rule34AFinalAdjustment where
   recoveryRelatesToClaimOrRemedy : Prop
 
 def Rule34AFinalAdjustmentCompliant (a : Rule34AFinalAdjustment) : Prop :=
-  (a.plaintiffRepaysAllOrPart ∨ a.paymentVariedOrDischarged ∨
-    a.anotherDefendantPaysContributionOrIndemnity →
+  (a.courtMakesAdjustmentOrder →
+    (a.interimPaymentOrderedOrMade ∧ a.courtConsidersAdjustmentJust)) ∧
+  ((a.plaintiffRepaysAllOrPart ∨ a.paymentVariedOrDischarged ∨
+    a.anotherDefendantPaysContributionOrIndemnity) →
       (a.interimPaymentOrderedOrMade ∧ a.courtMakesAdjustmentOrder ∧
+        a.courtConsidersAdjustmentJust ∧
         (a.adjustmentAtFinalOrder ∨
           a.adjustmentWhenGrantingDiscontinuanceLeave ∨
           a.adjustmentOnApplicationByAnyPartyAtAnyStage))) ∧
   (a.anotherDefendantPaysContributionOrIndemnity →
     a.recoveryRelatesToClaimOrRemedy)
 
-theorem rule34a_adjustment_requires_prior_payment_or_order_and_court_order
+theorem rule34a_adjustment_requires_prior_payment_or_order_justness_and_permitted_timing
     (a : Rule34AFinalAdjustment)
     (h : Rule34AFinalAdjustmentCompliant a)
     (hadjustment : a.plaintiffRepaysAllOrPart ∨
       a.paymentVariedOrDischarged ∨ a.anotherDefendantPaysContributionOrIndemnity) :
     a.interimPaymentOrderedOrMade ∧ a.courtMakesAdjustmentOrder ∧
+      a.courtConsidersAdjustmentJust ∧
       (a.adjustmentAtFinalOrder ∨
         a.adjustmentWhenGrantingDiscontinuanceLeave ∨
         a.adjustmentOnApplicationByAnyPartyAtAnyStage) :=
-  h.1 hadjustment
+  h.2.1 hadjustment
+
+theorem rule34a_court_adjustment_order_must_be_just
+    (a : Rule34AFinalAdjustment)
+    (h : Rule34AFinalAdjustmentCompliant a)
+    (horder : a.courtMakesAdjustmentOrder) :
+    a.interimPaymentOrderedOrMade ∧ a.courtConsidersAdjustmentJust :=
+  h.1 horder
 
 /-! ## Rule 36 — medical/property examination and expert evidence -/
 
@@ -15375,21 +15440,15 @@ def Rule40ApplicationEligible (a : Rule40IndigentApplication) : Prop :=
 def Rule40RegistrarReferralCompliant (a : Rule40IndigentApplication) : Prop :=
   a.applicationMadeToRegistrar →
     (Rule40ApplicationEligible a →
-      ((a.fullMeansAffidavitFiled ∧
-        a.propertyExcludingHouseholdClothesToolsBelowR640000 ∧
-        a.cannotProvideR640000FromEarningsWithinReasonableTime) →
-        a.registrarRefersToAttorneyAndAdvocateIfEligible))
+      a.registrarRefersToAttorneyAndAdvocateIfEligible)
 
-theorem rule40_registrar_refers_financially_qualified_indigent_applicant
+theorem rule40_registrar_refers_eligible_indigent_applicant
     (a : Rule40IndigentApplication)
     (h : Rule40RegistrarReferralCompliant a)
     (happly : a.applicationMadeToRegistrar)
-    (heligible : Rule40ApplicationEligible a)
-    (hfinance : a.fullMeansAffidavitFiled ∧
-      a.propertyExcludingHouseholdClothesToolsBelowR640000 ∧
-      a.cannotProvideR640000FromEarningsWithinReasonableTime) :
+    (heligible : Rule40ApplicationEligible a) :
     a.registrarRefersToAttorneyAndAdvocateIfEligible :=
-  h happly heligible hfinance
+  h happly heligible
 
 def Rule40ContinuationApplicationCompliant (a : Rule40IndigentApplication) : Prop :=
   a.continuationApplication →
@@ -15461,8 +15520,8 @@ structure Rule40CostsDistribution where
   attorneyAndAdvocatePaidProRataIfNecessary : Prop
 
 def Rule40CostsDistributionCompliant (c : Rule40CostsDistribution) : Prop :=
-  (c.attorneyIncludesOrdinaryFeesAndDisbursements →
-    c.indigentLitigantAwardedCosts) ∧
+  (c.indigentLitigantAwardedCosts →
+    c.attorneyIncludesOrdinaryFeesAndDisbursements) ∧
   (c.costsReceivedInWholeOrPart →
     (c.sheriffProcessChargesPaidFirst ∧
       c.attorneyAndAdvocateTaxedFeesPaidSecond ∧
@@ -39623,6 +39682,7 @@ example : ¬ Rule34AQuantifiedPaymentCompliant
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := True
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -39636,6 +39696,7 @@ example : Rule34AFinalAdjustmentCompliant
 example : ¬ Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := False
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := False
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40529,6 +40590,7 @@ example : ¬ Rule34AFurtherApplicationPermitted
 example : ¬ Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := True
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40659,6 +40721,7 @@ example : ¬ Rule34AConfidentialityAndWithdrawal
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := True
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40700,9 +40763,103 @@ def rule34aInterimPaymentEligibleFixture : Rule34AInterimPaymentFacts :=
     actionDiscontinuedOrClaimWithdrawn := False
     courtOrdersRepaymentVariationDischargeOrContribution := False }
 
+def rule34aCompositeOrderFixture : Rule34ACompositeOrderFacts :=
+  { applicationAndOrder := rule34aInterimPaymentEligibleFixture
+    quantifiedPayment :=
+      { interimPaymentOrdered := True
+        likelyRecoverableDamages := 100
+        reasonableProportionCap := 60
+        interimPaymentAmount := 45
+        contributoryNegligenceConsidered := True
+        setoffConsidered := True
+        counterclaimConsidered := True
+        courtConsidersAmountJust := True } }
+
+example : Rule34ACompositeOrderCompliant rule34aCompositeOrderFixture := by
+  simp [Rule34ACompositeOrderCompliant, Rule34AOrderDecisionCompliant,
+    Rule34AOrderFullyPermitted, Rule34AApplicationPermitted,
+    Rule34AApplicationEvidenceCompliant, Rule34AInterimPaymentOrderPermitted,
+    Rule34AQuantifiedPaymentCompliant, rule34aCompositeOrderFixture,
+    rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34ACompositeOrderCompliant
+    { rule34aCompositeOrderFixture with
+      quantifiedPayment :=
+        { rule34aCompositeOrderFixture.quantifiedPayment with
+          interimPaymentAmount := 61 } } := by
+  simp [Rule34ACompositeOrderCompliant, Rule34AOrderDecisionCompliant,
+    Rule34AOrderFullyPermitted, Rule34AApplicationPermitted,
+    Rule34AApplicationEvidenceCompliant, Rule34AInterimPaymentOrderPermitted,
+    Rule34AQuantifiedPaymentCompliant, rule34aCompositeOrderFixture,
+    rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34ACompositeOrderCompliant
+    { rule34aCompositeOrderFixture with
+      applicationAndOrder :=
+        { rule34aInterimPaymentEligibleFixture with
+          courtOrdersInterimPayment := False } } := by
+  simp [Rule34ACompositeOrderCompliant, Rule34AOrderDecisionCompliant,
+    Rule34AOrderFullyPermitted, Rule34AApplicationPermitted,
+    Rule34AApplicationEvidenceCompliant, Rule34AInterimPaymentOrderPermitted,
+    Rule34AQuantifiedPaymentCompliant, rule34aCompositeOrderFixture,
+    rule34aInterimPaymentEligibleFixture]
+
 example : Rule34AInterimPaymentOrderPermitted
     rule34aInterimPaymentEligibleFixture := by
   simp [Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
+
+example : Rule34AOrderDecisionCompliant
+    rule34aInterimPaymentEligibleFixture := by
+  simp [Rule34AOrderDecisionCompliant, Rule34AOrderFullyPermitted,
+    Rule34AApplicationPermitted, Rule34AApplicationEvidenceCompliant,
+    Rule34AInterimPaymentOrderPermitted, rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AOrderDecisionCompliant
+    ({ rule34aInterimPaymentEligibleFixture with
+       documentaryProofOrCertifiedCopiesAttached := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AOrderDecisionCompliant, Rule34AOrderFullyPermitted,
+    Rule34AApplicationPermitted, Rule34AApplicationEvidenceCompliant,
+    rule34aInterimPaymentEligibleFixture]
+
+/-- Even a threshold-satisfying application may be refused in the court's
+    discretion; no order does not create a false compliance failure. -/
+example : Rule34AOrderDecisionCompliant
+    ({ rule34aInterimPaymentEligibleFixture with
+       courtOrdersInterimPayment := False
+       courtConsidersInterimPaymentJust := False
+       defendantInsured := False
+       defendantHasMeans := False } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AOrderDecisionCompliant, rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AFinalAdjustmentCompliant
+    { interimPaymentOrderedOrMade := True
+      courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := False
+      adjustmentAtFinalOrder := True
+      adjustmentWhenGrantingDiscontinuanceLeave := False
+      adjustmentOnApplicationByAnyPartyAtAnyStage := False
+      plaintiffRepaysAllOrPart := True
+      paymentVariedOrDischarged := False
+      anotherDefendantPaysContributionOrIndemnity := False
+      recoveryRelatesToClaimOrRemedy := False } := by
+  simp [Rule34AFinalAdjustmentCompliant]
+
+example : Rule34AFinalAdjustmentPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       courtOrdersRepaymentVariationDischargeOrContribution := True } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AFinalAdjustmentPermitted, rule34aInterimPaymentEligibleFixture]
+
+example : ¬ Rule34AFinalAdjustmentPermitted
+    ({ rule34aInterimPaymentEligibleFixture with
+       courtOrdersInterimPayment := False
+       interimPaymentMade := False
+       courtOrdersRepaymentVariationDischargeOrContribution := True } :
+      Rule34AInterimPaymentFacts) := by
+  simp [Rule34AFinalAdjustmentPermitted, rule34aInterimPaymentEligibleFixture]
+
 
 example : Rule34AInterimPaymentOrderPermitted
     ({ rule34aInterimPaymentEligibleFixture with
@@ -40738,6 +40895,7 @@ example : ¬ Rule34AConfidentialityAndWithdrawal
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := True
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40751,6 +40909,7 @@ example : Rule34AFinalAdjustmentCompliant
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := True
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40764,6 +40923,7 @@ example : Rule34AFinalAdjustmentCompliant
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := True
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40777,6 +40937,7 @@ example : Rule34AFinalAdjustmentCompliant
 example : ¬ Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := False
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := True
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40951,6 +41112,7 @@ example : ¬ Rule34AReconventionApplicationPermitted
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := False
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := True
@@ -40963,6 +41125,7 @@ example : Rule34AFinalAdjustmentCompliant
 example : Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := False
       adjustmentWhenGrantingDiscontinuanceLeave := True
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40975,6 +41138,7 @@ example : Rule34AFinalAdjustmentCompliant
 example : ¬ Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := False
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -40987,6 +41151,7 @@ example : ¬ Rule34AFinalAdjustmentCompliant
 example : ¬ Rule34AFinalAdjustmentCompliant
     { interimPaymentOrderedOrMade := True
       courtMakesAdjustmentOrder := True
+      courtConsidersAdjustmentJust := True
       adjustmentAtFinalOrder := True
       adjustmentWhenGrantingDiscontinuanceLeave := False
       adjustmentOnApplicationByAnyPartyAtAnyStage := False
@@ -41321,304 +41486,6 @@ example : ¬ Rule32HearingOutcomeCompliant
       balancePaidToPlaintiff := True
       leaveGrantedUnconditionallyOrOnTerms := False } := by
   simp [Rule32HearingOutcomeCompliant]
-
-
-
-
-
-/-! ## Rule 40(1)–(7): application-to-process, practitioner, roster and costs
-    contracts. These refine earlier component predicates while retaining
-    discretionary nomination and judicial powers. -/
-
-structure Rule40PractitionerNominationFacts where
-  attorneyInquiredIntoMeansAndMerits : Prop
-  attorneySatisfiedMayProperlyAssist : Prop
-  attorneyRequestedAdvocateNomination : Prop
-  advocateNominated : Prop
-  nominatedAdvocateWilling : Prop
-  nominatedAdvocateAble : Prop
-  nominatedAdvocateActs : Prop
-  originalPractitionerUnableToAct : Prop
-  replacementNominationRequested : Prop
-  registrarNominatesReplacement : Prop
-  replacementPractitionerWilling : Prop
-  replacementPractitionerAble : Prop
-  replacementPractitionerActs : Prop
-
-def Rule40PractitionerNominationCompliant
-    (n : Rule40PractitionerNominationFacts) : Prop :=
-  (n.attorneySatisfiedMayProperlyAssist →
-    (n.attorneyInquiredIntoMeansAndMerits ∧
-      n.attorneyRequestedAdvocateNomination)) ∧
-  (n.advocateNominated →
-    (n.attorneyRequestedAdvocateNomination ∧
-      n.nominatedAdvocateWilling ∧ n.nominatedAdvocateAble)) ∧
-  (n.nominatedAdvocateActs →
-    (n.advocateNominated ∧ n.nominatedAdvocateWilling ∧
-      n.nominatedAdvocateAble)) ∧
-  (n.replacementNominationRequested →
-    n.originalPractitionerUnableToAct) ∧
-  (n.registrarNominatesReplacement →
-    (n.originalPractitionerUnableToAct ∧
-      n.replacementNominationRequested ∧
-      n.replacementPractitionerWilling ∧
-      n.replacementPractitionerAble)) ∧
-  (n.replacementPractitionerActs →
-    (n.registrarNominatesReplacement ∧
-      n.replacementPractitionerWilling ∧
-      n.replacementPractitionerAble))
-
-theorem rule40_attorney_satisfaction_triggers_request_to_registrar
-    (n : Rule40PractitionerNominationFacts)
-    (h : Rule40PractitionerNominationCompliant n)
-    (hsatisfied : n.attorneySatisfiedMayProperlyAssist) :
-    n.attorneyInquiredIntoMeansAndMerits ∧
-      n.attorneyRequestedAdvocateNomination :=
-  h.1 hsatisfied
-
-theorem rule40_replacement_nomination_requires_inability_and_request
-    (n : Rule40PractitionerNominationFacts)
-    (h : Rule40PractitionerNominationCompliant n)
-    (hnominated : n.registrarNominatesReplacement) :
-    n.originalPractitionerUnableToAct ∧
-      n.replacementNominationRequested ∧
-      n.replacementPractitionerWilling ∧
-      n.replacementPractitionerAble :=
-  h.2.2.2.2.1 hnominated
-
-def rule40NominationValidFixture : Rule40PractitionerNominationFacts :=
-  { attorneyInquiredIntoMeansAndMerits := True
-    attorneySatisfiedMayProperlyAssist := True
-    attorneyRequestedAdvocateNomination := True
-    advocateNominated := True
-    nominatedAdvocateWilling := True
-    nominatedAdvocateAble := True
-    nominatedAdvocateActs := True
-    originalPractitionerUnableToAct := True
-    replacementNominationRequested := False
-    registrarNominatesReplacement := False
-    replacementPractitionerWilling := False
-    replacementPractitionerAble := False
-    replacementPractitionerActs := False }
-
-example : Rule40PractitionerNominationCompliant rule40NominationValidFixture := by
-  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
-
-example : ¬ Rule40PractitionerNominationCompliant
-    { rule40NominationValidFixture with
-      attorneyRequestedAdvocateNomination := False } := by
-  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
-
-example : ¬ Rule40PractitionerNominationCompliant
-    { rule40NominationValidFixture with
-      originalPractitionerUnableToAct := False
-      replacementNominationRequested := True } := by
-  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
-
-example : Rule40PractitionerNominationCompliant
-    { rule40NominationValidFixture with
-      originalPractitionerUnableToAct := True
-      replacementNominationRequested := True
-      registrarNominatesReplacement := False } := by
-  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
-
-example : ¬ Rule40PractitionerNominationCompliant
-    { rule40NominationValidFixture with
-      replacementNominationRequested := True
-      registrarNominatesReplacement := True
-      replacementPractitionerWilling := False } := by
-  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
-
-structure Rule40InstitutionalProcessFacts where
-  proceedingsInstituted : Prop
-  fullMeansAffidavitLodged : Prop
-  affidavitSetsOutFullFinancialPosition : Prop
-  propertyBelowR640000ExcludingHouseholdGoodsClothingAndTools : Prop
-  unableToProvideR640000FromEarningsWithinReasonableTime : Prop
-  gratuitousRepresentationStatementSignedByAttorneyAndAdvocate : Prop
-  advocateCertificateOfProbabilisCausaLodged : Prop
-  registrarIssuesAllProcessWithoutOfficeFee : Prop
-  registrarAcceptsAllDocumentsWithoutOfficeFee : Prop
-  partyFilesPleadingsProcessOrDocumentsUnderRule40 : Prop
-  thosePleadingsProcessAndDocumentsHeadedIndigent : Prop
-
-def Rule40InstitutionalProcessCompliant
-    (p : Rule40InstitutionalProcessFacts) : Prop :=
-  (p.proceedingsInstituted →
-    (p.fullMeansAffidavitLodged ∧
-      p.affidavitSetsOutFullFinancialPosition ∧
-      p.propertyBelowR640000ExcludingHouseholdGoodsClothingAndTools ∧
-      p.unableToProvideR640000FromEarningsWithinReasonableTime ∧
-      p.gratuitousRepresentationStatementSignedByAttorneyAndAdvocate ∧
-      p.advocateCertificateOfProbabilisCausaLodged ∧
-      p.registrarIssuesAllProcessWithoutOfficeFee ∧
-      p.registrarAcceptsAllDocumentsWithoutOfficeFee)) ∧
-  (p.registrarIssuesAllProcessWithoutOfficeFee →
-    (p.proceedingsInstituted ∧
-      p.fullMeansAffidavitLodged ∧
-      p.gratuitousRepresentationStatementSignedByAttorneyAndAdvocate ∧
-      p.advocateCertificateOfProbabilisCausaLodged)) ∧
-  (p.partyFilesPleadingsProcessOrDocumentsUnderRule40 →
-    (p.proceedingsInstituted ∧
-      p.thosePleadingsProcessAndDocumentsHeadedIndigent))
-
-theorem rule40_instituted_proceedings_require_all_documents_and_fee_free_process
-    (p : Rule40InstitutionalProcessFacts)
-    (h : Rule40InstitutionalProcessCompliant p)
-    (hinstituted : p.proceedingsInstituted) :
-    p.fullMeansAffidavitLodged ∧
-      p.affidavitSetsOutFullFinancialPosition ∧
-      p.propertyBelowR640000ExcludingHouseholdGoodsClothingAndTools ∧
-      p.unableToProvideR640000FromEarningsWithinReasonableTime ∧
-      p.gratuitousRepresentationStatementSignedByAttorneyAndAdvocate ∧
-      p.advocateCertificateOfProbabilisCausaLodged ∧
-      p.registrarIssuesAllProcessWithoutOfficeFee ∧
-      p.registrarAcceptsAllDocumentsWithoutOfficeFee :=
-  h.1 hinstituted
-
-def rule40InstitutionalProcessValidFixture : Rule40InstitutionalProcessFacts :=
-  { proceedingsInstituted := True
-    fullMeansAffidavitLodged := True
-    affidavitSetsOutFullFinancialPosition := True
-    propertyBelowR640000ExcludingHouseholdGoodsClothingAndTools := True
-    unableToProvideR640000FromEarningsWithinReasonableTime := True
-    gratuitousRepresentationStatementSignedByAttorneyAndAdvocate := True
-    advocateCertificateOfProbabilisCausaLodged := True
-    registrarIssuesAllProcessWithoutOfficeFee := True
-    registrarAcceptsAllDocumentsWithoutOfficeFee := True
-    partyFilesPleadingsProcessOrDocumentsUnderRule40 := True
-    thosePleadingsProcessAndDocumentsHeadedIndigent := True }
-
-example : Rule40InstitutionalProcessCompliant
-    rule40InstitutionalProcessValidFixture := by
-  simp [Rule40InstitutionalProcessCompliant,
-    rule40InstitutionalProcessValidFixture]
-
-example : ¬ Rule40InstitutionalProcessCompliant
-    { rule40InstitutionalProcessValidFixture with
-      advocateCertificateOfProbabilisCausaLodged := False } := by
-  simp [Rule40InstitutionalProcessCompliant,
-    rule40InstitutionalProcessValidFixture]
-
-example : ¬ Rule40InstitutionalProcessCompliant
-    { rule40InstitutionalProcessValidFixture with
-      thosePleadingsProcessAndDocumentsHeadedIndigent := False } := by
-  simp [Rule40InstitutionalProcessCompliant,
-    rule40InstitutionalProcessValidFixture]
-
-structure Rule40RosterRotationFacts where
-  registrarMaintainsRoster : Prop
-  referralMade : Prop
-  rotationPossible : Prop
-  referralMadeInRotation : Prop
-
-def Rule40RosterRotationCompliant
-    (r : Rule40RosterRotationFacts) : Prop :=
-  r.registrarMaintainsRoster ∧
-    (r.referralMade ∧ r.rotationPossible →
-      r.referralMadeInRotation)
-
-example : Rule40RosterRotationCompliant
-    { registrarMaintainsRoster := True
-      referralMade := True
-      rotationPossible := True
-      referralMadeInRotation := True } := by
-  simp [Rule40RosterRotationCompliant]
-
-example : Rule40RosterRotationCompliant
-    { registrarMaintainsRoster := True
-      referralMade := True
-      rotationPossible := False
-      referralMadeInRotation := False } := by
-  simp [Rule40RosterRotationCompliant]
-
-example : ¬ Rule40RosterRotationCompliant
-    { registrarMaintainsRoster := False
-      referralMade := True
-      rotationPossible := True
-      referralMadeInRotation := True } := by
-  simp [Rule40RosterRotationCompliant]
-
-example : ¬ Rule40RosterRotationCompliant
-    { registrarMaintainsRoster := True
-      referralMade := True
-      rotationPossible := True
-      referralMadeInRotation := False } := by
-  simp [Rule40RosterRotationCompliant]
-
-structure Rule40PractitionerConductFacts where
-  practitionerWithdrawsSettlesCompromisesOrDiscontinues : Prop
-  judgeLeaveGranted : Prop
-  judgeGivesDirectionsForSubstitutePractitioner : Prop
-
-def Rule40PractitionerConductCompliant
-    (c : Rule40PractitionerConductFacts) : Prop :=
-  (c.practitionerWithdrawsSettlesCompromisesOrDiscontinues →
-    c.judgeLeaveGranted) ∧
-  (c.judgeGivesDirectionsForSubstitutePractitioner →
-    (c.practitionerWithdrawsSettlesCompromisesOrDiscontinues ∧
-      c.judgeLeaveGranted))
-
-example : Rule40PractitionerConductCompliant
-    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
-      judgeLeaveGranted := True
-      judgeGivesDirectionsForSubstitutePractitioner := False } := by
-  simp [Rule40PractitionerConductCompliant]
-
-example : ¬ Rule40PractitionerConductCompliant
-    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
-      judgeLeaveGranted := False
-      judgeGivesDirectionsForSubstitutePractitioner := False } := by
-  simp [Rule40PractitionerConductCompliant]
-
-example : Rule40PractitionerConductCompliant
-    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := False
-      judgeLeaveGranted := False
-      judgeGivesDirectionsForSubstitutePractitioner := False } := by
-  simp [Rule40PractitionerConductCompliant]
-
-example : Rule40PractitionerConductCompliant
-    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
-      judgeLeaveGranted := True
-      judgeGivesDirectionsForSubstitutePractitioner := True } := by
-  simp [Rule40PractitionerConductCompliant]
-
-structure Rule40CostsAllowanceFacts where
-  indigentLitigantAwardedCosts : Prop
-  attorneyElectsToIncludeOrdinaryFeesAndDisbursements : Prop
-  attorneyMayIncludeOrdinaryFeesAndDisbursements : Prop
-
-def Rule40CostsAllowanceCompliant
-    (c : Rule40CostsAllowanceFacts) : Prop :=
-  (c.attorneyMayIncludeOrdinaryFeesAndDisbursements ↔
-    c.indigentLitigantAwardedCosts) ∧
-  (c.attorneyElectsToIncludeOrdinaryFeesAndDisbursements →
-    c.attorneyMayIncludeOrdinaryFeesAndDisbursements)
-
-theorem rule40_costs_awarded_makes_practitioner_fees_permissible
-    (c : Rule40CostsAllowanceFacts)
-    (h : Rule40CostsAllowanceCompliant c)
-    (hawarded : c.indigentLitigantAwardedCosts) :
-    c.attorneyMayIncludeOrdinaryFeesAndDisbursements :=
-  h.1.mpr hawarded
-
-example : Rule40CostsAllowanceCompliant
-    { indigentLitigantAwardedCosts := True
-      attorneyElectsToIncludeOrdinaryFeesAndDisbursements := False
-      attorneyMayIncludeOrdinaryFeesAndDisbursements := True } := by
-  simp [Rule40CostsAllowanceCompliant]
-
-example : Rule40CostsAllowanceCompliant
-    { indigentLitigantAwardedCosts := True
-      attorneyElectsToIncludeOrdinaryFeesAndDisbursements := True
-      attorneyMayIncludeOrdinaryFeesAndDisbursements := True } := by
-  simp [Rule40CostsAllowanceCompliant]
-
-example : ¬ Rule40CostsAllowanceCompliant
-    { indigentLitigantAwardedCosts := False
-      attorneyElectsToIncludeOrdinaryFeesAndDisbursements := True
-      attorneyMayIncludeOrdinaryFeesAndDisbursements := True } := by
-  simp [Rule40CostsAllowanceCompliant]
 
 
 end SouthAfricanUniformRules

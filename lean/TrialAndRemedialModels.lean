@@ -500,19 +500,25 @@ structure InterimPaymentApplication where
   amountIsReasonableProportionOfLikelyRecovery : Prop
   courtConsidersAmountJust : Prop
 
+/-- Rule 34A(1)–(2) application gateway: personal-injury/death claim,
+    expiry of the notice-to-defend period, affidavit and documentary support. -/
 def InterimPaymentThreshold (a : InterimPaymentApplication) : Prop :=
   a.personalInjuryOrDeathDamagesAction ∧
   a.noticeToDefendPeriodExpired ∧
-  a.applicationSupportedByAffidavit ∧ a.documentaryProofAttached ∧
-  (a.defendantAdmittedLiabilityInWriting ∨
-    a.plaintiffHasJudgmentForDamagesToBeDetermined) ∧
-  a.defendantInsuredOrHasMeans ∧
-  a.amountIsReasonableProportionOfLikelyRecovery ∧ a.courtConsidersAmountJust
+  a.applicationSupportedByAffidavit ∧ a.documentaryProofAttached
 
-/-- The court retains a discretion even when the threshold facts are present. -/
+/-- An order may be made only if the application and merits gateways are met.
+    This implication deliberately does not compel an order when they are met:
+    Rule 34A(4) says the court may order payment if it thinks fit. -/
 def InterimPaymentMayBeOrdered (a : InterimPaymentApplication)
     (courtOrdersPayment : Prop) : Prop :=
-  InterimPaymentThreshold a → courtOrdersPayment
+  courtOrdersPayment →
+    (InterimPaymentThreshold a ∧
+      (a.defendantAdmittedLiabilityInWriting ∨
+        a.plaintiffHasJudgmentForDamagesToBeDetermined) ∧
+      a.defendantInsuredOrHasMeans ∧
+      a.amountIsReasonableProportionOfLikelyRecovery ∧
+      a.courtConsidersAmountJust)
 
 /-! ## Rule 37B — administrative archiving -/
 
@@ -5440,5 +5446,56 @@ example : ¬ Rule33SpecialCaseSetDownChoiceCompliant
       selectedProcedure := .trial } := by
   simp [Rule33SpecialCaseSetDownChoiceCompliant]
 
+
+
+
+example : InterimPaymentThreshold
+    { personalInjuryOrDeathDamagesAction := True
+      noticeToDefendPeriodExpired := True
+      applicationSupportedByAffidavit := True
+      documentaryProofAttached := True
+      defendantAdmittedLiabilityInWriting := False
+      plaintiffHasJudgmentForDamagesToBeDetermined := False
+      defendantInsuredOrHasMeans := False
+      amountIsReasonableProportionOfLikelyRecovery := False
+      courtConsidersAmountJust := False } := by
+  simp [InterimPaymentThreshold]
+
+example : InterimPaymentMayBeOrdered
+    { personalInjuryOrDeathDamagesAction := True
+      noticeToDefendPeriodExpired := True
+      applicationSupportedByAffidavit := True
+      documentaryProofAttached := True
+      defendantAdmittedLiabilityInWriting := True
+      plaintiffHasJudgmentForDamagesToBeDetermined := False
+      defendantInsuredOrHasMeans := True
+      amountIsReasonableProportionOfLikelyRecovery := True
+      courtConsidersAmountJust := True } True := by
+  simp [InterimPaymentMayBeOrdered, InterimPaymentThreshold]
+
+/-- Having a qualifying application does not compel an interim-payment order. -/
+example : InterimPaymentMayBeOrdered
+    { personalInjuryOrDeathDamagesAction := True
+      noticeToDefendPeriodExpired := True
+      applicationSupportedByAffidavit := True
+      documentaryProofAttached := True
+      defendantAdmittedLiabilityInWriting := False
+      plaintiffHasJudgmentForDamagesToBeDetermined := False
+      defendantInsuredOrHasMeans := False
+      amountIsReasonableProportionOfLikelyRecovery := False
+      courtConsidersAmountJust := False } False := by
+  simp [InterimPaymentMayBeOrdered]
+
+example : ¬ InterimPaymentMayBeOrdered
+    { personalInjuryOrDeathDamagesAction := True
+      noticeToDefendPeriodExpired := True
+      applicationSupportedByAffidavit := True
+      documentaryProofAttached := True
+      defendantAdmittedLiabilityInWriting := False
+      plaintiffHasJudgmentForDamagesToBeDetermined := False
+      defendantInsuredOrHasMeans := True
+      amountIsReasonableProportionOfLikelyRecovery := True
+      courtConsidersAmountJust := True } True := by
+  simp [InterimPaymentMayBeOrdered, InterimPaymentThreshold]
 
 end SouthAfricanUniformRules
