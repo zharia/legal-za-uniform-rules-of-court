@@ -34,6 +34,10 @@ Extended the Rule 41A date-suspension integration to Rule 25(1), (4) and (5) aut
 
 Added direct mediation-adjusted boundary pairs for all three Rule 25 automatic-bar clocks: subrule (1) 15/16 days; subrule (4) 10/11 days; subrule (5) 10/11 days. The negative delivered-pleading witness now tests after expiry, so it isolates delivery as the defeating condition. Code commit a1ddc815c59a16d0e894f42d532d8cd18397800d; provenance refresh 9343bfb6cba38d3047cdddbd6cb48c859e5bdefd. Lean #1711 and Pages validation are pending.
 
+## 2 January 2027 — Rule 19 notice clocks under Rule 41A mediation suspension
+
+The Rule19NoticeToDefend model now carries a date-linked mediated calendar and party-specific Rule41AMediationClockSuspension. Ordinary notice compliance switches to the mediation-adjusted 10-day clock when suspension applies. State default-judgment timing separately checks that the actual allowed notice period (20 days or court-authorised shorter period) has elapsed under the adjusted clock. Regressions cover ordinary 10/11 days, State 20/21 days, authorised shorter State periods and incomplete suspension evidence. Code commit 6760218b081aac867dfcbc5ddfdc6c39ef0204ed; provenance commit b08e1acb3e66bf0ab18997bf1b1f99b042a294c5. Lean #1713 and Pages validation are pending.
+
 ## Latest validated code and documentation state — 2 January 2027 (current)
 
 - **Code head:** a1ddc815c59a16d0e894f42d532d8cd18397800d.
