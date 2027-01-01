@@ -4943,3 +4943,16 @@ A live-repository review found that `docs/ONE_DAY_COMPLETION_PLAN.md` defined a 
 **New Lean declarations:** 16 across `RuleSpecificModels.lean` and `TrialAndRemedialModels.lean`. The provenance inventory is updated to 4,710 declarations, 409 groups, 408 explicit source-linked groups. Rules 31–33 remain **Partial**; source/version completion, calendar integration, full discretion/exception coverage and independent review remain open.
 
 **Validation:** the full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1609](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53145871588) for exact code head `6b8517bb171bceb5ff13c193ba6e864de82d075d`. Intermediate runs #1607 and #1608 failed on the stale partial-balance fixture; the fixture was corrected before run #1609. The Pages/provenance/legal-source/browser pipeline still requires a run against the updated documentation head.
+
+
+## Rule 34(14) cross-context implementation — 1 January 2027
+
+**Code head:** `b1f42a38f55b3027f03bc8189099ecc7d646d669`.
+
+- Connected the existing motion / claim-in-reconvention / Rule 13 enum to a typed Rule 34(14) facts record.
+- A valid extension now requires the selected context to match the actual relief claim, the explicit Rule 34 extended-application marker, and the comprehensive Rule 34 offer/notice/acceptance/performance/address/costs/confidentiality safeguards.
+- Added theorem projections for the selected context and inherited safeguards, three positive context fixtures, and negative fixtures for a context mismatch and missing marker.
+- Added six declarations and a dedicated provenance group with source line 2484. The reconciled inventory target is now 4,716 declarations across 410 groups, 409 source-linked.
+- Rule 34 remains **Partial**: complete subrule interactions, the precise effect of fairness conditions on late acceptance routes, every costs/discretion/remedy alternative, date resolution, Gazette/version proof and independent review remain open.
+
+**Validation:** full Lean build for this code head is pending; the prior eight-module build and proof-placeholder guard passed for Rule 31–33 code head `6b8517bb171bceb5ff13c193ba6e864de82d075d` in run #1609. Do not treat that earlier run as validation of the Rule 34(14) extension.

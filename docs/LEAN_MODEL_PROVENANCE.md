@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4710 declarations across 409 module/section groups; 408 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4716 declarations across 410 module/section groups; 409 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -6372,3 +6372,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule33_selected_setdown_procedure_must_be_convenient (L5284)
 
 **Proof boundary:** set-down is represented as an explicit choice between trial procedure and opposed-application procedure; the chosen mode must be the one identified as convenient. Positive witnesses cover either selected mode and a negative witness rejects selection of a mode that is not convenient. This does not resolve the comparative judgement of convenience, remaining Rule 33 judicial discretion, or the full source/version audit.
+
+
+
+### lean/TrialAndRemedialModels.lean — Rule 34(14) — extended application contexts
+**Rule/source references:** [Rule 34(14), supplied source transcription line 2484](../Uniform-Rules-of-Court.md#L2484).
+**Declarations:** 6
+- structure Rule34ExtendedApplicationFacts (L363)
+- def Rule34ExtendedApplicationCompliant (L370)
+- theorem rule34_extended_application_requires_the_selected_relief_context (L379)
+- theorem rule34_extended_application_inherits_the_comprehensive_rule34_safeguards (L388)
+- theorem rule34_extended_application_requires_rule34_context_marker (L394)
+- def rule34ExtendedApplicationValidSafeguards (L400)
+
+**Proof boundary:** the existing three-way context enum (motion, reconvention, Rule 13 third-party relief) is now connected to the claim actually being advanced. A valid selected context requires the matching relief predicate, the explicit Rule 34 extended-application marker, and the comprehensive Rule 34 notice, acceptance, performance, address, costs and confidentiality safeguards. Three positive context fixtures and two negative fixtures reject a context mismatch or missing extension marker. This is a contract bridge; it does not claim that every underlying Rule 34 exception, remedy or date path is complete.
