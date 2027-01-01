@@ -22292,6 +22292,136 @@ def Rule64ACriminalRecordTransferDue (r : Rule64RecordsRetention) : Prop :=
     r.criminalCaseDisposed ∧ r.thirtyYearsSinceDisposal) →
       r.criminalEvidenceRecordTransferredToArchivesDepot
 
+/- Rule 64: use an explicit calendar anniversary from the last filing date.
+   Month-end policy remains a parameter because the supplied Rule text does
+   not prescribe leap-day treatment. -/
+structure Rule64CivilDestructionTimeline where
+  lastDocumentFiledDate : GregorianDate
+  assessmentDate : GregorianDate
+  monthEndPolicy : MonthEndPolicy
+
+def Rule64CivilDestructionThreeYearAnniversary
+    (t : Rule64CivilDestructionTimeline) : Option GregorianDate :=
+  addGregorianYears t.lastDocumentFiledDate 3 t.monthEndPolicy
+
+def Rule64CivilDestructionThreeYearsElapsed
+    (t : Rule64CivilDestructionTimeline) : Bool :=
+  match Rule64CivilDestructionThreeYearAnniversary t with
+  | some anniversary =>
+      match elapsedGregorianDays anniversary t.assessmentDate with
+      | some _ => true
+      | none => false
+  | none => false
+
+/- Rule 64A: the mandatory transfer period is measured from criminal-case
+   disposal, not the final filing date or any unrelated archive event. -/
+structure Rule64ACriminalTransferTimeline where
+  disposalDate : GregorianDate
+  assessmentDate : GregorianDate
+  monthEndPolicy : MonthEndPolicy
+
+def Rule64ACriminalTransferThirtyYearAnniversary
+    (t : Rule64ACriminalTransferTimeline) : Option GregorianDate :=
+  addGregorianYears t.disposalDate 30 t.monthEndPolicy
+
+def Rule64ACriminalTransferThirtyYearsElapsed
+    (t : Rule64ACriminalTransferTimeline) : Bool :=
+  match Rule64ACriminalTransferThirtyYearAnniversary t with
+  | some anniversary =>
+      match elapsedGregorianDays anniversary t.assessmentDate with
+      | some _ => true
+      | none => false
+  | none => false
+
+/- Tie the existing procedural facts to the independently computed date.
+   This prevents a bare elapsed-period flag from satisfying either Rule. -/
+def Rule64CivilDestructionDateConsistent
+    (r : Rule64RecordsRetention)
+    (t : Rule64CivilDestructionTimeline) : Prop :=
+  r.threeYearsSinceLastFiledDocument ↔
+    Rule64CivilDestructionThreeYearsElapsed t = true
+
+def Rule64ACriminalTransferDateConsistent
+    (r : Rule64RecordsRetention)
+    (t : Rule64ACriminalTransferTimeline) : Prop :=
+  r.thirtyYearsSinceDisposal ↔
+    Rule64ACriminalTransferThirtyYearsElapsed t = true
+
+theorem rule64_destruction_three_year_flag_matches_last_filing_anniversary
+    (r : Rule64RecordsRetention)
+    (t : Rule64CivilDestructionTimeline)
+    (h : Rule64CivilDestructionDateConsistent r t) :
+    (r.threeYearsSinceLastFiledDocument ↔
+      Rule64CivilDestructionThreeYearsElapsed t = true) :=
+  h
+
+theorem rule64a_transfer_thirty_year_flag_matches_case_disposal_anniversary
+    (r : Rule64RecordsRetention)
+    (t : Rule64ACriminalTransferTimeline)
+    (h : Rule64ACriminalTransferDateConsistent r t) :
+    (r.thirtyYearsSinceDisposal ↔
+      Rule64ACriminalTransferThirtyYearsElapsed t = true) :=
+  h
+
+theorem rule64a_transfer_requires_actual_thirty_year_anniversary
+    (r : Rule64RecordsRetention)
+    (t : Rule64ACriminalTransferTimeline)
+    (h : Rule64ACriminalTransferDateConsistent r t)
+    (hscope : r.recordIsMinutesOfEvidenceOrProceedingsInCriminalCase)
+    (hdisposed : r.criminalCaseDisposed)
+    (helapsed : Rule64ACriminalTransferThirtyYearsElapsed t = true)
+    (htransfer : Rule64ACriminalRecordTransferDue r) :
+    r.criminalEvidenceRecordTransferredToArchivesDepot :=
+  htransfer ⟨hscope, hdisposed, h.2.mpr helapsed⟩
+
+example : Rule64CivilDestructionThreeYearsElapsed
+    { lastDocumentFiledDate := { year := 2020, month := 2, day := 29 }
+      assessmentDate := { year := 2023, month := 2, day := 27 }
+      monthEndPolicy := .clampToMonthEnd } = false := by
+  decide
+
+example : Rule64CivilDestructionThreeYearsElapsed
+    { lastDocumentFiledDate := { year := 2020, month := 2, day := 29 }
+      assessmentDate := { year := 2023, month := 2, day := 28 }
+      monthEndPolicy := .clampToMonthEnd } = true := by
+  decide
+
+example : Rule64CivilDestructionThreeYearsElapsed
+    { lastDocumentFiledDate := { year := 2020, month := 2, day := 29 }
+      assessmentDate := { year := 2023, month := 3, day := 1 }
+      monthEndPolicy := .requireSameDayNumber } = false := by
+  decide
+
+example : Rule64CivilDestructionThreeYearsElapsed
+    { lastDocumentFiledDate := { year := 2020, month := 2, day := 30 }
+      assessmentDate := { year := 2023, month := 3, day := 1 }
+      monthEndPolicy := .clampToMonthEnd } = false := by
+  decide
+
+example : Rule64ACriminalTransferThirtyYearsElapsed
+    { disposalDate := { year := 1996, month := 2, day := 29 }
+      assessmentDate := { year := 2026, month := 2, day := 27 }
+      monthEndPolicy := .clampToMonthEnd } = false := by
+  decide
+
+example : Rule64ACriminalTransferThirtyYearsElapsed
+    { disposalDate := { year := 1996, month := 2, day := 29 }
+      assessmentDate := { year := 2026, month := 2, day := 28 }
+      monthEndPolicy := .clampToMonthEnd } = true := by
+  decide
+
+example : Rule64ACriminalTransferThirtyYearsElapsed
+    { disposalDate := { year := 1996, month := 2, day := 29 }
+      assessmentDate := { year := 2026, month := 3, day := 1 }
+      monthEndPolicy := .requireSameDayNumber } = false := by
+  decide
+
+example : Rule64ACriminalTransferThirtyYearsElapsed
+    { disposalDate := { year := 1996, month := 2, day := 30 }
+      assessmentDate := { year := 2026, month := 3, day := 1 }
+      monthEndPolicy := .clampToMonthEnd } = false := by
+  decide
+
 theorem rule64_destruction_requires_three_years_and_undisposed_matter
     (r : Rule64RecordsRetention)
     (h : Rule64CivilFileDestructionPermitted r) :
