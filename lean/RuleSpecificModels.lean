@@ -29504,6 +29504,10 @@ example : Rule19OrdinaryNoticeCompliant rule19MediatedNoticeFixture := by
   simp [Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
     countRule19NoticeDaysWithMediation,
+    Rule19MediatedCalendarSequenceValid,
+    Rule19MediatedCalendarDayValid,
+    Rule19MediatedCalendarDaysConsecutive,
+    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29514,6 +29518,10 @@ example : ¬ Rule19OrdinaryNoticeCompliant
   simp [Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
     countRule19NoticeDaysWithMediation,
+    Rule19MediatedCalendarSequenceValid,
+    Rule19MediatedCalendarDayValid,
+    Rule19MediatedCalendarDaysConsecutive,
+    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29526,6 +29534,10 @@ example : Rule19StateDefaultJudgmentTimingCompliant
   simp [Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
     countRule19NoticeDaysWithMediation,
+    Rule19MediatedCalendarSequenceValid,
+    Rule19MediatedCalendarDayValid,
+    Rule19MediatedCalendarDaysConsecutive,
+    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29538,6 +29550,10 @@ example : ¬ Rule19StateDefaultJudgmentTimingCompliant
   simp [Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
     countRule19NoticeDaysWithMediation,
+    Rule19MediatedCalendarSequenceValid,
+    Rule19MediatedCalendarDayValid,
+    Rule19MediatedCalendarDaysConsecutive,
+    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29552,6 +29568,10 @@ example : Rule19StateDefaultJudgmentTimingCompliant
   simp [Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
     countRule19NoticeDaysWithMediation,
+    Rule19MediatedCalendarSequenceValid,
+    Rule19MediatedCalendarDayValid,
+    Rule19MediatedCalendarDaysConsecutive,
+    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29567,6 +29587,10 @@ example : ¬ Rule19OrdinaryNoticeCompliant
   simp [Rule19OrdinaryNoticeCompliant,
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
     countRule19NoticeDaysWithMediation,
+    Rule19MediatedCalendarSequenceValid,
+    Rule19MediatedCalendarDayValid,
+    Rule19MediatedCalendarDaysConsecutive,
+    elapsedGregorianDays, gregorianOrdinal, validGregorianDate,
     Rule19CountableCourtDayWithMediation,
     rule41AMediationClockSuspensionValid,
     rule19MediatedExampleCalendarWindow] <;> native_decide
@@ -29697,17 +29721,27 @@ example : Rule19MediatedCalendarSequenceValid
   native_decide
 
 example : Rule19MediatedCalendarSequenceValid
-    ((rule19MediatedExampleCalendarWindow 2).set 2 {
-      date := { year := 2027, month := 2, day := 5 }
-      calendarDay := { weekday := .monday, isPublicHoliday := false,
-        month := 2, dayOfMonth := 5 } }) = false := by
+    ([ { date := { year := 2027, month := 2, day := 1 }
+         calendarDay := { weekday := rule17ExampleWeekday 0, isPublicHoliday := false,
+           month := 2, dayOfMonth := 1 } },
+       { date := { year := 2027, month := 2, day := 3 }
+         calendarDay := { weekday := rule17ExampleWeekday 2, isPublicHoliday := false,
+           month := 2, dayOfMonth := 3 } },
+       { date := { year := 2027, month := 2, day := 4 }
+         calendarDay := { weekday := rule17ExampleWeekday 3, isPublicHoliday := false,
+           month := 2, dayOfMonth := 4 } } ]) = false := by
   native_decide
 
 example : Rule19MediatedCalendarSequenceValid
-    ((rule19MediatedExampleCalendarWindow 2).set 2 {
-      date := { year := 2027, month := 2, day := 3 }
-      calendarDay := { weekday := .monday, isPublicHoliday := false,
-        month := 2, dayOfMonth := 3 } }) = false := by
+    ([ { date := { year := 2027, month := 2, day := 1 }
+         calendarDay := { weekday := rule17ExampleWeekday 0, isPublicHoliday := false,
+           month := 2, dayOfMonth := 1 } },
+       { date := { year := 2027, month := 2, day := 2 }
+         calendarDay := { weekday := rule17ExampleWeekday 1, isPublicHoliday := false,
+           month := 2, dayOfMonth := 2 } },
+       { date := { year := 2027, month := 2, day := 2 }
+         calendarDay := { weekday := rule17ExampleWeekday 2, isPublicHoliday := false,
+           month := 2, dayOfMonth := 2 } } ]) = false := by
   native_decide
 
 example : Rule19StateDefendantCovered
