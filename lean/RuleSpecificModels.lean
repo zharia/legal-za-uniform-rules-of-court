@@ -44099,4 +44099,134 @@ example : ¬ Rule53ReviewDateTimelineCompliant2026
       replyAffidavitDate := some { year := 2026, month := 6, day := 26 } } := by
   native_decide
 
+
+
+/-! Rule 49(7)(d): actual-date 40-court-day record-lapse gateway. The
+    lapse application becomes available only after the prescribed period
+    expires with either filing or service outstanding; the court's order
+    remains discretionary. -/
+
+def rule49RecordLapseDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 49 7 40
+    "registrar acceptance of the application for a hearing date"
+
+def rule49RecordLapseDeadlineExpiry
+    (acceptedDate : GregorianDate) : Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry
+    rule49RecordLapseDeadlineSpecification acceptedDate 100 .nextCourtDay 15
+
+structure Rule49RecordLapseDateTimeline2026 where
+  registrarAcceptedHearingDateApplication : GregorianDate
+  recordCopiesFiledDate : Option GregorianDate
+  recordCopiesServedDate : Option GregorianDate
+  otherPartyLapseApplicationDate : Option GregorianDate
+  courtOrderDate : Option GregorianDate
+  courtOrdersHearingApplicationLapsed : Bool
+  deriving DecidableEq, Repr
+
+def Rule49RecordLapseDateTimelineCompliant2026
+    (r : Rule49RecordLapseDateTimeline2026) : Bool :=
+  match rule49RecordLapseDeadlineExpiry
+      r.registrarAcceptedHearingDateApplication with
+  | none => false
+  | some expiryDate =>
+      (match r.recordCopiesFiledDate with
+        | none => true
+        | some filedDate =>
+            gregorianDateOnOrBefore r.registrarAcceptedHearingDateApplication
+              filedDate) &&
+      (match r.recordCopiesServedDate with
+        | none => true
+        | some servedDate =>
+            gregorianDateOnOrBefore r.registrarAcceptedHearingDateApplication
+              servedDate) &&
+      (match r.recordCopiesFiledDate, r.recordCopiesServedDate with
+        | some filedDate, some servedDate => filedDate == servedDate
+        | _, _ => true) &&
+      (let filedByExpiry :=
+        match r.recordCopiesFiledDate with
+        | some filedDate => gregorianDateOnOrBefore filedDate expiryDate
+        | none => false
+       let servedByExpiry :=
+        match r.recordCopiesServedDate with
+        | some servedDate => gregorianDateOnOrBefore servedDate expiryDate
+        | none => false
+       let failureWithinFortyDays := !(filedByExpiry && servedByExpiry)
+       match r.otherPartyLapseApplicationDate, r.courtOrderDate with
+        | none, none => !r.courtOrdersHearingApplicationLapsed
+        | some applicationDate, none =>
+            failureWithinFortyDays &&
+              gregorianDateStrictlyAfter applicationDate expiryDate &&
+              !r.courtOrdersHearingApplicationLapsed
+        | some applicationDate, some orderDate =>
+            failureWithinFortyDays &&
+              gregorianDateStrictlyAfter applicationDate expiryDate &&
+              gregorianDateOnOrBefore applicationDate orderDate &&
+              r.courtOrdersHearingApplicationLapsed
+        | none, some _ => false)
+
+def rule49RecordLapseValidFixture2026 : Rule49RecordLapseDateTimeline2026 :=
+  { registrarAcceptedHearingDateApplication :=
+      { year := 2026, month := 2, day := 2 }
+    recordCopiesFiledDate := some { year := 2026, month := 3, day := 31 }
+    recordCopiesServedDate := some { year := 2026, month := 3, day := 31 }
+    otherPartyLapseApplicationDate := none
+    courtOrderDate := none
+    courtOrdersHearingApplicationLapsed := false }
+
+example : rule49RecordLapseDeadlineExpiry
+    { year := 2026, month := 2, day := 2 } =
+      some { year := 2026, month := 3, day := 31 } := by
+  native_decide
+
+example : Rule49RecordLapseDateTimelineCompliant2026
+    rule49RecordLapseValidFixture2026 := by
+  native_decide
+
+example : Rule49RecordLapseDateTimelineCompliant2026
+    { rule49RecordLapseValidFixture2026 with
+      recordCopiesFiledDate := none
+      recordCopiesServedDate := none
+      otherPartyLapseApplicationDate :=
+        some { year := 2026, month := 4, day := 1 } } := by
+  native_decide
+
+example : Rule49RecordLapseDateTimelineCompliant2026
+    { rule49RecordLapseValidFixture2026 with
+      recordCopiesFiledDate := none
+      recordCopiesServedDate := none
+      otherPartyLapseApplicationDate :=
+        some { year := 2026, month := 4, day := 1 }
+      courtOrderDate := some { year := 2026, month := 4, day := 2 }
+      courtOrdersHearingApplicationLapsed := true } := by
+  native_decide
+
+example : ¬ Rule49RecordLapseDateTimelineCompliant2026
+    { rule49RecordLapseValidFixture2026 with
+      recordCopiesFiledDate := none
+      recordCopiesServedDate := none
+      otherPartyLapseApplicationDate :=
+        some { year := 2026, month := 3, day := 31 } } := by
+  native_decide
+
+example : ¬ Rule49RecordLapseDateTimelineCompliant2026
+    { rule49RecordLapseValidFixture2026 with
+      otherPartyLapseApplicationDate :=
+        some { year := 2026, month := 4, day := 1 } } := by
+  native_decide
+
+example : ¬ Rule49RecordLapseDateTimelineCompliant2026
+    { rule49RecordLapseValidFixture2026 with
+      recordCopiesFiledDate := none
+      recordCopiesServedDate := none
+      courtOrderDate := some { year := 2026, month := 4, day := 2 }
+      courtOrdersHearingApplicationLapsed := true } := by
+  native_decide
+
+example : ¬ Rule49RecordLapseDateTimelineCompliant2026
+    { rule49RecordLapseValidFixture2026 with
+      recordCopiesFiledDate := some { year := 2026, month := 3, day := 31 }
+      recordCopiesServedDate := some { year := 2026, month := 4, day := 1 } } := by
+  native_decide
+
 end SouthAfricanUniformRules
