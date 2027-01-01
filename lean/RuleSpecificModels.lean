@@ -32239,7 +32239,7 @@ def Rule19IntegratedEvidenceCoherent (n : Rule19IntegratedNotice) : Prop :=
   (n.core.plaintiffCostsOfLateNoticePayable ↔
     Rule19LateNoticeCostsEntitled n.lateNoticeEvent = true) ∧
   Rule19ServiceAddressEvidenceValid n.serviceAddressEvidence = true ∧
-  Rule19LateNoticeEventValid n.lateNoticeEvent = true
+  Rule19LateNoticeEventValid n.lateNoticeEvent = true ∧
   Rule19ObjectionPreservationValid n.objectionEvidence = true
 
 def Rule19IntegratedNoticeCoherent
@@ -32252,14 +32252,14 @@ def Rule19IntegratedNoticeCoherent
     n.electronicConsent.courtGrantsConsent
 
 def ValidRule19IntegratedNotice (n : Rule19IntegratedNotice) : Prop :=
-  Rule19OrdinaryNoticeCompliant n.core ∧
-  Rule19StateNoticeCompliant n.core ∧
-  Rule19ServiceAddressCompliant n.core ∧
-  Rule19AlternativeServiceCompliant n.core ∧
-  Rule19LateNoticeAndCosts n.core ∧
-  Rule19NoWaiverOfJurisdictionOrIrregularity n.core ∧
-  Rule19ElectronicConsentApplicationValid n.electronicConsent ∧
-  Rule19IntegratedNoticeCoherent n ∧
+  (Rule19OrdinaryNoticeCompliant n.core ∧
+    Rule19StateNoticeCompliant n.core ∧
+    Rule19ServiceAddressCompliant n.core ∧
+    Rule19AlternativeServiceCompliant n.core ∧
+    Rule19LateNoticeAndCosts n.core ∧
+    Rule19NoWaiverOfJurisdictionOrIrregularity n.core ∧
+    Rule19ElectronicConsentApplicationValid n.electronicConsent ∧
+    Rule19IntegratedNoticeCoherent n) ∧
   Rule19IntegratedEvidenceCoherent n
 
 theorem rule19_integrated_notice_preserves_deadline_service_and_consent_obligations
