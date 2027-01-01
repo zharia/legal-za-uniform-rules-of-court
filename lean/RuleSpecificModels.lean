@@ -17947,6 +17947,102 @@ theorem rule46a_registrar_writ_requires_court_execution_order
     e.courtOrdersExecutionAgainstProperty :=
   h.2.2.2.2 hwrit
 
+/-! Rule 46A(9)(e): the highest-offer sale remains discretionary, but an
+    actual order must follow the sheriff's complete paragraph (d) report and
+    the court's consideration of those factors and any other relevant factor. -/
+
+structure Rule46AHighestBidSaleOrderFacts where
+  reservePriceNotAchieved : Prop
+  sheriffReportsWithinFiveDaysOfAuction : Prop
+  reportContainsAuctionDateTimeAndPlace : Prop
+  reportContainsParticipantNamesIdentityNumbersAndContacts : Prop
+  reportContainsHighestBidOrOffer : Prop
+  reportContainsOtherRelevantFactors : Prop
+  courtConsidersParagraphDReportFactors : Prop
+  courtConsidersOtherRelevantFactors : Prop
+  courtHasPowerToOrderHighestBidSale : Prop
+  courtOrdersPropertySoldToHighestBidder : Prop
+
+def Rule46AHighestBidSaleOrderCompliant
+    (s : Rule46AHighestBidSaleOrderFacts) : Prop :=
+  s.courtOrdersPropertySoldToHighestBidder →
+    (s.reservePriceNotAchieved ∧
+      s.sheriffReportsWithinFiveDaysOfAuction ∧
+      s.reportContainsAuctionDateTimeAndPlace ∧
+      s.reportContainsParticipantNamesIdentityNumbersAndContacts ∧
+      s.reportContainsHighestBidOrOffer ∧
+      s.reportContainsOtherRelevantFactors ∧
+      s.courtConsidersParagraphDReportFactors ∧
+      s.courtConsidersOtherRelevantFactors ∧
+      s.courtHasPowerToOrderHighestBidSale)
+
+theorem rule46a_highest_bid_sale_order_requires_report_and_consideration
+    (s : Rule46AHighestBidSaleOrderFacts)
+    (h : Rule46AHighestBidSaleOrderCompliant s)
+    (horder : s.courtOrdersPropertySoldToHighestBidder) :
+    s.reservePriceNotAchieved ∧
+      s.sheriffReportsWithinFiveDaysOfAuction ∧
+      s.reportContainsAuctionDateTimeAndPlace ∧
+      s.reportContainsParticipantNamesIdentityNumbersAndContacts ∧
+      s.reportContainsHighestBidOrOffer ∧
+      s.reportContainsOtherRelevantFactors ∧
+      s.courtConsidersParagraphDReportFactors ∧
+      s.courtConsidersOtherRelevantFactors ∧
+      s.courtHasPowerToOrderHighestBidSale :=
+  h horder
+
+example : Rule46AHighestBidSaleOrderCompliant
+    { reservePriceNotAchieved := True
+      sheriffReportsWithinFiveDaysOfAuction := True
+      reportContainsAuctionDateTimeAndPlace := True
+      reportContainsParticipantNamesIdentityNumbersAndContacts := True
+      reportContainsHighestBidOrOffer := True
+      reportContainsOtherRelevantFactors := True
+      courtConsidersParagraphDReportFactors := True
+      courtConsidersOtherRelevantFactors := True
+      courtHasPowerToOrderHighestBidSale := True
+      courtOrdersPropertySoldToHighestBidder := True } := by
+  simp [Rule46AHighestBidSaleOrderCompliant]
+
+example : ¬ Rule46AHighestBidSaleOrderCompliant
+    { reservePriceNotAchieved := True
+      sheriffReportsWithinFiveDaysOfAuction := False
+      reportContainsAuctionDateTimeAndPlace := True
+      reportContainsParticipantNamesIdentityNumbersAndContacts := True
+      reportContainsHighestBidOrOffer := True
+      reportContainsOtherRelevantFactors := True
+      courtConsidersParagraphDReportFactors := True
+      courtConsidersOtherRelevantFactors := True
+      courtHasPowerToOrderHighestBidSale := True
+      courtOrdersPropertySoldToHighestBidder := True } := by
+  simp [Rule46AHighestBidSaleOrderCompliant]
+
+example : ¬ Rule46AHighestBidSaleOrderCompliant
+    { reservePriceNotAchieved := True
+      sheriffReportsWithinFiveDaysOfAuction := True
+      reportContainsAuctionDateTimeAndPlace := True
+      reportContainsParticipantNamesIdentityNumbersAndContacts := True
+      reportContainsHighestBidOrOffer := True
+      reportContainsOtherRelevantFactors := False
+      courtConsidersParagraphDReportFactors := True
+      courtConsidersOtherRelevantFactors := True
+      courtHasPowerToOrderHighestBidSale := True
+      courtOrdersPropertySoldToHighestBidder := True } := by
+  simp [Rule46AHighestBidSaleOrderCompliant]
+
+example : Rule46AHighestBidSaleOrderCompliant
+    { reservePriceNotAchieved := False
+      sheriffReportsWithinFiveDaysOfAuction := False
+      reportContainsAuctionDateTimeAndPlace := False
+      reportContainsParticipantNamesIdentityNumbersAndContacts := False
+      reportContainsHighestBidOrOffer := False
+      reportContainsOtherRelevantFactors := False
+      courtConsidersParagraphDReportFactors := False
+      courtConsidersOtherRelevantFactors := False
+      courtHasPowerToOrderHighestBidSale := True
+      courtOrdersPropertySoldToHighestBidder := False } := by
+  simp [Rule46AHighestBidSaleOrderCompliant]
+
 theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
     (e : Rule46AResidentialExecution)
     (h : Rule46AReservePriceAndAuctionReview e)
