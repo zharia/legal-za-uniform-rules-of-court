@@ -44301,4 +44301,100 @@ def Rule50HearingDateTimelineCompliant2026
 #eval resolveSouthAfricanDeadlineExpiry rule50RespondentHeadsLeadDeadlineSpecification
   { year := 2026, month := 2, day := 9 } 100 .nextCourtDay 15
 
+
+
+/-! Rule 50 actual-date regression suite.
+    The no-consent fixture sits on the 40-, 20-, 15- and 10-court-day lead
+    limits. A second fixture tests the written-consent exception without
+    weakening the independent set-down, record-service or heads deadlines. -/
+
+example : Rule50HearingDateTimelineCompliant2026
+    { applicationReceivedDate := { year := 2026, month := 1, day := 5 }
+      registrarRecordLodgedDate := { year := 2026, month := 1, day := 5 }
+      hearingDate := { year := 2026, month := 3, day := 2 }
+      allPartiesConsentToEarlierHearingDateInWriting := false
+      writtenSetDownNoticeDate := { year := 2026, month := 2, day := 2 }
+      recordCopiesServedOnOtherPartiesDate := { year := 2026, month := 2, day := 9 }
+      appellantHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 9 }
+      respondentHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 16 } } = true := by
+  native_decide
+
+example : Rule50HearingDateTimelineCompliant2026
+    { applicationReceivedDate := { year := 2026, month := 1, day := 5 }
+      registrarRecordLodgedDate := { year := 2026, month := 1, day := 5 }
+      hearingDate := { year := 2026, month := 2, day := 26 }
+      allPartiesConsentToEarlierHearingDateInWriting := true
+      writtenSetDownNoticeDate := { year := 2026, month := 1, day := 29 }
+      recordCopiesServedOnOtherPartiesDate := { year := 2026, month := 2, day := 5 }
+      appellantHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 5 }
+      respondentHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 12 } } = true := by
+  native_decide
+
+example : ¬ Rule50HearingDateTimelineCompliant2026
+    { applicationReceivedDate := { year := 2026, month := 1, day := 5 }
+      registrarRecordLodgedDate := { year := 2026, month := 1, day := 5 }
+      hearingDate := { year := 2026, month := 2, day := 26 }
+      allPartiesConsentToEarlierHearingDateInWriting := false
+      writtenSetDownNoticeDate := { year := 2026, month := 1, day := 29 }
+      recordCopiesServedOnOtherPartiesDate := { year := 2026, month := 2, day := 5 }
+      appellantHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 5 }
+      respondentHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 12 } } := by
+  native_decide
+
+example : ¬ Rule50HearingDateTimelineCompliant2026
+    { applicationReceivedDate := { year := 2026, month := 1, day := 5 }
+      registrarRecordLodgedDate := { year := 2026, month := 1, day := 5 }
+      hearingDate := { year := 2026, month := 2, day := 26 }
+      allPartiesConsentToEarlierHearingDateInWriting := true
+      writtenSetDownNoticeDate := { year := 2026, month := 1, day := 30 }
+      recordCopiesServedOnOtherPartiesDate := { year := 2026, month := 2, day := 5 }
+      appellantHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 5 }
+      respondentHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 12 } } := by
+  native_decide
+
+example : ¬ Rule50HearingDateTimelineCompliant2026
+    { applicationReceivedDate := { year := 2026, month := 1, day := 5 }
+      registrarRecordLodgedDate := { year := 2026, month := 1, day := 5 }
+      hearingDate := { year := 2026, month := 2, day := 26 }
+      allPartiesConsentToEarlierHearingDateInWriting := true
+      writtenSetDownNoticeDate := { year := 2026, month := 1, day := 29 }
+      recordCopiesServedOnOtherPartiesDate := { year := 2026, month := 2, day := 6 }
+      appellantHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 5 }
+      respondentHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 12 } } := by
+  native_decide
+
+example : ¬ Rule50HearingDateTimelineCompliant2026
+    { applicationReceivedDate := { year := 2026, month := 1, day := 5 }
+      registrarRecordLodgedDate := { year := 2026, month := 1, day := 5 }
+      hearingDate := { year := 2026, month := 2, day := 26 }
+      allPartiesConsentToEarlierHearingDateInWriting := true
+      writtenSetDownNoticeDate := { year := 2026, month := 1, day := 29 }
+      recordCopiesServedOnOtherPartiesDate := { year := 2026, month := 2, day := 5 }
+      appellantHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 6 }
+      respondentHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 12 } } := by
+  native_decide
+
+example : ¬ Rule50HearingDateTimelineCompliant2026
+    { applicationReceivedDate := { year := 2026, month := 1, day := 5 }
+      registrarRecordLodgedDate := { year := 2026, month := 1, day := 5 }
+      hearingDate := { year := 2026, month := 2, day := 26 }
+      allPartiesConsentToEarlierHearingDateInWriting := true
+      writtenSetDownNoticeDate := { year := 2026, month := 1, day := 29 }
+      recordCopiesServedOnOtherPartiesDate := { year := 2026, month := 2, day := 5 }
+      appellantHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 5 }
+      respondentHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 13 } } := by
+  native_decide
+
+example : ¬ Rule50HearingDateTimelineCompliant2026
+    { applicationReceivedDate := { year := 2026, month := 1, day := 5 }
+      registrarRecordLodgedDate := { year := 2026, month := 1, day := 6 }
+      hearingDate := { year := 2026, month := 3, day := 2 }
+      allPartiesConsentToEarlierHearingDateInWriting := false
+      writtenSetDownNoticeDate := { year := 2026, month := 2, day := 2 }
+      recordCopiesServedOnOtherPartiesDate := { year := 2026, month := 2, day := 9 }
+      appellantHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 9 }
+      respondentHeadsAndAuthoritiesDate := { year := 2026, month := 2, day := 16 } } := by
+  native_decide
+
+
 end SouthAfricanUniformRules
