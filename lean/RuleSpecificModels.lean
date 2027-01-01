@@ -9347,6 +9347,68 @@ def rule22PleaContentFixture : Rule22PleaFacts where
   courtMakesOtherOrder := False
   otherPartyMayActUnderRule30 := False
 
+/-! Rule 22(4): postponement is the default only on the stated request and
+    extinguishment route; the court's alternative-order branches have their
+    own applicant and no-other-defence conditions. -/
+
+example : Rule22PostponementDefaultCompliant
+    { rule22PleaContentFixture with
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := True
+      courtOrdersOtherwise := False
+      judgmentOnPlaintiffClaimPostponed := True } := by
+  simp [Rule22PostponementDefaultCompliant, Rule22ReconventionPostponement,
+    rule22PleaContentFixture]
+
+example : ¬ Rule22PostponementDefaultCompliant
+    { rule22PleaContentFixture with
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := True
+      courtOrdersOtherwise := False
+      judgmentOnPlaintiffClaimPostponed := False } := by
+  simp [Rule22PostponementDefaultCompliant, Rule22ReconventionPostponement,
+    rule22PleaContentFixture]
+
+example : Rule22CourtOverrideCompliant
+    { rule22PleaContentFixture with
+      courtOrdersOtherwise := True
+      personInterestedAppliesForCourtOverride := True } := by
+  simp [Rule22CourtOverrideCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22CourtOverrideCompliant
+    { rule22PleaContentFixture with
+      courtOrdersOtherwise := True
+      personInterestedAppliesForCourtOverride := False } := by
+  simp [Rule22CourtOverrideCompliant, rule22PleaContentFixture]
+
+example : Rule22NonExtinguishedPartJudgmentCompliant
+    { rule22PleaContentFixture with
+      judgmentOnNonExtinguishedPartMayBeGiven := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := True
+      noOtherDefenceRaised := True } := by
+  simp [Rule22NonExtinguishedPartJudgmentCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22NonExtinguishedPartJudgmentCompliant
+    { rule22PleaContentFixture with
+      judgmentOnNonExtinguishedPartMayBeGiven := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := True
+      noOtherDefenceRaised := False } := by
+  simp [Rule22NonExtinguishedPartJudgmentCompliant, rule22PleaContentFixture]
+
+example : Rule22OtherOrderCompliant
+    { rule22PleaContentFixture with
+      courtMakesOtherOrder := True
+      eitherPartyAppliesForOtherOrder := True } := by
+  simp [Rule22OtherOrderCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22OtherOrderCompliant
+    { rule22PleaContentFixture with
+      courtMakesOtherOrder := True
+      eitherPartyAppliesForOtherOrder := False } := by
+  simp [Rule22OtherOrderCompliant, rule22PleaContentFixture]
+
 /-! Rule 22(1): the 20-court-day trigger differs for ordinary and combined
     summonses; strike-out application is permitted only with an exception. -/
 
