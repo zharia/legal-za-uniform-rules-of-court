@@ -4917,3 +4917,13 @@ Reconciled the outstanding-boundary ledger with the validated integrated code he
 The same reconciliation makes the remaining gates explicit: exhaustive semantic and source/version proof, full Rule 26 pleading-deadline inventory, 37/38 form image comparisons with Form D still unresolved, Form 16B/Rule 54 discrepancy, Form 21 condition 9(a) source blank, remaining amendment/tariff/Division evidence, consolidated Pages validation, and independent practitioner/accessibility review. No Rule or milestone is promoted to Complete. This was a documentation correction only; it adds no legal premise and makes no claim of new Lean validation.
 
 Documentation commit: `e9da322a2be410bb70afd703299d8b97d5f09c62`.
+
+
+## 1 January 2027 — Completion-plan control reconciliation
+
+A live-repository review found that `docs/ONE_DAY_COMPLETION_PLAN.md` defined a second, incompatible status vocabulary (`Implemented`, `Verified`, `Source blocked`, etc.) despite `AGENTS.md` requiring the canonical statuses `Not started`, `In progress`, `Partial`, `Blocked` and `Complete`. The plan now uses the repository-wide vocabulary and records historical/repealed and out-of-scope classifications as separate disposition fields. It also states the complete evidence threshold, including source/version traceability, cross-Rule assurance and independent review.
+
+- Documentation commit: `9701f6710707442d680f9842418602a03d52f9ea`.
+- Scope: process-control correction only; no legal premise, Lean declaration, test or Rule status was changed.
+- Validation: exact replacement was checked against the live file before update. No CI result is claimed for this documentation commit.
+- Remaining work: all substantive M1–M8 completion gates remain open as recorded in the milestone plan and outstanding-boundary ledger. In particular, this correction does not satisfy the mandatory integrated Lean implementation batch or the consolidated Pages/source/browser validation.
