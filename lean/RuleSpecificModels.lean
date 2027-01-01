@@ -2793,6 +2793,123 @@ def rule26BarNoticeExpiry (noticeDate : GregorianDate) : Option GregorianDate :=
     noticeDate searchFuel .nextCourtDay adjustmentFuel
     (rule26SeasonalExclusionDatesForSearch noticeDate searchFuel adjustmentFuel)
 
+/- Rule 41A suspends applicable pleading clocks from the signed joint minute
+   to mediation conclusion. The exact full calendar dates suspended for a
+   party are explicit evidence inputs: a date-only model must not invent an
+   intra-day convention for a mediation concluded part-way through a day. -/
+structure Rule41AMediationClockSuspension where
+  suspensionAppliesToThisParty : Bool
+  jointMinuteDate : GregorianDate
+  mediationCompletionDate : GregorianDate
+  fullySuspendedDates : List GregorianDate
+  fullDateSetIsComplete : Bool
+
+def rule41AMediationClockSuspensionValid
+    (s : Rule41AMediationClockSuspension) : Bool :=
+  if !s.suspensionAppliesToThisParty then true
+  else
+    s.fullDateSetIsComplete &&
+      gregorianDateOnOrBefore s.jointMinuteDate s.mediationCompletionDate &&
+      s.fullySuspendedDates.all (fun date =>
+        gregorianDateOnOrBefore s.jointMinuteDate date &&
+          gregorianDateOnOrBefore date s.mediationCompletionDate)
+
+def Rule26PleadingDeadlineExceededWithMediation
+    (specification : DeadlineSpecification) (amount : Nat)
+    (triggerDate assessmentDate : GregorianDate)
+    (suspension : Rule41AMediationClockSuspension) : Option Bool :=
+  if !rule41AMediationClockSuspensionValid suspension then none
+  else
+    let mediationExcludedDates :=
+      if suspension.suspensionAppliesToThisParty then
+        suspension.fullySuspendedDates.filter (fun date =>
+          gregorianDateOnOrBefore triggerDate date &&
+            gregorianDateOnOrBefore date assessmentDate)
+      else []
+    match countSouthAfricanDeadlineDays specification triggerDate assessmentDate
+        (rule26SeasonalExclusionDatesBetween triggerDate assessmentDate ++
+          mediationExcludedDates) with
+    | some countedDays => some (decide (countedDays > amount))
+    | none => none
+
+def Rule26FiveCourtDaysElapsedWithMediation
+    (noticeDate assessmentDate : GregorianDate)
+    (suspension : Rule41AMediationClockSuspension) : Option Bool :=
+  Rule26PleadingDeadlineExceededWithMediation
+    rule26BarNoticeDeadlineSpecification 5 noticeDate assessmentDate suspension
+
+example : Rule26FiveCourtDaysElapsedWithMediation
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 11 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some false := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsedWithMediation
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 12 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some true := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsedWithMediation
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 9 }
+    { suspensionAppliesToThisParty := False
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := []
+      fullDateSetIsComplete := False } = some true := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsedWithMediation
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 12 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 }]
+      fullDateSetIsComplete := False } = none := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsedWithMediation
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 12 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 5 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 3 }
+      fullySuspendedDates := []
+      fullDateSetIsComplete := True } = none := by
+  native_decide
+
+example : Rule26FiveCourtDaysElapsedWithMediation
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 20 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2026, month := 12, day := 16 }
+      mediationCompletionDate := { year := 2026, month := 12, day := 20 }
+      fullySuspendedDates := [
+        { year := 2026, month := 12, day := 16 },
+        { year := 2026, month := 12, day := 17 },
+        { year := 2026, month := 12, day := 18 },
+        { year := 2026, month := 12, day := 19 },
+        { year := 2026, month := 12, day := 20 }]
+      fullDateSetIsComplete := True } = some true := by
+  native_decide
+
 def rule35DiscoveryDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 35 2 20
     "date written discovery notice is served"
