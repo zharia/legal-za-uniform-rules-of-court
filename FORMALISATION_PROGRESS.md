@@ -5118,3 +5118,6 @@ Implementation commits: `e2dd8da55f7eb7f1a60554fc640b7629690e134c` (Rule 69 endp
 
 
 **Validation repair note — 2 January 2027:** the first integrated Lean attempt (#1696) correctly exposed seven stale Rule 69 calendar expectations that had counted the set-down date; those fixtures and the linked integrated witnesses have been recalculated to exclude the endpoint. The first provenance refresh also exposed that the register's 183 RuleSpecificModels grouping/source-link headings must be retained; the refresh was corrected by changing declaration line references in place rather than rebuilding the module section. The corrected Lean run #1698 and Pages run #3237 are the validation gates; no success is claimed until both finish successfully.
+
+
+**Follow-up proof repair — 2 January 2027:** Lean run #1698 exposed four integrated reservation-fee witnesses whose local `hcount` proofs still used the pre-correction endpoint-inclusive values. Those witnesses have now been recalculated to match the endpoint-exclusive resolver. The corrected code head is `cc03f03c0334ff6f95b4371739f2885c197e983f`; provenance line references are refreshed at `f22c578a8cd46c20ea1f42f68bbaeba9f5a0e530`. The subsequent Lean and Pages runs are the acceptance gates; earlier failed runs remain failures and are not counted as validation.
