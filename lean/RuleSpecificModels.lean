@@ -41049,7 +41049,8 @@ example : Rule68ASubsistenceAllowanceCompliant
       subsistenceAllowanceClaimed := True
       fullAbsencePeriodClaimed := True
       travelDistanceKilometres := 0 } := by
-  simp [Rule68ASubsistenceAllowanceCompliant, rule68ARegressionFixture]
+  simp [Rule68ASubsistenceAllowanceCompliant,
+    Rule68ATravelAbsenceAllowanceHours, rule68ARegressionFixture]
 
 example : ¬ Rule68ASubsistenceAllowanceCompliant
     { rule68ARegressionFixture with
