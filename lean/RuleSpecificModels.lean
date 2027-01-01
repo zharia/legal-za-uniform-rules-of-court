@@ -41575,14 +41575,15 @@ theorem rule40_attorney_satisfaction_triggers_request_to_registrar
       n.attorneyRequestedAdvocateNomination :=
   h.1 hsatisfied
 
-theorem rule40_replacement_nomination_requires_inability_and_request
+theorem rule40_replacement_nomination_requires_inability_request_and_actual_service
     (n : Rule40PractitionerNominationFacts)
     (h : Rule40PractitionerNominationCompliant n)
     (hnominated : n.registrarNominatesReplacement) :
     n.originalPractitionerUnableToAct ∧
       n.replacementNominationRequested ∧
       n.replacementPractitionerWilling ∧
-      n.replacementPractitionerAble :=
+      n.replacementPractitionerAble ∧
+      n.replacementPractitionerActs :=
   h.2.2.2.2.1 hnominated
 
 def rule40NominationValidFixture : Rule40PractitionerNominationFacts :=
@@ -41766,7 +41767,7 @@ structure Rule40PractitionerConductFacts where
   judgeLeaveGranted : Prop
   judgeGivesDirectionsForSubstitutePractitioner : Prop
 
-def Rule40PractitionerConductCompliant
+def Rule40PractitionerWithdrawalCompliant
     (c : Rule40PractitionerConductFacts) : Prop :=
   (c.practitionerWithdrawsSettlesCompromisesOrDiscontinues →
     c.judgeLeaveGranted) ∧
@@ -41774,29 +41775,29 @@ def Rule40PractitionerConductCompliant
     (c.practitionerWithdrawsSettlesCompromisesOrDiscontinues ∧
       c.judgeLeaveGranted))
 
-example : Rule40PractitionerConductCompliant
+example : Rule40PractitionerWithdrawalCompliant
     ({ practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
       judgeLeaveGranted := True
       judgeGivesDirectionsForSubstitutePractitioner := False } : Rule40PractitionerConductFacts) := by
-  simp [Rule40PractitionerConductCompliant]
+  simp [Rule40PractitionerWithdrawalCompliant]
 
-example : ¬ Rule40PractitionerConductCompliant
+example : ¬ Rule40PractitionerWithdrawalCompliant
     ({ practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
       judgeLeaveGranted := False
       judgeGivesDirectionsForSubstitutePractitioner := False } : Rule40PractitionerConductFacts) := by
-  simp [Rule40PractitionerConductCompliant]
+  simp [Rule40PractitionerWithdrawalCompliant]
 
-example : Rule40PractitionerConductCompliant
+example : Rule40PractitionerWithdrawalCompliant
     ({ practitionerWithdrawsSettlesCompromisesOrDiscontinues := False
       judgeLeaveGranted := False
       judgeGivesDirectionsForSubstitutePractitioner := False } : Rule40PractitionerConductFacts) := by
-  simp [Rule40PractitionerConductCompliant]
+  simp [Rule40PractitionerWithdrawalCompliant]
 
-example : Rule40PractitionerConductCompliant
+example : Rule40PractitionerWithdrawalCompliant
     ({ practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
       judgeLeaveGranted := True
       judgeGivesDirectionsForSubstitutePractitioner := True } : Rule40PractitionerConductFacts) := by
-  simp [Rule40PractitionerConductCompliant]
+  simp [Rule40PractitionerWithdrawalCompliant]
 
 structure Rule40CostsAllowanceFacts where
   indigentLitigantAwardedCosts : Prop
