@@ -9795,9 +9795,6 @@ def rule23ExceptionFixture : Rule23ExceptionOrStrikeOut where
   strikeOutNoticeDeliveryDate := { year := 2027, month := 2, day := 15 }
   strikeOutRemovalDeadlineDate := { year := 2027, month := 3, day := 8 }
   rule6NoticeOfMotionServiceDate := { year := 2027, month := 3, day := 9 }
-  rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 3, day := 30 }
-  rule6UnopposedRegistrarNoticeHour := 11
-  rule6UnopposedRegistrarNoticeMinute := 45
   rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 24 }
   rule6NoticeOfOppositionDelivered := True
   rule6OppositionNoticeDate := { year := 2027, month := 3, day := 10 }
