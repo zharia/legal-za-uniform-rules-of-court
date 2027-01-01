@@ -39,3 +39,12 @@ The initial model used a disjunction between represented-party signatures and pe
 
 
 **Integrated Lean validation:** Rule 31–33 code and adversarial fixtures are included in the full eight-module Lean build, which passed in [run #1609](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53145871588) for `6b8517bb171bceb5ff13c193ba6e864de82d075d`. This establishes build/proof-guard success, not complete Rule 33/34A legal coverage or independent review.
+
+
+## 1 January 2027 — Rule 34A application, order and final-adjustment integration
+
+The Rule 34A application gateway is now separated from the court's order decision. The rule's application threshold covers the injury/death damages claim, expiry of the notice-to-defend period, affidavit and documentary proof. The merits/order gate separately represents liability admission or damages judgment, insured/means, justness and reasonable proportion. An actual order implies the complete application/evidence/merits gate; a valid application may result in no order, preserving the court's discretion.
+
+The quantified payment is now joined to the actual order through `Rule34ACompositeOrderFacts`: the order flag must agree with the quantified-payment record, and the interim amount cannot exceed the reasonable-proportion cap, which itself cannot exceed likely recoverable damages. Final adjustment requires prior order/payment, a judicial adjustment order, justness and one of the permitted occasions (final order, discontinuance leave or any-party application). Positive/negative tests reject missing evidence, no order without a compliant threshold, cap excess, order/cap mismatch, unjust adjustment and adjustment without prior payment/order.
+
+The integrated eight-module Lean build and unfinished-proof/axiom guard passed on `614db8b72dac08047bb1601b889721fd3a92090c` in [run #1623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53152340188). Rule 34A remains **Partial**: all subrule timing, withdrawal/discontinuance edge cases, exact remedial alternatives, source/Gazette proof and independent practitioner review remain open.

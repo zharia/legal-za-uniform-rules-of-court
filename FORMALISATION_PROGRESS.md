@@ -2,12 +2,13 @@
 
 ## Latest validated integrated batch — 1 January 2027
 
-- **Code head:** `289c2a70c31789c34b823836506b1056ba483285`.
-- **Lean/guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53147605101).
+- **Code head:** `614db8b72dac08047bb1601b889721fd3a92090c`.
+- **Lean/guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53152340188); Rule40 service-chain changes independently passed in run #1622.
+- **Rule batch:** Rule34A application/order discretion, composite quantified cap and final-adjustment justness; Rule37(8) personal attendance, direction/condonation consent, independent settlement-confidentiality gate, Rule37(10) no-hearing deviation and Rule37(8)(a) advocate-fee exception; Rule38A actual referral decision bound to complete referral contract while referral remains discretionary; Rule40 nominated/replacement practitioner actual-acting obligations and fee-free institutional process/costs gates.
 - **Cross-rule work:** Rule 6(5)(c) now distinguishes timely opposition by the stated deadline and feeds the Rule 23 no-opposition branch; Rule 8(11) uses the inclusive Rule 26 seasonal pleading exclusion, with 26 January 2027 accepted and 27 January rejected for the tested 10 December 2026 notice; Rule 26 has an explicit court-ordered Rule 8(8) plea route; Rule 21 legacy definitions are compatibility aliases to the canonical date-based model and have further application/costs countermodels; Rule 20 has positive distinct-claim and non-trigger witnesses.
-- **Provenance:** exact inventory of 4,722 declarations across eight modules and 412 module/section groups, 411 with explicit Rule/Gazette/document source links, regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`.
+- **Provenance:** exact inventory of 4,765 declarations across eight modules and 412 module/section groups, 411 with explicit Rule/Gazette/document source links, regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`.
 - **Documentation:** Rule 6, Rule 21, Rule 23, Rules 20–27, Rule 26, the semantic register and master matrix have been refreshed in follow-on commits. Pages run #3215 reached the declaration-provenance gate but failed on a stale line reference for the pre-existing Rule 34A declaration after the Rule 34(14) insertion; that entire module's line map has now been reconciled and the Pages pipeline must be rerun.
-- **Disposition:** Rules 6, 8 and 20–27 remain Partial. The full Rule 26 deadline inventory, remaining adversarial branches, complete source/version proof and independent practitioner review remain outstanding.
+- **Disposition:** Rules 6, 8 and 20–27 remain Partial. The full Rule 26 deadline inventory, remaining adversarial branches, Rule34A/37/38A/39/40 source/version proof and independent practitioner review remain outstanding.
 
 ## 1 January 2027 — Rules 22, 24 and 26 integrated pleading correction batch
 
@@ -4961,3 +4962,17 @@ A live-repository review found that `docs/ONE_DAY_COMPLETION_PLAN.md` defined a 
 ## Rule 35(7) / Rule 36(2)(c) validation record — 1 January 2027
 
 The integrated eight-module Lean build and unfinished-proof/axiom guard **passed** for code head `289c2a70c31789c34b823836506b1056ba483285` in [run #1611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53147605101). The declaration inventory has been regenerated and independently compared against all eight Lean modules: 4,722 declarations, with no missing/extra names, duplicate-count mismatches or stale line references. The exact total is 412 groups, 411 with explicit Rule/Gazette/document source links. Pages run #3215's provenance failure was traced to stale source-line entries after the Rule 34 insertion; the Rule 34, Rule 35 and Rule 36 module line maps now reconcile. Pages/source/browser revalidation against the refreshed documentation commit remains pending.
+
+
+## Rule 34A / Rules 37–40 integrated implementation — 1 January 2027
+
+**Validated code head:** `614db8b72dac08047bb1601b889721fd3a92090c`.
+
+- **Rule 34A:** separated application eligibility from the court's order decision. A qualifying application does not compel payment; any actual order must satisfy the full application/evidence/merits gateway. A composite predicate joins that order to the quantified amount cap. Final adjustment now requires a prior order/payment, a just adjustment order and one of the rule's permitted procedural occasions. Positive/negative fixtures reject missing affidavit/documents, unsupported order, over-cap payment, order/cap mismatch, unjust adjustment and adjustment without prior payment/order.
+- **Rule 37:** personal availability follows a judge's personal-attendance direction; a judge direction without formal application requires party consent and effective-conclusion purpose; condonation uses the same gate; settlement-reaction disclosure requires consent of the judge and all parties independently of conference trigger; deviation requires a judge in chambers without hearing parties; pre-trial directions may be amended only before trial. Corrected advocate-fee exception to Rule 37(8)(a).
+- **Rule 38A:** actual referral order now requires the complete referral contract; a complete contract does not compel referral. Tests cover complete contract, missing written consent and court declining referral.
+- **Rule 39:** existing trial, onus, evidence-order, transcript/record and costs models remain Partial; no completion status is claimed.
+- **Rule 40:** nominee and replacement practitioner must actually act; replacement also requires original inability and request. Financial affidavit/property threshold, fee-free process, certificate/gratuitous statement, roster/rotation, judge-leave, opponent challenge and sheriff-first/taxed-practitioner costs models are integrated.
+- Provenance inventory independently reconciles all eight modules at 4,765 declarations / 4,763 unique declaration keys / 412 section groups / 411 source-linked groups; all names, counts and line references match exactly.
+
+**Validation:** run #1622 passed on Rule40 service-chain code head `fe85fae9d44df6b949ada3775153f2f4a16437c4`; run #1623 passed the combined code head `614db8b72dac08047bb1601b889721fd3a92090c` (full eight-module Lean build and unfinished-proof/axiom guard). The refreshed Pages/provenance/legal-source/browser checks are pending on the documentation commit. Rules 34A and 37–40 remain **Partial**; no Rule is promoted to Complete by compilation alone.

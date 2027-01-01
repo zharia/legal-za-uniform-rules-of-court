@@ -2,10 +2,10 @@
 
 ## Latest validated integrated state — 1 January 2027
 
-- **Code head:** `289c2a70c31789c34b823836506b1056ba483285` on `main`.
-- **Lean and guard:** the integrated eight-module Lean build and unfinished-proof/axiom guard passed in [run #1611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53147605101), for that exact code head.
+- **Code head:** `614db8b72dac08047bb1601b889721fd3a92090c` on `main`.
+- **Lean and guard:** the integrated eight-module Lean build and unfinished-proof/axiom guard passed in [run #1623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53152340188), for that exact code head.
 - **Integrated Rule batch:** Rule 6(5)(c) timely-opposition semantics feed the Rule 23 no-opposition route; Rule 8(11) composes the inclusive Rule 26 seasonal pleading exclusion; Rule 26 has the court-ordered Rule 8(8) plea route; Rule 21 legacy definitions delegate to the canonical date-based model with further application/costs countermodels; Rule 20 has distinct-claim and non-trigger witnesses.
-- **Provenance:** exact inventory: 4,722 declarations in eight Lean modules, 412 module/section groups, 411 with explicit Rule/Gazette/document links. The current documentation batch restores two previously omitted Rule 22 theorem entries and records the 16 Rule 31–33 declarations, six Rule 34(14) declarations and six Rule 35–36 declarations. Regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`. These counts establish inventory metadata, not legal completeness.
+- **Provenance:** exact inventory: 4,765 declarations in eight Lean modules, 412 module/section groups, 411 with explicit Rule/Gazette/document links. The current documentation batch restores two previously omitted Rule 22 theorem entries and records the Rule 31–33, Rule 34(14), Rule 35–36, Rule 34A, Rule 37, Rule 38A and Rule 40 declarations. Regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`. These counts establish inventory metadata, not legal completeness.
 - **Documentation reconciliation:** Rule 6, Rule 21, Rule 23, Rules 20–27, Rule 26, semantic register and master matrix have subsequent updates. Pages run #3215 failed at the provenance gate because the new Rule 34 block shifted the pre-existing Rule 34A declaration line numbers; all 401 TrialAndRemedialModels provenance line entries have now been regenerated against the current code. The full Pages/source-consistency/browser pipeline must be rerun against this corrected documentation head. Do not infer that the Lean run covers those later documentation commits.
 - **Disposition:** no Rule or milestone is promoted to Complete by this batch. Rules 6, 8 and 20–27 remain Partial.
 
@@ -2480,3 +2480,8 @@ Code head `b1f42a38f55b3027f03bc8189099ecc7d646d669` passed the full eight-modul
 ## Rule 35(7) / Rule 36(2)(c) validation — 1 January 2027
 
 Code head `289c2a70c31789c34b823836506b1056ba483285` passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53147605101). The provenance register has been reconciled to 4,722 declarations across 412 groups, 411 source-linked; all declaration names, multiplicities and line references match the eight modules exactly. Rules 35 and 36 remain **Partial**. The corrected Pages/provenance/legal-source/browser pipeline is pending on the documentation commit.
+
+
+## Rule 34A / Rules 37–40 validated batch — 1 January 2027
+
+Code head `614db8b72dac08047bb1601b889721fd3a92090c` passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1623](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53152340188); the Rule40 service-chain tranche passed separately in run #1622. Rule34A order discretion, evidence and cap coupling, final-adjustment justness; Rule37 personal attendance/consent/confidentiality/no-hearing deviation; Rule38A discretionary referral contract; and Rule40 actual-acting obligations are included. Provenance is reconciled to 4,765 declarations across 412 groups, 411 source-linked, with exact name/count/line agreement. Pages provenance/source/browser validation is pending against the refreshed documentation commit. Rules 34A and 37–40 remain **Partial**.
