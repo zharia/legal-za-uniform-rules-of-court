@@ -28072,7 +28072,7 @@ def rule41AMediationThirtyDayExpiry (jointMinuteDate : GregorianDate) :
 def rule41AMediationEventWithinCourtDayDeadline
     (spec : DeadlineSpecification)
     (triggerDate eventDate : GregorianDate) : Bool :=
-  gregorianDateStrictlyAfter eventDate triggerDate &&
+  gregorianDateOnOrBefore triggerDate eventDate &&
     match resolveSouthAfricanDeadlineExpiry spec triggerDate 60 .nextCourtDay 10 with
     | none => false
     | some expiry => gregorianDateOnOrBefore eventDate expiry
@@ -28132,9 +28132,9 @@ def Rule41AMediationCalendarCompliant
         Rule41AMediationExtensionNoticeWithinFiveDays t = true ∧
           (match t.extensionOrderDate, t.extendedCompletionDeadlineInOrder with
           | some orderDate, some extendedDeadline =>
-              gregorianDateOnOrBefore orderDate extendedDeadline &&
+              (gregorianDateOnOrBefore orderDate extendedDeadline &&
                 gregorianDateOnOrBefore
-                  t.mediationConclusionOrDeemedCompletionDate extendedDeadline
+                  t.mediationConclusionOrDeemedCompletionDate extendedDeadline) = true
           | _, _ => false)
     | false =>
         t.extensionOrderDate = none ∧
@@ -28199,6 +28199,21 @@ example : Rule41AMediationCalendarCompliant
     rule41aCalendarOrdinaryFixture := by
   native_decide
 
+/-! The Rule 41A time windows are inclusive of the trigger date: a same-day
+    conclusion, same-day outcome minute, and same-day extension notice remain
+    within the prescribed maximum period. An event before its trigger is not. -/
+example : Rule41AMediationCalendarCompliant
+    { rule41aCalendarOrdinaryFixture with
+      mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 9, day := 1 }
+      jointOutcomeMinuteFiledDate := { year := 2026, month := 9, day := 1 } } := by
+  native_decide
+
+example : ¬ Rule41AMediationCalendarCompliant
+    { rule41aCalendarOrdinaryFixture with
+      mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 8, day := 31 } } := by
+  native_decide
+
+
 example : ¬ Rule41AMediationCalendarCompliant
     { rule41aCalendarOrdinaryFixture with
       completionNoticeGivenToRegistrarAndAllOtherParties := False } := by
@@ -28225,6 +28240,14 @@ def rule41aCalendarExtensionFixture : Rule41AMediationCalendarFacts :=
 example : Rule41AMediationCalendarCompliant
     rule41aCalendarExtensionFixture := by
   native_decide
+
+example : Rule41AMediationCalendarCompliant
+    { rule41aCalendarExtensionFixture with
+      mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 10, day := 20 }
+      extensionNoticeServedDate := some { year := 2026, month := 10, day := 20 }
+      jointOutcomeMinuteFiledDate := { year := 2026, month := 10, day := 20 } } := by
+  native_decide
+
 
 example : ¬ Rule41AMediationCalendarCompliant
     { rule41aCalendarExtensionFixture with
@@ -28272,6 +28295,47 @@ def rule41AMediationDefault : Rule41AMediationProcess2025 :=
     settlementReached := False
     settlementRule41AppliesMutatisMutandis := False
     mediatorFeesSharedEquallyUnlessAgreedOtherwise := False }
+
+
+
+/-! Rule 41A(8)(a): deemed completion at the 30-day limit ends suspension even
+    when the parties did not actually conclude mediation and no notice was
+    delivered. A valid extension plus its five-day notice preserves suspension
+    during the extended period. -/
+
+example : Rule41AMediationCompletionAndMinuteCompliant
+    { rule41AMediationDefault with
+      mediationConcludedWithinThirtyDays := True
+      mediationConcludedBeforeThirtyDays := False
+      suspensionLapsesAtActualOrDeemedCompletion := True } := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant,
+    rule41AMediationDefault]
+
+example : ¬ Rule41AMediationCompletionAndMinuteCompliant
+    { rule41AMediationDefault with
+      mediationConcludedWithinThirtyDays := True
+      mediationConcludedBeforeThirtyDays := False
+      suspensionLapsesAtActualOrDeemedCompletion := False } := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant,
+    rule41AMediationDefault]
+
+example : Rule41AMediationCompletionAndMinuteCompliant
+    { rule41AMediationDefault with
+      courtExtendsForGoodCause := True
+      partiesShowGoodCauseForExtension := True
+      extensionOrderNoticeGivenToAllWithinFiveDays := True
+      suspensionRemainsDuringExtendedPeriod := True } := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant,
+    rule41AMediationDefault]
+
+example : ¬ Rule41AMediationCompletionAndMinuteCompliant
+    { rule41AMediationDefault with
+      courtExtendsForGoodCause := True
+      partiesShowGoodCauseForExtension := False
+      extensionOrderNoticeGivenToAllWithinFiveDays := True
+      suspensionRemainsDuringExtendedPeriod := True } := by
+  simp [Rule41AMediationCompletionAndMinuteCompliant,
+    rule41AMediationDefault]
 
 def rule41AMediationIntegratedNoReferralFixture : Rule41AMediationContract2025 :=
   { process := { rule41AMediationDefault with
