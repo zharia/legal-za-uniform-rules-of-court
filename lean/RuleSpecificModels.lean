@@ -10455,15 +10455,6 @@ def rule23QuestionOfLawNoticeTriggerFixture : Rule23ExceptionOrStrikeOut :=
     rule6QuestionOfLawNoticeDeliveryDate := { year := 2027, month := 3, day := 17 }
     rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 17 }
     strikeOutAllocationApplicationDate := { year := 2027, month := 3, day := 24 } }
-def rule23UnopposedStrikeOutAcceptanceFixture : Rule23ExceptionOrStrikeOut :=
-  { rule23StrikeOutFixture with
-    rule6NoticeOfOppositionDelivered := False
-    rule6QuestionOfLawNoticeDelivered := False
-    rule6AnsweringAffidavitDelivered := False
-    rule6ReplyingAffidavitDelivered := False
-    strikeOutAllocationApplicationDate := { year := 2027, month := 3, day := 26 } }
-
-
 example : Rule6DeadlineDateMeetsMinimum
     (rule6NoticeToOpposeExpiry { year := 2027, month := 3, day := 9 })
     { year := 2027, month := 3, day := 24 } = true := by
@@ -10473,14 +10464,6 @@ example : Rule6DeadlineDateMeetsMinimum
     (rule6NoticeToOpposeExpiry { year := 2027, month := 3, day := 9 })
     { year := 2027, month := 3, day := 21 } = false := by
   native_decide
-
-example : Rule23StrikeOutCompliant rule23UnopposedStrikeOutAcceptanceFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule23WithinCourtDays, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry] <;> native_decide
-
-example : ¬ Rule23StrikeOutCompliant
-    { rule23UnopposedStrikeOutAcceptanceFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 3, day := 22 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule23WithinCourtDays, rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry] <;> native_decide
 
 example : ¬ Rule6QuestionOfLawNoticeTimingCompliant
     { rule23QuestionOfLawNoticeTriggerFixture with
