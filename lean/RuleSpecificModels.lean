@@ -27981,7 +27981,7 @@ example : ¬ Rule69CourtDayReservationFeeCompliant
       reservationCancellationChargeApplied := True
       trialOrOpposedApplication := True
       settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
-      courtDaysBeforeSetDown := 2
+      courtDaysBeforeSetDown := 1
       reservationFeeCents := 1000
       firstDayFeeCents := 1000 }
     { cancellationDate := { year := 2027, month := 1, day := 7 }
@@ -27990,7 +27990,7 @@ example : ¬ Rule69CourtDayReservationFeeCompliant
   have hcount : Rule69ReservationCourtDays
       { cancellationDate := { year := 2027, month := 1, day := 7 }
         setDownDate := { year := 2027, month := 1, day := 12 }
-        additionalDeclaredHolidays := [] } = some 1 := by
+        additionalDeclaredHolidays := [] } = some 2 := by
     native_decide
   simp [Rule69CourtDayReservationFeeCompliant, Rule69ReservationDateConsistent,
     Rule69ReservationFeeCompliant, rule69ReservationFeeFixture, hcount]
@@ -28001,7 +28001,7 @@ example : Rule69CourtDayReservationFeeCompliant
       reservationCancellationChargeApplied := True
       trialOrOpposedApplication := True
       settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
-      courtDaysBeforeSetDown := 3
+      courtDaysBeforeSetDown := 2
       reservationFeeCents := 666
       firstDayFeeCents := 1000 }
     { cancellationDate := { year := 2027, month := 1, day := 7 }
@@ -28021,7 +28021,7 @@ example : Rule69CourtDayReservationFeeCompliant
       reservationCancellationChargeApplied := True
       trialOrOpposedApplication := True
       settledWithdrawnOrPostponedAtInstanceOfAnyParty := True
-      courtDaysBeforeSetDown := 2
+      courtDaysBeforeSetDown := 1
       reservationFeeCents := 1000
       firstDayFeeCents := 1000 }
     { cancellationDate := { year := 2027, month := 1, day := 8 }
