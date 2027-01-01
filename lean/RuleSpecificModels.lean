@@ -15177,21 +15177,23 @@ def Rule37JudgeConferenceSafeguardsCompliant
 structure Rule37DeviationAndDirectionFacts where
   judgeOrdersDeviationFromTimeLimits : Prop
   judgeActsInChambers : Prop
+  deviationOrderedWithoutHearingParties : Prop
   preTrialDirectionExists : Prop
   directionAmended : Prop
   trialHasCommenced : Prop
 
 def Rule37DeviationAndDirectionCompliant
     (d : Rule37DeviationAndDirectionFacts) : Prop :=
-  (d.judgeOrdersDeviationFromTimeLimits → d.judgeActsInChambers) ∧
+  (d.judgeOrdersDeviationFromTimeLimits →
+    (d.judgeActsInChambers ∧ d.deviationOrderedWithoutHearingParties)) ∧
   (d.directionAmended →
     (d.preTrialDirectionExists ∧ ¬ d.trialHasCommenced))
 
-theorem rule37_time_limit_deviation_requires_judge_in_chambers
+theorem rule37_time_limit_deviation_requires_judge_in_chambers_without_hearing_parties
     (d : Rule37DeviationAndDirectionFacts)
     (h : Rule37DeviationAndDirectionCompliant d)
     (hdeviation : d.judgeOrdersDeviationFromTimeLimits) :
-    d.judgeActsInChambers :=
+    d.judgeActsInChambers ∧ d.deviationOrderedWithoutHearingParties :=
   h.1 hdeviation
 
 theorem rule37_pre_trial_direction_can_only_be_amended_before_trial
@@ -15204,6 +15206,7 @@ theorem rule37_pre_trial_direction_can_only_be_amended_before_trial
 example : Rule37DeviationAndDirectionCompliant
     { judgeOrdersDeviationFromTimeLimits := True
       judgeActsInChambers := True
+      deviationOrderedWithoutHearingParties := True
       preTrialDirectionExists := True
       directionAmended := True
       trialHasCommenced := False } := by
@@ -15212,6 +15215,16 @@ example : Rule37DeviationAndDirectionCompliant
 example : ¬ Rule37DeviationAndDirectionCompliant
     { judgeOrdersDeviationFromTimeLimits := True
       judgeActsInChambers := False
+      deviationOrderedWithoutHearingParties := False
+      preTrialDirectionExists := False
+      directionAmended := False
+      trialHasCommenced := False } := by
+  simp [Rule37DeviationAndDirectionCompliant]
+
+example : ¬ Rule37DeviationAndDirectionCompliant
+    { judgeOrdersDeviationFromTimeLimits := True
+      judgeActsInChambers := True
+      deviationOrderedWithoutHearingParties := False
       preTrialDirectionExists := False
       directionAmended := False
       trialHasCommenced := False } := by
@@ -15220,6 +15233,7 @@ example : ¬ Rule37DeviationAndDirectionCompliant
 example : ¬ Rule37DeviationAndDirectionCompliant
     { judgeOrdersDeviationFromTimeLimits := False
       judgeActsInChambers := False
+      deviationOrderedWithoutHearingParties := False
       preTrialDirectionExists := True
       directionAmended := True
       trialHasCommenced := True } := by
@@ -15228,6 +15242,7 @@ example : ¬ Rule37DeviationAndDirectionCompliant
 example : Rule37DeviationAndDirectionCompliant
     { judgeOrdersDeviationFromTimeLimits := False
       judgeActsInChambers := False
+      deviationOrderedWithoutHearingParties := False
       preTrialDirectionExists := True
       directionAmended := False
       trialHasCommenced := True } := by
@@ -41819,5 +41834,56 @@ example : ¬ Rule40CostsAllowanceCompliant
       attorneyElectsToIncludeOrdinaryFeesAndDisbursements := True
       attorneyMayIncludeOrdinaryFeesAndDisbursements := True } := by
   simp [Rule40CostsAllowanceCompliant]
+
+
+
+/-! Rule 38A: referral is a judicial discretion, not an automatic consequence
+    of party consent. Where the court does make the referral order, it must
+    be supported by the complete statutory referral contract. -/
+
+structure Rule38AReferralDecision where
+  referralOrderGranted : Prop
+  referralFacts : Rule38ARefereeReferral
+
+def Rule38AReferralDecisionCompliant
+    (d : Rule38AReferralDecision) : Prop :=
+  d.referralOrderGranted →
+    Rule38ACompleteReferralContractCompliant d.referralFacts
+
+theorem rule38a_actual_referral_order_requires_complete_referral_contract
+    (d : Rule38AReferralDecision)
+    (h : Rule38AReferralDecisionCompliant d)
+    (hordered : d.referralOrderGranted) :
+    Rule38ACompleteReferralContractCompliant d.referralFacts :=
+  h hordered
+
+def rule38AReferralDecisionValidFixture : Rule38AReferralDecision :=
+  { referralOrderGranted := True
+    referralFacts := rule38ACompleteReferralValidFixture }
+
+example : Rule38AReferralDecisionCompliant
+    rule38AReferralDecisionValidFixture := by
+  simp [Rule38AReferralDecisionCompliant,
+    Rule38ACompleteReferralContractCompliant,
+    Rule38AReferralPermitted, Rule38AWrittenConsentCompliant,
+    Rule38AReferralApplicationCompliant, Rule38ARemunerationCompliant,
+    rule38AReferralDecisionValidFixture, rule38ACompleteReferralValidFixture]
+
+/-- Consent and completed papers do not compel the court to refer. -/
+example : Rule38AReferralDecisionCompliant
+    { rule38AReferralDecisionValidFixture with
+      referralOrderGranted := False } := by
+  simp [Rule38AReferralDecisionCompliant]
+
+example : ¬ Rule38AReferralDecisionCompliant
+    { rule38AReferralDecisionValidFixture with
+      referralFacts :=
+        { rule38ACompleteReferralValidFixture with
+          writtenConsentSignedByAllParties := False } } := by
+  simp [Rule38AReferralDecisionCompliant,
+    Rule38ACompleteReferralContractCompliant,
+    Rule38AReferralPermitted, Rule38AWrittenConsentCompliant,
+    Rule38AReferralApplicationCompliant, Rule38ARemunerationCompliant,
+    rule38AReferralDecisionValidFixture, rule38ACompleteReferralValidFixture]
 
 end SouthAfricanUniformRules
