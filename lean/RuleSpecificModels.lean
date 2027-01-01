@@ -20621,6 +20621,189 @@ def Rule57InitialApplicationCompliant (a : Rule57CuratorshipApplication) : Prop 
     a.relationshipAndAssociationSetOut ∧ a.factsOfIncapacitySetOut ∧
     a.proposedCuratorsIdentifiedAndWilling
 
+
+
+
+/-! Rule 57(2)(f): the suggested curator for each proposed capacity must be
+    identified by name, occupation and address, and must have been approached
+    and indicated willingness and ability to act. -/
+
+structure Rule57SuggestedCuratorCandidate where
+  nameOccupationAndAddressSetOut : Prop
+  candidateApproached : Prop
+  candidateIntimatedWillingAndAbleToAct : Prop
+
+def Rule57SuggestedCuratorCandidateCompliant
+    (c : Rule57SuggestedCuratorCandidate) : Prop :=
+  c.nameOccupationAndAddressSetOut ∧
+    c.candidateApproached ∧
+    c.candidateIntimatedWillingAndAbleToAct
+
+structure Rule57ProposedCuratorCandidates where
+  curatorAdLitemCandidate : Rule57SuggestedCuratorCandidate
+  appointmentToPatientPersonSought : Prop
+  curatorToPersonCandidate : Rule57SuggestedCuratorCandidate
+  appointmentToPatientPropertySought : Prop
+  curatorToPropertyCandidate : Rule57SuggestedCuratorCandidate
+
+def Rule57ProposedCuratorCandidatesCompliant
+    (c : Rule57ProposedCuratorCandidates) : Prop :=
+  Rule57SuggestedCuratorCandidateCompliant c.curatorAdLitemCandidate ∧
+    (c.appointmentToPatientPersonSought →
+      Rule57SuggestedCuratorCandidateCompliant c.curatorToPersonCandidate) ∧
+    (c.appointmentToPatientPropertySought →
+      Rule57SuggestedCuratorCandidateCompliant c.curatorToPropertyCandidate) ∧
+    (c.appointmentToPatientPersonSought ∨
+      c.appointmentToPatientPropertySought)
+
+def Rule57InitialApplicationWithCandidatesCompliant
+    (a : Rule57CuratorshipApplication)
+    (c : Rule57ProposedCuratorCandidates) : Prop :=
+  Rule57InitialApplicationCompliant a ∧
+    Rule57ProposedCuratorCandidatesCompliant c
+
+theorem rule57_initial_application_requires_ad_litem_candidate_particulars
+    (a : Rule57CuratorshipApplication)
+    (c : Rule57ProposedCuratorCandidates)
+    (h : Rule57InitialApplicationWithCandidatesCompliant a c) :
+    Rule57SuggestedCuratorCandidateCompliant c.curatorAdLitemCandidate :=
+  h.2.1
+
+theorem rule57_person_or_property_candidate_particulars_follow_the_relief_sought
+    (c : Rule57ProposedCuratorCandidates)
+    (h : Rule57ProposedCuratorCandidatesCompliant c) :
+    (c.appointmentToPatientPersonSought →
+      Rule57SuggestedCuratorCandidateCompliant c.curatorToPersonCandidate) ∧
+    (c.appointmentToPatientPropertySought →
+      Rule57SuggestedCuratorCandidateCompliant c.curatorToPropertyCandidate) :=
+  ⟨h.2.1, h.2.2.1⟩
+
+def rule57SuggestedCuratorValidFixture : Rule57SuggestedCuratorCandidate :=
+  { nameOccupationAndAddressSetOut := True
+    candidateApproached := True
+    candidateIntimatedWillingAndAbleToAct := True }
+
+def rule57ProposedCuratorCandidatesValidFixture : Rule57ProposedCuratorCandidates :=
+  { curatorAdLitemCandidate := rule57SuggestedCuratorValidFixture
+    appointmentToPatientPersonSought := True
+    curatorToPersonCandidate := rule57SuggestedCuratorValidFixture
+    appointmentToPatientPropertySought := False
+    curatorToPropertyCandidate := {
+      nameOccupationAndAddressSetOut := False
+      candidateApproached := False
+      candidateIntimatedWillingAndAbleToAct := False } }
+
+example : Rule57ProposedCuratorCandidatesCompliant
+    rule57ProposedCuratorCandidatesValidFixture := by
+  simp [Rule57ProposedCuratorCandidatesCompliant,
+    Rule57SuggestedCuratorCandidateCompliant,
+    rule57ProposedCuratorCandidatesValidFixture,
+    rule57SuggestedCuratorValidFixture]
+
+example : ¬ Rule57ProposedCuratorCandidatesCompliant
+    { rule57ProposedCuratorCandidatesValidFixture with
+      curatorAdLitemCandidate := {
+        nameOccupationAndAddressSetOut := True
+        candidateApproached := False
+        candidateIntimatedWillingAndAbleToAct := True } } := by
+  simp [Rule57ProposedCuratorCandidatesCompliant,
+    Rule57SuggestedCuratorCandidateCompliant,
+    rule57ProposedCuratorCandidatesValidFixture,
+    rule57SuggestedCuratorValidFixture]
+
+example : ¬ Rule57ProposedCuratorCandidatesCompliant
+    { rule57ProposedCuratorCandidatesValidFixture with
+      appointmentToPatientPersonSought := True
+      curatorToPersonCandidate := {
+        nameOccupationAndAddressSetOut := False
+        candidateApproached := True
+        candidateIntimatedWillingAndAbleToAct := True } } := by
+  simp [Rule57ProposedCuratorCandidatesCompliant,
+    Rule57SuggestedCuratorCandidateCompliant,
+    rule57ProposedCuratorCandidatesValidFixture,
+    rule57SuggestedCuratorValidFixture]
+
+example : Rule57ProposedCuratorCandidatesCompliant
+    { rule57ProposedCuratorCandidatesValidFixture with
+      appointmentToPatientPersonSought := False
+      appointmentToPatientPropertySought := True
+      curatorToPropertyCandidate := rule57SuggestedCuratorValidFixture } := by
+  simp [Rule57ProposedCuratorCandidatesCompliant,
+    Rule57SuggestedCuratorCandidateCompliant,
+    rule57ProposedCuratorCandidatesValidFixture,
+    rule57SuggestedCuratorValidFixture]
+
+example : ¬ Rule57ProposedCuratorCandidatesCompliant
+    { rule57ProposedCuratorCandidatesValidFixture with
+      appointmentToPatientPersonSought := False
+      appointmentToPatientPropertySought := False } := by
+  simp [Rule57ProposedCuratorCandidatesCompliant,
+    Rule57SuggestedCuratorCandidateCompliant,
+    rule57ProposedCuratorCandidatesValidFixture,
+    rule57SuggestedCuratorValidFixture]
+
+
+/-! Rule 57(5): the curator ad litem should be an advocate where practicable;
+    failing that, an attorney. -/
+
+structure Rule57CuratorProfessionalQualification where
+  curatorAdLitemAppointed : Prop
+  advocateAppointmentPracticable : Prop
+  appointedCuratorIsAdvocate : Prop
+  appointedCuratorIsAttorney : Prop
+
+def Rule57CuratorProfessionalQualificationCompliant
+    (q : Rule57CuratorProfessionalQualification) : Prop :=
+  q.curatorAdLitemAppointed →
+    (q.advocateAppointmentPracticable →
+      q.appointedCuratorIsAdvocate) ∧
+    (¬ q.advocateAppointmentPracticable →
+      q.appointedCuratorIsAttorney)
+
+theorem rule57_curator_ad_litem_profession_follows_practicability
+    (q : Rule57CuratorProfessionalQualification)
+    (h : Rule57CuratorProfessionalQualificationCompliant q)
+    (happointed : q.curatorAdLitemAppointed) :
+    (q.advocateAppointmentPracticable → q.appointedCuratorIsAdvocate) ∧
+      (¬ q.advocateAppointmentPracticable → q.appointedCuratorIsAttorney) :=
+  h happpointed
+
+example : Rule57CuratorProfessionalQualificationCompliant
+    { curatorAdLitemAppointed := True
+      advocateAppointmentPracticable := True
+      appointedCuratorIsAdvocate := True
+      appointedCuratorIsAttorney := False } := by
+  simp [Rule57CuratorProfessionalQualificationCompliant]
+
+example : Rule57CuratorProfessionalQualificationCompliant
+    { curatorAdLitemAppointed := True
+      advocateAppointmentPracticable := False
+      appointedCuratorIsAdvocate := False
+      appointedCuratorIsAttorney := True } := by
+  simp [Rule57CuratorProfessionalQualificationCompliant]
+
+example : ¬ Rule57CuratorProfessionalQualificationCompliant
+    { curatorAdLitemAppointed := True
+      advocateAppointmentPracticable := True
+      appointedCuratorIsAdvocate := False
+      appointedCuratorIsAttorney := True } := by
+  simp [Rule57CuratorProfessionalQualificationCompliant]
+
+example : ¬ Rule57CuratorProfessionalQualificationCompliant
+    { curatorAdLitemAppointed := True
+      advocateAppointmentPracticable := False
+      appointedCuratorIsAdvocate := True
+      appointedCuratorIsAttorney := False } := by
+  simp [Rule57CuratorProfessionalQualificationCompliant]
+
+example : Rule57CuratorProfessionalQualificationCompliant
+    { curatorAdLitemAppointed := False
+      advocateAppointmentPracticable := True
+      appointedCuratorIsAdvocate := False
+      appointedCuratorIsAttorney := False } := by
+  simp [Rule57CuratorProfessionalQualificationCompliant]
+
+
 def Rule57SupportingEvidenceCompliant (a : Rule57CuratorshipApplication) : Prop :=
   (a.familiarWitnessEvidenceCanBeObtained →
     (a.familiarWitnessAffidavitFiled ∧
