@@ -1,7 +1,7 @@
 # Rule 19 — Notice of intention to defend: clause-by-clause formalisation and source-proof audit
 
 **Status:** Partial — the ordinary deadline, seasonal exclusion, State minimum, consent gateways, personal-service override and non-waiver are now represented; address-distance, official-capacity classification, field-level negatives and source/version proof remain open.  
-**Permitted sources:** Uniform-Rules-of-Court.md, Rule 19, lines 1721–1783, and Rule 1, lines 310–357, including only the amendment annotations printed in the source transcription. No other legal authority is admitted.
+**Permitted sources:** Uniform-Rules-of-Court.md, Rule 19, lines 1721–1783; Rule 1, lines 310–357; and Rule 41A, lines 3690–3815, limited to subrules (4)(c), (5)(b), (7)(b) and (8)(a) for suspension of notice time limits. Only amendment annotations printed in the source transcription are admitted. No other legal authority is admitted.
 
 ## Source boundary
 
@@ -11,14 +11,27 @@ Rule 19(1)'s express reference to section 24 of the Act is retained as an opaque
 
 | Provision | Source requirement | Existing formalisation | Closure assessment |
 |---|---|---|---|
-| 19(1) | Defendant in every civil action gets 10 days after summons service to deliver notice personally or through attorney; exclude 16 December–15 January inclusive; subject to opaque section 24 cross-reference | Rule19CalendarDay, Rule19VacationDay, countRule19NoticeDays and Rule19OrdinaryNoticeWithinTenDays compute the 10-court-day interval from service through delivery, excluding service day and inclusive 16 December–15 January vacation; section 24 remains opaque | Implemented: 10-court-day count, seasonal exclusion, delivery by defendant/attorney and opaque section 24 guard; calendar-sequence continuity validation remains open |
-| 19(2) | For listed State/executive defendants sued in official capacity, or the State, time allowed must be at least 20 days after service unless court specially authorises shorter period | Rule19StateNoticeCompliant and courtAuthorisesShorterStatePeriod | Implemented: numeric 20-court-day minimum with specially authorised shorter-period exception; the State/executive category remains a broad proposition and does not enumerate each listed office or official-capacity fact |
+| 19(1) | Defendant in every civil action gets 10 days after summons service to deliver notice personally or through attorney; exclude 16 December–15 January inclusive; subject to opaque section 24 cross-reference | Rule19CalendarDay, Rule19VacationDay, countRule19NoticeDays and Rule19OrdinaryNoticeWithinTenDays compute the 10-court-day interval from service through delivery, excluding service day and inclusive 16 December–15 January vacation; Rule19MediatedCalendarDay, Rule19OrdinaryNoticeWithinTenDaysWithMediation and Rule19OrdinaryNoticeCompliant now apply the party-specific Rule 41A full-day suspension list when mediation suspension applies; section 24 remains opaque | Implemented: 10-court-day count, seasonal exclusion, delivery by defendant/attorney and opaque section 24 guard; calendar-sequence continuity validation remains open |
+| 19(2) | For listed State/executive defendants sued in official capacity, or the State, time allowed must be at least 20 days after service unless court specially authorises shorter period | Rule19StateNoticeCompliant and courtAuthorisesShorterStatePeriod; Rule19StateNoticePeriodElapsedWithMediation and Rule19StateDefaultJudgmentTimingCompliant ensure the allowed State period (20 days or court-authorised shorter period) actually expires on the mediation-adjusted clock before default judgment timing is treated as satisfied | Implemented: numeric 20-court-day minimum with specially authorised shorter-period exception; the State/executive category remains a broad proposition and does not enumerate each listed office or official-capacity fact |
 | 19(3)(a) | On delivery of notice, give full residential/business address, postal address, and where available fax; appoint service address within 25 km, not PO box/poste restante; e-mail where available; service valid except where court order/practice requires personal service | Rule19ServiceAddressCompliant | Partial: personal-service override is modelled; address facts remain propositions and 25 km is not computed; field-specific negative witnesses absent |
 | 19(3)(b) | Defendant may elect subsequent service by another manner, and state preferred manner | Rule19AlternativeServiceCompliant | Implemented: alternative-service election and preferred manner are separate from written fax/e-mail consent |
 | 19(3)(c) | At defendant's written request, plaintiff may give written consent to bilateral fax/e-mail exchange/service | Existing model has plaintiff written consent but no defendant written-request trigger | Implemented: defendant's written request is an explicit precondition to the written fax/e-mail consent branch |
 | 19(3)(d) | If plaintiff refuses/fails consent, court may, on defendant's application, grant consent on just/appropriate terms including costs | Existing model has court-grant proposition but no refusal/failure, defendant application or terms fields | Implemented: refusal/failure, defendant application, judicial grant and just/appropriate terms are explicit; normative force is marked discretionary |
 | 19(4) | Delivery of notice does not deem waiver of jurisdiction objection or procedural irregularity | Existing Rule19NoWaiverOfJurisdictionOrIrregularity | Implemented: delivery plus existence of a right to object implies that the right remains preserved; no actual objection need already have been filed |
 | 19(5) | Late notice may be delivered after expiry but before default judgment; if plaintiff already lodged default-judgment application, plaintiff entitled to costs | Existing Rule19LateNoticeAndCosts | Partial: late notice before default judgment and costs after an already-lodged default application are represented; before/after boundary fixtures remain open |
+
+## Rule 41A mediation suspension applied to Rule 19 notice clocks
+
+Rule 41A(4)(c) and (5)(b) suspend prescribed time limits for delivery of pleadings and notices for the relevant party/parties from the signed joint minute to conclusion of mediation. Rule 19 notice of intention to defend is a notice. The Rule 19 record now carries:
+
+- a date-linked calendar sequence for the notice interval;
+- the same party-specific Rule41AMediationClockSuspension record used by the Rule 26 models;
+- an ordinary 10-day compliance route that switches to the mediation-adjusted clock when the suspension applies;
+- a State notice-period elapsed-days calculation and a separate default-judgment timing predicate, which requires the allowed period (20 days or a court-authorised shorter period) to have elapsed.
+
+The suspension record requires a complete, valid list of fully suspended calendar dates. If the evidence list is incomplete or inconsistent, the deadline calculation returns no result. The source says suspension runs to the time of conclusion but does not prescribe an intra-day conversion convention; the model does not invent one.
+
+Executable boundaries: ordinary notice 10/11 days; State minimum window 20/21 days; incomplete suspension date list returns no result. The 20-day State function is used to establish expiry of the minimum/authorised notice period before default-judgment timing, not to turn a late notice into an automatic nullity. Rule 19(5)'s late-notice-before-default-judgment and costs route remains separately modelled.
 
 ## Model defects and semantic cautions
 
@@ -33,6 +46,7 @@ Rule 19(1)'s express reference to section 24 of the Act is retained as an opaque
 
 - [x] Executable 10-court-day ordinary notice calculation from service, excluding trigger day and all days 16 December through 15 January inclusive; exact 10/11 court-day boundary examples pass.
 - [ ] Add a continuous-date/calendar-validity predicate and vacation-crossing fixtures across December/January.
+- [x] Compose Rule 41A party-specific suspension with Rule 19 ordinary 10-day and State 20-day notice clocks; 10/11 and 20/21 boundaries pass in the model, and incomplete date evidence is rejected.
 - [x] Numeric 20-court-day minimum State period; shorter period is separately permitted only when court authorises it.
 - [x] Section 24 remains an explicit opaque exception guard.
 - [ ] Refine State/executive defendant category into listed offices and official-capacity/State cases.
@@ -43,9 +57,14 @@ Rule 19(1)'s express reference to section 24 of the Act is retained as an opaque
 - [x] Model non-waiver as preservation of an existing right to object when notice to defend is delivered.
 - [ ] Add negative fixtures for no notice, no right to object and separate jurisdiction/irregularity rights.
 - [ ] Late-notice tests before/after default application and before/after default judgment; costs only on the source-defined trigger.
-- [ ] Refresh provenance/count guard; run integrated Lean, unfinished-proof/axiom and Pages/source/browser checks.
+- [ ] Refresh provenance/count guard; run integrated Lean, unfinished-proof/axiom and Pages/source/browser checks for the Rule 19 integration commit.
 - [ ] Independent source/version review against the repository's permitted transcription and printed amendment annotations.
 
 **Validation:** integrated Lean build and unfinished-proof/axiom guard passed in [run #52622741075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622741075). The 3,652-declaration provenance/source consistency and Playwright browser acceptance checks passed in [run #52622937311](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52622937311).
 
 **Source-proof disposition:** transcription and inline amendment annotations reviewed. Original Gazette page-image proof and complete historical/current version chain are not established by this audit. Rule 19 remains **Partial**.
+
+
+## Rule 41A suspension in Rule 19 notice compliance — 2 January 2027
+
+The Rule19NoticeToDefend record now carries a mediation-adjusted calendar sequence and party-specific Rule41AMediationClockSuspension. Rule19OrdinaryNoticeCompliant uses the adjusted 10-day clock when suspension applies. Rule19StateDefaultJudgmentTimingCompliant requires the actual mediation-adjusted elapsed period to reach the allowed State notice period (20 days or a court-authorised shorter period) before default-judgment timing is satisfied. Regressions cover ordinary 10/11 days, State 20/21 days, court-authorised shorter State periods, and incomplete suspension-date evidence. Code commit 6760218b081aac867dfcbc5ddfdc6c39ef0204ed; provenance commit b08e1acb3e66bf0ab18997bf1b1f99b042a294c5. Lean #1713 and Pages validation are pending.
