@@ -18275,7 +18275,20 @@ def Rule45MovableAttachmentCompliant (w : Rule45ExecutionWrit) : Prop :=
           w.sheriffSearchesIfNoPropertyPointedOut) ∧
         w.propertyInventoried)) ∧
     (¬ w.executionSatisfiedOnDemand ∧ ¬ w.satisfactionDemandedFromDebtorPersonally →
-      (w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered))
+      (w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered)) ∧
+    (w.thirdPartyClaimMade ∧ w.plaintiffGivesIndemnity ∧
+      w.sheriffSatisfiedWithIndemnity →
+        w.sheriffRetainsOrSeizesAndKeepsClaimedProperty)
+
+theorem rule45_movable_attachment_satisfactory_indemnity_requires_retention
+    (w : Rule45ExecutionWrit)
+    (h : Rule45MovableAttachmentCompliant w)
+    (hclaim : w.thirdPartyClaimMade)
+    (hindemnity : w.plaintiffGivesIndemnity)
+    (hsatisfied : w.sheriffSatisfiedWithIndemnity) :
+    w.sheriffRetainsOrSeizesAndKeepsClaimedProperty := by
+  rcases h with ⟨_, _, _, _, _, _, hretention⟩
+  exact hretention ⟨hclaim, hindemnity, hsatisfied⟩
 
 /-- The Rule 45(3)(ii) trigger is whether satisfaction was demanded from the
     debtor personally, not whether the debtor was personally served. -/
