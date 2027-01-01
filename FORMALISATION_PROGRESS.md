@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Form 21 bid-dispute and sheriff-refusal chronology batch
+
+Extended the typed Form 21 event vocabulary and chronology predicate to cover the two remaining re-auction branches: a bid dispute must precede the re-auction triggered by that dispute, and a sheriff's refusal must precede the immediate re-auction. Both routes also require the re-auction to precede transfer where transfer is recorded. Added two workflow fixtures, four typed event records, two event-sequence fixtures and four positive/negative regressions. Implementation commit 180c420f234a7febeafc65631211c7649aab109b; full Lean and Pages validation pending. Event actor identity, evidence authenticity, full event lifecycle and calendar-date validity remain outside this increment.
+
+
 ## 1 January 2027 — Form 17/Form 26 Rule 27(1)–(2) late-extension batch
 
 Added nine Lean declarations: one no-good-cause extension fixture, two form-specific late-extension bridge predicates, and six positive/negative regressions. A late Form 17 reply or Form 26 opposition now has two separately modelled Rule 27 remedial paths: Rule 27(3) condonation on good cause, or Rule 27(1)–(2) extension/abridgement after expiry with an actual expiry-consequence order. The latter requires the covered-time-limit, application-on-notice and good-cause gateway, a court grant, and actual recall/variation/cancellation of expiry consequences. This is not automatic acceptance and does not decide judicial discretion. Implementation code commit c7f817ae93a683d70b47df5ad98398b899f410cc; the full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1546](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53058750694); provenance, legal-source consistency and browser acceptance passed in [Pages run #3174](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53058892998).
