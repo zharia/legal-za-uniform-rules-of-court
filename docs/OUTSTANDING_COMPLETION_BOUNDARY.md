@@ -31,7 +31,7 @@ Form 17 and Form 26 remain Partial. Their typed fields, date resolvers, Rule 43/
 
 **Latest completed Pages/source-consistency check:** [run #3161 passed](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53058339989) for the preceding validated code state. Pages run #3179 on the new Form 21 chronology tranche failed only at the provenance gate because the Rule 53 declaration line was stale (L5594 recorded; actual L5576). The line map has been corrected; legal-source consistency and browser checks await a successful rerun.
 
-**Live declaration inventory:** 4,602 declarations across eight Lean modules and 404 module/section groups, all 404 source-linked. This is traceability metadata, not proof of legal completeness.
+**Live declaration inventory:** 4,626 declarations across eight Lean modules and 405 module/section groups, all 405 source-linked. This is traceability metadata, not proof of legal completeness.
 
 
 
