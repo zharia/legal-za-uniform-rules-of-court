@@ -38,3 +38,10 @@
 - Add more negative/boundary witnesses and obtain independent practitioner review.
 
 This model is procedural, not substantive: it does not determine when a party is legally entitled to security, which categories of litigant may be exempt, or what amount is reasonable in a particular case.
+
+
+## 1 January 2027 — actual-application and actual-order proof
+
+The current RuleSpecificModels layer now has separate `Rule47ActualApplicationCompliant` and `Rule47ActualOrderCompliant` predicates. An actual application requires the contested-liability or ten-day non-furnishing trigger and the on-notice application route. An actual court security/stay order additionally requires the exercised application, the court's power and the stay lasting until compliance. The distinct Rule47A exemption now has a negative-boundary theorem confirming that a demand alone does not displace the legal-aid exemption.
+
+The complete eight-module Lean build and unfinished-proof/axiom guard passed in run #1653 for `96132473621ed53f476959245ca775931b9b48ce`. Entitlement and reasonable-time interpretation, the full historical amendment chain, costs/remedy interactions and independent practitioner review remain open. Rules47/47A remain **Partial**.

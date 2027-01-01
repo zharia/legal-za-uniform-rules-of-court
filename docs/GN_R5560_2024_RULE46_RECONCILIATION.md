@@ -77,3 +77,10 @@ The Department of Justice Rules Board notice index was checked through 19 Decemb
 - [Department of Justice Rules Board notices index](https://justice.gov.za/rules_board/RB_Notices.html).
 - [Rule 46 and Rule 46A current transcription](../Uniform-Rules-of-Court.md#L4187-L4689).
 - [Current Form 21 transcription](../forms/FORM_21_CURRENT_2024.md).
+
+
+## 1 January 2027 — Rule 46A reserve-failure order sequence
+
+The current RuleSpecificModels contract now separates the mandatory consequence of an unachieved reserve price from the optional highest-bid sale. Failure to reach reserve requires the sheriff's report within five days with the prescribed auction/participant/highest-bid/relevant-factor particulars, the court's reconsideration and an order on how execution proceeds. A sale to the highest bidder is a separate discretionary outcome and additionally requires the court to consider both the report factors and any other relevant factor.
+
+The full eight-module Lean build and unfinished-proof guard passed for code head `96132473621ed53f476959245ca775931b9b48ce` in run #1653. This batch does not close the full GN R.3397/2023 source chain, Form21 page proof, general Rule46/Rule46A interaction, purchaser-default remedies or independent review. Rules46 and 46A remain **Partial**.

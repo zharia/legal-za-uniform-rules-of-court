@@ -80,3 +80,10 @@ They have different subrule locations and scopes. The Lean model now has separat
 - [GN R.6230/2025 — Rules 41A, 68A and 70](https://www.justice.gov.za/legislation/notices/2025/20250530-gg52750rg11838gon6230-RB-HC.pdf).
 - [GN R.6753/2025 — Rules 68 and 70 tariffs](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf).
 - [GN R.6975/2025 — later High Court amendments, effective 30 January 2026](https://www.justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf).
+
+
+## 1 January 2027 — integrated Rule 45 sale and attachment safeguards
+
+The current RuleSpecificModels layer now joins `Rule45MovableSaleCompliant` and `Rule45ThirdPartyRightsCompliant` through `Rule45SaleProtectionCompliant`: where a sale occurs, both the sale route and third-party-rights constraints must comply. Additional theorem coverage requires retention where satisfactory indemnity is given for a third-party claim, distinguishes an attachment document from a certified diligent-search alternative for certain incorporeal rights, and captures the no-admission garnishee remedy's dispute/trial-or-just-order branch.
+
+The eight-module Lean build and unfinished-proof guard passed for code head `96132473621ed53f476959245ca775931b9b48ce` in run #1653. This does not close the broader Rule45 unchanged-text and historical amendment chain, Rule46/58 interaction, remaining remedies or independent review. Rule45 remains **Partial**.
