@@ -37832,6 +37832,27 @@ example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
   simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
 
 
+example : Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      pageIsFirstScheduleForm := False
+      pageWordCount := 249
+      numberOfFigures := 4 } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : ¬ Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      pageIsFirstScheduleForm := False
+      pageWordCount := 249
+      numberOfFigures := 3 } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
+example : Rule70ScopeIndemnityAndCopyingCompliant
+    { rule70ScopeCopyingFixture with
+      pageIsFirstScheduleForm := True
+      pageWordCount := 0
+      numberOfFigures := 0 } := by
+  simp [Rule70ScopeIndemnityAndCopyingCompliant, rule70ScopeCopyingFixture]
+
 /-! ## Rule 70(10) — historical tariff treatment by date of act -/
 
 inductive Rule70HistoricalTariffTreatment where
