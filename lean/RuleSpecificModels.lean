@@ -19940,7 +19940,8 @@ theorem rule60_nonofficial_document_requires_sworn_or_lawful_alternative
     (t : Rule60DocumentTranslation)
     (h : Rule60TranslationCompliant t)
     (hrequired : Rule60SwornTranslationRequired t) :
-    (t.translationAccompaniesDocument ∧ t.swornTranslatorCertifiesCorrectness) ∨
+    (t.translationAccompaniesDocument ∧ t.swornTranslationProduced ∧
+      t.swornTranslatorCertifiesCorrectness) ∨
       (t.courtAdmitsAlternativeTranslation ∧
         Rule60AlternativeTranslationPermitted t) :=
   h hrequired
@@ -20219,7 +20220,7 @@ def Rule61InterpretationCostsCompliant (i : Rule61InterpreterUse) : Prop :=
 
 /-- A request on reasonable grounds creates an available inquiry power,
     not a mandatory inquiry event. -/
-/-- Integrates Rule 61(1)–(3): when evidence is not sufficiently
+/-! Integrates Rule 61(1)–(3): when evidence is not sufficiently
     understood, interpretation service must actually be employed and the
     interpreter must be competent and sworn. Any Rule 61(2) inquiry remains
     discretionary, and costs follow the separate Rule 61(3) allocation. -/
