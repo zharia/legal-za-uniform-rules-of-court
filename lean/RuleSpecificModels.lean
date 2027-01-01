@@ -9303,8 +9303,13 @@ def Rule22NonExtinguishedPartJudgmentCompliant (p : Rule22PleaFacts) : Prop :=
     (p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
       p.postponementRequested ∧ p.noOtherDefenceRaised)
 
+/-- The alternative "such order as it seems meet" is confined to the same
+    Rule 22(4) reconvention/postponement setting and must be sought on either
+    party's application. -/
 def Rule22OtherOrderCompliant (p : Rule22PleaFacts) : Prop :=
-  p.courtMakesOtherOrder → p.eitherPartyAppliesForOtherOrder
+  p.courtMakesOtherOrder →
+    (p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
+      p.postponementRequested ∧ p.eitherPartyAppliesForOtherOrder)
 
 def Rule22CourtOverrideNormativeForce : NormativeForce := .discretionary
 
@@ -9426,13 +9431,33 @@ example : ¬ Rule22NonExtinguishedPartJudgmentCompliant
 example : Rule22OtherOrderCompliant
     { rule22PleaContentFixture with
       courtMakesOtherOrder := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := True
       eitherPartyAppliesForOtherOrder := True } := by
   simp [Rule22OtherOrderCompliant, rule22PleaContentFixture]
 
 example : ¬ Rule22OtherOrderCompliant
     { rule22PleaContentFixture with
       courtMakesOtherOrder := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := True
       eitherPartyAppliesForOtherOrder := False } := by
+  simp [Rule22OtherOrderCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22OtherOrderCompliant
+    { rule22PleaContentFixture with
+      courtMakesOtherOrder := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := False
+      postponementRequested := True
+      eitherPartyAppliesForOtherOrder := True } := by
+  simp [Rule22OtherOrderCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22OtherOrderCompliant
+    { rule22PleaContentFixture with
+      courtMakesOtherOrder := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := False
+      eitherPartyAppliesForOtherOrder := True } := by
   simp [Rule22OtherOrderCompliant, rule22PleaContentFixture]
 
 /-! Rule 22(1): the 20-court-day trigger differs for ordinary and combined
@@ -9787,12 +9812,19 @@ theorem rule22_non_extinguished_part_judgment_requires_no_other_defence
     p.noOtherDefenceRaised :=
   (h hjudgment).2.2
 
+theorem rule22_other_order_requires_extinguishable_claim_and_postponement
+    (p : Rule22PleaFacts)
+    (h : Rule22OtherOrderCompliant p)
+    (horder : p.courtMakesOtherOrder) :
+    p.reconventionClaimWouldExtinguishPlaintiffClaim ∧ p.postponementRequested :=
+  (h horder).1
+
 theorem rule22_other_order_requires_either_party_application
     (p : Rule22PleaFacts)
     (h : Rule22OtherOrderCompliant p)
     (horder : p.courtMakesOtherOrder) :
     p.eitherPartyAppliesForOtherOrder :=
-  h horder
+  (h horder).2.2
 
 def Rule23WithinCourtDays
     (subrule amount : Nat) (triggerDate completionDate : GregorianDate) : Bool :=
