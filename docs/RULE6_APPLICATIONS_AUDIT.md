@@ -1,6 +1,6 @@
 # Rule 6 — applications: clause-closure and source-proof audit
 
-**Audit date:** 29 December 2026  
+**Audit date:** 1 January 2027  
 **Controlling text:** `Uniform-Rules-of-Court.md`, “Rule 6 — Applications” (lines 792–1018).  
 **Source boundary:** this audit uses only the Rule 6 transcription and inline amendment annotations in the supplied Uniform Rules source document. It introduces no outside statute, case law, commentary or foreign legal source.
 
@@ -72,3 +72,11 @@ A new clause-specific tranche has been added to `lean/SouthAfricanUniformRules.l
 - `Rule6StateServicePeriod` ties the 15-day default (or specially authorised shorter period) to the State/official and Rule 6(5)(b)/rule-nisi scope.
 
 The Rule 6 refinement and its negative/boundary witnesses passed the integrated Lean build and unfinished-proof/axiom guard in [run #52601702788](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52601702788). The 3,584-declaration provenance and Pages/source checks passed in [run #52601938223](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52601938223). A subsequent Rule 4 minute-precision change required a separate proof correction; the current integrated rerun is pending. The audit remains Partial; the new structures require negative/boundary witnesses, full source-to-predicate mapping and validation. No external source has been used.
+
+## Rule 6(5)(c) deadline-relative opposition and Rule 23 allocation integration — 1 January 2027
+
+The Rule 23 integration now evaluates Rule 6(5)(c)'s "within the time stated" condition against the actual notice date and the stated opposition deadline. `Rule6OppositionNoticeTimely` compares those Gregorian dates; `Rule6NoOppositionSetDownCompliant` accepts the no-timely-opposition route only where the stated deadline also meets the minimum derived from notice-of-motion service, while retaining the independent question-of-law and affidavit-sequence restrictions.
+
+The new Rule 23 fixture distinguishes an opposition notice delivered after the stated deadline from one delivered on or before it. Closed calendar witnesses establish the 10 March, 24 March and 25 March 2027 comparisons against a 24 March deadline. The no-opposition fixture also retains the registrar-notice and hearing-date checks. This does not make a late notice equivalent to timely opposition and does not dispense with the separate affidavit requirements.
+
+**Validation:** the full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53115318796) on `111d06ec60127affa21e2797ab2ed7ac0477d4f9`. The provenance inventory was regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`; Pages/source-consistency/browser validation for the new documentation head remains pending. Rule 6 remains **Partial**. Remaining work includes full clause-to-predicate/source-version reconciliation, exhaustive Rule 6 recipient/service/deadline branches and independent review. No outside legal source was introduced.
