@@ -15858,30 +15858,6 @@ example : ¬ Rule41SettlementJudgmentOrderCompliant
   simp [Rule41SettlementJudgmentOrderCompliant,
     Rule41SettlementJudgmentApplication, rule41SettlementDefault]
 
-/-! Rule 42(2) and (3): an application may be pending before subrule (3)
-    notice is satisfied, but no proposed order is issuable yet. -/
-
-example : Rule42ApplicationRouteCompliant
-    ({ rule42Default with
-       partyAffectedApplies := True
-       applicationNoticeToAllAffectedInterests := True
-       orderErroneouslySoughtOrGrantedInAbsence := True
-       affectedPartyAbsentWhenOrderSoughtOrGranted := True
-       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
-  simp [Rule42ApplicationRouteCompliant, Rule42GroundForRelief,
-    rule42Default]
-
-example : ¬ Rule42OrderIssuable
-    ({ rule42Default with
-       partyAffectedApplies := True
-       applicationNoticeToAllAffectedInterests := True
-       orderErroneouslySoughtOrGrantedInAbsence := True
-       affectedPartyAbsentWhenOrderSoughtOrGranted := True
-       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
-  simp [Rule42OrderIssuable, Rule42ApplicationRouteCompliant,
-    Rule42ProposedOrderNoticeCompliant, Rule42GroundForRelief,
-    rule42Default]
-
 /-! Rule 41(4): the five-day notice period is computed through Rule 1's
     default unqualified-day unit (court days), with service on all interested
     parties represented separately from the elapsed-time calculation. -/
@@ -16120,6 +16096,31 @@ def Rule42ApplicationAndNoticeCompliant (r : Rule42RescissionVariation) : Prop :
   Rule42OrderIssuable r
 
 
+/-! Rule 42(2) and (3): an application may be pending before subrule (3)
+    notice is satisfied, but no proposed order is issuable yet. -/
+
+example : Rule42ApplicationRouteCompliant
+    ({ rule42Default with
+       partyAffectedApplies := True
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := True
+       affectedPartyAbsentWhenOrderSoughtOrGranted := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
+  simp [Rule42ApplicationRouteCompliant, Rule42GroundForRelief,
+    rule42Default]
+
+example : ¬ Rule42OrderIssuable
+    ({ rule42Default with
+       partyAffectedApplies := True
+       applicationNoticeToAllAffectedInterests := True
+       orderErroneouslySoughtOrGrantedInAbsence := True
+       affectedPartyAbsentWhenOrderSoughtOrGranted := True
+       courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
+  simp [Rule42OrderIssuable, Rule42ApplicationRouteCompliant,
+    Rule42ProposedOrderNoticeCompliant, Rule42GroundForRelief,
+    rule42Default]
+
+
 /-! Rule 42(1)–(3): eligibility to make an order and the court's actual
     discretionary decision are separate states. A compliant route does not
     compel rescission or variation. -/
@@ -16159,7 +16160,7 @@ example : Rule42JudicialDecisionCompliant
       courtActuallyRescindsOrVaries := True } := by
   simp [Rule42JudicialDecisionCompliant, Rule42OrderIssuable,
     Rule42ApplicationRouteCompliant, Rule42ProposedOrderNoticeCompliant,
-    Rule42GroundForRelief]
+    Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 example : ¬ Rule42JudicialDecisionCompliant
     { route := { rule42JudicialDecisionValidRoute with
@@ -16167,7 +16168,7 @@ example : ¬ Rule42JudicialDecisionCompliant
       courtActuallyRescindsOrVaries := True } := by
   simp [Rule42JudicialDecisionCompliant, Rule42OrderIssuable,
     Rule42ApplicationRouteCompliant, Rule42ProposedOrderNoticeCompliant,
-    Rule42GroundForRelief]
+    Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 
 
@@ -16211,7 +16212,7 @@ example : Rule42ApplicationRouteCompliant
        variationLimitedToAmbiguityErrorOrOmission := False
        orderResultOfCommonMistake := False
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
-  simp [Rule42ApplicationRouteCompliant, Rule42GroundForRelief]
+  simp [Rule42ApplicationRouteCompliant, Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 example : ¬ Rule42OrderIssuable
     ({ partyAffectedApplies := True
@@ -16224,7 +16225,7 @@ example : ¬ Rule42OrderIssuable
        orderResultOfCommonMistake := False
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
   simp [Rule42OrderIssuable, Rule42ApplicationRouteCompliant,
-    Rule42ProposedOrderNoticeCompliant, Rule42GroundForRelief]
+    Rule42ProposedOrderNoticeCompliant, Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 /-! ## Rule 42(1)–(3) ground and notice boundary regressions -/
 
@@ -16238,7 +16239,7 @@ example : Rule42GroundForRelief
        variationLimitedToAmbiguityErrorOrOmission := False
        orderResultOfCommonMistake := False
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
-  simp [Rule42GroundForRelief]
+  simp [Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 example : ¬ Rule42GroundForRelief
     ({ partyAffectedApplies := True
@@ -16250,7 +16251,7 @@ example : ¬ Rule42GroundForRelief
        variationLimitedToAmbiguityErrorOrOmission := False
        orderResultOfCommonMistake := False
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
-  simp [Rule42GroundForRelief]
+  simp [Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 example : Rule42GroundForRelief
     ({ partyAffectedApplies := True
@@ -16262,7 +16263,7 @@ example : Rule42GroundForRelief
        variationLimitedToAmbiguityErrorOrOmission := True
        orderResultOfCommonMistake := False
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
-  simp [Rule42GroundForRelief]
+  simp [Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 example : ¬ Rule42GroundForRelief
     ({ partyAffectedApplies := True
@@ -16274,7 +16275,7 @@ example : ¬ Rule42GroundForRelief
        variationLimitedToAmbiguityErrorOrOmission := False
        orderResultOfCommonMistake := False
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
-  simp [Rule42GroundForRelief]
+  simp [Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 example : Rule42GroundForRelief
     ({ partyAffectedApplies := True
@@ -16286,7 +16287,7 @@ example : Rule42GroundForRelief
        variationLimitedToAmbiguityErrorOrOmission := False
        orderResultOfCommonMistake := True
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
-  simp [Rule42GroundForRelief]
+  simp [Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 example : ¬ Rule42ApplicationAndNoticeCompliant
     ({ partyAffectedApplies := True
@@ -16300,7 +16301,7 @@ example : ¬ Rule42ApplicationAndNoticeCompliant
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := True } : Rule42RescissionVariation) := by
   simp [Rule42ApplicationAndNoticeCompliant, Rule42OrderIssuable,
     Rule42ApplicationRouteCompliant, Rule42ProposedOrderNoticeCompliant,
-    Rule42GroundForRelief]
+    Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 example : ¬ Rule42ApplicationAndNoticeCompliant
     ({ partyAffectedApplies := False
@@ -16314,7 +16315,7 @@ example : ¬ Rule42ApplicationAndNoticeCompliant
        courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False } : Rule42RescissionVariation) := by
   simp [Rule42ApplicationAndNoticeCompliant, Rule42OrderIssuable,
     Rule42ApplicationRouteCompliant, Rule42ProposedOrderNoticeCompliant,
-    Rule42GroundForRelief]
+    Rule42GroundForRelief, rule42JudicialDecisionValidRoute]
 
 structure Rule43MatrimonialInterimRelief where
   spouseApplicant : Prop
@@ -28618,13 +28619,15 @@ theorem rule41a_unextended_mediation_must_conclude_within_thirty_court_days
     (h : Rule41AMediationCalendarCompliant t = true)
     (hextension : t.extensionGrantedForGoodCause = false) :
     Rule41AMediationConclusionWithinThirtyDays t = true := by
-  simp [Rule41AMediationCalendarCompliant, hextension] at h ⊢
+  simp [Rule41AMediationCalendarCompliant, hextension] at h
+  exact h.2.2
 
 theorem rule41a_outcome_minute_must_be_filed_within_five_court_days
     (t : Rule41AMediationCalendarFacts)
     (h : Rule41AMediationCalendarCompliant t = true) :
     Rule41AMediationOutcomeMinuteWithinFiveDays t = true := by
-  simp [Rule41AMediationCalendarCompliant] at h ⊢
+  simp [Rule41AMediationCalendarCompliant] at h
+  exact h.1.1
 
 def rule41aCalendarOrdinaryFixture : Rule41AMediationCalendarFacts :=
   { jointMinuteSignedDate := { year := 2026, month := 9, day := 1 }
@@ -29129,7 +29132,7 @@ theorem rule41a_mediation_settlement_enforcement_uses_rule41_five_day_notice
     s.atLeastFiveDaysNoticeToAllInterestedParties := by
   have happlicable := h.2 ⟨hmediationSettlement, happlication⟩
   have hsettlement := happlicable happlication
-  exact hsettlement.2.2.2.2.1
+  exact hsettlement.2.2.2.2
 
 example : Rule41AMediationSettlementRule41Bridge
     { rule41AMediationDefault with
