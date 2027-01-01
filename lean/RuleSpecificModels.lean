@@ -9059,6 +9059,20 @@ example : ¬ Rule21ProcedureCompliant
     Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
     Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
 
+/-- The backward 20-court-day request period crosses the 2027
+    Human Rights Day observance, Good Friday and Family Day. The latest
+    acceptable date is 18 March for a 20 April trial; 19 March leaves only
+    19 eligible court days. -/
+example : Rule21RequestDateTimely
+    { year := 2027, month := 3, day := 18 }
+    { year := 2027, month := 4, day := 20 } = true := by
+  native_decide
+
+example : ¬ Rule21RequestDateTimely
+    { year := 2027, month := 3, day := 19 }
+    { year := 2027, month := 4, day := 20 } := by
+  native_decide
+
 example : Rule21RequestDateTimely
     { year := 2027, month := 2, day := 25 }
     { year := 2027, month := 3, day := 30 } = true := by
