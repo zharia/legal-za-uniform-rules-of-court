@@ -27827,6 +27827,15 @@ inductive Rule41AMediationDirectionActor
   | court
   deriving DecidableEq, Repr
 
+/-! Rule 41A(4)(d) has a distinct extension power: the source names a Judge
+    or the court, not the Rule 41A(3)(b) Case Management Judge actor as a
+    separate office. -/
+inductive Rule41AMediationExtensionActor
+  | judge
+  | court
+  deriving DecidableEq, Repr
+
+
 structure Rule41AMediationJudicialDirection where
   authority : Rule41AMediationDirectionActor
   beforeJudgment : Prop
@@ -27909,6 +27918,8 @@ def Rule41AMediationCompletionAndMinuteCompliant
     (m.mediationConcludedBeforeThirtyDays →
       (m.completionNoticeGivenToRegistrarAndAllOtherParties ∧
         m.suspensionLapsesAtActualOrDeemedCompletion)) ∧
+    (m.mediationConcludedWithinThirtyDays →
+      m.suspensionLapsesAtActualOrDeemedCompletion) ∧
     (¬ m.mediationConcludedWithinThirtyDays ∧
       ¬ (m.courtExtendsForGoodCause ∧ m.extensionOrderNoticeGivenToAllWithinFiveDays) →
       m.suspensionLapsesAtActualOrDeemedCompletion) ∧
@@ -27935,9 +27946,12 @@ def Rule41AMediationSettlementAndFeesCompliant
 structure Rule41AMediationContract2025 where
   process : Rule41AMediationProcess2025
   directionActor : Rule41AMediationDirectionActor
+  extensionActor : Rule41AMediationExtensionActor
 
 def Rule41AMediationContractCompliant
     (c : Rule41AMediationContract2025) : Prop :=
+  (c.process.courtExtendsForGoodCause →
+    c.process.partiesShowGoodCauseForExtension) ∧
   (c.process.authorisedJudicialActorDirectsConsideration →
     Rule41AMediationJudicialDirectionPermitted
       { authority := c.directionActor
@@ -27950,6 +27964,11 @@ def Rule41AMediationContractCompliant
   Rule41AMediationConfidentialityCompliant c.process ∧
   Rule41AMediationCompletionAndMinuteCompliant c.process ∧
   Rule41AMediationSettlementAndFeesCompliant c.process
+
+theorem rule41a_extension_actor_is_limited_to_judge_or_court
+    (c : Rule41AMediationContract2025) :
+    c.extensionActor = .judge ∨ c.extensionActor = .court := by
+  cases c.extensionActor <;> simp
 
 theorem rule41a_contract_binds_directed_consideration_to_authorised_actor_and_prejudgment
     (c : Rule41AMediationContract2025)
@@ -28053,19 +28072,20 @@ def Rule41AMediationCalendarCompliant
     t.jointOutcomeMinuteFiledWithRegistrar = true ∧
     (t.mediationActuallyConcluded →
       t.completionNoticeGivenToRegistrarAndAllOtherParties = true) ∧
-    (if t.extensionGrantedForGoodCause then
-      (Rule41AMediationExtensionNoticeWithinFiveDays t = true ∧
-        (match t.extensionOrderDate, t.extendedCompletionDeadlineInOrder with
-        | some orderDate, some extendedDeadline =>
-            gregorianDateOnOrBefore orderDate extendedDeadline &&
-              gregorianDateOnOrBefore
-                t.mediationConclusionOrDeemedCompletionDate extendedDeadline
-        | _, _ => false))
-    else
-      (t.extensionOrderDate = none ∧
-        t.extensionNoticeServedDate = none ∧
-        t.extendedCompletionDeadlineInOrder = none ∧
-        Rule41AMediationConclusionWithinThirtyDays t = true))
+    (match t.extensionGrantedForGoodCause with
+    | true =>
+        Rule41AMediationExtensionNoticeWithinFiveDays t = true ∧
+          (match t.extensionOrderDate, t.extendedCompletionDeadlineInOrder with
+          | some orderDate, some extendedDeadline =>
+              gregorianDateOnOrBefore orderDate extendedDeadline &&
+                gregorianDateOnOrBefore
+                  t.mediationConclusionOrDeemedCompletionDate extendedDeadline
+          | _, _ => false)
+    | false =>
+        t.extensionOrderDate = none ∧
+          t.extensionNoticeServedDate = none ∧
+          t.extendedCompletionDeadlineInOrder = none ∧
+          Rule41AMediationConclusionWithinThirtyDays t = true)
 
 def Rule41AMediationCalendarProcessCompliant
     (m : Rule41AMediationProcess2025)
@@ -28204,7 +28224,8 @@ def rule41AMediationIntegratedNoReferralFixture : Rule41AMediationContract2025 :
       suspensionLapsesAtActualOrDeemedCompletion := True
       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True }
-    directionActor := .court }
+    directionActor := .court
+    extensionActor := .judge }
 
 example : Rule41AMediationContractCompliant
     rule41AMediationIntegratedNoReferralFixture := by
@@ -28225,7 +28246,8 @@ def rule41AMediationDirectedConsiderationNoAgreementFixture :
     Rule41AMediationContract2025 :=
   { process := { rule41AMediationIntegratedNoReferralFixture.process with
       authorisedJudicialActorDirectsConsideration := True }
-    directionActor := .caseManagementJudge }
+    directionActor := .caseManagementJudge
+    extensionActor := .court }
 
 example : Rule41AMediationContractCompliant
     rule41AMediationDirectedConsiderationNoAgreementFixture := by
