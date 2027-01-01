@@ -81,8 +81,8 @@ conversion and are linked to their Gazette source in the amendment register.
 | 52 | Criminal appeals to the Supreme Court of Appeal | 5215 | Current 2026 SCA record transmission and fee/poverty model |
 | 53 | Reviews | 5256 | Rule53 access and service with actual-date Rule1 timeline for record dispatch, amendment, opposition, answering and reply; lower-bound and same-day sequence tests |
 | 54 | Criminal proceedings – Provincial and local divisions | 5324 | Partial model |
-| 55 | Criminal proceedings – Circuit Court | 5387 | Partial Circuit Court process model |
-| 56 | Criminal proceedings – General | 5437 | Partial criminal police service and Rule 39 cross-application model |
+| 55 | Criminal proceedings – Circuit Court | 5387 | Eight-subrule partial model; Rule55(1) AG/deputy witness exemption is now separate from and does not waive Rule55(3) general process endorsement; issuer, arrest, execution, fine-return and multi-district branches retained |
+| 56 | Criminal proceedings – General | 5437 | Partial model: optional section329 police-service route and Rule39 subrules16–19,21 criminal cross-application; integrated link to shared Rule39 extension record still open |
 | 57 | Appointment of Curators in Respect of Persons under Disability and Release from Curatorship | 5447 | Partial model includes relief-specific curator candidates, ad litem candidate particulars and professional qualification subject to practicability; wider curator/Master/hearing/release workflow remains Partial |
 | 57A | Appointment and discharge of curators in terms of the Prevention of Organised Crime | 5586 | Conditional Rule 57A(3)(e) discharge/variation particulars gate; nine positive/negative application and interlocutory-notice regressions; POCA provisions remain opaque |
 | 58 | Interpleader | 5648 | Partial interpleader model; new positive/negative witnesses cover money and deliverable-thing stake security, sheriff claimant substitution and claimant-bar service prerequisites |

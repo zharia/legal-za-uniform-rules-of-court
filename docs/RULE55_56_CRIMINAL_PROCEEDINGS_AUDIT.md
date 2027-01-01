@@ -1,0 +1,27 @@
+# Rules 55–56 — Circuit Court criminal process and general criminal provisions
+
+**Audit date:** 1 January 2027  
+**Status:** Partial  
+**Source boundary:** the controlling text and annotations in Uniform-Rules-of-Court.md:5387–5446; statutory references not reproduced in that corpus remain opaque.
+
+## Rule 55 — eight-subrule Circuit Court process
+
+The current model represents: (1) summons process for accused or witnesses, issuer eligibility, issue before a circuit date is appointed, and the AG/deputy witness exception; (2) arrest-and-bail process issued by the district magistrate or a judge; (3) all Circuit Court process dated on issue, signed by the issuing officer, endorsed by the person suing it out and directed to the sheriff; (4) registrar transmission to the sheriff of the closing list of criminal execution warrants; (5) the Provincial Division's permission to issue execution process to a party after the Circuit Court record is deposited with the Provincial registrar; (6) sheriff delivery of fine particulars and a completed warrant when a contempt fine remains unpaid; (7) immediate closing return for each circuit town, including party names, amounts, imposition date, warrant-delivery date where a warrant was delivered, remission extent and paid-without-warrant status; and (8) district-clerk duties in a Circuit Court district comprising more than one magisterial district.
+
+### Corrected Rule 55(1)/(3) interaction
+
+The former summons predicate used the Attorney-General/deputy witness exception as an alternative to the process endorsement field. This was too broad. Rule55(1)'s exception concerns endorsement/formal issue by or on behalf of the Attorney-General for that witness process. Rule55(3) separately directs that all Circuit Court process be endorsed by the person suing it out. The shared process predicate now requires general endorsement unconditionally, including on the AG/deputy witness route. The AG-specific exception is not used to waive that separate requirement.
+
+A positive witness exercises the AG/deputy witness route while retaining general endorsement. A negative witness rejects AG/deputy witness process when that general endorsement is absent. The shared predicate also continues to require date, signature and direction to the sheriff.
+
+**Remaining Rule55 work:** full source/version/Gazette audit; every issuer fallback combination; date/signature/endorsement boundary cases; arrest/bail and process formalities cross-links; partial/complete circuit-town fines return conditions; execution process after record deposit; and independent practitioner review.
+
+## Rule 56 — general criminal proceedings
+
+The existing Rule56 model keeps police-officer service optional. Where selected, the process/document must be one governed by Rule54 or Rule55 and the server must be a police officer within section329. Rule56(2) enumerates exactly Rule39 subrules (16)–(19) and (21) for criminal proceedings.
+
+**Remaining Rule56 work:** add a direct cross-model contract joining the RuleSpecific criminal-application flag to the CriminalAndTariff extension record; confirm the five-subrule set stays exact; audit conditional criminal application of each included Rule39 provision; Gazette/current-version proof and independent review.
+
+## Validation boundary
+
+The endorsement correction is in code head 120cf21ffbefa31bd66e8174f5d3f71e163cf52c. Full eight-module Lean build passed in run #1682 (https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53199059287). The recalculated all-module provenance is committed with this audit/matrix update. Pages run #3227 failed at the stale provenance entry before the refresh; the new Pages/source/browser pipeline must pass on the resulting documentation head. Rules55–56 remain Partial.
