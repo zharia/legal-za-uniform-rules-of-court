@@ -25844,7 +25844,7 @@ theorem rule51_current_incarcerated_appellant_receives_hard_copy_via_centre_head
     (hincarcerated : a.appellantIncarcerated) :
     a.noticeDeliveredToCorrectionalCentreHead ∧
       a.correctionalCentreHeadHandsHardCopyToAppellant := by
-  rcases h hrequired with ⟨_, _, _, _, _, _, _, _, hincarceratedNotice⟩
+  rcases h hrequired with ⟨_, _, _, _, _, _, _, _, _, hincarceratedNotice⟩
   exact hincarceratedNotice hincarcerated
 
 structure Rule52SupremeCourtAppealCurrent2026 where
@@ -43558,8 +43558,8 @@ def Rule48DeadlineTimelineCompliant (t : Rule48DeadlineTimeline) : Bool :=
 def rule48DeadlineTimelineValidFixture : Rule48DeadlineTimeline :=
   { allocaturDate := { year := 2026, month := 2, day := 2 }
     reviewNoticeDeliveredDate := { year := 2026, month := 2, day := 23 }
-    statedCaseSuppliedToEachPartyDate := { year := 2026, month := 3, day := 24 }
-    partiesReceivedStatedCaseDate := { year := 2026, month := 3, day := 24 }
+    statedCaseSuppliedToEachPartyDate := { year := 2026, month := 3, day := 23 }
+    partiesReceivedStatedCaseDate := { year := 2026, month := 3, day := 23 }
     writtenSubmissionsDeliveredToTaxingMasterDate := none
     reportSuppliedToEachPartyDate := none
     partiesReceivedReportDate := none
@@ -43578,7 +43578,7 @@ example : Rule48DeadlineTimelineCompliant
 example : Rule48DeadlineTimelineCompliant
     { rule48DeadlineTimelineValidFixture with
       writtenSubmissionsDeliveredToTaxingMasterDate :=
-        some { year := 2026, month := 4, day := 16 }
+        some { year := 2026, month := 4, day := 15 }
       reportSuppliedToEachPartyDate :=
         some { year := 2026, month := 5, day := 15 }
       partiesReceivedReportDate :=
@@ -43618,15 +43618,15 @@ example : ¬ Rule48DeadlineTimelineCompliant
       writtenSubmissionsDeliveredToTaxingMasterDate :=
         some { year := 2026, month := 4, day := 16 }
       reportSuppliedToEachPartyDate :=
-        some { year := 2026, month := 5, day := 18 }
+        some { year := 2026, month := 5, day := 19 }
       partiesReceivedReportDate :=
-        some { year := 2026, month := 5, day := 18 } } := by
+        some { year := 2026, month := 5, day := 19 } } := by
   native_decide
 
 example : ¬ Rule48DeadlineTimelineCompliant
     { rule48DeadlineTimelineValidFixture with
       writtenSubmissionsDeliveredToTaxingMasterDate :=
-        some { year := 2026, month := 4, day := 15 }
+        some { year := 2026, month := 4, day := 16 }
       reportSuppliedToEachPartyDate :=
         some { year := 2026, month := 5, day := 18 }
       partiesReceivedReportDate :=
@@ -43796,7 +43796,7 @@ def Rule49RecordDeliveryTimingCompliant2026
         (¬ r.recordCopiesReadyAtApplication ∧
           (r.writtenAgreementAllowsLateRecord ∨
             (r.affidavitExplainsLateRecord ∧
-              r.affidavitStatesCondonationWillBeSoughtAtHearing))))) ∧
+              r.affidavitStatesCondonationWillBeSoughtAtHearing)))))) ∧
   (r.otherPartyAppliesForOrderThatHearingApplicationLapsed →
     (r.hearingDateApplicationAcceptedByRegistrar ∧
       r.elapsedDaysSinceRegistrarAcceptedApplication > 40 ∧
