@@ -346,16 +346,67 @@ def ValidRule35InspectionNotice (n : Rule35InspectionNotice) : Prop :=
 
 structure Rule35FailureToDiscover where
   discoveryOrInspectionDefault : Prop
+  partySeekingDiscoveryOrInspectionApplies : Prop
   courtOrdersCompliance : Prop
   defaultContinuesAfterCourtOrder : Prop
   claimDismissed : Prop
   defenceStruckOut : Prop
 
+/-- Subrule (7) preserves the court's choice whether to order compliance and,
+    after non-compliance with that order, whether to dismiss or strike out. -/
 def ValidRule35FailureToDiscover (d : Rule35FailureToDiscover) : Prop :=
-  (d.defaultContinuesAfterCourtOrder →
-    (d.discoveryOrInspectionDefault ∧ d.courtOrdersCompliance)) ∧
+  (d.courtOrdersCompliance →
+    (d.discoveryOrInspectionDefault ∧
+      d.partySeekingDiscoveryOrInspectionApplies)) ∧
+  (d.defaultContinuesAfterCourtOrder → d.courtOrdersCompliance) ∧
   ((d.claimDismissed ∨ d.defenceStruckOut) →
     d.defaultContinuesAfterCourtOrder)
+
+theorem rule35_compliance_order_requires_application_and_initial_default
+    (d : Rule35FailureToDiscover)
+    (h : ValidRule35FailureToDiscover d)
+    (horder : d.courtOrdersCompliance) :
+    d.partySeekingDiscoveryOrInspectionApplies ∧
+      d.discoveryOrInspectionDefault :=
+  ⟨(h.1 horder).2, (h.1 horder).1⟩
+
+example : ValidRule35FailureToDiscover
+    { discoveryOrInspectionDefault := True
+      partySeekingDiscoveryOrInspectionApplies := True
+      courtOrdersCompliance := True
+      defaultContinuesAfterCourtOrder := True
+      claimDismissed := True
+      defenceStruckOut := False } := by
+  simp [ValidRule35FailureToDiscover]
+
+example : ¬ ValidRule35FailureToDiscover
+    { discoveryOrInspectionDefault := True
+      partySeekingDiscoveryOrInspectionApplies := False
+      courtOrdersCompliance := True
+      defaultContinuesAfterCourtOrder := False
+      claimDismissed := False
+      defenceStruckOut := False } := by
+  simp [ValidRule35FailureToDiscover]
+
+example : ¬ ValidRule35FailureToDiscover
+    { discoveryOrInspectionDefault := True
+      partySeekingDiscoveryOrInspectionApplies := True
+      courtOrdersCompliance := True
+      defaultContinuesAfterCourtOrder := False
+      claimDismissed := True
+      defenceStruckOut := False } := by
+  simp [ValidRule35FailureToDiscover]
+
+/-- The court may decline to order compliance: the rule does not force a
+    particular sanction merely because discovery or inspection is defaulted. -/
+example : ValidRule35FailureToDiscover
+    { discoveryOrInspectionDefault := True
+      partySeekingDiscoveryOrInspectionApplies := True
+      courtOrdersCompliance := False
+      defaultContinuesAfterCourtOrder := False
+      claimDismissed := False
+      defenceStruckOut := False } := by
+  simp [ValidRule35FailureToDiscover]
 
 structure Rule35TrialDocumentParticulars where
   noticeDeliveredAfterCloseOfPleadings : Prop
@@ -14555,16 +14606,38 @@ structure Rule36MedicalExaminationNotice where
   examinationAtLeastFifteenDaysAfterNotice : Prop
   rightToOwnMedicalAdviserStated : Prop
   reasonableAttendanceExpensesTendered : Prop
-  immobilityTravelAndAttendantCostsIncludedIfApplicable : Prop
+  partyIsImmobile : Prop
+  reasonableMotorVehicleTravelCostIncludedIfImmobile : Prop
+  attendantRequiredForImmobileParty : Prop
+  reasonableAttendantCostIncludedIfRequired : Prop
+  partyWillActuallyLoseRemuneration : Prop
   actualLostRemunerationAddressedIfApplicable : Prop
+  actualLostRemunerationWithinMinisterDeterminedDailyMaximum : Prop
+  amountsPaidUnderRule36Expenses : Prop
+  courtOtherwiseDirectsCostsTreatment : Prop
+  amountsPaidAreCostsInCause : Prop
+
+/-- Conditional travel and attendant expenses, the Minister-set daily cap on
+    actual lost remuneration, and the default costs-in-the-cause treatment. -/
+def Rule36MedicalExpenseTermsCompliant
+    (n : Rule36MedicalExaminationNotice) : Prop :=
+  (n.partyIsImmobile →
+    (n.reasonableMotorVehicleTravelCostIncludedIfImmobile ∧
+      (n.attendantRequiredForImmobileParty →
+        n.reasonableAttendantCostIncludedIfRequired))) ∧
+  (n.partyWillActuallyLoseRemuneration →
+    (n.actualLostRemunerationAddressedIfApplicable ∧
+      n.actualLostRemunerationWithinMinisterDeterminedDailyMaximum)) ∧
+  (n.amountsPaidUnderRule36Expenses ∧
+    ¬ n.courtOtherwiseDirectsCostsTreatment →
+      n.amountsPaidAreCostsInCause)
 
 def Rule36MedicalNoticeCompliant (n : Rule36MedicalExaminationNotice) : Prop :=
   n.bodilyInjuryOrCompensationClaim ∧ n.healthRelevantToDamages ∧
     n.examinationNatureSpecified ∧ n.examinerIdentified ∧
     n.placeDateAndTimeSpecified ∧ n.examinationAtLeastFifteenDaysAfterNotice ∧
     n.rightToOwnMedicalAdviserStated ∧ n.reasonableAttendanceExpensesTendered ∧
-    n.immobilityTravelAndAttendantCostsIncludedIfApplicable ∧
-    n.actualLostRemunerationAddressedIfApplicable
+    Rule36MedicalExpenseTermsCompliant n
 
 structure Rule36MedicalExaminationObjection where
   daysAfterNoticeServed : Nat
@@ -14772,6 +14845,100 @@ theorem rule36_medical_exam_requires_fifteen_day_notice_and_adviser_right
     (h : Rule36MedicalNoticeCompliant n) :
     n.examinationAtLeastFifteenDaysAfterNotice ∧
       n.rightToOwnMedicalAdviserStated := ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+
+
+/-! Rule 36(2)(c): conditional mobility expenses, capped remuneration and
+    costs-in-the-cause default. -/
+
+theorem rule36_immobility_expenses_follow_actual_need
+    (n : Rule36MedicalExaminationNotice)
+    (h : Rule36MedicalNoticeCompliant n)
+    (himmobile : n.partyIsImmobile) :
+    n.reasonableMotorVehicleTravelCostIncludedIfImmobile ∧
+      (n.attendantRequiredForImmobileParty →
+        n.reasonableAttendantCostIncludedIfRequired) := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hexpenses⟩
+  exact hexpenses.1 himmobile
+
+theorem rule36_actual_lost_remuneration_is_subject_to_daily_ministerial_cap
+    (n : Rule36MedicalExaminationNotice)
+    (h : Rule36MedicalNoticeCompliant n)
+    (hloss : n.partyWillActuallyLoseRemuneration) :
+    n.actualLostRemunerationAddressedIfApplicable ∧
+      n.actualLostRemunerationWithinMinisterDeterminedDailyMaximum := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hexpenses⟩
+  exact hexpenses.2.1 hloss
+
+theorem rule36_paid_examination_expenses_are_costs_in_cause_unless_court_directs_otherwise
+    (n : Rule36MedicalExaminationNotice)
+    (h : Rule36MedicalNoticeCompliant n)
+    (hpaid : n.amountsPaidUnderRule36Expenses)
+    (hnoOtherDirection : ¬ n.courtOtherwiseDirectsCostsTreatment) :
+    n.amountsPaidAreCostsInCause := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hexpenses⟩
+  exact hexpenses.2.2 ⟨hpaid, hnoOtherDirection⟩
+
+def rule36MedicalNoticeValidFixture : Rule36MedicalExaminationNotice :=
+  { bodilyInjuryOrCompensationClaim := True
+    healthRelevantToDamages := True
+    examinationNatureSpecified := True
+    examinerIdentified := True
+    placeDateAndTimeSpecified := True
+    examinationAtLeastFifteenDaysAfterNotice := True
+    rightToOwnMedicalAdviserStated := True
+    reasonableAttendanceExpensesTendered := True
+    partyIsImmobile := False
+    reasonableMotorVehicleTravelCostIncludedIfImmobile := False
+    attendantRequiredForImmobileParty := False
+    reasonableAttendantCostIncludedIfRequired := False
+    partyWillActuallyLoseRemuneration := False
+    actualLostRemunerationAddressedIfApplicable := False
+    actualLostRemunerationWithinMinisterDeterminedDailyMaximum := False
+    amountsPaidUnderRule36Expenses := True
+    courtOtherwiseDirectsCostsTreatment := False
+    amountsPaidAreCostsInCause := True }
+
+example : Rule36MedicalNoticeCompliant rule36MedicalNoticeValidFixture := by
+  simp [Rule36MedicalNoticeCompliant, Rule36MedicalExpenseTermsCompliant,
+    rule36MedicalNoticeValidFixture]
+
+example : Rule36MedicalNoticeCompliant
+    { rule36MedicalNoticeValidFixture with
+      partyIsImmobile := True
+      reasonableMotorVehicleTravelCostIncludedIfImmobile := True
+      attendantRequiredForImmobileParty := True
+      reasonableAttendantCostIncludedIfRequired := True } := by
+  simp [Rule36MedicalNoticeCompliant, Rule36MedicalExpenseTermsCompliant,
+    rule36MedicalNoticeValidFixture]
+
+example : ¬ Rule36MedicalNoticeCompliant
+    { rule36MedicalNoticeValidFixture with
+      partyIsImmobile := True
+      reasonableMotorVehicleTravelCostIncludedIfImmobile := False } := by
+  simp [Rule36MedicalNoticeCompliant, Rule36MedicalExpenseTermsCompliant,
+    rule36MedicalNoticeValidFixture]
+
+example : ¬ Rule36MedicalNoticeCompliant
+    { rule36MedicalNoticeValidFixture with
+      partyWillActuallyLoseRemuneration := True
+      actualLostRemunerationAddressedIfApplicable := True
+      actualLostRemunerationWithinMinisterDeterminedDailyMaximum := False } := by
+  simp [Rule36MedicalNoticeCompliant, Rule36MedicalExpenseTermsCompliant,
+    rule36MedicalNoticeValidFixture]
+
+example : ¬ Rule36MedicalNoticeCompliant
+    { rule36MedicalNoticeValidFixture with
+      amountsPaidAreCostsInCause := False } := by
+  simp [Rule36MedicalNoticeCompliant, Rule36MedicalExpenseTermsCompliant,
+    rule36MedicalNoticeValidFixture]
+
+example : Rule36MedicalNoticeCompliant
+    { rule36MedicalNoticeValidFixture with
+      courtOtherwiseDirectsCostsTreatment := True
+      amountsPaidAreCostsInCause := False } := by
+  simp [Rule36MedicalNoticeCompliant, Rule36MedicalExpenseTermsCompliant,
+    rule36MedicalNoticeValidFixture]
 
 theorem rule36_expert_notice_deadlines_differ_by_party
     (e : Rule36ExpertNoticeAndSummary)
@@ -39263,6 +39430,7 @@ example : ¬ ValidRule35InspectionNotice
 
 example : ValidRule35FailureToDiscover
     { discoveryOrInspectionDefault := True
+      partySeekingDiscoveryOrInspectionApplies := True
       courtOrdersCompliance := True
       defaultContinuesAfterCourtOrder := True
       claimDismissed := True
@@ -39271,6 +39439,7 @@ example : ValidRule35FailureToDiscover
 
 example : ¬ ValidRule35FailureToDiscover
     { discoveryOrInspectionDefault := True
+      partySeekingDiscoveryOrInspectionApplies := True
       courtOrdersCompliance := True
       defaultContinuesAfterCourtOrder := False
       claimDismissed := True
