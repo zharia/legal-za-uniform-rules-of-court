@@ -1,5 +1,16 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## 1 January 2027 — Rules 22, 24 and 26 integrated pleading correction batch
+
+Corrected three source-to-model defects across the pleading sequence. Rule 22(2) no longer makes an unadmitted-fact extent declaration or a necessary denial explanation unconditional; its compliance predicate now separates those conditional obligations. Rule 22(3)'s deemed-admission effect is modelled as a consequence of an omitted material allegation rather than as text that a compliant plea must itself assert. The aggregate record distinguishes a complete allegation-disposition ledger from an obligation to answer every allegation.
+
+Rule 24(2)'s actor is corrected: the source predicates the additional-person route on the **defendant's** entitlement to take action against the plaintiff and other person(s), not the other persons' entitlement to sue the defendant. Rule 24(1) also no longer forbids repeating party names/descriptions; the source says there is no need to repeat them, which is permissive rather than prohibitory. A positive regression expressly accepts a reconvention that repeats them.
+
+Rule 26 now has date-derived original-deadline inputs for selected Rule 20 declaration, Rule 22 plea/exception and Rule 23 exception-after-reply/reply-due periods. The computed expiry is composed with the existing five-day notice route and its 16 December–15 January exclusion. Positive and negative witnesses cover each selected clock, early notice, missing notice, timely delivery, an unexpired agreed further period and the notice-period boundary. This enum is intentionally not claimed to exhaust every pleading-delivery period in the Rules.
+
+Code commits: `68afb462dab68b678deb44f7eba71d85a2308233`, `a885c89425b2e8b702b3ea9c8a69bdba06a57a60`, and `07a636d94411a93fead3108a462542bbe3b6c785`. The first Lean attempt, run #1549, found an incorrect projection in the revised Rule 22 consequence theorem. The theorem was corrected in the third commit; a passing Lean run for that corrected code is still pending. Provenance was regenerated to 4,639 declarations across eight modules (commit `8b2bd3f588bc63ea0dfa1cc217170474db6f132a`). Rule 20–27 audit, semantic register and master matrix updates are committed separately; source/version, extended adversarial/calendar and independent review gates remain open. Rules 20–27 and M2 remain Partial.
+
+
 ## 1 January 2027 — Form 21 chronology calendar-validity batch
 
 Added a recursive event-date validity predicate, integrated it into the Rule 46(11) chronology gate, and added an invalid-date fixture plus a negative regression rejecting 30 February 2026. The existing cancellation, bid-dispute and sheriff-refusal event-ordering routes now reject malformed calendar dates rather than merely comparing year/month/day components. This is a data-integrity check; it does not authenticate evidence or identify event actors. Code commit 7c832ec46573284b1d54c7cb7054e9cbf16018b5; Lean and Pages validation are running. The provenance inventory was regenerated against all eight source modules to correct stale line mappings and include the three new declarations.
