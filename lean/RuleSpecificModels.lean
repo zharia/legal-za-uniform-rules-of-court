@@ -26996,13 +26996,14 @@ structure Rule39TrialProcedure where
   defendantRepliesOnMattersArising : Prop
   onusRulingRequestedAtOpening : Prop
   courtRulesOnOnus : Prop
+  argumentsHeardOnOnusRuling : Prop
   courtLaterAltersOnusRulingToPreventInjustice : Prop
   splitOnusAcrossIssues : Prop
   plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst : Prop
   defendantLeadsEvidenceOnDefendantOnusIssues : Prop
   plaintiffMayLeadRebuttalEvidence : Prop
   plaintiffAlreadyLedEvidenceOnDefendantOnusIssue : Prop
-  plaintiffMayCrossExamineDefendantWitnesses : Prop
+  defendantMayCrossExaminePlaintiffWitnesses : Prop
   plaintiffMayReexamineAfterCrossExamination : Prop
   plaintiffMayRecallWitnessAtLaterStage : Prop
   recordIncludesJudgmentsEvidenceObjectionsAndProceedings : Prop
@@ -27068,13 +27069,14 @@ private def rule39TrialProcedureDefault : Rule39TrialProcedure := {
   defendantRepliesOnMattersArising := False,
   onusRulingRequestedAtOpening := False,
   courtRulesOnOnus := False,
+  argumentsHeardOnOnusRuling := False,
   courtLaterAltersOnusRulingToPreventInjustice := False,
   splitOnusAcrossIssues := False,
   plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := False,
   defendantLeadsEvidenceOnDefendantOnusIssues := False,
   plaintiffMayLeadRebuttalEvidence := False,
   plaintiffAlreadyLedEvidenceOnDefendantOnusIssue := False,
-  plaintiffMayCrossExamineDefendantWitnesses := False,
+  defendantMayCrossExaminePlaintiffWitnesses := False,
   plaintiffMayReexamineAfterCrossExamination := False,
   plaintiffMayRecallWitnessAtLaterStage := False,
   recordIncludesJudgmentsEvidenceObjectionsAndProceedings := False,
@@ -27119,6 +27121,8 @@ def Rule39PlaintiffDefaultRemedy (t : Rule39TrialProcedure) : Prop :=
   (t.trialCalled ∧ t.plaintiffAppears ∧ ¬ t.defendantAppears →
     (t.plaintiffBearsBurdenOfProof →
       (t.plaintiffDischargesBurden → t.judgmentGivenForProvedClaim)) ∧
+    (t.judgmentGivenForProvedClaim →
+      (t.plaintiffBearsBurdenOfProof ∧ t.plaintiffDischargesBurden)) ∧
     (t.debtOrLiquidatedDemand ∧ t.courtOrdersEvidenceOnLiquidatedDemand →
       t.evidenceTenderedForLiquidatedDemand))
 
@@ -27144,9 +27148,11 @@ def Rule39SplitOnusCompliant (t : Rule39TrialProcedure) : Prop :=
   t.splitOnusAcrossIssues →
     (t.plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst ∧
       t.defendantLeadsEvidenceOnDefendantOnusIssues ∧
-      (t.plaintiffMayLeadRebuttalEvidence ∨
-        t.plaintiffAlreadyLedEvidenceOnDefendantOnusIssue) ∧
-      t.plaintiffMayCrossExamineDefendantWitnesses ∧
+      ((t.plaintiffMayLeadRebuttalEvidence ∧
+          ¬ t.plaintiffAlreadyLedEvidenceOnDefendantOnusIssue) ∨
+        (t.plaintiffAlreadyLedEvidenceOnDefendantOnusIssue ∧
+          ¬ t.plaintiffMayLeadRebuttalEvidence)) ∧
+      t.defendantMayCrossExaminePlaintiffWitnesses ∧
       t.plaintiffMayReexamineAfterCrossExamination ∧
       t.plaintiffMayRecallWitnessAtLaterStage)
 
@@ -27158,11 +27164,33 @@ def Rule39TrialRecordCompliant (t : Rule39TrialProcedure) : Prop :=
     (t.shorthandOrMechanicalRecordMade →
       t.shorthandOrMechanicalRecordCertifiedAndFiled) ∧
     ((t.transcriptionOrderedByJudge ∨ t.partyAppealingRequiresTranscript) →
-      (t.transcriptPrepared ∧ t.transcriptCertifiedByTranscriber ∧
+      t.transcriptPrepared) ∧
+    (t.transcriptPrepared →
+      (t.transcriptCertifiedByTranscriber ∧
         t.transcriptAndUnderlyingRecordFiledWithRegistrar)) ∧
     (t.transcriptCertifiedByTranscriber →
       t.certifiedTranscriptDeemedCorrectUnlessCourtOrdersOtherwise) ∧
     (t.recordingOfficerEmployed → t.stenographerOrRecorderTakesOath)
+
+def Rule39OnusRulingCompliant (t : Rule39TrialProcedure) : Prop :=
+  (t.courtRulesOnOnus →
+    (t.onusRulingRequestedAtOpening ∧ t.argumentsHeardOnOnusRuling)) ∧
+  (t.courtLaterAltersOnusRulingToPreventInjustice →
+    t.courtRulesOnOnus)
+
+theorem rule39_onus_ruling_requires_opening_application_and_argument
+    (t : Rule39TrialProcedure)
+    (h : Rule39OnusRulingCompliant t)
+    (hruling : t.courtRulesOnOnus) :
+    t.onusRulingRequestedAtOpening ∧ t.argumentsHeardOnOnusRuling :=
+  h.1 hruling
+
+theorem rule39_later_onus_change_requires_prior_ruling
+    (t : Rule39TrialProcedure)
+    (h : Rule39OnusRulingCompliant t)
+    (haltered : t.courtLaterAltersOnusRulingToPreventInjustice) :
+    t.courtRulesOnOnus :=
+  h.2 haltered
 
 def Rule39TranscriptAccessCompliant (t : Rule39TrialProcedure) : Prop :=
   (t.partyAppliesForTranscriptionThroughRegistrar ∧
@@ -30552,7 +30580,7 @@ example : Rule39SplitOnusCompliant
        plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
        defendantLeadsEvidenceOnDefendantOnusIssues := True
        plaintiffMayLeadRebuttalEvidence := True
-       plaintiffMayCrossExamineDefendantWitnesses := True
+       defendantMayCrossExaminePlaintiffWitnesses := True
        plaintiffMayReexamineAfterCrossExamination := True
        plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
   simp [Rule39SplitOnusCompliant]
@@ -30563,7 +30591,7 @@ example : ¬ Rule39SplitOnusCompliant
        plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
        defendantLeadsEvidenceOnDefendantOnusIssues := True
        plaintiffMayLeadRebuttalEvidence := True
-       plaintiffMayCrossExamineDefendantWitnesses := False
+       defendantMayCrossExaminePlaintiffWitnesses := False
        plaintiffMayReexamineAfterCrossExamination := True
        plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
   simp [Rule39SplitOnusCompliant]
@@ -30618,6 +30646,109 @@ example : ¬ Rule39TransferAndCostsCompliant
        unnecessaryWitnessesCalled := True } : Rule39TrialProcedure) := by
   simp [Rule39TransferAndCostsCompliant, rule39TrialProcedureDefault]
 
+
+
+
+/-! Rule 39(11), (14)–(15): argument, rebuttal exclusivity and cross-examination
+    actors are explicit rather than inferred from a generic witness sequence. -/
+
+example : Rule39OnusRulingCompliant
+    ({ rule39TrialProcedureDefault with
+       onusRulingRequestedAtOpening := True
+       argumentsHeardOnOnusRuling := True
+       courtRulesOnOnus := True
+       courtLaterAltersOnusRulingToPreventInjustice := False } : Rule39TrialProcedure) := by
+  simp [Rule39OnusRulingCompliant, rule39TrialProcedureDefault]
+
+example : ¬ Rule39OnusRulingCompliant
+    ({ rule39TrialProcedureDefault with
+       onusRulingRequestedAtOpening := True
+       argumentsHeardOnOnusRuling := False
+       courtRulesOnOnus := True } : Rule39TrialProcedure) := by
+  simp [Rule39OnusRulingCompliant, rule39TrialProcedureDefault]
+
+example : ¬ Rule39OnusRulingCompliant
+    ({ rule39TrialProcedureDefault with
+       onusRulingRequestedAtOpening := False
+       argumentsHeardOnOnusRuling := True
+       courtRulesOnOnus := True } : Rule39TrialProcedure) := by
+  simp [Rule39OnusRulingCompliant, rule39TrialProcedureDefault]
+
+example : Rule39OnusRulingCompliant
+    ({ rule39TrialProcedureDefault with
+       onusRulingRequestedAtOpening := True
+       argumentsHeardOnOnusRuling := True
+       courtRulesOnOnus := True
+       courtLaterAltersOnusRulingToPreventInjustice := True } : Rule39TrialProcedure) := by
+  simp [Rule39OnusRulingCompliant, rule39TrialProcedureDefault]
+
+example : Rule39SplitOnusCompliant
+    ({ rule39TrialProcedureDefault with
+       splitOnusAcrossIssues := True
+       plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
+       defendantLeadsEvidenceOnDefendantOnusIssues := True
+       plaintiffMayLeadRebuttalEvidence := True
+       plaintiffAlreadyLedEvidenceOnDefendantOnusIssue := False
+       defendantMayCrossExaminePlaintiffWitnesses := True
+       plaintiffMayReexamineAfterCrossExamination := True
+       plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
+  simp [Rule39SplitOnusCompliant, rule39TrialProcedureDefault]
+
+example : Rule39SplitOnusCompliant
+    ({ rule39TrialProcedureDefault with
+       splitOnusAcrossIssues := True
+       plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
+       defendantLeadsEvidenceOnDefendantOnusIssues := True
+       plaintiffMayLeadRebuttalEvidence := False
+       plaintiffAlreadyLedEvidenceOnDefendantOnusIssue := True
+       defendantMayCrossExaminePlaintiffWitnesses := True
+       plaintiffMayReexamineAfterCrossExamination := True
+       plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
+  simp [Rule39SplitOnusCompliant, rule39TrialProcedureDefault]
+
+example : ¬ Rule39SplitOnusCompliant
+    ({ rule39TrialProcedureDefault with
+       splitOnusAcrossIssues := True
+       plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
+       defendantLeadsEvidenceOnDefendantOnusIssues := True
+       plaintiffMayLeadRebuttalEvidence := True
+       plaintiffAlreadyLedEvidenceOnDefendantOnusIssue := True
+       defendantMayCrossExaminePlaintiffWitnesses := True
+       plaintiffMayReexamineAfterCrossExamination := True
+       plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
+  simp [Rule39SplitOnusCompliant, rule39TrialProcedureDefault]
+
+example : ¬ Rule39SplitOnusCompliant
+    ({ rule39TrialProcedureDefault with
+       splitOnusAcrossIssues := True
+       plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
+       defendantLeadsEvidenceOnDefendantOnusIssues := True
+       plaintiffMayLeadRebuttalEvidence := True
+       plaintiffAlreadyLedEvidenceOnDefendantOnusIssue := False
+       defendantMayCrossExaminePlaintiffWitnesses := False
+       plaintiffMayReexamineAfterCrossExamination := True
+       plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
+  simp [Rule39SplitOnusCompliant, rule39TrialProcedureDefault]
+
+example : ¬ Rule39PlaintiffDefaultRemedy
+    ({ rule39TrialProcedureDefault with
+       trialCalled := True
+       plaintiffAppears := True
+       defendantAppears := False
+       plaintiffBearsBurdenOfProof := True
+       plaintiffDischargesBurden := False
+       judgmentGivenForProvedClaim := True } : Rule39TrialProcedure) := by
+  simp [Rule39PlaintiffDefaultRemedy, rule39TrialProcedureDefault]
+
+example : ¬ Rule39TrialRecordCompliant
+    ({ rule39TrialProcedureDefault with
+       recordIncludesJudgmentsEvidenceObjectionsAndProceedings := True
+       recordIncludesInspectionAndDemonstrations := True
+       recordKeptByCourtApprovedMeans := True
+       transcriptPrepared := True
+       transcriptCertifiedByTranscriber := False
+       transcriptAndUnderlyingRecordFiledWithRegistrar := False } : Rule39TrialProcedure) := by
+  simp [Rule39TrialRecordCompliant, rule39TrialProcedureDefault]
 
 example : Rule39TranscriptAccessCompliant
     ({ rule39TrialProcedureDefault with
