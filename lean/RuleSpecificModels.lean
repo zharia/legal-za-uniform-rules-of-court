@@ -43783,7 +43783,7 @@ structure Rule49RecordDeliveryTimingFacts2026 where
   affidavitStatesCondonationWillBeSoughtAtHearing : Prop
   recordCopiesFiledAfterAcceptance : Prop
   recordCopiesServedAfterAcceptance : Prop
-  elapsedDaysSinceRegistrarAcceptedApplication : Nat
+  elapsedCourtDaysSinceRegistrarAcceptedApplication : Nat
   otherPartyAppliesForOrderThatHearingApplicationLapsed : Prop
   courtOrdersHearingApplicationLapsed : Prop
 
@@ -43791,42 +43791,46 @@ def Rule49RecordDeliveryTimingCompliant2026
     (r : Rule49RecordDeliveryTimingFacts2026) : Prop :=
   (r.hearingDateApplicationAcceptedByRegistrar →
     ((r.recordCopiesReadyAtApplication →
-        (r.threeCopiesFiledAtApplication ∧ r.twoCopiesServedAtApplication)) ∧
-      (r.registrarAcceptsApplicationWithoutRecordCopies →
-        (¬ r.recordCopiesReadyAtApplication ∧
+        (r.threeCopiesFiledAtApplication ∧ r.twoCopiesServedAtApplication ∧
+          ¬ r.registrarAcceptsApplicationWithoutRecordCopies)) ∧
+      (¬ r.recordCopiesReadyAtApplication →
+        (r.registrarAcceptsApplicationWithoutRecordCopies ∧
           (r.writtenAgreementAllowsLateRecord ∨
             (r.affidavitExplainsLateRecord ∧
               r.affidavitStatesCondonationWillBeSoughtAtHearing)))))) ∧
   (r.otherPartyAppliesForOrderThatHearingApplicationLapsed →
     (r.hearingDateApplicationAcceptedByRegistrar ∧
-      r.elapsedDaysSinceRegistrarAcceptedApplication > 40 ∧
+      r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
       (¬ r.recordCopiesFiledAfterAcceptance ∨
         ¬ r.recordCopiesServedAfterAcceptance))) ∧
   (r.courtOrdersHearingApplicationLapsed →
     (r.otherPartyAppliesForOrderThatHearingApplicationLapsed ∧
       r.hearingDateApplicationAcceptedByRegistrar ∧
-      r.elapsedDaysSinceRegistrarAcceptedApplication > 40 ∧
+      r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
       (¬ r.recordCopiesFiledAfterAcceptance ∨
         ¬ r.recordCopiesServedAfterAcceptance)))
 
-theorem rule49_registrar_may_accept_late_record_route_requires_agreement_or_affidavit
+theorem rule49_accepted_application_requires_record_or_permitted_late_record_route
     (r : Rule49RecordDeliveryTimingFacts2026)
     (h : Rule49RecordDeliveryTimingCompliant2026 r)
-    (haccepted : r.hearingDateApplicationAcceptedByRegistrar)
-    (hlate : r.registrarAcceptsApplicationWithoutRecordCopies) :
-    ¬ r.recordCopiesReadyAtApplication ∧
-      (r.writtenAgreementAllowsLateRecord ∨
-        (r.affidavitExplainsLateRecord ∧
-          r.affidavitStatesCondonationWillBeSoughtAtHearing)) :=
-  (h.1 haccepted).2 hlate
+    (haccepted : r.hearingDateApplicationAcceptedByRegistrar) :
+    (r.recordCopiesReadyAtApplication →
+      (r.threeCopiesFiledAtApplication ∧ r.twoCopiesServedAtApplication ∧
+        ¬ r.registrarAcceptsApplicationWithoutRecordCopies)) ∧
+    (¬ r.recordCopiesReadyAtApplication →
+      (r.registrarAcceptsApplicationWithoutRecordCopies ∧
+        (r.writtenAgreementAllowsLateRecord ∨
+          (r.affidavitExplainsLateRecord ∧
+            r.affidavitStatesCondonationWillBeSoughtAtHearing)))) :=
+  h.1 haccepted
 
-theorem rule49_record_application_lapse_order_requires_other_party_application_after_40_days
+theorem rule49_record_application_lapse_order_requires_other_party_application_after_40_court_days
     (r : Rule49RecordDeliveryTimingFacts2026)
     (h : Rule49RecordDeliveryTimingCompliant2026 r)
     (horder : r.courtOrdersHearingApplicationLapsed) :
     r.otherPartyAppliesForOrderThatHearingApplicationLapsed ∧
       r.hearingDateApplicationAcceptedByRegistrar ∧
-      r.elapsedDaysSinceRegistrarAcceptedApplication > 40 ∧
+      r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
       (¬ r.recordCopiesFiledAfterAcceptance ∨
         ¬ r.recordCopiesServedAfterAcceptance) :=
   h.2.2 horder
@@ -43842,7 +43846,7 @@ def rule49RecordDeliveryTimingValidFixture2026 : Rule49RecordDeliveryTimingFacts
     affidavitStatesCondonationWillBeSoughtAtHearing := False
     recordCopiesFiledAfterAcceptance := False
     recordCopiesServedAfterAcceptance := False
-    elapsedDaysSinceRegistrarAcceptedApplication := 41
+    elapsedCourtDaysSinceRegistrarAcceptedApplication := 41
     otherPartyAppliesForOrderThatHearingApplicationLapsed := True
     courtOrdersHearingApplicationLapsed := True }
 
@@ -43862,7 +43866,7 @@ example : Rule49RecordDeliveryTimingCompliant2026
       twoCopiesServedAtApplication := True
       recordCopiesFiledAfterAcceptance := True
       recordCopiesServedAfterAcceptance := True
-      elapsedDaysSinceRegistrarAcceptedApplication := 1
+      elapsedCourtDaysSinceRegistrarAcceptedApplication := 1
       otherPartyAppliesForOrderThatHearingApplicationLapsed := False
       courtOrdersHearingApplicationLapsed := False } := by
   simp [Rule49RecordDeliveryTimingCompliant2026,
@@ -43879,7 +43883,26 @@ example : ¬ Rule49RecordDeliveryTimingCompliant2026
 
 example : ¬ Rule49RecordDeliveryTimingCompliant2026
     { rule49RecordDeliveryTimingValidFixture2026 with
-      elapsedDaysSinceRegistrarAcceptedApplication := 40 } := by
+      recordCopiesReadyAtApplication := False
+      registrarAcceptsApplicationWithoutRecordCopies := False
+      writtenAgreementAllowsLateRecord := False
+      affidavitExplainsLateRecord := False
+      affidavitStatesCondonationWillBeSoughtAtHearing := False } := by
+  simp [Rule49RecordDeliveryTimingCompliant2026,
+    rule49RecordDeliveryTimingValidFixture2026]
+
+example : ¬ Rule49RecordDeliveryTimingCompliant2026
+    { rule49RecordDeliveryTimingValidFixture2026 with
+      recordCopiesReadyAtApplication := True
+      threeCopiesFiledAtApplication := True
+      twoCopiesServedAtApplication := True
+      registrarAcceptsApplicationWithoutRecordCopies := True } := by
+  simp [Rule49RecordDeliveryTimingCompliant2026,
+    rule49RecordDeliveryTimingValidFixture2026]
+
+example : ¬ Rule49RecordDeliveryTimingCompliant2026
+    { rule49RecordDeliveryTimingValidFixture2026 with
+      elapsedCourtDaysSinceRegistrarAcceptedApplication := 40 } := by
   simp [Rule49RecordDeliveryTimingCompliant2026,
     rule49RecordDeliveryTimingValidFixture2026]
 
