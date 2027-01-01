@@ -9612,7 +9612,7 @@ def Rule6AllocationApplicationWithinFiveDays
     (triggerDate applicationDate : GregorianDate) : Bool :=
   match rule6SetDownApplicationExpiry triggerDate with
   | some expiryDate =>
-      gregorianDateStrictlyAfter triggerDate applicationDate &&
+      gregorianDateStrictlyAfter applicationDate triggerDate &&
         gregorianDateOnOrBefore applicationDate expiryDate &&
         isSouthAfricanCourtDayDate applicationDate
   | none => false
@@ -9663,8 +9663,8 @@ def Rule6UnopposedRegistrarNoticeCompliant
   s.unopposedRegistrarNoticeHour < 12 &&
     s.unopposedRegistrarNoticeMinute < 60 &&
     isSouthAfricanCourtDayDate s.unopposedRegistrarNoticeDate &&
-    gregorianDateStrictlyAfter s.oppositionNoticeDeadlineDate
-      s.unopposedRegistrarNoticeDate = true &&
+    gregorianDateStrictlyAfter s.unopposedRegistrarNoticeDate
+      s.oppositionNoticeDeadlineDate = true &&
     isSouthAfricanCourtDayDate s.hearingDate &&
     (match countSouthAfricanDeadlineDays
       (rule6CourtDayDeadlineSpecification 5 1
