@@ -43773,149 +43773,153 @@ example : Rule49NoticeDateContractCompliant
     acceptance and the distinct 40-day application-lapse order. -/
 
 structure Rule49RecordDeliveryTimingFacts2026 where
-  hearingDateApplicationAcceptedByRegistrar : Prop
-  recordCopiesReadyAtApplication : Prop
-  threeCopiesFiledAtApplication : Prop
-  twoCopiesServedAtApplication : Prop
-  registrarAcceptsApplicationWithoutRecordCopies : Prop
-  writtenAgreementAllowsLateRecord : Prop
-  affidavitExplainsLateRecord : Prop
-  affidavitStatesCondonationWillBeSoughtAtHearing : Prop
-  recordCopiesFiledWithinFortyDays : Prop
-  recordCopiesServedWithinFortyDays : Prop
+  hearingDateApplicationAcceptedByRegistrar : Bool
+  recordCopiesReadyAtApplication : Bool
+  threeCopiesFiledAtApplication : Bool
+  twoCopiesServedAtApplication : Bool
+  registrarAcceptsApplicationWithoutRecordCopies : Bool
+  writtenAgreementAllowsLateRecord : Bool
+  affidavitExplainsLateRecord : Bool
+  affidavitStatesCondonationWillBeSoughtAtHearing : Bool
+  recordCopiesFiledWithinFortyDays : Bool
+  recordCopiesServedWithinFortyDays : Bool
   elapsedCourtDaysSinceRegistrarAcceptedApplication : Nat
-  otherPartyAppliesForOrderThatHearingApplicationLapsed : Prop
-  courtOrdersHearingApplicationLapsed : Prop
+  otherPartyAppliesForOrderThatHearingApplicationLapsed : Bool
+  courtOrdersHearingApplicationLapsed : Bool
 
 def Rule49RecordDeliveryTimingCompliant2026
-    (r : Rule49RecordDeliveryTimingFacts2026) : Prop :=
-  (r.hearingDateApplicationAcceptedByRegistrar →
-    ((r.recordCopiesReadyAtApplication →
-        (r.threeCopiesFiledAtApplication ∧ r.twoCopiesServedAtApplication ∧
-          ¬ r.registrarAcceptsApplicationWithoutRecordCopies)) ∧
-      (¬ r.recordCopiesReadyAtApplication →
-        (r.registrarAcceptsApplicationWithoutRecordCopies ∧
-          (r.writtenAgreementAllowsLateRecord ∨
-            (r.affidavitExplainsLateRecord ∧
-              r.affidavitStatesCondonationWillBeSoughtAtHearing)))))) ∧
-  (r.otherPartyAppliesForOrderThatHearingApplicationLapsed →
-    (r.hearingDateApplicationAcceptedByRegistrar ∧
-      r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
-      (¬ r.recordCopiesFiledWithinFortyDays ∨
-        ¬ r.recordCopiesServedWithinFortyDays))) ∧
-  (r.courtOrdersHearingApplicationLapsed →
-    (r.otherPartyAppliesForOrderThatHearingApplicationLapsed ∧
-      r.hearingDateApplicationAcceptedByRegistrar ∧
-      r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
-      (¬ r.recordCopiesFiledWithinFortyDays ∨
-        ¬ r.recordCopiesServedWithinFortyDays)))
+    (r : Rule49RecordDeliveryTimingFacts2026) : Bool :=
+  (if r.hearingDateApplicationAcceptedByRegistrar then
+    (if r.recordCopiesReadyAtApplication then
+      (r.threeCopiesFiledAtApplication &&
+        r.twoCopiesServedAtApplication &&
+        !r.registrarAcceptsApplicationWithoutRecordCopies)
+    else
+      (r.registrarAcceptsApplicationWithoutRecordCopies &&
+        (r.writtenAgreementAllowsLateRecord ||
+          (r.affidavitExplainsLateRecord &&
+            r.affidavitStatesCondonationWillBeSoughtAtHearing))))
+  else true) &&
+  (if r.otherPartyAppliesForOrderThatHearingApplicationLapsed then
+    (r.hearingDateApplicationAcceptedByRegistrar &&
+      r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 &&
+      (!r.recordCopiesFiledWithinFortyDays ||
+        !r.recordCopiesServedWithinFortyDays))
+  else true) &&
+  (if r.courtOrdersHearingApplicationLapsed then
+    (r.otherPartyAppliesForOrderThatHearingApplicationLapsed &&
+      r.hearingDateApplicationAcceptedByRegistrar &&
+      r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 &&
+      (!r.recordCopiesFiledWithinFortyDays ||
+        !r.recordCopiesServedWithinFortyDays))
+  else true)
 
 theorem rule49_accepted_application_requires_record_or_permitted_late_record_route
     (r : Rule49RecordDeliveryTimingFacts2026)
-    (h : Rule49RecordDeliveryTimingCompliant2026 r)
-    (haccepted : r.hearingDateApplicationAcceptedByRegistrar) :
-    (r.recordCopiesReadyAtApplication →
-      (r.threeCopiesFiledAtApplication ∧ r.twoCopiesServedAtApplication ∧
-        ¬ r.registrarAcceptsApplicationWithoutRecordCopies)) ∧
-    (¬ r.recordCopiesReadyAtApplication →
-      (r.registrarAcceptsApplicationWithoutRecordCopies ∧
-        (r.writtenAgreementAllowsLateRecord ∨
-          (r.affidavitExplainsLateRecord ∧
-            r.affidavitStatesCondonationWillBeSoughtAtHearing)))) :=
-  h.1 haccepted
+    (h : Rule49RecordDeliveryTimingCompliant2026 r = true)
+    (haccepted : r.hearingDateApplicationAcceptedByRegistrar = true) :
+    (if r.recordCopiesReadyAtApplication then
+      (r.threeCopiesFiledAtApplication &&
+        r.twoCopiesServedAtApplication &&
+        !r.registrarAcceptsApplicationWithoutRecordCopies)
+    else
+      (r.registrarAcceptsApplicationWithoutRecordCopies &&
+        (r.writtenAgreementAllowsLateRecord ||
+          (r.affidavitExplainsLateRecord &&
+            r.affidavitStatesCondonationWillBeSoughtAtHearing)))) = true := by
+  have hParts := Bool.and_eq_true.mp h
+  have hAcceptanceParts := Bool.and_eq_true.mp hParts.1
+  simpa [Rule49RecordDeliveryTimingCompliant2026, haccepted] using
+    hAcceptanceParts.1
 
 theorem rule49_record_application_lapse_order_requires_other_party_application_after_40_court_days
     (r : Rule49RecordDeliveryTimingFacts2026)
-    (h : Rule49RecordDeliveryTimingCompliant2026 r)
-    (horder : r.courtOrdersHearingApplicationLapsed) :
-    r.otherPartyAppliesForOrderThatHearingApplicationLapsed ∧
-      r.hearingDateApplicationAcceptedByRegistrar ∧
+    (h : Rule49RecordDeliveryTimingCompliant2026 r = true)
+    (horder : r.courtOrdersHearingApplicationLapsed = true) :
+    r.otherPartyAppliesForOrderThatHearingApplicationLapsed = true ∧
+      r.hearingDateApplicationAcceptedByRegistrar = true ∧
       r.elapsedCourtDaysSinceRegistrarAcceptedApplication > 40 ∧
-      (¬ r.recordCopiesFiledWithinFortyDays ∨
-        ¬ r.recordCopiesServedWithinFortyDays) :=
-  h.2.2 horder
+      (!r.recordCopiesFiledWithinFortyDays ||
+        !r.recordCopiesServedWithinFortyDays) := by
+  have hParts := Bool.and_eq_true.mp h
+  have hLapseOrder := hParts.2
+  simp [Rule49RecordDeliveryTimingCompliant2026, horder] at hLapseOrder
+  have h1 := Bool.and_eq_true.mp hLapseOrder
+  have h2 := Bool.and_eq_true.mp h1.2
+  exact ⟨h1.1, h2.1, h2.2.1, h2.2.2⟩
 
 def rule49RecordDeliveryTimingValidFixture2026 : Rule49RecordDeliveryTimingFacts2026 :=
-  { hearingDateApplicationAcceptedByRegistrar := True
-    recordCopiesReadyAtApplication := False
-    threeCopiesFiledAtApplication := False
-    twoCopiesServedAtApplication := False
-    registrarAcceptsApplicationWithoutRecordCopies := True
-    writtenAgreementAllowsLateRecord := True
-    affidavitExplainsLateRecord := False
-    affidavitStatesCondonationWillBeSoughtAtHearing := False
-    recordCopiesFiledWithinFortyDays := False
-    recordCopiesServedWithinFortyDays := False
-    elapsedCourtDaysSinceRegistrarAcceptedApplication := 41
-    otherPartyAppliesForOrderThatHearingApplicationLapsed := True
-    courtOrdersHearingApplicationLapsed := True }
+  { hearingDateApplicationAcceptedByRegistrar := true
+    recordCopiesReadyAtApplication := false
+    threeCopiesFiledAtApplication := false
+    twoCopiesServedAtApplication := false
+    registrarAcceptsApplicationWithoutRecordCopies := true
+    writtenAgreementAllowsLateRecord := true
+    affidavitExplainsLateRecord := false
+    affidavitStatesCondonationWillBeSoughtAtHearing := false
+    recordCopiesFiledWithinFortyDays := false
+    recordCopiesServedWithinFortyDays := false
+    elapsedCourtDaysSinceRegistrarAcceptedApplication := 42
+    otherPartyAppliesForOrderThatHearingApplicationLapsed := true
+    courtOrdersHearingApplicationLapsed := true }
 
 example : Rule49RecordDeliveryTimingCompliant2026
-    rule49RecordDeliveryTimingValidFixture2026 := by
-  simp [Rule49RecordDeliveryTimingCompliant2026,
-    rule49RecordDeliveryTimingValidFixture2026]
+    rule49RecordDeliveryTimingValidFixture2026 = true := by
+  native_decide
 
 example : Rule49RecordDeliveryTimingCompliant2026
     { rule49RecordDeliveryTimingValidFixture2026 with
-      registrarAcceptsApplicationWithoutRecordCopies := False
-      writtenAgreementAllowsLateRecord := False
-      affidavitExplainsLateRecord := False
-      affidavitStatesCondonationWillBeSoughtAtHearing := False
-      recordCopiesReadyAtApplication := True
-      threeCopiesFiledAtApplication := True
-      twoCopiesServedAtApplication := True
-      recordCopiesFiledWithinFortyDays := True
-      recordCopiesServedWithinFortyDays := True
+      registrarAcceptsApplicationWithoutRecordCopies := false
+      writtenAgreementAllowsLateRecord := false
+      affidavitExplainsLateRecord := false
+      affidavitStatesCondonationWillBeSoughtAtHearing := false
+      recordCopiesReadyAtApplication := true
+      threeCopiesFiledAtApplication := true
+      twoCopiesServedAtApplication := true
+      recordCopiesFiledWithinFortyDays := true
+      recordCopiesServedWithinFortyDays := true
       elapsedCourtDaysSinceRegistrarAcceptedApplication := 1
-      otherPartyAppliesForOrderThatHearingApplicationLapsed := False
-      courtOrdersHearingApplicationLapsed := False } := by
-  simp [Rule49RecordDeliveryTimingCompliant2026,
-    rule49RecordDeliveryTimingValidFixture2026]
-
-example : ¬ Rule49RecordDeliveryTimingCompliant2026
-    { rule49RecordDeliveryTimingValidFixture2026 with
-      registrarAcceptsApplicationWithoutRecordCopies := True
-      writtenAgreementAllowsLateRecord := False
-      affidavitExplainsLateRecord := False
-      affidavitStatesCondonationWillBeSoughtAtHearing := False } := by
-  simp [Rule49RecordDeliveryTimingCompliant2026,
-    rule49RecordDeliveryTimingValidFixture2026]
-
-example : ¬ Rule49RecordDeliveryTimingCompliant2026
-    { rule49RecordDeliveryTimingValidFixture2026 with
-      recordCopiesReadyAtApplication := False
-      registrarAcceptsApplicationWithoutRecordCopies := False
-      writtenAgreementAllowsLateRecord := False
-      affidavitExplainsLateRecord := False
-      affidavitStatesCondonationWillBeSoughtAtHearing := False } := by
-  simp [Rule49RecordDeliveryTimingCompliant2026,
-    rule49RecordDeliveryTimingValidFixture2026]
-
-example : ¬ Rule49RecordDeliveryTimingCompliant2026
-    { rule49RecordDeliveryTimingValidFixture2026 with
-      recordCopiesReadyAtApplication := True
-      threeCopiesFiledAtApplication := True
-      twoCopiesServedAtApplication := True
-      registrarAcceptsApplicationWithoutRecordCopies := True } := by
-  simp [Rule49RecordDeliveryTimingCompliant2026,
-    rule49RecordDeliveryTimingValidFixture2026]
-
-example : ¬ Rule49RecordDeliveryTimingCompliant2026
-    { rule49RecordDeliveryTimingValidFixture2026 with
-      elapsedCourtDaysSinceRegistrarAcceptedApplication := 40 } := by
-  simp [Rule49RecordDeliveryTimingCompliant2026,
-    rule49RecordDeliveryTimingValidFixture2026]
+      otherPartyAppliesForOrderThatHearingApplicationLapsed := false
+      courtOrdersHearingApplicationLapsed := false } = true := by
+  native_decide
 
 example : Rule49RecordDeliveryTimingCompliant2026
     { rule49RecordDeliveryTimingValidFixture2026 with
-      registrarAcceptsApplicationWithoutRecordCopies := True
-      writtenAgreementAllowsLateRecord := False
-      affidavitExplainsLateRecord := True
-      affidavitStatesCondonationWillBeSoughtAtHearing := True } := by
-  simp [Rule49RecordDeliveryTimingCompliant2026,
-    rule49RecordDeliveryTimingValidFixture2026]
+      registrarAcceptsApplicationWithoutRecordCopies := true
+      writtenAgreementAllowsLateRecord := false
+      affidavitExplainsLateRecord := true
+      affidavitStatesCondonationWillBeSoughtAtHearing := true } = true := by
+  native_decide
 
+example : Rule49RecordDeliveryTimingCompliant2026
+    { rule49RecordDeliveryTimingValidFixture2026 with
+      registrarAcceptsApplicationWithoutRecordCopies := true
+      writtenAgreementAllowsLateRecord := false
+      affidavitExplainsLateRecord := false
+      affidavitStatesCondonationWillBeSoughtAtHearing := false } = false := by
+  native_decide
 
+example : Rule49RecordDeliveryTimingCompliant2026
+    { rule49RecordDeliveryTimingValidFixture2026 with
+      recordCopiesReadyAtApplication := false
+      registrarAcceptsApplicationWithoutRecordCopies := false
+      writtenAgreementAllowsLateRecord := false
+      affidavitExplainsLateRecord := false
+      affidavitStatesCondonationWillBeSoughtAtHearing := false } = false := by
+  native_decide
+
+example : Rule49RecordDeliveryTimingCompliant2026
+    { rule49RecordDeliveryTimingValidFixture2026 with
+      recordCopiesReadyAtApplication := true
+      threeCopiesFiledAtApplication := true
+      twoCopiesServedAtApplication := true
+      registrarAcceptsApplicationWithoutRecordCopies := true } = false := by
+  native_decide
+
+example : Rule49RecordDeliveryTimingCompliant2026
+    { rule49RecordDeliveryTimingValidFixture2026 with
+      elapsedCourtDaysSinceRegistrarAcceptedApplication := 40 } = false := by
+  native_decide
 
 #eval rule48TaxationReviewNoticeExpiry { year := 2026, month := 2, day := 2 }
 #eval rule48StatedCaseSupplyExpiry { year := 2026, month := 2, day := 23 }
@@ -44265,45 +44269,47 @@ structure Rule49RecordDeliveryIntegratedTimeline2026 where
   dates : Rule49RecordLapseDateTimeline2026
 
 def Rule49RecordDeliveryIntegratedTimelineCompliant2026
-    (r : Rule49RecordDeliveryIntegratedTimeline2026) : Prop :=
-  Rule49RecordDeliveryTimingCompliant2026 r.timing ∧
-  Rule49RecordLapseDateTimelineCompliant2026 r.dates = true ∧
-  r.timing.hearingDateApplicationAcceptedByRegistrar ∧
-  (r.timing.otherPartyAppliesForOrderThatHearingApplicationLapsed ↔
-    r.dates.otherPartyLapseApplicationDate.isSome) ∧
-  (r.timing.courtOrdersHearingApplicationLapsed ↔
-    r.dates.courtOrdersHearingApplicationLapsed = true) ∧
-  (r.timing.recordCopiesReadyAtApplication →
-    (r.dates.recordCopiesFiledDate =
-        some r.dates.registrarAcceptedHearingDateApplication ∧
-      r.dates.recordCopiesServedDate =
-        some r.dates.registrarAcceptedHearingDateApplication)) ∧
+    (r : Rule49RecordDeliveryIntegratedTimeline2026) : Bool :=
+  Rule49RecordDeliveryTimingCompliant2026 r.timing &&
+  Rule49RecordLapseDateTimelineCompliant2026 r.dates &&
+  r.timing.hearingDateApplicationAcceptedByRegistrar &&
+  (r.timing.otherPartyAppliesForOrderThatHearingApplicationLapsed ==
+    r.dates.otherPartyLapseApplicationDate.isSome) &&
+  (r.timing.courtOrdersHearingApplicationLapsed ==
+    r.dates.courtOrdersHearingApplicationLapsed) &&
+  (!r.timing.recordCopiesReadyAtApplication ||
+    (r.dates.recordCopiesFiledDate ==
+        some r.dates.registrarAcceptedHearingDateApplication &&
+      r.dates.recordCopiesServedDate ==
+        some r.dates.registrarAcceptedHearingDateApplication)) &&
   (match rule49RecordLapseDeadlineExpiry
       r.dates.registrarAcceptedHearingDateApplication with
-    | none => False
+    | none => false
     | some expiryDate =>
-        (r.timing.recordCopiesFiledWithinFortyDays ↔
-          match r.dates.recordCopiesFiledDate with
-          | some filedDate => gregorianDateOnOrBefore filedDate expiryDate = true
-          | none => False) ∧
-        (r.timing.recordCopiesServedWithinFortyDays ↔
-          match r.dates.recordCopiesServedDate with
-          | some servedDate => gregorianDateOnOrBefore servedDate expiryDate = true
-          | none => False)) ∧
+        (r.timing.recordCopiesFiledWithinFortyDays ==
+          (match r.dates.recordCopiesFiledDate with
+            | some filedDate => gregorianDateOnOrBefore filedDate expiryDate
+            | none => false)) &&
+        (r.timing.recordCopiesServedWithinFortyDays ==
+          (match r.dates.recordCopiesServedDate with
+            | some servedDate => gregorianDateOnOrBefore servedDate expiryDate
+            | none => false))) &&
   (match r.dates.otherPartyLapseApplicationDate with
-    | none => True
+    | none => true
     | some applicationDate =>
-        countSouthAfricanDeadlineDays
+        match countSouthAfricanDeadlineDays
           rule49RecordLapseDeadlineSpecification
-          r.dates.registrarAcceptedHearingDateApplication applicationDate =
-          some r.timing.elapsedCourtDaysSinceRegistrarAcceptedApplication)
+          r.dates.registrarAcceptedHearingDateApplication applicationDate with
+        | none => false
+        | some countedDays =>
+            countedDays == r.timing.elapsedCourtDaysSinceRegistrarAcceptedApplication)
 
 example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
     { timing :=
         { rule49RecordDeliveryTimingValidFixture2026 with
           elapsedCourtDaysSinceRegistrarAcceptedApplication := 42
-          recordCopiesFiledWithinFortyDays := False
-          recordCopiesServedWithinFortyDays := False }
+          recordCopiesFiledWithinFortyDays := false
+          recordCopiesServedWithinFortyDays := false }
       dates :=
         { registrarAcceptedHearingDateApplication :=
             { year := 2026, month := 2, day := 2 }
@@ -44312,17 +44318,17 @@ example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
           otherPartyLapseApplicationDate :=
             some { year := 2026, month := 4, day := 1 }
           courtOrderDate := some { year := 2026, month := 4, day := 2 }
-          courtOrdersHearingApplicationLapsed := true } } := by
+          courtOrdersHearingApplicationLapsed := true } } = true := by
   native_decide
 
 example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
     { timing :=
         { rule49RecordDeliveryTimingValidFixture2026 with
           elapsedCourtDaysSinceRegistrarAcceptedApplication := 0
-          recordCopiesFiledWithinFortyDays := True
-          recordCopiesServedWithinFortyDays := True
-          otherPartyAppliesForOrderThatHearingApplicationLapsed := False
-          courtOrdersHearingApplicationLapsed := False }
+          recordCopiesFiledWithinFortyDays := true
+          recordCopiesServedWithinFortyDays := true
+          otherPartyAppliesForOrderThatHearingApplicationLapsed := false
+          courtOrdersHearingApplicationLapsed := false }
       dates :=
         { registrarAcceptedHearingDateApplication :=
             { year := 2026, month := 2, day := 2 }
@@ -44330,10 +44336,10 @@ example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
           recordCopiesServedDate := some { year := 2026, month := 3, day := 30 }
           otherPartyLapseApplicationDate := none
           courtOrderDate := none
-          courtOrdersHearingApplicationLapsed := false } } := by
+          courtOrdersHearingApplicationLapsed := false } } = true := by
   native_decide
 
-example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
+example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
     { timing :=
         { rule49RecordDeliveryTimingValidFixture2026 with
           elapsedCourtDaysSinceRegistrarAcceptedApplication := 41 }
@@ -44345,17 +44351,17 @@ example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
           otherPartyLapseApplicationDate :=
             some { year := 2026, month := 4, day := 1 }
           courtOrderDate := some { year := 2026, month := 4, day := 2 }
-          courtOrdersHearingApplicationLapsed := true } } := by
+          courtOrdersHearingApplicationLapsed := true } } = false := by
   native_decide
 
-example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
+example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
     { timing :=
         { rule49RecordDeliveryTimingValidFixture2026 with
           elapsedCourtDaysSinceRegistrarAcceptedApplication := 0
-          recordCopiesFiledWithinFortyDays := True
-          recordCopiesServedWithinFortyDays := True
-          otherPartyAppliesForOrderThatHearingApplicationLapsed := False
-          courtOrdersHearingApplicationLapsed := False }
+          recordCopiesFiledWithinFortyDays := true
+          recordCopiesServedWithinFortyDays := true
+          otherPartyAppliesForOrderThatHearingApplicationLapsed := false
+          courtOrdersHearingApplicationLapsed := false }
       dates :=
         { registrarAcceptedHearingDateApplication :=
             { year := 2026, month := 2, day := 2 }
@@ -44363,21 +44369,21 @@ example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
           recordCopiesServedDate := some { year := 2026, month := 3, day := 31 }
           otherPartyLapseApplicationDate := none
           courtOrderDate := none
-          courtOrdersHearingApplicationLapsed := false } } := by
+          courtOrdersHearingApplicationLapsed := false } } = false := by
   native_decide
 
-example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
+example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
     { timing :=
         { rule49RecordDeliveryTimingValidFixture2026 with
-          recordCopiesReadyAtApplication := True
-          threeCopiesFiledAtApplication := True
-          twoCopiesServedAtApplication := True
-          registrarAcceptsApplicationWithoutRecordCopies := False
+          recordCopiesReadyAtApplication := true
+          threeCopiesFiledAtApplication := true
+          twoCopiesServedAtApplication := true
+          registrarAcceptsApplicationWithoutRecordCopies := false
           elapsedCourtDaysSinceRegistrarAcceptedApplication := 0
-          recordCopiesFiledWithinFortyDays := True
-          recordCopiesServedWithinFortyDays := True
-          otherPartyAppliesForOrderThatHearingApplicationLapsed := False
-          courtOrdersHearingApplicationLapsed := False }
+          recordCopiesFiledWithinFortyDays := true
+          recordCopiesServedWithinFortyDays := true
+          otherPartyAppliesForOrderThatHearingApplicationLapsed := false
+          courtOrdersHearingApplicationLapsed := false }
       dates :=
         { registrarAcceptedHearingDateApplication :=
             { year := 2026, month := 2, day := 2 }
@@ -44385,7 +44391,7 @@ example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
           recordCopiesServedDate := some { year := 2026, month := 3, day := 30 }
           otherPartyLapseApplicationDate := none
           courtOrderDate := none
-          courtOrdersHearingApplicationLapsed := false } } := by
+          courtOrdersHearingApplicationLapsed := false } } = false := by
   native_decide
 
 /-! Rule 50(5), (7)(a), (7)(d) and (9): date-linked hearing preparation.
