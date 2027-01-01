@@ -29707,6 +29707,36 @@ def Rule19NoWaiverOfJurisdictionOrIrregularity (n : Rule19NoticeToDefend) : Prop
   (n.noticeOfIntentionToDefendDelivered ∧ n.rightToObjectToJurisdictionOrIrregularityExists) →
     n.jurisdictionOrIrregularityObjectionPreserved
 
+/-- Rule 19(4) keeps jurisdiction and procedural-irregularity rights separate;
+    delivery of the notice does not waive either existing right. -/
+structure Rule19ObjectionPreservationEvidence where
+  noticeDelivered : Bool
+  jurisdictionObjectionRightExists : Bool
+  irregularityOrImproprietyRightExists : Bool
+  jurisdictionObjectionPreserved : Bool
+  irregularityOrImproprietyObjectionPreserved : Bool
+  deriving DecidableEq, Repr
+
+def Rule19ObjectionPreservationValid
+    (o : Rule19ObjectionPreservationEvidence) : Bool :=
+  (!o.noticeDelivered ||
+    (!o.jurisdictionObjectionRightExists || o.jurisdictionObjectionPreserved)) &&
+  (!o.noticeDelivered ||
+    (!o.irregularityOrImproprietyRightExists ||
+      o.irregularityOrImproprietyObjectionPreserved))
+
+theorem rule19_notice_preserves_each_existing_objection_right
+    (o : Rule19ObjectionPreservationEvidence)
+    (h : Rule19ObjectionPreservationValid o = true)
+    (hnotice : o.noticeDelivered = true) :
+    (!o.jurisdictionObjectionRightExists ||
+      o.jurisdictionObjectionPreserved) = true ∧
+    (!o.irregularityOrImproprietyRightExists ||
+      o.irregularityOrImproprietyObjectionPreserved) = true := by
+  simp [Rule19ObjectionPreservationValid, hnotice] at h
+  exact h
+
+
 theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection
     (n : Rule19NoticeToDefend)
     (h : Rule19NoWaiverOfJurisdictionOrIrregularity n)
@@ -29907,6 +29937,30 @@ example : Rule19LateNoticeEventValid
       lateNoticeDelivered := true
       defaultJudgmentAlreadyGranted := false
       plaintiffDefaultApplicationAlreadyLodged := false } = false := by
+  native_decide
+
+example : Rule19ObjectionPreservationValid
+    { noticeDelivered := true
+      jurisdictionObjectionRightExists := true
+      irregularityOrImproprietyRightExists := false
+      jurisdictionObjectionPreserved := true
+      irregularityOrImproprietyObjectionPreserved := false } = true := by
+  native_decide
+
+example : Rule19ObjectionPreservationValid
+    { noticeDelivered := true
+      jurisdictionObjectionRightExists := true
+      irregularityOrImproprietyRightExists := true
+      jurisdictionObjectionPreserved := false
+      irregularityOrImproprietyObjectionPreserved := true } = false := by
+  native_decide
+
+example : Rule19ObjectionPreservationValid
+    { noticeDelivered := true
+      jurisdictionObjectionRightExists := false
+      irregularityOrImproprietyRightExists := true
+      jurisdictionObjectionPreserved := false
+      irregularityOrImproprietyObjectionPreserved := true } = true := by
   native_decide
 
 theorem rule19_late_notice_after_default_application_carries_costs
@@ -32158,6 +32212,7 @@ structure Rule19IntegratedNotice where
   stateDefendant : Rule19StateDefendantClassification
   serviceAddressEvidence : Rule19ServiceAddressEvidence
   lateNoticeEvent : Rule19LateNoticeEvent
+  objectionEvidence : Rule19ObjectionPreservationEvidence
 
 def Rule19IntegratedEvidenceCoherent (n : Rule19IntegratedNotice) : Prop :=
   (n.core.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState ↔
@@ -32185,6 +32240,7 @@ def Rule19IntegratedEvidenceCoherent (n : Rule19IntegratedNotice) : Prop :=
     Rule19LateNoticeCostsEntitled n.lateNoticeEvent = true) ∧
   Rule19ServiceAddressEvidenceValid n.serviceAddressEvidence = true ∧
   Rule19LateNoticeEventValid n.lateNoticeEvent = true
+  Rule19ObjectionPreservationValid n.objectionEvidence = true
 
 def Rule19IntegratedNoticeCoherent
     (n : Rule19IntegratedNotice) : Prop :=
