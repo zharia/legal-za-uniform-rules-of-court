@@ -36,15 +36,14 @@ Added direct mediation-adjusted boundary pairs for all three Rule 25 automatic-b
 
 ## Latest validated code and documentation state — 2 January 2027 (current)
 
-- **Code head:** cf255f60ca686a7f9ed4b83cab69abfe2614a0fc.
-- **Lean:** [run #1709](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53215526738) passed the full eight-module build and unfinished-proof/axiom guard.
-- **Pages/provenance:** [run #3269](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53215554520) passed exact provenance validation at 4,922 declarations.
-- **Audit and browser:** [run #3270](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53215580489) and [run #3271](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53215649415) passed legal-source consistency and browser acceptance.
+- **Code head:** a1ddc815c59a16d0e894f42d532d8cd18397800d.
+- **Lean:** [run #1711](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216441898) passed the full eight-module build and unfinished-proof/axiom guard.
+- **Provenance:** [run #3281](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216470426) passed exact 4,926-declaration provenance.
+- **Documentation/site:** Pages [#3282](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216509644), [#3283](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216515209), [#3284](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216524791) and [#3285](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216531600) passed audit, semantic-register, completion-matrix, milestone-plan and browser acceptance.
 - **M0:** Complete, 7/7 (100%); frozen baseline SHA 914bb71f101d7dbb2520f3195585f140285af9b5.
-- **Rule 69:** reservation dates are endpoint-exclusive; quarter-hour charging rounds positive elapsed minutes upward to 15-minute units and enforces the unopposed four-unit minimum.
-- **Rule 70:** page-count tests cover 249 words plus three/four figures and the First Schedule form exemption.
-- **Rule 26/41A:** source-defined pleading clocks in Rules 8 and 20–26 are inventoried; Rule 25(5) 10/11-day boundaries are tested; Rule41AMediationClockSuspension composes with the underlying pleading and five-day bar-notice clocks. Incomplete suspension-date evidence yields no expiry result.
-- **Quantitative milestones:** M1–M4 0/24, 0/23, 0/23, 0/21 fully accepted Rule units; M5 0/38 forms; M6 0/123 instruments; M7 0/9 Divisions; M8 0/1; M9 0/1. M0 remains 7/7. Supporting implementation indicators are separately enumerated in COMPLETION_MILESTONE_PLAN.md.
+- **Rule 69–70:** endpoint-exclusive reservation dates; quarter-hour and one-hour-minimum charge arithmetic; page-count/figure boundary tests.
+- **Rule 26/41A:** source-defined pleading clocks inventoried; mediation suspension composes with the Rule 26 notice-first route and Rule 25(1)/(4)/(5) automatic-bar routes. Direct mediated boundaries cover 15/16, 10/11 and 10/11 court days. Full-day suspension dates are evidence inputs; no intra-day convention is invented.
+- **Milestone acceptance:** M1–M4 0/24, 0/23, 0/23, 0/21 fully accepted Rule units; M5 0/38 forms; M6 0/123 instruments; M7 0/9 Divisions; M8 0/1; M9 0/1. M0 is 7/7. Supporting implementation indicators are separately enumerated in COMPLETION_MILESTONE_PLAN.md.
 
 ## Latest validated batch — Rules 69–70 and milestone baseline
 
