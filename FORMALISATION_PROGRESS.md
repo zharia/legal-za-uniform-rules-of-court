@@ -26,6 +26,10 @@ The date-aware Rule 41A suspension modifier is now composed with the Rule 26 und
 
 Implementation commit: 4700927978187e71eb6673dcc79d531b4b9aa992. Provenance commit: 657be6c2720050d9a1c48afb3bfe28837dab4f3e. Rule 41A modifier Lean #1706 passed. Mediated-bar Lean #1707 exposed four invalid simp-list entries for a deadline-specification value; the proof lists were narrowed to the reducible predicates in code commit a9bb542c048a2173e13cd38803065405ed123eb3. Lean #1708 exposed a forward reference to the Rule 20 deadline specification in four fixtures; the fixtures now construct the exact Rule 20(1) specification inline in code commit cf255f60ca686a7f9ed4b83ada64827e1a436d77, with line references refreshed in provenance commit ef044d3243f4f6f21fd7f83cab69abfe2614a0fc. Pages #3266 found stale RuleSpecificModels line references after proof-list simplification shortened the code by 16 lines; all affected references were refreshed in commit 910bb1b2b122730ab5d6e32e767752b2ecd3b58c. Lean #1709 passed the full eight-module build and unfinished-proof/axiom guard; Pages #3269–#3271 passed provenance, legal-source consistency, and browser acceptance. Pages #3260 passed the prior provenance validation; #3263–#3265 passed the audit, semantic register and matrix updates.
 
+## 2 January 2027 — Rule 25 automatic bar under Rule 41A suspension
+
+Extended the Rule 41A date-suspension integration to Rule 25(1), (4) and (5) automatic-bar clocks. The model retains the distinction between Rule 25's ipso facto bar and Rule 26's notice-first route; it does not impose the five-day notice on Rule 25. Rule 25(5) ten/eleven-day tests cover the three-day mediation pause. Code commit 4342478a8a4afa684c700920d455b36d4801b41f; provenance commit 77bfc487d511ffca71222795eb3f451874c389fe. Lean #1710 and Pages #3276 are pending.
+
 ## Latest validated code and documentation state — 2 January 2027 (current)
 
 - **Code head:** cf255f60ca686a7f9ed4b83cab69abfe2614a0fc.
