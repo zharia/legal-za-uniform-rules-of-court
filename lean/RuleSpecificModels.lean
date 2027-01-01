@@ -26883,7 +26883,7 @@ theorem rule38a_complete_referral_requires_written_consent_and_referee_consent
     r.partiesConsentToReferral ∧
       r.writtenConsentSignedByAllParties ∧
       r.refereeWrittenConsentProvided :=
-  ⟨h.1.2, h.2.1.1, h.2.2.1.2.2.2⟩
+  ⟨h.1.2, h.2.1.1, h.2.2.1.2.2.2.1⟩
 
 theorem rule38a_no_remuneration_agreement_requires_court_fixing_route
     (r : Rule38ARefereeReferral)
