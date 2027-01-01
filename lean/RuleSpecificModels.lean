@@ -25751,21 +25751,37 @@ structure Rule47ALegalAidSecurity where
   legalAidRenderedByStatutorilyEstablishedBoard : Prop
   securityForOpposingPartyCostsDemanded : Prop
   courtDirectsSecurityDespiteExemption : Prop
+  securityActuallyRequiredOfRecipient : Prop
 
+/-- The statutory exemption applies because legal aid is rendered by a
+    statutorily established board, and persists despite a party's demand unless
+    the court itself directs that security be given. -/
 def Rule47ASecurityExemptionApplies (a : Rule47ALegalAidSecurity) : Prop :=
-  a.legalAidRenderedByStatutorilyEstablishedBoard →
-    (¬ a.securityForOpposingPartyCostsDemanded ∨
-      a.courtDirectsSecurityDespiteExemption)
+  a.legalAidRenderedByStatutorilyEstablishedBoard ∧
+    ¬ a.courtDirectsSecurityDespiteExemption
+
+/-- A demand alone cannot compel an aided person to provide security. A court
+    direction is the express statutory exception and, once made, security is
+    required. -/
+def Rule47ASecurityExemptionCompliant (a : Rule47ALegalAidSecurity) : Prop :=
+  (Rule47ASecurityExemptionApplies a →
+    ¬ a.securityActuallyRequiredOfRecipient) ∧
+  (a.courtDirectsSecurityDespiteExemption →
+    a.securityActuallyRequiredOfRecipient)
 
 theorem rule47a_legal_aid_recipient_not_compelled_to_give_security
     (a : Rule47ALegalAidSecurity)
+    (h : Rule47ASecurityExemptionCompliant a)
+    (hexempt : Rule47ASecurityExemptionApplies a) :
+    ¬ a.securityActuallyRequiredOfRecipient :=
+  h.1 hexempt
+
+theorem rule47a_demand_alone_does_not_displace_legal_aid_exemption
+    (a : Rule47ALegalAidSecurity)
     (h : Rule47ASecurityExemptionApplies a)
-    (haided : a.legalAidRenderedByStatutorilyEstablishedBoard)
-    (hnocourtorder : ¬ a.courtDirectsSecurityDespiteExemption) :
-    ¬ a.securityForOpposingPartyCostsDemanded := by
-  rcases h haided with hexempt | hcourt
-  · exact hexempt
-  · exact False.elim (hnocourtorder hcourt)
+    (_hdemand : a.securityForOpposingPartyCostsDemanded) :
+    ¬ a.courtDirectsSecurityDespiteExemption :=
+  h.2
 
 /-! ## Rule 68A — non-criminal intermediary fees and allowances -/
 
@@ -33189,20 +33205,46 @@ example : ¬ Rule47RegistrarIncreaseAvailable
 example : Rule47ASecurityExemptionApplies
     ({ legalAidRenderedByStatutorilyEstablishedBoard := True
        securityForOpposingPartyCostsDemanded := False
-       courtDirectsSecurityDespiteExemption := False } : Rule47ALegalAidSecurity) := by
+       courtDirectsSecurityDespiteExemption := False
+       securityActuallyRequiredOfRecipient := False } : Rule47ALegalAidSecurity) := by
+  simp [Rule47ASecurityExemptionApplies]
+
+/-- A demand for security is not the court direction that displaces the
+    Rule 47A exemption. -/
+example : Rule47ASecurityExemptionApplies
+    ({ legalAidRenderedByStatutorilyEstablishedBoard := True
+       securityForOpposingPartyCostsDemanded := True
+       courtDirectsSecurityDespiteExemption := False
+       securityActuallyRequiredOfRecipient := False } : Rule47ALegalAidSecurity) := by
   simp [Rule47ASecurityExemptionApplies]
 
 example : ¬ Rule47ASecurityExemptionApplies
     ({ legalAidRenderedByStatutorilyEstablishedBoard := True
        securityForOpposingPartyCostsDemanded := True
-       courtDirectsSecurityDespiteExemption := False } : Rule47ALegalAidSecurity) := by
+       courtDirectsSecurityDespiteExemption := True
+       securityActuallyRequiredOfRecipient := True } : Rule47ALegalAidSecurity) := by
   simp [Rule47ASecurityExemptionApplies]
 
-example : Rule47ASecurityExemptionApplies
+example : Rule47ASecurityExemptionCompliant
     ({ legalAidRenderedByStatutorilyEstablishedBoard := True
        securityForOpposingPartyCostsDemanded := True
-       courtDirectsSecurityDespiteExemption := True } : Rule47ALegalAidSecurity) := by
-  simp [Rule47ASecurityExemptionApplies]
+       courtDirectsSecurityDespiteExemption := False
+       securityActuallyRequiredOfRecipient := False } : Rule47ALegalAidSecurity) := by
+  simp [Rule47ASecurityExemptionCompliant, Rule47ASecurityExemptionApplies]
+
+example : ¬ Rule47ASecurityExemptionCompliant
+    ({ legalAidRenderedByStatutorilyEstablishedBoard := True
+       securityForOpposingPartyCostsDemanded := True
+       courtDirectsSecurityDespiteExemption := False
+       securityActuallyRequiredOfRecipient := True } : Rule47ALegalAidSecurity) := by
+  simp [Rule47ASecurityExemptionCompliant, Rule47ASecurityExemptionApplies]
+
+example : Rule47ASecurityExemptionCompliant
+    ({ legalAidRenderedByStatutorilyEstablishedBoard := True
+       securityForOpposingPartyCostsDemanded := True
+       courtDirectsSecurityDespiteExemption := True
+       securityActuallyRequiredOfRecipient := True } : Rule47ALegalAidSecurity) := by
+  simp [Rule47ASecurityExemptionCompliant, Rule47ASecurityExemptionApplies]
 
 end SouthAfricanUniformRules
 
