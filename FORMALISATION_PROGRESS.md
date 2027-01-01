@@ -5034,3 +5034,8 @@ The integrated eight-module Lean build and unfinished-proof/axiom guard **passed
 - The exact inventory is **4,877 declaration occurrences / 4,875 unique declaration keys / 421 module-section groups / 420 explicitly source-linked groups**, with duplicate provenance rows removed and all line references refreshed against eight modules.
 
 **Validation:** run #1679 validates only the preceding code head. The current changes require a fresh full Lean build and unfinished-proof/axiom guard, then Pages provenance/source/browser validation on the resulting docs commit. Rules49 and 57 remain **Partial**; the version correction does not close every Rule49 clause, amendment source, page-image issue or independent practitioner review.
+
+
+### Provenance-gate correction for the Rule 49 split — 1 January 2027
+
+Pages run #3224 passed JavaScript, Rule/form index, navigation/accessibility, public-guide and interactive-control checks, then failed at the declaration-provenance gate because the two new Rule 49 source-reference lines were plain paths rather than Markdown links. The declaration content itself was not rejected. The references now link directly to the supplied Rule 49 transcription and the repository's GN R.6975/2025 current-version baseline. A superseded empty Rule49(7)(a)/(d) provenance stub was removed; the declarations now have one current or historical source-linked home. Inventory remains 4,877 occurrences / 4,875 unique keys, across 420 groups (419 explicitly source-linked). Lean run #1680 is still pending for the code head; a new Pages run is required against this corrected provenance commit.
