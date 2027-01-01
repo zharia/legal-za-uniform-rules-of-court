@@ -17938,7 +17938,7 @@ theorem rule46a_primary_residence_order_requires_no_alternative_and_relevant_fac
       e.allRelevantFactorsConsidered ∧
       e.executionAgainstPrimaryResidenceWarranted := by
   have hconditions := (h.2.2.2.1 horder)
-  exact (hconditions.resolve_left hprimary)
+  exact hconditions.resolve_left (fun hnotPrimary => hnotPrimary hprimary)
 
 theorem rule46a_registrar_writ_requires_court_execution_order
     (e : Rule46AResidentialExecution)
