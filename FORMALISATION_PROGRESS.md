@@ -5076,3 +5076,18 @@ Rules55–56 remain **Partial**; this batch closes the component-linking gap, no
 ## Rule 56 integrated validation record — 1 January 2027
 
 The integrated Rule56 criminal-service/evidence-extension contract at code head 4e816f7cf53bb464921b9b59fcc5d8f8f471672b passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1683](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53199878217). The complete documentation/provenance update at head fd7c4837538725062343f4d06fd76296d63f08c9 passed Pages [run #3229](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53200162090), including the source, provenance and browser gates. The all-module provenance inventory reconciles exactly at 4,884 occurrences / 4,882 unique keys / 420 groups / 419 source-linked groups. Rules55–56 remain Partial for source/version proof and independent review.
+
+
+## Rule 58 default-remedy correction and Rules 59–61 translation/interpreter integration — 1 January 2027
+
+**Rule58 code head:** `cd580023232e184512fd2fd143fc325c6da81e0a`  
+**Rules59–61 corrected code head:** `dffa28aaa7b54d6f291bbd0dff483150ee52555d`
+
+- **Rule58(5):** corrected the two statutory failure routes. A no-particulars bar requires actual expiry of the stated particulars deadline and due delivery of the interpleader notice and accompanying affidavit; the separate route requires delivered particulars and actual failure to appear in court in support. Positive/negative fixtures distinguish deadline expiry, due service, no/late particulars and post-delivery nonappearance.
+- **Rule59(4)(a):** the prescribed oath/affirmation must state the translator's full name; a negative witness rejects omission.
+- **Rule60(1):** a sworn translation must actually be produced, accompany the document and be certified. The cross-Rule contract requires the certifying translator to satisfy Rule59 admission/enrolment and the document language pair to be within the admitted scope. Negative tests reject no production, unadmitted translator and mismatched language pair.
+- **Rule60(3):** the alternative-translation route remains independent of Rule59 admission where no sworn translation is used; no-sworn-translator and interests-of-justice/expense/inconvenience/delay grounds remain conditional and the court's power remains discretionary.
+- **Rule61(1)–(3):** the integrated service predicate links the not-sufficiently-understood evidence trigger to actual interpreter employment and competent, faithfully sworn interpretation. It retains the Rule61(2) discretionary inquiry gate and Rule61(3) costs allocation, with positive/negative tests for service, competence, no-trigger/no-service, party expense and court-directed allocation.
+- Four new declarations were added to the Rule59–61 provenance group. The refreshed eight-module inventory is 4,888 declarations / 4,886 unique declaration keys / 420 provenance groups / 419 source-linked groups. All existing RuleSpecificModels line references were regenerated (1,070 updated); exact name, multiplicity and line comparison now passes across all eight modules.
+
+**Validation:** Rule58 code head `cd580023232e184512fd2fd143fc325c6da81e0a` passed full eight-module Lean run #1685. Rules59–61 head `dffa28aaa7b54d6f291bbd0dff483150ee52555d` corrected two errors from failed run #1686 (Rule60 projection result and Rule61 comment syntax); corrected full build #1687 is in progress. Pages/provenance/source/browser validation follows this documentation commit. Rules58–61 remain **Partial**.
