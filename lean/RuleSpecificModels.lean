@@ -43951,14 +43951,14 @@ def Rule53ReviewDateTimelineCompliant2026
     match t.oppositionNoticeTrigger,
         t.oppositionTriggerReceiptDate, t.oppositionNoticeDate with
     | some .originalNotice, some triggerDate, some oppositionDate =>
-        gregorianDateStrictlyAfter triggerDate t.noticeOfMotionReceived &&
+        gregorianDateOnOrBefore t.noticeOfMotionReceived triggerDate &&
           rule53DeadlineSatisfied rule53OppositionNoticeDeadlineSpecification
             triggerDate oppositionDate 30 15 &&
           gregorianDateStrictlyAfter oppositionDate triggerDate
     | some .amendedNotice, some triggerDate, some oppositionDate =>
         (match t.applicantAmendmentDate with
           | some amendmentDate =>
-              gregorianDateStrictlyAfter triggerDate amendmentDate &&
+              gregorianDateOnOrBefore amendmentDate triggerDate &&
                 rule53DeadlineSatisfied rule53OppositionNoticeDeadlineSpecification
                   triggerDate oppositionDate 30 15 &&
                 gregorianDateStrictlyAfter oppositionDate triggerDate
