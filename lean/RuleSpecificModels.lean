@@ -17958,14 +17958,28 @@ structure Rule46AHighestBidSaleOrderFacts where
   reportContainsParticipantNamesIdentityNumbersAndContacts : Prop
   reportContainsHighestBidOrOffer : Prop
   reportContainsOtherRelevantFactors : Prop
+  courtReconsidersHowExecutionProceeds : Prop
+  courtOrdersHowExecutionProceedsAfterReconsideration : Prop
   courtConsidersParagraphDReportFactors : Prop
   courtConsidersOtherRelevantFactors : Prop
   courtHasPowerToOrderHighestBidSale : Prop
   courtOrdersPropertySoldToHighestBidder : Prop
 
+/-- Failure to achieve the reserve price triggers a mandatory sheriff report,
+    court reconsideration and an order on how execution is to proceed. The
+    highest-bid sale is a separate discretionary outcome requiring the court
+    to consider that report and any other relevant factor. -/
 def Rule46AHighestBidSaleOrderCompliant
     (s : Rule46AHighestBidSaleOrderFacts) : Prop :=
-  s.courtOrdersPropertySoldToHighestBidder →
+  (s.reservePriceNotAchieved →
+    (s.sheriffReportsWithinFiveDaysOfAuction ∧
+      s.reportContainsAuctionDateTimeAndPlace ∧
+      s.reportContainsParticipantNamesIdentityNumbersAndContacts ∧
+      s.reportContainsHighestBidOrOffer ∧
+      s.reportContainsOtherRelevantFactors ∧
+      s.courtReconsidersHowExecutionProceeds ∧
+      s.courtOrdersHowExecutionProceedsAfterReconsideration)) ∧
+  (s.courtOrdersPropertySoldToHighestBidder →
     (s.reservePriceNotAchieved ∧
       s.sheriffReportsWithinFiveDaysOfAuction ∧
       s.reportContainsAuctionDateTimeAndPlace ∧
@@ -17974,7 +17988,20 @@ def Rule46AHighestBidSaleOrderCompliant
       s.reportContainsOtherRelevantFactors ∧
       s.courtConsidersParagraphDReportFactors ∧
       s.courtConsidersOtherRelevantFactors ∧
-      s.courtHasPowerToOrderHighestBidSale)
+      s.courtHasPowerToOrderHighestBidSale))
+
+theorem rule46a_reserve_failure_requires_reconsideration_and_execution_direction
+    (s : Rule46AHighestBidSaleOrderFacts)
+    (h : Rule46AHighestBidSaleOrderCompliant s)
+    (hfailed : s.reservePriceNotAchieved) :
+    s.sheriffReportsWithinFiveDaysOfAuction ∧
+      s.reportContainsAuctionDateTimeAndPlace ∧
+      s.reportContainsParticipantNamesIdentityNumbersAndContacts ∧
+      s.reportContainsHighestBidOrOffer ∧
+      s.reportContainsOtherRelevantFactors ∧
+      s.courtReconsidersHowExecutionProceeds ∧
+      s.courtOrdersHowExecutionProceedsAfterReconsideration :=
+  (h.1 hfailed)
 
 theorem rule46a_highest_bid_sale_order_requires_report_and_consideration
     (s : Rule46AHighestBidSaleOrderFacts)
@@ -17989,7 +18016,7 @@ theorem rule46a_highest_bid_sale_order_requires_report_and_consideration
       s.courtConsidersParagraphDReportFactors ∧
       s.courtConsidersOtherRelevantFactors ∧
       s.courtHasPowerToOrderHighestBidSale :=
-  h horder
+  h.2 horder
 
 example : Rule46AHighestBidSaleOrderCompliant
     { reservePriceNotAchieved := True
@@ -18000,6 +18027,8 @@ example : Rule46AHighestBidSaleOrderCompliant
       reportContainsOtherRelevantFactors := True
       courtConsidersParagraphDReportFactors := True
       courtConsidersOtherRelevantFactors := True
+      courtReconsidersHowExecutionProceeds := True
+      courtOrdersHowExecutionProceedsAfterReconsideration := True
       courtHasPowerToOrderHighestBidSale := True
       courtOrdersPropertySoldToHighestBidder := True } := by
   simp [Rule46AHighestBidSaleOrderCompliant]
@@ -18013,6 +18042,8 @@ example : ¬ Rule46AHighestBidSaleOrderCompliant
       reportContainsOtherRelevantFactors := True
       courtConsidersParagraphDReportFactors := True
       courtConsidersOtherRelevantFactors := True
+      courtReconsidersHowExecutionProceeds := True
+      courtOrdersHowExecutionProceedsAfterReconsideration := True
       courtHasPowerToOrderHighestBidSale := True
       courtOrdersPropertySoldToHighestBidder := True } := by
   simp [Rule46AHighestBidSaleOrderCompliant]
@@ -18026,6 +18057,8 @@ example : ¬ Rule46AHighestBidSaleOrderCompliant
       reportContainsOtherRelevantFactors := False
       courtConsidersParagraphDReportFactors := True
       courtConsidersOtherRelevantFactors := True
+      courtReconsidersHowExecutionProceeds := True
+      courtOrdersHowExecutionProceedsAfterReconsideration := True
       courtHasPowerToOrderHighestBidSale := True
       courtOrdersPropertySoldToHighestBidder := True } := by
   simp [Rule46AHighestBidSaleOrderCompliant]
@@ -18037,6 +18070,23 @@ example : Rule46AHighestBidSaleOrderCompliant
       reportContainsParticipantNamesIdentityNumbersAndContacts := False
       reportContainsHighestBidOrOffer := False
       reportContainsOtherRelevantFactors := False
+      courtConsidersParagraphDReportFactors := False
+      courtConsidersOtherRelevantFactors := False
+      courtReconsidersHowExecutionProceeds := True
+      courtOrdersHowExecutionProceedsAfterReconsideration := True
+      courtHasPowerToOrderHighestBidSale := True
+      courtOrdersPropertySoldToHighestBidder := False } := by
+  simp [Rule46AHighestBidSaleOrderCompliant]
+
+example : ¬ Rule46AHighestBidSaleOrderCompliant
+    { reservePriceNotAchieved := True
+      sheriffReportsWithinFiveDaysOfAuction := True
+      reportContainsAuctionDateTimeAndPlace := True
+      reportContainsParticipantNamesIdentityNumbersAndContacts := True
+      reportContainsHighestBidOrOffer := True
+      reportContainsOtherRelevantFactors := True
+      courtReconsidersHowExecutionProceeds := False
+      courtOrdersHowExecutionProceedsAfterReconsideration := False
       courtConsidersParagraphDReportFactors := False
       courtConsidersOtherRelevantFactors := False
       courtHasPowerToOrderHighestBidSale := True
@@ -28619,6 +28669,7 @@ example : ¬ Rule40FinancialLodgementCompliant
 
 structure Rule41AMediationProcess2025 where
   partiesAgreeToMediate : Prop
+  mediationActuallyCommenced : Prop
   judgmentAlreadyGiven : Prop
   authorisedJudicialActorDirectsConsideration : Prop
   trialOrOpposedApplicationAlreadyCommenced : Prop
@@ -28775,7 +28826,8 @@ def Rule41AMediationSettlementAndFeesCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
   m.withoutPrejudiceOffersNotDisclosedBeforeJudgment ∧
     (m.settlementReached → m.settlementRule41AppliesMutatisMutandis) ∧
-    (m.partiesAgreeToMediate →
+    (m.mediationActuallyCommenced → m.partiesAgreeToMediate) ∧
+    (m.mediationActuallyCommenced →
       ((m.partiesAgreeOtherwiseOnMediatorFees →
           m.mediatorFeesAllocatedAsAgreed) ∧
         (¬ m.partiesAgreeOtherwiseOnMediatorFees →
@@ -29044,6 +29096,7 @@ example : Rule41AMediationCalendarCompliant
 
 def rule41AMediationDefault : Rule41AMediationProcess2025 :=
   { partiesAgreeToMediate := False
+    mediationActuallyCommenced := False
     judgmentAlreadyGiven := False
     authorisedJudicialActorDirectsConsideration := False
     trialOrOpposedApplicationAlreadyCommenced := False
@@ -29472,6 +29525,7 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
 example : Rule41AMediationSettlementAndFeesCompliant
     ({ rule41AMediationDefault with
        partiesAgreeToMediate := True
+       mediationActuallyCommenced := True
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
        partiesAgreeOtherwiseOnMediatorFees := False
        mediatorFeesSharedEqually := True
@@ -29481,6 +29535,7 @@ example : Rule41AMediationSettlementAndFeesCompliant
 example : Rule41AMediationSettlementAndFeesCompliant
     ({ rule41AMediationDefault with
        partiesAgreeToMediate := True
+       mediationActuallyCommenced := True
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
        partiesAgreeOtherwiseOnMediatorFees := True
        mediatorFeesSharedEqually := False
@@ -29490,6 +29545,7 @@ example : Rule41AMediationSettlementAndFeesCompliant
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
     ({ rule41AMediationDefault with
        partiesAgreeToMediate := True
+       mediationActuallyCommenced := True
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
        partiesAgreeOtherwiseOnMediatorFees := False
        mediatorFeesSharedEqually := False
@@ -29499,6 +29555,7 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
     ({ rule41AMediationDefault with
        partiesAgreeToMediate := True
+       mediationActuallyCommenced := True
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
        partiesAgreeOtherwiseOnMediatorFees := True
        mediatorFeesSharedEqually := False
