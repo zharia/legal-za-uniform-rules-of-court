@@ -32052,6 +32052,36 @@ theorem rule19_court_consent_requires_defendant_application_after_refusal
 structure Rule19IntegratedNotice where
   core : Rule19NoticeToDefend
   electronicConsent : Rule19ElectronicConsentApplication
+  stateDefendant : Rule19StateDefendantClassification
+  serviceAddressEvidence : Rule19ServiceAddressEvidence
+  lateNoticeEvent : Rule19LateNoticeEvent
+
+def Rule19IntegratedEvidenceCoherent (n : Rule19IntegratedNotice) : Prop :=
+  (n.core.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState ↔
+    Rule19StateDefendantCovered n.stateDefendant = true) ∧
+  (n.core.fullResidentialOrBusinessAddressProvided ↔
+    n.serviceAddressEvidence.fullResidentialOrBusinessAddressProvided = true) ∧
+  (n.core.postalAddressProvided ↔
+    n.serviceAddressEvidence.postalAddressProvided = true) ∧
+  (n.core.registrarAddressWithinTwentyFiveKilometresProvided ↔
+    n.serviceAddressEvidence.registrarAddressWithinTwentyFiveKilometres = true) ∧
+  (n.core.registrarAddressNotPostOfficeBoxOrPosteRestante ↔
+    n.serviceAddressEvidence.registrarAddressNotPostOfficeBoxOrPosteRestante = true) ∧
+  (n.core.emailAddressProvidedIfAvailable ↔
+    (!n.serviceAddressEvidence.emailAddressAvailable ||
+      n.serviceAddressEvidence.emailAddressProvided) = true) ∧
+  (n.core.facsimileAddressProvidedIfAvailable ↔
+    (!n.serviceAddressEvidence.facsimileAddressAvailable ||
+      n.serviceAddressEvidence.facsimileAddressProvided) = true) ∧
+  (n.core.lateNoticeDeliveredBeforeDefaultJudgment ↔
+    (n.lateNoticeEvent.lateNoticeDelivered &&
+      !n.lateNoticeEvent.defaultJudgmentAlreadyGranted) = true) ∧
+  (n.core.plaintiffAppliedForDefaultJudgmentBeforeLateNotice ↔
+    n.lateNoticeEvent.plaintiffDefaultApplicationAlreadyLodged = true) ∧
+  (n.core.plaintiffCostsOfLateNoticePayable ↔
+    Rule19LateNoticeCostsEntitled n.lateNoticeEvent = true) ∧
+  Rule19ServiceAddressEvidenceValid n.serviceAddressEvidence = true ∧
+  Rule19LateNoticeEventValid n.lateNoticeEvent = true
 
 def Rule19IntegratedNoticeCoherent
     (n : Rule19IntegratedNotice) : Prop :=
@@ -32070,7 +32100,8 @@ def ValidRule19IntegratedNotice (n : Rule19IntegratedNotice) : Prop :=
   Rule19LateNoticeAndCosts n.core ∧
   Rule19NoWaiverOfJurisdictionOrIrregularity n.core ∧
   Rule19ElectronicConsentApplicationValid n.electronicConsent ∧
-  Rule19IntegratedNoticeCoherent n
+  Rule19IntegratedNoticeCoherent n ∧
+  Rule19IntegratedEvidenceCoherent n
 
 theorem rule19_integrated_notice_preserves_deadline_service_and_consent_obligations
     (n : Rule19IntegratedNotice)
@@ -32082,7 +32113,13 @@ theorem rule19_integrated_notice_preserves_deadline_service_and_consent_obligati
     Rule19LateNoticeAndCosts n.core ∧
     Rule19NoWaiverOfJurisdictionOrIrregularity n.core ∧
     Rule19ElectronicConsentApplicationValid n.electronicConsent ∧
-    Rule19IntegratedNoticeCoherent n := h
+    Rule19IntegratedNoticeCoherent n := h.1
+
+theorem rule19_integrated_notice_preserves_typed_service_state_and_late_notice_evidence
+    (n : Rule19IntegratedNotice)
+    (h : ValidRule19IntegratedNotice n) :
+    Rule19IntegratedEvidenceCoherent n :=
+  h.2
 
 example (s : Rule19ElectronicConsentApplication)
     (h : Rule19ElectronicConsentApplicationValid s)
