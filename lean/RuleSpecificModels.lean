@@ -37497,7 +37497,7 @@ def Rule32HearingOutcomeCompliant
       o.judgmentAgainstDefendantNotEntitled)) ∧
   (o.defendantEntitledToDefendPartOfClaim →
     (o.leaveGrantedForPartOfClaim ∧
-      (o.judgmentEnteredForBalance → o.balancePaidToPlaintiff))) ∧
+      (o.balancePaidToPlaintiff ∨ o.judgmentEnteredForBalance))) ∧
   (o.courtGrantsLeaveToDefend →
     o.leaveGrantedUnconditionallyOrOnTerms)
 
@@ -37530,6 +37530,10 @@ def Rule32IntegratedCostsOrderCompliant (c : Rule32CostsFacts) : Prop :=
   (c.courtStaysActionUntilPlaintiffPaysDefendantCosts →
     (c.summaryJudgmentApplicationMadeOutsideEligibleClaimTerms ∨
       c.plaintiffKnewDefenceEntitledDefendantToLeave)) ∧
+  (c.thoseCostsTaxedAttorneyAndClient →
+    (c.courtStaysActionUntilPlaintiffPaysDefendantCosts ∧
+      (c.summaryJudgmentApplicationMadeOutsideEligibleClaimTerms ∨
+        c.plaintiffKnewDefenceEntitledDefendantToLeave))) ∧
   (c.plaintiffCostsTaxedAttorneyAndClientAfterTrial →
     (c.summaryJudgmentRefused ∧
       c.plaintiffSubstantiallySucceedsAtTrial ∧
@@ -37550,7 +37554,7 @@ theorem rule32_attorney_client_costs_after_trial_require_unreasonable_defence
     c.summaryJudgmentRefused ∧
       c.plaintiffSubstantiallySucceedsAtTrial ∧
       c.courtFindsDefenceUnreasonable :=
-  h.2 hcosts
+  h.2.2 hcosts
 
 
 
@@ -40599,6 +40603,227 @@ example : ¬ Rule34AOrderFullyPermitted
   simp [Rule34AOrderFullyPermitted, Rule34AApplicationPermitted,
     Rule34AApplicationEvidenceCompliant, Rule34AInterimPaymentOrderPermitted,
     rule34aInterimPaymentEligibleFixture]
+
+
+
+
+
+/-! ## Rule 31(5)(d)–(e): reconsideration and registrar-cost routes -/
+
+/-- Rule 31(5)(e) fixes the ordinary scale by claim value, but leaves the
+    taxation/court-decision exceptions to be determined outside this subrule.
+    No Rule 70 calculation is imported by this disposition. -/
+inductive Rule31RegistrarCostsDisposition
+  | magistratesCourtTableA
+  | rule70SectionBItemsOneAndTwo
+  | taxationOrCourtDecisionNotSpecifiedByRule31
+  deriving DecidableEq, Repr
+
+structure Rule31RegistrarCostsFacts where
+  claimValueExcludingConsentWithinMagistratesCourtJurisdiction : Prop
+  applicationRequiresCostsToBeTaxed : Prop
+  registrarRequiresCourtDecisionOnCosts : Prop
+  sheriffFeesIncluded : Prop
+  disposition : Rule31RegistrarCostsDisposition
+
+def Rule31RegistrarCostsCompliant
+    (c : Rule31RegistrarCostsFacts) : Prop :=
+  (c.claimValueExcludingConsentWithinMagistratesCourtJurisdiction →
+    (c.disposition = .magistratesCourtTableA ∧ c.sheriffFeesIncluded)) ∧
+  (¬ c.claimValueExcludingConsentWithinMagistratesCourtJurisdiction →
+    (((c.applicationRequiresCostsToBeTaxed ∨
+        c.registrarRequiresCourtDecisionOnCosts) →
+        c.disposition = .taxationOrCourtDecisionNotSpecifiedByRule31) ∧
+      (¬ c.applicationRequiresCostsToBeTaxed ∧
+        ¬ c.registrarRequiresCourtDecisionOnCosts →
+        (c.disposition = .rule70SectionBItemsOneAndTwo ∧
+          c.sheriffFeesIncluded))))
+
+theorem rule31_registrar_cost_scale_uses_claim_value_excluding_consent
+    (c : Rule31RegistrarCostsFacts)
+    (h : Rule31RegistrarCostsCompliant c)
+    (hwithin : c.claimValueExcludingConsentWithinMagistratesCourtJurisdiction) :
+    c.disposition = .magistratesCourtTableA ∧ c.sheriffFeesIncluded :=
+  h.1 hwithin
+
+theorem rule31_registrar_cost_exception_is_not_filled_by_rule31
+    (c : Rule31RegistrarCostsFacts)
+    (h : Rule31RegistrarCostsCompliant c)
+    (houtside : ¬ c.claimValueExcludingConsentWithinMagistratesCourtJurisdiction)
+    (hexception : c.applicationRequiresCostsToBeTaxed ∨
+      c.registrarRequiresCourtDecisionOnCosts) :
+    c.disposition = .taxationOrCourtDecisionNotSpecifiedByRule31 :=
+  (h.2 houtside).1 hexception
+
+/-- Reconsideration is available to a dissatisfied party within 20 days after
+    acquiring knowledge of either a registrar judgment or direction. This
+    period is not silently converted into court days here. -/
+structure Rule31RegistrarReconsiderationFacts where
+  registrarJudgmentOrDirectionGiven : Prop
+  partyDissatisfied : Prop
+  partyAcquiredKnowledge : Prop
+  daysAfterKnowledge : Nat
+  matterSetDownForCourtReconsideration : Prop
+
+def Rule31RegistrarReconsiderationPermitted
+    (r : Rule31RegistrarReconsiderationFacts) : Prop :=
+  r.registrarJudgmentOrDirectionGiven ∧
+    r.partyDissatisfied ∧ r.partyAcquiredKnowledge ∧
+    r.daysAfterKnowledge ≤ 20 ∧
+    r.matterSetDownForCourtReconsideration
+
+theorem rule31_registrar_reconsideration_requires_dissatisfaction_and_20_day_setdown
+    (r : Rule31RegistrarReconsiderationFacts)
+    (h : Rule31RegistrarReconsiderationPermitted r) :
+    r.partyDissatisfied ∧ r.daysAfterKnowledge ≤ 20 ∧
+      r.matterSetDownForCourtReconsideration :=
+  ⟨h.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+
+/-! ## Rule 32(6) and (9): split disposition and conditional costs -/
+
+theorem rule32_partial_defence_requires_leave_and_balance_disposition
+    (o : Rule32HearingOutcomeFacts)
+    (h : Rule32HearingOutcomeCompliant o)
+    (hpartial : o.defendantEntitledToDefendPartOfClaim) :
+    o.leaveGrantedForPartOfClaim ∧
+      (o.balancePaidToPlaintiff ∨ o.judgmentEnteredForBalance) :=
+  (h.2.2.2.1 hpartial)
+
+theorem rule32_mixed_and_partial_defence_requires_both_orders
+    (o : Rule32HearingOutcomeFacts)
+    (h : Rule32HearingOutcomeCompliant o)
+    (hmixed : o.multipleDefendantsWithDifferentEntitlement)
+    (hpartial : o.defendantEntitledToDefendPartOfClaim) :
+    (o.leaveGrantedToEntitledDefendant ∧
+      o.judgmentAgainstDefendantNotEntitled) ∧
+    (o.leaveGrantedForPartOfClaim ∧
+      (o.balancePaidToPlaintiff ∨ o.judgmentEnteredForBalance)) :=
+  ⟨h.2.2.1 hmixed, h.2.2.2.1 hpartial⟩
+
+theorem rule32_attorney_client_costs_require_stay_and_rule32_9a_ground
+    (c : Rule32CostsFacts)
+    (h : Rule32IntegratedCostsOrderCompliant c)
+    (hcosts : c.thoseCostsTaxedAttorneyAndClient) :
+    c.courtStaysActionUntilPlaintiffPaysDefendantCosts ∧
+      (c.summaryJudgmentApplicationMadeOutsideEligibleClaimTerms ∨
+        c.plaintiffKnewDefenceEntitledDefendantToLeave) :=
+  h.2.1 hcosts
+
+
+/-! Rule 31(5)(d)–(e) and Rule 32(6), (9): adversarial regressions. -/
+
+example : Rule31RegistrarReconsiderationPermitted
+    { registrarJudgmentOrDirectionGiven := True
+      partyDissatisfied := True
+      partyAcquiredKnowledge := True
+      daysAfterKnowledge := 20
+      matterSetDownForCourtReconsideration := True } := by
+  simp [Rule31RegistrarReconsiderationPermitted]
+
+example : ¬ Rule31RegistrarReconsiderationPermitted
+    { registrarJudgmentOrDirectionGiven := True
+      partyDissatisfied := True
+      partyAcquiredKnowledge := True
+      daysAfterKnowledge := 21
+      matterSetDownForCourtReconsideration := True } := by
+  simp [Rule31RegistrarReconsiderationPermitted]
+
+example : ¬ Rule31RegistrarReconsiderationPermitted
+    { registrarJudgmentOrDirectionGiven := True
+      partyDissatisfied := False
+      partyAcquiredKnowledge := True
+      daysAfterKnowledge := 10
+      matterSetDownForCourtReconsideration := True } := by
+  simp [Rule31RegistrarReconsiderationPermitted]
+
+example : Rule31RegistrarCostsCompliant
+    { claimValueExcludingConsentWithinMagistratesCourtJurisdiction := True
+      applicationRequiresCostsToBeTaxed := True
+      registrarRequiresCourtDecisionOnCosts := False
+      sheriffFeesIncluded := True
+      disposition := .magistratesCourtTableA } := by
+  simp [Rule31RegistrarCostsCompliant]
+
+example : Rule31RegistrarCostsCompliant
+    { claimValueExcludingConsentWithinMagistratesCourtJurisdiction := False
+      applicationRequiresCostsToBeTaxed := False
+      registrarRequiresCourtDecisionOnCosts := False
+      sheriffFeesIncluded := True
+      disposition := .rule70SectionBItemsOneAndTwo } := by
+  simp [Rule31RegistrarCostsCompliant]
+
+example : Rule31RegistrarCostsCompliant
+    { claimValueExcludingConsentWithinMagistratesCourtJurisdiction := False
+      applicationRequiresCostsToBeTaxed := True
+      registrarRequiresCourtDecisionOnCosts := False
+      sheriffFeesIncluded := False
+      disposition := .taxationOrCourtDecisionNotSpecifiedByRule31 } := by
+  simp [Rule31RegistrarCostsCompliant]
+
+example : ¬ Rule31RegistrarCostsCompliant
+    { claimValueExcludingConsentWithinMagistratesCourtJurisdiction := False
+      applicationRequiresCostsToBeTaxed := False
+      registrarRequiresCourtDecisionOnCosts := False
+      sheriffFeesIncluded := False
+      disposition := .rule70SectionBItemsOneAndTwo } := by
+  simp [Rule31RegistrarCostsCompliant]
+
+example : Rule32HearingOutcomeCompliant
+    { defendantEstablishedSecurityOrBonaFideDefence := False
+      courtGrantsLeaveToDefend := False
+      actionProceedsAsIfNoSummaryJudgmentApplication := False
+      summaryJudgmentEntered := False
+      multipleDefendantsWithDifferentEntitlement := False
+      leaveGrantedToEntitledDefendant := False
+      judgmentAgainstDefendantNotEntitled := False
+      defendantEntitledToDefendPartOfClaim := True
+      leaveGrantedForPartOfClaim := True
+      judgmentEnteredForBalance := True
+      balancePaidToPlaintiff := False
+      leaveGrantedUnconditionallyOrOnTerms := False } := by
+  simp [Rule32HearingOutcomeCompliant]
+
+example : Rule32HearingOutcomeCompliant
+    { defendantEstablishedSecurityOrBonaFideDefence := False
+      courtGrantsLeaveToDefend := False
+      actionProceedsAsIfNoSummaryJudgmentApplication := False
+      summaryJudgmentEntered := False
+      multipleDefendantsWithDifferentEntitlement := False
+      leaveGrantedToEntitledDefendant := False
+      judgmentAgainstDefendantNotEntitled := False
+      defendantEntitledToDefendPartOfClaim := True
+      leaveGrantedForPartOfClaim := True
+      judgmentEnteredForBalance := False
+      balancePaidToPlaintiff := True
+      leaveGrantedUnconditionallyOrOnTerms := False } := by
+  simp [Rule32HearingOutcomeCompliant]
+
+example : ¬ Rule32HearingOutcomeCompliant
+    { defendantEstablishedSecurityOrBonaFideDefence := False
+      courtGrantsLeaveToDefend := False
+      actionProceedsAsIfNoSummaryJudgmentApplication := False
+      summaryJudgmentEntered := False
+      multipleDefendantsWithDifferentEntitlement := False
+      leaveGrantedToEntitledDefendant := False
+      judgmentAgainstDefendantNotEntitled := False
+      defendantEntitledToDefendPartOfClaim := True
+      leaveGrantedForPartOfClaim := True
+      judgmentEnteredForBalance := False
+      balancePaidToPlaintiff := False
+      leaveGrantedUnconditionallyOrOnTerms := False } := by
+  simp [Rule32HearingOutcomeCompliant]
+
+example : ¬ Rule32IntegratedCostsOrderCompliant
+    { summaryJudgmentApplicationMadeOutsideEligibleClaimTerms := True
+      plaintiffKnewDefenceEntitledDefendantToLeave := False
+      courtStaysActionUntilPlaintiffPaysDefendantCosts := False
+      thoseCostsTaxedAttorneyAndClient := True
+      summaryJudgmentRefused := False
+      plaintiffSubstantiallySucceedsAtTrial := False
+      courtFindsDefenceUnreasonable := False
+      plaintiffCostsTaxedAttorneyAndClientAfterTrial := False } := by
+  simp [Rule32IntegratedCostsOrderCompliant]
 
 
 end SouthAfricanUniformRules

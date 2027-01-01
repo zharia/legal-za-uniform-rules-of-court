@@ -5260,4 +5260,52 @@ example : ¬ ValidRule33SpecialCaseHearing
       factsAndDocumentsTreatedAsIfProvedAtTrial := False } := by
   simp [ValidRule33SpecialCaseHearing]
 
+
+
+
+/-! ## Rule 33(2)(b): the selected set-down procedure must be convenient -/
+
+inductive Rule33SpecialCaseSetDownProcedure
+  | trial
+  | opposedApplication
+  deriving DecidableEq, Repr
+
+structure Rule33SpecialCaseSetDownChoice where
+  trialProcedureConvenient : Prop
+  opposedApplicationProcedureConvenient : Prop
+  selectedProcedure : Rule33SpecialCaseSetDownProcedure
+
+def Rule33SpecialCaseSetDownChoiceCompliant
+    (s : Rule33SpecialCaseSetDownChoice) : Prop :=
+  match s.selectedProcedure with
+  | .trial => s.trialProcedureConvenient
+  | .opposedApplication => s.opposedApplicationProcedureConvenient
+
+theorem rule33_selected_setdown_procedure_must_be_convenient
+    (s : Rule33SpecialCaseSetDownChoice)
+    (h : Rule33SpecialCaseSetDownChoiceCompliant s) :
+    match s.selectedProcedure with
+    | .trial => s.trialProcedureConvenient
+    | .opposedApplication => s.opposedApplicationProcedureConvenient :=
+  h
+
+example : Rule33SpecialCaseSetDownChoiceCompliant
+    { trialProcedureConvenient := True
+      opposedApplicationProcedureConvenient := False
+      selectedProcedure := .trial } := by
+  simp [Rule33SpecialCaseSetDownChoiceCompliant]
+
+example : Rule33SpecialCaseSetDownChoiceCompliant
+    { trialProcedureConvenient := False
+      opposedApplicationProcedureConvenient := True
+      selectedProcedure := .opposedApplication } := by
+  simp [Rule33SpecialCaseSetDownChoiceCompliant]
+
+example : ¬ Rule33SpecialCaseSetDownChoiceCompliant
+    { trialProcedureConvenient := False
+      opposedApplicationProcedureConvenient := True
+      selectedProcedure := .trial } := by
+  simp [Rule33SpecialCaseSetDownChoiceCompliant]
+
+
 end SouthAfricanUniformRules
