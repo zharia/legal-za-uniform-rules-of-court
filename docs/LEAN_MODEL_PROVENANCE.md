@@ -308,6 +308,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem amendment_instrument_chronology_includes_july_2026_rule54 (L2234)
 **Rule/source references:** [123-instrument amendment impact map](AMENDMENT_IMPACT_MAP.md)
 ### lean/ProceduralFramework.lean — Rule 1 — operative definitions
+**Rule/source references:** [Rule 1, Uniform Rules of Court, source transcription lines 310–357](../Uniform-Rules-of-Court.md#L310-L357); current day-unit and court-day calculations are also enforced by the deadline engine.
 **Declarations:** 6  
 - structure Rule1DefinitionFacts (L384)
 - def Rule1DefinitionsCompliant (L402)
@@ -315,9 +316,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule1_party_definition_includes_attorney_as_context_requires (L427)
 - theorem rule1_registrar_includes_assistant_registrar (L434)
 - theorem rule1_court_day_excludes_weekends_and_public_holidays (L441)
-**Rule/source references:** [Rule 1, Uniform Rules of Court, source transcription lines 310–357](../Uniform-Rules-of-Court.md#L310-L357); current day-unit and court-day calculations are also enforced by the deadline engine.
 **Proof boundary:** records the baseline definition set for action, application, legal practitioners, combined summons, civil court, deliver, judge, Master, mutatis mutandis, party, registrar, sheriff and court day. The GN R.6504/2025 class-action overlay is modelled separately. Full definition/version reconciliation for all later amendments remains open.
 ### lean/ProceduralFramework.lean — Rule 1 — typed executable definition semantics
+**Rule/source references:** [Rule 1, supplied consolidation lines 310–357](../Uniform-Rules-of-Court.md#L310-L357).
 **Declarations:** 7  
 - inductive Rule1ReferencedInstrument (L2246)
 - inductive Rule1ProceedingInitiation (L2253)
@@ -326,10 +327,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule1SemanticDefinitionFacts (L2276)
 - def Rule1SemanticDefinitionsCompliant (L2304)
 - def rule1SemanticDefinitionFixture (L2337)
-**Rule/source references:** [Rule 1, supplied consolidation lines 310–357](../Uniform-Rules-of-Court.md#L310-L357).
 **Proof boundary:** classifies action and application commencement routes; represents the exact referenced instrument identities without importing the substantive contents of those Acts; checks advocate/attorney legal-practitioner, admission, enrolment and Legal Practice Act reference conditions; tests the combined-summons annexure/Rule 17(2) conditions; models civil High Court/section 6 reference, both limbs of “deliver”, judge sitting outside open court, Master/Administration of Estates Act reference, necessary changes for mutatis mutandis, attorney inclusion only where context requires, registrar/assistant registrar, all sheriff appointment categories named in Rule 1, and exclusion of Saturdays, Sundays and public holidays from day-based periods. Twelve positive/negative witnesses test these boundaries. External statutory contents are opaque references only; the sole source for these definitions is the supplied Rule 1 text in Uniform-Rules-of-Court.md. This augments, rather than silently replaces, the earlier source checklist model.
 
 ### lean/RuleSpecificModels.lean — Rule 53 — 2026 decision-maker and record access
+**Rule/source references:** [Rule 53, GN R.6975/2025, GG 53897, pp. 38–39](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025)
 **Declarations:** 15  
 - inductive Rule53ReviewDecisionMaker2026 (L5317)
 - theorem rule53_review_notice_must_be_served_on_decisionmaker_and_affected_parties (L5381)
@@ -346,8 +347,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule51_current_section309c_notice_requires_both_recipients (L24266)
 - theorem rule51_current_shorter_section309c_notice_requires_both_agreements (L24275)
 - def rule51CurrentCompliantFixture (L33439)
-**Rule/source references:** [Rule 53, GN R.6975/2025, GG 53897, pp. 38–39](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025)
 ### lean/RuleSpecificModels.lean — Rule 53(2), (4)–(7) — review procedure
+**Rule/source references:** [Rule 53, source line 5255](../Uniform-Rules-of-Court.md#L5255); [Rule 6, current replying-affidavit and set-down provisions](../Uniform-Rules-of-Court.md#L792)
 **Declarations:** 11  
 - inductive Rule53OppositionNoticeTrigger (L5666)
 - structure Rule53ReviewProcedure2026 (L5711)
@@ -360,8 +361,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule53OppositionNoticeDeadlineSpecification (L5809)
 - def rule53OppositionAffidavitDeadlineSpecification (L5813)
 - def rule53ReplyAffidavitDeadlineSpecification (L5817)
-**Rule/source references:** [Rule 53, source line 5255](../Uniform-Rules-of-Court.md#L5255); [Rule 6, current replying-affidavit and set-down provisions](../Uniform-Rules-of-Court.md#L792)
 ### lean/RuleSpecificModels.lean — Rule 53 deadline arithmetic and regressions
+**Rule/source references:** [Rule 53(1)(b), (4)–(6)](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025); [Rule 1 deadline computation](../Uniform-Rules-of-Court.md#L310)
 **Declarations:** 8  
 - def rule53ApplicantAmendmentExpiry (L5821)
 - def rule53OppositionNoticeExpiry (L5825)
@@ -371,14 +372,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule53_opposition_notice_counts_fifteen_court_days_across_easter (L5890)
 - theorem rule53_opposition_affidavit_counts_thirty_court_days_after_amendment_window (L5894)
 - theorem rule53_reply_affidavit_counts_ten_court_days (L5898)
-**Rule/source references:** [Rule 53(1)(b), (4)–(6)](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025); [Rule 1 deadline computation](../Uniform-Rules-of-Court.md#L310)
 ### lean/RuleSpecificModels.lean — Rule 53(1) — scope and show-cause notice
+**Rule/source references:** [Rule 53(1), GN R.6975/2025, GG 53897, pp. 38–39](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025)
 **Declarations:** 3  
 - structure Rule53ReviewNoticeScope2026 (L5629)
 - def ValidRule53ReviewNoticeScope2026 (L5639)
 - theorem rule53_subrule1_saving_clause_and_show_cause_relief (L5648)
-**Rule/source references:** [Rule 53(1), GN R.6975/2025, GG 53897, pp. 38–39](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025)
 ### lean/RuleSpecificModels.lean — Rule 6 set-down routes imported by Rule 53(7)
+**Rule/source references:** [Rule 6(5)(c), (f)](../Uniform-Rules-of-Court.md#L792); [Rule 53(7)](../Uniform-Rules-of-Court.md#L5255)
 **Declarations:** 7  
 - inductive Rule6SetDownRoute2026 (L5674)
 - structure Rule6SetDownProcedure2026 (L5681)
@@ -387,8 +388,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule6_march10_precedes_march24 (L10479)
 - theorem rule6_march24_is_on_opposition_deadline (L10485)
 - theorem rule6_march25_is_after_march24_deadline (L10491)
-**Rule/source references:** [Rule 6(5)(c), (f)](../Uniform-Rules-of-Court.md#L792); [Rule 53(7)](../Uniform-Rules-of-Court.md#L5255)
 ### lean/RuleSpecificModels.lean — Rule 53 positive and negative deadline boundary tests
+**Rule/source references:** [Rule 53(4)–(6), GN R.6975/2025](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025); [Rule 1 deadline computation](../Uniform-Rules-of-Court.md#L310)
 **Declarations:** 9  
 - def rule53DeadlineSatisfied (L5839)
 - theorem rule53_amendment_deadline_accepts_tenth_court_day (L5846)
@@ -399,8 +400,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule53_opposition_affidavit_rejects_thirty_first_court_day (L5871)
 - theorem rule53_reply_affidavit_accepts_tenth_court_day (L5876)
 - theorem rule53_reply_affidavit_rejects_eleventh_court_day (L5881)
-**Rule/source references:** [Rule 53(4)–(6), GN R.6975/2025](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025); [Rule 1 deadline computation](../Uniform-Rules-of-Court.md#L310)
 ### lean/RuleSpecificModels.lean — Rule 7 — authority to act
+**Rule/source references:** [Rule 7, source line 1019](../Uniform-Rules-of-Court.md#L1019)
 **Declarations:** 14  
 - structure AuthorityChallenge (L16)
 - def ValidAuthorityChallenge (L23)
@@ -416,8 +417,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidPowerOfAttorneyExecution (L87)
 - structure StateAttorneyPowerException (L96)
 - def ValidStateAttorneyPowerException (L101)
-**Rule/source references:** [Rule 7, source line 1019](../Uniform-Rules-of-Court.md#L1019)
 ### lean/RuleSpecificModels.lean — Rule 10 — joinder
+**Rule/source references:** [Rule 10, Uniform Rules of Court, source transcription lines 1135–1191](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1135-L1191).
 **Declarations:** 10  
 - structure PlaintiffJoinder (L110)
 - def ValidPlaintiffJoinder (L115)
@@ -429,9 +430,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule10SeparateTrialsAreDiscretionary (L7383)
 - theorem rule10_plaintiff_joinder_requires_entitlement_and_common_question (L7386)
 - theorem rule10_defendant_joinder_requires_common_question (L7392)
-**Rule/source references:** [Rule 10, Uniform Rules of Court, source transcription lines 1135–1191](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1135-L1191).
 **Proof boundary:** models plaintiff and defendant common-question joinder, conditional plaintiff joinder and separate-trial discretion. Full costs discretion and conditional joinder mechanics need further proof.
 ### lean/RuleSpecificModels.lean — Rule 15 — change of parties
+**Rule/source references:** [Rule 15, Uniform Rules of Court, source transcription lines 1406–1443](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1406-L1443).
 **Declarations:** 13  
 - inductive PartyStatusEvent (L126)
 - def StatusEventAloneTerminates (L133)
@@ -446,9 +447,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule15_status_change_does_not_terminate_unless_cause_extinguished (L6746)
 - theorem rule15_addition_after_opposed_hearing_requires_leave (L6751)
 - theorem rule15_substitution_review_is_limited_to_twenty_days (L6757)
-**Rule/source references:** [Rule 15, Uniform Rules of Court, source transcription lines 1406–1443](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1406-L1443).
 **Proof boundary:** supplements the existing Rule 15(1) status-event theorem with substitution, notice recipients, post-hearing leave, sheriff service, document-copy requirements, representative succession and the 20-day review period. It does not resolve disputed cause-extinguishment or remedial discretion.
 ### lean/RuleSpecificModels.lean — Rules 17–18 — summons and pleadings
+**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 18, source line 1634](../Uniform-Rules-of-Court.md#L1634)
 **Declarations:** 6  
 - structure CombinedSummonsResponse (L143)
 - def ValidCombinedSummonsResponse (L149)
@@ -456,8 +457,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure PleadingContent (L162)
 - def ValidPleadingContent (L166)
 - theorem valid_pleading_states_material_facts (L170)
-**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560); [Rule 18, source line 1634](../Uniform-Rules-of-Court.md#L1634)
 ### lean/RuleSpecificModels.lean — Rules 26–27 — bar, extension and condonation
+**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 27, source line 1984](../Uniform-Rules-of-Court.md#L1984)
 **Declarations:** 6  
 - structure BarNotice (L177)
 - def PartyIsBarred (L184)
@@ -465,8 +466,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure ExtensionOrCondonation (L193)
 - def ValidExtensionOrCondonation (L198)
 - theorem rule27_relief_requires_good_cause (L201)
-**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970); [Rule 27, source line 1984](../Uniform-Rules-of-Court.md#L1984)
 ### lean/RuleSpecificModels.lean — Rules 30 and 30A — irregularity and non-compliance
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 **Declarations:** 6  
 - structure IrregularStepChallenge (L207)
 - def ValidIrregularStepChallenge (L213)
@@ -474,8 +475,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure NonComplianceNotice (L223)
 - def ValidNonComplianceNotice (L228)
 - theorem rule30A_requires_ten_day_notice (L231)
-**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 ### lean/RuleSpecificModels.lean — Rule 35 — discovery
+**Rule/source references:** [Rule 35, source line 2556](../Uniform-Rules-of-Court.md#L2556)
 **Declarations:** 40  
 - structure DiscoveryDemand (L237)
 - def ValidDiscoveryDemand (L247)
@@ -517,8 +518,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule35FormerPossessionLocation (L27992)
 - structure Rule35CourtProductionDisposition (L27998)
 - def ValidRule35CourtProductionDisposition (L28003)
-**Rule/source references:** [Rule 35, source line 2556](../Uniform-Rules-of-Court.md#L2556)
 ### lean/RuleSpecificModels.lean — Rule 36 — inspections, examinations and expert testimony
+**Rule/source references:** [Rule 36, Uniform Rules of Court, source transcription lines 2725–2906](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2725-L2906).
 **Declarations:** 45  
 - structure MedicalExaminationObjection (L504)
 - def ValidMedicalExaminationObjection (L517)
@@ -565,9 +566,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule36PlanOrPhotographNonAdmission (L28117)
 - structure Rule36MedicalRecordCopyDuty (L28124)
 - def ValidRule36MedicalRecordCopyDuty (L28131)
-**Rule/source references:** [Rule 36, Uniform Rules of Court, source transcription lines 2725–2906](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2725-L2906).
 **Proof boundary:** captures medical examination eligibility/notice/expense/objection, deemed agreement, medical records, examination reports, expert notice and summary deadlines, joint-expert minute, and plan/photo admission. Property examination and every cost/privilege exception remain incomplete.
 ### lean/RuleSpecificModels.lean — Rule 37 — pre-trial conference
+**Rule/source references:** [Rule 37, Uniform Rules of Court, source transcription lines 2907–3010](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2907-L3010).
 **Declarations:** 21  
 - structure PreTrialPreparation (L661)
 - def ValidPreTrialPreparation (L675)
@@ -590,9 +591,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule37CostsAndDeviationPowers (L14601)
 - theorem rule37_discovery_due_within_fifteen_days_after_trial_notice (L14608)
 - theorem rule37_minutes_must_be_filed_twenty_five_days_before_trial (L14616)
-**Rule/source references:** [Rule 37, Uniform Rules of Court, source transcription lines 2907–3010](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2907-L3010).
 **Proof boundary:** captures discovery after trial-date notice, conference notice, timing, pre-trial lists/minutes, judicial conference record, costs, fee exceptions, deviation powers. The complete minutes catalogue and integration with Rule 37A remain open.
 ### lean/RuleSpecificModels.lean — Rule 37A — judicial case management
+**Rule/source references:** [Rule 37A, source transcription lines 3010–3219](../Uniform-Rules-of-Court.md#L3010-L3219); GN R.6975/2025 overlay declarations are separately listed in the amendment provenance group above.
 **Declarations:** 36  
 - structure Rule37AManagementTrigger (L28141)
 - def ValidRule37AManagementTrigger (L28149)
@@ -630,9 +631,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule37AMayPenaliseNonCompliance (L28354)
 - def Rule37AAdverseCostsOrderCompliant (L28357)
 - def Rule37ADeBonisPropriisCostsCompliant (L28361)
-**Rule/source references:** [Rule 37A, source transcription lines 3010–3219](../Uniform-Rules-of-Court.md#L3010-L3219); GN R.6975/2025 overlay declarations are separately listed in the amendment provenance group above.
 **Proof boundary:** captures designation triggers, continuing party responsibility, registrar compliance-letter/referral powers, certification prerequisites, discovery directions, electronic conference notice, pre-conference file/minute requirements, agenda and issues statements, judicial engagement, conference decision options, record exclusions, trial-judge use, judge separation and adverse-cost exposure. Full interaction with Division directives, every case-management direction, costs discretion and adversarial state-transition tests remain open.
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation
+**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 **Declarations:** 21  
 - structure Rule41AMediationDefinition (L803)
 - def ValidRule41AMediationDefinition (L812)
@@ -655,8 +656,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidMediationCompletionJointMinute (L1078)
 - structure MediationFeeAllocation (L1090)
 - def ValidMediationFeeAllocation (L1095)
-**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 ### lean/RuleSpecificModels.lean — Rules 45–46A — execution
+**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491)
 **Declarations:** 15  
 - structure ImmovableExecutionGate (L1103)
 - def ValidOrdinaryImmovableExecution (L1107)
@@ -673,7 +674,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidImmovableSaleTimetable (L1238)
 - structure ImmovableSaleCompletion (L1265)
 - def ValidImmovableSaleCompletion (L1304)
-**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928); [Rule 46A, source line 4491](../Uniform-Rules-of-Court.md#L4491)
 ### lean/RuleSpecificModels.lean — Rule 48 — taxation review deadline timetable
 **Declarations:** 2  
 - structure TaxationReviewTimetable (L1339)
@@ -681,6 +681,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rule 48, source line 4723](../Uniform-Rules-of-Court.md#L4723).
 **Proof boundary:** legacy high-level deadline timetable only; the detailed Rule 48 procedural model is indexed separately below.
 ### lean/RuleSpecificModels.lean — Rule 8 — provisional sentence
+**Rule/source references:** [Rule 8, Uniform Rules of Court, source transcription lines 1061–1127](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1061-L1127).
 **Declarations:** 37  
 - structure ProvisionalSentenceSummons (L1357)
 - def ValidProvisionalSentenceSummons (L1366)
@@ -719,9 +720,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule8DefaultConsequence (L7348)
 - theorem rule8_failure_to_give_notice_or_plea_makes_sentence_final (L7352)
 - theorem rule8_11_date_sequence_missed_plea_makes_sentence_final (L12002)
-**Rule/source references:** [Rule 8, Uniform Rules of Court, source transcription lines 1061–1127](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1061-L1127).
 **Proof boundary:** captures summons eligibility/form, minimum appearance period, registrar issue, Rule 17 particulars, founding documents, dispute-affidavit timing/grounds and reply opportunity, admission route, set-down, oral-evidence discretion, security and principal-case/default gates. Some discretion and the complete security de restituendo sequence remain open.
 ### lean/RuleSpecificModels.lean — Rule 11 — consolidation of actions
+**Rule/source references:** [Rule 11, source line 1209](../Uniform-Rules-of-Court.md#L1209); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 6  
 - structure ActionConsolidation (L1739)
 - def MayConsolidateActions (L1745)
@@ -729,8 +730,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule11_nonparty_cannot_apply_for_consolidation (L7996)
 - theorem rule11_further_procedure_order_requires_consolidation (L8003)
 - theorem rule11_single_judgment_requires_consolidation_order (L8011)
-**Rule/source references:** [Rule 11, source line 1209](../Uniform-Rules-of-Court.md#L1209); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/RuleSpecificModels.lean — Rule 12 — intervention
+**Rule/source references:** [Rule 12, Uniform Rules of Court, source transcription lines 1225–1232](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1225-L1232).
 **Declarations:** 19  
 - structure InterventionApplication (L1751)
 - def MayApplyToIntervene (L1756)
@@ -751,9 +752,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule12_ineligible_person_cannot_receive_intervention_leave (L8082)
 - theorem rule12_application_outside_proceedings_precludes_eligibility (L8092)
 - theorem rule12_ineligible_person_cannot_receive_ancillary_orders (L8099)
-**Rule/source references:** [Rule 12, Uniform Rules of Court, source transcription lines 1225–1232](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1225-L1232).
 **Proof boundary:** models entitlement/liability to be joined, notice to all parties, an application at any stage, and the court's powers to grant leave and make further-procedure/costs orders. The power to grant leave and ancillary orders is explicitly discretionary: eligibility opens the power but does not compel its exercise. Actual leave or ancillary orders are constrained to follow an eligible application. Detailed procedural consequences and adversarial boundary coverage remain open.
 ### lean/RuleSpecificModels.lean — Rule 13 — third-party procedure
+**Rule/source references:** [Rule 13, Uniform Rules of Court, source transcription lines 1233–1305](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1233-L1305).
 **Declarations:** 39  
 - structure ThirdPartyNotice (L1763)
 - def ValidThirdPartyNotice (L1774)
@@ -794,24 +795,24 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule13_separation_order_requires_application_by_joined_party (L21836)
 - theorem rule13_separate_hearing_order_requires_binding_condition (L21844)
 - theorem rule13_separation_application_must_be_by_joined_party (L21851)
-**Rule/source references:** [Rule 13, Uniform Rules of Court, source transcription lines 1233–1305](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1233-L1305).
 **Proof boundary:** captures the substantive gateway, Form 7/sheriff service, copies and filing/service deadline, post-close leave, defended-third-party notice and party status. The added models cover Rule 17/18 statement requirements, third-party plea/exception and liability-contest rights, Rule 24 reconvention restriction, Rule 13(7) role allocation, the existing-party no-second-notice route, and the joined party's separation application with the binding-condition constraint. Separation remains discretionary. Rule 13 is still partial: the models are not yet joined into one stateful third-party proceeding and need adversarial timing, pleading-role and separation tests.
 ### lean/RuleSpecificModels.lean — Rule 14 — partnerships, firms and associations
+**Rule/source references:** [Rule 14, source line 1306](../Uniform-Rules-of-Court.md#L1306); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 5  
 - inductive LitigantEntity (L1783)
 - structure EntityProceeding (L1789)
 - def ValidEntityProceeding (L1793)
 - structure PartnerParticularsRequest (L1796)
 - def ValidPartnerParticularsResponse (L1801)
-**Rule/source references:** [Rule 14, source line 1306](../Uniform-Rules-of-Court.md#L1306); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/RuleSpecificModels.lean — Rule 16 — representation and change of attorney
+**Rule/source references:** [Rule 16, source line 1444](../Uniform-Rules-of-Court.md#L1444); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 4  
 - structure AttorneyRepresentationNotice (L1807)
 - def ValidAttorneyRepresentationNotice (L1812)
 - structure AttorneyWithdrawal (L1817)
 - def ValidAttorneyWithdrawal (L1824)
-**Rule/source references:** [Rule 16, source line 1444](../Uniform-Rules-of-Court.md#L1444); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/RuleSpecificModels.lean — Rule 16A — amicus curiae
+**Rule/source references:** [Rule 16A, source line 1500](../Uniform-Rules-of-Court.md#L1500); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 6  
 - structure ConstitutionalIssueNotice (L1831)
 - def ValidConstitutionalIssueNotice (L1838)
@@ -819,8 +820,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidAmicusConsentAdmission (L1852)
 - structure AmicusApplicationWithoutConsent (L1857)
 - def ValidAmicusApplicationWithoutConsent (L1864)
-**Rule/source references:** [Rule 16A, source line 1500](../Uniform-Rules-of-Court.md#L1500); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/RuleSpecificModels.lean — Rules 30 and 30A — judicial remedies and procedural consequences
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 **Declarations:** 16  
 - structure Rule30ApplicationNotice (L1878)
 - def ValidRule30ApplicationNotice (L1882)
@@ -838,8 +839,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule30AApplicationOutcome (L1987)
 - def ValidRule30AApplicationOutcome (L1994)
 - theorem rule30A_court_order_requires_valid_notice_and_continuing_default (L1999)
-**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 ### lean/RuleSpecificModels.lean — 2025 e-Justice amendments — Rules 1, 1A and 1B
+**Rule/source references:** [GN R.6975/2025, GG 53897, pp. 21–27](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1, historical base source line 310](../Uniform-Rules-of-Court.md#L310)
 **Declarations:** 20  
 - inductive CourtFilingChannel (L2015)
 - inductive EJusticeActivity (L2021)
@@ -861,8 +862,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem non_registered_party_service_uses_conventional_method_unless_sheriff (L2152)
 - theorem ejustice_sheriff_service_is_exempt_from_channel_fallback (L2163)
 - theorem rule1b_conventional_fallback_requires_simultaneous_proof (L2174)
-**Rule/source references:** [GN R.6975/2025, GG 53897, pp. 21–27](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1, historical base source line 310](../Uniform-Rules-of-Court.md#L310)
 ### lean/RuleSpecificModels.lean — Rule 49 — leave and reasons requests
+**Rule/source references:** [Rule 49(1), supplied Rules transcription](../Uniform-Rules-of-Court.md#L4796-L4845); current amendments are tracked in [the Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md) and [amendment register](../AMENDMENT_REGISTER.md).
 **Declarations:** 11  
 - structure Rule49LeaveApplication2026 (L2184)
 - def ValidRule49LeaveApplication2026 (L2198)
@@ -875,9 +876,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule49ReasonsRequestDateTimeline (L2431)
 - def ValidRule49ReasonsRequestDateTimeline (L2439)
 - theorem rule49_reasons_request_deadline_is_ten_court_days (L2478)
-**Rule/source references:** [Rule 49(1), supplied Rules transcription](../Uniform-Rules-of-Court.md#L4796-L4845); current amendments are tracked in [the Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md) and [amendment register](../AMENDMENT_REGISTER.md).
 
 ### lean/RuleSpecificModels.lean — Rule 30 — explicit challenge timetable
+**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 **Declarations:** 22  
 - structure Rule30ChallengeTimeline (L2255)
 - def ValidRule30ChallengeTimeline (L2263)
@@ -901,8 +902,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule30_date_timeline_rejects_application_after_window (L2390)
 - theorem rule30_christmas_trigger_counts_ten_court_days (L2399)
 - def ruleCourtDayDeadlineSpecification (L2407)
-**Rule/source references:** [Rule 30, source line 2076](../Uniform-Rules-of-Court.md#L2076)
 ### lean/RuleSpecificModels.lean — Rule 1B exact-hour and court-day deadlines
+**Rule/source references:** [GN R.6975/2025, GG 53897, pp. 24–27](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 9  
 - def eJusticeContactUpdateDeadlineSpecification (L2522)
 - def eJusticeRejectionNoticeDeadlineSpecification (L2532)
@@ -913,8 +914,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem ejustice_contact_update_deadline_is_exactly_24_elapsed_hours (L2565)
 - theorem ejustice_registrar_rejection_notice_deadline_is_exactly_48_elapsed_hours (L2570)
 - theorem ejustice_one_day_resubmission_uses_rule1_court_day (L2575)
-**Rule/source references:** [GN R.6975/2025, GG 53897, pp. 24–27](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/RuleSpecificModels.lean — Rule 6 seasonal exclusions and application dates
+**Rule/source references:** [Rule 6, source line 792](../Uniform-Rules-of-Court.md#L792)
 **Declarations:** 21  
 - def isRule6SeasonalExclusionDate (L2585)
 - def rule6SeasonalExclusionDatesBetween (L2589)
@@ -937,8 +938,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule6_replying_affidavit_excludes_year_end_period_when_applicable (L2678)
 - theorem rule6_setdown_allocation_application_has_five_court_days (L2682)
 - theorem rule6_minimum_hearing_notice_does_not_apply_seasonal_exclusion (L2686)
-**Rule/source references:** [Rule 6, source line 792](../Uniform-Rules-of-Court.md#L792)
 ### lean/RuleSpecificModels.lean — Rules 17, 26, 35, 43 and 58 date deadlines
+**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560)
 **Declarations:** 28  
 - def rule17CombinedSummonsPleadingDeadlineSpecification (L2700)
 - def rule17CombinedSummonsPleadingExpiry (L2704)
@@ -968,8 +969,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule43_hearing_requires_10_court_days_notice (L2841)
 - theorem rule58_claim_particulars_minimum_period_is_15_court_days (L2845)
 - theorem rule58_interpleader_application_minimum_period_is_15_court_days (L2849)
-**Rule/source references:** [Rule 17, source line 1560](../Uniform-Rules-of-Court.md#L1560)
 ### lean/RuleSpecificModels.lean — Rules 28, 29, 34, 37 and 38 date deadlines
+**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006)
 **Declarations:** 54  
 - def rule28ObjectionDeadlineSpecification (L2858)
 - def rule28ObjectionExpiry (L2862)
@@ -1025,8 +1026,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule38_document_availability_notice_is_5_court_days (L3092)
 - theorem rule38_thing_location_response_is_10_court_days (L3096)
 - theorem rule38_thing_inspection_notice_is_5_court_days (L3100)
-**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006)
 ### lean/RuleSpecificModels.lean — Rules 47, 48, 49A and 51 date deadlines
+**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690)
 **Declarations:** 24  
 - def rule47SecurityFurnishingDeadlineSpecification (L3106)
 - def rule47SecurityFurnishingExpiry (L3110)
@@ -1052,8 +1053,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule48_further_submissions_period_is_10_court_days (L3198)
 - theorem rule49a_criminal_appeal_notice_is_due_within_10_court_days (L3202)
 - theorem rule51_criminal_appeal_hearing_requires_10_court_days_notice (L3206)
-**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690)
 ### lean/RuleSpecificModels.lean — Rule 46 execution-sale calendar
+**Rule/source references:** [Rule 46, source line 4187](../Uniform-Rules-of-Court.md#L4187)
 **Declarations:** 36  
 - def rule46ReservePriceStipulationDeadlineSpecification (L3216)
 - def rule46ReservePriceStipulationExpiry (L3220)
@@ -1091,8 +1092,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule46_conditions_served_on_debtor_15_court_days_before_sale (L3366)
 - theorem rule46_conditions_modification_application_10_court_days_before_sale (L3370)
 - theorem rule46_modification_application_notice_is_exactly_24_hours (L3374)
-**Rule/source references:** [Rule 46, source line 4187](../Uniform-Rules-of-Court.md#L4187)
 ### lean/RuleSpecificModels.lean — Rules 36, 41A, 45, 46A, 57, 68 and 70 date deadlines
+**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725)
 **Declarations:** 120  
 - def rule36MedicalExaminationLeadTimeSpecification (L3381)
 - def rule36MedicalExaminationEarliestDate (L3385)
@@ -1214,8 +1215,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule49_leave_application_valid_on_later_reasons_deadline (L4035)
 - theorem rule49_leave_application_rejects_late_application_after_reasons (L4043)
 - theorem rule49_leave_application_requires_granted_extension_deadline (L4051)
-**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725)
 ### lean/RuleSpecificModels.lean — Rule 1B — upload, hyperlink, outage and rejection controls
+**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 13  
 - structure EJusticeDocumentUpload2026 (L4067)
 - def ValidEJusticeDocumentUpload2026 (L4087)
@@ -1230,8 +1231,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure EJusticeRejectedDocument (L4159)
 - def ValidEJusticeRejectedDocument (L4166)
 - theorem ejustice_rejection_does_not_extend_underlying_rule_deadline (L4172)
-**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/RuleSpecificModels.lean — Rule 49 — appeal set-down and record controls
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796)
 **Declarations:** 48  
 - structure Rule49SetDown2026 (L4186)
 - def ValidRule49SetDown2026 (L4194)
@@ -1281,15 +1282,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule49_court_may_require_whole_record_after_omissions (L4619)
 - structure Rule49RespondentCrossAppealSetDown2026 (L32073)
 - def ValidRule49RespondentCrossAppealSetDown2026 (L32079)
-**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796)
 ### lean/RuleSpecificModels.lean — Rule 1B — registered-user and service-desk duties
+**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 4  
 - structure EJusticeRegisteredUserDuties (L4631)
 - def ValidEJusticeRegisteredUserDuties (L4638)
 - structure EJusticeServiceDeskAssistance (L4645)
 - def ValidEJusticeServiceDeskAssistance (L4655)
-**Rule/source references:** Rule 1B: later Gazette overlay; [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 4A, 6(12)(c), 37(6)(j) and 37A
+**Rule/source references:** [GN R.6975/2025, GG 53897, p. 28](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 4A, historical base source line 739](../Uniform-Rules-of-Court.md#L739)
 **Declarations:** 12  
 - inductive Rule4AServiceMethod2026 (L4670)
 - structure Rule4ASubsequentService2026 (L4677)
@@ -1303,8 +1304,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - inductive Rule37AConferenceMethod2026 (L4757)
 - structure Rule37ACaseManagementConference2026 (L4762)
 - def ValidRule37ACaseManagementConference2026 (L4774)
-**Rule/source references:** [GN R.6975/2025, GG 53897, p. 28](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rule 4A, historical base source line 739](../Uniform-Rules-of-Court.md#L739)
 ### lean/RuleSpecificModels.lean — GN R.6975 — Rules 49A, 50, 51, 52, 53 and 62
+**Rule/source references:** [GN R.6975/2025, GG 53897, pp. 33–41](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rules 49A, 50–53 and 62, historical base source](../Uniform-Rules-of-Court.md#L4986)
 **Declarations:** 54  
 - structure Rule49ACriminalAppealNotice2026 (L4792)
 - def ValidRule49ACriminalAppealNotice2026 (L4802)
@@ -1360,8 +1361,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem ejustice_registered_email_service_is_deemed_service (L6011)
 - structure EJusticeAdjudication2026 (L6019)
 - def ValidEJusticeAdjudication2026 (L6024)
-**Rule/source references:** [GN R.6975/2025, GG 53897, pp. 33–41](https://justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [Rules 49A, 50–53 and 62, historical base source](../Uniform-Rules-of-Court.md#L4986)
 ### lean/RuleSpecificModels.lean — 2026 amendments — Rule 49(13), Rule 54 and Form 16B
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [Rule 54 historical base line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7531/2026, GG 54757, pp. 238–246](CURRENT_RULE_SOURCE_BASELINE.md#rule-54-primary-source-proof-note--gn-r75312026); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf); [GN R.7531/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
 **Declarations:** 28  
 - structure Rule49AppealSecurityApplication2026 (L6033)
 - def ValidRule49AppealSecurityApplication2026 (L6040)
@@ -1391,20 +1392,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule54CommittedForSentence2026 (L6322)
 - structure Rule54UnpaidContemptFineWarrant2026 (L6327)
 - def ValidRule54UnpaidContemptFineWarrant2026 (L6334)
-**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [Rule 54 historical base line 5324](../Uniform-Rules-of-Court.md#L5324); [GN R.7531/2026, GG 54757, pp. 238–246](CURRENT_RULE_SOURCE_BASELINE.md#rule-54-primary-source-proof-note--gn-r75312026); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf); [GN R.7531/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7531-RB-HighCourt.pdf)
 ### lean/RuleSpecificModels.lean — Rule 1 — class action definition inserted by GN R.6504
 **Declarations:** 2  
 - structure ClassActionDefinition2025 (L6347)
 - def ValidClassActionDefinition2025 (L6354)
 **Rule/source references:** [Rule 1, source line 310](../Uniform-Rules-of-Court.md#L310); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/RuleSpecificModels.lean — Rule 41A — mediation election notices
+**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 **Declarations:** 4  
 - structure Rule41AMediationElectionNotice2025 (L6367)
 - def ValidRule41AMediationElectionNotice2025 (L6384)
 - theorem rule41a_plaintiff_notice_requires_form27_and_concise_reasons (L27234)
 - theorem rule41a_defendant_notice_requires_form27_and_concise_reasons (L27244)
-**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695)
 ### lean/RuleSpecificModels.lean — Rule 8(9)–(10) — restitution security and principal-case gateway
+**Rule/source references:** [Rule 8(9)–(10)](../Uniform-Rules-of-Court.md), current supplied consolidation; 2023 substitution overlay identified in the Rule semantic register.
 **Declarations:** 7  
 - structure Rule8RestitutionSecurityDemand (L1635)
 - def ValidRule8RestitutionSecurityDemand (L1641)
@@ -1413,47 +1414,47 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def MayEnterRule8PrincipalCase (L1661)
 - theorem rule8_principal_case_requires_payment_or_security_default (L1666)
 - theorem rule8_security_default_is_not_inferred_without_demand (L1673)
-**Rule/source references:** [Rule 8(9)–(10)](../Uniform-Rules-of-Court.md), current supplied consolidation; 2023 substitution overlay identified in the Rule semantic register.
 ### lean/RuleSpecificModels.lean — Rule 8(2)–(3) — issuance and documents
+**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 **Declarations:** 3  
 - structure Rule8IssuanceAndDocuments (L1379)
 - def ValidRule8IssuanceAndDocuments (L1386)
 - theorem rule8_3_requires_all_foundation_documents_served (L1392)
-**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 ### lean/RuleSpecificModels.lean — Rule 8(4) — plaintiff set-down deadline
+**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 **Declarations:** 3  
 - structure Rule8PlaintiffSetDown (L1398)
 - def ValidRule8PlaintiffSetDown (L1402)
 - theorem rule8_4_setdown_deadline_binds_plaintiff (L1405)
-**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 ### lean/RuleSpecificModels.lean — Rule 8(5) — defendant response
+**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 **Declarations:** 3  
 - structure Rule8DefendantResponse (L1411)
 - def ValidRule8DefendantResponse (L1418)
 - theorem rule8_5_affidavit_requires_deadline_and_reply_opportunity (L1425)
-**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 ### lean/RuleSpecificModels.lean — Rule 8(11) — principal-case pleading sequence
+**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 **Declarations:** 4  
 - structure Rule8PrincipalCasePleadingSequence (L1475)
 - def ValidRule8PrincipalCasePleadingSequence (L1489)
 - theorem rule8_11_timely_notice_deems_combined_summons (L1505)
 - theorem rule8_11_failure_of_notice_or_plea_makes_sentence_final (L1514)
-**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 ### lean/RuleSpecificModels.lean — Rule 8(6) — admission and judgment
+**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 **Declarations:** 4  
 - theorem rule8_6_signed_admission_requires_witness_or_affidavit (L1543)
 - theorem rule8_6_judgment_gateway_has_two_admission_routes (L1550)
 - def Rule8AdmissionJudgmentNormativeForce (L1556)
 - theorem rule8_6_judgment_power_is_discretionary (L1558)
-**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 ### lean/RuleSpecificModels.lean — Rule 8(8) — refusal discretion
+**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 **Declarations:** 4  
 - def Rule8RefusalPleaOrderNormativeForce (L1605)
 - def Rule8RefusalCostsOrderNormativeForce (L1606)
 - theorem rule8_8_plea_order_power_is_discretionary (L1608)
 - theorem rule8_8_costs_order_power_is_discretionary (L1611)
-**Rule/source references:** [Uniform Rules of Court, Rule 8](../Uniform-Rules-of-Court.md#L1061).
 ### lean/RuleSpecificModels.lean — Rule 8(7) — oral-evidence discretion
+**Rule/source references:** [Rule 8(7)](../Uniform-Rules-of-Court.md), supplied current consolidation; historical and current substitution provenance is tracked in the Rule semantic register.
 **Declarations:** 7  
 - structure Rule8OralEvidenceDiscretion (L1573)
 - def MayHearRule8OralEvidence (L1577)
@@ -1462,11 +1463,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule8_oral_evidence_requires_relevant_issue (L1585)
 - def rule53ReviewProcedureFixture (L37643)
 - def rule57APOCAApplicationFixture (L37798)
-**Rule/source references:** [Rule 8(7)](../Uniform-Rules-of-Court.md), supplied current consolidation; historical and current substitution provenance is tracked in the Rule semantic register.
 ### Rules 53 and 57A — regression fixtures
 **Rule/source references:** [Rule 53 current overlay and procedure](CURRENT_RULE_SOURCE_BASELINE.md#rule-53-current-law-overlay--gn-r69752025); [Rule 57A supplied text](../Uniform-Rules-of-Court.md).
 **Declarations:** 7 shared regression fixtures.
 ### lean/RuleSpecificModels.lean — Rule 57 — curatorship, final hearings, attendance, orders and release
+**Rule/source references:** [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447)
 **Declarations:** 18
 - structure Rule57HearingDispensation (L19147)
 - def Rule57HearingDispensationCompliant (L19155)
@@ -1486,9 +1487,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule57FinalOrderFixture (L37987)
 - def rule57SeparateCuratorAppointmentsFixture (L38027)
 - def rule57ReleaseNoticeAndMasterReportFixture (L38061)
-**Rule/source references:** [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447)
 
 ### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
+**Rule/source references:** [Rule 19, source line 1721](../Uniform-Rules-of-Court.md#L1721); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 6  
 - structure NoticeToDefend (L15)
 - def ValidNoticeToDefend (L26)
@@ -1496,14 +1497,14 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem state_notice_to_defend_has_extended_period_or_authorisation (L41)
 - def NoticeWaivesObjection (L50)
 - theorem notice_to_defend_does_not_itself_waive_objection (L52)
-**Rule/source references:** [Rule 19, source line 1721](../Uniform-Rules-of-Court.md#L1721); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/CivilActionSequenceModels.lean — Rule 20 — declaration
+**Rule/source references:** [Rule 20, source line 1784](../Uniform-Rules-of-Court.md#L1784)
 **Declarations:** 3  
 - structure DeclarationRequirement (L68)
 - def ValidDeclaration (L80)
 - theorem declaration_contents_follow_when_delivered (L90)
-**Rule/source references:** [Rule 20, source line 1784](../Uniform-Rules-of-Court.md#L1784)
 ### lean/CivilActionSequenceModels.lean — Rule 21 — further particulars
+**Rule/source references:** [Rule 21, source transcription lines 1801–1830](../Uniform-Rules-of-Court.md#L1801-L1830).
 **Declarations:** 10  
 - abbrev FurtherParticularsRequest (L115)
 - def LegacyRule21SignatureCompliant (L117)
@@ -1515,62 +1516,62 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def LegacyRule21WastedCostsNormativeForce (L141)
 - def ValidFurtherParticularsRequest (L144)
 - theorem further_particulars_are_confined_to_necessity (L148)
-**Rule/source references:** [Rule 21, source transcription lines 1801–1830](../Uniform-Rules-of-Court.md#L1801-L1830).
 
 ### lean/CivilActionSequenceModels.lean — Rule 22 — plea
+**Rule/source references:** [Rule 22, source line 1831](../Uniform-Rules-of-Court.md#L1831)
 **Declarations:** 4  
 - structure PleaContent (L171)
 - def ValidPleaContent (L177)
 - def DeemedAdmitted (L185)
 - theorem unaddressed_allegation_is_deemed_admitted (L188)
-**Rule/source references:** [Rule 22, source line 1831](../Uniform-Rules-of-Court.md#L1831)
 ### lean/CivilActionSequenceModels.lean — Rule 23 — exceptions and striking out
+**Rule/source references:** [Rule 23, source line 1868](../Uniform-Rules-of-Court.md#L1868)
 **Declarations:** 4  
 - structure VaguePleadingException (L195)
 - def ValidVaguePleadingException (L202)
 - structure ExceptionGround (L209)
 - def IsRule23ExceptionGround (L213)
-**Rule/source references:** [Rule 23, source line 1868](../Uniform-Rules-of-Court.md#L1868)
 ### lean/CivilActionSequenceModels.lean — Rule 24 — claim in reconvention
+**Rule/source references:** [Rule 24, source line 1911](../Uniform-Rules-of-Court.md#L1911)
 **Declarations:** 4  
 - structure Reconvention (L218)
 - def ValidReconvention (L225)
 - structure ThirdPartyReconvention (L230)
 - def ValidThirdPartyReconvention (L234)
-**Rule/source references:** [Rule 24, source line 1911](../Uniform-Rules-of-Court.md#L1911)
 ### lean/CivilActionSequenceModels.lean — Rule 25 — replication and subsequent pleadings
+**Rule/source references:** [Rule 25, source line 1941](../Uniform-Rules-of-Court.md#L1941)
 **Declarations:** 3  
 - structure ReplicationTiming (L239)
 - def ValidReplicationTiming (L246)
 - theorem replication_deadline_is_fifteen_days (L252)
-**Rule/source references:** [Rule 25, source line 1941](../Uniform-Rules-of-Court.md#L1941)
 ### lean/CivilActionSequenceModels.lean — Rule 26 — barring
+**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970)
 **Declarations:** 3  
 - structure PleadingDefault (L260)
 - def IsBarredUnderRule26 (L269)
 - theorem rule26_notice_default_requires_five_days (L275)
-**Rule/source references:** [Rule 26, source line 1970](../Uniform-Rules-of-Court.md#L1970)
 ### lean/CivilActionSequenceModels.lean — Rule 27 — extension, abridgement and condonation
+**Rule/source references:** [Rule 27, source line 1984](../Uniform-Rules-of-Court.md#L1984)
 **Declarations:** 3  
 - structure Rule27Relief (L286)
 - def CourtMayGrantRule27Relief (L292)
 - def Rule27ReliefGranted (L296)
-**Rule/source references:** [Rule 27, source line 1984](../Uniform-Rules-of-Court.md#L1984)
 ### lean/CivilActionSequenceModels.lean — Rule 28 — amendment
+**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006)
 **Declarations:** 4  
 - structure ProposedAmendment (L301)
 - def UnopposedAmendmentMayBeEffected (L310)
 - def OpposedAmendmentMaySeekLeave (L314)
 - def CourtAuthorisedAmendmentTimely (L318)
-**Rule/source references:** [Rule 28, source line 2006](../Uniform-Rules-of-Court.md#L2006)
 ### lean/CivilActionSequenceModels.lean — Rule 29 — close of pleadings and trial set-down
+**Rule/source references:** [Rule 29, source line 2050](../Uniform-Rules-of-Court.md#L2050)
 **Declarations:** 4  
 - inductive PleadingsClosureGround (L324)
 - structure TrialSetDownNotice (L331)
 - def ValidTrialSetDownNotice (L337)
 - theorem trial_date_notice_due_within_ten_days (L342)
-**Rule/source references:** [Rule 29, source line 2050](../Uniform-Rules-of-Court.md#L2050)
 ### lean/CivilActionSequenceModels.lean — Rule 31 — confession and default judgment
+**Rule/source references:** [Rule 31, source line 2135](../Uniform-Rules-of-Court.md#L2135)
 **Declarations:** 22  
 - structure NonLiquidatedDefaultJudgment (L350)
 - def MaySeekNonLiquidatedDefaultJudgment (L356)
@@ -1594,8 +1595,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule31PaidRescission (L748)
 - def MaySeekRule31PaidRescission (L759)
 - theorem rule31_paid_rescission_requires_full_payment_and_proof (L767)
-**Rule/source references:** [Rule 31, source line 2135](../Uniform-Rules-of-Court.md#L2135)
 ### lean/CivilActionSequenceModels.lean — Rule 32 — summary judgment
+**Rule/source references:** [Rule 32, source line 2252](../Uniform-Rules-of-Court.md#L2252)
 **Declarations:** 31  
 - inductive SummaryJudgmentClaim (L373)
 - structure SummaryJudgmentApplication (L380)
@@ -1628,8 +1629,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule32PlaintiffAbuseCostGround (L598)
 - def Rule32PlaintiffPostTrialCostGround (L601)
 - inductive Rule32Subrule8AStatus (L651)
-**Rule/source references:** [Rule 32, source line 2252](../Uniform-Rules-of-Court.md#L2252)
 ### lean/TrialAndRemedialModels.lean — Rule 33 — special cases and separation of issues
+**Rule/source references:** [Rule 33, source line 2354](../Uniform-Rules-of-Court.md#L2354)
 **Declarations:** 23  
 - structure SpecialCaseStatement (L16)
 - def ValidSpecialCase (L24)
@@ -1654,9 +1655,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule33PostDecisionPowersAvailable (L130)
 - structure Rule33AgreedFactsPointOfLaw (L136)
 - def Rule33MayGiveJudgmentWithoutEvidence (L141)
-**Rule/source references:** [Rule 33, source line 2354](../Uniform-Rules-of-Court.md#L2354)
 **Proof boundary:** special-case hearing references and factual/legal inferences are optional powers. If exercised, necessary documents must be annexed and any inference is treated as if the facts and documents were proved at trial; annexure alone does not compel either power.
 ### lean/TrialAndRemedialModels.lean — Rule 34 — offers and tenders
+**Rule/source references:** [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398); Rule 34(8) 2023 address amendment is identified in the source text.
 **Declarations:** 36  
 - structure SettlementOffer (L149)
 - def ValidSettlementOffer (L158)
@@ -1694,21 +1695,21 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule34ImproperDisclosure (L341)
 - def Rule34ImproperDisclosureCostConsequence (L346)
 - inductive Rule34ExtendedApplication (L351)
-**Rule/source references:** [Rule 34, source line 2398](../Uniform-Rules-of-Court.md#L2398); Rule 34(8) 2023 address amendment is identified in the source text.
 ### lean/TrialAndRemedialModels.lean — Rule 34A — interim payments
+**Rule/source references:** [Rule 34A, source line 2491](../Uniform-Rules-of-Court.md#L2491)
 **Declarations:** 3  
 - structure InterimPaymentApplication (L359)
 - def InterimPaymentThreshold (L370)
 - def InterimPaymentMayBeOrdered (L380)
-**Rule/source references:** [Rule 34A, source line 2491](../Uniform-Rules-of-Court.md#L2491)
 ### lean/TrialAndRemedialModels.lean — Rule 37 — pre-trial direction amendment
+**Rule/source references:** [Rule 37(11), source transcription line 3010](../Uniform-Rules-of-Court.md#L3010).
 **Declarations:** 3  
 - structure Rule37PreTrialDirectionAmendment (L3663)
 - def Rule37CourtMayAmendPreTrialDirection (L3667)
 - def ValidRule37PreTrialDirectionAmendment (L3671)
-**Rule/source references:** [Rule 37(11), source transcription line 3010](../Uniform-Rules-of-Court.md#L3010).
 **Proof boundary:** represents the court's power to amend a direction made under Rule 37 before commencement of trial. It does not invent a separate deadline for the amendment itself.
 ### lean/TrialAndRemedialModels.lean — Rule 37B — administrative archiving
+**Rule/source references:** [Rule 37B, source line 3220](../Uniform-Rules-of-Court.md#L3220)
 **Declarations:** 11  
 - structure AdministrativeArchiving (L386)
 - def Rule37BArchivingTrigger (L393)
@@ -1721,24 +1722,24 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule37BExtensionApplication (L448)
 - structure Rule37BExtensionOrder (L456)
 - def ValidRule37BExtensionOrder (L466)
-**Rule/source references:** [Rule 37B, source line 3220](../Uniform-Rules-of-Court.md#L3220)
 ### lean/TrialAndRemedialModels.lean — Rule 38A — referral to referee
+**Rule/source references:** [Rule 38A, source line 3384](../Uniform-Rules-of-Court.md#L3384).
 **Declarations:** 5  
 - structure RefereeReferral (L1042)
 - def ValidRefereeReferral (L1063)
 - structure RefereeInvestigationReport (L1081)
 - def ValidRefereeInvestigationReport (L1088)
 - def CourtMayDetermineRefereeRemuneration (L1096)
-**Rule/source references:** [Rule 38A, source line 3384](../Uniform-Rules-of-Court.md#L3384).
 **Proof boundary:** captures written unanimous party consent, referee identity/expertise/rates, referred factual issues and materials, powers confirmed by court, report timetable, referral reasons/suitability submissions and referee consent/availability, report delivery, and court determination of remuneration where the parties did not agree.
 ### lean/TrialAndRemedialModels.lean — Rule 42 — variation and rescission
+**Rule/source references:** [Rule 42, source line 3835](../Uniform-Rules-of-Court.md#L3835)
 **Declarations:** 3  
 - inductive Rule42Ground (L1201)
 - structure Rule42Application (L1207)
 - def ValidRule42Application (L1215)
-**Rule/source references:** [Rule 42, source line 3835](../Uniform-Rules-of-Court.md#L3835)
 **Proof boundary:** this shared model is aligned with the route-specific model in RuleSpecificModels: Rule 42(2) application notice is conditional on an affected-party application; an ambiguous/error/omission variation is confined to the defect; Rule 42(3) notice of the proposed order remains universal.
 ### lean/TrialAndRemedialModels.lean — Rule 43 — interim matrimonial relief
+**Rule/source references:** [Rule 43, source line 3856](../Uniform-Rules-of-Court.md#L3856)
 **Declarations:** 8  
 - inductive InterimMatrimonialRelief (L1224)
 - structure Rule43Application (L1231)
@@ -1748,20 +1749,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule43SummaryHearing (L1276)
 - structure Rule43VariationApplication (L1283)
 - def ValidRule43VariationApplication (L1289)
-**Rule/source references:** [Rule 43, source line 3856](../Uniform-Rules-of-Court.md#L3856)
 ### lean/TrialAndRemedialModels.lean — Rule 44 — divorce and nullity service
 **Declarations:** 2  
 - structure MatrimonialProcessService (L1297)
 - def ValidMatrimonialProcessService (L1302)
 **Rule/source references:** [Rule 44, source line 3915](../Uniform-Rules-of-Court.md#L3915)
 ### lean/TrialAndRemedialModels.lean — Rule 36 — medical examination and expert evidence
+**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725)
 **Declarations:** 4  
 - structure MedicalExaminationNotice (L1309)
 - def ValidMedicalExaminationNotice (L1326)
 - structure ExpertEvidenceNotice (L1339)
 - def ValidExpertEvidenceNotice (L1352)
-**Rule/source references:** [Rule 36, source line 2725](../Uniform-Rules-of-Court.md#L2725)
 ### lean/TrialAndRemedialModels.lean — Rule 39 — trial attendance and burden
+**Rule/source references:** [Rule 39, source line 3430](../Uniform-Rules-of-Court.md#L3430)
 **Declarations:** 42  
 - structure TrialNonAppearance (L1366)
 - def Rule39PlaintiffAbsentRemedy (L1381)
@@ -1805,8 +1806,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule39ThirdPartyEvidenceOrder (L3851)
 - structure Rule39RecordCertificationAndTranscript (L3864)
 - def ValidRule39RecordCertificationAndTranscript (L3879)
-**Rule/source references:** [Rule 39, source line 3430](../Uniform-Rules-of-Court.md#L3430)
 ### lean/TrialAndRemedialModels.lean — Rule 41 — withdrawal and settlement
+**Rule/source references:** [Rule 41, source line 3660](../Uniform-Rules-of-Court.md#L3660)
 **Declarations:** 28  
 - structure WithdrawalOfProceedings (L1637)
 - def ValidWithdrawal (L1644)
@@ -1836,13 +1837,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidGarnisheeDebtAttachment (L1861)
 - structure ResidentialExecutionSafeguards (L1879)
 - def ValidResidentialExecutionSafeguards (L1911)
-**Rule/source references:** [Rule 41, source line 3660](../Uniform-Rules-of-Court.md#L3660)
 ### lean/TrialAndRemedialModels.lean — Rule 50 — civil appeals from magistrates' courts
+**Rule/source references:** [Rule 50, source line 5042](../Uniform-Rules-of-Court.md#L5042)
 **Declarations:** 3  
 - structure MagistratesCivilAppeal (L1942)
 - def ValidMagistratesCivilAppeal (L1954)
 - theorem unprosecuted_appeal_lapses_after_sixty_days (L1967)
-**Rule/source references:** [Rule 50, source line 5042](../Uniform-Rules-of-Court.md#L5042)
 ### lean/TrialAndRemedialModels.lean — Rule 53 — review record and notice
 **Declarations:** 2  
 - structure ReviewApplication (L1977)
@@ -1854,6 +1854,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidOrderSuspension (L2001)
 **Rule/source references:** [Rule 45A, source line 4178](../Uniform-Rules-of-Court.md#L4178)
 ### lean/TrialAndRemedialModels.lean — Rule 47 — security for costs
+**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690)
 **Declarations:** 10  
 - structure SecurityForCostsDemand (L2008)
 - def MayApplyForSecurityOrder (L2015)
@@ -1865,8 +1866,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule47SecurityFormAndIncreaseCompliant (L2066)
 - theorem rule47_amount_only_dispute_is_decided_finally_by_registrar (L2077)
 - theorem rule47_increased_security_requires_insufficiency_application_and_notice (L2084)
-**Rule/source references:** [Rule 47, source line 4690](../Uniform-Rules-of-Court.md#L4690)
 ### lean/TrialAndRemedialModels.lean — Rules 59–61 — sworn translators and interpretation
+**Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735); [Rule 60, source line 5776](../Uniform-Rules-of-Court.md#L5776); [Rule 61, source line 5793](../Uniform-Rules-of-Court.md#L5793)
 **Declarations:** 16  
 - structure SwornTranslatorAdmission (L2189)
 - def ValidSwornTranslatorAdmission (L2195)
@@ -1884,8 +1885,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule59_translator_must_have_recent_certificate_or_other_proof (L2313)
 - theorem rule60_sworn_translation_is_prima_facie_correct_and_admissible (L2320)
 - theorem rule61_uncomprehended_evidence_requires_competent_sworn_interpreter (L2328)
-**Rule/source references:** [Rule 59, source line 5735](../Uniform-Rules-of-Court.md#L5735); [Rule 60, source line 5776](../Uniform-Rules-of-Court.md#L5776); [Rule 61, source line 5793](../Uniform-Rules-of-Court.md#L5793)
 ### lean/TrialAndRemedialModels.lean — Rule 62 — filing and preparation of documents
+**Rule/source references:** [Rule 62, source line 5813](../Uniform-Rules-of-Court.md#L5813)
 **Declarations:** 6  
 - structure HearingBundlePreparation (L2337)
 - def ValidHearingBundle (L2345)
@@ -1893,8 +1894,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule62FilingAndInspectionCompliant (L2599)
 - def rule62ReproducedDocumentFixture (L2737)
 - theorem rule62_multiple_judge_hearing_requires_additional_copies (L2859)
-**Rule/source references:** [Rule 62, source line 5813](../Uniform-Rules-of-Court.md#L5813)
 ### lean/TrialAndRemedialModels.lean — Rule 63 — authentication of foreign documents
+**Rule/source references:** [Rule 63, source line 5846](../Uniform-Rules-of-Court.md#L5846)
 **Declarations:** 11  
 - inductive ForeignAuthenticationRoute (L2354)
 - def SufficientForeignAuthentication (L2363)
@@ -1907,15 +1908,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule63ForeignDocumentExceptions (L2623)
 - def Rule63ForeignDocumentExceptionsCompliant (L2634)
 - theorem rule63_no_seal_requires_officer_certificate (L2865)
-**Rule/source references:** [Rule 63, source line 5846](../Uniform-Rules-of-Court.md#L5846)
 ### lean/TrialAndRemedialModels.lean — Rule 64 — destruction of documents
+**Rule/source references:** [Rule 64, source line 5916](../Uniform-Rules-of-Court.md#L5916)
 **Declarations:** 4  
 - structure DocumentDestruction (L2456)
 - def RegistrarMayDestroyDocuments (L2469)
 - def Rule64DestructionAuthorised (L2478)
 - theorem rule64_permission_does_not_compel_authorisation (L2551)
-**Rule/source references:** [Rule 64, source line 5916](../Uniform-Rules-of-Court.md#L5916)
 ### lean/TrialAndRemedialModels.lean — Rule 65 — commissioners
+**Rule/source references:** [Rule 65, source line 5931](../Uniform-Rules-of-Court.md#L5931)
 **Declarations:** 6  
 - structure Rule65CommissionerAppointmentAndNotice (L2646)
 - def Rule65CommissionerAppointmentCompliant (L2656)
@@ -1923,13 +1924,12 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule65_appointment_makes_person_commissioner_of_high_court (L2683)
 - theorem rule65_appointment_triggers_registrar_circulation (L2691)
 - theorem rule65_resident_may_not_be_newly_appointed_foreign_commissioner (L2874)
-**Rule/source references:** [Rule 65, source line 5931](../Uniform-Rules-of-Court.md#L5931)
 ### lean/TrialAndRemedialModels.lean — Rule 66 — duration of writs
+**Rule/source references:** [Rule 66, source line 5944](../Uniform-Rules-of-Court.md#L5944)
 **Declarations:** 3  
 - structure Rule66WritPrescriptionStatus (L2962)
 - def Rule66ExecutionWithoutRenewalPermitted (L2967)
 - theorem rule66_unsatisfied_judgment_writ_remains_executable_without_renewal (L2972)
-**Rule/source references:** [Rule 66, source line 5944](../Uniform-Rules-of-Court.md#L5944)
 **Proof boundary:** the Rule 66 model treats the express Prescription Act s 11(a)(ii) reference as the uninterpreted proposition `prescriptionActSection11aIIAllowsExecution`. No Prescription Act text, limitation period, interruption rule or case-law interpretation is imported. The referenced Act's substantive test remains unresolved unless its text is already included directly in the permitted Uniform Rules source documentation.
 ### lean/TrialAndRemedialModels.lean — Rule 67A — costs
 **Declarations:** 2  
@@ -1937,6 +1937,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidCostsAssessment (L3015)
 **Rule/source references:** [Rule 67A, source line 5979](../Uniform-Rules-of-Court.md#L5979)
 ### lean/TrialAndRemedialModels.lean — Rule 40 — assistance to indigent litigants
+**Rule/source references:** [Rule 40, source line 3569](../Uniform-Rules-of-Court.md#L3569)
 **Declarations:** 27  
 - structure IndigentLitigantApplication (L3023)
 - def ValidIndigentLitigantApplication (L3032)
@@ -1965,25 +1966,25 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule40LegacyCostsDistribution (L4044)
 - def Rule40LegacyAttorneyMayIncludeOrdinaryFeesAndDisbursements (L4053)
 - def ValidRule40LegacyCostsDistribution (L4057)
-**Rule/source references:** [Rule 40, source line 3569](../Uniform-Rules-of-Court.md#L3569)
 ### lean/TrialAndRemedialModels.lean — Rule 47A — legal-aid security exemption
 **Declarations:** 2  
 - structure LegalAidSecurityPosition (L3042)
 - def ExemptFromOpposingPartySecurity (L3046)
 **Rule/source references:** [Rule 47A, source line 4710](../Uniform-Rules-of-Court.md#L4710)
 ### lean/TrialAndRemedialModels.lean — Rule 64A — archival transfer of criminal records
+**Rule/source references:** [Rule 64A, source line 5922](../Uniform-Rules-of-Court.md#L5922)
 **Declarations:** 4  
 - structure Rule64ACriminalArchiveScope (L2884)
 - def Rule64ATransferRequired (L2892)
 - def Rule64ACriminalArchiveTransferCompliant (L2900)
 - theorem rule64a_criminal_minutes_transfer_after_thirty_years (L2905)
-**Rule/source references:** [Rule 64A, source line 5922](../Uniform-Rules-of-Court.md#L5922)
 ### lean/TrialAndRemedialModels.lean — Rule 71 — repeal and scheduled preservation
 **Declarations:** 2  
 - structure LegacyRuleDisposition (L3051)
 - def ValidRule71Disposition (L3055)
 **Rule/source references:** [Rule 71, source line 6943](../Uniform-Rules-of-Court.md#L6943)
 ### lean/TrialAndRemedialModels.lean — Rule 38 — procuring evidence for trial
+**Rule/source references:** [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257).
 **Declarations:** 42  
 - structure ThingProductionSubpoena (L1104)
 - def ValidThingProductionSubpoena (L1117)
@@ -2027,9 +2028,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule38AudiovisualOrder (L3801)
 - structure Rule38AudiovisualLinkDefinition (L3808)
 - def ValidRule38AudiovisualLinkDefinition (L3814)
-**Rule/source references:** [Rule 38, source line 3257](../Uniform-Rules-of-Court.md#L3257).
 **Proof boundary:** covers trial subpoenas, Form 16/16A, document/thing production and inspection, privilege exceptions, registrar protection, 10-day lodging/location and five-day party notice, return after inspection, oral evidence default and affidavit exception, commission applications/subpoenas/examination modes/objections/recording/return, and audiovisual-link applications/directions/real-time definition. Complete remedies, costs, all commissioner terms and adversarial cases remain open.
 ### lean/TrialAndRemedialModels.lean — Rule 37A — judicial case management
+**Rule/source references:** [Rule 37A, source line 3021](../Uniform-Rules-of-Court.md#L3021)
 **Declarations:** 30  
 - structure JudicialCaseManagementDesignation (L3122)
 - def SubjectToJudicialCaseManagement (L3127)
@@ -2061,8 +2062,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure CaseManagementFailureCosts (L3326)
 - def ValidCaseManagementFailureCosts (L3330)
 - def Rule37ARequiresDifferentCaseManagementAndTrialJudges (L3334)
-**Rule/source references:** [Rule 37A, source line 3021](../Uniform-Rules-of-Court.md#L3021)
 ### lean/TrialAndRemedialModels.lean — Rule 49 — civil appeals from the High Court
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 **Declarations:** 6  
 - structure HighCourtAppealLeave (L3340)
 - def ValidHighCourtAppealLeave (L3346)
@@ -2070,8 +2071,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidHighCourtAppealNotice (L3358)
 - structure HighCourtAppealSetDown (L3364)
 - def ValidHighCourtAppealSetDown (L3373)
-**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 ### lean/TrialAndRemedialModels.lean — Rule 49(13) — appeal security, GN R.7532/2026
+**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 **Declarations:** 9  
 - inductive Rule49SecurityForum (L3391)
 - structure Rule49AppealSecurity (L3396)
@@ -2082,7 +2083,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule49RecordSecurityInteraction (L3434)
 - def ValidRule49RecordSecurityInteraction (L3440)
 - theorem rule49_record_lodging_does_not_trigger_automatic_security (L3447)
-**Rule/source references:** [Rule 49, source line 4796](../Uniform-Rules-of-Court.md#L4796); [GN R.7532/2026, GG 54757](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf)
 ### lean/TrialAndRemedialModels.lean — Rule 51 — criminal appeals from magistrates' courts
 **Declarations:** 2  
 - structure MagistratesCriminalAppealNotice (L3466)
@@ -2094,6 +2094,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidSupremeCourtCriminalAppealRecord (L3485)
 **Rule/source references:** [Rule 52, source line 5215](../Uniform-Rules-of-Court.md#L5215)
 ### lean/TrialAndRemedialModels.lean — Rule 58 — interpleader
+**Rule/source references:** [Rule 58, source line 5648](../Uniform-Rules-of-Court.md#L5648)
 **Declarations:** 13  
 - inductive Rule58SubjectMatter (L2096)
 - structure Rule58StakeSecurity (L2102)
@@ -2108,15 +2109,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule58_interpleader_stays_existing_action_unless_court_orders_otherwise (L2179)
 - structure InterpleaderNotice (L3495)
 - def ValidInterpleaderNotice (L3505)
-**Rule/source references:** [Rule 58, source line 5648](../Uniform-Rules-of-Court.md#L5648)
 ### lean/TrialAndRemedialModels.lean — Rule 10A — constitutional and other validity challenges
+**Rule/source references:** [Rule 10A, source line 1192](../Uniform-Rules-of-Court.md#L1192); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 4  
 - structure LawValidityChallenge (L3517)
 - def ValidLawChallengeJoinder (L3521)
 - structure RulesBoardChallenge (L3525)
 - def ValidRulesBoardChallenge (L3530)
-**Rule/source references:** [Rule 10A, source line 1192](../Uniform-Rules-of-Court.md#L1192); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 ### lean/TrialAndRemedialModels.lean — Rule 45 — execution and attachment of movables
+**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928)
 **Declarations:** 7  
 - structure ExecutionWritIssue (L3537)
 - def ValidExecutionWritIssue (L3542)
@@ -2125,13 +2126,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidMovableAttachment (L3559)
 - structure MovableExecutionSale (L3566)
 - def ValidMovableExecutionSale (L3575)
-**Rule/source references:** [Rule 45, source line 3928](../Uniform-Rules-of-Court.md#L3928)
 ### lean/TrialAndRemedialModels.lean — Rule 49A — criminal appeals to the full court
 **Declarations:** 2  
 - structure CriminalFullCourtAppeal (L3586)
 - def ValidCriminalFullCourtAppeal (L3597)
 **Rule/source references:** [Rule 49A, source line 4986](../Uniform-Rules-of-Court.md#L4986)
 ### lean/TrialAndRemedialModels.lean — Rule 67 — court fees
+**Rule/source references:** [Rule 67, source line 5953](../Uniform-Rules-of-Court.md#L5953)
 **Declarations:** 6  
 - inductive Rule67FeeItem (L3611)
 - def rule67FeeCents (L3618)
@@ -2139,15 +2140,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule67_A4_order_copy_fee_is_two_rand_twenty (L3625)
 - structure Rule67FeeClaim (L3628)
 - def Rule67FeeClaimCompliant (L3633)
-**Rule/source references:** [Rule 67, source line 5953](../Uniform-Rules-of-Court.md#L5953)
 ### lean/CriminalAndTariffModels.lean — Rule 54 — criminal proceedings in Provincial and Local Divisions
+**Rule/source references:** [Rule 54, baseline transcription line 5324](../Uniform-Rules-of-Court.md#L5324)
 **Declarations:** 4  
 - structure IndictmentProcess (L17)
 - def ValidIndictmentProcess (L25)
 - structure CriminalSubpoenaService (L31)
 - def ValidCriminalSubpoenaService (L41)
-**Rule/source references:** [Rule 54, baseline transcription line 5324](../Uniform-Rules-of-Court.md#L5324)
 ### lean/CriminalAndTariffModels.lean — Rule 55 — Circuit Court criminal process
+**Rule/source references:** [Rule 55, source line 5387](../Uniform-Rules-of-Court.md#L5387)
 **Declarations:** 19  
 - structure CircuitCriminalProcess (L53)
 - def ValidCircuitCriminalProcess (L63)
@@ -2168,16 +2169,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidCircuitMultiMagisterialDistrictClerk (L151)
 - structure PoliceOfficerCriminalService (L156)
 - def ValidPoliceOfficerCriminalService (L161)
-**Rule/source references:** [Rule 55, source line 5387](../Uniform-Rules-of-Court.md#L5387)
 ### lean/CriminalAndTariffModels.lean — Rule 56 — general criminal proceedings
+**Rule/source references:** [Rule 56, source line 5437](../Uniform-Rules-of-Court.md#L5437)
 **Declarations:** 5  
 - inductive Rule39CriminallyExtendedSubrule (L168)
 - def criminallyExtendedRule39Subrules (L176)
 - theorem rule56_extends_exactly_five_rule39_subrules (L179)
 - structure CriminalRule39Extension (L183)
 - def ValidCriminalRule39Extension (L187)
-**Rule/source references:** [Rule 56, source line 5437](../Uniform-Rules-of-Court.md#L5437)
 ### lean/CriminalAndTariffModels.lean — Rule 57 — curatorship and release from curatorship
+**Rule/source references:** [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447)
 **Declarations:** 20  
 - structure CuratorAdLitemApplication (L193)
 - def ValidCuratorAdLitemApplication (L216)
@@ -2199,8 +2200,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidCuratorshipReleaseHearingDecision (L369)
 - structure Rule57RegressionFixtures (L382)
 - def rule57RegressionFixtures (L393)
-**Rule/source references:** [Rule 57, source line 5447](../Uniform-Rules-of-Court.md#L5447)
 ### lean/CriminalAndTariffModels.lean — Rule 57A — curators under the Prevention of Organised Crime Act
+**Rule/source references:** [Rule 57A, source line 5586](../Uniform-Rules-of-Court.md#L5586)
 **Declarations:** 9  
 - inductive CuratorOrderApplication (L711)
 - structure OrganisedCrimeCuratorApplication (L718)
@@ -2211,8 +2212,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidOrganisedCrimeCuratorPowersConfirmation (L755)
 - structure OrganisedCrimeCuratorCourtDecision (L761)
 - def ValidOrganisedCrimeCuratorCourtDecision (L772)
-**Rule/source references:** [Rule 57A, source line 5586](../Uniform-Rules-of-Court.md#L5586)
 ### lean/CriminalAndTariffModels.lean — Rule 68 — sheriff tariff and account taxation
+**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 **Declarations:** 12  
 - inductive SheriffTariffItem (L780)
 - def sheriffTariffCents (L790)
@@ -2226,8 +2227,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def sheriffTravelAllowanceCentsForMetres (L846)
 - structure UrgentSheriffInstruction (L849)
 - def ValidUrgentSheriffInstruction (L856)
-**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 ### lean/CriminalAndTariffModels.lean — Rule 68A — intermediary fees in non-criminal proceedings
+**Rule/source references:** [Rule 68A, source line 6361](../Uniform-Rules-of-Court.md#L6361); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 **Declarations:** 6  
 - structure IntermediaryCourtFee (L863)
 - def ValidIntermediaryCourtFee (L869)
@@ -2235,8 +2236,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidIntermediaryTravelClaim (L887)
 - structure IntermediarySubsistenceClaim (L897)
 - def ValidIntermediarySubsistenceClaim (L911)
-**Rule/source references:** [Rule 68A, source line 6361](../Uniform-Rules-of-Court.md#L6361); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 ### lean/CriminalAndTariffModels.lean — Rule 68: percentage commissions, travel and possession
+**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 **Declarations:** 41  
 - def rule68PercentOfCents (L926)
 - def rule68ImmovableSaleCommissionCents (L929)
@@ -2279,8 +2280,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule68ThirdPartyMovableClaim (L1188)
 - structure Rule68BankCharge (L1194)
 - def ValidRule68BankCharge (L1199)
-**Rule/source references:** [Rule 68, source line 6039](../Uniform-Rules-of-Court.md#L6039); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.858/2020, GG 43592, pp. 22–25](https://www.gov.za/sites/default/files/gcis_document/202008/43592rg11156gon858_0.pdf)
 ### lean/CriminalAndTariffModels.lean — Rule 69 — legal-practitioner appearance tariff
+**Rule/source references:** [Rule 69, source line 6436](../Uniform-Rules-of-Court.md#L6436)
 **Declarations:** 6  
 - inductive PractitionerFeeScale (L1206)
 - def practitionerFeePerQuarterHourCents (L1212)
@@ -2288,8 +2289,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidMultiplePractitionerFees (L1222)
 - structure PractitionerReservationFee (L1227)
 - def ValidPractitionerReservationFee (L1234)
-**Rule/source references:** [Rule 69, source line 6436](../Uniform-Rules-of-Court.md#L6436)
 ### lean/CriminalAndTariffModels.lean — Rule 70 — taxation of attorney costs
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 **Declarations:** 18  
 - def rule70CountableDays (L1249)
 - structure TaxationNoticeAndObjection (L1252)
@@ -2309,8 +2310,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_excluded_taxation_period_dates_are_not_counted (L1350)
 - theorem sheriff_travel_distance_rounds_up_to_next_kilometre (L1354)
 - theorem sheriff_travel_exact_kilometres_are_not_rounded_twice (L1358)
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf)
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff entries reproduced in the supplied consolidation
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02)
 **Declarations:** 47  
 - inductive Rule70TariffSection (L1370)
 - inductive Rule70TariffUnit (L1374)
@@ -2359,16 +2360,15 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule70SectionAComplexitySensitiveItems (L1633)
 - structure Rule70DiscretionaryFeeAssessment (L1636)
 - def ValidRule70DiscretionaryFeeAssessment (L1644)
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02)
 **Proof boundary:** the 13 September 1985–1 November 1987 Rule 70(10) rate and Section I treatment remain unknown pending primary proof of GN R.2094/1985. From 2 November 1987 through 9 March 1989, GN R.2164/1987 clause 42 fixes a 35% uplift excluding Section I; the specific commencement in clause 43(2) is represented separately. Do not carry the unknown 1985–1987 rate into the later verified interval.
 ### lean/CriminalAndTariffModels.lean — Rule 70 tariff overlay effective 28 November 2025
+**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02); [GN R.1157/2020, GG 43856, D4 deletion](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
 **Declarations:** 5  
 - def updateRule70TariffEntry2025 (L1661)
 - def rule70TariffCatalogueEffective2025 (L1692)
 - theorem rule70_effective_2025_tariff_preserves_catalogue_size (L1695)
 - theorem rule70_section_d_item4_is_a_deleted_historical_entry (L1705)
 - theorem rule70_section_d_item4_is_not_source_omission (L1710)
-**Rule/source references:** [Rule 70, source line 6524](../Uniform-Rules-of-Court.md#L6524); [GN R.6753/2025, GG 53572](https://justice.gov.za/legislation/notices/2025/20251024-gg53572rg11899gon6753-RB-HC.pdf); [GN R.1996/1984, GG 9413](https://www.lac.org.na/laws/GGsa/rsagg9413.pdf); [GN R.210/1989, GG 11694](https://www.lac.org.na/laws/GGsa/rsagg11694.pdf); [GN R.1557/1996, GG 17444](https://www.lac.org.na/laws/GGsa/rsagg17444.pdf); [R.2094/1985 amendment history](https://africanlii.org/en/akn/za/act/gn/1985/r2094/eng@1985-09-13); [R.2164/1987 amendment history](https://africanlii.org/en/akn/za/act/gn/1987/2164/eng@1987-10-02); [GN R.1157/2020, GG 43856, D4 deletion](https://www.saflii.org/za/gaz/ZAGovGaz/2020/1022.pdf)
 ### lean/ScheduleFormCatalogue.lean — Module-level
 **Declarations:** 20  
 - inductive ScheduleEntryStatus (L15)
@@ -2466,6 +2466,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem active_second_schedule_catalogue_has_nine_entries (L1134)
 **Rule/source references:** [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 27 — Rule 41A mediation notice
+**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695); [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
 **Declarations:** 6  
 - inductive Form27MediationPosition (L1146)
 - structure Form27MediationNotice (L1151)
@@ -2473,7 +2474,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form27_mediation_notice_records_an_election (L1166)
 - theorem form27_mediation_notice_requires_reasons (L1171)
 - theorem form27_mediation_notice_requires_identified_party_and_case (L1177)
-**Rule/source references:** [Rule 41A, source line 3695](../Uniform-Rules-of-Court.md#L3695); [Schedule form source audit](../forms/FORM_SOURCE_AUDIT.md)
 ### lean/ScheduleFormCatalogue.lean — GN R.3397/2023 First Schedule Forms 1, 2A and 3 — field schemas
 **Declarations:** 20  
 - inductive Form1EdictalCitationField (L1191)
@@ -2733,6 +2733,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem gauteng_rule315_requires_complete_checklist_and_registrar_invitation (L632)
 **Rule/source references:** [Gauteng Revised Consolidated Practice Directive 1/2024](https://www.judiciary.org.za/images/Directives/Directives_-_April_2020/High_Court_of_South_Africa/Gauteng_Division/2024/Revised_Consolidated_Practice_Directive_1_of_2024_-_Court_Operations_in_the_Gauteng_Division.pdf); [Mandatory Mediation Directive 22 April 2025](https://www.judiciary.org.za/images/Directives/Directives_2025/DIRECTIVE%20ON%20MEDIATION%20IN%20THE%20GAUTENG%20DIVISION%20-%2022042025.pdf); [Mediation Protocol](https://www.judiciary.org.za/images/Directives/Directives_2025/MEDIATION%20PROTOCOL%20FOR%20THE%20GAUTENG%20DIVISION%20-%2022042025.pdf); [Johannesburg opposed-motion changes](https://www.judiciary.org.za/images/Directives/Directives_2025/DJP182012.20250422lt%20(Changes%20to%20Enrolments'%20Procedure%20and%20Related%20Aspects%20of%20the%20Opposed%20Motion%20Court%20in%20Johannesburg)%20(As%20Amended).pdf); [Johannesburg indexing/pagination directive](https://www.judiciary.org.za/images/Directives/Directives_2025/DJP362012.20251126lt%20(Indexing%20and%20Pagination%20of%20Bundles%20in%20all%20Opposed%20Cases)%2020251203lt%20(as%20amended).pdf)
 ### lean/RuleSpecificModels.lean — Rule 6(5)(f) — five-court-day set-down and notice deadlines
+**Rule/source references:** [Rule 6(5)(f)(i)–(iii), current consolidated text](https://www.uwc.ac.za/files/files/Uniform-Rules-of-Court-F.pdf#page=31); [Rule 1 default court-day computation](../Uniform-Rules-of-Court.md#L310); [GN R.3397/2023, GG 48571, Rule 6(5)(f)(iii) amendment](https://www.gov.za/sites/default/files/gcis_document/202305/48571gon3397.pdf)
 **Declarations:** 22  
 - def rule6FiveCourtDayDeadlineSpecification (L23298)
 - def rule6NoAnswerSetDownApplicationExpiry (L23302)
@@ -2756,25 +2757,25 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule6_question_of_law_rejects_sixth_court_day (L23394)
 - theorem rule6_allocated_date_notice_accepts_fifth_court_day (L23399)
 - theorem rule6_allocated_date_notice_rejects_sixth_court_day (L23404)
-**Rule/source references:** [Rule 6(5)(f)(i)–(iii), current consolidated text](https://www.uwc.ac.za/files/files/Uniform-Rules-of-Court-F.pdf#page=31); [Rule 1 default court-day computation](../Uniform-Rules-of-Court.md#L310); [GN R.3397/2023, GG 48571, Rule 6(5)(f)(iii) amendment](https://www.gov.za/sites/default/files/gcis_document/202305/48571gon3397.pdf)
 ### lean/CriminalAndTariffModels.lean — Rule 68 — GN R.810/1986 historical rate amendment
+**Rule/source references:** [GN R.810/1986, GG 10212, p. 4](https://media.lawlibrary.org.za/media/legislation/280622/source_file/5e8008b6c618c4ae/rules-regulating-the-conduct-of-the-proceedings-of-the-several-provincial-and-local-divisions-of-the-high-court-of-south-africa-amendment.pdf)
 **Declarations:** 3  
 - structure HistoricalRule68TariffAmendment (L1723)
 - def gnR8101986Rule68Item3a (L1732)
 - theorem gn_r810_1986_rule68_item3a_rate_substitution (L1740)
-**Rule/source references:** [GN R.810/1986, GG 10212, p. 4](https://media.lawlibrary.org.za/media/legislation/280622/source_file/5e8008b6c618c4ae/rules-regulating-the-conduct-of-the-proceedings-of-the-several-provincial-and-local-divisions-of-the-high-court-of-south-africa-amendment.pdf)
 ## Historical Rule 70(10) percentage amendment — GN R.2164/1987
 - **Model:** `gnR21641987Rule70Subrule10` and theorem `gn_r2164_1987_rule70_10_is_35_percent_excluding_section_i` in `lean/CriminalAndTariffModels.lean`.
 - **Primary source:** Government Gazette 10958, 2 October 1987, p. 34, clauses 42 and 43(2). [Gazette reproduction](https://www.lac.org.na/laws/GGsa/rsagg10958.pdf).
 - **Verified text/effect:** clause 42 substitutes Rule 70(10) with a 35% increase excluding tariff Section I; clause 43(2) expressly commences clause 42 on 2 November 1987.
 - **Proof boundary:** this establishes the historical text and commencement of this amendment only. It does not complete the full Rule 70 amendment chain or current tariff proof.
 ### lean/CriminalAndTariffModels.lean — Rule 70(10) — GN R.2164/1987 historical percentage amendment
+**Rule/source references:** [GN R.2164/1987, GG 10958, p. 34, clauses 42 and 43(2)](https://www.lac.org.na/laws/GGsa/rsagg10958.pdf)
 **Declarations:** 3  
 - structure HistoricalRule70PercentageAmendment (L1755)
 - def gnR21641987Rule70Subrule10 (L1763)
 - theorem gn_r2164_1987_rule70_10_is_35_percent_excluding_section_i (L1770)
-**Rule/source references:** [GN R.2164/1987, GG 10958, p. 34, clauses 42 and 43(2)](https://www.lac.org.na/laws/GGsa/rsagg10958.pdf)
 ### lean/RuleSpecificModels.lean — Rule 2 — sittings, term boundaries and recess
+**Rule/source references:** [GN R.1343/2019, GG 42773, 18 October 2019, Rule 2(1)–(5), pp. 30–31; commencement date 22 November 2019 per consolidated amendment annotation](https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf)
 **Declarations:** 31  
 - structure Rule2CourtSittings (L23427)
 - def ValidRule2CourtSittings (L23454)
@@ -2807,9 +2808,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule2_rejects_other_place_direction_without_section6_7_route (L23664)
 - def rule2NonRecessIntervalWitness (L23669)
 - theorem rule2_rejects_inter_term_interval_not_treated_as_recess (L23673)
-**Rule/source references:** [GN R.1343/2019, GG 42773, 18 October 2019, Rule 2(1)–(5), pp. 30–31; commencement date 22 November 2019 per consolidated amendment annotation](https://www.justice.gov.za/legislation/notices/2019/20191018-gg42773rg10994gon1343-RulesBoard-HC.pdf)
 **Proof boundary:** the model captures the 2019 substituted Rule 2 text, not the full pre-2019 amendment chain. Court-day computation is delegated to Rule 1 and the public-holiday calendar. The declarations prove only the encoded implications and permissions.
 ### lean/RuleSpecificModels.lean — Rule 3 — registrar office hours
+**Rule/source references:** [Rule 3, Uniform Rules of Court, source transcription lines 391–400](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L391-L400); amendment annotation identifies GN R.2410/1991, G. 13558, effective 1 November 1991.
 **Declarations:** 16  
 - inductive Rule3DayKind (L6485)
 - inductive Rule3Transaction (L6492)
@@ -2827,9 +2828,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule3_process_filing_closes_at_15h (L6548)
 - theorem rule3_judicial_direction_requires_acceptance (L6559)
 - theorem rule3_exceptional_circumstances_allow_out_of_hours_access (L6564)
-**Rule/source references:** [Rule 3, Uniform Rules of Court, source transcription lines 391–400](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L391-L400); amendment annotation identifies GN R.2410/1991, G. 13558, effective 1 November 1991.
 **Proof boundary:** represents ordinary weekday opening intervals and the two statutory exceptions. The source text does not settle whether a tender exactly at closing is included; the model uses exclusive closing boundaries. No primary Gazette image audit of the 1991 amendment is claimed.
 ### lean/RuleSpecificModels.lean — Rule 5 — edictal citation
+**Rule/source references:** [Rule 5, Uniform Rules of Court, source transcription lines 766–791](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L766-L791).
 **Declarations:** 12  
 - structure Rule5InstitutingProcessLeave (L6571)
 - def Rule5InstitutingServicePermitted (L6576)
@@ -2843,17 +2844,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule5_nonpersonal_service_requires_whereabouts_and_inquiries (L6634)
 - theorem rule5_publication_requires_form1_approval_and_signature (L6641)
 - theorem rule5_hearing_route_does_not_require_supporting_papers (L6649)
-**Rule/source references:** [Rule 5, Uniform Rules of Court, source transcription lines 766–791](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L766-L791).
 **Proof boundary:** models the leave requirement for instituting process served outside the Republic; material particulars for leave, including the additional whereabouts/inquiry requirements for non-personal service; publication-form requirements; and the alternative hearing route for other documents. The court's open-ended discretion over service method and directions is not reduced to a deterministic outcome.
 ### lean/RuleSpecificModels.lean — Rule 10A — validity challenges
+**Rule/source references:** [Rule 10A, Uniform Rules of Court, source transcription lines 1192–1208](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1192-L1208).
 **Declarations:** 4  
 - structure Rule10AValidityChallenge (L6661)
 - def Rule10ACompliantChallenge (L6669)
 - theorem rule10a_law_validity_challenge_requires_responsible_executive (L6677)
 - theorem rule10a_rules_board_challenge_requires_contemporaneous_notice_and_documents (L6683)
-**Rule/source references:** [Rule 10A, Uniform Rules of Court, source transcription lines 1192–1208](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1192-L1208).
 **Proof boundary:** captures mandatory joinder of responsible provincial/national executive authorities for a validity challenge and contemporaneous Rules Board notice/document service where a Board rule is challenged. It does not model constitutional standing, jurisdiction or substantive validity.
 ### lean/ProceduralFramework.lean — Rule 2 — terms, sessions, recess and special sittings
+**Rule/source references:** [Rule 2, Uniform Rules of Court, source transcription lines 358–391](../Uniform-Rules-of-Court.md#L358-L391); the 2021–2036 term-window data is separately represented in the procedural framework.
 **Declarations:** 12  
 - structure Rule2TermNotice (L451)
 - def Rule2TermNoticeCompliant (L456)
@@ -2867,17 +2868,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule2_non_court_commencement_rolls_forward (L549)
 - theorem rule2_non_court_end_rolls_back (L556)
 - theorem rule2_recess_requires_judge_availability (L563)
-**Rule/source references:** [Rule 2, Uniform Rules of Court, source transcription lines 358–391](../Uniform-Rules-of-Court.md#L358-L391); the 2021–2036 term-window data is separately represented in the procedural framework.
 **Proof boundary:** models Gazette/public-board notice, court-day adjustment of term boundaries, recess suspension and judge availability, and Judge President special-time/place directions. The annual term dates are data-backed separately; complete historic Gazette schedule reconciliation remains open.
 ### lean/ProceduralFramework.lean — Rule 3 — registrar office hours
+**Rule/source references:** [Rule 3, Uniform Rules of Court, source transcription lines 392–399](../Uniform-Rules-of-Court.md#L392-L399).
 **Declarations:** 4  
 - inductive Rule3RegistrarTask (L511)
 - structure Rule3RegistrarOfficeHours (L517)
 - def Rule3RegistrarOfficeHoursCompliant (L528)
 - theorem rule3_judge_direction_requires_registrar_acceptance (L570)
-**Rule/source references:** [Rule 3, Uniform Rules of Court, source transcription lines 392–399](../Uniform-Rules-of-Court.md#L392-L399).
 **Proof boundary:** distinguishes ordinary business and notice-of-intention-to-defend hours from the shorter process/other-document filing window, excludes weekends/public holidays from ordinary hours, and preserves exceptional-circumstance and mandatory judge-direction acceptance. Actual registrar practice and division-specific notices remain outside this Rule text model.
 ### lean/RuleSpecificModels.lean — Rule 4 — service
+**Rule/source references:** [Rule 4, Uniform Rules of Court, source transcription lines 461–738](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L461-L738).
 **Declarations:** 47  
 - inductive Rule4ServiceMethod (L6774)
 - structure Rule4ServiceFacts (L6792)
@@ -2926,9 +2927,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule4ProofOfServiceValid (L7208)
 - theorem rule4_sheriff_service_proved_by_return (L7216)
 - theorem rule4_non_sheriff_service_requires_affidavit (L7223)
-**Rule/source references:** [Rule 4, Uniform Rules of Court, source transcription lines 461–738](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L461-L738).
 **Proof boundary:** models selected domestic service modes, recipient qualifications, domicilium absence, corporate/partnership routes, Sunday/time restrictions, explanation/return duties, alternative court directions and proof. Foreign service, State service, incoming requests, translation/transmission and full Gazette chain remain incomplete.
 ### lean/RuleSpecificModels.lean — Rule 17 — summons
+**Rule/source references:** [Rule 17, Uniform Rules of Court, source transcription lines 1560–1633](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1560-L1633).
 **Declarations:** 26
 - inductive Rule17ClaimType (L7399)
 - inductive Rule17SummonsForm (L7404)
@@ -2956,9 +2957,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule17DefenceSequenceFacts (L7597)
 - def Rule17DefenceSequenceCompliant (L7606)
 - theorem rule17_combined_summons_response_is_due_within_twenty_court_days (L7614)
-**Rule/source references:** [Rule 17, Uniform Rules of Court, source transcription lines 1560–1633](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1560-L1633).
 **Proof boundary:** captures Form 9/Form 10 selection, annexed material facts for non-liquidated claims, 25 km address, conditionally available contact channels, registrar issue/return and alternative service election/consent. Rule 17(1) now models the defendant's notice-of-intention-to-defend trigger and the combined-summons response alternatives, with a 20-court-day deadline computed using the Rule 1 court-day calendar engine; exact 20/21-court-day regression examples are included. Party identity particulars, full clause-level negative coverage, 25-km distance calculation and complete source/version proof remain open.
 ### lean/RuleSpecificModels.lean — Rule 18 — pleading
+**Rule/source references:** [Rule 18, Uniform Rules of Court, source transcription lines 1634–1720](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1634-L1720).
 **Declarations:** 14  
 - structure Rule18PleadingFacts (L7641)
 - def Rule18SignatureCompliant (L7688)
@@ -2974,9 +2975,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule18_injury_claim_requires_injury_and_disability_particulars (L7764)
 - theorem rule18_death_claim_requires_birth_dates (L7776)
 - theorem rule18_noncompliance_entitles_opponent_to_rule30_route (L7782)
-**Rule/source references:** [Rule 18, Uniform Rules of Court, source transcription lines 1634–1720](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1634-L1720).
 **Proof boundary:** captures signature, title, paragraphing, material-fact particularity, denials, field-separated contract nature/time/place/parties and written-copy requirement, divorce/damages/injury/death particulars, implied-term exception and Rule 30 consequence. Signature routes are mutually exclusive and regression-tested. Death-damages representation now requires the deceased's birth date and a proposition covering every claimant's birth date. Exhaustive Rule 18(12) coverage and full clause-level negative/boundary proof remain open.
 ### lean/RuleSpecificModels.lean — Rule 11 — consolidation
+**Rule/source references:** [Rule 11, Uniform Rules of Court, source transcription lines 1209–1224](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1209-L1224).
 **Declarations:** 17  
 - structure Rule11ConsolidationApplication (L7893)
 - def Rule11CourtMayDirectFurtherProcedure (L7906)
@@ -2995,9 +2996,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule11_missing_notice_precludes_valid_consolidation (L7965)
 - theorem rule11_consolidation_order_requires_judicial_convenience (L7972)
 - theorem rule11_no_consolidation_order_without_convenience (L7979)
-**Rule/source references:** [Rule 11, Uniform Rules of Court, source transcription lines 1209–1224](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1209-L1224).
 **Proof boundary:** models separate actions, application by a party, notice to all interested parties, convenience, the consequence that consolidated actions proceed as one, and application of Rule 10 mutatis mutandis. The further-procedure and single-judgment powers are now represented as discretionary availability after consolidation; actual directions/judgments are separately constrained to follow a consolidation order. It does not imply that the court must make either further order. Complete procedural sequencing and adversarial boundary coverage remain open.
 ### lean/RuleSpecificModels.lean — Rule 14 — entity proceedings
+**Rule/source references:** [Rule 14, Uniform Rules of Court, source transcription lines 1306–1405](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1306-L1405).
 **Declarations:** 24  
 - inductive Rule14EntityKind (L8243)
 - structure Rule14EntityProceedingFacts (L8249)
@@ -3023,9 +3024,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule22PleaEvidenceComplete (L9423)
 - def Rule22DetailedPleaAuditComplete (L9430)
 - def rule22PleaAuditEvidenceFixture (L9505)
-**Rule/source references:** [Rule 14, Uniform Rules of Court, source transcription lines 1306–1405](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1306-L1405).
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
+**Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 **Declarations:** 166
 - def rule20DeclarationDeadlineSpecification (L8343)
 - def Rule20DeclarationDateTimely (L8347)
@@ -3193,7 +3194,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule25JoinderOfIssueEffect (L11594)
 - def Rule25JoinderOfIssueCompliant (L11600)
 - theorem rule25_general_joinder_of_issue_operates_as_denial (L11605)
-**Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 **Proof boundary:** covers Rule 20's debt/liquidated-demand declaration trigger, 15-court-day date deadline and conditional separate-claims requirement; Rule 21 strict-necessity, timing, mutually exclusive signature routes, court remedy gateway, mandatory unnecessary-cost disallowance and discretionary wasted costs; Rule 22 trigger-specific 20-court-day date deadline, plea/exception alternatives, content, deemed admissions and reconvention postponement; Rule 23 exception/strike-out gateways and deadlines; Rule 24 reconvention format, Rules 18/20 dependency, third-party leave and title continuation; and Rule 25 replication, reconvention plea, further-pleading deadlines, bare-joinder exception and issue-joined effects. Rule 21/22/23/24/25 source-specific field negatives, court-discretion edge cases and date continuity remain open.
 **Proof boundary:** covers Rule 20's debt/liquidated-demand declaration trigger, 15-court-day date deadline and conditional separate-claims requirement; Rule 21 strict-necessity, timing, mutually exclusive signature routes, court remedy gateway, mandatory unnecessary-cost disallowance and discretionary wasted costs; Rule 22 trigger-specific 20-court-day date deadline, plea/exception alternatives, content, deemed admissions, scoped irregular-step consequence and reconvention postponement; Rule 23 exception/strike-out gateways, prejudice gate, no pleading-over effect and discretionary strike-out power; Rule 24 reconvention format, Rules 18/20 dependency, four joinder modes, leave/entitlement/terms, additional title, discretionary leave and scoped irregular-step consequence; and Rule 25 replication, reconvention plea, further-pleading deadlines, bare-joinder exception and issue-joined effects. Rule 21/23/25 date clocks, field negatives and court-discretion countermodels remain open.
 ### lean/CivilActionSequenceModels.lean — Rule 20 — declaration (legacy supplementary model)
@@ -3517,6 +3517,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
 **Proof boundary:** captures declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Complete Rule 21 costs, Rule 22 deemed admissions/postponement, Rule 23 set-down, Rule 24 alternatives and Rule 25 pleading closure require further refinement.
 ### lean/RuleSpecificModels.lean — Rules 26–30 — barring, condonation, amendment, closure and irregularity
+**Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130).
 **Declarations:** 103  
 - def rule28UnopposedAmendmentExpiryFromNotice (L2884)
 - def Rule26FiveCourtDaysElapsed (L11618)
@@ -3621,10 +3622,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule30_other_order_requires_hearing_and_finding (L13382)
 - theorem rule30_only_extension_application_may_be_taken_before_order_compliance (L13389)
 - def rule30RemedyFixture (L13401)
-**Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130).
 **Proof boundary:** models automatic bar for replication/subsequent pleadings and the five-court-day notice route with the 16 December–15 January exclusion integrated into the calendar count; Rule 27 extension/abridgement after expiry, good cause, discretionary consequence adjustment, condonation and rule nisi revival; Rule 28 amendment notice, objection and unopposed/court-authorised routes; Rule 29 pleadings closure and trial notice; and Rule 30 irregular-step gateways and remedies. Remaining work: integrate the same seasonal calendar into every affected pleading deadline, expand Rule 27 order/terms and all court discretion, and add field-level negative/countermodel evidence.
 
 ### lean/RuleSpecificModels.lean — Rules 31–34 — confession/default, summary judgment, special cases and settlement offers
+**Rule/source references:** [Rules 31–34, Uniform Rules of Court, source transcription lines 2130–2455](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2130-L2455)
 **Declarations:** 38  
 - structure Rule31ConfessionFacts (L13543)
 - def Rule31ConfessionPermitted (L13552)
@@ -3664,9 +3665,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule34CostsReconsiderationWindow (L13923)
 - theorem rule34_offer_acceptance_period_is_fifteen_days (L13927)
 - theorem rule34_default_enforcement_requires_five_day_notice (L13937)
-**Rule/source references:** [Rules 31–34, Uniform Rules of Court, source transcription lines 2130–2455](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2130-L2455)
 **Proof boundary:** models confession signatures/exclusions, non-liquidated default routes and rescission, registrar default judgment/reconsideration, paid-judgment rescission, eligible summary-judgment claims and affidavit/security defences, agreed special cases/separate questions, and settlement offers/tenders, acceptance, default enforcement and without-prejudice confidentiality. Full registrar discretion, all rescission routes, partial summary-judgment orders, Rule 34 costs/address particulars and all exceptions remain open.
 ### lean/RuleSpecificModels.lean — Rule 34A — interim payments
+**Rule/source references:** [Rule 34A, Uniform Rules of Court, source transcription lines 2510–2580](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2510-L2580)
 **Declarations:** 8  
 - structure Rule34AInterimPaymentFacts (L14068)
 - def Rule34AApplicationPermitted (L14095)
@@ -3676,9 +3677,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule34AFinalAdjustmentPermitted (L14140)
 - theorem rule34a_application_requires_expiry_of_notice_to_defend_period (L14143)
 - theorem rule34a_order_requires_liability_admission_or_judgment_and_means (L14173)
-**Rule/source references:** [Rule 34A, Uniform Rules of Court, source transcription lines 2510–2580](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2510-L2580)
 **Proof boundary:** captures eligible personal-injury/death claims, expiry of the notice-to-defend period, affidavit/documentary proof, liability-admission or judgment threshold, means/insurance requirement, payment confidentiality, withdrawal consent and adjustment powers. The model does not yet encode every remedial order, interim-payment calculation or interaction with Rule 6 motion procedure.
 ### lean/RuleSpecificModels.lean — Rule 38 — procuring evidence for trial
+**Rule/source references:** [Rule 38, Uniform Rules of Court, source transcription lines 3257–3439](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3257-L3439).
 **Declarations:** 13  
 - structure Rule38WitnessSubpoena (L14690)
 - def Rule38WitnessSubpoenaCompliant (L14713)
@@ -3693,9 +3694,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule38AudiovisualOrderCompliant (L14807)
 - theorem rule38_subpoena_may_name_no_more_than_four_witnesses (L14820)
 - theorem rule38_affidavit_evidence_yielded_to_reasonable_cross_examination (L14827)
-**Rule/source references:** [Rule 38, Uniform Rules of Court, source transcription lines 3257–3439](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3257-L3439).
 **Proof boundary:** captures Form 16 witness subpoenas, four-person limit, sheriff service, Form 16A production, ten-day production/whereabouts, five-day party notification, privilege routes, oral/affidavit evidence cross-examination restriction, commissions and audiovisual-link requirements. All procedural conditions for commission records and evidence handling remain partial.
 ### lean/RuleSpecificModels.lean — Rule 40 — legal assistance to indigent litigants
+**Rule/source references:** [Rule 40, Uniform Rules of Court, source transcription lines 3569–3659](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3569-L3659).
 **Declarations:** 16  
 - structure Rule40IndigentApplication (L14853)
 - def Rule40ApplicationEligible (L14883)
@@ -3713,9 +3714,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule40CostsDistribution (L14961)
 - def Rule40CostsDistributionCompliant (L14969)
 - theorem rule40_costs_distribution_prioritises_sheriff_then_taxed_practitioner_fees (L14977)
-**Rule/source references:** [Rule 40, Uniform Rules of Court, source transcription lines 3569–3659](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3569-L3659).
 **Proof boundary:** captures natural-person/no-legal-aid eligibility, registrar referral on application and eligibility, continuing-application changed-circumstance and notice route, financial affidavit/property threshold, practitioner means/merits inquiry, gratuitous representation, certificate of probabilis causa, free process, indigent-document heading, roster/rotation and judge-leave control. Opponent remedies are explicitly represented as an on-notice challenge with a discretionary court outcome; costs distribution captures optional inclusion of fees/disbursements, sheriff-first priority, taxed practitioner fees next and pro-rata allocation where necessary. Detailed adversarial conditions, remaining costs edge cases and complete source/version review remain open.
 ### lean/RuleSpecificModels.lean — Rule 41 — withdrawal, abandonment and settlement
+**Rule/source references:** [Rule 41, Uniform Rules of Court, source transcription lines 3660–3694](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3660-L3694).
 **Declarations:** 14
 - structure Rule41WithdrawalFacts (L14990)
 - def Rule41WithdrawalPermitted (L15002)
@@ -3731,9 +3732,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule41SettlementNoticeTimelineCompliant (L15077)
 - theorem rule41_post_setdown_withdrawal_requires_consent_or_leave (L15116)
 - theorem rule41_settlement_or_postponement_must_be_reported_to_registrar (L15127)
-**Rule/source references:** [Rule 41, Uniform Rules of Court, source transcription lines 3660–3694](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3660-L3694).
 **Proof boundary:** models withdrawal before/after set-down, consent/leave, notice, costs consent/application, abandonment and written settlement enforcement on five days' notice. Postponement and discontinuance edge cases remain incomplete.
 ### lean/RuleSpecificModels.lean — Rules 42–44 — rescission, matrimonial interim relief and divorce actions
+**Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 **Declarations:** 34  
 - structure Rule42RescissionVariation (L15242)
 - def Rule42GroundForRelief (L15253)
@@ -3769,9 +3770,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule44_continuation_ineligible_if_defended_or_not_postponed (L15648)
 - theorem rule44_evidence_already_given_does_not_bar_continuation (L15657)
 - theorem rule44_divorce_process_requires_personal_service_or_leave (L15663)
-**Rule/source references:** [Rules 42–44, Uniform Rules of Court, source transcription lines 3835–3927](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3835-L3927).
 **Proof boundary:** models Rule 42's three grounds, including the separate absence-of-affected-party condition in paragraph (a), conditional Rule 42(2) application notice and universal Rule 42(3) proposed-order notice; Rule 43 relief categories, Form 17 sworn application, service/address, 10-day reply, automatic bar, registrar/notice duties, discretionary evidence/disposition and variation powers, plus a distinct Rule 43(5) requirement that any non-dismissal order ensure a just and expeditious decision; and Rule 44 personal service, the undefended/postponed eligibility gate, permissive continuation before another court and non-disqualification of evidence already given. The separate `TrialAndRemedialModels.lean` Rule 44 entry is a service-only legacy subset. Detailed Rule 42 procedural remedies, Rule 43 further evidence/costs edges, Rule 44 service exceptions/full divorce procedure and full amendment/source proof remain open.
 ### lean/RuleSpecificModels.lean — Rule 46 — execution against immovable property
+**Rule/source references:** [Rule 46, current transcription lines 4187–4490](../Uniform-Rules-of-Court.md#L4187-L4490); [GN R.5560/2024, GG 51627, official Gazette pp.22–23](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf); [GN R.3397/2023, GG 48571, official Gazette](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf); clause crosswalk: [GN_R5560_2024_RULE46_RECONCILIATION.md](GN_R5560_2024_RULE46_RECONCILIATION.md).
 **Declarations:** 31  
 - structure Rule46ImmovableExecution (L16162)
 - def rule46ImmovableExecutionDefault (L16237)
@@ -3804,9 +3805,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule46TransferEffectCompliant (L31708)
 - structure Rule46PlanInspectionNotice (L31738)
 - def Rule46PlanInspectionNoticeCompliant (L31747)
-**Rule/source references:** [Rule 46, current transcription lines 4187–4490](../Uniform-Rules-of-Court.md#L4187-L4490); [GN R.5560/2024, GG 51627, official Gazette pp.22–23](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf); [GN R.3397/2023, GG 48571, official Gazette](https://www.justice.gov.za/legislation/notices/2023/20230512-gg48571rg11581gon3397-RB-HC.pdf); clause crosswalk: [GN_R5560_2024_RULE46_RECONCILIATION.md](GN_R5560_2024_RULE46_RECONCILIATION.md).
 **Proof boundary:** models the writ gateway, identifiers, attachment/service, sheriff inspection/locksmith threshold, preferent-creditor/reserve-price gate, 45-day sale/special leave, sheriff notices, sale notice content/publication, CPA auction, Form 21 staged conditions, written further/amended conditions to sheriff at least 25 days before sale, conditions modification, sale venue/first-attaching sheriff/good-cause route subject to Rule 46(8)(d), purchaser default/loss report/eviction, transfer against payment and performance with sheriff acts legally effective as if owner, and distribution-plan preparation/notice/inspection at both sheriff and registrar offices with the written-concurrence alternative. Rule 46 remains partial pending full Rule 46A integration, unchanged subrules, detailed preference arithmetic, remaining sale and remedy exceptions, source-version proof and independent review.
 ### lean/RuleSpecificModels.lean — Rule 46A — residential immovable property
+**Rule/source references:** [Rule 46A, current transcription lines 4491–4689](../Uniform-Rules-of-Court.md#L4491-L4689).
 **Declarations:** 21  
 - def Rule46AttachmentCompliant (L16324)
 - structure Rule46AResidentialExecution (L16598)
@@ -3829,9 +3830,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule46AHighestBidSaleAfterReserveFailureCompliant (L31295)
 - structure Rule46AConditionsOfSaleDirection (L31339)
 - def Rule46AConditionsOfSaleDirectionCompliant (L31345)
-**Rule/source references:** [Rule 46A, current transcription lines 4491–4689](../Uniform-Rules-of-Court.md#L4491-L4689).
 **Proof boundary:** models primary-residence identification, alternative means and court-order-before-writ gate; Form 2A, affected-party notice and personal service/authorised alternative; notice content including hearing date, appearance and 10-day affidavit instructions, applicant/respondent address and email/postal/fax requirements; respondent opposition/submission alternatives and affidavit contents; set-down timing; supporting valuation/encumbrance documents and court-called documents; court powers and good-cause condonation; reserve-price factors, five-day sheriff report, mandatory reconsideration and conditional highest-bid sale; additional-party service direction and court-initiated/affected-party conditions-of-sale power. Rule 46A remains partial pending full clause-level adversarial tests, integration with Rule 46(5)(a) entities and execution-sale procedure, source-version proof and independent review.
 ### lean/RuleSpecificModels.lean — Rule 47 — security for costs
+**Rule/source references:** [Rule 47, current transcription lines 4690–4710](../Uniform-Rules-of-Court.md#L4690-L4710); semantic correction: [RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md](RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md).
 **Declarations:** 12  
 - structure Rule47SecurityForCosts (L16883)
 - def Rule47DemandCompliant (L16907)
@@ -3845,9 +3846,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule47_default_remedy_is_discretionary_after_reasonable_time (L16960)
 - theorem rule47_registrar_increase_requires_application_notice_and_insufficiency (L16967)
 - def rule47SecurityDefault (L31784)
-**Rule/source references:** [Rule 47, current transcription lines 4690–4710](../Uniform-Rules-of-Court.md#L4690-L4710); semantic correction: [RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md](RULE47_SECURITY_FOR_COSTS_RECONCILIATION.md).
 **Proof boundary:** models entitlement/desire and prompt demand notice with grounds and amount; final registrar amount determination where only the amount is contested; optional on-notice court application/stay route after contested liability or 10-day non-furnishing; discretionary default remedies only after a reasonable time; registrar-directed form/amount/manner unless court or parties direct otherwise; and increase on beneficiary application, notice and insufficiency with final decision. A reusable false-state fixture and positive/negative regression matrix now exercise each branch. Rule 47A remains a separate model for the legal-aid exemption. Entitlement categories, reasonable-time boundaries, costs consequences and complete source-version proof remain open.
 ### lean/RuleSpecificModels.lean — Rule 48 — review of taxation
+**Rule/source references:** [Rule 48, current transcription lines 4723–4795](../Uniform-Rules-of-Court.md#L4723-L4795); [GN R.849/2000 substitution](RULE48_TAXATION_REVIEW_RECONCILIATION.md).
 **Declarations:** 14  
 - structure Rule48TaxationReview (L16976)
 - def Rule48ReviewNoticeCompliant (L17017)
@@ -3863,9 +3864,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule48_new_submission_grounds_are_limited_to_reviewed_items (L17095)
 - theorem rule48_further_information_is_circulated_and_referred_forthwith (L17105)
 - def rule48TaxationDefault (L31922)
-**Rule/source references:** [Rule 48, current transcription lines 4723–4795](../Uniform-Rules-of-Court.md#L4723-L4795); [GN R.849/2000 substitution](RULE48_TAXATION_REVIEW_RECONCILIATION.md).
 **Proof boundary:** models the 15-day notice after allocatur and delivery to the taxing master, item-level notice contents and factual-challenge grounds, 20-day stated case supplied to each party and fact-finding record, R100 aggregate threshold/consent, optional 15/20/10-day submission/report sequence, new-ground scope, four judicial powers, further-information circulation and optional party submissions, and discretionary review costs. An integrated false-state fixture and positive/negative regression matrix exercises notice, R100, optional submissions, new-ground limits, further information and judicial/cost powers. Historical amendment verification, Rule 70 interaction, case-law and practitioner review remain open.
 ### lean/RuleSpecificModels.lean — Rule 45 — execution and attachment
+**Rule/source references:** [Rule 45, current transcription lines 3928–4177](../Uniform-Rules-of-Court.md#L3928); [GN R.5560/2024, GG 51627, official Department of Justice Gazette PDF, English pp.19–22](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf); clause crosswalk: [GN_R5560_2024_RULE45_RECONCILIATION.md](GN_R5560_2024_RULE45_RECONCILIATION.md).
 **Declarations:** 61  
 - structure Rule45ExecutionWrit (L17120)
 - def Rule45WritIssueCompliant (L17150)
@@ -3928,23 +3929,23 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule45LienInspectionPower (L31148)
 - structure Rule45GarnisheeShowCauseRight (L31165)
 - def Rule45GarnisheeShowCauseRightCompliant (L31170)
-**Rule/source references:** [Rule 45, current transcription lines 3928–4177](../Uniform-Rules-of-Court.md#L3928); [GN R.5560/2024, GG 51627, official Department of Justice Gazette PDF, English pp.19–22](https://www.justice.gov.za/legislation/notices/2024/20241122-gg51627rg11767gon5560-RB-HighCourt.pdf); clause crosswalk: [GN_R5560_2024_RULE45_RECONCILIATION.md](GN_R5560_2024_RULE45_RECONCILIATION.md).
 **Proof boundary:** models writ/costs alternatives and distribution exclusion, including the specified untaxed-cost exception; sheriff location, satisfaction demand, property-pointing/search sequence, inventory, third-party indemnity and personal-demand notice; sheriff return; Form 19 surety/custody and the conditional duty to produce property unless attachment is legally removed; ordinary/perishable sale split and inter-sheriff notices; incorporeal, pledged/leased/conditional-sale interest and lien attachment, including no-prior-application and warrant-exhibition inspection powers; garnishee attachment, receipt, default notification, creditor show-cause right, contested/uncontested remedies, court-cost discretion and disproportionate-cost comparison/alternative powers; distribution, prior hypothec, certificates, surplus/taxation, third-party real rights and sheriff non-purchase. Rule 45 remains partial: unchanged subrules, Rule 46/58 interactions, complete source-version proof, sale-timing tension and independent practitioner review remain open. Rule 45(12)(h)–(k) are marked repealed in the supplied text; no reconstruction.
 ### lean/RuleSpecificModels.lean — Rule 45A — suspension of orders
+**Rule/source references:** [Rule 45A, current transcription lines 4178–4186](../Uniform-Rules-of-Court.md#L4178).
 **Declarations:** 3  
 - structure Rule45ASuspension (L18003)
 - def Rule45ASuspensionPermitted (L18010)
 - theorem rule45a_appeal_suspension_requires_section18_compliance (L18014)
-**Rule/source references:** [Rule 45A, current transcription lines 4178–4186](../Uniform-Rules-of-Court.md#L4178).
 **Proof boundary:** models court-ordered suspension on application, period deemed fit and the section 18 Superior Courts Act constraint where an appeal is involved. Complete discretionary and case-law boundaries remain open.
 ### lean/RuleSpecificModels.lean — Rule 1A — e-Justice operational scope
+**Rule/source references:** [Rule 1A, GN R.6975/2025, effective 30 January 2026](https://www.gov.za/documents/notices/rules-regulating-conduct-proceedings-high-court-2025-30-jan-2026).
 **Declarations:** 3  
 - structure Rule1AEJusticeOperationalScope (L18064)
 - def Rule1AEJusticeApplies (L18068)
 - theorem rule1a_ejustice_applies_only_where_operational (L18071)
-**Rule/source references:** [Rule 1A, GN R.6975/2025, effective 30 January 2026](https://www.gov.za/documents/notices/rules-regulating-conduct-proceedings-high-court-2025-30-jan-2026).
 **Proof boundary:** Models that Rule 1A applies only where the e-Justice system has been operationally designated; it does not assert universal activation.
 ### lean/RuleSpecificModels.lean — Rule 30A — non-compliance with Rules and orders
+**Rule/source references:** [Rule 30A, Uniform Rules of Court, source transcription lines 2114–2145](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2114-L2145).
 **Declarations:** 9  
 - def rule30ADefaultNoticeDeadlineSpecification (L1923)
 - def Rule30ATenCourtDaysElapsed (L1933)
@@ -3955,9 +3956,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule30ANoticeAndApplicationPermitted (L18095)
 - def Rule30ACourtRemedies (L18101)
 - theorem rule30a_application_requires_ten_day_notice_and_uncured_default (L18105)
-**Rule/source references:** [Rule 30A, Uniform Rules of Court, source transcription lines 2114–2145](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2114-L2145).
 **Proof boundary:** Models qualifying non-compliance, notice and the ten-day opportunity to cure before an application, with the court's remedial discretion.
 ### lean/RuleSpecificModels.lean — Rule 58 — clause-level interpleader model
+**Rule/source references:** [Rule 58, source transcription lines 5648–5734](../Uniform-Rules-of-Court.md#L5648-L5734); [Rule 1 court-day definition, source transcription lines 310–357](../Uniform-Rules-of-Court.md#L310-L357)
 **Declarations:** 11  
 - structure Rule58Interpleader (L19515)
 - def Rule58InterpleaderNoticePower (L19567)
@@ -3970,8 +3971,8 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule58_claimant_particulars_minimum_period_is_fifteen_days (L19639)
 - theorem rule58_execution_interpleader_treats_sheriff_as_applicant (L19648)
 - def rule58InterpleaderFixture (L19656)
-**Rule/source references:** [Rule 58, source transcription lines 5648–5734](../Uniform-Rules-of-Court.md#L5648-L5734); [Rule 1 court-day definition, source transcription lines 310–357](../Uniform-Rules-of-Court.md#L310-L357)
 ### lean/RuleSpecificModels.lean — Rules 59–61 — translators, translations and interpretation
+**Rule/source references:** [Rules 59–61, supplied Uniform Rules transcription lines 5735–5810](../Uniform-Rules-of-Court.md#L5735-L5810).
 **Declarations:** 22  
 - structure Rule59SwornTranslatorAdmission (L18114)
 - def Rule59AdmissionCompliant (L18136)
@@ -3995,9 +3996,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule61_interpreter_must_be_competent_and_sworn (L18581)
 - theorem rule61_official_language_request_uses_party_cost_unless_court_orders_otherwise (L18588)
 - theorem rule61_costs_are_not_triggered_without_interpreter_service (L18598)
-**Rule/source references:** [Rules 59–61, supplied Uniform Rules transcription lines 5735–5810](../Uniform-Rules-of-Court.md#L5735-L5810).
 **Proof boundary:** Models competency/enrolment and oath of sworn translators, sworn translation and the court's alternative route, and interpreter competence, oath and cost allocation.
 ### lean/RuleSpecificModels.lean — Rules 49–52 — pre-2026 civil and criminal appeal baseline
+**Rule/source references:** [Rules 49–52, Uniform Rules of Court, source transcription lines 4796–5254](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4796-L5254).
 **Declarations:** 27  
 - structure Rule49CivilAppealLifecyclePre2026 (L18668)
 - def Rule49Pre2026LeaveApplicationCompliant (L18696)
@@ -4026,9 +4027,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule52SupremeCourtAppealRecordPre2026 (L18891)
 - def Rule52Pre2026RecordTransmissionCompliant (L18903)
 - theorem rule52_pre2026_abbreviated_record_requires_appellant_and_state_agreement (L18913)
-**Rule/source references:** [Rules 49–52, Uniform Rules of Court, source transcription lines 4796–5254](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4796-L5254).
 **Proof boundary:** This is explicitly a pre-2026 baseline and must not be used as the current procedure. It captures earlier appeal lifecycle, deadlines, record and heads requirements. The separate current-2026 group below supersedes its operative deadlines, record-copy counts, electronic filing and appeal routes where GN R.6975/2025 changed them.
 ### lean/RuleSpecificModels.lean — Rules 55–57A — circuit process and curatorship
+**Rule/source references:** [Rules 55–57A, Uniform Rules of Court, source transcription lines 5387–5647](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5387-L5647).
 **Declarations:** 29  
 - inductive Rule55SummonsIssuer (L18924)
 - structure Rule55CircuitCourtProcess (L18931)
@@ -4059,9 +4060,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule57APOCAApplication (L19484)
 - def Rule57APOCAApplicationCompliant (L19501)
 - def Rule57AInterlocutoryApplicationCompliant (L19512)
-**Rule/source references:** [Rules 55–57A, Uniform Rules of Court, source transcription lines 5387–5647](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5387-L5647).
 **Proof boundary:** Partial models for Rule 55 Circuit Court process, Rule 56 optional police service and Rule 39 evidence cross-application, Rule 57 initial curatorship applications and qualified witness/medical evidence, the consultation safeguard before withholding information from the patient, numeric 15-day release notice, prompt Master report/comment and the listed discretionary release-hearing powers, and Rule 57A POCA curator applications. Rule 57 subrules (4), (8)–(11), (14)–(15) and other remaining procedural safeguards remain open; subrule (13)'s curator bonis extension now has an explicit necessary-changes predicate and theorem.
 ### lean/RuleSpecificModels.lean — Rules 63–67A — authentication, archives, commissioners and costs
+**Rule/source references:** [Rules 63–67A, Uniform Rules of Court, source transcription lines 5846–6054](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5846-L6054).
 **Declarations:** 29
 - inductive Rule63DocumentKind (L19863)
 - structure Rule63ForeignDocumentAuthentication (L19872)
@@ -4092,9 +4093,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule67a_unspecified_scale_defaults_to_scale_a (L20411)
 - theorem rule67a_taxing_master_guidelines_are_only_available_for_discretionary_items (L20420)
 - def rule67ACostsFixture (L20431)
-**Rule/source references:** [Rules 63–67A, Uniform Rules of Court, source transcription lines 5846–6054](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L5846-L6054).
 **Proof boundary:** Partial rules models for foreign document authentication/Apostille, civil file destruction and criminal archives transfer, foreign commissioners, writ duration, and costs scales/tariffs and relevant judicial factors. Detailed route evidence and tariff content remain open.
 ### lean/RuleSpecificModels.lean — Rule 71 — repeal of former rules
+**Rule/source references:** [Rule 71, Uniform Rules of Court, source transcription lines 6945–6953](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6945-L6953); substituted by GN R.3397/2023.
 **Declarations:** 9  
 - inductive Rule71PreservedScheduleEntry (L20608)
 - def rule71PreservedScheduleEntries (L20651)
@@ -4105,7 +4106,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule71_appended_schedule_exception_preserves_rule (L20716)
 - theorem rule71_appended_schedule_has_forty_source_rows (L20728)
 - theorem rule71_appended_schedule_entries_are_unique (L20732)
-**Rule/source references:** [Rule 71, Uniform Rules of Court, source transcription lines 6945–6953](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6945-L6953); substituted by GN R.3397/2023.
 - The Rule 71 model separates the section 46 repealed-law route from the section 43(2)(a), as substituted by section 11, route. Its repeal trigger is limited to rules regulating provincial/local division proceedings and excludes rules expressly preserved in the appended Schedule.
 **Source boundary:** Rule 71 text and appended Schedule in Uniform-Rules-of-Court.md; no additional authority introduced.
 **Proof boundary:** models the repealing scope and appended-Schedule saving. It does not independently inventory every saved legacy rule or prove the historical statutory repeal chain.
@@ -4114,6 +4114,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 - The repeal exception is now represented by an optional member of the exact 40-entry Schedule type, rather than an ungrounded boolean. Every constructor is proved to occur in the preserved-entry list.
 ### lean/RuleSpecificModels.lean — Rule 1B — e-Justice system requirements
+**Rule/source references:** [GN R.6975/2025, GG 53897, 24 December 2025, Rules 1A and 1B; effective 30 January 2026](https://www.gov.za/sites/default/files/gcis_document/202512/53897rg11922gon6975.pdf).
 **Declarations:** 32  
 - structure Rule1BSystemScope (L20997)
 - def Rule1BSystemScopeCompliant (L21005)
@@ -4147,9 +4148,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule1b_registered_user_must_update_contact_within_twenty_four_hours (L21223)
 - theorem rule1b_outage_requires_conventional_fallback_and_registrar_upload (L21230)
 - theorem rule1b_rejected_document_resubmission_is_one_day (L21237)
-**Rule/source references:** [GN R.6975/2025, GG 53897, 24 December 2025, Rules 1A and 1B; effective 30 January 2026](https://www.gov.za/sites/default/files/gcis_document/202512/53897rg11922gon6975.pdf).
 **Proof boundary:** models system scope, registered-user responsibilities, PDF and non-PDF filing, hyperlink integrity, hard-copy retention, size segmentation and image quality, exhibit handling, pre-existing proceedings, filing-time and outage fallback, rejection/resubmission, service methods, service-desk functions and electronic adjudication. Full operational rollout schedules, all system-specific technical limits, every exception and all service/deemed-service combinations require further primary-source and implementation verification.
 ### lean/RuleSpecificModels.lean — Rule 68 — sheriff tariff and taxation
+**Rule/source references:** [Rule 68, Uniform Rules of Court, source transcription lines 6039–6130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6039-L6130).
 **Declarations:** 39  
 - structure Rule68SheriffTariffApplication (L20807)
 - def Rule68InFormaPauperisServiceCompliant (L20824)
@@ -4190,9 +4191,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - inductive Rule68Item5cPostSaleChargeKind (L23118)
 - structure Rule68Item5cPostSaleFeeClaim (L23130)
 - def Rule68Item5cPostSaleFeeClaimCompliant (L23145)
-**Rule/source references:** [Rule 68, Uniform Rules of Court, source transcription lines 6039–6130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6039-L6130).
 **Proof boundary:** models in forma pauperis service-fee exemption (while preserving necessary disbursements), least-expensive method with stated exceptions, taxing-officer determination of disputed/unlisted charges, and the 90-day taxation request period. The full current sheriff tariff schedule and all fee item exceptions remain to be formalised.
 ### lean/RuleSpecificModels.lean — Current 2026 appellate models for Rules 49–52
+**Rule/source references:** [GN R.6975/2025, GG 53897, Rules 49, 49A, 50, 51 and 52, effective 30 January 2026](https://www.justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [GN R.7532/2026, GG 54757, Rule 49(13), effective 3 July 2026](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf).
 **Declarations:** 46  
 - structure Rule49CivilAppealCurrent2026 (L23681)
 - def Rule49CurrentLeaveApplicationCompliant (L23726)
@@ -4240,7 +4241,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule49AWrittenArgumentFixture (L32185)
 - theorem rule51_current_section309c_notice_requires_ten_days_or_both_agreements (L33613)
 - theorem rule51_current_section309c_hand_delivery_requires_registrar_receipt_proof (L33623)
-**Rule/source references:** [GN R.6975/2025, GG 53897, Rules 49, 49A, 50, 51 and 52, effective 30 January 2026](https://www.justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf); [GN R.7532/2026, GG 54757, Rule 49(13), effective 3 July 2026](https://www.justice.gov.za/legislation/notices/2026/20260529-gg54757-RG7532-RB-HighCourt.pdf).
 **Rule49 current:**
 **Rule49A current:**
 **Rule50 current:**
@@ -4248,6 +4248,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule52 current:**
 **Proof boundary:** this is the operative 2026 layer for leave, set-down/lapse, e-Justice and conventional record copies, record format/omissions/special-case routes, heads of argument, criminal full-court electronic record and written-argument duties, magistrates' appeal prosecution and record certification, criminal notice service and incarceration, and Supreme Court of Appeal record transmission/poverty treatment. It supplements, and supersedes for current-law use, the explicitly pre-2026 baseline models above. Rule-specific exceptions and all associated procedural interactions remain open.
 ### lean/RuleSpecificModels.lean — Current 2026 Rule 53 review record routes
+**Rule/source references:** [GN R.6975/2025, GG 53897, Rule 53 amendment, effective 30 January 2026](https://www.justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf).
 **Declarations:** 13  
 - structure Rule53ReviewRecordAccessCurrent2026 (L24527)
 - def Rule53CurrentNoticeServiceCompliant (L24548)
@@ -4262,9 +4263,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule53_current_email_access_fallback_requires_chosen_service_address (L24654)
 - theorem rule53_current_hardcopy_fallback_requires_charge_and_delivery (L24663)
 - theorem rule53_current_applicant_must_return_record_portions_by_permitted_channel (L24672)
-**Rule/source references:** [GN R.6975/2025, GG 53897, Rule 53 amendment, effective 30 January 2026](https://www.justice.gov.za/legislation/notices/2025/20251224-gg53897rg11922gon6975-RB-HC.pdf).
 **Proof boundary:** models service of the review notice, 15-day dispatch of the record and reasons, applicant notification, registrar's e-Justice/email/hard-copy access routes, applicant's delivery of relevant record portions, and conditional transcription-cost allocation only where costs are incurred. Positive and negative branch proofs cover each registrar-to-applicant access route, charge and e-Justice failure, and each applicant-to-registrar return route. Full interactions with access permissions, service and all exceptions remain open.
 ### lean/RuleSpecificModels.lean — Rule 3A — semantic procedure model
+**Rule/source references:** [Rule 3A, source transcription lines 401–460](../Uniform-Rules-of-Court.md#L401-L460).
 **Declarations:** 13  
 - structure Rule3AAdvocateAdmission (L24754)
 - def Rule3AInitialApplicationCompliant (L24791)
@@ -4279,9 +4280,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule3a_bar_or_society_service_must_meet_six_week_deadline (L24881)
 - theorem rule3a_identity_verification_affidavit_requires_qualified_examiner (L24889)
 - theorem rule3a_supplemental_service_excludes_paragraph_b_and_ba_material (L24896)
-**Rule/source references:** [Rule 3A, source transcription lines 401–460](../Uniform-Rules-of-Court.md#L401-L460).
 **Proof boundary:** Models the six-week notice, application bundle and identity/disciplinary affidavits, identity verification, prior-attorney fit-and-proper certificate, service on the Bar/Society secretary, supplemental-document service and admission oath. The printed amendment/version chain requires further source proof. No external statutory dependency is imported; any dependency outside the permitted source documentation remains unresolved.
 ### lean/RuleSpecificModels.lean — Rule 16A — semantic procedure model
+**Rule/source references:** [Rule 16A, source transcription lines 1500–1543](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1500-L1543).
 **Declarations:** 10  
 - structure Rule16AAmicusApplication (L24964)
 - def Rule16AConstitutionalNoticeCompliant (L24989)
@@ -4293,34 +4294,34 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule16a_contested_route_requires_service_on_all_parties (L25028)
 - theorem rule16a_contested_route_requires_inability_to_obtain_consent (L25038)
 - theorem rule16a_court_may_amend_only_terms_agreed_in_writing (L25045)
-**Rule/source references:** [Rule 16A, source transcription lines 1500–1543](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1500-L1543).
 **Proof boundary:** Models constitutional-issue notice/board publication, 20-day notice period, consensual admission and five-day filing, contested application within five days after the 20-day period, required content/service, opposition and court discretion. All interaction with national legislation and judicial practice remains open.
 ### lean/RuleSpecificModels.lean — Rule 47A — semantic procedure model
+**Rule/source references:** [Rule 47A, source transcription lines 4710–4735](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4710-L4735).
 **Declarations:** 3  
 - structure Rule47ALegalAidSecurity (L25054)
 - def Rule47ASecurityExemptionApplies (L25059)
 - theorem rule47a_legal_aid_recipient_not_compelled_to_give_security (L25064)
-**Rule/source references:** [Rule 47A, source transcription lines 4710–4735](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L4710-L4735).
 **Proof boundary:** Models the statutory legal-aid recipient's exemption from security for the opposing party's costs, subject to contrary court direction. The exact qualifying-board scope and interactions with other security rules require source review.
 ### lean/RuleSpecificModels.lean — Rule 68 tariff item 5(d)–(e) — movable execution and possession
+**Rule/source references:** [Rule 68 tariff items 5(d)–(e), supplied consolidation lines 6039–6435](../Uniform-Rules-of-Court.md#L6039-L6435).
 **Declarations:** 5  
 - def rule68MovablePercentageFeeHundredths (L35507)
 - def rule68MovableWritSaleCommissionHundredths (L35510)
 - structure Rule68MovablePropertyAndPossessionTariff (L35515)
 - def Rule68MovablePropertyAndPossessionTariffCompliant (L35586)
 - def rule68MovablePropertyAndPossessionFixture (L35662)
-**Rule/source references:** [Rule 68 tariff items 5(d)–(e), supplied consolidation lines 6039–6435](../Uniform-Rules-of-Court.md#L6039-L6435).
 **Proof boundary:** models item 5(d)(i) and (vii) as 9% of the relevant payment with R100 minimum and R974 maximum; (ii) abortive attachment attempt at R100; (iii) withdrawal/stay before attachment at R32; (iv) attachment at R223; (v) R26 first notice and R16 for each additional identical notice; (vi) 3% of the lesser of attached-property value and writ amount, capped at R672; (viii) 9% of money taken in execution, capped at R974; (ix) sale-advertisement preparation at R100; (x) 9% on the first R15,000 or part and 6% thereafter, capped at R634; (xii) third-party claim/release commission protection and the written-direction exception; (xiii) insurance only where necessary and directed in writing, with R53 inclusive fee plus reimbursement of the premium paid. Percentage values are represented in hundredths of a cent to preserve exact arithmetic without inventing a rounding convention. Item 5(d)(xi) is printed as an ellipsis in the supplied source and is deliberately not reconstructed. Item 5(e)(i) requires the continuous and necessary presence of each officer, employed and paid by the sheriff solely to retain possession, and caps a reasonable inclusive fee at R185 per officer per day; (ii) permits only reasonable and necessary removal/storage expenses and reasonable animal stabling/feeding charges; (iii) permits necessary livestock-tending expenses; (iv) permits R8 per day only where no officer is left, no security bond is taken and the attached property remains under sheriff supervision. Positive and negative tests cover the percentage floors/caps, notice aggregation, lesser-value basis, third-party release exception, insurance premium, officer-presence definition, daily cap, ancillary expenses and no-officer/no-bond supervision route. Sole source is the supplied Rule 68 tariff text in Uniform-Rules-of-Court.md; no external source is introduced. Rule 68 remains Partial.
 
 ### lean/RuleSpecificModels.lean — Rule 68 tariff items 6–17 — remaining sheriff charges
+**Rule/source references:** [Rule 68 tariff items 6–17, supplied consolidation lines 6039–6435](../Uniform-Rules-of-Court.md#L6039-L6435).
 **Declarations:** 3  
 - structure Rule68RemainingTariffItems (L35998)
 - def Rule68RemainingTariffItemsCompliant (L36054)
 - def rule68RemainingTariffItemsFixture (L36106)
-**Rule/source references:** [Rule 68 tariff items 6–17, supplied consolidation lines 6039–6435](../Uniform-Rules-of-Court.md#L6039-L6435).
 **Proof boundary:** item 6(a) inventory and stocktaking at R185 per hour or part; item 6(b) necessary inventory assistance at a reasonable inclusive daily fee capped at R185; item 7 returns at R61 per original process, limited to one person per original and providing the return copy when requested; item 8 bail/suretyship/indemnity instrument at R36; item 9 models necessity and A4-page count but deliberately leaves the rate unresolved because the supplied text prints the amount as “8,.0”; item 10 is an ellipsis in the supplied text and remains unmodelled; item 11 criminal-session attendance at R148 per hour or part, capped at R672 per day; item 12 necessary non-formal letters/faxes/e-mails at R27 each, excluding formal letters accompanying process or returns; item 13 necessary telephone attendance at R24 each; item 14 necessary fax/e-mail transmission or receipt at R10 per page, represented separately from telephone attendance; item 15 actual bank charges only; item 16 Rule 58 interpleader at R937; item 17 R330 additional urgent/after-hours charge only on the mandator's written instruction for an item 2 or item 5 service/execution, irrespective of success, payable by the mandator unless the court orders otherwise. Urgency is same-day or within 24 hours of written instruction; after-hours means before 07:00 or after 19:00 Monday–Friday, or Saturday, Sunday or public holiday. Tests cover hourly/day caps, per-process person limit, exact fixed charges, formal-letter exclusion, actual bank charges, Rule 58 gate, 24-hour and after-hours boundaries, payer allocation and the fee's independence from service success. Sole source is the supplied Rule 68 tariff in Uniform-Rules-of-Court.md; no external source is introduced.
 
 ### lean/RuleSpecificModels.lean — Rule 68A — semantic procedure model
+**Rule/source references:** [Rule 68A, source transcription lines 6361–6435](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6361-L6435); GN R.6230/2025, effective 4 July 2025.
 **Declarations:** 7  
 - structure Rule68AIntermediaryAllowance (L25076)
 - def Rule68AAppearanceFeeCompliant (L25101)
@@ -4329,9 +4330,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_hour_capped_daily (L25127)
 - theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents (L25133)
 - def rule68ARegressionFixture (L37557)
-**Rule/source references:** [Rule 68A, source transcription lines 6361–6435](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6361-L6435); GN R.6230/2025, effective 4 July 2025.
 **Proof boundary:** Models R210/hour with R1,680/day cap, least-cost public transport, private transport ceiling, proven parking/tolls, closest residence/business point, subsistence at/over and under 24 hours, full absence period, 600km increments and meal/accommodation exclusion. Annual Public Service rate changes remain unresolved unless the relevant rate source is already included directly in the permitted Uniform Rules source documentation. Nine new positive/negative regression fixtures test the 9-hour daily appearance cap, least-cost public transport, private-transport mileage conditions, the 24-hour subsistence boundary, and the supporting-document requirement for shorter absences.
 ### lean/RuleSpecificModels.lean — Rule 69 — semantic procedure model
+**Rule/source references:** [Rule 69, source transcription lines 6436–6523](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6436-L6523); GN R.4477/2024, effective 12 April 2024.
 **Declarations:** 12  
 - structure Rule69AdvocateTariffApplication (L25143)
 - def Rule69MultiplePractitionerFeesCompliant (L25173)
@@ -4345,9 +4346,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule67A69MultiplePractitionerFeesCompliant (L25289)
 - theorem rule67a69_multiple_practitioner_fee_claim_requires_rule69_court_authorisation (L25297)
 - theorem rule67a69_multiple_practitioner_bill_requires_cost_order_indication (L25305)
-**Rule/source references:** [Rule 69, source transcription lines 6436–6523](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L6436-L6523); GN R.4477/2024, effective 12 April 2024.
 **Proof boundary:** Models one-practitioner default, court-authorised additional practitioners and court-directed scales, A/B/C quarter-hour rates, appearance and minimum-hour treatment, and reservation-fee windows. The full tariff line-item catalogue and every fee exception remain open.
 ### lean/RuleSpecificModels.lean — Rule 70(3B)–(4) — taxation inspection and hearing notice
+**Rule/source references:** [Rule 70(3B)–(4), supplied source text](../Uniform-Rules-of-Court.md#L6524); [Rule 1 court-day definition, same supplied source](../Uniform-Rules-of-Court.md#L1).
 **Declarations:** 6  
 - structure Rule70TaxationNoticeProcedure (L25517)
 - def Rule70TaxationNoticeProcedureCompliant (L25541)
@@ -4355,19 +4356,19 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_pre_enrolment_notice_requires_ten_day_inspection_window (L25582)
 - theorem rule70_opposition_notice_requires_items_and_brief_reasons (L25595)
 - def rule70TaxationNoticeFixture (L25604)
-**Rule/source references:** [Rule 70(3B)–(4), supplied source text](../Uniform-Rules-of-Court.md#L6524); [Rule 1 court-day definition, same supplied source](../Uniform-Rules-of-Court.md#L1).
 **Proof boundary:** models the pre-enrolment Form 26-style notice, 10-court-day inspection opportunity, 10-court-day opposition period with item/reason particulars, the always-required due Rule 70(3B) notice, Rule 70(4)'s separate 10-court-day hearing notice and its three exceptions, and the restricted absence-proceeding route. Seasonal taxation restrictions under Rule 70(3C) remain separately modelled. Remaining Rule 70(1)–(10) conditions and full tariff audit remain open.
 ### lean/RuleSpecificModels.lean — Rule 70(5)–(5A) — taxing-master discretion and misconduct
+**Rule/source references:** [Rule 70(5)–(5A), supplied source text and inline annotations](../Uniform-Rules-of-Court.md#L6524).
 **Declarations:** 5  
 - structure Rule70TaxingMasterDiscretionAndMisconduct (L25677)
 - def Rule70TaxingMasterDiscretionAndMisconductCompliant (L25702)
 - theorem rule70_tariff_departure_requires_exceptional_inequity (L25731)
 - theorem rule70_wasted_costs_require_failure_or_withdrawal (L25739)
 - def rule70TaxingMasterDiscretionFixture (L25746)
-**Rule/source references:** [Rule 70(5)–(5A), supplied source text and inline annotations](../Uniform-Rules-of-Court.md#L6524).
 **Proof boundary:** models extraordinary/exceptional and inequitable tariff departure; the enumerated complexity/time/subject-matter/amount factors; wasted-cost triggers and consideration of appropriate facts/circumstances; the de bonis propriis attorney order; and the three misconduct response routes, including judge-in-chambers referral/report and contempt conditions. Remaining Rule 70 subrules and tariff catalogue proof remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 16 — semantic procedure model
+**Rule/source references:** [Rule 16, source transcription lines 1444–1499](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1444-L1499); GN R.3397/2023, effective 19 June 2023.
 **Declarations:** 19  
 - structure Rule16RepresentationStatus (L25867)
 - def Rule16InitialRepresentationNoticeCompliant (L25897)
@@ -4388,9 +4389,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule16IntegratedTerminationCoherent (L27827)
 - def ValidRule16IntegratedTermination (L27832)
 - theorem rule16_integrated_termination_preserves_notice_and_rule40 (L27838)
-**Rule/source references:** [Rule 16, source transcription lines 1444–1499](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1444-L1499); GN R.3397/2023, effective 19 June 2023.
 **Proof boundary:** Models attorney appearance and service address, party termination, replacement attorney/self-representation address requirements, effective service address and preservation of prior valid service unless the court orders otherwise, attorney withdrawal notices, Rule 4A compliance when fax/e-mail is used, the former client's ten-day notification of a new address to the Registrar and all parties, and subsequent service-cost liability. Three additional theorems and negative boundary examples cover prior-service preservation, Rule 4A withdrawal communications and the ten-day address notification. Interactions with Rule 40 and all exceptional court directions remain open.
 ### lean/RuleSpecificModels.lean — Rule 7 — current authority-to-act model
+**Rule/source references:** [Rule 7, source transcription lines 1019–1060](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1019-L1060).
 **Declarations:** 13  
 - structure Rule7AuthorityToAct (L26038)
 - def Rule7AuthorityDisputeCompliant (L26061)
@@ -4405,10 +4406,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule7_no_authority_dispute_means_no_dispute_deadline_condition (L26115)
 - theorem rule7_dispute_requires_person_acting_for_party (L26124)
 - theorem rule7_state_attorney_exemption_satisfies_appeal_power_gate (L26131)
-**Rule/source references:** [Rule 7, source transcription lines 1019–1060](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1019-L1060).
 **Proof boundary:** models the current Rule 7 authority challenge, dispute and post-dispute proof, appeal set-down and advocate-instruction power, power execution, State Attorney exemption, postponement discretion and actor-specific proof consequences. The separate CivilActionSequenceModels Rule 7 declarations remain a legacy parallel abstraction; no outside authority is used.
 
 ### lean/RuleSpecificModels.lean — Rule 19 — notice of intention to defend
+**Rule/source references:** [Rule 19, source transcription lines 1721–1783](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1721-L1783); [Rule 1 court-day definition, lines 310–357](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L310-L357).
 **Declarations:** 24  
 - structure Rule19CalendarDay (L26137)
 - def Rule19VacationDay (L26144)
@@ -4434,10 +4435,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule19NoWaiverOfJurisdictionOrIrregularity (L26275)
 - theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection (L26279)
 - theorem rule19_late_notice_after_default_application_carries_costs (L26287)
-**Rule/source references:** [Rule 19, source transcription lines 1721–1783](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1721-L1783); [Rule 1 court-day definition, lines 310–357](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L310-L357).
 **Proof boundary:** models the Rule 19(1) section 24 opaque exception, executable 10-court-day clock excluding the inclusive 16 December–15 January vacation, defendant/attorney delivery, 20-court-day State minimum and shorter-period authorisation, service address/contact requirements, personal-service override, alternative-service election, defendant-requested written fax/e-mail consent, refusal/failure and discretionary court-consent route on just terms, non-waiver, and late-notice costs. Official-capacity category detail, 25-km calculation, field-level negatives and historical/source-version proof remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 38A — semantic procedure model
+**Rule/source references:** [Rule 38A, source transcription lines 3384–3429](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3384-L3429).
 **Declarations:** 7  
 - structure Rule38ARefereeReferral (L26328)
 - def Rule38AReferralPermitted (L26351)
@@ -4446,9 +4447,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule38ARemunerationCompliant (L26368)
 - theorem rule38a_referral_requires_written_party_consent (L26371)
 - theorem rule38a_referee_powers_require_court_confirmation (L26376)
-**Rule/source references:** [Rule 38A, source transcription lines 3384–3429](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3384-L3429).
 **Proof boundary:** Models civil-proceeding/party-consent gateway, written referee particulars, expertise/rates/issues/materials/powers/timeframe, court-confirmed powers, reasons/suitability and referee consent, and remuneration where no party agreement exists. All procedural interactions and detailed report-handling are not exhausted.
 ### lean/RuleSpecificModels.lean — Rule 39 — semantic procedure model
+**Rule/source references:** [Rule 39, source transcription lines 3430–3568](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3430-L3568).
 **Declarations:** 11  
 - structure Rule39TrialProcedure (L26383)
 - def rule39TrialProcedureDefault (L26455)
@@ -4461,9 +4462,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule39TransferAndCostsCompliant (L26591)
 - theorem rule39_plaintiff_absence_entitles_defendant_to_absolution_or_proved_judgment (L26601)
 - theorem rule39_trial_record_includes_evidence_and_objections (L26611)
-**Rule/source references:** [Rule 39, source transcription lines 3430–3568](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3430-L3568).
 **Proof boundary:** Models non-appearance/default outcomes, burden and liquidated-demand exception, absolution, split onus, third-party mutatis mutandis route, trial record, transcript access, transfer to magistrates court and trial-control discretion. Full witness/address order, every reply/re-examination condition, oath and all cost-discretion edge cases remain open.
 ### lean/RuleSpecificModels.lean — Rule 40 — opponent remedies and costs distribution
+**Rule/source references:** [Rule 40, source transcription lines 3569–3659](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3569-L3659).
 **Declarations:** 16  
 - structure Rule40OpponentRemedyAndCosts (L26620)
 - def rule40OpponentRemedyAndCostsDefault (L26641)
@@ -4481,9 +4482,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule40IndigentDocumentsHeadedCompliant (L26880)
 - def Rule40RegistrarRosterCompliant (L26884)
 - def Rule40PractitionerConductCompliant (L26890)
-**Rule/source references:** [Rule 40, source transcription lines 3569–3659](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3569-L3659).
 **Proof boundary:** adds the opponent's on-notice dismissal/debarment application, court remedial discretion, and costs distribution priority (sheriff first, then taxed attorney/advocate fees pro rata where needed).
 ### lean/RuleSpecificModels.lean — Rule 41A — complete mediation lifecycle
+**Rule/source references:** [Rule 41A, current source transcription lines 3695–3850](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3695-L3850); GN R.6230/2025, GG 52750, effective 4 July 2025.
 **Declarations:** 20
 - structure Rule41AMediationProcess2025 (L27004)
 - inductive Rule41AMediationDirectionActor (L27046)
@@ -4505,17 +4506,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule41a_joint_minute_must_be_filed_with_registrar (L27225)
 - def Rule41AMediationSettlementRule41Bridge (L27461)
 - theorem rule41a_mediation_settlement_enforcement_uses_rule41_four_day_notice (L27469)
-**Rule/source references:** [Rule 41A, current source transcription lines 3695–3850](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3695-L3850); GN R.6230/2025, GG 52750, effective 4 July 2025.
 **Proof boundary:** models agreement and judicial direction to consider mediation, leave after trial/opposed application starts, signed election minute and mediation agreement, suspension/upliftment, 30-day completion and extension, multi-party/partial-issue mediation, confidentiality exceptions, early completion notice, 5-day extension notice, joint minute/outcome/issues/filing, without-prejudice settlement and Rule 41, and equal mediator fees. Full mediator appointment/qualification and every exceptional route remain open.
 ### lean/RuleSpecificModels.lean — Rule 9 — repealed-rule status
+**Rule/source references:** [Rule 9 repeal annotation, source transcription lines 1128–1132](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1128-L1132); the transcription identifies GN 992/2012, effective 1 January 2013.
 **Declarations:** 4  
 - structure Rule9RepealStatusEvidence (L27529)
 - def Rule9RepealStatusRecorded (L27534)
 - def Rule9PrimaryRepealSourceVerified (L27538)
 - theorem rule9_is_not_modelled_as_current_operative_text (L27541)
-**Rule/source references:** [Rule 9 repeal annotation, source transcription lines 1128–1132](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1128-L1132); the transcription identifies GN 992/2012, effective 1 January 2013.
 **Proof boundary:** Rule 9 is not treated as current operative procedure. The model records the current consolidation's repeal annotation and the identified final repeal instrument. The original Gazette notice image has not yet been independently verified; the Rule9PrimaryRepealSourceVerified predicate is a proof obligation, not a claim that the proof has been supplied. Earlier historical amendment/repeal notices are not reconstructed here.
 ### lean/RuleSpecificModels.lean — Rule 8 — integrated provisional-sentence case
+**Rule/source references:** [Rule 8, source transcription lines 1061–1127](../Uniform-Rules-of-Court.md#L1061-L1127); clause-level source and version qualifications remain in the Rule semantic register.
 **Declarations:** 11  
 - structure Rule8SummonsCall (L21257)
 - def ValidRule8SummonsCall (L21262)
@@ -4528,9 +4529,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule8_integrated_case_preserves_all_component_obligations (L21365)
 - theorem rule8_integrated_case_uses_one_principal_case_gateway (L21383)
 - theorem rule8_integrated_case_aligns_finality_and_security_lapse (L21401)
-**Rule/source references:** [Rule 8, source transcription lines 1061–1127](../Uniform-Rules-of-Court.md#L1061-L1127); clause-level source and version qualifications remain in the Rule semantic register.
 **Proof boundary:** encloses the summons, explicit payment-or-appearance call, typed defendant appearance, issuance/documents, set-down, defendant response/defence, admission, signature/authority evidence, oral-evidence discretion, refusal, restitution security, principal-case gateway, pleading sequence and entry models. Coherence equations prevent the linked submodels from silently diverging on registrar issuance, incorporated Rule 17 requirements, founding-document service, set-down, affidavit/reply timing, oral-evidence issue/election, principal-case eligibility, payment/security alternative, notice, plea, finality and security lapse. This is a structural integration milestone, not exhaustive Rule 8 semantics; clause exceptions, remedies and adversarial boundary coverage remain open.
 ### lean/RuleSpecificModels.lean — Rule 10 — detailed joinder, costs and separate trials
+**Rule/source references:** [Rule 10, source transcription lines 1135–1191](../Uniform-Rules-of-Court.md#L1135-L1191).
 **Declarations:** 30  
 - inductive Rule10ClaimRelationshipMode (L21421)
 - structure Rule10PlaintiffJoinder (L21428)
@@ -4562,9 +4563,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule10_successful_defendant_shortfall_requires_inability_to_recover (L21634)
 - theorem rule10_plaintiff_cost_joint_several_order_preserves_one_payer_discharge (L21641)
 - theorem rule10_plaintiff_cost_excess_recovery_requires_overpayment (L21648)
-**Rule/source references:** [Rule 10, source transcription lines 1135–1191](../Uniform-Rules-of-Court.md#L1135-L1191).
 **Proof boundary:** extends the earlier coarse Rule10JoinderFacts summary with separate typed gateways for each joinder route, conditional joinder, multiple causes, trial disposition, costs consequences and separate trials. The cost model preserves the discretionary force of subrule (4)(a)–(c), including joint-and-several orders, contribution between unsuccessful defendants and the plaintiff shortfall route. It does not infer that any discretionary order must be made. Rule 10 remains partial pending exhaustive paragraph-level exception/remedy review and adversarial tests.
 ### lean/RuleSpecificModels.lean — Rule 13 — integrated third-party proceeding
+**Rule/source references:** [Rule 13, source transcription lines 1233–1305](../Uniform-Rules-of-Court.md#L1233-L1305).
 **Declarations:** 6  
 - structure Rule13IntegratedProceeding (L21880)
 - def Rule13IntegratedProceedingCoherent (L21888)
@@ -4572,9 +4573,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule13_integrated_proceeding_preserves_component_obligations (L21934)
 - theorem rule13_integrated_reconvention_route_requires_rule24 (L21948)
 - theorem rule13_integrated_separation_order_requires_joined_applicant (L21958)
-**Rule/source references:** [Rule 13, source transcription lines 1233–1305](../Uniform-Rules-of-Court.md#L1233-L1305).
 **Proof boundary:** unifies the core Form 7/sheriff-service/timing/defended-third-party/party-status/notice predicates with the incorporated Rule 17/18 statement, third-party pleading and Rule 24 reconvention limits, further-pleading role allocation, existing-party notice and separation models. Coherence equations tie the shared notice, party-status, pleading, reconvention, role, and separation facts together. This is an integrated structural model, not a claim of exhaustive Rule 13 semantics.
 ### lean/RuleSpecificModels.lean — Rule 14 — interpretation, particulars, status, execution and reciprocal routes
+**Rule/source references:** [Rule 14, source transcription lines 1306–1405](../Uniform-Rules-of-Court.md#L1306-L1405).
 **Declarations:** 27  
 - structure Rule14Interpretation (L22002)
 - def Rule14InterpretationValid (L22011)
@@ -4603,9 +4604,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule14DissolutionContinuationFacts (L22189)
 - def Rule14DissolutionContinuationForAssociationMemberValid (L22196)
 - theorem rule14_association_member_continuation_follows_subrule_ten_a (L22204)
-**Rule/source references:** [Rule 14, source transcription lines 1306–1405](../Uniform-Rules-of-Court.md#L1306-L1405).
 **Proof boundary:** formalises the defined terms and relevant date; partnership/firm particulars notice before or after judgment, ten-day response, concurrent Form 8 service and affidavit; deemed-party status, disputed status and discretionary in-limine determination; execution first against partnership assets and then against private assets where partner/estoppel status is established; reciprocal firm/partnership and association routes; association particulars and ten-day compliance; Rule 21(4) cross-application; and continuation against association members/servants/agents after dissolution/discontinuance. Rule 14 remains partial pending integrated state, full status/estoppel interaction, and adversarial execution/reciprocity tests.
 ### lean/RuleSpecificModels.lean — Rule 14 — integrated entity proceeding
+**Rule/source references:** [Rule 14, source transcription lines 1306–1405](../Uniform-Rules-of-Court.md#L1306-L1405).
 **Declarations:** 8  
 - structure Rule14IntegratedProceeding (L22242)
 - def Rule14IntegratedProceedingCoherent (L22253)
@@ -4615,9 +4616,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_private_execution_requires_completed_entity_execution_and_unpaid_balance (L22365)
 - theorem rule14_dissolution_continuation_requires_identified_persons (L22374)
 - theorem rule14_entity_kind_matches_partnership_or_firm_flag (L22382)
-**Rule/source references:** [Rule 14, source transcription lines 1306–1405](../Uniform-Rules-of-Court.md#L1306-L1405).
 **Proof boundary:** joins the core entity facts to interpretation, particulars/Form 8, deemed-party and status-dispute, execution, reciprocal application, association particulars, Rule 21(4), and association-member continuation models. Coherence equations prevent the base proceeding facts and supplementary models from describing divergent particulars, notice, status, execution and association-information states. Rule 14 remains partial pending full status/estoppel evidence and edge-case coverage.
 ### lean/RuleSpecificModels.lean — Rule 15 — substitution, succession and review
+**Rule/source references:** [Rule 15, source transcription lines 1406–1443](../Uniform-Rules-of-Court.md#L1406-L1443).
 **Declarations:** 25  
 - structure Rule15SubstitutionNoticeService (L27550)
 - def Rule15SubstitutionNoticeValid (L27564)
@@ -4644,9 +4645,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule15_application_bundle_requirement_is_conditional (L27758)
 - theorem rule15_trial_bundle_requirement_is_conditional (L27767)
 - theorem rule15_review_application_is_valid_on_twentieth_day (L27794)
-**Rule/source references:** [Rule 15, source transcription lines 1406–1443](../Uniform-Rules-of-Court.md#L1406-L1443).
 **Proof boundary:** models notice to the further person, all parties and Registrar; sheriff service; leave after commencement of an opposed hearing; copies of prior application documents or trial pleadings subject to the represented-party exception; continuation as if joined from commencement and preservation of prior valid steps; representative succession by notice unless the court orders otherwise; and a party's review application within 20 days, with the court's remedial power classified as discretionary. An integrated party-change record ties the notice, substitution, succession and review models together. Rule 15 remains partial pending complete interaction with Rule 40 and adversarial timing/remedy cases.
 ### lean/RuleSpecificModels.lean — Rule 19 — reciprocal electronic-service consent
+**Rule/source references:** [Rule 19(3)(b)–(d), source transcription lines 1721–1785](../Uniform-Rules-of-Court.md#L1721-L1785).
 **Declarations:** 9  
 - structure Rule19ElectronicConsentApplication (L27855)
 - def Rule19ElectronicConsentApplicationValid (L27866)
@@ -4657,7 +4658,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule19IntegratedNoticeCoherent (L27897)
 - def ValidRule19IntegratedNotice (L27906)
 - theorem rule19_integrated_notice_preserves_deadline_service_and_consent_obligations (L27916)
-**Rule/source references:** [Rule 19(3)(b)–(d), source transcription lines 1721–1785](../Uniform-Rules-of-Court.md#L1721-L1785).
 **Proof boundary:** models the defendant's alternative service election, written request for plaintiff consent, plaintiff's written consent or refusal/failure, the defendant's application to court after refusal, court consent on just and appropriate terms, and the discretionary character of the court's power. An integrated Rule19 notice record links the alternative service method and consent state to the ordinary/State notice, address, late-notice and non-waiver predicates.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — supplementary pleading consequences
 **Rule 20 — declaration receipt condition. Declarations:** 0  
@@ -4719,6 +4719,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule 29 — Rule 25 closure and trial set-down integration. Declarations:** 1
 - theorem rule29_rule25_automatic_bar_closes_pleadings (L13084)
 ### lean/RuleSpecificModels.lean — Rule 50 — prosecution, cross-appeal lapse and hearing allocation
+**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 **Declarations:** 13  
 - structure Rule50AppealProsecutionAndCrossAppeal2026 (L32443)
 - def ValidRule50AppealProsecutionAndCrossAppeal2026 (L32454)
@@ -4733,9 +4734,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule50_setdown_notice_requires_twenty_days_to_parties_and_clerk (L32560)
 - theorem rule50_appeal_setdown_notice_also_sets_down_pending_cross_appeal (L32568)
 - theorem rule50_cross_appeal_setdown_notice_also_sets_down_pending_appeal (L32576)
-**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 **Proof boundary:** adds the 60-day appeal prosecution/lapse condition; the automatic prosecution of a duly noted cross-appeal when the main appeal is prosecuted; the 20-day post-lapse cross-appeal hearing-date preservation route; the registrar's prohibition on assigning a hearing date before Rule 50(7)(a)–(c) compliance; the 40-day minimum hearing lead time subject to written consent of all parties; the 20-day written set-down notice to parties and originating clerk; and reciprocal set-down effect for a pending appeal/cross-appeal. This is a source-bounded extension, not completion of Rule 50: record-content/version branches, heads-of-argument edges, urgent directions, full historical amendment proof, integrated date tests and independent review remain open.
 ### lean/RuleSpecificModels.lean — Rule 50 — current record delivery and omission safeguards
+**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [GN R.6975/2025 current Rule 50 overlay](../AMENDMENT_REGISTER.md#L26); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 **Declarations:** 11  
 - structure Rule50CurrentRecordDelivery2026 (L32768)
 - def ValidRule50CurrentRecordDelivery2026 (L32782)
@@ -4748,9 +4749,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule50_other_record_omissions_require_no_merits_bearing_and_filed_written_consent (L32861)
 - theorem rule50_court_may_require_entire_original_record (L32870)
 - theorem rule50_special_case_requires_exclusive_point_of_law_and_party_agreement (L32877)
-**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [GN R.6975/2025 current Rule 50 overlay](../AMENDMENT_REGISTER.md#L26); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 **Proof boundary:** models the substituted electronic/offline record delivery branches; the registrar-requested additional offline copies for appeals heard by more than two judges; completeness, index, certification and retained record-format requirements; omission of formal documents only where they do not affect the merits and with an omission list; written, signed and filed party consent for other omissions with no bearing on the appeal point; the court's power to require the entire original record; and the exclusive-point-of-law/party-agreement special-case route. This does not close the historical version chain, detailed positive/negative copy-count tests, the heads-of-argument/urgent-direction branches or independent review.
 ### lean/RuleSpecificModels.lean — Rule 50 — heads of argument and urgent directions
+**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [GN R.6975/2025 current Rule 50 overlay](../AMENDMENT_REGISTER.md#L26); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 **Declarations:** 9  
 - structure Rule50HeadsOfArgument2026 (L32907)
 - def ValidRule50HeadsOfArgument2026 (L32916)
@@ -4761,9 +4762,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def ValidRule50UrgentAppealDirection2026 (L32956)
 - theorem rule50_urgent_direction_requires_consultation_and_time_and_manner (L32964)
 - theorem rule50_non_merits_formal_documents_must_be_omitted (L33155)
-**Rule/source references:** [Rule 50, supplied source lines 5042–5165](../Uniform-Rules-of-Court.md#L5042-L5165); [GN R.6975/2025 current Rule 50 overlay](../AMENDMENT_REGISTER.md#L26); [current Rule 50 version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 **Proof boundary:** captures the appellant's 15-day and respondent's 10-day heads/authorities delivery requirements; the three additional registrar copies for each party only when e-Justice is not operational; and the Judge President's discretionary urgent-treatment direction, conditioned on consultation and specification of disposal time and manner. This does not certify the full Rule 50 history or close the remaining integrated date, exception, source-image and independent-review work.
 ### lean/RuleSpecificModels.lean — Rule 49A — historical local-division routing version boundary
+**Rule/source references:** [Rule 49A, supplied historical source lines 4986–5041](../Uniform-Rules-of-Court.md#L4986-L5041); [GN R.6975/2025 current-version summary](CURRENT_RULE_SOURCE_BASELINE.md); [GN R.6975/2025 source record](../AMENDMENT_REGISTER.md#L26).
 **Declarations:** 6  
 - inductive Rule49ARoutingVersion2026 (L33258)
 - structure Rule49ALocalDivisionRouting2026 (L33263)
@@ -4771,22 +4772,21 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule49a_current_2026_version_does_not_carry_historical_local_division_routing (L33284)
 - theorem rule49a_historical_full_court_direction_requires_dpp_and_appellant_notice (L33291)
 - theorem rule49a_historical_no_full_court_direction_requires_provincial_registrar_notice (L33308)
-**Rule/source references:** [Rule 49A, supplied historical source lines 4986–5041](../Uniform-Rules-of-Court.md#L4986-L5041); [GN R.6975/2025 current-version summary](CURRENT_RULE_SOURCE_BASELINE.md); [GN R.6975/2025 source record](../AMENDMENT_REGISTER.md#L26).
 **Proof boundary:** retains the historical Rule 49A(1)(c) Witwatersrand Local Division routing as a pre-30 January 2026 version, including the Judge President's full-court direction and the alternative registrar notification routes. The 2026 current version explicitly does not carry that historical routing obligation. Positive historical branches and a negative current-version case are executable. This does not complete the remaining Rule 49A statutory exceptions or independent source/practitioner review.
 ### lean/RuleSpecificModels.lean — Rule 49A(1)(b) — opaque section 316(5)(b) dependency
+**Rule/source references:** [GN R.6975/2025 Rule 49A amendment, Gazette p. 34](../AMENDMENT_REGISTER.md#L26); [current Rule 49A version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 **Declarations:** 3  
 - structure Rule49ASection3165bRecordGate2026 (L33380)
 - def ValidRule49ASection3165bRecordGate2026 (L33384)
 - theorem rule49a_section3165b_condition_required_for_full_court_record_route (L33390)
-**Rule/source references:** [GN R.6975/2025 Rule 49A amendment, Gazette p. 34](../AMENDMENT_REGISTER.md#L26); [current Rule 49A version summary](CURRENT_RULE_SOURCE_BASELINE.md).
 **Proof boundary:** makes the express Rule 49A(1)(b) “subject to section 316(5)(b)” dependency visible as an opaque premise only when the section 315(3) full-court record route is invoked. The contents of the Criminal Procedure Act provision are not imported or assumed. Positive, negative and inapplicable-route examples are included. The external statutory condition remains unresolved within the user's source boundary until that instrument is directly included in the repository's authorised source documentation.
 ### lean/RuleSpecificModels.lean — Rule 52(1)(c) — section 319 abbreviated/full record boundary
+**Rule/source references:** [Rule 52, supplied source lines 5225–5280](../Uniform-Rules-of-Court.md#L5225-L5280); [GN R.6975/2025 Rule 52 current-version overlay](CURRENT_RULE_SOURCE_BASELINE.md); [amendment source record](../AMENDMENT_REGISTER.md#L26).
 **Declarations:** 4  
 - structure Rule52Section319AbbreviationAndWholeRecord2026 (L33669)
 - def ValidRule52Section319AbbreviationAndWholeRecord2026 (L33677)
 - theorem rule52_section319_without_agreed_abbreviation_transmits_whole_record (L33688)
 - theorem rule52_supreme_court_call_for_whole_section319_record_must_be_satisfied (L33695)
-**Rule/source references:** [Rule 52, supplied source lines 5225–5280](../Uniform-Rules-of-Court.md#L5225-L5280); [GN R.6975/2025 Rule 52 current-version overlay](CURRENT_RULE_SOURCE_BASELINE.md); [amendment source record](../AMENDMENT_REGISTER.md#L26).
 **Proof boundary:** models the full-record default where appellant and State have not agreed to an abbreviated record; the agreement, sufficiency and certification conditions for an abbreviated record; the Supreme Court of Appeal's retained power to call for the whole record; and the obligation to transmit the whole record when that power is exercised. The existing six-copy sections 316/318 route is unchanged. Positive and negative branch witnesses are executable. Rule 52 remains Partial pending full historical source/version proof, all copy/fee exceptions and independent review.
 ### lean/RuleSpecificModels.lean — Rule 54(5) — Circuit Court registrar-office exception
 **Declarations:** 1  
@@ -4799,6 +4799,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Rule/source references:** [Rule 55, supplied consolidation lines 5387–5434](../Uniform-Rules-of-Court.md#L5387-L5434).
 **Proof boundary:** shared valid baseline fixture for positive and negative witnesses over all eight Rule 55 subrules; test examples are intentionally not counted as declarations.
 ### lean/RuleSpecificModels.lean — Rule 70(1)–(3A), (6)–(9) — taxation scope, indemnity, VAT, copying and page rules
+**Rule/source references:** [Rule 70(1)–(3A), (6)–(9), supplied source lines 6526–6673](../Uniform-Rules-of-Court.md#L6526-L6673).
 **Declarations:** 7  
 - structure Rule70ScopeIndemnityAndCopying (L34115)
 - def Rule70ScopeIndemnityAndCopyingCompliant (L34150)
@@ -4807,10 +4808,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_earlier_mandate_preserves_prior_taxation_provisions (L34228)
 - theorem rule70_requested_taxation_material_must_be_necessary (L34235)
 - theorem rule70_vat_addition_requires_chargeability (L34242)
-**Rule/source references:** [Rule 70(1)–(3A), (6)–(9), supplied source lines 6526–6673](../Uniform-Rules-of-Court.md#L6526-L6673).
 **Proof boundary:** models the bill's litigious-work/attorney-capacity scope and the exclusion where another officer is empowered to tax; preservation of prior taxation provisions for work pursuant to a pre-promulgation mandate; the taxing master's discretionary call for necessary records; the necessary/proper indemnity threshold and enumerated exclusions against the opposing party; VAT only where chargeable; prohibition of unnecessary brief duplication; discretionary copying only for documents reasonably required; reduction/disallowance where printed forms could reasonably reduce copying; separate remuneration for each necessarily engaged attorney for work necessarily done; and the 250-word page minimum excluding First Schedule forms, counting each four figures as one word. Tests cover each conditional boundary, including the 16-figure/246-word and 15-figure/246-word page edge. This does not prove the appended tariff's item rates or historical/current rate transition; those remain separately open. Sole source is Rule 70 and its inline annotations in Uniform-Rules-of-Court.md; no external authority has been added.
 
 ### lean/RuleSpecificModels.lean — Rule 70(10) — historical tariff date transitions
+**Rule/source references:** [Rule 70(10) and its inline amendment annotations, supplied source lines 6675–6686](../Uniform-Rules-of-Court.md#L6675-L6686).
 **Declarations:** 8  
 - inductive Rule70HistoricalTariffTreatment (L34327)
 - def rule70HistoricalTariffTreatmentForAct (L34334)
@@ -4820,10 +4821,10 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_act_after_1991_commencement_receives_one_hundred_percent_increase (L34360)
 - theorem rule70_act_on_1993_tariff_change_date_remains_in_prior_period (L34364)
 - theorem rule70_act_after_1993_tariff_change_uses_r974_tariff_only (L34368)
-**Rule/source references:** [Rule 70(10) and its inline amendment annotations, supplied source lines 6675–6686](../Uniform-Rules-of-Court.md#L6675-L6686).
 **Proof boundary:** classifies the historical treatment of an act by the act's date: the prior tariff through 10 March 1989; 70% increase after that commencement date; 100% increase after 1 November 1991; and only the R974 tariff for acts after 1 July 1993. Exact-day and first-day-after boundary theorems prove the transitions. This models the express Rule 70(10) historical treatment only; it does not reconstruct missing tariff schedules or prove the monetary value of any historical item. Sole source is Rule 70(10) and the inline amendment annotations in Uniform-Rules-of-Court.md.
 
 ### lean/RuleSpecificModels.lean — Rule 70 appended tariff Sections A–D and F — fixed-rate item catalogue
+**Rule/source references:** [Rule 70 appended Tariff of Fees of Attorneys, supplied source lines 6688–6942](../Uniform-Rules-of-Court.md#L6688-L6942).
 **Declarations:** 6  
 - inductive Rule70AttorneyTariffUnit (L34375)
 - inductive Rule70AttorneyTariffFixedItem (L34384)
@@ -4831,57 +4832,57 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule70AttorneyTariffFixedUnit (L34486)
 - theorem rule70_attorney_tariff_fixed_rates_are_source_exact (L34500)
 - theorem rule70_attorney_tariff_fixed_units_are_source_exact (L34532)
-**Rule/source references:** [Rule 70 appended Tariff of Fees of Attorneys, supplied source lines 6688–6942](../Uniform-Rules-of-Court.md#L6688-L6942).
 **Proof boundary:** records the fixed per-unit amounts and charging units for Section A items 1–9; Section B items 1–3; Section C items 1–2; Section D items 1, 2 and 7; and Section F items 1–2. Rates are represented in cents to avoid floating-point ambiguity. The catalogue deliberately does not invent entries for the source's omitted/ellipsis Section D item 4, and does not flatten discretionary, percentage, actual-cost, cross-rule or conditional items into fixed amounts. Those special tariff rules remain outstanding.
 
 ### lean/RuleSpecificModels.lean — Rule 70 appended tariff — variable, discretionary and bill-of-costs conditions
+**Rule/source references:** [Rule 70 appended Tariff of Fees of Attorneys, supplied source lines 6688–6942](../Uniform-Rules-of-Court.md#L6688-L6942).
 **Declarations:** 5  
 - def rule70FiveMinuteUnits (L34567)
 - structure Rule70AttorneyTariffSpecialConditions (L34570)
 - def Rule70AttorneyTariffSpecialConditionsCompliant (L34639)
 - theorem rule70_five_minute_or_part_units_round_up (L34725)
 - def rule70AttorneyTariffSpecialFixture (L34737)
-**Rule/source references:** [Rule 70 appended Tariff of Fees of Attorneys, supplied source lines 6688–6942](../Uniform-Rules-of-Court.md#L6688-L6942).
 **Proof boundary:** formalises the Section A item 11 travel/waiting cap and necessary reasonable conveyance; Section D item 3 actual telephone cost plus attorney/candidate five-minute-or-part units; Section D item 5 witness expense and preparation-fee conditions; Section D item 6 15% increase only under a Rule 67A(4)(a) costs order and as allowed at taxation; Section E item 1's 11% bill-drawing fee and its taxed/untaxed base; Section E item 2's 11%/6%/3% progressive taxation-attendance bands; Section E item 3 third-party drafting certificate, refusal/denial triggers and strict greater-than-20% item-or-amount threshold; and the R322 minimum for each of items 1 and 2. Tests include five-minute rounding, travel caps, telephone arithmetic, witness preparation, 15% uplift, percentage and minimum-fee boundaries. Source is only the appended tariff in Uniform-Rules-of-Court.md.
 
 ### lean/RuleSpecificModels.lean — Rule 70 tariff Rule 69 cross-reference and Section B notes
+**Rule/source references:** [Rule 70 appended Tariff, Sections A item 10 and B items 1–3, supplied source lines 6690–6812](../Uniform-Rules-of-Court.md#L6690-L6812).
 **Declarations:** 4  
 - structure Rule70AttorneyTariffCrossReferenceAndSectionB (L35167)
 - def Rule70AttorneyTariffCrossReferenceAndSectionBCompliant (L35179)
 - theorem rule70_section_b_attorney_work_uses_section_b_not_rule_69 (L35193)
 - def rule70AttorneyTariffCrossReferenceFixture (L35200)
-**Rule/source references:** [Rule 70 appended Tariff, Sections A item 10 and B items 1–3, supplied source lines 6690–6812](../Uniform-Rules-of-Court.md#L6690-L6812).
 **Proof boundary:** Section A item 10 applies the Rule 69 tariff where an attorney appears or performs another advocate function under the Legal Practice Act. Section B Note 2 gives precedence to the Section B fee where an attorney performs work listed in Section B, and excludes the Rule 69 fee for that work. Section B Note 1 requires the number of dispatched letters and total amount charged to be specified; individual particulars need not be itemised, and the underlying papers must be available for inspection by the opposing party and taxing officer if correctness is disputed. Sole source is the appended tariff in Uniform-Rules-of-Court.md.
 
 ### lean/RuleSpecificModels.lean — GN R.6753/2025 Rule 70 replacement tariff overlay — effective 28 November 2025
+**Rule/source references:** [GN R.6753/2025, GG 53572, 24 October 2025, as recorded in the repository's amendment/source documentation](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
 **Declarations:** 5  
 - inductive Rule70AttorneyTariffVersion (L34424)
 - def rule70AttorneyTariffRateCents (L34429)
 - def rule70TelephoneTimeRateCents (L34450)
 - def rule70MinimumBillFeeCents (L34458)
 - theorem rule70_november_2025_replacement_tariff_rates_are_source_exact (L35250)
-**Rule/source references:** [GN R.6753/2025, GG 53572, 24 October 2025, as recorded in the repository's amendment/source documentation](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
 **Proof boundary:** preserves the 4 July 2025 base tariff and adds a separately named 28 November 2025 version. The replacement overlay records Section A attorney/candidate rates R440/R137 per quarter-hour; Section B R177/R440/R177 per page; Section C R89 per page and R440/R137 per quarter-hour; Section D R8 per A4 page, R440/R137 per quarter-hour, R148/R45 per five minutes and R2 per upload page; Section E minimum R350 per item for items 1 and 2; and Section F R874 per warrant and R219 per reissue. The 15% Section D6 uplift and Section E percentage bands are unchanged. Tests prove all fixed-rate item identities, telephone rates, minimum fee, travel cap, telephone calculation and minimum-fee boundary under the November 2025 version. The source-confirmed Section D4 ellipsis remains unfilled. Source is the GN R.6753 amendment fact record already included in AMENDMENT_REGISTER.md and CURRENT_RULE_SOURCE_BASELINE.md; no additional source introduced.
 
 
 
 
 ### lean/RuleSpecificModels.lean — Rule 70 tariff item-specific work and document conditions
+**Rule/source references:** [Rule 70 appended tariff, Sections B–D](../Uniform-Rules-of-Court.md); [GN R.6753/2025 tariff facts](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
 **Declarations:** 4  
 - structure Rule70AttorneyTariffWorkScope (L35372)
 - def Rule70AttorneyTariffWorkScopeCompliant (L35399)
 - def rule70AttorneyTariffWorkScopeFixture (L35424)
 - theorem rule70_tariff_work_scope_requires_item_specific_work (L35451)
-**Rule/source references:** [Rule 70 appended tariff, Sections B–D](../Uniform-Rules-of-Court.md); [GN R.6753/2025 tariff facts](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
 **Proof boundary:** separates necessary-copy, paper-only scanning, arranged translation, checked/verified/described portal upload, formal-document exclusions, necessary-document, letter, perusal and sorting/pagination conditions. The entries are indexed to the existing Rule 70 text and GN R.6753 source facts already documented in the repository.
 ### lean/RuleSpecificModels.lean — Rule 70 Section E percentage-fee arithmetic
+**Rule/source references:** [Rule 70 appended tariff, Section E items 1–2](../Uniform-Rules-of-Court.md); [GN R.6753/2025 tariff facts](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
 **Declarations:** 3  
 - def rule70SectionEBillDrawingFeeHundredthsOfCent (L34466)
 - def rule70SectionETaxationAttendanceFeeHundredthsOfCent (L34470)
 - theorem rule70_section_e_percentage_fees_are_exact_piecewise_amounts (L34476)
-**Rule/source references:** [Rule 70 appended tariff, Section E items 1–2](../Uniform-Rules-of-Court.md); [GN R.6753/2025 tariff facts](../AMENDMENT_REGISTER.md#gn-r6753-tariff-facts-extracted); [current Rule source baseline](CURRENT_RULE_SOURCE_BASELINE.md).
 **Proof boundary:** Section E item 1 is represented as exactly 11% of the applicable attorney-fee base (fees as charged when untaxed, or allowed on taxation when taxed). Item 2 is represented as 11% of the first R10,000 or portion, 6% of the next R10,000 or portion, and 3% of the balance. Values are retained in hundredths of a cent, so no rounding convention absent from the source is invented. Boundary evaluations cover zero, both bracket transitions, and amounts immediately beyond each transition.
 ### lean/SouthAfricanUniformRules.lean — Rules 1–6 foundational and service models
+**Rule/source references:** [Uniform Rules transcription, Rules 1–6](../Uniform-Rules-of-Court.md); [Rule 4 clause-closure audit](RULE4_SERVICE_COMPLETION_AUDIT.md); [Rule 5 edictal-citation audit](RULE5_EDICTAL_CITATION_AUDIT.md); [Rule 6 applications audit](RULE6_APPLICATIONS_AUDIT.md)
 **Declarations:** 254  
 - inductive LegalInstrument (L20)
 - inductive ApplicationInitiator (L28)
@@ -5137,7 +5138,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule6_fifteen_day_state_period_satisfies_default (L1778)
 - theorem rule6_twenty_three_hour_return_day_notice_is_insufficient (L1787)
 - theorem rule4_invalid_service_clock_time_rejected (L1800)
-**Rule/source references:** [Uniform Rules transcription, Rules 1–6](../Uniform-Rules-of-Court.md); [Rule 4 clause-closure audit](RULE4_SERVICE_COMPLETION_AUDIT.md); [Rule 5 edictal-citation audit](RULE5_EDICTAL_CITATION_AUDIT.md); [Rule 6 applications audit](RULE6_APPLICATIONS_AUDIT.md)
 
 ### lean/RuleSpecificModels.lean — Rule 32 and current declaration reconciliation
 
@@ -5305,6 +5305,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Declarations:** 0
 
 ### lean/RuleSpecificModels.lean — Rule 10 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 10 text and inline amendment annotations.
 **Declarations:** 11  
 - inductive Rule10ReliefMode (L36313)
 - structure Rule10IntegratedJoinderFacts (L36320)
@@ -5317,18 +5318,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule10JoinedProceedingDisposition (L36375)
 - def Rule10DispositionWithinExpressPowers (L36392)
 - theorem rule10_joined_plaintiff_costs_order_is_limited_to_costs_caused_by_joinder (L36411)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 10 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 11 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 11 text and inline amendment annotations.
 **Declarations:** 5  
 - structure Rule11ConsolidationFacts (L36421)
 - def Rule11ConsolidationGateway (L36432)
 - def Rule11ConsolidationConsequences (L36436)
 - theorem rule11_consolidation_requires_application_notice_and_convenience (L36441)
 - theorem rule11_consolidation_order_makes_actions_proceed_as_one (L36448)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 11 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 12 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 12 text and inline amendment annotations.
 **Declarations:** 6  
 - structure Rule12InterventionFacts (L36459)
 - def Rule12InterventionGateway (L36469)
@@ -5336,9 +5337,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule12_intervention_requires_one_of_the_two_standing_bases (L36477)
 - theorem rule12_intervention_requires_notice_to_all_parties (L36484)
 - theorem rule12_leave_order_requires_intervention_application (L36490)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 12 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 13 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 13 text and inline amendment annotations.
 **Declarations:** 8  
 - structure Rule13PleadingRightsFacts (L36500)
 - def Rule13PleadingRightsCompliant (L36513)
@@ -5348,9 +5349,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule13IntegratedSeparationOfThirdPartyIssues (L36549)
 - def Rule13IntegratedSeparationOrderCompliant (L36556)
 - theorem rule13_integrated_separation_order_requires_application_by_joined_party (L36563)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 13 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 14 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 14 text and inline amendment annotations.
 **Declarations:** 7  
 - structure Rule14AssociationMemberExtensionFacts (L36574)
 - def Rule14AssociationMemberExtensionCompliant (L36589)
@@ -5359,9 +5360,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule14_association_member_liability_requires_form8_and_party_status (L36611)
 - theorem rule14_disputed_association_member_status_may_be_determined_in_limine (L36622)
 - theorem rule14_association_subrule12_carries_rule21_4_procedure (L36633)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 14 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 16 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 16 text and inline amendment annotations.
 **Declarations:** 16  
 - structure Rule16RepresentationAndWithdrawalFacts (L36679)
 - def Rule16RepresentationCompliant (L36708)
@@ -5379,17 +5380,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule16a_constitutional_issue_requires_contemporaneous_notice (L36833)
 - theorem rule16a_application_without_consent_requires_service_on_all_parties (L36841)
 - theorem rule16a_opposition_requires_five_day_answering_affidavit (L36848)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 16 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 17 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 17 text and inline amendment annotations.
 **Declarations:** 4  
 - inductive Rule17ClaimKind (L36858)
 - structure Rule17SummonsComprehensiveFacts (L36863)
 - def Rule17SummonsCompliant (L36904)
 - theorem rule17_combined_summons_response_period_is_twenty_days (L36944)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 17 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 18 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 18 text and inline amendment annotations.
 **Declarations:** 7  
 - structure Rule18PleadingComprehensiveFacts (L36957)
 - def Rule18ExtendedSignatureCompliant (L37000)
@@ -5398,9 +5399,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule18_contract_pleading_requires_written_copy_when_written (L37043)
 - theorem rule18_personal_injury_damages_require_particularised_injury_and_disability (L37052)
 - theorem rule18_noncompliance_is_irregular_step_and_engages_rule30 (L37061)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 18 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 31 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 31 text and inline amendment annotations.
 **Declarations:** 13  
 - structure Rule31ConsentBasedRescissionFacts (L37082)
 - def Rule31ConsentBasedRescissionApplication (L37089)
@@ -5415,9 +5416,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule31RegistrarDecisionCompliant (L37154)
 - theorem rule31_registrar_must_refer_residential_execution_to_court (L37165)
 - theorem rule31_registrar_default_judgment_requires_written_application (L37172)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 31 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 32 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 32 text and inline amendment annotations.
 **Declarations:** 15  
 - def Rule32ClaimClassificationCompliant (L37181)
 - def Rule32IntegratedApplicationCompliant (L37185)
@@ -5434,9 +5435,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def Rule32IntegratedCostsOrderCompliant (L37273)
 - theorem rule32_stay_for_defendant_costs_requires_improper_application_or_known_defence (L37282)
 - theorem rule32_attorney_client_costs_after_trial_require_unreasonable_defence (L37290)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 32 text and inline amendment annotations.
 
 ### lean/RuleSpecificModels.lean — Rule 37 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 37 text and inline amendment annotations.
 **Declarations:** 15  
 - structure Rule37BAdministrativeArchivingFacts (L37307)
 - def Rule37B24MonthPeriodExpired (L37327)
@@ -5453,25 +5454,25 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule37b_extension_order_requires_timetable_and_trial_setdown_deadline (L37407)
 - theorem rule37b_extension_grant_requires_rule37a_referral (L37415)
 - def rule37BRegressionFixture (L37442)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 37 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 19 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 19 text and inline amendment annotations.
 **Declarations:** 4  
 - structure Rule19LateNotice (L786)
 - def ValidRule19LateNotice (L793)
 - theorem rule19_late_notice_before_judgment_remains_permitted (L799)
 - theorem rule19_late_notice_after_default_judgment_not_within_rule19_5_window (L809)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 19 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 21 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 21 text and inline amendment annotations.
 **Declarations:** 4  
 - structure Rule21PermittedRequest (L818)
 - def ValidRule21PermittedRequest (L829)
 - theorem rule21_request_requires_close_necessity_and_twenty_day_lead (L836)
 - theorem rule21_non_personal_litigant_requires_both_signatures (L844)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 21 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 22 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 22 text and inline amendment annotations.
 **Declarations:** 6  
 - structure Rule22PleaDeadline (L857)
 - def ValidRule22PleaDeadline (L864)
@@ -5479,24 +5480,24 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule22UnaddressedAllegation (L877)
 - def Rule22AllegationTreatment (L882)
 - theorem rule22_material_allegation_neither_admitted_nor_denied_is_deemed_admitted (L886)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 22 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 23 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 23 text and inline amendment annotations.
 **Declarations:** 4  
 - structure Rule23StrikeOut (L897)
 - def ValidRule23StrikeOut (L905)
 - theorem rule23_sequence_strike_out_requires_prejudice (L911)
 - theorem rule23_sequence_no_prejudice_precludes_grant_in_compliant_model (L918)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 23 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 24 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 24 text and inline amendment annotations.
 **Declarations:** 3  
 - structure Rule24AdditionalPersonCounterclaim (L928)
 - def ValidRule24AdditionalPersonCounterclaim (L933)
 - theorem rule24_other_person_counterclaim_requires_leave_and_compliance (L938)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 24 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 25 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 25 text and inline amendment annotations.
 **Declarations:** 6  
 - structure Rule25ReplicationInReconvention (L947)
 - def ValidRule25ReplicationInReconvention (L952)
@@ -5504,16 +5505,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule25FurtherPleading (L964)
 - def ValidRule25FurtherPleading (L969)
 - theorem rule25_further_pleading_uses_ten_day_period (L973)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 25 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 26 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 26 text and inline amendment annotations.
 **Declarations:** 3  
 - structure Rule26PleadingBarFacts (L982)
 - def Rule26IsBarred (L990)
 - theorem rule26_non_replication_notice_route_establishes_bar (L996)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 26 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 27 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 27 text and inline amendment annotations.
 **Declarations:** 6  
 - structure Rule27PostExpiryRelief (L1009)
 - def ValidRule27PostExpiryRelief (L1017)
@@ -5521,9 +5522,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule27Revival (L1030)
 - def ValidRule27Revival (L1035)
 - theorem rule27_revival_requires_prior_default_discharge (L1039)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 27 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 28 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 28 text and inline amendment annotations.
 **Declarations:** 9  
 - structure Rule28UnopposedAmendment (L1048)
 - def ValidRule28UnopposedAmendment (L1054)
@@ -5534,17 +5535,17 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule28ConsequentialAdjustment (L1084)
 - def ValidRule28ConsequentialAdjustment (L1090)
 - theorem rule28_consequential_adjustment_has_fifteen_day_or_court_period (L1096)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 28 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 29 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 29 text and inline amendment annotations.
 **Declarations:** 4  
 - inductive Rule29ClosureGround (L1105)
 - structure Rule29TrialAllocationNotice (L1112)
 - def ValidRule29TrialAllocationNotice (L1117)
 - theorem rule29_applicant_notice_due_within_ten_days_of_allocation_notification (L1122)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 29 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 34 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 34 text and inline amendment annotations.
 **Declarations:** 18  
 - structure Rule34OfferAcceptance (L1140)
 - def Rule34AcceptanceInTime (L1147)
@@ -5564,9 +5565,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule34ADiscontinuance (L1255)
 - def Rule34ADiscontinuanceCompliant (L1260)
 - theorem rule34A_discontinuance_after_interim_payment_requires_court_consent (L1264)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 34 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 35 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 35 text and inline amendment annotations.
 **Declarations:** 11  
 - structure Rule35DiscoveryNotice (L1276)
 - def Rule35DiscoveryNoticeCompliant (L1282)
@@ -5579,9 +5580,9 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule35_defaulting_party_needs_leave_to_use_undisclosed_document (L1327)
 - structure Rule35DocumentAdmission (L1344)
 - def Rule35DocumentAdmissionEffect (L1353)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 35 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 36 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 36 text and inline amendment annotations.
 **Declarations:** 17  
 - structure Rule36DetailedMedicalExaminationNotice (L1388)
 - def Rule36DetailedMedicalNoticeCompliant (L1395)
@@ -5600,16 +5601,16 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule36_joint_expert_minute_due_within_twenty_days (L1488)
 - structure Rule36PlanAdmission (L1501)
 - def Rule36PlanAdmissionEffect (L1513)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 36 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 30 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 30 text and inline amendment annotations.
 **Declarations:** 3  
 - structure Rule30ANonCompliance (L1549)
 - def Rule30AApplicationCompliant (L1557)
 - theorem rule30A_application_requires_notice_and_lapsed_ten_day_cure_period (L1563)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 30 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 33 integrated additions
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 33 text and inline amendment annotations.
 **Declarations:** 6  
 - structure Rule33AgreedSpecialCase (L1574)
 - def Rule33AgreedSpecialCaseCompliant (L1582)
@@ -5617,21 +5618,20 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule33SeverableQuestion (L1597)
 - def Rule33SeverableQuestionCompliant (L1603)
 - theorem rule33_separate_determination_requires_conveniently_separable_question (L1607)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 33 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 35 admission-response refinements
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 35 text and inline amendment annotations.
 **Declarations:** 3  
 - inductive Rule35AdmissionResponse (L1338)
 - theorem rule35_silence_after_ten_day_notice_allows_production_without_further_proof (L1364)
 - theorem rule35_express_non_admission_requires_proof_but_preserves_costs_discretion (L1375)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 35 text and inline amendment annotations.
 
 ### lean/CivilActionSequenceModels.lean — Rule 36 admission-response refinements
+**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 36 text and inline amendment annotations.
 **Declarations:** 3  
 - inductive Rule36PlanResponse (L1495)
 - theorem rule36_plan_silence_after_ten_day_notice_admits_on_mere_production (L1525)
 - theorem rule36_express_non_admission_allows_proof_and_discretionary_costs (L1535)
-**Rule/source references:** [Supplied Uniform Rules of Court transcription](../Uniform-Rules-of-Court.md) — Rule 36 text and inline amendment annotations.
 
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Forms 2B and 2C — rescission-document completion checks
@@ -6011,6 +6011,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** condition 10(a) gates possession on signature, deposit and balance security; risk/profit shifts to the purchaser upon possession, while the no-personal/vacant-occupation warranty is expressly acknowledged. Condition 11(a) gates transfer on condition 9 and either full payment or compliance with conditions 7 and 9. Condition 12 models the sheriff's discretionary insurance demand, full-value basis, purchaser proof/policy-continuity duties and the sheriff's optional replacement insurance after purchaser failure at the purchaser's cost. Condition 13 requires a title-deed/diagram or sectional-plan basis, servitudes/establishment conditions and the no-deficiency disclaimer. These are event/document safeguards, not a title search, insurance valuation or determination of transfer readiness.
 
 ### lean/ScheduleFormCatalogue.lean — First Schedule Form 17 — Rule 43 notice and conditional respondent reply
+**Rule/source references:** [Current Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
 **Declarations:** 10  
 - structure Form17Rule43NoticeCompletion2026 (L4205)
 - def ValidForm17Rule43NoticeCompletion2026 (L4220)
@@ -6022,7 +6023,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form17_rule43_reply_requires_service_on_applicant_or_attorney (L4263)
 - theorem form17_rule43_reply_requires_admissions_denials_and_concise_defence (L4268)
 - theorem form17_rule43_notice_accepts_no_reply_where_respondent_does_not_intend_to_defend (L4273)
-**Rule/source references:** [Current Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
 **Proof boundary:** validates the notice's parties, orders sought, annexed applicant statement, printed ten-day period and date/attorney details. Where the respondent intends to defend, it requires a reply filed with the Registrar within ten days, a Rule 6(5)(b) service address, service on the applicant/attorney, admissions/denials and a concise defence. The no-defence branch does not demand a reply. The predicate does not calculate the deadline from a service date, determine whether a reply is legally sufficient on its merits, or model an extension/condonation.
 
 
@@ -6042,6 +6042,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 26 — Rule 1 and Rule 70(3B) date-resolved periods
+**Rule/source references:** Rule 1 and Rule 70(3B) in the supplied Rules transcription; GN R.107/2020, GG 43000, effective 9 March 2020; [Form 26 transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md).
 **Declarations:** 10  
 - def rule70YearEndExcludedDatesForYear (L4379)
 - def rule70YearEndExcludedDates (L4385)
@@ -6053,36 +6054,35 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule70_year_end_exclusion_does_not_include_15_december_or_16_january (L4420)
 - theorem form26_inspection_expiry_applies_rule1_and_rule70_exclusions (L4426)
 - theorem form26_opposition_expiry_is_ten_court_days_after_inspection_expiry (L4431)
-**Rule/source references:** Rule 1 and Rule 70(3B) in the supplied Rules transcription; GN R.107/2020, GG 43000, effective 9 March 2020; [Form 26 transcription](../forms/ADDITIONAL_FIRST_SCHEDULE_FORMS.md).
 **Proof boundary:** resolves the two ten-day periods using Rule 1's default court-day unit, excluding weekends/public holidays and Rule 70(3B)(b)'s 16 December–15 January period. The regression example with notice received on 10 December 2026 resolves inspection expiry to 26 January 2027 and opposition expiry to 9 February 2027. The resolver uses a bounded one-year exclusion-date set and does not model any case-specific variation or condonation.
 
 ### lean/ScheduleFormCatalogue.lean — Form 17 — Rule 43 reply deadline resolved under Rule 1
+**Rule/source references:** Rule 1 and Rule 43 in the supplied Rules transcription; [Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
 **Declarations:** 4  
 - def form17ReplyDeadlineSpec (L4444)
 - def resolveForm17ReplyDeadline (L4454)
 - theorem form17_unqualified_reply_days_use_rule1_court_days (L4459)
 - theorem form17_reply_deadline_from_10_december_2026_is_28_december_2026 (L4463)
-**Rule/source references:** Rule 1 and Rule 43 in the supplied Rules transcription; [Form 17 transcription](../forms/FORM_2_2A_17_CURRENT.md) — GN R.1318/2018, GG 42064, effective 10 January 2019.
 **Proof boundary:** selects Rule 1's default court-day unit for the unqualified ten-day reply period and resolves the example receipt date using the South African weekend/public-holiday calendar. It does not model case-specific judicial variation, condonation or whether the reply is substantively adequate.
 
 ### lean/RuleSpecificModels.lean — Rule 37 minute-filing deadline resolver
+**Rule/source references:** [Rule 37(7), supplied source lines 2907–3020](../Uniform-Rules-of-Court.md#L2907-L3020).
 
 **Declarations:** 2  
 - def rule37MinutesLatestDateSpecification (L2987)
 - def rule37MinutesLatestDate (L2991)
-**Rule/source references:** [Rule 37(7), supplied source lines 2907–3020](../Uniform-Rules-of-Court.md#L2907-L3020).
 
 **Proof boundary:** resolves the 25-court-day latest filing date for pre-trial conference minutes by counting backwards from the trial date; a cross-year/public-holiday regression is recorded in the Rule 36–37 deadline test block.
 
 
 ### lean/RuleSpecificModels.lean — Rule 35 backward deadline resolvers
+**Rule/source references:** [Rule 35(8), (10), supplied source lines 2556–2724](../Uniform-Rules-of-Court.md#L2556-L2724).
 
 **Declarations:** 4  
 - def rule35TrialDocumentParticularsDeadlineSpecification (L2762)
 - def rule35TrialDocumentParticularsLatestDate (L2766)
 - def rule35OriginalDocumentProductionDeadlineSpecification (L2771)
 - def rule35OriginalDocumentProductionLatestDate (L2775)
-**Rule/source references:** [Rule 35(8), (10), supplied source lines 2556–2724](../Uniform-Rules-of-Court.md#L2556-L2724).
 
 **Proof boundary:** resolves the 15-court-day trial-particulars response cut-off and the five-court-day original-document notice cut-off by counting backwards from the trial/hearing date.
 
@@ -6097,39 +6097,40 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 
 ### lean/RuleSpecificModels.lean — Rule 34A confidentiality and withdrawal trigger proofs
+**Rule/source references:** [Rule 34A(8)–(9), supplied source lines 2491–2555](../Uniform-Rules-of-Court.md#L2491-L2555).
 
 **Declarations:** 3  
 - theorem rule34a_order_requires_non_disclosure_until_quantum_is_determined (L14181)
 - theorem rule34a_withdrawal_requires_court_consent_after_payment_or_order (L14195)
 - theorem rule34a_no_payment_or_order_does_not_impose_special_withdrawal_consent (L14203)
-**Rule/source references:** [Rule 34A(8)–(9), supplied source lines 2491–2555](../Uniform-Rules-of-Court.md#L2491-L2555).
 
 **Proof boundary:** conditions non-disclosure on an interim-payment order and conditions special withdrawal consent on an interim payment or order. This avoids applying the subrules where neither statutory trigger exists.
 
 
 ### lean/RuleSpecificModels.lean — Rule 34(12) costs-reconsideration date resolver
+**Rule/source references:** [Rule 34(12), supplied source lines 2398–2490](../Uniform-Rules-of-Court.md#L2398-L2490).
 
 **Declarations:** 2  
 - def rule34CostsReconsiderationDeadlineSpecification (L14057)
 - def rule34CostsReconsiderationNoticeExpiry (L14061)
-**Rule/source references:** [Rule 34(12), supplied source lines 2398–2490](../Uniform-Rules-of-Court.md#L2398-L2490).
 
 **Proof boundary:** resolves the five-court-day period for written notice to the registrar after a costs judgment given in ignorance of the offer/tender.
 
 
 ### lean/RuleSpecificModels.lean — Rule 33 signatures and discretionary consequences
+**Rule/source references:** [Rule 33(2), (4)–(6), supplied source lines 2354–2435](../Uniform-Rules-of-Court.md#L2354-L2435).
 
 **Declarations:** 4  
 - theorem rule33_appropriate_judgment_requires_decided_question (L13826)
 - theorem rule33_remaining_issue_directions_require_decided_question (L13833)
 - theorem rule33_facts_admitted_at_trial_require_agreed_question_of_law (L13854)
 - theorem rule33_judgment_without_evidence_requires_agreed_facts_admitted_at_trial (L13861)
-**Rule/source references:** [Rule 33(2), (4)–(6), supplied source lines 2354–2435](../Uniform-Rules-of-Court.md#L2354-L2435).
 
 **Proof boundary:** signature duties are conditional on whether parties are represented or personally appearing. Judgment and directions under subrule (5) remain independent discretionary consequences; subrule (6) does not compel admission of agreed facts or judgment without evidence, but constrains either choice when exercised.
 
 
 ### lean/RuleSpecificModels.lean — Rule 34A reconvention and procedural safeguards
+**Rule/source references:** [Rule 34A(1)–(11), supplied source lines 2491–2555](../Uniform-Rules-of-Court.md#L2491-L2555).
 
 **Declarations:** 11  
 - def Rule34AOrderFullyPermitted (L14116)
@@ -6143,7 +6144,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - def rule34aReconventionApplicationFixture (L39848)
 - def rule34aInterimPaymentEligibleFixture (L39949)
 - theorem rule34a_application_requires_medical_cost_or_income_loss_nexus (L40302)
-**Rule/source references:** [Rule 34A(1)–(11), supplied source lines 2491–2555](../Uniform-Rules-of-Court.md#L2491-L2555).
 
 **Proof boundary:** a reconvention route retains the same personal-injury/death and medical-cost/loss-of-income eligibility limits. Insurance and means are distinct alternatives. Payment disbursement is separate from order eligibility; the full-payment default, procedure-direction gateway, no-pleading/non-disclosure rule, withdrawal consent and all three final-adjustment occasions are modelled independently.
 
@@ -6218,6 +6218,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 
 ### lean/ScheduleFormCatalogue.lean — Rule 54 / Form 16B typed contact supplement
+**Rule/source references:** [Rule 54(8)(d)(iv)–(v)](../Uniform-Rules-of-Court.md#L5324-L5386); [Form 16B source discrepancy](../forms/FORM_16B_CRIMINAL_SUBPOENA.md); GN R.7531/2026, GG 54757.
 
 **Declarations:** 12  
 - structure Rule54Form16BContactSupplement2026 (L5032)
@@ -6232,13 +6233,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule54_form16b_typed_contact_rejects_missing_audiovisual_coordinator_contact (L5102)
 - theorem rule54_form16b_typed_contact_accepts_authorised_audiovisual_route (L5108)
 - theorem rule54_form16b_typed_contact_allows_no_coordinator_when_not_authorised (L5120)
-**Rule/source references:** [Rule 54(8)(d)(iv)–(v)](../Uniform-Rules-of-Court.md#L5324-L5386); [Form 16B source discrepancy](../forms/FORM_16B_CRIMINAL_SUBPOENA.md); GN R.7531/2026, GG 54757.
 
 **Proof boundary:** introduces a separate typed companion record for the DPP's name/contact details and, when audiovisual testimony is authorised, the coordinator's name/contact details. The compositional predicate requires the existing Form 16B/Rule 54 alignment model plus the typed supplement. Positive/negative checks cover missing DPP identity/contact, missing coordinator identity/contact when required, and the no-coordinator branch when audiovisual testimony is not authorised. This does not add fields to the promulgated form or establish formal acceptance of a supplemental document; the source/form discrepancy remains a legal interpretation/formal-correction gate.
 
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 17/26 Rule 27(3) late-response condonation bridges
+**Rule/source references:** [Rule 27(3)](../Uniform-Rules-of-Court.md#L1984-L2005), [Rule 43/Form 17](../Uniform-Rules-of-Court.md#L3856-L3914), and [Rule 70/Form 26](../Uniform-Rules-of-Court.md#L6524-L6700).
 
 **Declarations:** 8  
 - def rule27FormDeadlineCondonationGrantedFixture (L5138)
@@ -6249,13 +6250,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form17_rule43_late_reply_without_good_cause_is_not_condoned (L5186)
 - theorem form26_rule70_late_opposition_requires_and_accepts_rule27_condonation (L5197)
 - theorem form26_rule70_late_opposition_without_good_cause_is_not_condoned (L5207)
-**Rule/source references:** [Rule 27(3)](../Uniform-Rules-of-Court.md#L1984-L2005), [Rule 43/Form 17](../Uniform-Rules-of-Court.md#L3856-L3914), and [Rule 70/Form 26](../Uniform-Rules-of-Court.md#L6524-L6700).
 
 **Proof boundary:** the Form 17 bridge identifies a filed reply outside the ten-court-day period; the Form 26 bridge identifies a notice of opposition filed outside its opposition window. Each route requires actual Rule 27(3) condonation, identified non-compliance and good cause. The positive fixture deliberately sets noticeOfApplication to False: Rule 27(3)'s text does not import the Rule 27(1) notice-of-application condition. The negative fixtures reject a purported condonation without good cause. These bridges do not guarantee condonation, decide good cause, or integrate Rule 27 relief with the automatic Rule 26 bar state.
 
 
 
 ### lean/ScheduleFormCatalogue.lean — Rule 26 automatic bar / Rule 27 relief integration
+**Rule/source references:** [Rule 26](../Uniform-Rules-of-Court.md#L1970-L1983), [Rule 27](../Uniform-Rules-of-Court.md#L1984-L2005), and the existing Rule 25 deadline-to-Rule 26 bar bridge in RuleSpecificModels.
 
 **Declarations:** 8  
 - def rule26BarRule27LateExtensionFixture (L5227)
@@ -6266,13 +6267,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule26_bar_rule27_condonation_order_lifts_bar (L5284)
 - theorem rule26_bar_rule27_application_alone_does_not_lift_bar (L5298)
 - theorem rule26_bar_rule27_condonation_without_good_cause_does_not_lift_bar (L5312)
-**Rule/source references:** [Rule 26](../Uniform-Rules-of-Court.md#L1970-L1983), [Rule 27](../Uniform-Rules-of-Court.md#L1984-L2005), and the existing Rule 25 deadline-to-Rule 26 bar bridge in RuleSpecificModels.
 
 **Proof boundary:** the bridge requires an existing Rule 26 bar and a compliant Rule 27 remedy. The Rule 27(2) route requires a late extension/abridgement order and an actual recall/variation/cancellation of expiry consequences; the Rule 27(3) route requires actual condonation, identified non-compliance and good cause. The negative witnesses show that an application alone does not lift the bar and that condonation without good cause is invalid. It does not invent an independent automatic removal mechanism or decide the court's discretion.
 
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 21 Rule 46(11) chronology and evidence-reference audit
+**Rule/source references:** [Rule 46(11)](../Uniform-Rules-of-Court.md#L4379-L4394) and the current Form 21 source record [GN R.5560/2024](../forms/FORM_21_CURRENT_2024.md).
 
 **Declarations:** 37  
 - inductive Form21AuctionToRegistrationEvent2024 (L5337)
@@ -6312,13 +6313,13 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form21_auction_to_registration_rejects_reauction_before_bid_dispute (L5732)
 - theorem form21_auction_to_registration_accepts_sheriff_refusal_reauction_chronology (L5739)
 - theorem form21_auction_to_registration_rejects_reauction_before_sheriff_refusal (L5744)
-**Rule/source references:** [Rule 46(11)](../Uniform-Rules-of-Court.md#L4379-L4394) and the current Form 21 source record [GN R.5560/2024](../forms/FORM_21_CURRENT_2024.md).
 
 **Proof boundary:** adds typed event kinds and records with Gregorian dates and evidence-reference strings. The cancellation route requires the sheriff report and purchaser notice to precede judicial cancellation, re-auction to follow cancellation, and transfer after re-auction. The evidence-reference audit is deliberately separate from legal chronology: an empty reference fails the audit-quality predicate but does not by itself invalidate the legal workflow. Fixture references are illustrative, not real document identifiers. Event dates are compared lexicographically by year/month/day and every recorded event date must now pass the shared Gregorian calendar-validity predicate. A negative regression rejects 30 February 2026. Bid-dispute and sheriff-refusal re-auction paths are also ordered by their typed events; the model does not authenticate evidence, identify actors, or model the full event lifecycle.
 
 
 
 ### lean/ScheduleFormCatalogue.lean — Form 17/Form 26 Rule 27(1)–(2) late-extension routes
+**Rule/source references:** [Rule 27(1)–(2)](../Uniform-Rules-of-Court.md#L1984-L2005), [Rule 43/Form 17](../Uniform-Rules-of-Court.md#L3856-L3914), and [Rule 70/Form 26](../Uniform-Rules-of-Court.md#L6524-L6700).
 
 **Declarations:** 9  
 - def rule27FormDeadlineExtensionWithoutGoodCauseFixture (L5567)
@@ -6330,7 +6331,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem form26_rule70_late_opposition_rejects_extension_application_without_order (L5633)
 - theorem form17_rule43_late_reply_rejects_extension_without_good_cause (L5646)
 - theorem form26_rule70_late_opposition_rejects_extension_without_good_cause (L5661)
-**Rule/source references:** [Rule 27(1)–(2)](../Uniform-Rules-of-Court.md#L1984-L2005), [Rule 43/Form 17](../Uniform-Rules-of-Court.md#L3856-L3914), and [Rule 70/Form 26](../Uniform-Rules-of-Court.md#L6524-L6700).
 
 **Proof boundary:** a late Form 17 reply or Form 26 opposition is admitted by this route only with an actual court extension/abridgement grant, the Rule 27(1) covered-time-limit/notice/good-cause gateway, an application after expiry, and a compliant Rule 27(2) expiry-consequence order. Separate negative witnesses reject an application without an order and an order without good cause. This is distinct from the Rule 27(3) condonation route; it does not decide judicial discretion or complete all form schemas.
 
