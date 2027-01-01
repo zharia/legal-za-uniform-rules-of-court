@@ -9289,8 +9289,14 @@ def Rule22ReconventionPostponement (p : Rule22PleaFacts) : Prop :=
 def Rule22PostponementDefaultCompliant (p : Rule22PleaFacts) : Prop :=
   Rule22ReconventionPostponement p → p.judgmentOnPlaintiffClaimPostponed
 
+/-- A contrary court order is confined to the Rule 22(4) situation: the
+    reconvention would extinguish the plaintiff's claim and the defendant has
+    requested postponement. Within that branch, an interested person must
+    apply before the court may order otherwise. -/
 def Rule22CourtOverrideCompliant (p : Rule22PleaFacts) : Prop :=
-  p.courtOrdersOtherwise → p.personInterestedAppliesForCourtOverride
+  p.courtOrdersOtherwise →
+    (p.reconventionClaimWouldExtinguishPlaintiffClaim ∧
+      p.postponementRequested ∧ p.personInterestedAppliesForCourtOverride)
 
 def Rule22NonExtinguishedPartJudgmentCompliant (p : Rule22PleaFacts) : Prop :=
   p.judgmentOnNonExtinguishedPartMayBeGiven →
@@ -9372,13 +9378,33 @@ example : ¬ Rule22PostponementDefaultCompliant
 example : Rule22CourtOverrideCompliant
     { rule22PleaContentFixture with
       courtOrdersOtherwise := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := True
       personInterestedAppliesForCourtOverride := True } := by
   simp [Rule22CourtOverrideCompliant, rule22PleaContentFixture]
 
 example : ¬ Rule22CourtOverrideCompliant
     { rule22PleaContentFixture with
       courtOrdersOtherwise := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := True
       personInterestedAppliesForCourtOverride := False } := by
+  simp [Rule22CourtOverrideCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22CourtOverrideCompliant
+    { rule22PleaContentFixture with
+      courtOrdersOtherwise := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := False
+      postponementRequested := True
+      personInterestedAppliesForCourtOverride := True } := by
+  simp [Rule22CourtOverrideCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22CourtOverrideCompliant
+    { rule22PleaContentFixture with
+      courtOrdersOtherwise := True
+      reconventionClaimWouldExtinguishPlaintiffClaim := True
+      postponementRequested := False
+      personInterestedAppliesForCourtOverride := True } := by
   simp [Rule22CourtOverrideCompliant, rule22PleaContentFixture]
 
 example : Rule22NonExtinguishedPartJudgmentCompliant
@@ -9740,12 +9766,19 @@ theorem rule22_default_postponement_follows_when_reconvention_would_extinguish_c
     p.judgmentOnPlaintiffClaimPostponed :=
   h hpostpone
 
+theorem rule22_court_override_requires_extinguishable_claim_and_postponement
+    (p : Rule22PleaFacts)
+    (h : Rule22CourtOverrideCompliant p)
+    (horder : p.courtOrdersOtherwise) :
+    p.reconventionClaimWouldExtinguishPlaintiffClaim ∧ p.postponementRequested :=
+  (h horder).1
+
 theorem rule22_court_override_requires_interested_person_application
     (p : Rule22PleaFacts)
     (h : Rule22CourtOverrideCompliant p)
     (horder : p.courtOrdersOtherwise) :
     p.personInterestedAppliesForCourtOverride :=
-  h horder
+  (h horder).2.2
 
 theorem rule22_non_extinguished_part_judgment_requires_no_other_defence
     (p : Rule22PleaFacts)
