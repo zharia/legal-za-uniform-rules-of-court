@@ -9386,9 +9386,6 @@ def Rule6AffidavitDeliveryWithinDeadline
   | some deadline => gregorianDateOnOrBefore deliveryDate deadline
   | none => false
 
-/-- Rule 6(5)(b)(iii) requires the notice of motion to state an opposition
-    date at least 10 countable days after service. The actual notice of
-    opposition must follow service and be delivered by that stated date. -/
 /-- The stated opposition deadline must be on or after the computed
     minimum notice period. This direction differs from a test that a
     particular delivery occurred on or before a latest deadline. -/
@@ -9520,7 +9517,9 @@ theorem rule23_strike_out_requires_application
 theorem rule23_strike_out_requires_prejudice
     (e : Rule23ExceptionOrStrikeOut)
     (h : Rule23StrikeOutCompliant e) :
-    e.prejudiceIfMatterNotStruck := h.2.2.2.2.2.2.2.2.2.2
+    e.prejudiceIfMatterNotStruck := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hprejudice⟩
+  exact hprejudice
 
 theorem rule23_no_pleading_over_after_exception_or_strikeout
     (e : Rule23ExceptionOrStrikeOut)
@@ -9610,7 +9609,7 @@ example : Rule6ReplyOrExpiryTriggerCompliant
 example : Rule6ReplyOrExpiryTriggerCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
       rule6NoticeOfMotionServiceDate := { year := 2026, month := 12, day := 4 }
-      rule6OppositionNoticeDeadlineDate := { year := 2026, month := 12, day := 18 }
+      rule6OppositionNoticeDeadlineDate := { year := 2027, month := 1, day := 21 }
       rule6OppositionNoticeDate := { year := 2026, month := 12, day := 18 }
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 1, day := 28 } } := by
   simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
