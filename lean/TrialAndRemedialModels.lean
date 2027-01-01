@@ -354,6 +354,139 @@ inductive Rule34ExtendedApplication
   | rule13ThirdPartyRelief
   deriving DecidableEq, Repr
 
+
+/-! Rule 34(14): apply the same operative offer, notice, acceptance,
+    performance, address, costs and confidentiality safeguards when relief
+    is claimed on motion, in reconvention or under Rule 13. The selected
+    context is explicit; the common Rule 34 contract is not weakened. -/
+
+structure Rule34ExtendedApplicationFacts where
+  context : Rule34ExtendedApplication
+  motionProceedingsReliefClaimed : Prop
+  reconventionReliefClaimed : Prop
+  rule13ThirdPartyReliefClaimed : Prop
+  safeguards : Rule34ComprehensiveSafeguards
+
+def Rule34ExtendedApplicationCompliant
+    (e : Rule34ExtendedApplicationFacts) : Prop :=
+  (match e.context with
+    | .motionProceedings => e.motionProceedingsReliefClaimed
+    | .claimInReconvention => e.reconventionReliefClaimed
+    | .rule13ThirdPartyRelief => e.rule13ThirdPartyReliefClaimed) ∧
+  e.safeguards.motionOrReconventionOrRule13Relief ∧
+  Rule34ComprehensiveSafeguardsCompliant e.safeguards
+
+theorem rule34_extended_application_requires_the_selected_relief_context
+    (e : Rule34ExtendedApplicationFacts)
+    (h : Rule34ExtendedApplicationCompliant e) :
+    match e.context with
+    | .motionProceedings => e.motionProceedingsReliefClaimed
+    | .claimInReconvention => e.reconventionReliefClaimed
+    | .rule13ThirdPartyRelief => e.rule13ThirdPartyReliefClaimed :=
+  h.1
+
+theorem rule34_extended_application_inherits_the_comprehensive_rule34_safeguards
+    (e : Rule34ExtendedApplicationFacts)
+    (h : Rule34ExtendedApplicationCompliant e) :
+    Rule34ComprehensiveSafeguardsCompliant e.safeguards :=
+  h.2.2
+
+theorem rule34_extended_application_requires_rule34_context_marker
+    (e : Rule34ExtendedApplicationFacts)
+    (h : Rule34ExtendedApplicationCompliant e) :
+    e.safeguards.motionOrReconventionOrRule13Relief :=
+  h.2.1
+
+def rule34ExtendedApplicationValidSafeguards : Rule34ComprehensiveSafeguards :=
+  { noticeGivenToAllParties := True
+    noticeStatesUnconditionalOrWithoutPrejudice := True
+    noticeStatesAllOrPartCostsOfferAndConditions := True
+    noticeStatesClaimAndCostsOrClaimOnly := True
+    costsDisclaimerMade := False
+    reasonsForCostsDisclaimerGiven := False
+    actionSetDownOnCostsAlone := False
+    accepted := False
+    daysFromReceiptOfNoticeToAcceptance := 0
+    lateAcceptanceWrittenConsentOrCourtOrder := False
+    lateAcceptanceConditionsFair := False
+    registrarSatisfiedAcceptanceRequirements := False
+    registrarHandsOverPowerOfAttorney := False
+    failureToPayOrPerformWithinTenDaysAfterAcceptanceNotice := False
+    fiveDaysWrittenEnforcementNotice := False
+    applicationThroughRegistrarToJudge := False
+    applicationIncludesCosts := False
+    alternativeNoticeAddressUsed := False
+    alternativeAddressNotPostOfficeBoxOrPosteRestante := False
+    alternativeAddressWithinTwentyFiveKilometresOfRegistrar := False
+    emailAddressAvailable := False
+    emailAddressProvided := False
+    noticeDeliveredAtEitherPermittedAddress := False
+    acceptedOfferNotInSatisfactionOfClaimAndCosts := False
+    fiveDaysNoticeBeforeCostsOnlyApplication := False
+    costsOnlyApplicationMade := False
+    withoutPrejudice := False
+    judgmentGiven := False
+    offerDisclosedBeforeJudgment := False
+    registrarFileContainsWithoutPrejudiceReference := False
+    offerBroughtToCourtAfterJudgmentForCosts := False
+    costsJudgmentGivenInIgnoranceOfOffer := False
+    writtenNoticeToRegistrarWithinFiveDaysOfCostsJudgment := False
+    costsQuestionReconsidered := False
+    courtCostsDiscretionPreserved := False
+    improperDisclosureToJudgeOrCourt := False
+    adverseCostsEvenIfDiscloserSuccessful := False
+    motionOrReconventionOrRule13Relief := True }
+
+example : Rule34ExtendedApplicationCompliant
+    { context := .motionProceedings
+      motionProceedingsReliefClaimed := True
+      reconventionReliefClaimed := False
+      rule13ThirdPartyReliefClaimed := False
+      safeguards := rule34ExtendedApplicationValidSafeguards } := by
+  simp [Rule34ExtendedApplicationCompliant,
+    Rule34ComprehensiveSafeguardsCompliant,
+    rule34ExtendedApplicationValidSafeguards]
+
+example : Rule34ExtendedApplicationCompliant
+    { context := .claimInReconvention
+      motionProceedingsReliefClaimed := False
+      reconventionReliefClaimed := True
+      rule13ThirdPartyReliefClaimed := False
+      safeguards := rule34ExtendedApplicationValidSafeguards } := by
+  simp [Rule34ExtendedApplicationCompliant,
+    Rule34ComprehensiveSafeguardsCompliant,
+    rule34ExtendedApplicationValidSafeguards]
+
+example : Rule34ExtendedApplicationCompliant
+    { context := .rule13ThirdPartyRelief
+      motionProceedingsReliefClaimed := False
+      reconventionReliefClaimed := False
+      rule13ThirdPartyReliefClaimed := True
+      safeguards := rule34ExtendedApplicationValidSafeguards } := by
+  simp [Rule34ExtendedApplicationCompliant,
+    Rule34ComprehensiveSafeguardsCompliant,
+    rule34ExtendedApplicationValidSafeguards]
+
+example : ¬ Rule34ExtendedApplicationCompliant
+    { context := .motionProceedings
+      motionProceedingsReliefClaimed := False
+      reconventionReliefClaimed := True
+      rule13ThirdPartyReliefClaimed := False
+      safeguards := rule34ExtendedApplicationValidSafeguards } := by
+  simp [Rule34ExtendedApplicationCompliant,
+    rule34ExtendedApplicationValidSafeguards]
+
+example : ¬ Rule34ExtendedApplicationCompliant
+    { context := .claimInReconvention
+      motionProceedingsReliefClaimed := False
+      reconventionReliefClaimed := True
+      rule13ThirdPartyReliefClaimed := False
+      safeguards := { rule34ExtendedApplicationValidSafeguards with
+        motionOrReconventionOrRule13Relief := False } } := by
+  simp [Rule34ExtendedApplicationCompliant,
+    rule34ExtendedApplicationValidSafeguards]
+
+
 /-! ## Rule 34A — interim payments -/
 
 structure InterimPaymentApplication where
