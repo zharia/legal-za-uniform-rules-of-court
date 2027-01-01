@@ -24,7 +24,7 @@ Code commit: 24624eee74d892e25225f6dec78e4ff2386642f1. Provenance refresh: b7ac7
 
 The date-aware Rule 41A suspension modifier is now composed with the Rule 26 underlying pleading deadline and five-court-day notice stage in Rule26MediatedBarSequence. It uses a party-specific, evidence-backed list of fully suspended dates, validates the interval and date-list completeness, and returns no result rather than infer expiry from incomplete evidence. The model deliberately does not invent how a part-day mediation conclusion is converted into a full suspended calendar day.
 
-Implementation commit: 4700927978187e71eb6673dcc79d531b4b9aa992. Provenance commit: 657be6c2720050d9a1c48afb3bfe28837dab4f3e. Rule 41A modifier Lean #1706 passed; mediated-bar Lean #1707 remains pending. Pages #3260 passed provenance validation. The batch will be marked validated only after #1707 passes.
+Implementation commit: 4700927978187e71eb6673dcc79d531b4b9aa992. Provenance commit: 657be6c2720050d9a1c48afb3bfe28837dab4f3e. Rule 41A modifier Lean #1706 passed. Mediated-bar Lean #1707 exposed four invalid simp-list entries for a deadline-specification value; the proof lists were narrowed to the reducible predicates in code commit a9bb542c048a2173e13cd38803065405ed123eb3. Lean #1708 is pending. Pages #3260 passed provenance validation; #3263–#3265 passed the audit, semantic register and matrix updates.
 
 ## Latest validated code and documentation state — 2 January 2027
 
