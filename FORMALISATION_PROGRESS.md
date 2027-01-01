@@ -4908,3 +4908,12 @@ The SAFLII one-page Form D reproduction used for the working transcription agree
 - Pages run #3189 had failed at declaration provenance before the line-map reconciliation; #3192 is the successful rerun against the reconciled documentation. The earlier failure is retained as history, not treated as a current failure.
 - This closes validation for the calendar-date increment only. It does not close Form 21's actor identity, evidence authentication, full event lifecycle, blank condition 9(a) commission formula, remaining Rule 46/46A interactions, or M5.
 - The current validated Lean code head is `7c832ec46573284b1d54c7cb7054e9cbf16018b5`; the latest Pages-validated documentation head is `6e3c7b8c034ee3777168bdc95713f267761a1469`. No branch or pull request was created.
+
+
+## 1 January 2027 — validated-head and outstanding-boundary reconciliation
+
+Reconciled the outstanding-boundary ledger with the validated integrated code head `111d06ec60127affa21e2797ab2ed7ac0477d4f9` and Lean/unfinished-proof/axiom guard run #1599. The ledger now records the Rule 6/23 opposition path, Rule 8/26 seasonal deadline composition, Rule 26/Rule 8(8) plea route, Rule 21 canonical compatibility/countermodels and Rule 20 distinct-claim witnesses, together with the exact 4,692-declaration / 406-group provenance inventory. It expressly distinguishes the passing Lean build from the still-unverified consolidated Pages/source-consistency/browser pipeline on the refreshed documentation head.
+
+The same reconciliation makes the remaining gates explicit: exhaustive semantic and source/version proof, full Rule 26 pleading-deadline inventory, 37/38 form image comparisons with Form D still unresolved, Form 16B/Rule 54 discrepancy, Form 21 condition 9(a) source blank, remaining amendment/tariff/Division evidence, consolidated Pages validation, and independent practitioner/accessibility review. No Rule or milestone is promoted to Complete. This was a documentation correction only; it adds no legal premise and makes no claim of new Lean validation.
+
+Documentation commit: `e9da322a2be410bb70afd703299d8b97d5f09c62`.
