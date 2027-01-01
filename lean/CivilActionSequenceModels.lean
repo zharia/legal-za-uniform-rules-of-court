@@ -157,7 +157,13 @@ theorem further_particulars_are_confined_to_necessity
   exact hreply h.2.2.2
 
 example : ValidFurtherParticularsRequest rule21FurtherParticularsFixture := by
-  exact rule21FurtherParticularsFixture
+  simp [ValidFurtherParticularsRequest, Rule21ProcedureCompliant,
+    Rule21RequestPermitted, Rule21RequestDateTimely,
+    Rule21SignatureCompliant, Rule21SignatureRouteCompliant,
+    Rule21ReplyCompliant, Rule21ReplyDateTimely,
+    Rule21CourtOrderCompliant, Rule21CourtApplicationAvailable,
+    Rule21CostsReviewCompliant, Rule21WastedCostsOrderCompliant,
+    rule21FurtherParticularsFixture] <;> native_decide
 
 
 /-! ## Rule 22 — plea -/
