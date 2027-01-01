@@ -9565,6 +9565,178 @@ def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
         Rule6NoOppositionSetDownCompliant e)) ∧
     e.prejudiceIfMatterNotStruck
 
+/-! Rule 6(5)(f)(iii) respondent fallback. If the applicant does not apply
+    for allocation within the applicable five-day window, the respondent may
+    apply immediately upon expiry. The fallback is a separate route from the
+    applicant's ordinary five-day application; it does not turn a late
+    applicant application into a timely one. -/
+
+structure Rule6RespondentSetDownFallback2027 where
+  applicantAppliedWithinApplicableWindow : Prop
+  applicantFailedToApplyWithinApplicableWindow : Prop
+  respondentAppliedImmediatelyUponExpiry : Prop
+  respondentApplicationDate : GregorianDate
+  registrarAllocatedHearingDate : Prop
+  registrarNotificationDate : GregorianDate
+  writtenNoticeOfAllocatedDateGivenInWriting : Prop
+  writtenNoticeGivenByRespondent : Prop
+  writtenNoticeDate : GregorianDate
+
+def Rule6RespondentApplicationAfterExpiry
+    (triggerDate applicationDate : GregorianDate) : Bool :=
+  match rule6SetDownApplicationExpiry triggerDate with
+  | some expiryDate =>
+      gregorianDateStrictlyAfter expiryDate applicationDate &&
+        isSouthAfricanCourtDayDate applicationDate
+  | none => false
+
+def Rule6AllocatedDateNoticeWithinFiveDays
+    (registrarNotificationDate noticeDate : GregorianDate) : Bool :=
+  gregorianDateOnOrBefore registrarNotificationDate noticeDate &&
+    isSouthAfricanCourtDayDate noticeDate &&
+    Rule6AffidavitDeliveryWithinDeadline
+      (rule6SetDownApplicationExpiry registrarNotificationDate) noticeDate
+
+def Rule23StrikeOutMeritsAndCureCompliant
+    (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  e.strikeOutApplicationMade ∧
+    e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
+    e.withinPeriodForSubsequentPleading ∧
+    e.strikeOutNoticeDelivered ∧
+    Rule23WithinCourtDays 2 10 e.pleadingReceiptDate
+      e.strikeOutNoticeDeliveryDate = true ∧
+    Rule23WithinCourtDays 2 15 e.strikeOutNoticeDeliveryDate
+      e.strikeOutRemovalDeadlineDate = true ∧
+    gregorianDateStrictlyAfter e.strikeOutApplicationDate
+      e.strikeOutRemovalDeadlineDate = true ∧
+    gregorianDateOnOrBefore e.strikeOutApplicationDate
+      e.rule6NoticeOfMotionServiceDate = true ∧
+    e.prejudiceIfMatterNotStruck
+
+def Rule23StrikeOutCompliantAfterApplicantDefault
+    (e : Rule23ExceptionOrStrikeOut)
+    (s : Rule6RespondentSetDownFallback2027) : Prop :=
+  Rule23StrikeOutMeritsAndCureCompliant e ∧
+    Rule6ReplyOrExpiryTriggerCompliant e ∧
+    ¬ s.applicantAppliedWithinApplicableWindow ∧
+    s.applicantFailedToApplyWithinApplicableWindow ∧
+    s.respondentAppliedImmediatelyUponExpiry ∧
+    Rule6RespondentApplicationAfterExpiry e.rule6ReplyOrExpiryTriggerDate
+      s.respondentApplicationDate = true ∧
+    s.respondentApplicationDate = e.strikeOutAllocationApplicationDate ∧
+    s.registrarAllocatedHearingDate ∧
+    gregorianDateOnOrBefore s.respondentApplicationDate
+      s.registrarNotificationDate = true ∧
+    s.writtenNoticeOfAllocatedDateGivenInWriting ∧
+    s.writtenNoticeGivenByRespondent ∧
+    Rule6AllocatedDateNoticeWithinFiveDays s.registrarNotificationDate
+      s.writtenNoticeDate = true
+
+def rule6RespondentSetDownFallbackFixture : Rule6RespondentSetDownFallback2027 where
+  applicantAppliedWithinApplicableWindow := False
+  applicantFailedToApplyWithinApplicableWindow := True
+  respondentAppliedImmediatelyUponExpiry := True
+  respondentApplicationDate := { year := 2027, month := 4, day := 6 }
+  registrarAllocatedHearingDate := True
+  registrarNotificationDate := { year := 2027, month := 4, day := 7 }
+  writtenNoticeOfAllocatedDateGivenInWriting := True
+  writtenNoticeGivenByRespondent := True
+  writtenNoticeDate := { year := 2027, month := 4, day := 14 }
+
+example : rule6SetDownApplicationExpiry
+    { year := 2027, month := 3, day := 24 } =
+    some { year := 2027, month := 4, day := 5 } := by
+  native_decide
+
+example : Rule6RespondentApplicationAfterExpiry
+    { year := 2027, month := 3, day := 24 }
+    { year := 2027, month := 4, day := 6 } = true := by
+  native_decide
+
+example : Rule6AllocatedDateNoticeWithinFiveDays
+    { year := 2027, month := 4, day := 7 }
+    { year := 2027, month := 4, day := 14 } = true := by
+  native_decide
+
+example : Rule23StrikeOutCompliantAfterApplicantDefault
+    { rule23StrikeOutFixture with
+      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 6 } }
+    rule6RespondentSetDownFallbackFixture := by
+  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
+    Rule23StrikeOutMeritsAndCureCompliant,
+    Rule6RespondentApplicationAfterExpiry,
+    Rule6AllocatedDateNoticeWithinFiveDays,
+    Rule6ReplyOrExpiryTriggerCompliant,
+    Rule6OppositionNoticeTimingCompliant,
+    Rule6QuestionOfLawNoticeTimingCompliant,
+    Rule6AffidavitDeliveryWithinDeadline,
+    Rule23WithinCourtDays, rule23StrikeOutFixture,
+    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
+
+example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
+    { rule23StrikeOutFixture with
+      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 6 } }
+    { rule6RespondentSetDownFallbackFixture with
+      applicantFailedToApplyWithinApplicableWindow := False } := by
+  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
+    Rule23StrikeOutMeritsAndCureCompliant,
+    Rule6RespondentApplicationAfterExpiry,
+    Rule6AllocatedDateNoticeWithinFiveDays,
+    Rule6ReplyOrExpiryTriggerCompliant,
+    Rule6OppositionNoticeTimingCompliant,
+    Rule6QuestionOfLawNoticeTimingCompliant,
+    Rule6AffidavitDeliveryWithinDeadline,
+    Rule23WithinCourtDays, rule23StrikeOutFixture,
+    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
+
+example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
+    { rule23StrikeOutFixture with
+      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 6 } }
+    { rule6RespondentSetDownFallbackFixture with
+      respondentAppliedImmediatelyUponExpiry := False } := by
+  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
+    Rule23StrikeOutMeritsAndCureCompliant,
+    Rule6RespondentApplicationAfterExpiry,
+    Rule6AllocatedDateNoticeWithinFiveDays,
+    Rule6ReplyOrExpiryTriggerCompliant,
+    Rule6OppositionNoticeTimingCompliant,
+    Rule6QuestionOfLawNoticeTimingCompliant,
+    Rule6AffidavitDeliveryWithinDeadline,
+    Rule23WithinCourtDays, rule23StrikeOutFixture,
+    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
+
+example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
+    { rule23StrikeOutFixture with
+      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day 5 } }
+    { rule6RespondentSetDownFallbackFixture with
+      respondentApplicationDate := { year := 2027, month := 4, day := 5 } } := by
+  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
+    Rule23StrikeOutMeritsAndCureCompliant,
+    Rule6RespondentApplicationAfterExpiry,
+    Rule6AllocatedDateNoticeWithinFiveDays,
+    Rule6ReplyOrExpiryTriggerCompliant,
+    Rule6OppositionNoticeTimingCompliant,
+    Rule6QuestionOfLawNoticeTimingCompliant,
+    Rule6AffidavitDeliveryWithinDeadline,
+    Rule23WithinCourtDays, rule23StrikeOutFixture,
+    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
+
+example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
+    { rule23StrikeOutFixture with
+      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 6 } }
+    { rule6RespondentSetDownFallbackFixture with
+      writtenNoticeDate := { year := 2027, month := 4, day := 15 } } := by
+  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
+    Rule23StrikeOutMeritsAndCureCompliant,
+    Rule6RespondentApplicationAfterExpiry,
+    Rule6AllocatedDateNoticeWithinFiveDays,
+    Rule6ReplyOrExpiryTriggerCompliant,
+    Rule6OppositionNoticeTimingCompliant,
+    Rule6QuestionOfLawNoticeTimingCompliant,
+    Rule6AffidavitDeliveryWithinDeadline,
+    Rule23WithinCourtDays, rule23StrikeOutFixture,
+    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
+
 def Rule23PleadingOverNotRequired (e : Rule23ExceptionOrStrikeOut) : Prop :=
   (e.exceptionDelivered ∨ e.strikeOutApplicationMade) → e.noPleadingOverRequired
 
