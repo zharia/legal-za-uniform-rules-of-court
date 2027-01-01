@@ -1482,140 +1482,7 @@ structure Rule8PrincipalCasePleadingSequence where
   plaintiffSecurityWasGiven : Prop
   plaintiffSecurityLapses : Prop
 
-/-- Rule 8(11) ten-court-day plea clock. The Rule 26 seasonal exclusion
-    applies because the step is delivery of a plea; the final-judgment
-    consequence remains the special Rule 8(11) consequence, not Rule 26's
-    notice-first bar route. -/
-def Rule8PrincipalCasePleaDeliveryWithinTenDays
-    (noticeDate pleaDate : GregorianDate) : Bool :=
-  match countSouthAfricanDeadlineDays
-      (ruleCourtDayDeadlineSpecification 8 11 10
-        "date of delivery of notice of intention to enter principal case")
-      noticeDate pleaDate
-      (rule26SeasonalExclusionDatesBetween noticeDate pleaDate) with
-  | some countedDays => decide (countedDays ≤ 10)
-  | none => false
 
-def Rule8PrincipalCasePleaDeadlineExpired
-    (noticeDate assessmentDate : GregorianDate) : Prop :=
-  Rule26PleadingDeadlineExceeded
-    (ruleCourtDayDeadlineSpecification 8 11 10
-      "date of delivery of notice of intention to enter principal case")
-    10 noticeDate assessmentDate = true
-
-structure Rule8PrincipalCasePleaDateSequence where
-  provisionalSentenceGranted : Prop
-  defendantEntitledAndWishesToEnter : Prop
-  noticeDeliveredWithinTwoMonths : Prop
-  noticeDeliveryDate : GregorianDate
-  summonsDeemedCombinedSummons : Prop
-  pleaDeliveryDate : Option GregorianDate
-  assessmentDate : GregorianDate
-  provisionalSentenceIpsoFactoFinal : Prop
-  plaintiffSecurityWasGiven : Prop
-  plaintiffSecurityLapses : Prop
-
-def Rule8PrincipalCasePleaDefault (s : Rule8PrincipalCasePleaDateSequence) : Prop :=
-  ¬ s.noticeDeliveredWithinTwoMonths ∨
-    match s.pleaDeliveryDate with
-    | some pleaDate =>
-        Rule8PrincipalCasePleaDeliveryWithinTenDays
-          s.noticeDeliveryDate pleaDate = false
-    | none =>
-        Rule8PrincipalCasePleaDeadlineExpired
-          s.noticeDeliveryDate s.assessmentDate
-
-def ValidRule8PrincipalCasePleaDateSequence
-    (s : Rule8PrincipalCasePleaDateSequence) : Prop :=
-  (s.provisionalSentenceGranted ∧ s.defendantEntitledAndWishesToEnter →
-    s.noticeDeliveredWithinTwoMonths →
-      s.summonsDeemedCombinedSummons) ∧
-  (s.provisionalSentenceGranted ∧
-      s.defendantEntitledAndWishesToEnter →
-    s.noticeDeliveredWithinTwoMonths →
-      (match s.pleaDeliveryDate with
-      | some pleaDate =>
-          (Rule8PrincipalCasePleaDeliveryWithinTenDays
-            s.noticeDeliveryDate pleaDate = true ∨
-            s.provisionalSentenceIpsoFactoFinal)
-      | none =>
-          (Rule8PrincipalCasePleaDeadlineExpired
-            s.noticeDeliveryDate s.assessmentDate →
-            s.provisionalSentenceIpsoFactoFinal))) ∧
-  (s.provisionalSentenceGranted ∧ Rule8PrincipalCasePleaDefault s →
-    (s.provisionalSentenceIpsoFactoFinal ∧
-      (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses)))
-
-theorem rule8_11_date_sequence_missed_plea_makes_sentence_final
-    (s : Rule8PrincipalCasePleaDateSequence)
-    (h : ValidRule8PrincipalCasePleaDateSequence s)
-    (hdefault : s.provisionalSentenceGranted ∧ Rule8PrincipalCasePleaDefault s) :
-    s.provisionalSentenceIpsoFactoFinal ∧
-      (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses) :=
-  h.2.2 hdefault
-
-example : Rule8PrincipalCasePleaDeliveryWithinTenDays
-    { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 15 } = true := by
-  native_decide
-
-example : ¬ Rule8PrincipalCasePleaDeliveryWithinTenDays
-    { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 16 } := by
-  native_decide
-
-example : Rule8PrincipalCasePleaDeliveryWithinTenDays
-    { year := 2026, month := 12, day := 10 }
-    { year := 2027, month := 1, day := 27 } = true := by
-  native_decide
-
-example : ¬ Rule8PrincipalCasePleaDeliveryWithinTenDays
-    { year := 2026, month := 12, day := 10 }
-    { year := 2027, month := 1, day := 28 } := by
-  native_decide
-
-example : Rule8PrincipalCasePleaDeadlineExpired
-    { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 16 } := by
-  native_decide
-
-example : ¬ Rule8PrincipalCasePleaDeadlineExpired
-    { year := 2027, month := 2, day := 1 }
-    { year := 2027, month := 2, day := 15 } := by
-  native_decide
-
-example : Rule8PrincipalCasePleaDefault
-    { provisionalSentenceGranted := True
-      defendantEntitledAndWishesToEnter := True
-      noticeDeliveredWithinTwoMonths := True
-      noticeDeliveryDate := { year := 2027, month := 2, day := 1 }
-      summonsDeemedCombinedSummons := True
-      pleaDeliveryDate := none
-      assessmentDate := { year := 2027, month := 2, day := 16 }
-      provisionalSentenceIpsoFactoFinal := True
-      plaintiffSecurityWasGiven := True
-      plaintiffSecurityLapses := True } := by
-  simp [Rule8PrincipalCasePleaDefault,
-    Rule8PrincipalCasePleaDeadlineExpired,
-    Rule26PleadingDeadlineExceeded]
-
-example : ValidRule8PrincipalCasePleaDateSequence
-    { provisionalSentenceGranted := True
-      defendantEntitledAndWishesToEnter := True
-      noticeDeliveredWithinTwoMonths := True
-      noticeDeliveryDate := { year := 2027, month := 2, day := 1 }
-      summonsDeemedCombinedSummons := True
-      pleaDeliveryDate := none
-      assessmentDate := { year := 2027, month := 2, day := 16 }
-      provisionalSentenceIpsoFactoFinal := True
-      plaintiffSecurityWasGiven := True
-      plaintiffSecurityLapses := True } := by
-  simp [ValidRule8PrincipalCasePleaDateSequence,
-    Rule8PrincipalCasePleaDefault, Rule8PrincipalCasePleaDeadlineExpired,
-    Rule8PrincipalCasePleaDeliveryWithinTenDays,
-    Rule26PleadingDeadlineExceeded,
-    ruleCourtDayDeadlineSpecification,
-    rule26SeasonalExclusionDatesBetween] <;> native_decide
 
 
 
@@ -11991,6 +11858,141 @@ def Rule26PleadingDeadlineExceeded
       (rule26SeasonalExclusionDatesBetween triggerDate assessmentDate) with
   | some countedDays => decide (countedDays > amount)
   | none => false
+
+/-- Rule 8(11) ten-court-day plea clock. The Rule 26 seasonal exclusion
+    applies because the step is delivery of a plea; the final-judgment
+    consequence remains the special Rule 8(11) consequence, not Rule 26's
+    notice-first bar route. -/
+def Rule8PrincipalCasePleaDeliveryWithinTenDays
+    (noticeDate pleaDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays
+      (ruleCourtDayDeadlineSpecification 8 11 10
+        "date of delivery of notice of intention to enter principal case")
+      noticeDate pleaDate
+      (rule26SeasonalExclusionDatesBetween noticeDate pleaDate) with
+  | some countedDays => decide (countedDays ≤ 10)
+  | none => false
+
+def Rule8PrincipalCasePleaDeadlineExpired
+    (noticeDate assessmentDate : GregorianDate) : Prop :=
+  Rule26PleadingDeadlineExceeded
+    (ruleCourtDayDeadlineSpecification 8 11 10
+      "date of delivery of notice of intention to enter principal case")
+    10 noticeDate assessmentDate = true
+
+structure Rule8PrincipalCasePleaDateSequence where
+  provisionalSentenceGranted : Prop
+  defendantEntitledAndWishesToEnter : Prop
+  noticeDeliveredWithinTwoMonths : Prop
+  noticeDeliveryDate : GregorianDate
+  summonsDeemedCombinedSummons : Prop
+  pleaDeliveryDate : Option GregorianDate
+  assessmentDate : GregorianDate
+  provisionalSentenceIpsoFactoFinal : Prop
+  plaintiffSecurityWasGiven : Prop
+  plaintiffSecurityLapses : Prop
+
+def Rule8PrincipalCasePleaDefault (s : Rule8PrincipalCasePleaDateSequence) : Prop :=
+  ¬ s.noticeDeliveredWithinTwoMonths ∨
+    match s.pleaDeliveryDate with
+    | some pleaDate =>
+        Rule8PrincipalCasePleaDeliveryWithinTenDays
+          s.noticeDeliveryDate pleaDate = false
+    | none =>
+        Rule8PrincipalCasePleaDeadlineExpired
+          s.noticeDeliveryDate s.assessmentDate
+
+def ValidRule8PrincipalCasePleaDateSequence
+    (s : Rule8PrincipalCasePleaDateSequence) : Prop :=
+  (s.provisionalSentenceGranted ∧ s.defendantEntitledAndWishesToEnter →
+    s.noticeDeliveredWithinTwoMonths →
+      s.summonsDeemedCombinedSummons) ∧
+  (s.provisionalSentenceGranted ∧
+      s.defendantEntitledAndWishesToEnter →
+    s.noticeDeliveredWithinTwoMonths →
+      (match s.pleaDeliveryDate with
+      | some pleaDate =>
+          (Rule8PrincipalCasePleaDeliveryWithinTenDays
+            s.noticeDeliveryDate pleaDate = true ∨
+            s.provisionalSentenceIpsoFactoFinal)
+      | none =>
+          (Rule8PrincipalCasePleaDeadlineExpired
+            s.noticeDeliveryDate s.assessmentDate →
+            s.provisionalSentenceIpsoFactoFinal))) ∧
+  (s.provisionalSentenceGranted ∧ Rule8PrincipalCasePleaDefault s →
+    (s.provisionalSentenceIpsoFactoFinal ∧
+      (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses)))
+
+theorem rule8_11_date_sequence_missed_plea_makes_sentence_final
+    (s : Rule8PrincipalCasePleaDateSequence)
+    (h : ValidRule8PrincipalCasePleaDateSequence s)
+    (hdefault : s.provisionalSentenceGranted ∧ Rule8PrincipalCasePleaDefault s) :
+    s.provisionalSentenceIpsoFactoFinal ∧
+      (s.plaintiffSecurityWasGiven → s.plaintiffSecurityLapses) :=
+  h.2.2 hdefault
+
+example : Rule8PrincipalCasePleaDeliveryWithinTenDays
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 15 } = true := by
+  native_decide
+
+example : ¬ Rule8PrincipalCasePleaDeliveryWithinTenDays
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 16 } := by
+  native_decide
+
+example : Rule8PrincipalCasePleaDeliveryWithinTenDays
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 27 } = true := by
+  native_decide
+
+example : ¬ Rule8PrincipalCasePleaDeliveryWithinTenDays
+    { year := 2026, month := 12, day := 10 }
+    { year := 2027, month := 1, day := 28 } := by
+  native_decide
+
+example : Rule8PrincipalCasePleaDeadlineExpired
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 16 } := by
+  native_decide
+
+example : ¬ Rule8PrincipalCasePleaDeadlineExpired
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 15 } := by
+  native_decide
+
+example : Rule8PrincipalCasePleaDefault
+    { provisionalSentenceGranted := True
+      defendantEntitledAndWishesToEnter := True
+      noticeDeliveredWithinTwoMonths := True
+      noticeDeliveryDate := { year := 2027, month := 2, day := 1 }
+      summonsDeemedCombinedSummons := True
+      pleaDeliveryDate := none
+      assessmentDate := { year := 2027, month := 2, day := 16 }
+      provisionalSentenceIpsoFactoFinal := True
+      plaintiffSecurityWasGiven := True
+      plaintiffSecurityLapses := True } := by
+  simp [Rule8PrincipalCasePleaDefault,
+    Rule8PrincipalCasePleaDeadlineExpired,
+    Rule26PleadingDeadlineExceeded]
+
+example : ValidRule8PrincipalCasePleaDateSequence
+    { provisionalSentenceGranted := True
+      defendantEntitledAndWishesToEnter := True
+      noticeDeliveredWithinTwoMonths := True
+      noticeDeliveryDate := { year := 2027, month := 2, day := 1 }
+      summonsDeemedCombinedSummons := True
+      pleaDeliveryDate := none
+      assessmentDate := { year := 2027, month := 2, day := 16 }
+      provisionalSentenceIpsoFactoFinal := True
+      plaintiffSecurityWasGiven := True
+      plaintiffSecurityLapses := True } := by
+  simp [ValidRule8PrincipalCasePleaDateSequence,
+    Rule8PrincipalCasePleaDefault, Rule8PrincipalCasePleaDeadlineExpired,
+    Rule8PrincipalCasePleaDeliveryWithinTenDays,
+    Rule26PleadingDeadlineExceeded,
+    ruleCourtDayDeadlineSpecification,
+    rule26SeasonalExclusionDatesBetween] <;> native_decide
 
 def Rule26OtherPleadingDeadlineElapsed
     (kind : Rule26OtherPleadingDeadlineKind)
