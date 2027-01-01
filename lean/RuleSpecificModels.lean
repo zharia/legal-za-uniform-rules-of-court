@@ -9129,6 +9129,12 @@ def Rule23ExceptionCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
     Rule23WithinCourtDays 1 15 e.exceptionDeliveryDate e.exceptionSetDownDate = true ∧
     e.groundsClearlyAndConciselyStated
 
+def Rule6AffidavitDeliveryWithinDeadline
+    (expiry : Option GregorianDate) (deliveryDate : GregorianDate) : Bool :=
+  match expiry with
+  | some deadline => gregorianDateOnOrBefore deliveryDate deadline
+  | none => false
+
 /-- The Rule 23(2) five-court-day set-down trigger is not a free-standing date.
     It is derived from the Rule 6(5)(f) affidavit sequence. An answering
     affidavit must follow the notice of intention to oppose and be delivered
@@ -9140,16 +9146,16 @@ def Rule6ReplyOrExpiryTriggerCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :
   (e.rule6AnsweringAffidavitDelivered →
     (gregorianDateOnOrBefore e.rule6OppositionNoticeDate
         e.rule6AnsweringAffidavitServiceDate = true ∧
-      (∃ deadline, rule6AnsweringAffidavitExpiry e.rule6OppositionNoticeDate =
-        some deadline ∧
-        gregorianDateOnOrBefore e.rule6AnsweringAffidavitServiceDate deadline = true) ∧
+      Rule6AffidavitDeliveryWithinDeadline
+        (rule6AnsweringAffidavitExpiry e.rule6OppositionNoticeDate)
+        e.rule6AnsweringAffidavitServiceDate = true ∧
       ((e.rule6ReplyingAffidavitDelivered →
           (gregorianDateOnOrBefore e.rule6AnsweringAffidavitServiceDate
               e.rule6ReplyingAffidavitDeliveryDate = true ∧
-            (∃ deadline, rule6ReplyingAffidavitExpiry
-              e.rule6AnsweringAffidavitServiceDate = some deadline ∧
-              gregorianDateOnOrBefore e.rule6ReplyingAffidavitDeliveryDate
-                deadline = true) ∧
+            Rule6AffidavitDeliveryWithinDeadline
+              (rule6ReplyingAffidavitExpiry
+                e.rule6AnsweringAffidavitServiceDate)
+              e.rule6ReplyingAffidavitDeliveryDate = true ∧
             e.rule6ReplyOrExpiryTriggerDate = e.rule6ReplyingAffidavitDeliveryDate)) ∧
         (¬ e.rule6ReplyingAffidavitDelivered →
           rule6ReplyingAffidavitExpiry e.rule6AnsweringAffidavitServiceDate =
@@ -9198,7 +9204,7 @@ theorem rule23_strike_out_requires_application
 theorem rule23_strike_out_requires_prejudice
     (e : Rule23ExceptionOrStrikeOut)
     (h : Rule23StrikeOutCompliant e) :
-    e.prejudiceIfMatterNotStruck := h.2.2.2.2.2.2.2.2
+    e.prejudiceIfMatterNotStruck := h.2.2.2.2.2.2.2.2.2.2
 
 theorem rule23_no_pleading_over_after_exception_or_strikeout
     (e : Rule23ExceptionOrStrikeOut)
