@@ -706,6 +706,16 @@ example : Rule55SummonsProcessCompliant rule55CircuitCourtProcessFixture := by
 example : Rule55SummonsProcessCompliant
     { rule55CircuitCourtProcessFixture with
       processForAttorneyGeneralOrDeputyAsWitness := True
+      processEndorsedByPersonSuingItOut := True } := by
+  unfold Rule55SummonsProcessCompliant
+  simp [Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,
+    rule55CircuitCourtProcessFixture]
+
+/-- The Attorney-General witness exception under Rule 55(1) does not erase
+    the separate endorsement prescribed for all process by Rule 55(3). -/
+example : ¬ Rule55SummonsProcessCompliant
+    { rule55CircuitCourtProcessFixture with
+      processForAttorneyGeneralOrDeputyAsWitness := True
       processEndorsedByPersonSuingItOut := False } := by
   unfold Rule55SummonsProcessCompliant
   simp [Rule55SummonsIssuerAuthorised, Rule55ProcessDateSignatureAndDirectionCompliant,

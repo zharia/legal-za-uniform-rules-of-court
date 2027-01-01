@@ -20503,21 +20503,23 @@ def Rule55ProcessDateSignatureAndDirectionCompliant
     (p : Rule55CircuitCourtProcess) : Prop :=
   p.processDatedOnIssue ∧
     p.processSignedByIssuingOfficer ∧
+    p.processEndorsedByPersonSuingItOut ∧
     p.processDirectedToSheriff
 
+/-- Rule 55(1)'s Attorney-General witness exception removes only the need
+    for AG-specific endorsement/formal issue. It does not displace subrule
+    (3)'s separate endorsement by the person suing out all Circuit Court
+    process. -/
 def Rule55SummonsProcessCompliant (p : Rule55CircuitCourtProcess) : Prop :=
   p.processSummonsAccusedOrWitness ∧
     Rule55SummonsIssuerAuthorised p ∧
     p.processMayBeIssuedRegardlessOfCourtDateAppointment ∧
-    Rule55ProcessDateSignatureAndDirectionCompliant p ∧
-    (p.processForAttorneyGeneralOrDeputyAsWitness ∨
-      p.processEndorsedByPersonSuingItOut)
+    Rule55ProcessDateSignatureAndDirectionCompliant p
 
 def Rule55ArrestProcessCompliant (p : Rule55CircuitCourtProcess) : Prop :=
   p.arrestAndBailProcess →
     (p.arrestProcessIssuedByMagistrateOrJudge ∧
-      Rule55ProcessDateSignatureAndDirectionCompliant p ∧
-      p.processEndorsedByPersonSuingItOut)
+      Rule55ProcessDateSignatureAndDirectionCompliant p)
 
 def Rule55WarrantListTransmissionCompliant
     (p : Rule55CircuitCourtProcess) : Prop :=
