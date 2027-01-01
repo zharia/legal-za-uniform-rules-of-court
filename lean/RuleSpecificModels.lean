@@ -15107,6 +15107,71 @@ def Rule37JudgeConferenceSafeguardsCompliant
         c.judgeConferenceMinutesSignedAndFiledWithinFiveDaysOrLongerPeriod)
 
 
+/-! Rule 37(10)–(11): judicial deviation and pre-trial direction amendment. -/
+
+structure Rule37DeviationAndDirectionFacts where
+  judgeOrdersDeviationFromTimeLimits : Prop
+  judgeActsInChambers : Prop
+  preTrialDirectionExists : Prop
+  directionAmended : Prop
+  trialHasCommenced : Prop
+
+def Rule37DeviationAndDirectionCompliant
+    (d : Rule37DeviationAndDirectionFacts) : Prop :=
+  (d.judgeOrdersDeviationFromTimeLimits → d.judgeActsInChambers) ∧
+  (d.directionAmended →
+    (d.preTrialDirectionExists ∧ ¬ d.trialHasCommenced))
+
+theorem rule37_time_limit_deviation_requires_judge_in_chambers
+    (d : Rule37DeviationAndDirectionFacts)
+    (h : Rule37DeviationAndDirectionCompliant d)
+    (hdeviation : d.judgeOrdersDeviationFromTimeLimits) :
+    d.judgeActsInChambers :=
+  h.1 hdeviation
+
+theorem rule37_pre_trial_direction_can_only_be_amended_before_trial
+    (d : Rule37DeviationAndDirectionFacts)
+    (h : Rule37DeviationAndDirectionCompliant d)
+    (hamended : d.directionAmended) :
+    d.preTrialDirectionExists ∧ ¬ d.trialHasCommenced :=
+  h.2 hamended
+
+example : Rule37DeviationAndDirectionCompliant
+    { judgeOrdersDeviationFromTimeLimits := True
+      judgeActsInChambers := True
+      preTrialDirectionExists := True
+      directionAmended := True
+      trialHasCommenced := False } := by
+  simp [Rule37DeviationAndDirectionCompliant]
+
+example : ¬ Rule37DeviationAndDirectionCompliant
+    { judgeOrdersDeviationFromTimeLimits := True
+      judgeActsInChambers := False
+      preTrialDirectionExists := False
+      directionAmended := False
+      trialHasCommenced := False } := by
+  simp [Rule37DeviationAndDirectionCompliant]
+
+example : ¬ Rule37DeviationAndDirectionCompliant
+    { judgeOrdersDeviationFromTimeLimits := False
+      judgeActsInChambers := False
+      preTrialDirectionExists := True
+      directionAmended := True
+      trialHasCommenced := True } := by
+  simp [Rule37DeviationAndDirectionCompliant]
+
+example : Rule37DeviationAndDirectionCompliant
+    { judgeOrdersDeviationFromTimeLimits := False
+      judgeActsInChambers := False
+      preTrialDirectionExists := True
+      directionAmended := False
+      trialHasCommenced := True } := by
+  simp [Rule37DeviationAndDirectionCompliant]
+
+
+
+
+
 
 /-! ## Rule 38 — subpoenas, affidavits, commissions and audiovisual evidence -/
 
@@ -26800,6 +26865,99 @@ theorem rule38a_referee_powers_require_court_confirmation
     (r : Rule38ARefereeReferral)
     (h : Rule38AReferralApplicationCompliant r) :
     r.courtConfirmsRefereePowersInOrder := h.2.2.2.2.2.2
+
+
+/-! Rule 38A(1)–(5): one referral contract joins consent, particulars,
+    application evidence, court-confirmed powers and remuneration. -/
+
+def Rule38ACompleteReferralContractCompliant
+    (r : Rule38ARefereeReferral) : Prop :=
+  Rule38AReferralPermitted r ∧
+    Rule38AWrittenConsentCompliant r ∧
+    Rule38AReferralApplicationCompliant r ∧
+    Rule38ARemunerationCompliant r
+
+theorem rule38a_complete_referral_requires_written_consent_and_referee_consent
+    (r : Rule38ARefereeReferral)
+    (h : Rule38ACompleteReferralContractCompliant r) :
+    r.partiesConsentToReferral ∧
+      r.writtenConsentSignedByAllParties ∧
+      r.refereeWrittenConsentProvided :=
+  ⟨h.1.2, h.2.1.1, h.2.2.1.2.2.2⟩
+
+theorem rule38a_no_remuneration_agreement_requires_court_fixing_route
+    (r : Rule38ARefereeReferral)
+    (h : Rule38ACompleteReferralContractCompliant r)
+    (hnoagreement : ¬ r.partiesAgreedRemuneration) :
+    r.courtAskedToFixRemunerationIfNoAgreement := by
+  exact (h.2.2.2).resolve_left hnoagreement
+
+def rule38ACompleteReferralValidFixture : Rule38ARefereeReferral :=
+  { civilProceedings := True
+    partiesConsentToReferral := True
+    writtenConsentSignedByAllParties := True
+    refereeIdentityAndFullNamesSpecified := True
+    refereeWorkAddressSpecified := True
+    refereeExpertiseSpecified := True
+    refereeHourlyOrDailyRatesSpecified := True
+    remunerationAgreementSpecified := True
+    factualIssuesSuccinctlyIdentified := True
+    documentsAndMaterialsIdentified := True
+    proposedRefereePowersIdentified := True
+    reportTimeframeSpecifiedWhereAppropriate := True
+    courtConfirmsRefereePowersInOrder := True
+    originalWrittenConsentProvidedToCourt := True
+    writtenReasonsForReferralProvided := True
+    submissionsExplainRefereeSuitability := True
+    refereeWrittenConsentProvided := True
+    refereeConfirmsAvailability := True
+    refereeConfirmsNecessaryExpertise := True
+    partiesAgreedRemuneration := True
+    courtAskedToFixRemunerationIfNoAgreement := False }
+
+example : Rule38ACompleteReferralContractCompliant
+    rule38ACompleteReferralValidFixture := by
+  simp [Rule38ACompleteReferralContractCompliant,
+    Rule38AReferralPermitted, Rule38AWrittenConsentCompliant,
+    Rule38AReferralApplicationCompliant, Rule38ARemunerationCompliant,
+    rule38ACompleteReferralValidFixture]
+
+example : ¬ Rule38ACompleteReferralContractCompliant
+    { rule38ACompleteReferralValidFixture with
+      writtenConsentSignedByAllParties := False } := by
+  simp [Rule38ACompleteReferralContractCompliant,
+    Rule38AReferralPermitted, Rule38AWrittenConsentCompliant,
+    Rule38AReferralApplicationCompliant, Rule38ARemunerationCompliant,
+    rule38ACompleteReferralValidFixture]
+
+example : ¬ Rule38ACompleteReferralContractCompliant
+    { rule38ACompleteReferralValidFixture with
+      refereeWrittenConsentProvided := False } := by
+  simp [Rule38ACompleteReferralContractCompliant,
+    Rule38AReferralPermitted, Rule38AWrittenConsentCompliant,
+    Rule38AReferralApplicationCompliant, Rule38ARemunerationCompliant,
+    rule38ACompleteReferralValidFixture]
+
+example : ¬ Rule38ACompleteReferralContractCompliant
+    { rule38ACompleteReferralValidFixture with
+      partiesAgreedRemuneration := False
+      courtAskedToFixRemunerationIfNoAgreement := False } := by
+  simp [Rule38ACompleteReferralContractCompliant,
+    Rule38AReferralPermitted, Rule38AWrittenConsentCompliant,
+    Rule38AReferralApplicationCompliant, Rule38ARemunerationCompliant,
+    rule38ACompleteReferralValidFixture]
+
+example : Rule38ACompleteReferralContractCompliant
+    { rule38ACompleteReferralValidFixture with
+      partiesAgreedRemuneration := False
+      courtAskedToFixRemunerationIfNoAgreement := True } := by
+  simp [Rule38ACompleteReferralContractCompliant,
+    Rule38AReferralPermitted, Rule38AWrittenConsentCompliant,
+    Rule38AReferralApplicationCompliant, Rule38ARemunerationCompliant,
+    rule38ACompleteReferralValidFixture]
+
+
+
 
 /-! ## Rule 39 — trial sequence, default, evidence burdens and record -/
 
