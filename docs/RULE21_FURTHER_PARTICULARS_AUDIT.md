@@ -1,6 +1,6 @@
 # Rule 21 — Further particulars: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — request and reply deadlines now use the shared Gregorian court-day engine; signature routes, application gateway, mandatory cost disallowance and discretionary wasted-cost orders are represented. Full calendar/source proof and exhaustive negative evidence remain open.  
+**Status:** Partial — request and reply deadlines use the shared Gregorian court-day engine; month-end, cross-year, leap-year, holiday and invalid-date witnesses are present; the legacy civil-sequence abstraction now aliases the canonical date-based model; and application/remedy and costs countermodels have been extended. Full Gazette/version proof, full holiday-source verification and independent practitioner review remain open.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 21, lines 1801–1830, and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -37,13 +37,15 @@ Rule 21(2) and (3) contain inline substitution annotations for GNR 3397 (effecti
 
 ## Acceptance evidence still required
 
-- [ ] Add separate negative witnesses for pleadings not closed, fewer than 20 court days before trial, non-necessity, late reply and each omitted signature route.
-- [ ] Add month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for both forward and backward deadlines.
-- [ ] Add explicit negative tests for each Rule 21(4) application/order gateway and each Rule 21(5) costs condition; distinguish which party is ordered to pay and the permitted costs basis.
+- [x] Add separate negative witnesses for pleadings not closed, fewer than 20 court days before trial, non-necessity, late reply and missing/dual signature routes.
+- [x] Add month-end, cross-year, leap-year, public-holiday and invalid-date fixtures for both forward and backward deadlines; Rule 21 periods remain on the ordinary Rule 1 clock and do not inherit Rule 26's pleading-only recess.
+- [x] Add negative and positive Rule 21(4) application/remedy witnesses for delivery, dismissal and striking out, including rejection of an order without the applicant's application.
+- [x] Add Rule 21(5) countermodels for mandatory request/reply cost disallowance, wasted-cost party, and attorney-and-client/other basis, including rejection of a missing basis.
 - [ ] Verify shared public-holiday inputs only against source material already directly indexed in the repository's source documentation.
-- [ ] Reconcile the legacy `CivilActionSequenceModels.lean` Rule 21 abstraction with this canonical model; prevent divergent signatures, deadlines and costs semantics.
+- [x] Reconcile the legacy `CivilActionSequenceModels.lean` Rule 21 abstraction as a compatibility alias to the canonical date-based model; no parallel elapsed-day shadow model remains.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments already directly included in the repository source documentation.
-- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+- [x] Run integrated Lean and unfinished-proof/axiom guard: [run #1599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53115318796); regenerate exact provenance in commit `34950b082401891daecf501de1f5b4b54b04e7fc`.
+- [ ] Run Pages/source-consistency and browser checks against the current documentation commit.
 
 **Source-proof disposition:** the Rule 21 transcription and inline amendment annotations have been reviewed. Rule 21 remains **Partial** pending the listed adversarial, calendar, legacy-reconciliation and version-proof work.
 
@@ -58,3 +60,11 @@ The shared deadline tranche now adds Rule 21 forward/backward leap-year boundary
 ## Cross-year separation from Rule 26 seasonal exclusion — 31 December 2026
 
 Added cross-year tests spanning December 2026–January 2027. Rule 21's 20-court-day backward request window and 10-court-day reply period continue on the ordinary Rule 1 court-day clock; they do not inherit Rule 26's pleading-only 16 December–15 January exclusion. The request and reply boundary witnesses passed in full Lean run #52955329253. This guards against accidentally pausing non-pleading Rule 21 periods.
+
+## Integrated legacy, application and costs regression batch — 1 January 2027
+
+The old `FurtherParticularsRequest` structure in `CivilActionSequenceModels.lean` has been replaced with an abbreviation of `Rule21FurtherParticulars`. Legacy signature, remedy, costs and overall validity names delegate to the canonical date-based predicates. The compatibility example now proves the canonical procedure rather than treating a fixture value as a proof.
+
+Additional adversarial witnesses reject a court order without an application, reject a wasted-cost order without a stated basis, accept the no-unnecessary-costs branch without inventing a wasted-cost order, and accept a permitted alternative costs payer/basis. The date suite also includes 2027 public-holiday intervals, the 2028 leap-year boundary, cross-year separation from Rule 26's pleading-only exclusion and invalid Gregorian dates.
+
+The integrated eight-module Lean build passed in [run #1599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53115318796) on `111d06ec60127affa21e2797ab2ed7ac0477d4f9`; the exact 4,692-declaration inventory is in `34950b082401891daecf501de1f5b4b54b04e7fc`. Rule 21 remains **Partial** because the qualifying-attorney statute reference remains opaque, Gazette/version proof and independent practitioner review remain outstanding, and the new provenance/documentation head still requires Pages validation.
