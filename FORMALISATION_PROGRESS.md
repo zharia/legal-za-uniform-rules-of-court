@@ -1,4 +1,17 @@
-# Integrated multi-Rule execution checkpoint — 1 January 2027
+# Integrated multi-Rule execution checkpoint — 2 January 2027
+
+## Latest validated batch — Rules 69–70 and milestone baseline
+
+- **Code head:** 914bb71f101d7dbb2520f3195585f140285af9b5 on main.
+- **Rule 69 correction:** the reservation-fee calendar excludes both cancellation and set-down dates and counts only intervening Rule 1 court days. Corrected all linked positive/negative fee witnesses: 7 January to 12 January 2027 resolves to two court days; 8 January to 12 January resolves to one. The negative fixtures deliberately retain mismatched supplied counts, while the positive fixtures use the computed count.
+- **Rule 70:** the 15/16 January 2027 inclusive seasonal boundary regressions remain in place.
+- **Lean:** full eight-module build and unfinished-proof/axiom guard passed in [run #1701](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53211608394), exact code SHA above.
+- **Provenance/site:** inventory reconciles to 4,910 declarations across the eight Lean modules; Pages provenance, legal-source consistency, site and browser acceptance passed in [run #3241](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53211594769).
+- **M0:** closed at 7/7 accepted baseline deliverables (100%). Stable inventories: 91 Rule identifiers, 38 active forms, 123 amendment instruments, nine Divisions and 16 main/local seats. Baseline code SHA is frozen at 914bb71f101d7dbb2520f3195585f140285af9b5. Circuit-district research is M7; older tariff and Gazette 2543 proof are M6; clause-level Rule/form completion is M1–M5.
+- **Quantitative reporting:** the milestone plan now records each milestone's acceptance numerator, denominator and percentage. A unit counts only when it satisfies the full milestone exit criteria; partial implementation and declaration counts are reported separately and are not mistaken for completion.
+- **Commits:** Rule 69 proof corrections e62e589b86dd983da001180abb0dc94f9a897ebe and 914bb71f101d7dbb2520f3195585f140285af9b5; provenance total 6275c1e6039f722bef173084f0cc05cb7dd60fcd; M0 closure 288ca65f68390b964c884a69086176e6d72a5c93; quantitative milestone dashboard 8445115f8762a9bdc41582ba6aba0ee04fdc7dea.
+
+## Historical execution log — 1 January 2027
 
 ## Latest validated integrated batch — 1 January 2027
 
