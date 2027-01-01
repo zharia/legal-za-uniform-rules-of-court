@@ -38907,7 +38907,7 @@ example : Rule32HearingOutcomeCompliant
       judgmentAgainstDefendantNotEntitled := True
       defendantEntitledToDefendPartOfClaim := True
       leaveGrantedForPartOfClaim := True
-      judgmentEnteredForBalance := False
+      judgmentEnteredForBalance := True
       balancePaidToPlaintiff := False
       leaveGrantedUnconditionallyOrOnTerms := True } := by
   simp [Rule32HearingOutcomeCompliant]
