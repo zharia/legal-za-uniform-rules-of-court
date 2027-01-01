@@ -14,6 +14,35 @@ This plan separates the **initial completion work** from a later, comprehensive 
 - Historical versions must remain distinct from current text.
 - A milestone closes only on committed evidence and passing acceptance checks. Unavailable sources and unresolved legal questions remain explicit blockers.
 
+## Quantitative milestone dashboard — 2 January 2027
+
+### Measurement rule
+
+A milestone percentage is the proportion of its **acceptance units fully accepted against that milestone's exit criteria**. Partial implementation does not count as a completed unit. Every percentage therefore has an explicit numerator and denominator. Supporting coverage indicators are shown separately and are never averaged into the milestone percentage. A Rule is accepted only when its source-backed clause disposition, semantic model, relevant tests, version treatment and cross-rule obligations meet the applicable exit gate. A form or amendment instrument is accepted only when every required source/schema/traceability condition is met.
+
+| Milestone | Acceptance units | Accepted | Completion | Supporting measured coverage / outstanding work |
+|---|---:|---:|---:|---|
+| M0 — baseline inventory | 7 baseline deliverables | 7/7 | **100%** | 91/91 Rule IDs, 38/38 active form IDs, 123/123 amendment records, 9/9 Divisions, 16/16 main/local seats indexed; 4,910 Lean declarations reconciled; Lean #1701 and Pages #3241 passed. Frozen code baseline 914bb71f101d7dbb2520f3195585f140285af9b5. |
+| M1 — Rules 1–18 | 24 Rule identifiers | 0/24 | **0%** | All remain short of the full M1 exit gate; model/declaration presence is not counted as Rule completion. |
+| M2 — Rules 19–37 | 23 Rule identifiers | 0/23 | **0%** | All remain short of the full M2 exit gate; model/declaration presence is not counted as Rule completion. |
+| M3 — Rules 38–54 | 23 Rule identifiers | 0/23 | **0%** | All remain short of the full M3 exit gate; model/declaration presence is not counted as Rule completion. |
+| M4 — Rules 55–71 | 21 Rule identifiers | 0/21 | **0%** | All remain short of the full M4 exit gate; model/declaration presence is not counted as Rule completion. |
+| M5 — forms | 38 active forms | 0/38 | **0%** | 38/38 have typed field-slot inventories; 37/38 have recorded page-image comparison (97.37%); full schema, Rule traceability and workflow closure remain outstanding. |
+| M6 — amendments/history | 123 amendment instruments | 0/123 | **0%** | 123/123 chronology rows indexed; exact impact/version/source disposition is not complete for every instrument. Five older tariff instruments and original Gazette 2543 proof remain gaps. |
+| M7 — Divisions/local procedure | 9 Divisions | 0/9 | **0%** | 9/9 Division indexes and 16/16 main/local seats inventoried; circuit districts, per-seat registry/directive applicability and calendars remain open. |
+| M8 — integrated assurance | 1 whole-system acceptance gate | 0/1 | **0%** | Rule-to-Rule, Rule-to-form, source-to-predicate and public-journey reconciliation not yet accepted as a whole. |
+| M9 — initial completion candidate | 1 reproducible candidate package | 0/1 | **0%** | Cannot start acceptance until M1–M8 are closed or have explicit approved limitations and all candidate checks pass. |
+| A1 — independent source/version audit | 123 instruments | 0/123 | **0%** | Not started; begins after M9 candidate freeze. |
+| A2 — independent audit of Rules | 91 Rule identifiers | 0/91 | **0%** | Not started; independent reviewer required. |
+| A3 — proof/provenance/adversarial audit | 1 repository-wide audit gate | 0/1 | **0%** | Not started; requires deliberate defect seeding and independent inspection. |
+| A4 — forms/workflow audit | 38 active forms | 0/38 | **0%** | Not started; independent source-image/schema/workflow audit required. |
+| A5 — local procedure audit | 9 Divisions | 0/9 | **0%** | Not started; segregated from national Rule semantics. |
+| A6 — public product/accessibility audit | 1 whole-product audit gate | 0/1 | **0%** | Automated smoke checks pass; required human accessibility and full journey audit not yet accepted. |
+| A7 — practitioner review | 1 independent practitioner sign-off | 0/1 | **0%** | Not started; requires a suitably qualified independent South African High Court practitioner. |
+| A8 — final release | 1 post-audit release gate | 0/1 | **0%** | Blocked until A1–A7 findings are disposed of and final sign-offs exist. |
+
+**Interpretation:** the 0% values for M1–M7 mean no complete Rule/form/instrument/Division unit has yet satisfied its entire milestone exit gate; they do not mean no implementation exists. The measured sub-coverage above records inventory and source-image progress separately. No declaration count is used as a proxy for legal completeness. M0 is now closed; its former circuit, historical-tariff and clause-level checklist items have been reassigned to M7, M6 and M1–M5 respectively.
+
 # Phase I — initial completion
 
 ## M0 — Baseline and exhaustive inventory
@@ -187,26 +216,26 @@ Repeat all relevant validation against the corrected audit candidate. Publish ex
 
 # Tracking table
 
-| Order | Milestone | Scope | Current status |
-|---:|---|---|---|
-| 0 | M0 | Inventory and source ledger | In progress |
-| 1 | M1 | Rules 1–18 | In progress |
-| 2 | M2 | Rules 19–37 | In progress |
-| 3 | M3 | Rules 38–54 | In progress |
-| 4 | M4 | Rules 55–71 | In progress |
-| 5 | M5 | Schedules and all forms | Partial |
-| 6 | M6 | Amendments and historical versions | Partial |
-| 7 | M7 | All Divisions and local calendars | Partial |
-| 8 | M8 | Ontology and integrated assurance | Partial |
-| 9 | M9 | Initial completion candidate | Not started |
-| 10 | A1 | Independent source/version audit | Blocked until M9 |
-| 11 | A2 | Independent audit of all Rules | Blocked until M9 |
-| 12 | A3 | Proof/provenance/adversarial audit | Blocked until M9 |
-| 13 | A4 | Forms/document workflows | Blocked until M9 |
-| 14 | A5 | Local procedure/calendars | Blocked until M9 |
-| 15 | A6 | Public product/accessibility | Blocked until M9 |
-| 16 | A7 | Practitioner review | Blocked until M9 |
-| 17 | A8 | Final release | Blocked until A1–A7 |
+| Order | Milestone | Acceptance units | Accepted | Completion | Current status |
+|---:|---|---:|---:|---:|---|
+| 0 | M0 | 7 | 7 | **100%** | Complete |
+| 1 | M1 | 24 Rule IDs | 0 | **0%** | In progress |
+| 2 | M2 | 23 Rule IDs | 0 | **0%** | In progress |
+| 3 | M3 | 23 Rule IDs | 0 | **0%** | In progress |
+| 4 | M4 | 21 Rule IDs | 0 | **0%** | In progress |
+| 5 | M5 | 38 forms | 0 | **0%** | In progress |
+| 6 | M6 | 123 instruments | 0 | **0%** | In progress |
+| 7 | M7 | 9 Divisions | 0 | **0%** | In progress |
+| 8 | M8 | 1 integrated gate | 0 | **0%** | Not started |
+| 9 | M9 | 1 candidate | 0 | **0%** | Not started |
+| 10 | A1 | 123 instruments | 0 | **0%** | Blocked until M9 |
+| 11 | A2 | 91 Rule IDs | 0 | **0%** | Blocked until M9 |
+| 12 | A3 | 1 repository-wide audit | 0 | **0%** | Blocked until M9 |
+| 13 | A4 | 38 forms | 0 | **0%** | Blocked until M9 |
+| 14 | A5 | 9 Divisions | 0 | **0%** | Blocked until M9 |
+| 15 | A6 | 1 whole-product audit | 0 | **0%** | Blocked until M9 |
+| 16 | A7 | 1 practitioner sign-off | 0 | **0%** | Blocked until M9 |
+| 17 | A8 | 1 release gate | 0 | **0%** | Blocked until A1–A7 |
 
 **Status discipline:** use Not started, In progress, Partial, Blocked (with reason), or Complete. Mark Complete only when the exit gate is evidenced by committed artefacts and passing checks. Do not use declaration counts or percentages as proxies for legal completeness.
 
