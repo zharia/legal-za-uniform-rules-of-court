@@ -9391,6 +9391,9 @@ structure Rule23ExceptionOrStrikeOut where
   strikeOutNoticeDeliveryDate : GregorianDate
   strikeOutRemovalDeadlineDate : GregorianDate
   rule6NoticeOfMotionServiceDate : GregorianDate
+  rule6UnopposedRegistrarNoticeDate : GregorianDate
+  rule6UnopposedRegistrarNoticeHour : Nat
+  rule6UnopposedRegistrarNoticeMinute : Nat
   rule6OppositionNoticeDeadlineDate : GregorianDate
   rule6NoticeOfOppositionDelivered : Prop
   rule6OppositionNoticeDate : GregorianDate
@@ -9512,6 +9515,22 @@ def Rule6DateNotBeforeMinimum
   | some earliestDate => gregorianDateOnOrBefore earliestDate candidateDate
   | none => false
 
+/-- Rule 6(5)(c) requires notice to the registrar before noon on the court
+    day immediately preceding the hearing. Check the notice day itself using
+    the source-indexed South African court-day calendar and require exactly one
+    countable court day between notice and hearing. -/
+def Rule6UnopposedRegistrarNoticeCompliant
+    (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  e.rule6UnopposedRegistrarNoticeHour < 12 ∧
+    e.rule6UnopposedRegistrarNoticeMinute < 60 ∧
+    isSouthAfricanCourtDayDate e.rule6UnopposedRegistrarNoticeDate = true ∧
+    match countSouthAfricanDeadlineDays
+      (ruleCourtDayDeadlineSpecification 6 5 1
+        "registrar set-down notice before noon on court day immediately before hearing")
+      e.rule6UnopposedRegistrarNoticeDate e.strikeOutSetDownDate [] with
+    | some countedDays => decide (countedDays = 1) = true
+    | none => False
+
 def Rule6NoOppositionSetDownCompliant
     (e : Rule23ExceptionOrStrikeOut) : Prop :=
   ¬ e.rule6NoticeOfOppositionDelivered ∧
@@ -9520,7 +9539,8 @@ def Rule6NoOppositionSetDownCompliant
     ¬ e.rule6ReplyingAffidavitDelivered ∧
     Rule6DateNotBeforeMinimum
       (rule6MinimumHearingDate e.rule6NoticeOfMotionServiceDate)
-      e.strikeOutSetDownDate = true
+      e.strikeOutSetDownDate = true ∧
+    Rule6UnopposedRegistrarNoticeCompliant e
 
 def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.strikeOutApplicationMade ∧
@@ -9602,6 +9622,9 @@ def rule23ExceptionFixture : Rule23ExceptionOrStrikeOut where
   strikeOutNoticeDeliveryDate := { year := 2027, month := 2, day := 15 }
   strikeOutRemovalDeadlineDate := { year := 2027, month := 3, day := 8 }
   rule6NoticeOfMotionServiceDate := { year := 2027, month := 3, day := 9 }
+  rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 3, day := 30 }
+  rule6UnopposedRegistrarNoticeHour := 11
+  rule6UnopposedRegistrarNoticeMinute := 45
   rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 24 }
   rule6NoticeOfOppositionDelivered := True
   rule6OppositionNoticeDate := { year := 2027, month := 3, day := 10 }
@@ -9713,7 +9736,7 @@ def rule23UnopposedStrikeOutFixture : Rule23ExceptionOrStrikeOut :=
     rule6QuestionOfLawNoticeDelivered := False
     rule6AnsweringAffidavitDelivered := False
     rule6ReplyingAffidavitDelivered := False
-    strikeOutSetDownDate := { year := 2027, month := 3, day := 26 } }
+    strikeOutSetDownDate := { year := 2027, month := 3, day := 31 } }
 
 
 example : Rule6DeadlineDateMeetsMinimum
@@ -9727,12 +9750,41 @@ example : Rule6DeadlineDateMeetsMinimum
   native_decide
 
 example : Rule23StrikeOutCompliant rule23UnopposedStrikeOutFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule23WithinCourtDays, rule23UnopposedStrikeOutFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant,
+    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeCompliant,
+    Rule23WithinCourtDays, rule23UnopposedStrikeOutFixture,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23UnopposedStrikeOutFixture with
       strikeOutSetDownDate := { year := 2027, month := 3, day := 22 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule23WithinCourtDays, rule23UnopposedStrikeOutFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant,
+    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeCompliant,
+    Rule23WithinCourtDays, rule23UnopposedStrikeOutFixture,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
+example : Rule6UnopposedRegistrarNoticeCompliant
+    rule23UnopposedStrikeOutFixture := by
+  simp [Rule6UnopposedRegistrarNoticeCompliant, rule23UnopposedStrikeOutFixture,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule6UnopposedRegistrarNoticeCompliant
+    { rule23UnopposedStrikeOutFixture with
+      rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 3, day := 29 } } := by
+  simp [Rule6UnopposedRegistrarNoticeCompliant, rule23UnopposedStrikeOutFixture,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule6UnopposedRegistrarNoticeCompliant
+    { rule23UnopposedStrikeOutFixture with
+      rule6UnopposedRegistrarNoticeHour := 12 } := by
+  simp [Rule6UnopposedRegistrarNoticeCompliant, rule23UnopposedStrikeOutFixture,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule6UnopposedRegistrarNoticeCompliant
+    { rule23UnopposedStrikeOutFixture with
+      rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 3, day := 31 } } := by
+  simp [Rule6UnopposedRegistrarNoticeCompliant, rule23UnopposedStrikeOutFixture,
+    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule6QuestionOfLawNoticeTimingCompliant
     { rule23QuestionOfLawNoticeTriggerFixture with
