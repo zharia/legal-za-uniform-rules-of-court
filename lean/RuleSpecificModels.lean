@@ -8521,6 +8521,18 @@ example :
       { year := 2027, month := 2, day := 3 } = false := by
   native_decide
 
+/-- The 15-court-day Rule 20 clock crosses the 2027 observed Human Rights
+    Day holiday: 23 March is accepted; 24 March is the sixteenth court day. -/
+example : Rule20DeclarationDateTimely
+    { year := 2027, month := 3, day := 1 }
+    { year := 2027, month := 3, day := 23 } = true := by
+  native_decide
+
+example : Rule20DeclarationDateTimely
+    { year := 2027, month := 3, day := 1 }
+    { year := 2027, month := 3, day := 24 } = false := by
+  native_decide
+
 def rule21RequestLeadTimeSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 21 2 20 "date of trial"
 
@@ -9220,6 +9232,18 @@ example : Rule22PleaDateTimely
 example : Rule22PleaDateTimely
     { year := 2026, month := 12, day := 10 }
     { year := 2027, month := 2, day := 10 } = false := by
+  native_decide
+
+/-- The 20-court-day Rule 22 clock crosses observed Human Rights Day, Good
+    Friday and Family Day in 2027. The twentieth countable day is 1 April. -/
+example : Rule22PleaDateTimely
+    { year := 2027, month := 3, day := 1 }
+    { year := 2027, month := 4, day := 1 } = true := by
+  native_decide
+
+example : Rule22PleaDateTimely
+    { year := 2027, month := 3, day := 1 }
+    { year := 2027, month := 4, day := 2 } = false := by
   native_decide
 
 example : Rule22PleaDateTimely
@@ -11685,6 +11709,40 @@ example : Rule25WithinCourtDays 1 15
     { year := 2027, month := 2, day := 3 } = false := by
   native_decide
 
+/-- Rule 25's initial 15-day replication period crosses observed Human Rights
+    Day in 2027. The fifteenth countable day is 23 March. -/
+example : Rule25WithinCourtDays 1 15
+    { year := 2027, month := 3, day := 1 }
+    { year := 2027, month := 3, day := 23 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2027, month := 3, day := 1 }
+    { year := 2027, month := 3, day := 24 } = false := by
+  native_decide
+
+/-- The Rule 25(4)/(5) ten-day periods cross observed Human Rights Day,
+    Good Friday and Family Day. Five-day gaps outside the eligible court-day
+    sequence do not shorten the prescribed ten countable days. -/
+example : Rule25WithinCourtDays 4 10
+    { year := 2027, month := 3, day := 17 }
+    { year := 2027, month := 4, day := 5 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 4 10
+    { year := 2027, month := 3, day := 17 }
+    { year := 2027, month := 4, day := 6 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 5 10
+    { year := 2027, month := 3, day := 17 }
+    { year := 2027, month := 4, day := 5 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 5 10
+    { year := 2027, month := 3, day := 17 }
+    { year := 2027, month := 4, day := 6 } = false := by
+  native_decide
 
 /-! ## Rules 20–25 — supplementary clause-level consequences -/
 
