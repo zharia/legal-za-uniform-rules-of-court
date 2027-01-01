@@ -2910,6 +2910,137 @@ example : Rule26FiveCourtDaysElapsedWithMediation
       fullDateSetIsComplete := True } = some true := by
   native_decide
 
+structure Rule26MediatedBarSequence where
+  underlyingDeadlineSpecification : DeadlineSpecification
+  underlyingDeadlineDays : Nat
+  pleadingTriggerDate : GregorianDate
+  barNoticeDate : GregorianDate
+  barAssessmentDate : GregorianDate
+  mediationSuspension : Rule41AMediationClockSuspension
+  barNoticeServed : Prop
+  pleadingDeliveredWithinNoticePeriod : Prop
+
+def Rule26MediatedAutomaticBar (s : Rule26MediatedBarSequence) : Prop :=
+  Rule26PleadingDeadlineExceededWithMediation
+      s.underlyingDeadlineSpecification s.underlyingDeadlineDays
+      s.pleadingTriggerDate s.barNoticeDate s.mediationSuspension = some true ∧
+    s.barNoticeServed ∧
+    Rule26FiveCourtDaysElapsedWithMediation
+      s.barNoticeDate s.barAssessmentDate s.mediationSuspension = some true ∧
+    ¬ s.pleadingDeliveredWithinNoticePeriod
+
+theorem rule26_mediated_bar_requires_expired_underlying_clock_notice_and_late_delivery
+    (s : Rule26MediatedBarSequence)
+    (h : Rule26MediatedAutomaticBar s) :
+    Rule26PleadingDeadlineExceededWithMediation
+        s.underlyingDeadlineSpecification s.underlyingDeadlineDays
+        s.pleadingTriggerDate s.barNoticeDate s.mediationSuspension = some true ∧
+      s.barNoticeServed ∧
+      Rule26FiveCourtDaysElapsedWithMediation
+        s.barNoticeDate s.barAssessmentDate s.mediationSuspension = some true ∧
+      ¬ s.pleadingDeliveredWithinNoticePeriod := h
+
+example : ¬ Rule26MediatedAutomaticBar
+    { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
+      underlyingDeadlineDays := 15
+      pleadingTriggerDate := { year := 2027, month := 2, day := 1 }
+      barNoticeDate := { year := 2027, month := 2, day := 23 }
+      barAssessmentDate := { year := 2027, month := 3, day := 3 }
+      mediationSuspension :=
+        { suspensionAppliesToThisParty := True
+          jointMinuteDate := { year := 2027, month := 2, day := 24 }
+          mediationCompletionDate := { year := 2027, month := 2, day := 26 }
+          fullySuspendedDates := [
+            { year := 2027, month := 2, day := 24 },
+            { year := 2027, month := 2, day := 25 },
+            { year := 2027, month := 2, day := 26 }]
+          fullDateSetIsComplete := True }
+      barNoticeServed := True
+      pleadingDeliveredWithinNoticePeriod := False } := by
+  simp [Rule26MediatedAutomaticBar,
+    Rule26PleadingDeadlineExceededWithMediation,
+    Rule26FiveCourtDaysElapsedWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule26BarNoticeDeadlineSpecification,
+    rule20DeclarationDeadlineSpecification,
+    rule26SeasonalExclusionDatesBetween,
+    southAfricanDatedCalendar] <;> native_decide
+
+example : Rule26MediatedAutomaticBar
+    { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
+      underlyingDeadlineDays := 15
+      pleadingTriggerDate := { year := 2027, month := 2, day := 1 }
+      barNoticeDate := { year := 2027, month := 2, day := 23 }
+      barAssessmentDate := { year := 2027, month := 3, day := 8 }
+      mediationSuspension :=
+        { suspensionAppliesToThisParty := True
+          jointMinuteDate := { year := 2027, month := 2, day := 24 }
+          mediationCompletionDate := { year := 2027, month := 2, day := 26 }
+          fullySuspendedDates := [
+            { year := 2027, month := 2, day := 24 },
+            { year := 2027, month := 2, day := 25 },
+            { year := 2027, month := 2, day := 26 }]
+          fullDateSetIsComplete := True }
+      barNoticeServed := True
+      pleadingDeliveredWithinNoticePeriod := False } := by
+  simp [Rule26MediatedAutomaticBar,
+    Rule26PleadingDeadlineExceededWithMediation,
+    Rule26FiveCourtDaysElapsedWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule26BarNoticeDeadlineSpecification,
+    rule20DeclarationDeadlineSpecification,
+    rule26SeasonalExclusionDatesBetween,
+    southAfricanDatedCalendar] <;> native_decide
+
+example : ¬ Rule26MediatedAutomaticBar
+    { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
+      underlyingDeadlineDays := 15
+      pleadingTriggerDate := { year := 2027, month := 2, day := 1 }
+      barNoticeDate := { year := 2027, month := 2, day := 25 }
+      barAssessmentDate := { year := 2027, month := 3, day := 5 }
+      mediationSuspension :=
+        { suspensionAppliesToThisParty := True
+          jointMinuteDate := { year := 2027, month := 2, day := 8 }
+          mediationCompletionDate := { year := 2027, month := 2, day := 10 }
+          fullySuspendedDates := [
+            { year := 2027, month := 2, day := 8 },
+            { year := 2027, month := 2, day := 9 },
+            { year := 2027, month := 2, day := 10 }]
+          fullDateSetIsComplete := True }
+      barNoticeServed := True
+      pleadingDeliveredWithinNoticePeriod := False } := by
+  simp [Rule26MediatedAutomaticBar,
+    Rule26PleadingDeadlineExceededWithMediation,
+    Rule26FiveCourtDaysElapsedWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule26BarNoticeDeadlineSpecification,
+    rule20DeclarationDeadlineSpecification,
+    rule26SeasonalExclusionDatesBetween,
+    southAfricanDatedCalendar] <;> native_decide
+
+example : ¬ Rule26MediatedAutomaticBar
+    { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
+      underlyingDeadlineDays := 15
+      pleadingTriggerDate := { year := 2027, month := 2, day := 1 }
+      barNoticeDate := { year := 2027, month := 2, day := 23 }
+      barAssessmentDate := { year := 2027, month := 3, day := 3 }
+      mediationSuspension :=
+        { suspensionAppliesToThisParty := False
+          jointMinuteDate := { year := 2027, month := 2, day := 24 }
+          mediationCompletionDate := { year := 2027, month := 2, day := 26 }
+          fullySuspendedDates := []
+          fullDateSetIsComplete := False }
+      barNoticeServed := False
+      pleadingDeliveredWithinNoticePeriod := False } := by
+  simp [Rule26MediatedAutomaticBar,
+    Rule26PleadingDeadlineExceededWithMediation,
+    Rule26FiveCourtDaysElapsedWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule26BarNoticeDeadlineSpecification,
+    rule20DeclarationDeadlineSpecification,
+    rule26SeasonalExclusionDatesBetween,
+    southAfricanDatedCalendar] <;> native_decide
+
 def rule35DiscoveryDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 35 2 20
     "date written discovery notice is served"
