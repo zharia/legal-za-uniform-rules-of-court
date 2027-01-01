@@ -20766,7 +20766,7 @@ theorem rule57_curator_ad_litem_profession_follows_practicability
     (happointed : q.curatorAdLitemAppointed) :
     (q.advocateAppointmentPracticable → q.appointedCuratorIsAdvocate) ∧
       (¬ q.advocateAppointmentPracticable → q.appointedCuratorIsAttorney) :=
-  h happpointed
+ h happ ointed
 
 example : Rule57CuratorProfessionalQualificationCompliant
     { curatorAdLitemAppointed := True
