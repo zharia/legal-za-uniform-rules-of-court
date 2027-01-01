@@ -30580,6 +30580,7 @@ example : Rule39SplitOnusCompliant
        plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
        defendantLeadsEvidenceOnDefendantOnusIssues := True
        plaintiffMayLeadRebuttalEvidence := True
+       plaintiffAlreadyLedEvidenceOnDefendantOnusIssue := False
        defendantMayCrossExaminePlaintiffWitnesses := True
        plaintiffMayReexamineAfterCrossExamination := True
        plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
@@ -30591,6 +30592,7 @@ example : ¬ Rule39SplitOnusCompliant
        plaintiffLeadsEvidenceOnPlaintiffOnusIssuesFirst := True
        defendantLeadsEvidenceOnDefendantOnusIssues := True
        plaintiffMayLeadRebuttalEvidence := True
+       plaintiffAlreadyLedEvidenceOnDefendantOnusIssue := False
        defendantMayCrossExaminePlaintiffWitnesses := False
        plaintiffMayReexamineAfterCrossExamination := True
        plaintiffMayRecallWitnessAtLaterStage := True } : Rule39TrialProcedure) := by
