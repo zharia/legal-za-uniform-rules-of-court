@@ -9825,7 +9825,7 @@ def rule6RespondentFallbackSetDownFixture2027 : Rule6SetDownSequence2027 :=
     registrarNotificationDate := { year := 2027, month := 4, day := 13 }
     writtenNoticeGivenByApplicant := False
     writtenNoticeGivenByRespondent := True
-    writtenNoticeDate := { year := 2027, month := 4, day := 21 } }
+    writtenNoticeDate := { year := 2027, month := 4, day := 20 } }
 
 example : rule6SetDownApplicationExpiry
     { year := 2027, month := 3, day := 24 } =
