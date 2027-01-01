@@ -11778,6 +11778,8 @@ example : Rule26AutomaticBar rule26BarFactsFromRule25Fixture := by
     under Rule 26. -/
 
 inductive Rule26OtherPleadingDeadlineKind where
+  | rule8PrincipalCasePlea
+  | rule8CourtOrderedPlea
   | rule20Declaration
   | rule22PleaOrException
   | rule23ExceptionAfterReply
@@ -11794,8 +11796,19 @@ def Rule26PleadingDeadlineExceeded
 
 def Rule26OtherPleadingDeadlineElapsed
     (kind : Rule26OtherPleadingDeadlineKind)
-    (triggerDate assessmentDate : GregorianDate) : Prop :=
+    (triggerDate assessmentDate : GregorianDate)
+    (courtOrderedDeadlineDate : Option GregorianDate) : Prop :=
   match kind with
+  | .rule8PrincipalCasePlea =>
+      Rule26PleadingDeadlineExceeded
+        (ruleCourtDayDeadlineSpecification 8 11 10
+          "Rule 8(11) notice of intention to enter the principal case")
+        10 triggerDate assessmentDate = true
+  | .rule8CourtOrderedPlea =>
+      match courtOrderedDeadlineDate with
+      | some deadlineDate =>
+          gregorianDateStrictlyAfter assessmentDate deadlineDate = true
+      | none => False
   | .rule20Declaration =>
       Rule26PleadingDeadlineExceeded rule20DeclarationDeadlineSpecification 15
         triggerDate assessmentDate = true
@@ -11817,6 +11830,7 @@ structure Rule26OtherPleadingBarSequence where
   kind : Rule26OtherPleadingDeadlineKind
   pleadingNecessary : Prop
   triggerDate : GregorianDate
+  courtOrderedDeadlineDate : Option GregorianDate
   barNoticeDate : GregorianDate
   barAssessmentDate : GregorianDate
   barNoticeServed : Prop
@@ -11832,6 +11846,7 @@ def Rule26OtherPleadingBarFacts
   otherPleadingDeadlineExpired :=
     s.pleadingNecessary ∧
       Rule26OtherPleadingDeadlineElapsed s.kind s.triggerDate s.barNoticeDate
+        s.courtOrderedDeadlineDate
   barNoticeServed := s.barNoticeServed
   barNoticeDate := s.barNoticeDate
   barAssessmentDate := s.barAssessmentDate
@@ -11848,7 +11863,8 @@ theorem rule26_other_pleading_clock_bar_requires_expiry_notice_and_late_delivery
     (s : Rule26OtherPleadingBarSequence)
     (h : Rule26OtherPleadingAutomaticBar s) :
     s.pleadingNecessary ∧
-      Rule26OtherPleadingDeadlineElapsed s.kind s.triggerDate s.barNoticeDate ∧
+      Rule26OtherPleadingDeadlineElapsed s.kind s.triggerDate s.barNoticeDate
+        s.courtOrderedDeadlineDate ∧
       s.barNoticeServed ∧
       ¬ s.pleadingDeliveredWithinNoticePeriodOrAgreement := by
   change Rule26AutomaticBar (Rule26OtherPleadingBarFacts s) at h
@@ -11862,12 +11878,34 @@ def rule26Rule20OtherPleadingFixture : Rule26OtherPleadingBarSequence where
   kind := .rule20Declaration
   pleadingNecessary := True
   triggerDate := { year := 2027, month := 2, day := 1 }
+  courtOrderedDeadlineDate := none
   barNoticeDate := { year := 2027, month := 2, day := 23 }
   barAssessmentDate := { year := 2027, month := 3, day := 3 }
   barNoticeServed := True
   agreedFurtherPeriod := False
   agreedFurtherPeriodExpired := False
   pleadingDeliveredWithinNoticePeriodOrAgreement := False
+
+def rule26Rule8PrincipalCasePleaFixture : Rule26OtherPleadingBarSequence :=
+  { rule26Rule20OtherPleadingFixture with
+    kind := .rule8PrincipalCasePlea
+    triggerDate := { year := 2027, month := 2, day := 1 }
+    barNoticeDate := { year := 2027, month := 2, day := 16 }
+    barAssessmentDate := { year := 2027, month := 2, day := 24 } }
+
+def rule26Rule8PleaAcrossSeasonalExclusionFixture : Rule26OtherPleadingBarSequence :=
+  { rule26Rule8PrincipalCasePleaFixture with
+    triggerDate := { year := 2026, month := 12, day := 10 }
+    barNoticeDate := { year := 2027, month := 1, day := 27 }
+    barAssessmentDate := { year := 2027, month := 2, day := 4 } }
+
+def rule26Rule8CourtOrderedPleaFixture : Rule26OtherPleadingBarSequence :=
+  { rule26Rule20OtherPleadingFixture with
+    kind := .rule8CourtOrderedPlea
+    triggerDate := { year := 2027, month := 2, day := 1 }
+    courtOrderedDeadlineDate := some { year := 2027, month := 2, day := 10 }
+    barNoticeDate := { year := 2027, month := 2, day := 11 }
+    barAssessmentDate := { year := 2027, month := 2, day := 22 } }
 
 def rule26Rule22OtherPleadingFixture : Rule26OtherPleadingBarSequence :=
   { rule26Rule20OtherPleadingFixture with
@@ -11886,6 +11924,48 @@ def rule26Rule23AfterReplyDueFixture : Rule26OtherPleadingBarSequence :=
     kind := .rule23ExceptionAfterReplyDue
     barNoticeDate := { year := 2027, month := 2, day := 23 }
     barAssessmentDate := { year := 2027, month := 3, day := 3 } }
+
+example : Rule26OtherPleadingAutomaticBar
+    rule26Rule8PrincipalCasePleaFixture := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule8PrincipalCasePleaFixture,
+    rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : Rule26OtherPleadingAutomaticBar
+    rule26Rule8PleaAcrossSeasonalExclusionFixture := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule8PleaAcrossSeasonalExclusionFixture,
+    rule26Rule8PrincipalCasePleaFixture, rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : Rule26OtherPleadingAutomaticBar
+    rule26Rule8CourtOrderedPleaFixture := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    rule26Rule8CourtOrderedPleaFixture, rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : ¬ Rule26OtherPleadingAutomaticBar
+    { rule26Rule8PrincipalCasePleaFixture with
+      barNoticeDate := { year := 2027, month := 2, day := 15 } } := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule8PrincipalCasePleaFixture,
+    rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : ¬ Rule26OtherPleadingAutomaticBar
+    { rule26Rule8CourtOrderedPleaFixture with
+      courtOrderedDeadlineDate := none } := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    rule26Rule8CourtOrderedPleaFixture, rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : ¬ Rule26OtherPleadingAutomaticBar
+    { rule26Rule8CourtOrderedPleaFixture with
+      barNoticeDate := { year := 2027, month := 2, day := 10 } } := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    rule26Rule8CourtOrderedPleaFixture, rule26Rule20OtherPleadingFixture] <;> native_decide
 
 example : Rule26OtherPleadingAutomaticBar rule26Rule20OtherPleadingFixture := by
   simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
