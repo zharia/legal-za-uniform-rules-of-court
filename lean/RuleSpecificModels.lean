@@ -9406,9 +9406,6 @@ structure Rule23ExceptionOrStrikeOut where
   rule6ReplyOrExpiryTriggerDate : GregorianDate
   strikeOutAllocationApplicationDate : GregorianDate
   strikeOutHearingDate : GregorianDate
-  rule6UnopposedRegistrarNoticeDate : GregorianDate
-  rule6UnopposedRegistrarNoticeHour : Nat
-  rule6UnopposedRegistrarNoticeMinute : Nat
   noPleadingOverRequired : Prop
   prejudiceIfMatterNotStruck : Prop
   groundsClearlyAndConciselyStated : Prop
