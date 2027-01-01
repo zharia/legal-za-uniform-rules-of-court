@@ -28238,30 +28238,30 @@ def Rule41AMediationExtensionNoticeWithinFiveDays
   | _, _ => false
 
 def Rule41AMediationCalendarCompliant
-    (t : Rule41AMediationCalendarFacts) : Prop :=
-  Rule41AMediationOutcomeMinuteWithinFiveDays t = true ∧
-    t.jointOutcomeMinuteFiledWithRegistrar = true ∧
-    (t.mediationActuallyConcluded = true →
-      t.completionNoticeGivenToRegistrarAndAllOtherParties = true) ∧
+    (t : Rule41AMediationCalendarFacts) : Bool :=
+  Rule41AMediationOutcomeMinuteWithinFiveDays t &&
+    t.jointOutcomeMinuteFiledWithRegistrar &&
+    (!t.mediationActuallyConcluded ||
+      t.completionNoticeGivenToRegistrarAndAllOtherParties) &&
     (match t.extensionGrantedForGoodCause with
     | true =>
-        Rule41AMediationExtensionNoticeWithinFiveDays t = true ∧
+        Rule41AMediationExtensionNoticeWithinFiveDays t &&
           (match t.extensionOrderDate, t.extendedCompletionDeadlineInOrder with
           | some orderDate, some extendedDeadline =>
-              (gregorianDateOnOrBefore orderDate extendedDeadline &&
+              gregorianDateOnOrBefore orderDate extendedDeadline &&
                 gregorianDateOnOrBefore
-                  t.mediationConclusionOrDeemedCompletionDate extendedDeadline) = true
-          | _, _ => False)
+                  t.mediationConclusionOrDeemedCompletionDate extendedDeadline
+          | _, _ => false)
     | false =>
-        t.extensionOrderDate = none ∧
-          t.extensionNoticeServedDate = none ∧
-          t.extendedCompletionDeadlineInOrder = none ∧
-          Rule41AMediationConclusionWithinThirtyDays t = true)
+        t.extensionOrderDate.isNone &&
+          t.extensionNoticeServedDate.isNone &&
+          t.extendedCompletionDeadlineInOrder.isNone &&
+          Rule41AMediationConclusionWithinThirtyDays t)
 
 def Rule41AMediationCalendarProcessCompliant
     (m : Rule41AMediationProcess2025)
     (t : Rule41AMediationCalendarFacts) : Prop :=
-  Rule41AMediationCalendarCompliant t ∧
+  Rule41AMediationCalendarCompliant t = true ∧
   (m.mediationActuallyConcluded ↔ t.mediationActuallyConcluded = true) ∧
   (m.completionNoticeGivenToRegistrarAndAllOtherParties ↔
     t.completionNoticeGivenToRegistrarAndAllOtherParties = true) ∧
@@ -28298,78 +28298,93 @@ theorem rule41a_outcome_minute_must_be_filed_within_five_court_days
     Rule41AMediationOutcomeMinuteWithinFiveDays t = true :=
   h.1
 
+theorem rule41a_unextended_mediation_must_conclude_within_thirty_court_days
+    (t : Rule41AMediationCalendarFacts)
+    (h : Rule41AMediationCalendarCompliant t = true)
+    (hextension : t.extensionGrantedForGoodCause = false) :
+    Rule41AMediationConclusionWithinThirtyDays t = true := by
+  unfold Rule41AMediationCalendarCompliant at h
+  have h1 := Bool.and_eq_true.mp h
+  have h2 := Bool.and_eq_true.mp h1.2
+  have h3 := Bool.and_eq_true.mp h2.2
+  have hExt := h3.2
+  simp [hextension] at hExt
+  exact hExt.2.2.2
+
+theorem rule41a_outcome_minute_must_be_filed_within_five_court_days
+    (t : Rule41AMediationCalendarFacts)
+    (h : Rule41AMediationCalendarCompliant t = true) :
+    Rule41AMediationOutcomeMinuteWithinFiveDays t = true := by
+  unfold Rule41AMediationCalendarCompliant at h
+  exact (Bool.and_eq_true.mp h).1
+
 def rule41aCalendarOrdinaryFixture : Rule41AMediationCalendarFacts :=
   { jointMinuteSignedDate := { year := 2026, month := 9, day := 1 }
-    mediationActuallyConcluded := True
+    mediationActuallyConcluded := true
     mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 9, day := 2 }
     jointOutcomeMinuteFiledDate := { year := 2026, month := 9, day := 3 }
-    jointOutcomeMinuteFiledWithRegistrar := True
-    completionNoticeGivenToRegistrarAndAllOtherParties := True
-    extensionGrantedForGoodCause := False
+    jointOutcomeMinuteFiledWithRegistrar := true
+    completionNoticeGivenToRegistrarAndAllOtherParties := true
+    extensionGrantedForGoodCause := false
     extensionOrderDate := none
     extensionNoticeServedDate := none
-    extensionNoticeServedToAllParties := False
+    extensionNoticeServedToAllParties := false
     extendedCompletionDeadlineInOrder := none }
 
-example : Rule41AMediationCalendarCompliant
-    rule41aCalendarOrdinaryFixture := by
+example : Rule41AMediationCalendarCompliant rule41aCalendarOrdinaryFixture = true := by
   native_decide
 
-/-! The Rule 41A time windows are inclusive of the trigger date: a same-day
-    conclusion, same-day outcome minute, and same-day extension notice remain
-    within the prescribed maximum period. An event before its trigger is not. -/
+/-! Inclusive same-day boundary, pre-trigger rejection and five-day outcome
+    minute deadline. -/
+
 example : Rule41AMediationCalendarCompliant
     { rule41aCalendarOrdinaryFixture with
       mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 9, day := 1 }
-      jointOutcomeMinuteFiledDate := { year := 2026, month := 9, day := 1 } } := by
+      jointOutcomeMinuteFiledDate := { year := 2026, month := 9, day := 1 } } = true := by
   native_decide
 
-example : ¬ Rule41AMediationCalendarCompliant
+example : Rule41AMediationCalendarCompliant
     { rule41aCalendarOrdinaryFixture with
-      mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 8, day := 31 } } := by
+      mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 8, day := 31 } } = false := by
   native_decide
 
-
-example : ¬ Rule41AMediationCalendarCompliant
+example : Rule41AMediationCalendarCompliant
     { rule41aCalendarOrdinaryFixture with
-      completionNoticeGivenToRegistrarAndAllOtherParties := False } := by
+      completionNoticeGivenToRegistrarAndAllOtherParties := false } = false := by
   native_decide
 
-example : ¬ Rule41AMediationCalendarCompliant
+example : Rule41AMediationCalendarCompliant
     { rule41aCalendarOrdinaryFixture with
-      jointOutcomeMinuteFiledDate := { year := 2026, month := 9, day := 10 } } := by
+      jointOutcomeMinuteFiledDate := { year := 2026, month := 9, day := 10 } } = false := by
   native_decide
 
 def rule41aCalendarExtensionFixture : Rule41AMediationCalendarFacts :=
   { jointMinuteSignedDate := { year := 2026, month := 9, day := 1 }
-    mediationActuallyConcluded := True
+    mediationActuallyConcluded := true
     mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 11, day := 2 }
     jointOutcomeMinuteFiledDate := { year := 2026, month := 11, day := 5 }
-    jointOutcomeMinuteFiledWithRegistrar := True
-    completionNoticeGivenToRegistrarAndAllOtherParties := True
-    extensionGrantedForGoodCause := True
+    jointOutcomeMinuteFiledWithRegistrar := true
+    completionNoticeGivenToRegistrarAndAllOtherParties := true
+    extensionGrantedForGoodCause := true
     extensionOrderDate := some { year := 2026, month := 10, day := 20 }
     extensionNoticeServedDate := some { year := 2026, month := 10, day := 27 }
-    extensionNoticeServedToAllParties := True
+    extensionNoticeServedToAllParties := true
     extendedCompletionDeadlineInOrder := some { year := 2026, month := 11, day := 20 } }
 
-example : Rule41AMediationCalendarCompliant
-    rule41aCalendarExtensionFixture := by
+example : Rule41AMediationCalendarCompliant rule41aCalendarExtensionFixture = true := by
   native_decide
 
 example : Rule41AMediationCalendarCompliant
     { rule41aCalendarExtensionFixture with
       mediationConclusionOrDeemedCompletionDate := { year := 2026, month := 10, day := 20 }
       extensionNoticeServedDate := some { year := 2026, month := 10, day := 20 }
-      jointOutcomeMinuteFiledDate := { year := 2026, month := 10, day := 20 } } := by
+      jointOutcomeMinuteFiledDate := { year := 2026, month := 10, day := 20 } } = true := by
   native_decide
 
-
-example : ¬ Rule41AMediationCalendarCompliant
+example : Rule41AMediationCalendarCompliant
     { rule41aCalendarExtensionFixture with
-      extensionNoticeServedDate := some { year := 2026, month := 10, day := 28 } } := by
+      extensionNoticeServedDate := some { year := 2026, month := 10, day := 28 } } = false := by
   native_decide
-
 
 
 /-! ## Rule 41A regression fixtures for timing, participation and suspension -/
