@@ -8718,10 +8718,13 @@ structure Rule22PleaFacts where
   exceptionDelivered : Prop
   applicationToStrikeOutDelivered : Prop
   materialFactsAdmittedOrDeniedOrConfessedAndAvoided : Prop
+  anyMaterialFactsNotAdmitted : Prop
   unadmittedFactsIdentifiedAndExtentSpecified : Prop
   defendantMaterialFactsClearlyAndConciselyStated : Prop
   everyAllegationAdmittedOrDeniedOrNotAdmitted : Prop
+  materialAllegationsOmittedFromPlea : Prop
   factsNotAdmittedOrDeniedDeemedAdmitted : Prop
+  explanationOrQualificationOfDenialNecessary : Prop
   necessaryExplanationOrQualificationOfDenialStated : Prop
   reconventionClaimWouldExtinguishPlaintiffClaim : Prop
   postponementRequested : Prop
@@ -8744,12 +8747,14 @@ def Rule22PleaDue (p : Rule22PleaFacts) : Prop :=
 
 def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
   p.pleaDelivered →
-    (p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∧
-      p.unadmittedFactsIdentifiedAndExtentSpecified ∧
+    (p.everyAllegationAdmittedOrDeniedOrNotAdmitted ∧
+      (p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∨
+        p.anyMaterialFactsNotAdmitted) ∧
+      (¬ p.anyMaterialFactsNotAdmitted ∨
+        p.unadmittedFactsIdentifiedAndExtentSpecified) ∧
       p.defendantMaterialFactsClearlyAndConciselyStated ∧
-      p.everyAllegationAdmittedOrDeniedOrNotAdmitted ∧
-      p.factsNotAdmittedOrDeniedDeemedAdmitted ∧
-      p.necessaryExplanationOrQualificationOfDenialStated)
+      (p.explanationOrQualificationOfDenialNecessary →
+        p.necessaryExplanationOrQualificationOfDenialStated))
 
 def Rule22NonComplianceIsIrregularStep (p : Rule22PleaFacts) : Prop :=
   p.pleaDelivered ∧ ¬ Rule22PleaContentCompliant p
@@ -8777,8 +8782,81 @@ def Rule22CourtOverrideNormativeForce : NormativeForce := .discretionary
 theorem rule22_court_override_power_is_discretionary :
     Rule22CourtOverrideNormativeForce = .discretionary := rfl
 
+/-- The deeming rule is a consequence of omission, not an additional
+    statement the plea must contain to be procedurally compliant. -/
 def Rule22UnansweredAllegationsDeemedAdmitted (p : Rule22PleaFacts) : Prop :=
-  p.factsNotAdmittedOrDeniedDeemedAdmitted
+  p.materialAllegationsOmittedFromPlea →
+    p.factsNotAdmittedOrDeniedDeemedAdmitted
+
+theorem rule22_omitted_material_allegations_are_deemed_admitted
+    (p : Rule22PleaFacts)
+    (h : Rule22UnansweredAllegationsDeemedAdmitted p)
+    (homitted : p.materialAllegationsOmittedFromPlea) :
+    p.factsNotAdmittedOrDeniedDeemedAdmitted :=
+  h homitted
+
+def rule22PleaContentFixture : Rule22PleaFacts where
+  defendantDeliveredNoticeToDefend := True
+  declarationServed := True
+  combinedSummons := false
+  declarationServiceDate := { year := 2027, month := 2, day := 1 }
+  noticeOfIntentionDate := { year := 2027, month := 2, day := 1 }
+  pleaOrExceptionDate := { year := 2027, month := 2, day := 22 }
+  pleaDelivered := True
+  exceptionDelivered := False
+  applicationToStrikeOutDelivered := False
+  materialFactsAdmittedOrDeniedOrConfessedAndAvoided := True
+  anyMaterialFactsNotAdmitted := False
+  unadmittedFactsIdentifiedAndExtentSpecified := False
+  defendantMaterialFactsClearlyAndConciselyStated := True
+  everyAllegationAdmittedOrDeniedOrNotAdmitted := True
+  materialAllegationsOmittedFromPlea := False
+  factsNotAdmittedOrDeniedDeemedAdmitted := False
+  explanationOrQualificationOfDenialNecessary := False
+  necessaryExplanationOrQualificationOfDenialStated := False
+  reconventionClaimWouldExtinguishPlaintiffClaim := False
+  postponementRequested := False
+  courtOrdersOtherwise := False
+  judgmentOnPlaintiffClaimPostponed := False
+  personInterestedAppliesForCourtOverride := False
+  noOtherDefenceRaised := True
+  judgmentOnNonExtinguishedPartMayBeGiven := False
+  eitherPartyAppliesForOtherOrder := False
+  courtMakesOtherOrder := False
+  otherPartyMayActUnderRule30 := False
+
+example : Rule22PleaContentCompliant rule22PleaContentFixture := by
+  simp [Rule22PleaContentCompliant, rule22PleaContentFixture]
+
+example : Rule22PleaContentCompliant
+    { rule22PleaContentFixture with
+      anyMaterialFactsNotAdmitted := True
+      unadmittedFactsIdentifiedAndExtentSpecified := True } := by
+  simp [Rule22PleaContentCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22PleaContentCompliant
+    { rule22PleaContentFixture with
+      anyMaterialFactsNotAdmitted := True
+      unadmittedFactsIdentifiedAndExtentSpecified := False } := by
+  simp [Rule22PleaContentCompliant, rule22PleaContentFixture]
+
+example : ¬ Rule22PleaContentCompliant
+    { rule22PleaContentFixture with
+      explanationOrQualificationOfDenialNecessary := True
+      necessaryExplanationOrQualificationOfDenialStated := False } := by
+  simp [Rule22PleaContentCompliant, rule22PleaContentFixture]
+
+example : Rule22UnansweredAllegationsDeemedAdmitted
+    { rule22PleaContentFixture with
+      materialAllegationsOmittedFromPlea := True
+      factsNotAdmittedOrDeniedDeemedAdmitted := True } := by
+  simp [Rule22UnansweredAllegationsDeemedAdmitted, rule22PleaContentFixture]
+
+example : ¬ Rule22UnansweredAllegationsDeemedAdmitted
+    { rule22PleaContentFixture with
+      materialAllegationsOmittedFromPlea := True
+      factsNotAdmittedOrDeniedDeemedAdmitted := False } := by
+  simp [Rule22UnansweredAllegationsDeemedAdmitted, rule22PleaContentFixture]
 
 def Rule22Rule30ActionAvailable (p : Rule22PleaFacts) : Prop :=
   Rule22NonComplianceIsIrregularStep p → p.otherPartyMayActUnderRule30
@@ -9509,7 +9587,7 @@ structure Rule24ReconventionClaim where
   separatelyDocumentedOrClearlyHeaded : Prop
   partyNamesOrDescriptionsNotRepeated : Prop
   courtLeaveToJoinOtherPersons : Prop
-  otherPersonsEntitledToSueDefendantAndPlaintiff : Prop
+  defendantEntitledToTakeActionAgainstOtherPersonsAndPlaintiff : Prop
   joinderMode : Rule24JoinderMode
   courtTermsForJoinderComplied : Prop
   otherPersonsJoinedWithPlaintiff : Prop
@@ -9539,7 +9617,7 @@ def Rule24ReconventionCompliant (r : Rule24ReconventionClaim) : Prop :=
     Rule24DocumentFormatCompliant r ∧
     Rule24TitleCompliant r ∧
     (r.otherPersonsJoinedWithPlaintiff →
-      (r.otherPersonsEntitledToSueDefendantAndPlaintiff ∧
+      (r.defendantEntitledToTakeActionAgainstOtherPersonsAndPlaintiff ∧
         r.courtLeaveToJoinOtherPersons ∧ r.courtTermsForJoinderComplied))
 
 def rule24ReconventionFixture : Rule24ReconventionClaim where
@@ -9552,7 +9630,7 @@ def rule24ReconventionFixture : Rule24ReconventionClaim where
   separatelyDocumentedOrClearlyHeaded := True
   partyNamesOrDescriptionsNotRepeated := True
   courtLeaveToJoinOtherPersons := True
-  otherPersonsEntitledToSueDefendantAndPlaintiff := True
+  defendantEntitledToTakeActionAgainstOtherPersonsAndPlaintiff := True
   joinderMode := .jointly
   courtTermsForJoinderComplied := True
   otherPersonsJoinedWithPlaintiff := True
@@ -9588,7 +9666,7 @@ example : Rule24ReconventionCompliant
 
 example : ¬ Rule24ReconventionCompliant
     { rule24ReconventionFixture with
-      otherPersonsEntitledToSueDefendantAndPlaintiff := False } := by
+      defendantEntitledToTakeActionAgainstOtherPersonsAndPlaintiff := False } := by
   simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
     Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
 
@@ -9720,7 +9798,7 @@ theorem rule24_joining_other_persons_requires_entitlement_and_terms
     (r : Rule24ReconventionClaim)
     (h : Rule24ReconventionCompliant r)
     (hjoin : r.otherPersonsJoinedWithPlaintiff) :
-    r.otherPersonsEntitledToSueDefendantAndPlaintiff ∧
+    r.defendantEntitledToTakeActionAgainstOtherPersonsAndPlaintiff ∧
       r.courtTermsForJoinderComplied := by
   have hjoinFacts := h.2.2.2.2.2 hjoin
   exact ⟨hjoinFacts.1, hjoinFacts.2.2⟩
@@ -10473,6 +10551,180 @@ example : Rule26AutomaticBar rule26BarFactsFromRule25Fixture := by
   · simp [rule26BarFactsFromRule25Fixture, Rule26Rule25DeadlineElapsed,
       Rule25CourtDaysElapsed, rule26Rule25BarFixture] <;> native_decide
   · simp [rule26BarFactsFromRule25Fixture, rule26Rule25BarFixture]
+
+/-! Date-driven Rule 26 notice route for non-Rule-25 pleadings.
+    The supplied text provides 15-day Rule 20 declaration, 20-day Rule 22
+    plea/exception, and 10/15-day Rule 23 exception periods. Each is treated
+    as a pleading-delivery period and therefore excludes 16 December–15 January
+    under Rule 26. -/
+
+inductive Rule26OtherPleadingDeadlineKind where
+  | rule20Declaration
+  | rule22PleaOrException
+  | rule23ExceptionAfterReply
+  | rule23ExceptionAfterReplyDue
+  deriving DecidableEq, Repr
+
+def Rule26PleadingDeadlineExceeded
+    (specification : DeadlineSpecification) (amount : Nat)
+    (triggerDate assessmentDate : GregorianDate) : Bool :=
+  match countSouthAfricanDeadlineDays specification triggerDate assessmentDate
+      (rule26SeasonalExclusionDatesBetween triggerDate assessmentDate) with
+  | some countedDays => decide (countedDays > amount)
+  | none => false
+
+def Rule26OtherPleadingDeadlineElapsed
+    (kind : Rule26OtherPleadingDeadlineKind)
+    (triggerDate assessmentDate : GregorianDate) : Prop :=
+  match kind with
+  | .rule20Declaration =>
+      Rule26PleadingDeadlineExceeded rule20DeclarationDeadlineSpecification 15
+        triggerDate assessmentDate = true
+  | .rule22PleaOrException =>
+      Rule26PleadingDeadlineExceeded rule22PleaDeadlineSpecification 20
+        triggerDate assessmentDate = true
+  | .rule23ExceptionAfterReply =>
+      Rule26PleadingDeadlineExceeded
+        (ruleCourtDayDeadlineSpecification 23 1 10
+          "Rule 23(1)(b) after reply received")
+        10 triggerDate assessmentDate = true
+  | .rule23ExceptionAfterReplyDue =>
+      Rule26PleadingDeadlineExceeded
+        (ruleCourtDayDeadlineSpecification 23 1 15
+          "Rule 23(1)(b) after reply period expires")
+        15 triggerDate assessmentDate = true
+
+structure Rule26OtherPleadingBarSequence where
+  kind : Rule26OtherPleadingDeadlineKind
+  pleadingNecessary : Prop
+  triggerDate : GregorianDate
+  barNoticeDate : GregorianDate
+  barAssessmentDate : GregorianDate
+  barNoticeServed : Prop
+  agreedFurtherPeriod : Prop
+  agreedFurtherPeriodExpired : Prop
+  pleadingDeliveredWithinNoticePeriodOrAgreement : Prop
+
+def Rule26OtherPleadingBarFacts
+    (s : Rule26OtherPleadingBarSequence) : Rule26BarFacts where
+  pleadingIsReplicationOrSubsequent := False
+  replicationOrSubsequentDeadlineExpired := False
+  replicationOrSubsequentDeliveredInTime := False
+  otherPleadingDeadlineExpired :=
+    s.pleadingNecessary ∧
+      Rule26OtherPleadingDeadlineElapsed s.kind s.triggerDate s.barNoticeDate
+  barNoticeServed := s.barNoticeServed
+  barNoticeDate := s.barNoticeDate
+  barAssessmentDate := s.barAssessmentDate
+  agreedFurtherPeriod := s.agreedFurtherPeriod
+  agreedFurtherPeriodExpired := s.agreedFurtherPeriodExpired
+  pleadingDeliveredWithinNoticePeriodOrAgreement :=
+    s.pleadingDeliveredWithinNoticePeriodOrAgreement
+
+def Rule26OtherPleadingAutomaticBar
+    (s : Rule26OtherPleadingBarSequence) : Prop :=
+  Rule26AutomaticBar (Rule26OtherPleadingBarFacts s)
+
+theorem rule26_other_pleading_clock_bar_requires_expiry_notice_and_late_delivery
+    (s : Rule26OtherPleadingBarSequence)
+    (h : Rule26OtherPleadingAutomaticBar s) :
+    s.pleadingNecessary ∧
+      Rule26OtherPleadingDeadlineElapsed s.kind s.triggerDate s.barNoticeDate ∧
+      s.barNoticeServed ∧
+      ¬ s.pleadingDeliveredWithinNoticePeriodOrAgreement := by
+  change Rule26AutomaticBar (Rule26OtherPleadingBarFacts s) at h
+  rcases h with hreplication | ⟨hexpired, _, hnotice, _, hlate⟩
+  · exact False.elim (by
+      have hfalse : False := by simpa [Rule26OtherPleadingBarFacts] using hreplication.1
+      exact hfalse)
+  · exact ⟨hexpired.1, hexpired.2, hnotice, hlate⟩
+
+def rule26Rule20OtherPleadingFixture : Rule26OtherPleadingBarSequence where
+  kind := .rule20Declaration
+  pleadingNecessary := True
+  triggerDate := { year := 2027, month := 2, day := 1 }
+  barNoticeDate := { year := 2027, month := 2, day := 23 }
+  barAssessmentDate := { year := 2027, month := 3, day := 3 }
+  barNoticeServed := True
+  agreedFurtherPeriod := False
+  agreedFurtherPeriodExpired := False
+  pleadingDeliveredWithinNoticePeriodOrAgreement := False
+
+def rule26Rule22OtherPleadingFixture : Rule26OtherPleadingBarSequence :=
+  { rule26Rule20OtherPleadingFixture with
+    kind := .rule22PleaOrException
+    barNoticeDate := { year := 2027, month := 3, day := 2 }
+    barAssessmentDate := { year := 2027, month := 3, day := 10 } }
+
+def rule26Rule23AfterReplyFixture : Rule26OtherPleadingBarSequence :=
+  { rule26Rule20OtherPleadingFixture with
+    kind := .rule23ExceptionAfterReply
+    barNoticeDate := { year := 2027, month := 2, day := 16 }
+    barAssessmentDate := { year := 2027, month := 2, day := 24 } }
+
+def rule26Rule23AfterReplyDueFixture : Rule26OtherPleadingBarSequence :=
+  { rule26Rule20OtherPleadingFixture with
+    kind := .rule23ExceptionAfterReplyDue
+    barNoticeDate := { year := 2027, month := 2, day := 23 }
+    barAssessmentDate := { year := 2027, month := 3, day := 3 } }
+
+example : Rule26OtherPleadingAutomaticBar rule26Rule20OtherPleadingFixture := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : Rule26OtherPleadingAutomaticBar rule26Rule22OtherPleadingFixture := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule22OtherPleadingFixture,
+    rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : Rule26OtherPleadingAutomaticBar rule26Rule23AfterReplyFixture := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule23AfterReplyFixture,
+    rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : Rule26OtherPleadingAutomaticBar rule26Rule23AfterReplyDueFixture := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule23AfterReplyDueFixture,
+    rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : ¬ Rule26OtherPleadingAutomaticBar
+    { rule26Rule20OtherPleadingFixture with
+      barAssessmentDate := { year := 2027, month := 3, day := 2 } } := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : ¬ Rule26OtherPleadingAutomaticBar
+    { rule26Rule20OtherPleadingFixture with barNoticeServed := False } := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : ¬ Rule26OtherPleadingAutomaticBar
+    { rule26Rule20OtherPleadingFixture with
+      pleadingDeliveredWithinNoticePeriodOrAgreement := True } := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : ¬ Rule26OtherPleadingAutomaticBar
+    { rule26Rule20OtherPleadingFixture with
+      barNoticeDate := { year := 2027, month := 2, day := 22 } } := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule20OtherPleadingFixture] <;> native_decide
+
+example : ¬ Rule26OtherPleadingAutomaticBar
+    { rule26Rule20OtherPleadingFixture with
+      agreedFurtherPeriod := True
+      agreedFurtherPeriodExpired := False } := by
+  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
+    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
+    Rule26PleadingDeadlineExceeded, rule26Rule20OtherPleadingFixture] <;> native_decide
 
 structure Rule27ExtensionApplication where
   partiesAgreeToTimeRelief : Prop
