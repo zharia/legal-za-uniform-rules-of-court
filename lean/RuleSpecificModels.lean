@@ -9617,18 +9617,14 @@ def Rule6AllocationApplicationWithinFiveDays
         isSouthAfricanCourtDayDate applicationDate
   | none => false
 
-/-- The respondent's "immediately upon expiry" fallback is represented as
-    the first court day after the applicant's five-court-day window expires.
-    This makes the source's immediacy test executable and rejects later dates. -/
+/-- Rule 6(5)(f)(iii) says the respondent may apply immediately upon expiry
+    of the applicant's allocation period. At date-level precision the
+    respondent's application must therefore fall on the expiry date; the
+    separate event assertion records that it followed expiry within that day.
+    No additional "next court day" is invented. -/
 def rule6RespondentSetDownFallbackDate
     (triggerDate : GregorianDate) : Option GregorianDate :=
-  match rule6SetDownApplicationExpiry triggerDate with
-  | none => none
-  | some expiryDate =>
-      resolveSouthAfricanDeadlineExpiry
-        (rule6CourtDayDeadlineSpecification 5 1
-          "first court day immediately following expiry of applicant's allocation window")
-        expiryDate 10 .nextCourtDay 5
+  rule6SetDownApplicationExpiry triggerDate
 
 def Rule6SetDownAllocationApplicationCompliant
     (s : Rule6SetDownSequence2027) (triggerDate : GregorianDate) : Prop :=
@@ -9650,7 +9646,6 @@ def Rule6RegistrarAllocatedDateNoticeCompliant
     s.writtenNoticeToOppositeParty ∧
     gregorianDateOnOrBefore s.registrarNotificationDate
       s.writtenNoticeDate = true ∧
-    isSouthAfricanCourtDayDate s.writtenNoticeDate ∧
     Rule6AffidavitDeliveryWithinDeadline
       (rule6SetDownApplicationExpiry s.registrarNotificationDate)
       s.writtenNoticeDate = true ∧
@@ -9670,8 +9665,9 @@ def Rule6UnopposedRegistrarNoticeCompliant
     isSouthAfricanCourtDayDate s.unopposedRegistrarNoticeDate &&
     gregorianDateStrictlyAfter s.oppositionNoticeDeadlineDate
       s.unopposedRegistrarNoticeDate = true &&
+    isSouthAfricanCourtDayDate s.hearingDate &&
     (match countSouthAfricanDeadlineDays
-      (ruleCourtDayDeadlineSpecification 5 1
+      (rule6CourtDayDeadlineSpecification 5 1
         "registrar notice before noon on court day immediately preceding hearing")
       s.unopposedRegistrarNoticeDate s.hearingDate [] with
     | some countedDays => decide (countedDays = 1)
@@ -9825,8 +9821,8 @@ def rule6RespondentFallbackSetDownFixture2027 : Rule6SetDownSequence2027 :=
     applicantAppliedWithinApplicableWindow := False
     applicantFailedToApplyWithinApplicableWindow := True
     respondentAppliedImmediatelyUponExpiry := True
-    allocationApplicationDate := { year := 2027, month := 4, day := 13 }
-    registrarNotificationDate := { year := 2027, month := 4, day := 14 }
+    allocationApplicationDate := { year := 2027, month := 4, day := 12 }
+    registrarNotificationDate := { year := 2027, month := 4, day := 13 }
     writtenNoticeGivenByApplicant := False
     writtenNoticeGivenByRespondent := True
     writtenNoticeDate := { year := 2027, month := 4, day := 21 } }
@@ -9838,7 +9834,7 @@ example : rule6SetDownApplicationExpiry
 
 example : rule6RespondentSetDownFallbackDate
     { year := 2027, month := 3, day := 24 } =
-    some { year := 2027, month := 4, day := 5 } := by
+    some { year := 2027, month := 4, day := 2 } := by
   native_decide
 
 example : rule6SetDownApplicationExpiry
@@ -9959,7 +9955,7 @@ example : ¬ Rule6SetDownSequenceCompliant
 
 example : ¬ Rule6SetDownSequenceCompliant
     { rule6RespondentFallbackSetDownFixture2027 with
-      allocationApplicationDate := { year := 2027, month := 4, day := 14 } } := by
+      allocationApplicationDate := { year := 2027, month := 4, day := 13 } } := by
   simp [Rule6SetDownSequenceCompliant, Rule6OppositionNoticeCompliant,
     Rule6OppositionDeadlineCompliant, Rule6SetDownTriggerDate,
     Rule6SetDownAllocationApplicationCompliant,
