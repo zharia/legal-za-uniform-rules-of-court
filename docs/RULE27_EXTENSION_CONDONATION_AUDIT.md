@@ -47,7 +47,7 @@ Rule 27(3) records the inline substitution by GNR 235 in G. 1375, effective 18 F
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [x] Run the full Lean, unfinished-proof/axiom, provenance, Pages/source-consistency and browser acceptance suite after the latest Rule 27 changes: Lean #1543 and Pages #3144 passed on implementation code commit 337fcd1e0e2c950230004937c1942d98bf4ae725.
 
-**Source-proof disposition:** Rule 27's supplied transcription and its inline amendment annotations have been reviewed. Rule 27 remains **Partial** pending remaining adversarial term/order witnesses and source-version proof; the Form 17/Form 26 and Rule 26 bar integrations are now validated.
+**Source-proof disposition:** Rule 27's supplied transcription and its inline amendment annotations have been reviewed. Rule 27 remains **Partial** pending remaining adversarial term/order witnesses and source-version proof; the Form 17/Form 26 and Rule 26 bar integrations are now validated by Lean #1546 and Pages #3174.
 
 
 ## Form 17/Form 26 late-response integration — 1 January 2027
@@ -62,4 +62,4 @@ The new Rule26BarRule27ReliefCompliant and Rule26BarLiftedByRule27Relief predica
 
 ## Form 17/Form 26 Rule 27(1)–(2) late-extension integration — 1 January 2027
 
-The new predicates Form17Rule43LateReplyExtensionRouteCompliant and Form26Rule70LateOppositionExtensionRouteCompliant require an actual extension/abridgement grant, application after expiry, Rule 27(1)'s covered-time-limit/notice/good-cause gateway and a compliant Rule 27(2) expiry-consequence order. Six regressions cover both positive routes and reject application without order and order without good cause for each form. These are distinct from the Rule 27(3) condonation predicates.
+The new predicates Form17Rule43LateReplyExtensionRouteCompliant and Form26Rule70LateOppositionExtensionRouteCompliant require an actual extension/abridgement grant, application after expiry, Rule 27(1)'s covered-time-limit/notice/good-cause gateway and a compliant Rule 27(2) expiry-consequence order. Six regressions cover both positive routes and reject application without order and order without good cause for each form. These are distinct from the Rule 27(3) condonation predicates. The combined Form 17/Form 26 Rule 27(1)–(3) tranche passed the full eight-module Lean build and unfinished-proof/axiom guard in run #1546 and Pages provenance/legal-source/browser checks in run #3174.
