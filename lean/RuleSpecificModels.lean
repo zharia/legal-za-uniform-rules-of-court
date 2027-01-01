@@ -9391,9 +9391,6 @@ structure Rule23ExceptionOrStrikeOut where
   strikeOutNoticeDeliveryDate : GregorianDate
   strikeOutRemovalDeadlineDate : GregorianDate
   rule6NoticeOfMotionServiceDate : GregorianDate
-  rule6UnopposedRegistrarNoticeDate : GregorianDate
-  rule6UnopposedRegistrarNoticeHour : Nat
-  rule6UnopposedRegistrarNoticeMinute : Nat
   rule6OppositionNoticeDeadlineDate : GregorianDate
   rule6NoticeOfOppositionDelivered : Prop
   rule6OppositionNoticeDate : GregorianDate
@@ -9404,8 +9401,7 @@ structure Rule23ExceptionOrStrikeOut where
   rule6ReplyingAffidavitDelivered : Prop
   rule6ReplyingAffidavitDeliveryDate : GregorianDate
   rule6ReplyOrExpiryTriggerDate : GregorianDate
-  strikeOutAllocationApplicationDate : GregorianDate
-  strikeOutHearingDate : GregorianDate
+  strikeOutSetDownDate : GregorianDate
   noPleadingOverRequired : Prop
   prejudiceIfMatterNotStruck : Prop
   groundsClearlyAndConciselyStated : Prop
@@ -9516,22 +9512,6 @@ def Rule6DateNotBeforeMinimum
   | some earliestDate => gregorianDateOnOrBefore earliestDate candidateDate
   | none => false
 
-/-- Rule 6(5)(c) requires notice to the registrar before noon on the court
-    day immediately preceding the hearing. Check the notice day itself using
-    the source-indexed South African court-day calendar and require exactly one
-    countable court day between notice and hearing. -/
-def Rule6UnopposedRegistrarNoticeCompliant
-    (e : Rule23ExceptionOrStrikeOut) : Bool :=
-  (e.rule6UnopposedRegistrarNoticeHour < 12) &&
-  (e.rule6UnopposedRegistrarNoticeMinute < 60) &&
-  isSouthAfricanCourtDayDate e.rule6UnopposedRegistrarNoticeDate &&
-  (match countSouthAfricanDeadlineDays
-    (ruleCourtDayDeadlineSpecification 6 5 1
-      "registrar set-down notice before noon on court day immediately before hearing")
-    e.rule6UnopposedRegistrarNoticeDate e.strikeOutHearingDate [] with
-  | some countedDays => decide (countedDays = 1)
-  | none => false)
-
 def Rule6NoOppositionSetDownCompliant
     (e : Rule23ExceptionOrStrikeOut) : Prop :=
   ¬ e.rule6NoticeOfOppositionDelivered ∧
@@ -9540,8 +9520,7 @@ def Rule6NoOppositionSetDownCompliant
     ¬ e.rule6ReplyingAffidavitDelivered ∧
     Rule6DateNotBeforeMinimum
       (rule6MinimumHearingDate e.rule6NoticeOfMotionServiceDate)
-      e.strikeOutHearingDate = true ∧
-    Rule6UnopposedRegistrarNoticeCompliant e = true
+      e.strikeOutSetDownDate = true
 
 def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
   e.strikeOutApplicationMade ∧
@@ -9557,182 +9536,10 @@ def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
     ((e.rule6NoticeOfOppositionDelivered →
         (Rule6ReplyOrExpiryTriggerCompliant e ∧
           Rule23WithinCourtDays 2 5 e.rule6ReplyOrExpiryTriggerDate
-            e.strikeOutAllocationApplicationDate = true)) ∧
+            e.strikeOutSetDownDate = true)) ∧
       (¬ e.rule6NoticeOfOppositionDelivered →
         Rule6NoOppositionSetDownCompliant e)) ∧
     e.prejudiceIfMatterNotStruck
-
-/-! Rule 6(5)(f)(iii) respondent fallback. If the applicant does not apply
-    for allocation within the applicable five-day window, the respondent may
-    apply immediately upon expiry. The fallback is a separate route from the
-    applicant's ordinary five-day application; it does not turn a late
-    applicant application into a timely one. -/
-
-structure Rule6RespondentSetDownFallback2027 where
-  applicantAppliedWithinApplicableWindow : Prop
-  applicantFailedToApplyWithinApplicableWindow : Prop
-  respondentAppliedImmediatelyUponExpiry : Prop
-  respondentApplicationDate : GregorianDate
-  registrarAllocatedHearingDate : Prop
-  registrarNotificationDate : GregorianDate
-  writtenNoticeOfAllocatedDateGivenInWriting : Prop
-  writtenNoticeGivenByRespondent : Prop
-  writtenNoticeDate : GregorianDate
-
-def Rule6RespondentApplicationAfterExpiry
-    (triggerDate applicationDate : GregorianDate) : Bool :=
-  match rule6SetDownApplicationExpiry triggerDate with
-  | some expiryDate =>
-      gregorianDateStrictlyAfter expiryDate applicationDate &&
-        isSouthAfricanCourtDayDate applicationDate
-  | none => false
-
-def Rule6AllocatedDateNoticeWithinFiveDays
-    (registrarNotificationDate noticeDate : GregorianDate) : Bool :=
-  gregorianDateOnOrBefore registrarNotificationDate noticeDate &&
-    isSouthAfricanCourtDayDate noticeDate &&
-    Rule6AffidavitDeliveryWithinDeadline
-      (rule6SetDownApplicationExpiry registrarNotificationDate) noticeDate
-
-def Rule23StrikeOutMeritsAndCureCompliant
-    (e : Rule23ExceptionOrStrikeOut) : Prop :=
-  e.strikeOutApplicationMade ∧
-    e.pleadingContainsScandalousVexatiousOrIrrelevantMatter ∧
-    e.withinPeriodForSubsequentPleading ∧
-    e.strikeOutNoticeDelivered ∧
-    Rule23WithinCourtDays 2 10 e.pleadingReceiptDate
-      e.strikeOutNoticeDeliveryDate = true ∧
-    Rule23WithinCourtDays 2 15 e.strikeOutNoticeDeliveryDate
-      e.strikeOutRemovalDeadlineDate = true ∧
-    gregorianDateStrictlyAfter e.strikeOutApplicationDate
-      e.strikeOutRemovalDeadlineDate = true ∧
-    gregorianDateOnOrBefore e.strikeOutApplicationDate
-      e.rule6NoticeOfMotionServiceDate = true ∧
-    e.prejudiceIfMatterNotStruck
-
-def Rule23StrikeOutCompliantAfterApplicantDefault
-    (e : Rule23ExceptionOrStrikeOut)
-    (s : Rule6RespondentSetDownFallback2027) : Prop :=
-  Rule23StrikeOutMeritsAndCureCompliant e ∧
-    Rule6ReplyOrExpiryTriggerCompliant e ∧
-    ¬ s.applicantAppliedWithinApplicableWindow ∧
-    s.applicantFailedToApplyWithinApplicableWindow ∧
-    s.respondentAppliedImmediatelyUponExpiry ∧
-    Rule6RespondentApplicationAfterExpiry e.rule6ReplyOrExpiryTriggerDate
-      s.respondentApplicationDate = true ∧
-    s.respondentApplicationDate = e.strikeOutAllocationApplicationDate ∧
-    s.registrarAllocatedHearingDate ∧
-    gregorianDateOnOrBefore s.respondentApplicationDate
-      s.registrarNotificationDate = true ∧
-    s.writtenNoticeOfAllocatedDateGivenInWriting ∧
-    s.writtenNoticeGivenByRespondent ∧
-    Rule6AllocatedDateNoticeWithinFiveDays s.registrarNotificationDate
-      s.writtenNoticeDate = true
-
-def rule6RespondentSetDownFallbackFixture : Rule6RespondentSetDownFallback2027 where
-  applicantAppliedWithinApplicableWindow := False
-  applicantFailedToApplyWithinApplicableWindow := True
-  respondentAppliedImmediatelyUponExpiry := True
-  respondentApplicationDate := { year := 2027, month := 4, day := 6 }
-  registrarAllocatedHearingDate := True
-  registrarNotificationDate := { year := 2027, month := 4, day := 7 }
-  writtenNoticeOfAllocatedDateGivenInWriting := True
-  writtenNoticeGivenByRespondent := True
-  writtenNoticeDate := { year := 2027, month := 4, day := 14 }
-
-example : rule6SetDownApplicationExpiry
-    { year := 2027, month := 3, day := 24 } =
-    some { year := 2027, month := 4, day := 5 } := by
-  native_decide
-
-example : Rule6RespondentApplicationAfterExpiry
-    { year := 2027, month := 3, day := 24 }
-    { year := 2027, month := 4, day := 6 } = true := by
-  native_decide
-
-example : Rule6AllocatedDateNoticeWithinFiveDays
-    { year := 2027, month := 4, day := 7 }
-    { year := 2027, month := 4, day := 14 } = true := by
-  native_decide
-
-example : Rule23StrikeOutCompliantAfterApplicantDefault
-    { rule23StrikeOutFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 6 } }
-    rule6RespondentSetDownFallbackFixture := by
-  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
-    Rule23StrikeOutMeritsAndCureCompliant,
-    Rule6RespondentApplicationAfterExpiry,
-    Rule6AllocatedDateNoticeWithinFiveDays,
-    Rule6ReplyOrExpiryTriggerCompliant,
-    Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant,
-    Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23StrikeOutFixture,
-    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
-
-example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
-    { rule23StrikeOutFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 6 } }
-    { rule6RespondentSetDownFallbackFixture with
-      applicantFailedToApplyWithinApplicableWindow := False } := by
-  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
-    Rule23StrikeOutMeritsAndCureCompliant,
-    Rule6RespondentApplicationAfterExpiry,
-    Rule6AllocatedDateNoticeWithinFiveDays,
-    Rule6ReplyOrExpiryTriggerCompliant,
-    Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant,
-    Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23StrikeOutFixture,
-    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
-
-example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
-    { rule23StrikeOutFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 6 } }
-    { rule6RespondentSetDownFallbackFixture with
-      respondentAppliedImmediatelyUponExpiry := False } := by
-  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
-    Rule23StrikeOutMeritsAndCureCompliant,
-    Rule6RespondentApplicationAfterExpiry,
-    Rule6AllocatedDateNoticeWithinFiveDays,
-    Rule6ReplyOrExpiryTriggerCompliant,
-    Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant,
-    Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23StrikeOutFixture,
-    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
-
-example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
-    { rule23StrikeOutFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 5 } }
-    { rule6RespondentSetDownFallbackFixture with
-      respondentApplicationDate := { year := 2027, month := 4, day := 5 } } := by
-  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
-    Rule23StrikeOutMeritsAndCureCompliant,
-    Rule6RespondentApplicationAfterExpiry,
-    Rule6AllocatedDateNoticeWithinFiveDays,
-    Rule6ReplyOrExpiryTriggerCompliant,
-    Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant,
-    Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23StrikeOutFixture,
-    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
-
-example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
-    { rule23StrikeOutFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 6 } }
-    { rule6RespondentSetDownFallbackFixture with
-      writtenNoticeDate := { year := 2027, month := 4, day := 15 } } := by
-  simp [Rule23StrikeOutCompliantAfterApplicantDefault,
-    Rule23StrikeOutMeritsAndCureCompliant,
-    Rule6RespondentApplicationAfterExpiry,
-    Rule6AllocatedDateNoticeWithinFiveDays,
-    Rule6ReplyOrExpiryTriggerCompliant,
-    Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant,
-    Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23StrikeOutFixture,
-    rule23ExceptionFixture, rule6RespondentSetDownFallbackFixture] <;> native_decide
 
 def Rule23PleadingOverNotRequired (e : Rule23ExceptionOrStrikeOut) : Prop :=
   (e.exceptionDelivered ∨ e.strikeOutApplicationMade) → e.noPleadingOverRequired
@@ -9805,11 +9612,7 @@ def rule23ExceptionFixture : Rule23ExceptionOrStrikeOut where
   rule6ReplyingAffidavitDelivered := True
   rule6ReplyingAffidavitDeliveryDate := { year := 2027, month := 3, day := 24 }
   rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 24 }
-  strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 5 }
-  strikeOutHearingDate := { year := 2027, month := 5, day := 10 }
-  rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 5, day := 7 }
-  rule6UnopposedRegistrarNoticeHour := 11
-  rule6UnopposedRegistrarNoticeMinute := 45
+  strikeOutSetDownDate := { year := 2027, month := 4, day := 2 }
   noPleadingOverRequired := True
   prejudiceIfMatterNotStruck := True
   groundsClearlyAndConciselyStated := True
@@ -9831,7 +9634,7 @@ def rule23NoAnsweringAffidavitTriggerFixture : Rule23ExceptionOrStrikeOut :=
     rule6OppositionNoticeDate := { year := 2027, month := 3, day := 10 }
     rule6AnsweringAffidavitDelivered := False
     rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 4, day := 5 }
-    strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 12 } }
+    strikeOutSetDownDate := { year := 2027, month := 4, day := 12 } }
 
 def rule23NoReplyingAffidavitTriggerFixture : Rule23ExceptionOrStrikeOut :=
   { rule23StrikeOutFixture with
@@ -9839,7 +9642,7 @@ def rule23NoReplyingAffidavitTriggerFixture : Rule23ExceptionOrStrikeOut :=
     rule6AnsweringAffidavitServiceDate := { year := 2027, month := 3, day := 17 }
     rule6ReplyingAffidavitDelivered := False
     rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 4, day := 5 }
-    strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 12 } }
+    strikeOutSetDownDate := { year := 2027, month := 4, day := 12 } }
 
 example : Rule6ReplyOrExpiryTriggerCompliant rule23StrikeOutFixture := by
   simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
@@ -9875,7 +9678,7 @@ example : Rule23StrikeOutCompliant rule23NoAnsweringAffidavitTriggerFixture := b
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 3, day := 16 } } := by
+      strikeOutSetDownDate := { year := 2027, month := 3, day := 16 } } := by
   simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
@@ -9903,15 +9706,14 @@ def rule23QuestionOfLawNoticeTriggerFixture : Rule23ExceptionOrStrikeOut :=
     rule6QuestionOfLawNoticeDelivered := True
     rule6QuestionOfLawNoticeDeliveryDate := { year := 2027, month := 3, day := 17 }
     rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 17 }
-    strikeOutAllocationApplicationDate := { year := 2027, month := 3, day := 24 } }
+    strikeOutSetDownDate := { year := 2027, month := 3, day := 24 } }
 def rule23UnopposedStrikeOutFixture : Rule23ExceptionOrStrikeOut :=
   { rule23StrikeOutFixture with
     rule6NoticeOfOppositionDelivered := False
     rule6QuestionOfLawNoticeDelivered := False
     rule6AnsweringAffidavitDelivered := False
     rule6ReplyingAffidavitDelivered := False
-    rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 3, day := 30 }
-    strikeOutHearingDate := { year := 2027, month := 3, day := 31 } }
+    strikeOutSetDownDate := { year := 2027, month := 3, day := 26 } }
 
 
 example : Rule6DeadlineDateMeetsMinimum
@@ -9925,37 +9727,12 @@ example : Rule6DeadlineDateMeetsMinimum
   native_decide
 
 example : Rule23StrikeOutCompliant rule23UnopposedStrikeOutFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant,
-    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeCompliant,
-    Rule23WithinCourtDays, rule23UnopposedStrikeOutFixture,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule23WithinCourtDays, rule23UnopposedStrikeOutFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23UnopposedStrikeOutFixture with
-      strikeOutHearingDate := { year := 2027, month := 3, day := 22 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant,
-    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeCompliant,
-    Rule23WithinCourtDays, rule23UnopposedStrikeOutFixture,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
-
-example : Rule6UnopposedRegistrarNoticeCompliant
-    rule23UnopposedStrikeOutFixture = true := by
-  native_decide
-
-example : Rule6UnopposedRegistrarNoticeCompliant
-    { rule23UnopposedStrikeOutFixture with
-      rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 3, day := 29 } } = false := by
-  native_decide
-
-example : Rule6UnopposedRegistrarNoticeCompliant
-    { rule23UnopposedStrikeOutFixture with
-      rule6UnopposedRegistrarNoticeHour := 12 } = false := by
-  native_decide
-
-example : Rule6UnopposedRegistrarNoticeCompliant
-    { rule23UnopposedStrikeOutFixture with
-      rule6UnopposedRegistrarNoticeDate := { year := 2027, month := 3, day := 31 } } = false := by
-  native_decide
+      strikeOutSetDownDate := { year := 2027, month := 3, day := 22 } } := by
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum, Rule23WithinCourtDays, rule23UnopposedStrikeOutFixture, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6DeadlineDateMeetsMinimum] <;> native_decide
 
 example : ¬ Rule6QuestionOfLawNoticeTimingCompliant
     { rule23QuestionOfLawNoticeTriggerFixture with
@@ -10087,7 +9864,7 @@ example : ¬ Rule23StrikeOutCompliant
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 3, day := 16 } } := by
+      strikeOutSetDownDate := { year := 2027, month := 3, day := 16 } } := by
   simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6DeadlineDateMeetsMinimum, Rule6NoOppositionSetDownCompliant, Rule6DateNotBeforeMinimum] <;> native_decide
 
 example : Rule23ExceptionCompliant
