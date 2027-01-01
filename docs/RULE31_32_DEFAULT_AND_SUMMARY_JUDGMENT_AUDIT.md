@@ -33,19 +33,27 @@ The integrated regression batch adds positive witnesses for security, affidavit 
 
 The current batch is in lean/RuleSpecificModels.lean and passed full Lean build and unfinished-proof/axiom guard in [run #52982614936](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52982614936). No Rule status is promoted to Complete on the strength of these examples. The models remain partial until all subrules, exception routes, discretionary powers, form requirements, amendment/version boundaries and source provenance are reconciled.
 
+## Integrated implementation batch — 1 January 2027
+
+The current RuleSpecificModels additions close the registrar-cost and reconsideration branches in Rule 31(5)(d)–(e). The costs model now selects Magistrates' Court Table A plus sheriff fees for claims within magistrates' jurisdiction (excluding consent to jurisdiction), and Rule 70 Section B items 1–2 plus sheriff fees for other cases. The taxation/court-decision exceptions are explicitly represented as not determined by Rule 31(5)(e); no tariff result is inferred. Reconsideration requires a dissatisfied party, knowledge of a registrar judgment/direction, set-down, and no more than 20 days after knowledge.
+
+Rule 32(6)(b)(ii) was corrected: the balance route is mutually exclusive—paid balance without a duplicate judgment, or unpaid balance with judgment. A mixed-defendant/partial-claim theorem proves both dispositions where both triggers apply. Rule 32(9)(a) attorney-and-client costs are linked to the stay and the ground permitting that stay. New positive/negative fixtures test 20/21 days, ordinary costs scales, the unresolved taxation exception, paid/unpaid balances, duplicate-judgment rejection and unsupported attorney-and-client costs.
+
+Rules 31 and 32 remain **Partial**; this batch does not certify the entire Rule or source history.
+
 ## Remaining closure work
 
-- Reconcile the entire Rule 31(5) registrar decision space, reconsideration, cost allocation and the residential-property referral against the supplied text.
+- Finish Rule 31(5)(b) action-to-outcome and recording tests for every registrar power, and reconcile cost-exception routes against only admitted Rule 70/taxation source material. The fixed scales and exception boundary are now represented; no cost result is inferred where Rule 31 itself defers the matter.
 - Complete proposition-level coverage for both Rule 31(6) consent-based and paid-judgment rescission paths, including the Form 2B/2C distinction and hearing/set-down requirements.
 - Verify all Rule 31 date predicates against the Rule 1 day-count definition and the explicit Rule 31 exclusion of Saturdays, Sundays and public holidays for the paid-rescission periods.
-- Reconcile Rule 32(6) partial claims/partial defendants and mixed leave-to-defend/judgment outcomes, Rule 32(7) mandatory leave to defend when the defendant satisfies the security/defence route, and Rule 32(8) conditions on leave.
-- Exercise Rule 32(4)'s evidence restrictions and Rule 32(9)'s costs/stay consequences in the integrated model.
+- Complete Rule 32(6) source/version and interaction proof beyond the corrected split outcomes; the partial balance now requires leave plus either payment without judgment or judgment where unpaid, and mixed/partial triggers are jointly proved. Rule 32(7) mandatory leave and Rule 32(8) terms still need exhaustive countermodels.
+- Complete Rule 32(4) oral-witness questioning discretion and all Rule 32(9) costs/stay/remedy alternatives; the basic evidence prohibitions and Rule 32(9)(a) attorney-and-client/stay relationship now have explicit predicates and witnesses.
 - Complete calendar boundary and invalid-date fixtures for the 15-day, 20-day, five-day and ten-day periods.
 - Complete amendment/Gazette page-image proof only where the instruments are already included in the repository's documented source corpus.
 
 **Status:** Rules 31–32 remain Partial. Lean compilation establishes consistency of the encoded propositions, not completeness of the legal model or independent legal correctness.
 
-**Validation:** Rule 31–32 regression suite passed run #52982614936. The remaining work listed above is still open; no completeness claim is made.
+**Validation:** prior Rule 31–32 regression suites passed runs #52982614936 and #52983175196. The current integrated batch's full eight-module Lean build and proof-placeholder guard passed in [run #1609](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53145871588) for code head `6b8517bb171bceb5ff13c193ba6e864de82d075d`. Intermediate failed runs #1607 and #1608 were caused by a stale positive fixture and are not treated as validation. The remaining work listed above is still open; no completeness claim is made.
 
 
 The follow-up suite also exercises the Form 2B consent route separately from the Form 2C paid route, 10/9 court-day hearing notice, the full registrar decision gate, Rule 32 liquid-document claim classification, evidence restrictions, partial-defence hearing consequences and both costs/stay branches.

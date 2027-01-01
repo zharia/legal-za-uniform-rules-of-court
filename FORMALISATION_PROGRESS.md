@@ -4927,3 +4927,19 @@ A live-repository review found that `docs/ONE_DAY_COMPLETION_PLAN.md` defined a 
 - Scope: process-control correction only; no legal premise, Lean declaration, test or Rule status was changed.
 - Validation: exact replacement was checked against the live file before update. No CI result is claimed for this documentation commit.
 - Remaining work: all substantive M1–M8 completion gates remain open as recorded in the milestone plan and outstanding-boundary ledger. In particular, this correction does not satisfy the mandatory integrated Lean implementation batch or the consolidated Pages/source/browser validation.
+
+
+## Integrated Rule 31–33 implementation batch — 1 January 2027
+
+**Current code head:** `6b8517bb171bceb5ff13c193ba6e864de82d075d` on `main`.
+
+- Rule 31(5)(d): added a knowledge-triggered 20-day reconsideration predicate and 20/21-day plus dissatisfaction regressions.
+- Rule 31(5)(e): added the value-based costs disposition, preserving the Magistrates' Table A and Rule 70 Section B items 1–2 branches and representing the taxation/court-decision exceptions as unresolved by Rule 31 itself rather than inventing a result.
+- Rule 32(6)(b)(ii): corrected the previous reversed conditional. A partial defence now requires leave for the defended part and exactly one balance result: payment without a duplicate judgment, or judgment where the balance remains unpaid. A mixed-defendant/partial-claim theorem proves both branches together.
+- Rule 32(9)(a): attorney-and-client costs now require the stay and one of the Rule's two stated grounds; positive proof and a negative unsupported-costs witness are included.
+- Rule 33(2)(b): introduced an explicit trial/opposed-application selection; the selected mode must be designated convenient. Both positive modes and an invalid selected mode are tested.
+- An initial build exposed a stale Rule 32 positive fixture in which the balance was unpaid but no balance judgment was recorded. The fixture was corrected to match the supplied text; intermediate failed runs are not treated as validation.
+
+**New Lean declarations:** 16 across `RuleSpecificModels.lean` and `TrialAndRemedialModels.lean`. The provenance inventory is updated to 4,710 declarations, 409 groups, 408 explicit source-linked groups. Rules 31–33 remain **Partial**; source/version completion, calendar integration, full discretion/exception coverage and independent review remain open.
+
+**Validation:** the full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1609](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53145871588) for exact code head `6b8517bb171bceb5ff13c193ba6e864de82d075d`. Intermediate runs #1607 and #1608 failed on the stale partial-balance fixture; the fixture was corrected before run #1609. The Pages/provenance/legal-source/browser pipeline still requires a run against the updated documentation head.

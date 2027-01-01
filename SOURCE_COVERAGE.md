@@ -48,9 +48,9 @@ conversion and are linked to their Gazette source in the amendment register.
 | 29 | Close of pleadings and notice of set down of trials | 2050 | Partial Rule29 model: pleadings closure alternatives and registrar/trial set-down notice |
 | 30 | Irregular proceedings | 2076 | Expanded partial Rule30 model: irregular-step application gateway, notice/cure/application periods, court remedies and stay on further steps |
 | 30A | Non-compliance with Rules and Court Orders | 2114 | Partial Rule 30A notice and cure period model |
-| 31 | Judgment on confession and by default and rescission of judgments | 2135 | Partial Rule31 model: confession, default judgment, registrar judgment, reconsideration and paid rescission |
-| 32 | Summary judgment | 2252 | Partial Rule32 model: eligible claim types, plaintiff affidavit, defendant security/bona fide defence and partial leave routes |
-| 33 | Special cases and adjudication upon points of law | 2354 | Partial Rule33 model: agreed special case, document/fact particulars and separate question of law/fact |
+| 31 | Judgment on confession and by default and rescission of judgments | 2135 | Partial Rule31 model: confession/default; registrar actions and residential referral; 20-day reconsideration after knowledge; costs by value, with taxation/court-decision exception opaque; separate consent/paid rescission |
+| 32 | Summary judgment | 2252 | Partial Rule32 model: eligible claim types, affidavits/security/oral evidence routes, evidence limits, mutually exclusive paid/unpaid balance disposition, mixed/partial orders and conditional Rule 32(9)(a) costs |
+| 33 | Special cases and adjudication upon points of law | 2354 | Partial Rule33 model: agreed special-case and separate-question routes; explicit selected trial/opposed-application set-down convenience check; court directions and optional document/inference powers |
 | 34 | Offer to settle | 2398 | Partial Rule34 model: settlement offers/tenders, acceptance, payment default, enforcement and without-prejudice confidentiality |
 | 34A | Interim payments | 2491 | Partial Rule34A interim-payment model |
 | 35 | Discovery, inspection and production of documents | 2556 | Partial model |

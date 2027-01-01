@@ -31,3 +31,11 @@ The initial model used a disjunction between represented-party signatures and pe
 
 
 **Validation:** the mixed-representation signature correction passed run #52983788596 for `2472bf93edbfa72cab0b1a2b115d9965d2cf3a76`. The first intermediate commit `413c7b2` failed because two older fixtures still used the removed field names; all fixtures were migrated in the validated commit. The corrected predicate now requires both the represented-party and personally-represented-party signature obligations, preventing a mixed case from passing on one category alone.
+
+
+### Additional Rule 33(2)(b) set-down choice — 1 January 2027
+
+`lean/TrialAndRemedialModels.lean` now represents the selected procedure as an explicit choice between trial procedure and opposed-application procedure. The choice is valid only when the selected mode is marked convenient; positive fixtures cover both modes and a negative fixture rejects selection of a mode that is not convenient. This complements, but does not replace, judicial evaluation of comparative convenience and the other Rule 33 discretionary powers. Rule 33 remains **Partial**.
+
+
+**Integrated Lean validation:** Rule 31–33 code and adversarial fixtures are included in the full eight-module Lean build, which passed in [run #1609](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53145871588) for `6b8517bb171bceb5ff13c193ba6e864de82d075d`. This establishes build/proof-guard success, not complete Rule 33/34A legal coverage or independent review.
