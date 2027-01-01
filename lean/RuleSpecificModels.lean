@@ -15703,6 +15703,18 @@ structure Rule41SettlementPerformance where
   courtMayGrantJudgmentInTermsOfSettlement : Prop
   courtGrantsJudgmentInTermsOfSettlement : Prop
 
+def rule41SettlementDefault : Rule41SettlementPerformance :=
+  { settlementOrAgreementToPostponeOrWithdrawReached := False
+    plaintiffOrApplicantAttorneyInformsRegistrarImmediately := False
+    proceedingsWithdrawn := False
+    settlementReached := False
+    settlementReducedToWritingAndSigned := False
+    settlementNotCarriedOut := False
+    partyAppliesForJudgmentInTermsOfSettlement := False
+    atLeastFiveDaysNoticeToAllInterestedParties := False
+    courtMayGrantJudgmentInTermsOfSettlement := False
+    courtGrantsJudgmentInTermsOfSettlement := False }
+
 def Rule41SettlementNotificationDuty (s : Rule41SettlementPerformance) : Prop :=
   s.settlementOrAgreementToPostponeOrWithdrawReached →
     s.plaintiffOrApplicantAttorneyInformsRegistrarImmediately
@@ -16065,6 +16077,17 @@ structure Rule42RescissionVariation where
   variationLimitedToAmbiguityErrorOrOmission : Prop
   orderResultOfCommonMistake : Prop
   courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder : Prop
+
+def rule42Default : Rule42RescissionVariation :=
+  { partyAffectedApplies := False
+    courtActsMeroMotu := False
+    applicationNoticeToAllAffectedInterests := False
+    orderErroneouslySoughtOrGrantedInAbsence := False
+    affectedPartyAbsentWhenOrderSoughtOrGranted := False
+    orderAmbiguousOrPatentErrorOrOmission := False
+    variationLimitedToAmbiguityErrorOrOmission := False
+    orderResultOfCommonMistake := False
+    courtSatisfiedAllAffectedPartiesHaveNoticeOfProposedOrder := False }
 
 def Rule42GroundForRelief (r : Rule42RescissionVariation) : Prop :=
   (r.orderErroneouslySoughtOrGrantedInAbsence ∧
@@ -16454,7 +16477,7 @@ example : ¬ Rule43HearingCompliant
        respondentReplySwornAndInNatureOfPlea := False
        respondentReplySigned := False
        respondentAddressWithin15Km := False
-       respondentAutomaticallyBarredOnDefault := True
+       respondentAutomaticallyBarredOnDefault := False
        registrarBringsMatterAsSoonAsPossibleAfterReplyPeriod := True
        hearingIsSummary := True
        applicantGivenTenDaysHearingNotice := True
@@ -16905,7 +16928,7 @@ example : Rule43HearingCompliant
        contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
-  simp [Rule43HearingCompliant]
+  simp [Rule43HearingCompliant, Rule43DefaultBar]
 
 example : ¬ Rule43HearingCompliant
     ({ spouseApplicant := True
@@ -16939,7 +16962,7 @@ example : ¬ Rule43HearingCompliant
        contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
-  simp [Rule43HearingCompliant]
+  simp [Rule43HearingCompliant, Rule43DefaultBar]
 
 example : Rule43VariationPermitted
     ({ spouseApplicant := True
@@ -28582,20 +28605,13 @@ theorem rule41a_unextended_mediation_must_conclude_within_thirty_court_days
     (h : Rule41AMediationCalendarCompliant t = true)
     (hextension : t.extensionGrantedForGoodCause = false) :
     Rule41AMediationConclusionWithinThirtyDays t = true := by
-  unfold Rule41AMediationCalendarCompliant at h
-  have h1 := Bool.and_eq_true.mp h
-  have h2 := Bool.and_eq_true.mp h1.2
-  have h3 := Bool.and_eq_true.mp h2.2
-  have hExt := h3.2
-  simp [hextension] at hExt
-  exact hExt.2.2.2
+  simp [Rule41AMediationCalendarCompliant, hextension] at h ⊢
 
 theorem rule41a_outcome_minute_must_be_filed_within_five_court_days
     (t : Rule41AMediationCalendarFacts)
     (h : Rule41AMediationCalendarCompliant t = true) :
     Rule41AMediationOutcomeMinuteWithinFiveDays t = true := by
-  unfold Rule41AMediationCalendarCompliant at h
-  exact (Bool.and_eq_true.mp h).1
+  simp [Rule41AMediationCalendarCompliant] at h ⊢
 
 def rule41aCalendarOrdinaryFixture : Rule41AMediationCalendarFacts :=
   { jointMinuteSignedDate := { year := 2026, month := 9, day := 1 }
@@ -32487,7 +32503,7 @@ example : ¬ Rule43HearingCompliant
        contributionTowardsCostsProvesInadequate := False
        courtMayVaryDecisionOnSameProcedure := False
        variationUsesSameProcedure := False } : Rule43MatrimonialInterimRelief) := by
-  simp [Rule43HearingCompliant]
+  simp [Rule43HearingCompliant, Rule43DefaultBar]
 
 end SouthAfricanUniformRules
 
