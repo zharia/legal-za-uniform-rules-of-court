@@ -8533,6 +8533,12 @@ inductive Rule21WastedCostsBasis where
   | other
   deriving DecidableEq, Repr
 
+inductive Rule21CourtRemedy where
+  | delivery
+  | dismissal
+  | strikeOutDefence
+  deriving DecidableEq, Repr
+
 structure Rule21FurtherParticulars where
   pleadingsClosed : Prop
   requestDate : GregorianDate
@@ -8550,7 +8556,7 @@ structure Rule21FurtherParticulars where
   replySignedByQualifyingAttorneyAlone : Prop
   requestedPartyFailedOrInsufficientlyReplied : Prop
   partyAppliesForCourtOrder : Prop
-  courtOrdersDeliveryOrDismissalOrStrikeOut : Prop
+  courtOrderedRemedy : Option Rule21CourtRemedy
   trialConcluded : Prop
   courtConsideredNecessityOfParticulars : Prop
   requestUnnecessary : Prop
@@ -8589,7 +8595,7 @@ def Rule21CourtApplicationAvailable (p : Rule21FurtherParticulars) : Prop :=
   p.requestedPartyFailedOrInsufficientlyReplied ∧ p.partyAppliesForCourtOrder
 
 def Rule21CourtOrderCompliant (p : Rule21FurtherParticulars) : Prop :=
-  p.courtOrdersDeliveryOrDismissalOrStrikeOut →
+  p.courtOrderedRemedy.isSome →
     Rule21CourtApplicationAvailable p
 
 def Rule21CourtOrderNormativeForce : NormativeForce := .discretionary
@@ -8616,7 +8622,7 @@ theorem rule21_reply_due_within_ten_days
 theorem rule21_court_order_requires_failure_and_application
     (p : Rule21FurtherParticulars)
     (h : Rule21CourtOrderCompliant p)
-    (horder : p.courtOrdersDeliveryOrDismissalOrStrikeOut) :
+    (horder : p.courtOrderedRemedy.isSome) :
     p.requestedPartyFailedOrInsufficientlyReplied ∧ p.partyAppliesForCourtOrder :=
   h horder
 
@@ -8794,7 +8800,7 @@ def rule21FurtherParticularsFixture : Rule21FurtherParticulars where
   replySignedByQualifyingAttorneyAlone := False
   requestedPartyFailedOrInsufficientlyReplied := False
   partyAppliesForCourtOrder := False
-  courtOrdersDeliveryOrDismissalOrStrikeOut := False
+  courtOrderedRemedy := none
   trialConcluded := False
   courtConsideredNecessityOfParticulars := False
   requestUnnecessary := False
@@ -8877,7 +8883,7 @@ example : Rule21ProcedureCompliant
     { rule21FurtherParticularsFixture with
       requestedPartyFailedOrInsufficientlyReplied := True
       partyAppliesForCourtOrder := True
-      courtOrdersDeliveryOrDismissalOrStrikeOut := True } := by
+      courtOrderedRemedy := some .delivery } := by
   simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
     Rule21RequestDateTimely, Rule21SignatureCompliant,
     Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
@@ -8889,7 +8895,31 @@ example : ¬ Rule21ProcedureCompliant
     { rule21FurtherParticularsFixture with
       requestedPartyFailedOrInsufficientlyReplied := False
       partyAppliesForCourtOrder := True
-      courtOrdersDeliveryOrDismissalOrStrikeOut := True } := by
+      courtOrderedRemedy := some .delivery } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      requestedPartyFailedOrInsufficientlyReplied := True
+      partyAppliesForCourtOrder := True
+      courtOrderedRemedy := some .dismissal } := by
+  simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
+    Rule21RequestDateTimely, Rule21SignatureCompliant,
+    Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
+    Rule21ReplyDateTimely, Rule21CourtOrderCompliant,
+    Rule21CourtApplicationAvailable, Rule21CostsReviewCompliant,
+    Rule21WastedCostsOrderCompliant, rule21FurtherParticularsFixture] <;> native_decide
+
+example : Rule21ProcedureCompliant
+    { rule21FurtherParticularsFixture with
+      requestedPartyFailedOrInsufficientlyReplied := True
+      partyAppliesForCourtOrder := True
+      courtOrderedRemedy := some .strikeOutDefence } := by
   simp [Rule21ProcedureCompliant, Rule21RequestPermitted,
     Rule21RequestDateTimely, Rule21SignatureCompliant,
     Rule21SignatureRouteCompliant, Rule21ReplyCompliant,
