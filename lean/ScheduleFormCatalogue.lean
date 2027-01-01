@@ -5337,6 +5337,10 @@ predicate, not an additional legal precondition.
 inductive Form21AuctionToRegistrationEvent2024 where
   | sheriffReportFiled
   | purchaserNoticeServed
+  | bidDisputeArises
+  | propertyReauctionedAfterBidDispute
+  | sheriffRefusesBid
+  | propertyImmediatelyReauctionedAfterRefusal
   | judgeCancellationOrder
   | propertyReauctioned
   | transferRegistered
@@ -5405,7 +5409,21 @@ def ValidForm21AuctionToRegistrationChronology2024
     (Form21AuctionEventOccursBefore records
       .judgeCancellationOrder .propertyReauctioned &&
      Form21AuctionEventOccursBefore records
-      .propertyReauctioned .transferRegistered))
+      .propertyReauctioned .transferRegistered)) &&
+  (!workflow.bidAndSheriff.propertyReauctionedAfterBidDispute ||
+    Form21AuctionEventOccursBefore records
+      .bidDisputeArises .propertyReauctionedAfterBidDispute) &&
+  (!workflow.bidAndSheriff.propertyReauctionedAfterBidDispute ||
+    !workflow.transferTerms.transferPassed ||
+    Form21AuctionEventOccursBefore records
+      .propertyReauctionedAfterBidDispute .transferRegistered) &&
+  (!workflow.bidAndSheriff.propertyImmediatelyReauctionedAfterRefusal ||
+    Form21AuctionEventOccursBefore records
+      .sheriffRefusesBid .propertyImmediatelyReauctionedAfterRefusal) &&
+  (!workflow.bidAndSheriff.propertyImmediatelyReauctionedAfterRefusal ||
+    !workflow.transferTerms.transferPassed ||
+    Form21AuctionEventOccursBefore records
+      .propertyImmediatelyReauctionedAfterRefusal .transferRegistered)
 
 def Form21AuctionToRegistrationAuditComplete
     (workflow : Form21AuctionToRegistrationWorkflow2024)
@@ -5628,6 +5646,81 @@ theorem form26_rule70_late_opposition_rejects_extension_without_good_cause :
     Rule27ExpiryConsequencesAdjustmentCompliant,
     Rule27ExpiryConsequencesAdjustmentAvailable,
     Rule27LateExtensionPermitted]
+
+
+def form21BidDisputeReauctionedWorkflowFixture :
+    Form21AuctionToRegistrationWorkflow2024 :=
+  { form21AuctionToRegistrationCompleteFixture with
+    bidAndSheriff :=
+      { form21AuctionToRegistrationCompleteFixture.bidAndSheriff with
+        bidDisputeArises := true
+        propertyReauctionedAfterBidDispute := true } }
+
+def form21SheriffRefusalReauctionedWorkflowFixture :
+    Form21AuctionToRegistrationWorkflow2024 :=
+  { form21AuctionToRegistrationCompleteFixture with
+    bidAndSheriff :=
+      { form21AuctionToRegistrationCompleteFixture.bidAndSheriff with
+        sheriffSuspectsBidderUnableToPayDepositOrBalance := true
+        sheriffRefusesBid := true
+        propertyImmediatelyReauctionedAfterRefusal := true } }
+
+def form21BidDisputeEventFixture : Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .bidDisputeArises
+    eventDate := { year := 2026, month := 12, day := 1 }
+    evidenceReference := "fixture:bid-dispute" }
+
+def form21BidDisputeReauctionEventFixture : Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .propertyReauctionedAfterBidDispute
+    eventDate := { year := 2026, month := 12, day := 2 }
+    evidenceReference := "fixture:bid-dispute-reauction" }
+
+def form21SheriffRefusalEventFixture : Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .sheriffRefusesBid
+    eventDate := { year := 2026, month := 12, day := 1 }
+    evidenceReference := "fixture:sheriff-refusal" }
+
+def form21ImmediateReauctionAfterRefusalEventFixture :
+    Form21AuctionToRegistrationEventRecord2024 :=
+  { event := .propertyImmediatelyReauctionedAfterRefusal
+    eventDate := { year := 2026, month := 12, day := 2 }
+    evidenceReference := "fixture:immediate-reauction" }
+
+def form21BidDisputeReauctionEventRecordsFixture :
+    List Form21AuctionToRegistrationEventRecord2024 :=
+  [ form21BidDisputeEventFixture
+    , form21BidDisputeReauctionEventFixture
+    , form21TransferRegisteredEventFixture ]
+
+def form21SheriffRefusalReauctionEventRecordsFixture :
+    List Form21AuctionToRegistrationEventRecord2024 :=
+  [ form21SheriffRefusalEventFixture
+    , form21ImmediateReauctionAfterRefusalEventFixture
+    , form21TransferRegisteredEventFixture ]
+
+theorem form21_auction_to_registration_accepts_bid_dispute_reauction_chronology :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21BidDisputeReauctionedWorkflowFixture
+      form21BidDisputeReauctionEventRecordsFixture = true := by decide
+
+theorem form21_auction_to_registration_rejects_reauction_before_bid_dispute :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21BidDisputeReauctionedWorkflowFixture
+      [form21BidDisputeReauctionEventFixture,
+       form21BidDisputeEventFixture,
+       form21TransferRegisteredEventFixture] = false := by decide
+
+theorem form21_auction_to_registration_accepts_sheriff_refusal_reauction_chronology :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21SheriffRefusalReauctionedWorkflowFixture
+      form21SheriffRefusalReauctionEventRecordsFixture = true := by decide
+
+theorem form21_auction_to_registration_rejects_reauction_before_sheriff_refusal :
+    ValidForm21AuctionToRegistrationChronology2024
+      form21SheriffRefusalReauctionedWorkflowFixture
+      [form21ImmediateReauctionAfterRefusalEventFixture,
+       form21SheriffRefusalEventFixture,
+       form21TransferRegisteredEventFixture] = false := by decide
 
 
 end SouthAfricanUniformRules
