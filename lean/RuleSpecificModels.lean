@@ -29807,39 +29807,51 @@ example : Rule19MediatedCalendarSequenceValid
   native_decide
 
 example : Rule19MediatedCalendarSequenceValid
-    ([ { date := { year := 2027, month := 2, day := 1 }
-         calendarDay := { weekday := rule17ExampleWeekday 0
-         isPublicHoliday := false
-           month := 2
-           dayOfMonth := 1 } },
-       { date := { year := 2027, month := 2, day := 3 }
-         calendarDay := { weekday := rule17ExampleWeekday 2
-         isPublicHoliday := false
-           month := 2
-           dayOfMonth := 3 } },
-       { date := { year := 2027, month := 2, day := 4 }
-         calendarDay := { weekday := rule17ExampleWeekday 3
-         isPublicHoliday := false
-           month := 2
-           dayOfMonth := 4 } } ]) = false := by
+    ([ Rule19MediatedCalendarDay.mk
+         { year := 2027, month := 2, day := 1 }
+         (Rule19CalendarDay.mk (rule17ExampleWeekday 0) false 2 1),
+       Rule19MediatedCalendarDay.mk
+         { year := 2027, month := 2, day := 3 }
+         (Rule19CalendarDay.mk (rule17ExampleWeekday 2) false 2 3),
+       Rule19MediatedCalendarDay.mk
+         { year := 2027, month := 2, day := 4 }
+         (Rule19CalendarDay.mk (rule17ExampleWeekday 3) false 2 4) ]) = false := by
   native_decide
 
 example : Rule19MediatedCalendarSequenceValid
-    ([ { date := { year := 2027, month := 2, day := 1 }
-         calendarDay := { weekday := rule17ExampleWeekday 0
-         isPublicHoliday := false
-           month := 2
-           dayOfMonth := 1 } },
-       { date := { year := 2027, month := 2, day := 2 }
-         calendarDay := { weekday := rule17ExampleWeekday 1
-         isPublicHoliday := false
-           month := 2
-           dayOfMonth := 2 } },
-       { date := { year := 2027, month := 2, day := 2 }
-         calendarDay := { weekday := rule17ExampleWeekday 2
-         isPublicHoliday := false
-           month := 2
-           dayOfMonth := 2 } } ]) = false := by
+    ([ Rule19MediatedCalendarDay.mk
+         { year := 2027, month := 2, day := 1 }
+         (Rule19CalendarDay.mk (rule17ExampleWeekday 0) false 2 1),
+       Rule19MediatedCalendarDay.mk
+         { year := 2027, month := 2, day := 2 }
+         (Rule19CalendarDay.mk (rule17ExampleWeekday 1) false 2 2),
+       Rule19MediatedCalendarDay.mk
+         { year := 2027, month := 2, day := 2 }
+         (Rule19CalendarDay.mk (rule17ExampleWeekday 2) false 2 2) ]) = false := by
+  native_decide
+
+example : Rule19MediatedCalendarDayValid
+    (Rule19MediatedCalendarDay.mk
+      { year := 2027, month := 2, day := 29 }
+      (Rule19CalendarDay.mk .monday false 2 29)) = false := by
+  native_decide
+
+example : Rule19MediatedCalendarDayValid
+    (Rule19MediatedCalendarDay.mk
+      { year := 2027, month := 2, day := 1 }
+      (Rule19CalendarDay.mk .tuesday false 2 1)) = false := by
+  native_decide
+
+example : Rule19MediatedCalendarSequenceValid
+    ([ Rule19MediatedCalendarDay.mk
+         { year := 2026, month := 12, day := 31 }
+         (Rule19CalendarDay.mk .thursday false 12 31),
+       Rule19MediatedCalendarDay.mk
+         { year := 2027, month := 1, day := 1 }
+         (Rule19CalendarDay.mk .friday false 1 1),
+       Rule19MediatedCalendarDay.mk
+         { year := 2027, month := 1, day := 2 }
+         (Rule19CalendarDay.mk .saturday false 1 2) ]) = true := by
   native_decide
 
 example : Rule19StateDefendantCovered
@@ -29852,6 +29864,30 @@ example : Rule19StateDefendantCovered
 
 example : Rule19StateDefendantCovered
     { kind := .state, suedInOfficialCapacity := false } = true := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .deputyMinister, suedInOfficialCapacity := true } = true := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .premier, suedInOfficialCapacity := true } = true := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .memberOfExecutiveCouncil, suedInOfficialCapacity := true } = true := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .stateOfficer, suedInOfficialCapacity := true } = true := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .stateServant, suedInOfficialCapacity := true } = true := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .stateServant, suedInOfficialCapacity := false } = false := by
   native_decide
 
 example : Rule19ServiceAddressEvidenceValid
@@ -29871,6 +29907,39 @@ example : Rule19ServiceAddressEvidenceValid
       registrarAddressWithinTwentyFiveKilometres := true
       registrarAddressNotPostOfficeBoxOrPosteRestante := true
       emailAddressAvailable := true
+      emailAddressProvided := false
+      facsimileAddressAvailable := false
+      facsimileAddressProvided := false } = false := by
+  native_decide
+
+example : Rule19ServiceAddressEvidenceValid
+    { fullResidentialOrBusinessAddressProvided := true
+      postalAddressProvided := true
+      registrarAddressWithinTwentyFiveKilometres := true
+      registrarAddressNotPostOfficeBoxOrPosteRestante := true
+      emailAddressAvailable := false
+      emailAddressProvided := false
+      facsimileAddressAvailable := true
+      facsimileAddressProvided := false } = false := by
+  native_decide
+
+example : Rule19ServiceAddressEvidenceValid
+    { fullResidentialOrBusinessAddressProvided := true
+      postalAddressProvided := true
+      registrarAddressWithinTwentyFiveKilometres := false
+      registrarAddressNotPostOfficeBoxOrPosteRestante := true
+      emailAddressAvailable := false
+      emailAddressProvided := false
+      facsimileAddressAvailable := false
+      facsimileAddressProvided := false } = false := by
+  native_decide
+
+example : Rule19ServiceAddressEvidenceValid
+    { fullResidentialOrBusinessAddressProvided := true
+      postalAddressProvided := true
+      registrarAddressWithinTwentyFiveKilometres := true
+      registrarAddressNotPostOfficeBoxOrPosteRestante := false
+      emailAddressAvailable := false
       emailAddressProvided := false
       facsimileAddressAvailable := false
       facsimileAddressProvided := false } = false := by
@@ -29904,126 +29973,6 @@ example : Rule19LateNoticeCostsEntitled
       plaintiffDefaultApplicationAlreadyLodged := false } = false := by
   native_decide
 
-
-example : Rule19VacationDay
-    { weekday := rule17ExampleWeekday 0
-    isPublicHoliday := false
-      month := 1
-           dayOfMonth := 15 } = true := by
-  native_decide
-
-example : Rule19VacationDay
-    { weekday := rule17ExampleWeekday 1
-    isPublicHoliday := false
-      month := 1
-           dayOfMonth := 16 } = false := by
-  native_decide
-
-example : Rule19VacationDay
-    { weekday := rule17ExampleWeekday 0
-    isPublicHoliday := false
-      month := 12
-           dayOfMonth := 16 } = true := by
-  native_decide
-
-example : Rule19VacationDay
-    { weekday := rule17ExampleWeekday 1
-    isPublicHoliday := false
-      month := 12
-           dayOfMonth := 15 } = false := by
-  native_decide
-
-example : Rule19MediatedCalendarDayValid
-    { date := { year := 2027, month := 2, day := 29 }
-      calendarDay := { weekday := (rule17ExampleWeekday 0)
-        isPublicHoliday := false
-           month := 2
-           dayOfMonth := 29 } } = false := by
-  native_decide
-
-example : Rule19MediatedCalendarDayValid
-    { date := { year := 2027, month := 2, day := 1 }
-      calendarDay := { weekday := .tuesday
-      isPublicHoliday := false
-        month := 2
-           dayOfMonth := 1 } } = false := by
-  native_decide
-
-example : Rule19MediatedCalendarSequenceValid
-    ([ { date := { year := 2026, month := 12, day := 31 }
-         calendarDay := { weekday := .thursday
-           isPublicHoliday := false
-           month := 12
-           dayOfMonth := 31 } },
-       { date := { year := 2027, month := 1, day := 1 }
-         calendarDay := { weekday := .friday
-           isPublicHoliday := false
-           month := 1
-           dayOfMonth := 1 } },
-       { date := { year := 2027, month := 1, day := 2 }
-         calendarDay := { weekday := .saturday
-           isPublicHoliday := false
-           month := 1
-           dayOfMonth := 2 } } ]) = true := by
-  native_decide
-
-example : Rule19StateDefendantCovered
-    { kind := .deputyMinister, suedInOfficialCapacity := true } = true := by
-  native_decide
-
-example : Rule19StateDefendantCovered
-    { kind := .premier, suedInOfficialCapacity := true } = true := by
-  native_decide
-
-example : Rule19StateDefendantCovered
-    { kind := .memberOfExecutiveCouncil, suedInOfficialCapacity := true } = true := by
-  native_decide
-
-example : Rule19StateDefendantCovered
-    { kind := .stateOfficer, suedInOfficialCapacity := true } = true := by
-  native_decide
-
-example : Rule19StateDefendantCovered
-    { kind := .stateServant, suedInOfficialCapacity := true } = true := by
-  native_decide
-
-example : Rule19StateDefendantCovered
-    { kind := .stateServant, suedInOfficialCapacity := false } = false := by
-  native_decide
-
-example : Rule19ServiceAddressEvidenceValid
-    { fullResidentialOrBusinessAddressProvided := true
-      postalAddressProvided := true
-      registrarAddressWithinTwentyFiveKilometres := false
-      registrarAddressNotPostOfficeBoxOrPosteRestante := true
-      emailAddressAvailable := false
-      emailAddressProvided := false
-      facsimileAddressAvailable := false
-      facsimileAddressProvided := false } = false := by
-  native_decide
-
-example : Rule19ServiceAddressEvidenceValid
-    { fullResidentialOrBusinessAddressProvided := true
-      postalAddressProvided := true
-      registrarAddressWithinTwentyFiveKilometres := true
-      registrarAddressNotPostOfficeBoxOrPosteRestante := false
-      emailAddressAvailable := false
-      emailAddressProvided := false
-      facsimileAddressAvailable := false
-      facsimileAddressProvided := false } = false := by
-  native_decide
-
-example : Rule19ServiceAddressEvidenceValid
-    { fullResidentialOrBusinessAddressProvided := true
-      postalAddressProvided := true
-      registrarAddressWithinTwentyFiveKilometres := true
-      registrarAddressNotPostOfficeBoxOrPosteRestante := true
-      emailAddressAvailable := false
-      emailAddressProvided := false
-      facsimileAddressAvailable := true
-      facsimileAddressProvided := false } = false := by
-  native_decide
-
 example : Rule19LateNoticeEventValid
     { applicablePeriodExpired := false
       lateNoticeDelivered := true
@@ -30053,6 +30002,22 @@ example : Rule19ObjectionPreservationValid
       irregularityOrImproprietyRightExists := true
       jurisdictionObjectionPreserved := false
       irregularityOrImproprietyObjectionPreserved := true } = true := by
+  native_decide
+
+example : Rule19VacationDay
+    (Rule19CalendarDay.mk (rule17ExampleWeekday 0) false 1 15) = true := by
+  native_decide
+
+example : Rule19VacationDay
+    (Rule19CalendarDay.mk (rule17ExampleWeekday 1) false 1 16) = false := by
+  native_decide
+
+example : Rule19VacationDay
+    (Rule19CalendarDay.mk (rule17ExampleWeekday 0) false 12 16) = true := by
+  native_decide
+
+example : Rule19VacationDay
+    (Rule19CalendarDay.mk (rule17ExampleWeekday 1) false 12 15) = false := by
   native_decide
 
 theorem rule19_late_notice_after_default_application_carries_costs
