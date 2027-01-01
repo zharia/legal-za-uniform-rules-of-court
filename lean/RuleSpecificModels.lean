@@ -9890,9 +9890,22 @@ example : Rule6UnopposedRegistrarNoticeTimingCompliant
     { year := 2027, month := 3, day := 31 } 11 45 = true := by
   native_decide
 
+/-- Rule 6(5)(c) turns on the absence of a notice of intention to oppose
+    delivered on or before the date stated in the notice of motion. A notice
+    delivered later is not silently treated as timely opposition for this
+    route; any resulting affidavit sequence is still checked separately. -/
+def Rule6OppositionNoticeTimely
+    (e : Rule23ExceptionOrStrikeOut) : Prop :=
+  e.rule6NoticeOfOppositionDelivered ∧
+    gregorianDateOnOrBefore e.rule6OppositionNoticeDate
+      e.rule6OppositionNoticeDeadlineDate = true
+
 def Rule6NoOppositionSetDownCompliant
     (e : Rule23ExceptionOrStrikeOut) : Prop :=
-  ¬ e.rule6NoticeOfOppositionDelivered ∧
+  ¬ Rule6OppositionNoticeTimely e ∧
+    Rule6DeadlineDateMeetsMinimum
+      (rule6NoticeToOpposeExpiry e.rule6NoticeOfMotionServiceDate)
+      e.rule6OppositionNoticeDeadlineDate = true ∧
     ¬ e.rule6QuestionOfLawNoticeDelivered ∧
     ¬ e.rule6AnsweringAffidavitDelivered ∧
     ¬ e.rule6ReplyingAffidavitDelivered ∧
@@ -10408,12 +10421,12 @@ def Rule23StrikeOutCompliant (e : Rule23ExceptionOrStrikeOut) : Prop :=
       e.strikeOutRemovalDeadlineDate = true ∧
     gregorianDateOnOrBefore e.strikeOutApplicationDate
       e.rule6NoticeOfMotionServiceDate = true ∧
-    ((e.rule6NoticeOfOppositionDelivered →
+    ((Rule6OppositionNoticeTimely e →
         (Rule6ReplyOrExpiryTriggerCompliant e ∧
           Rule6AllocationApplicationWithinFiveDays
             e.rule6ReplyOrExpiryTriggerDate
             e.strikeOutAllocationApplicationDate = true)) ∧
-      (¬ e.rule6NoticeOfOppositionDelivered →
+      (¬ Rule6OppositionNoticeTimely e →
         Rule6NoOppositionSetDownCompliant e)) ∧
     e.prejudiceIfMatterNotStruck
 
@@ -10509,6 +10522,55 @@ def rule23UnopposedStrikeOutAcceptanceFixture : Rule23ExceptionOrStrikeOut :=
     rule6QuestionOfLawNoticeDelivered := False
     rule6AnsweringAffidavitDelivered := False
     rule6ReplyingAffidavitDelivered := False }
+
+def rule23LateOppositionNoticeFixture : Rule23ExceptionOrStrikeOut :=
+  { rule23UnopposedStrikeOutAcceptanceFixture with
+    rule6NoticeOfOppositionDelivered := True
+    rule6OppositionNoticeDate := { year := 2027, month := 3, day := 25 } }
+
+example : ¬ Rule6OppositionNoticeTimely
+    rule23LateOppositionNoticeFixture := by
+  simp [Rule6OppositionNoticeTimely, rule23LateOppositionNoticeFixture,
+    rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
+    rule23ExceptionFixture]
+
+example : Rule6NoOppositionSetDownCompliant
+    rule23LateOppositionNoticeFixture := by
+  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely,
+    Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
+    Rule6UnopposedRegistrarNoticeTimingCompliant,
+    rule23LateOppositionNoticeFixture,
+    rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
+    rule23ExceptionFixture] <;> native_decide
+
+example : Rule23StrikeOutCompliant
+    rule23LateOppositionNoticeFixture := by
+  simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant,
+    Rule6OppositionNoticeTimely, Rule6DeadlineDateMeetsMinimum,
+    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant,
+    Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry,
+    Rule23WithinCourtDays, rule23LateOppositionNoticeFixture,
+    rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
+    rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule6NoOppositionSetDownCompliant
+    { rule23UnopposedStrikeOutAcceptanceFixture with
+      rule6NoticeOfOppositionDelivered := True
+      rule6OppositionNoticeDate := { year := 2027, month := 3, day := 24 } } := by
+  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely,
+    Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
+    Rule6UnopposedRegistrarNoticeTimingCompliant,
+    rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
+    rule23ExceptionFixture] <;> native_decide
+
+example : ¬ Rule6NoOppositionSetDownCompliant
+    { rule23UnopposedStrikeOutAcceptanceFixture with
+      rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 23 } } := by
+  simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely,
+    Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
+    Rule6UnopposedRegistrarNoticeTimingCompliant,
+    rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
+    rule23ExceptionFixture] <;> native_decide
 
 example : Rule6NoOppositionSetDownCompliant
     rule23UnopposedStrikeOutAcceptanceFixture := by
