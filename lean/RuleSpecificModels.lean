@@ -29079,8 +29079,8 @@ def rule41AMediationDefault : Rule41AMediationProcess2025 :=
     settlementReached := False
     settlementRule41AppliesMutatisMutandis := False
     partiesAgreeOtherwiseOnMediatorFees := False
-      mediatorFeesSharedEqually := False
-      mediatorFeesAllocatedAsAgreed := False }
+    mediatorFeesSharedEqually := False
+    mediatorFeesAllocatedAsAgreed := False }
 
 
 
@@ -29361,8 +29361,8 @@ example : Rule41AMediationSettlementAndFeesCompliant
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := True
        partiesAgreeOtherwiseOnMediatorFees := False
-      mediatorFeesSharedEqually := True
-      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
+       mediatorFeesSharedEqually := True
+       mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
@@ -29371,8 +29371,8 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := True
        partiesAgreeOtherwiseOnMediatorFees := False
-      mediatorFeesSharedEqually := True
-      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
+       mediatorFeesSharedEqually := True
+       mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
@@ -29381,8 +29381,8 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := False
        partiesAgreeOtherwiseOnMediatorFees := False
-      mediatorFeesSharedEqually := True
-      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
+       mediatorFeesSharedEqually := True
+       mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 /-! Rule 41A(3)–(9): referral, suspension, participation, confidentiality,
@@ -32990,8 +32990,8 @@ example : Rule41AMediationReferralPermitted
        settlementReached := False
        settlementRule41AppliesMutatisMutandis := False
        partiesAgreeOtherwiseOnMediatorFees := False
-      mediatorFeesSharedEqually := False
-      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
+       mediatorFeesSharedEqually := False
+       mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationReferralPermitted]
 
 example : ¬ Rule41AMediationReferralPermitted
@@ -33031,8 +33031,8 @@ example : ¬ Rule41AMediationReferralPermitted
        settlementReached := False
        settlementRule41AppliesMutatisMutandis := False
        partiesAgreeOtherwiseOnMediatorFees := False
-      mediatorFeesSharedEqually := False
-      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
+       mediatorFeesSharedEqually := False
+       mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationReferralPermitted]
 
 end SouthAfricanUniformRules
@@ -33164,8 +33164,8 @@ example : Rule41AMediationSettlementAndFeesCompliant
     ({ rule41AMediationDefault with
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
        partiesAgreeOtherwiseOnMediatorFees := False
-      mediatorFeesSharedEqually := True
-      mediatorFeesAllocatedAsAgreed := False }) := by
+       mediatorFeesSharedEqually := True
+       mediatorFeesAllocatedAsAgreed := False }) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
@@ -33174,8 +33174,8 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := False
        partiesAgreeOtherwiseOnMediatorFees := False
-      mediatorFeesSharedEqually := True
-      mediatorFeesAllocatedAsAgreed := False }) := by
+       mediatorFeesSharedEqually := True
+       mediatorFeesAllocatedAsAgreed := False }) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 end SouthAfricanUniformRules
