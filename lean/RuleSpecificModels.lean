@@ -32188,8 +32188,8 @@ example : Rule41SettlementJudgmentApplication
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
-       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
-       courtGrantsJudgmentInTermsOfSettlement := False
+       courtMayGrantJudgmentInTermsOfSettlement := True
+       courtGrantsJudgmentInTermsOfSettlement := False } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
 example : ¬ Rule41SettlementJudgmentApplication
@@ -32201,8 +32201,8 @@ example : ¬ Rule41SettlementJudgmentApplication
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
-       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
-       courtGrantsJudgmentInTermsOfSettlement := False
+       courtMayGrantJudgmentInTermsOfSettlement := True
+       courtGrantsJudgmentInTermsOfSettlement := False } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
 example : ¬ Rule41SettlementJudgmentApplication
@@ -32214,8 +32214,8 @@ example : ¬ Rule41SettlementJudgmentApplication
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
-       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
-       courtGrantsJudgmentInTermsOfSettlement := False
+       courtMayGrantJudgmentInTermsOfSettlement := True
+       courtGrantsJudgmentInTermsOfSettlement := False } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
 
@@ -32293,8 +32293,8 @@ example : ¬ Rule41SettlementJudgmentApplication
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := False
-       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
-       courtGrantsJudgmentInTermsOfSettlement := False
+       courtMayGrantJudgmentInTermsOfSettlement := True
+       courtGrantsJudgmentInTermsOfSettlement := False } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
 
@@ -32307,8 +32307,8 @@ example : ¬ Rule41SettlementJudgmentApplication
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
-       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
-       courtGrantsJudgmentInTermsOfSettlement := False
+       courtMayGrantJudgmentInTermsOfSettlement := True
+       courtGrantsJudgmentInTermsOfSettlement := False } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
 
@@ -32334,8 +32334,8 @@ example : ¬ Rule41SettlementJudgmentApplication
        settlementNotCarriedOut := True
        partyAppliesForJudgmentInTermsOfSettlement := True
        atLeastFiveDaysNoticeToAllInterestedParties := True
-       courtMayGrantJudgmentInTermsOfSettlement := True } : Rule41SettlementPerformance) := by
-       courtGrantsJudgmentInTermsOfSettlement := False
+       courtMayGrantJudgmentInTermsOfSettlement := True
+       courtGrantsJudgmentInTermsOfSettlement := False } : Rule41SettlementPerformance) := by
   simp [Rule41SettlementJudgmentApplication]
 
 
