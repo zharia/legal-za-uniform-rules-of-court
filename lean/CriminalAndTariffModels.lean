@@ -188,6 +188,122 @@ def ValidCriminalRule39Extension (p : CriminalRule39Extension) : Prop :=
   p.criminalProceeding →
     p.applicableRule39RequirementAppliedMutatisMutandis
 
+
+/-! Rule 56 integrated hand-off: the optional Rule 54/55 police-service
+    route, the criminal-proceeding scope, and the exact Rule 39(16)–(19),
+    (21) extension are linked rather than tested as disconnected flags. -/
+
+structure Rule56IntegratedCriminalProceeding where
+  rule56Facts : Rule56CriminalServiceAndEvidence
+  rule39Extension : CriminalRule39Extension
+
+def Rule56IntegratedCriminalProceedingCompliant
+    (p : Rule56IntegratedCriminalProceeding) : Prop :=
+  Rule56PoliceServicePermitted p.rule56Facts ∧
+  Rule56Rule39EvidenceProvisionsApply p.rule56Facts ∧
+  (p.rule56Facts.criminalProceeding ↔
+    p.rule39Extension.criminalProceeding) ∧
+  (p.rule56Facts.appliesRule39Subrules16To19And21 ↔
+    p.rule39Extension.applicableRule39RequirementAppliedMutatisMutandis) ∧
+  ValidCriminalRule39Extension p.rule39Extension
+
+theorem rule56_integrated_contract_joins_criminal_scope_and_rule39_extension
+    (p : Rule56IntegratedCriminalProceeding)
+    (h : Rule56IntegratedCriminalProceedingCompliant p) :
+    (p.rule56Facts.criminalProceeding ↔
+      p.rule39Extension.criminalProceeding) ∧
+    (p.rule56Facts.appliesRule39Subrules16To19And21 ↔
+      p.rule39Extension.applicableRule39RequirementAppliedMutatisMutandis) :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+theorem rule56_integrated_contract_preserves_optional_police_service
+    (p : Rule56IntegratedCriminalProceeding)
+    (h : Rule56IntegratedCriminalProceedingCompliant p)
+    (hnotSelected : ¬ p.rule56Facts.policeOfficerServiceSelected) :
+    Rule56PoliceServicePermitted p.rule56Facts :=
+  h.1
+
+def rule56IntegratedCivilFreeFixture : Rule56IntegratedCriminalProceeding :=
+  { rule56Facts :=
+      { processOrDocumentUnderRule54Or55 := False
+        policeOfficerServiceSelected := False
+        servedBySection329PoliceOfficer := False
+        criminalProceeding := False
+        appliesRule39Subrules16To19And21 := False }
+    rule39Extension :=
+      { criminalProceeding := False
+        applicableRule39RequirementAppliedMutatisMutandis := False } }
+
+def rule56IntegratedCriminalFixture : Rule56IntegratedCriminalProceeding :=
+  { rule56Facts :=
+      { processOrDocumentUnderRule54Or55 := True
+        policeOfficerServiceSelected := True
+        servedBySection329PoliceOfficer := True
+        criminalProceeding := True
+        appliesRule39Subrules16To19And21 := True }
+    rule39Extension :=
+      { criminalProceeding := True
+        applicableRule39RequirementAppliedMutatisMutandis := True } }
+
+example : Rule56IntegratedCriminalProceedingCompliant
+    rule56IntegratedCivilFreeFixture := by
+  simp [Rule56IntegratedCriminalProceedingCompliant,
+    Rule56PoliceServicePermitted,
+    Rule56Rule39EvidenceProvisionsApply,
+    ValidCriminalRule39Extension,
+    rule56IntegratedCivilFreeFixture]
+
+example : Rule56IntegratedCriminalProceedingCompliant
+    rule56IntegratedCriminalFixture := by
+  simp [Rule56IntegratedCriminalProceedingCompliant,
+    Rule56PoliceServicePermitted,
+    Rule56Rule39EvidenceProvisionsApply,
+    ValidCriminalRule39Extension,
+    rule56IntegratedCriminalFixture]
+
+example : ¬ Rule56IntegratedCriminalProceedingCompliant
+    { rule56IntegratedCriminalFixture with
+      rule56Facts :=
+        { rule56IntegratedCriminalFixture.rule56Facts with
+          appliesRule39Subrules16To19And21 := False } } := by
+  simp [Rule56IntegratedCriminalProceedingCompliant,
+    Rule56PoliceServicePermitted,
+    Rule56Rule39EvidenceProvisionsApply,
+    ValidCriminalRule39Extension,
+    rule56IntegratedCriminalFixture]
+
+example : ¬ Rule56IntegratedCriminalProceedingCompliant
+    { rule56IntegratedCriminalFixture with
+      rule39Extension :=
+        { rule56IntegratedCriminalFixture.rule39Extension with
+          applicableRule39RequirementAppliedMutatisMutandis := False } } := by
+  simp [Rule56IntegratedCriminalProceedingCompliant,
+    Rule56PoliceServicePermitted,
+    Rule56Rule39EvidenceProvisionsApply,
+    ValidCriminalRule39Extension,
+    rule56IntegratedCriminalFixture]
+
+example : ¬ Rule56IntegratedCriminalProceedingCompliant
+    { rule56IntegratedCriminalFixture with
+      rule56Facts :=
+        { rule56IntegratedCriminalFixture.rule56Facts with
+          policeOfficerServiceSelected := False
+          processOrDocumentUnderRule54Or55 := False
+          servedBySection329PoliceOfficer := False
+          criminalProceeding := False
+          appliesRule39Subrules16To19And21 := False }
+      rule39Extension :=
+        { criminalProceeding := True
+          applicableRule39RequirementAppliedMutatisMutandis := True } } := by
+  simp [Rule56IntegratedCriminalProceedingCompliant,
+    Rule56PoliceServicePermitted,
+    Rule56Rule39EvidenceProvisionsApply,
+    ValidCriminalRule39Extension,
+    rule56IntegratedCriminalFixture]
+
+
+
+
 /-! ## Rule 57 — curatorship and release from curatorship -/
 
 structure CuratorAdLitemApplication where

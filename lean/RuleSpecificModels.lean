@@ -20561,7 +20561,9 @@ structure Rule56CriminalServiceAndEvidence where
 
 def Rule56PoliceServicePermitted (s : Rule56CriminalServiceAndEvidence) : Prop :=
   s.policeOfficerServiceSelected →
-    (s.processOrDocumentUnderRule54Or55 ∧ s.servedBySection329PoliceOfficer)
+    (s.criminalProceeding ∧
+      s.processOrDocumentUnderRule54Or55 ∧
+      s.servedBySection329PoliceOfficer)
 
 def Rule56Rule39EvidenceProvisionsApply (s : Rule56CriminalServiceAndEvidence) : Prop :=
   s.criminalProceeding → s.appliesRule39Subrules16To19And21
@@ -36536,6 +36538,16 @@ example : Rule56PoliceServicePermitted
   simp [Rule56PoliceServicePermitted]
 
 example : Rule56PoliceServicePermitted
+    { processOrDocumentUnderRule54Or55 := True
+      policeOfficerServiceSelected := True
+      servedBySection329PoliceOfficer := True
+      criminalProceeding := True
+      appliesRule39Subrules16To19And21 := False } := by
+  simp [Rule56PoliceServicePermitted]
+
+
+
+example : ¬ Rule56PoliceServicePermitted
     { processOrDocumentUnderRule54Or55 := True
       policeOfficerServiceSelected := True
       servedBySection329PoliceOfficer := True
