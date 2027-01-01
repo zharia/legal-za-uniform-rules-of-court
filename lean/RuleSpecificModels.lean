@@ -43456,7 +43456,7 @@ def rule48DeadlineWindowSatisfied
     (triggerDate actionDate : GregorianDate) : Bool :=
   match resolveSouthAfricanDeadlineExpiry spec triggerDate 100 .nextCourtDay 15 with
   | some expiryDate =>
-      gregorianDateStrictlyAfter triggerDate actionDate &&
+      gregorianDateStrictlyAfter actionDate triggerDate &&
         gregorianDateOnOrBefore actionDate expiryDate
   | none => false
 
@@ -43551,11 +43551,11 @@ example : Rule48DeadlineTimelineCompliant
       writtenSubmissionsDeliveredToTaxingMasterDate :=
         some { year := 2026, month := 4, day := 16 }
       reportSuppliedToEachPartyDate :=
-        some { year := 2026, month := 5, day := 18 }
+        some { year := 2026, month := 5, day := 15 }
       partiesReceivedReportDate :=
-        some { year := 2026, month := 5, day := 18 }
+        some { year := 2026, month := 5, day := 15 }
       furtherSubmissionsOnReportDate :=
-        some { year := 2026, month := 6, day := 1 } } = true := by
+        some { year := 2026, month := 5, day := 29 } } = true := by
   native_decide
 
 example : Rule48DeadlineTimelineCompliant
