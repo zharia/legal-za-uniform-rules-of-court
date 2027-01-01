@@ -1,5 +1,14 @@
 # Integrated multi-Rule execution checkpoint — 1 January 2027
 
+## Latest validated integrated batch — 1 January 2027
+
+- **Code head:** `111d06ec60127affa21e2797ab2ed7ac0477d4f9`.
+- **Lean/guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53115318796).
+- **Cross-rule work:** Rule 6(5)(c) now distinguishes timely opposition by the stated deadline and feeds the Rule 23 no-opposition branch; Rule 8(11) uses the inclusive Rule 26 seasonal pleading exclusion, with 26 January 2027 accepted and 27 January rejected for the tested 10 December 2026 notice; Rule 26 has an explicit court-ordered Rule 8(8) plea route; Rule 21 legacy definitions are compatibility aliases to the canonical date-based model and have further application/costs countermodels; Rule 20 has positive distinct-claim and non-trigger witnesses.
+- **Provenance:** exact inventory of 4,692 declarations across eight modules and 406 module/section groups, 405 with explicit Rule/Gazette/document source links, regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`.
+- **Documentation:** Rule 6, Rule 21, Rule 23, Rules 20–27, Rule 26, the semantic register and master matrix have been refreshed in follow-on commits. The consolidated Pages/source-consistency/browser pipeline has not yet passed against the resulting documentation head.
+- **Disposition:** Rules 6, 8 and 20–27 remain Partial. The full Rule 26 deadline inventory, remaining adversarial branches, complete source/version proof and independent practitioner review remain outstanding.
+
 ## 1 January 2027 — Rules 22, 24 and 26 integrated pleading correction batch
 
 Corrected three source-to-model defects across the pleading sequence. Rule 22(2) no longer makes an unadmitted-fact extent declaration or a necessary denial explanation unconditional; its compliance predicate now separates those conditional obligations. Rule 22(3)'s deemed-admission effect is modelled as a consequence of an omitted material allegation rather than as text that a compliant plea must itself assert. The aggregate record distinguishes a complete allegation-disposition ledger from an obligation to answer every allegation.
@@ -8,7 +17,7 @@ Rule 24(2)'s actor is corrected: the source predicates the additional-person rou
 
 Rule 26 now has date-derived original-deadline inputs for selected Rule 20 declaration, Rule 22 plea/exception and Rule 23 exception-after-reply/reply-due periods. The computed expiry is composed with the existing five-day notice route and its 16 December–15 January exclusion. Positive and negative witnesses cover each selected clock, early notice, missing notice, timely delivery, an unexpired agreed further period and the notice-period boundary. This enum is intentionally not claimed to exhaust every pleading-delivery period in the Rules.
 
-Code commits: `68afb462dab68b678deb44f7eba71d85a2308233`, `a885c89425b2e8b702b3ea9c8a69bdba06a57a60`, and `07a636d94411a93fead3108a462542bbe3b6c785`. The first Lean attempt, run #1549, found an incorrect projection in the revised Rule 22 consequence theorem. The theorem was corrected in the third commit; a passing Lean run for that corrected code is still pending. Provenance was regenerated to 4,639 declarations across eight modules (commit `8b2bd3f588bc63ea0dfa1cc217170474db6f132a`). Rule 20–27 audit, semantic register and master matrix updates are committed separately; source/version, extended adversarial/calendar and independent review gates remain open. Rules 20–27 and M2 remain Partial.
+Code commits: `68afb462dab68b678deb44f7eba71d85a2308233`, `a885c89425b2e8b702b3ea9c8a69bdba06a57a60`, and `07a636d94411a93fead3108a462542bbe3b6c785`. The first Lean attempt, run #1549, found an incorrect projection in the revised Rule 22 consequence theorem. The theorem was corrected in the third commit. The subsequent integrated eight-module Lean build and unfinished-proof/axiom guard passed in [run #1599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53115318796) on `111d06ec60127affa21e2797ab2ed7ac0477d4f9`. The exact provenance inventory was regenerated to 4,692 declarations across eight modules and 406 module/section groups in commit `34950b082401891daecf501de1f5b4b54b04e7fc`; Pages/source/browser validation of the refreshed documentation remains pending. Rule 20–27 audit, semantic register and master matrix updates are committed separately; source/version, extended adversarial/calendar and independent review gates remain open. Rules 20–27 and M2 remain Partial.
 
 
 ## 1 January 2027 — Form 21 chronology calendar-validity batch
