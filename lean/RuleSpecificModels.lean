@@ -18786,6 +18786,7 @@ theorem rule45_distribution_requires_ten_day_notice_independent_of_writs
   h.2.2.1
 
 structure Rule45ThirdPartyRightsAndSheriffConduct where
+  propertySubjectToLien : Prop
   lienAttachmentCompliantWithRule45_8b : Prop
   thirdPartyRealRightAffectsProperty : Prop
   thirdPartyAgreesToSaleFreeOfRight : Prop
@@ -18793,10 +18794,45 @@ structure Rule45ThirdPartyRightsAndSheriffConduct where
   sheriffOrPersonOnSheriffsBehalfPurchasesAtSale : Prop
 
 def Rule45ThirdPartyRightsCompliant (r : Rule45ThirdPartyRightsAndSheriffConduct) : Prop :=
-  r.lienAttachmentCompliantWithRule45_8b ∧
+  (r.propertySubjectToLien → r.lienAttachmentCompliantWithRule45_8b) ∧
     (r.thirdPartyRealRightAffectsProperty →
       (r.thirdPartyAgreesToSaleFreeOfRight ∨ r.saleRemainsSubjectToThirdPartyRight)) ∧
     ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale
+
+/-- A sale may proceed without a lien-attachment procedure when the property
+    is not subject to a lien; real rights remain protected and sheriff purchase
+    remains prohibited. -/
+structure Rule45SaleProtectionFacts where
+  saleOccurs : Prop
+  sale : Rule45MovableSale
+  thirdPartyRights : Rule45ThirdPartyRightsAndSheriffConduct
+
+def Rule45SaleProtectionCompliant (s : Rule45SaleProtectionFacts) : Prop :=
+  s.saleOccurs →
+    (Rule45MovableSaleCompliant s.sale ∧
+      Rule45ThirdPartyRightsCompliant s.thirdPartyRights)
+
+theorem rule45_execution_sale_requires_sale_and_third_party_safeguards
+    (s : Rule45SaleProtectionFacts)
+    (h : Rule45SaleProtectionCompliant s)
+    (hsale : s.saleOccurs) :
+    Rule45MovableSaleCompliant s.sale ∧
+      Rule45ThirdPartyRightsCompliant s.thirdPartyRights :=
+  h hsale
+
+theorem rule45_lien_procedure_is_required_only_for_property_subject_to_lien
+    (r : Rule45ThirdPartyRightsAndSheriffConduct)
+    (h : Rule45ThirdPartyRightsCompliant r)
+    (hlien : r.propertySubjectToLien) :
+    r.lienAttachmentCompliantWithRule45_8b :=
+  h.1 hlien
+
+theorem rule45_real_right_requires_sale_subject_to_right_or_third_party_consent
+    (r : Rule45ThirdPartyRightsAndSheriffConduct)
+    (h : Rule45ThirdPartyRightsCompliant r)
+    (hright : r.thirdPartyRealRightAffectsProperty) :
+    r.thirdPartyAgreesToSaleFreeOfRight ∨ r.saleRemainsSubjectToThirdPartyRight :=
+  h.2.1 hright
 
 theorem rule45_surety_undertaking_requires_form19_and_sheriff_satisfaction
     (u : Rule45SecurityUndertaking)
@@ -18815,6 +18851,97 @@ theorem rule45_sheriff_may_not_purchase_at_execution_sale
     (r : Rule45ThirdPartyRightsAndSheriffConduct)
     (h : Rule45ThirdPartyRightsCompliant r) :
     ¬ r.sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := h.2.2
+
+
+/-! Rule 45(9)–(13): lien attachment is conditional, while real-right
+    protection and the sheriff purchase prohibition apply to execution sales. -/
+
+example : Rule45ThirdPartyRightsCompliant
+    { propertySubjectToLien := False
+      lienAttachmentCompliantWithRule45_8b := False
+      thirdPartyRealRightAffectsProperty := True
+      thirdPartyAgreesToSaleFreeOfRight := False
+      saleRemainsSubjectToThirdPartyRight := True
+      sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := False } := by
+  simp [Rule45ThirdPartyRightsCompliant]
+
+example : ¬ Rule45ThirdPartyRightsCompliant
+    { propertySubjectToLien := True
+      lienAttachmentCompliantWithRule45_8b := False
+      thirdPartyRealRightAffectsProperty := False
+      thirdPartyAgreesToSaleFreeOfRight := False
+      saleRemainsSubjectToThirdPartyRight := False
+      sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := False } := by
+  simp [Rule45ThirdPartyRightsCompliant]
+
+example : ¬ Rule45ThirdPartyRightsCompliant
+    { propertySubjectToLien := False
+      lienAttachmentCompliantWithRule45_8b := False
+      thirdPartyRealRightAffectsProperty := True
+      thirdPartyAgreesToSaleFreeOfRight := False
+      saleRemainsSubjectToThirdPartyRight := False
+      sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := False } := by
+  simp [Rule45ThirdPartyRightsCompliant]
+
+example : ¬ Rule45ThirdPartyRightsCompliant
+    { propertySubjectToLien := False
+      lienAttachmentCompliantWithRule45_8b := False
+      thirdPartyRealRightAffectsProperty := False
+      thirdPartyAgreesToSaleFreeOfRight := False
+      saleRemainsSubjectToThirdPartyRight := False
+      sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := True } := by
+  simp [Rule45ThirdPartyRightsCompliant]
+
+def rule45SaleProtectionDefault : Rule45SaleProtectionFacts :=
+  { saleOccurs := False
+    sale :=
+      { propertyAttached := False
+        saleSubjectToRule58 := False
+        saleByPublicAuctionWherePracticable := False
+        highestBidder := False
+        dueAdvertisementByExecutionCreditor := False
+        atLeastFifteenDaysFromSeizure := False
+        perishables := False
+        debtorConsentsToImmediateSale := False
+        creditorIndemnifiesSheriff := False
+        perishableSaleImmediately := False
+        perishableSaleConductedInExpedientManner := False
+        sheriffNotifiesOtherSheriffsAtLeastFifteenDaysBeforeSale := False
+        auctionCompliesWithConsumerProtectionAct := False
+        electronicPlatformUsedSimultaneouslyWithPhysicalAuction := False }
+    thirdPartyRights :=
+      { propertySubjectToLien := False
+        lienAttachmentCompliantWithRule45_8b := False
+        thirdPartyRealRightAffectsProperty := False
+        thirdPartyAgreesToSaleFreeOfRight := False
+        saleRemainsSubjectToThirdPartyRight := False
+        sheriffOrPersonOnSheriffsBehalfPurchasesAtSale := False } }
+
+example : Rule45SaleProtectionCompliant rule45SaleProtectionDefault := by
+  simp [Rule45SaleProtectionCompliant, rule45SaleProtectionDefault]
+
+example : ¬ Rule45SaleProtectionCompliant
+    { rule45SaleProtectionDefault with
+      saleOccurs := True
+      thirdPartyRights :=
+        { rule45SaleProtectionDefault.thirdPartyRights with
+          propertySubjectToLien := True
+          lienAttachmentCompliantWithRule45_8b := False } } := by
+  simp [Rule45SaleProtectionCompliant, Rule45MovableSaleCompliant,
+    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault]
+
+example : ¬ Rule45SaleProtectionCompliant
+    { rule45SaleProtectionDefault with
+      saleOccurs := True
+      thirdPartyRights :=
+        { rule45SaleProtectionDefault.thirdPartyRights with
+          thirdPartyRealRightAffectsProperty := True
+          thirdPartyAgreesToSaleFreeOfRight := False
+          saleRemainsSubjectToThirdPartyRight := False } } := by
+  simp [Rule45SaleProtectionCompliant, Rule45MovableSaleCompliant,
+    Rule45ThirdPartyRightsCompliant, rule45SaleProtectionDefault]
+
+
 
 
 /-! ## Rule 45(2)–(7) costs, satisfaction sequence and auction regressions -/
