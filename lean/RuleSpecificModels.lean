@@ -9315,23 +9315,15 @@ def rule23NoReplyingAffidavitTriggerFixture : Rule23ExceptionOrStrikeOut :=
     strikeOutSetDownDate := { year := 2027, month := 4, day := 12 } }
 
 example : Rule6ReplyOrExpiryTriggerCompliant rule23StrikeOutFixture := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : Rule6ReplyOrExpiryTriggerCompliant
     rule23NoAnsweringAffidavitTriggerFixture := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : Rule6ReplyOrExpiryTriggerCompliant
     rule23NoReplyingAffidavitTriggerFixture := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : Rule6ReplyOrExpiryTriggerCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
@@ -9339,67 +9331,45 @@ example : Rule6ReplyOrExpiryTriggerCompliant
       rule6OppositionNoticeDeadlineDate := { year := 2026, month := 12, day := 18 }
       rule6OppositionNoticeDate := { year := 2026, month := 12, day := 18 }
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 1, day := 28 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant,
-    Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant,
-    Rule6AffidavitDeliveryWithinDeadline,
-    rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 3, day := 9 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23NoReplyingAffidavitTriggerFixture with
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 1, day := 28 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23NoReplyingAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : Rule23StrikeOutCompliant rule23NoAnsweringAffidavitTriggerFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23NoAnsweringAffidavitTriggerFixture with
       strikeOutSetDownDate := { year := 2027, month := 3, day := 16 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutApplicationDate := { year := 2027, month := 3, day := 8 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       rule6OppositionNoticeDate := { year := 2027, month := 3, day := 8 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23StrikeOutFixture with
       rule6AnsweringAffidavitServiceDate := { year := 2027, month := 3, day := 9 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23StrikeOutFixture with
       rule6ReplyingAffidavitDeliveryDate := { year := 2027, month := 3, day := 16 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 def rule23QuestionOfLawNoticeTriggerFixture : Rule23ExceptionOrStrikeOut :=
   { rule23NoAnsweringAffidavitTriggerFixture with
@@ -9414,7 +9384,7 @@ example : Rule6OppositionNoticeTimingCompliant rule23StrikeOutFixture := by
 
 example : ¬ Rule6OppositionNoticeTimingCompliant
     { rule23StrikeOutFixture with
-      rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 23 } } := by
+      rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 22 } } := by
   simp [Rule6OppositionNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
     rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
@@ -9426,31 +9396,17 @@ example : ¬ Rule6OppositionNoticeTimingCompliant
 
 example : Rule6ReplyOrExpiryTriggerCompliant
     rule23QuestionOfLawNoticeTriggerFixture := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    rule23QuestionOfLawNoticeTriggerFixture,
-    rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : Rule23StrikeOutCompliant
     rule23QuestionOfLawNoticeTriggerFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant,
-    Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays,
-    rule23QuestionOfLawNoticeTriggerFixture,
-    rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : ¬ Rule6ReplyOrExpiryTriggerCompliant
     { rule23QuestionOfLawNoticeTriggerFixture with
       rule6QuestionOfLawNoticeDeliveryDate := { year := 2027, month := 4, day := 6 }
       rule6ReplyOrExpiryTriggerDate := { year := 2027, month := 4, day := 6 } } := by
-  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant,
-    Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline,
-    rule23QuestionOfLawNoticeTriggerFixture,
-    rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture,
-    rule23ExceptionFixture] <;> native_decide
+  simp [Rule6ReplyOrExpiryTriggerCompliant, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, rule23QuestionOfLawNoticeTriggerFixture, rule23NoAnsweringAffidavitTriggerFixture, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
 
 example : Rule23VaguenessNoticeCompliant rule23ExceptionFixture := by
   simp [Rule23VaguenessNoticeCompliant, Rule23WithinCourtDays, rule23ExceptionFixture] <;> native_decide
@@ -9524,45 +9480,34 @@ example : ¬ Rule23PleadingOverNotRequired
   simp [Rule23PleadingOverNotRequired, rule23ExceptionFixture]
 
 example : Rule23StrikeOutCompliant rule23StrikeOutFixture := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with strikeOutNoticeDelivered := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with prejudiceIfMatterNotStruck := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    Rule23WithinCourtDays,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with strikeOutApplicationMade := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    rule23StrikeOutFixture]
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, rule23StrikeOutFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline, Rule23WithinCourtDays]
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutNoticeDeliveryDate := { year := 2027, month := 2, day := 16 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    Rule23WithinCourtDays,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutRemovalDeadlineDate := { year := 2027, month := 3, day := 9 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    Rule23WithinCourtDays,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       strikeOutSetDownDate := { year := 2027, month := 3, day := 16 } } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    Rule23WithinCourtDays,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : Rule23ExceptionCompliant
     { rule23ExceptionFixture with
@@ -9606,15 +9551,11 @@ example : Rule23PleadingOverNotRequired
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with
       pleadingContainsScandalousVexatiousOrIrrelevantMatter := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    Rule23WithinCourtDays,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : ¬ Rule23StrikeOutCompliant
     { rule23StrikeOutFixture with withinPeriodForSubsequentPleading := False } := by
-  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant,
-    Rule23WithinCourtDays,
-    rule23StrikeOutFixture, rule23ExceptionFixture] <;> native_decide
+  simp [Rule23StrikeOutCompliant, Rule6ReplyOrExpiryTriggerCompliant, Rule23WithinCourtDays, rule23StrikeOutFixture, rule23ExceptionFixture, Rule6OppositionNoticeTimingCompliant, Rule6QuestionOfLawNoticeTimingCompliant, Rule6AffidavitDeliveryWithinDeadline] <;> native_decide
 
 example : Rule23WithinCourtDays 1 10
     { year := 2027, month := 2, day := 1 }
