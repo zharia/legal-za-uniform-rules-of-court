@@ -1505,6 +1505,26 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 
 **Additional proof boundary:** relief-specific curator candidate details are now represented, and professional qualification for curator ad litem is tied to practicability rather than stated as an absolute prerequisite. The wider Rule 57 clause and source audit remains Partial.
 
+
+### lean/RuleSpecificModels.lean — Rule 68A — calendar and tariff integration
+
+**Rule/source references:** [Rule 68A](../Uniform-Rules-of-Court.md#rule-68a) and Rule 1 court-day definition in [Uniform-Rules-of-Court.md](../Uniform-Rules-of-Court.md).
+
+- def Rule68ATravelAbsenceAllowanceHours (L27410)
+
+### lean/RuleSpecificModels.lean — Rule 69 — calendar and tariff integration
+
+**Rule/source references:** [Rule 69](../Uniform-Rules-of-Court.md#rule-69) and Rule 1 court-day definition in [Uniform-Rules-of-Court.md](../Uniform-Rules-of-Court.md).
+
+- structure Rule69ReservationDateTimeline (L27524)
+- def Rule69ReservationCourtDays (L27529)
+- def Rule69ReservationDateConsistent (L27541)
+- def Rule69CourtDayReservationFeeCompliant (L27546)
+- theorem rule69_reservation_claim_uses_rule1_court_day_difference (L27552)
+- def Rule69TariffApplicationCompliant (L27590)
+- theorem rule69_multiple_practitioners_require_a_claimed_scale_fee (L27599)
+- def Rule67A69SelectedScaleCompliant (L27690)
+- theorem rule67a69_additional_practitioner_fee_must_use_the_ordered_scale (L27703)
 ### lean/CivilActionSequenceModels.lean — Rule 19 — notice of intention to defend
 **Rule/source references:** [Rule 19, source line 1721](../Uniform-Rules-of-Court.md#L1721); [Rule 1 / Rule 2 and holiday calendar](PUBLIC_HOLIDAY_CALENDAR.md)
 **Declarations:** 6
