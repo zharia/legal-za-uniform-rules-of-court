@@ -4,13 +4,24 @@
 
 Added a typed charge-kind vocabulary and a typed quarter-hour charge record for subsequent opposed-application days, unopposed applications and each of the six Rule 69(8)(3) work categories. The calculator rounds any positive number of elapsed minutes upward to complete 15-minute units. Unopposed applications apply the tariff's one-hour minimum as at least four units, without inventing a monetary rate for item 3. Regressions cover 1, 15, 16, 30, 31, 60 and 61 minutes, correct and underclaimed units, and the unopposed minimum. Five declarations were added to the Rule 69 semantic group; provenance is refreshed to 4,915 declarations.
 
-Implementation commit: 8e0e529de495ed398b6ec721a9000da138bd7d77. Provenance commit: 6994866e05d6a50a60f856998283bbfbdf7ec09e. Lean run #1702 exposed six missing Decidable instances in the charge-compliance examples because the predicate was not unfolded for computation; the examples now use explicit simplification in code commit 44733427fd50ddf9cabcd891ebb581d0f7236a8e. Pages #3245 found one omitted theorem row in the Rule 69 provenance group; that row and the declaration total were corrected in commit cb78f728f97180c32c2cdb2f7e2f43e571761. Final acceptance is run #1703 plus the refreshed Pages run. Rule 69 and M4 remain open for omitted source subrules (3)–(6), historical amendment proof and independent review.
+Implementation commit: 8e0e529de495ed398b6ec721a9000da138bd7d77. Provenance commit: 6994866e05d6a50a60f856998283bbfbdf7ec09e. Lean run #1702 exposed six missing Decidable instances in the charge-compliance examples because the predicate was not unfolded for computation; the examples now use explicit simplification in code commit 44733427fd50ddf9cabcd891ebb581d0f7236a8e. Pages #3245 found one omitted theorem row in the Rule 69 provenance group; that row and the declaration total were corrected in commit cb78f728f97180c32c2cdb2f7e2f43e571761. Lean run #1703 passed after the simplification repair; Pages run #3248 passed the exact 4,915-declaration inventory, and run #3249 passed the refreshed provenance/source/browser checks. Rule 69 and M4 remain open for omitted source subrules (3)–(6), historical amendment proof and independent review.
 
 ## 2 January 2027 — Rule 70 page-count boundary batch
 
 Added three Rule 70(9) regressions to the existing effective-word-count model: 249 words plus four figures meets the 250-word minimum; 249 words plus three figures does not; First Schedule forms remain exempt even with zero words/figures. This supplements the existing 246-word plus 16/15-figure boundary pair. No source wording or count convention has been invented; the model follows the supplied rule that four figures count as one word.
 
-Code commit: c93c4f489a3d7579b41bcfd0a59bc21545bc9c76. Provenance line-map refresh: e84c525486623c92b6bd09a2a23ba5d45289f28c. Lean run #1704 and Pages run #3251 are pending at this checkpoint. Rule 70's remaining blockers are primary-source/version proof and unresolved historical tariff attribution, not absence of a Rule 70(1)–(9) model.
+Code commit: c93c4f489a3d7579b41bcfd0a59bc21545bc9c76. Provenance line-map refresh: e84c525486623c92b6bd09a2a23ba5d45289f28c. Lean run #1704 passed the full eight-module build and unfinished-proof/axiom guard. Pages run #3251 passed the refreshed declaration line map, run #3252 passed the semantic register update, and run #3253 passed the Rule matrix and browser checks. Rule 70's remaining blockers are primary-source/version proof and unresolved historical tariff attribution, not absence of a Rule 70(1)–(9) model.
+
+## Latest validated code and documentation state — 2 January 2027
+
+- **Code head:** c93c4f489a3d7579b41bcfd0a59bc21545bc9c76.
+- **Lean:** [run #1704](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53213190768) passed the full eight-module build and unfinished-proof/axiom guard.
+- **Pages:** [run #3251](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53213221504), [#3252](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53213275887) and [#3253](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53213281307) passed provenance, legal-source consistency, site and browser acceptance for the corresponding documentation commits.
+- **Provenance:** 4,915 declarations across eight Lean modules; exact names/counts/line references and source links pass.
+- **M0:** Complete, 7/7 (100%), frozen baseline code SHA 914bb71f101d7dbb2520f3195585f140285af9b5.
+- **Rule 69:** endpoint-exclusive reservation-day arithmetic and typed quarter-hour charges are implemented and validated. Positive elapsed minutes round up to 15-minute units; unopposed applications retain a minimum of four units.
+- **Rule 70:** page-count boundary tests now cover 249 words plus 3/4 figures and the First Schedule form exemption.
+- **Milestone completion:** M1–M4 remain 0/24, 0/23, 0/23 and 0/21 fully accepted Rule identifiers; M5 0/38 forms; M6 0/123 instruments; M7 0/9 Divisions; M8 0/1; M9 0/1. These are exit-gate completion figures, not claims that no implementation exists. Supporting coverage is recorded in COMPLETION_MILESTONE_PLAN.md.
 
 ## Latest validated batch — Rules 69–70 and milestone baseline
 
