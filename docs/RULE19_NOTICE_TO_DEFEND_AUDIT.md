@@ -35,12 +35,19 @@ Executable boundaries: ordinary notice 10/11 days; State minimum window 20/21 da
 
 ## Model defects and semantic cautions
 
-1. Rule 19(1)'s ten-day clock now uses Rule 1 court days, excludes the service day, and separately excludes the inclusive 16 December–15 January vacation. The input is an ordered calendar-day sequence; continuity/date validity across months and years is not independently verified.
-2. Rule 19(2)'s minimum period is represented as a numeric court-day allowance (at least 20), with the specially authorised shorter-period exception distinct.
+1. Rule 19(1)'s ten-day clock now uses Rule 1 court days, excludes the service day, and separately excludes the inclusive 16 December–15 January vacation. Mediation-adjusted sequences must be non-empty, contain valid Gregorian dates whose month/day fields match, and advance by exactly one calendar day. Weekday correctness remains dependent on the supplied calendar-day evidence; cross-year and seasonal-boundary regression coverage remains outstanding.
+2. Rule 19(2)'s minimum period is represented as a numeric court-day allowance (at least 20), with the specially authorised shorter-period exception distinct. The category vocabulary explicitly lists all offices named in the supplied text; official-capacity classification is explicit.
 3. The 19(3)(c) written consent is triggered by the defendant's written request. The 19(3)(d) court route additionally requires plaintiff refusal/failure, defendant application, judicial grant and just/appropriate terms. The power is explicitly discretionary.
-4. The address and distance conditions are supplied propositions; do not claim that the model measures 25 km or validates addresses.
+4. The address and distance conditions are supplied propositions; do not claim that the model measures 25 km or validates addresses. The typed field-evidence model applies the 'where available' condition independently to e-mail and facsimile.
 5. Rule 19(4) preserves the right to object; it does not require that an objection already have been filed.
-6. Rule 19(5)'s costs entitlement is triggered only where late notice is delivered before default judgment and after the plaintiff has lodged the default-judgment application. Do not convert it into costs on every late notice.
+6. Rule 19(5)'s costs entitlement is triggered only where the period has expired, late notice is delivered before default judgment, and the plaintiff had already lodged the default-judgment application. Do not convert it into costs on every late notice.
+
+
+## 2 January 2027 — typed calendar, address, State-defendant and late-notice batch
+
+The Rule 19 mediation-aware calendar now rejects empty, invalid, mismatched, skipped-date and duplicated-date sequences. The State-defendant model enumerates all six office categories named by Rule 19(2), plus the State; the six office categories are covered only in official capacity. The service-address evidence model separates availability from provision for e-mail and facsimile, while retaining the 25 km/non-PO-box conditions as explicit evidence facts rather than pretending to compute physical geography. The late-notice event model requires expiry and delivery before default judgment; costs are triggered only if the plaintiff's default-judgment application was already lodged.
+
+New declarations: 11. Provenance total: 4,946 declarations across eight modules. Code commit `4ba0ee3bb2b5ff0ae876e17ce91674362008d9c6`; proof repair commit `29df779aefbfb46a5c5d2055742b9e79166d4611`; provenance repair commit `5dbf6635b2fe91c66bd3d02bfa2cb7cbd6b24b88`; exact line-map refresh `2673271ea839ec7274b49b616150b97cbbfd0236`. The first Lean attempt (#1714) exposed missing simp unfolding for the new calendar guard and two malformed list fixtures; those are corrected in the subsequent code commit. Final Lean and Pages acceptance remain pending.
 
 ## Required acceptance evidence
 
