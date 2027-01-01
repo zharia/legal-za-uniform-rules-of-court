@@ -9707,7 +9707,7 @@ example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
 
 example : ¬ Rule23StrikeOutCompliantAfterApplicantDefault
     { rule23StrikeOutFixture with
-      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day 5 } }
+      strikeOutAllocationApplicationDate := { year := 2027, month := 4, day := 5 } }
     { rule6RespondentSetDownFallbackFixture with
       respondentApplicationDate := { year := 2027, month := 4, day := 5 } } := by
   simp [Rule23StrikeOutCompliantAfterApplicantDefault,
