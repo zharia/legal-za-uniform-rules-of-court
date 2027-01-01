@@ -27719,37 +27719,37 @@ example : Rule69QuarterHourChargeCompliant
     { workKind := .draftingOrSettingDocuments
       minutesWorked := 16
       quarterHourUnitsClaimed := 2 } := by
-  native_decide
+  simp [Rule69QuarterHourChargeCompliant, rule69QuarterHourUnitsForMinutes]
 
 example : ¬ Rule69QuarterHourChargeCompliant
     { workKind := .necessaryPerusal
       minutesWorked := 16
       quarterHourUnitsClaimed := 1 } := by
-  native_decide
+  simp [Rule69QuarterHourChargeCompliant, rule69QuarterHourUnitsForMinutes]
 
 example : Rule69QuarterHourChargeCompliant
     { workKind := .unopposedApplication
       minutesWorked := 15
       quarterHourUnitsClaimed := 4 } := by
-  native_decide
+  simp [Rule69QuarterHourChargeCompliant, rule69QuarterHourUnitsForMinutes]
 
 example : ¬ Rule69QuarterHourChargeCompliant
     { workKind := .unopposedApplication
       minutesWorked := 15
       quarterHourUnitsClaimed := 1 } := by
-  native_decide
+  simp [Rule69QuarterHourChargeCompliant, rule69QuarterHourUnitsForMinutes]
 
 example : Rule69QuarterHourChargeCompliant
     { workKind := .unopposedApplication
       minutesWorked := 61
       quarterHourUnitsClaimed := 5 } := by
-  native_decide
+  simp [Rule69QuarterHourChargeCompliant, rule69QuarterHourUnitsForMinutes]
 
 example : ¬ Rule69QuarterHourChargeCompliant
     { workKind := .unopposedApplication
       minutesWorked := 61
       quarterHourUnitsClaimed := 4 } := by
-  native_decide
+  simp [Rule69QuarterHourChargeCompliant, rule69QuarterHourUnitsForMinutes]
 
 /-! ## Cross-rule assurance — Rule 67A(4) and Rule 69 multiple-practitioner fees
 
