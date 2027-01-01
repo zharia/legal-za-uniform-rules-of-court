@@ -4879,3 +4879,12 @@ This closes the specific Form 11/12 primary page-image blocker; it does not cert
 ## 1 January 2027 — Form D source conflict discovered
 
 The SAFLII one-page Form D reproduction used for the working transcription agrees with the transcription, but a second current-facing secondary portal, SA Court Rules, displays a variant: its date placeholders use 20… rather than 19…, and it says “This property/ies” rather than “The property/ies”. The Department-hosted consolidation records Form D's title but omits its body. The second portal's “no amendment history recorded” statement is not a Gazette or Rules Board instrument. The transcription has not been changed. The primary form body, current wording and full page-image comparison remain unresolved; Form D remains 37/38.
+
+
+## 1 January 2027 — Form 21 calendar-validity validation closure
+
+- The Form 21 Rule 46(11) calendar-validity implementation at `7c832ec46573284b1d54c7cb7054e9cbf16018b5` passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1548](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53100732147).
+- The associated provenance and source-consistency documentation at `6e3c7b8c034ee3777168bdc95713f267761a1469` passed the complete Pages pipeline in [run #3192](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53101087639): declaration provenance, legal-source/coverage consistency, dependency installation, site startup and Playwright browser acceptance all succeeded.
+- Pages run #3189 had failed at declaration provenance before the line-map reconciliation; #3192 is the successful rerun against the reconciled documentation. The earlier failure is retained as history, not treated as a current failure.
+- This closes validation for the calendar-date increment only. It does not close Form 21's actor identity, evidence authentication, full event lifecycle, blank condition 9(a) commission formula, remaining Rule 46/46A interactions, or M5.
+- The current validated Lean code head is `7c832ec46573284b1d54c7cb7054e9cbf16018b5`; the latest Pages-validated documentation head is `6e3c7b8c034ee3777168bdc95713f267761a1469`. No branch or pull request was created.
