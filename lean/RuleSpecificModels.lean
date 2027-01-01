@@ -9019,11 +9019,14 @@ theorem rule22_plea_requires_material_facts_and_responses
     (p : Rule22PleaFacts)
     (h : Rule22PleaContentCompliant p)
     (hplea : p.pleaDelivered) :
-    p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∧
-      p.unadmittedFactsIdentifiedAndExtentSpecified ∧
+    p.everyMaterialAllegationHasRecordedDisposition ∧
+      (p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∨
+        p.anyMaterialFactsNotAdmitted) ∧
+      (¬ p.anyMaterialFactsNotAdmitted ∨
+        p.unadmittedFactsIdentifiedAndExtentSpecified) ∧
       p.defendantMaterialFactsClearlyAndConciselyStated := by
   have hc := h hplea
-  exact ⟨hc.1, hc.2.1, hc.2.2.1⟩
+  exact ⟨hc.1, hc.2.1, hc.2.2.1, hc.2.2.2.1⟩
 
 theorem rule22_default_postponement_follows_when_reconvention_would_extinguish_claim
     (p : Rule22PleaFacts)
