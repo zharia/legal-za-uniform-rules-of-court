@@ -44012,7 +44012,16 @@ theorem rule49_accepted_application_requires_record_or_permitted_late_record_rou
             r.affidavitStatesCondonationWillBeSoughtAtHearing)))) = true := by
   have h' := h
   simp [Rule49RecordDeliveryTimingCompliant2026, haccepted] at h'
-  exact h'.1.1
+  by_cases hready : r.recordCopiesReadyAtApplication = true
+  · have hroute := h'.1.1
+    simp [hready] at hroute
+    rcases hroute with ⟨⟨hfiled, hserved⟩, hnotLate⟩
+    simp [hready, hfiled, hserved, hnotLate]
+  · have hroute := h'.1.1
+    simp [hready] at hroute
+    rcases hroute with ⟨hlate, hagreement | ⟨haffidavit, hcondonation⟩⟩
+    · simp [hready, hlate, hagreement]
+    · simp [hready, hlate, haffidavit, hcondonation]
 
 theorem rule49_record_application_lapse_order_requires_other_party_application_after_40_court_days
     (r : Rule49RecordDeliveryTimingFacts2026)
@@ -44026,7 +44035,9 @@ theorem rule49_record_application_lapse_order_requires_other_party_application_a
   have h' := h
   simp [Rule49RecordDeliveryTimingCompliant2026, horder] at h'
   rcases h'.2.1 with ⟨⟨hOther, hAccepted⟩, hDays⟩
-  exact ⟨hOther, hAccepted, hDays, h'.2.2⟩
+  rcases h'.2.2 with hfiled | hserved
+  · exact ⟨hOther, hAccepted, hDays, by simp [hfiled]⟩
+  · exact ⟨hOther, hAccepted, hDays, by simp [hserved]⟩
 
 def rule49RecordDeliveryTimingValidFixture2026 : Rule49RecordDeliveryTimingFacts2026 :=
   { hearingDateApplicationAcceptedByRegistrar := true
