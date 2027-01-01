@@ -6,6 +6,12 @@ Added a typed charge-kind vocabulary and a typed quarter-hour charge record for 
 
 Implementation commit: 8e0e529de495ed398b6ec721a9000da138bd7d77. Provenance commit: 6994866e05d6a50a60f856998283bbfbdf7ec09e. Lean run #1702 exposed six missing Decidable instances in the charge-compliance examples because the predicate was not unfolded for computation; the examples now use explicit simplification in code commit 44733427fd50ddf9cabcd891ebb581d0f7236a8e. Pages #3245 found one omitted theorem row in the Rule 69 provenance group; that row and the declaration total were corrected in commit cb78f728f97180c32c2cdb2f7e2f43e571761. Final acceptance is run #1703 plus the refreshed Pages run. Rule 69 and M4 remain open for omitted source subrules (3)–(6), historical amendment proof and independent review.
 
+## 2 January 2027 — Rule 70 page-count boundary batch
+
+Added three Rule 70(9) regressions to the existing effective-word-count model: 249 words plus four figures meets the 250-word minimum; 249 words plus three figures does not; First Schedule forms remain exempt even with zero words/figures. This supplements the existing 246-word plus 16/15-figure boundary pair. No source wording or count convention has been invented; the model follows the supplied rule that four figures count as one word.
+
+Code commit: c93c4f489a3d7579b41bcfd0a59bc21545bc9c76. Provenance line-map refresh: e84c525486623c92b6bd09a2a23ba5d45289f28c. Lean run #1704 and Pages run #3251 are pending at this checkpoint. Rule 70's remaining blockers are primary-source/version proof and unresolved historical tariff attribution, not absence of a Rule 70(1)–(9) model.
+
 ## Latest validated batch — Rules 69–70 and milestone baseline
 
 - **Code head:** 914bb71f101d7dbb2520f3195585f140285af9b5 on main.
