@@ -27669,6 +27669,88 @@ def rule69ReservationFeeFixture : Rule69AdvocateTariffApplication :=
     reservationFeeCents := 0
     firstDayFeeCents := 0 }
 
+/- Rule 69(8)(1)(b)(ii), (2) and (3) charge work by a quarter-hour
+   or part thereof. The unopposed-application tariff additionally has a
+   minimum fee of one hour. This record makes the elapsed work and claimed
+   units explicit without inventing a monetary rate for tariff item 3. -/
+inductive Rule69QuarterHourWorkKind where
+  | subsequentOpposedApplicationDay
+  | unopposedApplication
+  | preparationBeforeHearing
+  | preTrialOrCaseManagementConference
+  | draftingOrSettingDocuments
+  | necessaryConsultation
+  | necessaryPerusal
+  | inspection
+  deriving DecidableEq, Repr
+
+structure Rule69QuarterHourCharge where
+  workKind : Rule69QuarterHourWorkKind
+  minutesWorked : Nat
+  quarterHourUnitsClaimed : Nat
+
+def rule69QuarterHourUnitsForMinutes (minutes : Nat) : Nat :=
+  (minutes + 14) / 15
+
+def Rule69QuarterHourChargeCompliant (c : Rule69QuarterHourCharge) : Prop :=
+  0 < c.minutesWorked ∧
+    c.quarterHourUnitsClaimed =
+      max (rule69QuarterHourUnitsForMinutes c.minutesWorked)
+        (if c.workKind = .unopposedApplication then 4 else 0)
+
+theorem rule69_unopposed_application_charge_has_one_hour_minimum
+    (c : Rule69QuarterHourCharge)
+    (h : Rule69QuarterHourChargeCompliant c)
+    (hk : c.workKind = .unopposedApplication) :
+    4 ≤ c.quarterHourUnitsClaimed := by
+  rw [Rule69QuarterHourChargeCompliant] at h
+  rw [h.2, hk]
+  exact Nat.le_max_right _ _
+
+example : rule69QuarterHourUnitsForMinutes 1 = 1 := by native_decide
+example : rule69QuarterHourUnitsForMinutes 15 = 1 := by native_decide
+example : rule69QuarterHourUnitsForMinutes 16 = 2 := by native_decide
+example : rule69QuarterHourUnitsForMinutes 30 = 2 := by native_decide
+example : rule69QuarterHourUnitsForMinutes 31 = 3 := by native_decide
+example : rule69QuarterHourUnitsForMinutes 60 = 4 := by native_decide
+example : rule69QuarterHourUnitsForMinutes 61 = 5 := by native_decide
+
+example : Rule69QuarterHourChargeCompliant
+    { workKind := .draftingOrSettingDocuments
+      minutesWorked := 16
+      quarterHourUnitsClaimed := 2 } := by
+  native_decide
+
+example : ¬ Rule69QuarterHourChargeCompliant
+    { workKind := .necessaryPerusal
+      minutesWorked := 16
+      quarterHourUnitsClaimed := 1 } := by
+  native_decide
+
+example : Rule69QuarterHourChargeCompliant
+    { workKind := .unopposedApplication
+      minutesWorked := 15
+      quarterHourUnitsClaimed := 4 } := by
+  native_decide
+
+example : ¬ Rule69QuarterHourChargeCompliant
+    { workKind := .unopposedApplication
+      minutesWorked := 15
+      quarterHourUnitsClaimed := 1 } := by
+  native_decide
+
+example : Rule69QuarterHourChargeCompliant
+    { workKind := .unopposedApplication
+      minutesWorked := 61
+      quarterHourUnitsClaimed := 5 } := by
+  native_decide
+
+example : ¬ Rule69QuarterHourChargeCompliant
+    { workKind := .unopposedApplication
+      minutesWorked := 61
+      quarterHourUnitsClaimed := 4 } := by
+  native_decide
+
 /-! ## Cross-rule assurance — Rule 67A(4) and Rule 69 multiple-practitioner fees
 
     Rule 67A(4) governs what the costs order may allow; Rule 69 governs
