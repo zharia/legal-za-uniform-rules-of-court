@@ -19659,6 +19659,7 @@ structure Rule59SwornTranslatorAdmission where
   oathOrAffirmationTakenBeforeJudgeBeforeCommencing : Prop
   oathTakenBeforeJudgeOfAdmittingDivision : Prop
   oathOrAffirmationSubscribedByTranslator : Prop
+  oathSetsOutTranslatorFullName : Prop
   oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity : Prop
   oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility : Prop
   oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage : Prop
@@ -19680,6 +19681,7 @@ def Rule59AdmissionCompliant (t : Rule59SwornTranslatorAdmission) : Prop :=
     t.oathOrAffirmationTakenBeforeJudgeBeforeCommencing ∧
     t.oathTakenBeforeJudgeOfAdmittingDivision ∧
     t.oathOrAffirmationSubscribedByTranslator ∧
+    t.oathSetsOutTranslatorFullName ∧
     t.oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity ∧
     t.oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility ∧
     t.oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage ∧
@@ -19722,6 +19724,7 @@ example : ¬ Rule59AdmissionCompliant
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
        oathTakenBeforeJudgeOfAdmittingDivision := True
        oathOrAffirmationSubscribedByTranslator := True
+       oathSetsOutTranslatorFullName := True
        oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
        oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
        oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
@@ -19745,6 +19748,7 @@ example : ¬ Rule59AdmissionCompliant
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
        oathTakenBeforeJudgeOfAdmittingDivision := True
        oathOrAffirmationSubscribedByTranslator := True
+       oathSetsOutTranslatorFullName := True
        oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
        oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
        oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
@@ -19768,6 +19772,7 @@ example : ¬ Rule59AdmissionCompliant
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
        oathTakenBeforeJudgeOfAdmittingDivision := True
        oathOrAffirmationSubscribedByTranslator := True
+       oathSetsOutTranslatorFullName := True
        oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
        oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
        oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
@@ -19791,6 +19796,7 @@ example : ¬ Rule59AdmissionCompliant
        oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
        oathTakenBeforeJudgeOfAdmittingDivision := True
        oathOrAffirmationSubscribedByTranslator := True
+       oathSetsOutTranslatorFullName := True
        oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
        oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
        oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
@@ -19814,6 +19820,7 @@ def rule59ValidTranslatorFixture : Rule59SwornTranslatorAdmission :=
     oathOrAffirmationTakenBeforeJudgeBeforeCommencing := True
     oathTakenBeforeJudgeOfAdmittingDivision := True
     oathOrAffirmationSubscribedByTranslator := True
+    oathSetsOutTranslatorFullName := True
     oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := True
     oathUndertakesFaithfulCorrectTranslationToBestKnowledgeAndAbility := True
     oathCoversDocumentsIntoOfficialLanguageFromAdmittedLanguage := True
@@ -19841,6 +19848,7 @@ example : ¬ Rule59AdmissionCompliant
 
 example : ¬ Rule59AdmissionCompliant
     { rule59ValidTranslatorFixture with
+      oathSetsOutTranslatorFullName := True
       oathIdentifiesHighCourtOfSouthAfricaTranslatorCapacity := False } := by
   simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
 
@@ -19857,6 +19865,11 @@ example : ¬ Rule59AdmissionCompliant
 example : ¬ Rule59AdmissionCompliant
     { rule59ValidTranslatorFixture with
       judgeEndorsesFactDateAndSignature := False } := by
+  simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule59AdmissionCompliant
+    { rule59ValidTranslatorFixture with
+      oathSetsOutTranslatorFullName := False } := by
   simp [Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
 
 structure Rule60DocumentTranslation where
@@ -19896,9 +19909,32 @@ def Rule60AlternativeTranslationPermitted (t : Rule60DocumentTranslation) : Prop
 
 def Rule60TranslationCompliant (t : Rule60DocumentTranslation) : Prop :=
   Rule60SwornTranslationRequired t →
-    ((t.translationAccompaniesDocument ∧ t.swornTranslatorCertifiesCorrectness) ∨
+    ((t.translationAccompaniesDocument ∧ t.swornTranslationProduced ∧
+        t.swornTranslatorCertifiesCorrectness) ∨
       (t.courtAdmitsAlternativeTranslation ∧
         Rule60AlternativeTranslationPermitted t))
+
+/-- A sworn translation used under Rule 60(1) must be certified by a
+    translator actually admitted and enrolled under Rule 59, and the document's
+    language pair must fall within that translator's admission. The Rule 60(3)
+    alternative remains independent of Rule 59 where no sworn translation is used. -/
+def Rule60TranslationWithRule59TranslatorCompliant
+    (t : Rule60DocumentTranslation)
+    (translator : Rule59SwornTranslatorAdmission)
+    (translationPairWithinAdmission : Prop) : Prop :=
+  Rule60TranslationCompliant t ∧
+    (t.swornTranslationProduced →
+      (Rule59AdmissionCompliant translator ∧ translationPairWithinAdmission))
+
+theorem rule60_sworn_translation_requires_rule59_admission_and_matching_language_pair
+    (t : Rule60DocumentTranslation)
+    (translator : Rule59SwornTranslatorAdmission)
+    (translationPairWithinAdmission : Prop)
+    (h : Rule60TranslationWithRule59TranslatorCompliant
+      t translator translationPairWithinAdmission)
+    (hsworn : t.swornTranslationProduced) :
+    Rule59AdmissionCompliant translator ∧ translationPairWithinAdmission :=
+  h.2 hsworn
 
 theorem rule60_nonofficial_document_requires_sworn_or_lawful_alternative
     (t : Rule60DocumentTranslation)
@@ -20038,6 +20074,109 @@ example : Rule60SwornTranslationPrimaFacieEffect
        courtAdmitsAlternativeTranslation := True } : Rule60DocumentTranslation) := by
   simp [Rule60SwornTranslationPrimaFacieEffect]
 
+
+
+/-! Rule 60(1) cross-rule proof: certification is not self-authenticating.
+    The sworn translator must satisfy Rule 59 and the document must use a
+    language pair inside that admission. The Rule 60(3) alternative is not
+    forced through Rule 59 when no sworn translation is used. -/
+
+example : Rule60TranslationWithRule59TranslatorCompliant
+    { documentProducedInProceedings := True
+      languageNotOfficialLanguageOfRepublic := True
+      translationAccompaniesDocument := True
+      swornTranslatorCertifiesCorrectness := True
+      swornTranslationProduced := True
+      swornTranslationPrimaFacieCorrect := True
+      swornTranslationAdmissibleUponProduction := True
+      noSwornTranslatorAvailable := False
+      interestsOfJusticeDoNotRequireSwornTranslation := False
+      expenseInconvenienceOrDelayGround := False
+      alternativeTranslatorCompetentToCourtSatisfaction := False
+      alternativeTranslatorCertifiesCorrectness := False
+      courtAdmitsAlternativeTranslation := False }
+    rule59ValidTranslatorFixture True := by
+  simp [Rule60TranslationWithRule59TranslatorCompliant,
+    Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule60TranslationWithRule59TranslatorCompliant
+    { documentProducedInProceedings := True
+      languageNotOfficialLanguageOfRepublic := True
+      translationAccompaniesDocument := True
+      swornTranslatorCertifiesCorrectness := True
+      swornTranslationProduced := True
+      swornTranslationPrimaFacieCorrect := True
+      swornTranslationAdmissibleUponProduction := True
+      noSwornTranslatorAvailable := False
+      interestsOfJusticeDoNotRequireSwornTranslation := False
+      expenseInconvenienceOrDelayGround := False
+      alternativeTranslatorCompetentToCourtSatisfaction := False
+      alternativeTranslatorCertifiesCorrectness := False
+      courtAdmitsAlternativeTranslation := False }
+    { rule59ValidTranslatorFixture with
+      admittedAndEnrolledByHighCourtDivision := False } True := by
+  simp [Rule60TranslationWithRule59TranslatorCompliant,
+    Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : ¬ Rule60TranslationWithRule59TranslatorCompliant
+    { documentProducedInProceedings := True
+      languageNotOfficialLanguageOfRepublic := True
+      translationAccompaniesDocument := True
+      swornTranslatorCertifiesCorrectness := True
+      swornTranslationProduced := True
+      swornTranslationPrimaFacieCorrect := True
+      swornTranslationAdmissibleUponProduction := True
+      noSwornTranslatorAvailable := False
+      interestsOfJusticeDoNotRequireSwornTranslation := False
+      expenseInconvenienceOrDelayGround := False
+      alternativeTranslatorCompetentToCourtSatisfaction := False
+      alternativeTranslatorCertifiesCorrectness := False
+      courtAdmitsAlternativeTranslation := False }
+    rule59ValidTranslatorFixture False := by
+  simp [Rule60TranslationWithRule59TranslatorCompliant,
+    Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule59AdmissionCompliant, rule59ValidTranslatorFixture]
+
+example : Rule60TranslationWithRule59TranslatorCompliant
+    { documentProducedInProceedings := True
+      languageNotOfficialLanguageOfRepublic := True
+      translationAccompaniesDocument := False
+      swornTranslatorCertifiesCorrectness := False
+      swornTranslationProduced := False
+      swornTranslationPrimaFacieCorrect := False
+      swornTranslationAdmissibleUponProduction := False
+      noSwornTranslatorAvailable := True
+      interestsOfJusticeDoNotRequireSwornTranslation := False
+      expenseInconvenienceOrDelayGround := False
+      alternativeTranslatorCompetentToCourtSatisfaction := True
+      alternativeTranslatorCertifiesCorrectness := True
+      courtAdmitsAlternativeTranslation := True }
+    { rule59ValidTranslatorFixture with
+      admittedAndEnrolledByHighCourtDivision := False } False := by
+  simp [Rule60TranslationWithRule59TranslatorCompliant,
+    Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted, Rule59AdmissionCompliant,
+    rule59ValidTranslatorFixture]
+
+example : ¬ Rule60TranslationCompliant
+    { documentProducedInProceedings := True
+      languageNotOfficialLanguageOfRepublic := True
+      translationAccompaniesDocument := True
+      swornTranslatorCertifiesCorrectness := True
+      swornTranslationProduced := False
+      swornTranslationPrimaFacieCorrect := False
+      swornTranslationAdmissibleUponProduction := False
+      noSwornTranslatorAvailable := False
+      interestsOfJusticeDoNotRequireSwornTranslation := False
+      expenseInconvenienceOrDelayGround := False
+      alternativeTranslatorCompetentToCourtSatisfaction := False
+      alternativeTranslatorCertifiesCorrectness := False
+      courtAdmitsAlternativeTranslation := False } := by
+  simp [Rule60TranslationCompliant, Rule60SwornTranslationRequired,
+    Rule60AlternativeTranslationPermitted]
+
 structure Rule61InterpreterUse where
   evidenceGivenInLanguageNotSufficientlyUnderstood : Prop
   interpreterCompetentInLanguagesConcerned : Prop
@@ -20080,6 +20219,27 @@ def Rule61InterpretationCostsCompliant (i : Rule61InterpreterUse) : Prop :=
 
 /-- A request on reasonable grounds creates an available inquiry power,
     not a mandatory inquiry event. -/
+/-- Integrates Rule 61(1)–(3): when evidence is not sufficiently
+    understood, interpretation service must actually be employed and the
+    interpreter must be competent and sworn. Any Rule 61(2) inquiry remains
+    discretionary, and costs follow the separate Rule 61(3) allocation. -/
+def Rule61InterpretationServiceCompliant
+    (i : Rule61InterpreterUse) : Prop :=
+  Rule61InterpreterRequired i ∧
+    (i.evidenceGivenInLanguageNotSufficientlyUnderstood →
+      i.interpretationServiceEmployed) ∧
+    Rule61CompetenceInquiryLawful i ∧
+    Rule61InterpretationCostsCompliant i
+
+theorem rule61_ununderstood_evidence_requires_employed_competent_sworn_interpreter
+    (i : Rule61InterpreterUse)
+    (h : Rule61InterpretationServiceCompliant i)
+    (hneeded : i.evidenceGivenInLanguageNotSufficientlyUnderstood) :
+    i.interpretationServiceEmployed ∧
+      i.interpreterCompetentInLanguagesConcerned ∧
+      i.interpreterSwornToInterpretFaithfully :=
+  ⟨h.2.1 hneeded, (h.1 hneeded).1, (h.1 hneeded).2⟩
+
 theorem rule61_reasonable_request_does_not_compel_inquiry :
     ∃ i : Rule61InterpreterUse,
       Rule61CompetenceInquiryPower i ∧
@@ -20194,6 +20354,109 @@ example : ¬ Rule61InterpretationCostsCompliant
        partyRepresentativeRequiresOfficialLanguageInterpretation := True
        requestingPartyPaysInterpretationCosts := False } : Rule61InterpreterUse) := by
   simp [Rule61InterpretationCostsCompliant]
+
+example : Rule61InterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := True
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := True
+      evidenceGivenInOfficialLanguage := False
+      interpretationCostsInCause := True
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := False
+      requestingPartyPaysInterpretationCosts := False } := by
+  simp [Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant]
+
+example : ¬ Rule61InterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := True
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := False
+      evidenceGivenInOfficialLanguage := False
+      interpretationCostsInCause := True
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := False
+      requestingPartyPaysInterpretationCosts := False } := by
+  simp [Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant]
+
+example : ¬ Rule61InterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := False
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := True
+      evidenceGivenInOfficialLanguage := False
+      interpretationCostsInCause := True
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := False
+      requestingPartyPaysInterpretationCosts := False } := by
+  simp [Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant]
+
+example : Rule61InterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := False
+      interpreterCompetentInLanguagesConcerned := False
+      interpreterSwornToInterpretFaithfully := False
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := False
+      evidenceGivenInOfficialLanguage := False
+      interpretationCostsInCause := False
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := False
+      requestingPartyPaysInterpretationCosts := False } := by
+  simp [Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant]
+
+example : Rule61InterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := True
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := True
+      evidenceGivenInOfficialLanguage := True
+      interpretationCostsInCause := False
+      courtOrdersDifferentCostsTreatment := False
+      partyRepresentativeRequiresOfficialLanguageInterpretation := True
+      requestingPartyPaysInterpretationCosts := True } := by
+  simp [Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant]
+
+example : Rule61InterpretationServiceCompliant
+    { evidenceGivenInLanguageNotSufficientlyUnderstood := True
+      interpreterCompetentInLanguagesConcerned := True
+      interpreterSwornToInterpretFaithfully := True
+      courtConsidersCompetenceOrIntegrityInquiryExpedient := False
+      partyRequestsCompetenceInquiryOnReasonableGrounds := False
+      courtSatisfiesItselfAsToCompetenceAndIntegrity := False
+      interpretationServiceEmployed := True
+      evidenceGivenInOfficialLanguage := True
+      interpretationCostsInCause := False
+      courtOrdersDifferentCostsTreatment := True
+      partyRepresentativeRequiresOfficialLanguageInterpretation := True
+      requestingPartyPaysInterpretationCosts := False } := by
+  simp [Rule61InterpretationServiceCompliant, Rule61InterpreterRequired,
+    Rule61CompetenceInquiryLawful, Rule61CompetenceInquiryPower,
+    Rule61InterpretationCostsCompliant]
+
 
 /-! ## Rules 49–52 — civil and criminal appellate procedure -/
 
