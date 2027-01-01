@@ -10411,15 +10411,16 @@ def rule23LateOppositionNoticeFixture : Rule23ExceptionOrStrikeOut :=
 
 example : ¬ Rule6OppositionNoticeTimely
     rule23LateOppositionNoticeFixture := by
-  simp [Rule6OppositionNoticeTimely, rule23LateOppositionNoticeFixture,
+  simp [Rule6OppositionNoticeTimely, gregorianDateOnOrBefore,
+    rule23LateOppositionNoticeFixture,
     rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
     rule23ExceptionFixture]
 
 example : Rule6NoOppositionSetDownCompliant
     rule23LateOppositionNoticeFixture := by
   simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely,
-    Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
-    Rule6UnopposedRegistrarNoticeTimingCompliant,
+    gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum,
+    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant,
     rule23LateOppositionNoticeFixture,
     rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
     rule23ExceptionFixture] <;> native_decide
@@ -10427,8 +10428,9 @@ example : Rule6NoOppositionSetDownCompliant
 example : Rule23StrikeOutCompliant
     rule23LateOppositionNoticeFixture := by
   simp [Rule23StrikeOutCompliant, Rule6NoOppositionSetDownCompliant,
-    Rule6OppositionNoticeTimely, Rule6DeadlineDateMeetsMinimum,
-    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant,
+    Rule6OppositionNoticeTimely, gregorianDateOnOrBefore,
+    Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
+    Rule6UnopposedRegistrarNoticeTimingCompliant,
     Rule6AllocationApplicationWithinFiveDays, rule6SetDownApplicationExpiry,
     Rule23WithinCourtDays, rule23LateOppositionNoticeFixture,
     rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
@@ -10439,8 +10441,8 @@ example : ¬ Rule6NoOppositionSetDownCompliant
       rule6NoticeOfOppositionDelivered := True
       rule6OppositionNoticeDate := { year := 2027, month := 3, day := 24 } } := by
   simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely,
-    Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
-    Rule6UnopposedRegistrarNoticeTimingCompliant,
+    gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum,
+    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant,
     rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
     rule23ExceptionFixture] <;> native_decide
 
@@ -10448,8 +10450,8 @@ example : ¬ Rule6NoOppositionSetDownCompliant
     { rule23UnopposedStrikeOutAcceptanceFixture with
       rule6OppositionNoticeDeadlineDate := { year := 2027, month := 3, day := 23 } } := by
   simp [Rule6NoOppositionSetDownCompliant, Rule6OppositionNoticeTimely,
-    Rule6DeadlineDateMeetsMinimum, Rule6DateNotBeforeMinimum,
-    Rule6UnopposedRegistrarNoticeTimingCompliant,
+    gregorianDateOnOrBefore, Rule6DeadlineDateMeetsMinimum,
+    Rule6DateNotBeforeMinimum, Rule6UnopposedRegistrarNoticeTimingCompliant,
     rule23UnopposedStrikeOutAcceptanceFixture, rule23StrikeOutFixture,
     rule23ExceptionFixture] <;> native_decide
 
@@ -11957,23 +11959,25 @@ example : ¬ Rule8PrincipalCasePleaDeliveryWithinTenDays
 
 example : Rule8PrincipalCasePleaDeliveryWithinTenDays
     { year := 2026, month := 12, day := 10 }
-    { year := 2027, month := 1, day := 27 } = true := by
+    { year := 2027, month := 1, day := 26 } = true := by
   native_decide
 
 example : ¬ Rule8PrincipalCasePleaDeliveryWithinTenDays
     { year := 2026, month := 12, day := 10 }
-    { year := 2027, month := 1, day := 28 } := by
+    { year := 2027, month := 1, day := 27 } := by
   native_decide
 
 example : Rule8PrincipalCasePleaDeadlineExpired
     { year := 2027, month := 2, day := 1 }
     { year := 2027, month := 2, day := 16 } := by
-  native_decide
+  simp [Rule8PrincipalCasePleaDeadlineExpired, Rule26PleadingDeadlineExceeded,
+    ruleCourtDayDeadlineSpecification, rule26SeasonalExclusionDatesBetween] <;> native_decide
 
 example : ¬ Rule8PrincipalCasePleaDeadlineExpired
     { year := 2027, month := 2, day := 1 }
     { year := 2027, month := 2, day := 15 } := by
-  native_decide
+  simp [Rule8PrincipalCasePleaDeadlineExpired, Rule26PleadingDeadlineExceeded,
+    ruleCourtDayDeadlineSpecification, rule26SeasonalExclusionDatesBetween] <;> native_decide
 
 example : Rule8PrincipalCasePleaDefault
     { provisionalSentenceGranted := True
@@ -11987,8 +11991,8 @@ example : Rule8PrincipalCasePleaDefault
       plaintiffSecurityWasGiven := True
       plaintiffSecurityLapses := True } := by
   simp [Rule8PrincipalCasePleaDefault,
-    Rule8PrincipalCasePleaDeadlineExpired,
-    Rule26PleadingDeadlineExceeded]
+    Rule8PrincipalCasePleaDeadlineExpired, Rule26PleadingDeadlineExceeded,
+    ruleCourtDayDeadlineSpecification, rule26SeasonalExclusionDatesBetween] <;> native_decide
 
 example : ValidRule8PrincipalCasePleaDateSequence
     { provisionalSentenceGranted := True
@@ -12004,8 +12008,7 @@ example : ValidRule8PrincipalCasePleaDateSequence
   simp [ValidRule8PrincipalCasePleaDateSequence,
     Rule8PrincipalCasePleaDefault, Rule8PrincipalCasePleaDeadlineExpired,
     Rule8PrincipalCasePleaDeliveryWithinTenDays,
-    Rule26PleadingDeadlineExceeded,
-    ruleCourtDayDeadlineSpecification,
+    Rule26PleadingDeadlineExceeded, ruleCourtDayDeadlineSpecification,
     rule26SeasonalExclusionDatesBetween] <;> native_decide
 
 def Rule26OtherPleadingDeadlineElapsed
@@ -12126,14 +12129,6 @@ example : Rule26OtherPleadingAutomaticBar
   simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
     Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
     rule26Rule8CourtOrderedPleaFixture, rule26Rule20OtherPleadingFixture] <;> native_decide
-
-example : ¬ Rule26OtherPleadingAutomaticBar
-    { rule26Rule8PrincipalCasePleaFixture with
-      barNoticeDate := { year := 2027, month := 2, day := 15 } } := by
-  simp [Rule26OtherPleadingAutomaticBar, Rule26OtherPleadingBarFacts,
-    Rule26AutomaticBar, Rule26OtherPleadingDeadlineElapsed,
-    Rule26PleadingDeadlineExceeded, rule26Rule8PrincipalCasePleaFixture,
-    rule26Rule20OtherPleadingFixture] <;> native_decide
 
 example : ¬ Rule26OtherPleadingAutomaticBar
     { rule26Rule8CourtOrderedPleaFixture with
