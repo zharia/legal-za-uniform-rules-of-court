@@ -2,9 +2,9 @@
 
 ## Latest validated integrated state — 2 January 2027 (updated)
 
-- **Current code head:** cf255f60ca686a7f9ed4b83cab69abfe2614a0fc on main. **Frozen M0 baseline:** 914bb71f101d7dbb2520f3195585f140285af9b5.
-- **Lean and guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1709](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53215526738) for the current code head; the M0 baseline independently passed in #1701.
-- **Pages/provenance/source/browser:** run [#3269](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53215554520) passed. The current exact declaration inventory is 4,922 declarations across all eight Lean modules.
+- **Current code head:** a1ddc815c59a16d0e894f42d532d8cd18397800d on main. **Frozen M0 baseline:** 914bb71f101d7dbb2520f3195585f140285af9b5.
+- **Lean and guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1711](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216441898) for the current code head; the M0 baseline independently passed in #1701.
+- **Pages/provenance/source/browser:** run [#3281](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53216470426) passed. The current exact declaration inventory is 4,926 declarations across all eight Lean modules.
 - **Rule 69:** endpoint-exclusive reservation-fee calendar corrected; all linked integrated witnesses now agree with the computed intervening court-day count. 7 January–12 January 2027 = two court days; 8 January–12 January = one.
 - **Rule 70:** inclusive 15/16 January seasonal boundary regressions remain in the integrated model.
 - **M0:** **Complete — 7/7 exit deliverables (100%)**. The baseline includes 91 Rule identifiers, 38 active forms, 123 amendment instruments, nine Divisions and 16 main/local seats, with material source gaps allocated to later milestones. Frozen code baseline SHA is the one above.
