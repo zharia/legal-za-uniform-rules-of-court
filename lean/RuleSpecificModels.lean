@@ -9795,8 +9795,9 @@ theorem rule22_court_override_requires_extinguishable_claim_and_postponement
     (p : Rule22PleaFacts)
     (h : Rule22CourtOverrideCompliant p)
     (horder : p.courtOrdersOtherwise) :
-    p.reconventionClaimWouldExtinguishPlaintiffClaim ∧ p.postponementRequested :=
-  (h horder).1
+    p.reconventionClaimWouldExtinguishPlaintiffClaim ∧ p.postponementRequested := by
+  rcases h horder with ⟨hextinguishes, hrequested, _⟩
+  exact ⟨hextinguishes, hrequested⟩
 
 theorem rule22_court_override_requires_interested_person_application
     (p : Rule22PleaFacts)
@@ -9816,8 +9817,9 @@ theorem rule22_other_order_requires_extinguishable_claim_and_postponement
     (p : Rule22PleaFacts)
     (h : Rule22OtherOrderCompliant p)
     (horder : p.courtMakesOtherOrder) :
-    p.reconventionClaimWouldExtinguishPlaintiffClaim ∧ p.postponementRequested :=
-  (h horder).1
+    p.reconventionClaimWouldExtinguishPlaintiffClaim ∧ p.postponementRequested := by
+  rcases h horder with ⟨hextinguishes, hrequested, _⟩
+  exact ⟨hextinguishes, hrequested⟩
 
 theorem rule22_other_order_requires_either_party_application
     (p : Rule22PleaFacts)
