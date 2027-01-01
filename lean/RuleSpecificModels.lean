@@ -2941,7 +2941,9 @@ theorem rule26_mediated_bar_requires_expired_underlying_clock_notice_and_late_de
       ¬ s.pleadingDeliveredWithinNoticePeriod := h
 
 example : ¬ Rule26MediatedAutomaticBar
-    { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
+    { underlyingDeadlineSpecification :=
+        ruleCourtDayDeadlineSpecification 20 1 15
+          "date plaintiff receives notice of intention to defend"
       underlyingDeadlineDays := 15
       pleadingTriggerDate := { year := 2027, month := 2, day := 1 }
       barNoticeDate := { year := 2027, month := 2, day := 23 }
@@ -2963,7 +2965,9 @@ example : ¬ Rule26MediatedAutomaticBar
     rule41AMediationClockSuspensionValid] <;> native_decide
 
 example : Rule26MediatedAutomaticBar
-    { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
+    { underlyingDeadlineSpecification :=
+        ruleCourtDayDeadlineSpecification 20 1 15
+          "date plaintiff receives notice of intention to defend"
       underlyingDeadlineDays := 15
       pleadingTriggerDate := { year := 2027, month := 2, day := 1 }
       barNoticeDate := { year := 2027, month := 2, day := 23 }
@@ -2985,7 +2989,9 @@ example : Rule26MediatedAutomaticBar
     rule41AMediationClockSuspensionValid] <;> native_decide
 
 example : ¬ Rule26MediatedAutomaticBar
-    { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
+    { underlyingDeadlineSpecification :=
+        ruleCourtDayDeadlineSpecification 20 1 15
+          "date plaintiff receives notice of intention to defend"
       underlyingDeadlineDays := 15
       pleadingTriggerDate := { year := 2027, month := 2, day := 1 }
       barNoticeDate := { year := 2027, month := 2, day := 25 }
@@ -3007,7 +3013,9 @@ example : ¬ Rule26MediatedAutomaticBar
     rule41AMediationClockSuspensionValid] <;> native_decide
 
 example : ¬ Rule26MediatedAutomaticBar
-    { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
+    { underlyingDeadlineSpecification :=
+        ruleCourtDayDeadlineSpecification 20 1 15
+          "date plaintiff receives notice of intention to defend"
       underlyingDeadlineDays := 15
       pleadingTriggerDate := { year := 2027, month := 2, day := 1 }
       barNoticeDate := { year := 2027, month := 2, day := 23 }
