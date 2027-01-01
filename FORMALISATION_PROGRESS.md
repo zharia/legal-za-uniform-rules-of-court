@@ -12,6 +12,14 @@ Added three Rule 70(9) regressions to the existing effective-word-count model: 2
 
 Code commit: c93c4f489a3d7579b41bcfd0a59bc21545bc9c76. Provenance line-map refresh: e84c525486623c92b6bd09a2a23ba5d45289f28c. Lean run #1704 passed the full eight-module build and unfinished-proof/axiom guard. Pages run #3251 passed the refreshed declaration line map, run #3252 passed the semantic register update, and run #3253 passed the Rule matrix and browser checks. Rule 70's remaining blockers are primary-source/version proof and unresolved historical tariff attribution, not absence of a Rule 70(1)–(9) model.
 
+## 2 January 2027 — Rule 26 pleading-deadline inventory and Rule 25(5) boundary
+
+The supplied Rules transcription has been scanned for pleading-delivery periods. The explicit clocks are now inventoried in the Rule 26 audit: Rule 8(11), Rule 20(1), Rule 22(1), Rule 23(1)(b), Rule 25(1), (4) and (5), with Rule 24(1)'s counterclaim delivered with the plea and therefore inheriting the Rule 22 route. Rule 21 further-particulars periods and Rule 23 notice/cure/set-down periods are distinguished as non-pleading periods. Rule 41A(4)(c)/(5)(b) is recorded as a suspension modifier, not a new deadline.
+
+Added direct Rule 25(5) ten/eleven-court-day boundary tests. Lean #1705 passed; Pages #3256 passed the refreshed 4,915-declaration provenance. The remaining Rule 26 cross-rule gap is date integration of Rule 41A mediation suspension with the affected underlying pleading clocks and the five-day Rule 26 notice; no intra-day conclusion convention is inferred.
+
+Code commit: 24624eee74d892e25225f6dec78e4ff2386642f1. Provenance refresh: b7ac72a3b97135a51604361e2c715df04d0f87cc.
+
 ## Latest validated code and documentation state — 2 January 2027
 
 - **Code head:** c93c4f489a3d7579b41bcfd0a59bc21545bc9c76.
