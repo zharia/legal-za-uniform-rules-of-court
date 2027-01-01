@@ -29290,12 +29290,28 @@ structure Rule19MediatedCalendarDay where
   calendarDay : Rule19CalendarDay
   deriving DecidableEq, Repr
 
-/-- Each supplied day must carry a valid Gregorian date and matching month/day
-    fields for the court-day and vacation calculation. -/
+/-- Derive weekday from the proleptic Gregorian ordinal; 1 January 0001
+    is Monday. This prevents a syntactically consecutive date list from
+    smuggling in an incorrect court-day classification. -/
+def Rule19WeekdayForOrdinal (ordinal : Nat) : Weekday :=
+  match ordinal % 7 with
+  | 0 => .monday
+  | 1 => .tuesday
+  | 2 => .wednesday
+  | 3 => .thursday
+  | 4 => .friday
+  | 5 => .saturday
+  | _ => .sunday
+
+/-- Each supplied day must carry a valid Gregorian date, matching month/day
+    fields, and the weekday implied by the date. -/
 def Rule19MediatedCalendarDayValid (d : Rule19MediatedCalendarDay) : Bool :=
-  validGregorianDate d.date &&
-    d.calendarDay.month == d.date.month &&
-    d.calendarDay.dayOfMonth == d.date.day
+  match gregorianOrdinal d.date with
+  | some ordinal =>
+      d.calendarDay.month == d.date.month &&
+        d.calendarDay.dayOfMonth == d.date.day &&
+        d.calendarDay.weekday == Rule19WeekdayForOrdinal ordinal
+  | none => false
 
 def Rule19MediatedCalendarDaysConsecutive :
     List Rule19MediatedCalendarDay → Bool
@@ -29863,15 +29879,21 @@ example : Rule19MediatedCalendarDayValid
         isPublicHoliday := false, month := 2, dayOfMonth := 29 } } = false := by
   native_decide
 
+example : Rule19MediatedCalendarDayValid
+    { date := { year := 2027, month := 2, day := 1 }
+      calendarDay := { weekday := .tuesday, isPublicHoliday := false,
+        month := 2, dayOfMonth := 1 } } = false := by
+  native_decide
+
 example : Rule19MediatedCalendarSequenceValid
     ([ { date := { year := 2026, month := 12, day := 31 }
-         calendarDay := { weekday := (rule17ExampleWeekday 0),
+         calendarDay := { weekday := .thursday,
            isPublicHoliday := false, month := 12, dayOfMonth := 31 } },
        { date := { year := 2027, month := 1, day := 1 }
-         calendarDay := { weekday := (rule17ExampleWeekday 1),
+         calendarDay := { weekday := .friday,
            isPublicHoliday := false, month := 1, dayOfMonth := 1 } },
        { date := { year := 2027, month := 1, day := 2 }
-         calendarDay := { weekday := (rule17ExampleWeekday 2),
+         calendarDay := { weekday := .saturday,
            isPublicHoliday := false, month := 1, dayOfMonth := 2 } } ]) = true := by
   native_decide
 
