@@ -21587,16 +21587,22 @@ example : ¬ Rule58NoticeAndAffidavitCompliant
 
 example : Rule58ClaimantDefaultRemedy
     { rule58InterpleaderFixture with
+      claimantNoticeAndAffidavitDulyDelivered := True
       claimantDeliversParticulars := False
-      claimantDeliversParticularsInTime := True
-      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
+      claimantDeliversParticularsInTime := False
+      claimantParticularsDeadlineExpired := True
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
+      barOperatesAsAgainstApplicant := True } := by
   simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
 
 example : ¬ Rule58ClaimantDefaultRemedy
     { rule58InterpleaderFixture with
       claimantNoticeAndAffidavitDulyDelivered := False
+      claimantDeliversParticulars := False
       claimantDeliversParticularsInTime := False
-      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
+      claimantParticularsDeadlineExpired := True
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
+      barOperatesAsAgainstApplicant := True } := by
   simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
 
 example : ¬ Rule58CourtPowersAndStay
