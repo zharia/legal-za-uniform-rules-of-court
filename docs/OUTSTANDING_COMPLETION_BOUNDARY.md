@@ -1,5 +1,16 @@
 # Current execution checkpoint and binding instructions — 1 January 2027
 
+## 1 January 2027 — Rules 22, 24 and 26 pleading correction batch
+
+- **Code:** commits `68afb462dab68b678deb44f7eba71d85a2308233`, `a885c89425b2e8b702b3ea9c8a69bdba06a57a60` and `07a636d94411a93fead3108a462542bbe3b6c785` on `main`.
+- **Rule 22:** conditional non-admission extent and necessary-denial-explanation requirements are modelled conditionally; the deemed-admission effect is separated from content compliance and follows the omission condition. The declaration-disposition ledger is distinguished from an assertion that every allegation must be answered.
+- **Rule 24:** additional-person joinder now uses the defendant's own entitlement to take action against the plaintiff and other person(s); repeated party names/descriptions are allowed, not prohibited, because the text says they need not be repeated. The four express joinder modes remain represented.
+- **Rule 26:** computed expiry feeds the other-pleading notice/bar route for selected Rule 20, Rule 22 and Rule 23 exception periods; the inclusive seasonal exclusion is applied to these underlying deadlines and the five-day notice period. The list is deliberately partial pending a whole-Rules pleading-deadline inventory.
+- **Evidence:** provenance refreshed to 4,639 declarations across eight modules (`8b2bd3f588bc63ea0dfa1cc217170474db6f132a`); the Rule 20–27 audit, semantic register and master matrix updated.
+- **Validation:** Lean run #1549 failed on a Rule 22 theorem projection. That proof was corrected in `07a636d94411a93fead3108a462542bbe3b6c785`; a passing build on the corrected head is not yet recorded. Do not treat this batch as validated until the full build and Pages provenance/source/browser checks pass.
+- **Open:** further Rule 20–27 boundary/countermodel coverage, complete Rule 26 deadline inventory, Gazette/current-version reconciliation, Rule 30/opaque cross-reference handling and independent practitioner review. No Rule or milestone is promoted from Partial.
+
+
 ## 1 January 2027 — Form 17/Form 26 Rule 27(3) condonation bridge batch
 
 Implementation commit 35c0a5e21b5c2780e3ccb2245a0cae30aa13b720 adds eight declarations. Form 17 late replies and Form 26 late opposition notices are connected to the Rule 27(3) condonation gateway. The route requires an actual court condonation, identified non-compliance and good cause; a late response is not treated as automatically cured. The positive fixture intentionally omits an application notice because Rule 27(3) does not import Rule 27(1)'s notice requirement. Negative fixtures reject condonation without good cause. This batch passed Lean #1537 and Pages #3126. The separate Rule 26 automatic-bar state is now integrated with Rule 27(2)/(3) in the later eight-declaration batch, validated in Lean #1543 and Pages #3144. Rule 27 and M5 remain Partial for their remaining term/order, source/version and independent-review work.
