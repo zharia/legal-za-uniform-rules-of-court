@@ -28016,7 +28016,7 @@ theorem rule41a_contract_binds_directed_consideration_to_authorised_actor_and_pr
     Rule41AMediationJudicialDirectionPermitted
       { authority := c.directionActor
         beforeJudgment := ¬ c.process.judgmentAlreadyGiven } :=
-  h.1 hdirection
+  h.2.1 hdirection
 
 theorem rule41a_integrated_contract_preserves_voluntary_referral
     (c : Rule41AMediationContract2025)
@@ -28109,7 +28109,7 @@ def Rule41AMediationCalendarCompliant
     (t : Rule41AMediationCalendarFacts) : Prop :=
   Rule41AMediationOutcomeMinuteWithinFiveDays t = true ∧
     t.jointOutcomeMinuteFiledWithRegistrar = true ∧
-    (t.mediationActuallyConcluded →
+    (t.mediationActuallyConcluded = true →
       t.completionNoticeGivenToRegistrarAndAllOtherParties = true) ∧
     (match t.extensionGrantedForGoodCause with
     | true =>
@@ -33033,7 +33033,10 @@ def rule47SecurityDefault : Rule47SecurityForCosts :=
     liabilityToGiveSecurityContested := False
     securityNotFurnishedWithinTenDaysOfDemandOrDecision := False
     otherPartyMayApplyOnNoticeForSecurityAndStay := False
+    otherPartyActuallyAppliesOnNoticeForSecurityAndStay := False
     courtMayOrderSecurityAndStayUntilCompliedWith := False
+    courtActuallyOrdersSecurityAndStay := False
+    proceedingsActuallyStayedUntilOrderCompliedWith := False
     securityNotGivenWithinReasonableTime := False
     courtMayDismissProceedingsStrikePleadingOrMakeOtherOrder := False
     registrarDirectsFormAmountAndManner := False
