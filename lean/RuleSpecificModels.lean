@@ -29351,6 +29351,8 @@ structure Rule19NoticeToDefend where
   stateOrExecutiveOfficeDefendantInOfficialCapacityOrState : Prop
   section24ExceptionApplies : Prop
   ordinaryNoticeCalendarDays : List Rule19CalendarDay
+  noticeMediatedCalendarDays : List Rule19MediatedCalendarDay
+  mediationSuspension : Rule41AMediationClockSuspension
   stateNoticePeriodCourtDays : Nat
   courtAuthorisesShorterStatePeriod : Prop
   fullResidentialOrBusinessAddressProvided : Prop
@@ -29381,11 +29383,142 @@ structure Rule19NoticeToDefend where
 def Rule19OrdinaryNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
   (n.summonsServed ∧ n.ordinaryCivilDefendant ∧ ¬ n.section24ExceptionApplies) →
     (n.noticeOfIntentionToDefendDelivered ∧ n.noticeDeliveredPersonallyOrThroughAttorney ∧
-      Rule19OrdinaryNoticeWithinTenDays n.ordinaryNoticeCalendarDays)
+      (if n.mediationSuspension.suspensionAppliesToThisParty then
+        Rule19OrdinaryNoticeWithinTenDaysWithMediation
+          n.noticeMediatedCalendarDays n.mediationSuspension = some true
+      else Rule19OrdinaryNoticeWithinTenDays n.ordinaryNoticeCalendarDays))
 
 def Rule19StateNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
   n.summonsServed ∧ n.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState →
     (20 ≤ n.stateNoticePeriodCourtDays ∨ n.courtAuthorisesShorterStatePeriod)
+
+def Rule19StateNoticePeriodElapsedWithMediation
+    (n : Rule19NoticeToDefend) : Option Nat :=
+  countRule19NoticeDaysWithMediation
+    n.noticeMediatedCalendarDays n.mediationSuspension
+
+def Rule19StateDefaultJudgmentTimingCompliant
+    (n : Rule19NoticeToDefend) : Prop :=
+  (n.summonsServed ∧ n.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState) →
+    ((20 ≤ n.stateNoticePeriodCourtDays ∨ n.courtAuthorisesShorterStatePeriod) ∧
+      ∃ elapsed,
+        Rule19StateNoticePeriodElapsedWithMediation n = some elapsed ∧
+        n.stateNoticePeriodCourtDays ≤ elapsed)
+
+def rule19MediatedNoticeFixture : Rule19NoticeToDefend where
+  summonsServed := True
+  ordinaryCivilDefendant := True
+  stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := False
+  section24ExceptionApplies := False
+  ordinaryNoticeCalendarDays := []
+  noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17
+  mediationSuspension := {
+    suspensionAppliesToThisParty := True
+    jointMinuteDate := { year := 2027, month := 2, day := 3 }
+    mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+    fullySuspendedDates := [
+      { year := 2027, month := 2, day := 3 },
+      { year := 2027, month := 2, day := 4 },
+      { year := 2027, month := 2, day := 5 }]
+    fullDateSetIsComplete := True }
+  stateNoticePeriodCourtDays := 20
+  courtAuthorisesShorterStatePeriod := False
+  fullResidentialOrBusinessAddressProvided := True
+  postalAddressProvided := True
+  registrarAddressWithinTwentyFiveKilometresProvided := True
+  registrarAddressNotPostOfficeBoxOrPosteRestante := True
+  emailAddressProvidedIfAvailable := True
+  facsimileAddressProvidedIfAvailable := True
+  defendantElectsAlternativeService := False
+  preferredAlternativeServiceMethodSpecified := False
+  defendantRequestsFaxOrEmailConsentInWriting := False
+  plaintiffConsentsInWritingToEmailOrFax := False
+  plaintiffRefusesOrFailsToConsent := False
+  defendantAppliesToCourtForConsent := False
+  courtGrantsAlternativeServiceConsent := False
+  courtConsentTermsJustAndAppropriate := False
+  noticeOfIntentionToDefendDelivered := True
+  noticeDeliveredPersonallyOrThroughAttorney := True
+  rightToObjectToJurisdictionOrIrregularityExists := False
+  jurisdictionOrIrregularityObjectionPreserved := False
+  personalServiceRequiredByCourtOrderOrPractice := False
+  personalServiceUsed := False
+  appointedAddressUsed := True
+  lateNoticeDeliveredBeforeDefaultJudgment := False
+  plaintiffAppliedForDefaultJudgmentBeforeLateNotice := False
+  plaintiffCostsOfLateNoticePayable := False
+
+
+example : Rule19OrdinaryNoticeCompliant rule19MediatedNoticeFixture := by
+  simp [Rule19OrdinaryNoticeCompliant,
+    Rule19OrdinaryNoticeWithinTenDaysWithMediation,
+    countRule19NoticeDaysWithMediation,
+    Rule19CountableCourtDayWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule19MediatedExampleCalendarWindow] <;> native_decide
+
+example : ¬ Rule19OrdinaryNoticeCompliant
+    { rule19MediatedNoticeFixture with
+      noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 18 } := by
+  simp [Rule19OrdinaryNoticeCompliant,
+    Rule19OrdinaryNoticeWithinTenDaysWithMediation,
+    countRule19NoticeDaysWithMediation,
+    Rule19CountableCourtDayWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule19MediatedExampleCalendarWindow] <;> native_decide
+
+example : Rule19StateDefaultJudgmentTimingCompliant
+    { rule19MediatedNoticeFixture with
+      ordinaryCivilDefendant := False
+      stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+      noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } := by
+  simp [Rule19StateDefaultJudgmentTimingCompliant,
+    Rule19StateNoticePeriodElapsedWithMediation,
+    countRule19NoticeDaysWithMediation,
+    Rule19CountableCourtDayWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule19MediatedExampleCalendarWindow] <;> native_decide
+
+example : ¬ Rule19StateDefaultJudgmentTimingCompliant
+    { rule19MediatedNoticeFixture with
+      ordinaryCivilDefendant := False
+      stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+      noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } := by
+  simp [Rule19StateDefaultJudgmentTimingCompliant,
+    Rule19StateNoticePeriodElapsedWithMediation,
+    countRule19NoticeDaysWithMediation,
+    Rule19CountableCourtDayWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule19MediatedExampleCalendarWindow] <;> native_decide
+
+example : Rule19StateDefaultJudgmentTimingCompliant
+    { rule19MediatedNoticeFixture with
+      ordinaryCivilDefendant := False
+      stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+      stateNoticePeriodCourtDays := 10
+      courtAuthorisesShorterStatePeriod := True
+      noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } := by
+  simp [Rule19StateDefaultJudgmentTimingCompliant,
+    Rule19StateNoticePeriodElapsedWithMediation,
+    countRule19NoticeDaysWithMediation,
+    Rule19CountableCourtDayWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule19MediatedExampleCalendarWindow] <;> native_decide
+
+example : ¬ Rule19OrdinaryNoticeCompliant
+    { rule19MediatedNoticeFixture with
+      mediationSuspension := {
+        suspensionAppliesToThisParty := True
+        jointMinuteDate := { year := 2027, month := 2, day := 3 }
+        mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+        fullySuspendedDates := [{ year := 2027, month := 2, day := 3 }]
+        fullDateSetIsComplete := False } } := by
+  simp [Rule19OrdinaryNoticeCompliant,
+    Rule19OrdinaryNoticeWithinTenDaysWithMediation,
+    countRule19NoticeDaysWithMediation,
+    Rule19CountableCourtDayWithMediation,
+    rule41AMediationClockSuspensionValid,
+    rule19MediatedExampleCalendarWindow] <;> native_decide
 
 def Rule19ServiceAddressCompliant (n : Rule19NoticeToDefend) : Prop :=
   n.fullResidentialOrBusinessAddressProvided ∧ n.postalAddressProvided ∧
