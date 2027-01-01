@@ -18395,7 +18395,7 @@ structure Rule45GarnisheeAttachment where
   garnisheeDoesNotDisputeDebt : Prop
   garnisheeDoesNotAppear : Prop
   courtMayOrderExecutionWithoutPriorWrit : Prop
-  garnisheeDisputesPartOnly : Prop
+  garnisheeDisputesLiability : Prop
   admittedPart : Prop
   courtMayOrderExecutionForAdmittedPart : Prop
   noPartAdmitted : Prop
@@ -18432,12 +18432,21 @@ def Rule45GarnisheeUncontestedExecutionPower (g : Rule45GarnisheeAttachment) : P
       g.courtMayOrderExecutionWithoutPriorWrit
 
 def Rule45GarnisheePartDisputeRemedy (g : Rule45GarnisheeAttachment) : Prop :=
-  (g.garnisheeDisputesPartOnly ∧ g.admittedPart) →
+  (g.garnisheeDisputesLiability ∧ g.admittedPart) →
     g.courtMayOrderExecutionForAdmittedPart
 
 def Rule45GarnisheeNoAdmissionRemedy (g : Rule45GarnisheeAttachment) : Prop :=
-  (g.garnisheeDisputesPartOnly ∧ g.noPartAdmitted) →
+  (g.garnisheeDisputesLiability ∧ g.noPartAdmitted) →
     g.courtMayOrderIssueTriedOrOtherJustOrder
+
+theorem rule45_garnishee_no_admitted_liability_requires_dispute_and_trial_or_just_order
+    (g : Rule45GarnisheeAttachment)
+    (h : Rule45GarnisheeNoAdmissionRemedy g)
+    (hdispute : g.garnisheeDisputesLiability)
+    (hnone : g.noPartAdmitted) :
+    g.courtMayOrderIssueTriedOrOtherJustOrder :=
+  h ⟨hdispute, hnone⟩
+
 
 def Rule45GarnisheeCostsWithinCourtDiscretion (g : Rule45GarnisheeAttachment) : Prop :=
   g.courtRetainsDiscretionOverApplicationAndRelatedCosts
@@ -18470,7 +18479,7 @@ def rule45GarnisheeDefault : Rule45GarnisheeAttachment :=
     garnisheeDoesNotDisputeDebt := False
     garnisheeDoesNotAppear := False
     courtMayOrderExecutionWithoutPriorWrit := False
-    garnisheeDisputesPartOnly := False
+    garnisheeDisputesLiability := False
     admittedPart := False
     courtMayOrderExecutionForAdmittedPart := False
     noPartAdmitted := False
@@ -18510,23 +18519,41 @@ theorem rule45_garnishee_no_dispute_or_nonappearance_enables_execution_power
 
 example : Rule45GarnisheePartDisputeRemedy
     ({ rule45GarnisheeDefault with
-       garnisheeDisputesPartOnly := True
+       garnisheeDisputesLiability := True
        admittedPart := True
        courtMayOrderExecutionForAdmittedPart := True } : Rule45GarnisheeAttachment) := by
   simp [Rule45GarnisheePartDisputeRemedy]
 
 example : ¬ Rule45GarnisheePartDisputeRemedy
     ({ rule45GarnisheeDefault with
-       garnisheeDisputesPartOnly := True
+       garnisheeDisputesLiability := True
        admittedPart := True
        courtMayOrderExecutionForAdmittedPart := False } : Rule45GarnisheeAttachment) := by
   simp [Rule45GarnisheePartDisputeRemedy]
 
 example : Rule45GarnisheeNoAdmissionRemedy
     ({ rule45GarnisheeDefault with
-       garnisheeDisputesPartOnly := True
+       garnisheeDisputesLiability := True
        noPartAdmitted := True
        courtMayOrderIssueTriedOrOtherJustOrder := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeNoAdmissionRemedy]
+
+/-- The no-admission route also covers a garnishee who disputes the whole
+    debt; it is not confined to a dispute about only part of the debt. -/
+example : Rule45GarnisheeNoAdmissionRemedy
+    ({ rule45GarnisheeDefault with
+       garnisheeDisputesLiability := True
+       admittedPart := False
+       noPartAdmitted := True
+       courtMayOrderIssueTriedOrOtherJustOrder := True } : Rule45GarnisheeAttachment) := by
+  simp [Rule45GarnisheeNoAdmissionRemedy]
+
+example : ¬ Rule45GarnisheeNoAdmissionRemedy
+    ({ rule45GarnisheeDefault with
+       garnisheeDisputesLiability := True
+       admittedPart := False
+       noPartAdmitted := True
+       courtMayOrderIssueTriedOrOtherJustOrder := False } : Rule45GarnisheeAttachment) := by
   simp [Rule45GarnisheeNoAdmissionRemedy]
 
 example : Rule45GarnisheeCostsWithinCourtDiscretion
