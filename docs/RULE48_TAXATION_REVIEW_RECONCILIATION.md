@@ -44,3 +44,10 @@ The supplied consolidation records earlier amendments by GN R.235/1966, GN R.200
 
 - Seven-module Lean build and unfinished-proof/axiom guard passed (19 Lake jobs): [workflow #50531817075](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50531817075). The only warning is the pre-existing unused `hrefused` binder at `RuleSpecificModels.lean:6772`.
 - Pages JavaScript, Rule/Form index, navigation, public-guide, legal-source consistency, exact 3,017-declaration provenance and Chromium desktop/mobile acceptance passed: [workflow #50532041138](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/50532041138).
+
+
+## 1 January 2027 — Rule 1 date-linked timeline
+
+The Rule 48 date model is now joined into a single executable timeline. It uses the existing Rule 1 court-day deadline specifications and checks actual Gregorian dates for the 15-court-day review notice after allocatur; 20-court-day stated case after notice; optional 15-court-day written submissions after receipt; conditional 20-court-day taxing-master report after receiving submissions; optional 10-court-day further submissions after report receipt; and, where the judge requests further information, circulation to the judge and parties plus an optional 10-court-day party response. The contract rejects a late notice, late stated case, late report, late further submissions, late response to further information and a further-information delivery missing one recipient. Positive witnesses preserve the no-submissions route and the full optional stages.
+
+**Implementation:** \`Rule48DeadlineTimeline\`, \`Rule48DeadlineTimelineCompliant\` and the \`rule48DeadlineWindowSatisfied\` date predicate in \`lean/RuleSpecificModels.lean\`, committed in \`1949857005d968a7cf86489464c495f43618317b\`. Rule 48 remains **Partial**; the timeline does not close all cross-event permutations, historic Gazette page proof, Rule 70 interaction, or independent review.

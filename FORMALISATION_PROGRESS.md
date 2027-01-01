@@ -4992,3 +4992,16 @@ The integrated eight-module Lean build and unfinished-proof/axiom guard **passed
 - The provenance register has been regenerated against all eight modules: **4,825 declarations / 4,823 unique declaration keys / 414 module/section groups / 413 source-linked groups**. This includes all 63 previously omitted declarations, removes three obsolete declaration names and refreshes all stale line references. The inventory now has no missing or extra declarations, no multiplicity mismatch and no line mismatch.
 
 **Validation:** the full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1653](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53185692339) for the exact code head above. The refreshed Pages/provenance/legal-source/browser acceptance pipeline remains pending against this documentation commit. Rules 41, 41A, 42, 43, 45, 46A, 47 and 47A remain **Partial**; compilation and inventory consistency do not close amendment/source proof, every exception/remedy or independent practitioner review.
+
+
+## Rule 48 / Rule 49 date-integrated appeal and review batch — 1 January 2027
+
+**Code head:** \`1949857005d968a7cf86489464c495f43618317b\`.
+
+- Rule 48: introduced one actual-date timeline for the 15-court-day review notice, 20-court-day stated case, optional 15-court-day party submissions, conditional 20-court-day taxing-master report, optional 10-court-day further submissions, and optional 10-court-day further-information response. The timeline joins each period to its own receipt/notice trigger and checks delivery to both the judge and parties when further information is requested.
+- Rule 48 regressions: full no-submissions path; positive complete submissions/report/further-submissions path; positive further-information route; negative late review notice, late stated case, late report, late further submission, late further-information response and missing party delivery.
+- Rule 49: date bridge binds actual Gregorian dates to the Rule49(2) 20-court-day notice after leave and Rule49(3) 10-court-day cross-appeal notice. Positive last-day witnesses and one-day-late negative witnesses exercise each. A separate positive branch preserves the good-cause extension route and no-cross-appeal state.
+- Added ten declarations. The full eight-module inventory target is **4,835 declarations / 4,833 unique declaration keys / 415 provenance groups / 414 source-linked groups**. No old declaration line references shifted because the new code is appended at the module end.
+- Rules 48 and 49 remain **Partial**. Still open: full event/receipt permutations and year/holiday boundaries; actual date of the court-authorised extension; GN R.2642 page-image proof; historic amendment/version, Rule70/Rule27 interactions within the admitted source corpus; independent practitioner review.
+
+**Validation:** full eight-module Lean run #1655 is pending for this exact code head. The Pages/provenance pipeline must be rerun against the updated 4,835-entry declaration inventory and documentation.

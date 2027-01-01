@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 1 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4825 declarations across 414 module/section groups; 413 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4835 declarations across 415 module/section groups; 414 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -6531,3 +6531,21 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - theorem rule43_nondefault_respondent_requires_ten_day_hearing_notice (L16420)
 
 **Proof boundary:** the typed route distinguishes the enumerated ground, affected-party application notice, universal proposed-order notice and actual judicial decision. Mero motu action does not waive the proposed-order notice requirement. Positive/negative witnesses test application and notice routes. Full remedy interactions, every exception, operative-version/source-image proof and independent practitioner review remain open.
+
+
+
+### lean/RuleSpecificModels.lean — Rule 48(1), (3), (5), (6)(b) and Rule 49(2)–(3) — date-linked review and appeal notices
+**Rule/source references:** [Rule 48, supplied source text lines 4723–4795](../Uniform-Rules-of-Court.md#L4723-L4795); [Rule 49, supplied source text lines 4796–4985](../Uniform-Rules-of-Court.md#L4796-L4985).
+**Declarations:** 10
+- def rule48FurtherInformationSubmissionDeadlineSpecification (L43450)
+- def rule48DeadlineWindowSatisfied (L43454)
+- structure Rule48DeadlineTimeline (L43463)
+- def Rule48DeadlineTimelineCompliant (L43480)
+- def rule48DeadlineTimelineValidFixture (L43529)
+- def rule49AppealNoticeDeadlineSpecification (L43643)
+- def rule49CrossAppealNoticeDeadlineSpecification (L43647)
+- structure Rule49NoticeDateTimeline2026 (L43651)
+- def Rule49NoticeDateContractCompliant (L43657)
+- def rule49NoticeAndCrossAppealValidFixture (L43672)
+
+**Proof boundary:** Rule 48's date contract joins the existing Rule 1 court-day deadline specifications for the 15-day review notice, 20-day stated case, optional 15-day submissions, conditional 20-day report, optional 10-day further submissions and optional 10-day response to further information. The timeline rejects omitted or misordered trigger events and late stages; it preserves the optionality of party submissions and the further-information response. Rule 49(2)–(3) now binds the 20-court-day notice of appeal and 10-court-day cross-appeal notice to actual Gregorian dates, including on-time, one-day-late and good-cause-extension witnesses. These tests validate the specified calendar paths only; Rule 48/49 remain Partial pending every branch, historical source/version, exceptions, remedies and independent review.

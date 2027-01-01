@@ -219,3 +219,12 @@ The supplied Rule 49(1)(c) text states that, where the court declares that reaso
 The date-level model uses Rule 1's default court-day unit and tests: (i) no request is a valid state even when the court has made the declaration; (ii) an actual request on the tenth court day is valid; (iii) an eleventh-court-day request is invalid absent condonation; and (iv) a late request is accepted where Rule 27(3) condonation is recorded. The model does not treat condonation as automatic enlargement of the Rule 49 period.
 
 **Implementation:** `lean/RuleSpecificModels.lean`, `ValidRule49ReasonsRequest2026`, `Rule49ReasonsRequestDateTimeline` and associated regressions. Initial CI failures from declaration ordering and nested fixture syntax were repaired; initial builds exposed helper-order and nested-fixture syntax defects; both were repaired. Provenance was regenerated to 4,151 declarations in commit `9223bf6ee9c300a32a772316ae45281d6e034d01`. Corrected Lean #1436 passed in run #53003688753; Pages/provenance/source/browser validation passed in run #53003725100.
+
+
+## 1 January 2027 — Rule 49(2)–(3) notice-date integration
+
+The numeric notice-period model is now connected to actual Gregorian dates and Rule 1 court-day counting. Rule 49(2)'s 20-court-day notice of appeal is counted from the date leave is granted; Rule 49(3)'s 10-court-day cross-appeal notice is counted from delivery of the notice of appeal. Positive witnesses cover both deadlines on the last permitted day; negative witnesses reject the next day for each route; a separate positive case retains the good-cause extension alternative without fabricating a late notice date. A case with no cross-appeal must not supply a cross-appeal date.
+
+**Implementation:** \`Rule49NoticeDateTimeline2026\`, \`Rule49NoticeDateContractCompliant\` and the \`rule49AppealNoticeDeadlineSpecification\` / \`rule49CrossAppealNoticeDeadlineSpecification\` declarations in \`lean/RuleSpecificModels.lean\`, committed in \`1949857005d968a7cf86489464c495f43618317b\`.
+
+**Remaining:** add year-boundary and public-holiday date pairs, bind extension deadlines to the actual court-authorised extension date rather than only a good-cause proposition, complete the GN R.2642/1987 page-image proof, and finish the admitted-source Rule 27 interaction and independent practitioner review. Rule 49 remains **Partial**.
