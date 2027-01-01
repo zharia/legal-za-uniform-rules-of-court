@@ -44254,6 +44254,140 @@ example : ¬ Rule49RecordLapseDateTimelineCompliant2026
 
 
 
+
+
+
+/-! Rule 49(7)(a), (d): join the accepted-record route, forty-court-day
+    application threshold and actual date sequence into one contract. -/
+
+structure Rule49RecordDeliveryIntegratedTimeline2026 where
+  timing : Rule49RecordDeliveryTimingFacts2026
+  dates : Rule49RecordLapseDateTimeline2026
+
+def Rule49RecordDeliveryIntegratedTimelineCompliant2026
+    (r : Rule49RecordDeliveryIntegratedTimeline2026) : Prop :=
+  Rule49RecordDeliveryTimingCompliant2026 r.timing ∧
+  Rule49RecordLapseDateTimelineCompliant2026 r.dates = true ∧
+  r.timing.hearingDateApplicationAcceptedByRegistrar ∧
+  (r.timing.otherPartyAppliesForOrderThatHearingApplicationLapsed ↔
+    r.dates.otherPartyLapseApplicationDate.isSome) ∧
+  (r.timing.courtOrdersHearingApplicationLapsed ↔
+    r.dates.courtOrdersHearingApplicationLapsed = true) ∧
+  (r.timing.recordCopiesReadyAtApplication →
+    (r.dates.recordCopiesFiledDate =
+        some r.dates.registrarAcceptedHearingDateApplication ∧
+      r.dates.recordCopiesServedDate =
+        some r.dates.registrarAcceptedHearingDateApplication)) ∧
+  (match rule49RecordLapseDeadlineExpiry
+      r.dates.registrarAcceptedHearingDateApplication with
+    | none => False
+    | some expiryDate =>
+        (r.timing.recordCopiesFiledWithinFortyDays ↔
+          match r.dates.recordCopiesFiledDate with
+          | some filedDate => gregorianDateOnOrBefore filedDate expiryDate = true
+          | none => False) ∧
+        (r.timing.recordCopiesServedWithinFortyDays ↔
+          match r.dates.recordCopiesServedDate with
+          | some servedDate => gregorianDateOnOrBefore servedDate expiryDate = true
+          | none => False)) ∧
+  (match r.dates.otherPartyLapseApplicationDate with
+    | none => True
+    | some applicationDate =>
+        countSouthAfricanDeadlineDays
+          rule49RecordLapseDeadlineSpecification
+          r.dates.registrarAcceptedHearingDateApplication applicationDate =
+          some r.timing.elapsedCourtDaysSinceRegistrarAcceptedApplication)
+
+example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
+    { timing :=
+        { rule49RecordDeliveryTimingValidFixture2026 with
+          elapsedCourtDaysSinceRegistrarAcceptedApplication := 42
+          recordCopiesFiledWithinFortyDays := False
+          recordCopiesServedWithinFortyDays := False }
+      dates :=
+        { registrarAcceptedHearingDateApplication :=
+            { year := 2026, month := 2, day := 2 }
+          recordCopiesFiledDate := none
+          recordCopiesServedDate := none
+          otherPartyLapseApplicationDate :=
+            some { year := 2026, month := 4, day := 1 }
+          courtOrderDate := some { year := 2026, month := 4, day := 2 }
+          courtOrdersHearingApplicationLapsed := true } } := by
+  native_decide
+
+example : Rule49RecordDeliveryIntegratedTimelineCompliant2026
+    { timing :=
+        { rule49RecordDeliveryTimingValidFixture2026 with
+          elapsedCourtDaysSinceRegistrarAcceptedApplication := 0
+          recordCopiesFiledWithinFortyDays := True
+          recordCopiesServedWithinFortyDays := True
+          otherPartyAppliesForOrderThatHearingApplicationLapsed := False
+          courtOrdersHearingApplicationLapsed := False }
+      dates :=
+        { registrarAcceptedHearingDateApplication :=
+            { year := 2026, month := 2, day := 2 }
+          recordCopiesFiledDate := some { year := 2026, month := 3, day := 30 }
+          recordCopiesServedDate := some { year := 2026, month := 3, day := 30 }
+          otherPartyLapseApplicationDate := none
+          courtOrderDate := none
+          courtOrdersHearingApplicationLapsed := false } } := by
+  native_decide
+
+example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
+    { timing :=
+        { rule49RecordDeliveryTimingValidFixture2026 with
+          elapsedCourtDaysSinceRegistrarAcceptedApplication := 41 }
+      dates :=
+        { registrarAcceptedHearingDateApplication :=
+            { year := 2026, month := 2, day := 2 }
+          recordCopiesFiledDate := none
+          recordCopiesServedDate := none
+          otherPartyLapseApplicationDate :=
+            some { year := 2026, month := 4, day := 1 }
+          courtOrderDate := some { year := 2026, month := 4, day := 2 }
+          courtOrdersHearingApplicationLapsed := true } } := by
+  native_decide
+
+example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
+    { timing :=
+        { rule49RecordDeliveryTimingValidFixture2026 with
+          elapsedCourtDaysSinceRegistrarAcceptedApplication := 0
+          recordCopiesFiledWithinFortyDays := True
+          recordCopiesServedWithinFortyDays := True
+          otherPartyAppliesForOrderThatHearingApplicationLapsed := False
+          courtOrdersHearingApplicationLapsed := False }
+      dates :=
+        { registrarAcceptedHearingDateApplication :=
+            { year := 2026, month := 2, day := 2 }
+          recordCopiesFiledDate := some { year := 2026, month := 3, day := 31 }
+          recordCopiesServedDate := some { year := 2026, month := 3, day := 31 }
+          otherPartyLapseApplicationDate := none
+          courtOrderDate := none
+          courtOrdersHearingApplicationLapsed := false } } := by
+  native_decide
+
+example : ¬ Rule49RecordDeliveryIntegratedTimelineCompliant2026
+    { timing :=
+        { rule49RecordDeliveryTimingValidFixture2026 with
+          recordCopiesReadyAtApplication := True
+          threeCopiesFiledAtApplication := True
+          twoCopiesServedAtApplication := True
+          registrarAcceptsApplicationWithoutRecordCopies := False
+          elapsedCourtDaysSinceRegistrarAcceptedApplication := 0
+          recordCopiesFiledWithinFortyDays := True
+          recordCopiesServedWithinFortyDays := True
+          otherPartyAppliesForOrderThatHearingApplicationLapsed := False
+          courtOrdersHearingApplicationLapsed := False }
+      dates :=
+        { registrarAcceptedHearingDateApplication :=
+            { year := 2026, month := 2, day := 2 }
+          recordCopiesFiledDate := some { year := 2026, month := 3, day := 30 }
+          recordCopiesServedDate := some { year := 2026, month := 3, day := 30 }
+          otherPartyLapseApplicationDate := none
+          courtOrderDate := none
+          courtOrdersHearingApplicationLapsed := false } } := by
+  native_decide
+
 /-! Rule 50(5), (7)(a), (7)(d) and (9): date-linked hearing preparation.
     The registrar's minimum hearing lead, written set-down notice, simultaneous
     registrar record lodging, respondent service and the two heads deadlines
