@@ -8721,7 +8721,7 @@ structure Rule22PleaFacts where
   anyMaterialFactsNotAdmitted : Prop
   unadmittedFactsIdentifiedAndExtentSpecified : Prop
   defendantMaterialFactsClearlyAndConciselyStated : Prop
-  everyAllegationAdmittedOrDeniedOrNotAdmitted : Prop
+  everyMaterialAllegationHasRecordedDisposition : Prop
   materialAllegationsOmittedFromPlea : Prop
   factsNotAdmittedOrDeniedDeemedAdmitted : Prop
   explanationOrQualificationOfDenialNecessary : Prop
@@ -8747,7 +8747,7 @@ def Rule22PleaDue (p : Rule22PleaFacts) : Prop :=
 
 def Rule22PleaContentCompliant (p : Rule22PleaFacts) : Prop :=
   p.pleaDelivered →
-    (p.everyAllegationAdmittedOrDeniedOrNotAdmitted ∧
+    (p.everyMaterialAllegationHasRecordedDisposition ∧
       (p.materialFactsAdmittedOrDeniedOrConfessedAndAvoided ∨
         p.anyMaterialFactsNotAdmitted) ∧
       (¬ p.anyMaterialFactsNotAdmitted ∨
@@ -8809,7 +8809,7 @@ def rule22PleaContentFixture : Rule22PleaFacts where
   anyMaterialFactsNotAdmitted := False
   unadmittedFactsIdentifiedAndExtentSpecified := False
   defendantMaterialFactsClearlyAndConciselyStated := True
-  everyAllegationAdmittedOrDeniedOrNotAdmitted := True
+  everyMaterialAllegationHasRecordedDisposition := True
   materialAllegationsOmittedFromPlea := False
   factsNotAdmittedOrDeniedDeemedAdmitted := False
   explanationOrQualificationOfDenialNecessary := False
@@ -9585,7 +9585,7 @@ structure Rule24ReconventionClaim where
   plaintiffRefusesLaterDelivery : Prop
   courtAllowsLaterDelivery : Prop
   separatelyDocumentedOrClearlyHeaded : Prop
-  partyNamesOrDescriptionsNotRepeated : Prop
+  partyNamesOrDescriptionsRepeated : Prop
   courtLeaveToJoinOtherPersons : Prop
   defendantEntitledToTakeActionAgainstOtherPersonsAndPlaintiff : Prop
   joinderMode : Rule24JoinderMode
@@ -9601,8 +9601,10 @@ def Rule24DeliveryPermitted (r : Rule24ReconventionClaim) : Prop :=
   r.deliveredWithPlea ∨ r.plaintiffAgreesToLaterDelivery ∨
     (r.plaintiffRefusesLaterDelivery ∧ r.courtAllowsLaterDelivery)
 
+/-- Rule 24(1) permits the claim in reconvention to omit repeated party
+    names/descriptions; it does not prohibit their repetition. -/
 def Rule24DocumentFormatCompliant (r : Rule24ReconventionClaim) : Prop :=
-  r.separatelyDocumentedOrClearlyHeaded ∧ r.partyNamesOrDescriptionsNotRepeated
+  r.separatelyDocumentedOrClearlyHeaded
 
 def Rule24TitleCompliant (r : Rule24ReconventionClaim) : Prop :=
   r.otherPersonsJoinedWithPlaintiff →
@@ -9628,7 +9630,7 @@ def rule24ReconventionFixture : Rule24ReconventionClaim where
   plaintiffRefusesLaterDelivery := False
   courtAllowsLaterDelivery := False
   separatelyDocumentedOrClearlyHeaded := True
-  partyNamesOrDescriptionsNotRepeated := True
+  partyNamesOrDescriptionsRepeated := True
   courtLeaveToJoinOtherPersons := True
   defendantEntitledToTakeActionAgainstOtherPersonsAndPlaintiff := True
   joinderMode := .jointly
@@ -9747,9 +9749,9 @@ example : ¬ Rule24ReconventionCompliant
   simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
     Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
 
-example : ¬ Rule24ReconventionCompliant
+example : Rule24ReconventionCompliant
     { rule24ReconventionFixture with
-      partyNamesOrDescriptionsNotRepeated := False } := by
+      partyNamesOrDescriptionsRepeated := True } := by
   simp [Rule24ReconventionCompliant, Rule24DeliveryPermitted,
     Rule24DocumentFormatCompliant, Rule24TitleCompliant, rule24ReconventionFixture]
 
@@ -9781,10 +9783,10 @@ theorem rule24_reconvention_requires_rules18_and20_particulars
     (h : Rule24ReconventionCompliant r) :
     r.claimMaterialFactsComplyWithRules18And20 := h.2.1
 
-theorem rule24_document_must_be_separate_or_headed_without_repeating_parties
+theorem rule24_document_must_be_separate_or_clearly_headed
     (r : Rule24ReconventionClaim)
     (h : Rule24ReconventionCompliant r) :
-    r.separatelyDocumentedOrClearlyHeaded ∧ r.partyNamesOrDescriptionsNotRepeated :=
+    r.separatelyDocumentedOrClearlyHeaded :=
   h.2.2.2.1
 
 theorem rule24_joining_other_persons_requires_leave
