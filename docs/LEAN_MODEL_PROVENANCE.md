@@ -4559,7 +4559,18 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule19LateNoticeEvent (L29654)
 - def Rule19LateNoticeEventValid (L29661)
 - def Rule19LateNoticeCostsEntitled (L29665)
-**Proof boundary:** models the Rule 19(1) section 24 opaque exception, executable 10-court-day clock excluding the inclusive 16 December–15 January vacation, defendant/attorney delivery, 20-court-day State minimum and shorter-period authorisation, service address/contact requirements, personal-service override, alternative-service election, defendant-requested written fax/e-mail consent, refusal/failure and discretionary court-consent route on just terms, non-waiver, and late-notice costs. Rule 41A mediation suspension is composed with the ordinary 10-day and State 20-day notice clocks through an explicit list of fully suspended dates; incomplete date evidence returns no result. Official-capacity category detail, 25-km calculation, field-level negatives and historical/source-version proof remain open.
+- def Rule19MediatedCalendarDayValid (L29295)
+- def Rule19MediatedCalendarDaysConsecutive (L29300)
+- def Rule19MediatedCalendarSequenceValid (L29312)
+- inductive Rule19StateDefendantKind (L29422)
+- structure Rule19StateDefendantClassification (L29432)
+- def Rule19StateDefendantCovered (L29437)
+- structure Rule19ServiceAddressEvidence (L29584)
+- def Rule19ServiceAddressEvidenceValid (L29595)
+- structure Rule19LateNoticeEvent (L29654)
+- def Rule19LateNoticeEventValid (L29661)
+- def Rule19LateNoticeCostsEntitled (L29665)
+**Proof boundary:** models the Rule 19(1) section 24 opaque exception, executable 10-court-day clock excluding the inclusive 16 December–15 January vacation, defendant/attorney delivery, 20-court-day State minimum and shorter-period authorisation, service address/contact requirements, personal-service override, alternative-service election, defendant-requested written fax/e-mail consent, refusal/failure and discretionary court-consent route on just terms, non-waiver, and late-notice costs. Rule 41A mediation suspension is composed with the ordinary 10-day and State default-judgment clocks through a complete party-specific list of fully suspended dates; date continuity/validity is checked and incomplete evidence returns no result. State defendant categories are enumerated with official-capacity conditions; service-address availability and late-notice timing/cost events have field-level validators. The 25-km distance remains supplied evidence rather than geospatial calculation; source/version proof and independent review remain open.
 
 ### lean/RuleSpecificModels.lean — Rule 38A — semantic procedure model
 **Rule/source references:** [Rule 38A, source transcription lines 3384–3429](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L3384-L3429).
