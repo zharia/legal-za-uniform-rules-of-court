@@ -53,8 +53,8 @@ conversion and are linked to their Gazette source in the amendment register.
 | 33 | Special cases and adjudication upon points of law | 2354 | Partial Rule33 model: agreed special-case and separate-question routes; explicit selected trial/opposed-application set-down convenience check; court directions and optional document/inference powers |
 | 34 | Offer to settle | 2398 | Partial Rule34 model: written offers/tenders, notice/acceptance/performance, costs and confidentiality safeguards; Rule 34(14) explicitly bridges motion, reconvention and Rule13 third-party contexts to the shared safeguard contract |
 | 34A | Interim payments | 2491 | Partial Rule34A interim-payment model |
-| 35 | Discovery, inspection and production of documents | 2556 | Partial model |
-| 36 | Inspections, examinations and expert testimony | 2725 | Partial Rule36 examination and expert evidence model |
+| 35 | Discovery, inspection and production of documents | 2556 | Partial Rule35 model: discovery and inspection routes; Rule 35(7) now requires an initial default and an application before a compliance order, and continued default after the order before dismissal or strike-out |
+| 36 | Inspections, examinations and expert testimony | 2725 | Partial Rule36 model: examination and expert evidence; expenses now model mobility/attendant triggers, actual lost remuneration with Ministerial daily cap and costs-in-the-cause unless court directs otherwise |
 | 37 | Pre-trial conference | 2907 | Expanded partial model: discovery after trial notice, conference timetable/minutes, judicial conference, costs/fees, deviation and pre-trial direction amendment; positive/negative witnesses now test that a direction is amended only before commencement of trial |
 | 37A | Judicial case management | 3021 | Expanded partial lifecycle: designation, registrar compliance, trial-readiness certification, conference agenda/minutes, judicial outcomes, records, judge separation and costs |
 | 37B | Administrative archiving | 3220 | Refined partial model: 24-month trigger, 30-day notice, extension bar, mandatory archive absent extension, judge timetable and Rule 37A referral |

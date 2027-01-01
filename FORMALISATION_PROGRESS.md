@@ -2,10 +2,10 @@
 
 ## Latest validated integrated batch — 1 January 2027
 
-- **Code head:** `b1f42a38f55b3027f03bc8189099ecc7d646d669`.
-- **Lean/guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1610](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53146741422).
+- **Code head:** `289c2a70c31789c34b823836506b1056ba483285`.
+- **Lean/guard:** full eight-module build and unfinished-proof/axiom guard passed in [run #1611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53147605101).
 - **Cross-rule work:** Rule 6(5)(c) now distinguishes timely opposition by the stated deadline and feeds the Rule 23 no-opposition branch; Rule 8(11) uses the inclusive Rule 26 seasonal pleading exclusion, with 26 January 2027 accepted and 27 January rejected for the tested 10 December 2026 notice; Rule 26 has an explicit court-ordered Rule 8(8) plea route; Rule 21 legacy definitions are compatibility aliases to the canonical date-based model and have further application/costs countermodels; Rule 20 has positive distinct-claim and non-trigger witnesses.
-- **Provenance:** exact inventory of 4,716 declarations across eight modules and 410 module/section groups, 409 with explicit Rule/Gazette/document source links, regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`.
+- **Provenance:** exact inventory of 4,722 declarations across eight modules and 412 module/section groups, 411 with explicit Rule/Gazette/document source links, regenerated in commit `34950b082401891daecf501de1f5b4b54b04e7fc`.
 - **Documentation:** Rule 6, Rule 21, Rule 23, Rules 20–27, Rule 26, the semantic register and master matrix have been refreshed in follow-on commits. Pages run #3215 reached the declaration-provenance gate but failed on a stale line reference for the pre-existing Rule 34A declaration after the Rule 34(14) insertion; that entire module's line map has now been reconciled and the Pages pipeline must be rerun.
 - **Disposition:** Rules 6, 8 and 20–27 remain Partial. The full Rule 26 deadline inventory, remaining adversarial branches, complete source/version proof and independent practitioner review remain outstanding.
 
@@ -4956,3 +4956,8 @@ A live-repository review found that `docs/ONE_DAY_COMPLETION_PLAN.md` defined a 
 - Rule 34 remains **Partial**: complete subrule interactions, the precise effect of fairness conditions on late acceptance routes, every costs/discretion/remedy alternative, date resolution, Gazette/version proof and independent review remain open.
 
 **Validation:** the full eight-module Lean build and unfinished-proof/axiom guard passed for this exact code head in [run #1610](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53146741422). Pages run #3215 failed solely at the provenance-line gate because the Rule 34 insertion shifted the pre-existing Rule 34A declarations; the entire TrialAndRemedialModels line map has been corrected. A new Pages run is required to validate the refreshed docs.
+
+
+## Rule 35(7) / Rule 36(2)(c) validation record — 1 January 2027
+
+The integrated eight-module Lean build and unfinished-proof/axiom guard **passed** for code head `289c2a70c31789c34b823836506b1056ba483285` in [run #1611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53147605101). The declaration inventory has been regenerated and independently compared against all eight Lean modules: 4,722 declarations, with no missing/extra names, duplicate-count mismatches or stale line references. The exact total is 412 groups, 411 with explicit Rule/Gazette/document source links. Pages run #3215's provenance failure was traced to stale source-line entries after the Rule 34 insertion; the Rule 34, Rule 35 and Rule 36 module line maps now reconcile. Pages/source/browser revalidation against the refreshed documentation commit remains pending.

@@ -35,3 +35,8 @@ The canonical Rule 35 discovery scope field has been renamed to express the incl
 
 
 The Rule 35(3) and 35(5) extension is in `fb8d0093d3ceb3f140940c1f0cf1644438c32b25`, with four non-possession witnesses and four special-route witnesses. The original-document production predicate was also tightened to make the five-day notice / leave condition a precondition only when a party actually demands production at the hearing; this avoids treating an unused production right as a breach. Both positive and negative fixtures now explicitly activate that demand. See `5d8c026788a7b9b36fbd19b09deed229be9c83ea` and fixture correction `fc48b32aeed7bb0e88837cfc7b4ab54514dd74aa`. The Rule 35–36 integrated batch passed full Lean build and unfinished-proof guard in [run #52990843807](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/52990843807) for commit `fc48b32aeed7bb0e88837cfc7b4ab54514dd74aa`. Rules 35–36 remain Partial: source/version reconciliation, remaining exhaustive route negatives and independent audit are still open.
+
+
+## 1 January 2027 — Rule 35(7) / Rule 36(2)(c) validation
+
+The Rule 35 application gateway and Rule 36 conditional expense/cap/costs model passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1611](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53147605101) for `289c2a70c31789c34b823836506b1056ba483285`. The all-module provenance inventory has been reconciled to 4,722 declarations across eight modules, 412 section groups and 411 source-linked groups. The Pages/provenance/legal-source/browser pipeline is pending on the new documentation head. Rules 35–36 remain **Partial**.
