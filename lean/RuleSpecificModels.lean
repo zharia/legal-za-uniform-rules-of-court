@@ -12574,6 +12574,79 @@ example : Rule26MediatedRule25DeadlineElapsed
       fullDateSetIsComplete := True } = some true := by
   native_decide
 
+example : Rule26MediatedRule25DeadlineElapsed
+    .subrule1ReplicationOrPleaInReconvention
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 25 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some false := by
+  native_decide
+
+example : Rule26MediatedRule25DeadlineElapsed
+    .subrule1ReplicationOrPleaInReconvention
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 26 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some true := by
+  native_decide
+
+example : Rule26MediatedRule25DeadlineElapsed
+    .subrule4ReplicationInReconvention
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 18 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some false := by
+  native_decide
+
+example : Rule26MediatedRule25DeadlineElapsed
+    .subrule4ReplicationInReconvention
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 19 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some true := by
+  native_decide
+
+example : ¬ Rule26MediatedRule25AutomaticBar
+    { kind := .subrule5FurtherPleading
+      pleadingNecessary := True
+      pleadingDelivered := True
+      triggerDate := { year := 2027, month := 2, day := 1 }
+      assessmentDate := { year := 2027, month := 2, day := 16 }
+      mediationSuspension :=
+        { suspensionAppliesToThisParty := False
+          jointMinuteDate := { year := 2027, month := 2, day := 3 }
+          mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+          fullySuspendedDates := []
+          fullDateSetIsComplete := False } } := by
+  simp [Rule26MediatedRule25AutomaticBar,
+    Rule26MediatedRule25DeadlineElapsed,
+    Rule26PleadingDeadlineExceededWithMediation,
+    rule41AMediationClockSuspensionValid] <;> native_decide
+
 example : ¬ Rule26MediatedRule25AutomaticBar
     { kind := .subrule5FurtherPleading
       pleadingNecessary := True
