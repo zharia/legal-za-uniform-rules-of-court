@@ -29285,6 +29285,51 @@ def Rule19CountableCourtDay (d : Rule19CalendarDay) : Bool :=
 
 /-- Input is the ordered interval from summons service through notice delivery;
     the service day is excluded, the notice-delivery day is included. -/
+structure Rule19MediatedCalendarDay where
+  date : GregorianDate
+  calendarDay : Rule19CalendarDay
+  deriving DecidableEq, Repr
+
+def Rule19CountableCourtDayWithMediation
+    (d : Rule19MediatedCalendarDay)
+    (suspension : Rule41AMediationClockSuspension) : Bool :=
+  Rule19CountableCourtDay d.calendarDay &&
+    !(suspension.suspensionAppliesToThisParty &&
+      suspension.fullySuspendedDates.contains d.date)
+
+def countRule19NoticeDaysWithMediation
+    (days : List Rule19MediatedCalendarDay)
+    (suspension : Rule41AMediationClockSuspension) : Option Nat :=
+  if rule41AMediationClockSuspensionValid suspension then
+    some ((days.drop 1).filter
+      (fun day => Rule19CountableCourtDayWithMediation day suspension)).length
+  else none
+
+def Rule19OrdinaryNoticeWithinTenDaysWithMediation
+    (days : List Rule19MediatedCalendarDay)
+    (suspension : Rule41AMediationClockSuspension) : Option Bool :=
+  (countRule19NoticeDaysWithMediation days suspension).map
+    (fun countedDays => decide (countedDays ≤ 10))
+
+def Rule19StateNoticeWithinTwentyDaysWithMediation
+    (days : List Rule19MediatedCalendarDay)
+    (suspension : Rule41AMediationClockSuspension) : Option Bool :=
+  (countRule19NoticeDaysWithMediation days suspension).map
+    (fun countedDays => decide (countedDays ≤ 20))
+
+def rule19MediatedExampleCalendarWindow
+    (daysAfterTrigger : Nat) : List Rule19MediatedCalendarDay :=
+  (List.range (daysAfterTrigger + 1)).map fun index =>
+    let dayNumber := index + 1
+    let month := if dayNumber ≤ 28 then 2 else 3
+    let dayOfMonth := if dayNumber ≤ 28 then dayNumber else dayNumber - 28
+    { date := { year := 2027, month := month, day := dayOfMonth }
+      calendarDay := {
+        weekday := rule17ExampleWeekday index
+        isPublicHoliday := false
+        month := month
+        dayOfMonth := dayOfMonth } }
+
 def countRule19NoticeDays (days : List Rule19CalendarDay) : Nat :=
   ((days.drop 1).filter Rule19CountableCourtDay).length
 
@@ -29425,6 +29470,64 @@ theorem rule19_late_notice_after_default_application_carries_costs
     (happlication : n.plaintiffAppliedForDefaultJudgmentBeforeLateNotice) :
     n.plaintiffCostsOfLateNoticePayable :=
   (h hlate) happlication
+
+example : Rule19OrdinaryNoticeWithinTenDaysWithMediation
+    (rule19MediatedExampleCalendarWindow 17)
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some true := by
+  native_decide
+
+example : Rule19OrdinaryNoticeWithinTenDaysWithMediation
+    (rule19MediatedExampleCalendarWindow 18)
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some false := by
+  native_decide
+
+example : Rule19StateNoticeWithinTwentyDaysWithMediation
+    (rule19MediatedExampleCalendarWindow 31)
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some true := by
+  native_decide
+
+example : Rule19StateNoticeWithinTwentyDaysWithMediation
+    (rule19MediatedExampleCalendarWindow 32)
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some false := by
+  native_decide
+
+example : Rule19OrdinaryNoticeWithinTenDaysWithMediation
+    (rule19MediatedExampleCalendarWindow 17)
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 }]
+      fullDateSetIsComplete := False } = none := by
+  native_decide
 
 example : countRule19NoticeDays (rule19ExampleCalendarWindow 14) = 10 := by
   decide
