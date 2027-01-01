@@ -12474,6 +12474,24 @@ def Rule26Rule25DeadlineElapsed
   | .subrule5FurtherPleading =>
       Rule25CourtDaysElapsed 5 10 triggerDate assessmentDate = true
 
+def Rule26MediatedRule25DeadlineElapsed
+    (kind : Rule25PleadingDeadlineKind)
+    (triggerDate assessmentDate : GregorianDate)
+    (suspension : Rule41AMediationClockSuspension) : Option Bool :=
+  match kind with
+  | .subrule1ReplicationOrPleaInReconvention =>
+      Rule26PleadingDeadlineExceededWithMediation
+        (ruleCourtDayDeadlineSpecification 25 1 15 "Rule 25 pleading deadline")
+        15 triggerDate assessmentDate suspension
+  | .subrule4ReplicationInReconvention =>
+      Rule26PleadingDeadlineExceededWithMediation
+        (ruleCourtDayDeadlineSpecification 25 4 10 "Rule 25 pleading deadline")
+        10 triggerDate assessmentDate suspension
+  | .subrule5FurtherPleading =>
+      Rule26PleadingDeadlineExceededWithMediation
+        (ruleCourtDayDeadlineSpecification 25 5 10 "Rule 25 pleading deadline")
+        10 triggerDate assessmentDate suspension
+
 structure Rule26Rule25BarSequence where
   kind : Rule25PleadingDeadlineKind
   pleadingNecessary : Prop
@@ -12485,6 +12503,29 @@ def Rule26Rule25AutomaticBar (s : Rule26Rule25BarSequence) : Prop :=
   s.pleadingNecessary ∧
     Rule26Rule25DeadlineElapsed s.kind s.triggerDate s.assessmentDate ∧
     ¬ s.pleadingDelivered
+
+structure Rule26MediatedRule25BarSequence where
+  kind : Rule25PleadingDeadlineKind
+  pleadingNecessary : Prop
+  pleadingDelivered : Prop
+  triggerDate : GregorianDate
+  assessmentDate : GregorianDate
+  mediationSuspension : Rule41AMediationClockSuspension
+
+def Rule26MediatedRule25AutomaticBar
+    (s : Rule26MediatedRule25BarSequence) : Prop :=
+  s.pleadingNecessary ∧
+    Rule26MediatedRule25DeadlineElapsed s.kind s.triggerDate
+      s.assessmentDate s.mediationSuspension = some true ∧
+    ¬ s.pleadingDelivered
+
+theorem rule26_mediated_rule25_bar_requires_necessity_expiry_and_late_delivery
+    (s : Rule26MediatedRule25BarSequence)
+    (h : Rule26MediatedRule25AutomaticBar s) :
+    s.pleadingNecessary ∧
+      Rule26MediatedRule25DeadlineElapsed s.kind s.triggerDate
+        s.assessmentDate s.mediationSuspension = some true ∧
+      ¬ s.pleadingDelivered := h
 
 theorem rule26_rule25_clock_bar_enters_rule26_ipso_facto_branch
     (s : Rule26Rule25BarSequence)
@@ -12504,6 +12545,91 @@ def rule26Rule25BarFixture : Rule26Rule25BarSequence where
   pleadingDelivered := False
   triggerDate := { year := 2027, month := 2, day := 1 }
   assessmentDate := { year := 2027, month := 2, day := 23 }
+
+example : Rule26MediatedRule25DeadlineElapsed
+    .subrule5FurtherPleading
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 18 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some false := by
+  native_decide
+
+example : Rule26MediatedRule25DeadlineElapsed
+    .subrule5FurtherPleading
+    { year := 2027, month := 2, day := 1 }
+    { year := 2027, month := 2, day := 19 }
+    { suspensionAppliesToThisParty := True
+      jointMinuteDate := { year := 2027, month := 2, day := 3 }
+      mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+      fullySuspendedDates := [
+        { year := 2027, month := 2, day := 3 },
+        { year := 2027, month := 2, day := 4 },
+        { year := 2027, month := 2, day := 5 }]
+      fullDateSetIsComplete := True } = some true := by
+  native_decide
+
+example : ¬ Rule26MediatedRule25AutomaticBar
+    { kind := .subrule5FurtherPleading
+      pleadingNecessary := True
+      pleadingDelivered := False
+      triggerDate := { year := 2027, month := 2, day := 1 }
+      assessmentDate := { year := 2027, month := 2, day := 18 }
+      mediationSuspension :=
+        { suspensionAppliesToThisParty := True
+          jointMinuteDate := { year := 2027, month := 2, day := 3 }
+          mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+          fullySuspendedDates := [
+            { year := 2027, month := 2, day := 3 },
+            { year := 2027, month := 2, day := 4 },
+            { year := 2027, month := 2, day := 5 }]
+          fullDateSetIsComplete := True } } := by
+  simp [Rule26MediatedRule25AutomaticBar,
+    Rule26MediatedRule25DeadlineElapsed,
+    Rule26PleadingDeadlineExceededWithMediation,
+    rule41AMediationClockSuspensionValid] <;> native_decide
+
+example : Rule26MediatedRule25AutomaticBar
+    { kind := .subrule5FurtherPleading
+      pleadingNecessary := True
+      pleadingDelivered := False
+      triggerDate := { year := 2027, month := 2, day := 1 }
+      assessmentDate := { year := 2027, month := 2, day := 19 }
+      mediationSuspension :=
+        { suspensionAppliesToThisParty := True
+          jointMinuteDate := { year := 2027, month := 2, day := 3 }
+          mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+          fullySuspendedDates := [
+            { year := 2027, month := 2, day := 3 },
+            { year := 2027, month := 2, day := 4 },
+            { year := 2027, month := 2, day := 5 }]
+          fullDateSetIsComplete := True } } := by
+  simp [Rule26MediatedRule25AutomaticBar,
+    Rule26MediatedRule25DeadlineElapsed,
+    Rule26PleadingDeadlineExceededWithMediation,
+    rule41AMediationClockSuspensionValid] <;> native_decide
+
+example : ¬ Rule26MediatedRule25AutomaticBar
+    { kind := .subrule5FurtherPleading
+      pleadingNecessary := True
+      pleadingDelivered := True
+      triggerDate := { year := 2027, month := 2, day := 1 }
+      assessmentDate := { year := 2027, month := 2, day := 2 }
+      mediationSuspension :=
+        { suspensionAppliesToThisParty := False
+          jointMinuteDate := { year := 2027, month := 2, day := 3 }
+          mediationCompletionDate := { year := 2027, month := 2, day := 5 }
+          fullySuspendedDates := []
+          fullDateSetIsComplete := False } } := by
+  simp [Rule26MediatedRule25AutomaticBar,
+    Rule26MediatedRule25DeadlineElapsed,
+    Rule26PleadingDeadlineExceededWithMediation,
+    rule41AMediationClockSuspensionValid] <;> native_decide
 
 example : Rule25CourtDaysElapsed 1 15
     { year := 2027, month := 2, day := 1 }
