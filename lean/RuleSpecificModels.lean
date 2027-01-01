@@ -22468,7 +22468,7 @@ theorem rule64a_transfer_requires_actual_thirty_year_anniversary
     (helapsed : Rule64ACriminalTransferThirtyYearsElapsed t = true)
     (htransfer : Rule64ACriminalRecordTransferDue r) :
     r.criminalEvidenceRecordTransferredToArchivesDepot :=
-  htransfer ⟨hscope, hdisposed, h.2.mpr helapsed⟩
+  htransfer ⟨hscope, hdisposed, h.mpr helapsed⟩
 
 example : Rule64CivilDestructionThreeYearsElapsed
     { lastDocumentFiledDate := { year := 2020, month := 2, day := 29 }
