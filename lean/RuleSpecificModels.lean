@@ -21263,7 +21263,9 @@ structure Rule58Interpleader where
   claimantNoticeAndAffidavitDulyDelivered : Prop
   claimantDeliversParticulars : Prop
   claimantDeliversParticularsInTime : Prop
+  claimantParticularsDeadlineExpired : Prop
   claimantAppearsToSupportClaim : Prop
+  claimantFailedToAppearInCourtInSupportOfClaim : Prop
   claimantServiceAddressWithin25Kilometres : Prop
   claimantServiceAddressSpecifiedSimultaneouslyWithParticulars : Prop
   claimantEmailAddressAvailable : Prop
@@ -21333,9 +21335,11 @@ def Rule58ClaimantDefaultRemedy (i : Rule58Interpleader) : Prop :=
   (i.courtMayBarClaimantAndPersonsClaimingUnderClaimant ∧
     i.barOperatesAsAgainstApplicant) →
       (i.claimantNoticeAndAffidavitDulyDelivered ∧
-        (¬ (i.claimantDeliversParticulars ∧ i.claimantDeliversParticularsInTime) ∨
+        ((i.claimantParticularsDeadlineExpired ∧
+            ¬ (i.claimantDeliversParticulars ∧
+              i.claimantDeliversParticularsInTime)) ∨
           (i.claimantDeliversParticulars ∧
-            ¬ i.claimantAppearsToSupportClaim)))
+            i.claimantFailedToAppearInCourtInSupportOfClaim)))
 
 def Rule58CourtPowersAndStay (i : Rule58Interpleader) : Prop :=
   (i.courtMayAdjudicateClaimAfterEvidence →
@@ -21404,15 +21408,17 @@ def rule58InterpleaderFixture : Rule58Interpleader :=
     claimantNoticeAndAffidavitDulyDelivered := True
     claimantDeliversParticulars := True
     claimantDeliversParticularsInTime := True
+    claimantParticularsDeadlineExpired := False
     claimantAppearsToSupportClaim := True
+    claimantFailedToAppearInCourtInSupportOfClaim := False
     claimantServiceAddressWithin25Kilometres := True
     claimantServiceAddressSpecifiedSimultaneouslyWithParticulars := True
     claimantEmailAddressAvailable := True
     claimantEmailAddressSpecified := True
     serviceAcceptedAtClaimantPhysicalAddress := True
     serviceAcceptedAtClaimantEmailAddress := True
-    courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
-    barOperatesAsAgainstApplicant := True
+    courtMayBarClaimantAndPersonsClaimingUnderClaimant := False
+    barOperatesAsAgainstApplicant := False
     courtMayAdjudicateClaimAfterEvidence := True
     actionAlreadyCommencedInRespectOfSubjectMatter := True
     courtMayJoinClaimantAsDefendantInExistingAction := True
@@ -21463,7 +21469,9 @@ example : ¬ Rule58SubjectMatterSecured
 example : Rule58ClaimantDefaultRemedy
     { rule58InterpleaderFixture with
       claimantDeliversParticularsInTime := False
-      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
+      claimantParticularsDeadlineExpired := True
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
+      barOperatesAsAgainstApplicant := True } := by
   simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
 
 example : Rule58ClaimantDefaultRemedy
@@ -21471,14 +21479,38 @@ example : Rule58ClaimantDefaultRemedy
       claimantDeliversParticulars := True
       claimantDeliversParticularsInTime := True
       claimantAppearsToSupportClaim := False
-      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
+      claimantFailedToAppearInCourtInSupportOfClaim := True
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
+      barOperatesAsAgainstApplicant := True } := by
   simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
 
 example : ¬ Rule58ClaimantDefaultRemedy
     { rule58InterpleaderFixture with
       claimantNoticeAndAffidavitDulyDelivered := False
       claimantDeliversParticularsInTime := False
-      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True } := by
+      claimantParticularsDeadlineExpired := True
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
+      barOperatesAsAgainstApplicant := True } := by
+  simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
+
+example : ¬ Rule58ClaimantDefaultRemedy
+    { rule58InterpleaderFixture with
+      claimantDeliversParticulars := False
+      claimantDeliversParticularsInTime := False
+      claimantParticularsDeadlineExpired := False
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
+      barOperatesAsAgainstApplicant := True } := by
+  simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
+
+example : ¬ Rule58ClaimantDefaultRemedy
+    { rule58InterpleaderFixture with
+      claimantDeliversParticulars := True
+      claimantDeliversParticularsInTime := True
+      claimantParticularsDeadlineExpired := True
+      claimantAppearsToSupportClaim := False
+      claimantFailedToAppearInCourtInSupportOfClaim := False
+      courtMayBarClaimantAndPersonsClaimingUnderClaimant := True
+      barOperatesAsAgainstApplicant := True } := by
   simp [Rule58ClaimantDefaultRemedy, rule58InterpleaderFixture]
 
 example : Rule58CourtPowersAndStay
