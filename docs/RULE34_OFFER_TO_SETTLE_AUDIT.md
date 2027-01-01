@@ -7,13 +7,13 @@
 
 ## Implemented model
 
-Rule 34 is represented across \`lean/TrialAndRemedialModels.lean\` and \`lean/RuleSpecificModels.lean\`.
+Rule 34 is represented across `lean/TrialAndRemedialModels.lean` and `lean/RuleSpecificModels.lean`.
 
 The existing models distinguish money offers, tenders to perform an act, contribution offers or indemnities, offers by another defendant or a third party, notice content, acceptance, registrar handover, default enforcement, alternative notice addresses, costs-only applications, without-prejudice treatment, post-judgment costs reconsideration and the adverse-cost consequence of improper disclosure.
 
 The Rule 34(14) bridge now binds its three enumerated contexts—relief on motion, a claim in reconvention and relief under Rule 13—to the corresponding relief predicate. It also requires the common extended-application marker and the comprehensive Rule 34 safeguards. Positive witnesses exercise each context. Negative witnesses reject a mismatched selected context and a missing extension marker.
 
-Source location for Rule 34(14): \`Uniform-Rules-of-Court.md:2484\`.
+Source location for Rule 34(14): `Uniform-Rules-of-Court.md:2484`.
 
 ## Remaining closure work
 
@@ -28,4 +28,4 @@ Source location for Rule 34(14): \`Uniform-Rules-of-Court.md:2484\`.
 
 ## Validation boundary
 
-The Rule 34(14) code batch is committed at \`b1f42a38f55b3027f03bc8189099ecc7d646d669\`. Its Lean validation is pending. The previous successful Lean run #1609 validates only the preceding Rule 31–33 code head. Rule 34 remains **Partial**; no completeness claim is made.
+The Rule 34(14) code batch is committed at `b1f42a38f55b3027f03bc8189099ecc7d646d669`. The full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1610](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53146741422). Pages run #3215 failed at the provenance gate because inserting this block shifted the existing Rule 34A declaration lines; all 401 TrialAndRemedialModels line references have now been regenerated. The refreshed Pages/provenance/legal-source/browser checks remain pending. Rule 34 remains **Partial**; no completeness claim is made.
