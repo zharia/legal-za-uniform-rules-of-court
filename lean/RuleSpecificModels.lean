@@ -18299,7 +18299,7 @@ theorem rule45_nonpersonal_satisfaction_demand_requires_notice_or_unknown_wherea
     (hnotSatisfied : ¬ w.executionSatisfiedOnDemand)
     (hnotPersonal : ¬ w.satisfactionDemandedFromDebtorPersonally) :
     w.debtorWhereaboutsUnknown ∨ w.writtenAttachmentNoticeAndInventoryDelivered := by
-  rcases h with ⟨_, _, _, _, _, hnotice⟩
+  rcases h with ⟨_, _, _, _, _, hnotice, _⟩
   exact hnotice ⟨hnotSatisfied, hnotPersonal⟩
 
 def Rule45ThirdPartyClaimRetentionRequired (w : Rule45ExecutionWrit) : Prop :=
@@ -28684,7 +28684,7 @@ theorem rule41a_outcome_minute_must_be_filed_within_five_court_days
     (h : Rule41AMediationCalendarCompliant t = true) :
     Rule41AMediationOutcomeMinuteWithinFiveDays t = true := by
   simp [Rule41AMediationCalendarCompliant] at h
-  exact h.1.1
+  exact h.1.1.1
 
 def rule41aCalendarOrdinaryFixture : Rule41AMediationCalendarFacts :=
   { jointMinuteSignedDate := { year := 2026, month := 9, day := 1 }
