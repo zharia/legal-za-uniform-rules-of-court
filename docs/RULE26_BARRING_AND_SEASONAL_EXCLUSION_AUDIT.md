@@ -65,7 +65,7 @@ The inventory below is limited to the supplied Uniform Rules transcription. “P
 - [x] Verify the shared Rule 1 court-day and Rule 26 seasonal-exclusion functions against the supplied source transcription; the Rule 41A suspension dates are now composed through the mediated clock model.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
 - [x] Rule 26 notice-first mediated bar: Lean #1709 and Pages #3269–#3271 passed.
-- [ ] Rule 25 automatic-bar mediation extension: code and provenance are committed; Lean #1710 passed the initial Rule 25(5) mediated-bar model. The expanded Rule 25(1)/(4)/(5) boundary batch is code commit a1ddc815c59a16d0e894f42d532d8cd18397800d with provenance refresh 9343bfb6cba38d3047cdddbd6cb48c859e5bdefd; Lean #1711 and the refreshed Pages run are pending.
+- [ ] Rule 25 automatic-bar mediation extension: code and provenance are committed; Lean #1710 passed the initial Rule 25(5) mediated-bar model. The expanded Rule 25(1)/(4)/(5) boundary batch is code commit a1ddc815c59a16d0e894f42d532d8cd18397800d with provenance refresh 9343bfb6cba38d3047cdddbd6cb48c859e5bdefd; Lean #1711 and Pages #3281–#3285 passed.
 
 **Source-proof disposition:** Rule 26 and Rule 1 transcriptions and the inline substitution annotation have been reviewed. Rule 26 remains **Partial** pending the listed cross-rule, agreement and source/version proof.
 
