@@ -17667,7 +17667,7 @@ structure Rule46AResidentialExecution where
   allRelevantFactorsConsidered : Prop
   executionAgainstPrimaryResidenceWarranted : Prop
   courtOrdersExecutionAgainstProperty : Prop
-  registrarWritIssuedOnlyAfterCourtOrder : Prop
+  registrarWritIssued : Prop
   applicationSubstantiallyInForm2A : Prop
   noticeToJudgmentDebtorAndAllAffectedParties : Prop
   affidavitSetsOutReasonsAndGrounds : Prop
@@ -17748,7 +17748,7 @@ def rule46AResidentialExecutionDefault : Rule46AResidentialExecution :=
     allRelevantFactorsConsidered := False
     executionAgainstPrimaryResidenceWarranted := False
     courtOrdersExecutionAgainstProperty := False
-    registrarWritIssuedOnlyAfterCourtOrder := False
+    registrarWritIssued := False
     applicationSubstantiallyInForm2A := False
     noticeToJudgmentDebtorAndAllAffectedParties := False
     affidavitSetsOutReasonsAndGrounds := False
@@ -17829,15 +17829,21 @@ def Rule46AApplicationCompliant (e : Rule46AResidentialExecution) : Prop :=
     (e.sheriffPersonallyServesJudgmentDebtor ∨
       e.courtAuthorisesAlternativeService)
 
+/-- Eligibility is conditional on the court's actual decision. The rule
+    requires the primary-residence and alternative-means inquiries, but it
+    does not compel the court to order execution. If it does order execution
+    against a primary residence, the no-alternative, relevant-factor and
+    warranted tests must be met; any registrar writ must follow a court order. -/
 def Rule46APrimaryResidenceOrderPermitted (e : Rule46AResidentialExecution) : Prop :=
   e.residentialImmovableProperty ∧
     e.courtDeterminesWhetherPrimaryResidence ∧
     e.courtConsidersAlternativeMeansOfSatisfyingDebt ∧
-    (e.propertyIsPrimaryResidence →
-      (e.noOtherSatisfactoryMeansOfSatisfyingDebt ∧
-        e.allRelevantFactorsConsidered ∧ e.executionAgainstPrimaryResidenceWarranted)) ∧
-    e.courtOrdersExecutionAgainstProperty ∧
-    e.registrarWritIssuedOnlyAfterCourtOrder
+    (e.courtOrdersExecutionAgainstProperty →
+      (¬ e.propertyIsPrimaryResidence ∨
+        (e.noOtherSatisfactoryMeansOfSatisfyingDebt ∧
+          e.allRelevantFactorsConsidered ∧
+          e.executionAgainstPrimaryResidenceWarranted))) ∧
+    (e.registrarWritIssued → e.courtOrdersExecutionAgainstProperty)
 
 def Rule46ARespondentAndHearingCompliant (e : Rule46AResidentialExecution) : Prop :=
   e.hearingDateStated ∧ e.respondentsInformedToAppearOnHearingDate ∧
@@ -17914,17 +17920,32 @@ def Rule46ACourtPowers (e : Rule46AResidentialExecution) : Prop :=
     e.courtMayMakeOtherAppropriateOrder ∧
     e.courtMayOrderHighestBidSale
 
-theorem rule46a_primary_residence_execution_requires_court_order_and_alternatives
+theorem rule46a_application_requires_primary_residence_and_alternative_means_assessment
     (e : Rule46AResidentialExecution)
     (h : Rule46APrimaryResidenceOrderPermitted e) :
     e.residentialImmovableProperty ∧
       e.courtDeterminesWhetherPrimaryResidence ∧
-      e.courtConsidersAlternativeMeansOfSatisfyingDebt ∧
-      e.courtOrdersExecutionAgainstProperty ∧
-      e.registrarWritIssuedOnlyAfterCourtOrder :=
-  by
-    rcases h with ⟨hresidential, hdetermines, halt, _, horder, hwrit⟩
-    exact ⟨hresidential, hdetermines, halt, horder, hwrit⟩
+      e.courtConsidersAlternativeMeansOfSatisfyingDebt := by
+  rcases h with ⟨hresidential, hdetermines, halt, _, _⟩
+  exact ⟨hresidential, hdetermines, halt⟩
+
+theorem rule46a_primary_residence_order_requires_no_alternative_and_relevant_factors
+    (e : Rule46AResidentialExecution)
+    (h : Rule46APrimaryResidenceOrderPermitted e)
+    (horder : e.courtOrdersExecutionAgainstProperty)
+    (hprimary : e.propertyIsPrimaryResidence) :
+    e.noOtherSatisfactoryMeansOfSatisfyingDebt ∧
+      e.allRelevantFactorsConsidered ∧
+      e.executionAgainstPrimaryResidenceWarranted := by
+  have hconditions := (h.2.2.2.1 horder)
+  exact (hconditions.resolve_left hprimary)
+
+theorem rule46a_registrar_writ_requires_court_execution_order
+    (e : Rule46AResidentialExecution)
+    (h : Rule46APrimaryResidenceOrderPermitted e)
+    (hwrit : e.registrarWritIssued) :
+    e.courtOrdersExecutionAgainstProperty :=
+  h.2.2.2.2 hwrit
 
 theorem rule46a_unachieved_reserve_requires_sheriff_report_and_reconsideration
     (e : Rule46AResidentialExecution)
@@ -33387,7 +33408,7 @@ example : Rule46APrimaryResidenceOrderPermitted
        allRelevantFactorsConsidered := True
        executionAgainstPrimaryResidenceWarranted := True
        courtOrdersExecutionAgainstProperty := True
-       registrarWritIssuedOnlyAfterCourtOrder := True } : Rule46AResidentialExecution) := by
+       registrarWritIssued := True } : Rule46AResidentialExecution) := by
   simp [Rule46APrimaryResidenceOrderPermitted]
 
 example : ¬ Rule46APrimaryResidenceOrderPermitted
@@ -33400,7 +33421,7 @@ example : ¬ Rule46APrimaryResidenceOrderPermitted
        allRelevantFactorsConsidered := True
        executionAgainstPrimaryResidenceWarranted := True
        courtOrdersExecutionAgainstProperty := True
-       registrarWritIssuedOnlyAfterCourtOrder := True } : Rule46AResidentialExecution) := by
+       registrarWritIssued := True } : Rule46AResidentialExecution) := by
   simp [Rule46APrimaryResidenceOrderPermitted]
 
 example : Rule46APrimaryResidenceOrderPermitted
@@ -33410,7 +33431,22 @@ example : Rule46APrimaryResidenceOrderPermitted
        propertyIsPrimaryResidence := False
        courtConsidersAlternativeMeansOfSatisfyingDebt := True
        courtOrdersExecutionAgainstProperty := True
-       registrarWritIssuedOnlyAfterCourtOrder := True } : Rule46AResidentialExecution) := by
+       registrarWritIssued := True } : Rule46AResidentialExecution) := by
+  simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
+
+/-- The court may decline execution even where the primary-residence
+    safeguards are not satisfied; no writ may issue after that decision. -/
+example : Rule46APrimaryResidenceOrderPermitted
+    ({ rule46AResidentialExecutionDefault with
+       residentialImmovableProperty := True
+       courtDeterminesWhetherPrimaryResidence := True
+       propertyIsPrimaryResidence := True
+       courtConsidersAlternativeMeansOfSatisfyingDebt := True
+       noOtherSatisfactoryMeansOfSatisfyingDebt := False
+       allRelevantFactorsConsidered := False
+       executionAgainstPrimaryResidenceWarranted := False
+       courtOrdersExecutionAgainstProperty := False
+       registrarWritIssued := False } : Rule46AResidentialExecution) := by
   simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
 
 example : ¬ Rule46APrimaryResidenceOrderPermitted
@@ -33419,8 +33455,8 @@ example : ¬ Rule46APrimaryResidenceOrderPermitted
        courtDeterminesWhetherPrimaryResidence := True
        propertyIsPrimaryResidence := False
        courtConsidersAlternativeMeansOfSatisfyingDebt := True
-       courtOrdersExecutionAgainstProperty := True
-       registrarWritIssuedOnlyAfterCourtOrder := False } : Rule46AResidentialExecution) := by
+       courtOrdersExecutionAgainstProperty := False
+       registrarWritIssued := True } : Rule46AResidentialExecution) := by
   simp [Rule46APrimaryResidenceOrderPermitted, rule46AResidentialExecutionDefault]
 
 example : Rule46AReservePriceAndAuctionReview
