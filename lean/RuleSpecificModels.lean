@@ -28557,7 +28557,9 @@ structure Rule41AMediationProcess2025 where
   withoutPrejudiceOffersNotDisclosedBeforeJudgment : Prop
   settlementReached : Prop
   settlementRule41AppliesMutatisMutandis : Prop
-  mediatorFeesSharedEquallyUnlessAgreedOtherwise : Prop
+  partiesAgreeOtherwiseOnMediatorFees : Prop
+  mediatorFeesSharedEqually : Prop
+  mediatorFeesAllocatedAsAgreed : Prop
 
 /-! Rule 41A(3)(b): only a Judge, a Rule 37A Case Management Judge,
     or the court may issue the direction to consider mediation, and the
@@ -28677,7 +28679,11 @@ def Rule41AMediationSettlementAndFeesCompliant
     (m : Rule41AMediationProcess2025) : Prop :=
   m.withoutPrejudiceOffersNotDisclosedBeforeJudgment ∧
     (m.settlementReached → m.settlementRule41AppliesMutatisMutandis) ∧
-    m.mediatorFeesSharedEquallyUnlessAgreedOtherwise
+    (m.partiesAgreeToMediate →
+      ((m.partiesAgreeOtherwiseOnMediatorFees →
+          m.mediatorFeesAllocatedAsAgreed) ∧
+        (¬ m.partiesAgreeOtherwiseOnMediatorFees →
+          m.mediatorFeesSharedEqually)))
 
 
 /-! The current mediation model is an integrated contract. Judicial direction
@@ -28976,7 +28982,9 @@ def rule41AMediationDefault : Rule41AMediationProcess2025 :=
     withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
     settlementReached := False
     settlementRule41AppliesMutatisMutandis := False
-    mediatorFeesSharedEquallyUnlessAgreedOtherwise := False }
+    partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := False
+      mediatorFeesAllocatedAsAgreed := False }
 
 
 
@@ -29024,7 +29032,9 @@ def rule41AMediationIntegratedNoReferralFixture : Rule41AMediationContract2025 :
       communicationsConfidentialAndInadmissible := True
       suspensionLapsesAtActualOrDeemedCompletion := True
       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
-      mediatorFeesSharedEquallyUnlessAgreedOtherwise := True }
+      partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := True
+      mediatorFeesAllocatedAsAgreed := False }
     directionActor := .court
     extensionActor := .judge }
 
@@ -29254,7 +29264,9 @@ example : Rule41AMediationSettlementAndFeesCompliant
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := True
-       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } : Rule41AMediationProcess2025) := by
+       partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := True
+      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
@@ -29262,7 +29274,9 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := True
-       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } : Rule41AMediationProcess2025) := by
+       partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := True
+      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
@@ -29270,7 +29284,9 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := False
-       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } : Rule41AMediationProcess2025) := by
+       partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := True
+      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 /-! Rule 41A(3)–(9): referral, suspension, participation, confidentiality,
@@ -29341,14 +29357,67 @@ example : Rule41AMediationSettlementAndFeesCompliant
       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
       settlementReached := True
       settlementRule41AppliesMutatisMutandis := True
-      mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } := by
+      partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := True
+      mediatorFeesAllocatedAsAgreed := False } := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
     { rule41AMediationDefault with
       withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
-      mediatorFeesSharedEquallyUnlessAgreedOtherwise := True } := by
+      partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := True
+      mediatorFeesAllocatedAsAgreed := False } := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
+/-! Rule 41A(9): equal fee division is a default, not an exclusive rule.
+    A different allocation is permitted where the parties agree otherwise. -/
+
+example : Rule41AMediationSettlementAndFeesCompliant
+    ({ rule41AMediationDefault with
+       partiesAgreeToMediate := True
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+       partiesAgreeOtherwiseOnMediatorFees := False
+       mediatorFeesSharedEqually := True
+       mediatorFeesAllocatedAsAgreed := False }) := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationSettlementAndFeesCompliant
+    ({ rule41AMediationDefault with
+       partiesAgreeToMediate := True
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+       partiesAgreeOtherwiseOnMediatorFees := True
+       mediatorFeesSharedEqually := False
+       mediatorFeesAllocatedAsAgreed := True }) := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationSettlementAndFeesCompliant
+    ({ rule41AMediationDefault with
+       partiesAgreeToMediate := True
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+       partiesAgreeOtherwiseOnMediatorFees := False
+       mediatorFeesSharedEqually := False
+       mediatorFeesAllocatedAsAgreed := False }) := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
+example : ¬ Rule41AMediationSettlementAndFeesCompliant
+    ({ rule41AMediationDefault with
+       partiesAgreeToMediate := True
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+       partiesAgreeOtherwiseOnMediatorFees := True
+       mediatorFeesSharedEqually := False
+       mediatorFeesAllocatedAsAgreed := False }) := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
+example : Rule41AMediationSettlementAndFeesCompliant
+    ({ rule41AMediationDefault with
+       partiesAgreeToMediate := False
+       withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
+       partiesAgreeOtherwiseOnMediatorFees := False
+       mediatorFeesSharedEqually := False
+       mediatorFeesAllocatedAsAgreed := False }) := by
+  simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
+
 
 /-! Rule 41A(8)(e) → Rule 41(4) cross-rule bridge. This is deliberately
     scoped to a party's application for judgment on an unperformed mediation
@@ -32824,7 +32893,9 @@ example : Rule41AMediationReferralPermitted
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
        settlementReached := False
        settlementRule41AppliesMutatisMutandis := False
-       mediatorFeesSharedEquallyUnlessAgreedOtherwise := False } : Rule41AMediationProcess2025) := by
+       partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := False
+      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationReferralPermitted]
 
 example : ¬ Rule41AMediationReferralPermitted
@@ -32863,7 +32934,9 @@ example : ¬ Rule41AMediationReferralPermitted
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := False
        settlementReached := False
        settlementRule41AppliesMutatisMutandis := False
-       mediatorFeesSharedEquallyUnlessAgreedOtherwise := False } : Rule41AMediationProcess2025) := by
+       partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := False
+      mediatorFeesAllocatedAsAgreed := False } : Rule41AMediationProcess2025) := by
   simp [Rule41AMediationReferralPermitted]
 
 end SouthAfricanUniformRules
@@ -32994,7 +33067,9 @@ example : ¬ Rule41AMediationCompletionAndMinuteCompliant
 example : Rule41AMediationSettlementAndFeesCompliant
     ({ rule41AMediationDefault with
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
-       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True }) := by
+       partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := True
+      mediatorFeesAllocatedAsAgreed := False }) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 example : ¬ Rule41AMediationSettlementAndFeesCompliant
@@ -33002,7 +33077,9 @@ example : ¬ Rule41AMediationSettlementAndFeesCompliant
        withoutPrejudiceOffersNotDisclosedBeforeJudgment := True
        settlementReached := True
        settlementRule41AppliesMutatisMutandis := False
-       mediatorFeesSharedEquallyUnlessAgreedOtherwise := True }) := by
+       partiesAgreeOtherwiseOnMediatorFees := False
+      mediatorFeesSharedEqually := True
+      mediatorFeesAllocatedAsAgreed := False }) := by
   simp [Rule41AMediationSettlementAndFeesCompliant, rule41AMediationDefault]
 
 end SouthAfricanUniformRules
