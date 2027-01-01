@@ -43825,6 +43825,7 @@ theorem rule49_record_application_lapse_order_requires_other_party_application_a
     (h : Rule49RecordDeliveryTimingCompliant2026 r)
     (horder : r.courtOrdersHearingApplicationLapsed) :
     r.otherPartyAppliesForOrderThatHearingApplicationLapsed ∧
+      r.hearingDateApplicationAcceptedByRegistrar ∧
       r.elapsedDaysSinceRegistrarAcceptedApplication > 40 ∧
       (¬ r.recordCopiesFiledAfterAcceptance ∨
         ¬ r.recordCopiesServedAfterAcceptance) :=
@@ -44054,7 +44055,7 @@ example : ¬ Rule53ReviewDateTimelineCompliant2026
 example : ¬ Rule53ReviewDateTimelineCompliant2026
     { rule53ReviewDateTimelineValidFixture2026 with
       applicantAmendsNoticeOrSupportingAffidavit := true
-      applicantAmendmentDate := some { year := 2026, month := 4, day := 29 }
+      applicantAmendmentDate := some { year := 2026, month := 4, day := 30 }
       amendmentNoticeAndAffidavitDelivered := true } := by
   native_decide
 
@@ -44081,8 +44082,8 @@ example : ¬ Rule53ReviewDateTimelineCompliant2026
       oppositionTriggerReceiptDate := some { year := 2026, month := 3, day := 20 }
       oppositionNoticeDate := some { year := 2026, month := 4, day := 14 }
       opponentDesiresToDeliverAnsweringAffidavit := true
-      answeringAffidavitDate := some { year := 2026, month := 6, day := 11 }
-      answeringAffidavitServedDate := some { year := 2026, month := 6, day := 11 } } := by
+      answeringAffidavitDate := some { year := 2026, month := 6, day := 12 }
+      answeringAffidavitServedDate := some { year := 2026, month := 6, day := 12 } } := by
   native_decide
 
 example : ¬ Rule53ReviewDateTimelineCompliant2026
@@ -44095,7 +44096,7 @@ example : ¬ Rule53ReviewDateTimelineCompliant2026
       answeringAffidavitDate := some { year := 2026, month := 6, day := 10 }
       answeringAffidavitServedDate := some { year := 2026, month := 6, day := 10 }
       applicantDeliversReplyingAffidavit := true
-      replyAffidavitDate := some { year := 2026, month := 6, day := 25 } } := by
+      replyAffidavitDate := some { year := 2026, month := 6, day := 26 } } := by
   native_decide
 
 end SouthAfricanUniformRules
