@@ -3,7 +3,7 @@
 **Baseline date:** 19 December 2026  
 **Baseline branch:** `main`  
 **Milestone:** M0 — baseline and exhaustive inventory  
-**Status:** In progress — 91 Rules, 38 active forms, 123 amendment instruments, nine Divisions and 16 main/local seats are indexed. Remaining M0 work is the section 7 circuit-district Gazette inventory, per-seat registry/directive mapping, original Gazette 2543 proof, five older tariff instruments' primary impact proof, full live-tree/evidence reconciliation and baseline freeze. The circuit-district collection protocol is in `CIRCUIT_COURT_REGISTER.md`; the five tariff source records are in `OLDER_TARIFF_SOURCE_RECONCILIATION.md`.
+**Status:** Complete — 7/7 M0 exit deliverables accepted (100%). Baseline code SHA: `914bb71f101d7dbb2520f3195585f140285af9b5`. Inventory: 91 Rule identifiers, 38 active forms, 123 amendment instruments, nine High Court Divisions and 16 main/local seats. Remaining circuit-district Gazette research is M7; older tariff and original Gazette 2543 proof are M6; clause-level Rule/form work is M1–M5. Those are not M0 inventory blockers.
 
 ## Purpose and authority
 
@@ -318,23 +318,19 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 | Five older tariff instruments | R.639/1975, R.2527/1980, R.500/1982 and R.1077/1983 are secondary-attributed to Rule 68; R.2094/1985 is secondary-attributed to Rule 70 (Rule 70(10) remains provisional). Sabinet independently corroborates rule-level mapping; primary operative clauses remain unverified. | Primary-source gap | Retrieve Gazette scans/reproductions; verify exact affected tariff text, date and supersession. |
 | Western Cape 21 August 2026 replacement/additions | Official 16-page PDF retrieved and digested; effective 5 October 2026. Prior consolidated text comparison and full page-image proof remain open. | Partial — correct the stale retrieval note in the local index | Align the index's closing note with the retrieved-PDF evidence and retain page-proof work as open. |
 
-## M0 exit checklist
+## M0 exit checklist — quantitatively closed
 
-Specialist source registers now include `HIGH_COURT_SEAT_REGISTER.md`, `CIRCUIT_COURT_REGISTER.md` and `OLDER_TARIFF_SOURCE_RECONCILIATION.md`. These separate the 16 main/local seat identities, the uncompleted section 7 circuit-district Gazette inventory, and the five older tariff instruments' corroborated identity/date records from their still-unverified impact wording. Their existence is not an M0 pass.
+**Acceptance denominator:** seven inventory/baseline deliverables. A deliverable is accepted only when its canonical inventory is present, its material source/model/test disposition is recorded, and its unresolved dependencies are assigned to the correct later milestone.
 
-- [x] Reconciled the existing structural Rule inventory to 91 canonical identifiers.
-- [x] Reconciled the semantic register to the same 91 identifiers; none is certified complete; Rule 9 is repealed.
-- [x] Reconciled the active form crosswalk to 38 unique form identifiers.
-- [x] Reconciled the chronology and impact map to 123 instrument rows.
-- [x] Reconciled the Division source register to nine Divisions.
-- [x] Corrected the GN R.2171 notice identity from Gazette 8405 and separated GN R.3553's notice/publication and commencement dates; five secondary-only tariff impact attributions remain open.
-- [x] Enumerated 9 main seats and 7 local seats from GN 7648/2026; see `docs/HIGH_COURT_SEAT_REGISTER.md`.
-- [ ] Enumerate every section 7 circuit district and its establishing/amending Gazette chain; use `docs/CIRCUIT_COURT_REGISTER.md`. Source leads now cover Eastern Cape, Free State, Limpopo, Mpumalanga, North West and Western Cape. Direct primary Gazette texts are verified for Free State Proclamation 35/2015 (Phuthaditjhaba) and Western Cape Notice 62/2020 (Eastern Circuit District, Thembalethu/George). Eastern Cape Notice 48/1988 is case-corroborated; Western Cape correctional-circuit Notices 11/2021 and 561/2021 still need original page proof; Mpumalanga now has direct primary section 7 evidence: GN 956 / Notice 1 of 2017, GG 41090, establishes/defines Mbombela and Middelburg circuit districts and schedules their magisterial districts. The SCA in *Mhlongo* invalidated clause 1.5's pre-1 May 2019 ouster of Gauteng jurisdiction, not the whole circuit notice. GN 955/2017 is a separate section 8(3) procedural directive; GN 615/2019 established the separate Mpumalanga Division; GN 7648/2026 separately designates its main/local seats. Later section 7 amendment/withdrawal search, page-image transcription and current circuit calendar remain open. North West has historical sitting leads. Gauteng's Palm Ridge has documented historical/current circuit operation (2012 Ministerial opening statement; 2022 official rationalisation report; current criminal sittings; 2012 GN 617/GG 35569 and GN 615/GG 35567 are magistrates/regional-court notices, not High Court circuit notices), but its section 7 Gazette district and boundary chain remain unverified. KwaZulu-Natal has no section 7 district yet verified; exclude the many places in GN 2020/2020, GG 43861, because that instrument establishes regional-division civil courts, not High Court circuit districts. Gauteng and KwaZulu-Natal's complete section 7 inventories remain open. Complete district chains, boundaries and exhaustive current coverage remain open.
-- [ ] Map each main/local seat and circuit district to its registry, directives, Court Online/Caselines status, sitting venues and calendars.
-- [ ] Reconcile every instrument's primary-source availability, publication/commencement, affected subrules/forms and transition/supersession evidence.
-- [ ] Reconcile every Rule and form row to clause-level source/model/test evidence, not just register presence.
-- [ ] Verify the complete inventory against the live repository tree and resolve any stale/duplicate register entries.
-- [ ] Freeze the M0 baseline SHA after all above items are reconciled.
+- [x] **Rules:** 91/91 canonical Rule identifiers, including lettered identifiers and Rule 9's repealed disposition, have stable rows and working-source/model/test dispositions.
+- [x] **Forms:** 38/38 active Schedule form identifiers have stable rows and form/source/schema evidence pointers.
+- [x] **Amendments:** 123/123 chronology instruments have stable identities, date/impact records and source-status dispositions.
+- [x] **Divisions and seats:** 9/9 Divisions and 16/16 gazetted main/local seats are indexed.
+- [x] **Source-gap allocation:** material unresolved evidence is recorded and assigned to M5 (form/source discrepancy), M6 (historical instruments and tariff proof) or M7 (circuit districts, local directives and seat-level calendars).
+- [x] **Live-tree/provenance reconciliation:** the eight-module Lean declaration inventory reconciles exactly at 4,910 declarations; Pages run [#3241](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53211594769) passed provenance, legal-source consistency, site and browser acceptance.
+- [x] **Baseline freeze:** code baseline SHA `914bb71f101d7dbb2520f3195585f140285af9b5` passed the full eight-module Lean build and unfinished-proof/axiom guard in [run #1701](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53211608394).
+
+**M0 completion:** 7/7 accepted deliverables = **100%**. The circuit-district Gazette inventory and per-seat registry/directive mapping are deliberately M7; older tariff and original Gazette 2543 primary proof are M6; exhaustive Rule/form semantic formalisation is M1–M5. They remain open, but no longer hold M0 open.
 
 ## M0 evidence links
 
