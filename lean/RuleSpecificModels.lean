@@ -29809,14 +29809,17 @@ example : Rule19MediatedCalendarSequenceValid
 example : Rule19MediatedCalendarSequenceValid
     ([ { date := { year := 2027, month := 2, day := 1 }
          calendarDay := { weekday := rule17ExampleWeekday 0
+         isPublicHoliday := false
            month := 2
            dayOfMonth := 1 } },
        { date := { year := 2027, month := 2, day := 3 }
          calendarDay := { weekday := rule17ExampleWeekday 2
+         isPublicHoliday := false
            month := 2
            dayOfMonth := 3 } },
        { date := { year := 2027, month := 2, day := 4 }
          calendarDay := { weekday := rule17ExampleWeekday 3
+         isPublicHoliday := false
            month := 2
            dayOfMonth := 4 } } ]) = false := by
   native_decide
@@ -29824,14 +29827,17 @@ example : Rule19MediatedCalendarSequenceValid
 example : Rule19MediatedCalendarSequenceValid
     ([ { date := { year := 2027, month := 2, day := 1 }
          calendarDay := { weekday := rule17ExampleWeekday 0
+         isPublicHoliday := false
            month := 2
            dayOfMonth := 1 } },
        { date := { year := 2027, month := 2, day := 2 }
          calendarDay := { weekday := rule17ExampleWeekday 1
+         isPublicHoliday := false
            month := 2
            dayOfMonth := 2 } },
        { date := { year := 2027, month := 2, day := 2 }
          calendarDay := { weekday := rule17ExampleWeekday 2
+         isPublicHoliday := false
            month := 2
            dayOfMonth := 2 } } ]) = false := by
   native_decide
@@ -29901,31 +29907,35 @@ example : Rule19LateNoticeCostsEntitled
 
 example : Rule19VacationDay
     { weekday := rule17ExampleWeekday 0
+    isPublicHoliday := false
       month := 1
            dayOfMonth := 15 } = true := by
   native_decide
 
 example : Rule19VacationDay
     { weekday := rule17ExampleWeekday 1
+    isPublicHoliday := false
       month := 1
            dayOfMonth := 16 } = false := by
   native_decide
 
 example : Rule19VacationDay
     { weekday := rule17ExampleWeekday 0
+    isPublicHoliday := false
       month := 12
            dayOfMonth := 16 } = true := by
   native_decide
 
 example : Rule19VacationDay
     { weekday := rule17ExampleWeekday 1
+    isPublicHoliday := false
       month := 12
            dayOfMonth := 15 } = false := by
   native_decide
 
 example : Rule19MediatedCalendarDayValid
     { date := { year := 2027, month := 2, day := 29 }
-      calendarDay := { weekday := (rule17ExampleWeekday 0),
+      calendarDay := { weekday := (rule17ExampleWeekday 0)
         isPublicHoliday := false
            month := 2
            dayOfMonth := 29 } } = false := by
@@ -29934,23 +29944,24 @@ example : Rule19MediatedCalendarDayValid
 example : Rule19MediatedCalendarDayValid
     { date := { year := 2027, month := 2, day := 1 }
       calendarDay := { weekday := .tuesday
+      isPublicHoliday := false
         month := 2
            dayOfMonth := 1 } } = false := by
   native_decide
 
 example : Rule19MediatedCalendarSequenceValid
     ([ { date := { year := 2026, month := 12, day := 31 }
-         calendarDay := { weekday := .thursday,
+         calendarDay := { weekday := .thursday
            isPublicHoliday := false
            month := 12
            dayOfMonth := 31 } },
        { date := { year := 2027, month := 1, day := 1 }
-         calendarDay := { weekday := .friday,
+         calendarDay := { weekday := .friday
            isPublicHoliday := false
            month := 1
            dayOfMonth := 1 } },
        { date := { year := 2027, month := 1, day := 2 }
-         calendarDay := { weekday := .saturday,
+         calendarDay := { weekday := .saturday
            isPublicHoliday := false
            month := 1
            dayOfMonth := 2 } } ]) = true := by
