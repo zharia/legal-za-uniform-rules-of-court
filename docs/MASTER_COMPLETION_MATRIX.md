@@ -7,7 +7,7 @@
 
 ## Purpose and authority
 
-This is the master object-level index for M0. It gives each canonical Rule, active form, amendment instrument and High Court Division a stable row and points to the specialist evidence register. It does not replace those registers or certify legal completeness. Existing records are credited only to the extent stated in their own evidence and limitations.
+This is the master object-level index for M0. It gives each canonical Rule, active form, amendment instrument and High Court Division a stable row and points to the specialist evidence register. It does not replace those registers or certify legal completeness. Existing records are credited only to the extent stated in their own evidence and limitations. The object-level disposition values in the tables below describe the completeness of each Rule, form, instrument or Division record; they are not the M0 milestone status. M0 itself is Complete at 7/7 exit deliverables (100%).
 
 **Status vocabulary:** `Partial` means an object exists in the inventory but its completion gate remains open; `Repealed` records historical status, not completion; `Primary-source gap` identifies unresolved primary-source verification; `Indexed / scope open` means a Division index or selected instruments are located but coverage is not exhaustive.
 
@@ -22,7 +22,7 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 
 ## Rule inventory — 91 identifiers
 
-| Rule | Heading | Base/source location | Structural markers | Existing model disposition | Source/version issue | M0 status  | Test evidence / status | Open work |
+| Rule | Heading | Base/source location | Structural markers | Existing model disposition | Source/version issue | Rule disposition | Test evidence / status | Open work |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Definitions | 310–357 | 0 | Expanded Rule1 baseline-definition model plus executable typed semantics: action/application initiation routes; practitioner status/admission/enrolment and named instrument identity; combined-summons annexure; civil High Court reference; both delivery duties; judge/Master/party/registrar/sheriff roles; court-day exclusions and day-based computation. Twelve positive/negative witnesses added. Referenced Acts are identity tokens only; no statutory content imported. | Full GN R.6504/2025 and R.6975/2025 definition/version overlays and every term's downstream semantic use remain open | Partial  | Rule 49A current and pre-2026 declarations indexed in `LEAN_MODEL_PROVENANCE.md`; GN R.6975/2025 direct source in `AMENDMENT_REGISTER.md`. | Clause-by-clause source/version proof, exceptions, discretion, remedies, negative/boundary tests and independent review. |
 | 1A | Application of the e-Justice system | GN R.6975/2025, effective 30 January 2026 | — | — top-level; 0 nested letter markers | Partial e-Justice operational-scope model; conditional activation only | Partial  | Rule 50 current and pre-2026 declarations indexed in `LEAN_MODEL_PROVENANCE.md`; GN R.6975/2025 direct source in `AMENDMENT_REGISTER.md`. | Clause-by-clause source/version proof, exceptions, discretion, remedies, negative/boundary tests and independent review. |
@@ -295,7 +295,7 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 
 ## High Court Divisions — nine indexes
 
-| Division | Official index | Current material identified | Existing coverage / open work | M0 disposition  | Seat register / source | Test evidence / status | Open work |
+| Division | Official index | Current material identified | Existing coverage / open work | Division index disposition | Seat register / source | Test evidence / status | Open work |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Eastern Cape | [Directives](https://www.judiciary.org.za/index.php/courts/high-courts/eastern-cape-division-of-the-high-court/directives) | Index lists the Eastern Cape Court Online Directive 1 of 2025 (index date 28 July 2026), plus earlier joint practice rules and seat/name directions. | Directive 1 of 2025 — Court Online (41-page PDF) digested; selected rollout, filing-hours, removal, urgent, unopposed-motion and Rule 31(5) requirements modelled. Complete earlier practice directions, seat-specific directives and local calendar remain open. | Indexed / scope open  | See `HIGH_COURT_SEAT_REGISTER.md` for the 16 gazetted main/local seats and GN 7648/2026; see `CIRCUIT_COURT_REGISTER.md` for the section 7 circuit-district inventory and outstanding Gazette-chain work. | Selected local predicates and browser/CI checks only; no exhaustive seat-specific legal test suite is claimed. | Per-seat registry/directive scope, section 7 circuit districts and their Gazette chains, all operative instruments, Court Online status, local calendars and deadline/boundary tests. |
 | Free State | [Directives](https://www.judiciary.org.za/index.php/courts/high-courts/free-state-division-of-the-high-court/directives) | Index lists Judge President's Practice Directive 1/2021 and historic COVID-era directions. | Index located; currentness of the 2021 practice directive and any later unlisted directions requires confirmation. | Indexed / scope open  | See `HIGH_COURT_SEAT_REGISTER.md` for the 16 gazetted main/local seats and GN 7648/2026. | Selected local predicates and browser/CI checks only; no exhaustive seat-specific legal test suite is claimed. | Per-seat registry/directive scope, circuits, all operative instruments, Court Online status, local calendars and deadline/boundary tests. |
@@ -311,7 +311,7 @@ This is the master object-level index for M0. It gives each canonical Rule, acti
 
 ## Source identity and provenance gaps
 
-| Item | Existing discrepancy / evidence | M0 disposition | Required next action |
+| Item | Existing discrepancy / evidence | Source evidence disposition | Required next action |
 |---|---|---|---|
 | GN R.2171, Gazette 8405 (6 October 1982) | Gazette scan reproduction distinguishes R.2170 (Appellate Division rules) from R.2171 (the several provincial/local Divisions); R.2171 inserts Rule 43(8) and substitutes Rule 70. | Resolved — identity corrected to R.2171 | Retain the Gazette scan link in the chronology; complete any deeper tariff/subrule semantic work under the relevant Rule and tariff milestones. |
 | GN R.3553, Gazette 2543 | Notice/publication date 17 October 1969 and commencement/effective date 1 November 1969 are distinct, not conflicting; later official Gazette preamble confirms the notice date. Annotated consolidation now identifies Rule 34(10), Rule 70(11), attorney tariff item 8 and notary tariff paragraph (a) as impacts; Rule 70(11) has a later 50%/100% snapshot discrepancy linked to R.1546/1978. Original Gazette text remains unlocated. | Date distinction resolved; impacts provision-mapped provisionally; original instrument proof open | Preserve separate date fields; verify exact amendments and the 1978 tariff transition against original Gazette pages. |
