@@ -8939,6 +8939,40 @@ example : Rule20DeclarationDateTimely
     { year := 2027, month := 3, day := 24 } = false := by
   native_decide
 
+
+/- Rule 20 trigger-day, month-end and leap-year boundaries. -/
+example : Rule20DeclarationDateTimely
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 1, day := 28 } = false := by
+  native_decide
+
+example : Rule20DeclarationDateTimely
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 1, day := 29 } = true := by
+  native_decide
+
+example : Rule20DeclarationDateTimely
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 18 } = true := by
+  native_decide
+
+example : Rule20DeclarationDateTimely
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 19 } = false := by
+  native_decide
+
+/-- The leap-day trigger and 21 March 2028 statutory holiday are both
+    handled by the shared Gregorian/statutory-holiday deadline engine. -/
+example : Rule20DeclarationDateTimely
+    { year := 2028, month := 2, day := 29 }
+    { year := 2028, month := 3, day := 22 } = true := by
+  native_decide
+
+example : Rule20DeclarationDateTimely
+    { year := 2028, month := 2, day := 29 }
+    { year := 2028, month := 3, day := 23 } = false := by
+  native_decide
+
 def rule21RequestLeadTimeSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 21 2 20 "date of trial"
 
