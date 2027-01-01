@@ -2415,3 +2415,10 @@ This closes the Form 8, 11 and 12 primary page-image blockers; it does not certi
 ## Form D — conflicting secondary text variant, 1 January 2027
 
 The SAFLII one-page reproduction used for the working transcription agrees with that transcription, but the current-facing SA Court Rules portal shows a different date placeholder (20… rather than 19…) and “This property/ies” rather than “The property/ies”. The Department-hosted consolidation confirms only the title and omits the body. Neither secondary source is a primary Gazette/Rules Board instrument. Do not modernise the transcription or treat either variant as authoritative until the Gazette form body/current prescribed version is obtained. The page-image proof remains outstanding.
+
+
+## 1 January 2027 — Form 21 calendar-validity validation closed
+
+The implementation commit `7c832ec46573284b1d54c7cb7054e9cbf16018b5` passed the integrated eight-module Lean build and unfinished-proof/axiom guard in [run #1548](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53100732147). The provenance/source-consistency documentation head `6e3c7b8c034ee3777168bdc95713f267761a1469` passed all Pages checks in [run #3192](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53101087639), including Playwright browser acceptance. This supersedes the earlier Pages provenance failure in #3189.
+
+The Form 21 calendar-date increment is validated. The following remain open and must not be inferred complete: (1) event actor identity/provenance and authentication of underlying evidence; (2) full Rule 46(11) event lifecycle and remaining Rule 46/46A cross-rule interactions; (3) the blank condition 9(a) commission formula in the prescribed form, which must remain unfilled absent an authoritative source; (4) Form D authoritative body/version and page-image proof; (5) Form 16B/Rule 54 legal resolution; (6) exhaustive source/version and clause-to-predicate reconciliation; (7) remaining typed form schemas and cross-form workflows; and (8) independent South African practitioner review. M5 remains Partial; no repository-wide completion claim is made.
