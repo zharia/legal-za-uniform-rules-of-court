@@ -10172,7 +10172,7 @@ def rule23StrikeOutFixture : Rule23ExceptionOrStrikeOut :=
     pleadingContainsScandalousVexatiousOrIrrelevantMatter := True
     strikeOutApplicationMade := True }
 
-def rule23UnopposedStrikeOutFixture : Rule23ExceptionOrStrikeOut :=
+def rule23UnopposedStrikeOutAcceptanceFixture : Rule23ExceptionOrStrikeOut :=
   { rule23StrikeOutFixture with
     rule6NoticeOfOppositionDelivered := False
     rule6QuestionOfLawNoticeDelivered := False
