@@ -44229,4 +44229,76 @@ example : ¬ Rule49RecordLapseDateTimelineCompliant2026
       recordCopiesServedDate := some { year := 2026, month := 3, day := 31 } } := by
   native_decide
 
+
+
+/-! Rule 50(5), (7)(a), (7)(d) and (9): date-linked hearing preparation.
+    The registrar's minimum hearing lead, written set-down notice, simultaneous
+    registrar record lodging, respondent service and the two heads deadlines
+    are each checked using the Rule 1 court-day calendar. -/
+
+def rule50HearingLeadDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 50 5 40
+    "registrar receipt of the hearing-date application"
+
+def rule50SetDownNoticeDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 50 5 20
+    "delivery of written set-down notice to parties and originating clerk"
+
+def rule50RecordServiceLeadDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 50 7 15
+    "delivery of two certified record copies to each other party"
+
+def rule50AppellantHeadsLeadDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 50 9 15
+    "hearing date for appellant statement of main points and authorities"
+
+def rule50RespondentHeadsLeadDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 50 9 10
+    "hearing date for respondent statement of main points and authorities"
+
+def rule50CourtDayMinimumLeadSatisfied
+    (spec : DeadlineSpecification)
+    (eventDate requiredDate : GregorianDate) : Bool :=
+  match resolveSouthAfricanDeadlineExpiry spec eventDate 100 .nextCourtDay 15 with
+  | some earliestDate => gregorianDateOnOrBefore earliestDate requiredDate
+  | none => false
+
+structure Rule50HearingDateTimeline2026 where
+  applicationReceivedDate : GregorianDate
+  registrarRecordLodgedDate : GregorianDate
+  hearingDate : GregorianDate
+  allPartiesConsentToEarlierHearingDateInWriting : Bool
+  writtenSetDownNoticeDate : GregorianDate
+  recordCopiesServedOnOtherPartiesDate : GregorianDate
+  appellantHeadsAndAuthoritiesDate : GregorianDate
+  respondentHeadsAndAuthoritiesDate : GregorianDate
+  deriving DecidableEq, Repr
+
+def Rule50HearingDateTimelineCompliant2026
+    (t : Rule50HearingDateTimeline2026) : Bool :=
+  gregorianDateStrictlyAfter t.hearingDate t.applicationReceivedDate &&
+  t.registrarRecordLodgedDate == t.applicationReceivedDate &&
+  (rule50CourtDayMinimumLeadSatisfied rule50HearingLeadDeadlineSpecification
+      t.applicationReceivedDate t.hearingDate ||
+    t.allPartiesConsentToEarlierHearingDateInWriting) &&
+  rule50CourtDayMinimumLeadSatisfied rule50SetDownNoticeDeadlineSpecification
+    t.writtenSetDownNoticeDate t.hearingDate &&
+  rule50CourtDayMinimumLeadSatisfied rule50RecordServiceLeadDeadlineSpecification
+    t.recordCopiesServedOnOtherPartiesDate t.hearingDate &&
+  rule50CourtDayMinimumLeadSatisfied rule50AppellantHeadsLeadDeadlineSpecification
+    t.appellantHeadsAndAuthoritiesDate t.hearingDate &&
+  rule50CourtDayMinimumLeadSatisfied rule50RespondentHeadsLeadDeadlineSpecification
+    t.respondentHeadsAndAuthoritiesDate t.hearingDate
+
+#eval resolveSouthAfricanDeadlineExpiry rule50HearingLeadDeadlineSpecification
+  { year := 2026, month := 1, day := 5 } 100 .nextCourtDay 15
+#eval resolveSouthAfricanDeadlineExpiry rule50SetDownNoticeDeadlineSpecification
+  { year := 2026, month := 1, day := 6 } 100 .nextCourtDay 15
+#eval resolveSouthAfricanDeadlineExpiry rule50RecordServiceLeadDeadlineSpecification
+  { year := 2026, month := 2, day := 2 } 100 .nextCourtDay 15
+#eval resolveSouthAfricanDeadlineExpiry rule50AppellantHeadsLeadDeadlineSpecification
+  { year := 2026, month := 2, day := 2 } 100 .nextCourtDay 15
+#eval resolveSouthAfricanDeadlineExpiry rule50RespondentHeadsLeadDeadlineSpecification
+  { year := 2026, month := 2, day := 9 } 100 .nextCourtDay 15
+
 end SouthAfricanUniformRules
