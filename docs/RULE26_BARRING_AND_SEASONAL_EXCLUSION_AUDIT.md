@@ -1,6 +1,6 @@
 # Rule 26 — Failure to deliver pleadings: barring and seasonal exclusion audit
 
-**Status:** Partial — the five-court-day notice period is executable, including the inclusive 16 December–15 January exclusion; the bar routes are distinguished; Rule 27(2)/(3) now provides a tested remedial bridge that does not treat an application alone as lifting a bar. Underlying deadlines and agreed-period expiry remain supplied inputs, although the affected pleading deadlines are separately computed in the relevant rule models.  
+**Status:** Partial — the five-court-day notice period is executable; the source-defined pleading-delivery deadline inventory across Rules 8 and 20–26 is now explicit; Rule 25(1), (4) and (5) clocks and the Rule 20/22/23/8 deadline routes are date-derived; Rule 27 relief is composed through actual court orders. The Rule 41A mediation suspension is a known cross-rule clock modifier but is not yet date-integrated with the Rule 26 and underlying pleading clocks. Agreed-period expiry remains an explicit input.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 26, lines 1970–1983, and Rule 1, lines 310–357, including only the substitution annotation printed in the supplied transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -16,12 +16,32 @@ Rule 26 is recorded as substituted by GNR 2164 (G. 10958, effective 2 October 19
 | 26(1), agreed further period | Failure to deliver within the notice period or further period agreed between parties causes default and ipso facto bar | `agreedFurtherPeriod`, `agreedFurtherPeriodExpired`, `pleadingDeliveredWithinNoticePeriodOrAgreement` | Agreed-period expiry remains a supplied proposition; no duration is invented. |
 | 26 proviso | Days 16 December–15 January inclusive are not counted in time allowed for delivery of any pleading | `isRule26SeasonalExclusionDate`, `rule26SeasonalExclusionDatesBetween` | Inclusive boundaries are tested; seasonal exclusions now feed the Rule 20 declaration, Rule 22 plea/exception, Rule 23 exception-delivery and Rule 25 pleading clocks. Rule 21 request/response periods are not pleadings and do not inherit this pleading-only exclusion. |
 
+## Complete source-defined pleading-delivery clock inventory
+
+The inventory below is limited to the supplied Uniform Rules transcription. “Pleading” is not treated as synonymous with every notice, application, affidavit or further-particulars request. The Rule 26 seasonal exclusion is applied to time allowed for delivery of pleadings, not indiscriminately to every procedural period.
+
+| Source | Delivery clock / event | Rule 26 treatment | Executable model |
+|---|---|---|---|
+| Rule 8(11) | Principal-case plea within 10 days after delivery of notice of intention to enter the principal case | Seasonal exclusion applies; special consequence is ipso facto finality of provisional sentence, not the Rule 26 notice-first bar | Rule8PrincipalCasePleaDeliveryWithinTenDays; Rule8PrincipalCasePleaDeadlineExpired |
+| Rule 20(1) | Declaration within 15 days after receipt of notice of intention to defend, except combined summons | Other-pleading route; underlying deadline must expire before Rule 26 notice | rule20DeclarationDeadlineSpecification; Rule26OtherPleadingDeadlineKind.rule20Declaration |
+| Rule 22(1) | Plea/exception within 20 days after service of declaration or delivery of notice for combined summons | Other-pleading route; underlying deadline must expire before Rule 26 notice | rule22PleaDeadlineSpecification; Rule26OtherPleadingDeadlineKind.rule22PleaOrException |
+| Rule 23(1)(b) | Exception within 10 days after reply received, or 15 days after reply is due | Other-pleading route; both clocks exclude the Rule 26 seasonal period | Rule26OtherPleadingDeadlineKind.rule23ExceptionAfterReply / rule23ExceptionAfterReplyDue |
+| Rule 24(1) | Claim in reconvention is delivered with the plea; later delivery only by agreement or court permission | No separate fixed period in Rule 24; ordinary route follows the Rule 22 plea clock unless later delivery is agreed/permitted | Rule24 model; Rule22 deadline route |
+| Rule 25(1) | Replication and plea in reconvention within 15 days after service of plea | Ipso facto Rule 26 bar; no separate five-day notice | Rule25PleadingDeadlineKind.subrule1ReplicationOrPleaInReconvention |
+| Rule 25(4) | Replication in reconvention within 10 days after delivery of plea in reconvention | Ipso facto Rule 26 bar; no separate five-day notice | Rule25PleadingDeadlineKind.subrule4ReplicationInReconvention |
+| Rule 25(5) | Further pleading within 10 days after previous pleading delivered by opposite party | Ipso facto Rule 26 bar; no separate five-day notice | Rule25PleadingDeadlineKind.subrule5FurtherPleading |
+| Rule 26(1) | Other pleading: five days after delivery of notice requiring it | Notice-first bar; five countable court days after notice, with seasonal exclusion | rule26BarNoticeDeadlineSpecification; Rule26FiveCourtDaysElapsed |
+
+**Explicit non-pleading periods:** Rule 21(2)'s 20-day pre-trial request lead and 10-day further-particulars response are not pleading-delivery periods. Rule 23(1)(a)/(2)(a) notice and cure periods, Rule 23(2) strike-out set-down, and Rule 41A mediation completion/notice periods are not new pleading-delivery deadlines. Rule 41A(4)(c)/(5)(b), however, suspends prescribed pleading-delivery time limits for the relevant party/parties from the signed mediation minute to conclusion; it is a clock modifier, not an additional deadline.
+
+**Cross-rule limitation:** the current Rule 26/Rule 20/22/23/25 date engines apply the Rule 26 seasonal exclusion. They do not yet add the Rule 41A mediation suspension interval to the underlying deadline or five-day Rule 26 notice calculation. The date/time boundary of mediation conclusion must not be invented; the integration increment must preserve that source limitation explicitly.
+
 ## Executable evidence
 
 - Five-day bar-notice period: five countable court days elapsed is not yet barred; six is.
 - Seasonal period: 16 December and 15 January are excluded; 15 December and 16 January are not.
 - Seasonal crossing: a notice delivered 10 December 2026 has five countable days by 19 January 2027 and six by 20 January 2027.
-- Rule 20, Rule 22, Rule 23 exception delivery and Rule 25 date functions now pass the Rule 26 seasonal-exclusion list to the shared deadline engine.
+- Rule 20, Rule 22, Rule 23 exception delivery and all three Rule 25 pleading clocks pass the Rule 26 seasonal-exclusion list to the shared deadline engine. Rule 25(5) now has its own 10/11-court-day boundary pair.
 - Theorem witnesses distinguish the ipso facto bar for replication/subsequent pleadings from the notice-first route for other pleadings.
 
 ## Semantic cautions and remaining closure work
@@ -34,13 +54,13 @@ Rule 26 is recorded as substituted by GNR 2164 (G. 10958, effective 2 October 19
 
 ## Acceptance evidence still required
 
-- [ ] Add cross-year tests for Rule 20, Rule 22, Rule 23 exception delivery and Rule 25 that prove the seasonal pause at both ends and resumption after 15 January.
-- [ ] Add underlying-deadline expiry and timely/late-delivery negative witnesses for both Rule 26 bar routes.
-- [ ] Add agreed-further-period positive/negative witnesses, including delivery on the agreed expiry date and after it.
-- [ ] Reconcile every pleading deadline in the 91-rule set against the Rule 26 seasonal proviso; ensure non-pleading periods are not accidentally paused.
-- [ ] Verify the shared holiday and seasonal-calendar inputs only against source material directly indexed in the repository source documentation.
+- [ ] Add complete mediation-date suspension composition from Rule 41A(4)(c)/(5)(b) to the Rule 26 five-day notice and underlying pleading clocks; preserve the unknown intra-day conclusion boundary as an explicit limitation.
+- [x] Add positive/negative underlying-deadline and timely/late-delivery witnesses for the Rule 25 automatic-bar route and the non-Rule-25 notice-first route.
+- [x] Add agreed-further-period positive/negative witnesses; the expiry fact remains explicit because Rule 26 prescribes no uniform agreed duration.
+- [x] Reconcile source-defined pleading-delivery clocks in Rules 8 and 20–26; distinguish Rule 21 further particulars, Rule 23 notices/set-down and Rule 41A mediation periods from pleading delivery.
+- [x] Verify the shared Rule 1 court-day and Rule 26 seasonal-exclusion functions against the supplied source transcription; the Rule 41A suspension interval remains a separate cross-rule modifier.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
-- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+- [x] Integrated Lean #1705 and Pages #3256 passed the current Rule 25(5) boundary and refreshed provenance; rerun after the Rule 41A integration.
 
 **Source-proof disposition:** Rule 26 and Rule 1 transcriptions and the inline substitution annotation have been reviewed. Rule 26 remains **Partial** pending the listed cross-rule, agreement and source/version proof.
 
@@ -62,3 +82,8 @@ The Rule 8(8) court-ordered plea route is now represented in `Rule26OtherPleadin
 The Rule 8(11) principal-case plea clock is also date-derived and applies the inclusive 16 December–15 January pleading exclusion. A 10 December 2026 notice gives 26 January 2027 as the last tested compliant day; 27 January is rejected. This correction prevents the seasonal exclusion from being inconsistently applied between Rule 8 and Rule 26.
 
 The full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53115318796) on `111d06ec60127affa21e2797ab2ed7ac0477d4f9`. The 4,692-declaration provenance was regenerated in `34950b082401891daecf501de1f5b4b54b04e7fc`. Pages/source-consistency/browser validation against the current documentation head remains pending. Rule 26 remains **Partial**: the complete 91-rule inventory of pleading-delivery periods, all agreed-period cases and independent source/version review remain open.
+
+
+## Rule 25(5) subsequent pleading boundary — 2 January 2027
+
+Added separate positive/negative tests for the Rule 25(5) ten-court-day subsequent-pleading clock: ten counted days is not yet expired; eleven is. This closes a missing direct boundary pair for the third Rule 25 deadline kind. Full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1705](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53213762123); the refreshed 4,915-declaration provenance passed in [Pages run #3256](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53213837854).
