@@ -107,141 +107,58 @@ example :
 
 /-! ## Rule 21 — further particulars -/
 
-structure FurtherParticularsRequest where
-  pleadingsClosed : Prop
-  daysBeforeTrial : Nat
-  strictlyNecessaryForTrial : Prop
-  requestDelivered : Prop
-  daysToReply : Nat
-  replyDelivered : Prop
-  requestingPartyLitigatesInPerson : Prop
-  replyingPartyLitigatesInPerson : Prop
-  requestSignedByAdvocateAndAttorney : Prop
-  requestSignedByQualifyingAttorneyAlone : Prop
-  replySignedByAdvocateAndAttorney : Prop
-  replySignedByQualifyingAttorneyAlone : Prop
-  failureToDeliverTimeouslyOrSufficiently : Prop
-  applicationForDeliveryOrder : Prop
-  applicationForDismissalOrStrikeOut : Prop
-  courtMakesAppropriateOrder : Prop
-  trialConcluded : Prop
-  courtConsideredNecessityOfParticulars : Prop
-  requestUnnecessary : Prop
-  replyUnnecessary : Prop
-  costsOfAndFlowingFromRequestDisallowed : Prop
-  costsOfAndFlowingFromReplyDisallowed : Prop
-  courtOrdersWastedCosts : Prop
-  wastedCostsOrderedAgainst : Option Rule21Party
-  wastedCostsBasis : Option Rule21WastedCostsBasis
+/-! ## Rule 21 — further particulars (canonical compatibility layer) -/
 
-/-- Retained for compatibility with the civil-sequence module, but each
-    party's in-person status and signature route is now checked separately
-    using the canonical Rule 21 route predicate. -/
-def LegacyRule21SignatureCompliant (p : FurtherParticularsRequest) : Prop :=
-  (p.requestDelivered →
-    Rule21SignatureRouteCompliant p.requestingPartyLitigatesInPerson
-      p.requestSignedByAdvocateAndAttorney p.requestSignedByQualifyingAttorneyAlone) ∧
-  (p.replyDelivered →
-    Rule21SignatureRouteCompliant p.replyingPartyLitigatesInPerson
-      p.replySignedByAdvocateAndAttorney p.replySignedByQualifyingAttorneyAlone)
+/-- Retained name for older civil-sequence references. The actual fields and
+    semantics are now the canonical date-based Rule 21 model in
+    RuleSpecificModels; no elapsed-day shadow model is maintained here. -/
+abbrev FurtherParticularsRequest := Rule21FurtherParticulars
 
-theorem legacy_rule21_signature_model_uses_independent_party_routes
+def LegacyRule21SignatureCompliant
+    (p : FurtherParticularsRequest) : Prop :=
+  Rule21SignatureCompliant p
+
+theorem legacy_rule21_signature_model_is_canonical
     (p : FurtherParticularsRequest) :
-    LegacyRule21SignatureCompliant p =
-      ((p.requestDelivered →
-          Rule21SignatureRouteCompliant p.requestingPartyLitigatesInPerson
-            p.requestSignedByAdvocateAndAttorney p.requestSignedByQualifyingAttorneyAlone) ∧
-        (p.replyDelivered →
-          Rule21SignatureRouteCompliant p.replyingPartyLitigatesInPerson
-            p.replySignedByAdvocateAndAttorney p.replySignedByQualifyingAttorneyAlone)) := rfl
+    LegacyRule21SignatureCompliant p = Rule21SignatureCompliant p := rfl
 
-def Rule21CourtRemedyAvailable (p : FurtherParticularsRequest) : Prop :=
-  p.failureToDeliverTimeouslyOrSufficiently ∧
-    (p.applicationForDeliveryOrder ∨ p.applicationForDismissalOrStrikeOut)
+def Rule21CourtRemedyAvailable
+    (p : FurtherParticularsRequest) : Prop :=
+  Rule21CourtApplicationAvailable p
 
-def LegacyRule21CourtOrderCompliant (p : FurtherParticularsRequest) : Prop :=
-  p.courtMakesAppropriateOrder → Rule21CourtRemedyAvailable p
+def LegacyRule21CourtOrderCompliant
+    (p : FurtherParticularsRequest) : Prop :=
+  Rule21CourtOrderCompliant p
 
-/-- Compatibility costs predicate follows the canonical Rule 21(5)
-    distinction: review is mandatory at trial conclusion; costs of each
-    unnecessary request/reply are disallowed separately. -/
-def LegacyRule21CostsReviewCompliant (p : FurtherParticularsRequest) : Prop :=
-  p.trialConcluded →
-    (p.courtConsideredNecessityOfParticulars ∧
-      (p.requestUnnecessary →
-        p.costsOfAndFlowingFromRequestDisallowed) ∧
-      (p.replyUnnecessary →
-        p.costsOfAndFlowingFromReplyDisallowed))
+def LegacyRule21CostsReviewCompliant
+    (p : FurtherParticularsRequest) : Prop :=
+  Rule21CostsReviewCompliant p
 
-def LegacyRule21WastedCostsOrderCompliant (p : FurtherParticularsRequest) : Prop :=
-  p.courtOrdersWastedCosts →
-    (p.trialConcluded ∧
-      (p.requestUnnecessary ∨ p.replyUnnecessary) ∧
-      p.wastedCostsOrderedAgainst.isSome ∧
-      p.wastedCostsBasis.isSome)
+def LegacyRule21WastedCostsOrderCompliant
+    (p : FurtherParticularsRequest) : Prop :=
+  Rule21WastedCostsOrderCompliant p
 
-def LegacyRule21WastedCostsNormativeForce : NormativeForce := .discretionary
+def LegacyRule21WastedCostsNormativeForce : NormativeForce :=
+  Rule21WastedCostsNormativeForce
 
-theorem legacy_rule21_wasted_costs_power_is_discretionary :
-    LegacyRule21WastedCostsNormativeForce = .discretionary := rfl
-
-def legacyRule21FurtherParticularsFixture : FurtherParticularsRequest where
-  pleadingsClosed := True
-  daysBeforeTrial := 20
-  strictlyNecessaryForTrial := True
-  requestDelivered := True
-  daysToReply := 10
-  replyDelivered := True
-  requestingPartyLitigatesInPerson := True
-  replyingPartyLitigatesInPerson := False
-  requestSignedByAdvocateAndAttorney := False
-  requestSignedByQualifyingAttorneyAlone := False
-  replySignedByAdvocateAndAttorney := False
-  replySignedByQualifyingAttorneyAlone := True
-  failureToDeliverTimeouslyOrSufficiently := False
-  applicationForDeliveryOrder := False
-  applicationForDismissalOrStrikeOut := False
-  courtMakesAppropriateOrder := False
-  trialConcluded := False
-  courtConsideredNecessityOfParticulars := False
-  requestUnnecessary := False
-  replyUnnecessary := False
-  costsOfAndFlowingFromRequestDisallowed := False
-  costsOfAndFlowingFromReplyDisallowed := False
-  courtOrdersWastedCosts := False
-  wastedCostsOrderedAgainst := none
-  wastedCostsBasis := none
-
-example : LegacyRule21SignatureCompliant
-    legacyRule21FurtherParticularsFixture := by
-  simp [LegacyRule21SignatureCompliant, Rule21SignatureRouteCompliant,
-    legacyRule21FurtherParticularsFixture]
-
-example : LegacyRule21CostsReviewCompliant
-    legacyRule21FurtherParticularsFixture := by
-  simp [LegacyRule21CostsReviewCompliant, legacyRule21FurtherParticularsFixture]
-
-example : ¬ LegacyRule21SignatureCompliant
-    { legacyRule21FurtherParticularsFixture with
-      requestingPartyLitigatesInPerson := False
-      requestSignedByAdvocateAndAttorney := False
-      requestSignedByQualifyingAttorneyAlone := False } := by
-  simp [LegacyRule21SignatureCompliant, Rule21SignatureRouteCompliant,
-    legacyRule21FurtherParticularsFixture]
-
-def ValidFurtherParticularsRequest (p : FurtherParticularsRequest) : Prop :=
-  (p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
-    p.strictlyNecessaryForTrial ∧ p.requestDelivered) →
-      (p.daysToReply ≤ 10 ∧ p.replyDelivered ∧ LegacyRule21SignatureCompliant p)
+def ValidFurtherParticularsRequest
+    (p : FurtherParticularsRequest) : Prop :=
+  Rule21ProcedureCompliant p
 
 theorem further_particulars_are_confined_to_necessity
     (p : FurtherParticularsRequest)
-    (h : p.pleadingsClosed ∧ p.daysBeforeTrial ≥ 20 ∧
-      p.strictlyNecessaryForTrial ∧ p.requestDelivered)
+    (h : p.pleadingsClosed ∧
+      Rule21RequestDateTimely p.requestDate p.trialDate = true ∧
+      p.strictlyNecessaryForTrialPreparation ∧ p.requestDelivered)
     (hv : ValidFurtherParticularsRequest p) :
-    p.daysToReply ≤ 10 ∧ p.replyDelivered := by
-  have hresult := hv h
-  exact ⟨hresult.1, hresult.2.1⟩
+    p.replyDelivered ∧
+      Rule21ReplyDateTimely p.requestReceiptDate p.replyDeliveryDate = true := by
+  rcases hv with ⟨_, _, _, hreply, _, _, _⟩
+  exact hreply h.2.2.2
+
+example : ValidFurtherParticularsRequest rule21FurtherParticularsFixture := by
+  exact rule21FurtherParticularsFixture
+
 
 /-! ## Rule 22 — plea -/
 
