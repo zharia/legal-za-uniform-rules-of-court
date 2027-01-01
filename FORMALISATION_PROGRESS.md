@@ -30,6 +30,10 @@ Implementation commit: 4700927978187e71eb6673dcc79d531b4b9aa992. Provenance comm
 
 Extended the Rule 41A date-suspension integration to Rule 25(1), (4) and (5) automatic-bar clocks. The model retains the distinction between Rule 25's ipso facto bar and Rule 26's notice-first route; it does not impose the five-day notice on Rule 25. Rule 25(5) ten/eleven-day tests cover the three-day mediation pause. Code commit 4342478a8a4afa684c700920d455b36d4801b41f; provenance commit 77bfc487d511ffca71222795eb3f451874c389fe. Lean #1710 and Pages #3276 are pending.
 
+## 2 January 2027 — Rule 25 mediated deadline coverage expanded
+
+Added direct mediation-adjusted boundary pairs for all three Rule 25 automatic-bar clocks: subrule (1) 15/16 days; subrule (4) 10/11 days; subrule (5) 10/11 days. The negative delivered-pleading witness now tests after expiry, so it isolates delivery as the defeating condition. Code commit a1ddc815c59a16d0e894f42d532d8cd18397800d; provenance refresh 9343bfb6cba38d3047cdddbd6cb48c859e5bdefd. Lean #1711 and Pages validation are pending.
+
 ## Latest validated code and documentation state — 2 January 2027 (current)
 
 - **Code head:** cf255f60ca686a7f9ed4b83cab69abfe2614a0fc.
