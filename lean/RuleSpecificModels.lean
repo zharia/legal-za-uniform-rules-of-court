@@ -3810,6 +3810,22 @@ theorem rule70_taxation_seasonal_exception_allows_written_consent :
         writtenConsentToAbsence := true
         writOrPostWritBill := false } = true := by decide
 
+/- Rule70(3C) seasonal boundary is inclusive through 15 January. The
+   following day returns to the ordinary taxation-date rule. -/
+example : rule70TaxationDatePermitted
+    { taxationDate := { year := 2027, month := 1, day := 15 }
+      objectionPeriodExpiredBeforeSeason := false
+      noNoticeOfIntentionToOppose := false
+      writtenConsentToAbsence := false
+      writOrPostWritBill := false } = false := by decide
+
+example : rule70TaxationDatePermitted
+    { taxationDate := { year := 2027, month := 1, day := 16 }
+      objectionPeriodExpiredBeforeSeason := false
+      noNoticeOfIntentionToOppose := false
+      writtenConsentToAbsence := false
+      writOrPostWritBill := false } = true := by decide
+
 /-! Calendar-month and year periods are kept distinct from Rule 1 day
 periods. Month-end dates clamp to the last valid day of the target month.
 -/
