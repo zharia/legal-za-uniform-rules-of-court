@@ -50,18 +50,14 @@ Create/maintain one row per canonical Rule identifier and linked subrule, plus s
 - status and blocker reason;
 - evidence links and last validated commit/run.
 
-Use these statuses consistently:
+Use the repository-wide canonical statuses from `AGENTS.md` consistently:
 
 - `Not started`
 - `In progress`
-- `Implemented`
-- `Verified`
-- `Source blocked`
-- `Independently audited`
-- `Repealed / historical`
-- `Out of national Rule scope`
+- `Partial`
+- `Blocked` (with the exact missing source, reviewer, decision or test)
 
-A Rule is not `Verified` merely because it compiles. Its operative source provisions must all have dispositions and the required tests and traceability. `Source blocked` is reserved for a specific missing source fact that cannot be resolved from the admitted repository corpus; it must not be used to disguise unfinished modelling.
+Use separate disposition fields for historical/repealed provisions and material outside national Rule scope; do not create competing status vocabularies. A Rule is not `Complete` merely because it compiles. Its operative source provisions must all have dispositions and the required tests, source/version traceability, cross-Rule assurance and independent review. `Source blocked` is reserved for a specific missing source fact that cannot be resolved from the admitted repository corpus; it must not be used to disguise unfinished modelling.
 
 ### B — Amendment and commencement reconciliation
 
