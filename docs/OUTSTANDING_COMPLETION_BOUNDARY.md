@@ -2506,3 +2506,10 @@ Code head cba560b2225f3bb68c7b961bf0a320219a78cd85 covers Rule50 date boundaries
 Validation: #1667 passed the integrated build for 24df0e5465f58f1ff648b7d2feb5c02373339d6f; #1668 passed Rule50 date examples; #1669 passed the Rule49 accepted-record semantic correction. #1670 exposed missing within-40-day facts; #1671 exposed proposition-valued state that could not be evaluated by the executable tests. Both defects were repaired; run #1672 is pending.
 
 Provenance is exact: 4,860 declarations, 4,858 unique names, 420 groups and 419 explicit source-linked groups, with zero missing/extra names or stale lines. Rules48–53 remain **Partial** pending year/holiday/extension cases, service/remedy alternatives, GN R.2642 and GN R.3397/2023 source/page-image proof, cross-Rule assurance and independent practitioner review.
+
+
+## Rule 49 current/historical record separation and Rule 57 provenance correction — 1 January 2027
+
+The current Rule49(7)(a) record-acceptance route now has its own contract for e-Justice, offline three/two copies and registrar late acceptance by written agreement or affidavit stating that condonation will be sought. The former 40-court-day lapse condition under Rule49(7)(c)–(d), deleted by GN R.6975/2025 effective 30 January 2026, is retained only as a historical pre-30 January 2026 model with distinct identifiers. The current appeal contract no longer conflates the two versions.
+
+Twelve existing Rule57 candidate/qualification declarations have been added to the provenance ledger, with relief-specific source mapping. Inventory is 4,877 declaration occurrences / 4,875 unique keys / 421 module-section groups / 420 source-linked groups. Code head for this correction is pending CI; Pages/provenance/source/browser validation on the resulting docs commit is pending. Rules49 and 57 remain **Partial**.

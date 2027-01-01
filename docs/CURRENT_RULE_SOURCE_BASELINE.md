@@ -130,6 +130,9 @@ The Rule 49 implementation now has typed predicates for all currently operative 
 
 This closes the Rule 49 implementation/source-overlay workstream at the current-rule level, subject to two limitations: (1) the original 1965 Rule 49 text has not been independently page-image proofed paragraph by paragraph; and (2) the implementation has not yet undergone independent practitioner validation. Those limitations are not hidden by the model-coverage claim.
 
+
+**Version guard:** the 40-court-day record-filing/service default and other-party lapse-order mechanism formerly found in Rule49(7)(c)–(d) is retained in Lean only as a historical pre-30 January 2026 version. GN R.6975/2025 deleted those paragraphs with effect from 30 January 2026. The current Rule49(7)(a) record-acceptance contract is separate and covers e-Justice delivery, the three-registrar/two-respondent offline copy route, and the written-agreement or affidavit/condonation-indication basis on which the registrar may accept an application without copies. The current Rule49CivilAppealCurrent2026 model does not depend on the historical 40-day branch.
+
 ## Rule 53 current-law overlay — GN R.6975/2025
 
 GN R.6975/2025, GG 53897, 24 December 2025, effective 30 January 2026, amends Rule 53 at Gazette pp. 38–39:

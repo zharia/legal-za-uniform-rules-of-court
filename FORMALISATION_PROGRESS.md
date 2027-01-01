@@ -5021,3 +5021,16 @@ The integrated eight-module Lean build and unfinished-proof/axiom guard **passed
 **Validation history:** #1667 passed the eight-module build for 24df0e5465f58f1ff648b7d2feb5c02373339d6f; #1668 passed Rule50 date fixtures; #1669 passed first Rule49 accepted-record logic. #1670 failed on absent within-40-court-day facts; those were added. #1671 then failed because proposition-valued state prevented executable decidability; the model and aggregate were converted to Boolean state/results without removing legal gateways. Run #1672 is pending for this code head.
 
 **Exact provenance:** 4,860 declaration occurrences / 4,858 unique keys / 420 groups / 419 explicitly source-linked. All eight modules reconcile exactly: no missing/extra declaration names, count mismatches or stale line references. Rules 48–53 remain **Partial**. Year/holiday/extension matrices, service/remedy alternatives, source/Gazette page-image proof and independent practitioner review remain open.
+
+
+## Rule 49 current/historical record branch correction and Rule 57 provenance reconciliation — 1 January 2027
+
+**Prior validated head:** 763cc486768e49b193f13e57e6f62cde0be39179; full eight-module Lean run #1679 passed for that head. Its 40-court-day Rule49 record-lapse route was labelled as 2026/current, despite the repository's admitted GN R.6975/2025 source baseline recording deletion of former Rule49(7)(c)–(d), effective 30 January 2026. That version-label defect is now corrected.
+
+- Current Rule49(7)(a) has a distinct contract: an accepted hearing-date application with ready record copies uses the e-Justice route when operational or three registrar copies plus two respondent copies when unavailable; non-ready record acceptance requires registrar acceptance and either a written agreement or affidavit explaining omission and stating that condonation will be sought.
+- The previous 40-court-day record-filing/service and other-party lapse-order logic is preserved under Rule49Pre30Jan2026 identifiers and explicitly marked historical. It is not composed into the current Rule49CivilAppealCurrent2026 contract.
+- Added five declaration-level entries (record-acceptance facts, predicate, projection theorem and two fixtures) and positive/negative tests for e-Justice, offline copies, written agreement, affidavit/condonation, missing copies and missing late-acceptance authority.
+- Reconciled 12 pre-existing Rule57 candidate/qualification declarations that had been present in Lean but omitted from the provenance ledger. Their source-linked section now records relief-specific candidate particulars and the professional-qualification/practicability condition.
+- The exact inventory is **4,877 declaration occurrences / 4,875 unique declaration keys / 421 module-section groups / 420 explicitly source-linked groups**, with duplicate provenance rows removed and all line references refreshed against eight modules.
+
+**Validation:** run #1679 validates only the preceding code head. The current changes require a fresh full Lean build and unfinished-proof/axiom guard, then Pages provenance/source/browser validation on the resulting docs commit. Rules49 and 57 remain **Partial**; the version correction does not close every Rule49 clause, amendment source, page-image issue or independent practitioner review.
