@@ -5091,3 +5091,18 @@ The integrated Rule56 criminal-service/evidence-extension contract at code head 
 - Four new declarations were added to the Rule59–61 provenance group. The refreshed eight-module inventory is 4,888 declarations / 4,886 unique declaration keys / 420 provenance groups / 419 source-linked groups. All existing RuleSpecificModels line references were regenerated (1,070 updated); exact name, multiplicity and line comparison now passes across all eight modules.
 
 **Validation:** Rule58 code head `cd580023232e184512fd2fd143fc325c6da81e0a` passed full eight-module Lean run #1685. Rules59–61 head `dffa28aaa7b54d6f291bbd0dff483150ee52555d` corrected two errors from failed run #1686 (Rule60 projection result and Rule61 comment syntax); corrected full build #1687 is in progress. Pages/provenance/source/browser validation follows this documentation commit. Rules58–61 remain **Partial**.
+
+
+## Rule62 exhibit exception and Rules64/64A archive-date computation — 1 January 2027
+
+**Code head:** a7bb7d3550ce7d7e1c28d75469345ba8d032c2ec.
+
+- **Rule62(2):** the 2026 e-Justice filing/bundle contract now expressly records whether the document is an exhibit or facsimile. Legibility and print/paper standards are enforced only for non-exhibits/non-facsimiles, preserving the source exception. New positive/negative fixtures cover the exception, non-exhibit legibility, additional-judge copies, PDF/non-PDF conversion agreement and original retention, represented-respondent affidavit details, public file-access route and service-desk support.
+- **Rule64:** replaced reliance on an unsupported elapsed-three-years flag with a Gregorian anniversary resolver from the date of the last document filed. The date-consistency predicate forces the retained procedural flag to agree with the computed result.
+- **Rule64A:** added a separate Gregorian 30-year anniversary from disposal of the criminal case and a consistency gate tying the transfer trigger to that date.
+- Eight date structures/functions plus three projection theorems have been added; the Rule62 e-Justice fixture adds one declaration, 12 new declarations overall. Eight calendar witnesses cover before/on anniversaries, leap-day month-end clamping, strict same-day rejection and invalid input dates.
+- The date helper requires a caller-supplied MonthEndPolicy; because the supplied Rules do not specify leap-day month-end treatment, the model does not pick a legal convention. The Archives Act remains an opaque dependency; no external statutory text is imported.
+
+**Inventory:** 4,900 declarations across eight Lean modules, 4,898 unique declaration keys, 420 provenance groups and 419 explicitly source-linked groups. All RuleSpecificModels provenance references have been regenerated; exact name, multiplicity and line checks pass.
+
+**Validation:** Rules59–61 passed the full eight-module Lean build in run #1688 for 62f84f568b287e14c490c0177c5712999e9a83e3. The combined Rule62/64/64A code head a7bb7d3550ce7d7e1c28d75469345ba8d032c2ec is under integrated Lean run #1690. Pages/provenance/source/browser validation follows the updated documentation commit. Rules62, 64 and 64A remain Partial.

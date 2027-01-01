@@ -1,0 +1,33 @@
+# Rules 62, 64 and 64A — filing/e-Justice bundles and archival time limits
+
+**Audit date:** 1 January 2027  
+**Disposition:** Partial  
+**Source boundary:** Rule62 base text at Uniform-Rules-of-Court.md:5811–5845; its GN R.6975/2025 e-Justice overlay is referenced only as recorded in the repository's AMENDMENT_REGISTER.md; Rules64/64A at Uniform-Rules-of-Court.md:5916–5930. No outside statutory or commentary premise is imported.
+
+## Rule 62(1)–(7) and GN R.6975/2025 e-Justice filing/bundle overlay
+
+The base Rule62 model covers additional judge copies, document legibility/quality/format and the reproduction route, concise consecutively numbered paragraphs, applicant/plaintiff collation and index at least five days before hearing, attorney name/address on a represented respondent affidavit, registrar's discretionary rejection, and good-cause permission for parties or personally interested persons to inspect/copy at the registrar's office.
+
+The 2026 e-Justice model additionally covers file-access routes, electronic trial bundles, PDF/non-PDF handling, original retention where a non-PDF is used by agreement, represented-affidavit contact details and service-desk assistance for non-e-Justice users. The Rule62(2) exception is now explicit: exhibits/facsimiles do not inherit the ordinary document paper/printing/legibility requirements. Positive/negative cases reject non-exhibit illegibility, missing multi-judge copies, non-PDF without inability/conversion agreement/original retention, missing represented-affidavit details, absent file-access route and unassisted non-E-Justice users.
+
+**Remaining:** complete every GN R.6975/2025 e-Justice clause-to-model/source-line mapping and amendments/commencement; connect paper and electronic bundle rules where operative text requires; test remaining Rule62 registrar rejection/inspection exceptions and service channels; independent practitioner review.
+
+## Rule 64: destruction of documents
+
+The model separates eligibility for the registrar's power from actual discretionary authorisation. Eligibility requires: matter not adjudicated; matter not withdrawn; related documents filed in the registrar's office; three years elapsed from the last filing; and destruction subject to the Archives Act.
+
+The new Rule64CivilDestructionTimeline takes the actual last-document filing date, assessment date and an explicit MonthEndPolicy. Rule64CivilDestructionThreeYearsElapsed calculates the third calendar anniversary using the existing Gregorian helper. Rule64CivilDestructionDateConsistent ties the former elapsed boolean to the computed result. Fixtures cover the day before and the anniversary for a 29 February trigger, strict same-day rejection where that date does not exist, and invalid dates.
+
+**Remaining:** the supplied Rule64 text does not state how a leap-day filing anniversary should be handled in a non-leap year. The implementation exposes clamp-to-month-end and strict-same-day choices as explicit parameters and does not choose between them. Archives Act conditions remain opaque until the directly supplied source corpus contains the operative text; complete source/version reconciliation and independent review.
+
+## Rule 64A: transfer of criminal evidence records
+
+Transfer is mandatory only for minutes of evidence or proceedings in criminal cases, and the 30-year clock runs from disposal of the criminal case. Rule64ACriminalTransferTimeline uses the disposal date—not the date of last filing—and the assessment date plus explicit month-end policy. The date-consistency predicate ties the existing 30-year flag to the calculated anniversary. Tests cover before/on the 30-year leap-day anniversary, strict same-day rejection and invalid dates.
+
+**Remaining:** exact month-end treatment is not specified in the supplied Rule64A text. The Archives Act section 5 depot and custody content remains opaque; source/version and independent review remain open.
+
+## Validation boundary
+
+Rules59–61 passed the full eight-module Lean build in run #1688 for code head 62f84f568b287e14c490c0177c5712999e9a83e3. The Rule62/64/64A combined code at a7bb7d3550ce7d7e1c28d75469345ba8d032c2ec is pending integrated Lean run #1690. Provenance target: 4,900 declaration occurrences, 4,898 unique keys, 420 groups, 419 source-linked; exact module-to-provenance comparison has passed. Pages/source/browser checks pending after documentation commit.
+
+Rules62, 64 and 64A remain **Partial**.
