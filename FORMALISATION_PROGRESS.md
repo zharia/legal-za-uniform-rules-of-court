@@ -5106,3 +5106,12 @@ The integrated Rule56 criminal-service/evidence-extension contract at code head 
 **Inventory:** 4,900 declarations across eight Lean modules, 4,898 unique declaration keys, 420 provenance groups and 419 explicitly source-linked groups. All RuleSpecificModels provenance references have been regenerated; exact name, multiplicity and line checks pass.
 
 **Validation:** Rules59–61 passed the full eight-module Lean build in run #1688 for 62f84f568b287e14c490c0177c5712999e9a83e3. The combined Rule62/64/64A code head a7bb7d3550ce7d7e1c28d75469345ba8d032c2ec is under integrated Lean run #1690. Pages/provenance/source/browser validation follows the updated documentation commit. Rules62, 64 and 64A remain Partial.
+
+
+## Rules 69–70 reservation and taxation-calendar correction — 2 January 2027
+
+A source-to-model review found an endpoint defect in the Rule 69(4) reservation-fee calendar: the prior court-day difference counted the set-down date itself, although the tariff measures days **before** set-down. The resolver now excludes both the cancellation date (trigger) and set-down date (endpoint), counting only intervening court days under Rule 1. This prevents same-day and next-court-day cancellations from being misclassified as one/two days before set-down. Four anonymous Lean regressions cover same-day, adjacent-court-day, two intervening court days, and a Friday-to-Monday interval.
+
+The same batch adds Rule 70(3C) inclusive seasonal-boundary regressions: 15 January remains within the restricted period, while 16 January is outside it. Existing Rule 70(3B)–(4) date-window and notice models are unchanged. Controlling text is limited to `Uniform-Rules-of-Court.md` Rule 69(4) and Rule 70(3C), read with the supplied Rule 1 definition of court days; no external authority is used.
+
+Implementation commits: `e2dd8da55f7eb7f1a60554fc640b7629690e134c` (Rule 69 endpoint correction) and `29b1b9b264b1c97123bcedd25e566fe5f1ae3db6` (Rule 70 seasonal boundary regressions). The integrated Lean run triggered by the second commit must be checked before validation is claimed. Rules 69–70 and M4 remain Partial: tariff clause/version reconciliation, source image verification, remaining discretion/exception branches and independent practitioner review are still outstanding.
