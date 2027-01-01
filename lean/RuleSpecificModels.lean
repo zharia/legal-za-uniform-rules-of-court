@@ -18375,7 +18375,9 @@ structure Rule45IncorporealAttachment where
   noticeToRegistrarOfDeeds : Prop
   assetIsOtherIncorporealRight : Prop
   noticeToAllInterestedParties : Prop
-  titleDocumentTakenOrDiligentSearchCertificate : Prop
+  titleDocumentTaken : Prop
+  sheriffUnableToObtainTitleDocumentDespiteDiligentSearch : Prop
+  sheriffCertifiesInabilityToObtainTitleDocument : Prop
   immovableIncorporealRight : Prop
   noticeToRelevantDeedsRegistry : Prop
   warrantExhibitedBeforeEntryAndInventory : Prop
@@ -18387,8 +18389,53 @@ def Rule45IncorporealAttachmentComplete (a : Rule45IncorporealAttachment) : Prop
       (a.registeredRight → a.noticeToRegistrarOfDeeds))) ∧
     (a.assetIsOtherIncorporealRight →
       (a.noticeToAllInterestedParties ∧
-        a.titleDocumentTakenOrDiligentSearchCertificate ∧
+        (a.titleDocumentTaken ∨
+          (a.sheriffUnableToObtainTitleDocumentDespiteDiligentSearch ∧
+            a.sheriffCertifiesInabilityToObtainTitleDocument)) ∧
         (a.immovableIncorporealRight → a.noticeToRelevantDeedsRegistry)))
+
+theorem rule45_other_incorporeal_attachment_requires_document_or_certified_diligent_search
+    (a : Rule45IncorporealAttachment)
+    (h : Rule45IncorporealAttachmentComplete a)
+    (hother : a.assetIsOtherIncorporealRight) :
+    a.titleDocumentTaken ∨
+      (a.sheriffUnableToObtainTitleDocumentDespiteDiligentSearch ∧
+        a.sheriffCertifiesInabilityToObtainTitleDocument) := by
+  exact (h.2 hother).2.1
+
+example : Rule45IncorporealAttachmentComplete
+    { assetIsLeaseOrMoneySecurity := False
+      noticeToRelevantObligorAndCounterparty := False
+      sheriffTakesInstrumentIntoPossession := False
+      registeredRight := False
+      noticeToRegistrarOfDeeds := False
+      assetIsOtherIncorporealRight := True
+      noticeToAllInterestedParties := True
+      titleDocumentTaken := False
+      sheriffUnableToObtainTitleDocumentDespiteDiligentSearch := True
+      sheriffCertifiesInabilityToObtainTitleDocument := True
+      immovableIncorporealRight := True
+      noticeToRelevantDeedsRegistry := True
+      warrantExhibitedBeforeEntryAndInventory := False
+      sheriffMayEnterAndInventoryValueIncorporealRight := False } := by
+  simp [Rule45IncorporealAttachmentComplete]
+
+example : ¬ Rule45IncorporealAttachmentComplete
+    { assetIsLeaseOrMoneySecurity := False
+      noticeToRelevantObligorAndCounterparty := False
+      sheriffTakesInstrumentIntoPossession := False
+      registeredRight := False
+      noticeToRegistrarOfDeeds := False
+      assetIsOtherIncorporealRight := True
+      noticeToAllInterestedParties := True
+      titleDocumentTaken := False
+      sheriffUnableToObtainTitleDocumentDespiteDiligentSearch := True
+      sheriffCertifiesInabilityToObtainTitleDocument := False
+      immovableIncorporealRight := True
+      noticeToRelevantDeedsRegistry := True
+      warrantExhibitedBeforeEntryAndInventory := False
+      sheriffMayEnterAndInventoryValueIncorporealRight := False } := by
+  simp [Rule45IncorporealAttachmentComplete]
 
 structure Rule45ThirdPartyInterestAttachment where
   debtorHasInterestInPledgedLeasedOrConditionalSaleProperty : Prop
@@ -18997,7 +19044,9 @@ example : Rule45IncorporealAttachmentComplete
        noticeToRegistrarOfDeeds := True
        assetIsOtherIncorporealRight := False
        noticeToAllInterestedParties := False
-       titleDocumentTakenOrDiligentSearchCertificate := False
+       titleDocumentTaken := False
+       sheriffUnableToObtainTitleDocumentDespiteDiligentSearch := False
+       sheriffCertifiesInabilityToObtainTitleDocument := False
        immovableIncorporealRight := False
        noticeToRelevantDeedsRegistry := False
        warrantExhibitedBeforeEntryAndInventory := False
@@ -19012,7 +19061,9 @@ example : ¬ Rule45IncorporealAttachmentComplete
        noticeToRegistrarOfDeeds := False
        assetIsOtherIncorporealRight := False
        noticeToAllInterestedParties := False
-       titleDocumentTakenOrDiligentSearchCertificate := False
+       titleDocumentTaken := False
+       sheriffUnableToObtainTitleDocumentDespiteDiligentSearch := False
+       sheriffCertifiesInabilityToObtainTitleDocument := False
        immovableIncorporealRight := False
        noticeToRelevantDeedsRegistry := False
        warrantExhibitedBeforeEntryAndInventory := False
@@ -19027,7 +19078,9 @@ example : Rule45IncorporealAttachmentComplete
        noticeToRegistrarOfDeeds := False
        assetIsOtherIncorporealRight := True
        noticeToAllInterestedParties := True
-       titleDocumentTakenOrDiligentSearchCertificate := True
+       titleDocumentTaken := True
+       sheriffUnableToObtainTitleDocumentDespiteDiligentSearch := False
+       sheriffCertifiesInabilityToObtainTitleDocument := False
        immovableIncorporealRight := True
        noticeToRelevantDeedsRegistry := True
        warrantExhibitedBeforeEntryAndInventory := True
@@ -19042,7 +19095,9 @@ example : ¬ Rule45IncorporealAttachmentComplete
        noticeToRegistrarOfDeeds := False
        assetIsOtherIncorporealRight := True
        noticeToAllInterestedParties := True
-       titleDocumentTakenOrDiligentSearchCertificate := True
+       titleDocumentTaken := True
+       sheriffUnableToObtainTitleDocumentDespiteDiligentSearch := False
+       sheriffCertifiesInabilityToObtainTitleDocument := False
        immovableIncorporealRight := True
        noticeToRelevantDeedsRegistry := False
        warrantExhibitedBeforeEntryAndInventory := True
@@ -19089,7 +19144,9 @@ example : Rule45IncorporealInspectionPower
        noticeToRegistrarOfDeeds := False
        assetIsOtherIncorporealRight := True
        noticeToAllInterestedParties := True
-       titleDocumentTakenOrDiligentSearchCertificate := True
+       titleDocumentTaken := True
+       sheriffUnableToObtainTitleDocumentDespiteDiligentSearch := False
+       sheriffCertifiesInabilityToObtainTitleDocument := False
        immovableIncorporealRight := True
        noticeToRelevantDeedsRegistry := True
        warrantExhibitedBeforeEntryAndInventory := True
