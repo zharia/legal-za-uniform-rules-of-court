@@ -43437,4 +43437,93 @@ example : ¬ Rule38AReferralDecisionCompliant
     Rule38AReferralApplicationCompliant, Rule38ARemunerationCompliant,
     rule38AReferralDecisionValidFixture, rule38ACompleteReferralValidFixture]
 
+
+
+
+/-! Rule 48(6)(b): the optional submissions on further information have
+    their own ten-court-day date calculation. This route is conditional on
+    both a judicial request for further information and the parties' election
+    to make submissions; the timetable does not make submissions mandatory. -/
+
+def rule48FurtherInformationSubmissionDeadlineSpecification : DeadlineSpecification :=
+  ruleCourtDayDeadlineSpecification 48 6 10
+    "date party receives further information supplied to judge"
+
+def rule48FurtherInformationSubmissionExpiry
+    (furtherInformationReceiptDate : GregorianDate) :
+    Option GregorianDate :=
+  resolveSouthAfricanDeadlineExpiry
+    rule48FurtherInformationSubmissionDeadlineSpecification
+    furtherInformationReceiptDate 30 .nextCourtDay 10
+
+def rule48FurtherInformationSubmissionWithinTenCourtDays
+    (furtherInformationReceiptDate submissionDate : GregorianDate) : Bool :=
+  match gregorianOrdinal furtherInformationReceiptDate,
+      gregorianOrdinal submissionDate,
+      rule48FurtherInformationSubmissionExpiry furtherInformationReceiptDate with
+  | some receivedOrdinal, some submissionOrdinal, some expiryDate =>
+      match gregorianOrdinal expiryDate with
+      | some expiryOrdinal =>
+          decide (receivedOrdinal < submissionOrdinal ∧
+            submissionOrdinal ≤ expiryOrdinal)
+      | none => false
+  | _, _, _ => false
+
+structure Rule48FurtherInformationCalendarFacts where
+  judgeRequestsFurtherInformation : Prop
+  partiesElectToMakeSubmissionsOnFurtherInformation : Prop
+  furtherInformationReceiptDate : GregorianDate
+  submissionsDeliveryDate : GregorianDate
+
+def Rule48FurtherInformationCalendarCompliant
+    (f : Rule48FurtherInformationCalendarFacts) : Prop :=
+  (f.judgeRequestsFurtherInformation →
+    (f.partiesElectToMakeSubmissionsOnFurtherInformation →
+      rule48FurtherInformationSubmissionWithinTenCourtDays
+        f.furtherInformationReceiptDate f.submissionsDeliveryDate = true))
+
+theorem rule48_optional_further_information_submissions_use_ten_court_day_window
+    (f : Rule48FurtherInformationCalendarFacts)
+    (h : Rule48FurtherInformationCalendarCompliant f)
+    (hrequested : f.judgeRequestsFurtherInformation)
+    (helect : f.partiesElectToMakeSubmissionsOnFurtherInformation) :
+    rule48FurtherInformationSubmissionWithinTenCourtDays
+      f.furtherInformationReceiptDate f.submissionsDeliveryDate = true :=
+  h hrequested helect
+
+example : Rule48FurtherInformationCalendarCompliant
+    { judgeRequestsFurtherInformation := True
+      partiesElectToMakeSubmissionsOnFurtherInformation := True
+      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
+      submissionsDeliveryDate := { year := 2026, month := 7, day := 3 } } := by
+  native_decide
+
+example : ¬ Rule48FurtherInformationCalendarCompliant
+    { judgeRequestsFurtherInformation := True
+      partiesElectToMakeSubmissionsOnFurtherInformation := True
+      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
+      submissionsDeliveryDate := { year := 2026, month := 7, day := 6 } } := by
+  native_decide
+
+example : ¬ Rule48FurtherInformationCalendarCompliant
+    { judgeRequestsFurtherInformation := True
+      partiesElectToMakeSubmissionsOnFurtherInformation := True
+      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
+      submissionsDeliveryDate := { year := 2026, month := 6, day := 19 } } := by
+  native_decide
+
+example : Rule48FurtherInformationCalendarCompliant
+    { judgeRequestsFurtherInformation := True
+      partiesElectToMakeSubmissionsOnFurtherInformation := False
+      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
+      submissionsDeliveryDate := { year := 2026, month := 7, day := 6 } } := by
+  native_decide
+
+example : Rule48FurtherInformationCalendarCompliant
+    { judgeRequestsFurtherInformation := False
+      partiesElectToMakeSubmissionsOnFurtherInformation := True
+      furtherInformationReceiptDate := { year := 2026, month := 6, day := 19 }
+      submissionsDeliveryDate := { year := 2026, month := 7, day := 6 } } := by
+  native_decide
+
 end SouthAfricanUniformRules
