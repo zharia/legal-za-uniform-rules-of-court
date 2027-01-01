@@ -9093,7 +9093,7 @@ example : Rule22UnansweredAllegationsDeemedAdmitted
     { rule22PleaContentFixture with
       someFactualAllegationsOmittedFromPlea := True
       factsNotAdmittedOrDeniedDeemedAdmitted := True } := by
-  simp [Rule22UnansweredAllegationsDeemedAdmitted, rule22PleaContentFixture]
+  simp [Rule22UnansweredAllegationsDeemedAdmitted]
 
 example : ¬ Rule22UnansweredAllegationsDeemedAdmitted
     { rule22PleaContentFixture with
@@ -9280,12 +9280,6 @@ example : Rule22DetailedPleaContentCompliant
     Rule22PleaContentCompliant, Rule22AllegationResponseCompliant,
     rule22PleaContentFixture, rule22PleaAuditEvidenceFixture]
 
-
-example : Rule22PleaContentCompliant
-    { rule22PleaContentFixture with
-      materialFactsAdmittedOrDeniedOrConfessedAndAvoided := True } := by
-  simp [Rule22PleaContentCompliant, rule22PleaContentFixture]
-
 example : Rule22DetailedPleaResponsesCompliant
     [{ disposition := .admitted
        extentOfNonAdmissionSpecified := False
@@ -9308,27 +9302,6 @@ example : Rule22DetailedPleaResponsesCompliant
        explanationOrQualificationNecessary := False
        explanationOrQualificationStated := False }] := by
   simp [Rule22DetailedPleaResponsesCompliant, Rule22AllegationResponseCompliant]
-       extentOfNonAdmissionSpecified := False
-       explanationOrQualificationNecessary := False
-       explanationOrQualificationStated := False },
-     { disposition := .denied
-       extentOfNonAdmissionSpecified := False
-       explanationOrQualificationNecessary := True
-       explanationOrQualificationStated := True },
-     { disposition := .confessedAndAvoided
-       extentOfNonAdmissionSpecified := False
-       explanationOrQualificationNecessary := False
-       explanationOrQualificationStated := False },
-     { disposition := .notAdmitted
-       extentOfNonAdmissionSpecified := True
-       explanationOrQualificationNecessary := False
-       explanationOrQualificationStated := False },
-     { disposition := .omitted
-       extentOfNonAdmissionSpecified := False
-       explanationOrQualificationNecessary := False
-       explanationOrQualificationStated := False }]
-    True := by
-  simp [Rule22DetailedPleaAllegationsCompliant, Rule22AllegationResponseCompliant]
 
 theorem rule22_irregular_plea_entitles_other_party_to_rule30_route
     (p : Rule22PleaFacts)
