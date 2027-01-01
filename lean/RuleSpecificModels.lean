@@ -8967,7 +8967,7 @@ structure Rule22PleaFacts where
   anyMaterialFactsNotAdmitted : Prop
   unadmittedFactsIdentifiedAndExtentSpecified : Prop
   defendantMaterialFactsClearlyAndConciselyStated : Prop
-  factualAllegationsOmittedFromPlea : Prop
+  someFactualAllegationsOmittedFromPlea : Prop
   factsNotAdmittedOrDeniedDeemedAdmitted : Prop
   explanationOrQualificationOfDenialNecessary : Prop
   necessaryExplanationOrQualificationOfDenialStated : Prop
@@ -9029,13 +9029,13 @@ theorem rule22_court_override_power_is_discretionary :
 /-- The deeming rule is a consequence of omission, not an additional
     statement the plea must contain to be procedurally compliant. -/
 def Rule22UnansweredAllegationsDeemedAdmitted (p : Rule22PleaFacts) : Prop :=
-  p.factualAllegationsOmittedFromPlea →
+  p.someFactualAllegationsOmittedFromPlea →
     p.factsNotAdmittedOrDeniedDeemedAdmitted
 
 theorem rule22_omitted_factual_allegations_are_deemed_admitted
     (p : Rule22PleaFacts)
     (h : Rule22UnansweredAllegationsDeemedAdmitted p)
-    (homitted : p.factualAllegationsOmittedFromPlea) :
+    (homitted : p.someFactualAllegationsOmittedFromPlea) :
     p.factsNotAdmittedOrDeniedDeemedAdmitted :=
   h homitted
 
@@ -9053,7 +9053,7 @@ def rule22PleaContentFixture : Rule22PleaFacts where
   anyMaterialFactsNotAdmitted := False
   unadmittedFactsIdentifiedAndExtentSpecified := False
   defendantMaterialFactsClearlyAndConciselyStated := True
-  factualAllegationsOmittedFromPlea := False
+  someFactualAllegationsOmittedFromPlea := False
   factsNotAdmittedOrDeniedDeemedAdmitted := False
   explanationOrQualificationOfDenialNecessary := False
   necessaryExplanationOrQualificationOfDenialStated := False
@@ -9091,13 +9091,13 @@ example : ¬ Rule22PleaContentCompliant
 
 example : Rule22UnansweredAllegationsDeemedAdmitted
     { rule22PleaContentFixture with
-      factualAllegationsOmittedFromPlea := True
+      someFactualAllegationsOmittedFromPlea := True
       factsNotAdmittedOrDeniedDeemedAdmitted := True } := by
   simp [Rule22UnansweredAllegationsDeemedAdmitted, rule22PleaContentFixture]
 
 example : ¬ Rule22UnansweredAllegationsDeemedAdmitted
     { rule22PleaContentFixture with
-      factualAllegationsOmittedFromPlea := True
+      someFactualAllegationsOmittedFromPlea := True
       factsNotAdmittedOrDeniedDeemedAdmitted := False } := by
   simp [Rule22UnansweredAllegationsDeemedAdmitted, rule22PleaContentFixture]
 
@@ -9270,6 +9270,16 @@ example : ¬ Rule22DetailedPleaAuditComplete
     Rule22DetailedPleaResponsesCompliant, Rule22PleaEvidenceComplete,
     Rule22PleaContentCompliant, Rule22AllegationResponseCompliant,
     rule22PleaContentFixture, rule22PleaAuditEvidenceFixture]
+
+example : Rule22DetailedPleaContentCompliant
+    rule22PleaContentFixture
+    { rule22PleaAuditEvidenceFixture with
+      allFactualAllegationsRepresented := False
+      allMaterialFactResponsesAccountedFor := False } := by
+  simp [Rule22DetailedPleaContentCompliant, Rule22DetailedPleaResponsesCompliant,
+    Rule22PleaContentCompliant, Rule22AllegationResponseCompliant,
+    rule22PleaContentFixture, rule22PleaAuditEvidenceFixture]
+
 
 example : Rule22PleaContentCompliant
     { rule22PleaContentFixture with
