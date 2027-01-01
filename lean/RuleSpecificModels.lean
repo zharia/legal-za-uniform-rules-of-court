@@ -43901,4 +43901,196 @@ example : Rule49RecordDeliveryTimingCompliant2026
 #eval resolveSouthAfricanDeadlineExpiry rule48FurtherInformationSubmissionDeadlineSpecification
   { year := 2026, month := 6, day := 1 } 100 .nextCourtDay 15
 
+
+
+/-! Rule 53(1), (4)–(6): join the actual record, amendment, opposition,
+    answering-affidavit and reply dates to their respective event triggers.
+    Each period is independently resolved through the existing Rule 1
+    South African calendar specifications. -/
+
+structure Rule53ReviewDateTimeline2026 where
+  noticeOfMotionReceived : GregorianDate
+  recordDispatched : GregorianDate
+  recordMadeAvailableToApplicant : GregorianDate
+  applicantAmendsNoticeOrSupportingAffidavit : Bool
+  applicantAmendmentDate : Option GregorianDate
+  amendmentNoticeAndAffidavitDelivered : Bool
+  opponentDesiresToOppose : Bool
+  oppositionNoticeTrigger : Option Rule53OppositionNoticeTrigger
+  oppositionTriggerReceiptDate : Option GregorianDate
+  oppositionNoticeDate : Option GregorianDate
+  opponentDesiresToDeliverAnsweringAffidavit : Bool
+  answeringAffidavitDate : Option GregorianDate
+  answeringAffidavitServedDate : Option GregorianDate
+  applicantDeliversReplyingAffidavit : Bool
+  replyAffidavitDate : Option GregorianDate
+  deriving DecidableEq, Repr
+
+def Rule53ReviewDateTimelineCompliant2026
+    (t : Rule53ReviewDateTimeline2026) : Bool :=
+  ValidRule53RecordDispatchDates
+    { noticeOfMotionReceived := t.noticeOfMotionReceived
+      recordDispatched := t.recordDispatched
+      recordAndReasonsSentToRegistrar := true
+      applicantNotifiedOfDispatch := true } &&
+  gregorianDateOnOrBefore t.recordDispatched t.recordMadeAvailableToApplicant &&
+  (if t.applicantAmendsNoticeOrSupportingAffidavit then
+    match t.applicantAmendmentDate with
+    | some amendmentDate =>
+        t.amendmentNoticeAndAffidavitDelivered &&
+        rule53DeadlineSatisfied rule53ApplicantAmendmentDeadlineSpecification
+          t.recordMadeAvailableToApplicant amendmentDate 30 15
+    | none => false
+  else
+    t.applicantAmendmentDate = none &&
+      !t.amendmentNoticeAndAffidavitDelivered) &&
+  (if t.opponentDesiresToOppose then
+    match t.oppositionNoticeTrigger,
+        t.oppositionTriggerReceiptDate, t.oppositionNoticeDate with
+    | some .originalNotice, some triggerDate, some oppositionDate =>
+        gregorianDateOnOrBefore t.noticeOfMotionReceived triggerDate &&
+          rule53DeadlineSatisfied rule53OppositionNoticeDeadlineSpecification
+            triggerDate oppositionDate 30 15
+    | some .amendedNotice, some triggerDate, some oppositionDate =>
+        (match t.applicantAmendmentDate with
+          | some amendmentDate =>
+              gregorianDateOnOrBefore amendmentDate triggerDate &&
+                rule53DeadlineSatisfied rule53OppositionNoticeDeadlineSpecification
+                  triggerDate oppositionDate 30 15
+          | none => false)
+    | _, _, _ => false
+  else
+    t.oppositionNoticeTrigger = none &&
+      t.oppositionTriggerReceiptDate = none &&
+      t.oppositionNoticeDate = none &&
+      !t.opponentDesiresToDeliverAnsweringAffidavit &&
+      t.answeringAffidavitDate = none &&
+      t.answeringAffidavitServedDate = none &&
+      !t.applicantDeliversReplyingAffidavit &&
+      t.replyAffidavitDate = none) &&
+  (if t.opponentDesiresToDeliverAnsweringAffidavit then
+    match t.answeringAffidavitDate, t.answeringAffidavitServedDate with
+    | some answerDate, some servedDate =>
+        t.opponentDesiresToOppose &&
+          match rule53ApplicantAmendmentExpiry
+              t.recordMadeAvailableToApplicant with
+          | some amendmentWindowExpiry =>
+              gregorianDateOnOrBefore amendmentWindowExpiry answerDate &&
+                rule53DeadlineSatisfied rule53OppositionAffidavitDeadlineSpecification
+                  amendmentWindowExpiry answerDate 45 15 &&
+                gregorianDateOnOrBefore answerDate servedDate
+          | none => false
+    | _, _ => false
+  else
+    t.answeringAffidavitDate = none &&
+      t.answeringAffidavitServedDate = none &&
+      !t.applicantDeliversReplyingAffidavit &&
+      t.replyAffidavitDate = none) &&
+  (if t.applicantDeliversReplyingAffidavit then
+    match t.answeringAffidavitServedDate, t.replyAffidavitDate with
+    | some servedDate, some replyDate =>
+        t.opponentDesiresToDeliverAnsweringAffidavit &&
+          rule53DeadlineSatisfied rule53ReplyAffidavitDeadlineSpecification
+            servedDate replyDate 30 15
+    | _, _ => false
+  else
+    t.replyAffidavitDate = none)
+
+def rule53ReviewDateTimelineValidFixture2026 : Rule53ReviewDateTimeline2026 :=
+  { noticeOfMotionReceived := { year := 2026, month := 3, day := 20 }
+    recordDispatched := { year := 2026, month := 4, day := 14 }
+    recordMadeAvailableToApplicant := { year := 2026, month := 4, day := 14 }
+    applicantAmendsNoticeOrSupportingAffidavit := false
+    applicantAmendmentDate := none
+    amendmentNoticeAndAffidavitDelivered := false
+    opponentDesiresToOppose := false
+    oppositionNoticeTrigger := none
+    oppositionTriggerReceiptDate := none
+    oppositionNoticeDate := none
+    opponentDesiresToDeliverAnsweringAffidavit := false
+    answeringAffidavitDate := none
+    answeringAffidavitServedDate := none
+    applicantDeliversReplyingAffidavit := false
+    replyAffidavitDate := none }
+
+example : Rule53ReviewDateTimelineCompliant2026
+    rule53ReviewDateTimelineValidFixture2026 = true := by
+  native_decide
+
+example : Rule53ReviewDateTimelineCompliant2026
+    { rule53ReviewDateTimelineValidFixture2026 with
+      applicantAmendsNoticeOrSupportingAffidavit := true
+      applicantAmendmentDate := some { year := 2026, month := 4, day := 28 }
+      amendmentNoticeAndAffidavitDelivered := true
+      opponentDesiresToOppose := true
+      oppositionNoticeTrigger := some .amendedNotice
+      oppositionTriggerReceiptDate := some { year := 2026, month := 4, day := 28 }
+      oppositionNoticeDate := some { year := 2026, month := 5, day := 20 } } := by
+  native_decide
+
+example : Rule53ReviewDateTimelineCompliant2026
+    { rule53ReviewDateTimelineValidFixture2026 with
+      opponentDesiresToOppose := true
+      oppositionNoticeTrigger := some .originalNotice
+      oppositionTriggerReceiptDate := some { year := 2026, month := 3, day := 20 }
+      oppositionNoticeDate := some { year := 2026, month := 4, day := 14 }
+      opponentDesiresToDeliverAnsweringAffidavit := true
+      answeringAffidavitDate := some { year := 2026, month := 6, day := 10 }
+      answeringAffidavitServedDate := some { year := 2026, month := 6, day := 10 }
+      applicantDeliversReplyingAffidavit := true
+      replyAffidavitDate := some { year := 2026, month := 6, day := 24 } } := by
+  native_decide
+
+example : ¬ Rule53ReviewDateTimelineCompliant2026
+    { rule53ReviewDateTimelineValidFixture2026 with
+      recordDispatched := { year := 2026, month := 4, day := 15 } } := by
+  native_decide
+
+example : ¬ Rule53ReviewDateTimelineCompliant2026
+    { rule53ReviewDateTimelineValidFixture2026 with
+      applicantAmendsNoticeOrSupportingAffidavit := true
+      applicantAmendmentDate := some { year := 2026, month := 4, day := 29 }
+      amendmentNoticeAndAffidavitDelivered := true } := by
+  native_decide
+
+example : ¬ Rule53ReviewDateTimelineCompliant2026
+    { rule53ReviewDateTimelineValidFixture2026 with
+      opponentDesiresToOppose := true
+      oppositionNoticeTrigger := some .originalNotice
+      oppositionTriggerReceiptDate := some { year := 2026, month := 3, day := 20 }
+      oppositionNoticeDate := some { year := 2026, month := 4, day := 15 } } := by
+  native_decide
+
+example : ¬ Rule53ReviewDateTimelineCompliant2026
+    { rule53ReviewDateTimelineValidFixture2026 with
+      opponentDesiresToOppose := true
+      oppositionNoticeTrigger := some .amendedNotice
+      oppositionTriggerReceiptDate := some { year := 2026, month := 4, day := 28 }
+      oppositionNoticeDate := some { year := 2026, month := 5, day := 21 } } := by
+  native_decide
+
+example : ¬ Rule53ReviewDateTimelineCompliant2026
+    { rule53ReviewDateTimelineValidFixture2026 with
+      opponentDesiresToOppose := true
+      oppositionNoticeTrigger := some .originalNotice
+      oppositionTriggerReceiptDate := some { year := 2026, month := 3, day := 20 }
+      oppositionNoticeDate := some { year := 2026, month := 4, day := 14 }
+      opponentDesiresToDeliverAnsweringAffidavit := true
+      answeringAffidavitDate := some { year := 2026, month := 6, day := 11 }
+      answeringAffidavitServedDate := some { year := 2026, month := 6, day := 11 } } := by
+  native_decide
+
+example : ¬ Rule53ReviewDateTimelineCompliant2026
+    { rule53ReviewDateTimelineValidFixture2026 with
+      opponentDesiresToOppose := true
+      oppositionNoticeTrigger := some .originalNotice
+      oppositionTriggerReceiptDate := some { year := 2026, month := 3, day := 20 }
+      oppositionNoticeDate := some { year := 2026, month := 4, day := 14 }
+      opponentDesiresToDeliverAnsweringAffidavit := true
+      answeringAffidavitDate := some { year := 2026, month := 6, day := 10 }
+      answeringAffidavitServedDate := some { year := 2026, month := 6, day := 10 }
+      applicantDeliversReplyingAffidavit := true
+      replyAffidavitDate := some { year := 2026, month := 6, day := 25 } } := by
+  native_decide
+
 end SouthAfricanUniformRules
