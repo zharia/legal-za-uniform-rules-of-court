@@ -5956,6 +5956,7 @@ theorem rule53_reply_affidavit_counts_ten_court_days :
 structure Rule62CourtFileAndBundle2026 where
   moreThanOneJudgeHearsMatter : Prop
   additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits : Prop
+  documentIsExhibitOrFacsimile : Prop
   documentsClearAndLegible : Prop
   printedDocumentsFiled : Prop
   printedDocumentsBlackInkSingleSidedA4 : Prop
@@ -5978,8 +5979,9 @@ def ValidRule62CourtFileAndBundle2026
     (r : Rule62CourtFileAndBundle2026) : Prop :=
   (r.moreThanOneJudgeHearsMatter →
     r.additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits) ∧
-  r.documentsClearAndLegible ∧
-  (r.printedDocumentsFiled → r.printedDocumentsBlackInkSingleSidedA4) ∧
+  (¬ r.documentIsExhibitOrFacsimile →
+    (r.documentsClearAndLegible ∧
+      (r.printedDocumentsFiled → r.printedDocumentsBlackInkSingleSidedA4))) ∧
   (r.respondentRepresentedAffidavitFiled →
     r.respondentAffidavitHasRepresentativeNameAndEmail) ∧
   (r.publicRequestsCourtFileAccess →
@@ -5997,6 +5999,100 @@ def ValidRule62CourtFileAndBundle2026
     r.nonEJusticeUserAssistedByServiceDesk)
 
 
+
+/-- Baseline facts for the 2026 Rule62 file and bundle route. -/
+def rule62CourtFileAndBundle2026Fixture : Rule62CourtFileAndBundle2026 :=
+  { moreThanOneJudgeHearsMatter := False
+    additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits := False
+    documentIsExhibitOrFacsimile := False
+    documentsClearAndLegible := True
+    printedDocumentsFiled := True
+    printedDocumentsBlackInkSingleSidedA4 := True
+    respondentRepresentedAffidavitFiled := False
+    respondentAffidavitHasRepresentativeNameAndEmail := False
+    publicRequestsCourtFileAccess := False
+    accessByRegistrarOffice := False
+    accessThroughEJustice := False
+    accessByEmail := False
+    electronicTrialBundlePrepared := True
+    electronicTrialBundleAsPDF := True
+    nonPdfDocumentInBundle := False
+    documentCannotBeConvertedToPDF := False
+    nonPdfDocumentConvertedByPartyAgreement := False
+    originalNonPdfFormatRetained := False
+    nonEJusticeUserNeedsAssistance := False
+    nonEJusticeUserAssistedByServiceDesk := False }
+
+example : ValidRule62CourtFileAndBundle2026
+    rule62CourtFileAndBundle2026Fixture := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
+
+/- Rule62(2): exhibits and facsimiles are excluded from the prescribed
+   document-printing/paper-quality requirements. -/
+example : ValidRule62CourtFileAndBundle2026
+    { rule62CourtFileAndBundle2026Fixture with
+      documentIsExhibitOrFacsimile := True
+      documentsClearAndLegible := False
+      printedDocumentsBlackInkSingleSidedA4 := False } := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
+
+example : ¬ ValidRule62CourtFileAndBundle2026
+    { rule62CourtFileAndBundle2026Fixture with
+      documentsClearAndLegible := False } := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
+
+example : ¬ ValidRule62CourtFileAndBundle2026
+    { rule62CourtFileAndBundle2026Fixture with
+      moreThanOneJudgeHearsMatter := True
+      additionalJudgeReceivesPleadingsNoticesAnnexuresAndAffidavits := False } := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
+
+example : ValidRule62CourtFileAndBundle2026
+    { rule62CourtFileAndBundle2026Fixture with
+      nonPdfDocumentInBundle := True
+      electronicTrialBundleAsPDF := False
+      documentCannotBeConvertedToPDF := True
+      nonPdfDocumentConvertedByPartyAgreement := True
+      originalNonPdfFormatRetained := True } := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
+
+example : ¬ ValidRule62CourtFileAndBundle2026
+    { rule62CourtFileAndBundle2026Fixture with
+      nonPdfDocumentInBundle := True
+      electronicTrialBundleAsPDF := False
+      documentCannotBeConvertedToPDF := True
+      nonPdfDocumentConvertedByPartyAgreement := False
+      originalNonPdfFormatRetained := True } := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
+
+example : ¬ ValidRule62CourtFileAndBundle2026
+    { rule62CourtFileAndBundle2026Fixture with
+      respondentRepresentedAffidavitFiled := True
+      respondentAffidavitHasRepresentativeNameAndEmail := False } := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
+
+example : ¬ ValidRule62CourtFileAndBundle2026
+    { rule62CourtFileAndBundle2026Fixture with
+      publicRequestsCourtFileAccess := True
+      accessByRegistrarOffice := False
+      accessThroughEJustice := False
+      accessByEmail := False } := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
+
+example : ¬ ValidRule62CourtFileAndBundle2026
+    { rule62CourtFileAndBundle2026Fixture with
+      nonEJusticeUserNeedsAssistance := True
+      nonEJusticeUserAssistedByServiceDesk := False } := by
+  simp [ValidRule62CourtFileAndBundle2026,
+    rule62CourtFileAndBundle2026Fixture]
 
 structure EJusticeTrialExhibit2026 where
   partiesAgreeOnExhibit : Prop
