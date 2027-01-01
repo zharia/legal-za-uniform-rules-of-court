@@ -29290,6 +29290,32 @@ structure Rule19MediatedCalendarDay where
   calendarDay : Rule19CalendarDay
   deriving DecidableEq, Repr
 
+/-- Each supplied day must carry a valid Gregorian date and matching month/day
+    fields for the court-day and vacation calculation. -/
+def Rule19MediatedCalendarDayValid (d : Rule19MediatedCalendarDay) : Bool :=
+  validGregorianDate d.date &&
+    d.calendarDay.month == d.date.month &&
+    d.calendarDay.dayOfMonth == d.date.day
+
+def Rule19MediatedCalendarDaysConsecutive :
+    List Rule19MediatedCalendarDay → Bool
+  | [] => true
+  | [_] => true
+  | first :: second :: rest =>
+      match elapsedGregorianDays first.date second.date with
+      | some 1 => Rule19MediatedCalendarDaysConsecutive (second :: rest)
+      | _ => false
+
+/-- A notice interval is accepted only when it is non-empty, every date is
+    valid and its display fields agree, and no calendar date is skipped or
+    duplicated. -/
+def Rule19MediatedCalendarSequenceValid
+    (days : List Rule19MediatedCalendarDay) : Bool :=
+  !days.isEmpty &&
+    days.all Rule19MediatedCalendarDayValid &&
+    Rule19MediatedCalendarDaysConsecutive days
+
+
 def Rule19CountableCourtDayWithMediation
     (d : Rule19MediatedCalendarDay)
     (suspension : Rule41AMediationClockSuspension) : Bool :=
@@ -29300,7 +29326,8 @@ def Rule19CountableCourtDayWithMediation
 def countRule19NoticeDaysWithMediation
     (days : List Rule19MediatedCalendarDay)
     (suspension : Rule41AMediationClockSuspension) : Option Nat :=
-  if rule41AMediationClockSuspensionValid suspension then
+  if rule41AMediationClockSuspensionValid suspension &&
+      Rule19MediatedCalendarSequenceValid days then
     some ((days.drop 1).filter
       (fun day => Rule19CountableCourtDayWithMediation day suspension)).length
   else none
@@ -29387,6 +29414,30 @@ def Rule19OrdinaryNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
         Rule19OrdinaryNoticeWithinTenDaysWithMediation
           n.noticeMediatedCalendarDays n.mediationSuspension = some true
       else Rule19OrdinaryNoticeWithinTenDays n.ordinaryNoticeCalendarDays))
+
+
+/-- Rule 19(2) names each covered office. Ministers, Deputy Ministers,
+    Premiers, MECs, and State officers/servants are covered only when sued
+    in an official capacity; the State itself is covered as defendant. -/
+inductive Rule19StateDefendantKind where
+  | minister
+  | deputyMinister
+  | premier
+  | memberOfExecutiveCouncil
+  | stateOfficer
+  | stateServant
+  | state
+  deriving DecidableEq, Repr
+
+structure Rule19StateDefendantClassification where
+  kind : Rule19StateDefendantKind
+  suedInOfficialCapacity : Bool
+  deriving DecidableEq, Repr
+
+def Rule19StateDefendantCovered (d : Rule19StateDefendantClassification) : Bool :=
+  match d.kind with
+  | .state => true
+  | _ => d.suedInOfficialCapacity
 
 def Rule19StateNoticeCompliant (n : Rule19NoticeToDefend) : Prop :=
   n.summonsServed ∧ n.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState →
@@ -29526,6 +29577,30 @@ def Rule19ServiceAddressCompliant (n : Rule19NoticeToDefend) : Prop :=
     n.registrarAddressNotPostOfficeBoxOrPosteRestante ∧
     n.emailAddressProvidedIfAvailable ∧ n.facsimileAddressProvidedIfAvailable
 
+/-- Field-level address evidence keeps "where available" conditional:
+    absence of an available e-mail/fax address is not itself non-compliance.
+    The 25 km and non-PO-box facts remain supplied evidence, not geospatial
+    computations. -/
+structure Rule19ServiceAddressEvidence where
+  fullResidentialOrBusinessAddressProvided : Bool
+  postalAddressProvided : Bool
+  registrarAddressWithinTwentyFiveKilometres : Bool
+  registrarAddressNotPostOfficeBoxOrPosteRestante : Bool
+  emailAddressAvailable : Bool
+  emailAddressProvided : Bool
+  facsimileAddressAvailable : Bool
+  facsimileAddressProvided : Bool
+  deriving DecidableEq, Repr
+
+def Rule19ServiceAddressEvidenceValid (a : Rule19ServiceAddressEvidence) : Bool :=
+  a.fullResidentialOrBusinessAddressProvided &&
+    a.postalAddressProvided &&
+    a.registrarAddressWithinTwentyFiveKilometres &&
+    a.registrarAddressNotPostOfficeBoxOrPosteRestante &&
+    (!a.emailAddressAvailable || a.emailAddressProvided) &&
+    (!a.facsimileAddressAvailable || a.facsimileAddressProvided)
+
+
 def Rule19ServiceMethodCompliant (n : Rule19NoticeToDefend) : Prop :=
   (n.personalServiceRequiredByCourtOrderOrPractice → n.personalServiceUsed) ∧
     (n.appointedAddressUsed → ¬ n.personalServiceRequiredByCourtOrderOrPractice)
@@ -29573,6 +29648,26 @@ def Rule19LateNoticeAndCosts (n : Rule19NoticeToDefend) : Prop :=
     (n.plaintiffAppliedForDefaultJudgmentBeforeLateNotice →
       n.plaintiffCostsOfLateNoticePayable)
 
+/-- A late notice is available after the applicable period expires, but only
+    before default judgment is granted. Costs follow only where the plaintiff
+    had already lodged the default-judgment application. -/
+structure Rule19LateNoticeEvent where
+  applicablePeriodExpired : Bool
+  lateNoticeDelivered : Bool
+  defaultJudgmentAlreadyGranted : Bool
+  plaintiffDefaultApplicationAlreadyLodged : Bool
+  deriving DecidableEq, Repr
+
+def Rule19LateNoticeEventValid (e : Rule19LateNoticeEvent) : Bool :=
+  !e.lateNoticeDelivered ||
+    (e.applicablePeriodExpired && !e.defaultJudgmentAlreadyGranted)
+
+def Rule19LateNoticeCostsEntitled (e : Rule19LateNoticeEvent) : Bool :=
+  Rule19LateNoticeEventValid e &&
+    e.lateNoticeDelivered &&
+    e.plaintiffDefaultApplicationAlreadyLodged
+
+
 theorem rule19_state_defendant_gets_twenty_days_unless_court_shortens
     (n : Rule19NoticeToDefend)
     (h : Rule19StateNoticeCompliant n)
@@ -29595,6 +29690,87 @@ theorem rule19_notice_to_defend_does_not_waive_jurisdiction_objection
     (hright : n.rightToObjectToJurisdictionOrIrregularityExists) :
     n.jurisdictionOrIrregularityObjectionPreserved :=
   h ⟨hnotice, hright⟩
+
+
+example : Rule19MediatedCalendarSequenceValid
+    (rule19MediatedExampleCalendarWindow 17) = true := by
+  native_decide
+
+example : Rule19MediatedCalendarSequenceValid
+    ((rule19MediatedExampleCalendarWindow 2).set 2 {
+      date := { year := 2027, month := 2, day := 5 }
+      calendarDay := { weekday := .monday, isPublicHoliday := false,
+        month := 2, dayOfMonth := 5 } }) = false := by
+  native_decide
+
+example : Rule19MediatedCalendarSequenceValid
+    ((rule19MediatedExampleCalendarWindow 2).set 2 {
+      date := { year := 2027, month := 2, day := 3 }
+      calendarDay := { weekday := .monday, isPublicHoliday := false,
+        month := 2, dayOfMonth := 3 } }) = false := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .minister, suedInOfficialCapacity := true } = true := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .minister, suedInOfficialCapacity := false } = false := by
+  native_decide
+
+example : Rule19StateDefendantCovered
+    { kind := .state, suedInOfficialCapacity := false } = true := by
+  native_decide
+
+example : Rule19ServiceAddressEvidenceValid
+    { fullResidentialOrBusinessAddressProvided := true
+      postalAddressProvided := true
+      registrarAddressWithinTwentyFiveKilometres := true
+      registrarAddressNotPostOfficeBoxOrPosteRestante := true
+      emailAddressAvailable := false
+      emailAddressProvided := false
+      facsimileAddressAvailable := false
+      facsimileAddressProvided := false } = true := by
+  native_decide
+
+example : Rule19ServiceAddressEvidenceValid
+    { fullResidentialOrBusinessAddressProvided := true
+      postalAddressProvided := true
+      registrarAddressWithinTwentyFiveKilometres := true
+      registrarAddressNotPostOfficeBoxOrPosteRestante := true
+      emailAddressAvailable := true
+      emailAddressProvided := false
+      facsimileAddressAvailable := false
+      facsimileAddressProvided := false } = false := by
+  native_decide
+
+example : Rule19LateNoticeEventValid
+    { applicablePeriodExpired := true
+      lateNoticeDelivered := true
+      defaultJudgmentAlreadyGranted := false
+      plaintiffDefaultApplicationAlreadyLodged := true } = true := by
+  native_decide
+
+example : Rule19LateNoticeEventValid
+    { applicablePeriodExpired := true
+      lateNoticeDelivered := true
+      defaultJudgmentAlreadyGranted := true
+      plaintiffDefaultApplicationAlreadyLodged := true } = false := by
+  native_decide
+
+example : Rule19LateNoticeCostsEntitled
+    { applicablePeriodExpired := true
+      lateNoticeDelivered := true
+      defaultJudgmentAlreadyGranted := false
+      plaintiffDefaultApplicationAlreadyLodged := true } = true := by
+  native_decide
+
+example : Rule19LateNoticeCostsEntitled
+    { applicablePeriodExpired := true
+      lateNoticeDelivered := true
+      defaultJudgmentAlreadyGranted := false
+      plaintiffDefaultApplicationAlreadyLodged := false } = false := by
+  native_decide
 
 theorem rule19_late_notice_after_default_application_carries_costs
     (n : Rule19NoticeToDefend)
