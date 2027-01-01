@@ -15440,15 +15440,21 @@ def Rule40ApplicationEligible (a : Rule40IndigentApplication) : Prop :=
 def Rule40RegistrarReferralCompliant (a : Rule40IndigentApplication) : Prop :=
   a.applicationMadeToRegistrar →
     (Rule40ApplicationEligible a →
-      a.registrarRefersToAttorneyAndAdvocateIfEligible)
+      ((a.fullMeansAffidavitFiled ∧
+        a.propertyExcludingHouseholdClothesToolsBelowR640000 ∧
+        a.cannotProvideR640000FromEarningsWithinReasonableTime) →
+        a.registrarRefersToAttorneyAndAdvocateIfEligible))
 
-theorem rule40_registrar_refers_eligible_indigent_applicant
+theorem rule40_registrar_refers_financially_qualified_indigent_applicant
     (a : Rule40IndigentApplication)
     (h : Rule40RegistrarReferralCompliant a)
     (happly : a.applicationMadeToRegistrar)
-    (heligible : Rule40ApplicationEligible a) :
+    (heligible : Rule40ApplicationEligible a)
+    (hfinance : a.fullMeansAffidavitFiled ∧
+      a.propertyExcludingHouseholdClothesToolsBelowR640000 ∧
+      a.cannotProvideR640000FromEarningsWithinReasonableTime) :
     a.registrarRefersToAttorneyAndAdvocateIfEligible :=
-  h happly heligible
+  h happly heligible hfinance
 
 def Rule40ContinuationApplicationCompliant (a : Rule40IndigentApplication) : Prop :=
   a.continuationApplication →
@@ -15520,8 +15526,8 @@ structure Rule40CostsDistribution where
   attorneyAndAdvocatePaidProRataIfNecessary : Prop
 
 def Rule40CostsDistributionCompliant (c : Rule40CostsDistribution) : Prop :=
-  (c.indigentLitigantAwardedCosts →
-    c.attorneyIncludesOrdinaryFeesAndDisbursements) ∧
+  (c.attorneyIncludesOrdinaryFeesAndDisbursements →
+    c.indigentLitigantAwardedCosts) ∧
   (c.costsReceivedInWholeOrPart →
     (c.sheriffProcessChargesPaidFirst ∧
       c.attorneyAndAdvocateTaxedFeesPaidSecond ∧
@@ -41487,5 +41493,299 @@ example : ¬ Rule32HearingOutcomeCompliant
       leaveGrantedUnconditionallyOrOnTerms := False } := by
   simp [Rule32HearingOutcomeCompliant]
 
+
+/-! ## Rule 40(1)–(7): application-to-process, practitioner, roster and costs
+    contracts. These refine earlier component predicates while retaining
+    discretionary nomination and judicial powers. -/
+
+structure Rule40PractitionerNominationFacts where
+  attorneyInquiredIntoMeansAndMerits : Prop
+  attorneySatisfiedMayProperlyAssist : Prop
+  attorneyRequestedAdvocateNomination : Prop
+  advocateNominated : Prop
+  nominatedAdvocateWilling : Prop
+  nominatedAdvocateAble : Prop
+  nominatedAdvocateActs : Prop
+  originalPractitionerUnableToAct : Prop
+  replacementNominationRequested : Prop
+  registrarNominatesReplacement : Prop
+  replacementPractitionerWilling : Prop
+  replacementPractitionerAble : Prop
+  replacementPractitionerActs : Prop
+
+def Rule40PractitionerNominationCompliant
+    (n : Rule40PractitionerNominationFacts) : Prop :=
+  (n.attorneySatisfiedMayProperlyAssist →
+    (n.attorneyInquiredIntoMeansAndMerits ∧
+      n.attorneyRequestedAdvocateNomination)) ∧
+  (n.advocateNominated →
+    (n.attorneyRequestedAdvocateNomination ∧
+      n.nominatedAdvocateWilling ∧ n.nominatedAdvocateAble)) ∧
+  (n.nominatedAdvocateActs →
+    (n.advocateNominated ∧ n.nominatedAdvocateWilling ∧
+      n.nominatedAdvocateAble)) ∧
+  (n.replacementNominationRequested →
+    n.originalPractitionerUnableToAct) ∧
+  (n.registrarNominatesReplacement →
+    (n.originalPractitionerUnableToAct ∧
+      n.replacementNominationRequested ∧
+      n.replacementPractitionerWilling ∧
+      n.replacementPractitionerAble)) ∧
+  (n.replacementPractitionerActs →
+    (n.registrarNominatesReplacement ∧
+      n.replacementPractitionerWilling ∧
+      n.replacementPractitionerAble))
+
+theorem rule40_attorney_satisfaction_triggers_request_to_registrar
+    (n : Rule40PractitionerNominationFacts)
+    (h : Rule40PractitionerNominationCompliant n)
+    (hsatisfied : n.attorneySatisfiedMayProperlyAssist) :
+    n.attorneyInquiredIntoMeansAndMerits ∧
+      n.attorneyRequestedAdvocateNomination :=
+  h.1 hsatisfied
+
+theorem rule40_replacement_nomination_requires_inability_and_request
+    (n : Rule40PractitionerNominationFacts)
+    (h : Rule40PractitionerNominationCompliant n)
+    (hnominated : n.registrarNominatesReplacement) :
+    n.originalPractitionerUnableToAct ∧
+      n.replacementNominationRequested ∧
+      n.replacementPractitionerWilling ∧
+      n.replacementPractitionerAble :=
+  h.2.2.2.2.1 hnominated
+
+def rule40NominationValidFixture : Rule40PractitionerNominationFacts :=
+  { attorneyInquiredIntoMeansAndMerits := True
+    attorneySatisfiedMayProperlyAssist := True
+    attorneyRequestedAdvocateNomination := True
+    advocateNominated := True
+    nominatedAdvocateWilling := True
+    nominatedAdvocateAble := True
+    nominatedAdvocateActs := True
+    originalPractitionerUnableToAct := True
+    replacementNominationRequested := False
+    registrarNominatesReplacement := False
+    replacementPractitionerWilling := False
+    replacementPractitionerAble := False
+    replacementPractitionerActs := False }
+
+example : Rule40PractitionerNominationCompliant rule40NominationValidFixture := by
+  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
+
+example : ¬ Rule40PractitionerNominationCompliant
+    { rule40NominationValidFixture with
+      attorneyRequestedAdvocateNomination := False } := by
+  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
+
+example : ¬ Rule40PractitionerNominationCompliant
+    { rule40NominationValidFixture with
+      originalPractitionerUnableToAct := False
+      replacementNominationRequested := True } := by
+  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
+
+example : Rule40PractitionerNominationCompliant
+    { rule40NominationValidFixture with
+      originalPractitionerUnableToAct := True
+      replacementNominationRequested := True
+      registrarNominatesReplacement := False } := by
+  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
+
+example : ¬ Rule40PractitionerNominationCompliant
+    { rule40NominationValidFixture with
+      replacementNominationRequested := True
+      registrarNominatesReplacement := True
+      replacementPractitionerWilling := False } := by
+  simp [Rule40PractitionerNominationCompliant, rule40NominationValidFixture]
+
+structure Rule40InstitutionalProcessFacts where
+  proceedingsInstituted : Prop
+  fullMeansAffidavitLodged : Prop
+  affidavitSetsOutFullFinancialPosition : Prop
+  propertyBelowR640000ExcludingHouseholdGoodsClothingAndTools : Prop
+  unableToProvideR640000FromEarningsWithinReasonableTime : Prop
+  gratuitousRepresentationStatementSignedByAttorneyAndAdvocate : Prop
+  advocateCertificateOfProbabilisCausaLodged : Prop
+  registrarIssuesAllProcessWithoutOfficeFee : Prop
+  registrarAcceptsAllDocumentsWithoutOfficeFee : Prop
+  partyFilesPleadingsProcessOrDocumentsUnderRule40 : Prop
+  thosePleadingsProcessAndDocumentsHeadedIndigent : Prop
+
+def Rule40InstitutionalProcessCompliant
+    (p : Rule40InstitutionalProcessFacts) : Prop :=
+  (p.proceedingsInstituted →
+    (p.fullMeansAffidavitLodged ∧
+      p.affidavitSetsOutFullFinancialPosition ∧
+      p.propertyBelowR640000ExcludingHouseholdGoodsClothingAndTools ∧
+      p.unableToProvideR640000FromEarningsWithinReasonableTime ∧
+      p.gratuitousRepresentationStatementSignedByAttorneyAndAdvocate ∧
+      p.advocateCertificateOfProbabilisCausaLodged ∧
+      p.registrarIssuesAllProcessWithoutOfficeFee ∧
+      p.registrarAcceptsAllDocumentsWithoutOfficeFee)) ∧
+  (p.registrarIssuesAllProcessWithoutOfficeFee →
+    (p.proceedingsInstituted ∧
+      p.fullMeansAffidavitLodged ∧
+      p.gratuitousRepresentationStatementSignedByAttorneyAndAdvocate ∧
+      p.advocateCertificateOfProbabilisCausaLodged)) ∧
+  (p.partyFilesPleadingsProcessOrDocumentsUnderRule40 →
+    (p.proceedingsInstituted ∧
+      p.thosePleadingsProcessAndDocumentsHeadedIndigent))
+
+theorem rule40_instituted_proceedings_require_all_documents_and_fee_free_process
+    (p : Rule40InstitutionalProcessFacts)
+    (h : Rule40InstitutionalProcessCompliant p)
+    (hinstituted : p.proceedingsInstituted) :
+    p.fullMeansAffidavitLodged ∧
+      p.affidavitSetsOutFullFinancialPosition ∧
+      p.propertyBelowR640000ExcludingHouseholdGoodsClothingAndTools ∧
+      p.unableToProvideR640000FromEarningsWithinReasonableTime ∧
+      p.gratuitousRepresentationStatementSignedByAttorneyAndAdvocate ∧
+      p.advocateCertificateOfProbabilisCausaLodged ∧
+      p.registrarIssuesAllProcessWithoutOfficeFee ∧
+      p.registrarAcceptsAllDocumentsWithoutOfficeFee :=
+  h.1 hinstituted
+
+def rule40InstitutionalProcessValidFixture : Rule40InstitutionalProcessFacts :=
+  { proceedingsInstituted := True
+    fullMeansAffidavitLodged := True
+    affidavitSetsOutFullFinancialPosition := True
+    propertyBelowR640000ExcludingHouseholdGoodsClothingAndTools := True
+    unableToProvideR640000FromEarningsWithinReasonableTime := True
+    gratuitousRepresentationStatementSignedByAttorneyAndAdvocate := True
+    advocateCertificateOfProbabilisCausaLodged := True
+    registrarIssuesAllProcessWithoutOfficeFee := True
+    registrarAcceptsAllDocumentsWithoutOfficeFee := True
+    partyFilesPleadingsProcessOrDocumentsUnderRule40 := True
+    thosePleadingsProcessAndDocumentsHeadedIndigent := True }
+
+example : Rule40InstitutionalProcessCompliant
+    rule40InstitutionalProcessValidFixture := by
+  simp [Rule40InstitutionalProcessCompliant,
+    rule40InstitutionalProcessValidFixture]
+
+example : ¬ Rule40InstitutionalProcessCompliant
+    { rule40InstitutionalProcessValidFixture with
+      advocateCertificateOfProbabilisCausaLodged := False } := by
+  simp [Rule40InstitutionalProcessCompliant,
+    rule40InstitutionalProcessValidFixture]
+
+example : ¬ Rule40InstitutionalProcessCompliant
+    { rule40InstitutionalProcessValidFixture with
+      thosePleadingsProcessAndDocumentsHeadedIndigent := False } := by
+  simp [Rule40InstitutionalProcessCompliant,
+    rule40InstitutionalProcessValidFixture]
+
+structure Rule40RosterRotationFacts where
+  registrarMaintainsRoster : Prop
+  referralMade : Prop
+  rotationPossible : Prop
+  referralMadeInRotation : Prop
+
+def Rule40RosterRotationCompliant
+    (r : Rule40RosterRotationFacts) : Prop :=
+  r.registrarMaintainsRoster ∧
+    (r.referralMade ∧ r.rotationPossible →
+      r.referralMadeInRotation)
+
+example : Rule40RosterRotationCompliant
+    { registrarMaintainsRoster := True
+      referralMade := True
+      rotationPossible := True
+      referralMadeInRotation := True } := by
+  simp [Rule40RosterRotationCompliant]
+
+example : Rule40RosterRotationCompliant
+    { registrarMaintainsRoster := True
+      referralMade := True
+      rotationPossible := False
+      referralMadeInRotation := False } := by
+  simp [Rule40RosterRotationCompliant]
+
+example : ¬ Rule40RosterRotationCompliant
+    { registrarMaintainsRoster := False
+      referralMade := True
+      rotationPossible := True
+      referralMadeInRotation := True } := by
+  simp [Rule40RosterRotationCompliant]
+
+example : ¬ Rule40RosterRotationCompliant
+    { registrarMaintainsRoster := True
+      referralMade := True
+      rotationPossible := True
+      referralMadeInRotation := False } := by
+  simp [Rule40RosterRotationCompliant]
+
+structure Rule40PractitionerConductFacts where
+  practitionerWithdrawsSettlesCompromisesOrDiscontinues : Prop
+  judgeLeaveGranted : Prop
+  judgeGivesDirectionsForSubstitutePractitioner : Prop
+
+def Rule40PractitionerConductCompliant
+    (c : Rule40PractitionerConductFacts) : Prop :=
+  (c.practitionerWithdrawsSettlesCompromisesOrDiscontinues →
+    c.judgeLeaveGranted) ∧
+  (c.judgeGivesDirectionsForSubstitutePractitioner →
+    (c.practitionerWithdrawsSettlesCompromisesOrDiscontinues ∧
+      c.judgeLeaveGranted))
+
+example : Rule40PractitionerConductCompliant
+    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
+      judgeLeaveGranted := True
+      judgeGivesDirectionsForSubstitutePractitioner := False } := by
+  simp [Rule40PractitionerConductCompliant]
+
+example : ¬ Rule40PractitionerConductCompliant
+    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
+      judgeLeaveGranted := False
+      judgeGivesDirectionsForSubstitutePractitioner := False } := by
+  simp [Rule40PractitionerConductCompliant]
+
+example : Rule40PractitionerConductCompliant
+    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := False
+      judgeLeaveGranted := False
+      judgeGivesDirectionsForSubstitutePractitioner := False } := by
+  simp [Rule40PractitionerConductCompliant]
+
+example : Rule40PractitionerConductCompliant
+    { practitionerWithdrawsSettlesCompromisesOrDiscontinues := True
+      judgeLeaveGranted := True
+      judgeGivesDirectionsForSubstitutePractitioner := True } := by
+  simp [Rule40PractitionerConductCompliant]
+
+structure Rule40CostsAllowanceFacts where
+  indigentLitigantAwardedCosts : Prop
+  attorneyElectsToIncludeOrdinaryFeesAndDisbursements : Prop
+  attorneyMayIncludeOrdinaryFeesAndDisbursements : Prop
+
+def Rule40CostsAllowanceCompliant
+    (c : Rule40CostsAllowanceFacts) : Prop :=
+  (c.attorneyMayIncludeOrdinaryFeesAndDisbursements ↔
+    c.indigentLitigantAwardedCosts) ∧
+  (c.attorneyElectsToIncludeOrdinaryFeesAndDisbursements →
+    c.attorneyMayIncludeOrdinaryFeesAndDisbursements)
+
+theorem rule40_costs_awarded_makes_practitioner_fees_permissible
+    (c : Rule40CostsAllowanceFacts)
+    (h : Rule40CostsAllowanceCompliant c)
+    (hawarded : c.indigentLitigantAwardedCosts) :
+    c.attorneyMayIncludeOrdinaryFeesAndDisbursements :=
+  h.1.mpr hawarded
+
+example : Rule40CostsAllowanceCompliant
+    { indigentLitigantAwardedCosts := True
+      attorneyElectsToIncludeOrdinaryFeesAndDisbursements := False
+      attorneyMayIncludeOrdinaryFeesAndDisbursements := True } := by
+  simp [Rule40CostsAllowanceCompliant]
+
+example : Rule40CostsAllowanceCompliant
+    { indigentLitigantAwardedCosts := True
+      attorneyElectsToIncludeOrdinaryFeesAndDisbursements := True
+      attorneyMayIncludeOrdinaryFeesAndDisbursements := True } := by
+  simp [Rule40CostsAllowanceCompliant]
+
+example : ¬ Rule40CostsAllowanceCompliant
+    { indigentLitigantAwardedCosts := False
+      attorneyElectsToIncludeOrdinaryFeesAndDisbursements := True
+      attorneyMayIncludeOrdinaryFeesAndDisbursements := True } := by
+  simp [Rule40CostsAllowanceCompliant]
 
 end SouthAfricanUniformRules
