@@ -50,3 +50,8 @@ Nine positive/negative examples cover the core application, optional combined pr
 ## Completion boundary
 
 Neither Rule is marked Complete. The tests prove only that the stated predicates behave as encoded. The full clause/version/source proof, external-dependency disposition, remaining exceptions, cross-rule assurance and independent legal review remain outstanding.
+
+
+## 1 January 2027 — Rule 53 actual-date sequence validation boundary
+
+The Rule53 date timeline is included in the full eight-module build passed in run #1667 for code head 24df0e5465f58f1ff648b7d2feb5c02373339d6f. It connects record dispatch/availability, amendment, original/amended opposition notice, answering affidavit and reply to separate Rule1 triggers. Same-day receipt/service remains available where the source allows it; pre-trigger and late dates are rejected. Rule53 remains **Partial** pending role/channel and service/return permutations, year/holiday boundaries, GN R.3397/2023 page-image/version proof, Rule6 cross-rule assurance and independent review.

@@ -228,3 +228,16 @@ The numeric notice-period model is now connected to actual Gregorian dates and R
 **Implementation:** \`Rule49NoticeDateTimeline2026\`, \`Rule49NoticeDateContractCompliant\` and the \`rule49AppealNoticeDeadlineSpecification\` / \`rule49CrossAppealNoticeDeadlineSpecification\` declarations in \`lean/RuleSpecificModels.lean\`, committed in \`1949857005d968a7cf86489464c495f43618317b\`.
 
 **Remaining:** add year-boundary and public-holiday date pairs, bind extension deadlines to the actual court-authorised extension date rather than only a good-cause proposition, complete the GN R.2642/1987 page-image proof, and finish the admitted-source Rule 27 interaction and independent practitioner review. Rule 49 remains **Partial**.
+
+
+## 1 January 2027 — Rule 49(7)(a)/(d) accepted-record and lapse integration
+
+The accepted hearing-date application now has two source-aligned routes:
+1. Where the record is ready, the three registrar copies are filed and two respondent copies served simultaneously with the application; the registrar is not using the late-record exception.
+2. Where the record is not ready, acceptance without copies requires the prescribed written party agreement or affidavit explaining the omission and stating that condonation will be sought at the hearing.
+
+The Rule49(7)(d) 40-day period is represented as **court days** under Rule1. The date contract computes expiry from registrar acceptance, requires the other party to apply after expiry if either filing or service is missing, and records the later court order as a distinct event. The integrated contract binds the Boolean record state to actual Gregorian dates, the computed Rule1 court-day count and the order/application flags.
+
+Fixtures cover the ready-at-application route, agreement-based and affidavit-based late acceptance, missing late-acceptance authority, contradictory ready/late flags, exactly 40 vs 41 court days, the 30 March 2026 expiry for a 2 February 2026 acceptance, a one-day-late application, mismatched elapsed-day count, and mismatch between reported timely copy delivery and actual post-expiry dates.
+
+**Validation:** accepted-record semantics passed run #1669. The first integrated version failed in #1670 due to missing numeric within-40-court-day fields; the following run #1671 exposed proposition-valued state that could not be evaluated by the executable regression harness. The current code head cba560b2225f3bb68c7b961bf0a320219a78cd85 converts this event state and integrated result to Boolean facts/results; full Lean run #1672 is pending. Rule49 remains **Partial** pending the remaining appeal/remedy matrix, holiday/year-boundary/authorised-extension dates, GN R.2642/1987 page-image/version proof, Rule27 interactions and independent practitioner review.

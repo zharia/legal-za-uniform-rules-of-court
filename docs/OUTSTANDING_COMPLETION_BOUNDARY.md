@@ -2497,3 +2497,12 @@ The complete eight-module declaration inventory is reconciled exactly: 4,825 dec
 ## Rule 48 / Rule 49 actual-date integration — 1 January 2027
 
 Code head \`1949857005d968a7cf86489464c495f43618317b\` adds a Rule 48 timeline joining the court-day periods for review notice, stated case, optional submissions, conditional report, optional further submissions and optional response to further information, plus a Rule 49 date contract joining 20-court-day appeal notice and 10-court-day cross-appeal notice to real Gregorian dates. Positive and negative witnesses exercise trigger sequence and late boundaries. Provenance inventory target: 4,835 declarations / 4,833 unique keys / 415 groups / 414 source-linked. Rules 48 and 49 remain **Partial** pending full branch/calendar coverage, source/version evidence, all remedies/discretion and independent review. Lean run #1655 and the refreshed Pages/provenance/source/browser pipeline remain pending.
+
+
+## Rule 48–53 actual-date and record-delivery batch — 1 January 2027
+
+Code head cba560b2225f3bb68c7b961bf0a320219a78cd85 covers Rule50 date boundaries, Rule49 accepted-record/late-acceptance semantics and the actual Gregorian/Rule1 40-court-day lapse contract; Rule51 registered post and Rule48/53 actual-date sequences are also indexed. The Rule49 Boolean-state refactor keeps the legal gateways and makes the tests executable.
+
+Validation: #1667 passed the integrated build for 24df0e5465f58f1ff648b7d2feb5c02373339d6f; #1668 passed Rule50 date examples; #1669 passed the Rule49 accepted-record semantic correction. #1670 exposed missing within-40-day facts; #1671 exposed proposition-valued state that could not be evaluated by the executable tests. Both defects were repaired; run #1672 is pending.
+
+Provenance is exact: 4,860 declarations, 4,858 unique names, 420 groups and 419 explicit source-linked groups, with zero missing/extra names or stale lines. Rules48–53 remain **Partial** pending year/holiday/extension cases, service/remedy alternatives, GN R.2642 and GN R.3397/2023 source/page-image proof, cross-Rule assurance and independent practitioner review.

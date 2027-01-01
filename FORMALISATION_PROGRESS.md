@@ -5005,3 +5005,19 @@ The integrated eight-module Lean build and unfinished-proof/axiom guard **passed
 - Rules 48 and 49 remain **Partial**. Still open: full event/receipt permutations and year/holiday boundaries; actual date of the court-authorised extension; GN R.2642 page-image proof; historic amendment/version, Rule70/Rule27 interactions within the admitted source corpus; independent practitioner review.
 
 **Validation:** full eight-module Lean run #1655 is pending for this exact code head. The Pages/provenance pipeline must be rerun against the updated 4,835-entry declaration inventory and documentation.
+
+
+## Rule 48–53 actual-date and record-delivery batch — 1 January 2027
+
+**Current code head:** cba560b2225f3bb68c7b961bf0a320219a78cd85.
+
+- **Rule 48:** Rule1 Gregorian court-day timeline binds review notice (15), stated case (20), optional submissions (15), conditional report (20), optional further submissions (10) and optional further-information response (10).
+- **Rule 49(2)–(3):** actual-date 20-court-day appeal notice and 10-court-day cross-appeal notice, with good-cause/no-cross-appeal branches.
+- **Rule 49(7)(a)/(d):** an accepted hearing application requires either record ready with three copies filed/two served simultaneously or registrar acceptance without copies supported by agreement or the prescribed affidavit/condonation indication. Forty-day lapse is in court days. The aggregate joins Boolean record status to Gregorian copy dates, Rule1 elapsed court-day count, other-party application and court order.
+- **Rule 50(5), (7), (9):** eight actual-date examples test exact 40/20/15/10-court-day limits, written-consent early hearing, rejection without consent, late notice/service/heads and simultaneous registrar record lodging.
+- **Rule 51(1):** registered-post theorem restored under the current service predicate and prescribed-address condition; the no-other-means condition remains.
+- **Rule 53(1), (4)–(6):** actual-date sequence joins record dispatch/availability, amendment, original/amended opposition notice, answering affidavit and reply to their triggers.
+
+**Validation history:** #1667 passed the eight-module build for 24df0e5465f58f1ff648b7d2feb5c02373339d6f; #1668 passed Rule50 date fixtures; #1669 passed first Rule49 accepted-record logic. #1670 failed on absent within-40-court-day facts; those were added. #1671 then failed because proposition-valued state prevented executable decidability; the model and aggregate were converted to Boolean state/results without removing legal gateways. Run #1672 is pending for this code head.
+
+**Exact provenance:** 4,860 declaration occurrences / 4,858 unique keys / 420 groups / 419 explicitly source-linked. All eight modules reconcile exactly: no missing/extra declaration names, count mismatches or stale line references. Rules 48–53 remain **Partial**. Year/holiday/extension matrices, service/remedy alternatives, source/Gazette page-image proof and independent practitioner review remain open.
