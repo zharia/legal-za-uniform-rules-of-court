@@ -2960,11 +2960,7 @@ example : ¬ Rule26MediatedAutomaticBar
   simp [Rule26MediatedAutomaticBar,
     Rule26PleadingDeadlineExceededWithMediation,
     Rule26FiveCourtDaysElapsedWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule26BarNoticeDeadlineSpecification,
-    rule20DeclarationDeadlineSpecification,
-    rule26SeasonalExclusionDatesBetween,
-    southAfricanDatedCalendar] <;> native_decide
+    rule41AMediationClockSuspensionValid] <;> native_decide
 
 example : Rule26MediatedAutomaticBar
     { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
@@ -2986,11 +2982,7 @@ example : Rule26MediatedAutomaticBar
   simp [Rule26MediatedAutomaticBar,
     Rule26PleadingDeadlineExceededWithMediation,
     Rule26FiveCourtDaysElapsedWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule26BarNoticeDeadlineSpecification,
-    rule20DeclarationDeadlineSpecification,
-    rule26SeasonalExclusionDatesBetween,
-    southAfricanDatedCalendar] <;> native_decide
+    rule41AMediationClockSuspensionValid] <;> native_decide
 
 example : ¬ Rule26MediatedAutomaticBar
     { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
@@ -3012,11 +3004,7 @@ example : ¬ Rule26MediatedAutomaticBar
   simp [Rule26MediatedAutomaticBar,
     Rule26PleadingDeadlineExceededWithMediation,
     Rule26FiveCourtDaysElapsedWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule26BarNoticeDeadlineSpecification,
-    rule20DeclarationDeadlineSpecification,
-    rule26SeasonalExclusionDatesBetween,
-    southAfricanDatedCalendar] <;> native_decide
+    rule41AMediationClockSuspensionValid] <;> native_decide
 
 example : ¬ Rule26MediatedAutomaticBar
     { underlyingDeadlineSpecification := rule20DeclarationDeadlineSpecification
@@ -3035,11 +3023,7 @@ example : ¬ Rule26MediatedAutomaticBar
   simp [Rule26MediatedAutomaticBar,
     Rule26PleadingDeadlineExceededWithMediation,
     Rule26FiveCourtDaysElapsedWithMediation,
-    rule41AMediationClockSuspensionValid,
-    rule26BarNoticeDeadlineSpecification,
-    rule20DeclarationDeadlineSpecification,
-    rule26SeasonalExclusionDatesBetween,
-    southAfricanDatedCalendar] <;> native_decide
+    rule41AMediationClockSuspensionValid] <;> native_decide
 
 def rule35DiscoveryDeadlineSpecification : DeadlineSpecification :=
   ruleCourtDayDeadlineSpecification 35 2 20
