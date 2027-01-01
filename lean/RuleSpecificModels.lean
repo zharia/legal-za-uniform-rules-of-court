@@ -44168,15 +44168,15 @@ def Rule49RecordLapseDateTimelineCompliant2026
 def rule49RecordLapseValidFixture2026 : Rule49RecordLapseDateTimeline2026 :=
   { registrarAcceptedHearingDateApplication :=
       { year := 2026, month := 2, day := 2 }
-    recordCopiesFiledDate := some { year := 2026, month := 3, day := 31 }
-    recordCopiesServedDate := some { year := 2026, month := 3, day := 31 }
+    recordCopiesFiledDate := some { year := 2026, month := 3, day := 30 }
+    recordCopiesServedDate := some { year := 2026, month := 3, day := 30 }
     otherPartyLapseApplicationDate := none
     courtOrderDate := none
     courtOrdersHearingApplicationLapsed := false }
 
 example : rule49RecordLapseDeadlineExpiry
     { year := 2026, month := 2, day := 2 } =
-      some { year := 2026, month := 3, day := 31 } := by
+      some { year := 2026, month := 3, day := 30 } := by
   native_decide
 
 example : Rule49RecordLapseDateTimelineCompliant2026
@@ -44206,7 +44206,7 @@ example : ¬ Rule49RecordLapseDateTimelineCompliant2026
       recordCopiesFiledDate := none
       recordCopiesServedDate := none
       otherPartyLapseApplicationDate :=
-        some { year := 2026, month := 3, day := 31 } } := by
+        some { year := 2026, month := 3, day := 30 } } := by
   native_decide
 
 example : ¬ Rule49RecordLapseDateTimelineCompliant2026
@@ -44225,8 +44225,8 @@ example : ¬ Rule49RecordLapseDateTimelineCompliant2026
 
 example : ¬ Rule49RecordLapseDateTimelineCompliant2026
     { rule49RecordLapseValidFixture2026 with
-      recordCopiesFiledDate := some { year := 2026, month := 3, day := 31 }
-      recordCopiesServedDate := some { year := 2026, month := 4, day := 1 } } := by
+      recordCopiesFiledDate := some { year := 2026, month := 3, day := 30 }
+      recordCopiesServedDate := some { year := 2026, month := 3, day := 31 } } := by
   native_decide
 
 end SouthAfricanUniformRules
