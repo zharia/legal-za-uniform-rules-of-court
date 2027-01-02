@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 28 calendar acceptance passed
+
+The full eight-module Lean build and unfinished-proof/axiom guard passed in [run #1757](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53304903434) for the Rule 28 calendar batch. The accepted witnesses cover all five deadline functions: month-end, year rollover, leap day, public-holiday crossings and invalid dates. The tests use the Rule 1 court-day resolver and deliberately do not apply Rule 26's seasonal exclusion; the Rule 26/Rule 28 legal classification remains open. Rule 28 calendar implementation validation is complete; source/version and seasonal-classification acceptance remain open.
+
+
 ## 2 January 2027 — Rule 28 calendar boundary suite
 
 Added month-end, year-rollover, leap-day and public-holiday boundary pairs to the Rule 28 amendment clocks: the four 10-court-day periods (objection, leave application, unopposed amendment and court-authorised amendment) and the 15-court-day consequential-adjustment period. Added invalid-date rejection tests for all five expiry functions. These tests exercise the shared Rule 1 court-day resolver only; they do not silently apply Rule 26's seasonal exclusion to Rule 28, whose classification remains an explicit open issue. Rule 28 audit checkbox is now closed for calendar boundary coverage.
