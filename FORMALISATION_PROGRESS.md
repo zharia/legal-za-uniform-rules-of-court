@@ -1,5 +1,12 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 31 and Rule 32 computed deadline batch
+
+Added nine named date-model declarations: Rule 31(6)(c)–(d) Form 2C paid-rescission forward/backward ten-court-day resolvers; Rule 32(2)(a) 15-court-day application expiry; Rule 32(2)(c) 15-court-day minimum hearing lead time; and Rule 32(3)(b) latest five-court-day affidavit delivery date. Each function has month-end, cross-year, leap-day, public-holiday and invalid-date witnesses. Rule 31's 20-day reconsideration remains calendar-day counting, as distinct from the express ten-day paid-rescission court-day interval.
+
+Code commit 0446b00846492f8e2e2d4d992ff45b8becebb423; provenance commit 58dcf5669bdf641782cdbf7c6fd56af2966441c3. The exact provenance inventory is now 4,977 declarations across eight modules. Rule31/32 audit, semantic register, master matrix and source coverage have been updated. Lean #1762 and Pages validation are pending.
+
+
 ## 2 January 2027 — Rule 29 test placement correction
 
 Lean #1759 rejected the new Rule 29 timeliness examples because they were placed before the Rule29TrialNoticeDateTimely definition. The expiry-function boundary tests were valid; the two direct timeliness witnesses have now been moved to immediately after their predicate definition. No semantic change and no declaration-count change. Code commit 4317c545416938da15fd2992c39ebd4ab651bfd7; provenance line refresh 4f3144cdde9e921d0078e15abfab9eff9e7a18ba. Lean #1760 is the current full-build gate.
