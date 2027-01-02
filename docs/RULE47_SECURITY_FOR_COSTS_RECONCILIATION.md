@@ -45,3 +45,8 @@ This model is procedural, not substantive: it does not determine when a party is
 The current RuleSpecificModels layer now has separate `Rule47ActualApplicationCompliant` and `Rule47ActualOrderCompliant` predicates. An actual application requires the contested-liability or ten-day non-furnishing trigger and the on-notice application route. An actual court security/stay order additionally requires the exercised application, the court's power and the stay lasting until compliance. The distinct Rule47A exemption now has a negative-boundary theorem confirming that a demand alone does not displace the legal-aid exemption.
 
 The complete eight-module Lean build and unfinished-proof/axiom guard passed in run #1653 for `96132473621ed53f476959245ca775931b9b48ce`. Entitlement and reasonable-time interpretation, the full historical amendment chain, costs/remedy interactions and independent practitioner review remain open. Rules47/47A remain **Partial**.
+
+
+## Rule 47 security-furnishing deadline matrix — 2 January 2027
+
+The ten-court-day furnishing period under Rule 47(3) now has month-end, year-rollover, leap-day and Easter/public-holiday boundary examples, plus invalid-date rejection. These tests validate only the calendar resolver; entitlement, the registrar's amount decision, reasonable-time default and discretionary court remedies remain separate substantive acceptance gates. Code commit: `f4a6226ae09506d3898ffe1709a099c52137fc3d`; integrated Lean validation pending.
