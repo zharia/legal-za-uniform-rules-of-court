@@ -29602,6 +29602,26 @@ example : ¬ Rule19OrdinaryNoticeCompliant
     Rule19OrdinaryNoticeWithinTenDaysWithMediation,
     countRule19NoticeDaysWithMediation] <;> native_decide
 
+theorem rule19_mediated_fixture_suspension_valid :
+    rule41AMediationClockSuspensionValid
+      rule19MediatedNoticeFixture.mediationSuspension = true := by
+  native_decide
+
+theorem rule19_mediated_calendar_window_31_valid :
+    Rule19MediatedCalendarSequenceValid
+      (rule19MediatedExampleCalendarWindow 31) = true := by
+  native_decide
+
+theorem rule19_mediated_calendar_window_30_valid :
+    Rule19MediatedCalendarSequenceValid
+      (rule19MediatedExampleCalendarWindow 30) = true := by
+  native_decide
+
+theorem rule19_mediated_calendar_window_17_valid :
+    Rule19MediatedCalendarSequenceValid
+      (rule19MediatedExampleCalendarWindow 17) = true := by
+  native_decide
+
 example : Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
       ordinaryCivilDefendant := False
@@ -29609,8 +29629,8 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
-    countRule19NoticeDaysWithMediation, rule41AMediationClockSuspensionValid,
-    Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
+    rule19_mediated_calendar_window_31_valid, rule19_mediated_fixture_suspension_valid,
+    countRule19NoticeDaysWithMediation, Rule19MediatedCalendarDayValid,
     gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
     Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
     validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
@@ -29622,6 +29642,7 @@ example : ¬ Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
+    rule19_mediated_calendar_window_30_valid, rule19_mediated_fixture_suspension_valid,
     countRule19NoticeDaysWithMediation, rule41AMediationClockSuspensionValid,
     Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
     gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
@@ -29637,6 +29658,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } := by
   simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
     Rule19StateNoticePeriodElapsedWithMediation,
+    rule19_mediated_calendar_window_17_valid, rule19_mediated_fixture_suspension_valid,
     countRule19NoticeDaysWithMediation, rule41AMediationClockSuspensionValid,
     Rule19MediatedCalendarSequenceValid, Rule19MediatedCalendarDayValid,
     gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
