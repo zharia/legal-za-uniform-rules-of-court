@@ -67,9 +67,12 @@ The new predicates Form17Rule43LateReplyExtensionRouteCompliant and Form26Rule70
 
 ## Rule 27 optional terms and expiry-consequence alternatives — 2 January 2027
 
-The extension/abridgement model now represents recall, variation and cancellation as three separate court outcomes rather than collapsing variation and cancellation into one Boolean. Court-imposed terms are optional; where the model records that terms were imposed, the terms must be complied with. Four regressions cover variation alone, cancellation alone, recall with complied-with terms, and cancellation with imposed but uncomplied-with terms. The model continues to require the post-expiry extension route and actual court order before an expiry consequence can be adjusted. Lean run #1743 is the acceptance gate for this code batch; provenance line references were refreshed in commit e9e5a74703ddc280ad98a3e181c5ca6771d0cf93.
+The extension/abridgement model now represents recall, variation and cancellation as three separate court outcomes rather than collapsing variation and cancellation into one Boolean. Court-imposed terms are optional; where the model records that terms were imposed, the terms must be complied with. Regressions cover variation alone, cancellation alone, recall with complied-with terms, cancellation with imposed but uncomplied-with terms, and a general extension order with terms imposed/complied versus imposed/not complied. The model continues to require the post-expiry extension route and actual court order before an expiry consequence can be adjusted. Lean run #1743 is the acceptance gate for this code batch; provenance line references were refreshed in commit e9e5a74703ddc280ad98a3e181c5ca6771d0cf93.
 
 
 ## Rule 27 typed time-limit origins — 2 January 2027
 
 Replaced the undifferentiated in-scope Boolean with Rule27TimeLimitSource: prescribed by the Rules, fixed by court order, fixed by an extension/abridgement order, or outside scope. The first three are accepted source classes; outside scope is rejected. Added positive witnesses for court-order and extension/abridgement-order origins. This preserves Rule 27(1)'s three express time-limit origins without treating an arbitrary deadline as covered. Code commit 689494a7ad83d623bf8c297932515b7446e8c8b8; provenance commit 925eb0376d6fc496296252422ccf63c63ec6b3b6; Lean/Pages validation pending.
+
+
+The Rule 27(1) order predicate now independently enforces optional terms: no terms are required if none are imposed; terms are mandatory only when the court imposes them. The theorem rule27_extension_order_enforces_terms_only_when_imposed exposes this condition. Code commit f53327a18c215a58a7e2d44d6ac91ce9ddf03bf2; provenance commit 0ecad95bf9785ef4eecaef8aa0c5e6e10774233c.
