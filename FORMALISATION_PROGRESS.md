@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 29 deadline test placement repair
+
+Lean #1762 exposed a forward-reference in the Rule 29 calendar suite: the trial-notice expiry witnesses were authored before rule29TrialSetDownNoticeExpiry was defined. The four calendar witnesses and invalid-date witness have now been moved after that definition; the direct Rule29TrialNoticeDateTimely last-day/next-day pair remains after its own definition. No declaration count change. Code commit fd157c05dd27d84c35c5052908097a96e0a23198; provenance line refresh efdd0ec714cf5f4bb1cb1865455cb6c32df1296b. Lean #1763 is the current full-build gate.
+
+
 ## 2 January 2027 — Rule 31 and Rule 32 computed deadline batch
 
 Added nine named date-model declarations: Rule 31(6)(c)–(d) Form 2C paid-rescission forward/backward ten-court-day resolvers; Rule 32(2)(a) 15-court-day application expiry; Rule 32(2)(c) 15-court-day minimum hearing lead time; and Rule 32(3)(b) latest five-court-day affidavit delivery date. Each function has month-end, cross-year, leap-day, public-holiday and invalid-date witnesses. Rule 31's 20-day reconsideration remains calendar-day counting, as distinct from the express ten-day paid-rescission court-day interval.
