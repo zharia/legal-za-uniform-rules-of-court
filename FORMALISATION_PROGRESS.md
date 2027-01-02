@@ -1,5 +1,17 @@
 # 2 January 2027 — GN 7648/2026 seat boundaries and transition
 
+## 2 January 2027 — Rule 69 scale-priced quarter-hour fee and Rule 67A integration
+
+The Rule 69 tariff already derived quarter-hour units from elapsed minutes and represented the three Scale A/B/C unit rates, but did not connect the time units to a claimed amount or force the charged scale to match the costs order. Added a typed priced-charge record and a cap predicate: claimed cents must be positive and no greater than the derived quarter-hour units multiplied by the selected scale's maximum. The Rule 67A bridge now checks the costs-award/party-and-party context, the Rule 67A scale determination, the Rule 69 application selection and the amount charged. An omitted costs-order scale resolves to A; an expressly selected scale must be honoured.
+
+**Acceptance evidence for this increment:** 15/15 direct pricing examples; 3/3 A/B/C maximum-rate constants; 3/3 at-cap positives; 3/3 over-cap rejections; 1/1 application-scale positive; 2/2 application-scale negatives; 2/2 Rule 67A cost-order positives (express C and default A); 1/1 rejection of Scale B where Rule 67A defaults to A; 2/2 theorems (price ceiling and cost-order scale identity).
+
+- Code: `6ddd0f718bb21cc5339593d49a5029461c946d70` and `b22312e125350aabd17985fee90d8f24e57454cc`.
+- Provenance: `c96993dd1f947644de40af3a6d79a0a74a04aa26`; exact inventory **5,048 occurrences / 5,046 unique declaration keys across eight modules**.
+- Audit: `docs/RULE69_TARIFF_PRICING_AUDIT.md`; matrix, semantic register, source coverage and M4 dashboard updated.
+- Lean #1833 and Pages #3645 are acceptance gates. Failed/pending runs are not counted as passes. Rule 69 remains unaccepted pending primary Gazette/source-version proof, its four explicit source ellipses, full exception audit and independent practitioner review.
+
+
 ## 2 January 2027 — Rule 67 primary Gazette reconciliation and historical tariff model
 
 Visually inspected the original Government Gazette pages for both Rule 67 tariff amendments. GN R.1157/2020 (GG 43856) printed pp. 73–74 confirms the full tariff substitution, the deletion of the four item 67(a) charges, item 67(b) at R2.00, typed-word item 67(c)(i) at R2.00 per 100 words, A4-copy item 67(c)(ii) at R1.00 and commencement on 1 December 2020. GN R.3397/2023 (GG 48571) printed p. 59, item 17, removes the typed-word fee, renumbers the A4-copy fee from c(ii) to c(i), raises it from R1.00 to R2.20, and commences 19 June 2023.
