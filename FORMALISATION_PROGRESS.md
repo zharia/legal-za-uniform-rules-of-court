@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 27 integration proof repair in the form catalogue
+
+The full build found that the Rule 27 type change also affects Form 17/Form 26 and Rule 26 relief witnesses in ScheduleFormCatalogue. Those witnesses now unfold Rule27TimeLimitSourceInScope explicitly, matching the canonical Rule 27 tests. Code commit d29d2cd5795af4412764c84c3621769b565fe82c; ScheduleFormCatalogue provenance refresh 8bb453b5bf09e8ab3ee8c11f5d3297b06bc593e9. This repairs the integration gap rather than weakening or bypassing the typed Rule 27 gate. Lean #1755 is the acceptance gate for this code head.
+
+
 ## 2 January 2027 — Form 17/Form 26 Rule 27 bridge reconciliation
 
 Lean #1751 exposed stale Rule 27 structure fields in the Form 17/Form 26 bridge fixtures and the Rule 26 relief composition in ScheduleFormCatalogue. Updated both fixtures to use the typed Rule27TimeLimitSource and separate recall/variation/cancellation/terms fields, and changed the Rule 26 composition to preserve the distinct outcomes. Refreshed ScheduleFormCatalogue provenance in 9e9c0eda8dc33d97e246d17f0e8fc8d46b15dd2a. The first Pages run #3386 failed on the now-stale ScheduleFormCatalogue line references; those references were refreshed, and Pages #3387 is pending. Lean #1754 validates the reconciled full eight-module build.
