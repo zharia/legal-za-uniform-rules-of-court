@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 27 typed-source proof repair
+
+Lean #1749 identified six unsolved witnesses because the new Rule27TimeLimitSourceInScope definition was not unfolded by the older Rule 27 simp lists, plus one stale theorem projection after the general order-term predicate was strengthened. The theorem projection was corrected in f53327a18c215a58a7e2d44d6ac91ce9ddf03bf2; the affected Rule 27 witnesses now explicitly unfold Rule27TimeLimitSourceInScope in 9e2f20475d209e1497c89e3cb3805aeb8316bce3. No declaration count change in the latter repair. The latest integrated Lean build is #1751; #1750 is the earlier attempt and is not counted as accepted.
+
+
 ## 2 January 2027 — Rule 27 order-term enforcement refinement
 
 The Rule 27(1) extension/abridgement order predicate now enforces optional terms generally, not merely when a Rule 27(2) expiry consequence is recalled, varied or cancelled. If no terms are imposed, no additional term-compliance condition is introduced; if terms are imposed, compliance is required. Added a theorem extracting that obligation. Code commit f53327a18c215a58a7e2d44d6ac91ce9ddf03bf2; provenance commit 0ecad95bf9785ef4eecaef8aa0c5e6e10774233c; total provenance 4,965 declarations. Lean acceptance for this latest code is pending.
