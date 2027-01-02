@@ -22,7 +22,7 @@ Rule 20(1) contains inline substitution history for GNR 235, GNR 2021, GNR 2164 
 - Invalid Gregorian dates are rejected by the canonical deadline predicate.
 - A combined summons is proved to exclude the Rule 20 declaration duty.
 - The content theorem derives delivery, nature of claim, legal conclusions, prayer for relief, and conditional separation of distinct claims from compliance.
-- The legacy `CivilActionSequenceModels.lean` abstraction retains an additional 15-court-day regression fixture; it is supplementary and not the canonical Rule 20 representation.
+- The former `CivilActionSequenceModels.lean` list-of-calendar-days model has been replaced by compatibility aliases to the canonical Gregorian-date RuleSpecificModels predicates; it no longer maintains a separate deadline clock.
 
 ## Semantic cautions and remaining closure work
 
@@ -35,10 +35,10 @@ Rule 20(1) contains inline substitution history for GNR 235, GNR 2021, GNR 2164 
 ## Acceptance evidence still required
 
 - [x] Add negative witnesses for each missing trigger element (not a debt/liquidated demand; no notice to defend; no plaintiff receipt) and each omitted content element (delivery, claim nature, legal conclusions and relief); separate-claims positive/negative cases are present.
-- [x] Add explicit public-holiday/weekend, leap-year, month-end and cross-year deadline fixtures, including same-day trigger exclusion and next-court-day acceptance. Added Jan 28–Feb 18/19 month-end pair and 29 Feb–22/23 March 2028 leap-day/holiday pair.
+- [x] Add explicit public-holiday/weekend, leap-year, month-end and cross-year deadline fixtures, including trigger-day exclusion from the count (same-day delivery is timely with zero elapsed days), next-court-day acceptance, Jan 28–Feb 18/19 month-end pair and 29 Feb–22/23 March 2028 leap-day/holiday pair.
 - [ ] Verify the shared calendar's holiday inputs only against source material already directly indexed in the repository's source documentation; do not import external holiday calendars.
 - [x] Replaced the independent list-of-calendar-days Rule 20 implementation in CivilActionSequenceModels with compatibility aliases to the canonical RuleSpecificModels deadline and content predicate; no divergent legacy semantics remain.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments already directly included in the repository source documentation.
 - [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks for the latest Rule 19/20 code and documentation commits; record exact successful runs.
 
-**Source-proof disposition:** the Rule 20 transcription and its inline amendment annotations have been checked against the permitted repository source. Rule 20 remains **Partial** pending the listed adversarial, calendar-source and version-proof work.
+**Source-proof disposition:** the Rule 20 transcription and its inline amendment annotations have been checked against the permitted repository source. Rule 20 has 3/3 subrules represented and its implementation boundary suite is complete; it remains 0/1 accepted as an M2 Rule because holiday-source verification, primary Gazette/version proof, final CI and independent review remain open.
