@@ -45251,6 +45251,16 @@ example : rule36PlanNoticeExpiry { year := 2027, month := 2, day := 30 } = none 
 example : rule36PlanAdmissionExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 example : rule36ExaminationReportExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
 
+/-! Rule 37 and Rule 37B computed deadline invalid-date rejection. -/
+example : rule37DiscoveryAfterTrialNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule37PlaintiffPretrialNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule37DefendantFallbackPretrialNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule37ConferenceLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule37PretrialDocumentsLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule37MinutesLatestDate { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule37BSetDownExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+example : rule37BRegistrarNoticeExpiry { year := 2027, month := 2, day := 30 } = none := by native_decide
+
 /-! Rule 35–36 complete positive calendar matrix: month-end, year rollover,
     leap-day and Easter/public-holiday crossing for every forward resolver. -/
 example : rule35DiscoveryExpiry { year := 2027, month := 1, day := 28 } = some { year := undefined, month := 2, day := 25 } := by native_decide
