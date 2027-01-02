@@ -45,10 +45,10 @@ Rules 31 and 32 remain **Partial**; this batch does not certify the entire Rule 
 
 - Finish Rule 31(5)(b) action-to-outcome and recording tests for every registrar power, and reconcile cost-exception routes against only admitted Rule 70/taxation source material. The fixed scales and exception boundary are now represented; no cost result is inferred where Rule 31 itself defers the matter.
 - Complete proposition-level coverage for both Rule 31(6) consent-based and paid-judgment rescission paths, including the Form 2B/2C distinction and hearing/set-down requirements.
-- Verify all Rule 31 date predicates against the Rule 1 day-count definition and the explicit Rule 31 exclusion of Saturdays, Sundays and public holidays for the paid-rescission periods.
+- Verify all Rule 31 date predicates against the Rule 1 day-count definition and the explicit Rule 31 exclusion of Saturdays, Sundays and public holidays for the paid-rescission periods. The Form 2C service/hearing interval now has forward and backward date functions with month-end, year-rollover, leap-day, public-holiday and invalid-date witnesses.
 - Complete Rule 32(6) source/version and interaction proof beyond the corrected split outcomes; the partial balance now requires leave plus either payment without judgment or judgment where unpaid, and mixed/partial triggers are jointly proved. Rule 32(7) mandatory leave and Rule 32(8) terms still need exhaustive countermodels.
 - Complete Rule 32(4) oral-witness questioning discretion and all Rule 32(9) costs/stay/remedy alternatives; the basic evidence prohibitions and Rule 32(9)(a) attorney-and-client/stay relationship now have explicit predicates and witnesses.
-- Complete calendar boundary and invalid-date fixtures for the 15-day, 20-day, five-day and ten-day periods.
+- Rule 32's 15-day application deadline, 15-day hearing lead time and five-day defence affidavit cutoff now have computed forward/backward date functions with month-end, year-rollover, leap-day, public-holiday and invalid-date witnesses. The Rule 31 20-day reconsideration remains a calendar-day interval with its 20/21-day elapsed boundary already tested.
 - Complete amendment/Gazette page-image proof only where the instruments are already included in the repository's documented source corpus.
 
 **Status:** Rules 31–32 remain Partial. Lean compilation establishes consistency of the encoded propositions, not completeness of the legal model or independent legal correctness.
@@ -57,3 +57,8 @@ Rules 31 and 32 remain **Partial**; this batch does not certify the entire Rule 
 
 
 The follow-up suite also exercises the Form 2B consent route separately from the Form 2C paid route, 10/9 court-day hearing notice, the full registrar decision gate, Rule 32 liquid-document claim classification, evidence restrictions, partial-defence hearing consequences and both costs/stay branches.
+
+
+## Rule 31/32 computed court-day deadlines — 2 January 2027
+
+Added Rule 31(6)(c)–(d) Form 2C paid-rescission forward and backward ten-court-day resolvers. Added Rule 32(2)(a) 15-court-day application expiry, Rule 32(2)(c) 15-court-day minimum hearing lead time, and Rule 32(3)(b) latest five-court-day defence-affidavit delivery date. All four date functions now have month-end, cross-year, leap-day, public-holiday and invalid-date witnesses; backward resolution is tested separately for the Rule 31 service interval and Rule 32 affidavit cutoff. The existing Rule31(2)(b)/(5)(d) 20-day reconsideration remains calendar-day counting and is not converted into court days. The new definitions are indexed in the Rule31–34 provenance group; inventory 4,977.
