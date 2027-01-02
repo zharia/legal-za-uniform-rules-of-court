@@ -1,6 +1,6 @@
 # Rule 24 — Claim in reconvention: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — delivery alternatives, Rules 18/20 particulars, document form, party-name omission, joinder entitlement/leave/terms, title requirements, conditional counterclaim and Rule 30 irregular-step route are represented. Exhaustive negative and mode-specific evidence remains open.  
+**Status:** Rule 24 implementation evidence expanded; legal/source acceptance remains open. Delivery alternatives, separate Rule 18 and Rule 20 particulars predicates, document form, optional repetition of party descriptions, joinder entitlement/leave/terms, title requirements, conditional counterclaim and the Rule 30 referral are represented. The Rule 30 procedural remedy remains a separately modelled route and has not yet been compositionally linked to a Rule 24 defect.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 24, lines 1911–1940, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -28,8 +28,8 @@ Rule 24(1) records inline substitution by GNR 2164 and GNR 2642. Rule 24(5) reco
 
 ## Semantic cautions and remaining closure work
 
-1. The four joinder modes are represented as a finite type; separate positive and negative witnesses for each mode remain to be added.
-2. Whether a defendant is legally entitled to sue another person and the plaintiff is a supplied proposition, not independently determined by this model.
+1. The four joinder modes are represented as a finite type and each has a positive witness. Missing entitlement, leave and court-term compliance have negative witnesses.
+2. Rule 18 and Rule 20 particulars are now separate inputs and have independent negative witnesses. Whether a defendant is legally entitled to sue another person and the plaintiff is a supplied proposition, not independently determined by this model.
 3. The Rule 18(2) proviso remains an opaque internal cross-reference; the model does not reconstruct its effect in Rule 24.
 4. The conditional counterclaim attribute is optional and does not impose a new trigger or remedy.
 5. The Rule 30 consequence is represented as an available route; Rule 30's notice, cure and application requirements remain in its separate model.
@@ -38,12 +38,12 @@ Rule 24(1) records inline substitution by GNR 2164 and GNR 2642. Rule 24(5) reco
 ## Acceptance evidence still required
 
 - [x] Add independent positive witnesses for each of the four joinder modes; the mode constructor now spells out `jointlyAndSeverally` rather than the narrower `severally`.
-- [ ] Add field-specific negatives for no plea delivery, plaintiff refusal without court leave, missing Rules 18/20 particulars, defective document heading, repeated party descriptions, missing title, and omitted subsequent title.
+- [x] Add field-specific negatives for no plea delivery, plaintiff refusal without court leave, missing Rule 18 particulars, missing Rule 20 particulars, defective document heading, missing title and omitted subsequent title; add positive witnesses for repeated and omitted party descriptions, which are both permitted.
 - [x] Add explicit countermodels for joinder without entitlement, leave or compliance with court terms.
 - [x] Confirm conditional counterclaim is optional and does not impose an invented condition on the reconvention model.
 - [ ] Integrate Rule 30 route with its notice/cure/application model without importing external material.
 - [ ] Complete Gazette page-image and historical-version proof only from instruments directly included in the repository source documentation.
-- [ ] Run integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks; record exact successful runs.
+- [ ] Integrate the Rule 24 irregular-step condition with the Rule 30 application-admissibility gate, then run the integrated Lean, unfinished-proof/axiom, provenance-count, Pages/source-consistency and browser checks.
 
 **Source-proof disposition:** Rule 24 transcription and inline amendment annotations have been reviewed. Rule 24 remains **Partial** pending the listed adversarial and source/version proof.
 
