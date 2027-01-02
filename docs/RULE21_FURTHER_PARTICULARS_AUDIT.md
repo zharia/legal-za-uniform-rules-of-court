@@ -1,6 +1,6 @@
 # Rule 21 — Further particulars: clause-by-clause formalisation and source-proof audit
 
-**Status:** Partial — request and reply deadlines use the shared Gregorian court-day engine; month-end, cross-year, leap-year, holiday and invalid-date witnesses are present; the legacy civil-sequence abstraction now aliases the canonical date-based model; and application/remedy and costs countermodels have been extended. Full Gazette/version proof, full holiday-source verification and independent practitioner review remain open.  
+**Status:** 5/5 numbered subrules have a model disposition; request/reply deadlines use the shared Gregorian court-day engine; month-end, cross-year, leap-year, holiday and invalid-date witnesses are present; the legacy civil-sequence abstraction aliases the canonical date-based model; application/remedy and costs countermodels are present. Rule 21 remains 0/1 accepted as an M2 Rule pending holiday-source verification, primary Gazette/version proof and independent practitioner review.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 21, lines 1801–1830, and Rule 1, lines 310–357, including only amendment annotations printed in the supplied transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -47,7 +47,7 @@ Rule 21(2) and (3) contain inline substitution annotations for GNR 3397 (effecti
 - [x] Run integrated Lean and unfinished-proof/axiom guard: [run #1599](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53115318796); regenerate exact provenance in commit `34950b082401891daecf501de1f5b4b54b04e7fc`.
 - [ ] Run Pages/source-consistency and browser checks against the current documentation commit.
 
-**Source-proof disposition:** the Rule 21 transcription and inline amendment annotations have been reviewed. Rule 21 remains **Partial** pending the listed adversarial, calendar, legacy-reconciliation and version-proof work.
+**Source-proof disposition:** the Rule 21 transcription and inline amendment annotations have been reviewed. Rule 21 has 5/5 numbered subrules represented and the listed adversarial/calendar implementation work is complete; it remains 0/1 accepted as an M2 Rule pending holiday-source, Gazette/version and independent-review gates.
 
 
 ## Batched calendar and signature regressions — 31 December 2026
