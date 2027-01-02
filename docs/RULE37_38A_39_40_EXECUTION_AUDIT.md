@@ -56,3 +56,8 @@ Added invalid-date rejection witnesses for all six computed Rule 37 deadlines (p
 ## Rule 37/37B complete calendar matrix — 2 January 2027
 
 Added 32 positive date witnesses across all eight computed Rule 37/37B functions. The six Rule 37 clocks (15-day post-trial discovery, 10-day plaintiff notice, 30-day defendant fallback, 30-day conference lead, 10-day pre-trial document delivery and 25-day minutes) and the Rule 37B 24-month set-down / 30-court-day registrar notice functions are each tested from 28 January 2027, 17 December 2026, 28 February 2028 and 17 March 2027. These represent month-end, year rollover, leap-year and Easter/public-holiday crossing cases. Together with the eight invalid-date rejections, all eight computed functions now have 40 targeted calendar examples. Code commit: `94c107afbad967c0e01a237a064dd7f7662ae872`; integrated Lean validation pending.
+
+
+## Rule 38 invalid-date coverage — 2 January 2027
+
+Added invalid trigger-date rejection for all four Rule 38 computed deadlines: witness-document lodgement, registrar notice of availability, thing-location response and inspection notice. Each rejects 30 February 2027. Positive month-end/cross-year/leap-day/holiday matrices and full clause/source review remain open. Code commit: `3d3e1615e8c8e5a633e85eedc36770e113c261c9`; integrated Lean validation pending.
