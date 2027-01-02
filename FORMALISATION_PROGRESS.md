@@ -1,5 +1,17 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Rule 65 prospective appointment restriction corrected
+
+The previous Rule 65 predicate excluded every Republic-resident commissioner, irrespective of when appointed. That did not preserve the prospective force of the source wording “shall hereafter be appointed”. The model now carries the appointment date and applies the residence prohibition only on or after the substituted Rule's 1 December 2020 commencement. A valid pre-commencement resident appointment remains admissible; a resident appointment on commencement is rejected. The predicate also rejects invalid appointment dates and missing inter-registrar name/address circulation.
+
+**Rule 65 acceptance evidence:** 5/5 textual requirements represented; 4/4 direct positive/negative regression witnesses; commencement-day proof theorem added. This is clause-coverage evidence, not full Rule acceptance. Gazette page-image/version chain, appointment/registry operational evidence and independent review remain open.
+
+- Code: `0a5350fe3c926feda927a89129af8ed4c1bc6cd8`.
+- Provenance: `734f9e8573e6fad91921184ecd4ce6a69661c3ff`; inventory **4,989 declarations across eight modules**. RuleSpecificModels module count: 2,874.
+- Rule 65 audit: `8f00c74c35ff239e62a8f4d8b5419afc25e3ce08`; matrix, semantic register, M4 dashboard and source coverage updated.
+- Lean #1794 and the final Pages documentation batch are pending. Do not count this change as verified until the exact code head passes Lean and the final documentation head passes Pages.
+
+
 ## 2 January 2027 — Rule 61 actor/timing integration
 
 Added `Rule61ActorScopedInterpretationServiceCompliant` to compose the separate court/party/representative understanding triggers and pre-employment inquiry constraints with the existing interpreter service, competence, oath and costs contract. Three integrated witnesses accept a valid actor-triggered service route, reject missing service where a party does not understand the evidence, and reject a competence inquiry conducted after employment. The actor and timing models are now part of the integrated compliance predicate rather than detached helper structures.
