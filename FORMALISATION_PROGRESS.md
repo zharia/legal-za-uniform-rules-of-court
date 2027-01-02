@@ -1,5 +1,8 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+**Rule 65 proof-repair checkpoint — 2 January 2027:** the first integrated build exposed an incorrect conjunction projection in the new prospective-residence theorem. The theorem was rewritten to expose the full predicate before destructuring its final disjunction; this is a proof repair, not a semantic change. Code head `bbd8dc8e4dd4489177bdf7f4ea506b736adb21da`; Lean #1798 is the acceptance run. Provenance line map refreshed at `1e09dac8ca049d3e5b0b48a74d9dc6656e6d8c8c`. The failed runs #1795–#1797 remain recorded as failures and are not counted as validation.
+
+
 ## 2 January 2027 — Rule 65 duty decomposition and adversarial witnesses
 
 Refined the Rule 65 model beyond the initial date correction. It now represents separately: appointment by a Division for taking affidavits outside the Republic; the legal consequence that the appointee becomes a commissioner of the High Court; entitlement to enrolment in every other Division; and the duty of each Division's registrar to transmit that Division's appointee names and addresses to every other Division's registrars. The prospective residence bar remains date-derived from 1 December 2020.
