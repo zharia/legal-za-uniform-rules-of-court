@@ -1,7 +1,7 @@
 # Lean model declaration provenance inventory
 **Generated:** 2 January 2027
 **Scope:** all declaration-level constants, theorems, structures, inductives and abbreviations in the eight Lean modules included in the formalisation build.
-**Inventory size:** 4964 declarations across 420 module/section groups; 419 groups have explicit Rule/Gazette/document source links.
+**Inventory size:** 4965 declarations across 420 module/section groups; 419 groups have explicit Rule/Gazette/document source links.
 This is a declaration inventory and first-pass source crosswalk, not a certification that every proposition is legally sound or that each declaration has a fully verified primary-source citation. Rule-specific sections link to relevant source lines and later Gazette overlays. Division-specific sections link to official Judiciary-hosted directive texts. Cross-cutting framework sections, source omissions and historical versions require separate review.
 ## Coverage totals
 | Module | Declaration count |
@@ -3056,7 +3056,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** models own-name proceedings, selected partner/firm particulars, ten-day response, Form 8 service/proof, association information, execution ordering, status dispute and dissolution continuation. Definitions, estoppel, member/agent liability and reciprocal defendant routes remain open.
 ### lean/RuleSpecificModels.lean — Rules 20–25 — declaration, particulars, plea, exception and reconvention
 **Rule/source references:** [Rules 20–25, Uniform Rules of Court, source transcription lines 1784–1969](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1784-L1969).
-**Declarations:** 170
+**Declarations:** 168
 - def rule20DeclarationDeadlineSpecification (L8749)
 - def Rule20DeclarationDateTimely (L8753)
 - structure Rule20DeclarationDuty (L8761)
@@ -3225,10 +3225,6 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule25JoinderOfIssueEffect (L12350)
 - def Rule25JoinderOfIssueCompliant (L12356)
 - theorem rule25_general_joinder_of_issue_operates_as_denial (L12361)
-- inductive Rule27TimeLimitSource (L13230)
-- def Rule27TimeLimitSourceInScope (L13237)
-- def Rule24Rule30ApplicationAdmissible (L14562)
-- theorem rule24_rule30_composition_requires_rule30_application_gate (L14570)
 **Proof boundary:** covers Rule 20's debt/liquidated-demand declaration trigger, 15-court-day date deadline and conditional separate-claims requirement; Rule 21 strict-necessity, timing, mutually exclusive signature routes, court remedy gateway, mandatory unnecessary-cost disallowance and discretionary wasted costs; Rule 22 trigger-specific 20-court-day date deadline, plea/exception alternatives, content, deemed admissions and reconvention postponement; Rule 23 exception/strike-out gateways and deadlines; Rule 24 reconvention format, Rules 18/20 dependency, third-party leave and title continuation; and Rule 25 replication, reconvention plea, further-pleading deadlines, bare-joinder exception and issue-joined effects. Rule 21/22/23/24/25 source-specific field negatives, court-discretion edge cases and date continuity remain open.
 **Proof boundary:** covers Rule 20's debt/liquidated-demand declaration trigger, 15-court-day date deadline and conditional separate-claims requirement; Rule 21 strict-necessity, timing, mutually exclusive signature routes, court remedy gateway, mandatory unnecessary-cost disallowance and discretionary wasted costs; Rule 22 trigger-specific 20-court-day date deadline, plea/exception alternatives, content, deemed admissions, scoped irregular-step consequence and reconvention postponement; Rule 23 exception/strike-out gateways, prejudice gate, no pleading-over effect and discretionary strike-out power; Rule 24 reconvention format, Rules 18/20 dependency, four joinder modes, leave/entitlement/terms, additional title, discretionary leave and scoped irregular-step consequence; and Rule 25 replication, reconvention plea, further-pleading deadlines, bare-joinder exception and issue-joined effects. Rule 21/23/25 date clocks, field negatives and court-discretion countermodels remain open.
 ### lean/CivilActionSequenceModels.lean — Rule 20 — canonical compatibility aliases
@@ -3551,7 +3547,7 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 **Proof boundary:** captures declaration, further-particulars, plea, exception/strike-out, reconvention and replication triggers and selected deadlines. Complete Rule 21 costs, Rule 22 deemed admissions/postponement, Rule 23 set-down, Rule 24 alternatives and Rule 25 pleading closure require further refinement.
 ### lean/RuleSpecificModels.lean — Rules 26–30 — barring, condonation, amendment, closure and irregularity
 **Rule/source references:** [Rules 26–30, Uniform Rules of Court, source transcription lines 1970–2130](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L1970-L2130).
-**Declarations:** 114
+**Declarations:** 119
 - def rule28UnopposedAmendmentExpiryFromNotice (L3175)
 - def Rule26FiveCourtDaysElapsed (L12374)
 - structure Rule26BarFacts (L12447)
@@ -3666,6 +3662,11 @@ This is a declaration inventory and first-pass source crosswalk, not a certifica
 - structure Rule26MediatedRule25BarSequence (L12601)
 - def Rule26MediatedRule25AutomaticBar (L12609)
 - theorem rule26_mediated_rule25_bar_requires_necessity_expiry_and_late_delivery (L12616)
+- inductive Rule27TimeLimitSource (L13230)
+- def Rule27TimeLimitSourceInScope (L13237)
+- theorem rule27_extension_order_enforces_terms_only_when_imposed (Lundefined)
+- def Rule24Rule30ApplicationAdmissible (L14604)
+- theorem rule24_rule30_composition_requires_rule30_application_gate (L14612)
 **Proof boundary:** models automatic bar for replication/subsequent pleadings and the five-court-day notice route with the 16 December–15 January exclusion integrated into the calendar count; Rule 27 extension/abridgement after expiry, good cause, discretionary consequence adjustment, condonation and rule nisi revival; Rule 28 amendment notice, objection and unopposed/court-authorised routes; Rule 29 pleadings closure and trial notice; and Rule 30 irregular-step gateways and remedies. Remaining work: integrate the same seasonal calendar into every affected pleading deadline, expand Rule 27 order/terms and all court discretion, and add field-level negative/countermodel evidence.
 ### lean/RuleSpecificModels.lean — Rules 31–34 — confession/default, summary judgment, special cases and settlement offers
 **Rule/source references:** [Rules 31–34, Uniform Rules of Court, source transcription lines 2130–2455](https://github.com/zharia/legal-za-uniform-rules-of-court/blob/main/Uniform-Rules-of-Court.md#L2130-L2455)
