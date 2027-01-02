@@ -1,5 +1,10 @@
 # Integrated multi-Rule execution checkpoint — 2 January 2027
 
+## 2 January 2027 — Form 17/Form 26 Rule 27 bridge reconciliation
+
+Lean #1751 exposed stale Rule 27 structure fields in the Form 17/Form 26 bridge fixtures and the Rule 26 relief composition in ScheduleFormCatalogue. Updated both fixtures to use the typed Rule27TimeLimitSource and separate recall/variation/cancellation/terms fields, and changed the Rule 26 composition to preserve the distinct outcomes. Refreshed ScheduleFormCatalogue provenance in 9e9c0eda8dc33d97e246d17f0e8fc8d46b15dd2a. The first Pages run #3386 failed on the now-stale ScheduleFormCatalogue line references; those references were refreshed, and Pages #3387 is pending. Lean #1754 validates the reconciled full eight-module build.
+
+
 ## 2 January 2027 — Rule 25 complete clock-boundary batch
 
 Added invalid-date witnesses for each of the three Rule 25 clocks. Added month-end boundary pairs for Rule 25(1) (15 days) and Rule 25(4)/(5) (10 days each), plus leap-day-crossing pairs for all three. The leap-year fixtures retain the 21 March 2028 public-holiday exclusion. Existing March 2027 cases continue to exercise Human Rights Day, Good Friday and Family Day; the direct 15/16, 10/11 and 10/11 elapsed-day boundaries remain. The holiday-source audit remains open; no new external holiday material was introduced.
