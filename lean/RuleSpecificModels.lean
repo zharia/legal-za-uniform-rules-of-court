@@ -12244,6 +12244,68 @@ example : Rule25WithinCourtDays 5 10
     { year := 2027, month := 4, day := 6 } = false := by
   native_decide
 
+/-! Rule 25 month-end and leap-day boundary witnesses. -/
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 18 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 19 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 4 10
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 11 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 4 10
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 12 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 5 10
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 11 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 5 10
+    { year := 2027, month := 1, day := 28 }
+    { year := 2027, month := 2, day := 12 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2028, month := 2, day := 28 }
+    { year := 2028, month := 3, day := 20 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 1 15
+    { year := 2028, month := 2, day := 28 }
+    { year := 2028, month := 3, day := 22 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 4 10
+    { year := 2028, month := 2, day := 28 }
+    { year := 2028, month := 3, day := 13 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 4 10
+    { year := 2028, month := 2, day := 28 }
+    { year := 2028, month := 3, day := 14 } = false := by
+  native_decide
+
+example : Rule25WithinCourtDays 5 10
+    { year := 2028, month := 2, day := 28 }
+    { year := 2028, month := 3, day := 13 } = true := by
+  native_decide
+
+example : Rule25WithinCourtDays 5 10
+    { year := 2028, month := 2, day := 28 }
+    { year := 2028, month := 3, day := 14 } = false := by
+  native_decide
+
 /-! ## Rules 20–25 — supplementary clause-level consequences -/
 
 theorem rule20_declaration_clock_requires_receipt_of_notice
