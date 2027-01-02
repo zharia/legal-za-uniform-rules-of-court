@@ -22193,6 +22193,90 @@ def Rule55MultiDistrictClerkDutiesCompliant
   p.circuitDistrictComprisesMultipleMagisterialDistricts →
     p.eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict
 
+/-! Rule 55(1)–(3) issuer matrix and Attorney-General witness exception.
+    The fallback clerks may issue only when the Circuit Court registrar is
+    absent from the place of sitting. The AG witness exception does not waive
+    Rule 55(3)'s general process endorsement. -/
+
+def rule55ValidSummonsFixture : Rule55CircuitCourtProcess :=
+  { processSummonsAccusedOrWitness := True
+    summonsIssuer := .provincialDivisionRegistrar
+    circuitRegistrarAtPlaceOfSitting := False
+    processForAttorneyGeneralOrDeputyAsWitness := False
+    processMayBeIssuedRegardlessOfCourtDateAppointment := True
+    processDatedOnIssue := True
+    processSignedByIssuingOfficer := True
+    processEndorsedByPersonSuingItOut := True
+    processDirectedToSheriff := True
+    arrestAndBailProcess := False
+    arrestProcessIssuedByMagistrateOrJudge := False
+    circuitCourtClosed := False
+    circuitRegistrarTransmitsExecutionWarrantList := False
+    executionProcessRequiredAfterRecordsDeposited := False
+    circuitRecordsDepositedWithProvincialRegistrar := False
+    provincialDivisionMayIssueExecutionProcessToParty := False
+    unpaidContemptFine := False
+    fineParticularsAndWarrantDeliveredToSheriff := False
+    circuitCourtClosedInCircuitTown := False
+    circuitRegistrarReturnsFineRegisterToProvincialRegistrar := False
+    fineReturnTransmittedImmediatelyOnClosing := False
+    fineReturnCoversAllFinesDuringSitting := False
+    fineReturnIncludesPartyNames := False
+    fineReturnIncludesFineAmounts := False
+    fineReturnIncludesDateImposed := False
+    fineReturnIncludesDateWarrantDelivered := False
+    fineReturnIncludesRemissionExtent := False
+    fineReturnIncludesPaidWithoutWarrantStatus := False
+    circuitDistrictComprisesMultipleMagisterialDistricts := False
+    eachMagisterialDistrictClerkPerformsDutiesWithinOwnDistrict := False }
+
+example : Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with summonsIssuer := .provincialDivisionRegistrar } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with summonsIssuer := .circuitCourtRegistrar } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with summonsIssuer := .magistratesCourtClerkOfDistrict } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with summonsIssuer := .clerkToJudgeInCircuitCourt } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with
+      summonsIssuer := .magistratesCourtClerkOfDistrict
+      circuitRegistrarAtPlaceOfSitting := True } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with
+      summonsIssuer := .clerkToJudgeInCircuitCourt
+      circuitRegistrarAtPlaceOfSitting := True } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with
+      processForAttorneyGeneralOrDeputyAsWitness := True } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
+example : ¬ Rule55SummonsProcessCompliant
+    { rule55ValidSummonsFixture with
+      processForAttorneyGeneralOrDeputyAsWitness := True
+      processEndorsedByPersonSuingItOut := False } := by
+  simp [Rule55SummonsProcessCompliant, Rule55SummonsIssuerAuthorised,
+    Rule55ProcessDateSignatureAndDirectionCompliant, rule55ValidSummonsFixture]
+
 structure Rule56CriminalServiceAndEvidence where
   processOrDocumentUnderRule54Or55 : Prop
   policeOfficerServiceSelected : Prop
