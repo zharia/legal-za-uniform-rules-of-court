@@ -29387,7 +29387,8 @@ theorem rule47a_demand_alone_does_not_displace_legal_aid_exemption
 structure Rule68AIntermediaryAllowance where
   intermediaryNotFullTimeStateEmployee : Prop
   intermediaryAppointedUnderSection37A1 : Prop
-  hoursOrPartAppearedInCourt : Nat
+  appearanceRequiredMinuteOfDay : Nat
+  appearanceExcusedMinuteOfDay : Nat
   dailyAppearanceFeeCents : Nat
   journeyActuallyAndNecessarilyTaken : Prop
   publicTransportUsed : Prop
@@ -29411,10 +29412,24 @@ structure Rule68AIntermediaryAllowance where
   fareIncludesMealsAndAccommodation : Prop
   subsistenceAllowanceClaimed : Prop
 
+/-- Rule 68A(1)(b) measures from the beginning of the required
+    appearance hour to the end of the hour in which the intermediary is
+    excused. Minute values are measured from midnight on the same court day. -/
+def rule68AClockHourBlocks
+    (requiredMinuteOfDay excusedMinuteOfDay : Nat) : Option Nat :=
+  if requiredMinuteOfDay < 1440 ∧ excusedMinuteOfDay < 1440 ∧
+      requiredMinuteOfDay ≤ excusedMinuteOfDay then
+    some (excusedMinuteOfDay / 60 + 1 - requiredMinuteOfDay / 60)
+  else none
+
 def Rule68AAppearanceFeeCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
-  a.intermediaryNotFullTimeStateEmployee ∧ a.intermediaryAppointedUnderSection37A1 ∧
+  a.intermediaryNotFullTimeStateEmployee ∧
+    a.intermediaryAppointedUnderSection37A1 ∧
+    (rule68AClockHourBlocks a.appearanceRequiredMinuteOfDay
+      a.appearanceExcusedMinuteOfDay).isSome ∧
     a.dailyAppearanceFeeCents =
-      min (a.hoursOrPartAppearedInCourt * 21000) 168000
+      min ((rule68AClockHourBlocks a.appearanceRequiredMinuteOfDay
+        a.appearanceExcusedMinuteOfDay).getD 0 * 21000) 168000
 
 def Rule68ATransportAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Prop :=
   (a.publicTransportUsed ∨ a.privateTransportUsed →
@@ -29452,11 +29467,12 @@ def Rule68ASubsistenceAllowanceCompliant (a : Rule68AIntermediaryAllowance) : Pr
           a.corroborativeSubsistenceDocumentsProvided)) ∧
       ¬ a.fareIncludesMealsAndAccommodation)
 
-theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_hour_capped_daily
+theorem rule68a_appearance_fee_is_two_hundred_and_ten_per_clock_hour_capped_daily
     (a : Rule68AIntermediaryAllowance)
     (h : Rule68AAppearanceFeeCompliant a) :
     a.dailyAppearanceFeeCents =
-      min (a.hoursOrPartAppearedInCourt * 21000) 168000 := h.2.2
+      min ((rule68AClockHourBlocks a.appearanceRequiredMinuteOfDay
+        a.appearanceExcusedMinuteOfDay).getD 0 * 21000) 168000 := h.2.2.2.2
 
 theorem rule68a_short_absence_requires_actual_expenses_and_supporting_documents
     (a : Rule68AIntermediaryAllowance)
@@ -43808,8 +43824,9 @@ example : ¬ Rule37BExtensionOrderCompliant
 def rule68ARegressionFixture : Rule68AIntermediaryAllowance :=
   { intermediaryNotFullTimeStateEmployee := True
     intermediaryAppointedUnderSection37A1 := True
-    hoursOrPartAppearedInCourt := 0
-    dailyAppearanceFeeCents := 0
+    appearanceRequiredMinuteOfDay := 540
+    appearanceExcusedMinuteOfDay := 540
+    dailyAppearanceFeeCents := 21000
     journeyActuallyAndNecessarilyTaken := False
     publicTransportUsed := False
     leastExpensivePublicFareShortestRoute := False
@@ -43864,15 +43881,43 @@ example : ¬ Rule68ATransportAllowanceCompliant
 
 example : Rule68AAppearanceFeeCompliant
     { rule68ARegressionFixture with
-      hoursOrPartAppearedInCourt := 9
+      appearanceRequiredMinuteOfDay := 555
+      appearanceExcusedMinuteOfDay := 605
+      dailyAppearanceFeeCents := 42000 } := by
+  simp [Rule68AAppearanceFeeCompliant, rule68AClockHourBlocks,
+    rule68ARegressionFixture]
+
+example : Rule68AAppearanceFeeCompliant
+    { rule68ARegressionFixture with
+      appearanceRequiredMinuteOfDay := 540
+      appearanceExcusedMinuteOfDay := 1020
       dailyAppearanceFeeCents := 168000 } := by
-  simp [Rule68AAppearanceFeeCompliant, rule68ARegressionFixture]
+  simp [Rule68AAppearanceFeeCompliant, rule68AClockHourBlocks,
+    rule68ARegressionFixture]
 
 example : ¬ Rule68AAppearanceFeeCompliant
     { rule68ARegressionFixture with
-      hoursOrPartAppearedInCourt := 9
-      dailyAppearanceFeeCents := 189000 } := by
-  simp [Rule68AAppearanceFeeCompliant, rule68ARegressionFixture]
+      appearanceRequiredMinuteOfDay := 599
+      appearanceExcusedMinuteOfDay := 600
+      dailyAppearanceFeeCents := 21000 } := by
+  simp [Rule68AAppearanceFeeCompliant, rule68AClockHourBlocks,
+    rule68ARegressionFixture]
+
+example : ¬ Rule68AAppearanceFeeCompliant
+    { rule68ARegressionFixture with
+      appearanceRequiredMinuteOfDay := 600
+      appearanceExcusedMinuteOfDay := 599
+      dailyAppearanceFeeCents := 21000 } := by
+  simp [Rule68AAppearanceFeeCompliant, rule68AClockHourBlocks,
+    rule68ARegressionFixture]
+
+example : ¬ Rule68AAppearanceFeeCompliant
+    { rule68ARegressionFixture with
+      appearanceRequiredMinuteOfDay := 1440
+      appearanceExcusedMinuteOfDay := 1440
+      dailyAppearanceFeeCents := 21000 } := by
+  simp [Rule68AAppearanceFeeCompliant, rule68AClockHourBlocks,
+    rule68ARegressionFixture]
 
 example : ¬ Rule68ATransportAllowanceCompliant
     { rule68ARegressionFixture with
