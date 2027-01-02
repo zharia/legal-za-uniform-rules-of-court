@@ -1150,24 +1150,31 @@ example : Rule64ACriminalRecordTransferDue
        Rule64RecordsRetention) := by
   simp [Rule64ACriminalRecordTransferDue]
 
-/- Rule 65: appointment, cross-Division status and registrar circulation
-   are linked, while the prohibition on appointing a Republic resident is
-   retained as a separate negative boundary. -/
+/- Rule 65: cross-Division appointment effects, registrar transmission
+   and the prospective 1 December 2020 residence restriction are linked. -/
 example : ¬ Rule65CommissionerEnrolmentCompliant
     ({ appointedByDivisionForAffidavitsOutsideRepublic := True
-       entitledToEnrolmentInOtherDivisions := True
-       registrarsExchangeNamesAndAddresses := True
-       commissionerResidesWithinRepublic := True } :
+       becomesCommissionerOfHighCourtByAppointment := True
+       entitledToEnrolmentInEveryOtherDivision := True
+       eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
+       commissionerResidesWithinRepublic := True
+       appointmentDate := { year := 2021, month := 1, day := 1 } } :
        Rule65ForeignCommissioner) := by
-  simp [Rule65CommissionerEnrolmentCompliant]
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
 example : Rule65CommissionerEnrolmentCompliant
     ({ appointedByDivisionForAffidavitsOutsideRepublic := True
-       entitledToEnrolmentInOtherDivisions := True
-       registrarsExchangeNamesAndAddresses := True
-       commissionerResidesWithinRepublic := False } :
+       becomesCommissionerOfHighCourtByAppointment := True
+       entitledToEnrolmentInEveryOtherDivision := True
+       eachRegistrarTransmitsItsAppointeesNamesAndAddressesToAllOtherRegistrars := True
+       commissionerResidesWithinRepublic := False
+       appointmentDate := { year := 2021, month := 1, day := 1 } } :
        Rule65ForeignCommissioner) := by
-  simp [Rule65CommissionerEnrolmentCompliant]
+  simp [Rule65CommissionerEnrolmentCompliant, rule65SubstitutionCommencementDate,
+    gregorianOrdinal, validGregorianDate, gregorianLeapYear,
+    gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth]
 
 /- Rule 66's existing canonical positive/negative witnesses remain in
    the later Rule 66 model block. Its Prescription Act proposition is
