@@ -30377,6 +30377,56 @@ example : ¬ Rule67A69QuarterHourPricingCompliant
       feeAmountCents := 150000 } := by
   decide
 
+example : Rule67A69QuarterHourPricingCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      costsOrderScaleSpecified := some .A
+      scaleApplied := .A
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .B }
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True
+      scaleFeeClaimed := True
+      scaleBSelected := True
+      scaleQuarterHourFeeCents := 75000 }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .B
+      feeAmountCents := 150000 } := by
+  decide
+
+example : ¬ Rule67A69QuarterHourPricingCompliant
+    { rule67ACostsFixture with
+      courtHasAwardedCosts := True
+      partyPartyFeesOrDisbursementsIncludedInBill := True
+      costsOrderScaleSpecified := some .A
+      scaleApplied := .A
+      multiplePractitionerFeesAllowed := True
+      applicationByAnyPartyForMultiplePractitionerFees := True
+      moreThanOneEligiblePractitionerAppears := True
+      multiplePractitionerFeesScaleSpecified := some .A }
+    { rule69ReservationFeeFixture with
+      moreThanOneAppearingPractitionerIncludedInPartyPartyBill := True
+      courtAuthorisesMultiplePractitioners := True
+      additionalPractitionerFeesOnCourtDirectedScale := True
+      scaleFeeClaimed := True
+      scaleBSelected := True
+      scaleQuarterHourFeeCents := 75000 }
+    { charge :=
+        { workKind := .draftingOrSettingDocuments
+          minutesWorked := 16
+          quarterHourUnitsClaimed := 2 }
+      scale := .B
+      feeAmountCents := 150000 } := by
+  decide
+
 
 example : ¬ Rule69QuarterHourChargeCompliant
     { workKind := .necessaryPerusal
