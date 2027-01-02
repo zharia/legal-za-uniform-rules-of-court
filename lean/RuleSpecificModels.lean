@@ -29536,15 +29536,18 @@ def Rule19StateNoticePeriodElapsedWithMediation
   countRule19NoticeDaysWithMediation
     n.noticeMediatedCalendarDays n.mediationSuspension
 
+def Rule19StateDefaultJudgmentElapsedCompliant
+    (n : Rule19NoticeToDefend) : Option Bool :=
+  (Rule19StateNoticePeriodElapsedWithMediation n).map
+    (fun elapsed => decide (n.stateNoticePeriodCourtDays ≤ elapsed))
+
 def Rule19StateDefaultJudgmentTimingCompliant
     (n : Rule19NoticeToDefend) : Prop :=
   (n.summonsServed ∧
     n.stateOrExecutiveOfficeDefendantInOfficialCapacityOrState) →
     ((20 ≤ n.stateNoticePeriodCourtDays ∨
       n.courtAuthorisesShorterStatePeriod) ∧
-      match Rule19StateNoticePeriodElapsedWithMediation n with
-      | some elapsed => n.stateNoticePeriodCourtDays ≤ elapsed
-      | none => False)
+      Rule19StateDefaultJudgmentElapsedCompliant n = some true)
 
 def rule19MediatedNoticeFixture : Rule19NoticeToDefend where
   summonsServed := True
@@ -29622,32 +29625,47 @@ theorem rule19_mediated_calendar_window_17_valid :
       (rule19MediatedExampleCalendarWindow 17) = true := by
   native_decide
 
+theorem rule19_state_notice_elapsed_31 :
+    Rule19StateDefaultJudgmentElapsedCompliant
+      { rule19MediatedNoticeFixture with
+        ordinaryCivilDefendant := False
+        stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+        noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } =
+      some true := by
+  native_decide
+
+theorem rule19_state_notice_elapsed_30 :
+    Rule19StateDefaultJudgmentElapsedCompliant
+      { rule19MediatedNoticeFixture with
+        ordinaryCivilDefendant := False
+        stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+        noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } =
+      some false := by
+  native_decide
+
+theorem rule19_state_notice_elapsed_17_shorter :
+    Rule19StateDefaultJudgmentElapsedCompliant
+      { rule19MediatedNoticeFixture with
+        ordinaryCivilDefendant := False
+        stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
+        stateNoticePeriodCourtDays := 10
+        courtAuthorisesShorterStatePeriod := True
+        noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } =
+      some true := by
+  native_decide
+
 example : Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
       ordinaryCivilDefendant := False
       stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 31 } := by
-  simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
-    Rule19StateNoticePeriodElapsedWithMediation,
-    rule19_mediated_calendar_window_31_valid, rule19_mediated_fixture_suspension_valid,
-    countRule19NoticeDaysWithMediation, Rule19MediatedCalendarDayValid,
-    gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
-    Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
-    validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
-
+  simp [Rule19StateDefaultJudgmentTimingCompliant, rule19MediatedNoticeFixture, rule19_state_notice_elapsed_31]
 example : ¬ Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
       ordinaryCivilDefendant := False
       stateOrExecutiveOfficeDefendantInOfficialCapacityOrState := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 30 } := by
-  simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
-    Rule19StateNoticePeriodElapsedWithMediation,
-    rule19_mediated_calendar_window_30_valid, rule19_mediated_fixture_suspension_valid,
-    countRule19NoticeDaysWithMediation, Rule19MediatedCalendarDayValid,
-    gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
-    Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
-    validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
-
+  simp [Rule19StateDefaultJudgmentTimingCompliant, rule19MediatedNoticeFixture, rule19_state_notice_elapsed_30]
 example : Rule19StateDefaultJudgmentTimingCompliant
     { rule19MediatedNoticeFixture with
       ordinaryCivilDefendant := False
@@ -29655,14 +29673,7 @@ example : Rule19StateDefaultJudgmentTimingCompliant
       stateNoticePeriodCourtDays := 10
       courtAuthorisesShorterStatePeriod := True
       noticeMediatedCalendarDays := rule19MediatedExampleCalendarWindow 17 } := by
-  simp [rule19MediatedNoticeFixture, Rule19StateDefaultJudgmentTimingCompliant,
-    Rule19StateNoticePeriodElapsedWithMediation,
-    rule19_mediated_calendar_window_17_valid, rule19_mediated_fixture_suspension_valid,
-    countRule19NoticeDaysWithMediation, Rule19MediatedCalendarDayValid,
-    gregorianOrdinal, gregorianDateOnOrBefore, Rule19CountableCourtDayWithMediation,
-    Rule19CountableCourtDay, Rule19VacationDay, isCourtDayBool,
-    validGregorianDate, gregorianLeapYear, gregorianDaysInMonth, gregorianDaysBeforeYear, gregorianDaysBeforeMonth] <;> native_decide
-
+  simp [Rule19StateDefaultJudgmentTimingCompliant, rule19MediatedNoticeFixture, rule19_state_notice_elapsed_17_shorter]
 example : ¬ Rule19OrdinaryNoticeCompliant
     { rule19MediatedNoticeFixture with
       mediationSuspension := {
