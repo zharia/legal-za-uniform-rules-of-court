@@ -8,14 +8,14 @@
 
 | Clause | Required condition | Model disposition |
 |---|---|---|
-| Opening scope | Intermediary appointed under section 37A(1), appearing in non-criminal proceedings, not in full-time State employment | All three scope conditions are explicit in the appearance-fee predicate; a negative witness rejects criminal proceedings; Public Service rates remain opaque |
+| Opening scope | Intermediary appointed under section 37A(1), appearing in non-criminal proceedings, not in full-time State employment | All three opening-scope conditions are required by appearance, transport and subsistence predicates; negative witnesses reject criminal proceedings, missing section 37A(1) appointment and full-time State employment; Public Service rates remain opaque |
 | 68A(1)(a) | R210 per hour or part, capped at R1,680 per day | Exact integer-cent daily fee is calculated and capped |
 | 68A(1)(b) | Count from the beginning of the required appearance hour to the end of the hour in which excused | Replaced caller-supplied hour count with a derived clock-hour block calculation |
-| 68A(2)(a)(i) | Public transport: least expensive fare along shortest route for each actually and necessarily taken journey | Positive/negative route and journey tests |
+| 68A(2)(a)(i) | Public transport: least expensive fare along shortest route for each actually and necessarily taken journey | Requires an actually and necessarily taken journey specifically between court and the intermediary's residence or place of business; positive/negative route and journey tests |
 | 68A(2)(a)(ii) | Private transport: Public Service allowance, capped at the 1551–1750 cc band | Allowance-rate and engine-band conditions are explicit |
 | 68A(2)(b) | Parking/tolls: satisfactory proof and reasonable actual expense | Proof, reasonableness and actual journey are required |
 | 68A(2) proviso | If residence and business are at different locations, use the closer location or a court-directed alternative | Explicit conditional location-selection gate |
-| 68A(3)(a)(i) | Absence of 24 hours or longer: Public Service subsistence allowance | Threshold selects the prescribed-rate branch |
+| 68A(3)(a)(i) | Absence of 24 hours or longer: Public Service subsistence allowance | Requires an absence both actual and obligatory for intermediary service; claimed distance must be actually travelled; threshold selects the prescribed-rate branch |
 | 68A(3)(a)(ii) | Absence shorter than 24 hours: reasonable actual expenses with corroborative documents | Threshold selects actual-expense and documentation branch |
 | 68A(3)(b) | Allowance payable for the full absence period | Full-period claim condition |
 | 68A(3)(c) | Add 24 hours for each 600 km or part thereof travelled | Derived ceiling division; no caller-supplied travel-time assertion |
@@ -42,10 +42,12 @@ It rejects reversed times and values outside the same-day minute range. The per-
 ## Quantitative disposition
 
 - Textual clause markers: **12/12 represented (100%)**.
-- New clock-hour edge cases: **5/5 direct clock-hour witnesses**, plus **2/2 exact boundary function examples**; scope: **1/1 negative criminal-proceedings witness**.
+- Predicate regression coverage: **28/28** (appearance 6/6, transport 11/11, subsistence 11/11).
+- Derived arithmetic: **2/2** exact clock-hour function boundaries and **4/4** travel-distance allowance boundaries (0, 1, 600 and 601 km).
+- Adversarial negatives explicitly cover criminal scope, missing appointment, full-time State employment, non-court/residence/business route, absence not obligatory for intermediary service, and unsupported claimed travel distance.
 - Rule 68A acceptance milestone: **not accepted**. Gazette page-image/version proof, rate evidence where it exists in the permitted corpus, exhaustive independent review and practitioner review remain open.
 
 ## Change record
 
-Code: `ece64e3d3ae2093e1da74759f1626c1e789efa85` (clock-hour calculation), `7683a71028b3f15deb2c6f44facca6a175154166` (declaration scanner alignment), `5c4763b97b46ec9013aff4bf00df203a08909c76` (exact-boundary witnesses), `7e21b267608fe8bb30c90f890775b298039a3f76` (non-criminal scope gate) and `1ae4b6cd948109c266e363da6b0ef521cf09ddbe` (theorem projection repair).  
-Latest provenance group reconciliation: `c65cc0c1cf29354ddf2ce9eeeaff67403fbe9d55`; final eight-module inventory: **5,016 declaration occurrences / 5,014 unique declaration keys**. The integrated eight-module Lean build and unfinished-proof/axiom guard passed in [run #1821](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53340114664) on descendant code head `68c10828d12a5aae4d1a8b91d2666c8571780f31`. The complete Pages pipeline passed in [run #3589](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53340189928) on documentation head `b808c887118983ea2710423964318cf26bdf69ce`, including provenance, legal-source consistency and browser acceptance. Rule 68A remains unaccepted pending Gazette page-image/version proof, permitted-corpus rate reconciliation, operational claim workflow, exhaustive independent review and practitioner review.
+Code: `ece64e3d3ae2093e1da74759f1626c1e789efa85` (clock-hour calculation), `7683a71028b3f15deb2c6f44facca6a175154166` (declaration scanner alignment), `5c4763b97b46ec9013aff4bf00df203a08909c76` (exact-boundary witnesses), `7e21b267608fe8bb30c90f890775b298039a3f76` (non-criminal scope gate), `7246c962474c40c79856fb606c8298a5135f7563` (global scope, journey endpoint, obligatory absence and distance evidence), `4dbb9b47d363e5b91077f7d1cc55ab3c7622fdc3` (additional transport/scope witnesses) and `531be0f64665d233bc222bf43c9d10ca1c66c6c3` (proof projection and witness placement repair).  
+Latest provenance group reconciliation: `41a4aa2b0f17f8c84ca7ff97cf2937d8620a3471`; final eight-module inventory: **5,016 declaration occurrences / 5,014 unique declaration keys**. The integrated eight-module Lean build and unfinished-proof/axiom guard passed in [run #1824](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53348808655) on code head `531be0f64665d233bc222bf43c9d10ca1c66c6c3`. The complete Pages pipeline passed in [run #3597](https://github.com/zharia/legal-za-uniform-rules-of-court/actions/runs/53348876913) on provenance head `41a4aa2b0f17f8c84ca7ff97cf2937d8620a3471`, including provenance, legal-source consistency and browser acceptance. The earlier #1822/#1823 failures are retained as failed attempts; #1824 is the passing correction. Rule 68A remains unaccepted pending Gazette page-image/version proof, permitted-corpus rate reconciliation, operational claim workflow, exhaustive independent review and practitioner review.
