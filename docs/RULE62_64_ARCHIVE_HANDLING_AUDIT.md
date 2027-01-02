@@ -10,7 +10,7 @@ The base Rule62 model covers additional judge copies, document legibility/qualit
 
 The 2026 e-Justice model additionally covers file-access routes, electronic trial bundles, PDF/non-PDF handling, original retention where a non-PDF is used by agreement, represented-affidavit contact details and service-desk assistance for non-e-Justice users. The Rule62(2) exception is now explicit: exhibits/facsimiles do not inherit the ordinary document paper/printing/legibility requirements. Positive/negative cases reject non-exhibit illegibility, missing multi-judge copies, non-PDF without inability/conversion agreement/original retention, missing represented-affidavit details, absent file-access route and unassisted non-E-Justice users.
 
-**Remaining:** complete every GN R.6975/2025 e-Justice clause-to-model/source-line mapping and amendments/commencement; connect paper and electronic bundle rules where operative text requires; test remaining Rule62 registrar rejection/inspection exceptions and service channels; independent practitioner review.
+New base-Rule 62 witnesses now cover (3) concise consecutively numbered paragraphs, (4) the exact five-day bundle boundary and secured pages/index, (5) the represented respondent affidavit's first-page attorney particulars, (6) rejection only where the document is non-compliant, and (7) inspection/copy access only for a party or personally interested person with registrar leave on good cause. **Remaining:** complete every GN R.6975/2025 e-Justice clause-to-model/source-line mapping and amendments/commencement; connect paper and electronic bundle rules where operative text requires; complete service-channel and registrar-access exception coverage; independent practitioner review.
 
 ## Rule 64: destruction of documents
 
@@ -31,3 +31,10 @@ Transfer is mandatory only for minutes of evidence or proceedings in criminal ca
 Rules59–61 passed the full eight-module Lean build in run #1688 for code head 62f84f568b287e14c490c0177c5712999e9a83e3. The Rule62/64/64A combined code at a7bb7d3550ce7d7e1c28d75469345ba8d032c2ec is pending integrated Lean run #1690. Provenance target: 4,900 declaration occurrences, 4,898 unique keys, 420 groups, 419 source-linked; exact module-to-provenance comparison has passed. Pages/source/browser checks pending after documentation commit.
 
 Rules62, 64 and 64A remain **Partial**.
+
+
+## Rule 62 base filing and inspection regression — 2 January 2027
+
+Added ten witnesses for the remaining base Rule 62(3)–(7) branches: positive/negative concise consecutive paragraph numbering; five-day bundle acceptance and secured-page/index rejection; represented respondent affidavit attorney particulars; registrar rejection only where a document is non-compliant; and inspection/copy permission for a party or interested person only with leave on good cause. This supplements the existing multiple-judge copy, document-format and exhibit/facsimile exception tests.
+
+Code commit `ad95e04dda0aec06cca934989d7468242e2424fc`; provenance refresh `37c0d0cf157b307d09b60d9ae205893e8d4259b9`. Lean/Pages validation pending. The current e-Justice overlay's clause-to-source mapping, service-channel exceptions and independent review remain open.
