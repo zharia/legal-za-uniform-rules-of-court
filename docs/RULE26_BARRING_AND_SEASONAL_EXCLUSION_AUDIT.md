@@ -1,6 +1,6 @@
 # Rule 26 — Failure to deliver pleadings: barring and seasonal exclusion audit
 
-**Status:** Operational model implemented and Lean-validated; legal/source acceptance remains open. The five-court-day notice period, source-defined pleading-delivery deadline inventory, Rule 25(1)/(4)/(5) clocks, Rule 20/22/23/8 routes, Rule 27 relief and Rule 41A mediation suspension are composed. The suspension is party-specific and date-aware across the underlying pleading clock and Rule 26 five-day notice; Rule 25 automatic bars retain their separate ipso facto route. Agreed-period expiry remains an explicit input because the Rule prescribes no uniform duration. Original Gazette page-image and complete historical-version proof remain open.  
+**Status:** Core operational model implemented and Lean-validated; legal/source acceptance remains open. The five-court-day notice period, currently identified pleading-delivery clocks in Rules 8 and 20–26, Rule 25(1)/(4)/(5) clocks, Rule 20/22/23/8 routes, Rule 27 relief and Rule 41A mediation suspension are composed. Rule 28 amendment timing is now recorded as an unresolved classification edge, not silently omitted. The suspension is party-specific and date-aware across the underlying pleading clock and Rule 26 five-day notice; Rule 25 automatic bars retain their separate ipso facto route. Agreed-period expiry remains an explicit input because the Rule prescribes no uniform duration. Original Gazette page-image and complete historical-version proof remain open.  
 **Permitted sources:** `Uniform-Rules-of-Court.md`, Rule 26, lines 1970–1983, and Rule 1, lines 310–357, including only the substitution annotation printed in the supplied transcription. No other legal authority is admitted.
 
 ## Source boundary
@@ -39,6 +39,12 @@ The inventory below is limited to the supplied Uniform Rules transcription. “P
 
 
 **Rule 25 automatic-bar mediation route — implemented and validated:** Rule26MediatedRule25DeadlineElapsed applies the same party-specific Rule 41A suspended-date set to all three Rule 25 delivery clocks (15 days under subrule (1), 10 under (4), 10 under (5)). Rule26MediatedRule25AutomaticBar preserves the distinct ipso facto route: the pleading must be necessary, the Rule 25 deadline must be expired under the mediation-adjusted clock, and the pleading must remain undelivered. It does not add the Rule 26 five-day notice requirement to this route. Boundary tests cover Rule 25(1) at fifteen/sixteen days, Rule 25(4) at ten/eleven days and Rule 25(5) at ten/eleven days while a three-day mediation suspension is active; the delivered-pleading negative witness is tested after expiry.
+
+
+## Candidate boundary outside the current pleading-clock inventory — Rule 28
+
+Rule 28(5) permits an unopposed amendment to be effected within 10 days after the objection period expires; Rule 28(6) permits a court-authorised amendment to be effected within 10 days after authorisation; Rule 28(7) specifies delivery of each relevant amended page as the method of effecting an amendment; and Rule 28(8) allows a consequential adjustment within 15 days after the amendment is effected (or another period fixed by the court). The supplied text does not expressly call these periods a time for delivery of a pleading, and the period in Rule 28(8) is for consequential adjustment rather than delivery of a pleading. Accordingly, these are not currently fed into the Rule 26 seasonal clock. Their classification must be resolved explicitly against the supplied text before the clock inventory is called exhaustive. No deadline arithmetic or Rule 26 consequence is inferred for Rule 28 at this stage.
+
 ## Executable evidence
 
 - Five-day bar-notice period: five countable court days elapsed is not yet barred; six is.
@@ -67,7 +73,7 @@ The inventory below is limited to the supplied Uniform Rules transcription. “P
 - [x] Rule 26 notice-first mediated bar: Lean #1709 and Pages #3269–#3271 passed.
 - [x] Rule 25 automatic-bar mediation extension: code and provenance committed; Lean #1711 passed the expanded Rule 25(1)/(4)/(5) 15/16, 10/11 and 10/11 boundary batch; Pages #3281–#3285 passed the refreshed provenance, audit, semantic register, matrix and browser checks.
 
-**Source-proof disposition:** Rule 26 and Rule 1 transcriptions and the inline substitution annotation have been reviewed. The operational cross-rule model is complete for the source-defined routes inventoried here. Rule 26 remains short of full legal acceptance only for the original Gazette page-image/complete historical-version chain and independent source review; the agreed-period expiry and intra-day mediation conclusion remain explicit external evidence inputs rather than fabricated calculations.
+**Source-proof disposition:** Rule 26 and Rule 1 transcriptions and the inline substitution annotation have been reviewed. The operational cross-rule model is complete for the currently identified source-defined routes. Rule 28 amendment timing remains an explicit classification edge outside the present clock set. Rule 26 remains short of full legal acceptance for the Rule 28 classification edge, original Gazette page-image/complete historical-version chain and independent source review; the agreed-period expiry and intra-day mediation conclusion remain explicit external evidence inputs rather than fabricated calculations.
 
 
 ## Agreed further-period bar route — 31 December 2026
