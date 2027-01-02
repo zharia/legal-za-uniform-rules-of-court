@@ -41,7 +41,7 @@ The current Lean source contains witnesses for:
 - Service address: unavailable e-mail/fax accepted; available e-mail/fax omitted rejected; over-25-km and PO-box/poste-restante facts rejected.
 - Late notice: valid after expiry/before judgment; invalid after judgment or before expiry; costs with a prior default application and no costs without it.
 - Objection preservation: jurisdiction and irregularity rights independently preserved, including the branch where one right does not exist.
-- Mediation-adjusted notice periods: ordinary 10-day 17/18-day boundary; State 20-day 31/32-day boundary; incomplete suspended-date set rejected.
+- Mediation-adjusted notice periods: ordinary 10-day 17/18-calendar-day boundary; State 20-day 30/31-calendar-day boundary (19/20 counted court days after the three-day suspension); authorised shorter 10-day State period reached at 10 counted court days; incomplete suspended-date set rejected.
 
 The integrated `Rule19IntegratedNotice` predicate links the typed State classification, service-address evidence, late-notice event and objection-preservation evidence back to the core Rule 19 propositions. It rejects contradictory duplicate evidence rather than silently accepting either representation.
 
